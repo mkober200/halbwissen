@@ -284,8 +284,9 @@ Format pro Eintrag:
   - Der Nutzer hat den Tarif „Starter“. Ob dieser Tarif die Nutzung in einer veröffentlichten App erlaubt und ob die Stimme aus der Stimmen-Bibliothek dafür freigegeben ist, prüft der Nutzer vor der Veröffentlichung (Phase 10).
 - **Begründung:** Wunsch des Nutzers. Vorab erzeugte Dateien funktionieren offline, kosten pro Spieler nichts und halten den Schlüssel aus der App heraus.
 
-## 2026-12-19 – Einstellungen als Zahnrad oben rechts
+## 2026-12-19 – Startbildschirm mit Kopfzeile, Logo wandert nach oben
 
-- **Entscheidung:** Auf dem Startbildschirm stehen die Einstellungen als Zahnrad-Symbol rechts oben (48 pt Tippfläche, Vorlese-Text „Einstellungen“). Es gibt keinen Einstellungen-Knopf mehr unten. Der Platz unten bleibt frei für die Hauptaktion „Spiel starten“ (Phase 2).
-- **Ablauf beim Start:** Intro (Ladebildschirm), dann beim ersten Start die Einführung, dann der Startbildschirm. Das Intro zeigt kein Zahnrad, nur einen gleich großen leeren Platz, damit nichts springt.
-- **Grund:** Wunsch des Nutzers. Ein großer Einstellungen-Knopf unten wirkte wie die Hauptaktion und ließ die Weiterleitung vom Intro unbemerkt.
+- **Entscheidung:** Der Startbildschirm hat eine Kopfzeile: links ein kleiner Logo-Chip mit „HALBWISSEN“, rechts das Zahnrad für die Einstellungen (48 pt Tippfläche, Vorlese-Text „Einstellungen“). Darunter liegen Slogan und Kartenfächer. Unten gibt es keinen Knopf mehr, der Platz ist für „Spiel starten“ (Phase 2).
+- **Ablauf beim Start:** Intro (Ladebildschirm). Beim ersten Start folgt die Einführung, danach der Startbildschirm. Bei jedem weiteren Start wandert am Ende des Intros der große Chip nach oben in die Kopfzeile (ca. 0,65 s), das Zahnrad blendet ein, dann übernimmt der Startbildschirm ohne Überblendung. Eine Überblendung zeigte kurz einen leeren Bildschirm.
+- **Chip-Wurf:** flach statt mit 3D-Perspektive. Nur die Breite schwingt, der Chip steht dabei und am Ende gerade. Die Perspektive ließ ihn schief wirken.
+- **Grund:** Wunsch des Nutzers. Der Startbildschirm glich dem Ladebildschirm, darum war die Weiterleitung nicht zu bemerken. Zur Wahl standen auch ein dunkler Ladebildschirm; der Nutzer wählte „Logo wandert nach oben“.

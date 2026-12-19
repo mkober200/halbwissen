@@ -53,9 +53,10 @@ export default function RootLayout() {
           contentStyle: { backgroundColor: farben.hintergrund },
         }}
       >
-        {/* Vom Intro aus wird weich übergeblendet (DECISIONS.md). */}
+        {/* Das letzte Bild des Intros gleicht dem Startbildschirm, darum ohne Überblendung:
+            die zeigte kurz einen leeren Bildschirm (DECISIONS.md). */}
         <Stack.Screen name="index" options={{ animation: 'none' }} />
-        <Stack.Screen name="start" options={{ animation: 'fade' }} />
+        <Stack.Screen name="start" options={{ animation: 'none' }} />
         <Stack.Screen name="einfuehrung" options={{ animation: 'fade', gestureEnabled: false }} />
       </Stack>
     </>

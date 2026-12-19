@@ -5,7 +5,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { STANDARD_EINSTELLUNGEN } from '@/einstellungen/schema';
 import { useEinstellungsStore } from '@/einstellungen/store';
 
-import Intro, { INTRO_DAUER } from '../../app/index';
+import Intro, { INTRO_DAUER, WECHSEL_DAUER } from '../../app/index';
 import Startbildschirm from '../../app/start';
 
 jest.mock('expo-router', () => ({
@@ -51,10 +51,12 @@ describe('Intro', () => {
     expect(mockRouter.replace).toHaveBeenCalledWith('/einfuehrung');
   });
 
-  it('führt später direkt zum Startbildschirm', async () => {
+  it('führt später zum Startbildschirm, nachdem das Logo nach oben gewandert ist', async () => {
     setzeGesehen(true);
     await render(<Intro />);
     await act(() => jest.advanceTimersByTime(INTRO_DAUER + 100));
+    expect(mockRouter.replace).not.toHaveBeenCalled();
+    await act(() => jest.advanceTimersByTime(WECHSEL_DAUER));
     expect(mockRouter.replace).toHaveBeenCalledWith('/start');
     expect(mockRouter.replace).toHaveBeenCalledTimes(1);
   });
@@ -64,7 +66,7 @@ describe('Intro', () => {
     await render(<Intro />);
     await fireEvent.press(screen.getByTestId('intro'));
     expect(mockRouter.replace).toHaveBeenCalledWith('/start');
-    await act(() => jest.advanceTimersByTime(INTRO_DAUER + 100));
+    await act(() => jest.advanceTimersByTime(INTRO_DAUER + WECHSEL_DAUER + 100));
     expect(mockRouter.replace).toHaveBeenCalledTimes(1);
   });
 });
@@ -72,9 +74,10 @@ describe('Intro', () => {
 describe('Startbildschirm', () => {
   beforeEach(() => jest.clearAllMocks());
 
-  it('zeigt Logo, Slogan, die vier Säulen und den Knopf „Einstellungen“', async () => {
+  it('zeigt Logo oben, Slogan, die vier Säulen und das Zahnrad „Einstellungen“', async () => {
     setzeGesehen(true);
     await render(<Startbildschirm />);
+    expect(screen.getByLabelText('HALBWISSEN')).toBeOnTheScreen();
     expect(
       screen.getByText('Das Partyspiel für alle, die von allem ein bisschen Ahnung haben.'),
     ).toBeOnTheScreen();

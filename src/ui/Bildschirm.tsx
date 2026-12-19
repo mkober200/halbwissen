@@ -14,7 +14,9 @@ type Props = {
   titel?: string;
   /** Zeigt links oben „Zurück“. */
   onZurueck?: () => void;
-  /** Platz rechts oben in der Kopfzeile, z. B. für ein Symbol-Knopf. */
+  /** Inhalt links in der Kopfzeile statt eines Titels, z. B. das Logo. */
+  links?: ReactNode;
+  /** Platz rechts oben in der Kopfzeile, z. B. für einen Symbol-Knopf. */
   rechts?: ReactNode;
   /** Feste Leiste unten, z. B. für die Hauptaktion. */
   unten?: ReactNode;
@@ -24,14 +26,23 @@ type Props = {
 };
 
 /** Grundgerüst aller Bildschirme: sicherer Bereich, Kopfzeile, scrollbarer Inhalt, max. 560 pt breit. */
-export function Bildschirm({ children, titel, onZurueck, rechts, unten, mittig, testID }: Props) {
+export function Bildschirm({
+  children,
+  titel,
+  onZurueck,
+  links,
+  rechts,
+  unten,
+  mittig,
+  testID,
+}: Props) {
   const { t } = useTranslation();
   const { farben } = useTheme();
   const Zurueck = symbol.zurueck;
 
   return (
     <SafeAreaView style={[styles.wurzel, { backgroundColor: farben.hintergrund }]} testID={testID}>
-      {titel !== undefined || onZurueck || rechts ? (
+      {titel !== undefined || onZurueck || links || rechts ? (
         <View style={styles.kopf}>
           {onZurueck ? (
             <Pressable
@@ -51,7 +62,7 @@ export function Bildschirm({ children, titel, onZurueck, rechts, unten, mittig, 
               </Schrift>
             </View>
           ) : (
-            <View style={styles.titel} />
+            <View style={styles.titel}>{links}</View>
           )}
           {rechts}
         </View>

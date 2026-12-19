@@ -2,9 +2,10 @@ import { router } from 'expo-router';
 import { useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet } from 'react-native';
+import { Easing, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { Buehne, INTRO_ZEIT } from '@/bildschirme/Buehne';
-import { EinstellungenPlatzhalter } from '@/bildschirme/EinstellungenKnopf';
+import { EinstellungenVorschau, StartLogo } from '@/bildschirme/StartKopf';
 import { useEinstellung } from '@/einstellungen/store';
 import { SAEULEN } from '@/engine/saeulen';
 import { Bildschirm } from '@/ui/Bildschirm';
@@ -16,19 +17,24 @@ import { useBewegungReduziert } from '@/ui/zugang';
 const HALTEN = introZeit(450);
 /** Mit „Bewegung reduzieren“ nur Überblendungen, insgesamt etwa 1,5 Sekunden. */
 export const INTRO_DAUER_REDUZIERT = 1500;
+/** Chip-Wurf und Karten, bis der Fächer steht. */
 export const INTRO_DAUER =
   faecherDauer('austeilenUndAufdecken', INTRO_ZEIT.karten, SAEULEN.length) + HALTEN;
+/** Danach wandert das Logo nach oben, bevor der Startbildschirm übernimmt. */
+export const WECHSEL_DAUER = INTRO_ZEIT.wechsel;
 
 /**
  * Intro bei jedem App-Start (DECISIONS.md): Chip-Wurf, Karten austeilen und umdrehen.
- * Danach geht es beim ersten Start in die Einführung, sonst zum Startbildschirm.
- * Ein Tipp irgendwo überspringt es.
+ * Beim ersten Start geht es danach in die Einführung. Sonst wandert das Logo nach oben in die
+ * Kopfzeile, das Zahnrad blendet ein, und der Startbildschirm übernimmt.
+ * Ein Tipp irgendwo überspringt das Intro.
  */
 export default function Intro() {
   const { t } = useTranslation();
   const reduziert = useBewegungReduziert();
   const einfuehrungGesehen = useEinstellung('einfuehrungGesehen');
   const weiter = useRef(false);
+  const wechsel = useSharedValue(0);
 
   const weitergehen = useCallback(() => {
     if (weiter.current) return;
@@ -38,10 +44,26 @@ export default function Intro() {
   }, [einfuehrungGesehen]);
 
   useEffect(() => {
-    const dauer = reduziert ? INTRO_DAUER_REDUZIERT : INTRO_DAUER;
-    const zeit = setTimeout(weitergehen, dauer);
-    return () => clearTimeout(zeit);
-  }, [reduziert, weitergehen]);
+    if (reduziert) {
+      const zeit = setTimeout(weitergehen, INTRO_DAUER_REDUZIERT);
+      return () => clearTimeout(zeit);
+    }
+    if (!einfuehrungGesehen) {
+      const zeit = setTimeout(weitergehen, INTRO_DAUER);
+      return () => clearTimeout(zeit);
+    }
+    const start = setTimeout(() => {
+      wechsel.set(withTiming(1, { duration: WECHSEL_DAUER, easing: Easing.inOut(Easing.cubic) }));
+    }, INTRO_DAUER);
+    const ende = setTimeout(weitergehen, INTRO_DAUER + WECHSEL_DAUER);
+    return () => {
+      clearTimeout(start);
+      clearTimeout(ende);
+    };
+  }, [reduziert, einfuehrungGesehen, weitergehen, wechsel]);
+
+  // Beim ersten Start folgt die Einführung, dort ist das Logo wieder groß. Darum dann keine Kopfzeile.
+  const mitKopf = einfuehrungGesehen && !reduziert;
 
   return (
     <Pressable
@@ -53,10 +75,10 @@ export default function Intro() {
     >
       <Bildschirm
         mittig
-        // Gleicher leerer Platz wie das Zahnrad auf dem Startbildschirm, damit nichts springt.
-        rechts={<EinstellungenPlatzhalter />}
+        links={mitKopf ? <StartLogo wechsel={wechsel} /> : undefined}
+        rechts={mitKopf ? <EinstellungenVorschau wechsel={wechsel} /> : undefined}
       >
-        <Buehne art="intro" />
+        <Buehne art="intro" wechsel={wechsel} />
       </Bildschirm>
     </Pressable>
   );

@@ -1,12 +1,13 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, {
   Easing,
+  interpolate,
+  type SharedValue,
   useAnimatedStyle,
   useSharedValue,
   withDelay,
-  withSequence,
   withSpring,
   withTiming,
 } from 'react-native-reanimated';
@@ -19,6 +20,8 @@ import { useBewegungReduziert } from '@/ui/zugang';
 
 export const BUEHNE_CHIP = 136;
 const HALB = 0.5;
+/** Platz, den der große Chip samt Abstand im Intro einnimmt. */
+const CHIP_PLATZ = BUEHNE_CHIP + abstand.l;
 
 /** Zeitplan des Intros in ms (DECISIONS.md: Intro bei jedem Start). */
 export const INTRO_ZEIT = {
@@ -29,18 +32,23 @@ export const INTRO_ZEIT = {
   karten: introZeit(800),
   /** Einblenden von Slogan und Titel. */
   einblenden: introZeit(bewegung.lang),
+  /** Wechsel zum Startbildschirm: Das Logo wandert nach oben in die Kopfzeile. */
+  wechsel: introZeit(500),
 } as const;
 
 type Props = {
-  /** `intro`: alles wird gespielt. `fertig`: alles liegt schon da. */
+  /** `intro`: großer Chip, alles wird gespielt. `fertig`: Startbildschirm, Logo steht oben. */
   art: 'intro' | 'fertig';
+  /** Nur im Intro: Fortschritt des Wechsels zum Startbildschirm (0 bis 1). */
+  wechsel?: SharedValue<number>;
 };
 
 /**
- * Logo-Chip, Slogan und Kartenfächer. Das Intro spielt sie ab, der Startbildschirm zeigt
- * denselben Aufbau fertig. So gibt es beim Wechsel keinen Sprung.
+ * Slogan und Kartenfächer, im Intro mit großem Logo-Chip darüber. Beim Wechsel zum
+ * Startbildschirm fliegt der große Chip nach oben und der Platz schließt sich. Das letzte Bild
+ * des Intros gleicht so dem Startbildschirm.
  */
-export function Buehne({ art }: Props) {
+export function Buehne({ art, wechsel }: Props) {
   const { t } = useTranslation();
   const reduziert = useBewegungReduziert();
   const intro = art === 'intro';
@@ -62,29 +70,25 @@ export function Buehne({ art }: Props) {
     fuellstand.set(withDelay(INTRO_ZEIT.wurf / 2, withTiming(HALB, einblenden)));
   }, [intro, reduziert, drehung, landung, fuellstand, slogan, titel]);
 
-  /** Tippen wirft den Chip noch einmal, die Füllung schwappt. */
-  const werfen = () => {
-    if (reduziert || intro) return;
-    drehung.set(
-      withTiming(drehung.get() + 360, {
-        duration: bewegung.lang * 2,
-        easing: Easing.out(Easing.cubic),
-      }),
-    );
-    fuellstand.set(
-      withSequence(withTiming(HALB * 0.4, { duration: bewegung.kurz }), withSpring(HALB, feder)),
-    );
-  };
-
-  const chipStil = useAnimatedStyle(() => ({
-    opacity: Math.min(1, landung.value * 2),
-    transform: [
-      { perspective: 600 },
-      { translateY: (1 - landung.value) * -32 },
-      { scale: 0.8 + 0.2 * landung.value },
-      { rotateY: `${drehung.value}deg` },
-    ],
+  /** Der Platz des großen Chips schließt sich beim Wechsel, Slogan und Karten rücken nach. */
+  const platzStil = useAnimatedStyle(() => ({
+    height: CHIP_PLATZ * (1 - (wechsel?.value ?? 0)),
   }));
+
+  const chipStil = useAnimatedStyle(() => {
+    const w = wechsel?.value ?? 0;
+    return {
+      opacity: Math.min(1, landung.value * 2) * interpolate(w, [0, 0.7], [1, 0], 'clamp'),
+      transform: [
+        // Gleicht das Nachrücken aus und hebt den Chip Richtung Kopfzeile.
+        { translateY: (1 - landung.value) * -32 - w * (CHIP_PLATZ / 2 + 140) },
+        { scale: (0.8 + 0.2 * landung.value) * (1 - 0.6 * w) },
+        // Flacher Münzwurf: nur die Breite schwingt (Kosinus der Drehung). Keine 3D-Perspektive,
+        // denn die ließ den Chip auf manchen Geräten schief wirken. Am Ende steht er gerade.
+        { scaleX: Math.max(0.02, Math.abs(Math.cos((drehung.value * Math.PI) / 180))) },
+      ],
+    };
+  });
   const sloganStil = useAnimatedStyle(() => ({
     opacity: slogan.value,
     transform: [{ translateY: reduziert ? 0 : (1 - slogan.value) * 12 }],
@@ -95,16 +99,18 @@ export function Buehne({ art }: Props) {
 
   return (
     <View style={styles.buehne}>
-      <Pressable
-        onPress={werfen}
-        disabled={intro}
-        accessibilityRole="image"
-        accessibilityLabel={t('logo.beschriftung')}
-      >
-        <Animated.View style={chipStil}>
-          <HalbChip groesse={BUEHNE_CHIP} fuellstand={fuellstand} />
+      {intro ? (
+        <Animated.View style={[styles.platz, platzStil]}>
+          <Animated.View
+            style={chipStil}
+            accessible
+            accessibilityRole="image"
+            accessibilityLabel={t('logo.beschriftung')}
+          >
+            <HalbChip groesse={BUEHNE_CHIP} fuellstand={fuellstand} />
+          </Animated.View>
         </Animated.View>
-      </Pressable>
+      ) : null}
       <Animated.View style={[styles.slogan, sloganStil]}>
         <Schrift art="textFett" mittig gedaempft>
           {t('app.slogan')}
@@ -127,6 +133,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: abstand.l,
     width: '100%',
+  },
+  /** Enthält den großen Chip; der Abstand zum Slogan steckt in der Höhe (CHIP_PLATZ). */
+  platz: {
+    alignItems: 'center',
+    marginBottom: -abstand.l,
   },
   slogan: {
     maxWidth: 320,
