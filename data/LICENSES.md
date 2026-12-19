@@ -16,8 +16,8 @@ Dieselbe Liste erscheint später im Bildschirm „Lizenzen“ der App.
 | ------------------------------------------------------------ | --------------------------------- | ------ | ------------------------------------------------------------ |
 | Phosphor Icons (Lightbulb, MaskHappy, UsersThree, Lightning) | npm-Paket `phosphor-react-native` | MIT    | Phosphor Icons (https://phosphoricons.com), Paket: Dustin Do |
 
-## Vorläufig
+## Eigene Grafiken
 
-| Asset                           | Quelle                                   | Lizenz | Hinweis                                                          |
-| ------------------------------- | ---------------------------------------- | ------ | ---------------------------------------------------------------- |
-| App-Icon-Bilder unter `/assets` | Vorlage `expo-template-blank-typescript` | MIT    | Werden in Phase 1 durch das eigene App-Icon ersetzt (SPEC 16.4). |
+| Asset                                                   | Quelle                                            | Lizenz             | Urheber                                                                                    |
+| ------------------------------------------------------- | ------------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------ |
+| Logo-Chip, App-Icon, Splash (`/assets`, `src/ui/marke`) | eigene Gestaltung, erzeugt mit `scripts/icons.ts` | gehört zum Projekt | HALBWISSEN. Der Schriftzug ist in Bricolage Grotesque ExtraBold gesetzt (OFL, siehe oben). |

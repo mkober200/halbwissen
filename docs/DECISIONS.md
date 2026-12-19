@@ -104,11 +104,23 @@ Format pro Eintrag:
 - **Entscheidung:** Der Startbildschirm in Phase 0 zeigt eine kurze Startanimation. Zuerst landet der halb gefüllte Pokerchip (Motiv des App-Icons aus 16.4) mit leichtem Federeffekt und füllt sich zur Hälfte (Farben siehe nächster Eintrag). Danach blenden Name und Slogan ein, und die vier Säulen werden als Spielkarten zu einem Fächer ausgeteilt (Symbol, Farbe und Name). Ein Tipp auf den Chip wirft ihn wie eine Münze, die Füllung schwappt. Die Einzelschritte dauern 150–250 ms, Federn schwingen kaum über. Mit „Bewegung reduzieren“ wird nur eingeblendet. Der Bildschirm hat keine Knöpfe. Der Splash zeigt bis Phase 1 nur die Hintergrundfarbe.
 - **Begründung:** Der Nutzer fand die erste Fassung zu nüchtern und wünschte ein ansprechenderes Design mit kleiner Animation. Knöpfe ohne Funktion und Platzhaltertexte bleiben verboten (16.1), der echte Startbildschirm aus 16.8 entsteht in Phase 1.
 
-## 2026-12-19 · Logo-Chip rot-schwarz statt Chip-Gold
+## 2026-12-19 · Logo-Chip: rot-schwarz mit Schriftzug (Variante C)
 
-- **Betrifft:** SPEC 16.2 (Farbe „Chips“), 16.4 (App-Icon)
-- **Entscheidung:** Der Logo-Chip ist rot-schwarz. Der leere Teil ist schwarz (Tinte #1B1A1F) mit weißen Kanteneinlagen (#FFFDF8), die Füllung rot (Signalrot #E5533C) mit schwarzen Einlagen. Die Umrisse haben die Textfarbe. Die Farben stehen als `markenChip` in `src/ui/tokens.ts` und sind in beiden Modi gleich. Chip-Beträge und Chips im Spiel bleiben Chip-Gold (#E3B23C) nach 16.2. Gilt das App-Icon aus Phase 1 auch für diesen Chip, wird das dort im Plan abgestimmt.
-- **Begründung:** Ausdrücklicher Wunsch des Nutzers („mach den Poker-Chip rot-schwarz“). Die Farben stammen aus der vorhandenen Palette, es kommen keine neuen hinzu. Der Nutzer hat sich nur zum Logo geäußert, darum bleibt die Chip-Farbe im Spiel unverändert.
+- **Betrifft:** SPEC 16.2 (Farbe „Chips“), 16.4 (App-Icon, Splash)
+- **Entscheidung:** Das Logo ist ein flacher Pokerchip im Stil der Vorlage des Nutzers. Er hat 8 Kanteneinlagen, eine feine Innenlinie und einen gestrichelten Innenring. Oben ist er schwarz (Tinte #1B1A1F) mit weißen Einlagen (#FFFDF8), unten rot (Signalrot #E5533C) mit schwarzen Einlagen. „HALB“ steht weiß auf der schwarzen, „WISSEN“ weiß auf der roten Hälfte. Im dunklen Modus bekommt der Chip einen hellen Umriss. Die Geometrie steht in `src/ui/marke/chip.ts`, die Farben stehen als `markenChip` in `src/ui/tokens.ts`. Dasselbe Motiv gilt für Logo, App-Icon und Splash. Chip-Beträge und Chips im Spiel bleiben Chip-Gold (#E3B23C) nach 16.2.
+- **Begründung:** Der Nutzer wünschte zuerst „rot-schwarz“, dann denselben Stil wie auf seinem Vorlagebild mit dem Schriftzug HALBWISSEN, und wählte aus drei Entwürfen Variante C. Sie behält die Idee „zur Hälfte gefüllt“ aus 16.4, und der zweizeilige Schriftzug ist auch in Icon-Größe lesbar. Die Farben stammen aus der vorhandenen Palette.
+
+## 2026-12-19 · Schriftzug als Vektorpfade, Icons per Skript
+
+- **Betrifft:** SPEC 16.3, 16.4
+- **Entscheidung:** `npm run icons` (`scripts/icons.ts`) setzt „HALB“ und „WISSEN“ mit opentype.js in Bricolage Grotesque ExtraBold. Es schreibt die Pfade nach `src/ui/marke/schriftzug.ts` und erzeugt mit sharp `assets/icon.png` (1024 px, Chip auf Papier), das adaptive Android-Icon (Vordergrund mit 60 % Chip-Durchmesser, Hintergrundfarbe Papier, einfarbige Variante für Themen-Icons) und die Splash-Bilder für hell und dunkel. Dunkle und getönte iOS-Icons gibt es vorerst nicht.
+- **Begründung:** Logo und App-Icon sehen so exakt gleich aus, und das Logo hängt nicht davon ab, ob die Schrift schon geladen ist. Die OFL erlaubt, Buchstaben einer Schrift in ein Logo als Umrisse zu übernehmen.
+
+## 2026-12-19 · Pakete für Phase 1
+
+- **Betrifft:** SPEC 18.1
+- **Entscheidung:** `expo-sqlite` (~58.0.19) und `expo-haptics` (~58.0.8) per `npx expo install`, `zustand` (^5.1.0) per npm. Nur für die Entwicklung: `sharp` (^0.35.6) und `opentype.js` (^2.0.2) mit `@types/opentype.js` (^1.3.10). Gesture Handler und Skia kommen erst, wenn eine Phase sie braucht.
+- **Begründung:** Alle Pakete stehen in 18.1 oder dienen nur dem Icon-Skript. Alle werden gepflegt (letzte Veröffentlichungen 2026). Für das Icon-Skript wurde auch `@resvg/resvg-js` geprüft. Es kam seit 2024 nur noch als Vorabversion heraus, darum fiel die Wahl auf sharp. Eigene Typen für opentype.js 2 gibt es nicht, die Typen von Version 1 decken die genutzten Funktionen ab. `npm audit` meldet mittlere Lücken in css-what und glob. Beide stecken nur tief in Abhängigkeiten von Werkzeugen und dem SVG-Paket und verarbeiten keine fremden Eingaben.
 
 ## 2026-12-19 · Symbole der Säulen
 

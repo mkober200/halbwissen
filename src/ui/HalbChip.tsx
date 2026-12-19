@@ -1,102 +1,104 @@
 import { StyleSheet, View } from 'react-native';
-import Animated, { type SharedValue, useAnimatedStyle } from 'react-native-reanimated';
-import Svg, { Circle, Rect } from 'react-native-svg';
+import Animated, {
+  type SharedValue,
+  useAnimatedStyle,
+  useSharedValue,
+} from 'react-native-reanimated';
+import Svg, { Circle, Path } from 'react-native-svg';
 
+import {
+  CHIP_ANSICHT,
+  EINLAGEN_PFADE,
+  INNENLINIE_BREITE,
+  INNENLINIE_DECKKRAFT,
+  MITTE,
+  RADIUS,
+  RAND_INNEN,
+  STRICHRING,
+  STRICHRING_BREITE,
+  STRICHRING_MUSTER,
+  UMRISS_BREITE,
+} from './marke/chip';
+import { SCHRIFTZUG } from './marke/schriftzug';
 import { useTheme } from './theme';
 import { markenChip } from './tokens';
 
 type Props = {
-  /** Kantenlänge in pt. */
+  /** Durchmesser in pt. */
   groesse: number;
-  /** Füllstand von 0 (leer) bis 1 (voll). HALBWISSEN zeigt 0,5. */
-  fuellstand: SharedValue<number>;
+  /** Füllstand von 0 (ganz schwarz) bis 1 (ganz rot). Ohne Angabe: halb gefüllt. */
+  fuellstand?: SharedValue<number>;
 };
 
-const MITTE = 50;
-const RADIUS = 46;
-const INNEN = 30;
-const KANTENSTREIFEN = [0, 45, 90, 135, 180, 225, 270, 315];
+const HALB = 0.5;
+const ANSICHT = `0 0 ${CHIP_ANSICHT} ${CHIP_ANSICHT}`;
 
-/** Die Kanteneinlagen eines Pokerchips, gefüllt oder als Umriss. */
-function Kanten({ fuellung, umriss }: { fuellung: string; umriss?: string }) {
-  return KANTENSTREIFEN.map((winkel) => (
-    <Rect
-      key={winkel}
-      x={MITTE - 5}
-      y={MITTE - RADIUS}
-      width={10}
-      height={12}
-      fill={fuellung}
-      stroke={umriss}
-      strokeWidth={umriss ? 2.5 : 0}
-      strokeLinejoin="round"
-      transform={`rotate(${winkel} ${MITTE} ${MITTE})`}
-    />
-  ));
-}
-
-/** Gestrichelter Innenring, wie er auf echten Chips aufgedruckt ist. */
-function Innenring() {
-  return (
-    <Circle
-      cx={MITTE}
-      cy={MITTE}
-      r={INNEN - 5}
-      fill="none"
-      stroke={markenChip.weiss}
-      strokeWidth={2}
-      strokeDasharray="4 4"
-    />
-  );
+function Einlagen({ farbe }: { farbe: string }) {
+  return EINLAGEN_PFADE.map((d) => <Path key={d} d={d} fill={farbe} />);
 }
 
 /**
- * Das Markenzeichen: ein Pokerchip, der zur Hälfte gefüllt ist (SPEC 16.4).
- * Rot-schwarz: Der leere Teil ist schwarz mit weißen Kanteneinlagen, die Füllung
- * rot mit schwarzen. Die Füllung ist eine eigene Ebene, deren Höhe animiert wird.
+ * Das Markenzeichen: ein Pokerchip, der zur Hälfte gefüllt ist (SPEC 16.4),
+ * rot-schwarz mit Schriftzug (Variante C, DECISIONS.md). Gleiche Geometrie wie das App-Icon.
+ *
+ * Ebenen: schwarzer Chip mit weißen Einlagen, darüber die rote Füllung mit schwarzen
+ * Einlagen (Höhe animierbar), obenauf Ringe und Schriftzug.
  */
 export function HalbChip({ groesse, fuellstand }: Props) {
-  const { farben } = useTheme();
+  const { modus, farben } = useTheme();
+  const standard = useSharedValue(HALB);
+  const stand = fuellstand ?? standard;
 
   const fuellungStil = useAnimatedStyle(() => ({
-    height: groesse * Math.min(Math.max(fuellstand.value, 0), 1),
+    height: groesse * Math.min(Math.max(stand.value, 0), 1),
   }));
 
   return (
     <View style={{ width: groesse, height: groesse }}>
-      <Svg width={groesse} height={groesse} viewBox="0 0 100 100" style={StyleSheet.absoluteFill}>
+      <Svg width={groesse} height={groesse} viewBox={ANSICHT} style={StyleSheet.absoluteFill}>
         <Circle cx={MITTE} cy={MITTE} r={RADIUS} fill={markenChip.schwarz} />
-        <Kanten fuellung={markenChip.weiss} />
-        <Innenring />
+        <Einlagen farbe={markenChip.weiss} />
       </Svg>
 
       <Animated.View style={[styles.fuellung, fuellungStil]}>
-        <Svg width={groesse} height={groesse} viewBox="0 0 100 100" style={styles.unten}>
+        <Svg width={groesse} height={groesse} viewBox={ANSICHT} style={styles.unten}>
           <Circle cx={MITTE} cy={MITTE} r={RADIUS} fill={markenChip.rot} />
-          <Kanten fuellung={markenChip.schwarz} />
-          <Innenring />
+          <Einlagen farbe={markenChip.schwarz} />
         </Svg>
       </Animated.View>
 
-      {/* Umrisse in Textfarbe: im dunklen Modus hell, damit der Chip vom Hintergrund absteht. */}
-      <Svg width={groesse} height={groesse} viewBox="0 0 100 100" style={StyleSheet.absoluteFill}>
-        <Kanten fuellung="none" umriss={farben.text} />
+      <Svg width={groesse} height={groesse} viewBox={ANSICHT} style={StyleSheet.absoluteFill}>
         <Circle
           cx={MITTE}
           cy={MITTE}
-          r={INNEN}
+          r={RAND_INNEN}
           fill="none"
-          stroke={farben.text}
-          strokeWidth={2.5}
+          stroke={markenChip.weiss}
+          strokeWidth={INNENLINIE_BREITE}
+          opacity={INNENLINIE_DECKKRAFT}
         />
         <Circle
           cx={MITTE}
           cy={MITTE}
-          r={RADIUS}
+          r={STRICHRING}
           fill="none"
-          stroke={farben.text}
-          strokeWidth={3.5}
+          stroke={markenChip.weiss}
+          strokeWidth={STRICHRING_BREITE}
+          strokeDasharray={STRICHRING_MUSTER}
         />
+        <Path d={SCHRIFTZUG.halb} fill={markenChip.weiss} />
+        <Path d={SCHRIFTZUG.wissen} fill={markenChip.weiss} />
+        {/* Im dunklen Modus hebt ein heller Umriss den schwarzen Teil vom Hintergrund ab. */}
+        {modus === 'dunkel' && (
+          <Circle
+            cx={MITTE}
+            cy={MITTE}
+            r={RADIUS - UMRISS_BREITE / 2}
+            fill="none"
+            stroke={farben.text}
+            strokeWidth={UMRISS_BREITE}
+          />
+        )}
       </Svg>
     </View>
   );

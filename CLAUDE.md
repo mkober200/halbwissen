@@ -43,4 +43,5 @@ Lies vor jeder Aufgabe die betroffenen Abschnitte. Offene Entscheidungen stehen 
 - npm run lint – nur Lint (schlägt auch bei Warnungen fehl)
 - npm test – nur Tests (Jest)
 - npm run format – alle Dateien mit Prettier formatieren
+- npm run icons – Logo-Schriftzug, App-Icon und Splash-Bilder neu erzeugen
 (weitere Befehle hier ergänzen, sobald sie existieren)
