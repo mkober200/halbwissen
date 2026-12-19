@@ -13,7 +13,8 @@
     "saeulenTitel": "22 Minispiele in vier Säulen",
     "saeuleLabel": "Säule {{name}}",
     "einstellungen": "Einstellungen",
-    "spielStarten": "Spiel starten"
+    "spielStarten": "Spiel starten",
+    "anleitung": "Anleitung"
   },
   "saeule": {
     "wissen": "Wissen",
@@ -179,5 +180,57 @@
     "lobbyBeitretenText": "Mit dem 4-stelligen Code, einem QR-Code oder einem Einladungslink.",
     "bald": "Bald",
     "baldBeschriftung": "{{name}}. Noch nicht verfügbar."
+  },
+  "anleitung": {
+    "titel": "Anleitung",
+    "worum": {
+      "titel": "Worum geht's?",
+      "p1": "Jeder startet mit 1.000 Chips. Punkte gibt es für Wissen, aber auch fürs Wetten, Bluffen und Durchschauen.",
+      "p2": "Wer wenig weiß, kann trotzdem gewinnen. Am Ende gewinnt, wer die meisten Chips hat."
+    },
+    "saeulen": {
+      "titel": "22 Minispiele in vier Säulen",
+      "wissen": "Wissen & Wetten · 7 Spiele",
+      "wissenSpiele": "Schätz & Wette, Zeitstrahl, Höher oder tiefer, Top-10-Liste, Exot, Wahr oder Unsinn, Umrisse & Flaggen",
+      "bluff": "Bluff · 3 Spiele",
+      "bluffSpiele": "Erfundene Wahrheit, Wundertüte, Glaubst du mir?",
+      "soziales": "Soziales · 4 Spiele",
+      "sozialesSpiele": "Wer von uns …?, Wellenlänge, Einer Meinung, Hand aufs Herz",
+      "skill": "Skill · 8 Spiele",
+      "skillSpiele": "Reaktion, Innere Uhr, Emoji-Rätsel, Summen, Ruhige Hand, Chipturm, Merk dir das, Buchstabensalat"
+    },
+    "modi": {
+      "titel": "So spielt ihr",
+      "p1": "Ihr seid 3 bis 12 Spieler und sitzt alle im selben Raum.",
+      "p2": "Ein Handy: Es wird herumgereicht oder liegt in der Mitte. Geheimes siehst du erst, wenn du das Handy gedrückt hältst. Kein Internet nötig.",
+      "p3": "Lobby: Jeder spielt am eigenen Handy. Ihr tretet mit Code, QR-Code oder Link bei. Bis zu 100 Leute können zuschauen."
+    },
+    "ablauf": {
+      "titel": "Ablauf einer Partie",
+      "p1": "Wählt die Länge: Kurz (6 Runden, ca. 15 Min.), Normal (10 Runden, ca. 25 Min.) oder Lang (15 Runden, ca. 40 Min.).",
+      "p2": "Jede Runde ist ein Minispiel. Vorher erklärt eine Spielkarte, wie es geht. Das „?“ zeigt die Anleitung jederzeit.",
+      "p3": "Nach jeder Runde seht ihr, wer Chips gewonnen oder verloren hat, und den Zwischenstand."
+    },
+    "chips": {
+      "titel": "Chips und Einsätze",
+      "p1": "Du setzt nie mehr, als du hast. Dein Chipstand fällt nie unter 0.",
+      "p2": "Eine richtige Wette zahlt doppelt. Eine falsche kostet den Einsatz.",
+      "p3": "Rettungsring: Wer zu Beginn einer Runde 0 Chips hat, bekommt 50 Chips."
+    },
+    "joker": {
+      "titel": "Joker",
+      "p1": "Jeder bekommt zu Beginn eine Joker-Karte: Zeit halbieren, Antwort klauen, Doppelter Einsatz oder Veto.",
+      "p2": "Du setzt ihn vor einer Runde ein, einmal pro Partie. Vor dem Finale gibt es keine Joker."
+    },
+    "finale": {
+      "titel": "Finale: Alles auf eine Karte",
+      "p1": "Die letzte Runde. Setz geheim so viele Chips, wie du willst, auf eine letzte Frage.",
+      "p2": "Richtig: Einsatz verdoppelt. Falsch: Einsatz weg."
+    },
+    "ende": {
+      "titel": "Sieg und Siegerehrung",
+      "p1": "Gleichstand auf Platz 1? Dann entscheidet ein Stechen mit einer Schätzfrage.",
+      "p2": "Danach gibt es die Awards, zum Beispiel „Lügenbaron“ und „Pechvogel“, und zum Schluss das Podium."
+    }
   }
 }

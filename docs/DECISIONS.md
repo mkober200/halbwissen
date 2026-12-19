@@ -303,3 +303,9 @@ Format pro Eintrag:
 - **Ausnahme von „nur fertige Knöpfe“:** gilt nur für diesen Knopf, auf ausdrücklichen Wunsch des Nutzers.
 - **Layout:** Mit dem Knopf bekommt der Startbildschirm mehr Abstand zwischen den Teilen (32 statt 24 pt) und sitzt etwas über der Mitte. Im Intro blendet der Knopf beim Wechsel ein, damit das letzte Bild dem Startbildschirm gleicht.
 - **Grund:** Wunsch des Nutzers. Der Startbildschirm wirkte gequetscht.
+
+## 2026-12-19 – Anleitung auf dem Startbildschirm, „Spiel starten“ unten
+
+- **Entscheidung:** Rechts oben auf dem Startbildschirm steht neben dem Zahnrad ein Buch-Symbol „Anleitung“. Es öffnet eine Seite, die das Prinzip des ganzen Spiels erklärt: Worum geht's, die 22 Minispiele in vier Säulen, Spielmodi, Ablauf einer Partie, Chips und Einsätze, Joker, Finale, Sieg und Siegerehrung. Die Texte sind aus SPEC 1, 3 bis 5, 7 und 8 sowie den Entscheidungen zu Stechen, Awards und Podium zusammengefasst, mit den neuen Spielnamen (Wundertüte, Glaubst du mir?, Hand aufs Herz, Ruhige Hand, Chipturm). „Spiel starten“ steht jetzt unten am Bildschirm, gut mit dem Daumen erreichbar (ersetzt die Lage „unter den Karten“ aus dem vorigen Eintrag).
+- **Abgrenzung:** Die „Spielübersicht“ aus SPEC 10.4 (alle Spielkarten zum Stöbern) kommt weiter in Phase 7. Die Anleitung erklärt nur das Prinzip.
+- **Grund:** Wunsch des Nutzers.

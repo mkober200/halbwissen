@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect } from 'react';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import Animated, {
@@ -39,8 +39,6 @@ type Props = {
   art: 'intro' | 'fertig';
   /** Nur im Intro: Fortschritt des Wechsels zum Startbildschirm (0 bis 1). */
   wechsel?: SharedValue<number>;
-  /** Unter den Karten, z. B. „Spiel starten“. Im Intro blendet es erst beim Wechsel ein. */
-  unten?: ReactNode;
 };
 
 /**
@@ -48,12 +46,12 @@ type Props = {
  * Startbildschirm fliegt der große Chip nach oben und der Platz schließt sich. Das letzte Bild
  * des Intros gleicht so dem Startbildschirm.
  */
-export function Buehne({ art, wechsel, unten }: Props) {
+export function Buehne({ art, wechsel }: Props) {
   const { t } = useTranslation();
   const reduziert = useBewegungReduziert();
   const intro = art === 'intro';
-  /** Abstand zwischen den Teilen; mit „Spiel starten“ etwas mehr Luft. */
-  const luecke = unten !== undefined ? abstand.xl : abstand.l;
+  /** Abstand zwischen den Teilen. */
+  const luecke = abstand.xl;
   /** Platz, den der große Chip samt Abstand im Intro einnimmt. */
   const chipPlatz = BUEHNE_CHIP + luecke;
 
@@ -98,14 +96,11 @@ export function Buehne({ art, wechsel, unten }: Props) {
     transform: [{ translateY: reduziert ? 0 : (1 - slogan.value) * 12 }],
   }));
   const titelStil = useAnimatedStyle(() => ({ opacity: titel.value }));
-  const untenStil = useAnimatedStyle(() => ({
-    opacity: interpolate(wechsel?.value ?? 0, [0.35, 1], [0, 1], 'clamp'),
-  }));
 
   const ablauf: FaecherAblauf = intro ? 'austeilenUndAufdecken' : 'stehend';
 
   return (
-    <View style={[styles.buehne, unten !== undefined && styles.mitKnopf]}>
+    <View style={styles.buehne}>
       {intro ? (
         <Animated.View style={[styles.platz, { marginBottom: -luecke }, platzStil]}>
           <Animated.View
@@ -131,20 +126,6 @@ export function Buehne({ art, wechsel, unten }: Props) {
         </Animated.View>
         <Kartenfaecher verzoegerung={INTRO_ZEIT.karten} ablauf={ablauf} />
       </View>
-      {unten !== undefined &&
-        (intro ? (
-          // Im Intro nur ein Bild des Knopfs, damit das letzte Bild dem Startbildschirm gleicht.
-          <Animated.View
-            style={[styles.unten, untenStil]}
-            pointerEvents="none"
-            accessibilityElementsHidden
-            importantForAccessibility="no-hide-descendants"
-          >
-            {unten}
-          </Animated.View>
-        ) : (
-          <View style={styles.unten}>{unten}</View>
-        ))}
     </View>
   );
 }
@@ -152,13 +133,8 @@ export function Buehne({ art, wechsel, unten }: Props) {
 const styles = StyleSheet.create({
   buehne: {
     alignItems: 'center',
-    gap: abstand.l,
+    gap: abstand.xl, // = luecke, etwas Luft, damit nichts gequetscht wirkt
     width: '100%',
-  },
-  /** Mit „Spiel starten“: mehr Luft und etwas über der Mitte, damit nichts gequetscht wirkt. */
-  mitKnopf: {
-    gap: abstand.xl, // = luecke
-    paddingBottom: abstand.xxl * 2,
   },
   /** Enthält den großen Chip; der Abstand zum Slogan steckt in der Höhe (chipPlatz). */
   platz: {
@@ -172,9 +148,5 @@ const styles = StyleSheet.create({
     gap: abstand.m,
     width: '100%',
     marginTop: abstand.s,
-  },
-  unten: {
-    width: '100%',
-    marginTop: abstand.m,
   },
 });

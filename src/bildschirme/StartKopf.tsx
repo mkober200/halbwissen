@@ -1,6 +1,8 @@
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet } from 'react-native';
+import type { Icon } from 'phosphor-react-native';
+import type { ReactNode } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { interpolate, type SharedValue, useAnimatedStyle } from 'react-native-reanimated';
 
 import { HalbChip } from '@/ui/HalbChip';
@@ -49,39 +51,69 @@ export function StartLogo({ wechsel }: Props) {
   );
 }
 
-/** Zahnrad rechts oben auf dem Startbildschirm (DECISIONS.md: Einstellungen oben rechts). */
-export function EinstellungenKnopf() {
-  const { t } = useTranslation();
+/** Ein Symbol-Knopf in der Kopfzeile, 48 pt Tippfläche. */
+function KopfKnopf({
+  symbol: Symbol,
+  beschriftung,
+  ziel,
+  testID,
+}: {
+  symbol: Icon;
+  beschriftung: string;
+  ziel: '/anleitung' | '/einstellungen';
+  testID: string;
+}) {
   const { farben } = useTheme();
-  const Zahnrad = symbol.einstellungen;
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={t('start.einstellungen')}
-      onPress={() => router.push('/einstellungen')}
+      accessibilityLabel={beschriftung}
+      onPress={() => router.push(ziel)}
       style={({ pressed }) => [styles.knopf, pressed && styles.gedrueckt]}
-      testID="start-einstellungen"
+      testID={testID}
     >
-      <Zahnrad size={30} color={farben.text} weight={SYMBOL_GEWICHT} />
+      <Symbol size={30} color={farben.text} weight={SYMBOL_GEWICHT} />
     </Pressable>
   );
 }
 
-/** Im Intro: dasselbe Zahnrad nur als Bild, es blendet beim Wechsel ein. Nicht bedienbar. */
-export function EinstellungenVorschau({ wechsel }: Required<Props>) {
-  const { farben } = useTheme();
-  const Zahnrad = symbol.einstellungen;
+/** Rechts oben: Anleitung und Einstellungen (DECISIONS.md). */
+export function KopfKnoepfe() {
+  const { t } = useTranslation();
+  return (
+    <View style={styles.knoepfe}>
+      <KopfKnopf
+        symbol={symbol.anleitung}
+        beschriftung={t('start.anleitung')}
+        ziel="/anleitung"
+        testID="start-anleitung"
+      />
+      <KopfKnopf
+        symbol={symbol.einstellungen}
+        beschriftung={t('start.einstellungen')}
+        ziel="/einstellungen"
+        testID="start-einstellungen"
+      />
+    </View>
+  );
+}
+
+/**
+ * Im Intro: Kopf-Knöpfe und „Spiel starten“ nur als Bild. Sie blenden beim Wechsel ein,
+ * damit das letzte Bild des Intros dem Startbildschirm gleicht. Nicht bedienbar.
+ */
+export function IntroVorschau({ wechsel, children }: Required<Props> & { children: ReactNode }) {
   const stil = useAnimatedStyle(() => ({
     opacity: interpolate(wechsel.value, [AB, 1], [0, 1], 'clamp'),
   }));
   return (
     <Animated.View
-      style={[styles.knopf, stil]}
+      style={stil}
       pointerEvents="none"
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
-      <Zahnrad size={30} color={farben.text} weight={SYMBOL_GEWICHT} />
+      {children}
     </Animated.View>
   );
 }
@@ -102,6 +134,7 @@ export function SpielStartenKnopf() {
 
 const styles = StyleSheet.create({
   spielen: { alignSelf: 'stretch' },
+  knoepfe: { flexDirection: 'row', gap: abstand.xs },
   logo: {
     flexDirection: 'row',
     alignItems: 'center',

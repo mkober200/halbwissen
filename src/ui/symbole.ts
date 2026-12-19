@@ -53,6 +53,9 @@ const { DevicesIcon } = require('phosphor-react-native/src/icons/Devices') as {
 };
 const { QrCodeIcon } = require('phosphor-react-native/src/icons/QrCode') as { QrCodeIcon: Icon };
 const { PlayIcon } = require('phosphor-react-native/src/icons/Play') as { PlayIcon: Icon };
+const { BookOpenTextIcon } = require('phosphor-react-native/src/icons/BookOpenText') as {
+  BookOpenTextIcon: Icon;
+};
 /* eslint-enable @typescript-eslint/no-require-imports */
 
 /** Jede Säule hat ein festes Symbol, damit sie nie nur an der Farbe erkennbar ist (SPEC 16.2). */
@@ -78,6 +81,7 @@ export const symbol = {
   geraete: DevicesIcon,
   qrCode: QrCodeIcon,
   spielen: PlayIcon,
+  anleitung: BookOpenTextIcon,
 } as const satisfies Record<string, Icon>;
 
 /** Einheitliche Strichstärke aller Bedien-Symbole (SPEC 16.4). */

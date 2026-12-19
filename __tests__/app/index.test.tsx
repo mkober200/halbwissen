@@ -92,5 +92,7 @@ describe('Startbildschirm', () => {
     expect(mockRouter.push).toHaveBeenCalledWith('/einstellungen');
     await fireEvent.press(screen.getByText('Spiel starten'));
     expect(mockRouter.push).toHaveBeenCalledWith('/spielen');
+    await fireEvent.press(screen.getByLabelText('Anleitung'));
+    expect(mockRouter.push).toHaveBeenCalledWith('/anleitung');
   });
 });
