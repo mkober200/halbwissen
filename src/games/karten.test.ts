@@ -1,0 +1,44 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import de from '../i18n/de.json';
+import { KARTEN } from './karten';
+
+const SPEC = readFileSync(join(__dirname, '../../docs/SPEC.md'), 'utf8');
+
+/** Liest die Spielkarte eines Abschnitts aus der SPEC. */
+function karteAusSpec(ueberschrift: string) {
+  const start = SPEC.indexOf(ueberschrift);
+  expect(start).toBeGreaterThanOrEqual(0);
+  const abschnitt = SPEC.slice(start, SPEC.indexOf('\n---', start));
+  const zeile = (prefix: string) =>
+    abschnitt
+      .split('\n')
+      .find((z) => z.startsWith(`- ${prefix}`))
+      ?.slice(`- ${prefix}`.length)
+      .trim();
+  const schritte = zeile('1. ') ? `1. ${zeile('1. ')}` : '';
+  return {
+    prinzip: zeile('Prinzip: '),
+    schritte: schritte.split(/ ?\d\. /).filter(Boolean),
+    chips: zeile('Chips: '),
+  };
+}
+
+const ABSCHNITTE = {
+  schaetzWette: '### 6.1 Schätz & Wette',
+  werVonUns: '### 6.11 Wer von uns …?',
+  innereUhr: '### 6.16 Innere Uhr',
+  finale: '## 7. Finale: Alles auf eine Karte',
+} as const;
+
+describe('Spielkarten-Texte (SPEC 10.1: exakt wie in Abschnitt 6 und 7)', () => {
+  it.each(Object.entries(ABSCHNITTE))('%s', (id, ueberschrift) => {
+    const texte = de.spiele[id as keyof typeof ABSCHNITTE];
+    const spec = karteAusSpec(ueberschrift);
+    expect(texte.prinzip).toBe(spec.prinzip);
+    expect([texte.schritt1, texte.schritt2, texte.schritt3]).toEqual(spec.schritte);
+    expect(texte.chips).toBe(spec.chips);
+    expect(KARTEN[id as keyof typeof KARTEN].name).toBe(`spiele.${id}.name`);
+  });
+});

@@ -135,6 +135,22 @@
     "schritt": "Schritt {{nummer}}"
   },
   "spiele": {
+    "schaetzWette": {
+      "name": "Schätz & Wette",
+      "prinzip": "Schätz eine Zahl und wette, wer am nächsten dran ist.",
+      "schritt1": "Frage lesen, Zahl geheim eingeben.",
+      "schritt2": "Alle Schätzungen werden gezeigt.",
+      "schritt3": "Setz Chips auf die Schätzung, die am nächsten dran ist.",
+      "chips": "Richtige Wette zahlt doppelt, beste Schätzung +100."
+    },
+    "werVonUns": {
+      "name": "Wer von uns …?",
+      "prinzip": "Wer aus der Runde passt am besten?",
+      "schritt1": "Frage lesen.",
+      "schritt2": "Stimm geheim für jemanden.",
+      "schritt3": "Tipp, wer die meisten Stimmen bekommt.",
+      "chips": "Richtiger Tipp +100."
+    },
     "innereUhr": {
       "name": "Innere Uhr",
       "prinzip": "Stopp genau nach der genannten Zeit, ohne Uhr.",
@@ -142,6 +158,14 @@
       "schritt2": "Die Uhr verschwindet.",
       "schritt3": "Stopp tippen, wenn die Zeit um ist.",
       "chips": "Am nächsten dran +150."
+    },
+    "finale": {
+      "name": "Alles auf eine Karte",
+      "prinzip": "Setz so viel du willst auf eine letzte Frage.",
+      "schritt1": "Das Thema der Frage erscheint.",
+      "schritt2": "Geheim beliebig viele Chips setzen.",
+      "schritt3": "Frage beantworten.",
+      "chips": "Richtig: Einsatz verdoppelt. Falsch: Einsatz weg."
     }
   },
   "avatar": {

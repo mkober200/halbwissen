@@ -368,3 +368,15 @@ Format pro Eintrag:
 
   Eine Version mit 100 Partien läuft als Test in `npm run check` mit.
 - **Begründung:** Die vollen 1.000 Partien dauern nur rund 2 Sekunden, für jeden Commit reichen aber 100. So fällt ein Hänger sofort auf.
+
+## 2026-12-19 · „Zahlt doppelt“ heißt: Einsatz zurück plus gleich viel dazu
+
+- **Betrifft:** SPEC 6.1 (Schätz & Wette), 7 (Finale), alle Wetten
+- **Entscheidung:** Eine richtige Wette bringt + Einsatz (wer 100 setzt, hat danach 100 mehr). Eine falsche Wette kostet − Einsatz. So steht es in SPEC 7 („Richtig: Einsatz verdoppelt“, Wertung „Richtig: + Einsatz“). Schätz & Wette rechnet genauso. Die Rechnung steht einmal in `wettErgebnis()` in `src/engine/scoring.ts`.
+- **Begründung:** Die Spielkarte in 6.1 sagt nur „zahlt doppelt“. SPEC 7 legt dieselbe Formulierung eindeutig als + Einsatz fest. Gleiche Wörter sollen in allen Spielen gleich rechnen.
+
+## 2026-12-19 · Spielkarten-Texte werden gegen die SPEC getestet
+
+- **Betrifft:** SPEC 10.1
+- **Entscheidung:** Ein Test liest die Spielkarten (Prinzip, drei Schritte, Chips) direkt aus `docs/SPEC.md` und vergleicht sie mit `src/i18n/de.json`. Ändert sich die SPEC, schlägt `npm run check` fehl, bis die Texte nachgezogen sind. Den Namen der Finalrunde („Alles auf eine Karte“) nimmt die Karte aus der Überschrift von SPEC 7.
+- **Begründung:** SPEC 10.1 verlangt die Texte „exakt“. Ein Test hält das dauerhaft ein.

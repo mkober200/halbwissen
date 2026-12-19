@@ -1,0 +1,27 @@
+/**
+ * Spielkarten (SPEC 10.1): Die Texte stehen exakt wie in SPEC 6 und 7 in `src/i18n/de.json`
+ * unter `spiele.<id>`. Hier stehen nur die Schlüssel, damit die Typprüfung sie kennt.
+ */
+import type { RundenId } from '../engine/partie';
+
+type Schluessel = 'name' | 'prinzip' | 'schritt1' | 'schritt2' | 'schritt3' | 'chips';
+
+export type KartenSchluessel = Record<Schluessel, `spiele.${RundenId}.${Schluessel}`>;
+
+function schluesselFuer<Id extends RundenId>(id: Id) {
+  return {
+    name: `spiele.${id}.name`,
+    prinzip: `spiele.${id}.prinzip`,
+    schritt1: `spiele.${id}.schritt1`,
+    schritt2: `spiele.${id}.schritt2`,
+    schritt3: `spiele.${id}.schritt3`,
+    chips: `spiele.${id}.chips`,
+  } as const satisfies KartenSchluessel;
+}
+
+export const KARTEN = {
+  schaetzWette: schluesselFuer('schaetzWette'),
+  werVonUns: schluesselFuer('werVonUns'),
+  innereUhr: schluesselFuer('innereUhr'),
+  finale: schluesselFuer('finale'),
+} as const satisfies Record<RundenId, KartenSchluessel>;
