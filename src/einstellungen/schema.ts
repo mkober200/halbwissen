@@ -5,7 +5,7 @@ import { ALTERSSTUFEN } from '../content/schema';
 /** Höchstlänge eines Spielernamens (DECISIONS.md). */
 export const NAME_MAX_ZEICHEN = 16;
 /** 24 Figuren in je 6 Farben (SPEC 16.4). */
-export const AVATAR_FIGUREN = 24;
+export const AVATAR_FIGUREN = 12;
 export const AVATAR_FARBEN = 6;
 
 export const SCHRIFTGROESSEN = ['system', 'gross'] as const;
