@@ -203,3 +203,42 @@ Format pro Eintrag:
   Ein Award wird nur vergeben, wenn passende Spiele vorkamen und der Wert über 0 liegt. Jeder Spieler bekommt höchstens einen Award, bei Gleichstand gewinnt der höhere Chipstand. Nicht jeder Spieler bekommt einen Award. „Gute Seele“ entfällt. Was genau in Lügenbaron und Schnellster Daumen zählt, wird mit den neuen Spielen festgelegt.
 
 - **Begründung:** Der Nutzer wünscht wenige, starke Kategorien statt 18.
+
+## 2026-12-19 · Neues Spiel „Wundertüte“ statt „Einer hat keine Ahnung“
+
+- **Betrifft:** SPEC 6.9, 10.3, 12, 17.2 (Änderung der Spec auf Wunsch des Nutzers)
+- **Entscheidung:** 6.9 wird ersetzt durch „Wundertüte“ (Bluff · ab 3 · langsam: nein).
+  - Spielkarte: Prinzip „Was ist in der Tüte? Zwei von euch wissen es.“ Schritte: 1. Schau geheim auf deinen Hinweis. 2. Versteigert die Tüte laut. 3. Wer am meisten bietet, zahlt und bekommt den Inhalt. Chips: Inhalt zwischen 0 und 500. Zahlt der Käufer mehr, als drin ist, bekommen die Wissenden je +100.
+  - Ablauf: 3 Tüten pro Auftritt. Zwei zufällige Spieler sehen den Inhalt, alle anderen sehen „Kein Hinweis“. Jeder schaut nach (Ein Handy: reihum über den Weitergabe-Screen, nur ansehen), damit niemand weiß, wer Bescheid weiß. Danach offene Versteigerung in 50er-Schritten. Nach jedem Gebot läuft ein kurzer Countdown. Der Höchstbietende zahlt sein Gebot an die Bank und bekommt den Inhalt. Gebote sind auf den eigenen Chipstand begrenzt (SPEC 5).
+  - Inhalt: keiner nötig, die Werte erzeugt die App.
+  - Genaue Zeiten, Countdown-Länge und Sonderfälle werden beim Bau des Spiels festgelegt.
+  - Mit „Einer hat keine Ahnung“ entfallen die Demo dafür (10.3) und der Ausschluss in der einfachen Team-Variante (12).
+- **Begründung:** Wunsch des Nutzers. Bluff am Tisch und Chips setzen in einem Spiel.
+
+## 2026-12-19 · Neues Spiel „Ruhige Hand“ statt „Montagsmaler“
+
+- **Betrifft:** SPEC 6.19, 17.2, 18.6 (Änderung der Spec auf Wunsch des Nutzers)
+- **Entscheidung:** 6.19 wird ersetzt durch „Ruhige Hand“ (Skill · ab 3 · langsam: nein).
+  - Spielkarte: Prinzip „Halte den Chip im Ziel, nur durch Neigen.“ Schritte: 1. Handy flach halten. 2. Durch Neigen den Chip im wandernden Ziel halten. 3. Wer am längsten drin bleibt, gewinnt. Chips: Bester +150, Zweiter +50.
+  - Ablauf: Jeder ist 10 Sekunden dran. Ein Handy: reihum, die anderen schauen zu. Lobby: alle gleichzeitig auf dem eigenen Handy.
+  - Braucht den Bewegungssensor des Handys. Das Paket dafür wird in der Phase gewählt, in der das Spiel gebaut wird.
+  - Mit „Montagsmaler“ entfallen das Live-Zeichnen in der Lobby (18.6) und der Tag `malbar`.
+- **Begründung:** Wunsch des Nutzers.
+
+## 2026-12-19 · Stechen statt geteiltem Sieg
+
+- **Betrifft:** SPEC 4.5 (Änderung der Spec auf Wunsch des Nutzers)
+- **Entscheidung:** Haben nach dem Finale mehrere Spieler den gleichen Chipstand auf Platz 1, gibt es ein Stechen: Ein „Gegen“-Bildschirm zeigt die Beteiligten, dann schätzen alle geheim dieselbe Zahl (Schätzfrage, noch nicht gesehen). Wer näher dran ist, gewinnt. Bei gleichem Abstand gewinnt in der Lobby, wer schneller getippt hat, im Ein-Handy-Modus folgt eine neue Frage. Bei Gleichstand auf den Plätzen 2 bis 5 entscheidet automatisch, wer vor dem Finale mehr Chips hatte. Die Chipstände ändern sich durch das Stechen nicht.
+- **Begründung:** Der Nutzer möchte kein Unentschieden.
+
+## 2026-12-19 · Siegerehrung mit Podium
+
+- **Betrifft:** SPEC 4.5, 9 (Änderung der Spec auf Wunsch des Nutzers)
+- **Entscheidung:** Reihenfolge am Ende: Finale, falls nötig Stechen, die 5 Awards, dann das Podium. Das Podium besteht aus drei Chipstapeln. Platz 3, dann Platz 2, dann nach längerer Pause Platz 1 werden aufgedeckt: Der Stapel wächst, der Avatar landet oben, Name und Chips erscheinen. Bei Platz 1 regnet es Chips. Danach erscheinen Platz 4 und 5 darunter als kleinere Karten. Ab Platz 6 zeigt ein Knopf die ganze Rangliste. Dauer etwa 12 Sekunden, ein Tipp überspringt. Mit „Bewegung reduzieren“ nur Überblendungen. In der Lobby läuft es auf allen Handys gleichzeitig. Mit Teams stehen Teams auf dem Podium.
+- **Begründung:** Wunsch des Nutzers: Siegerehrung wie bei bekannten Quiz-Apps, als Höhepunkt am Ende.
+
+## 2026-12-19 · Avatare: „Die Stammtisch-Bande“, 12 Figuren
+
+- **Betrifft:** SPEC 16.4, 15.1 (Änderung der Spec auf Wunsch des Nutzers)
+- **Entscheidung:** Statt 24 einfacher Figuren gibt es 12 eigene Figuren im Cartoon-Stil: Tiere und Fantasiewesen mit großen Augen, Charakter und einem Requisit vom Spieleabend (zum Beispiel Waschbär mit Pokerschirm, Pinguin als Croupier). Dicker Tinten-Umriss, flache Farben mit einer Schattenseite, keine Verläufe. Köpfe, Ohren und Hüte dürfen oben aus dem Kreis ragen. Die Figur hat feste Farben, die Hintergrundfarbe des Kreises wählt man aus den 6 Spielerfarben.
+- **Begründung:** Der Nutzer wünscht Figuren im Stil bekannter Quiz-Apps, aber nicht nach KI aussehend. Die Figuren sind eigene Entwürfe.
