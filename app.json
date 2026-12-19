@@ -35,6 +35,18 @@
       ],
       "expo-font",
       "expo-localization"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "2cda914a-918c-41d0-b5ec-3834059dd811"
+      }
+    },
+    "owner": "bobabax",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/2cda914a-918c-41d0-b5ec-3834059dd811"
+    }
   }
 }

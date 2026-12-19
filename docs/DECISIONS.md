@@ -107,7 +107,7 @@ Format pro Eintrag:
 ## 2026-12-19 · Gerätetest über EAS Update und Expo Go
 
 - **Betrifft:** SPEC 19, 20
-- **Entscheidung:** Zum Testen veröffentlicht Claude Code die App mit `eas update`. Der Nutzer öffnet sie in Expo Go per QR-Code.
+- **Entscheidung:** Zum Testen veröffentlicht Claude Code die App mit `eas update` auf dem EAS-Branch `preview`. Der Nutzer öffnet sie in Expo Go per QR-Code. Das Expo-Projekt ist `@bobabax/halbwissen`. `expo-updates` ist installiert, `runtimeVersion` folgt der App-Version (`appVersion`, Standard von eas-cli, von Expo Go ab SDK 49 unterstützt). Das Expo-Token liegt nur als Netzwerk-Schlüssel der Cloud-Umgebung vor, nie im Code.
 - **Begründung:** Die Entwicklung läuft in einer Cloud-Umgebung, ein lokaler Dev-Server ist vom Handy aus nicht erreichbar. Der Nutzer braucht so keine eigene Entwicklungsumgebung.
 
 ## 2026-12-19 · Arbeiten direkt auf `main`
