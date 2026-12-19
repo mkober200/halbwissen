@@ -1,0 +1,129 @@
+/**
+ * Design-Tokens (SPEC 16). Reines TypeScript ohne React-Native-Imports,
+ * damit auch Node-Skripte (z. B. die Kontrast-Prüfung) sie lesen können.
+ */
+import type { Saeule } from '../engine/saeulen';
+
+export type Modus = 'hell' | 'dunkel';
+
+export type Farben = {
+  hintergrund: string;
+  flaeche: string;
+  text: string;
+  textGedaempft: string;
+  linien: string;
+  akzent: string;
+  chips: string;
+  richtig: string;
+  falsch: string;
+  saeule: Record<Saeule, string>;
+};
+
+/** SPEC 16.2. „dunkel“ ist das Schema „Abend“. */
+export const farben: Record<Modus, Farben> = {
+  hell: {
+    hintergrund: '#F5F0E6',
+    flaeche: '#FFFDF8',
+    text: '#1B1A1F',
+    textGedaempft: '#6B6670',
+    linien: '#E3DCCD',
+    akzent: '#E5533C',
+    chips: '#E3B23C',
+    richtig: '#2F9E5B',
+    falsch: '#D64545',
+    saeule: {
+      wissen: '#2E6BD9',
+      bluff: '#7B4CC7',
+      soziales: '#E0607E',
+      skill: '#1D9A6C',
+    },
+  },
+  dunkel: {
+    hintergrund: '#141318',
+    flaeche: '#1F1D24',
+    text: '#F5F0E6',
+    textGedaempft: '#A39FAA',
+    linien: '#2E2B34',
+    akzent: '#E5533C',
+    chips: '#E3B23C',
+    richtig: '#3DB36C',
+    falsch: '#E06060',
+    saeule: {
+      wissen: '#4A82E6',
+      bluff: '#9268D6',
+      soziales: '#E8798F',
+      skill: '#2DB383',
+    },
+  },
+};
+
+/** Abstände im 4/8-Raster (SPEC 16.6). */
+export const abstand = {
+  xs: 4,
+  s: 8,
+  m: 16,
+  l: 24,
+  xl: 32,
+  xxl: 48,
+} as const;
+
+/** Eckenradien. Karten sehen aus wie echte Spielkarten (SPEC 16.1). */
+export const radius = {
+  klein: 8,
+  karte: 16,
+} as const;
+
+/** Leichter Kartenschatten (SPEC 16.1). Im dunklen Schema trägt die Linie die Kante. */
+export const schatten = {
+  karte: {
+    shadowColor: '#1B1A1F',
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
+  },
+} as const;
+
+/** Mindestgröße jeder Tippfläche in pt (SPEC 16.6). */
+export const TIPPFLAECHE_MIN = 48;
+
+/**
+ * Schriftfamilien (SPEC 16.3). Die Namen sind die Schlüssel, unter denen
+ * app/_layout.tsx die Schriften mit useFonts lädt.
+ */
+export const schriftfamilie = {
+  titelExtra: 'BricolageGrotesque_800ExtraBold',
+  titel: 'BricolageGrotesque_700Bold',
+  text: 'AtkinsonHyperlegible_400Regular',
+  textFett: 'AtkinsonHyperlegible_700Bold',
+} as const;
+
+/** Schriftgrößen in pt. Fließtext mind. 17, nie unter 15, Prinzip-Satz 24–28 (SPEC 16.3). */
+export const schriftgroesse = {
+  minimum: 15,
+  text: 17,
+  ueberschrift: 22,
+  prinzip: 26,
+  titel: 34,
+  logo: 44,
+} as const;
+
+/** Zeilenhöhe als Faktor der Schriftgröße. */
+export const zeilenhoehe = {
+  titel: 1.1,
+  text: 1.4,
+} as const;
+
+/**
+ * Gleich breite Ziffern für Chips, Timer und Ergebnisse (SPEC 16.3).
+ * Beide Schriften enthalten das OpenType-Feature „tnum“, ihre Standardziffern sind aber proportional.
+ */
+export const ziffernTabellarisch = { fontVariant: ['tabular-nums'] } as const;
+
+/** Animationsdauern in ms (SPEC 16.5). */
+export const bewegung = {
+  kurz: 150,
+  normal: 200,
+  lang: 250,
+  spannungspause: 1500,
+} as const;

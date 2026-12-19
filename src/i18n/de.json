@@ -1,0 +1,16 @@
+{
+  "app": {
+    "name": "HALBWISSEN",
+    "slogan": "Das Partyspiel für alle, die von allem ein bisschen Ahnung haben."
+  },
+  "start": {
+    "saeulenTitel": "22 Minispiele in vier Säulen",
+    "chips": "Jeder startet mit 1.000 Chips. Wissen, Bluffen und Wetten bringen mehr."
+  },
+  "saeule": {
+    "wissen": "Wissen",
+    "bluff": "Bluff",
+    "soziales": "Soziales",
+    "skill": "Skill"
+  }
+}

@@ -1,0 +1,50 @@
+import '@/i18n';
+
+import { AtkinsonHyperlegible_400Regular } from '@expo-google-fonts/atkinson-hyperlegible/400Regular';
+import { AtkinsonHyperlegible_700Bold } from '@expo-google-fonts/atkinson-hyperlegible/700Bold';
+import { BricolageGrotesque_700Bold } from '@expo-google-fonts/bricolage-grotesque/700Bold';
+import { BricolageGrotesque_800ExtraBold } from '@expo-google-fonts/bricolage-grotesque/800ExtraBold';
+import { useFonts } from 'expo-font';
+import { Stack } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
+import * as SystemUI from 'expo-system-ui';
+import { useEffect } from 'react';
+
+import { useTheme } from '@/ui/theme';
+import { schriftfamilie } from '@/ui/tokens';
+
+void SplashScreen.preventAutoHideAsync();
+
+export default function RootLayout() {
+  const [schriftenGeladen, schriftFehler] = useFonts({
+    [schriftfamilie.titelExtra]: BricolageGrotesque_800ExtraBold,
+    [schriftfamilie.titel]: BricolageGrotesque_700Bold,
+    [schriftfamilie.text]: AtkinsonHyperlegible_400Regular,
+    [schriftfamilie.textFett]: AtkinsonHyperlegible_700Bold,
+  });
+  const { farben } = useTheme();
+  const bereit = schriftenGeladen || schriftFehler !== null;
+
+  useEffect(() => {
+    if (bereit) void SplashScreen.hideAsync();
+  }, [bereit]);
+
+  useEffect(() => {
+    void SystemUI.setBackgroundColorAsync(farben.hintergrund);
+  }, [farben.hintergrund]);
+
+  if (!bereit) return null;
+
+  return (
+    <>
+      <StatusBar style="auto" />
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: farben.hintergrund },
+        }}
+      />
+    </>
+  );
+}

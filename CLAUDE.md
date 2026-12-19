@@ -1,0 +1,46 @@
+# HALBWISSEN
+
+Partyspiel für iOS und Android. 22 Minispiele in 4 Säulen (Wissen, Bluff, Soziales, Skill),
+Chips als Punkte, Finale mit freiem Einsatz. Modi: Ein Handy (3–12 Spieler) und
+Lobby (3–12 Spieler + bis 100 Zuschauer). Alle Spieler sind im selben Raum.
+
+Die vollständige Spezifikation steht in docs/SPEC.md. Sie ist die einzige Quelle der Wahrheit.
+Lies vor jeder Aufgabe die betroffenen Abschnitte. Offene Entscheidungen stehen in docs/DECISIONS.md.
+
+## Stack
+- React Native + Expo (aktuelles SDK), TypeScript strict, expo-router
+- Supabase (Realtime, Postgres, Edge Functions, Storage), Region EU, anonyme Anmeldung
+- expo-sqlite für lokale Daten, zod für Schemas, i18next für Texte
+- Expo-Pakete immer mit `npx expo install` installieren
+
+## Architektur
+- Spiellogik liegt rein in /src/engine und /src/games/<id>/logic.ts, ohne React-Native-Imports.
+- Engine = deterministischer Zustandsautomat mit Seed. Gleiche Logik für Ein Handy und Lobby.
+- Lobby ist host-autoritativ. Geheime Infos nur über private Kanäle, nie im öffentlichen Zustand.
+- Alle Punktwerte in /src/engine/scoring.ts.
+- Inhalte nie im Code, immer aus /content; jeder Eintrag hat eine stabile ID.
+- Alle UI-Texte über /src/i18n, nie fest im Code.
+- /src/entitlements gibt in Version 1 immer "alles freigeschaltet" zurück. Keine Zahlungs-, Werbe- oder Tracking-SDKs.
+
+## Design
+- Leitidee "Spieleabend am Küchentisch", Tokens aus /src/ui/tokens.ts (SPEC 16).
+- Schriften: Bricolage Grotesque (Überschriften), Atkinson Hyperlegible (Text).
+- Kein KI-Look: keine Verläufe in Lila/Blau, kein Glas-Effekt, keine Funkel-Symbole, keine Emojis als Bedienelemente.
+- Eine Hauptaktion pro Bildschirm, Tippflächen mind. 48 pt, Kontrast WCAG AA.
+
+## Arbeitsweise
+- Phase für Phase nach SPEC 20. Vor jeder Phase Plan zeigen und Freigabe abwarten.
+- Nach jedem funktionierenden Schritt committen. Vor jedem Commit `npm run check`.
+- Für jede Wertung und jeden Zustandsübergang Unit-Tests schreiben.
+- Nichts erfinden, was nicht in der SPEC steht. Bei Unklarheit fragen und in DECISIONS.md festhalten.
+- Keine geheimen Schlüssel in Code oder Git. Nur .env (in .gitignore).
+- Der Nutzer programmiert nicht selbst: Befehle, die er ausführen muss, Schritt für Schritt auf Deutsch erklären.
+
+## Befehle
+- npm run check – Typprüfung, Lint, Tests, Inhaltsprüfung
+- npm run content:validate – Inhalte gegen Schemas prüfen
+- npm run typecheck – nur Typprüfung
+- npm run lint – nur Lint (schlägt auch bei Warnungen fehl)
+- npm test – nur Tests (Jest)
+- npm run format – alle Dateien mit Prettier formatieren
+(weitere Befehle hier ergänzen, sobald sie existieren)

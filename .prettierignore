@@ -1,0 +1,8 @@
+node_modules/
+.expo/
+dist/
+ios/
+android/
+docs/SPEC.md
+CLAUDE.md
+package-lock.json
