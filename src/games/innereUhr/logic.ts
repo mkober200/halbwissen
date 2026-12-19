@@ -23,8 +23,11 @@ import {
 import { TIMER_MS } from '../../engine/timer';
 import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
 
-/** Mögliche Zielzeiten in Sekunden (SPEC 6.16). */
-export const ZIELZEITEN = [7, 10, 12, 15] as const;
+/**
+ * Mögliche Zielzeiten in Sekunden: jede ganze Zahl von 5 bis 19, gerade und ungerade
+ * (statt 7, 10, 12, 15 aus SPEC 6.16, DECISIONS.md).
+ */
+export const ZIELZEITEN: readonly number[] = Array.from({ length: 15 }, (_, i) => i + 5);
 
 /** Längste Messung, die zählt. Länger gilt als keine Eingabe. */
 export const MESSUNG_MAX_MS = 60_000;
@@ -118,7 +121,8 @@ export const innereUhr: Minispiel<InnereUhrZustand, InnereUhrAktion> = {
     const anzahl = durchgaenge(kontext.spieler.length, kontext.modus);
     return {
       teilnehmer: kontext.spieler.map((s) => s.id),
-      zielzeiten: Array.from({ length: anzahl }, () => zufall.waehle(ZIELZEITEN)),
+      // Jeder Durchgang hat eine andere Zielzeit.
+      zielzeiten: zufall.mischen(ZIELZEITEN).slice(0, anzahl),
       index: 0,
       schritt: 'messen',
       messungen: {},

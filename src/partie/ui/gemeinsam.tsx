@@ -199,12 +199,26 @@ type WahlProps = {
   gesperrt?: ReadonlySet<SpielerId>;
   /** Text unter dem Namen, z. B. die Schätzung. */
   zusatz?: (s: Spieler) => string | undefined;
-  /** Kleine Kacheln nebeneinander statt einer langen Liste: passt auch mit 12 Spielern. */
+  /** Kacheln passen sich der Spielerzahl an (1, 2 oder 3 Spalten): passt auch mit 12 Spielern. */
   raster?: boolean;
   testID?: string;
 };
 
-/** Einen Spieler wählen, als große Kacheln mit Avatar (Abstimmen, Wetten). */
+/**
+ * Wie viele Spalten die Spieler-Kacheln bekommen: wenige Spieler groß untereinander, viele
+ * kleiner nebeneinander, damit nie gescrollt werden muss (DECISIONS.md).
+ */
+export function spaltenFuer(anzahl: number, kurz: boolean): 1 | 2 | 3 {
+  if (anzahl <= 3) return 1;
+  if (anzahl <= 4) return kurz ? 2 : 1;
+  if (anzahl <= 8) return 2;
+  return 3;
+}
+
+const SPALTEN_BREITE = { 1: '100%', 2: '50%', 3: '33.333%' } as const;
+const SPALTEN_AVATAR = { 1: 40, 2: 32, 3: 28 } as const;
+
+/** Einen Spieler wählen, als Kacheln mit Avatar (Abstimmen, Wetten). */
 export function SpielerWahl({
   spieler,
   gewaehlt,
@@ -216,8 +230,8 @@ export function SpielerWahl({
   testID,
 }: WahlProps) {
   const { farben } = useTheme();
-  // Bis 4 Spieler zwei Spalten, darüber drei.
-  const breite = spieler.length <= 4 ? styles.halb : styles.drittel;
+  const kurz = useKurzerBildschirm();
+  const spalten = raster ? spaltenFuer(spieler.length, kurz) : 1;
   return (
     <View
       accessibilityRole="radiogroup"
@@ -240,7 +254,7 @@ export function SpielerWahl({
             testID={testID ? `${testID}-${s.id}` : undefined}
             style={[
               styles.kachel,
-              raster && styles.klein,
+              raster && spalten > 1 && styles.klein,
               {
                 borderColor: aktiv ? farben.text : farben.linien,
                 backgroundColor: farben.flaeche,
@@ -249,7 +263,7 @@ export function SpielerWahl({
               aus && styles.aus,
             ]}
           >
-            <Avatar wahl={s.avatar} groesse={raster ? 28 : 40} />
+            <Avatar wahl={s.avatar} groesse={SPALTEN_AVATAR[spalten]} />
             <View style={styles.flex}>
               <Schrift art="textFett" numberOfLines={1}>
                 {s.name}
@@ -262,10 +276,10 @@ export function SpielerWahl({
             </View>
           </Pressable>
         );
-        // Im Raster steckt jede Kachel in einer Zelle mit fester Breite: So bleiben es immer
-        // 2 oder 3 Spalten, egal wie breit der Bildschirm ist.
+        // Im Raster steckt jede Kachel in einer Zelle mit fester Breite: So bleibt die
+        // Spaltenzahl gleich, egal wie breit der Bildschirm ist.
         return raster ? (
-          <View key={s.id} style={[styles.zelle, breite]}>
+          <View key={s.id} style={[styles.zelle, { width: SPALTEN_BREITE[spalten] }]}>
             {kachel}
           </View>
         ) : (
@@ -299,7 +313,5 @@ const styles = StyleSheet.create({
   raster: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -abstand.xs },
   zelle: { padding: abstand.xs },
   klein: { minHeight: TIPPFLAECHE_MIN, gap: abstand.s, paddingHorizontal: abstand.s },
-  halb: { width: '50%' },
-  drittel: { width: '33.333%' },
   aus: { opacity: 0.4 },
 });

@@ -44,11 +44,17 @@ describe('Innere Uhr (SPEC 6.16 mit Siegerwette)', () => {
     expect(chips).toEqual({ s1: 150, s2: 150, s3: 150 });
   });
 
-  it('wählt die Zielzeit aus 7, 10, 12 oder 15 Sekunden', () => {
-    for (let seed = 1; seed < 50; seed += 1) {
+  it('wählt verschiedene Zielzeiten von 5 bis 19 Sekunden, gerade und ungerade', () => {
+    const gesehen = new Set<number>();
+    for (let seed = 1; seed < 200; seed += 1) {
       const z = innereUhr.start({ spieler, modus: 'lobby' }, [], new Zufall(seed));
-      for (const ziel of z.zielzeiten) expect(ZIELZEITEN).toContain(ziel);
+      expect(new Set(z.zielzeiten).size).toBe(z.zielzeiten.length);
+      for (const ziel of z.zielzeiten) {
+        expect(Number.isInteger(ziel) && ziel >= 5 && ziel <= 19).toBe(true);
+        gesehen.add(ziel);
+      }
     }
+    expect([...gesehen].sort((a, b) => a - b)).toEqual([...ZIELZEITEN]);
   });
 
   it('zählt keine Eingabe und Messungen über 60 Sekunden nicht', () => {

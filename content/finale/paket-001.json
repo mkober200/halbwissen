@@ -43,7 +43,7 @@
     "erklaerung": "Der Saturn hat inzwischen über 270 bekannte Monde, mehr als jeder andere Planet."
   },
   {
-    "id": "fin-000103",
+    "id": "fin-000161",
     "spiel": "finale",
     "kategorie": "Natur & Tiere",
     "schwierigkeit": 3,
@@ -51,17 +51,17 @@
     "sprache": "de",
     "tags": [],
     "version": 1,
-    "quelle": "U.S. Forest Service",
-    "thema": "Bäume",
-    "frage": "Welche Baumart wird als einzelner Baum am ältesten?",
+    "quelle": "WWF Deutschland",
+    "thema": "Tiere",
+    "frage": "Welches ist das größte Raubtier an Land?",
     "optionen": [
-      "Eiche",
-      "Grannenkiefer",
-      "Linde",
-      "Mammutbaum"
+      "Grizzlybär",
+      "Eisbär",
+      "Sibirischer Tiger",
+      "Löwe"
     ],
     "richtig": 1,
-    "erklaerung": "Eine Grannenkiefer in Kalifornien ist fast 5.000 Jahre alt."
+    "erklaerung": "Eisbär-Männchen wiegen meist 350 bis 700 Kilogramm, Rekordtiere fast eine Tonne. Damit sind sie schwerer als jeder Tiger oder Grizzly."
   },
   {
     "id": "fin-000104",
@@ -190,7 +190,7 @@
     "erklaerung": "Die Donau fließt durch 10 Länder, von Deutschland bis zur Ukraine."
   },
   {
-    "id": "fin-000110",
+    "id": "fin-000162",
     "spiel": "finale",
     "kategorie": "Musik",
     "schwierigkeit": 3,
@@ -198,20 +198,20 @@
     "sprache": "de",
     "tags": [],
     "version": 1,
-    "quelle": "Lyon & Healy Harps",
-    "thema": "Instrumente",
-    "frage": "Wie viele Saiten hat eine große Konzertharfe?",
+    "quelle": "Internationale Stiftung Mozarteum",
+    "thema": "Komponisten",
+    "frage": "Welche Oper von Mozart wurde gut zwei Monate vor seinem Tod uraufgeführt?",
     "optionen": [
-      "36",
-      "47",
-      "52",
-      "61"
+      "Die Zauberflöte",
+      "Don Giovanni",
+      "Così fan tutte",
+      "Die Hochzeit des Figaro"
     ],
-    "richtig": 1,
-    "erklaerung": "Die roten Saiten zeigen den Ton C, die blauen oder schwarzen das F."
+    "richtig": 0,
+    "erklaerung": "Die Uraufführung in Wien war am 30. September 1791, Mozart starb am 5. Dezember."
   },
   {
-    "id": "fin-000111",
+    "id": "fin-000163",
     "spiel": "finale",
     "kategorie": "Natur & Tiere",
     "schwierigkeit": 3,
@@ -219,17 +219,17 @@
     "sprache": "de",
     "tags": [],
     "version": 1,
-    "quelle": "Botanischer Garten der Universität Bonn",
-    "thema": "Obst",
-    "frage": "Was ist eine Erdbeere für Botaniker?",
+    "quelle": "NABU",
+    "thema": "Vögel",
+    "frage": "Welches Tier kann seinen Kopf um bis zu 270 Grad drehen?",
     "optionen": [
-      "Eine Beere",
-      "Eine Sammelnussfrucht",
-      "Eine Steinfrucht",
-      "Eine Kernfrucht"
+      "Katze",
+      "Eule",
+      "Chamäleon",
+      "Giraffe"
     ],
     "richtig": 1,
-    "erklaerung": "Die eigentlichen Früchte sind die kleinen Nüsschen auf der Oberfläche."
+    "erklaerung": "Eulen können ihre Augen kaum bewegen. Darum drehen sie den ganzen Kopf."
   },
   {
     "id": "fin-000112",
@@ -400,7 +400,7 @@
     "erklaerung": "Seine Zunge kann rund 2,7 Tonnen wiegen."
   },
   {
-    "id": "fin-000120",
+    "id": "fin-000164",
     "spiel": "finale",
     "kategorie": "Geografie",
     "schwierigkeit": 3,
@@ -408,17 +408,17 @@
     "sprache": "de",
     "tags": [],
     "version": 1,
-    "quelle": "Bureau des longitudes",
-    "thema": "Zeit",
-    "frage": "Welches Land hat mit allen Überseegebieten die meisten Zeitzonen?",
+    "quelle": "Australische Regierung",
+    "thema": "Hauptstädte",
+    "frage": "Welche Stadt ist die Hauptstadt von Australien?",
     "optionen": [
-      "Russland",
-      "USA",
-      "Frankreich",
-      "China"
+      "Sydney",
+      "Melbourne",
+      "Canberra",
+      "Perth"
     ],
     "richtig": 2,
-    "erklaerung": "Dank Gebieten wie Französisch-Polynesien und Réunion kommt Frankreich auf 12."
+    "erklaerung": "Canberra wurde extra als Hauptstadt gebaut, weil sich Sydney und Melbourne nicht einigen konnten."
   },
   {
     "id": "fin-000121",
@@ -442,7 +442,7 @@
     "erklaerung": "Er dauerte von 1337 bis 1453, also 116 Jahre."
   },
   {
-    "id": "fin-000122",
+    "id": "fin-000165",
     "spiel": "finale",
     "kategorie": "Geografie",
     "schwierigkeit": 3,
@@ -450,17 +450,17 @@
     "sprache": "de",
     "tags": [],
     "version": 1,
-    "quelle": "CIA World Factbook",
-    "thema": "Hauptstädte",
-    "frage": "Welcher Regierungssitz liegt am höchsten über dem Meer?",
+    "quelle": "Encyclopaedia Britannica",
+    "thema": "Flüsse",
+    "frage": "Durch welche Hauptstadt fließt die Moldau?",
     "optionen": [
-      "Quito",
-      "Bogotá",
-      "La Paz",
-      "Kathmandu"
+      "Wien",
+      "Budapest",
+      "Prag",
+      "Bratislava"
     ],
     "richtig": 2,
-    "erklaerung": "La Paz liegt auf rund 3.600 Metern. Die offizielle Hauptstadt Boliviens ist allerdings Sucre."
+    "erklaerung": "Die Moldau mündet nördlich von Prag in die Elbe. Wien, Budapest und Bratislava liegen an der Donau."
   },
   {
     "id": "fin-000123",
@@ -1076,7 +1076,7 @@
     "erklaerung": "Tschechien liegt seit Jahrzehnten vorn, mit deutlich über 120 Litern pro Kopf und Jahr."
   },
   {
-    "id": "fin-000152",
+    "id": "fin-000166",
     "spiel": "finale",
     "kategorie": "Film & Fernsehen",
     "schwierigkeit": 3,
@@ -1084,17 +1084,17 @@
     "sprache": "de",
     "tags": [],
     "version": 1,
-    "quelle": "Warner Bros.",
-    "thema": "Horrorfilme",
-    "frage": "Wie heißt der Barkeeper im Film „Shining“?",
+    "quelle": "CBS",
+    "thema": "Serien",
+    "frage": "Wie heißt die Bar, in der sich die Freunde in „How I Met Your Mother“ treffen?",
     "optionen": [
-      "Grady",
-      "Lloyd",
-      "Danny",
-      "Ullman"
+      "Central Perk",
+      "MacLaren's",
+      "Paddy's Pub",
+      "Moe's"
     ],
     "richtig": 1,
-    "erklaerung": "Jack Torrance bestellt bei ihm im leeren Ballsaal einen Bourbon."
+    "erklaerung": "Central Perk ist das Café aus „Friends“, Paddy's Pub die Kneipe aus „It's Always Sunny in Philadelphia“ und Moe's die Kneipe der „Simpsons“."
   },
   {
     "id": "fin-000153",
@@ -1139,25 +1139,25 @@
     "erklaerung": "Wegen seiner Farbe und seines Rufs als Künstlergetränk."
   },
   {
-    "id": "fin-000155",
+    "id": "fin-000167",
     "spiel": "finale",
-    "kategorie": "Wissenschaft & Technik",
+    "kategorie": "Essen & Trinken",
     "schwierigkeit": 3,
     "altersstufe": "erwachsen",
     "sprache": "de",
     "tags": [],
     "version": 1,
-    "quelle": "Annals of Internal Medicine",
-    "thema": "Kater",
-    "frage": "Wie heißt der Kater nach zu viel Alkohol in der Fachsprache?",
+    "quelle": "Verordnung (EU) 2019/787",
+    "thema": "Schnaps",
+    "frage": "Was ist Grappa?",
     "optionen": [
-      "Ebrietalgie",
-      "Veisalgia",
-      "Alkoholose",
-      "Hangoveritis"
+      "Ein Kräuterlikör aus Österreich",
+      "Ein Tresterbrand aus Italien",
+      "Ein Anisschnaps aus Griechenland",
+      "Ein Pflaumenbrand aus Serbien"
     ],
     "richtig": 1,
-    "erklaerung": "Der Begriff verbindet das norwegische Wort für Unbehagen mit dem griechischen für Schmerz."
+    "erklaerung": "Grappa wird aus den Resten der Weinherstellung gebrannt: Schalen, Kerne und Stiele."
   },
   {
     "id": "fin-000156",
@@ -1244,24 +1244,24 @@
     "erklaerung": "Cachaça wird aus frischem Zuckerrohrsaft gebrannt, Rum meist aus Melasse."
   },
   {
-    "id": "fin-000160",
+    "id": "fin-000168",
     "spiel": "finale",
-    "kategorie": "Wissenschaft & Technik",
+    "kategorie": "Kurioses",
     "schwierigkeit": 3,
     "altersstufe": "erwachsen",
     "sprache": "de",
     "tags": [],
     "version": 1,
-    "quelle": "Match Group",
-    "thema": "Dating",
-    "frage": "Wie hieß die erste große Dating-Website, gestartet 1995?",
+    "quelle": "Deutscher Skatverband",
+    "thema": "Kartenspiele",
+    "frage": "Mit wie vielen Karten spielt man Skat?",
     "optionen": [
-      "Parship",
-      "Tinder",
-      "eHarmony",
-      "Match.com"
+      "24",
+      "32",
+      "36",
+      "52"
     ],
-    "richtig": 3,
-    "erklaerung": "Tinder kam erst 2012, Parship 2001."
+    "richtig": 1,
+    "erklaerung": "Jeder bekommt 10 Karten, 2 kommen in den Skat."
   }
 ]

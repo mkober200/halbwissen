@@ -511,3 +511,27 @@ Format pro Eintrag:
 - **Betrifft:** SPEC 4.8, 16; DECISIONS „Siegerwette: erst setzen, dann die eigene Aufgabe“
 - **Entscheidung:** Der Timer „Wetten“ dauert 30 s statt 20 s. Bei „Wer von uns …?“ hat der Tipp mit Einsatz eigene 30 s, danach die Stimme eigene 20 s („Abstimmen“). Die Bildschirme zum Wetten und Abstimmen passen ohne Scrollen auf ein Handy, auch mit 12 Spielern: Die Spieler stehen als kleine Kacheln nebeneinander (bis 4 Spieler zwei Spalten, sonst drei), die fünf Einsätze in einer Reihe, die Frage etwas kleiner, Kopfzeile und Abstände knapper.
 - **Begründung:** Wunsch des Nutzers: mehr Zeit zum Entscheiden und alles auf einen Blick, ohne nach unten zu scrollen.
+
+## 2026-12-19 · Innere Uhr: Zielzeiten von 5 bis 19 Sekunden
+
+- **Betrifft:** SPEC 6.16
+- **Entscheidung:** Die Zielzeit ist jede ganze Zahl von 5 bis 19 Sekunden, gerade und ungerade, statt nur 7, 10, 12 oder 15. In einer Runde hat jeder Durchgang eine andere Zielzeit.
+- **Begründung:** Wunsch des Nutzers: immer verschiedene Sekunden, auch ungerade.
+
+## 2026-12-19 · „Zuletzt dabei“ bearbeiten
+
+- **Betrifft:** SPEC 3.2
+- **Entscheidung:** Neben „Zuletzt dabei“ steht „Bearbeiten“. Danach löscht ein Tipp auf einen Namen den Spieler aus der Liste (Papierkorb-Symbol, ohne Rückfrage). „Fertig“ beendet das Bearbeiten.
+- **Begründung:** Wunsch des Nutzers: frühere Mitspieler wieder löschen können.
+
+## 2026-12-19 · Finalfragen: wissbar, aber anspruchsvoll
+
+- **Betrifft:** SPEC 6.21, 17.3; ergänzt „Regeln für Schätzfragen“
+- **Entscheidung:** Nur Schätzfragen sollen so sein, dass man die Antwort nicht wissen kann. Wissensfragen (Finale und künftige Wissensspiele) fragen Dinge, die belesene Erwachsene wissen können, aber nicht jeder sofort weiß; keine abseitige Trivia. Acht zu abseitige Finalfragen sind ersetzt und haben neue IDs (`fin-000161` bis `fin-000168`).
+- **Begründung:** Wunsch des Nutzers.
+
+## 2026-12-19 · Spieler-Kacheln passen sich der Spielerzahl an
+
+- **Betrifft:** SPEC 16; ergänzt „30 Sekunden zum Wetten, Wett-Bildschirm ohne Scrollen“
+- **Entscheidung:** Beim Wetten und Abstimmen stehen bis 3 Spieler (auf großen Handys bis 4) groß untereinander, bis 8 Spieler in zwei Spalten und ab 9 in drei Spalten mit kleineren Avataren.
+- **Begründung:** Wunsch des Nutzers: Die Darstellung soll sich immer an die Zahl der Spieler anpassen.

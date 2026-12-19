@@ -10,3 +10,12 @@ export async function holeMitspieler(): Promise<Mitspieler[]> {
     return [];
   }
 }
+
+/** Löscht einen Spieler aus „Zuletzt dabei“. */
+export async function vergissMitspieler(id: string): Promise<void> {
+  try {
+    await (await holeDienste().mitspieler()).entferne(id);
+  } catch (grund) {
+    console.warn('Mitspieler nicht gelöscht.', grund);
+  }
+}

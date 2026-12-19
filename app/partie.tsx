@@ -76,7 +76,8 @@ export default function Partie() {
     >
       <Inhalt zustand={z} weiter={weiter} />
       <HostMenue
-        sichtbar={menue}
+        // Im Endstand ist das Menü nie offen, damit nichts über „Revanche“ liegt.
+        sichtbar={menue && z.phase !== 'endstand'}
         zustand={z}
         senden={(aktion: PartieAktion) => sende(aktion)}
         onSpielerHinzufuegen={() => router.push('/ein-handy/neuer-spieler?ziel=partie')}

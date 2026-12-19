@@ -75,6 +75,7 @@ const { ArrowCounterClockwiseIcon } =
 const { HouseIcon } = require('phosphor-react-native/src/icons/House') as { HouseIcon: Icon };
 const { CrownIcon } = require('phosphor-react-native/src/icons/Crown') as { CrownIcon: Icon };
 const { XIcon } = require('phosphor-react-native/src/icons/X') as { XIcon: Icon };
+const { TrashIcon } = require('phosphor-react-native/src/icons/Trash') as { TrashIcon: Icon };
 /* eslint-enable @typescript-eslint/no-require-imports */
 
 /** Jede Säule hat ein festes Symbol, damit sie nie nur an der Farbe erkennbar ist (SPEC 16.2). */
@@ -111,6 +112,7 @@ export const symbol = {
   zumStart: HouseIcon,
   krone: CrownIcon,
   schliessen: XIcon,
+  papierkorb: TrashIcon,
 } as const satisfies Record<string, Icon>;
 
 /** Einheitliche Strichstärke aller Bedien-Symbole (SPEC 16.4). */

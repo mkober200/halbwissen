@@ -18,7 +18,7 @@ import { richtePartieDiensteEin } from '@/partie/dienste';
 import { ICH, letzteRunde, type Mitspieler } from '@/partie/mitspieler';
 import { starteEinHandyPartie } from '@/partie/store';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
-import { holeMitspieler } from '@/partie/mitspielerLaden';
+import { holeMitspieler, vergissMitspieler } from '@/partie/mitspielerLaden';
 import { Auswahl } from '@/ui/Auswahl';
 import { Avatar } from '@/ui/Avatar';
 import { Bildschirm } from '@/ui/Bildschirm';
@@ -41,8 +41,10 @@ export default function EinHandy() {
   const [zuletzt, setZuletzt] = useState<Mitspieler[]>([]);
   const [laenge, setLaenge] = useState<Laenge>('normal');
   const [startet, setStartet] = useState(false);
+  const [bearbeiten, setBearbeiten] = useState(false);
   const Entfernen = symbol.schliessen;
   const Plus = symbol.plus;
+  const Papierkorb = symbol.papierkorb;
 
   useEffect(() => {
     let aktiv = true;
@@ -138,20 +140,43 @@ export default function EinHandy() {
 
       {nichtAusgewaehlt.length > 0 ? (
         <View style={styles.abschnitt}>
-          <Schrift art="ueberschrift" accessibilityRole="header">
-            {t('einHandy.zuletzt')}
-          </Schrift>
+          <View style={styles.kopfzeile}>
+            <Schrift art="ueberschrift" accessibilityRole="header" style={styles.flex}>
+              {t('einHandy.zuletzt')}
+            </Schrift>
+            <Knopf
+              art="text"
+              titel={bearbeiten ? t('einHandy.bearbeitenFertig') : t('einHandy.bearbeiten')}
+              onPress={() => setBearbeiten(!bearbeiten)}
+              testID="zuletzt-bearbeiten"
+            />
+          </View>
+          {bearbeiten ? <Schrift gedaempft>{t('einHandy.loeschenHinweis')}</Schrift> : null}
           <View style={styles.chips}>
             {nichtAusgewaehlt.map((m) => {
-              const gesperrt = voll || nameVergeben(m.name, spieler);
+              const gesperrt = !bearbeiten && (voll || nameVergeben(m.name, spieler));
               return (
                 <Pressable
                   key={m.id}
                   accessibilityRole="button"
-                  accessibilityLabel={t('einHandy.dazunehmen', { name: m.name })}
+                  accessibilityLabel={
+                    bearbeiten
+                      ? t('einHandy.loeschen', { name: m.name })
+                      : t('einHandy.dazunehmen', { name: m.name })
+                  }
                   accessibilityState={{ disabled: gesperrt }}
                   disabled={gesperrt}
-                  onPress={() => fuegeHinzu({ id: m.id, name: m.name, avatar: m.avatar })}
+                  onPress={() => {
+                    if (!bearbeiten) {
+                      fuegeHinzu({ id: m.id, name: m.name, avatar: m.avatar });
+                      return;
+                    }
+                    void vergissMitspieler(m.id);
+                    const rest = zuletzt.filter((x) => x.id !== m.id);
+                    setZuletzt(rest);
+                    if (!rest.some((x) => !spieler.some((s) => s.id === x.id)))
+                      setBearbeiten(false);
+                  }}
                   testID={`zuletzt-${m.id}`}
                   style={({ pressed }) => [
                     styles.chip,
@@ -161,7 +186,11 @@ export default function EinHandy() {
                 >
                   <Avatar wahl={m.avatar} groesse={32} />
                   <Schrift art="textFett">{m.name}</Schrift>
-                  <Plus size={20} color={farben.text} weight={SYMBOL_GEWICHT} />
+                  {bearbeiten ? (
+                    <Papierkorb size={20} color={farben.falsch} weight={SYMBOL_GEWICHT} />
+                  ) : (
+                    <Plus size={20} color={farben.text} weight={SYMBOL_GEWICHT} />
+                  )}
                 </Pressable>
               );
             })}
@@ -204,6 +233,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginRight: -abstand.s,
   },
+  kopfzeile: { flexDirection: 'row', alignItems: 'center', gap: abstand.s },
+  flex: { flex: 1 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: abstand.s },
   chip: {
     flexDirection: 'row',

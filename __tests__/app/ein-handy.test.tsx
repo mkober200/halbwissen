@@ -86,6 +86,19 @@ describe('Ein Handy: Spieler wählen', () => {
     expect(screen.getByTestId('spieler-m1')).toBeOnTheScreen();
   });
 
+  it('löscht frühere Mitspieler über „Bearbeiten“ aus „Zuletzt dabei“', async () => {
+    await mitspieler.merke([{ id: 'm1', name: 'Ben', avatar: null }], 10);
+    await mitspieler.merke([{ id: 'm2', name: 'Cem', avatar: null }], 5);
+    await render(<EinHandy />);
+    await geladen();
+    await fireEvent.press(screen.getByLabelText(/Ben entfernen/));
+    await fireEvent.press(screen.getByTestId('zuletzt-bearbeiten'));
+    await fireEvent.press(screen.getByTestId('zuletzt-m1'));
+    expect(screen.queryByTestId('zuletzt-m1')).toBeNull();
+    expect(screen.queryByTestId('spieler-m1')).toBeNull();
+    expect((await mitspieler.lade()).map((m) => m.id)).toEqual(['m2']);
+  });
+
   it('öffnet „Neuer Spieler“', async () => {
     await render(<EinHandy />);
     await geladen();

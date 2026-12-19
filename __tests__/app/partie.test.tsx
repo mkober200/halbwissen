@@ -190,6 +190,20 @@ describe('Partie im Ein-Handy-Modus', () => {
     expect(mockRouter.replace).toHaveBeenCalledWith('/start');
   });
 
+  it('zeigt die Rückfrage zum Beenden im Menü-Fenster und startet danach eine Revanche', async () => {
+    await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
+    await render(<Partie />);
+    await druecke('partie-menue');
+    await druecke('menue-beenden');
+    // Nur ein Fenster: Die Rückfrage ersetzt die Menü-Karte (sonst hängt iOS ein Fenster fest).
+    expect(screen.getByTestId('rueckfrage')).toBeOnTheScreen();
+    expect(screen.queryByTestId('menue-beenden')).toBeNull();
+    await druecke('rueckfrage-ja');
+    expect(screen.queryByTestId('host-menue')).toBeNull();
+    await druecke('revanche');
+    expect(usePartieStore.getState().zustand?.phase).not.toBe('endstand');
+  });
+
   it('pausiert über das Host-Menü', async () => {
     await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
     await render(<Partie />);

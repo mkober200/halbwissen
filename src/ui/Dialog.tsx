@@ -7,17 +7,20 @@ import { abstand } from './tokens';
 
 type Aktion = { titel: string; onPress: () => void };
 
-type Props = {
-  sichtbar: boolean;
+type InhaltProps = {
   titel: string;
   text?: string;
   /** Die eine Hauptaktion. */
   haupt: Aktion;
   /** Optional: Abbrechen oder Alternative. */
   zweit?: Aktion;
+  testID?: string;
+};
+
+type Props = InhaltProps & {
+  sichtbar: boolean;
   /** Zurück-Taste unter Android oder Tippen neben den Dialog. */
   onSchliessen: () => void;
-  testID?: string;
 };
 
 /**
@@ -33,19 +36,34 @@ export function Dialog({ sichtbar, titel, text, haupt, zweit, onSchliessen, test
       onRequestClose={onSchliessen}
       statusBarTranslucent
     >
-      <View style={styles.abdunkeln} testID={testID}>
-        <Karte style={styles.karte}>
-          <View accessible accessibilityRole="header">
-            <Schrift art="ueberschrift">{titel}</Schrift>
-          </View>
-          {text ? <Schrift>{text}</Schrift> : null}
-          <View style={styles.knoepfe}>
-            <Knopf titel={haupt.titel} onPress={haupt.onPress} />
-            {zweit ? <Knopf titel={zweit.titel} onPress={zweit.onPress} art="zweit" /> : null}
-          </View>
-        </Karte>
+      <View style={styles.abdunkeln}>
+        <DialogKarte titel={titel} text={text} haupt={haupt} zweit={zweit} testID={testID} />
       </View>
     </Modal>
+  );
+}
+
+/**
+ * Nur die Karte des Dialogs, ohne eigenes Fenster. Für Rückfragen in einem Fenster, das schon
+ * offen ist: Zwei Fenster, die gleichzeitig zugehen, lassen unter iOS ein unsichtbares Fenster
+ * zurück, das alle Tipps schluckt.
+ */
+export function DialogKarte({ titel, text, haupt, zweit, testID }: InhaltProps) {
+  return (
+    <Karte style={styles.karte} testID={testID}>
+      <View accessible accessibilityRole="header">
+        <Schrift art="ueberschrift">{titel}</Schrift>
+      </View>
+      {text ? <Schrift>{text}</Schrift> : null}
+      <View style={styles.knoepfe}>
+        <Knopf
+          titel={haupt.titel}
+          onPress={haupt.onPress}
+          testID={testID ? `${testID}-ja` : undefined}
+        />
+        {zweit ? <Knopf titel={zweit.titel} onPress={zweit.onPress} art="zweit" /> : null}
+      </View>
+    </Karte>
   );
 }
 
