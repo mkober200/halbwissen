@@ -12,8 +12,9 @@
     "format": "prettier --write .",
     "test": "jest",
     "content:validate": "tsx scripts/validate.ts",
-    "check": "npm run typecheck && npm run lint && npm run test -- --ci && npm run content:validate",
-    "icons": "tsx scripts/icons.ts"
+    "check": "npm run typecheck && npm run lint && npm run test -- --ci && npm run content:validate && npm run contrast:check",
+    "icons": "tsx scripts/icons.ts",
+    "contrast:check": "tsx scripts/contrast-check.ts"
   },
   "dependencies": {
     "@expo-google-fonts/atkinson-hyperlegible": "^0.4.1",

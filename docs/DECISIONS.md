@@ -284,28 +284,38 @@ Format pro Eintrag:
   - Der Nutzer hat den Tarif „Starter“. Ob dieser Tarif die Nutzung in einer veröffentlichten App erlaubt und ob die Stimme aus der Stimmen-Bibliothek dafür freigegeben ist, prüft der Nutzer vor der Veröffentlichung (Phase 10).
 - **Begründung:** Wunsch des Nutzers. Vorab erzeugte Dateien funktionieren offline, kosten pro Spieler nichts und halten den Schlüssel aus der App heraus.
 
-## 2026-12-19 – Startbildschirm mit Kopfzeile, Logo wandert nach oben
+## 2026-12-19 · Startbildschirm mit Kopfzeile, Logo wandert nach oben
 
 - **Entscheidung:** Der Startbildschirm hat eine Kopfzeile: links ein kleiner Logo-Chip mit „HALBWISSEN“, rechts das Zahnrad für die Einstellungen (48 pt Tippfläche, Vorlese-Text „Einstellungen“). Darunter liegen Slogan und Kartenfächer. Unten gibt es keinen Knopf mehr, der Platz ist für „Spiel starten“ (Phase 2).
 - **Ablauf beim Start:** Intro (Ladebildschirm). Beim ersten Start folgt die Einführung, danach der Startbildschirm. Bei jedem weiteren Start wandert am Ende des Intros der große Chip nach oben in die Kopfzeile (ca. 0,65 s), das Zahnrad blendet ein, dann übernimmt der Startbildschirm ohne Überblendung. Eine Überblendung zeigte kurz einen leeren Bildschirm.
 - **Chip-Wurf:** flach statt mit 3D-Perspektive. Nur die Breite schwingt, der Chip steht dabei und am Ende gerade. Die Perspektive ließ ihn schief wirken.
-- **Grund:** Wunsch des Nutzers. Der Startbildschirm glich dem Ladebildschirm, darum war die Weiterleitung nicht zu bemerken. Zur Wahl standen auch ein dunkler Ladebildschirm; der Nutzer wählte „Logo wandert nach oben“.
+- **Begründung:** Wunsch des Nutzers. Der Startbildschirm glich dem Ladebildschirm, darum war die Weiterleitung nicht zu bemerken. Zur Wahl standen auch ein dunkler Ladebildschirm; der Nutzer wählte „Logo wandert nach oben“.
 
-## 2026-12-19 – Name und Avatar sind beim ersten Start Pflicht
+## 2026-12-19 · Name und Avatar sind beim ersten Start Pflicht
 
 - **Entscheidung:** Vor dem ersten Startbildschirm muss jeder einen Namen eingeben und einen Avatar wählen (der Avatar ist zufällig vorbelegt). „Überspringen“ überspringt nur die Erklärung und springt zu „Wer spielt hier?“. Auf diesem letzten Schritt gibt es kein „Überspringen“, und „Fertig“ geht erst mit Namen. Auch in den Einstellungen lässt sich kein leerer Name speichern.
 - **Abweichung von SPEC 11:** Dort steht „Überspringen“ auf jedem Schritt. Auf dem Schritt Name und Avatar entfällt es jetzt.
-- **Grund:** Wunsch des Nutzers. Mit Name und Avatar ist man sofort spielbereit, und Phase 2 braucht sie für die Spielerliste.
+- **Begründung:** Wunsch des Nutzers. Mit Name und Avatar ist man sofort spielbereit, und Phase 2 braucht sie für die Spielerliste.
 
-## 2026-12-19 – „Spiel starten“ und „Modus wählen“ schon in Phase 1
+## 2026-12-19 · „Spiel starten“ und „Modus wählen“ schon in Phase 1
 
 - **Entscheidung:** Der Startbildschirm hat unter den Karten den Hauptknopf „Spiel starten“. Er führt zu „Modus wählen“ mit den drei Modi aus SPEC 4.1: Ein Handy, Lobby erstellen, Lobby beitreten. Die Texte stammen aus SPEC 3.1 bis 3.3. Bis die Modi gebaut sind (Ein Handy in Phase 2, Lobby in Phase 3), tragen sie das Schild „Bald“ und lassen sich nicht antippen.
 - **Ausnahme von „nur fertige Knöpfe“:** gilt nur für diesen Knopf, auf ausdrücklichen Wunsch des Nutzers.
 - **Layout:** Mit dem Knopf bekommt der Startbildschirm mehr Abstand zwischen den Teilen (32 statt 24 pt) und sitzt etwas über der Mitte. Im Intro blendet der Knopf beim Wechsel ein, damit das letzte Bild dem Startbildschirm gleicht.
-- **Grund:** Wunsch des Nutzers. Der Startbildschirm wirkte gequetscht.
+- **Begründung:** Wunsch des Nutzers. Der Startbildschirm wirkte gequetscht.
 
-## 2026-12-19 – Anleitung auf dem Startbildschirm, „Spiel starten“ unten
+## 2026-12-19 · Anleitung auf dem Startbildschirm, „Spiel starten“ unten
 
 - **Entscheidung:** Rechts oben auf dem Startbildschirm steht neben dem Zahnrad ein Buch-Symbol „Anleitung“. Es öffnet eine Seite, die das Prinzip des ganzen Spiels erklärt: Worum geht's, die 22 Minispiele in vier Säulen, Spielmodi, Ablauf einer Partie, Chips und Einsätze, Joker, Finale, Sieg und Siegerehrung. Die Texte sind aus SPEC 1, 3 bis 5, 7 und 8 sowie den Entscheidungen zu Stechen, Awards und Podium zusammengefasst, mit den neuen Spielnamen (Wundertüte, Glaubst du mir?, Hand aufs Herz, Ruhige Hand, Chipturm). „Spiel starten“ steht jetzt unten am Bildschirm, gut mit dem Daumen erreichbar (ersetzt die Lage „unter den Karten“ aus dem vorigen Eintrag).
 - **Abgrenzung:** Die „Spielübersicht“ aus SPEC 10.4 (alle Spielkarten zum Stöbern) kommt weiter in Phase 7. Die Anleitung erklärt nur das Prinzip.
-- **Grund:** Wunsch des Nutzers.
+- **Begründung:** Wunsch des Nutzers.
+
+## 2026-12-19 · Regeln der Kontrast-Prüfung
+
+- **Betrifft:** SPEC 16.2, 18.10
+- **Entscheidung:** `npm run contrast:check` (Teil von `npm run check`) prüft im hellen und dunklen Schema jedes Farbpaar, das die App benutzt, nach WCAG AA:
+  - Text und gedämpfter Text auf Hintergrund und Fläche: mindestens 4,5 : 1.
+  - Beschriftung des Haupt-Knopfs (Bricolage Bold 20 pt) und Logo-Schriftzug auf Chip-Rot: großer Text, mindestens 3 : 1. Weiß auf Signalrot erreicht 3,67 : 1.
+  - Säulenfarben, „Richtig“, „Falsch“ und die Fläche des Haupt-Knopfs: nur für Symbole, Rahmen und Flächen, mindestens 3 : 1 (WCAG 1.4.11). Text steht nie in einer Säulenfarbe, sondern in Tinte.
+  - Nicht geprüft, weil rein schmückend: Chip-Gold im Spielchip (der Betrag steht als Text daneben), Hintergründe der Avatare (Figur mit Tinten-Umriss), Linien, deaktivierte Knöpfe.
+- **Begründung:** SPEC 16.2 verlangt 4,5 : 1 für Text auf farbigen Flächen. Für große, fette Schrift erlaubt WCAG AA 3 : 1. Signalrot bleibt so unverändert. Knappster Wert: „Richtig“ auf Papier-Hintergrund mit genau 3,00 : 1. Wird diese Farbe einmal geändert, schlägt die Prüfung an.
