@@ -1,8 +1,7 @@
 import { router } from 'expo-router';
 import { useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Buehne, INTRO_ZEIT } from '@/bildschirme/Buehne';
 import { StartKnoepfe } from '@/bildschirme/StartKnoepfe';
@@ -10,7 +9,7 @@ import { useEinstellung } from '@/einstellungen/store';
 import { SAEULEN } from '@/engine/saeulen';
 import { Bildschirm } from '@/ui/Bildschirm';
 import { faecherDauer } from '@/ui/Kartenfaecher';
-import { bewegung, introZeit } from '@/ui/tokens';
+import { introZeit } from '@/ui/tokens';
 import { useBewegungReduziert } from '@/ui/zugang';
 
 /** Kurze Pause, in der der fertige Fächer stehen bleibt, bevor es weitergeht. */
@@ -30,7 +29,6 @@ export default function Intro() {
   const reduziert = useBewegungReduziert();
   const einfuehrungGesehen = useEinstellung('einfuehrungGesehen');
   const weiter = useRef(false);
-  const knoepfe = useSharedValue(0);
 
   const weitergehen = useCallback(() => {
     if (weiter.current) return;
@@ -41,15 +39,9 @@ export default function Intro() {
 
   useEffect(() => {
     const dauer = reduziert ? INTRO_DAUER_REDUZIERT : INTRO_DAUER;
-    // Die Knöpfe des Startbildschirms blenden am Ende schon ein, damit der Wechsel nahtlos ist.
-    if (einfuehrungGesehen) {
-      knoepfe.set(withTiming(1, { duration: bewegung.lang }));
-    }
     const zeit = setTimeout(weitergehen, dauer);
     return () => clearTimeout(zeit);
-  }, [reduziert, weitergehen, einfuehrungGesehen, knoepfe]);
-
-  const knopfStil = useAnimatedStyle(() => ({ opacity: knoepfe.value }));
+  }, [reduziert, weitergehen]);
 
   return (
     <Pressable
@@ -62,15 +54,16 @@ export default function Intro() {
       <Bildschirm
         mittig
         unten={
-          // Platzhalter in der Höhe der Start-Knöpfe, damit nichts springt.
-          <Animated.View
-            style={knopfStil}
+          // Unsichtbarer Platzhalter in der Höhe der Start-Knöpfe, damit nichts springt.
+          // Der Knopf erscheint erst auf dem Startbildschirm.
+          <View
+            style={styles.unsichtbar}
             pointerEvents="none"
             accessibilityElementsHidden
             importantForAccessibility="no-hide-descendants"
           >
             <StartKnoepfe />
-          </Animated.View>
+          </View>
         }
       >
         <Buehne art="intro" />
@@ -81,4 +74,5 @@ export default function Intro() {
 
 const styles = StyleSheet.create({
   ganz: { flex: 1 },
+  unsichtbar: { opacity: 0 },
 });
