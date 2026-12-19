@@ -1,10 +1,10 @@
 import { router } from 'expo-router';
 import { useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 
 import { Buehne, INTRO_ZEIT } from '@/bildschirme/Buehne';
-import { StartKnoepfe } from '@/bildschirme/StartKnoepfe';
+import { EinstellungenPlatzhalter } from '@/bildschirme/EinstellungenKnopf';
 import { useEinstellung } from '@/einstellungen/store';
 import { SAEULEN } from '@/engine/saeulen';
 import { Bildschirm } from '@/ui/Bildschirm';
@@ -53,18 +53,8 @@ export default function Intro() {
     >
       <Bildschirm
         mittig
-        unten={
-          // Unsichtbarer Platzhalter in der Höhe der Start-Knöpfe, damit nichts springt.
-          // Der Knopf erscheint erst auf dem Startbildschirm.
-          <View
-            style={styles.unsichtbar}
-            pointerEvents="none"
-            accessibilityElementsHidden
-            importantForAccessibility="no-hide-descendants"
-          >
-            <StartKnoepfe />
-          </View>
-        }
+        // Gleicher leerer Platz wie das Zahnrad auf dem Startbildschirm, damit nichts springt.
+        rechts={<EinstellungenPlatzhalter />}
       >
         <Buehne art="intro" />
       </Bildschirm>
@@ -74,5 +64,4 @@ export default function Intro() {
 
 const styles = StyleSheet.create({
   ganz: { flex: 1 },
-  unsichtbar: { opacity: 0 },
 });

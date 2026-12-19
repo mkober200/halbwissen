@@ -283,3 +283,9 @@ Format pro Eintrag:
   - Der API-Schlüssel liegt nur als Netzwerk-Geheimnis der Cloud-Umgebung für `api.elevenlabs.io` vor. Er steht nicht im Code, nicht im Git und nicht in der App. Skripte, die eine Variable `ELEVENLABS_API_KEY` erwarten, bekommen beim Aufruf nur einen Platzhalter; den echten Schlüssel setzt der Netzwerk-Proxy ein.
   - Der Nutzer hat den Tarif „Starter“. Ob dieser Tarif die Nutzung in einer veröffentlichten App erlaubt und ob die Stimme aus der Stimmen-Bibliothek dafür freigegeben ist, prüft der Nutzer vor der Veröffentlichung (Phase 10).
 - **Begründung:** Wunsch des Nutzers. Vorab erzeugte Dateien funktionieren offline, kosten pro Spieler nichts und halten den Schlüssel aus der App heraus.
+
+## 2026-12-19 – Einstellungen als Zahnrad oben rechts
+
+- **Entscheidung:** Auf dem Startbildschirm stehen die Einstellungen als Zahnrad-Symbol rechts oben (48 pt Tippfläche, Vorlese-Text „Einstellungen“). Es gibt keinen Einstellungen-Knopf mehr unten. Der Platz unten bleibt frei für die Hauptaktion „Spiel starten“ (Phase 2).
+- **Ablauf beim Start:** Intro (Ladebildschirm), dann beim ersten Start die Einführung, dann der Startbildschirm. Das Intro zeigt kein Zahnrad, nur einen gleich großen leeren Platz, damit nichts springt.
+- **Grund:** Wunsch des Nutzers. Ein großer Einstellungen-Knopf unten wirkte wie die Hauptaktion und ließ die Weiterleitung vom Intro unbemerkt.
