@@ -135,7 +135,8 @@ export const werVonUns: Minispiel<WerVonUnsZustand, WerVonUnsAktion, WerVonUnsFr
         name: 'abstimmen',
         offen: offeneSpieler(z.teilnehmer, z.abgaben),
         geheim: true,
-        timerMs: TIMER_MS.abstimmen,
+        // Ein Zug: erst Tipp mit Einsatz (Wetten), dann die Stimme (Abstimmen).
+        timerMs: TIMER_MS.wetten + TIMER_MS.abstimmen,
       };
     }
     return { name: z.schritt, offen: [], geheim: false, timerMs: null };

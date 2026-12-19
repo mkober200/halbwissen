@@ -4,15 +4,13 @@ import { StyleSheet, View } from 'react-native';
 
 import type { SpielerId } from '@/engine/typen';
 import { Avatar } from '@/ui/Avatar';
-import { WETT_STUFEN } from '@/engine/scoring';
-import { Auswahl } from '@/ui/Auswahl';
+import { TIMER_MS } from '@/engine/timer';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { useTheme } from '@/ui/theme';
 import { abstand, radius } from '@/ui/tokens';
 import {
   ChipDelta,
-  EinsatzKopf,
   FrageKopf,
   Reihum,
   type RundenProps,
@@ -21,15 +19,20 @@ import {
   spielerMitId,
   WeiterKnopf,
 } from '@/partie/ui/gemeinsam';
+import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { werVonUns, type WerVonUnsAktion, type WerVonUnsZustand } from '../logic';
 
 type Props = RundenProps<WerVonUnsZustand, WerVonUnsAktion>;
 
+/** Tipp mit Einsatz, bevor man selbst abstimmt (DECISIONS.md). */
+type Tipp = { schluessel: string; tipp: SpielerId; einsatz: number };
+
 /** Wer von uns …? (SPEC 6.11): Stimme und Tipp reihum verdeckt, Auflösung als Balken. */
 export function WerVonUnsRunde(props: Props) {
   const { zustand: z, spieler, pausiert, senden } = props;
   const { t } = useTranslation();
+  const [getippt, setGetippt] = useState<Tipp | null>(null);
   const schritt = werVonUns.schritt(z);
   const frage = z.fragen[z.index];
   const am = schritt.offen[0];
@@ -37,17 +40,35 @@ export function WerVonUnsRunde(props: Props) {
   const oben = t('partie.frageVon', { nummer: z.index + 1, anzahl: z.fragen.length });
 
   if (z.schritt === 'abstimmen' && am) {
+    const schluessel = `${z.index}-${am}`;
+    const meinTipp = getippt?.schluessel === schluessel ? getippt : null;
+    const teilnehmer = z.teilnehmer.map((id) => spielerMitId(spieler, id));
     return (
       <Reihum
-        key={`abstimmen-${z.index}-${am}`}
+        key={`abstimmen-${schluessel}`}
         spieler={spielerMitId(spieler, am)}
         geheim
-        timerMs={schritt.timerMs}
+        // Erst 30 s für Tipp und Einsatz, dann 20 s für die Stimme (SPEC 4.8, DECISIONS.md).
+        timerMs={meinTipp ? TIMER_MS.abstimmen : TIMER_MS.wetten}
+        timerSchluessel={meinTipp ? 'stimme' : 'tipp'}
         pausiert={pausiert}
         onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}
       >
-        <FrageKopf oben={oben} frage={frage.frage} />
-        <Abgabe {...props} wer={am} />
+        <FrageKopf oben={oben} frage={frage.frage} kompakt />
+        {meinTipp ? (
+          <Stimme {...props} wer={am} tipp={meinTipp} />
+        ) : (
+          <SiegerwetteEingabe
+            spieler={teilnehmer}
+            chips={spielerMitId(spieler, am).chips}
+            frage={t('werVonUns.tipp')}
+            nameNoetig
+            knopf={() => t('werVonUns.weiterZurStimme')}
+            onAbgeben={(wette) => {
+              if (wette.auf) setGetippt({ schluessel, tipp: wette.auf, einsatz: wette.einsatz });
+            }}
+          />
+        )}
       </Reihum>
     );
   }
@@ -61,77 +82,39 @@ export function WerVonUnsRunde(props: Props) {
   return null;
 }
 
-/** Erst Tipp und Einsatz (vor der eigenen Aufgabe, DECISIONS.md), dann die eigene Stimme. */
-function Abgabe({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId }) {
+/** Die eigene Stimme, nach Tipp und Einsatz. */
+function Stimme({
+  zustand: z,
+  spieler,
+  senden,
+  wer,
+  tipp: { tipp, einsatz },
+}: Props & { wer: SpielerId; tipp: Tipp }) {
   const { t } = useTranslation();
   const [stimme, setStimme] = useState<SpielerId | null>(null);
-  const [tipp, setTipp] = useState<SpielerId | null>(null);
-  const [einsatz, setEinsatz] = useState(0);
-  const [getippt, setGetippt] = useState(false);
-  const chips = spielerMitId(spieler, wer).chips;
   const teilnehmer = z.teilnehmer.map((id) => spielerMitId(spieler, id));
-
-  if (!getippt) {
-    return (
-      <View style={styles.block}>
-        <Schrift art="textFett">{t('werVonUns.tipp')}</Schrift>
-        <SpielerWahl
-          spieler={teilnehmer}
-          gewaehlt={tipp}
-          onWahl={(id) => {
-            setTipp(id);
-            // Wer tippt, will meist auch setzen: 50 Chips stehen gleich drin (DECISIONS.md).
-            if (tipp === null && chips >= 50) setEinsatz(50);
-          }}
-          beschriftung={t('werVonUns.tipp')}
-          testID="tipp"
-        />
-        <EinsatzKopf titel={t('werVonUns.einsatzTipp')} chips={chips} />
-        <Auswahl<string>
-          beschriftung={t('werVonUns.einsatzTipp')}
-          wert={String(einsatz)}
-          onWahl={(wert) => setEinsatz(Number(wert))}
-          optionen={WETT_STUFEN.filter((stufe) => stufe <= chips).map((stufe) => ({
-            wert: String(stufe),
-            titel: String(stufe),
-          }))}
-          testID="wette-einsatz"
-        />
-        <Schrift art="klein" gedaempft>
-          {t('siegerwette.regel')}
-        </Schrift>
-        <Knopf
-          titel={t('werVonUns.weiterZurStimme')}
-          deaktiviert={tipp === null}
-          onPress={() => setGetippt(true)}
-          testID="tipp-weiter"
-        />
-      </View>
-    );
-  }
-
+  const name = spielerMitId(spieler, tipp).name;
   return (
     <View style={styles.block}>
-      {tipp ? (
-        <Schrift gedaempft>
-          {einsatz > 0
-            ? t('siegerwette.deinTipp', { betrag: einsatz, name: spielerMitId(spieler, tipp).name })
-            : t('werVonUns.deinTippOhne', { name: spielerMitId(spieler, tipp).name })}
-        </Schrift>
-      ) : null}
+      <Schrift gedaempft>
+        {einsatz > 0
+          ? t('siegerwette.deinTipp', { betrag: einsatz, name })
+          : t('werVonUns.deinTippOhne', { name })}
+      </Schrift>
       <Schrift art="textFett">{t('werVonUns.stimme')}</Schrift>
       <SpielerWahl
         spieler={teilnehmer}
         gewaehlt={stimme}
         onWahl={setStimme}
         beschriftung={t('werVonUns.stimme')}
+        raster
         testID="stimme"
       />
       <Knopf
         titel={t('werVonUns.abgeben')}
-        deaktiviert={stimme === null || tipp === null}
+        deaktiviert={stimme === null}
         onPress={() => {
-          if (stimme && tipp) senden({ typ: 'abgabe', spieler: wer, stimme, tipp, einsatz });
+          if (stimme) senden({ typ: 'abgabe', spieler: wer, stimme, tipp, einsatz });
         }}
         testID="abgabe"
       />

@@ -16,6 +16,8 @@ type Props = {
   maxStellen?: number;
   /** Tausenderpunkte anzeigen; bei Jahreszahlen aus (DECISIONS.md). */
   tausenderpunkte?: boolean;
+  /** Flachere Tasten (noch 48 pt) für kleine Handys, damit nichts scrollt. */
+  kompakt?: boolean;
   testID?: string;
 };
 
@@ -36,6 +38,7 @@ export function Zahleneingabe({
   einheit,
   maxStellen = 12,
   tausenderpunkte = true,
+  kompakt = false,
   testID,
 }: Props) {
   const { t } = useTranslation();
@@ -57,7 +60,11 @@ export function Zahleneingabe({
           zahl: wert === '' ? t('zahleneingabe.leer') : anzeigen(wert),
           einheit: einheit ?? '',
         })}
-        style={[styles.anzeige, { borderColor: farben.text, backgroundColor: farben.flaeche }]}
+        style={[
+          styles.anzeige,
+          kompakt && styles.anzeigeKompakt,
+          { borderColor: farben.text, backgroundColor: farben.flaeche },
+        ]}
       >
         <Schrift
           art="zahl"
@@ -84,6 +91,7 @@ export function Zahleneingabe({
                 onPress={() => tippen(taste)}
                 style={({ pressed }) => [
                   styles.taste,
+                  kompakt && styles.tasteKompakt,
                   styles.flaeche,
                   {
                     backgroundColor: pressed ? farben.linien : farben.flaeche,
@@ -133,6 +141,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  anzeigeKompakt: { paddingVertical: abstand.xs, marginBottom: 0 },
+  tasteKompakt: { minHeight: TIPPFLAECHE_MIN },
   flaeche: {
     borderWidth: 1,
     borderRadius: radius.klein,

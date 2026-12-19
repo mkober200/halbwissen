@@ -1,7 +1,7 @@
 /** Bausteine, die alle Runden der Partie nutzen. */
 import { type ReactNode, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import type { BasisAktion } from '@/engine/minispiel';
 import type { Spieler, SpielerId } from '@/engine/typen';
@@ -13,6 +13,11 @@ import { Timer } from '@/ui/Timer';
 import { abstand, bewegung, radius, TIPPFLAECHE_MIN } from '@/ui/tokens';
 import { Weitergabe } from '@/ui/Weitergabe';
 import { formatiereZahl } from '@/ui/zahlen';
+
+/** Kleine Handys (z. B. iPhone SE): dort rückt alles noch enger, damit nichts scrollt. */
+export function useKurzerBildschirm(): boolean {
+  return useWindowDimensions().height < 720;
+}
 
 /** Was jede Runden-Ansicht bekommt. */
 export type RundenProps<Z, A> = {
@@ -52,6 +57,7 @@ export function Reihum({
   children,
 }: ReihumProps) {
   const { t } = useTranslation();
+  const kurz = useKurzerBildschirm();
   const [aufgedeckt, setAufgedeckt] = useState(!geheim);
 
   if (!aufgedeckt) {
@@ -66,9 +72,9 @@ export function Reihum({
   }
 
   return (
-    <View style={styles.reihum} testID={`eingabe-${spieler.id}`}>
+    <View style={[styles.reihum, kurz && styles.reihumKurz]} testID={`eingabe-${spieler.id}`}>
       <View style={styles.dran}>
-        <Avatar wahl={spieler.avatar} groesse={48} />
+        <Avatar wahl={spieler.avatar} groesse={kurz ? 32 : 40} />
         <Schrift art="ueberschrift" style={styles.flex} numberOfLines={2}>
           {t('partie.istDran', { name: spieler.name })}
         </Schrift>
@@ -78,7 +84,7 @@ export function Reihum({
             dauerMs={timerMs}
             laeuft={!pausiert}
             onAbgelaufen={onZeitAbgelaufen}
-            groesse={64}
+            groesse={kurz ? 48 : 56}
             testID="eingabe-timer"
           />
         ) : null}
@@ -160,19 +166,23 @@ export function FrageKopf({
   oben,
   frage,
   unten,
+  kompakt = false,
 }: {
   oben?: string;
   frage: string;
   unten?: string;
+  /** Kleinere Frage, damit darunter noch die Wette auf den Bildschirm passt. */
+  kompakt?: boolean;
 }) {
+  const kurz = useKurzerBildschirm();
   return (
     <View style={styles.frage}>
-      {oben ? (
+      {oben && !(kompakt && kurz) ? (
         <Schrift art="etikett" gedaempft>
           {oben}
         </Schrift>
       ) : null}
-      <Schrift art="prinzip" accessibilityRole="header">
+      <Schrift art={kompakt ? 'ueberschrift' : 'prinzip'} accessibilityRole="header">
         {frage}
       </Schrift>
       {unten ? <Schrift gedaempft>{unten}</Schrift> : null}
@@ -189,6 +199,8 @@ type WahlProps = {
   gesperrt?: ReadonlySet<SpielerId>;
   /** Text unter dem Namen, z. B. die Schätzung. */
   zusatz?: (s: Spieler) => string | undefined;
+  /** Kleine Kacheln nebeneinander statt einer langen Liste: passt auch mit 12 Spielern. */
+  raster?: boolean;
   testID?: string;
 };
 
@@ -200,21 +212,24 @@ export function SpielerWahl({
   beschriftung,
   gesperrt,
   zusatz,
+  raster = false,
   testID,
 }: WahlProps) {
   const { farben } = useTheme();
+  // Bis 4 Spieler zwei Spalten, darüber drei.
+  const breite = spieler.length <= 4 ? styles.halb : styles.drittel;
   return (
     <View
       accessibilityRole="radiogroup"
       accessibilityLabel={beschriftung}
-      style={styles.wahl}
+      style={raster ? styles.raster : styles.wahl}
       testID={testID}
     >
       {spieler.map((s) => {
         const aktiv = s.id === gewaehlt;
         const aus = gesperrt?.has(s.id) ?? false;
         const unter = zusatz?.(s);
-        return (
+        const kachel = (
           <Pressable
             key={s.id}
             accessibilityRole="radio"
@@ -225,6 +240,7 @@ export function SpielerWahl({
             testID={testID ? `${testID}-${s.id}` : undefined}
             style={[
               styles.kachel,
+              raster && styles.klein,
               {
                 borderColor: aktiv ? farben.text : farben.linien,
                 backgroundColor: farben.flaeche,
@@ -233,7 +249,7 @@ export function SpielerWahl({
               aus && styles.aus,
             ]}
           >
-            <Avatar wahl={s.avatar} groesse={40} />
+            <Avatar wahl={s.avatar} groesse={raster ? 28 : 40} />
             <View style={styles.flex}>
               <Schrift art="textFett" numberOfLines={1}>
                 {s.name}
@@ -246,13 +262,23 @@ export function SpielerWahl({
             </View>
           </Pressable>
         );
+        // Im Raster steckt jede Kachel in einer Zelle mit fester Breite: So bleiben es immer
+        // 2 oder 3 Spalten, egal wie breit der Bildschirm ist.
+        return raster ? (
+          <View key={s.id} style={[styles.zelle, breite]}>
+            {kachel}
+          </View>
+        ) : (
+          kachel
+        );
       })}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  reihum: { gap: abstand.l },
+  reihum: { gap: abstand.m },
+  reihumKurz: { gap: abstand.s },
   dran: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
   einsatzKopf: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', gap: abstand.s },
   flex: { flex: 1 },
@@ -270,5 +296,10 @@ const styles = StyleSheet.create({
     borderRadius: radius.klein,
   },
   kachelAktiv: { borderWidth: 3 },
+  raster: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -abstand.xs },
+  zelle: { padding: abstand.xs },
+  klein: { minHeight: TIPPFLAECHE_MIN, gap: abstand.s, paddingHorizontal: abstand.s },
+  halb: { width: '50%' },
+  drittel: { width: '33.333%' },
   aus: { opacity: 0.4 },
 });

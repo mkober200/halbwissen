@@ -325,13 +325,12 @@
   },
   "werVonUns": {
     "stimme": "Deine Stimme: Wer passt am besten?",
-    "tipp": "Dein Tipp: Wer bekommt die meisten Stimmen?",
+    "tipp": "Wer bekommt die meisten Stimmen?",
     "abgeben": "Abgeben",
     "stimmenBeschriftung_one": "{{name}}: {{count}} Stimme",
     "stimmenBeschriftung_other": "{{name}}: {{count}} Stimmen",
     "richtigGetippt": "Richtig getippt: {{namen}}",
     "niemandRichtig": "Niemand hat richtig getippt.",
-    "einsatzTipp": "Wie viel setzt du auf deinen Tipp?",
     "einsatzGesetzt": "{{betrag}} Chips auf den Tipp",
     "weiterZurStimme": "Weiter zu deiner Stimme",
     "deinTippOhne": "Dein Tipp: {{name}}, ohne Einsatz"

@@ -12,6 +12,7 @@ import {
   type RundenProps,
   Spannung,
   spielerMitId,
+  useKurzerBildschirm,
   WeiterKnopf,
 } from '@/partie/ui/gemeinsam';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
@@ -30,6 +31,7 @@ type Props = RundenProps<SchaetzWetteZustand, SchaetzWetteAktion>;
 export function SchaetzWetteRunde(props: Props) {
   const { zustand: z, spieler, pausiert, senden } = props;
   const { t } = useTranslation();
+  const kurz = useKurzerBildschirm();
   const schritt = schaetzWette.schritt(z);
   const frage = z.fragen[z.index];
   if (!frage) return null;
@@ -54,6 +56,7 @@ export function SchaetzWetteRunde(props: Props) {
         <FrageKopf
           oben={oben}
           frage={frage.frage}
+          kompakt={wetten || kurz}
           unten={
             !wetten && eigene && eigene.einsatz > 0 && eigene.auf
               ? `${unten} · ${t('siegerwette.deinTipp', {

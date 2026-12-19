@@ -1,4 +1,5 @@
 import { spielerListe, spieleRunde } from '../../engine/testhilfen';
+import { TIMER_MS } from '../../engine/timer';
 import { Zufall } from '../../engine/zufall';
 import type { WerVonUnsFrage } from './inhalt';
 import { fragenAnzahl, werVonUns, type WerVonUnsAktion } from './logic';
@@ -147,5 +148,12 @@ describe('Wer von uns …? (SPEC 6.11)', () => {
       s3: { richtigerTipp: 3, einsatzSumme: 0 },
       s4: { richtigerTipp: 3, einsatzSumme: 0 },
     });
+  });
+});
+
+describe('Wer von uns: Zeit für einen Zug', () => {
+  it('gibt erst 30 s für Tipp und Einsatz, dann 20 s für die Stimme', () => {
+    expect(TIMER_MS.wetten).toBe(30_000);
+    expect(werVonUns.schritt(start()).timerMs).toBe(TIMER_MS.wetten + TIMER_MS.abstimmen);
   });
 });

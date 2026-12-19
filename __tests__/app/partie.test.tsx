@@ -66,8 +66,8 @@ async function schritt(): Promise<void> {
       return druecke('partie-weiter');
     case 'werVonUns':
       if (name === 'abstimmen') {
-        await druecke('tipp-s1');
-        await druecke('tipp-weiter');
+        await druecke('wette-ziel-s1');
+        await druecke('wette-abgeben');
         await druecke('stimme-s1');
         return druecke('abgabe');
       }

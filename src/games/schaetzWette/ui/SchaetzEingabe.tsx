@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { Knopf } from '@/ui/Knopf';
 import { ohneTausenderpunkte } from '@/ui/zahlen';
+import { useKurzerBildschirm } from '@/partie/ui/gemeinsam';
 import { Zahleneingabe } from '@/ui/Zahleneingabe';
 import { abstand } from '@/ui/tokens';
 
@@ -16,6 +17,7 @@ export function SchaetzEingabe({
   einheit: string;
   onFertig: (wert: number) => void;
 }) {
+  const kurz = useKurzerBildschirm();
   const { t } = useTranslation();
   const [ziffern, setZiffern] = useState('');
   return (
@@ -25,6 +27,7 @@ export function SchaetzEingabe({
         onAendern={setZiffern}
         einheit={ohneTausenderpunkte(einheit) ? undefined : einheit}
         tausenderpunkte={!ohneTausenderpunkte(einheit)}
+        kompakt={kurz}
         testID="schaetzung-eingabe"
       />
       <Knopf

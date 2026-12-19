@@ -251,8 +251,9 @@ const styles = StyleSheet.create({
   },
   inhalt: {
     flexGrow: 1,
-    padding: abstand.l,
-    gap: abstand.l,
+    paddingHorizontal: abstand.m,
+    paddingVertical: abstand.s,
+    gap: abstand.m,
     width: '100%',
     maxWidth: 560,
     alignSelf: 'center',

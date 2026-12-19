@@ -12,6 +12,8 @@ type Props<W extends string> = {
   onWahl: (wert: W) => void;
   /** Wird vom Screenreader als Name der Gruppe vorgelesen. */
   beschriftung: string;
+  /** Alle Möglichkeiten in einer Reihe, ohne Mindestbreite (z. B. die fünf Einsätze). */
+  kompakt?: boolean;
   testID?: string;
 };
 
@@ -21,6 +23,7 @@ export function Auswahl<W extends string>({
   wert,
   onWahl,
   beschriftung,
+  kompakt = false,
   testID,
 }: Props<W>) {
   const { farben } = useTheme();
@@ -40,7 +43,11 @@ export function Auswahl<W extends string>({
             accessibilityState={{ checked: gewaehlt }}
             accessibilityLabel={option.titel}
             onPress={() => onWahl(option.wert)}
-            style={[styles.option, { backgroundColor: gewaehlt ? farben.text : farben.flaeche }]}
+            style={[
+              styles.option,
+              kompakt && styles.kompakt,
+              { backgroundColor: gewaehlt ? farben.text : farben.flaeche },
+            ]}
           >
             <Schrift art="textFett" farbe={gewaehlt ? farben.hintergrund : farben.text} mittig>
               {option.titel}
@@ -60,6 +67,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.klein + 2,
     overflow: 'hidden',
   },
+  kompakt: { minWidth: 0, paddingHorizontal: abstand.xs },
   option: {
     flexGrow: 1,
     flexBasis: 0,

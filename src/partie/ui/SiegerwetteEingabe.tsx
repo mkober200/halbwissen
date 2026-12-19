@@ -10,7 +10,7 @@ import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { abstand } from '@/ui/tokens';
 
-import { EinsatzKopf, SpielerWahl } from './gemeinsam';
+import { EinsatzKopf, SpielerWahl, useKurzerBildschirm } from './gemeinsam';
 
 type Props = {
   /** Auf wen man setzen kann. */
@@ -19,6 +19,10 @@ type Props = {
   chips: number;
   /** Die Frage der Wette, z. B. „Wer ist am nächsten dran?“. */
   frage: string;
+  /** Überschrift über dem Einsatz; ohne Angabe „Wie viel setzt du?“. */
+  einsatzFrage?: string;
+  /** Ein Name muss gewählt sein, auch ohne Einsatz (Tipp bei „Wer von uns …?“). */
+  nameNoetig?: boolean;
   /** Ein vorgewählter Name, z. B. der Tipp bei „Wer von uns …?“. */
   vorgewaehlt?: SpielerId | null;
   /** Ohne Namenswahl: nur der Einsatz (der Name kommt von woanders). */
@@ -36,19 +40,22 @@ export function SiegerwetteEingabe({
   spieler,
   chips,
   frage,
+  einsatzFrage,
+  nameNoetig = false,
   vorgewaehlt = null,
   nurEinsatz = false,
   knopf,
   onAbgeben,
 }: Props) {
   const { t } = useTranslation();
+  const kurz = useKurzerBildschirm();
   const [auf, setAuf] = useState<SpielerId | null>(vorgewaehlt);
   const [einsatz, setEinsatz] = useState(0);
   const stufen = WETT_STUFEN.filter((stufe) => stufe <= chips);
   const ziel = nurEinsatz ? vorgewaehlt : auf;
-  const fehltName = einsatz > 0 && ziel === null;
+  const fehltName = (nameNoetig || einsatz > 0) && ziel === null;
   const name = spieler.find((s) => s.id === ziel)?.name ?? '';
-  const wette: Siegerwette = { auf: einsatz > 0 ? ziel : null, einsatz };
+  const wette: Siegerwette = { auf: einsatz > 0 || nameNoetig ? ziel : null, einsatz };
 
   const waehle = (id: SpielerId) => {
     setAuf(id);
@@ -65,21 +72,26 @@ export function SiegerwetteEingabe({
             gewaehlt={auf}
             onWahl={waehle}
             beschriftung={frage}
+            raster
             testID="wette-ziel"
           />
         </>
       )}
-      <EinsatzKopf titel={t('siegerwette.wieViel')} chips={chips} />
+      <EinsatzKopf titel={einsatzFrage ?? t('siegerwette.wieViel')} chips={chips} />
       <Auswahl<string>
-        beschriftung={t('siegerwette.wieViel')}
+        beschriftung={einsatzFrage ?? t('siegerwette.wieViel')}
+        kompakt
         wert={String(einsatz)}
         onWahl={(wert) => setEinsatz(Number(wert))}
         optionen={stufen.map((stufe) => ({ wert: String(stufe), titel: String(stufe) }))}
         testID="wette-einsatz"
       />
-      <Schrift art="klein" gedaempft>
-        {fehltName ? t('siegerwette.erstName') : t('siegerwette.regel')}
-      </Schrift>
+      {/* Die Regel steht auch auf der Spielkarte; auf kleinen Handys fehlt dafür der Platz. */}
+      {fehltName || !kurz ? (
+        <Schrift art="klein" gedaempft>
+          {fehltName ? t('siegerwette.erstName') : t('siegerwette.regel')}
+        </Schrift>
+      ) : null}
       <Knopf
         titel={
           knopf
@@ -97,5 +109,5 @@ export function SiegerwetteEingabe({
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.m },
+  block: { gap: abstand.s },
 });

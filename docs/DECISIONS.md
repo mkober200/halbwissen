@@ -505,3 +505,9 @@ Format pro Eintrag:
 - **Betrifft:** SPEC 5, DECISIONS „Siegerwette: erst setzen, dann die eigene Aufgabe“
 - **Entscheidung:** Neben „Wie viel setzt du?“ steht bei jeder Siegerwette der eigene Chipstand, z. B. „Du hast 1.250 Chips“. Das gilt auch für den Tipp bei „Wer von uns …?“.
 - **Begründung:** Wunsch des Nutzers: Man soll beim Setzen sehen, wie viele Chips man hat.
+
+## 2026-12-19 · 30 Sekunden zum Wetten, Wett-Bildschirm ohne Scrollen
+
+- **Betrifft:** SPEC 4.8, 16; DECISIONS „Siegerwette: erst setzen, dann die eigene Aufgabe“
+- **Entscheidung:** Der Timer „Wetten“ dauert 30 s statt 20 s. Bei „Wer von uns …?“ hat der Tipp mit Einsatz eigene 30 s, danach die Stimme eigene 20 s („Abstimmen“). Die Bildschirme zum Wetten und Abstimmen passen ohne Scrollen auf ein Handy, auch mit 12 Spielern: Die Spieler stehen als kleine Kacheln nebeneinander (bis 4 Spieler zwei Spalten, sonst drei), die fünf Einsätze in einer Reihe, die Frage etwas kleiner, Kopfzeile und Abstände knapper.
+- **Begründung:** Wunsch des Nutzers: mehr Zeit zum Entscheiden und alles auf einen Blick, ohne nach unten zu scrollen.
