@@ -169,3 +169,37 @@ Format pro Eintrag:
 - **Betrifft:** SPEC 3.2, 15.1
 - **Entscheidung:** Spielernamen haben höchstens 16 Zeichen. Leerzeichen am Anfang und Ende entfernt der Profil-Bildschirm beim Speichern.
 - **Begründung:** Die Spec nennt keine Grenze. 16 Zeichen passen in Weitergabe-Screen, Zahlenstrahl und Zwischenstand, ohne dass Namen abgeschnitten werden.
+
+## 2026-12-19 · Neues Spiel „Glaubst du mir?“ statt „Zwei Wahrheiten, eine Lüge“
+
+- **Betrifft:** SPEC 6.10, 9, 17.2 (Änderung der Spec auf Wunsch des Nutzers)
+- **Entscheidung:** 6.10 wird ersetzt durch „Glaubst du mir?“ (Bluff · ab 3 · langsam: nein).
+  - Spielkarte: Prinzip „Einer kennt die Wahrheit. Sagt er sie auch?“. Schritte: 1. Der Sprecher sieht geheim, ob eine Behauptung stimmt. 2. Er sagt laut „Stimmt“ oder „Unsinn“, ehrlich oder gelogen. 3. Alle anderen wetten: Glaubst du ihm? Chips: Richtige Wette zahlt doppelt. Sprecher +50 pro reingelegtem Spieler.
+  - Ablauf: 3 Sprecher pro Auftritt, bevorzugt Spieler, die noch nicht dran waren. Der Sprecher sieht Behauptung, Lösung und Erklärung und legt verdeckt fest, was er sagt. Die anderen wetten „Glaub ich“ oder „Glaub ich nicht“ mit 0, 50, 100, 150 oder 200 Chips (wie SPEC 5). Lobby: auf dem eigenen Handy. Ein Handy: Auf „3, 2, 1“ zeigen alle gleichzeitig Daumen hoch oder runter, danach tippt jeder seinen Einsatz ein. Auflösung mit Erklärung und Quelle.
+  - Inhalt: Behauptungen aus „Wahr oder Unsinn“ (6.6). Sie gelten spielübergreifend als gesehen.
+  - Genaue Zeiten und Sonderfälle werden beim Bau des Spiels (ab Phase 2) festgelegt und hier ergänzt.
+- **Begründung:** Der Nutzer fand das alte Spiel nicht gut genug. Im neuen muss niemand etwas über sich erfinden, die App liefert den Stoff, und es wird mit Chips gewettet.
+
+## 2026-12-19 · Neues Spiel „Hand aufs Herz“ statt „Pointe“
+
+- **Betrifft:** SPEC 6.14, 9, 13, 17.2 (Änderung der Spec auf Wunsch des Nutzers)
+- **Entscheidung:** 6.14 wird ersetzt durch „Hand aufs Herz“ (Soziales · ab 4 · langsam: ja).
+  - Spielkarte: Prinzip „Wie viele von euch haben das schon mal gemacht?“. Schritte: 1. Frage lesen. 2. Geheim Ja oder Nein tippen. 3. Schätzen, wie viele Ja gesagt haben. Chips: Genau richtig +150, um eins daneben +50.
+  - Ablauf: 3 Fragen pro Auftritt (Ein Handy skaliert nach 3.5). Antwort und Schätzung auf einem Bildschirm. Gezeigt wird nur die Anzahl der Ja-Stimmen, nie wer was geantwortet hat.
+  - Inhalt: kuratierte Ja/Nein-Fragen mit Altersstufe, nichts Intimes oder Verletzendes (17.3).
+  - Mit „Pointe“ entfallen Notfall-Pointen, die Freitext-Moderation für Pointen und die Publikumswertung für Pointen (13).
+- **Begründung:** Wunsch des Nutzers. Ohne Schreiben geht das Spiel schneller, und es bringt die Gruppe über sich selbst ins Gespräch.
+
+## 2026-12-19 · Nur noch 5 Awards
+
+- **Betrifft:** SPEC 9 (Änderung der Spec auf Wunsch des Nutzers)
+- **Entscheidung:** Es gibt nur noch diese 5 Awards, in dieser Reihenfolge:
+  1. Lügenbaron: die meisten reingelegten Mitspieler
+  2. Wandelndes Lexikon: die meisten richtigen Antworten in der Säule Wissen
+  3. Schnellster Daumen: die besten Platzierungen in den Skill-Spielen
+  4. Zocker des Abends: die höchste Summe aller Einsätze
+  5. Pechvogel: der größte Chipverlust in einer einzelnen Runde
+
+  Ein Award wird nur vergeben, wenn passende Spiele vorkamen und der Wert über 0 liegt. Jeder Spieler bekommt höchstens einen Award, bei Gleichstand gewinnt der höhere Chipstand. Nicht jeder Spieler bekommt einen Award. „Gute Seele“ entfällt. Was genau in Lügenbaron und Schnellster Daumen zählt, wird mit den neuen Spielen festgelegt.
+
+- **Begründung:** Der Nutzer wünscht wenige, starke Kategorien statt 18.
