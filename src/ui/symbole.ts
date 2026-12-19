@@ -25,6 +25,9 @@ const { LightningIcon } = require('phosphor-react-native/src/icons/Lightning') a
 const { BackspaceIcon } = require('phosphor-react-native/src/icons/Backspace') as {
   BackspaceIcon: Icon;
 };
+const { DeviceMobileIcon } = require('phosphor-react-native/src/icons/DeviceMobile') as {
+  DeviceMobileIcon: Icon;
+};
 const { InfoIcon } = require('phosphor-react-native/src/icons/Info') as { InfoIcon: Icon };
 const { CheckCircleIcon } = require('phosphor-react-native/src/icons/CheckCircle') as {
   CheckCircleIcon: Icon;
@@ -66,6 +69,7 @@ export const symbol = {
   zurueck: CaretLeftIcon,
   weiter: CaretRightIcon,
   haken: CheckIcon,
+  handy: DeviceMobileIcon,
 } as const satisfies Record<string, Icon>;
 
 /** Einheitliche Strichstärke aller Bedien-Symbole (SPEC 16.4). */

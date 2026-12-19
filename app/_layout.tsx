@@ -52,7 +52,12 @@ export default function RootLayout() {
           headerShown: false,
           contentStyle: { backgroundColor: farben.hintergrund },
         }}
-      />
+      >
+        {/* Vom Intro aus wird weich übergeblendet (DECISIONS.md). */}
+        <Stack.Screen name="index" options={{ animation: 'none' }} />
+        <Stack.Screen name="start" options={{ animation: 'fade' }} />
+        <Stack.Screen name="einfuehrung" options={{ animation: 'fade', gestureEnabled: false }} />
+      </Stack>
     </>
   );
 }

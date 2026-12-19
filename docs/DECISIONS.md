@@ -252,3 +252,20 @@ Format pro Eintrag:
   - Inhalt: keiner nötig.
   - Mit „Tabu-Sprint“ entfallen die Tabu-Karten und der Timer „Tabu-Sprint pro Erklärer“ (4.8).
 - **Begründung:** Wunsch des Nutzers. Damit sind alle fünf ersetzten Spiele entschieden: Wundertüte (6.9), Glaubst du mir? (6.10), Hand aufs Herz (6.14), Ruhige Hand (6.19), Chipturm (6.20). Die Säulen bleiben verteilt wie bisher.
+
+## 2026-12-19 · Intro bei jedem Start, Karten austeilen und umdrehen
+
+- **Betrifft:** SPEC 11, 16.5, 16.8 (Wunsch des Nutzers)
+- **Entscheidung:** Bei jedem App-Start läuft ein Intro von etwa 3 Sekunden: Der Logo-Chip dreht sich einmal wie eine geworfene Münze und füllt sich, der Slogan blendet ein, die vier Säulenkarten werden verdeckt ausgeteilt (alle 120 ms eine) und dann einzeln umgedreht (alle 180 ms, je 250 ms). Die Rückseite ist schwarz mit rotem Rahmen und dem Chip. Ein Tipp irgendwo überspringt das Intro. Danach geht es beim ersten Start in die Einführung, sonst zum Startbildschirm. Mit „Bewegung reduzieren“ gibt es nur Überblendungen, etwa 1,5 Sekunden. Das Intro wird durch den nächsten Bildschirm ersetzt, darum schließt die Zurück-Taste von Android auf dem Startbildschirm die App.
+- **Begründung:** Wunsch des Nutzers. Austeilen und Umdrehen kombiniert, weil jede Säule so einen kleinen Aufdeck-Moment bekommt. Jeder Einzelschritt bleibt bei höchstens 250 ms (16.5).
+
+## 2026-12-19 · Bildschirme in Phase 1
+
+- **Betrifft:** SPEC 11, 15.1, 16.8, 20 (Phase 1)
+- **Entscheidung:**
+  - Der Startbildschirm zeigt Logo-Chip, Slogan, Kartenfächer und nur den Knopf „Einstellungen“ (Wunsch des Nutzers: nur fertige Knöpfe). Er sieht aus wie das Ende des Intros, damit der Wechsel nahtlos ist. Der große Schriftzug unter dem Chip entfällt, weil der Chip ihn schon trägt.
+  - Die Einführung hat 3 sichtbare Schritte: Willkommen, drei Wischkarten (Texte exakt aus SPEC 11, je mit kleiner Animation), Name und Avatar. Die Probierrunde braucht „Innere Uhr“ und kommt in Phase 2 zwischen Karten und Profil dazu, statt jetzt einen leeren Platzhalter zu zeigen (16.1). „Überspringen“ steht oben rechts auf jedem Schritt, merkt sich die Einführung als gesehen und führt zum Startbildschirm. Wird die Einführung aus den Einstellungen gestartet, springt sie am Ende zum vorhandenen Startbildschirm zurück.
+  - Ist noch kein Avatar gespeichert, schlägt der Profil-Bildschirm eine zufällige Figur und Farbe vor. So ist man mit einem Tipp fertig (Ziel aus SPEC 11: in weniger als einer Minute spielbereit).
+  - Der Bildschirm „Bausteine“ zeigt alle Bausteine zum Ausprobieren. Er ist nur dabei, wenn die Testversion mit `EXPO_PUBLIC_BAUSTEINE=1` hochgeladen wird, und fehlt in der Store-Version.
+  - Schalter im Aus-Zustand haben eine gedämpfte statt einer Linienfarbe, damit sie im dunklen Modus sichtbar bleiben.
+- **Begründung:** Umsetzung des freigegebenen Plans für Phase 1. Die Empfehlung zum Bausteine-Bildschirm hat der Nutzer nicht beantwortet, darum gilt die empfohlene Variante.

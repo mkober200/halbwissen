@@ -36,9 +36,9 @@ export function Schalter({ titel, beschreibung, wert, onAendern, testID }: Props
       <Switch
         value={wert}
         onValueChange={onAendern}
-        trackColor={{ false: farben.linien, true: farben.akzent }}
+        trackColor={{ false: farben.textGedaempft, true: farben.akzent }}
         thumbColor={farben.flaeche}
-        ios_backgroundColor={farben.linien}
+        ios_backgroundColor={farben.textGedaempft}
         // Die Zeile selbst ist das Bedienelement für Screenreader.
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"

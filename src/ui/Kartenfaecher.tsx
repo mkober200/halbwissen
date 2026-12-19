@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { type LayoutChangeEvent, StyleSheet, View } from 'react-native';
 import Animated, {
+  Easing,
   interpolate,
   type SharedValue,
   useAnimatedStyle,
-  useReducedMotion,
   useSharedValue,
   withDelay,
   withSpring,
@@ -12,13 +12,35 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { SAEULEN, type Saeule } from '../engine/saeulen';
-import { KARTEN_VERHAELTNIS, SaeulenKarte } from './SaeulenKarte';
+import { KARTEN_VERHAELTNIS, KartenRueckseite, SaeulenKarte } from './SaeulenKarte';
 import { abstand, bewegung, federSanft } from './tokens';
+import { useBewegungReduziert } from './zugang';
+
+/**
+ * - `austeilen`: Karten fliegen offen in den Fächer.
+ * - `austeilenUndAufdecken`: Karten kommen verdeckt und werden danach einzeln umgedreht (Intro).
+ * - `stehend`: Der Fächer liegt schon da, ohne Animation.
+ */
+export type FaecherAblauf = 'austeilen' | 'austeilenUndAufdecken' | 'stehend';
 
 type Props = {
   /** Verzögerung in ms, bevor die erste Karte ausgeteilt wird. */
   verzoegerung?: number;
+  ablauf?: FaecherAblauf;
 };
+
+/** Pause zwischen dem Austeilen der letzten Karte und dem ersten Umdrehen. */
+const PAUSE_VOR_AUFDECKEN = 350;
+/** Abstand zwischen zwei umgedrehten Karten. */
+const ABSTAND_AUFDECKEN = 180;
+
+/** Zeitpunkt in ms, zu dem der Fächer fertig ist. Das Intro richtet sich danach. */
+export function faecherDauer(ablauf: FaecherAblauf, verzoegerung: number, anzahl: number): number {
+  if (ablauf === 'stehend') return 0;
+  const ausgeteilt = verzoegerung + (anzahl - 1) * bewegung.austeilen + bewegung.lang;
+  if (ablauf === 'austeilen') return ausgeteilt;
+  return ausgeteilt + PAUSE_VOR_AUFDECKEN + (anzahl - 1) * ABSTAND_AUFDECKEN + bewegung.lang;
+}
 
 const MAX_KARTENBREITE = 116;
 const MIN_KARTENBREITE = 84;
@@ -70,7 +92,7 @@ export function faecherLage(
  * Die vier Säulen als Spielkarten, die aus der Mitte zu einem Fächer ausgeteilt werden.
  * Mit „Bewegung reduzieren“ werden sie nur eingeblendet (SPEC 16.5).
  */
-export function Kartenfaecher({ verzoegerung = 0 }: Props) {
+export function Kartenfaecher({ verzoegerung = 0, ablauf = 'austeilen' }: Props) {
   const [breite, setBreite] = useState(0);
   const { kartenbreite, abstandX, neigung } = faecherMasse(breite, SAEULEN.length);
   const kartenhoehe = kartenbreite * KARTEN_VERHAELTNIS;
@@ -90,6 +112,16 @@ export function Kartenfaecher({ verzoegerung = 0 }: Props) {
             kartenbreite={kartenbreite}
             links={(breite - kartenbreite) / 2}
             verzoegerung={verzoegerung + index * bewegung.austeilen}
+            aufdeckenNach={
+              ablauf === 'austeilenUndAufdecken'
+                ? verzoegerung +
+                  (SAEULEN.length - 1) * bewegung.austeilen +
+                  bewegung.lang +
+                  PAUSE_VOR_AUFDECKEN +
+                  index * ABSTAND_AUFDECKEN
+                : null
+            }
+            stehend={ablauf === 'stehend'}
           />
         ))}
     </View>
@@ -102,25 +134,76 @@ type KartenProps = {
   kartenbreite: number;
   links: number;
   verzoegerung: number;
+  /** Zeitpunkt in ms, zu dem die verdeckte Karte umgedreht wird. `null`: kommt offen. */
+  aufdeckenNach: number | null;
+  stehend: boolean;
 };
 
-function AusgeteilteKarte({ saeule, lage, kartenbreite, links, verzoegerung }: KartenProps) {
-  const reduziert = useReducedMotion();
-  const fortschritt = useSharedValue(reduziert ? 1 : 0);
-  const sichtbar = useSharedValue(0);
+function AusgeteilteKarte({
+  saeule,
+  lage,
+  kartenbreite,
+  links,
+  verzoegerung,
+  aufdeckenNach,
+  stehend,
+}: KartenProps) {
+  const reduziert = useBewegungReduziert();
+  const fortschritt = useSharedValue(reduziert || stehend ? 1 : 0);
+  const sichtbar = useSharedValue(stehend ? 1 : 0);
+  // 0 = Rückseite oben, 1 = Vorderseite oben
+  const seite = useSharedValue(aufdeckenNach === null || stehend ? 1 : 0);
 
   useEffect(() => {
+    if (stehend) return;
     sichtbar.set(withDelay(verzoegerung, withTiming(1, { duration: bewegung.lang })));
     if (!reduziert) {
       fortschritt.set(withDelay(verzoegerung, withSpring(1, federSanft)));
     }
-  }, [fortschritt, sichtbar, reduziert, verzoegerung]);
+    if (aufdeckenNach !== null) {
+      seite.set(
+        withDelay(
+          aufdeckenNach,
+          withTiming(1, {
+            duration: reduziert ? bewegung.kurz : bewegung.lang,
+            easing: Easing.inOut(Easing.quad),
+          }),
+        ),
+      );
+    }
+  }, [fortschritt, sichtbar, seite, reduziert, verzoegerung, aufdeckenNach, stehend]);
 
   const stil = useKartenStil(fortschritt, sichtbar, lage);
+  // Umdrehen um die senkrechte Achse; mit „Bewegung reduzieren“ nur überblenden.
+  const vorne = useAnimatedStyle(() => ({
+    opacity: reduziert ? seite.value : seite.value < 0.5 ? 0 : 1,
+    transform: reduziert
+      ? []
+      : [
+          { perspective: 800 },
+          { rotateY: `${interpolate(seite.value, [0.5, 1], [-90, 0], 'clamp')}deg` },
+        ],
+  }));
+  const hinten = useAnimatedStyle(() => ({
+    opacity: reduziert ? 1 - seite.value : seite.value < 0.5 ? 1 : 0,
+    transform: reduziert
+      ? []
+      : [
+          { perspective: 800 },
+          { rotateY: `${interpolate(seite.value, [0, 0.5], [0, 90], 'clamp')}deg` },
+        ],
+  }));
 
   return (
     <Animated.View style={[styles.karte, { left: links }, stil]}>
-      <SaeulenKarte saeule={saeule} breite={kartenbreite} />
+      <Animated.View style={vorne}>
+        <SaeulenKarte saeule={saeule} breite={kartenbreite} />
+      </Animated.View>
+      {aufdeckenNach !== null && (
+        <Animated.View style={[styles.rueckseite, hinten]} pointerEvents="none">
+          <KartenRueckseite breite={kartenbreite} />
+        </Animated.View>
+      )}
     </Animated.View>
   );
 }
@@ -150,5 +233,10 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: abstand.s,
     transformOrigin: 'center bottom',
+  },
+  rueckseite: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
   },
 });

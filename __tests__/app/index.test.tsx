@@ -1,37 +1,91 @@
 import '@/i18n';
 
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
-import Startbildschirm from '../../app/index';
+import { STANDARD_EINSTELLUNGEN } from '@/einstellungen/schema';
+import { useEinstellungsStore } from '@/einstellungen/store';
+
+import Intro, { INTRO_DAUER } from '../../app/index';
+import Startbildschirm from '../../app/start';
+
+jest.mock('expo-router', () => ({
+  router: {
+    replace: jest.fn(),
+    push: jest.fn(),
+    back: jest.fn(),
+    canDismiss: jest.fn(() => false),
+    dismissTo: jest.fn(),
+  },
+}));
+const mockRouter = (jest.requireMock('expo-router') as { router: Record<string, jest.Mock> })
+  .router;
+
+function setzeGesehen(gesehen: boolean) {
+  useEinstellungsStore.setState({
+    werte: { ...STANDARD_EINSTELLUNGEN, einfuehrungGesehen: gesehen },
+    geladen: true,
+  });
+}
+
+describe('Intro', () => {
+  beforeEach(() => {
+    jest.useFakeTimers();
+    jest.clearAllMocks();
+  });
+  afterEach(() => jest.useRealTimers());
+
+  it('dauert etwa 3 Sekunden', () => {
+    expect(INTRO_DAUER).toBeGreaterThanOrEqual(2500);
+    expect(INTRO_DAUER).toBeLessThanOrEqual(3500);
+  });
+
+  it('führt beim ersten Start in die Einführung', async () => {
+    setzeGesehen(false);
+    await render(<Intro />);
+    expect(
+      screen.getByLabelText('HALBWISSEN-Logo: Pokerchip, oben schwarz, unten rot'),
+    ).toBeOnTheScreen();
+    await act(() => jest.advanceTimersByTime(INTRO_DAUER - 100));
+    expect(mockRouter.replace).not.toHaveBeenCalled();
+    await act(() => jest.advanceTimersByTime(200));
+    expect(mockRouter.replace).toHaveBeenCalledWith('/einfuehrung');
+  });
+
+  it('führt später direkt zum Startbildschirm', async () => {
+    setzeGesehen(true);
+    await render(<Intro />);
+    await act(() => jest.advanceTimersByTime(INTRO_DAUER + 100));
+    expect(mockRouter.replace).toHaveBeenCalledWith('/start');
+    expect(mockRouter.replace).toHaveBeenCalledTimes(1);
+  });
+
+  it('lässt sich mit einem Tipp überspringen', async () => {
+    setzeGesehen(true);
+    await render(<Intro />);
+    await fireEvent.press(screen.getByTestId('intro'));
+    expect(mockRouter.replace).toHaveBeenCalledWith('/start');
+    await act(() => jest.advanceTimersByTime(INTRO_DAUER + 100));
+    expect(mockRouter.replace).toHaveBeenCalledTimes(1);
+  });
+});
 
 describe('Startbildschirm', () => {
-  it('zeigt Name, Slogan und die vier Säulen als Karten', async () => {
-    await render(<Startbildschirm />);
+  beforeEach(() => jest.clearAllMocks());
 
-    expect(screen.getByText('HALBWISSEN')).toBeOnTheScreen();
+  it('zeigt Logo, Slogan, die vier Säulen und den Knopf „Einstellungen“', async () => {
+    setzeGesehen(true);
+    await render(<Startbildschirm />);
     expect(
       screen.getByText('Das Partyspiel für alle, die von allem ein bisschen Ahnung haben.'),
     ).toBeOnTheScreen();
     expect(screen.getByText('22 Minispiele in vier Säulen')).toBeOnTheScreen();
-    expect(
-      screen.getByLabelText('HALBWISSEN-Logo: Pokerchip, oben schwarz, unten rot'),
-    ).toBeOnTheScreen();
-
-    // Der Fächer teilt erst aus, wenn er seine Breite kennt.
     await fireEvent(screen.getByTestId('kartenfaecher'), 'layout', {
       nativeEvent: { layout: { x: 0, y: 0, width: 342, height: 200 } },
     });
     for (const name of ['Wissen', 'Bluff', 'Soziales', 'Skill']) {
-      expect(screen.getByText(name)).toBeOnTheScreen();
       expect(screen.getByLabelText(`Säule ${name}`)).toBeOnTheScreen();
     }
-  });
-
-  it('lässt sich antippen, ohne zu stolpern (Chip-Wurf)', async () => {
-    await render(<Startbildschirm />);
-    await fireEvent.press(
-      screen.getByLabelText('HALBWISSEN-Logo: Pokerchip, oben schwarz, unten rot'),
-    );
-    expect(screen.getByText('HALBWISSEN')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByTestId('start-einstellungen'));
+    expect(mockRouter.push).toHaveBeenCalledWith('/einstellungen');
   });
 });
