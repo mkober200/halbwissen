@@ -68,4 +68,11 @@ describe('Profil', () => {
     expect(werte().name).toBe('Maximilian-Alexa');
     expect(werte().avatar).not.toBeNull();
   });
+
+  it('speichert keinen leeren Namen', async () => {
+    await render(<Profil />);
+    await fireEvent.changeText(screen.getByTestId('profil-name'), '  ');
+    await fireEvent.press(screen.getByTestId('profil-speichern'));
+    expect(mockRouter.back).not.toHaveBeenCalled();
+  });
 });

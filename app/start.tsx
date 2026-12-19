@@ -1,11 +1,10 @@
 import { Buehne } from '@/bildschirme/Buehne';
-import { EinstellungenKnopf, StartLogo } from '@/bildschirme/StartKopf';
+import { EinstellungenKnopf, SpielStartenKnopf, StartLogo } from '@/bildschirme/StartKopf';
 import { Bildschirm } from '@/ui/Bildschirm';
 
 /**
  * Startbildschirm (SPEC 16.8): Logo links oben, Einstellungen als Zahnrad rechts oben,
- * darunter Slogan und Kartenfächer. „Spiel starten“ kommt in Phase 2 unten dazu,
- * „Spiele“ und „Gruppen“ in Phase 7.
+ * darunter Slogan, Kartenfächer und „Spiel starten“. „Spiele“ und „Gruppen“ kommen in Phase 7.
  */
 export default function Startbildschirm() {
   return (
@@ -15,7 +14,7 @@ export default function Startbildschirm() {
       rechts={<EinstellungenKnopf />}
       testID="startbildschirm"
     >
-      <Buehne art="fertig" />
+      <Buehne art="fertig" unten={<SpielStartenKnopf />} />
     </Bildschirm>
   );
 }

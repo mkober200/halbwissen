@@ -47,8 +47,12 @@ export default function Einfuehrung() {
   const profil = useProfilEntwurf();
   const nummer = SCHRITTE.indexOf(schritt) + 1;
 
-  const beenden = async (mitProfil: boolean) => {
-    if (mitProfil) await speichereProfil(profil.entwurf);
+  const nameFehlt = profil.entwurf.name.trim() === '';
+
+  /** Nur über den letzten Schritt: Name und Avatar sind Pflicht (DECISIONS.md). */
+  const beenden = async () => {
+    if (nameFehlt) return;
+    await speichereProfil(profil.entwurf);
     await setzeEinstellung('einfuehrungGesehen', true);
     zumStart();
   };
@@ -63,7 +67,7 @@ export default function Einfuehrung() {
     else if (schritt === 'karten') {
       if (karte < KARTEN.length - 1) zeigeKarte(karte + 1);
       else setSchritt('profil');
-    } else void beenden(true);
+    } else void beenden();
   };
 
   const gewischt = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
@@ -76,17 +80,20 @@ export default function Einfuehrung() {
         <Schrift art="klein" gedaempft>
           {t('einfuehrung.fortschritt', { nummer, gesamt: SCHRITTE.length })}
         </Schrift>
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => void beenden(false)}
-          hitSlop={abstand.s}
-          style={styles.ueberspringen}
-          testID="einfuehrung-ueberspringen"
-        >
-          <Schrift art="textFett" style={styles.unterstrichen}>
-            {t('einfuehrung.ueberspringen')}
-          </Schrift>
-        </Pressable>
+        {/* „Überspringen“ überspringt die Erklärung, nicht Name und Avatar (DECISIONS.md). */}
+        {schritt !== 'profil' && (
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => setSchritt('profil')}
+            hitSlop={abstand.s}
+            style={styles.ueberspringen}
+            testID="einfuehrung-ueberspringen"
+          >
+            <Schrift art="textFett" style={styles.unterstrichen}>
+              {t('einfuehrung.ueberspringen')}
+            </Schrift>
+          </Pressable>
+        )}
       </View>
 
       {schritt === 'willkommen' && (
@@ -158,9 +165,15 @@ export default function Einfuehrung() {
       )}
 
       <View style={styles.unten}>
+        {schritt === 'profil' && nameFehlt && (
+          <Schrift art="klein" mittig gedaempft>
+            {t('profil.nameNoetig')}
+          </Schrift>
+        )}
         <Knopf
           titel={schritt === 'profil' ? t('einfuehrung.fertig') : t('einfuehrung.weiter')}
           onPress={weiter}
+          deaktiviert={schritt === 'profil' && nameFehlt}
           testID="einfuehrung-weiter"
         />
       </View>
@@ -221,6 +234,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   unten: {
+    gap: abstand.s,
     paddingHorizontal: abstand.l,
     paddingBottom: abstand.m,
     paddingTop: abstand.s,

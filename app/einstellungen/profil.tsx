@@ -17,6 +17,7 @@ export default function Profil() {
       unten={
         <Knopf
           titel={t('profil.speichern')}
+          deaktiviert={profil.entwurf.name.trim() === ''}
           onPress={() => {
             void speichereProfil(profil.entwurf).then(() => router.back());
           }}

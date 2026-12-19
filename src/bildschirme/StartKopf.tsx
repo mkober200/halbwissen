@@ -4,6 +4,7 @@ import { Pressable, StyleSheet } from 'react-native';
 import Animated, { interpolate, type SharedValue, useAnimatedStyle } from 'react-native-reanimated';
 
 import { HalbChip } from '@/ui/HalbChip';
+import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { SYMBOL_GEWICHT, symbol } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
@@ -85,7 +86,22 @@ export function EinstellungenVorschau({ wechsel }: Required<Props>) {
   );
 }
 
+/** Die Hauptaktion des Startbildschirms (SPEC 11): führt zu „Modus wählen“. */
+export function SpielStartenKnopf() {
+  const { t } = useTranslation();
+  return (
+    <Knopf
+      titel={t('start.spielStarten')}
+      symbol={symbol.spielen}
+      onPress={() => router.push('/spielen')}
+      testID="start-spielen"
+      style={styles.spielen}
+    />
+  );
+}
+
 const styles = StyleSheet.create({
+  spielen: { alignSelf: 'stretch' },
   logo: {
     flexDirection: 'row',
     alignItems: 'center',

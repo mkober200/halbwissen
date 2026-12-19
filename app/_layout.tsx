@@ -58,6 +58,7 @@ export default function RootLayout() {
         <Stack.Screen name="index" options={{ animation: 'none' }} />
         <Stack.Screen name="start" options={{ animation: 'none' }} />
         <Stack.Screen name="einfuehrung" options={{ animation: 'fade', gestureEnabled: false }} />
+        <Stack.Screen name="spielen" />
       </Stack>
     </>
   );

@@ -48,6 +48,11 @@ const { CaretRightIcon } = require('phosphor-react-native/src/icons/CaretRight')
   CaretRightIcon: Icon;
 };
 const { CheckIcon } = require('phosphor-react-native/src/icons/Check') as { CheckIcon: Icon };
+const { DevicesIcon } = require('phosphor-react-native/src/icons/Devices') as {
+  DevicesIcon: Icon;
+};
+const { QrCodeIcon } = require('phosphor-react-native/src/icons/QrCode') as { QrCodeIcon: Icon };
+const { PlayIcon } = require('phosphor-react-native/src/icons/Play') as { PlayIcon: Icon };
 /* eslint-enable @typescript-eslint/no-require-imports */
 
 /** Jede Säule hat ein festes Symbol, damit sie nie nur an der Farbe erkennbar ist (SPEC 16.2). */
@@ -70,6 +75,9 @@ export const symbol = {
   weiter: CaretRightIcon,
   haken: CheckIcon,
   handy: DeviceMobileIcon,
+  geraete: DevicesIcon,
+  qrCode: QrCodeIcon,
+  spielen: PlayIcon,
 } as const satisfies Record<string, Icon>;
 
 /** Einheitliche Strichstärke aller Bedien-Symbole (SPEC 16.4). */

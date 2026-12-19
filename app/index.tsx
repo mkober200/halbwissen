@@ -5,7 +5,7 @@ import { Pressable, StyleSheet } from 'react-native';
 import { Easing, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { Buehne, INTRO_ZEIT } from '@/bildschirme/Buehne';
-import { EinstellungenVorschau, StartLogo } from '@/bildschirme/StartKopf';
+import { EinstellungenVorschau, SpielStartenKnopf, StartLogo } from '@/bildschirme/StartKopf';
 import { useEinstellung } from '@/einstellungen/store';
 import { SAEULEN } from '@/engine/saeulen';
 import { Bildschirm } from '@/ui/Bildschirm';
@@ -78,7 +78,7 @@ export default function Intro() {
         links={mitKopf ? <StartLogo wechsel={wechsel} /> : undefined}
         rechts={mitKopf ? <EinstellungenVorschau wechsel={wechsel} /> : undefined}
       >
-        <Buehne art="intro" wechsel={wechsel} />
+        <Buehne art="intro" wechsel={wechsel} unten={mitKopf ? <SpielStartenKnopf /> : undefined} />
       </Bildschirm>
     </Pressable>
   );

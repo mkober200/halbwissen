@@ -290,3 +290,16 @@ Format pro Eintrag:
 - **Ablauf beim Start:** Intro (Ladebildschirm). Beim ersten Start folgt die Einführung, danach der Startbildschirm. Bei jedem weiteren Start wandert am Ende des Intros der große Chip nach oben in die Kopfzeile (ca. 0,65 s), das Zahnrad blendet ein, dann übernimmt der Startbildschirm ohne Überblendung. Eine Überblendung zeigte kurz einen leeren Bildschirm.
 - **Chip-Wurf:** flach statt mit 3D-Perspektive. Nur die Breite schwingt, der Chip steht dabei und am Ende gerade. Die Perspektive ließ ihn schief wirken.
 - **Grund:** Wunsch des Nutzers. Der Startbildschirm glich dem Ladebildschirm, darum war die Weiterleitung nicht zu bemerken. Zur Wahl standen auch ein dunkler Ladebildschirm; der Nutzer wählte „Logo wandert nach oben“.
+
+## 2026-12-19 – Name und Avatar sind beim ersten Start Pflicht
+
+- **Entscheidung:** Vor dem ersten Startbildschirm muss jeder einen Namen eingeben und einen Avatar wählen (der Avatar ist zufällig vorbelegt). „Überspringen“ überspringt nur die Erklärung und springt zu „Wer spielt hier?“. Auf diesem letzten Schritt gibt es kein „Überspringen“, und „Fertig“ geht erst mit Namen. Auch in den Einstellungen lässt sich kein leerer Name speichern.
+- **Abweichung von SPEC 11:** Dort steht „Überspringen“ auf jedem Schritt. Auf dem Schritt Name und Avatar entfällt es jetzt.
+- **Grund:** Wunsch des Nutzers. Mit Name und Avatar ist man sofort spielbereit, und Phase 2 braucht sie für die Spielerliste.
+
+## 2026-12-19 – „Spiel starten“ und „Modus wählen“ schon in Phase 1
+
+- **Entscheidung:** Der Startbildschirm hat unter den Karten den Hauptknopf „Spiel starten“. Er führt zu „Modus wählen“ mit den drei Modi aus SPEC 4.1: Ein Handy, Lobby erstellen, Lobby beitreten. Die Texte stammen aus SPEC 3.1 bis 3.3. Bis die Modi gebaut sind (Ein Handy in Phase 2, Lobby in Phase 3), tragen sie das Schild „Bald“ und lassen sich nicht antippen.
+- **Ausnahme von „nur fertige Knöpfe“:** gilt nur für diesen Knopf, auf ausdrücklichen Wunsch des Nutzers.
+- **Layout:** Mit dem Knopf bekommt der Startbildschirm mehr Abstand zwischen den Teilen (32 statt 24 pt) und sitzt etwas über der Mitte. Im Intro blendet der Knopf beim Wechsel ein, damit das letzte Bild dem Startbildschirm gleicht.
+- **Grund:** Wunsch des Nutzers. Der Startbildschirm wirkte gequetscht.

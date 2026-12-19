@@ -62,19 +62,45 @@ describe('Einführung', () => {
     expect(mockRouter.replace).toHaveBeenCalledWith('/start');
   });
 
-  it.each([0, 1, 2])('„Überspringen“ geht nach %i-mal „Weiter“ zum Start', async (schritte) => {
+  it.each([0, 1, 2])(
+    '„Überspringen“ nach %i-mal „Weiter“ führt zu Name und Avatar, nicht zum Start',
+    async (schritte) => {
+      await render(<Einfuehrung />);
+      for (let i = 0; i < schritte; i += 1) await weiter();
+      await fireEvent.press(screen.getByTestId('einfuehrung-ueberspringen'));
+      expect(screen.getByText('Wer spielt hier?')).toBeOnTheScreen();
+      expect(screen.queryByTestId('einfuehrung-ueberspringen')).toBeNull();
+      expect(werte().einfuehrungGesehen).toBe(false);
+      expect(mockRouter.replace).not.toHaveBeenCalled();
+    },
+  );
+
+  it('geht ohne Namen nicht weiter', async () => {
     await render(<Einfuehrung />);
-    for (let i = 0; i < schritte; i += 1) await weiter();
     await fireEvent.press(screen.getByTestId('einfuehrung-ueberspringen'));
+    expect(screen.getByText("Gib deinen Namen ein, dann geht's los.")).toBeOnTheScreen();
+    await fireEvent.changeText(screen.getByTestId('profil-name'), '   ');
+    await weiter();
+    expect(werte().einfuehrungGesehen).toBe(false);
+    expect(mockRouter.replace).not.toHaveBeenCalled();
+
+    await fireEvent.changeText(screen.getByTestId('profil-name'), 'Tom');
+    await weiter();
+    expect(werte().name).toBe('Tom');
+    expect(werte().avatar).not.toBeNull();
     expect(werte().einfuehrungGesehen).toBe(true);
-    expect(werte().name).toBe('');
     expect(mockRouter.replace).toHaveBeenCalledWith('/start');
   });
 
   it('springt aus den Einstellungen zurück zum vorhandenen Startbildschirm', async () => {
     mockRouter.canDismiss.mockReturnValue(true);
+    useEinstellungsStore.setState({
+      werte: { ...STANDARD_EINSTELLUNGEN, name: 'Lisa', einfuehrungGesehen: true },
+      geladen: true,
+    });
     await render(<Einfuehrung />);
     await fireEvent.press(screen.getByTestId('einfuehrung-ueberspringen'));
+    await weiter();
     expect(mockRouter.dismissTo).toHaveBeenCalledWith('/start');
     expect(mockRouter.replace).not.toHaveBeenCalled();
   });

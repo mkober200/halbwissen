@@ -74,7 +74,7 @@ describe('Intro', () => {
 describe('Startbildschirm', () => {
   beforeEach(() => jest.clearAllMocks());
 
-  it('zeigt Logo oben, Slogan, die vier Säulen und das Zahnrad „Einstellungen“', async () => {
+  it('zeigt Logo oben, Slogan, die vier Säulen und das Zahnrad „Einstellungen“ und „Spiel starten“', async () => {
     setzeGesehen(true);
     await render(<Startbildschirm />);
     expect(screen.getByLabelText('HALBWISSEN')).toBeOnTheScreen();
@@ -90,5 +90,7 @@ describe('Startbildschirm', () => {
     }
     await fireEvent.press(screen.getByTestId('start-einstellungen'));
     expect(mockRouter.push).toHaveBeenCalledWith('/einstellungen');
+    await fireEvent.press(screen.getByText('Spiel starten'));
+    expect(mockRouter.push).toHaveBeenCalledWith('/spielen');
   });
 });

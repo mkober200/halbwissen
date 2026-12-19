@@ -12,7 +12,8 @@
   "start": {
     "saeulenTitel": "22 Minispiele in vier Säulen",
     "saeuleLabel": "Säule {{name}}",
-    "einstellungen": "Einstellungen"
+    "einstellungen": "Einstellungen",
+    "spielStarten": "Spiel starten"
   },
   "saeule": {
     "wissen": "Wissen",
@@ -40,7 +41,8 @@
     "zeichen": "{{anzahl}} von {{max}} Zeichen",
     "figur": "Figur",
     "farbe": "Farbe",
-    "speichern": "Speichern"
+    "speichern": "Speichern",
+    "nameNoetig": "Gib deinen Namen ein, dann geht's los."
   },
   "einstellungen": {
     "titel": "Einstellungen",
@@ -166,5 +168,16 @@
       "rot": "Rot",
       "gold": "Gold"
     }
+  },
+  "modus": {
+    "titel": "Modus wählen",
+    "einHandy": "Ein Handy",
+    "einHandyText": "Ein Handy wird herumgereicht oder liegt in der Mitte. 3–12 Spieler, kein Internet nötig.",
+    "lobbyErstellen": "Lobby erstellen",
+    "lobbyErstellenText": "Jeder spielt am eigenen Handy. 3–12 Spieler und bis zu 100 Zuschauer, Internet nötig.",
+    "lobbyBeitreten": "Lobby beitreten",
+    "lobbyBeitretenText": "Mit dem 4-stelligen Code, einem QR-Code oder einem Einladungslink.",
+    "bald": "Bald",
+    "baldBeschriftung": "{{name}}. Noch nicht verfügbar."
   }
 }
