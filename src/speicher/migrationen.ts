@@ -1,0 +1,40 @@
+/**
+ * Schema der lokalen Datenbank als nummerierte Migrationen (SPEC 18.1: expo-sqlite).
+ * Der erreichte Stand steht in `PRAGMA user_version`. Neue Tabellen kommen nur als
+ * neue Migration mit der nächsten Nummer dazu, alte Migrationen bleiben unverändert.
+ */
+
+export type Migration = { version: number; sql: string };
+
+/** Was die Migrationen von der Datenbank brauchen. Erfüllt von `SQLiteDatabase` aus expo-sqlite. */
+export type MigrierbareDatenbank = {
+  getFirstAsync<T>(sql: string): Promise<T | null>;
+  execAsync(sql: string): Promise<void>;
+  withTransactionAsync(aufgabe: () => Promise<void>): Promise<void>;
+};
+
+export const MIGRATIONEN: readonly Migration[] = [
+  {
+    version: 1,
+    sql: 'CREATE TABLE IF NOT EXISTS einstellungen (schluessel TEXT PRIMARY KEY NOT NULL, wert TEXT NOT NULL);',
+  },
+];
+
+/** Führt alle Migrationen aus, die neuer sind als der gespeicherte Stand. Gibt den neuen Stand zurück. */
+export async function fuehreMigrationenAus(
+  db: MigrierbareDatenbank,
+  migrationen: readonly Migration[] = MIGRATIONEN,
+): Promise<number> {
+  const zeile = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
+  let stand = zeile?.user_version ?? 0;
+  const sortiert = [...migrationen].sort((a, b) => a.version - b.version);
+  for (const migration of sortiert) {
+    if (migration.version <= stand) continue;
+    await db.withTransactionAsync(async () => {
+      await db.execAsync(migration.sql);
+      await db.execAsync(`PRAGMA user_version = ${migration.version}`);
+    });
+    stand = migration.version;
+  }
+  return stand;
+}

@@ -151,3 +151,21 @@ Format pro Eintrag:
 - **Betrifft:** SPEC 0.5
 - **Entscheidung:** Commits gehen direkt auf `main`, ein Commit pro funktionierendem Schritt, jeweils nach grünem `npm run check`.
 - **Begründung:** Es gibt nur eine Person im Projekt, und Freigaben laufen über die Phasen-Abnahme statt über Pull Requests.
+
+## 2026-12-19 · Lokale Datenbank und Ablage der Einstellungen
+
+- **Betrifft:** SPEC 15.1, 18.1, 18.2
+- **Entscheidung:** `src/speicher/` öffnet die expo-sqlite-Datenbank `halbwissen.db` und führt nummerierte Migrationen aus, gesteuert über `PRAGMA user_version`. `src/einstellungen/` enthält das zod-Schema, den Speicher und den zustand-Store. Jede Einstellung liegt als eigene Zeile (Schlüssel, Wert als JSON) in der Tabelle `einstellungen`. Fehlt ein gespeicherter Wert oder ist er kaputt, fällt nur dieses Feld auf seinen Standard zurück. Lässt sich die Datenbank nicht öffnen, startet die App mit Standardwerten. Der Splash bleibt stehen, bis Schriften und Einstellungen geladen sind.
+- **Begründung:** 18.2 nennt keinen Ordner für Geräte-Daten. Ein eigener Ordner trennt sie von Inhalten (`src/content`) und Spiellogik. Die Migrationen sind die Grundlage für Profile, Gruppen und den Gesehen-Verlauf in späteren Phasen.
+
+## 2026-12-19 · Einstellungen in Phase 1
+
+- **Betrifft:** SPEC 15.1, 16.1, 20 (Phase 1)
+- **Entscheidung:** Gespeichert werden Name, Avatar, Sound, Haptik, Schriftgröße, Farbsehschwäche, Bewegung reduzieren (System, an oder aus), Altersstufe und „Einführung gesehen“. Die Standardwerte sind: Sound und Haptik an, Schrift „System“, Bewegung „System“, Altersstufe „Standard“. Der Bildschirm zeigt nur Einstellungen, die schon wirken. Der Sound-Schalter kommt mit den Tönen in Phase 7, ebenso „Spiele“ und „Fehler melden“. Datenschutz, Impressum und Lizenzen kommen in Phase 10.
+- **Begründung:** Schalter ohne Wirkung wären Platzhalter (16.1). Das gilt auch für die Wahl des Nutzers beim Startbildschirm, dort nur fertige Knöpfe zu zeigen.
+
+## 2026-12-19 · Namen höchstens 16 Zeichen
+
+- **Betrifft:** SPEC 3.2, 15.1
+- **Entscheidung:** Spielernamen haben höchstens 16 Zeichen. Leerzeichen am Anfang und Ende entfernt der Profil-Bildschirm beim Speichern.
+- **Begründung:** Die Spec nennt keine Grenze. 16 Zeichen passen in Weitergabe-Screen, Zahlenstrahl und Zwischenstand, ohne dass Namen abgeschnitten werden.

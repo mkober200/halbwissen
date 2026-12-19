@@ -11,6 +11,8 @@ import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
 
+import { ladeGespeicherteEinstellungen } from '@/einstellungen/laden';
+import { useEinstellungsStore } from '@/einstellungen/store';
 import { useTheme } from '@/ui/theme';
 import { schriftfamilie } from '@/ui/tokens';
 
@@ -23,8 +25,14 @@ export default function RootLayout() {
     [schriftfamilie.text]: AtkinsonHyperlegible_400Regular,
     [schriftfamilie.textFett]: AtkinsonHyperlegible_700Bold,
   });
+  const einstellungenGeladen = useEinstellungsStore((zustand) => zustand.geladen);
   const { farben } = useTheme();
-  const bereit = schriftenGeladen || schriftFehler !== null;
+  // Der Splash bleibt stehen, bis Schriften und gespeicherte Einstellungen da sind.
+  const bereit = (schriftenGeladen || schriftFehler !== null) && einstellungenGeladen;
+
+  useEffect(() => {
+    void ladeGespeicherteEinstellungen();
+  }, []);
 
   useEffect(() => {
     if (bereit) void SplashScreen.hideAsync();
