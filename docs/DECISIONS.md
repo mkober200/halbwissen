@@ -367,6 +367,7 @@ Format pro Eintrag:
   - Gleicher Seed ergibt dieselbe Partie.
 
   Eine Version mit 100 Partien läuft als Test in `npm run check` mit.
+
 - **Begründung:** Die vollen 1.000 Partien dauern nur rund 2 Sekunden, für jeden Commit reichen aber 100. So fällt ein Hänger sofort auf.
 
 ## 2026-12-19 · „Zahlt doppelt“ heißt: Einsatz zurück plus gleich viel dazu
@@ -393,6 +394,7 @@ Format pro Eintrag:
   - Drei `stand`-Angaben auf 2026 aktualisiert.
 
   Kein Eintrag musste nach `/content/_review/`. Die Fragen „Wer von uns …?“ verteilen sich auf 20 × Familie, 20 × Standard und 10 × Erwachsene.
+
 - **Begründung:** SPEC 17.9 verlangt einen getrennten Faktencheck.
 
 ## 2026-12-19 · Jahreszahlen ohne Tausenderpunkte
@@ -412,3 +414,33 @@ Format pro Eintrag:
   - Die Altersstufe kommt aus den Einstellungen.
   - Nachladen über Supabase (17.7 Punkt 4, 17.8) kommt mit dem Backend in einer späteren Phase.
 - **Begründung:** So steht es in SPEC 17.7 und 17.8.
+
+## 2026-12-19 · Spieler und Länge auf einem Bildschirm
+
+- **Betrifft:** SPEC 3.2, 4.1 (Ein Handy einrichten)
+- **Entscheidung:** Spieler wählen und Länge wählen stehen auf einem Bildschirm. Das eigene Profil und die Spieler der letzten Partie sind schon ausgewählt. Vom Startbildschirm sind es so drei Tipps bis zum Spiel: „Spiel starten“, „Ein Handy“, „Spiel starten“.
+- **Begründung:** SPEC 4.1 nennt höchstens zwei Tipps. Durch die gewünschte Seite „Modus wählen“ kommt ein Tipp dazu. Ein eigener Bildschirm für die Länge hätte einen vierten bedeutet.
+
+## 2026-12-19 · Zurück-Taste öffnet das Host-Menü
+
+- **Betrifft:** SPEC 4.6, Android
+- **Entscheidung:** In einer laufenden Partie öffnet die Android-Zurück-Taste das Host-Menü, statt die Partie zu verlassen. Im Endstand führt sie zum Start. Das Menü pausiert nicht von selbst, dafür gibt es „Pause“.
+- **Begründung:** Ein versehentliches Wischen darf keine Partie beenden. Wer nur kurz ins Menü schaut, soll den Timer nicht anhalten.
+
+## 2026-12-19 · Verlauf der letzten Partien
+
+- **Betrifft:** SPEC 4.3 (Gewichte für letzte und vorletzte Partie)
+- **Entscheidung:** Welche Spiele in der letzten und vorletzten Partie liefen, merkt sich die App vorerst nur, solange sie offen ist.
+- **Begründung:** Für Revanchen am selben Abend reicht das. Dauerhaft gespeichert wird es mit dem Fortsetzen nach Absturz in Schritt 5.
+
+## 2026-12-19 · Einsatz im Finale
+
+- **Betrifft:** SPEC 7
+- **Entscheidung:** Den Einsatz wählt man mit einem Schieberegler und drei Schnellknöpfen „Nichts“, „Hälfte“, „Alles“. Ab 1.000 Chips springt der Regler in Zehnerschritten.
+- **Begründung:** So trifft man jeden Wert, und die häufigen Einsätze gehen mit einem Tipp.
+
+## 2026-12-19 · Spielkarte vorerst immer ganz
+
+- **Betrifft:** SPEC 10.2
+- **Entscheidung:** In Testversion 1 kommt vor jedem Spiel die volle Spielkarte. Das 4-Sekunden-Banner für bekannte Spiele folgt in Schritt 5 zusammen mit der Zählung pro Profil.
+- **Begründung:** Das Banner braucht die gespeicherte Zählung, die erst in Schritt 5 entsteht.

@@ -1,0 +1,47 @@
+import type { TFunction } from 'i18next';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { StyleSheet, View } from 'react-native';
+
+import { Knopf } from '@/ui/Knopf';
+import { ohneTausenderpunkte } from '@/ui/zahlen';
+import { Zahleneingabe } from '@/ui/Zahleneingabe';
+import { abstand } from '@/ui/tokens';
+
+/** Zahl geheim eingeben (SPEC 6.1 Schritt 1). Auch im Stechen genutzt. */
+export function SchaetzEingabe({
+  einheit,
+  onFertig,
+}: {
+  einheit: string;
+  onFertig: (wert: number) => void;
+}) {
+  const { t } = useTranslation();
+  const [ziffern, setZiffern] = useState('');
+  return (
+    <View style={styles.ganz}>
+      <Zahleneingabe
+        wert={ziffern}
+        onAendern={setZiffern}
+        einheit={ohneTausenderpunkte(einheit) ? undefined : einheit}
+        tausenderpunkte={!ohneTausenderpunkte(einheit)}
+        testID="schaetzung-eingabe"
+      />
+      <Knopf
+        titel={t('partie.fertig')}
+        deaktiviert={ziffern === ''}
+        onPress={() => onFertig(Number(ziffern))}
+        testID="schaetzung-fertig"
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({ ganz: { gap: abstand.m } });
+
+/** Hinweis unter der Frage: „Antwort in Meter“, bei Jahreszahlen „Antwort als Jahreszahl“. */
+export function einheitHinweis(t: TFunction, einheit: string): string {
+  return ohneTausenderpunkte(einheit)
+    ? t('schaetzWette.einheitJahr')
+    : t('schaetzWette.einheit', { einheit });
+}

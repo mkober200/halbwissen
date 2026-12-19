@@ -1,0 +1,196 @@
+import '@/i18n';
+
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
+
+import { aktuellerSchritt } from '@/engine/partie';
+import { teilschritt, type FinaleZustand } from '@/games/finale/logic';
+import { FluechtigerGesehenSpeicher } from '@/content/gesehen';
+import { FluechtigerMitspielerSpeicher } from '@/partie/mitspieler';
+import { setzeDienste, starteEinHandyPartie, usePartieStore, verlassePartie } from '@/partie/store';
+
+import Partie from '../../app/partie';
+
+jest.mock('expo-router', () => ({
+  router: { replace: jest.fn(), push: jest.fn(), back: jest.fn() },
+}));
+const mockRouter = (jest.requireMock('expo-router') as { router: Record<string, jest.Mock> })
+  .router;
+
+const SPIELER = ['Ana', 'Ben', 'Cem'].map((name, i) => ({ id: `s${i}`, name, avatar: null }));
+
+async function warte(ms: number) {
+  await act(async () => {
+    jest.advanceTimersByTime(ms);
+  });
+}
+
+async function druecke(testID: string) {
+  await fireEvent.press(screen.getByTestId(testID));
+}
+
+/** Ein Schritt durch die Oberfläche: macht, was gerade zu tun ist. */
+async function schritt(): Promise<void> {
+  const halten = screen.queryByTestId('halten-knopf');
+  if (halten) {
+    await fireEvent(halten, 'pressIn');
+    await warte(700);
+    return;
+  }
+  if (screen.queryByTestId('spannung')) {
+    await warte(1600);
+    return;
+  }
+  const z = usePartieStore.getState().zustand!;
+  if (z.phase === 'spielkarte') return druecke('spielkarte-los');
+  if (z.phase === 'zwischenstand') return druecke('partie-weiter');
+  if (z.phase === 'stechen') {
+    if (z.stechen?.schritt === 'schaetzen') {
+      await fireEvent.press(screen.getByLabelText('7'));
+      return druecke('schaetzung-fertig');
+    }
+    return druecke('partie-weiter');
+  }
+  const runde = z.runde!;
+  const name = aktuellerSchritt(z)?.name;
+  switch (runde.id) {
+    case 'schaetzWette':
+      if (name === 'schaetzen') {
+        await fireEvent.press(screen.getByLabelText('4'));
+        await fireEvent.press(screen.getByLabelText('2'));
+        return druecke('schaetzung-fertig');
+      }
+      if (name === 'wetten') return druecke('wette-abgeben');
+      return druecke('partie-weiter');
+    case 'werVonUns':
+      if (name === 'abstimmen') {
+        await druecke('stimme-s1');
+        await druecke('tipp-s1');
+        return druecke('abgabe');
+      }
+      return druecke('partie-weiter');
+    case 'innereUhr':
+      if (name === 'messen') {
+        await druecke('uhr-start');
+        await warte(10_000);
+        return druecke('uhr-stopp');
+      }
+      return druecke('partie-weiter');
+    case 'finale': {
+      const f = runde.zustand as FinaleZustand;
+      if (f.schritt === 'eingabe') {
+        const am = aktuellerSchritt(z)!.offen[0]!;
+        if (teilschritt(f, am) === 'einsatz') {
+          await druecke('einsatz-haelfte');
+          return druecke('einsatz-setzen');
+        }
+        return druecke(`option-${am === 's0' ? f.frage!.richtig : 0}`);
+      }
+      if (screen.queryByTestId('finale-naechster')) return druecke('finale-naechster');
+      return druecke('partie-weiter');
+    }
+  }
+}
+
+beforeEach(() => {
+  jest.useFakeTimers();
+  mockRouter.replace!.mockClear();
+  let zeit = 0;
+  setzeDienste({
+    gesehen: () => Promise.resolve(new FluechtigerGesehenSpeicher()),
+    mitspieler: () => Promise.resolve(new FluechtigerMitspielerSpeicher()),
+    jetzt: () => (zeit += 1),
+    seed: () => 3,
+  });
+});
+
+afterEach(() => {
+  verlassePartie();
+  jest.useRealTimers();
+});
+
+describe('Partie im Ein-Handy-Modus', () => {
+  it('spielt eine ganze Partie mit 3 Spielern durch die Oberfläche bis zum Endstand', async () => {
+    await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
+    await render(<Partie />);
+    expect(screen.getByTestId('partie-runde')).toHaveTextContent('Runde 1 von 4');
+    const gesehen = new Set<string>();
+    for (let i = 0; i < 400 && usePartieStore.getState().zustand?.phase !== 'endstand'; i += 1) {
+      gesehen.add(usePartieStore.getState().zustand!.phase);
+      await schritt();
+    }
+    expect(usePartieStore.getState().zustand?.phase).toBe('endstand');
+    expect(gesehen).toEqual(
+      expect.objectContaining(new Set(['spielkarte', 'spiel', 'zwischenstand'])),
+    );
+    expect(screen.getByTestId('endstand')).toBeOnTheScreen();
+    expect(screen.getByTestId('sieger')).toHaveTextContent(/gewinnt|Geteilter Sieg/);
+
+    await druecke('revanche');
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(usePartieStore.getState().zustand?.phase).toBe('spielkarte');
+
+    await druecke('partie-menue');
+    await druecke('menue-beenden');
+    await fireEvent.press(screen.getAllByText('Partie beenden').at(-1)!);
+    expect(['stechen', 'endstand']).toContain(usePartieStore.getState().zustand?.phase);
+  });
+
+  it('führt mit „Zum Start“ aus dem Endstand zurück', async () => {
+    await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
+    await render(<Partie />);
+    for (let i = 0; i < 400 && usePartieStore.getState().zustand?.phase !== 'endstand'; i += 1) {
+      await schritt();
+    }
+    await druecke('zum-start');
+    expect(mockRouter.replace).toHaveBeenCalledWith('/start');
+  });
+
+  it('versteckt geheime Eingaben hinter dem Weitergabe-Screen', async () => {
+    await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
+    await render(<Partie />);
+    // Bis zur ersten geheimen Eingabe vorspulen.
+    for (let i = 0; i < 20 && !screen.queryByTestId('halten-knopf'); i += 1) await schritt();
+    expect(screen.getByText(/Gib das Handy an/)).toBeOnTheScreen();
+    expect(screen.queryByTestId('eingabe-timer')).toBeNull();
+  });
+
+  it('pausiert mit dem „?“ und zeigt die Spielkarte', async () => {
+    await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
+    await render(<Partie />);
+    await druecke('spielkarte-los');
+    await druecke('partie-hilfe');
+    expect(usePartieStore.getState().zustand?.pausiert).toBe(true);
+    expect(screen.getByTestId('partie-pausiert')).toBeOnTheScreen();
+    expect(screen.getAllByTestId(/^spielkarte-/).length).toBeGreaterThan(0);
+    await fireEvent.press(screen.getAllByTestId('spielkarte-los').at(-1)!);
+    expect(usePartieStore.getState().zustand?.pausiert).toBe(false);
+  });
+
+  it('beendet die Partie über das Host-Menü: bei Gleichstand erst das Stechen', async () => {
+    await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
+    await render(<Partie />);
+    await druecke('partie-menue');
+    expect(screen.getByTestId('host-menue')).toBeOnTheScreen();
+    await druecke('menue-beenden');
+    expect(screen.getByText('Partie beenden?')).toBeOnTheScreen();
+    await fireEvent.press(screen.getAllByText('Partie beenden').at(-1)!);
+    expect(usePartieStore.getState().zustand?.phase).toBe('stechen');
+    expect(screen.getByTestId('stechen-gegen')).toBeOnTheScreen();
+  });
+
+  it('pausiert über das Host-Menü', async () => {
+    await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
+    await render(<Partie />);
+    await druecke('partie-menue');
+    await druecke('menue-pause');
+    expect(usePartieStore.getState().zustand?.pausiert).toBe(true);
+    expect(screen.getByTestId('partie-pausiert')).toBeOnTheScreen();
+  });
+
+  it('kehrt ohne Partie zum Start zurück', async () => {
+    await render(<Partie />);
+    expect(mockRouter.replace).toHaveBeenCalledWith('/start');
+  });
+});

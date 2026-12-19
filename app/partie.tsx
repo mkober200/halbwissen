@@ -1,0 +1,260 @@
+import { router } from 'expo-router';
+import { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { BackHandler, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { aktuellerPlan, type PartieAktion, type PartieZustand } from '@/engine/partie';
+import type { StechenAktion } from '@/engine/stechen';
+import { FinaleRunde } from '@/games/finale/ui/FinaleRunde';
+import type { FinaleZustand } from '@/games/finale/logic';
+import { InnereUhrRunde } from '@/games/innereUhr/ui/InnereUhrRunde';
+import type { InnereUhrZustand } from '@/games/innereUhr/logic';
+import type { SchaetzWetteZustand } from '@/games/schaetzWette/logic';
+import { SchaetzWetteRunde } from '@/games/schaetzWette/ui/SchaetzWetteRunde';
+import type { WerVonUnsZustand } from '@/games/werVonUns/logic';
+import { WerVonUnsRunde } from '@/games/werVonUns/ui/WerVonUnsRunde';
+import { revanche, sende, usePartieStore, verlassePartie } from '@/partie/store';
+import { Endstand } from '@/partie/ui/Endstand';
+import { HostMenue } from '@/partie/ui/HostMenue';
+import { SpielkartenAnsicht } from '@/partie/ui/SpielkartenAnsicht';
+import { StechenAnsicht } from '@/partie/ui/StechenAnsicht';
+import { Zwischenstand } from '@/partie/ui/Zwischenstand';
+import { Schrift } from '@/ui/Schrift';
+import { SYMBOL_GEWICHT, symbol } from '@/ui/symbole';
+import { useTheme } from '@/ui/theme';
+import { abstand, TIPPFLAECHE_MIN } from '@/ui/tokens';
+
+/**
+ * Die laufende Partie im Ein-Handy-Modus (SPEC 4.4): zeigt je nach Phase Spielkarte, Runde,
+ * Zwischenstand, Stechen oder Endstand. Oben stehen Runde, „?“ und das Host-Menü.
+ */
+export default function Partie() {
+  const z = usePartieStore((s) => s.zustand);
+  const [menue, setMenue] = useState(false);
+  const [anleitung, setAnleitung] = useState(false);
+
+  useEffect(() => {
+    if (!z) router.replace('/start');
+  }, [z]);
+
+  // Android-Zurück öffnet das Host-Menü, statt die Partie zu verlassen (DECISIONS.md).
+  useEffect(() => {
+    const abo = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (z?.phase === 'endstand') {
+        verlassePartie();
+        return true;
+      }
+      setMenue(true);
+      return true;
+    });
+    return () => abo.remove();
+  }, [z?.phase]);
+
+  const weiter = useCallback(() => {
+    sende({ typ: 'weiter' });
+  }, []);
+
+  if (!z) return null;
+
+  const plan = aktuellerPlan(z);
+  // Das „?“ zeigt die Spielkarte und pausiert den Timer (SPEC 10.2 Punkt 4).
+  const hilfeOeffnen = () => {
+    if (!z.pausiert) sende({ typ: 'pause' });
+    setAnleitung(true);
+  };
+  const hilfeSchliessen = () => {
+    setAnleitung(false);
+    sende({ typ: 'fortsetzen' });
+  };
+
+  return (
+    <Rahmen
+      zustand={z}
+      onHilfe={plan && z.phase !== 'endstand' ? hilfeOeffnen : undefined}
+      onMenue={z.phase !== 'endstand' ? () => setMenue(true) : undefined}
+    >
+      <Inhalt zustand={z} weiter={weiter} />
+      <HostMenue
+        sichtbar={menue}
+        zustand={z}
+        senden={(aktion: PartieAktion) => sende(aktion)}
+        onSpielerHinzufuegen={() => router.push('/ein-handy/neuer-spieler?ziel=partie')}
+        onSchliessen={() => setMenue(false)}
+      />
+      {plan ? (
+        <Modal visible={anleitung} animationType="slide" onRequestClose={hilfeSchliessen}>
+          <Vollbild>
+            <SpielkartenAnsicht id={plan.id} onLos={hilfeSchliessen} />
+          </Vollbild>
+        </Modal>
+      ) : null}
+    </Rahmen>
+  );
+}
+
+function Inhalt({ zustand: z, weiter }: { zustand: PartieZustand; weiter: () => void }) {
+  const rundeSenden = (aktion: { typ: string }) => sende({ typ: 'runde', aktion });
+  const basis = { spieler: z.spieler, pausiert: z.pausiert, senden: rundeSenden };
+
+  switch (z.phase) {
+    case 'zwischenstand':
+      return <Zwischenstand zustand={z} onWeiter={weiter} />;
+    case 'stechen':
+      return z.stechen ? (
+        <StechenAnsicht
+          stechen={z.stechen}
+          spieler={z.spieler}
+          pausiert={z.pausiert}
+          senden={(aktion: StechenAktion) => sende({ typ: 'stechen', aktion })}
+        />
+      ) : null;
+    case 'endstand':
+      return (
+        <Endstand
+          zustand={z}
+          onRevanche={() => void revanche()}
+          onZumStart={() => verlassePartie()}
+        />
+      );
+    case 'spiel': {
+      const runde = z.runde;
+      if (!runde) return null;
+      switch (runde.id) {
+        case 'schaetzWette':
+          return <SchaetzWetteRunde {...basis} zustand={runde.zustand as SchaetzWetteZustand} />;
+        case 'werVonUns':
+          return <WerVonUnsRunde {...basis} zustand={runde.zustand as WerVonUnsZustand} />;
+        case 'innereUhr':
+          return <InnereUhrRunde {...basis} zustand={runde.zustand as InnereUhrZustand} />;
+        case 'finale':
+          return <FinaleRunde {...basis} zustand={runde.zustand as FinaleZustand} />;
+      }
+      return null;
+    }
+    default:
+      return null;
+  }
+}
+
+/** Kopfzeile mit „Runde 2 von 4“, „?“ und Menü; darunter der Inhalt. */
+function Rahmen({
+  zustand: z,
+  onHilfe,
+  onMenue,
+  children,
+}: {
+  zustand: PartieZustand;
+  onHilfe?: () => void;
+  onMenue?: () => void;
+  children: React.ReactNode;
+}) {
+  const { t } = useTranslation();
+  const { farben } = useTheme();
+  const plan = aktuellerPlan(z);
+  const Hilfe = symbol.hilfe;
+  const Menue = symbol.menue;
+  const titel =
+    z.phase === 'stechen'
+      ? t('stechen.titel')
+      : z.phase === 'endstand'
+        ? t('partie.endstand')
+        : plan?.id === 'finale'
+          ? t('partie.finale')
+          : t('partie.rundeVon', { nummer: z.rundeIndex + 1, anzahl: z.plan.length });
+  const spielkarte = z.phase === 'spielkarte' && plan;
+
+  return (
+    <SafeAreaView style={[styles.wurzel, { backgroundColor: farben.hintergrund }]} testID="partie">
+      <View style={styles.kopf}>
+        <View style={styles.titel} accessible accessibilityRole="header">
+          <Schrift art="textFett" testID="partie-runde">
+            {titel}
+          </Schrift>
+          {z.pausiert ? (
+            <Schrift art="klein" farbe={farben.akzent} testID="partie-pausiert">
+              {t('partie.pausiert')}
+            </Schrift>
+          ) : null}
+        </View>
+        {onHilfe ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('partie.hilfe')}
+            onPress={onHilfe}
+            style={styles.symbolKnopf}
+            testID="partie-hilfe"
+          >
+            <Hilfe size={28} color={farben.text} weight={SYMBOL_GEWICHT} />
+          </Pressable>
+        ) : null}
+        {onMenue ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('partie.menue')}
+            onPress={onMenue}
+            style={styles.symbolKnopf}
+            testID="partie-menue"
+          >
+            <Menue size={28} color={farben.text} weight={SYMBOL_GEWICHT} />
+          </Pressable>
+        ) : null}
+      </View>
+      {spielkarte ? (
+        <View style={styles.karte}>
+          <SpielkartenAnsicht id={plan.id} onLos={() => sende({ typ: 'losGehts' })} />
+          {children}
+        </View>
+      ) : (
+        <ScrollView contentContainerStyle={styles.inhalt} keyboardShouldPersistTaps="handled">
+          {children}
+        </ScrollView>
+      )}
+    </SafeAreaView>
+  );
+}
+
+function Vollbild({ children }: { children: React.ReactNode }) {
+  const { farben } = useTheme();
+  return (
+    <SafeAreaView style={[styles.wurzel, styles.karte, { backgroundColor: farben.hintergrund }]}>
+      {children}
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  wurzel: { flex: 1 },
+  kopf: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: abstand.xs,
+    paddingHorizontal: abstand.m,
+    minHeight: TIPPFLAECHE_MIN + abstand.s,
+    width: '100%',
+    maxWidth: 560,
+    alignSelf: 'center',
+  },
+  titel: { flex: 1 },
+  symbolKnopf: {
+    width: TIPPFLAECHE_MIN,
+    height: TIPPFLAECHE_MIN,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  karte: {
+    flex: 1,
+    padding: abstand.l,
+    width: '100%',
+    maxWidth: 560,
+    alignSelf: 'center',
+  },
+  inhalt: {
+    flexGrow: 1,
+    padding: abstand.l,
+    gap: abstand.l,
+    width: '100%',
+    maxWidth: 560,
+    alignSelf: 'center',
+  },
+});

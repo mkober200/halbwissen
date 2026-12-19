@@ -1,0 +1,218 @@
+import { router } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Pressable, StyleSheet, View } from 'react-native';
+
+import { useEinstellung } from '@/einstellungen/store';
+import type { Laenge } from '@/engine/typen';
+import { RUNDEN, SPIELER_MAX, SPIELER_MIN } from '@/engine/scoring';
+import { SPIEL_IDS } from '@/games';
+import {
+  entferne,
+  fuegeHinzu,
+  nameVergeben,
+  useSpielerAuswahl,
+  vorbelegen,
+} from '@/partie/auswahl';
+import { richtePartieDiensteEin } from '@/partie/dienste';
+import { ICH, letzteRunde, type Mitspieler } from '@/partie/mitspieler';
+import { starteEinHandyPartie } from '@/partie/store';
+import { SpielerZeile } from '@/partie/ui/SpielerZeile';
+import { holeMitspieler } from '@/partie/mitspielerLaden';
+import { Auswahl } from '@/ui/Auswahl';
+import { Avatar } from '@/ui/Avatar';
+import { Bildschirm } from '@/ui/Bildschirm';
+import { Knopf } from '@/ui/Knopf';
+import { Schrift } from '@/ui/Schrift';
+import { SYMBOL_GEWICHT, symbol } from '@/ui/symbole';
+import { useTheme } from '@/ui/theme';
+import { abstand, radius, TIPPFLAECHE_MIN } from '@/ui/tokens';
+
+/**
+ * Ein Handy einrichten (SPEC 3.2, 4.1): Spieler wählen und Länge, dann „Spiel starten“.
+ * Das eigene Profil und die Spieler der letzten Partie sind schon ausgewählt (DECISIONS.md).
+ */
+export default function EinHandy() {
+  const { t } = useTranslation();
+  const { farben } = useTheme();
+  const name = useEinstellung('name');
+  const avatar = useEinstellung('avatar');
+  const { spieler, vorbelegt } = useSpielerAuswahl();
+  const [zuletzt, setZuletzt] = useState<Mitspieler[]>([]);
+  const [laenge, setLaenge] = useState<Laenge>('normal');
+  const [startet, setStartet] = useState(false);
+  const Entfernen = symbol.schliessen;
+  const Plus = symbol.plus;
+
+  useEffect(() => {
+    let aktiv = true;
+    void holeMitspieler().then((liste) => {
+      if (!aktiv) return;
+      setZuletzt(liste);
+      if (!useSpielerAuswahl.getState().vorbelegt) {
+        const ich = name.trim() ? [{ id: ICH, name: name.trim(), avatar }] : [];
+        const letzte = letzteRunde(liste).filter((m) => !nameVergeben(m.name, ich));
+        vorbelegen(
+          [
+            ...ich,
+            ...letzte.map(({ id, name: n, avatar: a }) => ({ id, name: n, avatar: a })),
+          ].slice(0, SPIELER_MAX),
+        );
+      }
+    });
+    return () => {
+      aktiv = false;
+    };
+  }, [name, avatar]);
+
+  const nichtAusgewaehlt = zuletzt.filter((m) => !spieler.some((s) => s.id === m.id));
+  const voll = spieler.length >= SPIELER_MAX;
+  const genug = spieler.length >= SPIELER_MIN;
+  // Mit erst wenigen Minispielen wird die Partie kürzer (SPEC 4.3 Punkt 6).
+  const spiele = Math.min(SPIEL_IDS.length, RUNDEN[laenge] - 1);
+  const kuerzer = spiele < RUNDEN[laenge] - 1;
+
+  const starten = async () => {
+    setStartet(true);
+    richtePartieDiensteEin();
+    const ergebnis = await starteEinHandyPartie({ spieler, laenge });
+    setStartet(false);
+    if (ergebnis.ok) router.replace('/partie');
+  };
+
+  return (
+    <Bildschirm
+      titel={t('einHandy.titel')}
+      onZurueck={() => router.back()}
+      testID="ein-handy"
+      unten={
+        <View style={styles.unten}>
+          {!genug ? (
+            <Schrift gedaempft mittig>
+              {t('einHandy.mindestens', { anzahl: SPIELER_MIN })}
+            </Schrift>
+          ) : null}
+          <Knopf
+            titel={t('einHandy.starten')}
+            symbol={symbol.spielen}
+            deaktiviert={!genug || startet || !vorbelegt}
+            onPress={() => void starten()}
+            testID="ein-handy-starten"
+          />
+        </View>
+      }
+    >
+      <View style={styles.abschnitt}>
+        <Schrift art="ueberschrift" accessibilityRole="header">
+          {t('einHandy.spieler', { anzahl: spieler.length, max: SPIELER_MAX })}
+        </Schrift>
+        {spieler.map((s) => (
+          <SpielerZeile
+            key={s.id}
+            name={s.name}
+            avatar={s.avatar}
+            zusatz={s.id === ICH ? t('einHandy.du') : undefined}
+            testID={`spieler-${s.id}`}
+            hinten={
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={t('einHandy.entfernen', { name: s.name })}
+                onPress={() => entferne(s.id)}
+                hitSlop={abstand.s}
+                style={styles.symbolKnopf}
+              >
+                <Entfernen size={24} color={farben.textGedaempft} weight={SYMBOL_GEWICHT} />
+              </Pressable>
+            }
+          />
+        ))}
+        <Knopf
+          art="zweit"
+          titel={t('einHandy.neuerSpieler')}
+          symbol={symbol.hinzufuegen}
+          deaktiviert={voll}
+          onPress={() => router.push('/ein-handy/neuer-spieler')}
+          testID="ein-handy-neu"
+        />
+      </View>
+
+      {nichtAusgewaehlt.length > 0 ? (
+        <View style={styles.abschnitt}>
+          <Schrift art="ueberschrift" accessibilityRole="header">
+            {t('einHandy.zuletzt')}
+          </Schrift>
+          <View style={styles.chips}>
+            {nichtAusgewaehlt.map((m) => {
+              const gesperrt = voll || nameVergeben(m.name, spieler);
+              return (
+                <Pressable
+                  key={m.id}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('einHandy.dazunehmen', { name: m.name })}
+                  accessibilityState={{ disabled: gesperrt }}
+                  disabled={gesperrt}
+                  onPress={() => fuegeHinzu({ id: m.id, name: m.name, avatar: m.avatar })}
+                  testID={`zuletzt-${m.id}`}
+                  style={({ pressed }) => [
+                    styles.chip,
+                    { borderColor: farben.linien, backgroundColor: farben.flaeche },
+                    (pressed || gesperrt) && styles.gedrueckt,
+                  ]}
+                >
+                  <Avatar wahl={m.avatar} groesse={32} />
+                  <Schrift art="textFett">{m.name}</Schrift>
+                  <Plus size={20} color={farben.text} weight={SYMBOL_GEWICHT} />
+                </Pressable>
+              );
+            })}
+          </View>
+        </View>
+      ) : null}
+
+      <View style={styles.abschnitt}>
+        <Schrift art="ueberschrift" accessibilityRole="header">
+          {t('einHandy.laenge')}
+        </Schrift>
+        <Auswahl<Laenge>
+          beschriftung={t('einHandy.laenge')}
+          wert={laenge}
+          onWahl={setLaenge}
+          optionen={[
+            { wert: 'kurz', titel: t('einHandy.kurz') },
+            { wert: 'normal', titel: t('einHandy.normal') },
+            { wert: 'lang', titel: t('einHandy.lang') },
+          ]}
+          testID="ein-handy-laenge"
+        />
+        {kuerzer ? (
+          <Schrift gedaempft testID="ein-handy-kuerzer">
+            {t('einHandy.kuerzer', { anzahl: spiele })}
+          </Schrift>
+        ) : null}
+      </View>
+    </Bildschirm>
+  );
+}
+
+const styles = StyleSheet.create({
+  abschnitt: { gap: abstand.s },
+  unten: { gap: abstand.s },
+  symbolKnopf: {
+    width: TIPPFLAECHE_MIN,
+    height: TIPPFLAECHE_MIN,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: -abstand.s,
+  },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: abstand.s },
+  chip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: abstand.s,
+    minHeight: TIPPFLAECHE_MIN,
+    paddingHorizontal: abstand.m,
+    borderWidth: 1,
+    borderRadius: radius.karte,
+  },
+  gedrueckt: { opacity: 0.5 },
+});

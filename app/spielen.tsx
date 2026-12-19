@@ -9,8 +9,7 @@ import { abstand } from '@/ui/tokens';
 
 /**
  * Modus wählen (SPEC 4.1, 16.8): Ein Handy, Lobby erstellen oder Lobby beitreten.
- * Die Modi kommen mit ihrer Phase: Ein Handy in Phase 2, Lobby in Phase 3. Bis dahin tragen
- * sie das Schild „Bald“ (DECISIONS.md).
+ * Die Lobby kommt in Phase 3; bis dahin trägt sie das Schild „Bald“ (DECISIONS.md).
  */
 export default function Spielen() {
   const { t } = useTranslation();
@@ -21,6 +20,7 @@ export default function Spielen() {
           titel={t('modus.einHandy')}
           text={t('modus.einHandyText')}
           symbol={symbol.handy}
+          onPress={() => router.push('/ein-handy')}
           testID="modus-ein-handy"
         />
         <ModusKarte

@@ -39,3 +39,9 @@ export function formatiereWert(zahl: number, einheit?: string): string {
 export function formatiereSekunden(ms: number): string {
   return (Math.round(ms / 10) / 100).toFixed(2).replace('.', ',');
 }
+
+/** Zahl mit Einheit, z. B. „1.200 Meter“. Jahreszahlen stehen allein: „1993“, nicht „1993 Jahr“. */
+export function mitEinheit(zahl: number, einheit?: string): string {
+  const wert = formatiereWert(zahl, einheit);
+  return einheit && !ohneTausenderpunkte(einheit) ? `${wert} ${einheit}` : wert;
+}

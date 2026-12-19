@@ -13,7 +13,7 @@ import { abstand, radius, schriftfamilie, schriftgroesse, TIPPFLAECHE_MIN } from
 import { useSchriftFaktor } from '@/ui/zugang';
 
 /** Noch nichts gewählt: eine zufällige Figur, damit man in einem Tipp fertig ist (DECISIONS.md). */
-function zufallsAvatar(): AvatarWahl {
+export function zufallsAvatar(): AvatarWahl {
   return {
     figur: Math.floor(Math.random() * FIGUR_IDS.length),
     farbe: Math.floor(Math.random() * AVATAR_FARB_IDS.length),

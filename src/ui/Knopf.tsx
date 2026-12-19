@@ -20,6 +20,8 @@ type Props = {
   /** Vorgelesener Text, falls er vom sichtbaren Titel abweicht. */
   beschriftung?: string;
   testID?: string;
+  /** Wenig Innenabstand, für mehrere Knöpfe nebeneinander. */
+  kompakt?: boolean;
   style?: StyleProp<ViewStyle>;
 };
 
@@ -37,6 +39,7 @@ export function Knopf({
   deaktiviert = false,
   beschriftung,
   testID,
+  kompakt = false,
   style,
 }: Props) {
   const { farben } = useTheme();
@@ -80,6 +83,7 @@ export function Knopf({
           styles.knopf,
           art === 'text' ? styles.textKnopf : styles.flaechenKnopf,
           flaeche,
+          kompakt && styles.kompakt,
           deaktiviert && styles.deaktiviert,
           bewegung,
         ]}
@@ -126,6 +130,9 @@ const styles = StyleSheet.create({
   textKnopf: {
     minHeight: TIPPFLAECHE_MIN,
     paddingHorizontal: abstand.m,
+  },
+  kompakt: {
+    paddingHorizontal: abstand.xs,
   },
   unterstrichen: {
     textDecorationLine: 'underline',

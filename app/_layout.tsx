@@ -13,6 +13,7 @@ import { useEffect } from 'react';
 
 import { ladeGespeicherteEinstellungen } from '@/einstellungen/laden';
 import { useEinstellungsStore } from '@/einstellungen/store';
+import { richtePartieDiensteEin } from '@/partie/dienste';
 import { useTheme } from '@/ui/theme';
 import { schriftfamilie } from '@/ui/tokens';
 
@@ -32,6 +33,7 @@ export default function RootLayout() {
 
   useEffect(() => {
     void ladeGespeicherteEinstellungen();
+    richtePartieDiensteEin();
   }, []);
 
   useEffect(() => {
@@ -60,6 +62,10 @@ export default function RootLayout() {
         <Stack.Screen name="einfuehrung" options={{ animation: 'fade', gestureEnabled: false }} />
         <Stack.Screen name="spielen" />
         <Stack.Screen name="anleitung" />
+        <Stack.Screen name="ein-handy/index" />
+        <Stack.Screen name="ein-handy/neuer-spieler" options={{ presentation: 'modal' }} />
+        {/* Während der Partie führt Zurück ins Host-Menü, nie aus der Partie (DECISIONS.md). */}
+        <Stack.Screen name="partie" options={{ gestureEnabled: false, animation: 'fade' }} />
       </Stack>
     </>
   );

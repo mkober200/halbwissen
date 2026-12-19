@@ -1,0 +1,26 @@
+import { formatiereSekunden, formatiereWert, mitEinheit, ohneTausenderpunkte } from './zahlen';
+
+describe('Zahlen für die Anzeige', () => {
+  it('setzt Tausenderpunkte, außer bei Jahreszahlen', () => {
+    expect(formatiereWert(1234567, 'Meter')).toBe('1.234.567');
+    expect(formatiereWert(1989, 'Jahr')).toBe('1989');
+    expect(formatiereWert(1500)).toBe('1.500');
+    expect(ohneTausenderpunkte('Jahr')).toBe(true);
+    expect(ohneTausenderpunkte(undefined)).toBe(false);
+  });
+
+  it('zeigt Abweichungen als Sekunden mit zwei Nachkommastellen (SPEC 6.16)', () => {
+    expect(formatiereSekunden(40)).toBe('0,04');
+    expect(formatiereSekunden(1234)).toBe('1,23');
+    expect(formatiereSekunden(0)).toBe('0,00');
+    expect(formatiereSekunden(10_005)).toBe('10,01');
+  });
+});
+
+describe('Zahl mit Einheit', () => {
+  it('hängt die Einheit an, nur Jahreszahlen stehen allein', () => {
+    expect(mitEinheit(1200, 'Meter')).toBe('1.200 Meter');
+    expect(mitEinheit(1993, 'Jahr')).toBe('1993');
+    expect(mitEinheit(42)).toBe('42');
+  });
+});

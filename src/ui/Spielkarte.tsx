@@ -8,7 +8,7 @@ import { Knopf } from './Knopf';
 import { SaeulenMuster } from './SaeulenMuster';
 import { Schrift } from './Schrift';
 import { SpielChip } from './SpielChip';
-import { saeulenSymbol, SYMBOL_GEWICHT } from './symbole';
+import { saeulenSymbol, SYMBOL_GEWICHT, symbol } from './symbole';
 import { useTheme } from './theme';
 import { abstand, bewegung, radius, schatten } from './tokens';
 import { useFarbsehschwaeche } from './zugang';
@@ -21,7 +21,8 @@ export type SpielkartenText = {
 };
 
 type Props = SpielkartenText & {
-  saeule: Saeule;
+  /** Ohne Säule (Finale): Signalrot und Krone. */
+  saeule?: Saeule;
   /** Kleine Illustration oder Animation je Schritt (SPEC 10.1). Ohne Angabe: Schrittnummer. */
   illustrationen?: readonly [ReactNode, ReactNode, ReactNode];
   onLos: () => void;
@@ -45,8 +46,8 @@ export function Spielkarte({
   const { t } = useTranslation();
   const { farben } = useTheme();
   const muster = useFarbsehschwaeche();
-  const Symbol = saeulenSymbol[saeule];
-  const farbe = farben.saeule[saeule];
+  const Symbol = saeule ? saeulenSymbol[saeule] : symbol.krone;
+  const farbe = saeule ? farben.saeule[saeule] : farben.akzent;
 
   return (
     <View style={styles.ganz} testID={testID}>
@@ -65,7 +66,7 @@ export function Spielkarte({
                 {name}
               </Schrift>
             </View>
-            {muster && <SaeulenMuster saeule={saeule} farbe={farbe} hoehe={10} />}
+            {muster && saeule ? <SaeulenMuster saeule={saeule} farbe={farbe} hoehe={10} /> : null}
 
             <Schrift art="prinzip">{prinzip}</Schrift>
 

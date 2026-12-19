@@ -1,0 +1,114 @@
+import '@/i18n';
+
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
+
+import { FluechtigerGesehenSpeicher } from '@/content/gesehen';
+import { useEinstellungsStore } from '@/einstellungen/store';
+import { useSpielerAuswahl } from '@/partie/auswahl';
+import { FluechtigerMitspielerSpeicher, ICH } from '@/partie/mitspieler';
+import { setzeDienste, usePartieStore, verlassePartie } from '@/partie/store';
+
+import EinHandy from '../../app/ein-handy/index';
+import NeuerSpieler from '../../app/ein-handy/neuer-spieler';
+
+jest.mock('expo-router', () => ({
+  router: { replace: jest.fn(), push: jest.fn(), back: jest.fn() },
+  useLocalSearchParams: () => ({}),
+}));
+jest.mock('@/partie/dienste', () => ({ richtePartieDiensteEin: jest.fn() }));
+const mockRouter = (jest.requireMock('expo-router') as { router: Record<string, jest.Mock> })
+  .router;
+
+let mitspieler: FluechtigerMitspielerSpeicher;
+
+async function geladen() {
+  await act(async () => {
+    await Promise.resolve();
+    await Promise.resolve();
+  });
+}
+
+beforeEach(() => {
+  Object.values(mockRouter).forEach((f) => f.mockClear());
+  useSpielerAuswahl.setState({ spieler: [], vorbelegt: false });
+  useEinstellungsStore.setState((z) => ({
+    werte: { ...z.werte, name: 'Lars', avatar: { figur: 'fuchs', farbe: 'rot' } as never },
+  }));
+  mitspieler = new FluechtigerMitspielerSpeicher();
+  setzeDienste({
+    gesehen: () => Promise.resolve(new FluechtigerGesehenSpeicher()),
+    mitspieler: () => Promise.resolve(mitspieler),
+    seed: () => 1,
+  });
+});
+
+afterEach(() => verlassePartie());
+
+describe('Ein Handy: Spieler wählen', () => {
+  it('hat das eigene Profil schon drin und startet erst ab 3 Spielern', async () => {
+    await render(<EinHandy />);
+    await geladen();
+    expect(screen.getByTestId(`spieler-${ICH}`)).toHaveTextContent(/Lars/);
+    expect(screen.getByTestId('ein-handy-starten')).toBeDisabled();
+    expect(screen.getByText(/mindestens 3/i)).toBeOnTheScreen();
+  });
+
+  it('übernimmt die Gruppe der letzten Partie und startet die Partie', async () => {
+    await mitspieler.merke(
+      [
+        { id: 'm1', name: 'Ben', avatar: null },
+        { id: 'm2', name: 'Cem', avatar: null },
+      ],
+      10,
+    );
+    await render(<EinHandy />);
+    await geladen();
+    expect(screen.getByTestId('spieler-m1')).toBeOnTheScreen();
+    expect(screen.getByTestId('spieler-m2')).toBeOnTheScreen();
+    expect(screen.getByTestId('ein-handy-kuerzer')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByTestId('ein-handy-starten'));
+    await geladen();
+    expect(usePartieStore.getState().zustand?.spieler.map((s) => s.name)).toEqual([
+      'Lars',
+      'Ben',
+      'Cem',
+    ]);
+    expect(mockRouter.replace).toHaveBeenCalledWith('/partie');
+  });
+
+  it('holt entfernte Mitspieler mit einem Tipp zurück', async () => {
+    await mitspieler.merke([{ id: 'm1', name: 'Ben', avatar: null }], 10);
+    await render(<EinHandy />);
+    await geladen();
+    await fireEvent.press(screen.getByLabelText(/Ben entfernen/));
+    expect(screen.queryByTestId('spieler-m1')).toBeNull();
+    await fireEvent.press(screen.getByTestId('zuletzt-m1'));
+    expect(screen.getByTestId('spieler-m1')).toBeOnTheScreen();
+  });
+
+  it('öffnet „Neuer Spieler“', async () => {
+    await render(<EinHandy />);
+    await geladen();
+    await fireEvent.press(screen.getByTestId('ein-handy-neu'));
+    expect(mockRouter.push).toHaveBeenCalledWith('/ein-handy/neuer-spieler');
+  });
+});
+
+describe('Neuer Spieler', () => {
+  it('legt einen Spieler mit Name an und lässt keinen doppelten Namen zu', async () => {
+    useSpielerAuswahl.setState({
+      spieler: [{ id: ICH, name: 'Lars', avatar: null }],
+      vorbelegt: true,
+    });
+    await render(<NeuerSpieler />);
+    const knopf = screen.getByTestId('neuer-spieler-hinzufuegen');
+    expect(knopf).toBeDisabled();
+    await fireEvent.changeText(screen.getByTestId('profil-name'), 'lars ');
+    expect(knopf).toBeDisabled();
+    await fireEvent.changeText(screen.getByTestId('profil-name'), 'Mia');
+    expect(knopf).toBeEnabled();
+    await fireEvent.press(knopf);
+    expect(useSpielerAuswahl.getState().spieler.map((s) => s.name)).toEqual(['Lars', 'Mia']);
+    expect(mockRouter.back).toHaveBeenCalled();
+  });
+});
