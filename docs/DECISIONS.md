@@ -242,3 +242,13 @@ Format pro Eintrag:
 - **Betrifft:** SPEC 16.4, 15.1 (Änderung der Spec auf Wunsch des Nutzers)
 - **Entscheidung:** Statt 24 einfacher Figuren gibt es 12 eigene Figuren im Cartoon-Stil: Tiere und Fantasiewesen mit großen Augen, Charakter und einem Requisit vom Spieleabend (zum Beispiel Waschbär mit Pokerschirm, Pinguin als Croupier). Dicker Tinten-Umriss, flache Farben mit einer Schattenseite, keine Verläufe. Köpfe, Ohren und Hüte dürfen oben aus dem Kreis ragen. Die Figur hat feste Farben, die Hintergrundfarbe des Kreises wählt man aus den 6 Spielerfarben.
 - **Begründung:** Der Nutzer wünscht Figuren im Stil bekannter Quiz-Apps, aber nicht nach KI aussehend. Die Figuren sind eigene Entwürfe.
+
+## 2026-12-19 · Neues Spiel „Chipturm“ statt „Tabu-Sprint“
+
+- **Betrifft:** SPEC 6.20, 4.8, 9, 17.2 (Änderung der Spec auf Wunsch des Nutzers)
+- **Entscheidung:** 6.20 wird ersetzt durch „Chipturm“ (Skill · ab 3 · langsam: nein).
+  - Spielkarte: Prinzip „Stapel die Chips so hoch wie möglich.“ Schritte: 1. Ein Chip gleitet hin und her. 2. Tipp, um ihn auf deinen Turm fallen zu lassen. 3. Was übersteht, fällt ab, der Turm wird schmaler. Chips: Höchster Turm +150, Zweiter +50.
+  - Ablauf: Jeder ist etwa 20 Sekunden dran. Ein Handy: reihum, die anderen schauen zu. Lobby: alle gleichzeitig auf dem eigenen Handy.
+  - Inhalt: keiner nötig.
+  - Mit „Tabu-Sprint“ entfallen die Tabu-Karten und der Timer „Tabu-Sprint pro Erklärer“ (4.8).
+- **Begründung:** Wunsch des Nutzers. Damit sind alle fünf ersetzten Spiele entschieden: Wundertüte (6.9), Glaubst du mir? (6.10), Hand aufs Herz (6.14), Ruhige Hand (6.19), Chipturm (6.20). Die Säulen bleiben verteilt wie bisher.
