@@ -269,3 +269,17 @@ Format pro Eintrag:
   - Der Bildschirm „Bausteine“ zeigt alle Bausteine zum Ausprobieren. Er ist nur dabei, wenn die Testversion mit `EXPO_PUBLIC_BAUSTEINE=1` hochgeladen wird, und fehlt in der Store-Version.
   - Schalter im Aus-Zustand haben eine gedämpfte statt einer Linienfarbe, damit sie im dunklen Modus sichtbar bleiben.
 - **Begründung:** Umsetzung des freigegebenen Plans für Phase 1. Die Empfehlung zum Bausteine-Bildschirm hat der Nutzer nicht beantwortet, darum gilt die empfohlene Variante.
+
+## 2026-12-19 · Intro 30 % langsamer
+
+- **Betrifft:** SPEC 16.5, Eintrag „Intro bei jedem Start“ oben
+- **Entscheidung:** Alle Zeiten des Intros (Chip-Wurf, Einblenden, Austeilen, Umdrehen, Pausen, Federn) sind um den Faktor 1,3 gestreckt (`INTRO_TEMPO` in `src/ui/tokens.ts`). Das Intro dauert damit etwa 3,9 statt 3 Sekunden. Eine Karte braucht zum Umdrehen jetzt 325 ms statt 250 ms. Das ist länger als die 250 ms aus 16.5, gilt aber nur für das Intro. Alle anderen Animationen bleiben unverändert. Mit „Bewegung reduzieren“ bleibt es bei etwa 1,5 Sekunden.
+- **Begründung:** Rückmeldung des Nutzers nach dem Test auf seinen Geräten: „etwas zu schnell, ungefähr 30 Prozent langsamer“.
+
+## 2026-12-19 · Vorlese-Stimme mit ElevenLabs
+
+- **Betrifft:** SPEC 10.2 (Vorlesen), 10.3 (Demos), 16.5, 18 (Änderung der Spec auf Wunsch des Nutzers)
+- **Entscheidung:** Statt der Sprachausgabe des Geräts liest die Stimme „Christian Plasa – Soft and Mild“ (ElevenLabs, Deutsch, Stimm-ID `z1EhmmPwF0ENGYE8dBE6`) feste Texte vor: Spielkarten, Ansagen und die Sprecher-Texte der Demos. Die Audiodateien erzeugt ein Skript einmalig bei der Entwicklung, sie werden mit der App ausgeliefert. Die App spricht nie selbst mit ElevenLabs. Texte, die sich ändern (Namen, Fragen aus den Inhalten), liest weiter die Geräte-Stimme. Umgesetzt wird das in Phase 7 zusammen mit den Tönen.
+  - Der API-Schlüssel liegt nur als Netzwerk-Geheimnis der Cloud-Umgebung für `api.elevenlabs.io` vor. Er steht nicht im Code, nicht im Git und nicht in der App. Skripte, die eine Variable `ELEVENLABS_API_KEY` erwarten, bekommen beim Aufruf nur einen Platzhalter; den echten Schlüssel setzt der Netzwerk-Proxy ein.
+  - Der Nutzer hat den Tarif „Starter“. Ob dieser Tarif die Nutzung in einer veröffentlichten App erlaubt und ob die Stimme aus der Stimmen-Bibliothek dafür freigegeben ist, prüft der Nutzer vor der Veröffentlichung (Phase 10).
+- **Begründung:** Wunsch des Nutzers. Vorab erzeugte Dateien funktionieren offline, kosten pro Spieler nichts und halten den Schlüssel aus der App heraus.

@@ -152,6 +152,22 @@ export const bewegung = {
   bannerBekannt: 4000,
 } as const;
 
+/**
+ * Das Intro läuft auf Wunsch des Nutzers etwa 30 % langsamer als die übrigen Animationen
+ * (DECISIONS.md). Alle Zeiten des Intros werden mit diesem Faktor gestreckt.
+ */
+export const INTRO_TEMPO = 1.3;
+
+/** Streckt eine Dauer in ms auf das Tempo des Intros. */
+export function introZeit(ms: number): number {
+  return Math.round(ms * INTRO_TEMPO);
+}
+
+/** Dieselbe Feder, nur langsamer: Die Schwingdauer wächst mit 1/√Steifigkeit. */
+export function introFeder<F extends { stiffness: number }>(f: F): F {
+  return { ...f, stiffness: f.stiffness / (INTRO_TEMPO * INTRO_TEMPO) };
+}
+
 /** Leichter Federeffekt für Chips (SPEC 16.5). */
 export const feder = {
   damping: 14,

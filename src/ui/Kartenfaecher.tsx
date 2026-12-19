@@ -13,7 +13,7 @@ import Animated, {
 
 import { SAEULEN, type Saeule } from '../engine/saeulen';
 import { KARTEN_VERHAELTNIS, KartenRueckseite, SaeulenKarte } from './SaeulenKarte';
-import { abstand, bewegung, federSanft } from './tokens';
+import { abstand, bewegung, federSanft, introFeder, introZeit } from './tokens';
 import { useBewegungReduziert } from './zugang';
 
 /**
@@ -29,17 +29,23 @@ type Props = {
   ablauf?: FaecherAblauf;
 };
 
+// Der Fächer wird nur im Intro animiert, darum läuft er im Tempo des Intros (DECISIONS.md).
+/** Abstand zwischen zwei ausgeteilten Karten. */
+const AUSTEILEN = introZeit(bewegung.austeilen);
+/** Dauer, bis eine Karte liegt bzw. umgedreht ist. */
+const KARTE = introZeit(bewegung.lang);
 /** Pause zwischen dem Austeilen der letzten Karte und dem ersten Umdrehen. */
-const PAUSE_VOR_AUFDECKEN = 350;
+const PAUSE_VOR_AUFDECKEN = introZeit(350);
 /** Abstand zwischen zwei umgedrehten Karten. */
-const ABSTAND_AUFDECKEN = 180;
+const ABSTAND_AUFDECKEN = introZeit(180);
+const FEDER = introFeder(federSanft);
 
 /** Zeitpunkt in ms, zu dem der Fächer fertig ist. Das Intro richtet sich danach. */
 export function faecherDauer(ablauf: FaecherAblauf, verzoegerung: number, anzahl: number): number {
   if (ablauf === 'stehend') return 0;
-  const ausgeteilt = verzoegerung + (anzahl - 1) * bewegung.austeilen + bewegung.lang;
+  const ausgeteilt = verzoegerung + (anzahl - 1) * AUSTEILEN + KARTE;
   if (ablauf === 'austeilen') return ausgeteilt;
-  return ausgeteilt + PAUSE_VOR_AUFDECKEN + (anzahl - 1) * ABSTAND_AUFDECKEN + bewegung.lang;
+  return ausgeteilt + PAUSE_VOR_AUFDECKEN + (anzahl - 1) * ABSTAND_AUFDECKEN + KARTE;
 }
 
 const MAX_KARTENBREITE = 116;
@@ -111,12 +117,12 @@ export function Kartenfaecher({ verzoegerung = 0, ablauf = 'austeilen' }: Props)
             lage={faecherLage(index, SAEULEN.length, abstandX, neigung)}
             kartenbreite={kartenbreite}
             links={(breite - kartenbreite) / 2}
-            verzoegerung={verzoegerung + index * bewegung.austeilen}
+            verzoegerung={verzoegerung + index * AUSTEILEN}
             aufdeckenNach={
               ablauf === 'austeilenUndAufdecken'
                 ? verzoegerung +
-                  (SAEULEN.length - 1) * bewegung.austeilen +
-                  bewegung.lang +
+                  (SAEULEN.length - 1) * AUSTEILEN +
+                  KARTE +
                   PAUSE_VOR_AUFDECKEN +
                   index * ABSTAND_AUFDECKEN
                 : null
@@ -156,16 +162,16 @@ function AusgeteilteKarte({
 
   useEffect(() => {
     if (stehend) return;
-    sichtbar.set(withDelay(verzoegerung, withTiming(1, { duration: bewegung.lang })));
+    sichtbar.set(withDelay(verzoegerung, withTiming(1, { duration: KARTE })));
     if (!reduziert) {
-      fortschritt.set(withDelay(verzoegerung, withSpring(1, federSanft)));
+      fortschritt.set(withDelay(verzoegerung, withSpring(1, FEDER)));
     }
     if (aufdeckenNach !== null) {
       seite.set(
         withDelay(
           aufdeckenNach,
           withTiming(1, {
-            duration: reduziert ? bewegung.kurz : bewegung.lang,
+            duration: reduziert ? bewegung.kurz : KARTE,
             easing: Easing.inOut(Easing.quad),
           }),
         ),

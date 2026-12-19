@@ -34,9 +34,9 @@ describe('Intro', () => {
   });
   afterEach(() => jest.useRealTimers());
 
-  it('dauert etwa 3 Sekunden', () => {
-    expect(INTRO_DAUER).toBeGreaterThanOrEqual(2500);
-    expect(INTRO_DAUER).toBeLessThanOrEqual(3500);
+  it('dauert etwa 4 Sekunden (30 % langsamer als zuerst)', () => {
+    expect(INTRO_DAUER).toBeGreaterThanOrEqual(3500);
+    expect(INTRO_DAUER).toBeLessThanOrEqual(4500);
   });
 
   it('führt beim ersten Start in die Einführung', async () => {

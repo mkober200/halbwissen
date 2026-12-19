@@ -10,11 +10,11 @@ import { useEinstellung } from '@/einstellungen/store';
 import { SAEULEN } from '@/engine/saeulen';
 import { Bildschirm } from '@/ui/Bildschirm';
 import { faecherDauer } from '@/ui/Kartenfaecher';
-import { bewegung } from '@/ui/tokens';
+import { bewegung, introZeit } from '@/ui/tokens';
 import { useBewegungReduziert } from '@/ui/zugang';
 
 /** Kurze Pause, in der der fertige Fächer stehen bleibt, bevor es weitergeht. */
-const HALTEN = 450;
+const HALTEN = introZeit(450);
 /** Mit „Bewegung reduzieren“ nur Überblendungen, insgesamt etwa 1,5 Sekunden. */
 export const INTRO_DAUER_REDUZIERT = 1500;
 export const INTRO_DAUER =

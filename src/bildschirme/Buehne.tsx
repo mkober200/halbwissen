@@ -14,7 +14,7 @@ import Animated, {
 import { HalbChip } from '@/ui/HalbChip';
 import { type FaecherAblauf, Kartenfaecher } from '@/ui/Kartenfaecher';
 import { Schrift } from '@/ui/Schrift';
-import { abstand, bewegung, feder } from '@/ui/tokens';
+import { abstand, bewegung, feder, introFeder, introZeit } from '@/ui/tokens';
 import { useBewegungReduziert } from '@/ui/zugang';
 
 export const BUEHNE_CHIP = 136;
@@ -23,10 +23,12 @@ const HALB = 0.5;
 /** Zeitplan des Intros in ms (DECISIONS.md: Intro bei jedem Start). */
 export const INTRO_ZEIT = {
   /** Chip-Wurf: eine volle Drehung wie eine Münze. */
-  wurf: 700,
-  slogan: 500,
-  titel: 650,
-  karten: 800,
+  wurf: introZeit(700),
+  slogan: introZeit(500),
+  titel: introZeit(650),
+  karten: introZeit(800),
+  /** Einblenden von Slogan und Titel. */
+  einblenden: introZeit(bewegung.lang),
 } as const;
 
 type Props = {
@@ -51,11 +53,11 @@ export function Buehne({ art }: Props) {
 
   useEffect(() => {
     if (!intro) return;
-    const einblenden = { duration: bewegung.lang, easing: Easing.out(Easing.cubic) };
+    const einblenden = { duration: INTRO_ZEIT.einblenden, easing: Easing.out(Easing.cubic) };
     slogan.set(withDelay(INTRO_ZEIT.slogan, withTiming(1, einblenden)));
     titel.set(withDelay(INTRO_ZEIT.titel, withTiming(1, einblenden)));
     if (reduziert) return;
-    landung.set(withSpring(1, feder));
+    landung.set(withSpring(1, introFeder(feder)));
     drehung.set(withTiming(360, { duration: INTRO_ZEIT.wurf, easing: Easing.out(Easing.cubic) }));
     fuellstand.set(withDelay(INTRO_ZEIT.wurf / 2, withTiming(HALB, einblenden)));
   }, [intro, reduziert, drehung, landung, fuellstand, slogan, titel]);
