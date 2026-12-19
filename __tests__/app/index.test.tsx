@@ -13,7 +13,9 @@ describe('Startbildschirm', () => {
       screen.getByText('Das Partyspiel für alle, die von allem ein bisschen Ahnung haben.'),
     ).toBeOnTheScreen();
     expect(screen.getByText('22 Minispiele in vier Säulen')).toBeOnTheScreen();
-    expect(screen.getByLabelText('HALBWISSEN-Chip, halb gefüllt')).toBeOnTheScreen();
+    expect(
+      screen.getByLabelText('HALBWISSEN-Logo: Pokerchip, oben schwarz, unten rot'),
+    ).toBeOnTheScreen();
 
     // Der Fächer teilt erst aus, wenn er seine Breite kennt.
     await fireEvent(screen.getByTestId('kartenfaecher'), 'layout', {
@@ -27,7 +29,9 @@ describe('Startbildschirm', () => {
 
   it('lässt sich antippen, ohne zu stolpern (Chip-Wurf)', async () => {
     await render(<Startbildschirm />);
-    await fireEvent.press(screen.getByLabelText('HALBWISSEN-Chip, halb gefüllt'));
+    await fireEvent.press(
+      screen.getByLabelText('HALBWISSEN-Logo: Pokerchip, oben schwarz, unten rot'),
+    );
     expect(screen.getByText('HALBWISSEN')).toBeOnTheScreen();
   });
 });

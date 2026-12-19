@@ -1,0 +1,134 @@
+import { useTranslation } from 'react-i18next';
+import { Pressable, StyleSheet, View } from 'react-native';
+
+import { Schrift } from './Schrift';
+import { SYMBOL_GEWICHT, symbol } from './symbole';
+import { useTheme } from './theme';
+import { abstand, radius, TIPPFLAECHE_MIN } from './tokens';
+import { formatiereZiffern, zifferAnhaengen, zifferLoeschen } from './zahlen';
+
+type Props = {
+  /** Eingegebene Ziffern ohne Trennzeichen, z. B. „1234567“. */
+  wert: string;
+  onAendern: (wert: string) => void;
+  /** Einheit neben der Zahl, z. B. „Stück“ (SPEC 6.1). */
+  einheit?: string;
+  maxStellen?: number;
+  testID?: string;
+};
+
+const TASTEN = [
+  ['1', '2', '3'],
+  ['4', '5', '6'],
+  ['7', '8', '9'],
+  ['', '0', 'loeschen'],
+] as const;
+
+/**
+ * Eigene Zahlentastatur mit großer Anzeige. Tausenderpunkte erscheinen automatisch,
+ * die Systemtastatur bleibt zu (SPEC 6.1).
+ */
+export function Zahleneingabe({ wert, onAendern, einheit, maxStellen = 12, testID }: Props) {
+  const { t } = useTranslation();
+  const { farben } = useTheme();
+  const Loeschen = symbol.loeschen;
+
+  const tippen = (taste: string) => {
+    onAendern(
+      taste === 'loeschen' ? zifferLoeschen(wert) : zifferAnhaengen(wert, taste, maxStellen),
+    );
+  };
+
+  return (
+    <View testID={testID} style={styles.ganz}>
+      <View
+        accessible
+        accessibilityLabel={t('zahleneingabe.anzeige', {
+          zahl: wert === '' ? t('zahleneingabe.leer') : formatiereZiffern(wert),
+          einheit: einheit ?? '',
+        })}
+        style={[styles.anzeige, { borderColor: farben.text, backgroundColor: farben.flaeche }]}
+      >
+        <Schrift
+          art="zahl"
+          gedaempft={wert === ''}
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          testID="zahleneingabe-wert"
+        >
+          {wert === '' ? '0' : formatiereZiffern(wert)}
+        </Schrift>
+        {einheit ? <Schrift gedaempft>{einheit}</Schrift> : null}
+      </View>
+
+      {TASTEN.map((reihe, zeile) => (
+        <View key={zeile} style={styles.reihe}>
+          {reihe.map((taste, spalte) =>
+            taste === '' ? (
+              <View key={spalte} style={styles.taste} />
+            ) : (
+              <Pressable
+                key={spalte}
+                accessibilityRole="button"
+                accessibilityLabel={taste === 'loeschen' ? t('zahleneingabe.loeschen') : taste}
+                onPress={() => tippen(taste)}
+                style={({ pressed }) => [
+                  styles.taste,
+                  styles.flaeche,
+                  {
+                    backgroundColor: pressed ? farben.linien : farben.flaeche,
+                    borderColor: farben.linien,
+                  },
+                ]}
+              >
+                {taste === 'loeschen' ? (
+                  <Loeschen size={28} color={farben.text} weight={SYMBOL_GEWICHT} />
+                ) : (
+                  <Schrift art="ueberschrift" style={styles.ziffer}>
+                    {taste}
+                  </Schrift>
+                )}
+              </Pressable>
+            ),
+          )}
+        </View>
+      ))}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  ganz: {
+    gap: abstand.s,
+    alignSelf: 'stretch',
+  },
+  anzeige: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    justifyContent: 'center',
+    gap: abstand.s,
+    borderWidth: 2,
+    borderRadius: radius.karte - 4,
+    paddingVertical: abstand.s,
+    paddingHorizontal: abstand.m,
+    marginBottom: abstand.s,
+  },
+  reihe: {
+    flexDirection: 'row',
+    gap: abstand.s,
+  },
+  taste: {
+    flex: 1,
+    minHeight: TIPPFLAECHE_MIN + abstand.s,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  flaeche: {
+    borderWidth: 1,
+    borderRadius: radius.klein,
+  },
+  ziffer: {
+    fontSize: 26,
+    lineHeight: 32,
+  },
+});

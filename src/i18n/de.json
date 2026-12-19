@@ -3,15 +3,180 @@
     "name": "HALBWISSEN",
     "slogan": "Das Partyspiel für alle, die von allem ein bisschen Ahnung haben."
   },
+  "logo": {
+    "beschriftung": "HALBWISSEN-Logo: Pokerchip, oben schwarz, unten rot"
+  },
+  "intro": {
+    "hinweis": "Tippen überspringt das Intro."
+  },
   "start": {
     "saeulenTitel": "22 Minispiele in vier Säulen",
-    "chipLabel": "HALBWISSEN-Chip, halb gefüllt",
-    "saeuleLabel": "Säule {{name}}"
+    "saeuleLabel": "Säule {{name}}",
+    "einstellungen": "Einstellungen"
   },
   "saeule": {
     "wissen": "Wissen",
     "bluff": "Bluff",
     "soziales": "Soziales",
     "skill": "Skill"
+  },
+  "allgemein": {
+    "zurueck": "Zurück",
+    "abbrechen": "Abbrechen"
+  },
+  "einfuehrung": {
+    "ueberspringen": "Überspringen",
+    "weiter": "Weiter",
+    "fertig": "Fertig",
+    "fortschritt": "Schritt {{nummer}} von {{gesamt}}",
+    "karte1": "Jeder startet mit 1.000 Chips. Wissen, Bluffen und Wetten bringen mehr.",
+    "karte2": "Spielt mit einem Handy zum Herumreichen oder jeder mit seinem eigenen.",
+    "karte3": "Vor jeder Runde erklärt eine Karte das Spiel. Das ‚?‘ hilft jederzeit.",
+    "profilTitel": "Wer spielt hier?"
+  },
+  "profil": {
+    "titel": "Name und Avatar",
+    "name": "Dein Name",
+    "zeichen": "{{anzahl}} von {{max}} Zeichen",
+    "figur": "Figur",
+    "farbe": "Farbe",
+    "speichern": "Speichern"
+  },
+  "einstellungen": {
+    "titel": "Einstellungen",
+    "profil": "Name und Avatar",
+    "profilLeer": "Noch nicht gewählt",
+    "haptik": "Haptik",
+    "haptikBeschreibung": "Kurze Vibration bei Timer, Gewinn und Fehlern",
+    "schriftgroesse": "Schriftgröße",
+    "schriftSystem": "System",
+    "schriftGross": "Groß",
+    "farbsehschwaeche": "Farbsehschwäche",
+    "farbsehschwaecheBeschreibung": "Zusätzliche Muster statt nur Farben",
+    "bewegung": "Bewegung reduzieren",
+    "bewegungSystem": "System",
+    "bewegungAn": "An",
+    "bewegungAus": "Aus",
+    "altersstufe": "Altersstufe für eigene Partien",
+    "alters": {
+      "familie": "Familie",
+      "standard": "Standard",
+      "erwachsen": "18+"
+    },
+    "altersBeschreibung": {
+      "familie": "kinderfreundlich, kein Alkohol, nichts Freches",
+      "standard": "locker, leicht frech, kein Alkohol-Schwerpunkt, nichts Zweideutiges",
+      "erwachsen": "Party, Alkohol, leicht zweideutig, nie explizit"
+    },
+    "altersDialogTitel": "Erwachsene (18+)",
+    "altersDialogBestaetigen": "Alle hier sind mindestens 18",
+    "einfuehrung": "Einführung ansehen",
+    "bausteine": "Bausteine ansehen (Testversion)",
+    "version": "Version {{version}}"
+  },
+  "bausteine": {
+    "titel": "Bausteine",
+    "knoepfe": "Knöpfe",
+    "hauptKnopf": "Hauptaktion",
+    "zweitKnopf": "Zweite Aktion",
+    "textKnopf": "Textknopf",
+    "chips": "Chip-Anzeige",
+    "chipsPlus": "+150 Chips",
+    "chipsMinus": "−200 Chips",
+    "timer": "Timer",
+    "timerNeu": "Neu starten",
+    "timerPause": "Pause",
+    "timerWeiter": "Weiter",
+    "timerAbgelaufen": "Zeit ist um.",
+    "zahleneingabe": "Zahleneingabe",
+    "einheit": "Stück",
+    "avatare": "Avatare",
+    "spielkarte": "Spielkarte",
+    "spielkarteZeigen": "Spielkarte zeigen",
+    "spielBanner": "Banner für bekannte Spiele",
+    "weitergabe": "Weitergabe-Screen",
+    "weitergabeZeigen": "Weitergabe zeigen",
+    "aufgedeckt": "Aufgedeckt. Hier stünde die geheime Eingabe.",
+    "banner": "Banner",
+    "bannerInfo": "Warten auf Tim und Lea …",
+    "bannerErfolg": "Volltreffer. +100 Chips.",
+    "bannerFehler": "Verbindung weg. Wir versuchen's nochmal …",
+    "dialog": "Dialog",
+    "dialogZeigen": "Dialog zeigen",
+    "dialogTitel": "Partie fortsetzen?",
+    "dialogText": "Eine angefangene Partie wurde gefunden.",
+    "dialogJa": "Fortsetzen",
+    "dialogNein": "Neue Partie",
+    "beispielName": "Lisa"
+  },
+  "chips": {
+    "betrag": "{{betrag}} Chips"
+  },
+  "timer": {
+    "rest_one": "Noch {{count}} Sekunde",
+    "rest_other": "Noch {{count}} Sekunden"
+  },
+  "zahleneingabe": {
+    "anzeige": "Eingabe: {{zahl}} {{einheit}}",
+    "leer": "leer",
+    "loeschen": "Löschen"
+  },
+  "weitergabe": {
+    "gibAn": "Gib das Handy an {{name}}",
+    "halten": "Gedrückt halten zum Aufdecken",
+    "hinweis": "Halte den Knopf gedrückt, bis der Inhalt erscheint."
+  },
+  "spielkarte": {
+    "soGibtsChips": "So gibt’s Chips",
+    "los": "Los geht’s",
+    "schritt": "Schritt {{nummer}}"
+  },
+  "spiele": {
+    "innereUhr": {
+      "name": "Innere Uhr",
+      "prinzip": "Stopp genau nach der genannten Zeit, ohne Uhr.",
+      "schritt1": "Zielzeit lesen, Start tippen.",
+      "schritt2": "Die Uhr verschwindet.",
+      "schritt3": "Stopp tippen, wenn die Zeit um ist.",
+      "chips": "Am nächsten dran +150."
+    }
+  },
+  "avatar": {
+    "beschriftung": "Avatar: {{figur}}, {{farbe}}",
+    "keiner": "Noch kein Avatar",
+    "figur": {
+      "kurzhaar": "Kurzhaar",
+      "locken": "Locken",
+      "dutt": "Dutt",
+      "brille": "Brille",
+      "bart": "Bart",
+      "muetze": "Mütze",
+      "kappe": "Kappe",
+      "krone": "Krone",
+      "pirat": "Pirat",
+      "koch": "Kochmütze",
+      "zylinder": "Zylinder",
+      "kopfhoerer": "Kopfhörer",
+      "katze": "Katze",
+      "hund": "Hund",
+      "baer": "Bär",
+      "fuchs": "Fuchs",
+      "hase": "Hase",
+      "eule": "Eule",
+      "frosch": "Frosch",
+      "pinguin": "Pinguin",
+      "maus": "Maus",
+      "panda": "Panda",
+      "roboter": "Roboter",
+      "monster": "Monster"
+    },
+    "farbe": {
+      "blau": "Blau",
+      "lila": "Lila",
+      "rosa": "Rosa",
+      "gruen": "Grün",
+      "rot": "Rot",
+      "gold": "Gold"
+    }
   }
 }

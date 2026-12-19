@@ -1,0 +1,150 @@
+import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { StyleSheet, View } from 'react-native';
+import Animated, {
+  cancelAnimation,
+  Easing,
+  useAnimatedProps,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
+import Svg, { Circle } from 'react-native-svg';
+
+import { Schrift } from './Schrift';
+import { useTheme } from './theme';
+import { useHaptik } from './zugang';
+
+type Props = {
+  /** Gesamtdauer in ms. Für einen neuen Timer die Komponente mit neuem `key` rendern. */
+  dauerMs: number;
+  /** false hält den Timer an (z. B. Pause, „?“-Knopf im Ein-Handy-Modus, SPEC 10.2). */
+  laeuft: boolean;
+  onAbgelaufen?: () => void;
+  /** Durchmesser in pt. */
+  groesse?: number;
+  testID?: string;
+};
+
+/** Ab hier warnt der Timer (SPEC 4.8: letzte 5 Sekunden). */
+export const WARNZEIT_MS = 5000;
+const TAKT_MS = 100;
+const STRICH = 8;
+
+const AnimatedCircle = Animated.createAnimatedComponent(Circle);
+
+/**
+ * Ring-Timer mit Restsekunden. Er rechnet gegen eine feste Endzeit, damit er auch bei
+ * ruckelnder Darstellung nicht abdriftet. In den letzten 5 Sekunden wird er rot und das
+ * Handy vibriert einmal kurz, am Ende noch einmal (SPEC 4.8, 16.5).
+ */
+export function Timer({ dauerMs, laeuft, onAbgelaufen, groesse = 96, testID }: Props) {
+  const { t } = useTranslation();
+  const { farben } = useTheme();
+  const haptik = useHaptik();
+  const [restMs, setRestMs] = useState(dauerMs);
+  const rest = useRef(dauerMs);
+  const fertig = useRef(false);
+  const gewarnt = useRef(false);
+  const anteil = useSharedValue(1);
+  const beiAblauf = useRef(onAbgelaufen);
+
+  useEffect(() => {
+    beiAblauf.current = onAbgelaufen;
+  }, [onAbgelaufen]);
+
+  useEffect(() => {
+    if (!laeuft || fertig.current) {
+      cancelAnimation(anteil);
+      anteil.set(rest.current / dauerMs);
+      return;
+    }
+    const ende = Date.now() + rest.current;
+    anteil.set(withTiming(0, { duration: rest.current, easing: Easing.linear }));
+
+    const takt = setInterval(() => {
+      const neu = Math.max(0, ende - Date.now());
+      rest.current = neu;
+      setRestMs(neu);
+      if (!gewarnt.current && neu > 0 && neu <= WARNZEIT_MS) {
+        gewarnt.current = true;
+        haptik('tipp');
+      }
+      if (neu === 0) {
+        fertig.current = true;
+        clearInterval(takt);
+        haptik('warnung');
+        beiAblauf.current?.();
+      }
+    }, TAKT_MS);
+
+    return () => {
+      clearInterval(takt);
+      rest.current = Math.max(0, ende - Date.now());
+    };
+  }, [laeuft, dauerMs, anteil, haptik]);
+
+  const sekunden = Math.ceil(restMs / 1000);
+  const warnung = restMs <= WARNZEIT_MS;
+  const farbe = warnung ? farben.akzent : farben.text;
+  const radius = 50 - STRICH / 2;
+  const umfang = 2 * Math.PI * radius;
+
+  const ringProps = useAnimatedProps(() => ({
+    strokeDashoffset: umfang * (1 - anteil.value),
+  }));
+
+  return (
+    <View
+      accessible
+      accessibilityRole="timer"
+      accessibilityLabel={t('timer.rest', { count: sekunden })}
+      testID={testID}
+      style={{ width: groesse, height: groesse }}
+    >
+      <Svg width={groesse} height={groesse} viewBox="0 0 100 100" style={StyleSheet.absoluteFill}>
+        <Circle
+          cx={50}
+          cy={50}
+          r={radius}
+          fill="none"
+          stroke={farben.linien}
+          strokeWidth={STRICH}
+        />
+        <AnimatedCircle
+          cx={50}
+          cy={50}
+          r={radius}
+          fill="none"
+          stroke={farbe}
+          strokeWidth={STRICH}
+          strokeLinecap="round"
+          strokeDasharray={`${umfang} ${umfang}`}
+          animatedProps={ringProps}
+          transform="rotate(-90 50 50)"
+        />
+      </Svg>
+      <View style={styles.mitte}>
+        <Schrift
+          art="zahl"
+          farbe={farbe}
+          style={{ fontSize: groesse * 0.36, lineHeight: groesse * 0.42 }}
+          allowFontScaling={false}
+        >
+          {sekunden}
+        </Schrift>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  mitte: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+});

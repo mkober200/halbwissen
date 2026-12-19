@@ -1,0 +1,50 @@
+import * as Haptics from 'expo-haptics';
+import { useCallback } from 'react';
+import { useReducedMotion } from 'react-native-reanimated';
+
+import { useEinstellung } from '../einstellungen/store';
+
+/** Faktor für die Einstellung Schriftgröße „Groß“, zusätzlich zur Systemschriftgröße (DECISIONS.md). */
+export const FAKTOR_SCHRIFT_GROSS = 1.25;
+
+/** Bewegung reduzieren: folgt dem System, außer der Spieler hat es selbst eingestellt (SPEC 15.1). */
+export function useBewegungReduziert(): boolean {
+  const system = useReducedMotion();
+  const einstellung = useEinstellung('bewegung');
+  return einstellung === 'system' ? system : einstellung === 'reduziert';
+}
+
+/** 1 bei Schriftgröße „System“, sonst `FAKTOR_SCHRIFT_GROSS`. */
+export function useSchriftFaktor(): number {
+  return useEinstellung('schriftgroesse') === 'gross' ? FAKTOR_SCHRIFT_GROSS : 1;
+}
+
+/** Modus für Farbsehschwäche: zusätzliche Muster statt nur Farben (SPEC 15.1). */
+export function useFarbsehschwaeche(): boolean {
+  return useEinstellung('farbsehschwaeche');
+}
+
+export type HaptikArt = 'tipp' | 'erfolg' | 'fehler' | 'warnung';
+
+/** Kurze Vibration (SPEC 16.5), nur wenn Haptik in den Einstellungen an ist. */
+export function useHaptik(): (art: HaptikArt) => void {
+  const an = useEinstellung('haptik');
+  return useCallback(
+    (art: HaptikArt) => {
+      if (!an) return;
+      const vibration =
+        art === 'tipp'
+          ? Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
+          : Haptics.notificationAsync(
+              art === 'erfolg'
+                ? Haptics.NotificationFeedbackType.Success
+                : art === 'fehler'
+                  ? Haptics.NotificationFeedbackType.Error
+                  : Haptics.NotificationFeedbackType.Warning,
+            );
+      // Ohne Vibrationsmotor (z. B. manche Tablets) passiert einfach nichts.
+      vibration.catch(() => undefined);
+    },
+    [an],
+  );
+}

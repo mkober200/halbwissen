@@ -2,9 +2,12 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 
 import type { Saeule } from '../engine/saeulen';
-import { saeulenSymbol, SYMBOL_GEWICHT } from './saeulenSymbole';
+import { HalbChip } from './HalbChip';
+import { SaeulenMuster } from './SaeulenMuster';
+import { saeulenSymbol, SYMBOL_GEWICHT } from './symbole';
 import { useTheme } from './theme';
-import { abstand, radius, schatten, schriftfamilie, schriftgroesse } from './tokens';
+import { abstand, markenChip, radius, schatten, schriftfamilie, schriftgroesse } from './tokens';
+import { useFarbsehschwaeche } from './zugang';
 
 type Props = {
   saeule: Saeule;
@@ -21,6 +24,7 @@ export const KARTEN_VERHAELTNIS = 88 / 63;
 export function SaeulenKarte({ saeule, breite }: Props) {
   const { t } = useTranslation();
   const { farben } = useTheme();
+  const muster = useFarbsehschwaeche();
   const Symbol = saeulenSymbol[saeule];
   const farbe = farben.saeule[saeule];
   const hoehe = breite * KARTEN_VERHAELTNIS;
@@ -57,6 +61,35 @@ export function SaeulenKarte({ saeule, breite }: Props) {
           {t(`saeule.${saeule}`)}
         </Text>
       </View>
+      {muster && (
+        <View style={styles.muster}>
+          <SaeulenMuster saeule={saeule} farbe={farbe} hoehe={8} />
+        </View>
+      )}
+    </View>
+  );
+}
+
+/** Rückseite aller Säulenkarten: schwarz mit rotem Rahmen und dem Logo-Chip (DECISIONS.md). */
+export function KartenRueckseite({ breite }: { breite: number }) {
+  return (
+    <View
+      accessible={false}
+      style={[
+        styles.karte,
+        schatten.karte,
+        {
+          width: breite,
+          height: breite * KARTEN_VERHAELTNIS,
+          backgroundColor: markenChip.schwarz,
+          borderColor: markenChip.schwarz,
+        },
+      ]}
+    >
+      <View style={[styles.rahmen, { borderColor: markenChip.rot }]} />
+      <View style={styles.mitte}>
+        <HalbChip groesse={Math.round(breite * 0.56)} />
+      </View>
     </View>
   );
 }
@@ -88,6 +121,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: abstand.xs,
     paddingHorizontal: RAHMEN_ABSTAND + abstand.xs,
+  },
+  muster: {
+    position: 'absolute',
+    left: RAHMEN_ABSTAND + abstand.xs,
+    right: RAHMEN_ABSTAND + abstand.xs,
+    bottom: RAHMEN_ABSTAND + abstand.xs,
   },
   name: {
     fontFamily: schriftfamilie.titel,

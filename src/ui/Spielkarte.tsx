@@ -1,0 +1,211 @@
+import type { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+import { ScrollView, StyleSheet, View } from 'react-native';
+
+import type { Saeule } from '../engine/saeulen';
+import { Fortschritt } from './Banner';
+import { Knopf } from './Knopf';
+import { SaeulenMuster } from './SaeulenMuster';
+import { Schrift } from './Schrift';
+import { SpielChip } from './SpielChip';
+import { saeulenSymbol, SYMBOL_GEWICHT } from './symbole';
+import { useTheme } from './theme';
+import { abstand, bewegung, radius, schatten } from './tokens';
+import { useFarbsehschwaeche } from './zugang';
+
+export type SpielkartenText = {
+  name: string;
+  prinzip: string;
+  schritte: readonly [string, string, string];
+  chips: string;
+};
+
+type Props = SpielkartenText & {
+  saeule: Saeule;
+  /** Kleine Illustration oder Animation je Schritt (SPEC 10.1). Ohne Angabe: Schrittnummer. */
+  illustrationen?: readonly [ReactNode, ReactNode, ReactNode];
+  onLos: () => void;
+  testID?: string;
+};
+
+/**
+ * Die Anleitung vor jeder Runde (SPEC 10.1): Name mit Säulen-Symbol, Prinzip groß,
+ * drei Schritte, „So gibt’s Chips“ und der Knopf „Los geht’s“ unten im Daumenbereich.
+ */
+export function Spielkarte({
+  saeule,
+  name,
+  prinzip,
+  schritte,
+  chips,
+  illustrationen,
+  onLos,
+  testID,
+}: Props) {
+  const { t } = useTranslation();
+  const { farben } = useTheme();
+  const muster = useFarbsehschwaeche();
+  const Symbol = saeulenSymbol[saeule];
+  const farbe = farben.saeule[saeule];
+
+  return (
+    <View style={styles.ganz} testID={testID}>
+      <ScrollView contentContainerStyle={styles.blatt}>
+        <View
+          style={[
+            styles.karte,
+            schatten.karte,
+            { backgroundColor: farben.flaeche, borderColor: farben.linien },
+          ]}
+        >
+          <View style={[styles.rahmen, { borderColor: farbe }]}>
+            <View style={styles.kopf} accessible accessibilityRole="header">
+              <Symbol size={36} color={farbe} weight={SYMBOL_GEWICHT} />
+              <Schrift art="titel" style={styles.name}>
+                {name}
+              </Schrift>
+            </View>
+            {muster && <SaeulenMuster saeule={saeule} farbe={farbe} hoehe={10} />}
+
+            <Schrift art="prinzip">{prinzip}</Schrift>
+
+            <View style={styles.schritte}>
+              {schritte.map((schritt, i) => (
+                <View key={i} style={styles.schritt}>
+                  <View
+                    style={[styles.marke, { borderColor: farbe }]}
+                    accessible
+                    accessibilityLabel={t('spielkarte.schritt', { nummer: i + 1 })}
+                  >
+                    {illustrationen?.[i] ?? <Schrift art="knopf">{i + 1}</Schrift>}
+                  </View>
+                  <Schrift style={styles.schrittText}>{schritt}</Schrift>
+                </View>
+              ))}
+            </View>
+
+            <View style={[styles.chips, { borderTopColor: farben.linien }]}>
+              <SpielChip groesse={32} />
+              <View style={styles.chipsText}>
+                <Schrift art="etikett" gedaempft>
+                  {t('spielkarte.soGibtsChips')}
+                </Schrift>
+                <Schrift art="textFett">{chips}</Schrift>
+              </View>
+            </View>
+          </View>
+        </View>
+      </ScrollView>
+      <Knopf titel={t('spielkarte.los')} onPress={onLos} testID="spielkarte-los" />
+    </View>
+  );
+}
+
+type BannerProps = {
+  saeule: Saeule;
+  name: string;
+  prinzip: string;
+  onFertig: () => void;
+  testID?: string;
+};
+
+/**
+ * Bekanntes Spiel (SPEC 10.2): nur Name und Prinzip, 4 Sekunden mit Fortschrittsbalken,
+ * danach startet die Runde von selbst.
+ */
+export function SpielBanner({ saeule, name, prinzip, onFertig, testID }: BannerProps) {
+  const { farben } = useTheme();
+  const Symbol = saeulenSymbol[saeule];
+  const farbe = farben.saeule[saeule];
+
+  return (
+    <View
+      accessible
+      accessibilityLiveRegion="polite"
+      testID={testID}
+      style={[
+        styles.banner,
+        schatten.karte,
+        { backgroundColor: farben.flaeche, borderColor: farben.linien, borderLeftColor: farbe },
+      ]}
+    >
+      <View style={styles.kopf}>
+        <Symbol size={28} color={farbe} weight={SYMBOL_GEWICHT} />
+        <Schrift art="ueberschrift" style={styles.name}>
+          {name}
+        </Schrift>
+      </View>
+      <Schrift>{prinzip}</Schrift>
+      <Fortschritt dauerMs={bewegung.bannerBekannt} onFertig={onFertig} farbe={farbe} />
+    </View>
+  );
+}
+
+const MARKE = 44;
+
+const styles = StyleSheet.create({
+  ganz: {
+    flex: 1,
+    gap: abstand.m,
+  },
+  blatt: {
+    flexGrow: 1,
+    justifyContent: 'center',
+    paddingVertical: abstand.s,
+  },
+  karte: {
+    borderWidth: 1,
+    borderRadius: radius.karte,
+    padding: abstand.s,
+  },
+  rahmen: {
+    borderWidth: 2.5,
+    borderRadius: radius.karte - 6,
+    padding: abstand.m,
+    gap: abstand.m,
+  },
+  kopf: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: abstand.s,
+  },
+  name: {
+    flex: 1,
+  },
+  schritte: {
+    gap: abstand.m,
+  },
+  schritt: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: abstand.m,
+  },
+  marke: {
+    width: MARKE,
+    height: MARKE,
+    borderRadius: MARKE / 2,
+    borderWidth: 2.5,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  schrittText: {
+    flex: 1,
+  },
+  chips: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: abstand.m,
+    borderTopWidth: 1,
+    paddingTop: abstand.m,
+  },
+  chipsText: {
+    flex: 1,
+  },
+  banner: {
+    borderWidth: 1,
+    borderLeftWidth: 6,
+    borderRadius: radius.klein,
+    padding: abstand.m,
+    gap: abstand.s,
+  },
+});

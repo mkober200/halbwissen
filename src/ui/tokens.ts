@@ -57,9 +57,12 @@ export const farben: Record<Modus, Farben> = {
   },
 };
 
+/** Schrift auf dem Haupt-Knopf (Signalrot). In beiden Modi gleich. */
+export const textAufAkzent = farben.hell.flaeche;
+
 /**
- * Farben des Logo-Chips auf dem Startbildschirm: rot-schwarz auf Wunsch des Nutzers
- * (DECISIONS.md). Sie stammen aus der Palette in 16.2 und sind in beiden Modi gleich.
+ * Farben des Logo-Chips: rot-schwarz auf Wunsch des Nutzers (DECISIONS.md).
+ * Sie stammen aus der Palette in 16.2 und sind in beiden Modi gleich.
  * Chip-Beträge im Spiel bleiben Chip-Gold (`farben.*.chips`).
  */
 export const markenChip = {
@@ -117,6 +120,10 @@ export const schriftgroesse = {
   prinzip: 26,
   titel: 34,
   logo: 44,
+  /** Knopfbeschriftung: groß und fett genug, um als „großer Text“ nach WCAG zu gelten. */
+  knopf: 20,
+  /** Große Zahlen, z. B. in der Zahleneingabe und im Timer. */
+  zahl: 40,
 } as const;
 
 /** Zeilenhöhe als Faktor der Schriftgröße. */
@@ -138,7 +145,11 @@ export const bewegung = {
   lang: 250,
   spannungspause: 1500,
   /** Abstand zwischen zwei ausgeteilten Karten. */
-  austeilen: 90,
+  austeilen: 120,
+  /** So lange hält man auf dem Weitergabe-Screen gedrückt, bis aufgedeckt wird. */
+  aufdeckenHalten: 600,
+  /** Banner für bekannte Spiele (SPEC 10.2). */
+  bannerBekannt: 4000,
 } as const;
 
 /** Leichter Federeffekt für Chips (SPEC 16.5). */

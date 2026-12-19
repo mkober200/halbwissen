@@ -94,7 +94,7 @@ export default function Startbildschirm() {
         <Pressable
           onPress={chipWerfen}
           accessibilityRole="image"
-          accessibilityLabel={t('start.chipLabel')}
+          accessibilityLabel={t('logo.beschriftung')}
           style={styles.chip}
         >
           <Animated.View style={chipStil}>
