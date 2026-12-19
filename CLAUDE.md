@@ -37,8 +37,9 @@ Lies vor jeder Aufgabe die betroffenen Abschnitte. Offene Entscheidungen stehen 
 - Der Nutzer programmiert nicht selbst: Befehle, die er ausführen muss, Schritt für Schritt auf Deutsch erklären.
 
 ## Befehle
-- npm run check – Typprüfung, Lint, Tests (inkl. Simulation mit 100 Partien), Inhaltsprüfung, Kontrast-Prüfung
+- npm run check – Typprüfung, Lint, Tests (inkl. Simulation mit 100 Partien), Inhaltsprüfung, Dubletten-Prüfung, Kontrast-Prüfung
 - npm run content:validate – Inhalte gegen Schemas prüfen
+- npm run content:dedupe – ähnliche Einträge finden (mit `-- --entfernen` löschen)
 - npm run typecheck – nur Typprüfung
 - npm run lint – nur Lint (schlägt auch bei Warnungen fehl)
 - npm test – nur Tests (Jest)

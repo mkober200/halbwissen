@@ -372,11 +372,43 @@ Format pro Eintrag:
 ## 2026-12-19 · „Zahlt doppelt“ heißt: Einsatz zurück plus gleich viel dazu
 
 - **Betrifft:** SPEC 6.1 (Schätz & Wette), 7 (Finale), alle Wetten
-- **Entscheidung:** Eine richtige Wette bringt + Einsatz (wer 100 setzt, hat danach 100 mehr). Eine falsche Wette kostet − Einsatz. So steht es in SPEC 7 („Richtig: Einsatz verdoppelt“, Wertung „Richtig: + Einsatz“). Schätz & Wette rechnet genauso. Die Rechnung steht einmal in `wettErgebnis()` in `src/engine/scoring.ts`.
-- **Begründung:** Die Spielkarte in 6.1 sagt nur „zahlt doppelt“. SPEC 7 legt dieselbe Formulierung eindeutig als + Einsatz fest. Gleiche Wörter sollen in allen Spielen gleich rechnen.
+- **Entscheidung:** Eine richtige Wette bringt + Einsatz (wer 100 setzt, hat danach 100 mehr). Eine falsche Wette kostet − Einsatz. So steht es in SPEC 5 („netto + Einsatz“) und SPEC 7 (Wertung „Richtig: + Einsatz“). Schätz & Wette rechnet genauso. Die Rechnung steht einmal in `wettErgebnis()` in `src/engine/scoring.ts`.
+- **Begründung:** Die Spielkarte in 6.1 sagt nur „zahlt doppelt“. SPEC 5 legt das eindeutig als + Einsatz fest. Der Eintrag hält fest, dass alle Spiele dieselbe Rechnung nutzen.
 
 ## 2026-12-19 · Spielkarten-Texte werden gegen die SPEC getestet
 
 - **Betrifft:** SPEC 10.1
 - **Entscheidung:** Ein Test liest die Spielkarten (Prinzip, drei Schritte, Chips) direkt aus `docs/SPEC.md` und vergleicht sie mit `src/i18n/de.json`. Ändert sich die SPEC, schlägt `npm run check` fehl, bis die Texte nachgezogen sind. Den Namen der Finalrunde („Alles auf eine Karte“) nimmt die Karte aus der Überschrift von SPEC 7.
 - **Begründung:** SPEC 10.1 verlangt die Texte „exakt“. Ein Test hält das dauerhaft ein.
+
+## 2026-12-19 · Erste Inhalte und Faktencheck
+
+- **Betrifft:** SPEC 17.2, 17.3, 17.9
+- **Entscheidung:** Für die Entwicklung gibt es 53 Schätzfragen, 50 „Wer von uns …?“-Fragen und 50 Finalfragen (SPEC 17.2: 50 pro Spiel reichen bis Phase 8). Ein eigener Prüf-Agent, der die Einträge nicht geschrieben hat, hat alle 153 Einträge geprüft. 138 waren ohne Befund. Die 15 Befunde sind korrigiert:
+  - Ein falscher Zusatzfakt.
+  - Drei Finalfragen mit strittigen falschen Antworten oder ungenauer Quelle.
+  - Drei fehlende `stand`-Angaben.
+  - Zwei Altersstufen: Tequila nur für Erwachsene, van Gogh erst ab „standard“.
+  - Drei Sprachfehler.
+  - Drei `stand`-Angaben auf 2026 aktualisiert.
+
+  Kein Eintrag musste nach `/content/_review/`. Die Fragen „Wer von uns …?“ verteilen sich auf 20 × Familie, 20 × Standard und 10 × Erwachsene.
+- **Begründung:** SPEC 17.9 verlangt einen getrennten Faktencheck.
+
+## 2026-12-19 · Jahreszahlen ohne Tausenderpunkte
+
+- **Betrifft:** SPEC 6.1 („Tausenderpunkte automatisch“)
+- **Entscheidung:** Hat eine Schätzfrage die Einheit „Jahr“, zeigen Eingabe und Auflösung die Zahl ohne Tausenderpunkt („1989“ statt „1.989“). Alle anderen Zahlen bekommen Tausenderpunkte.
+- **Begründung:** Im Deutschen schreibt man Jahreszahlen ohne Punkt. „1.989“ würde als Menge gelesen.
+
+## 2026-12-19 · Gesehen-Verlauf, Altersstufe und Inhaltsauswahl
+
+- **Betrifft:** SPEC 15.3, 17.7, 17.8
+- **Entscheidung:**
+  - Die Startinhalte sind in die App gebündelt.
+  - Als gesehen gilt ein Eintrag, sobald seine Runde beginnt. Für das Stechen gilt das ab der Schätzfrage.
+  - Gezogen wird zuerst Ungesehenes. Kategorien und Schwierigkeiten wechseln sich dabei möglichst ab.
+  - Erst wenn das Ungesehene aufgebraucht ist, kommt das zurück, was am längsten her ist.
+  - Die Altersstufe kommt aus den Einstellungen.
+  - Nachladen über Supabase (17.7 Punkt 4, 17.8) kommt mit dem Backend in einer späteren Phase.
+- **Begründung:** So steht es in SPEC 17.7 und 17.8.

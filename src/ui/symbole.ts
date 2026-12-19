@@ -56,6 +56,25 @@ const { PlayIcon } = require('phosphor-react-native/src/icons/Play') as { PlayIc
 const { BookOpenTextIcon } = require('phosphor-react-native/src/icons/BookOpenText') as {
   BookOpenTextIcon: Icon;
 };
+const { DotsThreeVerticalIcon } = require('phosphor-react-native/src/icons/DotsThreeVertical') as {
+  DotsThreeVerticalIcon: Icon;
+};
+const { PlusIcon } = require('phosphor-react-native/src/icons/Plus') as { PlusIcon: Icon };
+const { UserMinusIcon } = require('phosphor-react-native/src/icons/UserMinus') as {
+  UserMinusIcon: Icon;
+};
+const { UserPlusIcon } = require('phosphor-react-native/src/icons/UserPlus') as {
+  UserPlusIcon: Icon;
+};
+const { PauseIcon } = require('phosphor-react-native/src/icons/Pause') as { PauseIcon: Icon };
+const { FlagIcon } = require('phosphor-react-native/src/icons/Flag') as { FlagIcon: Icon };
+const { ArrowCounterClockwiseIcon } =
+  require('phosphor-react-native/src/icons/ArrowCounterClockwise') as {
+    ArrowCounterClockwiseIcon: Icon;
+  };
+const { HouseIcon } = require('phosphor-react-native/src/icons/House') as { HouseIcon: Icon };
+const { CrownIcon } = require('phosphor-react-native/src/icons/Crown') as { CrownIcon: Icon };
+const { XIcon } = require('phosphor-react-native/src/icons/X') as { XIcon: Icon };
 /* eslint-enable @typescript-eslint/no-require-imports */
 
 /** Jede Säule hat ein festes Symbol, damit sie nie nur an der Farbe erkennbar ist (SPEC 16.2). */
@@ -82,6 +101,16 @@ export const symbol = {
   qrCode: QrCodeIcon,
   spielen: PlayIcon,
   anleitung: BookOpenTextIcon,
+  menue: DotsThreeVerticalIcon,
+  plus: PlusIcon,
+  entfernen: UserMinusIcon,
+  hinzufuegen: UserPlusIcon,
+  pause: PauseIcon,
+  beenden: FlagIcon,
+  revanche: ArrowCounterClockwiseIcon,
+  zumStart: HouseIcon,
+  krone: CrownIcon,
+  schliessen: XIcon,
 } as const satisfies Record<string, Icon>;
 
 /** Einheitliche Strichstärke aller Bedien-Symbole (SPEC 16.4). */

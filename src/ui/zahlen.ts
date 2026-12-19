@@ -24,3 +24,18 @@ export function zifferAnhaengen(ziffern: string, ziffer: string, maxStellen: num
 export function zifferLoeschen(ziffern: string): string {
   return ziffern.slice(0, -1);
 }
+
+/** Einheiten, bei denen Zahlen ohne Tausenderpunkte erscheinen (Jahreszahlen, DECISIONS.md). */
+export function ohneTausenderpunkte(einheit: string | undefined): boolean {
+  return einheit === 'Jahr';
+}
+
+/** Zahl für die Anzeige, mit Tausenderpunkten außer bei Jahreszahlen. */
+export function formatiereWert(zahl: number, einheit?: string): string {
+  return ohneTausenderpunkte(einheit) ? String(Math.trunc(zahl)) : formatiereZahl(zahl);
+}
+
+/** Abweichung in Millisekunden als Sekunden mit zwei Nachkommastellen, z. B. „0,04“ (SPEC 6.16). */
+export function formatiereSekunden(ms: number): string {
+  return (Math.round(ms / 10) / 100).toFixed(2).replace('.', ',');
+}

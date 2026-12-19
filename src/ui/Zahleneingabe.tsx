@@ -14,6 +14,8 @@ type Props = {
   /** Einheit neben der Zahl, z. B. „Stück“ (SPEC 6.1). */
   einheit?: string;
   maxStellen?: number;
+  /** Tausenderpunkte anzeigen; bei Jahreszahlen aus (DECISIONS.md). */
+  tausenderpunkte?: boolean;
   testID?: string;
 };
 
@@ -28,10 +30,18 @@ const TASTEN = [
  * Eigene Zahlentastatur mit großer Anzeige. Tausenderpunkte erscheinen automatisch,
  * die Systemtastatur bleibt zu (SPEC 6.1).
  */
-export function Zahleneingabe({ wert, onAendern, einheit, maxStellen = 12, testID }: Props) {
+export function Zahleneingabe({
+  wert,
+  onAendern,
+  einheit,
+  maxStellen = 12,
+  tausenderpunkte = true,
+  testID,
+}: Props) {
   const { t } = useTranslation();
   const { farben } = useTheme();
   const Loeschen = symbol.loeschen;
+  const anzeigen = (ziffern: string) => (tausenderpunkte ? formatiereZiffern(ziffern) : ziffern);
 
   const tippen = (taste: string) => {
     onAendern(
@@ -44,7 +54,7 @@ export function Zahleneingabe({ wert, onAendern, einheit, maxStellen = 12, testI
       <View
         accessible
         accessibilityLabel={t('zahleneingabe.anzeige', {
-          zahl: wert === '' ? t('zahleneingabe.leer') : formatiereZiffern(wert),
+          zahl: wert === '' ? t('zahleneingabe.leer') : anzeigen(wert),
           einheit: einheit ?? '',
         })}
         style={[styles.anzeige, { borderColor: farben.text, backgroundColor: farben.flaeche }]}
@@ -56,7 +66,7 @@ export function Zahleneingabe({ wert, onAendern, einheit, maxStellen = 12, testI
           adjustsFontSizeToFit
           testID="zahleneingabe-wert"
         >
-          {wert === '' ? '0' : formatiereZiffern(wert)}
+          {wert === '' ? '0' : anzeigen(wert)}
         </Schrift>
         {einheit ? <Schrift gedaempft>{einheit}</Schrift> : null}
       </View>

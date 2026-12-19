@@ -1,0 +1,83 @@
+/**
+ * Freitext-Antworten prüfen (SPEC 17.6): normalisieren, Aliase, Tippfehler-Toleranz.
+ * Für „zu nah an der Wahrheit“ (Erfundene Wahrheit) gelten dieselben Regeln.
+ */
+
+const ZAHLWOERTER: Record<string, string> = {
+  null: '0',
+  eins: '1',
+  zwei: '2',
+  drei: '3',
+  vier: '4',
+  fuenf: '5',
+  sechs: '6',
+  sieben: '7',
+  acht: '8',
+  neun: '9',
+  zehn: '10',
+  elf: '11',
+  zwoelf: '12',
+};
+
+const ARTIKEL = new Set(['der', 'die', 'das', 'ein', 'eine']);
+
+/** Schritt 1 aus SPEC 17.6. */
+export function normalisiere(text: string): string {
+  const woerter = text
+    .toLocaleLowerCase('de')
+    .replace(/ä/g, 'ae')
+    .replace(/ö/g, 'oe')
+    .replace(/ü/g, 'ue')
+    .replace(/ß/g, 'ss')
+    // Bindestriche und Schrägstriche trennen Wörter, andere Satzzeichen fallen weg.
+    .replace(/[-–—/]/g, ' ')
+    .replace(/[^\p{L}\p{N}\s]/gu, '')
+    .split(/\s+/)
+    .filter(Boolean);
+  if (woerter.length > 1 && ARTIKEL.has(woerter[0] as string)) woerter.shift();
+  return woerter.map((wort) => ZAHLWOERTER[wort] ?? wort).join(' ');
+}
+
+/** Levenshtein-Abstand; bricht ab, sobald `grenze` sicher überschritten ist. */
+export function levenshtein(a: string, b: string, grenze = Infinity): number {
+  if (Math.abs(a.length - b.length) > grenze) return grenze + 1;
+  let vorher = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i += 1) {
+    const zeile = [i];
+    let minimum = i;
+    for (let j = 1; j <= b.length; j += 1) {
+      const kosten = a[i - 1] === b[j - 1] ? 0 : 1;
+      const wert = Math.min(
+        (vorher[j] as number) + 1,
+        (zeile[j - 1] as number) + 1,
+        (vorher[j - 1] as number) + kosten,
+      );
+      zeile.push(wert);
+      minimum = Math.min(minimum, wert);
+    }
+    if (minimum > grenze) return grenze + 1;
+    vorher = zeile;
+  }
+  return vorher[b.length] as number;
+}
+
+/** Erlaubter Abstand nach Länge der richtigen Antwort (SPEC 17.6 Schritt 3). */
+export function toleranz(laenge: number): number {
+  if (laenge < 4) return 0;
+  return laenge <= 7 ? 1 : 2;
+}
+
+/** Ist die Eingabe eine der richtigen Antworten (Antwort oder Alias)? */
+export function istRichtig(
+  eingabe: string,
+  antwort: string,
+  aliase: readonly string[] = [],
+): boolean {
+  const getippt = normalisiere(eingabe);
+  if (getippt === '') return false;
+  return [antwort, ...aliase].some((ziel) => {
+    const richtig = normalisiere(ziel);
+    const grenze = toleranz(richtig.length);
+    return levenshtein(getippt, richtig, grenze) <= grenze;
+  });
+}

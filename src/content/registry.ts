@@ -1,0 +1,14 @@
+/** Welches Schema für welches Minispiel gilt (SPEC 17.8). Neue Minispiele tragen sich hier ein. */
+import type { z } from 'zod';
+
+import { finaleEintragSchema } from '../games/finale/inhalt';
+import { schaetzEintragSchema } from '../games/schaetzWette/inhalt';
+import { werVonUnsEintragSchema } from '../games/werVonUns/inhalt';
+
+export const SPIEL_SCHEMAS = {
+  schaetzWette: schaetzEintragSchema,
+  werVonUns: werVonUnsEintragSchema,
+  finale: finaleEintragSchema,
+} as const satisfies Record<string, z.ZodType>;
+
+export type InhaltsSpiel = keyof typeof SPIEL_SCHEMAS;

@@ -1,0 +1,54 @@
+/**
+ * npm run content:dedupe [-- --entfernen]
+ * Findet zu ähnliche Einträge im selben Minispiel (SPEC 17.9 Schritt 3).
+ * Ohne Option: nur melden, Exit-Code 1 bei Dubletten.
+ * Mit --entfernen: den jeweils späteren Eintrag aus seiner Datei löschen.
+ */
+import { writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { findeDubletten, type Vergleichbar } from '../src/content/dubletten';
+import { INHALT, leseInhaltsdateien } from './inhaltsdateien';
+
+type Roh = { id?: unknown; spiel?: unknown; frage?: unknown; thema?: unknown };
+
+/** Der Text, den die Spieler sehen. */
+function textVon(eintrag: Roh): string {
+  return [eintrag.thema, eintrag.frage].filter((t) => typeof t === 'string').join(' ');
+}
+
+const entfernen = process.argv.includes('--entfernen');
+const { dateien } = leseInhaltsdateien();
+const eintraege: Vergleichbar[] = dateien.flatMap((datei) =>
+  Array.isArray(datei.daten)
+    ? (datei.daten as Roh[]).map((e) => ({
+        id: String(e.id),
+        spiel: String(e.spiel),
+        text: textVon(e),
+      }))
+    : [],
+);
+
+const dubletten = findeDubletten(eintraege);
+for (const d of dubletten) {
+  console.log(`  ${d.erster} ≈ ${d.zweiter} (${Math.round(d.aehnlichkeit * 100)} %)`);
+}
+
+if (dubletten.length === 0) {
+  console.log(`Dubletten geprüft: ${eintraege.length} Einträge, keine Dubletten.`);
+} else if (entfernen) {
+  const weg = new Set(dubletten.map((d) => d.zweiter));
+  for (const datei of dateien) {
+    if (!Array.isArray(datei.daten)) continue;
+    const rest = (datei.daten as Roh[]).filter((e) => !weg.has(String(e.id)));
+    if (rest.length !== datei.daten.length) {
+      writeFileSync(join(INHALT, datei.pfad), `${JSON.stringify(rest, null, 2)}\n`);
+    }
+  }
+  console.log(`${weg.size} Einträge entfernt.`);
+} else {
+  console.error(
+    `\n${dubletten.length} Dubletten. Mit „npm run content:dedupe -- --entfernen“ löschen.`,
+  );
+  process.exit(1);
+}

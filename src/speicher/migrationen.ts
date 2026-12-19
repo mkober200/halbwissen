@@ -18,6 +18,16 @@ export const MIGRATIONEN: readonly Migration[] = [
     version: 1,
     sql: 'CREATE TABLE IF NOT EXISTS einstellungen (schluessel TEXT PRIMARY KEY NOT NULL, wert TEXT NOT NULL);',
   },
+  {
+    // Gesehen-Verlauf (SPEC 17.7): Eintrags-ID und wann er zuletzt angezeigt wurde.
+    version: 2,
+    sql: 'CREATE TABLE IF NOT EXISTS gesehen (id TEXT PRIMARY KEY NOT NULL, zeit INTEGER NOT NULL);',
+  },
+  {
+    // Zuletzt genutzte Mitspieler im Ein-Handy-Modus (SPEC 3.2). Avatar als JSON.
+    version: 3,
+    sql: 'CREATE TABLE IF NOT EXISTS mitspieler (id TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL, avatar TEXT, zuletzt INTEGER NOT NULL);',
+  },
 ];
 
 /** Führt alle Migrationen aus, die neuer sind als der gespeicherte Stand. Gibt den neuen Stand zurück. */

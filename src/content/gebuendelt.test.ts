@@ -1,0 +1,63 @@
+import { readdirSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+
+import { neuePartie } from '../engine/partie';
+import { Zufall } from '../engine/zufall';
+import { GEBUENDELTE_DATEIEN, ladeGebuendeltePools } from './gebuendelt';
+import { inhaltsQuelle } from './ziehen';
+
+const INHALT = join(__dirname, '../../content');
+
+function alleDateien(ordner: string): string[] {
+  return readdirSync(ordner).flatMap((name) => {
+    if (name === '_review' || name.startsWith('.')) return [];
+    const pfad = join(ordner, name);
+    if (statSync(pfad).isDirectory()) return alleDateien(pfad);
+    return name.endsWith('.json') ? [relative(INHALT, pfad)] : [];
+  });
+}
+
+describe('Gebündelte Inhalte (SPEC 17.8)', () => {
+  it('enthält jede Inhaltsdatei unter /content', () => {
+    expect(Object.keys(GEBUENDELTE_DATEIEN).sort()).toEqual(alleDateien(INHALT).sort());
+  });
+
+  it('lädt mindestens 50 gültige Einträge pro Spiel (SPEC 17.2, Entwicklung)', () => {
+    const pools = ladeGebuendeltePools();
+    for (const pool of Object.values(pools)) expect(pool.length).toBeGreaterThanOrEqual(50);
+  });
+
+  it('reicht für eine Partie mit echten Inhalten', () => {
+    const quelle = inhaltsQuelle(ladeGebuendeltePools(), {}, 'standard');
+    const partie = neuePartie({
+      modus: 'einHandy',
+      laenge: 'normal',
+      spieler: ['Ana', 'Ben', 'Cem'].map((name, i) => ({ id: `s${i}`, name, avatar: null })),
+      seed: 1,
+      inhalte: quelle,
+    });
+    expect(partie.ok).toBe(true);
+    if (!partie.ok) return;
+    expect(partie.wert.plan.map((p) => p.id).sort()).toEqual([
+      'finale',
+      'innereUhr',
+      'schaetzWette',
+      'werVonUns',
+    ]);
+    expect(partie.wert.stechenFragen).toHaveLength(3);
+    // Keine Frage doppelt in der Partie, auch nicht im Stechen.
+    const ids = [...partie.wert.plan.flatMap((p) => p.inhalte), ...partie.wert.stechenFragen].map(
+      (e) => e.id,
+    );
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('zeigt in der Familien-Stufe keine Fragen für Erwachsene', () => {
+    const quelle = inhaltsQuelle(ladeGebuendeltePools(), {}, 'familie');
+    const gezogen = quelle('werVonUns', 50, new Set(), new Zufall(1)) as unknown as {
+      altersstufe: string;
+    }[];
+    expect(gezogen.length).toBeGreaterThan(0);
+    expect(gezogen.every((e) => e.altersstufe === 'familie')).toBe(true);
+  });
+});
