@@ -10,7 +10,7 @@ import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { abstand } from '@/ui/tokens';
 
-import { SpielerWahl } from './gemeinsam';
+import { EinsatzKopf, SpielerWahl } from './gemeinsam';
 
 type Props = {
   /** Auf wen man setzen kann. */
@@ -69,7 +69,7 @@ export function SiegerwetteEingabe({
           />
         </>
       )}
-      <Schrift art="textFett">{t('siegerwette.wieViel')}</Schrift>
+      <EinsatzKopf titel={t('siegerwette.wieViel')} chips={chips} />
       <Auswahl<string>
         beschriftung={t('siegerwette.wieViel')}
         wert={String(einsatz)}

@@ -12,6 +12,7 @@ import { useTheme } from '@/ui/theme';
 import { abstand, radius } from '@/ui/tokens';
 import {
   ChipDelta,
+  EinsatzKopf,
   FrageKopf,
   Reihum,
   type RundenProps,
@@ -85,7 +86,7 @@ function Abgabe({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId }
           beschriftung={t('werVonUns.tipp')}
           testID="tipp"
         />
-        <Schrift art="textFett">{t('werVonUns.einsatzTipp')}</Schrift>
+        <EinsatzKopf titel={t('werVonUns.einsatzTipp')} chips={chips} />
         <Auswahl<string>
           beschriftung={t('werVonUns.einsatzTipp')}
           wert={String(einsatz)}

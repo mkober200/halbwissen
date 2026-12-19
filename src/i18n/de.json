@@ -381,6 +381,7 @@
     "setzen": "{{betrag}} Chips auf {{name}}",
     "ohne": "Ohne Wette weiter",
     "hatGesetzt": "{{betrag}} auf {{name}}",
-    "deinTipp": "Dein Tipp: {{betrag}} auf {{name}}"
+    "deinTipp": "Dein Tipp: {{betrag}} auf {{name}}",
+    "deinStand": "Du hast {{betrag}} Chips"
   }
 }

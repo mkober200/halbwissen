@@ -499,3 +499,9 @@ Format pro Eintrag:
 - **Betrifft:** SPEC 20 (Phase 2), 6.3, 6.6, 6.12 und die Ersatzspiele für 6.9, 6.10, 6.14, 6.20
 - **Entscheidung:** Schon in Phase 2 kommen Wahr oder Unsinn, Glaubst du mir?, Hand aufs Herz, Wellenlänge, Höher oder tiefer, Wundertüte und Chipturm dazu. Mit 10 Spielen hat Kurz 5 Spiele + Finale, Normal 9 + Finale und Lang 10 + Finale. Bei Lang sagt die App: „Lang hat noch nicht alle Spiele: 10 Spiele und das Finale.“ Bei Spielen, denen alle zuschauen (Höher oder tiefer, Chipturm), wetten alle vor dem ersten Zug. Wellenlänge hat keine Siegerwette.
 - **Begründung:** Mit nur 3 Spielen waren Kurz, Normal und Lang gleich und jede Partie fühlte sich gleich an. Der Nutzer hat „Mehr Minispiele vorziehen“ gewählt.
+
+## 2026-12-19 · Eigener Chipstand beim Wetten
+
+- **Betrifft:** SPEC 5, DECISIONS „Siegerwette: erst setzen, dann die eigene Aufgabe“
+- **Entscheidung:** Neben „Wie viel setzt du?“ steht bei jeder Siegerwette der eigene Chipstand, z. B. „Du hast 1.250 Chips“. Das gilt auch für den Tipp bei „Wer von uns …?“.
+- **Begründung:** Wunsch des Nutzers: Man soll beim Setzen sehen, wie viele Chips man hat.

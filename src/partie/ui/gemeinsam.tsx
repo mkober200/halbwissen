@@ -106,6 +106,21 @@ export function Spannung({ children }: { children: ReactNode }) {
   );
 }
 
+/** Überschrift über der Einsatz-Wahl mit dem eigenen Chipstand daneben. */
+export function EinsatzKopf({ titel, chips }: { titel: string; chips: number }) {
+  const { t } = useTranslation();
+  return (
+    <View style={styles.einsatzKopf}>
+      <Schrift art="textFett" style={styles.flex}>
+        {titel}
+      </Schrift>
+      <Schrift gedaempft testID="eigener-stand">
+        {t('siegerwette.deinStand', { betrag: formatiereZahl(chips) })}
+      </Schrift>
+    </View>
+  );
+}
+
 /** Chip-Veränderung mit Vorzeichen, grün oder rot. Nie nur über die Farbe (SPEC 16.2). */
 export function ChipDelta({ betrag, testID }: { betrag: number; testID?: string }) {
   const { t } = useTranslation();
@@ -239,6 +254,7 @@ export function SpielerWahl({
 const styles = StyleSheet.create({
   reihum: { gap: abstand.l },
   dran: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
+  einsatzKopf: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', gap: abstand.s },
   flex: { flex: 1 },
   spannung: { flexGrow: 1, minHeight: 240, alignItems: 'center', justifyContent: 'center' },
   weiter: { marginTop: abstand.s },
