@@ -1,0 +1,115 @@
+/**
+ * Gemeinsame Schnittstelle aller Minispiele (SPEC 18.3). Ein- und Mehr-Handy-Modus nutzen
+ * dieselbe Logik. Eingaben werden pro Spieler gesammelt: Im Ein-Handy-Modus gibt die
+ * Oberfläche sie reihum ab, in der Lobby alle gleichzeitig.
+ */
+import type { Saeule } from './saeulen';
+import type { ChipAenderung, Ergebnis, Modus, SpielId, Spieler, SpielerId } from './typen';
+import type { Zufall } from './zufall';
+
+/** Was gerade passiert. Die Oberfläche zeigt danach den passenden Bildschirm. */
+export type Schritt = {
+  /** Name des Schritts, je Spiel, z. B. „schaetzen“ oder „aufloesung“. */
+  name: string;
+  /** Wer in diesem Schritt noch eine Eingabe machen muss. Leer bei Anzeige-Schritten. */
+  offen: readonly SpielerId[];
+  /** Geheim: Im Ein-Handy-Modus über den Weitergabe-Screen (SPEC 3.2). */
+  geheim: boolean;
+  /** Eingabe-Timer pro Spieler; null ohne Timer. */
+  timerMs: number | null;
+};
+
+/** Aktionen, die jedes Minispiel versteht. */
+export type BasisAktion =
+  /** Weiter von einem Anzeige-Schritt (z. B. Auflösung zur nächsten Frage). */
+  | { typ: 'weiter' }
+  /** Der Timer eines Spielers ist abgelaufen: keine Eingabe (SPEC 4.7). */
+  | { typ: 'zeitAbgelaufen'; spieler: SpielerId };
+
+export type StartKontext = {
+  spieler: readonly Spieler[];
+  modus: Modus;
+};
+
+export type AktionsKontext = {
+  spieler: readonly Spieler[];
+  /** Aktueller Chipstand, z. B. um Einsätze zu begrenzen (SPEC 5). */
+  chips: Readonly<Record<SpielerId, number>>;
+};
+
+/** Ergebnis einer Aktion im Minispiel: neuer Zustand und ggf. Chip-Änderungen. */
+export type Schrittergebnis<Z> = { zustand: Z; chips?: ChipAenderung };
+
+/** Werte für die Awards (Phase 7), pro Spieler. */
+export type Statistik = Readonly<Record<SpielerId, Readonly<Record<string, number>>>>;
+
+/** Logik einer Runde: alle Minispiele und das Finale. */
+export interface Rundenlogik<Z, A extends { typ: string }, I = never> {
+  start(kontext: StartKontext, inhalte: readonly I[], zufall: Zufall): Z;
+  schritt(zustand: Z): Schritt;
+  reduce(
+    zustand: Z,
+    aktion: A | BasisAktion,
+    kontext: AktionsKontext,
+  ): Ergebnis<Schrittergebnis<Z>>;
+  /** Ein Spieler wurde entfernt (SPEC 4.6): seine offenen Eingaben verfallen. */
+  spielerEntfernt(zustand: Z, spieler: SpielerId, kontext: AktionsKontext): Schrittergebnis<Z>;
+  fertig(zustand: Z): boolean;
+  statistik(zustand: Z): Statistik;
+  /** Für alle sichtbar. Nie Geheimes, solange es geheim ist. */
+  oeffentlich(zustand: Z): unknown;
+  /** Zusätzlich nur für diesen Spieler sichtbar. */
+  privat(zustand: Z, spieler: SpielerId): unknown;
+  /** Schlüssel, die in `oeffentlich` nie vorkommen dürfen (Prüfung in Tests und Simulation). */
+  geheimeSchluessel: readonly string[];
+  /** Für die Bot-Simulation: eine zufällige, meist gültige Aktion. */
+  zufallsAktion(zustand: Z, kontext: AktionsKontext, zufall: Zufall): A | BasisAktion;
+}
+
+/** Ein Minispiel: Rundenlogik plus Angaben für die Rundenauswahl (SPEC 4.3, 18.3). */
+export interface Minispiel<Z, A extends { typ: string }, I = never> extends Rundenlogik<Z, A, I> {
+  id: SpielId;
+  saeule: Saeule;
+  minSpieler: number;
+  /** „langsam“: verdeckte Eingaben im Ein-Handy-Modus (SPEC 6). */
+  langsam: boolean;
+  /** Einstiegsspiel, gern in Runde 1 (SPEC 4.3). */
+  einstieg: boolean;
+  /** Wie viele Inhaltseinträge ein Auftritt braucht (0 = generiert). */
+  inhaltsbedarf(spielerzahl: number, modus: Modus): number;
+}
+
+/** Hilfen für die Minispiele. */
+
+/** Alle Spieler-IDs, die in `eingaben` noch keinen Eintrag haben. */
+export function offeneSpieler<T>(
+  teilnehmer: readonly SpielerId[],
+  eingaben: Readonly<Record<SpielerId, T>>,
+): SpielerId[] {
+  return teilnehmer.filter((id) => !(id in eingaben));
+}
+
+/** Summiert mehrere Chip-Änderungen. */
+export function summiereChips(...teile: ChipAenderung[]): ChipAenderung {
+  const summe: Record<SpielerId, number> = {};
+  for (const teil of teile) {
+    for (const [id, wert] of Object.entries(teil)) summe[id] = (summe[id] ?? 0) + wert;
+  }
+  return summe;
+}
+
+/** Alle IDs mit dem kleinsten Wert (Gleichstände zählen alle). Leer, wenn es keine Werte gibt. */
+export function kleinste(werte: Readonly<Record<SpielerId, number>>): SpielerId[] {
+  const eintraege = Object.entries(werte);
+  if (eintraege.length === 0) return [];
+  const min = Math.min(...eintraege.map(([, w]) => w));
+  return eintraege.filter(([, w]) => w === min).map(([id]) => id);
+}
+
+/** Alle IDs mit dem größten Wert. Leer, wenn es keine Werte gibt. */
+export function groesste(werte: Readonly<Record<SpielerId, number>>): SpielerId[] {
+  const eintraege = Object.entries(werte);
+  if (eintraege.length === 0) return [];
+  const max = Math.max(...eintraege.map(([, w]) => w));
+  return eintraege.filter(([, w]) => w === max).map(([id]) => id);
+}

@@ -319,3 +319,52 @@ Format pro Eintrag:
   - Säulenfarben, „Richtig“, „Falsch“ und die Fläche des Haupt-Knopfs: nur für Symbole, Rahmen und Flächen, mindestens 3 : 1 (WCAG 1.4.11). Text steht nie in einer Säulenfarbe, sondern in Tinte.
   - Nicht geprüft, weil rein schmückend: Chip-Gold im Spielchip (der Betrag steht als Text daneben), Hintergründe der Avatare (Figur mit Tinten-Umriss), Linien, deaktivierte Knöpfe.
 - **Begründung:** SPEC 16.2 verlangt 4,5 : 1 für Text auf farbigen Flächen. Für große, fette Schrift erlaubt WCAG AA 3 : 1. Signalrot bleibt so unverändert. Knappster Wert: „Richtig“ auf Papier-Hintergrund mit genau 3,00 : 1. Wird diese Farbe einmal geändert, schlägt die Prüfung an.
+
+## 2026-12-19 · Stechen und Podium schon in Phase 2
+
+- **Betrifft:** SPEC 20 (Phase 2), Stechen und Podium aus den Einträgen oben
+- **Entscheidung:** Das Stechen bei Gleichstand auf Platz 1 und das Podium kommen schon in Phase 2. Die Awards folgen in Phase 7 und werden dann zwischen Stechen und Podium eingeschoben.
+- **Begründung:** Wunsch des Nutzers. So endet schon die erste spielbare Partie mit einem klaren Sieger.
+
+## 2026-12-19 · Eigenes Profil automatisch in der Spielerliste
+
+- **Betrifft:** SPEC 3.2 (Spieler hinzufügen im Ein-Handy-Modus)
+- **Entscheidung:** Das Profil des Geräte-Besitzers (Name und Avatar aus der Einführung) steht beim Spieler-Hinzufügen schon drin. Man kann es entfernen.
+- **Begründung:** Wunsch des Nutzers. Wer das Handy hält, spielt fast immer mit und spart so einen Schritt.
+
+## 2026-12-19 · Kürzere Partien, solange es nur 3 Minispiele gibt
+
+- **Betrifft:** SPEC 4.3 (Punkt 6), Phase 2
+- **Entscheidung:** In Phase 2 gibt es nur Schätz & Wette, Wer von uns …? und Innere Uhr. Jede Partie hat darum höchstens 3 Spiele plus Finale, egal welche Länge gewählt ist. Kein Spiel kommt doppelt vor. Vor dem Start sagt die App das in einem Satz, wie 4.3 es verlangt. Mit jedem neuen Minispiel werden die Partien automatisch länger.
+- **Begründung:** SPEC 4.3 verbietet doppelte Spiele in einer Partie und sieht für zu wenige Kandidaten eine kürzere Partie vor.
+
+## 2026-12-19 · Inhalte für eine Partie werden beim Anlegen gezogen
+
+- **Betrifft:** SPEC 3.5, 17.7, 18.3
+- **Entscheidung:** Beim Anlegen einer Partie zieht die Engine alle Inhalte auf einmal: für jedes Minispiel so viele, wie 3 Spieler brauchen (der größte Bedarf), dazu die Finalfrage und 3 Ersatzfragen fürs Stechen aus dem Pool von Schätz & Wette. Ein Minispiel ohne genug Inhalt wird nicht ausgewählt.
+- **Begründung:** Mit allen Inhalten im Zustand bleibt die Partie deterministisch und kann nach einem Absturz genau so weiterlaufen. Wird jemand entfernt, reicht der Inhalt trotzdem.
+
+## 2026-12-19 · Zeitmessung in der Oberfläche
+
+- **Betrifft:** SPEC 6.16 (Innere Uhr), 18.3
+- **Entscheidung:** Die Oberfläche misst die Zeit mit `performance.now()` und gibt der Engine nur die fertige Dauer in Millisekunden. Die Engine selbst liest nie die Uhr. Messungen über 60 Sekunden lehnt sie ab.
+- **Begründung:** Die Engine muss deterministisch sein (gleicher Seed, gleiche Eingaben, gleiches Ergebnis). Eine Uhr in der Engine würde das brechen.
+
+## 2026-12-19 · Partie beenden während des Stechens
+
+- **Betrifft:** SPEC 4.5, 4.6, Stechen
+- **Entscheidung:** Wählt der Host „Partie beenden“ während eines Stechens, endet das Stechen ohne Sieger: Die Beteiligten teilen sich Platz 1. Wird während des Stechens ein Beteiligter entfernt und bleibt nur einer übrig, gewinnt dieser.
+- **Begründung:** „Beenden“ führt laut SPEC sofort zum Endstand. Ein Sieger ohne gespielte Frage wäre willkürlich.
+
+## 2026-12-19 · Bot-Simulation in `npm run check`
+
+- **Betrifft:** SPEC 20 (Phase 2, Abnahme)
+- **Entscheidung:** `npm run sim` spielt 1.000 zufällige Partien mit 3–12 Bots. Die Bots machen gültige und ungültige Eingaben, lassen Timer ablaufen und nutzen das Host-Menü. Nach jedem Schritt wird geprüft:
+  - Kein Chipstand fällt unter 0.
+  - Die Spielerzahl stimmt.
+  - Kein Spiel kommt doppelt vor.
+  - Nichts Geheimes steht im öffentlichen Zustand.
+  - Gleicher Seed ergibt dieselbe Partie.
+
+  Eine Version mit 100 Partien läuft als Test in `npm run check` mit.
+- **Begründung:** Die vollen 1.000 Partien dauern nur rund 2 Sekunden, für jeden Commit reichen aber 100. So fällt ein Hänger sofort auf.

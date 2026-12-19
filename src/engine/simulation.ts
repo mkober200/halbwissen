@@ -1,0 +1,200 @@
+/**
+ * Bot-Simulation (SPEC 20, Phase 2): Die Engine spielt viele zufällige Partien mit 3–12 Bots.
+ * Bots machen meist gültige, manchmal ungültige Eingaben, lassen Timer ablaufen und nutzen das
+ * Host-Menü. Geprüft wird nach jedem Schritt, dass nichts hängt und alle Regeln halten.
+ */
+import { stechenZufallsAktion } from './stechen';
+import {
+  chipsVon,
+  type InhaltsQuelle,
+  neuePartie,
+  oeffentlicherZustand,
+  type PartieAktion,
+  type PartieZustand,
+  reducePartie,
+  rundenlogik,
+} from './partie';
+import { SPIELER_MAX, SPIELER_MIN } from './scoring';
+import type { Laenge, MitId, Modus, NeuerSpieler } from './typen';
+import { Zufall } from './zufall';
+
+/** Mehr Schritte deuten auf einen Hänger. */
+export const MAX_SCHRITTE = 20_000;
+
+export type SimErgebnis = {
+  partien: number;
+  schritte: number;
+  abgelehnt: number;
+  stechen: number;
+  fehler: string[];
+};
+
+/** Erfundene Inhalte für die Simulation. Echte Inhalte prüft `content:validate`. */
+export function testInhalte(): InhaltsQuelle {
+  let zaehler = 0;
+  return (wofuer, anzahl, ausgeschlossen, zufall) => {
+    const liste: MitId[] = [];
+    for (let i = 0; i < anzahl; i += 1) {
+      zaehler += 1;
+      const id = `t-${String(zaehler).padStart(6, '0')}`;
+      if (ausgeschlossen.has(id)) continue;
+      if (wofuer === 'schaetzWette' || wofuer === 'stechen') {
+        // Kleine Antworten, damit Gleichstände vorkommen.
+        liste.push({
+          id,
+          frage: 'Wie viele Testdinge gibt es?',
+          antwort: zufall.ganz(20),
+          einheit: 'Stück',
+        } as MitId);
+      } else if (wofuer === 'werVonUns') {
+        liste.push({ id, frage: 'Wer würde am ehesten testen?' } as MitId);
+      } else if (wofuer === 'finale') {
+        liste.push({
+          id,
+          thema: 'Test',
+          frage: 'Welche Antwort stimmt?',
+          optionen: ['A', 'B', 'C', 'D'],
+          richtig: zufall.ganz(4),
+          erklaerung: 'Weil es so ist.',
+        } as MitId);
+      }
+    }
+    return liste;
+  };
+}
+
+/** Alle Schlüssel eines Objekts, auch verschachtelt. */
+function alleSchluessel(wert: unknown, gesammelt = new Set<string>()): Set<string> {
+  if (Array.isArray(wert)) wert.forEach((w) => alleSchluessel(w, gesammelt));
+  else if (wert && typeof wert === 'object') {
+    for (const [k, v] of Object.entries(wert)) {
+      gesammelt.add(k);
+      alleSchluessel(v, gesammelt);
+    }
+  }
+  return gesammelt;
+}
+
+/** Prüft die Regeln, die immer gelten müssen. Gibt Fehlermeldungen zurück. */
+export function pruefeRegeln(z: PartieZustand): string[] {
+  const fehler: string[] = [];
+  for (const s of z.spieler) {
+    if (!Number.isInteger(s.chips) || s.chips < 0)
+      fehler.push(`Chipstand ungültig: ${s.name} ${s.chips}`);
+  }
+  if (z.spieler.length < SPIELER_MIN || z.spieler.length + z.wartend.length > SPIELER_MAX)
+    fehler.push(`Spielerzahl ungültig: ${z.spieler.length}`);
+  const ids = z.plan.map((p) => p.id);
+  if (new Set(ids).size !== ids.length) fehler.push(`Spiel doppelt: ${ids.join(',')}`);
+  if (z.runde) {
+    const geheim = rundenlogik(z.runde.id).geheimeSchluessel;
+    const sichtbar = alleSchluessel(oeffentlicherZustand(z));
+    for (const schluessel of geheim) {
+      if (sichtbar.has(schluessel)) fehler.push(`Geheimes öffentlich: ${z.runde.id}.${schluessel}`);
+    }
+  }
+  if (alleSchluessel(oeffentlicherZustand(z)).has('stechenFragen'))
+    fehler.push('Stechen-Fragen öffentlich');
+  return fehler;
+}
+
+function waehleAktion(z: PartieZustand, zufall: Zufall, naechsteId: () => string): PartieAktion {
+  if (z.pausiert) return { typ: 'fortsetzen' };
+  const wurf = zufall.zahl();
+  if (wurf < 0.01) return { typ: 'pause' };
+  if (wurf < 0.015) return { typ: 'spielerEntfernen', spieler: zufall.waehle(z.spieler).id };
+  if (wurf < 0.02) {
+    const id = naechsteId();
+    return { typ: 'spielerHinzufuegen', spieler: { id, name: `Bot ${id}`, avatar: null } };
+  }
+  if (wurf < 0.0215) return { typ: 'beenden' };
+  switch (z.phase) {
+    case 'spielkarte':
+      return { typ: 'losGehts' };
+    case 'zwischenstand':
+      return { typ: 'weiter' };
+    case 'stechen':
+      return { typ: 'stechen', aktion: stechenZufallsAktion(z.stechen!, zufall) };
+    default: {
+      const runde = z.runde!;
+      const kontext = { spieler: z.spieler, chips: chipsVon(z.spieler) };
+      return {
+        typ: 'runde',
+        aktion: rundenlogik(runde.id).zufallsAktion(runde.zustand, kontext, zufall),
+      };
+    }
+  }
+}
+
+/** Spielt eine Partie bis zum Endstand. */
+export function spielePartie(seed: number): {
+  zustand: PartieZustand | null;
+  schritte: number;
+  abgelehnt: number;
+  fehler: string[];
+} {
+  const zufall = new Zufall(seed);
+  const n = SPIELER_MIN + zufall.ganz(SPIELER_MAX - SPIELER_MIN + 1);
+  const laenge = zufall.waehle<Laenge>(['kurz', 'normal', 'lang']);
+  const modus = zufall.waehle<Modus>(['einHandy', 'lobby']);
+  let zaehler = 0;
+  const naechsteId = () => `b${(zaehler += 1)}`;
+  const spieler: NeuerSpieler[] = Array.from({ length: n }, () => {
+    const id = naechsteId();
+    return { id, name: `Bot ${id}`, avatar: null };
+  });
+  const start = neuePartie({
+    modus,
+    laenge,
+    spieler,
+    seed: zufall.ganz(2 ** 31),
+    inhalte: testInhalte(),
+  });
+  if (!start.ok)
+    return { zustand: null, schritte: 0, abgelehnt: 0, fehler: [`Start: ${start.grund}`] };
+  let z = start.wert;
+  let schritte = 0;
+  let abgelehnt = 0;
+  const fehler: string[] = [];
+  while (z.phase !== 'endstand') {
+    if (schritte >= MAX_SCHRITTE) {
+      fehler.push(`Hänger in Phase ${z.phase} (${z.runde?.id ?? '-'})`);
+      break;
+    }
+    const ergebnis = reducePartie(z, waehleAktion(z, zufall, naechsteId));
+    schritte += 1;
+    if (!ergebnis.ok) {
+      abgelehnt += 1;
+      continue;
+    }
+    z = ergebnis.wert;
+    const regelfehler = pruefeRegeln(z);
+    if (regelfehler.length > 0) {
+      fehler.push(...regelfehler);
+      break;
+    }
+  }
+  if (z.phase === 'endstand' && (!z.endstand || z.endstand.length !== z.spieler.length))
+    fehler.push('Endstand unvollständig');
+  return { zustand: z, schritte, abgelehnt, fehler };
+}
+
+export function simuliere(anzahl: number, ersterSeed = 1): SimErgebnis {
+  const ergebnis: SimErgebnis = { partien: 0, schritte: 0, abgelehnt: 0, stechen: 0, fehler: [] };
+  for (let i = 0; i < anzahl; i += 1) {
+    const seed = ersterSeed + i;
+    const lauf = spielePartie(seed);
+    ergebnis.partien += 1;
+    ergebnis.schritte += lauf.schritte;
+    ergebnis.abgelehnt += lauf.abgelehnt;
+    if (lauf.zustand?.stechen) ergebnis.stechen += 1;
+    ergebnis.fehler.push(...lauf.fehler.map((f) => `Seed ${seed}: ${f}`));
+    // Gleicher Seed, gleiche Partie (SPEC 18.3).
+    if (i % 10 === 0) {
+      const nochmal = spielePartie(seed);
+      if (JSON.stringify(nochmal.zustand) !== JSON.stringify(lauf.zustand))
+        ergebnis.fehler.push(`Seed ${seed}: nicht reproduzierbar`);
+    }
+  }
+  return ergebnis;
+}

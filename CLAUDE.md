@@ -37,7 +37,7 @@ Lies vor jeder Aufgabe die betroffenen Abschnitte. Offene Entscheidungen stehen 
 - Der Nutzer programmiert nicht selbst: Befehle, die er ausführen muss, Schritt für Schritt auf Deutsch erklären.
 
 ## Befehle
-- npm run check – Typprüfung, Lint, Tests, Inhaltsprüfung, Kontrast-Prüfung
+- npm run check – Typprüfung, Lint, Tests (inkl. Simulation mit 100 Partien), Inhaltsprüfung, Kontrast-Prüfung
 - npm run content:validate – Inhalte gegen Schemas prüfen
 - npm run typecheck – nur Typprüfung
 - npm run lint – nur Lint (schlägt auch bei Warnungen fehl)
@@ -45,4 +45,5 @@ Lies vor jeder Aufgabe die betroffenen Abschnitte. Offene Entscheidungen stehen 
 - npm run format – alle Dateien mit Prettier formatieren
 - npm run icons – Logo-Schriftzug, App-Icon und Splash-Bilder neu erzeugen
 - npm run contrast:check – alle benutzten Farbpaare gegen WCAG AA prüfen (hell und dunkel)
+- npm run sim [anzahl] – Bot-Simulation, Standard 1.000 Partien; Exit-Code 1 bei Hänger oder Regelverstoß
 (weitere Befehle hier ergänzen, sobald sie existieren)
