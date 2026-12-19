@@ -1,7 +1,8 @@
 /**
  * Inhalte ziehen ohne Wiederholung (SPEC 17.7): zuerst Ungesehenes, gemischt nach Kategorie
  * und Schwierigkeit. Erst wenn ein Pool leer ist, kommt zurück, was am längsten her ist.
- * Nur Einträge der eingestellten Altersstufe und darunter (SPEC 15.3).
+ * Nur Einträge der eingestellten Altersstufe und darunter (SPEC 15.3). Einträge genau dieser
+ * Stufe kommen zuerst, damit sich jede Stufe nach ihr anfühlt (DECISIONS.md).
  */
 import type { InhaltsQuelle } from '../engine/partie';
 import type { Zufall } from '../engine/zufall';
@@ -54,7 +55,12 @@ function abwechslungsreich<T extends Ziehbar>(kandidaten: T[], anzahl: number): 
 export function ziehe<T extends Ziehbar>(pool: readonly T[], a: Poolauswahl): T[] {
   const erlaubt = pool.filter((e) => erlaubtFuer(a.altersstufe, e) && !a.ausgeschlossen.has(e.id));
   const ungesehen = a.zufall.mischen(erlaubt.filter((e) => a.gesehen[e.id] === undefined));
-  const auswahl = abwechslungsreich(ungesehen, a.anzahl);
+  const eigeneStufe = ungesehen.filter((e) => e.altersstufe === a.altersstufe);
+  const auswahl = abwechslungsreich(eigeneStufe, a.anzahl);
+  if (auswahl.length < a.anzahl) {
+    const darunter = ungesehen.filter((e) => e.altersstufe !== a.altersstufe);
+    auswahl.push(...abwechslungsreich(darunter, a.anzahl - auswahl.length));
+  }
   if (auswahl.length < a.anzahl) {
     const amLaengstenHer = erlaubt
       .filter((e) => a.gesehen[e.id] !== undefined)

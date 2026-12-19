@@ -8,11 +8,12 @@ const fragen = ['f1', 'f2', 'f3'].map(
 );
 const spieler = spielerListe(4);
 const start = () => werVonUns.start({ spieler, modus: 'einHandy' }, fragen, new Zufall(1));
-const abgabe = (s: string, stimme: string, tipp: string): WerVonUnsAktion => ({
+const abgabe = (s: string, stimme: string, tipp: string, einsatz = 0): WerVonUnsAktion => ({
   typ: 'abgabe',
   spieler: s,
   stimme,
   tipp,
+  einsatz,
 });
 
 describe('Wer von uns …? (SPEC 6.11)', () => {
@@ -28,6 +29,32 @@ describe('Wer von uns …? (SPEC 6.11)', () => {
       spitze: ['s2'],
     });
     expect(chips).toEqual({ s1: 100, s3: 100 });
+  });
+
+  it('zahlt den Einsatz auf einen richtigen Tipp doppelt, zusätzlich zu den +100', () => {
+    const { chips, zustand } = spieleRunde(werVonUns, start(), spieler, [
+      abgabe('s1', 's2', 's2', 200),
+      abgabe('s2', 's2', 's1', 150),
+      abgabe('s3', 's1', 's2', 0),
+      abgabe('s4', 's2', 's3', 50),
+    ]);
+    expect(chips).toEqual({ s1: 100 + 200, s2: -150, s3: 100, s4: -50 });
+    expect(werVonUns.statistik(zustand)).toMatchObject({
+      s1: { richtigerTipp: 1, einsatzSumme: 200 },
+      s2: { einsatzSumme: 150 },
+    });
+  });
+
+  it('lehnt ungültige Einsätze ab', () => {
+    const k = (chips: number) => ({ spieler, chips: { s1: chips } });
+    const grund = (einsatz: number, chips = 1000) => {
+      const e = werVonUns.reduce(start(), abgabe('s1', 's2', 's2', einsatz), k(chips));
+      return e.ok ? null : e.grund;
+    };
+    expect(grund(30)).toBe('einsatz-ungueltig');
+    expect(grund(250)).toBe('einsatz-ungueltig');
+    expect(grund(100, 99)).toBe('zu-wenig-chips');
+    expect(grund(100)).toBeNull();
   });
 
   it('zählt bei Gleichstand an der Spitze jeden Gleichplatzierten als richtig', () => {
@@ -115,9 +142,10 @@ describe('Wer von uns …? (SPEC 6.11)', () => {
     ]);
     expect(werVonUns.fertig(zustand)).toBe(true);
     expect(werVonUns.statistik(zustand)).toEqual({
-      s1: { richtigerTipp: 3 },
-      s3: { richtigerTipp: 3 },
-      s4: { richtigerTipp: 3 },
+      s1: { richtigerTipp: 3, einsatzSumme: 0 },
+      s2: { einsatzSumme: 0 },
+      s3: { richtigerTipp: 3, einsatzSumme: 0 },
+      s4: { richtigerTipp: 3, einsatzSumme: 0 },
     });
   });
 });

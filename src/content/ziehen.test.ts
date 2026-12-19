@@ -58,6 +58,27 @@ describe('Inhalte ziehen (SPEC 17.7)', () => {
     expect(ids('erwachsen')).toEqual(['f', 's', 'x']);
   });
 
+  it('zieht zuerst Einträge genau der eingestellten Stufe, dann die darunter', () => {
+    const pool = [
+      e('f1'),
+      e('f2'),
+      e('s1', { altersstufe: 'standard' }),
+      e('x1', { altersstufe: 'erwachsen' }),
+      e('x2', { altersstufe: 'erwachsen' }),
+    ];
+    for (let seed = 1; seed < 20; seed += 1) {
+      const ids = (stufe: Poolauswahl['altersstufe'], anzahl: number) =>
+        ziehe(pool, auswahl({ anzahl, altersstufe: stufe, zufall: new Zufall(seed) }))
+          .map((x) => x.id)
+          .sort();
+      expect(ids('erwachsen', 2)).toEqual(['x1', 'x2']);
+      expect(ids('erwachsen', 3)).toHaveLength(3);
+      expect(ids('erwachsen', 3).slice(-2)).toEqual(['x1', 'x2']);
+      expect(ids('standard', 1)).toEqual(['s1']);
+      expect(ids('familie', 2)).toEqual(['f1', 'f2']);
+    }
+  });
+
   it('lässt Ausgeschlossenes weg', () => {
     const pool = ['a', 'b'].map((id) => e(id));
     expect(ziehe(pool, auswahl({ ausgeschlossen: new Set(['a']) })).map((x) => x.id)).toEqual([

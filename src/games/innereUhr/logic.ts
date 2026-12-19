@@ -1,7 +1,8 @@
 /**
  * Innere Uhr (SPEC 6.16): nach der Zielzeit stoppen, ohne Uhr. Die Zeit misst die Oberfläche
  * und gibt nur die fertige Dauer an die Engine (DECISIONS.md), so bleibt die Engine
- * deterministisch.
+ * deterministisch. Vor dem eigenen Versuch tippt jeder geheim, wer am genauesten stoppt, und
+ * setzt 0–200 Chips darauf (Siegerwette, DECISIONS.md).
  */
 import {
   kleinste,
@@ -11,6 +12,15 @@ import {
   type Schrittergebnis,
 } from '../../engine/minispiel';
 import { BONUS } from '../../engine/scoring';
+import {
+  addiere,
+  normalisiere,
+  pruefeSiegerwette,
+  type Siegerwette,
+  werteSiegerwetten,
+  zufallsWette,
+} from '../../engine/siegerwette';
+import { TIMER_MS } from '../../engine/timer';
 import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
 
 /** Mögliche Zielzeiten in Sekunden (SPEC 6.16). */
@@ -24,6 +34,7 @@ export type DurchgangErgebnis = {
   /** Abweichung in Millisekunden, null = keine Eingabe. */
   abweichungen: Record<SpielerId, number | null>;
   gewinner: SpielerId[];
+  wetten: Record<SpielerId, Siegerwette | null>;
   chips: ChipAenderung;
 };
 
@@ -34,10 +45,14 @@ export type InnereUhrZustand = {
   schritt: 'messen' | 'aufloesung' | 'fertig';
   /** Gemessene Dauer in ms; null = keine Eingabe. */
   messungen: Record<SpielerId, number | null>;
+  /** Geheim, vor der eigenen Messung. null = keine Eingabe. */
+  wetten: Record<SpielerId, Siegerwette | null>;
   ergebnisse: DurchgangErgebnis[];
 };
 
-export type InnereUhrAktion = { typ: 'messung'; spieler: SpielerId; dauerMs: number };
+export type InnereUhrAktion =
+  | { typ: 'messung'; spieler: SpielerId; dauerMs: number }
+  | { typ: 'wette'; spieler: SpielerId; auf: SpielerId | null; einsatz: number };
 
 /** 2 Durchgänge; im Ein-Handy-Modus ab 9 Spielern 1 (SPEC 6.16). */
 export function durchgaenge(spielerzahl: number, modus: Modus): number {
@@ -58,19 +73,35 @@ function aufloesen(z: InnereUhrZustand): Schrittergebnis<InnereUhrZustand> {
     }
   }
   const gewinner = kleinste(gueltig);
-  const chips = Object.fromEntries(gewinner.map((id) => [id, BONUS.innereUhrBester]));
+  const bonus = Object.fromEntries(gewinner.map((id) => [id, BONUS.innereUhrBester]));
+  const chips = addiere(bonus, werteSiegerwetten(z.wetten, gewinner));
+  const ergebnis = { zielSekunden: ziel, abweichungen, gewinner, wetten: z.wetten, chips };
   return {
-    zustand: {
-      ...z,
-      schritt: 'aufloesung',
-      ergebnisse: [...z.ergebnisse, { zielSekunden: ziel, abweichungen, gewinner, chips }],
-    },
+    zustand: { ...z, schritt: 'aufloesung', ergebnisse: [...z.ergebnisse, ergebnis] },
     chips,
   };
 }
 
-function nachMessung(z: InnereUhrZustand): Schrittergebnis<InnereUhrZustand> {
-  return offeneSpieler(z.teilnehmer, z.messungen).length > 0 ? { zustand: z } : aufloesen(z);
+/** Offen ist, wer noch nicht gemessen hat; vor der Messung kommt die Wette. */
+function offen(z: InnereUhrZustand): SpielerId[] {
+  return offeneSpieler(z.teilnehmer, z.messungen);
+}
+
+/** Muss dieser Spieler gerade wetten (noch keine Wette, also auch keine Messung)? */
+export function wettetGerade(z: InnereUhrZustand, id: SpielerId): boolean {
+  return z.schritt === 'messen' && !(id in z.wetten);
+}
+
+function nachEingabe(z: InnereUhrZustand): Schrittergebnis<InnereUhrZustand> {
+  return offen(z).length > 0 ? { zustand: z } : aufloesen(z);
+}
+
+/** Ergebnis für alle, nach der Auflösung; die Wetten heißen dort „gesetzt“. */
+function aufgedeckt(z: InnereUhrZustand) {
+  const letztes = z.ergebnisse[z.ergebnisse.length - 1];
+  if (!letztes) return undefined;
+  const { wetten, ...rest } = letztes;
+  return { ...rest, gesetzt: wetten };
 }
 
 export const innereUhr: Minispiel<InnereUhrZustand, InnereUhrAktion> = {
@@ -79,7 +110,7 @@ export const innereUhr: Minispiel<InnereUhrZustand, InnereUhrAktion> = {
   minSpieler: 3,
   langsam: false,
   einstieg: true,
-  geheimeSchluessel: [],
+  geheimeSchluessel: ['wetten'],
 
   inhaltsbedarf: () => 0,
 
@@ -91,50 +122,68 @@ export const innereUhr: Minispiel<InnereUhrZustand, InnereUhrAktion> = {
       index: 0,
       schritt: 'messen',
       messungen: {},
+      wetten: {},
       ergebnisse: [],
     };
   },
 
   schritt(z): Schritt {
     if (z.schritt === 'messen') {
-      // Nicht geheim, aber jeder misst allein (Ein Handy: reihum).
+      // Erst geheim wetten, dann messen, im selben Zug (Ein Handy: reihum mit Weitergabe).
+      const am = offen(z)[0];
+      const wetten = am !== undefined && wettetGerade(z, am);
       return {
-        name: 'messen',
-        offen: offeneSpieler(z.teilnehmer, z.messungen),
-        geheim: false,
-        timerMs: null,
+        name: wetten ? 'wetten' : 'messen',
+        offen: offen(z),
+        geheim: true,
+        timerMs: wetten ? TIMER_MS.wetten : null,
       };
     }
     return { name: z.schritt, offen: [], geheim: false, timerMs: null };
   },
 
-  reduce(z, aktion) {
+  reduce(z, aktion, kontext) {
     switch (aktion.typ) {
       case 'messung': {
         if (z.schritt !== 'messen') return fehler('falscher-schritt');
-        if (!offeneSpieler(z.teilnehmer, z.messungen).includes(aktion.spieler))
+        // Erst wetten, dann messen (DECISIONS.md).
+        if (!offen(z).includes(aktion.spieler) || wettetGerade(z, aktion.spieler))
           return fehler('nicht-offen');
         if (!Number.isFinite(aktion.dauerMs) || aktion.dauerMs < 0)
           return fehler('dauer-ungueltig');
         const dauer = aktion.dauerMs > MESSUNG_MAX_MS ? null : Math.round(aktion.dauerMs);
         return erfolg(
-          nachMessung({ ...z, messungen: { ...z.messungen, [aktion.spieler]: dauer } }),
+          nachEingabe({ ...z, messungen: { ...z.messungen, [aktion.spieler]: dauer } }),
         );
       }
-      case 'zeitAbgelaufen': {
-        if (
-          z.schritt !== 'messen' ||
-          !offeneSpieler(z.teilnehmer, z.messungen).includes(aktion.spieler)
-        )
+      case 'wette': {
+        if (z.schritt !== 'messen') return fehler('falscher-schritt');
+        if (!offen(z).includes(aktion.spieler) || !wettetGerade(z, aktion.spieler))
           return fehler('nicht-offen');
-        return erfolg(nachMessung({ ...z, messungen: { ...z.messungen, [aktion.spieler]: null } }));
+        const wette = { auf: aktion.auf, einsatz: aktion.einsatz };
+        const grund = pruefeSiegerwette(wette, z.teilnehmer, kontext.chips[aktion.spieler] ?? 0);
+        if (grund) return fehler(grund);
+        return erfolg({
+          zustand: { ...z, wetten: { ...z.wetten, [aktion.spieler]: normalisiere(wette) } },
+        });
+      }
+      case 'zeitAbgelaufen': {
+        if (z.schritt !== 'messen' || !offen(z).includes(aktion.spieler))
+          return fehler('nicht-offen');
+        const wetten =
+          aktion.spieler in z.wetten ? z.wetten : { ...z.wetten, [aktion.spieler]: null };
+        return erfolg(
+          nachEingabe({ ...z, wetten, messungen: { ...z.messungen, [aktion.spieler]: null } }),
+        );
       }
       case 'weiter': {
         if (z.schritt !== 'aufloesung') return fehler('falscher-schritt');
         const naechste = z.index + 1;
         if (naechste >= z.zielzeiten.length)
           return erfolg({ zustand: { ...z, schritt: 'fertig' } });
-        return erfolg({ zustand: { ...z, index: naechste, schritt: 'messen', messungen: {} } });
+        return erfolg({
+          zustand: { ...z, index: naechste, schritt: 'messen', messungen: {}, wetten: {} },
+        });
       }
       default:
         return fehler('unbekannte-aktion');
@@ -142,12 +191,15 @@ export const innereUhr: Minispiel<InnereUhrZustand, InnereUhrAktion> = {
   },
 
   spielerEntfernt(z, spieler) {
+    const ohne = <T>(eingaben: Record<SpielerId, T>) =>
+      Object.fromEntries(Object.entries(eingaben).filter(([id]) => id !== spieler));
     const neu = {
       ...z,
       teilnehmer: z.teilnehmer.filter((id) => id !== spieler),
-      messungen: Object.fromEntries(Object.entries(z.messungen).filter(([id]) => id !== spieler)),
+      messungen: ohne(z.messungen),
+      wetten: ohne(z.wetten),
     };
-    return z.schritt === 'messen' ? nachMessung(neu) : { zustand: neu };
+    return z.schritt === 'messen' ? nachEingabe(neu) : { zustand: neu };
   },
 
   fertig: (z) => z.schritt === 'fertig',
@@ -157,6 +209,10 @@ export const innereUhr: Minispiel<InnereUhrZustand, InnereUhrAktion> = {
     for (const ergebnis of z.ergebnisse) {
       for (const id of ergebnis.gewinner) {
         werte[id] = { ...werte[id], skillSiege: (werte[id]?.skillSiege ?? 0) + 1 };
+      }
+      for (const [id, wette] of Object.entries(ergebnis.wetten)) {
+        if (!wette) continue;
+        werte[id] = { ...werte[id], einsatzSumme: (werte[id]?.einsatzSumme ?? 0) + wette.einsatz };
       }
     }
     return werte;
@@ -169,16 +225,20 @@ export const innereUhr: Minispiel<InnereUhrZustand, InnereUhrAktion> = {
       anzahl: z.zielzeiten.length,
       zielSekunden: z.zielzeiten[z.index] ?? null,
       offen: innereUhr.schritt(z).offen,
-      ergebnis: z.schritt === 'aufloesung' ? z.ergebnisse[z.ergebnisse.length - 1] : undefined,
+      ergebnis: z.schritt === 'aufloesung' ? aufgedeckt(z) : undefined,
     };
   },
 
-  privat: () => ({}),
+  privat: (z, spieler) => ({ eigeneWette: z.wetten[spieler] ?? null }),
 
-  zufallsAktion(z, _kontext, zufall) {
+  zufallsAktion(z, kontext, zufall) {
     const spieler = innereUhr.schritt(z).offen[0];
     if (!spieler) return { typ: 'weiter' };
     if (zufall.zahl() < 0.05) return { typ: 'zeitAbgelaufen', spieler };
+    if (wettetGerade(z, spieler)) {
+      const wette = zufallsWette(z.teilnehmer, kontext.chips[spieler] ?? 0, () => zufall.zahl());
+      return { typ: 'wette', spieler, ...wette };
+    }
     const ziel = (z.zielzeiten[z.index] ?? 10) * 1000;
     return { typ: 'messung', spieler, dauerMs: ziel * (0.6 + zufall.zahl() * 0.8) };
   },

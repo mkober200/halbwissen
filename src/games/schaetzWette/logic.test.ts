@@ -26,18 +26,21 @@ const wette = (s: string, auf: string | null, einsatz: number): SchaetzWetteAkti
   auf,
   einsatz,
 });
+/** Ein Zug: erst die Wette, dann die Schätzung (DECISIONS.md). */
+const zug = (s: string, wert: number, auf: string | null = null, einsatz = 0) => [
+  wette(s, auf, einsatz),
+  schaetze(s, wert),
+];
 const spiele = (aktionen: Parameters<typeof spieleRunde>[3], z: SchaetzWetteZustand = start()) =>
   spieleRunde(schaetzWette, z, spieler, aktionen);
+const kontext = (chips = 1000) => ({ spieler, chips: { s1: chips, s2: 1000, s3: 1000 } });
 
-describe('Schätz & Wette (SPEC 6.1)', () => {
+describe('Schätz & Wette (SPEC 6.1 mit Siegerwette)', () => {
   it('gibt der besten Schätzung +100 und zahlt richtige Wetten doppelt', () => {
     const { zustand, chips } = spiele([
-      schaetze('s1', 90),
-      schaetze('s2', 130),
-      schaetze('s3', 20),
-      wette('s1', 's1', 200),
-      wette('s2', 's1', 100),
-      wette('s3', 's2', 150),
+      ...zug('s1', 90, 's1', 200),
+      ...zug('s2', 130, 's1', 100),
+      ...zug('s3', 20, 's2', 150),
     ]);
     expect(zustand.schritt).toBe('aufloesung');
     expect(zustand.ergebnisse[0]?.gewinner).toEqual(['s1']);
@@ -47,94 +50,110 @@ describe('Schätz & Wette (SPEC 6.1)', () => {
 
   it('lässt bei gleicher Abweichung alle Gewinner sein', () => {
     const { zustand, chips } = spiele([
-      schaetze('s1', 90),
-      schaetze('s2', 110),
-      schaetze('s3', 0),
-      wette('s1', null, 0),
-      wette('s2', null, 0),
-      wette('s3', 's2', 50),
+      ...zug('s1', 90),
+      ...zug('s2', 110),
+      ...zug('s3', 0, 's2', 50),
     ]);
     expect(zustand.ergebnisse[0]?.gewinner).toEqual(['s1', 's2']);
     expect(chips).toEqual({ s1: 100, s2: 100, s3: 50 });
   });
 
-  it('erlaubt nur die Stufen 0–200, nicht mehr als den eigenen Chipstand und nur auf Schätzungen', () => {
-    const wetten = spiele([
-      schaetze('s1', 1),
-      schaetze('s2', 2),
+  it('wettet vor der eigenen Schätzung, im selben geheimen Zug', () => {
+    const z = start();
+    expect(schaetzWette.schritt(z)).toMatchObject({ name: 'wetten', geheim: true });
+    expect(schaetzWette.reduce(z, schaetze('s1', 5), kontext())).toEqual({
+      ok: false,
+      grund: 'nicht-offen',
+    });
+    const gewettet = spiele([wette('s1', 's2', 50)]).zustand;
+    expect(schaetzWette.schritt(gewettet)).toMatchObject({
+      name: 'schaetzen',
+      geheim: true,
+      offen: ['s1', 's2', 's3'],
+    });
+    expect(schaetzWette.reduce(gewettet, wette('s1', 's3', 50), kontext()).ok).toBe(false);
+    expect(schaetzWette.reduce(gewettet, schaetze('s1', 5), kontext()).ok).toBe(true);
+  });
+
+  it('erlaubt nur die Stufen 0–200, nicht mehr als den eigenen Chipstand und nur Mitspieler', () => {
+    const z = start();
+    const grund = (aktion: SchaetzWetteAktion, chips = 1000) => {
+      const e = schaetzWette.reduce(z, aktion, kontext(chips));
+      return e.ok ? null : e.grund;
+    };
+    expect(grund(wette('s1', 's2', 75))).toBe('einsatz-ungueltig');
+    expect(grund(wette('s1', 's2', 250))).toBe('einsatz-ungueltig');
+    expect(grund(wette('s1', 's2', 200), 150)).toBe('zu-wenig-chips');
+    expect(grund(wette('s1', 'niemand', 50))).toBe('ziel-ungueltig');
+    expect(grund(wette('s1', null, 50))).toBe('ziel-ungueltig');
+    expect(grund(wette('s1', 's3', 50))).toBeNull();
+    expect(grund(wette('s1', 's1', 50))).toBeNull();
+  });
+
+  it('behält die Wette, wenn die Zeit beim Schätzen abläuft', () => {
+    const { zustand, chips } = spiele([
+      wette('s1', 's2', 100),
+      { typ: 'zeitAbgelaufen', spieler: 's1' },
+      ...zug('s2', 10),
       { typ: 'zeitAbgelaufen', spieler: 's3' },
-    ]).zustand;
-    expect(wetten.schritt).toBe('wetten');
-    const k = (chips: number) => ({ spieler, chips: { s1: chips, s2: 1000, s3: 1000 } });
-    expect(schaetzWette.reduce(wetten, wette('s1', 's2', 75), k(1000))).toEqual({
-      ok: false,
-      grund: 'einsatz-ungueltig',
-    });
-    expect(schaetzWette.reduce(wetten, wette('s1', 's2', 250), k(1000))).toEqual({
-      ok: false,
-      grund: 'einsatz-ungueltig',
-    });
-    expect(schaetzWette.reduce(wetten, wette('s1', 's2', 200), k(150))).toEqual({
-      ok: false,
-      grund: 'zu-wenig-chips',
-    });
-    // s3 hat nicht geschätzt: darauf kann man nicht setzen.
-    expect(schaetzWette.reduce(wetten, wette('s1', 's3', 50), k(1000))).toEqual({
-      ok: false,
-      grund: 'ziel-ungueltig',
-    });
-    expect(schaetzWette.reduce(wetten, wette('s1', 's1', 50), k(1000)).ok).toBe(true);
+    ]);
+    expect(zustand.ergebnisse[0]?.gewinner).toEqual(['s2']);
+    expect(chips).toEqual({ s1: 100, s2: 100 });
+  });
+
+  it('verliert eine Wette auf jemanden ohne Schätzung', () => {
+    const { chips } = spiele([
+      ...zug('s1', 100, 's3', 50),
+      ...zug('s2', 10),
+      { typ: 'zeitAbgelaufen', spieler: 's3' },
+    ]);
+    expect(chips).toEqual({ s1: 100 - 50 });
   });
 
   it('wertet keine Eingabe als Einsatz 0 (SPEC 4.7)', () => {
-    const { chips } = spiele([
-      schaetze('s1', 100),
-      schaetze('s2', 0),
-      schaetze('s3', 0),
-      { typ: 'zeitAbgelaufen', spieler: 's1' },
-      { typ: 'zeitAbgelaufen', spieler: 's2' },
-      { typ: 'zeitAbgelaufen', spieler: 's3' },
-    ]);
-    expect(chips).toEqual({ s1: 100 });
+    const { chips } = spiele(
+      spieler.map((s) => ({ typ: 'zeitAbgelaufen' as const, spieler: s.id })),
+    );
+    expect(chips).toEqual({});
   });
 
-  it('überspringt das Wetten, wenn niemand geschätzt hat', () => {
-    const { zustand, chips } = spiele(
+  it('löst ohne Gewinner auf, wenn niemand geschätzt hat', () => {
+    const { zustand } = spiele(
       spieler.map((s) => ({ typ: 'zeitAbgelaufen' as const, spieler: s.id })),
     );
     expect(zustand.schritt).toBe('aufloesung');
     expect(zustand.ergebnisse[0]?.gewinner).toEqual([]);
-    expect(chips).toEqual({});
   });
 
   it('nimmt Schätzungen nur einmal und nur als ganze Zahl ab 0', () => {
-    const z = spiele([schaetze('s1', 5)]).zustand;
-    const k = { spieler, chips: {} };
+    const z = spiele([...zug('s1', 5), wette('s2', null, 0)]).zustand;
+    const k = kontext();
     expect(schaetzWette.reduce(z, schaetze('s1', 6), k).ok).toBe(false);
     expect(schaetzWette.reduce(z, schaetze('s2', -1), k).ok).toBe(false);
     expect(schaetzWette.reduce(z, schaetze('s2', 2.5), k).ok).toBe(false);
+    expect(schaetzWette.reduce(z, schaetze('s2', 2), k).ok).toBe(true);
   });
 
   it('spielt zwei Fragen nacheinander und endet dann', () => {
-    const eineFrage = [
-      schaetze('s1', 1),
-      schaetze('s2', 2),
-      schaetze('s3', 3),
-      wette('s1', null, 0),
-      wette('s2', null, 0),
-      wette('s3', null, 0),
-    ];
+    const eineFrage = [...zug('s1', 1), ...zug('s2', 2), ...zug('s3', 3)];
     const { zustand } = spiele([...eineFrage, { typ: 'weiter' }, ...eineFrage, { typ: 'weiter' }]);
     expect(zustand.ergebnisse).toHaveLength(2);
     expect(schaetzWette.fertig(zustand)).toBe(true);
   });
 
-  it('hält Schätzungen geheim, bis alle geschätzt haben', () => {
-    const z = spiele([schaetze('s1', 77)]).zustand;
-    expect(JSON.stringify(schaetzWette.oeffentlich(z))).not.toContain('77');
-    expect(schaetzWette.privat(z, 's1')).toEqual({ eigeneSchaetzung: 77 });
-    const wetten = spiele([schaetze('s1', 77), schaetze('s2', 1), schaetze('s3', 2)]).zustand;
-    expect(schaetzWette.oeffentlich(wetten)).toMatchObject({ sichtbareSchaetzungen: { s1: 77 } });
+  it('hält Schätzungen und Wetten geheim bis zur Auflösung', () => {
+    const z = spiele([...zug('s1', 77, 's2', 150), wette('s2', null, 0)]).zustand;
+    const oeffentlich = JSON.stringify(schaetzWette.oeffentlich(z));
+    expect(oeffentlich).not.toContain('77');
+    expect(oeffentlich).not.toContain('150');
+    expect(schaetzWette.privat(z, 's1')).toEqual({
+      eigeneSchaetzung: 77,
+      eigeneWette: { auf: 's2', einsatz: 150 },
+    });
+    const fertig = spiele([...zug('s1', 77, 's2', 150), ...zug('s2', 1), ...zug('s3', 2)]).zustand;
+    expect(schaetzWette.oeffentlich(fertig)).toMatchObject({
+      ergebnis: { aufgedeckt: { s1: 77 }, gesetzt: { s1: { auf: 's2', einsatz: 150 } } },
+    });
   });
 
   it('skaliert nach SPEC 3.5: 2 Fragen, im Ein-Handy-Modus ab 10 Spielern 1', () => {
@@ -146,12 +165,9 @@ describe('Schätz & Wette (SPEC 6.1)', () => {
 
   it('zählt für die Awards richtige Schätzungen und Einsätze', () => {
     const { zustand } = spiele([
-      schaetze('s1', 100),
-      schaetze('s2', 0),
-      schaetze('s3', 0),
-      wette('s1', 's1', 50),
-      wette('s2', 's1', 100),
-      wette('s3', null, 0),
+      ...zug('s1', 100, 's1', 50),
+      ...zug('s2', 0, 's1', 100),
+      ...zug('s3', 0),
     ]);
     expect(schaetzWette.statistik(zustand)).toEqual({
       s1: { richtigWissen: 1, einsatzSumme: 50 },

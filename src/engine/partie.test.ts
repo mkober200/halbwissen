@@ -2,6 +2,7 @@ import { MINISPIELE } from '../games';
 import {
   aktuellerSchritt,
   chipsVon,
+  endeNachFinale,
   neuePartie,
   oeffentlicherZustand,
   type PartieAktion,
@@ -106,7 +107,7 @@ describe('Partie anlegen (SPEC 4.1–4.3)', () => {
 
 describe('Ablauf einer Partie (SPEC 4.4)', () => {
   it('geht Spielkarte → Spiel → Zwischenstand bis zum Finale und Endstand', () => {
-    const z = tu(partie(), { typ: 'beenden' });
+    const z = endeNachFinale(partie());
     expect(z.phase).toBe('stechen'); // Alle haben 1.000 Chips: Gleichstand auf Platz 1.
 
     // Unterschiedliche Chips, damit kein Stechen nötig ist.
@@ -224,8 +225,15 @@ describe('Host-Menü (SPEC 4.6)', () => {
     ).toEqual({ ok: false, grund: 'spielerzahl' });
   });
 
-  it('beendet sofort; bei Gleichstand auf Platz 1 kommt das Stechen, danach der Endstand', () => {
-    const stechen = tu(partie(3), { typ: 'beenden' });
+  it('beendet sofort zum Endstand, auch bei Gleichstand ohne Stechen', () => {
+    const sofort = tu(partie(3), { typ: 'beenden' });
+    expect(sofort.phase).toBe('endstand');
+    expect(sofort.runde).toBeNull();
+    expect(sofort.endstand?.every((p) => p.platz === 1)).toBe(true);
+  });
+
+  it('beendet auch ein laufendes Stechen sofort, die Beteiligten teilen Platz 1', () => {
+    const stechen = endeNachFinale(partie(3));
     expect(stechen.phase).toBe('stechen');
     expect(stechen.stechen?.beteiligte).toEqual(['s1', 's2', 's3']);
     const ende = tu(stechen, { typ: 'beenden' });
@@ -237,7 +245,7 @@ describe('Host-Menü (SPEC 4.6)', () => {
   it('beendet ein Stechen durch Entfernen, wenn nur einer übrig bleibt', () => {
     const z = partie(4);
     const zwei = { ...z, spieler: z.spieler.map((s, i) => ({ ...s, chips: i < 2 ? 900 : 100 })) };
-    const stechen = tu(zwei, { typ: 'beenden' });
+    const stechen = endeNachFinale(zwei);
     expect(stechen.stechen?.beteiligte).toEqual(['s1', 's2']);
     const ende = tu(stechen, { typ: 'spielerEntfernen', spieler: 's1' });
     expect(ende.phase).toBe('endstand');
@@ -245,7 +253,7 @@ describe('Host-Menü (SPEC 4.6)', () => {
   });
 
   it('spielt das Stechen über die Partie bis zum Sieger', () => {
-    const stechen = tu(partie(3), { typ: 'beenden' });
+    const stechen = endeNachFinale(partie(3));
     const frage = stechen.stechen!.fragen[0]!;
     const ende = tu(
       stechen,

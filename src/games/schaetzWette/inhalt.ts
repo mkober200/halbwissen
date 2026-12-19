@@ -6,8 +6,16 @@ import { basisEintragSchema } from '../../content/schema';
 export const schaetzEintragSchema = basisEintragSchema.extend({
   spiel: z.literal('schaetzWette'),
   frage: z.string().min(10),
-  antwort: z.number().nonnegative(),
-  einheit: z.string().min(1),
+  // Mindestens zweistellig, damit man schätzen muss (DECISIONS.md).
+  antwort: z.number().min(10),
+  // Keine Jahreszahlen: Ein Jahr kann man wissen statt schätzen (DECISIONS.md).
+  einheit: z
+    .string()
+    .min(1)
+    .refine(
+      (einheit) => !/^jahr(eszahl)?$/i.test(einheit.trim()),
+      'Keine Jahreszahlen als Antwort',
+    ),
   zusatzfakt: z.string().min(1).optional(),
   quelle: z.string().min(1),
 });

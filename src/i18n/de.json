@@ -137,27 +137,27 @@
   "spiele": {
     "schaetzWette": {
       "name": "Schätz & Wette",
-      "prinzip": "Schätz eine Zahl und wette, wer am nächsten dran ist.",
-      "schritt1": "Frage lesen, Zahl geheim eingeben.",
-      "schritt2": "Alle Schätzungen werden gezeigt.",
-      "schritt3": "Setz Chips auf die Schätzung, die am nächsten dran ist.",
+      "prinzip": "Wette, wer am nächsten dran ist, und schätz dann selbst.",
+      "schritt1": "Frage lesen, Chips auf den Besten setzen.",
+      "schritt2": "Deine Zahl geheim eingeben.",
+      "schritt3": "Auflösung: Wer war am nächsten dran?",
       "chips": "Richtige Wette zahlt doppelt, beste Schätzung +100."
     },
     "werVonUns": {
       "name": "Wer von uns …?",
       "prinzip": "Wer aus der Runde passt am besten?",
       "schritt1": "Frage lesen.",
-      "schritt2": "Stimm geheim für jemanden.",
-      "schritt3": "Tipp, wer die meisten Stimmen bekommt.",
-      "chips": "Richtiger Tipp +100."
+      "schritt2": "Tipp, wer die meisten Stimmen bekommt, und setz Chips.",
+      "schritt3": "Stimm geheim für jemanden.",
+      "chips": "Richtiger Tipp +100, die Wette zahlt doppelt."
     },
     "innereUhr": {
       "name": "Innere Uhr",
       "prinzip": "Stopp genau nach der genannten Zeit, ohne Uhr.",
-      "schritt1": "Zielzeit lesen, Start tippen.",
-      "schritt2": "Die Uhr verschwindet.",
+      "schritt1": "Zielzeit lesen, Chips auf den Genauesten setzen.",
+      "schritt2": "Start tippen, die Uhr verschwindet.",
       "schritt3": "Stopp tippen, wenn die Zeit um ist.",
-      "chips": "Am nächsten dran +150."
+      "chips": "Am nächsten dran +150, richtige Wette zahlt doppelt."
     },
     "finale": {
       "name": "Alles auf eine Karte",
@@ -318,14 +318,10 @@
   "schaetzWette": {
     "einheit": "Antwort in {{einheit}}",
     "einheitJahr": "Antwort als Jahreszahl",
-    "zahlenstrahl": "Alle Schätzungen, von klein nach groß:",
-    "wetteAuf": "Wette auf eine Schätzung",
     "ohneSchaetzung": "Ohne Schätzung: {{namen}}",
-    "einsatz": "Einsatz",
-    "keineWette": "Keine Wette",
-    "wetten": "{{betrag}} Chips setzen",
     "richtig": "Richtig ist",
-    "hatGesetzt": "{{betrag}} auf {{name}}"
+    "wetteFrage": "Wer ist am nächsten dran?",
+    "alleSchaetzungen": "Alle Schätzungen, die beste zuerst:"
   },
   "werVonUns": {
     "stimme": "Deine Stimme: Wer passt am besten?",
@@ -334,7 +330,11 @@
     "stimmenBeschriftung_one": "{{name}}: {{count}} Stimme",
     "stimmenBeschriftung_other": "{{name}}: {{count}} Stimmen",
     "richtigGetippt": "Richtig getippt: {{namen}}",
-    "niemandRichtig": "Niemand hat richtig getippt."
+    "niemandRichtig": "Niemand hat richtig getippt.",
+    "einsatzTipp": "Wie viel setzt du auf deinen Tipp?",
+    "einsatzGesetzt": "{{betrag}} Chips auf den Tipp",
+    "weiterZurStimme": "Weiter zu deiner Stimme",
+    "deinTippOhne": "Dein Tipp: {{name}}, ohne Einsatz"
   },
   "innereUhr": {
     "durchgang": "Durchgang {{nummer}} von {{anzahl}}",
@@ -346,7 +346,10 @@
     "laeuft": "Läuft …",
     "ergebnisTitel_one": "Ziel: {{count}} Sekunde",
     "ergebnisTitel_other": "Ziel: {{count}} Sekunden",
-    "daneben": "{{sekunden}} s daneben!"
+    "daneben": "{{sekunden}} s daneben!",
+    "wetteFrage": "Wer stoppt am genauesten?",
+    "zielKurz_one": "Diesmal: {{count}} Sekunde",
+    "zielKurz_other": "Diesmal: {{count}} Sekunden"
   },
   "finale": {
     "themaTitel": "Das Thema",
@@ -370,5 +373,14 @@
     "sieger": "{{name}} gewinnt das Stechen!",
     "nochmal": "Wieder gleich nah dran. Noch eine Frage!",
     "geteilt": "Wieder gleich nah dran. Ihr teilt euch Platz 1."
+  },
+  "siegerwette": {
+    "wieViel": "Wie viel setzt du?",
+    "regel": "Richtig getippt zahlt doppelt, falsch kostet den Einsatz.",
+    "erstName": "Tipp erst einen Namen an.",
+    "setzen": "{{betrag}} Chips auf {{name}}",
+    "ohne": "Ohne Wette weiter",
+    "hatGesetzt": "{{betrag}} auf {{name}}",
+    "deinTipp": "Dein Tipp: {{betrag}} auf {{name}}"
   }
 }

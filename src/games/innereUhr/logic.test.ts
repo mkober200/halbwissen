@@ -13,16 +13,28 @@ const miss = (s: string, dauerMs: number): InnereUhrAktion => ({
   dauerMs,
 });
 
-describe('Innere Uhr (SPEC 6.16)', () => {
+const wette = (s: string, auf: string | null, einsatz: number): InnereUhrAktion => ({
+  typ: 'wette',
+  spieler: s,
+  auf,
+  einsatz,
+});
+/** Ein Zug: erst die Wette (ohne Angabe keine), dann messen (DECISIONS.md). */
+const zug = (s: string, dauerMs: number, auf: string | null = null, einsatz = 0) => [
+  wette(s, auf, einsatz),
+  miss(s, dauerMs),
+];
+
+describe('Innere Uhr (SPEC 6.16 mit Siegerwette)', () => {
   it('gibt der geringsten Abweichung +150, pro Durchgang', () => {
     const { zustand, chips } = spieleRunde(innereUhr, start(), spieler, [
-      miss('s1', 10_040),
-      miss('s2', 9_900),
-      miss('s3', 12_000),
+      ...zug('s1', 10_040),
+      ...zug('s2', 9_900),
+      ...zug('s3', 12_000),
       { typ: 'weiter' },
-      miss('s1', 9_000),
-      miss('s2', 7_500),
-      miss('s3', 6_500),
+      ...zug('s1', 9_000),
+      ...zug('s2', 7_500),
+      ...zug('s3', 6_500),
     ]);
     expect(zustand.ergebnisse[0]).toMatchObject({
       gewinner: ['s1'],
@@ -42,8 +54,8 @@ describe('Innere Uhr (SPEC 6.16)', () => {
   it('zählt keine Eingabe und Messungen über 60 Sekunden nicht', () => {
     const { zustand, chips } = spieleRunde(innereUhr, start(), spieler, [
       { typ: 'zeitAbgelaufen', spieler: 's1' },
-      miss('s2', MESSUNG_MAX_MS + 1),
-      miss('s3', 30_000),
+      ...zug('s2', MESSUNG_MAX_MS + 1),
+      ...zug('s3', 30_000),
     ]);
     expect(zustand.ergebnisse[0]?.abweichungen).toEqual({ s1: null, s2: null, s3: 20_000 });
     expect(chips).toEqual({ s3: 150 });
@@ -51,8 +63,49 @@ describe('Innere Uhr (SPEC 6.16)', () => {
 
   it('lehnt negative und ungültige Dauern ab', () => {
     const k = { spieler, chips: {} };
-    expect(innereUhr.reduce(start(), miss('s1', -1), k).ok).toBe(false);
-    expect(innereUhr.reduce(start(), miss('s1', Number.NaN), k).ok).toBe(false);
+    const gewettet = spieleRunde(innereUhr, start(), spieler, [wette('s1', null, 0)]).zustand;
+    expect(innereUhr.reduce(gewettet, miss('s1', -1), k)).toEqual({
+      ok: false,
+      grund: 'dauer-ungueltig',
+    });
+    expect(innereUhr.reduce(gewettet, miss('s1', Number.NaN), k).ok).toBe(false);
+    expect(innereUhr.reduce(gewettet, miss('s1', 9_000), k).ok).toBe(true);
+  });
+
+  it('zahlt die Wette auf den Genauesten doppelt, zusätzlich zu den +150', () => {
+    const { zustand, chips } = spieleRunde(innereUhr, start(), spieler, [
+      ...zug('s1', 10_040, 's1', 200),
+      ...zug('s2', 9_900, 's3', 100),
+      ...zug('s3', 12_000, 's1', 50),
+    ]);
+    expect(chips).toEqual({ s1: 150 + 200, s2: -100, s3: 50 });
+    expect(innereUhr.statistik(zustand)).toMatchObject({
+      s1: { skillSiege: 1, einsatzSumme: 200 },
+    });
+  });
+
+  it('wettet geheim vor der eigenen Messung, im selben Zug', () => {
+    const k = { spieler, chips: { s1: 1000, s2: 1000, s3: 1000 } };
+    expect(innereUhr.schritt(start())).toMatchObject({ name: 'wetten', geheim: true });
+    expect(innereUhr.reduce(start(), miss('s1', 10_000), k)).toEqual({
+      ok: false,
+      grund: 'nicht-offen',
+    });
+    const gewettet = spieleRunde(innereUhr, start(), spieler, [wette('s1', 's2', 150)]).zustand;
+    expect(innereUhr.schritt(gewettet)).toMatchObject({ name: 'messen', geheim: true });
+    expect(innereUhr.reduce(gewettet, wette('s1', 's3', 50), k).ok).toBe(false);
+    expect(JSON.stringify(innereUhr.oeffentlich(gewettet))).not.toContain('150');
+    expect(innereUhr.privat(gewettet, 's1')).toEqual({ eigeneWette: { auf: 's2', einsatz: 150 } });
+  });
+
+  it('behält die Wette, wenn die Zeit beim Messen abläuft', () => {
+    const { chips } = spieleRunde(innereUhr, start(), spieler, [
+      wette('s1', 's2', 100),
+      { typ: 'zeitAbgelaufen', spieler: 's1' },
+      ...zug('s2', 10_000),
+      ...zug('s3', 5_000),
+    ]);
+    expect(chips).toEqual({ s1: 100, s2: 150 });
   });
 
   it('spielt 2 Durchgänge, im Ein-Handy-Modus ab 9 Spielern 1', () => {

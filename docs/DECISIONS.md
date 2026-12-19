@@ -444,3 +444,58 @@ Format pro Eintrag:
 - **Betrifft:** SPEC 10.2
 - **Entscheidung:** In Testversion 1 kommt vor jedem Spiel die volle Spielkarte. Das 4-Sekunden-Banner für bekannte Spiele folgt in Schritt 5 zusammen mit der Zählung pro Profil.
 - **Begründung:** Das Banner braucht die gespeicherte Zählung, die erst in Schritt 5 entsteht.
+
+## 2026-12-19 · Siegerwette: erst setzen, dann die eigene Aufgabe
+
+- **Betrifft:** SPEC 5, 6.1, 6.11, 6.16 (Änderung der Spec auf Wunsch des Nutzers)
+- **Entscheidung:** In jedem Spiel, in dem es einen Sieger gibt und es Sinn ergibt, setzt jeder in seinem geheimen Zug **zuerst** 0, 50, 100, 150 oder 200 Chips darauf, wer gewinnt. Danach macht er seine eigene Aufgabe. Die Eingaben der anderen sieht dabei niemand.
+  - Ein richtiger Tipp zahlt doppelt: Einsatz zurück und noch einmal so viel (SPEC 5). Ein falscher kostet den Einsatz. Teilen sich mehrere den Sieg, ist ein Tipp auf jeden von ihnen richtig. Eine Wette auf jemanden, der dann keine Eingabe macht, ist verloren.
+  - Tippt man einen Namen an, stehen gleich 50 Chips drin, wenn man so viele hat. Ohne Einsatz geht es mit „Ohne Wette weiter“.
+  - **Schätz & Wette:** erst „Wer ist am nächsten dran?“ mit Einsatz, dann die eigene Schätzung (30 s). Die offene Wette nach dem Zahlenstrahl entfällt; alle Schätzungen stehen in der Auflösung, die beste zuerst. Beste Schätzung +100 bleibt.
+  - **Wer von uns …?:** erst der Tipp „Wer bekommt die meisten Stimmen?“ mit Einsatz, dann die eigene Stimme. Richtiger Tipp +100 wie bisher, dazu zahlt der Einsatz doppelt. Wer für wen gestimmt hat, bleibt geheim.
+  - **Innere Uhr:** erst „Wer stoppt am genauesten?“ mit Einsatz, dann Start und Stopp. Weil der Zug jetzt eine geheime Wette enthält, kommt vor jedem Zug der Weitergabe-Screen. Am nächsten dran +150 bleibt.
+  - Für die Wette gilt der Timer „Wetten“ (20 s, SPEC 4.8). Läuft die Zeit ab, zählt eine fehlende Wette als keine Wette und eine fehlende Eingabe als keine Eingabe (SPEC 4.7).
+  - Die Einsätze zählen für den Award „Zocker des Abends“.
+- **Begründung:** Wunsch des Nutzers: Wer erst nach den Antworten der anderen setzt, hat es zu leicht. Jeder soll in jeder Runde etwas zu setzen haben.
+
+## 2026-12-19 · Spielkarten mit Siegerwette
+
+- **Betrifft:** SPEC 6.1, 6.11, 6.16, 10.1
+- **Entscheidung:** Die Spielkarten der drei Spiele lauten jetzt so. Der Test der Kartentexte prüft gegen diese Fassung statt gegen SPEC 6.
+  - Spielkarte „Schätz & Wette“:
+    - Prinzip: Wette, wer am nächsten dran ist, und schätz dann selbst.
+    - 1. Frage lesen, Chips auf den Besten setzen. 2. Deine Zahl geheim eingeben. 3. Auflösung: Wer war am nächsten dran?
+    - Chips: Richtige Wette zahlt doppelt, beste Schätzung +100.
+  - Spielkarte „Wer von uns …?“:
+    - Prinzip: Wer aus der Runde passt am besten?
+    - 1. Frage lesen. 2. Tipp, wer die meisten Stimmen bekommt, und setz Chips. 3. Stimm geheim für jemanden.
+    - Chips: Richtiger Tipp +100, die Wette zahlt doppelt.
+  - Spielkarte „Innere Uhr“:
+    - Prinzip: Stopp genau nach der genannten Zeit, ohne Uhr.
+    - 1. Zielzeit lesen, Chips auf den Genauesten setzen. 2. Start tippen, die Uhr verschwindet. 3. Stopp tippen, wenn die Zeit um ist.
+    - Chips: Am nächsten dran +150, richtige Wette zahlt doppelt.
+- **Begründung:** Die Karten müssen den neuen Ablauf mit der Siegerwette erklären.
+
+## 2026-12-19 · Partie beenden führt immer direkt zum Endstand
+
+- **Betrifft:** SPEC 4.5, 4.6; ersetzt die Einträge „Partie beenden während des Stechens“ und das Stechen nach „Beenden“
+- **Entscheidung:** „Partie beenden“ im Host-Menü führt immer sofort zum Endstand, auch bei Gleichstand auf Platz 1 und auch während eines Stechens. Ein Stechen gibt es nur nach einem regulär gespielten Finale. Wer beim Beenden gleich viele Chips hat, teilt sich den Platz. Vom Endstand führt „Zum Start“ auf den Startbildschirm.
+- **Begründung:** Der Nutzer landete nach „Partie beenden“ im Stechen und kam nicht heraus. Wer eine Partie abbricht, will raus und keine weitere Frage beantworten.
+
+## 2026-12-19 · Regeln für Schätzfragen
+
+- **Betrifft:** SPEC 6.1, 17.3
+- **Entscheidung:** Schätzfragen fragen nur nach Größen, die man schätzen muss: Mengen, Längen, Höhen, Gewichte, Dauer, Anzahlen. Es gibt keine Jahreszahlen als Antwort; die Einheit „Jahr“ oder „Jahreszahl“ lehnt `content:validate` ab. Die Antwort ist mindestens 10. Allgemeinwissen, das man einfach weiß (Tage im Jahr, Felder im Sudoku), ist ausgeschlossen. Der Faktencheck prüft zusätzlich: „Kann man das wissen statt schätzen?“ und „Ergibt die Frage Sinn?“.
+- **Begründung:** Rückmeldung zu Testversion 1: Fragen wie „1900 Jahr“ ergeben keinen Sinn, man soll wirklich schätzen müssen.
+
+## 2026-12-19 · Neue Inhalte, eigene Fragen pro Altersstufe
+
+- **Betrifft:** SPEC 15.3, 17.3, 17.10
+- **Entscheidung:** Alle bisherigen Einträge von Schätz & Wette, Wer von uns …? und Finale sind ersetzt. Jedes Spiel hat jetzt je 20 eigene Einträge für Familie, Standard und Ab 18. Die neuen Einträge haben neue IDs ab `…-000101`; die alten IDs werden nicht wiederverwendet. Beim Ziehen kommen zuerst ungesehene Einträge genau der gewählten Altersstufe, dann ungesehene Einträge niedrigerer Stufen, zuletzt die am längsten nicht gesehenen. Finalfragen haben Schwierigkeit 3 mit plausiblen falschen Antworten.
+- **Begründung:** Wunsch des Nutzers: anspruchsvollere Fragen, die Sinn ergeben, und eigene Fragen für Familie, Standard und Ab 18.
+
+## 2026-12-19 · Weitere Minispiele werden vorgezogen
+
+- **Betrifft:** SPEC 20 (Phase 2), 6.3, 6.6, 6.12 und die Ersatzspiele für 6.9, 6.10, 6.14, 6.20
+- **Entscheidung:** Schon in Phase 2 kommen Wahr oder Unsinn, Glaubst du mir?, Hand aufs Herz, Wellenlänge, Höher oder tiefer, Wundertüte und Chipturm dazu. Mit 10 Spielen hat Kurz 5 Spiele + Finale, Normal 9 + Finale und Lang 10 + Finale. Bei Lang sagt die App: „Lang hat noch nicht alle Spiele: 10 Spiele und das Finale.“ Bei Spielen, denen alle zuschauen (Höher oder tiefer, Chipturm), wetten alle vor dem ersten Zug. Wellenlänge hat keine Siegerwette.
+- **Begründung:** Mit nur 3 Spielen waren Kurz, Normal und Lang gleich und jede Partie fühlte sich gleich an. Der Nutzer hat „Mehr Minispiele vorziehen“ gewählt.

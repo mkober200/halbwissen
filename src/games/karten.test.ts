@@ -5,12 +5,30 @@ import de from '../i18n/de.json';
 import { KARTEN } from './karten';
 
 const SPEC = readFileSync(join(__dirname, '../../docs/SPEC.md'), 'utf8');
+const DECISIONS = readFileSync(join(__dirname, '../../docs/DECISIONS.md'), 'utf8');
 
-/** Liest die Spielkarte eines Abschnitts aus der SPEC. */
-function karteAusSpec(ueberschrift: string) {
-  const start = SPEC.indexOf(ueberschrift);
-  expect(start).toBeGreaterThanOrEqual(0);
-  const abschnitt = SPEC.slice(start, SPEC.indexOf('\n---', start));
+/**
+ * Liest eine Spielkarte: aus DECISIONS.md, wenn sie dort geändert wurde („Spielkarte „Name“:“,
+ * der letzte Eintrag gilt), sonst aus dem Abschnitt der SPEC.
+ */
+function karteAusSpec(ueberschrift: string, name: string) {
+  const marke = `Spielkarte „${name}“:`;
+  const geaendert = DECISIONS.lastIndexOf(marke);
+  let abschnitt: string;
+  if (geaendert >= 0) {
+    const zeilen = DECISIONS.slice(geaendert + marke.length)
+      .split('\n')
+      .slice(1);
+    const ende = zeilen.findIndex((z) => !/^\s{4,}- /.test(z));
+    abschnitt = zeilen
+      .slice(0, ende < 0 ? undefined : ende)
+      .map((z) => z.trim())
+      .join('\n');
+  } else {
+    const start = SPEC.indexOf(ueberschrift);
+    expect(start).toBeGreaterThanOrEqual(0);
+    abschnitt = SPEC.slice(start, SPEC.indexOf('\n---', start));
+  }
   const zeile = (prefix: string) =>
     abschnitt
       .split('\n')
@@ -32,10 +50,10 @@ const ABSCHNITTE = {
   finale: '## 7. Finale: Alles auf eine Karte',
 } as const;
 
-describe('Spielkarten-Texte (SPEC 10.1: exakt wie in Abschnitt 6 und 7)', () => {
+describe('Spielkarten-Texte (SPEC 10.1: exakt wie in Abschnitt 6 und 7 oder DECISIONS.md)', () => {
   it.each(Object.entries(ABSCHNITTE))('%s', (id, ueberschrift) => {
     const texte = de.spiele[id as keyof typeof ABSCHNITTE];
-    const spec = karteAusSpec(ueberschrift);
+    const spec = karteAusSpec(ueberschrift, texte.name);
     expect(texte.prinzip).toBe(spec.prinzip);
     expect([texte.schritt1, texte.schritt2, texte.schritt3]).toEqual(spec.schritte);
     expect(texte.chips).toBe(spec.chips);

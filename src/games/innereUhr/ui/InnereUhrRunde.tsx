@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import type { Siegerwette } from '@/engine/siegerwette';
 import type { SpielerId } from '@/engine/typen';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
@@ -15,12 +16,19 @@ import {
   spielerMitId,
   WeiterKnopf,
 } from '@/partie/ui/gemeinsam';
+import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
-import { innereUhr, type InnereUhrAktion, type InnereUhrZustand, MESSUNG_MAX_MS } from '../logic';
+import {
+  innereUhr,
+  type InnereUhrAktion,
+  type InnereUhrZustand,
+  MESSUNG_MAX_MS,
+  wettetGerade,
+} from '../logic';
 
 type Props = RundenProps<InnereUhrZustand, InnereUhrAktion>;
 
-/** Innere Uhr (SPEC 6.16): reihum Start und Stopp, ohne sichtbare Zeit. */
+/** Innere Uhr (SPEC 6.16): reihum geheim erst die Wette, dann Start und Stopp ohne Zeit. */
 export function InnereUhrRunde(props: Props) {
   const { zustand: z, spieler, pausiert, senden } = props;
   const { t } = useTranslation();
@@ -28,19 +36,35 @@ export function InnereUhrRunde(props: Props) {
   const ziel = z.zielzeiten[z.index] ?? 10;
 
   if (z.schritt === 'messen' && am) {
+    const schritt = innereUhr.schritt(z);
+    const wetten = wettetGerade(z, am);
     return (
+      // Ein geheimer Zug: erst wetten, dann messen, ohne erneute Weitergabe.
       <Reihum
         key={`messen-${z.index}-${am}`}
         spieler={spielerMitId(spieler, am)}
-        geheim={false}
-        timerMs={null}
+        geheim
+        timerMs={schritt.timerMs}
+        timerSchluessel={wetten ? 'wette' : 'messen'}
         pausiert={pausiert}
-        onZeitAbgelaufen={() => undefined}
+        onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}
       >
         <Schrift art="etikett" gedaempft>
           {t('innereUhr.durchgang', { nummer: z.index + 1, anzahl: z.zielzeiten.length })}
         </Schrift>
-        <Messung ziel={ziel} wer={am} senden={senden} />
+        {wetten ? (
+          <>
+            <Schrift art="ueberschrift">{t('innereUhr.zielKurz', { count: ziel })}</Schrift>
+            <SiegerwetteEingabe
+              spieler={z.teilnehmer.map((id) => spielerMitId(spieler, id))}
+              chips={spielerMitId(spieler, am).chips}
+              frage={t('innereUhr.wetteFrage')}
+              onAbgeben={(wette) => senden({ typ: 'wette', spieler: am, ...wette })}
+            />
+          </>
+        ) : (
+          <Messung ziel={ziel} wer={am} senden={senden} />
+        )}
       </Reihum>
     );
   }
@@ -114,6 +138,15 @@ function Ergebnis({ zustand: z, spieler, senden }: Props) {
     (a, b) => (a[1] ?? Infinity) - (b[1] ?? Infinity),
   );
   const gewinner = new Set(ergebnis.gewinner);
+  const wettText = (wette: Siegerwette | null | undefined) =>
+    wette && wette.einsatz > 0 && wette.auf
+      ? [
+          t('siegerwette.hatGesetzt', {
+            betrag: wette.einsatz,
+            name: spielerMitId(spieler, wette.auf).name,
+          }),
+        ]
+      : [];
   return (
     <View style={styles.block} testID="aufloesung">
       <Schrift art="ueberschrift">
@@ -127,11 +160,12 @@ function Ergebnis({ zustand: z, spieler, senden }: Props) {
             name={s.name}
             avatar={s.avatar}
             hervorgehoben={gewinner.has(id)}
-            zusatz={
+            zusatz={[
               abweichung === null
                 ? t('partie.keineEingabe')
-                : t('innereUhr.daneben', { sekunden: formatiereSekunden(abweichung) })
-            }
+                : t('innereUhr.daneben', { sekunden: formatiereSekunden(abweichung) }),
+              ...wettText(ergebnis.wetten[id]),
+            ].join(' · ')}
             hinten={<ChipDelta betrag={ergebnis.chips[id] ?? 0} />}
           />
         );

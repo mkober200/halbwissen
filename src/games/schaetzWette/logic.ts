@@ -1,16 +1,24 @@
 /**
- * Schätz & Wette (SPEC 6.1): Zahl geheim schätzen, Schätzungen auf dem Zahlenstrahl sehen,
- * Chips auf die Schätzung setzen, die am nächsten dran ist.
+ * Schätz & Wette (SPEC 6.1, geändert laut DECISIONS.md „Siegerwette“): Erst geheim tippen, wer
+ * am nächsten dran sein wird, mit 0–200 Chips, dann selbst schätzen. Die Schätzungen der
+ * anderen sieht man erst bei der Auflösung.
  */
 import {
-  type AktionsKontext,
   kleinste,
   type Minispiel,
   offeneSpieler,
   type Schritt,
   type Schrittergebnis,
 } from '../../engine/minispiel';
-import { BONUS, WETT_STUFEN, wettErgebnis } from '../../engine/scoring';
+import { BONUS } from '../../engine/scoring';
+import {
+  addiere,
+  normalisiere,
+  pruefeSiegerwette,
+  type Siegerwette,
+  werteSiegerwetten,
+  zufallsWette,
+} from '../../engine/siegerwette';
 import { TIMER_MS } from '../../engine/timer';
 import {
   type ChipAenderung,
@@ -23,7 +31,7 @@ import {
 import type { Zufall } from '../../engine/zufall';
 import type { SchaetzFrage } from './inhalt';
 
-export type Wette = { auf: SpielerId | null; einsatz: number };
+export type Wette = Siegerwette;
 
 export type FragenErgebnis = {
   frage: SchaetzFrage;
@@ -38,7 +46,8 @@ export type SchaetzWetteZustand = {
   teilnehmer: SpielerId[];
   fragen: SchaetzFrage[];
   index: number;
-  schritt: 'schaetzen' | 'wetten' | 'aufloesung' | 'fertig';
+  /** Beim Schätzen gibt jeder erst seine Wette, dann die Zahl ab, beides geheim. */
+  schritt: 'schaetzen' | 'aufloesung' | 'fertig';
   /** null = keine Eingabe (SPEC 4.7). */
   schaetzungen: Record<SpielerId, number | null>;
   wetten: Record<SpielerId, Wette | null>;
@@ -57,22 +66,18 @@ export function fragenAnzahl(spielerzahl: number, modus: Modus): number {
 /** Größte erlaubte Schätzung: schützt vor Überläufen in der Anzeige. */
 export const SCHAETZUNG_MAX = 999_999_999_999;
 
-function hatSchaetzung(z: SchaetzWetteZustand, id: SpielerId): boolean {
-  const wert = z.schaetzungen[id];
-  return wert !== undefined && wert !== null;
+/** Offen ist, wer noch nicht geschätzt hat; vor der Schätzung kommt die Wette. */
+function offen(z: SchaetzWetteZustand): SpielerId[] {
+  return offeneSpieler(z.teilnehmer, z.schaetzungen);
 }
 
-/** Nach allen Schätzungen: Wetten nur, wenn es überhaupt eine Schätzung gibt. */
-function nachSchaetzen(z: SchaetzWetteZustand): Schrittergebnis<SchaetzWetteZustand> {
-  if (offeneSpieler(z.teilnehmer, z.schaetzungen).length > 0) return { zustand: z };
-  const irgendeine = z.teilnehmer.some((id) => hatSchaetzung(z, id));
-  if (irgendeine) return { zustand: { ...z, schritt: 'wetten' } };
-  return aufloesen({ ...z, wetten: Object.fromEntries(z.teilnehmer.map((id) => [id, null])) });
+/** Muss dieser Spieler gerade wetten (noch keine Wette, also auch keine Schätzung)? */
+export function wettetGerade(z: SchaetzWetteZustand, id: SpielerId): boolean {
+  return z.schritt === 'schaetzen' && !(id in z.wetten);
 }
 
-function nachWetten(z: SchaetzWetteZustand): Schrittergebnis<SchaetzWetteZustand> {
-  if (offeneSpieler(z.teilnehmer, z.wetten).length > 0) return { zustand: z };
-  return aufloesen(z);
+function nachEingabe(z: SchaetzWetteZustand): Schrittergebnis<SchaetzWetteZustand> {
+  return offen(z).length > 0 ? { zustand: z } : aufloesen(z);
 }
 
 /** Wertung (SPEC 6.1): geringste Abweichung +100, Wetten auf eine Gewinner-Schätzung zahlen doppelt. */
@@ -87,43 +92,27 @@ function aufloesen(z: SchaetzWetteZustand): Schrittergebnis<SchaetzWetteZustand>
   const gewinner = kleinste(abweichungen);
   const chips: Record<SpielerId, number> = {};
   for (const id of gewinner) chips[id] = (chips[id] ?? 0) + BONUS.besteSchaetzung;
-  for (const id of z.teilnehmer) {
-    const wette = z.wetten[id];
-    if (!wette || wette.einsatz === 0 || wette.auf === null) continue;
-    chips[id] = (chips[id] ?? 0) + wettErgebnis(wette.einsatz, gewinner.includes(wette.auf));
-  }
+  const mitWetten = addiere(chips, werteSiegerwetten(z.wetten, gewinner));
   const ergebnis: FragenErgebnis = {
     frage,
     schaetzungen: z.schaetzungen,
     wetten: z.wetten,
     gewinner,
-    chips,
+    chips: mitWetten,
   };
   return {
     zustand: { ...z, schritt: 'aufloesung', ergebnisse: [...z.ergebnisse, ergebnis] },
-    chips,
+    chips: mitWetten,
   };
-}
-
-function pruefeWette(
-  z: SchaetzWetteZustand,
-  spieler: SpielerId,
-  auf: SpielerId | null,
-  einsatz: number,
-  kontext: AktionsKontext,
-): string | null {
-  if (!(WETT_STUFEN as readonly number[]).includes(einsatz)) return 'einsatz-ungueltig';
-  if (einsatz > (kontext.chips[spieler] ?? 0)) return 'zu-wenig-chips';
-  if (einsatz > 0 && (auf === null || !hatSchaetzung(z, auf))) return 'ziel-ungueltig';
-  return null;
 }
 
 /** Ergebnis einer Frage für alle; die Schätzungen sind jetzt aufgedeckt. */
 function oeffentlichesErgebnis(z: SchaetzWetteZustand) {
   const letztes = z.ergebnisse[z.ergebnisse.length - 1];
   if (!letztes) return undefined;
-  const { schaetzungen, frage, ...rest } = letztes;
-  return { ...rest, frage, aufgedeckt: schaetzungen };
+  // Nach der Auflösung aufgedeckt; eigene Namen, damit die Prüfung auf Geheimes greift.
+  const { schaetzungen, wetten, frage, ...rest } = letztes;
+  return { ...rest, frage, aufgedeckt: schaetzungen, gesetzt: wetten };
 }
 
 export const schaetzWette: Minispiel<SchaetzWetteZustand, SchaetzWetteAktion, SchaetzFrage> = {
@@ -132,7 +121,7 @@ export const schaetzWette: Minispiel<SchaetzWetteZustand, SchaetzWetteAktion, Sc
   minSpieler: 3,
   langsam: true,
   einstieg: true,
-  geheimeSchluessel: ['schaetzungen'],
+  geheimeSchluessel: ['schaetzungen', 'wetten'],
 
   inhaltsbedarf: fragenAnzahl,
 
@@ -150,66 +139,56 @@ export const schaetzWette: Minispiel<SchaetzWetteZustand, SchaetzWetteAktion, Sc
   },
 
   schritt(z): Schritt {
-    switch (z.schritt) {
-      case 'schaetzen':
-        return {
-          name: 'schaetzen',
-          offen: offeneSpieler(z.teilnehmer, z.schaetzungen),
-          geheim: true,
-          timerMs: TIMER_MS.zahlEingeben,
-        };
-      case 'wetten':
-        // Im Ein-Handy-Modus reihum offen (SPEC 6.1).
-        return {
-          name: 'wetten',
-          offen: offeneSpieler(z.teilnehmer, z.wetten),
-          geheim: false,
-          timerMs: TIMER_MS.wetten,
-        };
-      default:
-        return { name: z.schritt, offen: [], geheim: false, timerMs: null };
+    if (z.schritt === 'schaetzen') {
+      const am = offen(z)[0];
+      // Schätzen 30 s, danach die Wette 20 s (SPEC 4.8), beides im selben geheimen Zug.
+      return {
+        name: am !== undefined && wettetGerade(z, am) ? 'wetten' : 'schaetzen',
+        offen: offen(z),
+        geheim: true,
+        timerMs: am !== undefined && wettetGerade(z, am) ? TIMER_MS.wetten : TIMER_MS.zahlEingeben,
+      };
     }
+    return { name: z.schritt, offen: [], geheim: false, timerMs: null };
   },
 
   reduce(z, aktion, kontext): Ergebnis<Schrittergebnis<SchaetzWetteZustand>> {
     switch (aktion.typ) {
       case 'schaetzung': {
         if (z.schritt !== 'schaetzen') return fehler('falscher-schritt');
-        if (!offeneSpieler(z.teilnehmer, z.schaetzungen).includes(aktion.spieler))
+        // Erst wetten, dann schätzen (DECISIONS.md).
+        if (!offen(z).includes(aktion.spieler) || wettetGerade(z, aktion.spieler))
           return fehler('nicht-offen');
         if (!Number.isInteger(aktion.wert) || aktion.wert < 0 || aktion.wert > SCHAETZUNG_MAX)
           return fehler('zahl-ungueltig');
         return erfolg(
-          nachSchaetzen({
-            ...z,
-            schaetzungen: { ...z.schaetzungen, [aktion.spieler]: aktion.wert },
-          }),
+          nachEingabe({ ...z, schaetzungen: { ...z.schaetzungen, [aktion.spieler]: aktion.wert } }),
         );
       }
       case 'wette': {
-        if (z.schritt !== 'wetten') return fehler('falscher-schritt');
-        if (!offeneSpieler(z.teilnehmer, z.wetten).includes(aktion.spieler))
+        if (z.schritt !== 'schaetzen') return fehler('falscher-schritt');
+        if (!offen(z).includes(aktion.spieler) || !wettetGerade(z, aktion.spieler))
           return fehler('nicht-offen');
-        const grund = pruefeWette(z, aktion.spieler, aktion.auf, aktion.einsatz, kontext);
+        const wette = { auf: aktion.auf, einsatz: aktion.einsatz };
+        const grund = pruefeSiegerwette(wette, z.teilnehmer, kontext.chips[aktion.spieler] ?? 0);
         if (grund) return fehler(grund);
-        const wette: Wette = {
-          auf: aktion.einsatz > 0 ? aktion.auf : null,
-          einsatz: aktion.einsatz,
-        };
-        return erfolg(nachWetten({ ...z, wetten: { ...z.wetten, [aktion.spieler]: wette } }));
+        return erfolg({
+          zustand: { ...z, wetten: { ...z.wetten, [aktion.spieler]: normalisiere(wette) } },
+        });
       }
       case 'zeitAbgelaufen': {
-        if (z.schritt === 'schaetzen' && !(aktion.spieler in z.schaetzungen)) {
-          if (!z.teilnehmer.includes(aktion.spieler)) return fehler('nicht-offen');
-          return erfolg(
-            nachSchaetzen({ ...z, schaetzungen: { ...z.schaetzungen, [aktion.spieler]: null } }),
-          );
-        }
-        if (z.schritt === 'wetten' && !(aktion.spieler in z.wetten)) {
-          if (!z.teilnehmer.includes(aktion.spieler)) return fehler('nicht-offen');
-          return erfolg(nachWetten({ ...z, wetten: { ...z.wetten, [aktion.spieler]: null } }));
-        }
-        return fehler('nicht-offen');
+        // Läuft die Zeit ab, zählt, was fehlt, als keine Eingabe (SPEC 4.7).
+        if (z.schritt !== 'schaetzen' || !offen(z).includes(aktion.spieler))
+          return fehler('nicht-offen');
+        const wetten =
+          aktion.spieler in z.wetten ? z.wetten : { ...z.wetten, [aktion.spieler]: null };
+        return erfolg(
+          nachEingabe({
+            ...z,
+            wetten,
+            schaetzungen: { ...z.schaetzungen, [aktion.spieler]: null },
+          }),
+        );
       }
       case 'weiter': {
         if (z.schritt !== 'aufloesung') return fehler('falscher-schritt');
@@ -228,17 +207,14 @@ export const schaetzWette: Minispiel<SchaetzWetteZustand, SchaetzWetteAktion, Sc
     const teilnehmer = z.teilnehmer.filter((id) => id !== spieler);
     const ohne = <T>(eingaben: Record<SpielerId, T>) =>
       Object.fromEntries(Object.entries(eingaben).filter(([id]) => id !== spieler));
-    // Wetten auf seine Schätzung bleiben gültig, seine Schätzung zählt weiter.
+    // Er fällt ganz heraus; Wetten auf ihn können nicht mehr gewinnen.
     const neu: SchaetzWetteZustand = {
       ...z,
       teilnehmer,
+      schaetzungen: ohne(z.schaetzungen),
       wetten: ohne(z.wetten),
     };
-    if (z.schritt === 'schaetzen') {
-      return nachSchaetzen({ ...neu, schaetzungen: ohne(z.schaetzungen) });
-    }
-    if (z.schritt === 'wetten') return nachWetten(neu);
-    return { zustand: neu };
+    return z.schritt === 'schaetzen' ? nachEingabe(neu) : { zustand: neu };
   },
 
   fertig: (z) => z.schritt === 'fertig',
@@ -266,18 +242,19 @@ export const schaetzWette: Minispiel<SchaetzWetteZustand, SchaetzWetteAktion, Sc
       frage: frage ? { id: frage.id, frage: frage.frage, einheit: frage.einheit } : null,
       offen: schaetzWette.schritt(z).offen,
     };
-    // Schätzungen sind erst ab dem Wetten öffentlich (SPEC 6.1 Schritt 2).
+    // Schätzungen und Wetten sind erst bei der Auflösung öffentlich.
     if (z.schritt === 'schaetzen') return basis;
     return {
       ...basis,
-      sichtbareSchaetzungen: z.schaetzungen,
-      wetten: z.wetten,
       ergebnis: z.schritt === 'aufloesung' ? oeffentlichesErgebnis(z) : undefined,
     };
   },
 
   privat(z, spieler) {
-    return { eigeneSchaetzung: z.schaetzungen[spieler] ?? null };
+    return {
+      eigeneSchaetzung: z.schaetzungen[spieler] ?? null,
+      eigeneWette: z.wetten[spieler] ?? null,
+    };
   },
 
   zufallsAktion(z, kontext, zufall: Zufall) {
@@ -286,19 +263,13 @@ export const schaetzWette: Minispiel<SchaetzWetteZustand, SchaetzWetteAktion, Sc
     if (!spieler) return { typ: 'weiter' };
     const wurf = zufall.zahl();
     if (wurf < 0.08) return { typ: 'zeitAbgelaufen', spieler };
-    if (z.schritt === 'schaetzen') {
-      const antwort = z.fragen[z.index]?.antwort ?? 100;
-      // Manchmal ungültig, um die Prüfung zu testen.
-      const wert = wurf < 0.12 ? -5 : Math.round(antwort * (0.3 + zufall.zahl() * 1.4));
-      return { typ: 'schaetzung', spieler, wert };
+    if (wettetGerade(z, spieler)) {
+      const wette = zufallsWette(z.teilnehmer, kontext.chips[spieler] ?? 0, () => zufall.zahl());
+      return { typ: 'wette', spieler, ...wette };
     }
-    const ziele = z.teilnehmer.filter((id) => hatSchaetzung(z, id));
-    const einsatz = zufall.waehle(WETT_STUFEN);
-    return {
-      typ: 'wette',
-      spieler,
-      auf: ziele.length > 0 ? zufall.waehle(ziele) : null,
-      einsatz: Math.min(einsatz, kontext.chips[spieler] ?? 0) === einsatz ? einsatz : 0,
-    };
+    const antwort = z.fragen[z.index]?.antwort ?? 100;
+    // Manchmal ungültig, um die Prüfung zu testen.
+    const wert = wurf < 0.12 ? -5 : Math.round(antwort * (0.3 + zufall.zahl() * 1.4));
+    return { typ: 'schaetzung', spieler, wert };
   },
 };

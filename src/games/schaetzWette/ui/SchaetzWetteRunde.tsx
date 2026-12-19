@@ -1,11 +1,7 @@
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { WETT_STUFEN } from '@/engine/scoring';
 import type { SpielerId } from '@/engine/typen';
-import { Auswahl } from '@/ui/Auswahl';
-import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { abstand } from '@/ui/tokens';
 import { mitEinheit } from '@/ui/zahlen';
@@ -15,17 +11,22 @@ import {
   Reihum,
   type RundenProps,
   Spannung,
-  SpielerWahl,
   spielerMitId,
   WeiterKnopf,
 } from '@/partie/ui/gemeinsam';
+import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
-import { schaetzWette, type SchaetzWetteAktion, type SchaetzWetteZustand } from '../logic';
+import {
+  schaetzWette,
+  type SchaetzWetteAktion,
+  type SchaetzWetteZustand,
+  wettetGerade,
+} from '../logic';
 import { einheitHinweis, SchaetzEingabe } from './SchaetzEingabe';
 
 type Props = RundenProps<SchaetzWetteZustand, SchaetzWetteAktion>;
 
-/** Schätz & Wette (SPEC 6.1): schätzen reihum verdeckt, wetten reihum offen, Auflösung. */
+/** Schätz & Wette: reihum geheim erst wetten, dann schätzen, danach die Auflösung. */
 export function SchaetzWetteRunde(props: Props) {
   const { zustand: z, spieler, pausiert, senden } = props;
   const { t } = useTranslation();
@@ -37,36 +38,44 @@ export function SchaetzWetteRunde(props: Props) {
   const am = schritt.offen[0];
 
   if (z.schritt === 'schaetzen' && am) {
+    const wetten = wettetGerade(z, am);
+    const eigene = z.wetten[am];
     return (
+      // Ein geheimer Zug: erst die Wette, dann die Zahl, ohne erneute Weitergabe.
       <Reihum
         key={`schaetzen-${z.index}-${am}`}
         spieler={spielerMitId(spieler, am)}
         geheim
         timerMs={schritt.timerMs}
+        timerSchluessel={wetten ? 'wette' : 'zahl'}
         pausiert={pausiert}
         onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}
       >
-        <FrageKopf oben={oben} frage={frage.frage} unten={unten} />
-        <SchaetzEingabe
-          einheit={frage.einheit}
-          onFertig={(wert) => senden({ typ: 'schaetzung', spieler: am, wert })}
+        <FrageKopf
+          oben={oben}
+          frage={frage.frage}
+          unten={
+            !wetten && eigene && eigene.einsatz > 0 && eigene.auf
+              ? `${unten} · ${t('siegerwette.deinTipp', {
+                  betrag: eigene.einsatz,
+                  name: spielerMitId(spieler, eigene.auf).name,
+                })}`
+              : unten
+          }
         />
-      </Reihum>
-    );
-  }
-
-  if (z.schritt === 'wetten' && am) {
-    return (
-      <Reihum
-        key={`wetten-${z.index}-${am}`}
-        spieler={spielerMitId(spieler, am)}
-        geheim={false}
-        timerMs={schritt.timerMs}
-        pausiert={pausiert}
-        onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}
-      >
-        <FrageKopf oben={oben} frage={frage.frage} />
-        <WettEingabe {...props} wer={am} />
+        {wetten ? (
+          <SiegerwetteEingabe
+            spieler={z.teilnehmer.map((id) => spielerMitId(spieler, id))}
+            chips={spielerMitId(spieler, am).chips}
+            frage={t('schaetzWette.wetteFrage')}
+            onAbgeben={(wette) => senden({ typ: 'wette', spieler: am, ...wette })}
+          />
+        ) : (
+          <SchaetzEingabe
+            einheit={frage.einheit}
+            onFertig={(wert) => senden({ typ: 'schaetzung', spieler: am, wert })}
+          />
+        )}
       </Reihum>
     );
   }
@@ -79,62 +88,6 @@ export function SchaetzWetteRunde(props: Props) {
     );
   }
   return null;
-}
-
-/** Zahlenstrahl mit Namen, dann Chips auf eine Schätzung setzen (SPEC 6.1 Schritte 2–3). */
-function WettEingabe({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId }) {
-  const { t } = useTranslation();
-  const einheit = z.fragen[z.index]?.einheit;
-  const [auf, setAuf] = useState<SpielerId | null>(null);
-  const [einsatz, setEinsatz] = useState<string>('0');
-  const chips = spielerMitId(spieler, wer).chips;
-  const mitSchaetzung = z.teilnehmer
-    .filter((id) => typeof z.schaetzungen[id] === 'number')
-    .map((id) => spielerMitId(spieler, id))
-    .sort((a, b) => (z.schaetzungen[a.id] as number) - (z.schaetzungen[b.id] as number));
-  const ohne = z.teilnehmer.filter((id) => typeof z.schaetzungen[id] !== 'number');
-  const betrag = Number(einsatz);
-  const bereit = betrag === 0 || auf !== null;
-
-  return (
-    <View style={styles.block}>
-      <Schrift art="textFett">{t('schaetzWette.zahlenstrahl')}</Schrift>
-      <SpielerWahl
-        spieler={mitSchaetzung}
-        gewaehlt={auf}
-        onWahl={setAuf}
-        beschriftung={t('schaetzWette.wetteAuf')}
-        zusatz={(s) => mitEinheit(z.schaetzungen[s.id] as number, einheit)}
-        testID="wette-ziel"
-      />
-      {ohne.length > 0 ? (
-        <Schrift art="klein" gedaempft>
-          {t('schaetzWette.ohneSchaetzung', {
-            namen: ohne.map((id) => spielerMitId(spieler, id).name).join(', '),
-          })}
-        </Schrift>
-      ) : null}
-      <Schrift art="textFett">{t('schaetzWette.einsatz')}</Schrift>
-      <Auswahl<string>
-        beschriftung={t('schaetzWette.einsatz')}
-        wert={einsatz}
-        onWahl={setEinsatz}
-        optionen={WETT_STUFEN.filter((stufe) => stufe <= chips).map((stufe) => ({
-          wert: String(stufe),
-          titel: String(stufe),
-        }))}
-        testID="wette-einsatz"
-      />
-      <Knopf
-        titel={betrag === 0 ? t('schaetzWette.keineWette') : t('schaetzWette.wetten', { betrag })}
-        deaktiviert={!bereit}
-        onPress={() =>
-          senden({ typ: 'wette', spieler: wer, auf: betrag === 0 ? null : auf, einsatz: betrag })
-        }
-        testID="wette-abgeben"
-      />
-    </View>
-  );
 }
 
 /** Richtige Zahl, Quelle, Zusatzfakt und wer was gewonnen hat (SPEC 6.1 Schritt 4). */
@@ -167,6 +120,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
           </Schrift>
         ) : null}
       </View>
+      <Schrift art="textFett">{t('schaetzWette.alleSchaetzungen')}</Schrift>
       {reihenfolge.map((id) => {
         const s = spielerMitId(spieler, id);
         const wert = ergebnis.schaetzungen[id];
@@ -176,7 +130,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
         ];
         if (wette && wette.einsatz > 0 && wette.auf) {
           teile.push(
-            t('schaetzWette.hatGesetzt', {
+            t('siegerwette.hatGesetzt', {
               betrag: wette.einsatz,
               name: spielerMitId(spieler, wette.auf).name,
             }),

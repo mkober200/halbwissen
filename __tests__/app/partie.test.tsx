@@ -59,12 +59,16 @@ async function schritt(): Promise<void> {
         await fireEvent.press(screen.getByLabelText('2'));
         return druecke('schaetzung-fertig');
       }
-      if (name === 'wetten') return druecke('wette-abgeben');
+      if (name === 'wetten') {
+        await druecke('wette-ziel-s1');
+        return druecke('wette-abgeben');
+      }
       return druecke('partie-weiter');
     case 'werVonUns':
       if (name === 'abstimmen') {
-        await druecke('stimme-s1');
         await druecke('tipp-s1');
+        await druecke('tipp-weiter');
+        await druecke('stimme-s1');
         return druecke('abgabe');
       }
       return druecke('partie-weiter');
@@ -73,6 +77,10 @@ async function schritt(): Promise<void> {
         await druecke('uhr-start');
         await warte(10_000);
         return druecke('uhr-stopp');
+      }
+      if (name === 'wetten') {
+        await druecke('wette-ziel-s2');
+        return druecke('wette-abgeben');
       }
       return druecke('partie-weiter');
     case 'finale': {
@@ -134,7 +142,7 @@ describe('Partie im Ein-Handy-Modus', () => {
     await druecke('partie-menue');
     await druecke('menue-beenden');
     await fireEvent.press(screen.getAllByText('Partie beenden').at(-1)!);
-    expect(['stechen', 'endstand']).toContain(usePartieStore.getState().zustand?.phase);
+    expect(usePartieStore.getState().zustand?.phase).toBe('endstand');
   });
 
   it('führt mit „Zum Start“ aus dem Endstand zurück', async () => {
@@ -168,7 +176,7 @@ describe('Partie im Ein-Handy-Modus', () => {
     expect(usePartieStore.getState().zustand?.pausiert).toBe(false);
   });
 
-  it('beendet die Partie über das Host-Menü: bei Gleichstand erst das Stechen', async () => {
+  it('beendet die Partie über das Host-Menü direkt zum Endstand, ohne Stechen', async () => {
     await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
     await render(<Partie />);
     await druecke('partie-menue');
@@ -176,8 +184,10 @@ describe('Partie im Ein-Handy-Modus', () => {
     await druecke('menue-beenden');
     expect(screen.getByText('Partie beenden?')).toBeOnTheScreen();
     await fireEvent.press(screen.getAllByText('Partie beenden').at(-1)!);
-    expect(usePartieStore.getState().zustand?.phase).toBe('stechen');
-    expect(screen.getByTestId('stechen-gegen')).toBeOnTheScreen();
+    expect(usePartieStore.getState().zustand?.phase).toBe('endstand');
+    expect(screen.getByTestId('endstand')).toBeOnTheScreen();
+    await druecke('zum-start');
+    expect(mockRouter.replace).toHaveBeenCalledWith('/start');
   });
 
   it('pausiert über das Host-Menü', async () => {

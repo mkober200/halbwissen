@@ -249,8 +249,8 @@ export function aktuellerSchritt(z: PartieZustand): Schritt | null {
   return null;
 }
 
-/** Ende: Stechen bei Gleichstand auf Platz 1, sonst Endstand. */
-function beende(z: PartieZustand): PartieZustand {
+/** Ende nach dem Finale: Stechen bei Gleichstand auf Platz 1, sonst Endstand. */
+export function endeNachFinale(z: PartieZustand): PartieZustand {
   const basis: PartieZustand = { ...z, runde: null, pausiert: false };
   const oben = stechenNoetig(z.spieler);
   if (oben.length > 1 && z.stechenFragen.length > 0) {
@@ -272,7 +272,7 @@ function rundeBeendet(z: PartieZustand): PartieZustand {
   if (!z.runde) return z;
   const logik = rundenlogik(z.runde.id);
   const statistik = fuegeStatistikHinzu(z.statistik, logik.statistik(z.runde.zustand));
-  if (z.runde.id === 'finale') return beende({ ...z, statistik });
+  if (z.runde.id === 'finale') return endeNachFinale({ ...z, statistik });
   return { ...z, statistik, phase: 'zwischenstand' };
 }
 
@@ -288,7 +288,7 @@ function nachRundenschritt(
 
 function starteRunde(z: PartieZustand): PartieZustand {
   const plan = aktuellerPlan(z);
-  if (!plan) return beende(z);
+  if (!plan) return endeNachFinale(z);
   // Wartende steigen ein: niedrigster Chipstand, mindestens 500 (SPEC 4.6).
   const niedrigster = Math.min(...z.spieler.map((s) => s.chips));
   const nachruecker = z.wartend.map((s) => ({
@@ -339,7 +339,7 @@ export function reducePartie(z: PartieZustand, aktion: PartieAktion): Ergebnis<P
       if (z.pausiert) return fehler('pausiert');
       const naechste = z.rundeIndex + 1;
       const neu: PartieZustand = { ...z, rundeIndex: naechste, runde: null, rettungsring: [] };
-      if (naechste >= z.plan.length) return erfolg(beende(neu));
+      if (naechste >= z.plan.length) return erfolg(endeNachFinale(neu));
       return erfolg({ ...neu, phase: 'spielkarte' });
     }
 
@@ -408,9 +408,9 @@ export function reducePartie(z: PartieZustand, aktion: PartieAktion): Ergebnis<P
 
     case 'beenden':
       if (z.phase === 'endstand') return fehler('falsche-phase');
-      // Sofort Endstand; die Chips der laufenden Runde bleiben (SPEC 4.5).
-      if (z.phase === 'stechen') return erfolg(zumEndstand(z, null));
-      return erfolg(beende(z));
+      // Sofort Endstand ohne Stechen; die Chips der laufenden Runde bleiben (SPEC 4.5,
+      // DECISIONS.md „Partie beenden führt immer direkt zum Endstand“).
+      return erfolg(zumEndstand({ ...z, runde: null, pausiert: false }, null));
 
     default:
       return fehler('unbekannte-aktion');
