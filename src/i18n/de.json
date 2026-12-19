@@ -377,6 +377,12 @@
     "nochmal": "Wieder gleich nah dran. Noch eine Frage!",
     "geteilt": "Wieder gleich nah dran. Ihr teilt euch Platz 1."
   },
+  "podium": {
+    "ueberspringen": "Tippen zeigt sofort alle Plätze.",
+    "beschriftung": "Platz {{platz}}: {{name}}, {{chips}} Chips",
+    "ganzeRangliste": "Ganze Rangliste",
+    "weniger": "Weniger zeigen"
+  },
   "siegerwette": {
     "wieViel": "Wie viel setzt du?",
     "regel": "Richtig getippt zahlt doppelt, falsch kostet den Einsatz.",

@@ -1,0 +1,275 @@
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Pressable, StyleSheet, View } from 'react-native';
+import Animated, {
+  Easing,
+  useAnimatedStyle,
+  useSharedValue,
+  withDelay,
+  withTiming,
+} from 'react-native-reanimated';
+
+import type { Spieler } from '@/engine/typen';
+import { Avatar } from '@/ui/Avatar';
+import { ChipAnzeige } from '@/ui/ChipAnzeige';
+import { Schrift } from '@/ui/Schrift';
+import { SpielChip } from '@/ui/SpielChip';
+import { SYMBOL_GEWICHT, symbol } from '@/ui/symbole';
+import { useTheme } from '@/ui/theme';
+import { abstand, bewegung, markenChip, radius } from '@/ui/tokens';
+import { formatiereZahl } from '@/ui/zahlen';
+import { useBewegungReduziert } from '@/ui/zugang';
+
+export type PodiumEintrag = { spieler: Spieler; platz: number };
+
+/**
+ * Ablauf der Siegerehrung in Millisekunden ab dem Endstand (DECISIONS.md „Siegerehrung mit
+ * Podium“): erst Platz 3, dann Platz 2, nach einer längeren Pause Platz 1, danach der Rest.
+ * Zusammen etwa 12 Sekunden; ein Tipp aufs Podium zeigt sofort alles.
+ */
+export const PODIUM_ABLAUF = [600, 3200, 7000, 10500] as const;
+
+/** Höhe des Chipstapels je Platz; wer höher steht, hat den höheren Turm. */
+const TURM_HOEHE: Record<1 | 2 | 3, number> = { 1: 176, 2: 128, 3: 96 };
+/** Höhe einer Chip-Scheibe im Stapel samt Fuge. */
+const SCHEIBE = 12;
+const STAPEL_SCHEIBEN = Math.ceil(TURM_HOEHE[1] / SCHEIBE);
+/** So viele Chips regnen bei Platz 1. */
+const REGEN = 14;
+
+function turmHoehe(platz: number): number {
+  return TURM_HOEHE[Math.min(Math.max(platz, 1), 3) as 1 | 2 | 3];
+}
+
+/**
+ * Podium mit drei Chipstapeln (Platz 2 links, 1 in der Mitte, 3 rechts). Auf jedem Stapel
+ * stehen der Platz und die Chips, darüber Avatar und Name. Bei Gleichstand teilen sich
+ * Spieler die Platzzahl. `stufe` zählt, wie viele Plätze schon aufgedeckt sind (0–4).
+ */
+export function Podium({
+  eintraege,
+  onStufe,
+}: {
+  /** Nach Plätzen sortiert, die besten zuerst. */
+  eintraege: readonly PodiumEintrag[];
+  /** Meldet jede neue Stufe, z. B. um den Rest der Rangliste einzublenden. */
+  onStufe?: (stufe: number) => void;
+}) {
+  const { t } = useTranslation();
+  const reduziert = useBewegungReduziert();
+  const [stufe, setStufe] = useState(0);
+
+  useEffect(() => {
+    const zeiten = PODIUM_ABLAUF.map((ms, i) =>
+      setTimeout(() => setStufe((s) => Math.max(s, i + 1)), ms),
+    );
+    return () => zeiten.forEach(clearTimeout);
+  }, []);
+
+  useEffect(() => {
+    onStufe?.(stufe);
+  }, [stufe, onStufe]);
+
+  const oben = eintraege.slice(0, 3);
+  // Sichtbare Reihenfolge: 2 – 1 – 3. `index` ist der Rang in der Liste (0 = bester).
+  const spalten = [1, 0, 2].filter((index) => index < oben.length);
+  // Platz 3 kommt zuerst, Platz 1 zuletzt.
+  const sichtbarAb = (index: number) => oben.length - index;
+
+  return (
+    <Pressable
+      onPress={() => setStufe(PODIUM_ABLAUF.length)}
+      accessibilityRole="summary"
+      accessibilityHint={t('podium.ueberspringen')}
+      testID="podium"
+      style={styles.podium}
+    >
+      <View style={styles.reihe}>
+        {spalten.map((index) => {
+          const eintrag = oben[index];
+          if (!eintrag) return null;
+          return (
+            <Turm
+              key={eintrag.spieler.id}
+              eintrag={eintrag}
+              sichtbar={stufe >= sichtbarAb(index)}
+              reduziert={reduziert}
+            />
+          );
+        })}
+      </View>
+      {stufe >= oben.length && !reduziert ? <ChipRegen /> : null}
+    </Pressable>
+  );
+}
+
+function Turm({
+  eintrag,
+  sichtbar,
+  reduziert,
+}: {
+  eintrag: PodiumEintrag;
+  sichtbar: boolean;
+  reduziert: boolean;
+}) {
+  const { t } = useTranslation();
+  const { farben } = useTheme();
+  const { spieler, platz } = eintrag;
+  const hoehe = turmHoehe(platz);
+  const Krone = symbol.krone;
+  const wachsen = useSharedValue(reduziert ? hoehe : 0);
+  const zeigen = useSharedValue(0);
+
+  useEffect(() => {
+    if (!sichtbar) return;
+    if (reduziert) {
+      // Nur Überblendungen (SPEC 15.1): der Turm steht schon, alles blendet ein.
+      wachsen.set(hoehe);
+      zeigen.set(withTiming(1, { duration: bewegung.lang * 2 }));
+      return;
+    }
+    wachsen.set(withTiming(hoehe, { duration: 900, easing: Easing.out(Easing.cubic) }));
+    zeigen.set(withDelay(700, withTiming(1, { duration: bewegung.lang * 2 })));
+  }, [sichtbar, reduziert, hoehe, wachsen, zeigen]);
+
+  const turmStil = useAnimatedStyle(() => ({ height: wachsen.get() }));
+  const obenStil = useAnimatedStyle(() => ({
+    opacity: zeigen.get(),
+    transform: [{ translateY: reduziert ? 0 : (1 - zeigen.get()) * -24 }],
+  }));
+  const schildStil = useAnimatedStyle(() => ({ opacity: zeigen.get() }));
+  const ganzStil = useAnimatedStyle(() => ({ opacity: reduziert ? zeigen.get() : 1 }));
+
+  return (
+    <Animated.View
+      style={[styles.spalte, ganzStil]}
+      accessible={sichtbar}
+      accessibilityLabel={
+        sichtbar
+          ? t('podium.beschriftung', {
+              platz,
+              name: spieler.name,
+              chips: formatiereZahl(spieler.chips),
+            })
+          : undefined
+      }
+      testID={`podium-${spieler.id}`}
+    >
+      <Animated.View style={[styles.oben, obenStil]}>
+        {platz === 1 ? (
+          <Krone size={28} color={farben.chips} weight={SYMBOL_GEWICHT} />
+        ) : (
+          <View style={styles.kronenPlatz} />
+        )}
+        <Avatar wahl={spieler.avatar} groesse={platz === 1 ? 64 : 52} />
+        <Schrift art="textFett" numberOfLines={1} mittig>
+          {spieler.name}
+        </Schrift>
+      </Animated.View>
+      <Animated.View style={[styles.turm, turmStil]}>
+        <Stapel />
+        {sichtbar ? (
+          <Animated.View
+            style={[
+              styles.schild,
+              { backgroundColor: farben.flaeche, borderColor: farben.text },
+              schildStil,
+            ]}
+          >
+            <Schrift art="titel" mittig>
+              {platz}
+            </Schrift>
+            <ChipAnzeige betrag={spieler.chips} />
+          </Animated.View>
+        ) : null}
+      </Animated.View>
+    </Animated.View>
+  );
+}
+
+/** Chips von der Seite gesehen, rot und schwarz abwechselnd wie der Logo-Chip. */
+function Stapel() {
+  return (
+    <View style={styles.stapel} accessible={false}>
+      {Array.from({ length: STAPEL_SCHEIBEN }, (_, i) => (
+        <View
+          key={i}
+          style={[
+            styles.scheibe,
+            { backgroundColor: i % 2 === 0 ? markenChip.rot : markenChip.schwarz },
+          ]}
+        >
+          {[0, 1, 2].map((kerbe) => (
+            <View key={kerbe} style={[styles.kerbe, { backgroundColor: markenChip.weiss }]} />
+          ))}
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/** Bei Platz 1 regnet es Chips (DECISIONS.md); nicht bei „Bewegung reduzieren“. */
+function ChipRegen() {
+  return (
+    <View style={StyleSheet.absoluteFill} pointerEvents="none">
+      {Array.from({ length: REGEN }, (_, i) => (
+        <FallenderChip key={i} index={i} />
+      ))}
+    </View>
+  );
+}
+
+function FallenderChip({ index }: { index: number }) {
+  // Feste Verteilung statt Zufall: gleiches Bild bei jedem Endstand, gut testbar.
+  const links = `${((index * 37) % 92) + 2}%` as const;
+  const fallen = useSharedValue(0);
+  useEffect(() => {
+    fallen.set(
+      withDelay(
+        (index % 7) * 140,
+        withTiming(1, { duration: 1400 + (index % 4) * 250, easing: Easing.in(Easing.quad) }),
+      ),
+    );
+  }, [fallen, index]);
+  const stil = useAnimatedStyle(() => ({
+    opacity: fallen.get() < 0.85 ? 1 : (1 - fallen.get()) / 0.15,
+    transform: [
+      { translateY: -40 + fallen.get() * 420 },
+      { rotate: `${fallen.get() * (index % 2 === 0 ? 300 : -300)}deg` },
+    ],
+  }));
+  return (
+    <Animated.View style={[styles.regenChip, { left: links }, stil]}>
+      <SpielChip groesse={22 + (index % 3) * 4} />
+    </Animated.View>
+  );
+}
+
+const styles = StyleSheet.create({
+  podium: { overflow: 'hidden', paddingTop: abstand.s },
+  reihe: { flexDirection: 'row', alignItems: 'flex-end', gap: abstand.s },
+  spalte: { flex: 1, alignItems: 'stretch', gap: abstand.xs },
+  oben: { alignItems: 'center', gap: abstand.xs },
+  kronenPlatz: { height: 28 },
+  turm: { justifyContent: 'flex-end', overflow: 'hidden' },
+  stapel: { position: 'absolute', left: 0, right: 0, bottom: 0, gap: 2 },
+  scheibe: {
+    height: SCHEIBE - 2,
+    borderRadius: (SCHEIBE - 2) / 2,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-evenly',
+  },
+  kerbe: { width: 10, height: 4, borderRadius: 1 },
+  schild: {
+    position: 'absolute',
+    top: abstand.s,
+    left: abstand.xs,
+    right: abstand.xs,
+    alignItems: 'center',
+    paddingVertical: abstand.xs,
+    borderWidth: 2,
+    borderRadius: radius.klein,
+  },
+  regenChip: { position: 'absolute', top: 0 },
+});
