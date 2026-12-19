@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -29,6 +29,14 @@ type Props = {
   nurEinsatz?: boolean;
   /** Text des Knopfs; ohne Angabe „100 Chips auf Ben“ bzw. „Ohne Wette weiter“. */
   knopf?: (wette: Siegerwette) => string;
+  /**
+   * Die eigene Aufgabe unter der Wette, auf demselben Bildschirm (DECISIONS.md): Ein Knopf
+   * gibt beides ab. Erst wenn `aufgabeFertig` stimmt, ist er aktiv.
+   */
+  children?: ReactNode;
+  aufgabeFertig?: boolean;
+  /** Was noch fehlt, solange die Aufgabe nicht fertig ist, z. B. „Tipp Ja oder Nein an.“ */
+  aufgabeHinweis?: string;
   onAbgeben: (wette: Siegerwette) => void;
 };
 
@@ -45,6 +53,9 @@ export function SiegerwetteEingabe({
   vorgewaehlt = null,
   nurEinsatz = false,
   knopf,
+  children,
+  aufgabeFertig = true,
+  aufgabeHinweis,
   onAbgeben,
 }: Props) {
   const { t } = useTranslation();
@@ -87,20 +98,24 @@ export function SiegerwetteEingabe({
         testID="wette-einsatz"
       />
       {/* Die Regel steht auch auf der Spielkarte; auf kleinen Handys fehlt dafür der Platz. */}
-      {fehltName || !kurz ? (
+      {fehltName || (!kurz && !children) ? (
         <Schrift art="klein" gedaempft>
           {fehltName ? t('siegerwette.erstName') : t('siegerwette.regel')}
         </Schrift>
       ) : null}
+      {children}
+      {/* Solange die eigene Aufgabe fehlt, sagt der Knopf selbst, was noch fehlt. */}
       <Knopf
         titel={
-          knopf
-            ? knopf(wette)
-            : einsatz > 0 && ziel
-              ? t('siegerwette.setzen', { betrag: einsatz, name })
-              : t('siegerwette.ohne')
+          !aufgabeFertig && aufgabeHinweis
+            ? aufgabeHinweis
+            : knopf
+              ? knopf(wette)
+              : einsatz > 0 && ziel
+                ? t('siegerwette.setzen', { betrag: einsatz, name })
+                : t('siegerwette.ohne')
         }
-        deaktiviert={fehltName}
+        deaktiviert={fehltName || !aufgabeFertig}
         onPress={() => onAbgeben(wette)}
         testID="wette-abgeben"
       />

@@ -145,17 +145,20 @@ export function neuePartie(e: PartieEinrichtung): Ergebnis<PartieZustand> {
   const n = e.spieler.length;
   const benutzt = new Set<string>();
 
-  // Nur Spiele, die genug Inhalt haben. Der Bedarf gilt für 3 Spieler, den größten Fall:
-  // Wird später jemand entfernt, reicht der Inhalt trotzdem (SPEC 3.5).
+  // Nur Spiele, die genug Inhalt haben. Gezogen wird für die Spielerzahl mit dem größten
+  // Bedarf: Kommt jemand dazu oder geht, reicht der Inhalt trotzdem (SPEC 3.5). Was eine Runde
+  // nicht braucht, gibt sie beim Start zurück (siehe `starteRunde`).
   const inhalteFuer = new Map<SpielId, MitId[]>();
   for (const id of SPIEL_IDS) {
     const spiel = MINISPIELE[id];
-    const bedarf = spiel.inhaltsbedarf(SPIELER_MIN, e.modus);
+    const bedarf = groessterBedarf(spiel, e.modus);
     if (bedarf === 0) {
       inhalteFuer.set(id, []);
       continue;
     }
     const inhalte = e.inhalte(id, bedarf, benutzt, zufall);
+    // Sofort sperren: Spiele mit gemeinsamem Pool bekommen nie denselben Eintrag.
+    for (const eintrag of inhalte) benutzt.add(eintrag.id);
     if (inhalte.length > 0) inhalteFuer.set(id, inhalte);
   }
 
@@ -170,11 +173,7 @@ export function neuePartie(e: PartieEinrichtung): Ergebnis<PartieZustand> {
     },
     zufall,
   );
-  const plan: RundenPlan[] = spiele.map((id) => {
-    const inhalte = inhalteFuer.get(id) ?? [];
-    for (const eintrag of inhalte) benutzt.add(eintrag.id);
-    return { id, inhalte };
-  });
+  const plan: RundenPlan[] = spiele.map((id) => ({ id, inhalte: inhalteFuer.get(id) ?? [] }));
   const finaleInhalt = e.inhalte('finale', 1, benutzt, zufall);
   if (finaleInhalt.length > 0) plan.push({ id: 'finale', inhalte: finaleInhalt });
   const stechenFragen = e.inhalte('stechen', STECHEN_FRAGEN, benutzt, zufall) as SchaetzFrage[];
@@ -204,6 +203,15 @@ export function neuePartie(e: PartieEinrichtung): Ergebnis<PartieZustand> {
     endstand: null,
     statistik: {},
   });
+}
+
+/** Der größte Inhaltsbedarf eines Spiels über alle erlaubten Spielerzahlen. */
+export function groessterBedarf(spiel: BeliebigesMinispiel, modus: Modus): number {
+  let bedarf = 0;
+  for (let n = SPIELER_MIN; n <= SPIELER_MAX; n += 1) {
+    bedarf = Math.max(bedarf, spiel.inhaltsbedarf(n, modus));
+  }
+  return bedarf;
 }
 
 export function chipsVon(spieler: readonly Spieler[]): Record<SpielerId, number> {
@@ -307,10 +315,17 @@ function starteRunde(z: PartieZustand): PartieZustand {
   const spieler = vorher.map((s) => (s.chips === 0 ? { ...s, chips: RETTUNGSRING } : s));
   const zufall = new Zufall(z.zufall);
   const logik = rundenlogik(plan.id);
-  const zustand = logik.start({ spieler, modus: z.modus }, plan.inhalte, zufall);
+  // Nur so viele Inhalte, wie die Runde mit dieser Spielerzahl braucht. Nur sie gelten als
+  // gesehen (SPEC 17.7).
+  const inhalte =
+    plan.id === 'finale'
+      ? plan.inhalte
+      : plan.inhalte.slice(0, MINISPIELE[plan.id].inhaltsbedarf(spieler.length, z.modus));
+  const zustand = logik.start({ spieler, modus: z.modus }, inhalte, zufall);
   const runde: LaufendeRunde = { id: plan.id, zustand };
   const neu: PartieZustand = {
     ...z,
+    plan: z.plan.map((p, i) => (i === z.rundeIndex ? { ...p, inhalte } : p)),
     zufall: zufall.seed,
     spieler,
     wartend: [],

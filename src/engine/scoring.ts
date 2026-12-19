@@ -23,7 +23,30 @@ export const BONUS = {
   richtigerTipp: 100,
   /** Innere Uhr: geringste Abweichung pro Durchgang (6.16). */
   innereUhrBester: 150,
+  /** Hand aufs Herz: Anzahl der Ja-Stimmen genau getroffen (DECISIONS.md). */
+  handAufsHerzGenau: 150,
+  /** Hand aufs Herz: um eins daneben (DECISIONS.md). */
+  handAufsHerzUmEins: 50,
+  /** Glaubst du mir?: Sprecher pro reingelegtem Spieler (DECISIONS.md). */
+  sprecherProReingelegtem: 50,
 } as const;
+
+/** Wahr oder Unsinn: Chips pro Sicherheits-Chip, gewonnen oder verloren (SPEC 6.6). */
+export const SICHERHEIT_WERT = 50;
+/** Wahr oder Unsinn: Sicherheit 0 bis 3, vorausgewählt 1 (SPEC 6.6). */
+export const SICHERHEIT_MAX = 3;
+export const SICHERHEIT_VORWAHL = 1;
+
+/** Wellenlänge: Punkte nach Abstand zum Ziel, von nah nach fern (SPEC 6.12). */
+export const WELLENLAENGE_STUFEN = [
+  { bis: 5, chips: 100 },
+  { bis: 12, chips: 60 },
+  { bis: 20, chips: 30 },
+] as const;
+
+/** Wellenlänge: Das Ziel liegt zufällig zwischen 5 und 95 auf der Skala 0–100 (SPEC 6.12). */
+export const WELLENLAENGE_ZIEL_MIN = 5;
+export const WELLENLAENGE_ZIEL_MAX = 95;
 
 /**
  * Eine richtige Wette „zahlt doppelt“: Einsatz zurück und derselbe Betrag dazu, netto also

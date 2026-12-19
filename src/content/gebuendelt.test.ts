@@ -38,10 +38,14 @@ describe('Gebündelte Inhalte (SPEC 17.8)', () => {
     });
     expect(partie.ok).toBe(true);
     if (!partie.ok) return;
+    // Hand aufs Herz braucht 4 Spieler; Normal hat Platz für alle übrigen Spiele.
     expect(partie.wert.plan.map((p) => p.id).sort()).toEqual([
       'finale',
+      'glaubstDuMir',
       'innereUhr',
       'schaetzWette',
+      'wahrOderUnsinn',
+      'wellenlaenge',
       'werVonUns',
     ]);
     expect(partie.wert.stechenFragen).toHaveLength(3);

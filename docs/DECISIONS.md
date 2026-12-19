@@ -533,7 +533,7 @@ Format pro Eintrag:
 ## 2026-12-19 · Spieler-Kacheln passen sich der Spielerzahl an
 
 - **Betrifft:** SPEC 16; ergänzt „30 Sekunden zum Wetten, Wett-Bildschirm ohne Scrollen“
-- **Entscheidung:** Beim Wetten und Abstimmen stehen bis 3 Spieler (auf großen Handys bis 4) groß untereinander, bis 8 Spieler in zwei Spalten und ab 9 in drei Spalten mit kleineren Avataren.
+- **Entscheidung:** Beim Wetten und Abstimmen stehen bis 3 Spieler groß untereinander, 4 bis 8 Spieler in zwei Spalten und ab 9 in drei Spalten mit kleineren Avataren. Auf kleinen Handys (unter 720 pt hoch) stehen ab 10 Spieler in vier Spalten, und Fragen erscheinen dort immer in der kleineren Schrift ohne Nebenzeile.
 - **Begründung:** Wunsch des Nutzers: Die Darstellung soll sich immer an die Zahl der Spieler anpassen.
 
 ## 2026-12-19 · Podium mit Chiptürmen
@@ -553,3 +553,65 @@ Format pro Eintrag:
 - **Betrifft:** SPEC 10.1, 16.2, 16.4
 - **Entscheidung:** Jedes Spiel hat ein eigenes Phosphor-Symbol, das zeigt, worum es geht: Schätz & Wette eine Zielscheibe, Wer von uns …? einen Zeigefinger, Innere Uhr eine Stoppuhr, das Finale eine Krone. Neue Spiele bekommen ihr Symbol beim Bau. Das Symbol steht groß auf der Spielkarte und im Banner sowie klein vor „Runde 1 von 4“. Damit die Säule weiter nicht nur an der Farbe erkennbar ist, steht unter dem Spielnamen klein das Säulen-Symbol mit „Säule Skill“ usw.
 - **Begründung:** Wunsch des Nutzers: passende Symbole für die Spiele, z. B. eine Uhr bei Zeit.
+
+## 2026-12-19 · Ein Bildschirm pro Zug: Wette und Aufgabe zusammen
+
+- **Betrifft:** SPEC 5, 6.11; ändert „Siegerwette: erst setzen, dann die eigene Aufgabe“ und „Spielkarten mit Siegerwette“ (Wer von uns …?)
+- **Entscheidung:** Ein Zug hat nur noch einen Bildschirm mit einem Knopf. Die Wette steht oben, die eigene Aufgabe darunter. Das gilt für „Wer von uns …?“ und alle neuen Spiele.
+  - **Wer von uns …?:** Man tippt einen einzigen Namen an. Das ist die eigene Stimme und zugleich der Tipp, dass diese Person die meisten Stimmen bekommt. Darunter der Einsatz. Wer für die Spitze gestimmt hat, bekommt +100, die Wette zahlt doppelt. 30 s für den Zug.
+  - Spielkarte „Wer von uns …?“:
+    - Prinzip: Wer aus der Runde passt am besten?
+    - 1. Frage lesen. 2. Stimm geheim für jemanden und setz Chips auf deine Wahl. 3. Wer die meisten Stimmen bekommt, liegt vorn.
+    - Chips: Stimme für die Spitze +100, die Wette zahlt doppelt.
+- **Begründung:** Wunsch des Nutzers: Auf wen man setzt, soll man direkt antippen, ohne zweite Runde.
+
+## 2026-12-19 · Spielkarten der neuen Spiele
+
+- **Betrifft:** SPEC 10.1; Ergänzung zu „Neues Spiel „Glaubst du mir?““ und „Neues Spiel „Hand aufs Herz““
+- **Entscheidung:** Wahr oder Unsinn und Wellenlänge haben die Karten aus SPEC 6.6 und 6.12. Die beiden Ersatzspiele haben diese Karten; der Test der Kartentexte prüft gegen sie.
+  - Spielkarte „Glaubst du mir?“:
+    - Prinzip: Einer kennt die Wahrheit. Sagt er sie auch?
+    - 1. Der Sprecher sieht geheim, ob eine Behauptung stimmt. 2. Er sagt laut „Stimmt“ oder „Unsinn“, ehrlich oder gelogen. 3. Alle anderen wetten: Glaubst du ihm?
+    - Chips: Richtige Wette zahlt doppelt. Sprecher +50 pro reingelegtem Spieler.
+  - Spielkarte „Hand aufs Herz“:
+    - Prinzip: Wie viele von euch haben das schon mal gemacht?
+    - 1. Frage lesen, Chips auf den Genauesten setzen. 2. Geheim Ja oder Nein tippen. 3. Schätzen, wie viele Ja sagen, dich mitgezählt.
+    - Chips: Genau richtig +150, um eins daneben +50, richtige Wette zahlt doppelt.
+- **Begründung:** Die Karte von „Hand aufs Herz“ muss die Siegerwette erklären. Die von „Glaubst du mir?“ steht unverändert so im Eintrag des Spiels.
+
+## 2026-12-19 · Wahr oder Unsinn: Ablauf im Ein-Handy-Modus
+
+- **Betrifft:** SPEC 6.6
+- **Entscheidung:** Die Behauptungen gehen reihum (Ana, Ben, Cem, Ana, …). Jeder beantwortet seine offen, ohne Weitergabe-Screen, weil jeder eine eigene Behauptung hat. Pro Behauptung 15 s (in der Lobby 10 s laut SPEC), weil das Handy erst gereicht werden muss. Auf einem Bildschirm: „Wahr“ oder „Unsinn“ und die Sicherheit 0 bis 3, vorausgewählt 1. Danach kurz die Auflösung mit Erklärung und Quelle. Ohne Eingabe gibt es keine Chips. Wer entfernt wird, dessen offene Behauptungen fallen weg. Siegerwette gibt es keine, die Sicherheits-Chips sind die Wette.
+- **Begründung:** In SPEC 6.6 stehen keine Zeiten für den Ein-Handy-Modus.
+
+## 2026-12-19 · Glaubst du mir?: Zeiten und Sonderfälle
+
+- **Betrifft:** Eintrag „Neues Spiel „Glaubst du mir?““
+- **Entscheidung:**
+  - Die 3 Sprecher werden zufällig gezogen, bei 3 Spielern ist jeder einmal dran. Das Spiel kommt nur einmal pro Partie, darum ist jeder Sprecher dort neu.
+  - Der Sprecher sieht geheim Behauptung, Lösung und Erklärung und hat 20 s für „Ich sage: Stimmt“ oder „Ich sage: Unsinn“. Läuft die Zeit ab, sagt er die Wahrheit.
+  - Dann liest er die Behauptung laut vor und sagt seine Antwort. Auf „3, 2, 1“ zeigen alle anderen gleichzeitig Daumen hoch oder runter. Danach tippt jeder offen ein, was sein Daumen gezeigt hat, und seinen Einsatz (30 s, Einsatz und Wahl auf einem Bildschirm).
+  - Reingelegt ist, wer falsch lag, auch ohne Einsatz. Wer nichts eintippt, zählt nicht.
+  - Wird der Sprecher entfernt, fällt seine Runde weg.
+  - Behauptungen kommen aus dem Pool von Wahr oder Unsinn. In einer Partie bekommen beide Spiele nie dieselbe Behauptung.
+- **Begründung:** Der Eintrag des Spiels sah vor, Zeiten und Sonderfälle beim Bau festzulegen.
+
+## 2026-12-19 · Hand aufs Herz: Ablauf
+
+- **Betrifft:** Eintrag „Neues Spiel „Hand aufs Herz““
+- **Entscheidung:** Ein geheimer Zug mit einem Bildschirm, 30 s: oben die Siegerwette „Wer schätzt am genauesten?“ mit Einsatz, darunter „Ja“ oder „Nein“ und die Schätzung von 0 bis zur Spielerzahl (man zählt sich mit). Gezählt werden nur abgegebene Antworten. Die Auflösung zeigt „3 von 5 haben Ja gesagt“ und die Schätzungen, nie wer Ja gesagt hat. Am genauesten sind alle mit dem kleinsten Abstand; eine Wette auf jeden von ihnen gewinnt. Wird jemand entfernt, verfallen Wetten auf ihn ohne Verlust (wie bei Wer von uns …?).
+- **Begründung:** Wunsch des Nutzers: Wette und Aufgabe auf einem Bildschirm.
+
+## 2026-12-19 · Wellenlänge: Ablauf im Ein-Handy-Modus
+
+- **Betrifft:** SPEC 6.12
+- **Entscheidung:** Der Hinweisgeber bekommt das Handy über den Weitergabe-Screen und sieht Skala und Ziel ohne Timer, bis er „Verstanden, Ziel verstecken“ tippt. Dann stellt die Gruppe den Zeiger gemeinsam ein (20 s). Läuft die Zeit ab, gilt der Zeiger, wie er gerade steht. Alle Rater bekommen dieselben Punkte, der Hinweisgeber den Durchschnitt, auf 10 gerundet (bei einem gemeinsamen Zeiger also dasselbe). Der Hinweis darf keine Zahl, kein Wort von der Skala und keinen Mitspieler nennen. Wird der Hinweisgeber entfernt, fällt die Skala weg. Keine Siegerwette.
+- **Begründung:** Der Faktencheck wies darauf hin, dass Skalen wie „peinlich ↔ cool“ dazu einladen, Mitspieler einzuordnen. Das verbietet SPEC 17.3.
+
+## 2026-12-19 · Inhalte für die vier neuen Spiele
+
+- **Betrifft:** SPEC 17.2, 17.7, 17.9
+- **Entscheidung:** 86 Behauptungen (44 wahr, 42 Unsinn), 60 Fragen für Hand aufs Herz und 52 Skalen, mit Altersstufen. Ein eigener Faktencheck hat alle geprüft. Ein Fehler wurde korrigiert: Pluto ist laut New Horizons (2015) größer als Russland, die Behauptung „Russland ist größer als Pluto“ ist darum Unsinn. Dazu kamen Hinweise zu Quellen, Stand, Altersstufen und doppelten Skalen, alle übernommen.
+  - Beim Anlegen einer Partie zieht die Engine für jedes Spiel so viel Inhalt, wie die Spielerzahl mit dem größten Bedarf braucht (Wahr oder Unsinn: bis 12 Behauptungen). Beim Start der Runde behält sie nur, was die Runde wirklich braucht. Nur das gilt als gesehen. Das ersetzt „Der Bedarf gilt für 3 Spieler“ aus „Inhalte für eine Partie werden beim Anlegen gezogen“.
+- **Begründung:** Wahr oder Unsinn braucht mit mehr Spielern mehr Inhalt, nicht weniger.

@@ -1,7 +1,7 @@
 import type { Icon } from 'phosphor-react-native';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import type { Saeule } from '../engine/saeulen';
 import { Fortschritt } from './Banner';
@@ -52,6 +52,8 @@ export function Spielkarte({
   const muster = useFarbsehschwaeche();
   const Symbol = spielSymbol ?? (saeule ? saeulenSymbol[saeule] : symbol.krone);
   const farbe = saeule ? farben.saeule[saeule] : farben.akzent;
+  // Auf kleinen Handys rückt alles enger zusammen, damit die Karte ohne Scrollen passt.
+  const eng = useWindowDimensions().height < 720;
 
   return (
     <View style={styles.ganz} testID={testID}>
@@ -63,23 +65,23 @@ export function Spielkarte({
             { backgroundColor: farben.flaeche, borderColor: farben.linien },
           ]}
         >
-          <View style={[styles.rahmen, { borderColor: farbe }]}>
+          <View style={[styles.rahmen, eng && styles.eng, { borderColor: farbe }]}>
             <View style={styles.kopf} accessible accessibilityRole="header">
-              <Symbol size={36} color={farbe} weight={SYMBOL_GEWICHT} />
-              <Schrift art="titel" style={styles.name}>
+              <Symbol size={eng ? 28 : 36} color={farbe} weight={SYMBOL_GEWICHT} />
+              <Schrift art={eng ? 'ueberschrift' : 'titel'} style={styles.name}>
                 {name}
               </Schrift>
             </View>
             {spielSymbol && saeule ? <SaeulenZeile saeule={saeule} /> : null}
             {muster && saeule ? <SaeulenMuster saeule={saeule} farbe={farbe} hoehe={10} /> : null}
 
-            <Schrift art="prinzip">{prinzip}</Schrift>
+            <Schrift art={eng ? 'ueberschrift' : 'prinzip'}>{prinzip}</Schrift>
 
-            <View style={styles.schritte}>
+            <View style={[styles.schritte, eng && styles.schritteEng]}>
               {schritte.map((schritt, i) => (
                 <View key={i} style={styles.schritt}>
                   <View
-                    style={[styles.marke, { borderColor: farbe }]}
+                    style={[styles.marke, eng && styles.markeEng, { borderColor: farbe }]}
                     accessible
                     accessibilityLabel={t('spielkarte.schritt', { nummer: i + 1 })}
                   >
@@ -90,8 +92,8 @@ export function Spielkarte({
               ))}
             </View>
 
-            <View style={[styles.chips, { borderTopColor: farben.linien }]}>
-              <SpielChip groesse={32} />
+            <View style={[styles.chips, eng && styles.chipsEng, { borderTopColor: farben.linien }]}>
+              <SpielChip groesse={eng ? 28 : 32} />
               <View style={styles.chipsText}>
                 <Schrift art="etikett" gedaempft>
                   {t('spielkarte.soGibtsChips')}
@@ -164,6 +166,7 @@ export function SpielBanner({ saeule, spielSymbol, name, prinzip, onFertig, test
 }
 
 const MARKE = 44;
+const MARKE_ENG = 36;
 
 const styles = StyleSheet.create({
   ganz: {
@@ -185,6 +188,21 @@ const styles = StyleSheet.create({
     borderRadius: radius.karte - 6,
     padding: abstand.m,
     gap: abstand.m,
+  },
+  eng: {
+    padding: abstand.s,
+    gap: abstand.s,
+  },
+  schritteEng: {
+    gap: abstand.xs,
+  },
+  markeEng: {
+    width: MARKE_ENG,
+    height: MARKE_ENG,
+    borderRadius: MARKE_ENG / 2,
+  },
+  chipsEng: {
+    paddingTop: abstand.s,
   },
   kopf: {
     flexDirection: 'row',

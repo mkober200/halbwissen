@@ -75,14 +75,23 @@ export function ziehe<T extends Ziehbar>(pool: readonly T[], a: Poolauswahl): T[
 
 export type Pools = { readonly [S in InhaltsSpiel]: readonly Ziehbar[] };
 
-/** Die Inhaltsquelle für eine Partie. Das Stechen zieht aus Schätz & Wette. */
+/** Spiele ohne eigenen Pool ziehen aus dem eines anderen (DECISIONS.md). */
+const GETEILTE_POOLS: Readonly<Record<string, InhaltsSpiel>> = {
+  stechen: 'schaetzWette',
+  glaubstDuMir: 'wahrOderUnsinn',
+};
+
+/**
+ * Die Inhaltsquelle für eine Partie. Das Stechen zieht aus Schätz & Wette, „Glaubst du mir?“
+ * aus Wahr oder Unsinn. Was eine Partie schon benutzt, ist ausgeschlossen.
+ */
 export function inhaltsQuelle(
   pools: Pools,
   gesehen: Gesehen,
   altersstufe: Altersstufe,
 ): InhaltsQuelle {
   return (wofuer, anzahl, ausgeschlossen, zufall) => {
-    const spiel = wofuer === 'stechen' ? 'schaetzWette' : wofuer;
+    const spiel = GETEILTE_POOLS[wofuer] ?? wofuer;
     const pool = (pools as Partial<Record<string, readonly Ziehbar[]>>)[spiel] ?? [];
     return ziehe(pool, { anzahl, ausgeschlossen, gesehen, altersstufe, zufall });
   };

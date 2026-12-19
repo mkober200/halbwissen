@@ -65,11 +65,38 @@ async function schritt(): Promise<void> {
       }
       return druecke('partie-weiter');
     case 'werVonUns':
+      // Ein Bildschirm: Der Name ist Stimme und Tipp zugleich.
       if (name === 'abstimmen') {
         await druecke('wette-ziel-s1');
-        await druecke('wette-abgeben');
-        await druecke('stimme-s1');
-        return druecke('abgabe');
+        return druecke('wette-abgeben');
+      }
+      return druecke('partie-weiter');
+    case 'wahrOderUnsinn':
+      if (name === 'antworten') {
+        await fireEvent.press(screen.getByLabelText('Wahr'));
+        return druecke('urteil-abgeben');
+      }
+      return druecke('partie-weiter');
+    case 'glaubstDuMir':
+      if (name === 'sprechen') return druecke('sage-unsinn');
+      if (name === 'wetten') {
+        if (screen.queryByTestId('daumen-gezeigt')) return druecke('daumen-gezeigt');
+        await fireEvent.press(screen.getByLabelText('Glaub ich'));
+        return druecke('glaube-abgeben');
+      }
+      return druecke('partie-weiter');
+    case 'handAufsHerz':
+      if (name === 'antworten') {
+        await druecke('wette-ziel-s1');
+        await fireEvent.press(screen.getByLabelText('Ja'));
+        return druecke('wette-abgeben');
+      }
+      return druecke('partie-weiter');
+    case 'wellenlaenge':
+      if (name === 'hinweis') return druecke('ziel-gesehen');
+      if (name === 'einstellen') {
+        await druecke('zeiger-rechts');
+        return druecke('zeiger-festlegen');
       }
       return druecke('partie-weiter');
     case 'innereUhr':
@@ -120,9 +147,9 @@ describe('Partie im Ein-Handy-Modus', () => {
   it('spielt eine ganze Partie mit 3 Spielern durch die Oberfläche bis zum Endstand', async () => {
     await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
     await render(<Partie />);
-    expect(screen.getByTestId('partie-runde')).toHaveTextContent('Runde 1 von 4');
+    expect(screen.getByTestId('partie-runde')).toHaveTextContent('Runde 1 von 7');
     const gesehen = new Set<string>();
-    for (let i = 0; i < 400 && usePartieStore.getState().zustand?.phase !== 'endstand'; i += 1) {
+    for (let i = 0; i < 800 && usePartieStore.getState().zustand?.phase !== 'endstand'; i += 1) {
       gesehen.add(usePartieStore.getState().zustand!.phase);
       await schritt();
     }
@@ -148,10 +175,35 @@ describe('Partie im Ein-Handy-Modus', () => {
     expect(usePartieStore.getState().zustand?.phase).toBe('endstand');
   });
 
+  it('spielt mit 4 Spielern alle Spiele, auch Hand aufs Herz', async () => {
+    const vier = [...SPIELER, { id: 's3', name: 'Dora', avatar: null }];
+    await starteEinHandyPartie({ spieler: vier, laenge: 'normal' });
+    await render(<Partie />);
+    const gespielt = new Set<string>();
+    for (let i = 0; i < 1200 && usePartieStore.getState().zustand?.phase !== 'endstand'; i += 1) {
+      const runde = usePartieStore.getState().zustand?.runde;
+      if (runde) gespielt.add(runde.id);
+      await schritt();
+    }
+    expect(usePartieStore.getState().zustand?.phase).toBe('endstand');
+    expect(gespielt).toEqual(
+      new Set([
+        'schaetzWette',
+        'werVonUns',
+        'innereUhr',
+        'wahrOderUnsinn',
+        'glaubstDuMir',
+        'handAufsHerz',
+        'wellenlaenge',
+        'finale',
+      ]),
+    );
+  });
+
   it('führt mit „Zum Start“ aus dem Endstand zurück', async () => {
     await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
     await render(<Partie />);
-    for (let i = 0; i < 400 && usePartieStore.getState().zustand?.phase !== 'endstand'; i += 1) {
+    for (let i = 0; i < 800 && usePartieStore.getState().zustand?.phase !== 'endstand'; i += 1) {
       await schritt();
     }
     await druecke('zum-start');
@@ -162,7 +214,7 @@ describe('Partie im Ein-Handy-Modus', () => {
     await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
     await render(<Partie />);
     // Bis zur ersten geheimen Eingabe vorspulen.
-    for (let i = 0; i < 20 && !screen.queryByTestId('halten-knopf'); i += 1) await schritt();
+    for (let i = 0; i < 80 && !screen.queryByTestId('halten-knopf'); i += 1) await schritt();
     expect(screen.getByText(/Gib das Handy an/)).toBeOnTheScreen();
     expect(screen.queryByTestId('eingabe-timer')).toBeNull();
   });

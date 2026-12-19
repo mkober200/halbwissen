@@ -98,13 +98,22 @@ describe('Inhalte ziehen (SPEC 17.7)', () => {
     }
   });
 
-  it('liefert als Quelle für das Stechen Schätzfragen', () => {
+  it('liefert fürs Stechen Schätzfragen und für „Glaubst du mir?“ Behauptungen', () => {
     const quelle = inhaltsQuelle(
-      { schaetzWette: [e('sw-1')], werVonUns: [e('wvu-1')], finale: [e('fin-1')] },
+      {
+        schaetzWette: [e('sw-1')],
+        werVonUns: [e('wvu-1')],
+        wahrOderUnsinn: [e('wou-1')],
+        handAufsHerz: [],
+        wellenlaenge: [],
+        finale: [e('fin-1')],
+      },
       {},
       'standard',
     );
     expect(quelle('stechen', 3, new Set(), new Zufall(1)).map((x) => x.id)).toEqual(['sw-1']);
+    expect(quelle('glaubstDuMir', 3, new Set(), new Zufall(1)).map((x) => x.id)).toEqual(['wou-1']);
+    expect(quelle('glaubstDuMir', 3, new Set(['wou-1']), new Zufall(1))).toEqual([]);
     expect(quelle('innereUhr', 3, new Set(), new Zufall(1))).toEqual([]);
   });
 });

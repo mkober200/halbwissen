@@ -1,7 +1,7 @@
 /**
- * Wer von uns …? (SPEC 6.11): geheim für jemanden stimmen und tippen, wer die meisten Stimmen
- * bekommt. Auf den Tipp setzt man 0–200 Chips (Siegerwette, DECISIONS.md).
- * Wer für wen gestimmt hat, wird nie angezeigt.
+ * Wer von uns …? (SPEC 6.11, geändert in DECISIONS.md): Jeder tippt geheim einen Namen an.
+ * Das ist seine Stimme und zugleich sein Tipp, dass diese Person die meisten Stimmen bekommt;
+ * darauf setzt er 0–200 Chips (Siegerwette). Wer für wen gestimmt hat, wird nie angezeigt.
  */
 import {
   groesste,
@@ -21,8 +21,8 @@ import { TIMER_MS } from '../../engine/timer';
 import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
 import type { WerVonUnsFrage } from './inhalt';
 
-/** Der Einsatz gilt dem Tipp. */
-export type Abgabe = { stimme: SpielerId; tipp: SpielerId; einsatz: number };
+/** Die Stimme ist zugleich der Tipp; der Einsatz gilt ihm. */
+export type Abgabe = { stimme: SpielerId; einsatz: number };
 
 export type WerVonUnsErgebnis = {
   frage: WerVonUnsFrage;
@@ -48,9 +48,9 @@ export type WerVonUnsZustand = {
 export type WerVonUnsAktion = {
   typ: 'abgabe';
   spieler: SpielerId;
+  /** Stimme und Tipp in einem. */
   stimme: SpielerId;
-  tipp: SpielerId;
-  /** 0, 50, 100, 150 oder 200 Chips auf den Tipp. */
+  /** 0, 50, 100, 150 oder 200 Chips darauf, dass diese Person vorn liegt. */
   einsatz: number;
 };
 
@@ -76,13 +76,13 @@ function aufloesen(z: WerVonUnsZustand): Schrittergebnis<WerVonUnsZustand> {
     : [];
   const richtigGetippt = z.teilnehmer.filter((id) => {
     const abgabe = z.abgaben[id];
-    return abgabe ? spitze.includes(abgabe.tipp) : false;
+    return abgabe ? spitze.includes(abgabe.stimme) : false;
   });
   const bonus = Object.fromEntries(richtigGetippt.map((id) => [id, BONUS.richtigerTipp]));
   const wetten = Object.fromEntries(
     Object.entries(z.abgaben).map(([id, a]) => [
       id,
-      a ? { auf: a.tipp, einsatz: a.einsatz } : null,
+      a ? { auf: a.stimme, einsatz: a.einsatz } : null,
     ]),
   );
   const chips = addiere(bonus, werteSiegerwetten(wetten, spitze));
@@ -113,7 +113,7 @@ export const werVonUns: Minispiel<WerVonUnsZustand, WerVonUnsAktion, WerVonUnsFr
   minSpieler: 3,
   langsam: true,
   einstieg: true,
-  geheimeSchluessel: ['abgaben', 'stimme', 'tipp'],
+  geheimeSchluessel: ['abgaben', 'stimme'],
 
   inhaltsbedarf: fragenAnzahl,
 
@@ -135,8 +135,8 @@ export const werVonUns: Minispiel<WerVonUnsZustand, WerVonUnsAktion, WerVonUnsFr
         name: 'abstimmen',
         offen: offeneSpieler(z.teilnehmer, z.abgaben),
         geheim: true,
-        // Ein Zug: erst Tipp mit Einsatz (Wetten), dann die Stimme (Abstimmen).
-        timerMs: TIMER_MS.wetten + TIMER_MS.abstimmen,
+        // Ein Bildschirm: Name antippen und Einsatz wählen (DECISIONS.md).
+        timerMs: TIMER_MS.wetten,
       };
     }
     return { name: z.schritt, offen: [], geheim: false, timerMs: null };
@@ -149,10 +149,9 @@ export const werVonUns: Minispiel<WerVonUnsZustand, WerVonUnsAktion, WerVonUnsFr
         if (!offeneSpieler(z.teilnehmer, z.abgaben).includes(aktion.spieler))
           return fehler('nicht-offen');
         // Für alle in der Runde, auch für sich selbst (SPEC 6.11).
-        if (!z.teilnehmer.includes(aktion.stimme) || !z.teilnehmer.includes(aktion.tipp))
-          return fehler('ziel-ungueltig');
+        if (!z.teilnehmer.includes(aktion.stimme)) return fehler('ziel-ungueltig');
         const grund = pruefeSiegerwette(
-          { auf: aktion.tipp, einsatz: aktion.einsatz },
+          { auf: aktion.stimme, einsatz: aktion.einsatz },
           z.teilnehmer,
           kontext.chips[aktion.spieler] ?? 0,
         );
@@ -162,11 +161,7 @@ export const werVonUns: Minispiel<WerVonUnsZustand, WerVonUnsAktion, WerVonUnsFr
             ...z,
             abgaben: {
               ...z.abgaben,
-              [aktion.spieler]: {
-                stimme: aktion.stimme,
-                tipp: aktion.tipp,
-                einsatz: aktion.einsatz,
-              },
+              [aktion.spieler]: { stimme: aktion.stimme, einsatz: aktion.einsatz },
             },
           }),
         );
@@ -196,10 +191,7 @@ export const werVonUns: Minispiel<WerVonUnsZustand, WerVonUnsAktion, WerVonUnsFr
     const abgaben = Object.fromEntries(
       Object.entries(z.abgaben)
         .filter(([id]) => id !== spieler)
-        .map(([id, abgabe]) => [
-          id,
-          abgabe && (abgabe.stimme === spieler || abgabe.tipp === spieler) ? null : abgabe,
-        ]),
+        .map(([id, abgabe]) => [id, abgabe && abgabe.stimme === spieler ? null : abgabe]),
     );
     const neu = { ...z, teilnehmer, abgaben };
     return z.schritt === 'abstimmen' ? nachAbgabe(neu) : { zustand: neu };
@@ -253,12 +245,6 @@ export const werVonUns: Minispiel<WerVonUnsZustand, WerVonUnsAktion, WerVonUnsFr
     const { einsatz } = zufallsWette(z.teilnehmer, kontext.chips[spieler] ?? 0, () =>
       zufall.zahl(),
     );
-    return {
-      typ: 'abgabe',
-      spieler,
-      stimme: zufall.waehle(ziele),
-      tipp: zufall.waehle(ziele),
-      einsatz,
-    };
+    return { typ: 'abgabe', spieler, stimme: zufall.waehle(ziele), einsatz };
   },
 };

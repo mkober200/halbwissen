@@ -147,9 +147,9 @@
       "name": "Wer von uns …?",
       "prinzip": "Wer aus der Runde passt am besten?",
       "schritt1": "Frage lesen.",
-      "schritt2": "Tipp, wer die meisten Stimmen bekommt, und setz Chips.",
-      "schritt3": "Stimm geheim für jemanden.",
-      "chips": "Richtiger Tipp +100, die Wette zahlt doppelt."
+      "schritt2": "Stimm geheim für jemanden und setz Chips auf deine Wahl.",
+      "schritt3": "Wer die meisten Stimmen bekommt, liegt vorn.",
+      "chips": "Stimme für die Spitze +100, die Wette zahlt doppelt."
     },
     "innereUhr": {
       "name": "Innere Uhr",
@@ -158,6 +158,38 @@
       "schritt2": "Start tippen, die Uhr verschwindet.",
       "schritt3": "Stopp tippen, wenn die Zeit um ist.",
       "chips": "Am nächsten dran +150, richtige Wette zahlt doppelt."
+    },
+    "wahrOderUnsinn": {
+      "name": "Wahr oder Unsinn",
+      "prinzip": "Wahr oder falsch? Und wie sicher bist du?",
+      "schritt1": "Behauptung lesen.",
+      "schritt2": "Wahr oder Unsinn tippen.",
+      "schritt3": "0 bis 3 Sicherheits-Chips setzen.",
+      "chips": "Richtig: Einsatz × 50 gewonnen. Falsch: Einsatz × 50 verloren."
+    },
+    "glaubstDuMir": {
+      "name": "Glaubst du mir?",
+      "prinzip": "Einer kennt die Wahrheit. Sagt er sie auch?",
+      "schritt1": "Der Sprecher sieht geheim, ob eine Behauptung stimmt.",
+      "schritt2": "Er sagt laut „Stimmt“ oder „Unsinn“, ehrlich oder gelogen.",
+      "schritt3": "Alle anderen wetten: Glaubst du ihm?",
+      "chips": "Richtige Wette zahlt doppelt. Sprecher +50 pro reingelegtem Spieler."
+    },
+    "handAufsHerz": {
+      "name": "Hand aufs Herz",
+      "prinzip": "Wie viele von euch haben das schon mal gemacht?",
+      "schritt1": "Frage lesen, Chips auf den Genauesten setzen.",
+      "schritt2": "Geheim Ja oder Nein tippen.",
+      "schritt3": "Schätzen, wie viele Ja sagen, dich mitgezählt.",
+      "chips": "Genau richtig +150, um eins daneben +50, richtige Wette zahlt doppelt."
+    },
+    "wellenlaenge": {
+      "name": "Wellenlänge",
+      "prinzip": "Ein Hinweis, alle stellen den Zeiger ein.",
+      "schritt1": "Ein Spieler sieht das Ziel auf der Skala.",
+      "schritt2": "Er gibt einen einzigen Begriff als Hinweis.",
+      "schritt3": "Die anderen stellen den Zeiger ein.",
+      "chips": "Je näher am Ziel, desto mehr, für Rater und Hinweisgeber."
     },
     "finale": {
       "name": "Alles auf eine Karte",
@@ -328,15 +360,14 @@
   },
   "werVonUns": {
     "stimme": "Deine Stimme: Wer passt am besten?",
-    "tipp": "Wer bekommt die meisten Stimmen?",
-    "abgeben": "Abgeben",
     "stimmenBeschriftung_one": "{{name}}: {{count}} Stimme",
     "stimmenBeschriftung_other": "{{name}}: {{count}} Stimmen",
-    "richtigGetippt": "Richtig getippt: {{namen}}",
-    "niemandRichtig": "Niemand hat richtig getippt.",
-    "einsatzGesetzt": "{{betrag}} Chips auf den Tipp",
-    "weiterZurStimme": "Weiter zu deiner Stimme",
-    "deinTippOhne": "Dein Tipp: {{name}}, ohne Einsatz"
+    "richtigGetippt": "Für die Spitze gestimmt: {{namen}}",
+    "niemandRichtig": "Niemand hat für die Spitze gestimmt.",
+    "einsatzGesetzt": "{{betrag}} Chips gesetzt",
+    "einsatzFrage": "Wie viel setzt du auf deine Wahl?",
+    "abgebenMit": "Stimme für {{name}}, {{betrag}} Chips",
+    "abgebenOhne": "Stimme für {{name}}, ohne Einsatz"
   },
   "innereUhr": {
     "durchgang": "Durchgang {{nummer}} von {{anzahl}}",
@@ -391,5 +422,83 @@
     "hatGesetzt": "{{betrag}} auf {{name}}",
     "deinTipp": "Dein Tipp: {{betrag}} auf {{name}}",
     "deinStand": "Du hast {{betrag}} Chips"
+  },
+  "wahrOderUnsinn": {
+    "behauptungVon": "Behauptung {{nummer}} von {{anzahl}}",
+    "urteilFrage": "Wahr oder Unsinn?",
+    "wahr": "Wahr",
+    "unsinn": "Unsinn",
+    "sicherheit": "Wie sicher bist du?",
+    "sicherheitRegel": "Richtig: +{{betrag}} Chips. Falsch: −{{betrag}} Chips.",
+    "sicherheitNull": "Bei 0 riskierst du nichts und gewinnst nichts.",
+    "erstUrteil": "Tipp erst Wahr oder Unsinn an.",
+    "festlegen": "{{urteil}}, Sicherheit {{sicherheit}}",
+    "aufloesungWahr": "Wahr!",
+    "aufloesungUnsinn": "Unsinn!",
+    "richtig": "{{name}} lag richtig.",
+    "falsch": "{{name}} lag daneben.",
+    "keinUrteil": "{{name}} hat nichts getippt.",
+    "urteilBeschriftung": "{{urteil}} mit Sicherheit {{sicherheit}}"
+  },
+  "glaubstDuMir": {
+    "sprecherVon": "Sprecher {{nummer}} von {{anzahl}}",
+    "loesungWahr": "Die Behauptung stimmt.",
+    "loesungUnsinn": "Die Behauptung ist Unsinn.",
+    "nurDu": "Nur du siehst die Lösung. Ob du ehrlich bist, entscheidest du.",
+    "wasSagst": "Was sagst du gleich laut?",
+    "sagStimmt": "Ich sage: Stimmt",
+    "sagUnsinn": "Ich sage: Unsinn",
+    "aussageStimmt": "Stimmt",
+    "aussageUnsinn": "Unsinn",
+    "ansage": "{{name}}, lies die Behauptung laut vor und sag dann überzeugend: „{{aussage}}“.",
+    "daumen": "Alle anderen: Auf 3, 2, 1 zeigt ihr gleichzeitig Daumen hoch für „Glaub ich“ oder Daumen runter für „Glaub ich nicht“.",
+    "daumenGezeigt": "Daumen gezeigt, jetzt setzen",
+    "glaubstDu": "Glaubst du {{name}}?",
+    "glaubIch": "Glaub ich",
+    "glaubIchNicht": "Glaub ich nicht",
+    "wieDeinDaumen": "Tipp an, was dein Daumen gezeigt hat.",
+    "erstWahl": "Tipp erst an, ob du glaubst.",
+    "setzenMit": "{{wahl}}, {{betrag}} Chips",
+    "setzenOhne": "{{wahl}}, ohne Einsatz",
+    "ehrlich": "{{name}} hat die Wahrheit gesagt.",
+    "gelogen": "{{name}} hat gelogen.",
+    "reingelegt_one": "{{name}} hat {{count}} Person reingelegt.",
+    "reingelegt_other": "{{name}} hat {{count}} Leute reingelegt.",
+    "niemandReingelegt": "Niemand ist auf {{name}} reingefallen."
+  },
+  "handAufsHerz": {
+    "wetteFrage": "Wer schätzt am genauesten?",
+    "undDu": "Und du?",
+    "ja": "Ja",
+    "nein": "Nein",
+    "wieViele": "Wie viele sagen Ja?",
+    "weniger": "Eins weniger",
+    "mehr": "Eins mehr",
+    "schaetzungBeschriftung": "Deine Schätzung: {{zahl}}",
+    "erstAntwort": "Erst Ja oder Nein antippen",
+    "abgebenMit": "Abgeben, {{betrag}} Chips auf {{name}}",
+    "abgebenOhne": "Abgeben, ohne Wette",
+    "jaAnzahl_one": "{{count}} von {{gesamt}} hat Ja gesagt.",
+    "jaAnzahl_other": "{{count}} von {{gesamt}} haben Ja gesagt.",
+    "schaetzte": "schätzt {{zahl}}",
+    "genauester": "Am genauesten: {{namen}}"
+  },
+  "wellenlaenge": {
+    "skalaVon": "Skala {{nummer}} von {{anzahl}}",
+    "nurDu": "Nur du siehst das Ziel.",
+    "hinweisRegel": "Sag gleich laut genau einen Begriff, der hier liegt. Keine Zahlen, keine Wörter von der Skala, keine Mitspieler.",
+    "verstanden": "Verstanden, Ziel verstecken",
+    "gruppe": "{{name}} gibt den Hinweis. Einigt euch und stellt den Zeiger gemeinsam ein.",
+    "zeigerBeschriftung": "Zeiger zwischen {{links}} und {{rechts}}",
+    "weiterLinks": "Weiter nach links",
+    "weiterRechts": "Weiter nach rechts",
+    "festlegen": "Zeiger festlegen",
+    "ziel": "Ziel",
+    "zeiger": "Euer Zeiger",
+    "abstand": "{{abstand}} von 100 daneben",
+    "links": "Links",
+    "rechts": "Rechts",
+    "treffer": "Volltreffer!",
+    "keineChips": "Zu weit weg, diesmal keine Chips."
   }
 }

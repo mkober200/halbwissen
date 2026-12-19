@@ -1,0 +1,257 @@
+/**
+ * Glaubst du mir? (DECISIONS.md, ersetzt SPEC 6.10): Der Sprecher sieht geheim, ob eine
+ * Behauptung stimmt, und sagt laut „Stimmt“ oder „Unsinn“, ehrlich oder gelogen. Alle anderen
+ * wetten „Glaub ich“ oder „Glaub ich nicht“ mit 0–200 Chips. Richtige Wette zahlt doppelt,
+ * der Sprecher bekommt +50 pro reingelegtem Spieler. 3 Sprecher pro Auftritt.
+ */
+import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
+import { BONUS, WETT_STUFEN, wettErgebnis } from '../../engine/scoring';
+import { TIMER_MS } from '../../engine/timer';
+import { type ChipAenderung, erfolg, fehler, type SpielerId } from '../../engine/typen';
+import type { Behauptung } from '../wahrOderUnsinn/inhalt';
+
+/** Eine Wette auf den Sprecher. null = keine Eingabe (SPEC 4.7). */
+export type Glaube = { glaube: boolean; einsatz: number };
+
+export type GlaubstDuMirErgebnis = {
+  sprecher: SpielerId;
+  behauptung: Behauptung;
+  /** Was der Sprecher gesagt hat: true = „Stimmt“. */
+  aussage: boolean;
+  wetten: Record<SpielerId, Glaube | null>;
+  /** Wer falsch lag und dem Sprecher +50 bringt. */
+  reingelegt: SpielerId[];
+  chips: ChipAenderung;
+};
+
+export type GlaubstDuMirZustand = {
+  teilnehmer: SpielerId[];
+  /** Je Sprecher eine Behauptung, in dieser Reihenfolge. */
+  runden: { sprecher: SpielerId; behauptung: Behauptung }[];
+  index: number;
+  schritt: 'sprechen' | 'wetten' | 'aufloesung' | 'fertig';
+  /** Was der Sprecher sagt, sobald er sich entschieden hat. */
+  aussage: boolean | null;
+  wetten: Record<SpielerId, Glaube | null>;
+  ergebnisse: GlaubstDuMirErgebnis[];
+};
+
+export type GlaubstDuMirAktion =
+  /** Der Sprecher legt fest, was er laut sagt: true = „Stimmt“. */
+  | { typ: 'aussage'; spieler: SpielerId; stimmt: boolean }
+  | { typ: 'wette'; spieler: SpielerId; glaube: boolean; einsatz: number };
+
+/** Höchstens so viele Sprecher pro Auftritt (DECISIONS.md). */
+export const SPRECHER_PRO_AUFTRITT = 3;
+
+function runde(z: GlaubstDuMirZustand) {
+  return z.runden[z.index];
+}
+
+function wettende(z: GlaubstDuMirZustand): SpielerId[] {
+  const sprecher = runde(z)?.sprecher;
+  return z.teilnehmer.filter((id) => id !== sprecher);
+}
+
+function offen(z: GlaubstDuMirZustand): SpielerId[] {
+  const r = runde(z);
+  if (!r) return [];
+  if (z.schritt === 'sprechen') return [r.sprecher];
+  if (z.schritt === 'wetten') return wettende(z).filter((id) => !(id in z.wetten));
+  return [];
+}
+
+/** Ab der Runde `ab` die nächste, deren Sprecher noch dabei ist. */
+function naechste(z: GlaubstDuMirZustand, ab: number): GlaubstDuMirZustand {
+  let index = ab;
+  while (index < z.runden.length && !z.teilnehmer.includes(z.runden[index]!.sprecher)) index += 1;
+  const basis = { ...z, index, aussage: null, wetten: {} };
+  return index >= z.runden.length
+    ? { ...basis, schritt: 'fertig' }
+    : { ...basis, schritt: 'sprechen' };
+}
+
+function aufloesen(z: GlaubstDuMirZustand): Schrittergebnis<GlaubstDuMirZustand> {
+  const r = runde(z);
+  if (!r || z.aussage === null) return { zustand: naechste(z, z.index + 1) };
+  // Wer dem Sprecher glaubt, liegt richtig, wenn er die Wahrheit gesagt hat.
+  const ehrlich = z.aussage === r.behauptung.wahr;
+  const chips: Record<SpielerId, number> = {};
+  const reingelegt: SpielerId[] = [];
+  for (const [id, wette] of Object.entries(z.wetten)) {
+    if (!wette) continue;
+    const richtig = wette.glaube === ehrlich;
+    if (!richtig) reingelegt.push(id);
+    if (wette.einsatz > 0) chips[id] = wettErgebnis(wette.einsatz, richtig);
+  }
+  if (reingelegt.length > 0) {
+    chips[r.sprecher] = reingelegt.length * BONUS.sprecherProReingelegtem;
+  }
+  const ergebnis: GlaubstDuMirErgebnis = {
+    sprecher: r.sprecher,
+    behauptung: r.behauptung,
+    aussage: z.aussage,
+    wetten: z.wetten,
+    reingelegt,
+    chips,
+  };
+  return {
+    zustand: { ...z, schritt: 'aufloesung', ergebnisse: [...z.ergebnisse, ergebnis] },
+    chips,
+  };
+}
+
+function nachWette(z: GlaubstDuMirZustand): Schrittergebnis<GlaubstDuMirZustand> {
+  return offen(z).length > 0 ? { zustand: z } : aufloesen(z);
+}
+
+export const glaubstDuMir: Minispiel<GlaubstDuMirZustand, GlaubstDuMirAktion, Behauptung> = {
+  id: 'glaubstDuMir',
+  saeule: 'bluff',
+  minSpieler: 3,
+  langsam: false,
+  einstieg: false,
+  geheimeSchluessel: ['runden', 'wahr', 'erklaerung'],
+
+  inhaltsbedarf: () => SPRECHER_PRO_AUFTRITT,
+
+  start(kontext, inhalte, zufall) {
+    const teilnehmer = kontext.spieler.map((s) => s.id);
+    const sprecher = zufall.mischen(teilnehmer).slice(0, SPRECHER_PRO_AUFTRITT);
+    const runden = sprecher
+      .slice(0, inhalte.length)
+      .map((id, i) => ({ sprecher: id, behauptung: inhalte[i] as Behauptung }));
+    return naechste(
+      {
+        teilnehmer,
+        runden,
+        index: 0,
+        schritt: 'sprechen',
+        aussage: null,
+        wetten: {},
+        ergebnisse: [],
+      },
+      0,
+    );
+  },
+
+  schritt(z): Schritt {
+    if (z.schritt === 'sprechen') {
+      return { name: 'sprechen', offen: offen(z), geheim: true, timerMs: TIMER_MS.sprecher };
+    }
+    if (z.schritt === 'wetten') {
+      // Im Ein-Handy-Modus zeigen alle zuerst gleichzeitig den Daumen, dann tippt jeder offen.
+      return { name: 'wetten', offen: offen(z), geheim: false, timerMs: TIMER_MS.wetten };
+    }
+    return { name: z.schritt, offen: [], geheim: false, timerMs: null };
+  },
+
+  reduce(z, aktion, kontext) {
+    switch (aktion.typ) {
+      case 'aussage': {
+        if (z.schritt !== 'sprechen') return fehler('falscher-schritt');
+        if (!offen(z).includes(aktion.spieler)) return fehler('nicht-offen');
+        return erfolg({ zustand: { ...z, schritt: 'wetten', aussage: aktion.stimmt } });
+      }
+      case 'wette': {
+        if (z.schritt !== 'wetten') return fehler('falscher-schritt');
+        if (!offen(z).includes(aktion.spieler)) return fehler('nicht-offen');
+        if (!(WETT_STUFEN as readonly number[]).includes(aktion.einsatz))
+          return fehler('einsatz-ungueltig');
+        if (aktion.einsatz > (kontext.chips[aktion.spieler] ?? 0)) return fehler('zu-wenig-chips');
+        const wette: Glaube = { glaube: aktion.glaube, einsatz: aktion.einsatz };
+        return erfolg(nachWette({ ...z, wetten: { ...z.wetten, [aktion.spieler]: wette } }));
+      }
+      case 'zeitAbgelaufen': {
+        if (!offen(z).includes(aktion.spieler)) return fehler('nicht-offen');
+        // Ohne Entscheidung sagt der Sprecher die Wahrheit (DECISIONS.md).
+        if (z.schritt === 'sprechen') {
+          const wahr = runde(z)?.behauptung.wahr ?? true;
+          return erfolg({ zustand: { ...z, schritt: 'wetten', aussage: wahr } });
+        }
+        return erfolg(nachWette({ ...z, wetten: { ...z.wetten, [aktion.spieler]: null } }));
+      }
+      case 'weiter': {
+        if (z.schritt !== 'aufloesung') return fehler('falscher-schritt');
+        return erfolg({ zustand: naechste(z, z.index + 1) });
+      }
+      default:
+        return fehler('unbekannte-aktion');
+    }
+  },
+
+  spielerEntfernt(z, spieler) {
+    const teilnehmer = z.teilnehmer.filter((id) => id !== spieler);
+    const wetten = Object.fromEntries(Object.entries(z.wetten).filter(([id]) => id !== spieler));
+    const neu: GlaubstDuMirZustand = { ...z, teilnehmer, wetten };
+    if (z.schritt === 'sprechen' || z.schritt === 'wetten') {
+      // Ohne Sprecher fällt seine Runde weg.
+      if (runde(z)?.sprecher === spieler) return { zustand: naechste(neu, z.index + 1) };
+      if (z.schritt === 'wetten') return nachWette(neu);
+    }
+    return { zustand: neu };
+  },
+
+  fertig: (z) => z.schritt === 'fertig',
+
+  statistik(z) {
+    const werte: Record<SpielerId, Record<string, number>> = {};
+    const plus = (id: SpielerId, schluessel: string, betrag: number) => {
+      werte[id] = { ...werte[id], [schluessel]: (werte[id]?.[schluessel] ?? 0) + betrag };
+    };
+    for (const e of z.ergebnisse) {
+      plus(e.sprecher, 'reingelegt', e.reingelegt.length);
+      for (const [id, wette] of Object.entries(e.wetten)) {
+        if (!wette) continue;
+        if (!e.reingelegt.includes(id)) plus(id, 'richtigerTipp', 1);
+        plus(id, 'einsatzSumme', wette.einsatz);
+      }
+    }
+    return werte;
+  },
+
+  oeffentlich(z) {
+    const r = runde(z);
+    const letztes = z.ergebnisse[z.ergebnisse.length - 1];
+    return {
+      schritt: z.schritt,
+      index: z.index,
+      anzahl: z.runden.length,
+      sprecher: r?.sprecher ?? null,
+      // Die Behauptung liest der Sprecher laut vor; ob sie stimmt, bleibt geheim.
+      behauptung: r ? { id: r.behauptung.id, text: r.behauptung.behauptung } : null,
+      // Was er gesagt hat, haben alle gehört.
+      gesagt: z.schritt === 'wetten' || z.schritt === 'aufloesung' ? z.aussage : null,
+      offen: offen(z),
+      ergebnis:
+        z.schritt === 'aufloesung' && letztes
+          ? {
+              stimmt: letztes.behauptung.wahr,
+              begruendung: letztes.behauptung.erklaerung,
+              reingelegt: letztes.reingelegt,
+              chips: letztes.chips,
+            }
+          : undefined,
+    };
+  },
+
+  privat(z, spieler) {
+    const r = runde(z);
+    // Nur der Sprecher sieht die Lösung, solange er dran ist.
+    if (r && r.sprecher === spieler && z.schritt === 'sprechen') {
+      return { loesung: r.behauptung.wahr, begruendung: r.behauptung.erklaerung };
+    }
+    return {};
+  },
+
+  zufallsAktion(z, kontext, zufall) {
+    const spieler = offen(z)[0];
+    if (!spieler) return { typ: 'weiter' };
+    if (zufall.zahl() < 0.06) return { typ: 'zeitAbgelaufen', spieler };
+    if (z.schritt === 'sprechen') return { typ: 'aussage', spieler, stimmt: zufall.zahl() < 0.5 };
+    const stufe = WETT_STUFEN[zufall.ganz(WETT_STUFEN.length)] ?? 0;
+    // Manchmal ungültig: mehr, als er hat.
+    const einsatz = zufall.zahl() < 0.03 ? 75 : stufe <= (kontext.chips[spieler] ?? 0) ? stufe : 0;
+    return { typ: 'wette', spieler, glaube: zufall.zahl() < 0.5, einsatz };
+  },
+};

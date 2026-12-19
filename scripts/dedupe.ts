@@ -10,11 +10,21 @@ import { join } from 'node:path';
 import { findeDubletten, type Vergleichbar } from '../src/content/dubletten';
 import { INHALT, leseInhaltsdateien } from './inhaltsdateien';
 
-type Roh = { id?: unknown; spiel?: unknown; frage?: unknown; thema?: unknown };
+type Roh = {
+  id?: unknown;
+  spiel?: unknown;
+  frage?: unknown;
+  thema?: unknown;
+  behauptung?: unknown;
+  pol_links?: unknown;
+  pol_rechts?: unknown;
+};
 
 /** Der Text, den die Spieler sehen. */
 function textVon(eintrag: Roh): string {
-  return [eintrag.thema, eintrag.frage].filter((t) => typeof t === 'string').join(' ');
+  return [eintrag.thema, eintrag.frage, eintrag.behauptung, eintrag.pol_links, eintrag.pol_rechts]
+    .filter((t) => typeof t === 'string')
+    .join(' ');
 }
 
 const entfernen = process.argv.includes('--entfernen');

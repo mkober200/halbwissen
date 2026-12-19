@@ -46,8 +46,17 @@ export function testInhalte(): InhaltsQuelle {
           antwort: zufall.ganz(20),
           einheit: 'Stück',
         } as MitId);
-      } else if (wofuer === 'werVonUns') {
+      } else if (wofuer === 'werVonUns' || wofuer === 'handAufsHerz') {
         liste.push({ id, frage: 'Wer würde am ehesten testen?' } as MitId);
+      } else if (wofuer === 'wahrOderUnsinn' || wofuer === 'glaubstDuMir') {
+        liste.push({
+          id,
+          behauptung: 'Tests finden alle Fehler.',
+          wahr: zufall.zahl() < 0.5,
+          erklaerung: 'Weil es so ist.',
+        } as MitId);
+      } else if (wofuer === 'wellenlaenge') {
+        liste.push({ id, pol_links: 'kalt', pol_rechts: 'heiß' } as MitId);
       } else if (wofuer === 'finale') {
         liste.push({
           id,

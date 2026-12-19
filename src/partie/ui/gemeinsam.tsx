@@ -174,18 +174,19 @@ export function FrageKopf({
   /** Kleinere Frage, damit darunter noch die Wette auf den Bildschirm passt. */
   kompakt?: boolean;
 }) {
+  // Auf kleinen Handys immer die kleinere Frage ohne Nebenzeilen, damit nichts scrollt.
   const kurz = useKurzerBildschirm();
   return (
     <View style={styles.frage}>
-      {oben && !(kompakt && kurz) ? (
+      {oben && !kurz ? (
         <Schrift art="etikett" gedaempft>
           {oben}
         </Schrift>
       ) : null}
-      <Schrift art={kompakt ? 'ueberschrift' : 'prinzip'} accessibilityRole="header">
+      <Schrift art={kompakt || kurz ? 'ueberschrift' : 'prinzip'} accessibilityRole="header">
         {frage}
       </Schrift>
-      {unten ? <Schrift gedaempft>{unten}</Schrift> : null}
+      {unten && !kurz ? <Schrift gedaempft>{unten}</Schrift> : null}
     </View>
   );
 }
@@ -208,15 +209,15 @@ type WahlProps = {
  * Wie viele Spalten die Spieler-Kacheln bekommen: wenige Spieler groß untereinander, viele
  * kleiner nebeneinander, damit nie gescrollt werden muss (DECISIONS.md).
  */
-export function spaltenFuer(anzahl: number, kurz: boolean): 1 | 2 | 3 {
+export function spaltenFuer(anzahl: number, kurz: boolean): 1 | 2 | 3 | 4 {
   if (anzahl <= 3) return 1;
-  if (anzahl <= 4) return kurz ? 2 : 1;
   if (anzahl <= 8) return 2;
-  return 3;
+  if (anzahl <= 9 || !kurz) return 3;
+  return 4;
 }
 
-const SPALTEN_BREITE = { 1: '100%', 2: '50%', 3: '33.333%' } as const;
-const SPALTEN_AVATAR = { 1: 40, 2: 32, 3: 28 } as const;
+const SPALTEN_BREITE = { 1: '100%', 2: '50%', 3: '33.333%', 4: '25%' } as const;
+const SPALTEN_AVATAR = { 1: 40, 2: 32, 3: 28, 4: 22 } as const;
 
 /** Einen Spieler wählen, als Kacheln mit Avatar (Abstimmen, Wetten). */
 export function SpielerWahl({
@@ -255,6 +256,7 @@ export function SpielerWahl({
             style={[
               styles.kachel,
               raster && spalten > 1 && styles.klein,
+              spalten === 4 && styles.winzig,
               {
                 borderColor: aktiv ? farben.text : farben.linien,
                 backgroundColor: farben.flaeche,
@@ -313,5 +315,6 @@ const styles = StyleSheet.create({
   raster: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -abstand.xs },
   zelle: { padding: abstand.xs },
   klein: { minHeight: TIPPFLAECHE_MIN, gap: abstand.s, paddingHorizontal: abstand.s },
+  winzig: { gap: abstand.xs, paddingHorizontal: abstand.xs },
   aus: { opacity: 0.4 },
 });
