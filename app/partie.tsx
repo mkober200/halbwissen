@@ -21,7 +21,7 @@ import { SpielkartenAnsicht } from '@/partie/ui/SpielkartenAnsicht';
 import { StechenAnsicht } from '@/partie/ui/StechenAnsicht';
 import { Zwischenstand } from '@/partie/ui/Zwischenstand';
 import { Schrift } from '@/ui/Schrift';
-import { SYMBOL_GEWICHT, symbol } from '@/ui/symbole';
+import { SYMBOL_GEWICHT, spielSymbol, symbol } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
 import { abstand, TIPPFLAECHE_MIN } from '@/ui/tokens';
 
@@ -164,14 +164,21 @@ function Rahmen({
           ? t('partie.finale')
           : t('partie.rundeVon', { nummer: z.rundeIndex + 1, anzahl: z.plan.length });
   const spielkarte = z.phase === 'spielkarte' && plan;
+  const SpielSymbol =
+    plan && (z.phase === 'spiel' || z.phase === 'spielkarte') ? spielSymbol[plan.id] : null;
 
   return (
     <SafeAreaView style={[styles.wurzel, { backgroundColor: farben.hintergrund }]} testID="partie">
       <View style={styles.kopf}>
         <View style={styles.titel} accessible accessibilityRole="header">
-          <Schrift art="textFett" testID="partie-runde">
-            {titel}
-          </Schrift>
+          <View style={styles.titelZeile}>
+            {SpielSymbol ? (
+              <SpielSymbol size={20} color={farben.text} weight={SYMBOL_GEWICHT} />
+            ) : null}
+            <Schrift art="textFett" testID="partie-runde">
+              {titel}
+            </Schrift>
+          </View>
           {z.pausiert ? (
             <Schrift art="klein" farbe={farben.akzent} testID="partie-pausiert">
               {t('partie.pausiert')}
@@ -237,6 +244,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   titel: { flex: 1 },
+  titelZeile: { flexDirection: 'row', alignItems: 'center', gap: abstand.xs },
   symbolKnopf: {
     width: TIPPFLAECHE_MIN,
     height: TIPPFLAECHE_MIN,

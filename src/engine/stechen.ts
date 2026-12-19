@@ -26,7 +26,7 @@ export type StechenZustand = {
   schritt: 'gegen' | 'schaetzen' | 'aufloesung' | 'fertig';
   schaetzungen: Record<SpielerId, number | null>;
   runden: StechenRunde[];
-  /** null, wenn keine Frage mehr da ist: dann teilen sie sich Platz 1. */
+  /** null, wenn keine Frage mehr da ist: dann entscheiden die Chips vor dem Finale, sonst das Los. */
   sieger: SpielerId | null;
 };
 

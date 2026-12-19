@@ -264,7 +264,13 @@ function zumEndstand(z: PartieZustand, sieger: SpielerId | null): PartieZustand 
     ...z,
     phase: 'endstand',
     pausiert: false,
-    endstand: rangliste(z.spieler, z.chipsVorFinale, sieger),
+    // Das Los mit dem Zufall der Partie: deterministisch und für alle gleich (SPEC 3.5).
+    endstand: rangliste(
+      z.spieler,
+      z.chipsVorFinale,
+      sieger,
+      new Zufall(z.zufall).mischen(z.spieler.map((s) => s.id)),
+    ),
   };
 }
 

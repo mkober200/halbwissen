@@ -1,16 +1,23 @@
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import type { PartieZustand } from '@/engine/partie';
-import { Avatar } from '@/ui/Avatar';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { symbol } from '@/ui/symbole';
 import { abstand } from '@/ui/tokens';
 import { spielerMitId } from './gemeinsam';
+import { Podium, PODIUM_ABLAUF } from './Podium';
 import { Rangliste } from './Rangliste';
 
-/** Endstand (SPEC 4.5): Sieger groß, Rangliste, „Revanche“ und „Zum Start“. */
+/** Unter dem Podium stehen Platz 4 und 5 als kleine Karten, der Rest per Knopf (DECISIONS.md). */
+const UNTER_DEM_PODIUM = 2;
+
+/**
+ * Endstand (SPEC 4.5) mit Siegerehrung (DECISIONS.md): Podium mit Platz 3, 2 und 1, dann der
+ * Sieger groß, darunter die übrigen Plätze. „Revanche“ und „Zum Start“ sind immer da.
+ */
 export function Endstand({
   zustand: z,
   onRevanche,
@@ -21,53 +28,58 @@ export function Endstand({
   onZumStart: () => void;
 }) {
   const { t } = useTranslation();
-  const plaetze = z.endstand ?? [];
-  const sieger = plaetze
-    .filter((p) => p.platz === 1)
-    .map((p) => spielerMitId(z.spieler, p.spieler));
+  const [stufe, setStufe] = useState(0);
+  const [alle, setAlle] = useState(false);
+  const meldeStufe = useCallback((neu: number) => setStufe(neu), []);
+
+  const plaetze = [...(z.endstand ?? [])]
+    .sort((a, b) => a.platz - b.platz)
+    .map((p) => ({ spieler: spielerMitId(z.spieler, p.spieler), platz: p.platz }));
+  // Jeder Platz ist genau einmal vergeben (DECISIONS.md „Keine geteilten Plätze“).
+  const sieger = plaetze[0]?.spieler;
+  const podium = plaetze.slice(0, 3);
+  const rest = plaetze.slice(3);
+  const gezeigt = alle ? rest : rest.slice(0, UNTER_DEM_PODIUM);
+  // Erst wenn der Turm von Platz 1 steht, wird der Sieger genannt.
+  const fertig = stufe >= PODIUM_ABLAUF.length;
+
   return (
     <View style={styles.block} testID="endstand">
-      <Schrift art="etikett" gedaempft>
-        {t('partie.endstand')}
-      </Schrift>
-      <View style={styles.sieger}>
-        <View style={styles.avatare}>
-          {sieger.map((s) => (
-            <Avatar key={s.id} wahl={s.avatar} groesse={sieger.length > 1 ? 88 : 120} />
-          ))}
-        </View>
+      <Podium eintraege={podium} onStufe={meldeStufe} />
+      {fertig ? (
         <Schrift art="titel" mittig accessibilityRole="header" testID="sieger">
-          {sieger.length > 1
-            ? t('partie.geteilterSieg', { namen: sieger.map((s) => s.name).join(' & ') })
-            : t('partie.gewinnt', { name: sieger[0]?.name ?? '' })}
+          {t('partie.gewinnt', { name: sieger?.name ?? '' })}
         </Schrift>
+      ) : null}
+      {fertig && gezeigt.length > 0 ? <Rangliste eintraege={gezeigt} /> : null}
+      {fertig && rest.length > UNTER_DEM_PODIUM ? (
+        <Knopf
+          art="text"
+          titel={alle ? t('podium.weniger') : t('podium.ganzeRangliste')}
+          onPress={() => setAlle(!alle)}
+          testID="ganze-rangliste"
+        />
+      ) : null}
+      <View style={styles.knoepfe}>
+        <Knopf
+          titel={t('partie.revanche')}
+          symbol={symbol.revanche}
+          onPress={onRevanche}
+          testID="revanche"
+        />
+        <Knopf
+          art="zweit"
+          titel={t('partie.zumStart')}
+          symbol={symbol.zumStart}
+          onPress={onZumStart}
+          testID="zum-start"
+        />
       </View>
-      <Rangliste
-        eintraege={plaetze.map((p) => ({
-          spieler: spielerMitId(z.spieler, p.spieler),
-          platz: p.platz,
-        }))}
-        hervorheben={new Set(sieger.map((s) => s.id))}
-      />
-      <Knopf
-        titel={t('partie.revanche')}
-        symbol={symbol.revanche}
-        onPress={onRevanche}
-        testID="revanche"
-      />
-      <Knopf
-        art="zweit"
-        titel={t('partie.zumStart')}
-        symbol={symbol.zumStart}
-        onPress={onZumStart}
-        testID="zum-start"
-      />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   block: { gap: abstand.m },
-  sieger: { alignItems: 'center', gap: abstand.m, paddingVertical: abstand.m },
-  avatare: { flexDirection: 'row', gap: abstand.m },
+  knoepfe: { gap: abstand.s, marginTop: abstand.s },
 });

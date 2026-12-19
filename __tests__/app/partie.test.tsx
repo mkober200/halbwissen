@@ -131,7 +131,10 @@ describe('Partie im Ein-Handy-Modus', () => {
       expect.objectContaining(new Set(['spielkarte', 'spiel', 'zwischenstand'])),
     );
     expect(screen.getByTestId('endstand')).toBeOnTheScreen();
-    expect(screen.getByTestId('sieger')).toHaveTextContent(/gewinnt|Geteilter Sieg/);
+    // Die Siegerehrung deckt den Sieger erst nach Platz 3 und 2 auf; ein Tipp zeigt alles.
+    expect(screen.queryByTestId('sieger')).toBeNull();
+    await druecke('podium');
+    expect(screen.getByTestId('sieger')).toHaveTextContent(/gewinnt/);
 
     await druecke('revanche');
     await act(async () => {

@@ -535,3 +535,21 @@ Format pro Eintrag:
 - **Betrifft:** SPEC 16; ergänzt „30 Sekunden zum Wetten, Wett-Bildschirm ohne Scrollen“
 - **Entscheidung:** Beim Wetten und Abstimmen stehen bis 3 Spieler (auf großen Handys bis 4) groß untereinander, bis 8 Spieler in zwei Spalten und ab 9 in drei Spalten mit kleineren Avataren.
 - **Begründung:** Wunsch des Nutzers: Die Darstellung soll sich immer an die Zahl der Spieler anpassen.
+
+## 2026-12-19 · Podium mit Chiptürmen
+
+- **Betrifft:** DECISIONS „Siegerehrung mit Podium“, SPEC 4.5
+- **Entscheidung:** Das Podium zeigt drei Türme aus gestapelten Chips in Rot und Schwarz: Platz 2 links, Platz 1 in der Mitte, Platz 3 rechts. Der Turm von Platz 1 ist am höchsten, der von Platz 3 am niedrigsten. Jeder Turm baut sich Chip für Chip von unten nach oben auf. Steht er, erscheint das Schild mit der Platzzahl und den Chips, die der Spieler am Ende hat. Danach springt die Figur (Avatar und Name) mit einem Dreh auf den Turm, bei Platz 1 kommt zuletzt die Krone. Ablauf: nach 0,6 s Platz 3, nach 3,2 s Platz 2, nach 7 s Platz 1 mit Chipregen, nach 9,2 s „… gewinnt!“ und Platz 4 und 5. „Endstand“ steht nur einmal oben in der Kopfzeile. Ab 6 Spielern zeigt „Ganze Rangliste“ alle weiteren Plätze. Ein Tipp aufs Podium zeigt sofort alles. „Revanche“ und „Zum Start“ sind die ganze Zeit da. Bei „Bewegung reduzieren“ werden Türme und Figuren nur eingeblendet.
+- **Begründung:** Wunsch des Nutzers: Chips hoch gestapelt, Platz 1, 2, 3 auf dem Turm und die Chips der ersten drei.
+
+## 2026-12-19 · Keine geteilten Plätze
+
+- **Betrifft:** SPEC 4.5; ändert „Stechen statt geteiltem Sieg“, „Partie beenden während des Stechens“ und „Partie beenden führt immer direkt zum Endstand“
+- **Entscheidung:** Jeder Platz wird genau einmal vergeben, es gibt nie zwei erste Plätze. Bei gleichem Chipstand entscheidet der Reihe nach: der Sieger des Stechens, dann wer vor dem Finale mehr Chips hatte, dann das Los. Das gilt auch nach „Partie beenden“ und wenn im Stechen keine neue Frage mehr übrig ist. Das Los kommt aus dem Zufallswert der Partie und ist darum nachvollziehbar.
+- **Begründung:** Der Nutzer will keine zwei ersten Plätze auf dem Podium.
+
+## 2026-12-19 · Eigenes Symbol für jedes Spiel
+
+- **Betrifft:** SPEC 10.1, 16.2, 16.4
+- **Entscheidung:** Jedes Spiel hat ein eigenes Phosphor-Symbol, das zeigt, worum es geht: Schätz & Wette eine Zielscheibe, Wer von uns …? einen Zeigefinger, Innere Uhr eine Stoppuhr, das Finale eine Krone. Neue Spiele bekommen ihr Symbol beim Bau. Das Symbol steht groß auf der Spielkarte und im Banner sowie klein vor „Runde 1 von 4“. Damit die Säule weiter nicht nur an der Farbe erkennbar ist, steht unter dem Spielnamen klein das Säulen-Symbol mit „Säule Skill“ usw.
+- **Begründung:** Wunsch des Nutzers: passende Symbole für die Spiele, z. B. eine Uhr bei Zeit.

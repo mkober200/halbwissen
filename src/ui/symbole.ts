@@ -1,6 +1,7 @@
 import type { Icon } from 'phosphor-react-native';
 
 import type { Saeule } from '../engine/saeulen';
+import type { SpielId } from '../engine/typen';
 
 /*
  * Einzelimporte aus phosphor-react-native/src/icons, damit nur die genutzten Symbole
@@ -75,6 +76,11 @@ const { ArrowCounterClockwiseIcon } =
 const { HouseIcon } = require('phosphor-react-native/src/icons/House') as { HouseIcon: Icon };
 const { CrownIcon } = require('phosphor-react-native/src/icons/Crown') as { CrownIcon: Icon };
 const { XIcon } = require('phosphor-react-native/src/icons/X') as { XIcon: Icon };
+const { TargetIcon } = require('phosphor-react-native/src/icons/Target') as { TargetIcon: Icon };
+const { HandPointingIcon } = require('phosphor-react-native/src/icons/HandPointing') as {
+  HandPointingIcon: Icon;
+};
+const { TimerIcon } = require('phosphor-react-native/src/icons/Timer') as { TimerIcon: Icon };
 const { TrashIcon } = require('phosphor-react-native/src/icons/Trash') as { TrashIcon: Icon };
 /* eslint-enable @typescript-eslint/no-require-imports */
 
@@ -84,6 +90,17 @@ export const saeulenSymbol: Record<Saeule, Icon> = {
   bluff: MaskHappyIcon,
   soziales: UsersThreeIcon,
   skill: LightningIcon,
+};
+
+/**
+ * Jedes Spiel hat ein eigenes Symbol, das zeigt, worum es geht (DECISIONS.md): Zielscheibe
+ * fürs Schätzen, Zeigefinger fürs Abstimmen, Stoppuhr für die Zeit. Die Säule steht klein daneben.
+ */
+export const spielSymbol: Record<SpielId | 'finale', Icon> = {
+  schaetzWette: TargetIcon,
+  werVonUns: HandPointingIcon,
+  innereUhr: TimerIcon,
+  finale: CrownIcon,
 };
 
 /** Bedien-Symbole, ein einziges Set (SPEC 16.4). */

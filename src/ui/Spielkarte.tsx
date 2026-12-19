@@ -1,3 +1,4 @@
+import type { Icon } from 'phosphor-react-native';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -23,6 +24,8 @@ export type SpielkartenText = {
 type Props = SpielkartenText & {
   /** Ohne Säule (Finale): Signalrot und Krone. */
   saeule?: Saeule;
+  /** Eigenes Symbol des Spiels, z. B. eine Stoppuhr; ohne Angabe das Säulen-Symbol. */
+  spielSymbol?: Icon;
   /** Kleine Illustration oder Animation je Schritt (SPEC 10.1). Ohne Angabe: Schrittnummer. */
   illustrationen?: readonly [ReactNode, ReactNode, ReactNode];
   onLos: () => void;
@@ -35,6 +38,7 @@ type Props = SpielkartenText & {
  */
 export function Spielkarte({
   saeule,
+  spielSymbol,
   name,
   prinzip,
   schritte,
@@ -46,7 +50,7 @@ export function Spielkarte({
   const { t } = useTranslation();
   const { farben } = useTheme();
   const muster = useFarbsehschwaeche();
-  const Symbol = saeule ? saeulenSymbol[saeule] : symbol.krone;
+  const Symbol = spielSymbol ?? (saeule ? saeulenSymbol[saeule] : symbol.krone);
   const farbe = saeule ? farben.saeule[saeule] : farben.akzent;
 
   return (
@@ -66,6 +70,7 @@ export function Spielkarte({
                 {name}
               </Schrift>
             </View>
+            {spielSymbol && saeule ? <SaeulenZeile saeule={saeule} /> : null}
             {muster && saeule ? <SaeulenMuster saeule={saeule} farbe={farbe} hoehe={10} /> : null}
 
             <Schrift art="prinzip">{prinzip}</Schrift>
@@ -102,8 +107,24 @@ export function Spielkarte({
   );
 }
 
+/** Kleine Zeile mit Säulen-Symbol und Säulenname, wenn oben das Spiel-Symbol steht (SPEC 16.2). */
+function SaeulenZeile({ saeule }: { saeule: Saeule }) {
+  const { t } = useTranslation();
+  const { farben } = useTheme();
+  const SaeulenSymbol = saeulenSymbol[saeule];
+  return (
+    <View style={styles.saeule}>
+      <SaeulenSymbol size={18} color={farben.saeule[saeule]} weight={SYMBOL_GEWICHT} />
+      <Schrift art="etikett" gedaempft>
+        {t('start.saeuleLabel', { name: t(`saeule.${saeule}`) })}
+      </Schrift>
+    </View>
+  );
+}
+
 type BannerProps = {
   saeule: Saeule;
+  spielSymbol?: Icon;
   name: string;
   prinzip: string;
   onFertig: () => void;
@@ -114,9 +135,9 @@ type BannerProps = {
  * Bekanntes Spiel (SPEC 10.2): nur Name und Prinzip, 4 Sekunden mit Fortschrittsbalken,
  * danach startet die Runde von selbst.
  */
-export function SpielBanner({ saeule, name, prinzip, onFertig, testID }: BannerProps) {
+export function SpielBanner({ saeule, spielSymbol, name, prinzip, onFertig, testID }: BannerProps) {
   const { farben } = useTheme();
-  const Symbol = saeulenSymbol[saeule];
+  const Symbol = spielSymbol ?? saeulenSymbol[saeule];
   const farbe = farben.saeule[saeule];
 
   return (
@@ -172,6 +193,12 @@ const styles = StyleSheet.create({
   },
   name: {
     flex: 1,
+  },
+  saeule: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: abstand.xs,
+    marginTop: -abstand.s,
   },
   schritte: {
     gap: abstand.m,

@@ -32,18 +32,34 @@ describe('Rangliste und Stechen-Bedarf (DECISIONS.md)', () => {
     ]);
   });
 
-  it('lässt geteilte Plätze, wenn nichts entscheidet', () => {
-    const plaetze = rangliste([s('a', 1000), s('b', 500), s('c', 500)], { a: 1, b: 2, c: 2 }, null);
-    expect(plaetze.map((p) => p.platz)).toEqual([1, 2, 2]);
-    // Ohne Stechen-Sieger bleibt Platz 1 geteilt.
-    expect(rangliste([s('a', 5), s('b', 5)], { a: 9, b: 1 }, null).map((p) => p.platz)).toEqual([
-      1, 1,
+  it('vergibt jeden Platz genau einmal: zuletzt entscheidet das Los', () => {
+    const plaetze = rangliste(
+      [s('a', 1000), s('b', 500), s('c', 500)],
+      { a: 1, b: 2, c: 2 },
+      null,
+      ['c', 'b', 'a'],
+    );
+    expect(plaetze.map((p) => [p.spieler, p.platz])).toEqual([
+      ['a', 1],
+      ['c', 2],
+      ['b', 3],
     ]);
+    // Auch Platz 1 wird nie geteilt, etwa nach „Partie beenden“ ohne Stechen.
+    expect(rangliste([s('a', 5), s('b', 5)], null, null, ['b', 'a']).map((p) => p.spieler)).toEqual(
+      ['b', 'a'],
+    );
   });
 
-  it('teilt ab Platz 6 bei Gleichstand', () => {
+  it('vergibt auch ab Platz 6 eigene Plätze', () => {
     const liste = [70, 60, 50, 40, 30, 20, 20].map((c, i) => s(`p${i}`, c));
-    const vorFinale = { p5: 99, p6: 1 };
-    expect(rangliste(liste, vorFinale, null).map((p) => p.platz)).toEqual([1, 2, 3, 4, 5, 6, 6]);
+    const vorFinale = { p5: 1, p6: 99 };
+    expect(
+      rangliste(liste, vorFinale, null)
+        .map((p) => [p.spieler, p.platz])
+        .slice(5),
+    ).toEqual([
+      ['p6', 6],
+      ['p5', 7],
+    ]);
   });
 });

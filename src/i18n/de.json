@@ -299,7 +299,6 @@
     "rettungsring": "Rettungsring: +{{betrag}}",
     "zumFinale": "Zum Finale",
     "gewinnt": "{{name}} gewinnt!",
-    "geteilterSieg": "Geteilter Sieg: {{namen}}",
     "revanche": "Revanche",
     "zumStart": "Zum Start",
     "pause": "Pause",
@@ -375,7 +374,7 @@
     "los": "Los",
     "sieger": "{{name}} gewinnt das Stechen!",
     "nochmal": "Wieder gleich nah dran. Noch eine Frage!",
-    "geteilt": "Wieder gleich nah dran. Ihr teilt euch Platz 1."
+    "geteilt": "Wieder gleich nah dran. Jetzt entscheiden die Chips vor dem Finale, sonst das Los."
   },
   "podium": {
     "ueberspringen": "Tippen zeigt sofort alle Plätze.",
