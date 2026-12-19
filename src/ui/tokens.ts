@@ -57,6 +57,17 @@ export const farben: Record<Modus, Farben> = {
   },
 };
 
+/**
+ * Farben des Logo-Chips auf dem Startbildschirm: rot-schwarz auf Wunsch des Nutzers
+ * (DECISIONS.md). Sie stammen aus der Palette in 16.2 und sind in beiden Modi gleich.
+ * Chip-Beträge im Spiel bleiben Chip-Gold (`farben.*.chips`).
+ */
+export const markenChip = {
+  rot: farben.hell.akzent,
+  schwarz: farben.hell.text,
+  weiss: farben.hell.flaeche,
+} as const;
+
 /** Abstände im 4/8-Raster (SPEC 16.6). */
 export const abstand = {
   xs: 4,
@@ -126,4 +137,20 @@ export const bewegung = {
   normal: 200,
   lang: 250,
   spannungspause: 1500,
+  /** Abstand zwischen zwei ausgeteilten Karten. */
+  austeilen: 90,
+} as const;
+
+/** Leichter Federeffekt für Chips (SPEC 16.5). */
+export const feder = {
+  damping: 14,
+  stiffness: 180,
+  mass: 1,
+} as const;
+
+/** Sanftere Feder für Karten: kaum Überschwingen. */
+export const federSanft = {
+  damping: 22,
+  stiffness: 170,
+  mass: 1,
 } as const;

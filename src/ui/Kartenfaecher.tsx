@@ -1,0 +1,154 @@
+import { useEffect, useState } from 'react';
+import { type LayoutChangeEvent, StyleSheet, View } from 'react-native';
+import Animated, {
+  interpolate,
+  type SharedValue,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withDelay,
+  withSpring,
+  withTiming,
+} from 'react-native-reanimated';
+
+import { SAEULEN, type Saeule } from '../engine/saeulen';
+import { KARTEN_VERHAELTNIS, SaeulenKarte } from './SaeulenKarte';
+import { abstand, bewegung, federSanft } from './tokens';
+
+type Props = {
+  /** Verzögerung in ms, bevor die erste Karte ausgeteilt wird. */
+  verzoegerung?: number;
+};
+
+const MAX_KARTENBREITE = 116;
+const MIN_KARTENBREITE = 84;
+/** Halbe Breite des längsten Säulennamens („Soziales“, 61 pt in Bricolage Bold 15 pt) plus Luft. */
+const NAME_HALB = 34;
+/** Mögliche Neigungen pro Platz vom Mittelpunkt, in Grad. Schmale Bildschirme bekommen einen flacheren Fächer. */
+const NEIGUNGEN = [6, 3, 0] as const;
+
+export type Faechermasse = { kartenbreite: number; abstandX: number; neigung: number };
+type Lage = { x: number; y: number; drehung: number };
+
+/**
+ * Maße des Fächers für eine verfügbare Breite: Karten so groß wie möglich,
+ * jeder Name bleibt neben der nächsten Karte lesbar, nichts ragt über die Breite hinaus.
+ */
+export function faecherMasse(breite: number, anzahl: number): Faechermasse {
+  const kartenbreite = Math.min(MAX_KARTENBREITE, Math.max(MIN_KARTENBREITE, breite * 0.24));
+  const minAbstand = kartenbreite / 2 + NAME_HALB;
+  let masse: Faechermasse = { kartenbreite, abstandX: 0, neigung: 0 };
+  for (const neigung of NEIGUNGEN) {
+    const aussen = (((anzahl - 1) / 2) * neigung * Math.PI) / 180;
+    const ausladung = kartenbreite * KARTEN_VERHAELTNIS * Math.sin(aussen);
+    const abstandX = Math.min(
+      kartenbreite * 0.92,
+      (breite - kartenbreite - 2 * ausladung) / (anzahl - 1),
+    );
+    masse = { kartenbreite, abstandX, neigung };
+    if (abstandX >= minAbstand) break;
+  }
+  return masse;
+}
+
+/** Lage einer Karte im Fächer, wie eine Hand voll Spielkarten. */
+export function faecherLage(
+  index: number,
+  anzahl: number,
+  abstandX: number,
+  neigung: number,
+): Lage {
+  const versatz = index - (anzahl - 1) / 2;
+  return {
+    x: versatz * abstandX,
+    y: versatz * versatz * (neigung > 0 ? 4 : 0),
+    drehung: versatz * neigung,
+  };
+}
+
+/**
+ * Die vier Säulen als Spielkarten, die aus der Mitte zu einem Fächer ausgeteilt werden.
+ * Mit „Bewegung reduzieren“ werden sie nur eingeblendet (SPEC 16.5).
+ */
+export function Kartenfaecher({ verzoegerung = 0 }: Props) {
+  const [breite, setBreite] = useState(0);
+  const { kartenbreite, abstandX, neigung } = faecherMasse(breite, SAEULEN.length);
+  const kartenhoehe = kartenbreite * KARTEN_VERHAELTNIS;
+
+  return (
+    <View
+      testID="kartenfaecher"
+      style={[styles.flaeche, { height: kartenhoehe + abstand.xl }]}
+      onLayout={(e: LayoutChangeEvent) => setBreite(e.nativeEvent.layout.width)}
+    >
+      {breite > 0 &&
+        SAEULEN.map((saeule, index) => (
+          <AusgeteilteKarte
+            key={saeule}
+            saeule={saeule}
+            lage={faecherLage(index, SAEULEN.length, abstandX, neigung)}
+            kartenbreite={kartenbreite}
+            links={(breite - kartenbreite) / 2}
+            verzoegerung={verzoegerung + index * bewegung.austeilen}
+          />
+        ))}
+    </View>
+  );
+}
+
+type KartenProps = {
+  saeule: Saeule;
+  lage: Lage;
+  kartenbreite: number;
+  links: number;
+  verzoegerung: number;
+};
+
+function AusgeteilteKarte({ saeule, lage, kartenbreite, links, verzoegerung }: KartenProps) {
+  const reduziert = useReducedMotion();
+  const fortschritt = useSharedValue(reduziert ? 1 : 0);
+  const sichtbar = useSharedValue(0);
+
+  useEffect(() => {
+    sichtbar.set(withDelay(verzoegerung, withTiming(1, { duration: bewegung.lang })));
+    if (!reduziert) {
+      fortschritt.set(withDelay(verzoegerung, withSpring(1, federSanft)));
+    }
+  }, [fortschritt, sichtbar, reduziert, verzoegerung]);
+
+  const stil = useKartenStil(fortschritt, sichtbar, lage);
+
+  return (
+    <Animated.View style={[styles.karte, { left: links }, stil]}>
+      <SaeulenKarte saeule={saeule} breite={kartenbreite} />
+    </Animated.View>
+  );
+}
+
+function useKartenStil(
+  fortschritt: SharedValue<number>,
+  sichtbar: SharedValue<number>,
+  lage: Lage,
+) {
+  return useAnimatedStyle(() => ({
+    opacity: sichtbar.value,
+    transform: [
+      { translateX: interpolate(fortschritt.value, [0, 1], [0, lage.x]) },
+      { translateY: interpolate(fortschritt.value, [0, 1], [48, lage.y]) },
+      { rotate: `${interpolate(fortschritt.value, [0, 1], [0, lage.drehung])}deg` },
+    ],
+  }));
+}
+
+const styles = StyleSheet.create({
+  flaeche: {
+    // Der Fächer darf in den Seitenrand ragen, aber nicht bis an die Bildschirmkante.
+    alignSelf: 'stretch',
+    marginHorizontal: -abstand.m,
+  },
+  karte: {
+    position: 'absolute',
+    top: abstand.s,
+    transformOrigin: 'center bottom',
+  },
+});

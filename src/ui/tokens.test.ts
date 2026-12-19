@@ -1,4 +1,4 @@
-import { abstand, farben, schriftgroesse, TIPPFLAECHE_MIN } from './tokens';
+import { abstand, farben, markenChip, schriftgroesse, TIPPFLAECHE_MIN } from './tokens';
 
 describe('Design-Tokens (SPEC 16.2)', () => {
   it('hat alle Farben im hellen Schema exakt nach Spec', () => {
@@ -29,6 +29,10 @@ describe('Design-Tokens (SPEC 16.2)', () => {
       falsch: '#E06060',
       saeule: { wissen: '#4A82E6', bluff: '#9268D6', soziales: '#E8798F', skill: '#2DB383' },
     });
+  });
+
+  it('nimmt für den rot-schwarzen Logo-Chip nur Farben aus der Palette', () => {
+    expect(markenChip).toEqual({ rot: '#E5533C', schwarz: '#1B1A1F', weiss: '#FFFDF8' });
   });
 
   it('hält Abstände im 4/8-Raster (SPEC 16.6)', () => {

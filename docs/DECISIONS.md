@@ -98,11 +98,35 @@ Format pro Eintrag:
 - **Entscheidung:** `src/i18n` erzeugt eine eigene Instanz mit `createInstance()`. Die Gerätesprache wird genommen, wenn sie unterstützt ist, sonst Deutsch. Die Schlüssel sind typisiert.
 - **Begründung:** Ein Tippfehler in einem Textschlüssel fällt schon bei der Typprüfung auf, und Englisch braucht später nur `en.json`.
 
-## 2026-12-19 · Startbildschirm in Phase 0
+## 2026-12-19 · Startbildschirm in Phase 0 (überarbeitet auf Wunsch des Nutzers)
 
-- **Betrifft:** SPEC 20 (Phase 0), 16.1
-- **Entscheidung:** Der Startbildschirm in Phase 0 zeigt Name, Slogan, die vier Säulen (Farbe und Name) und den Satz zu den Startchips aus der Einführung (SPEC 11). Er hat keine Knöpfe. Der Splash zeigt bis Phase 1 nur die Hintergrundfarbe (Papier bzw. Abend).
-- **Begründung:** Er soll Schriften, Farben und Hell/Dunkel zeigen, ohne Knöpfe ohne Funktion und ohne Platzhaltertexte. Der echte Startbildschirm aus 16.8 entsteht in Phase 1.
+- **Betrifft:** SPEC 20 (Phase 0), 16.1, 16.4, 16.5
+- **Entscheidung:** Der Startbildschirm in Phase 0 zeigt eine kurze Startanimation. Zuerst landet der halb gefüllte Pokerchip (Motiv des App-Icons aus 16.4) mit leichtem Federeffekt und füllt sich zur Hälfte (Farben siehe nächster Eintrag). Danach blenden Name und Slogan ein, und die vier Säulen werden als Spielkarten zu einem Fächer ausgeteilt (Symbol, Farbe und Name). Ein Tipp auf den Chip wirft ihn wie eine Münze, die Füllung schwappt. Die Einzelschritte dauern 150–250 ms, Federn schwingen kaum über. Mit „Bewegung reduzieren“ wird nur eingeblendet. Der Bildschirm hat keine Knöpfe. Der Splash zeigt bis Phase 1 nur die Hintergrundfarbe.
+- **Begründung:** Der Nutzer fand die erste Fassung zu nüchtern und wünschte ein ansprechenderes Design mit kleiner Animation. Knöpfe ohne Funktion und Platzhaltertexte bleiben verboten (16.1), der echte Startbildschirm aus 16.8 entsteht in Phase 1.
+
+## 2026-12-19 · Logo-Chip rot-schwarz statt Chip-Gold
+
+- **Betrifft:** SPEC 16.2 (Farbe „Chips“), 16.4 (App-Icon)
+- **Entscheidung:** Der Logo-Chip ist rot-schwarz. Der leere Teil ist schwarz (Tinte #1B1A1F) mit weißen Kanteneinlagen (#FFFDF8), die Füllung rot (Signalrot #E5533C) mit schwarzen Einlagen. Die Umrisse haben die Textfarbe. Die Farben stehen als `markenChip` in `src/ui/tokens.ts` und sind in beiden Modi gleich. Chip-Beträge und Chips im Spiel bleiben Chip-Gold (#E3B23C) nach 16.2. Gilt das App-Icon aus Phase 1 auch für diesen Chip, wird das dort im Plan abgestimmt.
+- **Begründung:** Ausdrücklicher Wunsch des Nutzers („mach den Poker-Chip rot-schwarz“). Die Farben stammen aus der vorhandenen Palette, es kommen keine neuen hinzu. Der Nutzer hat sich nur zum Logo geäußert, darum bleibt die Chip-Farbe im Spiel unverändert.
+
+## 2026-12-19 · Symbole der Säulen
+
+- **Betrifft:** SPEC 16.2, 16.4
+- **Entscheidung:** Phosphor Icons, Gewicht „bold“. Wissen: Glühbirne (Lightbulb), Bluff: Theatermaske (MaskHappy), Soziales: Personengruppe (UsersThree), Skill: Blitz (Lightning).
+- **Begründung:** Säulen dürfen nie nur an der Farbe erkennbar sein. Die Symbole sind auch klein noch eindeutig.
+
+## 2026-12-19 · Einbindung von Phosphor Icons
+
+- **Betrifft:** SPEC 16.4, 18.1
+- **Entscheidung:** `phosphor-react-native` (MIT). Einzelne Symbole kommen per `require('phosphor-react-native/src/icons/<Name>')` in die App, getypt über `Icon` aus der Typdatei des Pakets. Jest übersetzt das Paket mit (`transformIgnorePatterns`).
+- **Begründung:** Ein Import über den Paket-Einstieg würde alle rund 9.000 Symbole bündeln. Bei einem `import` des Einzelsymbols würde `tsc` auch den `.tsx`-Quellcode der Bibliothek prüfen, der nicht zu den Typen von react-native-svg 15.16 passt.
+
+## 2026-12-19 · Reanimated mit React Compiler
+
+- **Betrifft:** SPEC 18.1
+- **Entscheidung:** Shared Values werden außerhalb von Worklets mit `.set()` und `.get()` geschrieben und gelesen. In Jest lädt `react-native-reanimated/jest/resolver` die JS-Fassung, und `setUpTests()` läuft im Setup.
+- **Begründung:** Die Lint-Regel des React Compilers (`react-hooks/immutability`) verbietet `.value = …` in Komponenten. Ohne den Resolver startet Worklets in Jest nicht.
 
 ## 2026-12-19 · Gerätetest über EAS Update und Expo Go
 

@@ -1,67 +1,134 @@
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import Animated, {
+  Easing,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withDelay,
+  withSequence,
+  withSpring,
+  withTiming,
+} from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { SAEULEN } from '@/engine/saeulen';
+import { HalbChip } from '@/ui/HalbChip';
+import { Kartenfaecher } from '@/ui/Kartenfaecher';
 import { useTheme } from '@/ui/theme';
-import {
-  abstand,
-  radius,
-  schatten,
-  schriftfamilie,
-  schriftgroesse,
-  zeilenhoehe,
-} from '@/ui/tokens';
+import { abstand, bewegung, feder, schriftfamilie, schriftgroesse, zeilenhoehe } from '@/ui/tokens';
+
+const CHIP = 112;
+const HALB = 0.5;
+
+/** Ablauf der Startanimation in ms. */
+const ZEIT = {
+  chipFuellen: 200,
+  name: 250,
+  slogan: 400,
+  titel: 500,
+  karten: 600,
+} as const;
 
 export default function Startbildschirm() {
   const { t } = useTranslation();
   const { farben } = useTheme();
+  const reduziert = useReducedMotion();
+
+  const chipLandung = useSharedValue(reduziert ? 1 : 0);
+  const chipDrehung = useSharedValue(0);
+  const fuellstand = useSharedValue(reduziert ? HALB : 0);
+  const nameSichtbar = useSharedValue(0);
+  const sloganSichtbar = useSharedValue(0);
+  const titelSichtbar = useSharedValue(0);
+
+  useEffect(() => {
+    const einblenden = { duration: bewegung.lang, easing: Easing.out(Easing.cubic) };
+    nameSichtbar.set(withDelay(ZEIT.name, withTiming(1, einblenden)));
+    sloganSichtbar.set(withDelay(ZEIT.slogan, withTiming(1, einblenden)));
+    titelSichtbar.set(withDelay(ZEIT.titel, withTiming(1, einblenden)));
+    if (reduziert) return;
+    chipLandung.set(withSpring(1, feder));
+    fuellstand.set(withDelay(ZEIT.chipFuellen, withTiming(HALB, einblenden)));
+  }, [chipLandung, fuellstand, nameSichtbar, sloganSichtbar, titelSichtbar, reduziert]);
+
+  /** Tippen wirft den Chip wie eine Münze, die Füllung schwappt. */
+  const chipWerfen = () => {
+    if (reduziert) return;
+    chipDrehung.set(
+      withTiming(chipDrehung.get() + 360, {
+        duration: bewegung.lang,
+        easing: Easing.out(Easing.cubic),
+      }),
+    );
+    fuellstand.set(
+      withSequence(withTiming(HALB * 0.4, { duration: bewegung.kurz }), withSpring(HALB, feder)),
+    );
+  };
+
+  const chipStil = useAnimatedStyle(() => ({
+    opacity: chipLandung.value === 0 ? 0 : Math.min(1, chipLandung.value * 2),
+    transform: [
+      { perspective: 600 },
+      { translateY: (1 - chipLandung.value) * -32 },
+      { scale: 0.8 + 0.2 * chipLandung.value },
+      { rotateY: `${chipDrehung.value}deg` },
+    ],
+  }));
+
+  const nameStil = useAnimatedStyle(() => ({
+    opacity: nameSichtbar.value,
+    transform: [{ translateY: reduziert ? 0 : (1 - nameSichtbar.value) * 12 }],
+  }));
+
+  const sloganStil = useAnimatedStyle(() => ({
+    opacity: sloganSichtbar.value,
+    transform: [{ translateY: reduziert ? 0 : (1 - sloganSichtbar.value) * 12 }],
+  }));
+
+  const titelStil = useAnimatedStyle(() => ({ opacity: titelSichtbar.value }));
 
   return (
     <SafeAreaView style={[styles.wurzel, { backgroundColor: farben.hintergrund }]}>
       <ScrollView contentContainerStyle={styles.inhalt}>
-        <Text
-          accessibilityRole="header"
-          numberOfLines={1}
-          adjustsFontSizeToFit
-          style={[styles.logo, { color: farben.text }]}
+        <Pressable
+          onPress={chipWerfen}
+          accessibilityRole="image"
+          accessibilityLabel={t('start.chipLabel')}
+          style={styles.chip}
         >
-          {t('app.name')}
-        </Text>
-        <Text style={[styles.slogan, { color: farben.textGedaempft }]}>{t('app.slogan')}</Text>
+          <Animated.View style={chipStil}>
+            <HalbChip groesse={CHIP} fuellstand={fuellstand} />
+          </Animated.View>
+        </Pressable>
 
-        <View
-          style={[
-            styles.karte,
-            schatten.karte,
-            { backgroundColor: farben.flaeche, borderColor: farben.linien },
-          ]}
-        >
-          <Text accessibilityRole="header" style={[styles.kartentitel, { color: farben.text }]}>
-            {t('start.saeulenTitel')}
-          </Text>
-          {SAEULEN.map((saeule) => (
-            <View key={saeule} style={styles.saeulenZeile} testID={`saeule-${saeule}`}>
-              <View style={[styles.saeulenMarke, { backgroundColor: farben.saeule[saeule] }]} />
-              <Text style={[styles.saeulenName, { color: farben.text }]}>
-                {t(`saeule.${saeule}`)}
-              </Text>
-            </View>
-          ))}
+        <View style={styles.kopf}>
+          <Animated.Text
+            accessibilityRole="header"
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            style={[styles.logo, { color: farben.text }, nameStil]}
+          >
+            {t('app.name')}
+          </Animated.Text>
+          <Animated.Text style={[styles.slogan, { color: farben.textGedaempft }, sloganStil]}>
+            {t('app.slogan')}
+          </Animated.Text>
         </View>
 
-        <View style={styles.chipZeile}>
-          <View style={[styles.chip, { backgroundColor: farben.chips }]}>
-            <View style={[styles.chipRing, { borderColor: farben.flaeche }]} />
-          </View>
-          <Text style={[styles.chipText, { color: farben.text }]}>{t('start.chips')}</Text>
+        <View style={styles.saeulen}>
+          <Animated.Text
+            accessibilityRole="header"
+            style={[styles.saeulenTitel, { color: farben.textGedaempft }, titelStil]}
+          >
+            {t('start.saeulenTitel')}
+          </Animated.Text>
+          <Kartenfaecher verzoegerung={ZEIT.karten} />
         </View>
       </ScrollView>
     </SafeAreaView>
   );
 }
-
-const CHIP = 32;
 
 const styles = StyleSheet.create({
   wurzel: {
@@ -70,74 +137,45 @@ const styles = StyleSheet.create({
   inhalt: {
     flexGrow: 1,
     justifyContent: 'center',
+    alignItems: 'center',
     padding: abstand.l,
-    gap: abstand.l,
+    gap: abstand.xl,
     width: '100%',
     maxWidth: 560,
     alignSelf: 'center',
+  },
+  chip: {
+    marginBottom: -abstand.s,
+  },
+  kopf: {
+    alignItems: 'center',
+    gap: abstand.s,
+    width: '100%',
   },
   logo: {
     fontFamily: schriftfamilie.titelExtra,
     fontSize: schriftgroesse.logo,
     lineHeight: schriftgroesse.logo * zeilenhoehe.titel,
     letterSpacing: 0.5,
+    textAlign: 'center',
   },
   slogan: {
     fontFamily: schriftfamilie.text,
     fontSize: schriftgroesse.text,
     lineHeight: schriftgroesse.text * zeilenhoehe.text,
-    marginTop: -abstand.s,
+    textAlign: 'center',
+    maxWidth: 320,
   },
-  karte: {
-    borderWidth: 1,
-    borderRadius: radius.karte,
-    padding: abstand.l,
-    gap: abstand.s,
-  },
-  kartentitel: {
-    fontFamily: schriftfamilie.titel,
-    fontSize: schriftgroesse.ueberschrift,
-    lineHeight: schriftgroesse.ueberschrift * zeilenhoehe.titel,
-    marginBottom: abstand.s,
-  },
-  saeulenZeile: {
-    flexDirection: 'row',
+  saeulen: {
     alignItems: 'center',
     gap: abstand.m,
-    minHeight: 40,
+    width: '100%',
   },
-  saeulenMarke: {
-    width: abstand.l,
-    height: abstand.l,
-    borderRadius: radius.klein,
-  },
-  saeulenName: {
+  saeulenTitel: {
     fontFamily: schriftfamilie.textFett,
-    fontSize: schriftgroesse.text,
-    lineHeight: schriftgroesse.text * zeilenhoehe.text,
-  },
-  chipZeile: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: abstand.m,
-  },
-  chip: {
-    width: CHIP,
-    height: CHIP,
-    borderRadius: CHIP / 2,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  chipRing: {
-    width: CHIP - abstand.m,
-    height: CHIP - abstand.m,
-    borderRadius: (CHIP - abstand.m) / 2,
-    borderWidth: 2,
-  },
-  chipText: {
-    flex: 1,
-    fontFamily: schriftfamilie.text,
-    fontSize: schriftgroesse.text,
-    lineHeight: schriftgroesse.text * zeilenhoehe.text,
+    fontSize: schriftgroesse.minimum,
+    letterSpacing: 1.2,
+    textTransform: 'uppercase',
+    textAlign: 'center',
   },
 });

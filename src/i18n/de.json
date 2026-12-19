@@ -5,7 +5,8 @@
   },
   "start": {
     "saeulenTitel": "22 Minispiele in vier Säulen",
-    "chips": "Jeder startet mit 1.000 Chips. Wissen, Bluffen und Wetten bringen mehr."
+    "chipLabel": "HALBWISSEN-Chip, halb gefüllt",
+    "saeuleLabel": "Säule {{name}}"
   },
   "saeule": {
     "wissen": "Wissen",

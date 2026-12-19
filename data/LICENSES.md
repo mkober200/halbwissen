@@ -10,6 +10,12 @@ Dieselbe Liste erscheint später im Bildschirm „Lizenzen“ der App.
 | Bricolage Grotesque (Bold, ExtraBold) | Google Fonts, npm-Paket `@expo-google-fonts/bricolage-grotesque`   | SIL Open Font License 1.1 | The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage) |
 | Atkinson Hyperlegible (Regular, Bold) | Google Fonts, npm-Paket `@expo-google-fonts/atkinson-hyperlegible` | SIL Open Font License 1.1 | Braille Institute of America, Inc.                                                  |
 
+## Symbole
+
+| Asset                                                        | Quelle                            | Lizenz | Urheber                                                      |
+| ------------------------------------------------------------ | --------------------------------- | ------ | ------------------------------------------------------------ |
+| Phosphor Icons (Lightbulb, MaskHappy, UsersThree, Lightning) | npm-Paket `phosphor-react-native` | MIT    | Phosphor Icons (https://phosphoricons.com), Paket: Dustin Do |
+
 ## Vorläufig
 
 | Asset                           | Quelle                                   | Lizenz | Hinweis                                                          |
