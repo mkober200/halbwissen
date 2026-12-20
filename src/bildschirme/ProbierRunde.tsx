@@ -6,6 +6,7 @@ import { BONUS, STARTCHIPS } from '@/engine/scoring';
 import { TIMER_MS } from '@/engine/timer';
 import { zieheZielzeit } from '@/games/innereUhr/logic';
 import { Messung } from '@/games/innereUhr/ui/InnereUhrRunde';
+import { ErgebnisKopf } from '@/partie/ui/gemeinsam';
 import { SpielkartenAnsicht } from '@/partie/ui/SpielkartenAnsicht';
 import { ChipAnzeige } from '@/ui/ChipAnzeige';
 import { Knopf } from '@/ui/Knopf';
@@ -86,18 +87,23 @@ export function ProbierRunde({ onFertig }: { onFertig: () => void }) {
   }
 
   return (
-    <View style={styles.block} testID="probe-ergebnis">
+    <View style={styles.ergebnis} testID="probe-ergebnis">
+      <ErgebnisKopf
+        klein
+        oben={t('innereUhr.ergebnisTitel', {
+          count: stand.ziel,
+          zahl: formatiereZiel(stand.ziel),
+        })}
+        wert={
+          stand.abweichungMs === null
+            ? t('einfuehrung.probe.keineEingabe')
+            : t('einfuehrung.probe.ergebnis', {
+                sekunden: formatiereSekunden(stand.abweichungMs),
+              })
+        }
+        testID="probe-abweichung"
+      />
       {kopf}
-      <Schrift art="ueberschrift" mittig>
-        {t('innereUhr.ergebnisTitel', { count: stand.ziel, zahl: formatiereZiel(stand.ziel) })}
-      </Schrift>
-      <Schrift art="titel" mittig testID="probe-abweichung">
-        {stand.abweichungMs === null
-          ? t('einfuehrung.probe.keineEingabe')
-          : t('einfuehrung.probe.ergebnis', {
-              sekunden: formatiereSekunden(stand.abweichungMs),
-            })}
-      </Schrift>
       <Schrift mittig>
         {t('einfuehrung.probe.erklaerung', { bonus: BONUS.innereUhrBester })}
       </Schrift>
@@ -122,8 +128,10 @@ export function ProbierRunde({ onFertig }: { onFertig: () => void }) {
 }
 
 const styles = StyleSheet.create({
-  karte: { flex: 1, padding: abstand.l },
+  // Oben ohne Abstand: Die Spielkarte und die Auflösung setzen das Kopfband fort.
+  karte: { flex: 1, paddingHorizontal: abstand.l, paddingBottom: abstand.l },
   block: { flex: 1, gap: abstand.l, padding: abstand.l, justifyContent: 'center' },
+  ergebnis: { flex: 1, gap: abstand.l, paddingHorizontal: abstand.m, paddingBottom: abstand.l },
   kopf: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   timer: { alignItems: 'center' },
   knoepfe: { gap: abstand.s },

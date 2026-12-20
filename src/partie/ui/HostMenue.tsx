@@ -9,7 +9,8 @@ import { Karte } from '@/ui/Karte';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { symbol } from '@/ui/symbole';
-import { abstand } from '@/ui/tokens';
+import { useTheme } from '@/ui/theme';
+import { abstand, kante, kraeftigerRand, radius } from '@/ui/tokens';
 import { SpielerZeile } from './SpielerZeile';
 
 type Props = {
@@ -31,6 +32,7 @@ export function HostMenue({
   onSchliessen,
 }: Props) {
   const { t } = useTranslation();
+  const { modus } = useTheme();
   const [entfernen, setEntfernen] = useState(false);
   const [rueckfrage, setRueckfrage] = useState<Rueckfrage>(null);
   const schliessen = () => {
@@ -74,7 +76,7 @@ export function HostMenue({
             testID="rueckfrage"
           />
         ) : (
-          <Karte style={styles.karte}>
+          <Karte style={[styles.karte, { borderColor: kraeftigerRand[modus] }]}>
             <ScrollView contentContainerStyle={styles.inhalt}>
               <Schrift art="ueberschrift" accessibilityRole="header">
                 {entfernen ? t('partie.entfernenTitel') : t('partie.menue')}
@@ -172,6 +174,13 @@ const styles = StyleSheet.create({
     padding: abstand.l,
     backgroundColor: 'rgba(20, 19, 24, 0.6)',
   },
-  karte: { width: '100%', maxWidth: 480, maxHeight: '90%' },
+  karte: {
+    width: '100%',
+    maxWidth: 480,
+    maxHeight: '90%',
+    borderWidth: 2.5,
+    borderBottomWidth: kante.knopf,
+    borderRadius: radius.gross,
+  },
   inhalt: { gap: abstand.s },
 });

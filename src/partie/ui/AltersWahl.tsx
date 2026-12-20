@@ -6,8 +6,16 @@ import { ALTERSSTUFEN } from '@/content/schema';
 import type { Altersstufe } from '@/content/ziehen';
 import { Dialog } from '@/ui/Dialog';
 import { Schrift } from '@/ui/Schrift';
+import { SYMBOL_GEWICHT, symbol } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
-import { abstand, radius, TIPPFLAECHE_MIN } from '@/ui/tokens';
+import {
+  abstand,
+  gewaehltFlaeche,
+  kante,
+  radius,
+  textAufFlaeche,
+  TIPPFLAECHE_MIN,
+} from '@/ui/tokens';
 
 type Props = { wert: Altersstufe; onWahl: (stufe: Altersstufe) => void };
 
@@ -17,8 +25,9 @@ type Props = { wert: Altersstufe; onWahl: (stufe: Altersstufe) => void };
  */
 export function AltersWahl({ wert, onWahl }: Props) {
   const { t } = useTranslation();
-  const { farben } = useTheme();
+  const { farben, modus } = useTheme();
   const [dialog, setDialog] = useState(false);
+  const Haken = symbol.haken;
 
   return (
     <View
@@ -29,7 +38,6 @@ export function AltersWahl({ wert, onWahl }: Props) {
     >
       {ALTERSSTUFEN.map((stufe) => {
         const gewaehlt = stufe === wert;
-        const schrift = gewaehlt ? farben.hintergrund : farben.text;
         return (
           <Pressable
             key={stufe}
@@ -40,19 +48,21 @@ export function AltersWahl({ wert, onWahl }: Props) {
             testID={`alter-${stufe}`}
             style={({ pressed }) => [
               styles.knopf,
-              {
-                borderColor: farben.text,
-                backgroundColor: gewaehlt ? farben.text : farben.flaeche,
-              },
+              gewaehlt
+                ? { borderColor: farben.akzent, backgroundColor: gewaehltFlaeche[modus] }
+                : { borderColor: farben.linien, backgroundColor: farben.flaeche },
               pressed && styles.gedrueckt,
             ]}
           >
-            <Schrift art="textFett" farbe={schrift}>
-              {t(`alter.${stufe}.titel`)}
-            </Schrift>
-            <Schrift art="klein" farbe={schrift}>
+            <Schrift art="textFett">{t(`alter.${stufe}.titel`)}</Schrift>
+            <Schrift art="klein" gedaempft={!gewaehlt}>
               {t(`alter.${stufe}.text`)}
             </Schrift>
+            {gewaehlt ? (
+              <View style={[styles.haken, { backgroundColor: farben.akzent }]}>
+                <Haken size={12} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
+              </View>
+            ) : null}
           </Pressable>
         );
       })}
@@ -76,7 +86,7 @@ export function AltersWahl({ wert, onWahl }: Props) {
 }
 
 const styles = StyleSheet.create({
-  gruppe: { gap: abstand.xs },
+  gruppe: { gap: abstand.s },
   knopf: {
     minHeight: TIPPFLAECHE_MIN,
     justifyContent: 'center',
@@ -84,7 +94,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: abstand.m,
     paddingVertical: abstand.xs,
     borderWidth: 2,
-    borderRadius: radius.klein + 2,
+    borderBottomWidth: 2 + kante.kachel,
+    borderRadius: radius.kachel - 4,
+  },
+  haken: {
+    position: 'absolute',
+    top: -6,
+    right: -6,
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   gedrueckt: { opacity: 0.7 },
 });

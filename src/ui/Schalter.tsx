@@ -1,8 +1,12 @@
-import { Pressable, StyleSheet, Switch, View } from 'react-native';
+import { useEffect } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { Schrift } from './Schrift';
+import { symbol } from './symbole';
 import { useTheme } from './theme';
-import { abstand, TIPPFLAECHE_MIN } from './tokens';
+import { abstand, bewegung, kraeftigerRand, TIPPFLAECHE_MIN } from './tokens';
+import { useBewegungReduziert } from './zugang';
 
 type Props = {
   titel: string;
@@ -12,9 +16,31 @@ type Props = {
   testID?: string;
 };
 
-/** Zeile mit An/Aus-Schalter. Die ganze Zeile ist antippbar. */
+const SPUR_BREITE = 58;
+const SPUR_HOEHE = 34;
+const KNAUF = 24;
+const RAND = 2.5;
+/** So weit wandert der Knauf von „aus“ nach „an“. */
+const WEG = SPUR_BREITE - KNAUF - 2 * RAND - 2 * 2.5;
+
+/**
+ * Zeile mit An/Aus-Schalter. Die ganze Zeile ist antippbar. Der Schalter ist selbst gezeichnet,
+ * damit er auf iOS und Android gleich aussieht und zum Tintenrand der Knöpfe passt: an = rot mit
+ * Haken im Knauf, aus = blass. An und Aus erkennt man an der Stellung, nicht nur an der Farbe.
+ */
 export function Schalter({ titel, beschreibung, wert, onAendern, testID }: Props) {
-  const { farben } = useTheme();
+  const { farben, modus } = useTheme();
+  const reduziert = useBewegungReduziert();
+  const stellung = useSharedValue(wert ? 1 : 0);
+  const Haken = symbol.haken;
+
+  useEffect(() => {
+    const ziel = wert ? 1 : 0;
+    stellung.set(reduziert ? ziel : withTiming(ziel, { duration: bewegung.kurz }));
+  }, [wert, reduziert, stellung]);
+
+  const knauf = useAnimatedStyle(() => ({ transform: [{ translateX: stellung.value * WEG }] }));
+
   return (
     <Pressable
       accessibilityRole="switch"
@@ -33,16 +59,26 @@ export function Schalter({ titel, beschreibung, wert, onAendern, testID }: Props
           </Schrift>
         ) : null}
       </View>
-      <Switch
-        value={wert}
-        onValueChange={onAendern}
-        trackColor={{ false: farben.textGedaempft, true: farben.akzent }}
-        thumbColor={farben.flaeche}
-        ios_backgroundColor={farben.textGedaempft}
-        // Die Zeile selbst ist das Bedienelement für Screenreader.
-        accessibilityElementsHidden
-        importantForAccessibility="no-hide-descendants"
-      />
+      <View
+        style={[
+          styles.spur,
+          {
+            backgroundColor: wert ? farben.akzent : farben.linien,
+            borderColor: kraeftigerRand[modus],
+          },
+        ]}
+      >
+        <Animated.View
+          style={[
+            styles.knauf,
+            { backgroundColor: farben.flaeche, borderColor: kraeftigerRand[modus] },
+            knauf,
+          ]}
+        >
+          {/* Fett, weil der normale Strich in 12 pt zu dünn wäre. */}
+          {wert ? <Haken size={12} color={farben.akzent} weight="bold" /> : null}
+        </Animated.View>
+      </View>
     </Pressable>
   );
 }
@@ -58,5 +94,21 @@ const styles = StyleSheet.create({
   texte: {
     flex: 1,
     gap: 2,
+  },
+  spur: {
+    width: SPUR_BREITE,
+    height: SPUR_HOEHE,
+    borderRadius: SPUR_HOEHE / 2,
+    borderWidth: RAND,
+    padding: 2.5,
+    justifyContent: 'center',
+  },
+  knauf: {
+    width: KNAUF,
+    height: KNAUF,
+    borderRadius: KNAUF / 2,
+    borderWidth: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });

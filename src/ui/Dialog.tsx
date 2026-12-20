@@ -3,7 +3,8 @@ import { Modal, StyleSheet, View } from 'react-native';
 import { Karte } from './Karte';
 import { Knopf } from './Knopf';
 import { Schrift } from './Schrift';
-import { abstand } from './tokens';
+import { useTheme } from './theme';
+import { abstand, kante, kraeftigerRand, radius } from './tokens';
 
 type Aktion = { titel: string; onPress: () => void };
 
@@ -49,8 +50,9 @@ export function Dialog({ sichtbar, titel, text, haupt, zweit, onSchliessen, test
  * zurück, das alle Tipps schluckt.
  */
 export function DialogKarte({ titel, text, haupt, zweit, testID }: InhaltProps) {
+  const { modus } = useTheme();
   return (
-    <Karte style={styles.karte} testID={testID}>
+    <Karte style={[styles.karte, { borderColor: kraeftigerRand[modus] }]} testID={testID}>
       <View accessible accessibilityRole="header">
         <Schrift art="ueberschrift">{titel}</Schrift>
       </View>
@@ -82,6 +84,9 @@ const styles = StyleSheet.create({
     marginHorizontal: 'auto',
     gap: abstand.m,
     padding: abstand.l,
+    borderWidth: 2.5,
+    borderBottomWidth: kante.knopf,
+    borderRadius: radius.gross,
   },
   knoepfe: {
     gap: abstand.s,

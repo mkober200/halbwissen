@@ -14,7 +14,7 @@ import { Schalter } from '@/ui/Schalter';
 import { Schrift } from '@/ui/Schrift';
 import { SYMBOL_GEWICHT, symbol } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
-import { abstand, TIPPFLAECHE_MIN } from '@/ui/tokens';
+import { abstand, kraeftigerRand, TIPPFLAECHE_MIN } from '@/ui/tokens';
 
 /**
  * Einstellungen (SPEC 15.1). Nur Einstellungen, die schon wirken (DECISIONS.md):
@@ -24,7 +24,7 @@ import { abstand, TIPPFLAECHE_MIN } from '@/ui/tokens';
  */
 export default function Einstellungen() {
   const { t } = useTranslation();
-  const { farben } = useTheme();
+  const { farben, modus } = useTheme();
   const name = useEinstellung('name');
   const avatar = useEinstellung('avatar');
   const haptik = useEinstellung('haptik');
@@ -43,7 +43,7 @@ export default function Einstellungen() {
         onPress={() => router.push('/einstellungen/profil')}
         testID="einstellungen-profil"
       >
-        <Karte style={styles.profil}>
+        <Karte style={[styles.profil, { borderColor: kraeftigerRand[modus] }]}>
           <Avatar wahl={avatar} groesse={64} />
           <View style={styles.profilText}>
             <Schrift art="ueberschrift" numberOfLines={1}>
@@ -116,14 +116,14 @@ export default function Einstellungen() {
 
       <View style={styles.links}>
         <Knopf
-          art="text"
+          art="zweit"
           titel={t('einstellungen.einfuehrung')}
           onPress={() => router.push('/einfuehrung')}
           testID="einstellungen-einfuehrung"
         />
         {BAUSTEINE_FREIGESCHALTET ? (
           <Knopf
-            art="text"
+            art="zweit"
             titel={t('einstellungen.bausteine')}
             onPress={() => router.push('/bausteine')}
             testID="einstellungen-bausteine"
@@ -148,5 +148,5 @@ const styles = StyleSheet.create({
   },
   profilText: { flex: 1, gap: 2 },
   gruppe: { padding: abstand.m, gap: abstand.m },
-  links: { alignItems: 'flex-start', gap: abstand.s },
+  links: { gap: abstand.s },
 });

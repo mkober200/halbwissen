@@ -7,8 +7,7 @@ import { Bildschirm } from '@/ui/Bildschirm';
 import { Karte } from '@/ui/Karte';
 import { Schrift } from '@/ui/Schrift';
 import { SYMBOL_GEWICHT, saeulenSymbol } from '@/ui/symbole';
-import { useTheme } from '@/ui/theme';
-import { abstand } from '@/ui/tokens';
+import { abstand, saeulenFlaeche, textAufFlaeche } from '@/ui/tokens';
 
 /** Abschnitte mit ihren Absätzen; die Texte stehen in de.json unter „anleitung“. */
 const ABSCHNITTE = [
@@ -49,7 +48,6 @@ const ABSCHNITTE = [
  */
 export default function Anleitung() {
   const { t } = useTranslation();
-  const { farben } = useTheme();
 
   return (
     <Bildschirm titel={t('anleitung.titel')} onZurueck={() => router.back()} testID="anleitung">
@@ -66,7 +64,17 @@ export default function Anleitung() {
               const Symbol = saeulenSymbol[saeule];
               return (
                 <View key={saeule} style={styles.saeule}>
-                  <Symbol size={28} color={farben.saeule[saeule]} weight={SYMBOL_GEWICHT} />
+                  <View
+                    style={[
+                      styles.feld,
+                      {
+                        backgroundColor: saeulenFlaeche[saeule].basis,
+                        borderBottomColor: saeulenFlaeche[saeule].kante,
+                      },
+                    ]}
+                  >
+                    <Symbol size={24} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
+                  </View>
                   <View style={styles.saeuleText}>
                     <Schrift art="textFett">{t(`anleitung.saeulen.${saeule}`)}</Schrift>
                     <Schrift gedaempft>{t(`anleitung.saeulen.${saeule}Spiele`)}</Schrift>
@@ -83,5 +91,14 @@ export default function Anleitung() {
 const styles = StyleSheet.create({
   abschnitt: { gap: abstand.s },
   saeule: { flexDirection: 'row', gap: abstand.m, alignItems: 'flex-start' },
+  /** Farbfeld der Säule mit dunklerer Unterkante, wie die Kopfbänder im Spiel. */
+  feld: {
+    width: 44,
+    height: 44,
+    borderRadius: 14,
+    borderBottomWidth: 4,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   saeuleText: { flex: 1, gap: abstand.xs },
 });

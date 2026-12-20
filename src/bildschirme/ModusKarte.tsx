@@ -4,9 +4,16 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Karte } from '@/ui/Karte';
 import { Schrift } from '@/ui/Schrift';
-import { SYMBOL_GEWICHT } from '@/ui/symbole';
+import { SYMBOL_GEWICHT, symbol as symbole } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
-import { abstand, radius, TIPPFLAECHE_MIN } from '@/ui/tokens';
+import {
+  abstand,
+  akzentFlaeche,
+  kraeftigerRand,
+  neutralFlaeche,
+  textAufFlaeche,
+  TIPPFLAECHE_MIN,
+} from '@/ui/tokens';
 
 type Props = {
   titel: string;
@@ -20,8 +27,10 @@ type Props = {
 /** Eine wählbare Karte auf „Modus wählen“ (SPEC 4.1, 16.8). */
 export function ModusKarte({ titel, text, symbol: Symbol, onPress, testID }: Props) {
   const { t } = useTranslation();
-  const { farben } = useTheme();
+  const { farben, modus } = useTheme();
   const verfuegbar = onPress !== undefined;
+  const Weiter = symbole.weiter;
+  const feld = verfuegbar ? akzentFlaeche : neutralFlaeche;
 
   return (
     <Pressable
@@ -34,15 +43,21 @@ export function ModusKarte({ titel, text, symbol: Symbol, onPress, testID }: Pro
       testID={testID}
       style={({ pressed }) => pressed && styles.gedrueckt}
     >
-      <Karte style={styles.karte}>
-        <View style={[styles.symbol, { borderColor: farben.text }]}>
-          <Symbol size={28} color={farben.text} weight={SYMBOL_GEWICHT} />
+      <Karte style={[styles.karte, verfuegbar && { borderColor: kraeftigerRand[modus] }]}>
+        <View
+          style={[
+            styles.symbol,
+            { backgroundColor: feld.basis, borderBottomColor: feld.kante },
+            !verfuegbar && styles.blass,
+          ]}
+        >
+          <Symbol size={28} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
         </View>
         <View style={styles.texte}>
           <View style={styles.kopf}>
             <Schrift art="ueberschrift">{titel}</Schrift>
             {!verfuegbar && (
-              <View style={[styles.schild, { borderColor: farben.textGedaempft }]}>
+              <View style={[styles.schild, { backgroundColor: farben.linien }]}>
                 <Schrift art="etikett" gedaempft>
                   {t('modus.bald')}
                 </Schrift>
@@ -51,6 +66,11 @@ export function ModusKarte({ titel, text, symbol: Symbol, onPress, testID }: Pro
           </View>
           <Schrift gedaempft>{text}</Schrift>
         </View>
+        {verfuegbar ? (
+          <View style={styles.pfeil}>
+            <Weiter size={24} color={farben.text} weight={SYMBOL_GEWICHT} />
+          </View>
+        ) : null}
       </Karte>
     </Pressable>
   );
@@ -64,13 +84,15 @@ const styles = StyleSheet.create({
     minHeight: TIPPFLAECHE_MIN,
   },
   symbol: {
-    width: TIPPFLAECHE_MIN,
-    height: TIPPFLAECHE_MIN,
-    borderRadius: TIPPFLAECHE_MIN / 2,
-    borderWidth: 2,
+    width: 52,
+    height: 52,
+    borderRadius: 16,
+    borderBottomWidth: 4,
     alignItems: 'center',
     justifyContent: 'center',
   },
+  blass: { opacity: 0.45 },
+  pfeil: { alignSelf: 'center' },
   texte: { flex: 1, gap: abstand.xs },
   kopf: {
     flexDirection: 'row',
@@ -79,9 +101,9 @@ const styles = StyleSheet.create({
     gap: abstand.s,
   },
   schild: {
-    borderWidth: 1,
-    borderRadius: radius.klein,
+    borderRadius: 12,
     paddingHorizontal: abstand.s,
+    paddingVertical: 1,
   },
   gedrueckt: { opacity: 0.85 },
 });

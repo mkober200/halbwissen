@@ -1,13 +1,14 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Schrift } from './Schrift';
+import { Bandbogen, BandFarbeProvider, INHALT_MAX, useBandMasse } from './Kopfband';
+import { Schrift, SchriftFarbeProvider } from './Schrift';
 import { Scrollflaeche } from './Scrollflaeche';
 import { SYMBOL_GEWICHT, symbol } from './symbole';
 import { useTheme } from './theme';
-import { abstand, TIPPFLAECHE_MIN } from './tokens';
+import { abstand, akzentFlaeche, textAufFlaeche, TIPPFLAECHE_MIN } from './tokens';
 
 type Props = {
   children: ReactNode;
@@ -26,7 +27,11 @@ type Props = {
   testID?: string;
 };
 
-/** Grundgerüst aller Bildschirme: sicherer Bereich, Kopfzeile, scrollbarer Inhalt, max. 560 pt breit. */
+/**
+ * Grundgerüst aller Bildschirme außerhalb der Partie: rotes Kopfband mit Bogen wie auf dem
+ * Startbildschirm, darauf „Zurück“ und der Titel groß in Weiß, darunter scrollbarer Inhalt,
+ * max. 560 pt breit (DECISIONS.md „Menüs im neuen Design“).
+ */
 export function Bildschirm({
   children,
   titel,
@@ -39,40 +44,76 @@ export function Bildschirm({
 }: Props) {
   const { t } = useTranslation();
   const { farben } = useTheme();
+  const rand = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+  const masse = useBandMasse();
   const Zurueck = symbol.zurueck;
+  const band = akzentFlaeche;
+  const mitKopf = titel !== undefined || onZurueck !== undefined || !!links || !!rechts;
 
   return (
-    <SafeAreaView style={[styles.wurzel, { backgroundColor: farben.hintergrund }]} testID={testID}>
-      {titel !== undefined || onZurueck || links || rechts ? (
-        <View style={styles.kopf}>
-          {onZurueck ? (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t('allgemein.zurueck')}
-              onPress={onZurueck}
-              hitSlop={abstand.s}
-              style={styles.zurueck}
-            >
-              <Zurueck size={28} color={farben.text} weight={SYMBOL_GEWICHT} />
-            </Pressable>
+    <BandFarbeProvider value={band}>
+      <View style={[styles.wurzel, { backgroundColor: farben.hintergrund }]} testID={testID}>
+        <View style={{ backgroundColor: mitKopf ? band.basis : undefined, paddingTop: rand.top }}>
+          {mitKopf ? (
+            <SchriftFarbeProvider value={textAufFlaeche}>
+              <View style={styles.kopf}>
+                {onZurueck ? (
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={t('allgemein.zurueck')}
+                    onPress={onZurueck}
+                    hitSlop={abstand.s}
+                    style={({ pressed }) => [styles.zurueck, pressed && styles.gedrueckt]}
+                    testID="zurueck"
+                  >
+                    <View style={[styles.kreis, { backgroundColor: band.kante }]}>
+                      <Zurueck size={24} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
+                    </View>
+                  </Pressable>
+                ) : null}
+                {titel ? (
+                  <View accessible accessibilityRole="header" style={styles.titel}>
+                    <Schrift
+                      art="titel"
+                      numberOfLines={1}
+                      adjustsFontSizeToFit
+                      minimumFontScale={0.6}
+                    >
+                      {titel}
+                    </Schrift>
+                  </View>
+                ) : (
+                  <View style={styles.titel}>{links}</View>
+                )}
+                {rechts}
+              </View>
+            </SchriftFarbeProvider>
           ) : null}
-          {titel ? (
-            <View accessible accessibilityRole="header" style={styles.titel}>
-              <Schrift art="ueberschrift" numberOfLines={1}>
-                {titel}
-              </Schrift>
-            </View>
-          ) : (
-            <View style={styles.titel}>{links}</View>
-          )}
-          {rechts}
         </View>
-      ) : null}
-      <Scrollflaeche contentContainerStyle={[styles.inhalt, mittig && styles.mittig]}>
-        {children}
-      </Scrollflaeche>
-      {unten ? <View style={styles.unten}>{unten}</View> : null}
-    </SafeAreaView>
+        <Scrollflaeche
+          contentContainerStyle={[
+            styles.inhalt,
+            mitKopf && { paddingTop: masse.abstand + abstand.s },
+            !unten && { paddingBottom: abstand.l + rand.bottom },
+            mittig && styles.mittig,
+          ]}
+        >
+          {mitKopf ? (
+            <View
+              pointerEvents="none"
+              style={[styles.bogen, { left: -Math.max(0, (width - INHALT_MAX) / 2) }]}
+            >
+              <Bandbogen farbe={band.basis} breite={width} tiefe={masse.bogen} />
+            </View>
+          ) : null}
+          {children}
+        </Scrollflaeche>
+        {unten ? (
+          <View style={[styles.unten, { paddingBottom: abstand.m + rand.bottom }]}>{unten}</View>
+        ) : null}
+      </View>
+    </BandFarbeProvider>
   );
 }
 
@@ -83,9 +124,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: abstand.s,
     paddingHorizontal: abstand.m,
+    paddingBottom: abstand.xs,
     minHeight: TIPPFLAECHE_MIN + abstand.s,
     width: '100%',
-    maxWidth: 560,
+    maxWidth: INHALT_MAX,
     alignSelf: 'center',
   },
   zurueck: {
@@ -93,24 +135,34 @@ const styles = StyleSheet.create({
     height: TIPPFLAECHE_MIN,
     alignItems: 'center',
     justifyContent: 'center',
-    marginLeft: -abstand.s,
+    marginLeft: -abstand.xs,
   },
+  /** Dunklerer roter Kreis wie die Knöpfe oben auf dem Startbildschirm. */
+  kreis: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  gedrueckt: { opacity: 0.6 },
   titel: { flex: 1 },
+  bogen: { position: 'absolute', top: 0 },
   inhalt: {
     flexGrow: 1,
     padding: abstand.l,
     gap: abstand.l,
     width: '100%',
-    maxWidth: 560,
+    maxWidth: INHALT_MAX,
     alignSelf: 'center',
   },
   mittig: { justifyContent: 'center' },
   unten: {
+    gap: abstand.s,
     paddingHorizontal: abstand.l,
-    paddingBottom: abstand.m,
     paddingTop: abstand.s,
     width: '100%',
-    maxWidth: 560,
+    maxWidth: INHALT_MAX,
     alignSelf: 'center',
   },
 });

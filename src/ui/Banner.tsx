@@ -10,7 +10,16 @@ import Animated, {
 import { Schrift } from './Schrift';
 import { SYMBOL_GEWICHT, symbol } from './symbole';
 import { useTheme } from './theme';
-import { abstand, radius, schatten } from './tokens';
+import {
+  abstand,
+  kante,
+  kraeftigerRand,
+  minusFlaeche,
+  neutralFlaeche,
+  plusFlaeche,
+  radius,
+  textAufFlaeche,
+} from './tokens';
 
 export type BannerArt = 'info' | 'erfolg' | 'fehler';
 
@@ -31,9 +40,12 @@ const SYMBOLE = { info: symbol.info, erfolg: symbol.erfolg, fehler: symbol.fehle
  * nie nur an der Farbe (SPEC 18.10).
  */
 export function Banner({ art, text, titel, dauerMs, onFertig, testID }: Props) {
-  const { farben } = useTheme();
+  const { farben, modus } = useTheme();
   const Symbol = SYMBOLE[art];
   const farbe = art === 'erfolg' ? farben.richtig : art === 'fehler' ? farben.falsch : farben.text;
+  // Farbfeld hinter dem Symbol: dunkel genug für ein weißes Symbol, in beiden Modi gleich.
+  const feld =
+    art === 'erfolg' ? plusFlaeche : art === 'fehler' ? minusFlaeche : neutralFlaeche.basis;
 
   return (
     <View
@@ -43,12 +55,13 @@ export function Banner({ art, text, titel, dauerMs, onFertig, testID }: Props) {
       testID={testID}
       style={[
         styles.banner,
-        schatten.karte,
-        { backgroundColor: farben.flaeche, borderColor: farben.linien, borderLeftColor: farbe },
+        { backgroundColor: farben.flaeche, borderColor: kraeftigerRand[modus] },
       ]}
     >
       <View style={styles.zeile}>
-        <Symbol size={28} color={farbe} weight={SYMBOL_GEWICHT} />
+        <View style={[styles.feld, { backgroundColor: feld }]}>
+          <Symbol size={24} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
+        </View>
         <View style={styles.texte}>
           {titel ? <Schrift art="textFett">{titel}</Schrift> : null}
           <Schrift>{text}</Schrift>
@@ -88,11 +101,18 @@ export function Fortschritt({ dauerMs, onFertig, farbe }: FortschrittProps) {
 
 const styles = StyleSheet.create({
   banner: {
-    borderWidth: 1,
-    borderLeftWidth: 6,
-    borderRadius: radius.klein,
+    borderWidth: 2,
+    borderBottomWidth: 2 + kante.kachel,
+    borderRadius: radius.kachel,
     padding: abstand.m,
     gap: abstand.s,
+  },
+  feld: {
+    width: 40,
+    height: 40,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   zeile: {
     flexDirection: 'row',

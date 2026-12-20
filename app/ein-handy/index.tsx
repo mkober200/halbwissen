@@ -28,7 +28,7 @@ import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { SYMBOL_GEWICHT, symbol } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
-import { abstand, radius, TIPPFLAECHE_MIN } from '@/ui/tokens';
+import { abstand, kante, radius, TIPPFLAECHE_MIN } from '@/ui/tokens';
 
 /**
  * Ein Handy einrichten (SPEC 3.2, 4.1): Spieler, Altersstufe und Länge wählen, dann „Spiel starten“.
@@ -262,8 +262,9 @@ const styles = StyleSheet.create({
     gap: abstand.s,
     minHeight: TIPPFLAECHE_MIN,
     paddingHorizontal: abstand.m,
-    borderWidth: 1,
-    borderRadius: radius.karte,
+    borderWidth: 2,
+    borderBottomWidth: 2 + kante.kachel,
+    borderRadius: radius.kachel - 4,
   },
   gedrueckt: { opacity: 0.5 },
 });

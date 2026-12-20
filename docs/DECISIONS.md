@@ -1407,3 +1407,9 @@ Format pro Eintrag:
     - 1. Chips auf den setzen, der am schnellsten ist. 2. Symbole ansehen (erst 16, dann 20, dann 24), dann ändert sich das Bild. 3. Unten aus 4 tippen, was fehlt oder neu ist. 3-mal, die Zeiten zählen zusammen.
     - Chips: Platz 1 +100, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg.
 - **Begründung:** Wunsch des Nutzers vom 20.12. um 22:58: „Bei Symbole mit 16 beginnen dann immer 4 dazu.“
+
+## 2026-12-20 · Menüs, Einstellungen, Anleitung und Einführung im neuen Design
+
+- **Betrifft:** SPEC 4.1, 11, 15.1, 16; `src/ui/Bildschirm.tsx`, `Schalter.tsx`, `Dialog.tsx`, `Banner.tsx`, `src/bildschirme/ModusKarte.tsx`, `ProbierRunde.tsx`, `src/partie/ui/AltersWahl.tsx`, `HostMenue.tsx`, `app/einfuehrung.tsx`, `app/anleitung.tsx`, `app/einstellungen/index.tsx`, `app/ein-handy/index.tsx`
+- **Entscheidung:** Alle Bildschirme außerhalb der Partie bekommen das rote Kopfband mit Bogen wie der Startbildschirm: runder „Zurück“-Knopf, Titel groß in Weiß. Was man antippen kann, hat einen Tintenrand und eine harte Unterkante (Modus-Karten, Profil-Karte, Dialoge, Menü im Spiel); reine Info-Karten behalten den hellen Rand. Die Alterswahl sieht aus wie jede andere Auswahl (roter Rand, Haken) statt schwarz gefüllt. Der An/Aus-Schalter ist selbst gezeichnet (gleich auf iOS und Android): an = rot mit Haken im Knauf rechts, aus = blass mit Knauf links. Die Anleitung zeigt die vier Säulen als Farbfelder. Die Einführung hat oben einen Balken mit vier Abschnitten und „Schritt x von 4“; Willkommen ist eine rote Fläche mit dem Chip, die Probierrunde trägt das Grün der Säule Skill und zeigt das Ergebnis groß auf dem Band wie im Spiel. Texte, Reihenfolge und Regeln bleiben gleich.
+- **Begründung:** Wunsch des Nutzers nach der Testversion 4b: Nach den Spielen sollen auch die übrigen Bildschirme umgebaut werden, damit die App nicht zweigeteilt wirkt.
