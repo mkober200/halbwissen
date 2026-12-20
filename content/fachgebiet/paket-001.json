@@ -1,0 +1,2510 @@
+[
+  {
+    "id": "fg-000001",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "NASA Solar System Exploration",
+    "thema": "Das Sonnensystem",
+    "fragen": [
+      {
+        "frage": "Welcher Planet dreht sich rückwärts um die eigene Achse, also anders herum als die Erde?",
+        "optionen": [
+          "Venus",
+          "Mars",
+          "Jupiter",
+          "Merkur"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie heißt der höchste bekannte Vulkan im Sonnensystem?",
+        "optionen": [
+          "Mauna Loa",
+          "Maxwell Montes",
+          "Olympus Mons",
+          "Valles Marineris"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie lange braucht das Licht der Sonne ungefähr bis zur Erde?",
+        "optionen": [
+          "Etwa 8 Minuten",
+          "Etwa 8 Sekunden",
+          "Etwa 8 Stunden",
+          "Etwa 80 Minuten"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000002",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "FIFA",
+    "thema": "Fußball-Weltmeisterschaften",
+    "fragen": [
+      {
+        "frage": "In welchem Land fand die allererste Fußball-WM statt?",
+        "optionen": [
+          "Brasilien",
+          "Italien",
+          "England",
+          "Uruguay"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Gegen welches Land gewann Deutschland das WM-Finale 1954, das „Wunder von Bern“?",
+        "optionen": [
+          "Brasilien",
+          "Ungarn",
+          "Österreich",
+          "Niederlande"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wer schoss im WM-Finale 2014 das Siegtor für Deutschland?",
+        "optionen": [
+          "Thomas Müller",
+          "Miroslav Klose",
+          "André Schürrle",
+          "Mario Götze"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000003",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Formula 1 (formula1.com)",
+    "thema": "Formel 1",
+    "fragen": [
+      {
+        "frage": "Wie viele Weltmeistertitel holte Michael Schumacher?",
+        "optionen": [
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Was bedeutet die blaue Flagge für einen Fahrer?",
+        "optionen": [
+          "Ein schnelleres Auto will überrunden, Platz machen",
+          "Das Rennen ist abgebrochen",
+          "Öl auf der Strecke",
+          "Letzte Runde"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher Rennstall hat seinen Sitz in Maranello?",
+        "optionen": [
+          "Maserati",
+          "Lamborghini",
+          "Ferrari",
+          "Alfa Romeo"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000004",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "J. K. Rowling: Harry Potter, Band 1–7 (Carlsen)",
+    "thema": "Harry Potter (die Bücher)",
+    "fragen": [
+      {
+        "frage": "Wie heißt die Bank der Zauberer?",
+        "optionen": [
+          "Gringold",
+          "Gringotts",
+          "Galleonen-Haus",
+          "Knockturn-Bank"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welches Haus von Hogwarts hat einen Dachs als Wappentier?",
+        "optionen": [
+          "Ravenclaw",
+          "Gryffindor",
+          "Slytherin",
+          "Hufflepuff"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie heißt Harrys Eule?",
+        "optionen": [
+          "Errol",
+          "Hedwig",
+          "Pig",
+          "Fawkes"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000005",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Brockhaus Riemann Musiklexikon",
+    "thema": "Klassische Musik",
+    "fragen": [
+      {
+        "frage": "Wie viele Sinfonien hat Ludwig van Beethoven vollendet?",
+        "optionen": [
+          "5",
+          "9",
+          "7",
+          "12"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wer komponierte „Die vier Jahreszeiten“?",
+        "optionen": [
+          "Johann Sebastian Bach",
+          "Wolfgang Amadeus Mozart",
+          "Georg Friedrich Händel",
+          "Antonio Vivaldi"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "In welcher Stadt wurde Wolfgang Amadeus Mozart geboren?",
+        "optionen": [
+          "Wien",
+          "Salzburg",
+          "Prag",
+          "München"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000006",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "The Beatles Story, Liverpool",
+    "thema": "Die Beatles",
+    "fragen": [
+      {
+        "frage": "Aus welcher Stadt stammten die Beatles?",
+        "optionen": [
+          "Liverpool",
+          "London",
+          "Manchester",
+          "Birmingham"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wer ersetzte 1962 Pete Best am Schlagzeug der Beatles?",
+        "optionen": [
+          "Keith Moon",
+          "Stuart Sutcliffe",
+          "Ringo Starr",
+          "Charlie Watts"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "In welcher deutschen Stadt spielten die Beatles vor ihrem Durchbruch oft wochenlang?",
+        "optionen": [
+          "Hamburg",
+          "Berlin",
+          "Köln",
+          "München"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000007",
+    "spiel": "fachgebiet",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "FIDE-Schachregeln",
+    "thema": "Schach",
+    "fragen": [
+      {
+        "frage": "Wie heißt der Zug, bei dem König und Turm zugleich ziehen?",
+        "optionen": [
+          "Gambit",
+          "En passant",
+          "Fianchetto",
+          "Rochade"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie heißt es, wenn der König nicht im Schach steht, sein Spieler aber keinen erlaubten Zug mehr hat?",
+        "optionen": [
+          "Matt",
+          "Patt",
+          "Remis durch Wiederholung",
+          "Zugzwang"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Auf welchem Feld steht die weiße Dame zu Beginn?",
+        "optionen": [
+          "e1",
+          "d8",
+          "c1",
+          "d1"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000008",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Hering: Lexikon der Küche",
+    "thema": "Kochen wie ein Profi",
+    "fragen": [
+      {
+        "frage": "Was bedeutet „blanchieren“?",
+        "optionen": [
+          "Langsam im Ofen schmoren",
+          "Scharf in Fett anbraten",
+          "Kurz in kochendem Wasser garen und dann abschrecken",
+          "In Alkohol flambieren"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche Grundsoße entsteht aus Mehlschwitze und Milch?",
+        "optionen": [
+          "Béchamel",
+          "Hollandaise",
+          "Velouté",
+          "Espagnole"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Was ist ein „Mirepoix“?",
+        "optionen": [
+          "Eine Fischsuppe aus Marseille",
+          "Ein süßer Eierschaum",
+          "Gewürfeltes Röstgemüse aus Zwiebel, Möhre und Sellerie",
+          "Ein Messer zum Filetieren"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000009",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 3,
+    "altersstufe": "erwachsen",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutsches Weininstitut; Comité Champagne",
+    "thema": "Wein",
+    "fragen": [
+      {
+        "frage": "Welche Rebsorte ist für Champagner nicht zugelassen?",
+        "optionen": [
+          "Chardonnay",
+          "Pinot Noir",
+          "Riesling",
+          "Pinot Meunier"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welches ist das größte Weinanbaugebiet Deutschlands?",
+        "optionen": [
+          "Rheinhessen",
+          "Mosel",
+          "Pfalz",
+          "Franken"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Aus welcher Region Italiens kommt der Chianti?",
+        "optionen": [
+          "Piemont",
+          "Venetien",
+          "Toskana",
+          "Sizilien"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000010",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "erwachsen",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutscher Brauer-Bund",
+    "thema": "Bier",
+    "fragen": [
+      {
+        "frage": "Welche Zutat gehört nicht zu den klassischen vier nach dem Reinheitsgebot?",
+        "optionen": [
+          "Hopfen",
+          "Zucker",
+          "Malz",
+          "Hefe"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "In welcher Stadt ist Altbier zu Hause?",
+        "optionen": [
+          "Köln",
+          "Dortmund",
+          "Bamberg",
+          "Düsseldorf"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welches dieser Biere ist untergärig?",
+        "optionen": [
+          "Weizen",
+          "Pils",
+          "Kölsch",
+          "Alt"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000011",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "NABU",
+    "thema": "Vögel",
+    "fragen": [
+      {
+        "frage": "Welcher Vogel kann rückwärts fliegen?",
+        "optionen": [
+          "Kolibri",
+          "Schwalbe",
+          "Mauersegler",
+          "Specht"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher ist der größte lebende Vogel?",
+        "optionen": [
+          "Emu",
+          "Kondor",
+          "Strauß",
+          "Albatros"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welcher Vogel legt seine Eier in fremde Nester?",
+        "optionen": [
+          "Kuckuck",
+          "Elster",
+          "Amsel",
+          "Star"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000012",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Smithsonian Ocean",
+    "thema": "Leben im Meer",
+    "fragen": [
+      {
+        "frage": "Wie viele Herzen hat ein Oktopus?",
+        "optionen": [
+          "1",
+          "2",
+          "8",
+          "3"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Zu welcher Tiergruppe gehören Seepferdchen?",
+        "optionen": [
+          "Weichtiere",
+          "Fische",
+          "Krebstiere",
+          "Säugetiere"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wer trägt bei Seepferdchen die Jungen aus?",
+        "optionen": [
+          "Das Weibchen",
+          "Beide abwechselnd",
+          "Niemand, die Eier treiben frei",
+          "Das Männchen"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000013",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Museum für Naturkunde Berlin",
+    "thema": "Dinosaurier",
+    "fragen": [
+      {
+        "frage": "Welcher Dinosaurier hatte große Knochenplatten auf dem Rücken?",
+        "optionen": [
+          "Triceratops",
+          "Brachiosaurus",
+          "Velociraptor",
+          "Stegosaurus"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Am Ende welches Erdzeitalters starben die meisten Dinosaurier aus?",
+        "optionen": [
+          "Jura",
+          "Kreidezeit",
+          "Trias",
+          "Perm"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welche heute lebende Tiergruppe stammt von Dinosauriern ab?",
+        "optionen": [
+          "Krokodile",
+          "Eidechsen",
+          "Schildkröten",
+          "Vögel"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000014",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "IUPAC Periodensystem",
+    "thema": "Chemische Elemente",
+    "fragen": [
+      {
+        "frage": "Welches chemische Zeichen hat Gold?",
+        "optionen": [
+          "Go",
+          "Ag",
+          "Au",
+          "Gd"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welches Metall ist bei Zimmertemperatur flüssig?",
+        "optionen": [
+          "Quecksilber",
+          "Blei",
+          "Zinn",
+          "Natrium"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Für welches Element steht das Zeichen W?",
+        "optionen": [
+          "Wasserstoff",
+          "Wismut",
+          "Wolfram",
+          "Vanadium"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000015",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Prometheus Lernatlas der Anatomie",
+    "thema": "Der menschliche Körper",
+    "fragen": [
+      {
+        "frage": "Wie viele Knochen hat ein erwachsener Mensch ungefähr?",
+        "optionen": [
+          "156",
+          "206",
+          "256",
+          "306"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welches ist das größte Organ des Menschen?",
+        "optionen": [
+          "Die Leber",
+          "Die Lunge",
+          "Das Herz",
+          "Die Haut"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wo liegt der kleinste Knochen des Menschen?",
+        "optionen": [
+          "Im kleinen Zeh",
+          "Im Ohr",
+          "In der Nase",
+          "Im Finger"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000016",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Umweltbundesamt",
+    "thema": "Flüsse in Deutschland",
+    "fragen": [
+      {
+        "frage": "Welcher Fluss fließt durch Dresden?",
+        "optionen": [
+          "Elbe",
+          "Oder",
+          "Saale",
+          "Spree"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "In welches Meer mündet die Donau?",
+        "optionen": [
+          "Mittelmeer",
+          "Adria",
+          "Schwarzes Meer",
+          "Ostsee"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "An welchem Fluss liegt Frankfurt in Hessen?",
+        "optionen": [
+          "Main",
+          "Rhein",
+          "Neckar",
+          "Mosel"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000017",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Auswärtiges Amt, Länderinformationen",
+    "thema": "Hauptstädte der Welt",
+    "fragen": [
+      {
+        "frage": "Wie heißt die Hauptstadt von Australien?",
+        "optionen": [
+          "Canberra",
+          "Sydney",
+          "Melbourne",
+          "Perth"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie heißt die Hauptstadt von Kanada?",
+        "optionen": [
+          "Toronto",
+          "Montreal",
+          "Ottawa",
+          "Vancouver"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie heißt die Hauptstadt der Türkei?",
+        "optionen": [
+          "Ankara",
+          "Istanbul",
+          "Izmir",
+          "Antalya"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000018",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Statistisches Bundesamt",
+    "thema": "Deutsche Bundesländer",
+    "fragen": [
+      {
+        "frage": "Wie heißt die Landeshauptstadt von Niedersachsen?",
+        "optionen": [
+          "Braunschweig",
+          "Oldenburg",
+          "Osnabrück",
+          "Hannover"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welches Bundesland hat die größte Fläche?",
+        "optionen": [
+          "Niedersachsen",
+          "Bayern",
+          "Baden-Württemberg",
+          "Nordrhein-Westfalen"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißt die Landeshauptstadt von Schleswig-Holstein?",
+        "optionen": [
+          "Lübeck",
+          "Flensburg",
+          "Neumünster",
+          "Kiel"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000019",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Brockhaus Enzyklopädie",
+    "thema": "Das alte Rom",
+    "fragen": [
+      {
+        "frage": "Wer war der erste römische Kaiser?",
+        "optionen": [
+          "Julius Caesar",
+          "Nero",
+          "Augustus",
+          "Trajan"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welcher Vulkan begrub die Stadt Pompeji?",
+        "optionen": [
+          "Vesuv",
+          "Ätna",
+          "Stromboli",
+          "Vulcano"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie heißt der Grenzwall der Römer in Deutschland?",
+        "optionen": [
+          "Hadrianswall",
+          "Rubikon",
+          "Limes",
+          "Forum"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000020",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Ägyptisches Museum Berlin",
+    "thema": "Das alte Ägypten",
+    "fragen": [
+      {
+        "frage": "Welcher Pharao wurde durch sein fast unberührtes Grab berühmt?",
+        "optionen": [
+          "Ramses II.",
+          "Tutanchamun",
+          "Cheops",
+          "Echnaton"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Mit welchem Fundstück wurden die Hieroglyphen entziffert?",
+        "optionen": [
+          "Totenbuch",
+          "Papyrus Ebers",
+          "Narmer-Palette",
+          "Stein von Rosette"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wo stehen die drei großen Pyramiden?",
+        "optionen": [
+          "Luxor",
+          "Gizeh",
+          "Assuan",
+          "Alexandria"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000021",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutsche Burgenvereinigung",
+    "thema": "Ritter und Burgen",
+    "fragen": [
+      {
+        "frage": "Wie heißt der Zweikampf zu Pferd mit Lanzen?",
+        "optionen": [
+          "Buhurt",
+          "Tjost",
+          "Turnei",
+          "Quintana"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißt der hohe Hauptturm einer Burg?",
+        "optionen": [
+          "Zwinger",
+          "Palas",
+          "Kemenate",
+          "Bergfried"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie hieß ein Junge in der Ausbildung zum Ritter, bevor er Knappe wurde?",
+        "optionen": [
+          "Herold",
+          "Page",
+          "Vasall",
+          "Junker"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000022",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Internationales Olympisches Komitee",
+    "thema": "Olympische Spiele",
+    "fragen": [
+      {
+        "frage": "Wo fanden die Olympischen Spiele der Antike statt?",
+        "optionen": [
+          "Olympia",
+          "Athen",
+          "Sparta",
+          "Delphi"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welche Disziplin gehört nicht zum Zehnkampf?",
+        "optionen": [
+          "Stabhochsprung",
+          "Speerwurf",
+          "Hammerwurf",
+          "1500-Meter-Lauf"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wofür stehen die fünf olympischen Ringe?",
+        "optionen": [
+          "Die fünf Erdteile",
+          "Fünf antike Götter",
+          "Die ersten fünf Gastgeber",
+          "Fünf Sportarten"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000023",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "International Tennis Federation",
+    "thema": "Tennis",
+    "fragen": [
+      {
+        "frage": "Auf welchem Belag wird in Wimbledon gespielt?",
+        "optionen": [
+          "Sand",
+          "Hartplatz",
+          "Teppich",
+          "Rasen"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welches Grand-Slam-Turnier wird auf Sand gespielt?",
+        "optionen": [
+          "US Open",
+          "French Open",
+          "Australian Open",
+          "Wimbledon"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie viele Sätze muss ein Spieler im Herren-Einzel eines Grand-Slam-Turniers gewinnen?",
+        "optionen": [
+          "2",
+          "4",
+          "5",
+          "3"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000024",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "FIBA-Regeln",
+    "thema": "Basketball",
+    "fragen": [
+      {
+        "frage": "Wie hoch hängt der Korb beim Basketball?",
+        "optionen": [
+          "2,75 Meter",
+          "3,35 Meter",
+          "3,05 Meter",
+          "3,50 Meter"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie viele Spieler hat ein Team gleichzeitig auf dem Feld?",
+        "optionen": [
+          "5",
+          "4",
+          "6",
+          "7"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher Deutsche wurde mit Dallas NBA-Meister?",
+        "optionen": [
+          "Dennis Schröder",
+          "Detlef Schrempf",
+          "Dirk Nowitzki",
+          "Franz Wagner"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000025",
+    "spiel": "fachgebiet",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutsches Spielearchiv Nürnberg",
+    "thema": "Brettspiele",
+    "fragen": [
+      {
+        "frage": "Wie heißt die teuerste Straße im klassischen deutschen Monopoly?",
+        "optionen": [
+          "Parkstraße",
+          "Opernplatz",
+          "Schlossallee",
+          "Badstraße"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Mit wie vielen Steinen beginnt jeder Spieler bei Mühle?",
+        "optionen": [
+          "9",
+          "7",
+          "10",
+          "12"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Aus welchem Land stammt das Brettspiel Go?",
+        "optionen": [
+          "Japan",
+          "Korea",
+          "China",
+          "Indien"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000026",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Brüder Grimm: Kinder- und Hausmärchen",
+    "thema": "Märchen der Brüder Grimm",
+    "fragen": [
+      {
+        "frage": "Was verspricht die Müllerstochter Rumpelstilzchen in der dritten Nacht?",
+        "optionen": [
+          "Ihre Krone",
+          "Ihr erstes Kind",
+          "Ihren Ring",
+          "Ihre Halskette"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Was streut Hänsel beim zweiten Mal auf den Weg in den Wald?",
+        "optionen": [
+          "Kieselsteine",
+          "Erbsen",
+          "Federn",
+          "Brotkrumen"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welches Tier steht bei den Bremer Stadtmusikanten ganz oben?",
+        "optionen": [
+          "Die Katze",
+          "Der Hahn",
+          "Der Hund",
+          "Der Esel"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000027",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Gustav Schwab: Sagen des klassischen Altertums",
+    "thema": "Griechische Sagen",
+    "fragen": [
+      {
+        "frage": "Wer ist der Götterbote der Griechen?",
+        "optionen": [
+          "Hermes",
+          "Apollon",
+          "Ares",
+          "Hephaistos"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wer ist der griechische Gott des Meeres?",
+        "optionen": [
+          "Hades",
+          "Kronos",
+          "Poseidon",
+          "Dionysos"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welcher Held schlug der Medusa den Kopf ab?",
+        "optionen": [
+          "Perseus",
+          "Herakles",
+          "Theseus",
+          "Achilles"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000028",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Snorri Sturluson: Edda",
+    "thema": "Nordische Sagen",
+    "fragen": [
+      {
+        "frage": "Wie heißt Thors Hammer?",
+        "optionen": [
+          "Gungnir",
+          "Gram",
+          "Draupnir",
+          "Mjölnir"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wer ist der Göttervater der nordischen Sagen?",
+        "optionen": [
+          "Thor",
+          "Odin",
+          "Loki",
+          "Freyr"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißt der Weltenbaum?",
+        "optionen": [
+          "Asgard",
+          "Bifröst",
+          "Midgard",
+          "Yggdrasil"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000029",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Musée du Louvre; MoMA; Vatikanische Museen",
+    "thema": "Berühmte Gemälde",
+    "fragen": [
+      {
+        "frage": "Wer malte „Die Sternennacht“?",
+        "optionen": [
+          "Claude Monet",
+          "Paul Cézanne",
+          "Edvard Munch",
+          "Vincent van Gogh"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "In welchem Museum hängt die Mona Lisa?",
+        "optionen": [
+          "Uffizien",
+          "Louvre",
+          "Prado",
+          "Rijksmuseum"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wer malte die Decke der Sixtinischen Kapelle?",
+        "optionen": [
+          "Raffael",
+          "Leonardo da Vinci",
+          "Botticelli",
+          "Michelangelo"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000030",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "UNESCO-Welterbe; Société d'Exploitation de la Tour Eiffel",
+    "thema": "Berühmte Bauwerke",
+    "fragen": [
+      {
+        "frage": "Wer entwarf die Sagrada Família in Barcelona?",
+        "optionen": [
+          "Le Corbusier",
+          "Oscar Niemeyer",
+          "Antoni Gaudí",
+          "Santiago Calatrava"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Woraus besteht der Eiffelturm hauptsächlich?",
+        "optionen": [
+          "Eisen",
+          "Stahlbeton",
+          "Aluminium",
+          "Kupfer"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "In welchem Land steht die Felsenstadt Petra?",
+        "optionen": [
+          "Ägypten",
+          "Syrien",
+          "Jordanien",
+          "Saudi-Arabien"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000031",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden Informatik",
+    "thema": "Computer",
+    "fragen": [
+      {
+        "frage": "Wofür steht CPU?",
+        "optionen": [
+          "Computer Power Unit",
+          "Central Processing Unit",
+          "Central Program Utility",
+          "Core Processing Usage"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie viele Bit sind ein Byte?",
+        "optionen": [
+          "4",
+          "10",
+          "16",
+          "8"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher Dezimalzahl entspricht die Binärzahl 101?",
+        "optionen": [
+          "3",
+          "5",
+          "6",
+          "10"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000032",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutsches Museum München",
+    "thema": "Erfinder",
+    "fragen": [
+      {
+        "frage": "Wer erfand in Europa den Buchdruck mit beweglichen Buchstaben?",
+        "optionen": [
+          "Johannes Gutenberg",
+          "Martin Luther",
+          "Albrecht Dürer",
+          "Gottlieb Daimler"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wer meldete das Patent für den ersten Motorwagen an?",
+        "optionen": [
+          "Gottlieb Daimler",
+          "Rudolf Diesel",
+          "Carl Benz",
+          "Nikolaus Otto"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wer baute mit der Z3 den ersten funktionsfähigen programmgesteuerten Rechner?",
+        "optionen": [
+          "Konrad Zuse",
+          "Alan Turing",
+          "Heinz Nixdorf",
+          "John von Neumann"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000033",
+    "spiel": "fachgebiet",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden: Redewendungen",
+    "thema": "Redewendungen",
+    "fragen": [
+      {
+        "frage": "Was heißt „jemandem einen Bären aufbinden“?",
+        "optionen": [
+          "Jemandem etwas Falsches erzählen",
+          "Jemandem eine schwere Aufgabe geben",
+          "Jemanden fest umarmen",
+          "Jemanden verpetzen"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Was heißt „Tomaten auf den Augen haben“?",
+        "optionen": [
+          "Müde sein",
+          "Rot vor Wut sein",
+          "Etwas Offensichtliches nicht sehen",
+          "Geweint haben"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Was heißt „ins Gras beißen“?",
+        "optionen": [
+          "Sterben",
+          "Hart arbeiten",
+          "Hinfallen",
+          "Aufgeben"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000034",
+    "spiel": "fachgebiet",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden: Das Fremdwörterbuch",
+    "thema": "Fremdwörter",
+    "fragen": [
+      {
+        "frage": "Was bedeutet „obsolet“?",
+        "optionen": [
+          "Unbedingt nötig",
+          "Sehr teuer",
+          "Streng geheim",
+          "Veraltet, überflüssig"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Was ist ein Palindrom?",
+        "optionen": [
+          "Ein Wort mit zwei Bedeutungen",
+          "Ein Wort, das vorwärts und rückwärts gelesen gleich ist",
+          "Ein Wort aus einer toten Sprache",
+          "Ein Wort, das sich reimt"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Was bedeutet „lakonisch“?",
+        "optionen": [
+          "Weinerlich",
+          "Übertrieben höflich",
+          "Langatmig",
+          "Knapp und trocken"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000035",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutscher Kaffeeverband",
+    "thema": "Kaffee",
+    "fragen": [
+      {
+        "frage": "Welche Kaffeeart enthält meist mehr Koffein?",
+        "optionen": [
+          "Arabica",
+          "Beide gleich viel",
+          "Robusta",
+          "Hängt nur von der Röstung ab"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Was ist ein Ristretto?",
+        "optionen": [
+          "Ein besonders kurzer, starker Espresso",
+          "Espresso mit Milchschaum",
+          "Kalter Kaffee mit Eis",
+          "Espresso mit Schnaps"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Aus welchem Land stammt die Kaffeepflanze ursprünglich?",
+        "optionen": [
+          "Brasilien",
+          "Kolumbien",
+          "Äthiopien",
+          "Jemen"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000036",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Bundeszentrum für Ernährung",
+    "thema": "Käse",
+    "fragen": [
+      {
+        "frage": "Aus welchem Land kommt der Gouda?",
+        "optionen": [
+          "Belgien",
+          "Niederlande",
+          "Dänemark",
+          "Frankreich"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Aus welcher Milch wird echter Roquefort gemacht?",
+        "optionen": [
+          "Kuhmilch",
+          "Ziegenmilch",
+          "Büffelmilch",
+          "Schafsmilch"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher Käse ist für seine großen Löcher bekannt?",
+        "optionen": [
+          "Gouda",
+          "Emmentaler",
+          "Brie",
+          "Parmesan"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000037",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Bundeszentrum für Ernährung",
+    "thema": "Gewürze",
+    "fragen": [
+      {
+        "frage": "Welches Gewürz ist nach Gewicht das teuerste der Welt?",
+        "optionen": [
+          "Vanille",
+          "Safran",
+          "Kardamom",
+          "Zimt"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Aus welchem Teil der Pflanze wird Zimt gewonnen?",
+        "optionen": [
+          "Samen",
+          "Wurzel",
+          "Blüte",
+          "Rinde"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welches Gewürz macht Currypulver gelb?",
+        "optionen": [
+          "Safran",
+          "Kurkuma",
+          "Paprika",
+          "Kreuzkümmel"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000038",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Internet Movie Database",
+    "thema": "Filmklassiker",
+    "fragen": [
+      {
+        "frage": "Wer führte Regie bei „Der weiße Hai“?",
+        "optionen": [
+          "Steven Spielberg",
+          "George Lucas",
+          "James Cameron",
+          "Ridley Scott"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "In welcher Filmreihe spielt Arnold Schwarzenegger eine Maschine aus der Zukunft?",
+        "optionen": [
+          "Predator",
+          "Total Recall",
+          "Terminator",
+          "Running Man"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "In welcher Stadt kämpft Batman gegen das Verbrechen?",
+        "optionen": [
+          "Gotham City",
+          "Metropolis",
+          "Central City",
+          "Star City"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000039",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Lucasfilm (starwars.com)",
+    "thema": "Star Wars",
+    "fragen": [
+      {
+        "frage": "Wie heißt das Raumschiff von Han Solo?",
+        "optionen": [
+          "Sternenzerstörer",
+          "X-Flügler",
+          "Todesstern",
+          "Millennium Falke"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Auf welchem Planeten wuchs Luke Skywalker auf?",
+        "optionen": [
+          "Hoth",
+          "Tatooine",
+          "Naboo",
+          "Endor"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißt der kleine grüne Jedi-Meister?",
+        "optionen": [
+          "Obi-Wan",
+          "Mace Windu",
+          "Qui-Gon",
+          "Yoda"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000040",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "The Walt Disney Company",
+    "thema": "Disney- und Pixar-Filme",
+    "fragen": [
+      {
+        "frage": "Wie heißt der Schneemann in „Die Eiskönigin“?",
+        "optionen": [
+          "Sven",
+          "Kristoff",
+          "Olaf",
+          "Hans"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie heißt der vergessliche Fisch in „Findet Nemo“?",
+        "optionen": [
+          "Dorie",
+          "Marlin",
+          "Gill",
+          "Bruce"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie heißt Simbas böser Onkel in „Der König der Löwen“?",
+        "optionen": [
+          "Mufasa",
+          "Rafiki",
+          "Scar",
+          "Zazu"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000041",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "ARD; ZDF; WDR",
+    "thema": "Deutsches Fernsehen",
+    "fragen": [
+      {
+        "frage": "Wie heißt die Krimireihe, die sonntags um 20:15 Uhr im Ersten läuft?",
+        "optionen": [
+          "Der Alte",
+          "Derrick",
+          "Tatort",
+          "SOKO"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche Farbe hat die Maus aus „Die Sendung mit der Maus“?",
+        "optionen": [
+          "Orange",
+          "Grau",
+          "Blau",
+          "Gelb"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wer moderierte die meisten Ausgaben von „Wetten, dass..?“?",
+        "optionen": [
+          "Frank Elstner",
+          "Markus Lanz",
+          "Thomas Gottschalk",
+          "Wolfgang Lippert"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000042",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Goscinny/Uderzo: Asterix (Egmont Ehapa)",
+    "thema": "Asterix",
+    "fragen": [
+      {
+        "frage": "Wie heißt der Druide des Dorfes?",
+        "optionen": [
+          "Majestix",
+          "Miraculix",
+          "Troubadix",
+          "Methusalix"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißt der kleine Hund von Obelix?",
+        "optionen": [
+          "Grautvornix",
+          "Automatix",
+          "Verleihnix",
+          "Idefix"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Warum braucht Obelix keinen Zaubertrank?",
+        "optionen": [
+          "Er ist ein Halbgott",
+          "Er ist als Kind in den Kessel gefallen",
+          "Er isst so viele Wildschweine",
+          "Miraculix hat es verboten"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000043",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutsches Museum, Musikinstrumente",
+    "thema": "Musikinstrumente",
+    "fragen": [
+      {
+        "frage": "Wie viele Saiten hat eine klassische Gitarre?",
+        "optionen": [
+          "6",
+          "4",
+          "5",
+          "7"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Zu welcher Gruppe gehört das Saxofon, obwohl es aus Metall ist?",
+        "optionen": [
+          "Blechblasinstrumente",
+          "Schlaginstrumente",
+          "Holzblasinstrumente",
+          "Tasteninstrumente"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie viele Tasten hat ein normales Klavier?",
+        "optionen": [
+          "88",
+          "76",
+          "84",
+          "96"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000044",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Ziegenrücker: ABC Musik",
+    "thema": "Noten und Musiklehre",
+    "fragen": [
+      {
+        "frage": "Wie viele Halbtonschritte hat eine Oktave?",
+        "optionen": [
+          "7",
+          "8",
+          "10",
+          "12"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Was bedeutet „forte“ in den Noten?",
+        "optionen": [
+          "Leise",
+          "Laut",
+          "Schnell",
+          "Langsam"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welche Note dauert so lang wie zwei Viertelnoten?",
+        "optionen": [
+          "Eine ganze Note",
+          "Eine Achtelnote",
+          "Eine punktierte Viertelnote",
+          "Eine halbe Note"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000045",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Bundesamt für Naturschutz",
+    "thema": "Pflanzen und Bäume",
+    "fragen": [
+      {
+        "frage": "Welcher heimische Nadelbaum ist im Winter kahl?",
+        "optionen": [
+          "Fichte",
+          "Kiefer",
+          "Tanne",
+          "Lärche"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welches Gas nehmen Pflanzen bei der Fotosynthese auf?",
+        "optionen": [
+          "Sauerstoff",
+          "Kohlendioxid",
+          "Stickstoff",
+          "Wasserstoff"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Was ist die Erdbeere botanisch gesehen?",
+        "optionen": [
+          "Eine Beere",
+          "Eine Steinfrucht",
+          "Eine Kapselfrucht",
+          "Eine Sammelnussfrucht"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000046",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutscher Wetterdienst",
+    "thema": "Wetter",
+    "fragen": [
+      {
+        "frage": "Nach wem ist die Skala für Windstärken benannt?",
+        "optionen": [
+          "Celsius",
+          "Richter",
+          "Beaufort",
+          "Fahrenheit"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche Wolke ist die typische Gewitterwolke?",
+        "optionen": [
+          "Cumulonimbus",
+          "Cirrus",
+          "Stratus",
+          "Altocumulus"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie heißt ein tropischer Wirbelsturm im Nordwestpazifik?",
+        "optionen": [
+          "Hurrikan",
+          "Tornado",
+          "Taifun",
+          "Monsun"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000047",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Smithsonian Global Volcanism Program",
+    "thema": "Vulkane",
+    "fragen": [
+      {
+        "frage": "Wie heißt geschmolzenes Gestein, sobald es an die Oberfläche tritt?",
+        "optionen": [
+          "Magma",
+          "Lava",
+          "Basalt",
+          "Bims"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welcher ist der höchste aktive Vulkan Europas außerhalb des Kaukasus?",
+        "optionen": [
+          "Vesuv",
+          "Stromboli",
+          "Hekla",
+          "Ätna"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie heißt der Gürtel aus Vulkanen rund um den Pazifik?",
+        "optionen": [
+          "Vulkangürtel des Südens",
+          "Pazifischer Feuerring",
+          "Atlantischer Rücken",
+          "Ring von Hawaii"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000048",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "NOAA",
+    "thema": "Ozeane und Meere",
+    "fragen": [
+      {
+        "frage": "Welcher ist der größte Ozean?",
+        "optionen": [
+          "Pazifik",
+          "Atlantik",
+          "Indischer Ozean",
+          "Arktischer Ozean"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wo liegt der tiefste Punkt der Weltmeere?",
+        "optionen": [
+          "Puerto-Rico-Graben",
+          "Tongagraben",
+          "Marianengraben",
+          "Japangraben"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "In welchem Gewässer geht man wegen des Salzes kaum unter?",
+        "optionen": [
+          "Totes Meer",
+          "Rotes Meer",
+          "Kaspisches Meer",
+          "Schwarzes Meer"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000049",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Bundesamt für Kartographie und Geodäsie",
+    "thema": "Berge",
+    "fragen": [
+      {
+        "frage": "Wie heißt der höchste Berg Deutschlands?",
+        "optionen": [
+          "Zugspitze",
+          "Watzmann",
+          "Feldberg",
+          "Brocken"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie heißt der höchste Berg der Alpen?",
+        "optionen": [
+          "Matterhorn",
+          "Großglockner",
+          "Mont Blanc",
+          "Monte Rosa"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie heißt der höchste Berg Afrikas?",
+        "optionen": [
+          "Kilimandscharo",
+          "Mount Kenya",
+          "Atlas",
+          "Ruwenzori"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000050",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Angaben der Hersteller",
+    "thema": "Automarken",
+    "fragen": [
+      {
+        "frage": "Aus welchem Land stammt die Marke Volvo?",
+        "optionen": [
+          "Norwegen",
+          "Finnland",
+          "Dänemark",
+          "Schweden"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "In welcher Stadt hat Porsche seinen Sitz?",
+        "optionen": [
+          "München",
+          "Stuttgart",
+          "Wolfsburg",
+          "Ingolstadt"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welches Tier ist im Logo von Lamborghini?",
+        "optionen": [
+          "Ein Pferd",
+          "Ein Löwe",
+          "Ein Adler",
+          "Ein Stier"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000051",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutsche Bahn; Deutsches Museum Verkehrszentrum",
+    "thema": "Eisenbahn",
+    "fragen": [
+      {
+        "frage": "Wie heißt der Hochgeschwindigkeitszug in Japan?",
+        "optionen": [
+          "TGV",
+          "Transrapid",
+          "Shinkansen",
+          "Thalys"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wofür steht ICE?",
+        "optionen": [
+          "Intercity-Express",
+          "Internationaler City-Expresszug",
+          "Intercity-Eilzug",
+          "Inter-Country-Express"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie breit ist die Normalspur zwischen den Schienen?",
+        "optionen": [
+          "1000 Millimeter",
+          "1520 Millimeter",
+          "1435 Millimeter",
+          "1668 Millimeter"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000052",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutsches Museum, Luftfahrt",
+    "thema": "Fliegen",
+    "fragen": [
+      {
+        "frage": "Wie hießen die Brüder, die den ersten Motorflug schafften?",
+        "optionen": [
+          "Lilienthal",
+          "Wright",
+          "Montgolfier",
+          "Zeppelin"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Was misst der Höhenmesser im Flugzeug eigentlich?",
+        "optionen": [
+          "Die Temperatur",
+          "Die Entfernung zum Boden per Laser",
+          "Die Geschwindigkeit",
+          "Den Luftdruck"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie hieß das Überschall-Passagierflugzeug aus Frankreich und Großbritannien?",
+        "optionen": [
+          "Caravelle",
+          "Concorde",
+          "Comet",
+          "Mirage"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000053",
+    "spiel": "fachgebiet",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Ethnologue",
+    "thema": "Sprachen der Welt",
+    "fragen": [
+      {
+        "frage": "Welche Sprache hat weltweit die meisten Muttersprachler?",
+        "optionen": [
+          "Englisch",
+          "Chinesisch (Mandarin)",
+          "Spanisch",
+          "Hindi"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "In welchem Land Südamerikas spricht man Portugiesisch?",
+        "optionen": [
+          "Argentinien",
+          "Peru",
+          "Chile",
+          "Brasilien"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie viele Landessprachen hat die Schweiz?",
+        "optionen": [
+          "2",
+          "4",
+          "3",
+          "5"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000054",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "CIA World Factbook",
+    "thema": "Flaggen",
+    "fragen": [
+      {
+        "frage": "Welches Land hat ein Ahornblatt auf der Flagge?",
+        "optionen": [
+          "Kanada",
+          "Schweiz",
+          "Japan",
+          "Libanon"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welches Land hat als einziges keine viereckige Nationalflagge?",
+        "optionen": [
+          "Schweiz",
+          "Bhutan",
+          "Nepal",
+          "Vatikanstadt"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche Farben hat die Flagge Italiens von links nach rechts?",
+        "optionen": [
+          "Grün, Weiß, Rot",
+          "Rot, Weiß, Grün",
+          "Grün, Rot, Weiß",
+          "Blau, Weiß, Rot"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000055",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutsche Reiterliche Vereinigung",
+    "thema": "Pferde",
+    "fragen": [
+      {
+        "frage": "Wie nennt man einen kastrierten Hengst?",
+        "optionen": [
+          "Fohlen",
+          "Stute",
+          "Pony",
+          "Wallach"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welches ist die schnellste Gangart des Pferdes?",
+        "optionen": [
+          "Trab",
+          "Galopp",
+          "Schritt",
+          "Tölt"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie nennt man ein weibliches Pferd?",
+        "optionen": [
+          "Hengst",
+          "Wallach",
+          "Füllen",
+          "Stute"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000056",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Fédération Cynologique Internationale",
+    "thema": "Hunderassen",
+    "fragen": [
+      {
+        "frage": "Nach welcher Region ist der Dalmatiner benannt?",
+        "optionen": [
+          "Dalmanien in Ungarn",
+          "Dalarna in Schweden",
+          "Dalmatien in Kroatien",
+          "Dallas in den USA"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche Rasse ist ein klassischer Schlittenhund?",
+        "optionen": [
+          "Husky",
+          "Boxer",
+          "Dackel",
+          "Pudel"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welche Hunderasse gilt als die kleinste der Welt?",
+        "optionen": [
+          "Yorkshire Terrier",
+          "Mops",
+          "Chihuahua",
+          "Malteser"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000057",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Naturkundemuseum Stuttgart",
+    "thema": "Insekten und Krabbeltiere",
+    "fragen": [
+      {
+        "frage": "Wie viele Beine hat ein Insekt?",
+        "optionen": [
+          "4",
+          "8",
+          "6",
+          "10"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welches dieser Tiere ist kein Insekt?",
+        "optionen": [
+          "Spinne",
+          "Ameise",
+          "Marienkäfer",
+          "Libelle"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie heißt die Larve eines Schmetterlings?",
+        "optionen": [
+          "Made",
+          "Puppe",
+          "Raupe",
+          "Engerling"
+        ],
+        "richtig": 2
+      }
+    ]
+  }
+]

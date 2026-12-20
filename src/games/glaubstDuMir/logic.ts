@@ -1,11 +1,19 @@
 /**
  * Glaubst du mir? (DECISIONS.md, ersetzt SPEC 6.10): Der Sprecher sieht geheim, ob eine
  * Behauptung stimmt, und sagt laut „Stimmt“ oder „Unsinn“, ehrlich oder gelogen. Alle anderen
- * wetten „Glaub ich“ oder „Glaub ich nicht“ mit 0–200 Chips. Richtige Wette zahlt doppelt,
- * der Sprecher bekommt +50 pro reingelegtem Spieler. 3 Sprecher pro Auftritt.
+ * wetten „Glaub ich“ oder „Glaub ich nicht“ mit 0–300 Chips. Die richtigen Wetten teilen sich
+ * die falschen (Wettpott), der Sprecher bekommt +100 pro reingelegtem Spieler, höchstens 300.
+ * 3 Sprecher pro Auftritt.
  */
 import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
-import { BONUS, WETT_STUFEN, wettErgebnis } from '../../engine/scoring';
+import {
+  BONUS,
+  BONUS_PRO_AUFTRITT_MAX,
+  pruefeEinsatz,
+  WETT_MAX,
+  wettpott,
+} from '../../engine/scoring';
+import { addiere, zufallsEinsatz } from '../../engine/siegerwette';
 import { TIMER_MS } from '../../engine/timer';
 import { type ChipAenderung, erfolg, fehler, type SpielerId } from '../../engine/typen';
 import type { Behauptung } from './inhalt';
@@ -76,17 +84,25 @@ function aufloesen(z: GlaubstDuMirZustand): Schrittergebnis<GlaubstDuMirZustand>
   if (!r || z.aussage === null) return { zustand: naechste(z, z.index + 1) };
   // Wer dem Sprecher glaubt, liegt richtig, wenn er die Wahrheit gesagt hat.
   const ehrlich = z.aussage === r.behauptung.wahr;
-  const chips: Record<SpielerId, number> = {};
   const reingelegt: SpielerId[] = [];
+  const eintraege = [];
   for (const [id, wette] of Object.entries(z.wetten)) {
     if (!wette) continue;
     const richtig = wette.glaube === ehrlich;
     if (!richtig) reingelegt.push(id);
-    if (wette.einsatz > 0) chips[id] = wettErgebnis(wette.einsatz, richtig);
+    eintraege.push({ spieler: id, einsatz: wette.einsatz, richtig });
   }
-  if (reingelegt.length > 0) {
-    chips[r.sprecher] = reingelegt.length * BONUS.sprecherProReingelegtem;
-  }
+  // Wettpott (DECISIONS.md), dazu +100 für den Sprecher pro reingelegtem Spieler, höchstens 300.
+  const sprecherBonus =
+    reingelegt.length > 0
+      ? {
+          [r.sprecher]: Math.min(
+            BONUS_PRO_AUFTRITT_MAX,
+            reingelegt.length * BONUS.sprecherProReingelegtem,
+          ),
+        }
+      : {};
+  const chips = addiere(wettpott(eintraege), sprecherBonus);
   const ergebnis: GlaubstDuMirErgebnis = {
     sprecher: r.sprecher,
     behauptung: r.behauptung,
@@ -156,9 +172,8 @@ export const glaubstDuMir: Minispiel<GlaubstDuMirZustand, GlaubstDuMirAktion, Be
       case 'wette': {
         if (z.schritt !== 'wetten') return fehler('falscher-schritt');
         if (!offen(z).includes(aktion.spieler)) return fehler('nicht-offen');
-        if (!(WETT_STUFEN as readonly number[]).includes(aktion.einsatz))
-          return fehler('einsatz-ungueltig');
-        if (aktion.einsatz > (kontext.chips[aktion.spieler] ?? 0)) return fehler('zu-wenig-chips');
+        const grund = pruefeEinsatz(aktion.einsatz, kontext.chips[aktion.spieler] ?? 0);
+        if (grund) return fehler(grund);
         const wette: Glaube = { glaube: aktion.glaube, einsatz: aktion.einsatz };
         return erfolg(nachWette({ ...z, wetten: { ...z.wetten, [aktion.spieler]: wette } }));
       }
@@ -249,9 +264,14 @@ export const glaubstDuMir: Minispiel<GlaubstDuMirZustand, GlaubstDuMirAktion, Be
     if (!spieler) return { typ: 'weiter' };
     if (zufall.zahl() < 0.06) return { typ: 'zeitAbgelaufen', spieler };
     if (z.schritt === 'sprechen') return { typ: 'aussage', spieler, stimmt: zufall.zahl() < 0.5 };
-    const stufe = WETT_STUFEN[zufall.ganz(WETT_STUFEN.length)] ?? 0;
-    // Manchmal ungültig: mehr, als er hat.
-    const einsatz = zufall.zahl() < 0.03 ? 75 : stufe <= (kontext.chips[spieler] ?? 0) ? stufe : 0;
+    const gewuenscht = zufallsEinsatz(() => zufall.zahl());
+    // Manchmal ungültig: über dem Höchsteinsatz.
+    const einsatz =
+      zufall.zahl() < 0.03
+        ? WETT_MAX + 10
+        : gewuenscht <= (kontext.chips[spieler] ?? 0)
+          ? gewuenscht
+          : 0;
     return { typ: 'wette', spieler, glaube: zufall.zahl() < 0.5, einsatz };
   },
 };

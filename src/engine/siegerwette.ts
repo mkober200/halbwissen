@@ -1,9 +1,10 @@
 /**
- * Siegerwette (DECISIONS.md): Nach der eigenen Eingabe tippt jeder geheim, wer die Runde gewinnt,
- * und setzt 0, 50, 100, 150 oder 200 Chips darauf. Ein richtiger Tipp zahlt doppelt (SPEC 5).
- * Teilen sich mehrere den Sieg, ist ein Tipp auf jeden von ihnen richtig.
+ * Siegerwette (DECISIONS.md): Jeder tippt geheim, wer die Runde gewinnt, und setzt 0 bis 300
+ * Chips darauf. Abgerechnet wird über den Wettpott (`wettpott` in scoring.ts): Die richtigen
+ * Tipps teilen sich die falschen Einsätze nach Einsatzhöhe. Teilen sich mehrere den Sieg, ist ein
+ * Tipp auf jeden von ihnen richtig.
  */
-import { WETT_STUFEN, wettErgebnis } from './scoring';
+import { pruefeEinsatz, WETT_MAX, WETT_SCHRITT, wettpott } from './scoring';
 import type { ChipAenderung, SpielerId } from './typen';
 
 export type Siegerwette = { auf: SpielerId | null; einsatz: number };
@@ -17,8 +18,8 @@ export function pruefeSiegerwette(
   teilnehmer: readonly SpielerId[],
   chips: number,
 ): string | null {
-  if (!(WETT_STUFEN as readonly number[]).includes(wette.einsatz)) return 'einsatz-ungueltig';
-  if (wette.einsatz > chips) return 'zu-wenig-chips';
+  const grund = pruefeEinsatz(wette.einsatz, chips);
+  if (grund) return grund;
   if (wette.einsatz > 0 && (wette.auf === null || !teilnehmer.includes(wette.auf)))
     return 'ziel-ungueltig';
   return null;
@@ -34,12 +35,12 @@ export function werteSiegerwetten(
   wetten: Readonly<Record<SpielerId, Siegerwette | null | undefined>>,
   gewinner: readonly SpielerId[],
 ): ChipAenderung {
-  const chips: Record<SpielerId, number> = {};
-  for (const [id, wette] of Object.entries(wetten)) {
-    if (!wette || wette.einsatz === 0 || wette.auf === null) continue;
-    chips[id] = wettErgebnis(wette.einsatz, gewinner.includes(wette.auf));
-  }
-  return chips;
+  const eintraege = Object.entries(wetten).flatMap(([id, wette]) =>
+    wette && wette.einsatz > 0 && wette.auf !== null
+      ? [{ spieler: id, einsatz: wette.einsatz, richtig: gewinner.includes(wette.auf) }]
+      : [],
+  );
+  return wettpott(eintraege);
 }
 
 /** Zwei Chipänderungen zusammenzählen. */
@@ -55,8 +56,14 @@ export function zufallsWette(
   chips: number,
   zahl: () => number,
 ): Siegerwette {
-  const einsatz = WETT_STUFEN[Math.floor(zahl() * WETT_STUFEN.length)] ?? 0;
+  const einsatz = zufallsEinsatz(zahl);
   const auf = teilnehmer[Math.floor(zahl() * teilnehmer.length)] ?? null;
   if (zahl() < 0.03) return { auf: 'niemand', einsatz: 50 };
   return { auf, einsatz: einsatz <= chips ? einsatz : 0 };
+}
+
+/** Zufälliger Einsatz für Bots: 0 bis 500 in Zehnerschritten, oft 0. */
+export function zufallsEinsatz(zahl: () => number): number {
+  if (zahl() < 0.3) return 0;
+  return Math.floor(zahl() * (WETT_MAX / WETT_SCHRITT + 1)) * WETT_SCHRITT;
 }

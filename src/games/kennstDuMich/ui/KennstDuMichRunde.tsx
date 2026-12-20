@@ -1,0 +1,208 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { StyleSheet, View } from 'react-native';
+
+import { WETT_VORWAHL } from '@/engine/scoring';
+import { TIMER_MS } from '@/engine/timer';
+import type { SpielerId } from '@/engine/typen';
+import {
+  ChipDelta,
+  FrageKopf,
+  Reihum,
+  type RundenProps,
+  Spannung,
+  spielerMitId,
+  WeiterKnopf,
+} from '@/partie/ui/gemeinsam';
+import { SpielerZeile } from '@/partie/ui/SpielerZeile';
+import { WettEinsatz } from '@/partie/ui/WettEinsatz';
+import { Auswahl } from '@/ui/Auswahl';
+import { Avatar } from '@/ui/Avatar';
+import { Knopf } from '@/ui/Knopf';
+import { Schrift } from '@/ui/Schrift';
+import { abstand } from '@/ui/tokens';
+import { kennstDuMich, type KennstDuMichAktion, type KennstDuMichZustand } from '../logic';
+
+type Props = RundenProps<KennstDuMichZustand, KennstDuMichAktion>;
+
+/**
+ * Kennst du mich? (DECISIONS.md): Die Person im Mittelpunkt wählt geheim, dann tippt jeder
+ * andere geheim auf einem Bildschirm, was sie gewählt hat, und setzt Chips darauf.
+ */
+export function KennstDuMichRunde(props: Props) {
+  const { zustand: z, spieler, pausiert, senden } = props;
+  const { t } = useTranslation();
+  const runde = z.runden[z.index];
+  const am = kennstDuMich.schritt(z).offen[0];
+  if (!runde) return null;
+  const oben = t('kennstDuMich.rundeVon', { nummer: z.index + 1, anzahl: z.runden.length });
+
+  if (z.schritt === 'waehlen' && am) {
+    return (
+      <Reihum
+        key={`waehlen-${z.index}`}
+        spieler={spielerMitId(spieler, am)}
+        geheim
+        timerMs={TIMER_MS.mittelpunkt}
+        pausiert={pausiert}
+        onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}
+      >
+        <Waehlen {...props} wer={am} oben={oben} />
+      </Reihum>
+    );
+  }
+  if (z.schritt === 'tippen' && am) {
+    return (
+      <Reihum
+        key={`tippen-${z.index}-${am}`}
+        spieler={spielerMitId(spieler, am)}
+        geheim
+        timerMs={TIMER_MS.wetten}
+        pausiert={pausiert}
+        onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}
+      >
+        <Tippen {...props} wer={am} />
+      </Reihum>
+    );
+  }
+  if (z.schritt === 'aufloesung') {
+    return (
+      <Spannung key={`aufloesung-${z.index}`}>
+        <Aufloesung {...props} />
+      </Spannung>
+    );
+  }
+  return null;
+}
+
+/** Nur die Person im Mittelpunkt: ein Tipp auf die eigene Antwort. */
+function Waehlen({ zustand: z, senden, wer, oben }: Props & { wer: SpielerId; oben: string }) {
+  const { t } = useTranslation();
+  const runde = z.runden[z.index];
+  if (!runde) return null;
+  return (
+    <View style={styles.block}>
+      <FrageKopf oben={oben} frage={runde.frage.frage} />
+      <Schrift gedaempft>{t('kennstDuMich.nurDu')}</Schrift>
+      <View style={styles.zeile}>
+        {runde.frage.optionen.map((option, i) => (
+          <Knopf
+            key={i}
+            titel={option}
+            onPress={() => senden({ typ: 'antwort', spieler: wer, wahl: i })}
+            style={styles.flex}
+            testID={`kdm-wahl-${i}`}
+          />
+        ))}
+      </View>
+    </View>
+  );
+}
+
+/** Ein Bildschirm pro Zug: Antwort antippen, Einsatz wählen, ein Knopf. */
+function Tippen({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId }) {
+  const { t } = useTranslation();
+  const [wahl, setWahl] = useState<number | null>(null);
+  const [einsatz, setEinsatz] = useState(0);
+  const runde = z.runden[z.index];
+  if (!runde) return null;
+  const person = spielerMitId(spieler, runde.person);
+  const chips = spielerMitId(spieler, wer).chips;
+  const frageText = t('kennstDuMich.wasHat', { name: person.name });
+  const gewaehlt = wahl === null ? '' : runde.frage.optionen[wahl];
+  return (
+    <View style={styles.block}>
+      <Schrift gedaempft numberOfLines={3}>
+        {runde.frage.frage}
+      </Schrift>
+      <View style={styles.zeile}>
+        <Avatar wahl={person.avatar} groesse={40} />
+        <Schrift art="ueberschrift" style={styles.flex}>
+          {frageText}
+        </Schrift>
+      </View>
+      <Auswahl<string>
+        beschriftung={frageText}
+        wert={wahl === null ? '' : String(wahl)}
+        onWahl={(wert) => {
+          if (wahl === null && einsatz === 0) setEinsatz(Math.min(WETT_VORWAHL, chips));
+          setWahl(Number(wert));
+        }}
+        optionen={runde.frage.optionen.map((option, i) => ({ wert: String(i), titel: option }))}
+        testID="kdm-tipp"
+      />
+      <WettEinsatz
+        titel={t('kennstDuMich.wieViel')}
+        chips={chips}
+        wert={einsatz}
+        onAendern={setEinsatz}
+        testID="kdm-einsatz"
+      />
+      <Knopf
+        titel={
+          wahl === null
+            ? t('kennstDuMich.erstWahl')
+            : einsatz > 0
+              ? t('kennstDuMich.tippMit', { wahl: gewaehlt, betrag: einsatz })
+              : t('kennstDuMich.tippOhne', { wahl: gewaehlt })
+        }
+        deaktiviert={wahl === null}
+        onPress={() => {
+          if (wahl !== null) senden({ typ: 'tipp', spieler: wer, wahl, einsatz });
+        }}
+        testID="kdm-abgeben"
+      />
+    </View>
+  );
+}
+
+function Aufloesung({ zustand: z, spieler, senden }: Props) {
+  const { t } = useTranslation();
+  const e = z.ergebnisse[z.ergebnisse.length - 1];
+  if (!e) return null;
+  const person = spielerMitId(spieler, e.person);
+  const antwort = e.frage.optionen[e.wahl] ?? '';
+  return (
+    <View style={styles.block} testID="aufloesung">
+      <Schrift gedaempft>{e.frage.frage}</Schrift>
+      <Schrift art="titel" accessibilityRole="header">
+        {t('kennstDuMich.gewaehlt', { name: person.name, antwort })}
+      </Schrift>
+      <SpielerZeile
+        name={person.name}
+        avatar={person.avatar}
+        zusatz={
+          e.erkannt.length > 0
+            ? t('kennstDuMich.erkannt', { count: e.erkannt.length, name: person.name })
+            : t('kennstDuMich.niemandErkannt', { name: person.name })
+        }
+        hinten={<ChipDelta betrag={e.chips[e.person] ?? 0} />}
+        hervorgehoben
+      />
+      {Object.entries(e.tipps).map(([id, tipp]) => {
+        const s = spielerMitId(spieler, id);
+        const zusatz = tipp
+          ? `${e.frage.optionen[tipp.wahl] ?? ''}${
+              tipp.einsatz > 0 ? `, ${t('werVonUns.einsatzGesetzt', { betrag: tipp.einsatz })}` : ''
+            }`
+          : t('partie.keineEingabe');
+        return (
+          <SpielerZeile
+            key={id}
+            name={s.name}
+            avatar={s.avatar}
+            zusatz={zusatz}
+            hinten={<ChipDelta betrag={e.chips[id] ?? 0} />}
+          />
+        );
+      })}
+      <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  block: { gap: abstand.m },
+  zeile: { flexDirection: 'row', alignItems: 'center', gap: abstand.s },
+  flex: { flex: 1 },
+});

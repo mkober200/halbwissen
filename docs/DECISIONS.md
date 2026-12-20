@@ -631,3 +631,53 @@ Format pro Eintrag:
     - 1. Frage lesen. 2. Geheim Ja oder Nein tippen. 3. Schätzen, wie viele Ja sagen, dich mitgezählt.
     - Chips: Genau richtig +150, um eins daneben +50.
 - **Begründung:** Wunsch des Nutzers: Wetten nur dort, wo sie logisch sind, und so wenig Auswahl wie möglich auf einem Bildschirm.
+
+## 2026-12-20 · Fachgebiet (neu, ersetzt Wahr oder Unsinn)
+
+- **Betrifft:** Platz von SPEC 6.6; ergänzt „Wahr oder Unsinn und Wellenlänge entfallen“
+- **Entscheidung:** Wissen · ab 3 Spielern · langsam. Alle sehen zuerst nur das Thema (z. B. „Formel 1“). Jeder setzt im eigenen Zug geheim 0–300 Chips darauf, wer die meisten Fragen richtig beantwortet (Siegerwette, auch auf sich selbst), und beantwortet direkt danach dieselben 3 Fragen mit je 4 Antworten. Zeiten: 30 s zum Setzen, 15 s pro Frage; abgelaufene Zeit zählt als falsche Antwort mit voller Zeit. Pro richtiger Antwort +50; die meisten Treffer +100, bei Gleichstand gewinnt, wer für alle Fragen zusammen weniger Zeit gebraucht hat (bei gleicher Zeit alle). Ohne einen einzigen Treffer gibt es keinen Besten. Im Ein-Handy-Modus ab 9 Spielern 2 Fragen statt 3. Wer die Partie verlässt, wird nicht mehr gewertet; Wetten auf ihn verfallen ohne Verlust. Inhalte: Themen, bei denen sich Kenner und Laien unterscheiden, je 3 Fragen „wissbar, aber anspruchsvoll“, mit Quelle, Faktencheck durch einen getrennten Subagenten (SPEC 17.9).
+  - Spielkarte „Fachgebiet“:
+    - Prinzip: Wer kennt sich mit dem Thema am besten aus?
+    - 1. Thema lesen, Chips auf den setzen, der am meisten weiß. 2. Geheim die Fragen beantworten, je 4 Antworten. 3. Bei gleich vielen Treffern gewinnt, wer schneller war.
+    - Chips: Pro richtiger Antwort +50, der Beste +100. Richtige Wetten teilen sich die Einsätze der falschen.
+- **Begründung:** Vom Nutzer gewählter Ersatz. Hier ergibt die Wette Sinn: Wer sich bei einem Thema auskennt, ist für alle erkennbar (Fußballfan, Weinkenner), man kann also bewusst auf andere setzen.
+
+## 2026-12-20 · Kennst du mich? (neu, ersetzt Wellenlänge)
+
+- **Betrifft:** Platz von SPEC 6.12; ergänzt „Wahr oder Unsinn und Wellenlänge entfallen“
+- **Entscheidung:** Soziales · ab 3 Spielern. Pro Auftritt stehen nacheinander 3 Personen im Mittelpunkt (im Ein-Handy-Modus ab 9 Spielern 2). Die Person wählt geheim eine von zwei Antworten über sich, z. B. „Strand oder Berge?“ (20 s). Danach tippen alle anderen reihum geheim, was sie gewählt hat, und setzen auf demselben Bildschirm 0–300 Chips darauf (30 s). Auflösung für alle. Die richtigen Tipps teilen sich die falschen Einsätze (Wettpott); die Person bekommt +50 pro richtigem Tipp, höchstens 300. Wählt die Person nicht rechtzeitig oder verlässt sie die Partie, fällt ihre Runde weg. Ein Tipp ohne Eingabe gilt als keine Wette. Inhalte: Entweder-oder-Fragen über Vorlieben, ohne Fakten und ohne Quelle, nie über Mitspieler und nie zu Aussehen, Geld, Herkunft und Ähnlichem (SPEC 17.3).
+  - Spielkarte „Kennst du mich?“:
+    - Prinzip: Wie gut kennt ihr euch wirklich?
+    - 1. Einer wählt geheim, zum Beispiel Strand oder Berge. 2. Alle anderen tippen geheim, was gewählt wurde, und setzen Chips. 3. Auflösung: Wer lag richtig?
+    - Chips: Richtige Tipps teilen sich die Einsätze der falschen. Wer gewählt hat: +50 pro richtigem Tipp, höchstens 300.
+- **Begründung:** Vom Nutzer gewählter Ersatz. Jeder Tipp betrifft genau eine Person, die man mehr oder weniger gut kennt; die Person im Mittelpunkt will erkannt werden und spielt darum ehrlich.
+
+## 2026-12-20 · Chips im Gleichgewicht: Wettpott, Einsatz bis 300, angeglichene Boni
+
+- **Betrifft:** SPEC 5 (Wetten, „zahlt doppelt“, Stufen 0–200), SPEC 6.1, 6.11; ändert „Siegerwette“, „Glaubst du mir?“, „Hand aufs Herz: Ablauf“ und die Spielkarten aller Spiele mit Wette
+- **Entscheidung:**
+  - **Wettpott** für alle Wetten außer dem Finale (Siegerwette, „Glaub ich / Glaub ich nicht“, Kennst du mich?): Alle Einsätze kommen in einen Pott. Falsch getippt: Einsatz weg. Richtig getippt: Einsatz zurück und ein Anteil an den falschen Einsätzen, im Verhältnis zum eigenen Einsatz (wer 300 gesetzt hat, bekommt sechsmal so viel wie wer 50 gesetzt hat). Liegt niemand richtig, bekommt jeder seinen Einsatz zurück. Die Bank zahlt nichts dazu. Ganze Chips: abgerundet, übrige Chips einzeln an die größten Bruchteile.
+  - **Einsatz** mit einem Regler von 0 bis 300 Chips in Zehnerschritten statt der Knöpfe 0/50/100/150/200, höchstens der eigene Chipstand. Tippt man einen Namen oder eine Antwort an, steht der Regler auf 50.
+  - **Boni:** Beste Schätzung +150 (statt +100), wie die Innere Uhr. Wer von uns …?: Stimme für die Spitze +50 (statt +100). Glaubst du mir?: Sprecher +100 pro Reingelegtem (statt +50), höchstens 300. Kennst du mich?: +50 pro richtigem Tipp, höchstens 300. Hand aufs Herz: genau richtig +100 (statt +150), um eins daneben +50.
+  - Unverändert: 1.000 Startchips, Rettungsring 50, Finale mit freiem Einsatz und „Richtig: Einsatz verdoppelt“.
+  - Spielkarte „Schätz & Wette“:
+    - Prinzip: Wette, wer am nächsten dran ist, und schätz dann selbst.
+    - 1. Frage lesen, Chips auf den Besten setzen. 2. Deine Zahl geheim eingeben. 3. Auflösung: Wer war am nächsten dran?
+    - Chips: Beste Schätzung +150. Richtige Wetten teilen sich die Einsätze der falschen.
+  - Spielkarte „Wer von uns …?“:
+    - Prinzip: Wer aus der Runde passt am besten?
+    - 1. Frage lesen. 2. Stimm geheim für jemanden und setz Chips auf deine Wahl. 3. Wer die meisten Stimmen bekommt, liegt vorn.
+    - Chips: Stimme für die Spitze +50. Richtige Wetten teilen sich die Einsätze der falschen.
+  - Spielkarte „Innere Uhr“:
+    - Prinzip: Stopp genau nach der genannten Zeit, ohne Uhr.
+    - 1. Zielzeit lesen, Chips auf den Genauesten setzen. 2. Start tippen, die Uhr verschwindet. 3. Stopp tippen, wenn die Zeit um ist.
+    - Chips: Am nächsten dran +150. Richtige Wetten teilen sich die Einsätze der falschen.
+  - Spielkarte „Glaubst du mir?“:
+    - Prinzip: Einer kennt die Wahrheit. Sagt er sie auch?
+    - 1. Der Sprecher sieht geheim, ob eine Behauptung stimmt. 2. Er sagt laut „Stimmt“ oder „Unsinn“, ehrlich oder gelogen. 3. Alle anderen wetten: Glaubst du ihm?
+    - Chips: Richtige Wetten teilen sich die Einsätze der falschen. Sprecher +100 pro Reingelegtem, höchstens 300.
+  - Spielkarte „Hand aufs Herz“:
+    - Prinzip: Wie viele von euch haben das schon mal gemacht?
+    - 1. Frage lesen. 2. Geheim Ja oder Nein tippen. 3. Schätzen, wie viele Ja sagen, dich mitgezählt.
+    - Chips: Genau richtig +100, um eins daneben +50.
+- **Begründung:** Wunsch des Nutzers: Der Pott muss fair sein (mehr Einsatz, mehr Anteil), Spiele mit und ohne Wette sollen ungefähr gleich viel bringen, alles soll zueinander passen; Startchips und Höchsteinsatz durfte Claude dafür ändern. Eine Simulation (je 1.500 Runden pro Spiel und Spielerzahl, Spieler mit durchschnittlichem Gespür) ergab: Mit „doppelt plus Pott“ und Einsätzen bis 500 erzeugten Wetten Chips aus dem Nichts; Wer von uns …? brachte im Schnitt über +600 Chips pro Spieler und Spiel, Hand aufs Herz rund +190, und ein einziges Spiel konnte um über 1.000 Chips schwanken. Mit dem reinen Pott verschieben Wetten nur Chips von den Falschen zu den Richtigen; wer mehr Gespür hat, gewinnt, im Schnitt entsteht nichts. Was ein Spiel im Schnitt bringt, kommt dann nur aus den Boni, und die sind so angeglichen, dass bei 3 bis 6 Spielern jedes Spiel im Schnitt etwa +50 bis +150 pro Spieler bringt (Hand aufs Herz ohne Wette etwas mehr, dafür ohne Risiko). 300 als Höchsteinsatz entspricht dem, was der Beste eines Spiels an Bonus holen kann: Wetten und Können zählen ungefähr gleich viel, eine Wette kann ein Spiel drehen, aber nicht die ganze Partie, und das Finale bleibt der einzige Moment, in dem man alles setzen kann. Die Deckel bei 300 sorgen dafür, dass in großen Runden ein einzelner Auftritt als Sprecher oder Person nicht mehr bringt als der Beste eines anderen Spiels, denn dort kommt nicht jeder dran.

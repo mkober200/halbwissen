@@ -55,6 +55,19 @@ export function testInhalte(): InhaltsQuelle {
           wahr: zufall.zahl() < 0.5,
           erklaerung: 'Weil es so ist.',
         } as MitId);
+      } else if (wofuer === 'fachgebiet') {
+        const frage = () => ({
+          frage: 'Welche Antwort stimmt?',
+          optionen: ['A', 'B', 'C', 'D'],
+          richtig: zufall.ganz(4),
+        });
+        liste.push({ id, thema: 'Testen', fragen: [frage(), frage(), frage()] } as MitId);
+      } else if (wofuer === 'kennstDuMich') {
+        liste.push({
+          id,
+          frage: 'Lieber testen oder raten?',
+          optionen: ['Testen', 'Raten'],
+        } as MitId);
       } else if (wofuer === 'finale') {
         liste.push({
           id,

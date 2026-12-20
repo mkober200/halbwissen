@@ -1,6 +1,6 @@
 /**
  * Schätz & Wette (SPEC 6.1, geändert laut DECISIONS.md „Siegerwette“): Erst geheim tippen, wer
- * am nächsten dran sein wird, mit 0–200 Chips, dann selbst schätzen. Die Schätzungen der
+ * am nächsten dran sein wird, mit 0–300 Chips, dann selbst schätzen. Die Schätzungen der
  * anderen sieht man erst bei der Auflösung.
  */
 import {
@@ -80,7 +80,7 @@ function nachEingabe(z: SchaetzWetteZustand): Schrittergebnis<SchaetzWetteZustan
   return offen(z).length > 0 ? { zustand: z } : aufloesen(z);
 }
 
-/** Wertung (SPEC 6.1): geringste Abweichung +100, Wetten auf eine Gewinner-Schätzung zahlen doppelt. */
+/** Wertung (SPEC 6.1, DECISIONS.md): geringste Abweichung +150, Wetten über den Wettpott. */
 function aufloesen(z: SchaetzWetteZustand): Schrittergebnis<SchaetzWetteZustand> {
   const frage = z.fragen[z.index];
   if (!frage) return { zustand: { ...z, schritt: 'fertig' } };

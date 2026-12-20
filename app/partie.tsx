@@ -7,9 +7,13 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { aktuellerPlan, type PartieAktion, type PartieZustand } from '@/engine/partie';
 import type { StechenAktion } from '@/engine/stechen';
 import { FinaleRunde } from '@/games/finale/ui/FinaleRunde';
+import type { FachgebietZustand } from '@/games/fachgebiet/logic';
+import { FachgebietRunde } from '@/games/fachgebiet/ui/FachgebietRunde';
 import type { FinaleZustand } from '@/games/finale/logic';
 import { InnereUhrRunde } from '@/games/innereUhr/ui/InnereUhrRunde';
 import type { InnereUhrZustand } from '@/games/innereUhr/logic';
+import type { KennstDuMichZustand } from '@/games/kennstDuMich/logic';
+import { KennstDuMichRunde } from '@/games/kennstDuMich/ui/KennstDuMichRunde';
 import type { SchaetzWetteZustand } from '@/games/schaetzWette/logic';
 import { SchaetzWetteRunde } from '@/games/schaetzWette/ui/SchaetzWetteRunde';
 import type { GlaubstDuMirZustand } from '@/games/glaubstDuMir/logic';
@@ -136,6 +140,10 @@ function Inhalt({ zustand: z, weiter }: { zustand: PartieZustand; weiter: () => 
           return <GlaubstDuMirRunde {...basis} zustand={runde.zustand as GlaubstDuMirZustand} />;
         case 'handAufsHerz':
           return <HandAufsHerzRunde {...basis} zustand={runde.zustand as HandAufsHerzZustand} />;
+        case 'fachgebiet':
+          return <FachgebietRunde {...basis} zustand={runde.zustand as FachgebietZustand} />;
+        case 'kennstDuMich':
+          return <KennstDuMichRunde {...basis} zustand={runde.zustand as KennstDuMichZustand} />;
         case 'finale':
           return <FinaleRunde {...basis} zustand={runde.zustand as FinaleZustand} />;
       }

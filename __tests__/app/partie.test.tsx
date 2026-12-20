@@ -1,6 +1,6 @@
 import '@/i18n';
 
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 
 import { aktuellerSchritt } from '@/engine/partie';
 import { teilschritt, type FinaleZustand } from '@/games/finale/logic';
@@ -85,6 +85,20 @@ async function schritt(): Promise<void> {
         return druecke('hah-abgeben');
       }
       return druecke('partie-weiter');
+    case 'fachgebiet':
+      if (name === 'setzen') {
+        await druecke('wette-ziel-s1');
+        return druecke('wette-abgeben');
+      }
+      if (name === 'fragen') return druecke('fach-option-0');
+      return druecke('partie-weiter');
+    case 'kennstDuMich':
+      if (name === 'waehlen') return druecke('kdm-wahl-0');
+      if (name === 'tippen') {
+        await fireEvent.press(within(screen.getByTestId('kdm-tipp')).getAllByRole('radio')[0]!);
+        return druecke('kdm-abgeben');
+      }
+      return druecke('partie-weiter');
     case 'innereUhr':
       if (name === 'messen') {
         await druecke('uhr-start');
@@ -133,9 +147,9 @@ describe('Partie im Ein-Handy-Modus', () => {
   it('spielt eine ganze Partie mit 3 Spielern durch die Oberfläche bis zum Endstand', async () => {
     await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
     await render(<Partie />);
-    expect(screen.getByTestId('partie-runde')).toHaveTextContent('Runde 1 von 5');
+    expect(screen.getByTestId('partie-runde')).toHaveTextContent('Runde 1 von 7');
     const gesehen = new Set<string>();
-    for (let i = 0; i < 800 && usePartieStore.getState().zustand?.phase !== 'endstand'; i += 1) {
+    for (let i = 0; i < 1500 && usePartieStore.getState().zustand?.phase !== 'endstand'; i += 1) {
       gesehen.add(usePartieStore.getState().zustand!.phase);
       await schritt();
     }
@@ -166,21 +180,30 @@ describe('Partie im Ein-Handy-Modus', () => {
     await starteEinHandyPartie({ spieler: vier, laenge: 'normal' });
     await render(<Partie />);
     const gespielt = new Set<string>();
-    for (let i = 0; i < 1200 && usePartieStore.getState().zustand?.phase !== 'endstand'; i += 1) {
+    for (let i = 0; i < 2000 && usePartieStore.getState().zustand?.phase !== 'endstand'; i += 1) {
       const runde = usePartieStore.getState().zustand?.runde;
       if (runde) gespielt.add(runde.id);
       await schritt();
     }
     expect(usePartieStore.getState().zustand?.phase).toBe('endstand');
     expect(gespielt).toEqual(
-      new Set(['schaetzWette', 'werVonUns', 'innereUhr', 'glaubstDuMir', 'handAufsHerz', 'finale']),
+      new Set([
+        'schaetzWette',
+        'werVonUns',
+        'innereUhr',
+        'glaubstDuMir',
+        'handAufsHerz',
+        'fachgebiet',
+        'kennstDuMich',
+        'finale',
+      ]),
     );
   });
 
   it('führt mit „Zum Start“ aus dem Endstand zurück', async () => {
     await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
     await render(<Partie />);
-    for (let i = 0; i < 800 && usePartieStore.getState().zustand?.phase !== 'endstand'; i += 1) {
+    for (let i = 0; i < 1500 && usePartieStore.getState().zustand?.phase !== 'endstand'; i += 1) {
       await schritt();
     }
     await druecke('zum-start');

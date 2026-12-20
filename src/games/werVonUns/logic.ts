@@ -1,7 +1,7 @@
 /**
  * Wer von uns …? (SPEC 6.11, geändert in DECISIONS.md): Jeder tippt geheim einen Namen an.
  * Das ist seine Stimme und zugleich sein Tipp, dass diese Person die meisten Stimmen bekommt;
- * darauf setzt er 0–200 Chips (Siegerwette). Wer für wen gestimmt hat, wird nie angezeigt.
+ * darauf setzt er 0–300 Chips (Siegerwette). Wer für wen gestimmt hat, wird nie angezeigt.
  */
 import {
   groesste,

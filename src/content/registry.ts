@@ -1,9 +1,11 @@
 /** Welches Schema für welches Minispiel gilt (SPEC 17.8). Neue Minispiele tragen sich hier ein. */
 import type { z } from 'zod';
 
+import { fachgebietEintragSchema } from '../games/fachgebiet/inhalt';
 import { finaleEintragSchema } from '../games/finale/inhalt';
 import { behauptungEintragSchema } from '../games/glaubstDuMir/inhalt';
 import { handAufsHerzEintragSchema } from '../games/handAufsHerz/inhalt';
+import { kennstDuMichEintragSchema } from '../games/kennstDuMich/inhalt';
 import { schaetzEintragSchema } from '../games/schaetzWette/inhalt';
 import { werVonUnsEintragSchema } from '../games/werVonUns/inhalt';
 
@@ -12,6 +14,8 @@ export const SPIEL_SCHEMAS = {
   werVonUns: werVonUnsEintragSchema,
   glaubstDuMir: behauptungEintragSchema,
   handAufsHerz: handAufsHerzEintragSchema,
+  fachgebiet: fachgebietEintragSchema,
+  kennstDuMich: kennstDuMichEintragSchema,
   finale: finaleEintragSchema,
 } as const satisfies Record<string, z.ZodType>;
 

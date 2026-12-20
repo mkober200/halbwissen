@@ -2,15 +2,15 @@ import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { WETT_STUFEN } from '@/engine/scoring';
+import { WETT_VORWAHL } from '@/engine/scoring';
 import type { Siegerwette } from '@/engine/siegerwette';
 import type { Spieler, SpielerId } from '@/engine/typen';
-import { Auswahl } from '@/ui/Auswahl';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { abstand } from '@/ui/tokens';
 
-import { EinsatzKopf, SpielerWahl, useKurzerBildschirm } from './gemeinsam';
+import { SpielerWahl, useKurzerBildschirm } from './gemeinsam';
+import { WettEinsatz } from './WettEinsatz';
 
 type Props = {
   /** Auf wen man setzen kann. */
@@ -41,7 +41,7 @@ type Props = {
 };
 
 /**
- * Die Siegerwette (DECISIONS.md): geheim tippen, wer gewinnt, und 0–200 Chips setzen.
+ * Die Siegerwette (DECISIONS.md): geheim tippen, wer gewinnt, und 0–300 Chips setzen.
  * Erst „Auf wen?“, dann „Wie viel?“. Tippt man einen Namen an, stehen gleich 50 Chips drin.
  */
 export function SiegerwetteEingabe({
@@ -62,15 +62,15 @@ export function SiegerwetteEingabe({
   const kurz = useKurzerBildschirm();
   const [auf, setAuf] = useState<SpielerId | null>(vorgewaehlt);
   const [einsatz, setEinsatz] = useState(0);
-  const stufen = WETT_STUFEN.filter((stufe) => stufe <= chips);
   const ziel = nurEinsatz ? vorgewaehlt : auf;
   const fehltName = (nameNoetig || einsatz > 0) && ziel === null;
   const name = spieler.find((s) => s.id === ziel)?.name ?? '';
   const wette: Siegerwette = { auf: einsatz > 0 || nameNoetig ? ziel : null, einsatz };
 
   const waehle = (id: SpielerId) => {
+    // Nur beim ersten Antippen vorbelegen; wer den Regler bewusst auf 0 stellt, behält 0.
+    if (auf === null && einsatz === 0) setEinsatz(Math.min(WETT_VORWAHL, chips));
     setAuf(id);
-    if (einsatz === 0 && chips >= 50) setEinsatz(50);
   };
 
   return (
@@ -88,13 +88,11 @@ export function SiegerwetteEingabe({
           />
         </>
       )}
-      <EinsatzKopf titel={einsatzFrage ?? t('siegerwette.wieViel')} chips={chips} />
-      <Auswahl<string>
-        beschriftung={einsatzFrage ?? t('siegerwette.wieViel')}
-        kompakt
-        wert={String(einsatz)}
-        onWahl={(wert) => setEinsatz(Number(wert))}
-        optionen={stufen.map((stufe) => ({ wert: String(stufe), titel: String(stufe) }))}
+      <WettEinsatz
+        titel={einsatzFrage ?? t('siegerwette.wieViel')}
+        chips={chips}
+        wert={einsatz}
+        onAendern={setEinsatz}
         testID="wette-einsatz"
       />
       {/* Die Regel steht auch auf der Spielkarte; auf kleinen Handys fehlt dafür der Platz. */}

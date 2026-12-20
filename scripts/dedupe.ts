@@ -16,11 +16,16 @@ type Roh = {
   frage?: unknown;
   thema?: unknown;
   behauptung?: unknown;
+  fragen?: unknown;
 };
 
 /** Der Text, den die Spieler sehen. */
 function textVon(eintrag: Roh): string {
-  return [eintrag.thema, eintrag.frage, eintrag.behauptung]
+  // Fachgebiet: das Thema und die Texte seiner Fragen.
+  const fragen = Array.isArray(eintrag.fragen)
+    ? eintrag.fragen.map((f: { frage?: unknown }) => f?.frage)
+    : [];
+  return [eintrag.thema, eintrag.frage, eintrag.behauptung, ...fragen]
     .filter((t) => typeof t === 'string')
     .join(' ');
 }

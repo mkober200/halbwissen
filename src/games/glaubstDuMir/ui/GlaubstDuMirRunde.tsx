@@ -2,12 +2,11 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { WETT_STUFEN } from '@/engine/scoring';
+import { WETT_VORWAHL } from '@/engine/scoring';
 import { TIMER_MS } from '@/engine/timer';
 import type { SpielerId } from '@/engine/typen';
 import {
   ChipDelta,
-  EinsatzKopf,
   FrageKopf,
   Reihum,
   type RundenProps,
@@ -17,6 +16,7 @@ import {
   WeiterKnopf,
 } from '@/partie/ui/gemeinsam';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
+import { WettEinsatz } from '@/partie/ui/WettEinsatz';
 import { Auswahl } from '@/ui/Auswahl';
 import { Avatar } from '@/ui/Avatar';
 import { Knopf } from '@/ui/Knopf';
@@ -160,7 +160,6 @@ function Wette({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId })
   if (!runde) return null;
   const sprecher = spielerMitId(spieler, runde.sprecher);
   const chips = spielerMitId(spieler, wer).chips;
-  const stufen = WETT_STUFEN.filter((stufe) => stufe <= chips);
   const wahl =
     glaube === null ? '' : glaube ? t('glaubstDuMir.glaubIch') : t('glaubstDuMir.glaubIchNicht');
   return (
@@ -175,8 +174,8 @@ function Wette({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId })
         beschriftung={t('glaubstDuMir.glaubstDu', { name: sprecher.name })}
         wert={glaube === null ? '' : glaube ? 'ja' : 'nein'}
         onWahl={(wert) => {
+          if (glaube === null && einsatz === 0) setEinsatz(Math.min(WETT_VORWAHL, chips));
           setGlaube(wert === 'ja');
-          if (einsatz === 0 && chips >= 50) setEinsatz(50);
         }}
         optionen={[
           { wert: 'ja', titel: t('glaubstDuMir.glaubIch') },
@@ -187,13 +186,11 @@ function Wette({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId })
       <Schrift art="klein" gedaempft>
         {glaube === null ? t('glaubstDuMir.erstWahl') : t('glaubstDuMir.wieDeinDaumen')}
       </Schrift>
-      <EinsatzKopf titel={t('siegerwette.wieViel')} chips={chips} />
-      <Auswahl<string>
-        beschriftung={t('siegerwette.wieViel')}
-        kompakt
-        wert={String(einsatz)}
-        onWahl={(wert) => setEinsatz(Number(wert))}
-        optionen={stufen.map((stufe) => ({ wert: String(stufe), titel: String(stufe) }))}
+      <WettEinsatz
+        titel={t('siegerwette.wieViel')}
+        chips={chips}
+        wert={einsatz}
+        onAendern={setEinsatz}
         testID="glaube-einsatz"
       />
       <Knopf

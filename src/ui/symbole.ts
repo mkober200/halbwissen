@@ -11,6 +11,12 @@ import type { SpielId } from '../engine/typen';
  * Metro braucht feste Pfade, darum steht jedes Symbol einzeln da.
  */
 /* eslint-disable @typescript-eslint/no-require-imports */
+const { GraduationCapIcon } = require('phosphor-react-native/src/icons/GraduationCap') as {
+  GraduationCapIcon: Icon;
+};
+const { UserFocusIcon } = require('phosphor-react-native/src/icons/UserFocus') as {
+  UserFocusIcon: Icon;
+};
 const { ThumbsUpIcon } = require('phosphor-react-native/src/icons/ThumbsUp') as {
   ThumbsUpIcon: Icon;
 };
@@ -101,7 +107,8 @@ export const saeulenSymbol: Record<Saeule, Icon> = {
 /**
  * Jedes Spiel hat ein eigenes Symbol, das zeigt, worum es geht (DECISIONS.md): Zielscheibe
  * fürs Schätzen, Zeigefinger fürs Abstimmen, Stoppuhr für die Zeit, Daumen fürs Glauben,
- * Hand mit Herz für Hand aufs Herz, Zeigerskala für Wellenlänge. Die Säule steht klein daneben.
+ * Hand mit Herz für Hand aufs Herz, Doktorhut für Fachgebiet, Person im Fokus für „Kennst du
+ * mich?“. Die Säule steht klein daneben.
  */
 export const spielSymbol: Record<SpielId | 'finale', Icon> = {
   schaetzWette: TargetIcon,
@@ -109,6 +116,8 @@ export const spielSymbol: Record<SpielId | 'finale', Icon> = {
   innereUhr: TimerIcon,
   glaubstDuMir: ThumbsUpIcon,
   handAufsHerz: HandHeartIcon,
+  fachgebiet: GraduationCapIcon,
+  kennstDuMich: UserFocusIcon,
   finale: CrownIcon,
 };
 

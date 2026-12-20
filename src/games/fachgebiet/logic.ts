@@ -1,0 +1,282 @@
+/**
+ * Fachgebiet (DECISIONS.md, ersetzt Wahr oder Unsinn): Zuerst sehen alle nur das Thema. Jeder
+ * setzt geheim 0–300 Chips darauf, wer die meisten Fragen richtig beantwortet (Siegerwette),
+ * und beantwortet danach dieselben 3 Fragen mit je 4 Antworten. Pro richtiger Antwort +50,
+ * der Beste +100; bei gleich vielen Treffern gewinnt, wer insgesamt schneller war.
+ */
+import {
+  kleinste,
+  type Minispiel,
+  type Schritt,
+  type Schrittergebnis,
+} from '../../engine/minispiel';
+import { BONUS } from '../../engine/scoring';
+import {
+  addiere,
+  KEINE_WETTE,
+  normalisiere,
+  pruefeSiegerwette,
+  type Siegerwette,
+  werteSiegerwetten,
+  zufallsWette,
+} from '../../engine/siegerwette';
+import { TIMER_MS } from '../../engine/timer';
+import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
+import type { FachgebietThema } from './inhalt';
+
+/** Eine Antwort: gewählte Option 0–3 (null = Zeit abgelaufen) und die gebrauchte Zeit. */
+export type Antwort = { wahl: number | null; zeitMs: number };
+
+export type FachgebietErgebnis = {
+  /** Richtige Antworten pro Spieler. */
+  treffer: Record<SpielerId, number>;
+  /** Gebrauchte Zeit für alle Fragen zusammen, in ms. */
+  zeitMs: Record<SpielerId, number>;
+  /** Wer die meisten Treffer hat, bei Gleichstand der Schnellste. Leer ohne Treffer. */
+  beste: SpielerId[];
+  wetten: Record<SpielerId, Siegerwette | null>;
+  /** Gewählte Optionen pro Spieler, in der Reihenfolge der Fragen. */
+  gewaehlt: Record<SpielerId, (number | null)[]>;
+  chips: ChipAenderung;
+};
+
+export type FachgebietZustand = {
+  teilnehmer: SpielerId[];
+  thema: FachgebietThema | null;
+  /** Wie viele Fragen jeder beantwortet. */
+  anzahl: number;
+  schritt: 'spielen' | 'aufloesung' | 'fertig';
+  /** Geheim, vor der ersten Frage. null = keine Eingabe. */
+  wetten: Record<SpielerId, Siegerwette | null>;
+  /** Geheim bis zur Auflösung. */
+  antworten: Record<SpielerId, Antwort[]>;
+  ergebnis: FachgebietErgebnis | null;
+};
+
+export type FachgebietAktion =
+  | { typ: 'wette'; spieler: SpielerId; auf: SpielerId | null; einsatz: number }
+  | { typ: 'antwort'; spieler: SpielerId; wahl: number; zeitMs: number };
+
+/** 3 Fragen; im Ein-Handy-Modus ab 9 Spielern 2, damit es nicht zu lange dauert (SPEC 3.5). */
+export function fragenProSpieler(spielerzahl: number, modus: Modus): number {
+  return modus === 'einHandy' && spielerzahl >= 9 ? 2 : 3;
+}
+
+function beantwortet(z: FachgebietZustand, id: SpielerId): number {
+  return z.antworten[id]?.length ?? 0;
+}
+
+function offen(z: FachgebietZustand): SpielerId[] {
+  if (z.schritt !== 'spielen') return [];
+  return z.teilnehmer.filter((id) => beantwortet(z, id) < z.anzahl);
+}
+
+function wettetGerade(z: FachgebietZustand, id: SpielerId): boolean {
+  return z.schritt === 'spielen' && !(id in z.wetten);
+}
+
+function aufloesen(z: FachgebietZustand): Schrittergebnis<FachgebietZustand> {
+  const fragen = z.thema?.fragen.slice(0, z.anzahl) ?? [];
+  const treffer: Record<SpielerId, number> = {};
+  const zeitMs: Record<SpielerId, number> = {};
+  const gewaehlt: Record<SpielerId, (number | null)[]> = {};
+  for (const id of z.teilnehmer) {
+    const antworten = z.antworten[id] ?? [];
+    treffer[id] = antworten.filter(
+      (a, i) => a.wahl !== null && a.wahl === fragen[i]?.richtig,
+    ).length;
+    zeitMs[id] = antworten.reduce((summe, a) => summe + a.zeitMs, 0);
+    gewaehlt[id] = antworten.map((a) => a.wahl);
+  }
+  const meiste = Math.max(0, ...Object.values(treffer));
+  const vorn = Object.fromEntries(
+    Object.entries(zeitMs).filter(([id]) => meiste > 0 && treffer[id] === meiste),
+  );
+  const beste = kleinste(vorn);
+  const bonus: Record<SpielerId, number> = {};
+  for (const [id, anzahl] of Object.entries(treffer)) {
+    const betrag =
+      anzahl * BONUS.fachgebietRichtig + (beste.includes(id) ? BONUS.fachgebietBester : 0);
+    if (betrag > 0) bonus[id] = betrag;
+  }
+  const chips = addiere(bonus, werteSiegerwetten(z.wetten, beste));
+  const ergebnis: FachgebietErgebnis = {
+    treffer,
+    zeitMs,
+    beste,
+    wetten: z.wetten,
+    gewaehlt,
+    chips,
+  };
+  return { zustand: { ...z, schritt: 'aufloesung', ergebnis }, chips };
+}
+
+function nachEingabe(z: FachgebietZustand): Schrittergebnis<FachgebietZustand> {
+  return offen(z).length > 0 ? { zustand: z } : aufloesen(z);
+}
+
+function mitAntwort(z: FachgebietZustand, id: SpielerId, antwort: Antwort): FachgebietZustand {
+  return { ...z, antworten: { ...z.antworten, [id]: [...(z.antworten[id] ?? []), antwort] } };
+}
+
+export const fachgebiet: Minispiel<FachgebietZustand, FachgebietAktion, FachgebietThema> = {
+  id: 'fachgebiet',
+  saeule: 'wissen',
+  minSpieler: 3,
+  langsam: true,
+  einstieg: false,
+  geheimeSchluessel: ['wetten', 'antworten', 'fragen', 'richtig'],
+
+  // Ein Thema pro Auftritt.
+  inhaltsbedarf: () => 1,
+
+  start(kontext, inhalte) {
+    const thema = inhalte[0] ?? null;
+    return {
+      teilnehmer: kontext.spieler.map((s) => s.id),
+      thema,
+      anzahl: fragenProSpieler(kontext.spieler.length, kontext.modus),
+      schritt: thema ? 'spielen' : 'fertig',
+      wetten: {},
+      antworten: {},
+      ergebnis: null,
+    };
+  },
+
+  schritt(z): Schritt {
+    if (z.schritt === 'spielen') {
+      // Erst geheim setzen, dann die Fragen, im selben Zug (Ein Handy: reihum mit Weitergabe).
+      const am = offen(z)[0];
+      const setzt = am !== undefined && wettetGerade(z, am);
+      return {
+        name: setzt ? 'setzen' : 'fragen',
+        offen: offen(z),
+        geheim: true,
+        timerMs: setzt ? TIMER_MS.wetten : TIMER_MS.fachfrage,
+      };
+    }
+    return { name: z.schritt, offen: [], geheim: false, timerMs: null };
+  },
+
+  reduce(z, aktion, kontext) {
+    switch (aktion.typ) {
+      case 'wette': {
+        if (z.schritt !== 'spielen') return fehler('falscher-schritt');
+        if (!offen(z).includes(aktion.spieler) || !wettetGerade(z, aktion.spieler))
+          return fehler('nicht-offen');
+        const wette = { auf: aktion.auf, einsatz: aktion.einsatz };
+        const grund = pruefeSiegerwette(wette, z.teilnehmer, kontext.chips[aktion.spieler] ?? 0);
+        if (grund) return fehler(grund);
+        return erfolg({
+          zustand: { ...z, wetten: { ...z.wetten, [aktion.spieler]: normalisiere(wette) } },
+        });
+      }
+      case 'antwort': {
+        if (z.schritt !== 'spielen') return fehler('falscher-schritt');
+        // Erst setzen, dann antworten (DECISIONS.md).
+        if (!offen(z).includes(aktion.spieler) || wettetGerade(z, aktion.spieler))
+          return fehler('nicht-offen');
+        if (!Number.isInteger(aktion.wahl) || aktion.wahl < 0 || aktion.wahl > 3)
+          return fehler('wahl-ungueltig');
+        if (!Number.isFinite(aktion.zeitMs) || aktion.zeitMs < 0) return fehler('zeit-ungueltig');
+        const zeitMs = Math.min(Math.round(aktion.zeitMs), TIMER_MS.fachfrage);
+        return erfolg(nachEingabe(mitAntwort(z, aktion.spieler, { wahl: aktion.wahl, zeitMs })));
+      }
+      case 'zeitAbgelaufen': {
+        if (!offen(z).includes(aktion.spieler)) return fehler('nicht-offen');
+        // Beim Setzen: ohne Wette weiter zu den Fragen. Bei einer Frage: falsch, volle Zeit.
+        if (wettetGerade(z, aktion.spieler)) {
+          return erfolg({ zustand: { ...z, wetten: { ...z.wetten, [aktion.spieler]: null } } });
+        }
+        const antwort = { wahl: null, zeitMs: TIMER_MS.fachfrage };
+        return erfolg(nachEingabe(mitAntwort(z, aktion.spieler, antwort)));
+      }
+      case 'weiter': {
+        if (z.schritt !== 'aufloesung') return fehler('falscher-schritt');
+        return erfolg({ zustand: { ...z, schritt: 'fertig' } });
+      }
+      default:
+        return fehler('unbekannte-aktion');
+    }
+  },
+
+  spielerEntfernt(z, spieler) {
+    const ohne = <T>(eingaben: Record<SpielerId, T>) =>
+      Object.fromEntries(Object.entries(eingaben).filter(([id]) => id !== spieler));
+    const neu: FachgebietZustand = {
+      ...z,
+      teilnehmer: z.teilnehmer.filter((id) => id !== spieler),
+      antworten: ohne(z.antworten),
+      // Wetten auf ihn verfallen ohne Verlust (wie bei Wer von uns …?).
+      wetten: Object.fromEntries(
+        Object.entries(ohne(z.wetten)).map(([id, w]) => [
+          id,
+          w && w.auf === spieler ? KEINE_WETTE : w,
+        ]),
+      ),
+    };
+    return z.schritt === 'spielen' ? nachEingabe(neu) : { zustand: neu };
+  },
+
+  fertig: (z) => z.schritt === 'fertig',
+
+  statistik(z) {
+    const werte: Record<SpielerId, Record<string, number>> = {};
+    const e = z.ergebnis;
+    if (!e) return werte;
+    for (const [id, anzahl] of Object.entries(e.treffer)) werte[id] = { treffer: anzahl };
+    for (const id of e.beste) werte[id] = { ...werte[id], bester: 1 };
+    for (const [id, wette] of Object.entries(e.wetten)) {
+      if (wette) werte[id] = { ...werte[id], einsatzSumme: wette.einsatz };
+    }
+    return werte;
+  },
+
+  oeffentlich(z) {
+    const e = z.ergebnis;
+    return {
+      schritt: z.schritt,
+      // Das Thema sehen alle, die Fragen erst nach dem Setzen und nur der, der dran ist.
+      themenname: z.thema?.thema ?? null,
+      anzahl: z.anzahl,
+      offen: offen(z),
+      ergebnis:
+        z.schritt === 'aufloesung' && e
+          ? {
+              loesungen: (z.thema?.fragen.slice(0, z.anzahl) ?? []).map((f) => ({
+                text: f.frage,
+                optionen: f.optionen,
+                loesung: f.richtig,
+              })),
+              treffer: e.treffer,
+              zeitMs: e.zeitMs,
+              beste: e.beste,
+              gewaehlt: e.gewaehlt,
+              gesetzt: e.wetten,
+              chips: e.chips,
+            }
+          : undefined,
+    };
+  },
+
+  privat(z, spieler) {
+    if (z.schritt !== 'spielen' || wettetGerade(z, spieler)) return {};
+    const nummer = beantwortet(z, spieler);
+    const frage = nummer < z.anzahl ? z.thema?.fragen[nummer] : undefined;
+    // Nur die Frage und die Antworten, nie die Lösung.
+    return frage ? { aktuelleFrage: { nummer, text: frage.frage, optionen: frage.optionen } } : {};
+  },
+
+  zufallsAktion(z, kontext, zufall) {
+    const spieler = offen(z)[0];
+    if (!spieler) return { typ: 'weiter' };
+    if (zufall.zahl() < 0.06) return { typ: 'zeitAbgelaufen', spieler };
+    if (wettetGerade(z, spieler)) {
+      const wette = zufallsWette(z.teilnehmer, kontext.chips[spieler] ?? 0, () => zufall.zahl());
+      return { typ: 'wette', spieler, ...wette };
+    }
+    // Manchmal ungültig: eine fünfte Antwort.
+    const wahl = zufall.zahl() < 0.03 ? 4 : zufall.ganz(4);
+    return { typ: 'antwort', spieler, wahl, zeitMs: zufall.ganz(TIMER_MS.fachfrage) };
+  },
+};

@@ -20,7 +20,14 @@ export type Modus = 'einHandy' | 'lobby';
 export type Laenge = 'kurz' | 'normal' | 'lang';
 
 /** Minispiele, die schon gebaut sind. Kommen mit jeder Phase dazu. */
-export type SpielId = 'schaetzWette' | 'werVonUns' | 'innereUhr' | 'glaubstDuMir' | 'handAufsHerz';
+export type SpielId =
+  | 'schaetzWette'
+  | 'werVonUns'
+  | 'innereUhr'
+  | 'glaubstDuMir'
+  | 'handAufsHerz'
+  | 'fachgebiet'
+  | 'kennstDuMich';
 
 /** Chip-Änderungen einer Aktion, pro Spieler (positiv oder negativ). */
 export type ChipAenderung = Readonly<Record<SpielerId, number>>;

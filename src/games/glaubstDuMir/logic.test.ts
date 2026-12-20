@@ -28,7 +28,7 @@ describe('Glaubst du mir? (DECISIONS.md)', () => {
     expect(glaubstDuMir.schritt(z)).toMatchObject({ name: 'sprechen', geheim: true });
   });
 
-  it('zahlt richtige Wetten doppelt und gibt dem Sprecher +50 pro Reingelegtem', () => {
+  it('teilt den Pott unter den richtigen Wetten und gibt dem Sprecher +100 pro Reingelegtem', () => {
     const z = start();
     const sprecher = sprecherVon(z);
     const [a, b, c] = andere(z) as [string, string, string];
@@ -40,7 +40,8 @@ describe('Glaubst du mir? (DECISIONS.md)', () => {
       wette(c, true, 0),
     ]);
     expect(zustand.schritt).toBe('aufloesung');
-    expect(chips).toEqual({ [a]: -100, [b]: 50, [sprecher]: 100 });
+    // b liegt als Einziger richtig und bekommt die 100 von a aus dem Pott.
+    expect(chips).toEqual({ [a]: -100, [b]: 100, [sprecher]: 200 });
     expect(zustand.ergebnisse[0]?.reingelegt.sort()).toEqual([a, c].sort());
   });
 
@@ -67,7 +68,7 @@ describe('Glaubst du mir? (DECISIONS.md)', () => {
       { typ: 'aussage', spieler: sprecherVon(start()), stimmt: true },
     ]).zustand;
     const [a] = andere(z) as [string];
-    expect(glaubstDuMir.reduce(z, wette(a, true, 75), { spieler, chips: { [a]: 1000 } })).toEqual({
+    expect(glaubstDuMir.reduce(z, wette(a, true, 310), { spieler, chips: { [a]: 1000 } })).toEqual({
       ok: false,
       grund: 'einsatz-ungueltig',
     });

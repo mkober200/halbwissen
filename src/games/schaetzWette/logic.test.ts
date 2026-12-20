@@ -36,7 +36,7 @@ const spiele = (aktionen: Parameters<typeof spieleRunde>[3], z: SchaetzWetteZust
 const kontext = (chips = 1000) => ({ spieler, chips: { s1: chips, s2: 1000, s3: 1000 } });
 
 describe('Schätz & Wette (SPEC 6.1 mit Siegerwette)', () => {
-  it('gibt der besten Schätzung +100 und zahlt richtige Wetten doppelt', () => {
+  it('gibt der besten Schätzung +150 und teilt den Pott unter den richtigen Wetten', () => {
     const { zustand, chips } = spiele([
       ...zug('s1', 90, 's1', 200),
       ...zug('s2', 130, 's1', 100),
@@ -44,8 +44,8 @@ describe('Schätz & Wette (SPEC 6.1 mit Siegerwette)', () => {
     ]);
     expect(zustand.schritt).toBe('aufloesung');
     expect(zustand.ergebnisse[0]?.gewinner).toEqual(['s1']);
-    // „Zahlt doppelt“: Einsatz zurück plus Gewinn in gleicher Höhe, also + Einsatz.
-    expect(chips).toEqual({ s1: 100 + 200, s2: 100, s3: -150 });
+    // Pott: s3 verliert 150, verteilt 200 : 100 auf s1 und s2.
+    expect(chips).toEqual({ s1: 150 + 100, s2: 50, s3: -150 });
   });
 
   it('lässt bei gleicher Abweichung alle Gewinner sein', () => {
@@ -55,7 +55,8 @@ describe('Schätz & Wette (SPEC 6.1 mit Siegerwette)', () => {
       ...zug('s3', 0, 's2', 50),
     ]);
     expect(zustand.ergebnisse[0]?.gewinner).toEqual(['s1', 's2']);
-    expect(chips).toEqual({ s1: 100, s2: 100, s3: 50 });
+    // s3 lag richtig, aber niemand falsch: kein Pott.
+    expect(chips).toEqual({ s1: 150, s2: 150 });
   });
 
   it('wettet vor der eigenen Schätzung, im selben geheimen Zug', () => {
@@ -75,14 +76,16 @@ describe('Schätz & Wette (SPEC 6.1 mit Siegerwette)', () => {
     expect(schaetzWette.reduce(gewettet, schaetze('s1', 5), kontext()).ok).toBe(true);
   });
 
-  it('erlaubt nur die Stufen 0–200, nicht mehr als den eigenen Chipstand und nur Mitspieler', () => {
+  it('erlaubt 0–300 Chips, nicht mehr als den eigenen Chipstand und nur Mitspieler', () => {
     const z = start();
     const grund = (aktion: SchaetzWetteAktion, chips = 1000) => {
       const e = schaetzWette.reduce(z, aktion, kontext(chips));
       return e.ok ? null : e.grund;
     };
-    expect(grund(wette('s1', 's2', 75))).toBe('einsatz-ungueltig');
-    expect(grund(wette('s1', 's2', 250))).toBe('einsatz-ungueltig');
+    expect(grund(wette('s1', 's2', 310))).toBe('einsatz-ungueltig');
+    expect(grund(wette('s1', 's2', 7.5))).toBe('einsatz-ungueltig');
+    expect(grund(wette('s1', 's2', 250))).toBeNull();
+    expect(grund(wette('s1', 's2', 300))).toBeNull();
     expect(grund(wette('s1', 's2', 200), 150)).toBe('zu-wenig-chips');
     expect(grund(wette('s1', 'niemand', 50))).toBe('ziel-ungueltig');
     expect(grund(wette('s1', null, 50))).toBe('ziel-ungueltig');
@@ -95,19 +98,20 @@ describe('Schätz & Wette (SPEC 6.1 mit Siegerwette)', () => {
       wette('s1', 's2', 100),
       { typ: 'zeitAbgelaufen', spieler: 's1' },
       ...zug('s2', 10),
+      wette('s3', 's1', 50),
       { typ: 'zeitAbgelaufen', spieler: 's3' },
     ]);
     expect(zustand.ergebnisse[0]?.gewinner).toEqual(['s2']);
-    expect(chips).toEqual({ s1: 100, s2: 100 });
+    expect(chips).toEqual({ s1: 50, s2: 150, s3: -50 });
   });
 
   it('verliert eine Wette auf jemanden ohne Schätzung', () => {
     const { chips } = spiele([
       ...zug('s1', 100, 's3', 50),
-      ...zug('s2', 10),
+      ...zug('s2', 10, 's1', 50),
       { typ: 'zeitAbgelaufen', spieler: 's3' },
     ]);
-    expect(chips).toEqual({ s1: 100 - 50 });
+    expect(chips).toEqual({ s1: 150 - 50, s2: 50 });
   });
 
   it('wertet keine Eingabe als Einsatz 0 (SPEC 4.7)', () => {

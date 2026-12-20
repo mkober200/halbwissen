@@ -26,7 +26,7 @@ import {
   schnellEinsatz,
   teilschritt,
 } from '../logic';
-import { EinsatzRegler } from './EinsatzRegler';
+import { EinsatzRegler } from '@/ui/EinsatzRegler';
 
 type Props = RundenProps<FinaleZustand, FinaleAktion>;
 

@@ -2,9 +2,9 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { type LayoutChangeEvent, PanResponder, StyleSheet, View } from 'react-native';
 
-import { useTheme } from '@/ui/theme';
-import { abstand, TIPPFLAECHE_MIN } from '@/ui/tokens';
-import { formatiereZahl } from '@/ui/zahlen';
+import { useTheme } from './theme';
+import { abstand, TIPPFLAECHE_MIN } from './tokens';
+import { formatiereZahl } from './zahlen';
 
 /** Schrittweite des Reglers: grob genug für den Daumen, fein genug bei wenigen Chips. */
 export function reglerSchritt(max: number): number {
@@ -12,23 +12,38 @@ export function reglerSchritt(max: number): number {
 }
 
 /** Wert aus der Position auf der Spur, gerundet auf die Schrittweite (0 bis max). */
-export function wertAusPosition(x: number, breite: number, max: number): number {
+export function wertAusPosition(
+  x: number,
+  breite: number,
+  max: number,
+  schritt = reglerSchritt(max),
+): number {
   if (breite <= 0 || max <= 0) return 0;
   const anteil = Math.min(1, Math.max(0, x / breite));
-  const schritt = reglerSchritt(max);
   const wert = Math.round((anteil * max) / schritt) * schritt;
   return Math.min(max, wert);
 }
 
-/** Schieberegler für den Einsatz im Finale (SPEC 7: 0 bis zum ganzen Chipstand). */
+/**
+ * Schieberegler für einen Einsatz: im Finale 0 bis zum ganzen Chipstand (SPEC 7), beim Wetten
+ * 0 bis 500 in Zehnerschritten (DECISIONS.md).
+ */
 export function EinsatzRegler({
   wert,
   max,
   onAendern,
+  schritt: festerSchritt,
+  beschriftung,
+  testID = 'einsatz-regler',
 }: {
   wert: number;
   max: number;
   onAendern: (wert: number) => void;
+  /** Feste Schrittweite; ohne Angabe 1 bzw. 10 ab 1.000 Chips. */
+  schritt?: number;
+  /** Vorgelesener Name des Reglers; ohne Angabe der des Finales. */
+  beschriftung?: string;
+  testID?: string;
 }) {
   const { t } = useTranslation();
   const { farben } = useTheme();
@@ -40,21 +55,22 @@ export function EinsatzRegler({
         onStartShouldSetPanResponder: () => true,
         onMoveShouldSetPanResponder: () => true,
         onPanResponderGrant: (e) =>
-          onAendern(wertAusPosition(e.nativeEvent.locationX, breite, max)),
-        onPanResponderMove: (e) => onAendern(wertAusPosition(e.nativeEvent.locationX, breite, max)),
+          onAendern(wertAusPosition(e.nativeEvent.locationX, breite, max, festerSchritt)),
+        onPanResponderMove: (e) =>
+          onAendern(wertAusPosition(e.nativeEvent.locationX, breite, max, festerSchritt)),
         onPanResponderTerminationRequest: () => false,
       }).panHandlers,
-    [breite, max, onAendern],
+    [breite, max, onAendern, festerSchritt],
   );
 
   const anteil = max > 0 ? wert / max : 0;
-  const schritt = Math.max(reglerSchritt(max), Math.round(max / 20));
+  const schritt = festerSchritt ?? Math.max(reglerSchritt(max), Math.round(max / 20));
 
   return (
     <View
       accessible
       accessibilityRole="adjustable"
-      accessibilityLabel={t('finale.regler')}
+      accessibilityLabel={beschriftung ?? t('finale.regler')}
       accessibilityValue={{
         min: 0,
         max,
@@ -70,7 +86,7 @@ export function EinsatzRegler({
         setBreite(e.nativeEvent.layout.width);
       }}
       style={styles.flaeche}
-      testID="einsatz-regler"
+      testID={testID}
       {...handler}
     >
       <View pointerEvents="none" style={[styles.spur, { backgroundColor: farben.linien }]}>

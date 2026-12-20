@@ -1,0 +1,932 @@
+[
+  {
+    "id": "kdm-000001",
+    "spiel": "kennstDuMich",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Urlaub: lieber Strand oder Berge?",
+    "optionen": [
+      "Strand",
+      "Berge"
+    ]
+  },
+  {
+    "id": "kdm-000002",
+    "spiel": "kennstDuMich",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Frühstück: lieber süß oder herzhaft?",
+    "optionen": [
+      "Süß",
+      "Herzhaft"
+    ]
+  },
+  {
+    "id": "kdm-000003",
+    "spiel": "kennstDuMich",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Bist du eher Frühaufsteher oder Nachteule?",
+    "optionen": [
+      "Frühaufsteher",
+      "Nachteule"
+    ]
+  },
+  {
+    "id": "kdm-000004",
+    "spiel": "kennstDuMich",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber Hund oder Katze?",
+    "optionen": [
+      "Hund",
+      "Katze"
+    ]
+  },
+  {
+    "id": "kdm-000005",
+    "spiel": "kennstDuMich",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Pizza: lieber mit Ananas oder ohne?",
+    "optionen": [
+      "Mit Ananas",
+      "Bloß ohne"
+    ]
+  },
+  {
+    "id": "kdm-000006",
+    "spiel": "kennstDuMich",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber eine Woche ohne Handy oder eine Woche ohne Süßes?",
+    "optionen": [
+      "Ohne Handy",
+      "Ohne Süßes"
+    ]
+  },
+  {
+    "id": "kdm-000007",
+    "spiel": "kennstDuMich",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Kino: lieber Horrorfilm oder Liebesfilm?",
+    "optionen": [
+      "Horrorfilm",
+      "Liebesfilm"
+    ]
+  },
+  {
+    "id": "kdm-000008",
+    "spiel": "kennstDuMich",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber im Sommer schwitzen oder im Winter frieren?",
+    "optionen": [
+      "Schwitzen",
+      "Frieren"
+    ]
+  },
+  {
+    "id": "kdm-000009",
+    "spiel": "kennstDuMich",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Wenn du die Wahl hättest: lieber fliegen können oder unsichtbar sein?",
+    "optionen": [
+      "Fliegen",
+      "Unsichtbar"
+    ]
+  },
+  {
+    "id": "kdm-000010",
+    "spiel": "kennstDuMich",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber Party mit vielen Leuten oder Abend mit zwei Freunden?",
+    "optionen": [
+      "Große Party",
+      "Kleine Runde"
+    ]
+  },
+  {
+    "id": "kdm-000011",
+    "spiel": "kennstDuMich",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Packst du für den Urlaub lieber Wochen vorher oder in letzter Minute?",
+    "optionen": [
+      "Wochen vorher",
+      "Letzte Minute"
+    ]
+  },
+  {
+    "id": "kdm-000012",
+    "spiel": "kennstDuMich",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber Buch lesen oder Hörbuch hören?",
+    "optionen": [
+      "Lesen",
+      "Hören"
+    ]
+  },
+  {
+    "id": "kdm-000013",
+    "spiel": "kennstDuMich",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Nudeln oder Reis, wenn du nur eins für immer essen dürftest?",
+    "optionen": [
+      "Nudeln",
+      "Reis"
+    ]
+  },
+  {
+    "id": "kdm-000014",
+    "spiel": "kennstDuMich",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber in die Vergangenheit reisen oder in die Zukunft?",
+    "optionen": [
+      "Vergangenheit",
+      "Zukunft"
+    ]
+  },
+  {
+    "id": "kdm-000015",
+    "spiel": "kennstDuMich",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Duschen: lieber morgens oder abends?",
+    "optionen": [
+      "Morgens",
+      "Abends"
+    ]
+  },
+  {
+    "id": "kdm-000016",
+    "spiel": "kennstDuMich",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber Achterbahn fahren oder Riesenrad?",
+    "optionen": [
+      "Achterbahn",
+      "Riesenrad"
+    ]
+  },
+  {
+    "id": "kdm-000017",
+    "spiel": "kennstDuMich",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Bei einem Spiel: lieber gewinnen mit Glück oder knapp verlieren nach einem großen Kampf?",
+    "optionen": [
+      "Glücklich gewinnen",
+      "Stolz verlieren"
+    ]
+  },
+  {
+    "id": "kdm-000018",
+    "spiel": "kennstDuMich",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber Stadt oder Land, wenn du morgen umziehen müsstest?",
+    "optionen": [
+      "Stadt",
+      "Land"
+    ]
+  },
+  {
+    "id": "kdm-000019",
+    "spiel": "kennstDuMich",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Schokolade: lieber Vollmilch oder Zartbitter?",
+    "optionen": [
+      "Vollmilch",
+      "Zartbitter"
+    ]
+  },
+  {
+    "id": "kdm-000020",
+    "spiel": "kennstDuMich",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber zu früh kommen oder zu spät?",
+    "optionen": [
+      "Zu früh",
+      "Zu spät"
+    ]
+  },
+  {
+    "id": "kdm-000021",
+    "spiel": "kennstDuMich",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber alle Sprachen sprechen können oder mit Tieren reden?",
+    "optionen": [
+      "Alle Sprachen",
+      "Mit Tieren reden"
+    ]
+  },
+  {
+    "id": "kdm-000022",
+    "spiel": "kennstDuMich",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Geschenke: lieber selbst aussuchen oder überraschen lassen?",
+    "optionen": [
+      "Selbst aussuchen",
+      "Überraschen lassen"
+    ]
+  },
+  {
+    "id": "kdm-000023",
+    "spiel": "kennstDuMich",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber ein Jahr lang nur Regen oder ein Jahr lang keinen Urlaub?",
+    "optionen": [
+      "Nur Regen",
+      "Kein Urlaub"
+    ]
+  },
+  {
+    "id": "kdm-000024",
+    "spiel": "kennstDuMich",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Eis: lieber in der Waffel oder im Becher?",
+    "optionen": [
+      "Waffel",
+      "Becher"
+    ]
+  },
+  {
+    "id": "kdm-000025",
+    "spiel": "kennstDuMich",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber selbst kochen oder bekocht werden?",
+    "optionen": [
+      "Selbst kochen",
+      "Bekocht werden"
+    ]
+  },
+  {
+    "id": "kdm-000026",
+    "spiel": "kennstDuMich",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber Superheld oder Bösewicht im Film spielen?",
+    "optionen": [
+      "Superheld",
+      "Bösewicht"
+    ]
+  },
+  {
+    "id": "kdm-000027",
+    "spiel": "kennstDuMich",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Wenn es drauf ankommt: eher Kopf oder Bauch?",
+    "optionen": [
+      "Kopf",
+      "Bauch"
+    ]
+  },
+  {
+    "id": "kdm-000028",
+    "spiel": "kennstDuMich",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber Zelt oder Hotel?",
+    "optionen": [
+      "Zelt",
+      "Hotel"
+    ]
+  },
+  {
+    "id": "kdm-000029",
+    "spiel": "kennstDuMich",
+    "kategorie": "Musik",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Musik beim Autofahren: lieber laut mitsingen oder leise im Hintergrund?",
+    "optionen": [
+      "Laut mitsingen",
+      "Leise"
+    ]
+  },
+  {
+    "id": "kdm-000030",
+    "spiel": "kennstDuMich",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber Brettspiel oder Videospiel?",
+    "optionen": [
+      "Brettspiel",
+      "Videospiel"
+    ]
+  },
+  {
+    "id": "kdm-000031",
+    "spiel": "kennstDuMich",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber für einen Tag berühmt sein oder für immer unbekannt reich?",
+    "optionen": [
+      "Einen Tag berühmt",
+      "Unbekannt reich"
+    ]
+  },
+  {
+    "id": "kdm-000032",
+    "spiel": "kennstDuMich",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Pommes: lieber mit Ketchup oder mit Mayo?",
+    "optionen": [
+      "Ketchup",
+      "Mayo"
+    ]
+  },
+  {
+    "id": "kdm-000033",
+    "spiel": "kennstDuMich",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber Sonnenaufgang oder Sonnenuntergang?",
+    "optionen": [
+      "Sonnenaufgang",
+      "Sonnenuntergang"
+    ]
+  },
+  {
+    "id": "kdm-000034",
+    "spiel": "kennstDuMich",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Wenn du im Lotto gewinnst: eher alles sparen oder sofort losgehen und kaufen?",
+    "optionen": [
+      "Sparen",
+      "Sofort kaufen"
+    ]
+  },
+  {
+    "id": "kdm-000035",
+    "spiel": "kennstDuMich",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber Ordnung auf dem Schreibtisch oder kreatives Chaos?",
+    "optionen": [
+      "Ordnung",
+      "Chaos"
+    ]
+  },
+  {
+    "id": "kdm-000036",
+    "spiel": "kennstDuMich",
+    "kategorie": "Sport",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber Fußball schauen oder selbst Fußball spielen?",
+    "optionen": [
+      "Schauen",
+      "Selbst spielen"
+    ]
+  },
+  {
+    "id": "kdm-000037",
+    "spiel": "kennstDuMich",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Wenn ein Film schlecht ist: bis zum Ende schauen oder sofort abbrechen?",
+    "optionen": [
+      "Bis zum Ende",
+      "Sofort abbrechen"
+    ]
+  },
+  {
+    "id": "kdm-000038",
+    "spiel": "kennstDuMich",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber Weihnachten oder Geburtstag?",
+    "optionen": [
+      "Weihnachten",
+      "Geburtstag"
+    ]
+  },
+  {
+    "id": "kdm-000039",
+    "spiel": "kennstDuMich",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber am Meer wohnen oder an einem See?",
+    "optionen": [
+      "Meer",
+      "See"
+    ]
+  },
+  {
+    "id": "kdm-000040",
+    "spiel": "kennstDuMich",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber Sprachnachricht schicken oder tippen?",
+    "optionen": [
+      "Sprachnachricht",
+      "Tippen"
+    ]
+  },
+  {
+    "id": "kdm-000041",
+    "spiel": "kennstDuMich",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Bei Streit: lieber sofort klären oder erst eine Nacht drüber schlafen?",
+    "optionen": [
+      "Sofort klären",
+      "Drüber schlafen"
+    ]
+  },
+  {
+    "id": "kdm-000042",
+    "spiel": "kennstDuMich",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber Serie am Stück durchschauen oder jede Woche eine Folge?",
+    "optionen": [
+      "Am Stück",
+      "Eine pro Woche"
+    ]
+  },
+  {
+    "id": "kdm-000043",
+    "spiel": "kennstDuMich",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber den perfekten Job mit wenig Geld oder einen langweiligen Job mit viel Geld?",
+    "optionen": [
+      "Perfekter Job",
+      "Viel Geld"
+    ]
+  },
+  {
+    "id": "kdm-000044",
+    "spiel": "kennstDuMich",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber alleine verreisen oder nur mit Begleitung?",
+    "optionen": [
+      "Alleine",
+      "Mit Begleitung"
+    ]
+  },
+  {
+    "id": "kdm-000045",
+    "spiel": "kennstDuMich",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Beim Einkaufen: lieber mit Zettel oder spontan?",
+    "optionen": [
+      "Mit Zettel",
+      "Spontan"
+    ]
+  },
+  {
+    "id": "kdm-000046",
+    "spiel": "kennstDuMich",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber ehrliche Kritik oder ein nettes Lob?",
+    "optionen": [
+      "Ehrliche Kritik",
+      "Nettes Lob"
+    ]
+  },
+  {
+    "id": "kdm-000047",
+    "spiel": "kennstDuMich",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber Fahrrad oder Auto in der Stadt?",
+    "optionen": [
+      "Fahrrad",
+      "Auto"
+    ]
+  },
+  {
+    "id": "kdm-000048",
+    "spiel": "kennstDuMich",
+    "kategorie": "Musik",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber Konzert in der ersten Reihe oder gemütlich auf einem Sitzplatz?",
+    "optionen": [
+      "Erste Reihe",
+      "Sitzplatz"
+    ]
+  },
+  {
+    "id": "kdm-000049",
+    "spiel": "kennstDuMich",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Nachrichten: lieber morgens checken oder den ganzen Tag gar nicht?",
+    "optionen": [
+      "Morgens checken",
+      "Gar nicht"
+    ]
+  },
+  {
+    "id": "kdm-000050",
+    "spiel": "kennstDuMich",
+    "kategorie": "Geografie",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber Wanderurlaub oder Städtereise?",
+    "optionen": [
+      "Wandern",
+      "Städtereise"
+    ]
+  },
+  {
+    "id": "kdm-000051",
+    "spiel": "kennstDuMich",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber Spieleabend zu Hause oder Abend in einer Bar?",
+    "optionen": [
+      "Zu Hause",
+      "In einer Bar"
+    ]
+  },
+  {
+    "id": "kdm-000052",
+    "spiel": "kennstDuMich",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Wenn du ein Tier sein müsstest: lieber Adler oder Delfin?",
+    "optionen": [
+      "Adler",
+      "Delfin"
+    ]
+  },
+  {
+    "id": "kdm-000053",
+    "spiel": "kennstDuMich",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber das Ende eines Buchs vorher kennen oder komplett überrascht werden?",
+    "optionen": [
+      "Ende kennen",
+      "Überrascht werden"
+    ]
+  },
+  {
+    "id": "kdm-000054",
+    "spiel": "kennstDuMich",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber in einer Quizshow oder in einer Kochshow auftreten?",
+    "optionen": [
+      "Quizshow",
+      "Kochshow"
+    ]
+  },
+  {
+    "id": "kdm-000055",
+    "spiel": "kennstDuMich",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "erwachsen",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber Wein oder Bier?",
+    "optionen": [
+      "Wein",
+      "Bier"
+    ]
+  },
+  {
+    "id": "kdm-000056",
+    "spiel": "kennstDuMich",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "erwachsen",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Auf einer Party: lieber auf der Tanzfläche oder in der Küche?",
+    "optionen": [
+      "Tanzfläche",
+      "Küche"
+    ]
+  },
+  {
+    "id": "kdm-000057",
+    "spiel": "kennstDuMich",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "erwachsen",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Erstes Date: lieber Kino oder Abendessen?",
+    "optionen": [
+      "Kino",
+      "Abendessen"
+    ]
+  },
+  {
+    "id": "kdm-000058",
+    "spiel": "kennstDuMich",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "erwachsen",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Nach einer langen Nacht: lieber Katerfrühstück oder ausschlafen?",
+    "optionen": [
+      "Katerfrühstück",
+      "Ausschlafen"
+    ]
+  },
+  {
+    "id": "kdm-000059",
+    "spiel": "kennstDuMich",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "erwachsen",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber Cocktail oder Schnaps?",
+    "optionen": [
+      "Cocktail",
+      "Schnaps"
+    ]
+  },
+  {
+    "id": "kdm-000060",
+    "spiel": "kennstDuMich",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "erwachsen",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber ein Wochenende ohne Plan oder alles durchgetaktet?",
+    "optionen": [
+      "Ohne Plan",
+      "Durchgetaktet"
+    ]
+  },
+  {
+    "id": "kdm-000061",
+    "spiel": "kennstDuMich",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "erwachsen",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Bei der Rechnung im Restaurant: lieber getrennt oder einer zahlt alles?",
+    "optionen": [
+      "Getrennt",
+      "Einer zahlt alles"
+    ]
+  },
+  {
+    "id": "kdm-000062",
+    "spiel": "kennstDuMich",
+    "kategorie": "Musik",
+    "schwierigkeit": 1,
+    "altersstufe": "erwachsen",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Lieber im Karaoke singen oder nur zuhören?",
+    "optionen": [
+      "Singen",
+      "Zuhören"
+    ]
+  }
+]

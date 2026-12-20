@@ -141,7 +141,7 @@
       "schritt1": "Frage lesen, Chips auf den Besten setzen.",
       "schritt2": "Deine Zahl geheim eingeben.",
       "schritt3": "Auflösung: Wer war am nächsten dran?",
-      "chips": "Richtige Wette zahlt doppelt, beste Schätzung +100."
+      "chips": "Beste Schätzung +150. Richtige Wetten teilen sich die Einsätze der falschen."
     },
     "werVonUns": {
       "name": "Wer von uns …?",
@@ -149,7 +149,7 @@
       "schritt1": "Frage lesen.",
       "schritt2": "Stimm geheim für jemanden und setz Chips auf deine Wahl.",
       "schritt3": "Wer die meisten Stimmen bekommt, liegt vorn.",
-      "chips": "Stimme für die Spitze +100, die Wette zahlt doppelt."
+      "chips": "Stimme für die Spitze +50. Richtige Wetten teilen sich die Einsätze der falschen."
     },
     "innereUhr": {
       "name": "Innere Uhr",
@@ -157,7 +157,7 @@
       "schritt1": "Zielzeit lesen, Chips auf den Genauesten setzen.",
       "schritt2": "Start tippen, die Uhr verschwindet.",
       "schritt3": "Stopp tippen, wenn die Zeit um ist.",
-      "chips": "Am nächsten dran +150, richtige Wette zahlt doppelt."
+      "chips": "Am nächsten dran +150. Richtige Wetten teilen sich die Einsätze der falschen."
     },
     "glaubstDuMir": {
       "name": "Glaubst du mir?",
@@ -165,7 +165,7 @@
       "schritt1": "Der Sprecher sieht geheim, ob eine Behauptung stimmt.",
       "schritt2": "Er sagt laut „Stimmt“ oder „Unsinn“, ehrlich oder gelogen.",
       "schritt3": "Alle anderen wetten: Glaubst du ihm?",
-      "chips": "Richtige Wette zahlt doppelt. Sprecher +50 pro reingelegtem Spieler."
+      "chips": "Richtige Wetten teilen sich die Einsätze der falschen. Sprecher +100 pro Reingelegtem, höchstens 300."
     },
     "handAufsHerz": {
       "name": "Hand aufs Herz",
@@ -173,7 +173,23 @@
       "schritt1": "Frage lesen.",
       "schritt2": "Geheim Ja oder Nein tippen.",
       "schritt3": "Schätzen, wie viele Ja sagen, dich mitgezählt.",
-      "chips": "Genau richtig +150, um eins daneben +50."
+      "chips": "Genau richtig +100, um eins daneben +50."
+    },
+    "fachgebiet": {
+      "name": "Fachgebiet",
+      "prinzip": "Wer kennt sich mit dem Thema am besten aus?",
+      "schritt1": "Thema lesen, Chips auf den setzen, der am meisten weiß.",
+      "schritt2": "Geheim die Fragen beantworten, je 4 Antworten.",
+      "schritt3": "Bei gleich vielen Treffern gewinnt, wer schneller war.",
+      "chips": "Pro richtiger Antwort +50, der Beste +100. Richtige Wetten teilen sich die Einsätze der falschen."
+    },
+    "kennstDuMich": {
+      "name": "Kennst du mich?",
+      "prinzip": "Wie gut kennt ihr euch wirklich?",
+      "schritt1": "Einer wählt geheim, zum Beispiel Strand oder Berge.",
+      "schritt2": "Alle anderen tippen geheim, was gewählt wurde, und setzen Chips.",
+      "schritt3": "Auflösung: Wer lag richtig?",
+      "chips": "Richtige Tipps teilen sich die Einsätze der falschen. Wer gewählt hat: +50 pro richtigem Tipp, höchstens 300."
     },
     "finale": {
       "name": "Alles auf eine Karte",
@@ -254,7 +270,7 @@
     "chips": {
       "titel": "Chips und Einsätze",
       "p1": "Du setzt nie mehr, als du hast. Dein Chipstand fällt nie unter 0.",
-      "p2": "Eine richtige Wette zahlt doppelt. Eine falsche kostet den Einsatz.",
+      "p2": "Wetten kommen in einen Pott. Falsch getippt: Einsatz weg. Richtig getippt: Einsatz zurück und ein Anteil an den falschen Einsätzen, je mehr du gesetzt hast, desto mehr. Liegt niemand richtig, bekommt jeder seinen Einsatz zurück.",
       "p3": "Rettungsring: Wer zu Beginn einer Runde 0 Chips hat, bekommt 50 Chips."
     },
     "joker": {
@@ -399,7 +415,7 @@
   },
   "siegerwette": {
     "wieViel": "Wie viel setzt du?",
-    "regel": "Richtig getippt zahlt doppelt, falsch kostet den Einsatz.",
+    "regel": "Richtig: Anteil an den falschen Einsätzen, je nach deinem Einsatz. Falsch: Einsatz weg.",
     "erstName": "Tipp erst einen Namen an.",
     "setzen": "{{betrag}} Chips auf {{name}}",
     "ohne": "Ohne Wette weiter",
@@ -447,5 +463,31 @@
     "schaetzte": "schätzt {{zahl}}",
     "genauester": "Am genauesten: {{namen}}",
     "abgeben": "Abgeben"
+  },
+  "fachgebiet": {
+    "dasThema": "Das Thema",
+    "wetteFrage": "Wer weiß hier am meisten?",
+    "setzenMit": "{{betrag}} Chips auf {{name}}, Fragen zeigen",
+    "setzenOhne": "Ohne Wette, Fragen zeigen",
+    "frageVon": "Frage {{nummer}} von {{anzahl}} · {{thema}}",
+    "hinweis": "Ein Tipp gibt die Antwort ab. Bei Gleichstand zählt die Zeit.",
+    "besteIst": "Am meisten gewusst: {{namen}}",
+    "keinTreffer": "Niemand hatte eine Antwort richtig.",
+    "treffer": "{{anzahl}} von {{von}} richtig",
+    "sekunden": "{{zeit}} s",
+    "gesetztAuf": "{{betrag}} auf {{name}}"
+  },
+  "kennstDuMich": {
+    "rundeVon": "Runde {{nummer}} von {{anzahl}}",
+    "nurDu": "Nur du siehst das. Antworte ehrlich: Je mehr dich richtig einschätzen, desto mehr Chips bekommst du.",
+    "wasHat": "Was hat {{name}} gewählt?",
+    "wieViel": "Wie viel setzt du darauf?",
+    "erstWahl": "Erst eine Antwort antippen",
+    "tippMit": "{{wahl}}, {{betrag}} Chips",
+    "tippOhne": "{{wahl}}, ohne Einsatz",
+    "gewaehlt": "{{name}} hat gewählt: {{antwort}}",
+    "erkannt_one": "{{count}} hat {{name}} richtig eingeschätzt.",
+    "erkannt_other": "{{count}} haben {{name}} richtig eingeschätzt.",
+    "niemandErkannt": "Niemand hat {{name}} richtig eingeschätzt."
   }
 }

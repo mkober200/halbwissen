@@ -3,9 +3,11 @@
  * ab dem ersten Start offline. Jede neue Datei unter /content muss hier eingetragen werden;
  * ein Test prüft das.
  */
+import fachgebiet001 from '../../content/fachgebiet/paket-001.json';
 import finale001 from '../../content/finale/paket-001.json';
 import glaubstDuMir001 from '../../content/glaubstDuMir/paket-001.json';
 import handAufsHerz001 from '../../content/handAufsHerz/paket-001.json';
+import kennstDuMich001 from '../../content/kennstDuMich/paket-001.json';
 import schaetzWette001 from '../../content/schaetzWette/paket-001.json';
 import werVonUns001 from '../../content/werVonUns/paket-001.json';
 import { type InhaltsSpiel, SPIEL_SCHEMAS } from './registry';
@@ -13,9 +15,11 @@ import type { Pools } from './ziehen';
 
 /** Pfad relativ zu /content → Inhalt. */
 export const GEBUENDELTE_DATEIEN: Readonly<Record<string, unknown>> = {
+  'fachgebiet/paket-001.json': fachgebiet001,
   'finale/paket-001.json': finale001,
   'glaubstDuMir/paket-001.json': glaubstDuMir001,
   'handAufsHerz/paket-001.json': handAufsHerz001,
+  'kennstDuMich/paket-001.json': kennstDuMich001,
   'schaetzWette/paket-001.json': schaetzWette001,
   'werVonUns/paket-001.json': werVonUns001,
 };

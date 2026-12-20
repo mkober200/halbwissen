@@ -49,6 +49,8 @@ const ABSCHNITTE = {
   innereUhr: '### 6.16 Innere Uhr',
   glaubstDuMir: '',
   handAufsHerz: '',
+  fachgebiet: '',
+  kennstDuMich: '',
   finale: '## 7. Finale: Alles auf eine Karte',
 } as const;
 

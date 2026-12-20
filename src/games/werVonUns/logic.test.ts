@@ -17,7 +17,7 @@ const abgabe = (s: string, stimme: string, einsatz = 0): WerVonUnsAktion => ({
 });
 
 describe('Wer von uns …? (SPEC 6.11)', () => {
-  it('gibt +100, wenn die eigene Stimme an die Spitze ging (Stimme = Tipp)', () => {
+  it('gibt +50, wenn die eigene Stimme an die Spitze ging (Stimme = Tipp)', () => {
     const { zustand, chips } = spieleRunde(werVonUns, start(), spieler, [
       abgabe('s1', 's2'),
       abgabe('s2', 's2'),
@@ -28,17 +28,18 @@ describe('Wer von uns …? (SPEC 6.11)', () => {
       stimmenProPerson: { s1: 1, s2: 3, s3: 0, s4: 0 },
       spitze: ['s2'],
     });
-    expect(chips).toEqual({ s1: 100, s2: 100, s4: 100 });
+    expect(chips).toEqual({ s1: 50, s2: 50, s4: 50 });
   });
 
-  it('zahlt den Einsatz auf einen richtigen Tipp doppelt, zusätzlich zu den +100', () => {
+  it('teilt den Pott unter den richtigen Tipps nach Einsatz, zusätzlich zu den +50', () => {
     const { chips, zustand } = spieleRunde(werVonUns, start(), spieler, [
       abgabe('s1', 's2', 200),
       abgabe('s2', 's2', 150),
       abgabe('s3', 's1', 100),
       abgabe('s4', 's2', 0),
     ]);
-    expect(chips).toEqual({ s1: 100 + 200, s2: 100 + 150, s3: -100, s4: 100 });
+    // Pott: 100 von s3, verteilt 200 : 150, also 57 und 43 (Restchip an den größeren Bruchteil).
+    expect(chips).toEqual({ s1: 50 + 57, s2: 50 + 43, s3: -100, s4: 50 });
     expect(werVonUns.statistik(zustand)).toMatchObject({
       s1: { richtigerTipp: 1, einsatzSumme: 200 },
       s3: { einsatzSumme: 100 },
@@ -51,8 +52,9 @@ describe('Wer von uns …? (SPEC 6.11)', () => {
       const e = werVonUns.reduce(start(), abgabe('s1', 's2', einsatz), k(chips));
       return e.ok ? null : e.grund;
     };
-    expect(grund(30)).toBe('einsatz-ungueltig');
-    expect(grund(250)).toBe('einsatz-ungueltig');
+    expect(grund(310)).toBe('einsatz-ungueltig');
+    expect(grund(2.5)).toBe('einsatz-ungueltig');
+    expect(grund(250)).toBeNull();
     expect(grund(100, 99)).toBe('zu-wenig-chips');
     expect(grund(100)).toBeNull();
   });
@@ -64,7 +66,7 @@ describe('Wer von uns …? (SPEC 6.11)', () => {
       abgabe('s3', 's1'),
       abgabe('s4', 's2'),
     ]);
-    expect(chips).toEqual({ s1: 100, s2: 100, s3: 100, s4: 100 });
+    expect(chips).toEqual({ s1: 50, s2: 50, s3: 50, s4: 50 });
   });
 
   it('erlaubt die Stimme für sich selbst, aber nicht für Fremde', () => {
@@ -115,7 +117,7 @@ describe('Wer von uns …? (SPEC 6.11)', () => {
     const ohne = werVonUns.spielerEntfernt(z, 's4', { spieler: spieler.slice(0, 3), chips: {} });
     expect(ohne.zustand.schritt).toBe('aufloesung');
     expect(ohne.zustand.ergebnisse[0]?.stimmenProPerson).toEqual({ s1: 2, s2: 0, s3: 0 });
-    expect(ohne.chips).toEqual({ s2: 100, s3: 100 });
+    expect(ohne.chips).toEqual({ s2: 50, s3: 50 });
   });
 
   it('skaliert nach SPEC 3.5: 3 Fragen, 7–9 Spieler 2, ab 10 Spielern 1', () => {

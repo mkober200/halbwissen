@@ -6,10 +6,12 @@ export const TIMER_MS = {
   abstimmen: 20_000,
   finaleEinsatz: 20_000,
   finaleAntwort: 20_000,
-  /** Wahr oder Unsinn im Ein-Handy-Modus: eine Behauptung (Lobby 10 s, SPEC 6.6; DECISIONS.md). */
   /** Glaubst du mir?: Der Sprecher legt fest, was er sagt (DECISIONS.md). */
   sprecher: 20_000,
-  /** Wellenlänge: Zeiger einstellen (SPEC 6.12). */
+  /** Fachgebiet: eine Frage mit 4 Antworten (DECISIONS.md). */
+  fachfrage: 15_000,
+  /** Kennst du mich?: Die Person im Mittelpunkt wählt ihre Antwort (DECISIONS.md). */
+  mittelpunkt: 20_000,
 } as const;
 
 /** Der Zwischenstand geht nach so vielen Millisekunden von selbst weiter (SPEC 4.4). */

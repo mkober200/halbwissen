@@ -2,7 +2,7 @@
  * Innere Uhr (SPEC 6.16): nach der Zielzeit stoppen, ohne Uhr. Die Zeit misst die Oberfläche
  * und gibt nur die fertige Dauer an die Engine (DECISIONS.md), so bleibt die Engine
  * deterministisch. Vor dem eigenen Versuch tippt jeder geheim, wer am genauesten stoppt, und
- * setzt 0–200 Chips darauf (Siegerwette, DECISIONS.md).
+ * setzt 0–300 Chips darauf (Siegerwette, DECISIONS.md).
  */
 import {
   kleinste,
