@@ -20,7 +20,7 @@ import { Schrift } from '@/ui/Schrift';
 import { SYMBOL_GEWICHT } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
 import { Timer } from '@/ui/Timer';
-import { abstand, radius, TIPPFLAECHE_MIN } from '@/ui/tokens';
+import { abstand, kante, radius, TIPPFLAECHE_MIN } from '@/ui/tokens';
 import { useHaptik } from '@/ui/zugang';
 import {
   type Aufgabe,
@@ -115,7 +115,7 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
     return (
       <View style={styles.block} testID="md-bereit">
         <View style={styles.dran}>
-          <Avatar wahl={s.avatar} groesse={56} />
+          <Avatar wahl={s.avatar} groesse={56} stimmung="dran" />
           <Schrift art="titel" style={styles.flex}>
             {t('merkDirDas.bereit', { name: s.name })}
           </Schrift>
@@ -372,12 +372,14 @@ const styles = StyleSheet.create({
     aspectRatio: 1,
     minHeight: TIPPFLAECHE_MIN,
     borderWidth: 2,
-    borderRadius: radius.karte,
+    // Wie eine Karte im neuen Design: dickere Unterkante (DECISIONS.md „Neues Design“).
+    borderBottomWidth: kante.kachel,
+    borderRadius: radius.kachel,
     alignItems: 'center',
     justifyContent: 'center',
   },
   kachelKlein: { aspectRatio: 1.25 },
-  kachelMarkiert: { borderWidth: 4 },
+  kachelMarkiert: { borderWidth: 4, borderBottomWidth: kante.kachel + 2 },
   optionen: { flexDirection: 'row', marginHorizontal: -abstand.xs },
   option: { flex: 1, padding: abstand.xs },
 });

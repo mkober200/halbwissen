@@ -19,7 +19,7 @@ import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { saeulenSymbol, SYMBOL_GEWICHT } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
-import { abstand, radius, textAufAkzent } from '@/ui/tokens';
+import { abstand, akzentFlaeche, kante, radius, textAufFlaeche } from '@/ui/tokens';
 import { useHaptik } from '@/ui/zugang';
 import {
   type Duell,
@@ -191,14 +191,14 @@ function DuellAnsicht({
         </Schrift>
         <View style={styles.gegen}>
           <View style={styles.person}>
-            <Avatar wahl={a.avatar} groesse={64} />
+            <Avatar wahl={a.avatar} groesse={64} stimmung="dran" />
             <Schrift art="ueberschrift" mittig numberOfLines={1}>
               {a.name}
             </Schrift>
           </View>
           <Schrift art="titel">{t('reaktion.gegen')}</Schrift>
           <View style={styles.person}>
-            <Avatar wahl={b.avatar} groesse={64} />
+            <Avatar wahl={b.avatar} groesse={64} stimmung="dran" />
             <Schrift art="ueberschrift" mittig numberOfLines={1}>
               {b.name}
             </Schrift>
@@ -264,7 +264,7 @@ function Haelfte({
   const { farben } = useTheme();
   const signal = phase === 'signal';
   const Blitz = saeulenSymbol.skill;
-  const schrift = signal ? textAufAkzent : farben.text;
+  const schrift = signal ? textAufFlaeche : farben.text;
 
   let mitte: string;
   if (phase === 'ergebnis' && ergebnis) mitte = ergebnisText(t, ergebnis, ich);
@@ -281,7 +281,9 @@ function Haelfte({
       onPressIn={onTippen}
       style={[
         styles.haelfte,
-        { backgroundColor: signal ? farben.akzent : farben.flaeche, borderColor: farben.linien },
+        signal
+          ? { backgroundColor: akzentFlaeche.basis, borderColor: akzentFlaeche.kante }
+          : { backgroundColor: farben.flaeche, borderColor: farben.linien },
         gedreht && styles.gedreht,
       ]}
       testID={`re-haelfte-${ich}`}
@@ -295,7 +297,7 @@ function Haelfte({
         </Schrift>
       </View>
       <View style={styles.mitte}>
-        {signal ? <Blitz size={96} color={textAufAkzent} weight={SYMBOL_GEWICHT} /> : null}
+        {signal ? <Blitz size={96} color={textAufFlaeche} weight={SYMBOL_GEWICHT} /> : null}
         <Schrift art="titel" farbe={schrift} mittig testID="re-text">
           {mitte}
         </Schrift>
@@ -380,7 +382,9 @@ const styles = StyleSheet.create({
   haelfte: {
     flex: 1,
     borderWidth: 2,
-    borderRadius: radius.karte,
+    // Wie eine Karte im neuen Design: dickere Unterkante (DECISIONS.md „Neues Design“).
+    borderBottomWidth: kante.kachel,
+    borderRadius: radius.gross,
     padding: abstand.m,
   },
   gedreht: { transform: [{ rotate: '180deg' }] },
