@@ -190,11 +190,11 @@
     },
     "wundertuete": {
       "name": "Wundertüte",
-      "prinzip": "Was ist in der Tüte? Zwei von euch wissen es.",
-      "schritt1": "Schau geheim auf deinen Hinweis.",
+      "prinzip": "Was ist in der Tüte? Keiner weiß es.",
+      "schritt1": "In der Tüte sind 0 bis 500 Chips.",
       "schritt2": "Versteigert die Tüte laut.",
       "schritt3": "Wer am meisten bietet, zahlt und bekommt den Inhalt.",
-      "chips": "Inhalt zwischen 0 und 500. Zahlt der Käufer mehr, als drin ist, bekommen die anderen Wissenden je +100."
+      "chips": "Inhalt minus Gebot. Wer zu viel bietet, macht Minus."
     },
     "finale": {
       "name": "Alles auf eine Karte",
@@ -538,11 +538,6 @@
   },
   "wundertuete": {
     "tuete": "Tüte {{nummer}} von {{anzahl}}",
-    "drinSind": "In der Tüte sind {{betrag}} Chips.",
-    "wissendText": "Nur du und ein anderer wissen das. Verrat es nicht, aber treib ruhig den Preis hoch.",
-    "keinHinweis": "Kein Hinweis",
-    "keinHinweisText": "Du weißt nicht, was drin ist. Tu einfach so, als ob doch.",
-    "gesehen": "Gesehen",
     "versteigerung": "Tüte {{nummer}} von {{anzahl}} · Versteigerung",
     "hoechstgebot": "{{betrag}} Chips",
     "von": "Höchstgebot von {{name}}",
@@ -558,13 +553,8 @@
     "rueckgaengig": "Letztes Gebot zurücknehmen",
     "warenDrin": "In der Tüte waren {{betrag}} Chips!",
     "gekauft": "{{name}} kauft für {{preis}} Chips.",
-    "zuTeuer": "Zu teuer bezahlt! Die anderen Wissenden bekommen je +100.",
     "keinerGeboten": "Keiner hat geboten. Die Tüte bleibt zu.",
-    "gewusst": "Gewusst haben",
-    "wusste": "wusste Bescheid",
-    "naechsteTuete": "Nächste Tüte",
-    "kaeuferWusste": "Wusste Bescheid.",
-    "auchGewusst": "Außerdem gewusst"
+    "naechsteTuete": "Nächste Tüte"
   },
   "joker": {
     "titel": "Eure Joker",

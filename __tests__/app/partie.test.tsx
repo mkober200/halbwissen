@@ -132,7 +132,6 @@ async function schritt(): Promise<void> {
       }
       return druecke('partie-weiter');
     case 'wundertuete':
-      if (name === 'hinweis') return druecke('wt-gesehen');
       // Ana bietet einmal, dann läuft der Countdown ab.
       if (name === 'versteigerung') {
         const w = runde.zustand as WundertueteZustand;

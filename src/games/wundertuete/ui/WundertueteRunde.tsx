@@ -3,11 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { TIMER_MS } from '@/engine/timer';
-import type { SpielerId } from '@/engine/typen';
 import {
   ChipDelta,
   FrageKopf,
-  Reihum,
   type RundenProps,
   Spannung,
   SpielerWahl,
@@ -26,7 +24,6 @@ import {
   gebotSperre,
   hoechstesGebot,
   naechstesGebot,
-  wundertuete,
   type WundertueteAktion,
   type WundertueteZustand,
 } from '../logic';
@@ -34,28 +31,12 @@ import {
 type Props = RundenProps<WundertueteZustand, WundertueteAktion>;
 
 /**
- * Wundertüte (DECISIONS.md): Reihum schaut jeder geheim auf seinen Hinweis. Dann liegt das
- * Handy in der Mitte, alle bieten laut, und wer bietet, wird angetippt. Nach jedem Gebot läuft
- * „Zum Ersten, zum Zweiten, zum Dritten“.
+ * Wundertüte (DECISIONS.md): Niemand weiß, was in der Tüte ist. Das Handy liegt in der Mitte,
+ * alle bieten laut, und wer bietet, wird angetippt. Nach jedem Gebot läuft „Zum Ersten, zum
+ * Zweiten, zum Dritten“.
  */
 export function WundertueteRunde(props: Props) {
-  const { zustand: z, spieler, pausiert, senden } = props;
-  const am = wundertuete.schritt(z).offen[0];
-
-  if (z.schritt === 'hinweis' && am) {
-    return (
-      <Reihum
-        key={`wt-hinweis-${z.index}-${am}`}
-        spieler={spielerMitId(spieler, am)}
-        geheim
-        timerMs={TIMER_MS.hinweis}
-        pausiert={pausiert}
-        onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}
-      >
-        <Hinweis {...props} wer={am} />
-      </Reihum>
-    );
-  }
+  const { zustand: z } = props;
   if (z.schritt === 'versteigerung') return <Versteigerung {...props} key={`wt-${z.index}`} />;
   if (z.schritt === 'aufloesung') {
     return (
@@ -65,39 +46,6 @@ export function WundertueteRunde(props: Props) {
     );
   }
   return null;
-}
-
-/** Nur ansehen: Die Wissenden sehen den Inhalt, alle anderen „Kein Hinweis“. */
-function Hinweis({ zustand: z, senden, wer }: Props & { wer: SpielerId }) {
-  const { t } = useTranslation();
-  const { farben } = useTheme();
-  const tuete = z.tueten[z.index];
-  if (!tuete) return null;
-  const weiss = tuete.wissende.includes(wer);
-  const Symbol = spielSymbol.wundertuete;
-  return (
-    <View style={styles.block}>
-      <Schrift art="etikett" gedaempft>
-        {t('wundertuete.tuete', { nummer: z.index + 1, anzahl: z.tueten.length })}
-      </Schrift>
-      <View style={styles.mitte}>
-        <Symbol size={56} color={farben.text} weight={SYMBOL_GEWICHT} />
-        <Schrift art="titel" mittig testID="wt-hinweis">
-          {weiss
-            ? t('wundertuete.drinSind', { betrag: formatiereZahl(tuete.inhalt) })
-            : t('wundertuete.keinHinweis')}
-        </Schrift>
-        <Schrift mittig gedaempft>
-          {weiss ? t('wundertuete.wissendText') : t('wundertuete.keinHinweisText')}
-        </Schrift>
-      </View>
-      <Knopf
-        titel={t('wundertuete.gesehen')}
-        onPress={() => senden({ typ: 'angesehen', spieler: wer })}
-        testID="wt-gesehen"
-      />
-    </View>
-  );
 }
 
 /**
@@ -217,55 +165,34 @@ function Versteigerung({ zustand: z, spieler, pausiert, senden }: Props) {
 
 function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const { t } = useTranslation();
+  const { farben } = useTheme();
   const e = z.ergebnisse[z.ergebnisse.length - 1];
   if (!e) return null;
   const letzte = z.index + 1 >= z.tueten.length;
   const kaeufer = e.kaeufer ? spielerMitId(spieler, e.kaeufer) : null;
-  // Wer gekauft hat, steht nur einmal da, auch wenn er Bescheid wusste.
-  const andereKenner = e.kenner.filter((id) => id !== e.kaeufer);
-  const kaeuferWusste = e.kaeufer !== null && e.kenner.includes(e.kaeufer);
+  const Symbol = spielSymbol.wundertuete;
   return (
     <View style={styles.block} testID="aufloesung">
       <Schrift art="etikett" gedaempft>
         {t('wundertuete.tuete', { nummer: z.index + 1, anzahl: z.tueten.length })}
       </Schrift>
-      <Schrift art="titel" accessibilityRole="header">
-        {t('wundertuete.warenDrin', { betrag: formatiereZahl(e.drin) })}
-      </Schrift>
+      <View style={styles.mitte}>
+        <Symbol size={56} color={farben.text} weight={SYMBOL_GEWICHT} />
+        <Schrift art="titel" mittig accessibilityRole="header">
+          {t('wundertuete.warenDrin', { betrag: formatiereZahl(e.drin) })}
+        </Schrift>
+      </View>
       {kaeufer ? (
-        <>
-          <SpielerZeile
-            name={kaeufer.name}
-            avatar={kaeufer.avatar}
-            zusatz={
-              t('wundertuete.gekauft', { name: kaeufer.name, preis: formatiereZahl(e.preis) }) +
-              (kaeuferWusste ? ` ${t('wundertuete.kaeuferWusste')}` : '')
-            }
-            hinten={<ChipDelta betrag={e.chips[kaeufer.id] ?? 0} spieler={kaeufer.id} />}
-            hervorgehoben
-          />
-          {e.preis > e.drin ? <Schrift>{t('wundertuete.zuTeuer')}</Schrift> : null}
-        </>
+        <SpielerZeile
+          name={kaeufer.name}
+          avatar={kaeufer.avatar}
+          zusatz={t('wundertuete.gekauft', { name: kaeufer.name, preis: formatiereZahl(e.preis) })}
+          hinten={<ChipDelta betrag={e.chips[kaeufer.id] ?? 0} spieler={kaeufer.id} />}
+          hervorgehoben
+        />
       ) : (
         <Schrift>{t('wundertuete.keinerGeboten')}</Schrift>
       )}
-      {andereKenner.length > 0 ? (
-        <Schrift art="textFett">
-          {kaeuferWusste ? t('wundertuete.auchGewusst') : t('wundertuete.gewusst')}
-        </Schrift>
-      ) : null}
-      {andereKenner.map((id) => {
-        const s = spielerMitId(spieler, id);
-        return (
-          <SpielerZeile
-            key={id}
-            name={s.name}
-            avatar={s.avatar}
-            zusatz={t('wundertuete.wusste')}
-            hinten={<ChipDelta betrag={e.chips[id] ?? 0} spieler={id} />}
-          />
-        );
-      })}
       <WeiterKnopf
         titel={letzte ? undefined : t('wundertuete.naechsteTuete')}
         onPress={() => senden({ typ: 'weiter' })}

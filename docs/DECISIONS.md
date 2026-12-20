@@ -830,3 +830,13 @@ Format pro Eintrag:
 - **Betrifft:** „Joker“ (Einsetzen), „Joker: Veto nur mit neuem Spiel, verdeckte Ansage“
 - **Entscheidung:** In der Auswahl „Wer setzt seinen Joker ein?“ steht beim Spieler mit Veto immer, welche Spiele noch übrig sind, z. B. „Veto · noch 2 Spiele übrig: Wundertüte, Hand aufs Herz“. Übrig sind alle Spiele, die in dieser Partie nicht eingeplant sind und für die genug Spieler da sind. Welches davon kommt, entscheidet weiter der Zufall (bevorzugt eines, das keine Säule direkt wiederholt). Ist keins übrig, steht dort „kein Spiel mehr übrig“.
 - **Begründung:** Wunsch des Nutzers: Wer ein Veto hat, soll sehen, wogegen er tauschen kann.
+
+## 2026-12-20 · Wundertüte: Niemand kennt den Inhalt
+
+- **Betrifft:** ändert „Neues Spiel „Wundertüte“ statt „Einer hat keine Ahnung““ und „Wundertüte: Ablauf, Zeiten und Sonderfälle“
+- **Entscheidung:** Es gibt keine Wissenden und keine Hinweise mehr. Das Nachsehen reihum entfällt, jede Tüte beginnt sofort mit der Versteigerung. Der Bonus +100 für die Wissenden entfällt. Der Käufer bekommt Inhalt minus Gebot, das kann auch ein Minus sein. Alles andere (3 Tüten, 0 bis 500 in Fünfzigerschritten, 20 s bis zum ersten Gebot, 6 s „Zum Ersten … Zum Zweiten … Zum Dritten …“, Zurücknehmen, kein „Zeit halbieren“) bleibt.
+  - Spielkarte „Wundertüte“:
+    - Prinzip: Was ist in der Tüte? Keiner weiß es.
+    - 1. In der Tüte sind 0 bis 500 Chips. 2. Versteigert die Tüte laut. 3. Wer am meisten bietet, zahlt und bekommt den Inhalt.
+    - Chips: Inhalt minus Gebot. Wer zu viel bietet, macht Minus.
+- **Begründung:** Wunsch des Nutzers: Es ist unfair, wenn jemand zufällig Wissender wird und dafür 100 Bonus-Chips bekommt.
