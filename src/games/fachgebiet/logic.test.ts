@@ -60,7 +60,7 @@ describe('Fachgebiet (DECISIONS.md)', () => {
     });
   });
 
-  it('gibt +50 pro richtiger Antwort und dem Besten +100', () => {
+  it('gibt +50 pro richtiger Antwort und Platzbonus +100, +75 …', () => {
     const { zustand, chips } = spieleRunde(fachgebiet, start(), spieler, [
       ...zug('s1', [0, 1, 2]),
       ...zug('s2', [0, 1, 3]),
@@ -69,19 +69,19 @@ describe('Fachgebiet (DECISIONS.md)', () => {
     expect(zustand.schritt).toBe('aufloesung');
     expect(zustand.ergebnis?.treffer).toEqual({ s1: 3, s2: 2, s3: 0 });
     expect(zustand.ergebnis?.beste).toEqual(['s1']);
-    expect(chips).toEqual({ s1: 3 * 50 + 100, s2: 2 * 50 });
+    expect(chips).toEqual({ s1: 3 * 50 + 100, s2: 2 * 50 + 75 });
   });
 
-  it('gibt bei gleich vielen Treffern an der Spitze keinen Bonus, egal wie schnell', () => {
+  it('teilt bei gleich vielen Treffern an der Spitze den Bonus, egal wie schnell', () => {
     const { zustand, chips } = spieleRunde(fachgebiet, start(), spieler, [
       ...zug('s1', [0, 1, 3], 4000, 's1', 100),
       ...zug('s2', [0, 3, 2], 2500, 's3', 100),
       ...zug('s3', [3, 3, 3], 100),
     ]);
     expect(zustand.ergebnis?.beste.sort()).toEqual(['s1', 's2']);
-    // Je 2 Treffer +100, kein Bester. s1 hat auf einen der beiden gesetzt: Einsatz zurück.
-    // s2 hat auf s3 gesetzt: Einsatz weg.
-    expect(chips).toEqual({ s1: 100, s2: 100 - 100 });
+    // Je 2 Treffer +100, beide teilen sich Platz 1 (je +50). s1 hat auf einen der beiden
+    // gesetzt: Einsatz zurück. s2 hat auf s3 gesetzt: Einsatz weg.
+    expect(chips).toEqual({ s1: 150, s2: 150 - 100 });
   });
 
   it('hat ohne einen einzigen Treffer keinen Besten', () => {
@@ -101,8 +101,9 @@ describe('Fachgebiet (DECISIONS.md)', () => {
       ...zug('s2', [0, 1, 3], 1000, 's1', 100),
       ...zug('s3', [3, 3, 3], 1000, 's2', 150),
     ]);
-    // s1: 3 Treffer +150, Bester +100, Wette +200. s2: 2 Treffer +100, Wette +100. s3 verliert 150.
-    expect(chips).toEqual({ s1: 250 + 200, s2: 100 + 100, s3: -150 });
+    // s1: 3 Treffer +150, Platz 1 +100, Wette +200. s2: 2 Treffer +100, Platz 2 +75,
+    // Wette +100. s3 verliert 150.
+    expect(chips).toEqual({ s1: 250 + 200, s2: 175 + 100, s3: -150 });
   });
 
   it('wertet abgelaufene Zeit als falsche Antwort mit voller Zeit und Setzen ohne Wette', () => {

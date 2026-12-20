@@ -26,6 +26,7 @@ const ABSCHNITTE = [
       'anleitung.chips.p2',
       'anleitung.chips.p3',
       'anleitung.chips.p4',
+      'anleitung.chips.p5',
     ],
   },
   { id: 'joker', absaetze: ['anleitung.joker.p1', 'anleitung.joker.p2'] },

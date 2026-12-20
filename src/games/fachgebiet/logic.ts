@@ -14,13 +14,13 @@ import {
   normalisiere,
   pruefeSiegerwette,
   type Siegerwette,
-  istGleichstand,
   werteSiegerwetten,
   zufallsWette,
 } from '../../engine/siegerwette';
 import { TIMER_MS } from '../../engine/timer';
 import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
 import type { FachgebietThema } from './inhalt';
+import { werteStaffel } from '../../engine/staffel';
 
 /** Eine Antwort: gewählte Option 0–3 (null = Zeit abgelaufen) und die gebrauchte Zeit. */
 export type Antwort = { wahl: number | null; zeitMs: number };
@@ -101,14 +101,18 @@ function aufloesen(z: FachgebietZustand): Schrittergebnis<FachgebietZustand> {
   }
   // Alle mit den meisten Treffern sind vorn. Die Zeit entscheidet nicht mehr: Bei Gleichstand
   // gibt es keinen Besten und keinen Bonus (DECISIONS.md „Gleichstand an der Spitze: kein Sieger“).
-  const meiste = Math.max(0, ...Object.values(treffer));
-  const beste = meiste > 0 ? z.teilnehmer.filter((id) => treffer[id] === meiste) : [];
-  const gleichstand = istGleichstand(beste, geklaut);
+  // Platzbonus nach Treffern (DECISIONS.md „Chips nach Platz: 100/75/50/20/20 %“), dazu +50
+  // pro richtiger Antwort. Wer nichts richtig hat, bekommt keinen Platz.
+  const mitTreffern = Object.fromEntries(Object.entries(treffer).filter(([, n]) => n > 0));
+  const staffel = werteStaffel(mitTreffern, {
+    sieger: BONUS.fachgebietBester,
+    kleinerBesser: false,
+    geklaut,
+  });
+  const beste = staffel.erste;
   const bonus: Record<SpielerId, number> = {};
   for (const [id, anzahl] of Object.entries(treffer)) {
-    const betrag =
-      anzahl * BONUS.fachgebietRichtig +
-      (!gleichstand && beste.includes(id) ? BONUS.fachgebietBester : 0);
+    const betrag = anzahl * BONUS.fachgebietRichtig + (staffel.bonus[id] ?? 0);
     if (betrag > 0) bonus[id] = betrag;
   }
   const chips = addiere(bonus, werteSiegerwetten(z.wetten, beste, geklaut));

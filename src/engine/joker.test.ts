@@ -255,7 +255,8 @@ describe('Doppelter Einsatz', () => {
       );
     }
     expect(z.spieler.find((s) => s.id === 's1')?.chips).toBe(1500);
-    expect(z.spieler.find((s) => s.id === 's2')?.chips).toBe(1000);
+    // s2 bis s4 liegen gleichauf auf Platz 2 und teilen sich +115 (je 35, auf 5 abgerundet).
+    expect(z.spieler.find((s) => s.id === 's2')?.chips).toBe(1035);
     expect(z.statistik['s1']?.['jokerGewinn']).toBe(250);
   });
 });
@@ -318,7 +319,8 @@ describe('Antwort klauen', () => {
     expect(ergebnis.schaetzungen['s1']).toBe(99);
     expect(ergebnis.geklaut).toEqual({ s1: 's2' });
     expect(ergebnis.gewinner.sort()).toEqual(['s1', 's2']);
-    expect(chips).toEqual({ s1: 150, s2: 150 });
+    // Dieb und Opfer bekommen beide den vollen Platz 1, s3 ist Dritter (+75).
+    expect(chips).toEqual({ s1: 150, s2: 150, s3: 75 });
   });
 
   it('Fachgebiet: der Dieb übernimmt alle Antworten samt Zeit', () => {

@@ -123,7 +123,7 @@ describe('Höher oder tiefer (SPEC 6.3)', () => {
     expect(hot.reduce(zustand, richtig('s2'), kontext(spielerListe(3))).ok).toBe(false);
   });
 
-  it('nacheinander: einer spielt seine Serie bis falsch, dann der Nächste; Längste +300, Zweite +100', () => {
+  it('nacheinander: einer spielt seine Serie bis falsch, dann der Nächste; Plätze +300, +225, +150', () => {
     const spieler = spielerListe(3);
     const { zustand, chips } = spieleRunde(hot, start(), spieler, [
       wette('s1', 's3', 100),
@@ -145,13 +145,13 @@ describe('Höher oder tiefer (SPEC 6.3)', () => {
     expect(zustand.ergebnis).toMatchObject({ gewinner: ['s3'], zweite: ['s1'] });
     expect(chips).toEqual({
       s3: BONUS.hoeherTieferLetzter,
-      s1: BONUS.hoeherTieferZweiter + 100,
-      s2: -200,
+      s1: 225 + 100,
+      s2: 150 - 200,
     });
     expect(hot.fertig(ok(hot.reduce(zustand, weiter, kontext(spieler))).zustand)).toBe(true);
   });
 
-  it('nach einer vollen Serie ist der Nächste dran; gleich lange Serien vorn: kein Bonus', () => {
+  it('nach einer vollen Serie ist der Nächste dran; gleich lange Serien vorn: Bonus geteilt', () => {
     const spieler = spielerListe(3);
     const { zustand, chips } = spieleRunde(hot, start(), spieler, [
       ...ohneWetten(3),
@@ -162,8 +162,8 @@ describe('Höher oder tiefer (SPEC 6.3)', () => {
     ]);
     expect(zustand.schritt).toBe('aufloesung');
     expect(zustand.ergebnis).toMatchObject({ gewinner: ['s1', 's3'], zweite: [] });
-    // Gleichstand an der Spitze: kein Sieger, kein Bonus (DECISIONS.md).
-    expect(chips).toEqual({});
+    // Gleichstand an der Spitze: die beiden teilen sich +300 (DECISIONS.md „Chips nach Platz“).
+    expect(chips).toEqual({ s1: 150, s3: 150 });
     expect(zustand.zuege).toHaveLength(2 * SERIE_MAX + 1);
   });
 
@@ -234,8 +234,8 @@ describe('Höher oder tiefer (SPEC 6.3)', () => {
     expect(ende.drin).toEqual(['s3']);
     const { chips: bonus } = spieleRunde(hot, ende, spieler, [weiter]);
     expect(chips).toEqual({});
-    // Gemeinsam ausgeschieden: beide bekommen den vollen Zweiten-Bonus (SPEC 5).
-    expect(bonus).toEqual({ s3: 300, s1: 100, s2: 100 });
+    // Gemeinsam ausgeschieden: beide teilen sich Platz 2 (+225, je 110 auf 5 abgerundet).
+    expect(bonus).toEqual({ s3: 300, s1: 110, s2: 110 });
   });
 
   it('Lobby: höchstens 10 Vergleiche', () => {
@@ -246,7 +246,8 @@ describe('Höher oder tiefer (SPEC 6.3)', () => {
     const { zustand, chips } = spieleRunde(hot, start(3, 'lobby'), spieler, aktionen);
     expect(zustand.schritt).toBe('aufloesung');
     expect(zustand.zuege).toHaveLength(10);
-    expect(chips).toEqual({});
+    // Alle drei bis zum Ende drin: Sie teilen sich +300.
+    expect(chips).toEqual({ s1: 100, s2: 100, s3: 100 });
   });
 
   it('endet, wenn die Vergleiche ausgehen', () => {
@@ -293,7 +294,7 @@ describe('Höher oder tiefer (SPEC 6.3)', () => {
     const nach = hot.spielerEntfernt(zustand, 's3', kontext(spieler));
     expect(nach.zustand.schritt).toBe('aufloesung');
     expect(nach.zustand.ergebnis).toMatchObject({ gewinner: ['s2'], zweite: ['s1'] });
-    expect(nach.chips).toEqual({ s2: 300, s1: 100 });
+    expect(nach.chips).toEqual({ s2: 300, s1: 225 });
   });
 
   it('verrät die Werte erst nach dem Vergleich', () => {

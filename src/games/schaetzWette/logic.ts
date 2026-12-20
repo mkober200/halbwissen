@@ -4,7 +4,6 @@
  * anderen sieht man erst bei der Auflösung.
  */
 import {
-  kleinste,
   type Minispiel,
   offeneSpieler,
   type Schritt,
@@ -17,7 +16,6 @@ import {
   normalisiere,
   pruefeSiegerwette,
   type Siegerwette,
-  istGleichstand,
   werteSiegerwetten,
   zufallsWette,
 } from '../../engine/siegerwette';
@@ -32,6 +30,7 @@ import {
 } from '../../engine/typen';
 import type { Zufall } from '../../engine/zufall';
 import type { SchaetzFrage } from './inhalt';
+import { werteStaffel } from '../../engine/staffel';
 
 export type Wette = Siegerwette;
 
@@ -102,12 +101,14 @@ function aufloesen(z: SchaetzWetteZustand): Schrittergebnis<SchaetzWetteZustand>
     const wert = schaetzungen[id];
     if (wert !== undefined && wert !== null) abweichungen[id] = Math.abs(wert - frage.antwort);
   }
-  const gewinner = kleinste(abweichungen);
-  const chips: Record<SpielerId, number> = {};
-  // Gleichstand: kein Sieger, kein Bonus (DECISIONS.md „Gleichstand an der Spitze: kein Sieger“).
-  if (!istGleichstand(gewinner, geklaut)) {
-    for (const id of gewinner) chips[id] = (chips[id] ?? 0) + BONUS.besteSchaetzung;
-  }
+  // Chips nach Platz, Gleichstand teilt (DECISIONS.md „Chips nach Platz: 100/75/50/20/20 %“).
+  const staffel = werteStaffel(abweichungen, {
+    sieger: BONUS.besteSchaetzung,
+    kleinerBesser: true,
+    geklaut,
+  });
+  const gewinner = staffel.erste;
+  const chips = staffel.bonus;
   const mitWetten = addiere(chips, werteSiegerwetten(z.wetten, gewinner, geklaut));
   const ergebnis: FragenErgebnis = {
     frage,

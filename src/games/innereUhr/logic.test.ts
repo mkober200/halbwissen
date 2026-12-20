@@ -34,7 +34,7 @@ const zug = (s: string, dauerMs: number, auf: string | null = null, einsatz = 0)
 ];
 
 describe('Innere Uhr (SPEC 6.16 mit Siegerwette)', () => {
-  it('gibt der geringsten Abweichung +150, pro Durchgang', () => {
+  it('gibt Chips nach Platz (+150, +115, +75), pro Durchgang', () => {
     const { zustand, chips } = spieleRunde(innereUhr, start(), spieler, [
       ...zug('s1', 10_040),
       ...zug('s2', 9_900),
@@ -49,8 +49,8 @@ describe('Innere Uhr (SPEC 6.16 mit Siegerwette)', () => {
       abweichungen: { s1: 40, s2: 100, s3: 2000 },
     });
     expect(zustand.ergebnisse[1]?.gewinner).toEqual(['s2', 's3']);
-    // Gleichstand an der Spitze im zweiten Durchgang: kein Bonus.
-    expect(chips).toEqual({ s1: 150 });
+    // Durchgang 1: s1 +150, s2 +115, s3 +75. Durchgang 2: s2 und s3 teilen +150, s1 Dritter +75.
+    expect(chips).toEqual({ s1: 225, s2: 190, s3: 150 });
   });
 
   it('wählt verschiedene Zielzeiten von 5 bis höchstens 20 Sekunden, ganze und krumme', () => {
@@ -104,8 +104,8 @@ describe('Innere Uhr (SPEC 6.16 mit Siegerwette)', () => {
       ...zug('s2', 9_900, 's2', 100),
       ...zug('s3', 12_000),
     ]);
-    // s1 lag richtig: +200. s2 verliert 100.
-    expect(chips).toEqual({ s1: 150 + 200, s2: -100 });
+    // Plätze +150, +115, +75. s1 lag richtig: +200. s2 verliert 100.
+    expect(chips).toEqual({ s1: 150 + 200, s2: 115 - 100, s3: 75 });
     expect(innereUhr.statistik(zustand)).toMatchObject({
       s1: { skillSiege: 1, einsatzSumme: 200 },
     });
@@ -143,7 +143,7 @@ describe('Innere Uhr (SPEC 6.16 mit Siegerwette)', () => {
       ...zug('s3', 5_000, 's3', 50),
     ]);
     // Ohne Messung kann s1 nicht gewinnen: Einsatz weg.
-    expect(chips).toEqual({ s1: -100, s2: 150, s3: -50 });
+    expect(chips).toEqual({ s1: -100, s2: 150, s3: 115 - 50 });
   });
 
   it('spielt 2 Durchgänge, im Ein-Handy-Modus ab 9 Spielern 1', () => {

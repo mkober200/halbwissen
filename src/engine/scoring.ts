@@ -50,14 +50,10 @@ export const BONUS = {
   fachgebietBester: 100,
   /** Kennst du mich?: für die Person im Mittelpunkt, pro Spieler, der richtig tippt (DECISIONS.md). */
   erkanntProTreffer: 50,
-  /** Höher oder tiefer: der Letzte im Spiel, bzw. alle, die am Ende noch drin sind (6.3). */
+  /** Höher oder tiefer: Siegerbonus für Platz 1, die anderen Plätze nach `STAFFEL` (6.3). */
   hoeherTieferLetzter: 300,
-  /** Höher oder tiefer: wer als Letzter vor ihm ausgeschieden ist (6.3). */
-  hoeherTieferZweiter: 100,
-  /** Chipturm: höchster Turm (DECISIONS.md „Neues Spiel „Chipturm““). */
+  /** Chipturm: höchster Turm, die anderen Plätze nach `STAFFEL` (DECISIONS.md). */
   chipturmHoechster: 150,
-  /** Chipturm: zweithöchster Turm. */
-  chipturmZweiter: 50,
 } as const;
 
 /** Chipturm (DECISIONS.md „Chipturm: Ablauf, Wette und Sonderfälle“). Maße in Einheiten. */
@@ -150,12 +146,18 @@ export const REAKTION = {
 } as const;
 
 /**
+ * Staffel für alle Spiele mit Platzierung (DECISIONS.md „Chips nach Platz: 100/75/50/20/20 %“):
+ * Platz 1 bis 5 bekommen diesen Anteil des Siegerbonus, auf 5 gerundet. Gleich gute teilen den
+ * Bonus ihres Platzes (abgerundet auf 5), danach geht es mit dem übernächsten Platz weiter.
+ */
+export const STAFFEL = [1, 0.75, 0.5, 0.2, 0.2] as const;
+
+/**
  * Zeitrennen über 3 Aufgaben (Merk dir das, Buchstabensalat; DECISIONS.md „Merk dir das und
- * Buchstabensalat: 3 Aufgaben, Gesamtzeit“). Bonus nach Platz der Gesamtzeit, Platz 1 bis 5.
- * Gleichstand: Der Bonus des Platzes wird geteilt (abgerundet auf 5).
+ * Buchstabensalat: 3 Aufgaben, Gesamtzeit“): Siegerbonus 100, also +100/+75/+50/+20/+20.
  */
 export const ZEITRENNEN = {
-  plaetze: [100, 75, 50, 20, 20],
+  sieger: 100,
   aufgaben: 3,
 } as const;
 
@@ -189,6 +191,4 @@ export const RUHIGE_HAND = {
   dauerMs: 10_000,
   /** Am längsten im Ziel. */
   besterBonus: 150,
-  /** Zweitlängste Zeit im Ziel. */
-  zweiterBonus: 50,
 } as const;

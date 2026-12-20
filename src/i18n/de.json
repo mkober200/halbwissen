@@ -185,7 +185,7 @@
       "schritt1": "Frage lesen, Chips auf den Besten setzen.",
       "schritt2": "Deine Zahl geheim eingeben.",
       "schritt3": "Auflösung: Wer war am nächsten dran?",
-      "chips": "Beste Schätzung +150. Wetten: richtig doppelt, falsch weg."
+      "chips": "Pro Frage nach Platz +150/115/75/30/30. Wetten: richtig doppelt, falsch weg."
     },
     "werVonUns": {
       "name": "Wer von uns …?",
@@ -201,7 +201,7 @@
       "schritt1": "Zielzeit lesen, Chips darauf setzen, dass du am genauesten stoppst.",
       "schritt2": "Start tippen, die Uhr verschwindet.",
       "schritt3": "Stopp tippen, wenn die Zeit um ist.",
-      "chips": "Am nächsten dran +150. Wette nur auf dich selbst: richtig doppelt, falsch weg."
+      "chips": "Nach Platz +150/115/75/30/30. Wette nur auf dich selbst: richtig doppelt, falsch weg."
     },
     "glaubstDuMir": {
       "name": "Glaubst du mir?",
@@ -224,8 +224,8 @@
       "prinzip": "Wer kennt sich mit dem Thema am besten aus?",
       "schritt1": "Thema lesen, Chips auf den setzen, der am meisten weiß.",
       "schritt2": "Geheim die Fragen beantworten, je 4 Antworten.",
-      "schritt3": "Bei Gleichstand an der Spitze gibt es keinen Besten.",
-      "chips": "Pro richtiger Antwort +50, der Beste +100. Wetten: richtig doppelt, falsch weg."
+      "schritt3": "Wer am meisten richtig hat, liegt vorn. Gleichstand teilt die Chips.",
+      "chips": "Pro richtiger Antwort +50, dazu nach Platz +100/75/50/20/20. Wetten: richtig doppelt, falsch weg."
     },
     "kennstDuMich": {
       "name": "Kennst du mich?",
@@ -241,7 +241,7 @@
       "schritt1": "Chips auf den setzen, der die längste Serie schafft.",
       "schritt2": "Einer nach dem anderen: Tipp, welches von zwei Dingen mehr hat.",
       "schritt3": "Jeder Vergleich wird schwerer, falsch beendet deine Serie.",
-      "chips": "Längste Serie +300, zweitlängste +100. Wetten: richtig doppelt, falsch weg."
+      "chips": "Nach Platz +300/225/150/60/60. Wetten: richtig doppelt, falsch weg."
     },
     "wundertuete": {
       "name": "Wundertüte",
@@ -257,7 +257,7 @@
       "schritt1": "Chips auf den setzen, der am höchsten baut.",
       "schritt2": "Ein Chip gleitet hin und her. Tipp, um ihn auf deinen Turm fallen zu lassen.",
       "schritt3": "Was übersteht, fällt ab. 3× perfekt macht ihn breiter, je höher, desto schneller.",
-      "chips": "Höchster Turm +150, Zweiter +50. Wetten: richtig doppelt, falsch weg."
+      "chips": "Nach Platz +150/115/75/30/30. Wetten: richtig doppelt, falsch weg."
     },
     "reaktion": {
       "name": "Reaktion",
@@ -281,7 +281,7 @@
       "schritt1": "Chips auf den setzen, der am längsten im Ziel bleibt.",
       "schritt2": "Handy flach halten und durch Neigen den Chip im wandernden Ziel halten.",
       "schritt3": "Jeder hat 10 Sekunden. Wer am längsten drin bleibt, gewinnt.",
-      "chips": "Längste Zeit im Ziel +150, Zweiter +50. Wetten: richtig doppelt, falsch weg."
+      "chips": "Nach Platz +150/115/75/30/30. Wetten: richtig doppelt, falsch weg."
     },
     "merkDirDas": {
       "name": "Merk dir das",
@@ -358,7 +358,8 @@
       "p1": "Pro Wette setzt du mit einem Regler 0 bis 300 Chips, nie mehr, als du hast. Dein Chipstand fällt nie unter 0. Nur im Finale darfst du alles setzen.",
       "p2": "Doppelt oder nichts: Liegst du richtig, bekommst du deinen Einsatz doppelt zurück. Wer 250 Chips setzt, hat danach 250 mehr. Liegst du falsch, ist der Einsatz weg.",
       "p3": "Rettungsring: Wer zu Beginn einer Runde 0 Chips hat, bekommt 50 Chips.",
-      "p4": "Gleichstand an der Spitze einer Runde: Dann gibt es keinen Sieger und keinen Bonus für Platz 1. Hast du auf einen der Gleichen gesetzt, bekommst du deinen Einsatz zurück. Hast du auf jemand anderen gesetzt, ist der Einsatz weg."
+      "p4": "Chips nach Platz: In Spielen mit Rangfolge bekommen die ersten fünf Plätze 100 %, 75 %, 50 %, 20 % und 20 % des Siegerbonus. Bei 150 sind das 150, 115, 75, 30 und 30 Chips. Liegen mehrere gleichauf, teilen sie sich die Chips ihres Platzes: Zwei Erste bei 150 bekommen je 75.",
+      "p5": "Gleichstand an der Spitze: Hast du auf einen der Gleichen gesetzt, bekommst du deinen Einsatz zurück. Hast du auf jemand anderen gesetzt, ist der Einsatz weg. Bei „Wer von uns …?“ gibt es bei Gleichstand an der Spitze keinen Bonus für Tipps."
     },
     "joker": {
       "titel": "Joker",
@@ -524,6 +525,7 @@
   },
   "gleichstand": {
     "hinweis": "Gleichstand an der Spitze: {{namen}}. Kein Bonus. Wer auf einen von ihnen gesetzt hat, bekommt seinen Einsatz zurück.",
+    "geteilt": "Gleichstand an der Spitze: {{namen}}. Sie teilen sich die Chips ihres Platzes. Wer auf einen von ihnen gesetzt hat, bekommt seinen Einsatz zurück.",
     "zurueck": "{{betrag}} auf {{name}}: Gleichstand, Einsatz zurück"
   },
   "glaubstDuMir": {
@@ -576,7 +578,7 @@
     "frageVon": "Frage {{nummer}} von {{anzahl}} · {{thema}}",
     "hinweis": "Ein Tipp gibt die Antwort ab.",
     "besteIst": "Am meisten gewusst: {{namen}}",
-    "keinBester": "Gleichstand: kein Bester",
+    "keinBester": "Gleichstand vorn: {{namen}}",
     "keinTreffer": "Niemand hatte eine Antwort richtig.",
     "treffer": "{{anzahl}}/{{von}} richtig",
     "sekunden": "{{zeit}} s"
@@ -698,7 +700,7 @@
     "bereit": "Gib das Handy {{name}}.",
     "bereitText": "Halte das Handy flach vor dich. Durch Neigen rollt der Chip. Ein Ziel wandert langsam über den Tisch: Halte den Chip 10 Sekunden lang so gut es geht darin. Nach dem Start zählt 3, 2, 1 herunter.",
     "ohneSensor": "Dieses Gerät hat keinen Bewegungssensor. Zieh den Chip stattdessen mit dem Finger.",
-    "chips": "Am längsten im Ziel +150, Zweiter +50.",
+    "chips": "Nach Platz +150/115/75/30/30.",
     "los": "Los, {{name}}!",
     "imZiel": "{{sekunden}} s im Ziel",
     "rest": "noch {{sekunden}} s",

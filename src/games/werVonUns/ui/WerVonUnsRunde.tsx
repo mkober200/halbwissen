@@ -132,7 +132,7 @@ function Balken({ zustand: z, spieler, senden }: Props) {
         );
       })}
       {gleichstand ? (
-        <GleichstandHinweis vorn={ergebnis.spitze} spieler={spieler} />
+        <GleichstandHinweis vorn={ergebnis.spitze} spieler={spieler} ohneBonus />
       ) : (
         <Schrift testID="richtig-getippt">
           {richtig.length > 0

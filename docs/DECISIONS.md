@@ -1195,3 +1195,38 @@ Format pro Eintrag:
     - 1. Chips auf den setzen, der am längsten im Ziel bleibt. 2. Handy flach halten und durch Neigen den Chip im wandernden Ziel halten. 3. Jeder hat 10 Sekunden. Wer am längsten drin bleibt, gewinnt.
     - Chips: Längste Zeit im Ziel +150, Zweiter +50. Wetten: richtig doppelt, falsch weg.
 - **Begründung:** Wunsch des Nutzers, die fehlenden Spiele zu bauen; Wetten wollte er auch bei den anderen Skill-Spielen. Die Entscheidung vom 19.12. legt Ablauf, Dauer und Chips fest, offen waren Sensor-Paket, Bahn und Sonderfälle.
+
+## 2026-12-20 · Chips nach Platz: 100/75/50/20/20 %
+
+- **Betrifft:** Wertung von Schätz & Wette, Innere Uhr, Fachgebiet, Höher oder tiefer, Chipturm, Ruhige Hand, Merk dir das und Buchstabensalat; ändert „Gleichstand an der Spitze: kein Sieger“ für diese Spiele, ersetzt „Zweiter“-Boni (Höher oder tiefer +100, Chipturm +50, Ruhige Hand +50); Anleitung „Chips und Einsätze“; Spielkarten
+- **Entscheidung:** In allen Spielen mit Rangfolge bekommen die Plätze 1 bis 5 je 100 %, 75 %, 50 %, 20 % und 20 % des Siegerbonus, gerundet auf 5 Chips (`STAFFEL` in `src/engine/scoring.ts`, Rechnung in `src/engine/staffel.ts`). Spiele mit nur einem Sieger oder mit eigenen Regeln für Verlierer bleiben, wie sie sind (Reaktion, Wer von uns …?, Glaubst du mir?, Hand aufs Herz, Kennst du mich?, Wundertüte, Finale).
+  - Siegerbonus 100: 100/75/50/20/20. Siegerbonus 150: 150/115/75/30/30. Siegerbonus 300: 300/225/150/60/60.
+  - Schätz & Wette: pro Frage nach Abweichung (150). Innere Uhr: nach Abweichung (150). Fachgebiet: +50 pro richtiger Antwort wie bisher, dazu nach Anzahl richtiger Antworten (100); wer keine richtig hat, bekommt keinen Platz. Höher oder tiefer: nach Serienlänge (300), im Ein-Handy-Modus zählt nur eine Serie ab 1, in der Lobby nach Reihenfolge des Ausscheidens. Chipturm: nach Turmhöhe (150), Turm 0 bekommt keinen Platz. Ruhige Hand: nach Zeit im Ziel (150), 0 s bekommt keinen Platz. Merk dir das und Buchstabensalat: nach Gesamtzeit (100) wie gehabt.
+  - Gleichstand: Wer gleichauf liegt, teilt sich den Bonus ihres Platzes zu gleichen Teilen (abgerundet auf 5), wie schon bei Merk dir das und Buchstabensalat. Beispiel bei 150: Zwei Erste bekommen je 75, der Nächste ist Dritter und bekommt 75. Wetten auf einen der Gleichen an der Spitze: Einsatz zurück, sonst weg (wie bisher). Ausnahme „Antwort klauen“ bleibt: Gleichstand nur durch Klauen zählt nicht, beide bekommen den vollen Platz.
+  - Auflösung bei Gleichstand: „Gleichstand an der Spitze: Mia, Ben. Sie teilen sich die Chips ihres Platzes. …“. Bei Wer von uns …? bleibt der alte Satz mit „Kein Bonus“. Fachgebiet zeigt „Gleichstand vorn: Mia, Ben“.
+  - Höchstens 300 Bonus pro Auftritt gilt weiter.
+  - Spielkarte „Schätz & Wette“:
+    - Prinzip: Wette, wer am nächsten dran ist, und schätz dann selbst.
+    - 1. Frage lesen, Chips auf den Besten setzen. 2. Deine Zahl geheim eingeben. 3. Auflösung: Wer war am nächsten dran?
+    - Chips: Pro Frage nach Platz +150/115/75/30/30. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Innere Uhr“:
+    - Prinzip: Stopp genau nach der genannten Zeit, ohne Uhr.
+    - 1. Zielzeit lesen, Chips darauf setzen, dass du am genauesten stoppst. 2. Start tippen, die Uhr verschwindet. 3. Stopp tippen, wenn die Zeit um ist.
+    - Chips: Nach Platz +150/115/75/30/30. Wette nur auf dich selbst: richtig doppelt, falsch weg.
+  - Spielkarte „Fachgebiet“:
+    - Prinzip: Wer kennt sich mit dem Thema am besten aus?
+    - 1. Thema lesen, Chips auf den setzen, der am meisten weiß. 2. Geheim die Fragen beantworten, je 4 Antworten. 3. Wer am meisten richtig hat, liegt vorn. Gleichstand teilt die Chips.
+    - Chips: Pro richtiger Antwort +50, dazu nach Platz +100/75/50/20/20. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Höher oder tiefer“:
+    - Prinzip: Was ist größer? Wer falsch tippt, fliegt raus.
+    - 1. Chips auf den setzen, der die längste Serie schafft. 2. Einer nach dem anderen: Tipp, welches von zwei Dingen mehr hat. 3. Jeder Vergleich wird schwerer, falsch beendet deine Serie.
+    - Chips: Nach Platz +300/225/150/60/60. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Chipturm“:
+    - Prinzip: Stapel die Chips so hoch wie möglich.
+    - 1. Chips auf den setzen, der am höchsten baut. 2. Ein Chip gleitet hin und her. Tipp, um ihn auf deinen Turm fallen zu lassen. 3. Was übersteht, fällt ab. 3× perfekt macht ihn breiter, je höher, desto schneller.
+    - Chips: Nach Platz +150/115/75/30/30. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Ruhige Hand“:
+    - Prinzip: Halte den Chip im Ziel, nur durch Neigen.
+    - 1. Chips auf den setzen, der am längsten im Ziel bleibt. 2. Handy flach halten und durch Neigen den Chip im wandernden Ziel halten. 3. Jeder hat 10 Sekunden. Wer am längsten drin bleibt, gewinnt.
+    - Chips: Nach Platz +150/115/75/30/30. Wetten: richtig doppelt, falsch weg.
+- **Begründung:** Wunsch des Nutzers (20.12.): „Mach die Punkteverteilung immer so bei den Spielen, also 100 %, 75 %, 50 %, 20 %, 20 %, wenn es um Platzierungen geht. Bei Spielen, wo es nur einen Sieger gibt, bleibt es so.“ Das Teilen bei Gleichstand übernimmt seine Regel aus Merk dir das und Buchstabensalat.

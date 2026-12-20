@@ -15,12 +15,12 @@ import {
   normalisiere,
   pruefeSiegerwette,
   type Siegerwette,
-  istGleichstand,
   werteSiegerwetten,
   zufallsWette,
 } from '../../engine/siegerwette';
 import { TIMER_MS } from '../../engine/timer';
 import { type ChipAenderung, erfolg, fehler, type SpielerId } from '../../engine/typen';
+import { werteStaffel } from '../../engine/staffel';
 
 /** Ein gestapelter Chip: Breite und Mitte in Einheiten. */
 export type Lage = { breite: number; mitte: number };
@@ -123,15 +123,10 @@ export function platzierung(hoehen: Readonly<Record<SpielerId, number>>): {
 
 function aufloesen(z: ChipturmZustand): Schrittergebnis<ChipturmZustand> {
   const hoehen = Object.fromEntries(z.teilnehmer.map((id) => [id, z.tuerme[id]?.hoehe ?? 0]));
-  const platz = platzierung(hoehen);
-  const erste = platz.erste;
-  // Gleichstand an der Spitze: kein Sieger, kein Bonus, auch kein Zweiter (DECISIONS.md).
-  const zweite = istGleichstand(erste) ? [] : platz.zweite;
-  const bonus: Record<SpielerId, number> = {};
-  if (!istGleichstand(erste)) {
-    for (const id of erste) bonus[id] = BONUS.chipturmHoechster;
-    for (const id of zweite) bonus[id] = BONUS.chipturmZweiter;
-  }
+  // Chips nach Platz, Gleichstand teilt (DECISIONS.md „Chips nach Platz: 100/75/50/20/20 %“).
+  const mitHoehe = Object.fromEntries(Object.entries(hoehen).filter(([, h]) => h > 0));
+  const staffel = werteStaffel(mitHoehe, { sieger: BONUS.chipturmHoechster, kleinerBesser: false });
+  const { erste, zweite, bonus } = staffel;
   const chips = addiere(bonus, werteSiegerwetten(z.wetten, erste));
   const ergebnis = { hoehen, erste, zweite, wetten: z.wetten, chips };
   return { zustand: { ...z, schritt: 'aufloesung', ergebnis }, chips };

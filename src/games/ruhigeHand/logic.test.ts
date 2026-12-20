@@ -65,7 +65,7 @@ describe('Ruhige Hand (DECISIONS.md)', () => {
     expect(ruhigeHand.schritt(z).offen).toEqual(['s1', 's2', 's3']);
   });
 
-  it('Längste Zeit +150, Zweiter +50, Wetten doppelt oder nichts', () => {
+  it('Chips nach Platz (+150, +115, +75), Wetten doppelt oder nichts', () => {
     let z = spieleRunde(ruhigeHand, mitWetten(), spieler, [
       { typ: 'wette', spieler: 's1', auf: 's3', einsatz: 100 },
       { typ: 'wette', spieler: 's2', auf: 's1', einsatz: 50 },
@@ -78,7 +78,8 @@ describe('Ruhige Hand (DECISIONS.md)', () => {
     expect(z.ergebnis).toMatchObject({
       erste: ['s3'],
       zweite: ['s1'],
-      chips: { s1: 150, s2: -50, s3: 150 },
+      // Plätze: s3 +150, s1 +115, s2 +75. Wetten: s1 +100, s2 −50.
+      chips: { s1: 115 + 100, s2: 75 - 50, s3: 150 },
     });
     expect(ruhigeHand.oeffentlich(z)).toMatchObject({ ergebnis: { gesetzt: z.wetten } });
     expect(ruhigeHand.statistik(z)).toEqual({
@@ -89,7 +90,7 @@ describe('Ruhige Hand (DECISIONS.md)', () => {
     expect(ruhigeHand.fertig(tu(z, { typ: 'weiter' }))).toBe(true);
   });
 
-  it('Gleichstand vorn: kein Bonus, auch kein Zweiter, Wetten auf die Gleichen zurück', () => {
+  it('Gleichstand vorn: Bonus geteilt, danach Platz 3, Wetten auf die Gleichen zurück', () => {
     let z = spieleRunde(ruhigeHand, mitWetten(), spieler, [
       { typ: 'wette', spieler: 's1', auf: 's1', einsatz: 100 },
       { typ: 'wette', spieler: 's2', auf: 's3', einsatz: 50 },
@@ -99,7 +100,7 @@ describe('Ruhige Hand (DECISIONS.md)', () => {
     z = tu(z, drin('s2', 7000));
     z = tu(z, drin('s3', 2000));
     expect(z.ergebnis).toMatchObject({ erste: ['s1', 's2'], zweite: [] });
-    expect(z.ergebnis!.chips).toEqual({ s2: -50 });
+    expect(z.ergebnis!.chips).toEqual({ s1: 75, s2: 75 - 50, s3: 75 });
   });
 
   it('niemand im Ziel: keine Chips, kein Sieger', () => {
@@ -123,7 +124,7 @@ describe('Ruhige Hand (DECISIONS.md)', () => {
     z = tu(z, drin('s2', 3000));
     const { zustand, chips } = ruhigeHand.spielerEntfernt(z, 's3', k);
     expect(zustand.schritt).toBe('aufloesung');
-    expect(chips).toEqual({ s1: 150, s2: 50 });
+    expect(chips).toEqual({ s1: 150, s2: 115 });
   });
 
   it('läuft mit Zufallsaktionen von Bots immer bis zum Ende', () => {

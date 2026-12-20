@@ -6,7 +6,6 @@
  * auf sich selbst“), sonst könnte man absichtlich schlecht stoppen.
  */
 import {
-  kleinste,
   type Minispiel,
   offeneSpieler,
   type Schritt,
@@ -18,12 +17,12 @@ import {
   normalisiere,
   pruefeSiegerwette,
   type Siegerwette,
-  istGleichstand,
   werteSiegerwetten,
   zufallsWette,
 } from '../../engine/siegerwette';
 import { TIMER_MS } from '../../engine/timer';
 import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
+import { werteStaffel } from '../../engine/staffel';
 
 /** Zielzeiten liegen zwischen 5 und höchstens 20 Sekunden (DECISIONS.md „Innere Uhr: krumme Zielzeiten“). */
 export const ZIEL_MIN = 5;
@@ -95,11 +94,10 @@ function aufloesen(z: InnereUhrZustand): Schrittergebnis<InnereUhrZustand> {
       gueltig[id] = abweichungen[id];
     }
   }
-  const gewinner = kleinste(gueltig);
-  // Gleichstand: kein Sieger, kein Bonus (DECISIONS.md „Gleichstand an der Spitze: kein Sieger“).
-  const bonus = istGleichstand(gewinner)
-    ? {}
-    : Object.fromEntries(gewinner.map((id) => [id, BONUS.innereUhrBester]));
+  // Chips nach Platz, Gleichstand teilt (DECISIONS.md „Chips nach Platz: 100/75/50/20/20 %“).
+  const staffel = werteStaffel(gueltig, { sieger: BONUS.innereUhrBester, kleinerBesser: true });
+  const gewinner = staffel.erste;
+  const bonus = staffel.bonus;
   const chips = addiere(bonus, werteSiegerwetten(z.wetten, gewinner));
   const ergebnis = { zielSekunden: ziel, abweichungen, gewinner, wetten: z.wetten, chips };
   return {

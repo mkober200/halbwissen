@@ -12,7 +12,6 @@ import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel
 import { RUHIGE_HAND } from '../../engine/scoring';
 import {
   addiere,
-  istGleichstand,
   normalisiere,
   pruefeSiegerwette,
   type Siegerwette,
@@ -22,6 +21,7 @@ import {
 import { TIMER_MS } from '../../engine/timer';
 import { type ChipAenderung, erfolg, fehler, type SpielerId } from '../../engine/typen';
 import type { Zufall } from '../../engine/zufall';
+import { werteStaffel } from '../../engine/staffel';
 
 /** Eine Schwingung der Zielbahn: Frequenz (pro Sekunde), Phase und Weite (Anteil des Felds). */
 export type Welle = { f: number; phase: number; weite: number };
@@ -97,15 +97,14 @@ function offen(z: RuhigeHandZustand): SpielerId[] {
 
 function aufloesen(z: RuhigeHandZustand): Schrittergebnis<RuhigeHandZustand> {
   const zeiten = Object.fromEntries(z.teilnehmer.map((id) => [id, z.zeiten[id] ?? null]));
-  const platz = platzierung(zeiten);
-  const erste = platz.erste;
-  // Gleichstand an der Spitze: kein Sieger, kein Bonus, auch kein Zweiter (DECISIONS.md).
-  const zweite = istGleichstand(erste) ? [] : platz.zweite;
-  const bonus: Record<SpielerId, number> = {};
-  if (!istGleichstand(erste)) {
-    for (const id of erste) bonus[id] = RUHIGE_HAND.besterBonus;
-    for (const id of zweite) bonus[id] = RUHIGE_HAND.zweiterBonus;
-  }
+  // Chips nach Platz, Gleichstand teilt (DECISIONS.md „Chips nach Platz: 100/75/50/20/20 %“).
+  const imZiel = Object.fromEntries(
+    Object.entries(zeiten).filter((e): e is [SpielerId, number] => e[1] !== null && e[1] > 0),
+  );
+  const { erste, zweite, bonus } = werteStaffel(imZiel, {
+    sieger: RUHIGE_HAND.besterBonus,
+    kleinerBesser: false,
+  });
   const chips = addiere(bonus, werteSiegerwetten(z.wetten, erste));
   return {
     zustand: { ...z, schritt: 'aufloesung', ergebnis: { zeiten, erste, zweite, chips } },

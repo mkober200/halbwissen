@@ -13,22 +13,28 @@ import { spielerMitId } from './gemeinsam';
 
 type Geklaut = Readonly<Record<SpielerId, SpielerId>> | undefined;
 
-/** Zeigt bei Gleichstand an der Spitze, dass es keinen Bonus gibt. Sonst nichts. */
+/**
+ * Zeigt bei Gleichstand an der Spitze, dass sich die Gleichen die Chips ihrer Plätze teilen
+ * (DECISIONS „Chips nach Platz“). `ohneBonus` für Spiele ohne Rangfolge (Wer von uns …?): dort
+ * gibt es bei Gleichstand keinen Bonus. Ohne Gleichstand nichts.
+ */
 export function GleichstandHinweis({
   vorn,
   spieler,
   geklaut,
+  ohneBonus = false,
 }: {
   vorn: readonly SpielerId[];
   spieler: readonly Spieler[];
   geklaut?: Geklaut;
+  ohneBonus?: boolean;
 }) {
   const { t } = useTranslation();
   if (!istGleichstand(vorn, geklaut)) return null;
   const namen = vorn.map((id) => spielerMitId(spieler, id).name).join(', ');
   return (
     <Schrift art="textFett" testID="gleichstand">
-      {t('gleichstand.hinweis', { namen })}
+      {ohneBonus ? t('gleichstand.hinweis', { namen }) : t('gleichstand.geteilt', { namen })}
     </Schrift>
   );
 }

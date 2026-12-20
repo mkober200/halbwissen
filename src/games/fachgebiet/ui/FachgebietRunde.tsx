@@ -208,7 +208,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
           {beste.length === 0
             ? t('fachgebiet.keinTreffer')
             : istGleichstand(e.beste, e.geklaut)
-              ? t('fachgebiet.keinBester')
+              ? t('fachgebiet.keinBester', { namen: beste.join(', ') })
               : t('fachgebiet.besteIst', { namen: beste.join(', ') })}
         </Schrift>
         <GleichstandHinweis vorn={e.beste} spieler={spieler} geklaut={e.geklaut} />

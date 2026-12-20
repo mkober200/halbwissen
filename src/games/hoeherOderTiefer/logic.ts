@@ -22,13 +22,13 @@ import {
   normalisiere,
   pruefeSiegerwette,
   type Siegerwette,
-  istGleichstand,
   werteSiegerwetten,
   zufallsWette,
 } from '../../engine/siegerwette';
 import { TIMER_MS } from '../../engine/timer';
 import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
 import { richtigeSeite, type Vergleich } from './inhalt';
+import { werteStaffel } from '../../engine/staffel';
 
 export type Seite = 'a' | 'b';
 
@@ -222,37 +222,21 @@ function zugAuswerten(z: HoeherOderTieferZustand): Schrittergebnis<HoeherOderTie
   };
 }
 
-/** Ein Handy: längste Serie gewinnt, die zweitlängste ist Zweiter (nur bei einem Sieger). */
-function platzierungEinHandy(z: HoeherOderTieferZustand): {
-  gewinner: SpielerId[];
-  zweite: SpielerId[];
-} {
-  const serie = (id: SpielerId) => z.serien[id] ?? 0;
-  const laengste = Math.max(0, ...z.teilnehmer.map(serie));
-  if (laengste === 0) return { gewinner: [], zweite: [] };
-  const gewinner = z.teilnehmer.filter((id) => serie(id) === laengste);
-  if (gewinner.length > 1) return { gewinner, zweite: [] };
-  const rest = z.teilnehmer.filter((id) => serie(id) < laengste);
-  const zweitlaengste = Math.max(0, ...rest.map(serie));
-  const zweite = zweitlaengste > 0 ? rest.filter((id) => serie(id) === zweitlaengste) : [];
-  return { gewinner, zweite };
-}
-
 function aufloesen(z: HoeherOderTieferZustand): Schrittergebnis<HoeherOderTieferZustand> {
-  const { gewinner, zweite } =
-    z.modus === 'einHandy'
-      ? platzierungEinHandy(z)
-      : {
-          gewinner: [...z.drin],
-          zweite:
-            z.drin.length === 1 ? [...(z.ausgeschieden[z.ausgeschieden.length - 1] ?? [])] : [],
-        };
-  // Gleichstand an der Spitze: kein Sieger, kein Bonus (DECISIONS.md).
-  const bonus: Record<SpielerId, number> = {};
-  if (!istGleichstand(gewinner)) {
-    for (const id of gewinner) bonus[id] = BONUS.hoeherTieferLetzter;
-    for (const id of zweite) bonus[id] = BONUS.hoeherTieferZweiter;
+  // Chips nach Platz, Gleichstand teilt (DECISIONS.md „Chips nach Platz: 100/75/50/20/20 %“).
+  // Ein Handy: Länge der Serie (ab 1). Lobby: wer länger drin war, liegt vorn.
+  const rang: Record<SpielerId, number> = {};
+  if (z.modus === 'einHandy') {
+    for (const id of z.teilnehmer) if ((z.serien[id] ?? 0) > 0) rang[id] = z.serien[id]!;
+  } else {
+    z.ausgeschieden.forEach((gruppe, i) => gruppe.forEach((id) => (rang[id] = i)));
+    for (const id of z.drin) rang[id] = z.ausgeschieden.length;
   }
+  const {
+    erste: gewinner,
+    zweite,
+    bonus,
+  } = werteStaffel(rang, { sieger: BONUS.hoeherTieferLetzter, kleinerBesser: false });
   const chips = addiere(bonus, werteSiegerwetten(z.wetten, gewinner));
   return {
     zustand: {

@@ -36,7 +36,7 @@ const spiele = (aktionen: Parameters<typeof spieleRunde>[3], z: SchaetzWetteZust
 const kontext = (chips = 1000) => ({ spieler, chips: { s1: chips, s2: 1000, s3: 1000 } });
 
 describe('Schätz & Wette (SPEC 6.1 mit Siegerwette)', () => {
-  it('gibt der besten Schätzung +150 und zahlt richtige Wetten doppelt', () => {
+  it('gibt Chips nach Platz (+150, +115, +75) und zahlt richtige Wetten doppelt', () => {
     const { zustand, chips } = spiele([
       ...zug('s1', 90, 's1', 200),
       ...zug('s2', 130, 's1', 100),
@@ -44,19 +44,19 @@ describe('Schätz & Wette (SPEC 6.1 mit Siegerwette)', () => {
     ]);
     expect(zustand.schritt).toBe('aufloesung');
     expect(zustand.ergebnisse[0]?.gewinner).toEqual(['s1']);
-    // s1 und s2 lagen richtig: +200 und +100. s3 verliert 150.
-    expect(chips).toEqual({ s1: 150 + 200, s2: 100, s3: -150 });
+    // Plätze: s1 +150, s2 +115, s3 +75. Wetten: s1 +200, s2 +100, s3 −150.
+    expect(chips).toEqual({ s1: 150 + 200, s2: 115 + 100, s3: 75 - 150 });
   });
 
-  it('Gleichstand: kein Bonus, Tipp auf einen der Gleichen bekommt den Einsatz zurück', () => {
+  it('Gleichstand: Bonus geteilt, Tipp auf einen der Gleichen bekommt den Einsatz zurück', () => {
     const { zustand, chips } = spiele([
       ...zug('s1', 90),
       ...zug('s2', 110),
       ...zug('s3', 0, 's2', 50),
     ]);
     expect(zustand.ergebnisse[0]?.gewinner).toEqual(['s1', 's2']);
-    // Kein Sieger: kein +150, s3 bekommt seine 50 zurück.
-    expect(chips).toEqual({});
+    // Zwei Erste teilen +150, s3 ist Dritter (+75) und bekommt seine 50 zurück.
+    expect(chips).toEqual({ s1: 75, s2: 75, s3: 75 });
   });
 
   it('wettet vor der eigenen Schätzung, im selben geheimen Zug', () => {
@@ -111,7 +111,7 @@ describe('Schätz & Wette (SPEC 6.1 mit Siegerwette)', () => {
       ...zug('s2', 10, 's1', 50),
       { typ: 'zeitAbgelaufen', spieler: 's3' },
     ]);
-    expect(chips).toEqual({ s1: 150 - 50, s2: 50 });
+    expect(chips).toEqual({ s1: 150 - 50, s2: 115 + 50 });
   });
 
   it('wertet keine Eingabe als Einsatz 0 (SPEC 4.7)', () => {
