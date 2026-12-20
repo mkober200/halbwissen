@@ -270,18 +270,18 @@
     "buchstabensalat": {
       "name": "Buchstabensalat",
       "prinzip": "Ordne die Buchstaben zum richtigen Wort.",
-      "schritt1": "Buchstaben erscheinen.",
-      "schritt2": "Tipp sie in der richtigen Reihenfolge an.",
-      "schritt3": "Wer zuerst fertig ist, punktet.",
-      "chips": "+60 pro Wort."
+      "schritt1": "Chips auf den setzen, der am schnellsten ist.",
+      "schritt2": "Gemischte Buchstaben in der richtigen Reihenfolge antippen.",
+      "schritt3": "3 Wörter hintereinander, die Zeiten zählen zusammen.",
+      "chips": "Nach Gesamtzeit +100, +75, +50, +20, +20. Wetten: richtig doppelt, falsch weg."
     },
     "merkDirDas": {
       "name": "Merk dir das",
       "prinzip": "Merk dir die Dinge und finde, was sich geändert hat.",
-      "schritt1": "12 Symbole 8 Sekunden ansehen.",
-      "schritt2": "Das Bild ändert sich.",
-      "schritt3": "Tipp auf das, was fehlt oder neu ist.",
-      "chips": "Der Schnellste +100."
+      "schritt1": "Chips auf den setzen, der am schnellsten ist.",
+      "schritt2": "16 Symbole ansehen, dann ändert sich das Bild.",
+      "schritt3": "Unten aus 4 tippen, was fehlt oder neu ist. 3-mal, die Zeiten zählen zusammen.",
+      "chips": "Nach Gesamtzeit +100, +75, +50, +20, +20. Wetten: richtig doppelt, falsch weg."
     },
     "finale": {
       "name": "Alles auf eine Karte",
@@ -658,9 +658,13 @@
     "maxErreicht": "Höchstgebot 500 erreicht"
   },
   "buchstabensalat": {
+    "wetteFrage": "Wer ist am schnellsten?",
+    "setzenMit": "{{betrag}} Chips auf {{name}}",
+    "setzenOhne": "Ohne Wette weiter",
     "bereit": "Gib das Handy {{name}}.",
-    "durchgang": "Durchgang {{nummer}} von {{anzahl}} · {{laenge}} Buchstaben",
-    "bereitText": "Die Buchstaben eines Worts erscheinen gemischt. Tipp sie in der richtigen Reihenfolge an. Mit „Zurück“ nimmst du den letzten Buchstaben weg. Du hast 30 Sekunden, wer am schnellsten ist, punktet.",
+    "naechstesWort": "Nächstes Wort",
+    "wortNummer": "Wort {{nummer}} von {{anzahl}} · {{laenge}} Buchstaben",
+    "bereitText": "Du legst 3 Wörter hintereinander. Die Buchstaben erscheinen gemischt, tipp sie in der richtigen Reihenfolge an. Mit „Zurück“ nimmst du den letzten Buchstaben weg. Pro Wort hast du 30 Sekunden und darfst so oft neu legen, wie du willst. Deine Zeiten werden zusammengezählt, nicht geschafft zählt wie 30 Sekunden.",
     "los": "Los, {{name}}!",
     "frage": "Welches Wort ist das?",
     "gelegt": "Gelegt: {{wort}}",
@@ -669,25 +673,35 @@
     "zurueck": "Zurück",
     "schnellste": "Am schnellsten: {{namen}}",
     "keiner": "Niemand war am schnellsten.",
-    "geschafft": "{{wort}} in {{sekunden}} s",
-    "nichtGeschafft": "nicht geschafft ({{wort}})"
+    "gesamtZeit": "{{sekunden}} s gesamt, {{geschafft}} von {{anzahl}} Wörtern",
+    "nichtsGeschafft": "kein Wort geschafft"
   },
   "merkDirDas": {
     "bereit": "Gib das Handy {{name}}.",
-    "bereitNeu": "Du siehst 8 Sekunden lang 12 Symbole. Danach ist eines davon ausgetauscht: Tipp so schnell wie möglich auf das neue. Ein falscher Tipp, und du bist raus.",
-    "bereitFehlt": "Du siehst 8 Sekunden lang 12 Symbole. Danach fehlt eines: Tipp so schnell wie möglich an, welches. Ein falscher Tipp, und du bist raus.",
+    "wetteFrage": "Wer ist am schnellsten?",
+    "setzenMit": "{{betrag}} Chips auf {{name}}",
+    "setzenOhne": "Ohne Wette weiter",
+    "bereitNeu": "Du siehst 8 Sekunden lang 16 Symbole. Danach ist eines davon ausgetauscht. Unten stehen 4 Symbole: Tipp so schnell wie möglich auf das neue.",
+    "bereitFehlt": "Du siehst 8 Sekunden lang 16 Symbole. Danach fehlt eines. Unten stehen 4 Symbole: Tipp so schnell wie möglich auf das fehlende.",
+    "aufgabe": "Aufgabe {{nummer}} von {{anzahl}}",
+    "gesamt": "Du spielst 3 Aufgaben hintereinander. Deine Zeiten werden zusammengezählt. Ein falscher Tipp kostet 5 Strafsekunden, dann tippst du weiter. Beim zweiten falschen ist die Aufgabe verloren: 15 Sekunden plus 10 Strafsekunden. Zu spät zählt wie 15 Sekunden.",
     "los": "Los, {{name}}!",
     "merken": "Merk dir die Symbole!",
     "frageNeu": "Welches Symbol ist neu?",
     "frageFehlt": "Welches Symbol fehlt?",
-    "waehle": "Eines davon fehlt oben:",
+    "waehleFehlt": "Eines davon fehlt oben:",
+    "waehleNeu": "Eines davon ist oben neu:",
     "richtig": "Richtig!",
     "falsch": "Leider falsch.",
     "schnellster": "Am schnellsten: {{name}}",
     "keiner": "Niemand hat es richtig.",
-    "richtigZeit": "richtig in {{sekunden}} s",
-    "falschGetippt": "falsch getippt",
-    "keineEingabe": "keine Eingabe"
+    "gesamtZeit": "{{sekunden}} s gesamt, {{richtig}} von {{anzahl}} richtig",
+    "nichtsRichtig": "nichts richtig",
+    "strafe": "Falsch! 5 Strafsekunden. Noch ein Versuch."
+  },
+  "zeitrennen": {
+    "platz": "Platz {{platz}}",
+    "chips": "Chips nach Gesamtzeit: Platz 1 +100, Platz 2 +75, Platz 3 +50, Platz 4 und 5 je +20. Alle anderen bekommen nichts."
   },
   "reaktion": {
     "wetteFrage": "{{a}} gegen {{b}}: Wer gewinnt das Duell?",

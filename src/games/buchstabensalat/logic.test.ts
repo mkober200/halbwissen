@@ -2,29 +2,44 @@ import type { BasisAktion } from '../../engine/minispiel';
 import { kontext, ok, spielerListe, spieleRunde } from '../../engine/testhilfen';
 import { Zufall } from '../../engine/zufall';
 import {
+  aktuelleAufgabe,
   buchstabensalat,
   type BuchstabensalatAktion,
   type BuchstabensalatZustand,
+  gesamtzeit,
   istLoesung,
-  laengen,
   mische,
   PRUEFWOERTER,
   RAETSELWOERTER,
-  schnellste,
+  wortNummer,
 } from './logic';
 
 type Aktion = BuchstabensalatAktion | BasisAktion;
 const spieler = spielerListe(3);
-const start = (modus: 'einHandy' | 'lobby' = 'einHandy', leute = spieler, seed = 1) =>
+const k = kontext(spieler);
+const mitWetten = (modus: 'einHandy' | 'lobby' = 'einHandy', leute = spieler, seed = 1) =>
   buchstabensalat.start({ spieler: leute, modus }, [], new Zufall(seed));
-
-const aufgabe = (z: BuchstabensalatZustand, id: string) => z.durchgaenge[z.aktuell]!.aufgaben[id]!;
+const ohneWette = (id: string): Aktion => ({ typ: 'wette', spieler: id, auf: null, einsatz: 0 });
+const start = (modus: 'einHandy' | 'lobby' = 'einHandy') =>
+  spieleRunde(
+    buchstabensalat,
+    mitWetten(modus),
+    spieler,
+    spieler.map((s) => ohneWette(s.id)),
+  ).zustand;
+const tu = (z: BuchstabensalatZustand, a: Aktion) => ok(buchstabensalat.reduce(z, a, k)).zustand;
 const loese = (z: BuchstabensalatZustand, id: string, zeitMs: number): Aktion => ({
   typ: 'geloest',
   spieler: id,
-  eingabe: aufgabe(z, id).wort,
+  eingabe: aktuelleAufgabe(z, id)!.wort,
   zeitMs,
 });
+function dreiWoerter(z: BuchstabensalatZustand, id: string, zeiten: (number | null)[]) {
+  for (const t of zeiten) {
+    z = tu(z, t === null ? { typ: 'zeitAbgelaufen', spieler: id } : loese(z, id, t));
+  }
+  return z;
+}
 
 describe('Buchstabensalat (SPEC 6.22, DECISIONS.md)', () => {
   it('hat Rätselwörter mit 4 bis 8 Buchstaben, eindeutig, alle in der Prüfliste', () => {
@@ -59,113 +74,119 @@ describe('Buchstabensalat (SPEC 6.22, DECISIONS.md)', () => {
     }
   });
 
-  it('Ein Handy: bis 6 Spieler 2 Durchgänge (5 und 6 Buchstaben), ab 7 einer (6)', () => {
-    expect(laengen(3, 'einHandy')).toEqual([5, 6]);
-    expect(laengen(6, 'einHandy')).toEqual([5, 6]);
-    expect(laengen(7, 'einHandy')).toEqual([6]);
-    expect(laengen(12, 'lobby')).toEqual([4, 5, 6, 7, 8]);
+  it('beginnt mit geheimen Siegerwetten, danach wird gelegt', () => {
+    let z = mitWetten();
+    expect(buchstabensalat.schritt(z)).toMatchObject({ name: 'wetten', geheim: true });
+    expect(buchstabensalat.reduce(z, loese(z, 's1', 10), k).ok).toBe(false);
+    z = tu(z, { typ: 'wette', spieler: 's1', auf: 's2', einsatz: 100 });
+    z = tu(z, { typ: 'zeitAbgelaufen', spieler: 's2' });
+    expect(JSON.stringify(buchstabensalat.oeffentlich(z))).not.toContain('"wetten":');
+    expect(buchstabensalat.privat(z, 's1')).toEqual({ eigeneWette: { auf: 's2', einsatz: 100 } });
+    z = tu(z, ohneWette('s3'));
+    expect(buchstabensalat.schritt(z).name).toBe('spielen');
   });
 
-  it('gibt im Ein-Handy-Modus jedem ein eigenes Wort gleicher Länge, nie doppelt', () => {
-    const zwoelf = spielerListe(12);
-    const z = start('einHandy', zwoelf);
-    expect(z.durchgaenge).toHaveLength(1);
-    const woerter = Object.values(z.durchgaenge[0]!.aufgaben).map((a) => a.wort);
-    expect(new Set(woerter).size).toBe(12);
-    for (const w of woerter) expect(w).toHaveLength(6);
-    const drei = start();
-    const alle = drei.durchgaenge.flatMap((d) => Object.values(d.aufgaben).map((a) => a.wortId));
-    expect(new Set(alle).size).toBe(6);
-  });
-
-  it('gibt in der Lobby allen dasselbe Wort', () => {
-    const z = start('lobby');
-    expect(z.durchgaenge.map((d) => d.laenge)).toEqual([4, 5, 6, 7, 8]);
-    for (const d of z.durchgaenge)
-      expect(new Set(Object.values(d.aufgaben).map((a) => a.wort)).size).toBe(1);
-  });
-
-  it('wertet pro Durchgang den Schnellsten mit +60', () => {
+  it('Ein Handy: jeder legt 3 eigene Wörter mit 4, 5, 6 Buchstaben hintereinander', () => {
+    const z0 = mitWetten();
+    const alle = Object.values(z0.aufgaben).flat();
+    expect(new Set(alle.map((a) => a.wortId)).size).toBe(9);
+    for (const liste of Object.values(z0.aufgaben)) {
+      expect(liste.map((a) => a.wort.length)).toEqual([4, 5, 6]);
+    }
     let z = start();
-    z = spieleRunde(buchstabensalat, z, spieler, [
-      loese(z, 's1', 9000),
-      loese(z, 's2', 7000),
-      { typ: 'zeitAbgelaufen', spieler: 's3' },
-    ]).zustand;
-    expect(z.aktuell).toBe(1);
-    const { zustand, chips } = spieleRunde(buchstabensalat, z, spieler, [
-      loese(z, 's1', 4000),
-      loese(z, 's2', 8000),
-      loese(z, 's3', 6000),
-    ]);
-    expect(zustand.schritt).toBe('aufloesung');
-    expect(chips).toEqual({ s2: 60, s1: 60 });
-    expect(zustand.chips).toEqual({ s2: 60, s1: 60 });
-    expect(buchstabensalat.statistik(zustand)).toEqual({
-      s1: { skillSiege: 1 },
-      s2: { skillSiege: 1 },
-    });
-    const fertig = spieleRunde(buchstabensalat, zustand, spieler, [{ typ: 'weiter' }]).zustand;
-    expect(buchstabensalat.fertig(fertig)).toBe(true);
+    expect(buchstabensalat.schritt(z).offen).toEqual(['s1']);
+    z = tu(z, loese(z, 's1', 3000));
+    expect(wortNummer(z, 's1')).toBe(1);
+    expect(buchstabensalat.schritt(z).offen).toEqual(['s1']);
+    z = dreiWoerter(z, 's1', [3000, 3000]);
+    expect(buchstabensalat.schritt(z).offen).toEqual(['s2']);
   });
 
-  it('gibt bei gleicher Zeit an der Spitze keinem den Bonus', () => {
-    expect(
-      schnellste({
-        a: { eingabe: 'X', zeitMs: 3000 },
-        b: { eingabe: 'X', zeitMs: 3000 },
-        c: null,
-      }),
-    ).toEqual([]);
-    expect(schnellste({ a: null })).toEqual([]);
+  it('Lobby: alle legen dieselben Wörter im Gleichschritt', () => {
+    let z = start('lobby');
+    expect(z.aufgaben.s1).toEqual(z.aufgaben.s2);
+    expect(buchstabensalat.schritt(z).offen).toEqual(['s1', 's2', 's3']);
+    z = tu(z, loese(z, 's1', 900));
+    expect(buchstabensalat.schritt(z).offen).toEqual(['s2', 's3']);
   });
 
-  it('lehnt ungültige Wörter, fremde Buchstaben und ungültige Zeiten ab', () => {
+  it('lehnt ungültige Wörter ab, man darf weiter legen', () => {
     const z = start();
-    const k = kontext(spieler);
-    const steine = aufgabe(z, 's1').steine.join('');
+    const a = aktuelleAufgabe(z, 's1')!;
     expect(
-      buchstabensalat.reduce(z, { typ: 'geloest', spieler: 's1', eingabe: steine, zeitMs: 10 }, k),
-    ).toEqual({ ok: false, grund: 'kein-wort' });
-    expect(
-      buchstabensalat.reduce(z, { typ: 'geloest', spieler: 's1', eingabe: 'HUND', zeitMs: 10 }, k)
-        .ok,
+      buchstabensalat.reduce(
+        z,
+        { typ: 'geloest', spieler: 's1', eingabe: a.steine.join(''), zeitMs: 10 },
+        k,
+      ).ok,
     ).toBe(false);
-    expect(buchstabensalat.reduce(z, { ...loese(z, 's1', 10), zeitMs: -5 } as Aktion, k).ok).toBe(
+    expect(buchstabensalat.reduce(z, { ...loese(z, 's1', 10), zeitMs: -1 } as Aktion, k).ok).toBe(
       false,
     );
-    const nach = ok(buchstabensalat.reduce(z, loese(z, 's1', 10), k)).zustand;
-    expect(buchstabensalat.reduce(nach, loese(z, 's1', 10), k).ok).toBe(false);
+    expect(buchstabensalat.reduce(z, loese(z, 's2', 10), k).ok).toBe(false);
   });
 
-  it('zeigt das gesuchte Wort nie unter dem geheimen Schlüssel, nach der Wertung als „gesucht“', () => {
-    let z = start();
-    expect(JSON.stringify(buchstabensalat.oeffentlich(z))).not.toContain('"wort"');
-    expect(JSON.stringify(buchstabensalat.oeffentlich(z))).not.toContain('"gesucht"');
-    const wort = aufgabe(z, 's1').wort;
-    z = spieleRunde(buchstabensalat, z, spieler, [
-      loese(z, 's1', 900),
-      loese(z, 's2', 950),
-      loese(z, 's3', 990),
+  it('zählt die Gesamtzeit, nicht geschafft mit 30 s; ganz ohne Wort keine Zeit', () => {
+    expect(gesamtzeit([{ eingabe: 'X', zeitMs: 5000 }, null, { eingabe: 'Y', zeitMs: 7000 }])).toBe(
+      42000,
+    );
+    expect(gesamtzeit([null, null, null])).toBe(null);
+  });
+
+  it('Plätze nach Gesamtzeit +100, +75, +50; Wetten richtig doppelt, falsch weg', () => {
+    let z = spieleRunde(buchstabensalat, mitWetten(), spieler, [
+      { typ: 'wette', spieler: 's1', auf: 's3', einsatz: 100 },
+      { typ: 'wette', spieler: 's2', auf: 's1', einsatz: 50 },
+      ohneWette('s3'),
     ]).zustand;
+    z = dreiWoerter(z, 's1', [5000, 6000, 7000]);
+    z = dreiWoerter(z, 's2', [9000, null, 9000]);
+    z = dreiWoerter(z, 's3', [4000, 5000, 6000]);
+    expect(z.schritt).toBe('aufloesung');
+    expect(z.ergebnis).toMatchObject({
+      zeiten: { s1: 18000, s2: 48000, s3: 15000 },
+      erste: ['s3'],
+      platz: { s3: 1, s1: 2, s2: 3 },
+      chips: { s1: 175, s2: 0, s3: 100 },
+    });
+    expect(JSON.stringify(buchstabensalat.oeffentlich(z))).not.toContain('"wort"');
+    expect(buchstabensalat.statistik(z)).toEqual({
+      s1: { einsatzSumme: 100 },
+      s2: { einsatzSumme: 50 },
+      s3: { skillSiege: 1 },
+    });
+    expect(buchstabensalat.fertig(tu(z, { typ: 'weiter' }))).toBe(true);
+  });
+
+  it('Gleichstand vorn: beide je +50', () => {
+    let z = start();
+    z = dreiWoerter(z, 's1', [1000, 1000, 1000]);
+    z = dreiWoerter(z, 's2', [1500, 1000, 500]);
+    z = dreiWoerter(z, 's3', [null, null, null]);
+    expect(z.ergebnis!.chips).toEqual({ s1: 50, s2: 50 });
+  });
+
+  it('zeigt das Wort nie unter dem geheimen Schlüssel, gespielte Wörter als „gesucht“', () => {
+    let z = start();
+    expect(JSON.stringify(buchstabensalat.oeffentlich(z))).not.toContain('"gesucht":"');
+    z = tu(z, loese(z, 's1', 900));
     const o = JSON.stringify(buchstabensalat.oeffentlich(z));
     expect(o).not.toContain('"wort"');
-    expect(o).toContain(`"gesucht":"${wort}"`);
+    expect(o).toContain(`"gesucht":"${z.aufgaben.s1![0]!.wort}"`);
+    expect(o).not.toContain(`"gesucht":"${z.aufgaben.s1![1]!.wort}"`);
   });
 
   it('lässt einen entfernten Spieler weg und macht weiter', () => {
     let z = start();
-    z = spieleRunde(buchstabensalat, z, spieler, [
-      loese(z, 's1', 900),
-      loese(z, 's2', 950),
-    ]).zustand;
-    const { zustand } = buchstabensalat.spielerEntfernt(z, 's3', kontext(spieler));
-    expect(zustand.aktuell).toBe(1);
-    expect(buchstabensalat.schritt(zustand).offen).toEqual(['s1', 's2']);
+    z = dreiWoerter(z, 's1', [900, 900, 900]);
+    z = dreiWoerter(z, 's2', [950, 950, 950]);
+    const { zustand, chips } = buchstabensalat.spielerEntfernt(z, 's3', k);
+    expect(zustand.schritt).toBe('aufloesung');
+    expect(chips).toEqual({ s1: 100, s2: 75 });
   });
 
   it('läuft mit Zufallsaktionen von Bots immer bis zum Ende', () => {
-    for (let seed = 1; seed <= 100; seed += 1) {
+    for (let seed = 1; seed <= 60; seed += 1) {
       const leute = spielerListe(3 + (seed % 10));
       const zufall = new Zufall(seed);
       let z = buchstabensalat.start(
@@ -173,7 +194,7 @@ describe('Buchstabensalat (SPEC 6.22, DECISIONS.md)', () => {
         [],
         zufall,
       );
-      for (let i = 0; i < 300 && !buchstabensalat.fertig(z); i += 1) {
+      for (let i = 0; i < 3000 && !buchstabensalat.fertig(z); i += 1) {
         const e = buchstabensalat.reduce(
           z,
           buchstabensalat.zufallsAktion(z, kontext(leute), zufall),

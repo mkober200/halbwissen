@@ -1,17 +1,29 @@
 /**
- * Merk dir das (SPEC 6.21, DECISIONS.md „Merk dir das: Ablauf und Sonderfälle“): 12 Symbole
- * 8 Sekunden ansehen, dann ändert sich das Bild. Variante „Neu“: Ein Symbol wurde ausgetauscht,
- * tipp auf das neue. Variante „Fehlt“: 11 Symbole, wähle aus 4, welches fehlt. Ein falscher Tipp
- * scheidet aus. Der Schnellste mit richtiger Lösung bekommt +100.
+ * Merk dir das (SPEC 6.21, DECISIONS.md „Merk dir das: Ablauf und Sonderfälle“ und „Merk dir das
+ * und Buchstabensalat: 3 Aufgaben, Gesamtzeit“): Erst wettet jeder geheim, wer am schnellsten ist.
+ * Dann spielt jeder 3 Aufgaben hintereinander: 16 Symbole 8 Sekunden ansehen, danach ändert sich
+ * das Bild. Variante „Neu“: Ein Symbol wurde ausgetauscht. Variante „Fehlt“: Eines fehlt. Unten
+ * stehen immer 4 Möglichkeiten, eine davon ist die Lösung. Ein falscher Tipp kostet 5 s Strafe, man tippt
+ * weiter; beim 2. ist die Aufgabe verloren (15 s + 10 s). Zu spät zählt 15 s. Kürzeste Gesamtzeit +100, Plätze 1–5 nach Gesamtzeit +100/+75/+50/+20/+20 (`werteZeitrennen`).
  *
- * Ein Handy: reihum, jeder hat einen eigenen Durchgang gleicher Schwierigkeit (gleiche Variante,
- * eigene Symbole). Lobby: 3 Durchgänge, alle gleichzeitig mit denselben Symbolen. Die Zeit misst
- * die Oberfläche ab dem Moment, in dem sich das Bild ändert (SPEC 18.7).
+ * Ein Handy: reihum, jeder hat eigene Symbole, aber pro Aufgabe dieselbe Variante. Lobby: alle
+ * gleichzeitig mit denselben Aufgaben. Die Zeit misst die Oberfläche ab dem Moment, in dem sich
+ * das Bild ändert (SPEC 18.7).
  */
 import symbolDaten from '../../../data/merkDirDas/symbole.json';
 import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
-import { MERK_DIR_DAS } from '../../engine/scoring';
-import { type ChipAenderung, erfolg, fehler, type SpielerId } from '../../engine/typen';
+import { MERK_DIR_DAS, ZEITRENNEN } from '../../engine/scoring';
+import {
+  addiere,
+  normalisiere,
+  pruefeSiegerwette,
+  type Siegerwette,
+  werteSiegerwetten,
+  zufallsWette,
+} from '../../engine/siegerwette';
+import { TIMER_MS } from '../../engine/timer';
+import { werteZeitrennen } from '../../engine/zeitrennen';
+import { erfolg, fehler, type SpielerId } from '../../engine/typen';
 import type { Zufall } from '../../engine/zufall';
 
 export type MerkSymbol = { id: string; symbol: string; name: string };
@@ -23,42 +35,54 @@ export type Variante = 'neu' | 'fehlt';
 
 export type Aufgabe = {
   variante: Variante;
-  /** Die 12 Symbole zum Merken (IDs), im Raster 4 × 3. */
+  /** Die 16 Symbole zum Merken (IDs), im Raster 4 × 4. */
   vorher: string[];
-  /** Das geänderte Bild: 12 (neu) bzw. 11 (fehlt) Symbole, neu gemischt. */
+  /** Das geänderte Bild: 16 (neu) bzw. 15 (fehlt) Symbole, neu gemischt. */
   nachher: string[];
-  /** Nur bei „fehlt“: 4 Möglichkeiten, eine davon fehlt wirklich. */
+  /** 4 Möglichkeiten zum Tippen, eine davon ist neu bzw. fehlt wirklich. */
   optionen: string[];
   /** Das neue bzw. das fehlende Symbol. Geheim, bis der Durchgang vorbei ist. */
   loesung: string;
 };
 
-export type Antwort = { wahl: string; zeitMs: number; richtig: boolean } | null;
+/**
+ * Ergebnis einer Aufgabe: `richtig` mit der Zeit des richtigen Tipps; sonst verloren (2× falsch
+ * oder Zeit abgelaufen, `wahl` null). `fehler` = falsche Tipps (je 5 s Strafe).
+ */
+export type Antwort = { wahl: string | null; zeitMs: number; richtig: boolean; fehler: number };
 
-export type MerkDurchgang = {
-  /** Aufgabe pro Spieler (Ein Handy: verschiedene, Lobby: dieselbe). */
-  aufgaben: Record<SpielerId, Aufgabe>;
-  antworten: Record<SpielerId, Antwort>;
-  /** Steht fest, wenn alle geantwortet haben. */
-  sieger: SpielerId[] | null;
+export type MerkErgebnis = {
+  /** Gesamtzeit in ms (falsch oder keine Eingabe zählt mit der vollen Antwortzeit). */
+  zeiten: Record<SpielerId, number | null>;
+  erste: SpielerId[];
+  platz: Record<SpielerId, number>;
+  chips: Record<SpielerId, number>;
 };
 
 export type MerkDirDasZustand = {
   teilnehmer: SpielerId[];
-  durchgaenge: MerkDurchgang[];
-  aktuell: number;
-  schritt: 'spielen' | 'aufloesung' | 'fertig';
-  chips: ChipAenderung | null;
+  modus: 'einHandy' | 'lobby';
+  /** Pro Spieler 3 Aufgaben hintereinander (Lobby: für alle dieselben). */
+  aufgaben: Record<SpielerId, Aufgabe[]>;
+  antworten: Record<SpielerId, Antwort[]>;
+  /** Falsch getippte Symbole in der laufenden Aufgabe (je 5 s Strafe, gesperrt). */
+  versuche: Record<SpielerId, string[]>;
+  schritt: 'wetten' | 'spielen' | 'aufloesung' | 'fertig';
+  /** Siegerwetten: wer ist am schnellsten? Geheim bis zur Auflösung. */
+  wetten: Record<SpielerId, Siegerwette | null>;
+  ergebnis: MerkErgebnis | null;
 };
 
-export type MerkDirDasAktion = {
-  typ: 'antwort';
-  spieler: SpielerId;
-  /** ID des angetippten Symbols. */
-  wahl: string;
-  /** Zeit in ms seit das Bild sich geändert hat. */
-  zeitMs: number;
-};
+export type MerkDirDasAktion =
+  | {
+      typ: 'antwort';
+      spieler: SpielerId;
+      /** ID des angetippten Symbols. */
+      wahl: string;
+      /** Zeit in ms seit das Bild sich geändert hat. */
+      zeitMs: number;
+    }
+  | { typ: 'wette'; spieler: SpielerId; auf: SpielerId | null; einsatz: number };
 
 /** Eine Aufgabe aus dem Symbol-Set ziehen. */
 export function neueAufgabe(variante: Variante, zufall: Zufall): Aufgabe {
@@ -67,17 +91,17 @@ export function neueAufgabe(variante: Variante, zufall: Zufall): Aufgabe {
   const vorher = gezogen.slice(0, n);
   const weg = vorher[zufall.ganz(n)]!;
   const bleiben = vorher.filter((id) => id !== weg);
+  const ablenkung = zufall.mischen(bleiben).slice(0, MERK_DIR_DAS.optionen - 1);
   if (variante === 'neu') {
     const neu = gezogen[n]!;
     return {
       variante,
       vorher,
       nachher: zufall.mischen([...bleiben, neu]),
-      optionen: [],
+      optionen: zufall.mischen([neu, ...ablenkung]),
       loesung: neu,
     };
   }
-  const ablenkung = zufall.mischen(bleiben).slice(0, MERK_DIR_DAS.optionen - 1);
   return {
     variante,
     vorher,
@@ -87,53 +111,66 @@ export function neueAufgabe(variante: Variante, zufall: Zufall): Aufgabe {
   };
 }
 
-/** Was man in dieser Aufgabe antippen kann. */
+/** Was man in dieser Aufgabe antippen kann: immer die 4 Möglichkeiten unten. */
 export function waehlbar(aufgabe: Aufgabe): string[] {
-  return aufgabe.variante === 'neu' ? aufgabe.nachher : aufgabe.optionen;
+  return aufgabe.optionen;
 }
 
-/** Der Schnellste mit richtiger Lösung; bei gleicher Zeit gibt es keinen Sieger (DECISIONS.md). */
-export function schnellste(antworten: Readonly<Record<SpielerId, Antwort>>): SpielerId[] {
-  const richtige = Object.entries(antworten).filter(([, a]) => a?.richtig);
-  if (richtige.length === 0) return [];
-  const min = Math.min(...richtige.map(([, a]) => a!.zeitMs));
-  const beste = richtige.filter(([, a]) => a!.zeitMs === min).map(([id]) => id);
-  return beste.length === 1 ? beste : [];
+/** Gesamtzeit über alle Aufgaben; falsch oder keine Eingabe zählt die volle Antwortzeit. */
+export function gesamtzeit(antworten: readonly Antwort[]): number | null {
+  if (!antworten.some((a) => a.richtig)) return null;
+  return antworten.reduce(
+    (summe, a) =>
+      summe + (a.richtig ? a.zeitMs : MERK_DIR_DAS.antwortMs) + a.fehler * MERK_DIR_DAS.strafeMs,
+    0,
+  );
 }
 
-function durchgangVon(z: MerkDirDasZustand): MerkDurchgang | undefined {
-  return z.durchgaenge[z.aktuell];
+/** Die Aufgabe, die dieser Spieler als Nächstes spielt. */
+export function aktuelleAufgabe(z: MerkDirDasZustand, id: SpielerId): Aufgabe | undefined {
+  return z.aufgaben[id]?.[z.antworten[id]?.length ?? 0];
 }
 
+/** Nummer der aktuellen Aufgabe dieses Spielers, ab 0. */
+export function aufgabenNummer(z: MerkDirDasZustand, id: SpielerId): number {
+  return z.antworten[id]?.length ?? 0;
+}
+
+/** Erst wetten alle; dann Ein Handy: einer nach dem anderen alle 3 Aufgaben, Lobby: im Gleichschritt. */
 function offen(z: MerkDirDasZustand): SpielerId[] {
-  const d = durchgangVon(z);
-  if (z.schritt !== 'spielen' || !d) return [];
-  return z.teilnehmer.filter((id) => id in d.aufgaben && !(id in d.antworten));
+  if (z.schritt === 'wetten') return z.teilnehmer.filter((id) => !(id in z.wetten));
+  if (z.schritt !== 'spielen') return [];
+  const nochDa = z.teilnehmer.filter((id) => aufgabenNummer(z, id) < ZEITRENNEN.aufgaben);
+  if (z.modus === 'einHandy') return nochDa.slice(0, 1);
+  const min = Math.min(...nochDa.map((id) => aufgabenNummer(z, id)));
+  return nochDa.filter((id) => aufgabenNummer(z, id) === min);
 }
 
-/** Alle Durchgänge sind gespielt: Bonus für den Schnellsten jedes Durchgangs. */
+/** Alle sind fertig: Bonus nach Gesamtzeit, dann die Wetten. */
 function aufloesen(z: MerkDirDasZustand): Schrittergebnis<MerkDirDasZustand> {
-  const chips: Record<SpielerId, number> = {};
-  for (const d of z.durchgaenge) {
-    for (const id of d.sieger ?? []) chips[id] = (chips[id] ?? 0) + MERK_DIR_DAS.schnellsterBonus;
-  }
-  return { zustand: { ...z, schritt: 'aufloesung', chips }, chips };
+  const zeiten = Object.fromEntries(
+    z.teilnehmer.map((id) => [id, gesamtzeit(z.antworten[id] ?? [])]),
+  );
+  const w = werteZeitrennen(zeiten);
+  const chips = addiere(w.bonus, werteSiegerwetten(z.wetten, w.erste));
+  const ergebnis = { zeiten, erste: w.erste, platz: w.platz, chips };
+  return { zustand: { ...z, schritt: 'aufloesung', ergebnis }, chips };
 }
 
-/** Haben alle geantwortet: Durchgang werten, dann der nächste oder die Auflösung. */
 function weiter(z: MerkDirDasZustand): Schrittergebnis<MerkDirDasZustand> {
-  const d = durchgangVon(z);
-  if (z.schritt !== 'spielen' || !d || offen(z).length > 0) return { zustand: z };
-  const fertig = { ...d, sieger: schnellste(d.antworten) };
-  const neu = { ...z, durchgaenge: z.durchgaenge.map((x, i) => (i === z.aktuell ? fertig : x)) };
-  if (z.aktuell + 1 < z.durchgaenge.length) return { zustand: { ...neu, aktuell: z.aktuell + 1 } };
-  return aufloesen(neu);
+  if (offen(z).length > 0) return { zustand: z };
+  if (z.schritt === 'wetten') return weiter({ ...z, schritt: 'spielen' });
+  if (z.schritt === 'spielen') return aufloesen(z);
+  return { zustand: z };
 }
 
 function mitAntwort(z: MerkDirDasZustand, spieler: SpielerId, antwort: Antwort) {
-  const d = durchgangVon(z)!;
-  const neu = { ...d, antworten: { ...d.antworten, [spieler]: antwort } };
-  return weiter({ ...z, durchgaenge: z.durchgaenge.map((x, i) => (i === z.aktuell ? neu : x)) });
+  const bisher = z.antworten[spieler] ?? [];
+  return weiter({
+    ...z,
+    antworten: { ...z.antworten, [spieler]: [...bisher, antwort] },
+    versuche: { ...z.versuche, [spieler]: [] },
+  });
 }
 
 export const merkDirDas: Minispiel<MerkDirDasZustand, MerkDirDasAktion> = {
@@ -142,58 +179,95 @@ export const merkDirDas: Minispiel<MerkDirDasZustand, MerkDirDasAktion> = {
   minSpieler: 3,
   langsam: false,
   einstieg: false,
-  geheimeSchluessel: ['loesung'],
+  geheimeSchluessel: ['loesung', 'wetten'],
 
   inhaltsbedarf: () => 0,
 
   start(kontext, _inhalte, zufall) {
     const teilnehmer = kontext.spieler.map((s) => s.id);
-    // Alle bekommen dieselbe Variante, damit die Durchgänge gleich schwer sind.
-    const variante: Variante = zufall.zahl() < 0.5 ? 'neu' : 'fehlt';
-    let durchgaenge: MerkDurchgang[];
-    if (kontext.modus === 'einHandy') {
-      const aufgaben = Object.fromEntries(
-        teilnehmer.map((id) => [id, neueAufgabe(variante, zufall)]),
-      );
-      durchgaenge = [{ aufgaben, antworten: {}, sieger: null }];
-    } else {
-      durchgaenge = Array.from({ length: MERK_DIR_DAS.lobbyDurchgaenge }, () => {
-        const aufgabe = neueAufgabe(zufall.zahl() < 0.5 ? 'neu' : 'fehlt', zufall);
-        return {
-          aufgaben: Object.fromEntries(teilnehmer.map((id) => [id, aufgabe])),
-          antworten: {},
-          sieger: null,
-        };
-      });
-    }
-    return { teilnehmer, durchgaenge, aktuell: 0, schritt: 'spielen', chips: null };
+    // Pro Aufgabe bekommen alle dieselbe Variante, damit es gleich schwer ist.
+    const varianten = Array.from({ length: ZEITRENNEN.aufgaben }, (): Variante =>
+      zufall.zahl() < 0.5 ? 'neu' : 'fehlt',
+    );
+    const gemeinsam = kontext.modus === 'lobby' ? varianten.map((v) => neueAufgabe(v, zufall)) : [];
+    const aufgaben = Object.fromEntries(
+      teilnehmer.map((id) => [
+        id,
+        kontext.modus === 'lobby' ? gemeinsam : varianten.map((v) => neueAufgabe(v, zufall)),
+      ]),
+    );
+    return {
+      teilnehmer,
+      modus: kontext.modus,
+      aufgaben,
+      antworten: Object.fromEntries(teilnehmer.map((id) => [id, []])),
+      versuche: {},
+      schritt: 'wetten',
+      wetten: {},
+      ergebnis: null,
+    };
   },
 
   schritt(z): Schritt {
+    if (z.schritt === 'wetten') {
+      return { name: 'wetten', offen: offen(z), geheim: true, timerMs: TIMER_MS.wetten };
+    }
     // Ansehen (8 s) und Antworten (15 s) steuert die Oberfläche, sie meldet „zeitAbgelaufen“.
     if (z.schritt === 'spielen')
       return { name: 'spielen', offen: offen(z), geheim: false, timerMs: null };
     return { name: z.schritt, offen: [], geheim: false, timerMs: null };
   },
 
-  reduce(z, aktion) {
+  reduce(z, aktion, kontext) {
     switch (aktion.typ) {
+      case 'wette': {
+        if (z.schritt !== 'wetten') return fehler('falscher-schritt');
+        if (!offen(z).includes(aktion.spieler)) return fehler('nicht-offen');
+        const wette = { auf: aktion.auf, einsatz: aktion.einsatz };
+        const grund = pruefeSiegerwette(wette, z.teilnehmer, kontext.chips[aktion.spieler] ?? 0);
+        if (grund) return fehler(grund);
+        return erfolg(
+          weiter({ ...z, wetten: { ...z.wetten, [aktion.spieler]: normalisiere(wette) } }),
+        );
+      }
       case 'antwort': {
         if (z.schritt !== 'spielen') return fehler('falscher-schritt');
         if (!offen(z).includes(aktion.spieler)) return fehler('nicht-offen');
-        const aufgabe = durchgangVon(z)!.aufgaben[aktion.spieler]!;
+        const aufgabe = aktuelleAufgabe(z, aktion.spieler)!;
         if (!waehlbar(aufgabe).includes(aktion.wahl)) return fehler('wahl-ungueltig');
         if (!Number.isFinite(aktion.zeitMs) || aktion.zeitMs < 0) return fehler('zeit-ungueltig');
-        const antwort = {
-          wahl: aktion.wahl,
-          zeitMs: Math.round(aktion.zeitMs),
-          richtig: aktion.wahl === aufgabe.loesung,
-        };
-        return erfolg(mitAntwort(z, aktion.spieler, antwort));
+        const versuche = z.versuche[aktion.spieler] ?? [];
+        if (versuche.includes(aktion.wahl)) return fehler('schon-versucht');
+        const zeitMs = Math.min(Math.round(aktion.zeitMs), MERK_DIR_DAS.antwortMs);
+        if (aktion.wahl === aufgabe.loesung) {
+          const antwort = { wahl: aktion.wahl, zeitMs, richtig: true, fehler: versuche.length };
+          return erfolg(mitAntwort(z, aktion.spieler, antwort));
+        }
+        const falsch = [...versuche, aktion.wahl];
+        if (falsch.length < MERK_DIR_DAS.fehlerMax) {
+          // 5 s Strafe, das Symbol wird gesperrt, die Zeit läuft weiter.
+          return erfolg({
+            zustand: { ...z, versuche: { ...z.versuche, [aktion.spieler]: falsch } },
+          });
+        }
+        const verloren = { wahl: aktion.wahl, zeitMs, richtig: false, fehler: falsch.length };
+        return erfolg(mitAntwort(z, aktion.spieler, verloren));
       }
       case 'zeitAbgelaufen': {
         if (!offen(z).includes(aktion.spieler)) return fehler('nicht-offen');
-        return erfolg(mitAntwort(z, aktion.spieler, null));
+        if (z.schritt === 'wetten') {
+          // Ohne Eingabe keine Wette (SPEC 4.7).
+          return erfolg(weiter({ ...z, wetten: { ...z.wetten, [aktion.spieler]: null } }));
+        }
+        const fehlerBisher = (z.versuche[aktion.spieler] ?? []).length;
+        return erfolg(
+          mitAntwort(z, aktion.spieler, {
+            wahl: null,
+            zeitMs: MERK_DIR_DAS.antwortMs,
+            richtig: false,
+            fehler: fehlerBisher,
+          }),
+        );
       }
       case 'weiter': {
         if (z.schritt !== 'aufloesung') return fehler('falscher-schritt');
@@ -205,65 +279,81 @@ export const merkDirDas: Minispiel<MerkDirDasZustand, MerkDirDasAktion> = {
   },
 
   spielerEntfernt(z, spieler) {
+    if (z.schritt !== 'wetten' && z.schritt !== 'spielen') {
+      return { zustand: { ...z, teilnehmer: z.teilnehmer.filter((id) => id !== spieler) } };
+    }
     const ohne = <T>(r: Record<SpielerId, T>) =>
       Object.fromEntries(Object.entries(r).filter(([id]) => id !== spieler));
-    const durchgaenge = z.durchgaenge.map((d, i) =>
-      // Gewertete Durchgänge bleiben, wie sie sind.
-      i < z.aktuell || z.schritt !== 'spielen'
-        ? d
-        : { ...d, aufgaben: ohne(d.aufgaben), antworten: ohne(d.antworten) },
+    // Wetten auf den Gegangenen verfallen ohne Wertung.
+    const wetten = Object.fromEntries(
+      Object.entries(ohne(z.wetten)).map(([id, w]) => [id, w?.auf === spieler ? null : w]),
     );
-    const neu = { ...z, teilnehmer: z.teilnehmer.filter((id) => id !== spieler), durchgaenge };
-    return z.schritt === 'spielen' ? weiter(neu) : { zustand: neu };
+    return weiter({
+      ...z,
+      teilnehmer: z.teilnehmer.filter((id) => id !== spieler),
+      aufgaben: ohne(z.aufgaben),
+      antworten: ohne(z.antworten),
+      versuche: ohne(z.versuche),
+      wetten,
+    });
   },
 
   fertig: (z) => z.schritt === 'fertig',
 
   statistik(z) {
     const werte: Record<SpielerId, Record<string, number>> = {};
-    if (z.schritt === 'spielen') return werte;
-    for (const d of z.durchgaenge) {
-      for (const id of d.sieger ?? []) werte[id] = { skillSiege: (werte[id]?.skillSiege ?? 0) + 1 };
+    const e = z.ergebnis;
+    if (!e) return werte;
+    if (e.erste.length === 1) werte[e.erste[0]!] = { skillSiege: 1 };
+    for (const [id, wette] of Object.entries(z.wetten)) {
+      if (!wette || wette.einsatz === 0) continue;
+      werte[id] = { ...werte[id], einsatzSumme: wette.einsatz };
     }
     return werte;
   },
 
   oeffentlich(z) {
+    const vorbei = z.ergebnis !== null;
     return {
       schritt: z.schritt,
-      aktuell: z.aktuell,
       offen: offen(z),
-      durchgaenge: z.durchgaenge.map((d) => {
-        const gewertet = d.sieger !== null;
-        return {
-          // Die Lösung erst, wenn der Durchgang gewertet ist.
-          aufgaben: Object.fromEntries(
-            Object.entries(d.aufgaben).map(([id, a]) => [
-              id,
-              {
-                variante: a.variante,
-                vorher: a.vorher,
-                nachher: a.nachher,
-                optionen: a.optionen,
-                richtig: gewertet ? a.loesung : undefined,
-              },
-            ]),
-          ),
-          antworten: gewertet ? d.antworten : Object.keys(d.antworten),
-          sieger: d.sieger,
-        };
-      }),
-      chips: z.chips ?? undefined,
+      aufgaben: Object.fromEntries(
+        Object.entries(z.aufgaben).map(([id, liste]) => [
+          id,
+          liste.map((a, i) => ({
+            variante: a.variante,
+            vorher: a.vorher,
+            nachher: a.nachher,
+            optionen: a.optionen,
+            // Die Lösung erst nach der Auflösung (Lobby: alle haben dieselben Aufgaben).
+            richtig:
+              vorbei || (z.modus === 'einHandy' && i < aufgabenNummer(z, id))
+                ? a.loesung
+                : undefined,
+          })),
+        ]),
+      ),
+      versuche: z.versuche,
+      antworten: vorbei
+        ? z.antworten
+        : Object.fromEntries(Object.entries(z.antworten).map(([id, l]) => [id, l.length])),
+      // Wetten erst nach der Auflösung, unter anderem Namen (geheimer Schlüssel „wetten“).
+      ergebnis: z.ergebnis ? { ...z.ergebnis, gesetzt: z.wetten } : undefined,
     };
   },
 
-  privat: () => ({}),
+  privat: (z, spieler) => ({ eigeneWette: z.wetten[spieler] ?? null }),
 
-  zufallsAktion(z, _kontext, zufall) {
+  zufallsAktion(z, kontext, zufall) {
     const spieler = offen(z)[0];
     if (!spieler) return { typ: 'weiter' };
+    if (z.schritt === 'wetten') {
+      if (zufall.zahl() < 0.05) return { typ: 'zeitAbgelaufen', spieler };
+      const wette = zufallsWette(z.teilnehmer, kontext.chips[spieler] ?? 0, () => zufall.zahl());
+      return { typ: 'wette', spieler, ...wette };
+    }
     if (zufall.zahl() < 0.05) return { typ: 'zeitAbgelaufen', spieler };
-    const aufgabe = durchgangVon(z)!.aufgaben[spieler]!;
+    const aufgabe = aktuelleAufgabe(z, spieler)!;
     const r = zufall.zahl();
     const wahl =
       r < 0.6 ? aufgabe.loesung : r < 0.98 ? zufall.waehle(waehlbar(aufgabe)) : 'gibt-es-nicht';

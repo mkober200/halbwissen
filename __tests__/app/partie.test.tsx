@@ -4,9 +4,12 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react-n
 
 import { aktuellerSchritt, vetoUebrig } from '@/engine/partie';
 import { teilschritt, type FinaleZustand } from '@/games/finale/logic';
-import type { BuchstabensalatZustand } from '@/games/buchstabensalat/logic';
+import {
+  aktuelleAufgabe as salatAufgabe,
+  type BuchstabensalatZustand,
+} from '@/games/buchstabensalat/logic';
 import type { GlaubstDuMirZustand } from '@/games/glaubstDuMir/logic';
-import type { MerkDirDasZustand } from '@/games/merkDirDas/logic';
+import { aktuelleAufgabe, type MerkDirDasZustand } from '@/games/merkDirDas/logic';
 import type { ReaktionZustand } from '@/games/reaktion/logic';
 import type { WundertueteZustand } from '@/games/wundertuete/logic';
 import { MERK_DIR_DAS, REAKTION } from '@/engine/scoring';
@@ -219,6 +222,10 @@ async function schritt(): Promise<void> {
       return druecke('partie-weiter');
     }
     case 'buchstabensalat': {
+      if (name === 'wetten') {
+        await druecke('wette-ziel-s1');
+        return druecke('wette-abgeben');
+      }
       if (name !== 'spielen') return druecke('partie-weiter');
       if (screen.queryByTestId('bs-start')) return druecke('bs-start');
       if (screen.getByTestId('bs-rueckmeldung').props.children !== ' ')
@@ -226,7 +233,7 @@ async function schritt(): Promise<void> {
       // Die Steine in der Reihenfolge des gesuchten Worts antippen.
       const b = runde.zustand as BuchstabensalatZustand;
       const wer = aktuellerSchritt(z)!.offen[0]!;
-      const a = b.durchgaenge[b.aktuell]!.aufgaben[wer]!;
+      const a = salatAufgabe(b, wer)!;
       const frei = a.steine.map((_, i) => i);
       for (const buchstabe of a.wort) {
         const i = frei.findIndex((j) => a.steine[j] === buchstabe);
@@ -236,6 +243,10 @@ async function schritt(): Promise<void> {
       return;
     }
     case 'merkDirDas': {
+      if (name === 'wetten') {
+        await druecke('wette-ziel-s1');
+        return druecke('wette-abgeben');
+      }
       if (name !== 'spielen') return druecke('partie-weiter');
       if (screen.queryByTestId('md-start')) return druecke('md-start');
       if (screen.queryByTestId('md-ansehen'))
@@ -244,7 +255,7 @@ async function schritt(): Promise<void> {
       // Immer die richtige Lösung tippen.
       const m = runde.zustand as MerkDirDasZustand;
       const wer = aktuellerSchritt(z)!.offen[0]!;
-      const loesung = m.durchgaenge[m.aktuell]!.aufgaben[wer]!.loesung;
+      const loesung = aktuelleAufgabe(m, wer)!.loesung;
       return druecke(`md-symbol-${loesung}`);
     }
     case 'wundertuete':

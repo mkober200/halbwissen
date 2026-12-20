@@ -2,16 +2,19 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { BUCHSTABENSALAT } from '@/engine/scoring';
+import { BUCHSTABENSALAT, ZEITRENNEN } from '@/engine/scoring';
 import type { SpielerId } from '@/engine/typen';
 import {
   ChipDelta,
+  Reihum,
   type RundenProps,
   Spannung,
   spielerMitId,
   WeiterKnopf,
 } from '@/partie/ui/gemeinsam';
+import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
 import { RUECKMELDUNG_MS } from '@/partie/ui/Rueckmeldung';
+import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { Avatar } from '@/ui/Avatar';
 import { Knopf } from '@/ui/Knopf';
@@ -22,10 +25,12 @@ import { Timer } from '@/ui/Timer';
 import { abstand, kante, radius, TIPPFLAECHE_MIN } from '@/ui/tokens';
 import { useHaptik } from '@/ui/zugang';
 import {
+  aktuelleAufgabe,
   buchstabensalat,
   type BuchstabensalatAktion,
   type BuchstabensalatZustand,
   istLoesung,
+  wortNummer,
 } from '../logic';
 
 type Props = RundenProps<BuchstabensalatZustand, BuchstabensalatAktion>;
@@ -39,14 +44,30 @@ const jetzt = (): number =>
     : Date.now();
 
 /**
- * Buchstabensalat (SPEC 6.22, DECISIONS.md): Reihum hat jeder ein eigenes Wort. Erst das Handy
- * weitergeben und starten, dann die Steine in der richtigen Reihenfolge antippen.
+ * Buchstabensalat (SPEC 6.22, DECISIONS.md): Erst wettet jeder geheim, wer am schnellsten ist.
+ * Dann legt reihum jeder 3 eigene Wörter hintereinander: starten, die Steine in der richtigen
+ * Reihenfolge antippen.
  */
 export function BuchstabensalatRunde(props: Props) {
-  const { zustand: z } = props;
-  const am = buchstabensalat.schritt(z).offen[0];
+  const { zustand: z, spieler, pausiert, senden } = props;
+  const schritt = buchstabensalat.schritt(z);
+  const am = schritt.offen[0];
+  if (z.schritt === 'wetten' && am) {
+    return (
+      <Reihum
+        key={`bs-wette-${am}`}
+        spieler={spielerMitId(spieler, am)}
+        geheim
+        timerMs={schritt.timerMs}
+        pausiert={pausiert}
+        onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}
+      >
+        <Wetten {...props} wer={am} />
+      </Reihum>
+    );
+  }
   if (z.schritt === 'spielen' && am) {
-    return <Zug key={`bs-${z.aktuell}-${am}`} {...props} wer={am} />;
+    return <Zug key={`bs-${am}-${wortNummer(z, am)}`} {...props} wer={am} />;
   }
   if (z.schritt === 'aufloesung') {
     return (
@@ -58,6 +79,25 @@ export function BuchstabensalatRunde(props: Props) {
   return null;
 }
 
+function Wetten({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId }) {
+  const { t } = useTranslation();
+  const teilnehmer = z.teilnehmer.map((id) => spielerMitId(spieler, id));
+  const nameVon = (id: SpielerId | null) => (id ? spielerMitId(spieler, id).name : '');
+  return (
+    <SiegerwetteEingabe
+      spieler={teilnehmer}
+      chips={spielerMitId(spieler, wer).chips}
+      frage={t('buchstabensalat.wetteFrage')}
+      knopf={(wette) =>
+        wette.einsatz > 0 && wette.auf
+          ? t('buchstabensalat.setzenMit', { betrag: wette.einsatz, name: nameVon(wette.auf) })
+          : t('buchstabensalat.setzenOhne')
+      }
+      onAbgeben={(wette) => senden({ typ: 'wette', spieler: wer, ...wette })}
+    />
+  );
+}
+
 function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: SpielerId }) {
   const { t } = useTranslation();
   const { farben } = useTheme();
@@ -66,8 +106,8 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
   // Indizes der angetippten Steine, in Reihenfolge.
   const [gelegt, setGelegt] = useState<number[]>([]);
   const [ergebnis, setErgebnis] = useState<'richtig' | 'falsch' | null>(null);
-  const durchgang = z.durchgaenge[z.aktuell];
-  const aufgabe = durchgang?.aufgaben[wer];
+  const aufgabe = aktuelleAufgabe(z, wer);
+  const nummer = wortNummer(z, wer);
 
   // Stoppuhr ab dem Start; Pausen zählen nicht mit.
   const beginn = useRef(0);
@@ -89,7 +129,7 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
     [],
   );
 
-  if (!aufgabe || !durchgang) return null;
+  if (!aufgabe) return null;
   const s = spielerMitId(spieler, wer);
   const steine = aufgabe.steine;
 
@@ -99,17 +139,24 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
         <View style={styles.dran}>
           <Avatar wahl={s.avatar} groesse={56} stimmung="dran" />
           <Schrift art="titel" style={styles.flex}>
-            {t('buchstabensalat.bereit', { name: s.name })}
+            {nummer === 0
+              ? t('buchstabensalat.bereit', { name: s.name })
+              : t('buchstabensalat.naechstesWort')}
           </Schrift>
         </View>
         <Schrift art="etikett" gedaempft>
-          {t('buchstabensalat.durchgang', {
-            nummer: z.aktuell + 1,
-            anzahl: z.durchgaenge.length,
-            laenge: durchgang.laenge,
+          {t('buchstabensalat.wortNummer', {
+            nummer: nummer + 1,
+            anzahl: ZEITRENNEN.aufgaben,
+            laenge: steine.length,
           })}
         </Schrift>
-        <Schrift>{t('buchstabensalat.bereitText')}</Schrift>
+        {nummer === 0 ? (
+          <>
+            <Schrift>{t('buchstabensalat.bereitText')}</Schrift>
+            <Schrift art="textFett">{t('zeitrennen.chips')}</Schrift>
+          </>
+        ) : null}
         <Knopf
           titel={t('buchstabensalat.los', { name: s.name })}
           onPress={() => {
@@ -243,36 +290,46 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
 
 function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const { t } = useTranslation();
-  const chips = z.chips ?? {};
-  const reihe = [...z.teilnehmer].sort((a, b) => (chips[b] ?? 0) - (chips[a] ?? 0));
-  const sieger = reihe.filter((id) => (chips[id] ?? 0) > 0);
+  const e = z.ergebnis;
+  if (!e) return null;
+  const zeit = (id: SpielerId) => e.zeiten[id] ?? Number.POSITIVE_INFINITY;
+  const reihe = [...z.teilnehmer].sort((a, b) => zeit(a) - zeit(b));
   const sekunden = (ms: number) => (ms / 1000).toFixed(1).replace('.', ',');
   return (
     <View style={styles.block} testID="aufloesung">
       <Schrift art="ueberschrift" accessibilityRole="header">
-        {sieger.length > 0
+        {e.erste.length > 0
           ? t('buchstabensalat.schnellste', {
-              namen: sieger.map((id) => spielerMitId(spieler, id).name).join(', '),
+              namen: e.erste.map((id) => spielerMitId(spieler, id).name).join(', '),
             })
           : t('buchstabensalat.keiner')}
       </Schrift>
+      <GleichstandHinweis vorn={e.erste} spieler={spieler} />
       {reihe.map((id) => {
         const p = spielerMitId(spieler, id);
-        const teile = z.durchgaenge.map((d) => {
-          const a = d.antworten[id];
-          const gesucht = d.aufgaben[id]?.wort ?? '';
-          return a
-            ? t('buchstabensalat.geschafft', { wort: a.eingabe, sekunden: sekunden(a.zeitMs) })
-            : t('buchstabensalat.nichtGeschafft', { wort: gesucht });
-        });
+        const antworten = z.antworten[id] ?? [];
+        const gesamt = e.zeiten[id];
+        const teile: string[] = [];
+        if (e.platz[id] !== undefined) teile.push(t('zeitrennen.platz', { platz: e.platz[id] }));
+        teile.push(
+          gesamt === null || gesamt === undefined
+            ? t('buchstabensalat.nichtsGeschafft')
+            : t('buchstabensalat.gesamtZeit', {
+                sekunden: sekunden(gesamt),
+                geschafft: antworten.filter((a) => a !== null).length,
+                anzahl: ZEITRENNEN.aufgaben,
+              }),
+        );
+        const zuWette = wettText(t, spieler, z.wetten[id], e.erste);
+        if (zuWette) teile.push(zuWette);
         return (
           <SpielerZeile
             key={id}
             name={p.name}
             avatar={p.avatar}
             zusatz={teile.join(' · ')}
-            hinten={<ChipDelta betrag={chips[id] ?? 0} spieler={id} />}
-            hervorgehoben={(chips[id] ?? 0) > 0}
+            hinten={<ChipDelta betrag={e.chips[id] ?? 0} spieler={id} />}
+            hervorgehoben={e.erste.includes(id)}
           />
         );
       })}

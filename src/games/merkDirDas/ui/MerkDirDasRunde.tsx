@@ -2,17 +2,20 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { MERK_DIR_DAS } from '@/engine/scoring';
+import { MERK_DIR_DAS, ZEITRENNEN } from '@/engine/scoring';
 import type { SpielerId } from '@/engine/typen';
 import {
   ChipDelta,
+  Reihum,
   type RundenProps,
   Spannung,
   spielerMitId,
   useKurzerBildschirm,
   WeiterKnopf,
 } from '@/partie/ui/gemeinsam';
+import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
 import { RUECKMELDUNG_MS } from '@/partie/ui/Rueckmeldung';
+import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { Avatar } from '@/ui/Avatar';
 import { Knopf } from '@/ui/Knopf';
@@ -23,7 +26,9 @@ import { Timer } from '@/ui/Timer';
 import { abstand, kante, radius, TIPPFLAECHE_MIN } from '@/ui/tokens';
 import { useHaptik } from '@/ui/zugang';
 import {
+  aktuelleAufgabe,
   type Aufgabe,
+  aufgabenNummer,
   merkDirDas,
   type MerkDirDasAktion,
   type MerkDirDasZustand,
@@ -42,14 +47,30 @@ const jetzt = (): number =>
     : Date.now();
 
 /**
- * Merk dir das (SPEC 6.21, DECISIONS.md): Reihum hat jeder einen eigenen Durchgang. Erst das
- * Handy weitergeben und starten, dann 8 s ansehen, dann auf Zeit das Neue bzw. Fehlende tippen.
+ * Merk dir das (SPEC 6.21, DECISIONS.md): Erst wettet jeder geheim, wer am schnellsten ist. Dann
+ * hat reihum jeder einen eigenen Durchgang: Handy weitergeben und starten, 8 s ansehen, dann auf
+ * Zeit unten aus 4 Symbolen das Neue bzw. Fehlende tippen.
  */
 export function MerkDirDasRunde(props: Props) {
-  const { zustand: z } = props;
-  const am = merkDirDas.schritt(z).offen[0];
+  const { zustand: z, spieler, pausiert, senden } = props;
+  const schritt = merkDirDas.schritt(z);
+  const am = schritt.offen[0];
+  if (z.schritt === 'wetten' && am) {
+    return (
+      <Reihum
+        key={`md-wette-${am}`}
+        spieler={spielerMitId(spieler, am)}
+        geheim
+        timerMs={schritt.timerMs}
+        pausiert={pausiert}
+        onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}
+      >
+        <Wetten {...props} wer={am} />
+      </Reihum>
+    );
+  }
   if (z.schritt === 'spielen' && am) {
-    return <Zug key={`md-${z.aktuell}-${am}`} {...props} wer={am} />;
+    return <Zug key={`md-${am}-${aufgabenNummer(z, am)}`} {...props} wer={am} />;
   }
   if (z.schritt === 'aufloesung') {
     return (
@@ -61,6 +82,25 @@ export function MerkDirDasRunde(props: Props) {
   return null;
 }
 
+function Wetten({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId }) {
+  const { t } = useTranslation();
+  const teilnehmer = z.teilnehmer.map((id) => spielerMitId(spieler, id));
+  const nameVon = (id: SpielerId | null) => (id ? spielerMitId(spieler, id).name : '');
+  return (
+    <SiegerwetteEingabe
+      spieler={teilnehmer}
+      chips={spielerMitId(spieler, wer).chips}
+      frage={t('merkDirDas.wetteFrage')}
+      knopf={(wette) =>
+        wette.einsatz > 0 && wette.auf
+          ? t('merkDirDas.setzenMit', { betrag: wette.einsatz, name: nameVon(wette.auf) })
+          : t('merkDirDas.setzenOhne')
+      }
+      onAbgeben={(wette) => senden({ typ: 'wette', spieler: wer, ...wette })}
+    />
+  );
+}
+
 type Phase = 'bereit' | 'ansehen' | 'antworten';
 
 function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: SpielerId }) {
@@ -69,7 +109,8 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
   const haptik = useHaptik();
   const [phase, setPhase] = useState<Phase>('bereit');
   const [getippt, setGetippt] = useState<string | null>(null);
-  const aufgabe = z.durchgaenge[z.aktuell]?.aufgaben[wer];
+  const aufgabe = aktuelleAufgabe(z, wer);
+  const nummer = aufgabenNummer(z, wer);
   // Stoppuhr ab dem geänderten Bild; Pausen zählen nicht mit.
   const beginn = useRef(0);
   const pauseSeit = useRef<number | null>(null);
@@ -94,11 +135,18 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
   const s = spielerMitId(spieler, wer);
   if (!aufgabe) return null;
 
+  const versuche = z.versuche[wer] ?? [];
   const tippen = (id: string) => {
-    if (getippt !== null || pausiert) return;
+    if (getippt !== null || pausiert || versuche.includes(id)) return;
     const zeitMs = Math.max(0, Math.round(jetzt() - beginn.current));
+    const richtig = id === aufgabe.loesung;
+    haptik(richtig ? 'erfolg' : 'fehler');
+    if (!richtig && versuche.length + 1 < MERK_DIR_DAS.fehlerMax) {
+      // 5 s Strafe: Das Symbol wird rot und gesperrt, die Zeit läuft weiter.
+      senden({ typ: 'antwort', spieler: wer, wahl: id, zeitMs });
+      return;
+    }
     setGetippt(id);
-    haptik(id === aufgabe.loesung ? 'erfolg' : 'fehler');
     abgabe.current = setTimeout(
       () => senden({ typ: 'antwort', spieler: wer, wahl: id, zeitMs }),
       RUECKMELDUNG_MS,
@@ -117,12 +165,21 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
         <View style={styles.dran}>
           <Avatar wahl={s.avatar} groesse={56} stimmung="dran" />
           <Schrift art="titel" style={styles.flex}>
-            {t('merkDirDas.bereit', { name: s.name })}
+            {nummer === 0
+              ? t('merkDirDas.bereit', { name: s.name })
+              : t('merkDirDas.aufgabe', { nummer: nummer + 1, anzahl: ZEITRENNEN.aufgaben })}
           </Schrift>
         </View>
+        {nummer === 0 ? (
+          <Schrift art="textFett" testID="md-aufgabe">
+            {t('merkDirDas.aufgabe', { nummer: 1, anzahl: ZEITRENNEN.aufgaben })}
+          </Schrift>
+        ) : null}
         <Schrift>
           {aufgabe.variante === 'neu' ? t('merkDirDas.bereitNeu') : t('merkDirDas.bereitFehlt')}
         </Schrift>
+        {nummer === 0 ? <Schrift>{t('merkDirDas.gesamt')}</Schrift> : null}
+        <Schrift art="textFett">{t('zeitrennen.chips')}</Schrift>
         <Knopf
           titel={t('merkDirDas.los', { name: s.name })}
           onPress={() => setPhase('ansehen')}
@@ -166,16 +223,27 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
         >
           {getippt === aufgabe.loesung ? t('merkDirDas.richtig') : t('merkDirDas.falsch')}
         </Schrift>
+      ) : versuche.length > 0 ? (
+        <Schrift
+          art="textFett"
+          farbe={farben.falsch}
+          testID="md-strafe"
+          accessibilityLiveRegion="assertive"
+        >
+          {t('merkDirDas.strafe')}
+        </Schrift>
       ) : null}
-      {aufgabe.variante === 'neu' ? (
-        <Raster ids={aufgabe.nachher} onTippen={tippen} getippt={getippt} richtig={richtig} />
-      ) : (
-        <>
-          <Raster ids={aufgabe.nachher} klein />
-          <Schrift art="textFett">{t('merkDirDas.waehle')}</Schrift>
-          <Optionen aufgabe={aufgabe} onTippen={tippen} getippt={getippt} richtig={richtig} />
-        </>
-      )}
+      <Raster ids={aufgabe.nachher} klein />
+      <Schrift art="textFett">
+        {aufgabe.variante === 'neu' ? t('merkDirDas.waehleNeu') : t('merkDirDas.waehleFehlt')}
+      </Schrift>
+      <Optionen
+        aufgabe={aufgabe}
+        onTippen={tippen}
+        getippt={getippt}
+        richtig={richtig}
+        gesperrt={versuche}
+      />
     </View>
   );
 }
@@ -207,7 +275,7 @@ function Kopf({
   );
 }
 
-/** Die Symbole im Raster 4 × 3. Mit `onTippen` sind sie Knöpfe. */
+/** Die Symbole im Raster 4 × 4. Mit `onTippen` sind sie Knöpfe. */
 function Raster({
   ids,
   onTippen,
@@ -289,17 +357,19 @@ function SymbolKachel({
   );
 }
 
-/** Variante „Fehlt“: 4 Möglichkeiten, groß zum Tippen. */
+/** Unten: 4 Möglichkeiten, groß zum Tippen, eine davon fehlt bzw. ist neu. */
 function Optionen({
   aufgabe,
   onTippen,
   getippt,
   richtig,
+  gesperrt,
 }: {
   aufgabe: Aufgabe;
   onTippen: (id: string) => void;
   getippt: string | null;
   richtig: string | null;
+  gesperrt: readonly string[];
 }) {
   return (
     <View style={styles.optionen}>
@@ -319,40 +389,42 @@ function Optionen({
 
 function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const { t } = useTranslation();
-  const d = z.durchgaenge[z.durchgaenge.length - 1];
-  if (!d) return null;
-  const chips = z.chips ?? {};
-  const zeit = (id: SpielerId) => {
-    const a = d.antworten[id];
-    return a?.richtig ? a.zeitMs : Number.POSITIVE_INFINITY;
-  };
+  const e = z.ergebnis;
+  if (!e) return null;
+  const zeit = (id: SpielerId) => e.zeiten[id] ?? Number.POSITIVE_INFINITY;
   const reihe = [...z.teilnehmer].sort((a, b) => zeit(a) - zeit(b));
-  const sieger = d.sieger?.[0];
+  const namen = e.erste.map((id) => spielerMitId(spieler, id).name).join(', ');
   return (
     <View style={styles.block} testID="aufloesung">
       <Schrift art="ueberschrift" accessibilityRole="header">
-        {sieger
-          ? t('merkDirDas.schnellster', { name: spielerMitId(spieler, sieger).name })
-          : t('merkDirDas.keiner')}
+        {e.erste.length > 0 ? t('merkDirDas.schnellster', { name: namen }) : t('merkDirDas.keiner')}
       </Schrift>
+      <GleichstandHinweis vorn={e.erste} spieler={spieler} />
       {reihe.map((id) => {
         const p = spielerMitId(spieler, id);
-        const a = d.antworten[id];
-        const zusatz = !a
-          ? t('merkDirDas.keineEingabe')
-          : a.richtig
-            ? t('merkDirDas.richtigZeit', {
-                sekunden: (a.zeitMs / 1000).toFixed(2).replace('.', ','),
-              })
-            : t('merkDirDas.falschGetippt');
+        const antworten = z.antworten[id] ?? [];
+        const richtig = antworten.filter((a) => a.richtig).length;
+        const gesamt = e.zeiten[id];
+        const teile = [
+          gesamt === null || gesamt === undefined
+            ? t('merkDirDas.nichtsRichtig')
+            : t('merkDirDas.gesamtZeit', {
+                sekunden: (gesamt / 1000).toFixed(1).replace('.', ','),
+                richtig,
+                anzahl: ZEITRENNEN.aufgaben,
+              }),
+        ];
+        if (e.platz[id] !== undefined) teile.unshift(t('zeitrennen.platz', { platz: e.platz[id] }));
+        const zuWette = wettText(t, spieler, z.wetten[id], e.erste);
+        if (zuWette) teile.push(zuWette);
         return (
           <SpielerZeile
             key={id}
             name={p.name}
             avatar={p.avatar}
-            zusatz={zusatz}
-            hinten={<ChipDelta betrag={chips[id] ?? 0} spieler={id} />}
-            hervorgehoben={id === sieger}
+            zusatz={teile.join(' · ')}
+            hinten={<ChipDelta betrag={e.chips[id] ?? 0} spieler={id} />}
+            hervorgehoben={e.erste.includes(id)}
           />
         );
       })}

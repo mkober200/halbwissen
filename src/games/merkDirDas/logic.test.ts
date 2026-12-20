@@ -5,33 +5,56 @@ import type { BasisAktion } from '../../engine/minispiel';
 import { kontext, ok, spielerListe, spieleRunde } from '../../engine/testhilfen';
 import { Zufall } from '../../engine/zufall';
 import {
+  aktuelleAufgabe,
+  aufgabenNummer,
+  gesamtzeit,
   merkDirDas,
   type MerkDirDasAktion,
   type MerkDirDasZustand,
   neueAufgabe,
-  schnellste,
   SYMBOLE,
   waehlbar,
 } from './logic';
 
 type Aktion = MerkDirDasAktion | BasisAktion;
 const spieler = spielerListe(3);
-const start = (modus: 'einHandy' | 'lobby' = 'einHandy', seed = 1): MerkDirDasZustand =>
+const k = kontext(spieler);
+const mitWetten = (modus: 'einHandy' | 'lobby' = 'einHandy', seed = 1): MerkDirDasZustand =>
   merkDirDas.start({ spieler, modus }, [], new Zufall(seed));
+const ohneWette = (id: string): Aktion => ({ typ: 'wette', spieler: id, auf: null, einsatz: 0 });
+/** Start, alle wetten nicht: es geht direkt ans Spielen. */
+const start = (modus: 'einHandy' | 'lobby' = 'einHandy', seed = 1): MerkDirDasZustand =>
+  spieleRunde(
+    merkDirDas,
+    mitWetten(modus, seed),
+    spieler,
+    spieler.map((s) => ohneWette(s.id)),
+  ).zustand;
 
-const aufgabe = (z: MerkDirDasZustand, id: string) => z.durchgaenge[z.aktuell]!.aufgaben[id]!;
+const tu = (z: MerkDirDasZustand, a: Aktion) => ok(merkDirDas.reduce(z, a, k)).zustand;
 const richtig = (z: MerkDirDasZustand, id: string, zeitMs: number): Aktion => ({
   typ: 'antwort',
   spieler: id,
-  wahl: aufgabe(z, id).loesung,
+  wahl: aktuelleAufgabe(z, id)!.loesung,
   zeitMs,
 });
-const falsch = (z: MerkDirDasZustand, id: string): Aktion => ({
-  typ: 'antwort',
-  spieler: id,
-  wahl: waehlbar(aufgabe(z, id)).find((s) => s !== aufgabe(z, id).loesung)!,
-  zeitMs: 100,
-});
+const falsch = (z: MerkDirDasZustand, id: string): Aktion => {
+  const a = aktuelleAufgabe(z, id)!;
+  const schon = z.versuche[id] ?? [];
+  return {
+    typ: 'antwort',
+    spieler: id,
+    wahl: waehlbar(a).find((s) => s !== a.loesung && !schon.includes(s))!,
+    zeitMs: 100,
+  };
+};
+/** Spielt die 3 Aufgaben eines Spielers mit den angegebenen Zeiten (null = Zeit abgelaufen). */
+function dreiAufgaben(z: MerkDirDasZustand, id: string, zeiten: (number | null)[]) {
+  for (const t of zeiten) {
+    z = tu(z, t === null ? { typ: 'zeitAbgelaufen', spieler: id } : richtig(z, id, t));
+  }
+  return z;
+}
 
 describe('Merk dir das (SPEC 6.21, DECISIONS.md)', () => {
   it('hat ein Symbol-Set mit eindeutigen IDs, Symbolen und Namen', () => {
@@ -47,137 +70,203 @@ describe('Merk dir das (SPEC 6.21, DECISIONS.md)', () => {
     expect(geladen.sort()).toEqual(SYMBOLE.map((s) => s.symbol).sort());
   });
 
-  it('„Neu“: 12 gemischte Symbole, genau eines ausgetauscht, das ist die Lösung', () => {
+  it('„Neu“: 16 Symbole, genau eines ausgetauscht, unten 4 Möglichkeiten mit dem neuen', () => {
     const zufall = new Zufall(5);
     for (let i = 0; i < 200; i += 1) {
       const a = neueAufgabe('neu', zufall);
-      expect(a.vorher).toHaveLength(12);
-      expect(a.nachher).toHaveLength(12);
-      expect(new Set(a.vorher).size).toBe(12);
-      const neu = a.nachher.filter((id) => !a.vorher.includes(id));
-      expect(neu).toEqual([a.loesung]);
-      expect(a.optionen).toEqual([]);
+      expect(a.vorher).toHaveLength(16);
+      expect(a.nachher).toHaveLength(16);
+      expect(new Set(a.vorher).size).toBe(16);
+      expect(a.nachher.filter((id) => !a.vorher.includes(id))).toEqual([a.loesung]);
+      expect(a.optionen).toHaveLength(4);
+      expect(new Set(a.optionen).size).toBe(4);
+      // Alle 4 stehen im neuen Bild, nur eines davon war vorher nicht da.
+      for (const id of a.optionen) expect(a.nachher).toContain(id);
+      expect(a.optionen.filter((id) => !a.vorher.includes(id))).toEqual([a.loesung]);
+      expect(waehlbar(a)).toEqual(a.optionen);
     }
   });
 
-  it('„Fehlt“: 11 Symbole, 4 Möglichkeiten, genau eine fehlt wirklich', () => {
+  it('„Fehlt“: 15 Symbole, 4 Möglichkeiten, genau eine fehlt wirklich', () => {
     const zufall = new Zufall(6);
     for (let i = 0; i < 200; i += 1) {
       const a = neueAufgabe('fehlt', zufall);
-      expect(a.nachher).toHaveLength(11);
+      expect(a.vorher).toHaveLength(16);
+      expect(a.nachher).toHaveLength(15);
       expect(a.vorher.filter((id) => !a.nachher.includes(id))).toEqual([a.loesung]);
       expect(a.optionen).toHaveLength(4);
-      expect(a.optionen).toContain(a.loesung);
       expect(a.optionen.filter((id) => !a.nachher.includes(id))).toEqual([a.loesung]);
     }
   });
 
-  it('gibt im Ein-Handy-Modus jedem eine eigene Aufgabe derselben Variante', () => {
-    for (let seed = 1; seed < 30; seed += 1) {
-      const z = start('einHandy', seed);
-      expect(z.durchgaenge).toHaveLength(1);
-      const aufgaben = Object.values(z.durchgaenge[0]!.aufgaben);
-      expect(aufgaben).toHaveLength(3);
-      expect(new Set(aufgaben.map((a) => a.variante)).size).toBe(1);
-      expect(new Set(aufgaben.map((a) => a.vorher.join())).size).toBe(3);
+  it('beginnt mit geheimen Siegerwetten, danach wird gespielt', () => {
+    let z = mitWetten();
+    expect(merkDirDas.schritt(z)).toMatchObject({ name: 'wetten', geheim: true });
+    expect(merkDirDas.schritt(z).offen).toEqual(['s1', 's2', 's3']);
+    expect(merkDirDas.reduce(z, richtig(z, 's1', 10), k).ok).toBe(false);
+    expect(
+      merkDirDas.reduce(z, { typ: 'wette', spieler: 's1', auf: 'sx', einsatz: 50 }, k).ok,
+    ).toBe(false);
+    z = tu(z, { typ: 'wette', spieler: 's1', auf: 's2', einsatz: 100 });
+    z = tu(z, { typ: 'zeitAbgelaufen', spieler: 's2' });
+    expect(JSON.stringify(merkDirDas.oeffentlich(z))).not.toContain('"wetten":');
+    expect(merkDirDas.privat(z, 's1')).toEqual({ eigeneWette: { auf: 's2', einsatz: 100 } });
+    z = tu(z, ohneWette('s3'));
+    expect(merkDirDas.schritt(z).name).toBe('spielen');
+  });
+
+  it('Ein Handy: jeder spielt seine 3 Aufgaben hintereinander, gleiche Varianten', () => {
+    for (let seed = 1; seed < 20; seed += 1) {
+      const z = mitWetten('einHandy', seed);
+      const listen = Object.values(z.aufgaben);
+      expect(listen).toHaveLength(3);
+      for (const l of listen) expect(l).toHaveLength(3);
+      for (let i = 0; i < 3; i += 1) {
+        expect(new Set(listen.map((l) => l[i]!.variante)).size).toBe(1);
+        expect(new Set(listen.map((l) => l[i]!.vorher.join())).size).toBe(3);
+      }
     }
-  });
-
-  it('spielt in der Lobby 3 Durchgänge mit derselben Aufgabe für alle', () => {
-    const z = start('lobby');
-    expect(z.durchgaenge).toHaveLength(3);
-    for (const d of z.durchgaenge) expect(new Set(Object.values(d.aufgaben)).size).toBe(1);
-  });
-
-  it('Ein Handy: nur der Schnellste mit richtiger Lösung bekommt +100', () => {
     let z = start();
-    const [a, b, c] = ['s1', 's2', 's3'];
-    z = spieleRunde(merkDirDas, z, spieler, [richtig(z, a!, 2500)]).zustand;
+    expect(merkDirDas.schritt(z).offen).toEqual(['s1']);
+    z = tu(z, richtig(z, 's1', 1000));
+    expect(merkDirDas.schritt(z).offen).toEqual(['s1']);
+    expect(aufgabenNummer(z, 's1')).toBe(1);
+    z = dreiAufgaben(z, 's1', [1000, 1000]);
+    expect(merkDirDas.schritt(z).offen).toEqual(['s2']);
+  });
+
+  it('Lobby: alle spielen dieselben Aufgaben im Gleichschritt', () => {
+    let z = start('lobby');
+    expect(z.aufgaben.s1).toBe(z.aufgaben.s2);
+    expect(merkDirDas.schritt(z).offen).toEqual(['s1', 's2', 's3']);
+    z = tu(z, richtig(z, 's1', 900));
     expect(merkDirDas.schritt(z).offen).toEqual(['s2', 's3']);
-    // Falsch ist raus, auch wenn es schneller war.
-    const { zustand, chips } = spieleRunde(merkDirDas, z, spieler, [
-      falsch(z, b!),
-      richtig(z, c!, 1800),
+    z = tu(z, richtig(z, 's2', 900));
+    z = tu(z, { typ: 'zeitAbgelaufen', spieler: 's3' });
+    expect(merkDirDas.schritt(z).offen).toEqual(['s1', 's2', 's3']);
+  });
+
+  it('falscher Tipp: 5 s Strafe und weiter; beim 2. ist die Aufgabe verloren', () => {
+    let z = start();
+    z = tu(z, falsch(z, 's1'));
+    expect(z.versuche.s1).toHaveLength(1);
+    expect(aufgabenNummer(z, 's1')).toBe(0);
+    // Dasselbe Symbol zweimal geht nicht.
+    expect(
+      merkDirDas.reduce(z, { ...falsch(z, 's1'), wahl: z.versuche.s1![0]! } as Aktion, k).ok,
+    ).toBe(false);
+    z = tu(z, richtig(z, 's1', 4000));
+    expect(z.antworten.s1).toEqual([
+      { wahl: z.aufgaben.s1![0]!.loesung, zeitMs: 4000, richtig: true, fehler: 1 },
     ]);
-    expect(zustand.schritt).toBe('aufloesung');
-    expect(chips).toEqual({ s3: 100 });
-    expect(merkDirDas.statistik(zustand)).toEqual({ s3: { skillSiege: 1 } });
-    const fertig = spieleRunde(merkDirDas, zustand, spieler, [{ typ: 'weiter' }]).zustand;
+    expect(z.versuche.s1).toEqual([]);
+    z = tu(z, falsch(z, 's1'));
+    z = tu(z, falsch(z, 's1'));
+    expect(z.antworten.s1![1]).toMatchObject({ richtig: false, fehler: 2 });
+    expect(aufgabenNummer(z, 's1')).toBe(2);
+    // Ein Fehler, dann Zeit abgelaufen: 15 s + 5 s.
+    z = tu(z, falsch(z, 's1'));
+    z = tu(z, { typ: 'zeitAbgelaufen', spieler: 's1' });
+    expect(z.antworten.s1![2]).toEqual({ wahl: null, zeitMs: 15000, richtig: false, fehler: 1 });
+    // 4 + 5 | 15 + 10 | 15 + 5
+    expect(gesamtzeit(z.antworten.s1!)).toBe(54000);
+  });
+
+  it('zählt die Gesamtzeit: verloren oder zu spät 15 s, dazu 5 s pro Fehler; ganz ohne Treffer keine Zeit', () => {
+    expect(
+      gesamtzeit([
+        { wahl: 'a', zeitMs: 2000, richtig: true, fehler: 0 },
+        { wahl: 'b', zeitMs: 3000, richtig: false, fehler: 2 },
+        { wahl: null, zeitMs: 15000, richtig: false, fehler: 0 },
+      ]),
+    ).toBe(42000);
+    const weg = { wahl: null, zeitMs: 15000, richtig: false, fehler: 0 };
+    expect(gesamtzeit([weg, weg, weg])).toBe(null);
+  });
+
+  it('Plätze nach Gesamtzeit +100, +75, Wetten: richtig doppelt, falsch weg', () => {
+    let z = spieleRunde(merkDirDas, mitWetten(), spieler, [
+      { typ: 'wette', spieler: 's1', auf: 's3', einsatz: 100 },
+      { typ: 'wette', spieler: 's2', auf: 's1', einsatz: 50 },
+      { typ: 'wette', spieler: 's3', auf: 's3', einsatz: 200 },
+    ]).zustand;
+    z = dreiAufgaben(z, 's1', [2000, 3000, 4000]);
+    z = dreiAufgaben(z, 's2', [null, null, null]);
+    z = dreiAufgaben(z, 's3', [1500, 2000, 2500]);
+    expect(z.schritt).toBe('aufloesung');
+    expect(z.ergebnis).toMatchObject({
+      zeiten: { s1: 9000, s2: null, s3: 6000 },
+      erste: ['s3'],
+      platz: { s1: 2, s3: 1 },
+      chips: { s1: 175, s2: -50, s3: 300 },
+    });
+    expect(merkDirDas.oeffentlich(z)).toMatchObject({ ergebnis: { gesetzt: z.wetten } });
+    expect(merkDirDas.statistik(z)).toEqual({
+      s1: { einsatzSumme: 100 },
+      s2: { einsatzSumme: 50 },
+      s3: { skillSiege: 1, einsatzSumme: 200 },
+    });
+    const fertig = tu(z, { typ: 'weiter' });
     expect(merkDirDas.fertig(fertig)).toBe(true);
   });
 
-  it('gibt bei gleicher Zeit an der Spitze keinem den Bonus', () => {
-    expect(
-      schnellste({
-        a: { wahl: 'x', zeitMs: 900, richtig: true },
-        b: { wahl: 'x', zeitMs: 900, richtig: true },
-        c: { wahl: 'y', zeitMs: 1500, richtig: true },
-      }),
-    ).toEqual([]);
-    expect(schnellste({ a: null, b: { wahl: 'x', zeitMs: 1, richtig: false } })).toEqual([]);
+  it('Gleichstand vorn: beide den halben Bonus, Wetten auf die Gleichen zurück', () => {
+    let z = spieleRunde(merkDirDas, mitWetten(), spieler, [
+      { typ: 'wette', spieler: 's1', auf: 's1', einsatz: 100 },
+      { typ: 'wette', spieler: 's2', auf: 's3', einsatz: 50 },
+      ohneWette('s3'),
+    ]).zustand;
+    z = dreiAufgaben(z, 's1', [1000, 1000, 1000]);
+    z = dreiAufgaben(z, 's2', [1500, 1500, 0]);
+    z = dreiAufgaben(z, 's3', [5000, 5000, 5000]);
+    expect(z.ergebnis).toMatchObject({ erste: ['s1', 's2'], platz: { s1: 1, s2: 1, s3: 3 } });
+    // s1: 50 Bonus, Wette zurück; s2: 50 Bonus, Wette auf s3 (50) verloren; s3: Platz 3.
+    expect(z.ergebnis!.chips).toEqual({ s1: 50, s2: 0, s3: 50 });
   });
 
-  it('wertet keine Eingabe wie falsch: niemand richtig heißt keine Chips', () => {
-    const z = start();
-    const { zustand, chips } = spieleRunde(
-      merkDirDas,
-      z,
-      spieler,
-      spieler.map((s) => ({ typ: 'zeitAbgelaufen', spieler: s.id }) as Aktion),
-    );
-    expect(zustand.schritt).toBe('aufloesung');
-    expect(chips).toEqual({});
-  });
-
-  it('Lobby: pro Durchgang der Schnellste +100', () => {
-    let z = start('lobby');
-    let summe: Record<string, number> = {};
-    for (let i = 0; i < 3; i += 1) {
-      const e = spieleRunde(merkDirDas, z, spieler, [
-        richtig(z, 's1', 1000 + i),
-        richtig(z, 's2', 1500 - i * 400),
-        falsch(z, 's3'),
-      ]);
-      z = e.zustand;
-      summe = { ...summe, ...Object.fromEntries(Object.entries(e.chips)) };
-    }
+  it('niemand trifft: keine Chips', () => {
+    let z = start();
+    for (const s of spieler) z = dreiAufgaben(z, s.id, [null, null, null]);
     expect(z.schritt).toBe('aufloesung');
-    expect(z.chips).toEqual({ s1: 200, s2: 100 });
+    expect(z.ergebnis!.chips).toEqual({});
   });
 
-  it('lehnt Symbole ab, die man gar nicht antippen kann, und ungültige Zeiten', () => {
+  it('lehnt Symbole ab, die nicht unter den 4 Möglichkeiten stehen, und ungültige Zeiten', () => {
     const z = start();
-    const k = kontext(spieler);
     expect(
       merkDirDas.reduce(z, { typ: 'antwort', spieler: 's1', wahl: 'md-999', zeitMs: 10 }, k).ok,
+    ).toBe(false);
+    const a = aktuelleAufgabe(z, 's1')!;
+    const nurOben = a.nachher.find((id) => !a.optionen.includes(id))!;
+    expect(
+      merkDirDas.reduce(z, { typ: 'antwort', spieler: 's1', wahl: nurOben, zeitMs: 10 }, k).ok,
     ).toBe(false);
     expect(merkDirDas.reduce(z, { ...richtig(z, 's1', 10), zeitMs: -1 } as Aktion, k).ok).toBe(
       false,
     );
-    const nach = ok(merkDirDas.reduce(z, richtig(z, 's1', 10), k)).zustand;
-    expect(merkDirDas.reduce(nach, richtig(z, 's1', 10), k).ok).toBe(false);
+    expect(merkDirDas.reduce(z, richtig(z, 's2', 10), k).ok).toBe(false);
   });
 
-  it('zeigt die Lösung nie unter dem geheimen Schlüssel, nach der Wertung als „richtig“', () => {
+  it('zeigt die Lösung nie unter dem geheimen Schlüssel', () => {
     let z = start();
-    expect(JSON.stringify(merkDirDas.oeffentlich(z))).not.toContain('"loesung"');
-    expect(JSON.stringify(merkDirDas.oeffentlich(z))).not.toContain('"richtig":"');
-    z = spieleRunde(merkDirDas, z, spieler, [
-      richtig(z, 's1', 900),
-      richtig(z, 's2', 950),
-      richtig(z, 's3', 990),
-    ]).zustand;
-    const oeffentlich = JSON.stringify(merkDirDas.oeffentlich(z));
-    expect(oeffentlich).not.toContain('"loesung"');
-    expect(oeffentlich).toContain(`"richtig":"${aufgabe(z, 's1').loesung}"`);
+    const vorher = JSON.stringify(merkDirDas.oeffentlich(z));
+    expect(vorher).not.toContain('"loesung"');
+    expect(vorher).not.toContain('"richtig":"');
+    z = tu(z, richtig(z, 's1', 900));
+    const danach = JSON.stringify(merkDirDas.oeffentlich(z));
+    expect(danach).not.toContain('"loesung"');
+    // Die eigene, schon gespielte Aufgabe darf ihre Lösung zeigen, die nächste nicht.
+    expect(danach).toContain(`"richtig":"${z.aufgaben.s1![0]!.loesung}"`);
+    expect(danach).not.toContain(`"richtig":"${z.aufgaben.s1![1]!.loesung}"`);
   });
 
   it('lässt einen entfernten Spieler weg und macht weiter', () => {
     let z = start();
-    z = spieleRunde(merkDirDas, z, spieler, [richtig(z, 's1', 900), richtig(z, 's2', 950)]).zustand;
-    const { zustand, chips } = merkDirDas.spielerEntfernt(z, 's3', kontext(spieler));
+    z = dreiAufgaben(z, 's1', [900, 900, 900]);
+    z = dreiAufgaben(z, 's2', [950, 950, 950]);
+    const { zustand, chips } = merkDirDas.spielerEntfernt(z, 's3', k);
     expect(zustand.schritt).toBe('aufloesung');
-    expect(chips).toEqual({ s1: 100 });
+    expect(chips).toEqual({ s1: 100, s2: 75 });
   });
 
   it('läuft mit Zufallsaktionen von Bots immer bis zum Ende', () => {
@@ -189,7 +278,7 @@ describe('Merk dir das (SPEC 6.21, DECISIONS.md)', () => {
         [],
         zufall,
       );
-      for (let i = 0; i < 300 && !merkDirDas.fertig(z); i += 1) {
+      for (let i = 0; i < 2000 && !merkDirDas.fertig(z); i += 1) {
         const e = merkDirDas.reduce(
           z,
           merkDirDas.zufallsAktion(z, kontext(leute), zufall),

@@ -149,32 +149,36 @@ export const REAKTION = {
   tippenBisMs: 3_000,
 } as const;
 
+/**
+ * Zeitrennen über 3 Aufgaben (Merk dir das, Buchstabensalat; DECISIONS.md „Merk dir das und
+ * Buchstabensalat: 3 Aufgaben, Gesamtzeit“). Bonus nach Platz der Gesamtzeit, Platz 1 bis 5.
+ * Gleichstand: Der Bonus des Platzes wird geteilt (abgerundet auf 5).
+ */
+export const ZEITRENNEN = {
+  plaetze: [100, 75, 50, 20, 20],
+  aufgaben: 3,
+} as const;
+
 /** Merk dir das (SPEC 6.21, DECISIONS.md „Merk dir das: Ablauf und Sonderfälle“). Zeiten in ms. */
 export const MERK_DIR_DAS = {
-  /** Der Schnellste mit richtiger Lösung (Ein Handy: insgesamt, Lobby: pro Durchgang). */
-  schnellsterBonus: 100,
-  /** Symbole im Raster 4 × 3. */
-  symbole: 12,
-  /** Möglichkeiten in der Variante „Fehlt“. */
+  /** Symbole im Raster 4 × 4. */
+  symbole: 16,
+  /** Möglichkeiten unten, eine davon fehlt bzw. ist neu. */
   optionen: 4,
   /** So lange sind die Symbole zu sehen. */
   ansehenMs: 8_000,
-  /** So lange hat man danach Zeit zum Tippen. */
+  /** So lange hat man danach Zeit zum Tippen; verloren oder zu spät zählt mit dieser Zeit. */
   antwortMs: 15_000,
-  /** Durchgänge in der Lobby (Ein Handy: einer pro Spieler). */
-  lobbyDurchgaenge: 3,
+  /** Strafzeit pro falschem Tipp; man darf weitertippen. */
+  strafeMs: 5_000,
+  /** Beim so vielten falschen Tipp ist die Aufgabe verloren. */
+  fehlerMax: 2,
 } as const;
 
 /** Buchstabensalat (SPEC 6.22, DECISIONS.md „Buchstabensalat: Ablauf und Sonderfälle“). */
 export const BUCHSTABENSALAT = {
-  /** Pro Durchgang der Schnellste mit einem gültigen Wort. */
-  schnellsterBonus: 60,
-  /** So lange hat man für ein Wort Zeit (ms). */
+  /** So lange hat man für ein Wort Zeit (ms); nicht geschafft zählt mit dieser Zeit. */
   zeitMs: 30_000,
-  /** Ein Handy: Wortlänge je Durchgang, bis 6 Spieler zwei Durchgänge, ab 7 einer (SPEC 6.22). */
-  einHandyLaengen: [5, 6],
-  einHandyLaengenViele: [6],
-  einHandyVieleAb: 7,
-  /** Lobby: 5 Wörter mit steigender Länge. */
-  lobbyLaengen: [4, 5, 6, 7, 8],
+  /** Die 3 Wörter hintereinander, mit steigender Länge (Ein Handy und Lobby). */
+  laengen: [4, 5, 6],
 } as const;
