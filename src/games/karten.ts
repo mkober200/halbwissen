@@ -35,5 +35,6 @@ export const KARTEN = {
   buchstabensalat: schluesselFuer('buchstabensalat'),
   ruhigeHand: schluesselFuer('ruhigeHand'),
   zeitstrahl: schluesselFuer('zeitstrahl'),
+  summen: schluesselFuer('summen'),
   finale: schluesselFuer('finale'),
 } as const satisfies Record<RundenId, KartenSchluessel>;

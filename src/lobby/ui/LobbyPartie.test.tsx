@@ -58,7 +58,7 @@ describe('Partie auf dem eigenen Handy', () => {
         expect(screen.getByTestId('mein-zug')).toBeOnTheScreen();
       }
     });
-  });
+  }, 30_000); // Zeigt jede Lage einer ganzen Partie, dauert unter Last länger als 5 s.
 
   it('zeigt als Host jede Lage, mit „Weiter“ in den Auflösungen', async () => {
     const sichten = await sammleSichten('host', 11);

@@ -110,6 +110,7 @@ describe('Inhalte ziehen (SPEC 17.7)', () => {
         hoeherOderTiefer: [],
         finale: [e('fin-1')],
         zeitstrahl: [],
+        summen: [],
       },
       {},
       'standard',

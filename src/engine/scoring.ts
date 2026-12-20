@@ -215,3 +215,21 @@ export const ZEITSTRAHL = {
   /** Lobby: höchstens so viele gemeinsame Ereignisse (3 Minuten bei 20 s). */
   zuegeLobby: 9,
 } as const;
+
+/** Summen (SPEC 6.18, DECISIONS.md „Summen: Ablauf und Sonderfälle“). */
+export const SUMMEN = {
+  /** Wer den Song zuerst errät. */
+  rater: 100,
+  /** Der Summer, wenn sein Song erraten wurde. */
+  summer: 100,
+  /** Höchstens so viele Summer pro Auftritt. */
+  summerMax: 3,
+  /** Vorschläge zur Wahl; „Neue Vorschläge“ geht einmal. */
+  vorschlaege: 2,
+  /** Zeit zum Wählen des Songs. */
+  waehlenMs: 20_000,
+  /** Zeit zum Summen. */
+  summenMs: 20_000,
+  /** Danach so lange Zeit, um anzutippen, wer es erraten hat. */
+  werMs: 30_000,
+} as const;

@@ -15,6 +15,7 @@ import { schaetzWette } from './schaetzWette/logic';
 import { werVonUns } from './werVonUns/logic';
 import { wundertuete } from './wundertuete/logic';
 import { ruhigeHand } from './ruhigeHand/logic';
+import { summen } from './summen/logic';
 import { zeitstrahl } from './zeitstrahl/logic';
 
 /** Minispiel ohne festgelegte Typen, für die Engine, die alle gleich behandelt. */
@@ -36,6 +37,7 @@ export const MINISPIELE: Readonly<Record<SpielId, BeliebigesMinispiel>> = {
   buchstabensalat,
   ruhigeHand,
   zeitstrahl,
+  summen,
 };
 
 export const SPIEL_IDS = Object.keys(MINISPIELE) as SpielId[];

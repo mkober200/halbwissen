@@ -36,7 +36,8 @@ export type SpielId =
   | 'merkDirDas'
   | 'buchstabensalat'
   | 'ruhigeHand'
-  | 'zeitstrahl';
+  | 'zeitstrahl'
+  | 'summen';
 
 /** Chip-Änderungen einer Aktion, pro Spieler (positiv oder negativ). */
 export type ChipAenderung = Readonly<Record<SpielerId, number>>;

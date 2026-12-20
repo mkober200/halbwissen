@@ -307,6 +307,14 @@
       "schritt2": "Geheim beliebig viele Chips setzen.",
       "schritt3": "Frage beantworten.",
       "chips": "Richtig: Einsatz verdoppelt. Falsch: Einsatz weg."
+    },
+    "summen": {
+      "name": "Summen",
+      "prinzip": "Summ den Song, die anderen raten.",
+      "schritt1": "Der Summer sieht geheim 2 Songs und wählt einen, den er kennt.",
+      "schritt2": "20 Sekunden summen, keine Worte.",
+      "schritt3": "Wer den Titel errät, ruft ihn. Bis zu 3 Summer nacheinander.",
+      "chips": "Erster richtiger Rater +100, Summer +100, wenn erraten."
     }
   },
   "avatar": {
@@ -1000,5 +1008,24 @@
     "richtigeAntwort": "Richtige Antwort",
     "deinTipp": "Dein Tipp",
     "gewaehlt": "{{name}} hat „{{antwort}}“ gewählt."
+  },
+  "summen": {
+    "summerVon": "Summer {{nummer}} von {{anzahl}}",
+    "waehlen": "Such dir einen Song aus, den du summen kannst.",
+    "waehlenText": "Die anderen dürfen nicht hinschauen. Danach hast du 20 Sekunden zum Summen.",
+    "vorschlagA11y": "{{titel}} von {{interpret}}",
+    "neue": "Neue Vorschläge",
+    "summ": "Summ! Keine Worte, kein Text.",
+    "werFrage": "Wer hat es zuerst erraten?",
+    "zeitUm": "Zeit um! Hat es jemand erraten?",
+    "erratenVon": "{{name}} hat es erraten",
+    "waehleRater": "Tipp an, wer es erraten hat",
+    "keiner": "Keiner hat es erraten",
+    "ende": "Erraten: {{anzahl}} von {{gesamt}}",
+    "summte": "summte „{{titel}}“",
+    "erraten": "erraten von {{name}}",
+    "nichtErraten": "nicht erraten",
+    "geraten": "hat „{{titel}}“ erraten",
+    "nichtGesummt": "hat nicht gesummt"
   }
 }

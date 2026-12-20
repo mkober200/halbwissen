@@ -38,8 +38,9 @@ describe('Gebündelte Inhalte (SPEC 17.8)', () => {
     });
     expect(partie.ok).toBe(true);
     if (!partie.ok) return;
-    // Hand aufs Herz braucht 4 Spieler; Lang hat Platz für alle übrigen Spiele.
-    expect(partie.wert.plan.map((p) => p.id).sort()).toEqual([
+    // Hand aufs Herz braucht 4 Spieler. Lang hat 15 Runden, es gibt mehr Spiele: alle aus der
+    // Liste, keines doppelt.
+    const moeglich = [
       'buchstabensalat',
       'chipturm',
       'fachgebiet',
@@ -52,10 +53,16 @@ describe('Gebündelte Inhalte (SPEC 17.8)', () => {
       'reaktion',
       'ruhigeHand',
       'schaetzWette',
+      'summen',
       'werVonUns',
       'wundertuete',
       'zeitstrahl',
-    ]);
+    ];
+    const plan = partie.wert.plan.map((p) => p.id);
+    expect(plan).toHaveLength(15);
+    expect(new Set(plan).size).toBe(15);
+    expect(plan).toContain('finale');
+    for (const id of plan) expect(moeglich).toContain(id);
     expect(partie.wert.stechenFragen).toHaveLength(3);
     // Keine Frage doppelt in der Partie, auch nicht im Stechen.
     const ids = [...partie.wert.plan.flatMap((p) => p.inhalte), ...partie.wert.stechenFragen].map(

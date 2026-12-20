@@ -1435,3 +1435,21 @@ Format pro Eintrag:
 - **Betrifft:** SPEC 5, 10.1; `src/partie/staffelText.ts`, `src/engine/staffel.ts` (`boniProPlatz`), `src/partie/ui/SpielkartenAnsicht.tsx`, `app/anleitung.tsx`, Bereit-Bildschirme von Merk dir das, Buchstabensalat und Ruhige Hand, `src/i18n/de.json` (`staffel`, `anleitung.plaetze`)
 - **Entscheidung:** Die Regeln aus „Chips nach Platz: nach Spielerzahl“ bleiben gleich, sie werden nur genauer erklärt. In der Partie nennt die Spielkarte (auch über das „?“) statt „dahinter je nach Spielerzahl weitere Plätze“ die Beträge für genau so viele Spieler, wie mitspielen, z. B. „Bei 5 Spielern: 1. +150, 2. +90, 3. +45.“ Der Rest des Kartentexts bleibt Wort für Wort; ohne Spielerzahl (Probierrunde) bleibt der allgemeine Satz. Die Bereit-Bildschirme von Merk dir das, Buchstabensalat und Ruhige Hand zeigen dieselbe Aufstellung (vorher stand dort bei jeder Spielerzahl „+100, +75, +50, +20, +20“). Die Anleitung bekommt den Abschnitt „Chips nach Platz“: Man wählt 3–4, 5–7 oder 8–12 Spieler und sieht pro Spiel die Chips. Alle Beträge kommen aus derselben Rechnung wie die Wertung (`boniProPlatz`). Die Haptik ist ab Werk schon an (`haptik` Standard `true`), dort ändert sich nichts.
 - **Begründung:** Wunsch des Nutzers: Die Belohnungen nach Spielerzahl sollen in der Anleitung stehen, und die Anleitung soll je nach Spielerzahl das Passende zeigen.
+
+## 2026-12-20 · Summen: Ablauf und Sonderfälle
+
+- **Betrifft:** SPEC 6.18 „Summen“, ergänzt „Weitere Minispiele werden vorgezogen“
+- **Entscheidung:** Summen kommt schon in Phase 2 dazu.
+  - **Summer:** Bis zu 3 pro Auftritt, zufällig gelost, jeder nur einmal. Jeder bekommt das Handy (Weitergabe), sieht geheim 2 Songs mit Titel und Interpret und tippt einen an. „Neue Vorschläge“ geht einmal und zeigt 2 andere. 20 s zum Wählen, danach nimmt die App den ersten Vorschlag.
+  - **Summen:** 20 s. Der Song steht groß da, darunter die anderen Spieler. Der Summer tippt an, wer zuerst richtig geraten hat, und bestätigt („Ben hat es erraten“), oder tippt „Keiner hat es erraten“. Das geht schon während des Summens. Nach den 20 s bleiben 30 s zum Antippen („Zeit um! Hat es jemand erraten?“), danach zählt es als nicht erraten.
+  - **Keine Wette:** Anders als bei den anderen Skill-Spielen gibt es hier keine Siegerwette, weil es keinen einzelnen Sieger gibt.
+  - **Wertung:** Erster richtiger Rater +100, Summer +100, wenn sein Song erraten wurde (`SUMMEN` in `src/engine/scoring.ts`). Keine Plätze. Die Chips kommen gesammelt in der Auflösung, dort steht pro Spieler, was er gesummt und erraten hat.
+  - **Lobby (Phase 3):** Die anderen Handys zeigen „Lisa summt – ratet laut!“ und den Timer, der Song bleibt geheim (`songs` und `gewaehlt` sind geheim).
+  - **Inhalt:** 220 Songs (`sm-000001` bis `sm-000220`, 80 Familie) mit `titel`, `interpret`, `jahrzehnt` (Beginn des Jahrzehnts als Zahl) und `bekanntheit`; keine Liedtexte, keine Audiodateien. Faktencheck mit Websuche, 3 Funde eingearbeitet.
+  - **Ehrungen:** Jeder erratene Song zählt für „Schnellster Daumen“ (Skill-Siege).
+  - „Zeit halbieren“ und „Antwort klauen“ gehen hier nicht.
+  - Spielkarte „Summen“:
+    - Prinzip: Summ den Song, die anderen raten.
+    - 1. Der Summer sieht geheim 2 Songs und wählt einen, den er kennt. 2. 20 Sekunden summen, keine Worte. 3. Wer den Titel errät, ruft ihn. Bis zu 3 Summer nacheinander.
+    - Chips: Erster richtiger Rater +100, Summer +100, wenn erraten.
+- **Begründung:** Wunsch des Nutzers, die fehlenden Spiele zu bauen. Die SPEC legt Ablauf und Chips fest; offen waren die Zeit zum Antippen nach dem Summen, die Wette und die Anzeige.

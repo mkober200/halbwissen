@@ -202,6 +202,14 @@ async function schritt(): Promise<void> {
         return druecke('zs-luecke-0');
       }
       return druecke('partie-weiter');
+    case 'summen':
+      if (name?.startsWith('waehlen-')) return druecke('sm-vorschlag-0');
+      if (name?.startsWith('summen-') || name?.startsWith('wer-')) {
+        // Erst den ersten Rater antippen, dann bestätigen.
+        await fireEvent.press(within(screen.getByTestId('sm-rater')).getAllByRole('radio')[0]!);
+        return druecke('sm-erraten');
+      }
+      return druecke('partie-weiter');
     case 'chipturm':
       if (name === 'wetten') {
         await druecke('wette-ziel-s1');
@@ -402,6 +410,7 @@ describe('Partie im Ein-Handy-Modus', () => {
       'buchstabensalat',
       'ruhigeHand',
       'zeitstrahl',
+      'summen',
       'finale',
     ]);
     expect(gespielt.size).toBe(15);
