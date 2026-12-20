@@ -114,7 +114,11 @@ async function schritt(): Promise<void> {
         await druecke('wette-ziel-s1');
         return druecke('wette-abgeben');
       }
-      if (name === 'fragen') return druecke('fach-option-0');
+      if (name === 'fragen') {
+        // Nach dem Tipp steht die richtige Antwort kurz grün da, dann geht es weiter.
+        if (screen.queryByTestId('fach-rueckmeldung')) return void (await warte(1300));
+        return druecke('fach-option-0');
+      }
       return druecke('partie-weiter');
     case 'kennstDuMich':
       if (name === 'waehlen') return druecke('kdm-wahl-0');

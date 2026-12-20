@@ -1,0 +1,64 @@
+import '@/i18n';
+
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
+
+import { spielerListe, spieleRunde } from '@/engine/testhilfen';
+import { Zufall } from '@/engine/zufall';
+import type { FachgebietThema } from '../inhalt';
+import { fachgebiet, type FachgebietAktion } from '../logic';
+import { FachgebietRunde, RUECKMELDUNG_MS } from './FachgebietRunde';
+
+const thema: FachgebietThema = {
+  id: 'fg-1',
+  thema: 'Testthema',
+  fragen: [1, 2, 0].map((richtig, i) => ({
+    frage: `Testfrage Nummer ${i + 1}?`,
+    optionen: ['Erste', 'Zweite', 'Dritte', 'Vierte'],
+    richtig,
+  })) as unknown as FachgebietThema['fragen'],
+};
+const spieler = spielerListe(3).map((s, i) => ({ ...s, name: ['Ana', 'Ben', 'Cem'][i] ?? s.id }));
+
+async function warte(ms: number) {
+  await act(async () => {
+    jest.advanceTimersByTime(ms);
+  });
+}
+
+describe('Fachgebiet: Rückmeldung nach dem Tipp (DECISIONS.md)', () => {
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(() => jest.useRealTimers());
+
+  it('zeigt die richtige Antwort grün und gibt den Tipp erst danach ab', async () => {
+    const start = fachgebiet.start(
+      { spieler: spielerListe(3), modus: 'einHandy' },
+      [thema],
+      new Zufall(1),
+    );
+    const { zustand } = spieleRunde(fachgebiet, start, spielerListe(3), [
+      { typ: 'wette', spieler: 's1', auf: null, einsatz: 0 },
+    ]);
+    const gesendet: (FachgebietAktion | { typ: string })[] = [];
+    await render(
+      <FachgebietRunde
+        zustand={zustand}
+        spieler={spieler}
+        pausiert={false}
+        senden={(a) => gesendet.push(a)}
+      />,
+    );
+    // Frisch gezeichnet: erst aufdecken (gedrückt halten).
+    await fireEvent(screen.getByTestId('halten-knopf'), 'pressIn');
+    await warte(700);
+    expect(screen.getByText('Testfrage Nummer 1?')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('fach-option-0'));
+    expect(gesendet).toEqual([]);
+    expect(screen.getByTestId('fach-rueckmeldung').props.children).toBe('Leider falsch.');
+    expect(screen.getByText('Richtige Antwort')).toBeTruthy();
+    expect(screen.getByText('Dein Tipp')).toBeTruthy();
+    // Kein zweiter Tipp während der Rückmeldung.
+    await fireEvent.press(screen.getByTestId('fach-option-1'));
+    await warte(RUECKMELDUNG_MS);
+    expect(gesendet).toEqual([expect.objectContaining({ typ: 'antwort', spieler: 's1', wahl: 0 })]);
+  });
+});

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
@@ -23,6 +23,11 @@ import { fachgebiet, type FachgebietAktion, type FachgebietZustand } from '../lo
 type Props = RundenProps<FachgebietZustand, FachgebietAktion>;
 
 const BUCHSTABEN = ['A', 'B', 'C', 'D'] as const;
+/** So lange bleibt nach dem Tipp die richtige Antwort grün stehen (DECISIONS.md). */
+export const RUECKMELDUNG_MS = 1200;
+
+/** Der abgegebene Tipp, solange die Rückmeldung zu sehen ist. */
+type Rueckmeldung = { wer: SpielerId; nummer: number; wahl: number; zeitMs: number };
 
 /**
  * Fachgebiet (DECISIONS.md): Ein Zug pro Spieler, geheim. Erst das Thema und die Wette auf den,
@@ -32,6 +37,24 @@ export function FachgebietRunde(props: Props) {
   const { zustand: z, spieler, pausiert, senden } = props;
   const schritt = fachgebiet.schritt(z);
   const am = schritt.offen[0];
+  // Nach dem Tipp sieht man kurz, ob er richtig war; erst dann wird er abgegeben. Die Zeit für
+  // die Wertung ist schon beim Tippen gemessen, der Timer steht so lange.
+  const [rueckmeldung, setRueckmeldung] = useState<Rueckmeldung | null>(null);
+  const rueckmeldungTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(
+    () => () => {
+      if (rueckmeldungTimer.current) clearTimeout(rueckmeldungTimer.current);
+    },
+    [],
+  );
+  const tippe = (r: Rueckmeldung) => {
+    setRueckmeldung(r);
+    rueckmeldungTimer.current = setTimeout(() => {
+      rueckmeldungTimer.current = null;
+      setRueckmeldung(null);
+      senden({ typ: 'antwort', spieler: r.wer, wahl: r.wahl, zeitMs: r.zeitMs });
+    }, RUECKMELDUNG_MS);
+  };
 
   if (z.schritt === 'spielen' && am) {
     const setzt = schritt.name === 'setzen';
@@ -44,13 +67,22 @@ export function FachgebietRunde(props: Props) {
         geheim
         timerMs={schritt.timerMs}
         timerSchluessel={setzt ? 'setzen' : `frage-${nummer}`}
-        pausiert={pausiert}
+        pausiert={pausiert || rueckmeldung !== null}
         onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}
       >
         {setzt ? (
           <Setzen {...props} wer={am} />
         ) : (
-          <Frage key={nummer} {...props} wer={am} nummer={nummer} />
+          <Frage
+            key={nummer}
+            {...props}
+            wer={am}
+            nummer={nummer}
+            gewaehlt={
+              rueckmeldung?.wer === am && rueckmeldung.nummer === nummer ? rueckmeldung.wahl : null
+            }
+            onTipp={(wahl, zeitMs) => tippe({ wer: am, nummer, wahl, zeitMs })}
+          />
         )}
       </Reihum>
     );
@@ -104,10 +136,16 @@ function jetzt(): number {
 function Frage({
   zustand: z,
   pausiert,
-  senden,
-  wer,
   nummer,
-}: Props & { wer: SpielerId; nummer: number }) {
+  gewaehlt,
+  onTipp,
+}: Props & {
+  wer: SpielerId;
+  nummer: number;
+  /** Getippte Antwort, solange die Rückmeldung steht. */
+  gewaehlt: number | null;
+  onTipp: (wahl: number, zeitMs: number) => void;
+}) {
   const { t } = useTranslation();
   const { farben } = useTheme();
   const start = useRef(0);
@@ -128,10 +166,11 @@ function Frage({
 
   const waehle = (wahl: number) => {
     const zeitMs = Math.max(0, jetzt() - start.current - pausiertMs.current);
-    senden({ typ: 'antwort', spieler: wer, wahl, zeitMs });
+    onTipp(wahl, zeitMs);
   };
   const frage = z.thema?.fragen[nummer];
   if (!frage) return null;
+  const getippt = gewaehlt !== null;
   return (
     <View style={styles.block}>
       <FrageKopf
@@ -143,28 +182,53 @@ function Frage({
         frage={frage.frage}
         kompakt
       />
-      {frage.optionen.map((option, i) => (
-        <Pressable
-          key={i}
-          accessibilityRole="button"
-          accessibilityLabel={`${BUCHSTABEN[i]}: ${option}`}
-          disabled={pausiert}
-          onPress={() => waehle(i)}
-          testID={`fach-option-${i}`}
-          style={({ pressed }) => [
-            styles.option,
-            { borderColor: farben.text, backgroundColor: pressed ? farben.linien : farben.flaeche },
-          ]}
+      {frage.optionen.map((option, i) => {
+        const richtig = getippt && i === frage.richtig;
+        const falsch = getippt && i === gewaehlt && !richtig;
+        return (
+          <Pressable
+            key={i}
+            accessibilityRole="button"
+            accessibilityLabel={`${BUCHSTABEN[i]}: ${option}`}
+            accessibilityState={{ disabled: pausiert || getippt, selected: i === gewaehlt }}
+            disabled={pausiert || getippt}
+            onPress={() => waehle(i)}
+            testID={`fach-option-${i}`}
+            style={({ pressed }) => [
+              styles.option,
+              {
+                borderColor: richtig ? farben.richtig : falsch ? farben.falsch : farben.text,
+                backgroundColor: pressed ? farben.linien : farben.flaeche,
+              },
+              (richtig || falsch) && styles.optionMarkiert,
+            ]}
+          >
+            <Schrift art="ueberschrift">{BUCHSTABEN[i]}</Schrift>
+            <View style={styles.flex}>
+              <Schrift art="textFett">{option}</Schrift>
+              {richtig || falsch ? (
+                <Schrift art="klein" farbe={richtig ? farben.richtig : farben.falsch}>
+                  {richtig ? t('fachgebiet.richtigeAntwort') : t('fachgebiet.deinTipp')}
+                </Schrift>
+              ) : null}
+            </View>
+          </Pressable>
+        );
+      })}
+      {getippt ? (
+        <Schrift
+          art="textFett"
+          farbe={gewaehlt === frage.richtig ? farben.richtig : farben.falsch}
+          accessibilityLiveRegion="polite"
+          testID="fach-rueckmeldung"
         >
-          <Schrift art="ueberschrift">{BUCHSTABEN[i]}</Schrift>
-          <Schrift art="textFett" style={styles.flex}>
-            {option}
-          </Schrift>
-        </Pressable>
-      ))}
-      <Schrift art="klein" gedaempft>
-        {t('fachgebiet.hinweis')}
-      </Schrift>
+          {gewaehlt === frage.richtig ? t('fachgebiet.richtig') : t('fachgebiet.falsch')}
+        </Schrift>
+      ) : (
+        <Schrift art="klein" gedaempft>
+          {t('fachgebiet.hinweis')}
+        </Schrift>
+      )}
     </View>
   );
 }
@@ -248,4 +312,5 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderRadius: radius.klein,
   },
+  optionMarkiert: { borderWidth: 4 },
 });

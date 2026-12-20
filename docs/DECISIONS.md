@@ -921,3 +921,9 @@ Format pro Eintrag:
     - 1. Chips auf den setzen, der die längste Serie schafft. 2. Einer nach dem anderen: Tipp, welches von zwei Dingen mehr hat. 3. Jeder Vergleich wird schwerer, falsch beendet deine Serie.
     - Chips: Längste Serie +300, zweitlängste +100. Wetten: richtig doppelt, falsch weg.
 - **Begründung:** Wunsch des Nutzers: Die Vergleiche sollen schwerer werden, je weiter man kommt, und die Spieler sollen nacheinander spielen statt abwechselnd. Höchstens 8 pro Serie, damit eine Runde mit 12 Spielern nicht zu lang wird.
+
+## 2026-12-20 · Fachgebiet: richtige Antwort nach dem Tipp grün
+
+- **Betrifft:** DECISIONS „Fachgebiet“, SPEC 4.8
+- **Entscheidung:** Nach jedem Tipp bleibt die Frage 1,2 Sekunden stehen: Die richtige Antwort bekommt einen dicken grünen Rand und „Richtige Antwort“, ein falscher Tipp einen roten Rand und „Dein Tipp“, darunter „Richtig!“ oder „Leider falsch.“. Erst danach kommt die nächste Frage bzw. die Weitergabe. Die Zeit für die Wertung wird beim Tippen gemessen, der Timer steht während der Rückmeldung. Wer zu langsam ist, sieht keine Rückmeldung.
+- **Begründung:** Wunsch des Nutzers: Man soll gleich sehen, ob man richtig lag. Da jeder die Fragen allein sieht und das Handy danach verdeckt weitergibt, verrät das den anderen nichts.
