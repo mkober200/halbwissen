@@ -183,8 +183,14 @@ function waehleAktion(z: PartieZustand, zufall: Zufall, naechsteId: () => string
   }
 }
 
-/** Spielt eine Partie bis zum Endstand. */
-export function spielePartie(seed: number): {
+/**
+ * Spielt eine Partie bis zum Endstand. Mit `ueberJson` geht der Zustand nach jedem Schritt
+ * einmal durch JSON, wie beim Speichern und Fortsetzen nach einem Absturz (SPEC 18).
+ */
+export function spielePartie(
+  seed: number,
+  { ueberJson = false }: { ueberJson?: boolean } = {},
+): {
   zustand: PartieZustand | null;
   schritte: number;
   abgelehnt: number;
@@ -224,7 +230,7 @@ export function spielePartie(seed: number): {
       abgelehnt += 1;
       continue;
     }
-    z = ergebnis.wert;
+    z = ueberJson ? (JSON.parse(JSON.stringify(ergebnis.wert)) as PartieZustand) : ergebnis.wert;
     const regelfehler = pruefeRegeln(z);
     if (regelfehler.length > 0) {
       fehler.push(...regelfehler);

@@ -857,3 +857,9 @@ Format pro Eintrag:
     - 1. Chips auf den setzen, der am höchsten baut. 2. Ein Chip gleitet hin und her. Tipp, um ihn auf deinen Turm fallen zu lassen. 3. Was übersteht, fällt ab, der Turm wird schmaler.
     - Chips: Höchster Turm +150, Zweiter +50. Wetten: richtig doppelt, falsch weg.
 - **Begründung:** Der Eintrag zum Spiel ließ Wette, Zeiten und Sonderfälle offen. Wer ruhige Hände hat, fällt in der Runde auf, darum ergibt die Siegerwette Sinn (wie bei der Inneren Uhr).
+
+## 2026-12-20 · Partie fortsetzen nach Absturz
+
+- **Betrifft:** SPEC 18 („Partie fortsetzen?“), SPEC 4.3; ändert „Verlauf der letzten Partien“
+- **Entscheidung:** Die laufende Ein-Handy-Partie wird auf dem Handy gespeichert: bei jedem Wechsel von Phase oder Runde sofort, sonst spätestens 0,4 Sekunden nach der letzten Aktion und sofort, wenn die App in den Hintergrund geht. Im Endstand und beim Verlassen wird der Stand gelöscht. Beim nächsten Öffnen fragt der Startbildschirm einmal „Partie fortsetzen?“ mit den Namen und der Runde. „Fortsetzen“ geht genau an der Stelle weiter, laufende Timer beginnen dabei neu. „Verwerfen“ löscht den Stand. Wer daneben tippt, wird beim nächsten App-Start wieder gefragt. Ein Stand aus einer anderen App-Version (neue Testversion) wird nicht fortgesetzt, weil er nicht mehr passen könnte. Auch der Verlauf der letzten zwei Partien bleibt jetzt nach einem Neustart erhalten.
+- **Begründung:** SPEC 18: Abstürze dürfen keine laufende Partie verlieren. Gleiche Version als Bedingung, damit ein alter Stand nach einem Update nicht zu Fehlern führt.

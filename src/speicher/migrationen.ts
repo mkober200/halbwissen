@@ -28,6 +28,11 @@ export const MIGRATIONEN: readonly Migration[] = [
     version: 3,
     sql: 'CREATE TABLE IF NOT EXISTS mitspieler (id TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL, avatar TEXT, zuletzt INTEGER NOT NULL);',
   },
+  {
+    // Laufende Partie für „Partie fortsetzen?“ und Verlauf der letzten Partien, je als JSON.
+    version: 4,
+    sql: 'CREATE TABLE IF NOT EXISTS ablage (schluessel TEXT PRIMARY KEY NOT NULL, wert TEXT NOT NULL);',
+  },
 ];
 
 /** Führt alle Migrationen aus, die neuer sind als der gespeicherte Stand. Gibt den neuen Stand zurück. */

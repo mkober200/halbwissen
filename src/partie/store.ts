@@ -9,13 +9,20 @@ import { FluechtigerGesehenSpeicher, type GesehenSpeicher } from '../content/ges
 import { type Altersstufe, type Gesehen, inhaltsQuelle, type Pools } from '../content/ziehen';
 import type { Verlauf } from '../engine/auswahl';
 import { neuePartie, type PartieAktion, type PartieZustand } from '../engine/partie';
-import type { Ergebnis, Laenge, NeuerSpieler, SpielId } from '../engine/typen';
+import type { Ergebnis, SpielId } from '../engine/typen';
 import { fehler } from '../engine/typen';
 import { LocalTransport } from '../net/LocalTransport';
 import { FluechtigerMitspielerSpeicher, type MitspielerSpeicher } from './mitspieler';
+import {
+  type Einrichtung,
+  FluechtigerSpielstandSpeicher,
+  SPIELSTAND_FORMAT,
+  type Spielstand,
+  type SpielstandSpeicher,
+} from './spielstand';
 
 /** Altersstufe wird beim Start der Partie gewählt (DECISIONS.md); ohne Angabe gilt die gespeicherte. */
-export type Einrichtung = { spieler: NeuerSpieler[]; laenge: Laenge; altersstufe?: Altersstufe };
+export type { Einrichtung };
 
 type PartieStore = {
   zustand: PartieZustand | null;
@@ -33,6 +40,9 @@ export const usePartieStore = create<PartieStore>(() => ({
 export type Dienste = {
   gesehen: () => Promise<GesehenSpeicher>;
   mitspieler: () => Promise<MitspielerSpeicher>;
+  spielstand: () => Promise<SpielstandSpeicher>;
+  /** Kennung der laufenden App-Version; ein Stand aus einer anderen wird nicht fortgesetzt. */
+  appStand: () => string | null;
   pools: () => Pools;
   altersstufe: () => Altersstufe;
   jetzt: () => number;
@@ -42,6 +52,8 @@ export type Dienste = {
 let dienste: Dienste = {
   gesehen: () => Promise.resolve(new FluechtigerGesehenSpeicher()),
   mitspieler: () => Promise.resolve(new FluechtigerMitspielerSpeicher()),
+  spielstand: () => Promise.resolve(new FluechtigerSpielstandSpeicher()),
+  appStand: () => null,
   pools: ladeGebuendeltePools,
   altersstufe: () => 'standard',
   jetzt: () => Date.now(),
@@ -84,16 +96,121 @@ function merkeGesehen(ids: string[]): void {
     .catch((grund: unknown) => console.warn('Gesehen-Verlauf nicht gespeichert.', grund));
 }
 
+/** So lange sammelt der Store Aktionen, bevor er den Stand schreibt (Chipturm tippt schnell). */
+export const SICHERN_NACH = 400;
+
+let sichernZeit: ReturnType<typeof setTimeout> | null = null;
+let ungesichert: PartieZustand | null = null;
+/** Hält die Schreibvorgänge in Reihenfolge, damit ein altes Speichern kein Löschen überholt. */
+let schlange: Promise<void> = Promise.resolve();
+
+function inSchlange(aufgabe: (speicher: SpielstandSpeicher) => Promise<void>, was: string): void {
+  schlange = schlange
+    .then(() => dienste.spielstand())
+    .then(aufgabe)
+    .catch((grund: unknown) => console.warn(`Spielstand: ${was} fehlgeschlagen.`, grund));
+}
+
+function schreibeStand(zustand: PartieZustand): void {
+  const { einrichtung } = usePartieStore.getState();
+  if (!einrichtung) return;
+  const stand: Spielstand = {
+    format: SPIELSTAND_FORMAT,
+    appStand: dienste.appStand(),
+    zeit: dienste.jetzt(),
+    einrichtung,
+    zustand,
+  };
+  inSchlange((speicher) => speicher.speichere(stand), 'Speichern');
+}
+
+/** Schreibt einen vorgemerkten Stand sofort, z. B. wenn die App in den Hintergrund geht. */
+export function sichereSpielstand(): Promise<void> {
+  if (sichernZeit) clearTimeout(sichernZeit);
+  sichernZeit = null;
+  if (ungesichert) schreibeStand(ungesichert);
+  ungesichert = null;
+  return schlange;
+}
+
+function vergissStand(): void {
+  if (sichernZeit) clearTimeout(sichernZeit);
+  sichernZeit = null;
+  ungesichert = null;
+  inSchlange((speicher) => speicher.loesche(), 'Löschen');
+}
+
+/**
+ * Merkt den Stand nach jeder Änderung vor (SPEC 18: nach jeder Phase lokal speichern).
+ * Ein Phasenwechsel wird sofort geschrieben, alles andere kurz gesammelt. Im Endstand gibt es
+ * nichts mehr fortzusetzen.
+ */
+function merkeStand(vorher: PartieZustand | null, zustand: PartieZustand): void {
+  if (zustand.phase === 'endstand') {
+    vergissStand();
+    return;
+  }
+  ungesichert = zustand;
+  const neuePhase =
+    !vorher || vorher.phase !== zustand.phase || vorher.rundeIndex !== zustand.rundeIndex;
+  if (neuePhase) {
+    void sichereSpielstand();
+    return;
+  }
+  if (!sichernZeit) {
+    sichernZeit = setTimeout(() => void sichereSpielstand(), SICHERN_NACH);
+  }
+}
+
 function verbinde(start: PartieZustand): void {
   abmelden?.();
   transport = new LocalTransport(start);
   let vorher = start;
   abmelden = transport.abonnieren((zustand) => {
     merkeGesehen(angezeigteInhalte(vorher, zustand));
+    merkeStand(vorher, zustand);
     vorher = zustand;
     usePartieStore.setState({ zustand });
   });
   usePartieStore.setState({ zustand: start });
+  merkeStand(null, start);
+}
+
+/** Holt den Verlauf der letzten Partien vom Handy (SPEC 4.3), z. B. beim App-Start. */
+export async function ladeVerlauf(): Promise<void> {
+  try {
+    const verlauf = await (await dienste.spielstand()).ladeVerlauf();
+    if (verlauf) usePartieStore.setState({ verlauf });
+  } catch (grund) {
+    console.warn('Verlauf nicht geladen.', grund);
+  }
+}
+
+/** Eine nicht beendete Partie vom letzten Mal, falls es eine gibt (SPEC 18: „Partie fortsetzen?“). */
+export async function fortsetzbarePartie(): Promise<Spielstand | null> {
+  try {
+    await schlange;
+    const speicher = await dienste.spielstand();
+    const stand = await speicher.lade();
+    // Unbrauchbare Reste (andere App-Version, kaputt) räumen wir gleich weg.
+    if (!stand) await speicher.loesche();
+    return stand;
+  } catch (grund) {
+    console.warn('Gespeicherte Partie nicht geladen.', grund);
+    return null;
+  }
+}
+
+/** Setzt eine gespeicherte Partie genau dort fort, wo sie stand. Pausiert war, bleibt pausiert. */
+export function setzePartieFort(stand: Spielstand): void {
+  usePartieStore.setState({ einrichtung: stand.einrichtung });
+  verbinde(stand.zustand);
+}
+
+/** „Neue Partie“ statt Fortsetzen: Der gespeicherte Stand wird gelöscht. */
+export function verwerfeSpielstand(): Promise<void> {
+  vergissStand();
+  return schlange;
 }
 
 /** Legt eine Partie an (SPEC 4.1) und merkt die Mitspieler für das nächste Mal (SPEC 3.2). */
@@ -124,10 +241,9 @@ export async function starteEinHandyPartie(
   const gespielt = ergebnis.wert.plan
     .map((p) => p.id)
     .filter((id): id is SpielId => id !== 'finale');
-  usePartieStore.setState({
-    einrichtung,
-    verlauf: { letzte: gespielt, vorletzte: verlauf.letzte },
-  });
+  const neuerVerlauf: Verlauf = { letzte: gespielt, vorletzte: verlauf.letzte };
+  usePartieStore.setState({ einrichtung, verlauf: neuerVerlauf });
+  inSchlange((speicher) => speicher.speichereVerlauf(neuerVerlauf), 'Verlauf speichern');
   verbinde(ergebnis.wert);
   try {
     await (await dienste.mitspieler()).merke(einrichtung.spieler, dienste.jetzt());
@@ -156,6 +272,7 @@ export async function revanche(): Promise<Ergebnis<PartieZustand>> {
 
 /** Partie verlassen, zum Beispiel mit „Zum Start“. */
 export function verlassePartie(): void {
+  if (transport) vergissStand();
   abmelden?.();
   abmelden = null;
   transport = null;

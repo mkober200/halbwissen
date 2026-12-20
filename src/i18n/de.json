@@ -16,7 +16,18 @@
     "spielStarten": "Spiel starten",
     "anleitung": "Anleitung",
     "zuDunkel": "Zum dunklen Design wechseln",
-    "zuHell": "Zum hellen Design wechseln"
+    "zuHell": "Zum hellen Design wechseln",
+    "fortsetzen": {
+      "titel": "Partie fortsetzen?",
+      "text": "Die Partie mit {{namen}} ist noch nicht fertig. Sie stand bei Runde {{nummer}} von {{anzahl}}.",
+      "textFinale": "Die Partie mit {{namen}} ist noch nicht fertig. Sie stand beim Finale.",
+      "ja": "Fortsetzen",
+      "nein": "Verwerfen",
+      "undWeitere_one": "{{namen}} und einer weiteren Person",
+      "undWeitere_other": "{{namen}} und {{count}} weiteren",
+      "und": "{{erste}} und {{letzter}}",
+      "textStechen": "Die Partie mit {{namen}} ist noch nicht fertig. Sie stand beim Stechen."
+    }
   },
   "saeule": {
     "wissen": "Wissen",

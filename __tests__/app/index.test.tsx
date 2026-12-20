@@ -2,7 +2,16 @@ import '@/i18n';
 
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
+import { vergissFortsetzenFrage } from '@/bildschirme/FortsetzenFrage';
 import { STANDARD_EINSTELLUNGEN } from '@/einstellungen/schema';
+import { FluechtigerSpielstandSpeicher } from '@/partie/spielstand';
+import {
+  setzeDienste,
+  sichereSpielstand,
+  starteEinHandyPartie,
+  usePartieStore,
+  verlassePartie,
+} from '@/partie/store';
 import { useEinstellungsStore } from '@/einstellungen/store';
 
 import Intro, { INTRO_DAUER, WECHSEL_DAUER } from '../../app/index';
@@ -96,3 +105,64 @@ describe('Startbildschirm', () => {
     expect(mockRouter.push).toHaveBeenCalledWith('/anleitung');
   });
 });
+
+describe('Partie fortsetzen? (SPEC 18)', () => {
+  const spieler = ['Ana', 'Ben', 'Cem', 'Dana', 'Emil'].map((name, i) => ({
+    id: `s${i}`,
+    name,
+    avatar: null,
+  }));
+  let speicher: FluechtigerSpielstandSpeicher;
+
+  async function abgestuerztePartie() {
+    speicher = new FluechtigerSpielstandSpeicher();
+    setzeDienste({ spielstand: () => Promise.resolve(speicher) });
+    await starteEinHandyPartie({ spieler, laenge: 'normal' });
+    await sichereSpielstand();
+    // Absturz: Der Store ist leer, nur der gespeicherte Stand bleibt.
+    usePartieStore.setState({ zustand: null, einrichtung: null });
+  }
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+    vergissFortsetzenFrage();
+    setzeGesehen(true);
+  });
+  afterEach(() => verlassePartie());
+
+  it('fragt beim Öffnen und setzt die Partie fort', async () => {
+    await abgestuerztePartie();
+    await render(<Startbildschirm />);
+    expect(await screen.findByText('Partie fortsetzen?')).toBeOnTheScreen();
+    expect(
+      screen.getByText(
+        'Die Partie mit Ana, Ben, Cem und 2 weiteren ist noch nicht fertig. Sie stand bei Runde 1 von 10.',
+      ),
+    ).toBeOnTheScreen();
+    await fireEvent.press(screen.getByText('Fortsetzen'));
+    expect(usePartieStore.getState().zustand?.phase).toBe('spielkarte');
+    expect(mockRouter.replace).toHaveBeenCalledWith('/partie');
+  });
+
+  it('verwirft die Partie auf Wunsch und fragt pro App-Start nur einmal', async () => {
+    await abgestuerztePartie();
+    const erster = await render(<Startbildschirm />);
+    await fireEvent.press(await screen.findByText('Verwerfen'));
+    expect(screen.queryByText('Partie fortsetzen?')).toBeNull();
+    await sichereSpielstand();
+    expect(await speicher.lade()).toBeNull();
+    erster.unmount();
+    await abgestuerztePartie();
+    await render(<Startbildschirm />);
+    await act(() => Promise.resolve());
+    expect(screen.queryByText('Partie fortsetzen?')).toBeNull();
+  });
+
+  it('fragt nicht, wenn keine Partie offen ist', async () => {
+    setzeDienste({ spielstand: () => Promise.resolve(new FluechtigerSpielstandSpeicher()) });
+    await render(<Startbildschirm />);
+    await act(() => Promise.resolve());
+    expect(screen.queryByText('Partie fortsetzen?')).toBeNull();
+  });
+});
+

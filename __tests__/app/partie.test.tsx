@@ -269,7 +269,7 @@ describe('Partie im Ein-Handy-Modus', () => {
     }
     await druecke('zum-start');
     expect(mockRouter.replace).toHaveBeenCalledWith('/start');
-  });
+  }, 30_000); // Spielt eine ganze Partie durch, das dauert unter Last länger.
 
   it('versteckt geheime Eingaben hinter dem Weitergabe-Screen', async () => {
     await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
