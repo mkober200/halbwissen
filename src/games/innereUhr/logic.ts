@@ -24,11 +24,29 @@ import {
 import { TIMER_MS } from '../../engine/timer';
 import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
 
+/** Zielzeiten liegen zwischen 5 und höchstens 20 Sekunden (DECISIONS.md „Innere Uhr: krumme Zielzeiten“). */
+export const ZIEL_MIN = 5;
+export const ZIEL_MAX = 20;
+
 /**
- * Mögliche Zielzeiten in Sekunden: jede ganze Zahl von 5 bis 19, gerade und ungerade
- * (statt 7, 10, 12, 15 aus SPEC 6.16, DECISIONS.md).
+ * Eine Zielzeit in Sekunden: etwa jede zweite eine ganze Zahl (5 bis 20), sonst eine krumme mit
+ * zwei Nachkommastellen, z. B. 18,34.
  */
-export const ZIELZEITEN: readonly number[] = Array.from({ length: 15 }, (_, i) => i + 5);
+export function zieheZielzeit(zahl: () => number): number {
+  if (zahl() < 0.5) return ZIEL_MIN + Math.floor(zahl() * (ZIEL_MAX - ZIEL_MIN + 1));
+  const hundertstel = ZIEL_MIN * 100 + 1 + Math.floor(zahl() * ((ZIEL_MAX - ZIEL_MIN) * 100 - 1));
+  // Nie zufällig doch ganz: x,00 wird zu x,01.
+  return (hundertstel % 100 === 0 ? hundertstel + 1 : hundertstel) / 100;
+}
+
+function verschiedeneZielzeiten(anzahl: number, zahl: () => number): number[] {
+  const zeiten: number[] = [];
+  while (zeiten.length < anzahl) {
+    const neu = zieheZielzeit(zahl);
+    if (!zeiten.includes(neu)) zeiten.push(neu);
+  }
+  return zeiten;
+}
 
 /** Längste Messung, die zählt. Länger gilt als keine Eingabe. */
 export const MESSUNG_MAX_MS = 60_000;
@@ -123,7 +141,7 @@ export const innereUhr: Minispiel<InnereUhrZustand, InnereUhrAktion> = {
     return {
       teilnehmer: kontext.spieler.map((s) => s.id),
       // Jeder Durchgang hat eine andere Zielzeit.
-      zielzeiten: zufall.mischen(ZIELZEITEN).slice(0, anzahl),
+      zielzeiten: verschiedeneZielzeiten(anzahl, () => zufall.zahl()),
       index: 0,
       schritt: 'messen',
       messungen: {},

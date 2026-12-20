@@ -989,3 +989,15 @@ Format pro Eintrag:
 - **Betrifft:** „Joker“, SPEC 8
 - **Entscheidung:** Mit „Doppelter Einsatz“ zählen in der Runde nur Gewinne doppelt, Verluste einfach. Beispiel: 150 gesetzt, gewonnen: +300 statt +150 (der Einsatz zählt wie 300, also 600 zurück); verloren: −150. Boni zählen als Gewinn ebenfalls doppelt.
 - **Begründung:** Wunsch des Nutzers.
+
+## 2026-12-20 · Innere Uhr: krumme Zielzeiten, höchstens 20 Sekunden
+
+- **Betrifft:** DECISIONS zu den Zielzeiten von Innere Uhr (ganze Zahlen 5 bis 19), Probierrunde der Einführung
+- **Entscheidung:** Zielzeiten liegen zwischen 5 und höchstens 20 Sekunden. Etwa jede zweite ist eine ganze Zahl, die anderen sind krumm mit zwei Nachkommastellen, z. B. „Diesmal: 18,34 Sekunden“. In einer Runde kommt keine Zielzeit zweimal. Gilt auch für die Probierrunde.
+- **Begründung:** Wunsch des Nutzers.
+
+## 2026-12-20 · Einsatz-Regler leichter zu ziehen
+
+- **Betrifft:** DECISIONS „Einsatz per Regler“, SPEC 16 (Tippflächen)
+- **Entscheidung:** Der Griff des Einsatz-Reglers ist größer (44 statt 32 pt), die Spur dicker und die Tippfläche höher. Beim Ziehen zählt der Weg des Fingers seit dem Aufsetzen, so springt der Wert nicht mehr, wenn der Finger über den Griff oder aus dem Regler rutscht. Der Regler hat beim Ziehen Vorrang vor anderen Gesten. Gilt überall, wo der Regler vorkommt (alle Wetten, Finale).
+- **Begründung:** Wunsch des Nutzers: Bei Innere Uhr war der Regler schwer zu bedienen.

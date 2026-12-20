@@ -7,7 +7,7 @@ import type { SpielerId } from '@/engine/typen';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { abstand } from '@/ui/tokens';
-import { formatiereSekunden } from '@/ui/zahlen';
+import { formatiereSekunden, formatiereZiel } from '@/ui/zahlen';
 import {
   ChipDelta,
   Reihum,
@@ -54,7 +54,9 @@ export function InnereUhrRunde(props: Props) {
         </Schrift>
         {wetten ? (
           <>
-            <Schrift art="ueberschrift">{t('innereUhr.zielKurz', { count: ziel })}</Schrift>
+            <Schrift art="ueberschrift">
+              {t('innereUhr.zielKurz', { count: ziel, zahl: formatiereZiel(ziel) })}
+            </Schrift>
             {/* Nur auf sich selbst (DECISIONS.md): kein Name zu wählen, nur der Einsatz. */}
             <SiegerwetteEingabe
               spieler={[spielerMitId(spieler, am)]}
@@ -131,7 +133,7 @@ export function Messung({
         {t('innereUhr.ziel')}
       </Schrift>
       <Schrift art="logo" mittig testID="zielzeit">
-        {t('innereUhr.sekunden', { count: ziel })}
+        {t('innereUhr.sekunden', { count: ziel, zahl: formatiereZiel(ziel) })}
       </Schrift>
       {start === null ? (
         <Knopf
@@ -174,7 +176,10 @@ function Ergebnis({ zustand: z, spieler, senden }: Props) {
   return (
     <View style={styles.block} testID="aufloesung">
       <Schrift art="ueberschrift">
-        {t('innereUhr.ergebnisTitel', { count: ergebnis.zielSekunden })}
+        {t('innereUhr.ergebnisTitel', {
+          count: ergebnis.zielSekunden,
+          zahl: formatiereZiel(ergebnis.zielSekunden),
+        })}
       </Schrift>
       {reihenfolge.map(([id, abweichung]) => {
         const s = spielerMitId(spieler, id);

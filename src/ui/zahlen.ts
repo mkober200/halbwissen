@@ -42,6 +42,11 @@ export function formatiereWert(zahl: number, einheit?: string): string {
 }
 
 /** Abweichung in Millisekunden als Sekunden mit zwei Nachkommastellen, z. B. „0,04“ (SPEC 6.16). */
+/** Zielzeit in Sekunden: ganze Zahlen ohne Komma („12“), sonst zwei Stellen („18,34“). */
+export function formatiereZiel(sekunden: number): string {
+  return Number.isInteger(sekunden) ? String(sekunden) : sekunden.toFixed(2).replace('.', ',');
+}
+
 export function formatiereSekunden(ms: number): string {
   return (Math.round(ms / 10) / 100).toFixed(2).replace('.', ',');
 }

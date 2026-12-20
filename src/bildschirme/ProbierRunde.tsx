@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { BONUS, STARTCHIPS } from '@/engine/scoring';
 import { TIMER_MS } from '@/engine/timer';
-import { ZIELZEITEN } from '@/games/innereUhr/logic';
+import { zieheZielzeit } from '@/games/innereUhr/logic';
 import { Messung } from '@/games/innereUhr/ui/InnereUhrRunde';
 import { SpielkartenAnsicht } from '@/partie/ui/SpielkartenAnsicht';
 import { ChipAnzeige } from '@/ui/ChipAnzeige';
@@ -12,7 +12,7 @@ import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { Timer } from '@/ui/Timer';
 import { abstand } from '@/ui/tokens';
-import { formatiereSekunden } from '@/ui/zahlen';
+import { formatiereSekunden, formatiereZiel } from '@/ui/zahlen';
 
 type Stand =
   | { art: 'karte' }
@@ -20,7 +20,7 @@ type Stand =
   | { art: 'ergebnis'; ziel: number; versuch: number; abweichungMs: number | null };
 
 function neuesZiel(): number {
-  return ZIELZEITEN[Math.floor(Math.random() * ZIELZEITEN.length)] ?? 10;
+  return zieheZielzeit(Math.random);
 }
 
 /**
@@ -89,7 +89,7 @@ export function ProbierRunde({ onFertig }: { onFertig: () => void }) {
     <View style={styles.block} testID="probe-ergebnis">
       {kopf}
       <Schrift art="ueberschrift" mittig>
-        {t('innereUhr.ergebnisTitel', { count: stand.ziel })}
+        {t('innereUhr.ergebnisTitel', { count: stand.ziel, zahl: formatiereZiel(stand.ziel) })}
       </Schrift>
       <Schrift art="titel" mittig testID="probe-abweichung">
         {stand.abweichungMs === null

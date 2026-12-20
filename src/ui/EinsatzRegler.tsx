@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { type LayoutChangeEvent, PanResponder, StyleSheet, View } from 'react-native';
 
@@ -48,20 +48,35 @@ export function EinsatzRegler({
   const { t } = useTranslation();
   const { farben } = useTheme();
   const [breite, setBreite] = useState(0);
-
-  const handler = useMemo(
-    () =>
-      PanResponder.create({
-        onStartShouldSetPanResponder: () => true,
-        onMoveShouldSetPanResponder: () => true,
-        onPanResponderGrant: (e) =>
-          onAendern(wertAusPosition(e.nativeEvent.locationX, breite, max, festerSchritt)),
-        onPanResponderMove: (e) =>
-          onAendern(wertAusPosition(e.nativeEvent.locationX, breite, max, festerSchritt)),
-        onPanResponderTerminationRequest: () => false,
-      }).panHandlers,
-    [breite, max, onAendern, festerSchritt],
-  );
+  // Die Gesten-Handler entstehen einmal und lesen die aktuellen Werte aus `stand`. `startX` ist,
+  // wo der Finger aufgesetzt hat: Beim Ziehen zählt nur der Weg seitdem. So springt der Wert
+  // nicht, wenn der Finger über den Griff oder aus dem Regler rutscht.
+  const stand = useRef({ breite, max, onAendern, festerSchritt, startX: 0 });
+  useEffect(() => {
+    Object.assign(stand.current, { breite, max, onAendern, festerSchritt });
+  });
+  // Der Ref wird nur in den Gesten-Handlern gelesen, nie beim Zeichnen.
+  // eslint-disable-next-line react-hooks/refs
+  const [handler] = useState(() => {
+    const setze = (x: number) => {
+      const s = stand.current;
+      s.onAendern(wertAusPosition(x, s.breite, s.max, s.festerSchritt));
+    };
+    return PanResponder.create({
+      // Der Regler gewinnt gegen umgebende Flächen (Scrollen, Antippen), sobald er berührt wird.
+      onStartShouldSetPanResponder: () => true,
+      onStartShouldSetPanResponderCapture: () => true,
+      onMoveShouldSetPanResponder: () => true,
+      onMoveShouldSetPanResponderCapture: () => true,
+      onPanResponderGrant: (e) => {
+        stand.current.startX = e.nativeEvent.locationX;
+        setze(stand.current.startX);
+      },
+      onPanResponderMove: (_, g) => setze(stand.current.startX + g.dx),
+      onPanResponderTerminationRequest: () => false,
+      onShouldBlockNativeResponder: () => true,
+    }).panHandlers;
+  });
 
   const anteil = max > 0 ? wert / max : 0;
   const schritt = festerSchritt ?? Math.max(reglerSchritt(max), Math.round(max / 20));
@@ -107,11 +122,16 @@ export function EinsatzRegler({
   );
 }
 
-const GRIFF = 32;
+/** Großer Griff und hohe Tippfläche, damit der Daumen den Regler leicht trifft und zieht. */
+const GRIFF = 44;
 
 const styles = StyleSheet.create({
-  flaeche: { height: TIPPFLAECHE_MIN, justifyContent: 'center', marginHorizontal: abstand.s },
-  spur: { height: 8, borderRadius: 4, overflow: 'hidden' },
+  flaeche: {
+    height: TIPPFLAECHE_MIN + abstand.m,
+    justifyContent: 'center',
+    marginHorizontal: GRIFF / 2,
+  },
+  spur: { height: 12, borderRadius: 6, overflow: 'hidden' },
   voll: { height: '100%' },
   griff: {
     position: 'absolute',

@@ -1,6 +1,14 @@
 import { spielerListe, spieleRunde } from '../../engine/testhilfen';
 import { Zufall } from '../../engine/zufall';
-import { durchgaenge, innereUhr, type InnereUhrAktion, MESSUNG_MAX_MS, ZIELZEITEN } from './logic';
+import { formatiereZiel } from '../../ui/zahlen';
+import {
+  durchgaenge,
+  innereUhr,
+  type InnereUhrAktion,
+  MESSUNG_MAX_MS,
+  ZIEL_MAX,
+  ZIEL_MIN,
+} from './logic';
 
 const spieler = spielerListe(3);
 const start = () => ({
@@ -44,17 +52,28 @@ describe('Innere Uhr (SPEC 6.16 mit Siegerwette)', () => {
     expect(chips).toEqual({ s1: 150, s2: 150, s3: 150 });
   });
 
-  it('wählt verschiedene Zielzeiten von 5 bis 19 Sekunden, gerade und ungerade', () => {
-    const gesehen = new Set<number>();
+  it('wählt verschiedene Zielzeiten von 5 bis höchstens 20 Sekunden, ganze und krumme', () => {
+    let ganz = 0;
+    let krumm = 0;
     for (let seed = 1; seed < 200; seed += 1) {
       const z = innereUhr.start({ spieler, modus: 'lobby' }, [], new Zufall(seed));
       expect(new Set(z.zielzeiten).size).toBe(z.zielzeiten.length);
       for (const ziel of z.zielzeiten) {
-        expect(Number.isInteger(ziel) && ziel >= 5 && ziel <= 19).toBe(true);
-        gesehen.add(ziel);
+        expect(ziel >= ZIEL_MIN && ziel <= ZIEL_MAX).toBe(true);
+        // Höchstens zwei Nachkommastellen.
+        expect(Math.round(ziel * 100)).toBeCloseTo(ziel * 100, 6);
+        if (Number.isInteger(ziel)) ganz += 1;
+        else krumm += 1;
       }
     }
-    expect([...gesehen].sort((a, b) => a - b)).toEqual([...ZIELZEITEN]);
+    expect(ganz).toBeGreaterThan(100);
+    expect(krumm).toBeGreaterThan(100);
+  });
+
+  it('zeigt krumme Zielzeiten mit Komma', () => {
+    expect(formatiereZiel(18.34)).toBe('18,34');
+    expect(formatiereZiel(7.5)).toBe('7,50');
+    expect(formatiereZiel(12)).toBe('12');
   });
 
   it('zählt keine Eingabe und Messungen über 60 Sekunden nicht', () => {

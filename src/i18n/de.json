@@ -408,18 +408,18 @@
   "innereUhr": {
     "durchgang": "Durchgang {{nummer}} von {{anzahl}}",
     "ziel": "Stopp nach genau",
-    "sekunden_one": "{{count}} Sekunde",
-    "sekunden_other": "{{count}} Sekunden",
+    "sekunden_one": "{{zahl}} Sekunde",
+    "sekunden_other": "{{zahl}} Sekunden",
     "start": "Start",
     "stopp": "Stopp",
     "laeuft": "Läuft …",
-    "ergebnisTitel_one": "Ziel: {{count}} Sekunde",
-    "ergebnisTitel_other": "Ziel: {{count}} Sekunden",
+    "ergebnisTitel_one": "Ziel: {{zahl}} Sekunde",
+    "ergebnisTitel_other": "Ziel: {{zahl}} Sekunden",
     "daneben": "{{sekunden}} s daneben!",
     "wetteFrage": "Wie viel setzt du darauf, dass du am genauesten stoppst?",
     "aufMich": "{{betrag}} Chips auf mich",
-    "zielKurz_one": "Diesmal: {{count}} Sekunde",
-    "zielKurz_other": "Diesmal: {{count}} Sekunden"
+    "zielKurz_one": "Diesmal: {{zahl}} Sekunde",
+    "zielKurz_other": "Diesmal: {{zahl}} Sekunden"
   },
   "finale": {
     "themaTitel": "Das Thema",
