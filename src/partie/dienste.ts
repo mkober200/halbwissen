@@ -13,6 +13,11 @@ import {
 import { useEinstellungsStore } from '../einstellungen/store';
 import { datenbank } from '../speicher/datenbank';
 import {
+  FluechtigerGespieltSpeicher,
+  type GespieltSpeicher,
+  SqliteGespieltSpeicher,
+} from './gespielt';
+import {
   FluechtigerMitspielerSpeicher,
   type MitspielerSpeicher,
   SqliteMitspielerSpeicher,
@@ -59,6 +64,10 @@ export function richtePartieDiensteEin(): void {
     spielstand: mitAusweichen<SpielstandSpeicher>(
       async () => new SqliteSpielstandSpeicher(await datenbank(), appStand()),
       new FluechtigerSpielstandSpeicher(),
+    ),
+    gespielt: mitAusweichen<GespieltSpeicher>(
+      async () => new SqliteGespieltSpeicher(await datenbank()),
+      new FluechtigerGespieltSpeicher(),
     ),
     appStand,
     altersstufe: () => useEinstellungsStore.getState().werte.altersstufe,

@@ -12,6 +12,13 @@ import { neuePartie, type PartieAktion, type PartieZustand } from '../engine/par
 import type { Ergebnis, SpielId } from '../engine/typen';
 import { fehler } from '../engine/typen';
 import { LocalTransport } from '../net/LocalTransport';
+import {
+  FluechtigerGespieltSpeicher,
+  type Gespielt,
+  type GespieltSpeicher,
+  istBekannt,
+  zaehle,
+} from './gespielt';
 import { FluechtigerMitspielerSpeicher, type MitspielerSpeicher } from './mitspieler';
 import {
   type Einrichtung,
@@ -29,18 +36,22 @@ type PartieStore = {
   einrichtung: Einrichtung | null;
   /** Minispiele der letzten und vorletzten Partie auf diesem Gerät (SPEC 4.3). */
   verlauf: Verlauf;
+  /** Wie oft jedes Profil welches Spiel gespielt hat (SPEC 10.2). */
+  gespielt: Gespielt;
 };
 
 export const usePartieStore = create<PartieStore>(() => ({
   zustand: null,
   einrichtung: null,
   verlauf: { letzte: [], vorletzte: [] },
+  gespielt: {},
 }));
 
 export type Dienste = {
   gesehen: () => Promise<GesehenSpeicher>;
   mitspieler: () => Promise<MitspielerSpeicher>;
   spielstand: () => Promise<SpielstandSpeicher>;
+  gespielt: () => Promise<GespieltSpeicher>;
   /** Kennung der laufenden App-Version; ein Stand aus einer anderen wird nicht fortgesetzt. */
   appStand: () => string | null;
   pools: () => Pools;
@@ -53,6 +64,7 @@ let dienste: Dienste = {
   gesehen: () => Promise.resolve(new FluechtigerGesehenSpeicher()),
   mitspieler: () => Promise.resolve(new FluechtigerMitspielerSpeicher()),
   spielstand: () => Promise.resolve(new FluechtigerSpielstandSpeicher()),
+  gespielt: () => Promise.resolve(new FluechtigerGespieltSpeicher()),
   appStand: () => null,
   pools: ladeGebuendeltePools,
   altersstufe: () => 'standard',
@@ -162,6 +174,43 @@ function merkeStand(vorher: PartieZustand | null, zustand: PartieZustand): void 
   }
 }
 
+/** Zählt eine Runde, sobald sie nach der Spielkarte losgeht (SPEC 10.2 Punkt 3). */
+function merkeGespielt(vorher: PartieZustand, zustand: PartieZustand): void {
+  if (vorher.phase !== 'spielkarte' || zustand.phase !== 'spiel') return;
+  const spiel = zustand.plan[zustand.rundeIndex]?.id;
+  if (!spiel) return;
+  const namen = zustand.spieler.map((s) => s.name);
+  usePartieStore.setState((s) => ({ gespielt: zaehle(s.gespielt, spiel, namen) }));
+  void dienste
+    .gespielt()
+    .then((speicher) => speicher.merke(spiel, namen))
+    .catch((grund: unknown) => console.warn('Gespielte Runde nicht gezählt.', grund));
+}
+
+/** Lädt die Zählung vom Handy, vor dem Start oder Fortsetzen einer Partie. */
+async function ladeGespielt(): Promise<void> {
+  try {
+    const gespielt = await (await dienste.gespielt()).lade();
+    usePartieStore.setState({ gespielt });
+  } catch (grund) {
+    console.warn('Zählung der gespielten Spiele nicht geladen.', grund);
+  }
+}
+
+/**
+ * Bekanntes Spiel (SPEC 10.2): Alle aktuellen Spieler haben es auf diesem Handy schon
+ * mindestens zweimal gespielt. Dann kommt statt der vollen Spielkarte das kurze Banner.
+ */
+export function rundeBekannt(z: PartieZustand): boolean {
+  const spiel = z.plan[z.rundeIndex]?.id;
+  if (!spiel) return false;
+  return istBekannt(
+    usePartieStore.getState().gespielt,
+    spiel,
+    z.spieler.map((s) => s.name),
+  );
+}
+
 function verbinde(start: PartieZustand): void {
   abmelden?.();
   transport = new LocalTransport(start);
@@ -169,6 +218,7 @@ function verbinde(start: PartieZustand): void {
   abmelden = transport.abonnieren((zustand) => {
     merkeGesehen(angezeigteInhalte(vorher, zustand));
     merkeStand(vorher, zustand);
+    merkeGespielt(vorher, zustand);
     vorher = zustand;
     usePartieStore.setState({ zustand });
   });
@@ -202,7 +252,8 @@ export async function fortsetzbarePartie(): Promise<Spielstand | null> {
 }
 
 /** Setzt eine gespeicherte Partie genau dort fort, wo sie stand. Pausiert war, bleibt pausiert. */
-export function setzePartieFort(stand: Spielstand): void {
+export async function setzePartieFort(stand: Spielstand): Promise<void> {
+  await ladeGespielt();
   usePartieStore.setState({ einrichtung: stand.einrichtung });
   verbinde(stand.zustand);
 }
@@ -223,6 +274,7 @@ export async function starteEinHandyPartie(
   } catch (grund) {
     console.warn('Gesehen-Verlauf nicht geladen.', grund);
   }
+  await ladeGespielt();
   const { verlauf } = usePartieStore.getState();
   const ergebnis = neuePartie({
     modus: 'einHandy',

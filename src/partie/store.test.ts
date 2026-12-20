@@ -125,7 +125,7 @@ describe('Partie fortsetzen nach Absturz (SPEC 18)', () => {
     absturz();
     const stand = await fortsetzbarePartie();
     expect(stand).not.toBeNull();
-    setzePartieFort(stand!);
+    await setzePartieFort(stand!);
     expect(usePartieStore.getState().zustand).toEqual(vorher);
     expect(usePartieStore.getState().einrichtung?.altersstufe).toBe('familie');
     // Es geht wirklich weiter: Aktionen kommen bei der Engine an.

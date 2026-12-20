@@ -77,8 +77,7 @@ export function FortsetzenFrage() {
         titel: t('start.fortsetzen.ja'),
         onPress: () => {
           setStand(null);
-          setzePartieFort(stand);
-          router.replace('/partie');
+          void setzePartieFort(stand).then(() => router.replace('/partie'));
         },
       }}
       zweit={{

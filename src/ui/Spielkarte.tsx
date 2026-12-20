@@ -129,11 +129,14 @@ function SaeulenZeile({ saeule }: { saeule: Saeule }) {
 }
 
 type BannerProps = {
-  saeule: Saeule;
+  /** Ohne Säule (Finale) in der Akzentfarbe mit Krone, wie auf der Spielkarte. */
+  saeule?: Saeule;
   spielSymbol?: Icon;
   name: string;
   prinzip: string;
   onFertig: () => void;
+  /** Angehalten: kein Balken, die Runde startet nicht von selbst. */
+  angehalten?: boolean;
   testID?: string;
 };
 
@@ -141,10 +144,18 @@ type BannerProps = {
  * Bekanntes Spiel (SPEC 10.2): nur Name und Prinzip, 4 Sekunden mit Fortschrittsbalken,
  * danach startet die Runde von selbst.
  */
-export function SpielBanner({ saeule, spielSymbol, name, prinzip, onFertig, testID }: BannerProps) {
+export function SpielBanner({
+  saeule,
+  spielSymbol,
+  name,
+  prinzip,
+  onFertig,
+  angehalten = false,
+  testID,
+}: BannerProps) {
   const { farben } = useTheme();
-  const Symbol = spielSymbol ?? saeulenSymbol[saeule];
-  const farbe = farben.saeule[saeule];
+  const Symbol = spielSymbol ?? (saeule ? saeulenSymbol[saeule] : symbol.krone);
+  const farbe = saeule ? farben.saeule[saeule] : farben.akzent;
 
   return (
     <View
@@ -164,7 +175,9 @@ export function SpielBanner({ saeule, spielSymbol, name, prinzip, onFertig, test
         </Schrift>
       </View>
       <Schrift>{prinzip}</Schrift>
-      <Fortschritt dauerMs={bewegung.bannerBekannt} onFertig={onFertig} farbe={farbe} />
+      {angehalten ? null : (
+        <Fortschritt dauerMs={bewegung.bannerBekannt} onFertig={onFertig} farbe={farbe} />
+      )}
     </View>
   );
 }

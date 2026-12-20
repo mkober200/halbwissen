@@ -32,9 +32,10 @@ import { WerVonUnsRunde } from '@/games/werVonUns/ui/WerVonUnsRunde';
 import { revanche, sende, usePartieStore, verlassePartie } from '@/partie/store';
 import { Endstand } from '@/partie/ui/Endstand';
 import { HostMenue } from '@/partie/ui/HostMenue';
-import { JokerLeiste, JokerTor } from '@/partie/ui/Joker';
+import { JokerTor } from '@/partie/ui/Joker';
 import { JokerKontext } from '@/partie/ui/JokerKontext';
 import { SpielkartenAnsicht } from '@/partie/ui/SpielkartenAnsicht';
+import { RundenStart } from '@/partie/ui/RundenStart';
 import { StechenAnsicht } from '@/partie/ui/StechenAnsicht';
 import { Zwischenstand } from '@/partie/ui/Zwischenstand';
 import { Schrift } from '@/ui/Schrift';
@@ -256,11 +257,7 @@ function Rahmen({
       {spielkarte ? (
         <View style={styles.karte}>
           <JokerTor zustand={z} senden={sende}>
-            <SpielkartenAnsicht
-              id={plan.id}
-              onLos={() => sende({ typ: 'losGehts' })}
-              vorDemKnopf={<JokerLeiste zustand={z} senden={sende} />}
-            />
+            <RundenStart key={`${z.rundeIndex}-${plan.id}`} zustand={z} senden={sende} />
           </JokerTor>
           {children}
         </View>

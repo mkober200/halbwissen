@@ -288,7 +288,7 @@
     "ablauf": {
       "titel": "Ablauf einer Partie",
       "p1": "Wählt die Länge: Kurz (6 Runden, ca. 15 Min.), Normal (10 Runden, ca. 25 Min.) oder Lang (15 Runden, ca. 40 Min.).",
-      "p2": "Jede Runde ist ein Minispiel. Vorher erklärt eine Spielkarte, wie es geht. Das „?“ zeigt die Anleitung jederzeit.",
+      "p2": "Jede Runde ist ein Minispiel. Vorher erklärt eine Spielkarte, wie es geht. Kennen alle das Spiel schon (zweimal gespielt), kommt nur ein kurzes Banner, und es geht nach 4 Sekunden von selbst los. Das „?“ zeigt die Anleitung jederzeit.",
       "p3": "Nach jeder Runde seht ihr, wer Chips gewonnen oder verloren hat, und den Zwischenstand."
     },
     "chips": {
@@ -300,7 +300,7 @@
     "joker": {
       "titel": "Joker",
       "p1": "Jeder bekommt zu Beginn eine Joker-Karte: Zeit halbieren (ein Gegner hat nur die halbe Zeit, nicht bei der Wundertüte), Antwort klauen (du übernimmst die Antwort eines Gegners, nur bei Schätz & Wette und Fachgebiet), Doppelter Einsatz (deine Gewinne und Verluste der Runde zählen doppelt) oder Veto (das angesagte Spiel wird getauscht).",
-      "p2": "Du setzt ihn vor einer Runde ein: Auf der Spielkarte auf „Joker einsetzen“ tippen. Einmal pro Partie. Im Finale gibt es keine Joker."
+      "p2": "Du setzt ihn vor einer Runde ein: Auf der Spielkarte oder im Banner auf „Joker einsetzen“ tippen. Einmal pro Partie. Im Finale gibt es keine Joker."
     },
     "finale": {
       "titel": "Finale: Alles auf eine Karte",

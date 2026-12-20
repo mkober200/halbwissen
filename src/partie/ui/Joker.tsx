@@ -140,9 +140,12 @@ export function jokerAnsage(t: TFunction, z: PartieZustand, e: JokerEinsatz): st
 export function JokerLeiste({
   zustand: z,
   senden,
+  onOeffnen,
 }: {
   zustand: PartieZustand;
   senden: (aktion: PartieAktion) => void;
+  /** Meldet, dass jemand „Joker einsetzen“ getippt hat, z. B. um das Banner anzuhalten. */
+  onOeffnen?: () => void;
 }) {
   const { t } = useTranslation();
   const { farben } = useTheme();
@@ -173,7 +176,10 @@ export function JokerLeiste({
           titel={t('joker.einsetzen')}
           art="zweit"
           symbol={symbol.joker}
-          onPress={() => setOffen(true)}
+          onPress={() => {
+            onOeffnen?.();
+            setOffen(true);
+          }}
           testID="joker-einsetzen"
         />
       ) : null}

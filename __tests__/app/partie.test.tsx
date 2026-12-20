@@ -7,6 +7,8 @@ import { teilschritt, type FinaleZustand } from '@/games/finale/logic';
 import type { WundertueteZustand } from '@/games/wundertuete/logic';
 import { TIMER_MS } from '@/engine/timer';
 import { FluechtigerGesehenSpeicher } from '@/content/gesehen';
+import { MINISPIELE } from '@/games';
+import { FluechtigerGespieltSpeicher } from '@/partie/gespielt';
 import { FluechtigerMitspielerSpeicher } from '@/partie/mitspieler';
 import { setzeDienste, starteEinHandyPartie, usePartieStore, verlassePartie } from '@/partie/store';
 
@@ -190,6 +192,7 @@ beforeEach(() => {
   setzeDienste({
     gesehen: () => Promise.resolve(new FluechtigerGesehenSpeicher()),
     mitspieler: () => Promise.resolve(new FluechtigerMitspielerSpeicher()),
+    gespielt: () => Promise.resolve(new FluechtigerGespieltSpeicher()),
     jetzt: () => (zeit += 1),
     seed: () => 3,
   });
@@ -361,5 +364,65 @@ describe('Partie im Ein-Handy-Modus', () => {
   it('kehrt ohne Partie zum Start zurück', async () => {
     await render(<Partie />);
     expect(mockRouter.replace).toHaveBeenCalledWith('/start');
+  });
+});
+
+describe('Banner für bekannte Spiele (SPEC 10.2)', () => {
+  /** Alle drei haben jedes Spiel schon zweimal auf diesem Handy gespielt. */
+  async function allesBekannt() {
+    const speicher = new FluechtigerGespieltSpeicher();
+    const namen = SPIELER.map((s) => s.name);
+    for (const spiel of [...Object.keys(MINISPIELE), 'finale'] as const) {
+      await speicher.merke(spiel as never, namen);
+      await speicher.merke(spiel as never, namen);
+    }
+    setzeDienste({ gespielt: () => Promise.resolve(speicher) });
+  }
+
+  it('zeigt 4 Sekunden das Banner und startet dann von selbst', async () => {
+    await allesBekannt();
+    await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
+    await render(<Partie />);
+    await zurSpielkarte();
+    const id = usePartieStore.getState().zustand!.plan[0]!.id;
+    expect(screen.getByTestId(`spielbanner-${id}`)).toBeOnTheScreen();
+    expect(screen.queryByTestId('spielkarte-los')).toBeNull();
+    await warte(3900);
+    expect(usePartieStore.getState().zustand?.phase).toBe('spielkarte');
+    await warte(200);
+    expect(usePartieStore.getState().zustand?.phase).toBe('spiel');
+  });
+
+  it('zeigt die volle Karte, sobald ein neuer Spieler dabei ist', async () => {
+    await allesBekannt();
+    const vier = [...SPIELER, { id: 's3', name: 'Dora', avatar: null }];
+    await starteEinHandyPartie({ spieler: vier, laenge: 'normal' });
+    await render(<Partie />);
+    await zurSpielkarte();
+    expect(screen.getByTestId('spielkarte-los')).toBeOnTheScreen();
+    await warte(5000);
+    expect(usePartieStore.getState().zustand?.phase).toBe('spielkarte');
+  });
+
+  it('hält das Banner an, wenn jemand einen Joker einsetzen will', async () => {
+    await allesBekannt();
+    await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
+    await render(<Partie />);
+    await zurSpielkarte();
+    await druecke('joker-einsetzen');
+    await warte(5000);
+    expect(usePartieStore.getState().zustand?.phase).toBe('spielkarte');
+    expect(screen.getByTestId('banner-los')).toBeOnTheScreen();
+  });
+
+  it('zählt jede gestartete Runde für alle Spieler', async () => {
+    await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
+    await render(<Partie />);
+    await zurSpielkarte();
+    const id = usePartieStore.getState().zustand!.plan[0]!.id;
+    expect(usePartieStore.getState().gespielt).toEqual({});
+    await druecke('spielkarte-los');
+    const { gespielt } = usePartieStore.getState();
+    expect(['ana', 'ben', 'cem'].map((p) => gespielt[p]?.[id])).toEqual([1, 1, 1]);
   });
 });

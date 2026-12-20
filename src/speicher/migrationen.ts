@@ -33,6 +33,11 @@ export const MIGRATIONEN: readonly Migration[] = [
     version: 4,
     sql: 'CREATE TABLE IF NOT EXISTS ablage (schluessel TEXT PRIMARY KEY NOT NULL, wert TEXT NOT NULL);',
   },
+  {
+    // Wie oft jedes Profil (Spielername) ein Spiel gespielt hat, für das Banner (SPEC 10.2).
+    version: 5,
+    sql: 'CREATE TABLE IF NOT EXISTS gespielt (profil TEXT NOT NULL, spiel TEXT NOT NULL, anzahl INTEGER NOT NULL, PRIMARY KEY (profil, spiel));',
+  },
 ];
 
 /** Führt alle Migrationen aus, die neuer sind als der gespeicherte Stand. Gibt den neuen Stand zurück. */
