@@ -97,6 +97,25 @@ describe('Wundertüte (DECISIONS.md)', () => {
     });
   });
 
+  it('endet beim Höchstgebot 500, mehr kann nicht in der Tüte sein', () => {
+    let z = start();
+    // Zehn Gebote im Wechsel: 50, 100, … 500.
+    for (let i = 0; i < 10; i += 1) {
+      const wer = i % 2 === 0 ? 's1' : 's2';
+      z = ok(wundertuete.reduce(z, { typ: 'gebot', spieler: wer }, kontext(spieler))).zustand;
+    }
+    expect(z.gebote[z.gebote.length - 1]?.betrag).toBe(500);
+    for (const id of ['s1', 's3', 's4']) {
+      expect(gebotSperre(z, id, 5000)).toBe('hoechstgebot-erreicht');
+    }
+    expect(wundertuete.reduce(z, { typ: 'gebot', spieler: 's3' }, kontext(spieler))).toEqual({
+      ok: false,
+      grund: 'hoechstgebot-erreicht',
+    });
+    const fertig = ok(wundertuete.reduce(z, zuschlag, kontext(spieler))).zustand;
+    expect(fertig.ergebnisse[0]).toMatchObject({ kaeufer: 's2', preis: 500, drin: 300 });
+  });
+
   it('nimmt ein vertipptes Gebot zurück', () => {
     const { zustand, chips } = spieleRunde(wundertuete, start(), spieler, [
       ...biete('s3', 's4'),

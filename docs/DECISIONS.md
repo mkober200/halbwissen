@@ -881,3 +881,13 @@ Format pro Eintrag:
 - **Betrifft:** SPEC 11 Schritt 3; erledigt den Platzhalter aus „Bildschirme in Phase 1“
 - **Entscheidung:** Die Einführung hat jetzt 4 Schritte: Willkommen, drei Karten, Probierrunde, Name und Avatar. Die Probierrunde zeigt die echte Spielkarte von „Innere Uhr“, dann eine zufällige Zielzeit mit dem 30-Sekunden-Timer bis „Start“ und oben „Deine Chips 1.000“. Nach „Stopp“ steht, wie weit man daneben lag, und der Hinweis, dass es in einer echten Partie für den Genauesten +150 gibt. Die Chips bleiben bei 1.000. „Nochmal“ startet eine neue Zielzeit, „Weiter“ führt zu Name und Avatar. „Überspringen“ oben rechts überspringt auch die Probierrunde. Es gibt keine Siegerwette, weil man allein spielt.
 - **Begründung:** SPEC 11: eine Runde Innere Uhr allein, mit echter Spielkarte, Timer und Chips-Anzeige, ohne Wertung gegen andere.
+
+## 2026-12-20 · Wundertüte: Höchstgebot 500
+
+- **Betrifft:** DECISIONS „Wundertüte: Niemand kennt den Inhalt“
+- **Entscheidung:** Das höchste Gebot ist 500 Chips, so viel wie höchstens in der Tüte sein kann. Liegt das Gebot bei 500, kann niemand mehr bieten, auf den Kacheln steht „Höchstgebot 500 erreicht“, und der Zuschlag kommt nach dem Countdown.
+  - Spielkarte „Wundertüte“:
+    - Prinzip: Was ist in der Tüte? Keiner weiß es.
+    - 1. In der Tüte sind 0 bis 500 Chips. 2. Versteigert die Tüte laut, bis höchstens 500 Chips. 3. Wer am meisten bietet, zahlt und bekommt den Inhalt.
+    - Chips: Inhalt minus Gebot. Wer zu viel bietet, macht Minus.
+- **Begründung:** Wunsch des Nutzers.

@@ -80,6 +80,8 @@ export const WUNDERTUETE = {
   inhaltSchritt: 50,
   /** Jedes Gebot liegt so viel über dem vorigen; das erste Gebot ist so hoch. */
   gebotSchritt: 50,
+  /** Mehr als 500 kann nicht drin sein, darum ist bei 500 Schluss (Wunsch des Nutzers). */
+  gebotMax: 500,
 } as const;
 
 /**

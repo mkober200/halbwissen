@@ -212,7 +212,7 @@
       "name": "Wundertüte",
       "prinzip": "Was ist in der Tüte? Keiner weiß es.",
       "schritt1": "In der Tüte sind 0 bis 500 Chips.",
-      "schritt2": "Versteigert die Tüte laut.",
+      "schritt2": "Versteigert die Tüte laut, bis höchstens 500 Chips.",
       "schritt3": "Wer am meisten bietet, zahlt und bekommt den Inhalt.",
       "chips": "Inhalt minus Gebot. Wer zu viel bietet, macht Minus."
     },
@@ -574,7 +574,7 @@
     "zumErsten": "Zum Ersten …",
     "zumZweiten": "Zum Zweiten …",
     "zumDritten": "Zum Dritten …",
-    "anleitung": "Ruft eure Gebote laut. Tippt auf den Namen, wer bietet. Jedes Gebot ist 50 mehr.",
+    "anleitung": "Ruft eure Gebote laut. Tippt auf den Namen, wer bietet. Jedes Gebot ist 50 mehr, höchstens 500.",
     "bietetGerade": "liegt vorn",
     "zuWenig": "zu wenig Chips",
     "chipsStand": "{{betrag}} Chips",
@@ -582,7 +582,8 @@
     "warenDrin": "In der Tüte waren {{betrag}} Chips!",
     "gekauft": "{{name}} kauft für {{preis}} Chips.",
     "keinerGeboten": "Keiner hat geboten. Die Tüte bleibt zu.",
-    "naechsteTuete": "Nächste Tüte"
+    "naechsteTuete": "Nächste Tüte",
+    "maxErreicht": "Höchstgebot 500 erreicht"
   },
   "chipturm": {
     "wetteFrage": "Wer baut den höchsten Turm?",

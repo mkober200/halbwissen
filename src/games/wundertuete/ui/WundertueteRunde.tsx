@@ -19,6 +19,7 @@ import { SYMBOL_GEWICHT, spielSymbol } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
 import { Timer } from '@/ui/Timer';
 import { abstand } from '@/ui/tokens';
+import { WUNDERTUETE } from '@/engine/scoring';
 import { formatiereZahl } from '@/ui/zahlen';
 import {
   gebotSperre,
@@ -139,14 +140,20 @@ function Versteigerung({ zustand: z, spieler, pausiert, senden }: Props) {
         spieler={teilnehmer}
         gewaehlt={gebot?.spieler ?? null}
         onWahl={(id) => senden({ typ: 'gebot', spieler: id })}
-        beschriftung={t('wundertuete.werBietet', { betrag: formatiereZahl(naechstes) })}
+        beschriftung={
+          naechstes > WUNDERTUETE.gebotMax
+            ? t('wundertuete.maxErreicht')
+            : t('wundertuete.werBietet', { betrag: formatiereZahl(naechstes) })
+        }
         gesperrt={gesperrt}
         zusatz={(s) =>
           s.id === gebot?.spieler
             ? t('wundertuete.bietetGerade')
-            : gesperrt.has(s.id)
-              ? t('wundertuete.zuWenig')
-              : t('wundertuete.chipsStand', { betrag: formatiereZahl(s.chips) })
+            : naechstes > WUNDERTUETE.gebotMax
+              ? t('wundertuete.maxErreicht')
+              : gesperrt.has(s.id)
+                ? t('wundertuete.zuWenig')
+                : t('wundertuete.chipsStand', { betrag: formatiereZahl(s.chips) })
         }
         raster
         testID="wt-bieter"

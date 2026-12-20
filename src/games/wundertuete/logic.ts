@@ -67,6 +67,8 @@ export function gebotSperre(
   if (z.schritt !== 'versteigerung') return 'falscher-schritt';
   if (!z.teilnehmer.includes(spieler)) return 'nicht-dabei';
   if (hoechstesGebot(z)?.spieler === spieler) return 'schon-hoechstes';
+  // Mehr als 500 kann nicht in der Tüte sein, darum endet das Bieten bei 500.
+  if (naechstesGebot(z) > WUNDERTUETE.gebotMax) return 'hoechstgebot-erreicht';
   // Gebote sind auf den eigenen Chipstand begrenzt (SPEC 5).
   if (naechstesGebot(z) > chips) return 'zu-wenig-chips';
   return null;
