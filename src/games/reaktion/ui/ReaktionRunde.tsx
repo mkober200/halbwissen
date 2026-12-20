@@ -6,12 +6,16 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { REAKTION } from '@/engine/scoring';
 import type { SpielerId } from '@/engine/typen';
 import {
+  BandBlock,
   ChipDelta,
+  ErgebnisKopf,
+  Merkzettel,
   Reihum,
   type RundenProps,
   Spannung,
   spielerMitId,
   WeiterKnopf,
+  Zeilen,
 } from '@/partie/ui/gemeinsam';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
@@ -187,25 +191,27 @@ function DuellAnsicht({
   if (phase === 'bereit') {
     return (
       <View style={styles.block} testID="re-bereit">
-        <Schrift art="etikett" gedaempft>
-          {t('reaktion.duellNummer', { nummer: z.aktuell + 1, anzahl: z.duelle.length })}
-        </Schrift>
-        <View style={styles.gegen}>
-          <View style={styles.person}>
-            <Avatar wahl={a.avatar} groesse={64} stimmung="dran" />
-            <Schrift art="ueberschrift" mittig numberOfLines={1}>
-              {a.name}
-            </Schrift>
+        <BandBlock>
+          <Schrift art="etikett" mittig>
+            {t('reaktion.duellNummer', { nummer: z.aktuell + 1, anzahl: z.duelle.length })}
+          </Schrift>
+          <View style={styles.gegen}>
+            <View style={styles.person}>
+              <Avatar wahl={a.avatar} groesse={64} stimmung="dran" />
+              <Schrift art="ueberschrift" mittig numberOfLines={1}>
+                {a.name}
+              </Schrift>
+            </View>
+            <Schrift art="titel">{t('reaktion.gegen')}</Schrift>
+            <View style={styles.person}>
+              <Avatar wahl={b.avatar} groesse={64} stimmung="dran" />
+              <Schrift art="ueberschrift" mittig numberOfLines={1}>
+                {b.name}
+              </Schrift>
+            </View>
           </View>
-          <Schrift art="titel">{t('reaktion.gegen')}</Schrift>
-          <View style={styles.person}>
-            <Avatar wahl={b.avatar} groesse={64} stimmung="dran" />
-            <Schrift art="ueberschrift" mittig numberOfLines={1}>
-              {b.name}
-            </Schrift>
-          </View>
-        </View>
-        <Schrift>{t('reaktion.bereitText', { a: a.name, b: b.name })}</Schrift>
+        </BandBlock>
+        <Merkzettel text={t('reaktion.bereitText', { a: a.name, b: b.name })} />
         <Knopf
           titel={t('reaktion.los')}
           onPress={() => setPhase('warten')}
@@ -326,39 +332,40 @@ function Ergebnis({ spieler, senden, duell }: Props & { duell: Duell }) {
   const reihe = [duell.a, duell.b, ...duell.wettende];
   return (
     <View style={styles.block} testID="aufloesung">
-      <Schrift art="ueberschrift" accessibilityRole="header">
-        {sieger ? t('reaktion.sieger', { name: sieger.name }) : t('reaktion.unentschieden')}
-      </Schrift>
-      <Schrift art="textFett" gedaempft>
-        {t('reaktion.endstand', {
+      <ErgebnisKopf
+        wert={sieger ? t('reaktion.sieger', { name: sieger.name }) : t('reaktion.unentschieden')}
+        unten={t('reaktion.endstand', {
           a: spielerMitId(spieler, duell.a).name,
           b: spielerMitId(spieler, duell.b).name,
           sa: s[duell.a] ?? 0,
           sb: s[duell.b] ?? 0,
         })}
-      </Schrift>
-      {reihe.map((id) => {
-        const p = spielerMitId(spieler, id);
-        const wette = duell.wetten[id];
-        let zusatz: string | undefined;
-        if (id === duell.a || id === duell.b) zusatz = t('reaktion.siege', { count: s[id] ?? 0 });
-        else if (wette && wette.auf && wette.einsatz > 0) {
-          zusatz = t('reaktion.gesetztAuf', {
-            betrag: wette.einsatz,
-            name: spielerMitId(spieler, wette.auf).name,
-          });
-        } else zusatz = t('reaktion.ohneWette');
-        return (
-          <SpielerZeile
-            key={id}
-            name={p.name}
-            avatar={p.avatar}
-            zusatz={zusatz}
-            hinten={<ChipDelta betrag={chips[id] ?? 0} spieler={id} />}
-            hervorgehoben={id === duell.sieger}
-          />
-        );
-      })}
+        klein
+      />
+      <Zeilen>
+        {reihe.map((id) => {
+          const p = spielerMitId(spieler, id);
+          const wette = duell.wetten[id];
+          let zusatz: string | undefined;
+          if (id === duell.a || id === duell.b) zusatz = t('reaktion.siege', { count: s[id] ?? 0 });
+          else if (wette && wette.auf && wette.einsatz > 0) {
+            zusatz = t('reaktion.gesetztAuf', {
+              betrag: wette.einsatz,
+              name: spielerMitId(spieler, wette.auf).name,
+            });
+          } else zusatz = t('reaktion.ohneWette');
+          return (
+            <SpielerZeile
+              key={id}
+              name={p.name}
+              avatar={p.avatar}
+              zusatz={zusatz}
+              hinten={<ChipDelta betrag={chips[id] ?? 0} spieler={id} />}
+              hervorgehoben={id === duell.sieger}
+            />
+          );
+        })}
+      </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
     </View>
   );
@@ -372,7 +379,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: abstand.m,
-    paddingVertical: abstand.m,
+    paddingVertical: abstand.xs,
   },
   person: { flex: 1, alignItems: 'center', gap: abstand.s },
   feld: { flex: 1, gap: abstand.s, minHeight: 360 },

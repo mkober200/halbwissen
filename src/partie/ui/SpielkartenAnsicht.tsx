@@ -29,6 +29,7 @@ export function SpielkartenAnsicht({
       chips={t(k.chips)}
       onLos={onLos}
       vorDemKnopf={vorDemKnopf}
+      anBand
       testID={`spielkarte-${id}`}
     />
   );

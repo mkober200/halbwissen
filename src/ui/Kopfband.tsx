@@ -1,9 +1,10 @@
-import { createContext, type ReactNode, useContext } from 'react';
+import { createContext, type ReactNode, useContext, useLayoutEffect } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Path } from 'react-native-svg';
 
-import { abstand, akzentFlaeche, type Flaechenfarbe } from './tokens';
+import { SchriftFarbeProvider } from './Schrift';
+import { abstand, akzentFlaeche, type Flaechenfarbe, textAufFlaeche } from './tokens';
 
 /** Höhe des Bogens, mit dem jede Farbfläche unten endet. */
 export const BOGEN = 28;
@@ -15,6 +16,33 @@ const BandFarbe = createContext<Flaechenfarbe>(akzentFlaeche);
 export const BandFarbeProvider = BandFarbe.Provider;
 export function useBandFarbe(): Flaechenfarbe {
   return useContext(BandFarbe);
+}
+
+/** So viel Platz lässt der Inhalt unter dem Kopfband frei: der Bogen und etwas Luft. */
+export const BAND_ABSTAND = BOGEN + abstand.xs;
+/** Kleine Handys (unter 720 pt Höhe): flacherer Bogen, damit im Spiel nichts scrollt. */
+const BOGEN_KURZ = 14;
+
+/** Tiefe des Bogens und freier Platz darunter, passend zur Höhe des Bildschirms. */
+export function useBandMasse(): { bogen: number; abstand: number } {
+  const kurz = useWindowDimensions().height < 720;
+  return kurz
+    ? { bogen: BOGEN_KURZ, abstand: BOGEN_KURZ + abstand.xs }
+    : { bogen: BOGEN, abstand: BAND_ABSTAND };
+}
+
+const BandVoll = createContext<(an: boolean) => void>(() => undefined);
+export const BandVollProvider = BandVoll.Provider;
+/**
+ * Färbt den ganzen Bildschirm in der Bandfarbe, solange der Baustein zu sehen ist: für den
+ * Weitergabe-Screen, der wie eine einzige Farbfläche wirkt. Ohne Rahmen darum passiert nichts.
+ */
+export function useBandVoll(): void {
+  const setze = useContext(BandVoll);
+  useLayoutEffect(() => {
+    setze(true);
+    return () => setze(false);
+  }, [setze]);
 }
 
 /** Der Bogen unter einer Farbfläche: in der Mitte am tiefsten. */
@@ -83,7 +111,9 @@ export function Kopfband({ farbe, children, bogen = true, muster = false, testID
     <View testID={testID} style={styles.band}>
       <View style={[styles.flaeche, { backgroundColor: farbe.basis, paddingTop: oben }]}>
         {muster ? <MusterFlaeche farbe={farbe.kante} breite={width} /> : null}
-        <View style={styles.inhalt}>{children}</View>
+        <View style={styles.inhalt}>
+          <SchriftFarbeProvider value={textAufFlaeche}>{children}</SchriftFarbeProvider>
+        </View>
       </View>
       {bogen ? <Bandbogen farbe={farbe.basis} breite={width} /> : null}
     </View>
@@ -101,9 +131,11 @@ function MusterFlaeche({ farbe, breite }: { farbe: string; breite: number }) {
 
 type FussProps = {
   children?: ReactNode;
+  /** Eigene Farbe statt der des Kopfbands, z. B. auf der Spielkarte. */
+  farbe?: Flaechenfarbe;
   /** Seitlicher Innenabstand des umgebenden Inhalts, den die Fläche überbrückt. */
   einzug?: number;
-  /** Abstand nach oben, den die Fläche überbrückt (Innenabstand des Inhalts plus Bogen). */
+  /** Abstand nach oben, den die Fläche überbrückt: der freie Platz unter dem Kopfband. */
   hoch?: number;
   testID?: string;
 };
@@ -112,16 +144,18 @@ type FussProps = {
  * Setzt das Kopfband im Inhalt fort und schließt es mit dem Bogen ab: für „Lars ist dran“,
  * die richtige Antwort oder den Namen auf dem Weitergabe-Screen. Reicht über die volle Breite.
  */
-export function BandFuss({ children, einzug = abstand.m, hoch = 0, testID }: FussProps) {
-  const farbe = useBandFarbe();
+export function BandFuss({ children, einzug = abstand.m, hoch, farbe: eigene, testID }: FussProps) {
+  const band = useBandFarbe();
+  const masse = useBandMasse();
+  const farbe = eigene ?? band;
   const { width } = useWindowDimensions();
   const rand = einzug + Math.max(0, (width - INHALT_MAX) / 2);
   return (
-    <View testID={testID} style={{ marginHorizontal: -rand, marginTop: -hoch }}>
+    <View testID={testID} style={{ marginHorizontal: -rand, marginTop: -(hoch ?? masse.abstand) }}>
       <View style={[styles.fuss, { backgroundColor: farbe.basis, paddingHorizontal: rand }]}>
-        {children}
+        <SchriftFarbeProvider value={textAufFlaeche}>{children}</SchriftFarbeProvider>
       </View>
-      <Bandbogen farbe={farbe.basis} breite={width} />
+      <Bandbogen farbe={farbe.basis} breite={width} tiefe={masse.bogen} />
     </View>
   );
 }

@@ -5,12 +5,14 @@ import { StyleSheet, View } from 'react-native';
 import type { SpielerId } from '@/engine/typen';
 import {
   ChipDelta,
+  ErgebnisKopf,
   FrageKopf,
   Reihum,
   type RundenProps,
   Spannung,
   spielerMitId,
   WeiterKnopf,
+  Zeilen,
 } from '@/partie/ui/gemeinsam';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { AntwortOption, RueckmeldungZeile, useRueckmeldung } from '@/partie/ui/Rueckmeldung';
@@ -18,7 +20,7 @@ import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
 import { istGleichstand } from '@/engine/siegerwette';
 import { Schrift } from '@/ui/Schrift';
-import { abstand } from '@/ui/tokens';
+import { abstand, schriftfamilie } from '@/ui/tokens';
 import { formatiereSekunden } from '@/ui/zahlen';
 import { fachgebiet, type FachgebietAktion, type FachgebietZustand } from '../logic';
 
@@ -88,14 +90,11 @@ function Setzen({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId }
   const nameVon = (id: SpielerId | null) => (id ? spielerMitId(spieler, id).name : '');
   return (
     <View style={styles.block}>
-      <View>
-        <Schrift art="etikett" gedaempft>
-          {t('fachgebiet.dasThema')}
-        </Schrift>
-        <Schrift art="titel" accessibilityRole="header" testID="fachgebiet-thema">
-          {z.thema?.thema ?? ''}
-        </Schrift>
-      </View>
+      <FrageKopf
+        unten={t('fachgebiet.dasThema')}
+        frage={z.thema?.thema ?? ''}
+        testID="fachgebiet-thema"
+      />
       <SiegerwetteEingabe
         spieler={teilnehmer}
         chips={spielerMitId(spieler, wer).chips}
@@ -200,51 +199,53 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const beste = e.beste.map((id) => spielerMitId(spieler, id).name);
   return (
     <View style={styles.block} testID="aufloesung">
-      <View>
-        <Schrift art="etikett" gedaempft>
-          {z.thema.thema}
-        </Schrift>
-        <Schrift art="ueberschrift" accessibilityRole="header">
-          {beste.length === 0
+      <ErgebnisKopf
+        oben={z.thema.thema}
+        wert={
+          beste.length === 0
             ? t('fachgebiet.keinTreffer')
             : istGleichstand(e.beste, e.geklaut)
               ? t('fachgebiet.keinBester', { namen: beste.join(', ') })
-              : t('fachgebiet.besteIst', { namen: beste.join(', ') })}
-        </Schrift>
-        <GleichstandHinweis vorn={e.beste} spieler={spieler} geklaut={e.geklaut} />
-      </View>
+              : t('fachgebiet.besteIst', { namen: beste.join(', ') })
+        }
+        klein
+      />
+      <GleichstandHinweis vorn={e.beste} spieler={spieler} geklaut={e.geklaut} />
+      {/* Die richtigen Antworten kurz in einer Zeile pro Frage, damit die Spieler darunter Platz haben. */}
       <View style={styles.loesungen}>
         {fragen.map((f, i) => (
-          <View key={i}>
-            <Schrift art="klein" gedaempft>
-              {`${i + 1}. ${f.frage}`}
+          <Schrift key={i} art="klein" numberOfLines={2}>
+            <Schrift art="klein" gedaempft>{`${i + 1}. ${f.frage} `}</Schrift>
+            <Schrift art="klein" style={styles.fett}>
+              {`${BUCHSTABEN[f.richtig]}: ${f.optionen[f.richtig]}`}
             </Schrift>
-            <Schrift art="textFett">{`${BUCHSTABEN[f.richtig]}: ${f.optionen[f.richtig]}`}</Schrift>
-          </View>
+          </Schrift>
         ))}
       </View>
-      {reihenfolge.map((id) => {
-        const s = spielerMitId(spieler, id);
-        const wette = e.wetten[id];
-        const teile = [
-          t('fachgebiet.treffer', { anzahl: e.treffer[id] ?? 0, von: fragen.length }),
-          t('fachgebiet.sekunden', { zeit: formatiereSekunden(e.zeitMs[id] ?? 0) }),
-        ];
-        const opfer = e.geklaut?.[id];
-        if (opfer) teile.push(t('joker.geklautVon', { name: spielerMitId(spieler, opfer).name }));
-        const zuWette = wettText(t, spieler, wette, e.beste, e.geklaut);
-        if (zuWette) teile.push(zuWette);
-        return (
-          <SpielerZeile
-            key={id}
-            name={s.name}
-            avatar={s.avatar}
-            zusatz={teile.join(' · ')}
-            hinten={<ChipDelta betrag={e.chips[id] ?? 0} spieler={id} />}
-            hervorgehoben={e.beste.includes(id)}
-          />
-        );
-      })}
+      <Zeilen>
+        {reihenfolge.map((id) => {
+          const s = spielerMitId(spieler, id);
+          const wette = e.wetten[id];
+          const teile = [
+            t('fachgebiet.treffer', { anzahl: e.treffer[id] ?? 0, von: fragen.length }),
+            t('fachgebiet.sekunden', { zeit: formatiereSekunden(e.zeitMs[id] ?? 0) }),
+          ];
+          const opfer = e.geklaut?.[id];
+          if (opfer) teile.push(t('joker.geklautVon', { name: spielerMitId(spieler, opfer).name }));
+          const zuWette = wettText(t, spieler, wette, e.beste, e.geklaut);
+          if (zuWette) teile.push(zuWette);
+          return (
+            <SpielerZeile
+              key={id}
+              name={s.name}
+              avatar={s.avatar}
+              zusatz={teile.join(' · ')}
+              hinten={<ChipDelta betrag={e.chips[id] ?? 0} spieler={id} />}
+              hervorgehoben={e.beste.includes(id)}
+            />
+          );
+        })}
+      </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
     </View>
   );
@@ -252,5 +253,6 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
 
 const styles = StyleSheet.create({
   block: { gap: abstand.m },
-  loesungen: { gap: abstand.s },
+  loesungen: { gap: abstand.xs },
+  fett: { fontFamily: schriftfamilie.textFett },
 });

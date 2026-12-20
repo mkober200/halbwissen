@@ -5,12 +5,16 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { BUCHSTABENSALAT, ZEITRENNEN } from '@/engine/scoring';
 import type { SpielerId } from '@/engine/typen';
 import {
+  BandBlock,
+  Bereit,
   ChipDelta,
+  ErgebnisKopf,
   Reihum,
   type RundenProps,
   Spannung,
   spielerMitId,
   WeiterKnopf,
+  Zeilen,
 } from '@/partie/ui/gemeinsam';
 import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
 import { RUECKMELDUNG_MS } from '@/partie/ui/Rueckmeldung';
@@ -22,7 +26,15 @@ import { Schrift } from '@/ui/Schrift';
 import { symbol } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
 import { Timer } from '@/ui/Timer';
-import { abstand, kante, radius, TIPPFLAECHE_MIN } from '@/ui/tokens';
+import {
+  abstand,
+  kante,
+  kraeftigerRand,
+  minusFlaeche,
+  plusFlaeche,
+  radius,
+  TIPPFLAECHE_MIN,
+} from '@/ui/tokens';
 import { useHaptik } from '@/ui/zugang';
 import {
   aktuelleAufgabe,
@@ -100,7 +112,7 @@ function Wetten({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId }
 
 function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: SpielerId }) {
   const { t } = useTranslation();
-  const { farben } = useTheme();
+  const { farben, modus } = useTheme();
   const haptik = useHaptik();
   const [gestartet, setGestartet] = useState(false);
   // Indizes der angetippten Steine, in Reihenfolge.
@@ -135,39 +147,30 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
 
   if (!gestartet) {
     return (
-      <View style={styles.block} testID="bs-bereit">
-        <View style={styles.dran}>
-          <Avatar wahl={s.avatar} groesse={56} stimmung="dran" />
-          <Schrift art="titel" style={styles.flex}>
-            {nummer === 0
-              ? t('buchstabensalat.bereit', { name: s.name })
-              : t('buchstabensalat.naechstesWort')}
-          </Schrift>
-        </View>
-        <Schrift art="etikett" gedaempft>
-          {t('buchstabensalat.wortNummer', {
-            nummer: nummer + 1,
-            anzahl: ZEITRENNEN.aufgaben,
-            laenge: steine.length,
-          })}
-        </Schrift>
-        {nummer === 0 ? (
-          <>
-            <Schrift>{t('buchstabensalat.bereitText')}</Schrift>
-            <Schrift art="textFett">{t('zeitrennen.chips')}</Schrift>
-          </>
-        ) : null}
-        <Knopf
-          titel={t('buchstabensalat.los', { name: s.name })}
-          onPress={() => {
-            beginn.current = jetzt();
-            pauseSeit.current = null;
-            setGestartet(true);
-          }}
-          deaktiviert={pausiert}
-          testID="bs-start"
-        />
-      </View>
+      <Bereit
+        spieler={s}
+        titel={
+          nummer === 0
+            ? t('buchstabensalat.bereit', { name: s.name })
+            : t('buchstabensalat.naechstesWort')
+        }
+        oben={t('buchstabensalat.wortNummer', {
+          nummer: nummer + 1,
+          anzahl: ZEITRENNEN.aufgaben,
+          laenge: steine.length,
+        })}
+        text={nummer === 0 ? t('buchstabensalat.bereitText') : undefined}
+        fett={nummer === 0 ? t('zeitrennen.chips') : undefined}
+        knopf={t('buchstabensalat.los', { name: s.name })}
+        onLos={() => {
+          beginn.current = jetzt();
+          pauseSeit.current = null;
+          setGestartet(true);
+        }}
+        deaktiviert={pausiert}
+        testID="bs-bereit"
+        knopfTestID="bs-start"
+      />
     );
   }
 
@@ -199,23 +202,30 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
 
   const Zurueck = symbol.zurueck;
   const rahmen =
-    ergebnis === 'richtig' ? farben.richtig : ergebnis === 'falsch' ? farben.falsch : farben.linien;
+    ergebnis === 'richtig'
+      ? plusFlaeche
+      : ergebnis === 'falsch'
+        ? minusFlaeche
+        : kraeftigerRand[modus];
 
   return (
     <View style={styles.zug} testID={`bs-zug-${wer}`}>
-      <View style={styles.dran}>
-        <Avatar wahl={s.avatar} groesse={40} stimmung="dran" />
-        <Schrift art="ueberschrift" style={styles.flex} numberOfLines={1}>
-          {t('buchstabensalat.frage')}
-        </Schrift>
-        <Timer
-          dauerMs={BUCHSTABENSALAT.zeitMs}
-          laeuft={!pausiert && ergebnis !== 'richtig'}
-          onAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: wer })}
-          groesse={48}
-          testID="bs-timer"
-        />
-      </View>
+      <BandBlock>
+        <View style={styles.dran}>
+          <Avatar wahl={s.avatar} groesse={44} stimmung="dran" />
+          <Schrift art="ueberschrift" style={styles.flex} numberOfLines={2}>
+            {t('buchstabensalat.frage')}
+          </Schrift>
+          <Timer
+            dauerMs={BUCHSTABENSALAT.zeitMs}
+            laeuft={!pausiert && ergebnis !== 'richtig'}
+            onAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: wer })}
+            groesse={52}
+            gefuellt
+            testID="bs-timer"
+          />
+        </View>
+      </BandBlock>
 
       {/* Das gelegte Wort: ein Feld pro Buchstabe. */}
       <View
@@ -297,42 +307,47 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const sekunden = (ms: number) => (ms / 1000).toFixed(1).replace('.', ',');
   return (
     <View style={styles.block} testID="aufloesung">
-      <Schrift art="ueberschrift" accessibilityRole="header">
-        {e.erste.length > 0
-          ? t('buchstabensalat.schnellste', {
-              namen: e.erste.map((id) => spielerMitId(spieler, id).name).join(', '),
-            })
-          : t('buchstabensalat.keiner')}
-      </Schrift>
+      <ErgebnisKopf
+        wert={
+          e.erste.length > 0
+            ? t('buchstabensalat.schnellste', {
+                namen: e.erste.map((id) => spielerMitId(spieler, id).name).join(', '),
+              })
+            : t('buchstabensalat.keiner')
+        }
+        klein
+      />
       <GleichstandHinweis vorn={e.erste} spieler={spieler} />
-      {reihe.map((id) => {
-        const p = spielerMitId(spieler, id);
-        const antworten = z.antworten[id] ?? [];
-        const gesamt = e.zeiten[id];
-        const teile: string[] = [];
-        if (e.platz[id] !== undefined) teile.push(t('zeitrennen.platz', { platz: e.platz[id] }));
-        teile.push(
-          gesamt === null || gesamt === undefined
-            ? t('buchstabensalat.nichtsGeschafft')
-            : t('buchstabensalat.gesamtZeit', {
-                sekunden: sekunden(gesamt),
-                geschafft: antworten.filter((a) => a !== null).length,
-                anzahl: ZEITRENNEN.aufgaben,
-              }),
-        );
-        const zuWette = wettText(t, spieler, z.wetten[id], e.erste);
-        if (zuWette) teile.push(zuWette);
-        return (
-          <SpielerZeile
-            key={id}
-            name={p.name}
-            avatar={p.avatar}
-            zusatz={teile.join(' · ')}
-            hinten={<ChipDelta betrag={e.chips[id] ?? 0} spieler={id} />}
-            hervorgehoben={e.erste.includes(id)}
-          />
-        );
-      })}
+      <Zeilen>
+        {reihe.map((id) => {
+          const p = spielerMitId(spieler, id);
+          const antworten = z.antworten[id] ?? [];
+          const gesamt = e.zeiten[id];
+          const teile: string[] = [];
+          if (e.platz[id] !== undefined) teile.push(t('zeitrennen.platz', { platz: e.platz[id] }));
+          teile.push(
+            gesamt === null || gesamt === undefined
+              ? t('buchstabensalat.nichtsGeschafft')
+              : t('buchstabensalat.gesamtZeit', {
+                  sekunden: sekunden(gesamt),
+                  geschafft: antworten.filter((a) => a !== null).length,
+                  anzahl: ZEITRENNEN.aufgaben,
+                }),
+          );
+          const zuWette = wettText(t, spieler, z.wetten[id], e.erste);
+          if (zuWette) teile.push(zuWette);
+          return (
+            <SpielerZeile
+              key={id}
+              name={p.name}
+              avatar={p.avatar}
+              zusatz={teile.join(' · ')}
+              hinten={<ChipDelta betrag={e.chips[id] ?? 0} spieler={id} />}
+              hervorgehoben={e.erste.includes(id)}
+            />
+          );
+        })}
+      </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
     </View>
   );
@@ -348,8 +363,8 @@ const styles = StyleSheet.create({
     flex: 1,
     maxWidth: 52,
     aspectRatio: 0.85,
-    borderWidth: 2,
-    borderBottomWidth: kante.kachel,
+    borderWidth: 2.5,
+    borderBottomWidth: 2.5 + kante.kachel,
     borderRadius: radius.karte,
     alignItems: 'center',
     justifyContent: 'center',
@@ -366,7 +381,7 @@ const styles = StyleSheet.create({
     height: 64,
     minHeight: TIPPFLAECHE_MIN,
     borderWidth: 2,
-    borderBottomWidth: kante.kachel,
+    borderBottomWidth: 2 + kante.kachel,
     borderRadius: radius.kachel,
     alignItems: 'center',
     justifyContent: 'center',

@@ -4,8 +4,10 @@ import { StyleSheet, View } from 'react-native';
 
 import { TIMER_MS } from '@/engine/timer';
 import {
+  BandBlock,
   ChipDelta,
-  FrageKopf,
+  ErgebnisKopf,
+  Merkzettel,
   type RundenProps,
   Spannung,
   SpielerWahl,
@@ -15,8 +17,7 @@ import {
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
-import { SYMBOL_GEWICHT, spielSymbol } from '@/ui/symbole';
-import { useTheme } from '@/ui/theme';
+import { spielSymbol } from '@/ui/symbole';
 import { Timer } from '@/ui/Timer';
 import { abstand } from '@/ui/tokens';
 import { WUNDERTUETE } from '@/engine/scoring';
@@ -101,41 +102,48 @@ function Versteigerung({ zustand: z, spieler, pausiert, senden }: Props) {
   );
   return (
     <View style={styles.block} testID="wt-versteigerung">
-      <FrageKopf
-        oben={t('wundertuete.versteigerung', { nummer: z.index + 1, anzahl: z.tueten.length })}
-        frage={t('wundertuete.anleitung')}
-        kompakt
-      />
-      <View style={styles.zeile}>
-        <View style={styles.flex}>
-          <Schrift art="titel" testID="wt-hoechstgebot">
-            {gebot
-              ? t('wundertuete.hoechstgebot', { betrag: formatiereZahl(gebot.betrag) })
-              : t('wundertuete.keinGebot')}
-          </Schrift>
-          {gebot ? (
-            <Schrift gedaempft>
-              {t('wundertuete.von', { name: spielerMitId(spieler, gebot.spieler).name })}
+      {/* Gebot und Countdown groß auf der Farbfläche, wie beim Auktionator. */}
+      <BandBlock>
+        <View style={styles.zeile}>
+          <View style={styles.flex}>
+            <Schrift art="etikett">
+              {t('wundertuete.versteigerung', { nummer: z.index + 1, anzahl: z.tueten.length })}
             </Schrift>
-          ) : null}
-          <Ansage
+            <Schrift art="titel" testID="wt-hoechstgebot">
+              {gebot
+                ? t('wundertuete.hoechstgebot', { betrag: formatiereZahl(gebot.betrag) })
+                : t('wundertuete.keinGebot')}
+            </Schrift>
+            {gebot ? (
+              <Schrift>
+                {t('wundertuete.von', { name: spielerMitId(spieler, gebot.spieler).name })}
+              </Schrift>
+            ) : null}
+            <Ansage
+              key={z.gebote.length}
+              dauer={dauer}
+              laeuft={!pausiert}
+              vorGebot={
+                gebot
+                  ? undefined
+                  : t('wundertuete.werBietet', { betrag: formatiereZahl(naechstes) })
+              }
+            />
+          </View>
+          <Timer
             key={z.gebote.length}
-            dauer={dauer}
+            dauerMs={dauer}
             laeuft={!pausiert}
-            vorGebot={
-              gebot ? undefined : t('wundertuete.werBietet', { betrag: formatiereZahl(naechstes) })
-            }
+            onAbgelaufen={() => senden({ typ: 'weiter' })}
+            groesse={64}
+            gefuellt
+            testID="wt-countdown"
           />
         </View>
-        <Timer
-          key={z.gebote.length}
-          dauerMs={dauer}
-          laeuft={!pausiert}
-          onAbgelaufen={() => senden({ typ: 'weiter' })}
-          groesse={64}
-          testID="wt-countdown"
-        />
-      </View>
+      </BandBlock>
+      <Schrift art="klein" gedaempft>
+        {t('wundertuete.anleitung')}
+      </Schrift>
       <SpielerWahl
         spieler={teilnehmer}
         gewaehlt={gebot?.spieler ?? null}
@@ -172,23 +180,18 @@ function Versteigerung({ zustand: z, spieler, pausiert, senden }: Props) {
 
 function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const { t } = useTranslation();
-  const { farben } = useTheme();
   const e = z.ergebnisse[z.ergebnisse.length - 1];
   if (!e) return null;
   const letzte = z.index + 1 >= z.tueten.length;
   const kaeufer = e.kaeufer ? spielerMitId(spieler, e.kaeufer) : null;
-  const Symbol = spielSymbol.wundertuete;
   return (
     <View style={styles.block} testID="aufloesung">
-      <Schrift art="etikett" gedaempft>
-        {t('wundertuete.tuete', { nummer: z.index + 1, anzahl: z.tueten.length })}
-      </Schrift>
-      <View style={styles.mitte}>
-        <Symbol size={56} color={farben.text} weight={SYMBOL_GEWICHT} />
-        <Schrift art="titel" mittig accessibilityRole="header">
-          {t('wundertuete.warenDrin', { betrag: formatiereZahl(e.drin) })}
-        </Schrift>
-      </View>
+      <ErgebnisKopf
+        symbol={spielSymbol.wundertuete}
+        oben={t('wundertuete.tuete', { nummer: z.index + 1, anzahl: z.tueten.length })}
+        wert={t('wundertuete.warenDrin', { betrag: formatiereZahl(e.drin) })}
+        klein
+      />
       {kaeufer ? (
         <SpielerZeile
           name={kaeufer.name}
@@ -198,7 +201,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
           hervorgehoben
         />
       ) : (
-        <Schrift>{t('wundertuete.keinerGeboten')}</Schrift>
+        <Merkzettel text={t('wundertuete.keinerGeboten')} />
       )}
       <WeiterKnopf
         titel={letzte ? undefined : t('wundertuete.naechsteTuete')}
@@ -210,7 +213,6 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
 
 const styles = StyleSheet.create({
   block: { gap: abstand.m },
-  mitte: { alignItems: 'center', gap: abstand.m, paddingVertical: abstand.l },
   zeile: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
   flex: { flex: 1 },
 });

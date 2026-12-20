@@ -7,20 +7,23 @@ import { TIMER_MS } from '@/engine/timer';
 import type { SpielerId } from '@/engine/typen';
 import {
   ChipDelta,
+  ErgebnisKopf,
   FrageKopf,
+  Merkzettel,
   Reihum,
   type RundenProps,
   Spannung,
   spielerMitId,
   WeiterKnopf,
+  Zeilen,
 } from '@/partie/ui/gemeinsam';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { WettEinsatz } from '@/partie/ui/WettEinsatz';
 import { Auswahl } from '@/ui/Auswahl';
 import { Knopf } from '@/ui/Knopf';
+import { useBandFarbe } from '@/ui/Kopfband';
 import { Schrift } from '@/ui/Schrift';
-import { useTheme } from '@/ui/theme';
-import { abstand } from '@/ui/tokens';
+import { abstand, kante, radius, textAufFlaeche } from '@/ui/tokens';
 import { glaubstDuMir, type GlaubstDuMirAktion, type GlaubstDuMirZustand } from '../logic';
 
 type Props = RundenProps<GlaubstDuMirZustand, GlaubstDuMirAktion>;
@@ -101,24 +104,19 @@ function Sprechen({
   onWahl,
 }: Props & { oben: string; onWahl: (stimmt: boolean) => void }) {
   const { t } = useTranslation();
-  const { farben } = useTheme();
   const runde = z.runden[z.index];
   if (!runde) return null;
   const { behauptung } = runde;
   return (
     <View style={styles.block}>
       <FrageKopf oben={oben} frage={behauptung.behauptung} kompakt />
-      <Schrift
-        art="ueberschrift"
-        farbe={behauptung.wahr ? farben.richtig : farben.falsch}
+      <Merkzettel
+        art={behauptung.wahr ? 'richtig' : 'falsch'}
+        titel={behauptung.wahr ? t('glaubstDuMir.loesungWahr') : t('glaubstDuMir.loesungUnsinn')}
+        text={behauptung.erklaerung}
+        klein={t('glaubstDuMir.nurDu')}
         testID="loesung"
-      >
-        {behauptung.wahr ? t('glaubstDuMir.loesungWahr') : t('glaubstDuMir.loesungUnsinn')}
-      </Schrift>
-      <Schrift gedaempft>{behauptung.erklaerung}</Schrift>
-      <Schrift art="klein" gedaempft>
-        {t('glaubstDuMir.nurDu')}
-      </Schrift>
+      />
       <Schrift art="textFett">{t('glaubstDuMir.wasSagst')}</Schrift>
       <View style={styles.zeile}>
         <Knopf
@@ -145,6 +143,7 @@ function Vorlesen({
   onFertig,
 }: Props & { stimmt: boolean; onFertig: () => void }) {
   const { t } = useTranslation();
+  const band = useBandFarbe();
   const runde = z.runden[z.index];
   if (!runde) return null;
   return (
@@ -152,11 +151,13 @@ function Vorlesen({
       <Schrift art="etikett" gedaempft>
         {t('glaubstDuMir.liesVor')}
       </Schrift>
-      <Schrift art="titel">{`„${runde.behauptung.behauptung}“`}</Schrift>
+      <FrageKopf frage={`„${runde.behauptung.behauptung}“`} frei />
       <Schrift art="textFett">{t('glaubstDuMir.undSag')}</Schrift>
-      <Schrift art="ueberschrift" testID="vorlesen-antwort">
-        {stimmt ? t('glaubstDuMir.satzStimmt') : t('glaubstDuMir.satzUnsinn')}
-      </Schrift>
+      <View style={[styles.sag, { backgroundColor: band.basis, borderColor: band.kante }]}>
+        <Schrift art="titel" farbe={textAufFlaeche} mittig testID="vorlesen-antwort">
+          {stimmt ? t('glaubstDuMir.satzStimmt') : t('glaubstDuMir.satzUnsinn')}
+        </Schrift>
+      </View>
       <Knopf titel={t('glaubstDuMir.vorgelesen')} onPress={onFertig} testID="vorgelesen" />
     </View>
   );
@@ -219,7 +220,6 @@ function Wette({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId })
 
 function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const { t } = useTranslation();
-  const { farben } = useTheme();
   const ergebnis = z.ergebnisse[z.ergebnisse.length - 1];
   if (!ergebnis) return null;
   const sprecher = spielerMitId(spieler, ergebnis.sprecher);
@@ -227,50 +227,57 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const wahr = ergebnis.behauptung.wahr;
   return (
     <View style={styles.block} testID="aufloesung">
-      <Schrift art="titel" farbe={wahr ? farben.richtig : farben.falsch} accessibilityRole="header">
-        {wahr ? t('glaubstDuMir.loesungWahr') : t('glaubstDuMir.loesungUnsinn')}
-      </Schrift>
-      <Schrift art="ueberschrift">
-        {ehrlich
-          ? t('glaubstDuMir.ehrlich', { name: sprecher.name })
-          : t('glaubstDuMir.gelogen', { name: sprecher.name })}
-      </Schrift>
-      <Schrift gedaempft>{ergebnis.behauptung.erklaerung}</Schrift>
-      <SpielerZeile
-        name={sprecher.name}
-        avatar={sprecher.avatar}
-        zusatz={
-          ergebnis.reingelegt.length > 0
-            ? t('glaubstDuMir.reingelegt', {
-                name: sprecher.name,
-                count: ergebnis.reingelegt.length,
-              })
-            : t('glaubstDuMir.niemandReingelegt', { name: sprecher.name })
+      <ErgebnisKopf
+        frage={ergebnis.behauptung.behauptung}
+        wert={wahr ? t('glaubstDuMir.loesungWahr') : t('glaubstDuMir.loesungUnsinn')}
+        unten={
+          ehrlich
+            ? t('glaubstDuMir.ehrlich', { name: sprecher.name })
+            : t('glaubstDuMir.gelogen', { name: sprecher.name })
         }
-        hinten={
-          <ChipDelta betrag={ergebnis.chips[ergebnis.sprecher] ?? 0} spieler={ergebnis.sprecher} />
-        }
-        hervorgehoben
+        klein
       />
-      {Object.entries(ergebnis.wetten).map(([id, wette]) => {
-        const s = spielerMitId(spieler, id);
-        const zusatz = wette
-          ? `${wette.glaube ? t('glaubstDuMir.glaubIch') : t('glaubstDuMir.glaubIchNicht')}${
-              wette.einsatz > 0
-                ? `, ${t('werVonUns.einsatzGesetzt', { betrag: wette.einsatz })}`
-                : ''
-            }`
-          : t('partie.keineEingabe');
-        return (
-          <SpielerZeile
-            key={id}
-            name={s.name}
-            avatar={s.avatar}
-            zusatz={zusatz}
-            hinten={<ChipDelta betrag={ergebnis.chips[id] ?? 0} spieler={id} />}
-          />
-        );
-      })}
+      <Schrift gedaempft>{ergebnis.behauptung.erklaerung}</Schrift>
+      <Zeilen>
+        <SpielerZeile
+          name={sprecher.name}
+          avatar={sprecher.avatar}
+          zusatz={
+            ergebnis.reingelegt.length > 0
+              ? t('glaubstDuMir.reingelegt', {
+                  name: sprecher.name,
+                  count: ergebnis.reingelegt.length,
+                })
+              : t('glaubstDuMir.niemandReingelegt', { name: sprecher.name })
+          }
+          hinten={
+            <ChipDelta
+              betrag={ergebnis.chips[ergebnis.sprecher] ?? 0}
+              spieler={ergebnis.sprecher}
+            />
+          }
+          hervorgehoben
+        />
+        {Object.entries(ergebnis.wetten).map(([id, wette]) => {
+          const s = spielerMitId(spieler, id);
+          const zusatz = wette
+            ? `${wette.glaube ? t('glaubstDuMir.glaubIch') : t('glaubstDuMir.glaubIchNicht')}${
+                wette.einsatz > 0
+                  ? `, ${t('werVonUns.einsatzGesetzt', { betrag: wette.einsatz })}`
+                  : ''
+              }`
+            : t('partie.keineEingabe');
+          return (
+            <SpielerZeile
+              key={id}
+              name={s.name}
+              avatar={s.avatar}
+              zusatz={zusatz}
+              hinten={<ChipDelta betrag={ergebnis.chips[id] ?? 0} spieler={id} />}
+            />
+          );
+        })}
+      </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
     </View>
   );
@@ -280,4 +287,11 @@ const styles = StyleSheet.create({
   block: { gap: abstand.m },
   zeile: { flexDirection: 'row', alignItems: 'center', gap: abstand.s },
   flex: { flex: 1 },
+  sag: {
+    alignSelf: 'stretch',
+    paddingVertical: abstand.s,
+    paddingHorizontal: abstand.m,
+    borderRadius: radius.kachel,
+    borderBottomWidth: kante.kachel,
+  },
 });

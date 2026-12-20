@@ -22,6 +22,8 @@ type Props = {
   onAbgelaufen?: () => void;
   /** Durchmesser in pt. */
   groesse?: number;
+  /** Mit eigener Fläche als Hintergrund, damit er auch auf einer Farbfläche gut lesbar ist. */
+  gefuellt?: boolean;
   testID?: string;
 };
 
@@ -37,7 +39,14 @@ const AnimatedCircle = Animated.createAnimatedComponent(Circle);
  * ruckelnder Darstellung nicht abdriftet. In den letzten 5 Sekunden wird er rot und das
  * Handy vibriert einmal kurz, am Ende noch einmal (SPEC 4.8, 16.5).
  */
-export function Timer({ dauerMs, laeuft, onAbgelaufen, groesse = 96, testID }: Props) {
+export function Timer({
+  dauerMs,
+  laeuft,
+  onAbgelaufen,
+  groesse = 96,
+  gefuellt = false,
+  testID,
+}: Props) {
   const { t } = useTranslation();
   const { farben } = useTheme();
   const haptik = useHaptik();
@@ -106,7 +115,7 @@ export function Timer({ dauerMs, laeuft, onAbgelaufen, groesse = 96, testID }: P
           cx={50}
           cy={50}
           r={radius}
-          fill="none"
+          fill={gefuellt ? farben.flaeche : 'none'}
           stroke={farben.linien}
           strokeWidth={STRICH}
         />

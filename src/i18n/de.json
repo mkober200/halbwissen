@@ -164,6 +164,7 @@
   },
   "weitergabe": {
     "gibAn": "Gib das Handy an {{name}}",
+    "gibAnOben": "Gib das Handy an",
     "halten": "Gedrückt halten zum Aufdecken",
     "hinweis": "Halte den Knopf gedrückt, bis der Inhalt erscheint."
   },
@@ -458,6 +459,7 @@
   },
   "werVonUns": {
     "stimme": "Deine Stimme: Wer passt am besten?",
+    "meisteStimmen": "Die meisten Stimmen",
     "stimmenBeschriftung_one": "{{name}}: {{count}} Stimme",
     "stimmenBeschriftung_other": "{{name}}: {{count}} Stimmen",
     "richtigGetippt": "Richtig getippt: {{namen}}",
@@ -476,6 +478,7 @@
     "start": "Start",
     "stopp": "Stopp",
     "laeuft": "Läuft …",
+    "zielWar": "Das Ziel war",
     "ergebnisTitel_one": "Ziel: {{zahl}} Sekunde",
     "ergebnisTitel_other": "Ziel: {{zahl}} Sekunden",
     "daneben": "{{sekunden}} s daneben!",
@@ -592,6 +595,7 @@
     "tippMit": "{{wahl}}, {{betrag}} Chips",
     "tippOhne": "{{wahl}}, ohne Einsatz",
     "gewaehlt": "{{name}} hat gewählt: {{antwort}}",
+    "hatGewaehlt": "{{name}} hat gewählt",
     "erkannt_one": "{{count}} hat {{name}} richtig eingeschätzt.",
     "erkannt_other": "{{count}} haben {{name}} richtig eingeschätzt.",
     "niemandErkannt": "Niemand hat {{name}} richtig eingeschätzt."

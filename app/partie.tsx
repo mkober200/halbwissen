@@ -1,12 +1,22 @@
 import { router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BackHandler, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import type { Icon } from 'phosphor-react-native';
+import {
+  BackHandler,
+  Modal,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { doppelterEinsatz, halbierteZeit } from '@/engine/joker';
 import { aktuellerPlan, type PartieAktion, type PartieZustand } from '@/engine/partie';
 import type { StechenAktion } from '@/engine/stechen';
+import { MINISPIELE } from '@/games';
 import { FinaleRunde } from '@/games/finale/ui/FinaleRunde';
 import type { FachgebietZustand } from '@/games/fachgebiet/logic';
 import { FachgebietRunde } from '@/games/fachgebiet/ui/FachgebietRunde';
@@ -49,10 +59,26 @@ import { setzeEinstellung, useEinstellung } from '@/einstellungen/store';
 import { useHintergrundmusik } from '@/ui/musik';
 import { StechenAnsicht } from '@/partie/ui/StechenAnsicht';
 import { Zwischenstand } from '@/partie/ui/Zwischenstand';
+import {
+  Bandbogen,
+  BandFarbeProvider,
+  BandVollProvider,
+  INHALT_MAX,
+  useBandFarbe,
+  useBandMasse,
+} from '@/ui/Kopfband';
 import { Schrift } from '@/ui/Schrift';
 import { SYMBOL_GEWICHT, spielSymbol, symbol } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
-import { abstand, TIPPFLAECHE_MIN } from '@/ui/tokens';
+import {
+  abstand,
+  akzentFlaeche,
+  type Flaechenfarbe,
+  neutralFlaeche,
+  saeulenFlaeche,
+  textAufFlaeche,
+  TIPPFLAECHE_MIN,
+} from '@/ui/tokens';
 
 /**
  * Die laufende Partie im Ein-Handy-Modus (SPEC 4.4): zeigt je nach Phase Spielkarte, Runde,
@@ -212,7 +238,19 @@ function Inhalt({ zustand: z, weiter }: { zustand: PartieZustand; weiter: () => 
   }
 }
 
-/** Kopfzeile mit „Runde 2 von 4“, „?“ und Menü; darunter der Inhalt. */
+/** Farbe des Kopfbands: Säulenfarbe, sobald das Spiel feststeht, Signalrot im Finale, sonst dunkel. */
+function bandFarbe(z: PartieZustand, gelost: boolean): Flaechenfarbe {
+  const plan = aktuellerPlan(z);
+  const imSpiel = z.phase === 'spiel' || (z.phase === 'spielkarte' && gelost);
+  if (!plan || !imSpiel) return neutralFlaeche;
+  return plan.id === 'finale' ? akzentFlaeche : saeulenFlaeche[MINISPIELE[plan.id].saeule];
+}
+
+/**
+ * Kopfband in der Farbe der Säule mit „Runde 2 von 4“, Musik, „?“ und Menü; darunter der Inhalt
+ * (DECISIONS.md „Spielbildschirme im neuen Design“). Der Inhalt kann das Band mit `BandFuss`
+ * fortsetzen oder mit `useBandVoll` den ganzen Bildschirm färben.
+ */
 function Rahmen({
   zustand: z,
   onHilfe,
@@ -226,6 +264,8 @@ function Rahmen({
 }) {
   const { t } = useTranslation();
   const { farben } = useTheme();
+  const rand = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
   const plan = aktuellerPlan(z);
   const Hilfe = symbol.hilfe;
   const Menue = symbol.menue;
@@ -240,69 +280,132 @@ function Rahmen({
   const spielkarte = z.phase === 'spielkarte' && plan;
   // Erst im Spiel: Auf der Spielkarte würde das Symbol oben das Ergebnis der Auslosung verraten.
   const SpielSymbol = plan && z.phase === 'spiel' ? spielSymbol[plan.id] : null;
+  // Die Auslosung dieser Runde ist durch: Ab jetzt darf das Band die Farbe der Säule zeigen.
+  const rundenSchluessel = `${z.rundeIndex}-${plan?.id ?? ''}`;
+  const [gelost, setGelost] = useState<string | null>(null);
+  const band = bandFarbe(z, plan?.id === 'finale' || gelost === rundenSchluessel);
+  const [voll, setVoll] = useState(false);
+  const masse = useBandMasse();
+  const bogen = voll ? null : (
+    <View
+      pointerEvents="none"
+      style={[styles.bogen, { left: -Math.max(0, (width - INHALT_MAX) / 2) }]}
+    >
+      <Bandbogen farbe={band.basis} breite={width} tiefe={masse.bogen} />
+    </View>
+  );
 
   return (
-    <SafeAreaView style={[styles.wurzel, { backgroundColor: farben.hintergrund }]} testID="partie">
-      <View style={styles.kopf}>
-        <View style={styles.titel} accessible accessibilityRole="header">
-          <View style={styles.titelZeile}>
-            {SpielSymbol ? (
-              <SpielSymbol size={20} color={farben.text} weight={SYMBOL_GEWICHT} />
-            ) : null}
-            <Schrift art="textFett" testID="partie-runde">
-              {titel}
-            </Schrift>
+    <BandFarbeProvider value={band}>
+      <BandVollProvider value={setVoll}>
+        <View
+          style={[styles.wurzel, { backgroundColor: voll ? band.basis : farben.hintergrund }]}
+          testID="partie"
+        >
+          <View style={{ backgroundColor: band.basis, paddingTop: rand.top }}>
+            <View style={styles.kopf}>
+              <View style={styles.titel} accessible accessibilityRole="header">
+                <View style={[styles.pille, { backgroundColor: band.kante }]}>
+                  {SpielSymbol ? (
+                    <SpielSymbol size={18} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
+                  ) : null}
+                  <Schrift art="textFett" farbe={textAufFlaeche} testID="partie-runde">
+                    {titel}
+                  </Schrift>
+                </View>
+                {z.pausiert ? (
+                  <Schrift art="klein" farbe={textAufFlaeche} testID="partie-pausiert">
+                    {t('partie.pausiert')}
+                  </Schrift>
+                ) : null}
+              </View>
+              <MusikKnopf />
+              {onHilfe ? (
+                <KopfKnopf
+                  symbol={Hilfe}
+                  beschriftung={t('partie.hilfe')}
+                  onPress={onHilfe}
+                  testID="partie-hilfe"
+                />
+              ) : null}
+              {onMenue ? (
+                <KopfKnopf
+                  symbol={Menue}
+                  beschriftung={t('partie.menue')}
+                  onPress={onMenue}
+                  testID="partie-menue"
+                />
+              ) : null}
+            </View>
           </View>
-          {z.pausiert ? (
-            <Schrift art="klein" farbe={farben.akzent} testID="partie-pausiert">
-              {t('partie.pausiert')}
-            </Schrift>
-          ) : null}
+          {spielkarte ? (
+            <View
+              style={[
+                styles.karte,
+                { paddingTop: masse.abstand, paddingBottom: abstand.l + rand.bottom },
+              ]}
+            >
+              {bogen}
+              <JokerTor zustand={z} senden={sende}>
+                <RundenStart
+                  key={rundenSchluessel}
+                  zustand={z}
+                  senden={sende}
+                  onGelost={() => setGelost(rundenSchluessel)}
+                />
+              </JokerTor>
+              {children}
+            </View>
+          ) : (
+            <ScrollView
+              contentContainerStyle={[
+                styles.inhalt,
+                { paddingTop: masse.abstand, paddingBottom: abstand.s + rand.bottom },
+              ]}
+              keyboardShouldPersistTaps="handled"
+            >
+              {bogen}
+              {children}
+            </ScrollView>
+          )}
         </View>
-        <MusikKnopf />
-        {onHilfe ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t('partie.hilfe')}
-            onPress={onHilfe}
-            style={styles.symbolKnopf}
-            testID="partie-hilfe"
-          >
-            <Hilfe size={28} color={farben.text} weight={SYMBOL_GEWICHT} />
-          </Pressable>
-        ) : null}
-        {onMenue ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t('partie.menue')}
-            onPress={onMenue}
-            style={styles.symbolKnopf}
-            testID="partie-menue"
-          >
-            <Menue size={28} color={farben.text} weight={SYMBOL_GEWICHT} />
-          </Pressable>
-        ) : null}
-      </View>
-      {spielkarte ? (
-        <View style={styles.karte}>
-          <JokerTor zustand={z} senden={sende}>
-            <RundenStart key={`${z.rundeIndex}-${plan.id}`} zustand={z} senden={sende} />
-          </JokerTor>
-          {children}
-        </View>
-      ) : (
-        <ScrollView contentContainerStyle={styles.inhalt} keyboardShouldPersistTaps="handled">
-          {children}
-        </ScrollView>
-      )}
-    </SafeAreaView>
+      </BandVollProvider>
+    </BandFarbeProvider>
   );
 }
 
-/** Noten-Knopf links neben dem „?“: Musik an oder aus. Aus = durchgestrichen. */
+/** Runder Symbol-Knopf im Kopfband: weißes Symbol auf der dunkleren Bandfarbe, 48 pt Tippfläche. */
+function KopfKnopf({
+  symbol: Symbol,
+  beschriftung,
+  onPress,
+  testID,
+}: {
+  symbol: Icon;
+  beschriftung: string;
+  onPress: () => void;
+  testID: string;
+}) {
+  const band = useBandFarbe();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={beschriftung}
+      onPress={onPress}
+      style={styles.symbolKnopf}
+      testID={testID}
+    >
+      <View style={[styles.kreis, { backgroundColor: band.kante }]}>
+        <Symbol size={24} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
+      </View>
+    </Pressable>
+  );
+}
+
+/** Noten-Knopf links neben dem „?“: Musik an oder aus. Aus = blass und durchgestrichen. */
 function MusikKnopf() {
   const { t } = useTranslation();
-  const { farben } = useTheme();
+  const band = useBandFarbe();
   const an = useEinstellung('musik');
   const Noten = symbol.musik;
   return (
@@ -314,26 +417,42 @@ function MusikKnopf() {
       style={styles.symbolKnopf}
       testID="partie-musik"
     >
-      <Noten size={28} color={an ? farben.text : farben.textGedaempft} weight={SYMBOL_GEWICHT} />
-      {an ? null : (
-        <View
-          pointerEvents="none"
-          style={[
-            styles.durchgestrichen,
-            { backgroundColor: farben.textGedaempft, borderColor: farben.hintergrund },
-          ]}
-        />
-      )}
+      <View style={[styles.kreis, { backgroundColor: band.kante }]}>
+        <View style={an ? null : styles.blass}>
+          <Noten size={24} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
+        </View>
+        {an ? null : (
+          <View
+            pointerEvents="none"
+            style={[
+              styles.durchgestrichen,
+              { backgroundColor: textAufFlaeche, borderColor: band.kante },
+            ]}
+          />
+        )}
+      </View>
     </Pressable>
   );
 }
 
+/** Die Spielkarte über „?“: gleiche Farbfläche oben wie im Spiel. */
 function Vollbild({ children }: { children: React.ReactNode }) {
   const { farben } = useTheme();
+  const band = useBandFarbe();
+  const rand = useSafeAreaInsets();
+  const masse = useBandMasse();
   return (
-    <SafeAreaView style={[styles.wurzel, styles.karte, { backgroundColor: farben.hintergrund }]}>
-      {children}
-    </SafeAreaView>
+    <View style={[styles.wurzel, { backgroundColor: farben.hintergrund }]}>
+      <View style={{ backgroundColor: band.basis, height: rand.top }} />
+      <View
+        style={[
+          styles.karte,
+          { paddingTop: masse.abstand, paddingBottom: abstand.l + rand.bottom },
+        ]}
+      >
+        {children}
+      </View>
+    </View>
   );
 }
 
@@ -342,43 +461,58 @@ const styles = StyleSheet.create({
   kopf: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: abstand.xs,
     paddingHorizontal: abstand.m,
-    minHeight: TIPPFLAECHE_MIN + abstand.s,
+    minHeight: TIPPFLAECHE_MIN + abstand.xs,
     width: '100%',
-    maxWidth: 560,
+    maxWidth: INHALT_MAX,
     alignSelf: 'center',
   },
-  titel: { flex: 1 },
-  titelZeile: { flexDirection: 'row', alignItems: 'center', gap: abstand.xs },
+  titel: { flex: 1, alignItems: 'flex-start', gap: 2 },
+  pille: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: abstand.xs + 2,
+    minHeight: 36,
+    paddingHorizontal: abstand.m - 2,
+    borderRadius: 18,
+  },
   symbolKnopf: {
     width: TIPPFLAECHE_MIN,
     height: TIPPFLAECHE_MIN,
     alignItems: 'center',
     justifyContent: 'center',
+    marginRight: -abstand.xs,
   },
+  kreis: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  blass: { opacity: 0.55 },
   durchgestrichen: {
     position: 'absolute',
-    width: 36,
+    width: 30,
     height: 6,
     borderRadius: 3,
     borderWidth: 1.5,
     transform: [{ rotate: '-45deg' }],
   },
+  bogen: { position: 'absolute', top: 0 },
   karte: {
     flex: 1,
-    padding: abstand.l,
+    paddingHorizontal: abstand.l,
     width: '100%',
-    maxWidth: 560,
+    maxWidth: INHALT_MAX,
     alignSelf: 'center',
   },
   inhalt: {
     flexGrow: 1,
     paddingHorizontal: abstand.m,
-    paddingVertical: abstand.s,
     gap: abstand.m,
     width: '100%',
-    maxWidth: 560,
+    maxWidth: INHALT_MAX,
     alignSelf: 'center',
   },
 });

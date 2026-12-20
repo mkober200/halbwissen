@@ -7,6 +7,7 @@ import { abstand } from '@/ui/tokens';
 import { mitEinheit } from '@/ui/zahlen';
 import {
   ChipDelta,
+  ErgebnisKopf,
   FrageKopf,
   Reihum,
   type RundenProps,
@@ -14,10 +15,11 @@ import {
   spielerMitId,
   useKurzerBildschirm,
   WeiterKnopf,
+  Zeilen,
 } from '@/partie/ui/gemeinsam';
 import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
-import { SpielerZeile } from '@/partie/ui/SpielerZeile';
+import { SpielerZeile, stimmungFuer } from '@/partie/ui/SpielerZeile';
 import {
   schaetzWette,
   type SchaetzWetteAktion,
@@ -110,45 +112,49 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
 
   return (
     <View style={styles.block} testID="aufloesung">
-      <FrageKopf frage={frage.frage} />
-      <View style={styles.antwort}>
-        <Schrift art="etikett" gedaempft>
-          {t('schaetzWette.richtig')}
-        </Schrift>
-        <Schrift art="titel" testID="richtige-zahl">
-          {mitEinheit(frage.antwort, frage.einheit)}
-        </Schrift>
-        {frage.zusatzfakt ? <Schrift>{frage.zusatzfakt}</Schrift> : null}
-        {frage.quelle ? (
-          <Schrift art="klein" gedaempft>
-            {t('partie.quelle', { quelle: frage.quelle })}
-          </Schrift>
-        ) : null}
-      </View>
+      <ErgebnisKopf
+        frage={frage.frage}
+        oben={t('schaetzWette.richtig')}
+        wert={mitEinheit(frage.antwort, frage.einheit)}
+        testID="richtige-zahl"
+      />
+      {frage.zusatzfakt || frage.quelle ? (
+        <View style={styles.antwort}>
+          {frage.zusatzfakt ? <Schrift>{frage.zusatzfakt}</Schrift> : null}
+          {frage.quelle ? (
+            <Schrift art="klein" gedaempft>
+              {t('partie.quelle', { quelle: frage.quelle })}
+            </Schrift>
+          ) : null}
+        </View>
+      ) : null}
       <GleichstandHinweis vorn={ergebnis.gewinner} spieler={spieler} geklaut={ergebnis.geklaut} />
       <Schrift art="textFett">{t('schaetzWette.alleSchaetzungen')}</Schrift>
-      {reihenfolge.map((id) => {
-        const s = spielerMitId(spieler, id);
-        const wert = ergebnis.schaetzungen[id];
-        const wette = ergebnis.wetten[id];
-        const teile = [
-          typeof wert === 'number' ? mitEinheit(wert, frage.einheit) : t('partie.keineEingabe'),
-        ];
-        const opfer = ergebnis.geklaut?.[id];
-        if (opfer) teile.push(t('joker.geklautVon', { name: spielerMitId(spieler, opfer).name }));
-        const zuWette = wettText(t, spieler, wette, ergebnis.gewinner, ergebnis.geklaut);
-        if (zuWette) teile.push(zuWette);
-        return (
-          <SpielerZeile
-            key={id}
-            name={s.name}
-            avatar={s.avatar}
-            zusatz={teile.join(' · ')}
-            hervorgehoben={gewinner.has(id)}
-            hinten={<ChipDelta betrag={ergebnis.chips[id] ?? 0} spieler={id} />}
-          />
-        );
-      })}
+      <Zeilen>
+        {reihenfolge.map((id) => {
+          const s = spielerMitId(spieler, id);
+          const wert = ergebnis.schaetzungen[id];
+          const wette = ergebnis.wetten[id];
+          const teile = [
+            typeof wert === 'number' ? mitEinheit(wert, frage.einheit) : t('partie.keineEingabe'),
+          ];
+          const opfer = ergebnis.geklaut?.[id];
+          if (opfer) teile.push(t('joker.geklautVon', { name: spielerMitId(spieler, opfer).name }));
+          const zuWette = wettText(t, spieler, wette, ergebnis.gewinner, ergebnis.geklaut);
+          if (zuWette) teile.push(zuWette);
+          return (
+            <SpielerZeile
+              key={id}
+              name={s.name}
+              avatar={s.avatar}
+              zusatz={teile.join(' · ')}
+              hervorgehoben={gewinner.has(id)}
+              stimmung={stimmungFuer(ergebnis.chips[id])}
+              hinten={<ChipDelta betrag={ergebnis.chips[id] ?? 0} spieler={id} />}
+            />
+          );
+        })}
+      </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
     </View>
   );

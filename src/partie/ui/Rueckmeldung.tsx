@@ -2,9 +2,18 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { useBandFarbe } from '@/ui/Kopfband';
 import { Schrift } from '@/ui/Schrift';
 import { useTheme } from '@/ui/theme';
-import { abstand, radius, TIPPFLAECHE_MIN } from '@/ui/tokens';
+import {
+  abstand,
+  kante,
+  minusFlaeche,
+  plusFlaeche,
+  radius,
+  textAufFlaeche,
+  TIPPFLAECHE_MIN,
+} from '@/ui/tokens';
 
 /**
  * Rückmeldung nach einem Tipp (DECISIONS.md „Richtige Antwort grün nach dem Tipp“): So lange
@@ -65,6 +74,7 @@ export function AntwortOption({
 }) {
   const { t } = useTranslation();
   const { farben } = useTheme();
+  const band = useBandFarbe();
   return (
     <Pressable
       accessibilityRole="button"
@@ -76,13 +86,23 @@ export function AntwortOption({
       style={({ pressed }) => [
         styles.option,
         {
-          borderColor: richtig ? farben.richtig : falsch ? farben.falsch : farben.text,
+          borderColor: richtig ? plusFlaeche : falsch ? minusFlaeche : farben.linien,
           backgroundColor: pressed ? farben.linien : farben.flaeche,
         },
         (richtig || falsch) && styles.markiert,
       ]}
     >
-      <Schrift art="ueberschrift">{buchstabe}</Schrift>
+      {/* Der Buchstabe als Marke in der Farbe des Spiels, nach dem Tipp grün oder rot. */}
+      <View
+        style={[
+          styles.marke,
+          { backgroundColor: richtig ? plusFlaeche : falsch ? minusFlaeche : band.basis },
+        ]}
+      >
+        <Schrift art="ueberschrift" farbe={textAufFlaeche}>
+          {buchstabe}
+        </Schrift>
+      </View>
       <View style={styles.flex}>
         <Schrift art="textFett">{text}</Schrift>
         {richtig || falsch ? (
@@ -118,10 +138,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: abstand.m,
     minHeight: TIPPFLAECHE_MIN + abstand.s,
-    paddingHorizontal: abstand.m,
-    paddingVertical: abstand.s,
+    paddingHorizontal: abstand.m - 2,
+    paddingVertical: abstand.xs,
     borderWidth: 2,
-    borderRadius: radius.klein,
+    borderBottomWidth: 2 + kante.kachel,
+    borderRadius: radius.kachel,
   },
-  markiert: { borderWidth: 4 },
+  marke: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  markiert: { borderWidth: 3, borderBottomWidth: 3 + kante.kachel },
 });

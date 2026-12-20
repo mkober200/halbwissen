@@ -85,6 +85,10 @@ export const textAufFlaeche = farben.hell.flaeche;
 /** Tinte auf Chip-Gold, in beiden Modi. */
 export const textAufGold = farben.hell.text;
 
+/** Pillen für gewonnene und verlorene Chips: weiße Schrift erfüllt darauf WCAG AA, in beiden Modi. */
+export const plusFlaeche = '#1B8046';
+export const minusFlaeche = '#C63838';
+
 /** Harte Schattenkante unter Karten und Kacheln und der Ring um Avatare. */
 export const harteKante: Record<Modus, string> = { hell: '#1B1A1F', dunkel: '#0A090C' };
 /** Kräftiger Rand um wichtige Flächen (Fragekarte, Zweit-Knopf). */

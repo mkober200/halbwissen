@@ -56,7 +56,8 @@ describe('Weitergabe', () => {
         onAufgedeckt={aufgedeckt}
       />,
     );
-    expect(screen.getByText('Gib das Handy an Lisa')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Gib das Handy an Lisa')).toBeOnTheScreen();
+    expect(screen.getByTestId('weitergabe-name')).toHaveTextContent('Lisa');
     expect(screen.getByLabelText('Figur auf Rosa')).toBeOnTheScreen();
 
     const knopf = screen.getByTestId('halten-knopf');

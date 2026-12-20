@@ -9,7 +9,7 @@ import { Fortschritt } from '@/ui/Banner';
 import { Schrift } from '@/ui/Schrift';
 import { useTheme } from '@/ui/theme';
 import { abstand } from '@/ui/tokens';
-import { WeiterKnopf } from './gemeinsam';
+import { BandBlock, WeiterKnopf } from './gemeinsam';
 import { jokerAnsage } from './Joker';
 import { plaetzeNachChips, Rangliste } from './Rangliste';
 
@@ -40,9 +40,11 @@ export function Zwischenstand({
 
   return (
     <View style={styles.block} testID="zwischenstand">
-      <Schrift art="titel" accessibilityRole="header">
-        {t('partie.zwischenstand')}
-      </Schrift>
+      <BandBlock>
+        <Schrift art="titel" mittig accessibilityRole="header">
+          {t('partie.zwischenstand')}
+        </Schrift>
+      </BandBlock>
       <Rangliste
         eintraege={plaetzeNachChips(z.spieler).map(({ spieler, platz }) => ({
           spieler,

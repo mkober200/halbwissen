@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { Schrift } from './Schrift';
 import { SYMBOL_GEWICHT, symbol } from './symbole';
 import { useTheme } from './theme';
-import { abstand, radius, TIPPFLAECHE_MIN } from './tokens';
+import { abstand, kante, kraeftigerRand, radius, TIPPFLAECHE_MIN } from './tokens';
 import { formatiereZiffern, zifferAnhaengen, zifferLoeschen } from './zahlen';
 
 type Props = {
@@ -42,7 +42,7 @@ export function Zahleneingabe({
   testID,
 }: Props) {
   const { t } = useTranslation();
-  const { farben } = useTheme();
+  const { farben, modus } = useTheme();
   const Loeschen = symbol.loeschen;
   const anzeigen = (ziffern: string) => (tausenderpunkte ? formatiereZiffern(ziffern) : ziffern);
 
@@ -63,7 +63,7 @@ export function Zahleneingabe({
         style={[
           styles.anzeige,
           kompakt && styles.anzeigeKompakt,
-          { borderColor: farben.text, backgroundColor: farben.flaeche },
+          { borderColor: kraeftigerRand[modus], backgroundColor: farben.flaeche },
         ]}
       >
         <Schrift
@@ -125,8 +125,8 @@ const styles = StyleSheet.create({
     alignItems: 'baseline',
     justifyContent: 'center',
     gap: abstand.s,
-    borderWidth: 2,
-    borderRadius: radius.karte - 4,
+    borderWidth: 2.5,
+    borderRadius: radius.kachel,
     paddingVertical: abstand.s,
     paddingHorizontal: abstand.m,
     marginBottom: abstand.s,
@@ -143,9 +143,11 @@ const styles = StyleSheet.create({
   },
   anzeigeKompakt: { paddingVertical: abstand.xs, marginBottom: 0 },
   tasteKompakt: { minHeight: TIPPFLAECHE_MIN },
+  // Tasten wie echte Tasten: klare Fläche mit harter Unterkante.
   flaeche: {
-    borderWidth: 1,
-    borderRadius: radius.klein,
+    borderWidth: 2,
+    borderBottomWidth: 2 + kante.kachel,
+    borderRadius: radius.kachel - 4,
   },
   ziffer: {
     fontSize: 26,

@@ -7,12 +7,14 @@ import { TIMER_MS } from '@/engine/timer';
 import type { SpielerId } from '@/engine/typen';
 import {
   ChipDelta,
+  ErgebnisKopf,
   FrageKopf,
   Reihum,
   type RundenProps,
   Spannung,
   spielerMitId,
   WeiterKnopf,
+  Zeilen,
 } from '@/partie/ui/gemeinsam';
 import { RueckmeldungZeile, useRueckmeldung } from '@/partie/ui/Rueckmeldung';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
@@ -93,17 +95,19 @@ function Waehlen({ zustand: z, senden, wer, oben }: Props & { wer: SpielerId; ob
   const { t } = useTranslation();
   const runde = z.runden[z.index];
   if (!runde) return null;
+  const lang = runde.frage.optionen.some((option) => option.length > OPTION_LANG);
   return (
     <View style={styles.block}>
       <FrageKopf oben={oben} frage={runde.frage.frage} />
       <Schrift gedaempft>{t('kennstDuMich.nurDu')}</Schrift>
-      <View style={styles.zeile}>
+      {/* Lange Antworten untereinander, damit kein Wort umbricht. */}
+      <View style={lang ? styles.spalte : styles.zeile}>
         {runde.frage.optionen.map((option, i) => (
           <Knopf
             key={i}
             titel={option}
             onPress={() => senden({ typ: 'antwort', spieler: wer, wahl: i })}
-            style={styles.flex}
+            style={lang ? undefined : styles.flex}
             testID={`kdm-wahl-${i}`}
           />
         ))}
@@ -160,9 +164,7 @@ function Tippen({
   }
   return (
     <View style={styles.block}>
-      <Schrift gedaempft numberOfLines={3}>
-        {runde.frage.frage}
-      </Schrift>
+      <FrageKopf frage={runde.frage.frage} kompakt />
       <View style={styles.zeile}>
         <Avatar wahl={person.avatar} groesse={40} />
         <Schrift art="ueberschrift" style={styles.flex}>
@@ -212,45 +214,55 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const antwort = e.frage.optionen[e.wahl] ?? '';
   return (
     <View style={styles.block} testID="aufloesung">
-      <Schrift gedaempft>{e.frage.frage}</Schrift>
-      <Schrift art="titel" accessibilityRole="header">
-        {t('kennstDuMich.gewaehlt', { name: person.name, antwort })}
-      </Schrift>
-      <SpielerZeile
-        name={person.name}
-        avatar={person.avatar}
-        zusatz={
-          e.erkannt.length > 0
-            ? t('kennstDuMich.erkannt', { count: e.erkannt.length, name: person.name })
-            : t('kennstDuMich.niemandErkannt', { name: person.name })
-        }
-        hinten={<ChipDelta betrag={e.chips[e.person] ?? 0} spieler={e.person} />}
-        hervorgehoben
+      <ErgebnisKopf
+        frage={e.frage.frage}
+        oben={t('kennstDuMich.hatGewaehlt', { name: person.name })}
+        wert={antwort}
+        klein
       />
-      {Object.entries(e.tipps).map(([id, tipp]) => {
-        const s = spielerMitId(spieler, id);
-        const zusatz = tipp
-          ? `${e.frage.optionen[tipp.wahl] ?? ''}${
-              tipp.einsatz > 0 ? `, ${t('werVonUns.einsatzGesetzt', { betrag: tipp.einsatz })}` : ''
-            }`
-          : t('partie.keineEingabe');
-        return (
-          <SpielerZeile
-            key={id}
-            name={s.name}
-            avatar={s.avatar}
-            zusatz={zusatz}
-            hinten={<ChipDelta betrag={e.chips[id] ?? 0} spieler={id} />}
-          />
-        );
-      })}
+      <Zeilen>
+        <SpielerZeile
+          name={person.name}
+          avatar={person.avatar}
+          zusatz={
+            e.erkannt.length > 0
+              ? t('kennstDuMich.erkannt', { count: e.erkannt.length, name: person.name })
+              : t('kennstDuMich.niemandErkannt', { name: person.name })
+          }
+          hinten={<ChipDelta betrag={e.chips[e.person] ?? 0} spieler={e.person} />}
+          hervorgehoben
+        />
+        {Object.entries(e.tipps).map(([id, tipp]) => {
+          const s = spielerMitId(spieler, id);
+          const zusatz = tipp
+            ? `${e.frage.optionen[tipp.wahl] ?? ''}${
+                tipp.einsatz > 0
+                  ? `, ${t('werVonUns.einsatzGesetzt', { betrag: tipp.einsatz })}`
+                  : ''
+              }`
+            : t('partie.keineEingabe');
+          return (
+            <SpielerZeile
+              key={id}
+              name={s.name}
+              avatar={s.avatar}
+              zusatz={zusatz}
+              hinten={<ChipDelta betrag={e.chips[id] ?? 0} spieler={id} />}
+            />
+          );
+        })}
+      </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
     </View>
   );
 }
 
+/** Ab so vielen Zeichen stehen die zwei Antworten untereinander. */
+const OPTION_LANG = 12;
+
 const styles = StyleSheet.create({
   block: { gap: abstand.m },
+  spalte: { gap: abstand.s },
   zeile: { flexDirection: 'row', alignItems: 'center', gap: abstand.s },
   flex: { flex: 1 },
 });

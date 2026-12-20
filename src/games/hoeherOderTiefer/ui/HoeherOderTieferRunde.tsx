@@ -4,19 +4,32 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import type { SpielerId } from '@/engine/typen';
 import {
   ChipDelta,
+  ErgebnisKopf,
   FrageKopf,
   Reihum,
   type RundenProps,
   Spannung,
   spielerMitId,
   WeiterKnopf,
+  Zeilen,
 } from '@/partie/ui/gemeinsam';
 import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
+import { useBandFarbe } from '@/ui/Kopfband';
 import { Schrift } from '@/ui/Schrift';
 import { useTheme } from '@/ui/theme';
-import { abstand, radius, TIPPFLAECHE_MIN } from '@/ui/tokens';
+import {
+  abstand,
+  kante,
+  kraeftigerRand,
+  minusFlaeche,
+  plusFlaeche,
+  radius,
+  schriftfamilie,
+  textAufFlaeche,
+  TIPPFLAECHE_MIN,
+} from '@/ui/tokens';
 import { mitEinheit } from '@/ui/zahlen';
 import { type Vergleich } from '../inhalt';
 import {
@@ -110,6 +123,7 @@ function Wetten({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId }
 
 function VergleichWahl({ zustand: z, pausiert, senden, wer }: Props & { wer: SpielerId }) {
   const { t } = useTranslation();
+  const band = useBandFarbe();
   const v = aktuellerVergleich(z);
   if (!v) return null;
   return (
@@ -136,9 +150,11 @@ function VergleichWahl({ zustand: z, pausiert, senden, wer }: Props & { wer: Spi
         onPress={() => senden({ typ: 'antwort', spieler: wer, seite: 'a' })}
         testID="hot-a"
       />
-      <Schrift art="textFett" gedaempft mittig>
-        {t('hoeherOderTiefer.oder')}
-      </Schrift>
+      <View style={[styles.oder, { backgroundColor: band.basis }]}>
+        <Schrift art="etikett" farbe={textAufFlaeche}>
+          {t('hoeherOderTiefer.oder')}
+        </Schrift>
+      </View>
       <SeitenKnopf
         name={v.b.name}
         disabled={pausiert}
@@ -165,7 +181,7 @@ function SeitenKnopf({
   onPress: () => void;
   testID: string;
 }) {
-  const { farben } = useTheme();
+  const { farben, modus } = useTheme();
   return (
     <Pressable
       accessibilityRole="button"
@@ -175,7 +191,11 @@ function SeitenKnopf({
       testID={testID}
       style={({ pressed }) => [
         styles.seite,
-        { borderColor: farben.text, backgroundColor: pressed ? farben.linien : farben.flaeche },
+        {
+          borderColor: kraeftigerRand[modus],
+          backgroundColor: pressed ? farben.linien : farben.flaeche,
+        },
+        pressed && styles.seiteGedrueckt,
       ]}
     >
       <Schrift art="ueberschrift" mittig>
@@ -208,23 +228,31 @@ function Werte({
               styles.wert,
               {
                 backgroundColor: farben.flaeche,
-                borderColor: richtig ? farben.richtig : farben.linien,
+                borderColor: richtig
+                  ? plusFlaeche
+                  : gewaehlt === seite
+                    ? minusFlaeche
+                    : farben.linien,
               },
-              richtig && styles.wertRichtig,
+              (richtig || gewaehlt === seite) && styles.wertRichtig,
             ]}
             testID={`hot-wert-${seite}`}
           >
             <Schrift art="textFett">{v[seite].name}</Schrift>
             <Schrift art="ueberschrift">{mitEinheit(v[seite].wert, v.einheit)}</Schrift>
             {richtig || gewaehlt === seite ? (
-              <Schrift art="klein" farbe={richtig ? farben.richtig : farben.falsch}>
-                {[
-                  richtig ? t('hoeherOderTiefer.richtig') : null,
-                  gewaehlt === seite ? t('hoeherOderTiefer.getippt') : null,
-                ]
-                  .filter(Boolean)
-                  .join(' · ')}
-              </Schrift>
+              <View
+                style={[styles.marke, { backgroundColor: richtig ? plusFlaeche : minusFlaeche }]}
+              >
+                <Schrift art="klein" farbe={textAufFlaeche} style={styles.markeText}>
+                  {[
+                    richtig ? t('hoeherOderTiefer.richtig') : null,
+                    gewaehlt === seite ? t('hoeherOderTiefer.getippt') : null,
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
+                </Schrift>
+              </View>
             ) : null}
           </View>
         );
@@ -258,12 +286,7 @@ function ZugErgebnis({ zustand: z, spieler, senden }: Props) {
   const naechster = naechsterAmZug(z);
   return (
     <View style={styles.block} testID="hot-zug">
-      <Schrift art="etikett" gedaempft>
-        {zug.vergleich.frage}
-      </Schrift>
-      <Schrift art="titel" accessibilityRole="header" accessibilityLiveRegion="polite">
-        {titel}
-      </Schrift>
+      <ErgebnisKopf frage={zug.vergleich.frage} wert={titel} klein />
       <Werte vergleich={zug.vergleich} loesung={zug.loesung} gewaehlt={antwort} />
       {zug.vergleich.quelle ? (
         <Schrift art="klein" gedaempft>
@@ -315,38 +338,38 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
         : t('hoeherOderTiefer.mehrereDrin', { namen });
   return (
     <View style={styles.block} testID="aufloesung">
-      <Schrift art="ueberschrift" accessibilityRole="header">
-        {kopf}
-      </Schrift>
+      <ErgebnisKopf wert={kopf} klein />
       <GleichstandHinweis vorn={e.gewinner} spieler={spieler} />
-      {reihenfolge.map((id) => {
-        const s = spielerMitId(spieler, id);
-        const wette = e.wetten[id];
-        const teile = einHandy
-          ? [
-              t('hoeherOderTiefer.serie', { serie: serie(id) }),
-              ...(e.zweite.includes(id) ? [t('hoeherOderTiefer.zweitlaengste')] : []),
-            ]
-          : [
-              e.gewinner.includes(id)
-                ? t('hoeherOderTiefer.nochDrin')
-                : e.zweite.includes(id)
-                  ? t('hoeherOderTiefer.zweiter')
-                  : t('hoeherOderTiefer.raus'),
-            ];
-        const zuWette = wettText(t, spieler, wette, e.gewinner);
-        if (zuWette) teile.push(zuWette);
-        return (
-          <SpielerZeile
-            key={id}
-            name={s.name}
-            avatar={s.avatar}
-            zusatz={teile.join(' · ')}
-            hinten={<ChipDelta betrag={e.chips[id] ?? 0} spieler={id} />}
-            hervorgehoben={e.gewinner.includes(id)}
-          />
-        );
-      })}
+      <Zeilen>
+        {reihenfolge.map((id) => {
+          const s = spielerMitId(spieler, id);
+          const wette = e.wetten[id];
+          const teile = einHandy
+            ? [
+                t('hoeherOderTiefer.serie', { serie: serie(id) }),
+                ...(e.zweite.includes(id) ? [t('hoeherOderTiefer.zweitlaengste')] : []),
+              ]
+            : [
+                e.gewinner.includes(id)
+                  ? t('hoeherOderTiefer.nochDrin')
+                  : e.zweite.includes(id)
+                    ? t('hoeherOderTiefer.zweiter')
+                    : t('hoeherOderTiefer.raus'),
+              ];
+          const zuWette = wettText(t, spieler, wette, e.gewinner);
+          if (zuWette) teile.push(zuWette);
+          return (
+            <SpielerZeile
+              key={id}
+              name={s.name}
+              avatar={s.avatar}
+              zusatz={teile.join(' · ')}
+              hinten={<ChipDelta betrag={e.chips[id] ?? 0} spieler={id} />}
+              hervorgehoben={e.gewinner.includes(id)}
+            />
+          );
+        })}
+      </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
     </View>
   );
@@ -360,16 +383,34 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: abstand.m,
     paddingVertical: abstand.s,
-    borderWidth: 2,
+    borderWidth: 2.5,
+    borderBottomWidth: 2.5 + kante.knopf,
+    borderRadius: radius.gross,
+  },
+  // Beim Drücken sinkt die Kachel hinein.
+  seiteGedrueckt: { borderBottomWidth: 2.5, marginTop: kante.knopf },
+  oder: {
+    alignSelf: 'center',
+    paddingHorizontal: abstand.m,
+    paddingVertical: 2,
+    borderRadius: radius.klein + 2,
+    marginVertical: -abstand.xs,
+  },
+  marke: {
+    alignSelf: 'flex-start',
+    paddingHorizontal: abstand.s,
+    paddingVertical: 1,
     borderRadius: radius.klein,
   },
+  markeText: { fontFamily: schriftfamilie.textFett },
   werte: { flexDirection: 'row', gap: abstand.s },
   wert: {
     flex: 1,
     gap: abstand.xs,
-    padding: abstand.m,
-    borderWidth: 1,
-    borderRadius: radius.klein,
+    padding: abstand.m - 2,
+    borderWidth: 2,
+    borderBottomWidth: 2 + kante.kachel,
+    borderRadius: radius.kachel,
   },
-  wertRichtig: { borderWidth: 3 },
+  wertRichtig: { borderWidth: 3, borderBottomWidth: 3 + kante.kachel },
 });

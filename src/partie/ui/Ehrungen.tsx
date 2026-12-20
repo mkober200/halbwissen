@@ -12,6 +12,7 @@ import { useTheme } from '@/ui/theme';
 import { abstand, radius } from '@/ui/tokens';
 import { formatiereZahl } from '@/ui/zahlen';
 import { useBewegungReduziert } from '@/ui/zugang';
+import { BandBlock } from './gemeinsam';
 
 /** Abstand, in dem die Ehrungen nacheinander erscheinen. */
 export const EHRUNG_ABSTAND_MS = 900;
@@ -42,9 +43,11 @@ export function Ehrungen({
 
   return (
     <View style={styles.block} testID="ehrungen">
-      <Schrift art="titel" accessibilityRole="header">
-        {t('ehrungen.titel')}
-      </Schrift>
+      <BandBlock>
+        <Schrift art="titel" mittig accessibilityRole="header">
+          {t('ehrungen.titel')}
+        </Schrift>
+      </BandBlock>
       {awards.length === 0 ? <Schrift gedaempft>{t('ehrungen.keine')}</Schrift> : null}
       {awards.slice(0, sichtbar).map((a) => {
         const s = spieler.find((x) => x.id === a.spieler);

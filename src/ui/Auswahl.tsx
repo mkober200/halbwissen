@@ -1,8 +1,9 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Schrift } from './Schrift';
+import { SYMBOL_GEWICHT, symbol } from './symbole';
 import { useTheme } from './theme';
-import { abstand, radius, TIPPFLAECHE_MIN } from './tokens';
+import { abstand, gewaehltFlaeche, kante, radius, textAufFlaeche, TIPPFLAECHE_MIN } from './tokens';
 
 export type Option<W extends string> = { wert: W; titel: string };
 
@@ -17,7 +18,10 @@ type Props<W extends string> = {
   testID?: string;
 };
 
-/** Eine von wenigen Möglichkeiten wählen, z. B. Schriftgröße „System“ oder „Groß“. */
+/**
+ * Eine von wenigen Möglichkeiten wählen, z. B. „Ja“ oder „Nein“: einzelne Tasten mit harter
+ * Unterkante, die gewählte mit rotem Rand und Haken (DECISIONS.md „Spielbildschirme im neuen Design“).
+ */
 export function Auswahl<W extends string>({
   optionen,
   wert,
@@ -26,13 +30,14 @@ export function Auswahl<W extends string>({
   kompakt = false,
   testID,
 }: Props<W>) {
-  const { farben } = useTheme();
+  const { farben, modus } = useTheme();
+  const Haken = symbol.haken;
   return (
     <View
       accessibilityRole="radiogroup"
       accessibilityLabel={beschriftung}
       testID={testID}
-      style={[styles.gruppe, { borderColor: farben.text }]}
+      style={[styles.gruppe, kompakt && styles.gruppeKompakt]}
     >
       {optionen.map((option) => {
         const gewaehlt = option.wert === wert;
@@ -46,12 +51,19 @@ export function Auswahl<W extends string>({
             style={[
               styles.option,
               kompakt && styles.kompakt,
-              { backgroundColor: gewaehlt ? farben.text : farben.flaeche },
+              gewaehlt
+                ? { borderColor: farben.akzent, backgroundColor: gewaehltFlaeche[modus] }
+                : { borderColor: farben.linien, backgroundColor: farben.flaeche },
             ]}
           >
-            <Schrift art="textFett" farbe={gewaehlt ? farben.hintergrund : farben.text} mittig>
+            <Schrift art="textFett" mittig>
               {option.titel}
             </Schrift>
+            {gewaehlt ? (
+              <View style={[styles.haken, { backgroundColor: farben.akzent }]}>
+                <Haken size={12} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
+              </View>
+            ) : null}
           </Pressable>
         );
       })}
@@ -60,14 +72,19 @@ export function Auswahl<W extends string>({
 }
 
 const styles = StyleSheet.create({
-  gruppe: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    borderWidth: 2,
-    borderRadius: radius.klein + 2,
-    overflow: 'hidden',
-  },
+  gruppe: { flexDirection: 'row', flexWrap: 'wrap', gap: abstand.s },
+  gruppeKompakt: { gap: abstand.xs },
   kompakt: { minWidth: 0, paddingHorizontal: abstand.xs },
+  haken: {
+    position: 'absolute',
+    top: -6,
+    right: -6,
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   option: {
     flexGrow: 1,
     flexBasis: 0,
@@ -77,5 +94,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: abstand.s,
     paddingVertical: abstand.xs,
+    borderWidth: 2,
+    borderBottomWidth: 2 + kante.kachel,
+    borderRadius: radius.kachel - 4,
   },
 });

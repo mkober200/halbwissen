@@ -6,16 +6,22 @@ import { type Siegerwette } from '@/engine/siegerwette';
 import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
 import type { SpielerId } from '@/engine/typen';
 import { Knopf } from '@/ui/Knopf';
+import { useBandFarbe } from '@/ui/Kopfband';
 import { Schrift } from '@/ui/Schrift';
-import { abstand } from '@/ui/tokens';
+import { useTheme } from '@/ui/theme';
+import { abstand, harteKante, kraeftigerRand, textAufFlaeche } from '@/ui/tokens';
 import { formatiereSekunden, formatiereZiel } from '@/ui/zahlen';
 import {
   ChipDelta,
+  ErgebnisKopf,
+  FrageKopf,
   Reihum,
   type RundenProps,
   Spannung,
   spielerMitId,
+  useKurzerBildschirm,
   WeiterKnopf,
+  Zeilen,
 } from '@/partie/ui/gemeinsam';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
@@ -50,14 +56,12 @@ export function InnereUhrRunde(props: Props) {
         pausiert={pausiert}
         onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}
       >
-        <Schrift art="etikett" gedaempft>
-          {t('innereUhr.durchgang', { nummer: z.index + 1, anzahl: z.zielzeiten.length })}
-        </Schrift>
         {wetten ? (
           <>
-            <Schrift art="ueberschrift">
-              {t('innereUhr.zielKurz', { count: ziel, zahl: formatiereZiel(ziel) })}
-            </Schrift>
+            <FrageKopf
+              oben={t('innereUhr.durchgang', { nummer: z.index + 1, anzahl: z.zielzeiten.length })}
+              frage={t('innereUhr.zielKurz', { count: ziel, zahl: formatiereZiel(ziel) })}
+            />
             {/* Nur auf sich selbst (DECISIONS.md): kein Name zu wählen, nur der Einsatz. */}
             <SiegerwetteEingabe
               spieler={[spielerMitId(spieler, am)]}
@@ -75,7 +79,12 @@ export function InnereUhrRunde(props: Props) {
             />
           </>
         ) : (
-          <Messung ziel={ziel} wer={am} senden={senden} />
+          <>
+            <Schrift art="etikett" gedaempft mittig>
+              {t('innereUhr.durchgang', { nummer: z.index + 1, anzahl: z.zielzeiten.length })}
+            </Schrift>
+            <Messung ziel={ziel} wer={am} senden={senden} />
+          </>
         )}
       </Reihum>
     );
@@ -108,6 +117,9 @@ export function Messung({
   onGestartet?: () => void;
 }) {
   const { t } = useTranslation();
+  const { farben, modus } = useTheme();
+  const band = useBandFarbe();
+  const kurz = useKurzerBildschirm();
   const [start, setStart] = useState<number | null>(null);
   const gesendet = useRef(false);
 
@@ -128,15 +140,83 @@ export function Messung({
     return () => clearTimeout(zeit);
   }, [start, wer, senden]);
 
+  const laeuft = start !== null;
+  const d = kurz ? 148 : 196;
+  // Die Sekunden-Angabe: Zahl groß, Einheit klein darunter.
+  const [zahl, ...einheit] = t('innereUhr.sekunden', {
+    count: ziel,
+    zahl: formatiereZiel(ziel),
+  }).split(' ');
   return (
-    <View style={styles.messung}>
-      <Schrift art="prinzip" mittig>
+    <View style={[styles.messung, kurz && styles.messungKurz]}>
+      <Schrift art={kurz ? 'ueberschrift' : 'prinzip'} mittig>
         {t('innereUhr.ziel')}
       </Schrift>
-      <Schrift art="logo" mittig testID="zielzeit">
-        {t('innereUhr.sekunden', { count: ziel, zahl: formatiereZiel(ziel) })}
-      </Schrift>
-      {start === null ? (
+      {/* Eine Stoppuhr ohne Zeiger: Nach dem Start wird sie farbig, verrät aber nichts (SPEC 6.16). */}
+      <View style={styles.uhr}>
+        <View
+          style={[
+            styles.krone,
+            { backgroundColor: kraeftigerRand[modus], borderColor: kraeftigerRand[modus] },
+          ]}
+        />
+        <View
+          style={[
+            styles.blatt,
+            {
+              width: d,
+              height: d + 6,
+              borderRadius: d / 2 + 3,
+              backgroundColor: laeuft ? band.basis : farben.flaeche,
+              borderColor: laeuft ? harteKante[modus] : kraeftigerRand[modus],
+            },
+          ]}
+        >
+          {STRICHE.map((winkel) => (
+            <View
+              key={winkel}
+              pointerEvents="none"
+              style={[styles.strichRahmen, { transform: [{ rotate: `${winkel}deg` }] }]}
+            >
+              <View
+                style={[
+                  styles.strich,
+                  winkel % 90 === 0 && styles.strichGross,
+                  { backgroundColor: laeuft ? textAufFlaeche : farben.textGedaempft },
+                ]}
+              />
+            </View>
+          ))}
+          {laeuft ? (
+            <Schrift
+              art={kurz ? 'ueberschrift' : 'titel'}
+              mittig
+              farbe={textAufFlaeche}
+              accessibilityLiveRegion="polite"
+              testID="uhr-laeuft"
+            >
+              {t('innereUhr.laeuft')}
+            </Schrift>
+          ) : (
+            <View
+              accessible
+              accessibilityLabel={[zahl, ...einheit].join(' ')}
+              style={styles.zielText}
+              testID="zielzeit"
+            >
+              <Schrift art="logo" mittig>
+                {zahl}
+              </Schrift>
+              <Schrift art="textFett" mittig gedaempft>
+                {einheit.join(' ')}
+              </Schrift>
+            </View>
+          )}
+        </View>
+      </View>
+      {laeuft ? (
+        <Knopf titel={t('innereUhr.stopp')} onPress={stopp} testID="uhr-stopp" />
+      ) : (
         <Knopf
           titel={t('innereUhr.start')}
           onPress={() => {
@@ -145,17 +225,13 @@ export function Messung({
           }}
           testID="uhr-start"
         />
-      ) : (
-        <>
-          <Schrift art="titel" mittig accessibilityLiveRegion="polite" testID="uhr-laeuft">
-            {t('innereUhr.laeuft')}
-          </Schrift>
-          <Knopf titel={t('innereUhr.stopp')} onPress={stopp} testID="uhr-stopp" />
-        </>
       )}
     </View>
   );
 }
+
+/** Zwölf Striche auf dem Zifferblatt. */
+const STRICHE = Array.from({ length: 12 }, (_, i) => i * 30);
 
 function Ergebnis({ zustand: z, spieler, senden }: Props) {
   const { t } = useTranslation();
@@ -171,31 +247,34 @@ function Ergebnis({ zustand: z, spieler, senden }: Props) {
   };
   return (
     <View style={styles.block} testID="aufloesung">
-      <Schrift art="ueberschrift">
-        {t('innereUhr.ergebnisTitel', {
+      <ErgebnisKopf
+        oben={t('innereUhr.zielWar')}
+        wert={t('innereUhr.sekunden', {
           count: ergebnis.zielSekunden,
           zahl: formatiereZiel(ergebnis.zielSekunden),
         })}
-      </Schrift>
+      />
       <GleichstandHinweis vorn={ergebnis.gewinner} spieler={spieler} />
-      {reihenfolge.map(([id, abweichung]) => {
-        const s = spielerMitId(spieler, id);
-        return (
-          <SpielerZeile
-            key={id}
-            name={s.name}
-            avatar={s.avatar}
-            hervorgehoben={gewinner.has(id)}
-            zusatz={[
-              abweichung === null
-                ? t('partie.keineEingabe')
-                : t('innereUhr.daneben', { sekunden: formatiereSekunden(abweichung) }),
-              ...zuWette(ergebnis.wetten[id]),
-            ].join(' · ')}
-            hinten={<ChipDelta betrag={ergebnis.chips[id] ?? 0} spieler={id} />}
-          />
-        );
-      })}
+      <Zeilen>
+        {reihenfolge.map(([id, abweichung]) => {
+          const s = spielerMitId(spieler, id);
+          return (
+            <SpielerZeile
+              key={id}
+              name={s.name}
+              avatar={s.avatar}
+              hervorgehoben={gewinner.has(id)}
+              zusatz={[
+                abweichung === null
+                  ? t('partie.keineEingabe')
+                  : t('innereUhr.daneben', { sekunden: formatiereSekunden(abweichung) }),
+                ...zuWette(ergebnis.wetten[id]),
+              ].join(' · ')}
+              hinten={<ChipDelta betrag={ergebnis.chips[id] ?? 0} spieler={id} />}
+            />
+          );
+        })}
+      </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
     </View>
   );
@@ -203,5 +282,25 @@ function Ergebnis({ zustand: z, spieler, senden }: Props) {
 
 const styles = StyleSheet.create({
   block: { gap: abstand.m },
-  messung: { gap: abstand.l, paddingVertical: abstand.l },
+  messung: { gap: abstand.m, paddingVertical: abstand.s },
+  messungKurz: { gap: abstand.s, paddingVertical: 0 },
+  uhr: { alignItems: 'center' },
+  krone: { width: 26, height: 12, borderTopLeftRadius: 5, borderTopRightRadius: 5 },
+  blatt: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 4,
+    borderBottomWidth: 10,
+  },
+  strichRahmen: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
+    alignItems: 'center',
+  },
+  strich: { width: 3, height: 8, marginTop: 6, borderRadius: 2 },
+  strichGross: { width: 4, height: 14 },
+  zielText: { alignItems: 'center' },
 });

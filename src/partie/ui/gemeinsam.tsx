@@ -1,4 +1,5 @@
 /** Bausteine, die alle Runden der Partie nutzen. */
+import type { Icon } from 'phosphor-react-native';
 import { type ReactNode, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
@@ -7,14 +8,29 @@ import { jokerTimer } from '@/engine/joker';
 import type { BasisAktion } from '@/engine/minispiel';
 import type { Spieler, SpielerId } from '@/engine/typen';
 import { Avatar } from '@/ui/Avatar';
+import { BandFuss, useBandFarbe, useBandMasse } from '@/ui/Kopfband';
 import { useKlang } from '@/ui/klang';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { useTheme } from '@/ui/theme';
 import { Timer } from '@/ui/Timer';
-import { abstand, bewegung, radius, TIPPFLAECHE_MIN } from '@/ui/tokens';
+import { SYMBOL_GEWICHT, symbol } from '@/ui/symbole';
+import {
+  abstand,
+  bewegung,
+  gewaehltFlaeche,
+  kante,
+  kraeftigerRand,
+  minusFlaeche,
+  plusFlaeche,
+  radius,
+  schriftfamilie,
+  textAufFlaeche,
+  TIPPFLAECHE_MIN,
+} from '@/ui/tokens';
 import { Weitergabe } from '@/ui/Weitergabe';
 import { formatiereZahl } from '@/ui/zahlen';
+import { useSchriftFaktor } from '@/ui/zugang';
 import { useJokerWirkung } from './JokerKontext';
 
 /** Kleine Handys (z. B. iPhone SE): dort rückt alles noch enger, damit nichts scrollt. */
@@ -85,21 +101,27 @@ export function Reihum({
 
   return (
     <View style={[styles.reihum, kurz && styles.reihumKurz]} testID={`eingabe-${spieler.id}`}>
-      <View style={styles.dran}>
-        <Avatar wahl={spieler.avatar} groesse={kurz ? 32 : 40} />
-        <Schrift art="ueberschrift" style={styles.flex} numberOfLines={2}>
-          {t('partie.istDran', { name: spieler.name })}
-        </Schrift>
-        {dauerMs !== null ? (
-          <Timer
-            key={timerSchluessel}
-            dauerMs={dauerMs}
-            laeuft={!pausiert}
-            onAbgelaufen={onZeitAbgelaufen}
-            groesse={kurz ? 48 : 56}
-            testID="eingabe-timer"
-          />
-        ) : null}
+      {/* Das Kopfband geht weiter: Wer dran ist, steht groß auf der Farbfläche, mit nachdenklichem Gesicht. */}
+      <View style={kurz ? styles.bandKurz : styles.band}>
+        <BandFuss>
+          <View style={styles.dran}>
+            <Avatar wahl={spieler.avatar} groesse={kurz ? 40 : 52} stimmung="dran" />
+            <Schrift art="ueberschrift" style={styles.flex} numberOfLines={2}>
+              {t('partie.istDran', { name: spieler.name })}
+            </Schrift>
+            {dauerMs !== null ? (
+              <Timer
+                key={timerSchluessel}
+                dauerMs={dauerMs}
+                laeuft={!pausiert}
+                onAbgelaufen={onZeitAbgelaufen}
+                groesse={kurz ? 48 : 56}
+                gefuellt
+                testID="eingabe-timer"
+              />
+            ) : null}
+          </View>
+        </BandFuss>
       </View>
       {children}
     </View>
@@ -153,7 +175,7 @@ export function EinsatzKopf({ titel, chips }: { titel: string; chips: number }) 
 }
 
 /**
- * Chip-Veränderung mit Vorzeichen, grün oder rot. Nie nur über die Farbe (SPEC 16.2).
+ * Chip-Veränderung mit Vorzeichen als Pille, grün oder rot. Nie nur über die Farbe (SPEC 16.2).
  * Mit `spieler`: Hat er „Doppelter Einsatz“ gespielt, steht der doppelte Betrag da (SPEC 8).
  */
 export function ChipDelta({
@@ -172,23 +194,216 @@ export function ChipDelta({
   const betrag = verdoppelt ? roh * 2 : roh;
   if (betrag === 0) {
     return (
-      <Schrift art="textFett" gedaempft testID={testID}>
-        ±0
-      </Schrift>
+      <View style={[styles.delta, { backgroundColor: farben.linien }]}>
+        <Schrift art="textFett" farbe={farben.text} testID={testID}>
+          ±0
+        </Schrift>
+      </View>
     );
   }
   const zahl = betrag > 0 ? `+${formatiereZahl(betrag)}` : formatiereZahl(betrag);
   const text = verdoppelt ? t('joker.doppelt', { betrag: zahl }) : zahl;
   return (
-    <Schrift
-      art="textFett"
-      farbe={betrag > 0 ? farben.richtig : farben.falsch}
-      accessibilityLabel={t('partie.deltaBeschriftung', { betrag: text })}
-      testID={testID}
-    >
-      {text}
-    </Schrift>
+    <View style={[styles.delta, { backgroundColor: betrag > 0 ? plusFlaeche : minusFlaeche }]}>
+      <Schrift
+        art="textFett"
+        farbe={textAufFlaeche}
+        accessibilityLabel={t('partie.deltaBeschriftung', { betrag: text })}
+        testID={testID}
+      >
+        {text}
+      </Schrift>
+    </View>
   );
+}
+
+/**
+ * Die Antwort groß auf der Farbfläche (DECISIONS.md „Spielbildschirme im neuen Design“): Das
+ * Kopfband geht weiter und zeigt oben klein die Frage, darunter „Richtig ist“ und die Antwort.
+ */
+export function ErgebnisKopf({
+  frage,
+  oben,
+  wert,
+  unten,
+  klein = false,
+  symbol: Symbol,
+  testID,
+}: {
+  /** Großes Symbol über der Antwort, z. B. die Tüte. */
+  symbol?: Icon;
+  /** Ganze Sätze statt einer Zahl: etwas kleinere Schrift. */
+  klein?: boolean;
+  /** Die Frage, klein zur Erinnerung. */
+  frage?: string;
+  /** Kleine Zeile über der Antwort, z. B. „Richtig ist“. */
+  oben?: string;
+  wert: string;
+  /** Zeile unter der Antwort. */
+  unten?: string;
+  /** Kennung der Antwort für Tests. */
+  testID?: string;
+}) {
+  const kurz = useKurzerBildschirm();
+  return (
+    <View style={kurz ? styles.bandKurz : styles.band}>
+      <BandFuss>
+        <View style={styles.ergebnis}>
+          {Symbol ? (
+            <Symbol size={kurz ? 36 : 48} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
+          ) : null}
+          {frage ? (
+            <Schrift art="klein" mittig numberOfLines={2}>
+              {frage}
+            </Schrift>
+          ) : null}
+          {oben ? (
+            <Schrift art="etikett" mittig>
+              {oben}
+            </Schrift>
+          ) : null}
+          <Schrift
+            art={klein ? (kurz ? 'ueberschrift' : 'titel') : kurz ? 'titel' : 'zahl'}
+            mittig
+            testID={testID}
+            accessibilityRole="header"
+          >
+            {wert}
+          </Schrift>
+          {unten ? (
+            <Schrift art="textFett" mittig>
+              {unten}
+            </Schrift>
+          ) : null}
+        </View>
+      </BandFuss>
+    </View>
+  );
+}
+
+/** Das Kopfband geht weiter: Der Inhalt steht weiß auf der Farbfläche über dem Bogen. */
+export function BandBlock({ children, testID }: { children: ReactNode; testID?: string }) {
+  const kurz = useKurzerBildschirm();
+  return (
+    <View style={kurz ? styles.bandKurz : styles.band} testID={testID}>
+      <BandFuss>{children}</BandFuss>
+    </View>
+  );
+}
+
+/**
+ * „Gib das Handy Mia.“ vor einem Geschicklichkeits-Zug: Name und Figur groß auf der Farbfläche,
+ * darunter kurz, was gleich passiert, und der Start-Knopf (DECISIONS.md „Spielbildschirme im neuen Design“).
+ */
+export function Bereit({
+  spieler,
+  titel,
+  oben,
+  obenTestID,
+  text,
+  fett,
+  knopf,
+  onLos,
+  deaktiviert = false,
+  testID,
+  knopfTestID,
+}: {
+  spieler: Spieler;
+  titel: string;
+  /** Kleine Zeile über dem Text, z. B. „Durchgang 1 von 2“. */
+  oben?: string;
+  obenTestID?: string;
+  text?: string;
+  /** Fette Zeile unter dem Text, z. B. wofür es Chips gibt. */
+  fett?: string;
+  knopf: string;
+  onLos: () => void;
+  deaktiviert?: boolean;
+  testID?: string;
+  knopfTestID?: string;
+}) {
+  const kurz = useKurzerBildschirm();
+  return (
+    <View style={[styles.reihum, kurz && styles.reihumKurz]} testID={testID}>
+      <View style={kurz ? styles.bandKurz : styles.band}>
+        <BandFuss>
+          <View style={styles.dran}>
+            <Avatar wahl={spieler.avatar} groesse={kurz ? 48 : 64} stimmung="dran" />
+            <Schrift art={kurz ? 'ueberschrift' : 'prinzip'} style={styles.flex}>
+              {titel}
+            </Schrift>
+          </View>
+        </BandFuss>
+      </View>
+      {oben || text || fett ? (
+        <Merkzettel oben={oben} obenTestID={obenTestID} text={text} fett={fett} />
+      ) : null}
+      <Knopf titel={knopf} onPress={onLos} deaktiviert={deaktiviert} testID={knopfTestID} />
+    </View>
+  );
+}
+
+/**
+ * Ein Zettel mit hartem Rand für kurze Erklärungen. Mit `art` steht oben eine farbige Zeile,
+ * z. B. „Die Behauptung stimmt.“ in Grün; die Farbe ist nie die einzige Auskunft (SPEC 16.2).
+ */
+export function Merkzettel({
+  oben,
+  obenTestID,
+  titel,
+  art = 'neutral',
+  text,
+  fett,
+  klein,
+  testID,
+}: {
+  oben?: string;
+  obenTestID?: string;
+  /** Fette Zeile unter dem Text. */
+  fett?: string;
+  /** Fette Zeile im farbigen Streifen. */
+  titel?: string;
+  art?: 'neutral' | 'richtig' | 'falsch';
+  text?: string;
+  /** Kleine graue Zeile am Ende, z. B. eine Quelle. */
+  klein?: string;
+  testID?: string;
+}) {
+  const { farben } = useTheme();
+  const band = useBandFarbe();
+  const streifen = art === 'richtig' ? plusFlaeche : art === 'falsch' ? minusFlaeche : band.basis;
+  return (
+    <View style={[styles.zettel, { backgroundColor: farben.flaeche, borderColor: farben.linien }]}>
+      {titel ? (
+        <View style={[styles.zettelTitel, { backgroundColor: streifen }]}>
+          <Schrift art="textFett" farbe={textAufFlaeche} testID={testID}>
+            {titel}
+          </Schrift>
+        </View>
+      ) : null}
+      {oben || text || fett || klein ? (
+        <View style={styles.zettelText}>
+          {oben ? (
+            <Schrift art="etikett" gedaempft testID={obenTestID}>
+              {oben}
+            </Schrift>
+          ) : null}
+          {text ? <Schrift>{text}</Schrift> : null}
+          {fett ? <Schrift art="textFett">{fett}</Schrift> : null}
+          {klein ? (
+            <Schrift art="klein" gedaempft>
+              {klein}
+            </Schrift>
+          ) : null}
+        </View>
+      ) : null}
+    </View>
+  );
+}
+
+/** Spielerzeilen untereinander mit engem Abstand, z. B. in einer Auflösung. */
+export function Zeilen({ children }: { children: ReactNode }) {
+  return <View style={styles.zeilen}>{children}</View>;
 }
 
 /** Weiter-Knopf am Ende einer Anzeige. */
@@ -201,32 +416,79 @@ export function WeiterKnopf({ onPress, titel }: { onPress: () => void; titel?: s
   );
 }
 
-/** Die Frage groß, mit kleiner Zeile darüber („Frage 1 von 2“). */
+/** Ab so vielen Zeichen steht die Frage in der kleineren Überschrift-Schrift. */
+const FRAGE_LANG = 70;
+
+/** Die Frage groß auf einer Karte mit kräftigem Rand, kleine Zeile darüber („Frage 1 von 2“). */
 export function FrageKopf({
   oben,
   frage,
   unten,
   kompakt = false,
+  frei = false,
+  testID,
 }: {
+  /** Kennung des Textes für Tests. */
+  testID?: string;
   oben?: string;
   frage: string;
   unten?: string;
+  /** Die Karte steht nicht direkt unter dem Kopfband und ragt deshalb nicht hinein. */
+  frei?: boolean;
   /** Kleinere Frage, damit darunter noch die Wette auf den Bildschirm passt. */
   kompakt?: boolean;
 }) {
   // Auf kleinen Handys immer die kleinere Frage ohne Nebenzeilen, damit nichts scrollt.
   const kurz = useKurzerBildschirm();
-  return (
-    <View style={styles.frage}>
-      {oben && !kurz ? (
-        <Schrift art="etikett" gedaempft>
-          {oben}
-        </Schrift>
-      ) : null}
-      <Schrift art={kompakt || kurz ? 'ueberschrift' : 'prinzip'} accessibilityRole="header">
+  const { farben, modus } = useTheme();
+  const band = useBandFarbe();
+  const { bogen } = useBandMasse();
+  const faktor = useSchriftFaktor();
+  if (kurz) {
+    return (
+      <Schrift art="ueberschrift" accessibilityRole="header" testID={testID}>
         {frage}
       </Schrift>
-      {unten && !kurz ? <Schrift gedaempft>{unten}</Schrift> : null}
+    );
+  }
+  // Lange Fragen etwas kleiner, damit die Karte nicht den halben Bildschirm füllt.
+  const klein = kompakt || frage.length > FRAGE_LANG;
+  return (
+    <View
+      style={[
+        styles.frage,
+        // Die Karte ragt ein Stück in den Bogen des Kopfbands, wie eine aufgelegte Spielkarte.
+        frei ? null : { marginTop: -bogen / 2 },
+        { backgroundColor: farben.flaeche, borderColor: kraeftigerRand[modus] },
+      ]}
+    >
+      <Schrift
+        art={klein ? 'ueberschrift' : 'prinzip'}
+        // In der Karte ist die Zeile schmaler: lange Fragen etwas kleiner, damit sie keine Zeile mehr brauchen.
+        style={
+          frage.length > FRAGE_LANG ? { fontSize: 20 * faktor, lineHeight: 25 * faktor } : null
+        }
+        accessibilityRole="header"
+        testID={testID}
+      >
+        {frage}
+      </Schrift>
+      {oben || unten ? (
+        <View style={styles.frageFuss}>
+          {unten ? (
+            <View style={[styles.frageHinweis, { backgroundColor: band.basis }]}>
+              <Schrift art="klein" farbe={textAufFlaeche} style={styles.frageHinweisText}>
+                {unten}
+              </Schrift>
+            </View>
+          ) : null}
+          {oben ? (
+            <Schrift art="etikett" gedaempft style={styles.frageNummer}>
+              {oben}
+            </Schrift>
+          ) : null}
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -258,6 +520,11 @@ export function spaltenFuer(anzahl: number, kurz: boolean): 1 | 2 | 3 | 4 {
   return 4;
 }
 
+/** Große Kacheln mit der Figur oben: nur bei wenigen Spielern und genug Platz. */
+export function hochkantFuer(anzahl: number, kurz: boolean): boolean {
+  return anzahl <= 6 && !kurz;
+}
+
 const SPALTEN_BREITE = { 1: '100%', 2: '50%', 3: '33.333%', 4: '25%' } as const;
 const SPALTEN_AVATAR = { 1: 40, 2: 32, 3: 28, 4: 22 } as const;
 
@@ -273,9 +540,12 @@ export function SpielerWahl({
   raster = false,
   testID,
 }: WahlProps) {
-  const { farben } = useTheme();
+  const { farben, modus } = useTheme();
   const kurz = useKurzerBildschirm();
-  const spalten = raster ? spaltenFuer(spieler.length, kurz) : 1;
+  // Bis sechs Spieler: große Kacheln mit der Figur oben, drei nebeneinander.
+  const hochkant = raster && hochkantFuer(spieler.length, kurz);
+  const spalten = hochkant ? 3 : raster ? spaltenFuer(spieler.length, kurz) : 1;
+  const Haken = symbol.haken;
   return (
     <View
       accessibilityRole="radiogroup"
@@ -300,25 +570,30 @@ export function SpielerWahl({
               styles.kachel,
               raster && spalten > 1 && styles.klein,
               spalten === 4 && styles.winzig,
-              {
-                borderColor: aktiv ? farben.text : farben.linien,
-                backgroundColor: farben.flaeche,
-              },
-              aktiv && styles.kachelAktiv,
+              hochkant && styles.hochkant,
+              aktiv
+                ? { borderColor: farben.akzent, backgroundColor: gewaehltFlaeche[modus] }
+                : { borderColor: farben.linien, backgroundColor: farben.flaeche },
               aus && styles.aus,
             ]}
           >
-            <Avatar wahl={s.avatar} groesse={SPALTEN_AVATAR[spalten]} />
-            <View style={styles.flex}>
-              <Schrift art="textFett" numberOfLines={1}>
+            {/* Alle Figuren schauen normal: In der Auswahl hat noch niemand gewonnen oder verloren. */}
+            <Avatar wahl={s.avatar} groesse={hochkant ? 40 : SPALTEN_AVATAR[spalten]} />
+            <View style={hochkant ? styles.hochkantText : styles.flex}>
+              <Schrift art="textFett" numberOfLines={1} mittig={hochkant}>
                 {s.name}
               </Schrift>
               {unter ? (
-                <Schrift art="klein" gedaempft numberOfLines={zusatzZeilen}>
+                <Schrift art="klein" gedaempft numberOfLines={zusatzZeilen} mittig={hochkant}>
                   {unter}
                 </Schrift>
               ) : null}
             </View>
+            {aktiv ? (
+              <View style={[styles.haken, { backgroundColor: farben.akzent }]}>
+                <Haken size={14} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
+              </View>
+            ) : null}
           </Pressable>
         );
         // Im Raster steckt jede Kachel in einer Zelle mit fester Breite: So bleibt die
@@ -338,12 +613,53 @@ export function SpielerWahl({
 const styles = StyleSheet.create({
   reihum: { gap: abstand.m },
   reihumKurz: { gap: abstand.s },
+  // Der Inhalt rückt näher an den Bogen heran.
+  band: { marginBottom: -abstand.s - abstand.xs },
+  bandKurz: { marginBottom: -abstand.xs },
   dran: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
   einsatzKopf: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', gap: abstand.s },
   flex: { flex: 1 },
   spannung: { flexGrow: 1, minHeight: 240, alignItems: 'center', justifyContent: 'center' },
   weiter: { marginTop: abstand.s },
-  frage: { gap: abstand.s },
+  ergebnis: { alignItems: 'center', gap: 2, paddingTop: abstand.xs },
+  zeilen: { gap: 6 },
+  zettel: {
+    borderWidth: 2,
+    borderBottomWidth: 2 + kante.kachel,
+    borderRadius: radius.kachel,
+    overflow: 'hidden',
+  },
+  zettelTitel: { paddingHorizontal: abstand.m - 2, paddingVertical: abstand.xs + 1 },
+  zettelText: { gap: abstand.xs, paddingHorizontal: abstand.m - 2, paddingVertical: abstand.s },
+  delta: {
+    minWidth: 52,
+    alignItems: 'center',
+    paddingHorizontal: abstand.s + 2,
+    paddingVertical: 2,
+    borderRadius: radius.klein + 2,
+  },
+  frage: {
+    gap: abstand.s,
+    paddingVertical: abstand.s + 2,
+    paddingHorizontal: abstand.m - 2,
+    borderWidth: 2.5,
+    borderBottomWidth: 2.5 + kante.kachel,
+    borderRadius: radius.gross,
+  },
+  frageFuss: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: abstand.s,
+  },
+  frageNummer: { flexGrow: 1, textAlign: 'right' },
+  frageHinweis: {
+    alignSelf: 'flex-start',
+    paddingHorizontal: abstand.s + 2,
+    paddingVertical: 2,
+    borderRadius: radius.klein,
+  },
+  frageHinweisText: { fontFamily: schriftfamilie.textFett },
   wahl: { gap: abstand.s },
   kachel: {
     flexDirection: 'row',
@@ -351,10 +667,29 @@ const styles = StyleSheet.create({
     gap: abstand.m,
     minHeight: TIPPFLAECHE_MIN + abstand.s,
     paddingHorizontal: abstand.m,
-    borderWidth: 1,
-    borderRadius: radius.klein,
+    borderWidth: 2,
+    borderBottomWidth: 2 + kante.kachel,
+    borderRadius: radius.kachel,
   },
-  kachelAktiv: { borderWidth: 3 },
+  hochkant: {
+    flexDirection: 'column',
+    justifyContent: 'center',
+    gap: 2,
+    minHeight: 0,
+    paddingVertical: abstand.xs + 2,
+    paddingHorizontal: abstand.xs,
+  },
+  hochkantText: { alignSelf: 'stretch' },
+  haken: {
+    position: 'absolute',
+    top: -7,
+    right: -7,
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   raster: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -abstand.xs },
   zelle: { padding: abstand.xs },
   klein: { minHeight: TIPPFLAECHE_MIN, gap: abstand.s, paddingHorizontal: abstand.s },

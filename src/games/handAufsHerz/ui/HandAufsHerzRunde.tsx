@@ -7,19 +7,21 @@ import { TIMER_MS } from '@/engine/timer';
 import type { SpielerId } from '@/engine/typen';
 import {
   ChipDelta,
+  ErgebnisKopf,
   FrageKopf,
   Reihum,
   type RundenProps,
   Spannung,
   spielerMitId,
   WeiterKnopf,
+  Zeilen,
 } from '@/partie/ui/gemeinsam';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { Auswahl } from '@/ui/Auswahl';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { useTheme } from '@/ui/theme';
-import { abstand, radius, TIPPFLAECHE_MIN } from '@/ui/tokens';
+import { abstand, kante, kraeftigerRand, radius, TIPPFLAECHE_MIN } from '@/ui/tokens';
 import { handAufsHerz, type HandAufsHerzAktion, type HandAufsHerzZustand } from '../logic';
 
 type Props = RundenProps<HandAufsHerzZustand, HandAufsHerzAktion>;
@@ -113,7 +115,7 @@ function Stepper({
   onAendern: (wert: number) => void;
 }) {
   const { t } = useTranslation();
-  const { farben } = useTheme();
+  const { farben, modus } = useTheme();
   const knopf = (zeichen: string, neu: number, beschriftung: string, testID: string) => {
     const aus = neu < 0 || neu > max;
     return (
@@ -126,7 +128,7 @@ function Stepper({
         testID={testID}
         style={[
           styles.stufe,
-          { borderColor: farben.text, backgroundColor: farben.flaeche },
+          { borderColor: kraeftigerRand[modus], backgroundColor: farben.flaeche },
           aus && styles.aus,
         ]}
       >
@@ -157,31 +159,36 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const beste = ergebnis.beste.map((id) => spielerMitId(spieler, id).name);
   return (
     <View style={styles.block} testID="aufloesung">
-      <Schrift gedaempft>{frageText(ergebnis.frage, t('partie.pikant'))}</Schrift>
-      <Schrift art="titel" accessibilityRole="header" testID="ja-anzahl">
-        {t('handAufsHerz.jaAnzahl', { count: ergebnis.jaAnzahl, gesamt: ergebnis.antworten })}
-      </Schrift>
-      {beste.length > 0 ? (
-        <Schrift art="textFett">
-          {t('handAufsHerz.genauester', { namen: beste.join(', ') })}
-        </Schrift>
-      ) : null}
+      <ErgebnisKopf
+        frage={frageText(ergebnis.frage, t('partie.pikant'))}
+        wert={t('handAufsHerz.jaAnzahl', {
+          count: ergebnis.jaAnzahl,
+          gesamt: ergebnis.antworten,
+        })}
+        unten={
+          beste.length > 0 ? t('handAufsHerz.genauester', { namen: beste.join(', ') }) : undefined
+        }
+        klein
+        testID="ja-anzahl"
+      />
       {/* Nur die Schätzungen, nie wer Ja gesagt hat (DECISIONS.md). */}
-      {Object.entries(ergebnis.schaetzungen).map(([id, zahl]) => {
-        const s = spielerMitId(spieler, id);
-        return (
-          <SpielerZeile
-            key={id}
-            name={s.name}
-            avatar={s.avatar}
-            zusatz={
-              zahl === null ? t('partie.keineEingabe') : t('handAufsHerz.schaetzte', { zahl })
-            }
-            hinten={<ChipDelta betrag={ergebnis.chips[id] ?? 0} spieler={id} />}
-            hervorgehoben={ergebnis.beste.includes(id)}
-          />
-        );
-      })}
+      <Zeilen>
+        {Object.entries(ergebnis.schaetzungen).map(([id, zahl]) => {
+          const s = spielerMitId(spieler, id);
+          return (
+            <SpielerZeile
+              key={id}
+              name={s.name}
+              avatar={s.avatar}
+              zusatz={
+                zahl === null ? t('partie.keineEingabe') : t('handAufsHerz.schaetzte', { zahl })
+              }
+              hinten={<ChipDelta betrag={ergebnis.chips[id] ?? 0} spieler={id} />}
+              hervorgehoben={ergebnis.beste.includes(id)}
+            />
+          );
+        })}
+      </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
     </View>
   );
@@ -199,8 +206,9 @@ const styles = StyleSheet.create({
   stufe: {
     width: TIPPFLAECHE_MIN,
     height: TIPPFLAECHE_MIN,
-    borderRadius: radius.klein,
-    borderWidth: 2,
+    borderRadius: radius.kachel - 4,
+    borderWidth: 2.5,
+    borderBottomWidth: 2.5 + kante.kachel,
     alignItems: 'center',
     justifyContent: 'center',
   },

@@ -1,11 +1,13 @@
-import type { ReactNode } from 'react';
+import { isValidElement, type ReactNode } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
+import type { Stimmung } from '@/engine/avatar';
 import type { Avatar as AvatarTyp } from '@/engine/typen';
 import { Avatar } from '@/ui/Avatar';
-import { Schrift } from '@/ui/Schrift';
+import { Schrift, SchriftFarbeProvider } from '@/ui/Schrift';
 import { useTheme } from '@/ui/theme';
-import { abstand, radius, TIPPFLAECHE_MIN } from '@/ui/tokens';
+import { ChipDelta } from './gemeinsam';
+import { abstand, goldFlaeche, harteKante, kante, radius, textAufGold } from '@/ui/tokens';
 
 type Props = {
   name: string;
@@ -16,11 +18,27 @@ type Props = {
   vorne?: ReactNode;
   /** Rechts, z. B. Chips oder ein Knopf. */
   hinten?: ReactNode;
+  /** Sieger-Zeile: Chip-Gold mit Tintenrand. */
   hervorgehoben?: boolean;
+  /**
+   * Gesicht der Figur. Nur mit Grund anders als normal: `froh`, wenn der Spieler hier Chips
+   * gewinnt, `traurig`, wenn er welche verliert (DECISIONS.md „Menschliche Figuren“).
+   * Ohne Angabe richtet es sich nach der Chip-Veränderung, die rechts in der Zeile steht.
+   */
+  stimmung?: Stimmung;
   testID?: string;
 };
 
-/** Eine Zeile mit Avatar und Name, für Spielerlisten und Ranglisten. */
+/** Gesicht zu einer Chip-Veränderung: gewonnen froh, verloren traurig, sonst normal. */
+export function stimmungFuer(delta: number | undefined): Stimmung {
+  if (!delta) return 'normal';
+  return delta > 0 ? 'froh' : 'traurig';
+}
+
+/**
+ * Eine Zeile mit Avatar und Name, für Spielerlisten, Auflösungen und Ranglisten: Fläche mit
+ * harter Unterkante, die Sieger-Zeile in Chip-Gold (DECISIONS.md „Spielbildschirme im neuen Design“).
+ */
 export function SpielerZeile({
   name,
   avatar,
@@ -28,27 +46,31 @@ export function SpielerZeile({
   vorne,
   hinten,
   hervorgehoben,
+  stimmung,
   testID,
 }: Props) {
-  const { farben } = useTheme();
+  const { farben, modus } = useTheme();
   // Auf normal hohen Handys kompakter, damit Auflösungen ohne Scrollen passen. Die Zeile ist
   // keine Tippfläche, die 48-pt-Regel gilt hier nicht.
   const eng = useWindowDimensions().height < 900;
-  return (
+  // Steht rechts ein Gewinn oder Verlust, zeigt die Figur ihn auch im Gesicht.
+  const ausDelta =
+    isValidElement<{ betrag: number }>(hinten) && hinten.type === ChipDelta
+      ? stimmungFuer(hinten.props.betrag)
+      : 'normal';
+  const zeile = (
     <View
       testID={testID}
       style={[
         styles.zeile,
-        {
-          backgroundColor: farben.flaeche,
-          borderColor: hervorgehoben ? farben.chips : farben.linien,
-        },
-        hervorgehoben && styles.hervorgehoben,
+        hervorgehoben
+          ? { backgroundColor: goldFlaeche.basis, borderColor: harteKante[modus] }
+          : { backgroundColor: farben.flaeche, borderColor: farben.linien },
         eng && styles.eng,
       ]}
     >
       {vorne}
-      <Avatar wahl={avatar} groesse={eng ? 32 : 40} />
+      <Avatar wahl={avatar} groesse={eng ? 34 : 44} stimmung={stimmung ?? ausDelta} />
       <View style={styles.name}>
         <Schrift art="textFett" numberOfLines={1}>
           {name}
@@ -62,6 +84,12 @@ export function SpielerZeile({
       {hinten}
     </View>
   );
+  // Auf Gold ist alle Schrift Tinte, auch im dunklen Design.
+  return hervorgehoben ? (
+    <SchriftFarbeProvider value={textAufGold}>{zeile}</SchriftFarbeProvider>
+  ) : (
+    zeile
+  );
 }
 
 const styles = StyleSheet.create({
@@ -69,13 +97,19 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: abstand.m,
-    minHeight: TIPPFLAECHE_MIN + abstand.s,
+    minHeight: 56,
     paddingHorizontal: abstand.m,
     paddingVertical: abstand.s,
-    borderWidth: 1,
-    borderRadius: radius.klein,
+    borderWidth: 2,
+    borderBottomWidth: 2 + kante.kachel,
+    borderRadius: radius.kachel,
   },
-  hervorgehoben: { borderWidth: 2 },
-  eng: { minHeight: 0, paddingVertical: abstand.xs, gap: abstand.s },
+  eng: {
+    minHeight: 0,
+    paddingVertical: 2,
+    borderBottomWidth: 5,
+    paddingHorizontal: abstand.s + 2,
+    gap: abstand.s,
+  },
   name: { flex: 1 },
 });

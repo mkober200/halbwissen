@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -10,9 +10,20 @@ import Animated, {
 
 import type { AvatarWahl } from '../einstellungen/schema';
 import { Avatar } from './Avatar';
+import { useBandFarbe, useBandVoll } from './Kopfband';
 import { Schrift } from './Schrift';
+import { SYMBOL_GEWICHT, symbol } from './symbole';
 import { useTheme } from './theme';
-import { abstand, bewegung, radius, TIPPFLAECHE_MIN } from './tokens';
+import {
+  abstand,
+  bewegung,
+  harteKante,
+  kante,
+  radius,
+  schriftfamilie,
+  textAufFlaeche,
+  TIPPFLAECHE_MIN,
+} from './tokens';
 import { useHaptik } from './zugang';
 
 type Props = {
@@ -24,31 +35,71 @@ type Props = {
 };
 
 /**
- * Weitergabe-Screen im Ein-Handy-Modus (SPEC 2, 3.2): großer Avatar und Name,
- * „Gib das Handy an …“ und ein Knopf, den man gedrückt halten muss.
+ * Weitergabe-Screen im Ein-Handy-Modus (SPEC 2, 3.2): Der ganze Bildschirm ist eine Farbfläche in
+ * der Farbe des Kopfbands, darauf „Gib das Handy an“, der Name riesig, die Figur groß und ein
+ * Knopf, den man gedrückt halten muss. Die Figur schaut nachdenklich: Sie ist jetzt dran.
  */
 export function Weitergabe({ name, avatar, onAufgedeckt, testID }: Props) {
   const { t } = useTranslation();
   const haptik = useHaptik();
+  const band = useBandFarbe();
+  const { height, width } = useWindowDimensions();
+  useBandVoll();
+  // Figur und Name richten sich nach der Höhe, damit auch kleine Handys nicht scrollen.
+  const figur = Math.round(Math.min(220, Math.max(120, height * 0.26), width * 0.6));
+  const schrift = Math.round(Math.min(64, Math.max(40, height * 0.075)));
+  const schatten = Math.max(3, Math.round(schrift * 0.07));
+  const namenStil = {
+    fontFamily: schriftfamilie.titelExtra,
+    fontSize: schrift,
+    lineHeight: Math.round(schrift * 1.1),
+  };
 
   return (
-    <View style={styles.ganz} testID={testID}>
+    <View style={[styles.ganz, { backgroundColor: band.basis }]} testID={testID}>
       <View style={styles.mitte}>
-        <Avatar wahl={avatar} groesse={144} />
-        <View accessible accessibilityRole="header">
-          <Schrift art="titel" mittig>
-            {t('weitergabe.gibAn', { name })}
+        <View
+          accessible
+          accessibilityRole="header"
+          accessibilityLabel={t('weitergabe.gibAn', { name })}
+          style={styles.kopf}
+        >
+          <Schrift art="ueberschrift" mittig farbe={textAufFlaeche}>
+            {t('weitergabe.gibAnOben')}
           </Schrift>
+          <View style={{ paddingBottom: schatten }}>
+            <Text
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              style={[namenStil, styles.schatten, { color: harteKante.hell, top: schatten }]}
+            >
+              {name}
+            </Text>
+            <Text
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              style={[namenStil, styles.name]}
+              testID="weitergabe-name"
+            >
+              {name}
+            </Text>
+          </View>
         </View>
+        <Avatar wahl={avatar} groesse={figur} stimmung="dran" />
       </View>
-      <HaltenKnopf
-        titel={t('weitergabe.halten')}
-        hinweis={t('weitergabe.hinweis')}
-        onFertig={() => {
-          haptik('tipp');
-          onAufgedeckt();
-        }}
-      />
+      <View style={styles.unten}>
+        <HaltenKnopf
+          titel={t('weitergabe.halten')}
+          hinweis={t('weitergabe.hinweis')}
+          onFertig={() => {
+            haptik('tipp');
+            onAufgedeckt();
+          }}
+        />
+        <Schrift art="klein" mittig farbe={textAufFlaeche}>
+          {t('weitergabe.hinweis')}
+        </Schrift>
+      </View>
     </View>
   );
 }
@@ -57,9 +108,12 @@ type HaltenProps = { titel: string; hinweis: string; onFertig: () => void };
 
 /** Knopf, der sich beim Gedrückthalten füllt und nach `bewegung.aufdeckenHalten` auslöst. */
 export function HaltenKnopf({ titel, hinweis, onFertig }: HaltenProps) {
-  const { farben } = useTheme();
+  const { farben, modus } = useTheme();
   const anteil = useSharedValue(0);
   const zeit = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const Auge = symbol.auge;
+  // Auf schmalen Handys etwas kleiner, damit der Text in eine Zeile passt.
+  const schmal = useWindowDimensions().width < 420;
 
   useEffect(
     () => () => {
@@ -98,10 +152,16 @@ export function HaltenKnopf({ titel, hinweis, onFertig }: HaltenProps) {
       onPressIn={start}
       onPressOut={loslassen}
       testID="halten-knopf"
-      style={[styles.knopf, { borderColor: farben.akzent, backgroundColor: farben.flaeche }]}
+      style={[styles.knopf, { borderColor: harteKante[modus], backgroundColor: farben.flaeche }]}
     >
       <Animated.View style={[styles.fuellung, { backgroundColor: farben.akzent }, fuellung]} />
-      <Schrift art="knopf" mittig>
+      <Auge size={24} color={farben.text} weight={SYMBOL_GEWICHT} />
+      <Schrift
+        art="knopf"
+        mittig
+        numberOfLines={2}
+        style={[styles.titel, schmal && styles.titelSchmal]}
+      >
         {titel}
       </Schrift>
     </Pressable>
@@ -112,23 +172,32 @@ const styles = StyleSheet.create({
   ganz: {
     flex: 1,
     justifyContent: 'space-between',
-    gap: abstand.l,
+    gap: abstand.m,
   },
   mitte: {
     flex: 1,
     alignItems: 'center',
-    justifyContent: 'center',
-    gap: abstand.l,
+    justifyContent: 'space-evenly',
+    gap: abstand.m,
   },
+  kopf: { alignItems: 'center', alignSelf: 'stretch' },
+  schatten: { position: 'absolute', left: 0, right: 0, textAlign: 'center' },
+  name: { color: textAufFlaeche, textAlign: 'center' },
+  unten: { gap: abstand.s, paddingBottom: abstand.s },
   knopf: {
     minHeight: TIPPFLAECHE_MIN + abstand.m,
-    borderWidth: 2,
-    borderRadius: radius.karte - 4,
+    flexDirection: 'row',
+    gap: abstand.s,
+    borderWidth: 2.5,
+    borderBottomWidth: 2.5 + kante.knopf,
+    borderRadius: radius.gross,
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: abstand.m,
+    paddingHorizontal: abstand.s,
   },
+  titel: { flexShrink: 1 },
+  titelSchmal: { fontSize: 18, lineHeight: 24 },
   fuellung: {
     position: 'absolute',
     top: 0,

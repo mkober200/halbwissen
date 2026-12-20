@@ -5,25 +5,27 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { MERK_DIR_DAS, ZEITRENNEN } from '@/engine/scoring';
 import type { SpielerId } from '@/engine/typen';
 import {
+  BandBlock,
+  Bereit,
   ChipDelta,
+  ErgebnisKopf,
   Reihum,
   type RundenProps,
   Spannung,
   spielerMitId,
   useKurzerBildschirm,
   WeiterKnopf,
+  Zeilen,
 } from '@/partie/ui/gemeinsam';
 import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
 import { RUECKMELDUNG_MS } from '@/partie/ui/Rueckmeldung';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
-import { Avatar } from '@/ui/Avatar';
-import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { SYMBOL_GEWICHT } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
 import { Timer } from '@/ui/Timer';
-import { abstand, kante, radius, TIPPFLAECHE_MIN } from '@/ui/tokens';
+import { abstand, kante, minusFlaeche, plusFlaeche, radius, TIPPFLAECHE_MIN } from '@/ui/tokens';
 import { useHaptik } from '@/ui/zugang';
 import {
   aktuelleAufgabe,
@@ -161,32 +163,30 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
 
   if (phase === 'bereit') {
     return (
-      <View style={styles.block} testID="md-bereit">
-        <View style={styles.dran}>
-          <Avatar wahl={s.avatar} groesse={56} stimmung="dran" />
-          <Schrift art="titel" style={styles.flex}>
-            {nummer === 0
-              ? t('merkDirDas.bereit', { name: s.name })
-              : t('merkDirDas.aufgabe', { nummer: nummer + 1, anzahl: ZEITRENNEN.aufgaben })}
-          </Schrift>
-        </View>
-        {nummer === 0 ? (
-          <Schrift art="textFett" testID="md-aufgabe">
-            {t('merkDirDas.aufgabe', { nummer: 1, anzahl: ZEITRENNEN.aufgaben })}
-          </Schrift>
-        ) : null}
-        <Schrift>
-          {aufgabe.variante === 'neu' ? t('merkDirDas.bereitNeu') : t('merkDirDas.bereitFehlt')}
-        </Schrift>
-        {nummer === 0 ? <Schrift>{t('merkDirDas.gesamt')}</Schrift> : null}
-        <Schrift art="textFett">{t('zeitrennen.chips')}</Schrift>
-        <Knopf
-          titel={t('merkDirDas.los', { name: s.name })}
-          onPress={() => setPhase('ansehen')}
-          deaktiviert={pausiert}
-          testID="md-start"
-        />
-      </View>
+      <Bereit
+        spieler={s}
+        titel={
+          nummer === 0
+            ? t('merkDirDas.bereit', { name: s.name })
+            : t('merkDirDas.aufgabe', { nummer: nummer + 1, anzahl: ZEITRENNEN.aufgaben })
+        }
+        oben={
+          nummer === 0
+            ? t('merkDirDas.aufgabe', { nummer: 1, anzahl: ZEITRENNEN.aufgaben })
+            : undefined
+        }
+        obenTestID="md-aufgabe"
+        text={[
+          aufgabe.variante === 'neu' ? t('merkDirDas.bereitNeu') : t('merkDirDas.bereitFehlt'),
+          ...(nummer === 0 ? [t('merkDirDas.gesamt')] : []),
+        ].join(' ')}
+        fett={t('zeitrennen.chips')}
+        knopf={t('merkDirDas.los', { name: s.name })}
+        onLos={() => setPhase('ansehen')}
+        deaktiviert={pausiert}
+        testID="md-bereit"
+        knopfTestID="md-start"
+      />
     );
   }
 
@@ -260,18 +260,21 @@ function Kopf({
   onAbgelaufen: () => void;
 }) {
   return (
-    <View style={styles.dran}>
-      <Schrift art="ueberschrift" style={styles.flex} accessibilityLiveRegion="polite">
-        {titel}
-      </Schrift>
-      <Timer
-        dauerMs={dauerMs}
-        laeuft={laeuft}
-        onAbgelaufen={onAbgelaufen}
-        groesse={48}
-        testID="md-timer"
-      />
-    </View>
+    <BandBlock>
+      <View style={styles.dran}>
+        <Schrift art="ueberschrift" style={styles.flex} accessibilityLiveRegion="polite">
+          {titel}
+        </Schrift>
+        <Timer
+          dauerMs={dauerMs}
+          laeuft={laeuft}
+          onAbgelaufen={onAbgelaufen}
+          groesse={52}
+          gefuellt
+          testID="md-timer"
+        />
+      </View>
+    </BandBlock>
   );
 }
 
@@ -325,7 +328,7 @@ function SymbolKachel({
   const eintrag = NACH_ID.get(id);
   const Symbol = eintrag ? MERK_SYMBOLE[eintrag.symbol] : undefined;
   const rand =
-    zustand === 'richtig' ? farben.richtig : zustand === 'falsch' ? farben.falsch : farben.linien;
+    zustand === 'richtig' ? plusFlaeche : zustand === 'falsch' ? minusFlaeche : farben.linien;
   const inhalt = (
     <View
       style={[
@@ -396,38 +399,44 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const namen = e.erste.map((id) => spielerMitId(spieler, id).name).join(', ');
   return (
     <View style={styles.block} testID="aufloesung">
-      <Schrift art="ueberschrift" accessibilityRole="header">
-        {e.erste.length > 0 ? t('merkDirDas.schnellster', { name: namen }) : t('merkDirDas.keiner')}
-      </Schrift>
+      <ErgebnisKopf
+        wert={
+          e.erste.length > 0 ? t('merkDirDas.schnellster', { name: namen }) : t('merkDirDas.keiner')
+        }
+        klein
+      />
       <GleichstandHinweis vorn={e.erste} spieler={spieler} />
-      {reihe.map((id) => {
-        const p = spielerMitId(spieler, id);
-        const antworten = z.antworten[id] ?? [];
-        const richtig = antworten.filter((a) => a.richtig).length;
-        const gesamt = e.zeiten[id];
-        const teile = [
-          gesamt === null || gesamt === undefined
-            ? t('merkDirDas.nichtsRichtig')
-            : t('merkDirDas.gesamtZeit', {
-                sekunden: (gesamt / 1000).toFixed(1).replace('.', ','),
-                richtig,
-                anzahl: ZEITRENNEN.aufgaben,
-              }),
-        ];
-        if (e.platz[id] !== undefined) teile.unshift(t('zeitrennen.platz', { platz: e.platz[id] }));
-        const zuWette = wettText(t, spieler, z.wetten[id], e.erste);
-        if (zuWette) teile.push(zuWette);
-        return (
-          <SpielerZeile
-            key={id}
-            name={p.name}
-            avatar={p.avatar}
-            zusatz={teile.join(' · ')}
-            hinten={<ChipDelta betrag={e.chips[id] ?? 0} spieler={id} />}
-            hervorgehoben={e.erste.includes(id)}
-          />
-        );
-      })}
+      <Zeilen>
+        {reihe.map((id) => {
+          const p = spielerMitId(spieler, id);
+          const antworten = z.antworten[id] ?? [];
+          const richtig = antworten.filter((a) => a.richtig).length;
+          const gesamt = e.zeiten[id];
+          const teile = [
+            gesamt === null || gesamt === undefined
+              ? t('merkDirDas.nichtsRichtig')
+              : t('merkDirDas.gesamtZeit', {
+                  sekunden: (gesamt / 1000).toFixed(1).replace('.', ','),
+                  richtig,
+                  anzahl: ZEITRENNEN.aufgaben,
+                }),
+          ];
+          if (e.platz[id] !== undefined)
+            teile.unshift(t('zeitrennen.platz', { platz: e.platz[id] }));
+          const zuWette = wettText(t, spieler, z.wetten[id], e.erste);
+          if (zuWette) teile.push(zuWette);
+          return (
+            <SpielerZeile
+              key={id}
+              name={p.name}
+              avatar={p.avatar}
+              zusatz={teile.join(' · ')}
+              hinten={<ChipDelta betrag={e.chips[id] ?? 0} spieler={id} />}
+              hervorgehoben={e.erste.includes(id)}
+            />
+          );
+        })}
+      </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
     </View>
   );

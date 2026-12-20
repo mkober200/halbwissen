@@ -5,7 +5,7 @@ import { type LayoutChangeEvent, PanResponder, StyleSheet, View } from 'react-na
 import { useTheme } from './theme';
 import { formatiereZahl } from './zahlen';
 import { useKlang } from './klang';
-import { abstand, TIPPFLAECHE_MIN } from './tokens';
+import { abstand, goldFlaeche, kraeftigerRand, TIPPFLAECHE_MIN } from './tokens';
 import { useHaptik } from './zugang';
 
 /** Mindestabstand zwischen zwei Klicks beim Ziehen. */
@@ -51,7 +51,7 @@ export function EinsatzRegler({
   testID?: string;
 }) {
   const { t } = useTranslation();
-  const { farben } = useTheme();
+  const { farben, modus } = useTheme();
   const [breite, setBreite] = useState(0);
   // Die Gesten-Handler entstehen einmal und lesen die aktuellen Werte aus `stand`. `startX` ist,
   // wo der Finger aufgesetzt hat: Beim Ziehen zählt nur der Weg seitdem. So springt der Wert
@@ -137,20 +137,30 @@ export function EinsatzRegler({
       testID={testID}
       {...handler}
     >
-      <View pointerEvents="none" style={[styles.spur, { backgroundColor: farben.linien }]}>
+      <View
+        pointerEvents="none"
+        style={[
+          styles.spur,
+          { backgroundColor: farben.flaeche, borderColor: kraeftigerRand[modus] },
+        ]}
+      >
         <View style={[styles.voll, { width: `${anteil * 100}%`, backgroundColor: farben.chips }]} />
       </View>
+      {/* Der Griff ist ein Chip: Gold mit Tintenrand und gestricheltem Innenring. */}
       <View
         pointerEvents="none"
         style={[
           styles.griff,
           {
             left: anteil * breite - GRIFF / 2,
-            backgroundColor: farben.flaeche,
-            borderColor: farben.text,
+            backgroundColor: goldFlaeche.basis,
+            borderColor: kraeftigerRand[modus],
+            borderBottomColor: kraeftigerRand[modus],
           },
         ]}
-      />
+      >
+        <View style={[styles.ring, { borderColor: goldFlaeche.kante }]} />
+      </View>
     </View>
   );
 }
@@ -164,7 +174,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginHorizontal: GRIFF / 2,
   },
-  spur: { height: 12, borderRadius: 6, overflow: 'hidden' },
+  spur: { height: 16, borderRadius: 8, borderWidth: 2.5, overflow: 'hidden' },
   voll: { height: '100%' },
   griff: {
     position: 'absolute',
@@ -172,5 +182,14 @@ const styles = StyleSheet.create({
     height: GRIFF,
     borderRadius: GRIFF / 2,
     borderWidth: 3,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  ring: {
+    width: GRIFF - 18,
+    height: GRIFF - 18,
+    borderRadius: (GRIFF - 18) / 2,
+    borderWidth: 2,
+    borderStyle: 'dashed',
   },
 });

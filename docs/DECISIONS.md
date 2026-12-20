@@ -1230,3 +1230,17 @@ Format pro Eintrag:
     - 1. Chips auf den setzen, der am längsten im Ziel bleibt. 2. Handy flach halten und durch Neigen den Chip im wandernden Ziel halten. 3. Jeder hat 10 Sekunden. Wer am längsten drin bleibt, gewinnt.
     - Chips: Nach Platz +150/115/75/30/30. Wetten: richtig doppelt, falsch weg.
 - **Begründung:** Wunsch des Nutzers (20.12.): „Mach die Punkteverteilung immer so bei den Spielen, also 100 %, 75 %, 50 %, 20 %, 20 %, wenn es um Platzierungen geht. Bei Spielen, wo es nur einen Sieger gibt, bleibt es so.“ Das Teilen bei Gleichstand übernimmt seine Regel aus Merk dir das und Buchstabensalat.
+
+## 2026-12-20 · Spielbildschirme im neuen Design
+
+- **Betrifft:** SPEC 16 (Design), SPEC 3.2 (Weitergabe), alle Minispiele; ergänzt „Neues Design: Farbflächen und drückbare Flächen“ und „Menschliche Figuren zum Selbstbauen“
+- **Entscheidung:** Alle Spielbildschirme sehen jetzt aus wie der freigegebene Entwurf. Die Regeln und Punkte bleiben gleich.
+  - **Kopfband:** Oben steht eine Farbfläche in der Farbe der Säule (Wissen blau, Bluff lila, Soziales rot-rosa, Skill grün, Finale rot, sonst dunkel) mit Bogen nach unten. Darin die Runde als Pille und die Knöpfe für Musik, Anleitung und Menü als Kreise. Wer dran ist, steht mit Figur und Timer groß auf der Farbe.
+  - **Weitergabe:** Der ganze Bildschirm in der Farbe des Spiels, „Gib das Handy an“ und der Name sehr groß, die Figur darunter, der Halte-Knopf weiß.
+  - **Fragen und Antworten:** Die Frage liegt als Karte mit kräftigem Rand auf dem Bogen. In der Auflösung steht die Antwort groß auf der Farbfläche („Richtig ist“, „Die meisten Stimmen“, „Das Ziel war“ usw.).
+  - **Spieler:** Kacheln und Zeilen haben eine harte Unterkante. Die gewählte Kachel hat einen roten Rand und einen Haken. Die Sieger-Zeile ist goldgelb. Gewinn und Verlust stehen als grüne und rote Pille mit Vorzeichen.
+  - **Gesichter:** Alle schauen normal. Nur wer dran ist, schaut nachdenklich; wer in einer Auflösung Chips gewinnt, lacht; wer welche verliert, schaut traurig.
+  - **Bedienung:** Auswahl (z. B. Ja/Nein) sind einzelne Tasten, der Einsatz-Regler hat einen Chip als Griff, Zahlentasten und Antworten A–D haben harte Kanten. Nach dem Tipp wird die richtige Antwort grün, eine falsche rot, immer mit Text dazu.
+  - **Eigene Spielflächen:** Innere Uhr zeigt eine Stoppuhr ohne Zeiger mit der Zielzeit; nach „Start“ wird sie grün und zeigt nur „Läuft …“. Höher oder tiefer hat zwei große Tasten mit „oder“ dazwischen. Wundertüte zeigt Gebot und Countdown auf der Farbfläche. Chipturm, Merk dir das, Buchstabensalat und Reaktion beginnen mit „Gib das Handy …“ auf der Farbfläche; der Spieltisch des Chipturms bleibt.
+  - **Kein zusätzliches Scrollen:** Gemessen bei 5 und 12 Spielern auf den Größen von iPhone 14, 13 mini und SE. Nach dem Podium stehen „Revanche“ und „Zum Start“ nebeneinander.
+- **Begründung:** Wunsch des Nutzers: Die App soll professioneller und ansprechender aussehen, und zwar wirklich jedes Spiel, auch Innere Uhr und Chipturm. Er hat die Entwürfe dazu freigegeben.

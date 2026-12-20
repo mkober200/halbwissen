@@ -10,12 +10,15 @@ import { Schrift } from '@/ui/Schrift';
 import { abstand } from '@/ui/tokens';
 import {
   ChipDelta,
+  ErgebnisKopf,
   FrageKopf,
+  Merkzettel,
   Reihum,
   type RundenProps,
   Spannung,
   spielerMitId,
   WeiterKnopf,
+  Zeilen,
 } from '@/partie/ui/gemeinsam';
 import { AntwortOption, RueckmeldungZeile, useRueckmeldung } from '@/partie/ui/Rueckmeldung';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
@@ -43,11 +46,8 @@ export function FinaleRunde(props: Props) {
   if (z.schritt === 'thema') {
     return (
       <View style={styles.block} testID="finale-thema">
-        <Schrift art="etikett" gedaempft>
-          {t('finale.themaTitel')}
-        </Schrift>
-        <Schrift art="logo">{z.frage?.thema}</Schrift>
-        <Schrift>{t('finale.themaText')}</Schrift>
+        <ErgebnisKopf oben={t('finale.themaTitel')} wert={z.frage?.thema ?? ''} />
+        <Merkzettel text={t('finale.themaText')} />
         <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
       </View>
     );
@@ -98,10 +98,7 @@ function Einsatz({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId 
   const [betrag, setBetrag] = useState(0);
   return (
     <View style={styles.block}>
-      <Schrift art="etikett" gedaempft>
-        {t('finale.themaTitel')}
-      </Schrift>
-      <Schrift art="titel">{z.frage?.thema}</Schrift>
+      <FrageKopf unten={t('finale.themaTitel')} frage={z.frage?.thema ?? ''} />
       <Schrift>{t('finale.einsatzText', { betrag: chips })}</Schrift>
       <View style={styles.betrag}>
         <ChipAnzeige betrag={betrag} groesse="gross" testID="einsatz-betrag" />
@@ -174,38 +171,35 @@ function Aufdecken({ zustand: z, spieler, senden }: Props) {
   const alle = offen >= z.aufdeckung.length;
   return (
     <View style={styles.block} testID="finale-aufdecken">
-      <FrageKopf oben={frage.thema} frage={frage.frage} />
-      <View style={styles.antwort}>
-        <Schrift art="etikett" gedaempft>
-          {t('finale.richtig')}
-        </Schrift>
-        <Schrift art="titel">
-          {BUCHSTABEN[frage.richtig]}: {frage.optionen[frage.richtig]}
-        </Schrift>
-        <Schrift>{frage.erklaerung}</Schrift>
-        {frage.quelle ? (
-          <Schrift art="klein" gedaempft>
-            {t('partie.quelle', { quelle: frage.quelle })}
-          </Schrift>
-        ) : null}
-      </View>
-      {z.aufdeckung.slice(0, offen).map((a) => {
-        const s = spielerMitId(spieler, a.spieler);
-        const gewaehlt =
-          a.option === null
-            ? t('partie.keineEingabe')
-            : `${BUCHSTABEN[a.option]}: ${frage.optionen[a.option]}`;
-        return (
-          <SpielerZeile
-            key={a.spieler}
-            name={s.name}
-            avatar={s.avatar}
-            zusatz={t('finale.aufgedeckt', { betrag: a.einsatz, antwort: gewaehlt })}
-            hervorgehoben={a.richtig && a.einsatz > 0}
-            hinten={<ChipDelta betrag={a.aenderung} />}
-          />
-        );
-      })}
+      <ErgebnisKopf
+        frage={frage.frage}
+        oben={t('finale.richtig')}
+        wert={`${BUCHSTABEN[frage.richtig]}: ${frage.optionen[frage.richtig]}`}
+        klein
+      />
+      <Merkzettel
+        text={frage.erklaerung}
+        klein={frage.quelle ? t('partie.quelle', { quelle: frage.quelle }) : undefined}
+      />
+      <Zeilen>
+        {z.aufdeckung.slice(0, offen).map((a) => {
+          const s = spielerMitId(spieler, a.spieler);
+          const gewaehlt =
+            a.option === null
+              ? t('partie.keineEingabe')
+              : `${BUCHSTABEN[a.option]}: ${frage.optionen[a.option]}`;
+          return (
+            <SpielerZeile
+              key={a.spieler}
+              name={s.name}
+              avatar={s.avatar}
+              zusatz={t('finale.aufgedeckt', { betrag: a.einsatz, antwort: gewaehlt })}
+              hervorgehoben={a.richtig && a.einsatz > 0}
+              hinten={<ChipDelta betrag={a.aenderung} />}
+            />
+          );
+        })}
+      </Zeilen>
       {alle ? (
         <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
       ) : (
@@ -226,5 +220,4 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   betrag: { alignItems: 'center' },
   schnell: { flexDirection: 'row', gap: abstand.s },
-  antwort: { gap: abstand.xs },
 });

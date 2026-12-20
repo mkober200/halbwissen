@@ -6,7 +6,7 @@ import { ChipAnzeige } from '@/ui/ChipAnzeige';
 import { Schrift } from '@/ui/Schrift';
 import { abstand } from '@/ui/tokens';
 import { ChipDelta } from './gemeinsam';
-import { SpielerZeile } from './SpielerZeile';
+import { SpielerZeile, stimmungFuer } from './SpielerZeile';
 
 export type RanglistenEintrag = {
   spieler: Spieler;
@@ -44,6 +44,7 @@ export function Rangliste({
           avatar={e.spieler.avatar}
           zusatz={e.zusatz}
           hervorgehoben={hervorheben?.has(e.spieler.id)}
+          stimmung={stimmungFuer(e.delta)}
           testID={`rang-${e.spieler.id}`}
           vorne={
             <Schrift

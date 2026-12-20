@@ -90,20 +90,27 @@ export function Endstand({
             testID="ehrungen-ansehen"
           />
         ) : null}
-        <Knopf
-          art={fertig && !ehrungen ? 'zweit' : undefined}
-          titel={t('partie.revanche')}
-          symbol={symbol.revanche}
-          onPress={onRevanche}
-          testID="revanche"
-        />
-        <Knopf
-          art="zweit"
-          titel={t('partie.zumStart')}
-          symbol={symbol.zumStart}
-          onPress={onZumStart}
-          testID="zum-start"
-        />
+        {/* Nach dem Podium stehen Revanche und Zum Start nebeneinander, damit nichts scrollt. */}
+        <View style={fertig && !ehrungen ? styles.zeile : styles.knoepfe}>
+          <Knopf
+            art={fertig && !ehrungen ? 'zweit' : undefined}
+            titel={t('partie.revanche')}
+            symbol={symbol.revanche}
+            onPress={onRevanche}
+            kompakt={fertig && !ehrungen}
+            style={fertig && !ehrungen ? styles.flex : undefined}
+            testID="revanche"
+          />
+          <Knopf
+            art="zweit"
+            titel={t('partie.zumStart')}
+            symbol={symbol.zumStart}
+            onPress={onZumStart}
+            kompakt={fertig && !ehrungen}
+            style={fertig && !ehrungen ? styles.flex : undefined}
+            testID="zum-start"
+          />
+        </View>
       </View>
     </View>
   );
@@ -112,5 +119,7 @@ export function Endstand({
 const styles = StyleSheet.create({
   block: { gap: abstand.m },
   knoepfe: { gap: abstand.s, marginTop: abstand.s },
+  zeile: { flexDirection: 'row', gap: abstand.s },
+  flex: { flex: 1 },
   versteckt: { display: 'none' },
 });

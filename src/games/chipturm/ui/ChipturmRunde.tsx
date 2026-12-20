@@ -11,12 +11,16 @@ import Animated, {
 import { CHIPTURM } from '@/engine/scoring';
 import type { SpielerId } from '@/engine/typen';
 import {
+  BandBlock,
+  Bereit,
   ChipDelta,
+  ErgebnisKopf,
   Reihum,
   type RundenProps,
   Spannung,
   spielerMitId,
   WeiterKnopf,
+  Zeilen,
 } from '@/partie/ui/gemeinsam';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
@@ -24,9 +28,8 @@ import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { Avatar } from '@/ui/Avatar';
 import { CHIP_FARBEN, ChipSeite } from '@/ui/ChipSeite';
 import { useKlang } from '@/ui/klang';
-import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
-import { abstand, radius, spieltisch } from '@/ui/tokens';
+import { abstand, harteKante, radius, spieltisch } from '@/ui/tokens';
 import { useBewegungReduziert, useHaptik } from '@/ui/zugang';
 import {
   chipFaellt,
@@ -117,36 +120,31 @@ function Zug(props: Props & { wer: SpielerId }) {
 
   if (!gestartet) {
     return (
-      <View style={styles.block} testID="ct-bereit">
-        <View style={styles.dran}>
-          <Avatar wahl={s.avatar} groesse={56} />
-          <Schrift art="titel" style={styles.flex}>
-            {t('chipturm.bereit', { name: s.name })}
-          </Schrift>
-        </View>
-        <Schrift>{t('chipturm.bereitText')}</Schrift>
-        <Knopf
-          titel={t('chipturm.los', { name: s.name })}
-          onPress={() => setGestartet(true)}
-          testID="ct-start"
-        />
-      </View>
+      <Bereit
+        spieler={s}
+        titel={t('chipturm.bereit', { name: s.name })}
+        text={t('chipturm.bereitText')}
+        knopf={t('chipturm.los', { name: s.name })}
+        onLos={() => setGestartet(true)}
+        testID="ct-bereit"
+        knopfTestID="ct-start"
+      />
     );
   }
 
   return (
     <View style={styles.zug} testID={`ct-zug-${wer}`}>
-      <View style={styles.dran}>
-        <Avatar wahl={s.avatar} groesse={40} />
-        <View style={styles.flex}>
-          <Schrift art="ueberschrift" numberOfLines={1}>
+      <BandBlock>
+        <View style={styles.dran}>
+          <Avatar wahl={s.avatar} groesse={44} stimmung="dran" />
+          <Schrift art="ueberschrift" numberOfLines={1} style={styles.flex}>
             {s.name}
           </Schrift>
-          <Schrift art="textFett" testID="ct-hoehe" accessibilityLiveRegion="polite">
+          <Schrift art="titel" testID="ct-hoehe" accessibilityLiveRegion="polite">
             {t('chipturm.hoehe', { count: turm.hoehe })}
           </Schrift>
         </View>
-      </View>
+      </BandBlock>
       <Spielfeld
         turm={turm}
         laeuft={!pausiert}
@@ -527,28 +525,32 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const namen = e.erste.map((id) => spielerMitId(spieler, id).name).join(', ');
   return (
     <View style={styles.block} testID="aufloesung">
-      <Schrift art="ueberschrift" accessibilityRole="header">
-        {e.erste.length === 0 ? t('chipturm.niemand') : `${t('chipturm.hoechster')}: ${namen}`}
-      </Schrift>
+      {e.erste.length === 0 ? (
+        <ErgebnisKopf wert={t('chipturm.niemand')} klein />
+      ) : (
+        <ErgebnisKopf oben={t('chipturm.hoechster')} wert={namen} klein />
+      )}
       <GleichstandHinweis vorn={e.erste} spieler={spieler} />
-      {reihenfolge.map((id) => {
-        const s = spielerMitId(spieler, id);
-        const wette = e.wetten[id];
-        const teile = [t('chipturm.hoehe', { count: e.hoehen[id] ?? 0 })];
-        if (e.zweite.includes(id)) teile.push(t('chipturm.zweiter'));
-        const zuWette = wettText(t, spieler, wette, e.erste);
-        if (zuWette) teile.push(zuWette);
-        return (
-          <SpielerZeile
-            key={id}
-            name={s.name}
-            avatar={s.avatar}
-            zusatz={teile.join(' · ')}
-            hinten={<ChipDelta betrag={e.chips[id] ?? 0} spieler={id} />}
-            hervorgehoben={e.erste.includes(id)}
-          />
-        );
-      })}
+      <Zeilen>
+        {reihenfolge.map((id) => {
+          const s = spielerMitId(spieler, id);
+          const wette = e.wetten[id];
+          const teile = [t('chipturm.hoehe', { count: e.hoehen[id] ?? 0 })];
+          if (e.zweite.includes(id)) teile.push(t('chipturm.zweiter'));
+          const zuWette = wettText(t, spieler, wette, e.erste);
+          if (zuWette) teile.push(zuWette);
+          return (
+            <SpielerZeile
+              key={id}
+              name={s.name}
+              avatar={s.avatar}
+              zusatz={teile.join(' · ')}
+              hinten={<ChipDelta betrag={e.chips[id] ?? 0} spieler={id} />}
+              hervorgehoben={e.erste.includes(id)}
+            />
+          );
+        })}
+      </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
     </View>
   );
@@ -562,8 +564,11 @@ const styles = StyleSheet.create({
   tisch: {
     flex: 1,
     minHeight: 320,
-    padding: 8,
+    padding: 6,
     borderRadius: radius.karte,
+    borderWidth: 2.5,
+    borderBottomWidth: 8,
+    borderColor: harteKante.hell,
     backgroundColor: spieltisch.holz,
   },
   filz: {

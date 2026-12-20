@@ -8,7 +8,7 @@ import { Avatar } from '@/ui/Avatar';
 import { Schrift } from '@/ui/Schrift';
 import { abstand } from '@/ui/tokens';
 import { mitEinheit } from '@/ui/zahlen';
-import { FrageKopf, Reihum, Spannung, spielerMitId, WeiterKnopf } from './gemeinsam';
+import { ErgebnisKopf, FrageKopf, Reihum, Spannung, spielerMitId, WeiterKnopf } from './gemeinsam';
 import { SpielerZeile } from './SpielerZeile';
 
 type Props = {
@@ -28,10 +28,7 @@ export function StechenAnsicht({ stechen: z, spieler, pausiert, senden }: Props)
   if (z.schritt === 'gegen') {
     return (
       <View style={styles.block} testID="stechen-gegen">
-        <Schrift art="logo" mittig>
-          {t('stechen.titel')}
-        </Schrift>
-        <Schrift mittig>{t('stechen.text')}</Schrift>
+        <ErgebnisKopf wert={t('stechen.titel')} unten={t('stechen.text')} />
         <View style={styles.gegen}>
           {z.beteiligte.map((id, i) => {
             const s = spielerMitId(spieler, id);
@@ -42,7 +39,7 @@ export function StechenAnsicht({ stechen: z, spieler, pausiert, senden }: Props)
                     {t('stechen.gegen')}
                   </Schrift>
                 ) : null}
-                <Avatar wahl={s.avatar} groesse={72} />
+                <Avatar wahl={s.avatar} groesse={72} stimmung="dran" />
                 <Schrift art="textFett">{s.name}</Schrift>
               </View>
             );

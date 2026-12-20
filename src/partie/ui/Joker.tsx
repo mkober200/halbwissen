@@ -23,8 +23,8 @@ import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { jokerSymbol, SYMBOL_GEWICHT, symbol } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
-import { abstand, radius } from '@/ui/tokens';
-import { SpielerWahl, spielerMitId, useKurzerBildschirm } from './gemeinsam';
+import { abstand, kante, neutralFlaeche, radius, textAufFlaeche } from '@/ui/tokens';
+import { BandBlock, SpielerWahl, spielerMitId, useKurzerBildschirm } from './gemeinsam';
 import { JokerZiehen } from './JokerZiehen';
 
 /**
@@ -85,9 +85,11 @@ function JokerErklaerung({ onVerstanden }: { onVerstanden: () => void }) {
   return (
     <View style={styles.erklaerung} testID="joker-erklaerung">
       <View style={[styles.liste, kurz && styles.listeKurz]}>
-        <Schrift art={kurz ? 'ueberschrift' : 'titel'} accessibilityRole="header">
-          {t('joker.titel')}
-        </Schrift>
+        <BandBlock>
+          <Schrift art={kurz ? 'ueberschrift' : 'titel'} mittig accessibilityRole="header">
+            {t('joker.titel')}
+          </Schrift>
+        </BandBlock>
         <Schrift art={kurz ? 'klein' : 'text'}>{t('joker.einleitung')}</Schrift>
         {JOKER_TYPEN.map((typ) => {
           const Symbol = jokerSymbol[typ];
@@ -100,7 +102,9 @@ function JokerErklaerung({ onVerstanden }: { onVerstanden: () => void }) {
               ]}
               testID={`joker-typ-${typ}`}
             >
-              <Symbol size={kurz ? 24 : 28} color={farben.text} weight={SYMBOL_GEWICHT} />
+              <View style={[styles.jokerMarke, { backgroundColor: neutralFlaeche.basis }]}>
+                <Symbol size={kurz ? 20 : 22} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
+              </View>
               <View style={styles.flex}>
                 <Schrift art="textFett">{t(`joker.typ.${typ}.name`)}</Schrift>
                 <Schrift art="klein">{t(`joker.typ.${typ}.wirkung`)}</Schrift>
@@ -302,10 +306,19 @@ const styles = StyleSheet.create({
   joker: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: abstand.m,
-    borderWidth: 1,
-    borderRadius: radius.klein,
-    padding: abstand.s,
+    gap: abstand.s + 2,
+    borderWidth: 2,
+    borderBottomWidth: 2 + kante.kachel,
+    borderRadius: radius.kachel,
+    paddingHorizontal: abstand.s + 2,
+    paddingVertical: abstand.xs,
+  },
+  jokerMarke: {
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   leiste: { gap: abstand.s },
   knopfZeile: { flexDirection: 'row', alignItems: 'center', gap: abstand.s },

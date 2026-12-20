@@ -1,3 +1,4 @@
+import { createContext, useContext } from 'react';
 import { Text, type TextProps, type TextStyle } from 'react-native';
 
 import { useTheme } from './theme';
@@ -62,6 +63,14 @@ const ARTEN: Record<SchriftArt, Art> = {
   },
 };
 
+/**
+ * Schriftfarbe für alles innerhalb einer Farbfläche (Kopfband, Sieger-Zeile in Gold): Dort gilt
+ * nicht die Textfarbe des Modus, sondern die der Fläche. Auch gedämpfter Text nimmt sie, weil
+ * Grau auf kräftigen Farben zu wenig Kontrast hat.
+ */
+const SchriftFarbe = createContext<string | null>(null);
+export const SchriftFarbeProvider = SchriftFarbe.Provider;
+
 type Props = TextProps & {
   art?: SchriftArt;
   /** Eigene Farbe; sonst Textfarbe des Modus. */
@@ -77,6 +86,7 @@ type Props = TextProps & {
 export function Schrift({ art = 'text', farbe, gedaempft, mittig, style, ...rest }: Props) {
   const { farben } = useTheme();
   const faktor = useSchriftFaktor();
+  const aufFlaeche = useContext(SchriftFarbe);
   const { familie, groesse, zeile, extra } = ARTEN[art];
   const skaliert = groesse * faktor;
 
@@ -88,7 +98,7 @@ export function Schrift({ art = 'text', farbe, gedaempft, mittig, style, ...rest
           fontFamily: familie,
           fontSize: skaliert,
           lineHeight: Math.round(skaliert * zeile),
-          color: farbe ?? (gedaempft ? farben.textGedaempft : farben.text),
+          color: farbe ?? aufFlaeche ?? (gedaempft ? farben.textGedaempft : farben.text),
         },
         mittig && { textAlign: 'center' },
         extra,

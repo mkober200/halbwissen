@@ -7,15 +7,18 @@ import { Avatar } from '@/ui/Avatar';
 import { TIMER_MS } from '@/engine/timer';
 import { Schrift } from '@/ui/Schrift';
 import { useTheme } from '@/ui/theme';
-import { abstand, radius } from '@/ui/tokens';
+import { useBandFarbe } from '@/ui/Kopfband';
+import { abstand, kraeftigerRand, radius } from '@/ui/tokens';
 import {
   ChipDelta,
+  ErgebnisKopf,
   FrageKopf,
   Reihum,
   type RundenProps,
   Spannung,
   spielerMitId,
   WeiterKnopf,
+  Zeilen,
 } from '@/partie/ui/gemeinsam';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
@@ -83,7 +86,8 @@ export function WerVonUnsRunde(props: Props) {
 /** Stimmen pro Person als Balken. Wer für wen gestimmt hat, steht nirgends (SPEC 6.11). */
 function Balken({ zustand: z, spieler, senden }: Props) {
   const { t } = useTranslation();
-  const { farben } = useTheme();
+  const { farben, modus } = useTheme();
+  const band = useBandFarbe();
   // Auf normal hohen Handys enger, damit Balken und Chips ohne Scrollen passen.
   const eng = useWindowDimensions().height < 900;
   const ergebnis = z.ergebnisse[z.ergebnisse.length - 1];
@@ -96,41 +100,57 @@ function Balken({ zustand: z, spieler, senden }: Props) {
 
   return (
     <View style={[styles.block, eng && styles.blockEng]} testID="aufloesung">
-      <FrageKopf frage={frageText(ergebnis.frage, t('partie.pikant'))} kompakt={eng} />
-      {reihenfolge.map(([id, anzahl]) => {
-        const s = spielerMitId(spieler, id);
-        return (
-          <View
-            key={id}
-            style={styles.zeile}
-            accessible
-            accessibilityLabel={t('werVonUns.stimmenBeschriftung', { name: s.name, count: anzahl })}
-          >
-            <Avatar wahl={s.avatar} groesse={eng ? 28 : 36} />
-            <View style={styles.balkenSpalte}>
-              <Schrift art="textFett" numberOfLines={1}>
-                {s.name}
-              </Schrift>
-              <View
-                style={[styles.spur, eng && styles.spurEng, { backgroundColor: farben.linien }]}
-              >
+      <ErgebnisKopf
+        frage={frageText(ergebnis.frage, t('partie.pikant'))}
+        oben={t('werVonUns.meisteStimmen')}
+        wert={ergebnis.spitze.map((id) => spielerMitId(spieler, id).name).join(', ')}
+        klein
+      />
+      <View style={styles.balkenListe}>
+        {reihenfolge.map(([id, anzahl]) => {
+          const s = spielerMitId(spieler, id);
+          return (
+            <View
+              key={id}
+              style={styles.zeile}
+              accessible
+              accessibilityLabel={t('werVonUns.stimmenBeschriftung', {
+                name: s.name,
+                count: anzahl,
+              })}
+            >
+              <Avatar
+                wahl={s.avatar}
+                groesse={eng ? 28 : 36}
+                stimmung={spitze.has(id) && !gleichstand ? 'froh' : 'normal'}
+              />
+              <View style={styles.balkenSpalte}>
+                <Schrift art="textFett" numberOfLines={1}>
+                  {s.name}
+                </Schrift>
                 <View
                   style={[
-                    styles.balken,
-                    {
-                      width: `${(anzahl / meiste) * 100}%`,
-                      backgroundColor: spitze.has(id)
-                        ? farben.saeule.soziales
-                        : farben.textGedaempft,
-                    },
+                    styles.spur,
+                    eng && styles.spurEng,
+                    { backgroundColor: farben.flaeche, borderColor: kraeftigerRand[modus] },
                   ]}
-                />
+                >
+                  <View
+                    style={[
+                      styles.balken,
+                      {
+                        width: `${(anzahl / meiste) * 100}%`,
+                        backgroundColor: spitze.has(id) ? band.basis : farben.textGedaempft,
+                      },
+                    ]}
+                  />
+                </View>
               </View>
+              <Schrift art="ueberschrift">{anzahl}</Schrift>
             </View>
-            <Schrift art="ueberschrift">{anzahl}</Schrift>
-          </View>
-        );
-      })}
+          );
+        })}
+      </View>
       {gleichstand ? (
         <GleichstandHinweis vorn={ergebnis.spitze} spieler={spieler} ohneBonus />
       ) : (
@@ -142,31 +162,33 @@ function Balken({ zustand: z, spieler, senden }: Props) {
       )}
       {/* Chips pro Person; die Stimmen selbst bleiben geheim, nur Tipp und Einsatz stehen hier.
           Bei Gleichstand stehen auch die da, die ihren Einsatz zurückbekommen. */}
-      {z.teilnehmer
-        .filter(
-          (id) =>
-            (ergebnis.chips[id] ?? 0) !== 0 || (gleichstand && (ergebnis.einsaetze[id] ?? 0) > 0),
-        )
-        .map((id) => {
-          const s = spielerMitId(spieler, id);
-          const einsatz = ergebnis.einsaetze[id] ?? 0;
-          const zurueck = gleichstand && einsatz > 0 && (ergebnis.chips[id] ?? 0) === 0;
-          return (
-            <SpielerZeile
-              key={`chips-${id}`}
-              name={s.name}
-              avatar={s.avatar}
-              zusatz={
-                einsatz > 0
-                  ? t(zurueck ? 'werVonUns.einsatzZurueck' : 'werVonUns.einsatzGesetzt', {
-                      betrag: einsatz,
-                    })
-                  : undefined
-              }
-              hinten={<ChipDelta betrag={ergebnis.chips[id] ?? 0} spieler={id} />}
-            />
-          );
-        })}
+      <Zeilen>
+        {z.teilnehmer
+          .filter(
+            (id) =>
+              (ergebnis.chips[id] ?? 0) !== 0 || (gleichstand && (ergebnis.einsaetze[id] ?? 0) > 0),
+          )
+          .map((id) => {
+            const s = spielerMitId(spieler, id);
+            const einsatz = ergebnis.einsaetze[id] ?? 0;
+            const zurueck = gleichstand && einsatz > 0 && (ergebnis.chips[id] ?? 0) === 0;
+            return (
+              <SpielerZeile
+                key={`chips-${id}`}
+                name={s.name}
+                avatar={s.avatar}
+                zusatz={
+                  einsatz > 0
+                    ? t(zurueck ? 'werVonUns.einsatzZurueck' : 'werVonUns.einsatzGesetzt', {
+                        betrag: einsatz,
+                      })
+                    : undefined
+                }
+                hinten={<ChipDelta betrag={ergebnis.chips[id] ?? 0} spieler={id} />}
+              />
+            );
+          })}
+      </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
     </View>
   );
@@ -174,10 +196,11 @@ function Balken({ zustand: z, spieler, senden }: Props) {
 
 const styles = StyleSheet.create({
   block: { gap: abstand.m },
-  blockEng: { gap: abstand.s },
+  blockEng: { gap: 6 },
   zeile: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
-  balkenSpalte: { flex: 1, gap: abstand.xs },
-  spur: { height: 16, borderRadius: radius.klein, overflow: 'hidden' },
+  balkenSpalte: { flex: 1, gap: 2 },
+  balkenListe: { gap: 3 },
+  spur: { height: 18, borderRadius: radius.klein, borderWidth: 2, overflow: 'hidden' },
   spurEng: { height: 10 },
-  balken: { height: '100%', borderRadius: radius.klein },
+  balken: { height: '100%' },
 });
