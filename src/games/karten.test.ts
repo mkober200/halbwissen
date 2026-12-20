@@ -57,6 +57,7 @@ const ABSCHNITTE = {
   reaktion: '',
   merkDirDas: '### 6.21 Merk dir das',
   buchstabensalat: '### 6.22 Buchstabensalat',
+  ruhigeHand: '',
   finale: '## 7. Finale: Alles auf eine Karte',
 } as const;
 

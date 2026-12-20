@@ -50,6 +50,7 @@ describe('Gebündelte Inhalte (SPEC 17.8)', () => {
       'kennstDuMich',
       'merkDirDas',
       'reaktion',
+      'ruhigeHand',
       'schaetzWette',
       'werVonUns',
       'wundertuete',

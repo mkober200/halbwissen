@@ -182,3 +182,13 @@ export const BUCHSTABENSALAT = {
   /** Die 3 Wörter hintereinander, mit steigender Länge (Ein Handy und Lobby). */
   laengen: [4, 5, 6],
 } as const;
+
+/** Ruhige Hand (DECISIONS.md „Neues Spiel „Ruhige Hand““ und „Ruhige Hand: Ablauf und Sonderfälle“). */
+export const RUHIGE_HAND = {
+  /** So lange ist jeder dran (ms). */
+  dauerMs: 10_000,
+  /** Am längsten im Ziel. */
+  besterBonus: 150,
+  /** Zweitlängste Zeit im Ziel. */
+  zweiterBonus: 50,
+} as const;

@@ -22,3 +22,12 @@ jest.mock('expo-audio', () => {
     __player: player,
   };
 });
+
+// Bewegungssensor: In Tests gibt es keinen, Ruhige Hand fällt auf den Finger zurück.
+jest.mock('expo-sensors', () => ({
+  Accelerometer: {
+    isAvailableAsync: jest.fn(() => Promise.resolve(false)),
+    setUpdateInterval: jest.fn(),
+    addListener: jest.fn(() => ({ remove: jest.fn() })),
+  },
+}));

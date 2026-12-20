@@ -275,6 +275,14 @@
       "schritt3": "3 Wörter hintereinander, die Zeiten zählen zusammen.",
       "chips": "Nach Gesamtzeit +100, +75, +50, +20, +20. Wetten: richtig doppelt, falsch weg."
     },
+    "ruhigeHand": {
+      "name": "Ruhige Hand",
+      "prinzip": "Halte den Chip im Ziel, nur durch Neigen.",
+      "schritt1": "Chips auf den setzen, der am längsten im Ziel bleibt.",
+      "schritt2": "Handy flach halten und durch Neigen den Chip im wandernden Ziel halten.",
+      "schritt3": "Jeder hat 10 Sekunden. Wer am längsten drin bleibt, gewinnt.",
+      "chips": "Längste Zeit im Ziel +150, Zweiter +50. Wetten: richtig doppelt, falsch weg."
+    },
     "merkDirDas": {
       "name": "Merk dir das",
       "prinzip": "Merk dir die Dinge und finde, was sich geändert hat.",
@@ -682,6 +690,25 @@
     "keiner": "Niemand war am schnellsten.",
     "gesamtZeit": "{{sekunden}} s gesamt, {{geschafft}} von {{anzahl}} Wörtern",
     "nichtsGeschafft": "kein Wort geschafft"
+  },
+  "ruhigeHand": {
+    "wetteFrage": "Wer bleibt am längsten im Ziel?",
+    "setzenMit": "{{betrag}} Chips auf {{name}}",
+    "setzenOhne": "Ohne Wette weiter",
+    "bereit": "Gib das Handy {{name}}.",
+    "bereitText": "Halte das Handy flach vor dich. Durch Neigen rollt der Chip. Ein Ziel wandert langsam über den Tisch: Halte den Chip 10 Sekunden lang so gut es geht darin. Nach dem Start zählt 3, 2, 1 herunter.",
+    "ohneSensor": "Dieses Gerät hat keinen Bewegungssensor. Zieh den Chip stattdessen mit dem Finger.",
+    "chips": "Am längsten im Ziel +150, Zweiter +50.",
+    "los": "Los, {{name}}!",
+    "imZiel": "{{sekunden}} s im Ziel",
+    "rest": "noch {{sekunden}} s",
+    "zeit": "Zeit! {{sekunden}} s im Ziel.",
+    "feld": "Spieltisch mit Chip und wanderndem Ziel. Neige das Handy, um den Chip zu bewegen.",
+    "fingerHinweis": "Ohne Bewegungssensor: Finger auf den Tisch legen und den Chip ziehen.",
+    "ruhigste": "Am ruhigsten: {{namen}}",
+    "niemand": "Niemand war im Ziel.",
+    "zweiter": "Zweiter",
+    "nichtGespielt": "nicht gespielt"
   },
   "merkDirDas": {
     "bereit": "Gib das Handy {{name}}.",

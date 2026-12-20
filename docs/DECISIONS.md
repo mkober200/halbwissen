@@ -1178,3 +1178,20 @@ Format pro Eintrag:
     - 1. Chips auf den setzen, der am schnellsten ist. 2. Gemischte Buchstaben in der richtigen Reihenfolge antippen. 3. 3 Wörter hintereinander, die Zeiten zählen zusammen.
     - Chips: Nach Gesamtzeit +100, +75, +50, +20, +20. Wetten: richtig doppelt, falsch weg.
 - **Begründung:** Wünsche des Nutzers vom 20.12.2026 (Wetten erlaubt, 16 Symbole mit 4 Möglichkeiten, Strafsekunden bei falschen Tipps, alles auch in der Anleitung, Gesamtzeit über 3 Aufgaben, Punkte für die ersten fünf, Gleichstand halbiert den Bonus). So entscheidet kein einzelner Glückstreffer, und das Handy geht trotzdem nur einmal reihum.
+
+## 2026-12-20 · Ruhige Hand: Ablauf und Sonderfälle
+
+- **Betrifft:** „Neues Spiel „Ruhige Hand“ statt „Montagsmaler““ (SPEC 6.19), ergänzt „Weitere Minispiele werden vorgezogen“
+- **Entscheidung:** Ruhige Hand kommt schon in Phase 2 dazu.
+  - **Wette:** Vorher setzt jeder geheim, wer am längsten im Ziel bleibt (Siegerwette, 30 s, doppelt oder nichts wie beim Chipturm und den anderen Skill-Spielen).
+  - **Ein Handy:** Reihum. „Gib das Handy Ben.“ mit Erklärung und Knopf „Los, Ben!“, dann 3, 2, 1 und 10 Sekunden spielen. Auf einem Spieltisch (Filz mit Holzrand wie beim Chipturm) wandert ein Ziel langsam auf einer weichen Bahn, der Chip rollt in die Richtung, in die das Handy geneigt ist, und prallt am Rand ab. Oben stehen die Sekunden im Ziel und die Restzeit. Danach 1,8 s „Zeit! 6,2 s im Ziel.“. Alle bekommen dieselbe Bahn, damit es gleich schwer ist. Pausen halten alles an.
+  - **Lobby (Phase 3):** Alle gleichzeitig auf dem eigenen Handy, gleiche Bahn.
+  - **Wertung:** Längste Zeit im Ziel +150, zweitlängste +50. Gleichstand an der Spitze: kein Bonus, auch kein Zweiter, Wetten auf die Gleichen zurück („Gleichstand an der Spitze“). Wer nie im Ziel war (0 s), gewinnt nichts.
+  - **Sensor:** Paket `expo-sensors` (Beschleunigungssensor). Ohne Sensor (z. B. im Browser) zieht man den Chip mit dem Finger; die App sagt das vor dem Start.
+  - **Ehrungen:** Der Beste zählt für „Schnellster Daumen“ (Skill-Siege).
+  - „Zeit halbieren“ und „Antwort klauen“ gehen hier nicht.
+  - Spielkarte „Ruhige Hand“:
+    - Prinzip: Halte den Chip im Ziel, nur durch Neigen.
+    - 1. Chips auf den setzen, der am längsten im Ziel bleibt. 2. Handy flach halten und durch Neigen den Chip im wandernden Ziel halten. 3. Jeder hat 10 Sekunden. Wer am längsten drin bleibt, gewinnt.
+    - Chips: Längste Zeit im Ziel +150, Zweiter +50. Wetten: richtig doppelt, falsch weg.
+- **Begründung:** Wunsch des Nutzers, die fehlenden Spiele zu bauen; Wetten wollte er auch bei den anderen Skill-Spielen. Die Entscheidung vom 19.12. legt Ablauf, Dauer und Chips fest, offen waren Sensor-Paket, Bahn und Sonderfälle.

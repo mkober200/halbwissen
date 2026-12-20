@@ -29,6 +29,8 @@ import type { ChipturmZustand } from '@/games/chipturm/logic';
 import { ChipturmRunde } from '@/games/chipturm/ui/ChipturmRunde';
 import type { BuchstabensalatZustand } from '@/games/buchstabensalat/logic';
 import { BuchstabensalatRunde } from '@/games/buchstabensalat/ui/BuchstabensalatRunde';
+import type { RuhigeHandZustand } from '@/games/ruhigeHand/logic';
+import { RuhigeHandRunde } from '@/games/ruhigeHand/ui/RuhigeHandRunde';
 import type { MerkDirDasZustand } from '@/games/merkDirDas/logic';
 import { MerkDirDasRunde } from '@/games/merkDirDas/ui/MerkDirDasRunde';
 import type { ReaktionZustand } from '@/games/reaktion/logic';
@@ -198,6 +200,8 @@ function Inhalt({ zustand: z, weiter }: { zustand: PartieZustand; weiter: () => 
           return (
             <BuchstabensalatRunde {...basis} zustand={runde.zustand as BuchstabensalatZustand} />
           );
+        case 'ruhigeHand':
+          return <RuhigeHandRunde {...basis} zustand={runde.zustand as RuhigeHandZustand} />;
         case 'finale':
           return <FinaleRunde {...basis} zustand={runde.zustand as FinaleZustand} />;
       }

@@ -65,10 +65,10 @@ describe('Ein Handy: Spieler wählen', () => {
     await geladen();
     expect(screen.getByTestId('spieler-m1')).toBeOnTheScreen();
     expect(screen.getByTestId('spieler-m2')).toBeOnTheScreen();
-    // Für „Normal“ gibt es genug Spiele, nur „Lang“ ist noch kürzer.
+    // Mit 14 Minispielen reicht es inzwischen auch für „Lang“ (14 Spiele und das Finale).
     expect(screen.queryByTestId('ein-handy-kuerzer')).toBeNull();
     await fireEvent.press(screen.getByText('Lang'));
-    expect(screen.getByTestId('ein-handy-kuerzer')).toBeOnTheScreen();
+    expect(screen.queryByTestId('ein-handy-kuerzer')).toBeNull();
     await fireEvent.press(screen.getByText('Normal'));
     await fireEvent.press(screen.getByTestId('ein-handy-starten'));
     await geladen();

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
@@ -306,11 +307,7 @@ function Haelfte({
   );
 }
 
-function ergebnisText(
-  t: ReturnType<typeof useTranslation>['t'],
-  d: Durchgang,
-  ich: SpielerId,
-): string {
+function ergebnisText(t: TFunction, d: Durchgang, ich: SpielerId): string {
   if (d.sieger === null) return t('reaktion.keiner');
   if (d.sieger === ich) {
     const zeit = d.zeiten[ich];

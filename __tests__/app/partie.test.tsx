@@ -178,6 +178,19 @@ async function schritt(): Promise<void> {
         return druecke(aktuellerSchritt(z)!.offen[0] === 's0' ? 'hot-a' : 'hot-b');
       }
       return druecke('partie-weiter');
+    case 'ruhigeHand':
+      if (name === 'wetten') {
+        await druecke('wette-ziel-s1');
+        return druecke('wette-abgeben');
+      }
+      if (name !== 'spielen') return druecke('partie-weiter');
+      if (screen.queryByTestId('rh-start')) {
+        // Erst prüft die App, ob es einen Bewegungssensor gibt (im Test: nein).
+        await warte(10);
+        return druecke('rh-start');
+      }
+      // 3 s Countdown, 10 s spielen, dann steht das Ergebnis kurz da.
+      return void (await warte(15_000));
     case 'chipturm':
       if (name === 'wetten') {
         await druecke('wette-ziel-s1');
@@ -376,6 +389,7 @@ describe('Partie im Ein-Handy-Modus', () => {
         'reaktion',
         'merkDirDas',
         'buchstabensalat',
+        'ruhigeHand',
         'finale',
       ]),
     );

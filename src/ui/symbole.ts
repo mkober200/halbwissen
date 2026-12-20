@@ -106,7 +106,6 @@ const { ArrowCounterClockwiseIcon } =
 const { HouseIcon } = require('phosphor-react-native/src/icons/House') as { HouseIcon: Icon };
 const { CrownIcon } = require('phosphor-react-native/src/icons/Crown') as { CrownIcon: Icon };
 const { XIcon } = require('phosphor-react-native/src/icons/X') as { XIcon: Icon };
-const { TargetIcon } = require('phosphor-react-native/src/icons/Target') as { TargetIcon: Icon };
 const { HandPointingIcon } = require('phosphor-react-native/src/icons/HandPointing') as {
   HandPointingIcon: Icon;
 };
@@ -132,6 +131,10 @@ const { HandTapIcon } = require('phosphor-react-native/src/icons/HandTap') as {
 };
 const { BrainIcon } = require('phosphor-react-native/src/icons/Brain') as { BrainIcon: Icon };
 const { TextAaIcon } = require('phosphor-react-native/src/icons/TextAa') as { TextAaIcon: Icon };
+const { HandPalmIcon } = require('phosphor-react-native/src/icons/HandPalm') as {
+  HandPalmIcon: Icon;
+};
+const { TargetIcon } = require('phosphor-react-native/src/icons/Target') as { TargetIcon: Icon };
 const { StackSimpleIcon } = require('phosphor-react-native/src/icons/StackSimple') as {
   StackSimpleIcon: Icon;
 };
@@ -149,7 +152,7 @@ export const saeulenSymbol: Record<Saeule, Icon> = {
  * Jedes Spiel hat ein eigenes Symbol, das zeigt, worum es geht (DECISIONS.md): Zielscheibe
  * fürs Schätzen, Zeigefinger fürs Abstimmen, Stoppuhr für die Zeit, Daumen fürs Glauben,
  * Hand mit Herz für Hand aufs Herz, Doktorhut für Fachgebiet, Person im Fokus für „Kennst du
- * mich?“, Pfeile hoch und runter für Höher oder tiefer, ein Geschenk für die Wundertüte, ein Stapel für den Chipturm, ein tippender Finger für Reaktion, ein Gehirn für Merk dir das, Buchstaben für Buchstabensalat. Die Säule steht klein daneben.
+ * mich?“, Pfeile hoch und runter für Höher oder tiefer, ein Geschenk für die Wundertüte, ein Stapel für den Chipturm, ein tippender Finger für Reaktion, ein Gehirn für Merk dir das, Buchstaben für Buchstabensalat, eine flache Hand für Ruhige Hand. Die Säule steht klein daneben.
  */
 export const spielSymbol: Record<SpielId | 'finale', Icon> = {
   schaetzWette: TargetIcon,
@@ -165,6 +168,7 @@ export const spielSymbol: Record<SpielId | 'finale', Icon> = {
   reaktion: HandTapIcon,
   merkDirDas: BrainIcon,
   buchstabensalat: TextAaIcon,
+  ruhigeHand: HandPalmIcon,
   finale: CrownIcon,
 };
 
