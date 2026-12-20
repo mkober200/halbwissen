@@ -2,7 +2,7 @@ import '@/i18n';
 
 import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 
-import { aktuellerSchritt } from '@/engine/partie';
+import { aktuellerSchritt, vetoUebrig } from '@/engine/partie';
 import { teilschritt, type FinaleZustand } from '@/games/finale/logic';
 import type { WundertueteZustand } from '@/games/wundertuete/logic';
 import { TIMER_MS } from '@/engine/timer';
@@ -359,6 +359,43 @@ describe('Partie im Ein-Handy-Modus', () => {
     await druecke('joker-spieler-s0');
     expect(usePartieStore.getState().zustand!.joker.karten['s0']?.benutzt).toBe(true);
     expect(screen.getByText('Ana spielt mit doppeltem Einsatz!')).toBeOnTheScreen();
+  });
+
+  it('zeigt neben „Joker einsetzen“, wie viele Spiele das Veto noch hat', async () => {
+    await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
+    await render(<Partie />);
+    await zurSpielkarte();
+    const z = usePartieStore.getState().zustand!;
+    // Ein Spiel in der Reserve, das zu 3 Spielern passt.
+    const mitVeto = {
+      ...z,
+      reserve: [z.plan[1]!],
+      joker: {
+        ...z.joker,
+        karten: { ...z.joker.karten, s0: { typ: 'veto' as const, benutzt: false } },
+      },
+    };
+    await act(async () => usePartieStore.setState({ zustand: mitVeto }));
+    expect(screen.getByTestId('joker-veto-uebrig')).toHaveTextContent('Veto: noch 1 Spiel übrig');
+    expect(vetoUebrig(mitVeto)).toHaveLength(1);
+    await act(async () => usePartieStore.setState({ zustand: { ...mitVeto, reserve: [] } }));
+    expect(screen.getByTestId('joker-veto-uebrig')).toHaveTextContent(
+      'Veto: kein Spiel mehr übrig',
+    );
+    const ohneVeto = {
+      ...z,
+      joker: {
+        ...z.joker,
+        // Niemand hat mehr ein offenes Veto.
+        karten: {
+          s0: { typ: 'veto' as const, benutzt: true },
+          s1: { typ: 'doppelterEinsatz' as const, benutzt: false },
+          s2: { typ: 'doppelterEinsatz' as const, benutzt: false },
+        },
+      },
+    };
+    await act(async () => usePartieStore.setState({ zustand: ohneVeto }));
+    expect(screen.queryByTestId('joker-veto-uebrig')).toBeNull();
   });
 
   it('kehrt ohne Partie zum Start zurück', async () => {

@@ -869,3 +869,9 @@ Format pro Eintrag:
 - **Betrifft:** SPEC 10.2 Punkt 2 und 3; erledigt „Spielkarte vorerst immer ganz“
 - **Entscheidung:** Das Handy zählt pro Spielername (Groß- und Kleinschreibung egal), wie oft jemand ein Spiel gespielt hat. Gezählt wird, sobald eine Runde nach der Spielkarte losgeht, auch beim Finale. Haben alle aktuellen Spieler ein Spiel mindestens zweimal gespielt, kommt statt der vollen Spielkarte das Banner mit Name und Prinzip, 4 Sekunden mit Balken, dann startet die Runde von selbst. Ist ein neuer Name dabei, kommt wieder die volle Karte. Das Joker-Fenster bleibt: Unter dem Banner steht „Joker einsetzen“. Tippt jemand darauf, hält der Balken an, und die Runde startet erst mit „Los geht’s“. Ist die Partie pausiert (z. B. „?“ offen), startet sie ebenfalls nicht von selbst.
 - **Begründung:** SPEC 10.2. Das Anhalten beim Joker ist nötig, weil die SPEC das Joker-Fenster auf die Spielkarte legt und 4 Sekunden zum Auswählen nicht reichen.
+
+## 2026-12-20 · Veto: Anzahl übriger Spiele neben dem Joker-Knopf
+
+- **Betrifft:** DECISIONS „Veto zeigt die übrigen Spiele“, „Joker: Veto nur mit neuem Spiel, verdeckte Ansage“
+- **Entscheidung:** Hat noch jemand ein unbenutztes Veto, steht direkt neben „Joker einsetzen“ klein „Veto: noch 3 Spiele übrig“ (bzw. „kein Spiel mehr übrig“). Ist kein neues Spiel mehr übrig, geht das Veto weiterhin nicht; ein schon gespieltes Spiel kommt nicht noch einmal.
+- **Begründung:** Wunsch des Nutzers. Zur Frage ohne Reserve: „Es kommen ja sowieso neue Spiele dazu, deswegen ist das egal.“

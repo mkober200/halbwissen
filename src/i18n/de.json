@@ -47,7 +47,16 @@
     "karte1": "Jeder startet mit 1.000 Chips. Wissen, Bluffen und Wetten bringen mehr.",
     "karte2": "Spielt mit einem Handy zum Herumreichen oder jeder mit seinem eigenen.",
     "karte3": "Vor jeder Runde erklärt eine Karte das Spiel. Das ‚?‘ hilft jederzeit.",
-    "profilTitel": "Wer spielt hier?"
+    "profilTitel": "Wer spielt hier?",
+    "probe": {
+      "titel": "Probierrunde",
+      "hinweis": "Probier ein Spiel allein aus, ohne Mitspieler. Oben rechts kannst du überspringen.",
+      "deineChips": "Deine Chips",
+      "ergebnis": "{{sekunden}} s daneben!",
+      "keineEingabe": "Diesmal keine Zeit gestoppt.",
+      "erklaerung": "In einer echten Partie bekommt, wer am genauesten stoppt, +{{bonus}} Chips. Hier ist es nur zum Üben, deine Chips bleiben gleich.",
+      "nochmal": "Nochmal"
+    }
   },
   "profil": {
     "titel": "Name und Avatar",
@@ -643,6 +652,9 @@
     "zurRunde": "Zur ersten Runde",
     "aufgedeckt": "Aufgedeckt: Joker dieser Runde",
     "vetoUebrig_one": "noch 1 Spiel übrig: {{spiele}}",
-    "vetoUebrig_other": "noch {{count}} Spiele übrig: {{spiele}}"
+    "vetoUebrig_other": "noch {{count}} Spiele übrig: {{spiele}}",
+    "vetoNeben_zero": "Veto: kein Spiel mehr übrig",
+    "vetoNeben_one": "Veto: noch 1 Spiel übrig",
+    "vetoNeben_other": "Veto: noch {{count}} Spiele übrig"
   }
 }

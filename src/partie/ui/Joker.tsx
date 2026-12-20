@@ -152,6 +152,11 @@ export function JokerLeiste({
   const [offen, setOffen] = useState(false);
   if (!z.joker.an) return null;
   const jemand = z.spieler.some((s) => jokerSperre(z, s.id) === null);
+  // Hat noch jemand ein Veto, steht gleich neben dem Knopf, wie viele Spiele übrig sind.
+  const vetoOffen = z.spieler.some((s) => {
+    const karte = z.joker.karten[s.id];
+    return karte?.typ === 'veto' && !karte.benutzt;
+  });
 
   return (
     <View style={styles.leiste}>
@@ -172,16 +177,25 @@ export function JokerLeiste({
         );
       })}
       {jokerFensterOffen(z) && jemand ? (
-        <Knopf
-          titel={t('joker.einsetzen')}
-          art="zweit"
-          symbol={symbol.joker}
-          onPress={() => {
-            onOeffnen?.();
-            setOffen(true);
-          }}
-          testID="joker-einsetzen"
-        />
+        <View style={styles.knopfZeile}>
+          <View style={styles.flex}>
+            <Knopf
+              titel={t('joker.einsetzen')}
+              art="zweit"
+              symbol={symbol.joker}
+              onPress={() => {
+                onOeffnen?.();
+                setOffen(true);
+              }}
+              testID="joker-einsetzen"
+            />
+          </View>
+          {vetoOffen ? (
+            <Schrift art="klein" style={styles.vetoHinweis} testID="joker-veto-uebrig">
+              {t('joker.vetoNeben', { count: vetoUebrig(z).length })}
+            </Schrift>
+          ) : null}
+        </View>
       ) : null}
       <JokerWahl
         sichtbar={offen}
@@ -311,6 +325,8 @@ const styles = StyleSheet.create({
     padding: abstand.s,
   },
   leiste: { gap: abstand.s },
+  knopfZeile: { flexDirection: 'row', alignItems: 'center', gap: abstand.s },
+  vetoHinweis: { maxWidth: 110 },
   ansage: {
     flexDirection: 'row',
     alignItems: 'center',
