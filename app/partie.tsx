@@ -51,9 +51,9 @@ import { Spannung } from '@/partie/ui/gemeinsam';
 import { HostMenue } from '@/partie/ui/HostMenue';
 import { JokerTor } from '@/partie/ui/Joker';
 import { JokerKontext } from '@/partie/ui/JokerKontext';
+import { MusikKnopf } from '@/partie/ui/MusikKnopf';
 import { SpielkartenAnsicht } from '@/partie/ui/SpielkartenAnsicht';
 import { RundenStart } from '@/partie/ui/RundenStart';
-import { setzeEinstellung, useEinstellung } from '@/einstellungen/store';
 import { useHintergrundmusik } from '@/ui/musik';
 import { StechenAnsicht } from '@/partie/ui/StechenAnsicht';
 import { Zwischenstand } from '@/partie/ui/Zwischenstand';
@@ -410,39 +410,6 @@ function KopfKnopf({
   );
 }
 
-/** Noten-Knopf links neben dem „?“: Musik an oder aus. Aus = blass und durchgestrichen. */
-function MusikKnopf() {
-  const { t } = useTranslation();
-  const band = useBandFarbe();
-  const an = useEinstellung('musik');
-  const Noten = symbol.musik;
-  return (
-    <Pressable
-      accessibilityRole="switch"
-      accessibilityState={{ checked: an }}
-      accessibilityLabel={t(an ? 'partie.musikAn' : 'partie.musikAus')}
-      onPress={() => void setzeEinstellung('musik', !an)}
-      style={styles.symbolKnopf}
-      testID="partie-musik"
-    >
-      <View style={[styles.kreis, { backgroundColor: band.kante }]}>
-        <View style={an ? null : styles.blass}>
-          <Noten size={24} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
-        </View>
-        {an ? null : (
-          <View
-            pointerEvents="none"
-            style={[
-              styles.durchgestrichen,
-              { backgroundColor: textAufFlaeche, borderColor: band.kante },
-            ]}
-          />
-        )}
-      </View>
-    </Pressable>
-  );
-}
-
 /** Die Spielkarte über „?“: gleiche Farbfläche oben wie im Spiel. */
 function Vollbild({ children }: { children: React.ReactNode }) {
   const { farben } = useTheme();
@@ -497,15 +464,6 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  blass: { opacity: 0.55 },
-  durchgestrichen: {
-    position: 'absolute',
-    width: 30,
-    height: 6,
-    borderRadius: 3,
-    borderWidth: 1.5,
-    transform: [{ rotate: '-45deg' }],
   },
   bogen: { position: 'absolute', top: 0 },
   karte: {

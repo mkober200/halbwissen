@@ -2,6 +2,8 @@ import '@/i18n';
 
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
+import { STANDARD_EINSTELLUNGEN } from '@/einstellungen/schema';
+import { useEinstellungsStore } from '@/einstellungen/store';
 import type { SchaetzWetteAnsicht, SchaetzWetteEigenes } from '@/games/schaetzWette/logic';
 import type { LobbySicht } from '@/net/sitzung';
 
@@ -35,6 +37,8 @@ async function zeigeAlle(sichten: LobbySicht[], pruefe: (s: LobbySicht) => void 
         // In der Lobby gibt es nie „Handy weitergeben“ (Lars, 20.12.2026).
         expect(screen.queryByTestId('weitergabe')).toBeNull();
         expect(screen.queryByTestId('lobby-spiel-fehlt')).toBeNull();
+        // Jeder kann die Musik auf seinem Handy schalten, auch Zuschauer (Lars, 20.12.2026).
+        expect(screen.getByTestId('lobby-musik')).toBeOnTheScreen();
         pruefe(sicht);
       } catch (grund) {
         throw new Error(`${lage}: ${(grund as Error).message}`);
@@ -78,6 +82,27 @@ describe('Partie auf dem eigenen Handy', () => {
       expect(screen.queryByTestId('mein-zug')).toBeNull();
       expect(screen.queryByTestId('joker-einsetzen')).toBeNull();
     });
+  });
+});
+
+describe('Musik auf dem eigenen Handy', () => {
+  it('schaltet mit dem Noten-Knopf nur die eigene Einstellung um', async () => {
+    useEinstellungsStore.setState({
+      werte: { ...STANDARD_EINSTELLUNGEN, musik: true },
+      geladen: true,
+    });
+    const sichten = await sammleSichten('gast', 3);
+    const sicht = sichten.find((s) => s.partie?.phase === 'spiel')!;
+    await render(<LobbyPartie sicht={sicht} onVerlassen={() => {}} />);
+    const audio = jest.requireMock('expo-audio') as { __player: { play: jest.Mock } };
+    expect(audio.__player.play).toHaveBeenCalled();
+    const knopf = screen.getByTestId('lobby-musik');
+    expect(knopf.props.accessibilityState).toEqual({ checked: true });
+    await fireEvent.press(knopf);
+    expect(useEinstellungsStore.getState().werte.musik).toBe(false);
+    expect(screen.getByTestId('lobby-musik').props.accessibilityState).toEqual({ checked: false });
+    await fireEvent.press(screen.getByTestId('lobby-musik'));
+    expect(useEinstellungsStore.getState().werte.musik).toBe(true);
   });
 });
 

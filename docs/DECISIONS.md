@@ -1365,7 +1365,7 @@ Format pro Eintrag:
 - **Entscheidung:** In der Lobby spielt jeder auf dem eigenen Handy, alle gleichzeitig. „Handy weitergeben“ gibt es dort nicht.
   - **Eigene Eingabe:** Oben „Du bist dran“ mit der eigenen Figur und der Uhr, darunter dieselbe Eingabe wie im Ein-Handy-Modus. Danach „Abgegeben“ mit der eigenen Eingabe und darunter, wer noch überlegt. Was die anderen eingegeben haben, steht erst in der Auflösung.
   - **Auflösung:** dieselben Bildschirme wie im Ein-Handy-Modus, gebaut aus dem öffentlichen Ergebnis.
-  - **Kopfzeile:** das farbige Kopfband wie im Ein-Handy-Modus mit Runde, den eigenen Chips (Zuschauer: Schild „Zuschauer“) und „?“ für die Spielkarte. Das Menü ist beim Host das Host-Menü, bei allen anderen „Raum verlassen“. Spielsymbol und Musik-Knopf haben dort keinen Platz; Musik schaltet man in den Einstellungen.
+  - **Kopfzeile:** das farbige Kopfband wie im Ein-Handy-Modus mit Runde, den eigenen Chips (Zuschauer: Schild „Zuschauer“) und „?“ für die Spielkarte. Das Menü ist beim Host das Host-Menü, bei allen anderen „Raum verlassen“. Das Spielsymbol hat dort keinen Platz. Der Musik-Knopf steht seit „Lobby: Musik-Schalter auf jedem Handy“ auch hier.
   - **Auslosung:** Die Walze zeigt in der Lobby nur Spiele, die dort gelost werden können.
   - **Spiele:** In der Lobby werden nur Spiele ausgelost, die eine Einzel-Ansicht haben. Zuerst: Schätz & Wette, Wer von uns …?, Innere Uhr, dazu das Finale. Bis weitere Spiele dazukommen, hat eine Lobby-Partie darum unabhängig von der gewählten Länge 3 Spiele und das Finale; der Warteraum sagt das.
   - **Schätz & Wette:** erst die eigene Wette, dann die eigene Schätzung, jeder für sich. **Wer von uns …?:** jeder stimmt und setzt auf dem eigenen Handy. **Innere Uhr:** jeder wettet auf sich und misst gleichzeitig auf dem eigenen Handy; eine Uhr ist dabei nicht zu sehen. **Finale:** Einsatz und Antwort auf dem eigenen Handy; nach dem Antippen gibt es keine Rückmeldung richtig/falsch, die kommt erst mit der Auflösung für alle.
@@ -1471,3 +1471,12 @@ Format pro Eintrag:
     - 1. Das Handy liegt in der Mitte: Emojis ansehen und lesen, was gesucht ist. 2. Wer es weiß, ruft die Lösung laut. Jeder darf pro Rätsel einmal rufen. 3. Auflösen tippen und antippen, wer zuerst richtig gerufen hat. 5 Rätsel.
     - Chips: +80 pro Treffer.
 - **Begründung:** Wunsch des Nutzers, die fehlenden Spiele zu bauen. Die SPEC legt Ablauf, Chips und Emoji-Set fest; offen waren die Zeiten im Ruf-Modus, der Feldname und wie die Bilder gebündelt werden.
+
+## 2026-12-21 · Lobby: Musik-Schalter auf jedem Handy
+
+- **Betrifft:** SPEC 3.3, DECISIONS „Lobby: Einzel-Ansicht auf dem eigenen Handy“, „Hintergrundmusik“
+- **Entscheidung:**
+  - In der Lobby hat jedes Handy im Kopfband den Noten-Knopf aus dem Ein-Handy-Modus (links neben „?“), auch bei Zuschauern. Er schaltet die Einstellung „Musik“ nur auf diesem Handy um; die anderen Handys merken davon nichts.
+  - Damit Runde, eigene Chips, Musik, „?“ und Menü in eine Zeile passen, steht die Runde in der Lobby kurz da: „Runde 3/10“.
+  - Der Knopf ist ein gemeinsamer Baustein für beide Modi (`src/partie/ui/MusikKnopf.tsx`).
+- **Begründung:** Wunsch des Nutzers (20.12.2026): „Jeder sollte die Möglichkeit haben, die Musik an und aus zu schalten, wenn er oder sie will.“ Vorher ging das in der Lobby nur über die Einstellungen im Hauptmenü. Wenn viele Handys im selben Raum Musik spielen, will nicht jeder seine laufen lassen.

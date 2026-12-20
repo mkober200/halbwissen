@@ -350,6 +350,7 @@
   },
   "lobby": {
     "code": "Code",
+    "rundeKurz": "Runde {{nummer}}/{{anzahl}}",
     "raumErstellen": "Raum erstellen",
     "probeTitel": "Probe-Lobby",
     "probeText": "Die Verbindung zwischen echten Handys fehlt noch. Deine Mitspieler sind hier Test-Figuren, die von selbst spielen.",

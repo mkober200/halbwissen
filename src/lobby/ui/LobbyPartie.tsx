@@ -28,6 +28,7 @@ import { HostMenue } from '@/partie/ui/HostMenue';
 import { JokerErklaerung } from '@/partie/ui/Joker';
 import { JokerKontext } from '@/partie/ui/JokerKontext';
 import { JokerZiehen } from '@/partie/ui/JokerZiehen';
+import { MusikKnopf } from '@/partie/ui/MusikKnopf';
 import { SpielkartenAnsicht } from '@/partie/ui/SpielkartenAnsicht';
 import { WeiterKontext } from '@/partie/ui/WeiterKontext';
 import { Zwischenstand } from '@/partie/ui/Zwischenstand';
@@ -129,7 +130,8 @@ export function LobbyPartie({ sicht, onVerlassen }: Props) {
         ? t('partie.endstand')
         : plan?.id === 'finale'
           ? t('partie.finale')
-          : t('partie.rundeVon', { nummer: partie.rundeIndex + 1, anzahl: partie.plan.length });
+          : // Kurz, damit neben Chips, Musik, „?“ und Menü alles in eine Zeile passt.
+            t('lobby.rundeKurz', { nummer: partie.rundeIndex + 1, anzahl: partie.plan.length });
 
   // Kopfband wie im Ein-Handy-Modus: Säulenfarbe, sobald das Spiel feststeht, Signalrot im Finale.
   const rundenSchluessel = `${partie.rundeIndex}-${plan?.id ?? ''}`;
@@ -194,6 +196,8 @@ export function LobbyPartie({ sicht, onVerlassen }: Props) {
                   </Schrift>
                 </View>
               )}
+              {/* Jeder schaltet die Musik auf seinem eigenen Handy (DECISIONS.md). */}
+              <MusikKnopf testID="lobby-musik" />
               {plan && partie.phase !== 'endstand' ? (
                 <Pressable
                   accessibilityRole="button"
