@@ -795,3 +795,12 @@ Format pro Eintrag:
   - **Hausregel Joker an/aus:** Die Engine kann es, ein Schalter in der App kommt mit den übrigen Hausregeln.
   - **Lobby:** Unbenutzte Joker und die verdeckten Karten stehen nicht im öffentlichen Zustand.
 - **Begründung:** Wunsch des Nutzers (Joker einbauen, kurz erklären, aus vier verdeckten Karten ziehen). SPEC 8 lässt offen, was bei leeren Eingaben, Veto ohne Ersatz und mehrfachen Jokern passiert.
+
+## 2026-12-20 · Joker: Veto nur mit neuem Spiel, verdeckte Ansage
+
+- **Betrifft:** ändert „Joker“ (Veto, Einsetzen, Lobby)
+- **Entscheidung:**
+  - **Veto:** Das angesagte Spiel wird immer durch ein Spiel ersetzt, das in dieser Partie noch nicht eingeplant ist. Die Partie bleibt gleich lang. Es wird kein späteres Spiel mehr vorgezogen. Ist kein neues Spiel übrig (z. B. bei „Lang“, solange es weniger Spiele als Runden gibt), geht das Veto vor dieser Runde nicht; bei der Auswahl steht „kein Spiel mehr übrig“.
+  - **Ansage ohne Gegner:** Auf der Spielkarte steht nur, wer welchen Joker einsetzt, aber nicht gegen wen: „Mia klaut eine Antwort!“, „Tim halbiert jemandem die Zeit!“. Doppelter Einsatz und Veto werden wie bisher angesagt. Gegen wen es ging, sehen alle erst bei der Auflösung („geklaut von …“) und im Zwischenstand unter „Aufgedeckt: Joker dieser Runde“.
+  - **Lobby:** Der Gegner steht bis zum Zwischenstand nicht im öffentlichen Zustand.
+- **Begründung:** Wunsch des Nutzers: Die Partie soll durch ein Veto nicht kürzer werden, und man soll erst bei der Besprechung erfahren, wen es getroffen hat.

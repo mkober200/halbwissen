@@ -10,6 +10,7 @@ import { Schrift } from '@/ui/Schrift';
 import { useTheme } from '@/ui/theme';
 import { abstand } from '@/ui/tokens';
 import { WeiterKnopf } from './gemeinsam';
+import { jokerAnsage } from './Joker';
 import { plaetzeNachChips, Rangliste } from './Rangliste';
 
 /**
@@ -27,6 +28,8 @@ export function Zwischenstand({
   const { farben } = useTheme();
   const delta = veraenderung(z);
   const ring = new Set(z.rettungsring);
+  // Joker, die vor der Runde verdeckt waren, werden jetzt aufgedeckt (DECISIONS.md).
+  const aufgedeckt = z.joker.runde.filter((e) => e.ziel !== undefined);
   const finaleNaechstes = z.plan[z.rundeIndex + 1]?.id === 'finale';
 
   useEffect(() => {
@@ -50,6 +53,14 @@ export function Zwischenstand({
             : undefined,
         }))}
       />
+      {aufgedeckt.length > 0 ? (
+        <View style={styles.joker} testID="joker-aufgedeckt">
+          <Schrift art="textFett">{t('joker.aufgedeckt')}</Schrift>
+          {aufgedeckt.map((e, i) => (
+            <Schrift key={i}>{jokerAnsage(t, z, e)}</Schrift>
+          ))}
+        </View>
+      ) : null}
       {!z.pausiert ? (
         <Fortschritt key={z.rundeIndex} dauerMs={ZWISCHENSTAND_MS} farbe={farben.text} />
       ) : null}
@@ -61,4 +72,4 @@ export function Zwischenstand({
   );
 }
 
-const styles = StyleSheet.create({ block: { gap: abstand.m } });
+const styles = StyleSheet.create({ block: { gap: abstand.m }, joker: { gap: abstand.xs } });

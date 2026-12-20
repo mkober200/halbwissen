@@ -546,22 +546,26 @@
       "zeitHalbieren": {
         "name": "Zeit halbieren",
         "wirkung": "Ein Gegner hat in dieser Runde nur die halbe Zeit für seine Eingaben.",
-        "ansage": "{{name}} halbiert die Zeit von {{ziel}}!"
+        "ansage": "{{name}} halbiert die Zeit von {{ziel}}!",
+        "ansageOhneZiel": "{{name}} halbiert jemandem die Zeit!"
       },
       "antwortKlauen": {
         "name": "Antwort klauen",
         "wirkung": "Nach der Eingabe übernimmst du die Antwort eines Gegners. Nur bei Schätz & Wette und Fachgebiet.",
-        "ansage": "{{name}} klaut die Antwort von {{ziel}}!"
+        "ansage": "{{name}} klaut die Antwort von {{ziel}}!",
+        "ansageOhneZiel": "{{name}} klaut eine Antwort!"
       },
       "doppelterEinsatz": {
         "name": "Doppelter Einsatz",
         "wirkung": "Alle deine Gewinne und Verluste dieser Runde zählen doppelt.",
-        "ansage": "{{name}} spielt mit doppeltem Einsatz!"
+        "ansage": "{{name}} spielt mit doppeltem Einsatz!",
+        "ansageOhneZiel": "{{name}} spielt mit doppeltem Einsatz!"
       },
       "veto": {
         "name": "Veto",
         "wirkung": "Das angesagte Spiel wird gegen ein anderes getauscht.",
-        "ansage": "{{name}} legt ein Veto ein: {{neu}} statt {{alt}}!"
+        "ansage": "{{name}} legt ein Veto ein: {{neu}} statt {{alt}}!",
+        "ansageOhneZiel": "{{name}} legt ein Veto ein: {{neu}} statt {{alt}}!"
       }
     },
     "geklautVon": "geklaut von {{name}}",
@@ -571,6 +575,7 @@
     "deinJoker": "{{name}}, dein Joker:",
     "karteNummer": "Verdeckte Karte {{nummer}}",
     "weiterZu": "Weiter zu {{name}}",
-    "zurRunde": "Zur ersten Runde"
+    "zurRunde": "Zur ersten Runde",
+    "aufgedeckt": "Aufgedeckt: Joker dieser Runde"
   }
 }

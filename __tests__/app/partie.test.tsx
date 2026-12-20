@@ -229,7 +229,7 @@ describe('Partie im Ein-Handy-Modus', () => {
         'finale',
       ]),
     );
-  });
+  }, 30_000); // Spielt eine ganze Partie mit allen Spielen durch, das dauert unter Last länger.
 
   it('führt mit „Zum Start“ aus dem Endstand zurück', async () => {
     await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });

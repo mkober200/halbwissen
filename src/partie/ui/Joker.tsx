@@ -12,6 +12,7 @@ import { JOKER_MIT_ZIEL, JOKER_TYPEN, type JokerEinsatz, nochZiehen } from '@/en
 import {
   jokerFensterOffen,
   jokerSperre,
+  jokerVerdeckt,
   jokerZiele,
   type PartieAktion,
   type PartieZustand,
@@ -113,9 +114,13 @@ function JokerErklaerung({ onVerstanden }: { onVerstanden: () => void }) {
   );
 }
 
-/** Ansage eines eingesetzten Jokers für alle („Tim halbiert die Zeit von Lea!“). */
+/**
+ * Ansage eines eingesetzten Jokers für alle („Tim halbiert die Zeit von Lea!“). Vor und während
+ * der Runde ohne den Gegner: „Mia klaut eine Antwort!“ (DECISIONS.md).
+ */
 export function jokerAnsage(t: TFunction, z: PartieZustand, e: JokerEinsatz): string {
   const name = spielerMitId(z.spieler, e.spieler).name;
+  if (jokerVerdeckt(z, e)) return t(`joker.typ.${e.typ}.ansageOhneZiel`, { name });
   const ziel = e.ziel ? spielerMitId(z.spieler, e.ziel).name : '';
   const spielName = (id: string | undefined) =>
     id && id in KARTEN ? t(KARTEN[id as keyof typeof KARTEN].name) : '';

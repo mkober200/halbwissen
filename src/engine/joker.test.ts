@@ -362,18 +362,11 @@ describe('Veto', () => {
     expect(jokerSperre(z, 's2')).toBe('schon-veto');
   });
 
-  it('zieht ohne Reserve ein späteres Spiel vor, die Partie wird eine Runde kürzer', () => {
+  it('geht ohne Reserve nicht: Die Partie bleibt immer gleich lang', () => {
     const z = mitKarte(partie(4, 'normal'), 'veto');
     expect(z.reserve).toEqual([]);
-    const alt = aktuellerPlan(z)!.id;
-    const danach = tu(z, { typ: 'joker', spieler: 's1' });
-    const neuId = aktuellerPlan(danach)!.id;
-    expect(neuId).not.toBe(alt);
-    expect(danach.plan).toHaveLength(z.plan.length - 1);
-    expect(danach.plan.map((p) => p.id)).not.toContain(alt);
-    expect(danach.plan.filter((p) => p.id === neuId)).toHaveLength(1);
-    expect(danach.plan.at(-1)?.id).toBe('finale');
-    expect(danach.reserve.map((r) => r.id)).toEqual([alt]);
+    expect(vetoKandidaten(z)).toEqual([]);
+    expect(jokerSperre(z, 's1')).toBe('kein-ersatz');
   });
 
   it('geht nicht, wenn kein anderes Spiel übrig ist', () => {
@@ -410,5 +403,16 @@ describe('Sichtbarkeit (SPEC 8)', () => {
     expect(karten['s1']).toEqual({ typ: 'doppelterEinsatz', benutzt: true });
     expect(karten['s2']).toEqual({ benutzt: false });
     expect(JSON.stringify(oeffentlicherZustand(z))).not.toContain('reserve');
+  });
+
+  it('verrät in der Lobby bis zum Zwischenstand nicht, gegen wen ein Joker geht', () => {
+    let z = mitKarte(partie(4, 'kurz', 1, 'lobby'), 'zeitHalbieren');
+    z = tu(z, { typ: 'joker', spieler: 's1', ziel: 's2' });
+    const vorher = oeffentlicherZustand(z).joker;
+    expect(vorher.runde).toEqual([{ typ: 'zeitHalbieren', spieler: 's1' }]);
+    expect(JSON.stringify(vorher)).not.toContain('s2');
+    const nachher = oeffentlicherZustand({ ...z, phase: 'zwischenstand' }).joker;
+    expect(nachher.runde).toEqual([{ typ: 'zeitHalbieren', spieler: 's1', ziel: 's2' }]);
+    expect(nachher.karten['s1']).toEqual({ typ: 'zeitHalbieren', benutzt: true });
   });
 });

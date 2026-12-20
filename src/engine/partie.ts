@@ -436,23 +436,17 @@ export function jokerZiele(z: PartieZustand, spieler: SpielerId): SpielerId[] {
 }
 
 /**
- * Spiele, die ein Veto einsetzen kann (SPEC 8, DECISIONS.md „Joker“): zuerst aus der Reserve
- * (nicht im Plan, genug Spieler). Ist die leer, ein späteres Spiel aus dem Plan, das dann
- * vorgezogen wird. Unter ihnen nur die, die die Regeln aus SPEC 4.3 am besten einhalten (keine
- * Säule zweimal hintereinander, Runde 1 ein Einstiegsspiel).
+ * Spiele, die ein Veto einsetzen kann (SPEC 8, DECISIONS.md „Joker“): nur aus der Reserve, also
+ * Spiele, die in dieser Partie nicht eingeplant sind und für die genug Spieler da sind. Unter
+ * ihnen nur die, die die Regeln aus SPEC 4.3 am besten einhalten (keine Säule zweimal
+ * hintereinander, Runde 1 ein Einstiegsspiel).
  */
 export function vetoKandidaten(z: PartieZustand): SpielId[] {
   const anzahl = z.spieler.length + z.wartend.length;
   const passt = (id: RundenId): id is SpielId =>
     id !== 'finale' && MINISPIELE[id].minSpieler <= anzahl;
-  const ausReserve = z.reserve.map((r) => r.id).filter(passt);
-  const moeglich =
-    ausReserve.length > 0
-      ? ausReserve
-      : z.plan
-          .slice(z.rundeIndex + 1)
-          .map((p) => p.id)
-          .filter(passt);
+  const moeglich = z.reserve.map((r) => r.id).filter(passt);
+  if (moeglich.length === 0) return [];
   const saeuleVon = (p: RundenPlan | undefined) =>
     p && p.id !== 'finale' ? MINISPIELE[p.id].saeule : null;
   const davor = saeuleVon(z.plan[z.rundeIndex - 1]);
@@ -461,8 +455,7 @@ export function vetoKandidaten(z: PartieZustand): SpielId[] {
     const spiel = MINISPIELE[id];
     let f = 0;
     if (spiel.saeule === davor) f += 1;
-    // Wird das nächste Spiel selbst vorgezogen, zählt dessen Säule nicht.
-    if (spiel.saeule === danach && z.plan[z.rundeIndex + 1]?.id !== id) f += 1;
+    if (spiel.saeule === danach) f += 1;
     if (z.rundeIndex === 0 && !spiel.einstieg) f += 1;
     return f;
   };
@@ -493,13 +486,10 @@ function setzeJoker(
   const zufall = new Zufall(z.zufall);
   const neuId = zufall.waehle(vetoKandidaten(z));
   const alt = z.plan[z.rundeIndex]!;
-  const ausReserve = z.reserve.find((r) => r.id === neuId);
-  // Aus der Reserve: tauschen. Sonst wird ein späteres Spiel vorgezogen und die Partie ist
-  // eine Runde kürzer.
-  const neu = ausReserve ?? z.plan.find((p) => p.id === neuId)!;
-  const plan = z.plan
-    .filter((p, i) => ausReserve || i <= z.rundeIndex || p.id !== neuId)
-    .map((p, i) => (i === z.rundeIndex ? neu : p));
+  // Das neue Spiel kommt aus der Reserve, das abgelehnte geht dorthin zurück. Die Partie bleibt
+  // gleich lang (DECISIONS.md „Joker: Veto nur mit neuem Spiel, verdeckte Ansage“).
+  const neu = z.reserve.find((r) => r.id === neuId)!;
+  const plan = z.plan.map((p, i) => (i === z.rundeIndex ? neu : p));
   const reserve = [...z.reserve.filter((r) => r.id !== neuId), alt];
   // Joker, die im neuen Spiel nicht erlaubt sind, gehen an ihre Besitzer zurück (DECISIONS.md).
   const passt = (e: JokerEinsatz) => e.typ !== 'antwortKlauen' || !!MINISPIELE[neuId].antwortKlauen;
@@ -659,6 +649,15 @@ export function veraenderung(z: PartieZustand): Record<SpielerId, number> {
 }
 
 /** Sichtbarer Zustand für alle (Lobby, Phase 3): ohne Geheimes der laufenden Runde. */
+/**
+ * Gegen wen ein Joker der laufenden Runde geht, bleibt bis zum Zwischenstand verdeckt: Alle sehen
+ * „Mia klaut eine Antwort!“, aber nicht, von wem (DECISIONS.md „Joker: Veto nur mit neuem Spiel,
+ * verdeckte Ansage“).
+ */
+export function jokerVerdeckt(z: PartieZustand, e: JokerEinsatz): boolean {
+  return e.ziel !== undefined && (z.phase === 'spielkarte' || z.phase === 'spiel');
+}
+
 export function oeffentlicherZustand(z: PartieZustand) {
   // Stechen-Fragen samt Antworten bleiben verborgen.
   const { runde, plan, stechen, stechenFragen: _verborgen, reserve: _reserve, joker, ...rest } = z;
@@ -675,6 +674,9 @@ export function oeffentlicherZustand(z: PartieZustand) {
                 id,
                 k.benutzt ? k : { benutzt: false },
               ]),
+            ),
+            runde: joker.runde.map(({ ziel, ...e }) =>
+              jokerVerdeckt(z, { ...e, ziel }) ? e : { ...e, ziel },
             ),
           }
         : { ...joker, haende: {} },
