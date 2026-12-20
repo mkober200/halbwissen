@@ -443,11 +443,19 @@ export function jokerZiele(z: PartieZustand, spieler: SpielerId): SpielerId[] {
  * ihnen nur die, die die Regeln aus SPEC 4.3 am besten einhalten (keine Säule zweimal
  * hintereinander, Runde 1 ein Einstiegsspiel).
  */
-export function vetoKandidaten(z: PartieZustand): SpielId[] {
+/**
+ * Alle Spiele, die ein Veto noch bringen kann: nicht eingeplant und genug Spieler dafür. Steht
+ * beim Spieler mit Veto in der Joker-Auswahl (DECISIONS.md „Veto zeigt die übrigen Spiele“).
+ */
+export function vetoUebrig(z: PartieZustand): SpielId[] {
   const anzahl = z.spieler.length + z.wartend.length;
   const passt = (id: RundenId): id is SpielId =>
     id !== 'finale' && MINISPIELE[id].minSpieler <= anzahl;
-  const moeglich = z.reserve.map((r) => r.id).filter(passt);
+  return z.reserve.map((r) => r.id).filter(passt);
+}
+
+export function vetoKandidaten(z: PartieZustand): SpielId[] {
+  const moeglich = vetoUebrig(z);
   if (moeglich.length === 0) return [];
   const saeuleVon = (p: RundenPlan | undefined) =>
     p && p.id !== 'finale' ? MINISPIELE[p.id].saeule : null;

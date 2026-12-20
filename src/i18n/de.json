@@ -614,6 +614,8 @@
     "karteNummer": "Verdeckte Karte {{nummer}}",
     "weiterZu": "Weiter zu {{name}}",
     "zurRunde": "Zur ersten Runde",
-    "aufgedeckt": "Aufgedeckt: Joker dieser Runde"
+    "aufgedeckt": "Aufgedeckt: Joker dieser Runde",
+    "vetoUebrig_one": "noch 1 Spiel übrig: {{spiele}}",
+    "vetoUebrig_other": "noch {{count}} Spiele übrig: {{spiele}}"
   }
 }

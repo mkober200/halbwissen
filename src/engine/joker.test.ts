@@ -26,6 +26,7 @@ import {
   type PartieZustand,
   reducePartie,
   vetoKandidaten,
+  vetoUebrig,
 } from './partie';
 import { testInhalte } from './simulation';
 import { ok, spielerListe, spieleRunde } from './testhilfen';
@@ -360,6 +361,13 @@ describe('Veto', () => {
     let z = mitKarte(mitKarte(partie(6, 'kurz', 4), 'veto'), 'veto', 's2');
     z = tu(z, { typ: 'joker', spieler: 's1' });
     expect(jokerSperre(z, 's2')).toBe('schon-veto');
+  });
+
+  it('nennt die Spiele, die ein Veto noch bringen kann', () => {
+    const z = mitKarte(partie(6, 'kurz', 4), 'veto');
+    expect(vetoUebrig(z).sort()).toEqual(z.reserve.map((r) => r.id).sort());
+    expect(vetoKandidaten(z).every((id) => vetoUebrig(z).includes(id))).toBe(true);
+    expect(vetoUebrig({ ...z, reserve: [] })).toEqual([]);
   });
 
   it('geht ohne Reserve nicht: Die Partie bleibt immer gleich lang', () => {

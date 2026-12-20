@@ -220,6 +220,8 @@ type WahlProps = {
   gesperrt?: ReadonlySet<SpielerId>;
   /** Text unter dem Namen, z. B. die Schätzung. */
   zusatz?: (s: Spieler) => string | undefined;
+  /** So viele Zeilen darf der Text unter dem Namen haben (Standard 1). */
+  zusatzZeilen?: number;
   /** Kacheln passen sich der Spielerzahl an (1, 2 oder 3 Spalten): passt auch mit 12 Spielern. */
   raster?: boolean;
   testID?: string;
@@ -247,6 +249,7 @@ export function SpielerWahl({
   beschriftung,
   gesperrt,
   zusatz,
+  zusatzZeilen = 1,
   raster = false,
   testID,
 }: WahlProps) {
@@ -291,7 +294,7 @@ export function SpielerWahl({
                 {s.name}
               </Schrift>
               {unter ? (
-                <Schrift art="klein" gedaempft numberOfLines={1}>
+                <Schrift art="klein" gedaempft numberOfLines={zusatzZeilen}>
                   {unter}
                 </Schrift>
               ) : null}

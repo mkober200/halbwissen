@@ -824,3 +824,9 @@ Format pro Eintrag:
     - 1. Schau geheim auf deinen Hinweis. 2. Versteigert die Tüte laut. 3. Wer am meisten bietet, zahlt und bekommt den Inhalt.
     - Chips: Inhalt zwischen 0 und 500. Zahlt der Käufer mehr, als drin ist, bekommen die anderen Wissenden je +100.
 - **Begründung:** Der Eintrag zum Spiel ließ Zeiten und Sonderfälle offen. Nachsehen pro Tüte statt einmal für alle drei, damit sich niemand drei Zahlen merken muss. Ohne die Ausnahme für den Käufer wäre Bieten als Wissender ein sicherer Gewinn.
+
+## 2026-12-20 · Veto zeigt die übrigen Spiele
+
+- **Betrifft:** „Joker“ (Einsetzen), „Joker: Veto nur mit neuem Spiel, verdeckte Ansage“
+- **Entscheidung:** In der Auswahl „Wer setzt seinen Joker ein?“ steht beim Spieler mit Veto immer, welche Spiele noch übrig sind, z. B. „Veto · noch 2 Spiele übrig: Wundertüte, Hand aufs Herz“. Übrig sind alle Spiele, die in dieser Partie nicht eingeplant sind und für die genug Spieler da sind. Welches davon kommt, entscheidet weiter der Zufall (bevorzugt eines, das keine Säule direkt wiederholt). Ist keins übrig, steht dort „kein Spiel mehr übrig“.
+- **Begründung:** Wunsch des Nutzers: Wer ein Veto hat, soll sehen, wogegen er tauschen kann.

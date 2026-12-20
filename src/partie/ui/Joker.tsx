@@ -13,6 +13,7 @@ import {
   jokerFensterOffen,
   jokerSperre,
   jokerVerdeckt,
+  vetoUebrig,
   jokerZiele,
   type PartieAktion,
   type PartieZustand,
@@ -223,7 +224,13 @@ function JokerWahl({
             : sperre === 'schon-veto'
               ? t('joker.schonVeto')
               : null;
-    return grund ? `${name} · ${grund}` : name;
+    if (grund) return `${name} · ${grund}`;
+    // Veto: immer zeigen, welche Spiele noch übrig sind (Wunsch des Nutzers).
+    if (karte?.typ === 'veto' && !karte.benutzt) {
+      const spiele = vetoUebrig(z).map((id) => t(KARTEN[id].name));
+      return `${name} · ${t('joker.vetoUebrig', { count: spiele.length, spiele: spiele.join(', ') })}`;
+    }
+    return name;
   };
 
   const karte = wer ? z.joker.karten[wer] : undefined;
@@ -264,6 +271,7 @@ function JokerWahl({
                 gewaehlt={null}
                 gesperrt={new Set(z.spieler.map((s) => s.id).filter((id) => jokerSperre(z, id)))}
                 zusatz={(s) => grundText(s.id)}
+                zusatzZeilen={3}
                 onWahl={(id) => {
                   const k = z.joker.karten[id];
                   if (k && JOKER_MIT_ZIEL.has(k.typ)) setWer(id);
