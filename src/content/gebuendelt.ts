@@ -12,6 +12,7 @@ import glaubstDuMir002 from '../../content/glaubstDuMir/paket-002.json';
 import handAufsHerz001 from '../../content/handAufsHerz/paket-001.json';
 import handAufsHerz002 from '../../content/handAufsHerz/paket-002.json';
 import handAufsHerz003 from '../../content/handAufsHerz/paket-003.json';
+import hoeherOderTiefer001 from '../../content/hoeherOderTiefer/paket-001.json';
 import kennstDuMich001 from '../../content/kennstDuMich/paket-001.json';
 import kennstDuMich002 from '../../content/kennstDuMich/paket-002.json';
 import schaetzWette001 from '../../content/schaetzWette/paket-001.json';
@@ -33,6 +34,7 @@ export const GEBUENDELTE_DATEIEN: Readonly<Record<string, unknown>> = {
   'handAufsHerz/paket-001.json': handAufsHerz001,
   'handAufsHerz/paket-002.json': handAufsHerz002,
   'handAufsHerz/paket-003.json': handAufsHerz003,
+  'hoeherOderTiefer/paket-001.json': hoeherOderTiefer001,
   'kennstDuMich/paket-001.json': kennstDuMich001,
   'kennstDuMich/paket-002.json': kennstDuMich002,
   'schaetzWette/paket-001.json': schaetzWette001,

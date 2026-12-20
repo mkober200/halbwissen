@@ -1,0 +1,29 @@
+id,name,wert,einheit,quelle,stand,bekanntheit
+001,Oberer See,82100,km²,Encyclopaedia Britannica,2024,3
+002,Victoriasee,68870,km²,Encyclopaedia Britannica,2024,1
+003,Huronsee,59600,km²,Encyclopaedia Britannica,2024,3
+004,Michigansee,57800,km²,Encyclopaedia Britannica,2024,3
+005,Tanganjikasee,32900,km²,Encyclopaedia Britannica,2024,3
+006,Baikalsee,31500,km²,Encyclopaedia Britannica,2024,1
+007,Malawisee,29600,km²,Encyclopaedia Britannica,2024,3
+008,Eriesee,25700,km²,Encyclopaedia Britannica,2024,3
+009,Ontariosee,19000,km²,Encyclopaedia Britannica,2024,3
+010,Ladogasee,17700,km²,Encyclopaedia Britannica,2024,3
+011,Titicacasee,8372,km²,Encyclopaedia Britannica,2024,1
+012,Vänern,5650,km²,Encyclopaedia Britannica,2024,3
+013,Plattensee,594,km²,Wikipedia (de),2024,2
+014,Genfersee,580,km²,Wikipedia (de),2024,1
+015,Bodensee,536,km²,Internationale Gewässerschutzkommission für den Bodensee,2024,1
+016,Gardasee,370,km²,Wikipedia (de),2024,1
+017,Ohridsee,358,km²,Wikipedia (de),2024,3
+018,Neusiedler See,315,km²,Wikipedia (de),2024,2
+019,Lago Maggiore,212,km²,Wikipedia (de),2024,2
+020,Comer See,146,km²,Wikipedia (de),2024,2
+021,Müritz,113,km²,Wikipedia (de),2024,1
+022,Zürichsee,88,km²,Wikipedia (de),2024,2
+023,Chiemsee,80,km²,Wikipedia (de),2024,1
+024,Loch Ness,56,km²,Wikipedia (de),2024,1
+025,Ammersee,46.6,km²,Wikipedia (de),2024,3
+026,Steinhuder Meer,29.1,km²,Wikipedia (de),2024,3
+027,Tegernsee,8.9,km²,Wikipedia (de),2024,2
+028,Königssee,5.2,km²,Wikipedia (de),2024,1

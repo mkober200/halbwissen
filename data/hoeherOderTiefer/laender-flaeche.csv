@@ -1,0 +1,50 @@
+id,name,wert,einheit,quelle,stand,bekanntheit
+001,Russland,17098246,km²,CIA World Factbook,2024,1
+002,Kanada,9984670,km²,CIA World Factbook,2024,1
+003,USA,9833517,km²,CIA World Factbook,2024,1
+004,China,9596960,km²,CIA World Factbook,2024,1
+005,Brasilien,8515767,km²,CIA World Factbook,2024,1
+006,Australien,7741220,km²,CIA World Factbook,2024,1
+007,Indien,3287263,km²,CIA World Factbook,2024,1
+008,Argentinien,2780400,km²,CIA World Factbook,2024,2
+009,Kasachstan,2724900,km²,CIA World Factbook,2024,3
+010,Algerien,2381741,km²,CIA World Factbook,2024,3
+011,DR Kongo,2344858,km²,CIA World Factbook,2024,3
+012,Saudi-Arabien,2149690,km²,CIA World Factbook,2024,2
+013,Mexiko,1964375,km²,CIA World Factbook,2024,1
+014,Indonesien,1904569,km²,CIA World Factbook,2024,2
+015,Libyen,1759540,km²,CIA World Factbook,2024,3
+016,Iran,1648195,km²,CIA World Factbook,2024,2
+017,Mongolei,1564116,km²,CIA World Factbook,2024,3
+018,Peru,1285216,km²,CIA World Factbook,2024,3
+019,Südafrika,1219090,km²,CIA World Factbook,2024,2
+020,Bolivien,1098581,km²,CIA World Factbook,2024,3
+021,Ägypten,1001450,km²,CIA World Factbook,2024,1
+022,Nigeria,923768,km²,CIA World Factbook,2024,2
+023,Türkei,783562,km²,CIA World Factbook,2024,1
+024,Chile,756102,km²,CIA World Factbook,2024,2
+025,Madagaskar,587041,km²,CIA World Factbook,2024,2
+026,Frankreich (Europa),551695,km²,INSEE,2024,1
+027,Spanien,505990,km²,CIA World Factbook,2024,1
+028,Schweden,450295,km²,CIA World Factbook,2024,1
+029,Japan,377915,km²,CIA World Factbook,2024,1
+030,Deutschland,357596,km²,Destatis,2023,1
+031,Finnland,338145,km²,CIA World Factbook,2024,2
+032,Norwegen,323802,km²,CIA World Factbook,2024,2
+033,Polen,312685,km²,CIA World Factbook,2024,2
+034,Italien,301340,km²,CIA World Factbook,2024,1
+035,Neuseeland,268838,km²,CIA World Factbook,2024,2
+036,Vereinigtes Königreich,243610,km²,CIA World Factbook,2024,1
+037,Griechenland,131957,km²,CIA World Factbook,2024,1
+038,Kuba,110860,km²,CIA World Factbook,2024,2
+039,Island,103000,km²,CIA World Factbook,2024,2
+040,Portugal,92090,km²,CIA World Factbook,2024,2
+041,Österreich,83871,km²,CIA World Factbook,2024,1
+042,Irland,70273,km²,CIA World Factbook,2024,2
+043,Dänemark,43094,km²,CIA World Factbook,2024,2
+044,Schweiz,41277,km²,CIA World Factbook,2024,1
+045,Belgien,30528,km²,CIA World Factbook,2024,2
+046,Luxemburg,2586,km²,CIA World Factbook,2024,2
+047,Malta,316,km²,CIA World Factbook,2024,3
+048,Monaco,2.02,km²,CIA World Factbook,2024,2
+049,Vatikanstadt,0.44,km²,CIA World Factbook,2024,2

@@ -16,7 +16,8 @@
     "icons": "tsx scripts/icons.ts",
     "contrast:check": "tsx scripts/contrast-check.ts",
     "sim": "tsx scripts/sim.ts",
-    "content:dedupe": "tsx scripts/dedupe.ts"
+    "content:dedupe": "tsx scripts/dedupe.ts",
+    "content:hoeher-oder-tiefer": "tsx scripts/hoeher-oder-tiefer.ts"
   },
   "dependencies": {
     "@expo-google-fonts/atkinson-hyperlegible": "^0.4.1",

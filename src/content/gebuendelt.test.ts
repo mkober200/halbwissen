@@ -43,6 +43,7 @@ describe('Gebündelte Inhalte (SPEC 17.8)', () => {
       'fachgebiet',
       'finale',
       'glaubstDuMir',
+      'hoeherOderTiefer',
       'innereUhr',
       'kennstDuMich',
       'schaetzWette',

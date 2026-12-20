@@ -99,6 +99,16 @@ async function schritt(): Promise<void> {
         return druecke('kdm-abgeben');
       }
       return druecke('partie-weiter');
+    case 'hoeherOderTiefer':
+      if (name === 'wetten') {
+        await druecke('wette-ziel-s1');
+        return druecke('wette-abgeben');
+      }
+      // Ana tippt immer a, die anderen immer b: so scheidet jemand aus.
+      if (name === 'vergleich') {
+        return druecke(aktuellerSchritt(z)!.offen[0] === 's0' ? 'hot-a' : 'hot-b');
+      }
+      return druecke('partie-weiter');
     case 'innereUhr':
       if (name === 'messen') {
         await druecke('uhr-start');
@@ -147,7 +157,7 @@ describe('Partie im Ein-Handy-Modus', () => {
   it('spielt eine ganze Partie mit 3 Spielern durch die Oberfläche bis zum Endstand', async () => {
     await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
     await render(<Partie />);
-    expect(screen.getByTestId('partie-runde')).toHaveTextContent('Runde 1 von 7');
+    expect(screen.getByTestId('partie-runde')).toHaveTextContent('Runde 1 von 8');
     const gesehen = new Set<string>();
     for (let i = 0; i < 1500 && usePartieStore.getState().zustand?.phase !== 'endstand'; i += 1) {
       gesehen.add(usePartieStore.getState().zustand!.phase);
@@ -195,6 +205,7 @@ describe('Partie im Ein-Handy-Modus', () => {
         'handAufsHerz',
         'fachgebiet',
         'kennstDuMich',
+        'hoeherOderTiefer',
         'finale',
       ]),
     );

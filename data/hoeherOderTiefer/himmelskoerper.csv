@@ -1,0 +1,25 @@
+id,name,wert,einheit,quelle,stand,bekanntheit
+001,Sonne,1391400,km,NASA Sun Fact Sheet,2026,1
+002,Jupiter,142984,km,NASA Planetary Fact Sheet,2026,1
+003,Saturn,120536,km,NASA Planetary Fact Sheet,2026,1
+004,Uranus,51118,km,NASA Planetary Fact Sheet,2026,2
+005,Neptun,49528,km,NASA Planetary Fact Sheet,2026,2
+006,Erde,12756,km,NASA Planetary Fact Sheet,2026,1
+007,Venus,12104,km,NASA Planetary Fact Sheet,2026,1
+008,Mars,6792,km,NASA Planetary Fact Sheet,2026,1
+009,Ganymed,5268,km,NASA Solar System Exploration,2026,3
+010,Titan,5150,km,NASA Solar System Exploration,2026,3
+011,Merkur,4879,km,NASA Planetary Fact Sheet,2026,1
+012,Kallisto,4821,km,NASA Solar System Exploration,2026,3
+013,Io,3643,km,NASA Solar System Exploration,2026,3
+014,Mond,3475,km,NASA Planetary Fact Sheet,2026,1
+015,Europa (Jupitermond),3122,km,NASA Solar System Exploration,2026,3
+016,Triton,2707,km,NASA Solar System Exploration,2026,3
+017,Pluto,2377,km,NASA Planetary Fact Sheet,2026,1
+018,Eris,2326,km,NASA Solar System Exploration,2026,3
+019,Titania,1578,km,NASA Solar System Exploration,2026,3
+020,Charon,1212,km,NASA Solar System Exploration,2026,3
+021,Ceres,940,km,NASA Solar System Exploration,2026,3
+022,Vesta,525,km,NASA Solar System Exploration,2026,3
+023,Enceladus,504,km,NASA Solar System Exploration,2026,3
+024,Phobos,22,km,NASA Solar System Exploration,2026,3

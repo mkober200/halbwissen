@@ -4,6 +4,7 @@ import type { SpielId } from '../engine/typen';
 import { fachgebiet } from './fachgebiet/logic';
 import { glaubstDuMir } from './glaubstDuMir/logic';
 import { handAufsHerz } from './handAufsHerz/logic';
+import { hoeherOderTiefer } from './hoeherOderTiefer/logic';
 import { innereUhr } from './innereUhr/logic';
 import { kennstDuMich } from './kennstDuMich/logic';
 import { schaetzWette } from './schaetzWette/logic';
@@ -20,6 +21,7 @@ export const MINISPIELE: Readonly<Record<SpielId, BeliebigesMinispiel>> = {
   handAufsHerz,
   fachgebiet,
   kennstDuMich,
+  hoeherOderTiefer,
 };
 
 export const SPIEL_IDS = Object.keys(MINISPIELE) as SpielId[];

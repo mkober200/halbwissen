@@ -1,0 +1,36 @@
+id,name,wert,einheit,quelle,stand,bekanntheit
+001,Burj Khalifa,828,m,CTBUH,2024,1
+002,Tokyo Skytree,634,m,Wikipedia (de),2024,2
+003,Shanghai Tower,632,m,CTBUH,2024,3
+004,CN Tower,553,m,Wikipedia (de),2024,2
+005,One World Trade Center,541,m,CTBUH,2024,2
+006,Petronas Towers,452,m,CTBUH,2024,2
+007,Empire State Building,443,m,Wikipedia (de),2024,1
+008,Berliner Fernsehturm,368,m,Wikipedia (de),2024,1
+009,Viadukt von Millau,343,m,Wikipedia (de),2024,3
+010,Eiffelturm,330,m,Société d'Exploitation de la Tour Eiffel,2022,1
+011,Olympiaturm München,291,m,Wikipedia (de),2024,2
+012,Golden Gate Bridge (Pylone),227,m,Golden Gate Bridge District,2024,1
+013,Tour Montparnasse,210,m,Wikipedia (de),2024,3
+014,Turning Torso,190,m,Wikipedia (de),2024,3
+015,Space Needle,184,m,Wikipedia (de),2024,2
+016,Ulmer Münster,162,m,Wikipedia (de),2024,2
+017,Kölner Dom,157,m,Wikipedia (de),2024,1
+018,Berliner Funkturm,147,m,Wikipedia (de),2024,3
+019,Cheops-Pyramide,139,m,Encyclopaedia Britannica,2024,1
+020,Petersdom (Kuppel),137,m,Wikipedia (de),2024,2
+021,Stephansdom Wien,136,m,Wikipedia (de),2024,2
+022,Sydney Harbour Bridge,134,m,Wikipedia (de),2024,3
+023,Hamburger Michel,132,m,Wikipedia (de),2024,2
+024,Freiburger Münster,116,m,Wikipedia (de),2024,3
+025,Elbphilharmonie,110,m,Wikipedia (de),2024,2
+026,Atomium,102,m,Wikipedia (de),2024,2
+027,Frauenkirche München,99,m,Wikipedia (de),2024,2
+028,Big Ben (Elizabeth Tower),96,m,UK Parliament,2024,1
+029,Freiheitsstatue (mit Sockel),93,m,National Park Service,2024,1
+030,Frauenkirche Dresden,91,m,Wikipedia (de),2024,2
+031,Schiefer Turm von Pisa,56,m,Wikipedia (de),2024,1
+032,Hermannsdenkmal,53,m,Wikipedia (de),2024,3
+033,Kolosseum,48,m,Encyclopaedia Britannica,2024,1
+034,Christusstatue Rio,38,m,Wikipedia (de),2024,1
+035,Brandenburger Tor,26,m,Wikipedia (de),2024,1

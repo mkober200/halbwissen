@@ -51,6 +51,7 @@ const ABSCHNITTE = {
   handAufsHerz: '',
   fachgebiet: '',
   kennstDuMich: '',
+  hoeherOderTiefer: '### 6.3 Höher oder tiefer',
   finale: '## 7. Finale: Alles auf eine Karte',
 } as const;
 

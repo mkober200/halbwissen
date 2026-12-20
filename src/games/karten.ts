@@ -27,5 +27,6 @@ export const KARTEN = {
   handAufsHerz: schluesselFuer('handAufsHerz'),
   fachgebiet: schluesselFuer('fachgebiet'),
   kennstDuMich: schluesselFuer('kennstDuMich'),
+  hoeherOderTiefer: schluesselFuer('hoeherOderTiefer'),
   finale: schluesselFuer('finale'),
 } as const satisfies Record<RundenId, KartenSchluessel>;

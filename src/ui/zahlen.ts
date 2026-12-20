@@ -32,7 +32,13 @@ export function ohneTausenderpunkte(einheit: string | undefined): boolean {
 
 /** Zahl für die Anzeige, mit Tausenderpunkten außer bei Jahreszahlen. */
 export function formatiereWert(zahl: number, einheit?: string): string {
-  return ohneTausenderpunkte(einheit) ? String(Math.trunc(zahl)) : formatiereZahl(zahl);
+  if (ohneTausenderpunkte(einheit)) return String(Math.trunc(zahl));
+  if (Number.isInteger(zahl)) return formatiereZahl(zahl);
+  // Kommazahlen (z. B. 2,02 km²): höchstens zwei Nachkommastellen, Komma statt Punkt.
+  const [ganz, nachkomma] = (Math.round(Math.abs(zahl) * 100) / 100).toFixed(2).split('.');
+  const rest = (nachkomma ?? '').replace(/0+$/, '');
+  const vorne = formatiereZahl(Number(ganz) * Math.sign(zahl) || 0);
+  return rest ? `${zahl < 0 && vorne === '0' ? '−' : ''}${vorne},${rest}` : vorne;
 }
 
 /** Abweichung in Millisekunden als Sekunden mit zwei Nachkommastellen, z. B. „0,04“ (SPEC 6.16). */

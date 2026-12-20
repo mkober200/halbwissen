@@ -68,6 +68,17 @@ export function testInhalte(): InhaltsQuelle {
           frage: 'Lieber testen oder raten?',
           optionen: ['Testen', 'Raten'],
         } as MitId);
+      } else if (wofuer === 'hoeherOderTiefer') {
+        // Kleine Werte, Richtung gemischt.
+        const a = zufall.ganz(10);
+        liste.push({
+          id,
+          frage: 'Was ist mehr?',
+          richtung: zufall.zahl() < 0.5 ? 'hoeher' : 'tiefer',
+          einheit: 'Stück',
+          a: { name: 'Links', wert: a },
+          b: { name: 'Rechts', wert: a + 1 + zufall.ganz(10) },
+        } as MitId);
       } else if (wofuer === 'finale') {
         liste.push({
           id,

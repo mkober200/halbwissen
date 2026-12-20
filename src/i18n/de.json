@@ -180,6 +180,14 @@
       "schritt3": "Auflösung: Wer lag richtig?",
       "chips": "Tipps: richtig doppelt, falsch weg. Wer gewählt hat: +50 pro richtigem Tipp, höchstens 300."
     },
+    "hoeherOderTiefer": {
+      "name": "Höher oder tiefer",
+      "prinzip": "Was ist größer? Wer falsch tippt, fliegt raus.",
+      "schritt1": "Chips auf den setzen, der am längsten drin bleibt.",
+      "schritt2": "Zwei Dinge erscheinen, tipp, welches mehr hat.",
+      "schritt3": "Falsch heißt raus.",
+      "chips": "Letzter im Spiel +300, Zweiter +100. Wetten: richtig doppelt, falsch weg."
+    },
     "finale": {
       "name": "Alles auf eine Karte",
       "prinzip": "Setz so viel du willst auf eine letzte Frage.",
@@ -497,5 +505,27 @@
     "dialogTitel": "Erwachsene (18+)",
     "dialogText": "Gleich anspruchsvoll wie Standard. Bei „Wer von uns …?“ und „Hand aufs Herz“ wird es spicy, aber nie explizit.",
     "dialogBestaetigen": "Alle hier sind mindestens 18"
+  },
+  "hoeherOderTiefer": {
+    "wetteFrage": "Wer bleibt am längsten drin?",
+    "setzenMit": "{{betrag}} Chips auf {{name}}",
+    "setzenOhne": "Ohne Wette weiter",
+    "stand": "Durchgang {{durchgang}} von {{von}} · noch {{drin}} im Spiel",
+    "oder": "oder",
+    "hinweis": "Ein Tipp gibt die Antwort ab. Falsch oder zu langsam heißt raus.",
+    "richtig": "Richtig",
+    "getippt": "getippt",
+    "bleibtDrin": "Richtig! {{name}} bleibt drin.",
+    "istRaus": "Falsch! {{name}} ist raus.",
+    "keineAntwortRaus": "Keine Antwort: {{name}} ist raus.",
+    "weiterAn": "Weiter, {{name}} ist dran",
+    "zurAufloesung": "Zur Auflösung",
+    "letzterIst": "{{name}} bleibt als Letzter übrig!",
+    "mehrereDrin": "Noch drin: {{namen}}",
+    "niemand": "Niemand ist mehr drin.",
+    "nochDrin": "noch drin",
+    "zweiter": "als Letzter davor raus",
+    "raus": "raus",
+    "gesetztAuf": "{{betrag}} auf {{name}}"
   }
 }

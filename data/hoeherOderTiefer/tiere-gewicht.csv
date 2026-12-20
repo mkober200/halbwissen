@@ -1,0 +1,34 @@
+id,name,wert,einheit,quelle,stand,bekanntheit
+001,Blaumeise,0.011,kg,Encyclopaedia Britannica,2026,3
+002,Zwergfledermaus,0.005,kg,Encyclopaedia Britannica,2026,3
+003,Hausmaus,0.02,kg,Encyclopaedia Britannica,2026,1
+004,Wellensittich,0.035,kg,Encyclopaedia Britannica,2026,2
+005,Europäischer Maulwurf,0.08,kg,Encyclopaedia Britannica,2026,2
+006,Goldhamster,0.15,kg,Encyclopaedia Britannica,2026,1
+007,Eichhörnchen,0.3,kg,Encyclopaedia Britannica,2026,1
+008,Erdmännchen,0.75,kg,Encyclopaedia Britannica,2026,2
+009,Meerschweinchen,1,kg,Encyclopaedia Britannica,2026,1
+010,Haushuhn,2,kg,Encyclopaedia Britannica,2026,1
+011,Weißstorch,3.5,kg,Encyclopaedia Britannica,2026,2
+012,Hauskatze,4.5,kg,Encyclopaedia Britannica,2026,1
+013,Rotfuchs,6,kg,Encyclopaedia Britannica,2026,2
+014,Koala,8,kg,Encyclopaedia Britannica,2026,2
+015,Höckerschwan,10,kg,Encyclopaedia Britannica,2026,2
+016,Reh,22,kg,Encyclopaedia Britannica,2026,1
+017,Kaiserpinguin,30,kg,Encyclopaedia Britannica,2026,2
+018,Grauwolf,40,kg,Encyclopaedia Britannica,2026,2
+019,Komodowaran,80,kg,Smithsonian National Zoo,2026,3
+020,Großer Panda,100,kg,WWF,2026,1
+021,Strauß,120,kg,Encyclopaedia Britannica,2026,2
+022,Löwe,160,kg,Encyclopaedia Britannica,2026,1
+023,Großer Tümmler,200,kg,Encyclopaedia Britannica,2026,2
+024,Steppenzebra,300,kg,Encyclopaedia Britannica,2026,2
+025,Dromedar,500,kg,Encyclopaedia Britannica,2026,2
+026,Milchkuh (Holstein),650,kg,Encyclopaedia Britannica,2026,1
+027,Giraffe,1000,kg,Encyclopaedia Britannica,2026,1
+028,Flusspferd,1500,kg,Encyclopaedia Britannica,2026,1
+029,Breitmaulnashorn,2000,kg,WWF,2026,3
+030,Asiatischer Elefant,4000,kg,WWF,2026,2
+031,Afrikanischer Elefant,6000,kg,WWF,2026,1
+032,Buckelwal,30000,kg,NOAA Fisheries,2026,3
+033,Blauwal,100000,kg,NOAA Fisheries,2026,1

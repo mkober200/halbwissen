@@ -1,0 +1,16 @@
+id,name,wert,einheit,quelle,stand,bekanntheit
+001,Hausmaus,2,Jahre,Encyclopaedia Britannica,2026,1
+002,Meerschweinchen,6,Jahre,Encyclopaedia Britannica,2026,1
+003,Haushuhn,8,Jahre,Encyclopaedia Britannica,2026,2
+004,Hauskaninchen,10,Jahre,Encyclopaedia Britannica,2026,1
+005,Hund,12,Jahre,Encyclopaedia Britannica,2026,1
+006,Hauskatze,15,Jahre,Encyclopaedia Britannica,2026,1
+007,Kaiserpinguin,20,Jahre,British Antarctic Survey,2026,2
+008,Giraffe,25,Jahre,Smithsonian National Zoo,2026,2
+009,Pferd,30,Jahre,Encyclopaedia Britannica,2026,1
+010,Gorilla,35,Jahre,Smithsonian National Zoo,2026,2
+011,Hellroter Ara,50,Jahre,Encyclopaedia Britannica,2026,3
+012,Afrikanischer Elefant,65,Jahre,WWF,2026,2
+013,Blauwal,80,Jahre,NOAA Fisheries,2026,2
+014,Galápagos-Riesenschildkröte,100,Jahre,Smithsonian National Zoo,2026,2
+015,Grönlandwal,200,Jahre,NOAA Fisheries,2026,3

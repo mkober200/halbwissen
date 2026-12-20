@@ -12,6 +12,8 @@ export const TIMER_MS = {
   fachfrage: 15_000,
   /** Kennst du mich?: Die Person im Mittelpunkt wählt ihre Antwort (DECISIONS.md). */
   mittelpunkt: 20_000,
+  /** Ja/Nein-Entscheidung, z. B. Höher oder tiefer (SPEC 4.8). */
+  jaNein: 10_000,
 } as const;
 
 /** Der Zwischenstand geht nach so vielen Millisekunden von selbst weiter (SPEC 4.4). */

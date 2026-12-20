@@ -107,6 +107,7 @@ describe('Inhalte ziehen (SPEC 17.7)', () => {
         handAufsHerz: [],
         fachgebiet: [],
         kennstDuMich: [],
+        hoeherOderTiefer: [],
         finale: [e('fin-1')],
       },
       {},

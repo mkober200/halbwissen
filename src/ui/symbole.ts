@@ -14,6 +14,9 @@ import type { SpielId } from '../engine/typen';
 const { GraduationCapIcon } = require('phosphor-react-native/src/icons/GraduationCap') as {
   GraduationCapIcon: Icon;
 };
+const { ArrowsDownUpIcon } = require('phosphor-react-native/src/icons/ArrowsDownUp') as {
+  ArrowsDownUpIcon: Icon;
+};
 const { UserFocusIcon } = require('phosphor-react-native/src/icons/UserFocus') as {
   UserFocusIcon: Icon;
 };
@@ -110,7 +113,7 @@ export const saeulenSymbol: Record<Saeule, Icon> = {
  * Jedes Spiel hat ein eigenes Symbol, das zeigt, worum es geht (DECISIONS.md): Zielscheibe
  * fürs Schätzen, Zeigefinger fürs Abstimmen, Stoppuhr für die Zeit, Daumen fürs Glauben,
  * Hand mit Herz für Hand aufs Herz, Doktorhut für Fachgebiet, Person im Fokus für „Kennst du
- * mich?“. Die Säule steht klein daneben.
+ * mich?“, Pfeile hoch und runter für Höher oder tiefer. Die Säule steht klein daneben.
  */
 export const spielSymbol: Record<SpielId | 'finale', Icon> = {
   schaetzWette: TargetIcon,
@@ -120,6 +123,7 @@ export const spielSymbol: Record<SpielId | 'finale', Icon> = {
   handAufsHerz: HandHeartIcon,
   fachgebiet: GraduationCapIcon,
   kennstDuMich: UserFocusIcon,
+  hoeherOderTiefer: ArrowsDownUpIcon,
   finale: CrownIcon,
 };
 

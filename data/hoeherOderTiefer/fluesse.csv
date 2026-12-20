@@ -1,0 +1,37 @@
+id,name,wert,einheit,quelle,stand,bekanntheit
+001,Nil,6650,km,Encyclopaedia Britannica,2024,1
+002,Amazonas,6400,km,Encyclopaedia Britannica,2024,1
+003,Jangtsekiang,6300,km,Encyclopaedia Britannica,2024,2
+004,Gelber Fluss (Huang He),5464,km,Encyclopaedia Britannica,2024,2
+005,Lena,4400,km,Encyclopaedia Britannica,2024,3
+006,Niger,4180,km,Encyclopaedia Britannica,2024,3
+007,Mississippi,3734,km,USGS,2024,1
+008,Wolga,3530,km,Encyclopaedia Britannica,2024,1
+009,Yukon,3185,km,Encyclopaedia Britannica,2024,3
+010,Indus,3180,km,Encyclopaedia Britannica,2024,3
+011,Donau,2857,km,Wikipedia (de),2024,1
+012,Ganges,2525,km,Encyclopaedia Britannica,2024,2
+013,Murray,2508,km,Geoscience Australia,2024,3
+014,Dnepr,2201,km,Encyclopaedia Britannica,2024,3
+015,Rhein,1233,km,Wikipedia (de),2024,1
+016,Elbe,1094,km,Wikipedia (de),2024,1
+017,Weichsel,1047,km,Wikipedia (de),2024,3
+018,Tajo,1007,km,Wikipedia (de),2024,3
+019,Loire,1006,km,Wikipedia (de),2024,2
+020,Ebro,910,km,Wikipedia (de),2024,3
+021,Oder,866,km,Wikipedia (de),2024,2
+022,Rhône,812,km,Wikipedia (de),2024,2
+023,Seine,777,km,Wikipedia (de),2024,1
+024,Po,652,km,Wikipedia (de),2024,2
+025,Mosel,544,km,Wikipedia (de),2024,1
+026,Main,527,km,Wikipedia (de),2024,1
+027,Inn,517,km,Wikipedia (de),2024,2
+028,Weser,452,km,Wikipedia (de),2024,1
+029,Saale,413,km,Wikipedia (de),2024,3
+030,Tiber,405,km,Wikipedia (de),2024,2
+031,Spree,400,km,Wikipedia (de),2024,1
+032,Neckar,362,km,Wikipedia (de),2024,1
+033,Themse,346,km,Encyclopaedia Britannica,2024,1
+034,Isar,292,km,Wikipedia (de),2024,1
+035,Jordan,251,km,Encyclopaedia Britannica,2024,3
+036,Ruhr,219,km,Wikipedia (de),2024,2

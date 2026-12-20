@@ -1,0 +1,35 @@
+id,name,wert,einheit,quelle,stand,bekanntheit
+001,Twinings,1706,Jahr,Unternehmensangabe,2026,3
+002,Villeroy & Boch,1748,Jahr,Unternehmensangabe,2026,2
+003,Faber-Castell,1761,Jahr,Unternehmensangabe,2026,2
+004,Pelikan,1838,Jahr,Unternehmensangabe,2026,2
+005,Zeiss,1846,Jahr,Unternehmensangabe,2026,3
+006,Siemens,1847,Jahr,Unternehmensangabe,2026,2
+007,Levi Strauss & Co.,1853,Jahr,Unternehmensangabe,2026,2
+008,Märklin,1859,Jahr,Unternehmensangabe,2026,2
+009,Nokia,1865,Jahr,Unternehmensangabe,2026,2
+010,Nestlé,1866,Jahr,Unternehmensangabe,2026,2
+011,Steiff,1880,Jahr,Unternehmensangabe,2026,1
+012,Beiersdorf (Nivea),1882,Jahr,Unternehmensangabe,2026,2
+013,Ravensburger,1883,Jahr,Unternehmensangabe,2026,1
+014,Bosch,1886,Jahr,Unternehmensangabe,2026,2
+015,Nintendo,1889,Jahr,Unternehmensangabe,2026,1
+016,Dr. Oetker,1891,Jahr,Unternehmensangabe,2026,1
+017,Kellogg's,1906,Jahr,Unternehmensangabe,2026,2
+018,Haribo,1920,Jahr,Unternehmensangabe,2026,1
+019,Disney,1923,Jahr,Unternehmensangabe,2026,1
+020,Lego,1932,Jahr,Unternehmensangabe,2026,1
+021,Volkswagen,1937,Jahr,Unternehmensangabe,2026,1
+022,Samsung,1938,Jahr,Unternehmensangabe,2026,2
+023,Ikea,1943,Jahr,Unternehmensangabe,2026,1
+024,Ferrero,1946,Jahr,Unternehmensangabe,2026,2
+025,Sony,1946,Jahr,Unternehmensangabe,2026,2
+026,Puma,1948,Jahr,Unternehmensangabe,2026,2
+027,Adidas,1949,Jahr,Unternehmensangabe,2026,1
+028,Microsoft,1975,Jahr,Unternehmensangabe,2026,1
+029,Apple,1976,Jahr,Unternehmensangabe,2026,1
+030,Amazon,1994,Jahr,Unternehmensangabe,2026,1
+031,Netflix,1997,Jahr,Unternehmensangabe,2026,2
+032,Google,1998,Jahr,Unternehmensangabe,2026,1
+033,YouTube,2005,Jahr,Unternehmensangabe,2026,1
+034,Spotify,2006,Jahr,Unternehmensangabe,2026,2

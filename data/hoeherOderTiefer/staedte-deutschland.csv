@@ -1,0 +1,37 @@
+id,name,wert,einheit,quelle,stand,bekanntheit
+001,Berlin,3755251,Einwohner,Destatis 2022,2022,1
+002,Hamburg,1892122,Einwohner,Destatis 2022,2022,1
+003,München,1512491,Einwohner,Destatis 2022,2022,1
+004,Köln,1084831,Einwohner,Destatis 2022,2022,1
+005,Frankfurt am Main,773068,Einwohner,Destatis 2022,2022,1
+006,Stuttgart,632865,Einwohner,Destatis 2022,2022,1
+007,Leipzig,616093,Einwohner,Destatis 2022,2022,1
+008,Dortmund,593317,Einwohner,Destatis 2022,2022,1
+009,Bremen,569396,Einwohner,Destatis 2022,2022,1
+010,Dresden,563311,Einwohner,Destatis 2022,2022,1
+011,Nürnberg,523026,Einwohner,Destatis 2022,2022,1
+012,Duisburg,502211,Einwohner,Destatis 2022,2022,2
+013,Bochum,365742,Einwohner,Destatis 2022,2022,2
+014,Bielefeld,338332,Einwohner,Destatis 2022,2022,2
+015,Münster,320946,Einwohner,Destatis 2022,2022,2
+016,Karlsruhe,308707,Einwohner,Destatis 2022,2022,2
+017,Augsburg,301033,Einwohner,Destatis 2022,2022,2
+018,Wiesbaden,283083,Einwohner,Destatis 2022,2022,3
+019,Kiel,247717,Einwohner,Destatis 2022,2022,1
+020,Freiburg im Breisgau,236140,Einwohner,Destatis 2022,2022,2
+021,Mainz,220552,Einwohner,Destatis 2022,2022,2
+022,Rostock,209920,Einwohner,Destatis 2022,2022,1
+023,Kassel,204202,Einwohner,Destatis 2022,2022,3
+024,Potsdam,185750,Einwohner,Destatis 2022,2022,1
+025,Oldenburg,172830,Einwohner,Destatis 2022,2022,3
+026,Heidelberg,162273,Einwohner,Destatis 2022,2022,1
+027,Ingolstadt,141029,Einwohner,Destatis 2022,2022,3
+028,Ulm,128928,Einwohner,Destatis 2022,2022,3
+029,Göttingen,118946,Einwohner,Destatis 2022,2022,3
+030,Jena,111191,Einwohner,Destatis 2022,2022,3
+031,Schwerin,98596,Einwohner,Destatis 2022,2022,3
+032,Konstanz,85859,Einwohner,Destatis 2022,2022,3
+033,Bamberg,79935,Einwohner,Destatis 2022,2022,3
+034,Weimar,65620,Einwohner,Destatis 2022,2022,2
+035,Baden-Baden,57025,Einwohner,Destatis 2022,2022,3
+036,Passau,53907,Einwohner,Destatis 2022,2022,3

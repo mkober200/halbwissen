@@ -24,3 +24,12 @@ describe('Zahl mit Einheit', () => {
     expect(mitEinheit(42)).toBe('42');
   });
 });
+
+describe('Kommazahlen', () => {
+  it('zeigt höchstens zwei Nachkommastellen mit Komma', () => {
+    expect(formatiereWert(2.02, 'km²')).toBe('2,02');
+    expect(formatiereWert(46.6, 'km²')).toBe('46,6');
+    expect(formatiereWert(1234.5, 'm')).toBe('1.234,5');
+    expect(formatiereWert(1950, 'Jahr')).toBe('1950');
+  });
+});

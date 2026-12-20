@@ -50,6 +50,10 @@ export const BONUS = {
   fachgebietBester: 100,
   /** Kennst du mich?: für die Person im Mittelpunkt, pro Spieler, der richtig tippt (DECISIONS.md). */
   erkanntProTreffer: 50,
+  /** Höher oder tiefer: der Letzte im Spiel, bzw. alle, die am Ende noch drin sind (6.3). */
+  hoeherTieferLetzter: 300,
+  /** Höher oder tiefer: wer als Letzter vor ihm ausgeschieden ist (6.3). */
+  hoeherTieferZweiter: 100,
 } as const;
 
 /**

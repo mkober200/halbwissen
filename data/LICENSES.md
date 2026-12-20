@@ -22,3 +22,9 @@ Dieselbe Liste erscheint später im Bildschirm „Lizenzen“ der App.
 | ------------------------------------------------------- | ------------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------ |
 | Logo-Chip, App-Icon, Splash (`/assets`, `src/ui/marke`) | eigene Gestaltung, erzeugt mit `scripts/icons.ts` | gehört zum Projekt | HALBWISSEN. Der Schriftzug ist in Bricolage Grotesque ExtraBold gesetzt (OFL, siehe oben). |
 | Avatare „Die Stammtisch-Bande“ (`src/ui/avatare`)       | eigene Gestaltung, als SVG im Code gezeichnet     | gehört zum Projekt | HALBWISSEN                                                                                 |
+
+## Datenreihen
+
+| Asset                                                      | Quelle                                                                                                                                             | Lizenz                                                                               | Urheber    |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ---------- |
+| Datenreihen „Höher oder tiefer“ (`/data/hoeherOderTiefer`) | eigene Zusammenstellung einzelner Zahlen; die Quelle jedes Werts steht in der Spalte `quelle` (z. B. UN, Destatis, CIA World Factbook, NASA, USDA) | gehört zum Projekt; einzelne Fakten und Zahlen sind nicht urheberrechtlich geschützt | HALBWISSEN |

@@ -12,6 +12,8 @@ import { FachgebietRunde } from '@/games/fachgebiet/ui/FachgebietRunde';
 import type { FinaleZustand } from '@/games/finale/logic';
 import { InnereUhrRunde } from '@/games/innereUhr/ui/InnereUhrRunde';
 import type { InnereUhrZustand } from '@/games/innereUhr/logic';
+import type { HoeherOderTieferZustand } from '@/games/hoeherOderTiefer/logic';
+import { HoeherOderTieferRunde } from '@/games/hoeherOderTiefer/ui/HoeherOderTieferRunde';
 import type { KennstDuMichZustand } from '@/games/kennstDuMich/logic';
 import { KennstDuMichRunde } from '@/games/kennstDuMich/ui/KennstDuMichRunde';
 import type { SchaetzWetteZustand } from '@/games/schaetzWette/logic';
@@ -144,6 +146,10 @@ function Inhalt({ zustand: z, weiter }: { zustand: PartieZustand; weiter: () => 
           return <FachgebietRunde {...basis} zustand={runde.zustand as FachgebietZustand} />;
         case 'kennstDuMich':
           return <KennstDuMichRunde {...basis} zustand={runde.zustand as KennstDuMichZustand} />;
+        case 'hoeherOderTiefer':
+          return (
+            <HoeherOderTieferRunde {...basis} zustand={runde.zustand as HoeherOderTieferZustand} />
+          );
         case 'finale':
           return <FinaleRunde {...basis} zustand={runde.zustand as FinaleZustand} />;
       }

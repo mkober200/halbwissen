@@ -1,0 +1,19 @@
+[
+  { "reihe": "laender-einwohner", "kuerzel": "le", "frage": "Welches Land hat mehr Einwohner?", "richtung": "hoeher", "vergleich": "wert", "kategorie": "Geografie" },
+  { "reihe": "laender-flaeche", "kuerzel": "lf", "frage": "Welches Land ist größer?", "richtung": "hoeher", "vergleich": "wert", "kategorie": "Geografie" },
+  { "reihe": "staedte-deutschland", "kuerzel": "sd", "frage": "Welche Stadt hat mehr Einwohner?", "richtung": "hoeher", "vergleich": "wert", "kategorie": "Alltag & Deutschland" },
+  { "reihe": "berge", "kuerzel": "be", "frage": "Welcher Berg ist höher?", "richtung": "hoeher", "vergleich": "wert", "kategorie": "Geografie" },
+  { "reihe": "fluesse", "kuerzel": "fl", "frage": "Welcher Fluss ist länger?", "richtung": "hoeher", "vergleich": "wert", "kategorie": "Geografie" },
+  { "reihe": "seen", "kuerzel": "se", "frage": "Welcher See ist größer?", "richtung": "hoeher", "vergleich": "wert", "kategorie": "Geografie" },
+  { "reihe": "inseln", "kuerzel": "in", "frage": "Welche Insel ist größer?", "richtung": "hoeher", "vergleich": "wert", "kategorie": "Geografie" },
+  { "reihe": "bauwerke", "kuerzel": "bw", "frage": "Welches Bauwerk ist höher?", "richtung": "hoeher", "vergleich": "wert", "kategorie": "Kunst & Kultur" },
+  { "reihe": "tiere-gewicht", "kuerzel": "tg", "frage": "Welches Tier ist schwerer?", "richtung": "hoeher", "vergleich": "wert", "kategorie": "Natur & Tiere" },
+  { "reihe": "tiere-alter", "kuerzel": "ta", "frage": "Welches Tier wird älter?", "richtung": "hoeher", "vergleich": "wert", "kategorie": "Natur & Tiere" },
+  { "reihe": "lebensmittel-kalorien", "kuerzel": "lk", "frage": "Was hat mehr Kalorien pro 100 Gramm?", "richtung": "hoeher", "vergleich": "wert", "kategorie": "Essen & Trinken" },
+  { "reihe": "himmelskoerper", "kuerzel": "hk", "frage": "Welcher Himmelskörper ist größer?", "richtung": "hoeher", "vergleich": "wert", "kategorie": "Wissenschaft & Technik" },
+  { "reihe": "erfindungen", "kuerzel": "er", "frage": "Was wurde früher erfunden?", "richtung": "tiefer", "vergleich": "alter", "kategorie": "Geschichte" },
+  { "reihe": "firmen", "kuerzel": "fi", "frage": "Welche Firma ist älter?", "richtung": "tiefer", "vergleich": "alter", "kategorie": "Geschichte" },
+  { "reihe": "filme", "kuerzel": "fm", "frage": "Welcher Film kam zuerst ins Kino?", "richtung": "tiefer", "vergleich": "alter", "kategorie": "Film & Fernsehen" },
+  { "reihe": "songs", "kuerzel": "so", "frage": "Welcher Song ist älter?", "richtung": "tiefer", "vergleich": "alter", "kategorie": "Musik" },
+  { "reihe": "vereine", "kuerzel": "ve", "frage": "Welcher Verein wurde früher gegründet?", "richtung": "tiefer", "vergleich": "alter", "kategorie": "Sport" }
+]

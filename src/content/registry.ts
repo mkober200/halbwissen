@@ -5,6 +5,7 @@ import { fachgebietEintragSchema } from '../games/fachgebiet/inhalt';
 import { finaleEintragSchema } from '../games/finale/inhalt';
 import { behauptungEintragSchema } from '../games/glaubstDuMir/inhalt';
 import { handAufsHerzEintragSchema } from '../games/handAufsHerz/inhalt';
+import { hoeherOderTieferEintragSchema } from '../games/hoeherOderTiefer/inhalt';
 import { kennstDuMichEintragSchema } from '../games/kennstDuMich/inhalt';
 import { schaetzEintragSchema } from '../games/schaetzWette/inhalt';
 import { werVonUnsEintragSchema } from '../games/werVonUns/inhalt';
@@ -16,6 +17,7 @@ export const SPIEL_SCHEMAS = {
   handAufsHerz: handAufsHerzEintragSchema,
   fachgebiet: fachgebietEintragSchema,
   kennstDuMich: kennstDuMichEintragSchema,
+  hoeherOderTiefer: hoeherOderTieferEintragSchema,
   finale: finaleEintragSchema,
 } as const satisfies Record<string, z.ZodType>;
 

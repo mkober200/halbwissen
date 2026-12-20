@@ -32,8 +32,11 @@ function textVon(eintrag: Roh): string {
 
 const entfernen = process.argv.includes('--entfernen');
 const { dateien } = leseInhaltsdateien();
+// Höher oder tiefer erzeugt seine Paare per Skript; dort gibt es keine Dubletten, weil jedes
+// Paar (`paar`) nur einmal vorkommt (Test in hoeherOderTieferPaare.test.ts). Alle Paare einer
+// Reihe haben dieselbe Frage und wären hier sonst „ähnlich“.
 const eintraege: Vergleichbar[] = dateien.flatMap((datei) =>
-  Array.isArray(datei.daten)
+  Array.isArray(datei.daten) && datei.spiel !== 'hoeherOderTiefer'
     ? (datei.daten as Roh[]).map((e) => ({
         id: String(e.id),
         spiel: String(e.spiel),

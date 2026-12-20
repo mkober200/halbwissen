@@ -1,0 +1,37 @@
+id,name,wert,einheit,quelle,stand,bekanntheit
+001,Mount Everest,8849,m,Vermessung Nepal/China 2020,2020,1
+002,K2,8611,m,Encyclopaedia Britannica,2024,2
+003,Kangchendzönga,8586,m,Encyclopaedia Britannica,2024,3
+004,Annapurna I,8091,m,Encyclopaedia Britannica,2024,3
+005,Aconcagua,6961,m,Encyclopaedia Britannica,2024,2
+006,Chimborazo,6263,m,Encyclopaedia Britannica,2024,3
+007,Denali,6190,m,USGS,2015,3
+008,Kilimandscharo,5895,m,Encyclopaedia Britannica,2024,1
+009,Elbrus,5642,m,Encyclopaedia Britannica,2024,2
+010,Mount Kenya,5199,m,Encyclopaedia Britannica,2024,3
+011,Ararat,5137,m,Encyclopaedia Britannica,2024,2
+012,Mont Blanc,4806,m,Wikipedia (de),2021,1
+013,Dufourspitze,4634,m,swisstopo,2024,3
+014,Matterhorn,4478,m,swisstopo,2024,1
+015,Mount Whitney,4421,m,USGS,2024,3
+016,Jungfrau,4158,m,swisstopo,2024,2
+017,Eiger,3967,m,swisstopo,2024,2
+018,Großglockner,3798,m,Wikipedia (de),2024,1
+019,Fuji,3776,m,Geospatial Information Authority of Japan,2024,1
+020,Aoraki/Mount Cook,3724,m,Land Information New Zealand,2014,3
+021,Pico del Teide,3715,m,Wikipedia (de),2024,2
+022,Zugspitze,2962,m,Bayerische Vermessungsverwaltung,2024,1
+023,Olymp,2918,m,Encyclopaedia Britannica,2024,1
+024,Triglav,2864,m,Wikipedia (de),2024,3
+025,Watzmann,2713,m,Bayerische Vermessungsverwaltung,2024,1
+026,Säntis,2502,m,swisstopo,2024,3
+027,Mount Kosciuszko,2228,m,Geoscience Australia,2024,3
+028,Schneekoppe,1603,m,Wikipedia (de),2024,2
+029,Feldberg (Schwarzwald),1493,m,Wikipedia (de),2024,1
+030,Großer Arber,1456,m,Bayerische Vermessungsverwaltung,2024,3
+031,Ben Nevis,1345,m,Ordnance Survey,2024,3
+032,Vesuv,1281,m,Encyclopaedia Britannica,2024,1
+033,Fichtelberg,1215,m,Wikipedia (de),2024,3
+034,Brocken,1141,m,Wikipedia (de),2024,1
+035,Wasserkuppe,950,m,Wikipedia (de),2024,3
+036,Kahler Asten,842,m,Wikipedia (de),2024,3

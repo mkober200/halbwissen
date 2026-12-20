@@ -757,3 +757,25 @@ Format pro Eintrag:
 - **Betrifft:** Eintrag „Altersstufe beim Spielstart wählen“ oben (nur Texte in der App)
 - **Entscheidung:** Der Knopf 18+ sagt jetzt „Wie Standard, dazu spicy Fragen bei „Wer von uns …?“ und „Hand aufs Herz“.“ Der Bestätigungsdialog sagt „… wird es spicy, aber nie explizit.“ Die Regeln für die Fragen bleiben unverändert.
 - **Begründung:** Wunsch des Nutzers.
+
+## 2026-12-20 · Höher oder tiefer: Ablauf, Wette und Inhalte
+
+- **Betrifft:** SPEC 6.3, 4.8, 17.2, 17.4; Einträge „Weitere Minispiele werden vorgezogen“ und „Siegerwette nur, wo man sinnvoll auf andere setzen kann“ oben
+- **Entscheidung:**
+  - **Siegerwette vor dem ersten Vergleich:** Wie im Eintrag „Weitere Minispiele werden vorgezogen“ festgelegt, setzt jeder vor dem ersten Zug geheim (Ein Handy: reihum mit Weitergabe, 30 s) 0 bis 300 Chips darauf, wer am längsten drin bleibt, auch auf sich selbst. Doppelt oder nichts. Bleiben am Ende mehrere übrig, ist ein Tipp auf jeden von ihnen richtig. Die Wette passt zur Regel „jemand anderes kann erkennbar besser sein“: Wer viel über Länder, Tiere oder Filme weiß, fällt in der Runde auf, wie bei Fachgebiet.
+  - **Ein Handy:** Die Vergleiche sind offen, ohne Weitergabe, mit 10 s (SPEC 4.8). Danach sehen alle beide Werte mit Quelle und ob der Spieler drin bleibt oder raus ist. Der Knopf sagt, wer als Nächstes dran ist („Weiter, Ben ist dran“), damit das Handy vorher weitergereicht wird und die 10 s erst danach laufen.
+  - **Keine Antwort in der Zeit** zählt als falsch: Der Spieler ist raus.
+  - **Ende:** sobald nur noch einer drin ist, nach 3 Durchgängen (Ein Handy) bzw. 10 Vergleichen (Lobby) oder wenn die Vergleiche ausgehen.
+  - **Lobby:** wie SPEC 6.3. Scheiden mehrere im selben Vergleich als Letzte vor dem Sieger aus, bekommen alle +100 (SPEC 5: Gleichstände bekommen den vollen Bonus).
+  - **Spieler entfernt:** Sein Vergleich fällt weg, Wetten auf ihn verfallen ohne Verlust. Bleibt danach nur einer drin, gewinnt er.
+  - **Einstiegsspiel** wie in SPEC 4.3.
+  - **Datenreihen:** 17 Reihen unter `/data/hoeherOderTiefer` (Länder nach Einwohnern und Fläche, deutsche Städte, Berge, Flüsse, Seen, Inseln, Bauwerke, Tiere nach Gewicht und Alter, Kalorien, Himmelskörper, Erfindungen, Firmen, Filme, Songs, Vereine). `reihen.json` legt pro Reihe Frage, Richtung und Kategorie fest. Jede CSV hat neben Name, Wert, Einheit, Quelle und Stand (SPEC 17.4) eine feste ID und die Spalte `bekanntheit` (1 kennt fast jeder, 2 die meisten Erwachsenen, 3 eher Kenner).
+  - **Paare:** `npm run content:hoeher-oder-tiefer` erzeugt `content/hoeherOderTiefer/paket-001.json`. Zwei Werte unterscheiden sich um mindestens 10 %. Bei Jahreszahlen („Was ist älter?“) zählt das Alter ab 2026, sonst wären 10 % von 1900 schon 190 Jahre. Jeder Wert steckt in etwa 2, höchstens 5 Paaren. Schwierigkeit: Verhältnis ab 3 leicht, ab 1,6 mittel, darunter schwer, aber nie leichter als die Bekanntheit der beiden Dinge. Familie bekommt nur Paare aus sehr bekannten Dingen mit Verhältnis ab 1,6, alles andere ist Standard (18+ nutzt Standard). Bestehende Paare behalten ihre ID (`hot-000001` …, Feld `paar`), bei geänderten Daten steigt die Version. Ergebnis: 1.166 Vergleiche, davon 325 für Familie.
+  - Die Dubletten-Prüfung lässt das Spiel aus, weil alle Paare einer Reihe dieselbe Frage haben. Ein Test sichert stattdessen, dass jedes Paar nur einmal vorkommt.
+  - Als gesehen gelten alle Vergleiche, die eine Runde zieht (Ein Handy: 3 pro Spieler), auch wenn das Spiel früher endet.
+  - Faktencheck durch einen getrennten Helfer: zwei Songnamen vervollständigt, „Currywurst“ und „Kartoffeln (gekocht)“ gestrichen (Jahr bzw. Wert strittig), „Klettverschluss (Patent)“ und „Gummibärchen (Haribo)“ präzisiert.
+  - Spielkarte „Höher oder tiefer“:
+    - Prinzip: Was ist größer? Wer falsch tippt, fliegt raus.
+    - 1. Chips auf den setzen, der am längsten drin bleibt. 2. Zwei Dinge erscheinen, tipp, welches mehr hat. 3. Falsch heißt raus.
+    - Chips: Letzter im Spiel +300, Zweiter +100. Wetten: richtig doppelt, falsch weg.
+- **Begründung:** SPEC 6.3 lässt Wette, Zeitablauf, Sonderfälle und die Erzeugung der Paare offen. Die Karte muss die Wette erklären.

@@ -1,0 +1,39 @@
+id,name,wert,einheit,quelle,stand,bekanntheit
+001,Gurke,15,kcal,USDA FoodData Central,2026,1
+002,Tomate,18,kcal,USDA FoodData Central,2026,1
+003,Champignons (roh),22,kcal,USDA FoodData Central,2026,2
+004,Wassermelone,30,kcal,USDA FoodData Central,2026,1
+005,Paprika (rot),31,kcal,USDA FoodData Central,2026,1
+006,Erdbeeren,32,kcal,USDA FoodData Central,2026,1
+007,Brokkoli (roh),34,kcal,USDA FoodData Central,2026,2
+008,Karotte (roh),41,kcal,USDA FoodData Central,2026,1
+009,Orange,47,kcal,USDA FoodData Central,2026,1
+010,Ananas,50,kcal,USDA FoodData Central,2026,2
+011,Apfel,52,kcal,USDA FoodData Central,2026,1
+012,Vollmilch,61,kcal,USDA FoodData Central,2026,1
+013,Weintrauben,69,kcal,USDA FoodData Central,2026,2
+015,Banane,89,kcal,USDA FoodData Central,2026,1
+016,Ketchup,101,kcal,USDA FoodData Central,2026,2
+017,Reis (gekocht),130,kcal,USDA FoodData Central,2026,2
+018,Hühnerei (gekocht),155,kcal,USDA FoodData Central,2026,2
+019,Nudeln (gekocht),158,kcal,USDA FoodData Central,2026,2
+020,Avocado,160,kcal,USDA FoodData Central,2026,2
+021,Hähnchenbrust (gebraten),165,kcal,USDA FoodData Central,2026,3
+022,Vanilleeis,207,kcal,USDA FoodData Central,2026,2
+023,Toastbrot,266,kcal,USDA FoodData Central,2026,2
+024,Rosinen,299,kcal,USDA FoodData Central,2026,2
+025,Honig,304,kcal,USDA FoodData Central,2026,2
+026,Pommes frites,312,kcal,USDA FoodData Central,2026,1
+027,Gummibärchen (Haribo Goldbären),343,kcal,Herstellerangabe,2026,1
+028,Kokosnuss (Fruchtfleisch),354,kcal,USDA FoodData Central,2026,3
+029,Gouda,356,kcal,USDA FoodData Central,2026,2
+030,Haferflocken,379,kcal,USDA FoodData Central,2026,2
+031,Zucker,387,kcal,USDA FoodData Central,2026,1
+032,Croissant,406,kcal,USDA FoodData Central,2026,2
+033,Kartoffelchips,536,kcal,USDA FoodData Central,2026,1
+034,Nutella,539,kcal,Herstellerangabe,2026,1
+035,Erdnüsse (geröstet),585,kcal,USDA FoodData Central,2026,2
+036,Walnüsse,654,kcal,USDA FoodData Central,2026,3
+037,Mayonnaise,680,kcal,USDA FoodData Central,2026,2
+038,Butter,717,kcal,USDA FoodData Central,2026,1
+039,Olivenöl,884,kcal,USDA FoodData Central,2026,2
