@@ -362,6 +362,13 @@
       "p1": "Die letzte Runde. Setz geheim so viele Chips, wie du willst, auf eine letzte Frage.",
       "p2": "Richtig: Einsatz verdoppelt. Falsch: Einsatz weg."
     },
+    "zeitrennen": {
+      "titel": "Merk dir das und Buchstabensalat",
+      "p1": "Vorher wettet jeder geheim, wer am schnellsten ist. Dann spielt jeder 3 Aufgaben hintereinander, erst danach geht das Handy weiter. Die drei Zeiten werden zusammengezählt.",
+      "p2": "Chips nach Gesamtzeit: Platz 1 +100, Platz 2 +75, Platz 3 +50, Platz 4 und 5 je +20. Sind zwei gleich schnell, teilen sie sich den Bonus ihres Platzes, zwei Erste bekommen also je +50.",
+      "p3": "Merk dir das: 8 Sekunden lang 16 Symbole ansehen. Dann fehlt eines oder eines ist neu. Unten stehen 4 Symbole, du hast 15 Sekunden, um das richtige anzutippen. Ein falscher Tipp kostet 5 Strafsekunden, dann tippst du weiter. Beim zweiten falschen Tipp ist die Aufgabe verloren. Verloren oder zu spät zählt genau 15 Sekunden.",
+      "p4": "Buchstabensalat: 3 Wörter mit 4, 5 und 6 Buchstaben. Tipp die gemischten Buchstaben in der richtigen Reihenfolge an. Pro Wort hast du 30 Sekunden und darfst so oft neu legen, wie du willst. Jedes echte Wort aus allen Buchstaben zählt. Nicht geschafft zählt 30 Sekunden."
+    },
     "ende": {
       "titel": "Sieg und Siegerehrung",
       "p1": "Gleichstand auf Platz 1? Dann entscheidet ein Stechen mit einer Schätzfrage.",
@@ -681,10 +688,10 @@
     "wetteFrage": "Wer ist am schnellsten?",
     "setzenMit": "{{betrag}} Chips auf {{name}}",
     "setzenOhne": "Ohne Wette weiter",
-    "bereitNeu": "Du siehst 8 Sekunden lang 16 Symbole. Danach ist eines davon ausgetauscht. Unten stehen 4 Symbole: Tipp so schnell wie möglich auf das neue.",
-    "bereitFehlt": "Du siehst 8 Sekunden lang 16 Symbole. Danach fehlt eines. Unten stehen 4 Symbole: Tipp so schnell wie möglich auf das fehlende.",
+    "bereitNeu": "Du siehst 8 Sekunden lang 16 Symbole. Danach ist eines ausgetauscht. Tipp unten auf das neue.",
+    "bereitFehlt": "Du siehst 8 Sekunden lang 16 Symbole. Danach fehlt eines. Tipp unten auf das fehlende.",
     "aufgabe": "Aufgabe {{nummer}} von {{anzahl}}",
-    "gesamt": "Du spielst 3 Aufgaben hintereinander. Deine Zeiten werden zusammengezählt. Ein falscher Tipp kostet 5 Strafsekunden, dann tippst du weiter. Beim zweiten falschen ist die Aufgabe verloren: 15 Sekunden plus 10 Strafsekunden. Zu spät zählt wie 15 Sekunden.",
+    "gesamt": "3 Aufgaben hintereinander, die Zeiten werden zusammengezählt. Ein falscher Tipp kostet 5 Strafsekunden, dann tippst du weiter. Beim zweiten falschen ist die Aufgabe verloren. Verloren oder zu spät zählt genau 15 Sekunden.",
     "los": "Los, {{name}}!",
     "merken": "Merk dir die Symbole!",
     "frageNeu": "Welches Symbol ist neu?",

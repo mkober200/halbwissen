@@ -169,7 +169,7 @@ export const MERK_DIR_DAS = {
   ansehenMs: 8_000,
   /** So lange hat man danach Zeit zum Tippen; verloren oder zu spät zählt mit dieser Zeit. */
   antwortMs: 15_000,
-  /** Strafzeit pro falschem Tipp; man darf weitertippen. */
+  /** Strafzeit pro falschem Tipp, wenn man danach noch richtig tippt. */
   strafeMs: 5_000,
   /** Beim so vielten falschen Tipp ist die Aufgabe verloren. */
   fehlerMax: 2,

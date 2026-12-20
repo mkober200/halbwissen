@@ -29,6 +29,15 @@ const ABSCHNITTE = [
     ],
   },
   { id: 'joker', absaetze: ['anleitung.joker.p1', 'anleitung.joker.p2'] },
+  {
+    id: 'zeitrennen',
+    absaetze: [
+      'anleitung.zeitrennen.p1',
+      'anleitung.zeitrennen.p2',
+      'anleitung.zeitrennen.p3',
+      'anleitung.zeitrennen.p4',
+    ],
+  },
   { id: 'finale', absaetze: ['anleitung.finale.p1', 'anleitung.finale.p2'] },
   { id: 'ende', absaetze: ['anleitung.ende.p1', 'anleitung.ende.p2'] },
 ] as const;

@@ -4,7 +4,8 @@
  * Dann spielt jeder 3 Aufgaben hintereinander: 16 Symbole 8 Sekunden ansehen, danach ändert sich
  * das Bild. Variante „Neu“: Ein Symbol wurde ausgetauscht. Variante „Fehlt“: Eines fehlt. Unten
  * stehen immer 4 Möglichkeiten, eine davon ist die Lösung. Ein falscher Tipp kostet 5 s Strafe, man tippt
- * weiter; beim 2. ist die Aufgabe verloren (15 s + 10 s). Zu spät zählt 15 s. Kürzeste Gesamtzeit +100, Plätze 1–5 nach Gesamtzeit +100/+75/+50/+20/+20 (`werteZeitrennen`).
+ * weiter; beim 2. ist die Aufgabe verloren. Verloren oder zu
+ * spät zählt genau 15 s. Kürzeste Gesamtzeit +100, Plätze 1–5 nach Gesamtzeit +100/+75/+50/+20/+20 (`werteZeitrennen`).
  *
  * Ein Handy: reihum, jeder hat eigene Symbole, aber pro Aufgabe dieselbe Variante. Lobby: alle
  * gleichzeitig mit denselben Aufgaben. Die Zeit misst die Oberfläche ab dem Moment, in dem sich
@@ -116,12 +117,12 @@ export function waehlbar(aufgabe: Aufgabe): string[] {
   return aufgabe.optionen;
 }
 
-/** Gesamtzeit über alle Aufgaben; falsch oder keine Eingabe zählt die volle Antwortzeit. */
+/** Gesamtzeit: richtig = Tippzeit + 5 s pro Fehler, verloren oder zu spät = genau 15 s. */
 export function gesamtzeit(antworten: readonly Antwort[]): number | null {
   if (!antworten.some((a) => a.richtig)) return null;
   return antworten.reduce(
     (summe, a) =>
-      summe + (a.richtig ? a.zeitMs : MERK_DIR_DAS.antwortMs) + a.fehler * MERK_DIR_DAS.strafeMs,
+      summe + (a.richtig ? a.zeitMs + a.fehler * MERK_DIR_DAS.strafeMs : MERK_DIR_DAS.antwortMs),
     0,
   );
 }

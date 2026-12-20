@@ -164,22 +164,22 @@ describe('Merk dir das (SPEC 6.21, DECISIONS.md)', () => {
     z = tu(z, falsch(z, 's1'));
     expect(z.antworten.s1![1]).toMatchObject({ richtig: false, fehler: 2 });
     expect(aufgabenNummer(z, 's1')).toBe(2);
-    // Ein Fehler, dann Zeit abgelaufen: 15 s + 5 s.
+    // Ein Fehler, dann Zeit abgelaufen: genau 15 s.
     z = tu(z, falsch(z, 's1'));
     z = tu(z, { typ: 'zeitAbgelaufen', spieler: 's1' });
     expect(z.antworten.s1![2]).toEqual({ wahl: null, zeitMs: 15000, richtig: false, fehler: 1 });
-    // 4 + 5 | 15 + 10 | 15 + 5
-    expect(gesamtzeit(z.antworten.s1!)).toBe(54000);
+    // 4 + 5 | 15 | 15
+    expect(gesamtzeit(z.antworten.s1!)).toBe(39000);
   });
 
-  it('zählt die Gesamtzeit: verloren oder zu spät 15 s, dazu 5 s pro Fehler; ganz ohne Treffer keine Zeit', () => {
+  it('zählt die Gesamtzeit: richtig + 5 s pro Fehler, verloren oder zu spät genau 15 s; ganz ohne Treffer keine Zeit', () => {
     expect(
       gesamtzeit([
         { wahl: 'a', zeitMs: 2000, richtig: true, fehler: 0 },
         { wahl: 'b', zeitMs: 3000, richtig: false, fehler: 2 },
-        { wahl: null, zeitMs: 15000, richtig: false, fehler: 0 },
+        { wahl: 'c', zeitMs: 6000, richtig: true, fehler: 1 },
       ]),
-    ).toBe(42000);
+    ).toBe(28000);
     const weg = { wahl: null, zeitMs: 15000, richtig: false, fehler: 0 };
     expect(gesamtzeit([weg, weg, weg])).toBe(null);
   });
