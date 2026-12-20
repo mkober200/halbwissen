@@ -1,0 +1,245 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Pressable, StyleSheet, View } from 'react-native';
+import Animated, {
+  Easing,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
+
+import type { SpielId } from '@/engine/typen';
+import { MINISPIELE, SPIEL_IDS } from '@/games';
+import { KARTEN } from '@/games/karten';
+import { useKlang } from '@/ui/klang';
+import { Schrift } from '@/ui/Schrift';
+import { spielSymbol, SYMBOL_GEWICHT } from '@/ui/symbole';
+import { useTheme } from '@/ui/theme';
+import { abstand, radius } from '@/ui/tokens';
+import { useBewegungReduziert, useHaptik } from '@/ui/zugang';
+
+/** So lange dreht die Walze, bis sie steht. */
+export const WALZE_MS = 3400;
+/** So lange bleibt das geloste Spiel stehen, bevor die Spielkarte kommt. */
+export const WALZE_HALTEN_MS = 1100;
+/** Mit „Bewegung reduzieren“: nur das geloste Spiel, kurz. */
+export const WALZE_REDUZIERT_MS = 900;
+
+const KACHEL_BREITE = 112;
+const KACHEL_HOEHE = 104;
+const KACHEL_ABSTAND = abstand.s;
+const SCHRITT = KACHEL_BREITE + KACHEL_ABSTAND;
+/** Wie viele Kacheln vor dem Ziel durchlaufen: gut zweieinhalb Runden durch alle Spiele. */
+const RUNDEN = 2.5;
+
+/** Ease-out kubisch (schnell los, immer langsamer): Wann (Anteil der Zeit) ist Strecke `y` geschafft? */
+const zeitFuer = (y: number) => 1 - (1 - y) ** (1 / 3);
+
+/**
+ * Feste Reihenfolge der Kacheln für eine Runde: alle Spiele gemischt, mehrmals hintereinander,
+ * das geloste Spiel am Ende. Nie zweimal dasselbe Spiel nebeneinander.
+ */
+export function walzenKacheln(ziel: SpielId, runde: number): SpielId[] {
+  const alle = [...SPIEL_IDS];
+  let s = (runde + 1) * 2654435761;
+  const zufall = () => {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return s / 2 ** 32;
+  };
+  const gemischt = () => {
+    const liste = [...alle];
+    for (let i = liste.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(zufall() * (i + 1));
+      [liste[i], liste[j]] = [liste[j]!, liste[i]!];
+    }
+    return liste;
+  };
+  const laenge = Math.max(8, Math.round(alle.length * RUNDEN));
+  const kacheln: SpielId[] = [];
+  while (kacheln.length < laenge) {
+    for (const id of gemischt()) {
+      if (kacheln.length >= laenge) break;
+      if (kacheln.at(-1) !== id) kacheln.push(id);
+    }
+  }
+  // Ziel ans Ende; davor kein gleiches Spiel, dahinter zwei weitere, damit rechts nichts leer ist.
+  if (kacheln.at(-1) === ziel) kacheln.pop();
+  kacheln.push(ziel);
+  const danach = alle.filter((id) => id !== ziel);
+  kacheln.push(danach[runde % danach.length]!, danach[(runde + 3) % danach.length]!);
+  return kacheln;
+}
+
+/**
+ * Auslosung vor jeder Runde (DECISIONS.md „Auslosung als Walze“): Ein Balken mit allen
+ * Minispielen läuft durch, wird immer langsamer und bleibt unter der Markierung auf dem
+ * gelosten Spiel stehen. Bei jeder Kachel, die die Mitte passiert, klackt ein Chip. Tippen
+ * überspringt. Mit „Bewegung reduzieren“ steht das Spiel sofort da.
+ */
+export function Auslosung({
+  ziel,
+  runde,
+  onFertig,
+}: {
+  ziel: SpielId;
+  runde: number;
+  onFertig: () => void;
+}) {
+  const { t } = useTranslation();
+  const { farben } = useTheme();
+  const reduziert = useBewegungReduziert();
+  const klang = useKlang();
+  const haptik = useHaptik();
+  const kacheln = useMemo(() => walzenKacheln(ziel, runde), [ziel, runde]);
+  const zielIndex = kacheln.length - 3;
+  const [steht, setSteht] = useState(reduziert);
+  const fertigRef = useRef(onFertig);
+  useEffect(() => {
+    fertigRef.current = onFertig;
+  }, [onFertig]);
+
+  // Der Lauf beginnt in der Mitte des Balkens (dort steht die Markierung), erste Kachel mittig.
+  const startX = -KACHEL_BREITE / 2;
+  const zielX = startX - zielIndex * SCHRITT;
+  const x = useSharedValue(reduziert ? zielX : startX);
+
+  useEffect(() => {
+    const timer: ReturnType<typeof setTimeout>[] = [];
+    if (reduziert) {
+      timer.push(setTimeout(() => fertigRef.current(), WALZE_REDUZIERT_MS));
+      return () => timer.forEach(clearTimeout);
+    }
+    x.value = withTiming(zielX, { duration: WALZE_MS, easing: Easing.out(Easing.cubic) });
+    // Ein Klack für jede Kachel, die die Markierung passiert: erst schnell, dann immer seltener.
+    for (let k = 1; k <= zielIndex; k += 1) {
+      const zeit = zeitFuer(k / zielIndex) * WALZE_MS;
+      timer.push(setTimeout(() => klang('chip'), zeit));
+    }
+    timer.push(
+      setTimeout(() => {
+        setSteht(true);
+        haptik('erfolg');
+      }, WALZE_MS),
+    );
+    timer.push(setTimeout(() => fertigRef.current(), WALZE_MS + WALZE_HALTEN_MS));
+    return () => timer.forEach(clearTimeout);
+    // Nur einmal pro Auslosung starten.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const laufStil = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));
+  const karte = KARTEN[ziel];
+
+  return (
+    <Pressable
+      style={styles.wurzel}
+      onPress={() => fertigRef.current()}
+      accessibilityRole="button"
+      accessibilityLabel={
+        steht ? t('auslosung.gelost', { name: t(karte.name) }) : t('auslosung.titel')
+      }
+      accessibilityHint={t('auslosung.ueberspringen')}
+      testID="auslosung"
+    >
+      <Schrift art="etikett" gedaempft style={styles.mittig}>
+        {t('auslosung.runde', { nummer: runde + 1 })}
+      </Schrift>
+      <Schrift art="ueberschrift" style={styles.mittig}>
+        {steht ? t(karte.name) : t('auslosung.titel')}
+      </Schrift>
+      <View
+        style={[styles.balken, { backgroundColor: farben.flaeche, borderColor: farben.linien }]}
+      >
+        <Animated.View style={[styles.lauf, laufStil]}>
+          {kacheln.map((id, i) => (
+            <Kachel key={`${id}-${i}`} id={id} gewaehlt={steht && i === zielIndex} />
+          ))}
+        </Animated.View>
+        <View pointerEvents="none" style={[styles.marke, styles.markeOben]}>
+          <View style={[styles.dreieckUnten, { borderTopColor: farben.akzent }]} />
+        </View>
+        <View pointerEvents="none" style={[styles.marke, styles.markeUnten]}>
+          <View style={[styles.dreieckOben, { borderBottomColor: farben.akzent }]} />
+        </View>
+      </View>
+      <Schrift art="klein" gedaempft style={styles.mittig}>
+        {steht ? t(karte.prinzip) : t('auslosung.ueberspringen')}
+      </Schrift>
+    </Pressable>
+  );
+}
+
+function Kachel({ id, gewaehlt }: { id: SpielId; gewaehlt: boolean }) {
+  const { t } = useTranslation();
+  const { farben } = useTheme();
+  const Symbol = spielSymbol[id];
+  const farbe = farben.saeule[MINISPIELE[id].saeule];
+  return (
+    <View
+      style={[
+        styles.kachel,
+        {
+          backgroundColor: farben.hintergrund,
+          borderColor: gewaehlt ? farben.akzent : farben.linien,
+        },
+        gewaehlt && styles.kachelGewaehlt,
+      ]}
+      testID={gewaehlt ? `auslosung-ziel-${id}` : undefined}
+    >
+      <View style={[styles.streifen, { backgroundColor: farbe }]} />
+      <Symbol size={32} color={farbe} weight={SYMBOL_GEWICHT} />
+      <Schrift art="klein" numberOfLines={2} style={styles.mittig}>
+        {t(KARTEN[id].name)}
+      </Schrift>
+    </View>
+  );
+}
+
+const PFEIL = 10;
+
+const styles = StyleSheet.create({
+  wurzel: { flex: 1, justifyContent: 'center', gap: abstand.m },
+  mittig: { textAlign: 'center' },
+  balken: {
+    height: KACHEL_HOEHE + 2 * abstand.m,
+    borderRadius: radius.karte,
+    borderWidth: 2,
+    overflow: 'hidden',
+    justifyContent: 'center',
+  },
+  lauf: { flexDirection: 'row', gap: KACHEL_ABSTAND, position: 'absolute', left: '50%' },
+  kachel: {
+    width: KACHEL_BREITE,
+    height: KACHEL_HOEHE,
+    borderRadius: radius.klein,
+    borderWidth: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: abstand.xs,
+    paddingHorizontal: abstand.xs,
+    overflow: 'hidden',
+  },
+  kachelGewaehlt: { borderWidth: 3 },
+  streifen: { position: 'absolute', top: 0, left: 0, right: 0, height: 6 },
+  marke: { position: 'absolute', left: 0, right: 0, alignItems: 'center' },
+  markeOben: { top: 0 },
+  markeUnten: { bottom: 0 },
+  dreieckUnten: {
+    width: 0,
+    height: 0,
+    borderLeftWidth: PFEIL,
+    borderRightWidth: PFEIL,
+    borderTopWidth: PFEIL,
+    borderLeftColor: 'transparent',
+    borderRightColor: 'transparent',
+  },
+  dreieckOben: {
+    width: 0,
+    height: 0,
+    borderLeftWidth: PFEIL,
+    borderRightWidth: PFEIL,
+    borderBottomWidth: PFEIL,
+    borderLeftColor: 'transparent',
+    borderRightColor: 'transparent',
+  },
+});

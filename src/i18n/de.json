@@ -147,6 +147,12 @@
     "los": "Los geht’s",
     "schritt": "Schritt {{nummer}}"
   },
+  "auslosung": {
+    "runde": "Runde {{nummer}}",
+    "titel": "Das nächste Spiel wird gelost …",
+    "gelost": "Gelost: {{name}}",
+    "ueberspringen": "Tippen zum Überspringen"
+  },
   "spiele": {
     "schaetzWette": {
       "name": "Schätz & Wette",
@@ -309,7 +315,7 @@
     "ablauf": {
       "titel": "Ablauf einer Partie",
       "p1": "Wählt die Länge: Kurz (6 Runden, ca. 15 Min.), Normal (10 Runden, ca. 25 Min.) oder Lang (15 Runden, ca. 40 Min.).",
-      "p2": "Jede Runde ist ein Minispiel. Vorher erklärt eine Spielkarte, wie es geht. Kennen alle das Spiel schon (zweimal gespielt), kommt nur ein kurzes Banner, und es geht nach 4 Sekunden von selbst los. Das „?“ zeigt die Anleitung jederzeit.",
+      "p2": "Jede Runde ist ein Minispiel. Eine Walze lost es aus: Sie läuft durch alle Spiele, wird langsamer und bleibt auf einem stehen (Tippen überspringt). Danach erklärt eine Spielkarte, wie es geht. Kennen alle das Spiel schon (zweimal gespielt), kommt nur ein kurzes Banner, und es geht nach 4 Sekunden von selbst los. Das „?“ zeigt die Anleitung jederzeit.",
       "p3": "Nach jeder Runde seht ihr, wer Chips gewonnen oder verloren hat, und den Zwischenstand."
     },
     "chips": {

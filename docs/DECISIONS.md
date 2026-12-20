@@ -1073,3 +1073,15 @@ Format pro Eintrag:
   - Neue Einstellung „Musik“ (Standard: an): leise Hintergrundmusik in Schleife, solange eine Partie läuft (ruhige E-Piano-Akkorde, weicher Bass, ab und zu ein Glockenton, 76 Schläge pro Minute, gut 50 s, nahtlos). Lautstärke 22 %. Die Musik erzeugt `npm run klaenge` rechnerisch, es gibt keine fremden Aufnahmen.
   - Im Spiel steht links neben dem „?“ ein Noten-Knopf: Antippen schaltet die Musik aus (Noten grau und durchgestrichen) oder wieder an. Er ändert dieselbe Einstellung wie der Schalter „Musik“ in den Einstellungen.
 - **Begründung:** Wunsch des Nutzers: Er hörte keinen Ton und wünschte sich sanfte Hintergrundmusik, die man im Spiel neben dem Fragezeichen oder in den Einstellungen ausschalten kann.
+
+## 2026-12-20 · Auslosung als Walze
+
+- **Betrifft:** SPEC 10.2 (Anfang einer Runde), „Veto immer nutzbar“
+- **Entscheidung:**
+  - Vor jeder Runde außer dem Finale kommt die Auslosung: Über der Mitte steht „Runde 3“ und „Das nächste Spiel wird gelost …“. Darunter läuft ein Balken mit Kacheln aller Minispiele (Symbol in Säulenfarbe, farbiger Streifen oben, Name) von rechts nach links durch, gut zweieinhalb Mal durch alle Spiele. Er startet schnell, wird immer langsamer und bleibt nach 3,4 s genau zwischen den zwei roten Markierungen (oben und unten) auf dem gelosten Spiel stehen. Die Kachel bekommt einen roten Rand, der Titel wird zum Namen des Spiels, darunter das Prinzip; kurze Vibration. Nach 1,1 s kommt die Spielkarte bzw. das Banner.
+  - Jede Kachel, die die Markierung passiert, klackt leise wie ein Chip (erst schnell, dann immer seltener), wenn „Sound“ an ist.
+  - Tippen auf die Walze überspringt sie. Mit „Bewegung reduzieren“ steht das Spiel sofort da (0,9 s).
+  - Nach einem Veto wird das neue Spiel wieder per Walze ausgelost.
+  - Die Reihenfolge der Kacheln ist pro Runde fest gemischt, nie zweimal dasselbe Spiel nebeneinander. Das Spiel selbst steht schon vorher fest (Partieplan); die Walze zeigt es nur spannend.
+  - Anleitung „Ablauf einer Partie“: Satz zur Walze ergänzt.
+- **Begründung:** Wunsch des Nutzers: Die Minispiele sollen in einem Balken durchlaufen, langsamer werden und auf einem stehen bleiben. Eigenes Design im Küchentisch-Stil, kein Nachbau einer anderen App.

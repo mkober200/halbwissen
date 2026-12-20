@@ -22,6 +22,7 @@ import {
 } from '@/partie/store';
 
 import Partie from '../../app/partie';
+import { WALZE_HALTEN_MS, WALZE_MS } from '@/partie/ui/Auslosung';
 import { STANDARD_EINSTELLUNGEN } from '@/einstellungen/schema';
 import { useEinstellungsStore } from '@/einstellungen/store';
 
@@ -58,10 +59,21 @@ async function jokerSchritt(): Promise<boolean> {
 /** Bis zur ersten Spielkarte: Joker erklären lassen und alle ziehen lassen. */
 async function zurSpielkarte() {
   for (let i = 0; i < 20 && (await jokerSchritt()); i += 1);
+  await ueberspringeAuslosung();
+}
+
+/** Die Auslosung (Walze) vor der Spielkarte per Tippen überspringen. */
+async function ueberspringeAuslosung() {
+  const walze = screen.queryByTestId('auslosung');
+  if (walze) await fireEvent.press(walze);
 }
 
 /** Ein Schritt durch die Oberfläche: macht, was gerade zu tun ist. */
 async function schritt(): Promise<void> {
+  if (screen.queryByTestId('auslosung')) {
+    await ueberspringeAuslosung();
+    return;
+  }
   const halten = screen.queryByTestId('halten-knopf');
   if (halten) {
     await fireEvent(halten, 'pressIn');
@@ -429,6 +441,13 @@ describe('Partie im Ein-Handy-Modus', () => {
     await druecke('joker-verdeckt-3');
     expect(screen.getByTestId('joker-weiter')).toHaveTextContent('Zur ersten Runde');
     await druecke('joker-weiter');
+    // Erst die Auslosung: Die Walze läuft aus und bleibt auf dem gelosten Spiel stehen.
+    const erstes = usePartieStore.getState().zustand!.plan[0]!.id;
+    expect(screen.getByTestId('auslosung')).toBeOnTheScreen();
+    await warte(WALZE_MS);
+    expect(screen.getByTestId(`auslosung-ziel-${erstes}`)).toBeOnTheScreen();
+    await warte(WALZE_HALTEN_MS);
+    expect(screen.queryByTestId('auslosung')).toBeNull();
     expect(screen.getByTestId('spielkarte-los')).toBeOnTheScreen();
 
     await druecke('joker-einsetzen');
@@ -452,6 +471,15 @@ describe('Partie im Ein-Handy-Modus', () => {
     await act(async () => usePartieStore.setState({ zustand: mitVeto }));
     expect(screen.queryByTestId('joker-veto-uebrig')).toBeNull();
     expect(vetoUebrig(mitVeto).length).toBeGreaterThan(0);
+    // Veto einsetzen: Das neue Spiel wird wieder per Walze ausgelost.
+    const vorher = mitVeto.plan[0]!.id;
+    await druecke('joker-einsetzen');
+    await druecke('joker-spieler-s0');
+    const neu = usePartieStore.getState().zustand!.plan[0]!.id;
+    expect(neu).not.toBe(vorher);
+    expect(screen.getByTestId('auslosung')).toBeOnTheScreen();
+    await warte(WALZE_MS);
+    expect(screen.getByTestId(`auslosung-ziel-${neu}`)).toBeOnTheScreen();
   });
 
   it('spielt vor dem Zwischenstand einen kurzen Trommelwirbel', async () => {

@@ -11,6 +11,7 @@ import { SpielBanner } from '@/ui/Spielkarte';
 import { spielSymbol } from '@/ui/symbole';
 import { abstand } from '@/ui/tokens';
 
+import { Auslosung } from './Auslosung';
 import { JokerLeiste } from './Joker';
 import { SpielkartenAnsicht } from './SpielkartenAnsicht';
 
@@ -18,7 +19,9 @@ import { SpielkartenAnsicht } from './SpielkartenAnsicht';
  * Anfang einer Runde (SPEC 10.2): Neues Spiel zeigt die volle Spielkarte, bekanntes Spiel nur
  * das 4-Sekunden-Banner, danach startet die Runde von selbst. Tippt jemand im Banner auf
  * „Joker einsetzen“, hält der Balken an, und die Runde startet mit „Los geht’s“.
- * Pro Runde neu einhängen (key), damit „bekannt“ für die ganze Runde gleich bleibt.
+ * Vorher läuft die Auslosung als Walze (außer vor dem Finale). Pro Runde und Spiel neu
+ * einhängen (key), damit „bekannt“ für die ganze Runde gleich bleibt und nach einem Veto das
+ * neue Spiel wieder ausgelost wird.
  */
 export function RundenStart({
   zustand: z,
@@ -32,7 +35,11 @@ export function RundenStart({
   const [bekannt] = useState(() => rundeBekannt(z));
   const [angehalten, setAngehalten] = useState(false);
   const plan = z.plan[z.rundeIndex];
+  const [gelost, setGelost] = useState(plan?.id === 'finale');
   if (!plan) return null;
+  if (!gelost && plan.id !== 'finale') {
+    return <Auslosung ziel={plan.id} runde={z.rundeIndex} onFertig={() => setGelost(true)} />;
+  }
   const losGehts = () => senden({ typ: 'losGehts' });
   const leiste = <JokerLeiste zustand={z} senden={senden} onOeffnen={() => setAngehalten(true)} />;
 
