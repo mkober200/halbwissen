@@ -160,7 +160,7 @@
       "schritt1": "Frage lesen.",
       "schritt2": "Stimm geheim für jemanden und setz Chips auf deine Wahl.",
       "schritt3": "Wer die meisten Stimmen bekommt, liegt vorn.",
-      "chips": "Stimme für die Spitze +50. Wetten: richtig doppelt, falsch weg."
+      "chips": "Richtig getippt +50. Wetten: richtig doppelt, falsch weg."
     },
     "innereUhr": {
       "name": "Innere Uhr",
@@ -191,7 +191,7 @@
       "prinzip": "Wer kennt sich mit dem Thema am besten aus?",
       "schritt1": "Thema lesen, Chips auf den setzen, der am meisten weiß.",
       "schritt2": "Geheim die Fragen beantworten, je 4 Antworten.",
-      "schritt3": "Bei gleich vielen Treffern gewinnt, wer schneller war.",
+      "schritt3": "Bei Gleichstand an der Spitze gibt es keinen Besten.",
       "chips": "Pro richtiger Antwort +50, der Beste +100. Wetten: richtig doppelt, falsch weg."
     },
     "kennstDuMich": {
@@ -306,7 +306,8 @@
       "titel": "Chips und Einsätze",
       "p1": "Pro Wette setzt du mit einem Regler 0 bis 300 Chips, nie mehr, als du hast. Dein Chipstand fällt nie unter 0. Nur im Finale darfst du alles setzen.",
       "p2": "Doppelt oder nichts: Liegst du richtig, bekommst du deinen Einsatz doppelt zurück. Wer 250 Chips setzt, hat danach 250 mehr. Liegst du falsch, ist der Einsatz weg.",
-      "p3": "Rettungsring: Wer zu Beginn einer Runde 0 Chips hat, bekommt 50 Chips."
+      "p3": "Rettungsring: Wer zu Beginn einer Runde 0 Chips hat, bekommt 50 Chips.",
+      "p4": "Gleichstand an der Spitze einer Runde: Dann gibt es keinen Sieger und keinen Bonus für Platz 1. Hast du auf einen der Gleichen gesetzt, bekommst du deinen Einsatz zurück. Hast du auf jemand anderen gesetzt, ist der Einsatz weg."
     },
     "joker": {
       "titel": "Joker",
@@ -398,9 +399,10 @@
     "stimme": "Deine Stimme: Wer passt am besten?",
     "stimmenBeschriftung_one": "{{name}}: {{count}} Stimme",
     "stimmenBeschriftung_other": "{{name}}: {{count}} Stimmen",
-    "richtigGetippt": "Für die Spitze gestimmt: {{namen}}",
-    "niemandRichtig": "Niemand hat für die Spitze gestimmt.",
+    "richtigGetippt": "Richtig getippt: {{namen}}",
+    "niemandRichtig": "Niemand hat richtig getippt.",
     "einsatzGesetzt": "{{betrag}} Chips gesetzt",
+    "einsatzZurueck": "{{betrag}} Chips gesetzt: Gleichstand, Einsatz zurück",
     "einsatzFrage": "Wie viel setzt du auf deine Wahl?",
     "abgebenMit": "Stimme für {{name}}, {{betrag}} Chips",
     "abgebenOhne": "Stimme für {{name}}, ohne Einsatz"
@@ -460,6 +462,10 @@
     "deinTipp": "Dein Tipp: {{betrag}} auf {{name}}",
     "deinStand": "Du hast {{betrag}} Chips"
   },
+  "gleichstand": {
+    "hinweis": "Gleichstand an der Spitze: {{namen}}. Kein Bonus. Wer auf einen von ihnen gesetzt hat, bekommt seinen Einsatz zurück.",
+    "zurueck": "{{betrag}} auf {{name}}: Gleichstand, Einsatz zurück"
+  },
   "glaubstDuMir": {
     "sprecherVon": "Sprecher {{nummer}} von {{anzahl}}",
     "loesungWahr": "Die Behauptung stimmt.",
@@ -508,12 +514,12 @@
     "setzenMit": "{{betrag}} Chips auf {{name}}, Fragen zeigen",
     "setzenOhne": "Ohne Wette, Fragen zeigen",
     "frageVon": "Frage {{nummer}} von {{anzahl}} · {{thema}}",
-    "hinweis": "Ein Tipp gibt die Antwort ab. Bei Gleichstand zählt die Zeit.",
+    "hinweis": "Ein Tipp gibt die Antwort ab.",
     "besteIst": "Am meisten gewusst: {{namen}}",
+    "keinBester": "Gleichstand: kein Bester",
     "keinTreffer": "Niemand hatte eine Antwort richtig.",
     "treffer": "{{anzahl}}/{{von}} richtig",
-    "sekunden": "{{zeit}} s",
-    "gesetztAuf": "{{betrag}} auf {{name}}"
+    "sekunden": "{{zeit}} s"
   },
   "kennstDuMich": {
     "rundeVon": "Runde {{nummer}} von {{anzahl}}",
@@ -583,8 +589,7 @@
     "niemand": "Niemand ist mehr drin.",
     "nochDrin": "noch drin",
     "zweiter": "als Letzter davor raus",
-    "raus": "raus",
-    "gesetztAuf": "{{betrag}} auf {{name}}"
+    "raus": "raus"
   },
   "wundertuete": {
     "tuete": "Tüte {{nummer}} von {{anzahl}}",
@@ -621,7 +626,6 @@
     "daneben": "Daneben! Der Zug ist vorbei.",
     "hoechster": "Höchster Turm",
     "zweiter": "Zweiter",
-    "gesetztAuf": "{{betrag}} auf {{name}}",
     "niemand": "Niemand hat einen Chip gestapelt.",
     "perfekt": "Perfekt!",
     "breiter": "3× Perfekt: breiter!"

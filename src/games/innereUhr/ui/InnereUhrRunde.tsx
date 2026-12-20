@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { type Siegerwette } from '@/engine/siegerwette';
+import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
 import type { SpielerId } from '@/engine/typen';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
@@ -164,15 +165,10 @@ function Ergebnis({ zustand: z, spieler, senden }: Props) {
     (a, b) => (a[1] ?? Infinity) - (b[1] ?? Infinity),
   );
   const gewinner = new Set(ergebnis.gewinner);
-  const wettText = (wette: Siegerwette | null | undefined) =>
-    wette && wette.einsatz > 0 && wette.auf
-      ? [
-          t('siegerwette.hatGesetzt', {
-            betrag: wette.einsatz,
-            name: spielerMitId(spieler, wette.auf).name,
-          }),
-        ]
-      : [];
+  const zuWette = (wette: Siegerwette | null | undefined) => {
+    const text = wettText(t, spieler, wette, ergebnis.gewinner);
+    return text ? [text] : [];
+  };
   return (
     <View style={styles.block} testID="aufloesung">
       <Schrift art="ueberschrift">
@@ -181,6 +177,7 @@ function Ergebnis({ zustand: z, spieler, senden }: Props) {
           zahl: formatiereZiel(ergebnis.zielSekunden),
         })}
       </Schrift>
+      <GleichstandHinweis vorn={ergebnis.gewinner} spieler={spieler} />
       {reihenfolge.map(([id, abweichung]) => {
         const s = spielerMitId(spieler, id);
         return (
@@ -193,7 +190,7 @@ function Ergebnis({ zustand: z, spieler, senden }: Props) {
               abweichung === null
                 ? t('partie.keineEingabe')
                 : t('innereUhr.daneben', { sekunden: formatiereSekunden(abweichung) }),
-              ...wettText(ergebnis.wetten[id]),
+              ...zuWette(ergebnis.wetten[id]),
             ].join(' · ')}
             hinten={<ChipDelta betrag={ergebnis.chips[id] ?? 0} spieler={id} />}
           />

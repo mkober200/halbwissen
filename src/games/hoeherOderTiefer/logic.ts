@@ -22,6 +22,7 @@ import {
   normalisiere,
   pruefeSiegerwette,
   type Siegerwette,
+  istGleichstand,
   werteSiegerwetten,
   zufallsWette,
 } from '../../engine/siegerwette';
@@ -246,9 +247,12 @@ function aufloesen(z: HoeherOderTieferZustand): Schrittergebnis<HoeherOderTiefer
           zweite:
             z.drin.length === 1 ? [...(z.ausgeschieden[z.ausgeschieden.length - 1] ?? [])] : [],
         };
+  // Gleichstand an der Spitze: kein Sieger, kein Bonus (DECISIONS.md).
   const bonus: Record<SpielerId, number> = {};
-  for (const id of gewinner) bonus[id] = BONUS.hoeherTieferLetzter;
-  for (const id of zweite) bonus[id] = BONUS.hoeherTieferZweiter;
+  if (!istGleichstand(gewinner)) {
+    for (const id of gewinner) bonus[id] = BONUS.hoeherTieferLetzter;
+    for (const id of zweite) bonus[id] = BONUS.hoeherTieferZweiter;
+  }
   const chips = addiere(bonus, werteSiegerwetten(z.wetten, gewinner));
   return {
     zustand: {

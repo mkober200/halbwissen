@@ -17,6 +17,7 @@ import {
   normalisiere,
   pruefeSiegerwette,
   type Siegerwette,
+  istGleichstand,
   werteSiegerwetten,
   zufallsWette,
 } from '../../engine/siegerwette';
@@ -103,8 +104,11 @@ function aufloesen(z: SchaetzWetteZustand): Schrittergebnis<SchaetzWetteZustand>
   }
   const gewinner = kleinste(abweichungen);
   const chips: Record<SpielerId, number> = {};
-  for (const id of gewinner) chips[id] = (chips[id] ?? 0) + BONUS.besteSchaetzung;
-  const mitWetten = addiere(chips, werteSiegerwetten(z.wetten, gewinner));
+  // Gleichstand: kein Sieger, kein Bonus (DECISIONS.md „Gleichstand an der Spitze: kein Sieger“).
+  if (!istGleichstand(gewinner, geklaut)) {
+    for (const id of gewinner) chips[id] = (chips[id] ?? 0) + BONUS.besteSchaetzung;
+  }
+  const mitWetten = addiere(chips, werteSiegerwetten(z.wetten, gewinner, geklaut));
   const ergebnis: FragenErgebnis = {
     frage,
     schaetzungen,

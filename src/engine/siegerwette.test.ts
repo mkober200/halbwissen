@@ -1,5 +1,7 @@
 import {
   addiere,
+  einsatzZurueck,
+  istGleichstand,
   normalisiere,
   pruefeSiegerwette,
   werteSiegerwetten,
@@ -21,7 +23,7 @@ describe('Siegerwette (DECISIONS.md)', () => {
     ).toEqual({ s1: 100, s2: -50 });
   });
 
-  it('zählt bei geteiltem Sieg jeden Tipp auf einen der Sieger als richtig', () => {
+  it('Gleichstand: Tipps auf einen der Gleichen bekommen den Einsatz zurück, andere verlieren', () => {
     expect(
       werteSiegerwetten(
         {
@@ -31,7 +33,7 @@ describe('Siegerwette (DECISIONS.md)', () => {
         },
         ['s2', 's3'],
       ),
-    ).toEqual({ s1: 200, s2: 100, s3: -60 });
+    ).toEqual({ s3: -60 });
   });
 
   it('wertet keinen Einsatz und keine Eingabe als keine Wette', () => {
@@ -123,5 +125,37 @@ describe('Bot-Einsatz', () => {
       expect(w % 10).toBe(0);
       expect(w).toBeLessThanOrEqual(300);
     }
+  });
+});
+
+describe('Gleichstand an der Spitze (DECISIONS.md)', () => {
+  it('erkennt Gleichstand nur bei mehreren vorn', () => {
+    expect(istGleichstand([])).toBe(false);
+    expect(istGleichstand(['s1'])).toBe(false);
+    expect(istGleichstand(['s1', 's2'])).toBe(true);
+  });
+
+  it('zählt einen Dieb, der den anderen Spitzenreiter beklaut hat, nicht mit', () => {
+    expect(istGleichstand(['s1', 's2'], { s1: 's2' })).toBe(false);
+    expect(istGleichstand(['s1', 's2', 's3'], { s1: 's2' })).toBe(true);
+    // Hat der Dieb jemand anderen beklaut, ist es ein echter Gleichstand.
+    expect(istGleichstand(['s1', 's2'], { s1: 's3' })).toBe(true);
+  });
+
+  it('gibt Einsätze auf einen der Gleichen zurück, alle anderen verlieren', () => {
+    const wetten = {
+      s1: { auf: 's1', einsatz: 100 },
+      s2: { auf: 's2', einsatz: 50 },
+      s3: { auf: 's3', einsatz: 80 },
+    };
+    expect(werteSiegerwetten(wetten, ['s1', 's2'])).toEqual({ s3: -80 });
+    expect(einsatzZurueck(wetten.s1, ['s1', 's2'])).toBe(true);
+    expect(einsatzZurueck(wetten.s3, ['s1', 's2'])).toBe(false);
+    expect(einsatzZurueck(wetten.s1, ['s1'])).toBe(false);
+  });
+
+  it('wertet bei geklautem Gleichstand beide Tipps als richtig', () => {
+    const wetten = { s3: { auf: 's2', einsatz: 100 } };
+    expect(werteSiegerwetten(wetten, ['s1', 's2'], { s1: 's2' })).toEqual({ s3: 100 });
   });
 });

@@ -11,6 +11,7 @@ import {
   spielerMitId,
   WeiterKnopf,
 } from '@/partie/ui/gemeinsam';
+import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { Schrift } from '@/ui/Schrift';
@@ -317,6 +318,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
       <Schrift art="ueberschrift" accessibilityRole="header">
         {kopf}
       </Schrift>
+      <GleichstandHinweis vorn={e.gewinner} spieler={spieler} />
       {reihenfolge.map((id) => {
         const s = spielerMitId(spieler, id);
         const wette = e.wetten[id];
@@ -332,14 +334,8 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
                   ? t('hoeherOderTiefer.zweiter')
                   : t('hoeherOderTiefer.raus'),
             ];
-        if (wette && wette.auf && wette.einsatz > 0) {
-          teile.push(
-            t('hoeherOderTiefer.gesetztAuf', {
-              betrag: wette.einsatz,
-              name: spielerMitId(spieler, wette.auf).name,
-            }),
-          );
-        }
+        const zuWette = wettText(t, spieler, wette, e.gewinner);
+        if (zuWette) teile.push(zuWette);
         return (
           <SpielerZeile
             key={id}

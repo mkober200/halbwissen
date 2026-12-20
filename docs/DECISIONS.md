@@ -1024,3 +1024,23 @@ Format pro Eintrag:
     - 1. Chips auf den setzen, der am höchsten baut. 2. Ein Chip gleitet hin und her. Tipp, um ihn auf deinen Turm fallen zu lassen. 3. Was übersteht, fällt ab. 3× perfekt macht ihn breiter, je höher, desto schneller.
     - Chips: Höchster Turm +150, Zweiter +50. Wetten: richtig doppelt, falsch weg.
 - **Begründung:** Wunsch des Nutzers.
+
+## 2026-12-20 · Gleichstand an der Spitze: kein Sieger
+
+- **Betrifft:** Siegerwette (alle Spiele mit „Wer gewinnt?“-Wette), „Fachgebiet“, „Wer von uns …?: Stimme ist der Tipp“, Chipturm, Höher oder tiefer
+- **Entscheidung:**
+  - Liegen am Ende einer Runde (bzw. einer Frage oder eines Durchgangs) mehrere gleichauf an der Spitze, gibt es keinen Sieger. Der Bonus für Platz 1 entfällt für alle.
+  - Wetten darauf, wer gewinnt: Wer auf einen der Gleichen gesetzt hat, bekommt seinen Einsatz zurück (keine Änderung). Wer auf jemand anderen gesetzt hat, verliert den Einsatz.
+  - Gilt für: Schätz & Wette (beste Schätzung +150), Innere Uhr (Bester +150 pro Durchgang), Fachgebiet (der Beste +100; die Zeit entscheidet nicht mehr, „+50 pro richtiger Antwort“ bleibt), Wer von uns …? (Stimme für die Spitze +50 entfällt, wenn sich mehrere die meisten Stimmen teilen), Chipturm (Höchster +150; Zweiter +50 entfällt dann auch), Höher oder tiefer (längste Serie +300 und zweitlängste +100 bzw. Lobby: wer am längsten drin bleibt).
+  - Ausnahme Joker „Antwort klauen“: Liegt ein Dieb nur deshalb gleichauf, weil er die Antwort eines anderen Spitzenreiters übernommen hat, zählt das nicht als Gleichstand. Beide bekommen den Bonus, Wetten auf beide sind richtig. Sonst wäre der Joker gerade dann wertlos, wenn er klappt.
+  - Auflösung: Bei Gleichstand steht „Gleichstand an der Spitze: Mia, Ben. Kein Bonus. Wer auf einen von ihnen gesetzt hat, bekommt seinen Einsatz zurück.“ Bei der eigenen Wette steht „100 auf Mia: Gleichstand, Einsatz zurück“. Bei Wer von uns …? heißt die Zeile jetzt „Richtig getippt: …“ statt „Für die Spitze gestimmt: …“.
+  - Anleitung, Abschnitt „Chips und Einsätze“: neuer Absatz zum Gleichstand.
+  - Spielkarte „Fachgebiet“:
+    - Prinzip: Wer kennt sich mit dem Thema am besten aus?
+    - 1. Thema lesen, Chips auf den setzen, der am meisten weiß. 2. Geheim die Fragen beantworten, je 4 Antworten. 3. Bei Gleichstand an der Spitze gibt es keinen Besten.
+    - Chips: Pro richtiger Antwort +50, der Beste +100. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Wer von uns …?“:
+    - Prinzip: Wer aus der Runde passt am besten?
+    - 1. Frage lesen. 2. Stimm geheim für jemanden und setz Chips auf deine Wahl. 3. Wer die meisten Stimmen bekommt, liegt vorn.
+    - Chips: Richtig getippt +50. Wetten: richtig doppelt, falsch weg.
+- **Begründung:** Wunsch des Nutzers: Bei Gleichstand soll es keinen Gewinner geben und die Einsätze sollen zurückgehen, wenn man auf einen der Gleichen getippt hat; wer völlig daneben lag, verliert.

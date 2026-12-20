@@ -72,23 +72,16 @@ describe('Fachgebiet (DECISIONS.md)', () => {
     expect(chips).toEqual({ s1: 3 * 50 + 100, s2: 2 * 50 });
   });
 
-  it('lässt bei gleich vielen Treffern den Schnelleren gewinnen', () => {
+  it('gibt bei gleich vielen Treffern an der Spitze keinen Bonus, egal wie schnell', () => {
     const { zustand, chips } = spieleRunde(fachgebiet, start(), spieler, [
-      ...zug('s1', [0, 1, 3], 4000),
-      ...zug('s2', [0, 3, 2], 2500),
-      ...zug('s3', [3, 3, 3], 100),
-    ]);
-    expect(zustand.ergebnis?.beste).toEqual(['s2']);
-    expect(chips).toEqual({ s1: 100, s2: 100 + 100 });
-  });
-
-  it('teilt sich den Bonus bei gleichen Treffern und gleicher Zeit', () => {
-    const { zustand } = spieleRunde(fachgebiet, start(), spieler, [
-      ...zug('s1', [0, 1, 3], 2000),
-      ...zug('s2', [0, 3, 2], 2000),
+      ...zug('s1', [0, 1, 3], 4000, 's1', 100),
+      ...zug('s2', [0, 3, 2], 2500, 's3', 100),
       ...zug('s3', [3, 3, 3], 100),
     ]);
     expect(zustand.ergebnis?.beste.sort()).toEqual(['s1', 's2']);
+    // Je 2 Treffer +100, kein Bester. s1 hat auf einen der beiden gesetzt: Einsatz zurück.
+    // s2 hat auf s3 gesetzt: Einsatz weg.
+    expect(chips).toEqual({ s1: 100, s2: 100 - 100 });
   });
 
   it('hat ohne einen einzigen Treffer keinen Besten', () => {

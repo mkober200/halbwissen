@@ -2,14 +2,10 @@
  * Fachgebiet (DECISIONS.md, ersetzt Wahr oder Unsinn): Zuerst sehen alle nur das Thema. Jeder
  * setzt geheim 0–300 Chips darauf, wer die meisten Fragen richtig beantwortet (Siegerwette),
  * und beantwortet danach dieselben 3 Fragen mit je 4 Antworten. Pro richtiger Antwort +50,
- * der Beste +100; bei gleich vielen Treffern gewinnt, wer insgesamt schneller war.
+ * der Beste +100; bei gleich vielen Treffern an der Spitze gibt es keinen Besten (DECISIONS.md
+ * „Gleichstand an der Spitze: kein Sieger“).
  */
-import {
-  kleinste,
-  type Minispiel,
-  type Schritt,
-  type Schrittergebnis,
-} from '../../engine/minispiel';
+import { type Minispiel, type Schritt, type Schrittergebnis } from '../../engine/minispiel';
 import { mitGeklautem } from '../../engine/joker';
 import { BONUS } from '../../engine/scoring';
 import {
@@ -18,6 +14,7 @@ import {
   normalisiere,
   pruefeSiegerwette,
   type Siegerwette,
+  istGleichstand,
   werteSiegerwetten,
   zufallsWette,
 } from '../../engine/siegerwette';
@@ -102,18 +99,19 @@ function aufloesen(z: FachgebietZustand): Schrittergebnis<FachgebietZustand> {
     zeitMs[id] = antworten.reduce((summe, a) => summe + a.zeitMs, 0);
     gewaehlt[id] = antworten.map((a) => a.wahl);
   }
+  // Alle mit den meisten Treffern sind vorn. Die Zeit entscheidet nicht mehr: Bei Gleichstand
+  // gibt es keinen Besten und keinen Bonus (DECISIONS.md „Gleichstand an der Spitze: kein Sieger“).
   const meiste = Math.max(0, ...Object.values(treffer));
-  const vorn = Object.fromEntries(
-    Object.entries(zeitMs).filter(([id]) => meiste > 0 && treffer[id] === meiste),
-  );
-  const beste = kleinste(vorn);
+  const beste = meiste > 0 ? z.teilnehmer.filter((id) => treffer[id] === meiste) : [];
+  const gleichstand = istGleichstand(beste, geklaut);
   const bonus: Record<SpielerId, number> = {};
   for (const [id, anzahl] of Object.entries(treffer)) {
     const betrag =
-      anzahl * BONUS.fachgebietRichtig + (beste.includes(id) ? BONUS.fachgebietBester : 0);
+      anzahl * BONUS.fachgebietRichtig +
+      (!gleichstand && beste.includes(id) ? BONUS.fachgebietBester : 0);
     if (betrag > 0) bonus[id] = betrag;
   }
-  const chips = addiere(bonus, werteSiegerwetten(z.wetten, beste));
+  const chips = addiere(bonus, werteSiegerwetten(z.wetten, beste, geklaut));
   const ergebnis: FachgebietErgebnis = {
     treffer,
     zeitMs,

@@ -1,8 +1,10 @@
 /**
  * Siegerwette (DECISIONS.md): Jeder tippt geheim, wer die Runde gewinnt, und setzt 0 bis 300
  * Chips darauf. Abgerechnet wird doppelt oder nichts (`werteWetten` in scoring.ts): Richtig
- * getippt bringt +Einsatz, falsch getippt kostet den Einsatz. Teilen sich mehrere den Sieg, ist
- * ein Tipp auf jeden von ihnen richtig.
+ * getippt bringt +Einsatz, falsch getippt kostet den Einsatz. Gleichstand an der Spitze
+ * (DECISIONS.md „Gleichstand an der Spitze: kein Sieger“): Es gibt keinen Sieger. Wer auf einen
+ * der Gleichen gesetzt hat, bekommt seinen Einsatz zurück; wer auf jemand anderen gesetzt hat,
+ * verliert ihn.
  */
 import { pruefeEinsatz, WETT_MAX, WETT_SCHRITT, werteWetten } from './scoring';
 import type { ChipAenderung, SpielerId } from './typen';
@@ -30,14 +32,50 @@ export function normalisiere(wette: Siegerwette): Siegerwette {
   return wette.einsatz > 0 ? wette : KEINE_WETTE;
 }
 
-/** Chipänderung aus allen Wetten einer Runde. */
+/**
+ * Gleichstand an der Spitze: mehr als einer vorn. Dann gibt es keinen Sieger und keinen Bonus.
+ * Ausnahme Joker „Antwort klauen“ (`geklaut`: Dieb → Gegner): Ein Dieb, der mit der Antwort eines
+ * anderen Spitzenreiters vorn liegt, zählt nicht mit. Dann gewinnen beide, sonst wäre der Joker
+ * wertlos.
+ */
+export function istGleichstand(
+  vorn: readonly SpielerId[],
+  geklaut?: Readonly<Record<SpielerId, SpielerId>>,
+): boolean {
+  const eigene = vorn.filter((id) => {
+    const opfer = geklaut?.[id];
+    return !(opfer && vorn.includes(opfer));
+  });
+  return eigene.length > 1;
+}
+
+/** Bekommt diese Wette bei Gleichstand ihren Einsatz zurück? */
+export function einsatzZurueck(
+  wette: Siegerwette | null | undefined,
+  vorn: readonly SpielerId[],
+  geklaut?: Readonly<Record<SpielerId, SpielerId>>,
+): boolean {
+  return (
+    istGleichstand(vorn, geklaut) &&
+    !!wette &&
+    wette.einsatz > 0 &&
+    !!wette.auf &&
+    vorn.includes(wette.auf)
+  );
+}
+
+/**
+ * Chipänderung aus allen Wetten einer Runde. `vorn` sind alle an der Spitze: genau einer = Sieger,
+ * mehrere = Gleichstand (Tipps auf sie: Einsatz zurück), keiner = alle Tipps falsch.
+ */
 export function werteSiegerwetten(
   wetten: Readonly<Record<SpielerId, Siegerwette | null | undefined>>,
-  gewinner: readonly SpielerId[],
+  vorn: readonly SpielerId[],
+  geklaut?: Readonly<Record<SpielerId, SpielerId>>,
 ): ChipAenderung {
   const eintraege = Object.entries(wetten).flatMap(([id, wette]) =>
-    wette && wette.einsatz > 0 && wette.auf !== null
-      ? [{ spieler: id, einsatz: wette.einsatz, richtig: gewinner.includes(wette.auf) }]
+    wette && wette.einsatz > 0 && wette.auf !== null && !einsatzZurueck(wette, vorn, geklaut)
+      ? [{ spieler: id, einsatz: wette.einsatz, richtig: vorn.includes(wette.auf) }]
       : [],
   );
   return werteWetten(eintraege);

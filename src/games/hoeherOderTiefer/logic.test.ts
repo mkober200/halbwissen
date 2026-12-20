@@ -151,7 +151,7 @@ describe('Höher oder tiefer (SPEC 6.3)', () => {
     expect(hot.fertig(ok(hot.reduce(zustand, weiter, kontext(spieler))).zustand)).toBe(true);
   });
 
-  it('nach einer vollen Serie ist der Nächste dran; gleich lange Serien bekommen alle +300', () => {
+  it('nach einer vollen Serie ist der Nächste dran; gleich lange Serien vorn: kein Bonus', () => {
     const spieler = spielerListe(3);
     const { zustand, chips } = spieleRunde(hot, start(), spieler, [
       ...ohneWetten(3),
@@ -162,7 +162,8 @@ describe('Höher oder tiefer (SPEC 6.3)', () => {
     ]);
     expect(zustand.schritt).toBe('aufloesung');
     expect(zustand.ergebnis).toMatchObject({ gewinner: ['s1', 's3'], zweite: [] });
-    expect(chips).toEqual({ s1: 300, s3: 300 });
+    // Gleichstand an der Spitze: kein Sieger, kein Bonus (DECISIONS.md).
+    expect(chips).toEqual({});
     expect(zustand.zuege).toHaveLength(2 * SERIE_MAX + 1);
   });
 
@@ -245,7 +246,7 @@ describe('Höher oder tiefer (SPEC 6.3)', () => {
     const { zustand, chips } = spieleRunde(hot, start(3, 'lobby'), spieler, aktionen);
     expect(zustand.schritt).toBe('aufloesung');
     expect(zustand.zuege).toHaveLength(10);
-    expect(chips).toEqual({ s1: 300, s2: 300, s3: 300 });
+    expect(chips).toEqual({});
   });
 
   it('endet, wenn die Vergleiche ausgehen', () => {

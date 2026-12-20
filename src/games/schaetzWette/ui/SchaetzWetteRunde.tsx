@@ -15,6 +15,7 @@ import {
   useKurzerBildschirm,
   WeiterKnopf,
 } from '@/partie/ui/gemeinsam';
+import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import {
@@ -124,6 +125,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
           </Schrift>
         ) : null}
       </View>
+      <GleichstandHinweis vorn={ergebnis.gewinner} spieler={spieler} geklaut={ergebnis.geklaut} />
       <Schrift art="textFett">{t('schaetzWette.alleSchaetzungen')}</Schrift>
       {reihenfolge.map((id) => {
         const s = spielerMitId(spieler, id);
@@ -134,14 +136,8 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
         ];
         const opfer = ergebnis.geklaut?.[id];
         if (opfer) teile.push(t('joker.geklautVon', { name: spielerMitId(spieler, opfer).name }));
-        if (wette && wette.einsatz > 0 && wette.auf) {
-          teile.push(
-            t('siegerwette.hatGesetzt', {
-              betrag: wette.einsatz,
-              name: spielerMitId(spieler, wette.auf).name,
-            }),
-          );
-        }
+        const zuWette = wettText(t, spieler, wette, ergebnis.gewinner, ergebnis.geklaut);
+        if (zuWette) teile.push(zuWette);
         return (
           <SpielerZeile
             key={id}

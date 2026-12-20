@@ -19,6 +19,7 @@ import {
   WeiterKnopf,
 } from '@/partie/ui/gemeinsam';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
+import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { Avatar } from '@/ui/Avatar';
 import { CHIP_FARBEN, ChipSeite } from '@/ui/ChipSeite';
@@ -529,19 +530,14 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
       <Schrift art="ueberschrift" accessibilityRole="header">
         {e.erste.length === 0 ? t('chipturm.niemand') : `${t('chipturm.hoechster')}: ${namen}`}
       </Schrift>
+      <GleichstandHinweis vorn={e.erste} spieler={spieler} />
       {reihenfolge.map((id) => {
         const s = spielerMitId(spieler, id);
         const wette = e.wetten[id];
         const teile = [t('chipturm.hoehe', { count: e.hoehen[id] ?? 0 })];
         if (e.zweite.includes(id)) teile.push(t('chipturm.zweiter'));
-        if (wette && wette.auf && wette.einsatz > 0) {
-          teile.push(
-            t('chipturm.gesetztAuf', {
-              betrag: wette.einsatz,
-              name: spielerMitId(spieler, wette.auf).name,
-            }),
-          );
-        }
+        const zuWette = wettText(t, spieler, wette, e.erste);
+        if (zuWette) teile.push(zuWette);
         return (
           <SpielerZeile
             key={id}

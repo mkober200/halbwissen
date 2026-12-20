@@ -19,6 +19,8 @@ import {
 } from '@/partie/ui/gemeinsam';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
+import { GleichstandHinweis } from '@/partie/ui/Gleichstand';
+import { istGleichstand } from '@/engine/siegerwette';
 import { werVonUns, type WerVonUnsAktion, type WerVonUnsZustand } from '../logic';
 
 type Props = RundenProps<WerVonUnsZustand, WerVonUnsAktion>;
@@ -90,6 +92,7 @@ function Balken({ zustand: z, spieler, senden }: Props) {
   const reihenfolge = Object.entries(ergebnis.stimmenProPerson).sort((a, b) => b[1] - a[1]);
   const spitze = new Set(ergebnis.spitze);
   const richtig = ergebnis.richtigGetippt.map((id) => spielerMitId(spieler, id).name);
+  const gleichstand = istGleichstand(ergebnis.spitze);
 
   return (
     <View style={[styles.block, eng && styles.blockEng]} testID="aufloesung">
@@ -128,23 +131,38 @@ function Balken({ zustand: z, spieler, senden }: Props) {
           </View>
         );
       })}
-      <Schrift testID="richtig-getippt">
-        {richtig.length > 0
-          ? t('werVonUns.richtigGetippt', { namen: richtig.join(', ') })
-          : t('werVonUns.niemandRichtig')}
-      </Schrift>
-      {/* Chips pro Person; die Stimmen selbst bleiben geheim, nur Tipp und Einsatz stehen hier. */}
+      {gleichstand ? (
+        <GleichstandHinweis vorn={ergebnis.spitze} spieler={spieler} />
+      ) : (
+        <Schrift testID="richtig-getippt">
+          {richtig.length > 0
+            ? t('werVonUns.richtigGetippt', { namen: richtig.join(', ') })
+            : t('werVonUns.niemandRichtig')}
+        </Schrift>
+      )}
+      {/* Chips pro Person; die Stimmen selbst bleiben geheim, nur Tipp und Einsatz stehen hier.
+          Bei Gleichstand stehen auch die da, die ihren Einsatz zurückbekommen. */}
       {z.teilnehmer
-        .filter((id) => (ergebnis.chips[id] ?? 0) !== 0)
+        .filter(
+          (id) =>
+            (ergebnis.chips[id] ?? 0) !== 0 || (gleichstand && (ergebnis.einsaetze[id] ?? 0) > 0),
+        )
         .map((id) => {
           const s = spielerMitId(spieler, id);
           const einsatz = ergebnis.einsaetze[id] ?? 0;
+          const zurueck = gleichstand && einsatz > 0 && (ergebnis.chips[id] ?? 0) === 0;
           return (
             <SpielerZeile
               key={`chips-${id}`}
               name={s.name}
               avatar={s.avatar}
-              zusatz={einsatz > 0 ? t('werVonUns.einsatzGesetzt', { betrag: einsatz }) : undefined}
+              zusatz={
+                einsatz > 0
+                  ? t(zurueck ? 'werVonUns.einsatzZurueck' : 'werVonUns.einsatzGesetzt', {
+                      betrag: einsatz,
+                    })
+                  : undefined
+              }
               hinten={<ChipDelta betrag={ergebnis.chips[id] ?? 0} spieler={id} />}
             />
           );

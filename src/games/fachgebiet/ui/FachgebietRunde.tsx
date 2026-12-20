@@ -15,6 +15,8 @@ import {
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { AntwortOption, RueckmeldungZeile, useRueckmeldung } from '@/partie/ui/Rueckmeldung';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
+import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
+import { istGleichstand } from '@/engine/siegerwette';
 import { Schrift } from '@/ui/Schrift';
 import { abstand } from '@/ui/tokens';
 import { formatiereSekunden } from '@/ui/zahlen';
@@ -191,7 +193,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const e = z.ergebnis;
   if (!e || !z.thema) return null;
   const fragen = z.thema.fragen.slice(0, z.anzahl);
-  // Die Besten zuerst: mehr Treffer, dann weniger Zeit.
+  // Die Besten zuerst: mehr Treffer, bei gleich vielen die Schnelleren (nur zur Anzeige).
   const reihenfolge = Object.keys(e.treffer).sort(
     (a, b) => (e.treffer[b] ?? 0) - (e.treffer[a] ?? 0) || (e.zeitMs[a] ?? 0) - (e.zeitMs[b] ?? 0),
   );
@@ -203,10 +205,13 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
           {z.thema.thema}
         </Schrift>
         <Schrift art="ueberschrift" accessibilityRole="header">
-          {beste.length > 0
-            ? t('fachgebiet.besteIst', { namen: beste.join(', ') })
-            : t('fachgebiet.keinTreffer')}
+          {beste.length === 0
+            ? t('fachgebiet.keinTreffer')
+            : istGleichstand(e.beste, e.geklaut)
+              ? t('fachgebiet.keinBester')
+              : t('fachgebiet.besteIst', { namen: beste.join(', ') })}
         </Schrift>
+        <GleichstandHinweis vorn={e.beste} spieler={spieler} geklaut={e.geklaut} />
       </View>
       <View style={styles.loesungen}>
         {fragen.map((f, i) => (
@@ -227,14 +232,8 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
         ];
         const opfer = e.geklaut?.[id];
         if (opfer) teile.push(t('joker.geklautVon', { name: spielerMitId(spieler, opfer).name }));
-        if (wette && wette.auf && wette.einsatz > 0) {
-          teile.push(
-            t('fachgebiet.gesetztAuf', {
-              betrag: wette.einsatz,
-              name: spielerMitId(spieler, wette.auf).name,
-            }),
-          );
-        }
+        const zuWette = wettText(t, spieler, wette, e.beste, e.geklaut);
+        if (zuWette) teile.push(zuWette);
         return (
           <SpielerZeile
             key={id}

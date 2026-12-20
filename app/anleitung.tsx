@@ -19,7 +19,15 @@ const ABSCHNITTE = [
     id: 'ablauf',
     absaetze: ['anleitung.ablauf.p1', 'anleitung.ablauf.p2', 'anleitung.ablauf.p3'],
   },
-  { id: 'chips', absaetze: ['anleitung.chips.p1', 'anleitung.chips.p2', 'anleitung.chips.p3'] },
+  {
+    id: 'chips',
+    absaetze: [
+      'anleitung.chips.p1',
+      'anleitung.chips.p2',
+      'anleitung.chips.p3',
+      'anleitung.chips.p4',
+    ],
+  },
   { id: 'joker', absaetze: ['anleitung.joker.p1', 'anleitung.joker.p2'] },
   { id: 'finale', absaetze: ['anleitung.finale.p1', 'anleitung.finale.p2'] },
   { id: 'ende', absaetze: ['anleitung.ende.p1', 'anleitung.ende.p2'] },

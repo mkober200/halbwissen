@@ -49,7 +49,8 @@ describe('Innere Uhr (SPEC 6.16 mit Siegerwette)', () => {
       abweichungen: { s1: 40, s2: 100, s3: 2000 },
     });
     expect(zustand.ergebnisse[1]?.gewinner).toEqual(['s2', 's3']);
-    expect(chips).toEqual({ s1: 150, s2: 150, s3: 150 });
+    // Gleichstand an der Spitze im zweiten Durchgang: kein Bonus.
+    expect(chips).toEqual({ s1: 150 });
   });
 
   it('wählt verschiedene Zielzeiten von 5 bis höchstens 20 Sekunden, ganze und krumme', () => {

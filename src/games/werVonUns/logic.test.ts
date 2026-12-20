@@ -59,14 +59,16 @@ describe('Wer von uns …? (SPEC 6.11)', () => {
     expect(grund(100)).toBeNull();
   });
 
-  it('zählt bei Gleichstand an der Spitze jeden Gleichplatzierten als richtig', () => {
-    const { chips } = spieleRunde(werVonUns, start(), spieler, [
-      abgabe('s1', 's1'),
+  it('gibt bei Gleichstand an der Spitze niemandem den Tipp-Bonus', () => {
+    const { zustand, chips } = spieleRunde(werVonUns, start(), spieler, [
+      abgabe('s1', 's1', 100),
       abgabe('s2', 's2'),
       abgabe('s3', 's1'),
       abgabe('s4', 's2'),
     ]);
-    expect(chips).toEqual({ s1: 50, s2: 50, s3: 50, s4: 50 });
+    expect(zustand.ergebnisse[0]?.richtigGetippt).toEqual([]);
+    // s1 hat 100 auf einen der Gleichen gesetzt: Einsatz zurück, also keine Änderung.
+    expect(chips).toEqual({});
   });
 
   it('erlaubt die Stimme für sich selbst, aber nicht für Fremde', () => {

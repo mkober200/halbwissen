@@ -18,6 +18,7 @@ import {
   normalisiere,
   pruefeSiegerwette,
   type Siegerwette,
+  istGleichstand,
   werteSiegerwetten,
   zufallsWette,
 } from '../../engine/siegerwette';
@@ -95,7 +96,10 @@ function aufloesen(z: InnereUhrZustand): Schrittergebnis<InnereUhrZustand> {
     }
   }
   const gewinner = kleinste(gueltig);
-  const bonus = Object.fromEntries(gewinner.map((id) => [id, BONUS.innereUhrBester]));
+  // Gleichstand: kein Sieger, kein Bonus (DECISIONS.md „Gleichstand an der Spitze: kein Sieger“).
+  const bonus = istGleichstand(gewinner)
+    ? {}
+    : Object.fromEntries(gewinner.map((id) => [id, BONUS.innereUhrBester]));
   const chips = addiere(bonus, werteSiegerwetten(z.wetten, gewinner));
   const ergebnis = { zielSekunden: ziel, abweichungen, gewinner, wetten: z.wetten, chips };
   return {

@@ -14,6 +14,7 @@ import { BONUS } from '../../engine/scoring';
 import {
   addiere,
   pruefeSiegerwette,
+  istGleichstand,
   werteSiegerwetten,
   zufallsWette,
 } from '../../engine/siegerwette';
@@ -74,10 +75,14 @@ function aufloesen(z: WerVonUnsZustand): Schrittergebnis<WerVonUnsZustand> {
   const spitze = Object.values(stimmenProPerson).some((n) => n > 0)
     ? groesste(stimmenProPerson)
     : [];
-  const richtigGetippt = z.teilnehmer.filter((id) => {
-    const abgabe = z.abgaben[id];
-    return abgabe ? spitze.includes(abgabe.stimme) : false;
-  });
+  // Gleichstand an der Spitze: niemand hat richtig getippt, kein Bonus; Einsätze auf die Gleichen
+  // gehen zurück (DECISIONS.md „Gleichstand an der Spitze: kein Sieger“).
+  const richtigGetippt = istGleichstand(spitze)
+    ? []
+    : z.teilnehmer.filter((id) => {
+        const abgabe = z.abgaben[id];
+        return abgabe ? spitze.includes(abgabe.stimme) : false;
+      });
   const bonus = Object.fromEntries(richtigGetippt.map((id) => [id, BONUS.richtigerTipp]));
   const wetten = Object.fromEntries(
     Object.entries(z.abgaben).map(([id, a]) => [

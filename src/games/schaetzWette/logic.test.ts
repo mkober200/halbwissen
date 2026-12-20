@@ -48,15 +48,15 @@ describe('Schätz & Wette (SPEC 6.1 mit Siegerwette)', () => {
     expect(chips).toEqual({ s1: 150 + 200, s2: 100, s3: -150 });
   });
 
-  it('lässt bei gleicher Abweichung alle Gewinner sein', () => {
+  it('Gleichstand: kein Bonus, Tipp auf einen der Gleichen bekommt den Einsatz zurück', () => {
     const { zustand, chips } = spiele([
       ...zug('s1', 90),
       ...zug('s2', 110),
       ...zug('s3', 0, 's2', 50),
     ]);
     expect(zustand.ergebnisse[0]?.gewinner).toEqual(['s1', 's2']);
-    // s3 lag mit der Wette auf s2 richtig: +50.
-    expect(chips).toEqual({ s1: 150, s2: 150, s3: 50 });
+    // Kein Sieger: kein +150, s3 bekommt seine 50 zurück.
+    expect(chips).toEqual({});
   });
 
   it('wettet vor der eigenen Schätzung, im selben geheimen Zug', () => {

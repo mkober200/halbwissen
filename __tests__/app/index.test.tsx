@@ -165,4 +165,3 @@ describe('Partie fortsetzen? (SPEC 18)', () => {
     expect(screen.queryByText('Partie fortsetzen?')).toBeNull();
   });
 });
-
