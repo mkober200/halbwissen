@@ -35,6 +35,7 @@ Lies vor jeder Aufgabe die betroffenen Abschnitte. Offene Entscheidungen stehen 
 - Nichts erfinden, was nicht in der SPEC steht. Bei Unklarheit fragen und in DECISIONS.md festhalten.
 - Keine geheimen Schlüssel in Code oder Git. Nur .env (in .gitignore).
 - Der Nutzer programmiert nicht selbst: Befehle, die er ausführen muss, Schritt für Schritt auf Deutsch erklären.
+- Vor jeder Aufgabe in einer Zeile empfehlen, welches Modell (Haiku, Sonnet, Opus oder Fable) und welche Stufe (low, medium, high, xhigh, max) dafür ideal ist, und sagen, ob das laufende Modell passt. Umstellen kann nur der Nutzer.
 
 ## Befehle
 - npm run check – Typprüfung, Lint, Tests (inkl. Simulation mit 100 Partien), Inhaltsprüfung, Dubletten-Prüfung, Kontrast-Prüfung
