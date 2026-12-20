@@ -127,7 +127,8 @@ function DuellAnsicht({
 }: Props & { duell: Duell; entschieden: boolean; onEntschieden: () => void }) {
   const { t } = useTranslation();
   const haptik = useHaptik();
-  const [phase, setPhase] = useState<Phase>('bereit');
+  // Nach dem Fortsetzen einer Partie kann das Duell schon entschieden sein.
+  const [phase, setPhase] = useState<Phase>(entschieden ? 'ergebnis' : 'bereit');
   const signalUm = useRef(0);
   const gemeldet = useRef(false);
   const nummer = duell.durchgaenge.length;
@@ -276,6 +277,8 @@ function Haelfte({
       accessibilityLabel={t('reaktion.haelfte', { name })}
       accessibilityHint={t('reaktion.tippenHinweis')}
       accessibilityLiveRegion="assertive"
+      // Ohne Verzögerung, damit die gemessene Zeit stimmt.
+      delayPressIn={0}
       onPressIn={onTippen}
       style={[
         styles.haelfte,

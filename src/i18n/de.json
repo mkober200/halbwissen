@@ -641,7 +641,7 @@
     "warten": "Warten …",
     "jetzt": "JETZT!",
     "gewonnen": "Gewonnen!",
-    "gewonnenZeit": "Gewonnen! {{ms}} ms",
+    "gewonnenZeit": "Gewonnen!\n{{ms}} ms",
     "zuFrueh": "Zu früh!",
     "zuLangsam": "Zu langsam!",
     "keiner": "Keiner. Noch mal!",
