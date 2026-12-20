@@ -927,3 +927,13 @@ Format pro Eintrag:
 - **Betrifft:** DECISIONS „Fachgebiet“, SPEC 4.8
 - **Entscheidung:** Nach jedem Tipp bleibt die Frage 1,2 Sekunden stehen: Die richtige Antwort bekommt einen dicken grünen Rand und „Richtige Antwort“, ein falscher Tipp einen roten Rand und „Dein Tipp“, darunter „Richtig!“ oder „Leider falsch.“. Erst danach kommt die nächste Frage bzw. die Weitergabe. Die Zeit für die Wertung wird beim Tippen gemessen, der Timer steht während der Rückmeldung. Wer zu langsam ist, sieht keine Rückmeldung.
 - **Begründung:** Wunsch des Nutzers: Man soll gleich sehen, ob man richtig lag. Da jeder die Fragen allein sieht und das Handy danach verdeckt weitergibt, verrät das den anderen nichts.
+
+## 2026-12-20 · Innere Uhr: Wette nur auf sich selbst
+
+- **Betrifft:** DECISIONS „Siegerwette: erst setzen, dann die eigene Aufgabe“, Spielkarte „Innere Uhr“
+- **Entscheidung:** Bei Innere Uhr setzt man nur noch darauf, dass man selbst am genauesten stoppt. Es gibt keine Namenswahl mehr, nur den Einsatz von 0 bis 300 („Wie viel setzt du darauf, dass du am genauesten stoppst?“, Knopf „100 Chips auf mich“ bzw. „Ohne Wette weiter“). Eine Wette auf jemand anderen lehnt die Engine ab. Doppelt oder nichts wie bisher; wer keine Zeit gemessen hat, verliert den Einsatz.
+  - Spielkarte „Innere Uhr“:
+    - Prinzip: Stopp genau nach der genannten Zeit, ohne Uhr.
+    - 1. Zielzeit lesen, Chips darauf setzen, dass du am genauesten stoppst. 2. Start tippen, die Uhr verschwindet. 3. Stopp tippen, wenn die Zeit um ist.
+    - Chips: Am nächsten dran +150. Wette nur auf dich selbst: richtig doppelt, falsch weg.
+- **Begründung:** Wunsch des Nutzers: Wer auf einen anderen setzt, könnte absichtlich schlecht stoppen.

@@ -78,14 +78,14 @@ describe('Innere Uhr (SPEC 6.16 mit Siegerwette)', () => {
     expect(innereUhr.reduce(gewettet, miss('s1', 9_000), k).ok).toBe(true);
   });
 
-  it('zahlt Wetten auf den Genauesten doppelt, zusätzlich zu den +150', () => {
+  it('zahlt die Wette auf sich selbst doppelt, zusätzlich zu den +150', () => {
     const { zustand, chips } = spieleRunde(innereUhr, start(), spieler, [
       ...zug('s1', 10_040, 's1', 200),
-      ...zug('s2', 9_900, 's3', 100),
-      ...zug('s3', 12_000, 's1', 50),
+      ...zug('s2', 9_900, 's2', 100),
+      ...zug('s3', 12_000),
     ]);
-    // s1 und s3 lagen richtig: +200 und +50. s2 verliert 100.
-    expect(chips).toEqual({ s1: 150 + 200, s2: -100, s3: 50 });
+    // s1 lag richtig: +200. s2 verliert 100.
+    expect(chips).toEqual({ s1: 150 + 200, s2: -100 });
     expect(innereUhr.statistik(zustand)).toMatchObject({
       s1: { skillSiege: 1, einsatzSumme: 200 },
     });
@@ -98,21 +98,32 @@ describe('Innere Uhr (SPEC 6.16 mit Siegerwette)', () => {
       ok: false,
       grund: 'nicht-offen',
     });
-    const gewettet = spieleRunde(innereUhr, start(), spieler, [wette('s1', 's2', 150)]).zustand;
+    const gewettet = spieleRunde(innereUhr, start(), spieler, [wette('s1', 's1', 150)]).zustand;
     expect(innereUhr.schritt(gewettet)).toMatchObject({ name: 'messen', geheim: true });
-    expect(innereUhr.reduce(gewettet, wette('s1', 's3', 50), k).ok).toBe(false);
+    expect(innereUhr.reduce(gewettet, wette('s1', 's1', 50), k).ok).toBe(false);
     expect(JSON.stringify(innereUhr.oeffentlich(gewettet))).not.toContain('150');
-    expect(innereUhr.privat(gewettet, 's1')).toEqual({ eigeneWette: { auf: 's2', einsatz: 150 } });
+    expect(innereUhr.privat(gewettet, 's1')).toEqual({ eigeneWette: { auf: 's1', einsatz: 150 } });
+  });
+
+  it('erlaubt die Wette nur auf sich selbst, damit niemand absichtlich schlecht stoppt', () => {
+    const k = { spieler, chips: { s1: 1000, s2: 1000, s3: 1000 } };
+    expect(innereUhr.reduce(start(), wette('s1', 's2', 100), k)).toEqual({
+      ok: false,
+      grund: 'nur-auf-sich-selbst',
+    });
+    expect(innereUhr.reduce(start(), wette('s1', 's1', 100), k).ok).toBe(true);
+    expect(innereUhr.reduce(start(), wette('s1', null, 0), k).ok).toBe(true);
   });
 
   it('behält die Wette, wenn die Zeit beim Messen abläuft', () => {
     const { chips } = spieleRunde(innereUhr, start(), spieler, [
-      wette('s1', 's2', 100),
+      wette('s1', 's1', 100),
       { typ: 'zeitAbgelaufen', spieler: 's1' },
       ...zug('s2', 10_000),
-      ...zug('s3', 5_000, 's1', 50),
+      ...zug('s3', 5_000, 's3', 50),
     ]);
-    expect(chips).toEqual({ s1: 100, s2: 150, s3: -50 });
+    // Ohne Messung kann s1 nicht gewinnen: Einsatz weg.
+    expect(chips).toEqual({ s1: -100, s2: 150, s3: -50 });
   });
 
   it('spielt 2 Durchgänge, im Ein-Handy-Modus ab 9 Spielern 1', () => {

@@ -165,10 +165,10 @@
     "innereUhr": {
       "name": "Innere Uhr",
       "prinzip": "Stopp genau nach der genannten Zeit, ohne Uhr.",
-      "schritt1": "Zielzeit lesen, Chips auf den Genauesten setzen.",
+      "schritt1": "Zielzeit lesen, Chips darauf setzen, dass du am genauesten stoppst.",
       "schritt2": "Start tippen, die Uhr verschwindet.",
       "schritt3": "Stopp tippen, wenn die Zeit um ist.",
-      "chips": "Am nächsten dran +150. Wetten: richtig doppelt, falsch weg."
+      "chips": "Am nächsten dran +150. Wette nur auf dich selbst: richtig doppelt, falsch weg."
     },
     "glaubstDuMir": {
       "name": "Glaubst du mir?",
@@ -416,7 +416,8 @@
     "ergebnisTitel_one": "Ziel: {{count}} Sekunde",
     "ergebnisTitel_other": "Ziel: {{count}} Sekunden",
     "daneben": "{{sekunden}} s daneben!",
-    "wetteFrage": "Wer stoppt am genauesten?",
+    "wetteFrage": "Wie viel setzt du darauf, dass du am genauesten stoppst?",
+    "aufMich": "{{betrag}} Chips auf mich",
     "zielKurz_one": "Diesmal: {{count}} Sekunde",
     "zielKurz_other": "Diesmal: {{count}} Sekunden"
   },

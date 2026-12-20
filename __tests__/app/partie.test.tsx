@@ -169,7 +169,8 @@ async function schritt(): Promise<void> {
         return druecke('uhr-stopp');
       }
       if (name === 'wetten') {
-        await druecke('wette-ziel-s2');
+        // Nur auf sich selbst: kein Name, nur der Einsatz (hier 0).
+        expect(screen.queryByTestId('wette-ziel-s2')).toBeNull();
         return druecke('wette-abgeben');
       }
       return druecke('partie-weiter');
