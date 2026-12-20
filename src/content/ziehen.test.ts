@@ -111,6 +111,7 @@ describe('Inhalte ziehen (SPEC 17.7)', () => {
         finale: [e('fin-1')],
         zeitstrahl: [],
         summen: [],
+        emojiRaetsel: [],
       },
       {},
       'standard',

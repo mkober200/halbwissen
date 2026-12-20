@@ -202,6 +202,13 @@ async function schritt(): Promise<void> {
         return druecke('zs-luecke-0');
       }
       return druecke('partie-weiter');
+    case 'emojiRaetsel':
+      if (name?.startsWith('raten-')) return druecke('em-aufdecken');
+      if (name?.startsWith('wer-')) {
+        await fireEvent.press(within(screen.getByTestId('em-rater')).getAllByRole('radio')[0]!);
+        return druecke('em-treffer');
+      }
+      return druecke('partie-weiter');
     case 'summen':
       if (name?.startsWith('waehlen-')) return druecke('sm-vorschlag-0');
       if (name?.startsWith('summen-') || name?.startsWith('wer-')) {
@@ -411,6 +418,7 @@ describe('Partie im Ein-Handy-Modus', () => {
       'ruhigeHand',
       'zeitstrahl',
       'summen',
+      'emojiRaetsel',
       'finale',
     ]);
     expect(gespielt.size).toBe(15);

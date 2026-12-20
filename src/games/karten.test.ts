@@ -60,6 +60,7 @@ const ABSCHNITTE = {
   ruhigeHand: '',
   zeitstrahl: '### 6.2 Zeitstrahl',
   summen: '### 6.18 Summen',
+  emojiRaetsel: '### 6.17 Emoji-Rätsel',
   finale: '## 7. Finale: Alles auf eine Karte',
 } as const;
 

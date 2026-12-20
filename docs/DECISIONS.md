@@ -1454,3 +1454,20 @@ Format pro Eintrag:
     - 1. Der Summer sieht geheim 2 Songs und wählt einen, den er kennt. 2. 20 Sekunden summen, keine Worte. 3. Wer den Titel errät, ruft ihn. Bis zu 3 Summer nacheinander.
     - Chips: Erster richtiger Rater +100, Summer +100, wenn erraten.
 - **Begründung:** Wunsch des Nutzers, die fehlenden Spiele zu bauen. Die SPEC legt Ablauf und Chips fest; offen waren die Zeit zum Antippen nach dem Summen, die Wette und die Anzeige.
+
+## 2026-12-20 · Emoji-Rätsel: Ablauf und Sonderfälle
+
+- **Betrifft:** SPEC 6.17 „Emoji-Rätsel“, 3.4 „Ruf-Modus“, 17.5 „Lizenzen“, ergänzt „Weitere Minispiele werden vorgezogen“
+- **Entscheidung:** Emoji-Rätsel kommt schon in Phase 2 dazu.
+  - **Ein Handy (Ruf-Modus):** 5 Rätsel. Oben „Rätsel 1 von 5“, „Gesucht: ein Film“ und ein Timer, darunter die Emojis groß in einer Zeile. Wer es weiß, ruft. Irgendwer tippt „Auflösen“, nach 30 s deckt die App selbst auf. Dann steht die Lösung grün da, man tippt an, wer zuerst richtig gerufen hat, und bestätigt („Mia war zuerst richtig“), oder „Keiner hatte es“. Dafür bleiben wieder 30 s, danach zählt es als keiner.
+  - **Lobby (Phase 3):** Eintippen mit 2 s Sperre nach falscher Antwort wie in der SPEC, kommt mit der Lobby-Ansicht. Bis dahin wird Emoji-Rätsel in der Lobby nicht ausgelost.
+  - **Keine Wette** und keine Plätze: Wer zuerst richtig gerufen hat, bekommt +80 pro Rätsel (`EMOJI_RAETSEL` in `src/engine/scoring.ts`), gesammelt in der Auflösung. Wer alle 5 trifft, bekommt also +400.
+  - **Bilder:** Twemoji 15.0 (npm-Paket `@twemoji/svg`, Grafiken CC-BY 4.0, in `data/LICENSES.md`). `npm run emoji` bündelt nur die benutzten Emojis als SVG-Text in `src/games/emojiRaetsel/twemoji.ts`; ein Test prüft, dass jedes Emoji in den Inhalten ein Bild hat.
+  - **Inhalt:** 235 Rätsel (`em-000001` bis `em-000240`, 5 nach der Prüfung gestrichen) mit `emojis`, `loesung`, `aliase` und `art` (film, serie, sprichwort, ort, beruf, lied, maerchen). Das Feld heißt `art` statt `kategorie`, weil `kategorie` schon die Themen-Kategorie aller Inhalte ist. Keine Flaggen, Keycaps oder Hautfarben. Geprüft von einem getrennten Helfer: 17 Rätsel eindeutiger gemacht, 40 Schreibweisen ergänzt.
+  - **Ehrungen:** Jeder Treffer zählt für „Schnellster Daumen“ (Skill-Siege).
+  - „Zeit halbieren“ und „Antwort klauen“ gehen hier nicht.
+  - Spielkarte „Emoji-Rätsel“:
+    - Prinzip: Errate, was die Emojis bedeuten.
+    - 1. Das Handy liegt in der Mitte: Emojis ansehen und lesen, was gesucht ist. 2. Wer es weiß, ruft die Lösung laut. Jeder darf pro Rätsel einmal rufen. 3. Auflösen tippen und antippen, wer zuerst richtig gerufen hat. 5 Rätsel.
+    - Chips: +80 pro Treffer.
+- **Begründung:** Wunsch des Nutzers, die fehlenden Spiele zu bauen. Die SPEC legt Ablauf, Chips und Emoji-Set fest; offen waren die Zeiten im Ruf-Modus, der Feldname und wie die Bilder gebündelt werden.

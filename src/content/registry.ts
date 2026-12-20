@@ -9,6 +9,7 @@ import { hoeherOderTieferEintragSchema } from '../games/hoeherOderTiefer/inhalt'
 import { kennstDuMichEintragSchema } from '../games/kennstDuMich/inhalt';
 import { schaetzEintragSchema } from '../games/schaetzWette/inhalt';
 import { werVonUnsEintragSchema } from '../games/werVonUns/inhalt';
+import { emojiRaetselEintragSchema } from '../games/emojiRaetsel/inhalt';
 import { summenEintragSchema } from '../games/summen/inhalt';
 import { zeitstrahlEintragSchema } from '../games/zeitstrahl/inhalt';
 
@@ -23,6 +24,7 @@ export const SPIEL_SCHEMAS = {
   finale: finaleEintragSchema,
   zeitstrahl: zeitstrahlEintragSchema,
   summen: summenEintragSchema,
+  emojiRaetsel: emojiRaetselEintragSchema,
 } as const satisfies Record<string, z.ZodType>;
 
 export type InhaltsSpiel = keyof typeof SPIEL_SCHEMAS;

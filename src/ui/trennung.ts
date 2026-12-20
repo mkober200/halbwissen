@@ -14,6 +14,7 @@ export const TRENNSTELLEN: Readonly<Record<string, string>> = {
   Chipturm: 'Chip|turm',
   Reaktion: 'Reak|tion',
   Zeitstrahl: 'Zeit|strahl',
+  'Emoji-Rätsel': 'Emoji-|Rätsel',
 };
 
 /** Bis zu dieser Länge passt ein Wort überall in eine Zeile und braucht keine Trennstelle. */
@@ -32,7 +33,8 @@ export function trenneName(name: string, maxZeichen: number): string {
       .map((wort) => {
         const stelle = TRENNSTELLEN[wort];
         if (wort.length <= maxZeichen || !stelle) return wort;
-        return stelle.replace('|', '-\n');
+        // Steht an der Stelle schon ein Bindestrich, kommt kein zweiter dazu.
+        return stelle.replace(/-?\|/, '-\n');
       })
       .join(' ')
       // „…?“ bleibt am Wort davor und steht nie allein in der nächsten Zeile.

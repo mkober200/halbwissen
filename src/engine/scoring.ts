@@ -233,3 +233,15 @@ export const SUMMEN = {
   /** Danach so lange Zeit, um anzutippen, wer es erraten hat. */
   werMs: 30_000,
 } as const;
+
+/** Emoji-Rätsel (SPEC 6.17, DECISIONS.md „Emoji-Rätsel: Ablauf und Sonderfälle“). */
+export const EMOJI_RAETSEL = {
+  /** Der erste richtige Treffer pro Rätsel. */
+  treffer: 80,
+  /** Rätsel pro Auftritt. */
+  raetsel: 5,
+  /** So lange darf geraten werden, dann deckt die App von selbst auf. */
+  ratenMs: 30_000,
+  /** Danach so lange Zeit, um anzutippen, wer zuerst richtig gerufen hat. */
+  werMs: 30_000,
+} as const;

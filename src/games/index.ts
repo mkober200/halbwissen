@@ -15,6 +15,7 @@ import { schaetzWette } from './schaetzWette/logic';
 import { werVonUns } from './werVonUns/logic';
 import { wundertuete } from './wundertuete/logic';
 import { ruhigeHand } from './ruhigeHand/logic';
+import { emojiRaetsel } from './emojiRaetsel/logic';
 import { summen } from './summen/logic';
 import { zeitstrahl } from './zeitstrahl/logic';
 
@@ -38,6 +39,7 @@ export const MINISPIELE: Readonly<Record<SpielId, BeliebigesMinispiel>> = {
   ruhigeHand,
   zeitstrahl,
   summen,
+  emojiRaetsel,
 };
 
 export const SPIEL_IDS = Object.keys(MINISPIELE) as SpielId[];

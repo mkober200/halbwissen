@@ -23,6 +23,7 @@ import werVonUns003 from '../../content/werVonUns/paket-003.json';
 import zeitstrahl001 from '../../content/zeitstrahl/paket-001.json';
 import zeitstrahl002 from '../../content/zeitstrahl/paket-002.json';
 import summen001 from '../../content/summen/paket-001.json';
+import emojiRaetsel001 from '../../content/emojiRaetsel/paket-001.json';
 import { type InhaltsSpiel, SPIEL_SCHEMAS } from './registry';
 import type { Pools } from './ziehen';
 
@@ -48,6 +49,7 @@ export const GEBUENDELTE_DATEIEN: Readonly<Record<string, unknown>> = {
   'zeitstrahl/paket-001.json': zeitstrahl001,
   'zeitstrahl/paket-002.json': zeitstrahl002,
   'summen/paket-001.json': summen001,
+  'emojiRaetsel/paket-001.json': emojiRaetsel001,
 };
 
 /**

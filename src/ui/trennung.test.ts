@@ -30,6 +30,10 @@ describe('Spielnamen trennen', () => {
     }
   });
 
+  it('setzt bei Namen mit Bindestrich keinen zweiten', () => {
+    expect(trenneName('Emoji-Rätsel', 9)).toBe('Emoji-\nRätsel');
+  });
+
   it('hat für jedes lange Wort in einem Spielnamen eine Trennstelle', () => {
     const namen = Object.values(de.spiele).map((spiel) => spiel.name);
     expect(namen.length).toBeGreaterThan(10);

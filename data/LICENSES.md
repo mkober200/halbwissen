@@ -12,10 +12,11 @@ Dieselbe Liste erscheint später im Bildschirm „Lizenzen“ der App.
 
 ## Symbole
 
-| Asset                                                                                        | Quelle                            | Lizenz | Urheber                                                      |
-| -------------------------------------------------------------------------------------------- | --------------------------------- | ------ | ------------------------------------------------------------ |
-| Phosphor Icons (Lightbulb, MaskHappy, UsersThree, Lightning)                                 | npm-Paket `phosphor-react-native` | MIT    | Phosphor Icons (https://phosphoricons.com), Paket: Dustin Do |
-| Phosphor Icons: Symbol-Set „Merk dir das“ (`/data/merkDirDas/symbole.json`, 261 Gegenstände) | npm-Paket `phosphor-react-native` | MIT    | Phosphor Icons (https://phosphoricons.com), Paket: Dustin Do |
+| Asset                                                                                            | Quelle                            | Lizenz                                                            | Urheber                                                                                                                    |
+| ------------------------------------------------------------------------------------------------ | --------------------------------- | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Phosphor Icons (Lightbulb, MaskHappy, UsersThree, Lightning)                                     | npm-Paket `phosphor-react-native` | MIT                                                               | Phosphor Icons (https://phosphoricons.com), Paket: Dustin Do                                                               |
+| Phosphor Icons: Symbol-Set „Merk dir das“ (`/data/merkDirDas/symbole.json`, 261 Gegenstände)     | npm-Paket `phosphor-react-native` | MIT                                                               | Phosphor Icons (https://phosphoricons.com), Paket: Dustin Do                                                               |
+| Twemoji: Emoji-Bilder fürs Emoji-Rätsel (`src/games/emojiRaetsel/twemoji.ts`, nur die benutzten) | npm-Paket `@twemoji/svg` 15.0.0   | Grafiken CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/) | Copyright 2019 Twitter, Inc and other contributors, seit 2023 jdecked und Mitwirkende (https://github.com/jdecked/twemoji) |
 
 ## Eigene Grafiken
 

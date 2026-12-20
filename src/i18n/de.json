@@ -315,6 +315,14 @@
       "schritt2": "20 Sekunden summen, keine Worte.",
       "schritt3": "Wer den Titel errät, ruft ihn. Bis zu 3 Summer nacheinander.",
       "chips": "Erster richtiger Rater +100, Summer +100, wenn erraten."
+    },
+    "emojiRaetsel": {
+      "name": "Emoji-Rätsel",
+      "prinzip": "Errate, was die Emojis bedeuten.",
+      "schritt1": "Das Handy liegt in der Mitte: Emojis ansehen und lesen, was gesucht ist.",
+      "schritt2": "Wer es weiß, ruft die Lösung laut. Jeder darf pro Rätsel einmal rufen.",
+      "schritt3": "Auflösen tippen und antippen, wer zuerst richtig gerufen hat. 5 Rätsel.",
+      "chips": "+80 pro Treffer."
     }
   },
   "avatar": {
@@ -1028,5 +1036,30 @@
     "nichtErraten": "nicht erraten",
     "geraten": "hat „{{titel}}“ erraten",
     "nichtGesummt": "hat nicht gesummt"
+  },
+  "emojiRaetsel": {
+    "raetselVon": "Rätsel {{nummer}} von {{anzahl}}",
+    "gesucht": "Gesucht: {{art}}",
+    "art": {
+      "film": "ein Film",
+      "serie": "eine Serie",
+      "sprichwort": "ein Sprichwort",
+      "ort": "ein Ort",
+      "beruf": "ein Beruf",
+      "lied": "ein Lied",
+      "maerchen": "ein Märchen"
+    },
+    "rufen": "Handy in die Mitte. Wer es weiß, ruft laut!",
+    "aufdecken": "Auflösen",
+    "loesung": "Die Lösung",
+    "werFrage": "Wer hat zuerst richtig gerufen?",
+    "trefferVon": "{{name}} war zuerst richtig",
+    "waehleRater": "Tipp an, wer zuerst richtig war",
+    "keiner": "Keiner hatte es",
+    "emojisA11y": "Emojis: {{emojis}}",
+    "ende": "Gelöst: {{anzahl}} von {{gesamt}}",
+    "treffer_one": "{{count}} Treffer",
+    "treffer_other": "{{count}} Treffer",
+    "keinTreffer": "kein Treffer"
   }
 }
