@@ -7,7 +7,10 @@ import { richtigeSeite, type Vergleich } from './inhalt';
 import {
   hoeherOderTiefer as hot,
   type HoeherOderTieferAktion,
+  haerte,
   naechsterAmZug,
+  SERIE_MAX,
+  stufe,
   vergleichsbedarf,
 } from './logic';
 
@@ -33,6 +36,10 @@ const wette = (s: string, auf: string | null = null, einsatz = 0): HoeherOderTie
 const richtig = (s: string): HoeherOderTieferAktion => ({ typ: 'antwort', spieler: s, seite: 'a' });
 const falsch = (s: string): HoeherOderTieferAktion => ({ typ: 'antwort', spieler: s, seite: 'b' });
 const weiter: HoeherOderTieferAktion | { typ: 'weiter' } = { typ: 'weiter' };
+type Eingabe = HoeherOderTieferAktion | { typ: 'weiter' };
+/** `anzahl` richtige Tipps von `s` hintereinander, jeweils mit „weiter“. */
+const serie = (s: string, anzahl: number): Eingabe[] =>
+  Array.from({ length: anzahl }, () => [richtig(s), weiter]).flat();
 const ohneWetten = (n: number) => spielerListe(n).map((s) => wette(s.id));
 
 describe('Höher oder tiefer (SPEC 6.3)', () => {
@@ -42,10 +49,59 @@ describe('Höher oder tiefer (SPEC 6.3)', () => {
     expect(richtigeSeite({ ...v, richtung: 'tiefer' })).toBe('a');
   });
 
-  it('braucht im Ein-Handy-Modus 3 Vergleiche pro Spieler, in der Lobby 10', () => {
-    expect(vergleichsbedarf(4, 'einHandy')).toBe(12);
-    expect(vergleichsbedarf(12, 'einHandy')).toBe(36);
+  it('braucht im Ein-Handy-Modus eine volle Serie pro Spieler, in der Lobby 10', () => {
+    expect(vergleichsbedarf(4, 'einHandy')).toBe(4 * SERIE_MAX);
+    expect(vergleichsbedarf(12, 'einHandy')).toBe(12 * SERIE_MAX);
     expect(vergleichsbedarf(12, 'lobby')).toBe(10);
+  });
+
+  it('Härte: bekannte Dinge mit großem Abstand leicht, Unbekanntes mit kleinem Abstand schwer', () => {
+    const v = (schwierigkeit: 1 | 2 | 3, a: number, b: number, einheit = 'm'): Vergleich => ({
+      id: 'x',
+      frage: 'Was ist mehr?',
+      richtung: 'hoeher',
+      einheit,
+      schwierigkeit,
+      a: { name: 'A', wert: a },
+      b: { name: 'B', wert: b },
+    });
+    expect(haerte(v(1, 100, 1000))).toBe(1);
+    expect(haerte(v(3, 100, 105))).toBe(4);
+    expect(haerte(v(2, 100, 300))).toBeGreaterThan(2);
+    expect(haerte(v(2, 100, 300))).toBeLessThan(haerte(v(2, 100, 150)));
+    // Jahreszahlen: Es zählt das Alter, 1900 gegen 1950 ist kein knapper Vergleich.
+    expect(haerte(v(2, 1900, 1950, 'Jahr'))).toBeLessThan(haerte(v(2, 1900, 1950)));
+    expect(stufe(v(1, 100, 1000))).toBe('leicht');
+    expect(stufe(v(2, 100, 400))).toBe('mittel');
+    expect(stufe(v(3, 100, 120))).toBe('schwer');
+  });
+
+  it('jeder Vergleich einer Serie ist mindestens so schwer wie der davor', () => {
+    // Gemischte Härten: Schwierigkeit 1–3 und Abstände von knapp bis weit.
+    const gemischt: Vergleich[] = Array.from({ length: 30 }, (_, i) => ({
+      id: `hot-${String(i + 1).padStart(6, '0')}`,
+      frage: 'Was ist mehr?',
+      richtung: 'hoeher',
+      einheit: 'Stück',
+      schwierigkeit: ((i % 3) + 1) as 1 | 2 | 3,
+      a: { name: `Groß ${i}`, wert: 100 + ((i * 37) % 400) },
+      b: { name: `Klein ${i}`, wert: 100 },
+    }));
+    const spieler = spielerListe(3);
+    const z0 = hot.start({ spieler, modus: 'einHandy' }, gemischt, new Zufall(1));
+    const { zustand } = spieleRunde(hot, z0, spieler, [...ohneWetten(3), ...serie('s1', 6)]);
+    const haerten = zustand.zuege.map((zug) => haerte(zug.vergleich));
+    expect(haerten).toHaveLength(6);
+    for (let i = 1; i < haerten.length; i += 1) {
+      expect(haerten[i]).toBeGreaterThanOrEqual(haerten[i - 1] as number);
+    }
+    // Der Erste ist der leichteste von allen; kein Vergleich kommt doppelt.
+    expect(haerten[0]).toBe(Math.min(...gemischt.map(haerte)));
+    expect(new Set(zustand.zuege.map((zug) => zug.vergleich.id)).size).toBe(6);
+    // Der Nächste fängt wieder leicht an.
+    const weiterS2 = spieleRunde(hot, zustand, spieler, [falsch('s1'), weiter]).zustand;
+    const ersterVonS2 = weiterS2.vergleiche[weiterS2.index - 1] as Vergleich;
+    expect(haerte(ersterVonS2)).toBeLessThan(haerten[5] as number);
   });
 
   it('beginnt mit der geheimen Wette aller, dann reihum offen mit 10 s', () => {
@@ -67,66 +123,79 @@ describe('Höher oder tiefer (SPEC 6.3)', () => {
     expect(hot.reduce(zustand, richtig('s2'), kontext(spielerListe(3))).ok).toBe(false);
   });
 
-  it('falsch heißt raus; der Letzte +300, der Letzte davor +100, die Wette zahlt doppelt', () => {
+  it('nacheinander: einer spielt seine Serie bis falsch, dann der Nächste; Längste +300, Zweite +100', () => {
     const spieler = spielerListe(3);
     const { zustand, chips } = spieleRunde(hot, start(), spieler, [
       wette('s1', 's3', 100),
       wette('s2', 's1', 200),
       wette('s3'),
+      ...serie('s1', 2),
       falsch('s1'),
       weiter,
       richtig('s2'),
       weiter,
-      richtig('s3'),
-      weiter,
-      // Durchgang 2: s1 ist raus, s2 ist dran.
       falsch('s2'),
+      weiter,
+      ...serie('s3', 3),
+      falsch('s3'),
       weiter,
     ]);
     expect(zustand.schritt).toBe('aufloesung');
-    expect(zustand.ergebnis).toMatchObject({ gewinner: ['s3'], zweite: ['s2'] });
+    expect(zustand.serien).toEqual({ s1: 2, s2: 1, s3: 3 });
+    expect(zustand.ergebnis).toMatchObject({ gewinner: ['s3'], zweite: ['s1'] });
     expect(chips).toEqual({
       s3: BONUS.hoeherTieferLetzter,
-      s2: BONUS.hoeherTieferZweiter - 200,
-      s1: 100,
+      s1: BONUS.hoeherTieferZweiter + 100,
+      s2: -200,
     });
     expect(hot.fertig(ok(hot.reduce(zustand, weiter, kontext(spieler))).zustand)).toBe(true);
   });
 
-  it('endet nach 3 Durchgängen; alle Verbliebenen +300, kein Zweiter', () => {
+  it('nach einer vollen Serie ist der Nächste dran; gleich lange Serien bekommen alle +300', () => {
     const spieler = spielerListe(3);
-    // Durchgang 1: s1 falsch, s2 und s3 richtig. Durchgänge 2 und 3: s2 und s3 richtig.
-    const aktionen: (HoeherOderTieferAktion | { typ: 'weiter' })[] = [
+    const { zustand, chips } = spieleRunde(hot, start(), spieler, [
       ...ohneWetten(3),
-      falsch('s1'),
+      ...serie('s1', SERIE_MAX),
+      falsch('s2'),
       weiter,
-    ];
-    for (let d = 0; d < 3; d += 1) {
-      aktionen.push(richtig('s2'), weiter, richtig('s3'), weiter);
-    }
-    const { zustand, chips } = spieleRunde(hot, start(), spieler, aktionen);
+      ...serie('s3', SERIE_MAX),
+    ]);
     expect(zustand.schritt).toBe('aufloesung');
-    expect(zustand.ergebnis).toMatchObject({ gewinner: ['s2', 's3'], zweite: [] });
-    expect(chips).toEqual({ s2: 300, s3: 300 });
-    expect(zustand.zuege).toHaveLength(7);
+    expect(zustand.ergebnis).toMatchObject({ gewinner: ['s1', 's3'], zweite: [] });
+    expect(chips).toEqual({ s1: 300, s3: 300 });
+    expect(zustand.zuege).toHaveLength(2 * SERIE_MAX + 1);
   });
 
-  it('zeigt, wer als Nächstes dran ist, und überspringt Ausgeschiedene', () => {
-    const spieler = spielerListe(4);
-    let { zustand } = spieleRunde(hot, start(4), spieler, [...ohneWetten(4), richtig('s1')]);
+  it('schafft niemand einen Vergleich, gewinnt keiner und alle Wetten sind weg', () => {
+    const spieler = spielerListe(3);
+    const { zustand, chips } = spieleRunde(hot, start(), spieler, [
+      wette('s1', 's2', 50),
+      wette('s2'),
+      wette('s3'),
+      falsch('s1'),
+      weiter,
+      falsch('s2'),
+      weiter,
+      falsch('s3'),
+      weiter,
+    ]);
+    expect(zustand.ergebnis).toMatchObject({ gewinner: [], zweite: [] });
+    expect(chips).toEqual({ s1: -50 });
+  });
+
+  it('zeigt, wer als Nächstes dran ist: derselbe Spieler, bis er raus ist', () => {
+    const spieler = spielerListe(3);
+    let { zustand } = spieleRunde(hot, start(), spieler, [...ohneWetten(3), richtig('s1')]);
+    expect(naechsterAmZug(zustand)).toBe('s1');
+    ({ zustand } = spieleRunde(hot, zustand, spieler, [weiter, falsch('s1')]));
     expect(naechsterAmZug(zustand)).toBe('s2');
     ({ zustand } = spieleRunde(hot, zustand, spieler, [
       weiter,
       falsch('s2'),
       weiter,
-      richtig('s3'),
-      weiter,
-      richtig('s4'),
+      falsch('s3'),
     ]));
-    // Neuer Durchgang ohne s2.
-    expect(naechsterAmZug(zustand)).toBe('s1');
-    ({ zustand } = spieleRunde(hot, zustand, spieler, [weiter, richtig('s1')]));
-    expect(naechsterAmZug(zustand)).toBe('s3');
+    expect(naechsterAmZug(zustand)).toBeNull();
   });
 
   it('keine Antwort in der Zeit zählt als falsch, keine Wette als keine Wette', () => {
@@ -185,35 +254,39 @@ describe('Höher oder tiefer (SPEC 6.3)', () => {
       ...ohneWetten(3),
       richtig('s1'),
       weiter,
-      richtig('s2'),
+      falsch('s1'),
       weiter,
     ]);
     expect(zustand.schritt).toBe('aufloesung');
-    expect(zustand.ergebnis?.gewinner).toEqual(['s1', 's2', 's3']);
+    expect(zustand.ergebnis?.gewinner).toEqual(['s1']);
   });
 
-  it('wer entfernt wird, dessen Zug fällt weg und Wetten auf ihn verfallen ohne Verlust', () => {
+  it('wer entfernt wird, dessen Serie fällt weg und Wetten auf ihn verfallen ohne Verlust', () => {
     const spieler = spielerListe(4);
     const { zustand } = spieleRunde(hot, start(4), spieler, [
       wette('s1', 's2', 100),
       wette('s2'),
       wette('s3'),
       wette('s4'),
-      richtig('s1'),
+      falsch('s1'),
+      weiter,
+      richtig('s2'),
       weiter,
     ]);
     expect(hot.schritt(zustand).offen).toEqual(['s2']);
     const nach = hot.spielerEntfernt(zustand, 's2', kontext(spieler)).zustand;
     expect(hot.schritt(nach).offen).toEqual(['s3']);
     expect(nach.wetten.s1).toEqual({ auf: null, einsatz: 0 });
-    expect(nach.drin).toEqual(['s1', 's3', 's4']);
+    expect(nach.serien).toEqual({ s1: 0 });
   });
 
-  it('bleibt nach dem Entfernen nur einer drin, gewinnt er', () => {
+  it('Lobby: bleibt nach dem Entfernen nur einer drin, gewinnt er', () => {
     const spieler = spielerListe(3);
-    const { zustand } = spieleRunde(hot, start(), spieler, [
+    const { zustand } = spieleRunde(hot, start(3, 'lobby'), spieler, [
       ...ohneWetten(3),
       falsch('s1'),
+      richtig('s2'),
+      richtig('s3'),
       weiter,
     ]);
     const nach = hot.spielerEntfernt(zustand, 's3', kontext(spieler));
@@ -241,6 +314,8 @@ describe('Höher oder tiefer (SPEC 6.3)', () => {
       wette('s2'),
       wette('s3'),
       richtig('s1'),
+      weiter,
+      falsch('s1'),
       weiter,
       falsch('s2'),
       weiter,

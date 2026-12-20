@@ -35,7 +35,7 @@ export type Vergleich = Pick<
   HoeherOderTieferEintrag,
   'id' | 'frage' | 'richtung' | 'einheit' | 'a' | 'b'
 > &
-  Partial<Pick<HoeherOderTieferEintrag, 'quelle' | 'stand'>>;
+  Partial<Pick<HoeherOderTieferEintrag, 'quelle' | 'stand' | 'schwierigkeit'>>;
 
 /** Welche Seite richtig ist. */
 export function richtigeSeite(v: Pick<Vergleich, 'a' | 'b' | 'richtung'>): 'a' | 'b' {

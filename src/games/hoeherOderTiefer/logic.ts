@@ -1,14 +1,17 @@
 /**
  * Höher oder tiefer (SPEC 6.3): Zwei Dinge derselben Datenreihe, wer falsch tippt, fliegt raus.
- * Der Letzte im Spiel +300, wer als Letzter vor ihm ausgeschieden ist +100. Bleiben am Ende
- * mehrere übrig, bekommen alle +300 und es gibt keinen Zweiten.
  *
- * Vor dem ersten Vergleich tippt jeder geheim, wer übrig bleibt, und setzt 0–300 Chips darauf
+ * Vor dem ersten Vergleich tippt jeder geheim, wer gewinnt, und setzt 0–300 Chips darauf
  * (Siegerwette; DECISIONS.md: „Bei Spielen, denen alle zuschauen, wetten alle vor dem ersten
  * Zug“).
- * - Ein Handy: Reihum bekommt jeder einen eigenen Vergleich, offen. Höchstens 3 Durchgänge.
+ * - Ein Handy (DECISIONS.md „Höher oder tiefer: Serien nacheinander, immer schwerer“): Einer
+ *   nach dem anderen spielt seine Serie, bis er falsch liegt oder SERIE_MAX Vergleiche geschafft
+ *   hat. Die längste Serie +300, die zweitlängste +100 (nur bei einem einzigen Sieger). Hat
+ *   niemand einen Vergleich geschafft, gewinnt keiner.
  * - Lobby: Alle beantworten denselben Vergleich gleichzeitig. Liegen alle Verbliebenen falsch,
- *   scheidet niemand aus. Höchstens 10 Vergleiche.
+ *   scheidet niemand aus. Höchstens 10 Vergleiche. Der Letzte im Spiel +300, wer als Letzter
+ *   vor ihm ausgeschieden ist +100; bleiben mehrere übrig, bekommen alle +300.
+ * In beiden Modi wird jeder Vergleich schwerer als der davor (siehe `haerte`).
  * Keine Antwort in der Zeit zählt als falsch (DECISIONS.md).
  */
 import { type Minispiel, type Schritt, type Schrittergebnis } from '../../engine/minispiel';
@@ -28,10 +31,12 @@ import { richtigeSeite, type Vergleich } from './inhalt';
 
 export type Seite = 'a' | 'b';
 
-/** Höchstens so viele Durchgänge durch alle Spieler im Ein-Handy-Modus (SPEC 6.3). */
-export const DURCHGAENGE_MAX = 3;
+/** Ein Handy: Höchstens so viele Vergleiche in einer Serie, dann ist der Nächste dran. */
+export const SERIE_MAX = 8;
 /** Höchstens so viele Vergleiche in der Lobby (SPEC 6.3). */
 export const VERGLEICHE_LOBBY = 10;
+/** Bezugsjahr für „Was ist älter?“, wie beim Erzeugen der Paare (DECISIONS.md). */
+const BEZUGSJAHR = 2026;
 
 /** Ein beantworteter Vergleich. */
 export type Zug = {
@@ -46,9 +51,9 @@ export type Zug = {
 };
 
 export type HoeherOderTieferErgebnis = {
-  /** Wer am Ende noch drin ist. */
+  /** Ein Handy: längste Serie. Lobby: wer am Ende noch drin ist. */
   gewinner: SpielerId[];
-  /** Wer als Letzter vor dem einzigen Gewinner ausgeschieden ist. */
+  /** Ein Handy: zweitlängste Serie. Lobby: wer als Letzter vor dem Sieger ausgeschieden ist. */
   zweite: SpielerId[];
   wetten: Record<SpielerId, Siegerwette | null>;
   chips: ChipAenderung;
@@ -57,18 +62,19 @@ export type HoeherOderTieferErgebnis = {
 export type HoeherOderTieferZustand = {
   modus: Modus;
   teilnehmer: SpielerId[];
-  /** Noch im Spiel, in Sitzreihenfolge. */
+  /** Noch nicht ausgeschieden, in Sitzreihenfolge. */
   drin: SpielerId[];
+  /** Ab `index` noch unbenutzt; gezogen wird nach Härte, nicht der Reihe nach. */
   vergleiche: Vergleich[];
-  /** Nächster unbenutzter Vergleich. */
+  /** Anzahl benutzter Vergleiche; der laufende steht bei `index - 1`. */
   index: number;
   schritt: 'wetten' | 'vergleich' | 'zug' | 'aufloesung' | 'fertig';
   /** Geheim bis zur Auflösung. null = keine Eingabe. */
   wetten: Record<SpielerId, Siegerwette | null>;
-  /** Ein Handy: aktueller Durchgang, ab 0. */
-  durchgang: number;
-  /** Ein Handy: wer in diesem Durchgang noch dran kommt, der Erste ist gerade dran. */
+  /** Ein Handy: wer seine Serie noch spielt oder noch spielen wird; der Erste ist dran. */
   reihe: SpielerId[];
+  /** Ein Handy: richtige Vergleiche in Folge pro Spieler. */
+  serien: Record<SpielerId, number>;
   /** Der laufende Vergleich: wer antworten muss und was schon gewählt ist. */
   fuer: SpielerId[];
   antworten: Record<SpielerId, Seite | null>;
@@ -82,9 +88,30 @@ export type HoeherOderTieferAktion =
   | { typ: 'wette'; spieler: SpielerId; auf: SpielerId | null; einsatz: number }
   | { typ: 'antwort'; spieler: SpielerId; seite: Seite };
 
-/** So viele Vergleiche braucht ein Auftritt höchstens (Ein Handy: 3 pro Spieler). */
+/** So viele Vergleiche braucht ein Auftritt höchstens (Ein Handy: eine volle Serie pro Spieler). */
 export function vergleichsbedarf(spielerzahl: number, modus: Modus): number {
-  return modus === 'einHandy' ? spielerzahl * DURCHGAENGE_MAX : VERGLEICHE_LOBBY;
+  return modus === 'einHandy' ? spielerzahl * SERIE_MAX : VERGLEICHE_LOBBY;
+}
+
+/**
+ * Wie schwer ein Vergleich ist, von 1 (leicht) bis 4 (sehr schwer): die Schwierigkeit des
+ * Eintrags (1–3, hängt an der Bekanntheit der Dinge) plus 0 bis 1 dafür, wie nah die beiden Werte
+ * beieinander liegen (Verhältnis 5 oder mehr: 0, Verhältnis 1,1: 1). Bei Jahreszahlen zählt das
+ * Alter.
+ */
+export function haerte(v: Vergleich): number {
+  const wert = (x: number) => Math.abs(v.einheit === 'Jahr' ? BEZUGSJAHR - x : x);
+  const klein = Math.min(wert(v.a.wert), wert(v.b.wert));
+  const gross = Math.max(wert(v.a.wert), wert(v.b.wert));
+  const verhaeltnis = klein > 0 ? gross / klein : Infinity;
+  const nah = 1 - Math.log(verhaeltnis / 1.1) / Math.log(5 / 1.1);
+  return (v.schwierigkeit ?? 2) + Math.min(1, Math.max(0, nah));
+}
+
+/** Leicht, mittel oder schwer, für die Anzeige. */
+export function stufe(v: Vergleich): 'leicht' | 'mittel' | 'schwer' {
+  const h = haerte(v);
+  return h < 2 ? 'leicht' : h < 3 ? 'mittel' : 'schwer';
 }
 
 /** Der laufende Vergleich (der zuletzt begonnene). */
@@ -92,15 +119,19 @@ export function aktuellerVergleich(z: HoeherOderTieferZustand): Vergleich | unde
   return z.vergleiche[z.index - 1];
 }
 
+/** Ein Handy: die laufende Serie des Spielers, der gerade dran ist. */
+export function laufendeSerie(z: HoeherOderTieferZustand): number {
+  const am = z.reihe[0];
+  return am ? (z.serien[am] ?? 0) : 0;
+}
+
 /**
  * Ein Handy: wer nach dem gerade gezeigten Vergleich drankommt. null, wenn das Spiel danach
- * endet (nur noch einer drin, Durchgänge oder Vergleiche aufgebraucht).
+ * endet (alle haben gespielt oder die Vergleiche sind aus).
  */
 export function naechsterAmZug(z: HoeherOderTieferZustand): SpielerId | null {
-  if (z.modus !== 'einHandy' || z.drin.length <= 1 || z.index >= z.vergleiche.length) return null;
-  const reihe = z.reihe.filter((id) => z.drin.includes(id));
-  if (reihe.length > 0) return reihe[0] ?? null;
-  return z.durchgang + 1 >= DURCHGAENGE_MAX ? null : (z.drin[0] ?? null);
+  if (z.modus !== 'einHandy' || z.index >= z.vergleiche.length) return null;
+  return z.reihe[0] ?? null;
 }
 
 function offen(z: HoeherOderTieferZustand): SpielerId[] {
@@ -109,31 +140,50 @@ function offen(z: HoeherOderTieferZustand): SpielerId[] {
   return [];
 }
 
+/**
+ * Zieht für Schritt `k` (ab 0) von `schritte` den passenden unbenutzten Vergleich und legt ihn
+ * an die Stelle `index`: Schritt 0 bekommt den leichtesten, der letzte den schwersten, dazwischen
+ * gleichmäßig verteilt über alle Vergleiche dieses Auftritts.
+ */
+function zieheVergleich(z: HoeherOderTieferZustand, k: number, schritte: number): Vergleich[] {
+  const haerten = z.vergleiche.map(haerte);
+  const min = Math.min(...haerten);
+  const max = Math.max(...haerten);
+  const ziel = min + (max - min) * Math.min(1, k / Math.max(1, schritte - 1));
+  let beste = z.index;
+  for (let i = z.index + 1; i < z.vergleiche.length; i += 1) {
+    if (Math.abs((haerten[i] ?? 0) - ziel) < Math.abs((haerten[beste] ?? 0) - ziel)) beste = i;
+  }
+  const neu = [...z.vergleiche];
+  [neu[z.index], neu[beste]] = [neu[beste] as Vergleich, neu[z.index] as Vergleich];
+  return neu;
+}
+
 /** Beginnt den nächsten Vergleich oder beendet das Spiel. */
 function naechsterVergleich(z: HoeherOderTieferZustand): Schrittergebnis<HoeherOderTieferZustand> {
-  if (z.drin.length <= 1 || z.index >= z.vergleiche.length) return aufloesen(z);
+  if (z.index >= z.vergleiche.length) return aufloesen(z);
   if (z.modus === 'lobby') {
-    if (z.zuege.length >= VERGLEICHE_LOBBY) return aufloesen(z);
+    if (z.drin.length <= 1 || z.zuege.length >= VERGLEICHE_LOBBY) return aufloesen(z);
     return {
-      zustand: { ...z, schritt: 'vergleich', index: z.index + 1, fuer: [...z.drin], antworten: {} },
+      zustand: {
+        ...z,
+        schritt: 'vergleich',
+        vergleiche: zieheVergleich(z, z.zuege.length, VERGLEICHE_LOBBY),
+        index: z.index + 1,
+        fuer: [...z.drin],
+        antworten: {},
+      },
     };
   }
-  // Ein Handy: der Nächste im Durchgang, der noch drin ist.
-  let reihe = z.reihe.filter((id) => z.drin.includes(id));
-  let durchgang = z.durchgang;
-  if (reihe.length === 0) {
-    durchgang += 1;
-    reihe = [...z.drin];
-  }
-  if (durchgang >= DURCHGAENGE_MAX) return aufloesen({ ...z, durchgang, reihe: [] });
-  const am = reihe[0] as SpielerId;
+  // Ein Handy: Wer dran ist, spielt weiter, bis er raus ist oder die Serie voll hat.
+  const am = z.reihe[0];
+  if (!am) return aufloesen(z);
   return {
     zustand: {
       ...z,
       schritt: 'vergleich',
+      vergleiche: zieheVergleich(z, z.serien[am] ?? 0, SERIE_MAX),
       index: z.index + 1,
-      durchgang,
-      reihe,
       fuer: [am],
       antworten: {},
     },
@@ -150,23 +200,52 @@ function zugAuswerten(z: HoeherOderTieferZustand): Schrittergebnis<HoeherOderTie
   const alleFalsch = z.modus === 'lobby' && falsch.length === z.drin.length;
   const raus = alleFalsch ? [] : falsch;
   const zug: Zug = { vergleich, fuer: z.fuer, antworten: z.antworten, loesung, raus };
+  let { reihe, serien } = z;
+  const am = z.fuer[0];
+  if (z.modus === 'einHandy' && am) {
+    const serie = (serien[am] ?? 0) + (raus.length === 0 ? 1 : 0);
+    serien = { ...serien, [am]: serie };
+    // Falsch oder volle Serie: Der Nächste ist dran.
+    if (raus.length > 0 || serie >= SERIE_MAX) reihe = reihe.slice(1);
+  }
   return {
     zustand: {
       ...z,
       schritt: 'zug',
       drin: z.drin.filter((id) => !raus.includes(id)),
-      // Ein Handy: Wer dran war, ist für diesen Durchgang fertig.
-      reihe: z.modus === 'einHandy' ? z.reihe.slice(1) : z.reihe,
+      reihe,
+      serien,
       zuege: [...z.zuege, zug],
       ausgeschieden: raus.length > 0 ? [...z.ausgeschieden, raus] : z.ausgeschieden,
     },
   };
 }
 
+/** Ein Handy: längste Serie gewinnt, die zweitlängste ist Zweiter (nur bei einem Sieger). */
+function platzierungEinHandy(z: HoeherOderTieferZustand): {
+  gewinner: SpielerId[];
+  zweite: SpielerId[];
+} {
+  const serie = (id: SpielerId) => z.serien[id] ?? 0;
+  const laengste = Math.max(0, ...z.teilnehmer.map(serie));
+  if (laengste === 0) return { gewinner: [], zweite: [] };
+  const gewinner = z.teilnehmer.filter((id) => serie(id) === laengste);
+  if (gewinner.length > 1) return { gewinner, zweite: [] };
+  const rest = z.teilnehmer.filter((id) => serie(id) < laengste);
+  const zweitlaengste = Math.max(0, ...rest.map(serie));
+  const zweite = zweitlaengste > 0 ? rest.filter((id) => serie(id) === zweitlaengste) : [];
+  return { gewinner, zweite };
+}
+
 function aufloesen(z: HoeherOderTieferZustand): Schrittergebnis<HoeherOderTieferZustand> {
-  const gewinner = [...z.drin];
-  const zweite =
-    gewinner.length === 1 ? [...(z.ausgeschieden[z.ausgeschieden.length - 1] ?? [])] : [];
+  const { gewinner, zweite } =
+    z.modus === 'einHandy'
+      ? platzierungEinHandy(z)
+      : {
+          gewinner: [...z.drin],
+          zweite:
+            z.drin.length === 1 ? [...(z.ausgeschieden[z.ausgeschieden.length - 1] ?? [])] : [],
+        };
   const bonus: Record<SpielerId, number> = {};
   for (const id of gewinner) bonus[id] = BONUS.hoeherTieferLetzter;
   for (const id of zweite) bonus[id] = BONUS.hoeherTieferZweiter;
@@ -175,6 +254,7 @@ function aufloesen(z: HoeherOderTieferZustand): Schrittergebnis<HoeherOderTiefer
     zustand: {
       ...z,
       schritt: 'aufloesung',
+      reihe: [],
       fuer: [],
       antworten: {},
       ergebnis: { gewinner, zweite, wetten: z.wetten, chips },
@@ -213,8 +293,8 @@ export const hoeherOderTiefer: Minispiel<
       index: 0,
       schritt: inhalte.length > 0 ? 'wetten' : 'fertig',
       wetten: {},
-      durchgang: 0,
       reihe: [...teilnehmer],
+      serien: {},
       fuer: [],
       antworten: {},
       zuege: [],
@@ -279,6 +359,7 @@ export const hoeherOderTiefer: Minispiel<
       teilnehmer: z.teilnehmer.filter((id) => id !== spieler),
       drin: z.drin.filter((id) => id !== spieler),
       reihe: z.reihe.filter((id) => id !== spieler),
+      serien: ohne(z.serien),
       fuer: z.fuer.filter((id) => id !== spieler),
       antworten: ohne(z.antworten),
       // Wetten auf ihn verfallen ohne Verlust (wie bei Wer von uns …?).
@@ -296,7 +377,7 @@ export const hoeherOderTiefer: Minispiel<
     if (z.schritt === 'vergleich') {
       // War er allein dran (Ein Handy), fällt sein Vergleich weg.
       if (neu.fuer.length === 0) return naechsterVergleich(neu);
-      if (neu.drin.length <= 1) return aufloesen(neu);
+      if (neu.modus === 'lobby' && neu.drin.length <= 1) return aufloesen(neu);
       return nachEingabe(neu);
     }
     return { zustand: neu };
@@ -331,7 +412,8 @@ export const hoeherOderTiefer: Minispiel<
       schritt: z.schritt,
       drin: z.drin,
       offen: offen(z),
-      durchgang: z.durchgang,
+      serien: z.serien,
+      amZug: z.modus === 'einHandy' ? (z.reihe[0] ?? null) : null,
       // Während des Vergleichs nur Frage und Namen, die Werte erst danach.
       vergleich:
         z.schritt === 'vergleich' && v

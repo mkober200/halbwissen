@@ -907,3 +907,17 @@ Format pro Eintrag:
 - **Betrifft:** „Chipturm sieht aus wie ein Spieltisch, erste Klänge“, „Chipturm: Ablauf, Wette und Sonderfälle“, SPEC 4.4 (Zwischenstand)
 - **Entscheidung:** Im Chipturm gibt es keine goldene Rekordlinie mehr und vor dem eigenen Zug keinen Hinweis „X hat N Chips gestapelt“. Wer vorn liegt, bleibt bis zur Auflösung eine Überraschung. Vor jedem Zwischenstand kommt eine Spannungspause von 1,5 Sekunden mit einem hörbaren Trommelwirbel (rechnerisch erzeugt, `npm run klaenge`), danach die Rangliste. Die 5 Sekunden bis zum automatischen Weiter laufen ab dann. Die Spannungspause vor jeder Auflösung bleibt ohne Klang.
 - **Begründung:** Wunsch des Nutzers.
+
+## 2026-12-20 · Höher oder tiefer: Serien nacheinander, immer schwerer
+
+- **Betrifft:** „Höher oder tiefer: Ablauf, Wette und Inhalte“, SPEC 6.3
+- **Entscheidung:**
+  - **Ein Handy, nacheinander:** Nicht mehr reihum ein Vergleich pro Spieler, sondern einer nach dem anderen in Sitzreihenfolge. Wer dran ist, bekommt so lange Vergleiche, bis er falsch tippt, zu langsam ist (10 s) oder 8 Vergleiche in Folge geschafft hat. Dann ist der Nächste dran. Die Durchgänge fallen weg. Jeder spielt genau eine Serie.
+  - **Immer schwerer:** Jeder Vergleich einer Serie ist mindestens so schwer wie der davor, der Nächste fängt wieder leicht an. Die Härte setzt sich zusammen aus der Schwierigkeit des Paars (Bekanntheit) und dem Abstand der beiden Werte: je näher beieinander, desto schwerer (Verhältnis 5 oder mehr: leicht, Verhältnis 1,1: am schwersten; bei Jahreszahlen zählt das Alter). Der erste Vergleich ist der leichteste aller gezogenen, der achte der schwerste. Über der Frage steht „Serie: 2 · mittel · Bestwert: 4“. In der Lobby werden die 10 gemeinsamen Vergleiche genauso von leicht nach schwer gezogen.
+  - **Wertung Ein Handy:** Längste Serie +300, zweitlängste Serie +100. Sind mehrere gleich lang vorn, bekommen alle +300 und es gibt keinen Zweiten. Gleich lange Zweite bekommen alle +100. Schafft niemand einen Vergleich, gewinnt keiner und alle Wetten sind verloren. Die Siegerwette fragt „Wer schafft die längste Serie?“. Lobby wertet weiter wie bisher (Letzter im Spiel +300, Zweiter +100).
+  - **Inhaltsbedarf:** 8 Vergleiche pro Spieler.
+  - Spielkarte „Höher oder tiefer“:
+    - Prinzip: Was ist größer? Wer falsch tippt, fliegt raus.
+    - 1. Chips auf den setzen, der die längste Serie schafft. 2. Einer nach dem anderen: Tipp, welches von zwei Dingen mehr hat. 3. Jeder Vergleich wird schwerer, falsch beendet deine Serie.
+    - Chips: Längste Serie +300, zweitlängste +100. Wetten: richtig doppelt, falsch weg.
+- **Begründung:** Wunsch des Nutzers: Die Vergleiche sollen schwerer werden, je weiter man kommt, und die Spieler sollen nacheinander spielen statt abwechselnd. Höchstens 8 pro Serie, damit eine Runde mit 12 Spielern nicht zu lang wird.

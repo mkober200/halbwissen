@@ -20,20 +20,23 @@ import { mitEinheit } from '@/ui/zahlen';
 import { type Vergleich } from '../inhalt';
 import {
   aktuellerVergleich,
-  DURCHGAENGE_MAX,
   hoeherOderTiefer,
   type HoeherOderTieferAktion,
   type HoeherOderTieferZustand,
+  laufendeSerie,
   naechsterAmZug,
   type Seite,
+  SERIE_MAX,
+  stufe,
+  VERGLEICHE_LOBBY,
 } from '../logic';
 
 type Props = RundenProps<HoeherOderTieferZustand, HoeherOderTieferAktion>;
 
 /**
- * Höher oder tiefer (SPEC 6.3): Erst wettet jeder geheim, wer am längsten drin bleibt. Dann
- * bekommt reihum jeder einen eigenen Vergleich, offen, mit 10 s. Nach jedem Vergleich sehen
- * alle die Werte und wer raus ist.
+ * Höher oder tiefer (SPEC 6.3): Erst wettet jeder geheim, wer gewinnt. Ein Handy: Dann spielt
+ * einer nach dem anderen seine Serie, offen, mit 10 s pro Vergleich, jeder Vergleich schwerer.
+ * Nach jedem Vergleich sehen alle die Werte.
  */
 export function HoeherOderTieferRunde(props: Props) {
   const { zustand: z, spieler, pausiert, senden } = props;
@@ -88,7 +91,11 @@ function Wetten({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId }
     <SiegerwetteEingabe
       spieler={teilnehmer}
       chips={spielerMitId(spieler, wer).chips}
-      frage={t('hoeherOderTiefer.wetteFrage')}
+      frage={
+        z.modus === 'einHandy'
+          ? t('hoeherOderTiefer.wetteFrageSerie')
+          : t('hoeherOderTiefer.wetteFrage')
+      }
       knopf={(wette) =>
         wette.einsatz > 0 && wette.auf
           ? t('hoeherOderTiefer.setzenMit', { betrag: wette.einsatz, name: nameVon(wette.auf) })
@@ -106,11 +113,19 @@ function VergleichWahl({ zustand: z, pausiert, senden, wer }: Props & { wer: Spi
   return (
     <View style={styles.block}>
       <FrageKopf
-        oben={t('hoeherOderTiefer.stand', {
-          durchgang: z.durchgang + 1,
-          von: DURCHGAENGE_MAX,
-          drin: z.drin.length,
-        })}
+        oben={
+          z.modus === 'einHandy'
+            ? t('hoeherOderTiefer.standSerie', {
+                serie: laufendeSerie(z),
+                stufe: t(`hoeherOderTiefer.stufe.${stufe(v)}`),
+                bestwert: Math.max(0, ...Object.values(z.serien)),
+              })
+            : t('hoeherOderTiefer.standLobby', {
+                nr: z.zuege.length + 1,
+                von: VERGLEICHE_LOBBY,
+                drin: z.drin.length,
+              })
+        }
         frage={v.frage}
       />
       <SeitenKnopf
@@ -129,7 +144,9 @@ function VergleichWahl({ zustand: z, pausiert, senden, wer }: Props & { wer: Spi
         testID="hot-b"
       />
       <Schrift art="klein" gedaempft>
-        {t('hoeherOderTiefer.hinweis')}
+        {z.modus === 'einHandy'
+          ? t('hoeherOderTiefer.hinweisSerie')
+          : t('hoeherOderTiefer.hinweis')}
       </Schrift>
     </View>
   );
@@ -221,12 +238,21 @@ function ZugErgebnis({ zustand: z, spieler, senden }: Props) {
   const wer = zug.fuer[0];
   const name = wer ? spielerMitId(spieler, wer).name : '';
   const antwort = wer ? zug.antworten[wer] : null;
+  const serie = wer ? (z.serien[wer] ?? 0) : 0;
   const titel =
-    zug.raus.length === 0
-      ? t('hoeherOderTiefer.bleibtDrin', { name })
-      : antwort === null
-        ? t('hoeherOderTiefer.keineAntwortRaus', { name })
-        : t('hoeherOderTiefer.istRaus', { name });
+    z.modus === 'einHandy'
+      ? zug.raus.length === 0
+        ? serie >= SERIE_MAX
+          ? t('hoeherOderTiefer.geschafft', { name, serie })
+          : t('hoeherOderTiefer.richtigSerie', { name, serie })
+        : antwort === null
+          ? t('hoeherOderTiefer.keineAntwortSerie', { name, serie })
+          : t('hoeherOderTiefer.istRausSerie', { name, serie })
+      : zug.raus.length === 0
+        ? t('hoeherOderTiefer.bleibtDrin', { name })
+        : antwort === null
+          ? t('hoeherOderTiefer.keineAntwortRaus', { name })
+          : t('hoeherOderTiefer.istRaus', { name });
   const naechster = naechsterAmZug(z);
   return (
     <View style={styles.block} testID="hot-zug">
@@ -249,9 +275,11 @@ function ZugErgebnis({ zustand: z, spieler, senden }: Props) {
       <WeiterKnopf
         onPress={() => senden({ typ: 'weiter' })}
         titel={
-          naechster
-            ? t('hoeherOderTiefer.weiterAn', { name: spielerMitId(spieler, naechster).name })
-            : t('hoeherOderTiefer.zurAufloesung')
+          naechster === wer
+            ? t('hoeherOderTiefer.naechsterVergleich')
+            : naechster
+              ? t('hoeherOderTiefer.weiterAn', { name: spielerMitId(spieler, naechster).name })
+              : t('hoeherOderTiefer.zurAufloesung')
         }
       />
     </View>
@@ -265,29 +293,44 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   // Wann jemand ausgeschieden ist: spätere zuerst.
   const rausBei: Record<SpielerId, number> = {};
   z.ausgeschieden.forEach((gruppe, i) => gruppe.forEach((id) => (rausBei[id] = i)));
-  const reihenfolge = [...z.teilnehmer].sort(
-    (a, b) => (rausBei[b] ?? Infinity) - (rausBei[a] ?? Infinity),
+  const serie = (id: SpielerId) => z.serien[id] ?? 0;
+  const einHandy = z.modus === 'einHandy';
+  // Ein Handy: längste Serie zuerst. Lobby: wer später raus ist, zuerst.
+  const reihenfolge = [...z.teilnehmer].sort((a, b) =>
+    einHandy ? serie(b) - serie(a) : (rausBei[b] ?? Infinity) - (rausBei[a] ?? Infinity),
   );
   const namen = e.gewinner.map((id) => spielerMitId(spieler, id).name).join(', ');
+  const kopf = einHandy
+    ? e.gewinner.length === 0
+      ? t('hoeherOderTiefer.niemandSerie')
+      : e.gewinner.length === 1
+        ? t('hoeherOderTiefer.laengsteSerie', { name: namen })
+        : t('hoeherOderTiefer.gleichLang', { namen })
+    : e.gewinner.length === 0
+      ? t('hoeherOderTiefer.niemand')
+      : e.gewinner.length === 1
+        ? t('hoeherOderTiefer.letzterIst', { name: namen })
+        : t('hoeherOderTiefer.mehrereDrin', { namen });
   return (
     <View style={styles.block} testID="aufloesung">
       <Schrift art="ueberschrift" accessibilityRole="header">
-        {e.gewinner.length === 0
-          ? t('hoeherOderTiefer.niemand')
-          : e.gewinner.length === 1
-            ? t('hoeherOderTiefer.letzterIst', { name: namen })
-            : t('hoeherOderTiefer.mehrereDrin', { namen })}
+        {kopf}
       </Schrift>
       {reihenfolge.map((id) => {
         const s = spielerMitId(spieler, id);
         const wette = e.wetten[id];
-        const teile = [
-          e.gewinner.includes(id)
-            ? t('hoeherOderTiefer.nochDrin')
-            : e.zweite.includes(id)
-              ? t('hoeherOderTiefer.zweiter')
-              : t('hoeherOderTiefer.raus'),
-        ];
+        const teile = einHandy
+          ? [
+              t('hoeherOderTiefer.serie', { serie: serie(id) }),
+              ...(e.zweite.includes(id) ? [t('hoeherOderTiefer.zweitlaengste')] : []),
+            ]
+          : [
+              e.gewinner.includes(id)
+                ? t('hoeherOderTiefer.nochDrin')
+                : e.zweite.includes(id)
+                  ? t('hoeherOderTiefer.zweiter')
+                  : t('hoeherOderTiefer.raus'),
+            ];
         if (wette && wette.auf && wette.einsatz > 0) {
           teile.push(
             t('hoeherOderTiefer.gesetztAuf', {
