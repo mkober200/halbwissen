@@ -145,7 +145,12 @@ export function pruefeRegeln(z: PartieZustand): string[] {
   return fehler;
 }
 
-function waehleAktion(z: PartieZustand, zufall: Zufall, naechsteId: () => string): PartieAktion {
+/** Eine zufällige, meist gültige Aktion für den aktuellen Stand; auch für Tests der Lobby. */
+export function waehleAktion(
+  z: PartieZustand,
+  zufall: Zufall,
+  naechsteId: () => string,
+): PartieAktion {
   if (z.pausiert) return { typ: 'fortsetzen' };
   const wurf = zufall.zahl();
   if (wurf < 0.01) return { typ: 'pause' };

@@ -19,6 +19,23 @@ export type Schritt = {
   timerMs: number | null;
 };
 
+/**
+ * Lobby: was ein einzelner Spieler gerade auf seinem Handy tun muss. Dort spielen alle
+ * gleichzeitig, jeder mit eigenem Timer (SPEC 3.3, 18.4).
+ */
+export type Zug = {
+  /**
+   * Name des Teilschritts, z. B. „wetten“ oder „frage-2“. Ändert er sich, beginnt der Timer
+   * dieses Spielers neu; folgen zwei gleiche Teilschritte direkt aufeinander, müssen sie
+   * verschieden heißen.
+   */
+  name: string;
+  /** Zeit für diesen Teilschritt; null ohne Timer. */
+  timerMs: number | null;
+  /** Hier wirkt der Joker „Zeit halbieren“ (DECISIONS.md „Zeit halbieren nur, wo …“). */
+  halbierbar?: boolean;
+};
+
 /** Aktionen, die jedes Minispiel versteht. */
 export type BasisAktion =
   /** Weiter von einem Anzeige-Schritt (z. B. Auflösung zur nächsten Frage). */
@@ -62,6 +79,12 @@ export interface Rundenlogik<Z, A extends { typ: string }, I = never> {
   oeffentlich(zustand: Z): unknown;
   /** Zusätzlich nur für diesen Spieler sichtbar. */
   privat(zustand: Z, spieler: SpielerId): unknown;
+  /**
+   * Lobby: der Zug dieses Spielers, wenn er sich von `schritt()` unterscheidet, etwa weil jeder
+   * für sich erst wettet und dann antwortet. Ohne diese Methode gilt für alle Offenen `schritt()`.
+   * Null, wenn der Spieler gerade nichts tun muss.
+   */
+  zug?(zustand: Z, spieler: SpielerId): Zug | null;
   /** Schlüssel, die in `oeffentlich` nie vorkommen dürfen (Prüfung in Tests und Simulation). */
   geheimeSchluessel: readonly string[];
   /** Für die Bot-Simulation: eine zufällige, meist gültige Aktion. */

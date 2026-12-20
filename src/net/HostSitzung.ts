@@ -1,0 +1,602 @@
+/**
+ * Der Host einer Lobby (SPEC 18.4): Sein Handy führt die Engine aus. Er nimmt Absichten der
+ * anderen an, prüft sie, schickt allen die öffentliche Sicht und jedem Spieler nur seine private.
+ * Timer laufen hier ab, nicht auf den Handys der Mitspieler. Nach jedem Phasenwechsel geht ein
+ * Snapshot an den Server, alle 5 Sekunden ein Herzschlag.
+ */
+import {
+  aktuellerSchritt,
+  type PartieAktion,
+  type PartieZustand,
+  reducePartie,
+} from '../engine/partie';
+import { darfSenden, oeffentlicheSicht, privateSicht, zugVon } from '../engine/sicht';
+import { ZWISCHENSTAND_MS } from '../engine/timer';
+import { type Ergebnis, erfolg, fehler, type SpielerId } from '../engine/typen';
+import {
+  HERZSCHLAG_MS,
+  mitglied,
+  type Raum,
+  type RaumEinstellungen,
+  type RaumStatus,
+  setzeAnwesende,
+  setzeEinstellungen,
+  spielerIm,
+  startSperre,
+} from '../lobby/raum';
+import type { LobbyDienst, Snapshot } from './dienst';
+import type { Leitung } from './leitung';
+import type { AnHost, FristNachricht } from './protokoll';
+import {
+  type Frist,
+  KULANZ_MS,
+  type LobbySicht,
+  SICHERN_NACH_MS,
+  type PartieAnleger,
+  type Sitzung,
+  type SitzungsEnde,
+  TROMMELWIRBEL_MS,
+} from './sitzung';
+import type { Uhr } from './uhr';
+
+type LaufendeFrist = Frist & { abbrechen: (() => void) | null };
+
+export type HostOptionen = {
+  dienst: LobbyDienst;
+  ich: string;
+  raum: Raum;
+  uhr: Uhr;
+  anlegen: PartieAnleger;
+  /** Nach einem Host-Wechsel: der letzte Snapshot des alten Hosts (SPEC 18.4). */
+  snapshot?: Snapshot | null;
+  /** Ein anderer ist inzwischen Host: Dieses Handy wird wieder Mitspieler. */
+  beiAbgeloest?: () => void;
+};
+
+export class HostSitzung implements Sitzung {
+  private readonly dienst: LobbyDienst;
+  private readonly ich: string;
+  private readonly uhr: Uhr;
+  private readonly anlegen: PartieAnleger;
+  private readonly beiAbgeloest: () => void;
+  private readonly leitung: Leitung;
+  private readonly zuhoerer = new Set<() => void>();
+  private readonly abmelden: (() => void)[] = [];
+
+  private raum: Raum;
+  private zustand: PartieZustand | null;
+  private version: number;
+  private anwesend: ReadonlySet<string>;
+  private verbunden = true;
+  private ende: SitzungsEnde | null = null;
+  private abgelehnt: LobbySicht['abgelehnt'] = null;
+  private geschlossen = false;
+
+  private readonly fristen = new Map<SpielerId, LaufendeFrist>();
+  private readonly gesendet = new Map<SpielerId, string>();
+  private weiter: { schluessel: string; abbrechen: () => void } | null = null;
+  private herzschlagAus: (() => void) | null = null;
+  private sichernAus: (() => void) | null = null;
+  /** Hält Aufrufe an den Server in Reihenfolge. */
+  private reihe: Promise<void> = Promise.resolve();
+  private zwischenspeicher: LobbySicht | null = null;
+
+  constructor(o: HostOptionen) {
+    this.dienst = o.dienst;
+    this.ich = o.ich;
+    this.uhr = o.uhr;
+    this.anlegen = o.anlegen;
+    this.beiAbgeloest = o.beiAbgeloest ?? (() => {});
+    this.raum = o.raum;
+    this.zustand = o.snapshot?.zustand ?? null;
+    this.version = (o.snapshot?.version ?? 0) + 1;
+    this.anwesend = new Set([o.ich]);
+    this.leitung = o.dienst.verbinde(o.raum.code, true);
+    this.leitung.kenne(o.raum.mitglieder.map((m) => m.id));
+    this.abmelden.push(
+      this.leitung.beiAnHost((von, nachricht) => this.empfange(von, nachricht)),
+      this.leitung.beiAnwesenheit((ids) => this.beiAnwesenheit(ids)),
+      this.leitung.beiVerbindung((verbunden) => this.beiVerbindung(verbunden)),
+    );
+    this.planeHerzschlag();
+    // Ohne Snapshot gibt es nichts fortzusetzen: zurück in den Warteraum.
+    if (!this.zustand && this.raum.status !== 'warteraum') this.setzeStatus('warteraum');
+    if (this.zustand) {
+      // Übernommen: Die Timer beginnen neu, dann bekommen alle den Stand vom neuen Host.
+      this.planeFristen();
+      this.planeWeiter();
+    }
+    this.sendeRaum();
+    this.sendeStand();
+    this.sendeAllePrivat(true);
+    this.inReihe(() => this.ladeRaum());
+  }
+
+  // ---------------------------------------------------------------- Sicht
+
+  sicht(): LobbySicht {
+    if (this.zwischenspeicher) return this.zwischenspeicher;
+    const frist = this.fristen.get(this.ich);
+    this.zwischenspeicher = {
+      ich: this.ich,
+      istHost: true,
+      raum: this.raum,
+      partie: this.zustand ? oeffentlicheSicht(this.zustand) : null,
+      privat: this.zustand ? privateSicht(this.zustand, this.ich) : null,
+      frist: frist
+        ? { name: frist.name, dauerMs: frist.dauerMs, endet: frist.endet, restMs: frist.restMs }
+        : null,
+      verbunden: this.verbunden,
+      hostFehlt: false,
+      ende: this.ende,
+      abgelehnt: this.abgelehnt,
+    };
+    return this.zwischenspeicher;
+  }
+
+  abonnieren(zuhoerer: () => void): () => void {
+    this.zuhoerer.add(zuhoerer);
+    return () => {
+      this.zuhoerer.delete(zuhoerer);
+    };
+  }
+
+  private melde(): void {
+    this.zwischenspeicher = null;
+    for (const zuhoerer of [...this.zuhoerer]) zuhoerer();
+  }
+
+  /** Nur für Tests und den Snapshot: der volle Zustand. Er verlässt den Host sonst nie. */
+  vollerZustand(): PartieZustand | null {
+    return this.zustand;
+  }
+
+  // ---------------------------------------------------------------- Senden
+
+  private sendeRaum(): void {
+    this.leitung.anAlle({ t: 'raum', raum: this.raum });
+  }
+
+  private standNachricht() {
+    return {
+      t: 'stand' as const,
+      host: this.ich,
+      version: this.version,
+      partie: this.zustand ? oeffentlicheSicht(this.zustand) : null,
+    };
+  }
+
+  private sendeStand(): void {
+    this.leitung.anAlle(this.standNachricht());
+  }
+
+  private fristNachricht(id: SpielerId): FristNachricht | null {
+    const frist = this.fristen.get(id);
+    if (!frist) return null;
+    return {
+      name: frist.name,
+      dauerMs: frist.dauerMs,
+      restMs: frist.endet !== null ? Math.max(0, frist.endet - this.uhr.jetzt()) : frist.restMs,
+      laeuft: frist.endet !== null,
+    };
+  }
+
+  /** Schickt einem Spieler seine private Sicht, aber nur, wenn sich etwas geändert hat. */
+  private sendePrivat(id: SpielerId, erzwingen = false): void {
+    if (id === this.ich || !this.zustand) return;
+    if (!this.zustand.spieler.some((s) => s.id === id)) return;
+    const sicht = privateSicht(this.zustand, id);
+    const frist = this.fristNachricht(id);
+    const schluessel = JSON.stringify([sicht, frist ? [frist.name, frist.laeuft] : null]);
+    if (!erzwingen && this.gesendet.get(id) === schluessel) return;
+    this.gesendet.set(id, schluessel);
+    this.leitung.anEinen(id, { t: 'privat', version: this.version, sicht, frist });
+  }
+
+  private sendeAllePrivat(erzwingen = false): void {
+    for (const s of this.zustand?.spieler ?? []) this.sendePrivat(s.id, erzwingen);
+  }
+
+  /** Jemand ist (wieder) da: Er bekommt Raum, Stand und seine private Sicht. */
+  private begruesse(id: string): void {
+    if (id === this.ich || !mitglied(this.raum, id)) return;
+    this.leitung.anEinen(id, { t: 'raum', raum: this.raum });
+    this.leitung.anEinen(id, this.standNachricht());
+    this.sendePrivat(id, true);
+  }
+
+  // ---------------------------------------------------------------- Empfangen
+
+  private empfange(von: string, nachricht: AnHost): void {
+    if (this.geschlossen) return;
+    switch (nachricht.t) {
+      case 'hallo':
+        this.inReihe(async () => {
+          if (!mitglied(this.raum, von)) await this.ladeRaum();
+          this.begruesse(von);
+        });
+        break;
+      case 'tschuess':
+        this.inReihe(() => this.ladeRaum());
+        break;
+      case 'aktion':
+        this.verarbeite(von, nachricht.aktion, nachricht.nr);
+        break;
+    }
+  }
+
+  private beiAnwesenheit(ids: ReadonlySet<string>): void {
+    if (this.geschlossen) return;
+    const vorher = this.anwesend;
+    this.anwesend = new Set([...ids, this.ich]);
+    const neuDa = [...this.anwesend].filter((id) => !vorher.has(id));
+    this.setzeRaum(setzeAnwesende(this.raum, this.anwesend));
+    if (neuDa.length === 0) return;
+    this.inReihe(async () => {
+      if (neuDa.some((id) => !mitglied(this.raum, id))) await this.ladeRaum();
+      for (const id of neuDa) this.begruesse(id);
+    });
+  }
+
+  private beiVerbindung(verbunden: boolean): void {
+    if (this.verbunden === verbunden) return;
+    this.verbunden = verbunden;
+    this.melde();
+    if (!verbunden) return;
+    // Zurück nach einer Unterbrechung: Vielleicht ist inzwischen ein anderer Host.
+    this.inReihe(async () => {
+      if (!(await this.schlage())) return;
+      await this.ladeRaum();
+      this.sendeRaum();
+      this.sendeStand();
+      this.sendeAllePrivat(true);
+    });
+  }
+
+  // ---------------------------------------------------------------- Server
+
+  private inReihe(aufgabe: () => Promise<void>): void {
+    this.reihe = this.reihe
+      .then(() => (this.geschlossen ? undefined : aufgabe()))
+      .catch((grund: unknown) =>
+        console.warn('Lobby: Aufruf an den Server fehlgeschlagen.', grund),
+      );
+  }
+
+  /** Wartet, bis alle laufenden Aufrufe an den Server durch sind (für Tests). */
+  ruhe(): Promise<void> {
+    return this.reihe;
+  }
+
+  private beende(ende: SitzungsEnde): void {
+    if (this.ende) return;
+    this.ende = ende;
+    this.schliesse();
+    this.melde();
+  }
+
+  /** Herzschlag (SPEC 18.4). false, wenn dieses Handy nicht mehr Host ist. */
+  private async schlage(): Promise<boolean> {
+    const ergebnis = await this.dienst.herzschlag(this.raum.code);
+    if (ergebnis.ok || this.geschlossen) return true;
+    if (ergebnis.grund === 'nur-host') {
+      this.schliesse();
+      this.beiAbgeloest();
+      return false;
+    }
+    if (ergebnis.grund === 'kein-raum') {
+      this.beende('raum-weg');
+      return false;
+    }
+    return true;
+  }
+
+  private planeHerzschlag(): void {
+    this.herzschlagAus = this.uhr.nach(HERZSCHLAG_MS, () => {
+      if (this.geschlossen) return;
+      this.inReihe(async () => {
+        await this.schlage();
+      });
+      this.planeHerzschlag();
+    });
+  }
+
+  /** Holt die Mitglieder vom Server. Status und Einstellungen bestimmt der Host selbst. */
+  private async ladeRaum(): Promise<void> {
+    const ergebnis = await this.dienst.ladeRaum(this.raum.code);
+    if (this.geschlossen) return;
+    if (!ergebnis.ok) {
+      if (ergebnis.grund === 'kein-raum') this.beende('raum-weg');
+      return;
+    }
+    const server = ergebnis.wert;
+    if (server.hostId !== this.ich) {
+      this.schliesse();
+      this.beiAbgeloest();
+      return;
+    }
+    this.leitung.kenne(server.mitglieder.map((m) => m.id));
+    this.setzeRaum(
+      setzeAnwesende(
+        { ...server, status: this.raum.status, einstellungen: this.raum.einstellungen },
+        this.anwesend,
+      ),
+    );
+    this.gleicheSpielerAb();
+  }
+
+  /**
+   * Bringt die Partie auf den Stand des Raums: Wer während der Partie beitritt, steigt zur
+   * nächsten Runde ein (SPEC 4.6). Wer den Raum verlassen hat, ist nicht mehr dabei.
+   */
+  private gleicheSpielerAb(): void {
+    const z = this.zustand;
+    if (!z || z.phase === 'endstand') return;
+    const imRaum = new Set(spielerIm(this.raum).map((m) => m.id));
+    for (const m of spielerIm(this.raum)) {
+      const dabei =
+        z.spieler.some((s) => s.id === m.id) ||
+        z.wartend.some((s) => s.id === m.id) ||
+        z.entfernt.includes(m.id);
+      if (!dabei)
+        this.wende({
+          typ: 'spielerHinzufuegen',
+          spieler: { id: m.id, name: m.name, avatar: m.avatar },
+        });
+    }
+    for (const s of [...z.spieler, ...z.wartend]) {
+      // Geht es nicht (sonst wären es zu wenige), bleibt der Platz leer: keine Eingabe.
+      if (!imRaum.has(s.id)) this.wende({ typ: 'spielerEntfernen', spieler: s.id });
+    }
+  }
+
+  private setzeRaum(neu: Raum): void {
+    if (neu === this.raum || JSON.stringify(neu) === JSON.stringify(this.raum)) return;
+    this.raum = neu;
+    this.sendeRaum();
+    this.melde();
+  }
+
+  private setzeStatus(status: RaumStatus): void {
+    if (this.raum.status === status) return;
+    this.setzeRaum({ ...this.raum, status });
+    this.inReihe(async () => {
+      await this.dienst.speichereRaum(this.raum.code, { status });
+    });
+  }
+
+  private sichere(): void {
+    this.sichernAus?.();
+    this.sichernAus = null;
+    const z = this.zustand;
+    if (!z || this.geschlossen) return;
+    const snapshot: Snapshot = { version: this.version, zustand: z };
+    this.inReihe(async () => {
+      await this.dienst.speichereSnapshot(this.raum.code, snapshot);
+    });
+  }
+
+  // ---------------------------------------------------------------- Engine
+
+  sende(aktion: PartieAktion): void {
+    this.verarbeite(this.ich, aktion, null);
+  }
+
+  private verarbeite(von: string, aktion: PartieAktion, nr: number | null): void {
+    const ablehnen = (grund: string) => {
+      if (nr !== null) this.leitung.anEinen(von, { t: 'abgelehnt', nr, grund });
+      else {
+        this.abgelehnt = { nr: -1, grund };
+        this.melde();
+      }
+    };
+    const z = this.zustand;
+    if (!z) return ablehnen('keine-partie');
+    const istSpieler = z.spieler.some((s) => s.id === von);
+    if (!istSpieler && von !== this.raum.hostId) return ablehnen('kein-spieler');
+    let erlaubt = false;
+    try {
+      erlaubt = darfSenden(aktion, von, this.raum.hostId);
+    } catch {
+      // Unsinn von einem anderen Handy: wie nicht erlaubt.
+    }
+    if (!erlaubt) return ablehnen('nicht-erlaubt');
+    const ergebnis = this.wende(aktion);
+    if (!ergebnis.ok) ablehnen(ergebnis.grund);
+  }
+
+  /** Führt eine Aktion in der Engine aus. Ungültiges ändert nichts. */
+  private wende(aktion: PartieAktion): Ergebnis<PartieZustand> {
+    if (!this.zustand) return fehler('keine-partie');
+    let ergebnis: Ergebnis<PartieZustand>;
+    try {
+      ergebnis = reducePartie(this.zustand, aktion);
+    } catch (grund) {
+      // Eine kaputte Aktion von einem anderen Handy darf den Host nicht abstürzen lassen.
+      console.warn('Lobby: Aktion hat die Engine zum Stolpern gebracht.', grund);
+      return fehler('aktion-kaputt');
+    }
+    if (ergebnis.ok) this.uebernimm(ergebnis.wert);
+    return ergebnis;
+  }
+
+  private uebernimm(neu: PartieZustand): void {
+    const vorher = this.zustand;
+    this.zustand = neu;
+    this.version += 1;
+    this.planeFristen();
+    this.planeWeiter();
+    this.sendeStand();
+    this.sendeAllePrivat();
+    // Snapshot nach jedem Phasenwechsel sofort (SPEC 18.4), nach jeder anderen Eingabe kurz
+    // gesammelt: So geht bei einem Host-Wechsel auch mitten im Schritt nichts verloren.
+    if (
+      !vorher ||
+      vorher.phase !== neu.phase ||
+      vorher.rundeIndex !== neu.rundeIndex ||
+      aktuellerSchritt(vorher)?.name !== aktuellerSchritt(neu)?.name
+    ) {
+      this.sichere();
+    } else {
+      this.sichernAus ??= this.uhr.nach(SICHERN_NACH_MS, () => this.sichere());
+    }
+    if (neu.phase === 'endstand') this.setzeStatus('beendet');
+    this.melde();
+  }
+
+  // ---------------------------------------------------------------- Timer
+
+  /** Jeder Spieler hat für seinen Zug eine eigene Frist; sie läuft beim Host ab (SPEC 18.4). */
+  private planeFristen(): void {
+    const z = this.zustand;
+    const jetzt = this.uhr.jetzt();
+    const offen = new Set<SpielerId>();
+    if (z) {
+      for (const s of z.spieler) {
+        const zug = zugVon(z, s.id);
+        if (!zug || zug.timerMs === null) continue;
+        offen.add(s.id);
+        const name = `${z.rundeIndex}:${z.phase}:${zug.name}`;
+        let frist = this.fristen.get(s.id);
+        if (!frist || frist.name !== name) {
+          frist?.abbrechen?.();
+          frist = {
+            name,
+            dauerMs: zug.timerMs,
+            endet: null,
+            restMs: zug.timerMs,
+            abbrechen: null,
+          };
+          this.fristen.set(s.id, frist);
+        }
+        if (z.pausiert && frist.endet !== null) {
+          // Pause: Alle Timer stoppen (SPEC 4.6).
+          frist.abbrechen?.();
+          frist.abbrechen = null;
+          frist.restMs = Math.max(0, frist.endet - jetzt);
+          frist.endet = null;
+        } else if (!z.pausiert && frist.endet === null) {
+          frist.endet = jetzt + frist.restMs;
+          const id = s.id;
+          frist.abbrechen = this.uhr.nach(frist.restMs + KULANZ_MS, () =>
+            this.fristAbgelaufen(id, name),
+          );
+        }
+      }
+    }
+    for (const [id, frist] of this.fristen) {
+      if (offen.has(id)) continue;
+      frist.abbrechen?.();
+      this.fristen.delete(id);
+    }
+  }
+
+  private fristAbgelaufen(id: SpielerId, name: string): void {
+    const frist = this.fristen.get(id);
+    if (this.geschlossen || !frist || frist.name !== name || !this.zustand) return;
+    this.fristen.delete(id);
+    const aktion = { typ: 'zeitAbgelaufen' as const, spieler: id };
+    const ergebnis = this.wende(
+      this.zustand.phase === 'stechen' ? { typ: 'stechen', aktion } : { typ: 'runde', aktion },
+    );
+    // Nimmt die Engine das nicht an, läuft die Frist neu: So bleibt nie jemand ohne Timer offen.
+    if (!ergebnis.ok) {
+      this.planeFristen();
+      this.sendePrivat(id);
+      this.melde();
+    }
+  }
+
+  /** Der Zwischenstand geht nach 5 Sekunden von selbst weiter (SPEC 4.4), auch für alle anderen. */
+  private planeWeiter(): void {
+    const z = this.zustand;
+    const schluessel =
+      z && z.phase === 'zwischenstand' && !z.pausiert ? `zwischenstand:${z.rundeIndex}` : null;
+    if (this.weiter?.schluessel === schluessel) return;
+    this.weiter?.abbrechen();
+    this.weiter = null;
+    if (schluessel === null) return;
+    this.weiter = {
+      schluessel,
+      abbrechen: this.uhr.nach(TROMMELWIRBEL_MS + ZWISCHENSTAND_MS, () => {
+        this.weiter = null;
+        if (!this.geschlossen) this.wende({ typ: 'weiter' });
+      }),
+    };
+  }
+
+  // ---------------------------------------------------------------- Host-Menü
+
+  /** Länge und Altersstufe, nur im Warteraum und zwischen zwei Partien. */
+  stelleEin(einstellungen: Partial<RaumEinstellungen>): Ergebnis<null> {
+    const ergebnis = setzeEinstellungen(this.raum, this.ich, einstellungen);
+    if (!ergebnis.ok) return ergebnis;
+    this.setzeRaum(ergebnis.wert);
+    const neu = ergebnis.wert.einstellungen;
+    this.inReihe(async () => {
+      await this.dienst.speichereRaum(this.raum.code, { einstellungen: neu });
+    });
+    return erfolg(null);
+  }
+
+  /** Startet die Partie mit allen Spielern im Raum; nach dem Endstand ist das die Revanche. */
+  async starte(): Promise<Ergebnis<null>> {
+    const sperre = startSperre(this.raum, this.ich);
+    if (sperre) return fehler(sperre);
+    if (this.zustand && this.zustand.phase !== 'endstand') return fehler('partie-laeuft');
+    const spieler = spielerIm(this.raum).map(({ id, name, avatar }) => ({ id, name, avatar }));
+    const ergebnis = await this.anlegen({ spieler, einstellungen: this.raum.einstellungen });
+    if (this.geschlossen) return fehler('geschlossen');
+    if (!ergebnis.ok) return ergebnis;
+    this.gesendet.clear();
+    this.setzeStatus('partie');
+    this.uebernimm(ergebnis.wert);
+    return erfolg(null);
+  }
+
+  /** Spieler entfernen (SPEC 4.6): Er fliegt raus und kann diesem Raum nicht wieder beitreten. */
+  async entferne(id: string): Promise<Ergebnis<null>> {
+    if (id === this.ich) return fehler('host-kann-nicht-gehen');
+    const z = this.zustand;
+    const inPartie =
+      z &&
+      z.phase !== 'endstand' &&
+      (z.spieler.some((s) => s.id === id) || z.wartend.some((s) => s.id === id));
+    if (inPartie) {
+      const ergebnis = this.wende({ typ: 'spielerEntfernen', spieler: id });
+      if (!ergebnis.ok) return fehler(ergebnis.grund);
+    }
+    const ergebnis = await this.dienst.entferne(this.raum.code, id);
+    if (!ergebnis.ok) return ergebnis;
+    this.leitung.anEinen(id, { t: 'entfernt' });
+    await this.ladeRaum();
+    return erfolg(null);
+  }
+
+  async verlasse(): Promise<void> {
+    if (this.geschlossen) return;
+    // Der Nachfolger spielt mit dem letzten Stand weiter (SPEC 18.4).
+    if (this.zustand && this.zustand.phase !== 'endstand') {
+      await this.dienst.speichereSnapshot(this.raum.code, {
+        version: this.version,
+        zustand: this.zustand,
+      });
+    }
+    await this.dienst.verlasse(this.raum.code);
+    this.leitung.anAlle({ t: 'hostGeht' });
+    this.beende('verlassen');
+  }
+
+  schliesse(): void {
+    if (this.geschlossen) return;
+    this.geschlossen = true;
+    for (const frist of this.fristen.values()) frist.abbrechen?.();
+    this.fristen.clear();
+    this.weiter?.abbrechen();
+    this.weiter = null;
+    this.herzschlagAus?.();
+    this.sichernAus?.();
+    for (const ab of this.abmelden) ab();
+    this.leitung.schliessen();
+  }
+}

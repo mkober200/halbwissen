@@ -1,0 +1,296 @@
+/**
+ * Ein Mitspieler oder Zuschauer in einer Lobby (SPEC 18.4): Sein Handy kennt nur die öffentliche
+ * Sicht und die eigene private. Es schickt Absichten an den Host und zeigt, was der Host meldet.
+ * Fehlt der Host, übernimmt nach 15 Sekunden der am längsten anwesende Spieler.
+ */
+import type { PartieAktion } from '../engine/partie';
+import type { OeffentlichePartie, PrivateSicht } from '../engine/sicht';
+import {
+  HOST_WEG_NACH_MS,
+  hostFehlt,
+  mitglied,
+  type Raum,
+  setzeAnwesende,
+  spielerIm,
+} from '../lobby/raum';
+import type { LobbyDienst } from './dienst';
+import type { Leitung } from './leitung';
+import type { AnEinen } from './protokoll';
+import {
+  type Frist,
+  HALLO_WIEDERHOLEN_MS,
+  HOST_NOCHMAL_MS,
+  HOST_PUFFER_MS,
+  HOST_STAFFEL_MS,
+  type LobbySicht,
+  type Sitzung,
+  type SitzungsEnde,
+} from './sitzung';
+import type { Uhr } from './uhr';
+
+export type GastOptionen = {
+  dienst: LobbyDienst;
+  ich: string;
+  raum: Raum;
+  uhr: Uhr;
+  /** Dieses Handy ist jetzt Host (`claim_host` hat geklappt): Die Verbindung wechselt die Rolle. */
+  beiWerdeHost?: (raum: Raum) => void;
+};
+
+export class GastSitzung implements Sitzung {
+  private readonly dienst: LobbyDienst;
+  private readonly ich: string;
+  private readonly uhr: Uhr;
+  private readonly beiWerdeHost: (raum: Raum) => void;
+  private readonly leitung: Leitung;
+  private readonly zuhoerer = new Set<() => void>();
+  private readonly abmelden: (() => void)[] = [];
+
+  private raum: Raum;
+  private partie: OeffentlichePartie | null = null;
+  private privat: PrivateSicht | null = null;
+  private frist: Frist | null = null;
+  private version = -1;
+  private anwesend: ReadonlySet<string>;
+  private verbunden = true;
+  private ende: SitzungsEnde | null = null;
+  private abgelehnt: LobbySicht['abgelehnt'] = null;
+  private geschlossen = false;
+  private nr = 0;
+
+  /** Der Host hat sich abgemeldet: nicht erst 15 Sekunden warten. */
+  private hostGegangen = false;
+  private begruesst = false;
+  private halloAus: (() => void) | null = null;
+  private uebernahmeAus: (() => void) | null = null;
+  private zwischenspeicher: LobbySicht | null = null;
+
+  constructor(o: GastOptionen) {
+    this.dienst = o.dienst;
+    this.ich = o.ich;
+    this.uhr = o.uhr;
+    this.beiWerdeHost = o.beiWerdeHost ?? (() => {});
+    this.raum = o.raum;
+    // Bis die Leitung meldet, wer da ist, gilt der Host als da.
+    this.anwesend = new Set([o.ich, o.raum.hostId]);
+    this.leitung = o.dienst.verbinde(o.raum.code, false);
+    this.abmelden.push(
+      this.leitung.beiVomHost((nachricht) => this.empfange(nachricht)),
+      this.leitung.beiAnwesenheit((ids) => this.beiAnwesenheit(ids)),
+      this.leitung.beiVerbindung((verbunden) => this.beiVerbindung(verbunden)),
+    );
+    this.sageHallo();
+    this.pruefeHost();
+  }
+
+  // ---------------------------------------------------------------- Sicht
+
+  private fehltHost(): boolean {
+    return this.hostGegangen || hostFehlt(this.raum) || !this.anwesend.has(this.raum.hostId);
+  }
+
+  sicht(): LobbySicht {
+    this.zwischenspeicher ??= {
+      ich: this.ich,
+      istHost: false,
+      raum: this.raum,
+      partie: this.partie,
+      privat: this.privat,
+      frist: this.frist,
+      verbunden: this.verbunden,
+      hostFehlt: this.fehltHost(),
+      ende: this.ende,
+      abgelehnt: this.abgelehnt,
+    };
+    return this.zwischenspeicher;
+  }
+
+  abonnieren(zuhoerer: () => void): () => void {
+    this.zuhoerer.add(zuhoerer);
+    return () => {
+      this.zuhoerer.delete(zuhoerer);
+    };
+  }
+
+  private melde(): void {
+    this.zwischenspeicher = null;
+    for (const zuhoerer of [...this.zuhoerer]) zuhoerer();
+  }
+
+  // ---------------------------------------------------------------- Empfangen
+
+  /** Fragt den Host nach dem Stand, bis er geantwortet hat. */
+  private sageHallo(): void {
+    this.halloAus?.();
+    this.halloAus = null;
+    if (this.geschlossen) return;
+    this.leitung.anHost({ t: 'hallo' });
+    this.halloAus = this.uhr.nach(HALLO_WIEDERHOLEN_MS, () => {
+      this.halloAus = null;
+      if (!this.begruesst) this.sageHallo();
+    });
+  }
+
+  private setzeRaum(neu: Raum): void {
+    const hostWechsel = neu.hostId !== this.raum.hostId;
+    this.raum = setzeAnwesende(neu, this.anwesend);
+    if (hostWechsel) {
+      // Ein neuer Host zählt seine Versionen neu.
+      this.version = -1;
+      this.hostGegangen = false;
+    }
+    if (!mitglied(this.raum, this.ich)) {
+      // Nicht mehr in der Liste: vom Host entfernt.
+      this.beende('entfernt');
+      return;
+    }
+    this.pruefeHost();
+  }
+
+  private empfange(nachricht: AnEinen): void {
+    if (this.geschlossen) return;
+    switch (nachricht.t) {
+      case 'raum':
+        this.begruesst = true;
+        this.setzeRaum(nachricht.raum);
+        break;
+      case 'stand':
+        if (nachricht.host !== this.raum.hostId || nachricht.version < this.version) return;
+        this.begruesst = true;
+        this.version = nachricht.version;
+        this.partie = nachricht.partie;
+        if (!nachricht.partie) {
+          this.privat = null;
+          this.frist = null;
+        }
+        break;
+      case 'privat': {
+        if (nachricht.version < this.version) return;
+        this.privat = nachricht.sicht;
+        const f = nachricht.frist;
+        this.frist = f
+          ? {
+              name: f.name,
+              dauerMs: f.dauerMs,
+              endet: f.laeuft ? this.uhr.jetzt() + f.restMs : null,
+              restMs: f.restMs,
+            }
+          : null;
+        break;
+      }
+      case 'abgelehnt':
+        this.abgelehnt = { nr: nachricht.nr, grund: nachricht.grund };
+        break;
+      case 'entfernt':
+        this.beende('entfernt');
+        return;
+      case 'hostGeht':
+        this.hostGegangen = true;
+        this.pruefeHost();
+        break;
+    }
+    this.melde();
+  }
+
+  private beiAnwesenheit(ids: ReadonlySet<string>): void {
+    if (this.geschlossen) return;
+    this.anwesend = new Set([...ids, this.ich]);
+    this.raum = setzeAnwesende(this.raum, this.anwesend);
+    this.pruefeHost();
+    this.melde();
+  }
+
+  private beiVerbindung(verbunden: boolean): void {
+    if (this.verbunden === verbunden) return;
+    this.verbunden = verbunden;
+    if (verbunden) {
+      // Wieder da (SPEC 18.4): Der Platz ist noch reserviert, der Host schickt den Stand.
+      this.begruesst = false;
+      this.sageHallo();
+    }
+    this.melde();
+  }
+
+  // ---------------------------------------------------------------- Host-Wechsel
+
+  /** Die Reihenfolge der Anwärter: verbundene Spieler, der am längsten anwesende zuerst. */
+  private rang(): number {
+    return spielerIm(this.raum)
+      .filter((m) => m.anwesend && m.id !== this.raum.hostId)
+      .sort((a, b) => a.beigetreten - b.beigetreten || a.id.localeCompare(b.id))
+      .findIndex((m) => m.id === this.ich);
+  }
+
+  private pruefeHost(): void {
+    if (this.geschlossen) return;
+    if (!this.fehltHost() || !this.verbunden) {
+      this.uebernahmeAus?.();
+      this.uebernahmeAus = null;
+      return;
+    }
+    if (this.uebernahmeAus) return;
+    const rang = this.rang();
+    // Zuschauer werden nie Host.
+    if (rang < 0) return;
+    const sofort = this.hostGegangen || hostFehlt(this.raum);
+    // Etwas länger als die 15 Sekunden des Servers, weil die Uhren nicht genau gleich gehen.
+    this.plane((sofort ? 0 : HOST_WEG_NACH_MS + HOST_PUFFER_MS) + rang * HOST_STAFFEL_MS);
+  }
+
+  private plane(ms: number): void {
+    this.uebernahmeAus = this.uhr.nach(ms, () => {
+      this.uebernahmeAus = null;
+      void this.uebernimm();
+    });
+  }
+
+  private async uebernimm(): Promise<void> {
+    if (this.geschlossen || !this.fehltHost() || !this.verbunden) return;
+    const ergebnis = await this.dienst.uebernimmHost(this.raum.code);
+    if (this.geschlossen) return;
+    if (ergebnis.ok) {
+      if (ergebnis.wert.hostId === this.ich) {
+        this.schliesse();
+        this.beiWerdeHost(ergebnis.wert);
+      }
+      return;
+    }
+    if (ergebnis.grund === 'kein-raum') {
+      this.beende('raum-weg');
+      return;
+    }
+    // Der Server sieht den Host noch (oder ist nicht erreichbar): später noch einmal fragen.
+    if (this.fehltHost() && !this.uebernahmeAus) this.plane(HOST_NOCHMAL_MS);
+  }
+
+  // ---------------------------------------------------------------- Aktionen
+
+  sende(aktion: PartieAktion): void {
+    if (this.geschlossen) return;
+    this.nr += 1;
+    this.leitung.anHost({ t: 'aktion', nr: this.nr, aktion });
+  }
+
+  private beende(ende: SitzungsEnde): void {
+    if (this.ende) return;
+    this.ende = ende;
+    this.schliesse();
+    this.melde();
+  }
+
+  async verlasse(): Promise<void> {
+    if (this.geschlossen) return;
+    await this.dienst.verlasse(this.raum.code);
+    this.leitung.anHost({ t: 'tschuess' });
+    this.beende('verlassen');
+  }
+
+  schliesse(): void {
+    if (this.geschlossen) return;
+    this.geschlossen = true;
+    this.halloAus?.();
+    this.uebernahmeAus?.();
+    for (const ab of this.abmelden) ab();
+    this.leitung.schliessen();
+  }
+}

@@ -1,0 +1,75 @@
+/**
+ * Was die Oberfläche von einer Lobby sieht, egal ob dieses Handy Host oder Mitspieler ist
+ * (SPEC 18.4). Der Host hält dahinter den vollen Zustand, alle anderen nur ihre Sicht.
+ */
+import type { PartieAktion, PartieZustand } from '../engine/partie';
+import type { OeffentlichePartie, PrivateSicht } from '../engine/sicht';
+import type { Ergebnis, NeuerSpieler } from '../engine/typen';
+import type { Raum, RaumEinstellungen } from '../lobby/raum';
+
+/** Die eigene Frist, mit der Uhr dieses Handys gerechnet. */
+export type Frist = {
+  name: string;
+  dauerMs: number;
+  /** Zeitpunkt, an dem die Zeit um ist; null, solange sie steht (Pause). */
+  endet: number | null;
+  /** Rest, solange die Zeit steht. */
+  restMs: number;
+};
+
+/** Warum dieses Handy nicht mehr im Raum ist. */
+export type SitzungsEnde = 'entfernt' | 'raum-weg' | 'verlassen';
+
+export type LobbySicht = {
+  ich: string;
+  istHost: boolean;
+  raum: Raum;
+  /** Null im Warteraum. */
+  partie: OeffentlichePartie | null;
+  /** Null für Zuschauer und im Warteraum. */
+  privat: PrivateSicht | null;
+  frist: Frist | null;
+  /** Ob dieses Handy gerade verbunden ist (SPEC 18.8: Banner bei Verbindungsverlust). */
+  verbunden: boolean;
+  /** Der Host ist gerade nicht erreichbar; nach 15 Sekunden übernimmt ein anderer (SPEC 18.4). */
+  hostFehlt: boolean;
+  ende: SitzungsEnde | null;
+  /** Die letzte abgelehnte eigene Aktion. */
+  abgelehnt: { nr: number; grund: string } | null;
+};
+
+export interface Sitzung {
+  sicht(): LobbySicht;
+  /** Meldet jede Änderung der Sicht. */
+  abonnieren(zuhoerer: () => void): () => void;
+  /** Schickt eine Absicht. Mitspieler: nur für sich selbst; Host: auch den Ablauf. */
+  sende(aktion: PartieAktion): void;
+  /** Verlässt den Raum. */
+  verlasse(): Promise<void>;
+  /** Trennt die Leitung, ohne den Raum zu verlassen (Platz bleibt reserviert). */
+  schliesse(): void;
+}
+
+/** Legt die Partie auf dem Host an: zieht Inhalte und ruft `neuePartie` mit Modus „lobby“. */
+export type PartieAnleger = (einrichtung: {
+  spieler: NeuerSpieler[];
+  einstellungen: RaumEinstellungen;
+}) => Promise<Ergebnis<PartieZustand>>;
+
+/** So viel länger wartet der Host nach Ablauf einer Frist, damit knappe Eingaben noch zählen. */
+export const KULANZ_MS = 1_500;
+/**
+ * Der Zwischenstand geht beim Host von selbst weiter: nach dem Trommelwirbel (1,5 s) und den
+ * 5 Sekunden aus SPEC 4.4.
+ */
+export const TROMMELWIRBEL_MS = 1_500;
+/** Mitspieler fragen so oft nach dem Stand, bis der Host geantwortet hat. */
+export const HALLO_WIEDERHOLEN_MS = 2_500;
+/** Jeder weitere Anwärter auf den Host wartet so viel länger, damit nicht alle zugleich fragen. */
+export const HOST_STAFFEL_MS = 3_000;
+/** So viel länger als die 15 Sekunden wartet der erste Anwärter, bevor er den Server fragt. */
+export const HOST_PUFFER_MS = 1_000;
+/** Lehnt der Server ab, fragt derselbe Anwärter so bald wieder: früher als der nächste dran ist. */
+export const HOST_NOCHMAL_MS = 1_500;
+/** So lange sammelt der Host Eingaben, bevor er mitten in einem Schritt einen Snapshot schreibt. */
+export const SICHERN_NACH_MS = 400;
