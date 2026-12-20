@@ -54,6 +54,21 @@ export const BONUS = {
   hoeherTieferLetzter: 300,
   /** Höher oder tiefer: wer als Letzter vor ihm ausgeschieden ist (6.3). */
   hoeherTieferZweiter: 100,
+  /** Wundertüte: jeder Wissende, wenn der Käufer mehr zahlt, als drin ist (DECISIONS.md). */
+  wundertueteWissender: 100,
+} as const;
+
+/** Wundertüte (DECISIONS.md „Wundertüte“): Tüten, Inhalt und Gebote. */
+export const WUNDERTUETE = {
+  /** Tüten pro Auftritt. */
+  tueten: 3,
+  /** So viele Spieler sehen den Inhalt. */
+  wissende: 2,
+  /** Der Inhalt liegt zwischen 0 und 500, in Fünfzigerschritten. */
+  inhaltMax: 500,
+  inhaltSchritt: 50,
+  /** Jedes Gebot liegt so viel über dem vorigen; das erste Gebot ist so hoch. */
+  gebotSchritt: 50,
 } as const;
 
 /**

@@ -4,6 +4,8 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react-n
 
 import { aktuellerSchritt } from '@/engine/partie';
 import { teilschritt, type FinaleZustand } from '@/games/finale/logic';
+import type { WundertueteZustand } from '@/games/wundertuete/logic';
+import { TIMER_MS } from '@/engine/timer';
 import { FluechtigerGesehenSpeicher } from '@/content/gesehen';
 import { FluechtigerMitspielerSpeicher } from '@/partie/mitspieler';
 import { setzeDienste, starteEinHandyPartie, usePartieStore, verlassePartie } from '@/partie/store';
@@ -129,6 +131,16 @@ async function schritt(): Promise<void> {
         return druecke(aktuellerSchritt(z)!.offen[0] === 's0' ? 'hot-a' : 'hot-b');
       }
       return druecke('partie-weiter');
+    case 'wundertuete':
+      if (name === 'hinweis') return druecke('wt-gesehen');
+      // Ana bietet einmal, dann läuft der Countdown ab.
+      if (name === 'versteigerung') {
+        const w = runde.zustand as WundertueteZustand;
+        if (w.gebote.length === 0) return druecke('wt-bieter-s0');
+        await warte(TIMER_MS.zuschlag + 500);
+        return;
+      }
+      return druecke('partie-weiter');
     case 'innereUhr':
       if (name === 'messen') {
         await druecke('uhr-start');
@@ -177,7 +189,7 @@ describe('Partie im Ein-Handy-Modus', () => {
   it('spielt eine ganze Partie mit 3 Spielern durch die Oberfläche bis zum Endstand', async () => {
     await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
     await render(<Partie />);
-    expect(screen.getByTestId('partie-runde')).toHaveTextContent('Runde 1 von 8');
+    expect(screen.getByTestId('partie-runde')).toHaveTextContent('Runde 1 von 9');
     const gesehen = new Set<string>();
     for (let i = 0; i < 1500 && usePartieStore.getState().zustand?.phase !== 'endstand'; i += 1) {
       gesehen.add(usePartieStore.getState().zustand!.phase);
@@ -207,7 +219,8 @@ describe('Partie im Ein-Handy-Modus', () => {
 
   it('spielt mit 4 Spielern alle Spiele, auch Hand aufs Herz', async () => {
     const vier = [...SPIELER, { id: 's3', name: 'Dora', avatar: null }];
-    await starteEinHandyPartie({ spieler: vier, laenge: 'normal' });
+    // „Lang“ hat Platz für alle Spiele, „Normal“ lässt seit der Wundertüte eines aus.
+    await starteEinHandyPartie({ spieler: vier, laenge: 'lang' });
     await render(<Partie />);
     const gespielt = new Set<string>();
     for (let i = 0; i < 2000 && usePartieStore.getState().zustand?.phase !== 'endstand'; i += 1) {
@@ -220,6 +233,7 @@ describe('Partie im Ein-Handy-Modus', () => {
       new Set([
         'schaetzWette',
         'werVonUns',
+        'wundertuete',
         'innereUhr',
         'glaubstDuMir',
         'handAufsHerz',

@@ -417,6 +417,8 @@ export function jokerSperre(z: PartieZustand, spieler: SpielerId): string | null
       if (z.joker.runde.some((e) => e.typ === 'veto')) return 'schon-veto';
       return vetoKandidaten(z).length > 0 ? null : 'kein-ersatz';
     case 'zeitHalbieren':
+      if (plan.id !== 'finale' && MINISPIELE[plan.id].zeitHalbieren === false)
+        return 'joker-nicht-hier';
       return jokerZiele(z, spieler).length > 0 ? null : 'kein-ziel';
     default:
       return null;
@@ -492,7 +494,9 @@ function setzeJoker(
   const plan = z.plan.map((p, i) => (i === z.rundeIndex ? neu : p));
   const reserve = [...z.reserve.filter((r) => r.id !== neuId), alt];
   // Joker, die im neuen Spiel nicht erlaubt sind, gehen an ihre Besitzer zurück (DECISIONS.md).
-  const passt = (e: JokerEinsatz) => e.typ !== 'antwortKlauen' || !!MINISPIELE[neuId].antwortKlauen;
+  const passt = (e: JokerEinsatz) =>
+    (e.typ !== 'antwortKlauen' || !!MINISPIELE[neuId].antwortKlauen) &&
+    (e.typ !== 'zeitHalbieren' || MINISPIELE[neuId].zeitHalbieren !== false);
   for (const e of z.joker.runde) {
     if (!passt(e)) karten[e.spieler] = { typ: e.typ, benutzt: false };
   }

@@ -65,7 +65,11 @@ describe('Ein Handy: Spieler wählen', () => {
     await geladen();
     expect(screen.getByTestId('spieler-m1')).toBeOnTheScreen();
     expect(screen.getByTestId('spieler-m2')).toBeOnTheScreen();
+    // Für „Normal“ gibt es genug Spiele, nur „Lang“ ist noch kürzer.
+    expect(screen.queryByTestId('ein-handy-kuerzer')).toBeNull();
+    await fireEvent.press(screen.getByText('Lang'));
     expect(screen.getByTestId('ein-handy-kuerzer')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByText('Normal'));
     await fireEvent.press(screen.getByTestId('ein-handy-starten'));
     await geladen();
     expect(usePartieStore.getState().zustand?.spieler.map((s) => s.name)).toEqual([

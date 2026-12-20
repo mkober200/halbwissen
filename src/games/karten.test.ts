@@ -52,6 +52,7 @@ const ABSCHNITTE = {
   fachgebiet: '',
   kennstDuMich: '',
   hoeherOderTiefer: '### 6.3 Höher oder tiefer',
+  wundertuete: '',
   finale: '## 7. Finale: Alles auf eine Karte',
 } as const;
 

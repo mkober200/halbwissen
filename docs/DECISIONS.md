@@ -804,3 +804,23 @@ Format pro Eintrag:
   - **Ansage ohne Gegner:** Auf der Spielkarte steht nur, wer welchen Joker einsetzt, aber nicht gegen wen: „Mia klaut eine Antwort!“, „Tim halbiert jemandem die Zeit!“. Doppelter Einsatz und Veto werden wie bisher angesagt. Gegen wen es ging, sehen alle erst bei der Auflösung („geklaut von …“) und im Zwischenstand unter „Aufgedeckt: Joker dieser Runde“.
   - **Lobby:** Der Gegner steht bis zum Zwischenstand nicht im öffentlichen Zustand.
 - **Begründung:** Wunsch des Nutzers: Die Partie soll durch ein Veto nicht kürzer werden, und man soll erst bei der Besprechung erfahren, wen es getroffen hat.
+
+## 2026-12-20 · Wundertüte: Ablauf, Zeiten und Sonderfälle
+
+- **Betrifft:** Eintrag „Neues Spiel „Wundertüte“ statt „Einer hat keine Ahnung““ (dort sollten Zeiten, Countdown und Sonderfälle beim Bau festgelegt werden), SPEC 4.8, 8
+- **Entscheidung:**
+  - **Inhalt:** 0, 50, 100, … bis 500 Chips, jeder Wert gleich wahrscheinlich, pro Tüte neu. Pro Tüte werden zwei neue Wissende ausgelost. Die Wissenden erfahren nicht, wer der andere ist.
+  - **Nachsehen (Ein Handy):** Für jede Tüte reihum über den Weitergabe-Screen, 10 s zum Ansehen, dann „Gesehen“. Die Wissenden lesen „In der Tüte sind 350 Chips.“, alle anderen „Kein Hinweis“. Läuft die Zeit ab, geht es einfach weiter.
+  - **Versteigerung (Ein Handy):** Das Handy liegt in der Mitte. Alle rufen laut, wer bietet, wird angetippt. Jedes Antippen ist ein Gebot 50 über dem bisher höchsten, das erste Gebot ist 50. Bis zum ersten Gebot laufen 20 s, nach jedem Gebot 6 s mit der Ansage „Zum Ersten … Zum Zweiten … Zum Dritten …“. Ist die Zeit um, bekommt der Höchstbietende den Zuschlag. Ein vertipptes Gebot lässt sich zurücknehmen. Wer vorn liegt, kann sich nicht selbst überbieten; wer das nächste Gebot nicht bezahlen kann, ist ausgegraut (Gebote höchstens bis zum eigenen Chipstand, kein Deckel bei 300).
+  - **Wertung:** Der Käufer bekommt Inhalt minus Preis (z. B. 350 drin, für 200 gekauft: +150; 0 drin, für 100 gekauft: −100). Zahlt er mehr, als drin ist, bekommen die **anderen** Wissenden je +100. Ein Wissender, der selbst zu teuer kauft, bekommt keinen Bonus, sonst könnte er eine fast leere Tüte billig kaufen und trotzdem gewinnen. Genau den Inhalt gezahlt: kein Bonus.
+  - **Keiner bietet:** Die Tüte bleibt zu, der Inhalt wird gezeigt, niemand bekommt etwas.
+  - **Spieler entfernt:** Seine Gebote fallen weg, es gilt wieder das höchste Gebot der anderen. War er Wissender, bekommt er nichts mehr.
+  - **Joker:** „Zeit halbieren“ geht in der Wundertüte nicht („nicht in diesem Spiel“), weil niemand einen eigenen Eingabe-Timer hat. Kommt die Wundertüte durch ein Veto, bekommt ein schon eingesetztes „Zeit halbieren“ seinen Besitzer zurück. „Doppelter Einsatz“ verdoppelt Gewinn oder Verlust aus der Tüte und den Bonus. „Antwort klauen“ geht nicht (nur Schätz & Wette und Fachgebiet).
+  - **Keine Siegerwette:** Die Gebote sind die Wette (DECISIONS „Siegerwette nur, wo man sinnvoll auf andere setzen kann“).
+  - **Awards (Phase 7):** Für den Lügenbaron zählt, wie oft ein Wissender den Bonus bekommen hat, für den Zocker der gezahlte Preis.
+  - **Lobby (Phase 3):** Hinweis auf dem eigenen Handy, jeder bietet mit einem Knopf auf dem eigenen Handy, den Countdown führt der Host.
+  - Spielkarte „Wundertüte“:
+    - Prinzip: Was ist in der Tüte? Zwei von euch wissen es.
+    - 1. Schau geheim auf deinen Hinweis. 2. Versteigert die Tüte laut. 3. Wer am meisten bietet, zahlt und bekommt den Inhalt.
+    - Chips: Inhalt zwischen 0 und 500. Zahlt der Käufer mehr, als drin ist, bekommen die anderen Wissenden je +100.
+- **Begründung:** Der Eintrag zum Spiel ließ Zeiten und Sonderfälle offen. Nachsehen pro Tüte statt einmal für alle drei, damit sich niemand drei Zahlen merken muss. Ohne die Ausnahme für den Käufer wäre Bieten als Wissender ein sicherer Gewinn.

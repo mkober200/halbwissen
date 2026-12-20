@@ -24,6 +24,8 @@ import { GlaubstDuMirRunde } from '@/games/glaubstDuMir/ui/GlaubstDuMirRunde';
 import type { HandAufsHerzZustand } from '@/games/handAufsHerz/logic';
 import { HandAufsHerzRunde } from '@/games/handAufsHerz/ui/HandAufsHerzRunde';
 import type { WerVonUnsZustand } from '@/games/werVonUns/logic';
+import type { WundertueteZustand } from '@/games/wundertuete/logic';
+import { WundertueteRunde } from '@/games/wundertuete/ui/WundertueteRunde';
 import { WerVonUnsRunde } from '@/games/werVonUns/ui/WerVonUnsRunde';
 import { revanche, sende, usePartieStore, verlassePartie } from '@/partie/store';
 import { Endstand } from '@/partie/ui/Endstand';
@@ -165,6 +167,8 @@ function Inhalt({ zustand: z, weiter }: { zustand: PartieZustand; weiter: () => 
           return (
             <HoeherOderTieferRunde {...basis} zustand={runde.zustand as HoeherOderTieferZustand} />
           );
+        case 'wundertuete':
+          return <WundertueteRunde {...basis} zustand={runde.zustand as WundertueteZustand} />;
         case 'finale':
           return <FinaleRunde {...basis} zustand={runde.zustand as FinaleZustand} />;
       }

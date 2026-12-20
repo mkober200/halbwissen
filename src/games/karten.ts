@@ -28,5 +28,6 @@ export const KARTEN = {
   fachgebiet: schluesselFuer('fachgebiet'),
   kennstDuMich: schluesselFuer('kennstDuMich'),
   hoeherOderTiefer: schluesselFuer('hoeherOderTiefer'),
+  wundertuete: schluesselFuer('wundertuete'),
   finale: schluesselFuer('finale'),
 } as const satisfies Record<RundenId, KartenSchluessel>;

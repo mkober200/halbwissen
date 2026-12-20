@@ -9,6 +9,7 @@ import { innereUhr } from './innereUhr/logic';
 import { kennstDuMich } from './kennstDuMich/logic';
 import { schaetzWette } from './schaetzWette/logic';
 import { werVonUns } from './werVonUns/logic';
+import { wundertuete } from './wundertuete/logic';
 
 /** Minispiel ohne festgelegte Typen, für die Engine, die alle gleich behandelt. */
 export type BeliebigesMinispiel = Minispiel<any, { typ: string } | BasisAktion, any>;
@@ -22,6 +23,7 @@ export const MINISPIELE: Readonly<Record<SpielId, BeliebigesMinispiel>> = {
   fachgebiet,
   kennstDuMich,
   hoeherOderTiefer,
+  wundertuete,
 };
 
 export const SPIEL_IDS = Object.keys(MINISPIELE) as SpielId[];

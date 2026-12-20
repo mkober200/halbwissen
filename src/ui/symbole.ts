@@ -111,6 +111,7 @@ const { CoinsIcon } = require('phosphor-react-native/src/icons/Coins') as { Coin
 const { ProhibitIcon } = require('phosphor-react-native/src/icons/Prohibit') as {
   ProhibitIcon: Icon;
 };
+const { GiftIcon } = require('phosphor-react-native/src/icons/Gift') as { GiftIcon: Icon };
 /* eslint-enable @typescript-eslint/no-require-imports */
 
 /** Jede Säule hat ein festes Symbol, damit sie nie nur an der Farbe erkennbar ist (SPEC 16.2). */
@@ -125,7 +126,7 @@ export const saeulenSymbol: Record<Saeule, Icon> = {
  * Jedes Spiel hat ein eigenes Symbol, das zeigt, worum es geht (DECISIONS.md): Zielscheibe
  * fürs Schätzen, Zeigefinger fürs Abstimmen, Stoppuhr für die Zeit, Daumen fürs Glauben,
  * Hand mit Herz für Hand aufs Herz, Doktorhut für Fachgebiet, Person im Fokus für „Kennst du
- * mich?“, Pfeile hoch und runter für Höher oder tiefer. Die Säule steht klein daneben.
+ * mich?“, Pfeile hoch und runter für Höher oder tiefer, ein Geschenk für die Wundertüte. Die Säule steht klein daneben.
  */
 export const spielSymbol: Record<SpielId | 'finale', Icon> = {
   schaetzWette: TargetIcon,
@@ -136,6 +137,7 @@ export const spielSymbol: Record<SpielId | 'finale', Icon> = {
   fachgebiet: GraduationCapIcon,
   kennstDuMich: UserFocusIcon,
   hoeherOderTiefer: ArrowsDownUpIcon,
+  wundertuete: GiftIcon,
   finale: CrownIcon,
 };
 

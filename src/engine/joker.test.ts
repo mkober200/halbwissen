@@ -387,6 +387,31 @@ describe('Veto', () => {
   });
 });
 
+describe('Wundertüte (DECISIONS.md)', () => {
+  it('erlaubt dort kein „Zeit halbieren“, weil niemand einen eigenen Timer hat', () => {
+    const z = mitSpiel(mitKarte(partie(6, 'kurz', 4), 'zeitHalbieren'), 'wundertuete');
+    expect(aktuellerPlan(z)?.id).toBe('wundertuete');
+    expect(jokerSperre(z, 's1')).toBe('joker-nicht-hier');
+  });
+
+  it('gibt „Zeit halbieren“ zurück, wenn ein Veto die Wundertüte bringt', () => {
+    let z = mitKarte(mitKarte(partie(6, 'kurz', 4), 'zeitHalbieren'), 'veto', 's2');
+    z = mitSpiel(z, 'schaetzWette');
+    // Nur die Wundertüte bleibt als Ersatz, auch wenn sie eingeplant war.
+    const wt = [...z.plan, ...z.reserve].find((p) => p.id === 'wundertuete')!;
+    z = {
+      ...z,
+      plan: z.plan.map((p) => (p.id === 'wundertuete' ? z.reserve[0]! : p)),
+      reserve: [wt],
+    };
+    expect(z.reserve).toHaveLength(1);
+    z = tu(z, { typ: 'joker', spieler: 's1', ziel: 's3' }, { typ: 'joker', spieler: 's2' });
+    expect(aktuellerPlan(z)?.id).toBe('wundertuete');
+    expect(z.joker.karten['s1']).toEqual({ typ: 'zeitHalbieren', benutzt: false });
+    expect(z.joker.runde.map((e) => e.typ)).toEqual(['veto']);
+  });
+});
+
 describe('Sichtbarkeit (SPEC 8)', () => {
   it('zeigt im Ein-Handy-Modus alle Karten offen', () => {
     const z = tu(partie(), { typ: 'jokerZiehen', spieler: 's1', index: 0 });

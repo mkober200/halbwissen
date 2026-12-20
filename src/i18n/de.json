@@ -188,6 +188,14 @@
       "schritt3": "Falsch heißt raus.",
       "chips": "Letzter im Spiel +300, Zweiter +100. Wetten: richtig doppelt, falsch weg."
     },
+    "wundertuete": {
+      "name": "Wundertüte",
+      "prinzip": "Was ist in der Tüte? Zwei von euch wissen es.",
+      "schritt1": "Schau geheim auf deinen Hinweis.",
+      "schritt2": "Versteigert die Tüte laut.",
+      "schritt3": "Wer am meisten bietet, zahlt und bekommt den Inhalt.",
+      "chips": "Inhalt zwischen 0 und 500. Zahlt der Käufer mehr, als drin ist, bekommen die anderen Wissenden je +100."
+    },
     "finale": {
       "name": "Alles auf eine Karte",
       "prinzip": "Setz so viel du willst auf eine letzte Frage.",
@@ -272,7 +280,7 @@
     },
     "joker": {
       "titel": "Joker",
-      "p1": "Jeder bekommt zu Beginn eine Joker-Karte: Zeit halbieren (ein Gegner hat nur die halbe Zeit), Antwort klauen (du übernimmst die Antwort eines Gegners, nur bei Schätz & Wette und Fachgebiet), Doppelter Einsatz (deine Gewinne und Verluste der Runde zählen doppelt) oder Veto (das angesagte Spiel wird getauscht).",
+      "p1": "Jeder bekommt zu Beginn eine Joker-Karte: Zeit halbieren (ein Gegner hat nur die halbe Zeit, nicht bei der Wundertüte), Antwort klauen (du übernimmst die Antwort eines Gegners, nur bei Schätz & Wette und Fachgebiet), Doppelter Einsatz (deine Gewinne und Verluste der Runde zählen doppelt) oder Veto (das angesagte Spiel wird getauscht).",
       "p2": "Du setzt ihn vor einer Runde ein: Auf der Spielkarte auf „Joker einsetzen“ tippen. Einmal pro Partie. Im Finale gibt es keine Joker."
     },
     "finale": {
@@ -527,6 +535,35 @@
     "zweiter": "als Letzter davor raus",
     "raus": "raus",
     "gesetztAuf": "{{betrag}} auf {{name}}"
+  },
+  "wundertuete": {
+    "tuete": "Tüte {{nummer}} von {{anzahl}}",
+    "drinSind": "In der Tüte sind {{betrag}} Chips.",
+    "wissendText": "Nur du und ein anderer wissen das. Verrat es nicht, aber treib ruhig den Preis hoch.",
+    "keinHinweis": "Kein Hinweis",
+    "keinHinweisText": "Du weißt nicht, was drin ist. Tu einfach so, als ob doch.",
+    "gesehen": "Gesehen",
+    "versteigerung": "Tüte {{nummer}} von {{anzahl}} · Versteigerung",
+    "hoechstgebot": "{{betrag}} Chips",
+    "von": "Höchstgebot von {{name}}",
+    "keinGebot": "Noch kein Gebot",
+    "werBietet": "Wer bietet {{betrag}}?",
+    "zumErsten": "Zum Ersten …",
+    "zumZweiten": "Zum Zweiten …",
+    "zumDritten": "Zum Dritten …",
+    "anleitung": "Ruft eure Gebote laut. Tippt auf den Namen, wer bietet. Jedes Gebot ist 50 mehr.",
+    "bietetGerade": "liegt vorn",
+    "zuWenig": "zu wenig Chips",
+    "chipsStand": "{{betrag}} Chips",
+    "rueckgaengig": "Letztes Gebot zurücknehmen",
+    "warenDrin": "In der Tüte waren {{betrag}} Chips!",
+    "gekauft": "{{name}} kauft für {{preis}} Chips.",
+    "zuTeuer": "Zu teuer bezahlt! Die anderen Wissenden bekommen je +100.",
+    "keinerGeboten": "Keiner hat geboten. Die Tüte bleibt zu.",
+    "kaeufer": "Käufer",
+    "gewusst": "Gewusst haben",
+    "wusste": "wusste Bescheid",
+    "naechsteTuete": "Nächste Tüte"
   },
   "joker": {
     "titel": "Eure Joker",

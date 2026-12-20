@@ -14,6 +14,12 @@ export const TIMER_MS = {
   mittelpunkt: 20_000,
   /** Ja/Nein-Entscheidung, z. B. Höher oder tiefer (SPEC 4.8). */
   jaNein: 10_000,
+  /** Wundertüte: den eigenen Hinweis ansehen (DECISIONS.md). */
+  hinweis: 10_000,
+  /** Wundertüte: so lange bis zum ersten Gebot, sonst bleibt die Tüte zu (DECISIONS.md). */
+  ersteGebot: 20_000,
+  /** Wundertüte: Countdown nach jedem Gebot, „Zum Ersten, zum Zweiten, zum Dritten“ (DECISIONS.md). */
+  zuschlag: 6_000,
 } as const;
 
 /** Der Zwischenstand geht nach so vielen Millisekunden von selbst weiter (SPEC 4.4). */
