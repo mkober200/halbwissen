@@ -265,6 +265,14 @@
       "schritt3": "Wer zuerst tippt, gewinnt, zu früh heißt verloren.",
       "chips": "Duell-Sieger +150. Wetten: richtig doppelt, falsch weg."
     },
+    "buchstabensalat": {
+      "name": "Buchstabensalat",
+      "prinzip": "Ordne die Buchstaben zum richtigen Wort.",
+      "schritt1": "Buchstaben erscheinen.",
+      "schritt2": "Tipp sie in der richtigen Reihenfolge an.",
+      "schritt3": "Wer zuerst fertig ist, punktet.",
+      "chips": "+60 pro Wort."
+    },
     "merkDirDas": {
       "name": "Merk dir das",
       "prinzip": "Merk dir die Dinge und finde, was sich geändert hat.",
@@ -646,6 +654,21 @@
     "keinerGeboten": "Keiner hat geboten. Die Tüte bleibt zu.",
     "naechsteTuete": "Nächste Tüte",
     "maxErreicht": "Höchstgebot 500 erreicht"
+  },
+  "buchstabensalat": {
+    "bereit": "Gib das Handy {{name}}.",
+    "durchgang": "Durchgang {{nummer}} von {{anzahl}} · {{laenge}} Buchstaben",
+    "bereitText": "Die Buchstaben eines Worts erscheinen gemischt. Tipp sie in der richtigen Reihenfolge an. Mit „Zurück“ nimmst du den letzten Buchstaben weg. Du hast 30 Sekunden, wer am schnellsten ist, punktet.",
+    "los": "Los, {{name}}!",
+    "frage": "Welches Wort ist das?",
+    "gelegt": "Gelegt: {{wort}}",
+    "richtig": "Richtig!",
+    "keinWort": "Kein Wort. Noch mal!",
+    "zurueck": "Zurück",
+    "schnellste": "Am schnellsten: {{namen}}",
+    "keiner": "Niemand war am schnellsten.",
+    "geschafft": "{{wort}} in {{sekunden}} s",
+    "nichtGeschafft": "nicht geschafft ({{wort}})"
   },
   "merkDirDas": {
     "bereit": "Gib das Handy {{name}}.",

@@ -33,7 +33,8 @@ export type SpielId =
   | 'wundertuete'
   | 'chipturm'
   | 'reaktion'
-  | 'merkDirDas';
+  | 'merkDirDas'
+  | 'buchstabensalat';
 
 /** Chip-Änderungen einer Aktion, pro Spieler (positiv oder negativ). */
 export type ChipAenderung = Readonly<Record<SpielerId, number>>;

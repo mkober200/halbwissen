@@ -40,6 +40,7 @@ describe('Gebündelte Inhalte (SPEC 17.8)', () => {
     if (!partie.ok) return;
     // Hand aufs Herz braucht 4 Spieler; Lang hat Platz für alle übrigen Spiele.
     expect(partie.wert.plan.map((p) => p.id).sort()).toEqual([
+      'buchstabensalat',
       'chipturm',
       'fachgebiet',
       'finale',

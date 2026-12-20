@@ -164,3 +164,17 @@ export const MERK_DIR_DAS = {
   /** Durchgänge in der Lobby (Ein Handy: einer pro Spieler). */
   lobbyDurchgaenge: 3,
 } as const;
+
+/** Buchstabensalat (SPEC 6.22, DECISIONS.md „Buchstabensalat: Ablauf und Sonderfälle“). */
+export const BUCHSTABENSALAT = {
+  /** Pro Durchgang der Schnellste mit einem gültigen Wort. */
+  schnellsterBonus: 60,
+  /** So lange hat man für ein Wort Zeit (ms). */
+  zeitMs: 30_000,
+  /** Ein Handy: Wortlänge je Durchgang, bis 6 Spieler zwei Durchgänge, ab 7 einer (SPEC 6.22). */
+  einHandyLaengen: [5, 6],
+  einHandyLaengenViele: [6],
+  einHandyVieleAb: 7,
+  /** Lobby: 5 Wörter mit steigender Länge. */
+  lobbyLaengen: [4, 5, 6, 7, 8],
+} as const;

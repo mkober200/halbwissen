@@ -1134,3 +1134,16 @@ Format pro Eintrag:
 - **Betrifft:** „Ton auch bei Stumm-Schalter, Hintergrundmusik“
 - **Entscheidung:** Die Hintergrundmusik ist jetzt ruhiger Jazz im Stil „Casino-Lounge“: 88 Schläge pro Minute mit Swing, weicher laufender Kontrabass, Klavier-Akkorde mit None, leise Besen und Becken, darüber eine sparsame Klaviermelodie (jeder vierte Takt ohne Melodie). 32 Takte mit zwei Teilen (gut 85 s), nahtlos in Schleife, als WAV (MP3 hätte eine Lücke an der Naht). Lautstärke 14 % statt 22 %, damit sie wirklich im Hintergrund bleibt. Weiterhin rechnerisch erzeugt mit `npm run klaenge`. Ein- und ausschalten wie bisher.
 - **Begründung:** Wunsch des Nutzers nach vier Hörproben: Casino-Lounge, aber echt im Hintergrund, ruhig und mit etwas Jazz.
+
+## 2026-12-20 · Buchstabensalat: Ablauf, Wortlisten und Sonderfälle
+
+- **Betrifft:** SPEC 6.22, 17.4; ergänzt „Weitere Minispiele werden vorgezogen“ und „Ehrungen nach dem Podium“
+- **Entscheidung:** Buchstabensalat kommt schon in Phase 2 dazu.
+  - **Ein Handy:** Reihum, offen. Vor jedem Zug „Gib das Handy Ben.“ mit „Durchgang 1 von 2 · 5 Buchstaben“, Erklärung und Knopf „Los, Ben!“, erst dann laufen 30 s. Bis 6 Spieler 2 Durchgänge mit 5 und 6 Buchstaben, ab 7 Spielern einer mit 6 Buchstaben. Jeder bekommt ein eigenes Wort, im ganzen Spiel nie zweimal dasselbe.
+  - **Legen:** Oben ein Feld pro Buchstabe, darunter die Steine. Ein angetippter Stein wird blass, „Zurück“ nimmt den letzten weg. Ist das letzte Feld gefüllt und das Wort gültig, steht 1,2 s „Richtig!“ in Grün und die Zeit zählt bis zum letzten Tipp. Ist es kein gültiges Wort, steht kurz „Kein Wort. Noch mal!“ in Rot, dann sind alle Steine wieder frei. Die gemischten Steine ergeben nie schon selbst ein gültiges Wort.
+  - **Wertung:** Pro Durchgang der Schnellste +60. Ohne gelöstes Wort nichts. Genau gleiche Zeit an der Spitze: kein Sieger („Gleichstand an der Spitze: kein Sieger“). Keine Wette (SPEC nennt keine).
+  - **Lobby (Phase 3):** 5 Wörter mit 4 bis 8 Buchstaben, alle gleichzeitig dasselbe Wort, pro Wort der Schnellste +60. Das gesuchte Wort steht erst nach dem Durchgang im öffentlichen Zustand.
+  - **Wortlisten:** Eine frei lizenzierte deutsche Wortliste (gemeinfrei, CC0, MIT, CC-BY) gibt es nicht; die gängigen Listen stammen aus GPL- oder CC-BY-SA-Quellen. Darum hat Claude beide Listen selbst erstellt (SPEC 17.4): 410 gängige, familientaugliche Substantive mit 4 bis 8 Buchstaben (`/data/buchstabensalat/raetselwoerter.json`) und eine Prüfwortliste mit allen Rätselwörtern und ihren bekannten Anagrammen, z. B. Ampel, Lampe, Palme oder Lied, Leid (`pruefwoerter.json`). Ein anderes echtes Wort aus denselben Buchstaben, das nicht in der Liste steht, zählt deshalb noch nicht; die Liste wird bei Funden ergänzt.
+  - **Ehrungen:** Der Schnellste eines Durchgangs zählt für „Schnellster Daumen“.
+  - „Zeit halbieren“ und „Antwort klauen“ gehen hier nicht.
+- **Begründung:** Wunsch des Nutzers, die fehlenden Spiele zu bauen. Die SPEC lässt Antwortzeit und Wortlängen im Ein-Handy-Modus offen; 30 s wie „Zahl eingeben“, 5 und 6 Buchstaben sind mittelschwer und für alle gleich.

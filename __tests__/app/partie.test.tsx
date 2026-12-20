@@ -4,6 +4,7 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react-n
 
 import { aktuellerSchritt, vetoUebrig } from '@/engine/partie';
 import { teilschritt, type FinaleZustand } from '@/games/finale/logic';
+import type { BuchstabensalatZustand } from '@/games/buchstabensalat/logic';
 import type { GlaubstDuMirZustand } from '@/games/glaubstDuMir/logic';
 import type { MerkDirDasZustand } from '@/games/merkDirDas/logic';
 import type { ReaktionZustand } from '@/games/reaktion/logic';
@@ -217,6 +218,23 @@ async function schritt(): Promise<void> {
       }
       return druecke('partie-weiter');
     }
+    case 'buchstabensalat': {
+      if (name !== 'spielen') return druecke('partie-weiter');
+      if (screen.queryByTestId('bs-start')) return druecke('bs-start');
+      if (screen.getByTestId('bs-rueckmeldung').props.children !== ' ')
+        return void (await warte(1300));
+      // Die Steine in der Reihenfolge des gesuchten Worts antippen.
+      const b = runde.zustand as BuchstabensalatZustand;
+      const wer = aktuellerSchritt(z)!.offen[0]!;
+      const a = b.durchgaenge[b.aktuell]!.aufgaben[wer]!;
+      const frei = a.steine.map((_, i) => i);
+      for (const buchstabe of a.wort) {
+        const i = frei.findIndex((j) => a.steine[j] === buchstabe);
+        await druecke(`bs-stein-${frei[i]}`);
+        frei.splice(i, 1);
+      }
+      return;
+    }
     case 'merkDirDas': {
       if (name !== 'spielen') return druecke('partie-weiter');
       if (screen.queryByTestId('md-start')) return druecke('md-start');
@@ -346,6 +364,7 @@ describe('Partie im Ein-Handy-Modus', () => {
         'hoeherOderTiefer',
         'reaktion',
         'merkDirDas',
+        'buchstabensalat',
         'finale',
       ]),
     );

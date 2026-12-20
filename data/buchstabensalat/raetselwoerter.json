@@ -1,0 +1,1642 @@
+[
+  {
+    "id": "bs-0001",
+    "wort": "ADLER"
+  },
+  {
+    "id": "bs-0002",
+    "wort": "AFFE"
+  },
+  {
+    "id": "bs-0003",
+    "wort": "AMEISE"
+  },
+  {
+    "id": "bs-0004",
+    "wort": "AMPEL"
+  },
+  {
+    "id": "bs-0005",
+    "wort": "AMSEL"
+  },
+  {
+    "id": "bs-0006",
+    "wort": "ANANAS"
+  },
+  {
+    "id": "bs-0007",
+    "wort": "ANGEL"
+  },
+  {
+    "id": "bs-0008",
+    "wort": "ANKER"
+  },
+  {
+    "id": "bs-0009",
+    "wort": "APFEL"
+  },
+  {
+    "id": "bs-0010",
+    "wort": "ARMBAND"
+  },
+  {
+    "id": "bs-0011",
+    "wort": "ARZT"
+  },
+  {
+    "id": "bs-0012",
+    "wort": "AUTO"
+  },
+  {
+    "id": "bs-0013",
+    "wort": "BACH"
+  },
+  {
+    "id": "bs-0014",
+    "wort": "BAGGER"
+  },
+  {
+    "id": "bs-0015",
+    "wort": "BAHN"
+  },
+  {
+    "id": "bs-0016",
+    "wort": "BALKON"
+  },
+  {
+    "id": "bs-0017",
+    "wort": "BALL"
+  },
+  {
+    "id": "bs-0018",
+    "wort": "BALLON"
+  },
+  {
+    "id": "bs-0019",
+    "wort": "BANANE"
+  },
+  {
+    "id": "bs-0020",
+    "wort": "BANK"
+  },
+  {
+    "id": "bs-0021",
+    "wort": "BART"
+  },
+  {
+    "id": "bs-0022",
+    "wort": "BAUER"
+  },
+  {
+    "id": "bs-0023",
+    "wort": "BAUM"
+  },
+  {
+    "id": "bs-0024",
+    "wort": "BAUMHAUS"
+  },
+  {
+    "id": "bs-0025",
+    "wort": "BECHER"
+  },
+  {
+    "id": "bs-0026",
+    "wort": "BECKEN"
+  },
+  {
+    "id": "bs-0027",
+    "wort": "BERG"
+  },
+  {
+    "id": "bs-0028",
+    "wort": "BESEN"
+  },
+  {
+    "id": "bs-0029",
+    "wort": "BETT"
+  },
+  {
+    "id": "bs-0030",
+    "wort": "BIBER"
+  },
+  {
+    "id": "bs-0031",
+    "wort": "BIENE"
+  },
+  {
+    "id": "bs-0032",
+    "wort": "BIER"
+  },
+  {
+    "id": "bs-0033",
+    "wort": "BILD"
+  },
+  {
+    "id": "bs-0034",
+    "wort": "BIRNE"
+  },
+  {
+    "id": "bs-0035",
+    "wort": "BLATT"
+  },
+  {
+    "id": "bs-0036",
+    "wort": "BLITZ"
+  },
+  {
+    "id": "bs-0037",
+    "wort": "BLUME"
+  },
+  {
+    "id": "bs-0038",
+    "wort": "BLUSE"
+  },
+  {
+    "id": "bs-0039",
+    "wort": "BOHNE"
+  },
+  {
+    "id": "bs-0040",
+    "wort": "BOHRER"
+  },
+  {
+    "id": "bs-0041",
+    "wort": "BOJE"
+  },
+  {
+    "id": "bs-0042",
+    "wort": "BOOT"
+  },
+  {
+    "id": "bs-0043",
+    "wort": "BOTE"
+  },
+  {
+    "id": "bs-0044",
+    "wort": "BREZEL"
+  },
+  {
+    "id": "bs-0045",
+    "wort": "BRIEF"
+  },
+  {
+    "id": "bs-0046",
+    "wort": "BRILLE"
+  },
+  {
+    "id": "bs-0047",
+    "wort": "BROT"
+  },
+  {
+    "id": "bs-0048",
+    "wort": "BRUNNEN"
+  },
+  {
+    "id": "bs-0049",
+    "wort": "BRÜCKE"
+  },
+  {
+    "id": "bs-0050",
+    "wort": "BUCH"
+  },
+  {
+    "id": "bs-0051",
+    "wort": "BURG"
+  },
+  {
+    "id": "bs-0052",
+    "wort": "BUTTER"
+  },
+  {
+    "id": "bs-0053",
+    "wort": "BÄCKER"
+  },
+  {
+    "id": "bs-0054",
+    "wort": "DACH"
+  },
+  {
+    "id": "bs-0055",
+    "wort": "DACHS"
+  },
+  {
+    "id": "bs-0056",
+    "wort": "DACKEL"
+  },
+  {
+    "id": "bs-0057",
+    "wort": "DAMPFER"
+  },
+  {
+    "id": "bs-0058",
+    "wort": "DECKE"
+  },
+  {
+    "id": "bs-0059",
+    "wort": "DELFIN"
+  },
+  {
+    "id": "bs-0060",
+    "wort": "DIEB"
+  },
+  {
+    "id": "bs-0061",
+    "wort": "DOMINO"
+  },
+  {
+    "id": "bs-0062",
+    "wort": "DORF"
+  },
+  {
+    "id": "bs-0063",
+    "wort": "DOSE"
+  },
+  {
+    "id": "bs-0064",
+    "wort": "DRACHE"
+  },
+  {
+    "id": "bs-0065",
+    "wort": "DRACHEN"
+  },
+  {
+    "id": "bs-0066",
+    "wort": "DUSCHE"
+  },
+  {
+    "id": "bs-0067",
+    "wort": "EICHEL"
+  },
+  {
+    "id": "bs-0068",
+    "wort": "EICHHORN"
+  },
+  {
+    "id": "bs-0069",
+    "wort": "EIMER"
+  },
+  {
+    "id": "bs-0070",
+    "wort": "EISBÄR"
+  },
+  {
+    "id": "bs-0071",
+    "wort": "ELCH"
+  },
+  {
+    "id": "bs-0072",
+    "wort": "ELEFANT"
+  },
+  {
+    "id": "bs-0073",
+    "wort": "ENTE"
+  },
+  {
+    "id": "bs-0074",
+    "wort": "ERDBEERE"
+  },
+  {
+    "id": "bs-0075",
+    "wort": "ERDE"
+  },
+  {
+    "id": "bs-0076",
+    "wort": "ESEL"
+  },
+  {
+    "id": "bs-0077",
+    "wort": "EULE"
+  },
+  {
+    "id": "bs-0078",
+    "wort": "FACKEL"
+  },
+  {
+    "id": "bs-0079",
+    "wort": "FAHRRAD"
+  },
+  {
+    "id": "bs-0080",
+    "wort": "FALKE"
+  },
+  {
+    "id": "bs-0081",
+    "wort": "FALTER"
+  },
+  {
+    "id": "bs-0082",
+    "wort": "FARBE"
+  },
+  {
+    "id": "bs-0083",
+    "wort": "FASS"
+  },
+  {
+    "id": "bs-0084",
+    "wort": "FEDER"
+  },
+  {
+    "id": "bs-0085",
+    "wort": "FELD"
+  },
+  {
+    "id": "bs-0086",
+    "wort": "FENSTER"
+  },
+  {
+    "id": "bs-0087",
+    "wort": "FERKEL"
+  },
+  {
+    "id": "bs-0088",
+    "wort": "FERNGLAS"
+  },
+  {
+    "id": "bs-0089",
+    "wort": "FILM"
+  },
+  {
+    "id": "bs-0090",
+    "wort": "FISCH"
+  },
+  {
+    "id": "bs-0091",
+    "wort": "FISCHER"
+  },
+  {
+    "id": "bs-0092",
+    "wort": "FLASCHE"
+  },
+  {
+    "id": "bs-0093",
+    "wort": "FLIEGE"
+  },
+  {
+    "id": "bs-0094",
+    "wort": "FLUGZEUG"
+  },
+  {
+    "id": "bs-0095",
+    "wort": "FLUSS"
+  },
+  {
+    "id": "bs-0096",
+    "wort": "FLÖTE"
+  },
+  {
+    "id": "bs-0097",
+    "wort": "FOHLEN"
+  },
+  {
+    "id": "bs-0098",
+    "wort": "FROSCH"
+  },
+  {
+    "id": "bs-0099",
+    "wort": "FUCHS"
+  },
+  {
+    "id": "bs-0100",
+    "wort": "FÖRSTER"
+  },
+  {
+    "id": "bs-0101",
+    "wort": "GABEL"
+  },
+  {
+    "id": "bs-0102",
+    "wort": "GANS"
+  },
+  {
+    "id": "bs-0103",
+    "wort": "GARAGE"
+  },
+  {
+    "id": "bs-0104",
+    "wort": "GARTEN"
+  },
+  {
+    "id": "bs-0105",
+    "wort": "GAST"
+  },
+  {
+    "id": "bs-0106",
+    "wort": "GELD"
+  },
+  {
+    "id": "bs-0107",
+    "wort": "GEMÜSE"
+  },
+  {
+    "id": "bs-0108",
+    "wort": "GESPENST"
+  },
+  {
+    "id": "bs-0109",
+    "wort": "GEWITTER"
+  },
+  {
+    "id": "bs-0110",
+    "wort": "GITARRE"
+  },
+  {
+    "id": "bs-0111",
+    "wort": "GLAS"
+  },
+  {
+    "id": "bs-0112",
+    "wort": "GOLD"
+  },
+  {
+    "id": "bs-0113",
+    "wort": "GRAS"
+  },
+  {
+    "id": "bs-0114",
+    "wort": "GURKE"
+  },
+  {
+    "id": "bs-0115",
+    "wort": "GÄRTNER"
+  },
+  {
+    "id": "bs-0116",
+    "wort": "GÜRTEL"
+  },
+  {
+    "id": "bs-0117",
+    "wort": "HAFEN"
+  },
+  {
+    "id": "bs-0118",
+    "wort": "HAHN"
+  },
+  {
+    "id": "bs-0119",
+    "wort": "HAKEN"
+  },
+  {
+    "id": "bs-0120",
+    "wort": "HAMMER"
+  },
+  {
+    "id": "bs-0121",
+    "wort": "HAMSTER"
+  },
+  {
+    "id": "bs-0122",
+    "wort": "HAND"
+  },
+  {
+    "id": "bs-0123",
+    "wort": "HANDTUCH"
+  },
+  {
+    "id": "bs-0124",
+    "wort": "HANDY"
+  },
+  {
+    "id": "bs-0125",
+    "wort": "HASE"
+  },
+  {
+    "id": "bs-0126",
+    "wort": "HAUS"
+  },
+  {
+    "id": "bs-0127",
+    "wort": "HAUSBOOT"
+  },
+  {
+    "id": "bs-0128",
+    "wort": "HEFT"
+  },
+  {
+    "id": "bs-0129",
+    "wort": "HELD"
+  },
+  {
+    "id": "bs-0130",
+    "wort": "HEMD"
+  },
+  {
+    "id": "bs-0131",
+    "wort": "HEXE"
+  },
+  {
+    "id": "bs-0132",
+    "wort": "HIRSCH"
+  },
+  {
+    "id": "bs-0133",
+    "wort": "HOCHHAUS"
+  },
+  {
+    "id": "bs-0134",
+    "wort": "HOCKER"
+  },
+  {
+    "id": "bs-0135",
+    "wort": "HONIG"
+  },
+  {
+    "id": "bs-0136",
+    "wort": "HOSE"
+  },
+  {
+    "id": "bs-0137",
+    "wort": "HUHN"
+  },
+  {
+    "id": "bs-0138",
+    "wort": "HUMMEL"
+  },
+  {
+    "id": "bs-0139",
+    "wort": "HUND"
+  },
+  {
+    "id": "bs-0140",
+    "wort": "HÜGEL"
+  },
+  {
+    "id": "bs-0141",
+    "wort": "IGEL"
+  },
+  {
+    "id": "bs-0142",
+    "wort": "INSEL"
+  },
+  {
+    "id": "bs-0143",
+    "wort": "JACKE"
+  },
+  {
+    "id": "bs-0144",
+    "wort": "KAFFEE"
+  },
+  {
+    "id": "bs-0145",
+    "wort": "KAKAO"
+  },
+  {
+    "id": "bs-0146",
+    "wort": "KALB"
+  },
+  {
+    "id": "bs-0147",
+    "wort": "KALENDER"
+  },
+  {
+    "id": "bs-0148",
+    "wort": "KAMEL"
+  },
+  {
+    "id": "bs-0149",
+    "wort": "KAMERA"
+  },
+  {
+    "id": "bs-0150",
+    "wort": "KAMIN"
+  },
+  {
+    "id": "bs-0151",
+    "wort": "KAMM"
+  },
+  {
+    "id": "bs-0152",
+    "wort": "KANNE"
+  },
+  {
+    "id": "bs-0153",
+    "wort": "KANU"
+  },
+  {
+    "id": "bs-0154",
+    "wort": "KAROTTE"
+  },
+  {
+    "id": "bs-0155",
+    "wort": "KARTE"
+  },
+  {
+    "id": "bs-0156",
+    "wort": "KASTANIE"
+  },
+  {
+    "id": "bs-0157",
+    "wort": "KATER"
+  },
+  {
+    "id": "bs-0158",
+    "wort": "KATZE"
+  },
+  {
+    "id": "bs-0159",
+    "wort": "KEKS"
+  },
+  {
+    "id": "bs-0160",
+    "wort": "KELLER"
+  },
+  {
+    "id": "bs-0161",
+    "wort": "KELLNER"
+  },
+  {
+    "id": "bs-0162",
+    "wort": "KERZE"
+  },
+  {
+    "id": "bs-0163",
+    "wort": "KETTE"
+  },
+  {
+    "id": "bs-0164",
+    "wort": "KIND"
+  },
+  {
+    "id": "bs-0165",
+    "wort": "KINO"
+  },
+  {
+    "id": "bs-0166",
+    "wort": "KIRSCHE"
+  },
+  {
+    "id": "bs-0167",
+    "wort": "KISSEN"
+  },
+  {
+    "id": "bs-0168",
+    "wort": "KISTE"
+  },
+  {
+    "id": "bs-0169",
+    "wort": "KIWI"
+  },
+  {
+    "id": "bs-0170",
+    "wort": "KLEID"
+  },
+  {
+    "id": "bs-0171",
+    "wort": "KNOTEN"
+  },
+  {
+    "id": "bs-0172",
+    "wort": "KOCH"
+  },
+  {
+    "id": "bs-0173",
+    "wort": "KOCHTOPF"
+  },
+  {
+    "id": "bs-0174",
+    "wort": "KOFFER"
+  },
+  {
+    "id": "bs-0175",
+    "wort": "KOKOS"
+  },
+  {
+    "id": "bs-0176",
+    "wort": "KOMET"
+  },
+  {
+    "id": "bs-0177",
+    "wort": "KOMPASS"
+  },
+  {
+    "id": "bs-0178",
+    "wort": "KOPF"
+  },
+  {
+    "id": "bs-0179",
+    "wort": "KORB"
+  },
+  {
+    "id": "bs-0180",
+    "wort": "KRAN"
+  },
+  {
+    "id": "bs-0181",
+    "wort": "KRAWATTE"
+  },
+  {
+    "id": "bs-0182",
+    "wort": "KREBS"
+  },
+  {
+    "id": "bs-0183",
+    "wort": "KREISEL"
+  },
+  {
+    "id": "bs-0184",
+    "wort": "KROKODIL"
+  },
+  {
+    "id": "bs-0185",
+    "wort": "KRONE"
+  },
+  {
+    "id": "bs-0186",
+    "wort": "KRUG"
+  },
+  {
+    "id": "bs-0187",
+    "wort": "KRÖTE"
+  },
+  {
+    "id": "bs-0188",
+    "wort": "KUCHEN"
+  },
+  {
+    "id": "bs-0189",
+    "wort": "KUGEL"
+  },
+  {
+    "id": "bs-0190",
+    "wort": "KUSS"
+  },
+  {
+    "id": "bs-0191",
+    "wort": "KUTSCHE"
+  },
+  {
+    "id": "bs-0192",
+    "wort": "KÄFER"
+  },
+  {
+    "id": "bs-0193",
+    "wort": "KÜCHE"
+  },
+  {
+    "id": "bs-0194",
+    "wort": "KÜKEN"
+  },
+  {
+    "id": "bs-0195",
+    "wort": "KÜRBIS"
+  },
+  {
+    "id": "bs-0196",
+    "wort": "LAGER"
+  },
+  {
+    "id": "bs-0197",
+    "wort": "LAMM"
+  },
+  {
+    "id": "bs-0198",
+    "wort": "LAMPE"
+  },
+  {
+    "id": "bs-0199",
+    "wort": "LATERNE"
+  },
+  {
+    "id": "bs-0200",
+    "wort": "LAUB"
+  },
+  {
+    "id": "bs-0201",
+    "wort": "LEHRER"
+  },
+  {
+    "id": "bs-0202",
+    "wort": "LEIM"
+  },
+  {
+    "id": "bs-0203",
+    "wort": "LEITER"
+  },
+  {
+    "id": "bs-0204",
+    "wort": "LICHT"
+  },
+  {
+    "id": "bs-0205",
+    "wort": "LIED"
+  },
+  {
+    "id": "bs-0206",
+    "wort": "LIEGE"
+  },
+  {
+    "id": "bs-0207",
+    "wort": "LIMONADE"
+  },
+  {
+    "id": "bs-0208",
+    "wort": "LUCHS"
+  },
+  {
+    "id": "bs-0209",
+    "wort": "LUFT"
+  },
+  {
+    "id": "bs-0210",
+    "wort": "LÖFFEL"
+  },
+  {
+    "id": "bs-0211",
+    "wort": "LÖWE"
+  },
+  {
+    "id": "bs-0212",
+    "wort": "MAIS"
+  },
+  {
+    "id": "bs-0213",
+    "wort": "MALER"
+  },
+  {
+    "id": "bs-0214",
+    "wort": "MANTEL"
+  },
+  {
+    "id": "bs-0215",
+    "wort": "MAUER"
+  },
+  {
+    "id": "bs-0216",
+    "wort": "MAULWURF"
+  },
+  {
+    "id": "bs-0217",
+    "wort": "MAUS"
+  },
+  {
+    "id": "bs-0218",
+    "wort": "MEER"
+  },
+  {
+    "id": "bs-0219",
+    "wort": "MELONE"
+  },
+  {
+    "id": "bs-0220",
+    "wort": "MESSER"
+  },
+  {
+    "id": "bs-0221",
+    "wort": "MILCH"
+  },
+  {
+    "id": "bs-0222",
+    "wort": "MOND"
+  },
+  {
+    "id": "bs-0223",
+    "wort": "MUND"
+  },
+  {
+    "id": "bs-0224",
+    "wort": "MURMEL"
+  },
+  {
+    "id": "bs-0225",
+    "wort": "MUSCHEL"
+  },
+  {
+    "id": "bs-0226",
+    "wort": "MÖHRE"
+  },
+  {
+    "id": "bs-0227",
+    "wort": "MÖWE"
+  },
+  {
+    "id": "bs-0228",
+    "wort": "MÜCKE"
+  },
+  {
+    "id": "bs-0229",
+    "wort": "MÜTZE"
+  },
+  {
+    "id": "bs-0230",
+    "wort": "NADEL"
+  },
+  {
+    "id": "bs-0231",
+    "wort": "NAGEL"
+  },
+  {
+    "id": "bs-0232",
+    "wort": "NASE"
+  },
+  {
+    "id": "bs-0233",
+    "wort": "NASHORN"
+  },
+  {
+    "id": "bs-0234",
+    "wort": "NEST"
+  },
+  {
+    "id": "bs-0235",
+    "wort": "NETZ"
+  },
+  {
+    "id": "bs-0236",
+    "wort": "NUDEL"
+  },
+  {
+    "id": "bs-0237",
+    "wort": "OBST"
+  },
+  {
+    "id": "bs-0238",
+    "wort": "OFEN"
+  },
+  {
+    "id": "bs-0239",
+    "wort": "OHRRING"
+  },
+  {
+    "id": "bs-0240",
+    "wort": "OTTER"
+  },
+  {
+    "id": "bs-0241",
+    "wort": "PADDEL"
+  },
+  {
+    "id": "bs-0242",
+    "wort": "PAKET"
+  },
+  {
+    "id": "bs-0243",
+    "wort": "PALME"
+  },
+  {
+    "id": "bs-0244",
+    "wort": "PAPRIKA"
+  },
+  {
+    "id": "bs-0245",
+    "wort": "PARK"
+  },
+  {
+    "id": "bs-0246",
+    "wort": "PFANNE"
+  },
+  {
+    "id": "bs-0247",
+    "wort": "PFAU"
+  },
+  {
+    "id": "bs-0248",
+    "wort": "PFERD"
+  },
+  {
+    "id": "bs-0249",
+    "wort": "PFLANZE"
+  },
+  {
+    "id": "bs-0250",
+    "wort": "PFLASTER"
+  },
+  {
+    "id": "bs-0251",
+    "wort": "PFLAUME"
+  },
+  {
+    "id": "bs-0252",
+    "wort": "PILZ"
+  },
+  {
+    "id": "bs-0253",
+    "wort": "PINGUIN"
+  },
+  {
+    "id": "bs-0254",
+    "wort": "PINSEL"
+  },
+  {
+    "id": "bs-0255",
+    "wort": "PIRAT"
+  },
+  {
+    "id": "bs-0256",
+    "wort": "PIZZA"
+  },
+  {
+    "id": "bs-0257",
+    "wort": "PLANET"
+  },
+  {
+    "id": "bs-0258",
+    "wort": "POST"
+  },
+  {
+    "id": "bs-0259",
+    "wort": "PUDDING"
+  },
+  {
+    "id": "bs-0260",
+    "wort": "PULLI"
+  },
+  {
+    "id": "bs-0261",
+    "wort": "PUPPE"
+  },
+  {
+    "id": "bs-0262",
+    "wort": "PUZZLE"
+  },
+  {
+    "id": "bs-0263",
+    "wort": "QUALLE"
+  },
+  {
+    "id": "bs-0264",
+    "wort": "QUELLE"
+  },
+  {
+    "id": "bs-0265",
+    "wort": "RABE"
+  },
+  {
+    "id": "bs-0266",
+    "wort": "RADIO"
+  },
+  {
+    "id": "bs-0267",
+    "wort": "RAKETE"
+  },
+  {
+    "id": "bs-0268",
+    "wort": "RASEN"
+  },
+  {
+    "id": "bs-0269",
+    "wort": "RATTE"
+  },
+  {
+    "id": "bs-0270",
+    "wort": "RAUPE"
+  },
+  {
+    "id": "bs-0271",
+    "wort": "RECHEN"
+  },
+  {
+    "id": "bs-0272",
+    "wort": "REGAL"
+  },
+  {
+    "id": "bs-0273",
+    "wort": "REGEN"
+  },
+  {
+    "id": "bs-0274",
+    "wort": "REIS"
+  },
+  {
+    "id": "bs-0275",
+    "wort": "RING"
+  },
+  {
+    "id": "bs-0276",
+    "wort": "RITTER"
+  },
+  {
+    "id": "bs-0277",
+    "wort": "ROBBE"
+  },
+  {
+    "id": "bs-0278",
+    "wort": "ROCK"
+  },
+  {
+    "id": "bs-0279",
+    "wort": "ROLLE"
+  },
+  {
+    "id": "bs-0280",
+    "wort": "ROLLER"
+  },
+  {
+    "id": "bs-0281",
+    "wort": "ROSE"
+  },
+  {
+    "id": "bs-0282",
+    "wort": "RUCKSACK"
+  },
+  {
+    "id": "bs-0283",
+    "wort": "RUDER"
+  },
+  {
+    "id": "bs-0284",
+    "wort": "RÄTSEL"
+  },
+  {
+    "id": "bs-0285",
+    "wort": "SAFT"
+  },
+  {
+    "id": "bs-0286",
+    "wort": "SAHNE"
+  },
+  {
+    "id": "bs-0287",
+    "wort": "SALAT"
+  },
+  {
+    "id": "bs-0288",
+    "wort": "SALZ"
+  },
+  {
+    "id": "bs-0289",
+    "wort": "SAND"
+  },
+  {
+    "id": "bs-0290",
+    "wort": "SANDALE"
+  },
+  {
+    "id": "bs-0291",
+    "wort": "SANDBURG"
+  },
+  {
+    "id": "bs-0292",
+    "wort": "SATURN"
+  },
+  {
+    "id": "bs-0293",
+    "wort": "SCHAF"
+  },
+  {
+    "id": "bs-0294",
+    "wort": "SCHAL"
+  },
+  {
+    "id": "bs-0295",
+    "wort": "SCHATTEN"
+  },
+  {
+    "id": "bs-0296",
+    "wort": "SCHATZ"
+  },
+  {
+    "id": "bs-0297",
+    "wort": "SCHAUFEL"
+  },
+  {
+    "id": "bs-0298",
+    "wort": "SCHAUKEL"
+  },
+  {
+    "id": "bs-0299",
+    "wort": "SCHERE"
+  },
+  {
+    "id": "bs-0300",
+    "wort": "SCHIRM"
+  },
+  {
+    "id": "bs-0301",
+    "wort": "SCHLANGE"
+  },
+  {
+    "id": "bs-0302",
+    "wort": "SCHLOSS"
+  },
+  {
+    "id": "bs-0303",
+    "wort": "SCHNECKE"
+  },
+  {
+    "id": "bs-0304",
+    "wort": "SCHNEE"
+  },
+  {
+    "id": "bs-0305",
+    "wort": "SCHRANK"
+  },
+  {
+    "id": "bs-0306",
+    "wort": "SCHRAUBE"
+  },
+  {
+    "id": "bs-0307",
+    "wort": "SCHUH"
+  },
+  {
+    "id": "bs-0308",
+    "wort": "SCHULE"
+  },
+  {
+    "id": "bs-0309",
+    "wort": "SCHWAMM"
+  },
+  {
+    "id": "bs-0310",
+    "wort": "SCHWAN"
+  },
+  {
+    "id": "bs-0311",
+    "wort": "SCHWEIN"
+  },
+  {
+    "id": "bs-0312",
+    "wort": "SCHWERT"
+  },
+  {
+    "id": "bs-0313",
+    "wort": "SCHÜSSEL"
+  },
+  {
+    "id": "bs-0314",
+    "wort": "SEESTERN"
+  },
+  {
+    "id": "bs-0315",
+    "wort": "SEGEL"
+  },
+  {
+    "id": "bs-0316",
+    "wort": "SEIFE"
+  },
+  {
+    "id": "bs-0317",
+    "wort": "SEIL"
+  },
+  {
+    "id": "bs-0318",
+    "wort": "SENF"
+  },
+  {
+    "id": "bs-0319",
+    "wort": "SESSEL"
+  },
+  {
+    "id": "bs-0320",
+    "wort": "SIEB"
+  },
+  {
+    "id": "bs-0321",
+    "wort": "SOCKE"
+  },
+  {
+    "id": "bs-0322",
+    "wort": "SOFA"
+  },
+  {
+    "id": "bs-0323",
+    "wort": "SONNE"
+  },
+  {
+    "id": "bs-0324",
+    "wort": "SPATEN"
+  },
+  {
+    "id": "bs-0325",
+    "wort": "SPATZ"
+  },
+  {
+    "id": "bs-0326",
+    "wort": "SPECHT"
+  },
+  {
+    "id": "bs-0327",
+    "wort": "SPIEGEL"
+  },
+  {
+    "id": "bs-0328",
+    "wort": "SPINAT"
+  },
+  {
+    "id": "bs-0329",
+    "wort": "SPINNE"
+  },
+  {
+    "id": "bs-0330",
+    "wort": "SPORT"
+  },
+  {
+    "id": "bs-0331",
+    "wort": "STADT"
+  },
+  {
+    "id": "bs-0332",
+    "wort": "STERN"
+  },
+  {
+    "id": "bs-0333",
+    "wort": "STIEFEL"
+  },
+  {
+    "id": "bs-0334",
+    "wort": "STIER"
+  },
+  {
+    "id": "bs-0335",
+    "wort": "STIFT"
+  },
+  {
+    "id": "bs-0336",
+    "wort": "STORCH"
+  },
+  {
+    "id": "bs-0337",
+    "wort": "STRAND"
+  },
+  {
+    "id": "bs-0338",
+    "wort": "STUHL"
+  },
+  {
+    "id": "bs-0339",
+    "wort": "SUPPE"
+  },
+  {
+    "id": "bs-0340",
+    "wort": "SÄGE"
+  },
+  {
+    "id": "bs-0341",
+    "wort": "SÄNGER"
+  },
+  {
+    "id": "bs-0342",
+    "wort": "TABLET"
+  },
+  {
+    "id": "bs-0343",
+    "wort": "TANZ"
+  },
+  {
+    "id": "bs-0344",
+    "wort": "TASCHE"
+  },
+  {
+    "id": "bs-0345",
+    "wort": "TASSE"
+  },
+  {
+    "id": "bs-0346",
+    "wort": "TAUBE"
+  },
+  {
+    "id": "bs-0347",
+    "wort": "TAXI"
+  },
+  {
+    "id": "bs-0348",
+    "wort": "TEEKANNE"
+  },
+  {
+    "id": "bs-0349",
+    "wort": "TEICH"
+  },
+  {
+    "id": "bs-0350",
+    "wort": "TEIG"
+  },
+  {
+    "id": "bs-0351",
+    "wort": "TELLER"
+  },
+  {
+    "id": "bs-0352",
+    "wort": "TEPPICH"
+  },
+  {
+    "id": "bs-0353",
+    "wort": "TIGER"
+  },
+  {
+    "id": "bs-0354",
+    "wort": "TISCH"
+  },
+  {
+    "id": "bs-0355",
+    "wort": "TISCHLER"
+  },
+  {
+    "id": "bs-0356",
+    "wort": "TOMATE"
+  },
+  {
+    "id": "bs-0357",
+    "wort": "TOPF"
+  },
+  {
+    "id": "bs-0358",
+    "wort": "TORTE"
+  },
+  {
+    "id": "bs-0359",
+    "wort": "TRAKTOR"
+  },
+  {
+    "id": "bs-0360",
+    "wort": "TRAUM"
+  },
+  {
+    "id": "bs-0361",
+    "wort": "TREPPE"
+  },
+  {
+    "id": "bs-0362",
+    "wort": "TROMMEL"
+  },
+  {
+    "id": "bs-0363",
+    "wort": "TROMPETE"
+  },
+  {
+    "id": "bs-0364",
+    "wort": "TUNNEL"
+  },
+  {
+    "id": "bs-0365",
+    "wort": "TURM"
+  },
+  {
+    "id": "bs-0366",
+    "wort": "TÄNZER"
+  },
+  {
+    "id": "bs-0367",
+    "wort": "TÜTE"
+  },
+  {
+    "id": "bs-0368",
+    "wort": "VASE"
+  },
+  {
+    "id": "bs-0369",
+    "wort": "VOGEL"
+  },
+  {
+    "id": "bs-0370",
+    "wort": "VORHANG"
+  },
+  {
+    "id": "bs-0371",
+    "wort": "VULKAN"
+  },
+  {
+    "id": "bs-0372",
+    "wort": "WAAGE"
+  },
+  {
+    "id": "bs-0373",
+    "wort": "WAFFEL"
+  },
+  {
+    "id": "bs-0374",
+    "wort": "WAGEN"
+  },
+  {
+    "id": "bs-0375",
+    "wort": "WALD"
+  },
+  {
+    "id": "bs-0376",
+    "wort": "WALROSS"
+  },
+  {
+    "id": "bs-0377",
+    "wort": "WASSER"
+  },
+  {
+    "id": "bs-0378",
+    "wort": "WECKER"
+  },
+  {
+    "id": "bs-0379",
+    "wort": "WELLE"
+  },
+  {
+    "id": "bs-0380",
+    "wort": "WELPE"
+  },
+  {
+    "id": "bs-0381",
+    "wort": "WELT"
+  },
+  {
+    "id": "bs-0382",
+    "wort": "WESPE"
+  },
+  {
+    "id": "bs-0383",
+    "wort": "WIESE"
+  },
+  {
+    "id": "bs-0384",
+    "wort": "WIND"
+  },
+  {
+    "id": "bs-0385",
+    "wort": "WIRT"
+  },
+  {
+    "id": "bs-0386",
+    "wort": "WOLF"
+  },
+  {
+    "id": "bs-0387",
+    "wort": "WOLKE"
+  },
+  {
+    "id": "bs-0388",
+    "wort": "WOLLE"
+  },
+  {
+    "id": "bs-0389",
+    "wort": "WURM"
+  },
+  {
+    "id": "bs-0390",
+    "wort": "WURST"
+  },
+  {
+    "id": "bs-0391",
+    "wort": "WURZEL"
+  },
+  {
+    "id": "bs-0392",
+    "wort": "WÜRFEL"
+  },
+  {
+    "id": "bs-0393",
+    "wort": "WÜSTE"
+  },
+  {
+    "id": "bs-0394",
+    "wort": "ZAHN"
+  },
+  {
+    "id": "bs-0395",
+    "wort": "ZAHNARZT"
+  },
+  {
+    "id": "bs-0396",
+    "wort": "ZANGE"
+  },
+  {
+    "id": "bs-0397",
+    "wort": "ZAUBER"
+  },
+  {
+    "id": "bs-0398",
+    "wort": "ZAUBERER"
+  },
+  {
+    "id": "bs-0399",
+    "wort": "ZEBRA"
+  },
+  {
+    "id": "bs-0400",
+    "wort": "ZELT"
+  },
+  {
+    "id": "bs-0401",
+    "wort": "ZEPTER"
+  },
+  {
+    "id": "bs-0402",
+    "wort": "ZIEGE"
+  },
+  {
+    "id": "bs-0403",
+    "wort": "ZIEGEL"
+  },
+  {
+    "id": "bs-0404",
+    "wort": "ZIEL"
+  },
+  {
+    "id": "bs-0405",
+    "wort": "ZIRKUS"
+  },
+  {
+    "id": "bs-0406",
+    "wort": "ZITRONE"
+  },
+  {
+    "id": "bs-0407",
+    "wort": "ZOPF"
+  },
+  {
+    "id": "bs-0408",
+    "wort": "ZUCKER"
+  },
+  {
+    "id": "bs-0409",
+    "wort": "ZWERG"
+  },
+  {
+    "id": "bs-0410",
+    "wort": "ZWIEBEL"
+  }
+]

@@ -1,6 +1,7 @@
 /** Alle gebauten Minispiele. Kommen mit jeder Phase dazu (SPEC 20). */
 import type { BasisAktion, Minispiel } from '../engine/minispiel';
 import type { SpielId } from '../engine/typen';
+import { buchstabensalat } from './buchstabensalat/logic';
 import { chipturm } from './chipturm/logic';
 import { fachgebiet } from './fachgebiet/logic';
 import { glaubstDuMir } from './glaubstDuMir/logic';
@@ -30,6 +31,7 @@ export const MINISPIELE: Readonly<Record<SpielId, BeliebigesMinispiel>> = {
   chipturm,
   reaktion,
   merkDirDas,
+  buchstabensalat,
 };
 
 export const SPIEL_IDS = Object.keys(MINISPIELE) as SpielId[];
