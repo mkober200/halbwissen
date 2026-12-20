@@ -172,7 +172,7 @@ export const ZEITRENNEN = {
 /** Merk dir das (SPEC 6.21, DECISIONS.md „Merk dir das: Ablauf und Sonderfälle“). Zeiten in ms. */
 export const MERK_DIR_DAS = {
   /** Symbole pro Aufgabe: jede Runde 4 mehr (Raster 4 × 2, 4 × 3, 4 × 4). */
-  symbole: [8, 12, 16] as readonly number[],
+  symbole: [16, 20, 24] as readonly number[],
   /** Möglichkeiten unten, eine davon fehlt bzw. ist neu. */
   optionen: 4,
   /** So lange sind die Symbole zu sehen. */
@@ -199,4 +199,19 @@ export const RUHIGE_HAND = {
   dauerMs: 10_000,
   /** Am längsten im Ziel. */
   besterBonus: 150,
+} as const;
+
+/** Zeitstrahl (SPEC 6.2, DECISIONS.md „Zeitstrahl: Ablauf und Sonderfälle“). */
+export const ZEITSTRAHL = {
+  /** Für die meisten liegenden Ereignisse; nur der Beste, Gleichstand teilt. */
+  siegerBonus: 300,
+  /** Die Runde endet, sobald jemand so viele Ereignisse liegen hat (Start-Ereignis zählt mit). */
+  ziel: 6,
+  /** Zeit pro Ereignis. */
+  zugMs: 20_000,
+  /** Ein Handy: höchstens so viele Züge pro Spieler, bis 6 Spieler bzw. ab 7 Spielern. */
+  zuegeBisSechs: 5,
+  zuegeAbSieben: 3,
+  /** Lobby: höchstens so viele gemeinsame Ereignisse (3 Minuten bei 20 s). */
+  zuegeLobby: 9,
 } as const;

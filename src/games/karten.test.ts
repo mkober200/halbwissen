@@ -58,6 +58,7 @@ const ABSCHNITTE = {
   merkDirDas: '### 6.21 Merk dir das',
   buchstabensalat: '### 6.22 Buchstabensalat',
   ruhigeHand: '',
+  zeitstrahl: '### 6.2 Zeitstrahl',
   finale: '## 7. Finale: Alles auf eine Karte',
 } as const;
 

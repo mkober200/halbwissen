@@ -81,6 +81,9 @@ export function testInhalte(): InhaltsQuelle {
           a: { name: 'Links', wert: a },
           b: { name: 'Rechts', wert: a + 1 + zufall.ganz(10) },
         } as MitId);
+      } else if (wofuer === 'zeitstrahl') {
+        // Wenige verschiedene Jahre, damit auch gleiche Jahre vorkommen.
+        liste.push({ id, ereignis: 'Ein Testereignis', jahr: zufall.ganz(30) - 10 } as MitId);
       } else if (wofuer === 'finale') {
         liste.push({
           id,

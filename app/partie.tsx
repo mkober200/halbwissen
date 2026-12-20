@@ -33,6 +33,8 @@ import type { BuchstabensalatZustand } from '@/games/buchstabensalat/logic';
 import { BuchstabensalatRunde } from '@/games/buchstabensalat/ui/BuchstabensalatRunde';
 import type { RuhigeHandZustand } from '@/games/ruhigeHand/logic';
 import { RuhigeHandRunde } from '@/games/ruhigeHand/ui/RuhigeHandRunde';
+import type { ZeitstrahlZustand } from '@/games/zeitstrahl/logic';
+import { ZeitstrahlRunde } from '@/games/zeitstrahl/ui/ZeitstrahlRunde';
 import type { MerkDirDasZustand } from '@/games/merkDirDas/logic';
 import { MerkDirDasRunde } from '@/games/merkDirDas/ui/MerkDirDasRunde';
 import type { ReaktionZustand } from '@/games/reaktion/logic';
@@ -221,6 +223,8 @@ function Inhalt({ zustand: z, weiter }: { zustand: PartieZustand; weiter: () => 
           );
         case 'ruhigeHand':
           return <RuhigeHandRunde {...basis} zustand={runde.zustand as RuhigeHandZustand} />;
+        case 'zeitstrahl':
+          return <ZeitstrahlRunde {...basis} zustand={runde.zustand as ZeitstrahlZustand} />;
         case 'finale':
           return <FinaleRunde {...basis} zustand={runde.zustand as FinaleZustand} />;
       }

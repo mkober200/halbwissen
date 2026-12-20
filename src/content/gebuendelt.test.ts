@@ -54,6 +54,7 @@ describe('Gebündelte Inhalte (SPEC 17.8)', () => {
       'schaetzWette',
       'werVonUns',
       'wundertuete',
+      'zeitstrahl',
     ]);
     expect(partie.wert.stechenFragen).toHaveLength(3);
     // Keine Frage doppelt in der Partie, auch nicht im Stechen.

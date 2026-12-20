@@ -284,11 +284,19 @@
       "schritt3": "Jeder hat 10 Sekunden. Wer am längsten drin bleibt, gewinnt.",
       "chips": "Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg."
     },
+    "zeitstrahl": {
+      "name": "Zeitstrahl",
+      "prinzip": "Leg Ereignisse an die richtige Stelle in der Zeit.",
+      "schritt1": "Chips auf den setzen, der am Ende die meisten Ereignisse liegen hat.",
+      "schritt2": "Du bekommst ein Ereignis ohne Jahr und tippst die Lücke, wo es hingehört.",
+      "schritt3": "Richtig bleibt liegen, falsch fliegt raus. Hat jemand 6, ist nach dieser Runde Schluss.",
+      "chips": "Die meisten Ereignisse +300. Wetten: richtig doppelt, falsch weg."
+    },
     "merkDirDas": {
       "name": "Merk dir das",
       "prinzip": "Merk dir die Dinge und finde, was sich geändert hat.",
       "schritt1": "Chips auf den setzen, der am schnellsten ist.",
-      "schritt2": "Symbole ansehen (erst 8, dann 12, dann 16), dann ändert sich das Bild.",
+      "schritt2": "Symbole ansehen (erst 16, dann 20, dann 24), dann ändert sich das Bild.",
       "schritt3": "Unten aus 4 tippen, was fehlt oder neu ist. 3-mal, die Zeiten zählen zusammen.",
       "chips": "Platz 1 +100, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg."
     },
@@ -451,7 +459,7 @@
       "titel": "Merk dir das und Buchstabensalat",
       "p1": "Vorher wettet jeder geheim, wer am schnellsten ist. Dann spielt jeder 3 Aufgaben hintereinander, erst danach geht das Handy weiter. Die drei Zeiten werden zusammengezählt.",
       "p2": "Chips nach Gesamtzeit: Bei 3 bis 4 Spielern 1. +100 und 2. +50. Bei 5 bis 7 Spielern 1. +100, 2. +60, 3. +30. Ab 8 Spielern 1. +100, 2. +75, 3. +50, 4. und 5. je +20. Wer eine Aufgabe nicht geschafft hat, bekommt keine Chips. Sind zwei gleich schnell, teilen sie sich den Bonus ihres Platzes, zwei Erste bekommen also je +50.",
-      "p3": "Merk dir das: 8 Sekunden lang Symbole ansehen, in der ersten Aufgabe 8, dann 12, dann 16. Dann fehlt eines oder eines ist neu. Unten stehen 4 Symbole, du hast 15 Sekunden, um das richtige anzutippen. Ein falscher Tipp kostet 5 Strafsekunden, dann tippst du weiter. Beim zweiten falschen Tipp ist die Aufgabe verloren. Verloren oder zu spät zählt genau 15 Sekunden.",
+      "p3": "Merk dir das: 8 Sekunden lang Symbole ansehen, in der ersten Aufgabe 16, dann 20, dann 24. Dann fehlt eines oder eines ist neu. Unten stehen 4 Symbole, du hast 15 Sekunden, um das richtige anzutippen. Ein falscher Tipp kostet 5 Strafsekunden, dann tippst du weiter. Beim zweiten falschen Tipp ist die Aufgabe verloren. Verloren oder zu spät zählt genau 15 Sekunden.",
       "p4": "Buchstabensalat: 3 Wörter mit 4, 5 und 6 Buchstaben. Tipp die gemischten Buchstaben in der richtigen Reihenfolge an. Pro Wort hast du 30 Sekunden und darfst so oft neu legen, wie du willst. Jedes echte Wort aus allen Buchstaben zählt. Nicht geschafft zählt 30 Sekunden."
     },
     "ende": {
@@ -790,6 +798,31 @@
     "ruhigste": "Am ruhigsten: {{namen}}",
     "niemand": "Niemand war im Ziel.",
     "zweiter": "Zweiter",
+    "nichtGespielt": "nicht gespielt"
+  },
+  "zeitstrahl": {
+    "wetteFrage": "Wer hat am Ende die meisten Ereignisse liegen?",
+    "setzenMit": "{{betrag}} Chips auf {{name}}",
+    "setzenOhne": "Ohne Wette weiter",
+    "bereit": "Gib das Handy {{name}}.",
+    "bereitText": "Du bekommst ein Ereignis ohne Jahr. Tipp die Lücke in deinem Zeitstrahl, in die es gehört. Richtig: Es bleibt mit Jahr liegen. Falsch: Es fliegt raus. Du hast 20 Sekunden.",
+    "chips": "Die meisten Ereignisse +300.",
+    "los": "Los, {{name}}!",
+    "zugVon": "Zug {{nummer}} von {{anzahl}}",
+    "frage": "Wo gehört das hin?",
+    "neu": "Neues Ereignis",
+    "hierHin": "Hier einordnen",
+    "hierHinA11y": "Zwischen {{vorher}} und {{nachher}} einordnen",
+    "anfang": "ganz früh",
+    "ende": "ganz spät",
+    "richtig": "Richtig! {{jahr}}",
+    "falsch": "Falsch! Es war {{jahr}}.",
+    "zeitUm": "Zeit um! Es war {{jahr}}.",
+    "liegen": "{{anzahl}} von {{ziel}} liegen",
+    "vChr": "{{jahr}} v. Chr.",
+    "meiste": "Die meisten Ereignisse: {{namen}}",
+    "niemand": "Niemand hat etwas gelegt.",
+    "anzahl": "{{anzahl}} Ereignisse",
     "nichtGespielt": "nicht gespielt"
   },
   "merkDirDas": {

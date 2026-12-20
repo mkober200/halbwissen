@@ -51,7 +51,7 @@ describe('Rundenauswahl (SPEC 4.3)', () => {
 
   it('wird kürzer, wenn es zu wenige Kandidaten gibt', () => {
     const ids = waehleSpiele(
-      eingabe({ spiele: Object.values(MINISPIELE), anzahl: 14 }),
+      eingabe({ spiele: Object.values(MINISPIELE), anzahl: 40 }),
       new Zufall(1),
     );
     expect(ids).toHaveLength(Object.keys(MINISPIELE).length);

@@ -20,6 +20,8 @@ import schaetzWette002 from '../../content/schaetzWette/paket-002.json';
 import werVonUns001 from '../../content/werVonUns/paket-001.json';
 import werVonUns002 from '../../content/werVonUns/paket-002.json';
 import werVonUns003 from '../../content/werVonUns/paket-003.json';
+import zeitstrahl001 from '../../content/zeitstrahl/paket-001.json';
+import zeitstrahl002 from '../../content/zeitstrahl/paket-002.json';
 import { type InhaltsSpiel, SPIEL_SCHEMAS } from './registry';
 import type { Pools } from './ziehen';
 
@@ -42,6 +44,8 @@ export const GEBUENDELTE_DATEIEN: Readonly<Record<string, unknown>> = {
   'werVonUns/paket-001.json': werVonUns001,
   'werVonUns/paket-002.json': werVonUns002,
   'werVonUns/paket-003.json': werVonUns003,
+  'zeitstrahl/paket-001.json': zeitstrahl001,
+  'zeitstrahl/paket-002.json': zeitstrahl002,
 };
 
 /**

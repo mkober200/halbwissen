@@ -135,6 +135,9 @@ const { TextAaIcon } = require('phosphor-react-native/src/icons/TextAa') as { Te
 const { HandPalmIcon } = require('phosphor-react-native/src/icons/HandPalm') as {
   HandPalmIcon: Icon;
 };
+const { CalendarDotsIcon } = require('phosphor-react-native/src/icons/CalendarDots') as {
+  CalendarDotsIcon: Icon;
+};
 const { TargetIcon } = require('phosphor-react-native/src/icons/Target') as { TargetIcon: Icon };
 const { StackSimpleIcon } = require('phosphor-react-native/src/icons/StackSimple') as {
   StackSimpleIcon: Icon;
@@ -170,6 +173,7 @@ export const spielSymbol: Record<SpielId | 'finale', Icon> = {
   merkDirDas: BrainIcon,
   buchstabensalat: TextAaIcon,
   ruhigeHand: HandPalmIcon,
+  zeitstrahl: CalendarDotsIcon,
   finale: CrownIcon,
 };
 

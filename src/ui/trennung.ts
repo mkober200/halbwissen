@@ -13,6 +13,7 @@ export const TRENNSTELLEN: Readonly<Record<string, string>> = {
   Wundertüte: 'Wunder|tüte',
   Chipturm: 'Chip|turm',
   Reaktion: 'Reak|tion',
+  Zeitstrahl: 'Zeit|strahl',
 };
 
 /** Bis zu dieser Länge passt ein Wort überall in eine Zeile und braucht keine Trennstelle. */

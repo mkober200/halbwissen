@@ -113,7 +113,7 @@
     "spiel": "zeitstrahl",
     "kategorie": "Film & Fernsehen",
     "schwierigkeit": 2,
-    "altersstufe": "familie",
+    "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
     "version": 1,
@@ -160,7 +160,7 @@
     "tags": [],
     "version": 1,
     "quelle": "Tim Berners-Lee (Wikipedia)",
-    "ereignis": "Die erste Website der Welt geht online",
+    "ereignis": "Die erste Website der Welt wird für alle freigeschaltet",
     "jahr": 1991
   },
   {
@@ -413,7 +413,7 @@
     "tags": [],
     "version": 1,
     "quelle": "Gaius Iulius Caesar (Wikipedia)",
-    "ereignis": "Julius Caesar wird an den Iden des März ermordet",
+    "ereignis": "Julius Caesar stirbt an den Iden des März",
     "jahr": -44,
     "zusatz": "Die Iden des März sind der 15. März."
   },
@@ -1817,19 +1817,6 @@
     "jahr": 1873
   },
   {
-    "id": "zs-000337",
-    "spiel": "zeitstrahl",
-    "kategorie": "Sport",
-    "schwierigkeit": 2,
-    "altersstufe": "familie",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Fußball-Weltmeisterschaft 1998 (Wikipedia)",
-    "ereignis": "Frankreich wird zum ersten Mal Fußball-Weltmeister",
-    "jahr": 1998
-  },
-  {
     "id": "zs-000338",
     "spiel": "zeitstrahl",
     "kategorie": "Musik",
@@ -1841,19 +1828,6 @@
     "quelle": "Walkman (Wikipedia)",
     "ereignis": "Sony bringt den Walkman heraus",
     "jahr": 1979
-  },
-  {
-    "id": "zs-000339",
-    "spiel": "zeitstrahl",
-    "kategorie": "Musik",
-    "schwierigkeit": 1,
-    "altersstufe": "familie",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Lena Meyer-Landrut (Wikipedia)",
-    "ereignis": "Lena gewinnt mit „Satellite“ den Eurovision Song Contest",
-    "jahr": 2010
   },
   {
     "id": "zs-000340",
@@ -2123,19 +2097,6 @@
     "zusatz": "Sie regierte über 63 Jahre lang."
   },
   {
-    "id": "zs-000360",
-    "spiel": "zeitstrahl",
-    "kategorie": "Film & Fernsehen",
-    "schwierigkeit": 2,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Squid Game (Wikipedia)",
-    "ereignis": "Die Serie „Squid Game“ wird zum weltweiten Hit",
-    "jahr": 2021
-  },
-  {
     "id": "zs-000361",
     "spiel": "zeitstrahl",
     "kategorie": "Sport",
@@ -2160,19 +2121,6 @@
     "quelle": "Scott Fahlman (Wikipedia)",
     "ereignis": "Ein Informatiker tippt zum ersten Mal den Smiley :-)",
     "jahr": 1982
-  },
-  {
-    "id": "zs-000363",
-    "spiel": "zeitstrahl",
-    "kategorie": "Film & Fernsehen",
-    "schwierigkeit": 2,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Der Pate (Wikipedia)",
-    "ereignis": "„Der Pate“ kommt ins Kino",
-    "jahr": 1972
   },
   {
     "id": "zs-000364",

@@ -34,5 +34,6 @@ export const KARTEN = {
   merkDirDas: schluesselFuer('merkDirDas'),
   buchstabensalat: schluesselFuer('buchstabensalat'),
   ruhigeHand: schluesselFuer('ruhigeHand'),
+  zeitstrahl: schluesselFuer('zeitstrahl'),
   finale: schluesselFuer('finale'),
 } as const satisfies Record<RundenId, KartenSchluessel>;

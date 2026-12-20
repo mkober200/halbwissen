@@ -1,0 +1,199 @@
+import type { BasisAktion } from '../../engine/minispiel';
+import { kontext, ok, spielerListe, spieleRunde } from '../../engine/testhilfen';
+import { Zufall } from '../../engine/zufall';
+import type { Ereignis } from './inhalt';
+import {
+  aktuellesEreignis,
+  passt,
+  zeitstrahl,
+  type ZeitstrahlAktion,
+  type ZeitstrahlZustand,
+  zuegeProSpieler,
+} from './logic';
+
+type Aktion = ZeitstrahlAktion | BasisAktion;
+const spieler = spielerListe(3);
+const k = kontext(spieler);
+const ereignis = (n: number, jahr: number): Ereignis => ({
+  id: `zs-${String(n).padStart(6, '0')}`,
+  ereignis: `Ereignis ${n}`,
+  jahr,
+});
+// Genug Ereignisse mit lauter verschiedenen Jahren.
+const inhalte = Array.from({ length: 60 }, (_, i) => ereignis(i + 1, 1000 + i * 17));
+const neu = (modus: 'einHandy' | 'lobby' = 'einHandy', leute = spieler, seed = 1) =>
+  zeitstrahl.start({ spieler: leute, modus }, inhalte, new Zufall(seed));
+const ohneWette = (id: string): Aktion => ({ typ: 'wette', spieler: id, auf: null, einsatz: 0 });
+const tu = (z: ZeitstrahlZustand, a: Aktion) => ok(zeitstrahl.reduce(z, a, k)).zustand;
+const gewettet = (modus: 'einHandy' | 'lobby' = 'einHandy') =>
+  spieleRunde(
+    zeitstrahl,
+    neu(modus),
+    spieler,
+    spieler.map((s) => ohneWette(s.id)),
+  ).zustand;
+
+/** Die richtige bzw. eine falsche Lücke für das aktuelle Ereignis dieses Spielers. */
+const luecke = (z: ZeitstrahlZustand, id: string, richtig: boolean) => {
+  const e = aktuellesEreignis(z, id)!;
+  const leiste = z.leisten[id]!;
+  const gut = leiste.findIndex((x) => x.jahr > e.jahr);
+  const richtigeLuecke = gut < 0 ? leiste.length : gut;
+  if (richtig) return richtigeLuecke;
+  return richtigeLuecke === 0 ? leiste.length : 0;
+};
+const lege = (z: ZeitstrahlZustand, id: string, richtig: boolean) =>
+  tu(z, { typ: 'legen', spieler: id, luecke: luecke(z, id, richtig) });
+
+describe('Zeitstrahl (SPEC 6.2, DECISIONS.md)', () => {
+  it('prüft die Lücke; bei gleichem Jahr ist jede angrenzende Lücke richtig', () => {
+    const leiste = [ereignis(1, 1900), ereignis(2, 1950), ereignis(3, 2000)];
+    expect(passt(leiste, 1800, 0)).toBe(true);
+    expect(passt(leiste, 1800, 1)).toBe(false);
+    expect(passt(leiste, 1960, 2)).toBe(true);
+    expect(passt(leiste, 1960, 1)).toBe(false);
+    expect(passt(leiste, 2020, 3)).toBe(true);
+    expect(passt(leiste, 1950, 1)).toBe(true);
+    expect(passt(leiste, 1950, 2)).toBe(true);
+    expect(passt(leiste, 1950, 0)).toBe(false);
+    expect(passt(leiste, 1950, 4)).toBe(false);
+    expect(passt(leiste, 1950, 1.5)).toBe(false);
+  });
+
+  it('Ein Handy: eigenes Start-Ereignis pro Spieler, Inhaltsbedarf nach Spielerzahl', () => {
+    const z = neu();
+    const starts = spieler.map((s) => z.leisten[s.id]![0]!.id);
+    expect(new Set(starts).size).toBe(3);
+    expect(zuegeProSpieler(6)).toBe(5);
+    expect(zuegeProSpieler(7)).toBe(3);
+    expect(zeitstrahl.inhaltsbedarf(3, 'einHandy')).toBe(18);
+    expect(zeitstrahl.inhaltsbedarf(8, 'einHandy')).toBe(32);
+    expect(zeitstrahl.inhaltsbedarf(8, 'lobby')).toBe(10);
+  });
+
+  it('beginnt mit geheimen Siegerwetten, das Jahr des neuen Ereignisses bleibt geheim', () => {
+    let z = neu();
+    expect(zeitstrahl.schritt(z)).toMatchObject({ name: 'wetten', geheim: true });
+    z = tu(z, { typ: 'wette', spieler: 's1', auf: 's2', einsatz: 100 });
+    expect(JSON.stringify(zeitstrahl.oeffentlich(z))).not.toContain('"wetten":');
+    z = tu(z, ohneWette('s2'));
+    z = tu(z, ohneWette('s3'));
+    expect(zeitstrahl.schritt(z)).toMatchObject({
+      name: 'legen-0',
+      offen: ['s1'],
+      timerMs: 20_000,
+    });
+    const oeffentlich = zeitstrahl.oeffentlich(z) as { aktuell: Record<string, object> };
+    const e = aktuellesEreignis(z, 's1')!;
+    expect(oeffentlich.aktuell['s1']).toEqual({ id: e.id, ereignis: e.ereignis });
+    expect(JSON.stringify(oeffentlich)).not.toContain('"stapel"');
+    expect(JSON.stringify(oeffentlich)).not.toContain(`"jahr":${e.jahr}`);
+  });
+
+  it('richtig bleibt liegen, falsch und Zeit um fliegen raus; reihum', () => {
+    let z = gewettet();
+    z = lege(z, 's1', true);
+    expect(z.leisten['s1']).toHaveLength(2);
+    expect(zeitstrahl.schritt(z).offen).toEqual(['s2']);
+    z = lege(z, 's2', false);
+    expect(z.leisten['s2']).toHaveLength(1);
+    z = tu(z, { typ: 'zeitAbgelaufen', spieler: 's3' });
+    expect(z.leisten['s3']).toHaveLength(1);
+    expect(z.wuerfe['s3']![0]).toMatchObject({ luecke: null, richtig: false });
+    expect(zeitstrahl.schritt(z).offen).toEqual(['s1']);
+    // Leiste bleibt nach Jahr sortiert.
+    const jahre = z.leisten['s1']!.map((e) => e.jahr);
+    expect([...jahre].sort((a, b) => a - b)).toEqual(jahre);
+  });
+
+  it('endet nach der Zugrunde, in der jemand 6 hat; nur der Beste +300, Wetten doppelt', () => {
+    let z = spieleRunde(zeitstrahl, neu(), spieler, [
+      { typ: 'wette', spieler: 's1', auf: 's1', einsatz: 100 },
+      { typ: 'wette', spieler: 's2', auf: 's3', einsatz: 50 },
+      ohneWette('s3'),
+    ]).zustand;
+    // s1 legt immer richtig, s2 jedes zweite Mal, s3 nie.
+    for (let runde = 0; runde < 5; runde += 1) {
+      z = lege(z, 's1', true);
+      if (z.schritt !== 'legen') break;
+      z = lege(z, 's2', runde % 2 === 0);
+      z = lege(z, 's3', false);
+    }
+    expect(z.schritt).toBe('aufloesung');
+    expect(z.ergebnis).toMatchObject({
+      anzahl: { s1: 6, s2: 4, s3: 1 },
+      erste: ['s1'],
+      chips: { s1: 300 + 100, s2: -50 },
+    });
+    expect(zeitstrahl.statistik(z)).toEqual({
+      s1: { richtigWissen: 5, einsatzSumme: 100 },
+      s2: { richtigWissen: 3, einsatzSumme: 50 },
+    });
+    expect(zeitstrahl.fertig(tu(z, { typ: 'weiter' }))).toBe(true);
+  });
+
+  it('endet spätestens nach den erlaubten Zügen; Gleichstand teilt den Bonus', () => {
+    let z = gewettet();
+    for (let runde = 0; runde < zuegeProSpieler(3); runde += 1) {
+      z = lege(z, 's1', runde < 2);
+      z = lege(z, 's2', runde < 2);
+      z = lege(z, 's3', false);
+    }
+    expect(z.schritt).toBe('aufloesung');
+    expect(z.ergebnis).toMatchObject({ anzahl: { s1: 3, s2: 3, s3: 1 }, erste: ['s1', 's2'] });
+    expect(z.ergebnis!.chips).toEqual({ s1: 150, s2: 150 });
+  });
+
+  it('lehnt ungültige Lücken ab und nimmt nur, wer dran ist', () => {
+    const z = gewettet();
+    expect(zeitstrahl.reduce(z, { typ: 'legen', spieler: 's1', luecke: 5 }, k)).toEqual({
+      ok: false,
+      grund: 'luecke-ungueltig',
+    });
+    expect(zeitstrahl.reduce(z, { typ: 'legen', spieler: 's2', luecke: 0 }, k).ok).toBe(false);
+  });
+
+  it('Lobby: alle dasselbe Ereignis gleichzeitig, Ende sobald jemand 6 hat', () => {
+    let z = gewettet('lobby');
+    expect(new Set(spieler.map((s) => z.leisten[s.id]![0]!.id)).size).toBe(1);
+    expect(zeitstrahl.schritt(z).offen).toEqual(['s1', 's2', 's3']);
+    for (let i = 0; i < 5; i += 1) {
+      z = lege(z, 's2', false);
+      z = lege(z, 's3', i < 2);
+      z = lege(z, 's1', true);
+    }
+    expect(z.schritt).toBe('aufloesung');
+    expect(z.ergebnis).toMatchObject({ anzahl: { s1: 6, s2: 1, s3: 3 }, erste: ['s1'] });
+  });
+
+  it('lässt einen entfernten Spieler weg und macht weiter', () => {
+    let z = gewettet();
+    z = lege(z, 's1', true);
+    const nach = zeitstrahl.spielerEntfernt(z, 's2', k);
+    expect(zeitstrahl.schritt(nach.zustand).offen).toEqual(['s3']);
+    z = lege(nach.zustand, 's3', true);
+    expect(zeitstrahl.schritt(z).offen).toEqual(['s1']);
+  });
+
+  it('läuft mit Zufallsaktionen von Bots immer bis zum Ende', () => {
+    for (let seed = 1; seed <= 60; seed += 1) {
+      const leute = spielerListe(3 + (seed % 10));
+      const zufall = new Zufall(seed);
+      const viel = Array.from({ length: 200 }, (_, i) => ereignis(i + 1, 1000 + (i % 90) * 11));
+      let z = zeitstrahl.start(
+        { spieler: leute, modus: seed % 2 ? 'einHandy' : 'lobby' },
+        viel,
+        zufall,
+      );
+      for (let i = 0; i < 3000 && !zeitstrahl.fertig(z); i += 1) {
+        const e = zeitstrahl.reduce(
+          z,
+          zeitstrahl.zufallsAktion(z, kontext(leute), zufall),
+          kontext(leute),
+        );
+        if (e.ok) z = e.wert.zustand;
+      }
+      expect(zeitstrahl.fertig(z)).toBe(true);
+    }
+  });
+});

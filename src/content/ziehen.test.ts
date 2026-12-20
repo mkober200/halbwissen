@@ -109,6 +109,7 @@ describe('Inhalte ziehen (SPEC 17.7)', () => {
         kennstDuMich: [],
         hoeherOderTiefer: [],
         finale: [e('fin-1')],
+        zeitstrahl: [],
       },
       {},
       'standard',

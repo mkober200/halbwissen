@@ -302,7 +302,10 @@ function Kopf({
   );
 }
 
-/** Die Symbole im Raster 4 × 4. Mit `onTippen` sind sie Knöpfe. */
+/**
+ * Die Symbole in 4 Reihen: 16 in 4 Spalten, 20 in 5, 24 in 6 (bis 16 immer 4 Spalten), damit
+ * auch die letzte Aufgabe auf den Bildschirm passt. Mit `onTippen` sind sie Knöpfe.
+ */
 function Raster({
   ids,
   onTippen,
@@ -317,11 +320,12 @@ function Raster({
   klein?: boolean;
 }) {
   const kurz = useKurzerBildschirm();
-  const groesse = klein || kurz ? 34 : 44;
+  const spalten = Math.max(4, Math.ceil(ids.length / 4));
+  const groesse = Math.round(((klein || kurz ? 34 : 44) * 4) / spalten);
   return (
     <View style={styles.raster}>
       {ids.map((id) => (
-        <View key={id} style={styles.zelle}>
+        <View key={id} style={[styles.zelle, { width: `${100 / spalten}%` }]}>
           <SymbolKachel
             id={id}
             groesse={groesse}
@@ -472,7 +476,7 @@ const styles = StyleSheet.create({
   dran: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
   flex: { flex: 1 },
   raster: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -abstand.xs },
-  zelle: { width: '25%', padding: abstand.xs },
+  zelle: { padding: abstand.xs },
   kachel: {
     aspectRatio: 1,
     minHeight: TIPPFLAECHE_MIN,

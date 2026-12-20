@@ -9,6 +9,7 @@ import { hoeherOderTieferEintragSchema } from '../games/hoeherOderTiefer/inhalt'
 import { kennstDuMichEintragSchema } from '../games/kennstDuMich/inhalt';
 import { schaetzEintragSchema } from '../games/schaetzWette/inhalt';
 import { werVonUnsEintragSchema } from '../games/werVonUns/inhalt';
+import { zeitstrahlEintragSchema } from '../games/zeitstrahl/inhalt';
 
 export const SPIEL_SCHEMAS = {
   schaetzWette: schaetzEintragSchema,
@@ -19,6 +20,7 @@ export const SPIEL_SCHEMAS = {
   kennstDuMich: kennstDuMichEintragSchema,
   hoeherOderTiefer: hoeherOderTieferEintragSchema,
   finale: finaleEintragSchema,
+  zeitstrahl: zeitstrahlEintragSchema,
 } as const satisfies Record<string, z.ZodType>;
 
 export type InhaltsSpiel = keyof typeof SPIEL_SCHEMAS;

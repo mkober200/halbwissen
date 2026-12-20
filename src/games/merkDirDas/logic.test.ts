@@ -99,10 +99,10 @@ describe('Merk dir das (SPEC 6.21, DECISIONS.md)', () => {
     }
   });
 
-  it('jede Aufgabe hat 4 Symbole mehr: 8, 12, 16', () => {
+  it('jede Aufgabe hat 4 Symbole mehr: 16, 20, 24', () => {
     const z = mitWetten();
     for (const aufgaben of Object.values(z.aufgaben)) {
-      expect(aufgaben.map((a) => a.vorher.length)).toEqual([8, 12, 16]);
+      expect(aufgaben.map((a) => a.vorher.length)).toEqual([16, 20, 24]);
       for (const a of aufgaben) expect(a.optionen).toHaveLength(4);
     }
   });

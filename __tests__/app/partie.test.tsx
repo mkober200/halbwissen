@@ -191,6 +191,17 @@ async function schritt(): Promise<void> {
       }
       // 3 s Countdown, 10 s spielen, dann steht das Ergebnis kurz da.
       return void (await warte(15_000));
+    case 'zeitstrahl':
+      if (name === 'wetten') {
+        await druecke('wette-ziel-s1');
+        return druecke('wette-abgeben');
+      }
+      if (name?.startsWith('legen-')) {
+        // Nach dem Tipp steht kurz das Jahr da, dann geht es weiter.
+        if (screen.queryByTestId('zs-rueckmeldung')) return void (await warte(1300));
+        return druecke('zs-luecke-0');
+      }
+      return druecke('partie-weiter');
     case 'chipturm':
       if (name === 'wetten') {
         await druecke('wette-ziel-s1');
@@ -364,7 +375,6 @@ describe('Partie im Ein-Handy-Modus', () => {
 
   it('spielt mit 4 Spielern alle Spiele, auch Hand aufs Herz', async () => {
     const vier = [...SPIELER, { id: 's3', name: 'Dora', avatar: null }];
-    // „Lang“ hat Platz für alle Spiele, „Normal“ lässt seit der Wundertüte eines aus.
     await starteEinHandyPartie({ spieler: vier, laenge: 'lang' });
     await render(<Partie />);
     const gespielt = new Set<string>();
@@ -374,25 +384,29 @@ describe('Partie im Ein-Handy-Modus', () => {
       await schritt();
     }
     expect(usePartieStore.getState().zustand?.phase).toBe('endstand');
-    expect(gespielt).toEqual(
-      new Set([
-        'schaetzWette',
-        'werVonUns',
-        'wundertuete',
-        'chipturm',
-        'innereUhr',
-        'glaubstDuMir',
-        'handAufsHerz',
-        'fachgebiet',
-        'kennstDuMich',
-        'hoeherOderTiefer',
-        'reaktion',
-        'merkDirDas',
-        'buchstabensalat',
-        'ruhigeHand',
-        'finale',
-      ]),
-    );
+    // „Lang“ hat 15 Runden inklusive Finale. Seit Zeitstrahl gibt es mehr Spiele als Plätze,
+    // dann fällt eines aus; jedes gespielte muss aber durch die Oberfläche gelaufen sein.
+    const alle = new Set([
+      'schaetzWette',
+      'werVonUns',
+      'wundertuete',
+      'chipturm',
+      'innereUhr',
+      'glaubstDuMir',
+      'handAufsHerz',
+      'fachgebiet',
+      'kennstDuMich',
+      'hoeherOderTiefer',
+      'reaktion',
+      'merkDirDas',
+      'buchstabensalat',
+      'ruhigeHand',
+      'zeitstrahl',
+      'finale',
+    ]);
+    expect(gespielt.size).toBe(15);
+    expect(gespielt.has('finale')).toBe(true);
+    for (const id of gespielt) expect(alle).toContain(id);
   }, 30_000); // Spielt eine ganze Partie mit allen Spielen durch, das dauert unter Last länger.
 
   it('führt mit „Zum Start“ aus dem Endstand zurück', async () => {

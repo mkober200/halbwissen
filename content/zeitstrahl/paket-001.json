@@ -426,19 +426,6 @@
     "zusatz": "Daran erinnert heute der Australia Day."
   },
   {
-    "id": "zs-000033",
-    "spiel": "zeitstrahl",
-    "kategorie": "Kurioses",
-    "schwierigkeit": 2,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Peter Minuit (Wikipedia)",
-    "ereignis": "Niederländer kaufen den Ureinwohnern die Insel Manhattan ab",
-    "jahr": 1626
-  },
-  {
     "id": "zs-000034",
     "spiel": "zeitstrahl",
     "kategorie": "Wissenschaft & Technik",
@@ -543,7 +530,7 @@
     "tags": [],
     "version": 1,
     "quelle": "Mikrowellenherd (Wikipedia)",
-    "ereignis": "Die erste Mikrowelle kommt auf den Markt",
+    "ereignis": "Der erste Mikrowellenherd der Welt kommt auf den Markt",
     "jahr": 1947,
     "zusatz": "Sie war fast so groß wie ein Kühlschrank."
   },
@@ -732,19 +719,6 @@
     "quelle": "Fußball-Europameisterschaft 2024 (Wikipedia)",
     "ereignis": "Spanien wird zum vierten Mal Europameister",
     "jahr": 2024
-  },
-  {
-    "id": "zs-000056",
-    "spiel": "zeitstrahl",
-    "kategorie": "Alltag & Deutschland",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Fernsehsender Paul Nipkow (Wikipedia)",
-    "ereignis": "In Deutschland beginnt ein regelmäßiges Fernsehprogramm",
-    "jahr": 1935
   },
   {
     "id": "zs-000057",
@@ -943,19 +917,6 @@
     "quelle": "Charles Perrault (Wikipedia)",
     "ereignis": "Charles Perrault veröffentlicht „Der gestiefelte Kater“ und andere Märchen",
     "jahr": 1697
-  },
-  {
-    "id": "zs-000072",
-    "spiel": "zeitstrahl",
-    "kategorie": "Essen & Trinken",
-    "schwierigkeit": 1,
-    "altersstufe": "familie",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Currywurst (Wikipedia)",
-    "ereignis": "Herta Heuwer erfindet in Berlin die Currywurst",
-    "jahr": 1949
   },
   {
     "id": "zs-000073",
@@ -2320,19 +2281,6 @@
     "zusatz": "Er malte vier Jahre lang, meist im Stehen auf einem Gerüst."
   },
   {
-    "id": "zs-000175",
-    "spiel": "zeitstrahl",
-    "kategorie": "Natur & Tiere",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wolf in Deutschland (Wikipedia)",
-    "ereignis": "In der Lausitz werden zum ersten Mal wieder Wolfswelpen geboren",
-    "jahr": 2000
-  },
-  {
     "id": "zs-000176",
     "spiel": "zeitstrahl",
     "kategorie": "Kunst & Kultur",
@@ -2463,20 +2411,6 @@
     "quelle": "eBay (Wikipedia)",
     "ereignis": "Das Online-Auktionshaus eBay wird gegründet",
     "jahr": 1995
-  },
-  {
-    "id": "zs-000186",
-    "spiel": "zeitstrahl",
-    "kategorie": "Kunst & Kultur",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Taj Mahal (Wikipedia)",
-    "ereignis": "Der Bau des Taj Mahal beginnt",
-    "jahr": 1632,
-    "zusatz": "Ein Großmogul ließ ihn für seine verstorbene Frau errichten."
   },
   {
     "id": "zs-000187",

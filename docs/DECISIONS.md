@@ -1379,3 +1379,31 @@ Format pro Eintrag:
 - **Betrifft:** Testversionen, Bildschirmfotos, Tests der Lobby
 - **Entscheidung:** Mit `EXPO_PUBLIC_LOBBY_PROBE=1` beim Hochladen einer Testversion läuft die Lobby ohne Server: Das Handy spielt drei Mitspieler selbst („Mia“, „Ben“, „Lea“ …). „Erstellen“ füllt den Raum nach und nach, „Beitreten“ führt mit jedem Code in einen Raum, den ein gespielter Mitspieler leitet und nach 6 Sekunden startet. Ein Banner „Probe-Lobby“ sagt das deutlich. Die Mitspieler laufen über dieselben Sitzungen wie echte Handys und sehen nur ihre eigene Sicht; nichts verlässt das Gerät. Ohne die Variable gibt es die Probe-Lobby nicht.
 - **Begründung:** So lässt sich die Einzel-Ansicht auf einem einzigen Handy ausprobieren und fotografieren, bevor mehrere echte Handys verbunden sind. Hilfsmittel für Tests, kein Spielmodus.
+
+## 2026-12-20 · Zeitstrahl: Ablauf und Sonderfälle
+
+- **Betrifft:** SPEC 6.2 „Zeitstrahl“, ergänzt „Weitere Minispiele werden vorgezogen“ und „Chips nach Platz: nach Spielerzahl, nur in Skill-Spielen“
+- **Entscheidung:** Zeitstrahl kommt schon in Phase 2 dazu.
+  - **Wette:** Vorher setzt jeder geheim, wer am Ende die meisten Ereignisse liegen hat (Siegerwette, 30 s, doppelt oder nichts wie bei den anderen Spielen mit Wette).
+  - **Ein Handy:** Jeder hat einen eigenen Zeitstrahl mit einem Start-Ereignis (Jahr sichtbar). Reihum ein Zug pro Spieler, vor jedem Zug wird das Handy weitergegeben. Oben steht das neue Ereignis ohne Jahr, darunter der eigene Zeitstrahl von früh nach spät mit einer Lücke vor, zwischen und nach den Ereignissen. 20 s pro Zug. Nach dem Tipp steht 1,2 s das Ereignis mit Jahr an der getippten Stelle, grün oder rot, dazu „Richtig! 1969“ bzw. „Falsch! Es war 1969.“. Zeit abgelaufen zählt wie falsch („Zeit um! Es war 1969.“). Damit alle gleich oft dran waren, endet die Runde erst am Ende der Zugrunde, in der jemand 6 Ereignisse liegen hat (Start-Ereignis zählt mit), spätestens nach 5 Zügen pro Spieler (bis 6 Spieler) bzw. 3 (ab 7).
+  - **Lobby (Phase 3):** Alle gleichzeitig mit demselben Ereignis, Ende sobald jemand 6 hat, spätestens nach 9 Ereignissen (9 × 20 s = 3 Minuten).
+  - **Wertung:** Wer am Ende die meisten Ereignisse liegen hat, bekommt +300. Gleichstand teilt den Bonus (zwei Erste je +150). Zeitstrahl ist ein Wissensspiel, deshalb keine Plätze 2 bis 5.
+  - **Jahre vor Christus** stehen als „44 v. Chr.“.
+  - **Inhalt:** 391 Ereignisse (`zs-000001` bis `zs-000400`, 7 nach dem Faktencheck und 2 als zu ähnlich gestrichen) mit `ereignis`, `jahr`, `zusatz` und `quelle`; das Feld `kategorie` aus der SPEC entfällt. Das Jahr steht nie im Ereignistext. Der Faktencheck lief ohne Websuche (Wissen des Prüfers); bei Gelegenheit mit Websuche nachprüfen.
+  - **Ehrungen:** Richtig gelegte Ereignisse zählen für „Lexikon“.
+  - „Zeit halbieren“ und „Antwort klauen“ gehen hier nicht.
+  - Spielkarte „Zeitstrahl“:
+    - Prinzip: Leg Ereignisse an die richtige Stelle in der Zeit.
+    - 1. Chips auf den setzen, der am Ende die meisten Ereignisse liegen hat. 2. Du bekommst ein Ereignis ohne Jahr und tippst die Lücke, wo es hingehört. 3. Richtig bleibt liegen, falsch fliegt raus. Hat jemand 6, ist nach dieser Runde Schluss.
+    - Chips: Die meisten Ereignisse +300. Wetten: richtig doppelt, falsch weg.
+- **Begründung:** Wunsch des Nutzers, die fehlenden Spiele zu bauen. Die SPEC legt Ablauf und Chips fest; offen waren die Wette (wie bei den anderen neuen Spielen), das Ende im Ein-Handy-Modus (sonst wäre jemand seltener dran gewesen) und die Anzeige.
+
+## 2026-12-20 · Merk dir das: 16, 20, 24 Symbole
+
+- **Betrifft:** „Merk dir das: 8, 12, 16 Symbole; Lösungen nach Zeitablauf“
+- **Entscheidung:** Merk dir das beginnt mit 16 Symbolen, jede weitere Aufgabe hat 4 mehr: 16, dann 20, dann 24 (`MERK_DIR_DAS.symbole`). Die Symbole stehen immer in 4 Reihen: 16 in 4 Spalten, 20 in 5, 24 in 6, damit nichts scrollt; die Symbole werden dafür kleiner. Unten stehen weiter immer 4 Möglichkeiten, 8 Sekunden zum Ansehen bleiben.
+  - Spielkarte „Merk dir das“:
+    - Prinzip: Merk dir die Dinge und finde, was sich geändert hat.
+    - 1. Chips auf den setzen, der am schnellsten ist. 2. Symbole ansehen (erst 16, dann 20, dann 24), dann ändert sich das Bild. 3. Unten aus 4 tippen, was fehlt oder neu ist. 3-mal, die Zeiten zählen zusammen.
+    - Chips: Platz 1 +100, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg.
+- **Begründung:** Wunsch des Nutzers vom 20.12. um 22:58: „Bei Symbole mit 16 beginnen dann immer 4 dazu.“
