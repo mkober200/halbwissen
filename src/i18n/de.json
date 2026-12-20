@@ -505,10 +505,6 @@
     "setzenOhne": "Ohne Wette, Fragen zeigen",
     "frageVon": "Frage {{nummer}} von {{anzahl}} · {{thema}}",
     "hinweis": "Ein Tipp gibt die Antwort ab. Bei Gleichstand zählt die Zeit.",
-    "richtig": "Richtig!",
-    "falsch": "Leider falsch.",
-    "richtigeAntwort": "Richtige Antwort",
-    "deinTipp": "Dein Tipp",
     "besteIst": "Am meisten gewusst: {{namen}}",
     "keinTreffer": "Niemand hatte eine Antwort richtig.",
     "treffer": "{{anzahl}}/{{von}} richtig",
@@ -710,5 +706,12 @@
       "text_one": "{{anzahl}} Chip in einer Runde verloren",
       "text_other": "{{anzahl}} Chips in einer Runde verloren"
     }
+  },
+  "rueckmeldung": {
+    "richtig": "Richtig!",
+    "falsch": "Leider falsch.",
+    "richtigeAntwort": "Richtige Antwort",
+    "deinTipp": "Dein Tipp",
+    "gewaehlt": "{{name}} hat „{{antwort}}“ gewählt."
   }
 }

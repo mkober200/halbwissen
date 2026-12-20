@@ -117,15 +117,19 @@ async function schritt(): Promise<void> {
       }
       if (name === 'fragen') {
         // Nach dem Tipp steht die richtige Antwort kurz grün da, dann geht es weiter.
-        if (screen.queryByTestId('fach-rueckmeldung')) return void (await warte(1300));
+        if (screen.queryByTestId('rueckmeldung')) return void (await warte(1300));
         return druecke('fach-option-0');
       }
       return druecke('partie-weiter');
     case 'kennstDuMich':
       if (name === 'waehlen') return druecke('kdm-wahl-0');
       if (name === 'tippen') {
+        // Nach dem Tipp zeigt die App kurz, was wirklich gewählt wurde.
+        if (screen.queryByTestId('kdm-rueckmeldung')) return void (await warte(1300));
         await fireEvent.press(within(screen.getByTestId('kdm-tipp')).getAllByRole('radio')[0]!);
-        return druecke('kdm-abgeben');
+        await druecke('kdm-abgeben');
+        expect(screen.getByTestId('kdm-rueckmeldung')).toBeOnTheScreen();
+        return;
       }
       return druecke('partie-weiter');
     case 'hoeherOderTiefer':
@@ -188,7 +192,11 @@ async function schritt(): Promise<void> {
           await druecke('einsatz-haelfte');
           return druecke('einsatz-setzen');
         }
-        return druecke(`option-${am === 's0' ? f.frage!.richtig : 0}`);
+        // Nach dem Tipp steht die richtige Antwort kurz grün da.
+        if (screen.queryByTestId('rueckmeldung')) return void (await warte(1300));
+        await druecke(`option-${am === 's0' ? f.frage!.richtig : 0}`);
+        expect(screen.getByTestId('rueckmeldung')).toBeOnTheScreen();
+        return;
       }
       if (screen.queryByTestId('finale-naechster')) return druecke('finale-naechster');
       return druecke('partie-weiter');

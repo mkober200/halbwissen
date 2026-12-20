@@ -965,3 +965,9 @@ Format pro Eintrag:
   - Was zählt: Lügenbaron = reingelegte Mitspieler als Sprecher bei Glaubst du mir?. Wandelndes Lexikon = richtige Antworten in Schätz & Wette (beste Schätzung), Fachgebiet und Höher oder tiefer. Schnellster Daumen = wie oft man in Innere Uhr oder Chipturm am besten war. Zocker des Abends = Summe aller Einsätze (auch Gebote in der Wundertüte und der Finale-Einsatz). Pechvogel = größter Chipverlust in einer einzelnen Runde (auch im Finale).
   - Vergabe wie im Eintrag „Nur noch 5 Awards“: in dieser Reihenfolge an den Besten, der noch keine Ehrung hat, nur bei einem Wert über 0; Gleichstand: höherer Chipstand, dann besserer Platz.
 - **Begründung:** Wunsch des Nutzers: Die Seite mit den Ehrungen (z. B. größter Lügner) unter dem Podium hat gefehlt.
+
+## 2026-12-20 · Richtige Antwort grün in allen Auswahl-Spielen
+
+- **Betrifft:** „Fachgebiet: richtige Antwort nach dem Tipp grün“, Finale (SPEC 7), Kennst du mich?
+- **Entscheidung:** Die Rückmeldung nach dem Tipp (1,2 s, richtige Antwort grün, falscher Tipp rot, „Richtig!“ oder „Leider falsch.“, Timer steht) gilt in allen Spielen, in denen man allein und geheim eine Antwort auswählt: Fachgebiet, Finale (nach der Antwort, vor dem Aufdecken) und Kennst du mich? (nach „Tipp abgeben“ steht „Lars hat „Strand“ gewählt.“ in Grün). Höher oder tiefer zeigt die richtige Seite schon auf dem Ergebnis-Bildschirm grün. Nicht bei Glaubst du mir?: Dort stimmen alle offen nacheinander ab, eine Rückmeldung würde den Nächsten die Lösung verraten. Wer von uns …? und Hand aufs Herz haben keine richtige Antwort.
+- **Begründung:** Wunsch des Nutzers: In allen Spielen mit Auswahl soll die richtige Antwort grün werden.

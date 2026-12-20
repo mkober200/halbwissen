@@ -14,12 +14,14 @@ import {
   spielerMitId,
   WeiterKnopf,
 } from '@/partie/ui/gemeinsam';
+import { RueckmeldungZeile, useRueckmeldung } from '@/partie/ui/Rueckmeldung';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { WettEinsatz } from '@/partie/ui/WettEinsatz';
 import { Auswahl } from '@/ui/Auswahl';
 import { Avatar } from '@/ui/Avatar';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
+import { useTheme } from '@/ui/theme';
 import { abstand } from '@/ui/tokens';
 import { kennstDuMich, type KennstDuMichAktion, type KennstDuMichZustand } from '../logic';
 
@@ -34,6 +36,8 @@ export function KennstDuMichRunde(props: Props) {
   const { t } = useTranslation();
   const runde = z.runden[z.index];
   const am = kennstDuMich.schritt(z).offen[0];
+  // Nach dem Tipp kurz die richtige Antwort grün, dann wird abgegeben (DECISIONS.md).
+  const rueckmeldung = useRueckmeldung();
   if (!runde) return null;
   const oben = t('kennstDuMich.rundeVon', { nummer: z.index + 1, anzahl: z.runden.length });
 
@@ -58,10 +62,19 @@ export function KennstDuMichRunde(props: Props) {
         spieler={spielerMitId(spieler, am)}
         geheim
         timerMs={TIMER_MS.wetten}
-        pausiert={pausiert}
+        pausiert={pausiert || rueckmeldung.aktiv}
         onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}
       >
-        <Tippen {...props} wer={am} />
+        <Tippen
+          {...props}
+          wer={am}
+          gewaehlt={rueckmeldung.fuer(`${z.index}-${am}`)}
+          onTipp={(wahl, einsatz) =>
+            rueckmeldung.tippe(`${z.index}-${am}`, wahl, () =>
+              senden({ typ: 'tipp', spieler: am, wahl, einsatz }),
+            )
+          }
+        />
       </Reihum>
     );
   }
@@ -100,8 +113,20 @@ function Waehlen({ zustand: z, senden, wer, oben }: Props & { wer: SpielerId; ob
 }
 
 /** Ein Bildschirm pro Zug: Antwort antippen, Einsatz wählen, ein Knopf. */
-function Tippen({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId }) {
+function Tippen({
+  zustand: z,
+  spieler,
+  wer,
+  gewaehlt: getippt,
+  onTipp,
+}: Props & {
+  wer: SpielerId;
+  /** Abgegebener Tipp, solange die Rückmeldung steht. */
+  gewaehlt: number | null;
+  onTipp: (wahl: number, einsatz: number) => void;
+}) {
   const { t } = useTranslation();
+  const { farben } = useTheme();
   const [wahl, setWahl] = useState<number | null>(null);
   const [einsatz, setEinsatz] = useState(0);
   const runde = z.runden[z.index];
@@ -110,6 +135,29 @@ function Tippen({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId }
   const chips = spielerMitId(spieler, wer).chips;
   const frageText = t('kennstDuMich.wasHat', { name: person.name });
   const gewaehlt = wahl === null ? '' : runde.frage.optionen[wahl];
+  if (getippt !== null && z.antwort !== null) {
+    // Rückmeldung: Was die Person wirklich gewählt hat, grün; ein falscher Tipp rot.
+    const richtig = getippt === z.antwort;
+    return (
+      <View style={styles.block} testID="kdm-rueckmeldung">
+        <Schrift gedaempft numberOfLines={3}>
+          {runde.frage.frage}
+        </Schrift>
+        <RueckmeldungZeile richtig={richtig} />
+        <Schrift art="ueberschrift" farbe={farben.richtig}>
+          {t('rueckmeldung.gewaehlt', {
+            name: person.name,
+            antwort: runde.frage.optionen[z.antwort] ?? '',
+          })}
+        </Schrift>
+        {richtig ? null : (
+          <Schrift farbe={farben.falsch}>
+            {`${t('rueckmeldung.deinTipp')}: ${runde.frage.optionen[getippt] ?? ''}`}
+          </Schrift>
+        )}
+      </View>
+    );
+  }
   return (
     <View style={styles.block}>
       <Schrift gedaempft numberOfLines={3}>
@@ -148,7 +196,7 @@ function Tippen({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId }
         }
         deaktiviert={wahl === null}
         onPress={() => {
-          if (wahl !== null) senden({ typ: 'tipp', spieler: wer, wahl, einsatz });
+          if (wahl !== null) onTipp(wahl, einsatz);
         }}
         testID="kdm-abgeben"
       />

@@ -6,7 +6,9 @@ import { spielerListe, spieleRunde } from '@/engine/testhilfen';
 import { Zufall } from '@/engine/zufall';
 import type { FachgebietThema } from '../inhalt';
 import { fachgebiet, type FachgebietAktion } from '../logic';
-import { FachgebietRunde, RUECKMELDUNG_MS } from './FachgebietRunde';
+import { RUECKMELDUNG_MS } from '@/partie/ui/Rueckmeldung';
+
+import { FachgebietRunde } from './FachgebietRunde';
 
 const thema: FachgebietThema = {
   id: 'fg-1',
@@ -53,7 +55,7 @@ describe('Fachgebiet: Rückmeldung nach dem Tipp (DECISIONS.md)', () => {
     expect(screen.getByText('Testfrage Nummer 1?')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('fach-option-0'));
     expect(gesendet).toEqual([]);
-    expect(screen.getByTestId('fach-rueckmeldung').props.children).toBe('Leider falsch.');
+    expect(screen.getByTestId('rueckmeldung').props.children).toBe('Leider falsch.');
     expect(screen.getByText('Richtige Antwort')).toBeTruthy();
     expect(screen.getByText('Dein Tipp')).toBeTruthy();
     // Kein zweiter Tipp während der Rückmeldung.
