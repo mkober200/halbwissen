@@ -1132,7 +1132,7 @@ Format pro Eintrag:
 ## 2026-12-20 · Hintergrundmusik „Casino-Lounge“, ruhig
 
 - **Betrifft:** „Ton auch bei Stumm-Schalter, Hintergrundmusik“
-- **Entscheidung:** Die Hintergrundmusik ist jetzt ruhiger Jazz im Stil „Casino-Lounge“: 88 Schläge pro Minute mit Swing, weicher laufender Kontrabass, Klavier-Akkorde mit None, leise Besen und Becken, darüber eine sparsame Klaviermelodie (jeder vierte Takt ohne Melodie). 32 Takte mit zwei Teilen (gut 85 s), nahtlos in Schleife, als WAV (MP3 hätte eine Lücke an der Naht). Lautstärke 14 % statt 22 %, damit sie wirklich im Hintergrund bleibt. Weiterhin rechnerisch erzeugt mit `npm run klaenge`. Ein- und ausschalten wie bisher.
+- **Entscheidung:** Die Hintergrundmusik ist jetzt ruhiger Jazz im Stil „Casino-Lounge“: 88 Schläge pro Minute mit Swing, weicher laufender Kontrabass, Klavier-Akkorde mit None, leise Besen und Becken, darüber eine sparsame Klaviermelodie (jeder vierte Takt ohne Melodie). 32 Takte mit zwei Teilen (gut 85 s), nahtlos in Schleife, als WAV (MP3 hätte eine Lücke an der Naht). Lautstärke 14 % statt 22 %, damit sie wirklich im Hintergrund bleibt. Keine hohen, pfeifenden Töne: Becken nur aus weichem Rauschen, Melodie eine Oktave tiefer, sanfter Tiefpass über alles (Nutzer: die hohen Töne quietschten). Weiterhin rechnerisch erzeugt mit `npm run klaenge`. Ein- und ausschalten wie bisher.
 - **Begründung:** Wunsch des Nutzers nach vier Hörproben: Casino-Lounge, aber echt im Hintergrund, ruhig und mit etwas Jazz.
 
 ## 2026-12-20 · Buchstabensalat: Ablauf, Wortlisten und Sonderfälle

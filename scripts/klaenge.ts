@@ -230,17 +230,18 @@ function kontrabass(startS: number, note: number, laut: number) {
 }
 
 const rauschen = zufall(112);
-/** Becken (Ride): metallische Teiltöne und etwas Rauschen, kurz. */
+/**
+ * Becken (Ride), bewusst weich: nur gefiltertes Rauschen, keine metallischen Sinustöne (die
+ * klangen wie Quietschen).
+ */
 function becken(startS: number, laut: number) {
-  const teiltoene = [3150, 4423, 5210, 6871, 8120].map((f) => ({ f, phase: rauschen() * 6 }));
-  let tief = 0;
-  schreibe(startS, 0.8, (t) => {
-    let wert = 0;
-    for (const { f, phase } of teiltoene) wert += Math.sin(2 * Math.PI * f * t + phase);
+  let a = 0;
+  let b = 0;
+  schreibe(startS, 0.5, (t) => {
     const r = rauschen() * 2 - 1;
-    tief += 0.5 * (r - tief);
-    wert = wert / 5 + 0.25 * (r - tief);
-    return wert * laut * 0.12 * Math.min(1, t / 0.001) * Math.exp(-t / 0.18);
+    a += 0.6 * (r - a);
+    b += 0.5 * (a - b);
+    return (a - b) * laut * 0.1 * Math.min(1, t / 0.002) * Math.exp(-t / 0.12);
   });
 }
 
@@ -317,12 +318,23 @@ AKKORDFOLGE.forEach((name, takt) => {
   const anzahl = 1 + Math.floor(rm() * 2);
   let platz = Math.floor(rm() * 2);
   for (let k = 0; k < anzahl && platz < 8; k += 1) {
-    const note = toene[Math.floor(rm() * toene.length)]! + 24;
+    const note = toene[Math.floor(rm() * toene.length)]! + 12;
     const zeit = Math.floor(platz / 2) + (platz % 2 === 1 ? SWING : 0);
     klavier(t0 + zeit * SCHLAG_S, note, 0.22, 1.6);
     platz += 2 + Math.floor(rm() * 3);
   }
 });
+// Sanfter Tiefpass über alles (bei etwa 2,5 kHz), zweimal im Kreis, damit nichts schrill
+// klingt und auch die Naht gefiltert ist.
+for (const staerke of [0.5, 0.5]) {
+  let tief = 0;
+  for (let runde = 0; runde < 2; runde += 1) {
+    for (let i = 0; i < musik.length; i += 1) {
+      tief += staerke * (musik[i]! - tief);
+      if (runde === 1) musik[i] = tief;
+    }
+  }
+}
 // Bewusst WAV statt MP3: MP3 und AAC hängen Stille an den Anfang, dann hätte die Schleife eine
 // hörbare Lücke.
 writeFileSync(join(ordner, 'musik.wav'), alsWav(musik, MUSIK_RATE, 0.5, false));
