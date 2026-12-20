@@ -37,6 +37,12 @@ Lies vor jeder Aufgabe die betroffenen Abschnitte. Offene Entscheidungen stehen 
 - Der Nutzer programmiert nicht selbst: Befehle, die er ausführen muss, Schritt für Schritt auf Deutsch erklären.
 - Vor jeder Aufgabe in einer Zeile empfehlen, welches Modell (Haiku, Sonnet, Opus oder Fable) und welche Stufe (low, medium, high, xhigh, max) dafür ideal ist, und sagen, ob das laufende Modell passt. Umstellen kann nur der Nutzer.
 
+## Feste Helfer (.claude/agents)
+- faktencheck: prüft Fakteninhalte unabhängig (SPEC 17.9), ändert nichts.
+- fragen-autor: schreibt neue Inhaltspakete nach allen Regeln.
+- testversion: lädt eine Testversion hoch und erzeugt den QR-Code.
+- Projekt-Anweisungen und Startwissen für ein Claude-Code-Projekt stehen in docs/projekt/.
+
 ## Befehle
 - npm run check – Typprüfung, Lint, Tests (inkl. Simulation mit 100 Partien), Inhaltsprüfung, Dubletten-Prüfung, Kontrast-Prüfung
 - npm run content:validate – Inhalte gegen Schemas prüfen
