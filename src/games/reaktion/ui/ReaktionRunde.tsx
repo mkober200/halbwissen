@@ -277,8 +277,7 @@ function Haelfte({
       accessibilityLabel={t('reaktion.haelfte', { name })}
       accessibilityHint={t('reaktion.tippenHinweis')}
       accessibilityLiveRegion="assertive"
-      // Ohne Verzögerung, damit die gemessene Zeit stimmt.
-      delayPressIn={0}
+      // onPressIn kommt auf iOS und Android ohne Verzögerung, die Zeit stimmt also.
       onPressIn={onTippen}
       style={[
         styles.haelfte,
