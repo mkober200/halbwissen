@@ -42,8 +42,15 @@ const zeitFuer = (y: number) => 1 - (1 - y) ** (1 / 3);
  * Feste Reihenfolge der Kacheln für eine Runde: alle Spiele gemischt, mehrmals hintereinander,
  * das geloste Spiel am Ende. Nie zweimal dasselbe Spiel nebeneinander.
  */
-export function walzenKacheln(ziel: SpielId, runde: number): SpielId[] {
-  const alle = [...SPIEL_IDS];
+export function walzenKacheln(
+  ziel: SpielId,
+  runde: number,
+  aus: readonly SpielId[] = SPIEL_IDS,
+): SpielId[] {
+  // In der Lobby läuft nur durch, was dort auch gelost werden kann. Unter 3 Spielen wäre die
+  // Walze kein Los mehr; dann laufen alle durch.
+  const auswahl = aus.includes(ziel) ? [...aus] : [...aus, ziel];
+  const alle = auswahl.length >= 3 ? auswahl : [...SPIEL_IDS];
   let s = (runde + 1) * 2654435761;
   const zufall = () => {
     s = (s * 1664525 + 1013904223) >>> 0;
@@ -57,7 +64,8 @@ export function walzenKacheln(ziel: SpielId, runde: number): SpielId[] {
     }
     return liste;
   };
-  const laenge = Math.max(8, Math.round(alle.length * RUNDEN));
+  // Immer gleich lang, damit die Walze mit wenigen Spielen genauso schnell läuft.
+  const laenge = Math.max(8, Math.round(SPIEL_IDS.length * RUNDEN));
   const kacheln: SpielId[] = [];
   while (kacheln.length < laenge) {
     for (const id of gemischt()) {
@@ -82,10 +90,13 @@ export function walzenKacheln(ziel: SpielId, runde: number): SpielId[] {
 export function Auslosung({
   ziel,
   runde,
+  aus,
   onFertig,
 }: {
   ziel: SpielId;
   runde: number;
+  /** Nur diese Spiele laufen durch (Lobby). Ohne Angabe alle. */
+  aus?: readonly SpielId[];
   onFertig: () => void;
 }) {
   const { t } = useTranslation();
@@ -93,7 +104,7 @@ export function Auslosung({
   const reduziert = useBewegungReduziert();
   const klang = useKlang();
   const haptik = useHaptik();
-  const kacheln = useMemo(() => walzenKacheln(ziel, runde), [ziel, runde]);
+  const kacheln = useMemo(() => walzenKacheln(ziel, runde, aus), [ziel, runde, aus]);
   const zielIndex = kacheln.length - 3;
   const [steht, setSteht] = useState(reduziert);
   const fertigRef = useRef(onFertig);

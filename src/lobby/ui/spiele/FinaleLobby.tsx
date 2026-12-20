@@ -97,7 +97,7 @@ export function FinaleLobby({ ansicht, eigenes, ich, spieler, pausiert, frist, s
           />
         ))}
         <Schrift art="klein" gedaempft>
-          {t('finale.antwortHinweis')}
+          {t('lobby.finaleHinweis')}
         </Schrift>
       </MeinZug>
     );

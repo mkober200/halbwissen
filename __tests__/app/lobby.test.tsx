@@ -105,7 +105,7 @@ describe('Lobby erstellen', () => {
     expect(screen.getByTestId('lobby-raum-code')).toHaveAccessibleName(
       `Raum-Code ${sicht.raum.code.split('').join(' ')}`,
     );
-    expect(screen.getByText('Du · leitest das Spiel')).toBeOnTheScreen();
+    expect(screen.getByText('Du leitest')).toBeOnTheScreen();
     expect(screen.getByTestId('lobby-starten')).toBeDisabled();
     expect(screen.getByText('Ihr braucht mindestens 3 Spieler.')).toBeOnTheScreen();
 

@@ -19,6 +19,21 @@ describe('Auslosung als Walze (DECISIONS.md)', () => {
     }
   });
 
+  it('zeigt mit einer Auswahl nur diese Spiele, gleich lang wie sonst (Lobby)', () => {
+    const aus = ['schaetzWette', 'werVonUns', 'innereUhr'] as const;
+    for (const ziel of aus) {
+      for (let runde = 0; runde < 15; runde += 1) {
+        const kacheln = walzenKacheln(ziel, runde, aus);
+        expect(kacheln[kacheln.length - 3]).toBe(ziel);
+        expect(kacheln.length).toBeGreaterThan(SPIEL_IDS.length * 2);
+        kacheln.forEach((id, i) => {
+          expect(aus).toContain(id);
+          if (i > 0) expect(id).not.toBe(kacheln[i - 1]);
+        });
+      }
+    }
+  });
+
   it('läuft aus, zeigt das Spiel und ruft danach von selbst weiter', async () => {
     jest.useFakeTimers();
     const fertig = jest.fn();

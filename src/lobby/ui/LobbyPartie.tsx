@@ -1,7 +1,15 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BackHandler, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import {
+  BackHandler,
+  Modal,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+} from 'react-native';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { doppelterEinsatz, halbierteZeit, JOKER_TYPEN } from '@/engine/joker';
 import type { PartieAktion, PartieZustand } from '@/engine/partie';
@@ -11,6 +19,8 @@ import type { InnereUhrAnsicht, InnereUhrEigenes } from '@/games/innereUhr/logic
 import type { SchaetzWetteAnsicht, SchaetzWetteEigenes } from '@/games/schaetzWette/logic';
 import type { WerVonUnsAnsicht, WerVonUnsEigenes } from '@/games/werVonUns/logic';
 import type { LobbySicht } from '@/net/sitzung';
+import { MINISPIELE } from '@/games';
+import { LOBBY_SPIELE } from '@/lobby/spiele';
 import { Auslosung } from '@/partie/ui/Auslosung';
 import { Endstand } from '@/partie/ui/Endstand';
 import { Spannung, spielerMitId } from '@/partie/ui/gemeinsam';
@@ -26,10 +36,24 @@ import { ChipAnzeige } from '@/ui/ChipAnzeige';
 import { Dialog } from '@/ui/Dialog';
 import { Knopf } from '@/ui/Knopf';
 import { useHintergrundmusik } from '@/ui/musik';
+import {
+  Bandbogen,
+  BandFarbeProvider,
+  BandVollProvider,
+  INHALT_MAX,
+  useBandMasse,
+} from '@/ui/Kopfband';
 import { Schrift } from '@/ui/Schrift';
-import { SYMBOL_GEWICHT, spielSymbol, symbol } from '@/ui/symbole';
+import { SYMBOL_GEWICHT, symbol } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
-import { abstand, TIPPFLAECHE_MIN } from '@/ui/tokens';
+import {
+  abstand,
+  akzentFlaeche,
+  neutralFlaeche,
+  saeulenFlaeche,
+  textAufFlaeche,
+  TIPPFLAECHE_MIN,
+} from '@/ui/tokens';
 
 import { entferneAusLobby, sendeLobby, starteLobbyPartie } from '../store';
 import { LobbyJokerLeiste } from './LobbyJoker';
@@ -61,6 +85,12 @@ export function LobbyPartie({ sicht, onVerlassen }: Props) {
   const [menue, setMenue] = useState(false);
   const [anleitung, setAnleitung] = useState(false);
   const [neue, setNeue] = useState(false);
+  // Die Auslosung dieser Runde ist durch: Ab jetzt darf das Band die Farbe der Säule zeigen.
+  const [gelost, setGelost] = useState<string | null>(null);
+  const [voll, setVoll] = useState(false);
+  const rand = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+  const masse = useBandMasse();
   useHintergrundmusik(true);
 
   const partie = sicht.partie;
@@ -92,7 +122,6 @@ export function LobbyPartie({ sicht, onVerlassen }: Props) {
   const selbst = partie.spieler.find((s) => s.id === ich);
   const Hilfe = symbol.hilfe;
   const Menue = symbol.menue;
-  const SpielSymbol = plan && partie.phase === 'spiel' ? spielSymbol[plan.id] : null;
   const titel =
     partie.phase === 'stechen'
       ? t('stechen.titel')
@@ -102,6 +131,26 @@ export function LobbyPartie({ sicht, onVerlassen }: Props) {
           ? t('partie.finale')
           : t('partie.rundeVon', { nummer: partie.rundeIndex + 1, anzahl: partie.plan.length });
 
+  // Kopfband wie im Ein-Handy-Modus: Säulenfarbe, sobald das Spiel feststeht, Signalrot im Finale.
+  const rundenSchluessel = `${partie.rundeIndex}-${plan?.id ?? ''}`;
+  const imSpiel =
+    partie.phase === 'spiel' ||
+    (partie.phase === 'spielkarte' && (plan?.id === 'finale' || gelost === rundenSchluessel));
+  const band =
+    !plan || !imSpiel
+      ? neutralFlaeche
+      : plan.id === 'finale'
+        ? akzentFlaeche
+        : saeulenFlaeche[MINISPIELE[plan.id].saeule];
+  const bogen = voll ? null : (
+    <View
+      pointerEvents="none"
+      style={[styles.bogen, { left: -Math.max(0, (width - INHALT_MAX) / 2) }]}
+    >
+      <Bandbogen farbe={band.basis} breite={width} tiefe={masse.bogen} />
+    </View>
+  );
+
   // Entfernen geht über den Raum, damit der Spieler auch nicht wieder beitreten kann (SPEC 4.6).
   const hostSenden = (aktion: PartieAktion) => {
     if (aktion.typ === 'spielerEntfernen') void entferneAusLobby(aktion.spieler);
@@ -109,129 +158,171 @@ export function LobbyPartie({ sicht, onVerlassen }: Props) {
   };
 
   return (
-    <SafeAreaView
-      style={[styles.wurzel, { backgroundColor: farben.hintergrund }]}
-      testID="lobby-partie"
-    >
-      <View style={styles.kopf}>
-        <View style={styles.titel} accessible accessibilityRole="header">
-          <View style={styles.titelZeile}>
-            {SpielSymbol ? (
-              <SpielSymbol size={20} color={farben.text} weight={SYMBOL_GEWICHT} />
-            ) : null}
-            <Schrift art="textFett" testID="partie-runde">
-              {titel}
-            </Schrift>
-          </View>
-          {partie.pausiert ? (
-            <Schrift art="klein" farbe={farben.akzent} testID="partie-pausiert">
-              {t('partie.pausiert')}
-            </Schrift>
-          ) : null}
-        </View>
-        {selbst ? (
-          <ChipAnzeige betrag={selbst.chips} testID="lobby-meine-chips" />
-        ) : (
-          <Schrift art="etikett" gedaempft testID="lobby-zuschauer-schild">
-            {t('lobby.zuschauerSchild')}
-          </Schrift>
-        )}
-        {plan && partie.phase !== 'endstand' ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t('partie.hilfe')}
-            onPress={() => setAnleitung(true)}
-            style={styles.symbolKnopf}
-            testID="partie-hilfe"
-          >
-            <Hilfe size={28} color={farben.text} weight={SYMBOL_GEWICHT} />
-          </Pressable>
-        ) : null}
-        {partie.phase !== 'endstand' ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t('partie.menue')}
-            onPress={() => setMenue(true)}
-            style={styles.symbolKnopf}
-            testID="partie-menue"
-          >
-            <Menue size={28} color={farben.text} weight={SYMBOL_GEWICHT} />
-          </Pressable>
-        ) : null}
-      </View>
-
-      {!sicht.verbunden || sicht.hostFehlt ? (
-        <View style={styles.hinweis}>
-          <Banner
-            art="fehler"
-            text={t(!sicht.verbunden ? 'lobby.verbindungWeg' : 'lobby.hostFehlt')}
-            testID="lobby-getrennt"
-          />
-        </View>
-      ) : null}
-
-      <JokerKontext.Provider value={jokerWirkung}>
-        <WeiterKontext.Provider value={istHost ? null : { wartenAuf: host?.name ?? '' }}>
-          {partie.phase === 'spielkarte' && plan ? (
-            <View style={styles.karte}>
-              <RundenStart key={`${partie.rundeIndex}-${plan.id}`} sicht={sicht} zustand={z} />
+    <BandFarbeProvider value={band}>
+      <BandVollProvider value={setVoll}>
+        <View
+          style={[styles.wurzel, { backgroundColor: voll ? band.basis : farben.hintergrund }]}
+          testID="lobby-partie"
+        >
+          <View style={{ backgroundColor: band.basis, paddingTop: rand.top }}>
+            <View style={styles.kopf}>
+              <View style={styles.titel} accessible accessibilityRole="header">
+                <View style={[styles.pille, { backgroundColor: band.kante }]}>
+                  <Schrift
+                    art="textFett"
+                    farbe={textAufFlaeche}
+                    numberOfLines={1}
+                    testID="partie-runde"
+                  >
+                    {titel}
+                  </Schrift>
+                </View>
+                {partie.pausiert ? (
+                  <Schrift art="klein" farbe={textAufFlaeche} testID="partie-pausiert">
+                    {t('partie.pausiert')}
+                  </Schrift>
+                ) : null}
+              </View>
+              {selbst ? (
+                <View style={[styles.chips, { backgroundColor: farben.flaeche }]}>
+                  <ChipAnzeige betrag={selbst.chips} testID="lobby-meine-chips" />
+                </View>
+              ) : (
+                <View style={[styles.chips, { backgroundColor: band.kante }]}>
+                  <Schrift art="etikett" farbe={textAufFlaeche} testID="lobby-zuschauer-schild">
+                    {t('lobby.zuschauerSchild')}
+                  </Schrift>
+                </View>
+              )}
+              {plan && partie.phase !== 'endstand' ? (
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={t('partie.hilfe')}
+                  onPress={() => setAnleitung(true)}
+                  style={styles.symbolKnopf}
+                  testID="partie-hilfe"
+                >
+                  <View style={[styles.kreis, { backgroundColor: band.kante }]}>
+                    <Hilfe size={24} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
+                  </View>
+                </Pressable>
+              ) : null}
+              {partie.phase !== 'endstand' ? (
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={t('partie.menue')}
+                  onPress={() => setMenue(true)}
+                  style={styles.symbolKnopf}
+                  testID="partie-menue"
+                >
+                  <View style={[styles.kreis, { backgroundColor: band.kante }]}>
+                    <Menue size={24} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
+                  </View>
+                </Pressable>
+              ) : null}
             </View>
-          ) : (
-            <ScrollView contentContainerStyle={styles.inhalt} keyboardShouldPersistTaps="handled">
-              <Inhalt sicht={sicht} zustand={z} onVerlassen={onVerlassen} />
-            </ScrollView>
-          )}
-        </WeiterKontext.Provider>
-      </JokerKontext.Provider>
+            {!sicht.verbunden || sicht.hostFehlt ? (
+              <View style={styles.hinweis}>
+                <Banner
+                  art="fehler"
+                  text={t(!sicht.verbunden ? 'lobby.verbindungWeg' : 'lobby.hostFehlt')}
+                  testID="lobby-getrennt"
+                />
+              </View>
+            ) : null}
+          </View>
 
-      {istHost ? (
-        <HostMenue
-          sichtbar={menue && partie.phase !== 'endstand'}
-          zustand={z}
-          senden={hostSenden}
-          onSpielerHinzufuegen={() => setNeue(true)}
-          onSchliessen={() => setMenue(false)}
-        />
-      ) : (
+          <JokerKontext.Provider value={jokerWirkung}>
+            <WeiterKontext.Provider value={istHost ? null : { wartenAuf: host?.name ?? '' }}>
+              {partie.phase === 'spielkarte' && plan ? (
+                <View
+                  style={[
+                    styles.karte,
+                    { paddingTop: masse.abstand, paddingBottom: abstand.l + rand.bottom },
+                  ]}
+                >
+                  {bogen}
+                  <RundenStart
+                    key={rundenSchluessel}
+                    sicht={sicht}
+                    zustand={z}
+                    onGelost={() => setGelost(rundenSchluessel)}
+                  />
+                </View>
+              ) : (
+                <ScrollView
+                  contentContainerStyle={[
+                    styles.inhalt,
+                    { paddingTop: masse.abstand, paddingBottom: abstand.s + rand.bottom },
+                  ]}
+                  keyboardShouldPersistTaps="handled"
+                >
+                  {bogen}
+                  <Inhalt sicht={sicht} zustand={z} onVerlassen={onVerlassen} />
+                </ScrollView>
+              )}
+            </WeiterKontext.Provider>
+          </JokerKontext.Provider>
+        </View>
+
+        {istHost ? (
+          <HostMenue
+            sichtbar={menue && partie.phase !== 'endstand'}
+            zustand={z}
+            senden={hostSenden}
+            onSpielerHinzufuegen={() => setNeue(true)}
+            onSchliessen={() => setMenue(false)}
+          />
+        ) : (
+          <Dialog
+            sichtbar={menue && partie.phase !== 'endstand'}
+            titel={t('lobby.verlassenFrage')}
+            text={t('lobby.verlassenText')}
+            haupt={{
+              titel: t('lobby.verlassen'),
+              onPress: () => {
+                setMenue(false);
+                onVerlassen();
+              },
+            }}
+            zweit={{ titel: t('lobby.bleiben'), onPress: () => setMenue(false) }}
+            onSchliessen={() => setMenue(false)}
+            testID="lobby-verlassen-dialog"
+          />
+        )}
         <Dialog
-          sichtbar={menue && partie.phase !== 'endstand'}
-          titel={t('lobby.verlassenFrage')}
-          text={t('lobby.verlassenText')}
-          haupt={{
-            titel: t('lobby.verlassen'),
-            onPress: () => {
-              setMenue(false);
-              onVerlassen();
-            },
-          }}
-          zweit={{ titel: t('lobby.bleiben'), onPress: () => setMenue(false) }}
-          onSchliessen={() => setMenue(false)}
-          testID="lobby-verlassen-dialog"
+          sichtbar={neue}
+          titel={t('lobby.neueSpielerTitel', { code: raum.code })}
+          text={t('lobby.neueSpielerText')}
+          haupt={{ titel: t('partie.schliessen'), onPress: () => setNeue(false) }}
+          onSchliessen={() => setNeue(false)}
+          testID="lobby-neue-spieler"
         />
-      )}
-      <Dialog
-        sichtbar={neue}
-        titel={t('lobby.neueSpielerTitel', { code: raum.code })}
-        text={t('lobby.neueSpielerText')}
-        haupt={{ titel: t('partie.schliessen'), onPress: () => setNeue(false) }}
-        onSchliessen={() => setNeue(false)}
-        testID="lobby-neue-spieler"
-      />
-      {plan ? (
-        // In der Lobby läuft die Zeit weiter, während die Spielkarte offen ist (SPEC 10.2).
-        <Modal visible={anleitung} animationType="slide" onRequestClose={() => setAnleitung(false)}>
-          <SafeAreaView
-            style={[styles.wurzel, styles.karte, { backgroundColor: farben.hintergrund }]}
+        {plan ? (
+          // In der Lobby läuft die Zeit weiter, während die Spielkarte offen ist (SPEC 10.2).
+          <Modal
+            visible={anleitung}
+            animationType="slide"
+            onRequestClose={() => setAnleitung(false)}
           >
-            <SpielkartenAnsicht
-              id={plan.id}
-              onLos={() => setAnleitung(false)}
-              spielerzahl={partie.spieler.length}
-            />
-          </SafeAreaView>
-        </Modal>
-      ) : null}
-    </SafeAreaView>
+            <SafeAreaView
+              style={[
+                styles.wurzel,
+                styles.karte,
+                styles.modal,
+                { backgroundColor: farben.hintergrund },
+              ]}
+            >
+              <SpielkartenAnsicht
+                id={plan.id}
+                onLos={() => setAnleitung(false)}
+                spielerzahl={partie.spieler.length}
+              />
+            </SafeAreaView>
+          </Modal>
+        ) : null}
+      </BandVollProvider>
+    </BandFarbeProvider>
   );
 }
 
@@ -242,7 +333,7 @@ type TeilProps = { sicht: LobbySicht; zustand: PartieZustand };
  * Auslosung und die Spielkarte mit dem eigenen Joker. „Los geht’s“ startet nur beim Host
  * (SPEC 10.2); alle anderen sehen danach, auf wen sie warten.
  */
-function RundenStart({ sicht, zustand: z }: TeilProps) {
+function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: () => void }) {
   const { t } = useTranslation();
   const { istHost, ich, privat, raum } = sicht;
   const partie = sicht.partie!;
@@ -283,7 +374,17 @@ function RundenStart({ sicht, zustand: z }: TeilProps) {
     );
   }
   if (!gelost && plan.id !== 'finale') {
-    return <Auslosung ziel={plan.id} runde={partie.rundeIndex} onFertig={() => setGelost(true)} />;
+    return (
+      <Auslosung
+        ziel={plan.id}
+        runde={partie.rundeIndex}
+        aus={LOBBY_SPIELE}
+        onFertig={() => {
+          setGelost(true);
+          onGelost();
+        }}
+      />
+    );
   }
 
   const offen = partie.jokerOffen.map((id) => spielerMitId(partie.spieler, id).name);
@@ -442,36 +543,59 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: abstand.xs,
     paddingHorizontal: abstand.m,
-    minHeight: TIPPFLAECHE_MIN + abstand.s,
+    minHeight: TIPPFLAECHE_MIN + abstand.xs,
     width: '100%',
-    maxWidth: 560,
+    maxWidth: INHALT_MAX,
     alignSelf: 'center',
   },
-  titel: { flex: 1 },
-  titelZeile: { flexDirection: 'row', alignItems: 'center', gap: abstand.xs },
+  titel: { flex: 1, alignItems: 'flex-start', gap: 2 },
+  pille: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: abstand.xs + 2,
+    minHeight: 36,
+    paddingHorizontal: abstand.m - 2,
+    borderRadius: 18,
+  },
+  chips: {
+    minHeight: 36,
+    justifyContent: 'center',
+    paddingHorizontal: abstand.s,
+    borderRadius: 18,
+  },
   symbolKnopf: {
     width: TIPPFLAECHE_MIN,
     height: TIPPFLAECHE_MIN,
     alignItems: 'center',
     justifyContent: 'center',
+    marginRight: -abstand.xs,
   },
+  kreis: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  bogen: { position: 'absolute', top: 0 },
+  modal: { paddingVertical: abstand.l },
   hinweis: {
     paddingHorizontal: abstand.m,
+    paddingBottom: abstand.xs,
     width: '100%',
-    maxWidth: 560,
+    maxWidth: INHALT_MAX,
     alignSelf: 'center',
   },
   karte: {
     flex: 1,
-    padding: abstand.l,
+    paddingHorizontal: abstand.l,
     width: '100%',
-    maxWidth: 560,
+    maxWidth: INHALT_MAX,
     alignSelf: 'center',
   },
   inhalt: {
     flexGrow: 1,
     paddingHorizontal: abstand.m,
-    paddingVertical: abstand.s,
     gap: abstand.m,
     width: '100%',
     maxWidth: 560,

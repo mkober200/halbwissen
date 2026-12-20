@@ -58,9 +58,12 @@ export function WerVonUnsLobby({ ansicht, eigenes, ich, spieler, pausiert, frist
           einsatzFrage={t('werVonUns.einsatzFrage')}
           nameNoetig
           knopf={(wette) =>
-            wette.einsatz > 0
-              ? t('werVonUns.abgebenMit', { name: nameVon(wette.auf), betrag: wette.einsatz })
-              : t('werVonUns.abgebenOhne', { name: nameVon(wette.auf) })
+            // Ohne gewählten Namen steht kein halber Satz auf dem Knopf.
+            !wette.auf
+              ? t('werVonUns.erstStimme')
+              : wette.einsatz > 0
+                ? t('werVonUns.abgebenMit', { name: nameVon(wette.auf), betrag: wette.einsatz })
+                : t('werVonUns.abgebenOhne', { name: nameVon(wette.auf) })
           }
           onAbgeben={(wette) => {
             if (wette.auf)
