@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { siegerwettenLage } from '@/engine/siegerwette';
 import type { SpielerId } from '@/engine/typen';
 import {
   ChipDelta,
@@ -228,10 +227,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
           />
         );
       })}
-      <WeiterKnopf
-        onPress={() => senden({ typ: 'weiter' })}
-        pott={siegerwettenLage(e.wetten, e.beste)}
-      />
+      <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
     </View>
   );
 }

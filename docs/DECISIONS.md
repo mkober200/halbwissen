@@ -687,3 +687,33 @@ Format pro Eintrag:
 - **Betrifft:** Anleitung (SPEC 10.3), Übersicht der Säulen; ergänzt „Chips im Gleichgewicht“
 - **Entscheidung:** Die Säulenübersicht nennt Fachgebiet statt Wahr oder Unsinn und Kennst du mich? statt Wellenlänge. Der Abschnitt „Chips und Einsätze“ erklärt den Regler (0 bis 300 pro Wette, im Finale alles) und den Wettpott statt „zahlt doppelt“. Die Einführung („Jeder startet mit 1.000 Chips …“) bleibt, sie stimmt weiterhin.
 - **Begründung:** Wunsch des Nutzers: Anleitung und Einführung sollen zu den geänderten Regeln passen.
+
+## 2026-12-20 · Wetten: doppelt oder nichts
+
+- **Betrifft:** ersetzt den Wettpott aus „Chips im Gleichgewicht“; ändert „Anleitung an die neuen Spiele und Wettregeln angepasst“ und die Spielkarten aller Spiele mit Wette
+- **Entscheidung:** Für alle Wetten (Siegerwette, „Glaub ich / Glaub ich nicht“, Kennst du mich?) gilt doppelt oder nichts: Richtig getippt bekommt man den Einsatz doppelt zurück, also +Einsatz (250 gesetzt: +250). Falsch getippt ist der Einsatz weg. Jede Wette steht für sich, es gibt keinen Pott und keine Rückgabe, wenn niemand richtig liegt. Der Hinweis zum Pott in der Auflösung entfällt. Unverändert: Regler 0 bis 300, Boni, Deckel 300, Finale mit freiem Einsatz. Die Anleitung erklärt die Regel mit dem Beispiel 250.
+  - Spielkarte „Schätz & Wette“:
+    - Prinzip: Wette, wer am nächsten dran ist, und schätz dann selbst.
+    - 1. Frage lesen, Chips auf den Besten setzen. 2. Deine Zahl geheim eingeben. 3. Auflösung: Wer war am nächsten dran?
+    - Chips: Beste Schätzung +150. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Wer von uns …?“:
+    - Prinzip: Wer aus der Runde passt am besten?
+    - 1. Frage lesen. 2. Stimm geheim für jemanden und setz Chips auf deine Wahl. 3. Wer die meisten Stimmen bekommt, liegt vorn.
+    - Chips: Stimme für die Spitze +50. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Innere Uhr“:
+    - Prinzip: Stopp genau nach der genannten Zeit, ohne Uhr.
+    - 1. Zielzeit lesen, Chips auf den Genauesten setzen. 2. Start tippen, die Uhr verschwindet. 3. Stopp tippen, wenn die Zeit um ist.
+    - Chips: Am nächsten dran +150. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Glaubst du mir?“:
+    - Prinzip: Einer kennt die Wahrheit. Sagt er sie auch?
+    - 1. Der Sprecher sieht geheim, ob eine Behauptung stimmt. 2. Er sagt laut „Stimmt“ oder „Unsinn“, ehrlich oder gelogen. 3. Alle anderen wetten: Glaubst du ihm?
+    - Chips: Wetten: richtig doppelt, falsch weg. Sprecher +100 pro Reingelegtem, höchstens 300.
+  - Spielkarte „Fachgebiet“:
+    - Prinzip: Wer kennt sich mit dem Thema am besten aus?
+    - 1. Thema lesen, Chips auf den setzen, der am meisten weiß. 2. Geheim die Fragen beantworten, je 4 Antworten. 3. Bei gleich vielen Treffern gewinnt, wer schneller war.
+    - Chips: Pro richtiger Antwort +50, der Beste +100. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Kennst du mich?“:
+    - Prinzip: Wie gut kennt ihr euch wirklich?
+    - 1. Einer wählt geheim, zum Beispiel Strand oder Berge. 2. Alle anderen tippen geheim, was gewählt wurde, und setzen Chips. 3. Auflösung: Wer lag richtig?
+    - Chips: Tipps: richtig doppelt, falsch weg. Wer gewählt hat: +50 pro richtigem Tipp, höchstens 300.
+- **Begründung:** Wunsch des Nutzers nach einer echten Runde: 250 Chips gesetzt, richtig gelegen und nur 85 bekommen, weil der Pott klein war. Das fühlt sich falsch an. Doppelt oder nichts ist sofort verständlich. Folge laut Simulation: Wetten auf eine Person, die selten gewinnt, lohnen sich in großen Runden im Schnitt nicht mehr (bei 12 Spielern Schätz & Wette und Innere Uhr im Schnitt leicht im Minus), dafür lohnen sich sichere Tipps mehr (Wer von uns …? bei 3 bis 4 Spielern im Schnitt rund +300 pro Spiel statt rund +100). Wer gut einschätzt, wann sich ein hoher Einsatz lohnt, gewinnt.

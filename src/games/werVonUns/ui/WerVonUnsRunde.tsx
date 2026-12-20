@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
-import { pottLage } from '@/engine/scoring';
 import type { SpielerId } from '@/engine/typen';
 import { Avatar } from '@/ui/Avatar';
 import { TIMER_MS } from '@/engine/timer';
@@ -149,16 +148,7 @@ function Balken({ zustand: z, spieler, senden }: Props) {
             />
           );
         })}
-      <WeiterKnopf
-        onPress={() => senden({ typ: 'weiter' })}
-        pott={pottLage(
-          Object.entries(ergebnis.einsaetze).map(([spieler, einsatz]) => ({
-            spieler,
-            einsatz,
-            richtig: ergebnis.richtigGetippt.includes(spieler),
-          })),
-        )}
-      />
+      <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
     </View>
   );
 }

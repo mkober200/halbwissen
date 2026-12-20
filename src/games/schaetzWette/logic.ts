@@ -80,7 +80,7 @@ function nachEingabe(z: SchaetzWetteZustand): Schrittergebnis<SchaetzWetteZustan
   return offen(z).length > 0 ? { zustand: z } : aufloesen(z);
 }
 
-/** Wertung (SPEC 6.1, DECISIONS.md): geringste Abweichung +150, Wetten über den Wettpott. */
+/** Wertung (SPEC 6.1, DECISIONS.md): geringste Abweichung +150, Wetten doppelt oder nichts. */
 function aufloesen(z: SchaetzWetteZustand): Schrittergebnis<SchaetzWetteZustand> {
   const frage = z.fragen[z.index];
   if (!frage) return { zustand: { ...z, schritt: 'fertig' } };

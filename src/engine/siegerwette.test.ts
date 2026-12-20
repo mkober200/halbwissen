@@ -2,24 +2,23 @@ import {
   addiere,
   normalisiere,
   pruefeSiegerwette,
-  siegerwettenLage,
   werteSiegerwetten,
   zufallsEinsatz,
   zufallsWette,
 } from './siegerwette';
-import { pottLage, wettpott } from './scoring';
+import { werteWetten } from './scoring';
 import { Zufall } from './zufall';
 
 const alle = ['s1', 's2', 's3'];
 
 describe('Siegerwette (DECISIONS.md)', () => {
-  it('gibt einem richtigen Tipp den Pott der Falschen und kostet bei einem falschen den Einsatz', () => {
+  it('zahlt einem richtigen Tipp den Einsatz doppelt zurück und kostet bei einem falschen den Einsatz', () => {
     expect(
       werteSiegerwetten(
         { s1: { auf: 's2', einsatz: 100 }, s2: { auf: 's3', einsatz: 50 }, s3: null },
         ['s2'],
       ),
-    ).toEqual({ s1: 50, s2: -50 });
+    ).toEqual({ s1: 100, s2: -50 });
   });
 
   it('zählt bei geteiltem Sieg jeden Tipp auf einen der Sieger als richtig', () => {
@@ -32,13 +31,13 @@ describe('Siegerwette (DECISIONS.md)', () => {
         },
         ['s2', 's3'],
       ),
-    ).toEqual({ s1: 40, s2: 20, s3: -60 });
+    ).toEqual({ s1: 200, s2: 100, s3: -60 });
   });
 
   it('wertet keinen Einsatz und keine Eingabe als keine Wette', () => {
     expect(werteSiegerwetten({ s1: { auf: 's2', einsatz: 0 }, s2: null }, ['s2'])).toEqual({});
-    // Ohne Sieger liegt niemand richtig: Jeder bekommt seinen Einsatz zurück.
-    expect(werteSiegerwetten({ s1: { auf: 's2', einsatz: 50 } }, [])).toEqual({});
+    // Ohne Sieger liegt niemand richtig: Der Einsatz ist weg.
+    expect(werteSiegerwetten({ s1: { auf: 's2', einsatz: 50 } }, [])).toEqual({ s1: -50 });
   });
 
   it('prüft Einsatz, Chipstand und Ziel', () => {
@@ -77,66 +76,40 @@ describe('Siegerwette (DECISIONS.md)', () => {
   });
 });
 
-describe('Wettpott (DECISIONS.md)', () => {
-  it('verteilt die verlorenen Einsätze nach Höhe des Einsatzes: 300 bekommt mehr als 40', () => {
+describe('Doppelt oder nichts (DECISIONS.md)', () => {
+  it('gibt 250 Einsatz richtig +250 und falsch -250', () => {
     expect(
-      wettpott([
+      werteWetten([
+        { spieler: 's1', einsatz: 250, richtig: true },
+        { spieler: 's2', einsatz: 250, richtig: false },
+      ]),
+    ).toEqual({ s1: 250, s2: -250 });
+  });
+
+  it('rechnet jede Wette für sich, unabhängig von den anderen', () => {
+    expect(
+      werteWetten([
         { spieler: 's1', einsatz: 300, richtig: true },
         { spieler: 's2', einsatz: 40, richtig: true },
-        { spieler: 's3', einsatz: 100, richtig: false },
       ]),
-    ).toEqual({ s1: 88, s2: 12, s3: -100 });
-  });
-
-  it('gibt bei 300 gegen 50 sechsmal so viel aus dem Pott', () => {
+    ).toEqual({ s1: 300, s2: 40 });
     expect(
-      wettpott([
-        { spieler: 's1', einsatz: 300, richtig: true },
-        { spieler: 's2', einsatz: 50, richtig: true },
-        { spieler: 's3', einsatz: 200, richtig: false },
-        { spieler: 's4', einsatz: 150, richtig: false },
-      ]),
-    ).toEqual({ s1: 300, s2: 50, s3: -200, s4: -150 });
-  });
-
-  it('verteilt den Pott ohne Rest: Summe der Gewinne = Summe der Verluste', () => {
-    const ergebnis = wettpott([
-      { spieler: 'a', einsatz: 10, richtig: true },
-      { spieler: 'b', einsatz: 10, richtig: true },
-      { spieler: 'c', einsatz: 10, richtig: true },
-      { spieler: 'd', einsatz: 100, richtig: false },
-    ]);
-    // 100 / 3 = 33,33 … der eine übrige Chip geht an den Ersten in der Reihe.
-    expect(ergebnis).toEqual({ a: 34, b: 33, c: 33, d: -100 });
-  });
-
-  it('ändert nichts, wenn alle richtig liegen: Es gibt keinen Pott zu verteilen', () => {
-    expect(
-      wettpott([
-        { spieler: 's1', einsatz: 200, richtig: true },
-        { spieler: 's2', einsatz: 50, richtig: true },
-      ]),
-    ).toEqual({});
-  });
-
-  it('gibt allen den Einsatz zurück, wenn keiner richtig liegt', () => {
-    expect(
-      wettpott([
+      werteWetten([
         { spieler: 's1', einsatz: 200, richtig: false },
         { spieler: 's2', einsatz: 50, richtig: false },
       ]),
-    ).toEqual({});
+    ).toEqual({ s1: -200, s2: -50 });
   });
 
   it('übergeht Spieler ohne Einsatz', () => {
     expect(
-      wettpott([
+      werteWetten([
         { spieler: 's1', einsatz: 50, richtig: true },
         { spieler: 's2', einsatz: 0, richtig: false },
         { spieler: 's3', einsatz: 30, richtig: false },
         { spieler: 's4', einsatz: 0, richtig: true },
       ]),
-    ).toEqual({ s1: 30, s3: -30 });
+    ).toEqual({ s1: 50, s3: -30 });
   });
 });
 
@@ -150,17 +123,5 @@ describe('Bot-Einsatz', () => {
       expect(w % 10).toBe(0);
       expect(w).toBeLessThanOrEqual(300);
     }
-  });
-});
-
-describe('Hinweis zum Pott', () => {
-  it('erkennt, wenn niemand falsch oder niemand richtig gesetzt hat', () => {
-    const s1 = { auf: 's2', einsatz: 100 };
-    expect(siegerwettenLage({ s1, s2: null }, ['s2'])).toBe('keinVerlierer');
-    expect(siegerwettenLage({ s1 }, ['s3'])).toBe('keinGewinner');
-    expect(siegerwettenLage({ s1, s3: { auf: 's1', einsatz: 50 } }, ['s2'])).toBeNull();
-    // Ohne Einsatz gibt es nichts zu erklären.
-    expect(siegerwettenLage({ s1: { auf: 's2', einsatz: 0 } }, ['s2'])).toBeNull();
-    expect(pottLage([])).toBeNull();
   });
 });

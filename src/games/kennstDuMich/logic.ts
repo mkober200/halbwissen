@@ -1,9 +1,8 @@
 /**
  * Kennst du mich? (DECISIONS.md, ersetzt Wellenlänge): Eine Person steht im Mittelpunkt und
  * wählt geheim eine von zwei Antworten über sich, z. B. „Strand oder Berge?“. Alle anderen
- * tippen geheim, was sie gewählt hat, und setzen 0–300 Chips darauf. Die richtigen Tipps teilen
- * sich die falschen Einsätze (Wettpott); die Person im Mittelpunkt bekommt +50 für jeden, der
- * richtig tippt, höchstens 300.
+ * tippen geheim, was sie gewählt hat, und setzen 0–300 Chips darauf: richtig doppelt, falsch
+ * weg. Die Person im Mittelpunkt bekommt +50 für jeden, der richtig tippt, höchstens 300.
  */
 import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
 import {
@@ -11,7 +10,7 @@ import {
   BONUS_PRO_AUFTRITT_MAX,
   pruefeEinsatz,
   WETT_MAX,
-  wettpott,
+  werteWetten,
 } from '../../engine/scoring';
 import { addiere, zufallsEinsatz } from '../../engine/siegerwette';
 import { TIMER_MS } from '../../engine/timer';
@@ -93,14 +92,14 @@ function aufloesen(z: KennstDuMichZustand): Schrittergebnis<KennstDuMichZustand>
     if (richtig) erkannt.push(id);
     eintraege.push({ spieler: id, einsatz: tipp.einsatz, richtig });
   }
-  // Wettpott (DECISIONS.md), dazu +50 für die Person im Mittelpunkt pro richtigem Tipp, höchstens 300.
+  // Doppelt oder nichts (DECISIONS.md), dazu +50 für die Person im Mittelpunkt pro richtigem Tipp, höchstens 300.
   const personBonus =
     erkannt.length > 0
       ? {
           [r.person]: Math.min(BONUS_PRO_AUFTRITT_MAX, erkannt.length * BONUS.erkanntProTreffer),
         }
       : {};
-  const chips = addiere(wettpott(eintraege), personBonus);
+  const chips = addiere(werteWetten(eintraege), personBonus);
   const ergebnis: KennstDuMichErgebnis = {
     person: r.person,
     frage: r.frage,

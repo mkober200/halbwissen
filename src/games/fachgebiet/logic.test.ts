@@ -98,18 +98,18 @@ describe('Fachgebiet (DECISIONS.md)', () => {
       ...zug('s3', [3, 3, 3]),
     ]);
     expect(zustand.ergebnis?.beste).toEqual([]);
-    // Niemand lag mit der Wette richtig: Der Einsatz geht zurück.
-    expect(chips).toEqual({});
+    // Ohne Besten liegt keine Wette richtig: Der Einsatz ist weg.
+    expect(chips).toEqual({ s1: -100 });
   });
 
-  it('teilt den Pott der falschen Wetten unter den richtigen auf', () => {
+  it('zahlt richtige Wetten doppelt und nimmt falschen den Einsatz', () => {
     const { chips } = spieleRunde(fachgebiet, start(), spieler, [
       ...zug('s1', [0, 1, 2], 1000, 's1', 200),
       ...zug('s2', [0, 1, 3], 1000, 's1', 100),
       ...zug('s3', [3, 3, 3], 1000, 's2', 150),
     ]);
-    // s3 verliert 150, verteilt 200 : 100 auf s1 und s2.
-    expect(chips).toEqual({ s1: 250 + 100, s2: 100 + 50, s3: -150 });
+    // s1: 3 Treffer +150, Bester +100, Wette +200. s2: 2 Treffer +100, Wette +100. s3 verliert 150.
+    expect(chips).toEqual({ s1: 250 + 200, s2: 100 + 100, s3: -150 });
   });
 
   it('wertet abgelaufene Zeit als falsche Antwort mit voller Zeit und Setzen ohne Wette', () => {
@@ -184,8 +184,8 @@ describe('Fachgebiet (DECISIONS.md)', () => {
     ]).zustand;
     const ohne = fachgebiet.spielerEntfernt(z, 's3', { spieler, chips: {} });
     expect(ohne.zustand.schritt).toBe('aufloesung');
-    // s1s Wette auf s3 verfällt ohne Verlust; s2 lag allein richtig, aber ohne Pott.
-    expect(ohne.chips).toEqual({ s1: 250 });
+    // s1s Wette auf s3 verfällt ohne Verlust; s2 lag richtig und bekommt +100.
+    expect(ohne.chips).toEqual({ s1: 250, s2: 100 });
   });
 
   it('spielt 3 Fragen, im Ein-Handy-Modus ab 9 Spielern 2, und endet nach „Weiter“', () => {

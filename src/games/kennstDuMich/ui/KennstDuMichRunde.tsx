@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { pottLage, WETT_VORWAHL } from '@/engine/scoring';
+import { WETT_VORWAHL } from '@/engine/scoring';
 import { TIMER_MS } from '@/engine/timer';
 import type { SpielerId } from '@/engine/typen';
 import {
@@ -196,16 +196,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
           />
         );
       })}
-      <WeiterKnopf
-        onPress={() => senden({ typ: 'weiter' })}
-        pott={pottLage(
-          Object.entries(e.tipps).map(([spieler, tipp]) => ({
-            spieler,
-            einsatz: tipp?.einsatz ?? 0,
-            richtig: e.erkannt.includes(spieler),
-          })),
-        )}
-      />
+      <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
     </View>
   );
 }

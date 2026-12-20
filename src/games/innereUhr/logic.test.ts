@@ -78,14 +78,14 @@ describe('Innere Uhr (SPEC 6.16 mit Siegerwette)', () => {
     expect(innereUhr.reduce(gewettet, miss('s1', 9_000), k).ok).toBe(true);
   });
 
-  it('teilt den Pott unter den Wetten auf den Genauesten, zusätzlich zu den +150', () => {
+  it('zahlt Wetten auf den Genauesten doppelt, zusätzlich zu den +150', () => {
     const { zustand, chips } = spieleRunde(innereUhr, start(), spieler, [
       ...zug('s1', 10_040, 's1', 200),
       ...zug('s2', 9_900, 's3', 100),
       ...zug('s3', 12_000, 's1', 50),
     ]);
-    // Pott: s2 verliert 100; s1 (200) bekommt 80 davon, s3 (50) bekommt 20.
-    expect(chips).toEqual({ s1: 150 + 80, s2: -100, s3: 20 });
+    // s1 und s3 lagen richtig: +200 und +50. s2 verliert 100.
+    expect(chips).toEqual({ s1: 150 + 200, s2: -100, s3: 50 });
     expect(innereUhr.statistik(zustand)).toMatchObject({
       s1: { skillSiege: 1, einsatzSumme: 200 },
     });
@@ -112,7 +112,7 @@ describe('Innere Uhr (SPEC 6.16 mit Siegerwette)', () => {
       ...zug('s2', 10_000),
       ...zug('s3', 5_000, 's1', 50),
     ]);
-    expect(chips).toEqual({ s1: 50, s2: 150, s3: -50 });
+    expect(chips).toEqual({ s1: 100, s2: 150, s3: -50 });
   });
 
   it('spielt 2 Durchgänge, im Ein-Handy-Modus ab 9 Spielern 1', () => {

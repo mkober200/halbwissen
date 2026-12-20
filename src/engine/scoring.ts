@@ -20,7 +20,7 @@ export const WETT_SCHRITT = 10;
 /** So viel steht drin, sobald man ein Ziel antippt. */
 export const WETT_VORWAHL = 50;
 
-/** Ein gültiger Einsatz: ganze Zahl von 0 bis 500, nicht mehr als der Chipstand. */
+/** Ein gültiger Einsatz: ganze Zahl von 0 bis 300, nicht mehr als der Chipstand. */
 export function pruefeEinsatz(einsatz: number, chips: number): string | null {
   if (!Number.isInteger(einsatz) || einsatz < 0 || einsatz > WETT_MAX) return 'einsatz-ungueltig';
   if (einsatz > chips) return 'zu-wenig-chips';
@@ -59,57 +59,21 @@ export const BONUS = {
  */
 export const BONUS_PRO_AUFTRITT_MAX = 300;
 
-/** Eine Wette für den Wettpott: wer, wie viel, und ob sie aufgeht. */
-export type PottEintrag = { spieler: string; einsatz: number; richtig: boolean };
+/** Eine Wette: wer, wie viel, und ob sie aufgeht. */
+export type WettEintrag = { spieler: string; einsatz: number; richtig: boolean };
 
 /**
- * Wettpott (DECISIONS.md „Chips im Gleichgewicht“): Alle Einsätze kommen in einen Pott.
- * - Falsch getippt: Einsatz weg.
- * - Richtig getippt: Einsatz zurück, dazu ein Anteil an den Einsätzen der Falschen, im Verhältnis
- *   zum eigenen Einsatz. Wer 300 gesetzt hat, bekommt sechsmal so viel wie wer 50 gesetzt hat.
- * - Liegt niemand richtig, bekommt jeder seinen Einsatz zurück.
- * Die Bank zahlt nichts dazu: Wetten verschieben Chips, sie erzeugen keine.
- * Ganze Chips: Abgerundet wird pro Spieler, der Rest geht einzeln an die größten Bruchteile
- * (bei Gleichstand an den höheren Einsatz, dann nach Reihenfolge der Eingabe).
+ * Doppelt oder nichts (DECISIONS.md „Wetten: doppelt oder nichts“). Jede Wette steht für sich:
+ * - Richtig getippt: Einsatz zurück und noch einmal so viel dazu, also +Einsatz.
+ * - Falsch getippt: Einsatz weg, also −Einsatz.
  */
-export function wettpott(eintraege: readonly PottEintrag[]): Record<string, number> {
-  const aktiv = eintraege.filter((e) => e.einsatz > 0);
-  const richtige = aktiv.filter((e) => e.richtig);
-  if (richtige.length === 0) return {};
-  const verloren = aktiv.filter((e) => !e.richtig).reduce((summe, e) => summe + e.einsatz, 0);
-  const gewonnen = richtige.reduce((summe, e) => summe + e.einsatz, 0);
+export function werteWetten(eintraege: readonly WettEintrag[]): Record<string, number> {
   const chips: Record<string, number> = {};
-  for (const e of aktiv) if (!e.richtig) chips[e.spieler] = -e.einsatz;
-  const anteile = richtige.map((e, reihe) => {
-    const genau = (verloren * e.einsatz) / gewonnen;
-    return { e, reihe, ganz: Math.floor(genau), rest: genau - Math.floor(genau) };
-  });
-  let uebrig = verloren - anteile.reduce((summe, a) => summe + a.ganz, 0);
-  const nachRest = [...anteile].sort(
-    (a, b) => b.rest - a.rest || b.e.einsatz - a.e.einsatz || a.reihe - b.reihe,
-  );
-  for (const a of nachRest) {
-    if (uebrig <= 0) break;
-    a.ganz += 1;
-    uebrig -= 1;
+  for (const e of eintraege) {
+    if (e.einsatz <= 0) continue;
+    chips[e.spieler] = (chips[e.spieler] ?? 0) + (e.richtig ? e.einsatz : -e.einsatz);
   }
-  // Wer richtig lag, aber nichts aus dem Pott bekommt, steht ohne Änderung da.
-  for (const a of anteile) if (a.ganz > 0) chips[a.e.spieler] = a.ganz;
   return chips;
-}
-
-/**
- * Sonderlagen des Wettpotts, die die Auflösung in einem Satz erklärt: Alle Wetten lagen richtig
- * (kein Pott zu verteilen) oder keine (alle bekommen ihren Einsatz zurück). Sonst null.
- */
-export function pottLage(
-  eintraege: readonly PottEintrag[],
-): 'keinVerlierer' | 'keinGewinner' | null {
-  const aktiv = eintraege.filter((e) => e.einsatz > 0);
-  if (aktiv.length === 0) return null;
-  if (aktiv.every((e) => e.richtig)) return 'keinVerlierer';
-  if (aktiv.every((e) => !e.richtig)) return 'keinGewinner';
-  return null;
 }
 
 /** Rundenzahl je Länge, das Finale eingeschlossen (SPEC 4.1, 4.2). */

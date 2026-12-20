@@ -60,7 +60,7 @@ describe('Kennst du mich? (DECISIONS.md)', () => {
     expect(kennstDuMich.reduce(gewaehlt, tipp(person(z), 1), k)).toMatchObject({ ok: false });
   });
 
-  it('teilt den Pott und gibt der Person +50 pro richtigem Tipp', () => {
+  it('zahlt richtige Tipps doppelt und gibt der Person +50 pro richtigem Tipp', () => {
     const z = start();
     const [a, b, c] = andere(z);
     const { zustand, chips } = spieleRunde(kennstDuMich, z, spieler, [
@@ -71,8 +71,8 @@ describe('Kennst du mich? (DECISIONS.md)', () => {
     ]);
     expect(zustand.schritt).toBe('aufloesung');
     expect(zustand.ergebnisse[0]?.erkannt).toEqual([a, b]);
-    // c verliert 140, verteilt 300 : 50 auf a und b: 120 und 20.
-    expect(chips).toEqual({ [a]: 120, [b]: 20, [c]: -140, [person(z)]: 100 });
+    // a und b lagen richtig: +300 und +50. c verliert 140.
+    expect(chips).toEqual({ [a]: 300, [b]: 50, [c]: -140, [person(z)]: 100 });
   });
 
   it('gibt der Person höchstens 300, auch wenn mehr richtig tippen', () => {
@@ -87,7 +87,7 @@ describe('Kennst du mich? (DECISIONS.md)', () => {
     expect(chips).toEqual({ [person(z)]: 300 });
   });
 
-  it('gibt allen den Einsatz zurück, wenn niemand richtig tippt', () => {
+  it('nimmt allen den Einsatz, wenn niemand richtig tippt', () => {
     const z = start();
     const [a, b, c] = andere(z);
     const { chips } = spieleRunde(kennstDuMich, z, spieler, [
@@ -96,7 +96,7 @@ describe('Kennst du mich? (DECISIONS.md)', () => {
       tipp(b, 1, 50),
       tipp(c, 1),
     ]);
-    expect(chips).toEqual({});
+    expect(chips).toEqual({ [a]: -100, [b]: -50 });
   });
 
   it('überspringt die Runde, wenn die Person nicht wählt, und wertet fehlende Tipps als keine Wette', () => {

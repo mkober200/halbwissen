@@ -152,24 +152,10 @@ export function ChipDelta({ betrag, testID }: { betrag: number; testID?: string 
 }
 
 /** Weiter-Knopf am Ende einer Anzeige. */
-export function WeiterKnopf({
-  onPress,
-  titel,
-  pott = null,
-}: {
-  onPress: () => void;
-  titel?: string;
-  /** Sonderlage des Wettpotts: erklärt in einem Satz, warum richtige Wetten ±0 zeigen. */
-  pott?: 'keinVerlierer' | 'keinGewinner' | null;
-}) {
+export function WeiterKnopf({ onPress, titel }: { onPress: () => void; titel?: string }) {
   const { t } = useTranslation();
   return (
     <View style={styles.weiter}>
-      {pott ? (
-        <Schrift art="klein" gedaempft testID="pott-hinweis">
-          {t(`pott.${pott}`)}
-        </Schrift>
-      ) : null}
       <Knopf titel={titel ?? t('partie.weiter')} onPress={onPress} testID="partie-weiter" />
     </View>
   );

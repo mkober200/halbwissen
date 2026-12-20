@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { siegerwettenLage } from '@/engine/siegerwette';
 import type { SpielerId } from '@/engine/typen';
 import { Schrift } from '@/ui/Schrift';
 import { abstand } from '@/ui/tokens';
@@ -151,10 +150,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
           />
         );
       })}
-      <WeiterKnopf
-        onPress={() => senden({ typ: 'weiter' })}
-        pott={siegerwettenLage(ergebnis.wetten, ergebnis.gewinner)}
-      />
+      <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
     </View>
   );
 }

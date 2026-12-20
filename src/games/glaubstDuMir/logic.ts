@@ -1,8 +1,8 @@
 /**
  * Glaubst du mir? (DECISIONS.md, ersetzt SPEC 6.10): Der Sprecher sieht geheim, ob eine
  * Behauptung stimmt, und sagt laut „Stimmt“ oder „Unsinn“, ehrlich oder gelogen. Alle anderen
- * wetten „Glaub ich“ oder „Glaub ich nicht“ mit 0–300 Chips. Die richtigen Wetten teilen sich
- * die falschen (Wettpott), der Sprecher bekommt +100 pro reingelegtem Spieler, höchstens 300.
+ * wetten „Glaub ich“ oder „Glaub ich nicht“ mit 0–300 Chips. Richtige Wetten zahlen doppelt,
+ * falsche kosten den Einsatz. Der Sprecher bekommt +100 pro reingelegtem Spieler, höchstens 300.
  * 3 Sprecher pro Auftritt.
  */
 import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
@@ -11,7 +11,7 @@ import {
   BONUS_PRO_AUFTRITT_MAX,
   pruefeEinsatz,
   WETT_MAX,
-  wettpott,
+  werteWetten,
 } from '../../engine/scoring';
 import { addiere, zufallsEinsatz } from '../../engine/siegerwette';
 import { TIMER_MS } from '../../engine/timer';
@@ -92,7 +92,7 @@ function aufloesen(z: GlaubstDuMirZustand): Schrittergebnis<GlaubstDuMirZustand>
     if (!richtig) reingelegt.push(id);
     eintraege.push({ spieler: id, einsatz: wette.einsatz, richtig });
   }
-  // Wettpott (DECISIONS.md), dazu +100 für den Sprecher pro reingelegtem Spieler, höchstens 300.
+  // Doppelt oder nichts (DECISIONS.md), dazu +100 für den Sprecher pro reingelegtem Spieler, höchstens 300.
   const sprecherBonus =
     reingelegt.length > 0
       ? {
@@ -102,7 +102,7 @@ function aufloesen(z: GlaubstDuMirZustand): Schrittergebnis<GlaubstDuMirZustand>
           ),
         }
       : {};
-  const chips = addiere(wettpott(eintraege), sprecherBonus);
+  const chips = addiere(werteWetten(eintraege), sprecherBonus);
   const ergebnis: GlaubstDuMirErgebnis = {
     sprecher: r.sprecher,
     behauptung: r.behauptung,

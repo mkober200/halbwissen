@@ -31,15 +31,15 @@ describe('Wer von uns …? (SPEC 6.11)', () => {
     expect(chips).toEqual({ s1: 50, s2: 50, s4: 50 });
   });
 
-  it('teilt den Pott unter den richtigen Tipps nach Einsatz, zusätzlich zu den +50', () => {
+  it('zahlt richtige Tipps doppelt, zusätzlich zu den +50', () => {
     const { chips, zustand } = spieleRunde(werVonUns, start(), spieler, [
       abgabe('s1', 's2', 200),
       abgabe('s2', 's2', 150),
       abgabe('s3', 's1', 100),
       abgabe('s4', 's2', 0),
     ]);
-    // Pott: 100 von s3, verteilt 200 : 150, also 57 und 43 (Restchip an den größeren Bruchteil).
-    expect(chips).toEqual({ s1: 50 + 57, s2: 50 + 43, s3: -100, s4: 50 });
+    // s1 und s2 lagen richtig: +200 und +150. s3 verliert 100.
+    expect(chips).toEqual({ s1: 50 + 200, s2: 50 + 150, s3: -100, s4: 50 });
     expect(werVonUns.statistik(zustand)).toMatchObject({
       s1: { richtigerTipp: 1, einsatzSumme: 200 },
       s3: { einsatzSumme: 100 },

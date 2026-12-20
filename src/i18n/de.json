@@ -141,7 +141,7 @@
       "schritt1": "Frage lesen, Chips auf den Besten setzen.",
       "schritt2": "Deine Zahl geheim eingeben.",
       "schritt3": "Auflösung: Wer war am nächsten dran?",
-      "chips": "Beste Schätzung +150. Richtige Wetten teilen sich die Einsätze der falschen."
+      "chips": "Beste Schätzung +150. Wetten: richtig doppelt, falsch weg."
     },
     "werVonUns": {
       "name": "Wer von uns …?",
@@ -149,7 +149,7 @@
       "schritt1": "Frage lesen.",
       "schritt2": "Stimm geheim für jemanden und setz Chips auf deine Wahl.",
       "schritt3": "Wer die meisten Stimmen bekommt, liegt vorn.",
-      "chips": "Stimme für die Spitze +50. Richtige Wetten teilen sich die Einsätze der falschen."
+      "chips": "Stimme für die Spitze +50. Wetten: richtig doppelt, falsch weg."
     },
     "innereUhr": {
       "name": "Innere Uhr",
@@ -157,7 +157,7 @@
       "schritt1": "Zielzeit lesen, Chips auf den Genauesten setzen.",
       "schritt2": "Start tippen, die Uhr verschwindet.",
       "schritt3": "Stopp tippen, wenn die Zeit um ist.",
-      "chips": "Am nächsten dran +150. Richtige Wetten teilen sich die Einsätze der falschen."
+      "chips": "Am nächsten dran +150. Wetten: richtig doppelt, falsch weg."
     },
     "glaubstDuMir": {
       "name": "Glaubst du mir?",
@@ -165,7 +165,7 @@
       "schritt1": "Der Sprecher sieht geheim, ob eine Behauptung stimmt.",
       "schritt2": "Er sagt laut „Stimmt“ oder „Unsinn“, ehrlich oder gelogen.",
       "schritt3": "Alle anderen wetten: Glaubst du ihm?",
-      "chips": "Richtige Wetten teilen sich die Einsätze der falschen. Sprecher +100 pro Reingelegtem, höchstens 300."
+      "chips": "Wetten: richtig doppelt, falsch weg. Sprecher +100 pro Reingelegtem, höchstens 300."
     },
     "handAufsHerz": {
       "name": "Hand aufs Herz",
@@ -181,7 +181,7 @@
       "schritt1": "Thema lesen, Chips auf den setzen, der am meisten weiß.",
       "schritt2": "Geheim die Fragen beantworten, je 4 Antworten.",
       "schritt3": "Bei gleich vielen Treffern gewinnt, wer schneller war.",
-      "chips": "Pro richtiger Antwort +50, der Beste +100. Richtige Wetten teilen sich die Einsätze der falschen."
+      "chips": "Pro richtiger Antwort +50, der Beste +100. Wetten: richtig doppelt, falsch weg."
     },
     "kennstDuMich": {
       "name": "Kennst du mich?",
@@ -189,7 +189,7 @@
       "schritt1": "Einer wählt geheim, zum Beispiel Strand oder Berge.",
       "schritt2": "Alle anderen tippen geheim, was gewählt wurde, und setzen Chips.",
       "schritt3": "Auflösung: Wer lag richtig?",
-      "chips": "Richtige Tipps teilen sich die Einsätze der falschen. Wer gewählt hat: +50 pro richtigem Tipp, höchstens 300."
+      "chips": "Tipps: richtig doppelt, falsch weg. Wer gewählt hat: +50 pro richtigem Tipp, höchstens 300."
     },
     "finale": {
       "name": "Alles auf eine Karte",
@@ -270,7 +270,7 @@
     "chips": {
       "titel": "Chips und Einsätze",
       "p1": "Pro Wette setzt du mit einem Regler 0 bis 300 Chips, nie mehr, als du hast. Dein Chipstand fällt nie unter 0. Nur im Finale darfst du alles setzen.",
-      "p2": "Wetten kommen in einen Pott. Falsch getippt: Einsatz weg. Richtig getippt: Einsatz zurück und ein Anteil an den falschen Einsätzen, je mehr du gesetzt hast, desto mehr. Liegt niemand richtig, bekommt jeder seinen Einsatz zurück.",
+      "p2": "Doppelt oder nichts: Liegst du richtig, bekommst du deinen Einsatz doppelt zurück. Wer 250 Chips setzt, hat danach 250 mehr. Liegst du falsch, ist der Einsatz weg.",
       "p3": "Rettungsring: Wer zu Beginn einer Runde 0 Chips hat, bekommt 50 Chips."
     },
     "joker": {
@@ -415,7 +415,7 @@
   },
   "siegerwette": {
     "wieViel": "Wie viel setzt du?",
-    "regel": "Richtig: Anteil an den falschen Einsätzen, je nach deinem Einsatz. Falsch: Einsatz weg.",
+    "regel": "Richtig: Einsatz doppelt zurück. Falsch: Einsatz weg.",
     "erstName": "Tipp erst einen Namen an.",
     "setzen": "{{betrag}} Chips auf {{name}}",
     "ohne": "Ohne Wette weiter",
@@ -489,9 +489,5 @@
     "erkannt_one": "{{count}} hat {{name}} richtig eingeschätzt.",
     "erkannt_other": "{{count}} haben {{name}} richtig eingeschätzt.",
     "niemandErkannt": "Niemand hat {{name}} richtig eingeschätzt."
-  },
-  "pott": {
-    "keinVerlierer": "Niemand hat falsch gesetzt, also gibt es keinen Pott zu verteilen.",
-    "keinGewinner": "Niemand hat richtig gesetzt, darum bekommt jeder seinen Einsatz zurück."
   }
 }
