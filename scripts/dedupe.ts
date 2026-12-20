@@ -16,6 +16,7 @@ type Roh = {
   frage?: unknown;
   thema?: unknown;
   behauptung?: unknown;
+  ereignis?: unknown;
   fragen?: unknown;
 };
 
@@ -25,7 +26,7 @@ function textVon(eintrag: Roh): string {
   const fragen = Array.isArray(eintrag.fragen)
     ? eintrag.fragen.map((f: { frage?: unknown }) => f?.frage)
     : [];
-  return [eintrag.thema, eintrag.frage, eintrag.behauptung, ...fragen]
+  return [eintrag.thema, eintrag.frage, eintrag.behauptung, eintrag.ereignis, ...fragen]
     .filter((t) => typeof t === 'string')
     .join(' ');
 }

@@ -94,8 +94,12 @@ function aufloesen(z: InnereUhrZustand): Schrittergebnis<InnereUhrZustand> {
       gueltig[id] = abweichungen[id];
     }
   }
-  // Chips nach Platz, Gleichstand teilt (DECISIONS.md „Chips nach Platz: 100/75/50/20/20 %“).
-  const staffel = werteStaffel(gueltig, { sieger: BONUS.innereUhrBester, kleinerBesser: true });
+  // Chips nach Platz, Gleichstand teilt (DECISIONS.md „Chips nach Platz: nach Spielerzahl“).
+  const staffel = werteStaffel(gueltig, {
+    sieger: BONUS.innereUhrBester,
+    kleinerBesser: true,
+    spielerzahl: z.teilnehmer.length,
+  });
   const gewinner = staffel.erste;
   const bonus = staffel.bonus;
   const chips = addiere(bonus, werteSiegerwetten(z.wetten, gewinner));

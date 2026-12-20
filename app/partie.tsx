@@ -2,15 +2,7 @@ import { router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Icon } from 'phosphor-react-native';
-import {
-  BackHandler,
-  Modal,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  useWindowDimensions,
-  View,
-} from 'react-native';
+import { BackHandler, Modal, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { doppelterEinsatz, halbierteZeit } from '@/engine/joker';
@@ -68,6 +60,7 @@ import {
   useBandMasse,
 } from '@/ui/Kopfband';
 import { Schrift } from '@/ui/Schrift';
+import { Scrollflaeche } from '@/ui/Scrollflaeche';
 import { SYMBOL_GEWICHT, spielSymbol, symbol } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
 import {
@@ -357,16 +350,15 @@ function Rahmen({
               {children}
             </View>
           ) : (
-            <ScrollView
+            <Scrollflaeche
               contentContainerStyle={[
                 styles.inhalt,
                 { paddingTop: masse.abstand, paddingBottom: abstand.s + rand.bottom },
               ]}
-              keyboardShouldPersistTaps="handled"
             >
               {bogen}
               {children}
-            </ScrollView>
+            </Scrollflaeche>
           )}
         </View>
       </BandVollProvider>

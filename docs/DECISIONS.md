@@ -1250,3 +1250,67 @@ Format pro Eintrag:
 - **Betrifft:** SPEC 16 (Design), Spielkarte, Banner für bekannte Spiele, Auslosungs-Walze
 - **Entscheidung:** Passt ein langes Wort eines Spielnamens nicht in die Zeile, wird es an einer sinnvollen Stelle mit Bindestrich getrennt, zum Beispiel „Buchstaben-“ und „salat“. Es steht nie ein einzelner Buchstabe oder ein kurzer Rest allein in der nächsten Zeile. Die Trennstellen stehen an einer Stelle (`src/ui/trennung.ts`) und gelten für Spielkarte, Banner und Walze. Ein Test verlangt für jedes Wort mit mehr als 9 Zeichen in einem Spielnamen eine Trennstelle, damit auch neue Spiele sie bekommen. Der vorgelesene Name bleibt ungetrennt.
 - **Begründung:** Wunsch des Nutzers: Ein Spielname soll nie so umbrechen, dass „Buchstabensala“ und „t“ entsteht; lieber mit Bindestrich trennen. Weiche Trennzeichen beachtet Android nicht zuverlässig, deshalb wird die Trennung selbst gesetzt.
+
+## 2026-12-20 · Chips nach Platz: nach Spielerzahl, nur in Skill-Spielen
+
+- **Betrifft:** ersetzt „Chips nach Platz: 100/75/50/20/20 %“; Wertung von Schätz & Wette, Innere Uhr, Fachgebiet, Höher oder tiefer, Chipturm, Ruhige Hand, Merk dir das, Buchstabensalat; Anleitung „Chips und Einsätze“ und „Merk dir das und Buchstabensalat“; Spielkarten
+- **Entscheidung:** Chips nach Platz gibt es nur noch in Innere Uhr, Höher oder tiefer, Chipturm, Ruhige Hand, Merk dir das und Buchstabensalat. Wie viele Plätze etwas bekommen, hängt von der Spielerzahl der Runde ab (`STAFFEL` in `src/engine/scoring.ts`, `anteile` in `src/engine/staffel.ts`), auf 5 gerundet:
+  - 3 bis 4 Spieler: Platz 1 100 %, Platz 2 50 %.
+  - 5 bis 7 Spieler: 100 %, 60 %, 30 %.
+  - 8 bis 12 Spieler: 100 %, 75 %, 50 %, 20 %, 20 %.
+  - Beispiele: Siegerbonus 150 bei 4 Spielern 150/75, bei 6 Spielern 150/90/45, bei 8 Spielern 150/115/75/30/30. Höher oder tiefer (300) bei 5 Spielern 300/180/90.
+  - Wer falsch liegt, bekommt nichts, auch wenn er auf Platz 2 oder 3 landet: Turm 0, Serie 0, 0 s im Ziel bekommen keinen Platz. Bei Merk dir das und Buchstabensalat bekommt keine Chips, wer eine der 3 Aufgaben nicht geschafft hat (er behält seinen Platz in der Liste).
+  - Schätz & Wette und Fachgebiet: wieder nur der Beste (+150 bzw. +100, Fachgebiet dazu +50 pro richtiger Antwort), weil dort schon jede Frage oder Antwort zählt.
+  - Gleichstand: Gleiche teilen den Bonus ihres Platzes (abgerundet auf 5), auch dort, wo nur der Beste etwas bekommt. Wetten auf einen der Gleichen an der Spitze: Einsatz zurück. Ausnahme „Antwort klauen“ wie bisher. Wer von uns …? bleibt bei „Kein Bonus“.
+  - Spielkarte „Schätz & Wette“:
+    - Prinzip: Wette, wer am nächsten dran ist, und schätz dann selbst.
+    - 1. Frage lesen, Chips auf den Besten setzen. 2. Deine Zahl geheim eingeben. 3. Auflösung: Wer war am nächsten dran?
+    - Chips: Beste Schätzung +150. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Innere Uhr“:
+    - Prinzip: Stopp genau nach der genannten Zeit, ohne Uhr.
+    - 1. Zielzeit lesen, Chips darauf setzen, dass du am genauesten stoppst. 2. Start tippen, die Uhr verschwindet. 3. Stopp tippen, wenn die Zeit um ist.
+    - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wette nur auf dich selbst: richtig doppelt, falsch weg.
+  - Spielkarte „Fachgebiet“:
+    - Prinzip: Wer kennt sich mit dem Thema am besten aus?
+    - 1. Thema lesen, Chips auf den setzen, der am meisten weiß. 2. Geheim die Fragen beantworten, je 4 Antworten. 3. Wer am meisten richtig hat, liegt vorn. Gleichstand teilt die Chips.
+    - Chips: Pro richtiger Antwort +50, der Beste +100. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Höher oder tiefer“:
+    - Prinzip: Was ist größer? Wer falsch tippt, fliegt raus.
+    - 1. Chips auf den setzen, der die längste Serie schafft. 2. Einer nach dem anderen: Tipp, welches von zwei Dingen mehr hat. 3. Jeder Vergleich wird schwerer, falsch beendet deine Serie.
+    - Chips: Platz 1 +300, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Chipturm“:
+    - Prinzip: Stapel die Chips so hoch wie möglich.
+    - 1. Chips auf den setzen, der am höchsten baut. 2. Ein Chip gleitet hin und her. Tipp, um ihn auf deinen Turm fallen zu lassen. 3. Was übersteht, fällt ab. 3× perfekt macht ihn breiter, je höher, desto schneller.
+    - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Buchstabensalat“:
+    - Prinzip: Ordne die Buchstaben zum richtigen Wort.
+    - 1. Chips auf den setzen, der am schnellsten ist. 2. Gemischte Buchstaben in der richtigen Reihenfolge antippen. 3. 3 Wörter hintereinander, die Zeiten zählen zusammen.
+    - Chips: Platz 1 +100, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Ruhige Hand“:
+    - Prinzip: Halte den Chip im Ziel, nur durch Neigen.
+    - 1. Chips auf den setzen, der am längsten im Ziel bleibt. 2. Handy flach halten und durch Neigen den Chip im wandernden Ziel halten. 3. Jeder hat 10 Sekunden. Wer am längsten drin bleibt, gewinnt.
+    - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Merk dir das“:
+    - Prinzip: Merk dir die Dinge und finde, was sich geändert hat.
+    - 1. Chips auf den setzen, der am schnellsten ist. 2. Symbole ansehen (erst 8, dann 12, dann 16), dann ändert sich das Bild. 3. Unten aus 4 tippen, was fehlt oder neu ist. 3-mal, die Zeiten zählen zusammen.
+    - Chips: Platz 1 +100, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg.
+- **Begründung:** Wunsch des Nutzers: Staffel nicht überall, sondern nur, wo es Sinn ergibt, abhängig von der Spielerzahl, und wer falsch liegt, bekommt nichts. Er hat den Vorschlag „Nach Spielerzahl, nur Skill“ auf der Karte gewählt.
+
+## 2026-12-20 · Merk dir das: 8, 12, 16 Symbole; Lösungen nach Zeitablauf
+
+- **Betrifft:** „Merk dir das und Buchstabensalat: 3 Aufgaben, Gesamtzeit, Wetten“
+- **Entscheidung:**
+  - Merk dir das: Jede der 3 Aufgaben hat 4 Symbole mehr: 8, dann 12, dann 16 (`MERK_DIR_DAS.symbole`). Unten stehen weiter immer 4 Möglichkeiten.
+  - Merk dir das: Läuft die Zeit ab oder ist der zweite Tipp falsch, leuchtet die Lösung 1,8 s grün auf („Zeit um! Grün ist die Lösung.“), dann geht es weiter.
+  - Buchstabensalat: Läuft die Zeit ab, fliegen die richtigen Steine einer nach dem anderen in die Felder („Zeit um! Das wäre die Lösung gewesen.“), danach steht das Wort noch 1,6 s.
+  - Buchstabensalat: Buchstaben nutzen die volle Breite ihres Felds, damit schmale wie „I“ nie abgeschnitten werden.
+- **Begründung:** Wünsche des Nutzers vom 20.12. abends.
+
+## 2026-12-20 · Ruhige Hand: größeres Feld, Markenchip; Regler sofort ziehen
+
+- **Betrifft:** „Ruhige Hand: Ablauf und Sonderfälle“, Einsatz-Regler
+- **Entscheidung:**
+  - Ruhige Hand: Das Feld nutzt die freie Höhe des Bildschirms (höchstens anderthalbmal so hoch wie breit). Der Chip ist größer und ist das Markenzeichen mit dem Schriftzug HALBWISSEN wie auf dem Startbildschirm; das Ziel wächst mit. Die Siegerwette vor dem Spiel bleibt.
+  - Spielbildschirme scrollen nur noch, wenn der Inhalt nicht auf den Bildschirm passt. Solange der Finger auf dem Einsatz-Regler oder dem Ruhige-Hand-Feld liegt, scrollt gar nichts. So lässt sich der Regler auf dem iPhone sofort ziehen, ohne erst den Finger stillzuhalten.
+  - Der Regler-Klick hat mehrere Abspieler, damit jeder Schritt beim Ziehen sofort klickt und nicht erst am Ende.
+- **Begründung:** Wünsche des Nutzers vom 20.12. abends. Auf dem Gerät noch nicht geprüft.

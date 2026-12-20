@@ -101,7 +101,7 @@ function aufloesen(z: FachgebietZustand): Schrittergebnis<FachgebietZustand> {
   }
   // Alle mit den meisten Treffern sind vorn. Die Zeit entscheidet nicht mehr: Bei Gleichstand
   // gibt es keinen Besten und keinen Bonus (DECISIONS.md „Gleichstand an der Spitze: kein Sieger“).
-  // Platzbonus nach Treffern (DECISIONS.md „Chips nach Platz: 100/75/50/20/20 %“), dazu +50
+  // Nur der Beste bekommt den Bonus (DECISIONS.md „Chips nach Platz: nach Spielerzahl“), dazu +50
   // pro richtiger Antwort. Wer nichts richtig hat, bekommt keinen Platz.
   const mitTreffern = Object.fromEntries(Object.entries(treffer).filter(([, n]) => n > 0));
   const staffel = werteStaffel(mitTreffern, {

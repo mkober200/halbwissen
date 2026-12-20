@@ -85,9 +85,8 @@ export type MerkDirDasAktion =
     }
   | { typ: 'wette'; spieler: SpielerId; auf: SpielerId | null; einsatz: number };
 
-/** Eine Aufgabe aus dem Symbol-Set ziehen. */
-export function neueAufgabe(variante: Variante, zufall: Zufall): Aufgabe {
-  const n = MERK_DIR_DAS.symbole;
+/** Eine Aufgabe mit `n` Symbolen aus dem Symbol-Set ziehen. */
+export function neueAufgabe(variante: Variante, zufall: Zufall, n: number): Aufgabe {
   const gezogen = zufall.mischen(SYMBOLE.map((s) => s.id)).slice(0, n + 1);
   const vorher = gezogen.slice(0, n);
   const weg = vorher[zufall.ganz(n)]!;
@@ -152,7 +151,11 @@ function aufloesen(z: MerkDirDasZustand): Schrittergebnis<MerkDirDasZustand> {
   const zeiten = Object.fromEntries(
     z.teilnehmer.map((id) => [id, gesamtzeit(z.antworten[id] ?? [])]),
   );
-  const w = werteZeitrennen(zeiten);
+  // Wer eine Aufgabe nicht geschafft hat, bekommt keine Chips (Wunsch des Nutzers).
+  const fehlgeschlagen = z.teilnehmer.filter((id) =>
+    (z.antworten[id] ?? []).some((a) => !a.richtig),
+  );
+  const w = werteZeitrennen(zeiten, fehlgeschlagen);
   const chips = addiere(w.bonus, werteSiegerwetten(z.wetten, w.erste));
   const ergebnis = { zeiten, erste: w.erste, platz: w.platz, chips };
   return { zustand: { ...z, schritt: 'aufloesung', ergebnis }, chips };
@@ -190,11 +193,16 @@ export const merkDirDas: Minispiel<MerkDirDasZustand, MerkDirDasAktion> = {
     const varianten = Array.from({ length: ZEITRENNEN.aufgaben }, (): Variante =>
       zufall.zahl() < 0.5 ? 'neu' : 'fehlt',
     );
-    const gemeinsam = kontext.modus === 'lobby' ? varianten.map((v) => neueAufgabe(v, zufall)) : [];
+    const gemeinsam =
+      kontext.modus === 'lobby'
+        ? varianten.map((v, i) => neueAufgabe(v, zufall, MERK_DIR_DAS.symbole[i] ?? 16))
+        : [];
     const aufgaben = Object.fromEntries(
       teilnehmer.map((id) => [
         id,
-        kontext.modus === 'lobby' ? gemeinsam : varianten.map((v) => neueAufgabe(v, zufall)),
+        kontext.modus === 'lobby'
+          ? gemeinsam
+          : varianten.map((v, i) => neueAufgabe(v, zufall, MERK_DIR_DAS.symbole[i] ?? 16)),
       ]),
     );
     return {

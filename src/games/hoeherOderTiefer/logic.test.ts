@@ -123,7 +123,7 @@ describe('Höher oder tiefer (SPEC 6.3)', () => {
     expect(hot.reduce(zustand, richtig('s2'), kontext(spielerListe(3))).ok).toBe(false);
   });
 
-  it('nacheinander: einer spielt seine Serie bis falsch, dann der Nächste; Plätze +300, +225, +150', () => {
+  it('nacheinander: einer spielt seine Serie bis falsch, dann der Nächste; 3 Spieler: Plätze +300, +150', () => {
     const spieler = spielerListe(3);
     const { zustand, chips } = spieleRunde(hot, start(), spieler, [
       wette('s1', 's3', 100),
@@ -145,8 +145,8 @@ describe('Höher oder tiefer (SPEC 6.3)', () => {
     expect(zustand.ergebnis).toMatchObject({ gewinner: ['s3'], zweite: ['s1'] });
     expect(chips).toEqual({
       s3: BONUS.hoeherTieferLetzter,
-      s1: 225 + 100,
-      s2: 150 - 200,
+      s1: 150 + 100,
+      s2: -200,
     });
     expect(hot.fertig(ok(hot.reduce(zustand, weiter, kontext(spieler))).zustand)).toBe(true);
   });
@@ -234,8 +234,8 @@ describe('Höher oder tiefer (SPEC 6.3)', () => {
     expect(ende.drin).toEqual(['s3']);
     const { chips: bonus } = spieleRunde(hot, ende, spieler, [weiter]);
     expect(chips).toEqual({});
-    // Gemeinsam ausgeschieden: beide teilen sich Platz 2 (+225, je 110 auf 5 abgerundet).
-    expect(bonus).toEqual({ s3: 300, s1: 110, s2: 110 });
+    // Gemeinsam ausgeschieden: beide teilen sich Platz 2 (bei 3 Spielern +150, je 75).
+    expect(bonus).toEqual({ s3: 300, s1: 75, s2: 75 });
   });
 
   it('Lobby: höchstens 10 Vergleiche', () => {
@@ -294,7 +294,7 @@ describe('Höher oder tiefer (SPEC 6.3)', () => {
     const nach = hot.spielerEntfernt(zustand, 's3', kontext(spieler));
     expect(nach.zustand.schritt).toBe('aufloesung');
     expect(nach.zustand.ergebnis).toMatchObject({ gewinner: ['s2'], zweite: ['s1'] });
-    expect(nach.chips).toEqual({ s2: 300, s1: 225 });
+    expect(nach.chips).toEqual({ s2: 300, s1: 150 });
   });
 
   it('verrät die Werte erst nach dem Vergleich', () => {

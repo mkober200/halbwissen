@@ -9,9 +9,18 @@ import type { SpielerId } from './typen';
 
 export type Zeitwertung = Staffelwertung;
 
-export function werteZeitrennen(zeiten: Readonly<Record<SpielerId, number | null>>): Zeitwertung {
+/** `fehlgeschlagen`: hat mindestens eine Aufgabe nicht geschafft, bekommt keine Chips. */
+export function werteZeitrennen(
+  zeiten: Readonly<Record<SpielerId, number | null>>,
+  fehlgeschlagen: readonly SpielerId[] = [],
+): Zeitwertung {
   const mitZeit = Object.fromEntries(
     Object.entries(zeiten).filter((e): e is [SpielerId, number] => e[1] !== null),
   );
-  return werteStaffel(mitZeit, { sieger: ZEITRENNEN.sieger, kleinerBesser: true });
+  return werteStaffel(mitZeit, {
+    sieger: ZEITRENNEN.sieger,
+    kleinerBesser: true,
+    spielerzahl: Object.keys(zeiten).length,
+    ohneBonus: fehlgeschlagen,
+  });
 }

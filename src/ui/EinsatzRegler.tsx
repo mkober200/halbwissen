@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { type LayoutChangeEvent, PanResponder, StyleSheet, View } from 'react-native';
 
+import { useScrollSperre } from './Scrollflaeche';
 import { useTheme } from './theme';
 import { formatiereZahl } from './zahlen';
 import { useKlang } from './klang';
@@ -58,6 +59,7 @@ export function EinsatzRegler({
   // nicht, wenn der Finger über den Griff oder aus dem Regler rutscht.
   const klang = useKlang();
   const haptik = useHaptik();
+  const sperre = useScrollSperre();
   // Bei jedem neuen Wert ein leises Klicken und ein ganz leichtes Ticken (Wunsch des Nutzers),
   // höchstens alle 35 ms, damit schnelles Ziehen nicht rattert.
   const rueckmeldung = (neu: number) => {
@@ -80,9 +82,10 @@ export function EinsatzRegler({
     zuletztGeklickt: 0,
     klang,
     haptik,
+    sperre,
   });
   useEffect(() => {
-    Object.assign(stand.current, { breite, max, onAendern, festerSchritt, klang, haptik });
+    Object.assign(stand.current, { breite, max, onAendern, festerSchritt, klang, haptik, sperre });
   });
   // Der Ref wird nur in den Gesten-Handlern gelesen, nie beim Zeichnen.
   // eslint-disable-next-line react-hooks/refs
@@ -100,10 +103,13 @@ export function EinsatzRegler({
       onMoveShouldSetPanResponder: () => true,
       onMoveShouldSetPanResponderCapture: () => true,
       onPanResponderGrant: (e) => {
+        stand.current.sperre(true);
         stand.current.startX = e.nativeEvent.locationX;
         setze(stand.current.startX);
       },
       onPanResponderMove: (_, g) => setze(stand.current.startX + g.dx),
+      onPanResponderRelease: () => stand.current.sperre(false),
+      onPanResponderTerminate: () => stand.current.sperre(false),
       onPanResponderTerminationRequest: () => false,
       onShouldBlockNativeResponder: () => true,
     }).panHandlers;

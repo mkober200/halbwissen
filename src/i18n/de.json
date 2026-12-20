@@ -186,7 +186,7 @@
       "schritt1": "Frage lesen, Chips auf den Besten setzen.",
       "schritt2": "Deine Zahl geheim eingeben.",
       "schritt3": "Auflösung: Wer war am nächsten dran?",
-      "chips": "Pro Frage nach Platz +150/115/75/30/30. Wetten: richtig doppelt, falsch weg."
+      "chips": "Beste Schätzung +150. Wetten: richtig doppelt, falsch weg."
     },
     "werVonUns": {
       "name": "Wer von uns …?",
@@ -202,7 +202,7 @@
       "schritt1": "Zielzeit lesen, Chips darauf setzen, dass du am genauesten stoppst.",
       "schritt2": "Start tippen, die Uhr verschwindet.",
       "schritt3": "Stopp tippen, wenn die Zeit um ist.",
-      "chips": "Nach Platz +150/115/75/30/30. Wette nur auf dich selbst: richtig doppelt, falsch weg."
+      "chips": "Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wette nur auf dich selbst: richtig doppelt, falsch weg."
     },
     "glaubstDuMir": {
       "name": "Glaubst du mir?",
@@ -226,7 +226,7 @@
       "schritt1": "Thema lesen, Chips auf den setzen, der am meisten weiß.",
       "schritt2": "Geheim die Fragen beantworten, je 4 Antworten.",
       "schritt3": "Wer am meisten richtig hat, liegt vorn. Gleichstand teilt die Chips.",
-      "chips": "Pro richtiger Antwort +50, dazu nach Platz +100/75/50/20/20. Wetten: richtig doppelt, falsch weg."
+      "chips": "Pro richtiger Antwort +50, der Beste +100. Wetten: richtig doppelt, falsch weg."
     },
     "kennstDuMich": {
       "name": "Kennst du mich?",
@@ -242,7 +242,7 @@
       "schritt1": "Chips auf den setzen, der die längste Serie schafft.",
       "schritt2": "Einer nach dem anderen: Tipp, welches von zwei Dingen mehr hat.",
       "schritt3": "Jeder Vergleich wird schwerer, falsch beendet deine Serie.",
-      "chips": "Nach Platz +300/225/150/60/60. Wetten: richtig doppelt, falsch weg."
+      "chips": "Platz 1 +300, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg."
     },
     "wundertuete": {
       "name": "Wundertüte",
@@ -258,7 +258,7 @@
       "schritt1": "Chips auf den setzen, der am höchsten baut.",
       "schritt2": "Ein Chip gleitet hin und her. Tipp, um ihn auf deinen Turm fallen zu lassen.",
       "schritt3": "Was übersteht, fällt ab. 3× perfekt macht ihn breiter, je höher, desto schneller.",
-      "chips": "Nach Platz +150/115/75/30/30. Wetten: richtig doppelt, falsch weg."
+      "chips": "Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg."
     },
     "reaktion": {
       "name": "Reaktion",
@@ -274,7 +274,7 @@
       "schritt1": "Chips auf den setzen, der am schnellsten ist.",
       "schritt2": "Gemischte Buchstaben in der richtigen Reihenfolge antippen.",
       "schritt3": "3 Wörter hintereinander, die Zeiten zählen zusammen.",
-      "chips": "Nach Gesamtzeit +100, +75, +50, +20, +20. Wetten: richtig doppelt, falsch weg."
+      "chips": "Platz 1 +100, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg."
     },
     "ruhigeHand": {
       "name": "Ruhige Hand",
@@ -282,15 +282,15 @@
       "schritt1": "Chips auf den setzen, der am längsten im Ziel bleibt.",
       "schritt2": "Handy flach halten und durch Neigen den Chip im wandernden Ziel halten.",
       "schritt3": "Jeder hat 10 Sekunden. Wer am längsten drin bleibt, gewinnt.",
-      "chips": "Nach Platz +150/115/75/30/30. Wetten: richtig doppelt, falsch weg."
+      "chips": "Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg."
     },
     "merkDirDas": {
       "name": "Merk dir das",
       "prinzip": "Merk dir die Dinge und finde, was sich geändert hat.",
       "schritt1": "Chips auf den setzen, der am schnellsten ist.",
-      "schritt2": "16 Symbole ansehen, dann ändert sich das Bild.",
+      "schritt2": "Symbole ansehen (erst 8, dann 12, dann 16), dann ändert sich das Bild.",
       "schritt3": "Unten aus 4 tippen, was fehlt oder neu ist. 3-mal, die Zeiten zählen zusammen.",
-      "chips": "Nach Gesamtzeit +100, +75, +50, +20, +20. Wetten: richtig doppelt, falsch weg."
+      "chips": "Platz 1 +100, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg."
     },
     "finale": {
       "name": "Alles auf eine Karte",
@@ -359,7 +359,7 @@
       "p1": "Pro Wette setzt du mit einem Regler 0 bis 300 Chips, nie mehr, als du hast. Dein Chipstand fällt nie unter 0. Nur im Finale darfst du alles setzen.",
       "p2": "Doppelt oder nichts: Liegst du richtig, bekommst du deinen Einsatz doppelt zurück. Wer 250 Chips setzt, hat danach 250 mehr. Liegst du falsch, ist der Einsatz weg.",
       "p3": "Rettungsring: Wer zu Beginn einer Runde 0 Chips hat, bekommt 50 Chips.",
-      "p4": "Chips nach Platz: In Spielen mit Rangfolge bekommen die ersten fünf Plätze 100 %, 75 %, 50 %, 20 % und 20 % des Siegerbonus. Bei 150 sind das 150, 115, 75, 30 und 30 Chips. Liegen mehrere gleichauf, teilen sie sich die Chips ihres Platzes: Zwei Erste bei 150 bekommen je 75.",
+      "p4": "Chips nach Platz gibt es in Innere Uhr, Höher oder tiefer, Chipturm, Ruhige Hand, Merk dir das und Buchstabensalat. Bei 3 bis 4 Spielern: Platz 1 bekommt den vollen Bonus, Platz 2 die Hälfte. Bei 5 bis 7 Spielern: Platz 1, 2 und 3 bekommen 100 %, 60 % und 30 %. Ab 8 Spielern: Platz 1 bis 5 bekommen 100 %, 75 %, 50 %, 20 % und 20 %. Bei 100 Chips Bonus und 8 Spielern also 1. +100, 2. +75, 3. +50, 4. und 5. je +20. Wer falsch liegt oder nichts schafft, bekommt nichts. In allen anderen Spielen bekommt nur der Beste den Bonus. Liegen mehrere gleichauf, teilen sie sich die Chips ihres Platzes.",
       "p5": "Gleichstand an der Spitze: Hast du auf einen der Gleichen gesetzt, bekommst du deinen Einsatz zurück. Hast du auf jemand anderen gesetzt, ist der Einsatz weg. Bei „Wer von uns …?“ gibt es bei Gleichstand an der Spitze keinen Bonus für Tipps."
     },
     "joker": {
@@ -375,8 +375,8 @@
     "zeitrennen": {
       "titel": "Merk dir das und Buchstabensalat",
       "p1": "Vorher wettet jeder geheim, wer am schnellsten ist. Dann spielt jeder 3 Aufgaben hintereinander, erst danach geht das Handy weiter. Die drei Zeiten werden zusammengezählt.",
-      "p2": "Chips nach Gesamtzeit: Platz 1 +100, Platz 2 +75, Platz 3 +50, Platz 4 und 5 je +20. Sind zwei gleich schnell, teilen sie sich den Bonus ihres Platzes, zwei Erste bekommen also je +50.",
-      "p3": "Merk dir das: 8 Sekunden lang 16 Symbole ansehen. Dann fehlt eines oder eines ist neu. Unten stehen 4 Symbole, du hast 15 Sekunden, um das richtige anzutippen. Ein falscher Tipp kostet 5 Strafsekunden, dann tippst du weiter. Beim zweiten falschen Tipp ist die Aufgabe verloren. Verloren oder zu spät zählt genau 15 Sekunden.",
+      "p2": "Chips nach Gesamtzeit: Bei 3 bis 4 Spielern 1. +100 und 2. +50. Bei 5 bis 7 Spielern 1. +100, 2. +60, 3. +30. Ab 8 Spielern 1. +100, 2. +75, 3. +50, 4. und 5. je +20. Wer eine Aufgabe nicht geschafft hat, bekommt keine Chips. Sind zwei gleich schnell, teilen sie sich den Bonus ihres Platzes, zwei Erste bekommen also je +50.",
+      "p3": "Merk dir das: 8 Sekunden lang Symbole ansehen, in der ersten Aufgabe 8, dann 12, dann 16. Dann fehlt eines oder eines ist neu. Unten stehen 4 Symbole, du hast 15 Sekunden, um das richtige anzutippen. Ein falscher Tipp kostet 5 Strafsekunden, dann tippst du weiter. Beim zweiten falschen Tipp ist die Aufgabe verloren. Verloren oder zu spät zählt genau 15 Sekunden.",
       "p4": "Buchstabensalat: 3 Wörter mit 4, 5 und 6 Buchstaben. Tipp die gemischten Buchstaben in der richtigen Reihenfolge an. Pro Wort hast du 30 Sekunden und darfst so oft neu legen, wie du willst. Jedes echte Wort aus allen Buchstaben zählt. Nicht geschafft zählt 30 Sekunden."
     },
     "ende": {
@@ -692,6 +692,7 @@
     "gelegt": "Gelegt: {{wort}}",
     "richtig": "Richtig!",
     "keinWort": "Kein Wort. Noch mal!",
+    "zeitUm": "Zeit um! Das wäre die Lösung gewesen.",
     "zurueck": "Zurück",
     "schnellste": "Am schnellsten: {{namen}}",
     "keiner": "Niemand war am schnellsten.",
@@ -705,7 +706,7 @@
     "bereit": "Gib das Handy {{name}}.",
     "bereitText": "Halte das Handy flach vor dich. Durch Neigen rollt der Chip. Ein Ziel wandert langsam über den Tisch: Halte den Chip 10 Sekunden lang so gut es geht darin. Nach dem Start zählt 3, 2, 1 herunter.",
     "ohneSensor": "Dieses Gerät hat keinen Bewegungssensor. Zieh den Chip stattdessen mit dem Finger.",
-    "chips": "Nach Platz +150/115/75/30/30.",
+    "chips": "Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze.",
     "los": "Los, {{name}}!",
     "imZiel": "{{sekunden}} s im Ziel",
     "rest": "noch {{sekunden}} s",
@@ -722,8 +723,8 @@
     "wetteFrage": "Wer ist am schnellsten?",
     "setzenMit": "{{betrag}} Chips auf {{name}}",
     "setzenOhne": "Ohne Wette weiter",
-    "bereitNeu": "Du siehst 8 Sekunden lang 16 Symbole. Danach ist eines ausgetauscht. Tipp unten auf das neue.",
-    "bereitFehlt": "Du siehst 8 Sekunden lang 16 Symbole. Danach fehlt eines. Tipp unten auf das fehlende.",
+    "bereitNeu": "Du siehst 8 Sekunden lang {{anzahl}} Symbole. Danach ist eines ausgetauscht. Tipp unten auf das neue.",
+    "bereitFehlt": "Du siehst 8 Sekunden lang {{anzahl}} Symbole. Danach fehlt eines. Tipp unten auf das fehlende.",
     "aufgabe": "Aufgabe {{nummer}} von {{anzahl}}",
     "gesamt": "3 Aufgaben hintereinander, die Zeiten werden zusammengezählt. Ein falscher Tipp kostet 5 Strafsekunden, dann tippst du weiter. Beim zweiten falschen ist die Aufgabe verloren. Verloren oder zu spät zählt genau 15 Sekunden.",
     "los": "Los, {{name}}!",
@@ -738,7 +739,8 @@
     "keiner": "Niemand hat es richtig.",
     "gesamtZeit": "{{sekunden}} s gesamt, {{richtig}} von {{anzahl}} richtig",
     "nichtsRichtig": "nichts richtig",
-    "strafe": "Falsch! 5 Strafsekunden. Noch ein Versuch."
+    "strafe": "Falsch! 5 Strafsekunden. Noch ein Versuch.",
+    "zeitUm": "Zeit um! Grün ist die Lösung."
   },
   "zeitrennen": {
     "platz": "Platz {{platz}}",

@@ -1,6 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import {
+  Animated,
+  Easing,
+  type LayoutChangeEvent,
+  type LayoutRectangle,
+  Pressable,
+  StyleSheet,
+  View,
+} from 'react-native';
 
 import { BUCHSTABENSALAT, ZEITRENNEN } from '@/engine/scoring';
 import type { SpielerId } from '@/engine/typen';
@@ -49,6 +57,33 @@ type Props = RundenProps<BuchstabensalatZustand, BuchstabensalatAktion>;
 
 /** So lange bleibt ein falsches Wort stehen, dann sind die Steine wieder frei. */
 const FALSCH_MS = 900;
+/** Auflösung nach Zeitablauf: Abstand zwischen zwei fliegenden Buchstaben, Flugdauer, Pause danach. */
+const FLUG_ABSTAND_MS = 260;
+const FLUG_MS = 480;
+const LOESUNG_STEHT_MS = 1600;
+
+type Flieger = {
+  weg: {
+    stein: LayoutRectangle;
+    von: { x: number; y: number };
+    dx: number;
+    dy: number;
+    faktor: number;
+  } | null;
+  wert: Animated.Value;
+};
+
+/**
+ * Welcher Stein in welches Feld fliegt, damit die Lösung entsteht: Buchstabe für Buchstabe der
+ * erste noch freie Stein mit diesem Buchstaben.
+ */
+export function flugPlan(steine: readonly string[], wort: string): number[] {
+  const frei = steine.map((_, i) => i);
+  return [...wort].map((b) => {
+    const i = frei.findIndex((j) => steine[j] === b);
+    return i < 0 ? -1 : frei.splice(i, 1)[0]!;
+  });
+}
 
 const jetzt = (): number =>
   typeof performance !== 'undefined' && typeof performance.now === 'function'
@@ -118,6 +153,16 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
   // Indizes der angetippten Steine, in Reihenfolge.
   const [gelegt, setGelegt] = useState<number[]>([]);
   const [ergebnis, setErgebnis] = useState<'richtig' | 'falsch' | null>(null);
+  // Zeit abgelaufen: Die Lösung fliegt Buchstabe für Buchstabe in die Felder (Wunsch des Nutzers).
+  const [aufloesen, setAufloesen] = useState(false);
+  const [angekommen, setAngekommen] = useState(0);
+  const [flieger, setFlieger] = useState<Flieger[]>([]);
+  const lage = useRef({
+    reihe: null as LayoutRectangle | null,
+    felder: [] as (LayoutRectangle | undefined)[],
+    steineBox: null as LayoutRectangle | null,
+    steine: [] as (LayoutRectangle | undefined)[],
+  });
   const aufgabe = aktuelleAufgabe(z, wer);
   const nummer = wortNummer(z, wer);
 
@@ -144,6 +189,59 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
   if (!aufgabe) return null;
   const s = spielerMitId(spieler, wer);
   const steine = aufgabe.steine;
+  const plan = flugPlan(steine, aufgabe.wort);
+
+  const loesungZeigen = () => {
+    if (zeit.current) clearTimeout(zeit.current);
+    setErgebnis(null);
+    setGelegt([]);
+    setAufloesen(true);
+    setAngekommen(0);
+    haptik('fehler');
+    const neu = plan.map((_, k) => ({ weg: weg(k), wert: new Animated.Value(0) }));
+    setFlieger(neu);
+    Animated.stagger(
+      FLUG_ABSTAND_MS,
+      neu.map(({ wert }) =>
+        Animated.timing(wert, {
+          toValue: 1,
+          duration: FLUG_MS,
+          easing: Easing.out(Easing.back(1.2)),
+          useNativeDriver: true,
+        }),
+      ),
+    ).start();
+    plan.forEach((_, k) => {
+      setTimeout(() => setAngekommen((n) => Math.max(n, k + 1)), k * FLUG_ABSTAND_MS + FLUG_MS);
+    });
+    zeit.current = setTimeout(
+      () => senden({ typ: 'zeitAbgelaufen', spieler: wer }),
+      (plan.length - 1) * FLUG_ABSTAND_MS + FLUG_MS + LOESUNG_STEHT_MS,
+    );
+  };
+
+  /** Der Weg eines Steins in sein Feld, relativ zum Zug-Bereich. */
+  const weg = (k: number) => {
+    const l = lage.current;
+    const stein = l.steine[plan[k] ?? -1];
+    const feld = l.felder[k];
+    if (!l.reihe || !l.steineBox || !stein || !feld) return null;
+    const von = {
+      x: l.steineBox.x + stein.x + stein.width / 2,
+      y: l.steineBox.y + stein.y + stein.height / 2,
+    };
+    const nach = {
+      x: l.reihe.x + feld.x + feld.width / 2,
+      y: l.reihe.y + feld.y + feld.height / 2,
+    };
+    return {
+      stein,
+      von,
+      dx: nach.x - von.x,
+      dy: nach.y - von.y,
+      faktor: feld.height / stein.height,
+    };
+  };
 
   if (!gestartet) {
     return (
@@ -175,7 +273,7 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
   }
 
   const tippen = (index: number) => {
-    if (ergebnis || pausiert || gelegt.includes(index)) return;
+    if (ergebnis || aufloesen || pausiert || gelegt.includes(index)) return;
     haptik('tipp');
     const neu = [...gelegt, index];
     setGelegt(neu);
@@ -218,8 +316,8 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
           </Schrift>
           <Timer
             dauerMs={BUCHSTABENSALAT.zeitMs}
-            laeuft={!pausiert && ergebnis !== 'richtig'}
-            onAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: wer })}
+            laeuft={!pausiert && ergebnis !== 'richtig' && !aufloesen}
+            onAbgelaufen={loesungZeigen}
             groesse={52}
             gefuellt
             testID="bs-timer"
@@ -235,15 +333,33 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
           wort: gelegt.map((i) => steine[i]).join('') || '–',
         })}
         accessibilityLiveRegion="polite"
+        onLayout={(e: LayoutChangeEvent) => {
+          lage.current.reihe = e.nativeEvent.layout;
+        }}
         testID="bs-wort"
       >
         {steine.map((_, i) => (
           <View
             key={i}
-            style={[styles.feld, { borderColor: rahmen, backgroundColor: farben.flaeche }]}
+            onLayout={(e: LayoutChangeEvent) => {
+              lage.current.felder[i] = e.nativeEvent.layout;
+            }}
+            style={[
+              styles.feld,
+              {
+                borderColor: aufloesen ? farben.falsch : rahmen,
+                backgroundColor: farben.flaeche,
+              },
+            ]}
           >
-            <Schrift art="ueberschrift" mittig>
-              {gelegt[i] !== undefined ? steine[gelegt[i]!] : ''}
+            <Schrift art="ueberschrift" mittig style={styles.buchstabe}>
+              {aufloesen
+                ? i < angekommen
+                  ? (aufgabe.wort[i] ?? '')
+                  : ''
+                : gelegt[i] !== undefined
+                  ? steine[gelegt[i]!]
+                  : ''}
             </Schrift>
           </View>
         ))}
@@ -254,17 +370,24 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
         farbe={ergebnis === 'richtig' ? farben.richtig : farben.falsch}
         testID="bs-rueckmeldung"
       >
-        {ergebnis === 'richtig'
-          ? t('buchstabensalat.richtig')
-          : ergebnis === 'falsch'
-            ? t('buchstabensalat.keinWort')
-            : ' '}
+        {aufloesen
+          ? t('buchstabensalat.zeitUm')
+          : ergebnis === 'richtig'
+            ? t('buchstabensalat.richtig')
+            : ergebnis === 'falsch'
+              ? t('buchstabensalat.keinWort')
+              : ' '}
       </Schrift>
 
       {/* Die Steine zum Antippen. */}
-      <View style={styles.steine}>
+      <View
+        style={styles.steine}
+        onLayout={(e: LayoutChangeEvent) => {
+          lage.current.steineBox = e.nativeEvent.layout;
+        }}
+      >
         {steine.map((b, i) => {
-          const benutzt = gelegt.includes(i);
+          const benutzt = gelegt.includes(i) || (aufloesen && plan.includes(i));
           return (
             <Pressable
               key={i}
@@ -272,6 +395,9 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
               accessibilityLabel={b}
               accessibilityState={{ disabled: benutzt }}
               onPress={() => tippen(i)}
+              onLayout={(e: LayoutChangeEvent) => {
+                lage.current.steine[i] = e.nativeEvent.layout;
+              }}
               style={[
                 styles.stein,
                 { backgroundColor: farben.flaeche, borderColor: farben.linien },
@@ -279,18 +405,65 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
               ]}
               testID={`bs-stein-${i}`}
             >
-              <Schrift art="titel" mittig>
+              <Schrift art="titel" mittig style={styles.buchstabe}>
                 {b}
               </Schrift>
             </Pressable>
           );
         })}
       </View>
+      {/* Die fliegenden Buchstaben der Lösung, über allem. */}
+      {aufloesen
+        ? flieger.map(({ weg: w, wert }, k) => {
+            if (!w || k < angekommen) return null;
+            return (
+              <Animated.View
+                key={k}
+                pointerEvents="none"
+                style={[
+                  styles.stein,
+                  styles.flieger,
+                  {
+                    left: w.von.x - w.stein.width / 2,
+                    top: w.von.y - w.stein.height / 2,
+                    backgroundColor: farben.flaeche,
+                    borderColor: farben.falsch,
+                    opacity: wert.interpolate({ inputRange: [0, 0.01, 1], outputRange: [0, 1, 1] }),
+                    transform: [
+                      {
+                        translateX: wert.interpolate({
+                          inputRange: [0, 1],
+                          outputRange: [0, w.dx],
+                        }),
+                      },
+                      {
+                        translateY: wert.interpolate({
+                          inputRange: [0, 1],
+                          outputRange: [0, w.dy],
+                        }),
+                      },
+                      {
+                        scale: wert.interpolate({
+                          inputRange: [0, 0.5, 1],
+                          outputRange: [1, 1.15, w.faktor],
+                        }),
+                      },
+                    ],
+                  },
+                ]}
+              >
+                <Schrift art="titel" mittig style={styles.buchstabe}>
+                  {aufgabe.wort[k]}
+                </Schrift>
+              </Animated.View>
+            );
+          })
+        : null}
       <Knopf
         titel={t('buchstabensalat.zurueck')}
         art="zweit"
         symbol={Zurueck}
-        deaktiviert={gelegt.length === 0 || ergebnis !== null}
+        deaktiviert={gelegt.length === 0 || ergebnis !== null || aufloesen}
         onPress={() => setGelegt((alt) => alt.slice(0, -1))}
         testID="bs-zurueck"
       />
@@ -355,7 +528,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
 
 const styles = StyleSheet.create({
   block: { gap: abstand.m },
-  zug: { flex: 1, gap: abstand.m },
+  zug: { flex: 1, gap: abstand.m, position: 'relative' },
   dran: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
   flex: { flex: 1 },
   reihe: { flexDirection: 'row', justifyContent: 'center', gap: abstand.xs },
@@ -387,4 +560,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   benutzt: { opacity: 0.25 },
+  flieger: { position: 'absolute' },
+  // Volle Breite, damit schmale Buchstaben wie „I“ nie abgeschnitten werden.
+  buchstabe: { alignSelf: 'stretch' },
 });

@@ -1,4 +1,4 @@
-import { renderHook } from '@testing-library/react-native';
+import { renderHook, waitFor } from '@testing-library/react-native';
 
 import { STANDARD_EINSTELLUNGEN } from '@/einstellungen/schema';
 import { useEinstellungsStore } from '@/einstellungen/store';
@@ -21,7 +21,7 @@ describe('Klänge', () => {
     const { result } = await renderHook(() => useKlang());
     result.current('chip');
     expect(audio.__player.seekTo).toHaveBeenCalledWith(0);
-    expect(audio.__player.play).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(audio.__player.play).toHaveBeenCalledTimes(1));
   });
 
   it('bleibt still, wenn Sound aus ist', async () => {

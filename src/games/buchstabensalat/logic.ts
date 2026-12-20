@@ -126,7 +126,11 @@ function aufloesen(z: BuchstabensalatZustand): Schrittergebnis<BuchstabensalatZu
   const zeiten = Object.fromEntries(
     z.teilnehmer.map((id) => [id, gesamtzeit(z.antworten[id] ?? [])]),
   );
-  const w = werteZeitrennen(zeiten);
+  // Wer eine Aufgabe nicht geschafft hat, bekommt keine Chips (Wunsch des Nutzers).
+  const fehlgeschlagen = z.teilnehmer.filter((id) =>
+    (z.antworten[id] ?? []).some((a) => a === null),
+  );
+  const w = werteZeitrennen(zeiten, fehlgeschlagen);
   const chips = addiere(w.bonus, werteSiegerwetten(z.wetten, w.erste));
   const ergebnis = { zeiten, erste: w.erste, platz: w.platz, chips };
   return { zustand: { ...z, schritt: 'aufloesung', ergebnis }, chips };

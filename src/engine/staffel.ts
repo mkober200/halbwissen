@@ -1,9 +1,10 @@
 /**
- * Chips nach Platz (DECISIONS.md „Chips nach Platz: 100/75/50/20/20 %“): Platz 1 bis 5 bekommen
- * 100 %, 75 %, 50 %, 20 % und 20 % des Siegerbonus (auf 5 gerundet). Gleich gute teilen den
- * Bonus ihres Platzes (abgerundet auf 5); danach geht es mit dem übernächsten Platz weiter (zwei
- * Erste, dann Platz 3). Ausnahme Joker „Antwort klauen“: Liegt ein Dieb nur mit der Antwort
- * seines Opfers gleichauf, bekommen beide den vollen Bonus (wie bei `istGleichstand`).
+ * Chips nach Platz (DECISIONS.md „Chips nach Platz: nach Spielerzahl“). Mit `spielerzahl` gelten
+ * die Anteile aus `STAFFEL` (3–4 Spieler 100/50 %, 5–7 100/60/30 %, 8–12 100/75/50/20/20 %),
+ * ohne nur Platz 1. Gleich gute teilen den Bonus ihres Platzes (abgerundet auf 5); danach geht
+ * es mit dem übernächsten Platz weiter (zwei Erste, dann Platz 3). Ausnahme Joker „Antwort
+ * klauen“: Liegt ein Dieb nur mit der Antwort seines Opfers gleichauf, bekommen beide den vollen
+ * Bonus (wie bei `istGleichstand`).
  */
 import { STAFFEL } from './scoring';
 import { istGleichstand } from './siegerwette';
@@ -24,9 +25,17 @@ export type Staffelwertung = {
 /** Auf 5 gerundet. */
 const rund5 = (x: number) => Math.round(x / 5) * 5;
 
-/** Bonus für Platz `index` (ab 0) bei diesem Siegerbonus. */
-export function platzBonus(sieger: number, index: number): number {
-  const anteil = STAFFEL[index];
+/** Die Anteile pro Platz bei dieser Spielerzahl; ohne Spielerzahl nur Platz 1. */
+export function anteile(spielerzahl?: number): readonly number[] {
+  if (spielerzahl === undefined) return [1];
+  if (spielerzahl <= 4) return STAFFEL.klein;
+  if (spielerzahl <= 7) return STAFFEL.mittel;
+  return STAFFEL.gross;
+}
+
+/** Bonus für Platz `index` (ab 0) bei diesem Siegerbonus und dieser Spielerzahl. */
+export function platzBonus(sieger: number, index: number, spielerzahl?: number): number {
+  const anteil = anteile(spielerzahl)[index];
   return anteil === undefined ? 0 : rund5(sieger * anteil);
 }
 
@@ -44,10 +53,14 @@ export function werteStaffel(
   optionen: {
     sieger: number;
     kleinerBesser: boolean;
+    /** Spieler der Runde; bestimmt, wie viele Plätze Chips bekommen. Ohne: nur Platz 1. */
+    spielerzahl?: number;
+    /** Liegen falsch (z. B. eine Aufgabe nicht geschafft): behalten ihren Platz, bekommen aber nichts. */
+    ohneBonus?: readonly SpielerId[];
     geklaut?: Readonly<Record<SpielerId, SpielerId>>;
   },
 ): Staffelwertung {
-  const { sieger, kleinerBesser, geklaut } = optionen;
+  const { sieger, kleinerBesser, spielerzahl, ohneBonus = [], geklaut } = optionen;
   const eintraege = Object.entries(werte);
   const reihe = [...eintraege]
     .sort((a, b) => (kleinerBesser ? a[1] - b[1] : b[1] - a[1]))
@@ -58,12 +71,12 @@ export function werteStaffel(
   while (i < reihe.length) {
     const wert = werte[reihe[i]!];
     const gleich = reihe.filter((id) => werte[id] === wert);
-    const voll = platzBonus(sieger, i);
+    const voll = platzBonus(sieger, i, spielerzahl);
     // Nur durch „Antwort klauen“ gleichauf: kein echter Gleichstand, jeder den vollen Bonus.
     const betrag = istGleichstand(gleich, geklaut) ? teile(voll, gleich.length) : voll;
     for (const id of gleich) {
       platz[id] = i + 1;
-      if (betrag > 0) bonus[id] = betrag;
+      if (betrag > 0 && !ohneBonus.includes(id)) bonus[id] = betrag;
     }
     i += gleich.length;
   }

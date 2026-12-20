@@ -146,11 +146,19 @@ export const REAKTION = {
 } as const;
 
 /**
- * Staffel für alle Spiele mit Platzierung (DECISIONS.md „Chips nach Platz: 100/75/50/20/20 %“):
- * Platz 1 bis 5 bekommen diesen Anteil des Siegerbonus, auf 5 gerundet. Gleich gute teilen den
- * Bonus ihres Platzes (abgerundet auf 5), danach geht es mit dem übernächsten Platz weiter.
+ * Chips nach Platz in Skill-Spielen (DECISIONS.md „Chips nach Platz: nach Spielerzahl“): Anteil
+ * des Siegerbonus pro Platz, abhängig davon, wie viele mitspielen. Auf 5 gerundet. Gleich gute
+ * teilen den Bonus ihres Platzes (abgerundet auf 5), danach geht es mit dem übernächsten Platz
+ * weiter. Wer 0 erreicht (nichts geschafft), bekommt keinen Platz.
  */
-export const STAFFEL = [1, 0.75, 0.5, 0.2, 0.2] as const;
+export const STAFFEL = {
+  /** 3 bis 4 Spieler */
+  klein: [1, 0.5],
+  /** 5 bis 7 Spieler */
+  mittel: [1, 0.6, 0.3],
+  /** 8 bis 12 Spieler */
+  gross: [1, 0.75, 0.5, 0.2, 0.2],
+} as const satisfies Record<string, readonly number[]>;
 
 /**
  * Zeitrennen über 3 Aufgaben (Merk dir das, Buchstabensalat; DECISIONS.md „Merk dir das und
@@ -163,8 +171,8 @@ export const ZEITRENNEN = {
 
 /** Merk dir das (SPEC 6.21, DECISIONS.md „Merk dir das: Ablauf und Sonderfälle“). Zeiten in ms. */
 export const MERK_DIR_DAS = {
-  /** Symbole im Raster 4 × 4. */
-  symbole: 16,
+  /** Symbole pro Aufgabe: jede Runde 4 mehr (Raster 4 × 2, 4 × 3, 4 × 4). */
+  symbole: [8, 12, 16] as readonly number[],
   /** Möglichkeiten unten, eine davon fehlt bzw. ist neu. */
   optionen: 4,
   /** So lange sind die Symbole zu sehen. */

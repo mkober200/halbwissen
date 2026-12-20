@@ -65,7 +65,7 @@ describe('Ruhige Hand (DECISIONS.md)', () => {
     expect(ruhigeHand.schritt(z).offen).toEqual(['s1', 's2', 's3']);
   });
 
-  it('Chips nach Platz (+150, +115, +75), Wetten doppelt oder nichts', () => {
+  it('3 Spieler: Chips nach Platz (+150, +75), Wetten doppelt oder nichts', () => {
     let z = spieleRunde(ruhigeHand, mitWetten(), spieler, [
       { typ: 'wette', spieler: 's1', auf: 's3', einsatz: 100 },
       { typ: 'wette', spieler: 's2', auf: 's1', einsatz: 50 },
@@ -78,8 +78,8 @@ describe('Ruhige Hand (DECISIONS.md)', () => {
     expect(z.ergebnis).toMatchObject({
       erste: ['s3'],
       zweite: ['s1'],
-      // Plätze: s3 +150, s1 +115, s2 +75. Wetten: s1 +100, s2 −50.
-      chips: { s1: 115 + 100, s2: 75 - 50, s3: 150 },
+      // Plätze: s3 +150, s1 +75, s2 nichts. Wetten: s1 +100, s2 −50.
+      chips: { s1: 75 + 100, s2: -50, s3: 150 },
     });
     expect(ruhigeHand.oeffentlich(z)).toMatchObject({ ergebnis: { gesetzt: z.wetten } });
     expect(ruhigeHand.statistik(z)).toEqual({
@@ -100,7 +100,7 @@ describe('Ruhige Hand (DECISIONS.md)', () => {
     z = tu(z, drin('s2', 7000));
     z = tu(z, drin('s3', 2000));
     expect(z.ergebnis).toMatchObject({ erste: ['s1', 's2'], zweite: [] });
-    expect(z.ergebnis!.chips).toEqual({ s1: 75, s2: 75 - 50, s3: 75 });
+    expect(z.ergebnis!.chips).toEqual({ s1: 75, s2: 75 - 50 });
   });
 
   it('niemand im Ziel: keine Chips, kein Sieger', () => {
@@ -124,7 +124,7 @@ describe('Ruhige Hand (DECISIONS.md)', () => {
     z = tu(z, drin('s2', 3000));
     const { zustand, chips } = ruhigeHand.spielerEntfernt(z, 's3', k);
     expect(zustand.schritt).toBe('aufloesung');
-    expect(chips).toEqual({ s1: 150, s2: 115 });
+    expect(chips).toEqual({ s1: 150, s2: 75 });
   });
 
   it('läuft mit Zufallsaktionen von Bots immer bis zum Ende', () => {

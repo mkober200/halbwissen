@@ -18,7 +18,14 @@ const DATEIEN = {
 
 export type Klang = keyof typeof DATEIEN;
 
-const spieler = new Map<Klang, AudioPlayer>();
+const spieler = new Map<Klang, AudioPlayer[]>();
+/**
+ * Mehrere Spieler für Klänge, die schnell hintereinander kommen (Regler-Klick beim Ziehen): Ein
+ * einzelner Spieler, der noch spielt, lässt sich nicht sofort neu starten, dann hört man nur
+ * den letzten Klick am Ende. Mit mehreren kommt jeder Klick sofort.
+ */
+const ANZAHL: Partial<Record<Klang, number>> = { tick: 6 };
+const naechster = new Map<Klang, number>();
 
 let modusGesetzt = false;
 
@@ -47,12 +54,14 @@ export function ladeKlaenge(): void {
 function holeSpieler(klang: Klang): AudioPlayer | null {
   bereiteAudioVor();
   try {
-    let p = spieler.get(klang);
-    if (!p) {
-      p = createAudioPlayer(DATEIEN[klang]);
-      spieler.set(klang, p);
+    let liste = spieler.get(klang);
+    if (!liste) {
+      liste = Array.from({ length: ANZAHL[klang] ?? 1 }, () => createAudioPlayer(DATEIEN[klang]));
+      spieler.set(klang, liste);
     }
-    return p;
+    const i = naechster.get(klang) ?? 0;
+    naechster.set(klang, (i + 1) % liste.length);
+    return liste[i] ?? null;
   } catch {
     // Ohne Audio (z. B. im Test oder in der Web-Vorschau) einfach still.
     return null;
@@ -68,8 +77,10 @@ export function useKlang(): (klang: Klang) => void {
       const p = holeSpieler(klang);
       if (!p) return;
       try {
-        void p.seekTo(0);
-        p.play();
+        // Erst zurückspulen, dann spielen; sonst bleibt ein schon gespielter Klang manchmal stumm.
+        void Promise.resolve(p.seekTo(0))
+          .catch(() => undefined)
+          .then(() => p.play());
       } catch {
         // Ein fehlender Klang darf nie das Spiel stören.
       }

@@ -97,13 +97,14 @@ function offen(z: RuhigeHandZustand): SpielerId[] {
 
 function aufloesen(z: RuhigeHandZustand): Schrittergebnis<RuhigeHandZustand> {
   const zeiten = Object.fromEntries(z.teilnehmer.map((id) => [id, z.zeiten[id] ?? null]));
-  // Chips nach Platz, Gleichstand teilt (DECISIONS.md „Chips nach Platz: 100/75/50/20/20 %“).
+  // Chips nach Platz, Gleichstand teilt (DECISIONS.md „Chips nach Platz: nach Spielerzahl“).
   const imZiel = Object.fromEntries(
     Object.entries(zeiten).filter((e): e is [SpielerId, number] => e[1] !== null && e[1] > 0),
   );
   const { erste, zweite, bonus } = werteStaffel(imZiel, {
     sieger: RUHIGE_HAND.besterBonus,
     kleinerBesser: false,
+    spielerzahl: z.teilnehmer.length,
   });
   const chips = addiere(bonus, werteSiegerwetten(z.wetten, erste));
   return {

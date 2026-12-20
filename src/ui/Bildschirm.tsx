@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Schrift } from './Schrift';
+import { Scrollflaeche } from './Scrollflaeche';
 import { SYMBOL_GEWICHT, symbol } from './symbole';
 import { useTheme } from './theme';
 import { abstand, TIPPFLAECHE_MIN } from './tokens';
@@ -67,12 +68,9 @@ export function Bildschirm({
           {rechts}
         </View>
       ) : null}
-      <ScrollView
-        contentContainerStyle={[styles.inhalt, mittig && styles.mittig]}
-        keyboardShouldPersistTaps="handled"
-      >
+      <Scrollflaeche contentContainerStyle={[styles.inhalt, mittig && styles.mittig]}>
         {children}
-      </ScrollView>
+      </Scrollflaeche>
       {unten ? <View style={styles.unten}>{unten}</View> : null}
     </SafeAreaView>
   );

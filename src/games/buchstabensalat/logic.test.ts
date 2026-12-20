@@ -133,7 +133,7 @@ describe('Buchstabensalat (SPEC 6.22, DECISIONS.md)', () => {
     expect(gesamtzeit([null, null, null])).toBe(null);
   });
 
-  it('Plätze nach Gesamtzeit +100, +75, +50; Wetten richtig doppelt, falsch weg', () => {
+  it('3 Spieler: Plätze +100, +50, ein Wort nicht geschafft = nichts; Wetten richtig doppelt, falsch weg', () => {
     let z = spieleRunde(buchstabensalat, mitWetten(), spieler, [
       { typ: 'wette', spieler: 's1', auf: 's3', einsatz: 100 },
       { typ: 'wette', spieler: 's2', auf: 's1', einsatz: 50 },
@@ -147,7 +147,7 @@ describe('Buchstabensalat (SPEC 6.22, DECISIONS.md)', () => {
       zeiten: { s1: 18000, s2: 48000, s3: 15000 },
       erste: ['s3'],
       platz: { s3: 1, s1: 2, s2: 3 },
-      chips: { s1: 175, s2: 0, s3: 100 },
+      chips: { s1: 150, s2: -50, s3: 100 },
     });
     expect(JSON.stringify(buchstabensalat.oeffentlich(z))).not.toContain('"wort"');
     expect(buchstabensalat.statistik(z)).toEqual({
@@ -182,7 +182,7 @@ describe('Buchstabensalat (SPEC 6.22, DECISIONS.md)', () => {
     z = dreiWoerter(z, 's2', [950, 950, 950]);
     const { zustand, chips } = buchstabensalat.spielerEntfernt(z, 's3', k);
     expect(zustand.schritt).toBe('aufloesung');
-    expect(chips).toEqual({ s1: 100, s2: 75 });
+    expect(chips).toEqual({ s1: 100, s2: 50 });
   });
 
   it('läuft mit Zufallsaktionen von Bots immer bis zum Ende', () => {

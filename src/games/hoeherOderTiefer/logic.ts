@@ -223,7 +223,7 @@ function zugAuswerten(z: HoeherOderTieferZustand): Schrittergebnis<HoeherOderTie
 }
 
 function aufloesen(z: HoeherOderTieferZustand): Schrittergebnis<HoeherOderTieferZustand> {
-  // Chips nach Platz, Gleichstand teilt (DECISIONS.md „Chips nach Platz: 100/75/50/20/20 %“).
+  // Chips nach Platz, Gleichstand teilt (DECISIONS.md „Chips nach Platz: nach Spielerzahl“).
   // Ein Handy: Länge der Serie (ab 1). Lobby: wer länger drin war, liegt vorn.
   const rang: Record<SpielerId, number> = {};
   if (z.modus === 'einHandy') {
@@ -236,7 +236,11 @@ function aufloesen(z: HoeherOderTieferZustand): Schrittergebnis<HoeherOderTiefer
     erste: gewinner,
     zweite,
     bonus,
-  } = werteStaffel(rang, { sieger: BONUS.hoeherTieferLetzter, kleinerBesser: false });
+  } = werteStaffel(rang, {
+    sieger: BONUS.hoeherTieferLetzter,
+    kleinerBesser: false,
+    spielerzahl: z.teilnehmer.length,
+  });
   const chips = addiere(bonus, werteSiegerwetten(z.wetten, gewinner));
   return {
     zustand: {

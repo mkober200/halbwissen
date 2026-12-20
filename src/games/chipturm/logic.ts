@@ -123,9 +123,13 @@ export function platzierung(hoehen: Readonly<Record<SpielerId, number>>): {
 
 function aufloesen(z: ChipturmZustand): Schrittergebnis<ChipturmZustand> {
   const hoehen = Object.fromEntries(z.teilnehmer.map((id) => [id, z.tuerme[id]?.hoehe ?? 0]));
-  // Chips nach Platz, Gleichstand teilt (DECISIONS.md „Chips nach Platz: 100/75/50/20/20 %“).
+  // Chips nach Platz, Gleichstand teilt (DECISIONS.md „Chips nach Platz: nach Spielerzahl“).
   const mitHoehe = Object.fromEntries(Object.entries(hoehen).filter(([, h]) => h > 0));
-  const staffel = werteStaffel(mitHoehe, { sieger: BONUS.chipturmHoechster, kleinerBesser: false });
+  const staffel = werteStaffel(mitHoehe, {
+    sieger: BONUS.chipturmHoechster,
+    kleinerBesser: false,
+    spielerzahl: z.teilnehmer.length,
+  });
   const { erste, zweite, bonus } = staffel;
   const chips = addiere(bonus, werteSiegerwetten(z.wetten, erste));
   const ergebnis = { hoehen, erste, zweite, wetten: z.wetten, chips };

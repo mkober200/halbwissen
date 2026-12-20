@@ -29,9 +29,11 @@ import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { Avatar } from '@/ui/Avatar';
+import { HalbChip } from '@/ui/HalbChip';
 import { Schrift } from '@/ui/Schrift';
+import { useScrollSperre } from '@/ui/Scrollflaeche';
 import { useTheme } from '@/ui/theme';
-import { abstand, harteKante, markenChip, radius, spieltisch } from '@/ui/tokens';
+import { abstand, harteKante, radius, spieltisch } from '@/ui/tokens';
 import { useHaptik } from '@/ui/zugang';
 import {
   type Pfad,
@@ -44,8 +46,10 @@ import {
 type Props = RundenProps<RuhigeHandZustand, RuhigeHandAktion>;
 
 /** Radien als Anteil der Feldbreite. Drin ist, wessen Mitte im inneren Kreis liegt. */
-const ZIEL_R = 0.13;
-const CHIP_R = 0.055;
+const ZIEL_R = 0.15;
+const CHIP_R = 0.075;
+/** Das Feld nutzt die freie Höhe, höchstens anderthalbmal so hoch wie breit. */
+const HOCH_MAX = 1.5;
 const DRIN_R = ZIEL_R - CHIP_R * 0.3;
 /** Wie stark Neigen beschleunigt (Feldbreiten pro s² und g) und wie schnell es bremst. */
 const BESCHLEUNIGUNG = 2.4;
@@ -226,7 +230,16 @@ function Spielfeld({
   const { t } = useTranslation();
   const { farben } = useTheme();
   const haptik = useHaptik();
-  const [breite, setBreite] = useState(0);
+  const sperre = useScrollSperre();
+  const [mass, setMass] = useState({ breite: 0, hoehe: 0 });
+  const [platz, setPlatz] = useState({ breite: 0, hoehe: 0 });
+  const breite = mass.breite;
+  /** Feldhöhe in Feldbreiten: x läuft von 0 bis 1, y von 0 bis `hoch`. */
+  const hoch = breite > 0 ? Math.min(HOCH_MAX, Math.max(1, mass.hoehe / breite)) : 1;
+  const hochRef = useRef(hoch);
+  useEffect(() => {
+    hochRef.current = hoch;
+  }, [hoch]);
   const [bild, setBild] = useState({
     chip: { x: 0.5, y: 0.5 },
     ziel: zielBei(pfad, 0),
@@ -273,6 +286,14 @@ function Spielfeld({
       zuletzt = zeit;
       const l = lauf.current;
       if (phase === 'countdown') {
+        // Bis zum Start liegt der Chip in der Mitte des Felds.
+        l.chip = { x: 0.5, y: hochRef.current / 2 };
+        const start = zielBei(pfad, 0);
+        setBild({
+          chip: { ...l.chip },
+          ziel: { x: start.x, y: start.y * hochRef.current },
+          drin: false,
+        });
         l.countdownMs += dt * 1000;
         const rest = Math.ceil(COUNTDOWN_S - l.countdownMs / 1000);
         setAnzeige((a) => (a.rest === rest ? a : { ...a, rest }));
@@ -298,12 +319,13 @@ function Spielfeld({
           if (l.chip[achse] < CHIP_R) {
             l.chip[achse] = CHIP_R;
             l.tempo[achse] = Math.abs(l.tempo[achse]) * 0.3;
-          } else if (l.chip[achse] > 1 - CHIP_R) {
-            l.chip[achse] = 1 - CHIP_R;
+          } else if (l.chip[achse] > (achse === 'x' ? 1 : hochRef.current) - CHIP_R) {
+            l.chip[achse] = (achse === 'x' ? 1 : hochRef.current) - CHIP_R;
             l.tempo[achse] = -Math.abs(l.tempo[achse]) * 0.3;
           }
         }
-        const ziel = zielBei(pfad, l.spielMs);
+        const roh = zielBei(pfad, l.spielMs);
+        const ziel = { x: roh.x, y: roh.y * hochRef.current };
         const drin = Math.hypot(l.chip.x - ziel.x, l.chip.y - ziel.y) < DRIN_R;
         if (drin) l.drinMs += dt * 1000;
         if (drin !== l.drin && !drin) haptik('tipp');
@@ -353,87 +375,97 @@ function Spielfeld({
           {phase === 'spielen' ? t('ruhigeHand.rest', { sekunden: anzeige.rest }) : ' '}
         </Schrift>
       </View>
-      <View style={styles.tisch}>
+      <View
+        style={styles.platz}
+        onLayout={(e: LayoutChangeEvent) => {
+          const { width, height } = e.nativeEvent.layout;
+          setPlatz({ breite: width, hoehe: height });
+        }}
+      >
         <View
-          style={styles.filz}
-          accessible
-          accessibilityLabel={t('ruhigeHand.feld')}
-          ref={feldRef}
-          onLayout={(e: LayoutChangeEvent) => {
-            setBreite(e.nativeEvent.layout.width);
-            messen();
-          }}
-          onStartShouldSetResponder={() => !mitSensor}
-          onMoveShouldSetResponder={() => !mitSensor}
-          onResponderGrant={(e) => {
-            messen();
-            fingerBei(e);
-          }}
-          onResponderMove={fingerBei}
-          onResponderRelease={() => {
-            lauf.current.finger = null;
-          }}
-          testID="rh-feld"
+          style={[
+            styles.tisch,
+            platz.breite > 0
+              ? { height: Math.max(platz.breite, Math.min(platz.hoehe, platz.breite * HOCH_MAX)) }
+              : styles.quadrat,
+          ]}
         >
-          {breite > 0 ? (
-            <Svg width={breite} height={breite} pointerEvents="none">
-              {/* Das Ziel: ein Ring mit leichter Fläche. */}
-              <Circle
-                cx={px(bild.ziel.x)}
-                cy={px(bild.ziel.y)}
-                r={px(ZIEL_R)}
-                fill={zielFarbe}
-                fillOpacity={bild.drin ? 0.35 : 0.15}
-                stroke={zielFarbe}
-                strokeWidth={4}
-              />
-              {/* Der Chip von oben: rot mit weißen Einlagen am Rand. */}
-              <Circle
-                cx={px(bild.chip.x)}
-                cy={px(bild.chip.y) + 3}
-                r={px(CHIP_R)}
-                fill="#000"
-                fillOpacity={0.25}
-              />
-              <Circle
-                cx={px(bild.chip.x)}
-                cy={px(bild.chip.y)}
-                r={px(CHIP_R)}
-                fill={markenChip.rot}
-                stroke={markenChip.schwarz}
-                strokeWidth={2}
-              />
-              <Circle
-                cx={px(bild.chip.x)}
-                cy={px(bild.chip.y)}
-                r={px(CHIP_R) * 0.78}
-                fill="none"
-                stroke={markenChip.weiss}
-                strokeWidth={px(CHIP_R) * 0.22}
-                strokeDasharray={`${px(CHIP_R) * 0.5} ${px(CHIP_R) * 0.48}`}
-              />
-              <Circle
-                cx={px(bild.chip.x)}
-                cy={px(bild.chip.y)}
-                r={px(CHIP_R) * 0.5}
-                fill={markenChip.rot}
-                stroke={markenChip.weiss}
-                strokeWidth={1.5}
-              />
-            </Svg>
-          ) : null}
-          {phase === 'countdown' ? (
-            <View style={styles.countdown} pointerEvents="none">
-              <Schrift
-                art="titel"
-                farbe={spieltisch.schrift}
-                style={styles.countdownZahl}
-                testID="rh-countdown"
-              >
-                {String(Math.max(1, anzeige.rest))}
-              </Schrift>
-            </View>
-          ) : null}
+          <View
+            style={styles.filz}
+            accessible
+            accessibilityLabel={t('ruhigeHand.feld')}
+            ref={feldRef}
+            onLayout={(e: LayoutChangeEvent) => {
+              const { width, height } = e.nativeEvent.layout;
+              setMass({ breite: width, hoehe: height });
+              messen();
+            }}
+            onStartShouldSetResponder={() => !mitSensor}
+            onMoveShouldSetResponder={() => !mitSensor}
+            onResponderGrant={(e) => {
+              sperre(true);
+              messen();
+              fingerBei(e);
+            }}
+            onResponderMove={fingerBei}
+            onResponderTerminationRequest={() => false}
+            onResponderTerminate={() => {
+              sperre(false);
+              lauf.current.finger = null;
+            }}
+            onResponderRelease={() => {
+              sperre(false);
+              lauf.current.finger = null;
+            }}
+            testID="rh-feld"
+          >
+            {breite > 0 ? (
+              <>
+                <Svg width={breite} height={mass.hoehe} pointerEvents="none">
+                  {/* Das Ziel: ein Ring mit leichter Fläche. */}
+                  <Circle
+                    cx={px(bild.ziel.x)}
+                    cy={px(bild.ziel.y)}
+                    r={px(ZIEL_R)}
+                    fill={zielFarbe}
+                    fillOpacity={bild.drin ? 0.35 : 0.15}
+                    stroke={zielFarbe}
+                    strokeWidth={4}
+                  />
+                  {/* Schatten des Chips */}
+                  <Circle
+                    cx={px(bild.chip.x)}
+                    cy={px(bild.chip.y) + 3}
+                    r={px(CHIP_R)}
+                    fill="#000"
+                    fillOpacity={0.25}
+                  />
+                </Svg>
+                {/* Der Chip: das Markenzeichen mit Schriftzug HALBWISSEN, wie auf dem Startbildschirm. */}
+                <View
+                  pointerEvents="none"
+                  style={[
+                    styles.chip,
+                    { left: px(bild.chip.x - CHIP_R), top: px(bild.chip.y - CHIP_R) },
+                  ]}
+                >
+                  <HalbChip groesse={px(2 * CHIP_R)} />
+                </View>
+              </>
+            ) : null}
+            {phase === 'countdown' ? (
+              <View style={styles.countdown} pointerEvents="none">
+                <Schrift
+                  art="titel"
+                  farbe={spieltisch.schrift}
+                  style={styles.countdownZahl}
+                  testID="rh-countdown"
+                >
+                  {String(Math.max(1, anzeige.rest))}
+                </Schrift>
+              </View>
+            ) : null}
+          </View>
         </View>
       </View>
       {!mitSensor && phase !== 'ergebnis' ? (
@@ -491,11 +523,13 @@ const styles = StyleSheet.create({
   zug: { flex: 1, gap: abstand.m },
   dran: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
   flex: { flex: 1 },
-  spalte: { gap: abstand.s },
+  spalte: { flex: 1, gap: abstand.s },
+  platz: { flex: 1 },
+  quadrat: { aspectRatio: 1 },
+  chip: { position: 'absolute' },
   anzeige: { flexDirection: 'row', justifyContent: 'space-between' },
   tisch: {
     width: '100%',
-    aspectRatio: 1,
     padding: 6,
     borderRadius: radius.karte,
     borderWidth: 2.5,

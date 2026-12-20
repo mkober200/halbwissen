@@ -101,7 +101,8 @@ function aufloesen(z: SchaetzWetteZustand): Schrittergebnis<SchaetzWetteZustand>
     const wert = schaetzungen[id];
     if (wert !== undefined && wert !== null) abweichungen[id] = Math.abs(wert - frage.antwort);
   }
-  // Chips nach Platz, Gleichstand teilt (DECISIONS.md „Chips nach Platz: 100/75/50/20/20 %“).
+  // Nur der Beste bekommt den Bonus, Gleichstand teilt (DECISIONS.md „Chips nach Platz: nach
+  // Spielerzahl“).
   const staffel = werteStaffel(abweichungen, {
     sieger: BONUS.besteSchaetzung,
     kleinerBesser: true,

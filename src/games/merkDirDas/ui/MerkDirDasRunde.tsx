@@ -39,6 +39,9 @@ import {
 } from '../logic';
 import { MERK_SYMBOLE } from './symbolset';
 
+/** So lange bleibt die Lösung stehen, wenn die Aufgabe verloren ist. */
+const LOESUNG_MS = 1800;
+
 type Props = RundenProps<MerkDirDasZustand, MerkDirDasAktion>;
 
 const NACH_ID = new Map(SYMBOLE.map((s) => [s.id, s]));
@@ -111,6 +114,7 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
   const haptik = useHaptik();
   const [phase, setPhase] = useState<Phase>('bereit');
   const [getippt, setGetippt] = useState<string | null>(null);
+  const [zeitUm, setZeitUm] = useState(false);
   const aufgabe = aktuelleAufgabe(z, wer);
   const nummer = aufgabenNummer(z, wer);
   // Stoppuhr ab dem geänderten Bild; Pausen zählen nicht mit.
@@ -139,7 +143,7 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
 
   const versuche = z.versuche[wer] ?? [];
   const tippen = (id: string) => {
-    if (getippt !== null || pausiert || versuche.includes(id)) return;
+    if (getippt !== null || zeitUm || pausiert || versuche.includes(id)) return;
     const zeitMs = Math.max(0, Math.round(jetzt() - beginn.current));
     const richtig = id === aufgabe.loesung;
     haptik(richtig ? 'erfolg' : 'fehler');
@@ -149,9 +153,10 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
       return;
     }
     setGetippt(id);
+    // Beim zweiten falschen Tipp bleibt die Lösung länger stehen, damit man sie sieht.
     abgabe.current = setTimeout(
       () => senden({ typ: 'antwort', spieler: wer, wahl: id, zeitMs }),
-      RUECKMELDUNG_MS,
+      richtig ? RUECKMELDUNG_MS : LOESUNG_MS,
     );
   };
 
@@ -177,7 +182,9 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
         }
         obenTestID="md-aufgabe"
         text={[
-          aufgabe.variante === 'neu' ? t('merkDirDas.bereitNeu') : t('merkDirDas.bereitFehlt'),
+          aufgabe.variante === 'neu'
+            ? t('merkDirDas.bereitNeu', { anzahl: aufgabe.vorher.length })
+            : t('merkDirDas.bereitFehlt', { anzahl: aufgabe.vorher.length }),
           ...(nummer === 0 ? [t('merkDirDas.gesamt')] : []),
         ].join(' ')}
         fett={t('zeitrennen.chips')}
@@ -204,17 +211,34 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
     );
   }
 
-  const richtig = getippt !== null ? aufgabe.loesung : null;
+  const richtig = getippt !== null || zeitUm ? aufgabe.loesung : null;
   return (
     <View style={styles.zug} testID="md-antworten">
       <Kopf
         key="antworten"
         titel={aufgabe.variante === 'neu' ? t('merkDirDas.frageNeu') : t('merkDirDas.frageFehlt')}
         dauerMs={MERK_DIR_DAS.antwortMs}
-        laeuft={!pausiert && getippt === null}
-        onAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: wer })}
+        laeuft={!pausiert && getippt === null && !zeitUm}
+        onAbgelaufen={() => {
+          // Zeit um: Die Lösung leuchtet grün auf, dann geht es weiter (Wunsch des Nutzers).
+          setZeitUm(true);
+          haptik('fehler');
+          abgabe.current = setTimeout(
+            () => senden({ typ: 'zeitAbgelaufen', spieler: wer }),
+            LOESUNG_MS,
+          );
+        }}
       />
-      {getippt !== null ? (
+      {zeitUm ? (
+        <Schrift
+          art="textFett"
+          farbe={farben.falsch}
+          testID="md-zeitum"
+          accessibilityLiveRegion="assertive"
+        >
+          {t('merkDirDas.zeitUm')}
+        </Schrift>
+      ) : getippt !== null ? (
         <Schrift
           art="textFett"
           farbe={getippt === aufgabe.loesung ? farben.richtig : farben.falsch}

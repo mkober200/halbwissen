@@ -97,7 +97,7 @@ describe('Chipturm (DECISIONS.md)', () => {
     expect(chipturm.schritt(z).offen).toEqual(['s2', 's3']);
   });
 
-  it('gibt Chips nach Platz (+150, +115, +75) und zahlt die Wetten doppelt oder nichts', () => {
+  it('3 Spieler: Chips nach Platz (+150, +75) und zahlt die Wetten doppelt oder nichts', () => {
     const { zustand, chips } = spieleRunde(chipturm, start(), spieler, [
       { typ: 'wette', spieler: 's1', auf: 's2', einsatz: 100 },
       { typ: 'wette', spieler: 's2', auf: 's1', einsatz: 50 },
@@ -107,8 +107,8 @@ describe('Chipturm (DECISIONS.md)', () => {
       ...baue('s3', 5),
     ]);
     expect(zustand.ergebnis).toMatchObject({ erste: ['s2'], zweite: ['s3'] });
-    // Plätze: s2 +150, s3 +115, s1 +75. Wetten: s1 +100, s2 −50.
-    expect(chips).toEqual({ s1: 75 + 100, s2: 150 - 50, s3: 115 });
+    // Plätze: s2 +150, s3 +75, s1 nichts. Wetten: s1 +100, s2 −50.
+    expect(chips).toEqual({ s1: 100, s2: 150 - 50, s3: 75 });
   });
 
   it('gibt bei Gleichstand allen den vollen Bonus', () => {
