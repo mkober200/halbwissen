@@ -1001,3 +1001,13 @@ Format pro Eintrag:
 - **Betrifft:** DECISIONS „Einsatz per Regler“, SPEC 16 (Tippflächen)
 - **Entscheidung:** Der Griff des Einsatz-Reglers ist größer (44 statt 32 pt), die Spur dicker und die Tippfläche höher. Beim Ziehen zählt der Weg des Fingers seit dem Aufsetzen, so springt der Wert nicht mehr, wenn der Finger über den Griff oder aus dem Regler rutscht. Der Regler hat beim Ziehen Vorrang vor anderen Gesten. Gilt überall, wo der Regler vorkommt (alle Wetten, Finale).
 - **Begründung:** Wunsch des Nutzers: Bei Innere Uhr war der Regler schwer zu bedienen.
+
+## 2026-12-20 · Glaubst du mir?: nur der Sprecher sieht den Satz
+
+- **Betrifft:** „Glaubst du mir?: ohne Daumen, direkt abstimmen“, „Glaubst du mir?: Zeiten und Sonderfälle“
+- **Entscheidung:** Der Sprecher sieht geheim Behauptung, Lösung und Erklärung und wählt „Ich sage: Stimmt“ oder „Ich sage: Unsinn“. Danach bekommt nur er den Satz zum Vorlesen: „Lies laut vor, nur du siehst den Satz“, die Behauptung groß, darunter „Und sag dann überzeugend: „Das stimmt!““ bzw. „„Das ist Unsinn!““. Der 20-s-Timer steht, solange er vorliest. Mit „Vorgelesen, jetzt stimmen die anderen ab“ geht es zum ersten Abstimmenden. Die anderen sehen den Satz nicht, nur „Glaubst du Lars?“, „Glaub ich“ / „Glaub ich nicht“ und den Einsatz.
+  - Spielkarte „Glaubst du mir?“:
+    - Prinzip: Einer kennt die Wahrheit. Sagt er sie auch?
+    - 1. Der Sprecher sieht geheim, ob eine Behauptung stimmt. 2. Er liest den Satz vor und sagt „Das stimmt!“ oder „Das ist Unsinn!“, ehrlich oder gelogen. 3. Alle anderen wetten: Glaubst du ihm?
+    - Chips: Wetten: richtig doppelt, falsch weg. Sprecher +100 pro Reingelegtem, höchstens 300.
+- **Begründung:** Wunsch des Nutzers: Die anderen sollen den Satz nur hören, sonst ergibt das Spiel keinen Sinn.

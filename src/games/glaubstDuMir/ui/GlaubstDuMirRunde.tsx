@@ -12,7 +12,6 @@ import {
   type RundenProps,
   Spannung,
   spielerMitId,
-  useKurzerBildschirm,
   WeiterKnopf,
 } from '@/partie/ui/gemeinsam';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
@@ -27,14 +26,17 @@ import { glaubstDuMir, type GlaubstDuMirAktion, type GlaubstDuMirZustand } from 
 type Props = RundenProps<GlaubstDuMirZustand, GlaubstDuMirAktion>;
 
 /**
- * Glaubst du mir? (DECISIONS.md): Der Sprecher entscheidet geheim, was er sagt, liest die
- * Behauptung vor und sagt es laut. Danach tippen alle anderen reihum Wahl und Einsatz ein.
+ * Glaubst du mir? (DECISIONS.md): Der Sprecher entscheidet geheim, was er sagt, und bekommt
+ * dann den Satz zum Vorlesen. Die anderen hören ihn nur und tippen reihum „Glaub ich“ oder
+ * „Glaub ich nicht“ und ihren Einsatz ein.
  */
 export function GlaubstDuMirRunde(props: Props) {
   const { zustand: z, spieler, pausiert, senden } = props;
   const { t } = useTranslation();
   const runde = z.runden[z.index];
   const am = glaubstDuMir.schritt(z).offen[0];
+  // Was der Sprecher gewählt hat, solange er vorliest (pro Sprecher); der Timer steht dabei.
+  const [vorlesen, setVorlesen] = useState<{ index: number; stimmt: boolean } | null>(null);
   if (!runde) return null;
   const sprecher = spielerMitId(spieler, runde.sprecher);
   const oben = t('glaubstDuMir.sprecherVon', { nummer: z.index + 1, anzahl: z.runden.length });
@@ -46,10 +48,25 @@ export function GlaubstDuMirRunde(props: Props) {
         spieler={sprecher}
         geheim
         timerMs={TIMER_MS.sprecher}
-        pausiert={pausiert}
+        pausiert={pausiert || vorlesen?.index === z.index}
         onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}
       >
-        <Sprechen {...props} wer={am} oben={oben} />
+        {vorlesen?.index === z.index ? (
+          <Vorlesen
+            {...props}
+            stimmt={vorlesen.stimmt}
+            onFertig={() => {
+              setVorlesen(null);
+              senden({ typ: 'aussage', spieler: am, stimmt: vorlesen.stimmt });
+            }}
+          />
+        ) : (
+          <Sprechen
+            {...props}
+            oben={oben}
+            onWahl={(stimmt) => setVorlesen({ index: z.index, stimmt })}
+          />
+        )}
       </Reihum>
     );
   }
@@ -78,7 +95,11 @@ export function GlaubstDuMirRunde(props: Props) {
 }
 
 /** Nur der Sprecher sieht die Lösung und legt fest, was er sagt. */
-function Sprechen({ zustand: z, senden, wer, oben }: Props & { wer: SpielerId; oben: string }) {
+function Sprechen({
+  zustand: z,
+  oben,
+  onWahl,
+}: Props & { oben: string; onWahl: (stimmt: boolean) => void }) {
   const { t } = useTranslation();
   const { farben } = useTheme();
   const runde = z.runden[z.index];
@@ -102,13 +123,13 @@ function Sprechen({ zustand: z, senden, wer, oben }: Props & { wer: SpielerId; o
       <View style={styles.zeile}>
         <Knopf
           titel={t('glaubstDuMir.sagStimmt')}
-          onPress={() => senden({ typ: 'aussage', spieler: wer, stimmt: true })}
+          onPress={() => onWahl(true)}
           style={styles.flex}
           testID="sage-stimmt"
         />
         <Knopf
           titel={t('glaubstDuMir.sagUnsinn')}
-          onPress={() => senden({ typ: 'aussage', spieler: wer, stimmt: false })}
+          onPress={() => onWahl(false)}
           style={styles.flex}
           testID="sage-unsinn"
         />
@@ -117,10 +138,33 @@ function Sprechen({ zustand: z, senden, wer, oben }: Props & { wer: SpielerId; o
   );
 }
 
-/** Wahl und Einsatz auf einem Bildschirm (DECISIONS.md). */
+/** Nur der Sprecher: der Satz zum Vorlesen, mit seiner Antwort am Ende. */
+function Vorlesen({
+  zustand: z,
+  stimmt,
+  onFertig,
+}: Props & { stimmt: boolean; onFertig: () => void }) {
+  const { t } = useTranslation();
+  const runde = z.runden[z.index];
+  if (!runde) return null;
+  return (
+    <View style={styles.block} testID="vorlesen">
+      <Schrift art="etikett" gedaempft>
+        {t('glaubstDuMir.liesVor')}
+      </Schrift>
+      <Schrift art="titel">{`„${runde.behauptung.behauptung}“`}</Schrift>
+      <Schrift art="textFett">{t('glaubstDuMir.undSag')}</Schrift>
+      <Schrift art="ueberschrift" testID="vorlesen-antwort">
+        {stimmt ? t('glaubstDuMir.satzStimmt') : t('glaubstDuMir.satzUnsinn')}
+      </Schrift>
+      <Knopf titel={t('glaubstDuMir.vorgelesen')} onPress={onFertig} testID="vorgelesen" />
+    </View>
+  );
+}
+
+/** Nur „Glaub ich“ oder „Glaub ich nicht“ und der Einsatz; den Satz hat man nur gehört. */
 function Wette({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId }) {
   const { t } = useTranslation();
-  const kurz = useKurzerBildschirm();
   const [glaube, setGlaube] = useState<boolean | null>(null);
   const [einsatz, setEinsatz] = useState(0);
   const runde = z.runden[z.index];
@@ -131,17 +175,6 @@ function Wette({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId })
     glaube === null ? '' : glaube ? t('glaubstDuMir.glaubIch') : t('glaubstDuMir.glaubIchNicht');
   return (
     <View style={styles.block}>
-      <Schrift gedaempft numberOfLines={kurz ? 2 : 3}>
-        {runde.behauptung.behauptung}
-      </Schrift>
-      {z.aussage === null ? null : (
-        <Schrift art="textFett" testID="glaube-aussage">
-          {t('glaubstDuMir.sagt', {
-            name: sprecher.name,
-            aussage: z.aussage ? t('glaubstDuMir.aussageStimmt') : t('glaubstDuMir.aussageUnsinn'),
-          })}
-        </Schrift>
-      )}
       <Schrift art="ueberschrift">{t('glaubstDuMir.glaubstDu', { name: sprecher.name })}</Schrift>
       <Auswahl<string>
         beschriftung={t('glaubstDuMir.glaubstDu', { name: sprecher.name })}

@@ -4,6 +4,7 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react-n
 
 import { aktuellerSchritt, vetoUebrig } from '@/engine/partie';
 import { teilschritt, type FinaleZustand } from '@/games/finale/logic';
+import type { GlaubstDuMirZustand } from '@/games/glaubstDuMir/logic';
 import type { WundertueteZustand } from '@/games/wundertuete/logic';
 import { TIMER_MS } from '@/engine/timer';
 import { FluechtigerGesehenSpeicher } from '@/content/gesehen';
@@ -96,10 +97,18 @@ async function schritt(): Promise<void> {
       }
       return druecke('partie-weiter');
     case 'glaubstDuMir':
-      if (name === 'sprechen') return druecke('sage-unsinn');
+      if (name === 'sprechen') {
+        // Erst wählen, dann bekommt nur der Sprecher den Satz zum Vorlesen.
+        if (screen.queryByTestId('vorlesen')) return druecke('vorgelesen');
+        return druecke('sage-unsinn');
+      }
       if (name === 'wetten') {
         // Kein Daumen-Bildschirm mehr: direkt abstimmen.
         expect(screen.queryByTestId('daumen')).toBeNull();
+        // Den Satz hören die anderen nur, auf dem Bildschirm steht er nicht.
+        const g = runde.zustand as GlaubstDuMirZustand;
+        const satz = g.runden[g.index]!.behauptung.behauptung;
+        expect(screen.queryByText(satz, { exact: false })).toBeNull();
         await fireEvent.press(screen.getByLabelText('Glaub ich'));
         return druecke('glaube-abgeben');
       }
