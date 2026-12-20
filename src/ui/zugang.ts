@@ -24,7 +24,8 @@ export function useFarbsehschwaeche(): boolean {
   return useEinstellung('farbsehschwaeche');
 }
 
-export type HaptikArt = 'tipp' | 'erfolg' | 'fehler' | 'warnung';
+/** `auswahl`: das feinste Ticken, z. B. bei jedem Schritt des Einsatz-Reglers. */
+export type HaptikArt = 'tipp' | 'auswahl' | 'erfolg' | 'fehler' | 'warnung';
 
 /** Kurze Vibration (SPEC 16.5), nur wenn Haptik in den Einstellungen an ist. */
 export function useHaptik(): (art: HaptikArt) => void {
@@ -33,15 +34,17 @@ export function useHaptik(): (art: HaptikArt) => void {
     (art: HaptikArt) => {
       if (!an) return;
       const vibration =
-        art === 'tipp'
-          ? Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
-          : Haptics.notificationAsync(
-              art === 'erfolg'
-                ? Haptics.NotificationFeedbackType.Success
-                : art === 'fehler'
-                  ? Haptics.NotificationFeedbackType.Error
-                  : Haptics.NotificationFeedbackType.Warning,
-            );
+        art === 'auswahl'
+          ? Haptics.selectionAsync()
+          : art === 'tipp'
+            ? Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
+            : Haptics.notificationAsync(
+                art === 'erfolg'
+                  ? Haptics.NotificationFeedbackType.Success
+                  : art === 'fehler'
+                    ? Haptics.NotificationFeedbackType.Error
+                    : Haptics.NotificationFeedbackType.Warning,
+              );
       // Ohne Vibrationsmotor (z. B. manche Tablets) passiert einfach nichts.
       vibration.catch(() => undefined);
     },

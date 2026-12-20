@@ -1085,3 +1085,9 @@ Format pro Eintrag:
   - Die Reihenfolge der Kacheln ist pro Runde fest gemischt, nie zweimal dasselbe Spiel nebeneinander. Das Spiel selbst steht schon vorher fest (Partieplan); die Walze zeigt es nur spannend.
   - Anleitung „Ablauf einer Partie“: Satz zur Walze ergänzt.
 - **Begründung:** Wunsch des Nutzers: Die Minispiele sollen in einem Balken durchlaufen, langsamer werden und auf einem stehen bleiben. Eigenes Design im Küchentisch-Stil, kein Nachbau einer anderen App.
+
+## 2026-12-20 · Einsatz-Regler klickt und tickt
+
+- **Betrifft:** „Einsatz-Regler leichter zu ziehen“, SPEC 16.5 (Haptik)
+- **Entscheidung:** Jedes Mal, wenn der Einsatz-Regler auf einen neuen Wert springt (beim Ziehen und über die Bedienungshilfen), kommt ein ganz kurzes, leises Klicken (neuer Klang `tick.wav`, errechnet mit `npm run klaenge`) und ein leichtes Ticken des Vibrationsmotors (Auswahl-Haptik, die feinste Stufe). Beim schnellen Ziehen höchstens alle 35 ms, damit es nicht rattert. Das Klicken folgt der Einstellung „Sound“, das Ticken der Einstellung „Haptik“. Gilt überall, wo der Regler vorkommt (alle Wetten, Finale).
+- **Begründung:** Wunsch des Nutzers: Beim Einstellen der Chips ein Klicken oder ganz leichtes Vibrieren.

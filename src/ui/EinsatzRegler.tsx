@@ -3,8 +3,13 @@ import { useTranslation } from 'react-i18next';
 import { type LayoutChangeEvent, PanResponder, StyleSheet, View } from 'react-native';
 
 import { useTheme } from './theme';
-import { abstand, TIPPFLAECHE_MIN } from './tokens';
 import { formatiereZahl } from './zahlen';
+import { useKlang } from './klang';
+import { abstand, TIPPFLAECHE_MIN } from './tokens';
+import { useHaptik } from './zugang';
+
+/** Mindestabstand zwischen zwei Klicks beim Ziehen. */
+export const TICK_ABSTAND_MS = 35;
 
 /** Schrittweite des Reglers: grob genug für den Daumen, fein genug bei wenigen Chips. */
 export function reglerSchritt(max: number): number {
@@ -51,16 +56,42 @@ export function EinsatzRegler({
   // Die Gesten-Handler entstehen einmal und lesen die aktuellen Werte aus `stand`. `startX` ist,
   // wo der Finger aufgesetzt hat: Beim Ziehen zählt nur der Weg seitdem. So springt der Wert
   // nicht, wenn der Finger über den Griff oder aus dem Regler rutscht.
-  const stand = useRef({ breite, max, onAendern, festerSchritt, startX: 0 });
+  const klang = useKlang();
+  const haptik = useHaptik();
+  // Bei jedem neuen Wert ein leises Klicken und ein ganz leichtes Ticken (Wunsch des Nutzers),
+  // höchstens alle 35 ms, damit schnelles Ziehen nicht rattert.
+  const rueckmeldung = (neu: number) => {
+    const s = stand.current;
+    if (neu === s.letzter) return;
+    s.letzter = neu;
+    const jetzt = Date.now();
+    if (jetzt - s.zuletztGeklickt < TICK_ABSTAND_MS) return;
+    s.zuletztGeklickt = jetzt;
+    s.klang('tick');
+    s.haptik('auswahl');
+  };
+  const stand = useRef({
+    breite,
+    max,
+    onAendern,
+    festerSchritt,
+    startX: 0,
+    letzter: wert,
+    zuletztGeklickt: 0,
+    klang,
+    haptik,
+  });
   useEffect(() => {
-    Object.assign(stand.current, { breite, max, onAendern, festerSchritt });
+    Object.assign(stand.current, { breite, max, onAendern, festerSchritt, klang, haptik });
   });
   // Der Ref wird nur in den Gesten-Handlern gelesen, nie beim Zeichnen.
   // eslint-disable-next-line react-hooks/refs
   const [handler] = useState(() => {
     const setze = (x: number) => {
       const s = stand.current;
-      s.onAendern(wertAusPosition(x, s.breite, s.max, s.festerSchritt));
+      const neu = wertAusPosition(x, s.breite, s.max, s.festerSchritt);
+      rueckmeldung(neu);
+      s.onAendern(neu);
     };
     return PanResponder.create({
       // Der Regler gewinnt gegen umgebende Flächen (Scrollen, Antippen), sobald er berührt wird.
@@ -95,7 +126,9 @@ export function EinsatzRegler({
       accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
       onAccessibilityAction={(e) => {
         const neu = e.nativeEvent.actionName === 'increment' ? wert + schritt : wert - schritt;
-        onAendern(Math.min(max, Math.max(0, neu)));
+        const begrenzt = Math.min(max, Math.max(0, neu));
+        rueckmeldung(begrenzt);
+        onAendern(begrenzt);
       }}
       onLayout={(e: LayoutChangeEvent) => {
         setBreite(e.nativeEvent.layout.width);

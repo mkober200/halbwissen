@@ -3,6 +3,7 @@
  * assets/klaenge/chip.wav   – ein Chip landet auf einem anderen („klack“)
  * assets/klaenge/stapel.wav – mehrere Chips fallen schnell hintereinander auf einen Stapel
  * assets/klaenge/trommel.wav – kurzer Trommelwirbel (1,5 s) mit Schlag am Ende
+ * assets/klaenge/tick.wav   – leises Klicken für jeden Schritt am Einsatz-Regler
  * assets/klaenge/musik.wav   – sanfte Hintergrundmusik, nahtlos wiederholbar (gut 45 s)
  * Aufruf: npm run klaenge
  */
@@ -83,6 +84,16 @@ mkdirSync(ordner, { recursive: true });
 const chip = new Float32Array(Math.floor(0.12 * RATE));
 klack(chip, 0, 1, 1, 7);
 writeFileSync(join(ordner, 'chip.wav'), alsWav(chip));
+
+// Tick: ein ganz kurzes, leises Klicken wie ein Rasten am Drehrad (Einsatz-Regler).
+const tick = new Float32Array(Math.floor(0.03 * RATE));
+for (let i = 0; i < tick.length; i += 1) {
+  const t = i / RATE;
+  tick[i] =
+    0.6 * Math.sin(2 * Math.PI * 3200 * t) * Math.exp(-t / 0.0025) +
+    0.4 * Math.sin(2 * Math.PI * 1400 * t) * Math.exp(-t / 0.004);
+}
+writeFileSync(join(ordner, 'tick.wav'), alsWav(tick, RATE, 0.35));
 
 // Stapel: 10 Chips im Takt des Podiums (55 ms), leicht unterschiedlich hoch und laut.
 const stapel = new Float32Array(Math.floor(0.7 * RATE));
@@ -217,4 +228,6 @@ for (let runde = 0; runde < 2; runde += 1) {
 }
 writeFileSync(join(ordner, 'musik.wav'), alsWav(musik, MUSIK_RATE, 0.5, false));
 
-console.log('Klänge erzeugt: chip.wav, stapel.wav, trommel.wav, musik.wav in assets/klaenge');
+console.log(
+  'Klänge erzeugt: chip.wav, tick.wav, stapel.wav, trommel.wav, musik.wav in assets/klaenge',
+);

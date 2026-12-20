@@ -12,6 +12,7 @@ import { useEinstellung } from '../einstellungen/store';
 const DATEIEN = {
   chip: require('../../assets/klaenge/chip.wav') as number,
   stapel: require('../../assets/klaenge/stapel.wav') as number,
+  tick: require('../../assets/klaenge/tick.wav') as number,
   trommel: require('../../assets/klaenge/trommel.wav') as number,
 } as const;
 
