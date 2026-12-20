@@ -15,7 +15,8 @@ import { useKlang } from '@/ui/klang';
 import { Schrift } from '@/ui/Schrift';
 import { spielSymbol, SYMBOL_GEWICHT } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
-import { abstand, radius } from '@/ui/tokens';
+import { abstand, kante, kraeftigerRand, radius } from '@/ui/tokens';
+import { trenneName } from '@/ui/trennung';
 import { useBewegungReduziert, useHaptik } from '@/ui/zugang';
 
 /** So lange dreht die Walze, bis sie steht. */
@@ -28,6 +29,8 @@ export const WALZE_REDUZIERT_MS = 900;
 const KACHEL_BREITE = 112;
 const KACHEL_HOEHE = 104;
 const KACHEL_ABSTAND = abstand.s;
+/** So viele Zeichen passen sicher in eine Zeile der Kachel; längere Wörter werden getrennt. */
+const KACHEL_ZEICHEN = 10;
 const SCHRITT = KACHEL_BREITE + KACHEL_ABSTAND;
 /** Wie viele Kacheln vor dem Ziel durchlaufen: gut zweieinhalb Runden durch alle Spiele. */
 const RUNDEN = 2.5;
@@ -86,7 +89,7 @@ export function Auslosung({
   onFertig: () => void;
 }) {
   const { t } = useTranslation();
-  const { farben } = useTheme();
+  const { farben, modus } = useTheme();
   const reduziert = useBewegungReduziert();
   const klang = useKlang();
   const haptik = useHaptik();
@@ -148,7 +151,10 @@ export function Auslosung({
         {steht ? t(karte.name) : t('auslosung.titel')}
       </Schrift>
       <View
-        style={[styles.balken, { backgroundColor: farben.flaeche, borderColor: farben.linien }]}
+        style={[
+          styles.balken,
+          { backgroundColor: farben.flaeche, borderColor: kraeftigerRand[modus] },
+        ]}
       >
         <Animated.View style={[styles.lauf, laufStil]}>
           {kacheln.map((id, i) => (
@@ -189,7 +195,7 @@ function Kachel({ id, gewaehlt }: { id: SpielId; gewaehlt: boolean }) {
       <View style={[styles.streifen, { backgroundColor: farbe }]} />
       <Symbol size={32} color={farbe} weight={SYMBOL_GEWICHT} />
       <Schrift art="klein" numberOfLines={2} style={styles.mittig}>
-        {t(KARTEN[id].name)}
+        {trenneName(t(KARTEN[id].name), KACHEL_ZEICHEN)}
       </Schrift>
     </View>
   );
@@ -203,7 +209,8 @@ const styles = StyleSheet.create({
   balken: {
     height: KACHEL_HOEHE + 2 * abstand.m,
     borderRadius: radius.karte,
-    borderWidth: 2,
+    borderWidth: 2.5,
+    borderBottomWidth: 2.5 + kante.kachel,
     overflow: 'hidden',
     justifyContent: 'center',
   },
@@ -211,15 +218,16 @@ const styles = StyleSheet.create({
   kachel: {
     width: KACHEL_BREITE,
     height: KACHEL_HOEHE,
-    borderRadius: radius.klein,
+    borderRadius: radius.kachel - 4,
     borderWidth: 2,
+    borderBottomWidth: 2 + kante.kachel,
     alignItems: 'center',
     justifyContent: 'center',
     gap: abstand.xs,
     paddingHorizontal: abstand.xs,
     overflow: 'hidden',
   },
-  kachelGewaehlt: { borderWidth: 3 },
+  kachelGewaehlt: { borderWidth: 3, borderBottomWidth: 3 + kante.kachel },
   streifen: { position: 'absolute', top: 0, left: 0, right: 0, height: 6 },
   marke: { position: 'absolute', left: 0, right: 0, alignItems: 'center' },
   markeOben: { top: 0 },

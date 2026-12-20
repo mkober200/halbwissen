@@ -22,10 +22,16 @@ import {
   kante,
   radius,
   saeulenFlaeche,
+  schriftgroesse,
   textAufFlaeche,
   textAufGold,
 } from './tokens';
+import { useGetrennterName } from './trennung';
 import { useFarbsehschwaeche } from './zugang';
+
+/** Was neben dem Spielnamen von der Bildschirmbreite abgeht: Ränder, im Banner auch das Symbol. */
+const NAME_RAND = 64;
+const BANNER_RAND = 120;
 
 export type SpielkartenText = {
   name: string;
@@ -81,6 +87,8 @@ export function Spielkarte({
   const eng = useWindowDimensions().height < 900;
   const SaeulenSymbol = saeule ? saeulenSymbol[saeule] : null;
   const marke = eng ? MARKE_ENG : MARKE;
+  // Ein langer Name wird mit Bindestrich getrennt, nie mitten im Wort umbrochen.
+  const nameZeilen = useGetrennterName(name, eng ? 28 : schriftgroesse.titel, NAME_RAND);
 
   const kopf = (
     <View style={[styles.kopf, eng && styles.kopfEng]} accessible accessibilityRole="header">
@@ -94,7 +102,7 @@ export function Spielkarte({
         <Symbol size={eng ? 30 : 40} color={flaeche.basis} weight={SYMBOL_GEWICHT} />
       </View>
       <Schrift art="titel" mittig farbe={textAufFlaeche} style={eng && styles.nameEng}>
-        {name}
+        {nameZeilen}
       </Schrift>
       {spielSymbol && saeule && SaeulenSymbol ? (
         <View style={styles.saeule}>
@@ -196,6 +204,7 @@ export function SpielBanner({
 }: BannerProps) {
   const Symbol = spielSymbol ?? (saeule ? saeulenSymbol[saeule] : symbol.krone);
   const flaeche = flaecheFuer(saeule);
+  const nameZeilen = useGetrennterName(name, schriftgroesse.titel, BANNER_RAND);
 
   return (
     <View
@@ -208,7 +217,7 @@ export function SpielBanner({
         <View style={styles.bannerKopf}>
           <Symbol size={32} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
           <Schrift art="titel" style={styles.bannerName}>
-            {name}
+            {nameZeilen}
           </Schrift>
         </View>
         <Schrift art="textFett">{prinzip}</Schrift>

@@ -1244,3 +1244,9 @@ Format pro Eintrag:
   - **Eigene Spielflächen:** Innere Uhr zeigt eine Stoppuhr ohne Zeiger mit der Zielzeit; nach „Start“ wird sie grün und zeigt nur „Läuft …“. Höher oder tiefer hat zwei große Tasten mit „oder“ dazwischen. Wundertüte zeigt Gebot und Countdown auf der Farbfläche. Chipturm, Merk dir das, Buchstabensalat und Reaktion beginnen mit „Gib das Handy …“ auf der Farbfläche; der Spieltisch des Chipturms bleibt.
   - **Kein zusätzliches Scrollen:** Gemessen bei 5 und 12 Spielern auf den Größen von iPhone 14, 13 mini und SE. Nach dem Podium stehen „Revanche“ und „Zum Start“ nebeneinander.
 - **Begründung:** Wunsch des Nutzers: Die App soll professioneller und ansprechender aussehen, und zwar wirklich jedes Spiel, auch Innere Uhr und Chipturm. Er hat die Entwürfe dazu freigegeben.
+
+## 2026-12-20 · Spielnamen brechen nie mitten im Wort um
+
+- **Betrifft:** SPEC 16 (Design), Spielkarte, Banner für bekannte Spiele, Auslosungs-Walze
+- **Entscheidung:** Passt ein langes Wort eines Spielnamens nicht in die Zeile, wird es an einer sinnvollen Stelle mit Bindestrich getrennt, zum Beispiel „Buchstaben-“ und „salat“. Es steht nie ein einzelner Buchstabe oder ein kurzer Rest allein in der nächsten Zeile. Die Trennstellen stehen an einer Stelle (`src/ui/trennung.ts`) und gelten für Spielkarte, Banner und Walze. Ein Test verlangt für jedes Wort mit mehr als 9 Zeichen in einem Spielnamen eine Trennstelle, damit auch neue Spiele sie bekommen. Der vorgelesene Name bleibt ungetrennt.
+- **Begründung:** Wunsch des Nutzers: Ein Spielname soll nie so umbrechen, dass „Buchstabensala“ und „t“ entsteht; lieber mit Bindestrich trennen. Weiche Trennzeichen beachtet Android nicht zuverlässig, deshalb wird die Trennung selbst gesetzt.

@@ -35,8 +35,10 @@ export function Rangliste({
   hervorheben?: ReadonlySet<SpielerId>;
 }) {
   const { t } = useTranslation();
+  // Ab sieben Zeilen stehen Chips und Veränderung nebeneinander, damit die Liste auf den Bildschirm passt.
+  const dicht = eintraege.length > DICHT_AB;
   return (
-    <View style={styles.liste} accessibilityRole="list">
+    <View style={[styles.liste, dicht && styles.listeDicht]} accessibilityRole="list">
       {eintraege.map((e) => (
         <SpielerZeile
           key={e.spieler.id}
@@ -56,7 +58,7 @@ export function Rangliste({
             </Schrift>
           }
           hinten={
-            <View style={styles.chips}>
+            <View style={dicht ? styles.chipsDicht : styles.chips}>
               <ChipAnzeige betrag={e.spieler.chips} />
               {e.delta !== undefined ? <ChipDelta betrag={e.delta} /> : null}
             </View>
@@ -67,8 +69,13 @@ export function Rangliste({
   );
 }
 
+/** Ab so vielen Zeilen wird die Rangliste enger gesetzt. */
+export const DICHT_AB = 6;
+
 const styles = StyleSheet.create({
   liste: { gap: abstand.s },
+  listeDicht: { gap: abstand.xs },
+  chipsDicht: { flexDirection: 'row', alignItems: 'center', gap: abstand.s },
   platz: { minWidth: 32 },
   chips: { alignItems: 'flex-end', gap: abstand.xs },
 });
