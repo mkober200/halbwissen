@@ -745,3 +745,15 @@ Format pro Eintrag:
 - **Betrifft:** SPEC 16.5, Einträge „Intro bei jedem Start“ und „Intro 30 % langsamer“ oben
 - **Entscheidung:** Die Säulenkarten im Intro werden ruhiger ausgeteilt und umgedreht. Zeiten jeweils vor dem Faktor 1,3 aus `INTRO_TEMPO`: alle 240 ms eine Karte (vorher 120 ms), jede fliegt 350 ms; 400 ms Pause; dann alle 320 ms eine Karte umdrehen (vorher 180 ms), je 400 ms (vorher 250 ms). Das Umdrehen ist flach: Die Karte wird schmal, wechselt die Seite, wird wieder breit und hebt sich dabei leicht an. Es nutzt keine 3D-Perspektive mehr, wie schon beim Logo-Chip. Das Intro dauert damit etwa 5,3 statt 3,9 Sekunden, ein Tipp überspringt es weiterhin. Mit „Bewegung reduzieren“ blenden die Karten gemeinsam und gleich offen ein, weil das Intro dort nur etwa 1,5 Sekunden dauert und das Umdrehen nicht mehr zu sehen war.
 - **Begründung:** Rückmeldung des Nutzers zur Testversion 3h: Die Karten kommen zu schnell und werden nicht umgedreht. Die 3D-Drehung war auf dem Gerät nicht als Umdrehen zu erkennen; die flache Variante sieht auf allen Geräten gleich aus.
+
+## 2026-12-20 · Knopf für Hell und Dunkel auf dem Startbildschirm
+
+- **Betrifft:** SPEC 16.2 („Das Farbschema folgt dem System“), 15.1, Eintrag „Startbildschirm mit Kopfzeile“ oben
+- **Entscheidung:** Oben rechts auf dem Startbildschirm steht links neben der Anleitung ein dritter Symbol-Knopf (48 pt Tippfläche). Im hellen Design zeigt er einen Mond und wechselt ins dunkle, im dunklen eine Sonne und wechselt ins helle. Vorlese-Text „Zum dunklen Design wechseln“ bzw. „Zum hellen Design wechseln“. Bis jemand tippt, folgt die App wie bisher dem System. Danach gilt die eigene Wahl und bleibt nach einem Neustart erhalten (neue Einstellung `farbschema`: system, hell, dunkel). Die Statusleiste passt sich an.
+- **Begründung:** Wunsch des Nutzers.
+
+## 2026-12-20 · 18+-Beschreibung: „spicy“ statt „frecher“
+
+- **Betrifft:** Eintrag „Altersstufe beim Spielstart wählen“ oben (nur Texte in der App)
+- **Entscheidung:** Der Knopf 18+ sagt jetzt „Wie Standard, dazu spicy Fragen bei „Wer von uns …?“ und „Hand aufs Herz“.“ Der Bestätigungsdialog sagt „… wird es spicy, aber nie explizit.“ Die Regeln für die Fragen bleiben unverändert.
+- **Begründung:** Wunsch des Nutzers.

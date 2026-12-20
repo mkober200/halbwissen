@@ -125,7 +125,7 @@ describe('Ein Handy: Altersstufe beim Spielstart', () => {
     await mitDrei();
     expect(screen.getByTestId('alter-familie')).toHaveTextContent(/ganze Familie/);
     expect(screen.getByTestId('alter-standard')).toHaveTextContent(/Anspruchsvolle Fragen/);
-    expect(screen.getByTestId('alter-erwachsen')).toHaveTextContent(/frechere Fragen/);
+    expect(screen.getByTestId('alter-erwachsen')).toHaveTextContent(/spicy Fragen/);
   });
 
   it('wählt 18+ erst nach Bestätigung und startet die Partie damit', async () => {

@@ -27,7 +27,7 @@ export default function RootLayout() {
     [schriftfamilie.textFett]: AtkinsonHyperlegible_700Bold,
   });
   const einstellungenGeladen = useEinstellungsStore((zustand) => zustand.geladen);
-  const { farben } = useTheme();
+  const { farben, modus } = useTheme();
   // Der Splash bleibt stehen, bis Schriften und gespeicherte Einstellungen da sind.
   const bereit = (schriftenGeladen || schriftFehler !== null) && einstellungenGeladen;
 
@@ -48,7 +48,7 @@ export default function RootLayout() {
 
   return (
     <>
-      <StatusBar style="auto" />
+      <StatusBar style={modus === 'dunkel' ? 'light' : 'dark'} />
       <Stack
         screenOptions={{
           headerShown: false,

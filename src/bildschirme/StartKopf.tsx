@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { interpolate, type SharedValue, useAnimatedStyle } from 'react-native-reanimated';
 
+import { setzeEinstellung } from '@/einstellungen/store';
 import { HalbChip } from '@/ui/HalbChip';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
@@ -55,12 +56,12 @@ export function StartLogo({ wechsel }: Props) {
 function KopfKnopf({
   symbol: Symbol,
   beschriftung,
-  ziel,
+  onPress,
   testID,
 }: {
   symbol: Icon;
   beschriftung: string;
-  ziel: '/anleitung' | '/einstellungen';
+  onPress: () => void;
   testID: string;
 }) {
   const { farben } = useTheme();
@@ -68,7 +69,7 @@ function KopfKnopf({
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={beschriftung}
-      onPress={() => router.push(ziel)}
+      onPress={onPress}
       style={({ pressed }) => [styles.knopf, pressed && styles.gedrueckt]}
       testID={testID}
     >
@@ -77,21 +78,30 @@ function KopfKnopf({
   );
 }
 
-/** Rechts oben: Anleitung und Einstellungen (DECISIONS.md). */
+/** Rechts oben: Hell/Dunkel, Anleitung und Einstellungen (DECISIONS.md). */
 export function KopfKnoepfe() {
   const { t } = useTranslation();
+  const { modus } = useTheme();
+  // Das Symbol zeigt, wohin der Knopf wechselt: im hellen Design der Mond, im dunklen die Sonne.
+  const zuDunkel = modus === 'hell';
   return (
     <View style={styles.knoepfe}>
       <KopfKnopf
+        symbol={zuDunkel ? symbol.dunkel : symbol.hell}
+        beschriftung={t(zuDunkel ? 'start.zuDunkel' : 'start.zuHell')}
+        onPress={() => void setzeEinstellung('farbschema', zuDunkel ? 'dunkel' : 'hell')}
+        testID="start-farbschema"
+      />
+      <KopfKnopf
         symbol={symbol.anleitung}
         beschriftung={t('start.anleitung')}
-        ziel="/anleitung"
+        onPress={() => router.push('/anleitung')}
         testID="start-anleitung"
       />
       <KopfKnopf
         symbol={symbol.einstellungen}
         beschriftung={t('start.einstellungen')}
-        ziel="/einstellungen"
+        onPress={() => router.push('/einstellungen')}
         testID="start-einstellungen"
       />
     </View>

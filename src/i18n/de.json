@@ -14,7 +14,9 @@
     "saeuleLabel": "Säule {{name}}",
     "einstellungen": "Einstellungen",
     "spielStarten": "Spiel starten",
-    "anleitung": "Anleitung"
+    "anleitung": "Anleitung",
+    "zuDunkel": "Zum dunklen Design wechseln",
+    "zuHell": "Zum hellen Design wechseln"
   },
   "saeule": {
     "wissen": "Wissen",
@@ -490,10 +492,10 @@
     },
     "erwachsen": {
       "titel": "18+",
-      "text": "Wie Standard, dazu frechere Fragen bei „Wer von uns …?“ und „Hand aufs Herz“."
+      "text": "Wie Standard, dazu spicy Fragen bei „Wer von uns …?“ und „Hand aufs Herz“."
     },
     "dialogTitel": "Erwachsene (18+)",
-    "dialogText": "Gleich anspruchsvoll wie Standard. Bei „Wer von uns …?“ und „Hand aufs Herz“ wird es frecher, auch mal pikant, aber nie explizit.",
+    "dialogText": "Gleich anspruchsvoll wie Standard. Bei „Wer von uns …?“ und „Hand aufs Herz“ wird es spicy, aber nie explizit.",
     "dialogBestaetigen": "Alle hier sind mindestens 18"
   }
 }

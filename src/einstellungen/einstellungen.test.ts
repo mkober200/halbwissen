@@ -19,6 +19,7 @@ describe('Schema der Einstellungen (SPEC 15.1)', () => {
       haptik: true,
       schriftgroesse: 'system',
       farbsehschwaeche: false,
+      farbschema: 'system',
       bewegung: 'system',
       altersstufe: 'standard',
       einfuehrungGesehen: false,

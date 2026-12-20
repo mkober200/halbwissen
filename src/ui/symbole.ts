@@ -54,6 +54,8 @@ const { QuestionIcon } = require('phosphor-react-native/src/icons/Question') as 
 const { GearSixIcon } = require('phosphor-react-native/src/icons/GearSix') as {
   GearSixIcon: Icon;
 };
+const { SunIcon } = require('phosphor-react-native/src/icons/Sun') as { SunIcon: Icon };
+const { MoonIcon } = require('phosphor-react-native/src/icons/Moon') as { MoonIcon: Icon };
 const { CaretLeftIcon } = require('phosphor-react-native/src/icons/CaretLeft') as {
   CaretLeftIcon: Icon;
 };
@@ -129,6 +131,8 @@ export const symbol = {
   fehler: WarningCircleIcon,
   hilfe: QuestionIcon,
   einstellungen: GearSixIcon,
+  hell: SunIcon,
+  dunkel: MoonIcon,
   zurueck: CaretLeftIcon,
   weiter: CaretRightIcon,
   haken: CheckIcon,

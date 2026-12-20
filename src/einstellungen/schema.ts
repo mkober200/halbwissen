@@ -11,6 +11,8 @@ export const AVATAR_FARBEN = 6;
 export const SCHRIFTGROESSEN = ['system', 'gross'] as const;
 /** „system“ folgt der Einstellung des Geräts (SPEC 15.1). */
 export const BEWEGUNGSARTEN = ['system', 'reduziert', 'normal'] as const;
+/** „system“ folgt dem Hell/Dunkel-Schema des Geräts, bis jemand oben auf dem Startbildschirm umschaltet. */
+export const FARBSCHEMATA = ['system', 'hell', 'dunkel'] as const;
 
 const avatarSchema = z.object({
   figur: z
@@ -44,6 +46,7 @@ export const einstellungenSchema = z.object({
   schriftgroesse: z.enum(SCHRIFTGROESSEN).catch('system'),
   farbsehschwaeche: z.boolean().catch(false),
   bewegung: z.enum(BEWEGUNGSARTEN).catch('system'),
+  farbschema: z.enum(FARBSCHEMATA).catch('system'),
   altersstufe: z.enum(ALTERSSTUFEN).catch('standard'),
   einfuehrungGesehen: z.boolean().catch(false),
 });
