@@ -460,6 +460,7 @@
   "werVonUns": {
     "stimme": "Deine Stimme: Wer passt am besten?",
     "meisteStimmen": "Die meisten Stimmen",
+    "erstStimme": "Erst einen Namen antippen",
     "stimmenBeschriftung_one": "{{name}}: {{count}} Stimme",
     "stimmenBeschriftung_other": "{{name}}: {{count}} Stimmen",
     "richtigGetippt": "Richtig getippt: {{namen}}",

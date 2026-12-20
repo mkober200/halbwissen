@@ -253,7 +253,7 @@ export function ErgebnisKopf({
             <Symbol size={kurz ? 36 : 48} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
           ) : null}
           {frage ? (
-            <Schrift art="klein" mittig numberOfLines={2}>
+            <Schrift art="klein" mittig numberOfLines={kurz ? 1 : 2}>
               {frage}
             </Schrift>
           ) : null}
