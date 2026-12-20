@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   type GestureResponderEvent,
+  type HostInstance,
   type LayoutChangeEvent,
   Platform,
   StyleSheet,
@@ -117,7 +118,11 @@ function useSensor(): boolean | null {
   useEffect(() => {
     let aktiv = true;
     Accelerometer.isAvailableAsync()
-      .then((ja) => aktiv && setDa(ja))
+      .then((ja) => {
+        // Manche Browser melden einen Sensor, liefern aber nichts: Abo einmal ausprobieren.
+        if (ja) Accelerometer.addListener(() => undefined).remove();
+        if (aktiv) setDa(ja);
+      })
       .catch(() => aktiv && setDa(false));
     return () => {
       aktiv = false;
@@ -319,13 +324,19 @@ function Spielfeld({
     return () => cancelAnimationFrame(rahmen);
   }, [phase, pausiert, mitSensor, pfad, haptik]);
 
+  const feldRef = useRef<HostInstance>(null);
+  const feldLage = useRef({ x: 0, y: 0 });
   const fingerBei = (e: GestureResponderEvent) => {
     if (mitSensor || breite === 0) return;
     lauf.current.finger = {
-      x: e.nativeEvent.locationX / breite,
-      y: e.nativeEvent.locationY / breite,
+      x: (e.nativeEvent.pageX - feldLage.current.x) / breite,
+      y: (e.nativeEvent.pageY - feldLage.current.y) / breite,
     };
   };
+  const messen = () =>
+    feldRef.current?.measureInWindow((x, y) => {
+      feldLage.current = { x, y };
+    });
 
   const px = (anteil: number) => anteil * breite;
   const zielFarbe = bild.drin ? farben.richtig : spieltisch.schrift;
@@ -345,10 +356,17 @@ function Spielfeld({
           style={styles.filz}
           accessible
           accessibilityLabel={t('ruhigeHand.feld')}
-          onLayout={(e: LayoutChangeEvent) => setBreite(e.nativeEvent.layout.width)}
+          ref={feldRef}
+          onLayout={(e: LayoutChangeEvent) => {
+            setBreite(e.nativeEvent.layout.width);
+            messen();
+          }}
           onStartShouldSetResponder={() => !mitSensor}
           onMoveShouldSetResponder={() => !mitSensor}
-          onResponderGrant={fingerBei}
+          onResponderGrant={(e) => {
+            messen();
+            fingerBei(e);
+          }}
           onResponderMove={fingerBei}
           onResponderRelease={() => {
             lauf.current.finger = null;
@@ -404,7 +422,12 @@ function Spielfeld({
           ) : null}
           {phase === 'countdown' ? (
             <View style={styles.countdown} pointerEvents="none">
-              <Schrift art="titel" farbe={spieltisch.schrift} testID="rh-countdown">
+              <Schrift
+                art="titel"
+                farbe={spieltisch.schrift}
+                style={styles.countdownZahl}
+                testID="rh-countdown"
+              >
                 {String(Math.max(1, anzeige.rest))}
               </Schrift>
             </View>
@@ -482,5 +505,7 @@ const styles = StyleSheet.create({
     ...StyleSheet.absoluteFill,
     alignItems: 'center',
     justifyContent: 'center',
+    backgroundColor: 'rgba(0,0,0,0.35)',
   },
+  countdownZahl: { fontSize: 120, lineHeight: 132 },
 });

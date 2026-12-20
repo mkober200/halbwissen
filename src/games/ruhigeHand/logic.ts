@@ -69,8 +69,9 @@ export function neuerPfad(zufall: Zufall): Pfad {
     weite,
   });
   return {
-    x: [welle(0.12, 0.2, 0.22), welle(0.3, 0.45, 0.1)],
-    y: [welle(0.1, 0.18, 0.22), welle(0.28, 0.42, 0.1)],
+    // Langsam genug, dass man mit Neigen folgen kann (höchstens etwa ein Drittel Feld pro s).
+    x: [welle(0.08, 0.13, 0.24), welle(0.18, 0.26, 0.08)],
+    y: [welle(0.07, 0.12, 0.24), welle(0.17, 0.25, 0.08)],
   };
 }
 
