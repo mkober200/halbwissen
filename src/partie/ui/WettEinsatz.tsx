@@ -20,7 +20,7 @@ type Props = {
 };
 
 /**
- * Einsatz beim Wetten (DECISIONS.md): ein Regler von 0 bis 500 Chips in Zehnerschritten,
+ * Einsatz beim Wetten (DECISIONS.md): ein Regler von 0 bis 300 Chips in Zehnerschritten,
  * höchstens der eigene Chipstand. Links steht der gewählte Betrag.
  */
 export function WettEinsatz({ titel, chips, wert, onAendern, testID }: Props) {

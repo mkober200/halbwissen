@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import type { Siegerwette } from '@/engine/siegerwette';
+import { type Siegerwette, siegerwettenLage } from '@/engine/siegerwette';
 import type { SpielerId } from '@/engine/typen';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
@@ -170,7 +170,10 @@ function Ergebnis({ zustand: z, spieler, senden }: Props) {
           />
         );
       })}
-      <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
+      <WeiterKnopf
+        onPress={() => senden({ typ: 'weiter' })}
+        pott={siegerwettenLage(ergebnis.wetten, ergebnis.gewinner)}
+      />
     </View>
   );
 }

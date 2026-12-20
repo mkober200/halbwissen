@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
+import { pottLage } from '@/engine/scoring';
 import type { SpielerId } from '@/engine/typen';
 import { Avatar } from '@/ui/Avatar';
 import { TIMER_MS } from '@/engine/timer';
@@ -81,6 +82,8 @@ export function WerVonUnsRunde(props: Props) {
 function Balken({ zustand: z, spieler, senden }: Props) {
   const { t } = useTranslation();
   const { farben } = useTheme();
+  // Auf normal hohen Handys enger, damit Balken und Chips ohne Scrollen passen.
+  const eng = useWindowDimensions().height < 900;
   const ergebnis = z.ergebnisse[z.ergebnisse.length - 1];
   if (!ergebnis) return null;
   const meiste = Math.max(1, ...Object.values(ergebnis.stimmenProPerson));
@@ -89,8 +92,8 @@ function Balken({ zustand: z, spieler, senden }: Props) {
   const richtig = ergebnis.richtigGetippt.map((id) => spielerMitId(spieler, id).name);
 
   return (
-    <View style={styles.block} testID="aufloesung">
-      <FrageKopf frage={ergebnis.frage.frage} />
+    <View style={[styles.block, eng && styles.blockEng]} testID="aufloesung">
+      <FrageKopf frage={ergebnis.frage.frage} kompakt={eng} />
       {reihenfolge.map(([id, anzahl]) => {
         const s = spielerMitId(spieler, id);
         return (
@@ -100,12 +103,14 @@ function Balken({ zustand: z, spieler, senden }: Props) {
             accessible
             accessibilityLabel={t('werVonUns.stimmenBeschriftung', { name: s.name, count: anzahl })}
           >
-            <Avatar wahl={s.avatar} groesse={36} />
+            <Avatar wahl={s.avatar} groesse={eng ? 28 : 36} />
             <View style={styles.balkenSpalte}>
               <Schrift art="textFett" numberOfLines={1}>
                 {s.name}
               </Schrift>
-              <View style={[styles.spur, { backgroundColor: farben.linien }]}>
+              <View
+                style={[styles.spur, eng && styles.spurEng, { backgroundColor: farben.linien }]}
+              >
                 <View
                   style={[
                     styles.balken,
@@ -144,15 +149,26 @@ function Balken({ zustand: z, spieler, senden }: Props) {
             />
           );
         })}
-      <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
+      <WeiterKnopf
+        onPress={() => senden({ typ: 'weiter' })}
+        pott={pottLage(
+          Object.entries(ergebnis.einsaetze).map(([spieler, einsatz]) => ({
+            spieler,
+            einsatz,
+            richtig: ergebnis.richtigGetippt.includes(spieler),
+          })),
+        )}
+      />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   block: { gap: abstand.m },
+  blockEng: { gap: abstand.s },
   zeile: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
   balkenSpalte: { flex: 1, gap: abstand.xs },
   spur: { height: 16, borderRadius: radius.klein, overflow: 'hidden' },
+  spurEng: { height: 10 },
   balken: { height: '100%', borderRadius: radius.klein },
 });

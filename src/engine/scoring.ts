@@ -98,6 +98,20 @@ export function wettpott(eintraege: readonly PottEintrag[]): Record<string, numb
   return chips;
 }
 
+/**
+ * Sonderlagen des Wettpotts, die die Auflösung in einem Satz erklärt: Alle Wetten lagen richtig
+ * (kein Pott zu verteilen) oder keine (alle bekommen ihren Einsatz zurück). Sonst null.
+ */
+export function pottLage(
+  eintraege: readonly PottEintrag[],
+): 'keinVerlierer' | 'keinGewinner' | null {
+  const aktiv = eintraege.filter((e) => e.einsatz > 0);
+  if (aktiv.length === 0) return null;
+  if (aktiv.every((e) => e.richtig)) return 'keinVerlierer';
+  if (aktiv.every((e) => !e.richtig)) return 'keinGewinner';
+  return null;
+}
+
 /** Rundenzahl je Länge, das Finale eingeschlossen (SPEC 4.1, 4.2). */
 export const RUNDEN = { kurz: 6, normal: 10, lang: 15 } as const;
 

@@ -2,11 +2,12 @@ import {
   addiere,
   normalisiere,
   pruefeSiegerwette,
+  siegerwettenLage,
   werteSiegerwetten,
   zufallsEinsatz,
   zufallsWette,
 } from './siegerwette';
-import { wettpott } from './scoring';
+import { pottLage, wettpott } from './scoring';
 import { Zufall } from './zufall';
 
 const alle = ['s1', 's2', 's3'];
@@ -149,5 +150,17 @@ describe('Bot-Einsatz', () => {
       expect(w % 10).toBe(0);
       expect(w).toBeLessThanOrEqual(300);
     }
+  });
+});
+
+describe('Hinweis zum Pott', () => {
+  it('erkennt, wenn niemand falsch oder niemand richtig gesetzt hat', () => {
+    const s1 = { auf: 's2', einsatz: 100 };
+    expect(siegerwettenLage({ s1, s2: null }, ['s2'])).toBe('keinVerlierer');
+    expect(siegerwettenLage({ s1 }, ['s3'])).toBe('keinGewinner');
+    expect(siegerwettenLage({ s1, s3: { auf: 's1', einsatz: 50 } }, ['s2'])).toBeNull();
+    // Ohne Einsatz gibt es nichts zu erklären.
+    expect(siegerwettenLage({ s1: { auf: 's2', einsatz: 0 } }, ['s2'])).toBeNull();
+    expect(pottLage([])).toBeNull();
   });
 });

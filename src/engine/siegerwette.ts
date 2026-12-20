@@ -4,7 +4,7 @@
  * Tipps teilen sich die falschen Einsätze nach Einsatzhöhe. Teilen sich mehrere den Sieg, ist ein
  * Tipp auf jeden von ihnen richtig.
  */
-import { pruefeEinsatz, WETT_MAX, WETT_SCHRITT, wettpott } from './scoring';
+import { pottLage, pruefeEinsatz, WETT_MAX, WETT_SCHRITT, wettpott } from './scoring';
 import type { ChipAenderung, SpielerId } from './typen';
 
 export type Siegerwette = { auf: SpielerId | null; einsatz: number };
@@ -66,4 +66,18 @@ export function zufallsWette(
 export function zufallsEinsatz(zahl: () => number): number {
   if (zahl() < 0.3) return 0;
   return Math.floor(zahl() * (WETT_MAX / WETT_SCHRITT + 1)) * WETT_SCHRITT;
+}
+
+/** Sonderlage des Wettpotts einer Siegerwette (für den Hinweis in der Auflösung). */
+export function siegerwettenLage(
+  wetten: Record<SpielerId, Siegerwette | null>,
+  sieger: readonly SpielerId[],
+): ReturnType<typeof pottLage> {
+  return pottLage(
+    Object.entries(wetten).map(([spieler, w]) => ({
+      spieler,
+      einsatz: w?.einsatz ?? 0,
+      richtig: w?.auf != null && sieger.includes(w.auf),
+    })),
+  );
 }

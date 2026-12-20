@@ -473,7 +473,7 @@
     "hinweis": "Ein Tipp gibt die Antwort ab. Bei Gleichstand zählt die Zeit.",
     "besteIst": "Am meisten gewusst: {{namen}}",
     "keinTreffer": "Niemand hatte eine Antwort richtig.",
-    "treffer": "{{anzahl}} von {{von}} richtig",
+    "treffer": "{{anzahl}}/{{von}} richtig",
     "sekunden": "{{zeit}} s",
     "gesetztAuf": "{{betrag}} auf {{name}}"
   },
@@ -489,5 +489,9 @@
     "erkannt_one": "{{count}} hat {{name}} richtig eingeschätzt.",
     "erkannt_other": "{{count}} haben {{name}} richtig eingeschätzt.",
     "niemandErkannt": "Niemand hat {{name}} richtig eingeschätzt."
+  },
+  "pott": {
+    "keinVerlierer": "Niemand hat falsch gesetzt, also gibt es keinen Pott zu verteilen.",
+    "keinGewinner": "Niemand hat richtig gesetzt, darum bekommt jeder seinen Einsatz zurück."
   }
 }
