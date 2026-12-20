@@ -14,21 +14,24 @@ import Svg, { Circle } from 'react-native-svg';
 import { RUHIGE_HAND } from '@/engine/scoring';
 import type { SpielerId } from '@/engine/typen';
 import {
+  BandBlock,
+  Bereit,
   ChipDelta,
+  ErgebnisKopf,
   Reihum,
   type RundenProps,
   Spannung,
   spielerMitId,
   WeiterKnopf,
+  Zeilen,
 } from '@/partie/ui/gemeinsam';
 import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { Avatar } from '@/ui/Avatar';
-import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { useTheme } from '@/ui/theme';
-import { abstand, markenChip, radius, spieltisch } from '@/ui/tokens';
+import { abstand, harteKante, markenChip, radius, spieltisch } from '@/ui/tokens';
 import { useHaptik } from '@/ui/zugang';
 import {
   type Pfad,
@@ -150,34 +153,33 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
 
   if (phase === 'bereit') {
     return (
-      <View style={styles.block} testID="rh-bereit">
-        <View style={styles.dran}>
-          <Avatar wahl={s.avatar} groesse={56} stimmung="dran" />
-          <Schrift art="titel" style={styles.flex}>
-            {t('ruhigeHand.bereit', { name: s.name })}
-          </Schrift>
-        </View>
-        <Schrift>{t('ruhigeHand.bereitText')}</Schrift>
-        {sensor === false ? <Schrift art="textFett">{t('ruhigeHand.ohneSensor')}</Schrift> : null}
-        <Schrift art="textFett">{t('ruhigeHand.chips')}</Schrift>
-        <Knopf
-          titel={t('ruhigeHand.los', { name: s.name })}
-          onPress={() => setPhase('countdown')}
-          deaktiviert={pausiert || sensor === null}
-          testID="rh-start"
-        />
-      </View>
+      <Bereit
+        spieler={s}
+        titel={t('ruhigeHand.bereit', { name: s.name })}
+        text={[
+          t('ruhigeHand.bereitText'),
+          ...(sensor === false ? [t('ruhigeHand.ohneSensor')] : []),
+        ].join(' ')}
+        fett={t('ruhigeHand.chips')}
+        knopf={t('ruhigeHand.los', { name: s.name })}
+        onLos={() => setPhase('countdown')}
+        deaktiviert={pausiert || sensor === null}
+        testID="rh-bereit"
+        knopfTestID="rh-start"
+      />
     );
   }
 
   return (
     <View style={styles.zug} testID={`rh-zug-${wer}`}>
-      <View style={styles.dran}>
-        <Avatar wahl={s.avatar} groesse={40} stimmung="dran" />
-        <Schrift art="ueberschrift" numberOfLines={1} style={styles.flex}>
-          {s.name}
-        </Schrift>
-      </View>
+      <BandBlock>
+        <View style={styles.dran}>
+          <Avatar wahl={s.avatar} groesse={44} stimmung="dran" />
+          <Schrift art="ueberschrift" numberOfLines={1} style={styles.flex}>
+            {s.name}
+          </Schrift>
+        </View>
+      </BandBlock>
       <Spielfeld
         pfad={z.pfad}
         phase={phase}
@@ -450,32 +452,35 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const namen = e.erste.map((id) => spielerMitId(spieler, id).name).join(', ');
   return (
     <View style={styles.block} testID="aufloesung">
-      <Schrift art="ueberschrift" accessibilityRole="header">
-        {e.erste.length > 0 ? t('ruhigeHand.ruhigste', { namen }) : t('ruhigeHand.niemand')}
-      </Schrift>
+      <ErgebnisKopf
+        wert={e.erste.length > 0 ? t('ruhigeHand.ruhigste', { namen }) : t('ruhigeHand.niemand')}
+        klein
+      />
       <GleichstandHinweis vorn={e.erste} spieler={spieler} />
-      {reihe.map((id) => {
-        const p = spielerMitId(spieler, id);
-        const ms = e.zeiten[id];
-        const teile = [
-          ms === null || ms === undefined
-            ? t('ruhigeHand.nichtGespielt')
-            : t('ruhigeHand.imZiel', { sekunden: sekunden(ms) }),
-        ];
-        if (e.zweite.includes(id)) teile.push(t('ruhigeHand.zweiter'));
-        const zuWette = wettText(t, spieler, z.wetten[id], e.erste);
-        if (zuWette) teile.push(zuWette);
-        return (
-          <SpielerZeile
-            key={id}
-            name={p.name}
-            avatar={p.avatar}
-            zusatz={teile.join(' · ')}
-            hinten={<ChipDelta betrag={e.chips[id] ?? 0} spieler={id} />}
-            hervorgehoben={e.erste.includes(id)}
-          />
-        );
-      })}
+      <Zeilen>
+        {reihe.map((id) => {
+          const p = spielerMitId(spieler, id);
+          const ms = e.zeiten[id];
+          const teile = [
+            ms === null || ms === undefined
+              ? t('ruhigeHand.nichtGespielt')
+              : t('ruhigeHand.imZiel', { sekunden: sekunden(ms) }),
+          ];
+          if (e.zweite.includes(id)) teile.push(t('ruhigeHand.zweiter'));
+          const zuWette = wettText(t, spieler, z.wetten[id], e.erste);
+          if (zuWette) teile.push(zuWette);
+          return (
+            <SpielerZeile
+              key={id}
+              name={p.name}
+              avatar={p.avatar}
+              zusatz={teile.join(' · ')}
+              hinten={<ChipDelta betrag={e.chips[id] ?? 0} spieler={id} />}
+              hervorgehoben={e.erste.includes(id)}
+            />
+          );
+        })}
+      </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
     </View>
   );
@@ -491,8 +496,11 @@ const styles = StyleSheet.create({
   tisch: {
     width: '100%',
     aspectRatio: 1,
-    padding: 8,
+    padding: 6,
     borderRadius: radius.karte,
+    borderWidth: 2.5,
+    borderBottomWidth: 8,
+    borderColor: harteKante.hell,
     backgroundColor: spieltisch.holz,
   },
   filz: {
