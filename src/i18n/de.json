@@ -247,11 +247,11 @@
     "saeulen": {
       "titel": "22 Minispiele in vier Säulen",
       "wissen": "Wissen & Wetten · 7 Spiele",
-      "wissenSpiele": "Schätz & Wette, Zeitstrahl, Höher oder tiefer, Top-10-Liste, Exot, Wahr oder Unsinn, Umrisse & Flaggen",
+      "wissenSpiele": "Schätz & Wette, Zeitstrahl, Höher oder tiefer, Top-10-Liste, Exot, Fachgebiet, Umrisse & Flaggen",
       "bluff": "Bluff · 3 Spiele",
       "bluffSpiele": "Erfundene Wahrheit, Wundertüte, Glaubst du mir?",
       "soziales": "Soziales · 4 Spiele",
-      "sozialesSpiele": "Wer von uns …?, Wellenlänge, Einer Meinung, Hand aufs Herz",
+      "sozialesSpiele": "Wer von uns …?, Kennst du mich?, Einer Meinung, Hand aufs Herz",
       "skill": "Skill · 8 Spiele",
       "skillSpiele": "Reaktion, Innere Uhr, Emoji-Rätsel, Summen, Ruhige Hand, Chipturm, Merk dir das, Buchstabensalat"
     },
@@ -269,7 +269,7 @@
     },
     "chips": {
       "titel": "Chips und Einsätze",
-      "p1": "Du setzt nie mehr, als du hast. Dein Chipstand fällt nie unter 0.",
+      "p1": "Pro Wette setzt du mit einem Regler 0 bis 300 Chips, nie mehr, als du hast. Dein Chipstand fällt nie unter 0. Nur im Finale darfst du alles setzen.",
       "p2": "Wetten kommen in einen Pott. Falsch getippt: Einsatz weg. Richtig getippt: Einsatz zurück und ein Anteil an den falschen Einsätzen, je mehr du gesetzt hast, desto mehr. Liegt niemand richtig, bekommt jeder seinen Einsatz zurück.",
       "p3": "Rettungsring: Wer zu Beginn einer Runde 0 Chips hat, bekommt 50 Chips."
     },
