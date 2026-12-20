@@ -61,6 +61,9 @@ const { CheckCircleIcon } = require('phosphor-react-native/src/icons/CheckCircle
 const { WarningCircleIcon } = require('phosphor-react-native/src/icons/WarningCircle') as {
   WarningCircleIcon: Icon;
 };
+const { MusicNotesIcon } = require('phosphor-react-native/src/icons/MusicNotes') as {
+  MusicNotesIcon: Icon;
+};
 const { QuestionIcon } = require('phosphor-react-native/src/icons/Question') as {
   QuestionIcon: Icon;
 };
@@ -182,6 +185,7 @@ export const symbol = {
   erfolg: CheckCircleIcon,
   fehler: WarningCircleIcon,
   hilfe: QuestionIcon,
+  musik: MusicNotesIcon,
   einstellungen: GearSixIcon,
   hell: SunIcon,
   dunkel: MoonIcon,

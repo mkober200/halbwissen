@@ -34,3 +34,20 @@ describe('Klänge', () => {
     expect(audio.__player.play).not.toHaveBeenCalled();
   });
 });
+
+describe('Audio-Modus', () => {
+  it('spielt auch bei Stumm-Schalter und mischt mit anderer Musik, einmal pro Start', () => {
+    const modus = jest.requireMock('expo-audio') as { setAudioModeAsync: jest.Mock };
+    modus.setAudioModeAsync.mockClear();
+    jest.isolateModules(() => {
+      const frisch = jest.requireActual('./klang') as typeof import('./klang');
+      frisch.ladeKlaenge();
+      frisch.ladeKlaenge();
+    });
+    expect(modus.setAudioModeAsync).toHaveBeenCalledTimes(1);
+    expect(modus.setAudioModeAsync).toHaveBeenCalledWith({
+      playsInSilentMode: true,
+      interruptionMode: 'mixWithOthers',
+    });
+  });
+});

@@ -72,7 +72,9 @@
     "profil": "Name und Avatar",
     "profilLeer": "Noch nicht gewählt",
     "sound": "Sound",
-    "soundBeschreibung": "Klack, wenn Chips landen. Der Stumm-Schalter des Handys gilt auch hier.",
+    "soundBeschreibung": "Klack, wenn Chips landen, und Trommelwirbel. Klingt auch, wenn das Handy auf lautlos steht.",
+    "musik": "Musik",
+    "musikBeschreibung": "Leise Hintergrundmusik während der Partie. Im Spiel auch über den Notenknopf neben dem „?“.",
     "haptik": "Haptik",
     "haptikBeschreibung": "Kurze Vibration bei Timer, Gewinn und Fehlern",
     "schriftgroesse": "Schriftgröße",
@@ -393,7 +395,9 @@
     "beendenText": "Es geht sofort zum Endstand. Die Chips bis jetzt zählen.",
     "abbrechen": "Abbrechen",
     "schliessen": "Schließen",
-    "pikant": "🌶️"
+    "pikant": "🌶️",
+    "musikAn": "Musik an, zum Ausschalten tippen",
+    "musikAus": "Musik aus, zum Einschalten tippen"
   },
   "schaetzWette": {
     "einheit": "Antwort in {{einheit}}",

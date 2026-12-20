@@ -39,6 +39,8 @@ import { JokerTor } from '@/partie/ui/Joker';
 import { JokerKontext } from '@/partie/ui/JokerKontext';
 import { SpielkartenAnsicht } from '@/partie/ui/SpielkartenAnsicht';
 import { RundenStart } from '@/partie/ui/RundenStart';
+import { setzeEinstellung, useEinstellung } from '@/einstellungen/store';
+import { useHintergrundmusik } from '@/ui/musik';
 import { StechenAnsicht } from '@/partie/ui/StechenAnsicht';
 import { Zwischenstand } from '@/partie/ui/Zwischenstand';
 import { Schrift } from '@/ui/Schrift';
@@ -54,6 +56,8 @@ export default function Partie() {
   const z = usePartieStore((s) => s.zustand);
   const [menue, setMenue] = useState(false);
   const [anleitung, setAnleitung] = useState(false);
+  // Leise Hintergrundmusik, solange die Partie offen ist (DECISIONS.md „Hintergrundmusik“).
+  useHintergrundmusik(!!z);
 
   useEffect(() => {
     if (!z) router.replace('/start');
@@ -241,6 +245,7 @@ function Rahmen({
             </Schrift>
           ) : null}
         </View>
+        <MusikKnopf />
         {onHilfe ? (
           <Pressable
             accessibilityRole="button"
@@ -280,6 +285,32 @@ function Rahmen({
   );
 }
 
+/** Noten-Knopf links neben dem „?“: Musik an oder aus. Aus = durchgestrichen. */
+function MusikKnopf() {
+  const { t } = useTranslation();
+  const { farben } = useTheme();
+  const an = useEinstellung('musik');
+  const Noten = symbol.musik;
+  return (
+    <Pressable
+      accessibilityRole="switch"
+      accessibilityState={{ checked: an }}
+      accessibilityLabel={t(an ? 'partie.musikAn' : 'partie.musikAus')}
+      onPress={() => void setzeEinstellung('musik', !an)}
+      style={styles.symbolKnopf}
+      testID="partie-musik"
+    >
+      <Noten size={28} color={an ? farben.text : farben.textGedaempft} weight={SYMBOL_GEWICHT} />
+      {an ? null : (
+        <View
+          pointerEvents="none"
+          style={[styles.durchgestrichen, { backgroundColor: farben.textGedaempft }]}
+        />
+      )}
+    </Pressable>
+  );
+}
+
 function Vollbild({ children }: { children: React.ReactNode }) {
   const { farben } = useTheme();
   return (
@@ -308,6 +339,13 @@ const styles = StyleSheet.create({
     height: TIPPFLAECHE_MIN,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  durchgestrichen: {
+    position: 'absolute',
+    width: 32,
+    height: 3,
+    borderRadius: 2,
+    transform: [{ rotate: '-45deg' }],
   },
   karte: {
     flex: 1,

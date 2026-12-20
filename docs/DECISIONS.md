@@ -1064,3 +1064,12 @@ Format pro Eintrag:
     - 1. Daumen auf deine Hälfte. 2. Warte auf das Signal. 3. Wer zuerst tippt, gewinnt, zu früh heißt verloren.
     - Chips: Duell-Sieger +150. Wetten: richtig doppelt, falsch weg.
 - **Begründung:** Wunsch des Nutzers, die fehlenden Spiele zu bauen. Die SPEC lässt Wettzeit, Wiederholungen und Sonderfälle offen; Wettzeit und Wettregel folgen den bisherigen Entscheidungen.
+
+## 2026-12-20 · Ton auch bei Stumm-Schalter, Hintergrundmusik
+
+- **Betrifft:** SPEC 15.1 (Sound), „Chipturm sieht aus wie ein Spieltisch, erste Klänge“
+- **Entscheidung:**
+  - Klänge spielen jetzt auch, wenn das iPhone auf lautlos steht (vorher blieb die App dann ganz still, das ist der Standard von expo-audio auf iOS). Andere Musik, z. B. Spotify, läuft dabei weiter. Abschalten geht über „Sound“ in den Einstellungen. Alle Klänge werden beim App-Start vorgeladen, damit schon der erste sofort kommt.
+  - Neue Einstellung „Musik“ (Standard: an): leise Hintergrundmusik in Schleife, solange eine Partie läuft (ruhige E-Piano-Akkorde, weicher Bass, ab und zu ein Glockenton, 76 Schläge pro Minute, gut 50 s, nahtlos). Lautstärke 22 %. Die Musik erzeugt `npm run klaenge` rechnerisch, es gibt keine fremden Aufnahmen.
+  - Im Spiel steht links neben dem „?“ ein Noten-Knopf: Antippen schaltet die Musik aus (Noten grau und durchgestrichen) oder wieder an. Er ändert dieselbe Einstellung wie der Schalter „Musik“ in den Einstellungen.
+- **Begründung:** Wunsch des Nutzers: Er hörte keinen Ton und wünschte sich sanfte Hintergrundmusik, die man im Spiel neben dem Fragezeichen oder in den Einstellungen ausschalten kann.

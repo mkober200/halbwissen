@@ -1,9 +1,10 @@
 /**
  * Kurze Klänge (SPEC 15.1 „Sound“). Die Dateien erzeugt `npm run klaenge` rechnerisch, es gibt
- * keine fremden Aufnahmen. Mit „Sound“ aus in den Einstellungen bleibt alles still. Der
- * Stumm-Schalter des iPhones wird beachtet (Standard von expo-audio).
+ * keine fremden Aufnahmen. Mit „Sound“ aus in den Einstellungen bleibt alles still. Klänge und
+ * Musik spielen auch, wenn das iPhone auf lautlos steht (DECISIONS.md „Ton auch bei
+ * Stumm-Schalter“); andere Musik (z. B. Spotify) läuft weiter.
  */
-import { type AudioPlayer, createAudioPlayer } from 'expo-audio';
+import { type AudioPlayer, createAudioPlayer, setAudioModeAsync } from 'expo-audio';
 import { useCallback } from 'react';
 
 import { useEinstellung } from '../einstellungen/store';
@@ -18,7 +19,32 @@ export type Klang = keyof typeof DATEIEN;
 
 const spieler = new Map<Klang, AudioPlayer>();
 
+let modusGesetzt = false;
+
+/**
+ * Einmal pro App-Start: Ton auch bei Stumm-Schalter, mit anderer Musik mischen. Ohne das bleibt
+ * ein iPhone im Lautlos-Modus komplett still (Standard von expo-audio auf iOS).
+ */
+export function bereiteAudioVor(): void {
+  if (modusGesetzt) return;
+  modusGesetzt = true;
+  try {
+    void setAudioModeAsync({ playsInSilentMode: true, interruptionMode: 'mixWithOthers' }).catch(
+      () => undefined,
+    );
+  } catch {
+    // Ohne Audio (Test, Web-Vorschau) einfach still.
+  }
+}
+
+/** Lädt alle Klänge vorab, damit schon der erste Klang sofort kommt. */
+export function ladeKlaenge(): void {
+  bereiteAudioVor();
+  for (const klang of Object.keys(DATEIEN) as Klang[]) holeSpieler(klang);
+}
+
 function holeSpieler(klang: Klang): AudioPlayer | null {
+  bereiteAudioVor();
   try {
     let p = spieler.get(klang);
     if (!p) {

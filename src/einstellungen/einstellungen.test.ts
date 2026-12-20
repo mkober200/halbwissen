@@ -16,6 +16,7 @@ describe('Schema der Einstellungen (SPEC 15.1)', () => {
       name: '',
       avatar: null,
       sound: true,
+      musik: true,
       haptik: true,
       schriftgroesse: 'system',
       farbsehschwaeche: false,

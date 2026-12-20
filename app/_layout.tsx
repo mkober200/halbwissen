@@ -14,6 +14,7 @@ import { useEffect } from 'react';
 import { ladeGespeicherteEinstellungen } from '@/einstellungen/laden';
 import { useEinstellungsStore } from '@/einstellungen/store';
 import { richtePartieDiensteEin } from '@/partie/dienste';
+import { ladeKlaenge } from '@/ui/klang';
 import { useTheme } from '@/ui/theme';
 import { schriftfamilie } from '@/ui/tokens';
 
@@ -34,6 +35,7 @@ export default function RootLayout() {
   useEffect(() => {
     void ladeGespeicherteEinstellungen();
     richtePartieDiensteEin();
+    ladeKlaenge();
   }, []);
 
   useEffect(() => {

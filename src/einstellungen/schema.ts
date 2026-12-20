@@ -42,6 +42,7 @@ export const einstellungenSchema = z.object({
     .catch(''),
   avatar: avatarSchema.nullable().catch(null),
   sound: z.boolean().catch(true),
+  musik: z.boolean().catch(true),
   haptik: z.boolean().catch(true),
   schriftgroesse: z.enum(SCHRIFTGROESSEN).catch('system'),
   farbsehschwaeche: z.boolean().catch(false),

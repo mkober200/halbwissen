@@ -29,6 +29,7 @@ export default function Einstellungen() {
   const avatar = useEinstellung('avatar');
   const haptik = useEinstellung('haptik');
   const sound = useEinstellung('sound');
+  const musik = useEinstellung('musik');
   const schriftgroesse = useEinstellung('schriftgroesse');
   const farbsehschwaeche = useEinstellung('farbsehschwaeche');
   const bewegung = useEinstellung('bewegung');
@@ -63,6 +64,13 @@ export default function Einstellungen() {
           wert={sound}
           onAendern={(wert) => void setzeEinstellung('sound', wert)}
           testID="einstellungen-sound"
+        />
+        <Schalter
+          titel={t('einstellungen.musik')}
+          beschreibung={t('einstellungen.musikBeschreibung')}
+          wert={musik}
+          onAendern={(wert) => void setzeEinstellung('musik', wert)}
+          testID="einstellungen-musik"
         />
         <Schalter
           titel={t('einstellungen.haptik')}

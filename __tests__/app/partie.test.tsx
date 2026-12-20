@@ -22,6 +22,8 @@ import {
 } from '@/partie/store';
 
 import Partie from '../../app/partie';
+import { STANDARD_EINSTELLUNGEN } from '@/einstellungen/schema';
+import { useEinstellungsStore } from '@/einstellungen/store';
 
 jest.mock('expo-router', () => ({
   router: { replace: jest.fn(), push: jest.fn(), back: jest.fn() },
@@ -353,6 +355,21 @@ describe('Partie im Ein-Handy-Modus', () => {
     expect(screen.getAllByTestId(/^spielkarte-/).length).toBeGreaterThan(0);
     await fireEvent.press(screen.getAllByTestId('spielkarte-los').at(-1)!);
     expect(usePartieStore.getState().zustand?.pausiert).toBe(false);
+  });
+
+  it('schaltet die Musik mit dem Noten-Knopf neben dem „?“ aus und wieder an', async () => {
+    useEinstellungsStore.setState({
+      werte: { ...STANDARD_EINSTELLUNGEN, musik: true },
+      geladen: true,
+    });
+    await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
+    await render(<Partie />);
+    const audio = jest.requireMock('expo-audio') as { __player: { play: jest.Mock } };
+    expect(audio.__player.play).toHaveBeenCalled();
+    await druecke('partie-musik');
+    expect(useEinstellungsStore.getState().werte.musik).toBe(false);
+    await druecke('partie-musik');
+    expect(useEinstellungsStore.getState().werte.musik).toBe(true);
   });
 
   it('beendet die Partie über das Host-Menü direkt zum Endstand, ohne Stechen', async () => {
