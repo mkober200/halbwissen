@@ -9,4 +9,6 @@ export const werVonUnsEintragSchema = basisEintragSchema.extend({
 });
 
 export type WerVonUnsEintrag = z.infer<typeof werVonUnsEintragSchema>;
-export type WerVonUnsFrage = Pick<WerVonUnsEintrag, 'id' | 'frage'>;
+/** Tags nur, damit pikante Fragen markiert werden können (DECISIONS.md). */
+export type WerVonUnsFrage = Pick<WerVonUnsEintrag, 'id' | 'frage'> &
+  Partial<Pick<WerVonUnsEintrag, 'tags'>>;

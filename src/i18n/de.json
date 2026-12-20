@@ -335,7 +335,8 @@
     "beendenFrage": "Partie beenden?",
     "beendenText": "Es geht sofort zum Endstand. Die Chips bis jetzt zählen.",
     "abbrechen": "Abbrechen",
-    "schliessen": "Schließen"
+    "schliessen": "Schließen",
+    "pikant": "🌶️"
   },
   "schaetzWette": {
     "einheit": "Antwort in {{einheit}}",

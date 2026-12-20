@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
+import { frageText } from '@/content/pikant';
 import type { SpielerId } from '@/engine/typen';
 import { Avatar } from '@/ui/Avatar';
 import { TIMER_MS } from '@/engine/timer';
@@ -47,7 +48,7 @@ export function WerVonUnsRunde(props: Props) {
         pausiert={pausiert}
         onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}
       >
-        <FrageKopf oben={oben} frage={frage.frage} kompakt />
+        <FrageKopf oben={oben} frage={frageText(frage, t('partie.pikant'))} kompakt />
         <SiegerwetteEingabe
           spieler={teilnehmer}
           chips={spielerMitId(spieler, am).chips}
@@ -92,7 +93,7 @@ function Balken({ zustand: z, spieler, senden }: Props) {
 
   return (
     <View style={[styles.block, eng && styles.blockEng]} testID="aufloesung">
-      <FrageKopf frage={ergebnis.frage.frage} kompakt={eng} />
+      <FrageKopf frage={frageText(ergebnis.frage, t('partie.pikant'))} kompakt={eng} />
       {reihenfolge.map(([id, anzahl]) => {
         const s = spielerMitId(spieler, id);
         return (

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { frageText } from '@/content/pikant';
 import { TIMER_MS } from '@/engine/timer';
 import type { SpielerId } from '@/engine/typen';
 import {
@@ -46,7 +47,7 @@ export function HandAufsHerzRunde(props: Props) {
       >
         <FrageKopf
           oben={t('partie.frageVon', { nummer: z.index + 1, anzahl: z.fragen.length })}
-          frage={frage.frage}
+          frage={frageText(frage, t('partie.pikant'))}
           kompakt
         />
         <Zug {...props} wer={am} />
@@ -156,7 +157,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const beste = ergebnis.beste.map((id) => spielerMitId(spieler, id).name);
   return (
     <View style={styles.block} testID="aufloesung">
-      <Schrift gedaempft>{ergebnis.frage.frage}</Schrift>
+      <Schrift gedaempft>{frageText(ergebnis.frage, t('partie.pikant'))}</Schrift>
       <Schrift art="titel" accessibilityRole="header" testID="ja-anzahl">
         {t('handAufsHerz.jaAnzahl', { count: ergebnis.jaAnzahl, gesamt: ergebnis.antworten })}
       </Schrift>

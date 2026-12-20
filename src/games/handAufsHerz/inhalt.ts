@@ -9,4 +9,6 @@ export const handAufsHerzEintragSchema = basisEintragSchema.extend({
 });
 
 export type HandAufsHerzEintrag = z.infer<typeof handAufsHerzEintragSchema>;
-export type HandAufsHerzFrage = Pick<HandAufsHerzEintrag, 'id' | 'frage'>;
+/** Tags nur, damit pikante Fragen markiert werden können (DECISIONS.md). */
+export type HandAufsHerzFrage = Pick<HandAufsHerzEintrag, 'id' | 'frage'> &
+  Partial<Pick<HandAufsHerzEintrag, 'tags'>>;
