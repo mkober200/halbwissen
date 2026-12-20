@@ -3,6 +3,7 @@ import '@/i18n';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { useState } from 'react';
 
+import { leseAvatar } from '../engine/avatar';
 import { Avatar } from './Avatar';
 import { ChipAnzeige } from './ChipAnzeige';
 import { Timer } from './Timer';
@@ -49,10 +50,14 @@ describe('Weitergabe', () => {
   it('deckt erst nach dem Halten auf, nicht bei kurzem Tippen', async () => {
     const aufgedeckt = jest.fn();
     await render(
-      <Weitergabe name="Lisa" avatar={{ figur: 7, farbe: 2 }} onAufgedeckt={aufgedeckt} />,
+      <Weitergabe
+        name="Lisa"
+        avatar={leseAvatar({ figur: 7, farbe: 2 })}
+        onAufgedeckt={aufgedeckt}
+      />,
     );
     expect(screen.getByText('Gib das Handy an Lisa')).toBeOnTheScreen();
-    expect(screen.getByLabelText('Avatar: Eule mit Brille, Rosa')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Figur auf Rosa')).toBeOnTheScreen();
 
     const knopf = screen.getByTestId('halten-knopf');
     await fireEvent(knopf, 'pressIn');
@@ -103,6 +108,6 @@ describe('Chip-Anzeige und Avatar', () => {
 
   it('beschreibt einen fehlenden Avatar', async () => {
     await render(<Avatar wahl={null} groesse={48} />);
-    expect(screen.getByLabelText('Noch kein Avatar')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Noch keine Figur')).toBeOnTheScreen();
   });
 });

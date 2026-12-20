@@ -60,6 +60,38 @@ export const farben: Record<Modus, Farben> = {
 /** Schrift auf dem Haupt-Knopf (Signalrot). In beiden Modi gleich. */
 export const textAufAkzent = farben.hell.flaeche;
 
+/** Eine kräftige Farbfläche mit ihrer dunkleren Unterkante (DECISIONS.md „Neues Design“). */
+export type Flaechenfarbe = { basis: string; kante: string };
+
+/**
+ * Farbflächen der Säulen: Kopfband im Spiel, Säulenkarten, Schrittnummern. In beiden Modi gleich,
+ * weiße Schrift erfüllt darauf WCAG AA (4,5 : 1). Soziales und Skill sind dafür etwas dunkler
+ * als die Säulenfarbe aus SPEC 16.2, die weiter für Symbole und Rahmen gilt.
+ */
+export const saeulenFlaeche: Record<Saeule, Flaechenfarbe> = {
+  wissen: { basis: '#2E6BD9', kante: '#1F4FA8' },
+  bluff: { basis: '#7B4CC7', kante: '#5A3499' },
+  soziales: { basis: '#C43E60', kante: '#9A2C49' },
+  skill: { basis: '#147F58', kante: '#0D5C3F' },
+};
+/** Signalrot als Fläche: Startbildschirm, Finale, Haupt-Knopf. Schrift darauf nur groß (3 : 1). */
+export const akzentFlaeche: Flaechenfarbe = { basis: farben.hell.akzent, kante: '#B93A26' };
+/** Dunkle Fläche ohne Säule: Zwischenstand, Stechen, Endstand, Auslosung. */
+export const neutralFlaeche: Flaechenfarbe = { basis: '#2B2831', kante: '#1B1A1F' };
+/** Chip-Gold als Fläche: Sieger-Zeile, „So gibt’s Chips“. Schrift darauf ist Tinte. */
+export const goldFlaeche: Flaechenfarbe = { basis: farben.hell.chips, kante: '#B98A1E' };
+/** Schrift und Symbole auf Farbflächen. */
+export const textAufFlaeche = farben.hell.flaeche;
+/** Tinte auf Chip-Gold, in beiden Modi. */
+export const textAufGold = farben.hell.text;
+
+/** Harte Schattenkante unter Karten und Kacheln und der Ring um Avatare. */
+export const harteKante: Record<Modus, string> = { hell: '#1B1A1F', dunkel: '#0A090C' };
+/** Kräftiger Rand um wichtige Flächen (Fragekarte, Zweit-Knopf). */
+export const kraeftigerRand: Record<Modus, string> = { hell: '#1B1A1F', dunkel: '#757080' };
+/** Getönte Fläche einer gewählten Kachel. */
+export const gewaehltFlaeche: Record<Modus, string> = { hell: '#FDE6E0', dunkel: '#3A1F1B' };
+
 /**
  * Farben des Logo-Chips: rot-schwarz auf Wunsch des Nutzers (DECISIONS.md).
  * Sie stammen aus der Palette in 16.2 und sind in beiden Modi gleich.
@@ -96,7 +128,14 @@ export const abstand = {
 export const radius = {
   klein: 8,
   karte: 16,
+  /** Kacheln und Zeilen im neuen Design. */
+  kachel: 18,
+  /** Haupt-Knopf und große Karten. */
+  gross: 22,
 } as const;
+
+/** Höhe der Unterkante, die Flächen „drückbar“ wirken lässt. */
+export const kante = { knopf: 6, kachel: 4 } as const;
 
 /** Leichter Kartenschatten (SPEC 16.1). Im dunklen Schema trägt die Linie die Kante. */
 export const schatten = {

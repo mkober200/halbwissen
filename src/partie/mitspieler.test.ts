@@ -1,3 +1,4 @@
+import { leseAvatar } from '../engine/avatar';
 import {
   FluechtigerMitspielerSpeicher,
   ICH,
@@ -28,7 +29,7 @@ function testDatenbank(): MitspielerDatenbank {
   };
 }
 
-const ana = { id: 'a', name: 'Ana', avatar: { figur: 1, farbe: 2 } };
+const ana = { id: 'a', name: 'Ana', avatar: leseAvatar({ figur: 1, farbe: 2 }) };
 const ben = { id: 'b', name: 'Ben', avatar: null };
 
 describe.each([

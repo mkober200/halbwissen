@@ -7,7 +7,21 @@
  * Knöpfe (WCAG nimmt sie aus).
  */
 import { kontrast, MINDEST_KONTRAST } from '../src/ui/kontrast';
-import { farben, markenChip, type Modus, spieltisch, textAufAkzent } from '../src/ui/tokens';
+import {
+  akzentFlaeche,
+  farben,
+  gewaehltFlaeche,
+  goldFlaeche,
+  kraeftigerRand,
+  markenChip,
+  type Modus,
+  neutralFlaeche,
+  saeulenFlaeche,
+  spieltisch,
+  textAufAkzent,
+  textAufFlaeche,
+  textAufGold,
+} from '../src/ui/tokens';
 
 type Art = keyof typeof MINDEST_KONTRAST;
 type Paar = { name: string; vorne: string; hinten: string; art: Art };
@@ -74,6 +88,75 @@ function paare(modus: Modus): Paar[] {
       vorne: markenChip.weiss,
       hinten: markenChip.schwarz,
       art: 'text',
+    },
+  );
+  // Neues Design: weiße Schrift auf den Farbflächen (Kopfband) und auf ihren dunkleren Pillen.
+  for (const [saeule, flaeche] of Object.entries(saeulenFlaeche)) {
+    liste.push(
+      {
+        name: `Schrift auf Farbfläche ${saeule}`,
+        vorne: textAufFlaeche,
+        hinten: flaeche.basis,
+        art: 'text',
+      },
+      {
+        name: `Schrift auf Pille ${saeule}`,
+        vorne: textAufFlaeche,
+        hinten: flaeche.kante,
+        art: 'text',
+      },
+    );
+  }
+  liste.push(
+    // Auf Signalrot steht nur große, fette Schrift (Schriftzug, Überschriften).
+    {
+      name: 'Große Schrift auf Farbfläche Signalrot',
+      vorne: textAufFlaeche,
+      hinten: akzentFlaeche.basis,
+      art: 'grosserText',
+    },
+    {
+      name: 'Schrift auf Pille Signalrot',
+      vorne: textAufFlaeche,
+      hinten: akzentFlaeche.kante,
+      art: 'text',
+    },
+    {
+      name: 'Schrift auf dunkler Farbfläche',
+      vorne: textAufFlaeche,
+      hinten: neutralFlaeche.basis,
+      art: 'text',
+    },
+    {
+      name: 'Schrift auf dunkler Pille',
+      vorne: textAufFlaeche,
+      hinten: neutralFlaeche.kante,
+      art: 'text',
+    },
+    { name: 'Tinte auf Chip-Gold', vorne: textAufGold, hinten: goldFlaeche.basis, art: 'text' },
+    {
+      name: 'Text auf gewählter Kachel',
+      vorne: f.text,
+      hinten: gewaehltFlaeche[modus],
+      art: 'text',
+    },
+    {
+      name: 'Rand der gewählten Kachel',
+      vorne: f.akzent,
+      hinten: gewaehltFlaeche[modus],
+      art: 'grafik',
+    },
+    {
+      name: 'Kräftiger Rand auf Fläche',
+      vorne: kraeftigerRand[modus],
+      hinten: f.flaeche,
+      art: 'grafik',
+    },
+    {
+      name: 'Kräftiger Rand auf Hintergrund',
+      vorne: kraeftigerRand[modus],
+      hinten: f.hintergrund,
+      art: 'grafik',
     },
   );
   return liste;

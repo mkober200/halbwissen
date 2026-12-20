@@ -67,12 +67,13 @@ describe('Einführung', () => {
 
     expect(screen.getByText('Wer spielt hier?')).toBeOnTheScreen();
     await fireEvent.changeText(screen.getByTestId('profil-name'), '  Lisa  ');
-    await fireEvent.press(screen.getByTestId('figur-pinguin'));
-    await fireEvent.press(screen.getByTestId('farbe-gold'));
+    await fireEvent.press(screen.getByTestId('teil-frisur-5'));
+    await fireEvent.press(screen.getByTestId('reiter-kleidung'));
+    await fireEvent.press(screen.getByTestId('teil-farbe-5'));
     await fireEvent.press(screen.getByText('Fertig'));
 
     expect(werte().name).toBe('Lisa');
-    expect(werte().avatar).toEqual({ figur: 5, farbe: 5 });
+    expect(werte().avatar).toMatchObject({ frisur: 5, farbe: 5 });
     expect(werte().einfuehrungGesehen).toBe(true);
     expect(mockRouter.replace).toHaveBeenCalledWith('/start');
   });

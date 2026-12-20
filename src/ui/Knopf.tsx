@@ -5,7 +5,16 @@ import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-na
 import { Schrift } from './Schrift';
 import { SYMBOL_GEWICHT } from './symbole';
 import { useTheme } from './theme';
-import { abstand, feder, radius, TIPPFLAECHE_MIN, textAufAkzent } from './tokens';
+import {
+  abstand,
+  akzentFlaeche,
+  feder,
+  kante,
+  kraeftigerRand,
+  radius,
+  TIPPFLAECHE_MIN,
+  textAufAkzent,
+} from './tokens';
 import { useBewegungReduziert } from './zugang';
 
 export type KnopfArt = 'haupt' | 'zweit' | 'text';
@@ -25,11 +34,9 @@ type Props = {
   style?: StyleProp<ViewStyle>;
 };
 
-const KANTE = 3;
-
 /**
- * Knopf wie eine echte Taste: Der Haupt-Knopf hat eine dunklere Unterkante und
- * gibt beim Drücken leicht nach (SPEC 16.1, 16.6). Mindestens 48 pt hoch.
+ * Knopf wie eine echte Taste (DECISIONS.md „Neues Design“): Haupt- und Zweit-Knopf haben eine
+ * dicke Unterkante und sinken beim Drücken hinein (SPEC 16.1, 16.6). Mindestens 48 pt hoch.
  */
 export function Knopf({
   titel,
@@ -42,13 +49,13 @@ export function Knopf({
   kompakt = false,
   style,
 }: Props) {
-  const { farben } = useTheme();
+  const { farben, modus } = useTheme();
   const reduziert = useBewegungReduziert();
   const gedrueckt = useSharedValue(0);
 
   const bewegung = useAnimatedStyle(() => ({
     transform: [
-      { translateY: art === 'haupt' ? gedrueckt.value * (KANTE - 1) : 0 },
+      { translateY: art === 'text' ? 0 : gedrueckt.value * (kante.knopf - 2) },
       { scale: 1 - gedrueckt.value * 0.02 },
     ],
   }));
@@ -61,9 +68,18 @@ export function Knopf({
   const textFarbe = art === 'haupt' ? textAufAkzent : farben.text;
   const flaeche: ViewStyle =
     art === 'haupt'
-      ? { backgroundColor: farben.akzent, borderBottomWidth: KANTE, borderColor: KANTENFARBE }
+      ? {
+          backgroundColor: farben.akzent,
+          borderBottomWidth: kante.knopf,
+          borderColor: akzentFlaeche.kante,
+        }
       : art === 'zweit'
-        ? { backgroundColor: farben.flaeche, borderWidth: 2, borderColor: farben.text }
+        ? {
+            backgroundColor: farben.flaeche,
+            borderWidth: 2.5,
+            borderBottomWidth: kante.knopf - 1,
+            borderColor: kraeftigerRand[modus],
+          }
         : {};
 
   return (
@@ -107,9 +123,6 @@ export function Knopf({
   );
 }
 
-/** Dunklere Unterkante des Haupt-Knopfs: Tinte, halb durchsichtig über Signalrot. */
-const KANTENFARBE = 'rgba(27, 26, 31, 0.35)';
-
 const styles = StyleSheet.create({
   tippflaeche: {
     minHeight: TIPPFLAECHE_MIN,
@@ -123,7 +136,7 @@ const styles = StyleSheet.create({
     gap: abstand.s,
   },
   flaechenKnopf: {
-    borderRadius: radius.karte - 4,
+    borderRadius: radius.gross,
     paddingHorizontal: abstand.l,
     paddingVertical: abstand.s,
   },

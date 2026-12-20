@@ -119,6 +119,9 @@ const { HourglassHighIcon } = require('phosphor-react-native/src/icons/Hourglass
 const { HandGrabbingIcon } = require('phosphor-react-native/src/icons/HandGrabbing') as {
   HandGrabbingIcon: Icon;
 };
+const { DiceFiveIcon } = require('phosphor-react-native/src/icons/DiceFive') as {
+  DiceFiveIcon: Icon;
+};
 const { CoinsIcon } = require('phosphor-react-native/src/icons/Coins') as { CoinsIcon: Icon };
 const { ProhibitIcon } = require('phosphor-react-native/src/icons/Prohibit') as {
   ProhibitIcon: Icon;
@@ -194,6 +197,7 @@ export const symbol = {
   zurueck: CaretLeftIcon,
   weiter: CaretRightIcon,
   haken: CheckIcon,
+  wuerfel: DiceFiveIcon,
   handy: DeviceMobileIcon,
   geraete: DevicesIcon,
   qrCode: QrCodeIcon,

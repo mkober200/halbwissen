@@ -1103,3 +1103,28 @@ Format pro Eintrag:
   - **Ehrungen:** Der Schnellste zählt für „Schnellster Daumen“.
   - „Zeit halbieren“ und „Antwort klauen“ gehen hier nicht.
 - **Begründung:** Wunsch des Nutzers, die fehlenden Spiele zu bauen. Die SPEC lässt die Antwortzeit offen; 15 s reichen, um in Ruhe zu suchen, und halten das Spiel kurz.
+
+## 2026-12-20 · Neues Design: Farbflächen und drückbare Flächen
+
+- **Betrifft:** SPEC 16 (Design), SPEC 16.2 (Farben), SPEC 16.1 (Karten, Schatten)
+- **Entscheidung:**
+  - Die App bekommt ein kräftigeres Aussehen. Die Leitidee „Spieleabend am Küchentisch“, die Schriften und die Farben aus SPEC 16.2 bleiben; neu ist, wie sie eingesetzt werden. Der Nutzer hat dafür Entwürfe gesehen und freigegeben (Startbildschirm Variante „Farbfläche“, Spielbildschirme, Figuren).
+  - **Farbfläche oben („Kopfband“):** Jeder Bildschirm beginnt mit einer kräftigen Farbfläche, die unten in einem Bogen endet. Im Spiel hat sie die Farbe der Säule, auf dem Startbildschirm und im Finale Signalrot, bei Zwischenstand, Auslosung und Endstand ein dunkles Grau. Schrift darauf ist weiß.
+  - **Eigene Flächenfarben:** Damit weiße Schrift überall gut lesbar ist (WCAG AA, 4,5 : 1), sind die Flächen von „Soziales“ (#C43E60) und „Skill“ (#147F58) etwas dunkler als die Säulenfarben aus SPEC 16.2. Wissen (#2E6BD9) und Bluff (#7B4CC7) bleiben. Die Säulenfarben aus der SPEC gelten weiter für Symbole und Rahmen. Auf Signalrot steht nur große, fette Schrift (3 : 1).
+  - **Harte Kante statt weichem Schatten:** Karten, Kacheln und Knöpfe haben einen deutlichen Rand und unten eine dickere, dunklere Kante. So wirken sie wie etwas, das man drücken kann. Beim Drücken sinkt der Knopf auf die Kante. Der weiche Kartenschatten aus SPEC 16.1 entfällt.
+  - **Runder:** Kacheln haben den Radius 18, Knöpfe und große Karten 22.
+  - **Gemeinsame Bausteine** für alle Spiele: `Kopfband` und `BandFuss` (`src/ui/Kopfband.tsx`), die Farben `saeulenFlaeche`, `akzentFlaeche`, `neutralFlaeche`, `goldFlaeche`, `harteKante`, `kraeftigerRand`, `gewaehltFlaeche` sowie `kante` und die neuen Radien in `src/ui/tokens.ts`. `Knopf` und `Karte` sehen automatisch überall neu aus.
+  - Die Kontrast-Prüfung (`npm run contrast:check`) prüft die neuen Farbpaare mit.
+  - Spielregeln, Punkte und Texte ändern sich nicht.
+- **Begründung:** Wunsch des Nutzers: Die App soll deutlich professioneller, ansprechender und intuitiver aussehen, mit kräftigen Farbflächen, großer Schrift und dicken Knöpfen wie bei bekannten Party-Apps. Übernommen sind nur Gestaltungsprinzipien, kein fremdes Design.
+
+## 2026-12-20 · Menschliche Figuren zum Selbstbauen
+
+- **Betrifft:** SPEC 16.4 (Avatare), SPEC 3.2 (Profil), SPEC 15.1 (Einstellung Avatar), „Name und Avatar“
+- **Entscheidung:**
+  - Die 12 Tierfiguren entfallen. Jeder Spieler baut sich eine menschliche Figur aus einem Baukasten: 6 Hauttöne, Sommersprossen an/aus, 12 Frisuren, 8 Haarfarben, 3 Augenformen, 4 Augenfarben, 4 Bärte (einer davon „kein Bart“), 8 Extras (nichts, Brille, Sonnenbrille, Kappe, Mütze, Kopfhörer, Ohrringe, Krone), 4 Oberteile in 8 Farben und 6 Hintergrundfarben. Eigener, flacher Zeichenstil mit Tintenumriss, ganz ohne fremde Vorlagen.
+  - Bildschirm „Name und Figur“ (eigenes Profil und „Neuer Spieler“): oben die Figur groß, daneben der Knopf „Zufall“ (würfelt eine ganze Figur), darunter der Name, dann fünf Reiter (Haut, Frisur, Gesicht, Extras, Kleidung). Jede Möglichkeit ist eine Kachel mit Vorschau, Antippen ändert die Figur sofort.
+  - **Gespeicherte Spieler bleiben erhalten:** Wer noch eine Tierfigur gespeichert hat, bekommt automatisch eine feste Menschenfigur (für jedes der 12 Tiere eine andere) mit seiner bisherigen Hintergrundfarbe. Er kann sie danach frei umbauen.
+  - **Gesichter:** Alle Figuren schauen normal. Ein anderes Gesicht gibt es nur aus einem Grund: Wer gerade dran ist, schaut nachdenklich; wer in der Auflösung Chips gewinnt, freut sich; wer Chips verliert, schaut traurig. In der Auswahl, in der Vorschau und beim Bauen der Figur lacht niemand.
+  - Technik: Die Figur ist eine Liste von Nummern (`src/engine/avatar.ts`), gezeichnet wird sie als SVG in `src/ui/avatare/mensch.ts`. `Avatar` hat dafür die neue Angabe `stimmung` (`normal`, `dran`, `froh`, `traurig`).
+- **Begründung:** Wunsch des Nutzers: statt Tieren menschliche Figuren, die man selbst erstellen und verändern kann, und Gesichter, die nur dann etwas anderes zeigen, wenn jemand dran ist, gewinnt oder verliert.

@@ -3,10 +3,10 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
-import type { AvatarWahl } from '../einstellungen/schema';
-import { avatarSvg, FIGUR_IDS } from './avatare/figuren';
+import { type AvatarWahl, leseAvatar, type Stimmung } from '../engine/avatar';
+import { avatarSvg } from './avatare/mensch';
 import { useTheme } from './theme';
-import type { Farben } from './tokens';
+import { type Farben, harteKante } from './tokens';
 
 /** Die 6 Hintergrundfarben aus der Palette (DECISIONS.md): Säulenfarben, Signalrot, Chip-Gold. */
 export const AVATAR_FARB_IDS = ['blau', 'lila', 'rosa', 'gruen', 'rot', 'gold'] as const;
@@ -26,32 +26,52 @@ export function avatarFarbe(farben: Farben, index: number): string {
 type Props = {
   wahl: AvatarWahl | null;
   groesse: number;
-  /** Ohne eigene Beschriftung liest der Screenreader Figur und Farbe vor. */
+  /**
+   * Gesicht der Figur. Ohne Angabe normal: Nur wer dran ist, gewonnen oder verloren hat,
+   * zeigt ein anderes Gesicht (DECISIONS.md).
+   */
+  stimmung?: Stimmung;
+  /** Ohne Kreis: nur die Figur, z. B. als Vorschau eines Teils im Baukasten. */
+  ohneKreis?: boolean;
+  /** Ohne eigene Beschriftung liest der Screenreader „Avatar“ und die Farbe vor. */
   beschriftung?: string;
   testID?: string;
 };
 
 /**
- * Ein Avatar der „Stammtisch-Bande“ (DECISIONS.md): Figur vor dem farbigen Kreis.
- * Die Fläche ist quadratisch, Ohren und Hüte ragen oben aus dem Kreis.
+ * Ein Avatar aus dem Baukasten (DECISIONS.md): die Figur vor dem farbigen Kreis.
+ * Haare, Hüte und Kronen ragen oben aus dem Kreis.
  */
-export function Avatar({ wahl, groesse, beschriftung, testID }: Props) {
+export function Avatar({
+  wahl,
+  groesse,
+  stimmung = 'normal',
+  ohneKreis,
+  beschriftung,
+  testID,
+}: Props) {
   const { t } = useTranslation();
   const theme = useTheme();
   const praefix = `av${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
 
-  const figur = wahl ? (FIGUR_IDS[wahl.figur] ?? null) : null;
-  const hintergrund = wahl ? avatarFarbe(theme.farben, wahl.farbe) : theme.farben.linien;
+  // Laufende Partien können noch die alte Tierfigur tragen: beim Zeichnen umwandeln.
+  const figur = useMemo(() => leseAvatar(wahl), [wahl]);
+  const hintergrund = ohneKreis
+    ? null
+    : figur
+      ? avatarFarbe(theme.farben, figur.farbe)
+      : theme.farben.linien;
+  const ring = harteKante[theme.modus];
+  const silhouette = theme.farben.textGedaempft;
   const xml = useMemo(
-    () => avatarSvg(figur, hintergrund, praefix, theme.farben.textGedaempft),
-    [figur, hintergrund, praefix, theme.farben.textGedaempft],
+    () => avatarSvg(figur, hintergrund, praefix, { stimmung, ring, silhouette }),
+    [figur, hintergrund, praefix, stimmung, ring, silhouette],
   );
   const label =
     beschriftung ??
-    (figur && wahl
+    (figur
       ? t('avatar.beschriftung', {
-          figur: t(`avatar.figur.${figur}`),
-          farbe: t(`avatar.farbe.${AVATAR_FARB_IDS[wahl.farbe] ?? 'blau'}`),
+          farbe: t(`avatar.farbe.${AVATAR_FARB_IDS[figur.farbe] ?? 'blau'}`),
         })
       : t('avatar.keiner'));
 

@@ -5,7 +5,7 @@ import { Modal, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BAUSTEINE_FREIGESCHALTET } from '@/bildschirme/bausteineFreigeschaltet';
-import { FIGUR_IDS } from '@/ui/avatare/figuren';
+import { VORLAGEN } from '@/engine/avatar';
 import { Avatar } from '@/ui/Avatar';
 import { Banner } from '@/ui/Banner';
 import { Bildschirm } from '@/ui/Bildschirm';
@@ -120,8 +120,8 @@ function BausteineInhalt() {
 
       <Abschnitt titel={t('bausteine.avatare')}>
         <View style={styles.avatare}>
-          {FIGUR_IDS.map((id, i) => (
-            <Avatar key={id} wahl={{ figur: i, farbe: i % 6 }} groesse={64} />
+          {VORLAGEN.map((vorlage, i) => (
+            <Avatar key={i} wahl={{ ...vorlage, farbe: i % 6 }} groesse={64} />
           ))}
         </View>
       </Abschnitt>
@@ -188,7 +188,7 @@ function BausteineInhalt() {
         {weitergabe === 'halten' ? (
           <Weitergabe
             name={t('bausteine.beispielName')}
-            avatar={{ figur: 7, farbe: 2 }}
+            avatar={{ ...VORLAGEN[7]!, farbe: 2 }}
             onAufgedeckt={() => setWeitergabe('offen')}
           />
         ) : (

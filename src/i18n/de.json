@@ -59,17 +59,40 @@
     }
   },
   "profil": {
-    "titel": "Name und Avatar",
+    "titel": "Name und Figur",
     "name": "Dein Name",
     "zeichen": "{{anzahl}} von {{max}} Zeichen",
-    "figur": "Figur",
-    "farbe": "Farbe",
     "speichern": "Speichern",
-    "nameNoetig": "Gib deinen Namen ein, dann geht's los."
+    "nameNoetig": "Gib deinen Namen ein, dann geht's los.",
+    "zufall": "Zufall",
+    "zufallBeschriftung": "Zufällige Figur würfeln",
+    "reiter": {
+      "haut": "Haut",
+      "frisur": "Frisur",
+      "gesicht": "Gesicht",
+      "extras": "Extras",
+      "kleidung": "Kleidung"
+    },
+    "teil": {
+      "haut": "Hautton",
+      "sommersprossen": "Sommersprossen",
+      "frisur": "Frisur",
+      "haarfarbe": "Haarfarbe",
+      "augen": "Augen",
+      "augenfarbe": "Augenfarbe",
+      "bart": "Bart",
+      "extra": "Extra",
+      "oberteil": "Oberteil",
+      "oberteilFarbe": "Farbe vom Oberteil",
+      "farbe": "Hintergrund"
+    },
+    "wahl": "{{teil}} {{nummer}} von {{anzahl}}",
+    "mit": "Mit",
+    "ohne": "Ohne"
   },
   "einstellungen": {
     "titel": "Einstellungen",
-    "profil": "Name und Avatar",
+    "profil": "Name und Figur",
     "profilLeer": "Noch nicht gewählt",
     "sound": "Sound",
     "soundBeschreibung": "Klack, wenn Chips landen, Klicken am Einsatz-Regler und Trommelwirbel. Klingt auch, wenn das Handy auf lautlos steht.",
@@ -260,22 +283,8 @@
     }
   },
   "avatar": {
-    "beschriftung": "Avatar: {{figur}}, {{farbe}}",
-    "keiner": "Noch kein Avatar",
-    "figur": {
-      "waschbaer": "Waschbär mit Pokerschirm",
-      "krokodil": "Krokodil mit Goldkette",
-      "krake": "Krake mit Spielkarten",
-      "monster": "Monster mit angebissenem Chip",
-      "faultier": "Faultier mit Schlafmütze",
-      "pinguin": "Pinguin als Croupier",
-      "fuchs": "Fuchs mit Zauberhut",
-      "eule": "Eule mit Brille",
-      "hase": "Hase mit Würfel",
-      "baer": "Bär mit Kopfhörern",
-      "alien": "Alien mit Sanduhr",
-      "huhn": "Huhn mit Glücksklee"
-    },
+    "beschriftung": "Figur auf {{farbe}}",
+    "keiner": "Noch keine Figur",
     "farbe": {
       "blau": "Blau",
       "lila": "Lila",

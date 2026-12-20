@@ -1,10 +1,11 @@
 /** Gemeinsame Typen der Spiel-Engine (SPEC 2, 18.3). Reines TypeScript, ohne React Native. */
+import type { AvatarWahl } from './avatar';
 import type { Saeule } from './saeulen';
 
 export type SpielerId = string;
 
-/** Avatar wie in den Einstellungen: Figur und Hintergrundfarbe als Index. */
-export type Avatar = { figur: number; farbe: number } | null;
+/** Avatar wie in den Einstellungen: die Figur aus dem Baukasten, jedes Teil als Index. */
+export type Avatar = AvatarWahl | null;
 
 export type Spieler = {
   id: SpielerId;

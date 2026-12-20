@@ -2,10 +2,9 @@
  * Zuletzt genutzte Mitspieler im Ein-Handy-Modus (SPEC 3.2): mit einem Tipp wieder dabei.
  * Profile entstehen und ändern sich nur durch Spielen, es gibt keine Konten.
  */
-import { z } from 'zod';
-
 import type { NeuerSpieler } from '../engine/typen';
-import { AVATAR_FARBEN, AVATAR_FIGUREN, NAME_MAX_ZEICHEN } from '../einstellungen/schema';
+import { leseAvatar } from '../engine/avatar';
+import { NAME_MAX_ZEICHEN } from '../einstellungen/schema';
 
 /** Feste ID für das Profil des Geräte-Besitzers (DECISIONS.md). */
 export const ICH = 'ich';
@@ -14,22 +13,6 @@ export const ICH = 'ich';
 export const MITSPIELER_MAX = 30;
 
 export type Mitspieler = NeuerSpieler & { zuletzt: number };
-
-const avatarSchema = z
-  .object({
-    figur: z
-      .number()
-      .int()
-      .min(0)
-      .max(AVATAR_FIGUREN - 1),
-    farbe: z
-      .number()
-      .int()
-      .min(0)
-      .max(AVATAR_FARBEN - 1),
-  })
-  .nullable()
-  .catch(null);
 
 export type MitspielerSpeicher = {
   /** Neueste zuerst. */
@@ -93,7 +76,7 @@ export class SqliteMitspielerSpeicher implements MitspielerSpeicher {
         return {
           id: z.id,
           name: z.name.slice(0, NAME_MAX_ZEICHEN),
-          avatar: avatarSchema.parse(avatar),
+          avatar: leseAvatar(avatar),
           zuletzt: z.zuletzt,
         };
       }),

@@ -8,7 +8,22 @@ import {
   STANDARD_EINSTELLUNGEN,
   useEinstellungsStore,
 } from '.';
+import type { AvatarWahl } from './schema';
 import type { EinstellungsDatenbank } from './speicher';
+
+const FIGUR: AvatarWahl = {
+  farbe: 3,
+  haut: 2,
+  frisur: 5,
+  haarfarbe: 1,
+  augen: 0,
+  augenfarbe: 2,
+  bart: 0,
+  extra: 1,
+  oberteil: 3,
+  oberteilFarbe: 4,
+  sommersprossen: true,
+};
 
 describe('Schema der Einstellungen (SPEC 15.1)', () => {
   it('hat die Standardwerte aus der Spec', () => {
@@ -64,7 +79,7 @@ describe('Einstellungen bleiben nach einem Neustart erhalten', () => {
 
     await setzeEinstellung('schriftgroesse', 'gross');
     await setzeEinstellung('name', 'Lars');
-    await setzeEinstellung('avatar', { figur: 5, farbe: 3 });
+    await setzeEinstellung('avatar', FIGUR);
     expect(useEinstellungsStore.getState().werte.schriftgroesse).toBe('gross');
 
     // Neustart: Zustand der App weg, nur der Speicher bleibt.
@@ -73,7 +88,7 @@ describe('Einstellungen bleiben nach einem Neustart erhalten', () => {
     const { werte } = useEinstellungsStore.getState();
     expect(werte.schriftgroesse).toBe('gross');
     expect(werte.name).toBe('Lars');
-    expect(werte.avatar).toEqual({ figur: 5, farbe: 3 });
+    expect(werte.avatar).toEqual(FIGUR);
   });
 
   it('startet mit Standardwerten, wenn das Laden fehlschlägt', async () => {
@@ -109,12 +124,12 @@ describe('SQLite-Speicher', () => {
   it('speichert jede Einstellung als JSON in einer eigenen Zeile', async () => {
     const { db, tabelle } = testDatenbank();
     const speicher = new SqliteSpeicher(db);
-    await speicher.speichere({ haptik: false, avatar: { figur: 1, farbe: 0 } });
+    await speicher.speichere({ haptik: false, avatar: FIGUR });
     expect(tabelle.get('haptik')).toBe('false');
-    expect(tabelle.get('avatar')).toBe('{"figur":1,"farbe":0}');
+    expect(tabelle.get('avatar')).toBe(JSON.stringify(FIGUR));
     await expect(speicher.lade()).resolves.toEqual({
       haptik: false,
-      avatar: { figur: 1, farbe: 0 },
+      avatar: FIGUR,
     });
   });
 
