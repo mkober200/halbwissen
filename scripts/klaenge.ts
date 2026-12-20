@@ -2,7 +2,7 @@
  * Erzeugt die Klänge der App rein rechnerisch (keine fremden Aufnahmen, keine Lizenzfragen):
  * assets/klaenge/chip.wav   – ein Chip landet auf einem anderen („klack“)
  * assets/klaenge/stapel.wav – mehrere Chips fallen schnell hintereinander auf einen Stapel
- * assets/klaenge/trommel.wav – kurzer Trommelwirbel (1,5 s) mit Schlag am Ende
+ * assets/klaenge/trommel.wav – Trommelwirbel (1,4 s) mit Tusch (Basstrommel und Becken) am Ende
  * assets/klaenge/tick.wav   – leises Klicken für jeden Schritt am Einsatz-Regler
  * assets/klaenge/musik.wav   – Hintergrundmusik „Casino-Lounge“, nahtlos wiederholbar (gut 85 s)
  * Aufruf: npm run klaenge
@@ -126,17 +126,45 @@ function schlag(
   }
 }
 
-// Trommelwirbel: Schläge alle 38 ms, leise anschwellend, am Ende ein kräftiger Schlag.
-const trommel = new Float32Array(Math.floor(1.75 * RATE));
+/**
+ * Der Tusch zur Auflösung: Basstrommel (tiefer, fallender Ton) und ein Crash-Becken aus
+ * gefiltertem Rauschen, das lange ausklingt. Ohne hohe Sinustöne (DECISIONS.md: nichts Quietschendes).
+ */
+function tusch(ziel: Float32Array, startS: number) {
+  const r = zufall(4242);
+  const start = Math.floor(startS * RATE);
+  let a = 0;
+  let b = 0;
+  let c = 0;
+  for (let i = 0; start + i < ziel.length; i += 1) {
+    const t = i / RATE;
+    // Basstrommel: von 90 auf 50 Hz fallend.
+    const f = 50 + 40 * Math.exp(-t / 0.05);
+    const bass = Math.sin(2 * Math.PI * f * t) * Math.exp(-t / 0.18) * 1.1;
+    // Becken: Rauschen, Bandpass grob 1,5 bis 7 kHz, sanfter Einsatz, langes Ausklingen.
+    const n = r() * 2 - 1;
+    a += 0.75 * (n - a);
+    b += 0.2 * (a - b);
+    c += 0.05 * (b - c);
+    const becken = (b - c) * Math.min(1, t / 0.004) * Math.exp(-t / 0.5) * 1.4;
+    ziel[start + i]! += bass + becken;
+  }
+}
+
+// Trommelwirbel: Schläge alle 62 ms (etwas langsamer, Wunsch des Nutzers), leise anschwellend,
+// am Ende ein kräftiger Schlag mit Basstrommel und Becken: das typische „Tusch“ zur Auflösung.
+const trommel = new Float32Array(Math.floor(3.0 * RATE));
 const rt = zufall(23);
-const WIRBEL_S = 1.35;
-for (let i = 0; i * 0.038 < WIRBEL_S; i += 1) {
-  const t = i * 0.038 + rt() * 0.004;
+const WIRBEL_S = 1.4;
+const WIRBEL_ABSTAND_S = 0.062;
+for (let i = 0; i * WIRBEL_ABSTAND_S < WIRBEL_S; i += 1) {
+  const t = i * WIRBEL_ABSTAND_S + rt() * 0.004;
   const anschwellen = 0.25 + 0.55 * (t / WIRBEL_S);
   // Abwechselnd linke und rechte Hand, die eine etwas lauter.
   schlag(trommel, t, anschwellen * (i % 2 === 0 ? 1 : 0.8), 300 + i, 0.05);
 }
 schlag(trommel, WIRBEL_S + 0.03, 1.6, 999, 0.22);
+tusch(trommel, WIRBEL_S + 0.03);
 writeFileSync(join(ordner, 'trommel.wav'), alsWav(trommel));
 
 /*

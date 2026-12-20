@@ -24,7 +24,7 @@ const spieler = new Map<Klang, AudioPlayer[]>();
  * einzelner Spieler, der noch spielt, lässt sich nicht sofort neu starten, dann hört man nur
  * den letzten Klick am Ende. Mit mehreren kommt jeder Klick sofort.
  */
-const ANZAHL: Partial<Record<Klang, number>> = { tick: 6 };
+const ANZAHL: Partial<Record<Klang, number>> = { tick: 6, chip: 6 };
 const naechster = new Map<Klang, number>();
 
 let modusGesetzt = false;

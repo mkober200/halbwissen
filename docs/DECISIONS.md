@@ -1314,3 +1314,19 @@ Format pro Eintrag:
   - Spielbildschirme scrollen nur noch, wenn der Inhalt nicht auf den Bildschirm passt. Solange der Finger auf dem Einsatz-Regler oder dem Ruhige-Hand-Feld liegt, scrollt gar nichts. So lässt sich der Regler auf dem iPhone sofort ziehen, ohne erst den Finger stillzuhalten.
   - Der Regler-Klick hat mehrere Abspieler, damit jeder Schritt beim Ziehen sofort klickt und nicht erst am Ende.
 - **Begründung:** Wünsche des Nutzers vom 20.12. abends. Auf dem Gerät noch nicht geprüft.
+
+## 2026-12-20 · Glaubst du mir?: fertiger Satz zum Vorlesen
+
+- **Betrifft:** „Glaubst du mir?: nur der Sprecher sieht den Satz“
+- **Entscheidung:** Nach „Ich sage: Stimmt“ bzw. „Ich sage: Unsinn“ bekommt der Sprecher einen einzigen fertigen Satz zum Vorlesen, in dem seine Wahl schon steckt: „Hört mal her: Behauptung. Und das stimmt wirklich!“ bzw. „Hört mal her: Behauptung. Aber das ist kompletter Unsinn!“. Der getrennte Hinweis „Und sag dann überzeugend: …“ entfällt. Die anderen stimmen danach wie bisher ab.
+  - Spielkarte „Glaubst du mir?“:
+    - Prinzip: Einer kennt die Wahrheit. Sagt er sie auch?
+    - 1. Der Sprecher sieht geheim, ob eine Behauptung stimmt. 2. Er liest einen fertigen Satz vor, der mit „stimmt“ oder „Unsinn“ endet, ehrlich oder gelogen. 3. Alle anderen wetten: Glaubst du ihm?
+    - Chips: Wetten: richtig doppelt, falsch weg. Sprecher +100 pro Reingelegtem, höchstens 300.
+- **Begründung:** Wunsch des Nutzers: Je nach Auswahl soll ein Satz vorformuliert sein, den man vorliest.
+
+## 2026-12-20 · Trommelwirbel mit Tusch, Walze 3 s
+
+- **Betrifft:** „Trommelwirbel mit Klang“, „Auslosungs-Walze“
+- **Entscheidung:** Der Trommelwirbel ist etwas langsamer (ein Schlag alle 62 ms statt 38 ms) und endet mit einem Tusch aus Basstrommel und ausklingendem Becken (nur Rauschen, keine hohen Töne), genau wenn die Auflösung erscheint. Die Walze dreht 3 s statt 3,4 s und klickt von Anfang an bei jeder Kachel (mehrere Abspieler, damit kein Klick verschluckt wird).
+- **Begründung:** Wunsch des Nutzers: Trommel langsamer, am Ende das typische Auflösungs-Geräusch, Walze klickt direkt und dreht ungefähr 3 Sekunden.

@@ -20,7 +20,7 @@ import { trenneName } from '@/ui/trennung';
 import { useBewegungReduziert, useHaptik } from '@/ui/zugang';
 
 /** So lange dreht die Walze, bis sie steht. */
-export const WALZE_MS = 3400;
+export const WALZE_MS = 3000;
 /** So lange bleibt das geloste Spiel stehen, bevor die Spielkarte kommt. */
 export const WALZE_HALTEN_MS = 1100;
 /** Mit „Bewegung reduzieren“: nur das geloste Spiel, kurz. */
