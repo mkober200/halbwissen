@@ -4,10 +4,9 @@
  * ein Test prüft das.
  */
 import finale001 from '../../content/finale/paket-001.json';
+import glaubstDuMir001 from '../../content/glaubstDuMir/paket-001.json';
 import handAufsHerz001 from '../../content/handAufsHerz/paket-001.json';
 import schaetzWette001 from '../../content/schaetzWette/paket-001.json';
-import wahrOderUnsinn001 from '../../content/wahrOderUnsinn/paket-001.json';
-import wellenlaenge001 from '../../content/wellenlaenge/paket-001.json';
 import werVonUns001 from '../../content/werVonUns/paket-001.json';
 import { type InhaltsSpiel, SPIEL_SCHEMAS } from './registry';
 import type { Pools } from './ziehen';
@@ -15,10 +14,9 @@ import type { Pools } from './ziehen';
 /** Pfad relativ zu /content → Inhalt. */
 export const GEBUENDELTE_DATEIEN: Readonly<Record<string, unknown>> = {
   'finale/paket-001.json': finale001,
+  'glaubstDuMir/paket-001.json': glaubstDuMir001,
   'handAufsHerz/paket-001.json': handAufsHerz001,
   'schaetzWette/paket-001.json': schaetzWette001,
-  'wahrOderUnsinn/paket-001.json': wahrOderUnsinn001,
-  'wellenlaenge/paket-001.json': wellenlaenge001,
   'werVonUns/paket-001.json': werVonUns001,
 };
 

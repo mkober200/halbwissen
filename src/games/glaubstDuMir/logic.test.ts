@@ -1,6 +1,6 @@
 import { spielerListe, spieleRunde } from '../../engine/testhilfen';
 import { Zufall } from '../../engine/zufall';
-import type { Behauptung } from '../wahrOderUnsinn/inhalt';
+import type { Behauptung } from './inhalt';
 import { glaubstDuMir, type GlaubstDuMirAktion, type GlaubstDuMirZustand } from './logic';
 
 const behauptungen: Behauptung[] = [true, false, true].map((wahr, i) => ({

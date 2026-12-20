@@ -1,4 +1,3 @@
-import { KEINE_WETTE, type Siegerwette } from '../../engine/siegerwette';
 import { spielerListe, spieleRunde } from '../../engine/testhilfen';
 import { Zufall } from '../../engine/zufall';
 import type { HandAufsHerzFrage } from './inhalt';
@@ -9,40 +8,39 @@ const fragen = ['f1', 'f2', 'f3'].map(
 );
 const spieler = spielerListe(4);
 const start = () => handAufsHerz.start({ spieler, modus: 'einHandy' }, fragen, new Zufall(1));
-const abgabe = (
-  s: string,
-  ja: boolean,
-  schaetzung: number,
-  wette: Siegerwette = KEINE_WETTE,
-): HandAufsHerzAktion => ({ typ: 'abgabe', spieler: s, ja, schaetzung, wette });
+const abgabe = (s: string, ja: boolean, schaetzung: number): HandAufsHerzAktion => ({
+  typ: 'abgabe',
+  spieler: s,
+  ja,
+  schaetzung,
+});
 
 describe('Hand aufs Herz (DECISIONS.md)', () => {
   it('gibt genau richtig +150 und um eins daneben +50', () => {
     expect([2, 1, 3, 0, 4].map((s) => schaetzChips(s, 2))).toEqual([150, 50, 50, 0, 0]);
   });
 
-  it('zählt die Ja-Stimmen und wertet Schätzung und Siegerwette', () => {
+  it('zählt die Ja-Stimmen und wertet nur die Schätzung, ohne Wette', () => {
     const { zustand, chips } = spieleRunde(handAufsHerz, start(), spieler, [
-      abgabe('s1', true, 2, { auf: 's2', einsatz: 100 }),
-      abgabe('s2', true, 3, { auf: 's3', einsatz: 50 }),
+      abgabe('s1', true, 2),
+      abgabe('s2', true, 3),
       abgabe('s3', false, 2),
-      abgabe('s4', false, 0, { auf: 's1', einsatz: 200 }),
+      abgabe('s4', false, 0),
     ]);
     expect(zustand.ergebnisse[0]).toMatchObject({ jaAnzahl: 2, antworten: 4 });
     expect(zustand.ergebnisse[0]?.beste.sort()).toEqual(['s1', 's3']);
-    // s2 liegt um eins daneben (+50) und hat richtig auf s3 gesetzt (+50).
-    expect(chips).toEqual({ s1: 150 - 100, s2: 50 + 50, s3: 150, s4: 200 });
+    // s2 liegt um eins daneben, s4 um zwei.
+    expect(chips).toEqual({ s1: 150, s2: 50, s3: 150 });
   });
 
-  it('lehnt Schätzungen über der Spielerzahl und ungültige Wetten ab', () => {
+  it('lehnt Schätzungen außerhalb von 0 bis Spielerzahl ab', () => {
     const k = { spieler, chips: { s1: 1000 } };
-    expect(handAufsHerz.reduce(start(), abgabe('s1', true, 5), k)).toEqual({
-      ok: false,
-      grund: 'schaetzung-ungueltig',
-    });
-    expect(
-      handAufsHerz.reduce(start(), abgabe('s1', true, 2, { auf: null, einsatz: 50 }), k),
-    ).toEqual({ ok: false, grund: 'ziel-ungueltig' });
+    for (const schaetzung of [5, -1, 1.5]) {
+      expect(handAufsHerz.reduce(start(), abgabe('s1', true, schaetzung), k)).toEqual({
+        ok: false,
+        grund: 'schaetzung-ungueltig',
+      });
+    }
   });
 
   it('zählt nur abgegebene Antworten', () => {
@@ -68,15 +66,15 @@ describe('Hand aufs Herz (DECISIONS.md)', () => {
     expect(handAufsHerz.oeffentlich(z)).toMatchObject({ ergebnis: { jaAnzahl: 2 } });
   });
 
-  it('lässt Wetten auf einen entfernten Spieler ohne Verlust verfallen', () => {
+  it('löst auf, sobald der letzte Offene die Runde verlässt', () => {
     const z = spieleRunde(handAufsHerz, start(), spieler, [
-      abgabe('s1', true, 1, { auf: 's4', einsatz: 100 }),
+      abgabe('s1', true, 1),
       abgabe('s2', true, 2),
       abgabe('s3', false, 2),
     ]).zustand;
     const ohne = handAufsHerz.spielerEntfernt(z, 's4', { spieler, chips: {} });
     expect(ohne.zustand.schritt).toBe('aufloesung');
-    // Ja: s1, s2. Die 100 Chips von s1 auf s4 sind weder gewonnen noch verloren.
+    // Ja: s1, s2.
     expect(ohne.chips).toEqual({ s1: 50, s2: 150, s3: 150 });
   });
 

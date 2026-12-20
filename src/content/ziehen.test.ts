@@ -103,9 +103,8 @@ describe('Inhalte ziehen (SPEC 17.7)', () => {
       {
         schaetzWette: [e('sw-1')],
         werVonUns: [e('wvu-1')],
-        wahrOderUnsinn: [e('wou-1')],
+        glaubstDuMir: [e('wou-1')],
         handAufsHerz: [],
-        wellenlaenge: [],
         finale: [e('fin-1')],
       },
       {},

@@ -71,12 +71,6 @@ async function schritt(): Promise<void> {
         return druecke('wette-abgeben');
       }
       return druecke('partie-weiter');
-    case 'wahrOderUnsinn':
-      if (name === 'antworten') {
-        await fireEvent.press(screen.getByLabelText('Wahr'));
-        return druecke('urteil-abgeben');
-      }
-      return druecke('partie-weiter');
     case 'glaubstDuMir':
       if (name === 'sprechen') return druecke('sage-unsinn');
       if (name === 'wetten') {
@@ -87,16 +81,8 @@ async function schritt(): Promise<void> {
       return druecke('partie-weiter');
     case 'handAufsHerz':
       if (name === 'antworten') {
-        await druecke('wette-ziel-s1');
         await fireEvent.press(screen.getByLabelText('Ja'));
-        return druecke('wette-abgeben');
-      }
-      return druecke('partie-weiter');
-    case 'wellenlaenge':
-      if (name === 'hinweis') return druecke('ziel-gesehen');
-      if (name === 'einstellen') {
-        await druecke('zeiger-rechts');
-        return druecke('zeiger-festlegen');
+        return druecke('hah-abgeben');
       }
       return druecke('partie-weiter');
     case 'innereUhr':
@@ -147,7 +133,7 @@ describe('Partie im Ein-Handy-Modus', () => {
   it('spielt eine ganze Partie mit 3 Spielern durch die Oberfläche bis zum Endstand', async () => {
     await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
     await render(<Partie />);
-    expect(screen.getByTestId('partie-runde')).toHaveTextContent('Runde 1 von 7');
+    expect(screen.getByTestId('partie-runde')).toHaveTextContent('Runde 1 von 5');
     const gesehen = new Set<string>();
     for (let i = 0; i < 800 && usePartieStore.getState().zustand?.phase !== 'endstand'; i += 1) {
       gesehen.add(usePartieStore.getState().zustand!.phase);
@@ -187,16 +173,7 @@ describe('Partie im Ein-Handy-Modus', () => {
     }
     expect(usePartieStore.getState().zustand?.phase).toBe('endstand');
     expect(gespielt).toEqual(
-      new Set([
-        'schaetzWette',
-        'werVonUns',
-        'innereUhr',
-        'wahrOderUnsinn',
-        'glaubstDuMir',
-        'handAufsHerz',
-        'wellenlaenge',
-        'finale',
-      ]),
+      new Set(['schaetzWette', 'werVonUns', 'innereUhr', 'glaubstDuMir', 'handAufsHerz', 'finale']),
     );
   });
 

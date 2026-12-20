@@ -615,3 +615,19 @@ Format pro Eintrag:
 - **Entscheidung:** 86 Behauptungen (44 wahr, 42 Unsinn), 60 Fragen für Hand aufs Herz und 52 Skalen, mit Altersstufen. Ein eigener Faktencheck hat alle geprüft. Ein Fehler wurde korrigiert: Pluto ist laut New Horizons (2015) größer als Russland, die Behauptung „Russland ist größer als Pluto“ ist darum Unsinn. Dazu kamen Hinweise zu Quellen, Stand, Altersstufen und doppelten Skalen, alle übernommen.
   - Beim Anlegen einer Partie zieht die Engine für jedes Spiel so viel Inhalt, wie die Spielerzahl mit dem größten Bedarf braucht (Wahr oder Unsinn: bis 12 Behauptungen). Beim Start der Runde behält sie nur, was die Runde wirklich braucht. Nur das gilt als gesehen. Das ersetzt „Der Bedarf gilt für 3 Spieler“ aus „Inhalte für eine Partie werden beim Anlegen gezogen“.
 - **Begründung:** Wahr oder Unsinn braucht mit mehr Spielern mehr Inhalt, nicht weniger.
+
+## 2026-12-20 · Wahr oder Unsinn und Wellenlänge entfallen
+
+- **Betrifft:** SPEC 6.6, 6.12; ändert „Mehr Minispiele schon in Phase 2“ und die Einträge zu beiden Spielen vom 2026-12-19
+- **Entscheidung:** Wahr oder Unsinn und Wellenlänge sind aus der App entfernt. Ihre Behauptungen bleiben als eigener Pool von „Glaubst du mir?“ (Ordner `content/glaubstDuMir`, IDs unverändert). Die Skalen von Wellenlänge sind gelöscht (in der Git-Geschichte erhalten). Für beide Plätze schlägt Claude je ein neues Spiel vor, das zum Tippen passt; gebaut wird erst nach Freigabe.
+- **Begründung:** Wunsch des Nutzers: Wahr oder Unsinn ist „Glaubst du mir?“ zu ähnlich. Bei Wellenlänge bekommen alle dieselbe Belohnung, Tippen ergibt dort keinen Sinn.
+
+## 2026-12-20 · Siegerwette nur, wo man sinnvoll auf andere setzen kann
+
+- **Betrifft:** ändert „Siegerwette“ und „Hand aufs Herz: Ablauf“
+- **Entscheidung:** Eine Siegerwette gibt es nur in Spielen, in denen jemand anderes erkennbar besser sein kann als man selbst und man das Ergebnis nicht selbst bestimmt: Schätz & Wette (Wissen unterscheidet sich je Thema), Innere Uhr (Zeitgefühl unterscheidet sich) und Wer von uns …? (man tippt, wen die Gruppe wählt; der Name ist zugleich die Stimme). „Glaubst du mir?“ hat statt der Siegerwette die Wette „Glaub ich / Glaub ich nicht“, das Finale den freien Einsatz. Hand aufs Herz hat keine Wette mehr: Alle wissen gleich wenig, wer am genauesten schätzt, ist reines Glück; ein Bildschirm hat nur noch Ja oder Nein, die Schätzung und einen Knopf.
+  - Spielkarte „Hand aufs Herz“:
+    - Prinzip: Wie viele von euch haben das schon mal gemacht?
+    - 1. Frage lesen. 2. Geheim Ja oder Nein tippen. 3. Schätzen, wie viele Ja sagen, dich mitgezählt.
+    - Chips: Genau richtig +150, um eins daneben +50.
+- **Begründung:** Wunsch des Nutzers: Wetten nur dort, wo sie logisch sind, und so wenig Auswahl wie möglich auf einem Bildschirm.

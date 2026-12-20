@@ -52,8 +52,8 @@ export function Spielkarte({
   const muster = useFarbsehschwaeche();
   const Symbol = spielSymbol ?? (saeule ? saeulenSymbol[saeule] : symbol.krone);
   const farbe = saeule ? farben.saeule[saeule] : farben.akzent;
-  // Auf kleinen Handys rückt alles enger zusammen, damit die Karte ohne Scrollen passt.
-  const eng = useWindowDimensions().height < 720;
+  // Unter Max-Größe rückt alles enger zusammen, damit die Karte ohne Scrollen passt.
+  const eng = useWindowDimensions().height < 900;
 
   return (
     <View style={styles.ganz} testID={testID}>

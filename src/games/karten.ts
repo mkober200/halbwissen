@@ -23,9 +23,7 @@ export const KARTEN = {
   schaetzWette: schluesselFuer('schaetzWette'),
   werVonUns: schluesselFuer('werVonUns'),
   innereUhr: schluesselFuer('innereUhr'),
-  wahrOderUnsinn: schluesselFuer('wahrOderUnsinn'),
   glaubstDuMir: schluesselFuer('glaubstDuMir'),
   handAufsHerz: schluesselFuer('handAufsHerz'),
-  wellenlaenge: schluesselFuer('wellenlaenge'),
   finale: schluesselFuer('finale'),
 } as const satisfies Record<RundenId, KartenSchluessel>;

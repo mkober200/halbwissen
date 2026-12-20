@@ -3,11 +3,10 @@ import { z } from 'zod';
 import { basisEintragSchema } from '../../content/schema';
 
 /**
- * Inhalt von Wahr oder Unsinn (SPEC 6.6): behauptung, wahr, erklaerung, quelle.
- * „Glaubst du mir?“ zieht aus demselben Pool (DECISIONS.md).
+ * Behauptungen für „Glaubst du mir?“ (Aufbau wie SPEC 6.6): behauptung, wahr, erklaerung, quelle.
  */
 export const behauptungEintragSchema = basisEintragSchema.extend({
-  spiel: z.literal('wahrOderUnsinn'),
+  spiel: z.literal('glaubstDuMir'),
   behauptung: z.string().min(10),
   wahr: z.boolean(),
   erklaerung: z.string().min(10),

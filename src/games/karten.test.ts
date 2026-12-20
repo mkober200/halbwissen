@@ -47,10 +47,8 @@ const ABSCHNITTE = {
   schaetzWette: '### 6.1 Schätz & Wette',
   werVonUns: '### 6.11 Wer von uns …?',
   innereUhr: '### 6.16 Innere Uhr',
-  wahrOderUnsinn: '### 6.6 Wahr oder Unsinn',
   glaubstDuMir: '',
   handAufsHerz: '',
-  wellenlaenge: '### 6.12 Wellenlänge',
   finale: '## 7. Finale: Alles auf eine Karte',
 } as const;
 

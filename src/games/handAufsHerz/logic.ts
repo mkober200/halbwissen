@@ -1,7 +1,7 @@
 /**
  * Hand aufs Herz (DECISIONS.md, ersetzt SPEC 6.14): Jeder antwortet geheim Ja oder Nein und
- * schätzt, wie viele Ja gesagt haben. Genau richtig +150, um eins daneben +50. Auf demselben
- * Bildschirm setzt jeder 0–200 Chips darauf, wer am genauesten schätzt (Siegerwette).
+ * schätzt, wie viele Ja gesagt haben. Genau richtig +150, um eins daneben +50. Eine
+ * Siegerwette gibt es nicht: Alle wissen gleich wenig, sie wäre nur Raten (DECISIONS.md).
  * Gezeigt wird nur die Anzahl der Ja-Stimmen, nie wer was geantwortet hat.
  */
 import {
@@ -12,21 +12,12 @@ import {
   type Schrittergebnis,
 } from '../../engine/minispiel';
 import { BONUS } from '../../engine/scoring';
-import {
-  addiere,
-  KEINE_WETTE,
-  normalisiere,
-  pruefeSiegerwette,
-  type Siegerwette,
-  werteSiegerwetten,
-  zufallsWette,
-} from '../../engine/siegerwette';
 import { TIMER_MS } from '../../engine/timer';
 import { type ChipAenderung, erfolg, fehler, type SpielerId } from '../../engine/typen';
 import { fragenAnzahl } from '../werVonUns/logic';
 import type { HandAufsHerzFrage } from './inhalt';
 
-export type Abgabe = { ja: boolean; schaetzung: number; wette: Siegerwette };
+export type Abgabe = { ja: boolean; schaetzung: number };
 
 export type HandAufsHerzErgebnis = {
   frage: HandAufsHerzFrage;
@@ -36,7 +27,6 @@ export type HandAufsHerzErgebnis = {
   schaetzungen: Record<SpielerId, number | null>;
   /** Wer am genauesten geschätzt hat. */
   beste: SpielerId[];
-  einsaetze: Record<SpielerId, number>;
   chips: ChipAenderung;
 };
 
@@ -56,7 +46,6 @@ export type HandAufsHerzAktion = {
   ja: boolean;
   /** Wie viele Ja, 0 bis Anzahl der Spieler. */
   schaetzung: number;
-  wette: Siegerwette;
 };
 
 /** Chips für eine Schätzung (DECISIONS.md). */
@@ -75,13 +64,11 @@ function aufloesen(z: HandAufsHerzZustand): Schrittergebnis<HandAufsHerzZustand>
     abgaben.map(([id, a]) => [id, Math.abs(a.schaetzung - jaAnzahl)]),
   );
   const beste = kleinste(abstaende);
-  const bonus: Record<SpielerId, number> = {};
-  for (const [id, a] of abgaben) {
-    const betrag = schaetzChips(a.schaetzung, jaAnzahl);
-    if (betrag > 0) bonus[id] = betrag;
-  }
-  const wetten = Object.fromEntries(abgaben.map(([id, a]) => [id, a.wette]));
-  const chips = addiere(bonus, werteSiegerwetten(wetten, beste));
+  const chips: ChipAenderung = Object.fromEntries(
+    abgaben
+      .map(([id, a]) => [id, schaetzChips(a.schaetzung, jaAnzahl)] as const)
+      .filter(([, betrag]) => betrag > 0),
+  );
   const ergebnis: HandAufsHerzErgebnis = {
     frage,
     jaAnzahl,
@@ -90,7 +77,6 @@ function aufloesen(z: HandAufsHerzZustand): Schrittergebnis<HandAufsHerzZustand>
       Object.entries(z.abgaben).map(([id, a]) => [id, a ? a.schaetzung : null]),
     ),
     beste,
-    einsaetze: Object.fromEntries(abgaben.map(([id, a]) => [id, a.wette.einsatz])),
     chips,
   };
   return {
@@ -109,7 +95,7 @@ export const handAufsHerz: Minispiel<HandAufsHerzZustand, HandAufsHerzAktion, Ha
   minSpieler: 4,
   langsam: true,
   einstieg: false,
-  geheimeSchluessel: ['abgaben', 'ja', 'wette'],
+  geheimeSchluessel: ['abgaben', 'ja'],
 
   // 3 Fragen, im Ein-Handy-Modus nach SPEC 3.5 weniger.
   inhaltsbedarf: fragenAnzahl,
@@ -132,14 +118,14 @@ export const handAufsHerz: Minispiel<HandAufsHerzZustand, HandAufsHerzAktion, Ha
         name: 'antworten',
         offen: offeneSpieler(z.teilnehmer, z.abgaben),
         geheim: true,
-        // Ein Bildschirm: Wette, Antwort und Schätzung (DECISIONS.md).
+        // Ein Bildschirm: Antwort und Schätzung (DECISIONS.md).
         timerMs: TIMER_MS.wetten,
       };
     }
     return { name: z.schritt, offen: [], geheim: false, timerMs: null };
   },
 
-  reduce(z, aktion, kontext) {
+  reduce(z, aktion) {
     switch (aktion.typ) {
       case 'abgabe': {
         if (z.schritt !== 'antworten') return fehler('falscher-schritt');
@@ -151,17 +137,7 @@ export const handAufsHerz: Minispiel<HandAufsHerzZustand, HandAufsHerzAktion, Ha
           aktion.schaetzung > z.teilnehmer.length
         )
           return fehler('schaetzung-ungueltig');
-        const grund = pruefeSiegerwette(
-          aktion.wette,
-          z.teilnehmer,
-          kontext.chips[aktion.spieler] ?? 0,
-        );
-        if (grund) return fehler(grund);
-        const abgabe: Abgabe = {
-          ja: aktion.ja,
-          schaetzung: aktion.schaetzung,
-          wette: normalisiere(aktion.wette),
-        };
+        const abgabe: Abgabe = { ja: aktion.ja, schaetzung: aktion.schaetzung };
         return erfolg(nachAbgabe({ ...z, abgaben: { ...z.abgaben, [aktion.spieler]: abgabe } }));
       }
       case 'zeitAbgelaufen': {
@@ -187,12 +163,8 @@ export const handAufsHerz: Minispiel<HandAufsHerzZustand, HandAufsHerzAktion, Ha
 
   spielerEntfernt(z, spieler) {
     const teilnehmer = z.teilnehmer.filter((id) => id !== spieler);
-    // Seine Antwort fällt weg; Wetten auf ihn verfallen ohne Verlust (wie bei Wer von uns …?).
-    const abgaben = Object.fromEntries(
-      Object.entries(z.abgaben)
-        .filter(([id]) => id !== spieler)
-        .map(([id, a]) => [id, a && a.wette.auf === spieler ? { ...a, wette: KEINE_WETTE } : a]),
-    );
+    // Seine Antwort fällt weg.
+    const abgaben = Object.fromEntries(Object.entries(z.abgaben).filter(([id]) => id !== spieler));
     const neu = { ...z, teilnehmer, abgaben };
     return z.schritt === 'antworten' ? nachAbgabe(neu) : { zustand: neu };
   },
@@ -204,9 +176,6 @@ export const handAufsHerz: Minispiel<HandAufsHerzZustand, HandAufsHerzAktion, Ha
     for (const e of z.ergebnisse) {
       for (const id of e.beste) {
         werte[id] = { ...werte[id], genauester: (werte[id]?.genauester ?? 0) + 1 };
-      }
-      for (const [id, einsatz] of Object.entries(e.einsaetze)) {
-        werte[id] = { ...werte[id], einsatzSumme: (werte[id]?.einsatzSumme ?? 0) + einsatz };
       }
     }
     return werte;
@@ -238,14 +207,13 @@ export const handAufsHerz: Minispiel<HandAufsHerzZustand, HandAufsHerzAktion, Ha
     return { eigeneAbgabe: z.abgaben[spieler] ?? null };
   },
 
-  zufallsAktion(z, kontext, zufall) {
+  zufallsAktion(z, _kontext, zufall) {
     const spieler = handAufsHerz.schritt(z).offen[0];
     if (!spieler) return { typ: 'weiter' };
     if (zufall.zahl() < 0.08) return { typ: 'zeitAbgelaufen', spieler };
-    const wette = zufallsWette(z.teilnehmer, kontext.chips[spieler] ?? 0, () => zufall.zahl());
     // Manchmal ungültig: eine Schätzung über der Spielerzahl.
     const schaetzung =
       zufall.zahl() < 0.03 ? z.teilnehmer.length + 1 : zufall.ganz(z.teilnehmer.length + 1);
-    return { typ: 'abgabe', spieler, ja: zufall.zahl() < 0.5, schaetzung, wette };
+    return { typ: 'abgabe', spieler, ja: zufall.zahl() < 0.5, schaetzung };
   },
 };

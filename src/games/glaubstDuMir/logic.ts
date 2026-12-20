@@ -8,7 +8,7 @@ import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel
 import { BONUS, WETT_STUFEN, wettErgebnis } from '../../engine/scoring';
 import { TIMER_MS } from '../../engine/timer';
 import { type ChipAenderung, erfolg, fehler, type SpielerId } from '../../engine/typen';
-import type { Behauptung } from '../wahrOderUnsinn/inhalt';
+import type { Behauptung } from './inhalt';
 
 /** Eine Wette auf den Sprecher. null = keine Eingabe (SPEC 4.7). */
 export type Glaube = { glaube: boolean; einsatz: number };

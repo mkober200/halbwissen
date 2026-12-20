@@ -16,10 +16,6 @@ import type { GlaubstDuMirZustand } from '@/games/glaubstDuMir/logic';
 import { GlaubstDuMirRunde } from '@/games/glaubstDuMir/ui/GlaubstDuMirRunde';
 import type { HandAufsHerzZustand } from '@/games/handAufsHerz/logic';
 import { HandAufsHerzRunde } from '@/games/handAufsHerz/ui/HandAufsHerzRunde';
-import type { WahrOderUnsinnZustand } from '@/games/wahrOderUnsinn/logic';
-import { WahrOderUnsinnRunde } from '@/games/wahrOderUnsinn/ui/WahrOderUnsinnRunde';
-import type { WellenlaengeZustand } from '@/games/wellenlaenge/logic';
-import { WellenlaengeRunde } from '@/games/wellenlaenge/ui/WellenlaengeRunde';
 import type { WerVonUnsZustand } from '@/games/werVonUns/logic';
 import { WerVonUnsRunde } from '@/games/werVonUns/ui/WerVonUnsRunde';
 import { revanche, sende, usePartieStore, verlassePartie } from '@/partie/store';
@@ -136,16 +132,10 @@ function Inhalt({ zustand: z, weiter }: { zustand: PartieZustand; weiter: () => 
           return <WerVonUnsRunde {...basis} zustand={runde.zustand as WerVonUnsZustand} />;
         case 'innereUhr':
           return <InnereUhrRunde {...basis} zustand={runde.zustand as InnereUhrZustand} />;
-        case 'wahrOderUnsinn':
-          return (
-            <WahrOderUnsinnRunde {...basis} zustand={runde.zustand as WahrOderUnsinnZustand} />
-          );
         case 'glaubstDuMir':
           return <GlaubstDuMirRunde {...basis} zustand={runde.zustand as GlaubstDuMirZustand} />;
         case 'handAufsHerz':
           return <HandAufsHerzRunde {...basis} zustand={runde.zustand as HandAufsHerzZustand} />;
-        case 'wellenlaenge':
-          return <WellenlaengeRunde {...basis} zustand={runde.zustand as WellenlaengeZustand} />;
         case 'finale':
           return <FinaleRunde {...basis} zustand={runde.zustand as FinaleZustand} />;
       }

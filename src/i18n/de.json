@@ -159,14 +159,6 @@
       "schritt3": "Stopp tippen, wenn die Zeit um ist.",
       "chips": "Am nächsten dran +150, richtige Wette zahlt doppelt."
     },
-    "wahrOderUnsinn": {
-      "name": "Wahr oder Unsinn",
-      "prinzip": "Wahr oder falsch? Und wie sicher bist du?",
-      "schritt1": "Behauptung lesen.",
-      "schritt2": "Wahr oder Unsinn tippen.",
-      "schritt3": "0 bis 3 Sicherheits-Chips setzen.",
-      "chips": "Richtig: Einsatz × 50 gewonnen. Falsch: Einsatz × 50 verloren."
-    },
     "glaubstDuMir": {
       "name": "Glaubst du mir?",
       "prinzip": "Einer kennt die Wahrheit. Sagt er sie auch?",
@@ -178,18 +170,10 @@
     "handAufsHerz": {
       "name": "Hand aufs Herz",
       "prinzip": "Wie viele von euch haben das schon mal gemacht?",
-      "schritt1": "Frage lesen, Chips auf den Genauesten setzen.",
+      "schritt1": "Frage lesen.",
       "schritt2": "Geheim Ja oder Nein tippen.",
       "schritt3": "Schätzen, wie viele Ja sagen, dich mitgezählt.",
-      "chips": "Genau richtig +150, um eins daneben +50, richtige Wette zahlt doppelt."
-    },
-    "wellenlaenge": {
-      "name": "Wellenlänge",
-      "prinzip": "Ein Hinweis, alle stellen den Zeiger ein.",
-      "schritt1": "Ein Spieler sieht das Ziel auf der Skala.",
-      "schritt2": "Er gibt einen einzigen Begriff als Hinweis.",
-      "schritt3": "Die anderen stellen den Zeiger ein.",
-      "chips": "Je näher am Ziel, desto mehr, für Rater und Hinweisgeber."
+      "chips": "Genau richtig +150, um eins daneben +50."
     },
     "finale": {
       "name": "Alles auf eine Karte",
@@ -423,23 +407,6 @@
     "deinTipp": "Dein Tipp: {{betrag}} auf {{name}}",
     "deinStand": "Du hast {{betrag}} Chips"
   },
-  "wahrOderUnsinn": {
-    "behauptungVon": "Behauptung {{nummer}} von {{anzahl}}",
-    "urteilFrage": "Wahr oder Unsinn?",
-    "wahr": "Wahr",
-    "unsinn": "Unsinn",
-    "sicherheit": "Wie sicher bist du?",
-    "sicherheitRegel": "Richtig: +{{betrag}} Chips. Falsch: −{{betrag}} Chips.",
-    "sicherheitNull": "Bei 0 riskierst du nichts und gewinnst nichts.",
-    "erstUrteil": "Tipp erst Wahr oder Unsinn an.",
-    "festlegen": "{{urteil}}, Sicherheit {{sicherheit}}",
-    "aufloesungWahr": "Wahr!",
-    "aufloesungUnsinn": "Unsinn!",
-    "richtig": "{{name}} lag richtig.",
-    "falsch": "{{name}} lag daneben.",
-    "keinUrteil": "{{name}} hat nichts getippt.",
-    "urteilBeschriftung": "{{urteil}} mit Sicherheit {{sicherheit}}"
-  },
   "glaubstDuMir": {
     "sprecherVon": "Sprecher {{nummer}} von {{anzahl}}",
     "loesungWahr": "Die Behauptung stimmt.",
@@ -467,38 +434,18 @@
     "niemandReingelegt": "Niemand ist auf {{name}} reingefallen."
   },
   "handAufsHerz": {
-    "wetteFrage": "Wer schätzt am genauesten?",
-    "undDu": "Und du?",
+    "undDu": "Hand aufs Herz: Und du?",
     "ja": "Ja",
     "nein": "Nein",
-    "wieViele": "Wie viele sagen Ja?",
+    "wieViele": "Wie viele von euch {{anzahl}} sagen Ja? Du zählst mit.",
     "weniger": "Eins weniger",
     "mehr": "Eins mehr",
     "schaetzungBeschriftung": "Deine Schätzung: {{zahl}}",
     "erstAntwort": "Erst Ja oder Nein antippen",
-    "abgebenMit": "Abgeben, {{betrag}} Chips auf {{name}}",
-    "abgebenOhne": "Abgeben, ohne Wette",
     "jaAnzahl_one": "{{count}} von {{gesamt}} hat Ja gesagt.",
     "jaAnzahl_other": "{{count}} von {{gesamt}} haben Ja gesagt.",
     "schaetzte": "schätzt {{zahl}}",
-    "genauester": "Am genauesten: {{namen}}"
-  },
-  "wellenlaenge": {
-    "skalaVon": "Skala {{nummer}} von {{anzahl}}",
-    "nurDu": "Nur du siehst das Ziel.",
-    "hinweisRegel": "Sag gleich laut genau einen Begriff, der hier liegt. Keine Zahlen, keine Wörter von der Skala, keine Mitspieler.",
-    "verstanden": "Verstanden, Ziel verstecken",
-    "gruppe": "{{name}} gibt den Hinweis. Einigt euch und stellt den Zeiger gemeinsam ein.",
-    "zeigerBeschriftung": "Zeiger zwischen {{links}} und {{rechts}}",
-    "weiterLinks": "Weiter nach links",
-    "weiterRechts": "Weiter nach rechts",
-    "festlegen": "Zeiger festlegen",
-    "ziel": "Ziel",
-    "zeiger": "Euer Zeiger",
-    "abstand": "{{abstand}} von 100 daneben",
-    "links": "Links",
-    "rechts": "Rechts",
-    "treffer": "Volltreffer!",
-    "keineChips": "Zu weit weg, diesmal keine Chips."
+    "genauester": "Am genauesten: {{namen}}",
+    "abgeben": "Abgeben"
   }
 }

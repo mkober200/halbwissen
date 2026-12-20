@@ -16,13 +16,11 @@ type Roh = {
   frage?: unknown;
   thema?: unknown;
   behauptung?: unknown;
-  pol_links?: unknown;
-  pol_rechts?: unknown;
 };
 
 /** Der Text, den die Spieler sehen. */
 function textVon(eintrag: Roh): string {
-  return [eintrag.thema, eintrag.frage, eintrag.behauptung, eintrag.pol_links, eintrag.pol_rechts]
+  return [eintrag.thema, eintrag.frage, eintrag.behauptung]
     .filter((t) => typeof t === 'string')
     .join(' ');
 }

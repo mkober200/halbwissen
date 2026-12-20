@@ -13,9 +13,9 @@ import {
   spielerMitId,
   WeiterKnopf,
 } from '@/partie/ui/gemeinsam';
-import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { Auswahl } from '@/ui/Auswahl';
+import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { useTheme } from '@/ui/theme';
 import { abstand, radius, TIPPFLAECHE_MIN } from '@/ui/tokens';
@@ -24,8 +24,8 @@ import { handAufsHerz, type HandAufsHerzAktion, type HandAufsHerzZustand } from 
 type Props = RundenProps<HandAufsHerzZustand, HandAufsHerzAktion>;
 
 /**
- * Hand aufs Herz (DECISIONS.md): ein geheimer Bildschirm pro Zug. Oben die Wette auf den
- * Genauesten, darunter Ja oder Nein und die Schätzung. Die Auflösung zeigt nur die Anzahl.
+ * Hand aufs Herz (DECISIONS.md): ein geheimer Bildschirm pro Zug mit Ja oder Nein und der
+ * Schätzung. Die Auflösung zeigt nur die Anzahl der Ja-Stimmen.
  */
 export function HandAufsHerzRunde(props: Props) {
   const { zustand: z, spieler, pausiert, senden } = props;
@@ -63,56 +63,41 @@ export function HandAufsHerzRunde(props: Props) {
   return null;
 }
 
-function Zug({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId }) {
+function Zug({ zustand: z, senden, wer }: Props & { wer: SpielerId }) {
   const { t } = useTranslation();
   const anzahl = z.teilnehmer.length;
   const [ja, setJa] = useState<boolean | null>(null);
   const [schaetzung, setSchaetzung] = useState(Math.ceil(anzahl / 2));
-  const teilnehmer = z.teilnehmer.map((id) => spielerMitId(spieler, id));
-  const nameVon = (id: SpielerId | null) => (id ? spielerMitId(spieler, id).name : '');
 
+  // Ohne Wette (DECISIONS.md): nur Ja oder Nein, die Schätzung und ein Knopf.
   return (
-    <SiegerwetteEingabe
-      spieler={teilnehmer}
-      chips={spielerMitId(spieler, wer).chips}
-      frage={t('handAufsHerz.wetteFrage')}
-      aufgabeFertig={ja !== null}
-      aufgabeHinweis={t('handAufsHerz.erstAntwort')}
-      knopf={(wette) =>
-        wette.einsatz > 0 && wette.auf
-          ? t('handAufsHerz.abgebenMit', { betrag: wette.einsatz, name: nameVon(wette.auf) })
-          : t('handAufsHerz.abgebenOhne')
-      }
-      onAbgeben={(wette) => {
-        if (ja !== null) senden({ typ: 'abgabe', spieler: wer, ja, schaetzung, wette });
-      }}
-    >
-      {/* Antwort und Schätzung nebeneinander, damit der Zug ohne Scrollen passt. */}
-      <View style={styles.aufgabe}>
-        <View style={styles.spalte}>
-          <Schrift art="textFett" numberOfLines={1}>
-            {t('handAufsHerz.undDu')}
-          </Schrift>
-          <Auswahl<string>
-            beschriftung={t('handAufsHerz.undDu')}
-            kompakt
-            wert={ja === null ? '' : ja ? 'ja' : 'nein'}
-            onWahl={(wert) => setJa(wert === 'ja')}
-            optionen={[
-              { wert: 'ja', titel: t('handAufsHerz.ja') },
-              { wert: 'nein', titel: t('handAufsHerz.nein') },
-            ]}
-            testID="hah-antwort"
-          />
-        </View>
-        <View style={styles.spalte}>
-          <Schrift art="textFett" numberOfLines={1}>
-            {t('handAufsHerz.wieViele')}
-          </Schrift>
-          <Stepper wert={schaetzung} max={anzahl} onAendern={setSchaetzung} />
-        </View>
+    <View style={styles.block}>
+      <View style={styles.spalte}>
+        <Schrift art="textFett">{t('handAufsHerz.undDu')}</Schrift>
+        <Auswahl<string>
+          beschriftung={t('handAufsHerz.undDu')}
+          wert={ja === null ? '' : ja ? 'ja' : 'nein'}
+          onWahl={(wert) => setJa(wert === 'ja')}
+          optionen={[
+            { wert: 'ja', titel: t('handAufsHerz.ja') },
+            { wert: 'nein', titel: t('handAufsHerz.nein') },
+          ]}
+          testID="hah-antwort"
+        />
       </View>
-    </SiegerwetteEingabe>
+      <View style={styles.spalte}>
+        <Schrift art="textFett">{t('handAufsHerz.wieViele', { anzahl })}</Schrift>
+        <Stepper wert={schaetzung} max={anzahl} onAendern={setSchaetzung} />
+      </View>
+      <Knopf
+        titel={ja === null ? t('handAufsHerz.erstAntwort') : t('handAufsHerz.abgeben')}
+        deaktiviert={ja === null}
+        onPress={() => {
+          if (ja !== null) senden({ typ: 'abgabe', spieler: wer, ja, schaetzung });
+        }}
+        testID="hah-abgeben"
+      />
+    </View>
   );
 }
 
@@ -203,9 +188,13 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
 
 const styles = StyleSheet.create({
   block: { gap: abstand.m },
-  aufgabe: { flexDirection: 'row', gap: abstand.m },
-  spalte: { flex: 1, gap: abstand.xs },
-  stepper: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  spalte: { gap: abstand.s },
+  stepper: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: abstand.l,
+  },
   stufe: {
     width: TIPPFLAECHE_MIN,
     height: TIPPFLAECHE_MIN,
@@ -215,5 +204,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   aus: { opacity: 0.35 },
-  wert: { minWidth: 40, textAlign: 'center' },
+  wert: { minWidth: 56, textAlign: 'center' },
 });

@@ -44,8 +44,6 @@ describe('Gebündelte Inhalte (SPEC 17.8)', () => {
       'glaubstDuMir',
       'innereUhr',
       'schaetzWette',
-      'wahrOderUnsinn',
-      'wellenlaenge',
       'werVonUns',
     ]);
     expect(partie.wert.stechenFragen).toHaveLength(3);

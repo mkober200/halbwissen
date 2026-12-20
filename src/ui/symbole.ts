@@ -11,17 +11,11 @@ import type { SpielId } from '../engine/typen';
  * Metro braucht feste Pfade, darum steht jedes Symbol einzeln da.
  */
 /* eslint-disable @typescript-eslint/no-require-imports */
-const { SealQuestionIcon } = require('phosphor-react-native/src/icons/SealQuestion') as {
-  SealQuestionIcon: Icon;
-};
 const { ThumbsUpIcon } = require('phosphor-react-native/src/icons/ThumbsUp') as {
   ThumbsUpIcon: Icon;
 };
 const { HandHeartIcon } = require('phosphor-react-native/src/icons/HandHeart') as {
   HandHeartIcon: Icon;
-};
-const { GaugeIcon } = require('phosphor-react-native/src/icons/Gauge') as {
-  GaugeIcon: Icon;
 };
 const { LightbulbIcon } = require('phosphor-react-native/src/icons/Lightbulb') as {
   LightbulbIcon: Icon;
@@ -113,10 +107,8 @@ export const spielSymbol: Record<SpielId | 'finale', Icon> = {
   schaetzWette: TargetIcon,
   werVonUns: HandPointingIcon,
   innereUhr: TimerIcon,
-  wahrOderUnsinn: SealQuestionIcon,
   glaubstDuMir: ThumbsUpIcon,
   handAufsHerz: HandHeartIcon,
-  wellenlaenge: GaugeIcon,
   finale: CrownIcon,
 };
 
