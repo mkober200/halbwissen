@@ -172,6 +172,7 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
       ) : (
         <>
           <Raster ids={aufgabe.nachher} klein />
+          <Schrift art="textFett">{t('merkDirDas.waehle')}</Schrift>
           <Optionen aufgabe={aufgabe} onTippen={tippen} getippt={getippt} richtig={richtig} />
         </>
       )}

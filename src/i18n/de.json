@@ -646,6 +646,7 @@
     "merken": "Merk dir die Symbole!",
     "frageNeu": "Welches Symbol ist neu?",
     "frageFehlt": "Welches Symbol fehlt?",
+    "waehle": "Eines davon fehlt oben:",
     "richtig": "Richtig!",
     "falsch": "Leider falsch.",
     "schnellster": "Am schnellsten: {{name}}",
