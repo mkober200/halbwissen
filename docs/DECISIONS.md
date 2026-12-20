@@ -891,3 +891,13 @@ Format pro Eintrag:
     - 1. In der Tüte sind 0 bis 500 Chips. 2. Versteigert die Tüte laut, bis höchstens 500 Chips. 3. Wer am meisten bietet, zahlt und bekommt den Inhalt.
     - Chips: Inhalt minus Gebot. Wer zu viel bietet, macht Minus.
 - **Begründung:** Wunsch des Nutzers.
+
+## 2026-12-20 · Chipturm sieht aus wie ein Spieltisch, erste Klänge
+
+- **Betrifft:** DECISIONS „Chipturm: Ablauf, Wette und Sonderfälle“, „Podium mit Chiptürmen“, SPEC 15.1 (Sound), „Einstellungen“ (Sound erst in Phase 7)
+- **Entscheidung:**
+  - Der Chipturm spielt auf einem grünen Filztisch mit Holzrand, der den ganzen freien Platz füllt. Die Chips sind Pokerchips von der Seite: rot, schwarz und gold im Wechsel, mit weißen Einlagen, Licht oben und Schatten unten. Der Chip fällt sichtbar vom Gleiter auf den Turm, was übersteht, kippt zur Seite und fällt vom Tisch. Trifft ein Chip genau, steigt kurz „Perfekt!“ auf. Eine gestrichelte goldene Linie zeigt den bisher höchsten Turm der Runde mit Namen („Mia: 16 Chips“).
+  - Das Podium nutzt dieselben Pokerchips.
+  - Erste Klänge, rechnerisch erzeugt (`npm run klaenge`, keine fremden Aufnahmen): ein Klack, wenn ein Chip im Chipturm landet, und ein Stapel-Rattern, wenn ein Podiumsturm wächst. Dazu kommt der Schalter „Sound“ in die Einstellungen (Standard an). Der Stumm-Schalter des Handys gilt.
+  - Farben des Tisches stehen als `spieltisch` in den Tokens und sind in der Kontrast-Prüfung.
+- **Begründung:** Wunsch des Nutzers: Der Chipturm soll viel besser aussehen, die Chips schöner, „vielleicht einen Sound“.

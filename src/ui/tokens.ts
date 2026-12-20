@@ -71,6 +71,18 @@ export const markenChip = {
   weiss: farben.hell.flaeche,
 } as const;
 
+/**
+ * Spieltisch des Chipturms: grüner Filz mit Holzrand, in beiden Modi gleich
+ * (DECISIONS.md „Chipturm sieht aus wie ein Spieltisch“). Schrift darauf ist hell.
+ */
+export const spieltisch = {
+  filz: '#1E5A44',
+  linie: '#2C6E55',
+  holz: '#A06A3E',
+  schrift: '#FFFDF8',
+  rekord: '#E3B23C',
+} as const;
+
 /** Abstände im 4/8-Raster (SPEC 16.6). */
 export const abstand = {
   xs: 4,

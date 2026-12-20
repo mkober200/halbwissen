@@ -7,7 +7,7 @@
  * Knöpfe (WCAG nimmt sie aus).
  */
 import { kontrast, MINDEST_KONTRAST } from '../src/ui/kontrast';
-import { farben, markenChip, type Modus, textAufAkzent } from '../src/ui/tokens';
+import { farben, markenChip, type Modus, spieltisch, textAufAkzent } from '../src/ui/tokens';
 
 type Art = keyof typeof MINDEST_KONTRAST;
 type Paar = { name: string; vorne: string; hinten: string; art: Art };
@@ -49,6 +49,31 @@ function paare(modus: Modus): Paar[] {
       vorne: markenChip.weiss,
       hinten: markenChip.rot,
       art: 'grosserText',
+    },
+    // Chipturm: Schrift und Rekordlinie auf dem Filz, der Holzrand auf dem Hintergrund.
+    {
+      name: 'Schrift auf Spieltisch-Filz',
+      vorne: spieltisch.schrift,
+      hinten: spieltisch.filz,
+      art: 'text',
+    },
+    {
+      name: 'Rekordlinie auf Filz',
+      vorne: spieltisch.rekord,
+      hinten: spieltisch.filz,
+      art: 'grafik',
+    },
+    {
+      name: 'Chip-Einlagen auf Filz',
+      vorne: markenChip.weiss,
+      hinten: spieltisch.filz,
+      art: 'grafik',
+    },
+    {
+      name: 'Holzrand auf Hintergrund',
+      vorne: spieltisch.holz,
+      hinten: f.hintergrund,
+      art: 'grafik',
     },
     {
       name: 'Logo-Schriftzug auf Chip-Schwarz',

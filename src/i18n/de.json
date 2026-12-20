@@ -71,6 +71,8 @@
     "titel": "Einstellungen",
     "profil": "Name und Avatar",
     "profilLeer": "Noch nicht gewählt",
+    "sound": "Sound",
+    "soundBeschreibung": "Klack, wenn Chips landen. Der Stumm-Schalter des Handys gilt auch hier.",
     "haptik": "Haptik",
     "haptikBeschreibung": "Kurze Vibration bei Timer, Gewinn und Fehlern",
     "schriftgroesse": "Schriftgröße",
@@ -601,7 +603,10 @@
     "hoechster": "Höchster Turm",
     "zweiter": "Zweiter",
     "gesetztAuf": "{{betrag}} auf {{name}}",
-    "niemand": "Niemand hat einen Chip gestapelt."
+    "niemand": "Niemand hat einen Chip gestapelt.",
+    "perfekt": "Perfekt!",
+    "rekord_one": "{{name}}: 1 Chip",
+    "rekord_other": "{{name}}: {{count}} Chips"
   },
   "joker": {
     "titel": "Eure Joker",

@@ -28,8 +28,11 @@ beforeEach(() => {
 });
 
 describe('Einstellungen', () => {
-  it('ändert Haptik, Schriftgröße und Bewegung sofort', async () => {
+  it('ändert Sound, Haptik, Schriftgröße und Bewegung sofort', async () => {
     await render(<Einstellungen />);
+    expect(werte().sound).toBe(true);
+    await fireEvent.press(screen.getByTestId('einstellungen-sound'));
+    expect(werte().sound).toBe(false);
     await fireEvent.press(screen.getByTestId('einstellungen-haptik'));
     expect(werte().haptik).toBe(false);
     await fireEvent.press(screen.getByText('Groß'));

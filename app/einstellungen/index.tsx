@@ -18,7 +18,7 @@ import { abstand, TIPPFLAECHE_MIN } from '@/ui/tokens';
 
 /**
  * Einstellungen (SPEC 15.1). Nur Einstellungen, die schon wirken (DECISIONS.md):
- * Sound kommt mit den Tönen in Phase 7, Spiele und Fehler melden ebenfalls,
+ * Spiele und Fehler melden kommen in Phase 7,
  * Datenschutz, Impressum und Lizenzen in Phase 10. Die Altersstufe wählt man beim Start der
  * Partie (DECISIONS.md).
  */
@@ -28,6 +28,7 @@ export default function Einstellungen() {
   const name = useEinstellung('name');
   const avatar = useEinstellung('avatar');
   const haptik = useEinstellung('haptik');
+  const sound = useEinstellung('sound');
   const schriftgroesse = useEinstellung('schriftgroesse');
   const farbsehschwaeche = useEinstellung('farbsehschwaeche');
   const bewegung = useEinstellung('bewegung');
@@ -56,6 +57,13 @@ export default function Einstellungen() {
       </Pressable>
 
       <Karte style={styles.gruppe}>
+        <Schalter
+          titel={t('einstellungen.sound')}
+          beschreibung={t('einstellungen.soundBeschreibung')}
+          wert={sound}
+          onAendern={(wert) => void setzeEinstellung('sound', wert)}
+          testID="einstellungen-sound"
+        />
         <Schalter
           titel={t('einstellungen.haptik')}
           beschreibung={t('einstellungen.haptikBeschreibung')}

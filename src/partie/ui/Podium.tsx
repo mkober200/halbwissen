@@ -13,11 +13,13 @@ import Animated, {
 import type { Spieler } from '@/engine/typen';
 import { Avatar } from '@/ui/Avatar';
 import { ChipAnzeige } from '@/ui/ChipAnzeige';
+import { CHIP_FARBEN, ChipSeite } from '@/ui/ChipSeite';
+import { useKlang } from '@/ui/klang';
 import { Schrift } from '@/ui/Schrift';
 import { SpielChip } from '@/ui/SpielChip';
 import { SYMBOL_GEWICHT, symbol } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
-import { abstand, bewegung, markenChip, radius } from '@/ui/tokens';
+import { abstand, bewegung, radius } from '@/ui/tokens';
 import { formatiereZahl } from '@/ui/zahlen';
 import { useBewegungReduziert } from '@/ui/zugang';
 
@@ -32,7 +34,7 @@ export const PODIUM_ABLAUF = [600, 3200, 7000, 9200] as const;
 
 /** Höhe des Chipstapels je Platz; wer höher steht, hat den höheren Turm. */
 const TURM_HOEHE: Record<1 | 2 | 3, number> = { 1: 176, 2: 128, 3: 96 };
-/** Höhe einer Chip-Scheibe im Stapel samt Fuge. */
+/** Höhe einer Chip-Scheibe im Stapel. */
 const SCHEIBE = 12;
 /** So viele Chips regnen bei Platz 1. */
 const REGEN = 14;
@@ -126,6 +128,13 @@ function Turm({
   const schild = useSharedValue(0);
   const figur = useSharedValue(0);
   const krone = useSharedValue(0);
+  const [breite, setBreite] = useState(0);
+  const klang = useKlang();
+
+  // Der Stapel rattert hoch: ein Klang pro Turm, nicht pro Chip.
+  useEffect(() => {
+    if (sichtbar) klang('stapel');
+  }, [sichtbar, klang]);
 
   useEffect(() => {
     if (!sichtbar) return;
@@ -193,9 +202,13 @@ function Turm({
         </Animated.View>
       </View>
       <View style={[styles.turm, { height: hoehe }]}>
-        <View style={styles.stapel} accessible={false}>
+        <View
+          style={styles.stapel}
+          accessible={false}
+          onLayout={(e) => setBreite(e.nativeEvent.layout.width)}
+        >
           {Array.from({ length: anzahl }, (_, i) => (
-            <Scheibe key={i} index={i} sichtbar={sichtbar} reduziert={reduziert} />
+            <Scheibe key={i} index={i} breite={breite} sichtbar={sichtbar} reduziert={reduziert} />
           ))}
         </View>
         {sichtbar ? (
@@ -218,19 +231,20 @@ function Turm({
 }
 
 /**
- * Ein Chip von der Seite, rot und schwarz abwechselnd wie der Logo-Chip. Die Chips fallen
- * von unten nach oben einer nach dem anderen auf den Turm.
+ * Ein Pokerchip von der Seite wie im Chipturm: rot, schwarz und gold im Wechsel, mit weißen
+ * Einlagen, Licht und Schatten. Die Chips fallen von unten nach oben einer nach dem anderen.
  */
 function Scheibe({
   index,
+  breite,
   sichtbar,
   reduziert,
 }: {
   index: number;
+  breite: number;
   sichtbar: boolean;
   reduziert: boolean;
 }) {
-  const { farben } = useTheme();
   const landen = useSharedValue(0);
   useEffect(() => {
     if (!sichtbar) return;
@@ -248,20 +262,13 @@ function Scheibe({
     transform: reduziert ? [] : [{ translateY: (1 - landen.get()) * -36 }],
   }));
   return (
-    <Animated.View
-      style={[
-        styles.scheibe,
-        {
-          backgroundColor: index % 2 === 0 ? markenChip.rot : markenChip.schwarz,
-          // Feiner Rand, damit schwarze Chips auch im dunklen Modus sichtbar bleiben.
-          borderColor: farben.linien,
-        },
-        stil,
-      ]}
-    >
-      {[0, 1, 2].map((kerbe) => (
-        <View key={kerbe} style={[styles.kerbe, { backgroundColor: markenChip.weiss }]} />
-      ))}
+    <Animated.View style={[styles.scheibe, stil]}>
+      <ChipSeite
+        breite={breite}
+        hoehe={SCHEIBE}
+        farbe={CHIP_FARBEN[index % CHIP_FARBEN.length]!}
+        versatz={index}
+      />
     </Animated.View>
   );
 }
@@ -315,19 +322,10 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    gap: 2,
     flexDirection: 'column-reverse',
   },
   figur: { alignItems: 'center', gap: abstand.xs, alignSelf: 'stretch' },
-  scheibe: {
-    height: SCHEIBE - 2,
-    borderRadius: (SCHEIBE - 2) / 2,
-    borderWidth: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-evenly',
-  },
-  kerbe: { width: 10, height: 4, borderRadius: 1 },
+  scheibe: { height: SCHEIBE },
   schild: {
     position: 'absolute',
     top: abstand.s,
