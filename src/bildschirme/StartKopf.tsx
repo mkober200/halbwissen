@@ -6,51 +6,18 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { interpolate, type SharedValue, useAnimatedStyle } from 'react-native-reanimated';
 
 import { setzeEinstellung } from '@/einstellungen/store';
-import { HalbChip } from '@/ui/HalbChip';
 import { Knopf } from '@/ui/Knopf';
-import { Schrift } from '@/ui/Schrift';
 import { SYMBOL_GEWICHT, symbol } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
-import { abstand, TIPPFLAECHE_MIN } from '@/ui/tokens';
+import { abstand, akzentFlaeche, textAufFlaeche, TIPPFLAECHE_MIN } from '@/ui/tokens';
 
-/** Größe des kleinen Logo-Chips in der Kopfzeile des Startbildschirms. */
-export const KOPF_CHIP = 44;
-/** Ab diesem Anteil des Wechsels taucht das kleine Logo oben auf. */
+/** Ab diesem Anteil des Wechsels blenden Knöpfe und Hauptaktion ein. */
 const AB = 0.35;
 
 type Props = {
   /** Nur im Intro: Fortschritt des Wechsels zum Startbildschirm (0 bis 1). Ohne Angabe: fertig. */
   wechsel?: SharedValue<number>;
 };
-
-/** Kleiner Logo-Chip mit Schriftzug, links oben auf dem Startbildschirm. */
-export function StartLogo({ wechsel }: Props) {
-  const { t } = useTranslation();
-  const stil = useAnimatedStyle(() => {
-    if (!wechsel) return {};
-    const w = wechsel.value;
-    return {
-      opacity: interpolate(w, [AB, 1], [0, 1], 'clamp'),
-      transform: [
-        { translateY: interpolate(w, [AB, 1], [48, 0], 'clamp') },
-        { scale: interpolate(w, [AB, 1], [1.6, 1], 'clamp') },
-      ],
-    };
-  });
-  return (
-    <Animated.View
-      style={[styles.logo, stil]}
-      accessible
-      accessibilityRole="header"
-      accessibilityLabel={t('app.name')}
-    >
-      <HalbChip groesse={KOPF_CHIP} />
-      <Schrift art="ueberschrift" numberOfLines={1}>
-        {t('app.name')}
-      </Schrift>
-    </Animated.View>
-  );
-}
 
 /** Ein Symbol-Knopf in der Kopfzeile, 48 pt Tippfläche. */
 function KopfKnopf({
@@ -64,7 +31,6 @@ function KopfKnopf({
   onPress: () => void;
   testID: string;
 }) {
-  const { farben } = useTheme();
   return (
     <Pressable
       accessibilityRole="button"
@@ -73,12 +39,14 @@ function KopfKnopf({
       style={({ pressed }) => [styles.knopf, pressed && styles.gedrueckt]}
       testID={testID}
     >
-      <Symbol size={30} color={farben.text} weight={SYMBOL_GEWICHT} />
+      <View style={styles.kreis}>
+        <Symbol size={24} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
+      </View>
     </Pressable>
   );
 }
 
-/** Rechts oben: Hell/Dunkel, Anleitung und Einstellungen (DECISIONS.md). */
+/** Rechts oben auf der roten Fläche: Hell/Dunkel, Anleitung und Einstellungen (DECISIONS.md). */
 export function KopfKnoepfe() {
   const { t } = useTranslation();
   const { modus } = useTheme();
@@ -145,18 +113,20 @@ export function SpielStartenKnopf() {
 const styles = StyleSheet.create({
   spielen: { alignSelf: 'stretch' },
   knoepfe: { flexDirection: 'row', gap: abstand.xs },
-  logo: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: abstand.s,
-    alignSelf: 'flex-start',
-  },
   knopf: {
     width: TIPPFLAECHE_MIN,
     height: TIPPFLAECHE_MIN,
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: -abstand.s,
+  },
+  /** Dunklerer roter Kreis, damit die Symbole auf der Farbfläche als Knöpfe lesbar sind. */
+  kreis: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: akzentFlaeche.kante,
   },
   gedrueckt: { opacity: 0.6 },
 });

@@ -5,10 +5,9 @@ import { Pressable, StyleSheet } from 'react-native';
 import { Easing, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { Buehne, INTRO_ZEIT } from '@/bildschirme/Buehne';
-import { IntroVorschau, KopfKnoepfe, SpielStartenKnopf, StartLogo } from '@/bildschirme/StartKopf';
+import { IntroVorschau, KopfKnoepfe, SpielStartenKnopf } from '@/bildschirme/StartKopf';
 import { useEinstellung } from '@/einstellungen/store';
 import { SAEULEN } from '@/engine/saeulen';
-import { Bildschirm } from '@/ui/Bildschirm';
 import { faecherDauer } from '@/ui/Kartenfaecher';
 import { introZeit } from '@/ui/tokens';
 import { useBewegungReduziert } from '@/ui/zugang';
@@ -20,13 +19,13 @@ export const INTRO_DAUER_REDUZIERT = 1500;
 /** Chip-Wurf und Karten, bis der Fächer steht. */
 export const INTRO_DAUER =
   faecherDauer('austeilenUndAufdecken', INTRO_ZEIT.karten, SAEULEN.length) + HALTEN;
-/** Danach wandert das Logo nach oben, bevor der Startbildschirm übernimmt. */
+/** Danach blenden Kopf-Knöpfe und „Spiel starten“ ein, bevor der Startbildschirm übernimmt. */
 export const WECHSEL_DAUER = INTRO_ZEIT.wechsel;
 
 /**
- * Intro bei jedem App-Start (DECISIONS.md): Chip-Wurf, Karten austeilen und umdrehen.
- * Beim ersten Start geht es danach in die Einführung. Sonst wandert das Logo nach oben in die
- * Kopfzeile, das Zahnrad blendet ein, und der Startbildschirm übernimmt.
+ * Intro bei jedem App-Start (DECISIONS.md): Chip-Wurf auf der roten Fläche, Karten austeilen und
+ * umdrehen. Beim ersten Start geht es danach in die Einführung. Sonst blenden die Knöpfe oben und
+ * „Spiel starten“ ein, und der Startbildschirm übernimmt, ohne dass sich etwas verschiebt.
  * Ein Tipp irgendwo überspringt das Intro.
  */
 export default function Intro() {
@@ -62,7 +61,7 @@ export default function Intro() {
     };
   }, [reduziert, einfuehrungGesehen, weitergehen, wechsel]);
 
-  // Beim ersten Start folgt die Einführung, dort ist das Logo wieder groß. Darum dann keine Kopfzeile.
+  // Beim ersten Start folgt die Einführung. Darum dann keine Knöpfe.
   const mitKopf = einfuehrungGesehen && !reduziert;
 
   return (
@@ -73,10 +72,9 @@ export default function Intro() {
       accessibilityLabel={t('intro.hinweis')}
       testID="intro"
     >
-      <Bildschirm
-        mittig
-        links={mitKopf ? <StartLogo wechsel={wechsel} /> : undefined}
-        rechts={
+      <Buehne
+        art="intro"
+        kopf={
           mitKopf ? (
             <IntroVorschau wechsel={wechsel}>
               <KopfKnoepfe />
@@ -90,9 +88,7 @@ export default function Intro() {
             </IntroVorschau>
           ) : undefined
         }
-      >
-        <Buehne art="intro" wechsel={wechsel} />
-      </Bildschirm>
+      />
     </Pressable>
   );
 }

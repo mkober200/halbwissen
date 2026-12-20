@@ -18,16 +18,25 @@ export function useBandFarbe(): Flaechenfarbe {
 }
 
 /** Der Bogen unter einer Farbfläche: in der Mitte am tiefsten. */
-export function Bandbogen({ farbe, breite }: { farbe: string; breite: number }) {
+export function Bandbogen({
+  farbe,
+  breite,
+  tiefe = BOGEN,
+}: {
+  farbe: string;
+  breite: number;
+  /** So weit hängt der Bogen in der Mitte durch. */
+  tiefe?: number;
+}) {
   return (
-    <Svg width={breite} height={BOGEN} style={styles.bogen}>
-      <Path d={`M0 0H${breite}Q${breite / 2} ${BOGEN * 2} 0 0Z`} fill={farbe} />
+    <Svg width={breite} height={tiefe} style={styles.bogen}>
+      <Path d={`M0 0H${breite}Q${breite / 2} ${tiefe * 2} 0 0Z`} fill={farbe} />
     </Svg>
   );
 }
 
 /** Gestrichelte Chip-Ringe als leises Muster auf der Farbfläche (wie der Rand eines Pokerchips). */
-function Muster({ farbe, breite, hoehe }: { farbe: string; breite: number; hoehe: number }) {
+export function Muster({ farbe, breite, hoehe }: { farbe: string; breite: number; hoehe: number }) {
   const ringe = [
     [-6, 0.42, 34],
     [breite - 30, 0.2, 26],

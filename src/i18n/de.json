@@ -1,6 +1,8 @@
 {
   "app": {
     "name": "HALBWISSEN",
+    "nameOben": "HALB",
+    "nameUnten": "WISSEN",
     "slogan": "Das Partyspiel für alle, die von allem ein bisschen Ahnung haben."
   },
   "logo": {

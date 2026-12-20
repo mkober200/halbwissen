@@ -14,6 +14,8 @@ import {
 } from '@/partie/store';
 import { useEinstellungsStore } from '@/einstellungen/store';
 
+import { buehnenMasse } from '@/bildschirme/Buehne';
+
 import Intro, { INTRO_DAUER, WECHSEL_DAUER } from '../../app/index';
 import Startbildschirm from '../../app/start';
 
@@ -60,7 +62,7 @@ describe('Intro', () => {
     expect(mockRouter.replace).toHaveBeenCalledWith('/einfuehrung');
   });
 
-  it('führt später zum Startbildschirm, nachdem das Logo nach oben gewandert ist', async () => {
+  it('führt später zum Startbildschirm, nachdem Knöpfe und „Spiel starten“ eingeblendet sind', async () => {
     setzeGesehen(true);
     await render(<Intro />);
     await act(() => jest.advanceTimersByTime(INTRO_DAUER + 100));
@@ -83,10 +85,36 @@ describe('Intro', () => {
 describe('Startbildschirm', () => {
   beforeEach(() => jest.clearAllMocks());
 
-  it('zeigt Logo oben, Slogan, die vier Säulen und das Zahnrad „Einstellungen“ und „Spiel starten“', async () => {
+  it('passt Schrift und Chip an kleine und große Bildschirme an', () => {
+    // Normales Handy: volle Größe.
+    expect(buehnenMasse(390, 763)).toEqual({
+      schrift: 69,
+      chip: 107,
+      tiefe: 62,
+      eng: false,
+      mitTitel: true,
+    });
+    expect(buehnenMasse(430, 880)).toMatchObject({ schrift: 79, chip: 118 });
+    // Kleines Handy: alles kleiner, die Zeile über dem Fächer bleibt.
+    expect(buehnenMasse(360, 616)).toMatchObject({
+      schrift: 55,
+      chip: 86,
+      eng: true,
+      mitTitel: true,
+    });
+    // Sehr kleines Handy: kleinster Chip, keine Zeile über dem Fächer.
+    expect(buehnenMasse(320, 548)).toMatchObject({ schrift: 49, chip: 64, mitTitel: false });
+    // Tablet: Schrift wächst nicht über die Inhaltsbreite hinaus.
+    expect(buehnenMasse(1024, 1300)).toMatchObject({ schrift: 96, chip: 118, tiefe: 72 });
+  });
+
+  it('zeigt Schriftzug, Slogan, Logo-Chip, die vier Säulen, das Zahnrad „Einstellungen“ und „Spiel starten“', async () => {
     setzeGesehen(true);
     await render(<Startbildschirm />);
     expect(screen.getByLabelText('HALBWISSEN')).toBeOnTheScreen();
+    expect(
+      screen.getByLabelText('HALBWISSEN-Logo: Pokerchip, oben schwarz, unten rot'),
+    ).toBeOnTheScreen();
     expect(
       screen.getByText('Das Partyspiel für alle, die von allem ein bisschen Ahnung haben.'),
     ).toBeOnTheScreen();

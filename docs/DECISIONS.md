@@ -1147,3 +1147,14 @@ Format pro Eintrag:
   - **Ehrungen:** Der Schnellste eines Durchgangs zählt für „Schnellster Daumen“.
   - „Zeit halbieren“ und „Antwort klauen“ gehen hier nicht.
 - **Begründung:** Wunsch des Nutzers, die fehlenden Spiele zu bauen. Die SPEC lässt Antwortzeit und Wortlängen im Ein-Handy-Modus offen; 30 s wie „Zahl eingeben“, 5 und 6 Buchstaben sind mittelschwer und für alle gleich.
+
+## 2026-12-20 · Startbildschirm und Intro im neuen Design
+
+- **Betrifft:** SPEC 16.8 (Startbildschirm), „Intro bei jedem Start“, „Neues Design: Farbflächen und drückbare Flächen“
+- **Entscheidung:**
+  - **Startbildschirm:** Oben eine rote Farbfläche, die unten in einem tiefen Bogen endet, mit leisen gestrichelten Chip-Ringen als Muster. Darauf steht groß und leicht schräg „HALB / WISSEN“ in Weiß mit hartem Tintenschatten, darunter der Slogan. Auf der runden Kante der Fläche sitzt der Logo-Chip (weißer Ring, Tintenring, harte Kante darunter). Der Nutzer wollte hier den Chip statt einer Reihe von Figuren. Rechts oben stehen Hell/Dunkel, Anleitung und Einstellungen als weiße Symbole in dunkelroten Kreisen. Der kleine Logo-Chip mit Schriftzug links oben entfällt, weil der große Schriftzug ihn ersetzt.
+  - **Kartenfächer:** Die vier Säulenkarten sind jetzt kräftige Flächen in der Säulenfarbe mit Tintenrand und harter Unterkante, Symbol und Name in Weiß. Die Rückseite ist dunkel mit gestricheltem Rahmen und Logo-Chip (auch beim Joker-Ziehen).
+  - **Intro:** Ablauf und Tempo bleiben wie bisher, auf Wunsch des Nutzers besonders die Karten-Animation: Der Chip wird wie eine Münze geworfen und landet auf der Kante der roten Fläche, Schriftzug und Slogan blenden ein, die vier Karten werden verdeckt ausgeteilt und nacheinander umgedreht. Danach blenden die Knöpfe oben und „Spiel starten“ ein. Das letzte Bild des Intros ist genau der Startbildschirm, nichts verschiebt sich mehr.
+  - **Kleine Handys:** Schrift und Chip richten sich nach Breite und Höhe des Bildschirms. Unter 600 pt nutzbarer Höhe entfällt die Zeile „22 Minispiele in vier Säulen“, damit alles ohne Scrollen passt.
+  - Der Slogan ist 19 pt fett, weil auf Signalrot nur große, fette Schrift genug Kontrast hat.
+- **Begründung:** Wunsch des Nutzers; er hat den Entwurf (Startbildschirm hell und dunkel, Intro in vier Bildern) freigegeben.
