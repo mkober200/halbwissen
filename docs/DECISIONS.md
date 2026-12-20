@@ -956,3 +956,12 @@ Format pro Eintrag:
     - 1. Chips auf den setzen, der am höchsten baut. 2. Ein Chip gleitet hin und her. Tipp, um ihn auf deinen Turm fallen zu lassen. 3. Was übersteht, fällt ab. Je höher, desto schneller der Chip.
     - Chips: Höchster Turm +150, Zweiter +50. Wetten: richtig doppelt, falsch weg.
 - **Begründung:** Wunsch des Nutzers.
+
+## 2026-12-20 · Ehrungen nach dem Podium
+
+- **Betrifft:** „Nur noch 5 Awards“, „Siegerehrung mit Podium“ (Reihenfolge), „Stechen und Podium vorgezogen“, SPEC 9
+- **Entscheidung:**
+  - Die 5 Awards kommen schon jetzt (vorgezogen aus Phase 7) und heißen in der App „Ehrungen“. Sie stehen **nach** dem Podium, nicht davor: Wenn der Sieger steht, erscheint der Knopf „Ehrungen ansehen“. Dort erscheinen die Ehrungen nacheinander als Karten (Symbol, Name der Ehrung, Spieler, Wert), mit „Bewegung reduzieren“ alle sofort. „Zurück zum Podium“ führt zurück, ohne dass das Podium neu läuft. „Revanche“ und „Zum Start“ bleiben immer da.
+  - Was zählt: Lügenbaron = reingelegte Mitspieler als Sprecher bei Glaubst du mir?. Wandelndes Lexikon = richtige Antworten in Schätz & Wette (beste Schätzung), Fachgebiet und Höher oder tiefer. Schnellster Daumen = wie oft man in Innere Uhr oder Chipturm am besten war. Zocker des Abends = Summe aller Einsätze (auch Gebote in der Wundertüte und der Finale-Einsatz). Pechvogel = größter Chipverlust in einer einzelnen Runde (auch im Finale).
+  - Vergabe wie im Eintrag „Nur noch 5 Awards“: in dieser Reihenfolge an den Besten, der noch keine Ehrung hat, nur bei einem Wert über 0; Gleichstand: höherer Chipstand, dann besserer Platz.
+- **Begründung:** Wunsch des Nutzers: Die Seite mit den Ehrungen (z. B. größter Lügner) unter dem Podium hat gefehlt.

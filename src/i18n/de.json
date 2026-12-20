@@ -321,7 +321,7 @@
     "ende": {
       "titel": "Sieg und Siegerehrung",
       "p1": "Gleichstand auf Platz 1? Dann entscheidet ein Stechen mit einer Schätzfrage.",
-      "p2": "Danach gibt es die Awards, zum Beispiel „Lügenbaron“ und „Pechvogel“, und zum Schluss das Podium."
+      "p2": "Danach kommt das Podium. Mit „Ehrungen ansehen“ seht ihr, wer Lügenbaron, Wandelndes Lexikon, Schnellster Daumen, Zocker des Abends und Pechvogel geworden ist."
     }
   },
   "einHandy": {
@@ -679,5 +679,36 @@
     "vetoNeben_zero": "Veto: kein Spiel mehr übrig",
     "vetoNeben_one": "Veto: noch 1 Spiel übrig",
     "vetoNeben_other": "Veto: noch {{count}} Spiele übrig"
+  },
+  "ehrungen": {
+    "knopf": "Ehrungen ansehen",
+    "titel": "Ehrungen des Abends",
+    "keine": "Diesmal hat niemand eine Ehrung verdient.",
+    "zurueck": "Zurück zum Podium",
+    "luegenbaron": {
+      "name": "Lügenbaron",
+      "text_one": "hat {{anzahl}} Mitspieler reingelegt",
+      "text_other": "hat {{anzahl}} Mitspieler reingelegt"
+    },
+    "lexikon": {
+      "name": "Wandelndes Lexikon",
+      "text_one": "{{anzahl}} richtige Antwort beim Wissen",
+      "text_other": "{{anzahl}} richtige Antworten beim Wissen"
+    },
+    "daumen": {
+      "name": "Schnellster Daumen",
+      "text_one": "{{anzahl}}-mal Bester in einem Geschick-Spiel",
+      "text_other": "{{anzahl}}-mal Bester in Geschick-Spielen"
+    },
+    "zocker": {
+      "name": "Zocker des Abends",
+      "text_one": "{{anzahl}} Chip gesetzt",
+      "text_other": "{{anzahl}} Chips gesetzt"
+    },
+    "pechvogel": {
+      "name": "Pechvogel",
+      "text_one": "{{anzahl}} Chip in einer Runde verloren",
+      "text_other": "{{anzahl}} Chips in einer Runde verloren"
+    }
   }
 }

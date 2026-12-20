@@ -1,5 +1,6 @@
 import type { Icon } from 'phosphor-react-native';
 
+import type { AwardTyp } from '../engine/awards';
 import type { JokerTyp } from '../engine/joker';
 import type { Saeule } from '../engine/saeulen';
 import type { SpielId } from '../engine/typen';
@@ -12,6 +13,14 @@ import type { SpielId } from '../engine/typen';
  * Metro braucht feste Pfade, darum steht jedes Symbol einzeln da.
  */
 /* eslint-disable @typescript-eslint/no-require-imports */
+const { DetectiveIcon } = require('phosphor-react-native/src/icons/Detective') as {
+  DetectiveIcon: Icon;
+};
+const { BooksIcon } = require('phosphor-react-native/src/icons/Books') as { BooksIcon: Icon };
+const { CloudRainIcon } = require('phosphor-react-native/src/icons/CloudRain') as {
+  CloudRainIcon: Icon;
+};
+const { MedalIcon } = require('phosphor-react-native/src/icons/Medal') as { MedalIcon: Icon };
 const { GraduationCapIcon } = require('phosphor-react-native/src/icons/GraduationCap') as {
   GraduationCapIcon: Icon;
 };
@@ -153,6 +162,15 @@ export const jokerSymbol: Record<JokerTyp, Icon> = {
   veto: ProhibitIcon,
 };
 
+/** Ein Symbol pro Ehrung (DECISIONS.md „Ehrungen nach dem Podium“). */
+export const AWARD_SYMBOL: Record<AwardTyp, Icon> = {
+  luegenbaron: DetectiveIcon,
+  lexikon: BooksIcon,
+  daumen: TimerIcon,
+  zocker: CoinsIcon,
+  pechvogel: CloudRainIcon,
+};
+
 /** Bedien-Symbole, ein einziges Set (SPEC 16.4). */
 export const symbol = {
   loeschen: BackspaceIcon,
@@ -183,6 +201,7 @@ export const symbol = {
   schliessen: XIcon,
   papierkorb: TrashIcon,
   joker: CardsIcon,
+  ehrungen: MedalIcon,
 } as const satisfies Record<string, Icon>;
 
 /** Einheitliche Strichstärke aller Bedien-Symbole (SPEC 16.4). */

@@ -1,4 +1,5 @@
 import { simuliere, spielePartie } from './simulation';
+import { vergebeAwards } from './awards';
 
 describe('Bot-Simulation (SPEC 20, Phase 2)', () => {
   it('spielt 100 zufällige Partien ohne Hänger und Regelverstoß', () => {
@@ -18,5 +19,24 @@ describe('Speichern und Fortsetzen (SPEC 18)', () => {
       expect(gespeichert.zustand?.endstand).toEqual(direkt.zustand?.endstand);
       expect(JSON.parse(JSON.stringify(direkt.zustand))).toEqual(gespeichert.zustand);
     }
+  });
+});
+
+describe('Ehrungen in echten Partien', () => {
+  it('merkt sich pro Spieler den größten Verlust einer Runde und vergibt Awards', () => {
+    let mitVerlust = 0;
+    let mitAwards = 0;
+    for (let seed = 1; seed <= 20; seed += 1) {
+      const { zustand } = spielePartie(seed);
+      if (!zustand?.endstand) continue;
+      const werte = Object.values(zustand.statistik);
+      if (werte.some((w) => (w.groessterVerlust ?? 0) > 0)) mitVerlust += 1;
+      const awards = vergebeAwards(zustand.statistik, zustand.endstand);
+      if (awards.length > 0) mitAwards += 1;
+      // Jeder höchstens einmal.
+      expect(new Set(awards.map((a) => a.spieler)).size).toBe(awards.length);
+    }
+    expect(mitVerlust).toBeGreaterThan(10);
+    expect(mitAwards).toBeGreaterThan(10);
   });
 });

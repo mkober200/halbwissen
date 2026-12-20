@@ -1,12 +1,14 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import { vergebeAwards } from '@/engine/awards';
 import type { PartieZustand } from '@/engine/partie';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { symbol } from '@/ui/symbole';
 import { abstand } from '@/ui/tokens';
+import { Ehrungen } from './Ehrungen';
 import { spielerMitId } from './gemeinsam';
 import { Podium, PODIUM_ABLAUF } from './Podium';
 import { Rangliste } from './Rangliste';
@@ -30,6 +32,11 @@ export function Endstand({
   const { t } = useTranslation();
   const [stufe, setStufe] = useState(0);
   const [alle, setAlle] = useState(false);
+  const [ehrungen, setEhrungen] = useState(false);
+  const awards = useMemo(
+    () => vergebeAwards(z.statistik, z.endstand ?? []),
+    [z.statistik, z.endstand],
+  );
   const meldeStufe = useCallback((neu: number) => setStufe(neu), []);
 
   const plaetze = [...(z.endstand ?? [])]
@@ -45,23 +52,46 @@ export function Endstand({
 
   return (
     <View style={styles.block} testID="endstand">
-      <Podium eintraege={podium} onStufe={meldeStufe} />
-      {fertig ? (
-        <Schrift art="titel" mittig accessibilityRole="header" testID="sieger">
-          {t('partie.gewinnt', { name: sieger?.name ?? '' })}
-        </Schrift>
+      {/* Ehrungen nach dem Podium (DECISIONS.md); das Podium bleibt dabei stehen, ohne neu zu laufen. */}
+      {ehrungen ? (
+        <>
+          <Ehrungen awards={awards} spieler={z.spieler} />
+          <Knopf
+            art="text"
+            titel={t('ehrungen.zurueck')}
+            onPress={() => setEhrungen(false)}
+            testID="ehrungen-zurueck"
+          />
+        </>
       ) : null}
-      {fertig && gezeigt.length > 0 ? <Rangliste eintraege={gezeigt} /> : null}
-      {fertig && rest.length > UNTER_DEM_PODIUM ? (
-        <Knopf
-          art="text"
-          titel={alle ? t('podium.weniger') : t('podium.ganzeRangliste')}
-          onPress={() => setAlle(!alle)}
-          testID="ganze-rangliste"
-        />
-      ) : null}
+      <View style={[styles.block, ehrungen && styles.versteckt]}>
+        <Podium eintraege={podium} onStufe={meldeStufe} />
+        {fertig ? (
+          <Schrift art="titel" mittig accessibilityRole="header" testID="sieger">
+            {t('partie.gewinnt', { name: sieger?.name ?? '' })}
+          </Schrift>
+        ) : null}
+        {fertig && gezeigt.length > 0 ? <Rangliste eintraege={gezeigt} /> : null}
+        {fertig && rest.length > UNTER_DEM_PODIUM ? (
+          <Knopf
+            art="text"
+            titel={alle ? t('podium.weniger') : t('podium.ganzeRangliste')}
+            onPress={() => setAlle(!alle)}
+            testID="ganze-rangliste"
+          />
+        ) : null}
+      </View>
       <View style={styles.knoepfe}>
+        {fertig && !ehrungen ? (
+          <Knopf
+            titel={t('ehrungen.knopf')}
+            symbol={symbol.ehrungen}
+            onPress={() => setEhrungen(true)}
+            testID="ehrungen-ansehen"
+          />
+        ) : null}
         <Knopf
+          art={fertig && !ehrungen ? 'zweit' : undefined}
           titel={t('partie.revanche')}
           symbol={symbol.revanche}
           onPress={onRevanche}
@@ -82,4 +112,5 @@ export function Endstand({
 const styles = StyleSheet.create({
   block: { gap: abstand.m },
   knoepfe: { gap: abstand.s, marginTop: abstand.s },
+  versteckt: { display: 'none' },
 });

@@ -318,9 +318,26 @@ function zumEndstand(z: PartieZustand, sieger: SpielerId | null): PartieZustand 
 function rundeBeendet(z: PartieZustand): PartieZustand {
   if (!z.runde) return z;
   const logik = rundenlogik(z.runde.id);
-  const statistik = fuegeStatistikHinzu(z.statistik, logik.statistik(z.runde.zustand));
+  const statistik = merkeVerlust(
+    fuegeStatistikHinzu(z.statistik, logik.statistik(z.runde.zustand)),
+    z,
+  );
   if (z.runde.id === 'finale') return endeNachFinale({ ...z, statistik });
   return { ...z, statistik, phase: 'zwischenstand' };
+}
+
+/** Pechvogel (Awards): der größte Chipverlust in einer einzelnen Runde, als Höchstwert. */
+function merkeVerlust(
+  statistik: Record<SpielerId, Record<string, number>>,
+  z: PartieZustand,
+): Record<SpielerId, Record<string, number>> {
+  const neu = { ...statistik };
+  for (const s of z.spieler) {
+    const verlust = (z.chipsVorRunde[s.id] ?? s.chips) - s.chips;
+    const bisher = neu[s.id]?.groessterVerlust ?? 0;
+    if (verlust > bisher) neu[s.id] = { ...neu[s.id], groessterVerlust: verlust };
+  }
+  return neu;
 }
 
 /** Wendet das Ergebnis einer Rundenaktion an und prüft, ob die Runde fertig ist. */
