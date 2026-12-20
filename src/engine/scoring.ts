@@ -148,3 +148,19 @@ export const REAKTION = {
   /** So lange nach dem Signal darf man tippen; danach zählt es als „nicht getippt“. */
   tippenBisMs: 3_000,
 } as const;
+
+/** Merk dir das (SPEC 6.21, DECISIONS.md „Merk dir das: Ablauf und Sonderfälle“). Zeiten in ms. */
+export const MERK_DIR_DAS = {
+  /** Der Schnellste mit richtiger Lösung (Ein Handy: insgesamt, Lobby: pro Durchgang). */
+  schnellsterBonus: 100,
+  /** Symbole im Raster 4 × 3. */
+  symbole: 12,
+  /** Möglichkeiten in der Variante „Fehlt“. */
+  optionen: 4,
+  /** So lange sind die Symbole zu sehen. */
+  ansehenMs: 8_000,
+  /** So lange hat man danach Zeit zum Tippen. */
+  antwortMs: 15_000,
+  /** Durchgänge in der Lobby (Ein Handy: einer pro Spieler). */
+  lobbyDurchgaenge: 3,
+} as const;

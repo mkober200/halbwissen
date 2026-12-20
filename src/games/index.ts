@@ -8,6 +8,7 @@ import { handAufsHerz } from './handAufsHerz/logic';
 import { hoeherOderTiefer } from './hoeherOderTiefer/logic';
 import { innereUhr } from './innereUhr/logic';
 import { kennstDuMich } from './kennstDuMich/logic';
+import { merkDirDas } from './merkDirDas/logic';
 import { reaktion } from './reaktion/logic';
 import { schaetzWette } from './schaetzWette/logic';
 import { werVonUns } from './werVonUns/logic';
@@ -28,6 +29,7 @@ export const MINISPIELE: Readonly<Record<SpielId, BeliebigesMinispiel>> = {
   wundertuete,
   chipturm,
   reaktion,
+  merkDirDas,
 };
 
 export const SPIEL_IDS = Object.keys(MINISPIELE) as SpielId[];

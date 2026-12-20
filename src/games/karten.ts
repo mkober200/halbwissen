@@ -31,5 +31,6 @@ export const KARTEN = {
   wundertuete: schluesselFuer('wundertuete'),
   chipturm: schluesselFuer('chipturm'),
   reaktion: schluesselFuer('reaktion'),
+  merkDirDas: schluesselFuer('merkDirDas'),
   finale: schluesselFuer('finale'),
 } as const satisfies Record<RundenId, KartenSchluessel>;

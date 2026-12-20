@@ -127,6 +127,7 @@ const { GiftIcon } = require('phosphor-react-native/src/icons/Gift') as { GiftIc
 const { HandTapIcon } = require('phosphor-react-native/src/icons/HandTap') as {
   HandTapIcon: Icon;
 };
+const { BrainIcon } = require('phosphor-react-native/src/icons/Brain') as { BrainIcon: Icon };
 const { StackSimpleIcon } = require('phosphor-react-native/src/icons/StackSimple') as {
   StackSimpleIcon: Icon;
 };
@@ -144,7 +145,7 @@ export const saeulenSymbol: Record<Saeule, Icon> = {
  * Jedes Spiel hat ein eigenes Symbol, das zeigt, worum es geht (DECISIONS.md): Zielscheibe
  * fürs Schätzen, Zeigefinger fürs Abstimmen, Stoppuhr für die Zeit, Daumen fürs Glauben,
  * Hand mit Herz für Hand aufs Herz, Doktorhut für Fachgebiet, Person im Fokus für „Kennst du
- * mich?“, Pfeile hoch und runter für Höher oder tiefer, ein Geschenk für die Wundertüte, ein Stapel für den Chipturm, ein tippender Finger für Reaktion. Die Säule steht klein daneben.
+ * mich?“, Pfeile hoch und runter für Höher oder tiefer, ein Geschenk für die Wundertüte, ein Stapel für den Chipturm, ein tippender Finger für Reaktion, ein Gehirn für Merk dir das. Die Säule steht klein daneben.
  */
 export const spielSymbol: Record<SpielId | 'finale', Icon> = {
   schaetzWette: TargetIcon,
@@ -158,6 +159,7 @@ export const spielSymbol: Record<SpielId | 'finale', Icon> = {
   wundertuete: GiftIcon,
   chipturm: StackSimpleIcon,
   reaktion: HandTapIcon,
+  merkDirDas: BrainIcon,
   finale: CrownIcon,
 };
 

@@ -5,9 +5,10 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react-n
 import { aktuellerSchritt, vetoUebrig } from '@/engine/partie';
 import { teilschritt, type FinaleZustand } from '@/games/finale/logic';
 import type { GlaubstDuMirZustand } from '@/games/glaubstDuMir/logic';
+import type { MerkDirDasZustand } from '@/games/merkDirDas/logic';
 import type { ReaktionZustand } from '@/games/reaktion/logic';
 import type { WundertueteZustand } from '@/games/wundertuete/logic';
-import { REAKTION } from '@/engine/scoring';
+import { MERK_DIR_DAS, REAKTION } from '@/engine/scoring';
 import { TIMER_MS } from '@/engine/timer';
 import { FluechtigerGesehenSpeicher } from '@/content/gesehen';
 import { MINISPIELE } from '@/games';
@@ -216,6 +217,18 @@ async function schritt(): Promise<void> {
       }
       return druecke('partie-weiter');
     }
+    case 'merkDirDas': {
+      if (name !== 'spielen') return druecke('partie-weiter');
+      if (screen.queryByTestId('md-start')) return druecke('md-start');
+      if (screen.queryByTestId('md-ansehen'))
+        return void (await warte(MERK_DIR_DAS.ansehenMs + 100));
+      if (screen.queryByTestId('md-rueckmeldung')) return void (await warte(1300));
+      // Immer die richtige Lösung tippen.
+      const m = runde.zustand as MerkDirDasZustand;
+      const wer = aktuellerSchritt(z)!.offen[0]!;
+      const loesung = m.durchgaenge[m.aktuell]!.aufgaben[wer]!.loesung;
+      return druecke(`md-symbol-${loesung}`);
+    }
     case 'wundertuete':
       // Ana bietet einmal, dann läuft der Countdown ab.
       if (name === 'versteigerung') {
@@ -332,6 +345,7 @@ describe('Partie im Ein-Handy-Modus', () => {
         'kennstDuMich',
         'hoeherOderTiefer',
         'reaktion',
+        'merkDirDas',
         'finale',
       ]),
     );

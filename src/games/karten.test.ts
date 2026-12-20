@@ -55,6 +55,7 @@ const ABSCHNITTE = {
   wundertuete: '',
   chipturm: '',
   reaktion: '',
+  merkDirDas: '### 6.21 Merk dir das',
   finale: '## 7. Finale: Alles auf eine Karte',
 } as const;
 

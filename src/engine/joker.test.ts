@@ -462,7 +462,7 @@ describe('Sichtbarkeit (SPEC 8)', () => {
   });
 
   it('verrät in der Lobby bis zum Zwischenstand nicht, gegen wen ein Joker geht', () => {
-    let z = mitKarte(partie(4, 'kurz', 1, 'lobby'), 'zeitHalbieren');
+    let z = mitSpiel(mitKarte(partie(4, 'kurz', 1, 'lobby'), 'zeitHalbieren'), 'schaetzWette');
     z = tu(z, { typ: 'joker', spieler: 's1', ziel: 's2' });
     const vorher = oeffentlicherZustand(z).joker;
     expect(vorher.runde).toEqual([{ typ: 'zeitHalbieren', spieler: 's1' }]);

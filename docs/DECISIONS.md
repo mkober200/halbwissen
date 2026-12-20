@@ -1091,3 +1091,15 @@ Format pro Eintrag:
 - **Betrifft:** „Einsatz-Regler leichter zu ziehen“, SPEC 16.5 (Haptik)
 - **Entscheidung:** Jedes Mal, wenn der Einsatz-Regler auf einen neuen Wert springt (beim Ziehen und über die Bedienungshilfen), kommt ein ganz kurzes, leises Klicken (neuer Klang `tick.wav`, errechnet mit `npm run klaenge`) und ein leichtes Ticken des Vibrationsmotors (Auswahl-Haptik, die feinste Stufe). Beim schnellen Ziehen höchstens alle 35 ms, damit es nicht rattert. Das Klicken folgt der Einstellung „Sound“, das Ticken der Einstellung „Haptik“. Gilt überall, wo der Regler vorkommt (alle Wetten, Finale).
 - **Begründung:** Wunsch des Nutzers: Beim Einstellen der Chips ein Klicken oder ganz leichtes Vibrieren.
+
+## 2026-12-20 · Merk dir das: Ablauf und Sonderfälle
+
+- **Betrifft:** SPEC 6.21, 17.4; ergänzt „Weitere Minispiele werden vorgezogen“ und „Ehrungen nach dem Podium“
+- **Entscheidung:** Merk dir das kommt schon in Phase 2 dazu.
+  - **Ein Handy:** Reihum, offen. Vor jedem Zug „Gib das Handy Ben.“ mit Erklärung und Knopf „Los, Ben!“. Dann 8 s die 12 Symbole (4 × 3), danach das geänderte Bild mit 15 s zum Tippen. Alle Spieler eines Auftritts bekommen dieselbe Variante („Neu“ oder „Fehlt“, gelost), aber eigene Symbole. Nach dem Tipp steht 1,2 s grün das richtige Symbol, ein falscher Tipp rot (wie in den anderen Auswahl-Spielen). Die Zeit läuft ab dem geänderten Bild, Pausen zählen nicht mit.
+  - **Wertung:** Ein Handy: insgesamt der Schnellste mit richtiger Lösung +100. Falsch getippt oder keine Eingabe: raus. Haben die Schnellsten genau dieselbe Zeit, gibt es keinen Sieger („Gleichstand an der Spitze: kein Sieger“). Keine Wette (SPEC nennt keine).
+  - **Lobby (Phase 3):** 3 Durchgänge, alle gleichzeitig mit denselben Symbolen, pro Durchgang der Schnellste +100; die Variante wird pro Durchgang gelost. Die Lösung steht erst nach dem Durchgang im öffentlichen Zustand.
+  - **Symbol-Set:** 261 gut unterscheidbare Gegenstände aus Phosphor Icons (MIT) mit deutschem Namen für Screenreader, in `/data/merkDirDas/symbole.json`. SPEC 17.4 nennt ca. 400; Phosphor hat nicht so viele klar unterscheidbare Gegenstände, ähnliche Paare (z. B. zwei Blumen, mehrere Bälle, Stift und Kuli) sind bewusst weggelassen. Bei Bedarf wird die Liste erweitert.
+  - **Ehrungen:** Der Schnellste zählt für „Schnellster Daumen“.
+  - „Zeit halbieren“ und „Antwort klauen“ gehen hier nicht.
+- **Begründung:** Wunsch des Nutzers, die fehlenden Spiele zu bauen. Die SPEC lässt die Antwortzeit offen; 15 s reichen, um in Ruhe zu suchen, und halten das Spiel kurz.

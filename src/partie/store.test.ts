@@ -74,9 +74,9 @@ describe('Partie-Store (Ein Handy)', () => {
     const zweite = usePartieStore.getState().zustand!;
     expect(zweite.spieler.map((s) => s.id)).toEqual(erste.spieler.map((s) => s.id));
     expect(zweite.phase).toBe('spielkarte');
-    // Was in der ersten Runde als gesehen gilt (bei Höher oder tiefer nur ein Teil der Paare).
+    // Was in der ersten Runde als gesehen gilt (bei Höher oder tiefer nur ein Teil der Paare,
+    // bei Spielen ohne Inhalt nichts).
     const ersteRunde = new Set(Object.keys(await gesehen.lade()));
-    expect(ersteRunde.size).toBeGreaterThan(0);
     const zweiteIds = zweite.plan.flatMap((p) => p.inhalte.map((e) => e.id));
     expect(zweiteIds.some((id) => ersteRunde.has(id))).toBe(false);
   });

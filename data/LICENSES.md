@@ -12,9 +12,10 @@ Dieselbe Liste erscheint später im Bildschirm „Lizenzen“ der App.
 
 ## Symbole
 
-| Asset                                                        | Quelle                            | Lizenz | Urheber                                                      |
-| ------------------------------------------------------------ | --------------------------------- | ------ | ------------------------------------------------------------ |
-| Phosphor Icons (Lightbulb, MaskHappy, UsersThree, Lightning) | npm-Paket `phosphor-react-native` | MIT    | Phosphor Icons (https://phosphoricons.com), Paket: Dustin Do |
+| Asset                                                                                        | Quelle                            | Lizenz | Urheber                                                      |
+| -------------------------------------------------------------------------------------------- | --------------------------------- | ------ | ------------------------------------------------------------ |
+| Phosphor Icons (Lightbulb, MaskHappy, UsersThree, Lightning)                                 | npm-Paket `phosphor-react-native` | MIT    | Phosphor Icons (https://phosphoricons.com), Paket: Dustin Do |
+| Phosphor Icons: Symbol-Set „Merk dir das“ (`/data/merkDirDas/symbole.json`, 261 Gegenstände) | npm-Paket `phosphor-react-native` | MIT    | Phosphor Icons (https://phosphoricons.com), Paket: Dustin Do |
 
 ## Eigene Grafiken
 

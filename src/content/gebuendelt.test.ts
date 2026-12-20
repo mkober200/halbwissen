@@ -47,6 +47,7 @@ describe('Gebündelte Inhalte (SPEC 17.8)', () => {
       'hoeherOderTiefer',
       'innereUhr',
       'kennstDuMich',
+      'merkDirDas',
       'reaktion',
       'schaetzWette',
       'werVonUns',

@@ -242,6 +242,14 @@
       "schritt3": "Wer zuerst tippt, gewinnt, zu früh heißt verloren.",
       "chips": "Duell-Sieger +150. Wetten: richtig doppelt, falsch weg."
     },
+    "merkDirDas": {
+      "name": "Merk dir das",
+      "prinzip": "Merk dir die Dinge und finde, was sich geändert hat.",
+      "schritt1": "12 Symbole 8 Sekunden ansehen.",
+      "schritt2": "Das Bild ändert sich.",
+      "schritt3": "Tipp auf das, was fehlt oder neu ist.",
+      "chips": "Der Schnellste +100."
+    },
     "finale": {
       "name": "Alles auf eine Karte",
       "prinzip": "Setz so viel du willst auf eine letzte Frage.",
@@ -629,6 +637,22 @@
     "keinerGeboten": "Keiner hat geboten. Die Tüte bleibt zu.",
     "naechsteTuete": "Nächste Tüte",
     "maxErreicht": "Höchstgebot 500 erreicht"
+  },
+  "merkDirDas": {
+    "bereit": "Gib das Handy {{name}}.",
+    "bereitNeu": "Du siehst 8 Sekunden lang 12 Symbole. Danach ist eines davon ausgetauscht: Tipp so schnell wie möglich auf das neue. Ein falscher Tipp, und du bist raus.",
+    "bereitFehlt": "Du siehst 8 Sekunden lang 12 Symbole. Danach fehlt eines: Tipp so schnell wie möglich an, welches. Ein falscher Tipp, und du bist raus.",
+    "los": "Los, {{name}}!",
+    "merken": "Merk dir die Symbole!",
+    "frageNeu": "Welches Symbol ist neu?",
+    "frageFehlt": "Welches Symbol fehlt?",
+    "richtig": "Richtig!",
+    "falsch": "Leider falsch.",
+    "schnellster": "Am schnellsten: {{name}}",
+    "keiner": "Niemand hat es richtig.",
+    "richtigZeit": "richtig in {{sekunden}} s",
+    "falschGetippt": "falsch getippt",
+    "keineEingabe": "keine Eingabe"
   },
   "reaktion": {
     "wetteFrage": "{{a}} gegen {{b}}: Wer gewinnt das Duell?",

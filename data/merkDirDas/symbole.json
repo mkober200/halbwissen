@@ -1,0 +1,1307 @@
+[
+  {
+    "id": "md-001",
+    "symbol": "Airplane",
+    "name": "Flugzeug"
+  },
+  {
+    "id": "md-002",
+    "symbol": "Anchor",
+    "name": "Anker"
+  },
+  {
+    "id": "md-003",
+    "symbol": "Avocado",
+    "name": "Avocado"
+  },
+  {
+    "id": "md-004",
+    "symbol": "BabyCarriage",
+    "name": "Kinderwagen"
+  },
+  {
+    "id": "md-005",
+    "symbol": "Balloon",
+    "name": "Luftballon"
+  },
+  {
+    "id": "md-006",
+    "symbol": "Bandaids",
+    "name": "Pflaster"
+  },
+  {
+    "id": "md-007",
+    "symbol": "Barbell",
+    "name": "Hantel"
+  },
+  {
+    "id": "md-008",
+    "symbol": "Baseball",
+    "name": "Baseball"
+  },
+  {
+    "id": "md-009",
+    "symbol": "BaseballCap",
+    "name": "Basecap"
+  },
+  {
+    "id": "md-010",
+    "symbol": "Basketball",
+    "name": "Basketball"
+  },
+  {
+    "id": "md-011",
+    "symbol": "Bathtub",
+    "name": "Badewanne"
+  },
+  {
+    "id": "md-012",
+    "symbol": "Bed",
+    "name": "Bett"
+  },
+  {
+    "id": "md-013",
+    "symbol": "BeerBottle",
+    "name": "Bierflasche"
+  },
+  {
+    "id": "md-014",
+    "symbol": "BeerStein",
+    "name": "Bierkrug"
+  },
+  {
+    "id": "md-015",
+    "symbol": "Bell",
+    "name": "Glocke"
+  },
+  {
+    "id": "md-016",
+    "symbol": "Bicycle",
+    "name": "Fahrrad"
+  },
+  {
+    "id": "md-017",
+    "symbol": "Bird",
+    "name": "Vogel"
+  },
+  {
+    "id": "md-018",
+    "symbol": "Boat",
+    "name": "Boot"
+  },
+  {
+    "id": "md-019",
+    "symbol": "Bone",
+    "name": "Knochen"
+  },
+  {
+    "id": "md-020",
+    "symbol": "Book",
+    "name": "Buch"
+  },
+  {
+    "id": "md-021",
+    "symbol": "BowlingBall",
+    "name": "Bowlingkugel"
+  },
+  {
+    "id": "md-022",
+    "symbol": "Brain",
+    "name": "Gehirn"
+  },
+  {
+    "id": "md-023",
+    "symbol": "Bread",
+    "name": "Brot"
+  },
+  {
+    "id": "md-024",
+    "symbol": "Bridge",
+    "name": "Brücke"
+  },
+  {
+    "id": "md-025",
+    "symbol": "Broom",
+    "name": "Besen"
+  },
+  {
+    "id": "md-026",
+    "symbol": "Bug",
+    "name": "Käfer"
+  },
+  {
+    "id": "md-027",
+    "symbol": "Bus",
+    "name": "Bus"
+  },
+  {
+    "id": "md-028",
+    "symbol": "Butterfly",
+    "name": "Schmetterling"
+  },
+  {
+    "id": "md-029",
+    "symbol": "Cactus",
+    "name": "Kaktus"
+  },
+  {
+    "id": "md-030",
+    "symbol": "Cake",
+    "name": "Kuchen"
+  },
+  {
+    "id": "md-031",
+    "symbol": "Calendar",
+    "name": "Kalender"
+  },
+  {
+    "id": "md-032",
+    "symbol": "Camera",
+    "name": "Kamera"
+  },
+  {
+    "id": "md-033",
+    "symbol": "Campfire",
+    "name": "Lagerfeuer"
+  },
+  {
+    "id": "md-034",
+    "symbol": "Car",
+    "name": "Auto"
+  },
+  {
+    "id": "md-035",
+    "symbol": "Carrot",
+    "name": "Karotte"
+  },
+  {
+    "id": "md-036",
+    "symbol": "CastleTurret",
+    "name": "Burgturm"
+  },
+  {
+    "id": "md-037",
+    "symbol": "Cat",
+    "name": "Katze"
+  },
+  {
+    "id": "md-038",
+    "symbol": "Chair",
+    "name": "Stuhl"
+  },
+  {
+    "id": "md-039",
+    "symbol": "Cheese",
+    "name": "Käse"
+  },
+  {
+    "id": "md-040",
+    "symbol": "Church",
+    "name": "Kirche"
+  },
+  {
+    "id": "md-041",
+    "symbol": "Clipboard",
+    "name": "Klemmbrett"
+  },
+  {
+    "id": "md-042",
+    "symbol": "Clock",
+    "name": "Uhr"
+  },
+  {
+    "id": "md-043",
+    "symbol": "Cloud",
+    "name": "Wolke"
+  },
+  {
+    "id": "md-044",
+    "symbol": "Coffee",
+    "name": "Kaffeetasse"
+  },
+  {
+    "id": "md-045",
+    "symbol": "Compass",
+    "name": "Kompass"
+  },
+  {
+    "id": "md-046",
+    "symbol": "Cookie",
+    "name": "Keks"
+  },
+  {
+    "id": "md-047",
+    "symbol": "Cow",
+    "name": "Kuh"
+  },
+  {
+    "id": "md-048",
+    "symbol": "CowboyHat",
+    "name": "Cowboyhut"
+  },
+  {
+    "id": "md-049",
+    "symbol": "Crane",
+    "name": "Kran"
+  },
+  {
+    "id": "md-050",
+    "symbol": "Crown",
+    "name": "Krone"
+  },
+  {
+    "id": "md-051",
+    "symbol": "Dog",
+    "name": "Hund"
+  },
+  {
+    "id": "md-052",
+    "symbol": "Door",
+    "name": "Tür"
+  },
+  {
+    "id": "md-053",
+    "symbol": "Drop",
+    "name": "Tropfen"
+  },
+  {
+    "id": "md-054",
+    "symbol": "Egg",
+    "name": "Ei"
+  },
+  {
+    "id": "md-055",
+    "symbol": "Envelope",
+    "name": "Briefumschlag"
+  },
+  {
+    "id": "md-056",
+    "symbol": "Eye",
+    "name": "Auge"
+  },
+  {
+    "id": "md-057",
+    "symbol": "Eyeglasses",
+    "name": "Brille"
+  },
+  {
+    "id": "md-058",
+    "symbol": "FilmReel",
+    "name": "Filmrolle"
+  },
+  {
+    "id": "md-059",
+    "symbol": "Fire",
+    "name": "Feuer"
+  },
+  {
+    "id": "md-060",
+    "symbol": "FireExtinguisher",
+    "name": "Feuerlöscher"
+  },
+  {
+    "id": "md-061",
+    "symbol": "FireTruck",
+    "name": "Feuerwehrauto"
+  },
+  {
+    "id": "md-062",
+    "symbol": "Fish",
+    "name": "Fisch"
+  },
+  {
+    "id": "md-063",
+    "symbol": "Flag",
+    "name": "Fahne"
+  },
+  {
+    "id": "md-064",
+    "symbol": "Flashlight",
+    "name": "Taschenlampe"
+  },
+  {
+    "id": "md-065",
+    "symbol": "Flower",
+    "name": "Blume"
+  },
+  {
+    "id": "md-066",
+    "symbol": "Football",
+    "name": "Football"
+  },
+  {
+    "id": "md-067",
+    "symbol": "ForkKnife",
+    "name": "Besteck"
+  },
+  {
+    "id": "md-068",
+    "symbol": "Ghost",
+    "name": "Gespenst"
+  },
+  {
+    "id": "md-069",
+    "symbol": "Gift",
+    "name": "Geschenk"
+  },
+  {
+    "id": "md-070",
+    "symbol": "Globe",
+    "name": "Globus"
+  },
+  {
+    "id": "md-071",
+    "symbol": "Guitar",
+    "name": "Gitarre"
+  },
+  {
+    "id": "md-072",
+    "symbol": "Hamburger",
+    "name": "Hamburger"
+  },
+  {
+    "id": "md-073",
+    "symbol": "Hammer",
+    "name": "Hammer"
+  },
+  {
+    "id": "md-074",
+    "symbol": "HandSoap",
+    "name": "Seifenspender"
+  },
+  {
+    "id": "md-075",
+    "symbol": "Handbag",
+    "name": "Handtasche"
+  },
+  {
+    "id": "md-076",
+    "symbol": "Headphones",
+    "name": "Kopfhörer"
+  },
+  {
+    "id": "md-077",
+    "symbol": "Heart",
+    "name": "Herz"
+  },
+  {
+    "id": "md-078",
+    "symbol": "Hourglass",
+    "name": "Sanduhr"
+  },
+  {
+    "id": "md-079",
+    "symbol": "House",
+    "name": "Haus"
+  },
+  {
+    "id": "md-080",
+    "symbol": "IceCream",
+    "name": "Eis"
+  },
+  {
+    "id": "md-081",
+    "symbol": "Jar",
+    "name": "Einmachglas"
+  },
+  {
+    "id": "md-082",
+    "symbol": "Knife",
+    "name": "Messer"
+  },
+  {
+    "id": "md-083",
+    "symbol": "Lamp",
+    "name": "Lampe"
+  },
+  {
+    "id": "md-084",
+    "symbol": "Leaf",
+    "name": "Blatt"
+  },
+  {
+    "id": "md-085",
+    "symbol": "Lighthouse",
+    "name": "Leuchtturm"
+  },
+  {
+    "id": "md-086",
+    "symbol": "Lightning",
+    "name": "Blitz"
+  },
+  {
+    "id": "md-087",
+    "symbol": "Magnet",
+    "name": "Magnet"
+  },
+  {
+    "id": "md-088",
+    "symbol": "MagnifyingGlass",
+    "name": "Lupe"
+  },
+  {
+    "id": "md-089",
+    "symbol": "Martini",
+    "name": "Cocktailglas"
+  },
+  {
+    "id": "md-090",
+    "symbol": "MaskHappy",
+    "name": "Theatermaske"
+  },
+  {
+    "id": "md-091",
+    "symbol": "Medal",
+    "name": "Medaille"
+  },
+  {
+    "id": "md-092",
+    "symbol": "Megaphone",
+    "name": "Megafon"
+  },
+  {
+    "id": "md-093",
+    "symbol": "Microphone",
+    "name": "Mikrofon"
+  },
+  {
+    "id": "md-094",
+    "symbol": "Moon",
+    "name": "Mond"
+  },
+  {
+    "id": "md-095",
+    "symbol": "Mountains",
+    "name": "Berge"
+  },
+  {
+    "id": "md-096",
+    "symbol": "Mouse",
+    "name": "Computermaus"
+  },
+  {
+    "id": "md-097",
+    "symbol": "MusicNote",
+    "name": "Musiknote"
+  },
+  {
+    "id": "md-098",
+    "symbol": "Needle",
+    "name": "Nadel"
+  },
+  {
+    "id": "md-099",
+    "symbol": "Notebook",
+    "name": "Notizbuch"
+  },
+  {
+    "id": "md-100",
+    "symbol": "Orange",
+    "name": "Orange"
+  },
+  {
+    "id": "md-101",
+    "symbol": "Package",
+    "name": "Paket"
+  },
+  {
+    "id": "md-102",
+    "symbol": "PaintBrush",
+    "name": "Pinsel"
+  },
+  {
+    "id": "md-103",
+    "symbol": "PaintBucket",
+    "name": "Farbeimer"
+  },
+  {
+    "id": "md-104",
+    "symbol": "PawPrint",
+    "name": "Pfotenabdruck"
+  },
+  {
+    "id": "md-105",
+    "symbol": "Pencil",
+    "name": "Bleistift"
+  },
+  {
+    "id": "md-106",
+    "symbol": "Pepper",
+    "name": "Paprika"
+  },
+  {
+    "id": "md-107",
+    "symbol": "Phone",
+    "name": "Telefonhörer"
+  },
+  {
+    "id": "md-108",
+    "symbol": "Pill",
+    "name": "Tablette"
+  },
+  {
+    "id": "md-109",
+    "symbol": "Pizza",
+    "name": "Pizza"
+  },
+  {
+    "id": "md-110",
+    "symbol": "Planet",
+    "name": "Planet"
+  },
+  {
+    "id": "md-111",
+    "symbol": "Plant",
+    "name": "Pflanze"
+  },
+  {
+    "id": "md-112",
+    "symbol": "Popcorn",
+    "name": "Popcorn"
+  },
+  {
+    "id": "md-113",
+    "symbol": "Printer",
+    "name": "Drucker"
+  },
+  {
+    "id": "md-114",
+    "symbol": "PuzzlePiece",
+    "name": "Puzzleteil"
+  },
+  {
+    "id": "md-115",
+    "symbol": "Rabbit",
+    "name": "Hase"
+  },
+  {
+    "id": "md-116",
+    "symbol": "Radio",
+    "name": "Radio"
+  },
+  {
+    "id": "md-117",
+    "symbol": "Robot",
+    "name": "Roboter"
+  },
+  {
+    "id": "md-118",
+    "symbol": "Rocket",
+    "name": "Rakete"
+  },
+  {
+    "id": "md-119",
+    "symbol": "Ruler",
+    "name": "Lineal"
+  },
+  {
+    "id": "md-120",
+    "symbol": "Sailboat",
+    "name": "Segelboot"
+  },
+  {
+    "id": "md-121",
+    "symbol": "Scissors",
+    "name": "Schere"
+  },
+  {
+    "id": "md-122",
+    "symbol": "ShirtFolded",
+    "name": "Hemd"
+  },
+  {
+    "id": "md-123",
+    "symbol": "Shovel",
+    "name": "Schaufel"
+  },
+  {
+    "id": "md-124",
+    "symbol": "Skull",
+    "name": "Totenkopf"
+  },
+  {
+    "id": "md-125",
+    "symbol": "Sneaker",
+    "name": "Turnschuh"
+  },
+  {
+    "id": "md-126",
+    "symbol": "Snowflake",
+    "name": "Schneeflocke"
+  },
+  {
+    "id": "md-127",
+    "symbol": "SoccerBall",
+    "name": "Fußball"
+  },
+  {
+    "id": "md-128",
+    "symbol": "SprayBottle",
+    "name": "Sprühflasche"
+  },
+  {
+    "id": "md-129",
+    "symbol": "Star",
+    "name": "Stern"
+  },
+  {
+    "id": "md-130",
+    "symbol": "Stethoscope",
+    "name": "Stethoskop"
+  },
+  {
+    "id": "md-131",
+    "symbol": "Storefront",
+    "name": "Laden"
+  },
+  {
+    "id": "md-132",
+    "symbol": "Suitcase",
+    "name": "Koffer"
+  },
+  {
+    "id": "md-133",
+    "symbol": "Sun",
+    "name": "Sonne"
+  },
+  {
+    "id": "md-134",
+    "symbol": "Sunglasses",
+    "name": "Sonnenbrille"
+  },
+  {
+    "id": "md-135",
+    "symbol": "Sword",
+    "name": "Schwert"
+  },
+  {
+    "id": "md-136",
+    "symbol": "Syringe",
+    "name": "Spritze"
+  },
+  {
+    "id": "md-137",
+    "symbol": "TennisBall",
+    "name": "Tennisball"
+  },
+  {
+    "id": "md-138",
+    "symbol": "Tent",
+    "name": "Zelt"
+  },
+  {
+    "id": "md-139",
+    "symbol": "Thermometer",
+    "name": "Thermometer"
+  },
+  {
+    "id": "md-140",
+    "symbol": "Tire",
+    "name": "Reifen"
+  },
+  {
+    "id": "md-141",
+    "symbol": "Toilet",
+    "name": "Toilette"
+  },
+  {
+    "id": "md-142",
+    "symbol": "ToiletPaper",
+    "name": "Klopapier"
+  },
+  {
+    "id": "md-143",
+    "symbol": "Tooth",
+    "name": "Zahn"
+  },
+  {
+    "id": "md-144",
+    "symbol": "Tractor",
+    "name": "Traktor"
+  },
+  {
+    "id": "md-145",
+    "symbol": "Train",
+    "name": "Zug"
+  },
+  {
+    "id": "md-146",
+    "symbol": "Trash",
+    "name": "Mülleimer"
+  },
+  {
+    "id": "md-147",
+    "symbol": "Tree",
+    "name": "Baum"
+  },
+  {
+    "id": "md-148",
+    "symbol": "TreePalm",
+    "name": "Palme"
+  },
+  {
+    "id": "md-149",
+    "symbol": "Trophy",
+    "name": "Pokal"
+  },
+  {
+    "id": "md-150",
+    "symbol": "Truck",
+    "name": "Lastwagen"
+  },
+  {
+    "id": "md-151",
+    "symbol": "Umbrella",
+    "name": "Regenschirm"
+  },
+  {
+    "id": "md-152",
+    "symbol": "Wallet",
+    "name": "Geldbörse"
+  },
+  {
+    "id": "md-153",
+    "symbol": "Watch",
+    "name": "Armbanduhr"
+  },
+  {
+    "id": "md-154",
+    "symbol": "Windmill",
+    "name": "Windmühle"
+  },
+  {
+    "id": "md-155",
+    "symbol": "Wine",
+    "name": "Weinglas"
+  },
+  {
+    "id": "md-156",
+    "symbol": "Wrench",
+    "name": "Schraubenschlüssel"
+  },
+  {
+    "id": "md-157",
+    "symbol": "Yarn",
+    "name": "Wollknäuel"
+  },
+  {
+    "id": "md-158",
+    "symbol": "Acorn",
+    "name": "Eichel"
+  },
+  {
+    "id": "md-159",
+    "symbol": "Alarm",
+    "name": "Wecker"
+  },
+  {
+    "id": "md-160",
+    "symbol": "Alien",
+    "name": "Außerirdischer"
+  },
+  {
+    "id": "md-161",
+    "symbol": "Ambulance",
+    "name": "Krankenwagen"
+  },
+  {
+    "id": "md-162",
+    "symbol": "Armchair",
+    "name": "Sessel"
+  },
+  {
+    "id": "md-163",
+    "symbol": "Axe",
+    "name": "Axt"
+  },
+  {
+    "id": "md-164",
+    "symbol": "Backpack",
+    "name": "Rucksack"
+  },
+  {
+    "id": "md-165",
+    "symbol": "Barn",
+    "name": "Scheune"
+  },
+  {
+    "id": "md-166",
+    "symbol": "Basket",
+    "name": "Korb"
+  },
+  {
+    "id": "md-167",
+    "symbol": "Beanie",
+    "name": "Mütze"
+  },
+  {
+    "id": "md-168",
+    "symbol": "Binoculars",
+    "name": "Fernglas"
+  },
+  {
+    "id": "md-169",
+    "symbol": "Bomb",
+    "name": "Bombe"
+  },
+  {
+    "id": "md-170",
+    "symbol": "Boot",
+    "name": "Stiefel"
+  },
+  {
+    "id": "md-171",
+    "symbol": "BoxingGlove",
+    "name": "Boxhandschuh"
+  },
+  {
+    "id": "md-172",
+    "symbol": "Briefcase",
+    "name": "Aktentasche"
+  },
+  {
+    "id": "md-173",
+    "symbol": "Bulldozer",
+    "name": "Planierraupe"
+  },
+  {
+    "id": "md-174",
+    "symbol": "Calculator",
+    "name": "Taschenrechner"
+  },
+  {
+    "id": "md-175",
+    "symbol": "CashRegister",
+    "name": "Kasse"
+  },
+  {
+    "id": "md-176",
+    "symbol": "CassetteTape",
+    "name": "Kassette"
+  },
+  {
+    "id": "md-177",
+    "symbol": "Chalkboard",
+    "name": "Tafel"
+  },
+  {
+    "id": "md-178",
+    "symbol": "Champagne",
+    "name": "Sektflasche"
+  },
+  {
+    "id": "md-179",
+    "symbol": "ChefHat",
+    "name": "Kochmütze"
+  },
+  {
+    "id": "md-180",
+    "symbol": "Cherries",
+    "name": "Kirschen"
+  },
+  {
+    "id": "md-181",
+    "symbol": "Clover",
+    "name": "Kleeblatt"
+  },
+  {
+    "id": "md-182",
+    "symbol": "CoatHanger",
+    "name": "Kleiderbügel"
+  },
+  {
+    "id": "md-183",
+    "symbol": "Confetti",
+    "name": "Konfetti"
+  },
+  {
+    "id": "md-184",
+    "symbol": "CookingPot",
+    "name": "Kochtopf"
+  },
+  {
+    "id": "md-185",
+    "symbol": "Couch",
+    "name": "Sofa"
+  },
+  {
+    "id": "md-186",
+    "symbol": "CreditCard",
+    "name": "Kreditkarte"
+  },
+  {
+    "id": "md-187",
+    "symbol": "Desk",
+    "name": "Schreibtisch"
+  },
+  {
+    "id": "md-188",
+    "symbol": "Dress",
+    "name": "Kleid"
+  },
+  {
+    "id": "md-189",
+    "symbol": "Drone",
+    "name": "Drohne"
+  },
+  {
+    "id": "md-190",
+    "symbol": "Fan",
+    "name": "Ventilator"
+  },
+  {
+    "id": "md-191",
+    "symbol": "FirstAidKit",
+    "name": "Verbandskasten"
+  },
+  {
+    "id": "md-192",
+    "symbol": "Flask",
+    "name": "Erlenmeyerkolben"
+  },
+  {
+    "id": "md-193",
+    "symbol": "FloppyDisk",
+    "name": "Diskette"
+  },
+  {
+    "id": "md-194",
+    "symbol": "FlyingSaucer",
+    "name": "Ufo"
+  },
+  {
+    "id": "md-195",
+    "symbol": "Footprints",
+    "name": "Fußspuren"
+  },
+  {
+    "id": "md-196",
+    "symbol": "GameController",
+    "name": "Spielkonsole"
+  },
+  {
+    "id": "md-197",
+    "symbol": "GasPump",
+    "name": "Zapfsäule"
+  },
+  {
+    "id": "md-198",
+    "symbol": "Gavel",
+    "name": "Richterhammer"
+  },
+  {
+    "id": "md-199",
+    "symbol": "GraduationCap",
+    "name": "Doktorhut"
+  },
+  {
+    "id": "md-200",
+    "symbol": "HairDryer",
+    "name": "Föhn"
+  },
+  {
+    "id": "md-201",
+    "symbol": "HardHat",
+    "name": "Bauhelm"
+  },
+  {
+    "id": "md-202",
+    "symbol": "HighHeel",
+    "name": "Stöckelschuh"
+  },
+  {
+    "id": "md-203",
+    "symbol": "Hoodie",
+    "name": "Kapuzenpulli"
+  },
+  {
+    "id": "md-204",
+    "symbol": "Horse",
+    "name": "Pferd"
+  },
+  {
+    "id": "md-205",
+    "symbol": "Island",
+    "name": "Insel"
+  },
+  {
+    "id": "md-206",
+    "symbol": "Joystick",
+    "name": "Joystick"
+  },
+  {
+    "id": "md-207",
+    "symbol": "Ladder",
+    "name": "Leiter"
+  },
+  {
+    "id": "md-208",
+    "symbol": "Laptop",
+    "name": "Laptop"
+  },
+  {
+    "id": "md-209",
+    "symbol": "Lifebuoy",
+    "name": "Rettungsring"
+  },
+  {
+    "id": "md-210",
+    "symbol": "Lightbulb",
+    "name": "Glühbirne"
+  },
+  {
+    "id": "md-211",
+    "symbol": "Mailbox",
+    "name": "Briefkasten"
+  },
+  {
+    "id": "md-212",
+    "symbol": "MagicWand",
+    "name": "Zauberstab"
+  },
+  {
+    "id": "md-213",
+    "symbol": "Metronome",
+    "name": "Metronom"
+  },
+  {
+    "id": "md-214",
+    "symbol": "Microscope",
+    "name": "Mikroskop"
+  },
+  {
+    "id": "md-215",
+    "symbol": "Money",
+    "name": "Geldschein"
+  },
+  {
+    "id": "md-216",
+    "symbol": "Motorcycle",
+    "name": "Motorrad"
+  },
+  {
+    "id": "md-217",
+    "symbol": "Oven",
+    "name": "Backofen"
+  },
+  {
+    "id": "md-218",
+    "symbol": "Palette",
+    "name": "Farbpalette"
+  },
+  {
+    "id": "md-219",
+    "symbol": "Pants",
+    "name": "Hose"
+  },
+  {
+    "id": "md-220",
+    "symbol": "Parachute",
+    "name": "Fallschirm"
+  },
+  {
+    "id": "md-221",
+    "symbol": "PoliceCar",
+    "name": "Polizeiauto"
+  },
+  {
+    "id": "md-222",
+    "symbol": "Popsicle",
+    "name": "Eis am Stiel"
+  },
+  {
+    "id": "md-223",
+    "symbol": "PottedPlant",
+    "name": "Topfpflanze"
+  },
+  {
+    "id": "md-224",
+    "symbol": "PushPin",
+    "name": "Pinnnadel"
+  },
+  {
+    "id": "md-225",
+    "symbol": "Scales",
+    "name": "Waage"
+  },
+  {
+    "id": "md-226",
+    "symbol": "Scooter",
+    "name": "Tretroller"
+  },
+  {
+    "id": "md-227",
+    "symbol": "Screwdriver",
+    "name": "Schraubenzieher"
+  },
+  {
+    "id": "md-228",
+    "symbol": "Scroll",
+    "name": "Schriftrolle"
+  },
+  {
+    "id": "md-229",
+    "symbol": "Shower",
+    "name": "Dusche"
+  },
+  {
+    "id": "md-230",
+    "symbol": "Shrimp",
+    "name": "Garnele"
+  },
+  {
+    "id": "md-231",
+    "symbol": "Sock",
+    "name": "Socke"
+  },
+  {
+    "id": "md-232",
+    "symbol": "Stamp",
+    "name": "Stempel"
+  },
+  {
+    "id": "md-233",
+    "symbol": "Stool",
+    "name": "Hocker"
+  },
+  {
+    "id": "md-234",
+    "symbol": "SteeringWheel",
+    "name": "Lenkrad"
+  },
+  {
+    "id": "md-235",
+    "symbol": "TShirt",
+    "name": "T-Shirt"
+  },
+  {
+    "id": "md-236",
+    "symbol": "TeaBag",
+    "name": "Teebeutel"
+  },
+  {
+    "id": "md-237",
+    "symbol": "Television",
+    "name": "Fernseher"
+  },
+  {
+    "id": "md-238",
+    "symbol": "TestTube",
+    "name": "Reagenzglas"
+  },
+  {
+    "id": "md-239",
+    "symbol": "Ticket",
+    "name": "Eintrittskarte"
+  },
+  {
+    "id": "md-240",
+    "symbol": "Toolbox",
+    "name": "Werkzeugkasten"
+  },
+  {
+    "id": "md-241",
+    "symbol": "TrafficCone",
+    "name": "Leitkegel"
+  },
+  {
+    "id": "md-242",
+    "symbol": "TrafficSignal",
+    "name": "Ampel"
+  },
+  {
+    "id": "md-243",
+    "symbol": "TreasureChest",
+    "name": "Schatzkiste"
+  },
+  {
+    "id": "md-244",
+    "symbol": "Trolley",
+    "name": "Einkaufswagen"
+  },
+  {
+    "id": "md-245",
+    "symbol": "Usb",
+    "name": "USB-Stick"
+  },
+  {
+    "id": "md-246",
+    "symbol": "VinylRecord",
+    "name": "Schallplatte"
+  },
+  {
+    "id": "md-247",
+    "symbol": "WashingMachine",
+    "name": "Waschmaschine"
+  },
+  {
+    "id": "md-248",
+    "symbol": "Wheelchair",
+    "name": "Rollstuhl"
+  },
+  {
+    "id": "md-249",
+    "symbol": "DiscoBall",
+    "name": "Discokugel"
+  },
+  {
+    "id": "md-250",
+    "symbol": "Feather",
+    "name": "Feder"
+  },
+  {
+    "id": "md-251",
+    "symbol": "Key",
+    "name": "Schlüssel"
+  },
+  {
+    "id": "md-252",
+    "symbol": "Lock",
+    "name": "Schloss"
+  },
+  {
+    "id": "md-253",
+    "symbol": "Bag",
+    "name": "Einkaufstasche"
+  },
+  {
+    "id": "md-254",
+    "symbol": "Spade",
+    "name": "Pik"
+  },
+  {
+    "id": "md-255",
+    "symbol": "Club",
+    "name": "Kreuz"
+  },
+  {
+    "id": "md-256",
+    "symbol": "Cards",
+    "name": "Spielkarten"
+  },
+  {
+    "id": "md-257",
+    "symbol": "PokerChip",
+    "name": "Pokerchip"
+  },
+  {
+    "id": "md-258",
+    "symbol": "Vault",
+    "name": "Tresor"
+  },
+  {
+    "id": "md-259",
+    "symbol": "Lego",
+    "name": "Legostein"
+  },
+  {
+    "id": "md-260",
+    "symbol": "Onigiri",
+    "name": "Reisbällchen"
+  },
+  {
+    "id": "md-261",
+    "symbol": "Pinwheel",
+    "name": "Windrad"
+  }
+]
