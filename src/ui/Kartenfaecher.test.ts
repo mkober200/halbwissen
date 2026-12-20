@@ -1,4 +1,4 @@
-import { faecherDauer, faecherLage, faecherMasse } from './Kartenfaecher';
+import { faecherLage, faecherMasse } from './Kartenfaecher';
 import { KARTEN_VERHAELTNIS } from './SaeulenKarte';
 
 /** Halbe Breite von „Soziales“ in Bricolage Bold 15 pt (gemessen: 60,7 pt). */
@@ -27,26 +27,5 @@ describe('Kartenfächer', () => {
 
   it('fächert auf normalen Handys sichtbar auf', () => {
     expect(faecherMasse(374, 4).neigung).toBeGreaterThan(0);
-  });
-});
-
-describe('Kartenfächer-Ablauf', () => {
-  it('steht ohne Animation sofort', () => {
-    expect(faecherDauer('stehend', 1000, 4)).toBe(0);
-  });
-
-  it('braucht zum Aufdecken länger als nur zum Austeilen', () => {
-    const austeilen = faecherDauer('austeilen', 0, 4);
-    const aufdecken = faecherDauer('austeilenUndAufdecken', 0, 4);
-    // Austeilen: 3 Abstände zu 240 ms und 350 ms Flug, mal 1,3
-    expect(austeilen).toBe(3 * 312 + 455);
-    // Dazu 400 ms Pause, 3 Abstände zu 320 ms und 400 ms Umdrehen, mal 1,3
-    expect(aufdecken).toBe(austeilen + 520 + 3 * 416 + 520);
-  });
-
-  it('rechnet die Verzögerung dazu', () => {
-    expect(faecherDauer('austeilenUndAufdecken', 1000, 4)).toBe(
-      faecherDauer('austeilenUndAufdecken', 0, 4) + 1000,
-    );
   });
 });

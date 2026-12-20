@@ -740,11 +740,11 @@ Format pro Eintrag:
   - Die zuletzt gewählte Stufe ist vorgewählt, 18+ aber nie. 18+ braucht jedes Mal die Bestätigung „Alle hier sind mindestens 18“, weil die Runde eine andere sein kann. Die Revanche behält die Stufe.
 - **Begründung:** Wunsch des Nutzers: Familie leichter, Standard anspruchsvoll, 18+ gleich anspruchsvoll, aber bei den sozialen Spielen etwas pikant und abwechslungsreich. Die Stufe hängt von der Runde ab, darum gehört die Wahl zum Spielstart.
 
-## 2026-12-20 · Intro: Karten ruhiger austeilen und sichtbar umdrehen
+## 2026-12-20 · Intro bleibt wie bisher
 
-- **Betrifft:** SPEC 16.5, Einträge „Intro bei jedem Start“ und „Intro 30 % langsamer“ oben
-- **Entscheidung:** Die Säulenkarten im Intro werden ruhiger ausgeteilt und umgedreht. Zeiten jeweils vor dem Faktor 1,3 aus `INTRO_TEMPO`: alle 240 ms eine Karte (vorher 120 ms), jede fliegt 350 ms; 400 ms Pause; dann alle 320 ms eine Karte umdrehen (vorher 180 ms), je 400 ms (vorher 250 ms). Das Umdrehen ist flach: Die Karte wird schmal, wechselt die Seite, wird wieder breit und hebt sich dabei leicht an. Es nutzt keine 3D-Perspektive mehr, wie schon beim Logo-Chip. Das Intro dauert damit etwa 5,3 statt 3,9 Sekunden, ein Tipp überspringt es weiterhin. Mit „Bewegung reduzieren“ blenden die Karten gemeinsam und gleich offen ein, weil das Intro dort nur etwa 1,5 Sekunden dauert und das Umdrehen nicht mehr zu sehen war.
-- **Begründung:** Rückmeldung des Nutzers zur Testversion 3h: Die Karten kommen zu schnell und werden nicht umgedreht. Die 3D-Drehung war auf dem Gerät nicht als Umdrehen zu erkennen; die flache Variante sieht auf allen Geräten gleich aus.
+- **Betrifft:** Einträge „Intro bei jedem Start“ und „Intro 30 % langsamer“ oben
+- **Entscheidung:** Ein Versuch mit langsamer ausgeteilten und flach umgedrehten Karten (Testversion 3i) wurde wieder zurückgenommen. Das Intro läuft genau wie in Testversion 3h.
+- **Begründung:** Wunsch des Nutzers nach dem Test von 3i: Die Animation am Anfang soll so bleiben, wie sie war.
 
 ## 2026-12-20 · Knopf für Hell und Dunkel auf dem Startbildschirm
 

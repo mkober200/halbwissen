@@ -7,12 +7,13 @@ import Animated, {
   useAnimatedStyle,
   useSharedValue,
   withDelay,
+  withSpring,
   withTiming,
 } from 'react-native-reanimated';
 
 import { SAEULEN, type Saeule } from '../engine/saeulen';
 import { KARTEN_VERHAELTNIS, KartenRueckseite, SaeulenKarte } from './SaeulenKarte';
-import { abstand, bewegung, introZeit } from './tokens';
+import { abstand, bewegung, federSanft, introFeder, introZeit } from './tokens';
 import { useBewegungReduziert } from './zugang';
 
 /**
@@ -29,24 +30,22 @@ type Props = {
 };
 
 // Der Fächer wird nur im Intro animiert, darum läuft er im Tempo des Intros (DECISIONS.md).
-// Austeilen und Umdrehen sind bewusst ruhig, damit man jede Karte einzeln sieht.
 /** Abstand zwischen zwei ausgeteilten Karten. */
-const AUSTEILEN = introZeit(240);
-/** Dauer, bis eine ausgeteilte Karte liegt. */
-const FLUG = introZeit(350);
+const AUSTEILEN = introZeit(bewegung.austeilen);
+/** Dauer, bis eine Karte liegt bzw. umgedreht ist. */
+const KARTE = introZeit(bewegung.lang);
 /** Pause zwischen dem Austeilen der letzten Karte und dem ersten Umdrehen. */
-const PAUSE_VOR_AUFDECKEN = introZeit(400);
+const PAUSE_VOR_AUFDECKEN = introZeit(350);
 /** Abstand zwischen zwei umgedrehten Karten. */
-const ABSTAND_AUFDECKEN = introZeit(320);
-/** Dauer des Umdrehens einer Karte. */
-const UMDREHEN = introZeit(400);
+const ABSTAND_AUFDECKEN = introZeit(180);
+const FEDER = introFeder(federSanft);
 
 /** Zeitpunkt in ms, zu dem der Fächer fertig ist. Das Intro richtet sich danach. */
 export function faecherDauer(ablauf: FaecherAblauf, verzoegerung: number, anzahl: number): number {
   if (ablauf === 'stehend') return 0;
-  const ausgeteilt = verzoegerung + (anzahl - 1) * AUSTEILEN + FLUG;
+  const ausgeteilt = verzoegerung + (anzahl - 1) * AUSTEILEN + KARTE;
   if (ablauf === 'austeilen') return ausgeteilt;
-  return ausgeteilt + PAUSE_VOR_AUFDECKEN + (anzahl - 1) * ABSTAND_AUFDECKEN + UMDREHEN;
+  return ausgeteilt + PAUSE_VOR_AUFDECKEN + (anzahl - 1) * ABSTAND_AUFDECKEN + KARTE;
 }
 
 const MAX_KARTENBREITE = 116;
@@ -101,10 +100,6 @@ export function faecherLage(
  */
 export function Kartenfaecher({ verzoegerung = 0, ablauf = 'austeilen' }: Props) {
   const [breite, setBreite] = useState(0);
-  const reduziert = useBewegungReduziert();
-  // Mit „Bewegung reduzieren“ ist das Intro zu kurz zum Umdrehen (etwa 1,5 s): Die Karten
-  // blenden gemeinsam und gleich offen ein.
-  const aufdecken = ablauf === 'austeilenUndAufdecken' && !reduziert;
   const { kartenbreite, abstandX, neigung } = faecherMasse(breite, SAEULEN.length);
   const kartenhoehe = kartenbreite * KARTEN_VERHAELTNIS;
 
@@ -122,12 +117,12 @@ export function Kartenfaecher({ verzoegerung = 0, ablauf = 'austeilen' }: Props)
             lage={faecherLage(index, SAEULEN.length, abstandX, neigung)}
             kartenbreite={kartenbreite}
             links={(breite - kartenbreite) / 2}
-            verzoegerung={verzoegerung + (reduziert ? 0 : index * AUSTEILEN)}
+            verzoegerung={verzoegerung + index * AUSTEILEN}
             aufdeckenNach={
-              aufdecken
+              ablauf === 'austeilenUndAufdecken'
                 ? verzoegerung +
                   (SAEULEN.length - 1) * AUSTEILEN +
-                  FLUG +
+                  KARTE +
                   PAUSE_VOR_AUFDECKEN +
                   index * ABSTAND_AUFDECKEN
                 : null
@@ -167,56 +162,54 @@ function AusgeteilteKarte({
 
   useEffect(() => {
     if (stehend) return;
-    sichtbar.set(
-      withDelay(verzoegerung, withTiming(1, { duration: reduziert ? bewegung.lang : FLUG / 2 })),
-    );
+    sichtbar.set(withDelay(verzoegerung, withTiming(1, { duration: KARTE })));
     if (!reduziert) {
-      fortschritt.set(
-        withDelay(
-          verzoegerung,
-          withTiming(1, { duration: FLUG, easing: Easing.out(Easing.cubic) }),
-        ),
-      );
+      fortschritt.set(withDelay(verzoegerung, withSpring(1, FEDER)));
     }
     if (aufdeckenNach !== null) {
       seite.set(
         withDelay(
           aufdeckenNach,
-          withTiming(1, { duration: UMDREHEN, easing: Easing.inOut(Easing.quad) }),
+          withTiming(1, {
+            duration: reduziert ? bewegung.kurz : KARTE,
+            easing: Easing.inOut(Easing.quad),
+          }),
         ),
       );
     }
   }, [fortschritt, sichtbar, seite, reduziert, verzoegerung, aufdeckenNach, stehend]);
 
   const stil = useKartenStil(fortschritt, sichtbar, lage);
-  // Umdrehen wie eine Spielkarte: Die Karte wird schmal, kippt auf die andere Seite und wird
-  // wieder breit. Flach über die Breite statt mit 3D-Perspektive, denn die wirkte auf manchen
-  // Geräten falsch (wie beim Logo-Chip). Dabei hebt sie sich etwas an.
-  const wende = useAnimatedStyle(() => {
-    const winkel = seite.value * Math.PI;
-    return {
-      transform: [
-        { translateY: -10 * Math.sin(winkel) },
-        { scale: 1 + 0.08 * Math.sin(winkel) },
-        { scaleX: Math.max(0.02, Math.abs(Math.cos(winkel))) },
-      ],
-    };
-  });
-  const vorne = useAnimatedStyle(() => ({ opacity: seite.value < 0.5 ? 0 : 1 }));
-  const hinten = useAnimatedStyle(() => ({ opacity: seite.value < 0.5 ? 1 : 0 }));
+  // Umdrehen um die senkrechte Achse; mit „Bewegung reduzieren“ nur überblenden.
+  const vorne = useAnimatedStyle(() => ({
+    opacity: reduziert ? seite.value : seite.value < 0.5 ? 0 : 1,
+    transform: reduziert
+      ? []
+      : [
+          { perspective: 800 },
+          { rotateY: `${interpolate(seite.value, [0.5, 1], [-90, 0], 'clamp')}deg` },
+        ],
+  }));
+  const hinten = useAnimatedStyle(() => ({
+    opacity: reduziert ? 1 - seite.value : seite.value < 0.5 ? 1 : 0,
+    transform: reduziert
+      ? []
+      : [
+          { perspective: 800 },
+          { rotateY: `${interpolate(seite.value, [0, 0.5], [0, 90], 'clamp')}deg` },
+        ],
+  }));
 
   return (
     <Animated.View style={[styles.karte, { left: links }, stil]}>
-      <Animated.View style={wende}>
-        <Animated.View style={vorne}>
-          <SaeulenKarte saeule={saeule} breite={kartenbreite} />
-        </Animated.View>
-        {aufdeckenNach !== null && (
-          <Animated.View style={[styles.rueckseite, hinten]} pointerEvents="none">
-            <KartenRueckseite breite={kartenbreite} />
-          </Animated.View>
-        )}
+      <Animated.View style={vorne}>
+        <SaeulenKarte saeule={saeule} breite={kartenbreite} />
       </Animated.View>
+      {aufdeckenNach !== null && (
+        <Animated.View style={[styles.rueckseite, hinten]} pointerEvents="none">
+          <KartenRueckseite breite={kartenbreite} />
+        </Animated.View>
+      )}
     </Animated.View>
   );
 }
