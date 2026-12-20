@@ -69,8 +69,10 @@ describe('Chipturm (DECISIONS.md)', () => {
       name: 'bauen',
       offen: ['s1', 's2', 's3'],
       geheim: false,
-      timerMs: 20_000,
+      // Kein Timer mehr: Der Zug endet mit dem ersten Chip daneben.
+      timerMs: null,
     });
+    expect(chipturm.zeitHalbieren).toBe(false);
     z = spieleRunde(chipturm, z, spieler, baue('s1', 2)).zustand;
     expect(chipturm.schritt(z).offen).toEqual(['s2', 's3']);
   });

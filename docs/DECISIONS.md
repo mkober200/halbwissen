@@ -943,3 +943,16 @@ Format pro Eintrag:
 - **Betrifft:** „Glaubst du mir?: Zeiten und Sonderfälle“, Eintrag „Neues Spiel „Glaubst du mir?““
 - **Entscheidung:** Der Bildschirm „Auf 3, 2, 1 zeigt ihr gleichzeitig den Daumen“ fällt weg. Der Sprecher sieht schon beim geheimen Festlegen „Lies die Behauptung gleich laut vor. Was sagst du dann?“. Danach kommt sofort der erste Abstimmende: Oben stehen die Behauptung und „Lars sagt: „Stimmt““, darunter „Glaub ich“ oder „Glaub ich nicht“ und der Einsatz (30 s, wie bisher reihum offen).
 - **Begründung:** Wunsch des Nutzers: Der Daumen-Schritt ergab keinen Sinn, weil danach ohnehin jeder eintippt.
+
+## 2026-12-20 · Chipturm ohne Timer, immer schneller
+
+- **Betrifft:** „Chipturm: Ablauf, Wette und Sonderfälle“, „Chipturm sieht aus wie ein Spieltisch, erste Klänge“, Joker „Zeit halbieren“
+- **Entscheidung:**
+  - Die 20 Sekunden pro Zug fallen weg. Jeder baut, bis ein Chip ganz danebenfällt (oder der Turm 60 Chips hoch ist).
+  - Der Chip gleitet am Anfang 30 % langsamer als bisher (63 statt 90 Einheiten pro Sekunde) und wird mit jedem Chip auf dem Turm 8 % schneller, ohne Obergrenze (bei 10 Chips etwa 136, bei 20 etwa 293, bei 30 etwa 630). So kommt niemand unendlich weit. Auch das Herunterfallen auf den Turm dauert 30 % länger (182 statt 140 ms).
+  - „Zeit halbieren“ geht beim Chipturm nicht mehr, wie bei der Wundertüte.
+  - Spielkarte „Chipturm“:
+    - Prinzip: Stapel die Chips so hoch wie möglich.
+    - 1. Chips auf den setzen, der am höchsten baut. 2. Ein Chip gleitet hin und her. Tipp, um ihn auf deinen Turm fallen zu lassen. 3. Was übersteht, fällt ab. Je höher, desto schneller der Chip.
+    - Chips: Höchster Turm +150, Zweiter +50. Wetten: richtig doppelt, falsch weg.
+- **Begründung:** Wunsch des Nutzers.

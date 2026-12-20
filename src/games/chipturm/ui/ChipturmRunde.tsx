@@ -8,11 +8,8 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
-import { jokerTimer } from '@/engine/joker';
 import { CHIPTURM } from '@/engine/scoring';
-import { TIMER_MS } from '@/engine/timer';
 import type { SpielerId } from '@/engine/typen';
-import { useJokerWirkung } from '@/partie/ui/JokerKontext';
 import {
   ChipDelta,
   Reihum,
@@ -28,7 +25,6 @@ import { CHIP_FARBEN, ChipSeite } from '@/ui/ChipSeite';
 import { useKlang } from '@/ui/klang';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
-import { Timer } from '@/ui/Timer';
 import { abstand, radius, spieltisch } from '@/ui/tokens';
 import { useBewegungReduziert, useHaptik } from '@/ui/zugang';
 import { chipturm, type ChipturmAktion, type ChipturmZustand, type Turm } from '../logic';
@@ -40,14 +36,18 @@ const CHIP_HOEHE = 14;
 /** Abstand des gleitenden Chips vom oberen Rand und des Turms vom unteren Rand, in pt. */
 const OBEN = 22;
 const BODEN = 24;
-/** Geschwindigkeit in Einheiten pro Sekunde: am Anfang ruhig, mit jedem Chip schneller. */
-function tempo(hoehe: number): number {
-  return Math.min(90 + hoehe * 8, 260);
+/**
+ * Geschwindigkeit in Einheiten pro Sekunde (DECISIONS.md „Chipturm ohne Timer, immer
+ * schneller“): am Anfang 63 (30 % langsamer als früher), mit jedem Chip 8 % schneller, ohne
+ * Obergrenze. So kommt niemand unendlich weit.
+ */
+export function tempo(hoehe: number): number {
+  return 63 * 1.08 ** hoehe;
 }
 
 /**
  * Chipturm (DECISIONS.md): Erst wettet jeder geheim, wer am höchsten baut. Dann baut reihum
- * jeder 20 Sekunden lang, offen, alle schauen zu.
+ * jeder, bis ein Chip danebenfällt, offen, alle schauen zu.
  */
 export function ChipturmRunde(props: Props) {
   const { zustand: z, spieler, pausiert, senden } = props;
@@ -98,11 +98,10 @@ function Wetten({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId }
   );
 }
 
-/** Ein Zug: erst das Handy weitergeben und starten, dann 20 s bauen. */
+/** Ein Zug: erst das Handy weitergeben und starten, dann bauen, bis ein Chip danebenfällt. */
 function Zug(props: Props & { wer: SpielerId }) {
   const { zustand: z, spieler, pausiert, senden, wer } = props;
   const { t } = useTranslation();
-  const { halbiert } = useJokerWirkung();
   const [gestartet, setGestartet] = useState(false);
   const s = spielerMitId(spieler, wer);
   const turm = z.tuerme[wer];
@@ -127,7 +126,6 @@ function Zug(props: Props & { wer: SpielerId }) {
     );
   }
 
-  const dauer = jokerTimer(TIMER_MS.chipturm, wer, halbiert) ?? TIMER_MS.chipturm;
   return (
     <View style={styles.zug} testID={`ct-zug-${wer}`}>
       <View style={styles.dran}>
@@ -140,13 +138,6 @@ function Zug(props: Props & { wer: SpielerId }) {
             {t('chipturm.hoehe', { count: turm.hoehe })}
           </Schrift>
         </View>
-        <Timer
-          dauerMs={dauer}
-          laeuft={!pausiert}
-          onAbgelaufen={() => senden({ typ: 'fertig', spieler: wer })}
-          groesse={56}
-          testID="ct-timer"
-        />
       </View>
       <Spielfeld
         turm={turm}
@@ -343,7 +334,7 @@ function Spielfeld({
 }
 
 /** Wie lange ein Chip vom Gleiter bis auf den Turm braucht. */
-const LANDEN_MS = 140;
+const LANDEN_MS = 182;
 
 function Landung({
   stil,

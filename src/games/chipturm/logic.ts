@@ -1,7 +1,8 @@
 /**
  * Chipturm (DECISIONS.md, ersetzt SPEC 6.20): Ein Chip gleitet hin und her, ein Tipp lässt ihn
- * auf den eigenen Turm fallen. Was übersteht, fällt ab, der Turm wird schmaler. Jeder hat
- * 20 Sekunden. Höchster Turm +150, Zweiter +50. Vor dem ersten Zug setzt jeder geheim, wer am
+ * auf den eigenen Turm fallen. Was übersteht, fällt ab, der Turm wird schmaler. Es gibt keinen
+ * Timer: Der Zug endet, wenn ein Chip danebenfällt; der Chip wird mit jeder Ebene schneller
+ * (DECISIONS.md „Chipturm ohne Timer, immer schneller“). Höchster Turm +150, Zweiter +50. Vor dem ersten Zug setzt jeder geheim, wer am
  * höchsten baut (Siegerwette, DECISIONS.md „Weitere Minispiele werden vorgezogen“).
  *
  * Die Bewegung zeigt die Oberfläche. Sie meldet nur, wie weit der Chip beim Tippen neben der
@@ -128,6 +129,8 @@ export const chipturm: Minispiel<ChipturmZustand, ChipturmAktion> = {
   minSpieler: 3,
   langsam: false,
   einstieg: false,
+  // Ohne Timer gibt es keine Zeit zum Halbieren.
+  zeitHalbieren: false,
   geheimeSchluessel: ['wetten'],
 
   inhaltsbedarf: () => 0,
@@ -148,7 +151,8 @@ export const chipturm: Minispiel<ChipturmZustand, ChipturmAktion> = {
       return { name: 'wetten', offen: offen(z), geheim: true, timerMs: TIMER_MS.wetten };
     }
     if (z.schritt === 'bauen') {
-      return { name: 'bauen', offen: offen(z), geheim: false, timerMs: TIMER_MS.chipturm };
+      // Ohne Timer: Der Zug endet mit dem ersten Chip daneben (oder bei hoeheMax).
+      return { name: 'bauen', offen: offen(z), geheim: false, timerMs: null };
     }
     return { name: z.schritt, offen: [], geheim: false, timerMs: null };
   },

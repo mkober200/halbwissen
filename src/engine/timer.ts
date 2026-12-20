@@ -14,8 +14,6 @@ export const TIMER_MS = {
   mittelpunkt: 20_000,
   /** Ja/Nein-Entscheidung, z. B. Höher oder tiefer (SPEC 4.8). */
   jaNein: 10_000,
-  /** Chipturm: so lange darf jeder bauen (DECISIONS.md). */
-  chipturm: 20_000,
   /** Wundertüte: so lange bis zum ersten Gebot, sonst bleibt die Tüte zu (DECISIONS.md). */
   ersteGebot: 20_000,
   /** Wundertüte: Countdown nach jedem Gebot, „Zum Ersten, zum Zweiten, zum Dritten“ (DECISIONS.md). */

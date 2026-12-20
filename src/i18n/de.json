@@ -223,7 +223,7 @@
       "prinzip": "Stapel die Chips so hoch wie möglich.",
       "schritt1": "Chips auf den setzen, der am höchsten baut.",
       "schritt2": "Ein Chip gleitet hin und her. Tipp, um ihn auf deinen Turm fallen zu lassen.",
-      "schritt3": "Was übersteht, fällt ab, der Turm wird schmaler.",
+      "schritt3": "Was übersteht, fällt ab. Je höher, desto schneller der Chip.",
       "chips": "Höchster Turm +150, Zweiter +50. Wetten: richtig doppelt, falsch weg."
     },
     "finale": {
@@ -310,7 +310,7 @@
     },
     "joker": {
       "titel": "Joker",
-      "p1": "Jeder bekommt zu Beginn eine Joker-Karte: Zeit halbieren (ein Gegner hat nur die halbe Zeit, nicht bei der Wundertüte), Antwort klauen (du übernimmst die Antwort eines Gegners, nur bei Schätz & Wette und Fachgebiet), Doppelter Einsatz (deine Gewinne und Verluste der Runde zählen doppelt) oder Veto (das angesagte Spiel wird getauscht).",
+      "p1": "Jeder bekommt zu Beginn eine Joker-Karte: Zeit halbieren (ein Gegner hat nur die halbe Zeit, nicht bei Wundertüte und Chipturm), Antwort klauen (du übernimmst die Antwort eines Gegners, nur bei Schätz & Wette und Fachgebiet), Doppelter Einsatz (deine Gewinne und Verluste der Runde zählen doppelt) oder Veto (das angesagte Spiel wird getauscht).",
       "p2": "Du setzt ihn vor einer Runde ein: Auf der Spielkarte oder im Banner auf „Joker einsetzen“ tippen. Einmal pro Partie. Im Finale gibt es keine Joker."
     },
     "finale": {
@@ -612,7 +612,7 @@
     "setzenMit": "{{betrag}} Chips auf {{name}}",
     "setzenOhne": "Ohne Wette weiter",
     "bereit": "Gib das Handy {{name}}.",
-    "bereitText": "Du hast 20 Sekunden. Tipp irgendwo hin, um den Chip fallen zu lassen.",
+    "bereitText": "Tipp irgendwo hin, um den Chip fallen zu lassen. Je höher dein Turm, desto schneller wird der Chip. Fällt einer daneben, ist dein Zug vorbei.",
     "los": "Los, {{name}}!",
     "tippen": "Tippen zum Fallenlassen",
     "feld": "Spielfeld. Tippen lässt den Chip fallen.",

@@ -145,12 +145,17 @@ async function schritt(): Promise<void> {
       }
       if (name === 'bauen') {
         if (screen.queryByTestId('ct-start')) return druecke('ct-start');
-        // Zweimal fallen lassen, dann läuft die Zeit ab.
-        await warte(400);
-        await druecke('ct-feld');
-        await warte(400);
-        await druecke('ct-feld');
-        await warte(TIMER_MS.chipturm + 500);
+        // Kein Timer: fallen lassen, bis einer danebenfällt (spätestens bei der Höchsthöhe).
+        expect(screen.queryByTestId('ct-timer')).toBeNull();
+        const wer = aktuellerSchritt(z)?.offen[0];
+        for (let i = 0; i < 80; i += 1) {
+          const jetzt = usePartieStore.getState().zustand;
+          if (jetzt?.runde?.id !== 'chipturm' || aktuellerSchritt(jetzt)?.offen[0] !== wer) break;
+          await warte(300 + ((i * 137) % 500));
+          if (!screen.queryByTestId('ct-feld')) break;
+          await druecke('ct-feld');
+          await warte(400);
+        }
         return;
       }
       return druecke('partie-weiter');
