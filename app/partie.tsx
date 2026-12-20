@@ -224,8 +224,8 @@ function Rahmen({
           ? t('partie.finale')
           : t('partie.rundeVon', { nummer: z.rundeIndex + 1, anzahl: z.plan.length });
   const spielkarte = z.phase === 'spielkarte' && plan;
-  const SpielSymbol =
-    plan && (z.phase === 'spiel' || z.phase === 'spielkarte') ? spielSymbol[plan.id] : null;
+  // Erst im Spiel: Auf der Spielkarte würde das Symbol oben das Ergebnis der Auslosung verraten.
+  const SpielSymbol = plan && z.phase === 'spiel' ? spielSymbol[plan.id] : null;
 
   return (
     <SafeAreaView style={[styles.wurzel, { backgroundColor: farben.hintergrund }]} testID="partie">
@@ -304,7 +304,10 @@ function MusikKnopf() {
       {an ? null : (
         <View
           pointerEvents="none"
-          style={[styles.durchgestrichen, { backgroundColor: farben.textGedaempft }]}
+          style={[
+            styles.durchgestrichen,
+            { backgroundColor: farben.textGedaempft, borderColor: farben.hintergrund },
+          ]}
         />
       )}
     </Pressable>
@@ -342,9 +345,10 @@ const styles = StyleSheet.create({
   },
   durchgestrichen: {
     position: 'absolute',
-    width: 32,
-    height: 3,
-    borderRadius: 2,
+    width: 36,
+    height: 6,
+    borderRadius: 3,
+    borderWidth: 1.5,
     transform: [{ rotate: '-45deg' }],
   },
   karte: {
