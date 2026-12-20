@@ -4,7 +4,7 @@
  * assets/klaenge/stapel.wav – mehrere Chips fallen schnell hintereinander auf einen Stapel
  * assets/klaenge/trommel.wav – kurzer Trommelwirbel (1,5 s) mit Schlag am Ende
  * assets/klaenge/tick.wav   – leises Klicken für jeden Schritt am Einsatz-Regler
- * assets/klaenge/musik.wav   – sanfte Hintergrundmusik, nahtlos wiederholbar (gut 45 s)
+ * assets/klaenge/musik.wav   – Hintergrundmusik „Casino-Lounge“, nahtlos wiederholbar (gut 85 s)
  * Aufruf: npm run klaenge
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -140,92 +140,191 @@ schlag(trommel, WIRBEL_S + 0.03, 1.6, 999, 0.22);
 writeFileSync(join(ordner, 'trommel.wav'), alsWav(trommel));
 
 /*
- * Hintergrundmusik: ruhige Akkorde wie von einem E-Piano, ein weicher Bass und ab und zu ein
- * Glockenton, 76 Schläge pro Minute. Alles klingt in den Anfang hinein aus, darum ist die
- * Schleife nahtlos. Geringere Abtastrate, damit die Datei klein bleibt.
+ * Hintergrundmusik „Casino-Lounge“ (Wahl des Nutzers): ruhiger Jazz mit Swing, 88 Schläge pro Minute,
+ * gedacht als echte Hintergrundmusik.
+ * Weicher Kontrabass, Klavier-Akkorde mit None (jazzig), leise Besen und Becken,
+ * darüber eine sparsame Klaviermelodie.
+ * 32 Takte (gut eine Minute), zwei Teile mit eigenen Akkorden. Alles, was über das Ende
+ * hinausklingt, landet am Anfang, darum ist die Schleife nahtlos. Geringere Abtastrate, damit
+ * die Datei klein bleibt.
  */
 const MUSIK_RATE = 22_050;
-const SCHLAG_S = 60 / 76;
-const TAKTE = 16;
-const musik = new Float32Array(Math.round(TAKTE * 4 * SCHLAG_S * MUSIK_RATE));
+const SCHLAG_S = 60 / 88;
+/** Swing: Die zweite Achtel kommt nach zwei Dritteln des Schlags. */
+const SWING = 2 / 3;
+const AKKORDFOLGE = [
+  // Teil A
+  'Dm7',
+  'G7',
+  'Cmaj7',
+  'A7',
+  'Dm7',
+  'G7',
+  'Em7',
+  'A7',
+  'Dm7',
+  'G7',
+  'Cmaj7',
+  'Am7',
+  'Fmaj7',
+  'Bb7',
+  'Em7',
+  'A7',
+  // Teil B
+  'Fmaj7',
+  'Fm7',
+  'Em7',
+  'A7',
+  'Dm7',
+  'G7',
+  'Cmaj7',
+  'C6',
+  'Fmaj7',
+  'Bb7',
+  'Em7',
+  'A7',
+  'Dm7',
+  'G7',
+  'C6',
+  'A7',
+] as const;
+const musik = new Float32Array(Math.round(AKKORDFOLGE.length * 4 * SCHLAG_S * MUSIK_RATE));
 
 /** Frequenz zu einer MIDI-Notennummer (60 = c'). */
 const hz = (note: number) => 440 * 2 ** ((note - 69) / 12);
 
-/** Fügt einen Ton hinzu; was über das Ende hinausklingt, landet am Anfang (nahtlose Schleife). */
-function ton(
-  startS: number,
-  note: number,
-  laut: number,
-  abklingS: number,
-  obertoene: readonly number[],
-  dauerS = abklingS * 4,
-) {
-  const f = hz(note);
+/** Schreibt Proben ab `startS`; was über das Ende hinausgeht, landet am Anfang. */
+function schreibe(startS: number, laengeS: number, probe: (t: number, i: number) => number) {
   const start = Math.round(startS * MUSIK_RATE);
-  const laenge = Math.round(dauerS * MUSIK_RATE);
+  const laenge = Math.round(laengeS * MUSIK_RATE);
   for (let i = 0; i < laenge; i += 1) {
-    const t = i / MUSIK_RATE;
-    const einschwingen = Math.min(1, t / 0.012);
-    let wert = 0;
-    obertoene.forEach((a, k) => {
-      // Höhere Obertöne klingen schneller ab, das macht den Ton weich.
-      wert += a * Math.sin(2 * Math.PI * f * (k + 1) * t) * Math.exp((-t * (k + 1)) / abklingS);
-    });
-    const ende = Math.min(1, (laenge - i) / (0.05 * MUSIK_RATE));
-    musik[(start + i) % musik.length]! += wert * laut * einschwingen * ende;
+    musik[(start + i) % musik.length]! += probe(i / MUSIK_RATE, i);
   }
 }
 
-const EPIANO = [1, 0.32, 0.1, 0.04];
-const BASS = [1, 0.25, 0.05];
-const GLOCKE = [1, 0, 0.18, 0, 0.06];
-
-// Akkorde (MIDI-Noten), je zwei Takte: Cmaj7, Am7, Dm7, G7sus4, Cmaj7, Fmaj7, Em7, Dm7 → G7.
-const AKKORDE: readonly (readonly number[])[] = [
-  [52, 55, 59, 60],
-  [52, 55, 57, 60],
-  [53, 57, 60, 62],
-  [53, 55, 60, 62],
-  [52, 55, 59, 60],
-  [53, 57, 60, 64],
-  [52, 55, 59, 62],
-  [53, 57, 59, 62],
-];
-const BASSTOENE = [36, 33, 38, 31, 36, 41, 40, 38];
-const rm = zufall(76);
-const LEITER = [72, 74, 76, 79, 81, 84];
-
-AKKORDE.forEach((akkord, a) => {
-  for (let takt = 0; takt < 2; takt += 1) {
-    const taktStart = (a * 2 + takt) * 4 * SCHLAG_S;
-    // Akkord auf der Eins, leiser noch einmal auf „drei und“; leicht gebrochen wie gespielt.
-    akkord.forEach((note, n) => {
-      ton(taktStart + n * 0.018, note, 0.16, 1.6, EPIANO);
-      ton(taktStart + 2.5 * SCHLAG_S + n * 0.012, note, 0.08, 0.9, EPIANO);
+/** Klavierton: Obertöne, die hohen klingen schneller ab, leicht gespreizt wie bei Saiten. */
+function klavier(startS: number, note: number, laut: number, dauerS: number) {
+  const f = hz(note);
+  const teile = [1, 0.5, 0.25, 0.12, 0.06];
+  const abkling = Math.max(dauerS * 0.6, 0.2);
+  schreibe(startS, dauerS + 0.3, (t) => {
+    let wert = 0;
+    teile.forEach((a, k) => {
+      const fk = f * (k + 1) * (1 + 0.0004 * k * k);
+      wert += a * Math.sin(2 * Math.PI * fk * t) * Math.exp((-t * (1 + k * 0.9)) / abkling);
     });
-    // Weicher Bass auf eins und drei, auf drei die Quinte.
-    const grund = BASSTOENE[a]!;
-    ton(taktStart, grund, 0.32, 0.9, BASS);
-    ton(taktStart + 2 * SCHLAG_S, grund + 7, 0.22, 0.7, BASS);
-    // Ab und zu ein Glockenton aus der Pentatonik, nie zu dicht.
-    for (let schlag = 0; schlag < 4; schlag += 1) {
-      if (rm() < 0.3) {
-        const note = LEITER[Math.floor(rm() * LEITER.length)]!;
-        ton(taktStart + (schlag + 0.5) * SCHLAG_S, note, 0.07, 0.7, GLOCKE);
-      }
+    return wert * laut * Math.min(1, t / 0.003);
+  });
+}
+
+/** Gezupfter Kontrabass. */
+function kontrabass(startS: number, note: number, laut: number) {
+  const f = hz(note);
+  schreibe(startS, 0.6, (t) => {
+    const wert =
+      Math.sin(2 * Math.PI * f * t) +
+      0.45 * Math.sin(4 * Math.PI * f * t) * Math.exp(-t / 0.15) +
+      0.15 * Math.sin(6 * Math.PI * f * t) * Math.exp(-t / 0.08);
+    return wert * laut * Math.min(1, t / 0.006) * Math.exp(-t / 0.3);
+  });
+}
+
+const rauschen = zufall(112);
+/** Becken (Ride): metallische Teiltöne und etwas Rauschen, kurz. */
+function becken(startS: number, laut: number) {
+  const teiltoene = [3150, 4423, 5210, 6871, 8120].map((f) => ({ f, phase: rauschen() * 6 }));
+  let tief = 0;
+  schreibe(startS, 0.8, (t) => {
+    let wert = 0;
+    for (const { f, phase } of teiltoene) wert += Math.sin(2 * Math.PI * f * t + phase);
+    const r = rauschen() * 2 - 1;
+    tief += 0.5 * (r - tief);
+    wert = wert / 5 + 0.25 * (r - tief);
+    return wert * laut * 0.12 * Math.min(1, t / 0.001) * Math.exp(-t / 0.18);
+  });
+}
+
+/** Besen auf der kleinen Trommel: weiches, an- und abschwellendes Wischen. */
+function besen(startS: number, laut: number) {
+  const dauer = 0.2;
+  let a = 0;
+  let b = 0;
+  schreibe(startS, dauer, (t) => {
+    const r = rauschen() * 2 - 1;
+    a += 0.3 * (r - a);
+    b += 0.4 * (r - a - b);
+    return b * laut * 0.25 * Math.sin(Math.PI * Math.min(1, t / dauer)) ** 1.5;
+  });
+}
+
+const GRUNDTON: Record<string, number> = {
+  C: 48,
+  D: 50,
+  E: 52,
+  F: 53,
+  G: 55,
+  A: 57,
+  B: 59,
+  Bb: 58,
+};
+const ART: Record<string, number[]> = {
+  maj7: [0, 4, 7, 11],
+  m7: [0, 3, 7, 10],
+  '7': [0, 4, 7, 10],
+  '6': [0, 4, 7, 9],
+};
+/** Jazzige Akkordfarbe: die None (eine Oktave plus Ganzton) über jeden Akkord. */
+const NONE = 14;
+function akkord(name: string): { grund: number; toene: number[] } {
+  const wurzel = name.startsWith('Bb') ? 'Bb' : name[0]!;
+  const grund = GRUNDTON[wurzel]!;
+  return { grund, toene: ART[name.slice(wurzel.length)]!.map((i) => grund + i) };
+}
+
+const rm = zufall(1958);
+AKKORDFOLGE.forEach((name, takt) => {
+  const t0 = takt * 4 * SCHLAG_S;
+  const { grund, toene } = akkord(name);
+  const naechster = akkord(AKKORDFOLGE[(takt + 1) % AKKORDFOLGE.length]!).grund;
+  // Laufender Bass: Grundton, Terz, Quinte, dann ein Halbton zum nächsten Grundton.
+  const lauf = [grund, toene[1]!, toene[2]!, naechster + (rm() < 0.5 ? 1 : -1)];
+  lauf.forEach((note, schlag) => {
+    // Eine Oktave tiefer, aber nicht zu tief.
+    kontrabass(t0 + schlag * SCHLAG_S, note - 12 < 36 ? note : note - 12, 0.75);
+  });
+  // Klavier-Akkorde ohne Grundton auf „eins“ und vorgezogen auf „zwei und“.
+  const griff = [...toene.slice(1), grund + NONE];
+  for (const [versatz, laut] of [
+    [0, 0.13],
+    [1 + SWING, 0.08],
+  ] as const) {
+    griff.forEach((note, n) => {
+      klavier(t0 + versatz * SCHLAG_S + n * 0.015, note + 12, laut, 1.4);
+    });
+  }
+  // Schlagzeug: Becken auf jedem Schlag, auf zwei und vier zusätzlich die geswingte Achtel und
+  // der Besen.
+  for (let schlag = 0; schlag < 4; schlag += 1) {
+    becken(t0 + schlag * SCHLAG_S, 0.22);
+    if (schlag % 2 === 1) {
+      besen(t0 + schlag * SCHLAG_S, 0.3);
+      becken(t0 + (schlag + SWING) * SCHLAG_S, 0.1);
     }
   }
-});
-
-// Sanfter Tiefpass gegen jede Schärfe, zweimal im Kreis, damit auch die Naht gefiltert ist.
-let tief = 0;
-for (let runde = 0; runde < 2; runde += 1) {
-  for (let i = 0; i < musik.length; i += 1) {
-    tief += 0.35 * (musik[i]! - tief);
-    if (runde === 1) musik[i] = tief;
+  // Leise Melodie: in jedem Takt 1 bis 3 Töne aus dem Akkord, eine Oktave höher, geswingt.
+  // Jeder vierte Takt bleibt frei, damit sie atmet.
+  if (takt % 4 === 3) return;
+  const anzahl = 1 + Math.floor(rm() * 2);
+  let platz = Math.floor(rm() * 2);
+  for (let k = 0; k < anzahl && platz < 8; k += 1) {
+    const note = toene[Math.floor(rm() * toene.length)]! + 24;
+    const zeit = Math.floor(platz / 2) + (platz % 2 === 1 ? SWING : 0);
+    klavier(t0 + zeit * SCHLAG_S, note, 0.22, 1.6);
+    platz += 2 + Math.floor(rm() * 3);
   }
-}
+});
+// Bewusst WAV statt MP3: MP3 und AAC hängen Stille an den Anfang, dann hätte die Schleife eine
+// hörbare Lücke.
 writeFileSync(join(ordner, 'musik.wav'), alsWav(musik, MUSIK_RATE, 0.5, false));
 
 console.log(

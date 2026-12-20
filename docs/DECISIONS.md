@@ -1128,3 +1128,9 @@ Format pro Eintrag:
   - **Gesichter:** Alle Figuren schauen normal. Ein anderes Gesicht gibt es nur aus einem Grund: Wer gerade dran ist, schaut nachdenklich; wer in der Auflösung Chips gewinnt, freut sich; wer Chips verliert, schaut traurig. In der Auswahl, in der Vorschau und beim Bauen der Figur lacht niemand.
   - Technik: Die Figur ist eine Liste von Nummern (`src/engine/avatar.ts`), gezeichnet wird sie als SVG in `src/ui/avatare/mensch.ts`. `Avatar` hat dafür die neue Angabe `stimmung` (`normal`, `dran`, `froh`, `traurig`).
 - **Begründung:** Wunsch des Nutzers: statt Tieren menschliche Figuren, die man selbst erstellen und verändern kann, und Gesichter, die nur dann etwas anderes zeigen, wenn jemand dran ist, gewinnt oder verliert.
+
+## 2026-12-20 · Hintergrundmusik „Casino-Lounge“, ruhig
+
+- **Betrifft:** „Ton auch bei Stumm-Schalter, Hintergrundmusik“
+- **Entscheidung:** Die Hintergrundmusik ist jetzt ruhiger Jazz im Stil „Casino-Lounge“: 88 Schläge pro Minute mit Swing, weicher laufender Kontrabass, Klavier-Akkorde mit None, leise Besen und Becken, darüber eine sparsame Klaviermelodie (jeder vierte Takt ohne Melodie). 32 Takte mit zwei Teilen (gut 85 s), nahtlos in Schleife, als WAV (MP3 hätte eine Lücke an der Naht). Lautstärke 14 % statt 22 %, damit sie wirklich im Hintergrund bleibt. Weiterhin rechnerisch erzeugt mit `npm run klaenge`. Ein- und ausschalten wie bisher.
+- **Begründung:** Wunsch des Nutzers nach vier Hörproben: Casino-Lounge, aber echt im Hintergrund, ruhig und mit etwas Jazz.

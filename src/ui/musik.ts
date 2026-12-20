@@ -10,7 +10,7 @@ import { useEinstellung } from '../einstellungen/store';
 import { bereiteAudioVor } from './klang';
 
 /** Leise genug, dass man sich gut unterhalten kann und Klänge darüber hörbar bleiben. */
-export const MUSIK_LAUTSTAERKE = 0.22;
+export const MUSIK_LAUTSTAERKE = 0.14;
 
 let player: AudioPlayer | null = null;
 
