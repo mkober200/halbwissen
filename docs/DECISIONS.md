@@ -937,3 +937,9 @@ Format pro Eintrag:
     - 1. Zielzeit lesen, Chips darauf setzen, dass du am genauesten stoppst. 2. Start tippen, die Uhr verschwindet. 3. Stopp tippen, wenn die Zeit um ist.
     - Chips: Am nächsten dran +150. Wette nur auf dich selbst: richtig doppelt, falsch weg.
 - **Begründung:** Wunsch des Nutzers: Wer auf einen anderen setzt, könnte absichtlich schlecht stoppen.
+
+## 2026-12-20 · Glaubst du mir?: ohne Daumen, direkt abstimmen
+
+- **Betrifft:** „Glaubst du mir?: Zeiten und Sonderfälle“, Eintrag „Neues Spiel „Glaubst du mir?““
+- **Entscheidung:** Der Bildschirm „Auf 3, 2, 1 zeigt ihr gleichzeitig den Daumen“ fällt weg. Der Sprecher sieht schon beim geheimen Festlegen „Lies die Behauptung gleich laut vor. Was sagst du dann?“. Danach kommt sofort der erste Abstimmende: Oben stehen die Behauptung und „Lars sagt: „Stimmt““, darunter „Glaub ich“ oder „Glaub ich nicht“ und der Einsatz (30 s, wie bisher reihum offen).
+- **Begründung:** Wunsch des Nutzers: Der Daumen-Schritt ergab keinen Sinn, weil danach ohnehin jeder eintippt.

@@ -18,7 +18,6 @@ import {
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { WettEinsatz } from '@/partie/ui/WettEinsatz';
 import { Auswahl } from '@/ui/Auswahl';
-import { Avatar } from '@/ui/Avatar';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { useTheme } from '@/ui/theme';
@@ -28,14 +27,12 @@ import { glaubstDuMir, type GlaubstDuMirAktion, type GlaubstDuMirZustand } from 
 type Props = RundenProps<GlaubstDuMirZustand, GlaubstDuMirAktion>;
 
 /**
- * Glaubst du mir? (DECISIONS.md): Der Sprecher entscheidet geheim, was er sagt. Dann zeigen
- * alle auf „3, 2, 1“ den Daumen und tippen danach reihum Wahl und Einsatz ein.
+ * Glaubst du mir? (DECISIONS.md): Der Sprecher entscheidet geheim, was er sagt, liest die
+ * Behauptung vor und sagt es laut. Danach tippen alle anderen reihum Wahl und Einsatz ein.
  */
 export function GlaubstDuMirRunde(props: Props) {
   const { zustand: z, spieler, pausiert, senden } = props;
   const { t } = useTranslation();
-  // Pro Sprecher einmal die Daumen-Ansage, dann die Einsätze.
-  const [daumenBei, setDaumenBei] = useState<number | null>(null);
   const runde = z.runden[z.index];
   const am = glaubstDuMir.schritt(z).offen[0];
   if (!runde) return null;
@@ -55,9 +52,6 @@ export function GlaubstDuMirRunde(props: Props) {
         <Sprechen {...props} wer={am} oben={oben} />
       </Reihum>
     );
-  }
-  if (z.schritt === 'wetten' && daumenBei !== z.index) {
-    return <Daumen {...props} oben={oben} onWeiter={() => setDaumenBei(z.index)} key={z.index} />;
   }
   if (z.schritt === 'wetten' && am) {
     return (
@@ -123,33 +117,6 @@ function Sprechen({ zustand: z, senden, wer, oben }: Props & { wer: SpielerId; o
   );
 }
 
-/** Für alle: Der Sprecher liest vor, alle zeigen gleichzeitig den Daumen. */
-function Daumen({
-  zustand: z,
-  spieler,
-  oben,
-  onWeiter,
-}: Props & { oben: string; onWeiter: () => void }) {
-  const { t } = useTranslation();
-  const runde = z.runden[z.index];
-  if (!runde || z.aussage === null) return null;
-  const sprecher = spielerMitId(spieler, runde.sprecher);
-  const aussage = z.aussage ? t('glaubstDuMir.aussageStimmt') : t('glaubstDuMir.aussageUnsinn');
-  return (
-    <View style={styles.block} testID="daumen">
-      <FrageKopf oben={oben} frage={runde.behauptung.behauptung} />
-      <View style={styles.zeile}>
-        <Avatar wahl={sprecher.avatar} groesse={40} />
-        <Schrift art="textFett" style={styles.flex}>
-          {t('glaubstDuMir.ansage', { name: sprecher.name, aussage })}
-        </Schrift>
-      </View>
-      <Schrift>{t('glaubstDuMir.daumen')}</Schrift>
-      <Knopf titel={t('glaubstDuMir.daumenGezeigt')} onPress={onWeiter} testID="daumen-gezeigt" />
-    </View>
-  );
-}
-
 /** Wahl und Einsatz auf einem Bildschirm (DECISIONS.md). */
 function Wette({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId }) {
   const { t } = useTranslation();
@@ -164,9 +131,15 @@ function Wette({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId })
     glaube === null ? '' : glaube ? t('glaubstDuMir.glaubIch') : t('glaubstDuMir.glaubIchNicht');
   return (
     <View style={styles.block}>
-      {kurz ? null : (
-        <Schrift gedaempft numberOfLines={3}>
-          {runde.behauptung.behauptung}
+      <Schrift gedaempft numberOfLines={kurz ? 2 : 3}>
+        {runde.behauptung.behauptung}
+      </Schrift>
+      {z.aussage === null ? null : (
+        <Schrift art="textFett" testID="glaube-aussage">
+          {t('glaubstDuMir.sagt', {
+            name: sprecher.name,
+            aussage: z.aussage ? t('glaubstDuMir.aussageStimmt') : t('glaubstDuMir.aussageUnsinn'),
+          })}
         </Schrift>
       )}
       <Schrift art="ueberschrift">{t('glaubstDuMir.glaubstDu', { name: sprecher.name })}</Schrift>
@@ -184,7 +157,7 @@ function Wette({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId })
         testID="glaube"
       />
       <Schrift art="klein" gedaempft>
-        {glaube === null ? t('glaubstDuMir.erstWahl') : t('glaubstDuMir.wieDeinDaumen')}
+        {glaube === null ? t('glaubstDuMir.erstWahl') : t('siegerwette.regel')}
       </Schrift>
       <WettEinsatz
         titel={t('siegerwette.wieViel')}

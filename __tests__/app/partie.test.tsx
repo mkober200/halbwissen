@@ -98,7 +98,8 @@ async function schritt(): Promise<void> {
     case 'glaubstDuMir':
       if (name === 'sprechen') return druecke('sage-unsinn');
       if (name === 'wetten') {
-        if (screen.queryByTestId('daumen-gezeigt')) return druecke('daumen-gezeigt');
+        // Kein Daumen-Bildschirm mehr: direkt abstimmen.
+        expect(screen.queryByTestId('daumen')).toBeNull();
         await fireEvent.press(screen.getByLabelText('Glaub ich'));
         return druecke('glaube-abgeben');
       }
