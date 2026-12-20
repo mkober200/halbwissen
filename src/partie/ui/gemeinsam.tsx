@@ -3,6 +3,7 @@ import { type ReactNode, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
+import { jokerTimer } from '@/engine/joker';
 import type { BasisAktion } from '@/engine/minispiel';
 import type { Spieler, SpielerId } from '@/engine/typen';
 import { Avatar } from '@/ui/Avatar';
@@ -13,6 +14,7 @@ import { Timer } from '@/ui/Timer';
 import { abstand, bewegung, radius, TIPPFLAECHE_MIN } from '@/ui/tokens';
 import { Weitergabe } from '@/ui/Weitergabe';
 import { formatiereZahl } from '@/ui/zahlen';
+import { useJokerWirkung } from './JokerKontext';
 
 /** Kleine Handys (z. B. iPhone SE): dort rückt alles noch enger, damit nichts scrollt. */
 export function useKurzerBildschirm(): boolean {
@@ -59,6 +61,9 @@ export function Reihum({
   const { t } = useTranslation();
   const kurz = useKurzerBildschirm();
   const [aufgedeckt, setAufgedeckt] = useState(!geheim);
+  // Joker „Zeit halbieren“: dieser Spieler hat in der Runde nur die halbe Zeit (SPEC 8).
+  const { halbiert } = useJokerWirkung();
+  const dauerMs = jokerTimer(timerMs, spieler.id, halbiert);
 
   if (!aufgedeckt) {
     return (
@@ -78,10 +83,10 @@ export function Reihum({
         <Schrift art="ueberschrift" style={styles.flex} numberOfLines={2}>
           {t('partie.istDran', { name: spieler.name })}
         </Schrift>
-        {timerMs !== null ? (
+        {dauerMs !== null ? (
           <Timer
             key={timerSchluessel}
-            dauerMs={timerMs}
+            dauerMs={dauerMs}
             laeuft={!pausiert}
             onAbgelaufen={onZeitAbgelaufen}
             groesse={kurz ? 48 : 56}
@@ -127,10 +132,24 @@ export function EinsatzKopf({ titel, chips }: { titel: string; chips: number }) 
   );
 }
 
-/** Chip-Veränderung mit Vorzeichen, grün oder rot. Nie nur über die Farbe (SPEC 16.2). */
-export function ChipDelta({ betrag, testID }: { betrag: number; testID?: string }) {
+/**
+ * Chip-Veränderung mit Vorzeichen, grün oder rot. Nie nur über die Farbe (SPEC 16.2).
+ * Mit `spieler`: Hat er „Doppelter Einsatz“ gespielt, steht der doppelte Betrag da (SPEC 8).
+ */
+export function ChipDelta({
+  betrag: roh,
+  spieler,
+  testID,
+}: {
+  betrag: number;
+  spieler?: SpielerId;
+  testID?: string;
+}) {
   const { t } = useTranslation();
   const { farben } = useTheme();
+  const { doppelt } = useJokerWirkung();
+  const verdoppelt = spieler !== undefined && doppelt.has(spieler) && roh !== 0;
+  const betrag = verdoppelt ? roh * 2 : roh;
   if (betrag === 0) {
     return (
       <Schrift art="textFett" gedaempft testID={testID}>
@@ -138,7 +157,8 @@ export function ChipDelta({ betrag, testID }: { betrag: number; testID?: string 
       </Schrift>
     );
   }
-  const text = betrag > 0 ? `+${formatiereZahl(betrag)}` : formatiereZahl(betrag);
+  const zahl = betrag > 0 ? `+${formatiereZahl(betrag)}` : formatiereZahl(betrag);
+  const text = verdoppelt ? t('joker.doppelt', { betrag: zahl }) : zahl;
   return (
     <Schrift
       art="textFett"

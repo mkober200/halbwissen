@@ -1,0 +1,400 @@
+import { MINISPIELE } from '../games';
+import { fachgebiet } from '../games/fachgebiet/logic';
+import type { FachgebietThema } from '../games/fachgebiet/inhalt';
+import { schaetzWette } from '../games/schaetzWette/logic';
+import type { SchaetzFrage } from '../games/schaetzWette/inhalt';
+import {
+  doppelterEinsatz,
+  halbierteZeit,
+  JOKER_TYPEN,
+  jokerTimer,
+  type JokerTyp,
+  klauPaare,
+  mitGeklautem,
+  nochZiehen,
+  teileHaendeAus,
+  verdopple,
+} from './joker';
+import {
+  aktuellerPlan,
+  jokerFensterOffen,
+  jokerSperre,
+  jokerZiele,
+  neuePartie,
+  oeffentlicherZustand,
+  type PartieAktion,
+  type PartieZustand,
+  reducePartie,
+  vetoKandidaten,
+} from './partie';
+import { testInhalte } from './simulation';
+import { ok, spielerListe, spieleRunde } from './testhilfen';
+import type { Laenge, Modus, NeuerSpieler, SpielId } from './typen';
+import { Zufall } from './zufall';
+
+const neu = (anzahl: number): NeuerSpieler[] =>
+  Array.from({ length: anzahl }, (_, i) => ({
+    id: `s${i + 1}`,
+    name: `Spieler ${i + 1}`,
+    avatar: null,
+  }));
+
+function partie(
+  anzahl = 4,
+  laenge: Laenge = 'kurz',
+  seed = 1,
+  modus: Modus = 'einHandy',
+  joker = true,
+): PartieZustand {
+  return ok(
+    neuePartie({ modus, laenge, spieler: neu(anzahl), seed, inhalte: testInhalte(), joker }),
+  );
+}
+
+const tu = (z: PartieZustand, ...aktionen: PartieAktion[]) =>
+  aktionen.reduce((stand, aktion) => ok(reducePartie(stand, aktion)), z);
+
+/** Gibt Spieler s1 die gewünschte Karte, damit Tests nicht vom Austeilen abhängen. */
+function mitKarte(z: PartieZustand, typ: JokerTyp, id = 's1'): PartieZustand {
+  return {
+    ...z,
+    joker: { ...z.joker, karten: { ...z.joker.karten, [id]: { typ, benutzt: false } } },
+  };
+}
+
+/** Setzt das Spiel der aktuellen Runde fest (mit Inhalt aus der Reserve oder dem Plan). */
+function mitSpiel(z: PartieZustand, id: SpielId): PartieZustand {
+  const alle = [...z.plan, ...z.reserve];
+  const eintrag = alle.find((p) => p.id === id)!;
+  const alt = z.plan[z.rundeIndex]!;
+  return {
+    ...z,
+    plan: z.plan.map((p, i) => (i === z.rundeIndex ? eintrag : p.id === id ? alt : p)),
+    reserve: z.reserve.map((r) => (r.id === id ? alt : r)),
+  };
+}
+
+describe('Joker austeilen (SPEC 8)', () => {
+  it('legt jedem Spieler alle vier Joker verdeckt und gemischt vor', () => {
+    const haende = teileHaendeAus(['a', 'b', 'c'], 7);
+    for (const hand of Object.values(haende))
+      expect([...hand].sort()).toEqual([...JOKER_TYPEN].sort());
+    expect(haende).toEqual(teileHaendeAus(['a', 'b', 'c'], 7));
+  });
+
+  it('gibt jedem die Karte, die er antippt, und nur einmal', () => {
+    let z = partie();
+    expect(z.joker.karten).toEqual({});
+    expect(nochZiehen(z.joker, ['s1', 's2', 's3', 's4'])).toEqual(['s1', 's2', 's3', 's4']);
+    const typ = z.joker.haende['s2']![2]!;
+    z = tu(z, { typ: 'jokerZiehen', spieler: 's2', index: 2 });
+    expect(z.joker.karten['s2']).toEqual({ typ, benutzt: false });
+    expect(reducePartie(z, { typ: 'jokerZiehen', spieler: 's2', index: 1 })).toEqual({
+      ok: false,
+      grund: 'nicht-offen',
+    });
+    expect(reducePartie(z, { typ: 'jokerZiehen', spieler: 's1', index: 4 }).ok).toBe(false);
+    expect(nochZiehen(z.joker, ['s1', 's2', 's3', 's4'])).toEqual(['s1', 's3', 's4']);
+  });
+
+  it('gibt bei „Los geht’s“ allen ohne Joker die erste verdeckte Karte', () => {
+    const z = tu(partie(), { typ: 'losGehts' });
+    for (const id of ['s1', 's2', 's3', 's4'])
+      expect(z.joker.karten[id]?.typ).toBe(z.joker.haende[id]![0]);
+  });
+
+  it('teilt mit gleichem Seed gleich aus und ändert sonst nichts an der Partie', () => {
+    expect(partie(5, 'normal', 3).joker).toEqual(partie(5, 'normal', 3).joker);
+    const ohne = partie(5, 'normal', 3, 'einHandy', false);
+    const mit = partie(5, 'normal', 3);
+    expect(mit.plan).toEqual(ohne.plan);
+    expect(mit.zufall).toBe(ohne.zufall);
+  });
+
+  it('hat mit der Hausregel „Joker aus“ keine Karten und kein Joker-Fenster', () => {
+    const z = partie(4, 'kurz', 1, 'einHandy', false);
+    expect(z.joker.karten).toEqual({});
+    expect(z.joker.haende).toEqual({});
+    expect(jokerFensterOffen(z)).toBe(false);
+    expect(reducePartie(z, { typ: 'jokerZiehen', spieler: 's1', index: 0 }).ok).toBe(false);
+    expect(reducePartie(z, { typ: 'joker', spieler: 's1' })).toEqual({
+      ok: false,
+      grund: 'kein-joker-fenster',
+    });
+  });
+
+  it('merkt sich, dass die Erklärung gezeigt wurde', () => {
+    const z = partie();
+    expect(z.joker.vorgestellt).toBe(false);
+    expect(tu(z, { typ: 'jokerVorgestellt' }).joker.vorgestellt).toBe(true);
+    expect(tu(z, { typ: 'losGehts' }).joker.vorgestellt).toBe(true);
+  });
+
+  it('gibt Spielern, die später dazukommen, beim Einstieg eine Karte', () => {
+    const z = tu(partie(), {
+      typ: 'spielerHinzufuegen',
+      spieler: { id: 'neu', name: 'Neu', avatar: null },
+    });
+    expect(z.joker.karten['neu']).toBeUndefined();
+    const danach = tu(z, { typ: 'losGehts' });
+    expect(danach.joker.karten['neu']).toMatchObject({ benutzt: false });
+  });
+});
+
+describe('Joker-Fenster (SPEC 4.4, 8)', () => {
+  it('ist nur auf der Spielkarte offen, nicht in der Pause und nie vor dem Finale', () => {
+    const z = partie();
+    expect(jokerFensterOffen(z)).toBe(true);
+    expect(jokerFensterOffen(tu(z, { typ: 'pause' }))).toBe(false);
+    expect(jokerFensterOffen(tu(z, { typ: 'losGehts' }))).toBe(false);
+    const vorFinale = { ...z, rundeIndex: z.plan.length - 1 };
+    expect(aktuellerPlan(vorFinale)?.id).toBe('finale');
+    expect(jokerFensterOffen(vorFinale)).toBe(false);
+    expect(jokerSperre(mitKarte(vorFinale, 'doppelterEinsatz'), 's1')).toBe('kein-joker-fenster');
+  });
+
+  it('lässt jeden Joker nur einmal pro Partie zu', () => {
+    const z = tu(mitKarte(partie(), 'doppelterEinsatz'), { typ: 'joker', spieler: 's1' });
+    expect(z.joker.karten['s1']?.benutzt).toBe(true);
+    expect(reducePartie(z, { typ: 'joker', spieler: 's1' })).toEqual({
+      ok: false,
+      grund: 'joker-benutzt',
+    });
+  });
+
+  it('vergisst die eingesetzten Joker, sobald die nächste Runde angesagt wird', () => {
+    let z = tu(mitKarte(partie(), 'doppelterEinsatz'), { typ: 'joker', spieler: 's1' });
+    z = tu(z, { typ: 'losGehts' });
+    expect(z.joker.runde).toHaveLength(1);
+    z = { ...z, phase: 'zwischenstand' };
+    z = tu(z, { typ: 'weiter' });
+    expect(z.joker.runde).toEqual([]);
+    expect(z.joker.karten['s1']?.benutzt).toBe(true);
+  });
+
+  it('verlangt bei Zeit halbieren und Antwort klauen einen Gegner, sonst keinen', () => {
+    const z = mitSpiel(mitKarte(partie(), 'zeitHalbieren'), 'schaetzWette');
+    expect(reducePartie(z, { typ: 'joker', spieler: 's1' }).ok).toBe(false);
+    expect(reducePartie(z, { typ: 'joker', spieler: 's1', ziel: 's1' }).ok).toBe(false);
+    expect(reducePartie(z, { typ: 'joker', spieler: 's1', ziel: 'xx' }).ok).toBe(false);
+    expect(reducePartie(z, { typ: 'joker', spieler: 's1', ziel: 's2' }).ok).toBe(true);
+    const doppelt = mitKarte(partie(), 'doppelterEinsatz');
+    expect(reducePartie(doppelt, { typ: 'joker', spieler: 's1', ziel: 's2' })).toEqual({
+      ok: false,
+      grund: 'ziel-ungueltig',
+    });
+  });
+});
+
+describe('Zeit halbieren', () => {
+  it('halbiert die Eingabe-Timer des Gegners in dieser Runde', () => {
+    let z = mitKarte(partie(), 'zeitHalbieren');
+    z = tu(z, { typ: 'joker', spieler: 's1', ziel: 's2' });
+    const halbiert = halbierteZeit(z.joker);
+    expect([...halbiert]).toEqual(['s2']);
+    expect(jokerTimer(30_000, 's2', halbiert)).toBe(15_000);
+    expect(jokerTimer(15_000, 's2', halbiert)).toBe(8_000);
+    expect(jokerTimer(30_000, 's3', halbiert)).toBe(30_000);
+    expect(jokerTimer(null, 's2', halbiert)).toBeNull();
+  });
+
+  it('wirkt nicht doppelt auf denselben Gegner', () => {
+    let z = mitKarte(mitKarte(partie(), 'zeitHalbieren'), 'zeitHalbieren', 's3');
+    z = tu(z, { typ: 'joker', spieler: 's1', ziel: 's2' });
+    expect(jokerZiele(z, 's3')).toEqual(['s1', 's4']);
+    expect(reducePartie(z, { typ: 'joker', spieler: 's3', ziel: 's2' }).ok).toBe(false);
+  });
+});
+
+describe('Doppelter Einsatz', () => {
+  it('verdoppelt Gewinne und Verluste nur für den, der ihn einsetzt', () => {
+    expect(verdopple({ a: 150, b: -50, c: 30 }, new Set(['a', 'b']))).toEqual({
+      a: 300,
+      b: -100,
+      c: 30,
+    });
+    expect(verdopple(undefined, new Set(['a']))).toBeUndefined();
+  });
+
+  it('zählt in der Partie doppelt und merkt den Zusatzgewinn für den Award', () => {
+    let z = mitSpiel(mitKarte(partie(), 'doppelterEinsatz'), 'schaetzWette');
+    z = tu(z, { typ: 'joker', spieler: 's1' }, { typ: 'losGehts' });
+    expect([...doppelterEinsatz(z.joker)]).toEqual(['s1']);
+    const runde = (aktion: { typ: string; [k: string]: unknown }): PartieAktion => ({
+      typ: 'runde',
+      aktion,
+    });
+    // s1 setzt 100 auf sich und schätzt genau: +150 Bonus, +100 Wette, doppelt = +500.
+    const antwort = (z.runde!.zustand as { fragen: SchaetzFrage[] }).fragen[0]!.antwort;
+    z = tu(
+      z,
+      runde({ typ: 'wette', spieler: 's1', auf: 's1', einsatz: 100 }),
+      runde({ typ: 'schaetzung', spieler: 's1', wert: antwort }),
+    );
+    for (const id of ['s2', 's3', 's4']) {
+      z = tu(
+        z,
+        runde({ typ: 'wette', spieler: id, auf: null, einsatz: 0 }),
+        runde({ typ: 'schaetzung', spieler: id, wert: antwort + 1000 }),
+      );
+    }
+    expect(z.spieler.find((s) => s.id === 's1')?.chips).toBe(1500);
+    expect(z.spieler.find((s) => s.id === 's2')?.chips).toBe(1000);
+    expect(z.statistik['s1']?.['jokerGewinn']).toBe(250);
+  });
+});
+
+describe('Antwort klauen', () => {
+  it('ist nur in Schätz & Wette und Fachgebiet erlaubt (DECISIONS.md)', () => {
+    const erlaubt = Object.values(MINISPIELE)
+      .filter((s) => s.antwortKlauen)
+      .map((s) => s.id)
+      .sort();
+    expect(erlaubt).toEqual(['fachgebiet', 'schaetzWette']);
+    const z = mitKarte(partie(), 'antwortKlauen');
+    expect(jokerSperre(mitSpiel(z, 'schaetzWette'), 's1')).toBeNull();
+    expect(jokerSperre(mitSpiel(z, 'fachgebiet'), 's1')).toBeNull();
+    expect(jokerSperre(mitSpiel(z, 'werVonUns'), 's1')).toBe('joker-nicht-hier');
+  });
+
+  it('übernimmt die ursprüngliche Eingabe des Gegners, auch beim gegenseitigen Klauen', () => {
+    const hat = (w: number | null | undefined) => typeof w === 'number';
+    expect(mitGeklautem({ a: 1, b: 2, c: 3 }, { a: 'b', b: 'a' }, hat)).toEqual({
+      a: 2,
+      b: 1,
+      c: 3,
+    });
+    // Ohne Eingabe des Gegners bleibt die eigene.
+    expect(mitGeklautem({ a: 1, b: null }, { a: 'b' }, hat)).toEqual({ a: 1, b: null });
+    expect(mitGeklautem({ a: 1 }, { a: 'weg' }, hat)).toEqual({ a: 1 });
+  });
+
+  it('gibt der Runde die Paare mit, wenn sie startet', () => {
+    let z = mitSpiel(mitKarte(partie(), 'antwortKlauen'), 'schaetzWette');
+    z = tu(z, { typ: 'joker', spieler: 's1', ziel: 's2' }, { typ: 'losGehts' });
+    expect(klauPaare(z.joker)).toEqual({ s1: 's2' });
+    expect((z.runde!.zustand as { klauen?: object }).klauen).toEqual({ s1: 's2' });
+  });
+
+  it('Schätz & Wette: der Dieb wertet mit der Schätzung des Gegners', () => {
+    const frage = {
+      id: 'sw-1',
+      frage: 'Wie viele?',
+      antwort: 100,
+      einheit: 'Stück',
+    } as SchaetzFrage;
+    const spieler = spielerListe(3);
+    const start = schaetzWette.start(
+      { spieler, modus: 'einHandy', klauen: { s1: 's2' } },
+      [frage],
+      new Zufall(1),
+    );
+    const zug = (s: string, wert: number) => [
+      { typ: 'wette' as const, spieler: s, auf: null, einsatz: 0 },
+      { typ: 'schaetzung' as const, spieler: s, wert },
+    ];
+    const { zustand, chips } = spieleRunde(schaetzWette, start, spieler, [
+      ...zug('s1', 5),
+      ...zug('s2', 99),
+      ...zug('s3', 150),
+    ]);
+    const ergebnis = zustand.ergebnisse[0]!;
+    expect(ergebnis.schaetzungen['s1']).toBe(99);
+    expect(ergebnis.geklaut).toEqual({ s1: 's2' });
+    expect(ergebnis.gewinner.sort()).toEqual(['s1', 's2']);
+    expect(chips).toEqual({ s1: 150, s2: 150 });
+  });
+
+  it('Fachgebiet: der Dieb übernimmt alle Antworten samt Zeit', () => {
+    const thema = {
+      id: 'fg-1',
+      thema: 'Test',
+      fragen: [0, 1, 2].map((richtig) => ({
+        frage: 'Welche?',
+        optionen: ['A', 'B', 'C', 'D'],
+        richtig,
+      })),
+    } as unknown as FachgebietThema;
+    const spieler = spielerListe(3);
+    const start = fachgebiet.start(
+      { spieler, modus: 'einHandy', klauen: { s3: 's1' } },
+      [thema],
+      new Zufall(1),
+    );
+    const zug = (s: string, wahlen: number[], zeitMs: number) => [
+      { typ: 'wette' as const, spieler: s, auf: null, einsatz: 0 },
+      ...wahlen.map((wahl) => ({ typ: 'antwort' as const, spieler: s, wahl, zeitMs })),
+    ];
+    const { zustand } = spieleRunde(fachgebiet, start, spieler, [
+      ...zug('s1', [0, 1, 2], 1000),
+      ...zug('s2', [0, 1, 3], 500),
+      ...zug('s3', [3, 3, 3], 100),
+    ]);
+    const e = zustand.ergebnis!;
+    expect(e.treffer).toEqual({ s1: 3, s2: 2, s3: 3 });
+    expect(e.zeitMs['s3']).toBe(3000);
+    expect(e.geklaut).toEqual({ s3: 's1' });
+    expect(e.beste.sort()).toEqual(['s1', 's3']);
+  });
+});
+
+describe('Veto', () => {
+  it('ersetzt das angesagte Spiel durch eines aus der Reserve', () => {
+    const z = mitKarte(partie(6, 'kurz', 4), 'veto');
+    const alt = aktuellerPlan(z)!.id;
+    const kandidaten = vetoKandidaten(z);
+    expect(kandidaten.length).toBeGreaterThan(0);
+    const danach = tu(z, { typ: 'joker', spieler: 's1' });
+    const neuId = aktuellerPlan(danach)!.id;
+    expect(neuId).not.toBe(alt);
+    expect(kandidaten).toContain(neuId);
+    expect(danach.reserve.map((r) => r.id)).toContain(alt);
+    expect(danach.reserve.map((r) => r.id)).not.toContain(neuId);
+    expect(danach.joker.runde[0]).toMatchObject({ typ: 'veto', vorher: alt, nachher: neuId });
+    // Kein Spiel kommt doppelt vor (SPEC 4.3 Punkt 5).
+    const ids = danach.plan.map((p) => p.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('erlaubt höchstens ein Veto pro Runde', () => {
+    let z = mitKarte(mitKarte(partie(6, 'kurz', 4), 'veto'), 'veto', 's2');
+    z = tu(z, { typ: 'joker', spieler: 's1' });
+    expect(jokerSperre(z, 's2')).toBe('schon-veto');
+  });
+
+  it('geht nicht, wenn kein anderes Spiel übrig ist', () => {
+    const z = mitKarte(partie(4, 'normal'), 'veto');
+    expect(z.reserve).toEqual([]);
+    expect(jokerSperre(z, 's1')).toBe('kein-ersatz');
+  });
+
+  it('gibt „Antwort klauen“ zurück, wenn das neue Spiel es nicht erlaubt', () => {
+    let z = mitKarte(mitKarte(partie(6, 'kurz', 4), 'antwortKlauen'), 'veto', 's2');
+    z = mitSpiel(z, 'schaetzWette');
+    // Nur Spiele ohne Klauen in der Reserve lassen.
+    z = { ...z, reserve: z.reserve.filter((r) => r.id !== 'fachgebiet') };
+    z = { ...z, plan: z.plan.filter((p) => p.id !== 'fachgebiet') };
+    z = tu(z, { typ: 'joker', spieler: 's1', ziel: 's3' }, { typ: 'joker', spieler: 's2' });
+    expect(z.joker.karten['s1']).toEqual({ typ: 'antwortKlauen', benutzt: false });
+    expect(z.joker.runde.map((e) => e.typ)).toEqual(['veto']);
+  });
+});
+
+describe('Sichtbarkeit (SPEC 8)', () => {
+  it('zeigt im Ein-Handy-Modus alle Karten offen', () => {
+    const z = tu(partie(), { typ: 'jokerZiehen', spieler: 's1', index: 0 });
+    expect(oeffentlicherZustand(z).joker.karten).toEqual(z.joker.karten);
+    // Die noch verdeckten Karten sieht niemand.
+    expect(oeffentlicherZustand(z).joker.haende).toEqual({});
+  });
+
+  it('verdeckt in der Lobby unbenutzte Karten und zeigt eingesetzte', () => {
+    let z = mitKarte(partie(4, 'kurz', 1, 'lobby'), 'doppelterEinsatz');
+    z = tu(z, { typ: 'jokerZiehen', spieler: 's2', index: 0 }, { typ: 'joker', spieler: 's1' });
+    const karten = oeffentlicherZustand(z).joker.karten;
+    expect(oeffentlicherZustand(z).joker.haende).toEqual({});
+    expect(karten['s1']).toEqual({ typ: 'doppelterEinsatz', benutzt: true });
+    expect(karten['s2']).toEqual({ benutzt: false });
+    expect(JSON.stringify(oeffentlicherZustand(z))).not.toContain('reserve');
+  });
+});

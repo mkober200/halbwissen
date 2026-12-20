@@ -3,6 +3,7 @@
  * Bots machen meist gültige, manchmal ungültige Eingaben, lassen Timer ablaufen und nutzen das
  * Host-Menü. Geprüft wird nach jedem Schritt, dass nichts hängt und alle Regeln halten.
  */
+import { nochZiehen } from './joker';
 import { stechenZufallsAktion } from './stechen';
 import {
   chipsVon,
@@ -12,6 +13,7 @@ import {
   type PartieAktion,
   type PartieZustand,
   reducePartie,
+  jokerZiele,
   rundenlogik,
 } from './partie';
 import { SPIELER_MAX, SPIELER_MIN } from './scoring';
@@ -126,6 +128,15 @@ export function pruefeRegeln(z: PartieZustand): string[] {
   }
   if (alleSchluessel(oeffentlicherZustand(z)).has('stechenFragen'))
     fehler.push('Stechen-Fragen öffentlich');
+  // Joker: nie im Finale, jeder höchstens einen pro Runde, eingesetzte sind verbraucht.
+  if (z.runde?.id === 'finale' && z.joker.runde.length > 0) fehler.push('Joker im Finale');
+  const einsetzer = z.joker.runde.map((e) => e.spieler);
+  if (new Set(einsetzer).size !== einsetzer.length) fehler.push('Joker doppelt eingesetzt');
+  for (const e of z.joker.runde) {
+    if (!z.joker.karten[e.spieler]?.benutzt && z.spieler.some((s) => s.id === e.spieler))
+      fehler.push(`Joker nicht verbraucht: ${e.spieler}`);
+  }
+  if (z.joker.runde.filter((e) => e.typ === 'veto').length > 1) fehler.push('Zwei Vetos');
   return fehler;
 }
 
@@ -140,8 +151,23 @@ function waehleAktion(z: PartieZustand, zufall: Zufall, naechsteId: () => string
   }
   if (wurf < 0.0215) return { typ: 'beenden' };
   switch (z.phase) {
-    case 'spielkarte':
+    case 'spielkarte': {
+      // Joker: erst die Erklärung, dann ziehen, manchmal einsetzen (SPEC 8).
+      const ziehen = nochZiehen(
+        z.joker,
+        z.spieler.map((s) => s.id),
+      )[0];
+      if (!z.joker.vorgestellt && wurf < 0.6) return { typ: 'jokerVorgestellt' };
+      if (ziehen && wurf < 0.6)
+        return { typ: 'jokerZiehen', spieler: ziehen, index: zufall.ganz(5) };
+      if (wurf < 0.35) {
+        const spieler = zufall.waehle(z.spieler).id;
+        const ziele = jokerZiele(z, spieler);
+        const ziel = ziele.length > 0 && wurf < 0.3 ? zufall.waehle(ziele) : undefined;
+        return { typ: 'joker', spieler, ...(ziel ? { ziel } : {}) };
+      }
       return { typ: 'losGehts' };
+    }
     case 'zwischenstand':
       return { typ: 'weiter' };
     case 'stechen':

@@ -3,12 +3,24 @@
  * Gleiche Logik für Ein Handy und Lobby; nur der Transport unterscheidet sich.
  *
  * Phasen: Spielkarte → Spiel → Zwischenstand → … → Finale → (Stechen) → Endstand.
- * Das Joker-Fenster kommt in Phase 7 dazu.
+ * Das Joker-Fenster (SPEC 4.4, 8) ist die Spielkarte: Dort setzen Spieler ihre Joker ein.
  */
 import { type BeliebigesMinispiel, MINISPIELE, SPIEL_IDS } from '../games';
 import { finale } from '../games/finale/logic';
 import type { SchaetzFrage } from '../games/schaetzWette/inhalt';
 import { type Verlauf, waehleSpiele } from './auswahl';
+import {
+  doppelterEinsatz,
+  JOKER_MIT_ZIEL,
+  type JokerEinsatz,
+  type JokerZustand,
+  klauPaare,
+  neueKarte,
+  neuerJokerZustand,
+  nochZiehen,
+  verdopple,
+  ziehe,
+} from './joker';
 import type { AktionsKontext, Rundenlogik, Schritt, Statistik } from './minispiel';
 import { type Platz, rangliste, stechenNoetig } from './rangliste';
 import {
@@ -78,11 +90,21 @@ export type PartieZustand = {
   endstand: Platz[] | null;
   /** Gesammelte Werte für die Awards (Phase 7). */
   statistik: Record<SpielerId, Record<string, number>>;
+  /** Joker der Spieler und die in dieser Runde eingesetzten (SPEC 8). */
+  joker: JokerZustand;
+  /** Spiele mit Inhalt, die nicht im Plan sind: daraus zieht das Veto (SPEC 8). */
+  reserve: RundenPlan[];
 };
 
 export type PartieAktion =
   /** Von der Spielkarte ins Spiel („Los geht's“ oder Banner abgelaufen). */
   | { typ: 'losGehts' }
+  /** Joker einsetzen, im Joker-Fenster auf der Spielkarte (SPEC 8). */
+  | { typ: 'joker'; spieler: SpielerId; ziel?: SpielerId }
+  /** Die Erklärung der Joker zu Beginn wurde gezeigt (DECISIONS.md „Joker“). */
+  | { typ: 'jokerVorgestellt' }
+  /** Ein Spieler zieht eine der vier verdeckten Karten (0–3) als seinen Joker. */
+  | { typ: 'jokerZiehen'; spieler: SpielerId; index: number }
   /** Eine Aktion im laufenden Minispiel oder Finale. */
   | { typ: 'runde'; aktion: { typ: string } }
   /** Vom Zwischenstand zur nächsten Runde. */
@@ -112,6 +134,8 @@ export type PartieEinrichtung = {
   seed: number;
   verlauf?: Verlauf;
   inhalte: InhaltsQuelle;
+  /** Hausregel „Joker an/aus“ (SPEC 8); ohne Angabe an. */
+  joker?: boolean;
 };
 
 /** Fragen, die für ein Stechen bereitliegen. */
@@ -174,6 +198,9 @@ export function neuePartie(e: PartieEinrichtung): Ergebnis<PartieZustand> {
     zufall,
   );
   const plan: RundenPlan[] = spiele.map((id) => ({ id, inhalte: inhalteFuer.get(id) ?? [] }));
+  const reserve: RundenPlan[] = [...inhalteFuer.entries()]
+    .filter(([id]) => !spiele.includes(id))
+    .map(([id, inhalte]) => ({ id, inhalte }));
   const finaleInhalt = e.inhalte('finale', 1, benutzt, zufall);
   if (finaleInhalt.length > 0) plan.push({ id: 'finale', inhalte: finaleInhalt });
   const stechenFragen = e.inhalte('stechen', STECHEN_FRAGEN, benutzt, zufall) as SchaetzFrage[];
@@ -202,6 +229,12 @@ export function neuePartie(e: PartieEinrichtung): Ergebnis<PartieZustand> {
     stechen: null,
     endstand: null,
     statistik: {},
+    joker: neuerJokerZustand(
+      spieler.map((s) => s.id),
+      e.seed,
+      e.joker ?? true,
+    ),
+    reserve,
   });
 }
 
@@ -294,9 +327,20 @@ function rundeBeendet(z: PartieZustand): PartieZustand {
 function nachRundenschritt(
   z: PartieZustand,
   runde: LaufendeRunde,
-  chips: ChipAenderung | undefined,
+  roh: ChipAenderung | undefined,
 ): PartieZustand {
-  const neu = { ...z, runde, spieler: wendeChipsAn(z.spieler, chips) };
+  // Doppelter Einsatz: Gewinne und Verluste dieser Runde zählen doppelt (SPEC 8).
+  const doppelt = doppelterEinsatz(z.joker);
+  const chips = verdopple(roh, doppelt);
+  let statistik = z.statistik;
+  if (roh && doppelt.size > 0) {
+    const extra: Record<SpielerId, Record<string, number>> = {};
+    for (const id of doppelt) {
+      if (roh[id]) extra[id] = { jokerGewinn: roh[id] };
+    }
+    statistik = fuegeStatistikHinzu(statistik, extra);
+  }
+  const neu = { ...z, runde, statistik, spieler: wendeChipsAn(z.spieler, chips) };
   return rundenlogik(runde.id).fertig(runde.zustand) ? rundeBeendet(neu) : neu;
 }
 
@@ -321,7 +365,17 @@ function starteRunde(z: PartieZustand): PartieZustand {
     plan.id === 'finale'
       ? plan.inhalte
       : plan.inhalte.slice(0, MINISPIELE[plan.id].inhaltsbedarf(spieler.length, z.modus));
-  const zustand = logik.start({ spieler, modus: z.modus }, inhalte, zufall);
+  // Antwort klauen nur, wo das Spiel es erlaubt (SPEC 8).
+  const klauen =
+    plan.id !== 'finale' && MINISPIELE[plan.id].antwortKlauen ? klauPaare(z.joker) : {};
+  const zustand = logik.start(
+    { spieler, modus: z.modus, ...(Object.keys(klauen).length > 0 ? { klauen } : {}) },
+    inhalte,
+    zufall,
+  );
+  // Wer dazukommt, bekommt auch eine Joker-Karte (DECISIONS.md „Joker“).
+  const karten = { ...z.joker.karten };
+  if (z.joker.an) for (const s of nachruecker) karten[s.id] = neueKarte(z.zufall, s.id);
   const runde: LaufendeRunde = { id: plan.id, zustand };
   const neu: PartieZustand = {
     ...z,
@@ -334,16 +388,155 @@ function starteRunde(z: PartieZustand): PartieZustand {
     rettungsring,
     phase: 'spiel',
     runde,
+    joker: { ...z.joker, karten },
   };
   return logik.fertig(zustand) ? rundeBeendet(neu) : neu;
 }
 
+/** Ist gerade das Joker-Fenster offen (SPEC 4.4)? Auf der Spielkarte, nie vor dem Finale. */
+export function jokerFensterOffen(z: PartieZustand): boolean {
+  const plan = aktuellerPlan(z);
+  return z.joker.an && z.phase === 'spielkarte' && !z.pausiert && !!plan && plan.id !== 'finale';
+}
+
+/**
+ * Warum dieser Spieler seinen Joker jetzt nicht einsetzen kann; null, wenn er es kann.
+ * Das Ziel prüft `pruefeJokerZiel`.
+ */
+export function jokerSperre(z: PartieZustand, spieler: SpielerId): string | null {
+  if (!jokerFensterOffen(z)) return 'kein-joker-fenster';
+  if (!z.spieler.some((s) => s.id === spieler)) return 'unbekannter-spieler';
+  const karte = z.joker.karten[spieler];
+  if (!karte) return 'kein-joker';
+  if (karte.benutzt) return 'joker-benutzt';
+  const plan = aktuellerPlan(z)!;
+  switch (karte.typ) {
+    case 'antwortKlauen':
+      return plan.id !== 'finale' && MINISPIELE[plan.id].antwortKlauen ? null : 'joker-nicht-hier';
+    case 'veto':
+      if (z.joker.runde.some((e) => e.typ === 'veto')) return 'schon-veto';
+      return vetoKandidaten(z).length > 0 ? null : 'kein-ersatz';
+    case 'zeitHalbieren':
+      return jokerZiele(z, spieler).length > 0 ? null : 'kein-ziel';
+    default:
+      return null;
+  }
+}
+
+/** Gegner, die man mit diesem Joker wählen kann (leer bei Jokern ohne Ziel). */
+export function jokerZiele(z: PartieZustand, spieler: SpielerId): SpielerId[] {
+  const karte = z.joker.karten[spieler];
+  if (!karte || !JOKER_MIT_ZIEL.has(karte.typ)) return [];
+  const halbiert = new Set(
+    z.joker.runde.filter((e) => e.typ === 'zeitHalbieren').map((e) => e.ziel),
+  );
+  return z.spieler
+    .map((s) => s.id)
+    .filter((id) => id !== spieler && !(karte.typ === 'zeitHalbieren' && halbiert.has(id)));
+}
+
+/**
+ * Spiele, die ein Veto einsetzen kann: aus der Reserve, genug Spieler, und so, dass die Regeln
+ * aus SPEC 4.3 möglichst halten (keine Säule zweimal hintereinander, Runde 1 ein
+ * Einstiegsspiel). Nur die mit den wenigsten Verstößen.
+ */
+export function vetoKandidaten(z: PartieZustand): SpielId[] {
+  const anzahl = z.spieler.length + z.wartend.length;
+  const moeglich = z.reserve
+    .map((r) => r.id)
+    .filter((id): id is SpielId => id !== 'finale' && MINISPIELE[id].minSpieler <= anzahl);
+  const saeuleVon = (p: RundenPlan | undefined) =>
+    p && p.id !== 'finale' ? MINISPIELE[p.id].saeule : null;
+  const davor = saeuleVon(z.plan[z.rundeIndex - 1]);
+  const danach = saeuleVon(z.plan[z.rundeIndex + 1]);
+  const verstoesse = (id: SpielId) => {
+    const spiel = MINISPIELE[id];
+    let f = 0;
+    if (spiel.saeule === davor) f += 1;
+    if (spiel.saeule === danach) f += 1;
+    if (z.rundeIndex === 0 && !spiel.einstieg) f += 1;
+    return f;
+  };
+  const wenigste = Math.min(...moeglich.map(verstoesse));
+  return moeglich.filter((id) => verstoesse(id) === wenigste);
+}
+
+function setzeJoker(
+  z: PartieZustand,
+  spieler: SpielerId,
+  ziel: SpielerId | undefined,
+): Ergebnis<PartieZustand> {
+  const sperre = jokerSperre(z, spieler);
+  if (sperre) return fehler(sperre);
+  const karte = z.joker.karten[spieler]!;
+  if (JOKER_MIT_ZIEL.has(karte.typ)) {
+    if (!ziel || !jokerZiele(z, spieler).includes(ziel)) return fehler('ziel-ungueltig');
+  } else if (ziel !== undefined) return fehler('ziel-ungueltig');
+
+  const karten = { ...z.joker.karten, [spieler]: { ...karte, benutzt: true } };
+  const einsatz: JokerEinsatz = { typ: karte.typ, spieler, ...(ziel ? { ziel } : {}) };
+
+  if (karte.typ !== 'veto') {
+    return erfolg({ ...z, joker: { ...z.joker, karten, runde: [...z.joker.runde, einsatz] } });
+  }
+
+  // Veto: Das angesagte Spiel wird ersetzt und geht zurück in die Reserve (SPEC 8).
+  const zufall = new Zufall(z.zufall);
+  const neuId = zufall.waehle(vetoKandidaten(z));
+  const alt = z.plan[z.rundeIndex]!;
+  const neu = z.reserve.find((r) => r.id === neuId)!;
+  const plan = z.plan.map((p, i) => (i === z.rundeIndex ? neu : p));
+  const reserve = [...z.reserve.filter((r) => r.id !== neuId), alt];
+  // Joker, die im neuen Spiel nicht erlaubt sind, gehen an ihre Besitzer zurück (DECISIONS.md).
+  const passt = (e: JokerEinsatz) => e.typ !== 'antwortKlauen' || !!MINISPIELE[neuId].antwortKlauen;
+  for (const e of z.joker.runde) {
+    if (!passt(e)) karten[e.spieler] = { typ: e.typ, benutzt: false };
+  }
+  const runde = [...z.joker.runde.filter(passt), { ...einsatz, vorher: alt.id, nachher: neuId }];
+  return erfolg({
+    ...z,
+    zufall: zufall.seed,
+    plan,
+    reserve,
+    joker: { ...z.joker, karten, runde },
+  });
+}
+
 export function reducePartie(z: PartieZustand, aktion: PartieAktion): Ergebnis<PartieZustand> {
   switch (aktion.typ) {
-    case 'losGehts':
+    case 'losGehts': {
       if (z.phase !== 'spielkarte') return fehler('falsche-phase');
       if (z.pausiert) return fehler('pausiert');
-      return erfolg(starteRunde(z));
+      // Wer nicht gezogen hat, bekommt die erste verdeckte Karte.
+      let joker = { ...z.joker, vorgestellt: true };
+      for (const id of nochZiehen(
+        joker,
+        z.spieler.map((s) => s.id),
+      ))
+        joker = ziehe(joker, id, 0);
+      return erfolg(starteRunde({ ...z, joker }));
+    }
+
+    case 'joker':
+      return setzeJoker(z, aktion.spieler, aktion.ziel);
+
+    case 'jokerVorgestellt':
+      return erfolg({ ...z, joker: { ...z.joker, vorgestellt: true } });
+
+    case 'jokerZiehen': {
+      if (!z.joker.an) return fehler('joker-aus');
+      if (z.phase === 'endstand' || z.phase === 'stechen') return fehler('falsche-phase');
+      if (
+        !nochZiehen(
+          z.joker,
+          z.spieler.map((s) => s.id),
+        ).includes(aktion.spieler)
+      )
+        return fehler('nicht-offen');
+      if (!Number.isInteger(aktion.index) || aktion.index < 0 || aktion.index > 3)
+        return fehler('karte-ungueltig');
+      return erfolg({ ...z, joker: ziehe(z.joker, aktion.spieler, aktion.index) });
+    }
 
     case 'runde': {
       if (z.phase !== 'spiel' || !z.runde) return fehler('falsche-phase');
@@ -359,7 +552,13 @@ export function reducePartie(z: PartieZustand, aktion: PartieAktion): Ergebnis<P
       if (z.phase !== 'zwischenstand') return fehler('falsche-phase');
       if (z.pausiert) return fehler('pausiert');
       const naechste = z.rundeIndex + 1;
-      const neu: PartieZustand = { ...z, rundeIndex: naechste, runde: null, rettungsring: [] };
+      const neu: PartieZustand = {
+        ...z,
+        rundeIndex: naechste,
+        runde: null,
+        rettungsring: [],
+        joker: { ...z.joker, runde: [] },
+      };
       if (naechste >= z.plan.length) return erfolg(endeNachFinale(neu));
       return erfolg({ ...neu, phase: 'spielkarte' });
     }
@@ -448,9 +647,23 @@ export function veraenderung(z: PartieZustand): Record<SpielerId, number> {
 /** Sichtbarer Zustand für alle (Lobby, Phase 3): ohne Geheimes der laufenden Runde. */
 export function oeffentlicherZustand(z: PartieZustand) {
   // Stechen-Fragen samt Antworten bleiben verborgen.
-  const { runde, plan, stechen, stechenFragen: _verborgen, ...rest } = z;
+  const { runde, plan, stechen, stechenFragen: _verborgen, reserve: _reserve, joker, ...rest } = z;
   return {
     ...rest,
+    // Lobby: Joker liegen verdeckt auf dem eigenen Handy, bis sie eingesetzt sind (SPEC 8).
+    joker:
+      z.modus === 'lobby'
+        ? {
+            ...joker,
+            haende: {},
+            karten: Object.fromEntries(
+              Object.entries(joker.karten).map(([id, k]) => [
+                id,
+                k.benutzt ? k : { benutzt: false },
+              ]),
+            ),
+          }
+        : { ...joker, haende: {} },
     plan: plan.map((p) => ({ id: p.id })),
     runde: runde
       ? { id: runde.id, ansicht: rundenlogik(runde.id).oeffentlich(runde.zustand) }

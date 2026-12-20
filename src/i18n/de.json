@@ -272,8 +272,8 @@
     },
     "joker": {
       "titel": "Joker",
-      "p1": "Jeder bekommt zu Beginn eine Joker-Karte: Zeit halbieren, Antwort klauen, Doppelter Einsatz oder Veto.",
-      "p2": "Du setzt ihn vor einer Runde ein, einmal pro Partie. Vor dem Finale gibt es keine Joker."
+      "p1": "Jeder bekommt zu Beginn eine Joker-Karte: Zeit halbieren (ein Gegner hat nur die halbe Zeit), Antwort klauen (du übernimmst die Antwort eines Gegners, nur bei Schätz & Wette und Fachgebiet), Doppelter Einsatz (deine Gewinne und Verluste der Runde zählen doppelt) oder Veto (das angesagte Spiel wird getauscht).",
+      "p2": "Du setzt ihn vor einer Runde ein: Auf der Spielkarte auf „Joker einsetzen“ tippen. Einmal pro Partie. Im Finale gibt es keine Joker."
     },
     "finale": {
       "titel": "Finale: Alles auf eine Karte",
@@ -527,5 +527,50 @@
     "zweiter": "als Letzter davor raus",
     "raus": "raus",
     "gesetztAuf": "{{betrag}} auf {{name}}"
+  },
+  "joker": {
+    "titel": "Eure Joker",
+    "einleitung": "Jeder zieht gleich eine Joker-Karte. Einsetzen könnt ihr sie vor einer Runde: Auf der Spielkarte auf „Joker einsetzen“ tippen. Jeder Joker geht einmal pro Partie, im Finale gibt es keine.",
+    "verstanden": "Joker ziehen",
+    "einsetzen": "Joker einsetzen",
+    "werSetztEin": "Wer setzt seinen Joker ein?",
+    "gegnerWaehlen": "{{name}}: Gegen wen?",
+    "zurueck": "Zurück",
+    "abbrechen": "Abbrechen",
+    "benutzt": "schon eingesetzt",
+    "nichtHier": "geht in diesem Spiel nicht",
+    "keinErsatz": "kein anderes Spiel übrig",
+    "schonVeto": "schon ein Veto in dieser Runde",
+    "doppelt": "{{betrag}} (doppelt)",
+    "typ": {
+      "zeitHalbieren": {
+        "name": "Zeit halbieren",
+        "wirkung": "Ein Gegner hat in dieser Runde nur die halbe Zeit für seine Eingaben.",
+        "ansage": "{{name}} halbiert die Zeit von {{ziel}}!"
+      },
+      "antwortKlauen": {
+        "name": "Antwort klauen",
+        "wirkung": "Nach der Eingabe übernimmst du die Antwort eines Gegners. Nur bei Schätz & Wette und Fachgebiet.",
+        "ansage": "{{name}} klaut die Antwort von {{ziel}}!"
+      },
+      "doppelterEinsatz": {
+        "name": "Doppelter Einsatz",
+        "wirkung": "Alle deine Gewinne und Verluste dieser Runde zählen doppelt.",
+        "ansage": "{{name}} spielt mit doppeltem Einsatz!"
+      },
+      "veto": {
+        "name": "Veto",
+        "wirkung": "Das angesagte Spiel wird gegen ein anderes getauscht.",
+        "ansage": "{{name}} legt ein Veto ein: {{neu}} statt {{alt}}!"
+      }
+    },
+    "geklautVon": "geklaut von {{name}}",
+    "karte": "Joker",
+    "ziehenTitel": "{{name}}, zieh deinen Joker!",
+    "ziehenHinweis": "Tippe auf eine der vier Karten.",
+    "deinJoker": "{{name}}, dein Joker:",
+    "karteNummer": "Verdeckte Karte {{nummer}}",
+    "weiterZu": "Weiter zu {{name}}",
+    "zurRunde": "Zur ersten Runde"
   }
 }

@@ -208,6 +208,8 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
           t('fachgebiet.treffer', { anzahl: e.treffer[id] ?? 0, von: fragen.length }),
           t('fachgebiet.sekunden', { zeit: formatiereSekunden(e.zeitMs[id] ?? 0) }),
         ];
+        const opfer = e.geklaut?.[id];
+        if (opfer) teile.push(t('joker.geklautVon', { name: spielerMitId(spieler, opfer).name }));
         if (wette && wette.auf && wette.einsatz > 0) {
           teile.push(
             t('fachgebiet.gesetztAuf', {
@@ -222,7 +224,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
             name={s.name}
             avatar={s.avatar}
             zusatz={teile.join(' · ')}
-            hinten={<ChipDelta betrag={e.chips[id] ?? 0} />}
+            hinten={<ChipDelta betrag={e.chips[id] ?? 0} spieler={id} />}
             hervorgehoben={e.beste.includes(id)}
           />
         );

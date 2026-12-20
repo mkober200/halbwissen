@@ -145,7 +145,7 @@ function Balken({ zustand: z, spieler, senden }: Props) {
               name={s.name}
               avatar={s.avatar}
               zusatz={einsatz > 0 ? t('werVonUns.einsatzGesetzt', { betrag: einsatz }) : undefined}
-              hinten={<ChipDelta betrag={ergebnis.chips[id] ?? 0} />}
+              hinten={<ChipDelta betrag={ergebnis.chips[id] ?? 0} spieler={id} />}
             />
           );
         })}

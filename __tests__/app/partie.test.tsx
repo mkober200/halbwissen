@@ -28,6 +28,23 @@ async function druecke(testID: string) {
   await fireEvent.press(screen.getByTestId(testID));
 }
 
+/** Joker-Erklärung und Joker ziehen zu Beginn: einen Schritt weiter. false, wenn nichts mehr kommt. */
+async function jokerSchritt(): Promise<boolean> {
+  for (const id of ['joker-verstanden', 'joker-weiter', 'joker-verdeckt-1']) {
+    const knopf = screen.queryByTestId(id);
+    if (knopf && !knopf.props.accessibilityState?.disabled) {
+      await fireEvent.press(knopf);
+      return true;
+    }
+  }
+  return false;
+}
+
+/** Bis zur ersten Spielkarte: Joker erklären lassen und alle ziehen lassen. */
+async function zurSpielkarte() {
+  for (let i = 0; i < 20 && (await jokerSchritt()); i += 1);
+}
+
 /** Ein Schritt durch die Oberfläche: macht, was gerade zu tun ist. */
 async function schritt(): Promise<void> {
   const halten = screen.queryByTestId('halten-knopf');
@@ -41,7 +58,10 @@ async function schritt(): Promise<void> {
     return;
   }
   const z = usePartieStore.getState().zustand!;
-  if (z.phase === 'spielkarte') return druecke('spielkarte-los');
+  if (z.phase === 'spielkarte') {
+    if (await jokerSchritt()) return;
+    return druecke('spielkarte-los');
+  }
   if (z.phase === 'zwischenstand') return druecke('partie-weiter');
   if (z.phase === 'stechen') {
     if (z.stechen?.schritt === 'schaetzen') {
@@ -233,6 +253,7 @@ describe('Partie im Ein-Handy-Modus', () => {
   it('pausiert mit dem „?“ und zeigt die Spielkarte', async () => {
     await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
     await render(<Partie />);
+    await zurSpielkarte();
     await druecke('spielkarte-los');
     await druecke('partie-hilfe');
     expect(usePartieStore.getState().zustand?.pausiert).toBe(true);
@@ -277,6 +298,34 @@ describe('Partie im Ein-Handy-Modus', () => {
     await druecke('menue-pause');
     expect(usePartieStore.getState().zustand?.pausiert).toBe(true);
     expect(screen.getByTestId('partie-pausiert')).toBeOnTheScreen();
+  });
+
+  it('erklärt zu Beginn die Joker, lässt jeden ziehen und einen einsetzen', async () => {
+    await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
+    await render(<Partie />);
+    expect(screen.getByTestId('joker-erklaerung')).toBeOnTheScreen();
+    expect(screen.getByText('Doppelter Einsatz')).toBeOnTheScreen();
+    await druecke('joker-verstanden');
+    expect(screen.getByText('Ana, zieh deinen Joker!')).toBeOnTheScreen();
+    expect(screen.queryByTestId('joker-weiter')).toBeNull();
+    // Ana tippt auf die Karte, unter der „Doppelter Einsatz“ liegt.
+    const hand = usePartieStore.getState().zustand!.joker.haende['s0']!;
+    await druecke(`joker-verdeckt-${hand.indexOf('doppelterEinsatz')}`);
+    expect(usePartieStore.getState().zustand!.joker.karten['s0']?.typ).toBe('doppelterEinsatz');
+    expect(screen.getByText('Ana, dein Joker:')).toBeOnTheScreen();
+    expect(screen.getByTestId('joker-weiter')).toHaveTextContent('Weiter zu Ben');
+    await druecke('joker-weiter');
+    await druecke('joker-verdeckt-0');
+    await druecke('joker-weiter');
+    await druecke('joker-verdeckt-3');
+    expect(screen.getByTestId('joker-weiter')).toHaveTextContent('Zur ersten Runde');
+    await druecke('joker-weiter');
+    expect(screen.getByTestId('spielkarte-los')).toBeOnTheScreen();
+
+    await druecke('joker-einsetzen');
+    await druecke('joker-spieler-s0');
+    expect(usePartieStore.getState().zustand!.joker.karten['s0']?.benutzt).toBe(true);
+    expect(screen.getByText('Ana spielt mit doppeltem Einsatz!')).toBeOnTheScreen();
   });
 
   it('kehrt ohne Partie zum Start zurück', async () => {

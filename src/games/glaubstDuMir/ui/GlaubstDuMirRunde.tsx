@@ -241,7 +241,9 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
               })
             : t('glaubstDuMir.niemandReingelegt', { name: sprecher.name })
         }
-        hinten={<ChipDelta betrag={ergebnis.chips[ergebnis.sprecher] ?? 0} />}
+        hinten={
+          <ChipDelta betrag={ergebnis.chips[ergebnis.sprecher] ?? 0} spieler={ergebnis.sprecher} />
+        }
         hervorgehoben
       />
       {Object.entries(ergebnis.wetten).map(([id, wette]) => {
@@ -259,7 +261,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
             name={s.name}
             avatar={s.avatar}
             zusatz={zusatz}
-            hinten={<ChipDelta betrag={ergebnis.chips[id] ?? 0} />}
+            hinten={<ChipDelta betrag={ergebnis.chips[id] ?? 0} spieler={id} />}
           />
         );
       })}

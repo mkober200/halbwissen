@@ -10,6 +10,7 @@ import {
   type Schritt,
   type Schrittergebnis,
 } from '../../engine/minispiel';
+import { mitGeklautem } from '../../engine/joker';
 import { BONUS } from '../../engine/scoring';
 import {
   addiere,
@@ -37,6 +38,8 @@ export type FachgebietErgebnis = {
   wetten: Record<SpielerId, Siegerwette | null>;
   /** Gewählte Optionen pro Spieler, in der Reihenfolge der Fragen. */
   gewaehlt: Record<SpielerId, (number | null)[]>;
+  /** Joker „Antwort klauen“: wer die Antworten von wem übernommen hat (Dieb → Gegner). */
+  geklaut?: Record<SpielerId, SpielerId>;
   chips: ChipAenderung;
 };
 
@@ -51,6 +54,8 @@ export type FachgebietZustand = {
   /** Geheim bis zur Auflösung. */
   antworten: Record<SpielerId, Antwort[]>;
   ergebnis: FachgebietErgebnis | null;
+  /** Joker „Antwort klauen“ (SPEC 8): Dieb → Gegner. */
+  klauen?: Record<SpielerId, SpielerId>;
 };
 
 export type FachgebietAktion =
@@ -80,8 +85,17 @@ function aufloesen(z: FachgebietZustand): Schrittergebnis<FachgebietZustand> {
   const treffer: Record<SpielerId, number> = {};
   const zeitMs: Record<SpielerId, number> = {};
   const gewaehlt: Record<SpielerId, (number | null)[]> = {};
+  // Antwort klauen: der Dieb übernimmt alle Antworten des Gegners samt Zeit (SPEC 8,
+  // DECISIONS.md). Ohne eine einzige Antwort des Gegners bleiben die eigenen.
+  const hatGeantwortet = (a: Antwort[] | undefined) => (a ?? []).some((x) => x.wahl !== null);
+  const alle = mitGeklautem(z.antworten, z.klauen, hatGeantwortet);
+  const geklaut = Object.fromEntries(
+    Object.entries(z.klauen ?? {}).filter(
+      ([dieb, opfer]) => dieb in z.antworten && hatGeantwortet(z.antworten[opfer]),
+    ),
+  );
   for (const id of z.teilnehmer) {
-    const antworten = z.antworten[id] ?? [];
+    const antworten = alle[id] ?? [];
     treffer[id] = antworten.filter(
       (a, i) => a.wahl !== null && a.wahl === fragen[i]?.richtig,
     ).length;
@@ -106,6 +120,7 @@ function aufloesen(z: FachgebietZustand): Schrittergebnis<FachgebietZustand> {
     beste,
     wetten: z.wetten,
     gewaehlt,
+    ...(Object.keys(geklaut).length > 0 ? { geklaut } : {}),
     chips,
   };
   return { zustand: { ...z, schritt: 'aufloesung', ergebnis }, chips };
@@ -125,6 +140,7 @@ export const fachgebiet: Minispiel<FachgebietZustand, FachgebietAktion, Fachgebi
   minSpieler: 3,
   langsam: true,
   einstieg: false,
+  antwortKlauen: true,
   geheimeSchluessel: ['wetten', 'antworten', 'fragen', 'richtig'],
 
   // Ein Thema pro Auftritt.
@@ -140,6 +156,7 @@ export const fachgebiet: Minispiel<FachgebietZustand, FachgebietAktion, Fachgebi
       wetten: {},
       antworten: {},
       ergebnis: null,
+      ...(kontext.klauen ? { klauen: { ...kontext.klauen } } : {}),
     };
   },
 

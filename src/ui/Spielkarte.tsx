@@ -29,6 +29,8 @@ type Props = SpielkartenText & {
   /** Kleine Illustration oder Animation je Schritt (SPEC 10.1). Ohne Angabe: Schrittnummer. */
   illustrationen?: readonly [ReactNode, ReactNode, ReactNode];
   onLos: () => void;
+  /** Zwischen Karte und „Los geht’s“, z. B. die Joker (SPEC 8). */
+  vorDemKnopf?: ReactNode;
   testID?: string;
 };
 
@@ -45,6 +47,7 @@ export function Spielkarte({
   chips,
   illustrationen,
   onLos,
+  vorDemKnopf,
   testID,
 }: Props) {
   const { t } = useTranslation();
@@ -104,6 +107,7 @@ export function Spielkarte({
           </View>
         </View>
       </ScrollView>
+      {vorDemKnopf}
       <Knopf titel={t('spielkarte.los')} onPress={onLos} testID="spielkarte-los" />
     </View>
   );

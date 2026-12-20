@@ -779,3 +779,19 @@ Format pro Eintrag:
     - 1. Chips auf den setzen, der am längsten drin bleibt. 2. Zwei Dinge erscheinen, tipp, welches mehr hat. 3. Falsch heißt raus.
     - Chips: Letzter im Spiel +300, Zweiter +100. Wetten: richtig doppelt, falsch weg.
 - **Begründung:** SPEC 6.3 lässt Wette, Zeitablauf, Sonderfälle und die Erzeugung der Paare offen. Die Karte muss die Wette erklären.
+
+## 2026-12-20 · Joker
+
+- **Betrifft:** SPEC 8, 4.4, 9 (Joker-Profi), 15.2 (Hausregel Joker an/aus)
+- **Entscheidung:**
+  - **Vorgezogen:** Die Joker kommen schon jetzt, nicht erst in Phase 7. Wunsch des Nutzers.
+  - **Joker ziehen:** Vor der ersten Spielkarte erklärt ein Bildschirm kurz, wie Joker funktionieren und was jeder der vier kann. Danach liegen vor jedem Spieler reihum vier verdeckte Karten mit allen vier Jokern in zufälliger Reihenfolge. Er tippt eine an, sie dreht sich um und zeigt seinen Joker, danach drehen sich die anderen drei blasser um. Ersetzt „zufällige Joker-Karte“ aus SPEC 8; jeder Joker kommt für jeden Spieler mit gleicher Chance. Wer nicht zieht (z. B. weil „Los geht’s“ schon getippt ist), bekommt die erste verdeckte Karte. Wer während der Partie dazukommt, bekommt beim Einstieg eine zufällige Karte.
+  - **Einsetzen:** Auf der Spielkarte steht über „Los geht’s“ der Knopf „Joker einsetzen“. Erst wählt man, wer ihn einsetzt (bei jedem steht sein Joker, und warum er gerade nicht geht), dann bei Zeit halbieren und Antwort klauen den Gegner. Die Ansage („Tim halbiert die Zeit von Lea!“) bleibt auf der Spielkarte stehen, bis die Runde beginnt. Mehrere Spieler können vor derselben Runde ihren Joker einsetzen. Nie vor dem Finale.
+  - **Zeit halbieren:** Alle Eingabe-Timer des Gegners in dieser Runde sind halb so lang, auf ganze Sekunden aufgerundet. Zweimal auf denselben Gegner geht nicht.
+  - **Antwort klauen:** Nur in Schätz & Wette und Fachgebiet (Wunsch des Nutzers; Wahr oder Unsinn ist entfallen, Exot noch nicht gebaut), nie im Finale. Man gibt wie alle seine Eingabe ab. Bei der Auflösung zählt stattdessen die ursprüngliche Eingabe des Gegners: in Schätz & Wette seine Schätzung bei jeder Frage, in Fachgebiet alle seine Antworten samt Zeit. Hat der Gegner nichts eingegeben (Fachgebiet: keine einzige Antwort) oder ist er nicht mehr dabei, bleibt die eigene. Die Wette bleibt die eigene. In der Auflösung steht „geklaut von …“.
+  - **Doppelter Einsatz:** Alle Chip-Änderungen des Spielers in dieser Runde zählen doppelt, Boni und Wetten. Der Chipstand fällt weiter nie unter 0. Die Auflösung zeigt den doppelten Betrag mit „(doppelt)“.
+  - **Veto:** Das angesagte Spiel wird durch eines ersetzt, das nicht im Plan steht und genug Inhalt hat. Bevorzugt eines, das keine Säule direkt wiederholt und in Runde 1 ein Einstiegsspiel ist (SPEC 4.3). Das alte Spiel kann später von einem anderen Veto gezogen werden. Gibt es kein anderes Spiel (z. B. bei „Normal“, wenn alle Spiele schon im Plan sind), geht kein Veto. Wurde vorher „Antwort klauen“ eingesetzt und das neue Spiel erlaubt es nicht, bekommt der Spieler seinen Joker zurück.
+  - **Joker-Profi (Award, kommt in Phase 7):** Bisher zählt die Statistik nur den Zusatzgewinn durch Doppelten Einsatz.
+  - **Hausregel Joker an/aus:** Die Engine kann es, ein Schalter in der App kommt mit den übrigen Hausregeln.
+  - **Lobby:** Unbenutzte Joker und die verdeckten Karten stehen nicht im öffentlichen Zustand.
+- **Begründung:** Wunsch des Nutzers (Joker einbauen, kurz erklären, aus vier verdeckten Karten ziehen). SPEC 8 lässt offen, was bei leeren Eingaben, Veto ohne Ersatz und mehrfachen Jokern passiert.

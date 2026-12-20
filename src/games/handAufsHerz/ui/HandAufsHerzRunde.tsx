@@ -177,7 +177,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
             zusatz={
               zahl === null ? t('partie.keineEingabe') : t('handAufsHerz.schaetzte', { zahl })
             }
-            hinten={<ChipDelta betrag={ergebnis.chips[id] ?? 0} />}
+            hinten={<ChipDelta betrag={ergebnis.chips[id] ?? 0} spieler={id} />}
             hervorgehoben={ergebnis.beste.includes(id)}
           />
         );

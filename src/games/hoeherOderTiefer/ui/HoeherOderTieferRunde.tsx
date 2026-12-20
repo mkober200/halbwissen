@@ -302,7 +302,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
             name={s.name}
             avatar={s.avatar}
             zusatz={teile.join(' · ')}
-            hinten={<ChipDelta betrag={e.chips[id] ?? 0} />}
+            hinten={<ChipDelta betrag={e.chips[id] ?? 0} spieler={id} />}
             hervorgehoben={e.gewinner.includes(id)}
           />
         );

@@ -29,6 +29,8 @@ export type BasisAktion =
 export type StartKontext = {
   spieler: readonly Spieler[];
   modus: Modus;
+  /** Joker „Antwort klauen“ (SPEC 8): Dieb → Gegner. Nur bei Spielen mit `antwortKlauen`. */
+  klauen?: Readonly<Record<SpielerId, SpielerId>>;
 };
 
 export type AktionsKontext = {
@@ -75,6 +77,8 @@ export interface Minispiel<Z, A extends { typ: string }, I = never> extends Rund
   langsam: boolean;
   /** Einstiegsspiel, gern in Runde 1 (SPEC 4.3). */
   einstieg: boolean;
+  /** Joker „Antwort klauen“ ist erlaubt (SPEC 8, DECISIONS.md „Joker“). */
+  antwortKlauen?: boolean;
   /** Wie viele Inhaltseinträge ein Auftritt braucht (0 = generiert). */
   inhaltsbedarf(spielerzahl: number, modus: Modus): number;
 }

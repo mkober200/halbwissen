@@ -1,5 +1,6 @@
 import type { Icon } from 'phosphor-react-native';
 
+import type { JokerTyp } from '../engine/joker';
 import type { Saeule } from '../engine/saeulen';
 import type { SpielId } from '../engine/typen';
 
@@ -99,6 +100,17 @@ const { HandPointingIcon } = require('phosphor-react-native/src/icons/HandPointi
 };
 const { TimerIcon } = require('phosphor-react-native/src/icons/Timer') as { TimerIcon: Icon };
 const { TrashIcon } = require('phosphor-react-native/src/icons/Trash') as { TrashIcon: Icon };
+const { CardsIcon } = require('phosphor-react-native/src/icons/Cards') as { CardsIcon: Icon };
+const { HourglassHighIcon } = require('phosphor-react-native/src/icons/HourglassHigh') as {
+  HourglassHighIcon: Icon;
+};
+const { HandGrabbingIcon } = require('phosphor-react-native/src/icons/HandGrabbing') as {
+  HandGrabbingIcon: Icon;
+};
+const { CoinsIcon } = require('phosphor-react-native/src/icons/Coins') as { CoinsIcon: Icon };
+const { ProhibitIcon } = require('phosphor-react-native/src/icons/Prohibit') as {
+  ProhibitIcon: Icon;
+};
 /* eslint-enable @typescript-eslint/no-require-imports */
 
 /** Jede Säule hat ein festes Symbol, damit sie nie nur an der Farbe erkennbar ist (SPEC 16.2). */
@@ -125,6 +137,14 @@ export const spielSymbol: Record<SpielId | 'finale', Icon> = {
   kennstDuMich: UserFocusIcon,
   hoeherOderTiefer: ArrowsDownUpIcon,
   finale: CrownIcon,
+};
+
+/** Jeder Joker hat ein Symbol (SPEC 8): Sanduhr, greifende Hand, Münzen, Verbotsschild. */
+export const jokerSymbol: Record<JokerTyp, Icon> = {
+  zeitHalbieren: HourglassHighIcon,
+  antwortKlauen: HandGrabbingIcon,
+  doppelterEinsatz: CoinsIcon,
+  veto: ProhibitIcon,
 };
 
 /** Bedien-Symbole, ein einziges Set (SPEC 16.4). */
@@ -156,6 +176,7 @@ export const symbol = {
   krone: CrownIcon,
   schliessen: XIcon,
   papierkorb: TrashIcon,
+  joker: CardsIcon,
 } as const satisfies Record<string, Icon>;
 
 /** Einheitliche Strichstärke aller Bedien-Symbole (SPEC 16.4). */

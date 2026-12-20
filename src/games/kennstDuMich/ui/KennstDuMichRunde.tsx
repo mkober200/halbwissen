@@ -176,7 +176,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
             ? t('kennstDuMich.erkannt', { count: e.erkannt.length, name: person.name })
             : t('kennstDuMich.niemandErkannt', { name: person.name })
         }
-        hinten={<ChipDelta betrag={e.chips[e.person] ?? 0} />}
+        hinten={<ChipDelta betrag={e.chips[e.person] ?? 0} spieler={e.person} />}
         hervorgehoben
       />
       {Object.entries(e.tipps).map(([id, tipp]) => {
@@ -192,7 +192,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
             name={s.name}
             avatar={s.avatar}
             zusatz={zusatz}
-            hinten={<ChipDelta betrag={e.chips[id] ?? 0} />}
+            hinten={<ChipDelta betrag={e.chips[id] ?? 0} spieler={id} />}
           />
         );
       })}

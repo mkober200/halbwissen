@@ -10,6 +10,7 @@ import {
   type Schritt,
   type Schrittergebnis,
 } from '../../engine/minispiel';
+import { mitGeklautem } from '../../engine/joker';
 import { BONUS } from '../../engine/scoring';
 import {
   addiere,
@@ -37,6 +38,8 @@ export type FragenErgebnis = {
   frage: SchaetzFrage;
   schaetzungen: Record<SpielerId, number | null>;
   wetten: Record<SpielerId, Wette | null>;
+  /** Joker „Antwort klauen“: wer die Schätzung von wem übernommen hat (Dieb → Gegner). */
+  geklaut?: Record<SpielerId, SpielerId>;
   /** Besitzer der besten Schätzung(en). */
   gewinner: SpielerId[];
   chips: ChipAenderung;
@@ -52,6 +55,8 @@ export type SchaetzWetteZustand = {
   schaetzungen: Record<SpielerId, number | null>;
   wetten: Record<SpielerId, Wette | null>;
   ergebnisse: FragenErgebnis[];
+  /** Joker „Antwort klauen“ (SPEC 8): Dieb → Gegner, gilt für jede Frage der Runde. */
+  klauen?: Record<SpielerId, SpielerId>;
 };
 
 export type SchaetzWetteAktion =
@@ -84,9 +89,16 @@ function nachEingabe(z: SchaetzWetteZustand): Schrittergebnis<SchaetzWetteZustan
 function aufloesen(z: SchaetzWetteZustand): Schrittergebnis<SchaetzWetteZustand> {
   const frage = z.fragen[z.index];
   if (!frage) return { zustand: { ...z, schritt: 'fertig' } };
+  // Antwort klauen: nach der Eingabe übernimmt der Dieb die Schätzung des Gegners (SPEC 8).
+  const schaetzungen = mitGeklautem(z.schaetzungen, z.klauen, (w) => typeof w === 'number');
+  const geklaut = Object.fromEntries(
+    Object.entries(z.klauen ?? {}).filter(
+      ([dieb, opfer]) => dieb in z.schaetzungen && typeof z.schaetzungen[opfer] === 'number',
+    ),
+  );
   const abweichungen: Record<SpielerId, number> = {};
   for (const id of z.teilnehmer) {
-    const wert = z.schaetzungen[id];
+    const wert = schaetzungen[id];
     if (wert !== undefined && wert !== null) abweichungen[id] = Math.abs(wert - frage.antwort);
   }
   const gewinner = kleinste(abweichungen);
@@ -95,8 +107,9 @@ function aufloesen(z: SchaetzWetteZustand): Schrittergebnis<SchaetzWetteZustand>
   const mitWetten = addiere(chips, werteSiegerwetten(z.wetten, gewinner));
   const ergebnis: FragenErgebnis = {
     frage,
-    schaetzungen: z.schaetzungen,
+    schaetzungen,
     wetten: z.wetten,
+    ...(Object.keys(geklaut).length > 0 ? { geklaut } : {}),
     gewinner,
     chips: mitWetten,
   };
@@ -121,6 +134,7 @@ export const schaetzWette: Minispiel<SchaetzWetteZustand, SchaetzWetteAktion, Sc
   minSpieler: 3,
   langsam: true,
   einstieg: true,
+  antwortKlauen: true,
   geheimeSchluessel: ['schaetzungen', 'wetten'],
 
   inhaltsbedarf: fragenAnzahl,
@@ -135,6 +149,7 @@ export const schaetzWette: Minispiel<SchaetzWetteZustand, SchaetzWetteAktion, Sc
       schaetzungen: {},
       wetten: {},
       ergebnisse: [],
+      ...(kontext.klauen ? { klauen: { ...kontext.klauen } } : {}),
     };
   },
 

@@ -1,0 +1,311 @@
+/**
+ * Joker im Ein-Handy-Modus (SPEC 8, DECISIONS.md „Joker“): die kurze Erklärung zu Beginn,
+ * die Leiste auf der Spielkarte mit „Joker einsetzen“ und die Wahl von Spieler und Gegner.
+ */
+import type { TFunction } from 'i18next';
+import { type ReactNode, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Modal, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { JOKER_MIT_ZIEL, JOKER_TYPEN, type JokerEinsatz, nochZiehen } from '@/engine/joker';
+import {
+  jokerFensterOffen,
+  jokerSperre,
+  jokerZiele,
+  type PartieAktion,
+  type PartieZustand,
+} from '@/engine/partie';
+import type { SpielerId } from '@/engine/typen';
+import { KARTEN } from '@/games/karten';
+import { Knopf } from '@/ui/Knopf';
+import { Schrift } from '@/ui/Schrift';
+import { jokerSymbol, SYMBOL_GEWICHT, symbol } from '@/ui/symbole';
+import { useTheme } from '@/ui/theme';
+import { abstand, radius } from '@/ui/tokens';
+import { SpielerWahl, spielerMitId, useKurzerBildschirm } from './gemeinsam';
+import { JokerZiehen } from './JokerZiehen';
+
+/**
+ * Vor der ersten Spielkarte (DECISIONS.md „Joker“): erst kurz erklären, was Joker sind und was
+ * jeder kann, dann zieht jeder seinen Joker. Danach kommt die Spielkarte (`children`).
+ */
+export function JokerTor({
+  zustand: z,
+  senden,
+  children,
+}: {
+  zustand: PartieZustand;
+  senden: (aktion: PartieAktion) => void;
+  children: ReactNode;
+}) {
+  const { t } = useTranslation();
+  // Wer gerade seine aufgedeckte Karte sieht; bleibt, bis er auf „Weiter“ tippt.
+  const [zeige, setZeige] = useState<SpielerId | null>(null);
+  if (!z.joker.an) return <>{children}</>;
+  if (!z.joker.vorgestellt) {
+    return <JokerErklaerung onVerstanden={() => senden({ typ: 'jokerVorgestellt' })} />;
+  }
+  const offen = nochZiehen(
+    z.joker,
+    z.spieler.map((s) => s.id),
+  );
+  const am = zeige ?? offen[0];
+  const hand = am ? z.joker.haende[am] : undefined;
+  if (!am || !hand) return <>{children}</>;
+  const karte = z.joker.karten[am];
+  const gezogen = karte ? hand.indexOf(karte.typ) : null;
+  const naechster = offen.find((id) => id !== am);
+  return (
+    <JokerZiehen
+      key={am}
+      spieler={spielerMitId(z.spieler, am)}
+      hand={hand}
+      gezogen={gezogen}
+      onZiehen={(index) => {
+        setZeige(am);
+        senden({ typ: 'jokerZiehen', spieler: am, index });
+      }}
+      weiterTitel={
+        naechster
+          ? t('joker.weiterZu', { name: spielerMitId(z.spieler, naechster).name })
+          : t('joker.zurRunde')
+      }
+      onWeiter={() => setZeige(null)}
+    />
+  );
+}
+
+/** Was Joker sind und was jeder der vier kann. */
+function JokerErklaerung({ onVerstanden }: { onVerstanden: () => void }) {
+  const { t } = useTranslation();
+  const { farben } = useTheme();
+  const kurz = useKurzerBildschirm();
+  return (
+    <View style={styles.erklaerung} testID="joker-erklaerung">
+      <View style={[styles.liste, kurz && styles.listeKurz]}>
+        <Schrift art={kurz ? 'ueberschrift' : 'titel'} accessibilityRole="header">
+          {t('joker.titel')}
+        </Schrift>
+        <Schrift art={kurz ? 'klein' : 'text'}>{t('joker.einleitung')}</Schrift>
+        {JOKER_TYPEN.map((typ) => {
+          const Symbol = jokerSymbol[typ];
+          return (
+            <View
+              key={typ}
+              style={[
+                styles.joker,
+                { borderColor: farben.linien, backgroundColor: farben.flaeche },
+              ]}
+              testID={`joker-typ-${typ}`}
+            >
+              <Symbol size={kurz ? 24 : 28} color={farben.text} weight={SYMBOL_GEWICHT} />
+              <View style={styles.flex}>
+                <Schrift art="textFett">{t(`joker.typ.${typ}.name`)}</Schrift>
+                <Schrift art="klein">{t(`joker.typ.${typ}.wirkung`)}</Schrift>
+              </View>
+            </View>
+          );
+        })}
+      </View>
+      <Knopf titel={t('joker.verstanden')} onPress={onVerstanden} testID="joker-verstanden" />
+    </View>
+  );
+}
+
+/** Ansage eines eingesetzten Jokers für alle („Tim halbiert die Zeit von Lea!“). */
+export function jokerAnsage(t: TFunction, z: PartieZustand, e: JokerEinsatz): string {
+  const name = spielerMitId(z.spieler, e.spieler).name;
+  const ziel = e.ziel ? spielerMitId(z.spieler, e.ziel).name : '';
+  const spielName = (id: string | undefined) =>
+    id && id in KARTEN ? t(KARTEN[id as keyof typeof KARTEN].name) : '';
+  return t(`joker.typ.${e.typ}.ansage`, {
+    name,
+    ziel,
+    alt: spielName(e.vorher),
+    neu: spielName(e.nachher),
+  });
+}
+
+/**
+ * Auf der Spielkarte über „Los geht’s“: die Joker dieser Runde und der Knopf
+ * „Joker einsetzen“, solange noch jemand einen einsetzen kann.
+ */
+export function JokerLeiste({
+  zustand: z,
+  senden,
+}: {
+  zustand: PartieZustand;
+  senden: (aktion: PartieAktion) => void;
+}) {
+  const { t } = useTranslation();
+  const { farben } = useTheme();
+  const [offen, setOffen] = useState(false);
+  if (!z.joker.an) return null;
+  const jemand = z.spieler.some((s) => jokerSperre(z, s.id) === null);
+
+  return (
+    <View style={styles.leiste}>
+      {z.joker.runde.map((e, i) => {
+        const Symbol = jokerSymbol[e.typ];
+        return (
+          <View
+            key={i}
+            style={[styles.ansage, { borderColor: farben.text, backgroundColor: farben.flaeche }]}
+            accessibilityLiveRegion="polite"
+            testID={`joker-ansage-${i}`}
+          >
+            <Symbol size={24} color={farben.text} weight={SYMBOL_GEWICHT} />
+            <Schrift art="textFett" style={styles.flex}>
+              {jokerAnsage(t, z, e)}
+            </Schrift>
+          </View>
+        );
+      })}
+      {jokerFensterOffen(z) && jemand ? (
+        <Knopf
+          titel={t('joker.einsetzen')}
+          art="zweit"
+          symbol={symbol.joker}
+          onPress={() => setOffen(true)}
+          testID="joker-einsetzen"
+        />
+      ) : null}
+      <JokerWahl
+        sichtbar={offen}
+        zustand={z}
+        onFertig={(spieler, ziel) => {
+          setOffen(false);
+          senden({ typ: 'joker', spieler, ...(ziel ? { ziel } : {}) });
+        }}
+        onAbbrechen={() => setOffen(false)}
+      />
+    </View>
+  );
+}
+
+/** Erst wählen, wer seinen Joker einsetzt, dann bei Bedarf den Gegner (SPEC 8). */
+function JokerWahl({
+  sichtbar,
+  zustand: z,
+  onFertig,
+  onAbbrechen,
+}: {
+  sichtbar: boolean;
+  zustand: PartieZustand;
+  onFertig: (spieler: SpielerId, ziel?: SpielerId) => void;
+  onAbbrechen: () => void;
+}) {
+  const { t } = useTranslation();
+  const { farben } = useTheme();
+  const [wer, setWer] = useState<SpielerId | null>(null);
+  const schliessen = () => {
+    setWer(null);
+    onAbbrechen();
+  };
+
+  const grundText = (id: SpielerId): string => {
+    const karte = z.joker.karten[id];
+    const name = karte ? t(`joker.typ.${karte.typ}.name`) : '';
+    const sperre = jokerSperre(z, id);
+    const grund =
+      sperre === 'joker-benutzt'
+        ? t('joker.benutzt')
+        : sperre === 'joker-nicht-hier'
+          ? t('joker.nichtHier')
+          : sperre === 'kein-ersatz'
+            ? t('joker.keinErsatz')
+            : sperre === 'schon-veto'
+              ? t('joker.schonVeto')
+              : null;
+    return grund ? `${name} · ${grund}` : name;
+  };
+
+  const karte = wer ? z.joker.karten[wer] : undefined;
+  const mitZiel = karte && JOKER_MIT_ZIEL.has(karte.typ);
+  const ziele = wer ? new Set(jokerZiele(z, wer)) : new Set<SpielerId>();
+
+  return (
+    <Modal visible={sichtbar} animationType="slide" onRequestClose={schliessen}>
+      <SafeAreaView style={[styles.vollbild, { backgroundColor: farben.hintergrund }]}>
+        <View style={styles.wahl} testID="joker-wahl">
+          {wer && mitZiel ? (
+            <>
+              <Schrift art="ueberschrift" accessibilityRole="header">
+                {t('joker.gegnerWaehlen', { name: spielerMitId(z.spieler, wer).name })}
+              </Schrift>
+              <Schrift gedaempft>{t(`joker.typ.${karte.typ}.wirkung`)}</Schrift>
+              <SpielerWahl
+                spieler={z.spieler.filter((s) => s.id !== wer)}
+                gewaehlt={null}
+                gesperrt={new Set(z.spieler.map((s) => s.id).filter((id) => !ziele.has(id)))}
+                onWahl={(ziel) => {
+                  setWer(null);
+                  onFertig(wer, ziel);
+                }}
+                beschriftung={t('joker.gegnerWaehlen', { name: '' })}
+                raster
+                testID="joker-ziel"
+              />
+              <Knopf titel={t('joker.zurueck')} art="text" onPress={() => setWer(null)} />
+            </>
+          ) : (
+            <>
+              <Schrift art="ueberschrift" accessibilityRole="header">
+                {t('joker.werSetztEin')}
+              </Schrift>
+              <SpielerWahl
+                spieler={z.spieler}
+                gewaehlt={null}
+                gesperrt={new Set(z.spieler.map((s) => s.id).filter((id) => jokerSperre(z, id)))}
+                zusatz={(s) => grundText(s.id)}
+                onWahl={(id) => {
+                  const k = z.joker.karten[id];
+                  if (k && JOKER_MIT_ZIEL.has(k.typ)) setWer(id);
+                  else onFertig(id);
+                }}
+                beschriftung={t('joker.werSetztEin')}
+                raster
+                testID="joker-spieler"
+              />
+              <Knopf titel={t('joker.abbrechen')} art="text" onPress={schliessen} />
+            </>
+          )}
+        </View>
+      </SafeAreaView>
+    </Modal>
+  );
+}
+
+const styles = StyleSheet.create({
+  flex: { flex: 1 },
+  erklaerung: { flex: 1, gap: abstand.m, justifyContent: 'space-between' },
+  liste: { gap: abstand.s },
+  listeKurz: { gap: abstand.xs },
+  joker: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: abstand.m,
+    borderWidth: 1,
+    borderRadius: radius.klein,
+    padding: abstand.s,
+  },
+  leiste: { gap: abstand.s },
+  ansage: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: abstand.s,
+    borderWidth: 2,
+    borderRadius: radius.klein,
+    padding: abstand.s,
+  },
+  vollbild: { flex: 1 },
+  wahl: {
+    flex: 1,
+    gap: abstand.m,
+    padding: abstand.l,
+    width: '100%',
+    maxWidth: 560,
+    alignSelf: 'center',
+  },
+});

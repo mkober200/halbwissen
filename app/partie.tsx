@@ -1,9 +1,10 @@
 import { router } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BackHandler, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { doppelterEinsatz, halbierteZeit } from '@/engine/joker';
 import { aktuellerPlan, type PartieAktion, type PartieZustand } from '@/engine/partie';
 import type { StechenAktion } from '@/engine/stechen';
 import { FinaleRunde } from '@/games/finale/ui/FinaleRunde';
@@ -27,6 +28,8 @@ import { WerVonUnsRunde } from '@/games/werVonUns/ui/WerVonUnsRunde';
 import { revanche, sende, usePartieStore, verlassePartie } from '@/partie/store';
 import { Endstand } from '@/partie/ui/Endstand';
 import { HostMenue } from '@/partie/ui/HostMenue';
+import { JokerLeiste, JokerTor } from '@/partie/ui/Joker';
+import { JokerKontext } from '@/partie/ui/JokerKontext';
 import { SpielkartenAnsicht } from '@/partie/ui/SpielkartenAnsicht';
 import { StechenAnsicht } from '@/partie/ui/StechenAnsicht';
 import { Zwischenstand } from '@/partie/ui/Zwischenstand';
@@ -65,6 +68,16 @@ export default function Partie() {
     sende({ typ: 'weiter' });
   }, []);
 
+  // Joker dieser Runde für Timer und Chip-Anzeigen (SPEC 8).
+  const jokerRunde = z?.joker.runde;
+  const jokerWirkung = useMemo(
+    () => ({
+      halbiert: halbierteZeit(jokerRunde ? { runde: jokerRunde } : undefined),
+      doppelt: doppelterEinsatz(jokerRunde ? { runde: jokerRunde } : undefined),
+    }),
+    [jokerRunde],
+  );
+
   if (!z) return null;
 
   const plan = aktuellerPlan(z);
@@ -84,7 +97,9 @@ export default function Partie() {
       onHilfe={plan && z.phase !== 'endstand' ? hilfeOeffnen : undefined}
       onMenue={z.phase !== 'endstand' ? () => setMenue(true) : undefined}
     >
-      <Inhalt zustand={z} weiter={weiter} />
+      <JokerKontext.Provider value={jokerWirkung}>
+        <Inhalt zustand={z} weiter={weiter} />
+      </JokerKontext.Provider>
       <HostMenue
         // Im Endstand ist das Menü nie offen, damit nichts über „Revanche“ liegt.
         sichtbar={menue && z.phase !== 'endstand'}
@@ -232,7 +247,13 @@ function Rahmen({
       </View>
       {spielkarte ? (
         <View style={styles.karte}>
-          <SpielkartenAnsicht id={plan.id} onLos={() => sende({ typ: 'losGehts' })} />
+          <JokerTor zustand={z} senden={sende}>
+            <SpielkartenAnsicht
+              id={plan.id}
+              onLos={() => sende({ typ: 'losGehts' })}
+              vorDemKnopf={<JokerLeiste zustand={z} senden={sende} />}
+            />
+          </JokerTor>
           {children}
         </View>
       ) : (

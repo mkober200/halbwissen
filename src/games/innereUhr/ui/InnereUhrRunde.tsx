@@ -166,7 +166,7 @@ function Ergebnis({ zustand: z, spieler, senden }: Props) {
                 : t('innereUhr.daneben', { sekunden: formatiereSekunden(abweichung) }),
               ...wettText(ergebnis.wetten[id]),
             ].join(' · ')}
-            hinten={<ChipDelta betrag={ergebnis.chips[id] ?? 0} />}
+            hinten={<ChipDelta betrag={ergebnis.chips[id] ?? 0} spieler={id} />}
           />
         );
       })}

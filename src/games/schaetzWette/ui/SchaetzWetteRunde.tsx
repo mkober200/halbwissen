@@ -131,6 +131,8 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
         const teile = [
           typeof wert === 'number' ? mitEinheit(wert, frage.einheit) : t('partie.keineEingabe'),
         ];
+        const opfer = ergebnis.geklaut?.[id];
+        if (opfer) teile.push(t('joker.geklautVon', { name: spielerMitId(spieler, opfer).name }));
         if (wette && wette.einsatz > 0 && wette.auf) {
           teile.push(
             t('siegerwette.hatGesetzt', {
@@ -146,7 +148,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
             avatar={s.avatar}
             zusatz={teile.join(' · ')}
             hervorgehoben={gewinner.has(id)}
-            hinten={<ChipDelta betrag={ergebnis.chips[id] ?? 0} />}
+            hinten={<ChipDelta betrag={ergebnis.chips[id] ?? 0} spieler={id} />}
           />
         );
       })}
