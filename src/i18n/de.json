@@ -538,9 +538,9 @@
     "zurueck": "Zurück",
     "abbrechen": "Abbrechen",
     "benutzt": "schon eingesetzt",
-    "nichtHier": "geht in diesem Spiel nicht",
-    "keinErsatz": "kein anderes Spiel übrig",
-    "schonVeto": "schon ein Veto in dieser Runde",
+    "nichtHier": "nicht in diesem Spiel",
+    "keinErsatz": "kein Spiel mehr übrig",
+    "schonVeto": "schon ein Veto",
     "doppelt": "{{betrag}} (doppelt)",
     "typ": {
       "zeitHalbieren": {

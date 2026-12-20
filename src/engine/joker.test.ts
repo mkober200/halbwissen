@@ -362,10 +362,24 @@ describe('Veto', () => {
     expect(jokerSperre(z, 's2')).toBe('schon-veto');
   });
 
-  it('geht nicht, wenn kein anderes Spiel übrig ist', () => {
+  it('zieht ohne Reserve ein späteres Spiel vor, die Partie wird eine Runde kürzer', () => {
     const z = mitKarte(partie(4, 'normal'), 'veto');
     expect(z.reserve).toEqual([]);
-    expect(jokerSperre(z, 's1')).toBe('kein-ersatz');
+    const alt = aktuellerPlan(z)!.id;
+    const danach = tu(z, { typ: 'joker', spieler: 's1' });
+    const neuId = aktuellerPlan(danach)!.id;
+    expect(neuId).not.toBe(alt);
+    expect(danach.plan).toHaveLength(z.plan.length - 1);
+    expect(danach.plan.map((p) => p.id)).not.toContain(alt);
+    expect(danach.plan.filter((p) => p.id === neuId)).toHaveLength(1);
+    expect(danach.plan.at(-1)?.id).toBe('finale');
+    expect(danach.reserve.map((r) => r.id)).toEqual([alt]);
+  });
+
+  it('geht nicht, wenn kein anderes Spiel übrig ist', () => {
+    const z = mitKarte(partie(4, 'normal'), 'veto');
+    const letzte = { ...z, rundeIndex: z.plan.length - 2 };
+    expect(jokerSperre(letzte, 's1')).toBe('kein-ersatz');
   });
 
   it('gibt „Antwort klauen“ zurück, wenn das neue Spiel es nicht erlaubt', () => {

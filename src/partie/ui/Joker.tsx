@@ -265,7 +265,8 @@ function JokerWahl({
                   else onFertig(id);
                 }}
                 beschriftung={t('joker.werSetztEin')}
-                raster
+                // Bis 6 Spieler untereinander, damit Joker und Grund ganz lesbar sind.
+                raster={z.spieler.length > 6}
                 testID="joker-spieler"
               />
               <Knopf titel={t('joker.abbrechen')} art="text" onPress={schliessen} />
