@@ -136,6 +136,11 @@ export type PartieEinrichtung = {
   inhalte: InhaltsQuelle;
   /** Hausregel „Joker an/aus“ (SPEC 8); ohne Angabe an. */
   joker?: boolean;
+  /**
+   * Nur diese Minispiele kommen in Frage (SPEC 4.3: „im aktuellen Modus erlaubt“). Die Lobby
+   * nennt hier die Spiele, die schon eine Einzel-Ansicht haben (DECISIONS.md „Lobby“).
+   */
+  nurSpiele?: readonly SpielId[];
 };
 
 /** Fragen, die für ein Stechen bereitliegen. */
@@ -174,6 +179,7 @@ export function neuePartie(e: PartieEinrichtung): Ergebnis<PartieZustand> {
   // nicht braucht, gibt sie beim Start zurück (siehe `starteRunde`).
   const inhalteFuer = new Map<SpielId, MitId[]>();
   for (const id of SPIEL_IDS) {
+    if (e.nurSpiele && !e.nurSpiele.includes(id)) continue;
     const spiel = MINISPIELE[id];
     const bedarf = groessterBedarf(spiel, e.modus);
     if (bedarf === 0) {

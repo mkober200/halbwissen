@@ -78,6 +78,32 @@ function nachEingabe(z: FinaleZustand, kontext: AktionsKontext): Schrittergebnis
     : aufdecken(z, kontext);
 }
 
+function ansicht(z: FinaleZustand) {
+  return {
+    schritt: z.schritt,
+    thema: z.frage?.thema ?? null,
+    teilnehmer: z.teilnehmer,
+    offen: z.schritt === 'eingabe' ? offeneSpieler(z.teilnehmer, z.antworten) : [],
+    // Frage und Antworten sind erst beim Aufdecken für alle sichtbar.
+    frage: z.schritt === 'aufdecken' || z.schritt === 'fertig' ? z.frage : null,
+    aufdeckung: z.aufdeckung,
+  };
+}
+
+/** Nur für diesen Spieler: Die Frage sieht er erst, wenn sein Einsatz steht (SPEC 7). */
+function eigeneAnsicht(z: FinaleZustand, spieler: SpielerId) {
+  const teil = teilschritt(z, spieler);
+  return {
+    teilschritt: teil,
+    eigenerEinsatz: z.einsaetze[spieler] ?? null,
+    frage:
+      teil === 'antwort' && z.frage ? { frage: z.frage.frage, optionen: z.frage.optionen } : null,
+  };
+}
+
+export type FinaleAnsicht = ReturnType<typeof ansicht>;
+export type FinaleEigenes = ReturnType<typeof eigeneAnsicht>;
+
 export const finale: Rundenlogik<FinaleZustand, FinaleAktion, FinaleFrage> = {
   geheimeSchluessel: ['einsaetze', 'antworten'],
 
@@ -169,24 +195,15 @@ export const finale: Rundenlogik<FinaleZustand, FinaleAktion, FinaleFrage> = {
     return werte;
   },
 
-  oeffentlich(z) {
-    return {
-      schritt: z.schritt,
-      thema: z.frage?.thema ?? null,
-      offen: finale.schritt(z).offen,
-      // Frage und Antworten sind erst beim Aufdecken für alle sichtbar.
-      frage: z.schritt === 'aufdecken' || z.schritt === 'fertig' ? z.frage : null,
-      aufdeckung: z.aufdeckung,
-    };
-  },
+  oeffentlich: ansicht,
+  privat: eigeneAnsicht,
 
-  privat(z, spieler) {
+  zug(z, spieler) {
+    const teil = teilschritt(z, spieler);
+    if (!teil) return null;
     return {
-      teilschritt: teilschritt(z, spieler),
-      frage:
-        teilschritt(z, spieler) === 'antwort' && z.frage
-          ? { frage: z.frage.frage, optionen: z.frage.optionen }
-          : null,
+      name: teil,
+      timerMs: teil === 'einsatz' ? TIMER_MS.finaleEinsatz : TIMER_MS.finaleAntwort,
     };
   },
 

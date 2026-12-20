@@ -32,6 +32,7 @@ import { Weitergabe } from '@/ui/Weitergabe';
 import { formatiereZahl } from '@/ui/zahlen';
 import { useSchriftFaktor } from '@/ui/zugang';
 import { useJokerWirkung } from './JokerKontext';
+import { useWartenAuf } from './WeiterKontext';
 
 /** Kleine Handys (z. B. iPhone SE): dort rückt alles noch enger, damit nichts scrollt. */
 export function useKurzerBildschirm(): boolean {
@@ -409,6 +410,17 @@ export function Zeilen({ children }: { children: ReactNode }) {
 /** Weiter-Knopf am Ende einer Anzeige. */
 export function WeiterKnopf({ onPress, titel }: { onPress: () => void; titel?: string }) {
   const { t } = useTranslation();
+  // Lobby: Weiter tippt nur der Host; alle anderen sehen, auf wen sie warten.
+  const wartenAuf = useWartenAuf();
+  if (wartenAuf !== null) {
+    return (
+      <View style={styles.weiter} testID="partie-wartet">
+        <Schrift gedaempft mittig>
+          {t('lobby.hostMachtWeiter', { name: wartenAuf })}
+        </Schrift>
+      </View>
+    );
+  }
   return (
     <View style={styles.weiter}>
       <Knopf titel={titel ?? t('partie.weiter')} onPress={onPress} testID="partie-weiter" />

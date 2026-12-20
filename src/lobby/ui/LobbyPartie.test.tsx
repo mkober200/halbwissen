@@ -1,0 +1,133 @@
+import '@/i18n';
+
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
+
+import type { SchaetzWetteAnsicht, SchaetzWetteEigenes } from '@/games/schaetzWette/logic';
+import type { LobbySicht } from '@/net/sitzung';
+
+import { sammleSichten } from '../probewelt';
+import { LobbyPartie } from './LobbyPartie';
+import { SchaetzWetteLobby } from './spiele/SchaetzWetteLobby';
+
+jest.mock('expo-router', () => ({
+  router: { replace: jest.fn(), push: jest.fn(), back: jest.fn() },
+}));
+
+const beschreibe = (s: LobbySicht) => {
+  const p = s.partie!;
+  const a = (p.runde?.ansicht ?? {}) as { schritt?: string };
+  return `Runde ${p.rundeIndex} ${p.phase} ${p.runde?.id ?? ''} ${a.schritt ?? ''} ${s.privat?.zug?.name ?? ''}`;
+};
+
+/** Zeigt jede Lage einer ganzen Partie einmal an und prüft, was für alle gilt. */
+async function zeigeAlle(sichten: LobbySicht[], pruefe: (s: LobbySicht) => void = () => {}) {
+  jest.useFakeTimers();
+  try {
+    for (const sicht of sichten) {
+      const lage = beschreibe(sicht);
+      const { unmount } = await render(<LobbyPartie sicht={sicht} onVerlassen={() => {}} />);
+      // Trommelwirbel und Auslosung laufen aus, bevor geprüft wird.
+      await act(async () => {
+        jest.advanceTimersByTime(4_000);
+      });
+      try {
+        expect(screen.getByTestId('lobby-partie')).toBeOnTheScreen();
+        // In der Lobby gibt es nie „Handy weitergeben“ (Lars, 20.12.2026).
+        expect(screen.queryByTestId('weitergabe')).toBeNull();
+        expect(screen.queryByTestId('lobby-spiel-fehlt')).toBeNull();
+        pruefe(sicht);
+      } catch (grund) {
+        throw new Error(`${lage}: ${(grund as Error).message}`);
+      }
+      await unmount();
+    }
+  } finally {
+    jest.useRealTimers();
+  }
+}
+
+describe('Partie auf dem eigenen Handy', () => {
+  it('zeigt als Mitspieler jede Lage einer ganzen Partie, nie „Handy weitergeben“', async () => {
+    const sichten = await sammleSichten('gast', 3);
+    expect(sichten.length).toBeGreaterThan(20);
+    await zeigeAlle(sichten, (s) => {
+      expect(screen.getByTestId('lobby-meine-chips')).toBeOnTheScreen();
+      // „Weiter“ gibt es nur beim Host.
+      expect(screen.queryByTestId('partie-weiter')).toBeNull();
+      if (s.partie?.phase === 'spiel' && s.privat?.zug) {
+        expect(screen.getByTestId('mein-zug')).toBeOnTheScreen();
+      }
+    });
+  });
+
+  it('zeigt als Host jede Lage, mit „Weiter“ in den Auflösungen', async () => {
+    const sichten = await sammleSichten('host', 11);
+    let weiter = 0;
+    await zeigeAlle(sichten, (s) => {
+      if (s.partie?.phase !== 'spiel') return;
+      if (screen.queryByTestId('partie-weiter')) weiter += 1;
+      expect(screen.queryByTestId('partie-wartet')).toBeNull();
+    });
+    expect(weiter).toBeGreaterThan(3);
+  });
+
+  it('zeigt Zuschauern alles Öffentliche, aber keine Eingabe', async () => {
+    const sichten = await sammleSichten('zuschauer', 5);
+    await zeigeAlle(sichten, () => {
+      expect(screen.getByTestId('lobby-zuschauer-schild')).toBeOnTheScreen();
+      expect(screen.queryByTestId('mein-zug')).toBeNull();
+      expect(screen.queryByTestId('joker-einsetzen')).toBeNull();
+    });
+  });
+});
+
+describe('Schätz & Wette auf dem eigenen Handy', () => {
+  const lage = async (teil: 'wette' | 'schaetzung' | null) => {
+    const sichten = await sammleSichten('gast', 3);
+    const sicht = sichten.find(
+      (s) =>
+        s.partie?.runde?.id === 'schaetzWette' &&
+        (s.partie.runde.ansicht as SchaetzWetteAnsicht).schritt === 'schaetzen' &&
+        (s.privat?.runde as SchaetzWetteEigenes | undefined)?.teil === teil,
+    );
+    if (!sicht) throw new Error(`Keine Lage für ${teil}`);
+    return sicht;
+  };
+  const zeige = async (sicht: LobbySicht, senden: jest.Mock) =>
+    render(
+      <SchaetzWetteLobby
+        ansicht={sicht.partie!.runde!.ansicht as SchaetzWetteAnsicht}
+        eigenes={sicht.privat!.runde as SchaetzWetteEigenes}
+        ich={sicht.ich}
+        spieler={sicht.partie!.spieler}
+        pausiert={false}
+        frist={sicht.frist}
+        senden={senden}
+      />,
+    );
+
+  it('schickt die eigene Wette nur für sich selbst', async () => {
+    const sicht = await lage('wette');
+    const senden = jest.fn();
+    await zeige(sicht, senden);
+    expect(screen.getByText('Du bist dran')).toBeOnTheScreen();
+    expect(screen.getByTestId('eingabe-timer')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByTestId('wette-abgeben'));
+    expect(senden).toHaveBeenCalledWith({
+      typ: 'wette',
+      spieler: sicht.ich,
+      auf: null,
+      einsatz: 0,
+    });
+  });
+
+  it('zeigt nach der Abgabe die eigene Schätzung und wer noch überlegt', async () => {
+    const sicht = await lage(null);
+    await zeige(sicht, jest.fn());
+    expect(screen.getByTestId('lobby-warten')).toBeOnTheScreen();
+    expect(screen.getByTestId('lobby-abgegeben')).toHaveTextContent(/Deine Schätzung: /);
+    const offen = (sicht.partie!.runde!.ansicht as SchaetzWetteAnsicht).offen;
+    for (const id of offen) expect(screen.getByTestId(`lobby-offen-${id}`)).toBeOnTheScreen();
+    expect(screen.queryByTestId(`lobby-offen-${sicht.ich}`)).toBeNull();
+  });
+});

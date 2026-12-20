@@ -134,6 +134,33 @@ function oeffentlichesErgebnis(z: SchaetzWetteZustand) {
   return { ...rest, frage, aufgedeckt: schaetzungen, gesetzt: wetten };
 }
 
+/** Für alle sichtbar. Schätzungen und Wetten sind erst bei der Auflösung dabei. */
+function ansicht(z: SchaetzWetteZustand) {
+  const frage = z.fragen[z.index];
+  return {
+    schritt: z.schritt,
+    index: z.index,
+    anzahl: z.fragen.length,
+    teilnehmer: z.teilnehmer,
+    frage: frage ? { id: frage.id, frage: frage.frage, einheit: frage.einheit } : null,
+    offen: z.schritt === 'schaetzen' ? offen(z) : [],
+    ergebnis: z.schritt === 'aufloesung' ? oeffentlichesErgebnis(z) : undefined,
+  };
+}
+
+/** Nur für diesen Spieler: seine Eingaben und was er gerade tun muss (Lobby). */
+function eigeneAnsicht(z: SchaetzWetteZustand, spieler: SpielerId) {
+  const dran = z.schritt === 'schaetzen' && offen(z).includes(spieler);
+  return {
+    eigeneSchaetzung: z.schaetzungen[spieler] ?? null,
+    eigeneWette: z.wetten[spieler] ?? null,
+    teil: !dran ? null : wettetGerade(z, spieler) ? ('wette' as const) : ('schaetzung' as const),
+  };
+}
+
+export type SchaetzWetteAnsicht = ReturnType<typeof ansicht>;
+export type SchaetzWetteEigenes = ReturnType<typeof eigeneAnsicht>;
+
 export const schaetzWette: Minispiel<SchaetzWetteZustand, SchaetzWetteAktion, SchaetzFrage> = {
   id: 'schaetzWette',
   saeule: 'wissen',
@@ -256,28 +283,16 @@ export const schaetzWette: Minispiel<SchaetzWetteZustand, SchaetzWetteAktion, Sc
     return werte;
   },
 
-  oeffentlich(z) {
-    const frage = z.fragen[z.index];
-    const basis = {
-      schritt: z.schritt,
-      index: z.index,
-      anzahl: z.fragen.length,
-      frage: frage ? { id: frage.id, frage: frage.frage, einheit: frage.einheit } : null,
-      offen: schaetzWette.schritt(z).offen,
-    };
-    // Schätzungen und Wetten sind erst bei der Auflösung öffentlich.
-    if (z.schritt === 'schaetzen') return basis;
-    return {
-      ...basis,
-      ergebnis: z.schritt === 'aufloesung' ? oeffentlichesErgebnis(z) : undefined,
-    };
-  },
+  oeffentlich: ansicht,
+  privat: eigeneAnsicht,
 
-  privat(z, spieler) {
-    return {
-      eigeneSchaetzung: z.schaetzungen[spieler] ?? null,
-      eigeneWette: z.wetten[spieler] ?? null,
-    };
+  zug(z, spieler) {
+    const teil = eigeneAnsicht(z, spieler).teil;
+    if (!teil) return null;
+    // Die Wette hat 20 s, die Zahl 30 s; nur bei der Zahl wirkt „Zeit halbieren“.
+    return teil === 'wette'
+      ? { name: `wette-${z.index}`, timerMs: TIMER_MS.wetten }
+      : { name: `schaetzung-${z.index}`, timerMs: TIMER_MS.zahlEingeben, halbierbar: true };
   },
 
   zufallsAktion(z, kontext, zufall: Zufall) {

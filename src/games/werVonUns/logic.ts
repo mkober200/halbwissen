@@ -112,6 +112,38 @@ function nachAbgabe(z: WerVonUnsZustand): Schrittergebnis<WerVonUnsZustand> {
   return offeneSpieler(z.teilnehmer, z.abgaben).length > 0 ? { zustand: z } : aufloesen(z);
 }
 
+/** Für alle sichtbar. Wer für wen gestimmt hat, steht nie darin (SPEC 6.11). */
+function ansicht(z: WerVonUnsZustand) {
+  const frage = z.fragen[z.index];
+  const letztes = z.ergebnisse[z.ergebnisse.length - 1];
+  return {
+    schritt: z.schritt,
+    index: z.index,
+    anzahl: z.fragen.length,
+    teilnehmer: z.teilnehmer,
+    frage: frage ? { id: frage.id, frage: frage.frage, tags: frage.tags } : null,
+    offen: z.schritt === 'abstimmen' ? offeneSpieler(z.teilnehmer, z.abgaben) : [],
+    ergebnis:
+      z.schritt === 'aufloesung' && letztes
+        ? {
+            stimmenProPerson: letztes.stimmenProPerson,
+            spitze: letztes.spitze,
+            richtigGetippt: letztes.richtigGetippt,
+            // Die Einsätze stehen in der Auflösung neben den Chips; die Stimmen nie.
+            gesetzt: letztes.einsaetze,
+            chips: letztes.chips,
+          }
+        : undefined,
+  };
+}
+
+function eigeneAnsicht(z: WerVonUnsZustand, spieler: SpielerId) {
+  return { eigeneAbgabe: z.abgaben[spieler] ?? null };
+}
+
+export type WerVonUnsAnsicht = ReturnType<typeof ansicht>;
+export type WerVonUnsEigenes = ReturnType<typeof eigeneAnsicht>;
+
 export const werVonUns: Minispiel<WerVonUnsZustand, WerVonUnsAktion, WerVonUnsFrage> = {
   id: 'werVonUns',
   saeule: 'soziales',
@@ -217,30 +249,8 @@ export const werVonUns: Minispiel<WerVonUnsZustand, WerVonUnsAktion, WerVonUnsFr
     return werte;
   },
 
-  oeffentlich(z) {
-    const frage = z.fragen[z.index];
-    const letztes = z.ergebnisse[z.ergebnisse.length - 1];
-    return {
-      schritt: z.schritt,
-      index: z.index,
-      anzahl: z.fragen.length,
-      frage: frage ? { id: frage.id, frage: frage.frage } : null,
-      offen: werVonUns.schritt(z).offen,
-      ergebnis:
-        z.schritt === 'aufloesung' && letztes
-          ? {
-              stimmenProPerson: letztes.stimmenProPerson,
-              spitze: letztes.spitze,
-              richtigGetippt: letztes.richtigGetippt,
-              chips: letztes.chips,
-            }
-          : undefined,
-    };
-  },
-
-  privat(z, spieler) {
-    return { eigeneAbgabe: z.abgaben[spieler] ?? null };
-  },
+  oeffentlich: ansicht,
+  privat: eigeneAnsicht,
 
   zufallsAktion(z, kontext, zufall) {
     const spieler = werVonUns.schritt(z).offen[0];

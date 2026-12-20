@@ -1330,3 +1330,52 @@ Format pro Eintrag:
 - **Betrifft:** „Trommelwirbel mit Klang“, „Auslosungs-Walze“
 - **Entscheidung:** Der Trommelwirbel ist etwas langsamer (ein Schlag alle 62 ms statt 38 ms) und endet mit einem Tusch aus Basstrommel und ausklingendem Becken (nur Rauschen, keine hohen Töne), genau wenn die Auflösung erscheint. Die Walze dreht 3 s statt 3,4 s und klickt von Anfang an bei jeder Kachel (mehrere Abspieler, damit kein Klick verschluckt wird).
 - **Begründung:** Wunsch des Nutzers: Trommel langsamer, am Ende das typische Auflösungs-Geräusch, Walze klickt direkt und dreht ungefähr 3 Sekunden.
+
+## 2026-12-20 · Lobby: Firebase statt Supabase
+
+- **Betrifft:** SPEC 18.1 (Stack), 18.4 (Lobby-Architektur), 18.5 (Datenbank), 18.6 (Einladung); CLAUDE.md „Stack“; Sicherheit (Schlüssel)
+- **Entscheidung:** Die Lobby läuft über Firebase (Projekt `halbwissen`, Tarif Spark, kostenlos): Realtime Database in Belgien (europe-west1), anonyme Anmeldung, Sicherheitsregeln. Es gibt keinen eigenen Server-Code, weil Cloud Functions im kostenlosen Tarif fehlen. Supabase wird nicht benutzt.
+  - Die Architektur aus SPEC 18.4 bleibt: Der Host führt die Engine aus, alle anderen schicken nur Absichten. Statt Kanälen und Tabellen gibt es Pfade in der Datenbank: Raum, öffentlicher Stand, pro Spieler ein privater Pfad, Absichten an den Host, Snapshot nur für den Host, Anwesenheit.
+  - Was bei Supabase eine Edge Function geprüft hätte (`join_room`, `claim_host`), prüfen die Sicherheitsregeln: Host wird nur, wer Spieler im Raum ist und wenn der Herzschlag des Hosts älter als 15 Sekunden ist. Den Beitritt nimmt das Host-Handy an (Höchstzahl, doppelter Name, gesperrt).
+  - Der Dienst steckt hinter einer Schnittstelle (`LobbyDienst`, `Leitung` in `src/net`). Engine, Sitzungen und Oberfläche kennen Firebase nicht; ein anderer Dienst wäre ein neuer Adapter.
+  - Die drei Werte der Firebase-App (`EXPO_PUBLIC_FIREBASE_API_KEY`, `EXPO_PUBLIC_FIREBASE_DATABASE_URL`, `EXPO_PUBLIC_FIREBASE_PROJECT_ID`) stehen als Variablen in der Umgebung und nie im Repository. Fehlt einer, bleibt die Lobby auf „Bald“. Der Firebase-`apiKey` ist kein Geheimnis im engen Sinn (er steckt in jeder ausgelieferten App); den Zugriff schützen allein die Sicherheitsregeln. Er wird trotzdem wie ein Schlüssel behandelt: nie im Chat, nie in Git.
+  - Grenzen des kostenlosen Tarifs: 100 Handys gleichzeitig über alle Räume zusammen, 1 GB Speicher, 10 GB Download im Monat. Für mehr braucht es den Tarif Blaze (Kreditkarte).
+  - Offen: Räume aufräumen (verwaiste Räume werden bisher nur überschrieben), Zustandsänderungen als Differenzen (SPEC 18.4), Platz 10 Minuten reservieren, QR-Code.
+- **Begründung:** Wunsch des Nutzers („ja wir machen firebase“): kostenlos, und das Projekt wird bei Nichtnutzung nicht pausiert.
+
+## 2026-12-20 · Lobby: Raum, Beitritt per Code und Host
+
+- **Betrifft:** SPEC 3.3, 4.1, 4.4, 4.6, 4.7, 13, 18.4; Bildschirme „Lobby erstellen“, „Lobby beitreten“, Warteraum; ändert „Modus wählen“ (Schild „Bald“)
+- **Entscheidung:**
+  - **Erstellen:** Name eingeben, „Raum erstellen“. Das Handy ist Host und zeigt den Code mit 4 Zeichen groß an. Länge und Altersstufe stellt nur der Host im Warteraum ein; 18+ ist nie vorgewählt und braucht jedes Mal die Bestätigung.
+  - **Beitreten:** Code eintippen (Groß- und Kleinschreibung egal), oder über den Link `halbwissen://join/CODE`, der den Code schon einträgt. Schalter „Nur zuschauen“. Abgelehnt wird mit einem Satz: Raum gibt es nicht, Name leer oder zu lang, Name im Raum schon vergeben, vom Host entfernt, Raum antwortet nicht. Der 13. Spieler wird Zuschauer (SPEC 3.3).
+  - **Warteraum:** Alle sehen dieselben Mitglieder, wer gerade nicht verbunden ist und wer das Spiel leitet. „Einladen“ teilt Code und Link. Der Host kann Spieler entfernen (sie können nicht wieder beitreten) und startet ab 3 Spielern.
+  - **Host führt:** Nur beim Host gibt es „Los geht’s“, „Weiter“ und das Host-Menü. Alle anderen sehen stattdessen „… startet die Runde.“ bzw. „… tippt auf Weiter.“
+  - **Zeit:** Jede Frist läuft auf dem Host-Handy ab, mit 1,5 Sekunden Kulanz für knappe Eingaben. Die Uhr auf dem eigenen Handy zeigt die Zeit nur an. Wer nichts eingibt, hat „keine Antwort“. In der Pause stehen alle Fristen. Der Zwischenstand geht beim Host nach Trommelwirbel und 5 Sekunden von selbst weiter.
+  - **Unterwegs:** Wer während der Partie beitritt, steigt zur nächsten Runde ein. Wer die Verbindung verliert, bekommt beim Wiederkommen den aktuellen Stand und seine eigene Sicht.
+  - **Host-Wechsel:** Verlässt der Host den Raum, übernimmt sofort der am längsten anwesende verbundene Spieler. Fehlt der Herzschlag des Hosts 15 Sekunden, ebenso. Zuschauer werden nie Host. Der neue Host spielt mit dem letzten Snapshot weiter; den schreibt der Host nach jedem Phasenwechsel sofort und nach jeder anderen Eingabe kurz gesammelt (0,4 s).
+  - **Zusammengehöriger Stand:** Öffentliches und Eigenes kommen getrennt an. Ein Handy zeigt einen neuen Stand erst, wenn beide Hälften zur selben Version gehören (höchstens 1,5 s Wartezeit), damit nie die eigene Eingabe der letzten Frage unter der neuen steht.
+  - **Modus wählen:** „Lobby erstellen“ und „Lobby beitreten“ lassen sich antippen, sobald ein Dienst dahintersteht; sonst tragen sie weiter das Schild „Bald“.
+  - Noch nicht gebaut: QR-Code anzeigen und scannen, Platz 10 Minuten reservieren, Hinweis „… ist jetzt Host“, Prüfung, ob alle Handys dieselbe App-Version haben.
+- **Begründung:** SPEC 3.3 und 18.4, auf einen Dienst ohne Server-Code übertragen. Was die SPEC offen lässt (doppelte Namen, wer weitertippt, Kulanz), ist hier festgelegt.
+
+## 2026-12-20 · Lobby: Einzel-Ansicht auf dem eigenen Handy
+
+- **Betrifft:** SPEC 3.3, 4.4, 6.1, 8.1, 9.1, 10; Spiele in der Lobby; Joker; Finale; Länge der Partie in der Lobby
+- **Entscheidung:** In der Lobby spielt jeder auf dem eigenen Handy, alle gleichzeitig. „Handy weitergeben“ gibt es dort nicht.
+  - **Eigene Eingabe:** Oben „Du bist dran“ mit der eigenen Figur und der Uhr, darunter dieselbe Eingabe wie im Ein-Handy-Modus. Danach „Abgegeben“ mit der eigenen Eingabe und darunter, wer noch überlegt. Was die anderen eingegeben haben, steht erst in der Auflösung.
+  - **Auflösung:** dieselben Bildschirme wie im Ein-Handy-Modus, gebaut aus dem öffentlichen Ergebnis.
+  - **Kopfzeile:** Runde, die eigenen Chips (Zuschauer: Schild „Zuschauer“), „?“ für die Spielkarte. Das Menü ist beim Host das Host-Menü, bei allen anderen „Raum verlassen“.
+  - **Spiele:** In der Lobby werden nur Spiele ausgelost, die eine Einzel-Ansicht haben. Zuerst: Schätz & Wette, Wer von uns …?, Innere Uhr, dazu das Finale. Bis weitere Spiele dazukommen, hat eine Lobby-Partie darum unabhängig von der gewählten Länge 3 Spiele und das Finale; der Warteraum sagt das.
+  - **Schätz & Wette:** erst die eigene Wette, dann die eigene Schätzung, jeder für sich. **Wer von uns …?:** jeder stimmt und setzt auf dem eigenen Handy. **Innere Uhr:** jeder wettet auf sich und misst gleichzeitig auf dem eigenen Handy; eine Uhr ist dabei nicht zu sehen. **Finale:** Einsatz und Antwort auf dem eigenen Handy; nach dem Antippen gibt es keine Rückmeldung richtig/falsch, die kommt erst mit der Auflösung für alle.
+  - **Joker:** Jeder zieht seine Karte auf dem eigenen Handy und setzt sie dort ein. Welche Karten verdeckt liegen und wer welchen Joker hat, steht nie im öffentlichen Stand. Auf der Spielkarte steht, wer noch ziehen muss.
+  - **Zuschauer:** sehen alles Öffentliche, nie Geheimes, und haben keine Eingabe.
+  - **Endstand:** „Revanche“ hat nur der Host; alle anderen lesen „… kann eine Revanche starten.“
+  - Der Banner für bekannte Spiele (verkürzte Spielkarte) gilt in der Lobby noch nicht: Es kommt immer die ganze Spielkarte.
+- **Begründung:** Wunsch des Nutzers: „Die Einzel-Ansicht ist anders als die Ansicht auf einem Handy mit Weitergeben, das fällt natürlich weg“ und „die Spiele können dann ja auch parallel gespielt werden“.
+
+## 2026-12-20 · Probe-Lobby
+
+- **Betrifft:** Testversionen, Bildschirmfotos, Tests der Lobby
+- **Entscheidung:** Mit `EXPO_PUBLIC_LOBBY_PROBE=1` beim Hochladen einer Testversion läuft die Lobby ohne Server: Das Handy spielt drei Mitspieler selbst („Mia“, „Ben“, „Lea“ …). „Erstellen“ füllt den Raum nach und nach, „Beitreten“ führt mit jedem Code in einen Raum, den ein gespielter Mitspieler leitet und nach 6 Sekunden startet. Ein Banner „Probe-Lobby“ sagt das deutlich. Die Mitspieler laufen über dieselben Sitzungen wie echte Handys und sehen nur ihre eigene Sicht; nichts verlässt das Gerät. Ohne die Variable gibt es die Probe-Lobby nicht.
+- **Begründung:** So lässt sich die Einzel-Ansicht auf einem einzigen Handy ausprobieren und fotografieren, bevor mehrere echte Handys verbunden sind. Hilfsmittel für Tests, kein Spielmodus.

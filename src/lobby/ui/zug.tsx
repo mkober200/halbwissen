@@ -1,0 +1,135 @@
+/**
+ * Bausteine für die Einzel-Ansicht in der Lobby (DECISIONS.md „Lobby“): Jeder spielt auf dem
+ * eigenen Handy, alle gleichzeitig. Den Weitergabe-Screen gibt es hier nicht.
+ */
+import type { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+import { StyleSheet, View } from 'react-native';
+
+import type { BasisAktion } from '@/engine/minispiel';
+import type { Spieler, SpielerId } from '@/engine/typen';
+import type { Frist } from '@/net/sitzung';
+import { spielerMitId, useKurzerBildschirm } from '@/partie/ui/gemeinsam';
+import { Avatar } from '@/ui/Avatar';
+import { Schrift } from '@/ui/Schrift';
+import { useTheme } from '@/ui/theme';
+import { Timer } from '@/ui/Timer';
+import { abstand, kante, radius } from '@/ui/tokens';
+
+/** Was jede Einzel-Ansicht eines Spiels bekommt: nur Öffentliches und das Eigene. */
+export type LobbySpielProps<Ansicht, Eigenes, Aktion> = {
+  ansicht: Ansicht;
+  /** Null für Zuschauer. */
+  eigenes: Eigenes | null;
+  ich: SpielerId;
+  spieler: readonly Spieler[];
+  pausiert: boolean;
+  /** Die eigene Frist; sie läuft beim Host ab (SPEC 18.4). */
+  frist: Frist | null;
+  senden: (aktion: Aktion | BasisAktion) => void;
+};
+
+type ZugProps = {
+  spieler: Spieler;
+  frist: Frist | null;
+  /** Ohne Uhr, z. B. bei der Inneren Uhr: Dort darf keine Zeit zu sehen sein. */
+  ohneTimer?: boolean;
+  children: ReactNode;
+};
+
+/**
+ * Der eigene Zug: oben „Du bist dran“ mit der eigenen Figur und der Uhr, darunter die Eingabe.
+ * Die Zeit läuft beim Host ab; die Uhr hier zeigt sie nur an.
+ */
+export function MeinZug({ spieler, frist, ohneTimer = false, children }: ZugProps) {
+  const { t } = useTranslation();
+  const kurz = useKurzerBildschirm();
+  return (
+    <View style={[styles.zug, kurz && styles.zugKurz]} testID="mein-zug">
+      <View style={styles.dran}>
+        <Avatar wahl={spieler.avatar} groesse={kurz ? 32 : 40} stimmung="dran" />
+        <Schrift art="ueberschrift" style={styles.flex} numberOfLines={2}>
+          {t('lobby.duBistDran')}
+        </Schrift>
+        {frist && !ohneTimer ? (
+          <Timer
+            key={frist.name}
+            dauerMs={frist.dauerMs}
+            laeuft={frist.endet !== null}
+            groesse={kurz ? 48 : 56}
+            testID="eingabe-timer"
+          />
+        ) : null}
+      </View>
+      {children}
+    </View>
+  );
+}
+
+type WartenProps = {
+  /** Was oben steht, z. B. die Frage. */
+  children?: ReactNode;
+  /** Was man selbst abgegeben hat, z. B. „Deine Schätzung: 1.200“. Ohne Angabe: Zuschauer. */
+  abgegeben?: string | null;
+  /** Wer noch überlegt. */
+  offen: readonly SpielerId[];
+  spieler: readonly Spieler[];
+};
+
+/**
+ * Nach der eigenen Eingabe, oder als Zuschauer: Man sieht, wer noch überlegt. Was die anderen
+ * eingegeben haben, steht erst in der Auflösung.
+ */
+export function Warten({ children, abgegeben, offen, spieler }: WartenProps) {
+  const { t } = useTranslation();
+  const { farben } = useTheme();
+  return (
+    <View style={styles.zug} testID="lobby-warten">
+      {children}
+      {abgegeben !== undefined ? (
+        <View
+          style={[
+            styles.abgegeben,
+            { backgroundColor: farben.flaeche, borderColor: farben.linien },
+          ]}
+          testID="lobby-abgegeben"
+        >
+          <Schrift art="textFett">{t('lobby.abgegeben')}</Schrift>
+          {abgegeben ? <Schrift>{abgegeben}</Schrift> : null}
+        </View>
+      ) : null}
+      <Schrift art="etikett" gedaempft>
+        {t('lobby.nochDran', { count: offen.length })}
+      </Schrift>
+      <View style={styles.offen}>
+        {offen.map((id) => {
+          const s = spielerMitId(spieler, id);
+          return (
+            <View key={id} style={styles.person} testID={`lobby-offen-${id}`}>
+              <Avatar wahl={s.avatar} groesse={44} stimmung="dran" />
+              <Schrift art="klein" numberOfLines={1}>
+                {s.name}
+              </Schrift>
+            </View>
+          );
+        })}
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  zug: { gap: abstand.m },
+  zugKurz: { gap: abstand.s },
+  dran: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
+  flex: { flex: 1 },
+  abgegeben: {
+    gap: abstand.xs,
+    padding: abstand.m,
+    borderWidth: 2,
+    borderBottomWidth: kante.kachel,
+    borderRadius: radius.kachel,
+  },
+  offen: { flexDirection: 'row', flexWrap: 'wrap', gap: abstand.m },
+  person: { alignItems: 'center', gap: abstand.xs, width: 64 },
+});

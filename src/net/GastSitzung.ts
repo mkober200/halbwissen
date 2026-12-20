@@ -19,6 +19,7 @@ import type { AnEinen } from './protokoll';
 import {
   type Frist,
   HALLO_WIEDERHOLEN_MS,
+  NACHZUEGLER_MS,
   HOST_NOCHMAL_MS,
   HOST_PUFFER_MS,
   HOST_STAFFEL_MS,
@@ -51,6 +52,18 @@ export class GastSitzung implements Sitzung {
   private privat: PrivateSicht | null = null;
   private frist: Frist | null = null;
   private version = -1;
+  private privatVersion = -1;
+  /**
+   * Was die Oberfläche sieht. Öffentliches und Eigenes kommen in zwei Nachrichten; gezeigt wird
+   * ein neuer Stand erst, wenn beide zur selben Version gehören. Sonst stünde für einen Moment
+   * die eigene Eingabe der letzten Frage unter der neuen.
+   */
+  private gezeigt: Pick<LobbySicht, 'partie' | 'privat' | 'frist'> = {
+    partie: null,
+    privat: null,
+    frist: null,
+  };
+  private nachzueglerAus: (() => void) | null = null;
   private anwesend: ReadonlySet<string>;
   private verbunden = true;
   private ende: SitzungsEnde | null = null;
@@ -94,9 +107,7 @@ export class GastSitzung implements Sitzung {
       ich: this.ich,
       istHost: false,
       raum: this.raum,
-      partie: this.partie,
-      privat: this.privat,
-      frist: this.frist,
+      ...this.gezeigt,
       verbunden: this.verbunden,
       hostFehlt: this.fehltHost(),
       ende: this.ende,
@@ -110,6 +121,29 @@ export class GastSitzung implements Sitzung {
     return () => {
       this.zuhoerer.delete(zuhoerer);
     };
+  }
+
+  /** Übernimmt Öffentliches und Eigenes in die Anzeige, sobald beides zusammenpasst. */
+  private gleicheAb(): void {
+    const spieltMit = this.partie?.spieler.some((s) => s.id === this.ich) ?? false;
+    const passt = !this.partie || !spieltMit || this.privatVersion === this.version;
+    if (!passt) {
+      // Fehlt die zweite Hälfte länger, lieber den neuen Stand zeigen als gar keinen.
+      this.nachzueglerAus ??= this.uhr.nach(NACHZUEGLER_MS, () => {
+        this.nachzueglerAus = null;
+        if (this.geschlossen) return;
+        this.zeige();
+        this.melde();
+      });
+      return;
+    }
+    this.zeige();
+  }
+
+  private zeige(): void {
+    this.nachzueglerAus?.();
+    this.nachzueglerAus = null;
+    this.gezeigt = { partie: this.partie, privat: this.privat, frist: this.frist };
   }
 
   private melde(): void {
@@ -137,6 +171,7 @@ export class GastSitzung implements Sitzung {
     if (hostWechsel) {
       // Ein neuer Host zählt seine Versionen neu.
       this.version = -1;
+      this.privatVersion = -1;
       this.hostGegangen = false;
     }
     if (!mitglied(this.raum, this.ich)) {
@@ -163,9 +198,11 @@ export class GastSitzung implements Sitzung {
           this.privat = null;
           this.frist = null;
         }
+        this.gleicheAb();
         break;
       case 'privat': {
         if (nachricht.version < this.version) return;
+        this.privatVersion = nachricht.version;
         this.privat = nachricht.sicht;
         const f = nachricht.frist;
         this.frist = f
@@ -176,6 +213,7 @@ export class GastSitzung implements Sitzung {
               restMs: f.restMs,
             }
           : null;
+        this.gleicheAb();
         break;
       }
       case 'abgelehnt':
@@ -289,6 +327,7 @@ export class GastSitzung implements Sitzung {
     if (this.geschlossen) return;
     this.geschlossen = true;
     this.halloAus?.();
+    this.nachzueglerAus?.();
     this.uebernahmeAus?.();
     for (const ab of this.abmelden) ab();
     this.leitung.schliessen();

@@ -26,7 +26,8 @@ export function Endstand({
   onZumStart,
 }: {
   zustand: PartieZustand;
-  onRevanche: () => void;
+  /** Ohne Angabe gibt es den Knopf nicht: In der Lobby startet nur der Host die Revanche. */
+  onRevanche?: () => void;
   onZumStart: () => void;
 }) {
   const { t } = useTranslation();
@@ -92,15 +93,18 @@ export function Endstand({
         ) : null}
         {/* Nach dem Podium stehen Revanche und Zum Start nebeneinander, damit nichts scrollt. */}
         <View style={fertig && !ehrungen ? styles.zeile : styles.knoepfe}>
-          <Knopf
-            art={fertig && !ehrungen ? 'zweit' : undefined}
-            titel={t('partie.revanche')}
-            symbol={symbol.revanche}
-            onPress={onRevanche}
-            kompakt={fertig && !ehrungen}
-            style={fertig && !ehrungen ? styles.flex : undefined}
-            testID="revanche"
-          />
+          {/* In der Lobby startet nur der Host die Revanche. */}
+          {onRevanche ? (
+            <Knopf
+              art={fertig && !ehrungen ? 'zweit' : undefined}
+              titel={t('partie.revanche')}
+              symbol={symbol.revanche}
+              onPress={onRevanche}
+              kompakt={fertig && !ehrungen}
+              style={fertig && !ehrungen ? styles.flex : undefined}
+              testID="revanche"
+            />
+          ) : null}
           <Knopf
             art="zweit"
             titel={t('partie.zumStart')}

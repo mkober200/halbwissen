@@ -78,7 +78,7 @@ export function JokerTor({
 }
 
 /** Was Joker sind und was jeder der vier kann. */
-function JokerErklaerung({ onVerstanden }: { onVerstanden: () => void }) {
+export function JokerErklaerung({ onVerstanden }: { onVerstanden: () => void }) {
   const { t } = useTranslation();
   const { farben } = useTheme();
   const kurz = useKurzerBildschirm();

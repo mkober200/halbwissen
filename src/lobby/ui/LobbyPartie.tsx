@@ -1,0 +1,478 @@
+import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { BackHandler, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { doppelterEinsatz, halbierteZeit, JOKER_TYPEN } from '@/engine/joker';
+import type { PartieAktion, PartieZustand } from '@/engine/partie';
+import type { OeffentlichePartie } from '@/engine/sicht';
+import type { FinaleAnsicht, FinaleEigenes } from '@/games/finale/logic';
+import type { InnereUhrAnsicht, InnereUhrEigenes } from '@/games/innereUhr/logic';
+import type { SchaetzWetteAnsicht, SchaetzWetteEigenes } from '@/games/schaetzWette/logic';
+import type { WerVonUnsAnsicht, WerVonUnsEigenes } from '@/games/werVonUns/logic';
+import type { LobbySicht } from '@/net/sitzung';
+import { Auslosung } from '@/partie/ui/Auslosung';
+import { Endstand } from '@/partie/ui/Endstand';
+import { Spannung, spielerMitId } from '@/partie/ui/gemeinsam';
+import { HostMenue } from '@/partie/ui/HostMenue';
+import { JokerErklaerung } from '@/partie/ui/Joker';
+import { JokerKontext } from '@/partie/ui/JokerKontext';
+import { JokerZiehen } from '@/partie/ui/JokerZiehen';
+import { SpielkartenAnsicht } from '@/partie/ui/SpielkartenAnsicht';
+import { WeiterKontext } from '@/partie/ui/WeiterKontext';
+import { Zwischenstand } from '@/partie/ui/Zwischenstand';
+import { Banner } from '@/ui/Banner';
+import { ChipAnzeige } from '@/ui/ChipAnzeige';
+import { Dialog } from '@/ui/Dialog';
+import { Knopf } from '@/ui/Knopf';
+import { useHintergrundmusik } from '@/ui/musik';
+import { Schrift } from '@/ui/Schrift';
+import { SYMBOL_GEWICHT, spielSymbol, symbol } from '@/ui/symbole';
+import { useTheme } from '@/ui/theme';
+import { abstand, TIPPFLAECHE_MIN } from '@/ui/tokens';
+
+import { entferneAusLobby, sendeLobby, starteLobbyPartie } from '../store';
+import { LobbyJokerLeiste } from './LobbyJoker';
+import { LobbyStechen } from './LobbyStechen';
+import { FinaleLobby } from './spiele/FinaleLobby';
+import { InnereUhrLobby } from './spiele/InnereUhrLobby';
+import { SchaetzWetteLobby } from './spiele/SchaetzWetteLobby';
+import { WerVonUnsLobby } from './spiele/WerVonUnsLobby';
+
+/**
+ * Die öffentliche Partie für Bausteine, die sonst den vollen Zustand bekommen (Zwischenstand,
+ * Endstand, Host-Menü, Joker-Ansage). Sie lesen nur Felder, die auch öffentlich sind: Spieler,
+ * Chips, Phase, Plan-Kennungen, Joker dieser Runde, Statistik und Endstand.
+ */
+function alsZustand(partie: OeffentlichePartie): PartieZustand {
+  return partie as unknown as PartieZustand;
+}
+
+type Props = { sicht: LobbySicht; onVerlassen: () => void };
+
+/**
+ * Die Partie auf dem eigenen Handy (SPEC 3.3, 4.4, 18.4): Jeder sieht nur Öffentliches und sein
+ * Eigenes und spielt gleichzeitig mit allen anderen. Den Ablauf führt der Host: Nur bei ihm gibt
+ * es „Los geht’s“, „Weiter“ und das Host-Menü.
+ */
+export function LobbyPartie({ sicht, onVerlassen }: Props) {
+  const { t } = useTranslation();
+  const { farben } = useTheme();
+  const [menue, setMenue] = useState(false);
+  const [anleitung, setAnleitung] = useState(false);
+  const [neue, setNeue] = useState(false);
+  useHintergrundmusik(true);
+
+  const partie = sicht.partie;
+  const phase = partie?.phase;
+  // Android-Zurück öffnet das Menü, statt die Partie zu verlassen (DECISIONS.md).
+  useEffect(() => {
+    const abo = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (phase !== 'endstand') setMenue(true);
+      return true;
+    });
+    return () => abo.remove();
+  }, [phase]);
+
+  // Joker dieser Runde für die Chip-Anzeigen (SPEC 8).
+  const jokerRunde = partie?.joker.runde;
+  const jokerWirkung = useMemo(
+    () => ({
+      halbiert: halbierteZeit(jokerRunde ? { runde: jokerRunde } : undefined),
+      doppelt: doppelterEinsatz(jokerRunde ? { runde: jokerRunde } : undefined),
+    }),
+    [jokerRunde],
+  );
+
+  if (!partie) return null;
+  const { raum, istHost, ich } = sicht;
+  const z = alsZustand(partie);
+  const plan = partie.plan[partie.rundeIndex] ?? null;
+  const host = raum.mitglieder.find((m) => m.id === raum.hostId);
+  const selbst = partie.spieler.find((s) => s.id === ich);
+  const Hilfe = symbol.hilfe;
+  const Menue = symbol.menue;
+  const SpielSymbol = plan && partie.phase === 'spiel' ? spielSymbol[plan.id] : null;
+  const titel =
+    partie.phase === 'stechen'
+      ? t('stechen.titel')
+      : partie.phase === 'endstand'
+        ? t('partie.endstand')
+        : plan?.id === 'finale'
+          ? t('partie.finale')
+          : t('partie.rundeVon', { nummer: partie.rundeIndex + 1, anzahl: partie.plan.length });
+
+  // Entfernen geht über den Raum, damit der Spieler auch nicht wieder beitreten kann (SPEC 4.6).
+  const hostSenden = (aktion: PartieAktion) => {
+    if (aktion.typ === 'spielerEntfernen') void entferneAusLobby(aktion.spieler);
+    else sendeLobby(aktion);
+  };
+
+  return (
+    <SafeAreaView
+      style={[styles.wurzel, { backgroundColor: farben.hintergrund }]}
+      testID="lobby-partie"
+    >
+      <View style={styles.kopf}>
+        <View style={styles.titel} accessible accessibilityRole="header">
+          <View style={styles.titelZeile}>
+            {SpielSymbol ? (
+              <SpielSymbol size={20} color={farben.text} weight={SYMBOL_GEWICHT} />
+            ) : null}
+            <Schrift art="textFett" testID="partie-runde">
+              {titel}
+            </Schrift>
+          </View>
+          {partie.pausiert ? (
+            <Schrift art="klein" farbe={farben.akzent} testID="partie-pausiert">
+              {t('partie.pausiert')}
+            </Schrift>
+          ) : null}
+        </View>
+        {selbst ? (
+          <ChipAnzeige betrag={selbst.chips} testID="lobby-meine-chips" />
+        ) : (
+          <Schrift art="etikett" gedaempft testID="lobby-zuschauer-schild">
+            {t('lobby.zuschauerSchild')}
+          </Schrift>
+        )}
+        {plan && partie.phase !== 'endstand' ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('partie.hilfe')}
+            onPress={() => setAnleitung(true)}
+            style={styles.symbolKnopf}
+            testID="partie-hilfe"
+          >
+            <Hilfe size={28} color={farben.text} weight={SYMBOL_GEWICHT} />
+          </Pressable>
+        ) : null}
+        {partie.phase !== 'endstand' ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('partie.menue')}
+            onPress={() => setMenue(true)}
+            style={styles.symbolKnopf}
+            testID="partie-menue"
+          >
+            <Menue size={28} color={farben.text} weight={SYMBOL_GEWICHT} />
+          </Pressable>
+        ) : null}
+      </View>
+
+      {!sicht.verbunden || sicht.hostFehlt ? (
+        <View style={styles.hinweis}>
+          <Banner
+            art="fehler"
+            text={t(!sicht.verbunden ? 'lobby.verbindungWeg' : 'lobby.hostFehlt')}
+            testID="lobby-getrennt"
+          />
+        </View>
+      ) : null}
+
+      <JokerKontext.Provider value={jokerWirkung}>
+        <WeiterKontext.Provider value={istHost ? null : { wartenAuf: host?.name ?? '' }}>
+          {partie.phase === 'spielkarte' && plan ? (
+            <View style={styles.karte}>
+              <RundenStart key={`${partie.rundeIndex}-${plan.id}`} sicht={sicht} zustand={z} />
+            </View>
+          ) : (
+            <ScrollView contentContainerStyle={styles.inhalt} keyboardShouldPersistTaps="handled">
+              <Inhalt sicht={sicht} zustand={z} onVerlassen={onVerlassen} />
+            </ScrollView>
+          )}
+        </WeiterKontext.Provider>
+      </JokerKontext.Provider>
+
+      {istHost ? (
+        <HostMenue
+          sichtbar={menue && partie.phase !== 'endstand'}
+          zustand={z}
+          senden={hostSenden}
+          onSpielerHinzufuegen={() => setNeue(true)}
+          onSchliessen={() => setMenue(false)}
+        />
+      ) : (
+        <Dialog
+          sichtbar={menue && partie.phase !== 'endstand'}
+          titel={t('lobby.verlassenFrage')}
+          text={t('lobby.verlassenText')}
+          haupt={{
+            titel: t('lobby.verlassen'),
+            onPress: () => {
+              setMenue(false);
+              onVerlassen();
+            },
+          }}
+          zweit={{ titel: t('lobby.bleiben'), onPress: () => setMenue(false) }}
+          onSchliessen={() => setMenue(false)}
+          testID="lobby-verlassen-dialog"
+        />
+      )}
+      <Dialog
+        sichtbar={neue}
+        titel={t('lobby.neueSpielerTitel', { code: raum.code })}
+        text={t('lobby.neueSpielerText')}
+        haupt={{ titel: t('partie.schliessen'), onPress: () => setNeue(false) }}
+        onSchliessen={() => setNeue(false)}
+        testID="lobby-neue-spieler"
+      />
+      {plan ? (
+        // In der Lobby läuft die Zeit weiter, während die Spielkarte offen ist (SPEC 10.2).
+        <Modal visible={anleitung} animationType="slide" onRequestClose={() => setAnleitung(false)}>
+          <SafeAreaView
+            style={[styles.wurzel, styles.karte, { backgroundColor: farben.hintergrund }]}
+          >
+            <SpielkartenAnsicht id={plan.id} onLos={() => setAnleitung(false)} />
+          </SafeAreaView>
+        </Modal>
+      ) : null}
+    </SafeAreaView>
+  );
+}
+
+type TeilProps = { sicht: LobbySicht; zustand: PartieZustand };
+
+/**
+ * Anfang einer Runde auf dem eigenen Handy: Wer noch keinen Joker hat, zieht ihn jetzt. Dann die
+ * Auslosung und die Spielkarte mit dem eigenen Joker. „Los geht’s“ startet nur beim Host
+ * (SPEC 10.2); alle anderen sehen danach, auf wen sie warten.
+ */
+function RundenStart({ sicht, zustand: z }: TeilProps) {
+  const { t } = useTranslation();
+  const { istHost, ich, privat, raum } = sicht;
+  const partie = sicht.partie!;
+  const plan = partie.plan[partie.rundeIndex]!;
+  const [erklaert, setErklaert] = useState(false);
+  const [zeigeKarte, setZeigeKarte] = useState(false);
+  const [gelost, setGelost] = useState(plan.id === 'finale');
+  const [bereit, setBereit] = useState(false);
+  const selbst = spielerMitId(partie.spieler, ich);
+  const host = raum.mitglieder.find((m) => m.id === raum.hostId);
+
+  if (partie.joker.an && privat?.joker.ziehen && !erklaert) {
+    return (
+      <JokerErklaerung
+        onVerstanden={() => {
+          setErklaert(true);
+          if (istHost && !partie.joker.vorgestellt) sendeLobby({ typ: 'jokerVorgestellt' });
+        }}
+      />
+    );
+  }
+  if (privat && (privat.joker.ziehen || zeigeKarte)) {
+    const karte = privat.joker.karte;
+    // Vor dem Ziehen liegen die Karten verdeckt: Was darunter ist, weiß nur der Host.
+    const hand = privat.joker.hand ?? JOKER_TYPEN;
+    return (
+      <JokerZiehen
+        spieler={selbst}
+        hand={hand}
+        gezogen={karte && privat.joker.hand ? hand.indexOf(karte.typ) : null}
+        onZiehen={(index) => {
+          setZeigeKarte(true);
+          sendeLobby({ typ: 'jokerZiehen', spieler: ich, index });
+        }}
+        weiterTitel={t('partie.weiter')}
+        onWeiter={() => setZeigeKarte(false)}
+      />
+    );
+  }
+  if (!gelost && plan.id !== 'finale') {
+    return <Auslosung ziel={plan.id} runde={partie.rundeIndex} onFertig={() => setGelost(true)} />;
+  }
+
+  const offen = partie.jokerOffen.map((id) => spielerMitId(partie.spieler, id).name);
+  const leiste = (
+    <View style={styles.leiste}>
+      <LobbyJokerLeiste
+        zustand={z}
+        privat={privat}
+        ich={ich}
+        spieler={partie.spieler}
+        senden={sendeLobby}
+      />
+      {offen.length > 0 ? (
+        <Schrift art="klein" gedaempft mittig testID="lobby-joker-offen">
+          {t('lobby.jokerOffen', { namen: offen.join(', ') })}
+        </Schrift>
+      ) : null}
+    </View>
+  );
+
+  if (!istHost && bereit) {
+    return (
+      <View style={styles.bereit} testID="lobby-bereit">
+        <View style={styles.mitte}>
+          <Schrift art="titel" mittig>
+            {t('lobby.gleichLos')}
+          </Schrift>
+          <Schrift mittig gedaempft>
+            {t('lobby.hostStartetRunde', { name: host?.name ?? '' })}
+          </Schrift>
+        </View>
+        {leiste}
+        <Knopf
+          art="text"
+          titel={t('partie.hilfe')}
+          onPress={() => setBereit(false)}
+          testID="lobby-karte-nochmal"
+        />
+      </View>
+    );
+  }
+  return (
+    <SpielkartenAnsicht
+      id={plan.id}
+      onLos={() => (istHost ? sendeLobby({ typ: 'losGehts' }) : setBereit(true))}
+      vorDemKnopf={leiste}
+    />
+  );
+}
+
+function Inhalt({ sicht, zustand: z, onVerlassen }: TeilProps & { onVerlassen: () => void }) {
+  const { t } = useTranslation();
+  const { istHost, ich, privat, frist, raum } = sicht;
+  const partie = sicht.partie!;
+  const host = raum.mitglieder.find((m) => m.id === raum.hostId);
+  const rundeSenden = (aktion: { typ: string }) => sendeLobby({ typ: 'runde', aktion });
+  const basis = {
+    ich,
+    spieler: partie.spieler,
+    pausiert: partie.pausiert,
+    frist,
+    senden: rundeSenden,
+  };
+
+  switch (partie.phase) {
+    case 'zwischenstand':
+      return (
+        <Spannung key={`zwischenstand-${partie.rundeIndex}`} trommel>
+          {/* Beim Host geht es nach 5 Sekunden von selbst weiter; seine Sitzung zählt mit. */}
+          <Zwischenstand
+            zustand={z}
+            onWeiter={() => {
+              if (istHost) sendeLobby({ typ: 'weiter' });
+            }}
+          />
+        </Spannung>
+      );
+    case 'stechen':
+      return (
+        <LobbyStechen
+          partie={partie}
+          privat={privat}
+          ich={ich}
+          frist={frist}
+          senden={(aktion) => sendeLobby({ typ: 'stechen', aktion })}
+        />
+      );
+    case 'endstand':
+      return (
+        <>
+          <Endstand
+            zustand={z}
+            onRevanche={istHost ? () => void starteLobbyPartie() : undefined}
+            onZumStart={onVerlassen}
+          />
+          {!istHost ? (
+            <Schrift gedaempft mittig testID="lobby-revanche-hinweis">
+              {t('lobby.revancheHinweis', { name: host?.name ?? '' })}
+            </Schrift>
+          ) : null}
+        </>
+      );
+    case 'spiel': {
+      const runde = partie.runde;
+      if (!runde) return null;
+      // Zuschauer haben keine eigene Sicht (SPEC 13).
+      const eigenes = privat ? privat.runde : null;
+      switch (runde.id) {
+        case 'schaetzWette':
+          return (
+            <SchaetzWetteLobby
+              {...basis}
+              ansicht={runde.ansicht as SchaetzWetteAnsicht}
+              eigenes={eigenes as SchaetzWetteEigenes | null}
+            />
+          );
+        case 'werVonUns':
+          return (
+            <WerVonUnsLobby
+              {...basis}
+              ansicht={runde.ansicht as WerVonUnsAnsicht}
+              eigenes={eigenes as WerVonUnsEigenes | null}
+            />
+          );
+        case 'innereUhr':
+          return (
+            <InnereUhrLobby
+              {...basis}
+              ansicht={runde.ansicht as InnereUhrAnsicht}
+              eigenes={eigenes as InnereUhrEigenes | null}
+            />
+          );
+        case 'finale':
+          return (
+            <FinaleLobby
+              {...basis}
+              ansicht={runde.ansicht as FinaleAnsicht}
+              eigenes={eigenes as FinaleEigenes | null}
+            />
+          );
+        default:
+          // Kommt nicht vor: Die Lobby lost nur Spiele mit Einzel-Ansicht aus (`LOBBY_SPIELE`).
+          return <Schrift testID="lobby-spiel-fehlt">{t('lobby.spielFehlt')}</Schrift>;
+      }
+    }
+    default:
+      return null;
+  }
+}
+
+const styles = StyleSheet.create({
+  wurzel: { flex: 1 },
+  kopf: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: abstand.xs,
+    paddingHorizontal: abstand.m,
+    minHeight: TIPPFLAECHE_MIN + abstand.s,
+    width: '100%',
+    maxWidth: 560,
+    alignSelf: 'center',
+  },
+  titel: { flex: 1 },
+  titelZeile: { flexDirection: 'row', alignItems: 'center', gap: abstand.xs },
+  symbolKnopf: {
+    width: TIPPFLAECHE_MIN,
+    height: TIPPFLAECHE_MIN,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  hinweis: {
+    paddingHorizontal: abstand.m,
+    width: '100%',
+    maxWidth: 560,
+    alignSelf: 'center',
+  },
+  karte: {
+    flex: 1,
+    padding: abstand.l,
+    width: '100%',
+    maxWidth: 560,
+    alignSelf: 'center',
+  },
+  inhalt: {
+    flexGrow: 1,
+    paddingHorizontal: abstand.m,
+    paddingVertical: abstand.s,
+    gap: abstand.m,
+    width: '100%',
+    maxWidth: 560,
+    alignSelf: 'center',
+  },
+  leiste: { gap: abstand.s },
+  bereit: { flex: 1, gap: abstand.m },
+  mitte: { flex: 1, justifyContent: 'center', gap: abstand.s },
+});

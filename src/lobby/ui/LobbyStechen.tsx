@@ -1,0 +1,91 @@
+import { useTranslation } from 'react-i18next';
+
+import type { StechenAktion, StechenZustand } from '@/engine/stechen';
+import type { OeffentlichePartie, PrivateSicht } from '@/engine/sicht';
+import type { SpielerId } from '@/engine/typen';
+import { einheitHinweis, SchaetzEingabe } from '@/games/schaetzWette/ui/SchaetzEingabe';
+import type { Frist } from '@/net/sitzung';
+import { FrageKopf, spielerMitId } from '@/partie/ui/gemeinsam';
+import { StechenAnsicht } from '@/partie/ui/StechenAnsicht';
+import { mitEinheit } from '@/ui/zahlen';
+
+import { MeinZug, Warten } from './zug';
+
+type Props = {
+  partie: OeffentlichePartie;
+  privat: PrivateSicht | null;
+  ich: SpielerId;
+  frist: Frist | null;
+  senden: (aktion: StechenAktion) => void;
+};
+
+/**
+ * Stechen in der Lobby (DECISIONS.md „Stechen“): Die Beteiligten schätzen gleichzeitig auf dem
+ * eigenen Handy, alle anderen sehen zu. „Gegen“-Bildschirm und Auflösung sind dieselben wie im
+ * Ein-Handy-Modus.
+ */
+export function LobbyStechen({ partie, privat, ich, frist, senden }: Props) {
+  const { t } = useTranslation();
+  const s = partie.stechen;
+  if (!s) return null;
+  const { spieler } = partie;
+
+  if (s.schritt === 'schaetzen' && s.frage) {
+    const frage = s.frage;
+    const kopf = (
+      <FrageKopf
+        oben={t('stechen.titel')}
+        frage={frage.frage}
+        unten={einheitHinweis(t, frage.einheit)}
+      />
+    );
+    if (privat?.zug) {
+      return (
+        <MeinZug key={`stechen-${s.index}`} spieler={spielerMitId(spieler, ich)} frist={frist}>
+          {kopf}
+          <SchaetzEingabe
+            einheit={frage.einheit}
+            onFertig={(wert) => senden({ typ: 'schaetzung', spieler: ich, wert })}
+          />
+        </MeinZug>
+      );
+    }
+    const zahl = privat?.stechen;
+    return (
+      <Warten
+        abgegeben={
+          !s.beteiligte.includes(ich) || !privat
+            ? undefined
+            : typeof zahl === 'number'
+              ? t('lobby.deineSchaetzung', { zahl: mitEinheit(zahl, frage.einheit) })
+              : t('partie.keineEingabe')
+        }
+        offen={s.offen}
+        spieler={spieler}
+      >
+        {kopf}
+      </Warten>
+    );
+  }
+
+  // „Gegen“ und Auflösung zeigen nur Öffentliches; die Fragen selbst kennt nur der Host.
+  const letzte = s.runden[s.runden.length - 1];
+  const platzhalter = letzte?.frage ?? { id: '', frage: '', antwort: 0, einheit: '', quelle: '' };
+  const zustand: StechenZustand = {
+    beteiligte: s.beteiligte,
+    fragen: Array.from({ length: s.fragenAnzahl }, () => platzhalter),
+    index: s.index,
+    schritt: s.schritt,
+    schaetzungen: {},
+    runden: s.runden,
+    sieger: s.sieger,
+  };
+  return (
+    <StechenAnsicht
+      stechen={zustand}
+      spieler={spieler}
+      pausiert={partie.pausiert}
+      senden={senden}
+    />
+  );
+}

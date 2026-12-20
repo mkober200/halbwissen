@@ -1,0 +1,75 @@
+import { router } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+
+import { zumStart } from '@/bildschirme/zumStart';
+import { bestaetigeLobbyEnde, useLobbyStore, verlasseLobby } from '@/lobby/store';
+import { LobbyPartie } from '@/lobby/ui/LobbyPartie';
+import { Warteraum } from '@/lobby/ui/Warteraum';
+import { Bildschirm } from '@/ui/Bildschirm';
+import { Dialog } from '@/ui/Dialog';
+import { Knopf } from '@/ui/Knopf';
+import { Schrift } from '@/ui/Schrift';
+
+/**
+ * Der Raum einer Lobby (SPEC 3.3): erst der Warteraum, dann die Partie auf dem eigenen Handy.
+ * Wer entfernt wurde oder dessen Raum es nicht mehr gibt, sieht den Grund und kommt zum Start.
+ */
+export default function LobbyRaum() {
+  const { t } = useTranslation();
+  const sicht = useLobbyStore((s) => s.sicht);
+  const ende = useLobbyStore((s) => s.ende);
+  const probe = useLobbyStore((s) => s.probe);
+  const [frage, setFrage] = useState(false);
+
+  // Ohne Raum (z. B. nach einem Neustart der App) gibt es hier nichts zu sehen.
+  useEffect(() => {
+    if (!sicht && !ende) router.replace('/spielen');
+  }, [sicht, ende]);
+
+  const verlassen = () => {
+    setFrage(false);
+    void verlasseLobby().then(zumStart);
+  };
+
+  if (!sicht) {
+    if (!ende || ende === 'verlassen') return null;
+    return (
+      <Bildschirm mittig testID="lobby-ende">
+        <Schrift art="titel" mittig accessibilityRole="header">
+          {t(ende === 'entfernt' ? 'lobby.entferntTitel' : 'lobby.raumWegTitel')}
+        </Schrift>
+        <Schrift mittig>
+          {t(ende === 'entfernt' ? 'lobby.entferntText' : 'lobby.raumWegText')}
+        </Schrift>
+        <Knopf
+          titel={t('partie.zumStart')}
+          onPress={() => {
+            bestaetigeLobbyEnde();
+            zumStart();
+          }}
+          testID="lobby-ende-start"
+        />
+      </Bildschirm>
+    );
+  }
+
+  return (
+    <>
+      {sicht.partie ? (
+        <LobbyPartie sicht={sicht} onVerlassen={verlassen} />
+      ) : (
+        <Warteraum sicht={sicht} probe={probe} onVerlassen={() => setFrage(true)} />
+      )}
+      <Dialog
+        sichtbar={frage}
+        titel={t('lobby.verlassenFrage')}
+        text={t(sicht.istHost ? 'lobby.verlassenHostText' : 'lobby.verlassenText')}
+        haupt={{ titel: t('lobby.verlassen'), onPress: verlassen }}
+        zweit={{ titel: t('lobby.bleiben'), onPress: () => setFrage(false) }}
+        onSchliessen={() => setFrage(false)}
+        testID="lobby-verlassen-frage"
+      />
+    </>
+  );
+}

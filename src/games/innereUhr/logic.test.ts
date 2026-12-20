@@ -122,7 +122,10 @@ describe('Innere Uhr (SPEC 6.16 mit Siegerwette)', () => {
     expect(innereUhr.schritt(gewettet)).toMatchObject({ name: 'messen', geheim: true });
     expect(innereUhr.reduce(gewettet, wette('s1', 's1', 50), k).ok).toBe(false);
     expect(JSON.stringify(innereUhr.oeffentlich(gewettet))).not.toContain('150');
-    expect(innereUhr.privat(gewettet, 's1')).toEqual({ eigeneWette: { auf: 's1', einsatz: 150 } });
+    expect(innereUhr.privat(gewettet, 's1')).toEqual({
+      eigeneWette: { auf: 's1', einsatz: 150 },
+      teil: 'messung',
+    });
   });
 
   it('erlaubt die Wette nur auf sich selbst, damit niemand absichtlich schlecht stoppt', () => {

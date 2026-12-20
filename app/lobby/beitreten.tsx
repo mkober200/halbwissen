@@ -1,0 +1,107 @@
+import { router, useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { StyleSheet, View } from 'react-native';
+
+import { bereinigeCode, istCode } from '@/lobby/code';
+import { tritLobbyBei, useLobbyStore } from '@/lobby/store';
+import { CodeFeld, NameFeld } from '@/lobby/ui/Eingaben';
+import { lobbyFehler, useLobbyProfil } from '@/lobby/ui/gemeinsam';
+import { Avatar } from '@/ui/Avatar';
+import { Banner } from '@/ui/Banner';
+import { Bildschirm } from '@/ui/Bildschirm';
+import { Knopf } from '@/ui/Knopf';
+import { Schalter } from '@/ui/Schalter';
+import { Schrift } from '@/ui/Schrift';
+import { symbol } from '@/ui/symbole';
+import { abstand } from '@/ui/tokens';
+
+/**
+ * Lobby beitreten (SPEC 3.3): den 4-stelligen Code eintippen. Ein Einladungslink
+ * (`halbwissen://join/CODE`) füllt den Code schon aus. Wer nur zusehen will, wählt „Zuschauen“
+ * (SPEC 13).
+ */
+export default function LobbyBeitreten() {
+  const { t } = useTranslation();
+  const { code: ausLink } = useLocalSearchParams<{ code?: string }>();
+  const { name, setName, avatar, merke } = useLobbyProfil();
+  const probe = useLobbyStore((s) => s.probe);
+  const [code, setCode] = useState(() => bereinigeCode(ausLink ?? ''));
+  const [zuschauen, setZuschauen] = useState(false);
+  const [laeuft, setLaeuft] = useState(false);
+  const [grund, setGrund] = useState<string | null>(null);
+  const bereit = istCode(code) && name.trim() !== '';
+
+  const beitreten = async () => {
+    setLaeuft(true);
+    setGrund(null);
+    merke();
+    const ergebnis = await tritLobbyBei(code, { name: name.trim(), avatar }, zuschauen);
+    setLaeuft(false);
+    if (ergebnis.ok) router.replace('/lobby/raum');
+    else setGrund(ergebnis.grund);
+  };
+
+  return (
+    <Bildschirm
+      titel={t('modus.lobbyBeitreten')}
+      onZurueck={() => router.back()}
+      testID="lobby-beitreten"
+      unten={
+        <View style={styles.unten}>
+          {grund ? (
+            <Schrift mittig testID="lobby-fehler">
+              {lobbyFehler(t, grund)}
+            </Schrift>
+          ) : null}
+          <Knopf
+            titel={t(zuschauen ? 'lobby.zuschauenKnopf' : 'lobby.beitretenKnopf')}
+            symbol={symbol.spielen}
+            deaktiviert={!bereit || laeuft}
+            onPress={() => void beitreten()}
+            testID="lobby-beitreten-knopf"
+          />
+        </View>
+      }
+    >
+      {probe ? (
+        <Banner art="info" titel={t('lobby.probeTitel')} text={t('lobby.probeBeitreten')} />
+      ) : null}
+      <View style={styles.abschnitt}>
+        <Schrift art="ueberschrift" accessibilityRole="header" mittig>
+          {t('lobby.codeFrage')}
+        </Schrift>
+        <CodeFeld
+          wert={code}
+          onAendern={(neu) => {
+            setCode(neu);
+            setGrund(null);
+          }}
+        />
+        <Schrift gedaempft mittig>
+          {t('lobby.codeHinweis')}
+        </Schrift>
+      </View>
+      <View style={styles.zeile}>
+        <Avatar wahl={avatar} groesse={56} />
+        <View style={styles.flex}>
+          <NameFeld wert={name} onAendern={setName} />
+        </View>
+      </View>
+      <Schalter
+        titel={t('lobby.zuschauen')}
+        beschreibung={t('lobby.zuschauenText')}
+        wert={zuschauen}
+        onAendern={setZuschauen}
+        testID="lobby-zuschauen"
+      />
+    </Bildschirm>
+  );
+}
+
+const styles = StyleSheet.create({
+  unten: { gap: abstand.s },
+  abschnitt: { gap: abstand.m },
+  zeile: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
+  flex: { flex: 1 },
+});

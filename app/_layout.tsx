@@ -13,6 +13,7 @@ import { useEffect } from 'react';
 
 import { ladeGespeicherteEinstellungen } from '@/einstellungen/laden';
 import { useEinstellungsStore } from '@/einstellungen/store';
+import { richteLobbyEin } from '@/lobby/einrichten';
 import { richtePartieDiensteEin } from '@/partie/dienste';
 import { ladeKlaenge } from '@/ui/klang';
 import { useTheme } from '@/ui/theme';
@@ -35,6 +36,7 @@ export default function RootLayout() {
   useEffect(() => {
     void ladeGespeicherteEinstellungen();
     richtePartieDiensteEin();
+    richteLobbyEin();
     ladeKlaenge();
   }, []);
 
@@ -68,6 +70,11 @@ export default function RootLayout() {
         <Stack.Screen name="ein-handy/neuer-spieler" options={{ presentation: 'modal' }} />
         {/* Während der Partie führt Zurück ins Host-Menü, nie aus der Partie (DECISIONS.md). */}
         <Stack.Screen name="partie" options={{ gestureEnabled: false, animation: 'fade' }} />
+        <Stack.Screen name="lobby/erstellen" />
+        <Stack.Screen name="lobby/beitreten" />
+        {/* Aus dem Raum führt nur „Raum verlassen“, nie eine Wischgeste. */}
+        <Stack.Screen name="lobby/raum" options={{ gestureEnabled: false, animation: 'fade' }} />
+        <Stack.Screen name="join/[code]" options={{ animation: 'none' }} />
       </Stack>
     </>
   );

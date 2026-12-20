@@ -65,6 +65,8 @@ export const KULANZ_MS = 1_500;
 export const TROMMELWIRBEL_MS = 1_500;
 /** Mitspieler fragen so oft nach dem Stand, bis der Host geantwortet hat. */
 export const HALLO_WIEDERHOLEN_MS = 2_500;
+/** So lange wartet ein Handy auf die zweite Hälfte eines Stands (öffentlich + eigenes). */
+export const NACHZUEGLER_MS = 1_500;
 /** Jeder weitere Anwärter auf den Host wartet so viel länger, damit nicht alle zugleich fragen. */
 export const HOST_STAFFEL_MS = 3_000;
 /** So viel länger als die 15 Sekunden wartet der erste Anwärter, bevor er den Server fragt. */

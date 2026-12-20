@@ -6,7 +6,9 @@ import { istCode } from '../lobby/code';
 import { GastSitzung } from './GastSitzung';
 import { HostSitzung } from './HostSitzung';
 import { spieleUeberNetz } from './netzsimulation';
-import { KULANZ_MS, SICHERN_NACH_MS, TROMMELWIRBEL_MS } from './sitzung';
+import type { Leitung } from './leitung';
+import type { AnEinen } from './protokoll';
+import { KULANZ_MS, NACHZUEGLER_MS, SICHERN_NACH_MS, TROMMELWIRBEL_MS } from './sitzung';
 import { type Handy, testwelt, vollerZustand } from './testwelt';
 
 /** Wie über das Netz: ohne `undefined`. */
@@ -230,10 +232,13 @@ describe('Partie in der Lobby (SPEC 18.4)', () => {
     expect(a.verbindung.sicht().privat?.runde).toEqual({
       eigeneSchaetzung: 7,
       eigeneWette: { auf: b.ich, einsatz: 100 },
+      teil: null,
     });
+    // b hat noch nichts eingegeben: Er muss erst wetten.
     expect(b.verbindung.sicht().privat?.runde).toEqual({
       eigeneSchaetzung: null,
       eigeneWette: null,
+      teil: 'wette',
     });
     // Alle sehen nur, wer noch offen ist.
     for (const handy of [host, a, b]) {
@@ -574,5 +579,101 @@ describe('Ganze Partien über die Leitung', () => {
       expect(draht(handy.verbindung.sicht().privat)).toEqual(draht(privateSicht(z, handy.ich)));
       expect(draht(handy.verbindung.sicht().partie)).toEqual(draht(oeffentlicheSicht(z)));
     }
+  });
+});
+
+describe('Öffentliches und Eigenes gehören zusammen', () => {
+  it('zeigt einem Mitspieler nie den neuen Stand mit seiner alten privaten Sicht', async () => {
+    const w = testwelt(4, { erstesSpiel: 'schaetzWette', joker: false });
+    const { host, gaeste, alle } = await w.raumMit(3);
+    const gast = gaeste[0]!;
+    // Was beim Host zusammengehört: zu jeder öffentlichen Sicht die private dieses Gasts.
+    const paare = new Map<string, Set<string>>();
+    const merke = () => {
+      const z = vollerZustand(host);
+      if (!z) return;
+      const oeffentlich = JSON.stringify(draht(oeffentlicheSicht(z)));
+      const privat = JSON.stringify(draht(privateSicht(z, gast.ich)));
+      paare.set(oeffentlich, (paare.get(oeffentlich) ?? new Set()).add(privat));
+    };
+    host.verbindung.abonnieren(merke);
+    const gesehen: string[] = [];
+    const falsch: string[] = [];
+    gast.verbindung.abonnieren(() => {
+      const { partie, privat } = gast.verbindung.sicht();
+      if (!partie) return;
+      const ansicht = partie.runde?.ansicht as { schritt?: string; index?: number } | undefined;
+      const lage = `${partie.phase} ${ansicht?.schritt ?? ''} ${ansicht?.index ?? ''}`;
+      gesehen.push(lage);
+      const passend = paare.get(JSON.stringify(draht(partie)));
+      if (!passend?.has(JSON.stringify(draht(privat)))) falsch.push(lage);
+    });
+
+    await insSpiel(w, host);
+    for (let frage = 0; frage < 2; frage += 1) {
+      for (const handy of alle) {
+        handy.verbindung.sende(runde({ typ: 'wette', spieler: handy.ich, auf: null, einsatz: 0 }));
+        await w.setze();
+        handy.verbindung.sende(runde({ typ: 'schaetzung', spieler: handy.ich, wert: 10 + frage }));
+        await w.setze();
+      }
+      host.verbindung.sende(runde({ typ: 'weiter' }));
+      await w.setze();
+    }
+    expect(gesehen).toContain('spiel schaetzen 1');
+    expect(gesehen).toContain('spiel aufloesung 1');
+    expect(falsch).toEqual([]);
+  });
+
+  it('zeigt den neuen Stand trotzdem, wenn die private Sicht ausbleibt', async () => {
+    const w = testwelt(4, { erstesSpiel: 'schaetzWette', joker: false });
+    const { host, gaeste } = await w.raumMit(3);
+    await insSpiel(w, host);
+    const gast = gaeste[0]!;
+    const raum = host.verbindung.sicht().raum;
+    const partie = host.verbindung.sicht().partie!;
+    // Ein Handy, dem wir die Nachrichten von Hand zustellen.
+    let zustellen: (nachricht: AnEinen) => void = () => {};
+    const leitung: Leitung = {
+      anAlle: () => {},
+      anEinen: () => {},
+      anHost: () => {},
+      kenne: () => {},
+      beiVomHost: (zuhoerer) => {
+        zustellen = zuhoerer;
+        return () => {};
+      },
+      beiAnHost: () => () => {},
+      beiAnwesenheit: () => () => {},
+      beiVerbindung: () => () => {},
+      schliessen: () => {},
+    };
+    const sitzung = new GastSitzung({
+      dienst: { ...gast.dienst, verbinde: () => leitung } as never,
+      ich: gast.ich,
+      raum,
+      uhr: w.uhr,
+    });
+    zustellen({ t: 'stand', host: host.ich, version: 50, partie });
+    expect(sitzung.sicht().partie).toBeNull();
+    zustellen({ t: 'privat', version: 50, sicht: gast.verbindung.sicht().privat, frist: null });
+    expect(sitzung.sicht().partie).toEqual(partie);
+    expect(sitzung.sicht().privat).toEqual(gast.verbindung.sicht().privat);
+
+    const neuer = { ...partie, pausiert: true };
+    zustellen({ t: 'stand', host: host.ich, version: 51, partie: neuer });
+    expect(sitzung.sicht().partie?.pausiert).toBe(false);
+    w.uhr.vor(NACHZUEGLER_MS);
+    expect(sitzung.sicht().partie?.pausiert).toBe(true);
+    sitzung.schliesse();
+  });
+
+  it('lässt Zuschauer nicht auf eine private Sicht warten', async () => {
+    const w = testwelt(4, { erstesSpiel: 'schaetzWette', joker: false });
+    const { host, code } = await w.raumMit(3);
+    const zuschauer = await w.tritBei(code, 'Zaungast', true);
+    await insSpiel(w, host);
+    expect(zuschauer.verbindung.sicht().partie?.phase).toBe('spiel');
+    expect(zuschauer.verbindung.sicht().privat).toBeNull();
   });
 });

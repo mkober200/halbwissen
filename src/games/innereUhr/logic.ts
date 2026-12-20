@@ -132,6 +132,36 @@ function aufgedeckt(z: InnereUhrZustand) {
   return { ...rest, gesetzt: wetten };
 }
 
+/**
+ * Lobby: So lange hat jeder für „Start“ und „Stopp“ zusammen. Der Host zählt mit, damit die
+ * Runde weitergeht, wenn ein Handy nicht mehr antwortet (SPEC 4.7, 18.4).
+ */
+export const MESSEN_FRIST_MS = MESSUNG_MAX_MS + 30_000;
+
+function ansicht(z: InnereUhrZustand) {
+  return {
+    schritt: z.schritt,
+    index: z.index,
+    anzahl: z.zielzeiten.length,
+    teilnehmer: z.teilnehmer,
+    zielSekunden: z.zielzeiten[z.index] ?? null,
+    offen: z.schritt === 'messen' ? offen(z) : [],
+    ergebnis: z.schritt === 'aufloesung' ? aufgedeckt(z) : undefined,
+  };
+}
+
+/** Nur für diesen Spieler: seine Wette und was er gerade tun muss (Lobby). */
+function eigeneAnsicht(z: InnereUhrZustand, spieler: SpielerId) {
+  const dran = z.schritt === 'messen' && offen(z).includes(spieler);
+  return {
+    eigeneWette: z.wetten[spieler] ?? null,
+    teil: !dran ? null : wettetGerade(z, spieler) ? ('wette' as const) : ('messung' as const),
+  };
+}
+
+export type InnereUhrAnsicht = ReturnType<typeof ansicht>;
+export type InnereUhrEigenes = ReturnType<typeof eigeneAnsicht>;
+
 export const innereUhr: Minispiel<InnereUhrZustand, InnereUhrAktion> = {
   id: 'innereUhr',
   saeule: 'skill',
@@ -249,18 +279,17 @@ export const innereUhr: Minispiel<InnereUhrZustand, InnereUhrAktion> = {
     return werte;
   },
 
-  oeffentlich(z) {
-    return {
-      schritt: z.schritt,
-      index: z.index,
-      anzahl: z.zielzeiten.length,
-      zielSekunden: z.zielzeiten[z.index] ?? null,
-      offen: innereUhr.schritt(z).offen,
-      ergebnis: z.schritt === 'aufloesung' ? aufgedeckt(z) : undefined,
-    };
-  },
+  oeffentlich: ansicht,
+  privat: eigeneAnsicht,
 
-  privat: (z, spieler) => ({ eigeneWette: z.wetten[spieler] ?? null }),
+  zug(z, spieler) {
+    const teil = eigeneAnsicht(z, spieler).teil;
+    if (!teil) return null;
+    // Zum Messen bleibt Zeit für „Start“ und die längste Messung, die noch zählt.
+    return teil === 'wette'
+      ? { name: `wette-${z.index}`, timerMs: TIMER_MS.wetten }
+      : { name: `messung-${z.index}`, timerMs: MESSEN_FRIST_MS };
+  },
 
   zufallsAktion(z, kontext, zufall) {
     const spieler = innereUhr.schritt(z).offen[0];

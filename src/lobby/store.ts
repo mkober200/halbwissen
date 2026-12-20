@@ -1,0 +1,197 @@
+/**
+ * Die Lobby auf diesem Handy: ein Raum, die Verbindung dorthin und die Sicht für die Oberfläche
+ * (SPEC 3.3, 18.4). Die Oberfläche liest nur aus diesem Store und schickt Absichten über die
+ * Funktionen hier. Welcher Dienst dahintersteht (Server oder Probe-Lobby), legt
+ * `setzeLobbyDienst` fest.
+ */
+import { create } from 'zustand';
+
+import { inhaltsQuelle } from '../content/ziehen';
+import { neuePartie, type PartieAktion } from '../engine/partie';
+import { type Ergebnis, erfolg, fehler } from '../engine/typen';
+import type { LobbyDienst, RaumZugang } from '../net/dienst';
+import { HostSitzung } from '../net/HostSitzung';
+import { LobbyVerbindung } from '../net/LobbyVerbindung';
+import type { LobbySicht, PartieAnleger, SitzungsEnde } from '../net/sitzung';
+import { echteUhr } from '../net/uhr';
+import { holeDienste, usePartieStore } from '../partie/store';
+import type { Profil, RaumEinstellungen } from './raum';
+import { LOBBY_SPIELE } from './spiele';
+
+type LobbyStore = {
+  /** Null, solange dieses Handy in keinem Raum ist. */
+  sicht: LobbySicht | null;
+  /** Warum der letzte Raum zu Ende ging, bis die Oberfläche es gezeigt hat. */
+  ende: SitzungsEnde | null;
+  /** Ein Dienst ist da: Die Lobby lässt sich antippen. */
+  verfuegbar: boolean;
+  /** Probe-Lobby: Die Mitspieler spielt das Handy selbst (DECISIONS.md „Probe-Lobby“). */
+  probe: boolean;
+};
+
+export const useLobbyStore = create<LobbyStore>(() => ({
+  sicht: null,
+  ende: null,
+  verfuegbar: false,
+  probe: false,
+}));
+
+let dienst: LobbyDienst | null = null;
+let verbindung: LobbyVerbindung | null = null;
+let abmelden: (() => void) | null = null;
+let gesehenBis = -1;
+
+/** Legt fest, worüber die Lobby läuft; null schaltet sie ab („Bald“). */
+export function setzeLobbyDienst(neu: LobbyDienst | null, probe = false): void {
+  dienst = neu;
+  useLobbyStore.setState({ verfuegbar: neu !== null, probe });
+}
+
+/**
+ * Legt die Partie auf dem Host-Handy an (SPEC 4.3): Inhalte von diesem Handy, zuerst
+ * Ungesehenes, und nur Spiele, die es in der Lobby schon gibt.
+ */
+export const legePartieAn: PartieAnleger = async ({ spieler, einstellungen }) => {
+  const d = holeDienste();
+  let gesehen = {};
+  try {
+    gesehen = await (await d.gesehen()).lade();
+  } catch (grund) {
+    console.warn('Gesehen-Verlauf nicht geladen.', grund);
+  }
+  return neuePartie({
+    modus: 'lobby',
+    laenge: einstellungen.laenge,
+    spieler,
+    seed: d.seed(),
+    verlauf: usePartieStore.getState().verlauf,
+    inhalte: inhaltsQuelle(d.pools(), gesehen, einstellungen.altersstufe),
+    nurSpiele: LOBBY_SPIELE,
+  });
+};
+
+/** Der Host merkt sich, welche Inhalte gezeigt wurden, damit sie nicht gleich wiederkommen. */
+function merkeGesehen(): void {
+  const sitzung = verbindung?.aktuell;
+  if (!(sitzung instanceof HostSitzung)) return;
+  const z = sitzung.vollerZustand();
+  if (!z || z.phase !== 'spiel' || z.rundeIndex === gesehenBis) return;
+  gesehenBis = z.rundeIndex;
+  const ids = z.plan[z.rundeIndex]?.inhalte.map((e) => e.id) ?? [];
+  if (ids.length === 0) return;
+  const d = holeDienste();
+  void d
+    .gesehen()
+    .then((speicher) => speicher.merke(ids, d.jetzt()))
+    .catch((grund: unknown) => console.warn('Gesehen-Verlauf nicht gespeichert.', grund));
+}
+
+function trenne(): void {
+  abmelden?.();
+  abmelden = null;
+  verbindung?.schliesse();
+  verbindung = null;
+  gesehenBis = -1;
+}
+
+function verbinde(d: LobbyDienst, zugang: RaumZugang): void {
+  trenne();
+  const neu = new LobbyVerbindung({ dienst: d, zugang, uhr: echteUhr, anlegen: legePartieAn });
+  verbindung = neu;
+  const uebernimm = () => {
+    if (verbindung !== neu) return;
+    const sicht = neu.sicht();
+    if (sicht.ende) {
+      // Entfernt, Raum geschlossen oder selbst gegangen: Die Oberfläche zeigt den Grund.
+      trenne();
+      useLobbyStore.setState({ sicht: null, ende: sicht.ende });
+      return;
+    }
+    if (sicht.partie === null) gesehenBis = -1;
+    merkeGesehen();
+    useLobbyStore.setState({ sicht });
+  };
+  abmelden = neu.abonnieren(uebernimm);
+  useLobbyStore.setState({ ende: null });
+  uebernimm();
+}
+
+async function mitDienst<T>(
+  aufgabe: (d: LobbyDienst) => Promise<Ergebnis<T>>,
+): Promise<Ergebnis<T>> {
+  const d = dienst;
+  if (!d) return fehler('kein-dienst');
+  try {
+    const angemeldet = await d.anmelden();
+    if (!angemeldet.ok) return angemeldet;
+    return await aufgabe(d);
+  } catch (grund) {
+    console.warn('Lobby: Der Dienst antwortet nicht.', grund);
+    return fehler('offline');
+  }
+}
+
+/** Neuer Raum; dieses Handy ist Host (SPEC 3.3). */
+export function erstelleLobby(
+  profil: Profil,
+  einstellungen: RaumEinstellungen,
+): Promise<Ergebnis<null>> {
+  return mitDienst(async (d) => {
+    const zugang = await d.erstelleRaum(profil, einstellungen);
+    if (!zugang.ok) return zugang;
+    verbinde(d, zugang.wert);
+    return erfolg(null);
+  });
+}
+
+/** Beitritt über den Code (SPEC 3.3). */
+export function tritLobbyBei(
+  code: string,
+  profil: Profil,
+  zuschauen: boolean,
+): Promise<Ergebnis<null>> {
+  return mitDienst(async (d) => {
+    const zugang = await d.tritBei(code, profil, zuschauen);
+    if (!zugang.ok) return zugang;
+    verbinde(d, zugang.wert);
+    return erfolg(null);
+  });
+}
+
+/** Schickt eine Absicht: Mitspieler nur für sich selbst, der Host auch den Ablauf. */
+export function sendeLobby(aktion: PartieAktion): void {
+  verbindung?.sende(aktion);
+}
+
+// Nur der Host (SPEC 4.6):
+
+export function stelleLobbyEin(einstellungen: Partial<RaumEinstellungen>): Ergebnis<null> {
+  return verbindung ? verbindung.stelleEin(einstellungen) : fehler('kein-raum');
+}
+
+/** Startet die Partie; im Endstand ist das die Revanche (SPEC 4.5). */
+export function starteLobbyPartie(): Promise<Ergebnis<null>> {
+  return verbindung ? verbindung.starte() : Promise.resolve(fehler('kein-raum'));
+}
+
+export function entferneAusLobby(id: string): Promise<Ergebnis<null>> {
+  return verbindung ? verbindung.entferne(id) : Promise.resolve(fehler('kein-raum'));
+}
+
+/** Verlässt den Raum (SPEC 18.4): Ist es der Host, übernimmt der am längsten Anwesende. */
+export async function verlasseLobby(): Promise<void> {
+  const alt = verbindung;
+  if (!alt) return;
+  try {
+    await alt.verlasse();
+  } catch (grund) {
+    console.warn('Lobby: Verlassen nicht gemeldet.', grund);
+  }
+  if (verbindung === alt) trenne();
+  useLobbyStore.setState({ sicht: null, ende: null });
+}
+
+/** Die Oberfläche hat gezeigt, warum der Raum zu Ende ging. */
+export function bestaetigeLobbyEnde(): void {
+  useLobbyStore.setState({ ende: null });
+}

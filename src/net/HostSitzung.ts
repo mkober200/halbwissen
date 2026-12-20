@@ -427,7 +427,9 @@ export class HostSitzung implements Sitzung {
     this.planeFristen();
     this.planeWeiter();
     this.sendeStand();
-    this.sendeAllePrivat();
+    // Zu jedem Stand gehört für jeden Spieler die private Sicht derselben Version, auch wenn sie
+    // sich nicht geändert hat: Erst wenn beides da ist, zeigt sein Handy den neuen Stand.
+    this.sendeAllePrivat(true);
     // Snapshot nach jedem Phasenwechsel sofort (SPEC 18.4), nach jeder anderen Eingabe kurz
     // gesammelt: So geht bei einem Host-Wechsel auch mitten im Schritt nichts verloren.
     if (

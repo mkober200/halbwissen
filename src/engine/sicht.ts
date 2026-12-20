@@ -3,9 +3,11 @@
  * schickt allen die öffentliche Sicht und jedem Spieler dazu nur seine private. Der volle
  * Zustand verlässt das Host-Handy nie (außer als Snapshot für den Host-Wechsel).
  */
-import { halbierteZeit, type JokerKarte, jokerTimer, nochZiehen } from './joker';
+import { halbierteZeit, type JokerKarte, jokerTimer, type JokerTyp, nochZiehen } from './joker';
 import type { Zug } from './minispiel';
 import {
+  jokerSperre,
+  jokerZiele,
   oeffentlicherZustand,
   type PartieAktion,
   type PartieZustand,
@@ -26,6 +28,8 @@ function stechenFuerAlle(z: PartieZustand) {
     sieger: s.sieger,
     runden: s.runden,
     index: s.index,
+    /** Wie viele Fragen bereitliegen: Danach entscheidet nichts mehr neu. */
+    fragenAnzahl: s.fragen.length,
     offen: stechenSchritt(s).offen,
     frage:
       s.schritt === 'schaetzen' && frage
@@ -86,6 +90,15 @@ export type PrivateSicht = {
     karte: JokerKarte | null;
     /** Muss noch eine der vier verdeckten Karten ziehen. */
     ziehen: boolean;
+    /**
+     * Die vier Karten, aus denen er gezogen hat, in der Reihenfolge, in der sie lagen. Erst
+     * nach dem Ziehen, damit man sieht, was man hätte haben können; vorher null.
+     */
+    hand: JokerTyp[] | null;
+    /** Warum er seinen Joker jetzt nicht einsetzen kann; null, wenn er es kann. */
+    sperre: string | null;
+    /** Gegner, die er mit seinem Joker wählen kann. */
+    ziele: SpielerId[];
   };
   zug: Zug | null;
   /** Private Sicht des laufenden Spiels (`privat` der Rundenlogik). */
@@ -95,10 +108,14 @@ export type PrivateSicht = {
 };
 
 export function privateSicht(z: PartieZustand, spieler: SpielerId): PrivateSicht {
+  const karte = z.joker.karten[spieler] ?? null;
   return {
     joker: {
-      karte: z.joker.karten[spieler] ?? null,
+      karte,
       ziehen: nochZiehen(z.joker, [spieler]).length > 0,
+      hand: karte ? (z.joker.haende[spieler] ?? null) : null,
+      sperre: jokerSperre(z, spieler),
+      ziele: jokerZiele(z, spieler),
     },
     zug: zugVon(z, spieler),
     runde:

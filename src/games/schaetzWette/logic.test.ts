@@ -153,6 +153,7 @@ describe('Schätz & Wette (SPEC 6.1 mit Siegerwette)', () => {
     expect(schaetzWette.privat(z, 's1')).toEqual({
       eigeneSchaetzung: 77,
       eigeneWette: { auf: 's2', einsatz: 150 },
+      teil: null,
     });
     const fertig = spiele([...zug('s1', 77, 's2', 150), ...zug('s2', 1), ...zug('s3', 2)]).zustand;
     expect(schaetzWette.oeffentlich(fertig)).toMatchObject({
