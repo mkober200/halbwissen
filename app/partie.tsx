@@ -150,7 +150,11 @@ export default function Partie() {
       {plan ? (
         <Modal visible={anleitung} animationType="slide" onRequestClose={hilfeSchliessen}>
           <Vollbild>
-            <SpielkartenAnsicht id={plan.id} onLos={hilfeSchliessen} />
+            <SpielkartenAnsicht
+              id={plan.id}
+              onLos={hilfeSchliessen}
+              spielerzahl={z.spieler.length}
+            />
           </Vollbild>
         </Modal>
       ) : null}

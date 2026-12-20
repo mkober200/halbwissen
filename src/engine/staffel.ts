@@ -39,6 +39,11 @@ export function platzBonus(sieger: number, index: number, spielerzahl?: number):
   return anteil === undefined ? 0 : rund5(sieger * anteil);
 }
 
+/** Die Boni aller Plätze, die bei dieser Spielerzahl Chips bekommen, Platz 1 zuerst. */
+export function boniProPlatz(sieger: number, spielerzahl: number): number[] {
+  return anteile(spielerzahl).map((_, index) => platzBonus(sieger, index, spielerzahl));
+}
+
 /** Den Bonus eines Platzes auf alle Gleichen aufteilen, abgerundet auf 5. */
 export function teile(betrag: number, anzahl: number): number {
   return anzahl <= 1 ? betrag : Math.floor(betrag / anzahl / 5) * 5;

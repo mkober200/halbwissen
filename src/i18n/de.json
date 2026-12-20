@@ -442,8 +442,14 @@
       "p1": "Pro Wette setzt du mit einem Regler 0 bis 300 Chips, nie mehr, als du hast. Dein Chipstand fällt nie unter 0. Nur im Finale darfst du alles setzen.",
       "p2": "Doppelt oder nichts: Liegst du richtig, bekommst du deinen Einsatz doppelt zurück. Wer 250 Chips setzt, hat danach 250 mehr. Liegst du falsch, ist der Einsatz weg.",
       "p3": "Rettungsring: Wer zu Beginn einer Runde 0 Chips hat, bekommt 50 Chips.",
-      "p4": "Chips nach Platz gibt es in Innere Uhr, Höher oder tiefer, Chipturm, Ruhige Hand, Merk dir das und Buchstabensalat. Bei 3 bis 4 Spielern: Platz 1 bekommt den vollen Bonus, Platz 2 die Hälfte. Bei 5 bis 7 Spielern: Platz 1, 2 und 3 bekommen 100 %, 60 % und 30 %. Ab 8 Spielern: Platz 1 bis 5 bekommen 100 %, 75 %, 50 %, 20 % und 20 %. Bei 100 Chips Bonus und 8 Spielern also 1. +100, 2. +75, 3. +50, 4. und 5. je +20. Wer falsch liegt oder nichts schafft, bekommt nichts. In allen anderen Spielen bekommt nur der Beste den Bonus. Liegen mehrere gleichauf, teilen sie sich die Chips ihres Platzes.",
+      "p4": "In den meisten Spielen bekommt nur der Beste den Bonus. In sechs Spielen gibt es Chips nach Platz, siehe nächster Abschnitt.",
       "p5": "Gleichstand an der Spitze: Hast du auf einen der Gleichen gesetzt, bekommst du deinen Einsatz zurück. Hast du auf jemand anderen gesetzt, ist der Einsatz weg. Bei „Wer von uns …?“ gibt es bei Gleichstand an der Spitze keinen Bonus für Tipps."
+    },
+    "plaetze": {
+      "titel": "Chips nach Platz",
+      "p1": "In Innere Uhr, Höher oder tiefer, Chipturm, Ruhige Hand, Merk dir das und Buchstabensalat bekommen mehrere Plätze Chips. Wie viele, hängt davon ab, wie viele ihr seid.",
+      "wahl": "So viele Spieler seid ihr",
+      "p2": "Wer falsch liegt oder nichts schafft, bekommt nichts. Liegen mehrere gleichauf, teilen sie sich die Chips ihres Platzes. Im Spiel zeigt die Spielkarte immer die Chips für eure Spielerzahl."
     },
     "joker": {
       "titel": "Joker",
@@ -458,7 +464,7 @@
     "zeitrennen": {
       "titel": "Merk dir das und Buchstabensalat",
       "p1": "Vorher wettet jeder geheim, wer am schnellsten ist. Dann spielt jeder 3 Aufgaben hintereinander, erst danach geht das Handy weiter. Die drei Zeiten werden zusammengezählt.",
-      "p2": "Chips nach Gesamtzeit: Bei 3 bis 4 Spielern 1. +100 und 2. +50. Bei 5 bis 7 Spielern 1. +100, 2. +60, 3. +30. Ab 8 Spielern 1. +100, 2. +75, 3. +50, 4. und 5. je +20. Wer eine Aufgabe nicht geschafft hat, bekommt keine Chips. Sind zwei gleich schnell, teilen sie sich den Bonus ihres Platzes, zwei Erste bekommen also je +50.",
+      "p2": "Chips gibt es nach Gesamtzeit, wie viele Plätze, steht unter „Chips nach Platz“. Wer eine Aufgabe nicht geschafft hat, bekommt keine Chips. Sind zwei gleich schnell, teilen sie sich den Bonus ihres Platzes.",
       "p3": "Merk dir das: 8 Sekunden lang Symbole ansehen, in der ersten Aufgabe 16, dann 20, dann 24. Dann fehlt eines oder eines ist neu. Unten stehen 4 Symbole, du hast 15 Sekunden, um das richtige anzutippen. Ein falscher Tipp kostet 5 Strafsekunden, dann tippst du weiter. Beim zweiten falschen Tipp ist die Aufgabe verloren. Verloren oder zu spät zählt genau 15 Sekunden.",
       "p4": "Buchstabensalat: 3 Wörter mit 4, 5 und 6 Buchstaben. Tipp die gemischten Buchstaben in der richtigen Reihenfolge an. Pro Wort hast du 30 Sekunden und darfst so oft neu legen, wie du willst. Jedes echte Wort aus allen Buchstaben zählt. Nicht geschafft zählt 30 Sekunden."
     },
@@ -788,7 +794,6 @@
     "bereit": "Gib das Handy {{name}}.",
     "bereitText": "Halte das Handy flach vor dich. Durch Neigen rollt der Chip. Ein Ziel wandert langsam über den Tisch: Halte den Chip 10 Sekunden lang so gut es geht darin. Nach dem Start zählt 3, 2, 1 herunter.",
     "ohneSensor": "Dieses Gerät hat keinen Bewegungssensor. Zieh den Chip stattdessen mit dem Finger.",
-    "chips": "Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze.",
     "los": "Los, {{name}}!",
     "imZiel": "{{sekunden}} s im Ziel",
     "rest": "noch {{sekunden}} s",
@@ -851,7 +856,19 @@
   },
   "zeitrennen": {
     "platz": "Platz {{platz}}",
-    "chips": "Chips nach Gesamtzeit: Platz 1 +100, Platz 2 +75, Platz 3 +50, Platz 4 und 5 je +20. Alle anderen bekommen nichts."
+    "chips": "Chips nach Gesamtzeit. {{plaetze}} Alle anderen bekommen nichts."
+  },
+  "staffel": {
+    "offen": "Platz 1 +{{chips}}, dahinter je nach Spielerzahl weitere Plätze.",
+    "genau": "Bei {{anzahl}} Spielern: {{plaetze}}.",
+    "platz": "{{platz}}. +{{chips}}",
+    "zwei": "{{von}}. und {{bis}}. je +{{chips}}",
+    "mehrere": "{{von}}. bis {{bis}}. je +{{chips}}",
+    "gruppe": {
+      "klein": "3–4",
+      "mittel": "5–7",
+      "gross": "8–12"
+    }
   },
   "reaktion": {
     "wetteFrage": "{{a}} gegen {{b}}: Wer gewinnt das Duell?",

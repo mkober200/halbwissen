@@ -1,4 +1,4 @@
-import { anteile, platzBonus, teile, werteStaffel } from './staffel';
+import { anteile, boniProPlatz, platzBonus, teile, werteStaffel } from './staffel';
 
 describe('Chips nach Platz (DECISIONS.md „nach Spielerzahl“)', () => {
   it('3–4 Spieler 100/50 %, 5–7 100/60/30 %, 8–12 100/75/50/20/20 %, ohne Zahl nur Platz 1', () => {
@@ -75,5 +75,19 @@ describe('Chips nach Platz (DECISIONS.md „nach Spielerzahl“)', () => {
     expect(teile(100, 3)).toBe(30);
     expect(teile(75, 4)).toBe(15);
     expect(teile(100, 1)).toBe(100);
+  });
+});
+
+describe('Boni aller Plätze für die Erklärung (Spielkarte, Anleitung)', () => {
+  it('nennt genau die Beträge, die auch gewertet werden', () => {
+    expect(boniProPlatz(150, 3)).toEqual([150, 75]);
+    expect(boniProPlatz(150, 6)).toEqual([150, 90, 45]);
+    expect(boniProPlatz(150, 10)).toEqual([150, 115, 75, 30, 30]);
+    expect(boniProPlatz(300, 5)).toEqual([300, 180, 90]);
+    expect(boniProPlatz(100, 12)).toEqual([100, 75, 50, 20, 20]);
+    for (const zahl of [3, 4, 5, 7, 8, 12])
+      boniProPlatz(150, zahl).forEach((bonus, index) =>
+        expect(bonus).toBe(platzBonus(150, index, zahl)),
+      );
   });
 });

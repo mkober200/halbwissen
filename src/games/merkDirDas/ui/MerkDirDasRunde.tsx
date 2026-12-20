@@ -1,3 +1,4 @@
+import { staffelSatz } from '@/partie/staffelText';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -187,7 +188,9 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
             : t('merkDirDas.bereitFehlt', { anzahl: aufgabe.vorher.length }),
           ...(nummer === 0 ? [t('merkDirDas.gesamt')] : []),
         ].join(' ')}
-        fett={t('zeitrennen.chips')}
+        fett={t('zeitrennen.chips', {
+          plaetze: staffelSatz(t, ZEITRENNEN.sieger, z.teilnehmer.length),
+        })}
         knopf={t('merkDirDas.los', { name: s.name })}
         onLos={() => setPhase('ansehen')}
         deaktiviert={pausiert}

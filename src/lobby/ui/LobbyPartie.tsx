@@ -223,7 +223,11 @@ export function LobbyPartie({ sicht, onVerlassen }: Props) {
           <SafeAreaView
             style={[styles.wurzel, styles.karte, { backgroundColor: farben.hintergrund }]}
           >
-            <SpielkartenAnsicht id={plan.id} onLos={() => setAnleitung(false)} />
+            <SpielkartenAnsicht
+              id={plan.id}
+              onLos={() => setAnleitung(false)}
+              spielerzahl={partie.spieler.length}
+            />
           </SafeAreaView>
         </Modal>
       ) : null}
@@ -326,6 +330,7 @@ function RundenStart({ sicht, zustand: z }: TeilProps) {
       id={plan.id}
       onLos={() => (istHost ? sendeLobby({ typ: 'losGehts' }) : setBereit(true))}
       vorDemKnopf={leiste}
+      spielerzahl={partie.spieler.length}
     />
   );
 }

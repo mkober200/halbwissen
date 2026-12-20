@@ -1,8 +1,12 @@
 import { router } from 'expo-router';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { SAEULEN } from '@/engine/saeulen';
+import { KARTEN } from '@/games/karten';
+import { plaetzeText, STAFFEL_SIEGER, type StaffelSpiel } from '@/partie/staffelText';
+import { Auswahl } from '@/ui/Auswahl';
 import { Bildschirm } from '@/ui/Bildschirm';
 import { Karte } from '@/ui/Karte';
 import { Schrift } from '@/ui/Schrift';
@@ -28,6 +32,7 @@ const ABSCHNITTE = [
       'anleitung.chips.p5',
     ],
   },
+  { id: 'plaetze', absaetze: ['anleitung.plaetze.p1'] },
   { id: 'joker', absaetze: ['anleitung.joker.p1', 'anleitung.joker.p2'] },
   {
     id: 'zeitrennen',
@@ -42,12 +47,21 @@ const ABSCHNITTE = [
   { id: 'ende', absaetze: ['anleitung.ende.p1', 'anleitung.ende.p2'] },
 ] as const;
 
+/** Die drei Stufen der Chips nach Platz mit je einer Spielerzahl, die für die Stufe steht. */
+const GRUPPEN = { klein: 4, mittel: 6, gross: 10 } as const;
+type Gruppe = keyof typeof GRUPPEN;
+
+/** Spiele mit Chips nach Platz, gleiche Boni stehen zusammen in einer Zeile. */
+const PLATZ_SPIELE = Object.keys(STAFFEL_SIEGER) as StaffelSpiel[];
+const BONI = [...new Set(PLATZ_SPIELE.map((id) => STAFFEL_SIEGER[id]))].sort((a, b) => b - a);
+
 /**
  * Anleitung: das Prinzip des ganzen Spiels zum Nachlesen, erreichbar oben auf dem
  * Startbildschirm (DECISIONS.md). Zusammengefasst aus SPEC 1, 3 bis 5, 7 bis 9.
  */
 export default function Anleitung() {
   const { t } = useTranslation();
+  const [gruppe, setGruppe] = useState<Gruppe>('mittel');
 
   return (
     <Bildschirm titel={t('anleitung.titel')} onZurueck={() => router.back()} testID="anleitung">
@@ -59,6 +73,32 @@ export default function Anleitung() {
           {absaetze.map((schluessel) => (
             <Schrift key={schluessel}>{t(schluessel)}</Schrift>
           ))}
+          {id === 'plaetze' && (
+            <>
+              <Schrift art="textFett">{t('anleitung.plaetze.wahl')}</Schrift>
+              <Auswahl<Gruppe>
+                beschriftung={t('anleitung.plaetze.wahl')}
+                wert={gruppe}
+                onWahl={setGruppe}
+                optionen={(Object.keys(GRUPPEN) as Gruppe[]).map((g) => ({
+                  wert: g,
+                  titel: t(`staffel.gruppe.${g}`),
+                }))}
+                testID="anleitung-spielerzahl"
+              />
+              {BONI.map((bonus) => (
+                <View key={bonus} style={styles.platzZeile} testID={`anleitung-plaetze-${bonus}`}>
+                  <Schrift gedaempft>
+                    {PLATZ_SPIELE.filter((spiel) => STAFFEL_SIEGER[spiel] === bonus)
+                      .map((spiel) => t(KARTEN[spiel].name))
+                      .join(', ')}
+                  </Schrift>
+                  <Schrift art="textFett">{plaetzeText(t, bonus, GRUPPEN[gruppe])}</Schrift>
+                </View>
+              ))}
+              <Schrift>{t('anleitung.plaetze.p2')}</Schrift>
+            </>
+          )}
           {id === 'saeulen' &&
             SAEULEN.map((saeule) => {
               const Symbol = saeulenSymbol[saeule];
@@ -90,6 +130,7 @@ export default function Anleitung() {
 
 const styles = StyleSheet.create({
   abschnitt: { gap: abstand.s },
+  platzZeile: { gap: 2 },
   saeule: { flexDirection: 'row', gap: abstand.m, alignItems: 'flex-start' },
   /** Farbfeld der Säule mit dunklerer Unterkante, wie die Kopfbänder im Spiel. */
   feld: {

@@ -1,3 +1,4 @@
+import { staffelSatz } from '@/partie/staffelText';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -258,7 +259,13 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
           laenge: steine.length,
         })}
         text={nummer === 0 ? t('buchstabensalat.bereitText') : undefined}
-        fett={nummer === 0 ? t('zeitrennen.chips') : undefined}
+        fett={
+          nummer === 0
+            ? t('zeitrennen.chips', {
+                plaetze: staffelSatz(t, ZEITRENNEN.sieger, z.teilnehmer.length),
+              })
+            : undefined
+        }
         knopf={t('buchstabensalat.los', { name: s.name })}
         onLos={() => {
           beginn.current = jetzt();

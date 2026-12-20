@@ -56,7 +56,14 @@ export function RundenStart({
   const leiste = <JokerLeiste zustand={z} senden={senden} onOeffnen={() => setAngehalten(true)} />;
 
   if (!bekannt) {
-    return <SpielkartenAnsicht id={plan.id} onLos={losGehts} vorDemKnopf={leiste} />;
+    return (
+      <SpielkartenAnsicht
+        id={plan.id}
+        onLos={losGehts}
+        vorDemKnopf={leiste}
+        spielerzahl={z.spieler.length}
+      />
+    );
   }
 
   const k = KARTEN[plan.id];

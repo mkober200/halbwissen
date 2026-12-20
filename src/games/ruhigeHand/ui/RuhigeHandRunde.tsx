@@ -1,3 +1,4 @@
+import { staffelSatz } from '@/partie/staffelText';
 import { Accelerometer } from 'expo-sensors';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -164,7 +165,7 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
           t('ruhigeHand.bereitText'),
           ...(sensor === false ? [t('ruhigeHand.ohneSensor')] : []),
         ].join(' ')}
-        fett={t('ruhigeHand.chips')}
+        fett={staffelSatz(t, RUHIGE_HAND.besterBonus, z.teilnehmer.length)}
         knopf={t('ruhigeHand.los', { name: s.name })}
         onLos={() => setPhase('countdown')}
         deaktiviert={pausiert || sensor === null}
