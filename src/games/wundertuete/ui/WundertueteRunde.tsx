@@ -221,6 +221,9 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   if (!e) return null;
   const letzte = z.index + 1 >= z.tueten.length;
   const kaeufer = e.kaeufer ? spielerMitId(spieler, e.kaeufer) : null;
+  // Wer gekauft hat, steht nur einmal da, auch wenn er Bescheid wusste.
+  const andereKenner = e.kenner.filter((id) => id !== e.kaeufer);
+  const kaeuferWusste = e.kaeufer !== null && e.kenner.includes(e.kaeufer);
   return (
     <View style={styles.block} testID="aufloesung">
       <Schrift art="etikett" gedaempft>
@@ -234,10 +237,10 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
           <SpielerZeile
             name={kaeufer.name}
             avatar={kaeufer.avatar}
-            zusatz={t('wundertuete.gekauft', {
-              name: kaeufer.name,
-              preis: formatiereZahl(e.preis),
-            })}
+            zusatz={
+              t('wundertuete.gekauft', { name: kaeufer.name, preis: formatiereZahl(e.preis) }) +
+              (kaeuferWusste ? ` ${t('wundertuete.kaeuferWusste')}` : '')
+            }
             hinten={<ChipDelta betrag={e.chips[kaeufer.id] ?? 0} spieler={kaeufer.id} />}
             hervorgehoben
           />
@@ -246,8 +249,12 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
       ) : (
         <Schrift>{t('wundertuete.keinerGeboten')}</Schrift>
       )}
-      <Schrift art="textFett">{t('wundertuete.gewusst')}</Schrift>
-      {e.kenner.map((id) => {
+      {andereKenner.length > 0 ? (
+        <Schrift art="textFett">
+          {kaeuferWusste ? t('wundertuete.auchGewusst') : t('wundertuete.gewusst')}
+        </Schrift>
+      ) : null}
+      {andereKenner.map((id) => {
         const s = spielerMitId(spieler, id);
         return (
           <SpielerZeile

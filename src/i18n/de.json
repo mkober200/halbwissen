@@ -560,10 +560,11 @@
     "gekauft": "{{name}} kauft für {{preis}} Chips.",
     "zuTeuer": "Zu teuer bezahlt! Die anderen Wissenden bekommen je +100.",
     "keinerGeboten": "Keiner hat geboten. Die Tüte bleibt zu.",
-    "kaeufer": "Käufer",
     "gewusst": "Gewusst haben",
     "wusste": "wusste Bescheid",
-    "naechsteTuete": "Nächste Tüte"
+    "naechsteTuete": "Nächste Tüte",
+    "kaeuferWusste": "Wusste Bescheid.",
+    "auchGewusst": "Außerdem gewusst"
   },
   "joker": {
     "titel": "Eure Joker",
