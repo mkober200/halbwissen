@@ -875,3 +875,9 @@ Format pro Eintrag:
 - **Betrifft:** DECISIONS „Veto zeigt die übrigen Spiele“, „Joker: Veto nur mit neuem Spiel, verdeckte Ansage“
 - **Entscheidung:** Hat noch jemand ein unbenutztes Veto, steht direkt neben „Joker einsetzen“ klein „Veto: noch 3 Spiele übrig“ (bzw. „kein Spiel mehr übrig“). Ist kein neues Spiel mehr übrig, geht das Veto weiterhin nicht; ein schon gespieltes Spiel kommt nicht noch einmal.
 - **Begründung:** Wunsch des Nutzers. Zur Frage ohne Reserve: „Es kommen ja sowieso neue Spiele dazu, deswegen ist das egal.“
+
+## 2026-12-20 · Probierrunde in der Einführung
+
+- **Betrifft:** SPEC 11 Schritt 3; erledigt den Platzhalter aus „Bildschirme in Phase 1“
+- **Entscheidung:** Die Einführung hat jetzt 4 Schritte: Willkommen, drei Karten, Probierrunde, Name und Avatar. Die Probierrunde zeigt die echte Spielkarte von „Innere Uhr“, dann eine zufällige Zielzeit mit dem 30-Sekunden-Timer bis „Start“ und oben „Deine Chips 1.000“. Nach „Stopp“ steht, wie weit man daneben lag, und der Hinweis, dass es in einer echten Partie für den Genauesten +150 gibt. Die Chips bleiben bei 1.000. „Nochmal“ startet eine neue Zielzeit, „Weiter“ führt zu Name und Avatar. „Überspringen“ oben rechts überspringt auch die Probierrunde. Es gibt keine Siegerwette, weil man allein spielt.
+- **Begründung:** SPEC 11: eine Runde Innere Uhr allein, mit echter Spielkarte, Timer und Chips-Anzeige, ohne Wertung gegen andere.

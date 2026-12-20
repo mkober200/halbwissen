@@ -80,9 +80,21 @@ export function InnereUhrRunde(props: Props) {
 
 /**
  * Die Zeit misst die Oberfläche mit performance.now() und gibt nur die Dauer an die Engine
- * (DECISIONS.md). Während der Messung steht nur „Läuft …“ da (SPEC 6.16).
+ * (DECISIONS.md). Während der Messung steht nur „Läuft …“ da (SPEC 6.16). Auch die
+ * Probierrunde der Einführung nutzt diese Messung.
  */
-function Messung({ ziel, wer, senden }: { ziel: number; wer: SpielerId; senden: Props['senden'] }) {
+export function Messung({
+  ziel,
+  wer,
+  senden,
+  onGestartet,
+}: {
+  ziel: number;
+  wer: SpielerId;
+  senden: Props['senden'];
+  /** Meldet den Start, z. B. damit die Probierrunde ihren Timer ausblendet. */
+  onGestartet?: () => void;
+}) {
   const { t } = useTranslation();
   const [start, setStart] = useState<number | null>(null);
   const gesendet = useRef(false);
@@ -115,7 +127,10 @@ function Messung({ ziel, wer, senden }: { ziel: number; wer: SpielerId; senden: 
       {start === null ? (
         <Knopf
           titel={t('innereUhr.start')}
-          onPress={() => setStart(performance.now())}
+          onPress={() => {
+            setStart(performance.now());
+            onGestartet?.();
+          }}
           testID="uhr-start"
         />
       ) : (

@@ -14,6 +14,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BUEHNE_CHIP } from '@/bildschirme/Buehne';
 import { ChipsStapeln, HandyWeitergeben, KarteMitFrage } from '@/bildschirme/EinfuehrungsKarten';
+import { ProbierRunde } from '@/bildschirme/ProbierRunde';
 import { ProfilEditor, speichereProfil, useProfilEntwurf } from '@/bildschirme/ProfilEditor';
 import { zumStart } from '@/bildschirme/zumStart';
 import { setzeEinstellung } from '@/einstellungen/store';
@@ -24,11 +25,8 @@ import { Schrift } from '@/ui/Schrift';
 import { useTheme } from '@/ui/theme';
 import { abstand, TIPPFLAECHE_MIN } from '@/ui/tokens';
 
-/**
- * Schritte der Einführung (SPEC 11). Die Probierrunde braucht das Spiel „Innere Uhr“ und
- * kommt in Phase 2 zwischen „karten“ und „profil“ dazu (DECISIONS.md).
- */
-const SCHRITTE = ['willkommen', 'karten', 'profil'] as const;
+/** Schritte der Einführung (SPEC 11): die Probierrunde mit „Innere Uhr“ vor Name und Avatar. */
+const SCHRITTE = ['willkommen', 'karten', 'probe', 'profil'] as const;
 type Schritt = (typeof SCHRITTE)[number];
 
 const KARTEN = [
@@ -66,7 +64,7 @@ export default function Einfuehrung() {
     if (schritt === 'willkommen') setSchritt('karten');
     else if (schritt === 'karten') {
       if (karte < KARTEN.length - 1) zeigeKarte(karte + 1);
-      else setSchritt('profil');
+      else setSchritt('probe');
     } else void beenden();
   };
 
@@ -151,6 +149,15 @@ export default function Einfuehrung() {
         </View>
       )}
 
+      {schritt === 'probe' && (
+        <View style={styles.probe} testID="einfuehrung-probe">
+          <Schrift art="klein" mittig gedaempft>
+            {t('einfuehrung.probe.hinweis')}
+          </Schrift>
+          <ProbierRunde onFertig={() => setSchritt('profil')} />
+        </View>
+      )}
+
       {schritt === 'profil' && (
         <ScrollView
           contentContainerStyle={styles.profil}
@@ -164,19 +171,21 @@ export default function Einfuehrung() {
         </ScrollView>
       )}
 
-      <View style={styles.unten}>
-        {schritt === 'profil' && nameFehlt && (
-          <Schrift art="klein" mittig gedaempft>
-            {t('profil.nameNoetig')}
-          </Schrift>
-        )}
-        <Knopf
-          titel={schritt === 'profil' ? t('einfuehrung.fertig') : t('einfuehrung.weiter')}
-          onPress={weiter}
-          deaktiviert={schritt === 'profil' && nameFehlt}
-          testID="einfuehrung-weiter"
-        />
-      </View>
+      {schritt === 'probe' ? null : (
+        <View style={styles.unten}>
+          {schritt === 'profil' && nameFehlt && (
+            <Schrift art="klein" mittig gedaempft>
+              {t('profil.nameNoetig')}
+            </Schrift>
+          )}
+          <Knopf
+            titel={schritt === 'profil' ? t('einfuehrung.fertig') : t('einfuehrung.weiter')}
+            onPress={weiter}
+            deaktiviert={schritt === 'profil' && nameFehlt}
+            testID="einfuehrung-weiter"
+          />
+        </View>
+      )}
     </SafeAreaView>
   );
 }
@@ -206,6 +215,7 @@ const styles = StyleSheet.create({
     padding: abstand.l,
   },
   slogan: { maxWidth: 340 },
+  probe: { flex: 1, width: '100%', maxWidth: 560, alignSelf: 'center', paddingTop: abstand.s },
   karten: {
     flex: 1,
     width: '100%',
