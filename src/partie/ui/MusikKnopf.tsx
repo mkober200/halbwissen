@@ -1,9 +1,10 @@
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { setzeEinstellung, useEinstellung } from '@/einstellungen/store';
 import { useBandFarbe } from '@/ui/Kopfband';
 import { SYMBOL_GEWICHT, symbol } from '@/ui/symbole';
+import { Taste } from '@/ui/Taste';
 import { abstand, textAufFlaeche, TIPPFLAECHE_MIN } from '@/ui/tokens';
 
 /**
@@ -17,7 +18,7 @@ export function MusikKnopf({ testID = 'partie-musik' }: { testID?: string }) {
   const an = useEinstellung('musik');
   const Noten = symbol.musik;
   return (
-    <Pressable
+    <Taste
       accessibilityRole="switch"
       accessibilityState={{ checked: an }}
       accessibilityLabel={t(an ? 'partie.musikAn' : 'partie.musikAus')}
@@ -39,7 +40,7 @@ export function MusikKnopf({ testID = 'partie-musik' }: { testID?: string }) {
           />
         )}
       </View>
-    </Pressable>
+    </Taste>
   );
 }
 

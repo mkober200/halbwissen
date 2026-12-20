@@ -4,7 +4,6 @@ import {
   type LayoutChangeEvent,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
-  Pressable,
   ScrollView,
   type ScrollViewInstance,
   StyleSheet,
@@ -24,6 +23,7 @@ import { Karte } from '@/ui/Karte';
 import { Knopf } from '@/ui/Knopf';
 import { Bandbogen, BandFarbeProvider, INHALT_MAX, useBandMasse } from '@/ui/Kopfband';
 import { Schrift } from '@/ui/Schrift';
+import { ScrolltProvider } from '@/ui/Scrollflaeche';
 import { useTheme } from '@/ui/theme';
 import {
   abstand,
@@ -34,6 +34,7 @@ import {
   textAufFlaeche,
   TIPPFLAECHE_MIN,
 } from '@/ui/tokens';
+import { Taste } from '@/ui/Taste';
 
 /** Schritte der Einführung (SPEC 11): die Probierrunde mit „Innere Uhr“ vor Name und Avatar. */
 const SCHRITTE = ['willkommen', 'karten', 'probe', 'profil'] as const;
@@ -99,7 +100,7 @@ export default function Einfuehrung() {
             </View>
             {/* „Überspringen“ überspringt die Erklärung, nicht Name und Avatar (DECISIONS.md). */}
             {schritt !== 'profil' && (
-              <Pressable
+              <Taste
                 accessibilityRole="button"
                 onPress={() => setSchritt('profil')}
                 hitSlop={abstand.s}
@@ -111,7 +112,7 @@ export default function Einfuehrung() {
                     {t('einfuehrung.ueberspringen')}
                   </Schrift>
                 </View>
-              </Pressable>
+              </Taste>
             )}
           </View>
           <View style={styles.balken} accessibilityElementsHidden importantForAccessibility="no">
@@ -230,7 +231,9 @@ export default function Einfuehrung() {
             keyboardShouldPersistTaps="handled"
             testID="einfuehrung-profil"
           >
-            <ProfilEditor {...profil} />
+            <ScrolltProvider value>
+              <ProfilEditor {...profil} />
+            </ScrolltProvider>
           </ScrollView>
         )}
 

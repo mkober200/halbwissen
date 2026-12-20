@@ -1,7 +1,7 @@
 import { staffelSatz } from '@/partie/staffelText';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { MERK_DIR_DAS, ZEITRENNEN } from '@/engine/scoring';
 import type { SpielerId } from '@/engine/typen';
@@ -39,6 +39,7 @@ import {
   waehlbar,
 } from '../logic';
 import { MERK_SYMBOLE } from './symbolset';
+import { Taste } from '@/ui/Taste';
 
 /** So lange bleibt die Lösung stehen, wenn die Aufgabe verloren ist. */
 const LOESUNG_MS = 1800;
@@ -380,14 +381,14 @@ function SymbolKachel({
     );
   }
   return (
-    <Pressable
+    <Taste
       accessibilityRole="button"
       accessibilityLabel={eintrag?.name}
       onPress={() => onTippen(id)}
       testID={`md-symbol-${id}`}
     >
       {inhalt}
-    </Pressable>
+    </Taste>
   );
 }
 

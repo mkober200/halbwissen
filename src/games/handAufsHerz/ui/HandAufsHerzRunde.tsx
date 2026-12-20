@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { frageText } from '@/content/pikant';
 import { TIMER_MS } from '@/engine/timer';
@@ -23,6 +23,7 @@ import { Schrift } from '@/ui/Schrift';
 import { useTheme } from '@/ui/theme';
 import { abstand, kante, kraeftigerRand, radius, TIPPFLAECHE_MIN } from '@/ui/tokens';
 import { handAufsHerz, type HandAufsHerzAktion, type HandAufsHerzZustand } from '../logic';
+import { Taste } from '@/ui/Taste';
 
 type Props = RundenProps<HandAufsHerzZustand, HandAufsHerzAktion>;
 
@@ -119,7 +120,7 @@ function Stepper({
   const knopf = (zeichen: string, neu: number, beschriftung: string, testID: string) => {
     const aus = neu < 0 || neu > max;
     return (
-      <Pressable
+      <Taste
         accessibilityRole="button"
         accessibilityLabel={beschriftung}
         accessibilityState={{ disabled: aus }}
@@ -133,7 +134,7 @@ function Stepper({
         ]}
       >
         <Schrift art="ueberschrift">{zeichen}</Schrift>
-      </Pressable>
+      </Taste>
     );
   };
   return (

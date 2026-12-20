@@ -8,6 +8,7 @@ import { DialogKarte } from '@/ui/Dialog';
 import { Karte } from '@/ui/Karte';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
+import { ScrolltProvider } from '@/ui/Scrollflaeche';
 import { symbol } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
 import { abstand, kante, kraeftigerRand, radius } from '@/ui/tokens';
@@ -78,86 +79,88 @@ export function HostMenue({
         ) : (
           <Karte style={[styles.karte, { borderColor: kraeftigerRand[modus] }]}>
             <ScrollView contentContainerStyle={styles.inhalt}>
-              <Schrift art="ueberschrift" accessibilityRole="header">
-                {entfernen ? t('partie.entfernenTitel') : t('partie.menue')}
-              </Schrift>
-              {entfernen ? (
-                <>
-                  <Schrift gedaempft>{t('partie.entfernenHinweis')}</Schrift>
-                  {[...z.spieler, ...z.wartend.map((s) => ({ ...s, chips: 0 }))].map((s) => (
-                    <SpielerZeile
-                      key={s.id}
-                      name={s.name}
-                      avatar={s.avatar}
-                      hinten={
-                        <Knopf
-                          art="text"
-                          titel={t('partie.entfernen')}
-                          beschriftung={t('einHandy.entfernen', { name: s.name })}
-                          deaktiviert={!entfernenMoeglich && z.spieler.some((x) => x.id === s.id)}
-                          onPress={() =>
-                            setRueckfrage({ art: 'entfernen', id: s.id, name: s.name })
-                          }
-                          testID={`entfernen-${s.id}`}
-                        />
-                      }
+              <ScrolltProvider value>
+                <Schrift art="ueberschrift" accessibilityRole="header">
+                  {entfernen ? t('partie.entfernenTitel') : t('partie.menue')}
+                </Schrift>
+                {entfernen ? (
+                  <>
+                    <Schrift gedaempft>{t('partie.entfernenHinweis')}</Schrift>
+                    {[...z.spieler, ...z.wartend.map((s) => ({ ...s, chips: 0 }))].map((s) => (
+                      <SpielerZeile
+                        key={s.id}
+                        name={s.name}
+                        avatar={s.avatar}
+                        hinten={
+                          <Knopf
+                            art="text"
+                            titel={t('partie.entfernen')}
+                            beschriftung={t('einHandy.entfernen', { name: s.name })}
+                            deaktiviert={!entfernenMoeglich && z.spieler.some((x) => x.id === s.id)}
+                            onPress={() =>
+                              setRueckfrage({ art: 'entfernen', id: s.id, name: s.name })
+                            }
+                            testID={`entfernen-${s.id}`}
+                          />
+                        }
+                      />
+                    ))}
+                    {!entfernenMoeglich ? (
+                      <Schrift art="klein" gedaempft>
+                        {t('partie.mindestens', { anzahl: SPIELER_MIN })}
+                      </Schrift>
+                    ) : null}
+                    <Knopf
+                      art="zweit"
+                      titel={t('allgemein.zurueck')}
+                      onPress={() => setEntfernen(false)}
                     />
-                  ))}
-                  {!entfernenMoeglich ? (
-                    <Schrift art="klein" gedaempft>
-                      {t('partie.mindestens', { anzahl: SPIELER_MIN })}
-                    </Schrift>
-                  ) : null}
-                  <Knopf
-                    art="zweit"
-                    titel={t('allgemein.zurueck')}
-                    onPress={() => setEntfernen(false)}
-                  />
-                </>
-              ) : (
-                <>
-                  <Knopf
-                    art="zweit"
-                    symbol={z.pausiert ? symbol.spielen : symbol.pause}
-                    titel={z.pausiert ? t('partie.fortsetzen') : t('partie.pause')}
-                    onPress={() => {
-                      senden({ typ: z.pausiert ? 'fortsetzen' : 'pause' });
-                      schliessen();
-                    }}
-                    testID="menue-pause"
-                  />
-                  <Knopf
-                    art="zweit"
-                    symbol={symbol.hinzufuegen}
-                    titel={t('partie.hinzufuegen')}
-                    deaktiviert={!hinzufuegenMoeglich}
-                    onPress={() => {
-                      schliessen();
-                      onSpielerHinzufuegen();
-                    }}
-                    testID="menue-hinzufuegen"
-                  />
-                  <Knopf
-                    art="zweit"
-                    symbol={symbol.entfernen}
-                    titel={t('partie.entfernen')}
-                    onPress={() => setEntfernen(true)}
-                    testID="menue-entfernen"
-                  />
-                  <Knopf
-                    art="zweit"
-                    symbol={symbol.beenden}
-                    titel={t('partie.beenden')}
-                    onPress={() => setRueckfrage({ art: 'beenden' })}
-                    testID="menue-beenden"
-                  />
-                  <Knopf
-                    titel={t('partie.schliessen')}
-                    onPress={schliessen}
-                    testID="menue-schliessen"
-                  />
-                </>
-              )}
+                  </>
+                ) : (
+                  <>
+                    <Knopf
+                      art="zweit"
+                      symbol={z.pausiert ? symbol.spielen : symbol.pause}
+                      titel={z.pausiert ? t('partie.fortsetzen') : t('partie.pause')}
+                      onPress={() => {
+                        senden({ typ: z.pausiert ? 'fortsetzen' : 'pause' });
+                        schliessen();
+                      }}
+                      testID="menue-pause"
+                    />
+                    <Knopf
+                      art="zweit"
+                      symbol={symbol.hinzufuegen}
+                      titel={t('partie.hinzufuegen')}
+                      deaktiviert={!hinzufuegenMoeglich}
+                      onPress={() => {
+                        schliessen();
+                        onSpielerHinzufuegen();
+                      }}
+                      testID="menue-hinzufuegen"
+                    />
+                    <Knopf
+                      art="zweit"
+                      symbol={symbol.entfernen}
+                      titel={t('partie.entfernen')}
+                      onPress={() => setEntfernen(true)}
+                      testID="menue-entfernen"
+                    />
+                    <Knopf
+                      art="zweit"
+                      symbol={symbol.beenden}
+                      titel={t('partie.beenden')}
+                      onPress={() => setRueckfrage({ art: 'beenden' })}
+                      testID="menue-beenden"
+                    />
+                    <Knopf
+                      titel={t('partie.schliessen')}
+                      onPress={schliessen}
+                      testID="menue-schliessen"
+                    />
+                  </>
+                )}
+              </ScrolltProvider>
             </ScrollView>
           </Karte>
         )}

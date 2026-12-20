@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -18,6 +18,7 @@ import { useTheme } from '@/ui/theme';
 import { abstand, kante, kraeftigerRand, radius } from '@/ui/tokens';
 import { trenneName } from '@/ui/trennung';
 import { useBewegungReduziert, useHaptik } from '@/ui/zugang';
+import { Taste } from '@/ui/Taste';
 
 /** So lange dreht die Walze, bis sie steht. */
 export const WALZE_MS = 3000;
@@ -145,7 +146,7 @@ export function Auslosung({
   const karte = KARTEN[ziel];
 
   return (
-    <Pressable
+    <Taste
       style={styles.wurzel}
       onPress={() => fertigRef.current()}
       accessibilityRole="button"
@@ -182,7 +183,7 @@ export function Auslosung({
       <Schrift art="klein" gedaempft style={styles.mittig}>
         {steht ? t(karte.prinzip) : t('auslosung.ueberspringen')}
       </Schrift>
-    </Pressable>
+    </Taste>
   );
 }
 

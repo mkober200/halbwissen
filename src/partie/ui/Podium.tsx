@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -22,6 +22,7 @@ import { useTheme } from '@/ui/theme';
 import { abstand, bewegung, radius } from '@/ui/tokens';
 import { formatiereZahl } from '@/ui/zahlen';
 import { useBewegungReduziert } from '@/ui/zugang';
+import { Taste } from '@/ui/Taste';
 
 export type PodiumEintrag = { spieler: Spieler; platz: number };
 
@@ -79,7 +80,7 @@ export function Podium({
   const sichtbarAb = (index: number) => oben.length - index;
 
   return (
-    <Pressable
+    <Taste
       onPress={() => setStufe(PODIUM_ABLAUF.length)}
       accessibilityRole="summary"
       accessibilityHint={t('podium.ueberspringen')}
@@ -101,7 +102,7 @@ export function Podium({
         })}
       </View>
       {stufe >= oben.length && !reduziert ? <ChipRegen /> : null}
-    </Pressable>
+    </Taste>
   );
 }
 

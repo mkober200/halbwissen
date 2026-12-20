@@ -1,7 +1,7 @@
 import type { TFunction } from 'i18next';
 import { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { ZEITSTRAHL } from '@/engine/scoring';
 import type { SpielerId } from '@/engine/typen';
@@ -41,6 +41,7 @@ import {
   type ZeitstrahlAktion,
   type ZeitstrahlZustand,
 } from '../logic';
+import { Taste } from '@/ui/Taste';
 
 type Props = RundenProps<ZeitstrahlZustand, ZeitstrahlAktion>;
 
@@ -268,7 +269,7 @@ function Luecke({
   });
   const gesperrt = gewaehlt !== null;
   return (
-    <Pressable
+    <Taste
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityState={{ disabled: gesperrt }}
@@ -287,7 +288,7 @@ function Luecke({
       <Schrift art="textFett" farbe={farben.text}>
         {`+ ${t('zeitstrahl.hierHin')}`}
       </Schrift>
-    </Pressable>
+    </Taste>
   );
 }
 

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { useBandFarbe } from '@/ui/Kopfband';
 import { Schrift } from '@/ui/Schrift';
@@ -14,6 +14,7 @@ import {
   textAufFlaeche,
   TIPPFLAECHE_MIN,
 } from '@/ui/tokens';
+import { Taste } from '@/ui/Taste';
 
 /**
  * Rückmeldung nach einem Tipp (DECISIONS.md „Richtige Antwort grün nach dem Tipp“): So lange
@@ -76,7 +77,7 @@ export function AntwortOption({
   const { farben } = useTheme();
   const band = useBandFarbe();
   return (
-    <Pressable
+    <Taste
       accessibilityRole="button"
       accessibilityLabel={`${buchstabe}: ${text}`}
       accessibilityState={{ disabled }}
@@ -111,7 +112,7 @@ export function AntwortOption({
           </Schrift>
         ) : null}
       </View>
-    </Pressable>
+    </Taste>
   );
 }
 

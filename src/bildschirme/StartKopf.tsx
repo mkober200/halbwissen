@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import type { Icon } from 'phosphor-react-native';
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { interpolate, type SharedValue, useAnimatedStyle } from 'react-native-reanimated';
 
 import { setzeEinstellung } from '@/einstellungen/store';
@@ -10,6 +10,7 @@ import { Knopf } from '@/ui/Knopf';
 import { SYMBOL_GEWICHT, symbol } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
 import { abstand, akzentFlaeche, textAufFlaeche, TIPPFLAECHE_MIN } from '@/ui/tokens';
+import { Taste } from '@/ui/Taste';
 
 /** Ab diesem Anteil des Wechsels blenden Knöpfe und Hauptaktion ein. */
 const AB = 0.35;
@@ -32,7 +33,7 @@ function KopfKnopf({
   testID: string;
 }) {
   return (
-    <Pressable
+    <Taste
       accessibilityRole="button"
       accessibilityLabel={beschriftung}
       onPress={onPress}
@@ -42,7 +43,7 @@ function KopfKnopf({
       <View style={styles.kreis}>
         <Symbol size={24} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
       </View>
-    </Pressable>
+    </Taste>
   );
 }
 

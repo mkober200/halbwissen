@@ -6,7 +6,6 @@ import {
   Easing,
   type LayoutChangeEvent,
   type LayoutRectangle,
-  Pressable,
   StyleSheet,
   View,
 } from 'react-native';
@@ -53,6 +52,7 @@ import {
   istLoesung,
   wortNummer,
 } from '../logic';
+import { Taste } from '@/ui/Taste';
 
 type Props = RundenProps<BuchstabensalatZustand, BuchstabensalatAktion>;
 
@@ -396,7 +396,7 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
         {steine.map((b, i) => {
           const benutzt = gelegt.includes(i) || (aufloesen && plan.includes(i));
           return (
-            <Pressable
+            <Taste
               key={i}
               accessibilityRole="button"
               accessibilityLabel={b}
@@ -415,7 +415,7 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
               <Schrift art="titel" mittig style={styles.buchstabe}>
                 {b}
               </Schrift>
-            </Pressable>
+            </Taste>
           );
         })}
       </View>

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Bandbogen, BandFarbeProvider, INHALT_MAX, useBandMasse } from './Kopfband';
@@ -9,6 +9,7 @@ import { Scrollflaeche } from './Scrollflaeche';
 import { SYMBOL_GEWICHT, symbol } from './symbole';
 import { useTheme } from './theme';
 import { abstand, akzentFlaeche, textAufFlaeche, TIPPFLAECHE_MIN } from './tokens';
+import { Taste } from './Taste';
 
 type Props = {
   children: ReactNode;
@@ -59,7 +60,7 @@ export function Bildschirm({
             <SchriftFarbeProvider value={textAufFlaeche}>
               <View style={styles.kopf}>
                 {onZurueck ? (
-                  <Pressable
+                  <Taste
                     accessibilityRole="button"
                     accessibilityLabel={t('allgemein.zurueck')}
                     onPress={onZurueck}
@@ -70,7 +71,7 @@ export function Bildschirm({
                     <View style={[styles.kreis, { backgroundColor: band.kante }]}>
                       <Zurueck size={24} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
                     </View>
-                  </Pressable>
+                  </Taste>
                 ) : null}
                 {titel ? (
                   <View accessible accessibilityRole="header" style={styles.titel}>

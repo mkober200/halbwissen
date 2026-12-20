@@ -5,7 +5,7 @@
  */
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { type LayoutChangeEvent, Pressable, StyleSheet, View } from 'react-native';
+import { type LayoutChangeEvent, StyleSheet, View } from 'react-native';
 import Animated, {
   Easing,
   interpolate,
@@ -27,6 +27,7 @@ import { Schrift } from '@/ui/Schrift';
 import { abstand, bewegung, federSanft } from '@/ui/tokens';
 import { useBewegungReduziert } from '@/ui/zugang';
 import { useKurzerBildschirm } from './gemeinsam';
+import { Taste } from '@/ui/Taste';
 
 /** Abstand, mit dem die vier Karten nacheinander hereinfliegen. */
 const AUSTEILEN_MS = 110;
@@ -184,7 +185,7 @@ function VerdeckteKarte({
 
   return (
     <Animated.View style={[styles.zelle, lage]}>
-      <Pressable
+      <Taste
         accessibilityRole="button"
         accessibilityLabel={
           gezogen === null
@@ -204,7 +205,7 @@ function VerdeckteKarte({
             <JokerKarte typ={typ} breite={breite} />
           </Animated.View>
         </View>
-      </Pressable>
+      </Taste>
     </Animated.View>
   );
 }

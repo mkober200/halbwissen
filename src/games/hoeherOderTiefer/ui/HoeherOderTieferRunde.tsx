@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import type { SpielerId } from '@/engine/typen';
 import {
@@ -44,6 +44,7 @@ import {
   stufe,
   VERGLEICHE_LOBBY,
 } from '../logic';
+import { Taste } from '@/ui/Taste';
 
 type Props = RundenProps<HoeherOderTieferZustand, HoeherOderTieferAktion>;
 
@@ -183,7 +184,7 @@ function SeitenKnopf({
 }) {
   const { farben, modus } = useTheme();
   return (
-    <Pressable
+    <Taste
       accessibilityRole="button"
       accessibilityLabel={name}
       disabled={disabled}
@@ -201,7 +202,7 @@ function SeitenKnopf({
       <Schrift art="ueberschrift" mittig>
         {name}
       </Schrift>
-    </Pressable>
+    </Taste>
   );
 }
 

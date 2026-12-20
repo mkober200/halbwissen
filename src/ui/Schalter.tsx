@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { Schrift } from './Schrift';
@@ -7,6 +7,7 @@ import { symbol } from './symbole';
 import { useTheme } from './theme';
 import { abstand, bewegung, kraeftigerRand, TIPPFLAECHE_MIN } from './tokens';
 import { useBewegungReduziert } from './zugang';
+import { Taste } from './Taste';
 
 type Props = {
   titel: string;
@@ -42,7 +43,7 @@ export function Schalter({ titel, beschreibung, wert, onAendern, testID }: Props
   const knauf = useAnimatedStyle(() => ({ transform: [{ translateX: stellung.value * WEG }] }));
 
   return (
-    <Pressable
+    <Taste
       accessibilityRole="switch"
       accessibilityState={{ checked: wert }}
       accessibilityLabel={titel}
@@ -79,7 +80,7 @@ export function Schalter({ titel, beschreibung, wert, onAendern, testID }: Props
           {wert ? <Haken size={12} color={farben.akzent} weight="bold" /> : null}
         </Animated.View>
       </View>
-    </Pressable>
+    </Taste>
   );
 }
 

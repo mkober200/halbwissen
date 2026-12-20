@@ -1480,3 +1480,20 @@ Format pro Eintrag:
   - Damit Runde, eigene Chips, Musik, „?“ und Menü in eine Zeile passen, steht die Runde in der Lobby kurz da: „Runde 3/10“.
   - Der Knopf ist ein gemeinsamer Baustein für beide Modi (`src/partie/ui/MusikKnopf.tsx`).
 - **Begründung:** Wunsch des Nutzers (20.12.2026): „Jeder sollte die Möglichkeit haben, die Musik an und aus zu schalten, wenn er oder sie will.“ Vorher ging das in der Lobby nur über die Einstellungen im Hauptmenü. Wenn viele Handys im selben Raum Musik spielen, will nicht jeder seine laufen lassen.
+
+## 2026-12-20 · Knöpfe reagieren sofort
+
+- **Betrifft:** SPEC 16 (Bedienung); `src/ui/Taste.tsx`, `src/ui/Knopf.tsx`, `src/ui/Scrollflaeche.tsx` (`useScrollt`), alle Tippflächen in `src/ui`, `src/partie/ui`, `src/bildschirme`, den Spielen und den Menüs
+- **Entscheidung:** Jede Tippfläche läuft über den neuen Baustein `Taste`. Er löst schon beim Berühren aus, nicht erst beim Loslassen. So zählt auch ein ganz leichter, kurzer Tipp, und ein Finger, der beim Tippen verrutscht, kostet den Tipp nicht mehr.
+  - **Ausnahme Scrollen:** Lässt sich der Bildschirm gerade scrollen (Menüs, Host-Menü, Profil bauen, eine Auflösung, die nicht auf den Bildschirm passt), löst die Tippfläche wie bisher beim Loslassen aus. Sonst würde jedes Wischen über einen Knopf ihn drücken. Dafür darf der Finger dort weiter abrutschen als üblich (48 pt rundum statt etwa 20 pt), bevor der Tipp verfällt.
+  - **Ausnahme Wischen:** Die Reiter im Figuren-Baukasten liegen in einer Leiste, die man seitlich wischt, und lösen beim Loslassen aus (`sofort={false}`).
+  - Screenreader lösen wie bisher aus. Langes Drücken (falls eine Tippfläche es nutzt) bleibt, dort löst der kurze Tipp beim Loslassen aus.
+  - Nicht umgestellt: die Lobby-Bildschirme (`src/lobby`, eigener Thread), der Halte-Knopf der Weitergabe und das Duell-Feld von Reaktion (beide reagieren schon beim Berühren).
+  - Eine Vibration bei jedem Knopf gibt es weiter nicht (nicht freigegeben).
+- **Begründung:** Wunsch des Nutzers nach dem Test auf echten Handys: „Die Buttons reagieren manchmal nicht direkt, die müssen direkt reagieren und einfacher, also auch bei weniger Druck.“ Bisher zählte ein Tipp erst beim Loslassen und verfiel, wenn der Finger dabei etwas wanderte.
+
+## 2026-12-20 · Alles senkrecht mittig
+
+- **Betrifft:** SPEC 16 (Layout), ergänzt „Spielbildschirme im neuen Design“; `src/ui/Kopfband.tsx` (`BandMitte`, `BandFuss`), `app/partie.tsx`
+- **Entscheidung:** In der Partie sitzt der Inhalt jedes Bildschirms senkrecht in der Mitte des Platzes unter der Kopfzeile: Ist er kürzer als der Bildschirm, bleibt oben und unten gleich viel frei. Das gilt für Zwischenstand, Auflösungen, Wetten, Eingaben und Weitergabe. Die Farbfläche am Anfang eines Bildschirms („Lars ist dran“, „Zwischenstand“, die richtige Antwort) wächst dabei nach oben bis an die Kopfzeile, damit keine Lücke entsteht. Füllt der Inhalt den Bildschirm schon oder ist er länger, ändert sich nichts; es scrollt dadurch nichts zusätzlich. Bildschirme, die den ganzen Platz selbst aufteilen (Chipturm, Ruhige Hand, Reaktion, Finale-Karte, Podium), bleiben, wie sie sind.
+- **Begründung:** Wunsch des Nutzers: „Der Zwischenstand ist oft zu weit oben, also achte darauf, dass alles zentriert ist auf dem Bildschirm.“ Auf großen Handys stand der Inhalt oben und die untere Hälfte war leer; mittig liegen die Knöpfe näher am Daumen.

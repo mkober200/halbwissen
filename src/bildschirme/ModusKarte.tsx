@@ -1,6 +1,6 @@
 import type { Icon } from 'phosphor-react-native';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { Karte } from '@/ui/Karte';
 import { Schrift } from '@/ui/Schrift';
@@ -14,6 +14,7 @@ import {
   textAufFlaeche,
   TIPPFLAECHE_MIN,
 } from '@/ui/tokens';
+import { Taste } from '@/ui/Taste';
 
 type Props = {
   titel: string;
@@ -33,7 +34,7 @@ export function ModusKarte({ titel, text, symbol: Symbol, onPress, testID }: Pro
   const feld = verfuegbar ? akzentFlaeche : neutralFlaeche;
 
   return (
-    <Pressable
+    <Taste
       onPress={onPress}
       disabled={!verfuegbar}
       accessibilityRole="button"
@@ -72,7 +73,7 @@ export function ModusKarte({ titel, text, symbol: Symbol, onPress, testID }: Pro
           </View>
         ) : null}
       </Karte>
-    </Pressable>
+    </Taste>
   );
 }
 

@@ -1,11 +1,12 @@
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { Schrift } from './Schrift';
 import { SYMBOL_GEWICHT, symbol } from './symbole';
 import { useTheme } from './theme';
 import { abstand, kante, kraeftigerRand, radius, TIPPFLAECHE_MIN } from './tokens';
 import { formatiereZiffern, zifferAnhaengen, zifferLoeschen } from './zahlen';
+import { Taste } from './Taste';
 
 type Props = {
   /** Eingegebene Ziffern ohne Trennzeichen, z. B. „1234567“. */
@@ -84,7 +85,7 @@ export function Zahleneingabe({
             taste === '' ? (
               <View key={spalte} style={styles.taste} />
             ) : (
-              <Pressable
+              <Taste
                 key={spalte}
                 accessibilityRole="button"
                 accessibilityLabel={taste === 'loeschen' ? t('zahleneingabe.loeschen') : taste}
@@ -106,7 +107,7 @@ export function Zahleneingabe({
                     {taste}
                   </Schrift>
                 )}
-              </Pressable>
+              </Taste>
             ),
           )}
         </View>

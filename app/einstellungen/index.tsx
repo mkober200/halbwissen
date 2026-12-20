@@ -1,7 +1,7 @@
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { BAUSTEINE_FREIGESCHALTET } from '@/bildschirme/bausteineFreigeschaltet';
 import { setzeEinstellung, useEinstellung } from '@/einstellungen/store';
@@ -15,6 +15,7 @@ import { Schrift } from '@/ui/Schrift';
 import { SYMBOL_GEWICHT, symbol } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
 import { abstand, kraeftigerRand, TIPPFLAECHE_MIN } from '@/ui/tokens';
+import { Taste } from '@/ui/Taste';
 
 /**
  * Einstellungen (SPEC 15.1). Nur Einstellungen, die schon wirken (DECISIONS.md):
@@ -37,7 +38,7 @@ export default function Einstellungen() {
 
   return (
     <Bildschirm titel={t('einstellungen.titel')} onZurueck={() => router.back()}>
-      <Pressable
+      <Taste
         accessibilityRole="button"
         accessibilityLabel={`${t('einstellungen.profil')}: ${name || t('einstellungen.profilLeer')}`}
         onPress={() => router.push('/einstellungen/profil')}
@@ -55,7 +56,7 @@ export default function Einstellungen() {
           </View>
           <Weiter size={24} color={farben.text} weight={SYMBOL_GEWICHT} />
         </Karte>
-      </Pressable>
+      </Taste>
 
       <Karte style={styles.gruppe}>
         <Schalter

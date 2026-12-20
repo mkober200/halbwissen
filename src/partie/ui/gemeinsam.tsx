@@ -2,7 +2,7 @@
 import type { Icon } from 'phosphor-react-native';
 import { type ReactNode, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { jokerTimer } from '@/engine/joker';
 import type { BasisAktion } from '@/engine/minispiel';
@@ -33,6 +33,7 @@ import { formatiereZahl } from '@/ui/zahlen';
 import { useSchriftFaktor } from '@/ui/zugang';
 import { useJokerWirkung } from './JokerKontext';
 import { useWartenAuf } from './WeiterKontext';
+import { Taste } from '@/ui/Taste';
 
 /** Kleine Handys (z. B. iPhone SE): dort rückt alles noch enger, damit nichts scrollt. */
 export function useKurzerBildschirm(): boolean {
@@ -570,7 +571,7 @@ export function SpielerWahl({
         const aus = gesperrt?.has(s.id) ?? false;
         const unter = zusatz?.(s);
         const kachel = (
-          <Pressable
+          <Taste
             key={s.id}
             accessibilityRole="radio"
             accessibilityState={{ checked: aktiv, disabled: aus }}
@@ -606,7 +607,7 @@ export function SpielerWahl({
                 <Haken size={14} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
               </View>
             ) : null}
-          </Pressable>
+          </Taste>
         );
         // Im Raster steckt jede Kachel in einer Zelle mit fester Breite: So bleibt die
         // Spaltenzahl gleich, egal wie breit der Bildschirm ist.

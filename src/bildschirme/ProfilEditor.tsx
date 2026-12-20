@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
 import { NAME_MAX_ZEICHEN } from '@/einstellungen/schema';
 import { setzeEinstellung, useEinstellung } from '@/einstellungen/store';
@@ -21,6 +21,7 @@ import {
   TIPPFLAECHE_MIN,
 } from '@/ui/tokens';
 import { useSchriftFaktor } from '@/ui/zugang';
+import { Taste } from '@/ui/Taste';
 
 export { zufallsAvatar };
 
@@ -80,7 +81,7 @@ export function ProfilEditor({ entwurf, setName, setAvatar }: Props) {
     <View style={styles.ganz}>
       <View style={styles.vorschau}>
         <Avatar wahl={avatar} groesse={148} testID="profil-vorschau" />
-        <Pressable
+        <Taste
           accessibilityRole="button"
           accessibilityLabel={t('profil.zufallBeschriftung')}
           onPress={() => setAvatar(zufallsAvatar())}
@@ -89,7 +90,7 @@ export function ProfilEditor({ entwurf, setName, setAvatar }: Props) {
         >
           <Wuerfel size={22} color={farben.text} weight="fill" />
           <Schrift art="textFett">{t('profil.zufall')}</Schrift>
-        </Pressable>
+        </Taste>
       </View>
 
       <View style={styles.feld}>
@@ -129,7 +130,8 @@ export function ProfilEditor({ entwurf, setName, setAvatar }: Props) {
         {REITER.map((r) => {
           const an = r.id === reiter;
           return (
-            <Pressable
+            <Taste
+              sofort={false}
               key={r.id}
               accessibilityRole="tab"
               accessibilityState={{ selected: an }}
@@ -145,7 +147,7 @@ export function ProfilEditor({ entwurf, setName, setAvatar }: Props) {
               <Schrift art="textFett" farbe={an ? farben.hintergrund : farben.text}>
                 {t(`profil.reiter.${r.id}`)}
               </Schrift>
-            </Pressable>
+            </Taste>
           );
         })}
       </ScrollView>
@@ -220,7 +222,7 @@ function TeilWahl({
         {liste.map((i) => {
           const gewaehlt = avatar[teil] === i;
           return (
-            <Pressable
+            <Taste
               key={i}
               accessibilityRole="radio"
               accessibilityState={{ checked: gewaehlt }}
@@ -245,7 +247,7 @@ function TeilWahl({
                   </View>
                 ) : null}
               </View>
-            </Pressable>
+            </Taste>
           );
         })}
       </View>
@@ -285,7 +287,7 @@ function Kachel({
   const { farben, modus } = useTheme();
   return (
     <View style={styles.zelle}>
-      <Pressable
+      <Taste
         accessibilityRole="radio"
         accessibilityState={{ checked: gewaehlt }}
         accessibilityLabel={beschriftung}
@@ -300,7 +302,7 @@ function Kachel({
         ]}
       >
         {children}
-      </Pressable>
+      </Taste>
     </View>
   );
 }

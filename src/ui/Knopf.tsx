@@ -1,5 +1,6 @@
 import type { Icon } from 'phosphor-react-native';
-import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { useEffect } from 'react';
+import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 
 import { Schrift } from './Schrift';
@@ -16,6 +17,7 @@ import {
   textAufAkzent,
 } from './tokens';
 import { useBewegungReduziert } from './zugang';
+import { Taste } from './Taste';
 
 export type KnopfArt = 'haupt' | 'zweit' | 'text';
 
@@ -65,6 +67,12 @@ export function Knopf({
     gedrueckt.set(withSpring(wert, feder));
   };
 
+  // Der Knopf löst schon beim Berühren aus. Wird er dadurch gesperrt, kommt kein „losgelassen“
+  // mehr an: Dann federt er hier von selbst zurück.
+  useEffect(() => {
+    if (deaktiviert) gedrueckt.set(0);
+  }, [deaktiviert, gedrueckt]);
+
   const textFarbe = art === 'haupt' ? textAufAkzent : farben.text;
   const flaeche: ViewStyle =
     art === 'haupt'
@@ -83,7 +91,7 @@ export function Knopf({
         : {};
 
   return (
-    <Pressable
+    <Taste
       accessibilityRole="button"
       accessibilityLabel={beschriftung ?? titel}
       accessibilityState={{ disabled: deaktiviert }}
@@ -119,7 +127,7 @@ export function Knopf({
           {titel}
         </Schrift>
       </Animated.View>
-    </Pressable>
+    </Taste>
   );
 }
 

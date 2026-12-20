@@ -1,9 +1,10 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { Schrift } from './Schrift';
 import { SYMBOL_GEWICHT, symbol } from './symbole';
 import { useTheme } from './theme';
 import { abstand, gewaehltFlaeche, kante, radius, textAufFlaeche, TIPPFLAECHE_MIN } from './tokens';
+import { Taste } from './Taste';
 
 export type Option<W extends string> = { wert: W; titel: string };
 
@@ -42,7 +43,7 @@ export function Auswahl<W extends string>({
       {optionen.map((option) => {
         const gewaehlt = option.wert === wert;
         return (
-          <Pressable
+          <Taste
             key={option.wert}
             accessibilityRole="radio"
             accessibilityState={{ checked: gewaehlt }}
@@ -64,7 +65,7 @@ export function Auswahl<W extends string>({
                 <Haken size={12} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
               </View>
             ) : null}
-          </Pressable>
+          </Taste>
         );
       })}
     </View>

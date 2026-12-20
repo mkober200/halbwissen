@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import type { Altersstufe } from '@/content/ziehen';
 import { setzeEinstellung, useEinstellung } from '@/einstellungen/store';
@@ -29,6 +29,7 @@ import { Schrift } from '@/ui/Schrift';
 import { SYMBOL_GEWICHT, symbol } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
 import { abstand, kante, radius, TIPPFLAECHE_MIN } from '@/ui/tokens';
+import { Taste } from '@/ui/Taste';
 
 /**
  * Ein Handy einrichten (SPEC 3.2, 4.1): Spieler, Altersstufe und Länge wählen, dann „Spiel starten“.
@@ -123,7 +124,7 @@ export default function EinHandy() {
             zusatz={s.id === ICH ? t('einHandy.du') : undefined}
             testID={`spieler-${s.id}`}
             hinten={
-              <Pressable
+              <Taste
                 accessibilityRole="button"
                 accessibilityLabel={t('einHandy.entfernen', { name: s.name })}
                 onPress={() => entferne(s.id)}
@@ -131,7 +132,7 @@ export default function EinHandy() {
                 style={styles.symbolKnopf}
               >
                 <Entfernen size={24} color={farben.textGedaempft} weight={SYMBOL_GEWICHT} />
-              </Pressable>
+              </Taste>
             }
           />
         ))}
@@ -163,7 +164,7 @@ export default function EinHandy() {
             {nichtAusgewaehlt.map((m) => {
               const gesperrt = !bearbeiten && (voll || nameVergeben(m.name, spieler));
               return (
-                <Pressable
+                <Taste
                   key={m.id}
                   accessibilityRole="button"
                   accessibilityLabel={
@@ -198,7 +199,7 @@ export default function EinHandy() {
                   ) : (
                     <Plus size={20} color={farben.text} weight={SYMBOL_GEWICHT} />
                   )}
-                </Pressable>
+                </Taste>
               );
             })}
           </View>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { ALTERSSTUFEN } from '@/content/schema';
 import type { Altersstufe } from '@/content/ziehen';
@@ -16,6 +16,7 @@ import {
   textAufFlaeche,
   TIPPFLAECHE_MIN,
 } from '@/ui/tokens';
+import { Taste } from '@/ui/Taste';
 
 type Props = { wert: Altersstufe; onWahl: (stufe: Altersstufe) => void };
 
@@ -39,7 +40,7 @@ export function AltersWahl({ wert, onWahl }: Props) {
       {ALTERSSTUFEN.map((stufe) => {
         const gewaehlt = stufe === wert;
         return (
-          <Pressable
+          <Taste
             key={stufe}
             accessibilityRole="radio"
             accessibilityState={{ checked: gewaehlt }}
@@ -63,7 +64,7 @@ export function AltersWahl({ wert, onWahl }: Props) {
                 <Haken size={12} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
               </View>
             ) : null}
-          </Pressable>
+          </Taste>
         );
       })}
       <Dialog

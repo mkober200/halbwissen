@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Icon } from 'phosphor-react-native';
-import { BackHandler, Modal, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { BackHandler, Modal, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { doppelterEinsatz, halbierteZeit } from '@/engine/joker';
@@ -59,6 +59,7 @@ import { StechenAnsicht } from '@/partie/ui/StechenAnsicht';
 import { Zwischenstand } from '@/partie/ui/Zwischenstand';
 import {
   Bandbogen,
+  BandMitte,
   BandFarbeProvider,
   BandVollProvider,
   INHALT_MAX,
@@ -78,6 +79,7 @@ import {
   textAufFlaeche,
   TIPPFLAECHE_MIN,
 } from '@/ui/tokens';
+import { Taste } from '@/ui/Taste';
 
 /**
  * Die laufende Partie im Ein-Handy-Modus (SPEC 4.4): zeigt je nach Phase Spielkarte, Runde,
@@ -373,7 +375,7 @@ function Rahmen({
               ]}
             >
               {bogen}
-              {children}
+              <BandMitte>{children}</BandMitte>
             </Scrollflaeche>
           )}
         </View>
@@ -396,7 +398,7 @@ function KopfKnopf({
 }) {
   const band = useBandFarbe();
   return (
-    <Pressable
+    <Taste
       accessibilityRole="button"
       accessibilityLabel={beschriftung}
       onPress={onPress}
@@ -406,7 +408,7 @@ function KopfKnopf({
       <View style={[styles.kreis, { backgroundColor: band.kante }]}>
         <Symbol size={24} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
       </View>
-    </Pressable>
+    </Taste>
   );
 }
 

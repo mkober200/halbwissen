@@ -45,6 +45,27 @@ export function useBandVoll(): void {
   }, [setze]);
 }
 
+const BandMitteKontext = createContext(false);
+
+/**
+ * Setzt den Inhalt eines Spielbildschirms senkrecht in die Mitte (DECISIONS.md „Alles senkrecht
+ * mittig“): Ist er kürzer als der Bildschirm, bleibt oben und unten gleich viel Platz. Beginnt er
+ * mit einer Farbfläche (`BandFuss`), wächst diese nach oben bis ans Kopfband, damit keine Lücke
+ * entsteht. Passt der Inhalt gerade so oder gar nicht, ändert sich nichts.
+ *
+ * Gehört direkt in die scrollbare Fläche unter dem Kopfband: Sie schneidet ab, was die
+ * Farbfläche nach oben übersteht.
+ */
+export function BandMitte({ children }: { children: ReactNode }) {
+  return (
+    <BandMitteKontext.Provider value>
+      <View style={styles.mitte} testID="band-mitte">
+        {children}
+      </View>
+    </BandMitteKontext.Provider>
+  );
+}
+
 /** Der Bogen unter einer Farbfläche: in der Mitte am tiefsten. */
 export function Bandbogen({
   farbe,
@@ -150,8 +171,17 @@ export function BandFuss({ children, einzug = abstand.m, hoch, farbe: eigene, te
   const farbe = eigene ?? band;
   const { width } = useWindowDimensions();
   const rand = einzug + Math.max(0, (width - INHALT_MAX) / 2);
+  const mittig = useContext(BandMitteKontext);
   return (
     <View testID={testID} style={{ marginHorizontal: -rand, marginTop: -(hoch ?? masse.abstand) }}>
+      {/* In `BandMitte` sitzt der Inhalt tiefer: Die Farbe reicht trotzdem bis ans Kopfband. */}
+      {mittig ? (
+        <View
+          pointerEvents="none"
+          style={[styles.hoch, { backgroundColor: farbe.basis }]}
+          testID="band-hoch"
+        />
+      ) : null}
       <View style={[styles.fuss, { backgroundColor: farbe.basis, paddingHorizontal: rand }]}>
         <SchriftFarbeProvider value={textAufFlaeche}>{children}</SchriftFarbeProvider>
       </View>
@@ -162,6 +192,9 @@ export function BandFuss({ children, einzug = abstand.m, hoch, farbe: eigene, te
 
 const styles = StyleSheet.create({
   band: { zIndex: 1 },
+  mitte: { flexGrow: 1, justifyContent: 'center' },
+  // Höher als jeder Bildschirm; was übersteht, schneidet die Scrollfläche ab.
+  hoch: { position: 'absolute', left: 0, right: 0, bottom: '100%', height: 1600 },
   flaeche: { overflow: 'hidden' },
   inhalt: { width: '100%', maxWidth: INHALT_MAX, alignSelf: 'center' },
   // Ein Pixel Überlappung, damit zwischen Fläche und Bogen nie eine Haarlinie blitzt.

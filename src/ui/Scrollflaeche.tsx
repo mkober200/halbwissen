@@ -17,6 +17,15 @@ export function useScrollSperre(): Sperre {
   return useContext(SperrKontext);
 }
 
+/** Ob die umgebende Fläche gerade scrollen kann. Außerhalb einer Scrollfläche: nein. */
+const ScrolltKontext = createContext(false);
+/** Für eigene Scroll-Bereiche: meldet den Tippflächen darin, dass hier gescrollt werden kann. */
+export const ScrolltProvider = ScrolltKontext.Provider;
+/** `true`, wenn der Inhalt höher ist als der Bildschirm: Dann lösen Tasten erst beim Loslassen aus. */
+export function useScrollt(): boolean {
+  return useContext(ScrolltKontext);
+}
+
 export function Scrollflaeche({
   children,
   contentContainerStyle,
@@ -40,7 +49,7 @@ export function Scrollflaeche({
         onLayout={(e) => setHoehe(e.nativeEvent.layout.height)}
         onContentSizeChange={(_, h) => setInhalt(h)}
       >
-        {children}
+        <ScrolltKontext.Provider value={zuGross}>{children}</ScrolltKontext.Provider>
       </ScrollView>
     </SperrKontext.Provider>
   );

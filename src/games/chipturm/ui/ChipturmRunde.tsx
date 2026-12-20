@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { type LayoutChangeEvent, Pressable, StyleSheet, View } from 'react-native';
+import { type LayoutChangeEvent, StyleSheet, View } from 'react-native';
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -39,6 +39,7 @@ import {
   istGewachsen,
   type Turm,
 } from '../logic';
+import { Taste } from '@/ui/Taste';
 
 type Props = RundenProps<ChipturmZustand, ChipturmAktion>;
 
@@ -270,7 +271,7 @@ function Spielfeld({
 
   return (
     <View style={styles.tisch}>
-      <Pressable
+      <Taste
         accessibilityRole="button"
         accessibilityLabel={t('chipturm.feld')}
         accessibilityHint={t('chipturm.tippen')}
@@ -367,7 +368,7 @@ function Spielfeld({
             )}
           </>
         ) : null}
-      </Pressable>
+      </Taste>
     </View>
   );
 }
