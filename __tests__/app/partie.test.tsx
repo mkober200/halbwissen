@@ -11,7 +11,13 @@ import { FluechtigerGesehenSpeicher } from '@/content/gesehen';
 import { MINISPIELE } from '@/games';
 import { FluechtigerGespieltSpeicher } from '@/partie/gespielt';
 import { FluechtigerMitspielerSpeicher } from '@/partie/mitspieler';
-import { setzeDienste, starteEinHandyPartie, usePartieStore, verlassePartie } from '@/partie/store';
+import {
+  sende,
+  setzeDienste,
+  starteEinHandyPartie,
+  usePartieStore,
+  verlassePartie,
+} from '@/partie/store';
 
 import Partie from '../../app/partie';
 
@@ -158,16 +164,19 @@ async function schritt(): Promise<void> {
       }
       if (name === 'bauen') {
         if (screen.queryByTestId('ct-start')) return druecke('ct-start');
-        // Kein Timer: fallen lassen, bis einer danebenfällt (spätestens bei der Höchsthöhe).
+        // Kein Timer: zweimal fallen lassen, dann den Zug beenden, als wäre einer danebengefallen.
         expect(screen.queryByTestId('ct-timer')).toBeNull();
         const wer = aktuellerSchritt(z)?.offen[0];
-        for (let i = 0; i < 80; i += 1) {
-          const jetzt = usePartieStore.getState().zustand;
-          if (jetzt?.runde?.id !== 'chipturm' || aktuellerSchritt(jetzt)?.offen[0] !== wer) break;
-          await warte(300 + ((i * 137) % 500));
-          if (!screen.queryByTestId('ct-feld')) break;
-          await druecke('ct-feld');
-          await warte(400);
+        await warte(400);
+        await druecke('ct-feld');
+        await warte(700);
+        await druecke('ct-feld');
+        await warte(700);
+        const jetzt = usePartieStore.getState().zustand;
+        if (wer && jetzt?.runde?.id === 'chipturm' && aktuellerSchritt(jetzt)?.offen[0] === wer) {
+          await act(async () =>
+            sende({ typ: 'runde', aktion: { typ: 'fertig', spieler: wer } as { typ: string } }),
+          );
         }
         return;
       }

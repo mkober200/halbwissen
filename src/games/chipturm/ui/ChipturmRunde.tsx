@@ -27,7 +27,14 @@ import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { abstand, radius, spieltisch } from '@/ui/tokens';
 import { useBewegungReduziert, useHaptik } from '@/ui/zugang';
-import { chipturm, type ChipturmAktion, type ChipturmZustand, type Turm } from '../logic';
+import {
+  chipFaellt,
+  chipturm,
+  type ChipturmAktion,
+  type ChipturmZustand,
+  istGewachsen,
+  type Turm,
+} from '../logic';
 
 type Props = RundenProps<ChipturmZustand, ChipturmAktion>;
 
@@ -177,8 +184,14 @@ function Spielfeld({
   const haptik = useHaptik();
   const [feld, setFeld] = useState({ breite: 0, hoehe: 0 });
   // Position der Chip-Mitte in Einheiten; Richtung +1 oder −1.
-  const [x, setX] = useState(-CHIPTURM.feldBreite / 2);
-  const lage = useRef({ x: -CHIPTURM.feldBreite / 2, richtung: 1 });
+  const startX = -(CHIPTURM.feldBreite - turm.breite) / 2;
+  const [x, setX] = useState(startX);
+  const lage = useRef({ x: startX, richtung: 1 });
+  // Ein Chip, der ganz danebengeht, fällt sichtbar am Turm vorbei; erst dann endet der Zug.
+  const [vorbei, setVorbei] = useState<{ versatz: number; links: number; farbe: string } | null>(
+    null,
+  );
+  const [breiter, setBreiter] = useState(0);
   const [reste, setReste] = useState<Rest[]>([]);
   const [perfekt, setPerfekt] = useState(0);
   const restZaehler = useRef(0);
@@ -190,7 +203,8 @@ function Spielfeld({
     const schritt = (jetzt: number) => {
       const dt = zuletzt === null ? 0 : (jetzt - zuletzt) / 1000;
       zuletzt = jetzt;
-      const rand = CHIPTURM.feldBreite / 2;
+      // Der Chip bleibt ganz auf dem Filz: Seine Kante dreht an der Holzwand um.
+      const rand = (CHIPTURM.feldBreite - turm.breite) / 2;
       let neu = lage.current.x + lage.current.richtung * tempo(turm.hoehe) * dt;
       if (neu > rand) {
         neu = 2 * rand - neu;
@@ -205,7 +219,7 @@ function Spielfeld({
     };
     rahmen = requestAnimationFrame(schritt);
     return () => cancelAnimationFrame(rahmen);
-  }, [laeuft, turm.hoehe]);
+  }, [laeuft, turm.hoehe, turm.breite]);
 
   const masstab = feld.breite / CHIPTURM.feldBreite;
   const inPt = (einheiten: number) => einheiten * masstab;
@@ -220,10 +234,18 @@ function Spielfeld({
   const gleiterUnten = feld.hoehe - OBEN - CHIP_HOEHE;
 
   const fallenLassen = () => {
+    if (vorbei) return;
     const versatz = Math.round((lage.current.x - turm.mitte) * 10) / 10;
     const abstand = Math.abs(versatz);
     const ebene = sichtbare.length;
     const farbe = CHIP_FARBEN[turm.stapel.length % CHIP_FARBEN.length]!;
+    if (abstand >= turm.breite) {
+      // Ganz daneben: Der Chip fällt am Turm vorbei vom Tisch, danach ist der Zug vorbei.
+      setVorbei({ versatz, links: lage.current.x, farbe });
+      return;
+    }
+    const nachher = chipFaellt(turm, versatz);
+    if (istGewachsen(turm, nachher)) setBreiter((n) => n + 1);
     if (abstand <= CHIPTURM.genau) {
       if (turm.hoehe > 0) setPerfekt((n) => n + 1);
     } else {
@@ -236,16 +258,14 @@ function Spielfeld({
       const rest: Rest = { id: restZaehler.current, links, breite, ebene, farbe, seite };
       setReste((alt) => [...alt.slice(-3), rest]);
     }
-    if (abstand < turm.breite) {
-      // Landet: kurzer Klack, wenn der Chip aufsetzt.
-      setTimeout(() => {
-        klang('chip');
-        haptik('tipp');
-      }, LANDEN_MS);
-    }
+    // Landet: kurzer Klack, wenn der Chip aufsetzt.
+    setTimeout(() => {
+      klang('chip');
+      haptik('tipp');
+    }, LANDEN_MS);
     onFallen(versatz);
-    // Der nächste Chip kommt wieder vom Rand.
-    lage.current = { x: -CHIPTURM.feldBreite / 2, richtung: 1 };
+    // Der nächste Chip kommt wieder vom linken Rand.
+    lage.current = { x: -(CHIPTURM.feldBreite - nachher.breite) / 2, richtung: 1 };
     setX(lage.current.x);
   };
 
@@ -255,7 +275,7 @@ function Spielfeld({
         accessibilityRole="button"
         accessibilityLabel={t('chipturm.feld')}
         accessibilityHint={t('chipturm.tippen')}
-        disabled={!laeuft}
+        disabled={!laeuft || vorbei !== null}
         onPress={fallenLassen}
         onLayout={(e: LayoutChangeEvent) =>
           setFeld({ breite: e.nativeEvent.layout.width, hoehe: e.nativeEvent.layout.height })
@@ -317,15 +337,35 @@ function Spielfeld({
             {perfekt > 0 ? (
               <Perfekt key={perfekt} unten={ebeneZuUnten(sichtbare.length) + abstand.s} />
             ) : null}
-            {/* Der gleitende Chip, so breit wie der oberste Chip des Turms. */}
-            <View style={[styles.lage, { top: gleiterOben, left: mitteZuLinks(x, turm.breite) }]}>
-              <ChipSeite
-                breite={inPt(turm.breite)}
-                hoehe={CHIP_HOEHE}
-                farbe={CHIP_FARBEN[turm.stapel.length % CHIP_FARBEN.length]!}
-                versatz={turm.stapel.length}
+            {breiter > 0 ? (
+              <Perfekt
+                key={`breiter-${breiter}`}
+                unten={ebeneZuUnten(sichtbare.length) + abstand.s + 34}
+                text={t('chipturm.breiter')}
+                testID="ct-breiter"
               />
-            </View>
+            ) : null}
+            {vorbei ? (
+              <Vorbeifallen
+                oben={gleiterOben}
+                tiefe={feld.hoehe + CHIP_HOEHE}
+                links={mitteZuLinks(vorbei.links, turm.breite)}
+                breite={inPt(turm.breite)}
+                farbe={vorbei.farbe}
+                seite={vorbei.versatz > 0 ? 1 : -1}
+                onFertig={() => onFallen(vorbei.versatz)}
+              />
+            ) : (
+              /* Der gleitende Chip, so breit wie der oberste Chip des Turms. */
+              <View style={[styles.lage, { top: gleiterOben, left: mitteZuLinks(x, turm.breite) }]}>
+                <ChipSeite
+                  breite={inPt(turm.breite)}
+                  hoehe={CHIP_HOEHE}
+                  farbe={CHIP_FARBEN[turm.stapel.length % CHIP_FARBEN.length]!}
+                  versatz={turm.stapel.length}
+                />
+              </View>
+            )}
           </>
         ) : null}
       </Pressable>
@@ -395,8 +435,67 @@ function Herunterfallen({
   );
 }
 
-/** „Perfekt!“ steigt kurz über dem Turm auf, wenn ein Chip genau trifft. */
-function Perfekt({ unten }: { unten: number }) {
+/** Wie lange ein Chip braucht, der am Turm vorbei vom Tisch fällt. */
+export const VORBEI_MS = 1100;
+
+/** Ein Chip, der ganz danebengeht, fällt am Turm vorbei nach unten aus dem Bild. */
+function Vorbeifallen({
+  oben,
+  tiefe,
+  links,
+  breite,
+  farbe,
+  seite,
+  onFertig,
+}: {
+  oben: number;
+  tiefe: number;
+  links: number;
+  breite: number;
+  farbe: string;
+  seite: 1 | -1;
+  onFertig: () => void;
+}) {
+  const reduziert = useBewegungReduziert();
+  const p = useSharedValue(0);
+  const fertig = useRef(onFertig);
+  useEffect(() => {
+    fertig.current = onFertig;
+  }, [onFertig]);
+  useEffect(() => {
+    const dauer = reduziert ? 400 : VORBEI_MS;
+    p.set(withTiming(1, { duration: dauer, easing: Easing.in(Easing.quad) }));
+    const zeit = setTimeout(() => fertig.current(), dauer + 150);
+    return () => clearTimeout(zeit);
+  }, [p, reduziert]);
+  const animiert = useAnimatedStyle(() =>
+    reduziert
+      ? { opacity: 1 - p.get() }
+      : {
+          transform: [{ translateY: p.get() * tiefe }, { rotate: `${seite * p.get() * 50}deg` }],
+        },
+  );
+  return (
+    <Animated.View
+      style={[styles.lage, { top: oben, left: links }, animiert]}
+      pointerEvents="none"
+      testID="ct-vorbei"
+    >
+      <ChipSeite breite={breite} hoehe={CHIP_HOEHE} farbe={farbe} versatz={0} />
+    </Animated.View>
+  );
+}
+
+/** „Perfekt!“ (oder „Breiter!“) steigt kurz über dem Turm auf. */
+function Perfekt({
+  unten,
+  text,
+  testID = 'ct-perfekt',
+}: {
+  unten: number;
+  text?: string;
+  testID?: string;
+}) {
   const { t } = useTranslation();
   const p = useSharedValue(0);
   useEffect(() => {
@@ -410,10 +509,10 @@ function Perfekt({ unten }: { unten: number }) {
     <Animated.View
       style={[styles.perfekt, { bottom: unten }, animiert]}
       pointerEvents="none"
-      testID="ct-perfekt"
+      testID={testID}
     >
       <Schrift art="ueberschrift" style={styles.perfektText}>
-        {t('chipturm.perfekt')}
+        {text ?? t('chipturm.perfekt')}
       </Schrift>
     </Animated.View>
   );

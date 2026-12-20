@@ -223,7 +223,7 @@
       "prinzip": "Stapel die Chips so hoch wie möglich.",
       "schritt1": "Chips auf den setzen, der am höchsten baut.",
       "schritt2": "Ein Chip gleitet hin und her. Tipp, um ihn auf deinen Turm fallen zu lassen.",
-      "schritt3": "Was übersteht, fällt ab. Je höher, desto schneller der Chip.",
+      "schritt3": "Was übersteht, fällt ab. 3× perfekt macht ihn breiter, je höher, desto schneller.",
       "chips": "Höchster Turm +150, Zweiter +50. Wetten: richtig doppelt, falsch weg."
     },
     "finale": {
@@ -612,7 +612,7 @@
     "setzenMit": "{{betrag}} Chips auf {{name}}",
     "setzenOhne": "Ohne Wette weiter",
     "bereit": "Gib das Handy {{name}}.",
-    "bereitText": "Tipp irgendwo hin, um den Chip fallen zu lassen. Je höher dein Turm, desto schneller wird der Chip. Fällt einer daneben, ist dein Zug vorbei.",
+    "bereitText": "Tipp irgendwo hin, um den Chip fallen zu lassen. Je höher dein Turm, desto schneller wird der Chip. Dreimal hintereinander perfekt, und er wird wieder breiter. Fällt einer daneben, ist dein Zug vorbei.",
     "los": "Los, {{name}}!",
     "tippen": "Tippen zum Fallenlassen",
     "feld": "Spielfeld. Tippen lässt den Chip fallen.",
@@ -623,7 +623,8 @@
     "zweiter": "Zweiter",
     "gesetztAuf": "{{betrag}} auf {{name}}",
     "niemand": "Niemand hat einen Chip gestapelt.",
-    "perfekt": "Perfekt!"
+    "perfekt": "Perfekt!",
+    "breiter": "3× Perfekt: breiter!"
   },
   "joker": {
     "titel": "Eure Joker",

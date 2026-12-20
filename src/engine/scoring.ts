@@ -69,6 +69,10 @@ export const CHIPTURM = {
   genau: 3,
   /** Höher geht es nicht, dann ist der Zug zu Ende. */
   hoeheMax: 60,
+  /** Nach so vielen „Perfekt!“ in Folge wird der Chip wieder breiter (DECISIONS.md). */
+  perfektFuerBonus: 3,
+  /** So viel breiter, höchstens bis zur Startbreite. */
+  perfektWachsen: 10,
 } as const;
 
 /** Wundertüte (DECISIONS.md „Wundertüte“): Tüten, Inhalt und Gebote. */

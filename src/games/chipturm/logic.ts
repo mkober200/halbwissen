@@ -34,6 +34,8 @@ export type Turm = {
   mitte: number;
   stapel: Lage[];
   fertig: boolean;
+  /** „Perfekt!“ in Folge; bei 3 wird der Chip breiter und es zählt neu (DECISIONS.md). */
+  serie?: number;
 };
 
 export type ChipturmErgebnis = {
@@ -61,26 +63,39 @@ export type ChipturmAktion =
   | { typ: 'fertig'; spieler: SpielerId };
 
 export function neuerTurm(): Turm {
-  return { hoehe: 0, breite: CHIPTURM.startBreite, mitte: 0, stapel: [], fertig: false };
+  return { hoehe: 0, breite: CHIPTURM.startBreite, mitte: 0, stapel: [], fertig: false, serie: 0 };
 }
 
 /**
  * Ein Chip fällt auf den Turm (DECISIONS.md): Liegt er genau genug, fällt nichts ab. Sonst bleibt
  * nur, was auf dem Turm liegt; der Rest fällt ab. Trifft er gar nicht, ist der Zug zu Ende.
+ * Nach 3 „Perfekt!“ in Folge wird der Chip 10 Einheiten breiter, höchstens bis zur Startbreite.
  */
 export function chipFaellt(turm: Turm, versatz: number): Turm {
   const abstand = Math.abs(versatz);
   const genau = abstand <= CHIPTURM.genau;
-  const breite = genau ? turm.breite : Math.round((turm.breite - abstand) * 10) / 10;
+  let breite = genau ? turm.breite : Math.round((turm.breite - abstand) * 10) / 10;
   if (breite <= 0) return { ...turm, fertig: true };
   const mitte = genau ? turm.mitte : Math.round((turm.mitte + versatz / 2) * 10) / 10;
+  // Der erste Chip zählt nicht als „Perfekt!“, er liegt auf dem Tisch.
+  let serie = genau && turm.hoehe > 0 ? (turm.serie ?? 0) + 1 : 0;
+  if (serie >= CHIPTURM.perfektFuerBonus) {
+    breite = Math.min(CHIPTURM.startBreite, breite + CHIPTURM.perfektWachsen);
+    serie = 0;
+  }
   return pruefeEnde({
     hoehe: turm.hoehe + 1,
     breite,
     mitte,
     stapel: [...turm.stapel, { breite, mitte }],
     fertig: false,
+    serie,
   });
+}
+
+/** Wurde der Chip durch diesen Fall breiter (3× „Perfekt!“ in Folge)? */
+export function istGewachsen(vorher: Turm, nachher: Turm): boolean {
+  return nachher.hoehe > vorher.hoehe && nachher.breite > vorher.breite;
 }
 
 function pruefeEnde(turm: Turm): Turm {

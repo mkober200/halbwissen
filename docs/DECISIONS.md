@@ -1011,3 +1011,16 @@ Format pro Eintrag:
     - 1. Der Sprecher sieht geheim, ob eine Behauptung stimmt. 2. Er liest den Satz vor und sagt „Das stimmt!“ oder „Das ist Unsinn!“, ehrlich oder gelogen. 3. Alle anderen wetten: Glaubst du ihm?
     - Chips: Wetten: richtig doppelt, falsch weg. Sprecher +100 pro Reingelegtem, höchstens 300.
 - **Begründung:** Wunsch des Nutzers: Die anderen sollen den Satz nur hören, sonst ergibt das Spiel keinen Sinn.
+
+## 2026-12-20 · Chipturm: Wand, Vorbeifallen, 3× Perfekt macht breiter
+
+- **Betrifft:** „Chipturm ohne Timer, immer schneller“, „Chipturm sieht aus wie ein Spieltisch, erste Klänge“
+- **Entscheidung:**
+  - Der gleitende Chip bleibt ganz auf dem Filz: Seine Kante dreht am Holzrand um, er läuft nicht mehr in die Wand.
+  - Geht ein Chip ganz daneben, sieht man ihn noch etwa eine Sekunde lang am Turm vorbei vom Tisch fallen (leicht gedreht), erst dann ist der Zug vorbei. Mit „Bewegung reduzieren“ blendet er kurz aus.
+  - Nach 3 „Perfekt!“ hintereinander wird der Chip um 10 Einheiten breiter (ein Zehntel der Startbreite), höchstens bis zur Startbreite; über dem Turm steht „3× Perfekt: breiter!“. Ein ungenauer Chip setzt die Folge zurück. Der erste Chip auf dem Tisch zählt nicht als Perfekt.
+  - Spielkarte „Chipturm“:
+    - Prinzip: Stapel die Chips so hoch wie möglich.
+    - 1. Chips auf den setzen, der am höchsten baut. 2. Ein Chip gleitet hin und her. Tipp, um ihn auf deinen Turm fallen zu lassen. 3. Was übersteht, fällt ab. 3× perfekt macht ihn breiter, je höher, desto schneller.
+    - Chips: Höchster Turm +150, Zweiter +50. Wetten: richtig doppelt, falsch weg.
+- **Begründung:** Wunsch des Nutzers.

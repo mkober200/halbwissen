@@ -4,6 +4,7 @@ import { kontext, ok, spielerListe, spieleRunde } from '../../engine/testhilfen'
 import { Zufall } from '../../engine/zufall';
 import {
   chipFaellt,
+  istGewachsen,
   chipturm,
   type ChipturmAktion,
   type ChipturmZustand,
@@ -43,7 +44,26 @@ describe('Chipturm (DECISIONS.md)', () => {
         { breite: 50, mitte: -5 },
       ],
       fertig: false,
+      serie: 0,
     });
+  });
+
+  it('macht den Chip nach 3× „Perfekt!“ in Folge 10 breiter, höchstens bis zur Startbreite', () => {
+    let turm = chipFaellt(neuerTurm(), 40); // Breite 60, der erste Chip zählt nicht.
+    turm = chipFaellt(turm, 0);
+    turm = chipFaellt(turm, 1);
+    expect(turm).toMatchObject({ breite: 60, serie: 2 });
+    const vorher = turm;
+    turm = chipFaellt(turm, -2);
+    expect(turm).toMatchObject({ breite: 70, serie: 0 });
+    expect(istGewachsen(vorher, turm)).toBe(true);
+    // Ein ungenauer Chip setzt die Folge zurück.
+    turm = chipFaellt(chipFaellt(turm, 0), 10);
+    expect(turm.serie).toBe(0);
+    // Nie breiter als am Anfang.
+    let breit = chipFaellt(neuerTurm(), 0);
+    for (let i = 0; i < 6; i += 1) breit = chipFaellt(breit, 0);
+    expect(breit.breite).toBe(CHIPTURM.startBreite);
   });
 
   it('lässt bei genauem Treffen nichts abfallen', () => {
