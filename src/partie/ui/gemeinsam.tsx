@@ -43,6 +43,11 @@ type ReihumProps = {
   timerSchluessel?: string;
   pausiert: boolean;
   onZeitAbgelaufen: () => void;
+  /**
+   * Hier wirkt „Zeit halbieren“: nur bei Antworten unter Zeitdruck, nie beim Wetten oder Wählen
+   * (DECISIONS.md „Zeit halbieren nur, wo man eine Antwort treffen muss“).
+   */
+  halbierbar?: boolean;
   children: ReactNode;
 };
 
@@ -57,6 +62,7 @@ export function Reihum({
   timerSchluessel,
   pausiert,
   onZeitAbgelaufen,
+  halbierbar = false,
   children,
 }: ReihumProps) {
   const { t } = useTranslation();
@@ -64,7 +70,7 @@ export function Reihum({
   const [aufgedeckt, setAufgedeckt] = useState(!geheim);
   // Joker „Zeit halbieren“: dieser Spieler hat in der Runde nur die halbe Zeit (SPEC 8).
   const { halbiert } = useJokerWirkung();
-  const dauerMs = jokerTimer(timerMs, spieler.id, halbiert);
+  const dauerMs = halbierbar ? jokerTimer(timerMs, spieler.id, halbiert) : timerMs;
 
   if (!aufgedeckt) {
     return (

@@ -124,14 +124,21 @@ export function jokerTimer(
   return Math.ceil(timerMs / 2 / 1000) * 1000;
 }
 
-/** Doppelter Einsatz: Chip-Änderungen der betroffenen Spieler zählen doppelt. */
+/**
+ * Doppelter Einsatz (DECISIONS.md „Doppelter Einsatz: Gewinn doppelt, Verlust einfach“): Gewinne
+ * der betroffenen Spieler zählen doppelt, Verluste nur einfach. Beispiel: 150 gesetzt und
+ * gewonnen +300 statt +150; verloren −150.
+ */
 export function verdopple(
   chips: ChipAenderung | undefined,
   doppelt: ReadonlySet<SpielerId>,
 ): ChipAenderung | undefined {
   if (!chips || doppelt.size === 0) return chips;
   return Object.fromEntries(
-    Object.entries(chips).map(([id, delta]) => [id, doppelt.has(id) ? delta * 2 : delta]),
+    Object.entries(chips).map(([id, delta]) => [
+      id,
+      doppelt.has(id) && delta > 0 ? delta * 2 : delta,
+    ]),
   );
 }
 

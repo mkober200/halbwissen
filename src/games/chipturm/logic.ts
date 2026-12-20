@@ -129,8 +129,6 @@ export const chipturm: Minispiel<ChipturmZustand, ChipturmAktion> = {
   minSpieler: 3,
   langsam: false,
   einstieg: false,
-  // Ohne Timer gibt es keine Zeit zum Halbieren.
-  zeitHalbieren: false,
   geheimeSchluessel: ['wetten'],
 
   inhaltsbedarf: () => 0,

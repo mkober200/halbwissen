@@ -62,6 +62,7 @@ export function HoeherOderTieferRunde(props: Props) {
       // Ein Schlüssel pro Vergleich: Der Timer startet jedes Mal neu.
       <Reihum
         key={`hot-vergleich-${z.index}-${am}`}
+        halbierbar
         spieler={spielerMitId(spieler, am)}
         geheim={false}
         timerMs={schritt.timerMs}

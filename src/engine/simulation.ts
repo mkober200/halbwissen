@@ -118,7 +118,12 @@ export function pruefeRegeln(z: PartieZustand): string[] {
   if (z.spieler.length < SPIELER_MIN || z.spieler.length + z.wartend.length > SPIELER_MAX)
     fehler.push(`Spielerzahl ungültig: ${z.spieler.length}`);
   const ids = z.plan.map((p) => p.id);
-  if (new Set(ids).size !== ids.length) fehler.push(`Spiel doppelt: ${ids.join(',')}`);
+  // Ein Spiel darf durch ein Veto zweimal vorkommen (DECISIONS.md „Veto immer nutzbar“), aber nie
+  // direkt hintereinander und nie mit denselben Inhalten.
+  if (ids.some((id, i) => i > 0 && ids[i - 1] === id))
+    fehler.push(`Spiel direkt hintereinander: ${ids.join(',')}`);
+  const inhaltIds = z.plan.flatMap((p) => p.inhalte.map((e) => e.id));
+  if (new Set(inhaltIds).size !== inhaltIds.length) fehler.push(`Inhalt doppelt: ${ids.join(',')}`);
   if (z.runde) {
     const geheim = rundenlogik(z.runde.id).geheimeSchluessel;
     const sichtbar = alleSchluessel(oeffentlicherZustand(z));

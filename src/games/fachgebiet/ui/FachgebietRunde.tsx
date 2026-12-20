@@ -46,6 +46,7 @@ export function FachgebietRunde(props: Props) {
         geheim
         timerMs={schritt.timerMs}
         timerSchluessel={setzt ? 'setzen' : `frage-${nummer}`}
+        halbierbar={!setzt}
         pausiert={pausiert || rueckmeldung.aktiv}
         onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}
       >

@@ -201,6 +201,18 @@ export function neuePartie(e: PartieEinrichtung): Ergebnis<PartieZustand> {
   const reserve: RundenPlan[] = [...inhalteFuer.entries()]
     .filter(([id]) => !spiele.includes(id))
     .map(([id, inhalte]) => ({ id, inhalte }));
+  // Veto geht immer (DECISIONS.md „Veto immer nutzbar“): Auch eingeplante Spiele liegen ein
+  // zweites Mal mit eigenen, neuen Inhalten in der Reserve.
+  for (const id of spiele) {
+    const bedarf = groessterBedarf(MINISPIELE[id], e.modus);
+    if (bedarf === 0) {
+      reserve.push({ id, inhalte: [] });
+      continue;
+    }
+    const inhalte = e.inhalte(id, bedarf, benutzt, zufall);
+    for (const eintrag of inhalte) benutzt.add(eintrag.id);
+    if (inhalte.length >= bedarf) reserve.push({ id, inhalte });
+  }
   const finaleInhalt = e.inhalte('finale', 1, benutzt, zufall);
   if (finaleInhalt.length > 0) plan.push({ id: 'finale', inhalte: finaleInhalt });
   const stechenFragen = e.inhalte('stechen', STECHEN_FRAGEN, benutzt, zufall) as SchaetzFrage[];
@@ -434,7 +446,7 @@ export function jokerSperre(z: PartieZustand, spieler: SpielerId): string | null
       if (z.joker.runde.some((e) => e.typ === 'veto')) return 'schon-veto';
       return vetoKandidaten(z).length > 0 ? null : 'kein-ersatz';
     case 'zeitHalbieren':
-      if (plan.id !== 'finale' && MINISPIELE[plan.id].zeitHalbieren === false)
+      if (plan.id !== 'finale' && MINISPIELE[plan.id].zeitHalbieren !== true)
         return 'joker-nicht-hier';
       return jokerZiele(z, spieler).length > 0 ? null : 'kein-ziel';
     default:
@@ -455,22 +467,22 @@ export function jokerZiele(z: PartieZustand, spieler: SpielerId): SpielerId[] {
 }
 
 /**
- * Spiele, die ein Veto einsetzen kann (SPEC 8, DECISIONS.md „Joker“): nur aus der Reserve, also
- * Spiele, die in dieser Partie nicht eingeplant sind und für die genug Spieler da sind. Unter
- * ihnen nur die, die die Regeln aus SPEC 4.3 am besten einhalten (keine Säule zweimal
- * hintereinander, Runde 1 ein Einstiegsspiel).
- */
-/**
- * Alle Spiele, die ein Veto noch bringen kann: nicht eingeplant und genug Spieler dafür. Steht
- * beim Spieler mit Veto in der Joker-Auswahl (DECISIONS.md „Veto zeigt die übrigen Spiele“).
+ * Alle Spiele, die ein Veto bringen kann (DECISIONS.md „Veto immer nutzbar“): aus der Reserve,
+ * genug Spieler dafür und nicht das angesagte Spiel selbst.
  */
 export function vetoUebrig(z: PartieZustand): SpielId[] {
   const anzahl = z.spieler.length + z.wartend.length;
+  const jetzt = z.plan[z.rundeIndex]?.id;
   const passt = (id: RundenId): id is SpielId =>
-    id !== 'finale' && MINISPIELE[id].minSpieler <= anzahl;
-  return z.reserve.map((r) => r.id).filter(passt);
+    id !== 'finale' && id !== jetzt && MINISPIELE[id].minSpieler <= anzahl;
+  return [...new Set(z.reserve.map((r) => r.id).filter(passt))];
 }
 
+/**
+ * Unter den möglichen Spielen die besten fürs Veto: zuerst Spiele, die in dieser Partie gar
+ * nicht vorkommen, dann schon gespielte, zuletzt noch kommende. Dann möglichst die Regeln aus
+ * SPEC 4.3 (keine Säule zweimal hintereinander, Runde 1 ein Einstiegsspiel).
+ */
 export function vetoKandidaten(z: PartieZustand): SpielId[] {
   const moeglich = vetoUebrig(z);
   if (moeglich.length === 0) return [];
@@ -478,9 +490,13 @@ export function vetoKandidaten(z: PartieZustand): SpielId[] {
     p && p.id !== 'finale' ? MINISPIELE[p.id].saeule : null;
   const davor = saeuleVon(z.plan[z.rundeIndex - 1]);
   const danach = saeuleVon(z.plan[z.rundeIndex + 1]);
+  const gespielt = new Set(z.plan.slice(0, z.rundeIndex).map((p) => p.id));
+  const kommt = new Set(z.plan.slice(z.rundeIndex + 1).map((p) => p.id));
   const verstoesse = (id: SpielId) => {
     const spiel = MINISPIELE[id];
-    let f = 0;
+    let f = kommt.has(id) ? 20 : gespielt.has(id) ? 10 : 0;
+    // Nie dasselbe Spiel direkt vor oder nach dem neuen.
+    if (id === z.plan[z.rundeIndex - 1]?.id || id === z.plan[z.rundeIndex + 1]?.id) f += 100;
     if (spiel.saeule === davor) f += 1;
     if (spiel.saeule === danach) f += 1;
     if (z.rundeIndex === 0 && !spiel.einstieg) f += 1;
@@ -515,13 +531,14 @@ function setzeJoker(
   const alt = z.plan[z.rundeIndex]!;
   // Das neue Spiel kommt aus der Reserve, das abgelehnte geht dorthin zurück. Die Partie bleibt
   // gleich lang (DECISIONS.md „Joker: Veto nur mit neuem Spiel, verdeckte Ansage“).
-  const neu = z.reserve.find((r) => r.id === neuId)!;
+  const stelle = z.reserve.findIndex((r) => r.id === neuId);
+  const neu = z.reserve[stelle]!;
   const plan = z.plan.map((p, i) => (i === z.rundeIndex ? neu : p));
-  const reserve = [...z.reserve.filter((r) => r.id !== neuId), alt];
+  const reserve = [...z.reserve.filter((_, i) => i !== stelle), alt];
   // Joker, die im neuen Spiel nicht erlaubt sind, gehen an ihre Besitzer zurück (DECISIONS.md).
   const passt = (e: JokerEinsatz) =>
     (e.typ !== 'antwortKlauen' || !!MINISPIELE[neuId].antwortKlauen) &&
-    (e.typ !== 'zeitHalbieren' || MINISPIELE[neuId].zeitHalbieren !== false);
+    (e.typ !== 'zeitHalbieren' || MINISPIELE[neuId].zeitHalbieren === true);
   for (const e of z.joker.runde) {
     if (!passt(e)) karten[e.spieler] = { typ: e.typ, benutzt: false };
   }

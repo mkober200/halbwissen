@@ -380,41 +380,21 @@ describe('Partie im Ein-Handy-Modus', () => {
     expect(screen.getByText('Ana spielt mit doppeltem Einsatz!')).toBeOnTheScreen();
   });
 
-  it('zeigt neben „Joker einsetzen“, wie viele Spiele das Veto noch hat', async () => {
-    await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
+  it('Veto geht immer und zeigt keine „übrigen Spiele“ mehr', async () => {
+    await starteEinHandyPartie({ spieler: SPIELER, laenge: 'lang' });
     await render(<Partie />);
     await zurSpielkarte();
     const z = usePartieStore.getState().zustand!;
-    // Ein Spiel in der Reserve, das zu 3 Spielern passt.
     const mitVeto = {
       ...z,
-      reserve: [z.plan[1]!],
       joker: {
         ...z.joker,
         karten: { ...z.joker.karten, s0: { typ: 'veto' as const, benutzt: false } },
       },
     };
     await act(async () => usePartieStore.setState({ zustand: mitVeto }));
-    expect(screen.getByTestId('joker-veto-uebrig')).toHaveTextContent('Veto: noch 1 Spiel übrig');
-    expect(vetoUebrig(mitVeto)).toHaveLength(1);
-    await act(async () => usePartieStore.setState({ zustand: { ...mitVeto, reserve: [] } }));
-    expect(screen.getByTestId('joker-veto-uebrig')).toHaveTextContent(
-      'Veto: kein Spiel mehr übrig',
-    );
-    const ohneVeto = {
-      ...z,
-      joker: {
-        ...z.joker,
-        // Niemand hat mehr ein offenes Veto.
-        karten: {
-          s0: { typ: 'veto' as const, benutzt: true },
-          s1: { typ: 'doppelterEinsatz' as const, benutzt: false },
-          s2: { typ: 'doppelterEinsatz' as const, benutzt: false },
-        },
-      },
-    };
-    await act(async () => usePartieStore.setState({ zustand: ohneVeto }));
     expect(screen.queryByTestId('joker-veto-uebrig')).toBeNull();
+    expect(vetoUebrig(mitVeto).length).toBeGreaterThan(0);
   });
 
   it('spielt vor dem Zwischenstand einen kurzen Trommelwirbel', async () => {

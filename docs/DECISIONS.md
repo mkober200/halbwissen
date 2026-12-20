@@ -971,3 +971,21 @@ Format pro Eintrag:
 - **Betrifft:** „Fachgebiet: richtige Antwort nach dem Tipp grün“, Finale (SPEC 7), Kennst du mich?
 - **Entscheidung:** Die Rückmeldung nach dem Tipp (1,2 s, richtige Antwort grün, falscher Tipp rot, „Richtig!“ oder „Leider falsch.“, Timer steht) gilt in allen Spielen, in denen man allein und geheim eine Antwort auswählt: Fachgebiet, Finale (nach der Antwort, vor dem Aufdecken) und Kennst du mich? (nach „Tipp abgeben“ steht „Lars hat „Strand“ gewählt.“ in Grün). Höher oder tiefer zeigt die richtige Seite schon auf dem Ergebnis-Bildschirm grün. Nicht bei Glaubst du mir?: Dort stimmen alle offen nacheinander ab, eine Rückmeldung würde den Nächsten die Lösung verraten. Wer von uns …? und Hand aufs Herz haben keine richtige Antwort.
 - **Begründung:** Wunsch des Nutzers: In allen Spielen mit Auswahl soll die richtige Antwort grün werden.
+
+## 2026-12-20 · Veto immer nutzbar
+
+- **Betrifft:** „Joker“, „Joker: Veto nur mit neuem Spiel, verdeckte Ansage“, „Veto: Anzahl übriger Spiele …“, „Veto zeigt die übrigen Spiele“; ersetzt die Wahl „So lassen“ von 16:16
+- **Entscheidung:** Das Veto geht vor jedem Spiel außer dem Finale. Das angesagte Spiel wird gegen ein zufällig gelostes anderes getauscht, die Partie bleibt gleich lang. Gelost wird zuerst unter Spielen, die in der Partie noch gar nicht vorkommen; gibt es keine (z. B. bei „Lang“), unter schon gespielten, zuletzt unter noch kommenden. Nie dasselbe Spiel wie das angesagte und nie dasselbe Spiel direkt davor oder danach. Damit das immer klappt, liegt beim Start jedes eingeplante Spiel ein zweites Mal mit eigenen, neuen Inhalten bereit; dieselbe Frage kommt nie zweimal. Die Anzeige „Veto: noch x Spiele übrig“ und die Liste der übrigen Spiele in der Joker-Auswahl fallen weg.
+- **Begründung:** Wunsch des Nutzers: Das Veto ging oft nicht („kein Spiel mehr übrig“), es soll immer gehen und einfach ein neues Spiel losen.
+
+## 2026-12-20 · Zeit halbieren nur, wo man eine Antwort treffen muss
+
+- **Betrifft:** „Joker“, SPEC 8; ersetzt „„Zeit halbieren“ dort gesperrt“ bei Wundertüte und Chipturm
+- **Entscheidung:** „Zeit halbieren“ geht nur noch in Schätz & Wette, Fachgebiet und Höher oder tiefer, und dort nur für die Antwort (Zahl eingeben, Frage beantworten, Vergleich tippen), nicht für die Wette davor. In allen anderen Spielen steht in der Joker-Auswahl „geht in diesem Spiel nicht“. Wird die Runde per Veto getauscht und das neue Spiel erlaubt es nicht, bekommt der Spieler seinen Joker zurück.
+- **Begründung:** Wunsch des Nutzers: Bei Wahl- und Abstimm-Bildschirmen oder Innere Uhr ergibt halbe Zeit keinen Sinn.
+
+## 2026-12-20 · Doppelter Einsatz: Gewinn doppelt, Verlust einfach
+
+- **Betrifft:** „Joker“, SPEC 8
+- **Entscheidung:** Mit „Doppelter Einsatz“ zählen in der Runde nur Gewinne doppelt, Verluste einfach. Beispiel: 150 gesetzt, gewonnen: +300 statt +150 (der Einsatz zählt wie 300, also 600 zurück); verloren: −150. Boni zählen als Gewinn ebenfalls doppelt.
+- **Begründung:** Wunsch des Nutzers.

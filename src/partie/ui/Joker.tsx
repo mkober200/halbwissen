@@ -13,7 +13,6 @@ import {
   jokerFensterOffen,
   jokerSperre,
   jokerVerdeckt,
-  vetoUebrig,
   jokerZiele,
   type PartieAktion,
   type PartieZustand,
@@ -152,11 +151,6 @@ export function JokerLeiste({
   const [offen, setOffen] = useState(false);
   if (!z.joker.an) return null;
   const jemand = z.spieler.some((s) => jokerSperre(z, s.id) === null);
-  // Hat noch jemand ein Veto, steht gleich neben dem Knopf, wie viele Spiele übrig sind.
-  const vetoOffen = z.spieler.some((s) => {
-    const karte = z.joker.karten[s.id];
-    return karte?.typ === 'veto' && !karte.benutzt;
-  });
 
   return (
     <View style={styles.leiste}>
@@ -190,11 +184,6 @@ export function JokerLeiste({
               testID="joker-einsetzen"
             />
           </View>
-          {vetoOffen ? (
-            <Schrift art="klein" style={styles.vetoHinweis} testID="joker-veto-uebrig">
-              {t('joker.vetoNeben', { count: vetoUebrig(z).length })}
-            </Schrift>
-          ) : null}
         </View>
       ) : null}
       <JokerWahl
@@ -244,13 +233,7 @@ function JokerWahl({
             : sperre === 'schon-veto'
               ? t('joker.schonVeto')
               : null;
-    if (grund) return `${name} · ${grund}`;
-    // Veto: immer zeigen, welche Spiele noch übrig sind (Wunsch des Nutzers).
-    if (karte?.typ === 'veto' && !karte.benutzt) {
-      const spiele = vetoUebrig(z).map((id) => t(KARTEN[id].name));
-      return `${name} · ${t('joker.vetoUebrig', { count: spiele.length, spiele: spiele.join(', ') })}`;
-    }
-    return name;
+    return grund ? `${name} · ${grund}` : name;
   };
 
   const karte = wer ? z.joker.karten[wer] : undefined;
@@ -326,7 +309,6 @@ const styles = StyleSheet.create({
   },
   leiste: { gap: abstand.s },
   knopfZeile: { flexDirection: 'row', alignItems: 'center', gap: abstand.s },
-  vetoHinweis: { maxWidth: 110 },
   ansage: {
     flexDirection: 'row',
     alignItems: 'center',

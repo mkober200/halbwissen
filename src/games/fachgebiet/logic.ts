@@ -139,6 +139,8 @@ export const fachgebiet: Minispiel<FachgebietZustand, FachgebietAktion, Fachgebi
   saeule: 'wissen',
   minSpieler: 3,
   langsam: true,
+  // Man muss unter Zeitdruck eine Antwort treffen: Zeit halbieren ist erlaubt.
+  zeitHalbieren: true,
   einstieg: false,
   antwortKlauen: true,
   geheimeSchluessel: ['wetten', 'antworten', 'fragen', 'richtig'],

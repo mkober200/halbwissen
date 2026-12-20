@@ -277,6 +277,8 @@ export const hoeherOderTiefer: Minispiel<
   saeule: 'wissen',
   minSpieler: 3,
   langsam: false,
+  // Man muss unter Zeitdruck eine Antwort treffen: Zeit halbieren ist erlaubt.
+  zeitHalbieren: true,
   einstieg: true,
   // `vergleiche` und `wert` enthalten die Lösungen; aufgedeckt heißen die Werte `werte`.
   geheimeSchluessel: ['wetten', 'vergleiche', 'wert'],

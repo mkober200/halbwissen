@@ -310,7 +310,7 @@
     },
     "joker": {
       "titel": "Joker",
-      "p1": "Jeder bekommt zu Beginn eine Joker-Karte: Zeit halbieren (ein Gegner hat nur die halbe Zeit, nicht bei Wundertüte und Chipturm), Antwort klauen (du übernimmst die Antwort eines Gegners, nur bei Schätz & Wette und Fachgebiet), Doppelter Einsatz (deine Gewinne und Verluste der Runde zählen doppelt) oder Veto (das angesagte Spiel wird getauscht).",
+      "p1": "Jeder bekommt zu Beginn eine Joker-Karte: Zeit halbieren (ein Gegner hat zum Antworten nur die halbe Zeit, nur bei Schätz & Wette, Fachgebiet und Höher oder tiefer), Antwort klauen (du übernimmst die Antwort eines Gegners, nur bei Schätz & Wette und Fachgebiet), Doppelter Einsatz (deine Gewinne der Runde zählen doppelt, Verluste nur einfach) oder Veto (das angesagte Spiel wird gegen ein zufällig gelostes getauscht, immer außer im Finale).",
       "p2": "Du setzt ihn vor einer Runde ein: Auf der Spielkarte oder im Banner auf „Joker einsetzen“ tippen. Einmal pro Partie. Im Finale gibt es keine Joker."
     },
     "finale": {
@@ -638,7 +638,7 @@
     "typ": {
       "zeitHalbieren": {
         "name": "Zeit halbieren",
-        "wirkung": "Ein Gegner hat in dieser Runde nur die halbe Zeit für seine Eingaben.",
+        "wirkung": "Ein Gegner hat in dieser Runde nur die halbe Zeit zum Antworten. Nur bei Schätz & Wette, Fachgebiet und Höher oder tiefer.",
         "ansage": "{{name}} halbiert die Zeit von {{ziel}}!",
         "ansageOhneZiel": "{{name}} halbiert jemandem die Zeit!"
       },
@@ -650,13 +650,13 @@
       },
       "doppelterEinsatz": {
         "name": "Doppelter Einsatz",
-        "wirkung": "Alle deine Gewinne und Verluste dieser Runde zählen doppelt.",
+        "wirkung": "Deine Gewinne dieser Runde zählen doppelt, Verluste nur einfach.",
         "ansage": "{{name}} spielt mit doppeltem Einsatz!",
         "ansageOhneZiel": "{{name}} spielt mit doppeltem Einsatz!"
       },
       "veto": {
         "name": "Veto",
-        "wirkung": "Das angesagte Spiel wird gegen ein anderes getauscht.",
+        "wirkung": "Das angesagte Spiel wird gegen ein anderes, zufällig gelostes getauscht.",
         "ansage": "{{name}} legt ein Veto ein: {{neu}} statt {{alt}}!",
         "ansageOhneZiel": "{{name}} legt ein Veto ein: {{neu}} statt {{alt}}!"
       }
@@ -669,12 +669,7 @@
     "karteNummer": "Verdeckte Karte {{nummer}}",
     "weiterZu": "Weiter zu {{name}}",
     "zurRunde": "Zur ersten Runde",
-    "aufgedeckt": "Aufgedeckt: Joker dieser Runde",
-    "vetoUebrig_one": "noch 1 Spiel übrig: {{spiele}}",
-    "vetoUebrig_other": "noch {{count}} Spiele übrig: {{spiele}}",
-    "vetoNeben_zero": "Veto: kein Spiel mehr übrig",
-    "vetoNeben_one": "Veto: noch 1 Spiel übrig",
-    "vetoNeben_other": "Veto: noch {{count}} Spiele übrig"
+    "aufgedeckt": "Aufgedeckt: Joker dieser Runde"
   },
   "ehrungen": {
     "knopf": "Ehrungen ansehen",

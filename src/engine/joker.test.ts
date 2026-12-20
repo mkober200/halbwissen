@@ -1,4 +1,4 @@
-import { MINISPIELE } from '../games';
+import { MINISPIELE, SPIEL_IDS } from '../games';
 import { fachgebiet } from '../games/fachgebiet/logic';
 import type { FachgebietThema } from '../games/fachgebiet/inhalt';
 import { schaetzWette } from '../games/schaetzWette/logic';
@@ -188,6 +188,17 @@ describe('Joker-Fenster (SPEC 4.4, 8)', () => {
 });
 
 describe('Zeit halbieren', () => {
+  it('geht nur, wo man unter Zeitdruck eine Antwort treffen muss', () => {
+    const erlaubt = ['schaetzWette', 'fachgebiet', 'hoeherOderTiefer'];
+    for (const id of SPIEL_IDS) {
+      const z = mitSpiel(mitKarte(partie(6, 'kurz', 4), 'zeitHalbieren'), id);
+      expect([id, jokerSperre(z, 's1')]).toEqual([
+        id,
+        erlaubt.includes(id) ? null : 'joker-nicht-hier',
+      ]);
+    }
+  });
+
   it('halbiert die Eingabe-Timer des Gegners in dieser Runde', () => {
     let z = mitKarte(partie(), 'zeitHalbieren');
     z = tu(z, { typ: 'joker', spieler: 's1', ziel: 's2' });
@@ -208,10 +219,11 @@ describe('Zeit halbieren', () => {
 });
 
 describe('Doppelter Einsatz', () => {
-  it('verdoppelt Gewinne und Verluste nur für den, der ihn einsetzt', () => {
-    expect(verdopple({ a: 150, b: -50, c: 30 }, new Set(['a', 'b']))).toEqual({
+  it('verdoppelt nur Gewinne, Verluste zählen einfach, nur für den, der ihn einsetzt', () => {
+    // Lars' Beispiel: 150 gesetzt. Gewonnen: +300 (statt +150). Verloren: −150.
+    expect(verdopple({ a: 150, b: -150, c: 30 }, new Set(['a', 'b']))).toEqual({
       a: 300,
-      b: -100,
+      b: -150,
       c: 30,
     });
     expect(verdopple(undefined, new Set(['a']))).toBeUndefined();
@@ -363,25 +375,32 @@ describe('Veto', () => {
     expect(jokerSperre(z, 's2')).toBe('schon-veto');
   });
 
-  it('nennt die Spiele, die ein Veto noch bringen kann', () => {
+  it('nennt die Spiele, die ein Veto bringen kann, ohne das angesagte', () => {
     const z = mitKarte(partie(6, 'kurz', 4), 'veto');
-    expect(vetoUebrig(z).sort()).toEqual(z.reserve.map((r) => r.id).sort());
+    const jetzt = z.plan[z.rundeIndex]!.id;
+    expect(vetoUebrig(z)).not.toContain(jetzt);
     expect(vetoKandidaten(z).every((id) => vetoUebrig(z).includes(id))).toBe(true);
     expect(vetoUebrig({ ...z, reserve: [] })).toEqual([]);
   });
 
-  it('geht ohne Reserve nicht: Die Partie bleibt immer gleich lang', () => {
-    // „Lang“ hat mehr Runden als Spiele, also keine Reserve.
-    const z = mitKarte(partie(4, 'lang'), 'veto');
-    expect(z.reserve).toEqual([]);
-    expect(vetoKandidaten(z)).toEqual([]);
-    expect(jokerSperre(z, 's1')).toBe('kein-ersatz');
+  it('geht immer, auch bei „Lang“: Dann kommt ein schon geplantes Spiel mit neuen Inhalten', () => {
+    // „Lang“ plant alle Spiele ein; jedes liegt ein zweites Mal mit eigenen Inhalten bereit.
+    let z = mitKarte(partie(4, 'lang'), 'veto');
+    expect(jokerSperre(z, 's1')).toBeNull();
+    const vorher = z.plan[z.rundeIndex]!;
+    const benutzt = new Set(z.plan.flatMap((p) => p.inhalte.map((e) => e.id)));
+    z = tu(z, { typ: 'joker', spieler: 's1' });
+    const nachher = z.plan[z.rundeIndex]!;
+    expect(nachher.id).not.toBe(vorher.id);
+    expect(z.plan[z.rundeIndex + 1]?.id).not.toBe(nachher.id);
+    expect(nachher.inhalte.some((e) => benutzt.has(e.id))).toBe(false);
+    expect(z.plan).toHaveLength(partie(4, 'lang').plan.length);
   });
 
-  it('geht nicht, wenn kein anderes Spiel übrig ist', () => {
-    const z = mitKarte(partie(4, 'lang'), 'veto');
-    const letzte = { ...z, rundeIndex: z.plan.length - 2 };
-    expect(jokerSperre(letzte, 's1')).toBe('kein-ersatz');
+  it('bringt lieber ein Spiel, das in der Partie noch gar nicht vorkommt', () => {
+    const z = mitKarte(partie(6, 'kurz', 4), 'veto');
+    const geplant = new Set(z.plan.map((p) => p.id));
+    expect(vetoKandidaten(z).every((id) => !geplant.has(id))).toBe(true);
   });
 
   it('gibt „Antwort klauen“ zurück, wenn das neue Spiel es nicht erlaubt', () => {

@@ -50,6 +50,7 @@ export function SchaetzWetteRunde(props: Props) {
         geheim
         timerMs={schritt.timerMs}
         timerSchluessel={wetten ? 'wette' : 'zahl'}
+        halbierbar={!wetten}
         pausiert={pausiert}
         onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}
       >

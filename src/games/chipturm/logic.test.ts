@@ -72,7 +72,7 @@ describe('Chipturm (DECISIONS.md)', () => {
       // Kein Timer mehr: Der Zug endet mit dem ersten Chip daneben.
       timerMs: null,
     });
-    expect(chipturm.zeitHalbieren).toBe(false);
+    expect(chipturm.zeitHalbieren).not.toBe(true);
     z = spieleRunde(chipturm, z, spieler, baue('s1', 2)).zustand;
     expect(chipturm.schritt(z).offen).toEqual(['s2', 's3']);
   });

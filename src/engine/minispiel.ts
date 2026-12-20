@@ -80,8 +80,9 @@ export interface Minispiel<Z, A extends { typ: string }, I = never> extends Rund
   /** Joker „Antwort klauen“ ist erlaubt (SPEC 8, DECISIONS.md „Joker“). */
   antwortKlauen?: boolean;
   /**
-   * Joker „Zeit halbieren“ ist erlaubt (Standard). false bei Spielen ohne eigenen Eingabe-Timer,
-   * in denen er nichts bewirken würde (DECISIONS.md „Wundertüte“).
+   * Joker „Zeit halbieren“ ist erlaubt. Nur bei Spielen, in denen man unter Zeitdruck eine
+   * Antwort treffen muss (DECISIONS.md „Zeit halbieren nur, wo man eine Antwort treffen muss“);
+   * ohne Angabe nicht erlaubt.
    */
   zeitHalbieren?: boolean;
   /** Wie viele Inhaltseinträge ein Auftritt braucht (0 = generiert). */

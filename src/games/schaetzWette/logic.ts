@@ -133,6 +133,8 @@ export const schaetzWette: Minispiel<SchaetzWetteZustand, SchaetzWetteAktion, Sc
   saeule: 'wissen',
   minSpieler: 3,
   langsam: true,
+  // Man muss unter Zeitdruck eine Antwort treffen: Zeit halbieren ist erlaubt.
+  zeitHalbieren: true,
   einstieg: true,
   antwortKlauen: true,
   geheimeSchluessel: ['schaetzungen', 'wetten'],

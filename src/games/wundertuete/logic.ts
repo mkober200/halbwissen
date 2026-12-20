@@ -106,7 +106,6 @@ export const wundertuete: Minispiel<WundertueteZustand, WundertueteAktion> = {
   minSpieler: 3,
   langsam: false,
   einstieg: false,
-  zeitHalbieren: false,
   geheimeSchluessel: ['tueten', 'inhalt'],
 
   inhaltsbedarf: () => 0,
