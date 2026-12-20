@@ -4,7 +4,9 @@
  * ein Test prüft das.
  */
 import fachgebiet001 from '../../content/fachgebiet/paket-001.json';
+import fachgebiet002 from '../../content/fachgebiet/paket-002.json';
 import finale001 from '../../content/finale/paket-001.json';
+import finale002 from '../../content/finale/paket-002.json';
 import glaubstDuMir001 from '../../content/glaubstDuMir/paket-001.json';
 import glaubstDuMir002 from '../../content/glaubstDuMir/paket-002.json';
 import handAufsHerz001 from '../../content/handAufsHerz/paket-001.json';
@@ -21,7 +23,9 @@ import type { Pools } from './ziehen';
 /** Pfad relativ zu /content → Inhalt. */
 export const GEBUENDELTE_DATEIEN: Readonly<Record<string, unknown>> = {
   'fachgebiet/paket-001.json': fachgebiet001,
+  'fachgebiet/paket-002.json': fachgebiet002,
   'finale/paket-001.json': finale001,
+  'finale/paket-002.json': finale002,
   'glaubstDuMir/paket-001.json': glaubstDuMir001,
   'glaubstDuMir/paket-002.json': glaubstDuMir002,
   'handAufsHerz/paket-001.json': handAufsHerz001,
