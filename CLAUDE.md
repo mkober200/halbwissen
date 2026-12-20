@@ -55,4 +55,5 @@ Lies vor jeder Aufgabe die betroffenen Abschnitte. Offene Entscheidungen stehen 
 - npm run contrast:check – alle benutzten Farbpaare gegen WCAG AA prüfen (hell und dunkel)
 - npm run sim [anzahl] – Bot-Simulation, Standard 1.000 Partien; Exit-Code 1 bei Hänger oder Regelverstoß
 - npm run test:firebase – Lobby gegen den lokalen Firebase-Emulator prüfen (echte Bibliothek, echte Regeln; braucht Java, läuft etwa 1 Minute, nicht Teil von `npm run check`)
+- npm run test:firebase:echt – dasselbe gegen das echte Firebase-Projekt (nur wenn die drei EXPO_PUBLIC_FIREBASE_*-Werte in der Umgebung stehen; Test-Räume werden wieder gelöscht)
 (weitere Befehle hier ergänzen, sobald sie existieren)

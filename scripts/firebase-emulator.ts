@@ -4,6 +4,10 @@
  * Firebase-Emulator. Nichts davon berührt das echte Projekt.
  *
  * Start: `npm run test:firebase` (braucht Java; lädt beim ersten Mal den Emulator herunter).
+ *
+ * Mit `npm run test:firebase:echt` läuft dasselbe gegen das echte Projekt aus den drei
+ * `EXPO_PUBLIC_FIREBASE_*`-Werten: So zeigt sich, ob die veröffentlichten Regeln zur Datei
+ * passen. Dabei entstehen ein paar anonyme Test-Nutzer; die Test-Räume werden wieder gelöscht.
  */
 import { deleteApp, initializeApp } from 'firebase/app';
 import { connectAuthEmulator, getAuth } from 'firebase/auth';
@@ -27,6 +31,10 @@ import {
 import { echteUhr, TestUhr, type Uhr } from '../src/net/uhr';
 
 const PROJEKT = 'demo-halbwissen';
+/** Gegen das echte Projekt statt gegen den Emulator. */
+const ECHT = process.env.FIREBASE_ECHT === '1';
+/** So lange braucht die Datenbank höchstens, bis alle Handys eine Änderung haben. */
+const RUHE_MS = ECHT ? 500 : 120;
 let appNr = 0;
 const apps: ReturnType<typeof initializeApp>[] = [];
 let geprueft = 0;
@@ -67,24 +75,61 @@ async function bis(bedingung: () => boolean, was: string, hoechstensMs = 8_000):
 
 type Geraet = { baum: Baum; dienst: FirebaseDienst; db: ReturnType<typeof getDatabase> };
 
+const EMULATOR_WERTE = {
+  apiKey: 'emulator',
+  projectId: PROJEKT,
+  databaseURL: `http://127.0.0.1:9000?ns=${PROJEKT}-default-rtdb`,
+};
+
+/** Die Werte des echten Projekts kommen nur aus der Umgebung und werden nie ausgegeben. */
+function echteWerte(): typeof EMULATOR_WERTE | null {
+  if (!ECHT) return null;
+  const apiKey = process.env.EXPO_PUBLIC_FIREBASE_API_KEY;
+  const databaseURL = process.env.EXPO_PUBLIC_FIREBASE_DATABASE_URL;
+  const projectId = process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID;
+  if (!apiKey || !databaseURL || !projectId)
+    throw new Error('Für das echte Projekt fehlen EXPO_PUBLIC_FIREBASE_*-Werte in der Umgebung.');
+  return { apiKey, databaseURL, projectId };
+}
+
+const geraete: Geraet[] = [];
+const codes = new Set<string>();
+
+/** Löscht die Test-Räume wieder. Das darf nur, wer gerade Host ist; darum versucht es jedes Handy. */
+async function raeumeAuf(): Promise<void> {
+  for (const code of codes) {
+    for (const g of geraete) {
+      const weg = await g.baum.schreibe({ [pfade(code).raum]: null }).then(
+        () => true,
+        () => false,
+      );
+      if (weg) break;
+    }
+    const pruefer = geraete[geraete.length - 1]!;
+    goOnline(pruefer.db);
+    pruefe(
+      (await pruefer.baum.lies(pfade(code).meta)) === null,
+      `Raum ${code} ist wieder gelöscht`,
+    );
+  }
+  codes.clear();
+}
+
 /** Ein „Handy“: eine eigene Firebase-App mit eigener anonymer Anmeldung. */
 function geraet(zufall: () => number, uhr: Uhr): Geraet {
   appNr += 1;
-  const app = initializeApp(
-    {
-      apiKey: 'emulator',
-      projectId: PROJEKT,
-      databaseURL: `http://127.0.0.1:9000?ns=${PROJEKT}-default-rtdb`,
-    },
-    `handy-${appNr}`,
-  );
+  const app = initializeApp(echteWerte() ?? EMULATOR_WERTE, `handy-${appNr}`);
   apps.push(app);
   const auth = getAuth(app);
-  connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
   const db = getDatabase(app);
-  connectDatabaseEmulator(db, '127.0.0.1', 9000);
+  if (!ECHT) {
+    connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
+    connectDatabaseEmulator(db, '127.0.0.1', 9000);
+  }
   const baum = echterBaum(auth, db);
-  return { baum, db, dienst: new FirebaseDienst({ baum, uhr, zufall }) };
+  const g = { baum, db, dienst: new FirebaseDienst({ baum, uhr, zufall }) };
+  geraete.push(g);
+  return g;
 }
 
 function welt(seed: number, uhr: Uhr, optionen: WeltOptionen = {}) {
@@ -92,11 +137,12 @@ function welt(seed: number, uhr: Uhr, optionen: WeltOptionen = {}) {
   const anlegen = testAnleger(zufall, optionen);
   const wuerfel = () => zufall.zahl();
   /** Wartet, bis die Datenbank zur Ruhe gekommen ist. */
-  const setze = () => schlafe(120);
+  const setze = () => schlafe(RUHE_MS);
   const erstelle = async (name: string) => {
     const g = geraet(wuerfel, uhr);
     const zugang = await g.dienst.erstelleRaum({ name, avatar: null }, TEST_EINSTELLUNGEN);
     if (!zugang.ok) throw new Error(`Raum nicht erstellt: ${zugang.grund}`);
+    codes.add(zugang.wert.raum.code);
     const verbindung = new LobbyVerbindung({ dienst: g.dienst, zugang: zugang.wert, uhr, anlegen });
     await setze();
     return { ...g, verbindung, ich: zugang.wert.ich };
@@ -332,9 +378,12 @@ async function main(): Promise<void> {
   for (const [name, teil] of teile) {
     const start = Date.now();
     await teil();
+    await raeumeAuf();
     console.log(`ok  ${name} (${((Date.now() - start) / 1000).toFixed(1)} s)`);
   }
-  console.log(`\nFirebase-Anbindung: ${geprueft} Prüfungen bestanden.`);
+  console.log(
+    `\nFirebase-Anbindung (${ECHT ? 'echtes Projekt' : 'Emulator'}): ${geprueft} Prüfungen bestanden.`,
+  );
 }
 
 main()
