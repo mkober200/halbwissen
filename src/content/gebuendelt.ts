@@ -6,10 +6,15 @@
 import fachgebiet001 from '../../content/fachgebiet/paket-001.json';
 import finale001 from '../../content/finale/paket-001.json';
 import glaubstDuMir001 from '../../content/glaubstDuMir/paket-001.json';
+import glaubstDuMir002 from '../../content/glaubstDuMir/paket-002.json';
 import handAufsHerz001 from '../../content/handAufsHerz/paket-001.json';
+import handAufsHerz002 from '../../content/handAufsHerz/paket-002.json';
 import kennstDuMich001 from '../../content/kennstDuMich/paket-001.json';
+import kennstDuMich002 from '../../content/kennstDuMich/paket-002.json';
 import schaetzWette001 from '../../content/schaetzWette/paket-001.json';
+import schaetzWette002 from '../../content/schaetzWette/paket-002.json';
 import werVonUns001 from '../../content/werVonUns/paket-001.json';
+import werVonUns002 from '../../content/werVonUns/paket-002.json';
 import { type InhaltsSpiel, SPIEL_SCHEMAS } from './registry';
 import type { Pools } from './ziehen';
 
@@ -18,10 +23,15 @@ export const GEBUENDELTE_DATEIEN: Readonly<Record<string, unknown>> = {
   'fachgebiet/paket-001.json': fachgebiet001,
   'finale/paket-001.json': finale001,
   'glaubstDuMir/paket-001.json': glaubstDuMir001,
+  'glaubstDuMir/paket-002.json': glaubstDuMir002,
   'handAufsHerz/paket-001.json': handAufsHerz001,
+  'handAufsHerz/paket-002.json': handAufsHerz002,
   'kennstDuMich/paket-001.json': kennstDuMich001,
+  'kennstDuMich/paket-002.json': kennstDuMich002,
   'schaetzWette/paket-001.json': schaetzWette001,
+  'schaetzWette/paket-002.json': schaetzWette002,
   'werVonUns/paket-001.json': werVonUns001,
+  'werVonUns/paket-002.json': werVonUns002,
 };
 
 /**
