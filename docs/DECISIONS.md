@@ -723,3 +723,18 @@ Format pro Eintrag:
 - **Betrifft:** SPEC 17 (Inhalte), alle Spiele mit Inhalten
 - **Entscheidung:** Jedes Spiel bekommt ein zweites Inhaltspaket (`paket-002.json`), damit es auf rund 200 Einträge kommt und sich in vielen Partien nichts wiederholt. Neue IDs schließen an die alten an, alte IDs bleiben. Ab 18 („erwachsen“) geht es nicht mehr fast nur um Alkohol und Partys, sondern um Arbeit, Geld, Recht im Alltag, Liebe und Beziehungen, Familie, Moral und Geheimnisse. Familienfragen bleiben die größte Gruppe, damit der Familienmodus genug Auswahl hat. Fakteninhalte (Schätz & Wette, Glaubst du mir?, Fachgebiet, Finale) prüft wieder ein getrennter Subagent (SPEC 17.9), die Funde sind eingearbeitet. Damit haben alle sieben Spiele rund 200 Einträge: Schätz & Wette, Wer von uns …?, Glaubst du mir?, Hand aufs Herz, Kennst du mich?, Finale (je rund 200 Fragen) und Fachgebiet (200 Themen mit je 3 Fragen).
 - **Begründung:** Wunsch des Nutzers: mehr und spannendere Fragen, die in der Runde für Diskussion sorgen, sehr divers und nicht immer zum selben Thema, 200 pro Spiel, damit man nie etwas doppelt bekommt.
+
+## 2026-12-20 · Altersstufen neu bestimmt und beim Spielstart wählen
+
+- **Betrifft:** SPEC 15.1 und 15.3 (Altersstufen, Einstellungen), SPEC 17.3 (Wer von uns …?), Hand aufs Herz (Inhalt „nichts Intimes“), SPEC 17 (Kategorien)
+- **Entscheidung:**
+  - Die drei Altersstufen bleiben, bedeuten aber Folgendes:
+    - **Familie:** leichtere Fragen, familienfreundlich.
+    - **Standard:** anspruchsvolle normale Fragen.
+    - **18+:** gleiches Niveau wie Standard. Nur bei „Wer von uns …?“ und „Hand aufs Herz“ wird es frecher, auch mal pikant (Flirten, Küssen, Dates, Nacktbaden, Mutproben, kleine Sünden), aber nie explizit.
+  - Die freche Seite ist breit gefächert und nicht auf ein Thema beschränkt. Fragen zu Liebe und Flirt bekommen die neue Kategorie „Liebe & Flirt“. Weil die App beim Ziehen die Kategorien abwechselt, nehmen sie nie überhand.
+  - Weiterhin gilt: keine Fragen nach sexueller Orientierung, nichts über Aussehen, Gewicht, Herkunft, Religion, Behinderung, Krankheit oder Geld, niemand wird bloßgestellt.
+  - Neu sind 44 freche Fragen für „Wer von uns …?“ (`wvu-000302` bis `wvu-000345`) und 46 für „Hand aufs Herz“ (`hah-000201` bis `hah-000246`). Vorhandene 18+-Fragen zu Liebe und Beziehung wechseln in die neue Kategorie (Version erhöht).
+  - Die Altersstufe wird nicht mehr in den Einstellungen gewählt, sondern beim Spielstart („Ein Handy“, später auch beim Erstellen einer Lobby): drei Knöpfe, jeder mit einem Satz, was ihn ausmacht.
+  - Die zuletzt gewählte Stufe ist vorgewählt, 18+ aber nie. 18+ braucht jedes Mal die Bestätigung „Alle hier sind mindestens 18“, weil die Runde eine andere sein kann. Die Revanche behält die Stufe.
+- **Begründung:** Wunsch des Nutzers: Familie leichter, Standard anspruchsvoll, 18+ gleich anspruchsvoll, aber bei den sozialen Spielen etwas pikant und abwechslungsreich. Die Stufe hängt von der Runde ab, darum gehört die Wahl zum Spielstart.

@@ -38,17 +38,10 @@ describe('Einstellungen', () => {
     expect(werte().bewegung).toBe('reduziert');
   });
 
-  it('stellt 18+ erst nach Bestätigung ein', async () => {
+  it('zeigt keine Altersstufe mehr, die wählt man beim Spielstart', async () => {
     await render(<Einstellungen />);
-    await fireEvent.press(screen.getByText('18+'));
-    expect(werte().altersstufe).toBe('standard');
-    await fireEvent.press(screen.getByText('Abbrechen'));
-    expect(werte().altersstufe).toBe('standard');
-    await fireEvent.press(screen.getByText('18+'));
-    await fireEvent.press(screen.getByText('Alle hier sind mindestens 18'));
-    expect(werte().altersstufe).toBe('erwachsen');
-    await fireEvent.press(screen.getByText('Familie'));
-    expect(werte().altersstufe).toBe('familie');
+    expect(screen.queryByText('18+')).toBeNull();
+    expect(screen.queryByText('Familie')).toBeNull();
   });
 
   it('öffnet die Einführung und zeigt keine Bausteine in der Store-Version', async () => {

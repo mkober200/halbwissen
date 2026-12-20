@@ -60,19 +60,6 @@
     "bewegungSystem": "System",
     "bewegungAn": "An",
     "bewegungAus": "Aus",
-    "altersstufe": "Altersstufe für eigene Partien",
-    "alters": {
-      "familie": "Familie",
-      "standard": "Standard",
-      "erwachsen": "18+"
-    },
-    "altersBeschreibung": {
-      "familie": "kinderfreundlich, kein Alkohol, nichts Freches",
-      "standard": "locker, leicht frech, kein Alkohol-Schwerpunkt, nichts Zweideutiges",
-      "erwachsen": "Party, Alkohol, leicht zweideutig, nie explizit"
-    },
-    "altersDialogTitel": "Erwachsene (18+)",
-    "altersDialogBestaetigen": "Alle hier sind mindestens 18",
     "einfuehrung": "Einführung ansehen",
     "bausteine": "Bausteine ansehen (Testversion)",
     "version": "Version {{version}}"
@@ -489,5 +476,23 @@
     "erkannt_one": "{{count}} hat {{name}} richtig eingeschätzt.",
     "erkannt_other": "{{count}} haben {{name}} richtig eingeschätzt.",
     "niemandErkannt": "Niemand hat {{name}} richtig eingeschätzt."
+  },
+  "alter": {
+    "titel": "Für wen?",
+    "familie": {
+      "titel": "Familie",
+      "text": "Leichtere Fragen, für Kinder und die ganze Familie."
+    },
+    "standard": {
+      "titel": "Standard",
+      "text": "Anspruchsvolle Fragen für Jugendliche und Erwachsene."
+    },
+    "erwachsen": {
+      "titel": "18+",
+      "text": "Wie Standard, dazu frechere Fragen bei „Wer von uns …?“ und „Hand aufs Herz“."
+    },
+    "dialogTitel": "Erwachsene (18+)",
+    "dialogText": "Gleich anspruchsvoll wie Standard. Bei „Wer von uns …?“ und „Hand aufs Herz“ wird es frecher, auch mal pikant, aber nie explizit.",
+    "dialogBestaetigen": "Alle hier sind mindestens 18"
   }
 }

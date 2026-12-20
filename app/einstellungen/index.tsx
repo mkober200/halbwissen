@@ -1,16 +1,13 @@
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { BAUSTEINE_FREIGESCHALTET } from '@/bildschirme/bausteineFreigeschaltet';
-import { ALTERSSTUFEN } from '@/content/schema';
 import { setzeEinstellung, useEinstellung } from '@/einstellungen/store';
 import { Auswahl } from '@/ui/Auswahl';
 import { Avatar } from '@/ui/Avatar';
 import { Bildschirm } from '@/ui/Bildschirm';
-import { Dialog } from '@/ui/Dialog';
 import { Karte } from '@/ui/Karte';
 import { Knopf } from '@/ui/Knopf';
 import { Schalter } from '@/ui/Schalter';
@@ -22,10 +19,9 @@ import { abstand, TIPPFLAECHE_MIN } from '@/ui/tokens';
 /**
  * Einstellungen (SPEC 15.1). Nur Einstellungen, die schon wirken (DECISIONS.md):
  * Sound kommt mit den Tönen in Phase 7, Spiele und Fehler melden ebenfalls,
- * Datenschutz, Impressum und Lizenzen in Phase 10.
+ * Datenschutz, Impressum und Lizenzen in Phase 10. Die Altersstufe wählt man beim Start der
+ * Partie (DECISIONS.md).
  */
-type Altersstufe = (typeof ALTERSSTUFEN)[number];
-
 export default function Einstellungen() {
   const { t } = useTranslation();
   const { farben } = useTheme();
@@ -35,15 +31,7 @@ export default function Einstellungen() {
   const schriftgroesse = useEinstellung('schriftgroesse');
   const farbsehschwaeche = useEinstellung('farbsehschwaeche');
   const bewegung = useEinstellung('bewegung');
-  const altersstufe = useEinstellung('altersstufe');
-  const [altersDialog, setAltersDialog] = useState(false);
   const Weiter = symbol.weiter;
-
-  const waehleAlter = (stufe: Altersstufe) => {
-    // 18+ erst nach Bestätigung (SPEC 15.3).
-    if (stufe === 'erwachsen') setAltersDialog(true);
-    else void setzeEinstellung('altersstufe', stufe);
-  };
 
   return (
     <Bildschirm titel={t('einstellungen.titel')} onZurueck={() => router.back()}>
@@ -110,23 +98,6 @@ export default function Einstellungen() {
         />
       </Karte>
 
-      <Karte style={styles.gruppe}>
-        <Schrift art="textFett">{t('einstellungen.altersstufe')}</Schrift>
-        <Auswahl
-          beschriftung={t('einstellungen.altersstufe')}
-          optionen={ALTERSSTUFEN.map((stufe) => ({
-            wert: stufe,
-            titel: t(`einstellungen.alters.${stufe}`),
-          }))}
-          wert={altersstufe}
-          onWahl={waehleAlter}
-          testID="einstellungen-alter"
-        />
-        <Schrift art="klein" gedaempft>
-          {t(`einstellungen.altersBeschreibung.${altersstufe}`)}
-        </Schrift>
-      </Karte>
-
       <View style={styles.links}>
         <Knopf
           art="text"
@@ -147,22 +118,6 @@ export default function Einstellungen() {
       <Schrift art="klein" gedaempft mittig>
         {t('einstellungen.version', { version: Constants.expoConfig?.version ?? '–' })}
       </Schrift>
-
-      <Dialog
-        sichtbar={altersDialog}
-        titel={t('einstellungen.altersDialogTitel')}
-        text={t('einstellungen.altersBeschreibung.erwachsen')}
-        haupt={{
-          titel: t('einstellungen.altersDialogBestaetigen'),
-          onPress: () => {
-            setAltersDialog(false);
-            void setzeEinstellung('altersstufe', 'erwachsen');
-          },
-        }}
-        zweit={{ titel: t('allgemein.abbrechen'), onPress: () => setAltersDialog(false) }}
-        onSchliessen={() => setAltersDialog(false)}
-        testID="alters-dialog"
-      />
     </Bildschirm>
   );
 }

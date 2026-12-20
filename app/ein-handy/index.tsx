@@ -3,7 +3,8 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { useEinstellung } from '@/einstellungen/store';
+import type { Altersstufe } from '@/content/ziehen';
+import { setzeEinstellung, useEinstellung } from '@/einstellungen/store';
 import type { Laenge } from '@/engine/typen';
 import { RUNDEN, SPIELER_MAX, SPIELER_MIN } from '@/engine/scoring';
 import { SPIEL_IDS } from '@/games';
@@ -17,6 +18,7 @@ import {
 import { richtePartieDiensteEin } from '@/partie/dienste';
 import { ICH, letzteRunde, type Mitspieler } from '@/partie/mitspieler';
 import { starteEinHandyPartie } from '@/partie/store';
+import { AltersWahl } from '@/partie/ui/AltersWahl';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { holeMitspieler, vergissMitspieler } from '@/partie/mitspielerLaden';
 import { Auswahl } from '@/ui/Auswahl';
@@ -29,8 +31,9 @@ import { useTheme } from '@/ui/theme';
 import { abstand, radius, TIPPFLAECHE_MIN } from '@/ui/tokens';
 
 /**
- * Ein Handy einrichten (SPEC 3.2, 4.1): Spieler wählen und Länge, dann „Spiel starten“.
+ * Ein Handy einrichten (SPEC 3.2, 4.1): Spieler, Altersstufe und Länge wählen, dann „Spiel starten“.
  * Das eigene Profil und die Spieler der letzten Partie sind schon ausgewählt (DECISIONS.md).
+ * Die zuletzt gewählte Altersstufe ist vorgewählt, 18+ aber nie: Das muss jede Runde bestätigen.
  */
 export default function EinHandy() {
   const { t } = useTranslation();
@@ -39,6 +42,10 @@ export default function EinHandy() {
   const avatar = useEinstellung('avatar');
   const { spieler, vorbelegt } = useSpielerAuswahl();
   const [zuletzt, setZuletzt] = useState<Mitspieler[]>([]);
+  const gespeicherteStufe = useEinstellung('altersstufe');
+  const [altersstufe, setAltersstufe] = useState<Altersstufe>(
+    gespeicherteStufe === 'erwachsen' ? 'standard' : gespeicherteStufe,
+  );
   const [laenge, setLaenge] = useState<Laenge>('normal');
   const [startet, setStartet] = useState(false);
   const [bearbeiten, setBearbeiten] = useState(false);
@@ -77,7 +84,7 @@ export default function EinHandy() {
   const starten = async () => {
     setStartet(true);
     richtePartieDiensteEin();
-    const ergebnis = await starteEinHandyPartie({ spieler, laenge });
+    const ergebnis = await starteEinHandyPartie({ spieler, laenge, altersstufe });
     setStartet(false);
     if (ergebnis.ok) router.replace('/partie');
   };
@@ -197,6 +204,19 @@ export default function EinHandy() {
           </View>
         </View>
       ) : null}
+
+      <View style={styles.abschnitt}>
+        <Schrift art="ueberschrift" accessibilityRole="header">
+          {t('alter.titel')}
+        </Schrift>
+        <AltersWahl
+          wert={altersstufe}
+          onWahl={(stufe) => {
+            setAltersstufe(stufe);
+            void setzeEinstellung('altersstufe', stufe);
+          }}
+        />
+      </View>
 
       <View style={styles.abschnitt}>
         <Schrift art="ueberschrift" accessibilityRole="header">

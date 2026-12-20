@@ -14,6 +14,7 @@ export const KATEGORIEN = [
   'Alltag & Deutschland',
   'Kunst & Kultur',
   'Kurioses',
+  'Liebe & Flirt',
 ] as const;
 
 /** Altersstufen (SPEC 15.3). */

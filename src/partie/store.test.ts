@@ -70,6 +70,23 @@ describe('Partie-Store (Ein Handy)', () => {
     expect(zweiteIds.some((id) => ersteRunde.has(id))).toBe(false);
   });
 
+  it('zieht nur Inhalte der gewählten Altersstufe und behält sie bei der Revanche', async () => {
+    dienste();
+    setzeDienste({ altersstufe: () => 'erwachsen' });
+    await starteEinHandyPartie({ spieler, laenge: 'normal', altersstufe: 'familie' });
+    const nurFamilie = () =>
+      usePartieStore
+        .getState()
+        .zustand!.plan.flatMap((p) => p.inhalte)
+        .map((e) => (e as { altersstufe?: string }).altersstufe)
+        .every((a) => a === 'familie');
+    expect(nurFamilie()).toBe(true);
+    await revanche();
+    expect(usePartieStore.getState().einrichtung?.altersstufe).toBe('familie');
+    expect(nurFamilie()).toBe(true);
+    setzeDienste({ altersstufe: () => 'standard' });
+  });
+
   it('lehnt Aktionen ohne Partie ab', () => {
     expect(sende({ typ: 'losGehts' })).toEqual({ ok: false, grund: 'keine-partie' });
   });

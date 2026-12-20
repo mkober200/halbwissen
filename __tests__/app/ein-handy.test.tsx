@@ -107,6 +107,55 @@ describe('Ein Handy: Spieler wählen', () => {
   });
 });
 
+describe('Ein Handy: Altersstufe beim Spielstart', () => {
+  async function mitDrei() {
+    await mitspieler.merke(
+      [
+        { id: 'm1', name: 'Ben', avatar: null },
+        { id: 'm2', name: 'Cem', avatar: null },
+      ],
+      10,
+    );
+    await render(<EinHandy />);
+    await geladen();
+  }
+  const stufe = () => useEinstellungsStore.getState().werte.altersstufe;
+
+  it('zeigt drei Knöpfe mit Erklärung', async () => {
+    await mitDrei();
+    expect(screen.getByTestId('alter-familie')).toHaveTextContent(/ganze Familie/);
+    expect(screen.getByTestId('alter-standard')).toHaveTextContent(/Anspruchsvolle Fragen/);
+    expect(screen.getByTestId('alter-erwachsen')).toHaveTextContent(/frechere Fragen/);
+  });
+
+  it('wählt 18+ erst nach Bestätigung und startet die Partie damit', async () => {
+    useEinstellungsStore.setState((z) => ({ werte: { ...z.werte, altersstufe: 'standard' } }));
+    await mitDrei();
+    await fireEvent.press(screen.getByTestId('alter-erwachsen'));
+    await fireEvent.press(screen.getByText('Abbrechen'));
+    expect(screen.getByTestId('alter-standard')).toBeChecked();
+    expect(stufe()).toBe('standard');
+    await fireEvent.press(screen.getByTestId('alter-erwachsen'));
+    await fireEvent.press(screen.getByText('Alle hier sind mindestens 18'));
+    expect(screen.getByTestId('alter-erwachsen')).toBeChecked();
+    expect(stufe()).toBe('erwachsen');
+    await fireEvent.press(screen.getByTestId('ein-handy-starten'));
+    await geladen();
+    expect(usePartieStore.getState().einrichtung?.altersstufe).toBe('erwachsen');
+  });
+
+  it('merkt sich Familie, aber 18+ muss jede Runde neu bestätigen', async () => {
+    useEinstellungsStore.setState((z) => ({ werte: { ...z.werte, altersstufe: 'erwachsen' } }));
+    await mitDrei();
+    expect(screen.getByTestId('alter-standard')).toBeChecked();
+    await fireEvent.press(screen.getByTestId('alter-familie'));
+    expect(stufe()).toBe('familie');
+    await fireEvent.press(screen.getByTestId('ein-handy-starten'));
+    await geladen();
+    expect(usePartieStore.getState().einrichtung?.altersstufe).toBe('familie');
+  });
+});
+
 describe('Neuer Spieler', () => {
   it('legt einen Spieler mit Name an und lässt keinen doppelten Namen zu', async () => {
     useSpielerAuswahl.setState({

@@ -14,7 +14,8 @@ import { fehler } from '../engine/typen';
 import { LocalTransport } from '../net/LocalTransport';
 import { FluechtigerMitspielerSpeicher, type MitspielerSpeicher } from './mitspieler';
 
-export type Einrichtung = { spieler: NeuerSpieler[]; laenge: Laenge };
+/** Altersstufe wird beim Start der Partie gewählt (DECISIONS.md); ohne Angabe gilt die gespeicherte. */
+export type Einrichtung = { spieler: NeuerSpieler[]; laenge: Laenge; altersstufe?: Altersstufe };
 
 type PartieStore = {
   zustand: PartieZustand | null;
@@ -112,7 +113,11 @@ export async function starteEinHandyPartie(
     spieler: einrichtung.spieler,
     seed: dienste.seed(),
     verlauf,
-    inhalte: inhaltsQuelle(dienste.pools(), gesehen, dienste.altersstufe()),
+    inhalte: inhaltsQuelle(
+      dienste.pools(),
+      gesehen,
+      einrichtung.altersstufe ?? dienste.altersstufe(),
+    ),
   });
   if (!ergebnis.ok) return ergebnis;
 
@@ -138,7 +143,7 @@ export function sende(aktion: PartieAktion): Ergebnis<PartieZustand> {
   return transport.senden(aktion);
 }
 
-/** Revanche (SPEC 4.5): gleiche Spieler, gleiche Länge, neue Inhalte. */
+/** Revanche (SPEC 4.5): gleiche Spieler, gleiche Länge und Altersstufe, neue Inhalte. */
 export async function revanche(): Promise<Ergebnis<PartieZustand>> {
   const { einrichtung, zustand } = usePartieStore.getState();
   if (!einrichtung) return fehler('keine-partie');
