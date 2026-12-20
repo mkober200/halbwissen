@@ -840,3 +840,20 @@ Format pro Eintrag:
     - 1. In der Tüte sind 0 bis 500 Chips. 2. Versteigert die Tüte laut. 3. Wer am meisten bietet, zahlt und bekommt den Inhalt.
     - Chips: Inhalt minus Gebot. Wer zu viel bietet, macht Minus.
 - **Begründung:** Wunsch des Nutzers: Es ist unfair, wenn jemand zufällig Wissender wird und dafür 100 Bonus-Chips bekommt.
+
+## 2026-12-20 · Chipturm: Ablauf, Wette und Sonderfälle
+
+- **Betrifft:** Eintrag „Neues Spiel „Chipturm“ statt „Tabu-Sprint““, „Weitere Minispiele werden vorgezogen“ (dort: bei Chipturm wetten alle vor dem ersten Zug), SPEC 4.8
+- **Entscheidung:**
+  - **Siegerwette vor dem ersten Zug:** Jeder setzt geheim (Ein Handy: reihum mit Weitergabe, 30 s) 0 bis 300 Chips darauf, wer den höchsten Turm baut, auch auf sich selbst. Doppelt oder nichts. Bei Gleichstand ist ein Tipp auf jeden der Höchsten richtig.
+  - **Bauen (Ein Handy):** Reihum, offen, alle schauen zu. Vor jedem Zug steht „Gib das Handy Ben.“ mit einem Startknopf, erst dann laufen die 20 s. Der Chip gleitet hin und her, ein Tipp irgendwo lässt ihn fallen. Mit jedem Chip gleitet er etwas schneller.
+  - **Wertung beim Fallen:** Liegt der Chip höchstens 3 % der Startbreite neben der Mitte, fällt nichts ab. Sonst bleibt nur, was auf dem Turm liegt, der Rest fällt ab. Trifft er den Turm gar nicht, ist der Zug sofort zu Ende. Mehr als 60 Chips gehen nicht.
+  - **Chips:** Höchster Turm +150, Zweiter +50, Gleichstände bekommen den vollen Bonus (SPEC 5). Wer keinen einzigen Chip stapelt, zählt nicht.
+  - **Lobby (Phase 3):** Alle bauen gleichzeitig auf dem eigenen Handy.
+  - **Spieler entfernt:** Sein Turm zählt nicht mehr, Wetten auf ihn verfallen ohne Verlust.
+  - **Joker:** „Zeit halbieren“ halbiert die 20 s zum Bauen, „Doppelter Einsatz“ wie überall, „Antwort klauen“ geht nicht.
+  - Spielkarte „Chipturm“:
+    - Prinzip: Stapel die Chips so hoch wie möglich.
+    - 1. Chips auf den setzen, der am höchsten baut. 2. Ein Chip gleitet hin und her. Tipp, um ihn auf deinen Turm fallen zu lassen. 3. Was übersteht, fällt ab, der Turm wird schmaler.
+    - Chips: Höchster Turm +150, Zweiter +50. Wetten: richtig doppelt, falsch weg.
+- **Begründung:** Der Eintrag zum Spiel ließ Wette, Zeiten und Sonderfälle offen. Wer ruhige Hände hat, fällt in der Runde auf, darum ergibt die Siegerwette Sinn (wie bei der Inneren Uhr).

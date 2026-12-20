@@ -131,6 +131,22 @@ async function schritt(): Promise<void> {
         return druecke(aktuellerSchritt(z)!.offen[0] === 's0' ? 'hot-a' : 'hot-b');
       }
       return druecke('partie-weiter');
+    case 'chipturm':
+      if (name === 'wetten') {
+        await druecke('wette-ziel-s1');
+        return druecke('wette-abgeben');
+      }
+      if (name === 'bauen') {
+        if (screen.queryByTestId('ct-start')) return druecke('ct-start');
+        // Zweimal fallen lassen, dann läuft die Zeit ab.
+        await warte(400);
+        await druecke('ct-feld');
+        await warte(400);
+        await druecke('ct-feld');
+        await warte(TIMER_MS.chipturm + 500);
+        return;
+      }
+      return druecke('partie-weiter');
     case 'wundertuete':
       // Ana bietet einmal, dann läuft der Countdown ab.
       if (name === 'versteigerung') {
@@ -188,7 +204,7 @@ describe('Partie im Ein-Handy-Modus', () => {
   it('spielt eine ganze Partie mit 3 Spielern durch die Oberfläche bis zum Endstand', async () => {
     await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
     await render(<Partie />);
-    expect(screen.getByTestId('partie-runde')).toHaveTextContent('Runde 1 von 9');
+    expect(screen.getByTestId('partie-runde')).toHaveTextContent('Runde 1 von 10');
     const gesehen = new Set<string>();
     for (let i = 0; i < 1500 && usePartieStore.getState().zustand?.phase !== 'endstand'; i += 1) {
       gesehen.add(usePartieStore.getState().zustand!.phase);
@@ -233,6 +249,7 @@ describe('Partie im Ein-Handy-Modus', () => {
         'schaetzWette',
         'werVonUns',
         'wundertuete',
+        'chipturm',
         'innereUhr',
         'glaubstDuMir',
         'handAufsHerz',

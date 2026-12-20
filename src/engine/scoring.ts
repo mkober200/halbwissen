@@ -54,6 +54,21 @@ export const BONUS = {
   hoeherTieferLetzter: 300,
   /** Höher oder tiefer: wer als Letzter vor ihm ausgeschieden ist (6.3). */
   hoeherTieferZweiter: 100,
+  /** Chipturm: höchster Turm (DECISIONS.md „Neues Spiel „Chipturm““). */
+  chipturmHoechster: 150,
+  /** Chipturm: zweithöchster Turm. */
+  chipturmZweiter: 50,
+} as const;
+
+/** Chipturm (DECISIONS.md „Chipturm: Ablauf, Wette und Sonderfälle“). Maße in Einheiten. */
+export const CHIPTURM = {
+  /** Breite des untersten Chips. Das Spielfeld ist doppelt so breit. */
+  startBreite: 100,
+  feldBreite: 200,
+  /** So weit daneben zählt noch als genau getroffen: Nichts fällt ab. */
+  genau: 3,
+  /** Höher geht es nicht, dann ist der Zug zu Ende. */
+  hoeheMax: 60,
 } as const;
 
 /** Wundertüte (DECISIONS.md „Wundertüte“): Tüten, Inhalt und Gebote. */

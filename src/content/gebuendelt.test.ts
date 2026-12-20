@@ -31,15 +31,16 @@ describe('Gebündelte Inhalte (SPEC 17.8)', () => {
     const quelle = inhaltsQuelle(ladeGebuendeltePools(), {}, 'standard');
     const partie = neuePartie({
       modus: 'einHandy',
-      laenge: 'normal',
+      laenge: 'lang',
       spieler: ['Ana', 'Ben', 'Cem'].map((name, i) => ({ id: `s${i}`, name, avatar: null })),
       seed: 1,
       inhalte: quelle,
     });
     expect(partie.ok).toBe(true);
     if (!partie.ok) return;
-    // Hand aufs Herz braucht 4 Spieler; Normal hat Platz für alle übrigen Spiele.
+    // Hand aufs Herz braucht 4 Spieler; Lang hat Platz für alle übrigen Spiele.
     expect(partie.wert.plan.map((p) => p.id).sort()).toEqual([
+      'chipturm',
       'fachgebiet',
       'finale',
       'glaubstDuMir',

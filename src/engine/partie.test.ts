@@ -95,8 +95,8 @@ describe('Partie anlegen (SPEC 4.1–4.3)', () => {
     expect(z.spieler.every((s) => s.chips === STARTCHIPS)).toBe(true);
     expect(z.plan[z.plan.length - 1]?.id).toBe('finale');
     expect(z.geplanteRunden).toBe(RUNDEN.normal);
-    // Mit erst 3 Minispielen wird die Partie kürzer (SPEC 4.3 Punkt 6).
-    expect(z.plan).toHaveLength(Object.keys(MINISPIELE).length + 1);
+    // Gibt es weniger Minispiele als Runden, wird die Partie kürzer (SPEC 4.3 Punkt 6).
+    expect(z.plan).toHaveLength(Math.min(Object.keys(MINISPIELE).length, RUNDEN.normal - 1) + 1);
     expect(z.phase).toBe('spielkarte');
   });
 

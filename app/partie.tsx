@@ -25,6 +25,8 @@ import type { HandAufsHerzZustand } from '@/games/handAufsHerz/logic';
 import { HandAufsHerzRunde } from '@/games/handAufsHerz/ui/HandAufsHerzRunde';
 import type { WerVonUnsZustand } from '@/games/werVonUns/logic';
 import type { WundertueteZustand } from '@/games/wundertuete/logic';
+import type { ChipturmZustand } from '@/games/chipturm/logic';
+import { ChipturmRunde } from '@/games/chipturm/ui/ChipturmRunde';
 import { WundertueteRunde } from '@/games/wundertuete/ui/WundertueteRunde';
 import { WerVonUnsRunde } from '@/games/werVonUns/ui/WerVonUnsRunde';
 import { revanche, sende, usePartieStore, verlassePartie } from '@/partie/store';
@@ -169,6 +171,8 @@ function Inhalt({ zustand: z, weiter }: { zustand: PartieZustand; weiter: () => 
           );
         case 'wundertuete':
           return <WundertueteRunde {...basis} zustand={runde.zustand as WundertueteZustand} />;
+        case 'chipturm':
+          return <ChipturmRunde {...basis} zustand={runde.zustand as ChipturmZustand} />;
         case 'finale':
           return <FinaleRunde {...basis} zustand={runde.zustand as FinaleZustand} />;
       }

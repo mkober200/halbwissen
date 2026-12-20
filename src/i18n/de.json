@@ -196,6 +196,14 @@
       "schritt3": "Wer am meisten bietet, zahlt und bekommt den Inhalt.",
       "chips": "Inhalt minus Gebot. Wer zu viel bietet, macht Minus."
     },
+    "chipturm": {
+      "name": "Chipturm",
+      "prinzip": "Stapel die Chips so hoch wie möglich.",
+      "schritt1": "Chips auf den setzen, der am höchsten baut.",
+      "schritt2": "Ein Chip gleitet hin und her. Tipp, um ihn auf deinen Turm fallen zu lassen.",
+      "schritt3": "Was übersteht, fällt ab, der Turm wird schmaler.",
+      "chips": "Höchster Turm +150, Zweiter +50. Wetten: richtig doppelt, falsch weg."
+    },
     "finale": {
       "name": "Alles auf eine Karte",
       "prinzip": "Setz so viel du willst auf eine letzte Frage.",
@@ -555,6 +563,24 @@
     "gekauft": "{{name}} kauft für {{preis}} Chips.",
     "keinerGeboten": "Keiner hat geboten. Die Tüte bleibt zu.",
     "naechsteTuete": "Nächste Tüte"
+  },
+  "chipturm": {
+    "wetteFrage": "Wer baut den höchsten Turm?",
+    "setzenMit": "{{betrag}} Chips auf {{name}}",
+    "setzenOhne": "Ohne Wette weiter",
+    "bereit": "Gib das Handy {{name}}.",
+    "bereitText": "Du hast 20 Sekunden. Tipp irgendwo hin, um den Chip fallen zu lassen.",
+    "los": "Los, {{name}}!",
+    "tippen": "Tippen zum Fallenlassen",
+    "feld": "Spielfeld. Tippen lässt den Chip fallen.",
+    "hoehe_one": "{{count}} Chip",
+    "hoehe_other": "{{count}} Chips",
+    "vorher": "{{name}} hat {{hoehe}} gestapelt.",
+    "daneben": "Daneben! Der Zug ist vorbei.",
+    "hoechster": "Höchster Turm",
+    "zweiter": "Zweiter",
+    "gesetztAuf": "{{betrag}} auf {{name}}",
+    "niemand": "Niemand hat einen Chip gestapelt."
   },
   "joker": {
     "titel": "Eure Joker",

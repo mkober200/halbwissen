@@ -371,14 +371,15 @@ describe('Veto', () => {
   });
 
   it('geht ohne Reserve nicht: Die Partie bleibt immer gleich lang', () => {
-    const z = mitKarte(partie(4, 'normal'), 'veto');
+    // „Lang“ hat mehr Runden als Spiele, also keine Reserve.
+    const z = mitKarte(partie(4, 'lang'), 'veto');
     expect(z.reserve).toEqual([]);
     expect(vetoKandidaten(z)).toEqual([]);
     expect(jokerSperre(z, 's1')).toBe('kein-ersatz');
   });
 
   it('geht nicht, wenn kein anderes Spiel übrig ist', () => {
-    const z = mitKarte(partie(4, 'normal'), 'veto');
+    const z = mitKarte(partie(4, 'lang'), 'veto');
     const letzte = { ...z, rundeIndex: z.plan.length - 2 };
     expect(jokerSperre(letzte, 's1')).toBe('kein-ersatz');
   });
