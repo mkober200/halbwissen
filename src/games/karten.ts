@@ -30,5 +30,6 @@ export const KARTEN = {
   hoeherOderTiefer: schluesselFuer('hoeherOderTiefer'),
   wundertuete: schluesselFuer('wundertuete'),
   chipturm: schluesselFuer('chipturm'),
+  reaktion: schluesselFuer('reaktion'),
   finale: schluesselFuer('finale'),
 } as const satisfies Record<RundenId, KartenSchluessel>;

@@ -226,6 +226,14 @@
       "schritt3": "Was übersteht, fällt ab. 3× perfekt macht ihn breiter, je höher, desto schneller.",
       "chips": "Höchster Turm +150, Zweiter +50. Wetten: richtig doppelt, falsch weg."
     },
+    "reaktion": {
+      "name": "Reaktion",
+      "prinzip": "Tipp, sobald die Farbe wechselt, nicht früher.",
+      "schritt1": "Daumen auf deine Hälfte.",
+      "schritt2": "Warte auf das Signal.",
+      "schritt3": "Wer zuerst tippt, gewinnt, zu früh heißt verloren.",
+      "chips": "Duell-Sieger +150. Wetten: richtig doppelt, falsch weg."
+    },
     "finale": {
       "name": "Alles auf eine Karte",
       "prinzip": "Setz so viel du willst auf eine letzte Frage.",
@@ -611,6 +619,31 @@
     "keinerGeboten": "Keiner hat geboten. Die Tüte bleibt zu.",
     "naechsteTuete": "Nächste Tüte",
     "maxErreicht": "Höchstgebot 500 erreicht"
+  },
+  "reaktion": {
+    "wetteFrage": "{{a}} gegen {{b}}: Wer gewinnt das Duell?",
+    "setzenMit": "{{betrag}} Chips auf {{name}}",
+    "setzenOhne": "Ohne Wette weiter",
+    "duellNummer": "Duell {{nummer}} von {{anzahl}}",
+    "gegen": "gegen",
+    "bereitText": "Legt das Handy zwischen euch. {{a}} sitzt unten, {{b}} oben. Jeder legt einen Daumen auf seine Hälfte. Wenn sie rot wird, tippen! Wer zu früh tippt, verliert den Durchgang. Wer zuerst zwei Durchgänge gewinnt, gewinnt das Duell.",
+    "los": "Los geht's",
+    "warten": "Warten …",
+    "jetzt": "JETZT!",
+    "gewonnen": "Gewonnen!",
+    "gewonnenZeit": "Gewonnen! {{ms}} ms",
+    "zuFrueh": "Zu früh!",
+    "zuLangsam": "Zu langsam!",
+    "keiner": "Keiner. Noch mal!",
+    "siege_one": "{{count}} Sieg",
+    "siege_other": "{{count}} Siege",
+    "haelfte": "Hälfte von {{name}}",
+    "tippenHinweis": "Tippen, sobald die Farbe wechselt",
+    "sieger": "{{name}} gewinnt das Duell!",
+    "unentschieden": "Keiner gewinnt. Die Wetten zählen nicht.",
+    "endstand": "{{a}} {{sa}} : {{sb}} {{b}}",
+    "gesetztAuf": "{{betrag}} auf {{name}}",
+    "ohneWette": "ohne Wette"
   },
   "chipturm": {
     "wetteFrage": "Wer baut den höchsten Turm?",

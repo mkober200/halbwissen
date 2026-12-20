@@ -1044,3 +1044,23 @@ Format pro Eintrag:
     - 1. Frage lesen. 2. Stimm geheim für jemanden und setz Chips auf deine Wahl. 3. Wer die meisten Stimmen bekommt, liegt vorn.
     - Chips: Richtig getippt +50. Wetten: richtig doppelt, falsch weg.
 - **Begründung:** Wunsch des Nutzers: Bei Gleichstand soll es keinen Gewinner geben und die Einsätze sollen zurückgehen, wenn man auf einen der Gleichen getippt hat; wer völlig daneben lag, verliert.
+
+## 2026-12-20 · Reaktion: Ablauf und Sonderfälle
+
+- **Betrifft:** SPEC 6.15, 4.8, 9; ergänzt „Weitere Minispiele werden vorgezogen“ und „Ehrungen nach dem Podium“
+- **Entscheidung:** Reaktion kommt schon in Phase 2 dazu (Lars: „die anderen Spiele erstellen, die noch fehlen“).
+  - **Duelle:** 2 pro Auftritt. Wer in diesem Auftritt noch kein Duell hatte, wird zuerst gelost. Bei 3 Spielern tritt im zweiten Duell der Übrige gegen einen aus dem ersten an.
+  - **Wette:** Vor jedem Duell setzen alle anderen geheim (Ein Handy: reihum mit Weitergabe, 30 s wie alle Wetten) 0 bis 300 Chips auf einen der beiden. Doppelt oder nichts. Die Duellanten wetten nicht.
+  - **Ein Handy:** Erst „Duell 1 von 2: Tim gegen Lea“ mit Erklärung und Knopf „Los geht's“. Danach laufen die Durchgänge von selbst: Beide Hälften zeigen „Warten …“, nach 1,5 bis 5 s (zufällig) werden beide rot mit großem Blitz und „JETZT!“. Die obere Hälfte steht auf dem Kopf. Das erste Tippen entscheidet. Nach jedem Durchgang steht 2 s das Ergebnis („Gewonnen! 312 ms“, „Zu früh!“, „Zu langsam!“).
+  - **Fehlstart:** Tippen vor dem Signal oder weniger als 100 ms danach verliert den Durchgang.
+  - **Keiner:** Tippt 3 s nach dem Signal niemand (oder in der Lobby beide zu früh bzw. genau gleich schnell), wird der Durchgang wiederholt. Höchstens 6 Durchgänge pro Duell; danach gewinnt, wer mehr Durchgänge hat. Steht es dann gleich, gewinnt keiner: kein Bonus, die Wetten zählen nicht (niemand gewinnt oder verliert).
+  - **Pause:** In der Pause zählt kein Tippen. Danach beginnt das Warten auf das Signal neu.
+  - **Entfernt:** Wird ein Duellant entfernt, fällt sein noch nicht entschiedenes Duell aus, die Wetten darauf verfallen ohne Verlust. Ein entfernter Wettender fällt einfach weg.
+  - **Ehrungen:** Ein gewonnenes Duell zählt für „Schnellster Daumen“, die Einsätze für „Zocker des Abends“.
+  - **Lobby (Phase 3):** Jeder Duellant tippt auf dem eigenen Handy, die Zeit wird dort gemessen (SPEC 18.7); die Engine bekommt nur die Zeiten. Die Wartezeiten stehen nicht im öffentlichen Zustand.
+  - „Zeit halbieren“ und „Antwort klauen“ gehen hier nicht.
+  - Spielkarte „Reaktion“:
+    - Prinzip: Tipp, sobald die Farbe wechselt, nicht früher.
+    - 1. Daumen auf deine Hälfte. 2. Warte auf das Signal. 3. Wer zuerst tippt, gewinnt, zu früh heißt verloren.
+    - Chips: Duell-Sieger +150. Wetten: richtig doppelt, falsch weg.
+- **Begründung:** Wunsch des Nutzers, die fehlenden Spiele zu bauen. Die SPEC lässt Wettzeit, Wiederholungen und Sonderfälle offen; Wettzeit und Wettregel folgen den bisherigen Entscheidungen.

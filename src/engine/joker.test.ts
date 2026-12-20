@@ -200,7 +200,7 @@ describe('Zeit halbieren', () => {
   });
 
   it('halbiert die Eingabe-Timer des Gegners in dieser Runde', () => {
-    let z = mitKarte(partie(), 'zeitHalbieren');
+    let z = mitSpiel(mitKarte(partie(), 'zeitHalbieren'), 'schaetzWette');
     z = tu(z, { typ: 'joker', spieler: 's1', ziel: 's2' });
     const halbiert = halbierteZeit(z.joker);
     expect([...halbiert]).toEqual(['s2']);
@@ -211,7 +211,10 @@ describe('Zeit halbieren', () => {
   });
 
   it('wirkt nicht doppelt auf denselben Gegner', () => {
-    let z = mitKarte(mitKarte(partie(), 'zeitHalbieren'), 'zeitHalbieren', 's3');
+    let z = mitSpiel(
+      mitKarte(mitKarte(partie(), 'zeitHalbieren'), 'zeitHalbieren', 's3'),
+      'schaetzWette',
+    );
     z = tu(z, { typ: 'joker', spieler: 's1', ziel: 's2' });
     expect(jokerZiele(z, 's3')).toEqual(['s1', 's4']);
     expect(reducePartie(z, { typ: 'joker', spieler: 's3', ziel: 's2' }).ok).toBe(false);

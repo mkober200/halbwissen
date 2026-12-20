@@ -30,7 +30,8 @@ export type SpielId =
   | 'kennstDuMich'
   | 'hoeherOderTiefer'
   | 'wundertuete'
-  | 'chipturm';
+  | 'chipturm'
+  | 'reaktion';
 
 /** Chip-Änderungen einer Aktion, pro Spieler (positiv oder negativ). */
 export type ChipAenderung = Readonly<Record<SpielerId, number>>;

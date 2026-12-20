@@ -129,3 +129,22 @@ export const LANGSAM_AB_SPIELERN = 9;
 /** Spielerzahl (SPEC 3.1). */
 export const SPIELER_MIN = 3;
 export const SPIELER_MAX = 12;
+
+/** Reaktion (SPEC 6.15, DECISIONS.md „Reaktion: Ablauf und Sonderfälle“). Zeiten in ms. */
+export const REAKTION = {
+  /** Duell-Sieger. */
+  siegerBonus: 150,
+  /** Höchstens so viele Duelle pro Auftritt. */
+  duelleMax: 2,
+  /** Best of 3: Wer so viele Durchgänge gewinnt, hat das Duell gewonnen. */
+  siegeNoetig: 2,
+  /** Durchgänge ohne Sieger werden wiederholt, insgesamt aber höchstens so viele. */
+  durchgaengeMax: 6,
+  /** Zufällige Wartezeit vor dem Signal. */
+  wartenMinMs: 1_500,
+  wartenMaxMs: 5_000,
+  /** Schneller als das nach dem Signal ist ein Fehlstart. */
+  fehlstartUnterMs: 100,
+  /** So lange nach dem Signal darf man tippen; danach zählt es als „nicht getippt“. */
+  tippenBisMs: 3_000,
+} as const;

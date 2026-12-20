@@ -5,7 +5,9 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react-n
 import { aktuellerSchritt, vetoUebrig } from '@/engine/partie';
 import { teilschritt, type FinaleZustand } from '@/games/finale/logic';
 import type { GlaubstDuMirZustand } from '@/games/glaubstDuMir/logic';
+import type { ReaktionZustand } from '@/games/reaktion/logic';
 import type { WundertueteZustand } from '@/games/wundertuete/logic';
+import { REAKTION } from '@/engine/scoring';
 import { TIMER_MS } from '@/engine/timer';
 import { FluechtigerGesehenSpeicher } from '@/content/gesehen';
 import { MINISPIELE } from '@/games';
@@ -181,6 +183,25 @@ async function schritt(): Promise<void> {
         return;
       }
       return druecke('partie-weiter');
+    case 'reaktion': {
+      const r = runde.zustand as ReaktionZustand;
+      const d = r.duelle[r.aktuell]!;
+      if (name === 'wetten') {
+        await druecke(`wette-ziel-${d.a}`);
+        return druecke('wette-abgeben');
+      }
+      if (screen.queryByTestId('re-start')) return druecke('re-start');
+      if (screen.queryByTestId('re-feld')) {
+        // Nach dem Signal tippt immer der untere Duellant; dann steht kurz das Ergebnis da.
+        if (name === 'duell') {
+          await warte(REAKTION.wartenMaxMs + 100);
+          await fireEvent(screen.getByTestId(`re-haelfte-${d.a}`), 'pressIn');
+        }
+        await warte(2100);
+        return;
+      }
+      return druecke('partie-weiter');
+    }
     case 'wundertuete':
       // Ana bietet einmal, dann läuft der Countdown ab.
       if (name === 'versteigerung') {
@@ -296,6 +317,7 @@ describe('Partie im Ein-Handy-Modus', () => {
         'fachgebiet',
         'kennstDuMich',
         'hoeherOderTiefer',
+        'reaktion',
         'finale',
       ]),
     );

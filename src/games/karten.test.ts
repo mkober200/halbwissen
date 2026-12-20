@@ -54,6 +54,7 @@ const ABSCHNITTE = {
   hoeherOderTiefer: '### 6.3 Höher oder tiefer',
   wundertuete: '',
   chipturm: '',
+  reaktion: '',
   finale: '## 7. Finale: Alles auf eine Karte',
 } as const;
 

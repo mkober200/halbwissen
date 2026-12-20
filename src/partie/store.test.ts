@@ -65,7 +65,7 @@ describe('Partie-Store (Ein Handy)', () => {
   });
 
   it('startet eine Revanche mit denselben Spielern und neuen Inhalten', async () => {
-    dienste();
+    const { gesehen } = dienste();
     await starteEinHandyPartie({ spieler, laenge: 'normal' });
     const erste = usePartieStore.getState().zustand!;
     sende({ typ: 'losGehts' });
@@ -74,7 +74,9 @@ describe('Partie-Store (Ein Handy)', () => {
     const zweite = usePartieStore.getState().zustand!;
     expect(zweite.spieler.map((s) => s.id)).toEqual(erste.spieler.map((s) => s.id));
     expect(zweite.phase).toBe('spielkarte');
-    const ersteRunde = new Set(erste.plan[0]!.inhalte.map((e) => e.id));
+    // Was in der ersten Runde als gesehen gilt (bei Höher oder tiefer nur ein Teil der Paare).
+    const ersteRunde = new Set(Object.keys(await gesehen.lade()));
+    expect(ersteRunde.size).toBeGreaterThan(0);
     const zweiteIds = zweite.plan.flatMap((p) => p.inhalte.map((e) => e.id));
     expect(zweiteIds.some((id) => ersteRunde.has(id))).toBe(false);
   });

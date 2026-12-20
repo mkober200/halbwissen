@@ -27,6 +27,8 @@ import type { WerVonUnsZustand } from '@/games/werVonUns/logic';
 import type { WundertueteZustand } from '@/games/wundertuete/logic';
 import type { ChipturmZustand } from '@/games/chipturm/logic';
 import { ChipturmRunde } from '@/games/chipturm/ui/ChipturmRunde';
+import type { ReaktionZustand } from '@/games/reaktion/logic';
+import { ReaktionRunde } from '@/games/reaktion/ui/ReaktionRunde';
 import { WundertueteRunde } from '@/games/wundertuete/ui/WundertueteRunde';
 import { WerVonUnsRunde } from '@/games/werVonUns/ui/WerVonUnsRunde';
 import { revanche, sende, usePartieStore, verlassePartie } from '@/partie/store';
@@ -180,6 +182,8 @@ function Inhalt({ zustand: z, weiter }: { zustand: PartieZustand; weiter: () => 
           return <WundertueteRunde {...basis} zustand={runde.zustand as WundertueteZustand} />;
         case 'chipturm':
           return <ChipturmRunde {...basis} zustand={runde.zustand as ChipturmZustand} />;
+        case 'reaktion':
+          return <ReaktionRunde {...basis} zustand={runde.zustand as ReaktionZustand} />;
         case 'finale':
           return <FinaleRunde {...basis} zustand={runde.zustand as FinaleZustand} />;
       }
