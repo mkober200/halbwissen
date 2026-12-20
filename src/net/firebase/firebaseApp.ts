@@ -1,0 +1,45 @@
+/**
+ * Verbindet die App mit dem Firebase-Projekt. Die drei Werte stehen als Variablen in der
+ * Umgebung (`EXPO_PUBLIC_FIREBASE_…`) und nie im Repository (DECISIONS.md). Fehlt einer, gibt es
+ * keinen Dienst, und die Lobby trägt das Schild „Bald“.
+ */
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { getApps, initializeApp } from 'firebase/app';
+import * as authModul from 'firebase/auth';
+import { getAuth, initializeAuth, type Persistence } from 'firebase/auth';
+import { getDatabase } from 'firebase/database';
+
+import type { LobbyDienst } from '../dienst';
+import { echterBaum } from './echterBaum';
+import { FirebaseDienst } from './FirebaseDienst';
+
+/**
+ * Auf dem Handy liefert Firebase diese Funktion mit (React-Native-Fassung des Pakets); in den
+ * Typen des Pakets fehlt sie, darum hier von Hand.
+ */
+const { getReactNativePersistence } = authModul as unknown as {
+  getReactNativePersistence?: (speicher: typeof AsyncStorage) => Persistence;
+};
+
+export type FirebaseWerte = { apiKey: string; databaseURL: string; projectId: string };
+
+/** Die Werte aus der Umgebung; null, wenn einer fehlt. */
+export function firebaseWerte(): FirebaseWerte | null {
+  // Expo setzt nur ein, was genau so ausgeschrieben im Code steht.
+  const apiKey = process.env.EXPO_PUBLIC_FIREBASE_API_KEY;
+  const databaseURL = process.env.EXPO_PUBLIC_FIREBASE_DATABASE_URL;
+  const projectId = process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID;
+  return apiKey && databaseURL && projectId ? { apiKey, databaseURL, projectId } : null;
+}
+
+export function firebaseDienst(werte: FirebaseWerte): LobbyDienst {
+  const schonDa = getApps()[0];
+  const app = schonDa ?? initializeApp(werte);
+  // Die anonyme Anmeldung bleibt auf dem Gerät gespeichert (SPEC 18.4): So kommt man nach einem
+  // Neustart der App auf seinen Platz zurück.
+  const auth =
+    schonDa || !getReactNativePersistence
+      ? getAuth(app)
+      : initializeAuth(app, { persistence: getReactNativePersistence(AsyncStorage) });
+  return new FirebaseDienst({ baum: echterBaum(auth, getDatabase(app)) });
+}

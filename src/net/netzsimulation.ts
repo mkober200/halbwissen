@@ -8,7 +8,7 @@ import type { PartieAktion } from '../engine/partie';
 import { oeffentlicheSicht, privateSicht } from '../engine/sicht';
 import { MAX_SCHRITTE, pruefeRegeln, waehleAktion } from '../engine/simulation';
 import { Zufall } from '../engine/zufall';
-import { type Handy, testwelt, vollerZustand } from './testwelt';
+import { type SpielHandy, type Spielwelt, testwelt, vollerZustand } from './testwelt';
 
 function draht(wert: unknown): string {
   return JSON.stringify(wert);
@@ -24,12 +24,17 @@ export type NetzLauf = {
 /** Die längste Frist eines Zugs, damit beim Vorstellen der Uhr sicher alle ablaufen. */
 const ZEIT_VOR_MS = 62_000;
 
-export async function spieleUeberNetz(seed: number): Promise<NetzLauf> {
-  const w = testwelt(seed);
+export async function spieleUeberNetz(
+  seed: number,
+  welt?: Spielwelt,
+  protokoll: () => NetzLauf['protokoll'] = () => [],
+): Promise<NetzLauf> {
+  const speicher = welt ? null : testwelt(seed);
+  const w: Spielwelt = welt ?? speicher!;
   const zufall = new Zufall(seed * 7919 + 1);
   const anzahl = 3 + zufall.ganz(6);
   const { host, gaeste, code } = await w.raumMit(anzahl);
-  const handys = new Map<string, Handy>([host, ...gaeste].map((h) => [h.ich, h]));
+  const handys = new Map<string, SpielHandy>([host, ...gaeste].map((h) => [h.ich, h]));
   const zuschauer = zufall.zahl() < 0.5 ? await w.tritBei(code, 'Zuschauer', true) : null;
   const fehler: string[] = [];
   let nachzuegler = 0;
@@ -114,6 +119,6 @@ export async function spieleUeberNetz(seed: number): Promise<NetzLauf> {
     endstand: ende?.phase === 'endstand',
     schritte,
     fehler,
-    protokoll: w.server.vermittler.protokoll,
+    protokoll: speicher ? speicher.server.vermittler.protokoll : protokoll(),
   };
 }

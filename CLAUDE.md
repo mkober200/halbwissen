@@ -9,7 +9,7 @@ Lies vor jeder Aufgabe die betroffenen Abschnitte. Offene Entscheidungen stehen 
 
 ## Stack
 - React Native + Expo (aktuelles SDK), TypeScript strict, expo-router
-- Supabase (Realtime, Postgres, Edge Functions, Storage), Region EU, anonyme Anmeldung
+- Firebase für die Lobby (Realtime Database in Belgien, anonyme Anmeldung, Sicherheitsregeln in firebase/database.rules.json, kein Server-Code); siehe DECISIONS „Lobby: Firebase statt Supabase“
 - expo-sqlite für lokale Daten, zod für Schemas, i18next für Texte
 - Expo-Pakete immer mit `npx expo install` installieren
 
@@ -54,4 +54,5 @@ Lies vor jeder Aufgabe die betroffenen Abschnitte. Offene Entscheidungen stehen 
 - npm run icons – Logo-Schriftzug, App-Icon und Splash-Bilder neu erzeugen
 - npm run contrast:check – alle benutzten Farbpaare gegen WCAG AA prüfen (hell und dunkel)
 - npm run sim [anzahl] – Bot-Simulation, Standard 1.000 Partien; Exit-Code 1 bei Hänger oder Regelverstoß
+- npm run test:firebase – Lobby gegen den lokalen Firebase-Emulator prüfen (echte Bibliothek, echte Regeln; braucht Java, läuft etwa 1 Minute, nicht Teil von `npm run check`)
 (weitere Befehle hier ergänzen, sobald sie existieren)

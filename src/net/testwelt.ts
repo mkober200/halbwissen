@@ -17,6 +17,15 @@ export const TEST_EINSTELLUNGEN: RaumEinstellungen = { laenge: 'kurz', altersstu
 
 export type Handy = { dienst: SpeicherDienst; verbindung: LobbyVerbindung; ich: string };
 
+/** Was die Bot-Simulation von einer Welt braucht: egal, welcher Dienst dahintersteht. */
+export type Spielwelt = {
+  raumMit(anzahl: number): Promise<{ host: SpielHandy; gaeste: SpielHandy[]; code: string }>;
+  tritBei(code: string, name: string, zuschauen?: boolean): Promise<SpielHandy>;
+  setze(): Promise<void>;
+  vor(ms: number): Promise<void>;
+};
+export type SpielHandy = { verbindung: LobbyVerbindung; ich: string };
+
 /** Stellt ein bestimmtes Spiel an den Anfang, damit ein Test genau dieses Spiel prüfen kann. */
 function mitErstemSpiel(z: PartieZustand, id: SpielId): PartieZustand {
   const plan = [...z.plan];
@@ -39,14 +48,9 @@ export type WeltOptionen = {
   joker?: boolean;
 };
 
-export function testwelt(seed = 1, optionen: WeltOptionen = {}) {
-  const uhr = new TestUhr();
-  const zufall = new Zufall(seed);
-  const server = new SpeicherServer(
-    () => uhr.jetzt(),
-    () => zufall.zahl(),
-  );
-  const anlegen: PartieAnleger = ({ spieler, einstellungen }) => {
+/** Legt Partien mit Testinhalten an, wie es in der App das Host-Handy tut. */
+export function testAnleger(zufall: Zufall, optionen: WeltOptionen = {}): PartieAnleger {
+  return ({ spieler, einstellungen }) => {
     const ergebnis = neuePartie({
       modus: 'lobby',
       laenge: einstellungen.laenge,
@@ -61,6 +65,16 @@ export function testwelt(seed = 1, optionen: WeltOptionen = {}) {
       wert: mitErstemSpiel(ergebnis.wert, optionen.erstesSpiel),
     });
   };
+}
+
+export function testwelt(seed = 1, optionen: WeltOptionen = {}) {
+  const uhr = new TestUhr();
+  const zufall = new Zufall(seed);
+  const server = new SpeicherServer(
+    () => uhr.jetzt(),
+    () => zufall.zahl(),
+  );
+  const anlegen = testAnleger(zufall, optionen);
 
   /** Stellt alle Nachrichten zu und wartet, bis alle Aufrufe an den Server durch sind. */
   const setze = async () => {
@@ -119,6 +133,6 @@ export function testwelt(seed = 1, optionen: WeltOptionen = {}) {
 }
 
 /** Der volle Zustand auf dem Host-Handy; nur dort gibt es ihn. */
-export function vollerZustand(handy: Handy) {
+export function vollerZustand(handy: SpielHandy) {
   return (handy.verbindung.aktuell as HostSitzung).vollerZustand();
 }
