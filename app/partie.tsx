@@ -31,6 +31,7 @@ import { WundertueteRunde } from '@/games/wundertuete/ui/WundertueteRunde';
 import { WerVonUnsRunde } from '@/games/werVonUns/ui/WerVonUnsRunde';
 import { revanche, sende, usePartieStore, verlassePartie } from '@/partie/store';
 import { Endstand } from '@/partie/ui/Endstand';
+import { Spannung } from '@/partie/ui/gemeinsam';
 import { HostMenue } from '@/partie/ui/HostMenue';
 import { JokerTor } from '@/partie/ui/Joker';
 import { JokerKontext } from '@/partie/ui/JokerKontext';
@@ -130,7 +131,12 @@ function Inhalt({ zustand: z, weiter }: { zustand: PartieZustand; weiter: () => 
 
   switch (z.phase) {
     case 'zwischenstand':
-      return <Zwischenstand zustand={z} onWeiter={weiter} />;
+      // Erst ein kurzer Trommelwirbel, dann der Zwischenstand (Wunsch des Nutzers).
+      return (
+        <Spannung key={`zwischenstand-${z.rundeIndex}`} trommel>
+          <Zwischenstand zustand={z} onWeiter={weiter} />
+        </Spannung>
+      );
     case 'stechen':
       return z.stechen ? (
         <StechenAnsicht

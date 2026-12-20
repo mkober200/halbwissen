@@ -398,6 +398,27 @@ describe('Partie im Ein-Handy-Modus', () => {
     expect(screen.queryByTestId('joker-veto-uebrig')).toBeNull();
   });
 
+  it('spielt vor dem Zwischenstand einen kurzen Trommelwirbel', async () => {
+    const audio = jest.requireMock('expo-audio') as { __player: { play: jest.Mock } };
+    audio.__player.play.mockClear();
+    await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
+    await render(<Partie />);
+    for (
+      let i = 0;
+      i < 300 && usePartieStore.getState().zustand?.phase !== 'zwischenstand';
+      i += 1
+    ) {
+      await schritt();
+    }
+    expect(usePartieStore.getState().zustand?.phase).toBe('zwischenstand');
+    // Der Bildschirm wurde gerade gewechselt: erst die Spannung mit Klang, dann die Rangliste.
+    expect(screen.getByTestId('spannung')).toBeOnTheScreen();
+    expect(audio.__player.play).toHaveBeenCalled();
+    expect(screen.queryByTestId('zwischenstand')).toBeNull();
+    await warte(1600);
+    expect(screen.getByTestId('zwischenstand')).toBeOnTheScreen();
+  }, 30_000);
+
   it('kehrt ohne Partie zum Start zurück', async () => {
     await render(<Partie />);
     expect(mockRouter.replace).toHaveBeenCalledWith('/start');

@@ -98,29 +98,6 @@ function Wetten({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId }
   );
 }
 
-/** Der Turm des letzten Spielers, der schon fertig ist, für die Ansage vor dem nächsten Zug. */
-function letzterFertiger(z: ChipturmZustand): SpielerId | null {
-  const fertige = z.teilnehmer.filter((id) => z.tuerme[id]?.fertig);
-  return fertige[fertige.length - 1] ?? null;
-}
-
-/** Der höchste Turm der anderen, die schon fertig sind (für die goldene Linie). */
-function rekordVon(
-  z: ChipturmZustand,
-  spieler: Props['spieler'],
-  wer: SpielerId,
-): { name: string; hoehe: number } | null {
-  let bester: { name: string; hoehe: number } | null = null;
-  for (const id of z.teilnehmer) {
-    const turm = z.tuerme[id];
-    if (id === wer || !turm?.fertig || turm.hoehe === 0) continue;
-    if (!bester || turm.hoehe > bester.hoehe) {
-      bester = { name: spielerMitId(spieler, id).name, hoehe: turm.hoehe };
-    }
-  }
-  return bester;
-}
-
 /** Ein Zug: erst das Handy weitergeben und starten, dann 20 s bauen. */
 function Zug(props: Props & { wer: SpielerId }) {
   const { zustand: z, spieler, pausiert, senden, wer } = props;
@@ -132,17 +109,8 @@ function Zug(props: Props & { wer: SpielerId }) {
   if (!turm) return null;
 
   if (!gestartet) {
-    const vorher = letzterFertiger(z);
     return (
       <View style={styles.block} testID="ct-bereit">
-        {vorher ? (
-          <Schrift gedaempft>
-            {t('chipturm.vorher', {
-              name: spielerMitId(spieler, vorher).name,
-              hoehe: t('chipturm.hoehe', { count: z.tuerme[vorher]?.hoehe ?? 0 }),
-            })}
-          </Schrift>
-        ) : null}
         <View style={styles.dran}>
           <Avatar wahl={s.avatar} groesse={56} />
           <Schrift art="titel" style={styles.flex}>
@@ -183,7 +151,6 @@ function Zug(props: Props & { wer: SpielerId }) {
       <Spielfeld
         turm={turm}
         laeuft={!pausiert}
-        rekord={rekordVon(z, spieler, wer)}
         onFallen={(versatz) => senden({ typ: 'chip', spieler: wer, versatz })}
       />
     </View>
@@ -208,13 +175,10 @@ type Rest = {
 function Spielfeld({
   turm,
   laeuft,
-  rekord,
   onFallen,
 }: {
   turm: Turm;
   laeuft: boolean;
-  /** Der bisher höchste Turm dieser Runde, als goldene Linie. */
-  rekord: { name: string; hoehe: number } | null;
   onFallen: (versatz: number) => void;
 }) {
   const { t } = useTranslation();
@@ -263,7 +227,6 @@ function Spielfeld({
   const ebeneZuUnten = (ebene: number) => BODEN + ebene * CHIP_HOEHE;
   const gleiterOben = OBEN;
   const gleiterUnten = feld.hoehe - OBEN - CHIP_HOEHE;
-  const rekordEbene = rekord ? rekord.hoehe - versteckt : -1;
 
   const fallenLassen = () => {
     const versatz = Math.round((lage.current.x - turm.mitte) * 10) / 10;
@@ -323,17 +286,6 @@ function Spielfeld({
                 },
               ]}
             />
-            {rekord && rekordEbene > 0 && rekordEbene <= sichtbar ? (
-              <View
-                style={[styles.rekord, { bottom: ebeneZuUnten(rekordEbene) }]}
-                pointerEvents="none"
-                testID="ct-rekord"
-              >
-                <Schrift art="klein" style={styles.rekordText}>
-                  {t('chipturm.rekord', { name: rekord.name, count: rekord.hoehe })}
-                </Schrift>
-              </View>
-            ) : null}
             {sichtbare.map((l, i) => {
               const index = versteckt + i;
               const chip = (
@@ -552,16 +504,6 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     backgroundColor: 'rgba(0,0,0,0.28)',
   },
-  rekord: {
-    position: 'absolute',
-    left: 14,
-    right: 14,
-    borderTopWidth: 2,
-    borderStyle: 'dashed',
-    borderColor: spieltisch.rekord,
-    alignItems: 'flex-end',
-  },
-  rekordText: { color: spieltisch.schrift, marginTop: -20 },
   perfekt: { position: 'absolute', left: 0, right: 0, alignItems: 'center' },
   perfektText: { color: spieltisch.schrift },
 });

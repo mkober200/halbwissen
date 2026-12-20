@@ -2,6 +2,7 @@
  * Erzeugt die Klänge der App rein rechnerisch (keine fremden Aufnahmen, keine Lizenzfragen):
  * assets/klaenge/chip.wav   – ein Chip landet auf einem anderen („klack“)
  * assets/klaenge/stapel.wav – mehrere Chips fallen schnell hintereinander auf einen Stapel
+ * assets/klaenge/trommel.wav – kurzer Trommelwirbel (1,5 s) mit Schlag am Ende
  * Aufruf: npm run klaenge
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -90,4 +91,40 @@ for (let i = 0; i < 10; i += 1) {
 }
 writeFileSync(join(ordner, 'stapel.wav'), alsWav(stapel));
 
-console.log('Klänge erzeugt: assets/klaenge/chip.wav, assets/klaenge/stapel.wav');
+/** Ein Schlag auf die kleine Trommel: Rauschen mit Teppich plus kurzer Kesselton. */
+function schlag(
+  ziel: Float32Array,
+  startS: number,
+  lautstaerke: number,
+  seed: number,
+  lang = 0.06,
+) {
+  const r = zufall(seed);
+  const start = Math.floor(startS * RATE);
+  const laenge = Math.floor((lang + 0.04) * RATE);
+  let tief = 0;
+  for (let i = 0; i < laenge && start + i < ziel.length; i += 1) {
+    const t = i / RATE;
+    const rauschen = r() * 2 - 1;
+    // Einfacher Hochpass, damit das Rauschen nach Snare-Teppich klingt und nicht nach Wind.
+    tief += 0.12 * (rauschen - tief);
+    const teppich = (rauschen - tief) * Math.exp(-t / lang);
+    const kessel = 0.6 * Math.sin(2 * Math.PI * 185 * t) * Math.exp(-t / 0.03);
+    ziel[start + i]! += (teppich * 0.9 + kessel) * lautstaerke;
+  }
+}
+
+// Trommelwirbel: Schläge alle 38 ms, leise anschwellend, am Ende ein kräftiger Schlag.
+const trommel = new Float32Array(Math.floor(1.75 * RATE));
+const rt = zufall(23);
+const WIRBEL_S = 1.35;
+for (let i = 0; i * 0.038 < WIRBEL_S; i += 1) {
+  const t = i * 0.038 + rt() * 0.004;
+  const anschwellen = 0.25 + 0.55 * (t / WIRBEL_S);
+  // Abwechselnd linke und rechte Hand, die eine etwas lauter.
+  schlag(trommel, t, anschwellen * (i % 2 === 0 ? 1 : 0.8), 300 + i, 0.05);
+}
+schlag(trommel, WIRBEL_S + 0.03, 1.6, 999, 0.22);
+writeFileSync(join(ordner, 'trommel.wav'), alsWav(trommel));
+
+console.log('Klänge erzeugt: chip.wav, stapel.wav, trommel.wav in assets/klaenge');

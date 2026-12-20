@@ -7,6 +7,7 @@ import { jokerTimer } from '@/engine/joker';
 import type { BasisAktion } from '@/engine/minispiel';
 import type { Spieler, SpielerId } from '@/engine/typen';
 import { Avatar } from '@/ui/Avatar';
+import { useKlang } from '@/ui/klang';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { useTheme } from '@/ui/theme';
@@ -99,13 +100,26 @@ export function Reihum({
   );
 }
 
-/** Kurze Spannungspause vor jeder Auflösung (SPEC 4.4: Trommelwirbel, 1–2 Sekunden). */
-export function Spannung({ children }: { children: ReactNode }) {
+/**
+ * Kurze Spannungspause (SPEC 4.4: Trommelwirbel, 1–2 Sekunden). Mit `trommel` ist der
+ * Trommelwirbel auch zu hören, z. B. vor dem Zwischenstand (DECISIONS.md).
+ */
+export function Spannung({
+  children,
+  trommel = false,
+}: {
+  children: ReactNode;
+  trommel?: boolean;
+}) {
   const { t } = useTranslation();
+  const klang = useKlang();
   const [fertig, setFertig] = useState(false);
   useEffect(() => {
+    if (trommel) klang('trommel');
     const zeit = setTimeout(() => setFertig(true), bewegung.spannungspause);
     return () => clearTimeout(zeit);
+    // Nur einmal beim Erscheinen.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   if (fertig) return <>{children}</>;
   return (

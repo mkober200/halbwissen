@@ -50,18 +50,12 @@ function paare(modus: Modus): Paar[] {
       hinten: markenChip.rot,
       art: 'grosserText',
     },
-    // Chipturm: Schrift und Rekordlinie auf dem Filz, der Holzrand auf dem Hintergrund.
+    // Chipturm: Schrift und Chips auf dem Filz, der Holzrand auf dem Hintergrund.
     {
       name: 'Schrift auf Spieltisch-Filz',
       vorne: spieltisch.schrift,
       hinten: spieltisch.filz,
       art: 'text',
-    },
-    {
-      name: 'Rekordlinie auf Filz',
-      vorne: spieltisch.rekord,
-      hinten: spieltisch.filz,
-      art: 'grafik',
     },
     {
       name: 'Chip-Einlagen auf Filz',

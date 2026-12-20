@@ -598,15 +598,12 @@
     "feld": "Spielfeld. Tippen lässt den Chip fallen.",
     "hoehe_one": "{{count}} Chip",
     "hoehe_other": "{{count}} Chips",
-    "vorher": "{{name}} hat {{hoehe}} gestapelt.",
     "daneben": "Daneben! Der Zug ist vorbei.",
     "hoechster": "Höchster Turm",
     "zweiter": "Zweiter",
     "gesetztAuf": "{{betrag}} auf {{name}}",
     "niemand": "Niemand hat einen Chip gestapelt.",
-    "perfekt": "Perfekt!",
-    "rekord_one": "{{name}}: 1 Chip",
-    "rekord_other": "{{name}}: {{count}} Chips"
+    "perfekt": "Perfekt!"
   },
   "joker": {
     "titel": "Eure Joker",

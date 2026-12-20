@@ -11,6 +11,7 @@ import { useEinstellung } from '../einstellungen/store';
 const DATEIEN = {
   chip: require('../../assets/klaenge/chip.wav') as number,
   stapel: require('../../assets/klaenge/stapel.wav') as number,
+  trommel: require('../../assets/klaenge/trommel.wav') as number,
 } as const;
 
 export type Klang = keyof typeof DATEIEN;

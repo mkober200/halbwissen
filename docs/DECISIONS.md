@@ -901,3 +901,9 @@ Format pro Eintrag:
   - Erste Klänge, rechnerisch erzeugt (`npm run klaenge`, keine fremden Aufnahmen): ein Klack, wenn ein Chip im Chipturm landet, und ein Stapel-Rattern, wenn ein Podiumsturm wächst. Dazu kommt der Schalter „Sound“ in die Einstellungen (Standard an). Der Stumm-Schalter des Handys gilt.
   - Farben des Tisches stehen als `spieltisch` in den Tokens und sind in der Kontrast-Prüfung.
 - **Begründung:** Wunsch des Nutzers: Der Chipturm soll viel besser aussehen, die Chips schöner, „vielleicht einen Sound“.
+
+## 2026-12-20 · Chipturm ohne Rekordlinie, Trommelwirbel vor dem Zwischenstand
+
+- **Betrifft:** „Chipturm sieht aus wie ein Spieltisch, erste Klänge“, „Chipturm: Ablauf, Wette und Sonderfälle“, SPEC 4.4 (Zwischenstand)
+- **Entscheidung:** Im Chipturm gibt es keine goldene Rekordlinie mehr und vor dem eigenen Zug keinen Hinweis „X hat N Chips gestapelt“. Wer vorn liegt, bleibt bis zur Auflösung eine Überraschung. Vor jedem Zwischenstand kommt eine Spannungspause von 1,5 Sekunden mit einem hörbaren Trommelwirbel (rechnerisch erzeugt, `npm run klaenge`), danach die Rangliste. Die 5 Sekunden bis zum automatischen Weiter laufen ab dann. Die Spannungspause vor jeder Auflösung bleibt ohne Klang.
+- **Begründung:** Wunsch des Nutzers.
