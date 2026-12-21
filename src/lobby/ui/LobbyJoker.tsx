@@ -35,6 +35,7 @@ const GRUND = {
   'joker-benutzt': 'joker.benutzt',
   'joker-nicht-hier': 'joker.nichtHier',
   'kein-ersatz': 'joker.keinErsatz',
+  'noch-nicht-alle': 'joker.nochNichtAlle',
   'schon-veto': 'joker.schonVeto',
 } as const;
 

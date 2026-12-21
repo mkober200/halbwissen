@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { zumStart } from '@/bildschirme/zumStart';
 import { bestaetigeLobbyEnde, useLobbyStore, verlasseLobby } from '@/lobby/store';
 import { GrosserBildschirm } from '@/lobby/ui/GrosserBildschirm';
+import { Fehlerfang } from '@/lobby/ui/Fehlerfang';
 import { LobbyPartie } from '@/lobby/ui/LobbyPartie';
 import { Warteraum } from '@/lobby/ui/Warteraum';
 import { Bildschirm } from '@/ui/Bildschirm';
@@ -67,12 +68,19 @@ export default function LobbyRaum() {
   }
 
   // Großer Bildschirm: Warteraum und Partie im Querformat, mit eigener Nachfrage beim Beenden.
-  if (gross) return <GrosserBildschirm sicht={sicht} onVerlassen={verlassen} />;
+  if (gross)
+    return (
+      <Fehlerfang>
+        <GrosserBildschirm sicht={sicht} onVerlassen={verlassen} />
+      </Fehlerfang>
+    );
 
   return (
     <>
       {sicht.partie ? (
-        <LobbyPartie sicht={sicht} onVerlassen={verlassen} />
+        <Fehlerfang>
+          <LobbyPartie sicht={sicht} onVerlassen={verlassen} />
+        </Fehlerfang>
       ) : (
         <Warteraum sicht={sicht} probe={probe} onVerlassen={() => setFrage(true)} />
       )}

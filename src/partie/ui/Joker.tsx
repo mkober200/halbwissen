@@ -78,7 +78,14 @@ export function JokerTor({
 }
 
 /** Was Joker sind und was jeder der vier kann. */
-export function JokerErklaerung({ onVerstanden }: { onVerstanden: () => void }) {
+export function JokerErklaerung({
+  onVerstanden,
+  wartetText,
+}: {
+  onVerstanden: () => void;
+  /** Lobby, Mitspieler: statt des Knopfs, auf wen sie warten. Der Host gibt das Ziehen frei. */
+  wartetText?: string;
+}) {
   const { t } = useTranslation();
   const { farben } = useTheme();
   const kurz = useKurzerBildschirm();
@@ -113,7 +120,13 @@ export function JokerErklaerung({ onVerstanden }: { onVerstanden: () => void }) 
           );
         })}
       </View>
-      <Knopf titel={t('joker.verstanden')} onPress={onVerstanden} testID="joker-verstanden" />
+      {wartetText !== undefined ? (
+        <Schrift gedaempft mittig accessibilityLiveRegion="polite" testID="joker-wartet">
+          {wartetText}
+        </Schrift>
+      ) : (
+        <Knopf titel={t('joker.verstanden')} onPress={onVerstanden} testID="joker-verstanden" />
+      )}
     </View>
   );
 }

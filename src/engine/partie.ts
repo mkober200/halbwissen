@@ -485,6 +485,17 @@ export function jokerSperre(z: PartieZustand, spieler: SpielerId): string | null
   const karte = z.joker.karten[spieler];
   if (!karte) return 'kein-joker';
   if (karte.benutzt) return 'joker-benutzt';
+  // Lobby: Eingesetzt wird erst, wenn alle gezogen haben. Sonst wechselt ein Veto das Spiel,
+  // während andere noch ihre Karte aufdecken (DECISIONS.md „Lobby: Joker erst nach Freigabe
+  // durch den Host“).
+  if (
+    z.modus === 'lobby' &&
+    nochZiehen(
+      z.joker,
+      z.spieler.map((s) => s.id),
+    ).length > 0
+  )
+    return 'noch-nicht-alle';
   const plan = aktuellerPlan(z)!;
   switch (karte.typ) {
     case 'antwortKlauen':
@@ -652,6 +663,9 @@ export function reducePartie(z: PartieZustand, aktion: PartieAktion): Ergebnis<P
     case 'jokerZiehen': {
       if (!z.joker.an) return fehler('joker-aus');
       if (z.phase === 'endstand' || z.phase === 'stechen') return fehler('falsche-phase');
+      // Lobby: Gezogen wird erst, wenn der Host die Joker vorgestellt hat (DECISIONS.md „Lobby:
+      // Joker erst nach Freigabe durch den Host“).
+      if (z.modus === 'lobby' && !z.joker.vorgestellt) return fehler('joker-nicht-freigegeben');
       if (
         !nochZiehen(
           z.joker,

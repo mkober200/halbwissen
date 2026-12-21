@@ -2370,3 +2370,14 @@ Format pro Eintrag:
 - **Betrifft:** Lobby-Warteraum, DECISIONS „Großer Bildschirm: Knopf ‚Auf Fernseher zeigen‘“
 - **Entscheidung:** Den Satz „Tipp: Spiegle dein Handy auf den Fernseher …“ im Warteraum sehen nur noch Zuschauer. Host und Mitspieler sehen ihn nicht, sie brauchen ihr Handy zum Spielen. Der große Bildschirm behält seinen Knopf „Auf Fernseher zeigen“.
 - **Begründung:** Wunsch des Nutzers (21.12.: „nimm, wenn man Spieler ist, den Tipp raus, … das gehört zu dem Zuschauer-Feed“).
+
+## 2026-12-21 · Lobby: Joker erst nach Freigabe durch den Host
+
+- **Betrifft:** Lobby, DECISIONS „Joker“, „Lobby: Der Host führt“, „Lobby: Ich bin bereit vor jeder Runde“
+- **Entscheidung:**
+  - Zu Beginn der Partie sehen alle die Joker-Erklärung. Nur der Host hat den Knopf „Joker ziehen“. Die anderen sehen darunter „Warten auf (Host)“. Tippt der Host, gehen alle Handys zugleich zu den vier verdeckten Karten. Die Engine lehnt in der Lobby jedes Ziehen vor der Freigabe ab.
+  - Muss der Host selbst nicht mehr ziehen (z. B. neuer Host mitten in der Partie), gibt sein Handy von selbst frei, damit niemand hängen bleibt.
+  - Einen Joker einsetzen geht in der Lobby erst, wenn alle gezogen haben. Vorher steht auf der Spielkarte „Dein Joker: … (geht, sobald alle gezogen haben)“. Wer offline ist und nie zieht, bekommt wie bisher bei Rundenstart die erste Karte; bis dahin sind die Joker in dieser Runde gesperrt.
+  - Stürzt die Anzeige im Raum ab, erscheint statt eines leeren schwarzen oder weißen Bildschirms „Hier hakt etwas“ mit „Neu anzeigen“ und der Fehlermeldung in kleiner Schrift.
+  - Ein-Handy-Modus bleibt unverändert.
+- **Begründung:** Meldung des Nutzers (21.12.2026): „wenn ich eine lobby erstellt habe und die joker gezogen worden sind kommt bei anderen black screen oder white screen und man kann die joker schon wählen bevor der host es freigibt“. Nachgestellt mit drei Browsern in der echten Lobby: Mitspieler konnten ziehen, die Spielkarte sehen und sogar ein Veto einsetzen, während der Host noch die Erklärung las. Ein Veto tauscht das Spiel und baut dabei bei allen den Rundenanfang neu auf. Den leeren Bildschirm konnten wir am Computer nicht nachstellen; der Absturz-Schutz zeigt künftig die Ursache.

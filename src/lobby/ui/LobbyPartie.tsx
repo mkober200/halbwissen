@@ -408,13 +408,26 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
   const [gelost, setGelost] = useState(plan.id === 'finale');
   const selbst = spielerMitId(partie.spieler, ich);
 
-  if (partie.joker.an && privat?.joker.ziehen && !erklaert) {
+  // Der Host gibt das Ziehen frei (DECISIONS.md „Lobby: Joker erst nach Freigabe durch den
+  // Host“): Er liest die Erklärung und tippt „Joker ziehen“. Bis dahin sehen die anderen dieselbe
+  // Erklärung und warten auf ihn; danach geht es bei allen zugleich zu den Karten. Muss der Host
+  // selbst nicht ziehen (neuer Host mitten in der Partie), gibt sein Handy von selbst frei.
+  const freigegeben = partie.joker.vorgestellt;
+  const hostMussZiehen = !!privat?.joker.ziehen;
+  useEffect(() => {
+    if (istHost && partie.joker.an && !freigegeben && !hostMussZiehen)
+      sendeLobby({ typ: 'jokerVorgestellt' });
+  }, [istHost, partie.joker.an, freigegeben, hostMussZiehen]);
+
+  if (partie.joker.an && privat?.joker.ziehen && (istHost ? !erklaert : !freigegeben)) {
+    const host = raum.mitglieder.find((m) => m.id === raum.hostId);
     return (
       <JokerErklaerung
         onVerstanden={() => {
           setErklaert(true);
-          if (istHost && !partie.joker.vorgestellt) sendeLobby({ typ: 'jokerVorgestellt' });
+          if (istHost && !freigegeben) sendeLobby({ typ: 'jokerVorgestellt' });
         }}
+        wartetText={istHost ? undefined : t('lobby.wartenAuf', { namen: host?.name ?? '' })}
       />
     );
   }

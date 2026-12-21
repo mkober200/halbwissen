@@ -112,6 +112,8 @@ export class ProbeSpieler {
     if (!partie || !privat || partie.pausiert) return null;
     const warte = 2_000 + this.ganz(4_000);
     if (partie.phase === 'spielkarte' && privat.joker.ziehen) {
+      // Gezogen wird erst, wenn der Host die Joker freigegeben hat.
+      if (!partie.joker.vorgestellt) return null;
       return {
         schluessel: 'joker-ziehen',
         nachMs: warte,

@@ -254,7 +254,7 @@ export function waehleAktion(
         z.spieler.map((s) => s.id),
       )[0];
       if (!z.joker.vorgestellt && wurf < 0.6) return { typ: 'jokerVorgestellt' };
-      if (ziehen && wurf < 0.6)
+      if (ziehen && wurf < 0.6 && (z.modus !== 'lobby' || z.joker.vorgestellt))
         return { typ: 'jokerZiehen', spieler: ziehen, index: zufall.ganz(5) };
       if (wurf < 0.35) {
         const spieler = zufall.waehle(z.spieler).id;

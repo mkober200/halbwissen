@@ -63,6 +63,15 @@ function mitKarte(z: PartieZustand, typ: JokerTyp, id = 's1'): PartieZustand {
   };
 }
 
+/** Lobby nach der Freigabe durch den Host; diese Spieler haben schon gezogen. */
+function lobbyGezogen(gezogen: string[]): PartieZustand {
+  return tu(
+    partie(4, 'kurz', 1, 'lobby'),
+    { typ: 'jokerVorgestellt' },
+    ...gezogen.map((id): PartieAktion => ({ typ: 'jokerZiehen', spieler: id, index: 0 })),
+  );
+}
+
 /** Setzt das Spiel der aktuellen Runde fest (mit Inhalt aus der Reserve oder dem Plan). */
 function mitSpiel(z: PartieZustand, id: SpielId): PartieZustand {
   const alle = [...z.plan, ...z.reserve];
@@ -139,6 +148,51 @@ describe('Joker austeilen (SPEC 8)', () => {
     expect(z.joker.karten['neu']).toBeUndefined();
     const danach = tu(z, { typ: 'losGehts' });
     expect(danach.joker.karten['neu']).toMatchObject({ benutzt: false });
+  });
+});
+
+describe('Lobby: Joker erst nach Freigabe durch den Host (DECISIONS.md)', () => {
+  const ids = ['s1', 's2', 's3', 's4'];
+
+  it('lässt erst ziehen, wenn der Host die Joker vorgestellt hat', () => {
+    const z = partie(4, 'kurz', 1, 'lobby');
+    expect(reducePartie(z, { typ: 'jokerZiehen', spieler: 's2', index: 0 })).toEqual({
+      ok: false,
+      grund: 'joker-nicht-freigegeben',
+    });
+    const frei = tu(z, { typ: 'jokerVorgestellt' });
+    expect(
+      tu(frei, { typ: 'jokerZiehen', spieler: 's2', index: 0 }).joker.karten['s2'],
+    ).toBeDefined();
+  });
+
+  it('lässt im Ein-Handy-Modus wie bisher sofort ziehen', () => {
+    const z = partie();
+    expect(reducePartie(z, { typ: 'jokerZiehen', spieler: 's2', index: 0 }).ok).toBe(true);
+  });
+
+  it('lässt erst einsetzen, wenn alle gezogen haben', () => {
+    let z = tu(partie(4, 'kurz', 1, 'lobby'), { typ: 'jokerVorgestellt' });
+    z = mitSpiel(z, 'schaetzWette');
+    for (const id of ids.slice(0, 3)) z = tu(z, { typ: 'jokerZiehen', spieler: id, index: 0 });
+    z = mitKarte(z, 'doppelterEinsatz');
+    expect(jokerSperre(z, 's1')).toBe('noch-nicht-alle');
+    expect(reducePartie(z, { typ: 'joker', spieler: 's1' })).toEqual({
+      ok: false,
+      grund: 'noch-nicht-alle',
+    });
+    z = tu(z, { typ: 'jokerZiehen', spieler: 's4', index: 0 });
+    expect(jokerSperre(z, 's1')).toBeNull();
+    expect(tu(z, { typ: 'joker', spieler: 's1' }).joker.runde).toHaveLength(1);
+  });
+
+  it('zeigt einen schon benutzten Joker weiter als benutzt', () => {
+    let z = tu(partie(4, 'kurz', 1, 'lobby'), { typ: 'jokerVorgestellt' });
+    z = {
+      ...z,
+      joker: { ...z.joker, karten: { s1: { typ: 'doppelterEinsatz', benutzt: true } } },
+    };
+    expect(jokerSperre(z, 's1')).toBe('joker-benutzt');
   });
 });
 
@@ -454,7 +508,7 @@ describe('Sichtbarkeit (SPEC 8)', () => {
   });
 
   it('verdeckt in der Lobby unbenutzte Karten und zeigt eingesetzte', () => {
-    let z = mitKarte(partie(4, 'kurz', 1, 'lobby'), 'doppelterEinsatz');
+    let z = mitKarte(lobbyGezogen(['s3', 's4']), 'doppelterEinsatz');
     z = tu(z, { typ: 'jokerZiehen', spieler: 's2', index: 0 }, { typ: 'joker', spieler: 's1' });
     const karten = oeffentlicherZustand(z).joker.karten;
     expect(oeffentlicherZustand(z).joker.haende).toEqual({});
@@ -464,11 +518,11 @@ describe('Sichtbarkeit (SPEC 8)', () => {
   });
 
   it('verrät in der Lobby bis zum Zwischenstand nicht, gegen wen ein Joker geht', () => {
-    let z = mitSpiel(mitKarte(partie(4, 'kurz', 1, 'lobby'), 'zeitHalbieren'), 'schaetzWette');
+    let z = mitSpiel(mitKarte(lobbyGezogen(['s2', 's3', 's4']), 'zeitHalbieren'), 'schaetzWette');
     z = tu(z, { typ: 'joker', spieler: 's1', ziel: 's2' });
     const vorher = oeffentlicherZustand(z).joker;
     expect(vorher.runde).toEqual([{ typ: 'zeitHalbieren', spieler: 's1' }]);
-    expect(JSON.stringify(vorher)).not.toContain('s2');
+    expect(JSON.stringify(vorher.runde)).not.toContain('s2');
     const nachher = oeffentlicherZustand({ ...z, phase: 'zwischenstand' }).joker;
     expect(nachher.runde).toEqual([{ typ: 'zeitHalbieren', spieler: 's1', ziel: 's2' }]);
     expect(nachher.karten['s1']).toEqual({ typ: 'zeitHalbieren', benutzt: true });
