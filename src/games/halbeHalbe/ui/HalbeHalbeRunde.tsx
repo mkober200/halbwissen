@@ -72,6 +72,31 @@ export function HalbeHalbeRunde(props: Props) {
   return null;
 }
 
+/** Alle Gruppen mit Topf, die eigene hervorgehoben; auch für die Lobby-Ansicht der Wartenden. */
+export function GruppenListe({
+  offen,
+  spieler,
+  ich,
+}: {
+  offen: ReturnType<typeof ansicht>;
+  spieler: Props['spieler'];
+  ich: SpielerId | null;
+}) {
+  return (
+    <View style={styles.gruppen} testID="hh-gruppen">
+      {offen.gruppen.map((g) => (
+        <Gruppe
+          key={g.spieler.join('-')}
+          spieler={spieler}
+          ids={g.spieler}
+          betrag={g.topf}
+          hervor={ich !== null && g.spieler.includes(ich)}
+        />
+      ))}
+    </View>
+  );
+}
+
 /** Eine Gruppe als Karte: Namen und Topf. */
 function Gruppe({
   spieler,
@@ -144,17 +169,7 @@ function Verhandeln(props: Props & { warten?: boolean }) {
       <Schrift art="klein" gedaempft mittig>
         {t('halbeHalbe.regel')}
       </Schrift>
-      <View style={styles.gruppen} testID="hh-gruppen">
-        {offen.gruppen.map((g) => (
-          <Gruppe
-            key={g.spieler.join('-')}
-            spieler={spieler}
-            ids={g.spieler}
-            betrag={g.topf}
-            hervor={ich !== null && g.spieler.includes(ich)}
-          />
-        ))}
-      </View>
+      <GruppenListe offen={offen} spieler={spieler} ich={ich} />
       {!warten && (!lobby || lobby.istHost) ? (
         <Knopf
           titel={t('halbeHalbe.fertigVerhandelt')}

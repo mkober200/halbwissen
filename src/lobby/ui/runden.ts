@@ -14,6 +14,7 @@ import { ExotRunde } from '@/games/exot/ui/ExotRunde';
 import { FachgebietRunde } from '@/games/fachgebiet/ui/FachgebietRunde';
 import { GlaubstDuMirRunde } from '@/games/glaubstDuMir/ui/GlaubstDuMirRunde';
 import { IchTrauRunde } from '@/games/ichTrauMirDasZu/ui/IchTrauRunde';
+import { HalbeHalbeRunde } from '@/games/halbeHalbe/ui/HalbeHalbeRunde';
 import { HandAufsHerzRunde } from '@/games/handAufsHerz/ui/HandAufsHerzRunde';
 import { HoeherOderTieferRunde } from '@/games/hoeherOderTiefer/ui/HoeherOderTieferRunde';
 import { KennstDuMichRunde } from '@/games/kennstDuMich/ui/KennstDuMichRunde';
@@ -30,6 +31,7 @@ import type { LobbyEintrag } from './LobbySpiel';
 import { EinerMeinungWartet } from './spiele/EinerMeinungWartet';
 import { EmojiWartet } from './spiele/EmojiWartet';
 import { FuenfHinweiseWartet } from './spiele/FuenfHinweiseWartet';
+import { HalbeHalbeWartet } from './spiele/HalbeHalbeWartet';
 import { IchTrauWartet } from './spiele/IchTrauWartet';
 import { ErfundenWartet } from './spiele/ErfundenWartet';
 import { ExotWartet } from './spiele/ExotWartet';
@@ -67,4 +69,5 @@ export const LOBBY_RUNDEN: Partial<Record<SpielId, LobbyEintrag>> = {
   fuenfHinweise: eintrag(FuenfHinweiseRunde, { Wartet: FuenfHinweiseWartet }),
   // Beim Liefern tippt man viele Antworten schnell nacheinander: nicht auf den Host warten.
   ichTrauMirDasZu: eintrag(IchTrauRunde, { Wartet: IchTrauWartet, fliessend: true }),
+  halbeHalbe: eintrag(HalbeHalbeRunde, { Wartet: HalbeHalbeWartet }),
 };

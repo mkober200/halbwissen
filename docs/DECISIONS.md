@@ -2070,3 +2070,13 @@ Format pro Eintrag:
     - Chips: Dein Anteil aus allen drei Töpfen minus das, was du gegeben hast. Geht der Anteil nicht auf, wird er auf die nächste Zehnerzahl aufgerundet.
   - Die Anleitung nennt jetzt alle 26 Minispiele in ihren Säulen (Wissen 9, Bluff 4, Soziales 5, Skill 8); zu dritt bleiben 22 Spiele. Ein Test prüft, dass das mit neuen Spielen stimmt.
 - **Begründung:** Vom Nutzer am 21.12.2026 ausgewählt und mit „Ja, so bauen“ freigegeben. Seine Änderung vom selben Tag: Regler bis 300 wie beim Wetten statt 0/40/80, Topf ×2 statt ×1,5, aufrunden, „weil es ja alle die selben Chancen auf Chips haben“. Er wollte den Topf ausdrücklich nicht abschwächen.
+
+## 2026-12-21 · Halbe-halbe in der Lobby
+
+- **Betrifft:** ergänzt „Halbe-halbe: Ablauf und Sonderfälle“ und „Lobby: alle Spiele auf dem eigenen Handy“
+- **Entscheidung:** Halbe-halbe wird auch in der Lobby ausgelost.
+  - **Verhandeln:** Alle sehen auf ihrem Handy die Gruppen und Töpfe, die eigene Gruppe hervorgehoben. Die 45 Sekunden laufen beim Host; „Fertig verhandelt“ hat nur der Host.
+  - **Fordern:** Alle fordern gleichzeitig am eigenen Handy (30 Sekunden). Läuft die Zeit ab, fordert man 0; das kann jeder nur für sich selbst auslösen.
+  - **Danach:** Man sieht die Gruppen, die eigene Forderung und wer noch fordert. Fremde Forderungen bleiben bis zur Auflösung beim Host.
+  - Runden, Töpfe, Chips und Auflösung wie am einen Handy.
+- **Begründung:** Der Nutzer will alle neuen Spiele sofort in der Lobby (20.12.2026).

@@ -145,4 +145,19 @@ describe('Halbe-halbe: Ablauf', () => {
     expect(JSON.stringify(spiel.lokal!(z, b))).not.toContain('110');
     expect(JSON.stringify(spiel.lokal!(z, a))).toContain('110');
   });
+
+  it('Lobby: Die öffentliche Sicht sagt, wer noch fordert, ohne Beträge', () => {
+    let z = neu(4, 'lobby');
+    expect(ansicht(z).offen).toEqual([]);
+    z = tu(z, { typ: 'weiter' }).zustand;
+    const [a, ...rest] = spiel.schritt(z).offen as [string, ...string[]];
+    z = tu(z, { typ: 'fordern', spieler: a, betrag: 110 }).zustand;
+    expect(ansicht(z).offen).toEqual(rest);
+    expect(JSON.stringify(ansicht(z))).not.toContain('110');
+    // Niemand darf die Zeit eines anderen ablaufen lassen, nur die eigene.
+    expect(spiel.reduce(z, { typ: 'zeitAbgelaufen', spieler: a }, k4).ok).toBe(false);
+    expect(tu(z, { typ: 'zeitAbgelaufen', spieler: rest[0]! }).zustand.forderungen[rest[0]!]).toBe(
+      0,
+    );
+  });
 });

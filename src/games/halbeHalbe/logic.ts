@@ -132,6 +132,8 @@ export function ansicht(z: HalbeHalbeZustand) {
       topf: topf(g),
       ...(aufgeloest ? werteGruppe(g, z.forderungen) : {}),
     })),
+    /** Wer noch fordern muss (Lobby: alle anderen warten). */
+    offen: halbeHalbe.schritt(z).offen,
     gefordert: Object.keys(z.forderungen),
     betraege: aufgeloest ? z.forderungen : ({} as Record<SpielerId, number>),
     verlauf: z.verlauf,

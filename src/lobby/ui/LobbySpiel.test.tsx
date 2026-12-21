@@ -25,6 +25,12 @@ import {
   type FuenfHinweiseZustand,
 } from '@/games/fuenfHinweise/logic';
 import { FuenfHinweiseRunde } from '@/games/fuenfHinweise/ui/FuenfHinweiseRunde';
+import {
+  ansicht as halbeAnsicht,
+  halbeHalbe,
+  type HalbeHalbeZustand,
+} from '@/games/halbeHalbe/logic';
+import { HalbeHalbeRunde } from '@/games/halbeHalbe/ui/HalbeHalbeRunde';
 import type { Thema } from '@/games/ichTrauMirDasZu/inhalt';
 import {
   ansicht as ichTrauAnsicht,
@@ -63,6 +69,7 @@ import { WeiterKontext } from '@/partie/ui/WeiterKontext';
 import { EinerMeinungWartet } from './spiele/EinerMeinungWartet';
 import { EmojiWartet } from './spiele/EmojiWartet';
 import { FuenfHinweiseWartet } from './spiele/FuenfHinweiseWartet';
+import { HalbeHalbeWartet } from './spiele/HalbeHalbeWartet';
 import { IchTrauWartet } from './spiele/IchTrauWartet';
 import { LOBBY_RUNDEN } from './runden';
 import { ErfundenWartet } from './spiele/ErfundenWartet';
@@ -1120,5 +1127,59 @@ describe('Ich trau mir das zu auf dem eigenen Handy (DECISIONS.md „Ich trau mi
     expect(screen.getByText(/Du entscheidest/)).toBeOnTheScreen();
     await fireEvent(screen.getByTestId('itm-zaehlt'), 'pressIn');
     expect(host.senden).toHaveBeenCalledWith({ typ: 'urteil', zaehlt: true });
+  });
+});
+
+describe('Halbe-halbe auf dem eigenen Handy (DECISIONS.md „Halbe-halbe in der Lobby“)', () => {
+  const start = () => halbeHalbe.start(START, [], new Zufall(2));
+  const tu = (z: HalbeHalbeZustand, aktion: Parameters<typeof halbeHalbe.reduce>[1]) => {
+    const neu = halbeHalbe.reduce(z, aktion, KONTEXT);
+    if (!neu.ok) throw new Error(neu.grund);
+    return neu.wert.zustand;
+  };
+
+  it('ist eingetragen', () => {
+    expect(LOBBY_RUNDEN.halbeHalbe?.Wartet).toBe(HalbeHalbeWartet);
+  });
+
+  it('beim Verhandeln sehen alle die Gruppen; nur der Host beendet es früher', async () => {
+    const fuerAlle = halbeHalbe.lokal!(start(), null);
+    const gast = await zeige(HalbeHalbeRunde, fuerAlle, 'b');
+    expect(screen.getByTestId('hh-gruppen')).toHaveTextContent(/Spieler B/);
+    expect(screen.queryByTestId('hh-verhandelt')).toBeNull();
+    await vor(50_000);
+    expect(gast.senden).not.toHaveBeenCalled();
+    await screen.unmount();
+    const host = await zeige(HalbeHalbeRunde, fuerAlle, 'a', { istHost: true });
+    await fireEvent(screen.getByTestId('hh-verhandelt'), 'pressIn');
+    expect(host.senden).toHaveBeenCalledWith({ typ: 'verhandelt' });
+  });
+
+  it('jeder fordert am eigenen Handy; danach sieht er nur die eigene Forderung', async () => {
+    let z = tu(start(), { typ: 'weiter' });
+    const { senden } = await zeige(HalbeHalbeRunde, halbeHalbe.lokal!(z, 'c'), 'c');
+    await fireEvent(screen.getByTestId('hh-fordern'), 'pressIn');
+    expect(senden).toHaveBeenCalledWith({ typ: 'fordern', spieler: 'c', betrag: 60 });
+    await screen.unmount();
+    z = tu(z, { typ: 'fordern', spieler: 'c', betrag: 80 });
+    z = tu(z, { typ: 'fordern', spieler: 'a', betrag: 110 });
+    await render(
+      <HalbeHalbeWartet
+        ansicht={halbeAnsicht(z)}
+        zustand={halbeHalbe.lokal!(z, 'c')}
+        ich="c"
+        spieler={SPIELER}
+      />,
+    );
+    expect(screen.getByTestId('hh-eigene')).toHaveTextContent('Du forderst 80 von 120.');
+    expect(screen.queryByText(/110/)).toBeNull();
+    expect(screen.getByTestId('hh-timer')).toBeOnTheScreen();
+    await screen.unmount();
+    // Zuschauer sehen nur die Gruppen.
+    await render(
+      <HalbeHalbeWartet ansicht={halbeAnsicht(z)} zustand={null} ich="x" spieler={SPIELER} />,
+    );
+    expect(screen.queryByTestId('hh-eigene')).toBeNull();
+    expect(screen.getByTestId('hh-gruppen')).toBeOnTheScreen();
   });
 });

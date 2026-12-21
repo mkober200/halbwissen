@@ -1515,6 +1515,7 @@
     "oben": "Runde {{nummer}} von {{anzahl}}",
     "verhandelt": "Verhandelt!",
     "warten": "Die anderen fordern noch",
+    "lobbyEigene": "Du forderst {{betrag}} von {{topf}}.",
     "regel": "Passt alles in den Topf, bekommt jeder seine Forderung. Sonst bekommt die Gruppe nichts.",
     "topf": "{{betrag}} im Topf",
     "fertigVerhandelt": "Fertig verhandelt",
