@@ -83,6 +83,16 @@ export function testInhalte(): InhaltsQuelle {
         } as MitId);
       } else if (wofuer === 'emojiRaetsel') {
         liste.push({ id, emojis: '🦁👑', loesung: 'Ein Testrätsel', art: 'film' } as MitId);
+      } else if (wofuer === 'exot') {
+        liste.push({
+          id,
+          thema: 'Testding',
+          buchstabe: 'B',
+          antworten: Array.from({ length: 15 }, (_, i) => ({
+            antwort: `B${'abcdefghijklmno'[i]}ding`,
+            aliase: [],
+          })),
+        } as MitId);
       } else if (wofuer === 'topZehn') {
         liste.push({
           id,

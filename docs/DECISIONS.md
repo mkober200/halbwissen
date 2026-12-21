@@ -1695,3 +1695,22 @@ Format pro Eintrag:
   - Wie bisher: „Weiter“ nach Auflösungen tippt nur der Host, der Zwischenstand geht nach 5 Sekunden beim Host von selbst weiter, Fristen und Countdowns laufen beim Host. Animationen (Trommelwirbel, Auflösung, Zwischenstand) starten auf jedem Handy mit dem neuen Stand des Hosts, also gleichzeitig bis auf die Laufzeit der Nachricht.
   - Eigenes bleibt eigen: Joker ziehen, die eigene Eingabe, Musik an oder aus.
 - **Begründung:** Wunsch des Nutzers (21.12.2026): „Der Host sollte alles bestimmen und die anderen werden geführt und bekommen automatisch die Animationen, sodass alles synchron ist vom Host ausgehend.“
+
+## 2026-12-21 · Exot: Ablauf und Sonderfälle
+
+- **Betrifft:** SPEC 6.5 „Exot“, 17.4 „Inhalt“, 17.6 „Antworten prüfen“, ergänzt „Weitere Minispiele werden vorgezogen“ und „Ein Handy: kürzere Spiele“
+- **Entscheidung:** Exot kommt schon in Phase 2 dazu.
+  - **Ein Handy:** Das Handy geht verdeckt reihum (Weitergabe-Bildschirm wie bei anderen geheimen Eingaben). Oben stehen „Aufgabe 1 von 3“, das Thema und groß der Anfangsbuchstabe, darunter das Eingabefeld mit „Weiß nichts“ und „Abgeben“. 20 s pro Spieler. Ab 6 Spielern gibt es am einen Handy 2 statt 3 Aufgaben, damit das Spiel nicht zu lange dauert (wie bei Fachgebiet). In der Lobby bleiben es 3.
+  - **Erkennen:** Erst genau (Antwort oder Alias nach SPEC 17.6 normalisiert, ein englisches „The“ am Anfang fällt weg), dann mit Tippfehler-Toleranz die nächste Antwort der Liste. Steht die Antwort nicht in der Liste und beginnt nicht mit dem Buchstaben, zählt sie sofort nicht (Ä zählt als A, Ö als O, Ü als U). Zwei gleiche Antworten außerhalb der Liste (auch mit kleinem Tippfehler) gelten als eine.
+  - **Prüfrunde am einen Handy:** Für jede Antwort, die nicht in der Liste steht, fragt die App „Zählt das?“ und zeigt, wer sie geschrieben hat. Die Runde entscheidet zusammen, einer tippt „Zählt“ oder „Zählt nicht“ (15 s). Ohne Entscheidung zählt sie, wie der Gleichstand in der SPEC. Eine echte Abstimmung ohne den Autor (SPEC 6.5 Schritt 4) kommt mit der Lobby-Ansicht.
+  - **Aufdecken:** Jeder Spieler mit seiner Antwort und „hatte sonst keiner“, „hatten mehrere“, „zählt nicht“, „falscher Buchstabe“ oder „keine Antwort“. Darunter bis zu 6 weitere richtige Antworten aus der Liste, die niemand hatte.
+  - **Chips:** Richtig und einzigartig +100 pro Aufgabe (`EXOT` in `src/engine/scoring.ts`), also höchstens 300. Doppelt oder falsch 0. Keine Wette, wie in der SPEC.
+  - **Lobby:** kommt mit der Lobby-Ansicht (Lobby-Thread). Bis dahin wird das Spiel in der Lobby nicht ausgelost.
+  - **Inhalt:** 160 Aufgaben (`ex-000001` bis `ex-000160`), je ein Thema mit Anfangsbuchstabe und einer Antwortliste mit 15 bis 65 Antworten (Feld `thema`, `buchstabe`, `antworten` mit `aliase`). 69 Familie, 91 Standard; Familie-Themen eher alltagsnah (Tier, Vorname, Beruf, Kleidungsstück), Standard eher Wissen (Hauptstadt, Fluss, Komponist, Automarke). Personen zählen mit dem Nachnamen, der volle Name steht als Alias. Jeder Alias muss ein Wort mit dem Buchstaben enthalten, sonst könnte er nie zählen (Schema). Geschrieben von zwei Helfern, geprüft von zwei getrennten Helfern; alle Funde eingearbeitet (falsche Aliase gestrichen, zweifelhafte Antworten gestrichen, viele häufig getippte Antworten ergänzt, ein Film-Eintrag auf Standard). Kosovo steht nicht in der Länderliste, wie bei Umrisse & Flaggen.
+  - **Ehrungen:** Jeder einzigartige Treffer zählt für „Lexikon“.
+  - „Zeit halbieren“ und „Antwort klauen“ gehen hier nicht.
+  - Spielkarte „Exot“:
+    - Prinzip: Finde eine richtige Antwort, die sonst keiner hat.
+    - 1. Thema und Anfangsbuchstabe erscheinen, z. B. „Tier mit K“. 2. Schreib geheim eine Antwort (20 Sekunden). Das Handy geht verdeckt reihum. 3. Alle Antworten werden aufgedeckt. Was nicht in der Liste steht, entscheidet ihr zusammen.
+    - Chips: Richtig und einzigartig +100. Doppelte oder falsche Antworten 0.
+- **Begründung:** Wunsch des Nutzers, die fehlenden Spiele zu bauen. Die SPEC legt Ablauf und Chips fest; offen waren die Prüfrunde am einen Handy, wie Tippfehler und der Anfangsbuchstabe zählen und die Länge bei vielen Spielern.

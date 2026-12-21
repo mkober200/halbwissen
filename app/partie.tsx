@@ -37,6 +37,8 @@ import type { EmojiRaetselZustand } from '@/games/emojiRaetsel/logic';
 import { EmojiRaetselRunde } from '@/games/emojiRaetsel/ui/EmojiRaetselRunde';
 import type { TopZehnZustand } from '@/games/topZehn/logic';
 import { TopZehnRunde } from '@/games/topZehn/ui/TopZehnRunde';
+import type { ExotZustand } from '@/games/exot/logic';
+import { ExotRunde } from '@/games/exot/ui/ExotRunde';
 import type { UmrisseFlaggenZustand } from '@/games/umrisseFlaggen/logic';
 import { UmrisseFlaggenRunde } from '@/games/umrisseFlaggen/ui/UmrisseFlaggenRunde';
 import type { SummenZustand } from '@/games/summen/logic';
@@ -249,6 +251,8 @@ function Inhalt({ zustand: z, weiter }: { zustand: PartieZustand; weiter: () => 
           );
         case 'topZehn':
           return <TopZehnRunde {...basis} zustand={runde.zustand as TopZehnZustand} />;
+        case 'exot':
+          return <ExotRunde {...basis} zustand={runde.zustand as ExotZustand} />;
         case 'finale':
           return <FinaleRunde {...basis} zustand={runde.zustand as FinaleZustand} />;
       }

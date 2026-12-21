@@ -12,6 +12,7 @@ import { fragenProSpieler } from '../games/fachgebiet/logic';
 import { sprecherAnzahl } from '../games/glaubstDuMir/logic';
 import { durchgaenge } from '../games/innereUhr/logic';
 import { personenAnzahl } from '../games/kennstDuMich/logic';
+import { aufgabenAnzahl } from '../games/exot/logic';
 import { fragenAnzahl as schaetzFragen } from '../games/schaetzWette/logic';
 import { summerAnzahl } from '../games/summen/logic';
 import { fragenAnzahl as werVonUnsFragen } from '../games/werVonUns/logic';
@@ -95,6 +96,9 @@ const SCHAETZUNG: Record<SpielId, Schaetzung> = {
         ((UMRISSE_FLAGGEN.lobbyMs * 0.8 + UMRISSE_FLAGGEN.lobbyLoesungMs) / 1000),
   // Reihum, bis alle raus sind: grob 6 Treffer und jeder einmal raus, je 12 s.
   topZehn: (n) => (6 + n) * 12 + AUFLOESUNG,
+  // Pro Aufgabe: alle schreiben (am einen Handy reihum), dann aufdecken und ggf. prüfen.
+  exot: (n, m) =>
+    aufgabenAnzahl(n, m) * ((m === 'einHandy' ? n * (WEITERGEBEN + 12) : 20) + 30) + AUFLOESUNG,
 };
 
 /** Geschätzte Dauer eines Minispiels in Sekunden. */

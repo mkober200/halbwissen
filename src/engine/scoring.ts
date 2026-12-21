@@ -301,3 +301,16 @@ export const TOP_ZEHN = {
   /** Zeit für „Zählt das?“ bei einer unsicheren Eingabe. */
   pruefenMs: 15_000,
 } as const;
+
+/** Exot (SPEC 6.5, DECISIONS.md „Exot: Ablauf und Sonderfälle“). */
+export const EXOT = {
+  /** Richtige Antwort, die sonst keiner hat. */
+  einzigartig: 100,
+  /** Aufgaben pro Auftritt; im Ein-Handy-Modus ab 6 Spielern weniger (DECISIONS „Ein Handy: kürzere Spiele“). */
+  aufgaben: 3,
+  aufgabenViele: 2,
+  /** Zeit zum geheimen Aufschreiben (SPEC 4.7: kurzer Freitext). */
+  schreibenMs: 20_000,
+  /** Zeit für „Zählt das?“ bei einer Antwort, die nicht in der Liste steht. */
+  pruefenMs: 15_000,
+} as const;

@@ -17,6 +17,7 @@ import { wundertuete } from './wundertuete/logic';
 import { ruhigeHand } from './ruhigeHand/logic';
 import { emojiRaetsel } from './emojiRaetsel/logic';
 import { topZehn } from './topZehn/logic';
+import { exot } from './exot/logic';
 import { umrisseFlaggen } from './umrisseFlaggen/logic';
 import { summen } from './summen/logic';
 import { zeitstrahl } from './zeitstrahl/logic';
@@ -44,6 +45,7 @@ export const MINISPIELE: Readonly<Record<SpielId, BeliebigesMinispiel>> = {
   emojiRaetsel,
   umrisseFlaggen,
   topZehn,
+  exot,
 };
 
 export const SPIEL_IDS = Object.keys(MINISPIELE) as SpielId[];

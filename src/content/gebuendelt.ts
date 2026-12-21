@@ -25,6 +25,8 @@ import zeitstrahl002 from '../../content/zeitstrahl/paket-002.json';
 import summen001 from '../../content/summen/paket-001.json';
 import emojiRaetsel001 from '../../content/emojiRaetsel/paket-001.json';
 import topZehn001 from '../../content/topZehn/paket-001.json';
+import exot001 from '../../content/exot/paket-001.json';
+import exot002 from '../../content/exot/paket-002.json';
 import umrisseFlaggen001 from '../../content/umrisseFlaggen/paket-001.json';
 import { type InhaltsSpiel, SPIEL_SCHEMAS } from './registry';
 import type { Pools } from './ziehen';
@@ -54,6 +56,8 @@ export const GEBUENDELTE_DATEIEN: Readonly<Record<string, unknown>> = {
   'emojiRaetsel/paket-001.json': emojiRaetsel001,
   'umrisseFlaggen/paket-001.json': umrisseFlaggen001,
   'topZehn/paket-001.json': topZehn001,
+  'exot/paket-001.json': exot001,
+  'exot/paket-002.json': exot002,
 };
 
 /**

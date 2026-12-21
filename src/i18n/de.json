@@ -364,6 +364,14 @@
       "lobby": {
         "schritt1": "Die Liste wird angesagt. Alle sehen sie auf dem eigenen Handy."
       }
+    },
+    "exot": {
+      "name": "Exot",
+      "prinzip": "Finde eine richtige Antwort, die sonst keiner hat.",
+      "schritt1": "Thema und Anfangsbuchstabe erscheinen, z. B. „Tier mit K“.",
+      "schritt2": "Schreib geheim eine Antwort (20 Sekunden). Das Handy geht verdeckt reihum.",
+      "schritt3": "Alle Antworten werden aufgedeckt. Was nicht in der Liste steht, entscheidet ihr zusammen.",
+      "chips": "Richtig und einzigartig +100. Doppelte oder falsche Antworten 0."
     }
   },
   "avatar": {
@@ -1200,5 +1208,28 @@
     "treffer_one": "{{count}} Treffer",
     "treffer_other": "{{count}} Treffer",
     "keinTreffer": "kein Treffer"
+  },
+  "exot": {
+    "aufgabe": "Aufgabe {{nummer}} von {{anzahl}}",
+    "buchstabeA11y": "Anfangsbuchstabe {{buchstabe}}",
+    "hinweis": "Je seltener, desto besser: Nur wer als Einziger eine richtige Antwort hat, bekommt Chips.",
+    "eingabe": "Deine Antwort mit {{buchstabe}}",
+    "nichts": "Weiß nichts",
+    "abgeben": "Abgeben",
+    "pruefenOben": "{{thema}} mit {{buchstabe}}",
+    "zaehltDas": "Zählt das?",
+    "nichtInListe": "Steht nicht in unserer Liste. Geschrieben von: {{namen}}",
+    "pruefenHinweis": "Entscheidet zusammen. Ohne Entscheidung zählt es.",
+    "zaehlt": "Zählt",
+    "zaehltNicht": "Zählt nicht",
+    "ergebnis": "{{thema}} mit {{buchstabe}}",
+    "ausgang": {
+      "einzigartig": "„{{antwort}}“ – hatte sonst keiner",
+      "doppelt": "„{{antwort}}“ – hatten mehrere",
+      "falsch": "„{{antwort}}“ – zählt nicht",
+      "buchstabe": "„{{antwort}}“ – falscher Buchstabe",
+      "nichts": "keine Antwort"
+    },
+    "beispiele": "Auch richtig gewesen: {{liste}}"
   }
 }

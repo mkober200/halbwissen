@@ -48,7 +48,9 @@ const { dateien } = leseInhaltsdateien();
 // Reihe haben dieselbe Frage und wären hier sonst „ähnlich“.
 // Umrisse & Flaggen wird ebenfalls aus Geodaten erzeugt (scripts/umrisse.ts): Umriss und Flagge
 // desselben Landes haben absichtlich dieselbe Lösung.
-const SELBST_ERZEUGT = ['hoeherOderTiefer', 'umrisseFlaggen'];
+// Exot: dasselbe Thema kommt mit mehreren Buchstaben vor („Tier mit K“, „Tier mit S“); dass jede
+// Kombination nur einmal da ist, prüft src/games/exot/inhalt.test.ts.
+const SELBST_ERZEUGT = ['hoeherOderTiefer', 'umrisseFlaggen', 'exot'];
 const eintraege: Vergleichbar[] = dateien.flatMap((datei) =>
   Array.isArray(datei.daten) && !SELBST_ERZEUGT.includes(String(datei.spiel))
     ? (datei.daten as Roh[]).map((e) => ({
