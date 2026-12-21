@@ -40,5 +40,6 @@ export const KARTEN = {
   umrisseFlaggen: schluesselFuer('umrisseFlaggen'),
   topZehn: schluesselFuer('topZehn'),
   exot: schluesselFuer('exot'),
+  erfundeneWahrheit: schluesselFuer('erfundeneWahrheit'),
   finale: schluesselFuer('finale'),
 } as const satisfies Record<RundenId, KartenSchluessel>;

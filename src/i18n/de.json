@@ -376,6 +376,14 @@
         "schritt2": "Schreib geheim eine Antwort auf deinem Handy (20 Sekunden).",
         "schritt3": "Aufdecken. Steht etwas nicht in der Liste, stimmen die anderen ab."
       }
+    },
+    "erfundeneWahrheit": {
+      "name": "Erfundene Wahrheit",
+      "prinzip": "Erfinde eine falsche Bedeutung, die echt klingt, und finde die wahre.",
+      "schritt1": "Ein seltener, echter Begriff erscheint. Reihum ist einer der Erfinder und sieht als Einziger die wahre Bedeutung.",
+      "schritt2": "Der Erfinder schreibt geheim eine falsche Bedeutung (45 Sekunden).",
+      "schritt3": "Die anderen wählen geheim aus drei Bedeutungen: der wahren, der erfundenen und einem Köder der App.",
+      "chips": "Wahre gefunden +100. Erfinder +50 pro reingelegtem Spieler. Köder bringt niemandem etwas."
     }
   },
   "avatar": {
@@ -1239,5 +1247,28 @@
       "nichts": "keine Antwort"
     },
     "beispiele": "Auch richtig gewesen: {{liste}}"
+  },
+  "erfundeneWahrheit": {
+    "duErfindest": "Begriff {{nummer}} von {{anzahl}} · Du erfindest",
+    "wahreBedeutung": "Die wahre Bedeutung (nur du siehst sie)",
+    "erfindenHinweis": "Erfinde eine falsche Bedeutung, die echt klingt. Wer darauf reinfällt, bringt dir +50.",
+    "eingabe": "Deine erfundene Bedeutung",
+    "zuNah": "Das ist zu nah an der Wahrheit. Denk dir was anderes aus.",
+    "nichts": "Mir fällt nichts ein",
+    "abgeben": "Abgeben",
+    "wasBedeutet": "Begriff {{nummer}} von {{anzahl}} · Was bedeutet das?",
+    "waehlenHinweis": "Eine Bedeutung ist wahr, eine hat {{name}} erfunden, eine ist ein Köder.",
+    "aufloesungOben": "Auflösung",
+    "herkunft": {
+      "wahr": "Die wahre Bedeutung",
+      "erfunden": "Erfunden von {{name}}",
+      "koeder": "Köder der App"
+    },
+    "gewaehltVon": "gewählt von {{namen}}",
+    "keiner": "von niemandem gewählt",
+    "gefunden": "hat die wahre gefunden",
+    "reingelegt_one": "hat {{count}} Spieler reingelegt",
+    "reingelegt_other": "hat {{count}} Spieler reingelegt",
+    "niemand": "Diesmal bekommt niemand Chips."
   }
 }

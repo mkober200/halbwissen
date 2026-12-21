@@ -64,6 +64,7 @@ const ABSCHNITTE = {
   umrisseFlaggen: '### 6.7 Umrisse & Flaggen',
   topZehn: '### 6.4 Top-10-Liste',
   exot: '### 6.5 Exot',
+  erfundeneWahrheit: '### 6.8 Erfundene Wahrheit',
   finale: '## 7. Finale: Alles auf eine Karte',
 } as const;
 

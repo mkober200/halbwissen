@@ -314,3 +314,22 @@ export const EXOT = {
   /** Zeit für „Zählt das?“ bei einer Antwort, die nicht in der Liste steht. */
   pruefenMs: 15_000,
 } as const;
+
+/** Erfundene Wahrheit (SPEC 6.8, DECISIONS.md „Erfundene Wahrheit: Fachbegriff, eine Erfindung, ein Köder“). */
+export const ERFUNDENE_WAHRHEIT = {
+  /** Die wahre Bedeutung gewählt. */
+  wahr: 100,
+  /** Für den Erfinder, pro Spieler, der seine Erfindung gewählt hat. */
+  reingelegt: 50,
+  /** Höchstens so viel Bonus pro Spieler und Auftritt (DECISIONS.md „Chips im Gleichgewicht“). */
+  max: 300,
+  /** Begriffe pro Auftritt; im Ein-Handy-Modus ab 6 Spielern weniger. */
+  begriffe: 3,
+  begriffeViele: 2,
+  /** Zeit zum Erfinden (SPEC 4.7: Bluff-Freitext). */
+  erfindenMs: 45_000,
+  /** Zeit zum Wählen. */
+  waehlenMs: 20_000,
+  /** Längste Erfindung. */
+  maxZeichen: 80,
+} as const;

@@ -83,6 +83,15 @@ export function testInhalte(): InhaltsQuelle {
         } as MitId);
       } else if (wofuer === 'emojiRaetsel') {
         liste.push({ id, emojis: '🦁👑', loesung: 'Ein Testrätsel', art: 'film' } as MitId);
+      } else if (wofuer === 'erfundeneWahrheit') {
+        liste.push({
+          id,
+          begriff: 'Testwort',
+          antwort: 'Die wahre Bedeutung des Testworts',
+          aliase: [],
+          koeder: ['Ein falscher Köder Nummer eins', 'Ein falscher Köder Nummer zwei'],
+          erklaerung: 'Eine kurze Erklärung zum Testwort.',
+        } as MitId);
       } else if (wofuer === 'exot') {
         liste.push({
           id,

@@ -27,6 +27,7 @@ import emojiRaetsel001 from '../../content/emojiRaetsel/paket-001.json';
 import topZehn001 from '../../content/topZehn/paket-001.json';
 import exot001 from '../../content/exot/paket-001.json';
 import exot002 from '../../content/exot/paket-002.json';
+import erfundeneWahrheit001 from '../../content/erfundeneWahrheit/paket-001.json';
 import umrisseFlaggen001 from '../../content/umrisseFlaggen/paket-001.json';
 import { type InhaltsSpiel, SPIEL_SCHEMAS } from './registry';
 import type { Pools } from './ziehen';
@@ -58,6 +59,7 @@ export const GEBUENDELTE_DATEIEN: Readonly<Record<string, unknown>> = {
   'topZehn/paket-001.json': topZehn001,
   'exot/paket-001.json': exot001,
   'exot/paket-002.json': exot002,
+  'erfundeneWahrheit/paket-001.json': erfundeneWahrheit001,
 };
 
 /**

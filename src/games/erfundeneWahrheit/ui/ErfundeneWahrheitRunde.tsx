@@ -1,0 +1,305 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { StyleSheet, TextInput, View } from 'react-native';
+
+import type { SpielerId } from '@/engine/typen';
+import { ERFUNDENE_WAHRHEIT as EW } from '@/engine/scoring';
+import {
+  BandBlock,
+  ChipDelta,
+  Reihum,
+  type RundenProps,
+  Spannung,
+  spielerMitId,
+  WeiterKnopf,
+  Zeilen,
+} from '@/partie/ui/gemeinsam';
+import { AntwortOption } from '@/partie/ui/Rueckmeldung';
+import { SpielerZeile } from '@/partie/ui/SpielerZeile';
+import { Knopf } from '@/ui/Knopf';
+import { Schrift } from '@/ui/Schrift';
+import { useSchriftFaktor } from '@/ui/zugang';
+import { useTheme } from '@/ui/theme';
+import { abstand, kraeftigerRand, radius, schriftgroesse } from '@/ui/tokens';
+import {
+  ansicht,
+  erfundeneWahrheit,
+  type ErfundeneWahrheitAktion,
+  type ErfundeneWahrheitZustand,
+  zuNah,
+} from '../logic';
+
+type Props = RundenProps<ErfundeneWahrheitZustand, ErfundeneWahrheitAktion>;
+
+const BUCHSTABEN = ['A', 'B', 'C'] as const;
+
+/**
+ * Erfundene Wahrheit (SPEC 6.8, DECISIONS.md „Erfundene Wahrheit: Fachbegriff, eine Erfindung,
+ * ein Köder“): Erst bekommt der Erfinder das Handy verdeckt, dann wählen die anderen reihum
+ * verdeckt eine der drei Bedeutungen. Danach die Auflösung für alle.
+ */
+export function ErfundeneWahrheitRunde(props: Props) {
+  const { zustand: z, spieler, pausiert, senden } = props;
+  const schritt = erfundeneWahrheit.schritt(z);
+  const am = schritt.offen[0];
+  if ((z.schritt === 'erfinden' || z.schritt === 'waehlen') && am) {
+    return (
+      <Reihum
+        key={`${schritt.name}-${am}`}
+        spieler={spielerMitId(spieler, am)}
+        geheim
+        timerMs={schritt.timerMs}
+        pausiert={pausiert}
+        onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}
+      >
+        {z.schritt === 'erfinden' ? (
+          <Erfinden {...props} wer={am} />
+        ) : (
+          <Waehlen {...props} wer={am} />
+        )}
+      </Reihum>
+    );
+  }
+  if (z.schritt === 'aufloesung') {
+    return (
+      <Spannung key={schritt.name}>
+        <Aufloesung {...props} />
+      </Spannung>
+    );
+  }
+  return null;
+}
+
+/** Kopf mit dem Begriff. */
+function Kopf({ zustand: z, oben }: Props & { oben: string }) {
+  const offen = ansicht(z);
+  return (
+    <BandBlock>
+      <Schrift art="etikett">{oben}</Schrift>
+      <Schrift art="ueberschrift" testID="ew-begriff">
+        {offen.begriff}
+      </Schrift>
+    </BandBlock>
+  );
+}
+
+function Erfinden(props: Props & { wer: SpielerId }) {
+  const { zustand: z, senden, wer } = props;
+  const { t } = useTranslation();
+  const { farben, modus } = useTheme();
+  const faktor = useSchriftFaktor();
+  const [text, setText] = useState('');
+  const [zuNahHinweis, setZuNahHinweis] = useState(false);
+  const offen = ansicht(z);
+  const begriff = z.begriffe[z.index];
+  if (!begriff) return null;
+  const abgeben = () => {
+    if (text.trim() === '') return;
+    if (zuNah(text, begriff)) {
+      setZuNahHinweis(true);
+      return;
+    }
+    senden({ typ: 'erfinden', spieler: wer, text });
+  };
+  return (
+    <View style={styles.block}>
+      <Kopf
+        {...props}
+        oben={t('erfundeneWahrheit.duErfindest', { nummer: offen.nummer, anzahl: offen.anzahl })}
+      />
+      <View
+        style={[
+          styles.wahr,
+          { borderColor: kraeftigerRand[modus], backgroundColor: farben.flaeche },
+        ]}
+      >
+        <Schrift art="klein" gedaempft>
+          {t('erfundeneWahrheit.wahreBedeutung')}
+        </Schrift>
+        <Schrift art="textFett" testID="ew-wahr">
+          {begriff.antwort}
+        </Schrift>
+      </View>
+      <Schrift art="klein" gedaempft mittig>
+        {t('erfundeneWahrheit.erfindenHinweis')}
+      </Schrift>
+      <TextInput
+        value={text}
+        onChangeText={(neu) => {
+          setText(neu.slice(0, EW.maxZeichen));
+          setZuNahHinweis(false);
+        }}
+        maxLength={EW.maxZeichen}
+        multiline
+        placeholder={t('erfundeneWahrheit.eingabe')}
+        placeholderTextColor={farben.textGedaempft}
+        accessibilityLabel={t('erfundeneWahrheit.eingabe')}
+        autoCorrect
+        autoCapitalize="sentences"
+        testID="ew-eingabe"
+        style={[
+          styles.feld,
+          {
+            borderColor: kraeftigerRand[modus],
+            backgroundColor: farben.flaeche,
+            color: farben.text,
+            fontSize: schriftgroesse.text * faktor,
+          },
+        ]}
+      />
+      {zuNahHinweis ? (
+        <Schrift art="klein" mittig accessibilityLiveRegion="polite" testID="ew-zu-nah">
+          {t('erfundeneWahrheit.zuNah')}
+        </Schrift>
+      ) : null}
+      <View style={styles.knoepfe}>
+        <View style={styles.flex}>
+          <Knopf
+            titel={t('erfundeneWahrheit.nichts')}
+            art="zweit"
+            onPress={() => senden({ typ: 'zeitAbgelaufen', spieler: wer })}
+            testID="ew-nichts"
+          />
+        </View>
+        <View style={styles.flex}>
+          <Knopf
+            titel={t('erfundeneWahrheit.abgeben')}
+            deaktiviert={text.trim() === ''}
+            onPress={abgeben}
+            testID="ew-abgeben"
+          />
+        </View>
+      </View>
+    </View>
+  );
+}
+
+function Waehlen(props: Props & { wer: SpielerId }) {
+  const { zustand: z, spieler, senden, pausiert, wer } = props;
+  const { t } = useTranslation();
+  const offen = ansicht(z);
+  const erfinder = offen.erfinderId ? spielerMitId(spieler, offen.erfinderId).name : '';
+  return (
+    <View style={styles.block}>
+      <Kopf
+        {...props}
+        oben={t('erfundeneWahrheit.wasBedeutet', { nummer: offen.nummer, anzahl: offen.anzahl })}
+      />
+      <Schrift art="klein" gedaempft mittig>
+        {t('erfundeneWahrheit.waehlenHinweis', { name: erfinder })}
+      </Schrift>
+      {offen.bedeutungen.map((text, i) => (
+        <AntwortOption
+          key={i}
+          buchstabe={BUCHSTABEN[i] ?? ''}
+          text={text}
+          richtig={false}
+          falsch={false}
+          disabled={pausiert}
+          onPress={() => senden({ typ: 'waehlen', spieler: wer, option: i })}
+          testID={`ew-option-${i}`}
+        />
+      ))}
+    </View>
+  );
+}
+
+function Aufloesung(props: Props) {
+  const { zustand: z, spieler, senden } = props;
+  const { t } = useTranslation();
+  const offen = ansicht(z);
+  const auf = offen.aufgedeckt;
+  if (!auf) return null;
+  const chips = offen.verlauf[offen.verlauf.length - 1] ?? {};
+  const namen = (ids: readonly string[]) =>
+    ids.map((id) => spielerMitId(spieler, id).name).join(', ');
+  const erfinder = offen.erfinderId ? spielerMitId(spieler, offen.erfinderId).name : '';
+  const herkunft = (art: string) =>
+    art === 'wahr'
+      ? t('erfundeneWahrheit.herkunft.wahr')
+      : art === 'erfunden'
+        ? t('erfundeneWahrheit.herkunft.erfunden', { name: erfinder })
+        : t('erfundeneWahrheit.herkunft.koeder');
+  const mitChips = z.teilnehmer.filter((id) => (chips[id] ?? 0) > 0);
+  return (
+    <View style={styles.block} testID="aufloesung">
+      <Kopf {...props} oben={t('erfundeneWahrheit.aufloesungOben')} />
+      {offen.bedeutungen.map((text, i) => {
+        const art = auf.arten[i] ?? 'koeder';
+        const wer = auf.wer[i] ?? [];
+        return (
+          <View key={i} style={styles.option} testID={`ew-aufgedeckt-${i}`}>
+            <AntwortOption
+              buchstabe={BUCHSTABEN[i] ?? ''}
+              text={text}
+              richtig={art === 'wahr'}
+              falsch={false}
+              disabled
+              onPress={() => undefined}
+              testID={`ew-aufgedeckt-option-${i}`}
+            />
+            <Schrift art="klein" gedaempft={art !== 'wahr'}>
+              {herkunft(art)}
+              {wer.length > 0
+                ? ` · ${t('erfundeneWahrheit.gewaehltVon', { namen: namen(wer) })}`
+                : ` · ${t('erfundeneWahrheit.keiner')}`}
+            </Schrift>
+          </View>
+        );
+      })}
+      {auf.erklaerung ? (
+        <Schrift art="klein" mittig testID="ew-erklaerung">
+          {auf.erklaerung}
+        </Schrift>
+      ) : null}
+      {mitChips.length > 0 ? (
+        <Zeilen>
+          {mitChips.map((id) => {
+            const p = spielerMitId(spieler, id);
+            return (
+              <SpielerZeile
+                key={id}
+                name={p.name}
+                avatar={p.avatar}
+                zusatz={
+                  id === offen.erfinderId
+                    ? t('erfundeneWahrheit.reingelegt', { count: (chips[id] ?? 0) / EW.reingelegt })
+                    : t('erfundeneWahrheit.gefunden')
+                }
+                hinten={<ChipDelta betrag={chips[id] ?? 0} spieler={id} />}
+                hervorgehoben
+              />
+            );
+          })}
+        </Zeilen>
+      ) : (
+        <Schrift art="klein" gedaempft mittig>
+          {t('erfundeneWahrheit.niemand')}
+        </Schrift>
+      )}
+      <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  block: { gap: abstand.s },
+  flex: { flex: 1 },
+  option: { gap: 2 },
+  wahr: {
+    gap: 2,
+    borderWidth: 2,
+    borderRadius: radius.kachel - 4,
+    paddingHorizontal: abstand.m,
+    paddingVertical: abstand.s,
+  },
+  feld: {
+    minHeight: 76,
+    borderWidth: 2,
+    borderRadius: radius.kachel - 4,
+    paddingHorizontal: abstand.m,
+    paddingVertical: abstand.s,
+    textAlignVertical: 'top',
+  },
+  knoepfe: { flexDirection: 'row', gap: abstand.s },
+});

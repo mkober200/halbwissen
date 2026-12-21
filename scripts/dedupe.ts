@@ -19,6 +19,7 @@ type Roh = {
   ereignis?: unknown;
   titel?: unknown;
   loesung?: unknown;
+  begriff?: unknown;
   fragen?: unknown;
 };
 
@@ -35,6 +36,8 @@ function textVon(eintrag: Roh): string {
     eintrag.ereignis,
     eintrag.titel,
     eintrag.loesung,
+    // Erfundene Wahrheit: der gezeigte Begriff.
+    eintrag.begriff,
     ...fragen,
   ]
     .filter((t) => typeof t === 'string')

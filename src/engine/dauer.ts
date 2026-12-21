@@ -13,6 +13,7 @@ import { sprecherAnzahl } from '../games/glaubstDuMir/logic';
 import { durchgaenge } from '../games/innereUhr/logic';
 import { personenAnzahl } from '../games/kennstDuMich/logic';
 import { aufgabenAnzahl } from '../games/exot/logic';
+import { begriffeAnzahl } from '../games/erfundeneWahrheit/logic';
 import { fragenAnzahl as schaetzFragen } from '../games/schaetzWette/logic';
 import { summerAnzahl } from '../games/summen/logic';
 import { fragenAnzahl as werVonUnsFragen } from '../games/werVonUns/logic';
@@ -97,6 +98,11 @@ const SCHAETZUNG: Record<SpielId, Schaetzung> = {
   // Reihum, bis alle raus sind: grob 6 Treffer und jeder einmal raus, je 12 s.
   topZehn: (n) => (6 + n) * 12 + AUFLOESUNG,
   // Pro Aufgabe: alle schreiben (am einen Handy reihum), dann aufdecken und ggf. prüfen.
+  // Pro Begriff: einer erfindet (~30 s), die anderen wählen (am einen Handy reihum), Auflösung.
+  erfundeneWahrheit: (n, m) =>
+    begriffeAnzahl(n, m) *
+      (WEITERGEBEN + 30 + (m === 'einHandy' ? (n - 1) * (WEITERGEBEN + 8) : 15) + 25) +
+    AUFLOESUNG,
   exot: (n, m) =>
     aufgabenAnzahl(n, m) * ((m === 'einHandy' ? n * (WEITERGEBEN + 12) : 20) + 30) + AUFLOESUNG,
 };

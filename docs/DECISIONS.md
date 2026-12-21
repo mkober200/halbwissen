@@ -1726,3 +1726,22 @@ Format pro Eintrag:
   - Spielkarte in der Lobby: 2. „Schreib geheim eine Antwort auf deinem Handy (20 Sekunden).“ 3. „Aufdecken. Steht etwas nicht in der Liste, stimmen die anderen ab.“
   - Dazu: Die Spielkarte von Emoji-Rätsel in der Lobby ist kürzer gefasst, und der Joker-Knopf auf der Spielkarte heißt in der Lobby kurz „Joker: Veto“ statt „Joker einsetzen: Veto“ (lange Joker-Namen brauchten zwei Zeilen), weil der Chips-Kasten sonst abgeschnitten war. Der Hinweis auf einen gesperrten Joker lautet „Dein Joker: Zeit halbieren (nicht in diesem Spiel)“.
 - **Begründung:** Wunsch des Nutzers („binde die neuen Spiele sofort alle ein“). Die Abstimmung ohne den Autor steht so in der SPEC; sie läuft wie der Daumen bei der Top-10-Liste.
+
+## 2026-12-21 · Erfundene Wahrheit: Fachbegriff, eine Erfindung, ein Köder
+
+- **Betrifft:** SPEC 6.8 „Erfundene Wahrheit“, 17.6 „Antworten prüfen“, ergänzt „Weitere Minispiele werden vorgezogen“ und „Ein Handy: kürzere Spiele“
+- **Entscheidung:** Erfundene Wahrheit läuft anders als in der SPEC, weil der Nutzer es „Glaubst du mir?“ zu ähnlich fand (20.12.2026).
+  - **Ablauf:** Ein seltener, echter Begriff erscheint („Petrichor“). Pro Begriff ist reihum ein Spieler der Erfinder (Start zufällig). Nur er sieht die wahre Bedeutung und schreibt geheim eine falsche, die echt klingen soll (45 s, höchstens 80 Zeichen). Ist sie zu nah an der Wahrheit (SPEC 17.6, auch fast wörtlich abgeschrieben), sagt die App „Das ist zu nah an der Wahrheit. Denk dir was anderes aus.“ Danach wählen alle anderen geheim aus drei Bedeutungen (20 s): der wahren, der erfundenen und einem Köder der App, in zufälliger Reihenfolge. Fällt dem Erfinder nichts ein oder läuft seine Zeit ab, steht statt der Erfindung ein zweiter Köder da.
+  - **Ein Handy:** Erst bekommt der Erfinder das Handy verdeckt, dann geht es verdeckt reihum an die Wähler. Ein Tipp auf eine Bedeutung ist die Wahl.
+  - **Begriffe pro Auftritt:** 3, am einen Handy ab 6 Spielern 2 (wie Exot und Fachgebiet). So ist nicht jeder einmal Erfinder; dafür bleibt das Spiel kurz.
+  - **Auflösung:** Alle drei Bedeutungen mit Herkunft („Die wahre Bedeutung“, „Erfunden von Mia“, „Köder der App“) und wer sie gewählt hat, dann eine kurze Erklärung zum Begriff, dann wer Chips bekommt.
+  - **Chips:** Wahre Bedeutung gewählt +100 für den Wähler. Erfindung gewählt +50 für den Erfinder pro reingelegtem Spieler. Köder gewählt: niemand bekommt etwas. Höchstens 300 pro Spieler und Auftritt (`ERFUNDENE_WAHRHEIT` in `src/engine/scoring.ts`). Keine Wette.
+  - **Ehrungen:** Wahr gefunden zählt für „Lexikon“, jeder Reingelegte für „Lügenbaron“.
+  - **Lobby:** kommt mit der Lobby-Ansicht (Lobby-Thread). Bis dahin wird das Spiel in der Lobby nicht ausgelost. Publikumswertung und Demo-Animation (SPEC 9, 10.3) kommen später.
+  - **Inhalt:** 128 Begriffe (`ew-000001` bis `ew-000130`, zwei als zu bekannt gestrichen), 50 Familie und 78 Standard, jeder mit `begriff`, `antwort` (wahre Bedeutung), `aliase` (für „zu nah“), genau 2 `koeder` gleicher Länge und Art und `erklaerung`. Geschrieben von einem Helfer, geprüft von einem getrennten Helfer mit Websuche; alle Funde eingearbeitet (unsichere Herkünfte als „vermutlich“ oder „umstritten“, Antworten ohne verräterische Beispiele, ein Köder ersetzt, der eine echte Bedeutung war).
+  - „Zeit halbieren“ und „Antwort klauen“ gehen hier nicht.
+  - Spielkarte „Erfundene Wahrheit“:
+    - Prinzip: Erfinde eine falsche Bedeutung, die echt klingt, und finde die wahre.
+    - 1. Ein seltener, echter Begriff erscheint. Reihum ist einer der Erfinder und sieht als Einziger die wahre Bedeutung. 2. Der Erfinder schreibt geheim eine falsche Bedeutung (45 Sekunden). 3. Die anderen wählen geheim aus drei Bedeutungen: der wahren, der erfundenen und einem Köder der App.
+    - Chips: Wahre gefunden +100. Erfinder +50 pro reingelegtem Spieler. Köder bringt niemandem etwas.
+- **Begründung:** Wunsch des Nutzers (20.12.2026): Man denkt sich zu einem Fachbegriff etwas aus, die anderen wählen aus drei Antworten, zwei falsch und eine richtig. Beim Köder des Computers bekommt keiner Punkte, wer reinfällt, bringt dem Erfinder Punkte, wer richtig liegt, bekommt selbst Punkte. Die Höhe der Chips stammt aus der SPEC.

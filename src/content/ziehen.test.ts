@@ -115,6 +115,7 @@ describe('Inhalte ziehen (SPEC 17.7)', () => {
         umrisseFlaggen: [],
         topZehn: [],
         exot: [],
+        erfundeneWahrheit: [],
       },
       {},
       'standard',
