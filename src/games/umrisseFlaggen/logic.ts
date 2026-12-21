@@ -1,27 +1,63 @@
 /**
- * Umrisse & Flaggen (SPEC 6.7, 3.4, DECISIONS.md „Umrisse & Flaggen: Ablauf und Sonderfälle“):
- * 8 Bilder im Ruf-Modus, die Schwierigkeit steigt. Das Handy liegt in der Mitte und zeigt einen
- * Länder- oder Bundesland-Umriss oder eine Flagge. Wer es weiß, ruft. Dann „Auflösen“, die
- * Lösung erscheint, und man tippt an, wer zuerst richtig gerufen hat. Erster Treffer +75.
+ * Umrisse & Flaggen (SPEC 6.7, 3.4, DECISIONS.md „Umrisse & Flaggen: Ablauf und Sonderfälle“ und
+ * „Umrisse & Flaggen in der Lobby“).
+ *
+ * Ein Handy: 8 Bilder im Ruf-Modus, die Schwierigkeit steigt. Das Handy liegt in der Mitte und
+ * zeigt einen Länder- oder Bundesland-Umriss oder eine Flagge. Wer es weiß, ruft. Dann
+ * „Auflösen“, die Lösung erscheint, und man tippt an, wer zuerst richtig gerufen hat. Erster
+ * Treffer +75.
+ *
+ * Lobby: 6 Bilder. Alle sehen zugleich das Bild und vier Antworten und haben 10 Sekunden. Jeder
+ * tippt einmal. Richtig +50, dazu bis +50 für Tempo. Danach sehen alle die Lösung.
  */
-import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
-import { UMRISSE_FLAGGEN } from '../../engine/scoring';
-import { erfolg, fehler, type SpielerId } from '../../engine/typen';
+import {
+  bisHier,
+  ichZuerst,
+  type Minispiel,
+  nurEigene,
+  type Schritt,
+  type Schrittergebnis,
+} from '../../engine/minispiel';
+import { UMRISSE_FLAGGEN, umrisseLobbyChips } from '../../engine/scoring';
+import { erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
 import type { Bild } from './inhalt';
+
+/** Lobby: der eine Tipp eines Spielers. `option` null = Zeit um. */
+export type Tipp = { option: number | null; zeitMs: number };
+
+/** Lobby: wie ein Bild ausging. */
+export type BildRunde = {
+  /** Wer was getippt hat (im laufenden Bild heißt das `tipps` und ist geheim). */
+  getippt: Record<SpielerId, Tipp>;
+  /** Welche der Antworten richtig war. */
+  richtig: number;
+  chips: Record<SpielerId, number>;
+};
 
 export type UmrisseFlaggenZustand = {
   teilnehmer: SpielerId[];
+  modus: Modus;
   /** Die Bilder des Auftritts; die Lösung ist geheim, bis aufgedeckt ist. */
   bilder: Bild[];
+  /** Lobby: die Antworten zum Antippen pro Bild, eine davon ist die Lösung. */
+  optionen: string[][];
   index: number;
-  schritt: 'raten' | 'wer' | 'aufloesung' | 'fertig';
-  /** Wer pro Bild zuerst richtig gerufen hat (null = keiner). */
+  /** „wer“ und „aufloesung“ gibt es nur auf einem Handy, „loesung“ nur in der Lobby. */
+  schritt: 'raten' | 'wer' | 'loesung' | 'aufloesung' | 'fertig';
+  /** Wer pro Bild zuerst richtig war (null = keiner). */
   treffer: (SpielerId | null)[];
+  /** Lobby, laufendes Bild: die Tipps. Geheim bis zur Lösung. */
+  tipps: Record<SpielerId, Tipp>;
+  /** Lobby: die abgeschlossenen Bilder. */
+  runden: BildRunde[];
   ergebnis: { chips: Record<SpielerId, number> } | null;
 };
 
 export type UmrisseFlaggenAktion =
-  { typ: 'aufdecken' } | { typ: 'treffer'; rater: SpielerId | null };
+  | { typ: 'aufdecken' }
+  | { typ: 'treffer'; rater: SpielerId | null }
+  /** Lobby: die angetippte Antwort und die Zeit, seit das Bild auf dem Handy erschien. */
+  | { typ: 'antwort'; spieler: SpielerId; option: number; zeitMs: number };
 
 function aufloesen(z: UmrisseFlaggenZustand): Schrittergebnis<UmrisseFlaggenZustand> {
   const chips: Record<SpielerId, number> = {};
@@ -40,35 +76,112 @@ function treffer(z: UmrisseFlaggenZustand, rater: SpielerId | null) {
 /** Das aktuelle Bild. */
 export const aktuellesBild = (z: UmrisseFlaggenZustand): Bild | undefined => z.bilder[z.index];
 
+/** Lobby: Wer beim laufenden Bild noch nicht getippt hat. */
+function offen(z: UmrisseFlaggenZustand): SpielerId[] {
+  if (z.modus !== 'lobby' || z.schritt !== 'raten') return [];
+  return z.teilnehmer.filter((id) => !(id in z.tipps));
+}
+
+/** Lobby: Alle haben getippt. Chips für die Richtigen, dann die Lösung für alle. */
+function loesen(z: UmrisseFlaggenZustand): Schrittergebnis<UmrisseFlaggenZustand> {
+  const bild = aktuellesBild(z);
+  const richtig = (z.optionen[z.index] ?? []).indexOf(bild?.loesung ?? '');
+  const tipps = Object.fromEntries(
+    z.teilnehmer.map((id) => [id, z.tipps[id] ?? { option: null, zeitMs: 0 }]),
+  );
+  const chips: Record<SpielerId, number> = {};
+  let schnellster: SpielerId | null = null;
+  for (const id of z.teilnehmer) {
+    const tipp = tipps[id]!;
+    if (tipp.option !== richtig) continue;
+    chips[id] = umrisseLobbyChips(tipp.zeitMs);
+    if (schnellster === null || tipp.zeitMs < tipps[schnellster]!.zeitMs) schnellster = id;
+  }
+  return {
+    zustand: {
+      ...z,
+      schritt: 'loesung',
+      runden: [...z.runden, { getippt: tipps, richtig, chips }],
+      treffer: [...z.treffer, schnellster],
+    },
+    chips,
+  };
+}
+
+function pruefe(z: UmrisseFlaggenZustand): Schrittergebnis<UmrisseFlaggenZustand> {
+  return offen(z).length === 0 ? loesen(z) : { zustand: z };
+}
+
+/** Lobby: Summe der Chips aus allen Bildern. */
+function summe(runden: readonly BildRunde[]): Record<SpielerId, number> {
+  const chips: Record<SpielerId, number> = {};
+  for (const r of runden) {
+    for (const [id, betrag] of Object.entries(r.chips)) chips[id] = (chips[id] ?? 0) + betrag;
+  }
+  return chips;
+}
+
+/** Ein Bild ohne Lösung, für die Handys in der Lobby. */
+const ohneLoesung = (b: Bild): Bild => ({ ...b, loesung: '', falsch: [] });
+
 export const umrisseFlaggen: Minispiel<UmrisseFlaggenZustand, UmrisseFlaggenAktion, Bild> = {
   id: 'umrisseFlaggen',
   saeule: 'wissen',
   minSpieler: 3,
   langsam: false,
   einstieg: false,
-  geheimeSchluessel: ['bilder'],
+  geheimeSchluessel: ['bilder', 'tipps'],
 
-  inhaltsbedarf() {
-    return UMRISSE_FLAGGEN.bilder;
+  inhaltsbedarf(_spielerzahl, modus) {
+    return modus === 'lobby' ? UMRISSE_FLAGGEN.lobbyBilder : UMRISSE_FLAGGEN.bilder;
   },
 
   start(kontext, inhalte, zufall) {
+    const lobby = kontext.modus === 'lobby';
+    // Leicht zuerst, dann schwerer (SPEC 6.7); gleich schwere in zufälliger Reihenfolge.
+    const bilder = zufall
+      .mischen([...inhalte])
+      .slice(0, lobby ? UMRISSE_FLAGGEN.lobbyBilder : UMRISSE_FLAGGEN.bilder)
+      .sort((a, b) => a.schwierigkeit - b.schwierigkeit);
     const z: UmrisseFlaggenZustand = {
       teilnehmer: kontext.spieler.map((s) => s.id),
-      // Leicht zuerst, dann schwerer (SPEC 6.7); gleich schwere in zufälliger Reihenfolge.
-      bilder: zufall
-        .mischen([...inhalte])
-        .slice(0, UMRISSE_FLAGGEN.bilder)
-        .sort((a, b) => a.schwierigkeit - b.schwierigkeit),
+      modus: kontext.modus,
+      bilder,
+      // Lobby: die Lösung und drei der falschen Antworten, gemischt.
+      optionen: lobby
+        ? bilder.map((b) =>
+            zufall.mischen([
+              b.loesung,
+              ...zufall
+                .mischen((b.falsch ?? []).filter((name) => name !== b.loesung))
+                .slice(0, UMRISSE_FLAGGEN.lobbyOptionen - 1),
+            ]),
+          )
+        : [],
       index: 0,
       schritt: 'raten',
       treffer: [],
+      tipps: {},
+      runden: [],
       ergebnis: null,
     };
-    return z.bilder.length > 0 ? z : aufloesen(z).zustand;
+    if (z.bilder.length > 0) return z;
+    return lobby ? { ...z, schritt: 'fertig' } : aufloesen(z).zustand;
   },
 
   schritt(z): Schritt {
+    if (z.modus === 'lobby') {
+      // Jeder tippt für sich; die Zeit läuft für jeden einzeln beim Host ab.
+      if (z.schritt === 'raten') {
+        return {
+          name: `raten-${z.index}`,
+          offen: offen(z),
+          geheim: true,
+          timerMs: UMRISSE_FLAGGEN.lobbyMs,
+        };
+      }
+      return { name: `${z.schritt}-${z.index}`, offen: [], geheim: false, timerMs: null };
+    }
     // Ruf-Modus: Alle spielen zugleich, niemand muss einzeln etwas eingeben.
     if (z.schritt === 'raten') {
       return {
@@ -85,22 +198,50 @@ export const umrisseFlaggen: Minispiel<UmrisseFlaggenZustand, UmrisseFlaggenAkti
   },
 
   reduce(z, aktion) {
+    const lobby = z.modus === 'lobby';
     switch (aktion.typ) {
       case 'aufdecken':
-        if (z.schritt !== 'raten') return fehler('falscher-schritt');
+        if (lobby || z.schritt !== 'raten') return fehler('falscher-schritt');
         return erfolg({ zustand: { ...z, schritt: 'wer' } });
       case 'treffer':
-        if (z.schritt !== 'wer') return fehler('falscher-schritt');
+        if (lobby || z.schritt !== 'wer') return fehler('falscher-schritt');
         if (aktion.rater !== null && !z.teilnehmer.includes(aktion.rater)) {
           return fehler('unbekannter-spieler');
         }
         return erfolg(treffer(z, aktion.rater));
+      case 'antwort': {
+        if (!lobby || z.schritt !== 'raten') return fehler('falscher-schritt');
+        // Jeder tippt einmal (SPEC 6.7).
+        if (!offen(z).includes(aktion.spieler)) return fehler('nicht-offen');
+        const anzahl = z.optionen[z.index]?.length ?? 0;
+        if (!Number.isInteger(aktion.option) || aktion.option < 0 || aktion.option >= anzahl) {
+          return fehler('option-ungueltig');
+        }
+        if (!Number.isFinite(aktion.zeitMs) || aktion.zeitMs < 0) return fehler('zeit-ungueltig');
+        const zeitMs = Math.min(Math.round(aktion.zeitMs), UMRISSE_FLAGGEN.lobbyMs);
+        const tipp: Tipp = { option: aktion.option, zeitMs };
+        return erfolg(pruefe({ ...z, tipps: { ...z.tipps, [aktion.spieler]: tipp } }));
+      }
       case 'zeitAbgelaufen':
+        if (lobby) {
+          if (!offen(z).includes(aktion.spieler)) return fehler('nicht-offen');
+          const tipp: Tipp = { option: null, zeitMs: UMRISSE_FLAGGEN.lobbyMs };
+          return erfolg(pruefe({ ...z, tipps: { ...z.tipps, [aktion.spieler]: tipp } }));
+        }
         // Die Zeit gilt für alle: Raten vorbei = aufdecken, Antippen vorbei = keiner.
         if (z.schritt === 'raten') return erfolg({ zustand: { ...z, schritt: 'wer' } });
         if (z.schritt === 'wer') return erfolg(treffer(z, null));
         return fehler('falscher-schritt');
       case 'weiter':
+        if (z.schritt === 'loesung') {
+          // Lobby: nächstes Bild, oder Ende. Die Chips sind nach jedem Bild schon gebucht.
+          if (z.index + 1 < z.bilder.length) {
+            return erfolg({ zustand: { ...z, index: z.index + 1, schritt: 'raten', tipps: {} } });
+          }
+          return erfolg({
+            zustand: { ...z, schritt: 'fertig', ergebnis: { chips: summe(z.runden) } },
+          });
+        }
         if (z.schritt !== 'aufloesung') return fehler('falscher-schritt');
         return erfolg({ zustand: { ...z, schritt: 'fertig' } });
       default:
@@ -109,37 +250,53 @@ export const umrisseFlaggen: Minispiel<UmrisseFlaggenZustand, UmrisseFlaggenAkti
   },
 
   spielerEntfernt(z, spieler) {
-    return {
-      zustand: {
-        ...z,
-        teilnehmer: z.teilnehmer.filter((id) => id !== spieler),
-        treffer: z.treffer.map((id) => (id === spieler ? null : id)),
-      },
+    const neu: UmrisseFlaggenZustand = {
+      ...z,
+      teilnehmer: z.teilnehmer.filter((id) => id !== spieler),
+      treffer: z.treffer.map((id) => (id === spieler ? null : id)),
+      tipps: Object.fromEntries(Object.entries(z.tipps).filter(([id]) => id !== spieler)),
     };
+    // Lobby: Hat nur noch er gefehlt, ist das Bild damit vorbei.
+    return neu.modus === 'lobby' && neu.schritt === 'raten' ? pruefe(neu) : { zustand: neu };
   },
 
   fertig: (z) => z.schritt === 'fertig',
 
   statistik(z) {
     const werte: Record<SpielerId, Record<string, number>> = {};
-    for (const id of z.treffer) {
-      if (id) werte[id] = { richtigWissen: (werte[id]?.richtigWissen ?? 0) + 1 };
+    const zaehle = (id: SpielerId) => {
+      werte[id] = { richtigWissen: (werte[id]?.richtigWissen ?? 0) + 1 };
+    };
+    if (z.modus === 'lobby') {
+      // Lobby: jede richtige Antwort zählt, nicht nur die schnellste.
+      for (const r of z.runden) Object.keys(r.chips).forEach(zaehle);
+      return werte;
     }
+    for (const id of z.treffer) if (id) zaehle(id);
     return werte;
   },
 
   oeffentlich(z) {
     const r = aktuellesBild(z);
-    const offen = z.schritt !== 'raten';
+    const aufgedeckt = z.schritt !== 'raten';
     return {
       schritt: z.schritt,
       index: z.index,
       anzahl: z.bilder.length,
+      offen: offen(z),
       // Die Lösung erst nach dem Aufdecken.
       aktuell: r
-        ? { motiv: r.motiv, pfad: r.pfad, svg: r.svg, loesung: offen ? r.loesung : null }
+        ? {
+            motiv: r.motiv,
+            pfad: r.pfad,
+            svg: r.svg,
+            optionen: z.optionen[z.index] ?? [],
+            loesung: aufgedeckt ? r.loesung : null,
+          }
         : null,
       treffer: z.treffer,
+      // Lobby: wer was getippt hat, erst mit der Lösung des Bildes.
+      runden: z.runden,
       ergebnis:
         z.schritt === 'aufloesung' || z.schritt === 'fertig'
           ? { ...z.ergebnis, alle: z.bilder }
@@ -149,7 +306,50 @@ export const umrisseFlaggen: Minispiel<UmrisseFlaggenZustand, UmrisseFlaggenAkti
 
   privat: () => ({}),
 
+  zug(z, spieler) {
+    if (!offen(z).includes(spieler)) return null;
+    return { name: `raten-${z.index}`, timerMs: UMRISSE_FLAGGEN.lobbyMs };
+  },
+
+  /** Lobby: Die Lösung steht kurz, dann geht es beim Host von selbst weiter. */
+  ablauf(z) {
+    if (z.modus !== 'lobby' || z.schritt !== 'loesung') return null;
+    return { name: `loesung-${z.index}`, timerMs: UMRISSE_FLAGGEN.lobbyLoesungMs };
+  },
+
+  /**
+   * Lobby: Welche Antwort stimmt, bleibt beim Host, bis das Bild vorbei ist. Von den anderen
+   * sieht man bis dahin nicht, was sie getippt haben. Spätere Bilder verlassen den Host nicht.
+   */
+  lokal(z, spieler) {
+    const geloest = z.schritt !== 'raten';
+    const aktuell = aktuellesBild(z);
+    return {
+      ...z,
+      teilnehmer: ichZuerst(z.teilnehmer, spieler),
+      bilder: bisHier(
+        z.bilder,
+        z.index,
+        aktuell && !geloest ? ohneLoesung(aktuell) : undefined,
+      ).map((b, i) => (i > z.index ? ohneLoesung(b) : { ...b, falsch: [] })),
+      optionen: z.optionen.map((o, i) => (i <= z.index ? o : [])),
+      tipps: geloest ? z.tipps : nurEigene(z.tipps, spieler),
+    };
+  },
+
   zufallsAktion(z, _kontext, zufall) {
+    if (z.modus === 'lobby') {
+      const spieler = offen(z)[0];
+      if (z.schritt !== 'raten' || !spieler) return { typ: 'weiter' };
+      const anzahl = z.optionen[z.index]?.length ?? 0;
+      if (anzahl === 0 || zufall.zahl() < 0.15) return { typ: 'zeitAbgelaufen', spieler };
+      return {
+        typ: 'antwort',
+        spieler,
+        option: zufall.ganz(anzahl),
+        zeitMs: Math.round(500 + zufall.zahl() * 9_000),
+      };
+    }
     if (z.schritt === 'raten') {
       return zufall.zahl() < 0.1
         ? { typ: 'zeitAbgelaufen', spieler: z.teilnehmer[0] ?? '' }

@@ -264,7 +264,29 @@ export const UMRISSE_FLAGGEN = {
   ratenMs: 20_000,
   /** Danach so lange Zeit, um anzutippen, wer zuerst richtig gerufen hat. */
   werMs: 30_000,
+  /** Lobby: Bilder pro Auftritt (DECISIONS.md „Umrisse & Flaggen in der Lobby“). */
+  lobbyBilder: 6,
+  /** Lobby: Antworten zum Antippen pro Bild, eine davon richtig (SPEC 6.7). */
+  lobbyOptionen: 4,
+  /** Lobby: So lange hat jeder Zeit für seinen einen Tipp (SPEC 6.7). */
+  lobbyMs: 10_000,
+  /** Lobby: jede richtige Antwort (SPEC 6.7). */
+  lobbyRichtig: 50,
+  /** Lobby: Tempobonus höchstens, linear nach der Zeit, die noch übrig war (SPEC 6.7). */
+  lobbyTempo: 50,
+  /** Lobby: So lange steht die Lösung, bevor das nächste Bild von selbst kommt. */
+  lobbyLoesungMs: 6_000,
 } as const;
+
+/**
+ * Umrisse & Flaggen in der Lobby: Chips für eine richtige Antwort nach `zeitMs`. +50, dazu bis
+ * +50 für Tempo, auf 5 gerundet: sofort 100, nach 5 Sekunden 75, in letzter Sekunde 50.
+ */
+export function umrisseLobbyChips(zeitMs: number): number {
+  const u = UMRISSE_FLAGGEN;
+  const rest = Math.max(0, Math.min(1, 1 - zeitMs / u.lobbyMs));
+  return u.lobbyRichtig + Math.round((u.lobbyTempo * rest) / 5) * 5;
+}
 
 /** Top-10-Liste (SPEC 6.4, DECISIONS.md „Top-10-Liste: Ablauf und Sonderfälle“). Zeiten in ms. */
 export const TOP_ZEHN = {

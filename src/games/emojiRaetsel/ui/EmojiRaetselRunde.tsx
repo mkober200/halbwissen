@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { type LayoutChangeEvent, StyleSheet, TextInput, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
@@ -17,6 +17,7 @@ import {
   Zeilen,
 } from '@/partie/ui/gemeinsam';
 import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
+import { useStoppuhr } from '@/partie/ui/stoppuhr';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
@@ -46,12 +47,6 @@ type Props = RundenProps<EmojiRaetselZustand, EmojiRaetselAktion>;
 /** Größtes Emoji in pt; bei vielen Emojis werden sie kleiner, damit alle in eine Zeile passen. */
 const EMOJI_MAX = 72;
 const EMOJI_FLACH = 52;
-
-/** Uhr für die Zeit bis zur richtigen Antwort: so genau wie möglich (SPEC 18.7). */
-const jetzt = (): number =>
-  typeof performance !== 'undefined' && typeof performance.now === 'function'
-    ? performance.now()
-    : Date.now();
 
 /** „7,4“ für 7.412 ms. */
 export const sekunden = (ms: number): string => (ms / 1000).toFixed(1).replace('.', ',');
@@ -217,15 +212,7 @@ function Eintippen({ zustand: z, pausiert, senden }: Props) {
   const faktor = useSchriftFaktor();
   const lobby = useLobbyZug();
   const [text, setText] = useState('');
-  const beginn = useRef(jetzt());
-  const pauseSeit = useRef<number | null>(null);
-  useEffect(() => {
-    if (pausiert) pauseSeit.current = jetzt();
-    else if (pauseSeit.current !== null) {
-      beginn.current += jetzt() - pauseSeit.current;
-      pauseSeit.current = null;
-    }
-  }, [pausiert]);
+  const stoppuhr = useStoppuhr(pausiert);
 
   const r = aktuellesRaetsel(z);
   const ich = lobby?.ich ?? null;
@@ -234,7 +221,7 @@ function Eintippen({ zustand: z, pausiert, senden }: Props) {
   const sauber = text.trim();
   const abschicken = () => {
     if (sauber.length === 0 || pausiert) return;
-    const zeitMs = Math.max(0, Math.round(jetzt() - beginn.current));
+    const zeitMs = stoppuhr();
     setText('');
     senden({ typ: 'tipp', spieler: ich, text: sauber, zeitMs });
   };

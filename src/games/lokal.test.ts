@@ -302,12 +302,25 @@ function verfremde(id: SpielId, roh: unknown, laufend = false): unknown {
         }
       }
     }
+  } else if (id === 'umrisseFlaggen') {
+    // Welche der vier Antworten stimmt, und alles von den Bildern, die noch kommen.
+    const ab = z.schritt === 'raten' ? z.index : z.index + 1;
+    for (let i = ab; i < z.bilder.length; i += 1) {
+      const andere = (z.optionen[i] as string[]).find((o) => o !== z.bilder[i].loesung);
+      if (andere === undefined) continue;
+      z.bilder[i].loesung = andere;
+      geaendert = true;
+      if (i > z.index) {
+        z.bilder[i].pfad = 'M9 9L1 1Z';
+        z.optionen[i] = [...z.optionen[i]].reverse();
+      }
+    }
   } else return null;
   return geaendert ? z : null;
 }
 
 const MIT_ERZEUGTEM = (
-  ['wundertuete', 'reaktion', 'merkDirDas', 'buchstabensalat'] as SpielId[]
+  ['wundertuete', 'reaktion', 'merkDirDas', 'buchstabensalat', 'umrisseFlaggen'] as SpielId[]
 ).filter((id) => MIT_LOKAL.includes(id));
 
 describe.each(MIT_ERZEUGTEM)('%s: Was das Spiel selbst auslost, bleibt beim Host', (id) => {

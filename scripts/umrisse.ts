@@ -75,10 +75,54 @@ type Eintrag = {
   code: string;
   loesung: string;
   aliase: string[];
+  /** Lobby: falsche Antworten zum Antippen, die naheliegendsten zuerst (SPEC 6.7, 17.4). */
+  falsch: string[];
   pfad?: string;
   svg?: string;
   quelle: string;
 };
+
+/** So viele falsche Antworten stehen bei jedem Bild; das Spiel lost drei davon aus. */
+const FALSCHE = 6;
+
+/**
+ * Flaggen, die sich ähnlich sehen: Sie stehen als falsche Antworten vorn (SPEC 6.7 „sehen
+ * ähnlich aus“). Alle anderen falschen Antworten kommen aus der Nachbarschaft.
+ */
+const AEHNLICHE_FLAGGEN: string[][] = [
+  ['nl', 'lu', 'ru', 'fr', 'py', 'hr'],
+  ['ie', 'it', 'ci', 'in', 'ne'],
+  ['id', 'mc', 'pl', 'sg', 'at'],
+  ['ro', 'td', 'ad', 'md', 'be'],
+  ['be', 'de'],
+  ['au', 'nz', 'fj'],
+  ['no', 'is', 'dk', 'se', 'fi'],
+  ['co', 'ec', 've'],
+  ['at', 'lv', 'pe', 'lb'],
+  ['hu', 'bg', 'it', 'ir', 'tj'],
+  ['ml', 'gn', 'sn', 'cm', 'gh', 'bf'],
+  ['sk', 'si', 'ru', 'rs', 'cz'],
+  ['ee', 'bw', 'sl'],
+  ['us', 'lr', 'my', 'cl'],
+  ['tr', 'tn', 'ma', 'vn', 'cn'],
+  ['jp', 'bd', 'kr', 'la'],
+  ['ar', 'uy', 'gr', 'il'],
+  ['hn', 'ni', 'sv', 'gt'],
+  ['ye', 'eg', 'sy', 'iq', 'sd'],
+  ['jo', 'sd', 'ae', 'kw', 'ps'],
+  ['lt', 'bo', 'et', 'mm'],
+  ['th', 'cr', 'kp'],
+  ['es', 'ad', 'mk'],
+  ['ch', 'dk', 'ge', 'to'],
+  ['ca', 'pe', 'lb'],
+  ['br', 'pt', 'bo'],
+  ['ng', 'sa', 'pk', 'dz'],
+  ['ua', 'se', 'kz', 'pw'],
+  ['ke', 'mw', 'ss', 'ly'],
+  ['za', 'gy', 'tz', 'na'],
+  ['cu', 'pr', 'cz', 'ph'],
+  ['gb', 'au', 'nz', 'is'],
+];
 
 const flaecheKm2 = (f: Feature<Polygon | MultiPolygon> | Polygon) =>
   geoArea(f as never) * ERDRADIUS_KM ** 2;
@@ -230,6 +274,7 @@ for (const [code, geometrie] of [...proCode].sort(([a], [b]) => a.localeCompare(
     motiv: 'land',
     code,
     ...n,
+    falsch: [],
     pfad: pfadVon(teile),
     quelle: 'Natural Earth (gemeinfrei) über world-atlas',
   });
@@ -252,6 +297,7 @@ for (const f of bl.features) {
     code: f.properties.code,
     loesung,
     aliase: voll !== loesung ? [voll] : [],
+    falsch: [],
     pfad: pfadVon(teile),
     quelle: 'Natural Earth 1:10 Mio. (gemeinfrei)',
   });
@@ -284,9 +330,41 @@ for (const code of Object.keys(countries.getAlpha2Codes())
     motiv: 'flagge',
     code,
     ...n,
+    falsch: [],
     svg,
     quelle: 'flag-icons (MIT)',
   });
+}
+
+// Falsche Antworten für die Lobby: bei Flaggen zuerst ähnliche, sonst die nächsten Nachbarn
+// derselben Art (gemessen von Mittelpunkt zu Mittelpunkt). Bundesländer nur untereinander.
+const mitte = new Map<string, [number, number]>();
+for (const [code, geometrie] of proCode) {
+  // Ohne weit entfernte Gebiete, sonst läge Frankreichs Mitte im Atlantik.
+  const kern: MultiPolygon = {
+    type: 'MultiPolygon',
+    coordinates: kernflaechen(geometrie).map((p) => p.coordinates),
+  };
+  mitte.set(code, geoCentroid(kern));
+}
+for (const f of bl.features) mitte.set(f.properties.code, geoCentroid(f));
+for (const e of eintraege) {
+  const andere = eintraege.filter((x) => x.motiv === e.motiv && x.code !== e.code);
+  const hier = mitte.get(e.code);
+  const nah = [...andere].sort((a, b) => {
+    const da = hier && mitte.has(a.code) ? geoDistance(hier, mitte.get(a.code)!) : 9;
+    const db = hier && mitte.has(b.code) ? geoDistance(hier, mitte.get(b.code)!) : 9;
+    return da - db || a.code.localeCompare(b.code);
+  });
+  const aehnlich =
+    e.motiv === 'flagge'
+      ? AEHNLICHE_FLAGGEN.filter((g) => g.includes(e.code))
+          .flat()
+          .flatMap((code) => andere.filter((x) => x.code === code))
+      : [];
+  e.falsch = [...new Set([...aehnlich.slice(0, 3), ...nah].map((x) => x.loesung))]
+    .filter((name) => name !== e.loesung)
+    .slice(0, FALSCHE);
 }
 
 const reihenfolge = { land: 0, bundesland: 1, flagge: 2 } as const;

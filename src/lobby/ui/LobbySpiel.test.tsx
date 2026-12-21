@@ -17,12 +17,16 @@ import { LOBBY_VORLAUF_MS, reaktion } from '@/games/reaktion/logic';
 import { ReaktionRunde } from '@/games/reaktion/ui/ReaktionRunde';
 import { ruhigeHand } from '@/games/ruhigeHand/logic';
 import { RuhigeHandRunde } from '@/games/ruhigeHand/ui/RuhigeHandRunde';
+import type { Bild } from '@/games/umrisseFlaggen/inhalt';
+import { umrisseFlaggen, type UmrisseFlaggenZustand } from '@/games/umrisseFlaggen/logic';
+import { UmrisseFlaggenRunde } from '@/games/umrisseFlaggen/ui/UmrisseFlaggenRunde';
 import { wundertuete } from '@/games/wundertuete/logic';
 import { WundertueteRunde } from '@/games/wundertuete/ui/WundertueteRunde';
 import type { RundenProps } from '@/partie/ui/gemeinsam';
 import { LobbyZugKontext } from '@/partie/ui/LobbyZugKontext';
 
 import { EmojiWartet } from './spiele/EmojiWartet';
+import { UmrisseWartet } from './spiele/UmrisseWartet';
 
 const SPIELER: Spieler[] = ['a', 'b', 'c', 'd'].map((id) => ({
   id,
@@ -352,6 +356,100 @@ describe('Emoji-Rätsel auf dem eigenen Handy', () => {
     expect(screen.getByText('+80')).toBeOnTheScreen();
     expect(screen.getByText('+40')).toBeOnTheScreen();
     await fireEvent(screen.getByText('Nächstes Rätsel'), 'pressIn');
+    expect(senden).toHaveBeenCalledWith({ typ: 'weiter' });
+  });
+});
+
+describe('Umrisse & Flaggen auf dem eigenen Handy', () => {
+  const BILDER: Bild[] = ['Frankreich', 'Spanien'].map((loesung, i) => ({
+    id: `uf-00000${i + 1}`,
+    motiv: 'land',
+    pfad: 'M0 0L10 0L10 10Z',
+    loesung,
+    schwierigkeit: 1,
+    falsch: ['Belgien', 'Schweiz', 'Italien', 'Portugal'],
+  }));
+  const start = () => umrisseFlaggen.start(START, BILDER, new Zufall(5));
+  const tu = (z: UmrisseFlaggenZustand, aktion: Parameters<typeof umrisseFlaggen.reduce>[1]) => {
+    const neu = umrisseFlaggen.reduce(z, aktion, KONTEXT);
+    if (!neu.ok) throw new Error(neu.grund);
+    return neu.wert.zustand;
+  };
+  const richtig = (z: UmrisseFlaggenZustand) =>
+    z.optionen[z.index]!.indexOf(z.bilder[z.index]!.loesung);
+
+  it('zeigt vier Antworten und schickt den einen Tipp mit der gemessenen Zeit', async () => {
+    const z = start();
+    const { senden } = await zeige(UmrisseFlaggenRunde, umrisseFlaggen.lokal!(z, 'b'), 'b');
+    expect(screen.getByTestId('uf-tippen-0')).toBeOnTheScreen();
+    expect(screen.getByTestId('uf-bild')).toBeOnTheScreen();
+    // Rufen und Auflösen gibt es nur auf einem Handy.
+    expect(screen.queryByTestId('uf-aufdecken')).toBeNull();
+    for (const option of z.optionen[0]!) expect(screen.getByText(option)).toBeOnTheScreen();
+    expect(screen.getAllByTestId(/^uf-option-/)).toHaveLength(4);
+
+    await vor(2_300);
+    await fireEvent(screen.getByTestId('uf-option-2'), 'pressIn');
+    expect(senden).toHaveBeenCalledWith({ typ: 'antwort', spieler: 'b', option: 2, zeitMs: 2_300 });
+    // Ein zweiter Tipp zählt nicht.
+    await fireEvent(screen.getByTestId('uf-option-0'), 'pressIn');
+    expect(senden).toHaveBeenCalledTimes(1);
+  });
+
+  it('nimmt in der Pause keinen Tipp an', async () => {
+    const { senden } = await zeige(UmrisseFlaggenRunde, umrisseFlaggen.lokal!(start(), 'b'), 'b', {
+      pausiert: true,
+    });
+    await fireEvent(screen.getByTestId('uf-option-1'), 'pressIn');
+    expect(senden).not.toHaveBeenCalled();
+  });
+
+  it('zeigt beim Warten den eigenen Tipp, aber nicht, ob er stimmt', async () => {
+    let z = start();
+    z = tu(z, { typ: 'antwort', spieler: 'b', option: 1, zeitMs: 2_000 });
+    z = tu(z, { typ: 'zeitAbgelaufen', spieler: 'c' });
+    const zeigeWartet = (ich: string, zustand: unknown) =>
+      render(
+        <UmrisseWartet
+          ansicht={umrisseFlaggen.oeffentlich(z)}
+          zustand={zustand}
+          ich={ich}
+          spieler={SPIELER}
+        />,
+      );
+    await zeigeWartet('b', umrisseFlaggen.lokal!(z, 'b'));
+    expect(screen.getByTestId('umrisse-eigenes')).toHaveTextContent(
+      `Dein Tipp: ${z.optionen[0]![1]}`,
+    );
+    await screen.unmount();
+    await zeigeWartet('c', umrisseFlaggen.lokal!(z, 'c'));
+    expect(screen.getByTestId('umrisse-eigenes')).toHaveTextContent('Zeit um!');
+    await screen.unmount();
+    await zeigeWartet('x', null);
+    expect(screen.getByTestId('umrisse-wartet')).toBeOnTheScreen();
+    expect(screen.queryByTestId('umrisse-eigenes')).toBeNull();
+  });
+
+  it('zeigt nach dem Bild allen die Lösung, die Tipps und die Chips', async () => {
+    let z = start();
+    const r = richtig(z);
+    const daneben = (r + 1) % 4;
+    z = tu(z, { typ: 'antwort', spieler: 'a', option: r, zeitMs: 5_000 });
+    z = tu(z, { typ: 'antwort', spieler: 'b', option: r, zeitMs: 1_000 });
+    z = tu(z, { typ: 'antwort', spieler: 'c', option: daneben, zeitMs: 3_000 });
+    z = tu(z, { typ: 'zeitAbgelaufen', spieler: 'd' });
+    expect(z.schritt).toBe('loesung');
+    const { senden } = await zeige(UmrisseFlaggenRunde, umrisseFlaggen.lokal!(z, null), 'c', {
+      istHost: true,
+    });
+    expect(screen.getByTestId('uf-loesung')).toHaveTextContent(new RegExp(z.bilder[0]!.loesung));
+    expect(screen.getByText('richtig in 1,0 s')).toBeOnTheScreen();
+    expect(screen.getByText('richtig in 5,0 s')).toBeOnTheScreen();
+    expect(screen.getByText(`tippte ${z.optionen[0]![daneben]}`)).toBeOnTheScreen();
+    expect(screen.getByText('keine Antwort')).toBeOnTheScreen();
+    expect(screen.getByText('+95')).toBeOnTheScreen();
+    expect(screen.getByText('+75')).toBeOnTheScreen();
+    await fireEvent(screen.getByText('Nächstes Bild'), 'pressIn');
     expect(senden).toHaveBeenCalledWith({ typ: 'weiter' });
   });
 });

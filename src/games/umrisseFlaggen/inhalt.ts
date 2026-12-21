@@ -17,6 +17,8 @@ export const umrisseFlaggenEintragSchema = basisEintragSchema
     code: z.string().min(2).max(6),
     loesung: z.string().min(2).max(60),
     aliase: z.array(z.string().min(2).max(80)).max(12),
+    /** Lobby: falsche Antworten zum Antippen, die naheliegendsten zuerst (SPEC 6.7). */
+    falsch: z.array(z.string().min(2).max(60)).min(3).max(8),
     pfad: z.string().min(10).optional(),
     svg: z.string().startsWith('<svg').optional(),
     quelle: z.string().min(1),
@@ -29,4 +31,4 @@ export type UmrisseFlaggenEintrag = z.infer<typeof umrisseFlaggenEintragSchema>;
 
 /** Was die Spiellogik von einem Eintrag braucht. */
 export type Bild = Pick<UmrisseFlaggenEintrag, 'id' | 'motiv' | 'loesung' | 'schwierigkeit'> &
-  Partial<Pick<UmrisseFlaggenEintrag, 'pfad' | 'svg'>>;
+  Partial<Pick<UmrisseFlaggenEintrag, 'pfad' | 'svg' | 'falsch'>>;

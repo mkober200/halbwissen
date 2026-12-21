@@ -102,6 +102,7 @@ export function testInhalte(): InhaltsQuelle {
           pfad: 'M0 0L1 0L1 1Z',
           loesung: 'Testland',
           aliase: [],
+          falsch: ['Anderland', 'Drittland', 'Viertland', 'Fünftland'],
           schwierigkeit: 1,
         } as MitId);
       } else if (wofuer === 'summen') {

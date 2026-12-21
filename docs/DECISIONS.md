@@ -1638,3 +1638,16 @@ Format pro Eintrag:
 - **Betrifft:** SPEC 4.3 (Spielkarte), `src/partie/ui/SpielkartenAnsicht.tsx`, `src/partie/staffelText.ts`, `src/i18n/de.json` (`spiele.<id>.lobby`)
 - **Entscheidung:** Wo ein Spiel in der Lobby anders läuft als auf einem Handy, zeigt die Spielkarte dort eigene Sätze. Sie stehen unter `spiele.<id>.lobby` und ersetzen nur die Sätze, die es dort gibt. Bisher: Emoji-Rätsel (eintippen statt rufen, Chips nach Zeit), Wundertüte (eigener Knopf zum Bieten), Reaktion (jeder auf dem eigenen Handy).
 - **Begründung:** Wunsch des Nutzers (21.12.2026): „Passe die Beschreibungen jeweils an.“ Sätze wie „Das Handy liegt in der Mitte“ stimmen in der Lobby nicht.
+
+## 2026-12-21 · Umrisse & Flaggen in der Lobby
+
+- **Betrifft:** SPEC 6.7 (Umrisse & Flaggen), 17.4, 18.7, ergänzt „Umrisse & Flaggen: Ablauf und Sonderfälle“, `src/games/umrisseFlaggen/logic.ts`, `src/games/umrisseFlaggen/ui/UmrisseFlaggenRunde.tsx`, `src/lobby/ui/spiele/UmrisseWartet.tsx`, `src/engine/scoring.ts`, `scripts/umrisse.ts`, `content/umrisseFlaggen`
+- **Entscheidung:** In der Lobby läuft das Spiel wie in der SPEC: Alle sehen zugleich das Bild und vier Antworten, jeder hat 10 Sekunden und tippt einmal. Auf einem Handy bleibt es beim Rufen.
+  - **Ablauf:** 6 Bilder, vom leichtesten zum schwersten. Haben alle getippt oder ist die Zeit um, sehen alle die Lösung, wer was getippt hat und wie schnell die Richtigen waren. Die Lösung steht 6 Sekunden, dann kommt das nächste Bild von selbst; der Host kann vorher „Nächstes Bild“ tippen.
+  - **Chips:** jede richtige Antwort +50, dazu Tempobonus bis +50, linear nach der Zeit, die noch übrig war, auf 5 gerundet (`umrisseLobbyChips`): sofort +100, nach 5 Sekunden +75, in letzter Sekunde +50. Falsch oder keine Antwort: nichts. Die Zeit misst das eigene Handy (SPEC 18.7), Pausen zählen nicht mit.
+  - **6 statt 8 Bilder:** So bringt ein Auftritt höchstens 600 Chips, genauso viel wie auf einem Handy (8 × 75), und das Spiel dauert in der Lobby höchstens gut anderthalb Minuten.
+  - **Falsche Antworten:** Jedes Bild hat im Inhalt sechs falsche Antworten (`falsch`), das Spiel lost drei davon aus. `npm run content:umrisse` erzeugt sie: bei Umrissen die nächsten Nachbarn derselben Art (Länder bei Ländern, Bundesländer bei Bundesländern, gemessen von Mittelpunkt zu Mittelpunkt), bei Flaggen zuerst bis zu drei ähnlich aussehende (Liste im Skript, z. B. Niederlande/Luxemburg/Russland), dann die Nachbarn.
+  - **Geheim:** Welche Antwort stimmt, bleibt beim Host, bis das Bild vorbei ist. Was die anderen getippt haben, sieht man erst mit der Lösung. Spätere Bilder verlassen den Host nicht.
+  - **Ehrungen:** In der Lobby zählt jede richtige Antwort für „Lexikon“.
+  - **Spielkarte in der Lobby:** 1. Ein Umriss oder eine Flagge erscheint, dazu vier Antworten. 2. Tipp die richtige an. Du hast 10 Sekunden und nur einen Versuch. 3. Danach seht ihr die Lösung. 6 Bilder, es wird schwerer. Chips: +50 pro richtiger Antwort, dazu bis +50 für Tempo.
+- **Begründung:** Wunsch des Nutzers (20.12.2026): „Binde die neuen Spiele sofort alle ein.“ Die Form steht in SPEC 6.7 und in „Umrisse & Flaggen: Ablauf und Sonderfälle“. Weniger Bilder, weil die Lobby pro Spiel schneller gehen soll (Wunsch vom 21.12.2026) und ein Auftritt nicht mehr bringen soll als auf einem Handy.

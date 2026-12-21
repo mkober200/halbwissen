@@ -342,7 +342,13 @@
       "schritt1": "Das Handy liegt in der Mitte: ein Umriss oder eine Flagge erscheint.",
       "schritt2": "Wer es weiß, ruft das Land laut. Jeder darf pro Bild einmal rufen.",
       "schritt3": "Auflösen tippen und antippen, wer zuerst richtig gerufen hat. 8 Bilder, es wird schwerer.",
-      "chips": "+75 pro Treffer."
+      "chips": "+75 pro Treffer.",
+      "lobby": {
+        "schritt1": "Ein Umriss oder eine Flagge erscheint, dazu vier Antworten.",
+        "schritt2": "Tipp die richtige an. Du hast 10 Sekunden und nur einen Versuch.",
+        "schritt3": "Danach seht ihr die Lösung. 6 Bilder, es wird schwerer.",
+        "chips": "+50 pro richtiger Antwort, dazu bis +50 für Tempo."
+      }
     },
     "topZehn": {
       "name": "Top-10-Liste",
@@ -1145,7 +1151,14 @@
     "ende": "Erkannt: {{anzahl}} von {{gesamt}}",
     "treffer_one": "{{count}} Treffer",
     "treffer_other": "{{count}} Treffer",
-    "keinTreffer": "kein Treffer"
+    "keinTreffer": "kein Treffer",
+    "lobbyHinweis": "Tipp die richtige Antwort an. Du hast nur einen Versuch.",
+    "lobbyDeinTipp": "Dein Tipp: {{antwort}}",
+    "lobbyZeitUm": "Zeit um!",
+    "lobbyRichtig": "richtig in {{sekunden}} s",
+    "lobbyGetippt": "tippte {{antwort}}",
+    "lobbyKeineAntwort": "keine Antwort",
+    "lobbyNaechstes": "Nächstes Bild"
   },
   "topZehn": {
     "stand": "Stand {{jahr}}",

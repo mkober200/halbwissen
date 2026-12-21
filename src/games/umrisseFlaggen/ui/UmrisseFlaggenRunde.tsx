@@ -16,7 +16,10 @@ import {
   WeiterKnopf,
   Zeilen,
 } from '@/partie/ui/gemeinsam';
+import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
+import { AntwortOption } from '@/partie/ui/Rueckmeldung';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
+import { useStoppuhr } from '@/partie/ui/stoppuhr';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { useTheme } from '@/ui/theme';
@@ -34,6 +37,14 @@ type Props = RundenProps<UmrisseFlaggenZustand, UmrisseFlaggenAktion>;
 
 /** Höhe des Bilds in pt; auf kleinen Handys bleibt es kleiner, damit nichts scrollt. */
 const BILD_HOEHE = 220;
+/** Lobby: Unter dem Bild stehen vier Antworten, darum ist es dort kleiner. */
+const BILD_HOEHE_LOBBY = 150;
+/** Lobby: In der Lösung steht darunter die Liste aller Spieler. */
+const BILD_HOEHE_LOESUNG = 96;
+const BUCHSTABEN = ['A', 'B', 'C', 'D'];
+
+/** „7,4“ für 7.412 ms. */
+const sekunden = (ms: number): string => (ms / 1000).toFixed(1).replace('.', ',');
 
 /**
  * Umrisse & Flaggen im Ruf-Modus (SPEC 3.4, DECISIONS.md „Umrisse & Flaggen: Ablauf und
@@ -41,6 +52,11 @@ const BILD_HOEHE = 220;
  */
 export function UmrisseFlaggenRunde(props: Props) {
   const { zustand: z } = props;
+  if (z.modus === 'lobby') {
+    if (z.schritt === 'raten') return <Antippen key={`uf-tipp-${z.index}`} {...props} />;
+    if (z.schritt === 'loesung') return <Loesung key={`uf-loesung-${z.index}`} {...props} />;
+    return null;
+  }
   if (z.schritt === 'raten' || z.schritt === 'wer') {
     return <Raten key={`uf-${z.index}`} {...props} />;
   }
@@ -55,11 +71,17 @@ export function UmrisseFlaggenRunde(props: Props) {
 }
 
 /** Umriss (einfarbig auf Papier) oder Flagge (mit dünnem Rand), auf allen Handys gleich. */
-function BildKarte({ bild }: { bild: Bild }) {
+export function BildKarte({
+  bild,
+  hoechstens = BILD_HOEHE,
+}: {
+  bild: Pick<Bild, 'motiv' | 'pfad' | 'svg'>;
+  hoechstens?: number;
+}) {
   const { t } = useTranslation();
   const { farben, modus } = useTheme();
   const [breite, setBreite] = useState(0);
-  const hoehe = Math.min(BILD_HOEHE, breite * (bild.motiv === 'flagge' ? 0.75 : 1));
+  const hoehe = Math.min(hoechstens, breite * (bild.motiv === 'flagge' ? 0.75 : 1));
   const xml =
     bild.motiv === 'flagge'
       ? bild.svg
@@ -173,6 +195,123 @@ function Raten({ zustand: z, spieler, pausiert, senden }: Props) {
           />
         </>
       )}
+    </View>
+  );
+}
+
+/**
+ * Lobby (SPEC 6.7): das Bild und vier Antworten auf dem eigenen Handy. Jeder tippt einmal; die
+ * Zeit bis zum Tipp misst das Handy, Pausen zählen nicht mit.
+ */
+function Antippen({ zustand: z, pausiert, senden }: Props) {
+  const { t } = useTranslation();
+  const lobby = useLobbyZug();
+  const stoppuhr = useStoppuhr(pausiert);
+  const [getippt, setGetippt] = useState<number | null>(null);
+  const r = aktuellesBild(z);
+  const ich = lobby?.ich ?? null;
+  if (!r || ich === null) return null;
+  const frist = lobby?.frist ?? null;
+  const tippe = (option: number) => {
+    if (getippt !== null || pausiert) return;
+    setGetippt(option);
+    senden({ typ: 'antwort', spieler: ich, option, zeitMs: stoppuhr() });
+  };
+  return (
+    <View style={styles.block} testID={`uf-tippen-${z.index}`}>
+      <BandBlock>
+        <View style={styles.kopf}>
+          <View style={styles.flex}>
+            <Schrift art="etikett">
+              {t('umrisseFlaggen.bildVon', { nummer: z.index + 1, anzahl: z.bilder.length })}
+            </Schrift>
+            <Schrift art="ueberschrift">{t(`umrisseFlaggen.frage.${r.motiv}`)}</Schrift>
+          </View>
+          {frist ? (
+            // Die Zeit läuft beim Host ab; die Uhr hier zeigt sie nur an.
+            <Timer
+              key={frist.name}
+              dauerMs={frist.dauerMs}
+              laeuft={frist.endet !== null}
+              groesse={56}
+              gefuellt
+              testID="uf-timer"
+            />
+          ) : null}
+        </View>
+      </BandBlock>
+      <BildKarte bild={r} hoechstens={BILD_HOEHE_LOBBY} />
+      {(z.optionen[z.index] ?? []).map((option, i) => (
+        <AntwortOption
+          key={option}
+          buchstabe={BUCHSTABEN[i] ?? ''}
+          text={option}
+          richtig={false}
+          falsch={false}
+          disabled={pausiert || getippt !== null}
+          onPress={() => tippe(i)}
+          testID={`uf-option-${i}`}
+        />
+      ))}
+      <Schrift art="klein" gedaempft>
+        {t('umrisseFlaggen.lobbyHinweis')}
+      </Schrift>
+    </View>
+  );
+}
+
+/**
+ * Lobby: die Lösung für alle. Darunter, wer was getippt hat, wie schnell die Richtigen waren und
+ * was sie dafür bekommen.
+ */
+function Loesung({ zustand: z, spieler, senden }: Props) {
+  const { t } = useTranslation();
+  const r = aktuellesBild(z);
+  const runde = z.runden[z.index];
+  if (!r || !runde) return null;
+  const optionen = z.optionen[z.index] ?? [];
+  const stimmt = (id: SpielerId) => runde.getippt[id]?.option === runde.richtig;
+  // Die Richtigen nach Zeit, dann alle anderen in ihrer Reihenfolge.
+  const rang = (id: SpielerId) =>
+    stimmt(id) ? (runde.getippt[id]?.zeitMs ?? 0) : Number.POSITIVE_INFINITY;
+  const reihe = [...z.teilnehmer].sort((a, b) => rang(a) - rang(b));
+  const letztes = z.index + 1 >= z.bilder.length;
+  return (
+    <View style={styles.block} testID="aufloesung">
+      <BildKarte bild={r} hoechstens={BILD_HOEHE_LOESUNG} />
+      <Merkzettel
+        art="richtig"
+        titel={r.loesung}
+        oben={t('umrisseFlaggen.loesung')}
+        testID="uf-loesung"
+      />
+      <Zeilen>
+        {reihe.map((id) => {
+          const p = spielerMitId(spieler, id);
+          const tipp = runde.getippt[id];
+          const antwort = tipp && tipp.option !== null ? optionen[tipp.option] : undefined;
+          return (
+            <SpielerZeile
+              key={id}
+              name={p.name}
+              avatar={p.avatar}
+              zusatz={
+                antwort === undefined
+                  ? t('umrisseFlaggen.lobbyKeineAntwort')
+                  : stimmt(id)
+                    ? t('umrisseFlaggen.lobbyRichtig', { sekunden: sekunden(tipp?.zeitMs ?? 0) })
+                    : t('umrisseFlaggen.lobbyGetippt', { antwort })
+              }
+              hinten={<ChipDelta betrag={runde.chips[id] ?? 0} spieler={id} />}
+              hervorgehoben={stimmt(id)}
+            />
+          );
+        })}
+      </Zeilen>
+      <WeiterKnopf
+        titel={letztes ? undefined : t('umrisseFlaggen.lobbyNaechstes')}
+        onPress={() => senden({ typ: 'weiter' })}
+      />
     </View>
   );
 }

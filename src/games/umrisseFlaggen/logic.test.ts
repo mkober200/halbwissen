@@ -1,5 +1,5 @@
 import type { BasisAktion } from '../../engine/minispiel';
-import { UMRISSE_FLAGGEN } from '../../engine/scoring';
+import { UMRISSE_FLAGGEN, umrisseLobbyChips } from '../../engine/scoring';
 import { kontext, ok, spielerListe } from '../../engine/testhilfen';
 import { Zufall } from '../../engine/zufall';
 import type { Bild } from './inhalt';
@@ -93,5 +93,184 @@ describe('Umrisse & Flaggen (SPEC 6.7, Ruf-Modus 3.4)', () => {
   it('kommt mit wenig Inhalt aus', () => {
     expect(neu(inhalte.slice(0, 2)).bilder).toHaveLength(2);
     expect(neu([]).schritt).toBe('aufloesung');
+  });
+});
+
+describe('Umrisse & Flaggen in der Lobby (SPEC 6.7, DECISIONS.md „Umrisse & Flaggen in der Lobby“)', () => {
+  const vier = spielerListe(4);
+  const kl = kontext(vier);
+  const mitFalschen: Bild[] = inhalte.map((b, i) => ({
+    ...b,
+    falsch: [`Falsch ${i}a`, `Falsch ${i}b`, `Falsch ${i}c`, `Falsch ${i}d`, `Falsch ${i}e`],
+  }));
+  const lobby = (liste = mitFalschen) =>
+    umrisseFlaggen.start({ spieler: vier, modus: 'lobby' }, liste, new Zufall(2));
+  const los = (z: UmrisseFlaggenZustand, a: Aktion) => ok(umrisseFlaggen.reduce(z, a, kl));
+  const richtig = (z: UmrisseFlaggenZustand) =>
+    z.optionen[z.index]!.indexOf(z.bilder[z.index]!.loesung);
+  const falsch = (z: UmrisseFlaggenZustand) => (richtig(z) + 1) % 4;
+  const tipp = (spieler: string, option: number, zeitMs: number): Aktion => ({
+    typ: 'antwort',
+    spieler,
+    option,
+    zeitMs,
+  });
+
+  it('gibt für Tempo bis zu +50 dazu, linear und auf 5 gerundet', () => {
+    expect([0, 1_000, 2_500, 5_000, 7_400, 9_900, 10_000, 60_000].map(umrisseLobbyChips)).toEqual([
+      100, 95, 90, 75, 65, 50, 50, 50,
+    ]);
+  });
+
+  it('zeigt 6 Bilder mit je vier Antworten, eine davon richtig, und jeder hat 10 Sekunden', () => {
+    const z = lobby();
+    expect(umrisseFlaggen.inhaltsbedarf(4, 'lobby')).toBe(6);
+    expect(umrisseFlaggen.inhaltsbedarf(4, 'einHandy')).toBe(8);
+    expect(z.bilder).toHaveLength(UMRISSE_FLAGGEN.lobbyBilder);
+    expect(z.bilder.map((b) => b.schwierigkeit)).toEqual(
+      [...z.bilder.map((b) => b.schwierigkeit)].sort(),
+    );
+    z.bilder.forEach((b, i) => {
+      const optionen = z.optionen[i]!;
+      expect(optionen).toHaveLength(4);
+      expect(new Set(optionen).size).toBe(4);
+      expect(optionen).toContain(b.loesung);
+      for (const o of optionen) if (o !== b.loesung) expect(b.falsch).toContain(o);
+    });
+    // Die richtige Antwort steht nicht immer an derselben Stelle.
+    expect(new Set(z.bilder.map((b, i) => z.optionen[i]!.indexOf(b.loesung))).size).toBeGreaterThan(
+      1,
+    );
+    expect(umrisseFlaggen.schritt(z)).toEqual({
+      name: 'raten-0',
+      offen: ['s1', 's2', 's3', 's4'],
+      geheim: true,
+      timerMs: 10_000,
+    });
+    expect(umrisseFlaggen.zug?.(z, 's3')).toEqual({ name: 'raten-0', timerMs: 10_000 });
+    expect(umrisseFlaggen.ablauf?.(z)).toBeNull();
+  });
+
+  it('lässt jeden nur einmal tippen', () => {
+    let z = lobby();
+    z = los(z, tipp('s1', falsch(z), 2_000)).zustand;
+    expect(umrisseFlaggen.reduce(z, tipp('s1', richtig(z), 3_000), kl)).toEqual({
+      ok: false,
+      grund: 'nicht-offen',
+    });
+    expect(umrisseFlaggen.schritt(z).offen).toEqual(['s2', 's3', 's4']);
+    expect(umrisseFlaggen.zug?.(z, 's1')).toBeNull();
+  });
+
+  it('gibt +50 und den Tempobonus für jede richtige Antwort, dann die Lösung', () => {
+    let z = lobby();
+    const r = richtig(z);
+    z = los(z, tipp('s1', r, 5_000)).zustand;
+    z = los(z, tipp('s2', r, 1_000)).zustand;
+    z = los(z, tipp('s3', falsch(z), 500)).zustand;
+    expect(z.schritt).toBe('raten');
+    const ende = los(z, { typ: 'zeitAbgelaufen', spieler: 's4' });
+    z = ende.zustand;
+    expect(ende.chips).toEqual({ s1: 75, s2: 95 });
+    expect(z.schritt).toBe('loesung');
+    expect(z.runden).toEqual([
+      {
+        getippt: {
+          s1: { option: r, zeitMs: 5_000 },
+          s2: { option: r, zeitMs: 1_000 },
+          s3: { option: (r + 1) % 4, zeitMs: 500 },
+          s4: { option: null, zeitMs: 10_000 },
+        },
+        richtig: r,
+        chips: { s1: 75, s2: 95 },
+      },
+    ]);
+    // Der Schnellste unter den Richtigen.
+    expect(z.treffer).toEqual(['s2']);
+    expect(umrisseFlaggen.schritt(z)).toEqual({
+      name: 'loesung-0',
+      offen: [],
+      geheim: false,
+      timerMs: null,
+    });
+    expect(umrisseFlaggen.ablauf?.(z)).toEqual({ name: 'loesung-0', timerMs: 6_000 });
+    const sicht = umrisseFlaggen.oeffentlich(z) as { aktuell: { loesung: string | null } };
+    expect(sicht.aktuell.loesung).toBe(z.bilder[0]!.loesung);
+  });
+
+  it('lehnt Unsinn ab und lässt die Zeit nie über 10 Sekunden gelten', () => {
+    let z = lobby();
+    const nein = (a: Aktion) => umrisseFlaggen.reduce(z, a, kl);
+    expect(nein(tipp('s1', 4, 1_000))).toEqual({ ok: false, grund: 'option-ungueltig' });
+    expect(nein(tipp('s1', -1, 1_000))).toEqual({ ok: false, grund: 'option-ungueltig' });
+    expect(nein(tipp('s1', 1.5, 1_000))).toEqual({ ok: false, grund: 'option-ungueltig' });
+    expect(nein(tipp('s1', 0, -5))).toEqual({ ok: false, grund: 'zeit-ungueltig' });
+    expect(nein(tipp('x', 0, 1_000))).toEqual({ ok: false, grund: 'nicht-offen' });
+    expect(nein({ typ: 'aufdecken' })).toEqual({ ok: false, grund: 'falscher-schritt' });
+    expect(nein({ typ: 'treffer', rater: 's1' })).toEqual({ ok: false, grund: 'falscher-schritt' });
+    expect(nein({ typ: 'weiter' })).toEqual({ ok: false, grund: 'falscher-schritt' });
+    z = los(z, tipp('s1', richtig(z), 99_000)).zustand;
+    expect(z.tipps.s1).toEqual({ option: richtig(z), zeitMs: 10_000 });
+  });
+
+  it('spielt alle Bilder und zählt am Ende die Chips zusammen', () => {
+    let z = lobby();
+    const gesamt: Record<string, number> = {};
+    for (let i = 0; i < UMRISSE_FLAGGEN.lobbyBilder; i += 1) {
+      expect(umrisseFlaggen.schritt(z).name).toBe(`raten-${i}`);
+      for (const s of vier) {
+        const e = los(z, tipp(s.id, s.id === 's1' ? richtig(z) : falsch(z), 2_500));
+        z = e.zustand;
+        for (const [id, c] of Object.entries(e.chips ?? {})) gesamt[id] = (gesamt[id] ?? 0) + c;
+      }
+      expect(umrisseFlaggen.fertig(z)).toBe(false);
+      z = los(z, { typ: 'weiter' }).zustand;
+    }
+    expect(umrisseFlaggen.fertig(z)).toBe(true);
+    expect(gesamt).toEqual({ s1: 540 });
+    expect(z.ergebnis).toEqual({ chips: { s1: 540 } });
+    // Für die Ehrung „Lexikon“ zählt jede richtige Antwort.
+    expect(umrisseFlaggen.statistik(z)).toEqual({ s1: { richtigWissen: 6 } });
+  });
+
+  it('löst auf, wenn der Letzte, der noch tippt, die Partie verlässt', () => {
+    let z = lobby();
+    for (const id of ['s1', 's2', 's3']) z = los(z, tipp(id, richtig(z), 5_000)).zustand;
+    const e = umrisseFlaggen.spielerEntfernt(z, 's4', kl);
+    expect(e.zustand.schritt).toBe('loesung');
+    expect(e.chips).toEqual({ s1: 75, s2: 75, s3: 75 });
+    expect(e.zustand.runden[0]!.getippt).not.toHaveProperty('s4');
+    // Mehrere gleich schnell: Der Erste in der Reihe gilt als Schnellster für die Statistik.
+    expect(e.zustand.treffer).toEqual(['s1']);
+  });
+
+  it('verrät dem Handy nicht, welche Antwort stimmt, und nichts von den anderen', () => {
+    let z = lobby();
+    z = los(z, tipp('s1', richtig(z), 4_000)).zustand;
+    const meins = umrisseFlaggen.lokal!(z, 's2');
+    expect(meins.teilnehmer[0]).toBe('s2');
+    expect(meins.bilder[0]).toMatchObject({ pfad: z.bilder[0]!.pfad, loesung: '', falsch: [] });
+    expect(meins.optionen[0]).toEqual(z.optionen[0]);
+    expect(meins.optionen.slice(1)).toEqual([[], [], [], [], []]);
+    expect(meins.tipps).toEqual({});
+    expect(umrisseFlaggen.lokal!(z, 's1').tipps).toEqual({
+      s1: { option: richtig(z), zeitMs: 4_000 },
+    });
+    // Weder Handy noch öffentliche Sicht nennen die Lösung oder ein späteres Bild.
+    const text = JSON.stringify([meins, umrisseFlaggen.oeffentlich(z)]);
+    expect(text).not.toContain('"loesung":"L');
+    for (const b of z.bilder.slice(1)) expect(text).not.toContain(b.loesung);
+    for (const id of ['s2', 's3', 's4']) z = los(z, { typ: 'zeitAbgelaufen', spieler: id }).zustand;
+    const danach = umrisseFlaggen.lokal!(z, null);
+    expect(danach.bilder[0]!.loesung).toBe(z.bilder[0]!.loesung);
+    expect(danach.tipps).toEqual(z.tipps);
+    expect(danach.optionen.slice(1)).toEqual([[], [], [], [], []]);
+  });
+
+  it('kommt mit wenig oder keinem Inhalt aus', () => {
+    expect(lobby(mitFalschen.slice(0, 2)).bilder).toHaveLength(2);
+    expect(umrisseFlaggen.fertig(lobby([]))).toBe(true);
+    // Ohne falsche Antworten bleibt nur die richtige stehen.
+    expect(lobby(inhalte).optionen[0]).toHaveLength(1);
   });
 });
