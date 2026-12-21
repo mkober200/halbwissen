@@ -216,7 +216,8 @@ function naechsteFrage(z: EinerMeinungZustand): EinerMeinungZustand {
 export const einerMeinung: Minispiel<EinerMeinungZustand, EinerMeinungAktion, Frage> = {
   id: 'einerMeinung',
   saeule: 'soziales',
-  minSpieler: 3,
+  // Zu dritt wenig Sinn (DECISIONS.md „Exot und Einer Meinung erst ab 4 Spielern“).
+  minSpieler: 4,
   langsam: true,
   einstieg: false,
   geheimeSchluessel: ['eingaben'],

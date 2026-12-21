@@ -10,6 +10,7 @@ import { personenAnzahl } from '../games/kennstDuMich/logic';
 import { fragenAnzahl as schaetzFragen } from '../games/schaetzWette/logic';
 import { summen, summerAnzahl } from '../games/summen/logic';
 import { fragenAnzahl } from '../games/werVonUns/logic';
+import de from '../i18n/de.json';
 import { LOBBY_SPIELE } from '../lobby/spiele';
 import { dauerSekunden, prognoseMinuten } from './dauer';
 import { neuePartie } from './partie';
@@ -66,24 +67,26 @@ describe('Lobby: kürzere Spiele', () => {
     }
   });
 
-  it('sagt für die Lobby etwa 15, 25 und 40 Minuten voraus, kürzer als auf einem Handy', () => {
+  it('sagt für die Lobby etwa 15, 25 und 35 bis 40 Minuten voraus, kürzer als auf einem Handy', () => {
     for (const n of [3, 5, 8, 12]) {
       const lobby = (['kurz', 'normal', 'lang'] as const).map((l) =>
         prognoseMinuten(l, 'lobby', n, LOBBY_SPIELE),
       );
-      // Lang: Seit alle 22 Spiele in der Lobby laufen, rundet die Prognose auf 40 statt 35.
-      expect(lobby).toEqual([15, 25, 40]);
+      // Lang: Mit allen 22 Spielen rundet die Prognose auf 40. Zu dritt fehlen vier eher lange
+      // Spiele (ab 4 Spielern), dort bleibt es bei 35.
+      expect(lobby).toEqual([15, 25, n === 3 ? 35 : 40]);
       expect(prognoseMinuten('normal', 'einHandy', n)).toBeGreaterThan(lobby[1]!);
     }
   });
 });
 
 describe('Mindestzahl an Spielern pro Spiel', () => {
-  it('lost „Wer von uns …?“ und „Hand aufs Herz“ erst ab 4 Spielern aus', () => {
-    expect(SPIEL_IDS.filter((id) => MINISPIELE[id].minSpieler > 3).sort()).toEqual([
-      'handAufsHerz',
-      'werVonUns',
-    ]);
+  const AB_VIER = ['einerMeinung', 'exot', 'handAufsHerz', 'werVonUns'];
+
+  it('lost „Wer von uns …?“, „Hand aufs Herz“, Exot und Einer Meinung erst ab 4 Spielern aus', () => {
+    expect(SPIEL_IDS.filter((id) => MINISPIELE[id].minSpieler > 3).sort()).toEqual(AB_VIER);
+    // Kein Spiel verlangt mehr als 4.
+    expect(SPIEL_IDS.every((id) => MINISPIELE[id].minSpieler <= 4)).toBe(true);
     for (const modus of ['einHandy', 'lobby'] as const) {
       const gesehen = { drei: new Set<string>(), vier: new Set<string>() };
       for (let seed = 1; seed <= 60; seed += 1) {
@@ -105,8 +108,27 @@ describe('Mindestzahl an Spielern pro Spiel', () => {
           expect(partie.wert.plan).toHaveLength(RUNDEN.lang);
         }
       }
-      expect(gesehen.drei.has('werVonUns') || gesehen.drei.has('handAufsHerz')).toBe(false);
-      expect(gesehen.vier.has('werVonUns') && gesehen.vier.has('handAufsHerz')).toBe(true);
+      expect(AB_VIER.filter((id) => gesehen.drei.has(id))).toEqual([]);
+      expect(AB_VIER.filter((id) => gesehen.vier.has(id))).toEqual(AB_VIER);
     }
+  });
+
+  it('lässt zu dritt genug Spiele für jede Länge, auch in der Lobby', () => {
+    const zuDritt = (ids: readonly string[]) =>
+      ids.filter((id) => MINISPIELE[id as keyof typeof MINISPIELE].minSpieler <= 3);
+    // Eine lange Partie braucht 14 Spiele und das Finale.
+    expect(zuDritt(SPIEL_IDS)).toHaveLength(18);
+    expect(zuDritt(LOBBY_SPIELE).length).toBeGreaterThanOrEqual(RUNDEN.lang - 1);
+    // Vier Spiele in Reserve, damit das Veto auch zu dritt ein neues Spiel bringt.
+    expect(zuDritt(SPIEL_IDS).length - (RUNDEN.lang - 1)).toBe(4);
+  });
+
+  it('nennt in der Anleitung jedes Spiel, das erst ab 4 Spielern kommt, und wie viele bleiben', () => {
+    const text = de.anleitung.modi.p1;
+    for (const id of AB_VIER) {
+      expect([id, text.includes(de.spiele[id as 'exot'].name)]).toEqual([id, true]);
+    }
+    expect(text).toContain('erst ab 4 Spielern');
+    expect(text).toContain('Zu dritt bleiben 18 Spiele');
   });
 });

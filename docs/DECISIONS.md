@@ -1901,3 +1901,13 @@ Format pro Eintrag:
     - Chips: Wahre gefunden +60. Erfinder +50 pro reingelegtem Spieler. Köder bringt niemandem etwas.
   - Anleitung (Lobby): „Umrisse & Flaggen: … Richtig +20, dazu bis +20 für Tempo.“ Die Lobby-Spielkarte von Umrisse & Flaggen sagt „+20 pro richtiger Antwort, dazu bis +20 für Tempo.“
 - **Begründung:** Wunsch des Nutzers (21.12.2026): Kein Spiel soll über- oder unterbewertet sein. Er hat den Vorschlag „Alle sechs bauen“ freigegeben. Die Schätzung beruht auf angenommenen Trefferquoten, nicht auf gemessenen Runden.
+
+## 2026-12-21 · Exot und Einer Meinung erst ab 4 Spielern
+
+- **Betrifft:** ergänzt „Mindestzahl an Spielern pro Spiel“; SPEC 4.3, 6.13; `src/games/exot/logic.ts`, `src/games/einerMeinung/logic.ts`, Anleitung „So spielt ihr“
+- **Entscheidung:** Exot und Einer Meinung werden erst ab 4 Spielern ausgelost, am einen Handy und in der Lobby. Damit gibt es vier Spiele erst ab 4: „Wer von uns …?“, „Hand aufs Herz“, Exot und Einer Meinung. Alle anderen bleiben ab 3.
+  - **Zu dritt bleiben 18 Spiele.** Eine lange Partie braucht 14 Spiele und das Finale, es bleiben also 4 in Reserve (auch für das Veto).
+  - **Erfundene Wahrheit und Glaubst du mir?** bleiben ab 3: Zu dritt raten zwar nur zwei, das Spiel funktioniert aber.
+  - **Anleitung:** „So spielt ihr“ nennt die vier Spiele und sagt, dass zu dritt 18 Spiele bleiben.
+  - Auslosung, Veto und Prognose der Dauer richten sich wie bisher von selbst nach der Mindestzahl.
+- **Begründung:** Auftrag des Nutzers (21.12.2026): Spiele ab 4 stellen, wo es dem Spiel guttut, dabei genug Spiele lassen und es in der Anleitung offen sagen. Bei Exot ist zu dritt eine einzigartige Antwort fast geschenkt; bei Einer Meinung gibt es mit nur zwei anderen kaum Treffer.

@@ -254,7 +254,8 @@ function naechsteAufgabe(z: ExotZustand): ExotZustand {
 export const exot: Minispiel<ExotZustand, ExotAktion, Aufgabe> = {
   id: 'exot',
   saeule: 'wissen',
-  minSpieler: 3,
+  // Zu dritt wenig Sinn (DECISIONS.md „Exot und Einer Meinung erst ab 4 Spielern“).
+  minSpieler: 4,
   langsam: true,
   einstieg: false,
   geheimeSchluessel: ['aufgaben', 'eingaben', 'stimmen'],
