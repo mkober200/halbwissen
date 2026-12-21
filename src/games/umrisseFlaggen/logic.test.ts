@@ -41,7 +41,7 @@ describe('Umrisse & Flaggen (SPEC 6.7, Ruf-Modus 3.4)', () => {
     expect(umrisseFlaggen.schritt(z).name).toBe('wer-0');
   });
 
-  it('gibt +75 pro erstem Treffer, Keiner bringt nichts', () => {
+  it('gibt +75 pro erstem Treffer und +50 für den mit den meisten, Keiner bringt nichts', () => {
     let z = neu();
     const treffer: (string | null)[] = ['s1', 's1', null, 's2', 's1', null, null, null];
     let chips: Record<string, number> | undefined;
@@ -52,13 +52,36 @@ describe('Umrisse & Flaggen (SPEC 6.7, Ruf-Modus 3.4)', () => {
       chips = e.chips;
     }
     expect(z.schritt).toBe('aufloesung');
-    expect(chips).toEqual({ s1: 225, s2: 75 });
+    expect(chips).toEqual({ s1: 275, s2: 75 });
+    expect(z.ergebnis?.posten?.s1).toEqual([
+      { art: 'treffer', betrag: 225, anzahl: 3 },
+      { art: 'platz', betrag: 50, anzahl: 1 },
+    ]);
     expect(umrisseFlaggen.statistik(z)).toEqual({
       s1: { richtigWissen: 3 },
       s2: { richtigWissen: 1 },
     });
     z = tu(z, { typ: 'weiter' }).zustand;
     expect(umrisseFlaggen.fertig(z)).toBe(true);
+  });
+
+  it('teilt die +50 bei Gleichstand und gibt sie niemandem ohne Treffer', () => {
+    const spiele = (raterListe: (string | null)[]) => {
+      let z = neu();
+      let chips: Record<string, number> | undefined;
+      for (const rater of raterListe) {
+        z = tu(z, { typ: 'aufdecken' }).zustand;
+        const e = tu(z, { typ: 'treffer', rater });
+        z = e.zustand;
+        chips = e.chips;
+      }
+      return chips;
+    };
+    expect(spiele(['s1', 's2', 's1', 's2', null, null, null, null])).toEqual({
+      s1: 175,
+      s2: 175,
+    });
+    expect(spiele([null, null, null, null, null, null, null, null])).toEqual({});
   });
 
   it('deckt nach Ablauf der Zeit selbst auf und zählt danach als keiner', () => {
@@ -241,11 +264,15 @@ describe('Umrisse & Flaggen in der Lobby (SPEC 6.7, DECISIONS.md „Umrisse & Fl
       z = los(z, { typ: 'weiter' }).zustand;
     }
     expect(umrisseFlaggen.fertig(z)).toBe(true);
-    expect(gesamt).toEqual({ s1: 210 });
-    // Übersicht: alle Treffer zusammen, dazu der Tempobonus aller Bilder.
-    expect(z.ergebnis?.chips).toEqual({ s1: 210 });
+    // 6 × 35 = 210, dazu mit dem letzten Bild +50 für den Besten.
+    expect(gesamt).toEqual({ s1: 260 });
+    expect(z.runden.at(-1)?.chips).toEqual({ s1: 85 });
+    expect(z.runden.at(-1)?.posten?.s1?.at(-1)).toEqual({ art: 'platz', betrag: 50, anzahl: 1 });
+    // Übersicht: alle Treffer zusammen, dazu der Tempobonus aller Bilder und der Platz.
+    expect(z.ergebnis?.chips).toEqual({ s1: 260 });
     expect(z.ergebnis?.posten?.s1?.[0]).toEqual({ art: 'treffer', betrag: 120, anzahl: 6 });
-    expect(z.ergebnis?.posten?.s1?.reduce((s, p) => s + p.betrag, 0)).toBe(210);
+    expect(z.ergebnis?.posten?.s1?.at(-1)).toEqual({ art: 'platz', betrag: 50, anzahl: 1 });
+    expect(z.ergebnis?.posten?.s1?.reduce((s, p) => s + p.betrag, 0)).toBe(260);
     // Für die Ehrung „Lexikon“ zählt jede richtige Antwort.
     expect(umrisseFlaggen.statistik(z)).toEqual({ s1: { richtigWissen: 6 } });
   });

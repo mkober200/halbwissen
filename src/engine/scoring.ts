@@ -278,6 +278,12 @@ export const EMOJI_RAETSEL = {
 export const UMRISSE_FLAGGEN = {
   /** Ein Handy: wer zuerst richtig gerufen hat. */
   treffer: 75,
+  /**
+   * Am Ende einmal für den Besten des Auftritts, in beiden Modi (am einen Handy die meisten
+   * Treffer, in der Lobby die meisten Chips). Gleich gute teilen. DECISIONS.md „Umrisse & Flaggen:
+   * +50 für den Besten“.
+   */
+  besterBonus: 50,
   /** Bilder pro Auftritt, die Schwierigkeit steigt. */
   bilder: 8,
   /** So lange darf geraten werden, dann deckt die App von selbst auf. */

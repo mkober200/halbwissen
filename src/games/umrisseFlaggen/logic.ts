@@ -8,7 +8,10 @@
  * Treffer +75.
  *
  * Lobby: 6 Bilder. Alle sehen zugleich das Bild und vier Antworten und haben 10 Sekunden. Jeder
- * tippt einmal. Richtig +50, dazu bis +50 für Tempo. Danach sehen alle die Lösung.
+ * tippt einmal. Richtig +20, dazu bis +20 für Tempo. Danach sehen alle die Lösung.
+ *
+ * In beiden Modi bekommt am Ende der Beste noch +50 (DECISIONS.md „Umrisse & Flaggen: +50 für den
+ * Besten“).
  */
 import {
   bisHier,
@@ -18,7 +21,15 @@ import {
   type Schritt,
   type Schrittergebnis,
 } from '../../engine/minispiel';
-import { bonusPosten, buendeleListen, type Posten, type PostenListe } from '../../engine/posten';
+import {
+  bonusPosten,
+  buendeleListen,
+  fuegePostenZusammen,
+  staffelPosten,
+  type Posten,
+  type PostenListe,
+} from '../../engine/posten';
+import { werteStaffel } from '../../engine/staffel';
 import { UMRISSE_FLAGGEN, umrisseLobbyChips } from '../../engine/scoring';
 import { erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
 import type { Bild } from './inhalt';
@@ -67,8 +78,26 @@ function aufloesen(z: UmrisseFlaggenZustand): Schrittergebnis<UmrisseFlaggenZust
   for (const id of z.treffer) {
     if (id && z.teilnehmer.includes(id)) chips[id] = (chips[id] ?? 0) + UMRISSE_FLAGGEN.treffer;
   }
-  const posten = bonusPosten(chips, 'treffer', (id) => z.treffer.filter((t) => t === id).length);
-  return { zustand: { ...z, schritt: 'aufloesung', ergebnis: { chips, posten } }, chips };
+  const bester = besterBonus(chips);
+  const posten = fuegePostenZusammen(
+    bonusPosten(chips, 'treffer', (id) => z.treffer.filter((t) => t === id).length),
+    staffelPosten(bester),
+  );
+  const gesamt = { ...chips };
+  for (const [id, b] of Object.entries(bester.bonus)) gesamt[id] = (gesamt[id] ?? 0) + b;
+  return {
+    zustand: { ...z, schritt: 'aufloesung', ergebnis: { chips: gesamt, posten } },
+    chips: gesamt,
+  };
+}
+
+/**
+ * +50 für den Besten des Auftritts (am einen Handy nach Treffern, in der Lobby nach Chips). Gleich
+ * gute teilen, wer nichts hat, bekommt nichts.
+ */
+function besterBonus(werte: Record<SpielerId, number>) {
+  const mitWert = Object.fromEntries(Object.entries(werte).filter(([, w]) => w > 0));
+  return werteStaffel(mitWert, { sieger: UMRISSE_FLAGGEN.besterBonus, kleinerBesser: false });
 }
 
 function treffer(z: UmrisseFlaggenZustand, rater: SpielerId | null) {
@@ -106,6 +135,15 @@ function loesen(z: UmrisseFlaggenZustand): Schrittergebnis<UmrisseFlaggenZustand
       ...(tempo > 0 ? [{ art: 'tempo', betrag: tempo } satisfies Posten] : []),
     ];
     if (schnellster === null || tipp.zeitMs < tipps[schnellster]!.zeitMs) schnellster = id;
+  }
+  // Nach dem letzten Bild: +50 für den mit den meisten Chips aus allen Bildern.
+  if (z.index + 1 >= z.bilder.length) {
+    const bisher = summe([...z.runden, { getippt: tipps, richtig, chips }]);
+    const bester = besterBonus(bisher);
+    for (const [id, b] of Object.entries(bester.bonus)) {
+      chips[id] = (chips[id] ?? 0) + b;
+      posten[id] = [...(posten[id] ?? []), ...staffelPosten(bester)[id]!];
+    }
   }
   return {
     zustand: {
@@ -267,6 +305,7 @@ export const umrisseFlaggen: Minispiel<UmrisseFlaggenZustand, UmrisseFlaggenAkti
           if (z.index + 1 < z.bilder.length) {
             return erfolg({ zustand: { ...z, index: z.index + 1, schritt: 'raten', tipps: {} } });
           }
+          // Alles ist schon gebucht, auch die +50 für den Besten mit dem letzten Bild.
           return erfolg({
             zustand: {
               ...z,
@@ -305,7 +344,12 @@ export const umrisseFlaggen: Minispiel<UmrisseFlaggenZustand, UmrisseFlaggenAkti
     };
     if (z.modus === 'lobby') {
       // Lobby: jede richtige Antwort zählt, nicht nur die schnellste.
-      for (const r of z.runden) Object.keys(r.chips).forEach(zaehle);
+      // Nach den Tipps, nicht nach den Chips: Die +50 für den Besten ist keine richtige Antwort.
+      for (const r of z.runden) {
+        for (const [id, tipp] of Object.entries(r.getippt)) {
+          if (tipp.option !== null && tipp.option === r.richtig) zaehle(id);
+        }
+      }
       return werte;
     }
     for (const id of z.treffer) if (id) zaehle(id);

@@ -2394,3 +2394,18 @@ Format pro Eintrag:
     - 1. Chips auf den setzen, der am schnellsten ist. 2. Gemischte Buchstaben in der richtigen Reihenfolge antippen. Noch mal antippen nimmt einen wieder weg. 3. 3 Wörter hintereinander (am einen Handy ab 6 Spielern 2), die Zeiten zählen zusammen.
     - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg.
 - **Begründung:** Wunsch des Nutzers (21.12.2026): „dass man nicht mit dem Zurück-Button den Buchstaben entfernt, sondern durch erneutes Tippen“ und „passe dann immer die Erklärvideos an, falls sich was am Spiel ändert“.
+
+## 2026-12-21 · Umrisse & Flaggen: +50 für den Besten
+
+- **Betrifft:** SPEC 6.7 (Umrisse & Flaggen), DECISIONS „Umrisse & Flaggen: Ablauf und Sonderfälle“, „Umrisse & Flaggen in der Lobby“, „Chip-Balance: Ausreißer angeglichen“; Spielkarte, Anleitung, Erklärung zu Umrisse & Flaggen
+- **Entscheidung:**
+  - Pro Bild bleibt alles wie bisher: am einen Handy +75 für den, der zuerst richtig gerufen hat; in der Lobby +20 pro richtiger Antwort und bis +20 für Tempo.
+  - Neu in beiden Modi: Am Ende bekommt der Beste des Auftritts einmal +50 (`UMRISSE_FLAGGEN.besterBonus`). Am einen Handy ist das, wer die meisten Treffer hat, in der Lobby, wer aus allen Bildern die meisten Chips hat (Tempo zählt also mit). Gleich gute teilen die +50 (auf 5 abgerundet, zu zweit je +25). Wer gar nichts hat, bekommt nichts. In der Lobby wird der Bonus mit dem letzten Bild gebucht und steht in dessen Lösung als „Platz 1“.
+  - Für die Ehrung „Lexikon“ zählen in der Lobby nur richtige Antworten, nicht der Bonus.
+  - Ändert sich ein Spiel, wird seine Erklärung zum Anschauen (Text, Bilder, Stimme) mit angepasst.
+  - Spielkarte „Umrisse & Flaggen“:
+    - Prinzip: Erkenne das Land am Umriss oder an der Flagge.
+    - 1. Das Handy liegt in der Mitte: ein Umriss oder eine Flagge erscheint. 2. Wer es weiß, ruft das Land laut. Jeder darf pro Bild einmal rufen. 3. Auflösen tippen und antippen, wer zuerst richtig gerufen hat. 8 Bilder, es wird schwerer.
+    - Chips: +75 pro Treffer. Wer am Ende die meisten hat, bekommt noch +50.
+  - Lobby-Spielkarte, Chips: „+20 pro richtiger Antwort, dazu bis +20 für Tempo. Wer am Ende die meisten Chips hat, bekommt noch +50.“
+- **Begründung:** Wunsch des Nutzers (21.12.2026): zuerst „pro ding 50 bekommt und tempo nochmal bis zu 50“, dann zurückgenommen: „ne lass so wie davor nur am ende insgesamt nochmal 50 punkte“, die +50 gehen an den Besten der Runde (bestätigt mit „ja“).
