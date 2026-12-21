@@ -1,7 +1,7 @@
 import type { Icon } from 'phosphor-react-native';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import type { Saeule } from '../engine/saeulen';
 import { Fortschritt } from './Banner';
@@ -28,6 +28,7 @@ import {
 } from './tokens';
 import { useGetrennterName } from './trennung';
 import { useFarbsehschwaeche } from './zugang';
+import { useFenster } from './fenster';
 
 /** Was neben dem Spielnamen von der Bildschirmbreite abgeht: Ränder, im Banner auch das Symbol. */
 const NAME_RAND = 64;
@@ -90,7 +91,7 @@ export function Spielkarte({
   const Symbol = spielSymbol ?? (saeule ? saeulenSymbol[saeule] : symbol.krone);
   const flaeche = flaecheFuer(saeule);
   // Unter Max-Größe rückt alles enger zusammen, damit die Karte ohne Scrollen passt.
-  const eng = useWindowDimensions().height < 900;
+  const eng = useFenster().height < 900;
   const SaeulenSymbol = saeule ? saeulenSymbol[saeule] : null;
   const marke = eng ? MARKE_ENG : MARKE;
   // Ein langer Name wird mit Bindestrich getrennt, nie mitten im Wort umbrochen.

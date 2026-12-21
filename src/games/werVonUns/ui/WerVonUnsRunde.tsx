@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { frageText } from '@/content/pikant';
 import type { SpielerId } from '@/engine/typen';
@@ -25,6 +25,7 @@ import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { GleichstandHinweis } from '@/partie/ui/Gleichstand';
 import { istGleichstand } from '@/engine/siegerwette';
 import { werVonUns, type WerVonUnsAktion, type WerVonUnsZustand } from '../logic';
+import { useFenster } from '@/ui/fenster';
 
 type Props = RundenProps<WerVonUnsZustand, WerVonUnsAktion>;
 
@@ -92,7 +93,7 @@ function Balken({ zustand: z, spieler, senden }: Props) {
   const { farben, modus } = useTheme();
   const band = useBandFarbe();
   // Auf normal hohen Handys enger, damit Balken und Chips ohne Scrollen passen.
-  const eng = useWindowDimensions().height < 900;
+  const eng = useFenster().height < 900;
   const ergebnis = z.ergebnisse[z.ergebnisse.length - 1];
   if (!ergebnis) return null;
   const meiste = Math.max(1, ...Object.values(ergebnis.stimmenProPerson));

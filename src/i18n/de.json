@@ -545,7 +545,8 @@
       "p2": "Der Host führt durch die Partie: Er startet die Runden und tippt auf „Weiter“, alle anderen Handys gehen von selbst mit.",
       "p3": "Emoji-Rätsel: Jeder tippt die Lösung ein. Ihr habt 20 Sekunden und beliebig viele Versuche, auf die Rechtschreibung kommt es nicht an. Der Schnellste bekommt +80, die Nächsten weniger. Es gibt 4 Rätsel.",
       "p4": "Umrisse & Flaggen: Ihr seht vier Antworten und tippt eine an. 10 Sekunden, ein Versuch. Richtig +50, dazu bis +50 für Tempo. Es gibt 6 Bilder.",
-      "p5": "Top-10-Liste und Exot: Ist eine Antwort nur fast richtig oder steht nicht in der Liste, stimmen die anderen mit „Zählt“ oder „Zählt nicht“ ab. Die Mehrheit entscheidet, bei Gleichstand zählt es. Bei Exot schreiben alle gleichzeitig."
+      "p5": "Top-10-Liste und Exot: Ist eine Antwort nur fast richtig oder steht nicht in der Liste, stimmen die anderen mit „Zählt“ oder „Zählt nicht“ ab. Die Mehrheit entscheidet, bei Gleichstand zählt es. Bei Exot schreiben alle gleichzeitig.",
+      "p6": "Großer Bildschirm: Ein übriges Handy oder Tablet tritt mit „Nur zuschauen“ und „Großer Bildschirm“ bei. Spiegelt es auf den Fernseher (AirPlay, Chromecast oder Kabel). Dort sehen alle den Raum-Code, die Aufgabe, wer schon fertig ist, und die Auflösung. Tipps, Wetten und Antworten stehen dort nie vor der Auflösung."
     },
     "finale": {
       "titel": "Finale: Alles auf eine Karte",
@@ -564,6 +565,28 @@
       "p1": "Gleichstand auf Platz 1? Dann entscheidet ein Stechen mit einer Schätzfrage.",
       "p2": "Danach kommt das Podium. Mit „Ehrungen ansehen“ seht ihr, wer Lügenbaron, Wandelndes Lexikon, Schnellster Daumen, Zocker des Abends und Pechvogel geworden ist."
     }
+  },
+  "gross": {
+    "schalter": "Großer Bildschirm",
+    "schalterText": "Für Fernseher oder Beamer: Dieses Gerät dreht ins Querformat und zeigt alles groß. Spiegle es auf den Fernseher.",
+    "knopf": "Großen Bildschirm starten",
+    "logo": "HALBWISSEN",
+    "mitmachenTitel": "So macht ihr mit",
+    "schritt1": "HALBWISSEN auf dem Handy öffnen",
+    "schritt2": "„Lobby beitreten“ antippen",
+    "schritt3": "Diesen Code eintippen",
+    "zuWenige_one": "Es fehlt noch {{count}} Spieler.",
+    "zuWenige_other": "Es fehlen noch {{count}} Spieler.",
+    "runde": "Runde {{nummer}} von {{anzahl}}",
+    "spieler": "Spieler",
+    "legende": "Haken: fertig. Kreis: überlegt noch.",
+    "fertig": "{{name}} ist fertig",
+    "ueberlegt": "{{name}} überlegt noch",
+    "beenden": "Beenden",
+    "wirklich": "Großen Bildschirm beenden?",
+    "ja": "Ja",
+    "nein": "Nein",
+    "quer": "Dreh das Gerät ins Querformat."
   },
   "einHandy": {
     "titel": "Ein Handy",

@@ -1,5 +1,5 @@
 import { isValidElement, type ReactNode } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import type { Stimmung } from '@/engine/avatar';
 import type { Avatar as AvatarTyp } from '@/engine/typen';
@@ -18,6 +18,7 @@ import {
   schriftgroesse,
   textAufGold,
 } from '@/ui/tokens';
+import { useFenster } from '@/ui/fenster';
 
 type Props = {
   name: string;
@@ -62,7 +63,7 @@ export function SpielerZeile({
   const { farben, modus } = useTheme();
   // Auf normal hohen Handys kompakter, damit Auflösungen ohne Scrollen passen. Die Zeile ist
   // keine Tippfläche, die 48-pt-Regel gilt hier nicht.
-  const eng = useWindowDimensions().height < 900;
+  const eng = useFenster().height < 900;
   // In zwei Spalten hat die Zeile nur die halbe Breite: kleinere Figur und Schrift, kurzer Zusatz.
   const schmal = useZweiSpalten();
   const faktor = useSchriftFaktor();

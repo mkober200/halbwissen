@@ -48,6 +48,15 @@ export function useScrollt(): boolean {
   return useContext(ScrolltKontext);
 }
 
+type PlatzMelder = (inhalt: number, platz: number) => void;
+const PlatzKontext = createContext<PlatzMelder | null>(null);
+/**
+ * Erfährt, wie hoch der Inhalt ist und wie viel Platz er hat. Der große Bildschirm verkleinert
+ * damit seine Bühne, bis alles passt: Dort kann niemand scrollen (DECISIONS.md „Großer
+ * Bildschirm: Stufe 1“).
+ */
+export const PlatzMelderProvider = PlatzKontext.Provider;
+
 export function Scrollflaeche({
   children,
   contentContainerStyle,
@@ -91,6 +100,11 @@ export function Scrollflaeche({
   useEffect(() => {
     if (!zuGross && !tastaturOffen.current) nachOben();
   }, [zuGross, hoehe, inhalt, nachOben]);
+
+  const meldePlatz = useContext(PlatzKontext);
+  useEffect(() => {
+    if (meldePlatz && hoehe > 0 && inhalt > 0) meldePlatz(inhalt, hoehe);
+  }, [meldePlatz, inhalt, hoehe]);
 
   // Ein neuer Bildschirm beginnt immer oben, auch wenn der vorige nach unten gescrollt war.
   useEffect(() => {

@@ -1,10 +1,11 @@
 import { createContext, type ReactNode, useContext, useLayoutEffect } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Path } from 'react-native-svg';
 
 import { SchriftFarbeProvider } from './Schrift';
 import { abstand, akzentFlaeche, type Flaechenfarbe, textAufFlaeche } from './tokens';
+import { useFenster } from './fenster';
 
 /** Höhe des Bogens, mit dem jede Farbfläche unten endet. */
 export const BOGEN = 28;
@@ -25,7 +26,7 @@ const BOGEN_KURZ = 14;
 
 /** Tiefe des Bogens und freier Platz darunter, passend zur Höhe des Bildschirms. */
 export function useBandMasse(): { bogen: number; abstand: number } {
-  const kurz = useWindowDimensions().height < 720;
+  const kurz = useFenster().height < 720;
   return kurz
     ? { bogen: BOGEN_KURZ, abstand: BOGEN_KURZ + abstand.xs }
     : { bogen: BOGEN, abstand: BAND_ABSTAND };
@@ -127,7 +128,7 @@ type KopfbandProps = {
  */
 export function Kopfband({ farbe, children, bogen = true, muster = false, testID }: KopfbandProps) {
   const oben = useSafeAreaInsets().top;
-  const { width } = useWindowDimensions();
+  const { width } = useFenster();
   return (
     <View testID={testID} style={styles.band}>
       <View style={[styles.flaeche, { backgroundColor: farbe.basis, paddingTop: oben }]}>
@@ -169,7 +170,7 @@ export function BandFuss({ children, einzug = abstand.m, hoch, farbe: eigene, te
   const band = useBandFarbe();
   const masse = useBandMasse();
   const farbe = eigene ?? band;
-  const { width } = useWindowDimensions();
+  const { width } = useFenster();
   const rand = einzug + Math.max(0, (width - INHALT_MAX) / 2);
   const mittig = useContext(BandMitteKontext);
   return (

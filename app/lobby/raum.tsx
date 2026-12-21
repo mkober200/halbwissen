@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { zumStart } from '@/bildschirme/zumStart';
 import { bestaetigeLobbyEnde, useLobbyStore, verlasseLobby } from '@/lobby/store';
+import { GrosserBildschirm } from '@/lobby/ui/GrosserBildschirm';
 import { LobbyPartie } from '@/lobby/ui/LobbyPartie';
 import { Warteraum } from '@/lobby/ui/Warteraum';
 import { Bildschirm } from '@/ui/Bildschirm';
@@ -20,6 +21,7 @@ export default function LobbyRaum() {
   const sicht = useLobbyStore((s) => s.sicht);
   const ende = useLobbyStore((s) => s.ende);
   const probe = useLobbyStore((s) => s.probe);
+  const gross = useLobbyStore((s) => s.gross);
   const [frage, setFrage] = useState(false);
 
   // Ohne Raum (z. B. nach einem Neustart der App) gibt es hier nichts zu sehen.
@@ -53,6 +55,9 @@ export default function LobbyRaum() {
       </Bildschirm>
     );
   }
+
+  // Großer Bildschirm: Warteraum und Partie im Querformat, mit eigener Nachfrage beim Beenden.
+  if (gross) return <GrosserBildschirm sicht={sicht} onVerlassen={verlassen} />;
 
   return (
     <>

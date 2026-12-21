@@ -2,7 +2,7 @@
 import type { Icon } from 'phosphor-react-native';
 import { Children, type ReactNode, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { jokerTimer } from '@/engine/joker';
 import { type BasisAktion, LOBBY_BEREIT_MS } from '@/engine/minispiel';
@@ -36,10 +36,11 @@ import { useLobbyZug } from './LobbyZugKontext';
 import { useWartenAuf } from './WeiterKontext';
 import { ZWEI_SPALTEN_AB, ZweiSpaltenProvider } from './zweiSpalten';
 import { Taste } from '@/ui/Taste';
+import { useFenster } from '@/ui/fenster';
 
 /** Kleine Handys (z. B. iPhone SE): dort rückt alles noch enger, damit nichts scrollt. */
 export function useKurzerBildschirm(): boolean {
-  return useWindowDimensions().height < 720;
+  return useFenster().height < 720;
 }
 
 /** Was jede Runden-Ansicht bekommt. */

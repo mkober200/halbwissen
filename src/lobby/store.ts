@@ -27,6 +27,11 @@ type LobbyStore = {
   verfuegbar: boolean;
   /** Probe-Lobby: Die Mitspieler spielt das Handy selbst (DECISIONS.md „Probe-Lobby“). */
   probe: boolean;
+  /**
+   * Dieses Gerät ist der große Bildschirm (DECISIONS.md „Großer Bildschirm: Stufe 1“): Zuschauer
+   * im Querformat für den Fernseher. Gilt nur hier, der Raum weiß davon nichts.
+   */
+  gross: boolean;
 };
 
 export const useLobbyStore = create<LobbyStore>(() => ({
@@ -34,6 +39,7 @@ export const useLobbyStore = create<LobbyStore>(() => ({
   ende: null,
   verfuegbar: false,
   probe: false,
+  gross: false,
 }));
 
 let dienst: LobbyDienst | null = null;
@@ -139,6 +145,7 @@ export function erstelleLobby(
   return mitDienst(async (d) => {
     const zugang = await d.erstelleRaum(profil, einstellungen);
     if (!zugang.ok) return zugang;
+    useLobbyStore.setState({ gross: false });
     verbinde(d, zugang.wert);
     return erfolg(null);
   });
@@ -149,10 +156,13 @@ export function tritLobbyBei(
   code: string,
   profil: Profil,
   zuschauen: boolean,
+  gross = false,
 ): Promise<Ergebnis<null>> {
   return mitDienst(async (d) => {
     const zugang = await d.tritBei(code, profil, zuschauen);
     if (!zugang.ok) return zugang;
+    // Den großen Bildschirm gibt es nur für Zuschauer: Er darf nie etwas Eigenes zeigen.
+    useLobbyStore.setState({ gross: zuschauen && gross });
     verbinde(d, zugang.wert);
     return erfolg(null);
   });
@@ -188,7 +198,7 @@ export async function verlasseLobby(): Promise<void> {
     console.warn('Lobby: Verlassen nicht gemeldet.', grund);
   }
   if (verbindung === alt) trenne();
-  useLobbyStore.setState({ sicht: null, ende: null });
+  useLobbyStore.setState({ sicht: null, ende: null, gross: false });
 }
 
 /** Die Oberfläche hat gezeigt, warum der Raum zu Ende ging. */

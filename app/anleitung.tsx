@@ -59,6 +59,7 @@ const ABSCHNITTE = [
       'anleitung.lobby.p3',
       'anleitung.lobby.p4',
       'anleitung.lobby.p5',
+      'anleitung.lobby.p6',
     ],
   },
   { id: 'finale', absaetze: ['anleitung.finale.p1', 'anleitung.finale.p2'] },

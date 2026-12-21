@@ -167,6 +167,60 @@ describe('Lobby beitreten', () => {
     await beitreten.unmount();
     await render(<LobbyRaum />);
     expect(screen.getByTestId('lobby-zuschauer')).toHaveTextContent('1 Zuschauer');
+    // Ohne den Schalter „Großer Bildschirm“ bleibt es die normale Zuschauer-Ansicht.
+    expect(useLobbyStore.getState().gross).toBe(false);
+    expect(screen.queryByTestId('grosser-bildschirm')).toBeNull();
+  });
+
+  it('startet als Zuschauer den großen Bildschirm (DECISIONS.md „Großer Bildschirm: Stufe 1“)', async () => {
+    probe();
+    const beitreten = await render(<LobbyBeitreten />);
+    await fireEvent.changeText(screen.getByTestId('lobby-code'), 'ABCD');
+    // Den Schalter gibt es nur für Zuschauer: Ein Mitspieler-Handy zeigt Geheimes.
+    expect(screen.queryByTestId('lobby-gross')).toBeNull();
+    await fireEvent.press(screen.getByTestId('lobby-zuschauen'));
+    await fireEvent.press(screen.getByTestId('lobby-gross'));
+    expect(screen.getByTestId('lobby-beitreten-knopf')).toHaveTextContent(
+      'Großen Bildschirm starten',
+    );
+    await fireEvent.press(screen.getByTestId('lobby-beitreten-knopf'));
+    await warte(500);
+    await beitreten.unmount();
+    expect(useLobbyStore.getState().gross).toBe(true);
+    expect(useLobbyStore.getState().sicht?.privat).toBeNull();
+    await render(<LobbyRaum />);
+    expect(screen.getByTestId('grosser-bildschirm')).toBeOnTheScreen();
+    expect(screen.getByTestId('gross-warteraum')).toBeOnTheScreen();
+    expect(screen.getByTestId('gross-code')).toHaveTextContent(
+      useLobbyStore.getState().sicht!.raum.code,
+    );
+    // Der normale Warteraum mit seinen Knöpfen ist nicht da.
+    expect(screen.queryByTestId('lobby-verlassen')).toBeNull();
+
+    // „Beenden“ fragt nach, verlässt den Raum und führt zum Start.
+    await fireEvent.press(screen.getByTestId('gross-beenden'));
+    await fireEvent.press(screen.getByTestId('gross-beenden-ja'));
+    await warte(500);
+    expect(useLobbyStore.getState().sicht).toBeNull();
+    expect(useLobbyStore.getState().gross).toBe(false);
+    expect(mockRouter.replace).toHaveBeenCalledWith('/start');
+  });
+
+  it('wer erst „Großer Bildschirm“ wählt und dann doch mitspielt, bekommt die normale Ansicht', async () => {
+    probe();
+    const beitreten = await render(<LobbyBeitreten />);
+    await fireEvent.changeText(screen.getByTestId('lobby-code'), 'ABCD');
+    await fireEvent.press(screen.getByTestId('lobby-zuschauen'));
+    await fireEvent.press(screen.getByTestId('lobby-gross'));
+    await fireEvent.press(screen.getByTestId('lobby-zuschauen'));
+    expect(screen.queryByTestId('lobby-gross')).toBeNull();
+    expect(screen.getByTestId('lobby-beitreten-knopf')).toHaveTextContent('Beitreten');
+    await fireEvent.press(screen.getByTestId('lobby-beitreten-knopf'));
+    await warte(500);
+    await beitreten.unmount();
+    expect(useLobbyStore.getState().gross).toBe(false);
+    await render(<LobbyRaum />);
+    expect(screen.queryByTestId('grosser-bildschirm')).toBeNull();
   });
 });
 

@@ -31,3 +31,13 @@ jest.mock('expo-sensors', () => ({
     addListener: jest.fn(() => ({ remove: jest.fn() })),
   },
 }));
+
+// Großer Bildschirm: In Tests dreht sich nichts, aber jeder Aufruf ist sichtbar.
+jest.mock('expo-screen-orientation', () => ({
+  OrientationLock: { LANDSCAPE: 'LANDSCAPE', PORTRAIT_UP: 'PORTRAIT_UP' },
+  lockAsync: jest.fn(() => Promise.resolve()),
+}));
+jest.mock('expo-keep-awake', () => ({
+  activateKeepAwakeAsync: jest.fn(() => Promise.resolve()),
+  deactivateKeepAwake: jest.fn(() => Promise.resolve()),
+}));

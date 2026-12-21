@@ -19,7 +19,8 @@ import { abstand } from '@/ui/tokens';
 /**
  * Lobby beitreten (SPEC 3.3): den 4-stelligen Code eintippen. Ein Einladungslink
  * (`halbwissen://join/CODE`) füllt den Code schon aus. Wer nur zusehen will, wählt „Zuschauen“
- * (SPEC 13).
+ * (SPEC 13); dazu „Großer Bildschirm“, wenn das Gerät auf den Fernseher gespiegelt wird
+ * (DECISIONS.md „Großer Bildschirm: Stufe 1“).
  */
 export default function LobbyBeitreten() {
   const { t } = useTranslation();
@@ -28,6 +29,7 @@ export default function LobbyBeitreten() {
   const probe = useLobbyStore((s) => s.probe);
   const [code, setCode] = useState(() => bereinigeCode(ausLink ?? ''));
   const [zuschauen, setZuschauen] = useState(false);
+  const [gross, setGross] = useState(false);
   const [laeuft, setLaeuft] = useState(false);
   const [grund, setGrund] = useState<string | null>(null);
   const bereit = istCode(code) && name.trim() !== '';
@@ -36,7 +38,12 @@ export default function LobbyBeitreten() {
     setLaeuft(true);
     setGrund(null);
     merke();
-    const ergebnis = await tritLobbyBei(code, { name: name.trim(), avatar }, zuschauen);
+    const ergebnis = await tritLobbyBei(
+      code,
+      { name: name.trim(), avatar },
+      zuschauen,
+      zuschauen && gross,
+    );
     setLaeuft(false);
     if (ergebnis.ok) router.replace('/lobby/raum');
     else setGrund(ergebnis.grund);
@@ -55,7 +62,13 @@ export default function LobbyBeitreten() {
             </Schrift>
           ) : null}
           <Knopf
-            titel={t(zuschauen ? 'lobby.zuschauenKnopf' : 'lobby.beitretenKnopf')}
+            titel={t(
+              zuschauen && gross
+                ? 'gross.knopf'
+                : zuschauen
+                  ? 'lobby.zuschauenKnopf'
+                  : 'lobby.beitretenKnopf',
+            )}
             symbol={symbol.spielen}
             deaktiviert={!bereit || laeuft}
             onPress={() => void beitreten()}
@@ -95,6 +108,15 @@ export default function LobbyBeitreten() {
         onAendern={setZuschauen}
         testID="lobby-zuschauen"
       />
+      {zuschauen ? (
+        <Schalter
+          titel={t('gross.schalter')}
+          beschreibung={t('gross.schalterText')}
+          wert={gross}
+          onAendern={setGross}
+          testID="lobby-gross"
+        />
+      ) : null}
     </Bildschirm>
   );
 }

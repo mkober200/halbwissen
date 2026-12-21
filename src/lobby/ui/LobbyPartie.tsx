@@ -1,14 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  BackHandler,
-  KeyboardAvoidingView,
-  Modal,
-  Platform,
-  StyleSheet,
-  useWindowDimensions,
-  View,
-} from 'react-native';
+import { BackHandler, KeyboardAvoidingView, Modal, Platform, StyleSheet, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { doppelterEinsatz, halbierteZeit, JOKER_TYPEN } from '@/engine/joker';
@@ -67,6 +59,7 @@ import { FinaleLobby } from './spiele/FinaleLobby';
 import { InnereUhrLobby } from './spiele/InnereUhrLobby';
 import { SchaetzWetteLobby } from './spiele/SchaetzWetteLobby';
 import { WerVonUnsLobby } from './spiele/WerVonUnsLobby';
+import { useFenster } from '@/ui/fenster';
 
 /**
  * Die öffentliche Partie für Bausteine, die sonst den vollen Zustand bekommen (Zwischenstand,
@@ -77,14 +70,22 @@ function alsZustand(partie: OeffentlichePartie): PartieZustand {
   return partie as unknown as PartieZustand;
 }
 
-type Props = { sicht: LobbySicht; onVerlassen: () => void };
+type Props = {
+  sicht: LobbySicht;
+  onVerlassen: () => void;
+  /**
+   * Bühne auf dem großen Bildschirm (DECISIONS.md „Großer Bildschirm: Stufe 1“): Im Kopf steht
+   * nur die Runde; Musik und „Beenden“ sitzen dort neben der Bühne.
+   */
+  gross?: boolean;
+};
 
 /**
  * Die Partie auf dem eigenen Handy (SPEC 3.3, 4.4, 18.4): Jeder sieht nur Öffentliches und sein
  * Eigenes und spielt gleichzeitig mit allen anderen. Den Ablauf führt der Host: Nur bei ihm gibt
  * es „Los geht’s“, „Weiter“ und das Host-Menü.
  */
-export function LobbyPartie({ sicht, onVerlassen }: Props) {
+export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
   const { t } = useTranslation();
   const { farben } = useTheme();
   const [menue, setMenue] = useState(false);
@@ -94,7 +95,7 @@ export function LobbyPartie({ sicht, onVerlassen }: Props) {
   const [gelost, setGelost] = useState<string | null>(null);
   const [voll, setVoll] = useState(false);
   const rand = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
+  const { width } = useFenster();
   const masse = useBandMasse();
   useHintergrundmusik(true);
 
@@ -199,7 +200,7 @@ export function LobbyPartie({ sicht, onVerlassen }: Props) {
                   </Schrift>
                 ) : null}
               </View>
-              {selbst ? (
+              {gross ? null : selbst ? (
                 <View style={[styles.chips, { backgroundColor: farben.flaeche }]}>
                   <ChipAnzeige betrag={selbst.chips} testID="lobby-meine-chips" />
                 </View>
@@ -211,8 +212,8 @@ export function LobbyPartie({ sicht, onVerlassen }: Props) {
                 </View>
               )}
               {/* Jeder schaltet die Musik auf seinem eigenen Handy (DECISIONS.md). */}
-              <MusikKnopf testID="lobby-musik" />
-              {plan && partie.phase !== 'endstand' ? (
+              {gross ? null : <MusikKnopf testID="lobby-musik" />}
+              {!gross && plan && partie.phase !== 'endstand' ? (
                 <Taste
                   accessibilityRole="button"
                   accessibilityLabel={t('partie.hilfe')}
@@ -225,7 +226,7 @@ export function LobbyPartie({ sicht, onVerlassen }: Props) {
                   </View>
                 </Taste>
               ) : null}
-              {partie.phase !== 'endstand' ? (
+              {!gross && partie.phase !== 'endstand' ? (
                 <Taste
                   accessibilityRole="button"
                   accessibilityLabel={t('partie.menue')}

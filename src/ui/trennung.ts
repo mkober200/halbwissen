@@ -1,6 +1,5 @@
-import { useWindowDimensions } from 'react-native';
-
 import { useSchriftFaktor } from './zugang';
+import { useFenster } from './fenster';
 
 /**
  * Sinnvolle Trennstellen für lange Wörter in Spielnamen (DECISIONS.md „Spielnamen brechen nie
@@ -56,7 +55,7 @@ export function zeichenProZeile(breitePt: number, schriftPt: number): number {
  * von der Bildschirmbreite abgeht (Ränder, Symbol daneben).
  */
 export function useGetrennterName(name: string, schriftPt: number, randPt: number): string {
-  const { width } = useWindowDimensions();
+  const { width } = useFenster();
   const faktor = useSchriftFaktor();
   return trenneName(name, zeichenProZeile(width - randPt, schriftPt * faktor));
 }
