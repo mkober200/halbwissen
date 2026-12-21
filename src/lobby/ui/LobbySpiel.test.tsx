@@ -521,10 +521,10 @@ describe('Top-10-Liste auf dem eigenen Handy', () => {
   });
 
   it('lässt bei „Zählt das?“ jeden den eigenen Daumen abgeben', async () => {
-    const z = tu(start(), { typ: 'nennen', spieler: 'a', text: 'Duseldorff' });
+    const z = tu(start(), { typ: 'nennen', spieler: 'a', text: 'Duselldorrf' });
     expect(z.schritt).toBe('pruefen');
     const { senden } = await zeige(TopZehnRunde, topZehn.lokal!(z, 'c'), 'c');
-    expect(screen.getByTestId('tz-eingegeben')).toHaveTextContent('„Duseldorff“');
+    expect(screen.getByTestId('tz-eingegeben')).toHaveTextContent('„Duselldorrf“');
     expect(
       screen.getByText('Stimm ab. Die Mehrheit entscheidet, bei Gleichstand zählt es.'),
     ).toBeOnTheScreen();
@@ -542,7 +542,7 @@ describe('Top-10-Liste auf dem eigenen Handy', () => {
       />,
     );
     expect(screen.getByTestId('topzehn-pruefung')).toHaveTextContent(
-      'Spieler A hat „Duseldorff“ getippt. Zählt das? Die anderen stimmen ab.',
+      'Spieler A hat „Duselldorrf“ getippt. Zählt das? Die anderen stimmen ab.',
     );
   });
 });

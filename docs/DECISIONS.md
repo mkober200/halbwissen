@@ -1800,3 +1800,9 @@ Format pro Eintrag:
 - **Betrifft:** „Schätz & Wette: wieder 3 Fragen, Antwort klauen bei einer Frage“, „Lobby: Einzel-Ansicht auf dem eigenen Handy“
 - **Entscheidung:** Auch in der Lobby sucht sich der Dieb eine der 3 Fragen aus. Auf seinem Handy steht nach der Wette über der Zahleneingabe der Knopf „Bei dieser Frage …s Antwort klauen“. Hat er gewählt oder ist es die letzte Frage, steht dort stattdessen „Bei dieser Frage zählt …s Schätzung statt deiner.“ Nur das Handy des Diebs erfährt, bei wem und wann er klaut; alle anderen sehen es wie bisher erst in der Auflösung.
 - **Begründung:** Die Regel des Nutzers vom 21.12.2026 soll in beiden Modi gleich gelten. Ohne den Knopf hätte der Dieb in der Lobby immer nur bei der letzten Frage klauen können.
+
+## 2026-12-21 · Top-10-Liste und Exot: Autokorrektur bei einem Buchstaben mehr
+
+- **Betrifft:** SPEC 6.4 (Top-10-Liste), SPEC 6.5 (Exot), SPEC 17.6 (Tippfehler-Toleranz), Eintrag „Top-10-Liste: Ablauf und Sonderfälle“.
+- **Entscheidung:** In Top-10-Liste und Exot nimmt die App eine Eingabe ohne Rückfrage an, wenn sie höchstens einen Buchstaben über der Tippfehler-Toleranz liegt (ab 5 Zeichen; Wörter unter 5 Zeichen bleiben bei der normalen Toleranz) und eindeutig zu genau einem Eintrag passt. Beispiel: „Duseldorff“ zählt sofort als Düsseldorf. „Zählt das?“ kommt bei Top-10 nur noch, wenn eine Eingabe noch weiter daneben liegt (Wörter mit 4 Zeichen: 2 Fehler, ab 8 Zeichen: Toleranz plus 2). Passen zwei Einträge gleich gut, nimmt die App keinen. Die Anleitung erklärt es unter „Besondere Regeln“.
+- **Begründung:** Wunsch des Nutzers (21.12.2026): „bei spielen wie top 10 kannst du die auto korrektur anwenden wenn es so knapp ist und an einem buchstaben liegt und es quasi offensichtlich ist was gemeint war.“

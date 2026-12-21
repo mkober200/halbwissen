@@ -1,4 +1,4 @@
-import { istRichtig, levenshtein, normalisiere, toleranz } from './antwort';
+import { istRichtig, korrekturGrenzen, levenshtein, normalisiere, toleranz } from './antwort';
 
 describe('Antworten prüfen (SPEC 17.6)', () => {
   it('normalisiert Schreibweisen', () => {
@@ -41,5 +41,14 @@ describe('Antworten prüfen (SPEC 17.6)', () => {
     expect(levenshtein('', 'abc')).toBe(3);
     expect(levenshtein('abc', 'abc')).toBe(0);
     expect(levenshtein('abcdef', 'uvwxyz', 1)).toBe(2);
+  });
+});
+
+describe('korrekturGrenzen (Listen-Spiele)', () => {
+  it('nimmt ab 5 Zeichen einen Buchstaben mehr an, kurze Wörter bleiben streng', () => {
+    expect(korrekturGrenzen(3)).toEqual({ auto: 0, frage: 0 });
+    expect(korrekturGrenzen(4)).toEqual({ auto: 1, frage: 2 });
+    expect(korrekturGrenzen(6)).toEqual({ auto: 2, frage: 2 });
+    expect(korrekturGrenzen(11)).toEqual({ auto: 3, frage: 4 });
   });
 });

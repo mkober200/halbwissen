@@ -43,7 +43,14 @@ const ABSCHNITTE = [
       'anleitung.zeitrennen.p4',
     ],
   },
-  { id: 'sonderregeln', absaetze: ['anleitung.sonderregeln.p1', 'anleitung.sonderregeln.p2'] },
+  {
+    id: 'sonderregeln',
+    absaetze: [
+      'anleitung.sonderregeln.p1',
+      'anleitung.sonderregeln.p2',
+      'anleitung.sonderregeln.p3',
+    ],
+  },
   {
     id: 'lobby',
     absaetze: [

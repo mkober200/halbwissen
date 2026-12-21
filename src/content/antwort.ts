@@ -67,6 +67,18 @@ export function toleranz(laenge: number): number {
   return laenge <= 7 ? 1 : 2;
 }
 
+/**
+ * Grenzen für Listen-Spiele (Top-10-Liste, Exot). `auto` wird ohne Rückfrage angenommen:
+ * Tippfehler-Toleranz plus ein Buchstabe ab 5 Zeichen (Lars 21.12.: „wenn es so knapp ist und an
+ * einem Buchstaben liegt“). Bis `frage` darf die Runde entscheiden („Zählt das?“).
+ */
+export function korrekturGrenzen(laenge: number): { auto: number; frage: number } {
+  const basis = toleranz(laenge);
+  if (laenge < 4) return { auto: basis, frage: basis };
+  if (laenge < 5) return { auto: basis, frage: basis + 1 };
+  return { auto: basis + 1, frage: basis + (laenge >= 8 ? 2 : 1) };
+}
+
 /** Ist die Eingabe eine der richtigen Antworten (Antwort oder Alias)? */
 export function istRichtig(
   eingabe: string,

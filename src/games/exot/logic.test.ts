@@ -80,6 +80,8 @@ describe('Exot (SPEC 6.5)', () => {
     expect(findeInListe('Kaenguru', tier)).toBe(2);
     expect(findeInListe('Kängurus', tier)).toBe(2);
     expect(findeInListe('Krokodiel', tier)).toBe(4);
+    // Ein Buchstabe über der Toleranz: die App korrigiert selbst.
+    expect(findeInListe('Krokkodiel', tier)).toBe(4);
     expect(findeInListe('Kiwi', tier)).toBeNull();
     expect(findeInListe('The Beatles', band)).toBe(0);
     expect(findeInListe('Beatles', band)).toBe(0);

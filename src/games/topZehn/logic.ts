@@ -18,7 +18,7 @@ import {
   type Schrittergebnis,
 } from '../../engine/minispiel';
 import { TOP_ZEHN } from '../../engine/scoring';
-import { levenshtein, normalisiere, toleranz } from '../../content/antwort';
+import { korrekturGrenzen, levenshtein, normalisiere } from '../../content/antwort';
 import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
 import type { Liste } from './inhalt';
 
@@ -66,8 +66,9 @@ export function chipsFuerRang(rang: number): number {
 
 /**
  * Wie passt eine Eingabe zur Liste? Erst genau (Antwort oder Alias nach Normalisierung), dann
- * mit Tippfehler-Toleranz (SPEC 17.6) der Platz mit dem kleinsten Abstand. Liegen zwei Plätze
- * gleich nah, oder ist die Eingabe nur knapp außerhalb der Toleranz, ist sie „unsicher“.
+ * der Platz mit dem kleinsten Abstand. Liegt die Eingabe nur einen Buchstaben neben der
+ * Tippfehler-Toleranz, korrigiert die App selbst. Liegen zwei Plätze gleich nah, zählt nichts;
+ * liegt die Eingabe noch weiter weg, aber nah genug, ist sie „unsicher“.
  */
 export function ordneZu(eingabe: string, liste: Liste): { rang: number; sicher: boolean } | null {
   const getippt = normalisiere(eingabe);
@@ -77,16 +78,15 @@ export function ordneZu(eingabe: string, liste: Liste): { rang: number; sicher: 
   for (const p of liste.eintraege) {
     if (formen(p).includes(getippt)) return { rang: p.rang, sicher: true };
   }
-  let bester: { rang: number; abstand: number; grenze: number } | null = null;
+  let bester: { rang: number; abstand: number; auto: number } | null = null;
   let gleichauf = false;
   for (const p of liste.eintraege) {
     for (const form of formen(p)) {
-      const grenze = toleranz(form.length);
-      const abstand = levenshtein(getippt, form, grenze + 1);
-      // Knapp daneben zählt nur bei längeren Wörtern als „vielleicht“ (ab 4 Zeichen).
-      if (abstand > grenze + (form.length >= 4 ? 1 : 0)) continue;
+      const { auto, frage } = korrekturGrenzen(form.length);
+      const abstand = levenshtein(getippt, form, frage);
+      if (abstand > frage) continue;
       if (!bester || abstand < bester.abstand) {
-        bester = { rang: p.rang, abstand, grenze };
+        bester = { rang: p.rang, abstand, auto };
         gleichauf = false;
       } else if (abstand === bester.abstand && p.rang !== bester.rang) {
         gleichauf = true;
@@ -94,7 +94,7 @@ export function ordneZu(eingabe: string, liste: Liste): { rang: number; sicher: 
     }
   }
   if (!bester || gleichauf) return null;
-  return { rang: bester.rang, sicher: bester.abstand <= bester.grenze };
+  return { rang: bester.rang, sicher: bester.abstand <= bester.auto };
 }
 
 function aufloesen(z: TopZehnZustand): Schrittergebnis<TopZehnZustand> {

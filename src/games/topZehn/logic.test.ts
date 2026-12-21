@@ -49,8 +49,10 @@ describe('Top-10-Liste (SPEC 6.4)', () => {
     expect(ordneZu('Muenchen', liste)).toEqual({ rang: 3, sicher: true });
     expect(ordneZu('Frankfurt am Main', liste)).toEqual({ rang: 5, sicher: true });
     expect(ordneZu('Dusseldorf', liste)).toEqual({ rang: 6, sicher: true });
-    // Drei Fehler bei 10 Zeichen: knapp außerhalb, die Runde entscheidet.
-    expect(ordneZu('Duseldorff', liste)).toEqual({ rang: 6, sicher: false });
+    // Ein Buchstabe über der Toleranz: die App korrigiert selbst.
+    expect(ordneZu('Duseldorff', liste)).toEqual({ rang: 6, sicher: true });
+    // Noch einer mehr: die Runde entscheidet.
+    expect(ordneZu('Duselldorrf', liste)).toEqual({ rang: 6, sicher: false });
     expect(ordneZu('Paris', liste)).toBeNull();
     expect(ordneZu('  ', liste)).toBeNull();
   });
@@ -100,7 +102,7 @@ describe('Top-10-Liste (SPEC 6.4)', () => {
   it('lässt die Runde bei unsicheren Eingaben entscheiden; ohne Entscheidung zählt es', () => {
     let z = neu();
     const a = dran(z);
-    z = nenne(z, 'Duseldorff').zustand;
+    z = nenne(z, 'Duselldorrf').zustand;
     expect(z.schritt).toBe('pruefen');
     expect(topZehn.schritt(z)).toMatchObject({ offen: [], timerMs: TOP_ZEHN.pruefenMs });
     expect(ansicht(z).pruefung?.vermutet).toBe('Düsseldorf');
@@ -148,7 +150,7 @@ describe('Top-10-Liste in der Lobby (SPEC 6.4, DECISIONS.md „Top-10-Liste in d
   const vier = spielerListe(4);
   const kl = kontext(vier);
   /** Fast „Düsseldorf“, aber zu weit weg, um sicher zu sein. */
-  const UNSICHER = 'Duseldorff';
+  const UNSICHER = 'Duselldorrf';
   const lobby = () => topZehn.start({ spieler: vier, modus: 'lobby' }, [liste], new Zufall(1));
   const los = (z: TopZehnZustand, a: Aktion) => ok(topZehn.reduce(z, a, kl));
   /** s1 tippt „Düsseldorff“-artig daneben, sodass die anderen abstimmen müssen. */

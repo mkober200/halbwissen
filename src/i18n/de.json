@@ -536,7 +536,8 @@
     "sonderregeln": {
       "titel": "Besondere Regeln",
       "p1": "Schätz & Wette: 3 Fragen, bei jeder setzt du neu. Wer den Joker „Antwort klauen“ einsetzt, sucht sich eine der 3 Fragen aus und tippt dort „Antwort klauen“. Ohne Wahl wird bei der letzten Frage geklaut.",
-      "p2": "Summen: Der Summer sieht 2 bekannte Songs und darf bis zu 5-mal neue Vorschläge holen. Ruft jemand den Titel nur fast richtig, zum Beispiel „Break Free“ statt „I Want to Break Free“, bekommen Rater und Summer nur die Hälfte: je 50 statt 100 Chips."
+      "p2": "Summen: Der Summer sieht 2 bekannte Songs und darf bis zu 5-mal neue Vorschläge holen. Ruft jemand den Titel nur fast richtig, zum Beispiel „Break Free“ statt „I Want to Break Free“, bekommen Rater und Summer nur die Hälfte: je 50 statt 100 Chips.",
+      "p3": "Top-10-Liste und Exot: Tippfehler korrigiert die App selbst, auch wenn ein Buchstabe mehr daneben ist, zum Beispiel „Duseldorff“ für Düsseldorf. Liegt es noch weiter daneben, entscheidet ihr mit „Zählt das?“."
     },
     "lobby": {
       "titel": "In der Lobby",

@@ -12,7 +12,7 @@
 import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
 import { bisHier, ichZuerst, nurEigene, offeneSpieler } from '../../engine/minispiel';
 import { EXOT } from '../../engine/scoring';
-import { levenshtein, normalisiere, toleranz } from '../../content/antwort';
+import { korrekturGrenzen, levenshtein, normalisiere, toleranz } from '../../content/antwort';
 import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
 import { type Aufgabe, anfangsbuchstabe } from './inhalt';
 
@@ -76,16 +76,24 @@ export function findeInListe(eingabe: string, aufgabe: Aufgabe): number | null {
   const formen = aufgabe.antworten.map((a) => [a.antwort, ...a.aliase].map(form));
   const genau = formen.findIndex((f) => f.includes(getippt));
   if (genau >= 0) return genau;
+  // Tippfehler und ein Buchstabe mehr korrigiert die App selbst; liegen zwei Antworten gleich
+  // nah, zählt keine (dann entscheidet die Runde wie bei neuen Antworten).
   let bester: { index: number; abstand: number } | null = null;
+  let gleichauf = false;
   formen.forEach((liste, index) => {
     for (const ziel of liste) {
-      const grenze = toleranz(ziel.length);
+      const grenze = korrekturGrenzen(ziel.length).auto;
       const abstand = levenshtein(getippt, ziel, grenze);
-      if (abstand <= grenze && (!bester || abstand < bester.abstand)) {
+      if (abstand > grenze) continue;
+      if (!bester || abstand < bester.abstand) {
         bester = { index, abstand };
+        gleichauf = false;
+      } else if (abstand === bester.abstand && index !== bester.index) {
+        gleichauf = true;
       }
     }
   });
+  if (gleichauf) return null;
   return (bester as { index: number } | null)?.index ?? null;
 }
 
