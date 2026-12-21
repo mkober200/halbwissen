@@ -139,6 +139,16 @@ export function LobbyPartie({ sicht, onVerlassen }: Props) {
 
   // Kopfband wie im Ein-Handy-Modus: Säulenfarbe, sobald das Spiel feststeht, Signalrot im Finale.
   const rundenSchluessel = `${partie.rundeIndex}-${plan?.id ?? ''}`;
+  // Neuer Bildschirm (Phase, Runde, Schritt oder eigener Zug): Die Scrollfläche beginnt wieder oben
+  // (DECISIONS.md „Nichts bleibt oben abgeschnitten“). Im eigenen Zug bleibt sie stehen.
+  const schritt = (partie.runde?.ansicht as { schritt?: unknown } | undefined)?.schritt;
+  const bildschirm = [
+    partie.phase,
+    partie.rundeIndex,
+    partie.runde?.id ?? '',
+    typeof schritt === 'string' ? schritt : '',
+    sicht.privat?.zug?.name ?? '',
+  ].join('|');
   const imSpiel =
     partie.phase === 'spiel' ||
     (partie.phase === 'spielkarte' && (plan?.id === 'finale' || gelost === rundenSchluessel));
@@ -265,6 +275,7 @@ export function LobbyPartie({ sicht, onVerlassen }: Props) {
                   behavior={Platform.OS === 'ios' ? 'padding' : undefined}
                 >
                   <Scrollflaeche
+                    schluessel={bildschirm}
                     contentContainerStyle={[
                       styles.inhalt,
                       { paddingTop: masse.abstand, paddingBottom: abstand.s + rand.bottom },

@@ -247,6 +247,7 @@ describe('Partie in der Lobby (SPEC 18.4)', () => {
       eigeneSchaetzung: null,
       eigeneWette: null,
       teil: 'wette',
+      klau: null,
     });
     // Alle sehen nur, wer noch offen ist.
     for (const handy of [host, a, b]) {
