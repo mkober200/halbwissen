@@ -36,8 +36,10 @@ describe('Anleitung', () => {
       /Höher oder tiefer.*1\. \+300, 2\. \+180, 3\. \+90$/,
     );
     await fireEvent.press(screen.getByLabelText('3–4'));
-    expect(screen.getByTestId('anleitung-plaetze-100')).toHaveTextContent(
-      /Merk dir das, Buchstabensalat.*1\. \+100, 2\. \+50$/,
+    // Merk dir das und Buchstabensalat haben seit „Chip-Balance“ denselben Siegerbonus wie Innere Uhr.
+    expect(screen.queryByTestId('anleitung-plaetze-100')).toBeNull();
+    expect(screen.getByTestId('anleitung-plaetze-150')).toHaveTextContent(
+      /Merk dir das, Buchstabensalat.*1\. \+150, 2\. \+75$/,
     );
     await fireEvent.press(screen.getByLabelText('8–12'));
     expect(screen.getByTestId('anleitung-plaetze-150')).toHaveTextContent(

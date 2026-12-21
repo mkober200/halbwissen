@@ -193,7 +193,7 @@ describe('Merk dir das (SPEC 6.21, DECISIONS.md)', () => {
     expect(gesamtzeit([weg, weg, weg])).toBe(null);
   });
 
-  it('3 Spieler: Plätze +100, +50, Wetten: richtig doppelt, falsch weg', () => {
+  it('3 Spieler: Plätze +150, +75, Wetten: richtig doppelt, falsch weg', () => {
     let z = spieleRunde(merkDirDas, mitWetten(), spieler, [
       { typ: 'wette', spieler: 's1', auf: 's3', einsatz: 100 },
       { typ: 'wette', spieler: 's2', auf: 's1', einsatz: 50 },
@@ -207,7 +207,7 @@ describe('Merk dir das (SPEC 6.21, DECISIONS.md)', () => {
       zeiten: { s1: 9000, s2: null, s3: 6000 },
       erste: ['s3'],
       platz: { s1: 2, s3: 1 },
-      chips: { s1: 150, s2: -50, s3: 300 },
+      chips: { s1: 175, s2: -50, s3: 350 },
     });
     expect(merkDirDas.oeffentlich(z)).toMatchObject({ ergebnis: { gesetzt: z.wetten } });
     expect(merkDirDas.statistik(z)).toEqual({
@@ -229,9 +229,9 @@ describe('Merk dir das (SPEC 6.21, DECISIONS.md)', () => {
     z = dreiAufgaben(z, 's2', [1500, 1500, 0]);
     z = dreiAufgaben(z, 's3', [5000, 5000, 5000]);
     expect(z.ergebnis).toMatchObject({ erste: ['s1', 's2'], platz: { s1: 1, s2: 1, s3: 3 } });
-    // s1: 50 Bonus, Wette zurück; s2: 50 Bonus, Wette auf s3 (50) verloren; s3: Platz 3, bei 3
+    // s1: 75 Bonus, Wette zurück; s2: 75 Bonus, Wette auf s3 (50) verloren; s3: Platz 3, bei 3
     // Spielern ohne Chips.
-    expect(z.ergebnis!.chips).toEqual({ s1: 50, s2: 0 });
+    expect(z.ergebnis!.chips).toEqual({ s1: 75, s2: 25 });
   });
 
   it('wer eine Aufgabe nicht geschafft hat, bekommt keine Chips', () => {
@@ -244,7 +244,7 @@ describe('Merk dir das (SPEC 6.21, DECISIONS.md)', () => {
     z = dreiAufgaben(z, 's2', [1000, 1000, null]);
     z = dreiAufgaben(z, 's3', [5000, 5000, 5000]);
     expect(z.ergebnis).toMatchObject({ platz: { s1: 1, s3: 2, s2: 3 } });
-    expect(z.ergebnis!.chips).toEqual({ s1: 100, s3: 50 });
+    expect(z.ergebnis!.chips).toEqual({ s1: 150, s3: 75 });
   });
 
   it('niemand trifft: keine Chips', () => {
@@ -289,7 +289,7 @@ describe('Merk dir das (SPEC 6.21, DECISIONS.md)', () => {
     z = dreiAufgaben(z, 's2', [950, 950, 950]);
     const { zustand, chips } = merkDirDas.spielerEntfernt(z, 's3', k);
     expect(zustand.schritt).toBe('aufloesung');
-    expect(chips).toEqual({ s1: 100, s2: 50 });
+    expect(chips).toEqual({ s1: 150, s2: 75 });
   });
 
   it('läuft mit Zufallsaktionen von Bots immer bis zum Ende', () => {

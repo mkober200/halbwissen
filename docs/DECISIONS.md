@@ -1863,3 +1863,41 @@ Format pro Eintrag:
   - **Fragen und Chips:** unverändert, 3 Fragen, +30 pro Spieler mit derselben Antwort, höchstens 300 pro Runde.
   - **Spielkarte in der Lobby:** Schritt 3 heißt dort „Gleiche Antworten werden gezählt. Was dasselbe meint, legt der Host zusammen: Ruft es ihm zu.“
 - **Begründung:** Der Nutzer will alle neuen Spiele sofort in der Lobby (20.12.2026). Der Host führt schon durch die Partie, darum legt er auch zusammen; würden alle gleichzeitig tippen, kämen sich die Handys in die Quere.
+
+## 2026-12-21 · Chip-Balance: Ausreißer angeglichen
+
+- **Betrifft:** SPEC 6.4 Top-10-Liste, 6.5 Exot, 6.7 Umrisse & Flaggen (Lobby), 6.8 Erfundene Wahrheit, 6.21 Merk dir das, 6.22 Buchstabensalat; DECISIONS „Hand aufs Herz“, „Merk dir das und Buchstabensalat: 3 Aufgaben, Gesamtzeit“, „Umrisse & Flaggen in der Lobby“, „Exot: Ablauf und Sonderfälle“, „Erfundene Wahrheit: Fachbegriff, eine Erfindung, ein Köder“, „Top-10-Liste: Ablauf und Sonderfälle“
+- **Entscheidung:** Eine Auswertung aller Spiele (Chips pro Spieler und Auftritt im Schnitt, bei 3, 5, 8 und 12 Spielern, Ein Handy und Lobby) zeigte vier Spiele deutlich über und zwei unter dem Rest (die meisten liegen bei 5 Spielern bei 40 bis 110 Chips). Angeglichen wird so (alle Werte in `src/engine/scoring.ts`):
+  - **Umrisse & Flaggen in der Lobby:** richtig +20 statt +50, Tempobonus bis +20 statt bis +50 (sofort 40, in letzter Sekunde 20). Vorher etwa 325 Chips pro Spieler bei jeder Spielerzahl, jetzt etwa 130. Am einen Handy bleibt +75 pro Treffer.
+  - **Exot:** richtig und einzigartig +70 statt +100.
+  - **Erfundene Wahrheit:** wahre Bedeutung gefunden +60 statt +100. Der Erfinder bekommt weiter +50 pro Reingelegtem, höchstens 300.
+  - **Hand aufs Herz:** „um eins daneben“ +50 gibt es erst ab 6 Spielern; bei 4 und 5 Spielern ist das zu leicht. „Genau richtig“ bleibt +100.
+  - **Merk dir das und Buchstabensalat:** Platz 1 +150 statt +100, die anderen Plätze nach Spielerzahl wie bisher anteilig (z. B. 8 Spieler +150/+115/+75/+30/+30).
+  - **Top-10-Liste:** Platz 1–3 +30, 4–6 +60, 7–8 +90, 9–10 +120 pro Treffer (anderthalbfach), höchstens 300 pro Spieler bleibt.
+  - Unverändert: Wundertüte (hängt am Bieten), Wer von uns …?, Glaubst du mir? und Kennst du mich? (dort tragen die Wetten das Spiel), alle übrigen Spiele.
+  - Spielkarte „Hand aufs Herz“:
+    - Prinzip: Wie viele von euch haben das schon mal gemacht?
+    - 1. Frage lesen. 2. Geheim Ja oder Nein tippen. 3. Schätzen, wie viele Ja sagen, dich mitgezählt.
+    - Chips: Genau richtig +100. Ab 6 Spielern auch um eins daneben +50.
+  - Spielkarte „Merk dir das“:
+    - Prinzip: Merk dir die Dinge und finde, was sich geändert hat.
+    - 1. Chips auf den setzen, der am schnellsten ist. 2. Symbole ansehen (erst 16, dann 20, dann 24), dann ändert sich das Bild. 3. Unten aus 4 tippen, was fehlt oder neu ist. 3-mal (am einen Handy ab 6 Spielern 2-mal), die Zeiten zählen zusammen.
+    - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Buchstabensalat“:
+    - Prinzip: Ordne die Buchstaben zum richtigen Wort.
+    - 1. Chips auf den setzen, der am schnellsten ist. 2. Gemischte Buchstaben in der richtigen Reihenfolge antippen. 3. 3 Wörter hintereinander (am einen Handy ab 6 Spielern 2), die Zeiten zählen zusammen.
+    - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Top-10-Liste“:
+    - Prinzip: Nennt reihum Einträge einer Top-10-Liste.
+    - 1. Die Liste wird angesagt, das Handy geht offen reihum. 2. Wer dran ist, tippt einen Eintrag ein (15 Sekunden) oder passt. 3. Treffer bleiben drin. Falsch, doppelt oder passen heißt raus.
+    - Chips: Platz 1–3 +30, 4–6 +60, 7–8 +90, 9–10 +120 pro Treffer.
+  - Spielkarte „Exot“:
+    - Prinzip: Finde eine richtige Antwort, die sonst keiner hat.
+    - 1. Thema und Anfangsbuchstabe erscheinen, z. B. „Tier mit K“. 2. Schreib geheim eine Antwort (20 Sekunden). Das Handy geht verdeckt reihum. 3. Alle Antworten werden aufgedeckt. Was nicht in der Liste steht, entscheidet ihr zusammen.
+    - Chips: Richtig und einzigartig +70. Doppelte oder falsche Antworten 0.
+  - Spielkarte „Erfundene Wahrheit“:
+    - Prinzip: Erfinde eine falsche Bedeutung, die echt klingt, und finde die wahre.
+    - 1. Ein seltener, echter Begriff erscheint. Reihum ist einer der Erfinder und sieht als Einziger die wahre Bedeutung. 2. Der Erfinder schreibt geheim eine falsche Bedeutung (45 Sekunden). 3. Die anderen wählen geheim aus drei Bedeutungen: der wahren, der erfundenen und einem Köder der App.
+    - Chips: Wahre gefunden +60. Erfinder +50 pro reingelegtem Spieler. Köder bringt niemandem etwas.
+  - Anleitung (Lobby): „Umrisse & Flaggen: … Richtig +20, dazu bis +20 für Tempo.“ Die Lobby-Spielkarte von Umrisse & Flaggen sagt „+20 pro richtiger Antwort, dazu bis +20 für Tempo.“
+- **Begründung:** Wunsch des Nutzers (21.12.2026): Kein Spiel soll über- oder unterbewertet sein. Er hat den Vorschlag „Alle sechs bauen“ freigegeben. Die Schätzung beruht auf angenommenen Trefferquoten, nicht auf gemessenen Runden.

@@ -116,9 +116,9 @@ describe('Umrisse & Flaggen in der Lobby (SPEC 6.7, DECISIONS.md „Umrisse & Fl
     zeitMs,
   });
 
-  it('gibt für Tempo bis zu +50 dazu, linear und auf 5 gerundet', () => {
+  it('gibt +20 und für Tempo bis zu +20 dazu, linear und auf 5 gerundet', () => {
     expect([0, 1_000, 2_500, 5_000, 7_400, 9_900, 10_000, 60_000].map(umrisseLobbyChips)).toEqual([
-      100, 95, 90, 75, 65, 50, 50, 50,
+      40, 40, 35, 30, 25, 20, 20, 20,
     ]);
   });
 
@@ -162,7 +162,7 @@ describe('Umrisse & Flaggen in der Lobby (SPEC 6.7, DECISIONS.md „Umrisse & Fl
     expect(umrisseFlaggen.zug?.(z, 's1')).toBeNull();
   });
 
-  it('gibt +50 und den Tempobonus für jede richtige Antwort, dann die Lösung', () => {
+  it('gibt +20 und den Tempobonus für jede richtige Antwort, dann die Lösung', () => {
     let z = lobby();
     const r = richtig(z);
     z = los(z, tipp('s1', r, 5_000)).zustand;
@@ -171,7 +171,7 @@ describe('Umrisse & Flaggen in der Lobby (SPEC 6.7, DECISIONS.md „Umrisse & Fl
     expect(z.schritt).toBe('raten');
     const ende = los(z, { typ: 'zeitAbgelaufen', spieler: 's4' });
     z = ende.zustand;
-    expect(ende.chips).toEqual({ s1: 75, s2: 95 });
+    expect(ende.chips).toEqual({ s1: 30, s2: 40 });
     expect(z.schritt).toBe('loesung');
     expect(z.runden).toEqual([
       {
@@ -182,7 +182,7 @@ describe('Umrisse & Flaggen in der Lobby (SPEC 6.7, DECISIONS.md „Umrisse & Fl
           s4: { option: null, zeitMs: 10_000 },
         },
         richtig: r,
-        chips: { s1: 75, s2: 95 },
+        chips: { s1: 30, s2: 40 },
       },
     ]);
     // Der Schnellste unter den Richtigen.
@@ -227,8 +227,8 @@ describe('Umrisse & Flaggen in der Lobby (SPEC 6.7, DECISIONS.md „Umrisse & Fl
       z = los(z, { typ: 'weiter' }).zustand;
     }
     expect(umrisseFlaggen.fertig(z)).toBe(true);
-    expect(gesamt).toEqual({ s1: 540 });
-    expect(z.ergebnis).toEqual({ chips: { s1: 540 } });
+    expect(gesamt).toEqual({ s1: 210 });
+    expect(z.ergebnis).toEqual({ chips: { s1: 210 } });
     // Für die Ehrung „Lexikon“ zählt jede richtige Antwort.
     expect(umrisseFlaggen.statistik(z)).toEqual({ s1: { richtigWissen: 6 } });
   });
@@ -238,7 +238,7 @@ describe('Umrisse & Flaggen in der Lobby (SPEC 6.7, DECISIONS.md „Umrisse & Fl
     for (const id of ['s1', 's2', 's3']) z = los(z, tipp(id, richtig(z), 5_000)).zustand;
     const e = umrisseFlaggen.spielerEntfernt(z, 's4', kl);
     expect(e.zustand.schritt).toBe('loesung');
-    expect(e.chips).toEqual({ s1: 75, s2: 75, s3: 75 });
+    expect(e.chips).toEqual({ s1: 30, s2: 30, s3: 30 });
     expect(e.zustand.runden[0]!.getippt).not.toHaveProperty('s4');
     // Mehrere gleich schnell: Der Erste in der Reihe gilt als Schnellster für die Statistik.
     expect(e.zustand.treffer).toEqual(['s1']);

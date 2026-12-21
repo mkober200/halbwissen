@@ -472,8 +472,8 @@ describe('Umrisse & Flaggen auf dem eigenen Handy', () => {
     expect(screen.getByText('richtig in 5,0 s')).toBeOnTheScreen();
     expect(screen.getByText(`tippte ${z.optionen[0]![daneben]}`)).toBeOnTheScreen();
     expect(screen.getByText('keine Antwort')).toBeOnTheScreen();
-    expect(screen.getByText('+95')).toBeOnTheScreen();
-    expect(screen.getByText('+75')).toBeOnTheScreen();
+    expect(screen.getByText('+40')).toBeOnTheScreen();
+    expect(screen.getByText('+30')).toBeOnTheScreen();
     await fireEvent(screen.getByText('Nächstes Bild'), 'pressIn');
     expect(senden).toHaveBeenCalledWith({ typ: 'weiter' });
   });

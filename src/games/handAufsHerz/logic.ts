@@ -51,11 +51,14 @@ export type HandAufsHerzAktion = {
   schaetzung: number;
 };
 
-/** Chips für eine Schätzung (DECISIONS.md). */
-export function schaetzChips(schaetzung: number, jaAnzahl: number): number {
+/**
+ * Chips für eine Schätzung (DECISIONS.md). „Um eins daneben“ zählt erst ab
+ * `BONUS.handAufsHerzUmEinsAb` Spielern (DECISIONS.md „Chip-Balance: Ausreißer angeglichen“).
+ */
+export function schaetzChips(schaetzung: number, jaAnzahl: number, spielerzahl: number): number {
   const abstand = Math.abs(schaetzung - jaAnzahl);
   if (abstand === 0) return BONUS.handAufsHerzGenau;
-  return abstand === 1 ? BONUS.handAufsHerzUmEins : 0;
+  return abstand === 1 && spielerzahl >= BONUS.handAufsHerzUmEinsAb ? BONUS.handAufsHerzUmEins : 0;
 }
 
 function aufloesen(z: HandAufsHerzZustand): Schrittergebnis<HandAufsHerzZustand> {
@@ -69,7 +72,7 @@ function aufloesen(z: HandAufsHerzZustand): Schrittergebnis<HandAufsHerzZustand>
   const beste = kleinste(abstaende);
   const chips: ChipAenderung = Object.fromEntries(
     abgaben
-      .map(([id, a]) => [id, schaetzChips(a.schaetzung, jaAnzahl)] as const)
+      .map(([id, a]) => [id, schaetzChips(a.schaetzung, jaAnzahl, z.teilnehmer.length)] as const)
       .filter(([, betrag]) => betrag > 0),
   );
   const ergebnis: HandAufsHerzErgebnis = {

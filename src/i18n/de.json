@@ -219,7 +219,7 @@
       "schritt1": "Frage lesen.",
       "schritt2": "Geheim Ja oder Nein tippen.",
       "schritt3": "Schätzen, wie viele Ja sagen, dich mitgezählt.",
-      "chips": "Genau richtig +100, um eins daneben +50."
+      "chips": "Genau richtig +100. Ab 6 Spielern auch um eins daneben +50."
     },
     "fachgebiet": {
       "name": "Fachgebiet",
@@ -281,7 +281,7 @@
       "schritt1": "Chips auf den setzen, der am schnellsten ist.",
       "schritt2": "Gemischte Buchstaben in der richtigen Reihenfolge antippen.",
       "schritt3": "3 Wörter hintereinander (am einen Handy ab 6 Spielern 2), die Zeiten zählen zusammen.",
-      "chips": "Platz 1 +100, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg."
+      "chips": "Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg."
     },
     "ruhigeHand": {
       "name": "Ruhige Hand",
@@ -305,7 +305,7 @@
       "schritt1": "Chips auf den setzen, der am schnellsten ist.",
       "schritt2": "Symbole ansehen (erst 16, dann 20, dann 24), dann ändert sich das Bild.",
       "schritt3": "Unten aus 4 tippen, was fehlt oder neu ist. 3-mal (am einen Handy ab 6 Spielern 2-mal), die Zeiten zählen zusammen.",
-      "chips": "Platz 1 +100, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg."
+      "chips": "Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg."
     },
     "finale": {
       "name": "Alles auf eine Karte",
@@ -351,7 +351,7 @@
         "schritt1": "Ein Umriss oder eine Flagge erscheint, dazu vier Antworten.",
         "schritt2": "Tipp die richtige an. Du hast 10 Sekunden und nur einen Versuch.",
         "schritt3": "Danach seht ihr die Lösung. 6 Bilder, es wird schwerer.",
-        "chips": "+50 pro richtiger Antwort, dazu bis +50 für Tempo."
+        "chips": "+20 pro richtiger Antwort, dazu bis +20 für Tempo."
       }
     },
     "topZehn": {
@@ -360,7 +360,7 @@
       "schritt1": "Die Liste wird angesagt, das Handy geht offen reihum.",
       "schritt2": "Wer dran ist, tippt einen Eintrag ein (15 Sekunden) oder passt.",
       "schritt3": "Treffer bleiben drin. Falsch, doppelt oder passen heißt raus.",
-      "chips": "Platz 1–3 +20, 4–6 +40, 7–8 +60, 9–10 +80 pro Treffer.",
+      "chips": "Platz 1–3 +30, 4–6 +60, 7–8 +90, 9–10 +120 pro Treffer.",
       "lobby": {
         "schritt1": "Die Liste wird angesagt. Alle sehen sie auf dem eigenen Handy."
       }
@@ -371,7 +371,7 @@
       "schritt1": "Thema und Anfangsbuchstabe erscheinen, z. B. „Tier mit K“.",
       "schritt2": "Schreib geheim eine Antwort (20 Sekunden). Das Handy geht verdeckt reihum.",
       "schritt3": "Alle Antworten werden aufgedeckt. Was nicht in der Liste steht, entscheidet ihr zusammen.",
-      "chips": "Richtig und einzigartig +100. Doppelte oder falsche Antworten 0.",
+      "chips": "Richtig und einzigartig +70. Doppelte oder falsche Antworten 0.",
       "lobby": {
         "schritt2": "Schreib geheim eine Antwort auf deinem Handy (20 Sekunden).",
         "schritt3": "Aufdecken. Steht etwas nicht in der Liste, stimmen die anderen ab."
@@ -383,7 +383,7 @@
       "schritt1": "Ein seltener, echter Begriff erscheint. Reihum ist einer der Erfinder und sieht als Einziger die wahre Bedeutung.",
       "schritt2": "Der Erfinder schreibt geheim eine falsche Bedeutung (45 Sekunden).",
       "schritt3": "Die anderen wählen geheim aus drei Bedeutungen: der wahren, der erfundenen und einem Köder der App.",
-      "chips": "Wahre gefunden +100. Erfinder +50 pro reingelegtem Spieler. Köder bringt niemandem etwas."
+      "chips": "Wahre gefunden +60. Erfinder +50 pro reingelegtem Spieler. Köder bringt niemandem etwas."
     },
     "einerMeinung": {
       "name": "Einer Meinung",
@@ -556,7 +556,7 @@
       "p1": "Alle spielen gleichzeitig am eigenen Handy, darum geht eine Partie schneller. Die Spiele haben dort weniger Durchgänge: Bei der Inneren Uhr messt ihr nur einmal, bei „Wer von uns …?“, „Hand aufs Herz“ und „Kennst du mich?“ gibt es 2 Fragen, bei „Glaubst du mir?“ und Summen 2 Sprecher oder Summer, bei Erfundene Wahrheit 2 Begriffe.",
       "p2": "Der Host führt durch die Partie: Er startet die Runden und tippt auf „Weiter“, alle anderen Handys gehen von selbst mit.",
       "p3": "Emoji-Rätsel: Jeder tippt die Lösung ein. Ihr habt 20 Sekunden und beliebig viele Versuche, auf die Rechtschreibung kommt es nicht an. Der Schnellste bekommt +80, die Nächsten weniger. Es gibt 4 Rätsel.",
-      "p4": "Umrisse & Flaggen: Ihr seht vier Antworten und tippt eine an. 10 Sekunden, ein Versuch. Richtig +50, dazu bis +50 für Tempo. Es gibt 6 Bilder.",
+      "p4": "Umrisse & Flaggen: Ihr seht vier Antworten und tippt eine an. 10 Sekunden, ein Versuch. Richtig +20, dazu bis +20 für Tempo. Es gibt 6 Bilder.",
       "p5": "Top-10-Liste und Exot: Ist eine Antwort nur fast richtig oder steht nicht in der Liste, stimmen die anderen mit „Zählt“ oder „Zählt nicht“ ab. Die Mehrheit entscheidet, bei Gleichstand zählt es. Bei Exot schreiben alle gleichzeitig. Einer Meinung: Auch dort schreiben alle gleichzeitig. Danach legt der Host die Karten zusammen, die dasselbe meinen. Ruft ihm zu, was zusammengehört.",
       "p6": "Großer Bildschirm: Ein übriges Handy oder Tablet tritt mit „Nur zuschauen“ und „Großer Bildschirm“ bei. Spiegelt es auf den Fernseher (AirPlay, Chromecast oder Kabel). Dort sehen alle den Raum-Code, die Aufgabe, wer schon fertig ist, und die Auflösung. Tipps, Wetten und Antworten stehen dort nie vor der Auflösung."
     },

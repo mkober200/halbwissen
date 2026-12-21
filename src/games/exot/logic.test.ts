@@ -133,7 +133,7 @@ describe('Exot (SPEC 6.5)', () => {
     expect(exot.schritt(z).offen).toEqual(ids);
     const r = alleSchreiben(z, ['Katze', 'Kater', 'Koala', null]);
     expect(r.zustand.schritt).toBe('aufdecken');
-    expect(r.chips).toEqual({ s3: 100 });
+    expect(r.chips).toEqual({ s3: 70 });
     expect(ansicht(r.zustand).antwortGruppen).toHaveLength(2);
     const weiter = tu(r.zustand, { typ: 'weiter' });
     expect(weiter).toMatchObject({ schritt: 'schreiben', index: 1, eingaben: {} });
@@ -151,7 +151,7 @@ describe('Exot (SPEC 6.5)', () => {
     const ende = ok(versuch(nachKiwi.zustand, { typ: 'zeitAbgelaufen', spieler: 's2' }));
     expect(ende.zustand.schritt).toBe('aufdecken');
     // Kiwi abgelehnt, Kolkrabe zählt (Zeit um), Koala doppelt.
-    expect(ende.chips).toEqual({ s2: 100 });
+    expect(ende.chips).toEqual({ s2: 70 });
   });
 
   it('verrät Liste und fremde Eingaben nicht vor dem Aufdecken', () => {
@@ -188,7 +188,7 @@ describe('Exot (SPEC 6.5)', () => {
     expect(r.zustand.schritt).toBe('pruefen');
     const ohneKiwi = exot.spielerEntfernt(r.zustand, 's2', k);
     expect(ohneKiwi.zustand.schritt).toBe('aufdecken');
-    expect(ohneKiwi.chips).toEqual({ s1: 100, s3: 100 });
+    expect(ohneKiwi.chips).toEqual({ s1: 70, s3: 70 });
   });
 
   it('hat am einen Handy ab 6 Spielern nur 2 Aufgaben', () => {
@@ -245,7 +245,7 @@ describe('Exot in der Lobby (DECISIONS „Exot in der Lobby“)', () => {
     const ende = ok(vl(z, { typ: 'stimme', spieler: 's4', zaehlt: true }));
     expect(ende.zustand.schritt).toBe('aufdecken');
     // Kiwi mit 1:2 abgelehnt; die drei aus der Liste sind einzigartig.
-    expect(ende.chips).toEqual({ s2: 100, s3: 100, s4: 100 });
+    expect(ende.chips).toEqual({ s2: 70, s3: 70, s4: 70 });
   });
 
   it('zählt bei Gleichstand als richtig; wer die Zeit verstreichen lässt, enthält sich', () => {
@@ -254,7 +254,7 @@ describe('Exot in der Lobby (DECISIONS „Exot in der Lobby“)', () => {
     z = ok(vl(z, { typ: 'stimme', spieler: 's3', zaehlt: false })).zustand;
     const ende = ok(vl(z, { typ: 'zeitAbgelaufen', spieler: 's4' }));
     expect(ende.zustand.schritt).toBe('aufdecken');
-    expect(ende.chips).toEqual({ s1: 100 });
+    expect(ende.chips).toEqual({ s1: 70 });
     // Niemand stimmt ab: zählt ebenfalls.
     let leer = r.zustand;
     for (const id of ['s2', 's3', 's4']) {
@@ -288,7 +288,7 @@ describe('Exot in der Lobby (DECISIONS „Exot in der Lobby“)', () => {
     z = ok(vl(z, { typ: 'stimme', spieler: 's3', zaehlt: true })).zustand;
     const ende = exot.spielerEntfernt(z, 's4', kl);
     expect(ende.zustand.schritt).toBe('aufdecken');
-    expect(ende.chips).toEqual({ s1: 100, s2: 100, s3: 100 });
+    expect(ende.chips).toEqual({ s1: 70, s2: 70, s3: 70 });
   });
 
   it('schickt dem Handy weder die Antwortliste noch fremde Eingaben oder Stimmen', () => {

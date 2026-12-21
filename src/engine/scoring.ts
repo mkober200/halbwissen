@@ -40,8 +40,13 @@ export const BONUS = {
   innereUhrBester: 150,
   /** Hand aufs Herz: Anzahl der Ja-Stimmen genau getroffen (DECISIONS.md: 100 statt 150). */
   handAufsHerzGenau: 100,
-  /** Hand aufs Herz: um eins daneben (DECISIONS.md). */
+  /** Hand aufs Herz: um eins daneben (DECISIONS.md), nur ab `handAufsHerzUmEinsAb` Spielern. */
   handAufsHerzUmEins: 50,
+  /**
+   * Erst ab so vielen Spielern zählt „um eins daneben“; in kleinen Runden ist das zu leicht
+   * (DECISIONS.md „Chip-Balance: Ausreißer angeglichen“).
+   */
+  handAufsHerzUmEinsAb: 6,
   /** Glaubst du mir?: Sprecher pro reingelegtem Spieler (DECISIONS.md: 100 statt 50). */
   sprecherProReingelegtem: 100,
   /** Fachgebiet: pro richtiger Antwort (DECISIONS.md). */
@@ -162,10 +167,11 @@ export const STAFFEL = {
 
 /**
  * Zeitrennen über 3 Aufgaben (Merk dir das, Buchstabensalat; DECISIONS.md „Merk dir das und
- * Buchstabensalat: 3 Aufgaben, Gesamtzeit“): Siegerbonus 100, also +100/+75/+50/+20/+20.
+ * Buchstabensalat: 3 Aufgaben, Gesamtzeit“): Siegerbonus 150, also +150/+115/+75/+30/+30
+ * (DECISIONS.md „Chip-Balance: Ausreißer angeglichen“: 150 statt 100).
  */
 export const ZEITRENNEN = {
-  sieger: 100,
+  sieger: 150,
   aufgaben: 3,
   /** Im Ein-Handy-Modus ab 6 Spielern (Wahl des Nutzers 21.12.2026). */
   aufgabenViele: 2,
@@ -274,17 +280,17 @@ export const UMRISSE_FLAGGEN = {
   lobbyOptionen: 4,
   /** Lobby: So lange hat jeder Zeit für seinen einen Tipp (SPEC 6.7). */
   lobbyMs: 10_000,
-  /** Lobby: jede richtige Antwort (SPEC 6.7). */
-  lobbyRichtig: 50,
-  /** Lobby: Tempobonus höchstens, linear nach der Zeit, die noch übrig war (SPEC 6.7). */
-  lobbyTempo: 50,
+  /** Lobby: jede richtige Antwort (SPEC 6.7; DECISIONS.md „Chip-Balance“: 20 statt 50). */
+  lobbyRichtig: 20,
+  /** Lobby: Tempobonus höchstens, linear nach der Zeit, die noch übrig war (20 statt 50). */
+  lobbyTempo: 20,
   /** Lobby: So lange steht die Lösung, bevor das nächste Bild von selbst kommt. */
   lobbyLoesungMs: 6_000,
 } as const;
 
 /**
- * Umrisse & Flaggen in der Lobby: Chips für eine richtige Antwort nach `zeitMs`. +50, dazu bis
- * +50 für Tempo, auf 5 gerundet: sofort 100, nach 5 Sekunden 75, in letzter Sekunde 50.
+ * Umrisse & Flaggen in der Lobby: Chips für eine richtige Antwort nach `zeitMs`. +20, dazu bis
+ * +20 für Tempo, auf 5 gerundet: sofort 40, nach 5 Sekunden 30, in letzter Sekunde 20.
  */
 export function umrisseLobbyChips(zeitMs: number): number {
   const u = UMRISSE_FLAGGEN;
@@ -294,8 +300,8 @@ export function umrisseLobbyChips(zeitMs: number): number {
 
 /** Top-10-Liste (SPEC 6.4, DECISIONS.md „Top-10-Liste: Ablauf und Sonderfälle“). Zeiten in ms. */
 export const TOP_ZEHN = {
-  /** Chips pro gefundenem Platz 1 bis 10. */
-  proRang: [20, 20, 20, 40, 40, 40, 60, 60, 80, 80] as readonly number[],
+  /** Chips pro gefundenem Platz 1 bis 10 (DECISIONS.md „Chip-Balance“: anderthalbfach). */
+  proRang: [30, 30, 30, 60, 60, 60, 90, 90, 120, 120] as readonly number[],
   /** Höchstens so viel Bonus pro Spieler (DECISIONS.md „Chips im Gleichgewicht“). */
   max: 300,
   /** Zeit zum Eintippen (SPEC 6.4). */
@@ -306,8 +312,8 @@ export const TOP_ZEHN = {
 
 /** Exot (SPEC 6.5, DECISIONS.md „Exot: Ablauf und Sonderfälle“). */
 export const EXOT = {
-  /** Richtige Antwort, die sonst keiner hat. */
-  einzigartig: 100,
+  /** Richtige Antwort, die sonst keiner hat (DECISIONS.md „Chip-Balance“: 70 statt 100). */
+  einzigartig: 70,
   /** Aufgaben pro Auftritt; im Ein-Handy-Modus ab 6 Spielern weniger (DECISIONS „Ein Handy: kürzere Spiele“). */
   aufgaben: 3,
   aufgabenViele: 2,
@@ -319,8 +325,8 @@ export const EXOT = {
 
 /** Erfundene Wahrheit (SPEC 6.8, DECISIONS.md „Erfundene Wahrheit: Fachbegriff, eine Erfindung, ein Köder“). */
 export const ERFUNDENE_WAHRHEIT = {
-  /** Die wahre Bedeutung gewählt. */
-  wahr: 100,
+  /** Die wahre Bedeutung gewählt (DECISIONS.md „Chip-Balance“: 60 statt 100). */
+  wahr: 60,
   /** Für den Erfinder, pro Spieler, der seine Erfindung gewählt hat. */
   reingelegt: 50,
   /** Höchstens so viel Bonus pro Spieler und Auftritt (DECISIONS.md „Chips im Gleichgewicht“). */

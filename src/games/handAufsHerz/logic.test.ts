@@ -16,8 +16,14 @@ const abgabe = (s: string, ja: boolean, schaetzung: number): HandAufsHerzAktion 
 });
 
 describe('Hand aufs Herz (DECISIONS.md)', () => {
-  it('gibt genau richtig +100 und um eins daneben +50', () => {
-    expect([2, 1, 3, 0, 4].map((s) => schaetzChips(s, 2))).toEqual([100, 50, 50, 0, 0]);
+  it('gibt genau richtig +100 und ab 6 Spielern um eins daneben +50', () => {
+    expect([2, 1, 3, 0, 4].map((s) => schaetzChips(s, 2, 6))).toEqual([100, 50, 50, 0, 0]);
+    expect([2, 1, 3, 0, 4].map((s) => schaetzChips(s, 2, 12))).toEqual([100, 50, 50, 0, 0]);
+  });
+
+  it('gibt bei 4 und 5 Spielern für um eins daneben nichts (DECISIONS.md „Chip-Balance“)', () => {
+    expect([2, 1, 3, 0, 4].map((s) => schaetzChips(s, 2, 4))).toEqual([100, 0, 0, 0, 0]);
+    expect([2, 1, 3, 0, 4].map((s) => schaetzChips(s, 2, 5))).toEqual([100, 0, 0, 0, 0]);
   });
 
   it('zählt die Ja-Stimmen und wertet nur die Schätzung, ohne Wette', () => {
@@ -29,8 +35,8 @@ describe('Hand aufs Herz (DECISIONS.md)', () => {
     ]);
     expect(zustand.ergebnisse[0]).toMatchObject({ jaAnzahl: 2, antworten: 4 });
     expect(zustand.ergebnisse[0]?.beste.sort()).toEqual(['s1', 's3']);
-    // s2 liegt um eins daneben, s4 um zwei.
-    expect(chips).toEqual({ s1: 100, s2: 50, s3: 100 });
+    // s2 liegt um eins daneben (bei 4 Spielern nichts), s4 um zwei.
+    expect(chips).toEqual({ s1: 100, s3: 100 });
   });
 
   it('lehnt Schätzungen außerhalb von 0 bis Spielerzahl ab', () => {
@@ -75,7 +81,7 @@ describe('Hand aufs Herz (DECISIONS.md)', () => {
     const ohne = handAufsHerz.spielerEntfernt(z, 's4', { spieler, chips: {} });
     expect(ohne.zustand.schritt).toBe('aufloesung');
     // Ja: s1, s2.
-    expect(ohne.chips).toEqual({ s1: 50, s2: 100, s3: 100 });
+    expect(ohne.chips).toEqual({ s2: 100, s3: 100 });
   });
 
   it('braucht mindestens 4 Spieler und spielt alle Fragen', () => {
