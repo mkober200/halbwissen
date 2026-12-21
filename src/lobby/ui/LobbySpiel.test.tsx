@@ -1162,7 +1162,7 @@ describe('Halbe-halbe auf dem eigenen Handy (DECISIONS.md „Halbe-halbe in der 
     let z = tu(start(), { typ: 'weiter' });
     const { senden } = await zeige(HalbeHalbeRunde, halbeHalbe.lokal!(z, 'c'), 'c');
     await fireEvent(screen.getByTestId('hh-fordern'), 'pressIn');
-    expect(senden).toHaveBeenCalledWith({ typ: 'fordern', spieler: 'c', betrag: 60 });
+    expect(senden).toHaveBeenCalledWith({ typ: 'fordern', spieler: 'c', betrag: 100 });
     await screen.unmount();
     z = tu(z, { typ: 'fordern', spieler: 'c', betrag: 80 });
     z = tu(z, { typ: 'fordern', spieler: 'a', betrag: 110 });
@@ -1174,7 +1174,7 @@ describe('Halbe-halbe auf dem eigenen Handy (DECISIONS.md „Halbe-halbe in der 
         spieler={SPIELER}
       />,
     );
-    expect(screen.getByTestId('hh-eigene')).toHaveTextContent('Du forderst 80 von 120.');
+    expect(screen.getByTestId('hh-eigene')).toHaveTextContent('Du forderst 80 von 200.');
     expect(screen.queryByText(/110/)).toBeNull();
     expect(screen.getByTestId('hh-timer')).toBeOnTheScreen();
     await screen.unmount();

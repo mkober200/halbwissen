@@ -2090,3 +2090,15 @@ Format pro Eintrag:
   - **Summe nach jeder Runde:** sehen alle gleich, nur die Summe, verdoppelt und pro Kopf. Weiter tippt der Host.
   - Runden, Chips und Auflösung wie am einen Handy.
 - **Begründung:** Der Nutzer will alle neuen Spiele sofort in der Lobby (20.12.2026).
+
+## 2026-12-21 · Halbe-halbe: 100 Chips pro Kopf
+
+- **Betrifft:** „Halbe-halbe: Ablauf und Sonderfälle“
+- **Entscheidung:**
+  - Jede Gruppe hat 100 statt 60 Chips pro Kopf im Topf: Paar 200, Dreiergruppe 300. Der Regler beim Fordern steht vorab auf 100.
+  - Höchstens 300 Chips pro Spieler und Auftritt bleibt. Wer zweimal fair teilt, bekommt 200.
+  - Spielkarte „Halbe-halbe“:
+    - Prinzip: Teilt fair oder geht leer aus.
+    - 1. Die App teilt euch in Paare, bei ungerader Zahl gibt es eine Dreiergruppe. Jede Gruppe hat einen Topf: 100 Chips pro Kopf. 2. Alle verhandeln 45 Sekunden laut. Dann fordert jeder verdeckt, wie viel er aus dem Topf will. 3. Passt alles in den Topf, bekommt jeder seine Forderung. Sonst bekommt die ganze Gruppe nichts. Zwei Runden mit neuen Gruppen.
+    - Chips: Die eigene Forderung, wenn die Gruppe zusammen nicht mehr als den Topf fordert. Sonst nichts.
+- **Begründung:** Wunsch des Nutzers am 21.12.2026 („mach bei halbe halbe jeder 100“).

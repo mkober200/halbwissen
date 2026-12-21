@@ -413,8 +413,8 @@ export const ICH_TRAU = {
 
 /** Halbe-halbe (DECISIONS.md „Halbe-halbe: Ablauf und Sonderfälle“). */
 export const HALBE_HALBE = {
-  /** Topf pro Kopf: Paar 120, Dreiergruppe 180. */
-  proKopf: 60,
+  /** Topf pro Kopf: Paar 200, Dreiergruppe 300 (Wunsch des Nutzers, vorher 60). */
+  proKopf: 100,
   /** Runden pro Auftritt, jedes Mal neue Gruppen. */
   runden: 2,
   /** Laut verhandeln. */

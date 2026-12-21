@@ -20,12 +20,12 @@ const k4 = kontext(vier);
 const neu = (n = 4, modus: Modus = 'einHandy') =>
   spiel.start({ spieler: spielerListe(n), modus }, [], new Zufall(3));
 const tu = (z: HalbeHalbeZustand, x: Aktion) => ok(spiel.reduce(z, x, k4));
-/** Alle fordern reihum; Betrag pro Spieler aus der Tabelle, sonst 60. */
+/** Alle fordern reihum; Betrag pro Spieler aus der Tabelle, sonst 100. */
 const allesFordern = (z: HalbeHalbeZustand, betraege: Record<string, number> = {}) => {
   let r: { zustand: HalbeHalbeZustand; chips?: Record<string, number> } = { zustand: z };
   for (let i = 0; i < 20 && r.zustand.schritt === 'fordern'; i += 1) {
     const id = spiel.schritt(r.zustand).offen[0]!;
-    r = tu(r.zustand, { typ: 'fordern', spieler: id, betrag: betraege[id] ?? 60 });
+    r = tu(r.zustand, { typ: 'fordern', spieler: id, betrag: betraege[id] ?? 100 });
   }
   return r;
 };
@@ -43,9 +43,9 @@ describe('Halbe-halbe: Gruppen', () => {
     expect(bildeGruppen(['a', 'b', 'c'])).toEqual([['a', 'b', 'c']]);
   });
 
-  it('Topf: 60 pro Kopf', () => {
-    expect(topf(['a', 'b'])).toBe(120);
-    expect(topf(['a', 'b', 'c'])).toBe(180);
+  it('Topf: 100 pro Kopf', () => {
+    expect(topf(['a', 'b'])).toBe(200);
+    expect(topf(['a', 'b', 'c'])).toBe(300);
   });
 
   it('jeder spielt mit, und die zweite Runde hat möglichst neue Partner', () => {
@@ -70,7 +70,7 @@ describe('Halbe-halbe: Wertung', () => {
   });
 
   it('zu viel gefordert: die ganze Gruppe bekommt nichts', () => {
-    expect(werteGruppe(['a', 'b', 'c'], { a: 100, b: 50, c: 40 }).chips).toEqual({
+    expect(werteGruppe(['a', 'b', 'c'], { a: 150, b: 100, c: 90 }).chips).toEqual({
       a: 0,
       b: 0,
       c: 0,
@@ -91,7 +91,7 @@ describe('Halbe-halbe: Ablauf', () => {
   it('lehnt Forderungen über dem Topf oder außerhalb der Zehnerschritte ab', () => {
     const z = tu(neu(), { typ: 'verhandelt' }).zustand;
     const id = spiel.schritt(z).offen[0]!;
-    expect(spiel.reduce(z, { typ: 'fordern', spieler: id, betrag: 130 }, k4).ok).toBe(false);
+    expect(spiel.reduce(z, { typ: 'fordern', spieler: id, betrag: 210 }, k4).ok).toBe(false);
     expect(spiel.reduce(z, { typ: 'fordern', spieler: id, betrag: 55 }, k4).ok).toBe(false);
     expect(spiel.reduce(z, { typ: 'fordern', spieler: id, betrag: -10 }, k4).ok).toBe(false);
   });
@@ -102,7 +102,7 @@ describe('Halbe-halbe: Ablauf', () => {
     const erste = spiel.schritt(z).offen[0]!;
     z = tu(z, { typ: 'fordern', spieler: erste, betrag: 90 }).zustand;
     expect(JSON.stringify(ansicht(z))).not.toContain('90');
-    const r = allesFordern(z, { [g1![1]!]: 30, [g2![0]!]: 100, [g2![1]!]: 60 });
+    const r = allesFordern(z, { [g1![1]!]: 30, [g2![0]!]: 150, [g2![1]!]: 60 });
     expect(r.zustand.schritt).toBe('aufloesung');
     expect(r.chips).toEqual({ [g1![0]!]: 90, [g1![1]!]: 30 });
     expect(postenAbweichung(r.chips, spiel.posten!(r.zustand))).toBeNull();
