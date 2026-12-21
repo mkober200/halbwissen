@@ -545,6 +545,7 @@
     "jokerOffen": "Noch nicht gezogen: {{namen}}",
     "bereit": "Ich bin bereit",
     "wartenAuf": "Warten auf {{namen}}",
+    "wartenAufHost": "Warten auf Host",
     "wartenAufViele": "Warten auf {{count}} Spieler",
     "bereitStand": "{{bereit}} von {{alle}} bereit. Es geht los, wenn alle bereit sind.",
     "bereitOfflineEiner": "{{namen}} ist nicht verbunden und wird übersprungen.",

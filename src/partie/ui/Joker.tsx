@@ -92,7 +92,7 @@ export function JokerErklaerung({
   return (
     <View style={styles.erklaerung} testID="joker-erklaerung">
       <View style={[styles.liste, kurz && styles.listeKurz]}>
-        <BandBlock einzug={abstand.l}>
+        <BandBlock einzug={abstand.l} luft>
           <Schrift art={kurz ? 'ueberschrift' : 'titel'} mittig accessibilityRole="header">
             {t('joker.titel')}
           </Schrift>

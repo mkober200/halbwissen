@@ -420,14 +420,13 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
   }, [istHost, partie.joker.an, freigegeben, hostMussZiehen]);
 
   if (partie.joker.an && privat?.joker.ziehen && (istHost ? !erklaert : !freigegeben)) {
-    const host = raum.mitglieder.find((m) => m.id === raum.hostId);
     return (
       <JokerErklaerung
         onVerstanden={() => {
           setErklaert(true);
           if (istHost && !freigegeben) sendeLobby({ typ: 'jokerVorgestellt' });
         }}
-        wartetText={istHost ? undefined : t('lobby.wartenAuf', { namen: host?.name ?? '' })}
+        wartetText={istHost ? undefined : t('lobby.wartenAufHost')}
       />
     );
   }

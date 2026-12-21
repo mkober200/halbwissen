@@ -75,8 +75,7 @@ async function partie(rolle: 'gast' | 'host') {
     });
   };
   const andere = spieler.map((s) => s.id).filter((id) => id !== ich);
-  const hostName = spieler.find((s) => s.id === hostId)!.name;
-  return { tu, neuerStand, andere, hostId, hostName, abgelehnt, zustand: () => z };
+  return { tu, neuerStand, andere, hostId, abgelehnt, zustand: () => z };
 }
 
 describe('Lobby: Joker erst nach Freigabe durch den Host', () => {
@@ -84,7 +83,7 @@ describe('Lobby: Joker erst nach Freigabe durch den Host', () => {
     const p = await partie('gast');
     expect(screen.getByTestId('joker-erklaerung')).toBeOnTheScreen();
     expect(screen.queryByTestId('joker-verstanden')).toBeNull();
-    expect(screen.getByTestId('joker-wartet')).toHaveTextContent(`Warten auf ${p.hostName}`);
+    expect(screen.getByTestId('joker-wartet')).toHaveTextContent('Warten auf Host');
     // Ein paar Sekunden später: immer noch dieselbe Erklärung, keine Karten.
     await p.neuerStand(10_000);
     expect(screen.queryByTestId('joker-ziehen')).toBeNull();
