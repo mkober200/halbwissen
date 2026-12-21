@@ -22,6 +22,7 @@ export default function LobbyRaum() {
   const ende = useLobbyStore((s) => s.ende);
   const probe = useLobbyStore((s) => s.probe);
   const gross = useLobbyStore((s) => s.gross);
+  const zuschauer = useLobbyStore((s) => s.zuschauer);
   const [frage, setFrage] = useState(false);
 
   // Ohne Raum (z. B. nach einem Neustart der App) gibt es hier nichts zu sehen.
@@ -29,13 +30,22 @@ export default function LobbyRaum() {
     if (!sicht && !ende) router.replace('/spielen');
   }, [sicht, ende]);
 
+  // Zuschauer kommen von selbst zum Start, wenn der Raum zu ist (DECISIONS.md „Zuschauer nach der
+  // Partie“). Spieler sehen weiter den Grund.
+  const vonSelbst = !sicht && ende === 'raum-weg' && zuschauer;
+  useEffect(() => {
+    if (!vonSelbst) return;
+    bestaetigeLobbyEnde();
+    zumStart();
+  }, [vonSelbst]);
+
   const verlassen = () => {
     setFrage(false);
     void verlasseLobby().then(zumStart);
   };
 
   if (!sicht) {
-    if (!ende || ende === 'verlassen') return null;
+    if (!ende || ende === 'verlassen' || vonSelbst) return null;
     return (
       <Bildschirm mittig testID="lobby-ende">
         <Schrift art="titel" mittig accessibilityRole="header">

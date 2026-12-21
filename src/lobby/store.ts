@@ -35,6 +35,11 @@ type LobbyStore = {
    * im Querformat für den Fernseher. Gilt nur hier, der Raum weiß davon nichts.
    */
   gross: boolean;
+  /**
+   * Dieses Handy war zuletzt Zuschauer: Geht der Raum zu Ende, weil alle Spieler gegangen sind,
+   * kommt es ohne Nachfrage zum Start (DECISIONS.md „Zuschauer nach der Partie“).
+   */
+  zuschauer: boolean;
 };
 
 export const useLobbyStore = create<LobbyStore>(() => ({
@@ -43,6 +48,7 @@ export const useLobbyStore = create<LobbyStore>(() => ({
   verfuegbar: false,
   probe: false,
   gross: false,
+  zuschauer: false,
 }));
 
 let dienst: LobbyDienst | null = null;
@@ -132,7 +138,8 @@ function verbinde(d: LobbyDienst, zugang: RaumZugang): void {
     }
     if (sicht.partie === null) gesehenBis = -1;
     merkeGesehen();
-    useLobbyStore.setState({ sicht });
+    const rolle = sicht.raum.mitglieder.find((m) => m.id === sicht.ich)?.rolle;
+    useLobbyStore.setState({ sicht, zuschauer: rolle === 'zuschauer' });
   };
   abmelden = neu.abonnieren(uebernimm);
   useLobbyStore.setState({ ende: null });

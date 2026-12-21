@@ -114,6 +114,24 @@ describe('Partie auf dem eigenen Handy', () => {
     }
   });
 
+  it('bietet Zuschauern im Endstand „Weiter zuschauen“, Mitspielern nicht', async () => {
+    const endstand = (await sammleSichten('zuschauer', 5)).find(
+      (s) => s.partie?.phase === 'endstand',
+    )!;
+    const ansicht = await render(<LobbyPartie sicht={endstand} onVerlassen={jest.fn()} />);
+    expect(screen.getByTestId('weiter-zuschauen')).toBeOnTheScreen();
+    expect(screen.queryByTestId('lobby-revanche-hinweis')).toBeNull();
+    await ansicht.unmount();
+    // Der große Bildschirm bleibt stehen, bis jemand „Beenden“ tippt.
+    const gross = await render(<LobbyPartie sicht={endstand} onVerlassen={jest.fn()} gross />);
+    expect(screen.queryByTestId('weiter-zuschauen')).toBeNull();
+    await gross.unmount();
+    const gast = (await sammleSichten('gast', 3)).find((s) => s.partie?.phase === 'endstand')!;
+    await render(<LobbyPartie sicht={gast} onVerlassen={jest.fn()} />);
+    expect(screen.queryByTestId('weiter-zuschauen')).toBeNull();
+    expect(screen.getByTestId('lobby-revanche-hinweis')).toBeOnTheScreen();
+  });
+
   it('zeigt Mitspielern statt des Ausgangs das Menü', async () => {
     const sicht = (await sammleSichten('gast', 3)).find((s) => s.partie?.phase === 'spiel')!;
     await render(<LobbyPartie sicht={sicht} onVerlassen={jest.fn()} />);

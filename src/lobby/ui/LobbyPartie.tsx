@@ -57,6 +57,7 @@ import { LobbyJokerLeiste } from './LobbyJoker';
 import { LobbySpiel } from './LobbySpiel';
 import { LobbyStechen } from './LobbyStechen';
 import { LOBBY_RUNDEN } from './runden';
+import { ZuschauerEnde } from './ZuschauerEnde';
 import { FinaleLobby } from './spiele/FinaleLobby';
 import { InnereUhrLobby } from './spiele/InnereUhrLobby';
 import { SchaetzWetteLobby } from './spiele/SchaetzWetteLobby';
@@ -305,7 +306,13 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
                       {bogen}
                       {/* Senkrecht mittig wie im Ein-Handy-Modus (DECISIONS.md „Alles senkrecht mittig“). */}
                       <BandMitte>
-                        <Inhalt sicht={sicht} zustand={z} onVerlassen={onVerlassen} />
+                        <Inhalt
+                          sicht={sicht}
+                          zustand={z}
+                          onVerlassen={onVerlassen}
+                          zuschauer={zuschauer}
+                          gross={gross}
+                        />
                       </BandMitte>
                     </Scrollflaeche>
                   </KeyboardAvoidingView>
@@ -472,7 +479,13 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
   );
 }
 
-function Inhalt({ sicht, zustand: z, onVerlassen }: TeilProps & { onVerlassen: () => void }) {
+function Inhalt({
+  sicht,
+  zustand: z,
+  onVerlassen,
+  zuschauer,
+  gross,
+}: TeilProps & { onVerlassen: () => void; zuschauer: boolean; gross: boolean }) {
   const { t } = useTranslation();
   const { istHost, ich, privat, frist, raum } = sicht;
   const partie = sicht.partie!;
@@ -517,7 +530,11 @@ function Inhalt({ sicht, zustand: z, onVerlassen }: TeilProps & { onVerlassen: (
             onRevanche={istHost ? () => void starteLobbyPartie() : undefined}
             onZumStart={onVerlassen}
           />
-          {!istHost ? (
+          {/* Zuschauer gehen nach einer Weile von selbst zum Start, außer sie schauen weiter zu;
+              der große Bildschirm bleibt stehen, bis jemand „Beenden“ tippt. */}
+          {zuschauer && !gross ? (
+            <ZuschauerEnde host={host?.name ?? ''} onZumStart={onVerlassen} />
+          ) : !istHost ? (
             <Schrift gedaempft mittig testID="lobby-revanche-hinweis">
               {t('lobby.revancheHinweis', { name: host?.name ?? '' })}
             </Schrift>

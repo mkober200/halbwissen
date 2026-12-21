@@ -2279,3 +2279,13 @@ Format pro Eintrag:
   - **Wortfilter:** Ein Schalter, **überall erst aus, auch bei Familie** (Wunsch des Nutzers; SPEC sagte „an in Familie“). An: In eingetippten Antworten (Exot, Einer Meinung, Erfundene Wahrheit, Top-10, Fünf Hinweise, Emoji-Rätsel, „Ich trau mir das zu“) wird jedes Wort, das mit einem Eintrag der Liste `/data/wortfilter.json` beginnt, zu „_**“, bevor das Spiel es sieht. Eine Antwort, die dann nur noch aus „**_“ besteht, gilt als leer. Die Liste enthält nur eindeutige Beleidigungen, keine Wortanfänge normaler Wörter (z. B. nicht „Bastard“ wegen Bastardmakrele). Das Ausblenden einzelner Antworten durch den Host (SPEC 15.4) kommt nicht.
   - Gespeichert pro Handy wie die übrigen Hausregeln; in der Lobby gelten die des Hosts. Die Zeile beim Einrichten nennt alle Hausregeln.
 - **Begründung:** Wunsch des Nutzers am 21.12.2026 („mach die weiteren Hausregeln“, „es ist erstmal überall aus … auch bei Familie“, „mach Chips 500 1000 1500 2000“). Ohne Ausnahmen würde „Gemütlich“ Geschicklichkeits-Spiele leichter machen und Tempo-Boni verfälschen.
+
+## 2026-12-21 · Zuschauer nach der Partie
+
+- **Betrifft:** SPEC 13 (Zuschauer), Endstand in der Lobby
+- **Entscheidung:**
+  - Im Endstand sehen Zuschauer unter Podium und Rollen „In 45 Sekunden geht es zum Start.“ (zählt herunter) und den Knopf „Weiter zuschauen“. Ohne Tippen kommen sie danach von selbst zum Start. „Zum Start“ geht wie bisher sofort.
+  - Mit „Weiter zuschauen“ bleiben sie im Raum. Startet der Host eine Revanche, schauen sie diese einfach weiter.
+  - Gehen alle Spieler und der Raum ist zu, kommen Zuschauer ohne Nachfrage zum Start. Spieler sehen dabei weiter „Raum geschlossen“.
+  - Der große Bildschirm zählt nicht herunter: Er bleibt beim Endstand, bis jemand „Beenden“ tippt oder der Raum zu ist.
+- **Begründung:** Wunsch des Nutzers (21.12.: „nach der Runde automatisch wieder in den Home-Bereich oder die Möglichkeit, weiter zuzuschauen, falls die Personen weitermachen“). Die 45 Sekunden lassen Zeit für Podium und Rollen; selbst gewählt.
