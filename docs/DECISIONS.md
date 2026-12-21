@@ -1773,3 +1773,13 @@ Format pro Eintrag:
     - 1. Frage lesen, Chips auf den Besten setzen. 2. Deine Zahl geheim eingeben. 3. Auflösung: Wer war am nächsten dran?
     - Chips: Beste Schätzung +150. Wetten: richtig doppelt, falsch weg.
 - **Begründung:** Klarstellung des Nutzers (21.12.2026): „dass es bei 3 Runden bleiben sollte, man nur als Spieler, wenn man den Joker Antwort klauen gesetzt hat, eine der 3 Fragen individuell aussuchen darf, dessen Antwort man klaut.“
+
+## 2026-12-21 · Nichts bleibt oben abgeschnitten
+
+- **Betrifft:** ergänzt „Alles senkrecht mittig“; `src/ui/Scrollflaeche.tsx`, `src/ui/scrollen.ts`, `src/partie/bildschirmSchluessel.ts`, `app/partie.tsx`, `src/partie/ui/gemeinsam.tsx` (`BandBlock luft`)
+- **Entscheidung:** Kein Bildschirm der Partie bleibt nach oben verschoben stehen.
+  - **Ursache (Annahme, auf dem Handy nicht nachprüfbar):** Bei einer Eingabe mit Tastatur schiebt das Handy den Inhalt zum Eingabefeld. Passt danach der nächste Bildschirm ganz auf das Handy, scrollt die Fläche nicht, und die Verschiebung blieb stehen: Überschrift halb unter der Kopfzeile, alles zu hoch, nicht zurückschiebbar. Das betraf alles nach einer Tastatur-Eingabe (Top-10-Liste, Exot, Zwischenstand). In der Vorschau am Computer tritt es nicht auf.
+  - **Lösung:** Die Scrollfläche springt ohne Animation zurück nach oben, sobald die Tastatur zugeht und der Inhalt passt, sobald ein Inhalt (wieder) passt, sobald sie verschoben ist, obwohl alles passt, und bei jedem neuen Bildschirm (Phase, Runde, Spiel, Schritt oder Spieler am Zug wechseln). Solange die Tastatur offen ist, bleibt das Eingabefeld sichtbar.
+  - **Ein Handy wie Lobby:** Auch im Ein-Handy-Modus rückt der Inhalt auf dem iPhone über die Tastatur (vorher nur in der Lobby). Seit alles mittig sitzt, läge ein Eingabefeld sonst hinter der Tastatur.
+  - **Abstand unter der Farbfläche:** `BandBlock` zieht eine folgende Karte absichtlich in den Bogen. Folgt Fließtext, klebte er am Bogen; mit `luft` bekommt er den normalen Abstand.
+- **Begründung:** Meldung des Nutzers nach dem Test auf dem Handy: Bei der Top-10-Liste („3 von 10 gefunden“) und beim Zwischenstand sitzt alles zu weit oben und ist oben abgeschnitten, bei Exot steht die Schrift zu nah unter der Farbfläche.

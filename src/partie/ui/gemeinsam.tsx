@@ -301,16 +301,22 @@ export function ErgebnisKopf({
 export function BandBlock({
   children,
   einzug,
+  luft = false,
   testID,
 }: {
   children: ReactNode;
   /** Seitenrand des Bildschirms, auf dem der Block steht, damit die Farbe bis an den Rand reicht. */
   einzug?: number;
+  /**
+   * Unter dem Block folgt Fließtext statt einer Karte: Er wird nicht an den Bogen herangezogen,
+   * sondern bekommt den normalen Abstand (DECISIONS.md „Nichts bleibt oben abgeschnitten“).
+   */
+  luft?: boolean;
   testID?: string;
 }) {
   const kurz = useKurzerBildschirm();
   return (
-    <View style={kurz ? styles.bandKurz : styles.band} testID={testID}>
+    <View style={luft ? null : kurz ? styles.bandKurz : styles.band} testID={testID}>
       <BandFuss einzug={einzug}>{children}</BandFuss>
     </View>
   );

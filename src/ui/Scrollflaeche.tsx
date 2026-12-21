@@ -4,9 +4,31 @@
  * Spielfeld reagiert erst, wenn man den Finger kurz stillhält. Deshalb:
  * - Passt der Inhalt auf den Bildschirm, scrollt (und federt) gar nichts.
  * - Ein Regler oder Spielfeld sperrt das Scrollen, solange der Finger darauf liegt (`useScrollSperre`).
+ * - Nichts bleibt verschoben stehen (DECISIONS.md „Nichts bleibt oben abgeschnitten“): Die Tastatur
+ *   schiebt den Inhalt zum Eingabefeld. Geht sie zu oder kommt der nächste Bildschirm, springt die
+ *   Fläche zurück nach oben. Sonst wäre der Inhalt oben abgeschnitten und ließe sich nicht
+ *   zurückschieben, weil eine Fläche, deren Inhalt passt, nicht scrollt.
  */
-import { createContext, type ReactNode, useCallback, useContext, useMemo, useState } from 'react';
-import { ScrollView, type StyleProp, type ViewStyle } from 'react-native';
+import {
+  createContext,
+  type ReactNode,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import {
+  Keyboard,
+  Platform,
+  ScrollView,
+  type ScrollViewInstance,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native';
+
+import { scrolleNachOben } from './scrollen';
 
 type Sperre = (gesperrt: boolean) => void;
 
@@ -29,10 +51,16 @@ export function useScrollt(): boolean {
 export function Scrollflaeche({
   children,
   contentContainerStyle,
+  schluessel,
 }: {
   children: ReactNode;
   contentContainerStyle?: StyleProp<ViewStyle>;
+  /** Kennung des gezeigten Bildschirms: Ändert sie sich, beginnt die Fläche wieder ganz oben. */
+  schluessel?: string;
 }) {
+  const flaeche = useRef<ScrollViewInstance>(null);
+  const tastaturOffen = useRef(false);
+  const nachOben = useCallback(() => scrolleNachOben(flaeche.current), []);
   const [gesperrt, setGesperrt] = useState(false);
   const [hoehe, setHoehe] = useState(0);
   const [inhalt, setInhalt] = useState(0);
@@ -40,10 +68,46 @@ export function Scrollflaeche({
   const wert = useMemo(() => sperre, [sperre]);
   // Ein Punkt Spielraum, damit Rundungen nicht schon Scrollen erlauben.
   const zuGross = hoehe > 0 && inhalt > hoehe + 1;
+
+  // Tastatur zu: Passt der Inhalt, darf nichts verschoben bleiben.
+  useEffect(() => {
+    const zu = () => {
+      tastaturOffen.current = false;
+      if (!zuGross) nachOben();
+    };
+    const abos = [
+      Keyboard.addListener('keyboardDidShow', () => {
+        tastaturOffen.current = true;
+      }),
+      Keyboard.addListener('keyboardDidHide', zu),
+    ];
+    // Auf dem iPhone schon, wenn sie zu fahren beginnt, damit nichts nachruckt.
+    if (Platform.OS === 'ios') abos.push(Keyboard.addListener('keyboardWillHide', zu));
+    return () => abos.forEach((abo) => abo.remove());
+  }, [nachOben, zuGross]);
+
+  // Der Inhalt passt (wieder) auf den Bildschirm: zurück nach oben. Solange die Tastatur offen
+  // ist, nicht, sonst verschwände das Eingabefeld hinter ihr.
+  useEffect(() => {
+    if (!zuGross && !tastaturOffen.current) nachOben();
+  }, [zuGross, hoehe, inhalt, nachOben]);
+
+  // Ein neuer Bildschirm beginnt immer oben, auch wenn der vorige nach unten gescrollt war.
+  useEffect(() => {
+    nachOben();
+  }, [schluessel, nachOben]);
+
   return (
     <SperrKontext.Provider value={wert}>
       <ScrollView
+        ref={flaeche}
+        testID="scrollflaeche"
         contentContainerStyle={contentContainerStyle}
+        scrollEventThrottle={32}
+        onScroll={(e) => {
+          // Verschoben, obwohl alles passt und keine Tastatur offen ist: zurück.
+          if (!zuGross && !tastaturOffen.current && e.nativeEvent.contentOffset.y > 0.5) nachOben();
+        }}
         keyboardShouldPersistTaps="handled"
         scrollEnabled={zuGross && !gesperrt}
         onLayout={(e) => setHoehe(e.nativeEvent.layout.height)}

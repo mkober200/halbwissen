@@ -2,7 +2,15 @@ import { router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Icon } from 'phosphor-react-native';
-import { BackHandler, Modal, StyleSheet, useWindowDimensions, View } from 'react-native';
+import {
+  BackHandler,
+  KeyboardAvoidingView,
+  Modal,
+  Platform,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { doppelterEinsatz, halbierteZeit } from '@/engine/joker';
@@ -57,6 +65,7 @@ import { revanche, sende, usePartieStore, verlassePartie } from '@/partie/store'
 import { Endstand } from '@/partie/ui/Endstand';
 import { Spannung } from '@/partie/ui/gemeinsam';
 import { HostMenue } from '@/partie/ui/HostMenue';
+import { bildschirmSchluessel } from '@/partie/bildschirmSchluessel';
 import { JokerTor } from '@/partie/ui/Joker';
 import { JokerKontext } from '@/partie/ui/JokerKontext';
 import { MusikKnopf } from '@/partie/ui/MusikKnopf';
@@ -391,15 +400,23 @@ function Rahmen({
               {children}
             </View>
           ) : (
-            <Scrollflaeche
-              contentContainerStyle={[
-                styles.inhalt,
-                { paddingTop: masse.abstand, paddingBottom: abstand.s + rand.bottom },
-              ]}
+            // Mit Tastatur (Top-10-Liste, Exot, Schätzen) rückt der Inhalt auf dem iPhone über sie,
+            // wie in der Lobby; Android verkleinert das Fenster von selbst.
+            <KeyboardAvoidingView
+              style={styles.wurzel}
+              behavior={Platform.OS === 'ios' ? 'padding' : undefined}
             >
-              {bogen}
-              <BandMitte>{children}</BandMitte>
-            </Scrollflaeche>
+              <Scrollflaeche
+                schluessel={bildschirmSchluessel(z)}
+                contentContainerStyle={[
+                  styles.inhalt,
+                  { paddingTop: masse.abstand, paddingBottom: abstand.s + rand.bottom },
+                ]}
+              >
+                {bogen}
+                <BandMitte>{children}</BandMitte>
+              </Scrollflaeche>
+            </KeyboardAvoidingView>
           )}
         </View>
       </BandVollProvider>
