@@ -1,6 +1,6 @@
 /** Bausteine, die alle Runden der Partie nutzen. */
 import type { Icon } from 'phosphor-react-native';
-import { type ReactNode, useEffect, useState } from 'react';
+import { Children, type ReactNode, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
@@ -34,6 +34,7 @@ import { useSchriftFaktor } from '@/ui/zugang';
 import { useJokerWirkung } from './JokerKontext';
 import { useLobbyZug } from './LobbyZugKontext';
 import { useWartenAuf } from './WeiterKontext';
+import { ZWEI_SPALTEN_AB, ZweiSpaltenProvider } from './zweiSpalten';
 import { Taste } from '@/ui/Taste';
 
 /** Kleine Handys (z. B. iPhone SE): dort rückt alles noch enger, damit nichts scrollt. */
@@ -446,9 +447,24 @@ export function Merkzettel({
   );
 }
 
-/** Spielerzeilen untereinander mit engem Abstand, z. B. in einer Auflösung. */
+/**
+ * Spielerzeilen mit engem Abstand, z. B. in einer Auflösung: untereinander, ab 8 Zeilen in zwei
+ * Spalten (DECISIONS.md „Auflösung in zwei Spalten ab 8 Spielern“).
+ */
 export function Zeilen({ children }: { children: ReactNode }) {
-  return <View style={styles.zeilen}>{children}</View>;
+  const alle = Children.toArray(children);
+  // Wenige Spieler: untereinander. Ab 8 passen sie sonst nicht mehr auf den Bildschirm.
+  if (alle.length < ZWEI_SPALTEN_AB) return <View style={styles.zeilen}>{children}</View>;
+  // Links die vordere Hälfte, rechts die hintere: Die Reihenfolge liest sich spaltenweise.
+  const halb = Math.ceil(alle.length / 2);
+  return (
+    <ZweiSpaltenProvider value>
+      <View style={styles.spalten} testID="zeilen-zwei-spalten">
+        <View style={[styles.zeilen, styles.spalte]}>{alle.slice(0, halb)}</View>
+        <View style={[styles.zeilen, styles.spalte]}>{alle.slice(halb)}</View>
+      </View>
+    </ZweiSpaltenProvider>
+  );
 }
 
 /** Weiter-Knopf am Ende einer Anzeige. */
@@ -679,6 +695,8 @@ const styles = StyleSheet.create({
   weiter: { marginTop: abstand.s },
   ergebnis: { alignItems: 'center', gap: 2, paddingTop: abstand.xs },
   zeilen: { gap: 6 },
+  spalten: { flexDirection: 'row', gap: 6 },
+  spalte: { flex: 1 },
   zettel: {
     borderWidth: 2,
     borderBottomWidth: 2 + kante.kachel,
