@@ -1911,3 +1911,13 @@ Format pro Eintrag:
   - **Anleitung:** „So spielt ihr“ nennt die vier Spiele und sagt, dass zu dritt 18 Spiele bleiben.
   - Auslosung, Veto und Prognose der Dauer richten sich wie bisher von selbst nach der Mindestzahl.
 - **Begründung:** Auftrag des Nutzers (21.12.2026): Spiele ab 4 stellen, wo es dem Spiel guttut, dabei genug Spiele lassen und es in der Anleitung offen sagen. Bei Exot ist zu dritt eine einzigartige Antwort fast geschenkt; bei Einer Meinung gibt es mit nur zwei anderen kaum Treffer.
+
+## 2026-12-21 · Chip-Balance: Einer Meinung höchstens 150
+
+- **Betrifft:** SPEC 6.13 „Einer Meinung“, DECISIONS „Einer Meinung: Ablauf und Sonderfälle“ und „Chip-Balance: Ausreißer angeglichen“
+- **Entscheidung:** Einer Meinung bringt pro Spieler und Auftritt höchstens 150 Chips statt 300 (`EINER_MEINUNG.max`). +30 pro anderem Spieler mit derselben Antwort bleibt.
+  - Spielkarte „Einer Meinung“:
+    - Prinzip: Schreib, was die anderen auch schreiben.
+    - 1. Frage lesen. 2. Geheim eine kurze Antwort schreiben (20 Sekunden). Das Handy geht verdeckt reihum. 3. Gleiche Antworten werden gezählt. Was dasselbe meint, legt ihr zusammen.
+    - Chips: +30 pro Spieler mit derselben Antwort, höchstens 150 pro Runde.
+- **Begründung:** Nachträgliche Auswertung wie bei „Chip-Balance: Ausreißer angeglichen“: Bei 4 bis 5 Spielern liegt das Spiel mit etwa 40 bis 50 Chips pro Spieler im Rahmen, bei 8 bis 12 Spielern in der Lobby aber bei 125 bis 240, je nachdem, wie oft alle dasselbe schreiben. Mit höchstens 150 bleiben es dort etwa 110 bis 140; kleine Runden merken davon praktisch nichts. Der Nutzer hat am 21.12.2026 „Ja, höchstens 150“ gewählt.

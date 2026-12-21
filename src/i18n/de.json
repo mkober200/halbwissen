@@ -391,7 +391,7 @@
       "schritt1": "Frage lesen.",
       "schritt2": "Geheim eine kurze Antwort schreiben (20 Sekunden). Das Handy geht verdeckt reihum.",
       "schritt3": "Gleiche Antworten werden gezählt. Was dasselbe meint, legt ihr zusammen.",
-      "chips": "+30 pro Spieler mit derselben Antwort, höchstens 300 pro Runde.",
+      "chips": "+30 pro Spieler mit derselben Antwort, höchstens 150 pro Runde.",
       "lobby": {
         "schritt2": "Geheim eine kurze Antwort auf deinem Handy schreiben (20 Sekunden).",
         "schritt3": "Gleiche Antworten werden gezählt. Was dasselbe meint, legt der Host zusammen: Ruft es ihm zu."
