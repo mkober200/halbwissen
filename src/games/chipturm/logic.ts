@@ -8,7 +8,14 @@
  * Die Bewegung zeigt die Oberfläche. Sie meldet nur, wie weit der Chip beim Tippen neben der
  * Mitte des Turms lag; so bleibt die Engine deterministisch.
  */
-import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
+import {
+  ichZuerst,
+  LOBBY_BEREIT_MS,
+  type Minispiel,
+  nurEigene,
+  type Schritt,
+  type Schrittergebnis,
+} from '../../engine/minispiel';
 import { BONUS, CHIPTURM } from '../../engine/scoring';
 import {
   addiere,
@@ -62,6 +69,13 @@ export type ChipturmAktion =
   | { typ: 'chip'; spieler: SpielerId; versatz: number }
   /** Die Zeit ist um (Ein Handy: der Timer), der Zug ist zu Ende. */
   | { typ: 'fertig'; spieler: SpielerId };
+
+/**
+ * Lobby: So lange darf ein Zug höchstens dauern, dann zählt der Turm, wie er steht. Der Chip wird
+ * immer schneller, darum kommt praktisch niemand an diese Grenze; sie verhindert nur, dass einer
+ * alle warten lässt.
+ */
+export const LOBBY_BAUEN_MS = 120_000;
 
 export function neuerTurm(): Turm {
   return { hoehe: 0, breite: CHIPTURM.startBreite, mitte: 0, stapel: [], fertig: false, serie: 0 };
@@ -247,8 +261,14 @@ export const chipturm: Minispiel<ChipturmZustand, ChipturmAktion> = {
     return {
       schritt: z.schritt,
       offen: offen(z),
-      // Die Türme sieht jeder, die Wetten erst in der Auflösung.
-      tuerme: z.tuerme,
+      // Wie hoch die Türme sind, steht erst in der Auflösung hier (DECISIONS.md „Chipturm:
+      // Überraschung bis zur Auflösung“); vorher nur, wer fertig ist. Die Wetten ebenso.
+      tuerme:
+        z.schritt === 'aufloesung' || z.schritt === 'fertig'
+          ? z.tuerme
+          : Object.fromEntries(
+              Object.entries(z.tuerme).map(([id, turm]) => [id, { fertig: turm.fertig }]),
+            ),
       ergebnis:
         z.schritt === 'aufloesung' && e
           ? {
@@ -263,6 +283,32 @@ export const chipturm: Minispiel<ChipturmZustand, ChipturmAktion> = {
   },
 
   privat: (z, spieler) => ({ eigeneWette: z.wetten[spieler] ?? null }),
+
+  zug(z, spieler) {
+    if (!offen(z).includes(spieler)) return null;
+    if (z.schritt === 'wetten') return { name: 'wetten', timerMs: TIMER_MS.wetten };
+    return { name: 'bauen', timerMs: LOBBY_BEREIT_MS + LOBBY_BAUEN_MS };
+  },
+
+  /**
+   * Lobby: Alle bauen gleichzeitig, jeder sieht nur den eigenen Turm. Wie hoch die anderen sind,
+   * bleibt bis zur Auflösung eine Überraschung (DECISIONS.md „Chipturm: Überraschung bis zur
+   * Auflösung“); von ihren Türmen kommt nur an, ob sie fertig sind.
+   */
+  lokal(z, spieler) {
+    if (z.schritt === 'aufloesung' || z.schritt === 'fertig') return z;
+    return {
+      ...z,
+      teilnehmer: ichZuerst(z.teilnehmer, spieler),
+      wetten: nurEigene(z.wetten, spieler),
+      tuerme: Object.fromEntries(
+        Object.entries(z.tuerme).map(([id, turm]) => [
+          id,
+          id === spieler ? turm : { ...neuerTurm(), fertig: turm.fertig },
+        ]),
+      ),
+    };
+  },
 
   zufallsAktion(z, kontext, zufall) {
     const spieler = offen(z)[0];

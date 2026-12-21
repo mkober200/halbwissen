@@ -8,7 +8,15 @@
  * Zielbahn (`pfad`), damit es gleich schwer ist. Die Bewegung rechnet die Oberfläche; sie meldet
  * nur, wie lange der Chip im Ziel war. So bleibt die Engine deterministisch.
  */
-import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
+import {
+  ichZuerst,
+  LOBBY_BEREIT_MS,
+  LOBBY_PUFFER_MS,
+  type Minispiel,
+  nurEigene,
+  type Schritt,
+  type Schrittergebnis,
+} from '../../engine/minispiel';
 import { RUHIGE_HAND } from '../../engine/scoring';
 import {
   addiere,
@@ -52,6 +60,9 @@ export type RuhigeHandZustand = {
 export type RuhigeHandAktion =
   | { typ: 'wette'; spieler: SpielerId; auf: SpielerId | null; einsatz: number }
   | { typ: 'ergebnis'; spieler: SpielerId; drinMs: number };
+
+/** Der Countdown „3, 2, 1“ vor dem Start (ms). */
+export const COUNTDOWN_MS = 3_000;
 
 /** Mittelpunkt des Ziels zur Zeit `ms`, als Anteil des Felds (0 bis 1). */
 export function zielBei(pfad: Pfad, ms: number): { x: number; y: number } {
@@ -227,13 +238,45 @@ export const ruhigeHand: Minispiel<RuhigeHandZustand, RuhigeHandAktion> = {
       schritt: z.schritt,
       offen: offen(z),
       pfad: z.pfad,
-      zeiten: z.zeiten,
+      // Lobby: Wie lange jemand im Ziel war, steht erst in der Auflösung hier; vorher nur, wer
+      // fertig ist.
+      zeiten:
+        z.ergebnis || z.modus === 'einHandy'
+          ? z.zeiten
+          : Object.fromEntries(Object.keys(z.zeiten).map((id) => [id, 0])),
       // Wetten erst nach der Auflösung, unter anderem Namen (geheimer Schlüssel „wetten“).
       ergebnis: z.ergebnis ? { ...z.ergebnis, gesetzt: z.wetten } : undefined,
     };
   },
 
   privat: (z, spieler) => ({ eigeneWette: z.wetten[spieler] ?? null }),
+
+  zug(z, spieler) {
+    if (!offen(z).includes(spieler)) return null;
+    if (z.schritt === 'wetten') return { name: 'wetten', timerMs: TIMER_MS.wetten };
+    // Das eigene Handy misst die Zeit im Ziel (SPEC 18.7); diese Frist greift nur, wenn von einem
+    // Handy gar nichts kommt.
+    return {
+      name: 'spielen',
+      timerMs: LOBBY_BEREIT_MS + COUNTDOWN_MS + RUHIGE_HAND.dauerMs + LOBBY_PUFFER_MS,
+    };
+  },
+
+  /**
+   * Lobby: Alle spielen gleichzeitig dieselbe Bahn. Wie lange die anderen im Ziel waren, kommt
+   * erst mit der Auflösung an; bis dahin steht dort nur, wer schon fertig ist.
+   */
+  lokal(z, spieler) {
+    if (z.ergebnis) return z;
+    return {
+      ...z,
+      teilnehmer: ichZuerst(z.teilnehmer, spieler),
+      wetten: nurEigene(z.wetten, spieler),
+      zeiten: Object.fromEntries(
+        Object.entries(z.zeiten).map(([id, zeit]) => [id, id === spieler ? zeit : 0]),
+      ),
+    };
+  },
 
   zufallsAktion(z, kontext, zufall) {
     const spieler = offen(z)[0];

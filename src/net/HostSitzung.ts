@@ -10,7 +10,7 @@ import {
   type PartieZustand,
   reducePartie,
 } from '../engine/partie';
-import { darfSenden, oeffentlicheSicht, privateSicht, zugVon } from '../engine/sicht';
+import { ablaufVon, darfSenden, oeffentlicheSicht, privateSicht, zugVon } from '../engine/sicht';
 import { ZWISCHENSTAND_MS } from '../engine/timer';
 import { type Ergebnis, erfolg, fehler, type SpielerId } from '../engine/typen';
 import {
@@ -29,6 +29,7 @@ import type { Leitung } from './leitung';
 import type { AnHost, FristNachricht } from './protokoll';
 import {
   type Frist,
+  ABLAUF_KULANZ_MS,
   KULANZ_MS,
   type LobbySicht,
   SICHERN_NACH_MS,
@@ -74,7 +75,12 @@ export class HostSitzung implements Sitzung {
 
   private readonly fristen = new Map<SpielerId, LaufendeFrist>();
   private readonly gesendet = new Map<SpielerId, string>();
-  private weiter: { schluessel: string; abbrechen: () => void } | null = null;
+  private weiter: {
+    schluessel: string;
+    endet: number | null;
+    restMs: number;
+    abbrechen: (() => void) | null;
+  } | null = null;
   private herzschlagAus: (() => void) | null = null;
   private sichernAus: (() => void) | null = null;
   /** Hält Aufrufe an den Server in Reihenfolge. */
@@ -509,22 +515,55 @@ export class HostSitzung implements Sitzung {
     }
   }
 
-  /** Der Zwischenstand geht nach 5 Sekunden von selbst weiter (SPEC 4.4), auch für alle anderen. */
+  /**
+   * Was beim Host von selbst weitergeht, auch für alle anderen: der Zwischenstand nach 5 Sekunden
+   * (SPEC 4.4) und ein Countdown des laufenden Spiels (`ablauf` der Rundenlogik). In der Pause
+   * bleibt die Zeit stehen und läuft danach mit dem Rest weiter.
+   */
   private planeWeiter(): void {
     const z = this.zustand;
-    const schluessel =
-      z && z.phase === 'zwischenstand' && !z.pausiert ? `zwischenstand:${z.rundeIndex}` : null;
-    if (this.weiter?.schluessel === schluessel) return;
-    this.weiter?.abbrechen();
-    this.weiter = null;
-    if (schluessel === null) return;
-    this.weiter = {
-      schluessel,
-      abbrechen: this.uhr.nach(TROMMELWIRBEL_MS + ZWISCHENSTAND_MS, () => {
+    const ablauf = z ? ablaufVon(z) : null;
+    const plan: { schluessel: string; dauerMs: number; aktion: PartieAktion } | null = !z
+      ? null
+      : z.phase === 'zwischenstand'
+        ? {
+            schluessel: `zwischenstand:${z.rundeIndex}`,
+            dauerMs: TROMMELWIRBEL_MS + ZWISCHENSTAND_MS,
+            aktion: { typ: 'weiter' },
+          }
+        : ablauf
+          ? {
+              schluessel: `spiel:${z.rundeIndex}:${ablauf.name}`,
+              dauerMs: ablauf.timerMs + ABLAUF_KULANZ_MS,
+              aktion: { typ: 'runde', aktion: { typ: 'weiter' } },
+            }
+          : null;
+    const jetzt = this.uhr.jetzt();
+    let weiter = this.weiter;
+    if (weiter && weiter.schluessel !== plan?.schluessel) {
+      weiter.abbrechen?.();
+      weiter = null;
+    }
+    if (!plan || !z) {
+      this.weiter = null;
+      return;
+    }
+    weiter ??= { schluessel: plan.schluessel, endet: null, restMs: plan.dauerMs, abbrechen: null };
+    this.weiter = weiter;
+    if (z.pausiert && weiter.endet !== null) {
+      weiter.abbrechen?.();
+      weiter.abbrechen = null;
+      weiter.restMs = Math.max(0, weiter.endet - jetzt);
+      weiter.endet = null;
+    } else if (!z.pausiert && weiter.endet === null) {
+      weiter.endet = jetzt + weiter.restMs;
+      const { schluessel, aktion } = plan;
+      weiter.abbrechen = this.uhr.nach(weiter.restMs, () => {
+        if (this.weiter?.schluessel !== schluessel) return;
         this.weiter = null;
-        if (!this.geschlossen) this.wende({ typ: 'weiter' });
-      }),
-    };
+        if (!this.geschlossen) this.wende(aktion);
+      });
+    }
   }
 
   // ---------------------------------------------------------------- Host-Menü
@@ -594,7 +633,7 @@ export class HostSitzung implements Sitzung {
     this.geschlossen = true;
     for (const frist of this.fristen.values()) frist.abbrechen?.();
     this.fristen.clear();
-    this.weiter?.abbrechen();
+    this.weiter?.abbrechen?.();
     this.weiter = null;
     this.herzschlagAus?.();
     this.sichernAus?.();

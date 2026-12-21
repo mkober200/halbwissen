@@ -36,6 +36,18 @@ export type Zug = {
   halbierbar?: boolean;
 };
 
+/** Lobby: ein Countdown für alle (siehe `Rundenlogik.ablauf`). */
+export type Ablauf = { name: string; timerMs: number };
+
+/**
+ * Lobby: So lange zeigt das eigene Handy vor einer Geschicklichkeits-Aufgabe „Du bist dran“ mit
+ * dem Knopf „Los“. Danach startet die Aufgabe von selbst, damit niemand die Runde aufhält.
+ */
+export const LOBBY_BEREIT_MS = 10_000;
+
+/** Lobby: Sicherheits-Zuschlag auf Fristen, die sonst das eigene Handy misst. */
+export const LOBBY_PUFFER_MS = 5_000;
+
 /** Aktionen, die jedes Minispiel versteht. */
 export type BasisAktion =
   /** Weiter von einem Anzeige-Schritt (z. B. Auflösung zur nächsten Frage). */
@@ -94,6 +106,12 @@ export interface Rundenlogik<Z, A extends { typ: string }, I = never> {
    * alle sehen dürfen (Anzeige-Schritte und Zuschauer).
    */
   lokal?(zustand: Z, spieler: SpielerId | null): Z;
+  /**
+   * Lobby: ein Countdown für alle, der beim Host abläuft, z. B. „Zum Ersten, zum Zweiten …“ in der
+   * Wundertüte. Ist er um, schickt der Host von selbst `weiter`. Ändert sich der Name, beginnt er
+   * neu. Im Ein-Handy-Modus misst ihn die Oberfläche.
+   */
+  ablauf?(zustand: Z): Ablauf | null;
   /** Schlüssel, die in `oeffentlich` nie vorkommen dürfen (Prüfung in Tests und Simulation). */
   geheimeSchluessel: readonly string[];
   /** Für die Bot-Simulation: eine zufällige, meist gültige Aktion. */

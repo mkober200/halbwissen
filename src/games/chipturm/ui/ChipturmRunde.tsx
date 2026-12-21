@@ -22,6 +22,7 @@ import {
   WeiterKnopf,
   Zeilen,
 } from '@/partie/ui/gemeinsam';
+import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
@@ -116,7 +117,11 @@ function Zug(props: Props & { wer: SpielerId }) {
   const { t } = useTranslation();
   const [gestartet, setGestartet] = useState(false);
   const s = spielerMitId(spieler, wer);
-  const turm = z.tuerme[wer];
+  // Lobby: Der Host rechnet denselben Turm nach, sein Stand kommt aber einen Moment später an.
+  // Darum baut das eigene Handy hier selbst weiter, sonst passt der nächste Chip nicht zum Turm.
+  const lobby = useLobbyZug();
+  const [eigener, setEigener] = useState<Turm | undefined>(z.tuerme[wer]);
+  const turm = lobby ? eigener : z.tuerme[wer];
   if (!turm) return null;
 
   if (!gestartet) {
@@ -148,8 +153,11 @@ function Zug(props: Props & { wer: SpielerId }) {
       </BandBlock>
       <Spielfeld
         turm={turm}
-        laeuft={!pausiert}
-        onFallen={(versatz) => senden({ typ: 'chip', spieler: wer, versatz })}
+        laeuft={!pausiert && !turm.fertig}
+        onFallen={(versatz) => {
+          if (lobby) setEigener(chipFaellt(turm, versatz));
+          senden({ typ: 'chip', spieler: wer, versatz });
+        }}
       />
     </View>
   );

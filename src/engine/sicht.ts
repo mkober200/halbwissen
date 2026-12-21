@@ -4,7 +4,7 @@
  * Zustand verlässt das Host-Handy nie (außer als Snapshot für den Host-Wechsel).
  */
 import { halbierteZeit, type JokerKarte, jokerTimer, type JokerTyp, nochZiehen } from './joker';
-import type { Zug } from './minispiel';
+import type { Ablauf, Zug } from './minispiel';
 import {
   jokerSperre,
   jokerZiele,
@@ -103,6 +103,15 @@ export function zugVon(z: PartieZustand, spieler: SpielerId): Zug | null {
     ? jokerTimer(zug.timerMs, spieler, halbierteZeit(z.joker))
     : zug.timerMs;
   return { ...zug, timerMs };
+}
+
+/**
+ * Ein Countdown des laufenden Spiels, der für alle gilt und beim Host abläuft (`ablauf` der
+ * Rundenlogik). Null, wenn es keinen gibt.
+ */
+export function ablaufVon(z: PartieZustand): Ablauf | null {
+  if (z.phase !== 'spiel' || !z.runde) return null;
+  return rundenlogik(z.runde.id).ablauf?.(z.runde.zustand) ?? null;
 }
 
 /** Was nur dieser Spieler sieht: sein Joker, sein Zug und seine geheimen Eingaben. */

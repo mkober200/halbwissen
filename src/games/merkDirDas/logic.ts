@@ -12,7 +12,16 @@
  * das Bild ändert (SPEC 18.7).
  */
 import symbolDaten from '../../../data/merkDirDas/symbole.json';
-import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
+import {
+  bisHier,
+  ichZuerst,
+  LOBBY_BEREIT_MS,
+  LOBBY_PUFFER_MS,
+  type Minispiel,
+  nurEigene,
+  type Schritt,
+  type Schrittergebnis,
+} from '../../engine/minispiel';
 import { MERK_DIR_DAS, ZEITRENNEN } from '../../engine/scoring';
 import {
   addiere,
@@ -326,8 +335,10 @@ export const merkDirDas: Minispiel<MerkDirDasZustand, MerkDirDasAktion> = {
     return {
       schritt: z.schritt,
       offen: offen(z),
+      // Lobby: Alle haben dieselben Aufgaben. Wer sie vorher kennt, hätte einen Vorteil, darum
+      // stehen sie erst nach der Auflösung hier; jedes Handy bekommt seine Aufgabe über `lokal`.
       aufgaben: Object.fromEntries(
-        Object.entries(z.aufgaben).map(([id, liste]) => [
+        Object.entries(z.modus === 'lobby' && !vorbei ? {} : z.aufgaben).map(([id, liste]) => [
           id,
           liste.map((a, i) => ({
             variante: a.variante,
@@ -342,7 +353,8 @@ export const merkDirDas: Minispiel<MerkDirDasZustand, MerkDirDasAktion> = {
           })),
         ]),
       ),
-      versuche: z.versuche,
+      // Lobby: Alle haben dieselbe Aufgabe, darum sieht niemand, was andere falsch getippt haben.
+      versuche: z.modus === 'lobby' && !vorbei ? {} : z.versuche,
       antworten: vorbei
         ? z.antworten
         : Object.fromEntries(Object.entries(z.antworten).map(([id, l]) => [id, l.length])),
@@ -352,6 +364,46 @@ export const merkDirDas: Minispiel<MerkDirDasZustand, MerkDirDasAktion> = {
   },
 
   privat: (z, spieler) => ({ eigeneWette: z.wetten[spieler] ?? null }),
+
+  zug(z, spieler) {
+    if (!offen(z).includes(spieler)) return null;
+    if (z.schritt === 'wetten') return { name: 'wetten', timerMs: TIMER_MS.wetten };
+    // Das eigene Handy misst Ansehen und Antworten (SPEC 18.7); diese Frist greift nur, wenn von
+    // einem Handy gar nichts kommt.
+    return {
+      name: `aufgabe-${aufgabenNummer(z, spieler)}`,
+      timerMs: LOBBY_BEREIT_MS + MERK_DIR_DAS.ansehenMs + MERK_DIR_DAS.antwortMs + LOBBY_PUFFER_MS,
+    };
+  },
+
+  /**
+   * Lobby: Jedes Handy bekommt nur die eigene Aufgabe, und erst, wenn sie dran ist (auch nicht
+   * schon beim Wetten). Sie enthält die Lösung, weil das Handy selbst prüft und die Zeit misst.
+   * Von den anderen kommt nur an, bei welcher Aufgabe sie sind.
+   */
+  lokal(z, spieler) {
+    if (z.ergebnis) return z;
+    const leer: Antwort = { wahl: null, zeitMs: 0, richtig: false, fehler: 0 };
+    const eigene = spieler !== null ? z.aufgaben[spieler] : undefined;
+    const dran = spieler !== null && offen(z).includes(spieler);
+    const bis = spieler !== null ? aufgabenNummer(z, spieler) - (dran ? 0 : 1) : -1;
+    return {
+      ...z,
+      teilnehmer: ichZuerst(z.teilnehmer, spieler),
+      aufgaben:
+        spieler !== null && eigene && z.schritt === 'spielen' && bis >= 0
+          ? { [spieler]: bisHier(eigene, bis) }
+          : {},
+      antworten: Object.fromEntries(
+        Object.entries(z.antworten).map(([id, liste]) => [
+          id,
+          id === spieler ? liste : liste.map(() => leer),
+        ]),
+      ),
+      versuche: nurEigene(z.versuche, spieler),
+      wetten: nurEigene(z.wetten, spieler),
+    };
+  },
 
   zufallsAktion(z, kontext, zufall) {
     const spieler = offen(z)[0];

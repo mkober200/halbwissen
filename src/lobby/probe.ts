@@ -46,6 +46,8 @@ export class ProbeSpieler {
   private readonly abo: () => void;
   private geplant: { schluessel: string; abbrechen: () => void } | null = null;
   private gestartet = false;
+  /** Wie spendabel dieser Mitspieler bietet (Wundertüte). */
+  private laune = 0;
 
   constructor(
     readonly verbindung: LobbyVerbindung,
@@ -55,6 +57,7 @@ export class ProbeSpieler {
     /** Dieser Mitspieler hat den Raum erstellt und startet die Partie von selbst. */
     private readonly startet: boolean,
   ) {
+    this.laune = Math.floor(zufall() * 6);
     this.abo = verbindung.abonnieren(() => this.denke());
     this.denke();
   }
@@ -115,11 +118,30 @@ export class ProbeSpieler {
         tun: () => this.sende({ typ: 'jokerZiehen', spieler: ich, index: this.ganz(4) }),
       };
     }
+    const chips = partie.spieler.find((s) => s.id === ich)?.chips ?? 0;
+    if (partie.phase === 'spiel' && partie.runde?.id === 'wundertuete') {
+      // Wundertüte: Bieten kann jeder jederzeit, einen eigenen Zug gibt es nicht.
+      const a = partie.runde.ansicht as {
+        schritt: string;
+        index: number;
+        gebotszahl: number;
+        hoechstesGebot: { spieler: string } | null;
+        naechstesGebot: number;
+      };
+      if (a.schritt !== 'versteigerung' || a.hoechstesGebot?.spieler === ich) return null;
+      // Jeder hat pro Tüte eine eigene Schmerzgrenze zwischen 50 und 300 Chips.
+      const grenze = 50 + 50 * ((this.laune + a.index * 5) % 6);
+      if (a.naechstesGebot > Math.min(chips, grenze)) return null;
+      return {
+        schluessel: `gebot-${partie.rundeIndex}-${a.index}-${a.gebotszahl}`,
+        nachMs: 1_500 + this.ganz(3_000),
+        tun: () => this.runde({ typ: 'gebot', spieler: ich } as { typ: string }),
+      };
+    }
     const zug = privat.zug;
     if (!zug) return null;
     const schluessel = `zug-${partie.rundeIndex}-${zug.name}`;
     const andere = partie.spieler.map((s) => s.id);
-    const chips = partie.spieler.find((s) => s.id === ich)?.chips ?? 0;
     const einsatz = Math.min(chips, 50 * this.ganz(4));
     if (partie.phase === 'stechen') {
       return {

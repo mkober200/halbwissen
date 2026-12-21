@@ -12,7 +12,16 @@
  */
 import pruefDaten from '../../../data/buchstabensalat/pruefwoerter.json';
 import raetselDaten from '../../../data/buchstabensalat/raetselwoerter.json';
-import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
+import {
+  bisHier,
+  ichZuerst,
+  LOBBY_BEREIT_MS,
+  LOBBY_PUFFER_MS,
+  type Minispiel,
+  nurEigene,
+  type Schritt,
+  type Schrittergebnis,
+} from '../../engine/minispiel';
 import { BUCHSTABENSALAT, ZEITRENNEN } from '../../engine/scoring';
 import {
   addiere,
@@ -286,8 +295,10 @@ export const buchstabensalat: Minispiel<BuchstabensalatZustand, BuchstabensalatA
     return {
       schritt: z.schritt,
       offen: offen(z),
+      // Lobby: Alle haben dieselben Wörter. Wer die Buchstaben vorher kennt, hätte einen Vorteil,
+      // darum stehen sie erst nach der Auflösung hier; jedes Handy bekommt sein Wort über `lokal`.
       aufgaben: Object.fromEntries(
-        Object.entries(z.aufgaben).map(([id, liste]) => [
+        Object.entries(z.modus === 'lobby' && !vorbei ? {} : z.aufgaben).map(([id, liste]) => [
           id,
           liste.map((a, i) => ({
             steine: a.steine,
@@ -306,6 +317,44 @@ export const buchstabensalat: Minispiel<BuchstabensalatZustand, BuchstabensalatA
   },
 
   privat: (z, spieler) => ({ eigeneWette: z.wetten[spieler] ?? null }),
+
+  zug(z, spieler) {
+    if (!offen(z).includes(spieler)) return null;
+    if (z.schritt === 'wetten') return { name: 'wetten', timerMs: TIMER_MS.wetten };
+    // Das eigene Handy misst die Zeit (SPEC 18.7); diese Frist greift nur, wenn von einem Handy
+    // gar nichts kommt.
+    return {
+      name: `wort-${wortNummer(z, spieler)}`,
+      timerMs: LOBBY_BEREIT_MS + BUCHSTABENSALAT.zeitMs + LOBBY_PUFFER_MS,
+    };
+  },
+
+  /**
+   * Lobby: Jedes Handy bekommt nur das eigene Wort, und erst, wenn es dran ist (auch nicht schon
+   * beim Wetten). Das gesuchte Wort ist dabei, weil das Handy selbst prüft und die Zeit misst.
+   * Von den anderen kommt nur an, beim wievielten Wort sie sind.
+   */
+  lokal(z, spieler) {
+    if (z.ergebnis) return z;
+    const eigene = spieler !== null ? z.aufgaben[spieler] : undefined;
+    const dran = spieler !== null && offen(z).includes(spieler);
+    const bis = spieler !== null ? wortNummer(z, spieler) - (dran ? 0 : 1) : -1;
+    return {
+      ...z,
+      teilnehmer: ichZuerst(z.teilnehmer, spieler),
+      aufgaben:
+        spieler !== null && eigene && z.schritt === 'spielen' && bis >= 0
+          ? { [spieler]: bisHier(eigene, bis) }
+          : {},
+      antworten: Object.fromEntries(
+        Object.entries(z.antworten).map(([id, liste]) => [
+          id,
+          id === spieler ? liste : liste.map(() => null),
+        ]),
+      ),
+      wetten: nurEigene(z.wetten, spieler),
+    };
+  },
 
   zufallsAktion(z, kontext, zufall) {
     const spieler = offen(z)[0];

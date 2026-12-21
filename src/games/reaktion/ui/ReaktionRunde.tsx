@@ -17,6 +17,7 @@ import {
   WeiterKnopf,
   Zeilen,
 } from '@/partie/ui/gemeinsam';
+import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { Avatar } from '@/ui/Avatar';
@@ -29,6 +30,8 @@ import { useHaptik } from '@/ui/zugang';
 import {
   type Duell,
   type Durchgang,
+  istFehlstart,
+  LOBBY_VORLAUF_MS,
   reaktion,
   type ReaktionAktion,
   type ReaktionZustand,
@@ -58,6 +61,7 @@ export function ReaktionRunde(props: Props) {
   const duell = z.duelle[z.aktuell];
   // Nach dem letzten Durchgang erst dessen Ergebnis zeigen, dann das des Duells.
   const [gezeigt, setGezeigt] = useState(-1);
+  const lobby = useLobbyZug();
 
   if (!duell) return null;
   if (z.schritt === 'wetten' && am) {
@@ -74,7 +78,20 @@ export function ReaktionRunde(props: Props) {
       </Reihum>
     );
   }
-  if (z.schritt === 'duell' || (z.schritt === 'ergebnis' && gezeigt !== z.aktuell)) {
+  if (lobby && z.schritt === 'duell') {
+    // Lobby: Jeder Duellant tippt auf dem eigenen Handy (DECISIONS.md „Lobby: alle Spiele …“).
+    const ich = lobby.ich;
+    if (ich !== duell.a && ich !== duell.b) return null;
+    return (
+      <DuellAllein
+        key={`re-allein-${z.aktuell}-${duell.durchgaenge.length}`}
+        {...props}
+        duell={duell}
+        ich={ich}
+      />
+    );
+  }
+  if (z.schritt === 'duell' || (z.schritt === 'ergebnis' && gezeigt !== z.aktuell && !lobby)) {
     return (
       <DuellAnsicht
         key={`re-duell-${z.aktuell}`}
@@ -249,12 +266,108 @@ function DuellAnsicht({
   );
 }
 
+/**
+ * Lobby: ein Durchgang auf dem eigenen Handy. Erst kurz „Achtung …“ (dabei steht, wie der letzte
+ * Durchgang ausging), dann das Warten auf das Signal. Das Handy misst die eigene Zeit und meldet
+ * nur sie; ob man schneller war, entscheidet der Host aus beiden Zeiten.
+ */
+function DuellAllein({
+  zustand: z,
+  spieler,
+  pausiert,
+  senden,
+  duell,
+  ich,
+}: Props & { duell: Duell; ich: SpielerId }) {
+  const { t } = useTranslation();
+  const haptik = useHaptik();
+  const [phase, setPhase] = useState<'achtung' | 'warten' | 'signal' | 'gemeldet'>('achtung');
+  const [zeit, setZeit] = useState<number | null>(null);
+  const signalUm = useRef(0);
+  const gemeldet = useRef(false);
+  const nummer = duell.durchgaenge.length;
+  const wartezeit = duell.wartezeiten[nummer] || REAKTION.wartenMinMs;
+
+  useEffect(() => {
+    if (phase !== 'achtung' || pausiert) return;
+    const los = setTimeout(() => setPhase('warten'), LOBBY_VORLAUF_MS);
+    return () => clearTimeout(los);
+  }, [phase, pausiert]);
+
+  useEffect(() => {
+    if (phase !== 'warten' || pausiert) return;
+    signalUm.current = jetzt() + wartezeit;
+    const signal = setTimeout(() => {
+      signalUm.current = jetzt();
+      setPhase('signal');
+    }, wartezeit);
+    return () => clearTimeout(signal);
+  }, [phase, pausiert, wartezeit]);
+
+  useEffect(() => {
+    if (phase !== 'signal' || pausiert) return;
+    const zuSpaet = setTimeout(() => {
+      if (gemeldet.current) return;
+      gemeldet.current = true;
+      setPhase('gemeldet');
+      senden({ typ: 'reaktion', spieler: ich, zeitMs: null });
+    }, REAKTION.tippenBisMs);
+    return () => clearTimeout(zuSpaet);
+  }, [phase, pausiert, senden, ich]);
+
+  const tippen = () => {
+    if ((phase !== 'warten' && phase !== 'signal') || gemeldet.current || pausiert) return;
+    gemeldet.current = true;
+    const zeitMs = Math.round(jetzt() - signalUm.current);
+    haptik(phase === 'signal' ? 'tipp' : 'fehler');
+    setZeit(zeitMs);
+    setPhase('gemeldet');
+    senden({ typ: 'reaktion', spieler: ich, zeitMs });
+  };
+
+  const gegner = spielerMitId(spieler, ich === duell.a ? duell.b : duell.a);
+  const letzter = duell.durchgaenge[nummer - 1];
+  let text: string;
+  if (phase === 'achtung') {
+    text = letzter ? ergebnisText(t, letzter, ich) : t('reaktion.lobbyAchtung');
+  } else if (phase === 'gemeldet') {
+    text =
+      zeit === null
+        ? t('reaktion.zuLangsam')
+        : istFehlstart(zeit)
+          ? t('reaktion.zuFrueh')
+          : t('reaktion.lobbyZeit', { ms: zeit });
+  } else text = phase === 'signal' ? t('reaktion.jetzt') : t('reaktion.warten');
+
+  return (
+    <View style={styles.feld} testID="re-allein">
+      <Schrift art="etikett" mittig>
+        {t('reaktion.lobbyGegen', {
+          nummer: z.aktuell + 1,
+          anzahl: z.duelle.length,
+          name: gegner.name,
+        })}
+      </Schrift>
+      <Haelfte
+        name={spielerMitId(spieler, ich).name}
+        siege={stand(duell)[ich] ?? 0}
+        phase={phase === 'signal' ? 'signal' : 'warten'}
+        ergebnis={undefined}
+        text={text}
+        ich={ich}
+        onTippen={tippen}
+      />
+    </View>
+  );
+}
+
 /** Eine Hälfte des geteilten Bildschirms. Das Signal ist Farbwechsel und großes Symbol. */
 function Haelfte({
   name,
   siege,
   phase,
   ergebnis,
+  text,
   ich,
   gedreht = false,
   onTippen,
@@ -263,6 +376,8 @@ function Haelfte({
   siege: number;
   phase: Phase;
   ergebnis: Durchgang | undefined;
+  /** Lobby: Was in der Mitte steht, legt der Aufrufer fest. */
+  text?: string;
   ich: SpielerId;
   gedreht?: boolean;
   onTippen: () => void;
@@ -274,7 +389,8 @@ function Haelfte({
   const schrift = signal ? textAufFlaeche : farben.text;
 
   let mitte: string;
-  if (phase === 'ergebnis' && ergebnis) mitte = ergebnisText(t, ergebnis, ich);
+  if (text !== undefined) mitte = text;
+  else if (phase === 'ergebnis' && ergebnis) mitte = ergebnisText(t, ergebnis, ich);
   else if (phase === 'ergebnis') mitte = '';
   else mitte = signal ? t('reaktion.jetzt') : t('reaktion.warten');
 

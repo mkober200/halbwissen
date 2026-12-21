@@ -102,8 +102,11 @@ describe('Partie auf dem eigenen Handy', () => {
             expect(screen.queryByTestId('mein-zug')).toBeNull();
           }
         });
-        // Wundertüte kennt keinen eigenen Zug: Dort bieten alle jederzeit.
-        if (rolle === 'gast' && id !== 'wundertuete') expect(eingaben).toBeGreaterThan(0);
+        // Wundertüte kennt keinen eigenen Zug: Dort bieten alle jederzeit. Beim Summen sind nur
+        // die ausgelosten Summer dran, das muss nicht der Mensch sein.
+        if (rolle === 'gast' && id !== 'wundertuete' && id !== 'summen') {
+          expect(eingaben).toBeGreaterThan(0);
+        }
       }
     },
     60_000,

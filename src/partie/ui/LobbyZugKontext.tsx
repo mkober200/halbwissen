@@ -17,6 +17,8 @@ export type LobbyZug = {
   frist: LobbyFrist | null;
   /** Führt dieses Handy die Partie? Nur der Host steuert den Ablauf. */
   istHost: boolean;
+  /** Die Partie ist pausiert: Auch Countdowns auf dem eigenen Handy bleiben stehen. */
+  pausiert: boolean;
 };
 
 export const LobbyZugKontext = createContext<LobbyZug | null>(null);

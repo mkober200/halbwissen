@@ -63,6 +63,11 @@ export const KULANZ_MS = 1_500;
  * 5 Sekunden aus SPEC 4.4.
  */
 export const TROMMELWIRBEL_MS = 1_500;
+/**
+ * Ein Countdown für alle (z. B. der Zuschlag in der Wundertüte) läuft beim Host so viel länger:
+ * Die anderen Handys sehen den Stand einen Moment später, ihr letztes Gebot soll noch zählen.
+ */
+export const ABLAUF_KULANZ_MS = 600;
 /** Mitspieler fragen so oft nach dem Stand, bis der Host geantwortet hat. */
 export const HALLO_WIEDERHOLEN_MS = 2_500;
 /** So lange wartet ein Handy auf die zweite Hälfte eines Stands (öffentlich + eigenes). */

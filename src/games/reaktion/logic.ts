@@ -8,7 +8,14 @@
  * seit dem Signal (negativ = vor dem Signal) oder null (nicht getippt). So bleibt die Engine
  * deterministisch, und Ein Handy und Lobby nutzen dieselbe Logik.
  */
-import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
+import {
+  ichZuerst,
+  LOBBY_PUFFER_MS,
+  type Minispiel,
+  nurEigene,
+  type Schritt,
+  type Schrittergebnis,
+} from '../../engine/minispiel';
 import { REAKTION } from '../../engine/scoring';
 import {
   addiere,
@@ -70,6 +77,12 @@ export type ReaktionAktion =
   | { typ: 'wette'; spieler: SpielerId; auf: SpielerId | null; einsatz: number }
   /** Reaktionszeit eines Duellanten in ms seit dem Signal (negativ = zu früh), null = nicht getippt. */
   | { typ: 'reaktion'; spieler: SpielerId; zeitMs: number | null };
+
+/**
+ * Lobby: Vor jedem Durchgang steht auf den Handys der beiden Duellanten kurz „Achtung …“, dann
+ * beginnt das Warten auf das Signal. So starten beide gleichzeitig, ohne dass einer tippen muss.
+ */
+export const LOBBY_VORLAUF_MS = 3_000;
 
 /** Zufällige Wartezeit vor dem Signal (SPEC 6.15: 1,5 bis 5 s), auf 10 ms gerundet. */
 export function wartezeit(zufall: Zufall): number {
@@ -346,6 +359,47 @@ export const reaktion: Minispiel<ReaktionZustand, ReaktionAktion> = {
 
   privat(z, spieler) {
     return { eigeneWette: duellVon(z)?.wetten[spieler] ?? null };
+  },
+
+  zug(z, spieler) {
+    const d = duellVon(z);
+    if (!d || !offen(z).includes(spieler)) return null;
+    if (z.schritt === 'wetten') return { name: `wetten-${z.aktuell}`, timerMs: TIMER_MS.wetten };
+    // Das eigene Handy misst die Zeit und meldet sie (SPEC 18.7). Diese Frist greift nur, wenn
+    // von einem Handy gar nichts kommt.
+    return {
+      name: `duell-${z.aktuell}-${d.durchgaenge.length}`,
+      timerMs: LOBBY_VORLAUF_MS + REAKTION.wartenMaxMs + REAKTION.tippenBisMs + LOBBY_PUFFER_MS,
+    };
+  },
+
+  /**
+   * Lobby: Jeder Duellant tippt auf dem eigenen Handy. Die Wartezeit bis zum Signal bekommen nur
+   * die beiden, und nur für den laufenden Durchgang; Wetten bleiben bis zum Ergebnis geheim.
+   */
+  lokal(z, spieler) {
+    return {
+      ...z,
+      duelle: z.duelle.map((d, i) => {
+        // Entschiedene Duelle sind offen, bis auf die alten Wartezeiten.
+        if (d.chips !== null) return { ...d, wartezeiten: [] };
+        const duellant = spieler !== null && (d.a === spieler || d.b === spieler);
+        // Die Wartezeit braucht nur, wer in diesem Durchgang noch tippen muss.
+        const laeuft =
+          i === z.aktuell && z.schritt === 'duell' && duellant && !(spieler in d.reaktionen);
+        const anderer = d.a === spieler ? d.b : d.a;
+        return {
+          ...d,
+          wettende: ichZuerst(d.wettende, spieler),
+          wetten: nurEigene(d.wetten, spieler),
+          wartezeiten: d.wartezeiten.map((w, n) => (laeuft && n === d.durchgaenge.length ? w : 0)),
+          // Vom anderen kommt nie eine Zeit an. Am eigenen Handy ist man selbst dran.
+          reaktionen: laeuft
+            ? { ...nurEigene(d.reaktionen, spieler), [anderer]: null }
+            : nurEigene(d.reaktionen, spieler),
+        };
+      }),
+    };
   },
 
   zufallsAktion(z, kontext, zufall) {

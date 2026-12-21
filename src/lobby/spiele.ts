@@ -16,4 +16,10 @@ export const LOBBY_SPIELE: readonly SpielId[] = [
   'hoeherOderTiefer',
   'zeitstrahl',
   'summen',
+  'wundertuete',
+  'chipturm',
+  'reaktion',
+  'merkDirDas',
+  'buchstabensalat',
+  'ruhigeHand',
 ];

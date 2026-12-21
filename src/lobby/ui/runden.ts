@@ -4,15 +4,22 @@
  * das Finale haben eine eigene Einzel-Ansicht in `./spiele`.
  */
 import type { SpielId } from '@/engine/typen';
+import { BuchstabensalatRunde } from '@/games/buchstabensalat/ui/BuchstabensalatRunde';
+import { ChipturmRunde } from '@/games/chipturm/ui/ChipturmRunde';
 import { FachgebietRunde } from '@/games/fachgebiet/ui/FachgebietRunde';
 import { GlaubstDuMirRunde } from '@/games/glaubstDuMir/ui/GlaubstDuMirRunde';
 import { HandAufsHerzRunde } from '@/games/handAufsHerz/ui/HandAufsHerzRunde';
 import { HoeherOderTieferRunde } from '@/games/hoeherOderTiefer/ui/HoeherOderTieferRunde';
 import { KennstDuMichRunde } from '@/games/kennstDuMich/ui/KennstDuMichRunde';
+import { MerkDirDasRunde } from '@/games/merkDirDas/ui/MerkDirDasRunde';
+import { ReaktionRunde } from '@/games/reaktion/ui/ReaktionRunde';
+import { RuhigeHandRunde } from '@/games/ruhigeHand/ui/RuhigeHandRunde';
 import { SummenRunde } from '@/games/summen/ui/SummenRunde';
+import { WundertueteRunde } from '@/games/wundertuete/ui/WundertueteRunde';
 import { ZeitstrahlRunde } from '@/games/zeitstrahl/ui/ZeitstrahlRunde';
 
 import type { LobbyEintrag } from './LobbySpiel';
+import { ReaktionWartet } from './spiele/ReaktionWartet';
 import { SummenWartet } from './spiele/SummenWartet';
 
 const eintrag = (Runde: unknown, mehr: Omit<LobbyEintrag, 'Runde'> = {}): LobbyEintrag => ({
@@ -28,4 +35,11 @@ export const LOBBY_RUNDEN: Partial<Record<SpielId, LobbyEintrag>> = {
   hoeherOderTiefer: eintrag(HoeherOderTieferRunde),
   zeitstrahl: eintrag(ZeitstrahlRunde),
   summen: eintrag(SummenRunde, { Wartet: SummenWartet }),
+  wundertuete: eintrag(WundertueteRunde),
+  // Chips fallen schnell nacheinander: Das Handy wartet dazwischen nicht auf den Host.
+  chipturm: eintrag(ChipturmRunde, { fliessend: true }),
+  reaktion: eintrag(ReaktionRunde, { Wartet: ReaktionWartet }),
+  merkDirDas: eintrag(MerkDirDasRunde),
+  buchstabensalat: eintrag(BuchstabensalatRunde),
+  ruhigeHand: eintrag(RuhigeHandRunde),
 };

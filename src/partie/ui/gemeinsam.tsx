@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { jokerTimer } from '@/engine/joker';
-import type { BasisAktion } from '@/engine/minispiel';
+import { type BasisAktion, LOBBY_BEREIT_MS } from '@/engine/minispiel';
 import type { Spieler, SpielerId } from '@/engine/typen';
 import { Avatar } from '@/ui/Avatar';
 import { BandFuss, useBandFarbe, useBandMasse } from '@/ui/Kopfband';
@@ -360,6 +360,17 @@ export function Bereit({
             <Schrift art={kurz ? 'ueberschrift' : 'prinzip'} style={styles.flex}>
               {lobby ? t('lobby.duBistDran') : titel}
             </Schrift>
+            {/* Lobby: Nach kurzer Zeit startet die Aufgabe von selbst, damit niemand alle aufhält. */}
+            {lobby ? (
+              <Timer
+                dauerMs={LOBBY_BEREIT_MS}
+                laeuft={!lobby.pausiert && !deaktiviert}
+                onAbgelaufen={onLos}
+                groesse={kurz ? 48 : 56}
+                gefuellt
+                testID="bereit-timer"
+              />
+            ) : null}
           </View>
         </BandFuss>
       </View>

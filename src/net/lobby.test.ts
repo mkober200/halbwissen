@@ -1,14 +1,20 @@
 import { type PartieAktion, rundenlogik } from '../engine/partie';
 import { oeffentlicheSicht, privateSicht } from '../engine/sicht';
 import { ok } from '../engine/testhilfen';
-import { ZWISCHENSTAND_MS } from '../engine/timer';
+import { TIMER_MS, ZWISCHENSTAND_MS } from '../engine/timer';
 import { istCode } from '../lobby/code';
 import { GastSitzung } from './GastSitzung';
 import { HostSitzung } from './HostSitzung';
 import { spieleUeberNetz } from './netzsimulation';
 import type { Leitung } from './leitung';
 import type { AnEinen } from './protokoll';
-import { KULANZ_MS, NACHZUEGLER_MS, SICHERN_NACH_MS, TROMMELWIRBEL_MS } from './sitzung';
+import {
+  ABLAUF_KULANZ_MS,
+  KULANZ_MS,
+  NACHZUEGLER_MS,
+  SICHERN_NACH_MS,
+  TROMMELWIRBEL_MS,
+} from './sitzung';
 import { type Handy, testwelt, vollerZustand } from './testwelt';
 
 /** Wie über das Netz: ohne `undefined`. */
@@ -356,6 +362,59 @@ describe('Partie in der Lobby (SPEC 18.4)', () => {
       phase: 'spielkarte',
       rundeIndex: 1,
     });
+  });
+
+  it('lässt den Countdown der Wundertüte beim Host ablaufen, für alle Handys', async () => {
+    const w = testwelt(3, { erstesSpiel: 'wundertuete', joker: false });
+    const { host, gaeste } = await w.raumMit(3);
+    await insSpiel(w, host);
+    const [a, b] = gaeste as [Handy, Handy];
+    const ansicht = () => b.verbindung.sicht().partie?.runde?.ansicht;
+    expect(ansicht()).toMatchObject({ schritt: 'versteigerung', index: 0, gebotszahl: 0 });
+
+    // Ein Mitspieler bietet für sich selbst; für andere bieten oder zurücknehmen darf er nicht.
+    a.verbindung.sende(runde({ typ: 'gebot', spieler: a.ich }));
+    a.verbindung.sende(runde({ typ: 'gebot', spieler: b.ich }));
+    a.verbindung.sende(runde({ typ: 'rueckgaengig' }));
+    a.verbindung.sende(runde({ typ: 'weiter' }));
+    await w.setze();
+    expect(ansicht()).toMatchObject({
+      schritt: 'versteigerung',
+      gebotszahl: 1,
+      hoechstesGebot: { spieler: a.ich, betrag: 50 },
+    });
+
+    // Jedes Gebot startet die 6 Sekunden neu. In der Pause steht die Zeit.
+    await w.vor(TIMER_MS.zuschlag - 1_000);
+    b.verbindung.sende(runde({ typ: 'gebot', spieler: b.ich }));
+    await w.setze();
+    await w.vor(TIMER_MS.zuschlag - 1_000);
+    host.verbindung.sende({ typ: 'pause' });
+    await w.setze();
+    await w.vor(60_000);
+    expect(ansicht()).toMatchObject({ schritt: 'versteigerung', gebotszahl: 2 });
+    host.verbindung.sende({ typ: 'fortsetzen' });
+    await w.setze();
+    await w.vor(1_000 + ABLAUF_KULANZ_MS - 1);
+    expect(ansicht()).toMatchObject({ schritt: 'versteigerung' });
+    await w.vor(1);
+    await w.setze();
+    expect(ansicht()).toMatchObject({
+      schritt: 'aufloesung',
+      ergebnis: { kaeufer: b.ich, preis: 100 },
+    });
+    // Was in den Tüten ist, hat bis dahin kein Handy gesehen; danach nur das Ergebnis.
+    expect(b.verbindung.sicht().partie?.runde?.anzeige).toMatchObject({
+      tueten: [{ inhalt: 0 }, { inhalt: 0 }, { inhalt: 0 }],
+    });
+
+    // Ohne Gebot bleibt die nächste Tüte nach 20 Sekunden zu.
+    host.verbindung.sende(runde({ typ: 'weiter' }));
+    await w.setze();
+    expect(ansicht()).toMatchObject({ schritt: 'versteigerung', index: 1 });
+    await w.vor(TIMER_MS.ersteGebot + ABLAUF_KULANZ_MS);
+    await w.setze();
+    expect(ansicht()).toMatchObject({ schritt: 'aufloesung', ergebnis: { kaeufer: null } });
   });
 
   it('bringt jemanden nach einer Unterbrechung auf den aktuellen Stand (SPEC 18.4)', async () => {

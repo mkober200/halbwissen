@@ -1,0 +1,227 @@
+import '@/i18n';
+
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import type { ComponentType } from 'react';
+
+import { LOBBY_BEREIT_MS } from '@/engine/minispiel';
+import { REAKTION } from '@/engine/scoring';
+import { TIMER_MS } from '@/engine/timer';
+import type { Spieler } from '@/engine/typen';
+import { Zufall } from '@/engine/zufall';
+import { chipturm } from '@/games/chipturm/logic';
+import { ChipturmRunde } from '@/games/chipturm/ui/ChipturmRunde';
+import { LOBBY_VORLAUF_MS, reaktion } from '@/games/reaktion/logic';
+import { ReaktionRunde } from '@/games/reaktion/ui/ReaktionRunde';
+import { ruhigeHand } from '@/games/ruhigeHand/logic';
+import { RuhigeHandRunde } from '@/games/ruhigeHand/ui/RuhigeHandRunde';
+import { wundertuete } from '@/games/wundertuete/logic';
+import { WundertueteRunde } from '@/games/wundertuete/ui/WundertueteRunde';
+import type { RundenProps } from '@/partie/ui/gemeinsam';
+import { LobbyZugKontext } from '@/partie/ui/LobbyZugKontext';
+
+const SPIELER: Spieler[] = ['a', 'b', 'c', 'd'].map((id) => ({
+  id,
+  name: `Spieler ${id.toUpperCase()}`,
+  avatar: null,
+  chips: 1_000,
+}));
+const KONTEXT = { spieler: SPIELER, chips: Object.fromEntries(SPIELER.map((s) => [s.id, 1_000])) };
+const START = { spieler: SPIELER, modus: 'lobby' as const };
+
+/** Zeigt den Bildschirm eines Spiels so, wie er in der Lobby auf dem Handy von `ich` läuft. */
+async function zeige<Z>(
+  Runde: unknown,
+  zustand: Z,
+  ich: string | null,
+  mehr: { istHost?: boolean; pausiert?: boolean } = {},
+) {
+  const senden = jest.fn();
+  const R = Runde as ComponentType<RundenProps<Z, { typ: string }>>;
+  const pausiert = mehr.pausiert ?? false;
+  const baum = (z: Z) => (
+    <LobbyZugKontext.Provider
+      value={{ ich, frist: null, istHost: mehr.istHost ?? false, pausiert }}
+    >
+      <R zustand={z} spieler={SPIELER} pausiert={pausiert} senden={senden} />
+    </LobbyZugKontext.Provider>
+  );
+  const { rerender } = await render(baum(zustand));
+  return { senden, neu: (z: Z) => rerender(baum(z)) };
+}
+
+const vor = (ms: number) =>
+  act(async () => {
+    jest.advanceTimersByTime(ms);
+  });
+
+beforeEach(() => jest.useFakeTimers());
+afterEach(() => jest.useRealTimers());
+
+describe('Wundertüte auf dem eigenen Handy', () => {
+  const start = () => wundertuete.lokal!(wundertuete.start(START, [], new Zufall(4)), null);
+
+  it('lässt jeden mit dem eigenen Knopf bieten und schickt nie „weiter“', async () => {
+    const { senden } = await zeige(WundertueteRunde, start(), 'b');
+    // Niemand tippt in der Lobby andere an, und zurücknehmen kann man ein Gebot dort nicht.
+    expect(screen.queryByTestId('wt-bieter')).toBeNull();
+    expect(screen.queryByTestId('wt-rueckgaengig')).toBeNull();
+    expect(screen.getByText('Ich biete 50')).toBeOnTheScreen();
+    await fireEvent(screen.getByTestId('wt-bieten'), 'pressIn');
+    expect(senden).toHaveBeenCalledWith({ typ: 'gebot', spieler: 'b' });
+    // Den Zuschlag erteilt der Host von selbst, nicht dieses Handy.
+    await vor(TIMER_MS.ersteGebot + 5_000);
+    expect(senden).toHaveBeenCalledTimes(1);
+  });
+
+  it('sperrt den Knopf für den, der vorn liegt, und zeigt Zuschauern keinen', async () => {
+    const mitGebot = wundertuete.reduce(start(), { typ: 'gebot', spieler: 'b' }, KONTEXT);
+    if (!mitGebot.ok) throw new Error(mitGebot.grund);
+    const { senden } = await zeige(WundertueteRunde, mitGebot.wert.zustand, 'b');
+    expect(screen.getByText('Du liegst vorn')).toBeOnTheScreen();
+    await fireEvent(screen.getByTestId('wt-bieten'), 'pressIn');
+    expect(senden).not.toHaveBeenCalled();
+    await screen.unmount();
+
+    await zeige(WundertueteRunde, mitGebot.wert.zustand, 'c');
+    expect(screen.getByText('Ich biete 100')).toBeOnTheScreen();
+    await screen.unmount();
+
+    await zeige(WundertueteRunde, mitGebot.wert.zustand, null);
+    expect(screen.queryByTestId('wt-bieten')).toBeNull();
+    expect(screen.getByTestId('wt-hoechstgebot')).toBeOnTheScreen();
+  });
+});
+
+describe('Reaktion auf dem eigenen Handy', () => {
+  /** Ein Duell, in dem gleich getippt wird: `a` gegen `b`, wie es das Handy von `ich` bekommt. */
+  function imDuell(ich: string) {
+    let z = reaktion.start(START, [], new Zufall(2));
+    for (let i = 0; i < 10 && z.schritt === 'wetten'; i += 1) {
+      const wer = reaktion.schritt(z).offen[0]!;
+      const neu = reaktion.reduce(z, { typ: 'zeitAbgelaufen', spieler: wer }, KONTEXT);
+      if (!neu.ok) throw new Error(neu.grund);
+      z = neu.wert.zustand;
+    }
+    const duell = z.duelle[z.aktuell]!;
+    const duellant = ich === 'erster' ? duell.a : duell.b;
+    return { lokal: reaktion.lokal!(z, duellant), duellant, wartezeit: duell.wartezeiten[0]! };
+  }
+
+  it('startet von selbst und meldet nur die eigene Zeit', async () => {
+    const { lokal, duellant, wartezeit } = imDuell('zweiter');
+    const { senden } = await zeige(ReaktionRunde, lokal, duellant);
+    expect(screen.getByTestId('re-allein')).toBeOnTheScreen();
+    // Das geteilte Feld für zwei Daumen gibt es nur im Ein-Handy-Modus.
+    expect(screen.queryByTestId('re-feld')).toBeNull();
+    expect(screen.queryByTestId('re-start')).toBeNull();
+
+    // Während „Achtung …“ zählt ein Tipp noch nicht.
+    await fireEvent(screen.getByTestId(`re-haelfte-${duellant}`), 'pressIn');
+    expect(senden).not.toHaveBeenCalled();
+
+    await vor(LOBBY_VORLAUF_MS);
+    await vor(wartezeit + 50);
+    expect(screen.getByTestId('re-text')).toHaveTextContent('JETZT!');
+    await vor(240);
+    await fireEvent(screen.getByTestId(`re-haelfte-${duellant}`), 'pressIn');
+    expect(senden).toHaveBeenCalledTimes(1);
+    const aktion = senden.mock.calls[0]![0] as { typ: string; spieler: string; zeitMs: number };
+    expect(aktion).toMatchObject({ typ: 'reaktion', spieler: duellant });
+    expect(aktion.zeitMs).toBeGreaterThanOrEqual(REAKTION.fehlstartUnterMs);
+    // Ein zweiter Tipp zählt nicht.
+    await fireEvent(screen.getByTestId(`re-haelfte-${duellant}`), 'pressIn');
+    expect(senden).toHaveBeenCalledTimes(1);
+  });
+
+  it('meldet einen Fehlstart und „nicht getippt“ für sich selbst', async () => {
+    const { lokal, duellant, wartezeit } = imDuell('erster');
+    const frueh = await zeige(ReaktionRunde, lokal, duellant);
+    await vor(LOBBY_VORLAUF_MS);
+    await vor(100);
+    await fireEvent(screen.getByTestId(`re-haelfte-${duellant}`), 'pressIn');
+    const aktion = frueh.senden.mock.calls[0]![0] as { spieler: string; zeitMs: number };
+    expect(aktion.spieler).toBe(duellant);
+    expect(aktion.zeitMs).toBeLessThan(0);
+    expect(screen.getByTestId('re-text')).toHaveTextContent('Zu früh!');
+    await screen.unmount();
+
+    const spaet = await zeige(ReaktionRunde, lokal, duellant);
+    await vor(LOBBY_VORLAUF_MS);
+    await vor(wartezeit + 50);
+    await vor(REAKTION.tippenBisMs + 100);
+    expect(spaet.senden).toHaveBeenCalledWith({ typ: 'reaktion', spieler: duellant, zeitMs: null });
+    expect(spaet.senden).toHaveBeenCalledTimes(1);
+  });
+
+  it('zeigt allen anderen während des Duells nichts zum Tippen', async () => {
+    const { lokal } = imDuell('erster');
+    const duell = lokal.duelle[lokal.aktuell]!;
+    const zuschauer = SPIELER.find((s) => s.id !== duell.a && s.id !== duell.b)!.id;
+    await zeige(ReaktionRunde, reaktion.lokal!(lokal, zuschauer), zuschauer);
+    expect(screen.queryByTestId('re-allein')).toBeNull();
+    expect(screen.queryByTestId('re-feld')).toBeNull();
+  });
+});
+
+describe('Chipturm auf dem eigenen Handy', () => {
+  function beimBauen() {
+    let z = chipturm.start(START, [], new Zufall(1));
+    for (const s of SPIELER) {
+      const neu = chipturm.reduce(z, { typ: 'zeitAbgelaufen', spieler: s.id }, KONTEXT);
+      if (!neu.ok) throw new Error(neu.grund);
+      z = neu.wert.zustand;
+    }
+    return z;
+  }
+
+  it('baut den eigenen Turm sofort weiter, ohne auf den Host zu warten', async () => {
+    const lokal = chipturm.lokal!(beimBauen(), 'c');
+    const { senden } = await zeige(ChipturmRunde, lokal, 'c');
+    // „Du bist dran“ startet nach kurzer Zeit von selbst.
+    expect(screen.getByTestId('ct-bereit')).toBeOnTheScreen();
+    await vor(LOBBY_BEREIT_MS + 200);
+    expect(screen.getByTestId('ct-zug-c')).toBeOnTheScreen();
+    expect(screen.getByTestId('ct-hoehe')).toHaveTextContent('0 Chips');
+
+    await fireEvent(screen.getByTestId('ct-feld'), 'pressIn');
+    await fireEvent(screen.getByTestId('ct-feld'), 'pressOut');
+    expect(senden).toHaveBeenCalledTimes(1);
+    expect(senden.mock.calls[0]![0]).toMatchObject({ typ: 'chip', spieler: 'c' });
+    // Der Stand des Hosts ist noch der alte, der Turm auf dem Handy ist trotzdem schon gewachsen.
+    expect(screen.getByTestId('ct-hoehe')).toHaveTextContent('1 Chip');
+  });
+
+  it('zeigt von den Türmen der anderen nichts', () => {
+    let z = beimBauen();
+    const neu = chipturm.reduce(z, { typ: 'chip', spieler: 'a', versatz: 0 }, KONTEXT);
+    if (!neu.ok) throw new Error(neu.grund);
+    z = neu.wert.zustand;
+    expect(chipturm.lokal!(z, 'c').tuerme.a).toMatchObject({ hoehe: 0, stapel: [] });
+    expect(chipturm.lokal!(z, 'a').tuerme.a).toMatchObject({ hoehe: 1 });
+    expect(JSON.stringify(chipturm.oeffentlich(z))).not.toContain('hoehe');
+  });
+});
+
+describe('Ruhige Hand auf dem eigenen Handy', () => {
+  it('zeigt „Du bist dran“ ohne Weitergeben und startet von selbst', async () => {
+    let z = ruhigeHand.start(START, [], new Zufall(1));
+    for (const s of SPIELER) {
+      const neu = ruhigeHand.reduce(z, { typ: 'zeitAbgelaufen', spieler: s.id }, KONTEXT);
+      if (!neu.ok) throw new Error(neu.grund);
+      z = neu.wert.zustand;
+    }
+    const mitZeit = ruhigeHand.reduce(z, { typ: 'ergebnis', spieler: 'a', drinMs: 4_200 }, KONTEXT);
+    if (!mitZeit.ok) throw new Error(mitZeit.grund);
+    z = mitZeit.wert.zustand;
+    // Wie lange die anderen im Ziel waren, kommt erst mit der Auflösung an.
+    expect(ruhigeHand.lokal!(z, 'b').zeiten).toEqual({ a: 0 });
+    expect(JSON.stringify(ruhigeHand.oeffentlich(z))).not.toContain('4200');
+
+    await zeige(RuhigeHandRunde, ruhigeHand.lokal!(z, 'b'), 'b');
+    expect(screen.getByText('Du bist dran')).toBeOnTheScreen();
+    expect(screen.getByTestId('bereit-timer')).toBeOnTheScreen();
+    expect(screen.queryByTestId('weitergabe')).toBeNull();
+    await vor(LOBBY_BEREIT_MS + 200);
+    expect(screen.queryByTestId('bereit-timer')).toBeNull();
+  });
+});

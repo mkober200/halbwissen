@@ -80,8 +80,14 @@ export function LobbySpiel(props: Props) {
     return () => clearTimeout(timer);
   }, [gesendet]);
 
-  const zugKontext = useMemo(() => ({ ich, frist, istHost }), [ich, frist, istHost]);
-  const anzeigeKontext = useMemo(() => ({ ich, frist: null, istHost }), [ich, istHost]);
+  const zugKontext = useMemo(
+    () => ({ ich, frist, istHost, pausiert }),
+    [ich, frist, istHost, pausiert],
+  );
+  const anzeigeKontext = useMemo(
+    () => ({ ich, frist: null, istHost, pausiert }),
+    [ich, istHost, pausiert],
+  );
   const { Runde, Wartet } = eintrag;
 
   if (amZug) {

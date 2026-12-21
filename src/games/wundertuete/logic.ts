@@ -8,6 +8,7 @@
  * „weiter“: Zuschlag für das höchste Gebot.
  */
 import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
+import { TIMER_MS } from '../../engine/timer';
 import { WUNDERTUETE } from '../../engine/scoring';
 import { type ChipAenderung, erfolg, fehler, type SpielerId } from '../../engine/typen';
 
@@ -189,6 +190,26 @@ export const wundertuete: Minispiel<WundertueteZustand, WundertueteAktion> = {
 
   // Niemand kennt den Inhalt, also gibt es nichts Privates (Wunsch des Nutzers).
   privat: () => ({}),
+
+  /**
+   * Lobby: Der Countdown läuft beim Host. 20 s bis zum ersten Gebot, nach jedem Gebot 6 s „Zum
+   * Ersten, zum Zweiten, zum Dritten“; danach erteilt der Host von selbst den Zuschlag.
+   */
+  ablauf(z) {
+    if (z.schritt !== 'versteigerung') return null;
+    return {
+      name: `tuete-${z.index}-${z.gebote.length}`,
+      timerMs: z.gebote.length > 0 ? TIMER_MS.zuschlag : TIMER_MS.ersteGebot,
+    };
+  },
+
+  /**
+   * Lobby: Alle Handys zeigen dieselbe Versteigerung, jeder bietet mit dem eigenen Knopf. Was in
+   * den Tüten ist, verlässt den Host nie; nach dem Zuschlag steht es im Ergebnis.
+   */
+  lokal(z) {
+    return { ...z, tueten: z.tueten.map(() => ({ inhalt: 0 })) };
+  },
 
   zufallsAktion(z, _kontext, zufall) {
     if (z.schritt !== 'versteigerung') return { typ: 'weiter' };

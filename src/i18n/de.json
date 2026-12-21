@@ -798,7 +798,11 @@
     "gekauft": "{{name}} kauft für {{preis}} Chips.",
     "keinerGeboten": "Keiner hat geboten. Die Tüte bleibt zu.",
     "naechsteTuete": "Nächste Tüte",
-    "maxErreicht": "Höchstgebot 500 erreicht"
+    "maxErreicht": "Höchstgebot 500 erreicht",
+    "lobbyBieten": "Ich biete {{betrag}}",
+    "lobbyVorn": "Du liegst vorn",
+    "lobbyZuWenig": "Zu wenig Chips für {{betrag}}",
+    "lobbyAnleitung": "Jedes Gebot ist 50 mehr, höchstens 500. Wer am Ende am meisten bietet, zahlt und bekommt die Tüte."
   },
   "buchstabensalat": {
     "wetteFrage": "Wer ist am schnellsten?",
@@ -926,7 +930,11 @@
     "unentschieden": "Keiner gewinnt. Die Wetten zählen nicht.",
     "endstand": "{{a}} {{sa}} : {{sb}} {{b}}",
     "gesetztAuf": "{{betrag}} auf {{name}}",
-    "ohneWette": "ohne Wette"
+    "ohneWette": "ohne Wette",
+    "lobbyAchtung": "Achtung …\nTippe, sobald die Farbe wechselt.",
+    "lobbyGegen": "Duell {{nummer}} von {{anzahl}} · gegen {{name}}",
+    "lobbyZeit": "{{ms}} ms",
+    "lobbyWetten": "{{a}} gegen {{b}}. Die anderen wetten."
   },
   "chipturm": {
     "wetteFrage": "Wer baut den höchsten Turm?",

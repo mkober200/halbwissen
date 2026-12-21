@@ -251,3 +251,107 @@ describe.each(MIT_LOESUNG)('%s: Die Lösung bleibt beim Host', (id) => {
     expect(verglichen).toBeGreaterThan(20);
   });
 });
+
+/**
+ * Geheimnisse, die das Spiel selbst erzeugt (Inhalt der Tüten, Wartezeit bis zum Signal, die
+ * nächsten Aufgaben): Eine Kopie des Zustands, in der genau sie anders sind. Null, wenn es an
+ * dieser Stelle nichts Geheimes mehr gibt. Mit `laufend` auch das, was nur das Handy wissen darf,
+ * das gerade damit spielt.
+ */
+function verfremde(id: SpielId, roh: unknown, laufend = false): unknown {
+  const z = draht(roh) as any;
+  let geaendert = false;
+  if (id === 'wundertuete') {
+    const ab = z.schritt === 'versteigerung' ? z.index : z.index + 1;
+    for (let i = ab; i < z.tueten.length; i += 1) {
+      z.tueten[i].inhalt = (z.tueten[i].inhalt + 250) % 550;
+      geaendert = true;
+    }
+  } else if (id === 'reaktion') {
+    z.duelle.forEach((d: any, i: number) => {
+      if (d.chips !== null) return;
+      const jetzt = i === z.aktuell && z.schritt === 'duell' ? d.durchgaenge.length : -1;
+      d.wartezeiten = d.wartezeiten.map((w: number, n: number) => {
+        if (n < d.durchgaenge.length || (n === jetzt && !laufend)) return w;
+        geaendert = true;
+        return w + 700;
+      });
+    });
+  } else if (id === 'merkDirDas' || id === 'buchstabensalat') {
+    if (z.ergebnis) return null;
+    const zahlen = (Object.values(z.antworten) as unknown[][]).map((l) => l.length);
+    const ab = z.schritt === 'wetten' ? 0 : Math.min(...zahlen) + 1;
+    for (const liste of Object.values(z.aufgaben) as any[][]) {
+      for (let i = ab; i < liste.length; i += 1) {
+        const a = liste[i];
+        geaendert = true;
+        if (id === 'merkDirDas') {
+          a.vorher = [...a.vorher].reverse();
+          a.nachher = [...a.nachher].reverse();
+          a.loesung = a.optionen.find((o: string) => o !== a.loesung);
+        } else {
+          a.wort = [...a.wort].reverse().join('');
+          a.steine = [...a.steine].reverse();
+        }
+      }
+    }
+  } else return null;
+  return geaendert ? z : null;
+}
+
+const MIT_ERZEUGTEM = (
+  ['wundertuete', 'reaktion', 'merkDirDas', 'buchstabensalat'] as SpielId[]
+).filter((id) => MIT_LOKAL.includes(id));
+
+describe.each(MIT_ERZEUGTEM)('%s: Was das Spiel selbst auslost, bleibt beim Host', (id) => {
+  const mit = (z: PartieZustand, zustand: unknown): PartieZustand => ({
+    ...z,
+    runde: { ...z.runde!, zustand } as PartieZustand['runde'],
+  });
+
+  it('schickt keinem Handy etwas davon, bevor es dran ist', () => {
+    let verglichen = 0;
+    for (let seed = 1; seed <= 20; seed += 1) {
+      const zufall = new Zufall(seed * 19 + 1);
+      let z = starte(id, seed, false, 3 + (seed % 4));
+      for (let schritte = 0; schritte < 1_500 && laeuft(z, id); schritte += 1) {
+        const anders = verfremde(id, z.runde!.zustand);
+        if (anders) {
+          const b = mit(z, anders);
+          verglichen += 1;
+          expect([
+            seed,
+            unterschied(text(oeffentlicheSicht(z).runde), text(oeffentlicheSicht(b).runde)),
+          ]).toEqual([seed, null]);
+          for (const s of z.spieler) {
+            expect([
+              seed,
+              s.id,
+              unterschied(text(privateSicht(z, s.id)), text(privateSicht(b, s.id))),
+            ]).toEqual([seed, s.id, null]);
+          }
+        }
+        // Reaktion: Die Wartezeit des laufenden Durchgangs kennt nur, wer gerade tippen muss.
+        const laufend = id === 'reaktion' ? verfremde(id, z.runde!.zustand, true) : null;
+        if (laufend) {
+          const b = mit(z, laufend);
+          expect([
+            seed,
+            unterschied(text(oeffentlicheSicht(z).runde), text(oeffentlicheSicht(b).runde)),
+          ]).toEqual([seed, null]);
+          for (const s of z.spieler) {
+            if (zugVon(z, s.id) !== null) continue;
+            expect([
+              seed,
+              s.id,
+              unterschied(text(privateSicht(z, s.id)), text(privateSicht(b, s.id))),
+            ]).toEqual([seed, s.id, null]);
+          }
+        }
+        const neu = reducePartie(z, { typ: 'runde', aktion: naechste(z, zufall) });
+        if (neu.ok) z = neu.wert;
+      }
+    }
+    expect(verglichen).toBeGreaterThan(20);
+  });
+});

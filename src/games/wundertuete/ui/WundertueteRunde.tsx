@@ -14,6 +14,7 @@ import {
   spielerMitId,
   WeiterKnopf,
 } from '@/partie/ui/gemeinsam';
+import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
@@ -93,6 +94,8 @@ function Ansage({
 /** Das Handy liegt in der Mitte: Wer laut bietet, wird angetippt. */
 function Versteigerung({ zustand: z, spieler, pausiert, senden }: Props) {
   const { t } = useTranslation();
+  // Lobby: Jeder bietet mit dem eigenen Knopf, der Countdown läuft beim Host (`ablauf`).
+  const lobby = useLobbyZug();
   const gebot = hoechstesGebot(z);
   const naechstes = naechstesGebot(z);
   const dauer = gebot ? TIMER_MS.zuschlag : TIMER_MS.ersteGebot;
@@ -134,47 +137,88 @@ function Versteigerung({ zustand: z, spieler, pausiert, senden }: Props) {
             key={z.gebote.length}
             dauerMs={dauer}
             laeuft={!pausiert}
-            onAbgelaufen={() => senden({ typ: 'weiter' })}
+            onAbgelaufen={lobby ? undefined : () => senden({ typ: 'weiter' })}
             groesse={64}
             gefuellt
             testID="wt-countdown"
           />
         </View>
       </BandBlock>
-      <Schrift art="klein" gedaempft>
-        {t('wundertuete.anleitung')}
-      </Schrift>
-      <SpielerWahl
-        spieler={teilnehmer}
-        gewaehlt={gebot?.spieler ?? null}
-        onWahl={(id) => senden({ typ: 'gebot', spieler: id })}
-        beschriftung={
-          naechstes > WUNDERTUETE.gebotMax
-            ? t('wundertuete.maxErreicht')
-            : t('wundertuete.werBietet', { betrag: formatiereZahl(naechstes) })
-        }
-        gesperrt={gesperrt}
-        zusatz={(s) =>
-          s.id === gebot?.spieler
-            ? t('wundertuete.bietetGerade')
-            : naechstes > WUNDERTUETE.gebotMax
-              ? t('wundertuete.maxErreicht')
-              : gesperrt.has(s.id)
-                ? t('wundertuete.zuWenig')
-                : t('wundertuete.chipsStand', { betrag: formatiereZahl(s.chips) })
-        }
-        raster
-        testID="wt-bieter"
-      />
-      {gebot ? (
-        <Knopf
-          art="text"
-          titel={t('wundertuete.rueckgaengig')}
-          onPress={() => senden({ typ: 'rueckgaengig' })}
-          testID="wt-rueckgaengig"
-        />
-      ) : null}
+      {lobby ? (
+        <>
+          <EigenesGebot zustand={z} spieler={spieler} ich={lobby.ich} senden={senden} />
+          <Schrift art="klein" gedaempft>
+            {t('wundertuete.lobbyAnleitung')}
+          </Schrift>
+        </>
+      ) : (
+        <>
+          <Schrift art="klein" gedaempft>
+            {t('wundertuete.anleitung')}
+          </Schrift>
+          <SpielerWahl
+            spieler={teilnehmer}
+            gewaehlt={gebot?.spieler ?? null}
+            onWahl={(id) => senden({ typ: 'gebot', spieler: id })}
+            beschriftung={
+              naechstes > WUNDERTUETE.gebotMax
+                ? t('wundertuete.maxErreicht')
+                : t('wundertuete.werBietet', { betrag: formatiereZahl(naechstes) })
+            }
+            gesperrt={gesperrt}
+            zusatz={(s) =>
+              s.id === gebot?.spieler
+                ? t('wundertuete.bietetGerade')
+                : naechstes > WUNDERTUETE.gebotMax
+                  ? t('wundertuete.maxErreicht')
+                  : gesperrt.has(s.id)
+                    ? t('wundertuete.zuWenig')
+                    : t('wundertuete.chipsStand', { betrag: formatiereZahl(s.chips) })
+            }
+            raster
+            testID="wt-bieter"
+          />
+          {gebot ? (
+            <Knopf
+              art="text"
+              titel={t('wundertuete.rueckgaengig')}
+              onPress={() => senden({ typ: 'rueckgaengig' })}
+              testID="wt-rueckgaengig"
+            />
+          ) : null}
+        </>
+      )}
     </View>
+  );
+}
+
+/** Lobby: der eigene Knopf zum Bieten. Zuschauer haben keinen. */
+function EigenesGebot({
+  zustand: z,
+  spieler,
+  ich,
+  senden,
+}: Pick<Props, 'zustand' | 'spieler' | 'senden'> & { ich: string | null }) {
+  const { t } = useTranslation();
+  const selbst = spieler.find((s) => s.id === ich);
+  if (!selbst || !z.teilnehmer.includes(selbst.id)) return null;
+  const sperre = gebotSperre(z, selbst.id, selbst.chips);
+  const betrag = formatiereZahl(naechstesGebot(z));
+  const titel =
+    sperre === 'schon-hoechstes'
+      ? t('wundertuete.lobbyVorn')
+      : sperre === 'hoechstgebot-erreicht'
+        ? t('wundertuete.maxErreicht')
+        : sperre === 'zu-wenig-chips'
+          ? t('wundertuete.lobbyZuWenig', { betrag })
+          : t('wundertuete.lobbyBieten', { betrag });
+  return (
+    <Knopf
+      titel={titel}
+      onPress={() => senden({ typ: 'gebot', spieler: selbst.id })}
+      deaktiviert={sperre !== null}
+      testID="wt-bieten"
+    />
   );
 }
 
