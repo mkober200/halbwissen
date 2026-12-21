@@ -6,7 +6,7 @@
  * Jeder Umriss wird auf seine Mitte projiziert (flächentreu), in ein Feld von 100 × 100 gesetzt
  * und vereinfacht. Ferne Inseln und Außengebiete fallen weg, damit das Land erkennbar bleibt.
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { geoArea, geoAzimuthalEqualArea, geoCentroid, geoDistance } from 'd3-geo';
@@ -59,7 +59,7 @@ const KURZNAME: Record<string, string> = {
   la: 'Laos',
 };
 /** Umstrittene Gebiete bleiben weg (keine Politik, SPEC 17.3). */
-const OHNE = new Set(['aq', 'eh', 'ps', 'xk']);
+const OHNE = new Set(['aq', 'eh', 'ps', 'xk', 'tw']);
 const LAENDER_LEICHT = new Set(['DE-BY', 'DE-NW', 'DE-BW', 'DE-NI', 'DE-SH', 'DE-MV', 'DE-BE']);
 
 type Eintrag = {
@@ -94,8 +94,13 @@ function kernflaechen(geo: Polygon | MultiPolygon): Polygon[] {
   const gross = flaecheKm2(groesste);
   return teile.filter((t) => {
     if (t === groesste) return true;
-    const nah = geoDistance(mitte, geoCentroid(t)) < (25 * Math.PI) / 180;
-    return (nah && flaecheKm2(t) > gross * 0.002) || flaecheKm2(t) > gross * 0.5;
+    const grad = (geoDistance(mitte, geoCentroid(t)) * 180) / Math.PI;
+    const anteil = flaecheKm2(t) / gross;
+    // Kleine Inseln nur, wenn sie nah sind (sonst wird das Land winzig, z. B. Portugal mit
+    // den Azoren); große Teile bis 25° Abstand, sehr große immer.
+    if (anteil > 0.5) return true;
+    if (anteil > 0.02) return grad < 25;
+    return anteil > 0.002 && grad < 8;
   });
 }
 
@@ -288,8 +293,19 @@ const reihenfolge = { land: 0, bundesland: 1, flagge: 2 } as const;
 eintraege.sort(
   (a, b) => reihenfolge[a.motiv] - reihenfolge[b.motiv] || a.code.localeCompare(b.code),
 );
-const mitId: Eintrag[] = eintraege.map((e, i) => ({
-  id: `uf-${String(i + 1).padStart(6, '0')}`,
+// IDs sind stabil (SPEC 17.10): Wer schon eine ID hat, behält sie; Neue bekommen die nächste
+// freie Nummer. Weggefallene IDs werden nicht neu vergeben.
+const alt = new Map<string, string>(
+  existsSync(ZIEL)
+    ? (JSON.parse(readFileSync(ZIEL, 'utf8')) as Eintrag[]).map((e) => [
+        `${e.motiv}:${e.code}`,
+        e.id,
+      ])
+    : [],
+);
+let naechste = Math.max(0, ...[...alt.values()].map((id) => Number(id.slice(3)))) + 1;
+const mitId: Eintrag[] = eintraege.map((e) => ({
+  id: alt.get(`${e.motiv}:${e.code}`) ?? `uf-${String(naechste++).padStart(6, '0')}`,
   ...e,
 }));
 writeFileSync(ZIEL, `${JSON.stringify(mitId, null, 2)}\n`);
