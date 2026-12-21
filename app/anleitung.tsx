@@ -50,6 +50,7 @@ const ABSCHNITTE = [
       'anleitung.sonderregeln.p1',
       'anleitung.sonderregeln.p2',
       'anleitung.sonderregeln.p3',
+      'anleitung.sonderregeln.p4',
     ],
   },
   {
@@ -60,6 +61,8 @@ const ABSCHNITTE = [
       'anleitung.lobby.p3',
       'anleitung.lobby.p4',
       'anleitung.lobby.p5',
+      'anleitung.lobby.p7',
+      'anleitung.lobby.p8',
       'anleitung.lobby.p6',
     ],
   },

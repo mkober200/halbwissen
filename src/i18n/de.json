@@ -186,18 +186,18 @@
     "schaetzWette": {
       "name": "Schätz & Wette",
       "prinzip": "Wette, wer am nächsten dran ist, und schätz dann selbst.",
-      "schritt1": "Frage lesen, Chips auf den Besten setzen.",
-      "schritt2": "Deine Zahl geheim eingeben.",
-      "schritt3": "Auflösung: Wer war am nächsten dran?",
-      "chips": "Beste Schätzung +150. Wetten: richtig doppelt, falsch weg."
+      "schritt1": "3 Fragen. Bei jeder Frage setzt du zuerst Chips auf den, der am nächsten dran sein wird.",
+      "schritt2": "Dann gibst du geheim deine eigene Schätzung ein.",
+      "schritt3": "Auflösung: Wer war am nächsten dran? Danach kommt die nächste Frage.",
+      "chips": "Beste Schätzung +150 pro Frage. Wetten: richtig doppelt, falsch weg."
     },
     "werVonUns": {
       "name": "Wer von uns …?",
       "prinzip": "Wer aus der Runde passt am besten?",
       "schritt1": "Frage lesen.",
-      "schritt2": "Stimm geheim für jemanden und setz Chips auf deine Wahl.",
-      "schritt3": "Wer die meisten Stimmen bekommt, liegt vorn.",
-      "chips": "Richtig getippt +50. Wetten: richtig doppelt, falsch weg."
+      "schritt2": "Stimm geheim für jemanden und setz Chips darauf, dass er die meisten Stimmen bekommt.",
+      "schritt3": "Wer die meisten Stimmen hat, wird aufgedeckt. Wer für wen gestimmt hat, bleibt geheim.",
+      "chips": "Auf den mit den meisten Stimmen getippt +50, bei Gleichstand nicht. Wetten: richtig doppelt, falsch weg."
     },
     "innereUhr": {
       "name": "Innere Uhr",
@@ -227,7 +227,7 @@
       "name": "Fachgebiet",
       "prinzip": "Wer kennt sich mit dem Thema am besten aus?",
       "schritt1": "Thema lesen, Chips auf den setzen, der am meisten weiß.",
-      "schritt2": "Geheim die Fragen beantworten, je 4 Antworten.",
+      "schritt2": "Geheim 3 Fragen zum Thema beantworten, je 4 Antworten zur Wahl.",
       "schritt3": "Wer am meisten richtig hat, liegt vorn. Gleichstand teilt die Chips.",
       "chips": "Pro richtiger Antwort +50, der Beste +100. Wetten: richtig doppelt, falsch weg."
     },
@@ -245,7 +245,11 @@
       "schritt1": "Chips auf den setzen, der die längste Serie schafft.",
       "schritt2": "Einer nach dem anderen: Tipp, welches von zwei Dingen mehr hat.",
       "schritt3": "Jeder Vergleich wird schwerer, falsch beendet deine Serie.",
-      "chips": "Platz 1 +300, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg."
+      "chips": "Platz 1 +300, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg.",
+      "lobby": {
+        "schritt2": "Alle tippen gleichzeitig auf dem eigenen Handy, welches von zwei Dingen mehr hat.",
+        "schritt3": "Jeder Vergleich wird schwerer. Wer falsch tippt, ist raus. Liegen alle falsch, bleiben alle drin."
+      }
     },
     "wundertuete": {
       "name": "Wundertüte",
@@ -264,7 +268,10 @@
       "schritt1": "Chips auf den setzen, der am höchsten baut.",
       "schritt2": "Ein Chip gleitet hin und her. Tipp, um ihn auf deinen Turm fallen zu lassen.",
       "schritt3": "Was übersteht, fällt ab. 3× perfekt macht ihn breiter, je höher, desto schneller.",
-      "chips": "Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg."
+      "chips": "Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg.",
+      "lobby": {
+        "schritt2": "Alle bauen gleichzeitig, jeder auf dem eigenen Handy. Ein Chip gleitet hin und her: Tipp, um ihn fallen zu lassen."
+      }
     },
     "reaktion": {
       "name": "Reaktion",
@@ -299,7 +306,11 @@
       "schritt1": "Chips auf den setzen, der am Ende die meisten Ereignisse liegen hat.",
       "schritt2": "Du bekommst ein Ereignis ohne Jahr und tippst die Lücke, wo es hingehört.",
       "schritt3": "Richtig bleibt liegen, falsch fliegt raus. Hat jemand 6, ist nach dieser Runde Schluss.",
-      "chips": "Die meisten Ereignisse +300. Wetten: richtig doppelt, falsch weg."
+      "chips": "Die meisten Ereignisse +300. Wetten: richtig doppelt, falsch weg.",
+      "lobby": {
+        "schritt2": "Alle bekommen dasselbe Ereignis ohne Jahr und tippen auf dem eigenen Handy die Lücke, wo es hingehört.",
+        "schritt3": "Richtig bleibt liegen, falsch fliegt raus. Hat jemand 6 oder sind 7 Ereignisse gespielt, ist Schluss."
+      }
     },
     "merkDirDas": {
       "name": "Merk dir das",
@@ -427,7 +438,7 @@
       "schritt1": "Die App teilt euch in Paare, bei ungerader Zahl gibt es eine Dreiergruppe. Jede Gruppe hat einen Topf: 100 Chips pro Kopf.",
       "schritt2": "Alle verhandeln 45 Sekunden laut. Dann fordert jeder verdeckt, wie viel er aus dem Topf will.",
       "schritt3": "Passt alles in den Topf, bekommt jeder seine Forderung. Sonst bekommt die ganze Gruppe nichts. Zwei Runden mit neuen Gruppen.",
-      "chips": "Die eigene Forderung, wenn die Gruppe zusammen nicht mehr als den Topf fordert. Sonst nichts.",
+      "chips": "Die eigene Forderung, wenn die Gruppe zusammen nicht mehr als den Topf fordert. Sonst nichts. Höchstens 300 pro Spiel.",
       "lobby": {
         "schritt2": "Alle verhandeln 45 Sekunden laut. Dann fordert jeder auf seinem Handy, wie viel er aus dem Topf will."
       }
@@ -596,16 +607,19 @@
       "titel": "Besondere Regeln",
       "p1": "Schätz & Wette: 3 Fragen, bei jeder setzt du neu. Wer den Joker „Antwort klauen“ einsetzt, sucht sich eine der 3 Fragen aus und tippt dort „Antwort klauen“. Ohne Wahl wird bei der letzten Frage geklaut.",
       "p2": "Summen: Der Summer sieht 2 bekannte Songs und darf bis zu 5-mal neue Vorschläge holen. Ruft jemand den Titel nur fast richtig, zum Beispiel „Break Free“ statt „I Want to Break Free“, bekommen Rater und Summer nur die Hälfte: je 50 statt 100 Chips.",
-      "p3": "Top-10-Liste und Exot: Tippfehler korrigiert die App selbst, auch wenn ein Buchstabe mehr daneben ist, zum Beispiel „Duseldorff“ für Düsseldorf. Liegt es noch weiter daneben, entscheidet ihr mit „Zählt das?“."
+      "p3": "Top-10-Liste und Exot: Tippfehler korrigiert die App selbst, auch wenn ein Buchstabe mehr daneben ist, zum Beispiel „Duseldorff“ für Düsseldorf. Liegt es noch weiter daneben, entscheidet ihr mit „Zählt das?“.",
+      "p4": "Hier kann man auch Chips verlieren: Bei Fünf Hinweise kostet falsches Raten 20 Chips. Bei Ich trau mir das zu kostet ein verfehltes Gebot 10 Chips pro gebotener Antwort. Bei Halbe-halbe bekommt die ganze Gruppe nichts, wenn sie zusammen mehr fordert, als im Topf ist. Bei Der Topf verlierst du, wenn du viel gibst und die anderen wenig. Bei der Wundertüte macht Minus, wer mehr bietet, als drin ist."
     },
     "lobby": {
       "titel": "In der Lobby",
-      "p1": "Alle spielen gleichzeitig am eigenen Handy, darum geht eine Partie schneller. Die Spiele haben dort weniger Durchgänge: Bei der Inneren Uhr messt ihr nur einmal, bei „Wer von uns …?“, „Hand aufs Herz“ und „Kennst du mich?“ gibt es 2 Fragen, bei „Glaubst du mir?“ und Summen 2 Sprecher oder Summer, bei Erfundene Wahrheit 2 Begriffe.",
+      "p1": "Alle spielen gleichzeitig am eigenen Handy, darum geht eine Partie schneller. Die Spiele haben dort weniger Durchgänge: Bei der Inneren Uhr messt ihr nur einmal, bei „Wer von uns …?“, „Hand aufs Herz“ und „Kennst du mich?“ gibt es 2 Fragen, bei „Glaubst du mir?“ und Summen 2 Sprecher oder Summer, bei Erfundene Wahrheit 2 Begriffe. Beim Zeitstrahl bekommen alle dieselben Ereignisse, höchstens 7. Bei Höher oder tiefer tippen alle gleichzeitig denselben Vergleich; wer falsch liegt, ist raus.",
       "p2": "Der Host führt durch die Partie: Er startet die Runden und tippt auf „Weiter“, alle anderen Handys gehen von selbst mit.",
       "p3": "Emoji-Rätsel: Jeder tippt die Lösung ein. Ihr habt 20 Sekunden und beliebig viele Versuche, auf die Rechtschreibung kommt es nicht an. Der Schnellste bekommt +80, die Nächsten weniger. Es gibt 4 Rätsel.",
       "p4": "Umrisse & Flaggen: Ihr seht vier Antworten und tippt eine an. 10 Sekunden, ein Versuch. Richtig +20, dazu bis +20 für Tempo. Es gibt 6 Bilder.",
-      "p5": "Top-10-Liste und Exot: Ist eine Antwort nur fast richtig oder steht nicht in der Liste, stimmen die anderen mit „Zählt“ oder „Zählt nicht“ ab. Die Mehrheit entscheidet, bei Gleichstand zählt es. Bei Exot schreiben alle gleichzeitig. Einer Meinung: Auch dort schreiben alle gleichzeitig. Danach legt der Host die Karten zusammen, die dasselbe meinen. Ruft ihm zu, was zusammengehört. Ich trau mir das zu: Ihr bietet reihum und wettet gleichzeitig. Wer liefert, tippt auf seinem Handy, alle sehen die Treffer. Ob eine unbekannte Antwort zählt, entscheidet der Host.",
-      "p6": "Großer Bildschirm: Ein übriges Handy oder Tablet tritt mit „Nur zuschauen“ und „Großer Bildschirm“ bei. Spiegelt es auf den Fernseher (AirPlay, Chromecast oder Kabel). Dort sehen alle den Raum-Code, die Aufgabe, wer schon fertig ist, und die Auflösung. Tipps, Wetten und Antworten stehen dort nie vor der Auflösung."
+      "p5": "Top-10-Liste und Exot: Ist eine Antwort nur fast richtig oder steht nicht in der Liste, stimmen die anderen mit „Zählt“ oder „Zählt nicht“ ab. Die Mehrheit entscheidet, bei Gleichstand zählt es. Bei Exot schreiben alle gleichzeitig.",
+      "p6": "Großer Bildschirm: Ein übriges Handy oder Tablet tritt mit „Nur zuschauen“ und „Großer Bildschirm“ bei. Spiegelt es auf den Fernseher (AirPlay, Chromecast oder Kabel). Dort sehen alle den Raum-Code, die Aufgabe, wer schon fertig ist, und die Auflösung. Tipps, Wetten und Antworten stehen dort nie vor der Auflösung.",
+      "p7": "Einer Meinung: Alle schreiben gleichzeitig. Danach legt der Host die Karten zusammen, die dasselbe meinen. Ruft ihm zu, was zusammengehört. Ich trau mir das zu: Ihr bietet reihum und wettet gleichzeitig. Wer liefert, tippt auf seinem Handy, alle sehen die Treffer. Ob eine unbekannte Antwort zählt, entscheidet der Host.",
+      "p8": "Fünf Hinweise, Wundertüte, Halbe-halbe und Der Topf: Raten, Bieten, Fordern und Einzahlen macht jeder am eigenen Handy. Verhandelt und geredet wird trotzdem laut am Tisch."
     },
     "finale": {
       "titel": "Finale: Alles auf eine Karte",

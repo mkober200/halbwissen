@@ -2143,3 +2143,25 @@ Format pro Eintrag:
   - **Statusleiste:** Vom Home-Bildschirm reicht die Seite unter die Statusleiste (`black-translucent`), der Abstand kommt aus der Safe Area wie in der App; die Uhr ist dort weiß. Den Abstand misst `src/ui/WebRand.web.tsx` selbst mit `env()` (die Bibliothek nahm auf neuen iPhones die alte Schreibweise und bekam 0); meldet ein iPhone mit Notch vom Home-Bildschirm trotzdem 0, gelten oben 47 und unten 34 Punkte. Kein Browser-Fokusrahmen um getippte Flächen.
   - **Hosting:** EAS Hosting unter `halbwissen.expo.app` (kostenloser Tarif). Hochladen: `npm run web:export`, dann `npx eas-cli deploy --prod`. Die Seite ist ein einziges Skript ohne nachgeladene Teile (`asyncRoutes` für Web aus), weil EAS Hosting die Datei für `/join/[code]` mit eckigen Klammern im Namen nicht ausliefert.
 - **Begründung:** Wunsch des Nutzers am 21.12.2026: Freunde mit iPhone sollen kostenlos ohne App Store und ohne Expo-Konto mitspielen.
+
+## 2026-12-21 · Spielkarten und Anleitung genauer
+
+- **Betrifft:** Spielkarten von Schätz & Wette, Wer von uns …?, Fachgebiet und Halbe-halbe; Lobby-Texte der Spielkarten von Höher oder tiefer, Zeitstrahl und Chipturm; Anleitung „Besondere Regeln“ und „In der Lobby“
+- **Entscheidung:** Nur Texte, keine Regel und kein Chip-Wert ändert sich. Die Karten sagen jetzt, was vorher fehlte oder ungenau war: 3 Fragen und +150 pro Frage bei Schätz & Wette, was „richtig getippt“ bei Wer von uns …? heißt und was bei Gleichstand passiert, 3 Fragen bei Fachgebiet, die Obergrenze 300 bei Halbe-halbe. In der Lobby sagen Höher oder tiefer, Zeitstrahl und Chipturm, dass alle gleichzeitig am eigenen Handy spielen. Die Anleitung erklärt neu, in welchen Spielen man Chips verlieren kann, und in der Lobby, was Fünf Hinweise, Wundertüte, Halbe-halbe und Der Topf am eigenen Handy machen. Der lange Lobby-Absatz ist in zwei geteilt.
+  - Spielkarte „Schätz & Wette“:
+    - Prinzip: Wette, wer am nächsten dran ist, und schätz dann selbst.
+    - 1. 3 Fragen. Bei jeder Frage setzt du zuerst Chips auf den, der am nächsten dran sein wird. 2. Dann gibst du geheim deine eigene Schätzung ein. 3. Auflösung: Wer war am nächsten dran? Danach kommt die nächste Frage.
+    - Chips: Beste Schätzung +150 pro Frage. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Wer von uns …?“:
+    - Prinzip: Wer aus der Runde passt am besten?
+    - 1. Frage lesen. 2. Stimm geheim für jemanden und setz Chips darauf, dass er die meisten Stimmen bekommt. 3. Wer die meisten Stimmen hat, wird aufgedeckt. Wer für wen gestimmt hat, bleibt geheim.
+    - Chips: Auf den mit den meisten Stimmen getippt +50, bei Gleichstand nicht. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Fachgebiet“:
+    - Prinzip: Wer kennt sich mit dem Thema am besten aus?
+    - 1. Thema lesen, Chips auf den setzen, der am meisten weiß. 2. Geheim 3 Fragen zum Thema beantworten, je 4 Antworten zur Wahl. 3. Wer am meisten richtig hat, liegt vorn. Gleichstand teilt die Chips.
+    - Chips: Pro richtiger Antwort +50, der Beste +100. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Halbe-halbe“:
+    - Prinzip: Teilt fair oder geht leer aus.
+    - 1. Die App teilt euch in Paare, bei ungerader Zahl gibt es eine Dreiergruppe. Jede Gruppe hat einen Topf: 100 Chips pro Kopf. 2. Alle verhandeln 45 Sekunden laut. Dann fordert jeder verdeckt, wie viel er aus dem Topf will. 3. Passt alles in den Topf, bekommt jeder seine Forderung. Sonst bekommt die ganze Gruppe nichts. Zwei Runden mit neuen Gruppen.
+    - Chips: Die eigene Forderung, wenn die Gruppe zusammen nicht mehr als den Topf fordert. Sonst nichts. Höchstens 300 pro Spiel.
+- **Begründung:** Wunsch des Nutzers bei der Gesamtprüfung am 21.12.2026: Anleitung und Spielbeschreibungen sollen leicht zu verstehen, aber nicht zu kurz und ungenau sein, und Unterschiede zwischen Ein Handy und Lobby nennen.
