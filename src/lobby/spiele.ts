@@ -28,4 +28,5 @@ export const LOBBY_SPIELE: readonly SpielId[] = [
   'exot',
   'erfundeneWahrheit',
   'einerMeinung',
+  'fuenfHinweise',
 ];

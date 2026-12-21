@@ -217,6 +217,9 @@ export const fuenfHinweise: Minispiel<FuenfHinweiseZustand, FuenfHinweiseAktion,
         if (z.schritt !== 'raten') return fehler('falscher-schritt');
         return erfolg(naechsterHinweis(z));
       case 'zeitAbgelaufen':
+        // Lobby: Die Hinweis-Uhr läuft beim Host (`ablauf`, danach „weiter“). Ein einzelnes Handy
+        // darf den nächsten Hinweis nicht für alle auslösen.
+        if (z.modus === 'lobby') return fehler('falscher-schritt');
         // Eintippen zu langsam: zählt wie „doch nicht“, der Spieler darf später noch raten.
         if (z.schritt === 'eingabe') {
           return erfolg({ zustand: { ...z, schritt: 'raten', eingabeVon: null } });
@@ -224,6 +227,8 @@ export const fuenfHinweise: Minispiel<FuenfHinweiseZustand, FuenfHinweiseAktion,
         if (z.schritt !== 'raten') return fehler('falscher-schritt');
         return erfolg(naechsterHinweis(z));
       case 'weiter':
+        // Lobby: Die 10 Sekunden des Hosts sind um, der nächste Hinweis kommt.
+        if (z.schritt === 'raten' && z.modus === 'lobby') return erfolg(naechsterHinweis(z));
         if (z.schritt !== 'aufloesung') return fehler('falscher-schritt');
         return erfolg({ zustand: naechstesRaetsel(z) });
       default:
@@ -261,6 +266,21 @@ export const fuenfHinweise: Minispiel<FuenfHinweiseZustand, FuenfHinweiseAktion,
     return v && z.schritt !== 'aufloesung' ? { meinVersuch: v.text } : {};
   },
 
+  /**
+   * Lobby (DECISIONS.md „Fünf Hinweise in der Lobby“): Wer noch nicht geraten hat, hat einen Zug
+   * ohne eigene Frist. Die Hinweise kommen für alle gleich vom Host (`ablauf`).
+   */
+  zug(z, spieler) {
+    if (z.modus !== 'lobby' || z.schritt !== 'raten' || !offene(z).includes(spieler)) return null;
+    return { name: `raten-${z.index}`, timerMs: null };
+  },
+
+  /** Lobby: Alle 10 Sekunden schickt der Host den nächsten Hinweis („weiter“). */
+  ablauf(z) {
+    if (z.modus !== 'lobby' || z.schritt !== 'raten') return null;
+    return { name: `hinweis-${z.index}-${z.hinweis}`, timerMs: FUENF_HINWEISE.hinweisMs };
+  },
+
   /** Lobby: Lösung und spätere Hinweise bleiben beim Host, fremde Versuche ohne Text. */
   lokal(z, spieler) {
     const r = aktuelles(z);
@@ -292,7 +312,8 @@ export const fuenfHinweise: Minispiel<FuenfHinweiseZustand, FuenfHinweiseAktion,
   zufallsAktion(z, _kontext, zufall) {
     if (z.schritt === 'aufloesung') return { typ: 'weiter' };
     const r = aktuelles(z);
-    const loesung = r?.loesung ?? 'Quatsch';
+    // Ein Handy in der Lobby kennt die Lösung nicht (leer): Dann rät es eben daneben.
+    const loesung = r?.loesung || 'Quatsch';
     if (z.schritt === 'eingabe' && z.eingabeVon) {
       const wurf = zufall.zahl();
       if (wurf < 0.1) return { typ: 'abbrechen' };
@@ -304,11 +325,14 @@ export const fuenfHinweise: Minispiel<FuenfHinweiseZustand, FuenfHinweiseAktion,
       };
     }
     const offen = offene(z);
-    const spieler = offen[zufall.ganz(Math.max(1, offen.length))];
+    // Lobby: Im Zustand eines Handys steht es selbst vorn (`lokal`), es rät nur für sich.
+    const spieler = z.modus === 'lobby' ? offen[0] : offen[zufall.ganz(Math.max(1, offen.length))];
     const wurf = zufall.zahl();
     if (!spieler || wurf < 0.3) {
-      return wurf < 0.15
-        ? { typ: 'naechsterHinweis' }
+      if (wurf < 0.15) return { typ: 'naechsterHinweis' };
+      // Zeit um: In der Lobby meldet das der Host mit „weiter“.
+      return z.modus === 'lobby'
+        ? { typ: 'weiter' }
         : { typ: 'zeitAbgelaufen', spieler: z.teilnehmer[0] ?? '' };
     }
     if (z.modus === 'einHandy') return { typ: 'stopp', spieler };

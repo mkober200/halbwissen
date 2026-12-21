@@ -68,6 +68,9 @@ function andereLoesung(wofuer: string, eintrag: MitId, seed: number): MitId {
           aliase: [],
         })),
       } as unknown as MitId;
+    case 'fuenfHinweise':
+      // Nur die Lösung: Die Hinweise sind nach und nach ohnehin öffentlich.
+      return { ...e, loesung: `${e.loesung as string} Anders`, aliase: [] } as unknown as MitId;
     case 'erfundeneWahrheit':
       return {
         ...e,
@@ -246,6 +249,7 @@ const MIT_LOESUNG = (
     'topZehn',
     'exot',
     'erfundeneWahrheit',
+    'fuenfHinweise',
   ] as SpielId[]
 ).filter((id) => MIT_LOKAL.includes(id));
 
@@ -366,6 +370,19 @@ function verfremde(id: SpielId, roh: unknown, laufend = false): unknown {
       geaendert = true;
     }
     if (geaendert) z.mischungen = z.mischungen.map((m: number[]) => [...m].reverse());
+  } else if (id === 'fuenfHinweise') {
+    // Die Hinweise, die noch nicht zu sehen sind, und alle späteren Rätsel.
+    for (let i = z.index; i < z.raetsel.length; i += 1) {
+      const ab = i === z.index ? (z.schritt === 'raten' ? z.hinweis + 1 : 5) : 0;
+      for (let h = ab; h < z.raetsel[i].hinweise.length; h += 1) {
+        z.raetsel[i].hinweise[h] = `Ein ganz anderer Hinweis ${i}-${h}`;
+        geaendert = true;
+      }
+      if (i > z.index) {
+        z.raetsel[i].loesung = 'Etwas ganz anderes';
+        z.raetsel[i].art = z.raetsel[i].art === 'ort' ? 'ding' : 'ort';
+      }
+    }
   } else if (id === 'einerMeinung') {
     // Die Fragen, die noch kommen.
     for (let i = z.index + 1; i < z.fragen.length; i += 1) {
@@ -386,6 +403,7 @@ const MIT_ERZEUGTEM = (
     'umrisseFlaggen',
     'erfundeneWahrheit',
     'einerMeinung',
+    'fuenfHinweise',
   ] as SpielId[]
 ).filter((id) => MIT_LOKAL.includes(id));
 

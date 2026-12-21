@@ -213,4 +213,72 @@ describe('Fünf Hinweise in der Lobby', () => {
     expect(fuerA).toContain('"text":"Goethe"');
     expect(fuerA).not.toContain('Wolfgang');
   });
+
+  it('gibt jedem Offenen einen Zug ohne eigene Frist, der über alle Hinweise gleich heißt', () => {
+    let z = neu('lobby');
+    for (const id of ids) {
+      expect(fuenfHinweise.zug!(z, id)).toEqual({ name: 'raten-0', timerMs: null });
+    }
+    z = tu(z, { typ: 'weiter' }).zustand;
+    expect(fuenfHinweise.zug!(z, a)).toEqual({ name: 'raten-0', timerMs: null });
+    z = tu(z, { typ: 'raten', spieler: a, text: 'Schiller' }).zustand;
+    expect(fuenfHinweise.zug!(z, a)).toBeNull();
+    expect(fuenfHinweise.zug!(z, b)).not.toBeNull();
+  });
+
+  it('zählt die Hinweise beim Host: Countdown für alle, danach „weiter“', () => {
+    let z = neu('lobby');
+    expect(fuenfHinweise.ablauf!(z)).toEqual({
+      name: 'hinweis-0-0',
+      timerMs: FUENF_HINWEISE.hinweisMs,
+    });
+    z = tu(z, { typ: 'weiter' }).zustand;
+    expect(ansicht(z).hinweise).toHaveLength(2);
+    expect(fuenfHinweise.ablauf!(z)?.name).toBe('hinweis-0-1');
+    // Richtig nach dem zweiten Hinweis: +80.
+    const r = tu(z, { typ: 'raten', spieler: b, text: 'Goethe' });
+    expect(ansicht(r.zustand).geraten).toEqual({ [b]: 'richtig' });
+    z = r.zustand;
+    for (let i = 0; i < 3; i += 1) z = tu(z, { typ: 'weiter' }).zustand;
+    expect(ansicht(z).hinweise).toHaveLength(5);
+    // Nach dem fünften Hinweis löst „weiter“ auf.
+    const aus = tu(z, { typ: 'weiter' });
+    expect(aus.zustand.schritt).toBe('aufloesung');
+    expect(aus.chips).toEqual({ [b]: 80 });
+    expect(fuenfHinweise.ablauf!(aus.zustand)).toBeNull();
+    expect(fuenfHinweise.zug!(aus.zustand, a)).toBeNull();
+  });
+
+  it('lässt kein Handy mit „Zeit abgelaufen“ den nächsten Hinweis für alle auslösen', () => {
+    const z = neu('lobby');
+    expect(versuch(z, { typ: 'zeitAbgelaufen', spieler: a })).toEqual({
+      ok: false,
+      grund: 'falscher-schritt',
+    });
+  });
+
+  it('am einen Handy gibt es keinen Countdown beim Host und keinen Zug', () => {
+    const z = neu();
+    expect(fuenfHinweise.ablauf!(z)).toBeNull();
+    expect(fuenfHinweise.zug!(z, a)).toBeNull();
+    expect(versuch(z, { typ: 'weiter' }).ok).toBe(false);
+  });
+
+  it('rät als Bot am eigenen Handy nur für sich, auch ohne Lösung', () => {
+    const z = neu('lobby');
+    const lokal = fuenfHinweise.lokal!(z, c);
+    for (let seed = 1; seed <= 30; seed += 1) {
+      const aktion = fuenfHinweise.zufallsAktion(lokal, k, new Zufall(seed)) as {
+        typ: string;
+        spieler?: string;
+        text?: string;
+      };
+      if (aktion.typ === 'raten') {
+        expect(aktion.spieler).toBe(c);
+        expect(aktion.text).toBe('Quatsch');
+      } else {
+        expect(['weiter', 'naechsterHinweis']).toContain(aktion.typ);
+      }
+    }
+  });
 });

@@ -7,6 +7,7 @@ import type { SpielId } from '@/engine/typen';
 import { BuchstabensalatRunde } from '@/games/buchstabensalat/ui/BuchstabensalatRunde';
 import { ChipturmRunde } from '@/games/chipturm/ui/ChipturmRunde';
 import { EinerMeinungRunde } from '@/games/einerMeinung/ui/EinerMeinungRunde';
+import { FuenfHinweiseRunde } from '@/games/fuenfHinweise/ui/FuenfHinweiseRunde';
 import { EmojiRaetselRunde } from '@/games/emojiRaetsel/ui/EmojiRaetselRunde';
 import { ErfundeneWahrheitRunde } from '@/games/erfundeneWahrheit/ui/ErfundeneWahrheitRunde';
 import { ExotRunde } from '@/games/exot/ui/ExotRunde';
@@ -27,6 +28,7 @@ import { ZeitstrahlRunde } from '@/games/zeitstrahl/ui/ZeitstrahlRunde';
 import type { LobbyEintrag } from './LobbySpiel';
 import { EinerMeinungWartet } from './spiele/EinerMeinungWartet';
 import { EmojiWartet } from './spiele/EmojiWartet';
+import { FuenfHinweiseWartet } from './spiele/FuenfHinweiseWartet';
 import { ErfundenWartet } from './spiele/ErfundenWartet';
 import { ExotWartet } from './spiele/ExotWartet';
 import { ReaktionWartet } from './spiele/ReaktionWartet';
@@ -60,4 +62,5 @@ export const LOBBY_RUNDEN: Partial<Record<SpielId, LobbyEintrag>> = {
   exot: eintrag(ExotRunde, { Wartet: ExotWartet }),
   erfundeneWahrheit: eintrag(ErfundeneWahrheitRunde, { Wartet: ErfundenWartet }),
   einerMeinung: eintrag(EinerMeinungRunde, { Wartet: EinerMeinungWartet }),
+  fuenfHinweise: eintrag(FuenfHinweiseRunde, { Wartet: FuenfHinweiseWartet }),
 };

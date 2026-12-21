@@ -18,6 +18,13 @@ import {
 } from '@/games/einerMeinung/logic';
 import { EinerMeinungRunde } from '@/games/einerMeinung/ui/EinerMeinungRunde';
 import type { EmojiRaetsel } from '@/games/emojiRaetsel/inhalt';
+import type { Raetsel } from '@/games/fuenfHinweise/inhalt';
+import {
+  ansicht as hinweisAnsicht,
+  fuenfHinweise,
+  type FuenfHinweiseZustand,
+} from '@/games/fuenfHinweise/logic';
+import { FuenfHinweiseRunde } from '@/games/fuenfHinweise/ui/FuenfHinweiseRunde';
 import { emojiRaetsel, type EmojiRaetselZustand } from '@/games/emojiRaetsel/logic';
 import { EmojiRaetselRunde } from '@/games/emojiRaetsel/ui/EmojiRaetselRunde';
 import type { Begriff } from '@/games/erfundeneWahrheit/inhalt';
@@ -48,6 +55,7 @@ import { WeiterKontext } from '@/partie/ui/WeiterKontext';
 
 import { EinerMeinungWartet } from './spiele/EinerMeinungWartet';
 import { EmojiWartet } from './spiele/EmojiWartet';
+import { FuenfHinweiseWartet } from './spiele/FuenfHinweiseWartet';
 import { ErfundenWartet } from './spiele/ErfundenWartet';
 import { ExotWartet } from './spiele/ExotWartet';
 import { TopZehnWartet } from './spiele/TopZehnWartet';
@@ -915,5 +923,90 @@ describe('Einer Meinung auf dem eigenen Handy (DECISIONS.md „Einer Meinung in 
     await vor(2_000);
     expect(screen.getByTestId('aufloesung')).toBeOnTheScreen();
     expect(screen.getAllByText(/mit 1 anderen/)).toHaveLength(4);
+  });
+});
+
+describe('Fünf Hinweise auf dem eigenen Handy (DECISIONS.md „Fünf Hinweise in der Lobby“)', () => {
+  const RAETSEL: Raetsel = {
+    id: 'fh-000001',
+    art: 'ort',
+    loesung: 'Paris',
+    aliase: [],
+    hinweise: ['Ort eins', 'Ort zwei', 'Ort drei', 'Ort vier', 'Ort fünf'],
+  };
+  const start = () => fuenfHinweise.start(START, [RAETSEL, RAETSEL], new Zufall(1));
+  const tu = (z: FuenfHinweiseZustand, aktion: Parameters<typeof fuenfHinweise.reduce>[1]) => {
+    const neu = fuenfHinweise.reduce(z, aktion, KONTEXT);
+    if (!neu.ok) throw new Error(neu.grund);
+    return neu.wert.zustand;
+  };
+
+  it('lässt jeden am eigenen Handy raten; ein neuer Hinweis löscht den Text nicht', async () => {
+    let z = start();
+    const { senden, neu } = await zeige(FuenfHinweiseRunde, fuenfHinweise.lokal!(z, 'b'), 'b');
+    expect(screen.queryByTestId('fh-stopp')).toBeNull();
+    expect(screen.queryByTestId('fh-naechster')).toBeNull();
+    expect(screen.getByTestId('fh-hinweis-0')).toHaveTextContent('Ort eins');
+    expect(screen.queryByTestId('fh-hinweis-1')).toBeNull();
+    await fireEvent.changeText(screen.getByTestId('fh-eingabe'), 'Pari');
+    // Der Host schickt den nächsten Hinweis, während man tippt.
+    z = tu(z, { typ: 'weiter' });
+    await neu(fuenfHinweise.lokal!(z, 'b'));
+    expect(screen.getByTestId('fh-hinweis-1')).toHaveTextContent('Ort zwei');
+    expect(screen.getByTestId('fh-eingabe').props.value).toBe('Pari');
+    expect(screen.getByTestId('fh-jetzt')).toHaveTextContent(/\+80/);
+    await fireEvent.changeText(screen.getByTestId('fh-eingabe'), 'Paris');
+    await fireEvent(screen.getByTestId('fh-raten'), 'pressIn');
+    expect(senden).toHaveBeenCalledWith({ typ: 'raten', spieler: 'b', text: 'Paris' });
+  });
+
+  it('meldet beim Ablauf der Uhr nichts: Den nächsten Hinweis schickt der Host', async () => {
+    const z = start();
+    const { senden } = await zeige(FuenfHinweiseRunde, fuenfHinweise.lokal!(z, 'b'), 'b');
+    await vor(12_000);
+    expect(senden).not.toHaveBeenCalled();
+  });
+
+  it('zeigt nach dem Raten die weiteren Hinweise und das eigene Ergebnis, nie fremde Texte', async () => {
+    let z = start();
+    z = tu(z, { typ: 'raten', spieler: 'a', text: 'Paris' });
+    z = tu(z, { typ: 'raten', spieler: 'b', text: 'Lyon' });
+    z = tu(z, { typ: 'weiter' });
+    const wartet = (ich: string) =>
+      render(
+        <FuenfHinweiseWartet
+          ansicht={hinweisAnsicht(z)}
+          zustand={null}
+          ich={ich}
+          spieler={SPIELER}
+        />,
+      );
+    await wartet('a');
+    expect(screen.getByTestId('fh-hinweis-1')).toHaveTextContent('Ort zwei');
+    expect(screen.getByTestId('fh-eigenes')).toHaveTextContent('Richtig! Warte auf die anderen.');
+    expect(screen.queryByText(/Paris/)).toBeNull();
+    expect(screen.getByTestId('fh-timer')).toBeOnTheScreen();
+    await screen.unmount();
+    await wartet('b');
+    expect(screen.getByTestId('fh-eigenes')).toHaveTextContent(/Leider daneben/);
+    expect(screen.queryByText(/Lyon/)).toBeNull();
+    await screen.unmount();
+    // Zuschauer sehen die Hinweise und dass die anderen raten.
+    await wartet('x');
+    expect(screen.getByTestId('fh-hinweis-0')).toBeOnTheScreen();
+    expect(screen.getByTestId('fh-eigenes')).toHaveTextContent('Die anderen raten.');
+  });
+
+  it('zeigt in der Auflösung allen die Lösung und die Tipps', async () => {
+    let z = start();
+    z = tu(z, { typ: 'raten', spieler: 'a', text: 'Paris' });
+    z = tu(z, { typ: 'raten', spieler: 'b', text: 'Lyon' });
+    z = tu(z, { typ: 'raten', spieler: 'c', text: 'Paris' });
+    z = tu(z, { typ: 'raten', spieler: 'd', text: 'Rom' });
+    expect(z.schritt).toBe('aufloesung');
+    await zeige(FuenfHinweiseRunde, fuenfHinweise.lokal!(z, null), 'b');
+    await vor(2_000);
+    expect(screen.getByTestId('fh-loesung')).toHaveTextContent('Paris');
+    expect(screen.getByText(/„Lyon“/)).toBeOnTheScreen();
   });
 });

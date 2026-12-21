@@ -1963,3 +1963,14 @@ Format pro Eintrag:
   - **Sicherheit:** Ergeben die Posten nicht genau die Chips der Zeile (etwa bei einem alten Spielstand), zeigt das Fenster nur die Angaben und die Summe. Die Bot-Simulation prüft bei jeder Chip-Änderung, dass die Posten genau aufgehen und in der Lobby auf allen Handys gleich sind.
   - **Anleitung und Einführung** nennen die Posten.
 - **Begründung:** Wunsch des Nutzers vom 21.12.2026 („ja, damit man es auch versteht und nachvollziehen kann“). Die Spiele liefern die Posten in ihrer Wertung mit (`posten` in `src/engine/posten.ts`, Methode `posten` jeder Rundenlogik); die Chip-Werte selbst ändern sich nicht.
+
+## 2026-12-21 · Fünf Hinweise in der Lobby
+
+- **Betrifft:** ergänzt „Fünf Hinweise: Ablauf und Sonderfälle“ und „Lobby: alle Spiele auf dem eigenen Handy“
+- **Entscheidung:** Fünf Hinweise wird auch in der Lobby ausgelost.
+  - **Raten:** Jeder hat am eigenen Handy ein Eingabefeld (Tastatur geht sofort auf) und rät einmal pro Rätsel. Es gibt keine eigene Frist: Man darf raten, solange Hinweise kommen. Kommt ein neuer Hinweis, bleibt der angefangene Text stehen. Es zählt der Hinweis, der beim Host zu sehen ist, wenn der Tipp ankommt.
+  - **Hinweise:** Die 10 Sekunden pro Hinweis laufen beim Host, für alle gleich. Kein anderes Handy kann einen Hinweis vorziehen; „Nächster Hinweis“ gibt es nur am einen Handy.
+  - **Nach dem Raten:** Man sieht die weiteren Hinweise mit der Uhr und ob man richtig lag, dazu wer noch rät. Was die anderen getippt haben und die Lösung stehen erst in der Auflösung.
+  - **Geheim:** Lösung, spätere Hinweise und spätere Rätsel bleiben beim Host, fremde Tipps gehen ohne Text raus.
+  - Rätsel, Chips und Auflösung wie am einen Handy (2 Rätsel, +100 bis +20, falsch −20).
+- **Begründung:** Der Nutzer will alle neuen Spiele sofort in der Lobby (20.12.2026). Eine Frist pro Spieler würde den nächsten Hinweis mehrfach auslösen; darum zählt nur die Uhr des Hosts.

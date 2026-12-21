@@ -57,7 +57,10 @@ export function FuenfHinweiseRunde(props: Props) {
       </Reihum>
     );
   }
-  if (z.schritt === 'raten') return <Raten key={schritt.name} {...props} />;
+  // Lobby: Kommt ein Hinweis dazu, bleibt das Eingabefeld samt Text stehen.
+  if (z.schritt === 'raten') {
+    return <Raten key={z.modus === 'lobby' ? `raten-${z.index}` : schritt.name} {...props} />;
+  }
   if (z.schritt === 'aufloesung') {
     return (
       <Spannung key={schritt.name}>
@@ -70,10 +73,23 @@ export function FuenfHinweiseRunde(props: Props) {
 
 /** Kopf mit Nummer, Art und Uhr, darunter die Hinweise bis jetzt; der neueste hervorgehoben. */
 function Hinweise({ zustand: z, rechts }: Pick<Props, 'zustand'> & { rechts?: React.ReactNode }) {
+  return <HinweisListe offen={ansicht(z)} rechts={rechts} />;
+}
+
+/**
+ * Die Hinweise aus dem öffentlichen Stand. Auch für die Lobby, solange man auf die anderen
+ * wartet (`FuenfHinweiseWartet`).
+ */
+export function HinweisListe({
+  offen,
+  rechts,
+}: {
+  offen: ReturnType<typeof ansicht>;
+  rechts?: React.ReactNode;
+}) {
   const { t } = useTranslation();
   const { farben } = useTheme();
   const band = useBandFarbe();
-  const offen = ansicht(z);
   return (
     <>
       <BandBlock luft>
@@ -91,7 +107,7 @@ function Hinweise({ zustand: z, rechts }: Pick<Props, 'zustand'> & { rechts?: Re
       </BandBlock>
       <View style={styles.liste} testID="fh-hinweise">
         {offen.hinweise.map((h, i) => {
-          const neu = i === offen.hinweise.length - 1 && z.schritt !== 'aufloesung';
+          const neu = i === offen.hinweise.length - 1 && offen.schritt !== 'aufloesung';
           return (
             <View
               key={i}
@@ -165,6 +181,7 @@ function Raten(props: Props) {
           <Feld
             onRaten={(text) => senden({ typ: 'raten', spieler: ich, text })}
             pausiert={pausiert}
+            autoFocus
           />
         ) : (
           <Schrift art="textFett" mittig testID="fh-gewartet">
