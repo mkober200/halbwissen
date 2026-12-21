@@ -57,5 +57,6 @@ export function ZuschauerEnde({ host, onZumStart }: { host: string; onZumStart: 
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.s },
+  // Der Satz steht mit gleichem Abstand zwischen „Zum Start“ und „Weiter zuschauen“.
+  block: { gap: abstand.m, marginTop: abstand.m },
 });
