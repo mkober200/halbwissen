@@ -55,6 +55,11 @@ export type SchaetzWetteZustand = {
   schaetzungen: Record<SpielerId, number | null>;
   wetten: Record<SpielerId, Wette | null>;
   ergebnisse: FragenErgebnis[];
+  /**
+   * Wer in dieser Runde schon gesetzt hat (DECISIONS.md „Schätz & Wette: nur einmal setzen“).
+   * Fehlt bei alten Ständen, dann gilt: noch niemand.
+   */
+  hatGesetzt?: SpielerId[];
   /** Joker „Antwort klauen“ (SPEC 8): Dieb → Gegner, gilt für jede Frage der Runde. */
   klauen?: Record<SpielerId, SpielerId>;
 };
@@ -76,9 +81,25 @@ function offen(z: SchaetzWetteZustand): SpielerId[] {
   return offeneSpieler(z.teilnehmer, z.schaetzungen);
 }
 
-/** Muss dieser Spieler gerade wetten (noch keine Wette, also auch keine Schätzung)? */
+/**
+ * Muss dieser Spieler gerade wetten (noch keine Wette, also auch keine Schätzung)? Pro Runde
+ * setzt jeder höchstens einmal: Wer bei einer früheren Frage gesetzt hat, schätzt nur noch.
+ */
 export function wettetGerade(z: SchaetzWetteZustand, id: SpielerId): boolean {
-  return z.schritt === 'schaetzen' && !(id in z.wetten);
+  return z.schritt === 'schaetzen' && !(id in z.wetten) && !(z.hatGesetzt ?? []).includes(id);
+}
+
+/** Wer nach dieser Frage schon gesetzt hat: die bisherigen und alle mit Einsatz jetzt. */
+function nachDerFrage(z: SchaetzWetteZustand): SpielerId[] {
+  const jetzt = Object.entries(z.wetten)
+    .filter(([, w]) => w && w.einsatz > 0)
+    .map(([id]) => id);
+  return [...new Set([...(z.hatGesetzt ?? []), ...jetzt])];
+}
+
+/** Darf dieser Spieler bei einer späteren Frage noch setzen? (Hinweis in der Eingabe) */
+export function nochEineFrage(z: SchaetzWetteZustand): boolean {
+  return z.index < z.fragen.length - 1;
 }
 
 function nachEingabe(z: SchaetzWetteZustand): Schrittergebnis<SchaetzWetteZustand> {
@@ -245,7 +266,14 @@ export const schaetzWette: Minispiel<SchaetzWetteZustand, SchaetzWetteAktion, Sc
         const naechste = z.index + 1;
         if (naechste >= z.fragen.length) return erfolg({ zustand: { ...z, schritt: 'fertig' } });
         return erfolg({
-          zustand: { ...z, index: naechste, schritt: 'schaetzen', schaetzungen: {}, wetten: {} },
+          zustand: {
+            ...z,
+            index: naechste,
+            schritt: 'schaetzen',
+            schaetzungen: {},
+            wetten: {},
+            hatGesetzt: nachDerFrage(z),
+          },
         });
       }
       default:
@@ -263,6 +291,7 @@ export const schaetzWette: Minispiel<SchaetzWetteZustand, SchaetzWetteAktion, Sc
       teilnehmer,
       schaetzungen: ohne(z.schaetzungen),
       wetten: ohne(z.wetten),
+      ...(z.hatGesetzt ? { hatGesetzt: z.hatGesetzt.filter((id) => id !== spieler) } : {}),
     };
     return z.schritt === 'schaetzen' ? nachEingabe(neu) : { zustand: neu };
   },

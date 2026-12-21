@@ -24,6 +24,7 @@ import {
   schaetzWette,
   type SchaetzWetteAktion,
   type SchaetzWetteZustand,
+  nochEineFrage,
   wettetGerade,
 } from '../logic';
 import { einheitHinweis, SchaetzEingabe } from './SchaetzEingabe';
@@ -75,6 +76,7 @@ export function SchaetzWetteRunde(props: Props) {
             spieler={z.teilnehmer.map((id) => spielerMitId(spieler, id))}
             chips={spielerMitId(spieler, am).chips}
             frage={t('schaetzWette.wetteFrage')}
+            {...(nochEineFrage(z) ? { einsatzFrage: t('schaetzWette.einsatzEinmal') } : {})}
             onAbgeben={(wette) => senden({ typ: 'wette', spieler: am, ...wette })}
           />
         ) : (

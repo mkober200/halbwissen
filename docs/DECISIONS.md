@@ -1514,3 +1514,33 @@ Format pro Eintrag:
     - 1. Das Handy liegt in der Mitte: ein Umriss oder eine Flagge erscheint. 2. Wer es weiß, ruft das Land laut. Jeder darf pro Bild einmal rufen. 3. Auflösen tippen und antippen, wer zuerst richtig gerufen hat. 8 Bilder, es wird schwerer.
     - Chips: +75 pro Treffer.
 - **Begründung:** Wunsch des Nutzers, die fehlenden Spiele zu bauen. Die SPEC legt Ablauf, Chips und die Geodaten fest; offen waren die Datenquellen, welche Länder dabei sind und die Zeit fürs Antippen.
+
+## 2026-12-21 · Schätz & Wette: nur einmal pro Runde setzen
+
+- **Betrifft:** SPEC 6.1, DECISIONS „Siegerwette: erst setzen, dann die eigene Aufgabe“, „Spielkarten mit Siegerwette“, „Chips nach Platz: nach Spielerzahl“ (Spielkarte)
+- **Entscheidung:**
+  - Bei Schätz & Wette setzt jeder pro Runde höchstens einmal. Bei jeder Frage kommt die Wette nur noch für die, die in dieser Runde noch nicht gesetzt haben. Wer „Ohne Wette weiter“ tippt oder 0 Chips wählt, kann bei der nächsten Frage setzen. Wer gesetzt hat, gibt bei den weiteren Fragen nur noch seine Zahl ein.
+  - Die Wette gilt für die Frage, bei der sie abgegeben wurde (wie bisher: doppelt oder nichts auf den Besten dieser Frage).
+  - Vor der letzten Frage steht über dem Regler: „Wie viel setzt du? Nur einmal pro Runde, sonst bei der nächsten Frage.“
+  - Neues Feld `hatGesetzt` im Zustand; fehlt es bei alten Ständen, hat noch niemand gesetzt.
+  - Spielkarte „Schätz & Wette“:
+    - Prinzip: Wette, wer am nächsten dran ist, und schätz dann selbst.
+    - 1. Frage lesen. Einmal pro Runde Chips auf den Besten setzen, bei welcher Frage, entscheidest du. 2. Deine Zahl geheim eingeben. 3. Auflösung: Wer war am nächsten dran?
+    - Chips: Beste Schätzung +150. Wetten: richtig doppelt, falsch weg.
+  - Die Anleitung hat dafür den neuen Abschnitt „Besondere Regeln“.
+- **Begründung:** Wunsch des Nutzers (21.12.2026): Man soll nicht bei jeder Frage auf jemanden setzen müssen, weil das schnell teuer wird. Jeder entscheidet selbst, bei welcher Frage er setzt.
+
+## 2026-12-21 · Summen: bekannte Songs, neue Vorschläge, fast richtig
+
+- **Betrifft:** SPEC 6.18, DECISIONS „Summen: Ablauf und Sonderfälle“
+- **Entscheidung:**
+  - Nur bekannte Songs: Die 72 Songs mit Bekanntheit 3 wurden geprüft. 26 sehr bekannte (z. B. Purple Rain, Respect, Smooth Criminal, Hochzeitsmarsch) zählen jetzt als Bekanntheit 2, die übrigen 46 sind gestrichen. Es bleiben 174 Songs; das Schema erlaubt nur noch Bekanntheit 1 und 2.
+  - „Neue Vorschläge“ geht bis zu 5-mal pro Summer (`SUMMEN.neueMax`), der Knopf zeigt, wie oft noch. Dafür bekommt jeder Summer bis zu 12 Songs; die Songs werden reihum verteilt, damit bei wenig Inhalt jeder Summer wenigstens erste Vorschläge hat.
+  - Fast richtig: Hat jemand den Titel nur fast richtig gerufen (z. B. „Break Free“ statt „I Want to Break Free“), tippt der Summer den Rater an und dann „Nur fast richtig: halbe Chips“. Rater und Summer bekommen je +50 statt +100. Die Auflösung zeigt „fast erraten (halbe Chips)“.
+  - Ausschnitte echter Aufnahmen gibt es nicht, weil dafür Musiklizenzen nötig wären.
+  - Spielkarte „Summen“:
+    - Prinzip: Summ den Song, die anderen raten.
+    - 1. Der Summer sieht geheim 2 bekannte Songs und wählt einen. Bis zu 5-mal neue Vorschläge. 2. 20 Sekunden summen, keine Worte. 3. Wer den Titel errät, ruft ihn. Fast richtig (z. B. „Break Free“) zählt halb. Bis zu 3 Summer.
+    - Chips: Erster richtiger Rater +100, Summer +100, wenn erraten. Fast richtig: je +50.
+  - Die Anleitung erklärt das im Abschnitt „Besondere Regeln“.
+- **Begründung:** Wunsch des Nutzers (21.12.2026): nur bekannte Songs, mehr neue Vorschläge, und fast richtige Titel sollen halb zählen.

@@ -183,7 +183,7 @@
     "schaetzWette": {
       "name": "Schätz & Wette",
       "prinzip": "Wette, wer am nächsten dran ist, und schätz dann selbst.",
-      "schritt1": "Frage lesen, Chips auf den Besten setzen.",
+      "schritt1": "Frage lesen. Einmal pro Runde Chips auf den Besten setzen, bei welcher Frage, entscheidest du.",
       "schritt2": "Deine Zahl geheim eingeben.",
       "schritt3": "Auflösung: Wer war am nächsten dran?",
       "chips": "Beste Schätzung +150. Wetten: richtig doppelt, falsch weg."
@@ -311,10 +311,10 @@
     "summen": {
       "name": "Summen",
       "prinzip": "Summ den Song, die anderen raten.",
-      "schritt1": "Der Summer sieht geheim 2 Songs und wählt einen, den er kennt.",
+      "schritt1": "Der Summer sieht geheim 2 bekannte Songs und wählt einen. Bis zu 5-mal neue Vorschläge.",
       "schritt2": "20 Sekunden summen, keine Worte.",
-      "schritt3": "Wer den Titel errät, ruft ihn. Bis zu 3 Summer nacheinander.",
-      "chips": "Erster richtiger Rater +100, Summer +100, wenn erraten."
+      "schritt3": "Wer den Titel errät, ruft ihn. Fast richtig (z. B. „Break Free“) zählt halb. Bis zu 3 Summer.",
+      "chips": "Erster richtiger Rater +100, Summer +100, wenn erraten. Fast richtig: je +50."
     },
     "emojiRaetsel": {
       "name": "Emoji-Rätsel",
@@ -482,6 +482,11 @@
       "p1": "Jeder bekommt zu Beginn eine Joker-Karte: Zeit halbieren (ein Gegner hat zum Antworten nur die halbe Zeit, nur bei Schätz & Wette, Fachgebiet und Höher oder tiefer), Antwort klauen (du übernimmst die Antwort eines Gegners, nur bei Schätz & Wette und Fachgebiet), Doppelter Einsatz (deine Gewinne der Runde zählen doppelt, Verluste nur einfach) oder Veto (das angesagte Spiel wird gegen ein zufällig gelostes getauscht, immer außer im Finale).",
       "p2": "Du setzt ihn vor einer Runde ein: Auf der Spielkarte oder im Banner auf „Joker einsetzen“ tippen. Einmal pro Partie. Im Finale gibt es keine Joker."
     },
+    "sonderregeln": {
+      "titel": "Besondere Regeln",
+      "p1": "Schätz & Wette: Pro Runde setzt du nur einmal. Bei welcher Frage, entscheidest du selbst. Wer bei der ersten Frage ohne Wette weitergeht, kann bei der nächsten setzen.",
+      "p2": "Summen: Der Summer sieht 2 bekannte Songs und darf bis zu 5-mal neue Vorschläge holen. Ruft jemand den Titel nur fast richtig, zum Beispiel „Break Free“ statt „I Want to Break Free“, bekommen Rater und Summer nur die Hälfte: je 50 statt 100 Chips."
+    },
     "finale": {
       "titel": "Finale: Alles auf eine Karte",
       "p1": "Die letzte Runde. Setz geheim so viele Chips, wie du willst, auf eine letzte Frage.",
@@ -570,7 +575,8 @@
     "ohneSchaetzung": "Ohne Schätzung: {{namen}}",
     "richtig": "Richtig ist",
     "wetteFrage": "Wer ist am nächsten dran?",
-    "alleSchaetzungen": "Alle Schätzungen, die beste zuerst:"
+    "alleSchaetzungen": "Alle Schätzungen, die beste zuerst:",
+    "einsatzEinmal": "Wie viel setzt du? Nur einmal pro Runde, sonst bei der nächsten Frage."
   },
   "werVonUns": {
     "stimme": "Deine Stimme: Wer passt am besten?",
@@ -1032,7 +1038,7 @@
     "waehlen": "Such dir einen Song aus, den du summen kannst.",
     "waehlenText": "Die anderen dürfen nicht hinschauen. Danach hast du 20 Sekunden zum Summen.",
     "vorschlagA11y": "{{titel}} von {{interpret}}",
-    "neue": "Neue Vorschläge",
+    "neue": "Neue Vorschläge (noch {{anzahl}})",
     "summ": "Summ! Keine Worte, kein Text.",
     "werFrage": "Wer hat es zuerst erraten?",
     "zeitUm": "Zeit um! Hat es jemand erraten?",
@@ -1044,7 +1050,10 @@
     "erraten": "erraten von {{name}}",
     "nichtErraten": "nicht erraten",
     "geraten": "hat „{{titel}}“ erraten",
-    "nichtGesummt": "hat nicht gesummt"
+    "nichtGesummt": "hat nicht gesummt",
+    "fastRichtig": "Nur fast richtig: halbe Chips",
+    "halbErraten": "fast erraten von {{name}} (halbe Chips)",
+    "halbGeraten": "hat „{{titel}}“ fast erraten (halbe Chips)"
   },
   "emojiRaetsel": {
     "raetselVon": "Rätsel {{nummer}} von {{anzahl}}",

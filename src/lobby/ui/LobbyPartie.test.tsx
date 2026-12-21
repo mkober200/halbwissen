@@ -108,7 +108,8 @@ describe('Musik auf dem eigenen Handy', () => {
 
 describe('Schätz & Wette auf dem eigenen Handy', () => {
   const lage = async (teil: 'wette' | 'schaetzung' | null) => {
-    const sichten = await sammleSichten('gast', 3);
+    // Bei Seed 3 ist „ich“ seit den neuen Inhalten zuletzt dran; Seed 2 zeigt alle Lagen.
+    const sichten = await sammleSichten('gast', 2);
     const sicht = sichten.find(
       (s) =>
         s.partie?.runde?.id === 'schaetzWette' &&

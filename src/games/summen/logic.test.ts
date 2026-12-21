@@ -11,7 +11,7 @@ const lied = (n: number): Song => ({
   titel: `Lied ${n}`,
   interpret: `Band ${n}`,
 });
-const inhalte = Array.from({ length: 20 }, (_, i) => lied(i + 1));
+const inhalte = Array.from({ length: 40 }, (_, i) => lied(i + 1));
 const neu = (anzahl = 4, songs = inhalte) => {
   const leute = spielerListe(anzahl);
   return summen.start({ spieler: leute, modus: 'einHandy' }, songs, new Zufall(1));
@@ -29,11 +29,11 @@ function auftritt(z: SummenZustand, rater: string | null) {
 const anderer = (z: SummenZustand) => z.teilnehmer.find((id) => id !== dran(z))!;
 
 describe('Summen (SPEC 6.18)', () => {
-  it('hat bis zu 3 Summer mit je 2 Vorschlägen und 2 Ersatz-Vorschlägen', () => {
+  it('hat bis zu 3 Summer mit je 2 Vorschlägen und 5-mal 2 Ersatz-Vorschlägen', () => {
     const z = neu(5);
     expect(z.summer).toHaveLength(SUMMEN.summerMax);
     expect(new Set(z.summer).size).toBe(3);
-    for (const id of z.summer) expect(z.songs[id]).toHaveLength(4);
+    for (const id of z.summer) expect(z.songs[id]).toHaveLength(12);
     const alle = z.summer.flatMap((id) => z.songs[id]!.map((s) => s.id));
     expect(new Set(alle).size).toBe(alle.length);
     expect(summen.schritt(z)).toEqual({
@@ -42,16 +42,22 @@ describe('Summen (SPEC 6.18)', () => {
       geheim: true,
       timerMs: SUMMEN.waehlenMs,
     });
-    expect(summen.inhaltsbedarf(5, 'einHandy')).toBe(12);
-    expect(summen.inhaltsbedarf(3, 'einHandy')).toBe(12);
+    expect(summen.inhaltsbedarf(5, 'einHandy')).toBe(36);
+    expect(summen.inhaltsbedarf(3, 'einHandy')).toBe(36);
   });
 
-  it('erlaubt neue Vorschläge genau einmal', () => {
+  it('erlaubt neue Vorschläge bis zu 5-mal, jedes Mal andere', () => {
     let z = neu();
-    const erste = vorschlaege(z);
-    z = tu(z, { typ: 'neueVorschlaege', spieler: dran(z) }).zustand;
-    expect(vorschlaege(z)).not.toEqual(erste);
-    expect(vorschlaege(z)).toHaveLength(2);
+    const gesehen = new Set(vorschlaege(z).map((s) => s.id));
+    for (let i = 0; i < SUMMEN.neueMax; i += 1) {
+      expect(neueMoeglich(z)).toBe(true);
+      z = tu(z, { typ: 'neueVorschlaege', spieler: dran(z) }).zustand;
+      expect(vorschlaege(z)).toHaveLength(2);
+      for (const s of vorschlaege(z)) {
+        expect(gesehen.has(s.id)).toBe(false);
+        gesehen.add(s.id);
+      }
+    }
     expect(neueMoeglich(z)).toBe(false);
     expect(versuch(z, { typ: 'neueVorschlaege', spieler: dran(z) })).toEqual({
       ok: false,
@@ -84,6 +90,18 @@ describe('Summen (SPEC 6.18)', () => {
     expect(ende.chips).toEqual(erwartet);
     expect(ende.chips?.[b!] ?? 0).toBe(raterA === b || raterC === b ? 100 : 0);
     expect(summen.statistik(ende.zustand)[raterA]?.skillSiege).toBeGreaterThan(0);
+  });
+
+  it('gibt bei „fast richtig“ Rater und Summer je die Hälfte', () => {
+    let z = neu(4);
+    const summer = dran(z);
+    const rater = anderer(z);
+    z = tu(z, { typ: 'waehle', spieler: summer, wahl: 0 }).zustand;
+    z = tu(z, { typ: 'erraten', spieler: summer, rater, halb: true }).zustand;
+    expect(z.auftritte[0]?.halb).toBe(true);
+    z = auftritt(z, null).zustand;
+    const ende = auftritt(z, null);
+    expect(ende.chips).toEqual({ [rater]: SUMMEN.rater / 2, [summer]: SUMMEN.summer / 2 });
   });
 
   it('lässt den Summer nicht sich selbst wählen und Erraten schon beim Summen zu', () => {
@@ -141,7 +159,7 @@ describe('Summen (SPEC 6.18)', () => {
   });
 
   it('kommt mit wenig Inhalt aus: nur wer einen Song hat, summt', () => {
-    const z = neu(4, inhalte.slice(0, 5));
+    const z = neu(4, inhalte.slice(0, 2));
     expect(z.summer).toHaveLength(2);
     expect(neu(4, []).schritt).toBe('aufloesung');
   });

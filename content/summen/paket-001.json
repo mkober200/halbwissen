@@ -1,50 +1,5 @@
 [
   {
-    "id": "sm-000001",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Schuld war nur der Bossa Nova",
-    "titel": "Schuld war nur der Bossa Nova",
-    "interpret": "Manuela",
-    "jahrzehnt": 1960,
-    "bekanntheit": 3
-  },
-  {
-    "id": "sm-000002",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Anti-Hero",
-    "titel": "Anti-Hero",
-    "interpret": "Taylor Swift",
-    "jahrzehnt": 2020,
-    "bekanntheit": 3
-  },
-  {
-    "id": "sm-000003",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Theo, wir fahr'n nach Lodz",
-    "titel": "Theo, wir fahr'n nach Lodz",
-    "interpret": "Vicky Leandros",
-    "jahrzehnt": 1970,
-    "bekanntheit": 3
-  },
-  {
     "id": "sm-000004",
     "spiel": "summen",
     "kategorie": "Musik",
@@ -72,7 +27,7 @@
     "titel": "Happy Xmas (War Is Over)",
     "interpret": "John Lennon und Yoko Ono",
     "jahrzehnt": 1970,
-    "bekanntheit": 3
+    "bekanntheit": 2
   },
   {
     "id": "sm-000006",
@@ -102,7 +57,7 @@
     "titel": "Ich wär so gern wie du",
     "interpret": "Disney: Das Dschungelbuch",
     "jahrzehnt": 1960,
-    "bekanntheit": 3
+    "bekanntheit": 2
   },
   {
     "id": "sm-000008",
@@ -118,21 +73,6 @@
     "interpret": "Adele",
     "jahrzehnt": 2010,
     "bekanntheit": 2
-  },
-  {
-    "id": "sm-000009",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Die Moritat von Mackie Messer",
-    "titel": "Die Moritat von Mackie Messer",
-    "interpret": "Kurt Weill",
-    "jahrzehnt": 1920,
-    "bekanntheit": 3
   },
   {
     "id": "sm-000010",
@@ -163,21 +103,6 @@
     "interpret": "Katy Perry",
     "jahrzehnt": 2010,
     "bekanntheit": 2
-  },
-  {
-    "id": "sm-000012",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Küssen verboten",
-    "titel": "Küssen verboten",
-    "interpret": "Die Prinzen",
-    "jahrzehnt": 1990,
-    "bekanntheit": 3
   },
   {
     "id": "sm-000013",
@@ -222,7 +147,7 @@
     "titel": "Purple Rain",
     "interpret": "Prince",
     "jahrzehnt": 1980,
-    "bekanntheit": 3
+    "bekanntheit": 2
   },
   {
     "id": "sm-000016",
@@ -315,21 +240,6 @@
     "bekanntheit": 1
   },
   {
-    "id": "sm-000022",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Capri-Fischer",
-    "titel": "Capri-Fischer",
-    "interpret": "Rudi Schuricke",
-    "jahrzehnt": 1940,
-    "bekanntheit": 3
-  },
-  {
     "id": "sm-000023",
     "spiel": "summen",
     "kategorie": "Musik",
@@ -343,21 +253,6 @@
     "interpret": "Rihanna feat. Jay-Z",
     "jahrzehnt": 2000,
     "bekanntheit": 2
-  },
-  {
-    "id": "sm-000024",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Die Moldau",
-    "titel": "Die Moldau",
-    "interpret": "Bedřich Smetana",
-    "jahrzehnt": 1870,
-    "bekanntheit": 3
   },
   {
     "id": "sm-000025",
@@ -387,7 +282,7 @@
     "titel": "The House of the Rising Sun",
     "interpret": "The Animals",
     "jahrzehnt": 1960,
-    "bekanntheit": 3
+    "bekanntheit": 2
   },
   {
     "id": "sm-000027",
@@ -465,21 +360,6 @@
     "bekanntheit": 1
   },
   {
-    "id": "sm-000032",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Der Junge mit der Mundharmonika",
-    "titel": "Der Junge mit der Mundharmonika",
-    "interpret": "Bernd Clüver",
-    "jahrzehnt": 1970,
-    "bekanntheit": 3
-  },
-  {
     "id": "sm-000033",
     "spiel": "summen",
     "kategorie": "Musik",
@@ -537,7 +417,7 @@
     "titel": "Mr. Vain",
     "interpret": "Culture Beat",
     "jahrzehnt": 1990,
-    "bekanntheit": 3
+    "bekanntheit": 2
   },
   {
     "id": "sm-000037",
@@ -552,7 +432,7 @@
     "titel": "Boléro",
     "interpret": "Maurice Ravel",
     "jahrzehnt": 1920,
-    "bekanntheit": 3
+    "bekanntheit": 2
   },
   {
     "id": "sm-000038",
@@ -612,7 +492,7 @@
     "titel": "In der Halle des Bergkönigs",
     "interpret": "Edvard Grieg",
     "jahrzehnt": 1870,
-    "bekanntheit": 3
+    "bekanntheit": 2
   },
   {
     "id": "sm-000042",
@@ -750,21 +630,6 @@
     "bekanntheit": 2
   },
   {
-    "id": "sm-000051",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Mendocino",
-    "titel": "Mendocino",
-    "interpret": "Michael Holm",
-    "jahrzehnt": 1960,
-    "bekanntheit": 3
-  },
-  {
     "id": "sm-000052",
     "spiel": "summen",
     "kategorie": "Musik",
@@ -793,21 +658,6 @@
     "interpret": "Schnappi",
     "jahrzehnt": 2000,
     "bekanntheit": 2
-  },
-  {
-    "id": "sm-000054",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Que Sera, Sera",
-    "titel": "Que Sera, Sera",
-    "interpret": "Doris Day",
-    "jahrzehnt": 1950,
-    "bekanntheit": 3
   },
   {
     "id": "sm-000055",
@@ -852,7 +702,7 @@
     "titel": "Super Trouper",
     "interpret": "ABBA",
     "jahrzehnt": 1980,
-    "bekanntheit": 3
+    "bekanntheit": 2
   },
   {
     "id": "sm-000058",
@@ -897,7 +747,7 @@
     "titel": "Tainted Love",
     "interpret": "Soft Cell",
     "jahrzehnt": 1980,
-    "bekanntheit": 3
+    "bekanntheit": 2
   },
   {
     "id": "sm-000061",
@@ -990,21 +840,6 @@
     "bekanntheit": 1
   },
   {
-    "id": "sm-000067",
-    "spiel": "summen",
-    "kategorie": "Film & Fernsehen",
-    "schwierigkeit": 3,
-    "altersstufe": "familie",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Bibbidi-Bobbidi-Boo",
-    "titel": "Bibbidi-Bobbidi-Boo",
-    "interpret": "Disney: Cinderella",
-    "jahrzehnt": 1950,
-    "bekanntheit": 3
-  },
-  {
     "id": "sm-000068",
     "spiel": "summen",
     "kategorie": "Musik",
@@ -1018,51 +853,6 @@
     "interpret": "Johann Abraham Peter Schulz",
     "jahrzehnt": 1790,
     "bekanntheit": 2
-  },
-  {
-    "id": "sm-000069",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Das Wandern ist des Müllers Lust",
-    "titel": "Das Wandern ist des Müllers Lust",
-    "interpret": "Carl Friedrich Zöllner",
-    "jahrzehnt": 1840,
-    "bekanntheit": 3
-  },
-  {
-    "id": "sm-000070",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Wolke 4",
-    "titel": "Wolke 4",
-    "interpret": "Philipp Dittberner und Marv",
-    "jahrzehnt": 2010,
-    "bekanntheit": 3
-  },
-  {
-    "id": "sm-000071",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Don't You (Forget About Me)",
-    "titel": "Don't You (Forget About Me)",
-    "interpret": "Simple Minds",
-    "jahrzehnt": 1980,
-    "bekanntheit": 3
   },
   {
     "id": "sm-000072",
@@ -1092,7 +882,7 @@
     "titel": "La Isla Bonita",
     "interpret": "Madonna",
     "jahrzehnt": 1980,
-    "bekanntheit": 3
+    "bekanntheit": 2
   },
   {
     "id": "sm-000074",
@@ -1182,7 +972,7 @@
     "titel": "Knight Rider (Titelmusik)",
     "interpret": "Stu Phillips",
     "jahrzehnt": 1980,
-    "bekanntheit": 3
+    "bekanntheit": 2
   },
   {
     "id": "sm-000080",
@@ -1198,21 +988,6 @@
     "interpret": "Céline Dion",
     "jahrzehnt": 1990,
     "bekanntheit": 1
-  },
-  {
-    "id": "sm-000081",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Ein Schiff wird kommen",
-    "titel": "Ein Schiff wird kommen",
-    "interpret": "Lale Andersen",
-    "jahrzehnt": 1960,
-    "bekanntheit": 3
   },
   {
     "id": "sm-000082",
@@ -1275,21 +1050,6 @@
     "bekanntheit": 2
   },
   {
-    "id": "sm-000086",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Drivers License",
-    "titel": "Drivers License",
-    "interpret": "Olivia Rodrigo",
-    "jahrzehnt": 2020,
-    "bekanntheit": 3
-  },
-  {
     "id": "sm-000087",
     "spiel": "summen",
     "kategorie": "Musik",
@@ -1333,21 +1093,6 @@
     "interpret": "Marianne Rosenberg",
     "jahrzehnt": 1970,
     "bekanntheit": 1
-  },
-  {
-    "id": "sm-000090",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Single Ladies (Put a Ring on It)",
-    "titel": "Single Ladies (Put a Ring on It)",
-    "interpret": "Beyoncé",
-    "jahrzehnt": 2000,
-    "bekanntheit": 3
   },
   {
     "id": "sm-000091",
@@ -1410,21 +1155,6 @@
     "bekanntheit": 2
   },
   {
-    "id": "sm-000095",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Sweet Home Alabama",
-    "titel": "Sweet Home Alabama",
-    "interpret": "Lynyrd Skynyrd",
-    "jahrzehnt": 1970,
-    "bekanntheit": 3
-  },
-  {
     "id": "sm-000096",
     "spiel": "summen",
     "kategorie": "Musik",
@@ -1452,22 +1182,7 @@
     "titel": "Bitter Sweet Symphony",
     "interpret": "The Verve",
     "jahrzehnt": 1990,
-    "bekanntheit": 3
-  },
-  {
-    "id": "sm-000098",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Morgenstimmung",
-    "titel": "Morgenstimmung",
-    "interpret": "Edvard Grieg",
-    "jahrzehnt": 1870,
-    "bekanntheit": 3
+    "bekanntheit": 2
   },
   {
     "id": "sm-000099",
@@ -1483,21 +1198,6 @@
     "interpret": "Michael Jackson",
     "jahrzehnt": 1980,
     "bekanntheit": 2
-  },
-  {
-    "id": "sm-000100",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Hey There Delilah",
-    "titel": "Hey There Delilah",
-    "interpret": "Plain White T's",
-    "jahrzehnt": 2000,
-    "bekanntheit": 3
   },
   {
     "id": "sm-000101",
@@ -1545,21 +1245,6 @@
     "bekanntheit": 2
   },
   {
-    "id": "sm-000104",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Junge, komm bald wieder",
-    "titel": "Junge, komm bald wieder",
-    "interpret": "Freddy Quinn",
-    "jahrzehnt": 1960,
-    "bekanntheit": 3
-  },
-  {
     "id": "sm-000105",
     "spiel": "summen",
     "kategorie": "Musik",
@@ -1572,7 +1257,7 @@
     "titel": "Yellow",
     "interpret": "Coldplay",
     "jahrzehnt": 2000,
-    "bekanntheit": 3
+    "bekanntheit": 2
   },
   {
     "id": "sm-000106",
@@ -1603,21 +1288,6 @@
     "interpret": "Ludwig van Beethoven",
     "jahrzehnt": 1810,
     "bekanntheit": 1
-  },
-  {
-    "id": "sm-000108",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Tanze Samba mit mir",
-    "titel": "Tanze Samba mit mir",
-    "interpret": "Tony Holiday",
-    "jahrzehnt": 1970,
-    "bekanntheit": 3
   },
   {
     "id": "sm-000109",
@@ -1785,21 +1455,6 @@
     "bekanntheit": 1
   },
   {
-    "id": "sm-000120",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: My Girl",
-    "titel": "My Girl",
-    "interpret": "The Temptations",
-    "jahrzehnt": 1960,
-    "bekanntheit": 3
-  },
-  {
     "id": "sm-000121",
     "spiel": "summen",
     "kategorie": "Musik",
@@ -1873,21 +1528,6 @@
     "interpret": "John Williams",
     "jahrzehnt": 1980,
     "bekanntheit": 1
-  },
-  {
-    "id": "sm-000126",
-    "spiel": "summen",
-    "kategorie": "Film & Fernsehen",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Der Pate (Liebesthema)",
-    "titel": "Der Pate (Liebesthema)",
-    "interpret": "Nino Rota",
-    "jahrzehnt": 1970,
-    "bekanntheit": 3
   },
   {
     "id": "sm-000127",
@@ -1977,7 +1617,7 @@
     "titel": "Smooth Criminal",
     "interpret": "Michael Jackson",
     "jahrzehnt": 1980,
-    "bekanntheit": 3
+    "bekanntheit": 2
   },
   {
     "id": "sm-000133",
@@ -1992,7 +1632,7 @@
     "titel": "Also sprach Zarathustra",
     "interpret": "Richard Strauss",
     "jahrzehnt": 1890,
-    "bekanntheit": 3
+    "bekanntheit": 2
   },
   {
     "id": "sm-000134",
@@ -2025,21 +1665,6 @@
     "bekanntheit": 2
   },
   {
-    "id": "sm-000136",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Sternenhimmel",
-    "titel": "Sternenhimmel",
-    "interpret": "Hubert Kah",
-    "jahrzehnt": 1980,
-    "bekanntheit": 3
-  },
-  {
     "id": "sm-000137",
     "spiel": "summen",
     "kategorie": "Musik",
@@ -2068,21 +1693,6 @@
     "interpret": "Henry Mancini",
     "jahrzehnt": 1960,
     "bekanntheit": 1
-  },
-  {
-    "id": "sm-000139",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: König von Deutschland",
-    "titel": "König von Deutschland",
-    "interpret": "Rio Reiser",
-    "jahrzehnt": 1980,
-    "bekanntheit": 3
   },
   {
     "id": "sm-000140",
@@ -2128,21 +1738,6 @@
     "interpret": "Neil Diamond",
     "jahrzehnt": 1960,
     "bekanntheit": 2
-  },
-  {
-    "id": "sm-000143",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "familie",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Ich wollte nie erwachsen sein (Nessajas Lied)",
-    "titel": "Ich wollte nie erwachsen sein (Nessajas Lied)",
-    "interpret": "Peter Maffay",
-    "jahrzehnt": 1980,
-    "bekanntheit": 3
   },
   {
     "id": "sm-000144",
@@ -2217,7 +1812,7 @@
     "titel": "Sonderzug nach Pankow",
     "interpret": "Udo Lindenberg",
     "jahrzehnt": 1980,
-    "bekanntheit": 3
+    "bekanntheit": 2
   },
   {
     "id": "sm-000149",
@@ -2250,21 +1845,6 @@
     "bekanntheit": 1
   },
   {
-    "id": "sm-000151",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Sugar, Sugar",
-    "titel": "Sugar, Sugar",
-    "interpret": "The Archies",
-    "jahrzehnt": 1960,
-    "bekanntheit": 3
-  },
-  {
     "id": "sm-000152",
     "spiel": "summen",
     "kategorie": "Film & Fernsehen",
@@ -2278,21 +1858,6 @@
     "interpret": "Klaus Badelt und Hans Zimmer",
     "jahrzehnt": 2000,
     "bekanntheit": 2
-  },
-  {
-    "id": "sm-000153",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Heat Waves",
-    "titel": "Heat Waves",
-    "interpret": "Glass Animals",
-    "jahrzehnt": 2020,
-    "bekanntheit": 3
   },
   {
     "id": "sm-000154",
@@ -2370,21 +1935,6 @@
     "bekanntheit": 1
   },
   {
-    "id": "sm-000159",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Rivers of Babylon",
-    "titel": "Rivers of Babylon",
-    "interpret": "Boney M.",
-    "jahrzehnt": 1970,
-    "bekanntheit": 3
-  },
-  {
     "id": "sm-000160",
     "spiel": "summen",
     "kategorie": "Film & Fernsehen",
@@ -2445,21 +1995,6 @@
     "bekanntheit": 2
   },
   {
-    "id": "sm-000164",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Samba de Janeiro",
-    "titel": "Samba de Janeiro",
-    "interpret": "Bellini",
-    "jahrzehnt": 1990,
-    "bekanntheit": 3
-  },
-  {
     "id": "sm-000165",
     "spiel": "summen",
     "kategorie": "Musik",
@@ -2502,22 +2037,7 @@
     "titel": "Moskau",
     "interpret": "Dschinghis Khan",
     "jahrzehnt": 1970,
-    "bekanntheit": 3
-  },
-  {
-    "id": "sm-000168",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Eisbär",
-    "titel": "Eisbär",
-    "interpret": "Grauzone",
-    "jahrzehnt": 1980,
-    "bekanntheit": 3
+    "bekanntheit": 2
   },
   {
     "id": "sm-000169",
@@ -2565,21 +2085,6 @@
     "bekanntheit": 1
   },
   {
-    "id": "sm-000172",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: 80 Millionen",
-    "titel": "80 Millionen",
-    "interpret": "Max Giesinger",
-    "jahrzehnt": 2010,
-    "bekanntheit": 3
-  },
-  {
     "id": "sm-000173",
     "spiel": "summen",
     "kategorie": "Musik",
@@ -2592,7 +2097,7 @@
     "titel": "Hochzeitsmarsch",
     "interpret": "Felix Mendelssohn Bartholdy",
     "jahrzehnt": 1840,
-    "bekanntheit": 3
+    "bekanntheit": 2
   },
   {
     "id": "sm-000174",
@@ -2607,7 +2112,7 @@
     "titel": "Habanera (Carmen)",
     "interpret": "Georges Bizet",
     "jahrzehnt": 1870,
-    "bekanntheit": 3
+    "bekanntheit": 2
   },
   {
     "id": "sm-000175",
@@ -2625,21 +2130,6 @@
     "bekanntheit": 1
   },
   {
-    "id": "sm-000176",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Roller",
-    "titel": "Roller",
-    "interpret": "Apache 207",
-    "jahrzehnt": 2010,
-    "bekanntheit": 3
-  },
-  {
     "id": "sm-000177",
     "spiel": "summen",
     "kategorie": "Film & Fernsehen",
@@ -2652,22 +2142,7 @@
     "titel": "Zurück in die Zukunft (Titelmusik)",
     "interpret": "Alan Silvestri",
     "jahrzehnt": 1980,
-    "bekanntheit": 3
-  },
-  {
-    "id": "sm-000178",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "familie",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Pack die Badehose ein",
-    "titel": "Pack die Badehose ein",
-    "interpret": "Conny Froboess",
-    "jahrzehnt": 1950,
-    "bekanntheit": 3
+    "bekanntheit": 2
   },
   {
     "id": "sm-000179",
@@ -2715,21 +2190,6 @@
     "bekanntheit": 1
   },
   {
-    "id": "sm-000182",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Ich will keine Schokolade",
-    "titel": "Ich will keine Schokolade",
-    "interpret": "Trude Herr",
-    "jahrzehnt": 1960,
-    "bekanntheit": 3
-  },
-  {
     "id": "sm-000183",
     "spiel": "summen",
     "kategorie": "Musik",
@@ -2760,36 +2220,6 @@
     "bekanntheit": 1
   },
   {
-    "id": "sm-000185",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Schöner fremder Mann",
-    "titel": "Schöner fremder Mann",
-    "interpret": "Connie Francis",
-    "jahrzehnt": 1960,
-    "bekanntheit": 3
-  },
-  {
-    "id": "sm-000186",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Puppet on a String",
-    "titel": "Puppet on a String",
-    "interpret": "Sandie Shaw",
-    "jahrzehnt": 1960,
-    "bekanntheit": 3
-  },
-  {
     "id": "sm-000187",
     "spiel": "summen",
     "kategorie": "Film & Fernsehen",
@@ -2817,7 +2247,7 @@
     "titel": "Respect",
     "interpret": "Aretha Franklin",
     "jahrzehnt": 1960,
-    "bekanntheit": 3
+    "bekanntheit": 2
   },
   {
     "id": "sm-000189",
@@ -2850,21 +2280,6 @@
     "bekanntheit": 2
   },
   {
-    "id": "sm-000191",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Children",
-    "titel": "Children",
-    "interpret": "Robert Miles",
-    "jahrzehnt": 1990,
-    "bekanntheit": 3
-  },
-  {
     "id": "sm-000192",
     "spiel": "summen",
     "kategorie": "Musik",
@@ -2893,36 +2308,6 @@
     "interpret": "Peter Schilling",
     "jahrzehnt": 1980,
     "bekanntheit": 1
-  },
-  {
-    "id": "sm-000194",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Volare",
-    "titel": "Volare",
-    "interpret": "Domenico Modugno",
-    "jahrzehnt": 1950,
-    "bekanntheit": 3
-  },
-  {
-    "id": "sm-000195",
-    "spiel": "summen",
-    "kategorie": "Film & Fernsehen",
-    "schwierigkeit": 3,
-    "altersstufe": "familie",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Ein Traum wird wahr",
-    "titel": "Ein Traum wird wahr",
-    "interpret": "Disney: Aladdin",
-    "jahrzehnt": 1990,
-    "bekanntheit": 3
   },
   {
     "id": "sm-000196",
@@ -2967,37 +2352,7 @@
     "titel": "Johnny B. Goode",
     "interpret": "Chuck Berry",
     "jahrzehnt": 1950,
-    "bekanntheit": 3
-  },
-  {
-    "id": "sm-000199",
-    "spiel": "summen",
-    "kategorie": "Film & Fernsehen",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Das Boot (Titelmusik)",
-    "titel": "Das Boot (Titelmusik)",
-    "interpret": "Klaus Doldinger",
-    "jahrzehnt": 1980,
-    "bekanntheit": 3
-  },
-  {
-    "id": "sm-000200",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Au revoir",
-    "titel": "Au revoir",
-    "interpret": "Mark Forster feat. Sido",
-    "jahrzehnt": 2010,
-    "bekanntheit": 3
+    "bekanntheit": 2
   },
   {
     "id": "sm-000201",
@@ -3028,21 +2383,6 @@
     "interpret": "Gitti und Erika",
     "jahrzehnt": 1970,
     "bekanntheit": 2
-  },
-  {
-    "id": "sm-000203",
-    "spiel": "summen",
-    "kategorie": "Film & Fernsehen",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Chariots of Fire",
-    "titel": "Chariots of Fire",
-    "interpret": "Vangelis",
-    "jahrzehnt": 1980,
-    "bekanntheit": 3
   },
   {
     "id": "sm-000204",
@@ -3087,7 +2427,7 @@
     "titel": "Hier kommt Alex",
     "interpret": "Die Toten Hosen",
     "jahrzehnt": 1980,
-    "bekanntheit": 3
+    "bekanntheit": 2
   },
   {
     "id": "sm-000207",
@@ -3103,21 +2443,6 @@
     "interpret": "Lady Gaga",
     "jahrzehnt": 2000,
     "bekanntheit": 2
-  },
-  {
-    "id": "sm-000208",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Engel",
-    "titel": "Engel",
-    "interpret": "Rammstein",
-    "jahrzehnt": 1990,
-    "bekanntheit": 3
   },
   {
     "id": "sm-000209",
@@ -3147,7 +2472,7 @@
     "titel": "Ganz in Weiß",
     "interpret": "Roy Black",
     "jahrzehnt": 1960,
-    "bekanntheit": 3
+    "bekanntheit": 2
   },
   {
     "id": "sm-000211",
@@ -3222,22 +2547,7 @@
     "titel": "Anita",
     "interpret": "Costa Cordalis",
     "jahrzehnt": 1970,
-    "bekanntheit": 3
-  },
-  {
-    "id": "sm-000216",
-    "spiel": "summen",
-    "kategorie": "Musik",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Three Lions",
-    "titel": "Three Lions",
-    "interpret": "Baddiel, Skinner & The Lightning Seeds",
-    "jahrzehnt": 1990,
-    "bekanntheit": 3
+    "bekanntheit": 2
   },
   {
     "id": "sm-000217",
@@ -3297,6 +2607,6 @@
     "titel": "Du hast 'nen Freund in mir",
     "interpret": "Disney/Pixar: Toy Story",
     "jahrzehnt": 1990,
-    "bekanntheit": 3
+    "bekanntheit": 2
   }
 ]

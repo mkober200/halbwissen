@@ -145,6 +145,26 @@ describe('Schätz & Wette (SPEC 6.1 mit Siegerwette)', () => {
     expect(schaetzWette.fertig(zustand)).toBe(true);
   });
 
+  it('setzt pro Runde nur einmal: wer gesetzt hat, schätzt bei Frage 2 nur noch', () => {
+    // s1 setzt bei Frage 1, s2 und s3 nicht.
+    const frage1 = [...zug('s1', 90, 's1', 100), ...zug('s2', 50), ...zug('s3', 20)];
+    const { zustand } = spiele([...frage1, { typ: 'weiter' }]);
+    expect(zustand.hatGesetzt).toEqual(['s1']);
+    // Bei Frage 2 schätzt s1 direkt, s2 darf noch setzen.
+    expect(schaetzWette.reduce(zustand, wette('s1', 's2', 50), kontext()).ok).toBe(false);
+    const nachS1 = schaetzWette.reduce(zustand, schaetze('s1', 40), kontext());
+    expect(nachS1.ok).toBe(true);
+    if (!nachS1.ok) return;
+    expect(schaetzWette.schritt(nachS1.wert.zustand)).toMatchObject({ name: 'wetten' });
+    const ende = spiele(
+      [...zug('s2', 50, 's2', 100), ...zug('s3', 10), { typ: 'weiter' }],
+      nachS1.wert.zustand,
+    );
+    // Frage 2: Antwort 50, s2 trifft genau: +150 und Wette +100. s1 hatte keine zweite Wette.
+    expect(ende.chips).toEqual({ s2: 250 });
+    expect(ende.zustand.ergebnisse[1]?.wetten.s1).toBeUndefined();
+  });
+
   it('hält Schätzungen und Wetten geheim bis zur Auflösung', () => {
     const z = spiele([...zug('s1', 77, 's2', 150), wette('s2', null, 0)]).zustand;
     const oeffentlich = JSON.stringify(schaetzWette.oeffentlich(z));

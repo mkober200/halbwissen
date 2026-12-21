@@ -224,8 +224,10 @@ export const SUMMEN = {
   summer: 100,
   /** Höchstens so viele Summer pro Auftritt. */
   summerMax: 3,
-  /** Vorschläge zur Wahl; „Neue Vorschläge“ geht einmal. */
+  /** Vorschläge zur Wahl. */
   vorschlaege: 2,
+  /** So oft darf jeder Summer „Neue Vorschläge“ holen (Wunsch des Nutzers, 21.12.2026). */
+  neueMax: 5,
   /** Zeit zum Wählen des Songs. */
   waehlenMs: 20_000,
   /** Zeit zum Summen. */

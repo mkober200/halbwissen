@@ -20,6 +20,7 @@ import { AntwortOption } from '@/partie/ui/Rueckmeldung';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { Knopf } from '@/ui/Knopf';
 import { abstand } from '@/ui/tokens';
+import { SUMMEN } from '@/engine/scoring';
 import { neueMoeglich, summen, type SummenAktion, type SummenZustand, vorschlaege } from '../logic';
 
 type Props = RundenProps<SummenZustand, SummenAktion>;
@@ -73,7 +74,7 @@ export function SummenRunde(props: Props) {
   return null;
 }
 
-/** Zwei Songs zur Wahl, dazu einmal „Neue Vorschläge“. */
+/** Zwei Songs zur Wahl, dazu bis zu 5-mal „Neue Vorschläge“. */
 function Waehlen({ zustand: z, senden, wer }: Props & { wer: SpielerId }) {
   const { t } = useTranslation();
   return (
@@ -97,7 +98,7 @@ function Waehlen({ zustand: z, senden, wer }: Props & { wer: SpielerId }) {
       ))}
       {neueMoeglich(z) ? (
         <Knopf
-          titel={t('summen.neue')}
+          titel={t('summen.neue', { anzahl: SUMMEN.neueMax - z.neu })}
           art="zweit"
           onPress={() => senden({ typ: 'neueVorschlaege', spieler: wer })}
           testID="sm-neue"
@@ -141,12 +142,21 @@ function Summen({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId }
         onPress={() => senden({ typ: 'erraten', spieler: wer, rater })}
         testID="sm-erraten"
       />
-      <Knopf
-        titel={t('summen.keiner')}
-        art="zweit"
-        onPress={() => senden({ typ: 'erraten', spieler: wer, rater: null })}
-        testID="sm-keiner"
-      />
+      {rater ? (
+        <Knopf
+          titel={t('summen.fastRichtig')}
+          art="zweit"
+          onPress={() => senden({ typ: 'erraten', spieler: wer, rater, halb: true })}
+          testID="sm-halb"
+        />
+      ) : (
+        <Knopf
+          titel={t('summen.keiner')}
+          art="zweit"
+          onPress={() => senden({ typ: 'erraten', spieler: wer, rater: null })}
+          testID="sm-keiner"
+        />
+      )}
     </View>
   );
 }
@@ -170,11 +180,16 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
               const wer = a.rater ? spielerMitId(spieler, a.rater).name : null;
               teile.push(
                 `${t('summen.summte', { titel: a.song.titel })}, ${
-                  wer ? t('summen.erraten', { name: wer }) : t('summen.nichtErraten')
+                  wer
+                    ? t(a.halb ? 'summen.halbErraten' : 'summen.erraten', { name: wer })
+                    : t('summen.nichtErraten')
                 }`,
               );
             }
-            if (a.rater === id) teile.push(t('summen.geraten', { titel: a.song.titel }));
+            if (a.rater === id)
+              teile.push(
+                t(a.halb ? 'summen.halbGeraten' : 'summen.geraten', { titel: a.song.titel }),
+              );
           }
           return (
             <SpielerZeile

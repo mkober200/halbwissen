@@ -1,16 +1,26 @@
 /**
  * Summen (SPEC 6.18, DECISIONS.md „Summen: Ablauf und Sonderfälle“): Bis zu 3 Summer pro
- * Auftritt. Jeder sieht geheim 2 Songs, wählt einen (oder einmal „Neue Vorschläge“), summt
- * ihn 20 Sekunden ohne Worte, und die anderen rufen. Der Summer tippt an, wer zuerst richtig
- * geraten hat, oder „Keiner“. Erster richtiger Rater +100, Summer +100, wenn erraten.
+ * Auftritt. Jeder sieht geheim 2 bekannte Songs, wählt einen (oder bis zu 5-mal „Neue
+ * Vorschläge“), summt ihn 20 Sekunden ohne Worte, und die anderen rufen. Der Summer tippt an,
+ * wer zuerst richtig geraten hat, oder „Keiner“. Erster richtiger Rater +100, Summer +100, wenn
+ * erraten; nur fast richtig (DECISIONS.md „Summen: bekannte Songs, neue Vorschläge, fast
+ * richtig“) bringt beiden die Hälfte.
  */
 import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
 import { SUMMEN } from '../../engine/scoring';
 import { type ChipAenderung, erfolg, fehler, type SpielerId } from '../../engine/typen';
 import type { Song } from './inhalt';
 
-/** Ein Auftritt eines Summers. `rater` null = keiner hat es erraten. */
-export type SummAuftritt = { summer: SpielerId; song: Song; rater: SpielerId | null };
+/**
+ * Ein Auftritt eines Summers. `rater` null = keiner hat es erraten. `halb`: der Titel war nur
+ * fast richtig (z. B. „Break Free“ statt „I Want to Break Free“), dann gibt es halbe Chips.
+ */
+export type SummAuftritt = {
+  summer: SpielerId;
+  song: Song;
+  rater: SpielerId | null;
+  halb?: boolean;
+};
 
 export type SummenZustand = {
   teilnehmer: SpielerId[];
@@ -19,10 +29,10 @@ export type SummenZustand = {
   /** Welcher Summer gerade dran ist. */
   index: number;
   schritt: 'waehlen' | 'summen' | 'wer' | 'aufloesung' | 'fertig';
-  /** Geheim: die Songs jedes Summers (erst 2 Vorschläge, dahinter 2 neue). */
+  /** Geheim: die Songs jedes Summers (erst 2 Vorschläge, dahinter je 2 für jedes „Neue“). */
   songs: Record<SpielerId, Song[]>;
-  /** Hat der aktuelle Summer schon neue Vorschläge geholt? */
-  neu: boolean;
+  /** Wie oft der aktuelle Summer schon neue Vorschläge geholt hat (höchstens `SUMMEN.neueMax`). */
+  neu: number;
   /** Geheim bis zur Auflösung: der gewählte Song des aktuellen Summers. */
   gewaehlt: Song | null;
   auftritte: SummAuftritt[];
@@ -32,21 +42,25 @@ export type SummenZustand = {
 export type SummenAktion =
   | { typ: 'neueVorschlaege'; spieler: SpielerId }
   | { typ: 'waehle'; spieler: SpielerId; wahl: number }
-  /** Der Summer tippt an, wer zuerst richtig geraten hat (null = keiner). */
-  | { typ: 'erraten'; spieler: SpielerId; rater: SpielerId | null };
+  /** Der Summer tippt an, wer zuerst richtig geraten hat (null = keiner), `halb` = fast richtig. */
+  | { typ: 'erraten'; spieler: SpielerId; rater: SpielerId | null; halb?: boolean };
 
 /** Die Vorschläge, die der aktuelle Summer gerade sieht. */
 export function vorschlaege(z: SummenZustand): Song[] {
   const summer = z.summer[z.index];
   if (!summer) return [];
-  const start = z.neu ? SUMMEN.vorschlaege : 0;
+  const start = z.neu * SUMMEN.vorschlaege;
   return (z.songs[summer] ?? []).slice(start, start + SUMMEN.vorschlaege);
 }
 
 /** Gibt es noch neue Vorschläge für den aktuellen Summer? */
 export function neueMoeglich(z: SummenZustand): boolean {
   const summer = z.summer[z.index];
-  return !z.neu && !!summer && (z.songs[summer]?.length ?? 0) > SUMMEN.vorschlaege;
+  return (
+    z.neu < SUMMEN.neueMax &&
+    !!summer &&
+    (z.songs[summer]?.length ?? 0) > (z.neu + 1) * SUMMEN.vorschlaege
+  );
 }
 
 function aufloesen(z: SummenZustand): Schrittergebnis<SummenZustand> {
@@ -56,8 +70,9 @@ function aufloesen(z: SummenZustand): Schrittergebnis<SummenZustand> {
   };
   for (const a of z.auftritte) {
     if (!a.rater) continue;
-    plus(a.rater, SUMMEN.rater);
-    plus(a.summer, SUMMEN.summer);
+    const anteil = a.halb ? 0.5 : 1;
+    plus(a.rater, Math.round(SUMMEN.rater * anteil));
+    plus(a.summer, Math.round(SUMMEN.summer * anteil));
   }
   return { zustand: { ...z, schritt: 'aufloesung', ergebnis: { chips } }, chips };
 }
@@ -66,7 +81,7 @@ function aufloesen(z: SummenZustand): Schrittergebnis<SummenZustand> {
 function naechster(z: SummenZustand, ab: number): Schrittergebnis<SummenZustand> {
   let index = ab;
   while (index < z.summer.length && !z.teilnehmer.includes(z.summer[index]!)) index += 1;
-  const neu: SummenZustand = { ...z, index, neu: false, gewaehlt: null };
+  const neu: SummenZustand = { ...z, index, neu: 0, gewaehlt: null };
   if (index >= z.summer.length) return aufloesen(neu);
   return { zustand: { ...neu, schritt: 'waehlen' } };
 }
@@ -77,9 +92,18 @@ function wahl(z: SummenZustand, nummer: number): Schrittergebnis<SummenZustand> 
   return { zustand: { ...z, gewaehlt: song, schritt: 'summen' } };
 }
 
-function erraten(z: SummenZustand, rater: SpielerId | null): Schrittergebnis<SummenZustand> {
+function erraten(
+  z: SummenZustand,
+  rater: SpielerId | null,
+  halb = false,
+): Schrittergebnis<SummenZustand> {
   const summer = z.summer[z.index]!;
-  const auftritt: SummAuftritt = { summer, song: z.gewaehlt!, rater };
+  const auftritt: SummAuftritt = {
+    summer,
+    song: z.gewaehlt!,
+    rater,
+    ...(rater && halb ? { halb: true } : {}),
+  };
   return naechster({ ...z, auftritte: [...z.auftritte, auftritt] }, z.index + 1);
 }
 
@@ -98,17 +122,18 @@ export const summen: Minispiel<SummenZustand, SummenAktion, Song> = {
   geheimeSchluessel: ['songs', 'gewaehlt'],
 
   inhaltsbedarf(spielerzahl) {
-    return Math.min(SUMMEN.summerMax, spielerzahl) * 2 * SUMMEN.vorschlaege;
+    return Math.min(SUMMEN.summerMax, spielerzahl) * (1 + SUMMEN.neueMax) * SUMMEN.vorschlaege;
   },
 
   start(kontext, inhalte, zufall) {
     const teilnehmer = kontext.spieler.map((s) => s.id);
     const summer = zufall.mischen([...teilnehmer]).slice(0, SUMMEN.summerMax);
     const gemischt = zufall.mischen([...inhalte]);
-    const proSummer = 2 * SUMMEN.vorschlaege;
+    const proSummer = (1 + SUMMEN.neueMax) * SUMMEN.vorschlaege;
     const songs: Record<SpielerId, Song[]> = {};
+    // Reihum verteilen: Bei wenig Inhalt hat so jeder Summer wenigstens erste Vorschläge.
     summer.forEach((id, i) => {
-      songs[id] = gemischt.slice(i * proSummer, (i + 1) * proSummer);
+      songs[id] = gemischt.filter((_, j) => j % summer.length === i).slice(0, proSummer);
     });
     // Ohne genug Songs summt nur, wer mindestens einen Vorschlag hat.
     const mitSong = summer.filter((id) => (songs[id]?.length ?? 0) > 0);
@@ -118,7 +143,7 @@ export const summen: Minispiel<SummenZustand, SummenAktion, Song> = {
       index: 0,
       schritt: 'waehlen',
       songs,
-      neu: false,
+      neu: 0,
       gewaehlt: null,
       auftritte: [],
       ergebnis: null,
@@ -146,7 +171,7 @@ export const summen: Minispiel<SummenZustand, SummenAktion, Song> = {
         if (z.schritt !== 'waehlen') return fehler('falscher-schritt');
         if (!amZug(z).includes(aktion.spieler)) return fehler('nicht-offen');
         if (!neueMoeglich(z)) return fehler('keine-neuen');
-        return erfolg({ zustand: { ...z, neu: true } });
+        return erfolg({ zustand: { ...z, neu: z.neu + 1 } });
       case 'waehle':
         if (z.schritt !== 'waehlen') return fehler('falscher-schritt');
         if (!amZug(z).includes(aktion.spieler)) return fehler('nicht-offen');
@@ -160,7 +185,7 @@ export const summen: Minispiel<SummenZustand, SummenAktion, Song> = {
           if (aktion.rater === aktion.spieler) return fehler('summer-raet-nicht');
           if (!z.teilnehmer.includes(aktion.rater)) return fehler('unbekannter-spieler');
         }
-        return erfolg(erraten(z, aktion.rater));
+        return erfolg(erraten(z, aktion.rater, aktion.halb === true));
       }
       case 'zeitAbgelaufen':
         if (!amZug(z).includes(aktion.spieler)) return fehler('nicht-offen');
@@ -226,6 +251,7 @@ export const summen: Minispiel<SummenZustand, SummenAktion, Song> = {
     }
     const andere = z.teilnehmer.filter((id) => id !== spieler);
     if (zufall.zahl() < 0.3 || andere.length === 0) return { typ: 'erraten', spieler, rater: null };
-    return { typ: 'erraten', spieler, rater: andere[zufall.ganz(andere.length)]! };
+    const rater = andere[zufall.ganz(andere.length)]!;
+    return { typ: 'erraten', spieler, rater, ...(zufall.zahl() < 0.2 ? { halb: true } : {}) };
   },
 };
