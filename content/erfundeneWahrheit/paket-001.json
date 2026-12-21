@@ -567,12 +567,12 @@
     "quelle": "Duden „Plörre“",
     "begriff": "Plörre",
     "antwort": "Abwertend für ein dünnes, wässriges Getränk",
-    "aliase": ["Dünner Kaffee", "Wässriges Getränk", "Brühe"],
+    "aliase": ["Dünner Kaffee", "Wässriges Getränk"],
     "koeder": [
       "Abwertend für zu lange gekochtes Gemüse",
       "Abwertend für einen klebrigen, zähen Pudding"
     ],
-    "erklaerung": "Meist ist dünner Kaffee oder lascher Tee gemeint. Das Wort stammt aus dem Norddeutschen."
+    "erklaerung": "Meist ist dünner Kaffee oder lascher Tee gemeint. Das Wort ist umgangssprachlich und abwertend."
   },
   {
     "id": "ew-000033",
@@ -1256,7 +1256,7 @@
       "Das Lesen eines dicken Buches in einem einzigen Rutsch",
       "Das heimliche Lesen unter der Bettdecke mit Taschenlampe"
     ],
-    "erklaerung": "Ein japanisches Wort aus „tsunde oku“ (aufstapeln und liegen lassen) und „doku“ (lesen). Gemeint ist es eher liebevoll als vorwurfsvoll."
+    "erklaerung": "Ein japanisches Wort aus „tsunde oku“ (aufstapeln und liegen lassen) und „doku“ (lesen)."
   },
   {
     "id": "ew-000069",
@@ -2344,12 +2344,12 @@
     "quelle": "Wikipedia „Fianchetto“",
     "begriff": "Fianchetto",
     "antwort": "Die Entwicklung eines Läufers auf die lange Diagonale im Schach",
-    "aliase": ["Flankenläufer", "Läufer auf der langen Diagonale"],
+    "aliase": ["Läufer auf der langen Diagonale"],
     "koeder": [
       "Ein Schachmanöver, bei dem sich zwei Springer gegenseitig decken",
       "Eine Stellung, in der ein Bauer die letzte Reihe fast erreicht"
     ],
-    "erklaerung": "Ein Bauer rückt ein Feld vor (b3 oder g3), damit der Läufer auf b2 oder g2 quer über das ganze Brett wirken kann."
+    "erklaerung": "Ein Bauer rückt ein Feld vor (b3/g3 bei Weiß, b6/g6 bei Schwarz), damit der Läufer quer über das ganze Brett wirken kann."
   },
   {
     "id": "ew-000129",

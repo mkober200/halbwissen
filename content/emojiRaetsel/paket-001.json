@@ -11,9 +11,7 @@
     "quelle": "Wikipedia: Der König der Löwen",
     "emojis": "🦁👑🌅",
     "loesung": "Der König der Löwen",
-    "aliase": [
-      "The Lion King"
-    ],
+    "aliase": ["The Lion King"],
     "art": "film"
   },
   {
@@ -42,7 +40,7 @@
     "quelle": "Wikipedia: Die Biene Maja",
     "emojis": "🐝👧🌼",
     "loesung": "Die Biene Maja",
-    "aliase": [],
+    "aliase": ["Maja"],
     "art": "serie"
   },
   {
@@ -56,10 +54,7 @@
     "version": 1,
     "emojis": "🗼🍣🚄",
     "loesung": "Tokio",
-    "aliase": [
-      "Tokyo",
-      "Japan"
-    ],
+    "aliase": ["Tokyo", "Japan"],
     "art": "ort"
   },
   {
@@ -74,10 +69,7 @@
     "quelle": "Wikipedia: Die Eiskönigin",
     "emojis": "👸❄️⛄",
     "loesung": "Die Eiskönigin",
-    "aliase": [
-      "Frozen",
-      "Die Eiskönigin – Völlig unverfroren"
-    ],
+    "aliase": ["Frozen", "Die Eiskönigin – Völlig unverfroren"],
     "art": "film"
   },
   {
@@ -92,9 +84,7 @@
     "quelle": "Wikipedia: Atemlos durch die Nacht",
     "emojis": "🫁🚫🌙💃",
     "loesung": "Atemlos durch die Nacht",
-    "aliase": [
-      "Atemlos"
-    ],
+    "aliase": ["Atemlos"],
     "art": "lied"
   },
   {
@@ -108,11 +98,7 @@
     "version": 1,
     "emojis": "🏠💨🧹🍀",
     "loesung": "Schornsteinfeger",
-    "aliase": [
-      "Schornsteinfegerin",
-      "Kaminkehrer",
-      "Rauchfangkehrer"
-    ],
+    "aliase": ["Schornsteinfegerin", "Kaminkehrer", "Rauchfangkehrer", "Kaminfeger"],
     "art": "beruf"
   },
   {
@@ -127,7 +113,9 @@
     "emojis": "⛏️🕳️👤⬇️",
     "loesung": "Wer andern eine Grube gräbt, fällt selbst hinein",
     "aliase": [
-      "Wer anderen eine Grube gräbt, fällt selbst hinein"
+      "Wer anderen eine Grube gräbt, fällt selbst hinein",
+      "Wer andern eine Grube gräbt",
+      "Wer anderen eine Grube gräbt"
     ],
     "art": "sprichwort"
   },
@@ -143,10 +131,7 @@
     "quelle": "Wikipedia: Findet Nemo",
     "emojis": "🔍🐠",
     "loesung": "Findet Nemo",
-    "aliase": [
-      "Finding Nemo",
-      "Nemo"
-    ],
+    "aliase": ["Finding Nemo", "Nemo"],
     "art": "film"
   },
   {
@@ -161,7 +146,7 @@
     "quelle": "Wikipedia: Rotkäppchen",
     "emojis": "🔴🧢🐺",
     "loesung": "Rotkäppchen",
-    "aliase": [],
+    "aliase": ["Little Red Riding Hood"],
     "art": "maerchen"
   },
   {
@@ -176,10 +161,7 @@
     "quelle": "Wikipedia: SpongeBob Schwammkopf",
     "emojis": "🧽🍍🌊",
     "loesung": "SpongeBob Schwammkopf",
-    "aliase": [
-      "SpongeBob",
-      "SpongeBob SquarePants"
-    ],
+    "aliase": ["SpongeBob", "SpongeBob SquarePants"],
     "art": "serie"
   },
   {
@@ -193,10 +175,7 @@
     "version": 1,
     "emojis": "🗽🍎🚕",
     "loesung": "New York",
-    "aliase": [
-      "New York City",
-      "NYC"
-    ],
+    "aliase": ["New York City", "NYC", "Big Apple"],
     "art": "ort"
   },
   {
@@ -240,10 +219,7 @@
     "quelle": "Wikipedia: 99 Luftballons",
     "emojis": "🎈🎈🎈🎈🎈💥",
     "loesung": "99 Luftballons",
-    "aliase": [
-      "Neunundneunzig Luftballons",
-      "99 Red Balloons"
-    ],
+    "aliase": ["Neunundneunzig Luftballons", "99 Red Balloons", "Luftballons"],
     "art": "lied"
   },
   {
@@ -272,9 +248,7 @@
     "version": 1,
     "emojis": "🦷🪥🪑",
     "loesung": "Zahnarzt",
-    "aliase": [
-      "Zahnärztin"
-    ],
+    "aliase": ["Zahnärztin", "Zahnmediziner", "Dentist"],
     "art": "beruf"
   },
   {
@@ -303,9 +277,7 @@
     "quelle": "Wikipedia: Die Simpsons",
     "emojis": "🍩👨‍👩‍👧‍👦💛",
     "loesung": "Die Simpsons",
-    "aliase": [
-      "The Simpsons"
-    ],
+    "aliase": ["The Simpsons"],
     "art": "serie"
   },
   {
@@ -334,10 +306,7 @@
     "version": 1,
     "emojis": "🌅🥇👄",
     "loesung": "Morgenstund hat Gold im Mund",
-    "aliase": [
-      "Morgenstund hat Gold im Munde",
-      "Morgenstunde hat Gold im Mund"
-    ],
+    "aliase": ["Morgenstund hat Gold im Munde", "Morgenstunde hat Gold im Mund"],
     "art": "sprichwort"
   },
   {
@@ -352,9 +321,7 @@
     "quelle": "Wikipedia: E.T. – Der Außerirdische",
     "emojis": "👽☎️🏠",
     "loesung": "E.T. – Der Außerirdische",
-    "aliase": [
-      "E.T."
-    ],
+    "aliase": ["E.T."],
     "art": "film"
   },
   {
@@ -383,9 +350,7 @@
     "version": 1,
     "emojis": "⛪🎭🤡🌈",
     "loesung": "Köln",
-    "aliase": [
-      "Cologne"
-    ],
+    "aliase": ["Cologne", "Kölle"],
     "art": "ort"
   },
   {
@@ -400,9 +365,7 @@
     "quelle": "Wikipedia: Der Herr der Ringe",
     "emojis": "🧙‍♂️💍🌋",
     "loesung": "Der Herr der Ringe",
-    "aliase": [
-      "The Lord of the Rings"
-    ],
+    "aliase": ["The Lord of the Rings", "LOTR"],
     "art": "film"
   },
   {
@@ -431,9 +394,7 @@
     "quelle": "Wikipedia: Game of Thrones",
     "emojis": "👑🪑🐉",
     "loesung": "Game of Thrones",
-    "aliase": [
-      "GoT"
-    ],
+    "aliase": ["GoT"],
     "art": "serie"
   },
   {
@@ -447,10 +408,7 @@
     "version": 1,
     "emojis": "🔥🚒🧯",
     "loesung": "Feuerwehrmann",
-    "aliase": [
-      "Feuerwehrfrau",
-      "Feuerwehr"
-    ],
+    "aliase": ["Feuerwehrfrau", "Feuerwehr"],
     "art": "beruf"
   },
   {
@@ -465,9 +423,7 @@
     "quelle": "Wikipedia: Schneewittchen",
     "emojis": "❄️⚪🍎🪞",
     "loesung": "Schneewittchen",
-    "aliase": [
-      "Schneewittchen und die sieben Zwerge"
-    ],
+    "aliase": ["Schneewittchen und die sieben Zwerge", "Snow White"],
     "art": "maerchen"
   },
   {
@@ -497,7 +453,7 @@
     "quelle": "Wikipedia: Yellow Submarine",
     "emojis": "💛🚢⬇️🌊",
     "loesung": "Yellow Submarine",
-    "aliase": [],
+    "aliase": ["Gelbes U-Boot"],
     "art": "lied"
   },
   {
@@ -540,9 +496,7 @@
     "quelle": "Wikipedia: Oben",
     "emojis": "🎈🎈🏠👴",
     "loesung": "Oben",
-    "aliase": [
-      "Up"
-    ],
+    "aliase": ["Up"],
     "art": "film"
   },
   {
@@ -571,9 +525,7 @@
     "version": 1,
     "emojis": "🌅🥖🥨",
     "loesung": "Bäcker",
-    "aliase": [
-      "Bäckerin"
-    ],
+    "aliase": ["Bäckerin"],
     "art": "beruf"
   },
   {
@@ -587,9 +539,7 @@
     "version": 1,
     "emojis": "🥨🍺🎡",
     "loesung": "München",
-    "aliase": [
-      "Munich"
-    ],
+    "aliase": ["Munich"],
     "art": "ort"
   },
   {
@@ -603,9 +553,7 @@
     "version": 1,
     "emojis": "🪟🏠🪨🚫",
     "loesung": "Wer im Glashaus sitzt, sollte nicht mit Steinen werfen",
-    "aliase": [
-      "Wer im Glashaus sitzt, soll nicht mit Steinen werfen"
-    ],
+    "aliase": ["Wer im Glashaus sitzt, soll nicht mit Steinen werfen", "Wer im Glashaus sitzt"],
     "art": "sprichwort"
   },
   {
@@ -650,7 +598,7 @@
     "quelle": "Wikipedia: Dornröschen",
     "emojis": "🌵🌹😴🏰",
     "loesung": "Dornröschen",
-    "aliase": [],
+    "aliase": ["Sleeping Beauty"],
     "art": "maerchen"
   },
   {
@@ -680,12 +628,7 @@
     "quelle": "Wikipedia: WALL·E",
     "emojis": "🤖🌱🚀",
     "loesung": "WALL·E",
-    "aliase": [
-      "Wall-E",
-      "Wall-E – Der Letzte räumt die Erde auf",
-      "WALLE",
-      "Wall E"
-    ],
+    "aliase": ["Wall-E", "Wall-E – Der Letzte räumt die Erde auf", "WALLE", "Wall E"],
     "art": "film"
   },
   {
@@ -713,10 +656,7 @@
     "version": 1,
     "emojis": "🛶🎭💧",
     "loesung": "Venedig",
-    "aliase": [
-      "Venice",
-      "Venezia"
-    ],
+    "aliase": ["Venice", "Venezia"],
     "art": "ort"
   },
   {
@@ -730,10 +670,7 @@
     "version": 1,
     "emojis": "🚀🌕👣",
     "loesung": "Astronaut",
-    "aliase": [
-      "Astronautin",
-      "Raumfahrer"
-    ],
+    "aliase": ["Astronautin", "Raumfahrer", "Kosmonaut"],
     "art": "beruf"
   },
   {
@@ -763,10 +700,7 @@
     "quelle": "Wikipedia: Der weiße Hai",
     "emojis": "🦈🏖️😱",
     "loesung": "Der weiße Hai",
-    "aliase": [
-      "Weißer Hai",
-      "Jaws"
-    ],
+    "aliase": ["Weißer Hai", "Jaws"],
     "art": "film"
   },
   {
@@ -781,10 +715,7 @@
     "quelle": "Wikipedia: Aschenputtel",
     "emojis": "👠🕛🎃",
     "loesung": "Aschenputtel",
-    "aliase": [
-      "Aschenbrödel",
-      "Cinderella"
-    ],
+    "aliase": ["Aschenbrödel", "Cinderella"],
     "art": "maerchen"
   },
   {
@@ -798,9 +729,7 @@
     "version": 1,
     "emojis": "🐕🗣️🚫🦷",
     "loesung": "Hunde, die bellen, beißen nicht",
-    "aliase": [
-      "Bellende Hunde beißen nicht"
-    ],
+    "aliase": ["Bellende Hunde beißen nicht"],
     "art": "sprichwort"
   },
   {
@@ -829,9 +758,7 @@
     "version": 1,
     "emojis": "🔺🐫👑⚱️",
     "loesung": "Ägypten",
-    "aliase": [
-      "Egypt"
-    ],
+    "aliase": ["Egypt"],
     "art": "ort"
   },
   {
@@ -846,9 +773,7 @@
     "quelle": "Wikipedia: Spider-Man",
     "emojis": "🕷️🕸️🦸‍♂️",
     "loesung": "Spider-Man",
-    "aliase": [
-      "Spiderman"
-    ],
+    "aliase": ["Spiderman"],
     "art": "film"
   },
   {
@@ -877,10 +802,7 @@
     "version": 1,
     "emojis": "🐝🐝🍯🧤",
     "loesung": "Imker",
-    "aliase": [
-      "Imkerin",
-      "Bienenzüchter"
-    ],
+    "aliase": ["Imkerin", "Bienenzüchter", "Bienenhalter"],
     "art": "beruf"
   },
   {
@@ -894,9 +816,7 @@
     "version": 1,
     "emojis": "🐈🚪🐭🐭💃",
     "loesung": "Wenn die Katze aus dem Haus ist, tanzen die Mäuse",
-    "aliase": [
-      "Ist die Katze aus dem Haus, tanzen die Mäuse"
-    ],
+    "aliase": ["Ist die Katze aus dem Haus, tanzen die Mäuse"],
     "art": "sprichwort"
   },
   {
@@ -911,9 +831,7 @@
     "quelle": "Wikipedia: Batman",
     "emojis": "🦇🦸‍♂️🌃",
     "loesung": "Batman",
-    "aliase": [
-      "The Batman"
-    ],
+    "aliase": ["The Batman"],
     "art": "film"
   },
   {
@@ -972,10 +890,7 @@
     "quelle": "Wikipedia: Charlie und die Schokoladenfabrik",
     "emojis": "🍫🏭🎩",
     "loesung": "Charlie und die Schokoladenfabrik",
-    "aliase": [
-      "Charlie and the Chocolate Factory",
-      "Willy Wonka"
-    ],
+    "aliase": ["Charlie and the Chocolate Factory", "Willy Wonka", "Schokoladenfabrik"],
     "art": "film"
   },
   {
@@ -1033,9 +948,7 @@
     "version": 1,
     "emojis": "🌱✂️🌷",
     "loesung": "Gärtner",
-    "aliase": [
-      "Gärtnerin"
-    ],
+    "aliase": ["Gärtnerin"],
     "art": "beruf"
   },
   {
@@ -1064,7 +977,7 @@
     "quelle": "Wikipedia: Die Sendung mit der Maus",
     "emojis": "🐭🐘🦆📺",
     "loesung": "Die Sendung mit der Maus",
-    "aliase": [],
+    "aliase": ["Die Maus"],
     "art": "serie"
   },
   {
@@ -1108,9 +1021,7 @@
     "quelle": "Wikipedia: Zurück in die Zukunft",
     "emojis": "⏪🔮🚗⚡",
     "loesung": "Zurück in die Zukunft",
-    "aliase": [
-      "Back to the Future"
-    ],
+    "aliase": ["Back to the Future"],
     "art": "film"
   },
   {
@@ -1139,9 +1050,7 @@
     "version": 1,
     "emojis": "🍕🍝👢",
     "loesung": "Italien",
-    "aliase": [
-      "Italy"
-    ],
+    "aliase": ["Italy"],
     "art": "ort"
   },
   {
@@ -1170,9 +1079,7 @@
     "version": 1,
     "emojis": "🎁🐴👄🚫",
     "loesung": "Einem geschenkten Gaul schaut man nicht ins Maul",
-    "aliase": [
-      "Einem geschenkten Gaul sieht man nicht ins Maul"
-    ],
+    "aliase": ["Einem geschenkten Gaul sieht man nicht ins Maul"],
     "art": "sprichwort"
   },
   {
@@ -1187,9 +1094,7 @@
     "quelle": "Wikipedia: Unser Sandmännchen",
     "emojis": "🏖️🧔‍♂️🌙💤",
     "loesung": "Unser Sandmännchen",
-    "aliase": [
-      "Sandmännchen"
-    ],
+    "aliase": ["Sandmännchen", "Sandmann"],
     "art": "serie"
   },
   {
@@ -1203,10 +1108,7 @@
     "version": 1,
     "emojis": "✂️💇🪮",
     "loesung": "Friseur",
-    "aliase": [
-      "Friseurin",
-      "Frisör"
-    ],
+    "aliase": ["Friseurin", "Frisör", "Friseuse", "Coiffeur"],
     "art": "beruf"
   },
   {
@@ -1221,7 +1123,7 @@
     "quelle": "Wikipedia: Die Bremer Stadtmusikanten",
     "emojis": "🫏🐕🐈🐓🎶",
     "loesung": "Die Bremer Stadtmusikanten",
-    "aliase": [],
+    "aliase": ["Stadtmusikanten"],
     "art": "maerchen"
   },
   {
@@ -1236,12 +1138,7 @@
     "quelle": "Wikipedia: Arielle, die Meerjungfrau",
     "emojis": "🧜‍♀️🦀🔱",
     "loesung": "Arielle, die Meerjungfrau",
-    "aliase": [
-      "Arielle",
-      "The Little Mermaid",
-      "Die kleine Meerjungfrau",
-      "Little Mermaid"
-    ],
+    "aliase": ["Arielle", "The Little Mermaid", "Die kleine Meerjungfrau", "Little Mermaid"],
     "art": "film"
   },
   {
@@ -1256,9 +1153,7 @@
     "quelle": "Wikipedia: Auf uns",
     "emojis": "⬆️👥🥂",
     "loesung": "Auf uns",
-    "aliase": [
-      "Ein Hoch auf uns"
-    ],
+    "aliase": ["Ein Hoch auf uns"],
     "art": "lied"
   },
   {
@@ -1272,9 +1167,7 @@
     "version": 1,
     "emojis": "🌷🧀🚲",
     "loesung": "Niederlande",
-    "aliase": [
-      "Holland"
-    ],
+    "aliase": ["Holland", "Netherlands"],
     "art": "ort"
   },
   {
@@ -1303,9 +1196,7 @@
     "quelle": "Wikipedia: Die Schöne und das Biest",
     "emojis": "👸🌹👹",
     "loesung": "Die Schöne und das Biest",
-    "aliase": [
-      "Beauty and the Beast"
-    ],
+    "aliase": ["Beauty and the Beast"],
     "art": "film"
   },
   {
@@ -1320,9 +1211,7 @@
     "quelle": "Wikipedia: Pumuckl",
     "emojis": "🧑‍🦰👻🪚🔨",
     "loesung": "Pumuckl",
-    "aliase": [
-      "Meister Eder und sein Pumuckl"
-    ],
+    "aliase": ["Meister Eder und sein Pumuckl"],
     "art": "serie"
   },
   {
@@ -1336,9 +1225,7 @@
     "version": 1,
     "emojis": "🐶🩺💉",
     "loesung": "Tierarzt",
-    "aliase": [
-      "Tierärztin"
-    ],
+    "aliase": ["Tierärztin", "Veterinär"],
     "art": "beruf"
   },
   {
@@ -1352,7 +1239,7 @@
     "version": 1,
     "emojis": "🧀🫕⛰️🕐",
     "loesung": "Schweiz",
-    "aliase": [],
+    "aliase": ["Switzerland"],
     "art": "ort"
   },
   {
@@ -1441,11 +1328,7 @@
     "quelle": "Wikipedia: Winnie Puuh",
     "emojis": "🧸🍯🎈",
     "loesung": "Winnie Puuh",
-    "aliase": [
-      "Winnie Puh",
-      "Winnie the Pooh",
-      "Pu der Bär"
-    ],
+    "aliase": ["Winnie Puh", "Winnie the Pooh", "Pu der Bär"],
     "art": "film"
   },
   {
@@ -1487,11 +1370,7 @@
     "version": 1,
     "emojis": "✉️🚲📦",
     "loesung": "Postbote",
-    "aliase": [
-      "Postbotin",
-      "Briefträger",
-      "Briefträgerin"
-    ],
+    "aliase": ["Postbotin", "Briefträger", "Briefträgerin", "Paketbote", "Briefzusteller"],
     "art": "beruf"
   },
   {
@@ -1536,9 +1415,7 @@
     "quelle": "Wikipedia: Der Wolf und die sieben Geißlein",
     "emojis": "🐺🐐🐐🕰️",
     "loesung": "Der Wolf und die sieben Geißlein",
-    "aliase": [
-      "Die sieben Geißlein"
-    ],
+    "aliase": ["Die sieben Geißlein"],
     "art": "maerchen"
   },
   {
@@ -1567,10 +1444,7 @@
     "quelle": "Wikipedia: Wer wird Millionär?",
     "emojis": "🧑❓💰",
     "loesung": "Wer wird Millionär?",
-    "aliase": [
-      "WWM",
-      "Wer wird Millionär"
-    ],
+    "aliase": ["WWM", "Wer wird Millionär"],
     "art": "serie"
   },
   {
@@ -1584,9 +1458,7 @@
     "version": 1,
     "emojis": "🏔️🥇🧗",
     "loesung": "Mount Everest",
-    "aliase": [
-      "Everest"
-    ],
+    "aliase": ["Everest"],
     "art": "ort"
   },
   {
@@ -1601,9 +1473,7 @@
     "quelle": "Wikipedia: Das Dschungelbuch",
     "emojis": "🐻🐍🐅👦",
     "loesung": "Das Dschungelbuch",
-    "aliase": [
-      "The Jungle Book"
-    ],
+    "aliase": ["The Jungle Book"],
     "art": "film"
   },
   {
@@ -1618,9 +1488,7 @@
     "quelle": "Wikipedia: Stille Nacht, heilige Nacht",
     "emojis": "🤫🌙⭐👶",
     "loesung": "Stille Nacht, heilige Nacht",
-    "aliase": [
-      "Stille Nacht"
-    ],
+    "aliase": ["Stille Nacht"],
     "art": "lied"
   },
   {
@@ -1634,9 +1502,7 @@
     "version": 1,
     "emojis": "🔪🍳🧂",
     "loesung": "Koch",
-    "aliase": [
-      "Köchin"
-    ],
+    "aliase": ["Köchin", "Küchenchef"],
     "art": "beruf"
   },
   {
@@ -1650,10 +1516,7 @@
     "version": 1,
     "emojis": "💨➡️🔥",
     "loesung": "Wo Rauch ist, ist auch Feuer",
-    "aliase": [
-      "Kein Rauch ohne Feuer",
-      "Wo Rauch ist, da ist auch Feuer"
-    ],
+    "aliase": ["Kein Rauch ohne Feuer", "Wo Rauch ist, da ist auch Feuer"],
     "art": "sprichwort"
   },
   {
@@ -1697,10 +1560,7 @@
     "version": 1,
     "emojis": "🏖️💃⚽🎉",
     "loesung": "Rio de Janeiro",
-    "aliase": [
-      "Rio",
-      "Copacabana"
-    ],
+    "aliase": ["Rio", "Copacabana"],
     "art": "ort"
   },
   {
@@ -1729,9 +1589,7 @@
     "version": 1,
     "emojis": "🌲🌲🌲🙈",
     "loesung": "Den Wald vor lauter Bäumen nicht sehen",
-    "aliase": [
-      "Man sieht den Wald vor lauter Bäumen nicht"
-    ],
+    "aliase": ["Man sieht den Wald vor lauter Bäumen nicht"],
     "art": "sprichwort"
   },
   {
@@ -1746,9 +1604,7 @@
     "quelle": "Wikipedia: O Tannenbaum",
     "emojis": "😮🎄🌲",
     "loesung": "O Tannenbaum",
-    "aliase": [
-      "Oh Tannenbaum"
-    ],
+    "aliase": ["Oh Tannenbaum"],
     "art": "lied"
   },
   {
@@ -1777,10 +1633,7 @@
     "version": 1,
     "emojis": "🔍👣🧥",
     "loesung": "Detektiv",
-    "aliase": [
-      "Detektivin",
-      "Privatdetektiv"
-    ],
+    "aliase": ["Detektivin", "Privatdetektiv", "Ermittler"],
     "art": "beruf"
   },
   {
@@ -1809,10 +1662,7 @@
     "quelle": "Wikipedia: Haus des Geldes",
     "emojis": "🏠💶🎭",
     "loesung": "Haus des Geldes",
-    "aliase": [
-      "La Casa de Papel",
-      "Money Heist"
-    ],
+    "aliase": ["La Casa de Papel", "Money Heist"],
     "art": "serie"
   },
   {
@@ -1827,9 +1677,7 @@
     "quelle": "Wikipedia: Tischlein deck dich",
     "emojis": "🍽️🫏🪵",
     "loesung": "Tischlein deck dich",
-    "aliase": [
-      "Tischleindeckdich"
-    ],
+    "aliase": ["Tischleindeckdich"],
     "art": "maerchen"
   },
   {
@@ -1843,9 +1691,7 @@
     "version": 1,
     "emojis": "🐈🛍️💶",
     "loesung": "Die Katze im Sack kaufen",
-    "aliase": [
-      "Die Katze im Sack"
-    ],
+    "aliase": ["Die Katze im Sack"],
     "art": "sprichwort"
   },
   {
@@ -1860,9 +1706,7 @@
     "quelle": "Wikipedia: Matrix",
     "emojis": "💊🕶️🐇",
     "loesung": "Matrix",
-    "aliase": [
-      "The Matrix"
-    ],
+    "aliase": ["The Matrix"],
     "art": "film"
   },
   {
@@ -1891,9 +1735,7 @@
     "version": 1,
     "emojis": "🦢🪨🏰",
     "loesung": "Schloss Neuschwanstein",
-    "aliase": [
-      "Neuschwanstein"
-    ],
+    "aliase": ["Neuschwanstein"],
     "art": "ort"
   },
   {
@@ -1908,9 +1750,7 @@
     "quelle": "Wikipedia: Fluch der Karibik",
     "emojis": "👻☠️🚢🏝️",
     "loesung": "Fluch der Karibik",
-    "aliase": [
-      "Pirates of the Caribbean"
-    ],
+    "aliase": ["Pirates of the Caribbean"],
     "art": "film"
   },
   {
@@ -1924,9 +1764,7 @@
     "version": 1,
     "emojis": "🍅🍅👀",
     "loesung": "Tomaten auf den Augen haben",
-    "aliase": [
-      "Tomaten auf den Augen"
-    ],
+    "aliase": ["Tomaten auf den Augen"],
     "art": "sprichwort"
   },
   {
@@ -1941,9 +1779,7 @@
     "quelle": "Wikipedia: Die Schlümpfe",
     "emojis": "🔵🍄🏘️",
     "loesung": "Die Schlümpfe",
-    "aliase": [
-      "The Smurfs"
-    ],
+    "aliase": ["The Smurfs"],
     "art": "serie"
   },
   {
@@ -1957,11 +1793,7 @@
     "version": 1,
     "emojis": "🎩🐇🪄",
     "loesung": "Zauberer",
-    "aliase": [
-      "Zauberin",
-      "Zauberkünstler",
-      "Magier"
-    ],
+    "aliase": ["Zauberin", "Zauberkünstler", "Magier"],
     "art": "beruf"
   },
   {
@@ -1976,9 +1808,7 @@
     "quelle": "Wikipedia: Das hässliche Entlein",
     "emojis": "🦆😖🦢",
     "loesung": "Das hässliche Entlein",
-    "aliase": [
-      "Hässliches Entlein"
-    ],
+    "aliase": ["Hässliches Entlein"],
     "art": "maerchen"
   },
   {
@@ -1997,7 +1827,8 @@
       "Kevin allein zu Hause",
       "Home Alone",
       "Kevin allein zu Haus",
-      "Allein zu Haus"
+      "Allein zu Haus",
+      "Kevin"
     ],
     "art": "film"
   },
@@ -2013,10 +1844,7 @@
     "quelle": "Wikipedia: Ein Stern (der deinen Namen trägt)",
     "emojis": "⭐📛",
     "loesung": "Ein Stern (der deinen Namen trägt)",
-    "aliase": [
-      "Ein Stern",
-      "Ein Stern, der deinen Namen trägt"
-    ],
+    "aliase": ["Ein Stern", "Ein Stern, der deinen Namen trägt"],
     "art": "lied"
   },
   {
@@ -2030,12 +1858,7 @@
     "version": 1,
     "emojis": "🐷🍀",
     "loesung": "Schwein gehabt",
-    "aliase": [
-      "Schweineglück",
-      "Sau Glück",
-      "Glück gehabt",
-      "Glücksschwein"
-    ],
+    "aliase": ["Schweineglück", "Sau Glück", "Glück gehabt", "Glücksschwein"],
     "art": "sprichwort"
   },
   {
@@ -2050,9 +1873,7 @@
     "quelle": "Wikipedia: Drei Haselnüsse für Aschenbrödel",
     "emojis": "🌰🌰🌰👸🐴❄️",
     "loesung": "Drei Haselnüsse für Aschenbrödel",
-    "aliase": [
-      "Drei Nüsse für Aschenbrödel"
-    ],
+    "aliase": ["Drei Nüsse für Aschenbrödel"],
     "art": "film"
   },
   {
@@ -2067,10 +1888,7 @@
     "quelle": "Wikipedia: Peppa Wutz",
     "emojis": "🐷👧💦",
     "loesung": "Peppa Wutz",
-    "aliase": [
-      "Peppa Pig",
-      "Peppa"
-    ],
+    "aliase": ["Peppa Pig", "Peppa"],
     "art": "serie"
   },
   {
@@ -2084,9 +1902,7 @@
     "version": 1,
     "emojis": "🏫📚🍎",
     "loesung": "Lehrer",
-    "aliase": [
-      "Lehrerin"
-    ],
+    "aliase": ["Lehrerin"],
     "art": "beruf"
   },
   {
@@ -2100,9 +1916,7 @@
     "version": 1,
     "emojis": "🌭🏦🏙️",
     "loesung": "Frankfurt",
-    "aliase": [
-      "Frankfurt am Main"
-    ],
+    "aliase": ["Frankfurt am Main"],
     "art": "ort"
   },
   {
@@ -2116,9 +1930,7 @@
     "version": 1,
     "emojis": "🐻🕺🎉",
     "loesung": "Da steppt der Bär",
-    "aliase": [
-      "Hier steppt der Bär"
-    ],
+    "aliase": ["Hier steppt der Bär"],
     "art": "sprichwort"
   },
   {
@@ -2133,10 +1945,7 @@
     "quelle": "Wikipedia: Der Pate",
     "emojis": "🤵🤌🍊🍝",
     "loesung": "Der Pate",
-    "aliase": [
-      "The Godfather",
-      "Godfather"
-    ],
+    "aliase": ["The Godfather", "Godfather"],
     "art": "film"
   },
   {
@@ -2151,12 +1960,7 @@
     "quelle": "Wikipedia: Major Tom (völlig losgelöst)",
     "emojis": "🎖️🧑‍🚀🌌",
     "loesung": "Major Tom (völlig losgelöst)",
-    "aliase": [
-      "Major Tom",
-      "Völlig losgelöst",
-      "Space Oddity",
-      "Major Tom völlig losgelöst"
-    ],
+    "aliase": ["Major Tom", "Völlig losgelöst", "Space Oddity", "Major Tom völlig losgelöst"],
     "art": "lied"
   },
   {
@@ -2201,10 +2005,7 @@
     "quelle": "Wikipedia: Drachenzähmen leicht gemacht",
     "emojis": "🐉🤝👦🔥",
     "loesung": "Drachenzähmen leicht gemacht",
-    "aliase": [
-      "How to Train Your Dragon",
-      "Drachenzähmen"
-    ],
+    "aliase": ["How to Train Your Dragon", "Drachenzähmen"],
     "art": "film"
   },
   {
@@ -2218,9 +2019,7 @@
     "version": 1,
     "emojis": "🙅‍♂️🍺",
     "loesung": "Das ist nicht mein Bier",
-    "aliase": [
-      "Nicht mein Bier"
-    ],
+    "aliase": ["Nicht mein Bier"],
     "art": "sprichwort"
   },
   {
@@ -2234,11 +2033,7 @@
     "version": 1,
     "emojis": "🪑🔨🪚🚪",
     "loesung": "Schreiner",
-    "aliase": [
-      "Schreinerin",
-      "Tischler",
-      "Tischlerin"
-    ],
+    "aliase": ["Schreinerin", "Tischler", "Tischlerin"],
     "art": "beruf"
   },
   {
@@ -2268,9 +2063,7 @@
     "quelle": "Wikipedia: Susi und Strolch",
     "emojis": "🐕🍝🐕💕",
     "loesung": "Susi und Strolch",
-    "aliase": [
-      "Lady and the Tramp"
-    ],
+    "aliase": ["Lady and the Tramp"],
     "art": "film"
   },
   {
@@ -2299,11 +2092,7 @@
     "version": 1,
     "emojis": "👂🚉❓",
     "loesung": "Ich verstehe nur Bahnhof",
-    "aliase": [
-      "Nur Bahnhof verstehen",
-      "Ich versteh nur Bahnhof",
-      "Nur Bahnhof"
-    ],
+    "aliase": ["Nur Bahnhof verstehen", "Ich versteh nur Bahnhof", "Nur Bahnhof"],
     "art": "sprichwort"
   },
   {
@@ -2332,9 +2121,7 @@
     "version": 1,
     "emojis": "🎡🍰☕🎻",
     "loesung": "Wien",
-    "aliase": [
-      "Vienna"
-    ],
+    "aliase": ["Vienna"],
     "art": "ort"
   },
   {
@@ -2349,9 +2136,7 @@
     "quelle": "Wikipedia: Zoomania",
     "emojis": "🦊🐰🚓🏙️",
     "loesung": "Zoomania",
-    "aliase": [
-      "Zootopia"
-    ],
+    "aliase": ["Zootopia"],
     "art": "film"
   },
   {
@@ -2380,10 +2165,7 @@
     "version": 1,
     "emojis": "🧱🧱🏗️",
     "loesung": "Maurer",
-    "aliase": [
-      "Maurerin",
-      "Bauarbeiter"
-    ],
+    "aliase": ["Maurerin", "Bauarbeiter"],
     "art": "beruf"
   },
   {
@@ -2397,9 +2179,7 @@
     "version": 1,
     "emojis": "🐻🪢🙋",
     "loesung": "Jemandem einen Bären aufbinden",
-    "aliase": [
-      "Einen Bären aufbinden"
-    ],
+    "aliase": ["Einen Bären aufbinden"],
     "art": "sprichwort"
   },
   {
@@ -2414,9 +2194,7 @@
     "quelle": "Wikipedia: Alles steht Kopf",
     "emojis": "😀😢😡😱🤢",
     "loesung": "Alles steht Kopf",
-    "aliase": [
-      "Inside Out"
-    ],
+    "aliase": ["Inside Out"],
     "art": "film"
   },
   {
@@ -2446,9 +2224,7 @@
     "quelle": "Wikipedia: Sherlock",
     "emojis": "🕵️‍♂️🔍🎻",
     "loesung": "Sherlock",
-    "aliase": [
-      "Sherlock Holmes"
-    ],
+    "aliase": ["Sherlock Holmes"],
     "art": "serie"
   },
   {
@@ -2462,9 +2238,7 @@
     "version": 1,
     "emojis": "🎰🎲🌵",
     "loesung": "Las Vegas",
-    "aliase": [
-      "Vegas"
-    ],
+    "aliase": ["Vegas"],
     "art": "ort"
   },
   {
@@ -2479,9 +2253,7 @@
     "quelle": "Wikipedia: Vaiana",
     "emojis": "🌊🛶🐓🏝️",
     "loesung": "Vaiana",
-    "aliase": [
-      "Moana"
-    ],
+    "aliase": ["Moana"],
     "art": "film"
   },
   {
@@ -2495,9 +2267,7 @@
     "version": 1,
     "emojis": "🦪➡️🐖🐖",
     "loesung": "Perlen vor die Säue werfen",
-    "aliase": [
-      "Perlen vor die Säue"
-    ],
+    "aliase": ["Perlen vor die Säue"],
     "art": "sprichwort"
   },
   {
@@ -2527,10 +2297,7 @@
     "quelle": "Wikipedia: Coco",
     "emojis": "💀🎸🕯️🌼",
     "loesung": "Coco",
-    "aliase": [
-      "Coco – Lebendiger als das Leben",
-      "Das Leben ist ein Fest"
-    ],
+    "aliase": ["Coco – Lebendiger als das Leben", "Das Leben ist ein Fest"],
     "art": "film"
   },
   {
@@ -2544,11 +2311,7 @@
     "version": 1,
     "emojis": "🚿🔧🚽",
     "loesung": "Klempner",
-    "aliase": [
-      "Klempnerin",
-      "Installateur",
-      "Installateurin"
-    ],
+    "aliase": ["Klempnerin", "Installateur", "Installateurin", "Spengler"],
     "art": "beruf"
   },
   {
@@ -2562,10 +2325,7 @@
     "version": 1,
     "emojis": "🏟️🍝🛵",
     "loesung": "Rom",
-    "aliase": [
-      "Rome",
-      "Roma"
-    ],
+    "aliase": ["Rome", "Roma"],
     "art": "ort"
   },
   {
@@ -2580,9 +2340,7 @@
     "quelle": "Wikipedia: Mr. Bean",
     "emojis": "🫘🧸🚗",
     "loesung": "Mr. Bean",
-    "aliase": [
-      "Mister Bean"
-    ],
+    "aliase": ["Mister Bean"],
     "art": "serie"
   },
   {
@@ -2597,9 +2355,7 @@
     "quelle": "Wikipedia: Der gestiefelte Kater",
     "emojis": "🐈👢🎩",
     "loesung": "Der gestiefelte Kater",
-    "aliase": [
-      "Gestiefelter Kater"
-    ],
+    "aliase": ["Gestiefelter Kater"],
     "art": "maerchen"
   },
   {
@@ -2613,9 +2369,7 @@
     "version": 1,
     "emojis": "🦉➡️🏛️",
     "loesung": "Eulen nach Athen tragen",
-    "aliase": [
-      "Eulen nach Athen"
-    ],
+    "aliase": ["Eulen nach Athen"],
     "art": "sprichwort"
   },
   {
@@ -2630,10 +2384,7 @@
     "quelle": "Wikipedia: Die Unglaublichen",
     "emojis": "🦸👨‍👩‍👧‍👦",
     "loesung": "Die Unglaublichen",
-    "aliase": [
-      "The Incredibles",
-      "Die Unglaublichen – The Incredibles"
-    ],
+    "aliase": ["The Incredibles", "Die Unglaublichen – The Incredibles"],
     "art": "film"
   },
   {
@@ -2662,9 +2413,7 @@
     "version": 1,
     "emojis": "🧊🌋♨️🌌",
     "loesung": "Island",
-    "aliase": [
-      "Iceland"
-    ],
+    "aliase": ["Iceland"],
     "art": "ort"
   },
   {
@@ -2679,9 +2428,7 @@
     "quelle": "Wikipedia: Der Zauberer von Oz",
     "emojis": "🌪️👠🦁🧙",
     "loesung": "Der Zauberer von Oz",
-    "aliase": [
-      "The Wizard of Oz"
-    ],
+    "aliase": ["The Wizard of Oz"],
     "art": "film"
   },
   {
@@ -2695,9 +2442,7 @@
     "version": 1,
     "emojis": "🪰🪰🤚",
     "loesung": "Zwei Fliegen mit einer Klappe schlagen",
-    "aliase": [
-      "Zwei Fliegen mit einer Klappe"
-    ],
+    "aliase": ["Zwei Fliegen mit einer Klappe"],
     "art": "sprichwort"
   },
   {
@@ -2726,9 +2471,7 @@
     "version": 1,
     "emojis": "🎼🎻🎶🙌",
     "loesung": "Dirigent",
-    "aliase": [
-      "Dirigentin"
-    ],
+    "aliase": ["Dirigentin", "Kapellmeister"],
     "art": "beruf"
   },
   {
@@ -2802,9 +2545,7 @@
     "quelle": "Wikipedia: Good Bye, Lenin!",
     "emojis": "👋🧔🥒🧱",
     "loesung": "Good Bye, Lenin!",
-    "aliase": [
-      "Goodbye Lenin"
-    ],
+    "aliase": ["Goodbye Lenin"],
     "art": "film"
   },
   {
@@ -2819,9 +2560,7 @@
     "quelle": "Wikipedia: Wickie und die starken Männer",
     "emojis": "⛵💪👦💡",
     "loesung": "Wickie und die starken Männer",
-    "aliase": [
-      "Wickie"
-    ],
+    "aliase": ["Wickie"],
     "art": "serie"
   },
   {
@@ -2835,9 +2574,7 @@
     "version": 1,
     "emojis": "🏺⛏️🗺️",
     "loesung": "Archäologe",
-    "aliase": [
-      "Archäologin"
-    ],
+    "aliase": ["Archäologin"],
     "art": "beruf"
   },
   {
@@ -2880,9 +2617,7 @@
     "quelle": "Wikipedia: Die unendliche Geschichte",
     "emojis": "♾️📖🐉",
     "loesung": "Die unendliche Geschichte",
-    "aliase": [
-      "The NeverEnding Story"
-    ],
+    "aliase": ["The NeverEnding Story"],
     "art": "film"
   },
   {
@@ -2897,9 +2632,7 @@
     "quelle": "Wikipedia: Hänschen klein",
     "emojis": "🧒🚶🌍",
     "loesung": "Hänschen klein",
-    "aliase": [
-      "Hänschen klein ging allein"
-    ],
+    "aliase": ["Hänschen klein ging allein"],
     "art": "lied"
   },
   {
@@ -2914,9 +2647,7 @@
     "quelle": "Wikipedia: Das tapfere Schneiderlein",
     "emojis": "🪡🪰🪰💪",
     "loesung": "Das tapfere Schneiderlein",
-    "aliase": [
-      "Tapferes Schneiderlein"
-    ],
+    "aliase": ["Tapferes Schneiderlein"],
     "art": "maerchen"
   },
   {
@@ -2931,9 +2662,7 @@
     "quelle": "Wikipedia: Gute Zeiten, schlechte Zeiten",
     "emojis": "👍⏰👎⏰",
     "loesung": "Gute Zeiten, schlechte Zeiten",
-    "aliase": [
-      "GZSZ"
-    ],
+    "aliase": ["GZSZ"],
     "art": "serie"
   },
   {
@@ -2948,9 +2677,7 @@
     "quelle": "Wikipedia: Star Wars",
     "emojis": "⭐⚔️🌌",
     "loesung": "Star Wars",
-    "aliase": [
-      "Krieg der Sterne"
-    ],
+    "aliase": ["Krieg der Sterne"],
     "art": "film"
   },
   {
@@ -2978,9 +2705,7 @@
     "version": 1,
     "emojis": "🌮🌵🎺",
     "loesung": "Mexiko",
-    "aliase": [
-      "Mexico"
-    ],
+    "aliase": ["Mexico"],
     "art": "ort"
   },
   {
@@ -2994,12 +2719,7 @@
     "version": 1,
     "emojis": "🌦️🐸📺",
     "loesung": "Meteorologe",
-    "aliase": [
-      "Meteorologin",
-      "Wetterfrosch",
-      "Wettermoderator",
-      "Wettermann"
-    ],
+    "aliase": ["Meteorologin", "Wetterfrosch", "Wettermoderator", "Wettermann"],
     "art": "beruf"
   },
   {
@@ -3029,10 +2749,7 @@
     "quelle": "Wikipedia: Die Tribute von Panem",
     "emojis": "🏹👧🔥",
     "loesung": "Die Tribute von Panem",
-    "aliase": [
-      "The Hunger Games",
-      "Hunger Games"
-    ],
+    "aliase": ["The Hunger Games", "Hunger Games", "Panem"],
     "art": "film"
   },
   {
@@ -3061,9 +2778,7 @@
     "version": 1,
     "emojis": "💧💧🪨🕳️",
     "loesung": "Steter Tropfen höhlt den Stein",
-    "aliase": [
-      "Ein steter Tropfen höhlt den Stein"
-    ],
+    "aliase": ["Ein steter Tropfen höhlt den Stein"],
     "art": "sprichwort"
   },
   {
@@ -3092,9 +2807,7 @@
     "version": 1,
     "emojis": "🍁🫎🏒",
     "loesung": "Kanada",
-    "aliase": [
-      "Canada"
-    ],
+    "aliase": ["Canada"],
     "art": "ort"
   },
   {
@@ -3109,9 +2822,7 @@
     "quelle": "Wikipedia: Die Monster AG",
     "emojis": "👹🚪👧🏭",
     "loesung": "Die Monster AG",
-    "aliase": [
-      "Monsters, Inc."
-    ],
+    "aliase": ["Monsters, Inc."],
     "art": "film"
   },
   {
@@ -3126,10 +2837,7 @@
     "quelle": "Wikipedia: Bruder Jakob",
     "emojis": "👬😴🔔",
     "loesung": "Bruder Jakob",
-    "aliase": [
-      "Frère Jacques",
-      "Bruder Jakob schläfst du noch"
-    ],
+    "aliase": ["Frère Jacques", "Bruder Jakob schläfst du noch"],
     "art": "lied"
   },
   {
@@ -3143,12 +2851,7 @@
     "version": 1,
     "emojis": "🐑🐑🐕",
     "loesung": "Schäfer",
-    "aliase": [
-      "Schäferin",
-      "Hirte",
-      "Hirtin",
-      "Schafhirte"
-    ],
+    "aliase": ["Schäferin", "Hirte", "Hirtin", "Schafhirte"],
     "art": "beruf"
   },
   {
@@ -3162,9 +2865,7 @@
     "version": 1,
     "emojis": "⏰➡️💡",
     "loesung": "Kommt Zeit, kommt Rat",
-    "aliase": [
-      "Kommt Zeit kommt Rat"
-    ],
+    "aliase": ["Kommt Zeit kommt Rat"],
     "art": "sprichwort"
   },
   {
@@ -3209,9 +2910,7 @@
     "quelle": "Wikipedia: Der Bergdoktor",
     "emojis": "⛰️👨‍⚕️",
     "loesung": "Der Bergdoktor",
-    "aliase": [
-      "Bergdoktor"
-    ],
+    "aliase": ["Bergdoktor"],
     "art": "serie"
   },
   {
@@ -3225,9 +2924,7 @@
     "version": 1,
     "emojis": "🕳️🦕🌊",
     "loesung": "Loch Ness",
-    "aliase": [
-      "Nessie"
-    ],
+    "aliase": ["Nessie"],
     "art": "ort"
   },
   {
@@ -3242,9 +2939,7 @@
     "quelle": "Wikipedia: Keinohrhasen",
     "emojis": "🚫👂🐰",
     "loesung": "Keinohrhasen",
-    "aliase": [
-      "Kein Ohr Hasen"
-    ],
+    "aliase": ["Kein Ohr Hasen"],
     "art": "film"
   },
   {
@@ -3258,9 +2953,7 @@
     "version": 1,
     "emojis": "🐦✋🕊️🏠",
     "loesung": "Lieber den Spatz in der Hand als die Taube auf dem Dach",
-    "aliase": [
-      "Besser den Spatz in der Hand als die Taube auf dem Dach"
-    ],
+    "aliase": ["Besser den Spatz in der Hand als die Taube auf dem Dach"],
     "art": "sprichwort"
   },
   {
@@ -3290,9 +2983,7 @@
     "quelle": "Wikipedia: Pippi Langstrumpf",
     "emojis": "👧🧦🐴🐒",
     "loesung": "Pippi Langstrumpf",
-    "aliase": [
-      "Pippi"
-    ],
+    "aliase": ["Pippi"],
     "art": "film"
   },
   {
@@ -3306,11 +2997,7 @@
     "version": 1,
     "emojis": "🛟🏊🏖️",
     "loesung": "Rettungsschwimmer",
-    "aliase": [
-      "Rettungsschwimmerin",
-      "Bademeister",
-      "Lebensretter"
-    ],
+    "aliase": ["Rettungsschwimmerin", "Bademeister", "Lebensretter"],
     "art": "beruf"
   },
   {
@@ -3324,12 +3011,7 @@
     "version": 1,
     "emojis": "💦⬇️🌈🛳️",
     "loesung": "Niagarafälle",
-    "aliase": [
-      "Niagarafall",
-      "Niagara Falls",
-      "Niagara",
-      "Niagara-Fälle"
-    ],
+    "aliase": ["Niagarafall", "Niagara Falls", "Niagara", "Niagara-Fälle"],
     "art": "ort"
   },
   {
@@ -3446,9 +3128,7 @@
     "version": 1,
     "emojis": "🐊😭",
     "loesung": "Krokodilstränen weinen",
-    "aliase": [
-      "Krokodilstränen vergießen"
-    ],
+    "aliase": ["Krokodilstränen vergießen"],
     "art": "sprichwort"
   },
   {
@@ -3463,10 +3143,7 @@
     "quelle": "Wikipedia: Raumschiff Enterprise",
     "emojis": "🚀🖖",
     "loesung": "Raumschiff Enterprise",
-    "aliase": [
-      "Star Trek",
-      "Enterprise"
-    ],
+    "aliase": ["Star Trek", "Enterprise"],
     "art": "serie"
   },
   {
@@ -3480,11 +3157,7 @@
     "version": 1,
     "emojis": "🚜🐄🌾",
     "loesung": "Landwirt",
-    "aliase": [
-      "Landwirtin",
-      "Bauer",
-      "Bäuerin"
-    ],
+    "aliase": ["Landwirtin", "Bauer", "Bäuerin"],
     "art": "beruf"
   },
   {
@@ -3499,9 +3172,7 @@
     "quelle": "Wikipedia: Vom Fischer und seiner Frau",
     "emojis": "🎣🐟🏚️🏰",
     "loesung": "Vom Fischer und seiner Frau",
-    "aliase": [
-      "Der Fischer und seine Frau"
-    ],
+    "aliase": ["Der Fischer und seine Frau"],
     "art": "maerchen"
   },
   {
@@ -3545,7 +3216,7 @@
     "version": 1,
     "emojis": "💃🥘☀️",
     "loesung": "Spanien",
-    "aliase": [],
+    "aliase": ["Spain"],
     "art": "ort"
   },
   {
@@ -3559,9 +3230,7 @@
     "version": 1,
     "emojis": "🥶🦶",
     "loesung": "Kalte Füße bekommen",
-    "aliase": [
-      "Kalte Füße kriegen"
-    ],
+    "aliase": ["Kalte Füße kriegen"],
     "art": "sprichwort"
   },
   {
@@ -3576,9 +3245,7 @@
     "quelle": "Wikipedia: Der Grinch",
     "emojis": "💚🎄😠",
     "loesung": "Der Grinch",
-    "aliase": [
-      "Wie der Grinch Weihnachten gestohlen hat"
-    ],
+    "aliase": ["Wie der Grinch Weihnachten gestohlen hat"],
     "art": "film"
   },
   {
@@ -3607,11 +3274,7 @@
     "version": 1,
     "emojis": "🚗🔧🛞",
     "loesung": "Mechaniker",
-    "aliase": [
-      "Mechanikerin",
-      "Kfz-Mechaniker",
-      "Kfz-Mechatroniker"
-    ],
+    "aliase": ["Mechanikerin", "Kfz-Mechaniker", "Kfz-Mechatroniker"],
     "art": "beruf"
   },
   {
@@ -3625,9 +3288,7 @@
     "version": 1,
     "emojis": "🏛️🫒🥗",
     "loesung": "Griechenland",
-    "aliase": [
-      "Greece"
-    ],
+    "aliase": ["Greece"],
     "art": "ort"
   },
   {
@@ -3641,9 +3302,7 @@
     "version": 1,
     "emojis": "☀️👏🌆🚫",
     "loesung": "Man soll den Tag nicht vor dem Abend loben",
-    "aliase": [
-      "Du sollst den Tag nicht vor dem Abend loben"
-    ],
+    "aliase": ["Du sollst den Tag nicht vor dem Abend loben"],
     "art": "sprichwort"
   },
   {
@@ -3658,10 +3317,7 @@
     "quelle": "Wikipedia: James Bond",
     "emojis": "🍸🕵️‍♂️🎰",
     "loesung": "James Bond",
-    "aliase": [
-      "007",
-      "Bond"
-    ],
+    "aliase": ["007", "Bond"],
     "art": "film"
   },
   {
@@ -3676,7 +3332,7 @@
     "quelle": "Wikipedia: Lemon Tree",
     "emojis": "🍋🌳",
     "loesung": "Lemon Tree",
-    "aliase": [],
+    "aliase": ["Zitronenbaum"],
     "art": "lied"
   },
   {
@@ -3691,9 +3347,7 @@
     "quelle": "Wikipedia: Der Hase und der Igel",
     "emojis": "🐇🦔🏁",
     "loesung": "Der Hase und der Igel",
-    "aliase": [
-      "Hase und Igel"
-    ],
+    "aliase": ["Hase und Igel"],
     "art": "maerchen"
   },
   {
@@ -3708,9 +3362,7 @@
     "quelle": "Wikipedia: Pokémon",
     "emojis": "⚡🐭🎒",
     "loesung": "Pokémon",
-    "aliase": [
-      "Pokemon"
-    ],
+    "aliase": ["Pokemon"],
     "art": "serie"
   },
   {
@@ -3725,10 +3377,7 @@
     "quelle": "Wikipedia: Und täglich grüßt das Murmeltier",
     "emojis": "🔁⏰👋🐿️",
     "loesung": "Und täglich grüßt das Murmeltier",
-    "aliase": [
-      "Groundhog Day",
-      "Täglich grüßt das Murmeltier"
-    ],
+    "aliase": ["Groundhog Day", "Täglich grüßt das Murmeltier"],
     "art": "film"
   },
   {
@@ -3742,9 +3391,7 @@
     "version": 1,
     "emojis": "🖼️🗣️💬💬",
     "loesung": "Ein Bild sagt mehr als tausend Worte",
-    "aliase": [
-      "Ein Bild sagt mehr als 1000 Worte"
-    ],
+    "aliase": ["Ein Bild sagt mehr als 1000 Worte"],
     "art": "sprichwort"
   },
   {
@@ -3758,11 +3405,7 @@
     "version": 1,
     "emojis": "🍷👃👅",
     "loesung": "Sommelier",
-    "aliase": [
-      "Sommelière",
-      "Weinkellner",
-      "Sommelierin"
-    ],
+    "aliase": ["Sommelière", "Weinkellner", "Sommelierin", "Weinkenner"],
     "art": "beruf"
   },
   {
@@ -3792,9 +3435,7 @@
     "quelle": "Wikipedia: Däumelinchen",
     "emojis": "👍👧🌷",
     "loesung": "Däumelinchen",
-    "aliase": [
-      "Thumbelina"
-    ],
+    "aliase": ["Thumbelina"],
     "art": "maerchen"
   }
 ]

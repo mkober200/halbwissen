@@ -34,15 +34,15 @@
       },
       {
         "antwort": "Krokodil",
-        "aliase": []
+        "aliase": ["Krokodile"]
       },
       {
         "antwort": "Koala",
-        "aliase": ["Koalabär"]
+        "aliase": ["Koalabär", "Koalas"]
       },
       {
         "antwort": "Kakadu",
-        "aliase": []
+        "aliase": ["Kakadus"]
       },
       {
         "antwort": "Kolibri",
@@ -58,7 +58,7 @@
       },
       {
         "antwort": "Kröte",
-        "aliase": []
+        "aliase": ["Kröten"]
       },
       {
         "antwort": "Käfer",
@@ -70,19 +70,19 @@
       },
       {
         "antwort": "Krake",
-        "aliase": []
+        "aliase": ["Kraken"]
       },
       {
         "antwort": "Kranich",
-        "aliase": []
+        "aliase": ["Kraniche"]
       },
       {
         "antwort": "Kuckuck",
-        "aliase": []
+        "aliase": ["Kuckucke"]
       },
       {
         "antwort": "Kiwi",
-        "aliase": []
+        "aliase": ["Kiwis"]
       },
       {
         "antwort": "Kondor",
@@ -243,6 +243,82 @@
       {
         "antwort": "Karnickel",
         "aliase": []
+      },
+      {
+        "antwort": "Kernbeißer",
+        "aliase": []
+      },
+      {
+        "antwort": "Kreuzschnabel",
+        "aliase": []
+      },
+      {
+        "antwort": "Klippschliefer",
+        "aliase": []
+      },
+      {
+        "antwort": "Kuskus",
+        "aliase": []
+      },
+      {
+        "antwort": "Kaffernbüffel",
+        "aliase": []
+      },
+      {
+        "antwort": "Kodiakbär",
+        "aliase": []
+      },
+      {
+        "antwort": "Kleiner Panda",
+        "aliase": ["Katzenbär"]
+      },
+      {
+        "antwort": "Kea",
+        "aliase": []
+      },
+      {
+        "antwort": "Kakapo",
+        "aliase": []
+      },
+      {
+        "antwort": "Kookaburra",
+        "aliase": []
+      },
+      {
+        "antwort": "Kellerassel",
+        "aliase": []
+      },
+      {
+        "antwort": "Kartoffelkäfer",
+        "aliase": []
+      },
+      {
+        "antwort": "Kopflaus",
+        "aliase": []
+      },
+      {
+        "antwort": "Kreuzkröte",
+        "aliase": []
+      },
+      {
+        "antwort": "Krallenfrosch",
+        "aliase": []
+      },
+      {
+        "antwort": "Katzenhai",
+        "aliase": []
+      },
+      {
+        "antwort": "Kaninchenkauz",
+        "aliase": []
+      },
+      {
+        "antwort": "Krickente",
+        "aliase": []
+      },
+      {
+        "antwort": "Knäkente",
+        "aliase": []
       }
     ]
   },
@@ -269,23 +345,23 @@
       },
       {
         "antwort": "Schlange",
-        "aliase": []
+        "aliase": ["Schlangen"]
       },
       {
         "antwort": "Schildkröte",
-        "aliase": []
+        "aliase": ["Schildkröten"]
       },
       {
         "antwort": "Schmetterling",
-        "aliase": []
+        "aliase": ["Schmetterlinge"]
       },
       {
         "antwort": "Schnecke",
-        "aliase": []
+        "aliase": ["Schnecken"]
       },
       {
         "antwort": "Seehund",
-        "aliase": []
+        "aliase": ["Seehunde"]
       },
       {
         "antwort": "Seelöwe",
@@ -301,7 +377,7 @@
       },
       {
         "antwort": "Spinne",
-        "aliase": []
+        "aliase": ["Spinnen"]
       },
       {
         "antwort": "Specht",
@@ -313,15 +389,15 @@
       },
       {
         "antwort": "Storch",
-        "aliase": []
+        "aliase": ["Störche"]
       },
       {
         "antwort": "Strauß",
-        "aliase": []
+        "aliase": ["Vogel Strauß"]
       },
       {
         "antwort": "Schwan",
-        "aliase": []
+        "aliase": ["Schwäne"]
       },
       {
         "antwort": "Stier",
@@ -333,7 +409,7 @@
       },
       {
         "antwort": "Skorpion",
-        "aliase": []
+        "aliase": ["Skorpione"]
       },
       {
         "antwort": "Schimpanse",
@@ -518,6 +594,66 @@
       {
         "antwort": "Seidenschwanz",
         "aliase": []
+      },
+      {
+        "antwort": "Seeschwalbe",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwarzbär",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwarzspecht",
+        "aliase": []
+      },
+      {
+        "antwort": "Schleiereule",
+        "aliase": []
+      },
+      {
+        "antwort": "Silbermöwe",
+        "aliase": []
+      },
+      {
+        "antwort": "Steinkauz",
+        "aliase": []
+      },
+      {
+        "antwort": "Stieglitz",
+        "aliase": []
+      },
+      {
+        "antwort": "Singdrossel",
+        "aliase": []
+      },
+      {
+        "antwort": "Serval",
+        "aliase": []
+      },
+      {
+        "antwort": "Stabheuschrecke",
+        "aliase": []
+      },
+      {
+        "antwort": "Schleie",
+        "aliase": []
+      },
+      {
+        "antwort": "Scholle",
+        "aliase": []
+      },
+      {
+        "antwort": "Sprotte",
+        "aliase": []
+      },
+      {
+        "antwort": "Sardelle",
+        "aliase": []
+      },
+      {
+        "antwort": "Schnepfe",
+        "aliase": []
       }
     ]
   },
@@ -544,19 +680,19 @@
       },
       {
         "antwort": "Ameise",
-        "aliase": []
+        "aliase": ["Ameisen"]
       },
       {
         "antwort": "Amsel",
-        "aliase": []
+        "aliase": ["Amseln"]
       },
       {
         "antwort": "Antilope",
-        "aliase": []
+        "aliase": ["Antilopen"]
       },
       {
         "antwort": "Alpaka",
-        "aliase": []
+        "aliase": ["Alpakas"]
       },
       {
         "antwort": "Aal",
@@ -564,7 +700,7 @@
       },
       {
         "antwort": "Ara",
-        "aliase": []
+        "aliase": ["Aras"]
       },
       {
         "antwort": "Ameisenbär",
@@ -572,7 +708,7 @@
       },
       {
         "antwort": "Alligator",
-        "aliase": []
+        "aliase": ["Alligatoren"]
       },
       {
         "antwort": "Albatros",
@@ -584,15 +720,15 @@
       },
       {
         "antwort": "Auster",
-        "aliase": []
+        "aliase": ["Austern"]
       },
       {
         "antwort": "Axolotl",
-        "aliase": []
+        "aliase": ["Axolotls"]
       },
       {
         "antwort": "Assel",
-        "aliase": []
+        "aliase": ["Asseln"]
       },
       {
         "antwort": "Anakonda",
@@ -677,6 +813,98 @@
       {
         "antwort": "Alpensalamander",
         "aliase": []
+      },
+      {
+        "antwort": "Aaskrähe",
+        "aliase": []
+      },
+      {
+        "antwort": "Ammer",
+        "aliase": []
+      },
+      {
+        "antwort": "Adeliepinguin",
+        "aliase": []
+      },
+      {
+        "antwort": "Arapaima",
+        "aliase": []
+      },
+      {
+        "antwort": "Aspisviper",
+        "aliase": []
+      },
+      {
+        "antwort": "Alpenschneehuhn",
+        "aliase": []
+      },
+      {
+        "antwort": "Alpenbraunelle",
+        "aliase": []
+      },
+      {
+        "antwort": "Alpenkrähe",
+        "aliase": []
+      },
+      {
+        "antwort": "Akita",
+        "aliase": []
+      },
+      {
+        "antwort": "Afghane",
+        "aliase": ["Afghanischer Windhund"]
+      },
+      {
+        "antwort": "Abendsegler",
+        "aliase": []
+      },
+      {
+        "antwort": "Amazonenpapagei",
+        "aliase": []
+      },
+      {
+        "antwort": "Atlasspinner",
+        "aliase": []
+      },
+      {
+        "antwort": "Aaskäfer",
+        "aliase": []
+      },
+      {
+        "antwort": "Apfelwickler",
+        "aliase": []
+      },
+      {
+        "antwort": "Ährenfisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Aalmutter",
+        "aliase": []
+      },
+      {
+        "antwort": "Amurtiger",
+        "aliase": ["Amur-Tiger"]
+      },
+      {
+        "antwort": "Antarktischer Krill",
+        "aliase": []
+      },
+      {
+        "antwort": "Afrikanischer Elefant",
+        "aliase": []
+      },
+      {
+        "antwort": "Asiatischer Elefant",
+        "aliase": []
+      },
+      {
+        "antwort": "Ackerschnecke",
+        "aliase": []
+      },
+      {
+        "antwort": "Aurorafalter",
+        "aliase": []
       }
     ]
   },
@@ -699,27 +927,27 @@
       },
       {
         "antwort": "Pinguin",
-        "aliase": []
+        "aliase": ["Pinguine"]
       },
       {
         "antwort": "Papagei",
-        "aliase": []
+        "aliase": ["Papageien"]
       },
       {
         "antwort": "Panda",
-        "aliase": ["Pandabär", "Großer Panda"]
+        "aliase": ["Pandabär", "Großer Panda", "Pandas"]
       },
       {
         "antwort": "Pfau",
-        "aliase": []
+        "aliase": ["Pfauen"]
       },
       {
         "antwort": "Puma",
-        "aliase": []
+        "aliase": ["Pumas"]
       },
       {
         "antwort": "Pelikan",
-        "aliase": []
+        "aliase": ["Pelikane"]
       },
       {
         "antwort": "Pavian",
@@ -739,7 +967,7 @@
       },
       {
         "antwort": "Pottwal",
-        "aliase": []
+        "aliase": ["Pottwale"]
       },
       {
         "antwort": "Pute",
@@ -747,7 +975,7 @@
       },
       {
         "antwort": "Panther",
-        "aliase": []
+        "aliase": ["Panter"]
       },
       {
         "antwort": "Pekari",
@@ -856,6 +1084,86 @@
       {
         "antwort": "Pinscher",
         "aliase": []
+      },
+      {
+        "antwort": "Panzerwels",
+        "aliase": []
+      },
+      {
+        "antwort": "Purpurreiher",
+        "aliase": []
+      },
+      {
+        "antwort": "Prachttaucher",
+        "aliase": []
+      },
+      {
+        "antwort": "Pfeifente",
+        "aliase": []
+      },
+      {
+        "antwort": "Pyrenäendesman",
+        "aliase": []
+      },
+      {
+        "antwort": "Pfeilschwanzkrebs",
+        "aliase": []
+      },
+      {
+        "antwort": "Pistolenkrebs",
+        "aliase": []
+      },
+      {
+        "antwort": "Pilgermuschel",
+        "aliase": []
+      },
+      {
+        "antwort": "Perlmuschel",
+        "aliase": []
+      },
+      {
+        "antwort": "Papageifisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Pfeilhecht",
+        "aliase": []
+      },
+      {
+        "antwort": "Przewalski-Pferd",
+        "aliase": ["Przewalskipferd"]
+      },
+      {
+        "antwort": "Polarmöwe",
+        "aliase": []
+      },
+      {
+        "antwort": "Pazifischer Riesenkrake",
+        "aliase": []
+      },
+      {
+        "antwort": "Pinzgauer",
+        "aliase": []
+      },
+      {
+        "antwort": "Plattbauch",
+        "aliase": []
+      },
+      {
+        "antwort": "Prachtlibelle",
+        "aliase": []
+      },
+      {
+        "antwort": "Pantherschildkröte",
+        "aliase": []
+      },
+      {
+        "antwort": "Paarhufer",
+        "aliase": []
+      },
+      {
+        "antwort": "Palmendieb",
+        "aliase": []
       }
     ]
   },
@@ -878,7 +1186,7 @@
       },
       {
         "antwort": "Biber",
-        "aliase": []
+        "aliase": ["Bibers"]
       },
       {
         "antwort": "Biene",
@@ -890,7 +1198,7 @@
       },
       {
         "antwort": "Bison",
-        "aliase": []
+        "aliase": ["Bisons"]
       },
       {
         "antwort": "Buntspecht",
@@ -898,7 +1206,7 @@
       },
       {
         "antwort": "Bussard",
-        "aliase": []
+        "aliase": ["Bussarde"]
       },
       {
         "antwort": "Barsch",
@@ -938,7 +1246,7 @@
       },
       {
         "antwort": "Bulle",
-        "aliase": []
+        "aliase": ["Bullen"]
       },
       {
         "antwort": "Blattlaus",
@@ -1078,7 +1386,7 @@
       },
       {
         "antwort": "Bandwurm",
-        "aliase": []
+        "aliase": ["Bandwürmer"]
       },
       {
         "antwort": "Bergziege",
@@ -1086,6 +1394,110 @@
       },
       {
         "antwort": "Brieftaube",
+        "aliase": []
+      },
+      {
+        "antwort": "Bergfink",
+        "aliase": []
+      },
+      {
+        "antwort": "Baumfalke",
+        "aliase": []
+      },
+      {
+        "antwort": "Blauhai",
+        "aliase": []
+      },
+      {
+        "antwort": "Bärtierchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Beutelwolf",
+        "aliase": []
+      },
+      {
+        "antwort": "Binturong",
+        "aliase": []
+      },
+      {
+        "antwort": "Blaukehlchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Braunkehlchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Brandgans",
+        "aliase": []
+      },
+      {
+        "antwort": "Basstölpel",
+        "aliase": []
+      },
+      {
+        "antwort": "Beutelmeise",
+        "aliase": []
+      },
+      {
+        "antwort": "Bluthänfling",
+        "aliase": []
+      },
+      {
+        "antwort": "Bartmeise",
+        "aliase": []
+      },
+      {
+        "antwort": "Blauracke",
+        "aliase": []
+      },
+      {
+        "antwort": "Baumläufer",
+        "aliase": []
+      },
+      {
+        "antwort": "Blauhäher",
+        "aliase": []
+      },
+      {
+        "antwort": "Bockkäfer",
+        "aliase": []
+      },
+      {
+        "antwort": "Blattschneiderameise",
+        "aliase": []
+      },
+      {
+        "antwort": "Buschbock",
+        "aliase": []
+      },
+      {
+        "antwort": "Bongo",
+        "aliase": []
+      },
+      {
+        "antwort": "Bergzebra",
+        "aliase": []
+      },
+      {
+        "antwort": "Baumkänguru",
+        "aliase": []
+      },
+      {
+        "antwort": "Bitterling",
+        "aliase": []
+      },
+      {
+        "antwort": "Barbe",
+        "aliase": []
+      },
+      {
+        "antwort": "Buntbarsch",
+        "aliase": []
+      },
+      {
+        "antwort": "Butt",
         "aliase": []
       }
     ]
@@ -1121,7 +1533,7 @@
       },
       {
         "antwort": "Kohl",
-        "aliase": ["Kraut"]
+        "aliase": ["Kraut", "Kohlkopf"]
       },
       {
         "antwort": "Kohlrabi",
@@ -1129,7 +1541,7 @@
       },
       {
         "antwort": "Kürbis",
-        "aliase": []
+        "aliase": ["Kürbisse"]
       },
       {
         "antwort": "Knoblauch",
@@ -1157,11 +1569,11 @@
       },
       {
         "antwort": "Kichererbse",
-        "aliase": []
+        "aliase": ["Kichererbsen"]
       },
       {
         "antwort": "Kidneybohne",
-        "aliase": []
+        "aliase": ["Kidneybohnen"]
       },
       {
         "antwort": "Kopfsalat",
@@ -1197,7 +1609,7 @@
       },
       {
         "antwort": "Kastanie",
-        "aliase": []
+        "aliase": ["Kastanien"]
       },
       {
         "antwort": "Kohlrübe",
@@ -1238,6 +1650,50 @@
       {
         "antwort": "Krautstiel",
         "aliase": []
+      },
+      {
+        "antwort": "Kaffeekirsche",
+        "aliase": []
+      },
+      {
+        "antwort": "Kalamansi",
+        "aliase": []
+      },
+      {
+        "antwort": "Karde",
+        "aliase": []
+      },
+      {
+        "antwort": "Kerbelrübe",
+        "aliase": []
+      },
+      {
+        "antwort": "Knollenziest",
+        "aliase": []
+      },
+      {
+        "antwort": "Kopfkohl",
+        "aliase": []
+      },
+      {
+        "antwort": "Kardone",
+        "aliase": []
+      },
+      {
+        "antwort": "Kornelkirsche",
+        "aliase": []
+      },
+      {
+        "antwort": "Kronsbeere",
+        "aliase": []
+      },
+      {
+        "antwort": "Kulturheidelbeere",
+        "aliase": []
+      },
+      {
+        "antwort": "Kochapfel",
+        "aliase": []
       }
     ]
   },
@@ -1268,11 +1724,11 @@
       },
       {
         "antwort": "Blaubeere",
-        "aliase": []
+        "aliase": ["Blaubeeren"]
       },
       {
         "antwort": "Brokkoli",
-        "aliase": ["Broccoli"]
+        "aliase": ["Broccoli", "Brocoli"]
       },
       {
         "antwort": "Bohne",
@@ -1369,6 +1825,42 @@
       {
         "antwort": "Blattkohl",
         "aliase": []
+      },
+      {
+        "antwort": "Breitbohne",
+        "aliase": ["Dicke Bohne"]
+      },
+      {
+        "antwort": "Babyspinat",
+        "aliase": []
+      },
+      {
+        "antwort": "Bananenschalotte",
+        "aliase": []
+      },
+      {
+        "antwort": "Bitterorange",
+        "aliase": []
+      },
+      {
+        "antwort": "Blutpflaume",
+        "aliase": []
+      },
+      {
+        "antwort": "Bohnensprossen",
+        "aliase": []
+      },
+      {
+        "antwort": "Butterbirne",
+        "aliase": []
+      },
+      {
+        "antwort": "Buttersalat",
+        "aliase": []
+      },
+      {
+        "antwort": "Bundmöhre",
+        "aliase": []
       }
     ]
   },
@@ -1387,15 +1879,15 @@
     "antworten": [
       {
         "antwort": "Mango",
-        "aliase": ["Mangos"]
+        "aliase": ["Mangos", "Mangofrucht"]
       },
       {
         "antwort": "Melone",
-        "aliase": []
+        "aliase": ["Melonen"]
       },
       {
         "antwort": "Mandarine",
-        "aliase": []
+        "aliase": ["Mandarinen"]
       },
       {
         "antwort": "Möhre",
@@ -1407,7 +1899,7 @@
       },
       {
         "antwort": "Mirabelle",
-        "aliase": []
+        "aliase": ["Mirabellen"]
       },
       {
         "antwort": "Maracuja",
@@ -1419,11 +1911,11 @@
       },
       {
         "antwort": "Marone",
-        "aliase": ["Maroni"]
+        "aliase": ["Maroni", "Maronen"]
       },
       {
         "antwort": "Maulbeere",
-        "aliase": []
+        "aliase": ["Maulbeeren"]
       },
       {
         "antwort": "Mispel",
@@ -1439,7 +1931,7 @@
       },
       {
         "antwort": "Mungbohne",
-        "aliase": []
+        "aliase": ["Mungobohne"]
       },
       {
         "antwort": "Muskatkürbis",
@@ -1447,7 +1939,7 @@
       },
       {
         "antwort": "Mairübe",
-        "aliase": ["Mairübchen"]
+        "aliase": ["Mairübchen", "Mairüben"]
       },
       {
         "antwort": "Melanzani",
@@ -1480,6 +1972,46 @@
       {
         "antwort": "Minigurke",
         "aliase": []
+      },
+      {
+        "antwort": "Maniok",
+        "aliase": []
+      },
+      {
+        "antwort": "Mehlbanane",
+        "aliase": []
+      },
+      {
+        "antwort": "Melonenbirne",
+        "aliase": []
+      },
+      {
+        "antwort": "Mizuna",
+        "aliase": []
+      },
+      {
+        "antwort": "Mönchsbart",
+        "aliase": []
+      },
+      {
+        "antwort": "Minikiwi",
+        "aliase": []
+      },
+      {
+        "antwort": "Muskatmelone",
+        "aliase": []
+      },
+      {
+        "antwort": "Mehlbeere",
+        "aliase": []
+      },
+      {
+        "antwort": "Meerfenchel",
+        "aliase": []
+      },
+      {
+        "antwort": "Mexikanische Minigurke",
+        "aliase": []
       }
     ]
   },
@@ -1498,19 +2030,19 @@
     "antworten": [
       {
         "antwort": "Pflaume",
-        "aliase": []
+        "aliase": ["Pflaumen"]
       },
       {
         "antwort": "Pfirsich",
-        "aliase": []
+        "aliase": ["Pfirsiche"]
       },
       {
         "antwort": "Paprika",
-        "aliase": []
+        "aliase": ["Paprikas"]
       },
       {
         "antwort": "Papaya",
-        "aliase": []
+        "aliase": ["Papayas"]
       },
       {
         "antwort": "Passionsfrucht",
@@ -1518,7 +2050,7 @@
       },
       {
         "antwort": "Pastinake",
-        "aliase": []
+        "aliase": ["Pastinaken"]
       },
       {
         "antwort": "Porree",
@@ -1526,7 +2058,7 @@
       },
       {
         "antwort": "Preiselbeere",
-        "aliase": []
+        "aliase": ["Preiselbeeren"]
       },
       {
         "antwort": "Physalis",
@@ -1534,7 +2066,7 @@
       },
       {
         "antwort": "Pomelo",
-        "aliase": []
+        "aliase": ["Pomelos"]
       },
       {
         "antwort": "Pak Choi",
@@ -1546,11 +2078,11 @@
       },
       {
         "antwort": "Peperoni",
-        "aliase": ["Pfefferschote", "Pepperoni"]
+        "aliase": ["Pfefferschote", "Pepperoni", "Peperonis", "Peperoncini"]
       },
       {
         "antwort": "Pitahaya",
-        "aliase": []
+        "aliase": ["Pitaya"]
       },
       {
         "antwort": "Portulak",
@@ -1558,7 +2090,7 @@
       },
       {
         "antwort": "Pampelmuse",
-        "aliase": []
+        "aliase": ["Pampelmusen"]
       },
       {
         "antwort": "Puffbohne",
@@ -1603,6 +2135,26 @@
       {
         "antwort": "Paprikaschote",
         "aliase": []
+      },
+      {
+        "antwort": "Pepino",
+        "aliase": []
+      },
+      {
+        "antwort": "Pflaumentomate",
+        "aliase": []
+      },
+      {
+        "antwort": "Prunkbohne",
+        "aliase": []
+      },
+      {
+        "antwort": "Palmherz",
+        "aliase": []
+      },
+      {
+        "antwort": "Puntarelle",
+        "aliase": []
       }
     ]
   },
@@ -1621,7 +2173,7 @@
     "antworten": [
       {
         "antwort": "Michael",
-        "aliase": []
+        "aliase": ["Micha", "Michi"]
       },
       {
         "antwort": "Maria",
@@ -1645,7 +2197,7 @@
       },
       {
         "antwort": "Maximilian",
-        "aliase": []
+        "aliase": ["Maxi"]
       },
       {
         "antwort": "Mia",
@@ -1705,7 +2257,7 @@
       },
       {
         "antwort": "Mohammed",
-        "aliase": ["Muhammad", "Mohamed"]
+        "aliase": ["Muhammad", "Mohamed", "Muhammed", "Mohammad", "Mehmed"]
       },
       {
         "antwort": "Mehmet",
@@ -1725,7 +2277,7 @@
       },
       {
         "antwort": "Mathilda",
-        "aliase": ["Matilda", "Mathilde"]
+        "aliase": ["Matilda", "Mathilde", "Matilde"]
       },
       {
         "antwort": "Merle",
@@ -1777,7 +2329,7 @@
       },
       {
         "antwort": "Matteo",
-        "aliase": []
+        "aliase": ["Mateo"]
       },
       {
         "antwort": "Mattis",
@@ -1853,6 +2405,90 @@
       },
       {
         "antwort": "Madita",
+        "aliase": []
+      },
+      {
+        "antwort": "Magnus",
+        "aliase": []
+      },
+      {
+        "antwort": "Merve",
+        "aliase": []
+      },
+      {
+        "antwort": "Murat",
+        "aliase": []
+      },
+      {
+        "antwort": "Milena",
+        "aliase": []
+      },
+      {
+        "antwort": "Marina",
+        "aliase": []
+      },
+      {
+        "antwort": "Margot",
+        "aliase": []
+      },
+      {
+        "antwort": "Michel",
+        "aliase": []
+      },
+      {
+        "antwort": "Mina",
+        "aliase": []
+      },
+      {
+        "antwort": "Malia",
+        "aliase": []
+      },
+      {
+        "antwort": "Maxim",
+        "aliase": []
+      },
+      {
+        "antwort": "Marek",
+        "aliase": []
+      },
+      {
+        "antwort": "Manon",
+        "aliase": []
+      },
+      {
+        "antwort": "Melvin",
+        "aliase": []
+      },
+      {
+        "antwort": "Meryem",
+        "aliase": []
+      },
+      {
+        "antwort": "Marlies",
+        "aliase": []
+      },
+      {
+        "antwort": "Moses",
+        "aliase": []
+      },
+      {
+        "antwort": "Melek",
+        "aliase": []
+      },
+      {
+        "antwort": "Mailin",
+        "aliase": []
+      },
+      {
+        "antwort": "Mathea",
+        "aliase": []
+      },
+      {
+        "antwort": "Mattea",
+        "aliase": []
+      },
+      {
+        "antwort": "Miro",
         "aliase": []
       }
     ]
@@ -1952,7 +2588,7 @@
       },
       {
         "antwort": "Lucie",
-        "aliase": ["Luzie", "Lucy"]
+        "aliase": ["Luzie", "Lucy", "Luzi"]
       },
       {
         "antwort": "Leonie",
@@ -1968,7 +2604,7 @@
       },
       {
         "antwort": "Leni",
-        "aliase": []
+        "aliase": ["Lene"]
       },
       {
         "antwort": "Liam",
@@ -1976,7 +2612,7 @@
       },
       {
         "antwort": "Levi",
-        "aliase": []
+        "aliase": ["Levy"]
       },
       {
         "antwort": "Lorenz",
@@ -2032,7 +2668,7 @@
       },
       {
         "antwort": "Lenny",
-        "aliase": []
+        "aliase": ["Lenni"]
       },
       {
         "antwort": "Lilian",
@@ -2056,7 +2692,7 @@
       },
       {
         "antwort": "Laila",
-        "aliase": []
+        "aliase": ["Leila", "Layla"]
       },
       {
         "antwort": "Lennox",
@@ -2064,6 +2700,94 @@
       },
       {
         "antwort": "Lennard",
+        "aliase": []
+      },
+      {
+        "antwort": "Lilith",
+        "aliase": []
+      },
+      {
+        "antwort": "Lola",
+        "aliase": []
+      },
+      {
+        "antwort": "Lou",
+        "aliase": []
+      },
+      {
+        "antwort": "Ludmilla",
+        "aliase": []
+      },
+      {
+        "antwort": "Lion",
+        "aliase": []
+      },
+      {
+        "antwort": "Lio",
+        "aliase": []
+      },
+      {
+        "antwort": "Luan",
+        "aliase": []
+      },
+      {
+        "antwort": "Lejla",
+        "aliase": []
+      },
+      {
+        "antwort": "Lenz",
+        "aliase": []
+      },
+      {
+        "antwort": "Lorenza",
+        "aliase": []
+      },
+      {
+        "antwort": "Luzia",
+        "aliase": []
+      },
+      {
+        "antwort": "Leander",
+        "aliase": []
+      },
+      {
+        "antwort": "Levin",
+        "aliase": []
+      },
+      {
+        "antwort": "Lino",
+        "aliase": []
+      },
+      {
+        "antwort": "Luke",
+        "aliase": []
+      },
+      {
+        "antwort": "Lisbeth",
+        "aliase": []
+      },
+      {
+        "antwort": "Lotti",
+        "aliase": []
+      },
+      {
+        "antwort": "Lucian",
+        "aliase": []
+      },
+      {
+        "antwort": "Luzian",
+        "aliase": []
+      },
+      {
+        "antwort": "Lewis",
+        "aliase": []
+      },
+      {
+        "antwort": "Lilo",
+        "aliase": []
+      },
+      {
+        "antwort": "Lamia",
         "aliase": []
       }
     ]
@@ -2135,7 +2859,7 @@
       },
       {
         "antwort": "Jessica",
-        "aliase": []
+        "aliase": ["Jessika"]
       },
       {
         "antwort": "Jasmin",
@@ -2151,11 +2875,11 @@
       },
       {
         "antwort": "Joshua",
-        "aliase": []
+        "aliase": ["Josua"]
       },
       {
         "antwort": "Jonathan",
-        "aliase": []
+        "aliase": ["Jonatan"]
       },
       {
         "antwort": "Jannik",
@@ -2167,7 +2891,7 @@
       },
       {
         "antwort": "Jacqueline",
-        "aliase": []
+        "aliase": ["Jaqueline"]
       },
       {
         "antwort": "Joachim",
@@ -2187,11 +2911,11 @@
       },
       {
         "antwort": "Josephine",
-        "aliase": ["Josefine"]
+        "aliase": ["Josefine", "Josefin"]
       },
       {
         "antwort": "Jennifer",
-        "aliase": []
+        "aliase": ["Jenifer"]
       },
       {
         "antwort": "Janina",
@@ -2211,7 +2935,7 @@
       },
       {
         "antwort": "Johann",
-        "aliase": []
+        "aliase": ["Johan"]
       },
       {
         "antwort": "Jamie",
@@ -2263,6 +2987,110 @@
       },
       {
         "antwort": "Jill",
+        "aliase": ["Jil"]
+      },
+      {
+        "antwort": "Janosch",
+        "aliase": []
+      },
+      {
+        "antwort": "Jaron",
+        "aliase": []
+      },
+      {
+        "antwort": "Jarne",
+        "aliase": []
+      },
+      {
+        "antwort": "Jakub",
+        "aliase": []
+      },
+      {
+        "antwort": "Jayden",
+        "aliase": []
+      },
+      {
+        "antwort": "Jeremy",
+        "aliase": []
+      },
+      {
+        "antwort": "Jesper",
+        "aliase": []
+      },
+      {
+        "antwort": "Joanna",
+        "aliase": []
+      },
+      {
+        "antwort": "John",
+        "aliase": []
+      },
+      {
+        "antwort": "Jonte",
+        "aliase": []
+      },
+      {
+        "antwort": "Jorge",
+        "aliase": []
+      },
+      {
+        "antwort": "Jost",
+        "aliase": []
+      },
+      {
+        "antwort": "Juan",
+        "aliase": []
+      },
+      {
+        "antwort": "Juliane",
+        "aliase": []
+      },
+      {
+        "antwort": "Julien",
+        "aliase": []
+      },
+      {
+        "antwort": "Juri",
+        "aliase": []
+      },
+      {
+        "antwort": "Justin",
+        "aliase": []
+      },
+      {
+        "antwort": "Justine",
+        "aliase": []
+      },
+      {
+        "antwort": "Jascha",
+        "aliase": []
+      },
+      {
+        "antwort": "Jella",
+        "aliase": []
+      },
+      {
+        "antwort": "Jolie",
+        "aliase": []
+      },
+      {
+        "antwort": "Jaro",
+        "aliase": []
+      },
+      {
+        "antwort": "Jolanda",
+        "aliase": []
+      },
+      {
+        "antwort": "Joost",
+        "aliase": []
+      },
+      {
+        "antwort": "Jenna",
+        "aliase": []
+      },
+      {
+        "antwort": "Josie",
         "aliase": []
       }
     ]
@@ -2290,7 +3118,7 @@
       },
       {
         "antwort": "Alexander",
-        "aliase": []
+        "aliase": ["Aleksander"]
       },
       {
         "antwort": "Anton",
@@ -2302,7 +3130,7 @@
       },
       {
         "antwort": "Amelie",
-        "aliase": []
+        "aliase": ["Amélie"]
       },
       {
         "antwort": "Anja",
@@ -2330,7 +3158,7 @@
       },
       {
         "antwort": "Alexandra",
-        "aliase": []
+        "aliase": ["Aleksandra"]
       },
       {
         "antwort": "Axel",
@@ -2346,7 +3174,7 @@
       },
       {
         "antwort": "Ahmet",
-        "aliase": []
+        "aliase": ["Ahmed"]
       },
       {
         "antwort": "Adam",
@@ -2378,7 +3206,7 @@
       },
       {
         "antwort": "Aaron",
-        "aliase": []
+        "aliase": ["Aron"]
       },
       {
         "antwort": "Arthur",
@@ -2422,7 +3250,7 @@
       },
       {
         "antwort": "André",
-        "aliase": []
+        "aliase": ["Andre"]
       },
       {
         "antwort": "Antje",
@@ -2442,7 +3270,7 @@
       },
       {
         "antwort": "Ayse",
-        "aliase": []
+        "aliase": ["Ayşe"]
       },
       {
         "antwort": "Aurelia",
@@ -2479,6 +3307,94 @@
       {
         "antwort": "Albrecht",
         "aliase": []
+      },
+      {
+        "antwort": "Aliyah",
+        "aliase": []
+      },
+      {
+        "antwort": "Amalia",
+        "aliase": []
+      },
+      {
+        "antwort": "Annalena",
+        "aliase": []
+      },
+      {
+        "antwort": "Annemarie",
+        "aliase": []
+      },
+      {
+        "antwort": "Ariane",
+        "aliase": []
+      },
+      {
+        "antwort": "Arnd",
+        "aliase": []
+      },
+      {
+        "antwort": "Aurelio",
+        "aliase": []
+      },
+      {
+        "antwort": "Aysel",
+        "aliase": []
+      },
+      {
+        "antwort": "Abdullah",
+        "aliase": []
+      },
+      {
+        "antwort": "Amelia",
+        "aliase": []
+      },
+      {
+        "antwort": "Annabelle",
+        "aliase": ["Annabell"]
+      },
+      {
+        "antwort": "Anouk",
+        "aliase": []
+      },
+      {
+        "antwort": "Anastasia",
+        "aliase": []
+      },
+      {
+        "antwort": "Andrej",
+        "aliase": []
+      },
+      {
+        "antwort": "Arvid",
+        "aliase": []
+      },
+      {
+        "antwort": "Ayleen",
+        "aliase": []
+      },
+      {
+        "antwort": "Alessandro",
+        "aliase": []
+      },
+      {
+        "antwort": "Aleyna",
+        "aliase": []
+      },
+      {
+        "antwort": "Alessia",
+        "aliase": []
+      },
+      {
+        "antwort": "Alois",
+        "aliase": []
+      },
+      {
+        "antwort": "Ansgar",
+        "aliase": []
+      },
+      {
+        "antwort": "Adelheid",
+        "aliase": []
       }
     ]
   },
@@ -2497,7 +3413,7 @@
     "antworten": [
       {
         "antwort": "Sarah",
-        "aliase": ["Sara"]
+        "aliase": ["Sara", "Sahra"]
       },
       {
         "antwort": "Sophie",
@@ -2509,7 +3425,7 @@
       },
       {
         "antwort": "Stefan",
-        "aliase": ["Stephan"]
+        "aliase": ["Stephan", "Steffan"]
       },
       {
         "antwort": "Sebastian",
@@ -2573,7 +3489,7 @@
       },
       {
         "antwort": "Sigrid",
-        "aliase": []
+        "aliase": ["Siegrid"]
       },
       {
         "antwort": "Sonja",
@@ -2581,7 +3497,7 @@
       },
       {
         "antwort": "Sören",
-        "aliase": []
+        "aliase": ["Søren"]
       },
       {
         "antwort": "Steffen",
@@ -2666,6 +3582,130 @@
       {
         "antwort": "Sönke",
         "aliase": []
+      },
+      {
+        "antwort": "Selin",
+        "aliase": []
+      },
+      {
+        "antwort": "Sevgi",
+        "aliase": []
+      },
+      {
+        "antwort": "Serkan",
+        "aliase": []
+      },
+      {
+        "antwort": "Sergej",
+        "aliase": []
+      },
+      {
+        "antwort": "Sergio",
+        "aliase": []
+      },
+      {
+        "antwort": "Siegbert",
+        "aliase": []
+      },
+      {
+        "antwort": "Siglinde",
+        "aliase": []
+      },
+      {
+        "antwort": "Silvana",
+        "aliase": []
+      },
+      {
+        "antwort": "Silvio",
+        "aliase": []
+      },
+      {
+        "antwort": "Soraya",
+        "aliase": []
+      },
+      {
+        "antwort": "Stanislaus",
+        "aliase": []
+      },
+      {
+        "antwort": "Stanislav",
+        "aliase": []
+      },
+      {
+        "antwort": "Sten",
+        "aliase": []
+      },
+      {
+        "antwort": "Swantje",
+        "aliase": []
+      },
+      {
+        "antwort": "Sybilla",
+        "aliase": []
+      },
+      {
+        "antwort": "Sydney",
+        "aliase": []
+      },
+      {
+        "antwort": "Selim",
+        "aliase": []
+      },
+      {
+        "antwort": "Semih",
+        "aliase": []
+      },
+      {
+        "antwort": "Senta",
+        "aliase": []
+      },
+      {
+        "antwort": "Sepp",
+        "aliase": []
+      },
+      {
+        "antwort": "Severine",
+        "aliase": []
+      },
+      {
+        "antwort": "Sidney",
+        "aliase": []
+      },
+      {
+        "antwort": "Simona",
+        "aliase": []
+      },
+      {
+        "antwort": "Solveig",
+        "aliase": []
+      },
+      {
+        "antwort": "Samantha",
+        "aliase": []
+      },
+      {
+        "antwort": "Sanna",
+        "aliase": []
+      },
+      {
+        "antwort": "Seraphina",
+        "aliase": []
+      },
+      {
+        "antwort": "Siri",
+        "aliase": []
+      },
+      {
+        "antwort": "Sky",
+        "aliase": []
+      },
+      {
+        "antwort": "Smilla",
+        "aliase": []
+      },
+      {
+        "antwort": "Stine",
+        "aliase": []
       }
     ]
   },
@@ -2704,7 +3744,7 @@
       },
       {
         "antwort": "Bauarbeiter",
-        "aliase": []
+        "aliase": ["Bauarbeiterin"]
       },
       {
         "antwort": "Bildhauer",
@@ -2712,7 +3752,7 @@
       },
       {
         "antwort": "Bibliothekar",
-        "aliase": []
+        "aliase": ["Bibliothekarin"]
       },
       {
         "antwort": "Biologe",
@@ -2736,7 +3776,7 @@
       },
       {
         "antwort": "Barkeeper",
-        "aliase": []
+        "aliase": ["Barkeeperin"]
       },
       {
         "antwort": "Bergmann",
@@ -2744,7 +3784,7 @@
       },
       {
         "antwort": "Bestatter",
-        "aliase": []
+        "aliase": ["Bestatterin", "Bestattungsunternehmer"]
       },
       {
         "antwort": "Bauingenieur",
@@ -2849,6 +3889,106 @@
       {
         "antwort": "Berufskraftfahrer",
         "aliase": []
+      },
+      {
+        "antwort": "Bäckereifachverkäufer",
+        "aliase": ["Bäckereifachverkäuferin", "Bäckereiverkäufer"]
+      },
+      {
+        "antwort": "Baggerfahrer",
+        "aliase": []
+      },
+      {
+        "antwort": "Bahnwärter",
+        "aliase": []
+      },
+      {
+        "antwort": "Bankier",
+        "aliase": []
+      },
+      {
+        "antwort": "Barbier",
+        "aliase": []
+      },
+      {
+        "antwort": "Barmann",
+        "aliase": []
+      },
+      {
+        "antwort": "Baumpfleger",
+        "aliase": []
+      },
+      {
+        "antwort": "Bergbauingenieur",
+        "aliase": []
+      },
+      {
+        "antwort": "Betreuer",
+        "aliase": []
+      },
+      {
+        "antwort": "Bezirksschornsteinfeger",
+        "aliase": []
+      },
+      {
+        "antwort": "Bildredakteur",
+        "aliase": []
+      },
+      {
+        "antwort": "Biotechnologe",
+        "aliase": []
+      },
+      {
+        "antwort": "Blogger",
+        "aliase": []
+      },
+      {
+        "antwort": "Bodenkundler",
+        "aliase": []
+      },
+      {
+        "antwort": "Botaniker",
+        "aliase": []
+      },
+      {
+        "antwort": "Botschafter",
+        "aliase": []
+      },
+      {
+        "antwort": "Boxer",
+        "aliase": []
+      },
+      {
+        "antwort": "Brückenbauer",
+        "aliase": []
+      },
+      {
+        "antwort": "Brunnenbauer",
+        "aliase": []
+      },
+      {
+        "antwort": "Buchdrucker",
+        "aliase": []
+      },
+      {
+        "antwort": "Bühnentechniker",
+        "aliase": []
+      },
+      {
+        "antwort": "Bergarbeiter",
+        "aliase": []
+      },
+      {
+        "antwort": "Bootsführer",
+        "aliase": []
+      },
+      {
+        "antwort": "Bereiter",
+        "aliase": []
+      },
+      {
+        "antwort": "Bundespolizist",
+        "aliase": []
       }
     ]
   },
@@ -2871,19 +4011,19 @@
       },
       {
         "antwort": "Maurer",
-        "aliase": []
+        "aliase": ["Maurerin"]
       },
       {
         "antwort": "Mechaniker",
-        "aliase": ["Kfz-Mechaniker"]
+        "aliase": ["Kfz-Mechaniker", "Mechanikerin"]
       },
       {
         "antwort": "Metzger",
-        "aliase": []
+        "aliase": ["Metzgerin"]
       },
       {
         "antwort": "Musiker",
-        "aliase": []
+        "aliase": ["Musikerin"]
       },
       {
         "antwort": "Mechatroniker",
@@ -2891,7 +4031,7 @@
       },
       {
         "antwort": "Moderator",
-        "aliase": []
+        "aliase": ["Moderatorin"]
       },
       {
         "antwort": "Masseur",
@@ -2899,11 +4039,11 @@
       },
       {
         "antwort": "Mathematiker",
-        "aliase": []
+        "aliase": ["Mathematikerin"]
       },
       {
         "antwort": "Meteorologe",
-        "aliase": []
+        "aliase": ["Meteorologin"]
       },
       {
         "antwort": "Mediengestalter",
@@ -2927,15 +4067,15 @@
       },
       {
         "antwort": "Müller",
-        "aliase": []
+        "aliase": ["Müllerin"]
       },
       {
         "antwort": "Makler",
-        "aliase": []
+        "aliase": ["Maklerin"]
       },
       {
         "antwort": "Manager",
-        "aliase": []
+        "aliase": ["Managerin"]
       },
       {
         "antwort": "Maskenbildner",
@@ -2967,7 +4107,7 @@
       },
       {
         "antwort": "Melker",
-        "aliase": []
+        "aliase": ["Melkerin"]
       },
       {
         "antwort": "Mediator",
@@ -2979,7 +4119,7 @@
       },
       {
         "antwort": "Mediziner",
-        "aliase": []
+        "aliase": ["Medizinerin"]
       },
       {
         "antwort": "Museumsführer",
@@ -3004,6 +4144,122 @@
       {
         "antwort": "Marketingmanager",
         "aliase": []
+      },
+      {
+        "antwort": "Medizinisch-technischer Assistent",
+        "aliase": ["MTA", "MTRA"]
+      },
+      {
+        "antwort": "Medizinphysiker",
+        "aliase": []
+      },
+      {
+        "antwort": "Metallbearbeiter",
+        "aliase": []
+      },
+      {
+        "antwort": "Messebauer",
+        "aliase": []
+      },
+      {
+        "antwort": "Mikrotechnologe",
+        "aliase": []
+      },
+      {
+        "antwort": "Milchtechnologe",
+        "aliase": []
+      },
+      {
+        "antwort": "Mineraloge",
+        "aliase": []
+      },
+      {
+        "antwort": "Missionar",
+        "aliase": []
+      },
+      {
+        "antwort": "Modist",
+        "aliase": []
+      },
+      {
+        "antwort": "Möbeltischler",
+        "aliase": []
+      },
+      {
+        "antwort": "Molkereifachmann",
+        "aliase": []
+      },
+      {
+        "antwort": "Mosaikleger",
+        "aliase": []
+      },
+      {
+        "antwort": "Motorradmechaniker",
+        "aliase": []
+      },
+      {
+        "antwort": "Mühlenbauer",
+        "aliase": []
+      },
+      {
+        "antwort": "Mundhygieniker",
+        "aliase": []
+      },
+      {
+        "antwort": "Museumspädagoge",
+        "aliase": []
+      },
+      {
+        "antwort": "Musikalienhändler",
+        "aliase": []
+      },
+      {
+        "antwort": "Musikproduzent",
+        "aliase": []
+      },
+      {
+        "antwort": "Musiktherapeut",
+        "aliase": []
+      },
+      {
+        "antwort": "Musikwissenschaftler",
+        "aliase": []
+      },
+      {
+        "antwort": "Malermeister",
+        "aliase": []
+      },
+      {
+        "antwort": "Marktforscher",
+        "aliase": []
+      },
+      {
+        "antwort": "Marineoffizier",
+        "aliase": []
+      },
+      {
+        "antwort": "Mannequin",
+        "aliase": []
+      },
+      {
+        "antwort": "Medienkaufmann",
+        "aliase": []
+      },
+      {
+        "antwort": "Metallurge",
+        "aliase": []
+      },
+      {
+        "antwort": "Mönch",
+        "aliase": []
+      },
+      {
+        "antwort": "Mesner",
+        "aliase": []
+      },
+      {
+        "antwort": "Meeresforscher",
+        "aliase": []
       }
     ]
   },
@@ -3022,7 +4278,7 @@
     "antworten": [
       {
         "antwort": "Schreiner",
-        "aliase": []
+        "aliase": ["Schreinerin"]
       },
       {
         "antwort": "Schlosser",
@@ -3050,7 +4306,7 @@
       },
       {
         "antwort": "Steuerberater",
-        "aliase": []
+        "aliase": ["Steuerberaterin"]
       },
       {
         "antwort": "Schaffner",
@@ -3062,7 +4318,7 @@
       },
       {
         "antwort": "Soldat",
-        "aliase": []
+        "aliase": ["Soldatin"]
       },
       {
         "antwort": "Schmied",
@@ -3090,7 +4346,7 @@
       },
       {
         "antwort": "Sozialarbeiter",
-        "aliase": []
+        "aliase": ["Sozialarbeiterin"]
       },
       {
         "antwort": "Sommelier",
@@ -3106,7 +4362,7 @@
       },
       {
         "antwort": "Schiedsrichter",
-        "aliase": []
+        "aliase": ["Schiedsrichterin"]
       },
       {
         "antwort": "Schulleiter",
@@ -3114,7 +4370,7 @@
       },
       {
         "antwort": "Schäfer",
-        "aliase": []
+        "aliase": ["Schäferin"]
       },
       {
         "antwort": "Seemann",
@@ -3122,7 +4378,7 @@
       },
       {
         "antwort": "Schriftsteller",
-        "aliase": []
+        "aliase": ["Schriftstellerin"]
       },
       {
         "antwort": "Stadtplaner",
@@ -3142,7 +4398,7 @@
       },
       {
         "antwort": "Softwareentwickler",
-        "aliase": []
+        "aliase": ["Software-Entwickler", "Softwareingenieur"]
       },
       {
         "antwort": "Sachbearbeiter",
@@ -3199,6 +4455,118 @@
       {
         "antwort": "Straßenbauer",
         "aliase": []
+      },
+      {
+        "antwort": "Schausteller",
+        "aliase": []
+      },
+      {
+        "antwort": "Schulbusfahrer",
+        "aliase": []
+      },
+      {
+        "antwort": "Seelsorger",
+        "aliase": []
+      },
+      {
+        "antwort": "Servicekraft",
+        "aliase": []
+      },
+      {
+        "antwort": "Sicherheitsfachkraft",
+        "aliase": []
+      },
+      {
+        "antwort": "Sicherheitsmann",
+        "aliase": []
+      },
+      {
+        "antwort": "Skilehrer",
+        "aliase": []
+      },
+      {
+        "antwort": "Sozialversicherungsfachangestellter",
+        "aliase": []
+      },
+      {
+        "antwort": "Speditionskaufmann",
+        "aliase": []
+      },
+      {
+        "antwort": "Sprachlehrer",
+        "aliase": []
+      },
+      {
+        "antwort": "Sprecher",
+        "aliase": []
+      },
+      {
+        "antwort": "Steuerfachangestellter",
+        "aliase": []
+      },
+      {
+        "antwort": "Straßenwärter",
+        "aliase": []
+      },
+      {
+        "antwort": "Strafverteidiger",
+        "aliase": []
+      },
+      {
+        "antwort": "Studienrat",
+        "aliase": []
+      },
+      {
+        "antwort": "Stadtführer",
+        "aliase": []
+      },
+      {
+        "antwort": "Steinbildhauer",
+        "aliase": []
+      },
+      {
+        "antwort": "Surflehrer",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwimmlehrer",
+        "aliase": []
+      },
+      {
+        "antwort": "Schiffskoch",
+        "aliase": []
+      },
+      {
+        "antwort": "Schiffsmechaniker",
+        "aliase": []
+      },
+      {
+        "antwort": "Sachverständiger",
+        "aliase": []
+      },
+      {
+        "antwort": "Sägewerker",
+        "aliase": []
+      },
+      {
+        "antwort": "Schauspiellehrer",
+        "aliase": []
+      },
+      {
+        "antwort": "Souffleur",
+        "aliase": []
+      },
+      {
+        "antwort": "Steuerprüfer",
+        "aliase": []
+      },
+      {
+        "antwort": "Saisonarbeiter",
+        "aliase": []
+      },
+      {
+        "antwort": "Stenograf",
+        "aliase": []
       }
     ]
   },
@@ -3225,7 +4593,7 @@
       },
       {
         "antwort": "Krankenpfleger",
-        "aliase": ["Krankenschwester"]
+        "aliase": ["Krankenschwester", "Krankenpflegerin"]
       },
       {
         "antwort": "Kaufmann",
@@ -3237,15 +4605,15 @@
       },
       {
         "antwort": "Kapitän",
-        "aliase": []
+        "aliase": ["Kapitänin"]
       },
       {
         "antwort": "Konditor",
-        "aliase": []
+        "aliase": ["Konditorin"]
       },
       {
         "antwort": "Kfz-Mechatroniker",
-        "aliase": []
+        "aliase": ["Kfz-Mechatronikerin", "Kraftfahrzeugmechatroniker"]
       },
       {
         "antwort": "Kameramann",
@@ -3261,11 +4629,11 @@
       },
       {
         "antwort": "Komponist",
-        "aliase": []
+        "aliase": ["Komponistin"]
       },
       {
         "antwort": "Künstler",
-        "aliase": []
+        "aliase": ["Künstlerin"]
       },
       {
         "antwort": "Kosmetiker",
@@ -3329,7 +4697,7 @@
       },
       {
         "antwort": "Kurator",
-        "aliase": []
+        "aliase": ["Kuratorin"]
       },
       {
         "antwort": "Kaminkehrer",
@@ -3349,7 +4717,7 @@
       },
       {
         "antwort": "Kfz-Mechaniker",
-        "aliase": []
+        "aliase": ["Kraftfahrzeugmechaniker"]
       },
       {
         "antwort": "Küchenchef",
@@ -3357,10 +4725,126 @@
       },
       {
         "antwort": "Kriminalbeamter",
-        "aliase": []
+        "aliase": ["Kripobeamter"]
       },
       {
         "antwort": "Kanalarbeiter",
+        "aliase": []
+      },
+      {
+        "antwort": "Kaminfeger",
+        "aliase": []
+      },
+      {
+        "antwort": "Kardiologe",
+        "aliase": []
+      },
+      {
+        "antwort": "Karosseriebauer",
+        "aliase": []
+      },
+      {
+        "antwort": "Kaufmann im Einzelhandel",
+        "aliase": []
+      },
+      {
+        "antwort": "Keramiker",
+        "aliase": []
+      },
+      {
+        "antwort": "Kfz-Meister",
+        "aliase": []
+      },
+      {
+        "antwort": "Kinderbetreuer",
+        "aliase": []
+      },
+      {
+        "antwort": "Kinderbuchautor",
+        "aliase": []
+      },
+      {
+        "antwort": "Kirchenmusiker",
+        "aliase": []
+      },
+      {
+        "antwort": "Klavierbauer",
+        "aliase": []
+      },
+      {
+        "antwort": "Klavierlehrer",
+        "aliase": []
+      },
+      {
+        "antwort": "Kletterlehrer",
+        "aliase": []
+      },
+      {
+        "antwort": "Kommunikationsdesigner",
+        "aliase": []
+      },
+      {
+        "antwort": "Konstrukteur",
+        "aliase": []
+      },
+      {
+        "antwort": "Kontrolleur",
+        "aliase": []
+      },
+      {
+        "antwort": "Korrespondent",
+        "aliase": []
+      },
+      {
+        "antwort": "Krankengymnast",
+        "aliase": []
+      },
+      {
+        "antwort": "Kriminologe",
+        "aliase": []
+      },
+      {
+        "antwort": "Kritiker",
+        "aliase": []
+      },
+      {
+        "antwort": "Küster",
+        "aliase": []
+      },
+      {
+        "antwort": "Kunstlehrer",
+        "aliase": []
+      },
+      {
+        "antwort": "Kunstschmied",
+        "aliase": []
+      },
+      {
+        "antwort": "Kupferschmied",
+        "aliase": []
+      },
+      {
+        "antwort": "Kutterfischer",
+        "aliase": []
+      },
+      {
+        "antwort": "Kältetechniker",
+        "aliase": []
+      },
+      {
+        "antwort": "Kaplan",
+        "aliase": []
+      },
+      {
+        "antwort": "Klinikclown",
+        "aliase": []
+      },
+      {
+        "antwort": "Kinobetreiber",
+        "aliase": []
+      },
+      {
+        "antwort": "Kriminalpolizist",
         "aliase": []
       }
     ]
@@ -3384,7 +4868,7 @@
       },
       {
         "antwort": "Lokführer",
-        "aliase": ["Lokomotivführer"]
+        "aliase": ["Lokomotivführer", "Lokführerin", "Lokomotivführerin"]
       },
       {
         "antwort": "Landwirt",
@@ -3396,19 +4880,19 @@
       },
       {
         "antwort": "Laborant",
-        "aliase": []
+        "aliase": ["Laborantin"]
       },
       {
         "antwort": "Lagerist",
-        "aliase": []
+        "aliase": ["Lageristin"]
       },
       {
         "antwort": "Lektor",
-        "aliase": []
+        "aliase": ["Lektorin"]
       },
       {
         "antwort": "Lackierer",
-        "aliase": []
+        "aliase": ["Lackiererin"]
       },
       {
         "antwort": "Lotse",
@@ -3436,7 +4920,7 @@
       },
       {
         "antwort": "Lastwagenfahrer",
-        "aliase": ["Lkw-Fahrer"]
+        "aliase": ["Lkw-Fahrer", "Lkw-Fahrerin", "Lasterfahrer"]
       },
       {
         "antwort": "Lichttechniker",
@@ -3472,7 +4956,7 @@
       },
       {
         "antwort": "Logistiker",
-        "aliase": []
+        "aliase": ["Logistikerin"]
       },
       {
         "antwort": "Lebensmittelkontrolleur",
@@ -3488,7 +4972,7 @@
       },
       {
         "antwort": "Lieferant",
-        "aliase": []
+        "aliase": ["Lieferantin"]
       },
       {
         "antwort": "Landarzt",
@@ -3500,6 +4984,70 @@
       },
       {
         "antwort": "Laborassistent",
+        "aliase": []
+      },
+      {
+        "antwort": "Landmaschinenmechaniker",
+        "aliase": []
+      },
+      {
+        "antwort": "Leichenbestatter",
+        "aliase": []
+      },
+      {
+        "antwort": "Lebensberater",
+        "aliase": []
+      },
+      {
+        "antwort": "Linienpilot",
+        "aliase": []
+      },
+      {
+        "antwort": "Lobbyist",
+        "aliase": []
+      },
+      {
+        "antwort": "Logistikmanager",
+        "aliase": []
+      },
+      {
+        "antwort": "Luftverkehrskaufmann",
+        "aliase": []
+      },
+      {
+        "antwort": "Landrat",
+        "aliase": []
+      },
+      {
+        "antwort": "Landtagsabgeordneter",
+        "aliase": []
+      },
+      {
+        "antwort": "Lerncoach",
+        "aliase": []
+      },
+      {
+        "antwort": "Lebensmitteltechnologe",
+        "aliase": []
+      },
+      {
+        "antwort": "Liftboy",
+        "aliase": []
+      },
+      {
+        "antwort": "Lagerlogistiker",
+        "aliase": []
+      },
+      {
+        "antwort": "Linguist",
+        "aliase": []
+      },
+      {
+        "antwort": "Leichtmatrose",
+        "aliase": []
+      },
+      {
+        "antwort": "Literaturübersetzer",
         "aliase": []
       }
     ]
@@ -3752,6 +5300,86 @@
       {
         "antwort": "Bad Säckingen",
         "aliase": []
+      },
+      {
+        "antwort": "Bad Aibling",
+        "aliase": []
+      },
+      {
+        "antwort": "Bad Wildungen",
+        "aliase": []
+      },
+      {
+        "antwort": "Bad Kösen",
+        "aliase": []
+      },
+      {
+        "antwort": "Bad Wörishofen",
+        "aliase": []
+      },
+      {
+        "antwort": "Bad Lippspringe",
+        "aliase": []
+      },
+      {
+        "antwort": "Bad Driburg",
+        "aliase": []
+      },
+      {
+        "antwort": "Bad Neuenahr-Ahrweiler",
+        "aliase": ["Bad Neuenahr"]
+      },
+      {
+        "antwort": "Bad Saulgau",
+        "aliase": []
+      },
+      {
+        "antwort": "Bad Urach",
+        "aliase": []
+      },
+      {
+        "antwort": "Bad Waldsee",
+        "aliase": []
+      },
+      {
+        "antwort": "Bad Wildbad",
+        "aliase": []
+      },
+      {
+        "antwort": "Bad Langensalza",
+        "aliase": []
+      },
+      {
+        "antwort": "Bad Belzig",
+        "aliase": []
+      },
+      {
+        "antwort": "Bad Freienwalde",
+        "aliase": []
+      },
+      {
+        "antwort": "Bad Harzburg",
+        "aliase": []
+      },
+      {
+        "antwort": "Bad Sooden-Allendorf",
+        "aliase": []
+      },
+      {
+        "antwort": "Bad Soden",
+        "aliase": []
+      },
+      {
+        "antwort": "Bad Camberg",
+        "aliase": []
+      },
+      {
+        "antwort": "Bad Berleburg",
+        "aliase": []
+      },
+      {
+        "antwort": "Bad Bramstedt",
+        "aliase": []
       }
     ]
   },
@@ -3770,7 +5398,7 @@
     "antworten": [
       {
         "antwort": "Hamburg",
-        "aliase": []
+        "aliase": ["Hansestadt Hamburg"]
       },
       {
         "antwort": "Hannover",
@@ -3951,6 +5579,106 @@
       {
         "antwort": "Horb am Neckar",
         "aliase": ["Horb"]
+      },
+      {
+        "antwort": "Halle (Westfalen)",
+        "aliase": []
+      },
+      {
+        "antwort": "Herdecke",
+        "aliase": []
+      },
+      {
+        "antwort": "Hohenstein-Ernstthal",
+        "aliase": []
+      },
+      {
+        "antwort": "Holzwickede",
+        "aliase": []
+      },
+      {
+        "antwort": "Hamminkeln",
+        "aliase": []
+      },
+      {
+        "antwort": "Herzberg am Harz",
+        "aliase": []
+      },
+      {
+        "antwort": "Hagenow",
+        "aliase": []
+      },
+      {
+        "antwort": "Havelberg",
+        "aliase": []
+      },
+      {
+        "antwort": "Hettstedt",
+        "aliase": []
+      },
+      {
+        "antwort": "Heidenau",
+        "aliase": []
+      },
+      {
+        "antwort": "Hainichen",
+        "aliase": []
+      },
+      {
+        "antwort": "Haßfurt",
+        "aliase": []
+      },
+      {
+        "antwort": "Hammelburg",
+        "aliase": []
+      },
+      {
+        "antwort": "Hemmingen",
+        "aliase": []
+      },
+      {
+        "antwort": "Hiddenhausen",
+        "aliase": []
+      },
+      {
+        "antwort": "Hürtgenwald",
+        "aliase": []
+      },
+      {
+        "antwort": "Herrsching am Ammersee",
+        "aliase": []
+      },
+      {
+        "antwort": "Hörstel",
+        "aliase": []
+      },
+      {
+        "antwort": "Hilchenbach",
+        "aliase": []
+      },
+      {
+        "antwort": "Homberg (Efze)",
+        "aliase": []
+      },
+      {
+        "antwort": "Hünfeld",
+        "aliase": []
+      },
+      {
+        "antwort": "Hadamar",
+        "aliase": []
+      },
+      {
+        "antwort": "Harsewinkel",
+        "aliase": []
+      },
+      {
+        "antwort": "Heiligenhaus",
+        "aliase": []
+      },
+      {
+        "antwort": "Henstedt-Ulzburg",
+        "aliase": []
       }
     ]
   },
@@ -4158,6 +5886,110 @@
       {
         "antwort": "Wurzen",
         "aliase": []
+      },
+      {
+        "antwort": "Waldkirch",
+        "aliase": []
+      },
+      {
+        "antwort": "Wadern",
+        "aliase": []
+      },
+      {
+        "antwort": "Wassenberg",
+        "aliase": []
+      },
+      {
+        "antwort": "Wegberg",
+        "aliase": []
+      },
+      {
+        "antwort": "Weißenburg in Bayern",
+        "aliase": ["Weißenburg"]
+      },
+      {
+        "antwort": "Wendlingen am Neckar",
+        "aliase": []
+      },
+      {
+        "antwort": "Wiehl",
+        "aliase": []
+      },
+      {
+        "antwort": "Winterberg",
+        "aliase": []
+      },
+      {
+        "antwort": "Wittmund",
+        "aliase": []
+      },
+      {
+        "antwort": "Wolmirstedt",
+        "aliase": []
+      },
+      {
+        "antwort": "Wörth am Rhein",
+        "aliase": []
+      },
+      {
+        "antwort": "Weener",
+        "aliase": []
+      },
+      {
+        "antwort": "Werdau",
+        "aliase": []
+      },
+      {
+        "antwort": "Wernau",
+        "aliase": []
+      },
+      {
+        "antwort": "Wetter (Ruhr)",
+        "aliase": ["Wetter"]
+      },
+      {
+        "antwort": "Wildeshausen",
+        "aliase": []
+      },
+      {
+        "antwort": "Winnenden",
+        "aliase": []
+      },
+      {
+        "antwort": "Würselen",
+        "aliase": []
+      },
+      {
+        "antwort": "Waghäusel",
+        "aliase": []
+      },
+      {
+        "antwort": "Waldkraiburg",
+        "aliase": []
+      },
+      {
+        "antwort": "Weilburg",
+        "aliase": []
+      },
+      {
+        "antwort": "Weißenhorn",
+        "aliase": []
+      },
+      {
+        "antwort": "Wertingen",
+        "aliase": []
+      },
+      {
+        "antwort": "Westerland",
+        "aliase": []
+      },
+      {
+        "antwort": "Wolfhagen",
+        "aliase": []
+      },
+      {
+        "antwort": "Waldbröl",
+        "aliase": []
       }
     ]
   },
@@ -4349,6 +6181,118 @@
       {
         "antwort": "Lampertheim",
         "aliase": []
+      },
+      {
+        "antwort": "Laupheim",
+        "aliase": []
+      },
+      {
+        "antwort": "Lauda-Königshofen",
+        "aliase": []
+      },
+      {
+        "antwort": "Leichlingen",
+        "aliase": []
+      },
+      {
+        "antwort": "Lengerich",
+        "aliase": []
+      },
+      {
+        "antwort": "Lichtenstein",
+        "aliase": []
+      },
+      {
+        "antwort": "Lindlar",
+        "aliase": []
+      },
+      {
+        "antwort": "Lohmar",
+        "aliase": []
+      },
+      {
+        "antwort": "Lübbecke",
+        "aliase": []
+      },
+      {
+        "antwort": "Lüdinghausen",
+        "aliase": []
+      },
+      {
+        "antwort": "Lohne",
+        "aliase": []
+      },
+      {
+        "antwort": "Langenau",
+        "aliase": []
+      },
+      {
+        "antwort": "Laufen",
+        "aliase": []
+      },
+      {
+        "antwort": "Lauffen am Neckar",
+        "aliase": []
+      },
+      {
+        "antwort": "Lebach",
+        "aliase": []
+      },
+      {
+        "antwort": "Leimen",
+        "aliase": []
+      },
+      {
+        "antwort": "Lengede",
+        "aliase": []
+      },
+      {
+        "antwort": "Lilienthal",
+        "aliase": []
+      },
+      {
+        "antwort": "Lindenberg im Allgäu",
+        "aliase": []
+      },
+      {
+        "antwort": "Lorsch",
+        "aliase": []
+      },
+      {
+        "antwort": "Losheim am See",
+        "aliase": []
+      },
+      {
+        "antwort": "Ludwigslust",
+        "aliase": []
+      },
+      {
+        "antwort": "Lübz",
+        "aliase": []
+      },
+      {
+        "antwort": "Lütjenburg",
+        "aliase": []
+      },
+      {
+        "antwort": "Lychen",
+        "aliase": []
+      },
+      {
+        "antwort": "Lauchhammer",
+        "aliase": []
+      },
+      {
+        "antwort": "Leisnig",
+        "aliase": []
+      },
+      {
+        "antwort": "Lommatzsch",
+        "aliase": []
+      },
+      {
+        "antwort": "Lengenfeld",
+        "aliase": []
       }
     ]
   },
@@ -4383,7 +6327,7 @@
       },
       {
         "antwort": "Münster",
-        "aliase": []
+        "aliase": ["Münster (Westfalen)"]
       },
       {
         "antwort": "Mönchengladbach",
@@ -4536,6 +6480,94 @@
       {
         "antwort": "Mühlacker",
         "aliase": []
+      },
+      {
+        "antwort": "Marktoberdorf",
+        "aliase": []
+      },
+      {
+        "antwort": "Marienberg",
+        "aliase": []
+      },
+      {
+        "antwort": "Markranstädt",
+        "aliase": []
+      },
+      {
+        "antwort": "Meckenheim",
+        "aliase": []
+      },
+      {
+        "antwort": "Meerane",
+        "aliase": []
+      },
+      {
+        "antwort": "Melle",
+        "aliase": []
+      },
+      {
+        "antwort": "Mengen",
+        "aliase": []
+      },
+      {
+        "antwort": "Mittenwald",
+        "aliase": []
+      },
+      {
+        "antwort": "Monheim am Rhein",
+        "aliase": ["Monheim"]
+      },
+      {
+        "antwort": "Mörfelden-Walldorf",
+        "aliase": []
+      },
+      {
+        "antwort": "Müllheim",
+        "aliase": []
+      },
+      {
+        "antwort": "Münsingen",
+        "aliase": []
+      },
+      {
+        "antwort": "Murnau am Staffelsee",
+        "aliase": ["Murnau"]
+      },
+      {
+        "antwort": "Mainburg",
+        "aliase": []
+      },
+      {
+        "antwort": "Marktheidenfeld",
+        "aliase": []
+      },
+      {
+        "antwort": "Marsberg",
+        "aliase": []
+      },
+      {
+        "antwort": "Meldorf",
+        "aliase": []
+      },
+      {
+        "antwort": "Mettlach",
+        "aliase": []
+      },
+      {
+        "antwort": "Mindelheim",
+        "aliase": []
+      },
+      {
+        "antwort": "Mittenwalde",
+        "aliase": []
+      },
+      {
+        "antwort": "Mansfeld",
+        "aliase": []
+      },
+      {
+        "antwort": "Marienheide",
+        "aliase": []
       }
     ]
   },
@@ -4562,11 +6594,11 @@
       },
       {
         "antwort": "Schweiz",
-        "aliase": []
+        "aliase": ["Schweizerische Eidgenossenschaft"]
       },
       {
         "antwort": "Slowakei",
-        "aliase": []
+        "aliase": ["Slowakische Republik"]
       },
       {
         "antwort": "Slowenien",
@@ -4586,7 +6618,7 @@
       },
       {
         "antwort": "Saudi-Arabien",
-        "aliase": []
+        "aliase": ["Saudiarabien"]
       },
       {
         "antwort": "Senegal",
@@ -4610,11 +6642,11 @@
       },
       {
         "antwort": "Sri Lanka",
-        "aliase": []
+        "aliase": ["Srilanka"]
       },
       {
         "antwort": "Singapur",
-        "aliase": []
+        "aliase": ["Singapore"]
       },
       {
         "antwort": "Samoa",
@@ -4630,7 +6662,7 @@
       },
       {
         "antwort": "São Tomé und Príncipe",
-        "aliase": []
+        "aliase": ["Sao Tome und Principe", "São Tomé", "Sao Tome"]
       },
       {
         "antwort": "Seychellen",
@@ -4642,7 +6674,7 @@
       },
       {
         "antwort": "Salomonen",
-        "aliase": ["Salomoninseln"]
+        "aliase": ["Salomoninseln", "Salomon-Inseln"]
       },
       {
         "antwort": "Suriname",
@@ -4650,7 +6682,7 @@
       },
       {
         "antwort": "Swasiland",
-        "aliase": []
+        "aliase": ["Swaziland"]
       },
       {
         "antwort": "St. Lucia",
@@ -4666,7 +6698,7 @@
       },
       {
         "antwort": "Südkorea",
-        "aliase": []
+        "aliase": ["Süd-Korea"]
       }
     ]
   },
@@ -4697,7 +6729,7 @@
       },
       {
         "antwort": "Malediven",
-        "aliase": []
+        "aliase": ["Maldives"]
       },
       {
         "antwort": "Mali",
@@ -4713,7 +6745,7 @@
       },
       {
         "antwort": "Marshallinseln",
-        "aliase": []
+        "aliase": ["Marshall-Inseln"]
       },
       {
         "antwort": "Mauretanien",
@@ -4725,11 +6757,11 @@
       },
       {
         "antwort": "Mexiko",
-        "aliase": []
+        "aliase": ["Mexico"]
       },
       {
         "antwort": "Mikronesien",
-        "aliase": []
+        "aliase": ["Föderierte Staaten von Mikronesien"]
       },
       {
         "antwort": "Moldau",
@@ -4741,7 +6773,7 @@
       },
       {
         "antwort": "Mongolei",
-        "aliase": []
+        "aliase": ["Mongolia"]
       },
       {
         "antwort": "Montenegro",
@@ -4749,14 +6781,10 @@
       },
       {
         "antwort": "Mosambik",
-        "aliase": []
+        "aliase": ["Mozambique", "Moçambique"]
       },
       {
         "antwort": "Myanmar",
-        "aliase": []
-      },
-      {
-        "antwort": "Mazedonien",
         "aliase": []
       }
     ]
@@ -4792,19 +6820,19 @@
       },
       {
         "antwort": "Bosnien und Herzegowina",
-        "aliase": ["Bosnien", "Bosnien-Herzegowina"]
+        "aliase": ["Bosnien", "Bosnien-Herzegowina", "Bosnien-Hercegovina"]
       },
       {
         "antwort": "Bangladesch",
-        "aliase": []
+        "aliase": ["Bangladesh"]
       },
       {
         "antwort": "Botswana",
-        "aliase": []
+        "aliase": ["Botsuana"]
       },
       {
         "antwort": "Burkina Faso",
-        "aliase": []
+        "aliase": ["Burkina"]
       },
       {
         "antwort": "Burundi",
@@ -4816,7 +6844,7 @@
       },
       {
         "antwort": "Bahrain",
-        "aliase": []
+        "aliase": ["Bahrein"]
       },
       {
         "antwort": "Barbados",
@@ -4879,11 +6907,11 @@
       },
       {
         "antwort": "Kasachstan",
-        "aliase": []
+        "aliase": ["Kazakhstan"]
       },
       {
         "antwort": "Kambodscha",
-        "aliase": []
+        "aliase": ["Kambodia"]
       },
       {
         "antwort": "Kamerun",
@@ -4895,7 +6923,7 @@
       },
       {
         "antwort": "Kirgisistan",
-        "aliase": ["Kirgistan"]
+        "aliase": ["Kirgistan", "Kirgisien"]
       },
       {
         "antwort": "Kiribati",
@@ -4907,7 +6935,13 @@
       },
       {
         "antwort": "Kongo",
-        "aliase": ["Republik Kongo", "Demokratische Republik Kongo"]
+        "aliase": [
+          "Republik Kongo",
+          "Demokratische Republik Kongo",
+          "Kongo-Brazzaville",
+          "Kongo-Kinshasa",
+          "DR Kongo"
+        ]
       },
       {
         "antwort": "Kuwait",
@@ -4915,7 +6949,7 @@
       },
       {
         "antwort": "Kap Verde",
-        "aliase": ["Kapverden"]
+        "aliase": ["Kapverden", "Kapverdische Inseln", "Kapverde"]
       }
     ]
   },
@@ -4934,11 +6968,11 @@
     "antworten": [
       {
         "antwort": "Schwimmen",
-        "aliase": []
+        "aliase": ["Schwimmsport"]
       },
       {
         "antwort": "Skifahren",
-        "aliase": ["Ski alpin", "Skilaufen"]
+        "aliase": ["Ski alpin", "Skilaufen", "Skilauf", "Skisport", "Ski fahren"]
       },
       {
         "antwort": "Snowboarden",
@@ -4946,7 +6980,7 @@
       },
       {
         "antwort": "Segeln",
-        "aliase": []
+        "aliase": ["Segelsport"]
       },
       {
         "antwort": "Surfen",
@@ -4954,7 +6988,7 @@
       },
       {
         "antwort": "Squash",
-        "aliase": []
+        "aliase": ["Squashspielen"]
       },
       {
         "antwort": "Skateboarden",
@@ -5030,7 +7064,7 @@
       },
       {
         "antwort": "Stand-up-Paddling",
-        "aliase": ["SUP", "Stehpaddeln"]
+        "aliase": ["SUP", "Stehpaddeln", "Stand up Paddle"]
       },
       {
         "antwort": "Schwingen",
@@ -5075,6 +7109,66 @@
       {
         "antwort": "Sepak Takraw",
         "aliase": []
+      },
+      {
+        "antwort": "Skibob",
+        "aliase": []
+      },
+      {
+        "antwort": "Snowkiten",
+        "aliase": []
+      },
+      {
+        "antwort": "Sandboarding",
+        "aliase": []
+      },
+      {
+        "antwort": "Skeet",
+        "aliase": []
+      },
+      {
+        "antwort": "Speedskating",
+        "aliase": []
+      },
+      {
+        "antwort": "Säbelfechten",
+        "aliase": []
+      },
+      {
+        "antwort": "Skijöring",
+        "aliase": []
+      },
+      {
+        "antwort": "Sitzvolleyball",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwerathletik",
+        "aliase": []
+      },
+      {
+        "antwort": "Speedklettern",
+        "aliase": []
+      },
+      {
+        "antwort": "Springreiten",
+        "aliase": []
+      },
+      {
+        "antwort": "Staffellauf",
+        "aliase": []
+      },
+      {
+        "antwort": "Steinstoßen",
+        "aliase": []
+      },
+      {
+        "antwort": "Synchronspringen",
+        "aliase": []
+      },
+      {
+        "antwort": "Sporttauchen",
+        "aliase": []
       }
     ]
   },
@@ -5105,15 +7199,15 @@
       },
       {
         "antwort": "Boxen",
-        "aliase": []
+        "aliase": ["Boxsport"]
       },
       {
         "antwort": "Bogenschießen",
-        "aliase": []
+        "aliase": ["Bogensport"]
       },
       {
         "antwort": "Bobfahren",
-        "aliase": ["Bob", "Bobsport"]
+        "aliase": ["Bob", "Bobsport", "Bobsleigh"]
       },
       {
         "antwort": "Biathlon",
@@ -5133,11 +7227,11 @@
       },
       {
         "antwort": "Bergsteigen",
-        "aliase": []
+        "aliase": ["Bergklettern"]
       },
       {
         "antwort": "Bouldern",
-        "aliase": []
+        "aliase": ["Bouldering"]
       },
       {
         "antwort": "BMX",
@@ -5206,6 +7300,26 @@
       {
         "antwort": "Basejumping",
         "aliase": ["Base-Jumping"]
+      },
+      {
+        "antwort": "Brazilian Jiu-Jitsu",
+        "aliase": []
+      },
+      {
+        "antwort": "Ballonfahren",
+        "aliase": []
+      },
+      {
+        "antwort": "Beachrugby",
+        "aliase": []
+      },
+      {
+        "antwort": "Beachtennis",
+        "aliase": []
+      },
+      {
+        "antwort": "Blindenfußball",
+        "aliase": []
       }
     ]
   },
@@ -5232,7 +7346,7 @@
       },
       {
         "antwort": "Turnen",
-        "aliase": []
+        "aliase": ["Turnsport"]
       },
       {
         "antwort": "Triathlon",
@@ -5240,7 +7354,7 @@
       },
       {
         "antwort": "Taekwondo",
-        "aliase": []
+        "aliase": ["Tae Kwon Do", "Taekwon-Do"]
       },
       {
         "antwort": "Tauchen",
@@ -5248,7 +7362,7 @@
       },
       {
         "antwort": "Tanzen",
-        "aliase": ["Tanzsport"]
+        "aliase": ["Tanzsport", "Turniertanz"]
       },
       {
         "antwort": "Trampolinturnen",
@@ -5268,19 +7382,19 @@
       },
       {
         "antwort": "Trabrennen",
-        "aliase": []
+        "aliase": ["Trabrennsport", "Trabreiten"]
       },
       {
         "antwort": "Tontaubenschießen",
-        "aliase": []
+        "aliase": ["Tontauben"]
       },
       {
         "antwort": "Trailrunning",
-        "aliase": []
+        "aliase": ["Traillauf", "Trail Running"]
       },
       {
         "antwort": "Tischfußball",
-        "aliase": []
+        "aliase": ["Tischkicker"]
       },
       {
         "antwort": "Tchoukball",
@@ -5308,7 +7422,19 @@
       },
       {
         "antwort": "Tai-Chi",
-        "aliase": ["Taichi"]
+        "aliase": ["Taichi", "Tai Chi Chuan", "Taiji"]
+      },
+      {
+        "antwort": "Traktor-Pulling",
+        "aliase": ["Tractor Pulling"]
+      },
+      {
+        "antwort": "Tumbling",
+        "aliase": []
+      },
+      {
+        "antwort": "Torlauf",
+        "aliase": []
       }
     ]
   },
@@ -5327,7 +7453,7 @@
     "antworten": [
       {
         "antwort": "Rudern",
-        "aliase": []
+        "aliase": ["Rudersport"]
       },
       {
         "antwort": "Reiten",
@@ -5335,23 +7461,23 @@
       },
       {
         "antwort": "Radfahren",
-        "aliase": ["Radsport"]
+        "aliase": ["Radsport", "Radrennen", "Radrennsport"]
       },
       {
         "antwort": "Ringen",
-        "aliase": []
+        "aliase": ["Ringkampf"]
       },
       {
         "antwort": "Rugby",
-        "aliase": []
+        "aliase": ["Rugby Union", "Rugby League"]
       },
       {
         "antwort": "Rodeln",
-        "aliase": ["Rennrodeln"]
+        "aliase": ["Rennrodeln", "Rodelsport"]
       },
       {
         "antwort": "Rollschuhlaufen",
-        "aliase": ["Rollschuh"]
+        "aliase": ["Rollschuh", "Rollerskaten", "Rollerskating", "Rollschuhfahren"]
       },
       {
         "antwort": "Rhythmische Sportgymnastik",
@@ -5424,6 +7550,38 @@
       {
         "antwort": "Rennradfahren",
         "aliase": []
+      },
+      {
+        "antwort": "Rennreiten",
+        "aliase": []
+      },
+      {
+        "antwort": "Radpolo",
+        "aliase": []
+      },
+      {
+        "antwort": "Rugby-Sevens",
+        "aliase": ["7er-Rugby"]
+      },
+      {
+        "antwort": "Rollstuhlrugby",
+        "aliase": []
+      },
+      {
+        "antwort": "Ropeskipping",
+        "aliase": []
+      },
+      {
+        "antwort": "Rallycross",
+        "aliase": []
+      },
+      {
+        "antwort": "Rettungssport",
+        "aliase": []
+      },
+      {
+        "antwort": "Rollski",
+        "aliase": []
       }
     ]
   },
@@ -5442,7 +7600,7 @@
     "antworten": [
       {
         "antwort": "Klavier",
-        "aliase": []
+        "aliase": ["Klaviere"]
       },
       {
         "antwort": "Keyboard",
@@ -5450,19 +7608,19 @@
       },
       {
         "antwort": "Klarinette",
-        "aliase": []
+        "aliase": ["Klarinetten"]
       },
       {
         "antwort": "Kontrabass",
-        "aliase": []
+        "aliase": ["Kontrabässe"]
       },
       {
         "antwort": "Kastagnetten",
-        "aliase": []
+        "aliase": ["Kastagnette", "Kastanietten"]
       },
       {
         "antwort": "Kesselpauke",
-        "aliase": []
+        "aliase": ["Kesselpauken", "Kesseltrommel"]
       },
       {
         "antwort": "Kazoo",
@@ -5478,11 +7636,11 @@
       },
       {
         "antwort": "Kornett",
-        "aliase": []
+        "aliase": ["Kornet"]
       },
       {
         "antwort": "Kuhglocke",
-        "aliase": []
+        "aliase": ["Kuhglocken"]
       },
       {
         "antwort": "Koto",
@@ -5490,11 +7648,11 @@
       },
       {
         "antwort": "Klangschale",
-        "aliase": []
+        "aliase": ["Klangschalen"]
       },
       {
         "antwort": "Konga",
-        "aliase": []
+        "aliase": ["Kongas"]
       },
       {
         "antwort": "Kontrafagott",
@@ -5514,7 +7672,7 @@
       },
       {
         "antwort": "Klangstäbe",
-        "aliase": []
+        "aliase": ["Klanghölzer", "Klangholz"]
       },
       {
         "antwort": "Konzertflügel",
@@ -5535,6 +7693,34 @@
       {
         "antwort": "Kithara",
         "aliase": []
+      },
+      {
+        "antwort": "Keytar",
+        "aliase": []
+      },
+      {
+        "antwort": "Kontrabassklarinette",
+        "aliase": []
+      },
+      {
+        "antwort": "Kuhhorn",
+        "aliase": []
+      },
+      {
+        "antwort": "Kornamuse",
+        "aliase": []
+      },
+      {
+        "antwort": "Knopfakkordeon",
+        "aliase": []
+      },
+      {
+        "antwort": "Kirchenglocke",
+        "aliase": []
+      },
+      {
+        "antwort": "Kinderklavier",
+        "aliase": []
       }
     ]
   },
@@ -5553,19 +7739,19 @@
     "antworten": [
       {
         "antwort": "Trompete",
-        "aliase": []
+        "aliase": ["Trompeten"]
       },
       {
         "antwort": "Trommel",
-        "aliase": []
+        "aliase": ["Trommeln"]
       },
       {
         "antwort": "Tuba",
-        "aliase": []
+        "aliase": ["Tuben"]
       },
       {
         "antwort": "Triangel",
-        "aliase": []
+        "aliase": ["Triangeln"]
       },
       {
         "antwort": "Tamburin",
@@ -5581,7 +7767,7 @@
       },
       {
         "antwort": "Timpani",
-        "aliase": []
+        "aliase": ["Timpanis"]
       },
       {
         "antwort": "Tabla",
@@ -5589,7 +7775,7 @@
       },
       {
         "antwort": "Tamtam",
-        "aliase": []
+        "aliase": ["Tam-Tam"]
       },
       {
         "antwort": "Tenorsaxofon",
@@ -5597,7 +7783,7 @@
       },
       {
         "antwort": "Tin Whistle",
-        "aliase": []
+        "aliase": ["Tinwhistle"]
       },
       {
         "antwort": "Tambura",
@@ -5609,7 +7795,7 @@
       },
       {
         "antwort": "Tomtom",
-        "aliase": []
+        "aliase": ["Tom", "Tom-Tom", "Toms"]
       },
       {
         "antwort": "Theorbe",
@@ -5625,6 +7811,42 @@
       },
       {
         "antwort": "Tenorposaune",
+        "aliase": []
+      },
+      {
+        "antwort": "Tárogató",
+        "aliase": []
+      },
+      {
+        "antwort": "Tamborim",
+        "aliase": []
+      },
+      {
+        "antwort": "Tumba",
+        "aliase": []
+      },
+      {
+        "antwort": "Tubular Bells",
+        "aliase": []
+      },
+      {
+        "antwort": "Tympanon",
+        "aliase": []
+      },
+      {
+        "antwort": "Tischharfe",
+        "aliase": []
+      },
+      {
+        "antwort": "Tenorbanjo",
+        "aliase": []
+      },
+      {
+        "antwort": "Trumscheit",
+        "aliase": []
+      },
+      {
+        "antwort": "Triola",
         "aliase": []
       }
     ]
@@ -5644,7 +7866,7 @@
     "antworten": [
       {
         "antwort": "Bass",
-        "aliase": ["E-Bass", "Bassgitarre"]
+        "aliase": ["E-Bass", "Bassgitarre", "Bässe"]
       },
       {
         "antwort": "Banjo",
@@ -5652,23 +7874,23 @@
       },
       {
         "antwort": "Blockflöte",
-        "aliase": []
+        "aliase": ["Blockflöten"]
       },
       {
         "antwort": "Bratsche",
-        "aliase": []
+        "aliase": ["Bratschen"]
       },
       {
         "antwort": "Bongos",
-        "aliase": ["Bongo"]
+        "aliase": ["Bongo", "Bongotrommel"]
       },
       {
         "antwort": "Becken",
-        "aliase": []
+        "aliase": ["Crash-Becken"]
       },
       {
         "antwort": "Bandoneon",
-        "aliase": []
+        "aliase": ["Bandonion"]
       },
       {
         "antwort": "Balalaika",
@@ -5684,7 +7906,7 @@
       },
       {
         "antwort": "Bassklarinette",
-        "aliase": []
+        "aliase": ["Bass-Klarinette"]
       },
       {
         "antwort": "Bariton",
@@ -5692,7 +7914,7 @@
       },
       {
         "antwort": "Bouzouki",
-        "aliase": []
+        "aliase": ["Busuki", "Buzuki"]
       },
       {
         "antwort": "Bodhrán",
@@ -5737,6 +7959,26 @@
       {
         "antwort": "Bassgeige",
         "aliase": []
+      },
+      {
+        "antwort": "Bassblockflöte",
+        "aliase": []
+      },
+      {
+        "antwort": "Bayan",
+        "aliase": []
+      },
+      {
+        "antwort": "Bombarde",
+        "aliase": []
+      },
+      {
+        "antwort": "Bandura",
+        "aliase": []
+      },
+      {
+        "antwort": "Baglama",
+        "aliase": []
       }
     ]
   },
@@ -5755,7 +7997,7 @@
     "antworten": [
       {
         "antwort": "Saxofon",
-        "aliase": ["Saxophon", "Sax"]
+        "aliase": ["Saxophon", "Sax", "Saxophone"]
       },
       {
         "antwort": "Schlagzeug",
@@ -5771,7 +8013,7 @@
       },
       {
         "antwort": "Synthesizer",
-        "aliase": []
+        "aliase": ["Synthi", "Synth"]
       },
       {
         "antwort": "Sousafon",
@@ -5779,7 +8021,7 @@
       },
       {
         "antwort": "Steeldrum",
-        "aliase": ["Steelpan"]
+        "aliase": ["Steelpan", "Steeldrums", "Steel Drum"]
       },
       {
         "antwort": "Schellenkranz",
@@ -5787,11 +8029,11 @@
       },
       {
         "antwort": "Sackpfeife",
-        "aliase": []
+        "aliase": ["Sackpfeifen"]
       },
       {
         "antwort": "Snaredrum",
-        "aliase": ["Snare"]
+        "aliase": ["Snare", "Snare Drum"]
       },
       {
         "antwort": "Shaker",
@@ -5823,7 +8065,7 @@
       },
       {
         "antwort": "Schifferklavier",
-        "aliase": []
+        "aliase": ["Schifferklaviere"]
       },
       {
         "antwort": "Sopranblockflöte",
@@ -5844,6 +8086,62 @@
       {
         "antwort": "Steel Guitar",
         "aliase": []
+      },
+      {
+        "antwort": "Santur",
+        "aliase": []
+      },
+      {
+        "antwort": "Sarangi",
+        "aliase": []
+      },
+      {
+        "antwort": "Sarod",
+        "aliase": []
+      },
+      {
+        "antwort": "Shekere",
+        "aliase": []
+      },
+      {
+        "antwort": "Schofar",
+        "aliase": ["Shofar"]
+      },
+      {
+        "antwort": "Sistrum",
+        "aliase": []
+      },
+      {
+        "antwort": "Stabspiel",
+        "aliase": []
+      },
+      {
+        "antwort": "Strohfiedel",
+        "aliase": []
+      },
+      {
+        "antwort": "Schellenbaum",
+        "aliase": []
+      },
+      {
+        "antwort": "Streichpsalter",
+        "aliase": []
+      },
+      {
+        "antwort": "Surdo",
+        "aliase": []
+      },
+      {
+        "antwort": "Sansa",
+        "aliase": []
+      },
+      {
+        "antwort": "Slide-Gitarre",
+        "aliase": []
+      },
+      {
+        "antwort": "Sopranino",
+        "aliase": []
       }
     ]
   },
@@ -5862,7 +8160,7 @@
     "antworten": [
       {
         "antwort": "Schal",
-        "aliase": []
+        "aliase": ["Schals"]
       },
       {
         "antwort": "Socke",
@@ -5882,7 +8180,7 @@
       },
       {
         "antwort": "Sakko",
-        "aliase": []
+        "aliase": ["Sakkos"]
       },
       {
         "antwort": "Schürze",
@@ -5890,7 +8188,7 @@
       },
       {
         "antwort": "Schlafanzug",
-        "aliase": []
+        "aliase": ["Schlafanzüge"]
       },
       {
         "antwort": "Sandale",
@@ -5898,7 +8196,7 @@
       },
       {
         "antwort": "Stiefel",
-        "aliase": []
+        "aliase": ["Stiefeln"]
       },
       {
         "antwort": "Schuh",
@@ -5910,7 +8208,7 @@
       },
       {
         "antwort": "Shorts",
-        "aliase": []
+        "aliase": ["Short"]
       },
       {
         "antwort": "Slip",
@@ -5922,7 +8220,7 @@
       },
       {
         "antwort": "Strickjacke",
-        "aliase": []
+        "aliase": ["Strickjacken"]
       },
       {
         "antwort": "Sweatjacke",
@@ -5994,7 +8292,7 @@
       },
       {
         "antwort": "Shirt",
-        "aliase": []
+        "aliase": ["Shirts", "T-Shirt"]
       },
       {
         "antwort": "Stiefelette",
@@ -6002,6 +8300,114 @@
       },
       {
         "antwort": "Stoffhose",
+        "aliase": []
+      },
+      {
+        "antwort": "Schlafhose",
+        "aliase": []
+      },
+      {
+        "antwort": "Schlafshirt",
+        "aliase": []
+      },
+      {
+        "antwort": "Schlafrock",
+        "aliase": []
+      },
+      {
+        "antwort": "Schnürschuh",
+        "aliase": []
+      },
+      {
+        "antwort": "Schnürstiefel",
+        "aliase": []
+      },
+      {
+        "antwort": "Seidenschal",
+        "aliase": []
+      },
+      {
+        "antwort": "Shapewear",
+        "aliase": []
+      },
+      {
+        "antwort": "Skianzug",
+        "aliase": []
+      },
+      {
+        "antwort": "Smokinghemd",
+        "aliase": []
+      },
+      {
+        "antwort": "Spitzenkleid",
+        "aliase": []
+      },
+      {
+        "antwort": "Sportschuh",
+        "aliase": ["Sportschuhe"]
+      },
+      {
+        "antwort": "Sportjacke",
+        "aliase": []
+      },
+      {
+        "antwort": "Sport-BH",
+        "aliase": []
+      },
+      {
+        "antwort": "Strandkleid",
+        "aliase": []
+      },
+      {
+        "antwort": "Stulpen",
+        "aliase": []
+      },
+      {
+        "antwort": "Strickmütze",
+        "aliase": []
+      },
+      {
+        "antwort": "Strickpullover",
+        "aliase": ["Strickpulli"]
+      },
+      {
+        "antwort": "Sweatpants",
+        "aliase": []
+      },
+      {
+        "antwort": "Schiebermütze",
+        "aliase": []
+      },
+      {
+        "antwort": "Schlaghose",
+        "aliase": []
+      },
+      {
+        "antwort": "Sandalette",
+        "aliase": ["Sandaletten"]
+      },
+      {
+        "antwort": "Spitzenbluse",
+        "aliase": []
+      },
+      {
+        "antwort": "Strapse",
+        "aliase": []
+      },
+      {
+        "antwort": "Stretchhose",
+        "aliase": []
+      },
+      {
+        "antwort": "Shirtkleid",
+        "aliase": []
+      },
+      {
+        "antwort": "Skimütze",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwimmshorts",
         "aliase": []
       }
     ]
@@ -6025,11 +8431,11 @@
       },
       {
         "antwort": "Hemd",
-        "aliase": []
+        "aliase": ["Hemden"]
       },
       {
         "antwort": "Hut",
-        "aliase": []
+        "aliase": ["Hüte"]
       },
       {
         "antwort": "Handschuh",
@@ -6037,7 +8443,7 @@
       },
       {
         "antwort": "Halstuch",
-        "aliase": []
+        "aliase": ["Halstücher"]
       },
       {
         "antwort": "Hausschuh",
@@ -6045,7 +8451,7 @@
       },
       {
         "antwort": "Hoodie",
-        "aliase": []
+        "aliase": ["Hoodies", "Hoody"]
       },
       {
         "antwort": "Haube",
@@ -6053,7 +8459,7 @@
       },
       {
         "antwort": "Hotpants",
-        "aliase": []
+        "aliase": ["Hot Pants"]
       },
       {
         "antwort": "Hosenträger",
@@ -6118,6 +8524,58 @@
       {
         "antwort": "Holzfällerhemd",
         "aliase": []
+      },
+      {
+        "antwort": "Haarband",
+        "aliase": []
+      },
+      {
+        "antwort": "Halskrause",
+        "aliase": []
+      },
+      {
+        "antwort": "Hauskleid",
+        "aliase": []
+      },
+      {
+        "antwort": "Herrenanzug",
+        "aliase": []
+      },
+      {
+        "antwort": "Hochzeitsanzug",
+        "aliase": []
+      },
+      {
+        "antwort": "Hüfthalter",
+        "aliase": []
+      },
+      {
+        "antwort": "Hipsterhose",
+        "aliase": []
+      },
+      {
+        "antwort": "Häkelmütze",
+        "aliase": []
+      },
+      {
+        "antwort": "Hakama",
+        "aliase": []
+      },
+      {
+        "antwort": "Halbstiefel",
+        "aliase": []
+      },
+      {
+        "antwort": "Hemdkleid",
+        "aliase": []
+      },
+      {
+        "antwort": "Hochzeitsschleier",
+        "aliase": []
+      },
+      {
+        "antwort": "Hängekleid",
+        "aliase": []
       }
     ]
   },
@@ -6136,15 +8594,15 @@
     "antworten": [
       {
         "antwort": "Mantel",
-        "aliase": []
+        "aliase": ["Mäntel"]
       },
       {
         "antwort": "Mütze",
-        "aliase": []
+        "aliase": ["Mützen"]
       },
       {
         "antwort": "Minirock",
-        "aliase": []
+        "aliase": ["Mini", "Miniröcke"]
       },
       {
         "antwort": "Morgenmantel",
@@ -6156,7 +8614,7 @@
       },
       {
         "antwort": "Mokassin",
-        "aliase": ["Mokassins"]
+        "aliase": ["Mokassins", "Mokkasin"]
       },
       {
         "antwort": "Maxirock",
@@ -6184,7 +8642,7 @@
       },
       {
         "antwort": "Muskelshirt",
-        "aliase": ["Muscle-Shirt"]
+        "aliase": ["Muscle-Shirt", "Muskelshirts"]
       },
       {
         "antwort": "Monokini",
@@ -6216,7 +8674,7 @@
       },
       {
         "antwort": "Moonboots",
-        "aliase": []
+        "aliase": ["Moonboot", "Moon Boots"]
       },
       {
         "antwort": "Motorradjacke",
@@ -6224,6 +8682,46 @@
       },
       {
         "antwort": "Mantilla",
+        "aliase": []
+      },
+      {
+        "antwort": "Mönchskutte",
+        "aliase": []
+      },
+      {
+        "antwort": "Mitra",
+        "aliase": []
+      },
+      {
+        "antwort": "Militärjacke",
+        "aliase": []
+      },
+      {
+        "antwort": "Mohairpullover",
+        "aliase": []
+      },
+      {
+        "antwort": "Motorradstiefel",
+        "aliase": []
+      },
+      {
+        "antwort": "Matrosenmütze",
+        "aliase": []
+      },
+      {
+        "antwort": "Matrosenkleid",
+        "aliase": []
+      },
+      {
+        "antwort": "Melone",
+        "aliase": []
+      },
+      {
+        "antwort": "Miederhose",
+        "aliase": []
+      },
+      {
+        "antwort": "Merinopullover",
         "aliase": []
       }
     ]
@@ -6243,11 +8741,11 @@
     "antworten": [
       {
         "antwort": "Kleid",
-        "aliase": []
+        "aliase": ["Kleider"]
       },
       {
         "antwort": "Krawatte",
-        "aliase": []
+        "aliase": ["Krawatten"]
       },
       {
         "antwort": "Kittel",
@@ -6255,11 +8753,11 @@
       },
       {
         "antwort": "Kapuzenpullover",
-        "aliase": ["Kapuzenpulli"]
+        "aliase": ["Kapuzenpulli", "Kapuzenpullis"]
       },
       {
         "antwort": "Kostüm",
-        "aliase": []
+        "aliase": ["Kostüme"]
       },
       {
         "antwort": "Kniestrumpf",
@@ -6299,7 +8797,7 @@
       },
       {
         "antwort": "Kurze Hose",
-        "aliase": []
+        "aliase": ["Kurze Hosen"]
       },
       {
         "antwort": "Kurzarmhemd",
@@ -6336,6 +8834,62 @@
       {
         "antwort": "Kniehose",
         "aliase": []
+      },
+      {
+        "antwort": "Kopftuch",
+        "aliase": []
+      },
+      {
+        "antwort": "Kleiderschürze",
+        "aliase": []
+      },
+      {
+        "antwort": "Kampfanzug",
+        "aliase": []
+      },
+      {
+        "antwort": "Kurzmantel",
+        "aliase": []
+      },
+      {
+        "antwort": "Kittelkleid",
+        "aliase": []
+      },
+      {
+        "antwort": "Kurzarmshirt",
+        "aliase": []
+      },
+      {
+        "antwort": "Kampfstiefel",
+        "aliase": []
+      },
+      {
+        "antwort": "Kordjacke",
+        "aliase": []
+      },
+      {
+        "antwort": "Kapuzenshirt",
+        "aliase": []
+      },
+      {
+        "antwort": "Kurzarmbluse",
+        "aliase": []
+      },
+      {
+        "antwort": "Keilhose",
+        "aliase": []
+      },
+      {
+        "antwort": "Kleines Schwarzes",
+        "aliase": []
+      },
+      {
+        "antwort": "Kommunionkleid",
+        "aliase": []
+      },
+      {
+        "antwort": "Konfirmationsanzug",
+        "aliase": []
       }
     ]
   },
@@ -6354,7 +8908,7 @@
     "antworten": [
       {
         "antwort": "Schere",
-        "aliase": []
+        "aliase": ["Scheren"]
       },
       {
         "antwort": "Staubsauger",
@@ -6382,7 +8936,7 @@
       },
       {
         "antwort": "Spülmaschine",
-        "aliase": []
+        "aliase": ["Spülmaschinen"]
       },
       {
         "antwort": "Schwamm",
@@ -6410,11 +8964,11 @@
       },
       {
         "antwort": "Schüssel",
-        "aliase": []
+        "aliase": ["Schüsseln"]
       },
       {
         "antwort": "Schublade",
-        "aliase": []
+        "aliase": ["Schubladen", "Schubfach"]
       },
       {
         "antwort": "Steckdose",
@@ -6510,7 +9064,7 @@
       },
       {
         "antwort": "Streichholz",
-        "aliase": ["Streichhölzer"]
+        "aliase": ["Streichhölzer", "Streichholzschachtel"]
       },
       {
         "antwort": "Schuhschrank",
@@ -6526,7 +9080,7 @@
       },
       {
         "antwort": "Sektglas",
-        "aliase": []
+        "aliase": ["Sektflöte", "Sektgläser"]
       },
       {
         "antwort": "Stabmixer",
@@ -6559,6 +9113,98 @@
       {
         "antwort": "Spülmittel",
         "aliase": []
+      },
+      {
+        "antwort": "Seifenschale",
+        "aliase": []
+      },
+      {
+        "antwort": "Sanduhr",
+        "aliase": []
+      },
+      {
+        "antwort": "Spiegelschrank",
+        "aliase": []
+      },
+      {
+        "antwort": "Sofakissen",
+        "aliase": []
+      },
+      {
+        "antwort": "Spannbettlaken",
+        "aliase": []
+      },
+      {
+        "antwort": "Schlafsofa",
+        "aliase": []
+      },
+      {
+        "antwort": "Stehleiter",
+        "aliase": []
+      },
+      {
+        "antwort": "Stuhlkissen",
+        "aliase": []
+      },
+      {
+        "antwort": "Sparschwein",
+        "aliase": []
+      },
+      {
+        "antwort": "Sahnespender",
+        "aliase": []
+      },
+      {
+        "antwort": "Sektkühler",
+        "aliase": []
+      },
+      {
+        "antwort": "Saugroboter",
+        "aliase": ["Staubsaugerroboter"]
+      },
+      {
+        "antwort": "Spritzbeutel",
+        "aliase": []
+      },
+      {
+        "antwort": "Schuhregal",
+        "aliase": []
+      },
+      {
+        "antwort": "Schnapsglas",
+        "aliase": []
+      },
+      {
+        "antwort": "Steakmesser",
+        "aliase": []
+      },
+      {
+        "antwort": "Suppentopf",
+        "aliase": []
+      },
+      {
+        "antwort": "Servierwagen",
+        "aliase": []
+      },
+      {
+        "antwort": "Sitzsack",
+        "aliase": []
+      },
+      {
+        "antwort": "Schreibtischlampe",
+        "aliase": []
+      },
+      {
+        "antwort": "Schuhbürste",
+        "aliase": []
+      },
+      {
+        "antwort": "Spülschwamm",
+        "aliase": []
+      },
+      {
+        "antwort": "Stecknadel",
+        "aliase": []
       }
     ]
   },
@@ -6585,15 +9231,15 @@
       },
       {
         "antwort": "Tasse",
-        "aliase": []
+        "aliase": ["Tassen"]
       },
       {
         "antwort": "Topf",
-        "aliase": []
+        "aliase": ["Töpfe"]
       },
       {
         "antwort": "Toaster",
-        "aliase": []
+        "aliase": ["Toastgerät"]
       },
       {
         "antwort": "Teppich",
@@ -6633,11 +9279,11 @@
       },
       {
         "antwort": "Tiefkühltruhe",
-        "aliase": []
+        "aliase": ["Tiefkühler"]
       },
       {
         "antwort": "Tupperdose",
-        "aliase": []
+        "aliase": ["Tupper", "Tupperware"]
       },
       {
         "antwort": "Topflappen",
@@ -6649,7 +9295,7 @@
       },
       {
         "antwort": "Tortenheber",
-        "aliase": []
+        "aliase": ["Tortenschaufel"]
       },
       {
         "antwort": "Teigschaber",
@@ -6685,7 +9331,7 @@
       },
       {
         "antwort": "Tesafilm",
-        "aliase": []
+        "aliase": ["Tesa", "Tesaband"]
       },
       {
         "antwort": "Tacker",
@@ -6753,7 +9399,7 @@
       },
       {
         "antwort": "Toilettenpapier",
-        "aliase": []
+        "aliase": ["Toilettenrolle"]
       },
       {
         "antwort": "Trockenständer",
@@ -6761,6 +9407,86 @@
       },
       {
         "antwort": "Topfuntersetzer",
+        "aliase": []
+      },
+      {
+        "antwort": "Tortenform",
+        "aliase": []
+      },
+      {
+        "antwort": "Tortenring",
+        "aliase": []
+      },
+      {
+        "antwort": "Teigschüssel",
+        "aliase": []
+      },
+      {
+        "antwort": "Teppichboden",
+        "aliase": []
+      },
+      {
+        "antwort": "Treteimer",
+        "aliase": []
+      },
+      {
+        "antwort": "Toilettenbürste",
+        "aliase": []
+      },
+      {
+        "antwort": "Tiefkühlschrank",
+        "aliase": []
+      },
+      {
+        "antwort": "Thermomix",
+        "aliase": []
+      },
+      {
+        "antwort": "Trinkglas",
+        "aliase": []
+      },
+      {
+        "antwort": "Teeglas",
+        "aliase": []
+      },
+      {
+        "antwort": "Topfschwamm",
+        "aliase": []
+      },
+      {
+        "antwort": "Teppichläufer",
+        "aliase": []
+      },
+      {
+        "antwort": "Trittleiter",
+        "aliase": []
+      },
+      {
+        "antwort": "Türstopper",
+        "aliase": []
+      },
+      {
+        "antwort": "Trinkhalm",
+        "aliase": []
+      },
+      {
+        "antwort": "Taschenmesser",
+        "aliase": []
+      },
+      {
+        "antwort": "Tischgrill",
+        "aliase": []
+      },
+      {
+        "antwort": "Tischventilator",
+        "aliase": []
+      },
+      {
+        "antwort": "Teelöffel",
+        "aliase": []
+      },
+      {
+        "antwort": "Tranchiermesser",
         "aliase": []
       }
     ]
@@ -6780,7 +9506,7 @@
     "antworten": [
       {
         "antwort": "Kühlschrank",
-        "aliase": []
+        "aliase": ["Kühlschränke"]
       },
       {
         "antwort": "Kaffeemaschine",
@@ -6792,7 +9518,7 @@
       },
       {
         "antwort": "Kerze",
-        "aliase": []
+        "aliase": ["Kerzen"]
       },
       {
         "antwort": "Kissen",
@@ -6804,7 +9530,7 @@
       },
       {
         "antwort": "Korb",
-        "aliase": []
+        "aliase": ["Körbe"]
       },
       {
         "antwort": "Kanne",
@@ -6868,7 +9594,7 @@
       },
       {
         "antwort": "Klobürste",
-        "aliase": []
+        "aliase": ["Klobürsten"]
       },
       {
         "antwort": "Kaffeemühle",
@@ -6972,7 +9698,7 @@
       },
       {
         "antwort": "Klopapier",
-        "aliase": []
+        "aliase": ["Klorolle"]
       },
       {
         "antwort": "Küchenmaschine",
@@ -6984,6 +9710,86 @@
       },
       {
         "antwort": "Kissenbezug",
+        "aliase": []
+      },
+      {
+        "antwort": "Küchenschere",
+        "aliase": []
+      },
+      {
+        "antwort": "Kaffeevollautomat",
+        "aliase": []
+      },
+      {
+        "antwort": "Kapselmaschine",
+        "aliase": []
+      },
+      {
+        "antwort": "Küchenhandtuch",
+        "aliase": []
+      },
+      {
+        "antwort": "Kartoffelpresse",
+        "aliase": []
+      },
+      {
+        "antwort": "Kinderbett",
+        "aliase": []
+      },
+      {
+        "antwort": "Kinderstuhl",
+        "aliase": []
+      },
+      {
+        "antwort": "Klappbett",
+        "aliase": []
+      },
+      {
+        "antwort": "Kleiderbürste",
+        "aliase": []
+      },
+      {
+        "antwort": "Kühlakku",
+        "aliase": []
+      },
+      {
+        "antwort": "Küchenwecker",
+        "aliase": []
+      },
+      {
+        "antwort": "Küchentimer",
+        "aliase": []
+      },
+      {
+        "antwort": "Kuchengitter",
+        "aliase": []
+      },
+      {
+        "antwort": "Kaffeedose",
+        "aliase": []
+      },
+      {
+        "antwort": "Kessel",
+        "aliase": []
+      },
+      {
+        "antwort": "Kehrbesen",
+        "aliase": []
+      },
+      {
+        "antwort": "Kuchenblech",
+        "aliase": []
+      },
+      {
+        "antwort": "Kaffeeservice",
+        "aliase": []
+      },
+      {
+        "antwort": "Kuchenteller",
+        "aliase": []
+      },
+      {
+        "antwort": "Kartoffelreibe",
         "aliase": []
       }
     ]
@@ -7015,11 +9821,11 @@
       },
       {
         "antwort": "Bett",
-        "aliase": []
+        "aliase": ["Betten"]
       },
       {
         "antwort": "Bettdecke",
-        "aliase": []
+        "aliase": ["Bettdecken"]
       },
       {
         "antwort": "Becher",
@@ -7027,7 +9833,7 @@
       },
       {
         "antwort": "Backofen",
-        "aliase": []
+        "aliase": ["Backröhre"]
       },
       {
         "antwort": "Backblech",
@@ -7035,7 +9841,7 @@
       },
       {
         "antwort": "Bratpfanne",
-        "aliase": []
+        "aliase": ["Bratpfannen"]
       },
       {
         "antwort": "Brotkorb",
@@ -7043,11 +9849,11 @@
       },
       {
         "antwort": "Brotdose",
-        "aliase": ["Brotbox"]
+        "aliase": ["Brotbox", "Brotbüchse", "Butterbrotdose"]
       },
       {
         "antwort": "Bürste",
-        "aliase": []
+        "aliase": ["Bürsten"]
       },
       {
         "antwort": "Butterdose",
@@ -7063,7 +9869,7 @@
       },
       {
         "antwort": "Blumenvase",
-        "aliase": []
+        "aliase": ["Blumenvasen"]
       },
       {
         "antwort": "Blumentopf",
@@ -7152,6 +9958,70 @@
       {
         "antwort": "Brotkasten",
         "aliase": []
+      },
+      {
+        "antwort": "Bratenthermometer",
+        "aliase": []
+      },
+      {
+        "antwort": "Butterbrotpapier",
+        "aliase": []
+      },
+      {
+        "antwort": "Babybett",
+        "aliase": []
+      },
+      {
+        "antwort": "Blumenkasten",
+        "aliase": []
+      },
+      {
+        "antwort": "Bettgestell",
+        "aliase": []
+      },
+      {
+        "antwort": "Bettkasten",
+        "aliase": []
+      },
+      {
+        "antwort": "Brotbackautomat",
+        "aliase": []
+      },
+      {
+        "antwort": "Bratwender",
+        "aliase": []
+      },
+      {
+        "antwort": "Bodenvase",
+        "aliase": []
+      },
+      {
+        "antwort": "Beistelltisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Bank",
+        "aliase": []
+      },
+      {
+        "antwort": "Badeschwamm",
+        "aliase": []
+      },
+      {
+        "antwort": "Bettbezug",
+        "aliase": []
+      },
+      {
+        "antwort": "Briefwaage",
+        "aliase": []
+      },
+      {
+        "antwort": "Bierkrug",
+        "aliase": []
+      },
+      {
+        "antwort": "Brotbrett",
+        "aliase": []
       }
     ]
   },
@@ -7206,7 +10076,7 @@
       },
       {
         "antwort": "Korn",
-        "aliase": ["Kornbrand"]
+        "aliase": ["Kornbrand", "Kornschnaps"]
       },
       {
         "antwort": "Kirschwasser",
@@ -7258,7 +10128,7 @@
       },
       {
         "antwort": "Kokosmilch",
-        "aliase": []
+        "aliase": ["Kokosnussmilch"]
       },
       {
         "antwort": "Kiwisaft",
@@ -7270,10 +10140,58 @@
       },
       {
         "antwort": "Kognak",
-        "aliase": []
+        "aliase": ["Kognac"]
       },
       {
         "antwort": "Kümmel",
+        "aliase": []
+      },
+      {
+        "antwort": "Kriek",
+        "aliase": ["Kriek-Bier", "Kirschbier"]
+      },
+      {
+        "antwort": "Kräuterschnaps",
+        "aliase": []
+      },
+      {
+        "antwort": "Kokoslikör",
+        "aliase": []
+      },
+      {
+        "antwort": "Kalter Kaffee",
+        "aliase": []
+      },
+      {
+        "antwort": "Klarer",
+        "aliase": []
+      },
+      {
+        "antwort": "Kalimotxo",
+        "aliase": []
+      },
+      {
+        "antwort": "Kräuterbitter",
+        "aliase": []
+      },
+      {
+        "antwort": "Kamikaze",
+        "aliase": []
+      },
+      {
+        "antwort": "Kumys",
+        "aliase": []
+      },
+      {
+        "antwort": "Karamalz",
+        "aliase": []
+      },
+      {
+        "antwort": "Kurzer",
+        "aliase": []
+      },
+      {
+        "antwort": "Kaba",
         "aliase": []
       }
     ]
@@ -7297,7 +10215,7 @@
       },
       {
         "antwort": "Mineralwasser",
-        "aliase": []
+        "aliase": ["Mineral"]
       },
       {
         "antwort": "Most",
@@ -7309,7 +10227,7 @@
       },
       {
         "antwort": "Milchshake",
-        "aliase": []
+        "aliase": ["Milkshake", "Milch-Shake"]
       },
       {
         "antwort": "Mojito",
@@ -7321,7 +10239,7 @@
       },
       {
         "antwort": "Met",
-        "aliase": []
+        "aliase": ["Mead"]
       },
       {
         "antwort": "Margarita",
@@ -7333,7 +10251,7 @@
       },
       {
         "antwort": "Mate",
-        "aliase": ["Matetee"]
+        "aliase": ["Matetee", "Mate-Tee", "Yerba Mate"]
       },
       {
         "antwort": "Multivitaminsaft",
@@ -7393,7 +10311,7 @@
       },
       {
         "antwort": "Mokka",
-        "aliase": []
+        "aliase": ["Mocca", "Mokkakaffee"]
       },
       {
         "antwort": "Macchiato",
@@ -7401,7 +10319,7 @@
       },
       {
         "antwort": "Malzkaffee",
-        "aliase": []
+        "aliase": ["Muckefuck", "Malzkaffees"]
       },
       {
         "antwort": "Maibowle",
@@ -7438,6 +10356,42 @@
       {
         "antwort": "Mimosa",
         "aliase": []
+      },
+      {
+        "antwort": "Melange",
+        "aliase": []
+      },
+      {
+        "antwort": "Moscato",
+        "aliase": []
+      },
+      {
+        "antwort": "Muscadet",
+        "aliase": []
+      },
+      {
+        "antwort": "Müller-Thurgau",
+        "aliase": []
+      },
+      {
+        "antwort": "Mumme",
+        "aliase": []
+      },
+      {
+        "antwort": "Malventee",
+        "aliase": []
+      },
+      {
+        "antwort": "Metaxa",
+        "aliase": []
+      },
+      {
+        "antwort": "Mirabellenbrand",
+        "aliase": ["Mirabellenschnaps", "Mirabellengeist"]
+      },
+      {
+        "antwort": "Malt Whisky",
+        "aliase": ["Single Malt"]
       }
     ]
   },
@@ -7480,7 +10434,7 @@
       },
       {
         "antwort": "Weinschorle",
-        "aliase": ["Weißweinschorle"]
+        "aliase": ["Weißweinschorle", "Weinschorlen"]
       },
       {
         "antwort": "Wermut",
@@ -7549,6 +10503,34 @@
       {
         "antwort": "Weißburgunder",
         "aliase": []
+      },
+      {
+        "antwort": "Wodka-Energy",
+        "aliase": []
+      },
+      {
+        "antwort": "Winzersekt",
+        "aliase": []
+      },
+      {
+        "antwort": "Weinbowle",
+        "aliase": []
+      },
+      {
+        "antwort": "Wiener Eiskaffee",
+        "aliase": []
+      },
+      {
+        "antwort": "Wodka-O",
+        "aliase": ["Wodka Orange"]
+      },
+      {
+        "antwort": "Wasserkefir",
+        "aliase": []
+      },
+      {
+        "antwort": "Weißbierschorle",
+        "aliase": []
       }
     ]
   },
@@ -7567,23 +10549,23 @@
     "antworten": [
       {
         "antwort": "Schokolade",
-        "aliase": []
+        "aliase": ["Schoki", "Schokoladen", "Schokoladentafel"]
       },
       {
         "antwort": "Schokoriegel",
-        "aliase": []
+        "aliase": ["Schokoriegeln"]
       },
       {
         "antwort": "Smarties",
-        "aliase": []
+        "aliase": ["Smartie"]
       },
       {
         "antwort": "Schaumkuss",
-        "aliase": ["Schokokuss"]
+        "aliase": ["Schokokuss", "Schokoküsse"]
       },
       {
         "antwort": "Salmiakpastille",
-        "aliase": ["Salmiak"]
+        "aliase": ["Salmiak", "Salmiakpastillen"]
       },
       {
         "antwort": "Sahnebonbon",
@@ -7591,7 +10573,7 @@
       },
       {
         "antwort": "Snickers",
-        "aliase": []
+        "aliase": ["Snicker"]
       },
       {
         "antwort": "Spekulatius",
@@ -7672,6 +10654,38 @@
       {
         "antwort": "Schokobohnen",
         "aliase": []
+      },
+      {
+        "antwort": "Schokobons",
+        "aliase": ["Schoko-Bons"]
+      },
+      {
+        "antwort": "Schokostreusel",
+        "aliase": []
+      },
+      {
+        "antwort": "Schokokugel",
+        "aliase": []
+      },
+      {
+        "antwort": "Schokotaler",
+        "aliase": []
+      },
+      {
+        "antwort": "Süßholz",
+        "aliase": []
+      },
+      {
+        "antwort": "Schaumgummi",
+        "aliase": []
+      },
+      {
+        "antwort": "Super Dickmann's",
+        "aliase": []
+      },
+      {
+        "antwort": "Saure Drops",
+        "aliase": []
       }
     ]
   },
@@ -7690,7 +10704,7 @@
     "antworten": [
       {
         "antwort": "Kaugummi",
-        "aliase": []
+        "aliase": ["Kaugummis", "Kaugummikugel", "Kaugummikugeln"]
       },
       {
         "antwort": "Karamell",
@@ -7706,15 +10720,15 @@
       },
       {
         "antwort": "Krokant",
-        "aliase": []
+        "aliase": ["Krokantbruch"]
       },
       {
         "antwort": "Kinderschokolade",
-        "aliase": []
+        "aliase": ["Kinder Schokolade"]
       },
       {
         "antwort": "Kitkat",
-        "aliase": []
+        "aliase": ["Kit Kat"]
       },
       {
         "antwort": "Kokosmakrone",
@@ -7722,7 +10736,7 @@
       },
       {
         "antwort": "Kaubonbon",
-        "aliase": []
+        "aliase": ["Kaubonbons"]
       },
       {
         "antwort": "Konfekt",
@@ -7730,11 +10744,11 @@
       },
       {
         "antwort": "Kinderriegel",
-        "aliase": []
+        "aliase": ["Kinder Riegel"]
       },
       {
         "antwort": "Kinder Überraschung",
-        "aliase": []
+        "aliase": ["Kinder Überraschungsei", "Kinderüberraschung"]
       },
       {
         "antwort": "Kräuterbonbon",
@@ -7758,7 +10772,7 @@
       },
       {
         "antwort": "Kandierter Apfel",
-        "aliase": []
+        "aliase": ["Kandierte Äpfel", "Kandisapfel"]
       },
       {
         "antwort": "Krokantriegel",
@@ -7779,6 +10793,38 @@
       {
         "antwort": "Kinder Pingui",
         "aliase": ["Kinderpingui"]
+      },
+      {
+        "antwort": "Kinder Maxi King",
+        "aliase": ["Maxi King"]
+      },
+      {
+        "antwort": "Kinder Schoko-Bons",
+        "aliase": ["Kinder Schokobons"]
+      },
+      {
+        "antwort": "Kinder Happy Hippo",
+        "aliase": []
+      },
+      {
+        "antwort": "Kinder Joy",
+        "aliase": []
+      },
+      {
+        "antwort": "Kokoskugel",
+        "aliase": []
+      },
+      {
+        "antwort": "Kandierte Früchte",
+        "aliase": []
+      },
+      {
+        "antwort": "Kandierte Mandeln",
+        "aliase": []
+      },
+      {
+        "antwort": "Kinder Milchschnitte",
+        "aliase": []
       }
     ]
   },
@@ -7805,11 +10851,11 @@
       },
       {
         "antwort": "Mäusespeck",
-        "aliase": ["Marshmallow", "Marshmallows"]
+        "aliase": ["Marshmallow", "Marshmallows", "Marshmellow"]
       },
       {
         "antwort": "Mozartkugel",
-        "aliase": []
+        "aliase": ["Mozartkugeln", "Mozart-Kugel"]
       },
       {
         "antwort": "Magenbrot",
@@ -7817,15 +10863,15 @@
       },
       {
         "antwort": "Makrone",
-        "aliase": []
+        "aliase": ["Makronen"]
       },
       {
         "antwort": "Malzbonbon",
-        "aliase": []
+        "aliase": ["Malzbonbons"]
       },
       {
         "antwort": "Mars",
-        "aliase": []
+        "aliase": ["Marsriegel", "Mars-Riegel"]
       },
       {
         "antwort": "Milky Way",
@@ -7837,15 +10883,15 @@
       },
       {
         "antwort": "Mentos",
-        "aliase": []
+        "aliase": ["Mento"]
       },
       {
         "antwort": "Milka",
-        "aliase": []
+        "aliase": ["Milka-Schokolade"]
       },
       {
         "antwort": "M&Ms",
-        "aliase": []
+        "aliase": ["M und Ms", "M and Ms"]
       },
       {
         "antwort": "Milchschnitte",
@@ -7857,11 +10903,11 @@
       },
       {
         "antwort": "Mon Chéri",
-        "aliase": []
+        "aliase": ["Mon Cheri"]
       },
       {
         "antwort": "Merci",
-        "aliase": []
+        "aliase": ["Merci-Schokolade"]
       },
       {
         "antwort": "Maltesers",
@@ -7890,6 +10936,22 @@
       {
         "antwort": "Marzipanschwein",
         "aliase": []
+      },
+      {
+        "antwort": "Mandelkrokant",
+        "aliase": []
+      },
+      {
+        "antwort": "Moser Roth",
+        "aliase": []
+      },
+      {
+        "antwort": "Mamba",
+        "aliase": []
+      },
+      {
+        "antwort": "Mr. Tom",
+        "aliase": ["Mister Tom"]
       }
     ]
   },
@@ -7908,7 +10970,7 @@
     "antworten": [
       {
         "antwort": "Stofftier",
-        "aliase": []
+        "aliase": ["Stofftiere"]
       },
       {
         "antwort": "Springseil",
@@ -7916,11 +10978,11 @@
       },
       {
         "antwort": "Schaukelpferd",
-        "aliase": []
+        "aliase": ["Schaukelpferde"]
       },
       {
         "antwort": "Seifenblasen",
-        "aliase": []
+        "aliase": ["Seifenblase"]
       },
       {
         "antwort": "Sandförmchen",
@@ -7932,11 +10994,11 @@
       },
       {
         "antwort": "Spielzeugauto",
-        "aliase": []
+        "aliase": ["Spielzeugautos"]
       },
       {
         "antwort": "Spielzeugeisenbahn",
-        "aliase": []
+        "aliase": ["Spielzeugeisenbahnen", "Spielzeugbahn"]
       },
       {
         "antwort": "Schaukel",
@@ -7972,11 +11034,11 @@
       },
       {
         "antwort": "Stelzen",
-        "aliase": []
+        "aliase": ["Stelze"]
       },
       {
         "antwort": "Spielküche",
-        "aliase": []
+        "aliase": ["Spielzeugküche"]
       },
       {
         "antwort": "Schmusetuch",
@@ -8025,6 +11087,74 @@
       {
         "antwort": "Schleich-Tiere",
         "aliase": ["Schleichtiere"]
+      },
+      {
+        "antwort": "Spielzeugpistole",
+        "aliase": []
+      },
+      {
+        "antwort": "Spielzeugschwert",
+        "aliase": []
+      },
+      {
+        "antwort": "Stapelturm",
+        "aliase": []
+      },
+      {
+        "antwort": "Sandeimer",
+        "aliase": []
+      },
+      {
+        "antwort": "Spielzelt",
+        "aliase": []
+      },
+      {
+        "antwort": "Spielhaus",
+        "aliase": []
+      },
+      {
+        "antwort": "Spritzpistole",
+        "aliase": []
+      },
+      {
+        "antwort": "Sandmühle",
+        "aliase": []
+      },
+      {
+        "antwort": "Schaukeltier",
+        "aliase": []
+      },
+      {
+        "antwort": "Spielball",
+        "aliase": []
+      },
+      {
+        "antwort": "Strandball",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwimmtier",
+        "aliase": []
+      },
+      {
+        "antwort": "Spielzeugtelefon",
+        "aliase": []
+      },
+      {
+        "antwort": "Stapelwürfel",
+        "aliase": []
+      },
+      {
+        "antwort": "Schiebewagen",
+        "aliase": []
+      },
+      {
+        "antwort": "Spielgeld",
+        "aliase": []
+      },
+      {
+        "antwort": "Steiff-Tier",
+        "aliase": ["Steifftier"]
       }
     ]
   },
@@ -8043,19 +11173,19 @@
     "antworten": [
       {
         "antwort": "Ball",
-        "aliase": []
+        "aliase": ["Bälle"]
       },
       {
         "antwort": "Bauklötze",
-        "aliase": ["Bauklotz"]
+        "aliase": ["Bauklotz", "Bauklötzchen"]
       },
       {
         "antwort": "Barbie",
-        "aliase": ["Barbiepuppe"]
+        "aliase": ["Barbiepuppe", "Barbies", "Barbiepuppen"]
       },
       {
         "antwort": "Bobbycar",
-        "aliase": []
+        "aliase": ["Bobby-Car"]
       },
       {
         "antwort": "Baukasten",
@@ -8063,7 +11193,7 @@
       },
       {
         "antwort": "Bausteine",
-        "aliase": []
+        "aliase": ["Baustein"]
       },
       {
         "antwort": "Bällebad",
@@ -8071,7 +11201,7 @@
       },
       {
         "antwort": "Bumerang",
-        "aliase": []
+        "aliase": ["Boomerang"]
       },
       {
         "antwort": "Brettspiel",
@@ -8107,7 +11237,7 @@
       },
       {
         "antwort": "Ballon",
-        "aliase": []
+        "aliase": ["Ballons"]
       },
       {
         "antwort": "Boot",
@@ -8136,6 +11266,42 @@
       {
         "antwort": "Bastelset",
         "aliase": []
+      },
+      {
+        "antwort": "Brio",
+        "aliase": []
+      },
+      {
+        "antwort": "Babyrassel",
+        "aliase": []
+      },
+      {
+        "antwort": "Beyblade",
+        "aliase": []
+      },
+      {
+        "antwort": "Bilderbuch",
+        "aliase": []
+      },
+      {
+        "antwort": "Barbiehaus",
+        "aliase": []
+      },
+      {
+        "antwort": "Burg",
+        "aliase": []
+      },
+      {
+        "antwort": "Badespielzeug",
+        "aliase": []
+      },
+      {
+        "antwort": "Bogen",
+        "aliase": ["Pfeil und Bogen"]
+      },
+      {
+        "antwort": "Buddelkasten",
+        "aliase": []
       }
     ]
   },
@@ -8158,7 +11324,7 @@
       },
       {
         "antwort": "Kuscheltier",
-        "aliase": []
+        "aliase": ["Kuscheltiere"]
       },
       {
         "antwort": "Kaufmannsladen",
@@ -8166,11 +11332,11 @@
       },
       {
         "antwort": "Knete",
-        "aliase": ["Knetmasse"]
+        "aliase": ["Knetmasse", "Knetgummi"]
       },
       {
         "antwort": "Kasperlepuppe",
-        "aliase": ["Kasperle"]
+        "aliase": ["Kasperle", "Kasperpuppe"]
       },
       {
         "antwort": "Kugelbahn",
@@ -8198,11 +11364,11 @@
       },
       {
         "antwort": "Kartenspiel",
-        "aliase": []
+        "aliase": ["Kartenspiele"]
       },
       {
         "antwort": "Kipper",
-        "aliase": []
+        "aliase": ["Kipplaster"]
       },
       {
         "antwort": "Kettcar",
@@ -8247,6 +11413,54 @@
       {
         "antwort": "Kasper",
         "aliase": []
+      },
+      {
+        "antwort": "Kinderfahrrad",
+        "aliase": []
+      },
+      {
+        "antwort": "Kinderschaukel",
+        "aliase": []
+      },
+      {
+        "antwort": "Klettergerüst",
+        "aliase": []
+      },
+      {
+        "antwort": "Kinderpuzzle",
+        "aliase": []
+      },
+      {
+        "antwort": "Kugellabyrinth",
+        "aliase": []
+      },
+      {
+        "antwort": "Kinderwerkbank",
+        "aliase": []
+      },
+      {
+        "antwort": "Kinderrutsche",
+        "aliase": []
+      },
+      {
+        "antwort": "Krabbeltunnel",
+        "aliase": []
+      },
+      {
+        "antwort": "Knautschball",
+        "aliase": []
+      },
+      {
+        "antwort": "Kinderxylophon",
+        "aliase": []
+      },
+      {
+        "antwort": "Klemmbausteine",
+        "aliase": []
+      },
+      {
+        "antwort": "Kuschelhase",
+        "aliase": []
       }
     ]
   },
@@ -8265,7 +11479,7 @@
     "antworten": [
       {
         "antwort": "Rose",
-        "aliase": ["Rosen"]
+        "aliase": ["Rosen", "Rosenstrauch"]
       },
       {
         "antwort": "Ringelblume",
@@ -8277,7 +11491,7 @@
       },
       {
         "antwort": "Rhododendron",
-        "aliase": []
+        "aliase": ["Rhododendren"]
       },
       {
         "antwort": "Rosmarin",
@@ -8305,7 +11519,7 @@
       },
       {
         "antwort": "Ranunkel",
-        "aliase": []
+        "aliase": ["Ranunkeln"]
       },
       {
         "antwort": "Reis",
@@ -8313,11 +11527,11 @@
       },
       {
         "antwort": "Rucola",
-        "aliase": ["Rauke"]
+        "aliase": ["Rauke", "Ruccola"]
       },
       {
         "antwort": "Rizinus",
-        "aliase": []
+        "aliase": ["Rhizinus"]
       },
       {
         "antwort": "Rotklee",
@@ -8369,7 +11583,7 @@
       },
       {
         "antwort": "Rote Bete",
-        "aliase": ["Rote Beete"]
+        "aliase": ["Rote Beete", "Rote Rübe"]
       },
       {
         "antwort": "Rotkohl",
@@ -8381,6 +11595,86 @@
       },
       {
         "antwort": "Rübe",
+        "aliase": []
+      },
+      {
+        "antwort": "Rottanne",
+        "aliase": []
+      },
+      {
+        "antwort": "Ritterstern",
+        "aliase": []
+      },
+      {
+        "antwort": "Ragwurz",
+        "aliase": []
+      },
+      {
+        "antwort": "Raute",
+        "aliase": []
+      },
+      {
+        "antwort": "Riesenmammutbaum",
+        "aliase": []
+      },
+      {
+        "antwort": "Rote Johannisbeere",
+        "aliase": []
+      },
+      {
+        "antwort": "Riedgras",
+        "aliase": []
+      },
+      {
+        "antwort": "Rispengras",
+        "aliase": []
+      },
+      {
+        "antwort": "Rosmarinheide",
+        "aliase": []
+      },
+      {
+        "antwort": "Rote Lichtnelke",
+        "aliase": []
+      },
+      {
+        "antwort": "Reiherschnabel",
+        "aliase": []
+      },
+      {
+        "antwort": "Rose von Jericho",
+        "aliase": []
+      },
+      {
+        "antwort": "Rotahorn",
+        "aliase": []
+      },
+      {
+        "antwort": "Roteiche",
+        "aliase": []
+      },
+      {
+        "antwort": "Römische Kamille",
+        "aliase": []
+      },
+      {
+        "antwort": "Riesenknöterich",
+        "aliase": []
+      },
+      {
+        "antwort": "Rauhblattaster",
+        "aliase": []
+      },
+      {
+        "antwort": "Rauschbeere",
+        "aliase": []
+      },
+      {
+        "antwort": "Rübsen",
+        "aliase": []
+      },
+      {
+        "antwort": "Riesenschachtelhalm",
         "aliase": []
       }
     ]
@@ -8400,11 +11694,11 @@
     "antworten": [
       {
         "antwort": "Lavendel",
-        "aliase": []
+        "aliase": ["Lavendelstrauch"]
       },
       {
         "antwort": "Lilie",
-        "aliase": []
+        "aliase": ["Lilien"]
       },
       {
         "antwort": "Löwenzahn",
@@ -8412,11 +11706,11 @@
       },
       {
         "antwort": "Lupine",
-        "aliase": []
+        "aliase": ["Lupinen"]
       },
       {
         "antwort": "Linde",
-        "aliase": []
+        "aliase": ["Lindenbaum"]
       },
       {
         "antwort": "Lärche",
@@ -8424,7 +11718,7 @@
       },
       {
         "antwort": "Lorbeer",
-        "aliase": []
+        "aliase": ["Lorbeerstrauch"]
       },
       {
         "antwort": "Liguster",
@@ -8432,7 +11726,7 @@
       },
       {
         "antwort": "Löwenmäulchen",
-        "aliase": []
+        "aliase": ["Löwenmaul"]
       },
       {
         "antwort": "Leberblümchen",
@@ -8440,7 +11734,7 @@
       },
       {
         "antwort": "Lein",
-        "aliase": []
+        "aliase": ["Leinpflanze"]
       },
       {
         "antwort": "Liebstöckel",
@@ -8460,7 +11754,7 @@
       },
       {
         "antwort": "Lotus",
-        "aliase": ["Lotosblume", "Lotusblume"]
+        "aliase": ["Lotosblume", "Lotusblume", "Lotos"]
       },
       {
         "antwort": "Lungenkraut",
@@ -8501,6 +11795,66 @@
       {
         "antwort": "Lebermoos",
         "aliase": []
+      },
+      {
+        "antwort": "Leinkraut",
+        "aliase": []
+      },
+      {
+        "antwort": "Löffelkraut",
+        "aliase": []
+      },
+      {
+        "antwort": "Lattich",
+        "aliase": []
+      },
+      {
+        "antwort": "Lorbeerrose",
+        "aliase": []
+      },
+      {
+        "antwort": "Liane",
+        "aliase": []
+      },
+      {
+        "antwort": "Löwenohr",
+        "aliase": []
+      },
+      {
+        "antwort": "Leimkraut",
+        "aliase": []
+      },
+      {
+        "antwort": "Löwenschwanz",
+        "aliase": []
+      },
+      {
+        "antwort": "Lampionblume",
+        "aliase": []
+      },
+      {
+        "antwort": "Lebende Steine",
+        "aliase": []
+      },
+      {
+        "antwort": "Lavendelheide",
+        "aliase": []
+      },
+      {
+        "antwort": "Läusekraut",
+        "aliase": []
+      },
+      {
+        "antwort": "Laichkraut",
+        "aliase": []
+      },
+      {
+        "antwort": "Liebesperlenstrauch",
+        "aliase": []
+      },
+      {
+        "antwort": "Lauchzwiebel",
+        "aliase": []
       }
     ]
   },
@@ -8519,7 +11873,7 @@
     "antworten": [
       {
         "antwort": "Bauch",
-        "aliase": []
+        "aliase": ["Bäuche"]
       },
       {
         "antwort": "Bein",
@@ -8527,11 +11881,11 @@
       },
       {
         "antwort": "Brust",
-        "aliase": []
+        "aliase": ["Brüste"]
       },
       {
         "antwort": "Backe",
-        "aliase": []
+        "aliase": ["Backen"]
       },
       {
         "antwort": "Becken",
@@ -8539,7 +11893,7 @@
       },
       {
         "antwort": "Bizeps",
-        "aliase": []
+        "aliase": ["Bizepsmuskel"]
       },
       {
         "antwort": "Blinddarm",
@@ -8551,7 +11905,7 @@
       },
       {
         "antwort": "Bandscheibe",
-        "aliase": []
+        "aliase": ["Bandscheiben"]
       },
       {
         "antwort": "Bronchie",
@@ -8579,7 +11933,7 @@
       },
       {
         "antwort": "Backenzahn",
-        "aliase": []
+        "aliase": ["Backenzähne", "Backzahn"]
       },
       {
         "antwort": "Brustwirbel",
@@ -8595,7 +11949,7 @@
       },
       {
         "antwort": "Braue",
-        "aliase": []
+        "aliase": ["Brauen"]
       },
       {
         "antwort": "Brustmuskel",
@@ -8611,6 +11965,34 @@
       },
       {
         "antwort": "Blutgefäß",
+        "aliase": []
+      },
+      {
+        "antwort": "Beckenboden",
+        "aliase": []
+      },
+      {
+        "antwort": "Beinknochen",
+        "aliase": []
+      },
+      {
+        "antwort": "Bindegewebe",
+        "aliase": []
+      },
+      {
+        "antwort": "Blut",
+        "aliase": []
+      },
+      {
+        "antwort": "Backenknochen",
+        "aliase": []
+      },
+      {
+        "antwort": "Brustdrüse",
+        "aliase": []
+      },
+      {
+        "antwort": "Band",
         "aliase": []
       }
     ]
@@ -8630,11 +12012,11 @@
     "antworten": [
       {
         "antwort": "Kopf",
-        "aliase": []
+        "aliase": ["Köpfe"]
       },
       {
         "antwort": "Knie",
-        "aliase": []
+        "aliase": ["Kniee"]
       },
       {
         "antwort": "Kinn",
@@ -8674,7 +12056,7 @@
       },
       {
         "antwort": "Kleiner Finger",
-        "aliase": []
+        "aliase": ["Kleinfinger"]
       },
       {
         "antwort": "Knochen",
@@ -8718,6 +12100,26 @@
       },
       {
         "antwort": "Kniesehne",
+        "aliase": []
+      },
+      {
+        "antwort": "Kapillare",
+        "aliase": []
+      },
+      {
+        "antwort": "Kieferhöhle",
+        "aliase": []
+      },
+      {
+        "antwort": "Kammerwasser",
+        "aliase": []
+      },
+      {
+        "antwort": "Kahnbein",
+        "aliase": []
+      },
+      {
+        "antwort": "Keilbein",
         "aliase": []
       }
     ]
@@ -8789,7 +12191,7 @@
       },
       {
         "antwort": "Herzkammer",
-        "aliase": []
+        "aliase": ["Herzkammern"]
       },
       {
         "antwort": "Hüftgelenk",
@@ -8797,7 +12199,7 @@
       },
       {
         "antwort": "Hacke",
-        "aliase": []
+        "aliase": ["Hacken"]
       },
       {
         "antwort": "Handrücken",
@@ -8805,7 +12207,7 @@
       },
       {
         "antwort": "Hintern",
-        "aliase": []
+        "aliase": ["Hinterteil"]
       },
       {
         "antwort": "Hauptschlagader",
@@ -8846,6 +12248,50 @@
       {
         "antwort": "Hirnrinde",
         "aliase": []
+      },
+      {
+        "antwort": "Harnleiter",
+        "aliase": []
+      },
+      {
+        "antwort": "Harnröhre",
+        "aliase": []
+      },
+      {
+        "antwort": "Hirnanhangdrüse",
+        "aliase": []
+      },
+      {
+        "antwort": "Hirnhaut",
+        "aliase": []
+      },
+      {
+        "antwort": "Hohlvene",
+        "aliase": []
+      },
+      {
+        "antwort": "Hypophyse",
+        "aliase": []
+      },
+      {
+        "antwort": "Hypothalamus",
+        "aliase": []
+      },
+      {
+        "antwort": "Herzvorhof",
+        "aliase": []
+      },
+      {
+        "antwort": "Hinterhauptbein",
+        "aliase": []
+      },
+      {
+        "antwort": "Hüftpfanne",
+        "aliase": []
+      },
+      {
+        "antwort": "Hinterbacke",
+        "aliase": ["Hinterbacken"]
       }
     ]
   },
@@ -8864,7 +12310,7 @@
     "antworten": [
       {
         "antwort": "Schulter",
-        "aliase": []
+        "aliase": ["Schultern"]
       },
       {
         "antwort": "Stirn",
@@ -8876,19 +12322,19 @@
       },
       {
         "antwort": "Sehne",
-        "aliase": []
+        "aliase": ["Sehnen"]
       },
       {
         "antwort": "Steißbein",
-        "aliase": []
+        "aliase": ["Steiß"]
       },
       {
         "antwort": "Schädel",
-        "aliase": []
+        "aliase": ["Schädelknochen"]
       },
       {
         "antwort": "Schläfe",
-        "aliase": []
+        "aliase": ["Schläfen"]
       },
       {
         "antwort": "Schlüsselbein",
@@ -8916,7 +12362,7 @@
       },
       {
         "antwort": "Schneidezahn",
-        "aliase": []
+        "aliase": ["Schneidezähne"]
       },
       {
         "antwort": "Stimmband",
@@ -8969,6 +12415,62 @@
       {
         "antwort": "Stirnhöhle",
         "aliase": []
+      },
+      {
+        "antwort": "Schambein",
+        "aliase": []
+      },
+      {
+        "antwort": "Schleimbeutel",
+        "aliase": []
+      },
+      {
+        "antwort": "Schließmuskel",
+        "aliase": []
+      },
+      {
+        "antwort": "Schlund",
+        "aliase": []
+      },
+      {
+        "antwort": "Schweißpore",
+        "aliase": []
+      },
+      {
+        "antwort": "Sehnenscheide",
+        "aliase": []
+      },
+      {
+        "antwort": "Skelett",
+        "aliase": []
+      },
+      {
+        "antwort": "Stirnbein",
+        "aliase": []
+      },
+      {
+        "antwort": "Stirnlappen",
+        "aliase": []
+      },
+      {
+        "antwort": "Schläfenbein",
+        "aliase": []
+      },
+      {
+        "antwort": "Schläfenlappen",
+        "aliase": []
+      },
+      {
+        "antwort": "Schlagader",
+        "aliase": []
+      },
+      {
+        "antwort": "Sonnengeflecht",
+        "aliase": []
+      },
+      {
+        "antwort": "Sprungbein",
+        "aliase": []
       }
     ]
   },
@@ -8987,7 +12489,7 @@
     "antworten": [
       {
         "antwort": "Schiff",
-        "aliase": []
+        "aliase": ["Schiffe"]
       },
       {
         "antwort": "Straßenbahn",
@@ -8995,7 +12497,7 @@
       },
       {
         "antwort": "S-Bahn",
-        "aliase": []
+        "aliase": ["Schnellbahn"]
       },
       {
         "antwort": "Schlitten",
@@ -9007,7 +12509,7 @@
       },
       {
         "antwort": "Schneemobil",
-        "aliase": []
+        "aliase": ["Snowmobil", "Schneemobile"]
       },
       {
         "antwort": "Sattelschlepper",
@@ -9075,7 +12577,7 @@
       },
       {
         "antwort": "Segway",
-        "aliase": []
+        "aliase": ["Segways"]
       },
       {
         "antwort": "Space Shuttle",
@@ -9087,7 +12589,7 @@
       },
       {
         "antwort": "SUV",
-        "aliase": []
+        "aliase": ["Sport Utility Vehicle"]
       },
       {
         "antwort": "Strandsegler",
@@ -9111,7 +12613,7 @@
       },
       {
         "antwort": "Schnellzug",
-        "aliase": []
+        "aliase": ["Schnellzüge"]
       },
       {
         "antwort": "Schubschiff",
@@ -9131,6 +12633,66 @@
       },
       {
         "antwort": "Schneeraupe",
+        "aliase": ["Schneekatze"]
+      },
+      {
+        "antwort": "Sänfte",
+        "aliase": []
+      },
+      {
+        "antwort": "Schaufellader",
+        "aliase": []
+      },
+      {
+        "antwort": "Schützenpanzer",
+        "aliase": []
+      },
+      {
+        "antwort": "Straßenwalze",
+        "aliase": []
+      },
+      {
+        "antwort": "Shuttlebus",
+        "aliase": []
+      },
+      {
+        "antwort": "Stadtbus",
+        "aliase": []
+      },
+      {
+        "antwort": "Shinkansen",
+        "aliase": []
+      },
+      {
+        "antwort": "Solarauto",
+        "aliase": []
+      },
+      {
+        "antwort": "Spähpanzer",
+        "aliase": []
+      },
+      {
+        "antwort": "Schaufelradbagger",
+        "aliase": []
+      },
+      {
+        "antwort": "Sattelauflieger",
+        "aliase": []
+      },
+      {
+        "antwort": "Seenotkreuzer",
+        "aliase": []
+      },
+      {
+        "antwort": "Sojus",
+        "aliase": []
+      },
+      {
+        "antwort": "Stretchlimousine",
+        "aliase": []
+      },
+      {
+        "antwort": "Sanitätswagen",
         "aliase": []
       }
     ]
@@ -9150,7 +12712,7 @@
     "antworten": [
       {
         "antwort": "Bus",
-        "aliase": []
+        "aliase": ["Busse"]
       },
       {
         "antwort": "Bahn",
@@ -9158,7 +12720,7 @@
       },
       {
         "antwort": "Boot",
-        "aliase": []
+        "aliase": ["Boote"]
       },
       {
         "antwort": "Bagger",
@@ -9170,7 +12732,7 @@
       },
       {
         "antwort": "Betonmischer",
-        "aliase": []
+        "aliase": ["Betonmischfahrzeug", "Betonmischer-Lkw"]
       },
       {
         "antwort": "Bob",
@@ -9235,6 +12797,58 @@
       {
         "antwort": "Bergungsfahrzeug",
         "aliase": []
+      },
+      {
+        "antwort": "Bulli",
+        "aliase": []
+      },
+      {
+        "antwort": "Bergepanzer",
+        "aliase": []
+      },
+      {
+        "antwort": "Bike",
+        "aliase": []
+      },
+      {
+        "antwort": "BMX",
+        "aliase": []
+      },
+      {
+        "antwort": "Brückenlegepanzer",
+        "aliase": []
+      },
+      {
+        "antwort": "Bauwagen",
+        "aliase": []
+      },
+      {
+        "antwort": "Baustellenfahrzeug",
+        "aliase": []
+      },
+      {
+        "antwort": "Bierbike",
+        "aliase": []
+      },
+      {
+        "antwort": "Bierkutsche",
+        "aliase": []
+      },
+      {
+        "antwort": "Businessjet",
+        "aliase": ["Business-Jet"]
+      },
+      {
+        "antwort": "Batmobil",
+        "aliase": []
+      },
+      {
+        "antwort": "Bulldog",
+        "aliase": ["Lanz Bulldog"]
+      },
+      {
+        "antwort": "Bauzug",
+        "aliase": []
       }
     ]
   },
@@ -9253,7 +12867,7 @@
     "antworten": [
       {
         "antwort": "Motorrad",
-        "aliase": []
+        "aliase": ["Motorräder", "Motorbike"]
       },
       {
         "antwort": "Mofa",
@@ -9261,7 +12875,7 @@
       },
       {
         "antwort": "Moped",
-        "aliase": []
+        "aliase": ["Mopeds"]
       },
       {
         "antwort": "Motorboot",
@@ -9273,7 +12887,7 @@
       },
       {
         "antwort": "Müllwagen",
-        "aliase": ["Müllauto"]
+        "aliase": ["Müllauto", "Müllabfuhr"]
       },
       {
         "antwort": "Minibus",
@@ -9281,7 +12895,7 @@
       },
       {
         "antwort": "Mountainbike",
-        "aliase": []
+        "aliase": ["MTB", "Mountain-Bike"]
       },
       {
         "antwort": "Motorroller",
@@ -9305,7 +12919,7 @@
       },
       {
         "antwort": "Motorsegler",
-        "aliase": []
+        "aliase": ["Motorgleiter"]
       },
       {
         "antwort": "Mietwagen",
@@ -9342,6 +12956,22 @@
       {
         "antwort": "Mondlandefähre",
         "aliase": []
+      },
+      {
+        "antwort": "Motorschlitten",
+        "aliase": []
+      },
+      {
+        "antwort": "Motorschiff",
+        "aliase": []
+      },
+      {
+        "antwort": "Metro",
+        "aliase": []
+      },
+      {
+        "antwort": "Minensucher",
+        "aliase": []
       }
     ]
   },
@@ -9360,15 +12990,15 @@
     "antworten": [
       {
         "antwort": "Traktor",
-        "aliase": ["Trecker"]
+        "aliase": ["Trecker", "Traktoren"]
       },
       {
         "antwort": "Taxi",
-        "aliase": []
+        "aliase": ["Taxis", "Taxe"]
       },
       {
         "antwort": "Tandem",
-        "aliase": []
+        "aliase": ["Tandemrad", "Tandemfahrrad"]
       },
       {
         "antwort": "Transporter",
@@ -9380,7 +13010,7 @@
       },
       {
         "antwort": "Tram",
-        "aliase": ["Trambahn"]
+        "aliase": ["Trambahn", "Trams"]
       },
       {
         "antwort": "Tanklaster",
@@ -9400,7 +13030,7 @@
       },
       {
         "antwort": "Tuk-Tuk",
-        "aliase": []
+        "aliase": ["Tuktuk"]
       },
       {
         "antwort": "Trolleybus",
@@ -9424,7 +13054,7 @@
       },
       {
         "antwort": "Truck",
-        "aliase": []
+        "aliase": ["Trucks"]
       },
       {
         "antwort": "Transportflugzeug",
@@ -9444,6 +13074,42 @@
       },
       {
         "antwort": "Triebfahrzeug",
+        "aliase": []
+      },
+      {
+        "antwort": "Teleskoplader",
+        "aliase": []
+      },
+      {
+        "antwort": "Tragschrauber",
+        "aliase": []
+      },
+      {
+        "antwort": "Torpedoboot",
+        "aliase": []
+      },
+      {
+        "antwort": "Transrapid",
+        "aliase": []
+      },
+      {
+        "antwort": "Trabant",
+        "aliase": ["Trabi"]
+      },
+      {
+        "antwort": "Tourenwagen",
+        "aliase": []
+      },
+      {
+        "antwort": "Tanklöschfahrzeug",
+        "aliase": []
+      },
+      {
+        "antwort": "Trimaran",
+        "aliase": []
+      },
+      {
+        "antwort": "Tarnkappenbomber",
         "aliase": []
       }
     ]
@@ -9467,19 +13133,19 @@
       },
       {
         "antwort": "Rapunzel",
-        "aliase": []
+        "aliase": ["Rapunzell"]
       },
       {
         "antwort": "Rumpelstilzchen",
-        "aliase": ["Rumpelstilz"]
+        "aliase": ["Rumpelstilz", "Rumpelstielzchen"]
       },
       {
         "antwort": "Riese",
-        "aliase": ["Riesin"]
+        "aliase": ["Riesin", "Riesen"]
       },
       {
         "antwort": "Rübezahl",
-        "aliase": []
+        "aliase": ["Rübenzahl"]
       },
       {
         "antwort": "Robin Hood",
@@ -9522,16 +13188,20 @@
         "aliase": ["Knecht Ruprecht"]
       },
       {
-        "antwort": "Rhea",
-        "aliase": []
-      },
-      {
-        "antwort": "Räuber Hotzenplotz",
-        "aliase": []
-      },
-      {
         "antwort": "Rattenkönig",
         "aliase": []
+      },
+      {
+        "antwort": "Ratatöskr",
+        "aliase": []
+      },
+      {
+        "antwort": "Ragnar Lodbrok",
+        "aliase": ["Ragnar"]
+      },
+      {
+        "antwort": "Rüdiger von Bechelaren",
+        "aliase": ["Rüdiger"]
       }
     ]
   },
@@ -9550,7 +13220,7 @@
     "antworten": [
       {
         "antwort": "Säge",
-        "aliase": []
+        "aliase": ["Sägen"]
       },
       {
         "antwort": "Schraubenzieher",
@@ -9582,7 +13252,7 @@
       },
       {
         "antwort": "Schleifmaschine",
-        "aliase": []
+        "aliase": ["Schleifer"]
       },
       {
         "antwort": "Stichsäge",
@@ -9602,7 +13272,7 @@
       },
       {
         "antwort": "Senkblei",
-        "aliase": []
+        "aliase": ["Senklot"]
       },
       {
         "antwort": "Seitenschneider",
@@ -9614,7 +13284,7 @@
       },
       {
         "antwort": "Schubkarre",
-        "aliase": []
+        "aliase": ["Schubkarren"]
       },
       {
         "antwort": "Sense",
@@ -9683,6 +13353,74 @@
       {
         "antwort": "Schweißbrenner",
         "aliase": []
+      },
+      {
+        "antwort": "Säbelsäge",
+        "aliase": []
+      },
+      {
+        "antwort": "Schonhammer",
+        "aliase": []
+      },
+      {
+        "antwort": "Seilzug",
+        "aliase": []
+      },
+      {
+        "antwort": "Schneidbrenner",
+        "aliase": []
+      },
+      {
+        "antwort": "Stahlbürste",
+        "aliase": []
+      },
+      {
+        "antwort": "Stichel",
+        "aliase": []
+      },
+      {
+        "antwort": "Schleifbock",
+        "aliase": []
+      },
+      {
+        "antwort": "Schneckenbohrer",
+        "aliase": []
+      },
+      {
+        "antwort": "Spiralbohrer",
+        "aliase": []
+      },
+      {
+        "antwort": "Sechskantschlüssel",
+        "aliase": []
+      },
+      {
+        "antwort": "Spritzpistole",
+        "aliase": []
+      },
+      {
+        "antwort": "Schlagschnur",
+        "aliase": []
+      },
+      {
+        "antwort": "Streichmaß",
+        "aliase": []
+      },
+      {
+        "antwort": "Schmiege",
+        "aliase": []
+      },
+      {
+        "antwort": "Spitzmeißel",
+        "aliase": []
+      },
+      {
+        "antwort": "Sackkarre",
+        "aliase": []
+      },
+      {
+        "antwort": "Spannungsmesser",
+        "aliase": []
       }
     ]
   },
@@ -9701,7 +13439,7 @@
     "antworten": [
       {
         "antwort": "Hammer",
-        "aliase": []
+        "aliase": ["Hämmer"]
       },
       {
         "antwort": "Hobel",
@@ -9721,11 +13459,11 @@
       },
       {
         "antwort": "Heckenschere",
-        "aliase": ["Heckentrimmer"]
+        "aliase": ["Heckentrimmer", "Heckenscheren"]
       },
       {
         "antwort": "Heißklebepistole",
-        "aliase": []
+        "aliase": ["Heißkleber", "Heißklebepistolen"]
       },
       {
         "antwort": "Heißluftfön",
@@ -9782,6 +13520,66 @@
       {
         "antwort": "Hobelmaschine",
         "aliase": []
+      },
+      {
+        "antwort": "Hebel",
+        "aliase": []
+      },
+      {
+        "antwort": "Hubwagen",
+        "aliase": []
+      },
+      {
+        "antwort": "Hydraulikpresse",
+        "aliase": []
+      },
+      {
+        "antwort": "Handhobel",
+        "aliase": []
+      },
+      {
+        "antwort": "Holzfeile",
+        "aliase": []
+      },
+      {
+        "antwort": "Hakenschlüssel",
+        "aliase": []
+      },
+      {
+        "antwort": "Hufmesser",
+        "aliase": []
+      },
+      {
+        "antwort": "Handbohrmaschine",
+        "aliase": []
+      },
+      {
+        "antwort": "Holzmeißel",
+        "aliase": []
+      },
+      {
+        "antwort": "Handstampfer",
+        "aliase": []
+      },
+      {
+        "antwort": "Hufraspel",
+        "aliase": []
+      },
+      {
+        "antwort": "Hackebeil",
+        "aliase": []
+      },
+      {
+        "antwort": "Heugabel",
+        "aliase": []
+      },
+      {
+        "antwort": "Hippe",
+        "aliase": []
+      },
+      {
+        "antwort": "Hohlmeißel",
+        "aliase": []
       }
     ]
   },
@@ -9804,11 +13602,11 @@
       },
       {
         "antwort": "Gyros",
-        "aliase": []
+        "aliase": ["Gyrosteller", "Gyros-Teller"]
       },
       {
         "antwort": "Gnocchi",
-        "aliase": []
+        "aliase": ["Gnochi"]
       },
       {
         "antwort": "Germknödel",
@@ -9836,7 +13634,7 @@
       },
       {
         "antwort": "Gänsebraten",
-        "aliase": []
+        "aliase": ["Gans"]
       },
       {
         "antwort": "Grillhähnchen",
@@ -9848,11 +13646,11 @@
       },
       {
         "antwort": "Gefüllte Paprika",
-        "aliase": []
+        "aliase": ["Gefüllte Paprikaschoten"]
       },
       {
         "antwort": "Graupensuppe",
-        "aliase": []
+        "aliase": ["Graupeneintopf"]
       },
       {
         "antwort": "Gyoza",
@@ -9901,6 +13699,74 @@
       {
         "antwort": "Gebratener Reis",
         "aliase": []
+      },
+      {
+        "antwort": "Gänsekeule",
+        "aliase": []
+      },
+      {
+        "antwort": "Gemüselasagne",
+        "aliase": []
+      },
+      {
+        "antwort": "Grillgemüse",
+        "aliase": []
+      },
+      {
+        "antwort": "Gado-Gado",
+        "aliase": []
+      },
+      {
+        "antwort": "Gefilte Fisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Gemüsecurry",
+        "aliase": []
+      },
+      {
+        "antwort": "Grießnockerlsuppe",
+        "aliase": ["Grießnockerl"]
+      },
+      {
+        "antwort": "Grünkernbratling",
+        "aliase": []
+      },
+      {
+        "antwort": "Gebackener Camembert",
+        "aliase": []
+      },
+      {
+        "antwort": "Gefüllte Tomaten",
+        "aliase": []
+      },
+      {
+        "antwort": "Gumbo",
+        "aliase": []
+      },
+      {
+        "antwort": "Geflügelsalat",
+        "aliase": []
+      },
+      {
+        "antwort": "Gänseklein",
+        "aliase": []
+      },
+      {
+        "antwort": "Gefüllte Zucchini",
+        "aliase": []
+      },
+      {
+        "antwort": "Galette",
+        "aliase": []
+      },
+      {
+        "antwort": "Grießschnitten",
+        "aliase": []
+      },
+      {
+        "antwort": "Grießklößchen",
+        "aliase": ["Grießklößchensuppe"]
       }
     ]
   },
@@ -9919,7 +13785,7 @@
     "antworten": [
       {
         "antwort": "Rabe",
-        "aliase": []
+        "aliase": ["Raben"]
       },
       {
         "antwort": "Rotkehlchen",
@@ -9967,7 +13833,7 @@
       },
       {
         "antwort": "Rosaflamingo",
-        "aliase": []
+        "aliase": ["Rosa Flamingo"]
       },
       {
         "antwort": "Raufußkauz",
@@ -10052,6 +13918,82 @@
       {
         "antwort": "Rotschenkel",
         "aliase": []
+      },
+      {
+        "antwort": "Rotkopfwürger",
+        "aliase": []
+      },
+      {
+        "antwort": "Rohrschwirl",
+        "aliase": []
+      },
+      {
+        "antwort": "Riesentrappe",
+        "aliase": []
+      },
+      {
+        "antwort": "Riesenseeadler",
+        "aliase": []
+      },
+      {
+        "antwort": "Riesentukan",
+        "aliase": []
+      },
+      {
+        "antwort": "Rotkehlpieper",
+        "aliase": []
+      },
+      {
+        "antwort": "Rubinkehlkolibri",
+        "aliase": []
+      },
+      {
+        "antwort": "Ruderente",
+        "aliase": []
+      },
+      {
+        "antwort": "Rötelfalke",
+        "aliase": []
+      },
+      {
+        "antwort": "Rötelschwalbe",
+        "aliase": []
+      },
+      {
+        "antwort": "Rothalsgans",
+        "aliase": []
+      },
+      {
+        "antwort": "Rallenreiher",
+        "aliase": []
+      },
+      {
+        "antwort": "Rennvogel",
+        "aliase": []
+      },
+      {
+        "antwort": "Raubseeschwalbe",
+        "aliase": []
+      },
+      {
+        "antwort": "Ringelgans",
+        "aliase": []
+      },
+      {
+        "antwort": "Rosenstar",
+        "aliase": []
+      },
+      {
+        "antwort": "Rabengeier",
+        "aliase": []
+      },
+      {
+        "antwort": "Riesenalk",
+        "aliase": []
+      },
+      {
+        "antwort": "Reisfink",
+        "aliase": []
       }
     ]
   },
@@ -10070,11 +14012,11 @@
     "antworten": [
       {
         "antwort": "Seestern",
-        "aliase": []
+        "aliase": ["Seesterne"]
       },
       {
         "antwort": "Seepferdchen",
-        "aliase": []
+        "aliase": ["Seepferd"]
       },
       {
         "antwort": "Seeigel",
@@ -10106,7 +14048,7 @@
       },
       {
         "antwort": "Sardine",
-        "aliase": []
+        "aliase": ["Sardinen"]
       },
       {
         "antwort": "Sardelle",
@@ -10150,7 +14092,7 @@
       },
       {
         "antwort": "Seegurke",
-        "aliase": []
+        "aliase": ["Seewalze"]
       },
       {
         "antwort": "Seeanemone",
@@ -10190,7 +14132,7 @@
       },
       {
         "antwort": "Skalar",
-        "aliase": []
+        "aliase": ["Segelflosser"]
       },
       {
         "antwort": "Saibling",
@@ -10210,11 +14152,11 @@
       },
       {
         "antwort": "Shrimp",
-        "aliase": ["Shrimps"]
+        "aliase": ["Shrimps", "Schrimp"]
       },
       {
         "antwort": "Scampi",
-        "aliase": []
+        "aliase": ["Scampis"]
       },
       {
         "antwort": "Seehecht",
@@ -10259,6 +14201,102 @@
       {
         "antwort": "Schmetterlingsfisch",
         "aliase": []
+      },
+      {
+        "antwort": "Silberkarpfen",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwarzbarsch",
+        "aliase": []
+      },
+      {
+        "antwort": "Steinbeißer",
+        "aliase": []
+      },
+      {
+        "antwort": "Seeskorpion",
+        "aliase": []
+      },
+      {
+        "antwort": "Sandklaffmuschel",
+        "aliase": []
+      },
+      {
+        "antwort": "Seeohr",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwertmuschel",
+        "aliase": []
+      },
+      {
+        "antwort": "Strandkrabbe",
+        "aliase": []
+      },
+      {
+        "antwort": "Stachelmakrele",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwarzspitzenhai",
+        "aliase": []
+      },
+      {
+        "antwort": "Seidenhai",
+        "aliase": []
+      },
+      {
+        "antwort": "Sandtigerhai",
+        "aliase": []
+      },
+      {
+        "antwort": "Schlangenstern",
+        "aliase": []
+      },
+      {
+        "antwort": "Spinnenkrabbe",
+        "aliase": []
+      },
+      {
+        "antwort": "Schlammpeitzger",
+        "aliase": []
+      },
+      {
+        "antwort": "Schmerle",
+        "aliase": []
+      },
+      {
+        "antwort": "Skorpionsfisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Soldatenfisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Süßlippe",
+        "aliase": []
+      },
+      {
+        "antwort": "Schützenfisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Schiffshalter",
+        "aliase": []
+      },
+      {
+        "antwort": "Silberlachs",
+        "aliase": []
+      },
+      {
+        "antwort": "Seeforelle",
+        "aliase": []
+      },
+      {
+        "antwort": "Sterlet",
+        "aliase": []
       }
     ]
   },
@@ -10285,19 +14323,19 @@
       },
       {
         "antwort": "Krabbe",
-        "aliase": []
+        "aliase": ["Krabben"]
       },
       {
         "antwort": "Krake",
-        "aliase": []
+        "aliase": ["Kraken"]
       },
       {
         "antwort": "Kalmar",
-        "aliase": []
+        "aliase": ["Kalmare"]
       },
       {
         "antwort": "Krebs",
-        "aliase": []
+        "aliase": ["Krebse"]
       },
       {
         "antwort": "Krill",
@@ -10305,7 +14343,7 @@
       },
       {
         "antwort": "Koralle",
-        "aliase": []
+        "aliase": ["Korallen"]
       },
       {
         "antwort": "Kugelfisch",
@@ -10317,7 +14355,7 @@
       },
       {
         "antwort": "Katzenhai",
-        "aliase": []
+        "aliase": ["Kleingefleckter Katzenhai"]
       },
       {
         "antwort": "Kaiserfisch",
@@ -10325,7 +14363,7 @@
       },
       {
         "antwort": "Kaisergranat",
-        "aliase": []
+        "aliase": ["Kaiserhummer"]
       },
       {
         "antwort": "Kammmuschel",
@@ -10377,7 +14415,7 @@
       },
       {
         "antwort": "Killerwal",
-        "aliase": []
+        "aliase": ["Killerwale"]
       },
       {
         "antwort": "Königsmakrele",
@@ -10385,6 +14423,34 @@
       },
       {
         "antwort": "Katzenwels",
+        "aliase": []
+      },
+      {
+        "antwort": "Kardinalbarsch",
+        "aliase": []
+      },
+      {
+        "antwort": "Kaninchenfisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Kegelschnecke",
+        "aliase": []
+      },
+      {
+        "antwort": "Kaurischnecke",
+        "aliase": ["Kauri"]
+      },
+      {
+        "antwort": "Kuhnasenrochen",
+        "aliase": []
+      },
+      {
+        "antwort": "Kragenhai",
+        "aliase": []
+      },
+      {
+        "antwort": "Kahlhecht",
         "aliase": []
       }
     ]
@@ -10420,7 +14486,7 @@
       },
       {
         "antwort": "Tanne",
-        "aliase": ["Tannenbaum"]
+        "aliase": ["Tannenbaum", "Tannen"]
       },
       {
         "antwort": "Taubnessel",
@@ -10525,6 +14591,58 @@
       {
         "antwort": "Trompetenbaum",
         "aliase": []
+      },
+      {
+        "antwort": "Tausendblatt",
+        "aliase": []
+      },
+      {
+        "antwort": "Teufelsabbiss",
+        "aliase": []
+      },
+      {
+        "antwort": "Tragant",
+        "aliase": []
+      },
+      {
+        "antwort": "Trespe",
+        "aliase": []
+      },
+      {
+        "antwort": "Tulpenbaum",
+        "aliase": []
+      },
+      {
+        "antwort": "Tannenwedel",
+        "aliase": []
+      },
+      {
+        "antwort": "Teufelszwirn",
+        "aliase": []
+      },
+      {
+        "antwort": "Tigerblume",
+        "aliase": []
+      },
+      {
+        "antwort": "Torfmoos",
+        "aliase": []
+      },
+      {
+        "antwort": "Traubeneiche",
+        "aliase": []
+      },
+      {
+        "antwort": "Tomatillo",
+        "aliase": []
+      },
+      {
+        "antwort": "Tellerkraut",
+        "aliase": []
+      },
+      {
+        "antwort": "Taro",
+        "aliase": []
       }
     ]
   },
@@ -10543,7 +14661,7 @@
     "antworten": [
       {
         "antwort": "Schneewittchen",
-        "aliase": []
+        "aliase": ["Schneewitchen"]
       },
       {
         "antwort": "Sterntaler",
@@ -10595,7 +14713,7 @@
       },
       {
         "antwort": "Skylla",
-        "aliase": []
+        "aliase": ["Scylla"]
       },
       {
         "antwort": "Sigurd",
@@ -10628,6 +14746,86 @@
       {
         "antwort": "Struwwelpeter",
         "aliase": []
+      },
+      {
+        "antwort": "Sieben Raben",
+        "aliase": []
+      },
+      {
+        "antwort": "Sieben Schwaben",
+        "aliase": []
+      },
+      {
+        "antwort": "Schneiderlein",
+        "aliase": ["Tapferes Schneiderlein", "Das tapfere Schneiderlein"]
+      },
+      {
+        "antwort": "Siegmund",
+        "aliase": ["Sigmund"]
+      },
+      {
+        "antwort": "Sieglinde",
+        "aliase": []
+      },
+      {
+        "antwort": "Surtr",
+        "aliase": ["Surt"]
+      },
+      {
+        "antwort": "Skadi",
+        "aliase": []
+      },
+      {
+        "antwort": "Sif",
+        "aliase": []
+      },
+      {
+        "antwort": "Selkie",
+        "aliase": []
+      },
+      {
+        "antwort": "Sankt Georg",
+        "aliase": []
+      },
+      {
+        "antwort": "Schrat",
+        "aliase": []
+      },
+      {
+        "antwort": "Sylphe",
+        "aliase": []
+      },
+      {
+        "antwort": "Schimmelreiter",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwanenritter",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwanenjungfrau",
+        "aliase": []
+      },
+      {
+        "antwort": "Snegurotschka",
+        "aliase": ["Schneeflöckchen"]
+      },
+      {
+        "antwort": "Sadko",
+        "aliase": []
+      },
+      {
+        "antwort": "Selene",
+        "aliase": []
+      },
+      {
+        "antwort": "Semele",
+        "aliase": []
+      },
+      {
+        "antwort": "Silen",
+        "aliase": []
       }
     ]
   },
@@ -10646,11 +14844,11 @@
     "antworten": [
       {
         "antwort": "Rouladen",
-        "aliase": ["Rinderrouladen", "Roulade"]
+        "aliase": ["Rinderrouladen", "Roulade", "Rindsrouladen", "Rinderroulade"]
       },
       {
         "antwort": "Reibekuchen",
-        "aliase": ["Reibeplätzchen"]
+        "aliase": ["Reibeplätzchen", "Reiberdatschi", "Rievkooche"]
       },
       {
         "antwort": "Rösti",
@@ -10678,7 +14876,7 @@
       },
       {
         "antwort": "Rippchen",
-        "aliase": []
+        "aliase": ["Rippchen mit Kraut"]
       },
       {
         "antwort": "Reisfleisch",
@@ -10710,7 +14908,7 @@
       },
       {
         "antwort": "Rinderbrühe",
-        "aliase": []
+        "aliase": ["Rindsuppe", "Rindssuppe"]
       },
       {
         "antwort": "Reispfanne",
@@ -10751,6 +14949,82 @@
       {
         "antwort": "Rahmgeschnetzeltes",
         "aliase": []
+      },
+      {
+        "antwort": "Reisbrei",
+        "aliase": []
+      },
+      {
+        "antwort": "Ragout",
+        "aliase": []
+      },
+      {
+        "antwort": "Ragout fin",
+        "aliase": []
+      },
+      {
+        "antwort": "Rehrücken",
+        "aliase": []
+      },
+      {
+        "antwort": "Rinderfilet",
+        "aliase": []
+      },
+      {
+        "antwort": "Rheinischer Sauerbraten",
+        "aliase": []
+      },
+      {
+        "antwort": "Roastbeef",
+        "aliase": []
+      },
+      {
+        "antwort": "Rindfleischsuppe",
+        "aliase": []
+      },
+      {
+        "antwort": "Reissalat",
+        "aliase": []
+      },
+      {
+        "antwort": "Rote-Bete-Suppe",
+        "aliase": []
+      },
+      {
+        "antwort": "Rahmschwammerl",
+        "aliase": []
+      },
+      {
+        "antwort": "Rehgulasch",
+        "aliase": []
+      },
+      {
+        "antwort": "Rehkeule",
+        "aliase": []
+      },
+      {
+        "antwort": "Rollbraten",
+        "aliase": []
+      },
+      {
+        "antwort": "Rinderzunge",
+        "aliase": []
+      },
+      {
+        "antwort": "Ratsherrentopf",
+        "aliase": []
+      },
+      {
+        "antwort": "Rahmkartoffeln",
+        "aliase": []
+      },
+      {
+        "antwort": "Rosmarinkartoffeln",
+        "aliase": []
+      },
+      {
+        "antwort": "Rotkohl",
+        "aliase": []
       }
     ]
   },
@@ -10769,11 +15043,11 @@
     "antworten": [
       {
         "antwort": "Frikadelle",
-        "aliase": ["Fleischpflanzerl", "Fleischküchle"]
+        "aliase": ["Fleischpflanzerl", "Fleischküchle", "Frikadellen", "Fleischlaberl"]
       },
       {
         "antwort": "Flammkuchen",
-        "aliase": []
+        "aliase": ["Flammenkuchen"]
       },
       {
         "antwort": "Fischstäbchen",
@@ -10781,7 +15055,7 @@
       },
       {
         "antwort": "Fondue",
-        "aliase": []
+        "aliase": ["Fleischfondue"]
       },
       {
         "antwort": "Frühlingsrolle",
@@ -10877,7 +15151,7 @@
       },
       {
         "antwort": "Fleischklößchen",
-        "aliase": []
+        "aliase": ["Fleischbällchen"]
       },
       {
         "antwort": "Fischpfanne",
@@ -10885,6 +15159,54 @@
       },
       {
         "antwort": "Fischauflauf",
+        "aliase": []
+      },
+      {
+        "antwort": "Feldsalat",
+        "aliase": []
+      },
+      {
+        "antwort": "Fischcurry",
+        "aliase": []
+      },
+      {
+        "antwort": "Fleischwurst",
+        "aliase": []
+      },
+      {
+        "antwort": "Frittatensuppe",
+        "aliase": []
+      },
+      {
+        "antwort": "Fritten",
+        "aliase": []
+      },
+      {
+        "antwort": "Feijoada",
+        "aliase": []
+      },
+      {
+        "antwort": "Fettuccine",
+        "aliase": ["Fettuccine Alfredo"]
+      },
+      {
+        "antwort": "Fischeintopf",
+        "aliase": []
+      },
+      {
+        "antwort": "Filetsteak",
+        "aliase": []
+      },
+      {
+        "antwort": "Fasanenbraten",
+        "aliase": []
+      },
+      {
+        "antwort": "French Toast",
+        "aliase": []
+      },
+      {
+        "antwort": "Frikandel",
         "aliase": []
       }
     ]
@@ -10904,7 +15226,7 @@
     "antworten": [
       {
         "antwort": "Brezel",
-        "aliase": ["Breze", "Brezn"]
+        "aliase": ["Breze", "Brezn", "Bretzel", "Brezeln"]
       },
       {
         "antwort": "Brötchen",
@@ -10912,7 +15234,7 @@
       },
       {
         "antwort": "Berliner",
-        "aliase": []
+        "aliase": ["Berliner Pfannkuchen", "Berliner Ballen"]
       },
       {
         "antwort": "Butterkuchen",
@@ -10928,7 +15250,7 @@
       },
       {
         "antwort": "Biskuit",
-        "aliase": ["Biskuitrolle"]
+        "aliase": ["Biskuitrolle", "Biskuitboden"]
       },
       {
         "antwort": "Bagel",
@@ -10940,7 +15262,7 @@
       },
       {
         "antwort": "Buchteln",
-        "aliase": []
+        "aliase": ["Buchtel"]
       },
       {
         "antwort": "Baumkuchen",
@@ -10956,7 +15278,7 @@
       },
       {
         "antwort": "Butterkeks",
-        "aliase": []
+        "aliase": ["Butterkekse"]
       },
       {
         "antwort": "Bananenbrot",
@@ -11004,7 +15326,7 @@
       },
       {
         "antwort": "Baiser",
-        "aliase": []
+        "aliase": ["Baisers"]
       },
       {
         "antwort": "Baklava",
@@ -11020,6 +15342,58 @@
       },
       {
         "antwort": "Biscotti",
+        "aliase": []
+      },
+      {
+        "antwort": "Buttercremetorte",
+        "aliase": []
+      },
+      {
+        "antwort": "Baumstriezel",
+        "aliase": []
+      },
+      {
+        "antwort": "Bauernkrapfen",
+        "aliase": []
+      },
+      {
+        "antwort": "Bremer Klaben",
+        "aliase": []
+      },
+      {
+        "antwort": "Butterstollen",
+        "aliase": []
+      },
+      {
+        "antwort": "Biskuittorte",
+        "aliase": []
+      },
+      {
+        "antwort": "Butterplätzchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Blaubeermuffin",
+        "aliase": []
+      },
+      {
+        "antwort": "Buttercroissant",
+        "aliase": []
+      },
+      {
+        "antwort": "Butterhörnchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Beignet",
+        "aliase": []
+      },
+      {
+        "antwort": "Bauernbrot",
+        "aliase": []
+      },
+      {
+        "antwort": "Bananenmuffin",
         "aliase": []
       }
     ]
@@ -11039,11 +15413,11 @@
     "antworten": [
       {
         "antwort": "Streuselkuchen",
-        "aliase": []
+        "aliase": ["Streusel"]
       },
       {
         "antwort": "Stollen",
-        "aliase": []
+        "aliase": ["Stolle"]
       },
       {
         "antwort": "Sandkuchen",
@@ -11051,11 +15425,11 @@
       },
       {
         "antwort": "Schwarzwälder Kirschtorte",
-        "aliase": []
+        "aliase": ["Schwarzwälder", "Schwarzwälderkirschtorte"]
       },
       {
         "antwort": "Schnecke",
-        "aliase": []
+        "aliase": ["Schnecken"]
       },
       {
         "antwort": "Spritzgebäck",
@@ -11067,7 +15441,7 @@
       },
       {
         "antwort": "Sachertorte",
-        "aliase": []
+        "aliase": ["Sacher-Torte"]
       },
       {
         "antwort": "Scone",
@@ -11079,7 +15453,7 @@
       },
       {
         "antwort": "Schweineohr",
-        "aliase": []
+        "aliase": ["Schweineöhrchen", "Schweinsohr"]
       },
       {
         "antwort": "Spitzbuben",
@@ -11143,7 +15517,7 @@
       },
       {
         "antwort": "Schaumrolle",
-        "aliase": []
+        "aliase": ["Schaumrollen"]
       },
       {
         "antwort": "Salzstange",
@@ -11163,6 +15537,62 @@
       },
       {
         "antwort": "Stachelbeerkuchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Schokocroissant",
+        "aliase": []
+      },
+      {
+        "antwort": "Schmalzgebäck",
+        "aliase": []
+      },
+      {
+        "antwort": "Sandplätzchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwarz-Weiß-Gebäck",
+        "aliase": []
+      },
+      {
+        "antwort": "Schokoladenplätzchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Strauben",
+        "aliase": []
+      },
+      {
+        "antwort": "Striezel",
+        "aliase": []
+      },
+      {
+        "antwort": "Stutenkerl",
+        "aliase": []
+      },
+      {
+        "antwort": "Sauerkirschtorte",
+        "aliase": []
+      },
+      {
+        "antwort": "Streuseltaler",
+        "aliase": []
+      },
+      {
+        "antwort": "Schneewittchenkuchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Shortbread",
+        "aliase": []
+      },
+      {
+        "antwort": "Schlotfeger",
+        "aliase": []
+      },
+      {
+        "antwort": "Schmalznudel",
         "aliase": []
       }
     ]
@@ -11186,7 +15616,7 @@
       },
       {
         "antwort": "Krapfen",
-        "aliase": ["Kreppel"]
+        "aliase": ["Kreppel", "Kräppel"]
       },
       {
         "antwort": "Keks",
@@ -11198,11 +15628,11 @@
       },
       {
         "antwort": "Kipferl",
-        "aliase": []
+        "aliase": ["Kipfel", "Kipferln"]
       },
       {
         "antwort": "Käsesahnetorte",
-        "aliase": []
+        "aliase": ["Käsesahne"]
       },
       {
         "antwort": "Kalter Hund",
@@ -11222,7 +15652,7 @@
       },
       {
         "antwort": "Kranzkuchen",
-        "aliase": []
+        "aliase": ["Kranz"]
       },
       {
         "antwort": "Kringel",
@@ -11230,7 +15660,7 @@
       },
       {
         "antwort": "Karottenkuchen",
-        "aliase": []
+        "aliase": ["Karottentorte"]
       },
       {
         "antwort": "Kokosmakrone",
@@ -11295,6 +15725,38 @@
       {
         "antwort": "Kaffeegebäck",
         "aliase": []
+      },
+      {
+        "antwort": "Kouign-amann",
+        "aliase": []
+      },
+      {
+        "antwort": "Kaffeestückchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Kanelbulle",
+        "aliase": ["Kanelbullar", "Kardamomschnecke"]
+      },
+      {
+        "antwort": "Kirschtaschen",
+        "aliase": []
+      },
+      {
+        "antwort": "Kirschstrudel",
+        "aliase": []
+      },
+      {
+        "antwort": "Knieküchle",
+        "aliase": []
+      },
+      {
+        "antwort": "Kiachl",
+        "aliase": []
+      },
+      {
+        "antwort": "Kokosbusserl",
+        "aliase": []
       }
     ]
   },
@@ -11341,7 +15803,7 @@
       },
       {
         "antwort": "Schiffe versenken",
-        "aliase": []
+        "aliase": ["Schiffeversenken"]
       },
       {
         "antwort": "Scotland Yard",
@@ -11361,7 +15823,7 @@
       },
       {
         "antwort": "Skip-Bo",
-        "aliase": []
+        "aliase": ["SkipBo"]
       },
       {
         "antwort": "Schwimmen",
@@ -11406,6 +15868,74 @@
       {
         "antwort": "Speed",
         "aliase": []
+      },
+      {
+        "antwort": "Sechs nimmt",
+        "aliase": []
+      },
+      {
+        "antwort": "Splendor",
+        "aliase": []
+      },
+      {
+        "antwort": "Santorini",
+        "aliase": []
+      },
+      {
+        "antwort": "Sorry!",
+        "aliase": []
+      },
+      {
+        "antwort": "Spiel des Wissens",
+        "aliase": []
+      },
+      {
+        "antwort": "Scharade",
+        "aliase": []
+      },
+      {
+        "antwort": "Schnipp Schnapp",
+        "aliase": []
+      },
+      {
+        "antwort": "Sushi Go",
+        "aliase": []
+      },
+      {
+        "antwort": "Stone Age",
+        "aliase": []
+      },
+      {
+        "antwort": "Scythe",
+        "aliase": []
+      },
+      {
+        "antwort": "Saboteur",
+        "aliase": []
+      },
+      {
+        "antwort": "Skull",
+        "aliase": []
+      },
+      {
+        "antwort": "Sequence",
+        "aliase": []
+      },
+      {
+        "antwort": "Shogi",
+        "aliase": []
+      },
+      {
+        "antwort": "Sechsundsechzig",
+        "aliase": []
+      },
+      {
+        "antwort": "Sternhalma",
+        "aliase": []
+      },
+      {
+        "antwort": "Solo",
+        "aliase": []
       }
     ]
   },
@@ -11424,7 +15954,7 @@
     "antworten": [
       {
         "antwort": "Bohrmaschine",
-        "aliase": ["Bohrer"]
+        "aliase": ["Bohrer", "Bohrmaschinen"]
       },
       {
         "antwort": "Beil",
@@ -11436,7 +15966,7 @@
       },
       {
         "antwort": "Bandschleifer",
-        "aliase": []
+        "aliase": ["Bandschleifmaschine"]
       },
       {
         "antwort": "Bügelsäge",
@@ -11509,6 +16039,34 @@
       {
         "antwort": "Bastelmesser",
         "aliase": []
+      },
+      {
+        "antwort": "Bit",
+        "aliase": []
+      },
+      {
+        "antwort": "Biegezange",
+        "aliase": []
+      },
+      {
+        "antwort": "Bohrständer",
+        "aliase": []
+      },
+      {
+        "antwort": "Bodenfräse",
+        "aliase": []
+      },
+      {
+        "antwort": "Bolzensetzgerät",
+        "aliase": []
+      },
+      {
+        "antwort": "Bohrfutter",
+        "aliase": []
+      },
+      {
+        "antwort": "Brenner",
+        "aliase": []
       }
     ]
   },
@@ -11527,7 +16085,7 @@
     "antworten": [
       {
         "antwort": "Bluse",
-        "aliase": []
+        "aliase": ["Blusen"]
       },
       {
         "antwort": "Badeanzug",
@@ -11539,7 +16097,7 @@
       },
       {
         "antwort": "Bikini",
-        "aliase": []
+        "aliase": ["Bikinis"]
       },
       {
         "antwort": "Blazer",
@@ -11567,7 +16125,7 @@
       },
       {
         "antwort": "Boxershorts",
-        "aliase": []
+        "aliase": ["Boxershort"]
       },
       {
         "antwort": "Bomberjacke",
@@ -11619,7 +16177,7 @@
       },
       {
         "antwort": "Bergschuh",
-        "aliase": ["Bergstiefel"]
+        "aliase": ["Bergstiefel", "Bergschuhe"]
       },
       {
         "antwort": "Bikerjacke",
@@ -11655,6 +16213,66 @@
       },
       {
         "antwort": "Bodysuit",
+        "aliase": []
+      },
+      {
+        "antwort": "Ballkleid",
+        "aliase": []
+      },
+      {
+        "antwort": "Badeschuhe",
+        "aliase": []
+      },
+      {
+        "antwort": "Bettsocken",
+        "aliase": []
+      },
+      {
+        "antwort": "Batikshirt",
+        "aliase": []
+      },
+      {
+        "antwort": "Blusenkleid",
+        "aliase": []
+      },
+      {
+        "antwort": "Bleistiftrock",
+        "aliase": []
+      },
+      {
+        "antwort": "Brautschleier",
+        "aliase": []
+      },
+      {
+        "antwort": "Bügelfaltenhose",
+        "aliase": []
+      },
+      {
+        "antwort": "Bandeau",
+        "aliase": []
+      },
+      {
+        "antwort": "Badekappe",
+        "aliase": ["Bademütze"]
+      },
+      {
+        "antwort": "Bundhose",
+        "aliase": []
+      },
+      {
+        "antwort": "Babydoll",
+        "aliase": []
+      },
+      {
+        "antwort": "Bärenfellmütze",
+        "aliase": []
+      },
+      {
+        "antwort": "Badeshorts",
+        "aliase": []
+      },
+      {
+        "antwort": "Barfußschuhe",
         "aliase": []
       }
     ]

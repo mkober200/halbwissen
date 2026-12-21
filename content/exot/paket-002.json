@@ -103,7 +103,7 @@
       },
       {
         "antwort": "Bandar Seri Begawan",
-        "aliase": []
+        "aliase": ["Bandar Seri Bagawan"]
       },
       {
         "antwort": "Bangkok",
@@ -255,7 +255,7 @@
       },
       {
         "antwort": "Maskat",
-        "aliase": ["Muscat"]
+        "aliase": ["Muscat", "Muskat", "Masqat"]
       },
       {
         "antwort": "Mbabane",
@@ -263,7 +263,7 @@
       },
       {
         "antwort": "Mexiko-Stadt",
-        "aliase": ["Mexico City", "Ciudad de México"]
+        "aliase": ["Mexico City", "Ciudad de México", "Mexiko City", "Mexico-Stadt"]
       },
       {
         "antwort": "Minsk",
@@ -315,7 +315,7 @@
       },
       {
         "antwort": "Panama-Stadt",
-        "aliase": ["Panama City", "Ciudad de Panamá"]
+        "aliase": ["Panama City", "Ciudad de Panamá", "Panama"]
       },
       {
         "antwort": "Paramaribo",
@@ -331,11 +331,11 @@
       },
       {
         "antwort": "Phnom Penh",
-        "aliase": []
+        "aliase": ["Pnom Penh"]
       },
       {
         "antwort": "Pjöngjang",
-        "aliase": ["Pyongyang"]
+        "aliase": ["Pyongyang", "Pjongjang", "Pyöngyang"]
       },
       {
         "antwort": "Podgorica",
@@ -403,11 +403,11 @@
       },
       {
         "antwort": "Sanaa",
-        "aliase": []
+        "aliase": ["Sana"]
       },
       {
         "antwort": "San José",
-        "aliase": ["San Jose"]
+        "aliase": ["San Jose", "San José de Costa Rica"]
       },
       {
         "antwort": "San Marino",
@@ -423,7 +423,7 @@
       },
       {
         "antwort": "Santo Domingo",
-        "aliase": []
+        "aliase": ["Santo Domingo de Guzmán"]
       },
       {
         "antwort": "São Tomé",
@@ -447,11 +447,11 @@
       },
       {
         "antwort": "Sofia",
-        "aliase": []
+        "aliase": ["Sofija"]
       },
       {
         "antwort": "Sri Jayewardenepura Kotte",
-        "aliase": []
+        "aliase": ["Sri Jayawardenapura Kotte", "Sri Jayawardenepura"]
       },
       {
         "antwort": "Stockholm",
@@ -659,6 +659,106 @@
       {
         "antwort": "Badajoz",
         "aliase": []
+      },
+      {
+        "antwort": "Brașov",
+        "aliase": ["Brasov"]
+      },
+      {
+        "antwort": "Boulogne-sur-Mer",
+        "aliase": ["Boulogne"]
+      },
+      {
+        "antwort": "Bourges",
+        "aliase": []
+      },
+      {
+        "antwort": "Brindisi",
+        "aliase": []
+      },
+      {
+        "antwort": "Benidorm",
+        "aliase": []
+      },
+      {
+        "antwort": "Bodø",
+        "aliase": ["Bodo"]
+      },
+      {
+        "antwort": "Borås",
+        "aliase": ["Boras"]
+      },
+      {
+        "antwort": "Budva",
+        "aliase": []
+      },
+      {
+        "antwort": "Banská Bystrica",
+        "aliase": ["Banska Bystrica"]
+      },
+      {
+        "antwort": "Bad Gastein",
+        "aliase": []
+      },
+      {
+        "antwort": "Bludenz",
+        "aliase": []
+      },
+      {
+        "antwort": "Baden bei Wien",
+        "aliase": ["Baden"]
+      },
+      {
+        "antwort": "Beaune",
+        "aliase": []
+      },
+      {
+        "antwort": "Bastia",
+        "aliase": []
+      },
+      {
+        "antwort": "Bayeux",
+        "aliase": []
+      },
+      {
+        "antwort": "Béziers",
+        "aliase": ["Beziers"]
+      },
+      {
+        "antwort": "Blois",
+        "aliase": []
+      },
+      {
+        "antwort": "Bastogne",
+        "aliase": []
+      },
+      {
+        "antwort": "Bonifacio",
+        "aliase": []
+      },
+      {
+        "antwort": "Bangor",
+        "aliase": []
+      },
+      {
+        "antwort": "Blackburn",
+        "aliase": []
+      },
+      {
+        "antwort": "Bolton",
+        "aliase": []
+      },
+      {
+        "antwort": "Bielsko-Biała",
+        "aliase": ["Bielsko-Biala"]
+      },
+      {
+        "antwort": "Bar",
+        "aliase": []
+      },
+      {
+        "antwort": "Badalona",
+        "aliase": []
       }
     ]
   },
@@ -842,6 +942,90 @@
       {
         "antwort": "Leoben",
         "aliase": []
+      },
+      {
+        "antwort": "Lugo",
+        "aliase": []
+      },
+      {
+        "antwort": "Logroño",
+        "aliase": ["Logrono"]
+      },
+      {
+        "antwort": "Lorca",
+        "aliase": []
+      },
+      {
+        "antwort": "Lens",
+        "aliase": []
+      },
+      {
+        "antwort": "Lorient",
+        "aliase": []
+      },
+      {
+        "antwort": "Liestal",
+        "aliase": []
+      },
+      {
+        "antwort": "Lustenau",
+        "aliase": []
+      },
+      {
+        "antwort": "Lerwick",
+        "aliase": []
+      },
+      {
+        "antwort": "Londonderry",
+        "aliase": []
+      },
+      {
+        "antwort": "Luton",
+        "aliase": []
+      },
+      {
+        "antwort": "Liepāja",
+        "aliase": ["Liepaja"]
+      },
+      {
+        "antwort": "Lappeenranta",
+        "aliase": []
+      },
+      {
+        "antwort": "Luleå",
+        "aliase": ["Lulea"]
+      },
+      {
+        "antwort": "La Spezia",
+        "aliase": []
+      },
+      {
+        "antwort": "L'Aquila",
+        "aliase": ["L Aquila"]
+      },
+      {
+        "antwort": "Latina",
+        "aliase": []
+      },
+      {
+        "antwort": "Lecco",
+        "aliase": []
+      },
+      {
+        "antwort": "Lodi",
+        "aliase": []
+      },
+      {
+        "antwort": "Limassol",
+        "aliase": []
+      },
+      {
+        "antwort": "Larnaka",
+        "aliase": ["Larnaca"]
+      },
+      {
+        "antwort": "Lloret de Mar",
+        "aliase": []
       }
     ]
   },
@@ -868,7 +1052,7 @@
       },
       {
         "antwort": "Venedig",
-        "aliase": ["Venezia", "Venice"]
+        "aliase": ["Venezia", "Venice", "Venedich"]
       },
       {
         "antwort": "Verona",
@@ -997,6 +1181,110 @@
       {
         "antwort": "Vlorë",
         "aliase": ["Vlora"]
+      },
+      {
+        "antwort": "Vila Real",
+        "aliase": []
+      },
+      {
+        "antwort": "Viana do Castelo",
+        "aliase": []
+      },
+      {
+        "antwort": "Veszprém",
+        "aliase": ["Veszprem"]
+      },
+      {
+        "antwort": "Vukovar",
+        "aliase": []
+      },
+      {
+        "antwort": "Varaždin",
+        "aliase": ["Varazdin"]
+      },
+      {
+        "antwort": "Veliko Tarnowo",
+        "aliase": ["Veliko Tarnovo"]
+      },
+      {
+        "antwort": "Ventimiglia",
+        "aliase": []
+      },
+      {
+        "antwort": "Viareggio",
+        "aliase": []
+      },
+      {
+        "antwort": "Vercelli",
+        "aliase": []
+      },
+      {
+        "antwort": "Vienne",
+        "aliase": []
+      },
+      {
+        "antwort": "Valenciennes",
+        "aliase": []
+      },
+      {
+        "antwort": "Villefranche-sur-Mer",
+        "aliase": []
+      },
+      {
+        "antwort": "Vianden",
+        "aliase": []
+      },
+      {
+        "antwort": "Verviers",
+        "aliase": []
+      },
+      {
+        "antwort": "Volendam",
+        "aliase": []
+      },
+      {
+        "antwort": "Vlaardingen",
+        "aliase": []
+      },
+      {
+        "antwort": "Valkenburg",
+        "aliase": []
+      },
+      {
+        "antwort": "Västervik",
+        "aliase": ["Vastervik"]
+      },
+      {
+        "antwort": "Vimmerby",
+        "aliase": []
+      },
+      {
+        "antwort": "Varberg",
+        "aliase": []
+      },
+      {
+        "antwort": "Vejle",
+        "aliase": []
+      },
+      {
+        "antwort": "Voss",
+        "aliase": []
+      },
+      {
+        "antwort": "Viljandi",
+        "aliase": []
+      },
+      {
+        "antwort": "Ventspils",
+        "aliase": []
+      },
+      {
+        "antwort": "Valmiera",
+        "aliase": []
+      },
+      {
+        "antwort": "Vitebsk",
+        "aliase": []
       }
     ]
   },
@@ -1019,11 +1307,11 @@
       },
       {
         "antwort": "Dnepr",
-        "aliase": ["Dnipro", "Dnjepr"]
+        "aliase": ["Dnipro", "Dnjepr", "Dniepr"]
       },
       {
         "antwort": "Dnister",
-        "aliase": ["Dnjestr"]
+        "aliase": ["Dnjestr", "Dniester"]
       },
       {
         "antwort": "Don",
@@ -1120,6 +1408,54 @@
       {
         "antwort": "Donez",
         "aliase": []
+      },
+      {
+        "antwort": "Düssel",
+        "aliase": []
+      },
+      {
+        "antwort": "Desna",
+        "aliase": []
+      },
+      {
+        "antwort": "Drôme",
+        "aliase": ["Drome"]
+      },
+      {
+        "antwort": "Dyle",
+        "aliase": ["Dijle"]
+      },
+      {
+        "antwort": "Derwent",
+        "aliase": []
+      },
+      {
+        "antwort": "Dart",
+        "aliase": []
+      },
+      {
+        "antwort": "Des Moines",
+        "aliase": []
+      },
+      {
+        "antwort": "Daly",
+        "aliase": []
+      },
+      {
+        "antwort": "Drin",
+        "aliase": []
+      },
+      {
+        "antwort": "Dâmbovița",
+        "aliase": ["Dambovita"]
+      },
+      {
+        "antwort": "Dranse",
+        "aliase": []
+      },
+      {
+        "antwort": "Delme",
+        "aliase": []
       }
     ]
   },
@@ -1182,7 +1518,7 @@
       },
       {
         "antwort": "Euphrat",
-        "aliase": ["Euphrates"]
+        "aliase": ["Euphrates", "Eufrat"]
       },
       {
         "antwort": "Eider",
@@ -1222,6 +1558,62 @@
       },
       {
         "antwort": "Erlauf",
+        "aliase": []
+      },
+      {
+        "antwort": "Echaz",
+        "aliase": []
+      },
+      {
+        "antwort": "Elsenz",
+        "aliase": []
+      },
+      {
+        "antwort": "Eyach",
+        "aliase": []
+      },
+      {
+        "antwort": "Ecker",
+        "aliase": []
+      },
+      {
+        "antwort": "Emme",
+        "aliase": []
+      },
+      {
+        "antwort": "Escaut",
+        "aliase": []
+      },
+      {
+        "antwort": "Esla",
+        "aliase": []
+      },
+      {
+        "antwort": "Evros",
+        "aliase": []
+      },
+      {
+        "antwort": "Eden",
+        "aliase": []
+      },
+      {
+        "antwort": "Erne",
+        "aliase": []
+      },
+      {
+        "antwort": "Esk",
+        "aliase": []
+      },
+      {
+        "antwort": "Este",
+        "aliase": []
+      },
+      {
+        "antwort": "Else",
+        "aliase": []
+      },
+      {
+        "antwort": "Emmer",
         "aliase": []
       }
     ]
@@ -1265,7 +1657,7 @@
       },
       {
         "antwort": "Mulde",
-        "aliase": []
+        "aliase": ["Zwickauer Mulde", "Freiberger Mulde", "Vereinigte Mulde"]
       },
       {
         "antwort": "Moldau",
@@ -1277,7 +1669,7 @@
       },
       {
         "antwort": "Mississippi",
-        "aliase": []
+        "aliase": ["Missisippi"]
       },
       {
         "antwort": "Missouri",
@@ -1357,6 +1749,46 @@
       },
       {
         "antwort": "Murrumbidgee",
+        "aliase": []
+      },
+      {
+        "antwort": "Mümling",
+        "aliase": []
+      },
+      {
+        "antwort": "Müglitz",
+        "aliase": []
+      },
+      {
+        "antwort": "Mandau",
+        "aliase": []
+      },
+      {
+        "antwort": "Meurthe",
+        "aliase": []
+      },
+      {
+        "antwort": "Mayenne",
+        "aliase": []
+      },
+      {
+        "antwort": "Marañón",
+        "aliase": ["Maranon"]
+      },
+      {
+        "antwort": "Mamoré",
+        "aliase": ["Mamore"]
+      },
+      {
+        "antwort": "Mahanadi",
+        "aliase": []
+      },
+      {
+        "antwort": "Merrimack",
+        "aliase": []
+      },
+      {
+        "antwort": "Murr",
         "aliase": []
       }
     ]
@@ -1501,6 +1933,138 @@
       {
         "antwort": "San",
         "aliase": []
+      },
+      {
+        "antwort": "Schussen",
+        "aliase": []
+      },
+      {
+        "antwort": "Selke",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwarza",
+        "aliase": []
+      },
+      {
+        "antwort": "Schunter",
+        "aliase": []
+      },
+      {
+        "antwort": "Sulm",
+        "aliase": []
+      },
+      {
+        "antwort": "Stever",
+        "aliase": []
+      },
+      {
+        "antwort": "Swist",
+        "aliase": []
+      },
+      {
+        "antwort": "Sülz",
+        "aliase": []
+      },
+      {
+        "antwort": "Simme",
+        "aliase": []
+      },
+      {
+        "antwort": "Sitter",
+        "aliase": []
+      },
+      {
+        "antwort": "Saane",
+        "aliase": ["Sarine"]
+      },
+      {
+        "antwort": "Siret",
+        "aliase": []
+      },
+      {
+        "antwort": "Someș",
+        "aliase": ["Somes"]
+      },
+      {
+        "antwort": "Struma",
+        "aliase": []
+      },
+      {
+        "antwort": "Sutlej",
+        "aliase": []
+      },
+      {
+        "antwort": "Salween",
+        "aliase": []
+      },
+      {
+        "antwort": "Sepik",
+        "aliase": []
+      },
+      {
+        "antwort": "Savannah",
+        "aliase": []
+      },
+      {
+        "antwort": "Shenandoah",
+        "aliase": []
+      },
+      {
+        "antwort": "San Joaquin",
+        "aliase": []
+      },
+      {
+        "antwort": "Songhua",
+        "aliase": []
+      },
+      {
+        "antwort": "Selenga",
+        "aliase": []
+      },
+      {
+        "antwort": "Suir",
+        "aliase": []
+      },
+      {
+        "antwort": "Sude",
+        "aliase": []
+      },
+      {
+        "antwort": "Schmutter",
+        "aliase": []
+      },
+      {
+        "antwort": "Sempt",
+        "aliase": []
+      },
+      {
+        "antwort": "Speyerbach",
+        "aliase": []
+      },
+      {
+        "antwort": "Sense",
+        "aliase": []
+      },
+      {
+        "antwort": "Sarca",
+        "aliase": []
+      },
+      {
+        "antwort": "Serchio",
+        "aliase": []
+      },
+      {
+        "antwort": "Simeto",
+        "aliase": []
+      },
+      {
+        "antwort": "Sakarya",
+        "aliase": []
+      },
+      {
+        "antwort": "Samara",
+        "aliase": []
       }
     ]
   },
@@ -1523,11 +2087,11 @@
       },
       {
         "antwort": "Anden",
-        "aliase": ["Andes"]
+        "aliase": ["Andes", "Andenkette"]
       },
       {
         "antwort": "Appalachen",
-        "aliase": []
+        "aliase": ["Appalachian Mountains"]
       },
       {
         "antwort": "Apennin",
@@ -1535,11 +2099,11 @@
       },
       {
         "antwort": "Atlas",
-        "aliase": []
+        "aliase": ["Atlasgebirge"]
       },
       {
         "antwort": "Altai",
-        "aliase": []
+        "aliase": ["Altaigebirge"]
       },
       {
         "antwort": "Ardennen",
@@ -1551,11 +2115,11 @@
       },
       {
         "antwort": "Annapurna",
-        "aliase": []
+        "aliase": ["Annapurna I"]
       },
       {
         "antwort": "Ararat",
-        "aliase": []
+        "aliase": ["Großer Ararat"]
       },
       {
         "antwort": "Arber",
@@ -1595,7 +2159,7 @@
       },
       {
         "antwort": "Altvatergebirge",
-        "aliase": []
+        "aliase": ["Altvater"]
       },
       {
         "antwort": "Arlberg",
@@ -1623,6 +2187,34 @@
       },
       {
         "antwort": "Allgäuer Alpen",
+        "aliase": []
+      },
+      {
+        "antwort": "Ammergauer Alpen",
+        "aliase": []
+      },
+      {
+        "antwort": "Antiatlas",
+        "aliase": []
+      },
+      {
+        "antwort": "Aiguille Verte",
+        "aliase": []
+      },
+      {
+        "antwort": "Aoraki",
+        "aliase": []
+      },
+      {
+        "antwort": "Alaskakette",
+        "aliase": ["Alaska Range"]
+      },
+      {
+        "antwort": "Alpujarras",
+        "aliase": []
+      },
+      {
+        "antwort": "Albis",
         "aliase": []
       }
     ]
@@ -1674,7 +2266,7 @@
       },
       {
         "antwort": "Kaisergebirge",
-        "aliase": ["Wilder Kaiser"]
+        "aliase": ["Wilder Kaiser", "Kaiser"]
       },
       {
         "antwort": "Karawanken",
@@ -1750,6 +2342,62 @@
       },
       {
         "antwort": "Kjölen",
+        "aliase": []
+      },
+      {
+        "antwort": "Kitzbüheler Horn",
+        "aliase": []
+      },
+      {
+        "antwort": "Königsspitze",
+        "aliase": []
+      },
+      {
+        "antwort": "Kaufunger Wald",
+        "aliase": []
+      },
+      {
+        "antwort": "Kaskadenkette",
+        "aliase": ["Kaskadengebirge"]
+      },
+      {
+        "antwort": "Kunlun",
+        "aliase": ["Kunlun Shan"]
+      },
+      {
+        "antwort": "Koralpe",
+        "aliase": []
+      },
+      {
+        "antwort": "Keilberg",
+        "aliase": []
+      },
+      {
+        "antwort": "Kickelhahn",
+        "aliase": []
+      },
+      {
+        "antwort": "Kreuzberg",
+        "aliase": []
+      },
+      {
+        "antwort": "Kalmit",
+        "aliase": []
+      },
+      {
+        "antwort": "Kniebis",
+        "aliase": []
+      },
+      {
+        "antwort": "Kampenwand",
+        "aliase": []
+      },
+      {
+        "antwort": "Kronplatz",
+        "aliase": []
+      },
+      {
+        "antwort": "Kehlstein",
         "aliase": []
       }
     ]
@@ -1866,6 +2514,102 @@
       {
         "antwort": "Mittagskogel",
         "aliase": []
+      },
+      {
+        "antwort": "Monte Cinto",
+        "aliase": []
+      },
+      {
+        "antwort": "Monte Perdido",
+        "aliase": []
+      },
+      {
+        "antwort": "Montseny",
+        "aliase": []
+      },
+      {
+        "antwort": "Monte Cristallo",
+        "aliase": []
+      },
+      {
+        "antwort": "Mount Hood",
+        "aliase": []
+      },
+      {
+        "antwort": "Mount Shasta",
+        "aliase": []
+      },
+      {
+        "antwort": "Mount Elbert",
+        "aliase": []
+      },
+      {
+        "antwort": "Mount Logan",
+        "aliase": []
+      },
+      {
+        "antwort": "Mount Erebus",
+        "aliase": []
+      },
+      {
+        "antwort": "Mount Vinson",
+        "aliase": ["Vinson-Massiv"]
+      },
+      {
+        "antwort": "Mount Washington",
+        "aliase": []
+      },
+      {
+        "antwort": "Mount Meru",
+        "aliase": []
+      },
+      {
+        "antwort": "Merapi",
+        "aliase": []
+      },
+      {
+        "antwort": "Mayon",
+        "aliase": []
+      },
+      {
+        "antwort": "Mont Pelée",
+        "aliase": ["Montagne Pelée"]
+      },
+      {
+        "antwort": "Monte Amiata",
+        "aliase": []
+      },
+      {
+        "antwort": "Monte Generoso",
+        "aliase": []
+      },
+      {
+        "antwort": "Massif Central",
+        "aliase": []
+      },
+      {
+        "antwort": "Mourne Mountains",
+        "aliase": []
+      },
+      {
+        "antwort": "Mythen",
+        "aliase": []
+      },
+      {
+        "antwort": "Mieminger Kette",
+        "aliase": []
+      },
+      {
+        "antwort": "Melibokus",
+        "aliase": []
+      },
+      {
+        "antwort": "Mädelegabel",
+        "aliase": []
+      },
+      {
+        "antwort": "Mount Kenya",
+        "aliase": []
       }
     ]
   },
@@ -1888,7 +2632,7 @@
       },
       {
         "antwort": "Kreta",
-        "aliase": []
+        "aliase": ["Kriti"]
       },
       {
         "antwort": "Korfu",
@@ -1908,7 +2652,7 @@
       },
       {
         "antwort": "Kythira",
-        "aliase": []
+        "aliase": ["Kythera"]
       },
       {
         "antwort": "Kalymnos",
@@ -1968,14 +2712,54 @@
       },
       {
         "antwort": "Ko Tao",
-        "aliase": []
+        "aliase": ["Koh Tao"]
       },
       {
         "antwort": "Ko Chang",
-        "aliase": []
+        "aliase": ["Koh Chang"]
       },
       {
         "antwort": "Ko Lanta",
+        "aliase": ["Koh Lanta"]
+      },
+      {
+        "antwort": "Kalimantan",
+        "aliase": []
+      },
+      {
+        "antwort": "Kunashir",
+        "aliase": []
+      },
+      {
+        "antwort": "Kotlin",
+        "aliase": []
+      },
+      {
+        "antwort": "Kahoolawe",
+        "aliase": []
+      },
+      {
+        "antwort": "Kimolos",
+        "aliase": []
+      },
+      {
+        "antwort": "Kastelorizo",
+        "aliase": ["Kastellorizo"]
+      },
+      {
+        "antwort": "Ko Lipe",
+        "aliase": ["Koh Lipe"]
+      },
+      {
+        "antwort": "Ko Phi Phi",
+        "aliase": ["Koh Phi Phi"]
+      },
+      {
+        "antwort": "King Island",
+        "aliase": []
+      },
+      {
+        "antwort": "Kerguelen",
         "aliase": []
       }
     ]
@@ -2100,6 +2884,70 @@
       {
         "antwort": "Mustique",
         "aliase": []
+      },
+      {
+        "antwort": "Masbate",
+        "aliase": []
+      },
+      {
+        "antwort": "Madura",
+        "aliase": []
+      },
+      {
+        "antwort": "Mactan",
+        "aliase": []
+      },
+      {
+        "antwort": "Mainland",
+        "aliase": []
+      },
+      {
+        "antwort": "Mellum",
+        "aliase": []
+      },
+      {
+        "antwort": "Minsener Oog",
+        "aliase": []
+      },
+      {
+        "antwort": "Memmert",
+        "aliase": []
+      },
+      {
+        "antwort": "Marie-Galante",
+        "aliase": []
+      },
+      {
+        "antwort": "Mohéli",
+        "aliase": ["Moheli"]
+      },
+      {
+        "antwort": "Mafia",
+        "aliase": []
+      },
+      {
+        "antwort": "Meganisi",
+        "aliase": []
+      },
+      {
+        "antwort": "Magerøya",
+        "aliase": ["Mageroya"]
+      },
+      {
+        "antwort": "Montecristo",
+        "aliase": []
+      },
+      {
+        "antwort": "Marettimo",
+        "aliase": []
+      },
+      {
+        "antwort": "Murano",
+        "aliase": []
+      },
+      {
+        "antwort": "Murter",
+        "aliase": []
       }
     ]
   },
@@ -2166,7 +3014,7 @@
       },
       {
         "antwort": "Sansibar",
-        "aliase": []
+        "aliase": ["Sansibar-Insel"]
       },
       {
         "antwort": "St. Helena",
@@ -2259,6 +3107,106 @@
       {
         "antwort": "São Miguel",
         "aliase": ["Sao Miguel"]
+      },
+      {
+        "antwort": "Seram",
+        "aliase": []
+      },
+      {
+        "antwort": "Siargao",
+        "aliase": []
+      },
+      {
+        "antwort": "Samar",
+        "aliase": []
+      },
+      {
+        "antwort": "Scharhörn",
+        "aliase": []
+      },
+      {
+        "antwort": "Süderoog",
+        "aliase": []
+      },
+      {
+        "antwort": "Südfall",
+        "aliase": []
+      },
+      {
+        "antwort": "Stewart Island",
+        "aliase": []
+      },
+      {
+        "antwort": "Sifnos",
+        "aliase": []
+      },
+      {
+        "antwort": "Serifos",
+        "aliase": []
+      },
+      {
+        "antwort": "Salamis",
+        "aliase": []
+      },
+      {
+        "antwort": "Spetses",
+        "aliase": []
+      },
+      {
+        "antwort": "Symi",
+        "aliase": []
+      },
+      {
+        "antwort": "Sant'Antioco",
+        "aliase": []
+      },
+      {
+        "antwort": "Salina",
+        "aliase": []
+      },
+      {
+        "antwort": "Saint-Barthélemy",
+        "aliase": ["St. Barth", "Saint-Barth", "St. Barthélemy"]
+      },
+      {
+        "antwort": "St. Kitts",
+        "aliase": ["Saint Kitts"]
+      },
+      {
+        "antwort": "St. Vincent",
+        "aliase": ["Saint Vincent"]
+      },
+      {
+        "antwort": "St. Thomas",
+        "aliase": ["Saint Thomas"]
+      },
+      {
+        "antwort": "St. Croix",
+        "aliase": ["Saint Croix"]
+      },
+      {
+        "antwort": "São Vicente",
+        "aliase": ["Sao Vicente"]
+      },
+      {
+        "antwort": "Santiago",
+        "aliase": []
+      },
+      {
+        "antwort": "São Jorge",
+        "aliase": ["Sao Jorge"]
+      },
+      {
+        "antwort": "Santa Maria",
+        "aliase": []
+      },
+      {
+        "antwort": "Sable Island",
+        "aliase": []
+      },
+      {
+        "antwort": "Southampton Island",
+        "aliase": []
       }
     ]
   },
@@ -2277,7 +3225,13 @@
     "antworten": [
       {
         "antwort": "Bach",
-        "aliase": ["Johann Sebastian Bach", "J. S. Bach"]
+        "aliase": [
+          "Johann Sebastian Bach",
+          "J. S. Bach",
+          "Carl Philipp Emanuel Bach",
+          "Johann Christian Bach",
+          "C. P. E. Bach"
+        ]
       },
       {
         "antwort": "Beethoven",
@@ -2301,7 +3255,7 @@
       },
       {
         "antwort": "Bartók",
-        "aliase": ["Béla Bartók", "Bartok"]
+        "aliase": ["Béla Bartók", "Bartok", "Béla Bartok"]
       },
       {
         "antwort": "Borodin",
@@ -2381,15 +3335,79 @@
       },
       {
         "antwort": "Boulanger",
-        "aliase": []
+        "aliase": ["Nadia Boulanger", "Lili Boulanger"]
       },
       {
         "antwort": "Bloch",
-        "aliase": []
+        "aliase": ["Ernest Bloch"]
       },
       {
         "antwort": "Benda",
+        "aliase": ["Georg Benda", "Franz Benda"]
+      },
+      {
+        "antwort": "Bax",
+        "aliase": ["Arnold Bax"]
+      },
+      {
+        "antwort": "Bliss",
+        "aliase": ["Arthur Bliss"]
+      },
+      {
+        "antwort": "Binchois",
+        "aliase": ["Gilles Binchois"]
+      },
+      {
+        "antwort": "Bononcini",
+        "aliase": ["Giovanni Bononcini"]
+      },
+      {
+        "antwort": "Boismortier",
         "aliase": []
+      },
+      {
+        "antwort": "Blow",
+        "aliase": ["John Blow"]
+      },
+      {
+        "antwort": "Brouwer",
+        "aliase": ["Leo Brouwer"]
+      },
+      {
+        "antwort": "Birtwistle",
+        "aliase": ["Harrison Birtwistle"]
+      },
+      {
+        "antwort": "Burgmüller",
+        "aliase": ["Friedrich Burgmüller"]
+      },
+      {
+        "antwort": "Beyer",
+        "aliase": ["Ferdinand Beyer"]
+      },
+      {
+        "antwort": "Bottesini",
+        "aliase": ["Giovanni Bottesini"]
+      },
+      {
+        "antwort": "Boito",
+        "aliase": ["Arrigo Boito"]
+      },
+      {
+        "antwort": "Badelt",
+        "aliase": ["Klaus Badelt"]
+      },
+      {
+        "antwort": "Bortnjanski",
+        "aliase": ["Dmitri Bortnjanski"]
+      },
+      {
+        "antwort": "Bull",
+        "aliase": ["John Bull", "Ole Bull"]
+      },
+      {
+        "antwort": "Beach",
+        "aliase": ["Amy Beach"]
       }
     ]
   },
@@ -2488,15 +3506,83 @@
       },
       {
         "antwort": "Hoffmeister",
-        "aliase": []
+        "aliase": ["Franz Anton Hoffmeister"]
       },
       {
         "antwort": "Hauer",
-        "aliase": []
+        "aliase": ["Josef Matthias Hauer"]
       },
       {
         "antwort": "Höller",
-        "aliase": []
+        "aliase": ["York Höller"]
+      },
+      {
+        "antwort": "Haas",
+        "aliase": ["Georg Friedrich Haas"]
+      },
+      {
+        "antwort": "Hammerschmidt",
+        "aliase": ["Andreas Hammerschmidt"]
+      },
+      {
+        "antwort": "Hába",
+        "aliase": ["Alois Hába", "Haba"]
+      },
+      {
+        "antwort": "Hiller",
+        "aliase": ["Ferdinand Hiller", "Johann Adam Hiller"]
+      },
+      {
+        "antwort": "Hovhaness",
+        "aliase": ["Alan Hovhaness"]
+      },
+      {
+        "antwort": "Howells",
+        "aliase": ["Herbert Howells"]
+      },
+      {
+        "antwort": "Hérold",
+        "aliase": ["Ferdinand Hérold", "Herold"]
+      },
+      {
+        "antwort": "Holliger",
+        "aliase": ["Heinz Holliger"]
+      },
+      {
+        "antwort": "Heuberger",
+        "aliase": ["Richard Heuberger"]
+      },
+      {
+        "antwort": "Heller",
+        "aliase": ["Stephen Heller"]
+      },
+      {
+        "antwort": "Holzbauer",
+        "aliase": ["Ignaz Holzbauer"]
+      },
+      {
+        "antwort": "Hotteterre",
+        "aliase": ["Jacques-Martin Hotteterre"]
+      },
+      {
+        "antwort": "Huber",
+        "aliase": ["Klaus Huber"]
+      },
+      {
+        "antwort": "Herbert",
+        "aliase": ["Victor Herbert"]
+      },
+      {
+        "antwort": "Halvorsen",
+        "aliase": ["Johan Halvorsen"]
+      },
+      {
+        "antwort": "Heinichen",
+        "aliase": ["Johann David Heinichen"]
+      },
+      {
+        "antwort": "Hanson",
+        "aliase": ["Howard Hanson"]
       }
     ]
   },
@@ -2515,7 +3601,7 @@
     "antworten": [
       {
         "antwort": "Mozart",
-        "aliase": ["Wolfgang Amadeus Mozart"]
+        "aliase": ["Wolfgang Amadeus Mozart", "Leopold Mozart", "W. A. Mozart"]
       },
       {
         "antwort": "Mahler",
@@ -2523,7 +3609,12 @@
       },
       {
         "antwort": "Mendelssohn",
-        "aliase": ["Felix Mendelssohn Bartholdy", "Mendelssohn Bartholdy"]
+        "aliase": [
+          "Felix Mendelssohn Bartholdy",
+          "Mendelssohn Bartholdy",
+          "Fanny Mendelssohn",
+          "Felix Mendelssohn"
+        ]
       },
       {
         "antwort": "Monteverdi",
@@ -2599,23 +3690,71 @@
       },
       {
         "antwort": "Machaut",
-        "aliase": []
+        "aliase": ["Guillaume de Machaut"]
       },
       {
         "antwort": "Medtner",
-        "aliase": []
+        "aliase": ["Nikolai Medtner"]
       },
       {
         "antwort": "Mompou",
-        "aliase": []
+        "aliase": ["Federico Mompou"]
       },
       {
         "antwort": "Muffat",
-        "aliase": []
+        "aliase": ["Georg Muffat"]
       },
       {
         "antwort": "Mouret",
-        "aliase": []
+        "aliase": ["Jean-Joseph Mouret"]
+      },
+      {
+        "antwort": "Marenzio",
+        "aliase": ["Luca Marenzio"]
+      },
+      {
+        "antwort": "Martin",
+        "aliase": ["Frank Martin"]
+      },
+      {
+        "antwort": "Mayr",
+        "aliase": ["Simon Mayr"]
+      },
+      {
+        "antwort": "Méhul",
+        "aliase": ["Étienne-Nicolas Méhul", "Mehul"]
+      },
+      {
+        "antwort": "Messager",
+        "aliase": ["André Messager"]
+      },
+      {
+        "antwort": "Moniuszko",
+        "aliase": ["Stanisław Moniuszko"]
+      },
+      {
+        "antwort": "Montéclair",
+        "aliase": ["Michel Pignolet de Montéclair", "Monteclair"]
+      },
+      {
+        "antwort": "Morley",
+        "aliase": ["Thomas Morley"]
+      },
+      {
+        "antwort": "Mysliveček",
+        "aliase": ["Josef Mysliveček", "Myslivecek"]
+      },
+      {
+        "antwort": "Martini",
+        "aliase": ["Padre Martini", "Giovanni Battista Martini"]
+      },
+      {
+        "antwort": "Marais",
+        "aliase": ["Marin Marais"]
+      },
+      {
+        "antwort": "Maxwell Davies",
+        "aliase": ["Peter Maxwell Davies"]
       }
     ]
   },
@@ -2642,7 +3781,7 @@
       },
       {
         "antwort": "Strauss",
-        "aliase": ["Johann Strauss", "Richard Strauss"]
+        "aliase": ["Johann Strauss", "Richard Strauss", "Josef Strauss"]
       },
       {
         "antwort": "Strawinsky",
@@ -2738,27 +3877,115 @@
       },
       {
         "antwort": "Schnittke",
-        "aliase": []
+        "aliase": ["Alfred Schnittke"]
       },
       {
         "antwort": "Schreker",
-        "aliase": []
+        "aliase": ["Franz Schreker"]
       },
       {
         "antwort": "Schein",
-        "aliase": []
+        "aliase": ["Johann Hermann Schein"]
       },
       {
         "antwort": "Scheidt",
-        "aliase": []
+        "aliase": ["Samuel Scheidt"]
       },
       {
         "antwort": "Stenhammar",
-        "aliase": []
+        "aliase": ["Wilhelm Stenhammar"]
       },
       {
         "antwort": "Sinding",
-        "aliase": []
+        "aliase": ["Christian Sinding"]
+      },
+      {
+        "antwort": "Sammartini",
+        "aliase": ["Giovanni Battista Sammartini"]
+      },
+      {
+        "antwort": "Schrammel",
+        "aliase": ["Johann Schrammel"]
+      },
+      {
+        "antwort": "Schulhoff",
+        "aliase": ["Erwin Schulhoff"]
+      },
+      {
+        "antwort": "Schuman",
+        "aliase": ["William Schuman"]
+      },
+      {
+        "antwort": "Smyth",
+        "aliase": ["Ethel Smyth"]
+      },
+      {
+        "antwort": "Soler",
+        "aliase": ["Antonio Soler"]
+      },
+      {
+        "antwort": "Sor",
+        "aliase": ["Fernando Sor"]
+      },
+      {
+        "antwort": "Spontini",
+        "aliase": ["Gaspare Spontini"]
+      },
+      {
+        "antwort": "Stanford",
+        "aliase": ["Charles Villiers Stanford"]
+      },
+      {
+        "antwort": "Stolz",
+        "aliase": ["Robert Stolz"]
+      },
+      {
+        "antwort": "Stradella",
+        "aliase": ["Alessandro Stradella"]
+      },
+      {
+        "antwort": "Suk",
+        "aliase": ["Josef Suk"]
+      },
+      {
+        "antwort": "Svendsen",
+        "aliase": ["Johan Svendsen"]
+      },
+      {
+        "antwort": "Saint-Georges",
+        "aliase": ["Chevalier de Saint-Georges"]
+      },
+      {
+        "antwort": "Scelsi",
+        "aliase": ["Giacinto Scelsi"]
+      },
+      {
+        "antwort": "Schoeck",
+        "aliase": ["Othmar Schoeck"]
+      },
+      {
+        "antwort": "Senfl",
+        "aliase": ["Ludwig Senfl"]
+      },
+      {
+        "antwort": "Stölzel",
+        "aliase": ["Gottfried Heinrich Stölzel"]
+      },
+      {
+        "antwort": "Schulz",
+        "aliase": ["Johann Abraham Peter Schulz"]
+      },
+      {
+        "antwort": "Steiner",
+        "aliase": ["Max Steiner"]
+      },
+      {
+        "antwort": "Schifrin",
+        "aliase": ["Lalo Schifrin"]
+      },
+      {
+        "antwort": "Silvestri",
+        "aliase": ["Alan Silvestri"]
       }
     ]
   },
@@ -2889,19 +4116,115 @@
       },
       {
         "antwort": "Bellow",
-        "aliase": []
+        "aliase": ["Saul Bellow"]
       },
       {
         "antwort": "Burroughs",
-        "aliase": []
+        "aliase": ["William S. Burroughs", "Edgar Rice Burroughs"]
       },
       {
         "antwort": "Brod",
-        "aliase": []
+        "aliase": ["Max Brod"]
       },
       {
         "antwort": "Bierce",
-        "aliase": []
+        "aliase": ["Ambrose Bierce"]
+      },
+      {
+        "antwort": "Bobrowski",
+        "aliase": ["Johannes Bobrowski"]
+      },
+      {
+        "antwort": "Born",
+        "aliase": ["Nicolas Born"]
+      },
+      {
+        "antwort": "Braun",
+        "aliase": ["Volker Braun"]
+      },
+      {
+        "antwort": "Brinkmann",
+        "aliase": ["Rolf Dieter Brinkmann"]
+      },
+      {
+        "antwort": "Brussig",
+        "aliase": ["Thomas Brussig"]
+      },
+      {
+        "antwort": "Burns",
+        "aliase": ["Robert Burns"]
+      },
+      {
+        "antwort": "Bolaño",
+        "aliase": ["Roberto Bolaño", "Bolano"]
+      },
+      {
+        "antwort": "Barnes",
+        "aliase": ["Julian Barnes"]
+      },
+      {
+        "antwort": "Barrie",
+        "aliase": ["J. M. Barrie"]
+      },
+      {
+        "antwort": "Bergengruen",
+        "aliase": ["Werner Bergengruen"]
+      },
+      {
+        "antwort": "Blixen",
+        "aliase": ["Karen Blixen"]
+      },
+      {
+        "antwort": "Boie",
+        "aliase": ["Kirsten Boie"]
+      },
+      {
+        "antwort": "Börne",
+        "aliase": ["Ludwig Börne"]
+      },
+      {
+        "antwort": "Brant",
+        "aliase": ["Sebastian Brant"]
+      },
+      {
+        "antwort": "Broch",
+        "aliase": ["Hermann Broch"]
+      },
+      {
+        "antwort": "Browning",
+        "aliase": ["Elizabeth Barrett Browning", "Robert Browning"]
+      },
+      {
+        "antwort": "Bryson",
+        "aliase": ["Bill Bryson"]
+      },
+      {
+        "antwort": "Byatt",
+        "aliase": ["A. S. Byatt"]
+      },
+      {
+        "antwort": "Bärfuss",
+        "aliase": ["Lukas Bärfuss"]
+      },
+      {
+        "antwort": "Baricco",
+        "aliase": ["Alessandro Baricco"]
+      },
+      {
+        "antwort": "Ballard",
+        "aliase": ["J. G. Ballard"]
+      },
+      {
+        "antwort": "Banks",
+        "aliase": ["Iain Banks"]
+      },
+      {
+        "antwort": "Biller",
+        "aliase": ["Maxim Biller"]
+      },
+      {
+        "antwort": "Becker",
+        "aliase": ["Jurek Becker"]
       }
     ]
   },
@@ -2936,7 +4259,7 @@
       },
       {
         "antwort": "Hoffmann",
-        "aliase": ["E. T. A. Hoffmann"]
+        "aliase": ["E. T. A. Hoffmann", "Hoffmann von Fallersleben", "E.T.A. Hoffmann"]
       },
       {
         "antwort": "Handke",
@@ -3032,27 +4355,103 @@
       },
       {
         "antwort": "Heller",
-        "aliase": []
+        "aliase": ["Joseph Heller"]
       },
       {
         "antwort": "Herrndorf",
-        "aliase": []
+        "aliase": ["Wolfgang Herrndorf"]
       },
       {
         "antwort": "Hochhuth",
-        "aliase": []
+        "aliase": ["Rolf Hochhuth"]
       },
       {
         "antwort": "Hrabal",
-        "aliase": []
+        "aliase": ["Bohumil Hrabal"]
       },
       {
         "antwort": "Hosseini",
-        "aliase": []
+        "aliase": ["Khaled Hosseini"]
       },
       {
         "antwort": "Hohlbein",
+        "aliase": ["Wolfgang Hohlbein"]
+      },
+      {
+        "antwort": "Hacks",
+        "aliase": ["Peter Hacks"]
+      },
+      {
+        "antwort": "Hartmann",
+        "aliase": ["Hartmann von Aue"]
+      },
+      {
+        "antwort": "Herwegh",
+        "aliase": ["Georg Herwegh"]
+      },
+      {
+        "antwort": "Hildesheimer",
+        "aliase": ["Wolfgang Hildesheimer"]
+      },
+      {
+        "antwort": "Hilsenrath",
+        "aliase": ["Edgar Hilsenrath"]
+      },
+      {
+        "antwort": "Hohler",
+        "aliase": ["Franz Hohler"]
+      },
+      {
+        "antwort": "Holz",
+        "aliase": ["Arno Holz"]
+      },
+      {
+        "antwort": "Horaz",
         "aliase": []
+      },
+      {
+        "antwort": "Huchel",
+        "aliase": ["Peter Huchel"]
+      },
+      {
+        "antwort": "Harris",
+        "aliase": ["Robert Harris", "Thomas Harris"]
+      },
+      {
+        "antwort": "Herbert",
+        "aliase": ["Frank Herbert"]
+      },
+      {
+        "antwort": "Hesiod",
+        "aliase": []
+      },
+      {
+        "antwort": "Hustvedt",
+        "aliase": ["Siri Hustvedt"]
+      },
+      {
+        "antwort": "Hacke",
+        "aliase": ["Axel Hacke"]
+      },
+      {
+        "antwort": "Hahn",
+        "aliase": ["Ulla Hahn"]
+      },
+      {
+        "antwort": "Haushofer",
+        "aliase": ["Marlen Haushofer"]
+      },
+      {
+        "antwort": "Hermann",
+        "aliase": ["Judith Hermann"]
+      },
+      {
+        "antwort": "Haffner",
+        "aliase": ["Sebastian Haffner"]
+      },
+      {
+        "antwort": "Henscheid",
+        "aliase": ["Eckhard Henscheid"]
       }
     ]
   },
@@ -3107,7 +4506,7 @@
       },
       {
         "antwort": "Meyer",
-        "aliase": ["Conrad Ferdinand Meyer"]
+        "aliase": ["Conrad Ferdinand Meyer", "Clemens Meyer"]
       },
       {
         "antwort": "Miller",
@@ -3175,23 +4574,111 @@
       },
       {
         "antwort": "Maar",
-        "aliase": []
+        "aliase": ["Paul Maar"]
       },
       {
         "antwort": "Martin",
-        "aliase": []
+        "aliase": ["George R. R. Martin"]
       },
       {
         "antwort": "Mailer",
-        "aliase": []
+        "aliase": ["Norman Mailer"]
       },
       {
         "antwort": "Meyrink",
-        "aliase": []
+        "aliase": ["Gustav Meyrink"]
       },
       {
         "antwort": "Mosebach",
+        "aliase": ["Martin Mosebach"]
+      },
+      {
+        "antwort": "Maron",
+        "aliase": ["Monika Maron"]
+      },
+      {
+        "antwort": "Mayröcker",
+        "aliase": ["Friederike Mayröcker"]
+      },
+      {
+        "antwort": "Menasse",
+        "aliase": ["Robert Menasse"]
+      },
+      {
+        "antwort": "Mercier",
+        "aliase": ["Pascal Mercier"]
+      },
+      {
+        "antwort": "Mickiewicz",
+        "aliase": ["Adam Mickiewicz"]
+      },
+      {
+        "antwort": "Mishima",
+        "aliase": ["Yukio Mishima"]
+      },
+      {
+        "antwort": "Modiano",
+        "aliase": ["Patrick Modiano"]
+      },
+      {
+        "antwort": "Montesquieu",
         "aliase": []
+      },
+      {
+        "antwort": "Morgner",
+        "aliase": ["Irmtraud Morgner"]
+      },
+      {
+        "antwort": "Morus",
+        "aliase": ["Thomas Morus"]
+      },
+      {
+        "antwort": "Mühsam",
+        "aliase": ["Erich Mühsam"]
+      },
+      {
+        "antwort": "Murdoch",
+        "aliase": ["Iris Murdoch"]
+      },
+      {
+        "antwort": "Malraux",
+        "aliase": ["André Malraux"]
+      },
+      {
+        "antwort": "Mansfield",
+        "aliase": ["Katherine Mansfield"]
+      },
+      {
+        "antwort": "Mantel",
+        "aliase": ["Hilary Mantel"]
+      },
+      {
+        "antwort": "McCourt",
+        "aliase": ["Frank McCourt"]
+      },
+      {
+        "antwort": "Mora",
+        "aliase": ["Terézia Mora"]
+      },
+      {
+        "antwort": "Mommsen",
+        "aliase": ["Theodor Mommsen"]
+      },
+      {
+        "antwort": "Mo Yan",
+        "aliase": []
+      },
+      {
+        "antwort": "Mérimée",
+        "aliase": ["Prosper Mérimée", "Merimee"]
+      },
+      {
+        "antwort": "Marivaux",
+        "aliase": []
+      },
+      {
+        "antwort": "Montgomery",
+        "aliase": ["Lucy Maud Montgomery", "L. M. Montgomery"]
       }
     ]
   },
@@ -3322,19 +4809,119 @@
       },
       {
         "antwort": "Spyri",
-        "aliase": []
+        "aliase": ["Johanna Spyri"]
       },
       {
         "antwort": "Sachs",
-        "aliase": []
+        "aliase": ["Nelly Sachs", "Hans Sachs"]
       },
       {
         "antwort": "Schlegel",
-        "aliase": []
+        "aliase": ["Friedrich Schlegel", "August Wilhelm Schlegel"]
       },
       {
         "antwort": "Sienkiewicz",
+        "aliase": ["Henryk Sienkiewicz"]
+      },
+      {
+        "antwort": "Schami",
+        "aliase": ["Rafik Schami"]
+      },
+      {
+        "antwort": "Schneider",
+        "aliase": ["Robert Schneider"]
+      },
+      {
+        "antwort": "Schnurre",
+        "aliase": ["Wolfdietrich Schnurre"]
+      },
+      {
+        "antwort": "Seethaler",
+        "aliase": ["Robert Seethaler"]
+      },
+      {
+        "antwort": "Simmel",
+        "aliase": ["Johannes Mario Simmel"]
+      },
+      {
+        "antwort": "Smith",
+        "aliase": ["Zadie Smith"]
+      },
+      {
+        "antwort": "Sontag",
+        "aliase": ["Susan Sontag"]
+      },
+      {
+        "antwort": "Sparks",
+        "aliase": ["Nicholas Sparks"]
+      },
+      {
+        "antwort": "Spark",
+        "aliase": ["Muriel Spark"]
+      },
+      {
+        "antwort": "Stanišić",
+        "aliase": ["Saša Stanišić", "Stanisic"]
+      },
+      {
+        "antwort": "Stein",
+        "aliase": ["Gertrude Stein"]
+      },
+      {
+        "antwort": "Sterne",
+        "aliase": ["Laurence Sterne"]
+      },
+      {
+        "antwort": "Stowe",
+        "aliase": ["Harriet Beecher Stowe"]
+      },
+      {
+        "antwort": "Strauß",
+        "aliase": ["Botho Strauß"]
+      },
+      {
+        "antwort": "Strittmatter",
+        "aliase": ["Erwin Strittmatter", "Eva Strittmatter"]
+      },
+      {
+        "antwort": "Stuckrad-Barre",
+        "aliase": ["Benjamin von Stuckrad-Barre"]
+      },
+      {
+        "antwort": "Szymborska",
+        "aliase": ["Wisława Szymborska"]
+      },
+      {
+        "antwort": "Sappho",
         "aliase": []
+      },
+      {
+        "antwort": "Seneca",
+        "aliase": []
+      },
+      {
+        "antwort": "Singer",
+        "aliase": ["Isaac Bashevis Singer"]
+      },
+      {
+        "antwort": "Sagan",
+        "aliase": ["Françoise Sagan"]
+      },
+      {
+        "antwort": "Schulze",
+        "aliase": ["Ingo Schulze"]
+      },
+      {
+        "antwort": "Sternheim",
+        "aliase": ["Carl Sternheim"]
+      },
+      {
+        "antwort": "Sudermann",
+        "aliase": ["Hermann Sudermann"]
+      },
+      {
+        "antwort": "Suttner",
+        "aliase": ["Bertha von Suttner"]
       }
     ]
   },
@@ -3361,7 +4948,7 @@
       },
       {
         "antwort": "Bruegel",
-        "aliase": ["Pieter Bruegel", "Brueghel", "Breughel"]
+        "aliase": ["Pieter Bruegel", "Brueghel", "Breughel", "Jan Brueghel"]
       },
       {
         "antwort": "Beckmann",
@@ -3385,7 +4972,7 @@
       },
       {
         "antwort": "Bellini",
-        "aliase": ["Giovanni Bellini"]
+        "aliase": ["Giovanni Bellini", "Gentile Bellini", "Jacopo Bellini"]
       },
       {
         "antwort": "Bonnard",
@@ -3457,19 +5044,79 @@
       },
       {
         "antwort": "Buffet",
-        "aliase": []
+        "aliase": ["Bernard Buffet"]
       },
       {
         "antwort": "Baumeister",
-        "aliase": []
+        "aliase": ["Willi Baumeister"]
       },
       {
         "antwort": "Brouwer",
-        "aliase": []
+        "aliase": ["Adriaen Brouwer"]
       },
       {
         "antwort": "Bellows",
-        "aliase": []
+        "aliase": ["George Bellows"]
+      },
+      {
+        "antwort": "Bartolommeo",
+        "aliase": ["Fra Bartolommeo"]
+      },
+      {
+        "antwort": "Bassano",
+        "aliase": ["Jacopo Bassano"]
+      },
+      {
+        "antwort": "Batoni",
+        "aliase": ["Pompeo Batoni"]
+      },
+      {
+        "antwort": "Bernard",
+        "aliase": ["Émile Bernard"]
+      },
+      {
+        "antwort": "Bol",
+        "aliase": ["Ferdinand Bol"]
+      },
+      {
+        "antwort": "Bosschaert",
+        "aliase": ["Ambrosius Bosschaert"]
+      },
+      {
+        "antwort": "Bouts",
+        "aliase": ["Dieric Bouts"]
+      },
+      {
+        "antwort": "Burgkmair",
+        "aliase": ["Hans Burgkmair"]
+      },
+      {
+        "antwort": "Bleyl",
+        "aliase": ["Fritz Bleyl"]
+      },
+      {
+        "antwort": "Bissier",
+        "aliase": ["Julius Bissier"]
+      },
+      {
+        "antwort": "Brown",
+        "aliase": ["Ford Madox Brown"]
+      },
+      {
+        "antwort": "Benton",
+        "aliase": ["Thomas Hart Benton"]
+      },
+      {
+        "antwort": "Bill",
+        "aliase": ["Max Bill"]
+      },
+      {
+        "antwort": "Bayer",
+        "aliase": ["Herbert Bayer"]
+      },
+      {
+        "antwort": "Beuys",
+        "aliase": ["Joseph Beuys"]
       }
     ]
   },
@@ -3492,7 +5139,7 @@
       },
       {
         "antwort": "Kandinsky",
-        "aliase": ["Wassily Kandinsky", "Kandinskij"]
+        "aliase": ["Wassily Kandinsky", "Kandinskij", "Kandinski"]
       },
       {
         "antwort": "Klee",
@@ -3576,15 +5223,67 @@
       },
       {
         "antwort": "Kneller",
-        "aliase": []
+        "aliase": ["Godfrey Kneller"]
       },
       {
         "antwort": "Kobell",
-        "aliase": []
+        "aliase": ["Wilhelm von Kobell", "Ferdinand Kobell"]
       },
       {
         "antwort": "Koons",
-        "aliase": []
+        "aliase": ["Jeff Koons"]
+      },
+      {
+        "antwort": "Kalckreuth",
+        "aliase": ["Leopold von Kalckreuth"]
+      },
+      {
+        "antwort": "Kanoldt",
+        "aliase": ["Alexander Kanoldt"]
+      },
+      {
+        "antwort": "Khnopff",
+        "aliase": ["Fernand Khnopff"]
+      },
+      {
+        "antwort": "Klapheck",
+        "aliase": ["Konrad Klapheck"]
+      },
+      {
+        "antwort": "Knaus",
+        "aliase": ["Ludwig Knaus"]
+      },
+      {
+        "antwort": "Kramskoi",
+        "aliase": ["Iwan Kramskoi"]
+      },
+      {
+        "antwort": "Kustodijew",
+        "aliase": ["Boris Kustodijew"]
+      },
+      {
+        "antwort": "Kitaj",
+        "aliase": ["R. B. Kitaj"]
+      },
+      {
+        "antwort": "Kelly",
+        "aliase": ["Ellsworth Kelly"]
+      },
+      {
+        "antwort": "Kirkeby",
+        "aliase": ["Per Kirkeby"]
+      },
+      {
+        "antwort": "Krohg",
+        "aliase": ["Christian Krohg"]
+      },
+      {
+        "antwort": "Kittelsen",
+        "aliase": ["Theodor Kittelsen"]
+      },
+      {
+        "antwort": "Købke",
+        "aliase": ["Christen Købke", "Kobke"]
       }
     ]
   },
@@ -3611,7 +5310,7 @@
       },
       {
         "antwort": "Michelangelo",
-        "aliase": ["Michelangelo Buonarroti"]
+        "aliase": ["Michelangelo Buonarroti", "Michel Angelo"]
       },
       {
         "antwort": "Matisse",
@@ -3679,7 +5378,7 @@
       },
       {
         "antwort": "Masaccio",
-        "aliase": []
+        "aliase": ["Tommaso Masaccio"]
       },
       {
         "antwort": "Murillo",
@@ -3719,11 +5418,79 @@
       },
       {
         "antwort": "Meidner",
-        "aliase": []
+        "aliase": ["Ludwig Meidner"]
       },
       {
         "antwort": "Mackensen",
+        "aliase": ["Fritz Mackensen"]
+      },
+      {
+        "antwort": "Mabuse",
         "aliase": []
+      },
+      {
+        "antwort": "Marquet",
+        "aliase": ["Albert Marquet"]
+      },
+      {
+        "antwort": "Martini",
+        "aliase": ["Simone Martini"]
+      },
+      {
+        "antwort": "Masolino",
+        "aliase": []
+      },
+      {
+        "antwort": "Mattheuer",
+        "aliase": ["Wolfgang Mattheuer"]
+      },
+      {
+        "antwort": "Meissonier",
+        "aliase": ["Ernest Meissonier"]
+      },
+      {
+        "antwort": "Merian",
+        "aliase": ["Maria Sibylla Merian"]
+      },
+      {
+        "antwort": "Metsu",
+        "aliase": ["Gabriel Metsu"]
+      },
+      {
+        "antwort": "Millais",
+        "aliase": ["John Everett Millais"]
+      },
+      {
+        "antwort": "Moholy-Nagy",
+        "aliase": ["László Moholy-Nagy"]
+      },
+      {
+        "antwort": "Moses",
+        "aliase": ["Grandma Moses"]
+      },
+      {
+        "antwort": "Motherwell",
+        "aliase": ["Robert Motherwell"]
+      },
+      {
+        "antwort": "Matta",
+        "aliase": ["Roberto Matta"]
+      },
+      {
+        "antwort": "Manguin",
+        "aliase": ["Henri Manguin"]
+      },
+      {
+        "antwort": "Mor",
+        "aliase": ["Antonis Mor"]
+      },
+      {
+        "antwort": "Makart",
+        "aliase": ["Hans Makart"]
+      },
+      {
+        "antwort": "Moser",
+        "aliase": ["Koloman Moser"]
       }
     ]
   },
@@ -3762,7 +5529,7 @@
       },
       {
         "antwort": "Rousseau",
-        "aliase": ["Henri Rousseau"]
+        "aliase": ["Henri Rousseau", "Théodore Rousseau"]
       },
       {
         "antwort": "Rothko",
@@ -3830,19 +5597,71 @@
       },
       {
         "antwort": "Rohlfs",
-        "aliase": []
+        "aliase": ["Christian Rohlfs"]
       },
       {
         "antwort": "Rodtschenko",
-        "aliase": []
+        "aliase": ["Alexander Rodtschenko", "Rodchenko"]
       },
       {
         "antwort": "Rubljow",
-        "aliase": []
+        "aliase": ["Andrei Rubljow", "Rublev"]
       },
       {
         "antwort": "Rops",
-        "aliase": []
+        "aliase": ["Félicien Rops"]
+      },
+      {
+        "antwort": "Raeburn",
+        "aliase": ["Henry Raeburn"]
+      },
+      {
+        "antwort": "Ray",
+        "aliase": ["Man Ray"]
+      },
+      {
+        "antwort": "Riley",
+        "aliase": ["Bridget Riley"]
+      },
+      {
+        "antwort": "Rigaud",
+        "aliase": ["Hyacinthe Rigaud"]
+      },
+      {
+        "antwort": "Robert",
+        "aliase": ["Hubert Robert"]
+      },
+      {
+        "antwort": "Romney",
+        "aliase": ["George Romney"]
+      },
+      {
+        "antwort": "Rosso",
+        "aliase": ["Rosso Fiorentino"]
+      },
+      {
+        "antwort": "Rouault",
+        "aliase": ["Georges Rouault"]
+      },
+      {
+        "antwort": "Rayski",
+        "aliase": ["Ferdinand von Rayski"]
+      },
+      {
+        "antwort": "Ruysch",
+        "aliase": ["Rachel Ruysch"]
+      },
+      {
+        "antwort": "Rivers",
+        "aliase": ["Larry Rivers"]
+      },
+      {
+        "antwort": "Rosenquist",
+        "aliase": ["James Rosenquist"]
+      },
+      {
+        "antwort": "Ruscha",
+        "aliase": ["Ed Ruscha"]
       }
     ]
   },
@@ -3862,15 +5681,15 @@
     "antworten": [
       {
         "antwort": "Audi",
-        "aliase": []
+        "aliase": ["Audi AG"]
       },
       {
         "antwort": "Alfa Romeo",
-        "aliase": []
+        "aliase": ["Alfa"]
       },
       {
         "antwort": "Aston Martin",
-        "aliase": []
+        "aliase": ["Aston"]
       },
       {
         "antwort": "Alpine",
@@ -3959,6 +5778,18 @@
       {
         "antwort": "Apollo",
         "aliase": []
+      },
+      {
+        "antwort": "Asia Motors",
+        "aliase": []
+      },
+      {
+        "antwort": "Amilcar",
+        "aliase": []
+      },
+      {
+        "antwort": "Armstrong Siddeley",
+        "aliase": []
       }
     ]
   },
@@ -3978,7 +5809,7 @@
     "antworten": [
       {
         "antwort": "Mercedes-Benz",
-        "aliase": ["Mercedes"]
+        "aliase": ["Mercedes", "Mercedes-AMG"]
       },
       {
         "antwort": "Mazda",
@@ -4034,7 +5865,7 @@
       },
       {
         "antwort": "Moskwitsch",
-        "aliase": ["Moskvich"]
+        "aliase": ["Moskvich", "Moskwitch"]
       },
       {
         "antwort": "Melkus",
@@ -4067,6 +5898,26 @@
       {
         "antwort": "Microlino",
         "aliase": []
+      },
+      {
+        "antwort": "Mitsuoka",
+        "aliase": []
+      },
+      {
+        "antwort": "Marussia",
+        "aliase": []
+      },
+      {
+        "antwort": "Mosler",
+        "aliase": []
+      },
+      {
+        "antwort": "Magirus",
+        "aliase": ["Magirus-Deutz"]
+      },
+      {
+        "antwort": "Multicar",
+        "aliase": []
       }
     ]
   },
@@ -4090,7 +5941,7 @@
       },
       {
         "antwort": "Skoda",
-        "aliase": []
+        "aliase": ["Škoda"]
       },
       {
         "antwort": "Subaru",
@@ -4110,7 +5961,7 @@
       },
       {
         "antwort": "Ssangyong",
-        "aliase": []
+        "aliase": ["SsangYong Motor", "Ssang Yong"]
       },
       {
         "antwort": "Simca",
@@ -4170,6 +6021,18 @@
       },
       {
         "antwort": "Saipa",
+        "aliase": []
+      },
+      {
+        "antwort": "Stoewer",
+        "aliase": []
+      },
+      {
+        "antwort": "SSC",
+        "aliase": []
+      },
+      {
+        "antwort": "Setra",
         "aliase": []
       }
     ]
@@ -4266,7 +6129,7 @@
       },
       {
         "antwort": "Aalborg",
-        "aliase": ["Aalborg BK"]
+        "aliase": ["Aalborg BK", "AaB"]
       },
       {
         "antwort": "AEK Athen",
@@ -4302,7 +6165,7 @@
       },
       {
         "antwort": "Altach",
-        "aliase": []
+        "aliase": ["SCR Altach", "Rheindorf Altach"]
       },
       {
         "antwort": "Austria Lustenau",
@@ -4314,11 +6177,91 @@
       },
       {
         "antwort": "Aris Thessaloniki",
-        "aliase": []
+        "aliase": ["Aris"]
       },
       {
         "antwort": "Alanyaspor",
         "aliase": []
+      },
+      {
+        "antwort": "Aue",
+        "aliase": ["Erzgebirge Aue", "FC Erzgebirge Aue"]
+      },
+      {
+        "antwort": "Aalen",
+        "aliase": ["VfR Aalen"]
+      },
+      {
+        "antwort": "Ahlen",
+        "aliase": ["Rot Weiss Ahlen"]
+      },
+      {
+        "antwort": "Accrington Stanley",
+        "aliase": []
+      },
+      {
+        "antwort": "AFC Wimbledon",
+        "aliase": []
+      },
+      {
+        "antwort": "Arouca",
+        "aliase": ["FC Arouca"]
+      },
+      {
+        "antwort": "Antalyaspor",
+        "aliase": []
+      },
+      {
+        "antwort": "Ankaragücü",
+        "aliase": ["MKE Ankaragücü"]
+      },
+      {
+        "antwort": "Adana Demirspor",
+        "aliase": []
+      },
+      {
+        "antwort": "Atromitos",
+        "aliase": ["Atromitos Athen"]
+      },
+      {
+        "antwort": "Apollon Limassol",
+        "aliase": []
+      },
+      {
+        "antwort": "Anorthosis Famagusta",
+        "aliase": ["Anorthosis"]
+      },
+      {
+        "antwort": "AEL Limassol",
+        "aliase": []
+      },
+      {
+        "antwort": "Astana",
+        "aliase": ["FK Astana"]
+      },
+      {
+        "antwort": "AGF Aarhus",
+        "aliase": ["Aarhus", "AGF"]
+      },
+      {
+        "antwort": "Austria Salzburg",
+        "aliase": []
+      },
+      {
+        "antwort": "Ascoli",
+        "aliase": ["Ascoli Calcio"]
+      },
+      {
+        "antwort": "AC Florenz",
+        "aliase": ["ACF Fiorentina"]
+      },
+      {
+        "antwort": "Albacete",
+        "aliase": []
+      },
+      {
+        "antwort": "Amiens",
+        "aliase": ["Amiens SC"]
       }
     ]
   },
@@ -4346,11 +6289,11 @@
       },
       {
         "antwort": "Borussia Mönchengladbach",
-        "aliase": []
+        "aliase": ["Borussia Gladbach"]
       },
       {
         "antwort": "Bayer Leverkusen",
-        "aliase": ["Bayer 04"]
+        "aliase": ["Bayer 04", "Bayer 04 Leverkusen"]
       },
       {
         "antwort": "Barcelona",
@@ -4366,7 +6309,7 @@
       },
       {
         "antwort": "Brügge",
-        "aliase": ["Club Brügge", "Club Brugge"]
+        "aliase": ["Club Brügge", "Club Brugge", "FC Brügge"]
       },
       {
         "antwort": "Brighton",
@@ -4471,6 +6414,82 @@
       {
         "antwort": "Barnsley",
         "aliase": []
+      },
+      {
+        "antwort": "Bremen",
+        "aliase": ["Werder Bremen", "SV Werder Bremen"]
+      },
+      {
+        "antwort": "Burghausen",
+        "aliase": ["Wacker Burghausen"]
+      },
+      {
+        "antwort": "Braunschweig",
+        "aliase": ["Eintracht Braunschweig"]
+      },
+      {
+        "antwort": "Babelsberg",
+        "aliase": ["SV Babelsberg 03"]
+      },
+      {
+        "antwort": "Bielefeld",
+        "aliase": ["Arminia Bielefeld"]
+      },
+      {
+        "antwort": "Burton Albion",
+        "aliase": []
+      },
+      {
+        "antwort": "Bristol Rovers",
+        "aliase": []
+      },
+      {
+        "antwort": "Benevento",
+        "aliase": []
+      },
+      {
+        "antwort": "Bilbao",
+        "aliase": ["Athletic Bilbao"]
+      },
+      {
+        "antwort": "Botev Plowdiw",
+        "aliase": ["Botev Plovdiv"]
+      },
+      {
+        "antwort": "Bursaspor",
+        "aliase": []
+      },
+      {
+        "antwort": "Beerschot",
+        "aliase": []
+      },
+      {
+        "antwort": "Bastia",
+        "aliase": ["SC Bastia"]
+      },
+      {
+        "antwort": "Bohemians Prag",
+        "aliase": ["Bohemians 1905"]
+      },
+      {
+        "antwort": "Bohemians Dublin",
+        "aliase": []
+      },
+      {
+        "antwort": "Baník Ostrava",
+        "aliase": ["Banik Ostrava"]
+      },
+      {
+        "antwort": "Beitar Jerusalem",
+        "aliase": []
+      },
+      {
+        "antwort": "Breiðablik",
+        "aliase": ["Breidablik"]
+      },
+      {
+        "antwort": "BK Häcken",
+        "aliase": []
       }
     ]
   },
@@ -4502,7 +6521,7 @@
       },
       {
         "antwort": "Sporting Lissabon",
-        "aliase": ["Sporting", "Sporting CP"]
+        "aliase": ["Sporting", "Sporting CP", "Sporting Lisbon"]
       },
       {
         "antwort": "Salzburg",
@@ -4627,6 +6646,126 @@
       {
         "antwort": "Spezia",
         "aliase": []
+      },
+      {
+        "antwort": "Sporting Gijón",
+        "aliase": ["Sporting Gijon"]
+      },
+      {
+        "antwort": "Salernitana",
+        "aliase": []
+      },
+      {
+        "antwort": "Siena",
+        "aliase": ["AC Siena"]
+      },
+      {
+        "antwort": "SPAL",
+        "aliase": []
+      },
+      {
+        "antwort": "Sheriff Tiraspol",
+        "aliase": ["Sheriff"]
+      },
+      {
+        "antwort": "Spartak Trnava",
+        "aliase": []
+      },
+      {
+        "antwort": "Slovan Liberec",
+        "aliase": []
+      },
+      {
+        "antwort": "Sigma Olmütz",
+        "aliase": ["Sigma Olomouc"]
+      },
+      {
+        "antwort": "Sarajevo",
+        "aliase": ["FK Sarajevo"]
+      },
+      {
+        "antwort": "Shelbourne",
+        "aliase": []
+      },
+      {
+        "antwort": "Sligo Rovers",
+        "aliase": []
+      },
+      {
+        "antwort": "St. Johnstone",
+        "aliase": []
+      },
+      {
+        "antwort": "St. Mirren",
+        "aliase": []
+      },
+      {
+        "antwort": "Swindon Town",
+        "aliase": ["Swindon"]
+      },
+      {
+        "antwort": "Stockport County",
+        "aliase": ["Stockport"]
+      },
+      {
+        "antwort": "SpVgg Greuther Fürth",
+        "aliase": ["SpVgg Fürth"]
+      },
+      {
+        "antwort": "SpVgg Unterhaching",
+        "aliase": []
+      },
+      {
+        "antwort": "SV Elversberg",
+        "aliase": []
+      },
+      {
+        "antwort": "SV Darmstadt 98",
+        "aliase": ["SV Darmstadt"]
+      },
+      {
+        "antwort": "SC Paderborn",
+        "aliase": ["SC Paderborn 07"]
+      },
+      {
+        "antwort": "SSV Ulm",
+        "aliase": ["SSV Ulm 1846"]
+      },
+      {
+        "antwort": "SV Meppen",
+        "aliase": []
+      },
+      {
+        "antwort": "Stuttgarter Kickers",
+        "aliase": []
+      },
+      {
+        "antwort": "SV Wehen Wiesbaden",
+        "aliase": []
+      },
+      {
+        "antwort": "SC Verl",
+        "aliase": []
+      },
+      {
+        "antwort": "Sporting Charleroi",
+        "aliase": []
+      },
+      {
+        "antwort": "Sivasspor",
+        "aliase": []
+      },
+      {
+        "antwort": "Samsunspor",
+        "aliase": []
+      },
+      {
+        "antwort": "Silkeborg",
+        "aliase": ["Silkeborg IF"]
+      },
+      {
+        "antwort": "Sochaux",
+        "aliase": ["FC Sochaux"]
       }
     ]
   },
@@ -4645,7 +6784,7 @@
     "antworten": [
       {
         "antwort": "Basilikum",
-        "aliase": []
+        "aliase": ["Basilienkraut"]
       },
       {
         "antwort": "Bärlauch",
@@ -4665,7 +6804,7 @@
       },
       {
         "antwort": "Bockshornklee",
-        "aliase": []
+        "aliase": ["Bockshornkleesamen"]
       },
       {
         "antwort": "Baharat",
@@ -4710,6 +6849,42 @@
       {
         "antwort": "Bergamotte",
         "aliase": []
+      },
+      {
+        "antwort": "Bourbon-Vanille",
+        "aliase": ["Bourbonvanille"]
+      },
+      {
+        "antwort": "Bunter Pfeffer",
+        "aliase": []
+      },
+      {
+        "antwort": "Brotgewürz",
+        "aliase": []
+      },
+      {
+        "antwort": "Bouquet garni",
+        "aliase": []
+      },
+      {
+        "antwort": "Bergminze",
+        "aliase": []
+      },
+      {
+        "antwort": "Blutwurz",
+        "aliase": []
+      },
+      {
+        "antwort": "Beinwell",
+        "aliase": []
+      },
+      {
+        "antwort": "Baldrian",
+        "aliase": []
+      },
+      {
+        "antwort": "Bachminze",
+        "aliase": []
       }
     ]
   },
@@ -4728,7 +6903,7 @@
     "antworten": [
       {
         "antwort": "Kümmel",
-        "aliase": []
+        "aliase": ["Kümmelsamen"]
       },
       {
         "antwort": "Koriander",
@@ -4736,11 +6911,11 @@
       },
       {
         "antwort": "Kardamom",
-        "aliase": []
+        "aliase": ["Kardamon", "Kardamomkapseln"]
       },
       {
         "antwort": "Kurkuma",
-        "aliase": []
+        "aliase": ["Kurkumapulver", "Kurkumawurzel"]
       },
       {
         "antwort": "Kerbel",
@@ -4752,19 +6927,19 @@
       },
       {
         "antwort": "Knoblauch",
-        "aliase": []
+        "aliase": ["Knoblauchpulver", "Knoblauchzehe"]
       },
       {
         "antwort": "Kapern",
-        "aliase": []
+        "aliase": ["Kaper", "Kapernbeeren"]
       },
       {
         "antwort": "Kreuzkümmel",
-        "aliase": []
+        "aliase": ["Kreuzkümmelsamen"]
       },
       {
         "antwort": "Kamille",
-        "aliase": []
+        "aliase": ["Kamillenblüten"]
       },
       {
         "antwort": "Kapuzinerkresse",
@@ -4780,7 +6955,7 @@
       },
       {
         "antwort": "Kalmus",
-        "aliase": []
+        "aliase": ["Kalmuswurzel"]
       },
       {
         "antwort": "Knoblauchsrauke",
@@ -4805,6 +6980,22 @@
       {
         "antwort": "Kassia",
         "aliase": ["Kassie"]
+      },
+      {
+        "antwort": "Kalonji",
+        "aliase": []
+      },
+      {
+        "antwort": "Königskerze",
+        "aliase": []
+      },
+      {
+        "antwort": "Kräutersalz",
+        "aliase": []
+      },
+      {
+        "antwort": "Krauseminze",
+        "aliase": []
       }
     ]
   },
@@ -4823,15 +7014,15 @@
     "antworten": [
       {
         "antwort": "Salbei",
-        "aliase": []
+        "aliase": ["Salbeiblätter"]
       },
       {
         "antwort": "Safran",
-        "aliase": []
+        "aliase": ["Safranfäden"]
       },
       {
         "antwort": "Sternanis",
-        "aliase": []
+        "aliase": ["Sternanis-Samen"]
       },
       {
         "antwort": "Senf",
@@ -4847,7 +7038,7 @@
       },
       {
         "antwort": "Sesam",
-        "aliase": []
+        "aliase": ["Sesamsaat", "Schwarzer Sesam"]
       },
       {
         "antwort": "Sumach",
@@ -4855,7 +7046,7 @@
       },
       {
         "antwort": "Schwarzkümmel",
-        "aliase": []
+        "aliase": ["Schwarzkümmelsamen"]
       },
       {
         "antwort": "Szechuanpfeffer",
@@ -4907,10 +7098,46 @@
       },
       {
         "antwort": "Salz",
-        "aliase": []
+        "aliase": ["Steinsalz", "Speisesalz", "Salzflocken"]
       },
       {
         "antwort": "Schwarzer Pfeffer",
+        "aliase": []
+      },
+      {
+        "antwort": "Selleriesalz",
+        "aliase": []
+      },
+      {
+        "antwort": "Steakpfeffer",
+        "aliase": []
+      },
+      {
+        "antwort": "Suppengrün",
+        "aliase": []
+      },
+      {
+        "antwort": "Schafgarbe",
+        "aliase": []
+      },
+      {
+        "antwort": "Schokominze",
+        "aliase": []
+      },
+      {
+        "antwort": "Stangenzimt",
+        "aliase": []
+      },
+      {
+        "antwort": "Schnittsellerie",
+        "aliase": []
+      },
+      {
+        "antwort": "Sauerklee",
+        "aliase": []
+      },
+      {
+        "antwort": "Spanischer Pfeffer",
         "aliase": []
       }
     ]
@@ -4950,7 +7177,7 @@
       },
       {
         "antwort": "Men in Black",
-        "aliase": []
+        "aliase": ["MIB"]
       },
       {
         "antwort": "Mission: Impossible",
@@ -5083,6 +7310,98 @@
       {
         "antwort": "Mein Name ist Nobody",
         "aliase": []
+      },
+      {
+        "antwort": "Mr. Bean macht Ferien",
+        "aliase": []
+      },
+      {
+        "antwort": "Moonrise Kingdom",
+        "aliase": []
+      },
+      {
+        "antwort": "Midnight in Paris",
+        "aliase": []
+      },
+      {
+        "antwort": "Moneyball",
+        "aliase": []
+      },
+      {
+        "antwort": "Moon",
+        "aliase": []
+      },
+      {
+        "antwort": "Mank",
+        "aliase": []
+      },
+      {
+        "antwort": "Marriage Story",
+        "aliase": []
+      },
+      {
+        "antwort": "Manchester by the Sea",
+        "aliase": []
+      },
+      {
+        "antwort": "Megamind",
+        "aliase": []
+      },
+      {
+        "antwort": "Malcolm X",
+        "aliase": []
+      },
+      {
+        "antwort": "Muxmäuschenstill",
+        "aliase": []
+      },
+      {
+        "antwort": "Männer",
+        "aliase": []
+      },
+      {
+        "antwort": "Magic Mike",
+        "aliase": []
+      },
+      {
+        "antwort": "Mädchen in Uniform",
+        "aliase": []
+      },
+      {
+        "antwort": "Mephisto",
+        "aliase": []
+      },
+      {
+        "antwort": "Mann beißt Hund",
+        "aliase": []
+      },
+      {
+        "antwort": "Mississippi Burning",
+        "aliase": []
+      },
+      {
+        "antwort": "Midnight Express",
+        "aliase": []
+      },
+      {
+        "antwort": "My Girl",
+        "aliase": []
+      },
+      {
+        "antwort": "Mr. Smith geht nach Washington",
+        "aliase": []
+      },
+      {
+        "antwort": "Meine Braut, ihr Vater und ich",
+        "aliase": []
+      },
+      {
+        "antwort": "Margin Call",
+        "aliase": []
+      },
+      {
+        "antwort": "Moby Dick",
+        "aliase": []
       }
     ]
   },
@@ -5101,7 +7420,7 @@
     "antworten": [
       {
         "antwort": "Star Wars",
-        "aliase": ["Krieg der Sterne"]
+        "aliase": ["Krieg der Sterne", "Starwars"]
       },
       {
         "antwort": "Schindlers Liste",
@@ -5133,7 +7452,7 @@
       },
       {
         "antwort": "Stirb langsam",
-        "aliase": []
+        "aliase": ["Stirb Langsam 2"]
       },
       {
         "antwort": "Scarface",
@@ -5262,6 +7581,106 @@
       {
         "antwort": "Saturday Night Fever",
         "aliase": []
+      },
+      {
+        "antwort": "Shape of Water",
+        "aliase": ["The Shape of Water"]
+      },
+      {
+        "antwort": "Shakespeare in Love",
+        "aliase": []
+      },
+      {
+        "antwort": "Spaceballs",
+        "aliase": []
+      },
+      {
+        "antwort": "Spartacus",
+        "aliase": []
+      },
+      {
+        "antwort": "Spiel mir das Lied vom Tod",
+        "aliase": []
+      },
+      {
+        "antwort": "Schneewittchen und die sieben Zwerge",
+        "aliase": []
+      },
+      {
+        "antwort": "Selma",
+        "aliase": []
+      },
+      {
+        "antwort": "Stadt der Engel",
+        "aliase": []
+      },
+      {
+        "antwort": "Sweeney Todd",
+        "aliase": []
+      },
+      {
+        "antwort": "Stuart Little",
+        "aliase": []
+      },
+      {
+        "antwort": "Sommer vorm Balkon",
+        "aliase": []
+      },
+      {
+        "antwort": "Systemsprenger",
+        "aliase": []
+      },
+      {
+        "antwort": "Shoah",
+        "aliase": []
+      },
+      {
+        "antwort": "Space Jam",
+        "aliase": []
+      },
+      {
+        "antwort": "Sound of Music",
+        "aliase": ["The Sound of Music"]
+      },
+      {
+        "antwort": "Schwarze Katze, weißer Kater",
+        "aliase": []
+      },
+      {
+        "antwort": "Smoke",
+        "aliase": []
+      },
+      {
+        "antwort": "Silver Linings",
+        "aliase": ["Silver Linings Playbook"]
+      },
+      {
+        "antwort": "Sex and the City",
+        "aliase": []
+      },
+      {
+        "antwort": "Sieben Jahre in Tibet",
+        "aliase": []
+      },
+      {
+        "antwort": "Stolz und Vorurteil",
+        "aliase": []
+      },
+      {
+        "antwort": "Suicide Squad",
+        "aliase": []
+      },
+      {
+        "antwort": "Source Code",
+        "aliase": []
+      },
+      {
+        "antwort": "Split",
+        "aliase": []
+      },
+      {
+        "antwort": "Super 8",
+        "aliase": []
       }
     ]
   },
@@ -5284,7 +7703,7 @@
       },
       {
         "antwort": "Terminator",
-        "aliase": []
+        "aliase": ["Terminator 2"]
       },
       {
         "antwort": "Toy Story",
@@ -5401,6 +7820,46 @@
       {
         "antwort": "Tangerine",
         "aliase": []
+      },
+      {
+        "antwort": "Tschitti Tschitti Bäng Bäng",
+        "aliase": []
+      },
+      {
+        "antwort": "Thank You for Smoking",
+        "aliase": []
+      },
+      {
+        "antwort": "Tanz der Vampire",
+        "aliase": []
+      },
+      {
+        "antwort": "Tod auf dem Nil",
+        "aliase": []
+      },
+      {
+        "antwort": "Top Secret!",
+        "aliase": []
+      },
+      {
+        "antwort": "Tropic Thunder",
+        "aliase": []
+      },
+      {
+        "antwort": "Trolls",
+        "aliase": []
+      },
+      {
+        "antwort": "Tote tragen keine Karos",
+        "aliase": []
+      },
+      {
+        "antwort": "Triangle of Sadness",
+        "aliase": []
+      },
+      {
+        "antwort": "Titane",
+        "aliase": []
       }
     ]
   },
@@ -5427,7 +7886,7 @@
       },
       {
         "antwort": "Backstreet Boys",
-        "aliase": []
+        "aliase": ["BSB"]
       },
       {
         "antwort": "Blur",
@@ -5463,7 +7922,7 @@
       },
       {
         "antwort": "Bläck Fööss",
-        "aliase": []
+        "aliase": ["Black Fööss"]
       },
       {
         "antwort": "Beatsteaks",
@@ -5507,7 +7966,7 @@
       },
       {
         "antwort": "Bring Me the Horizon",
-        "aliase": []
+        "aliase": ["BMTH"]
       },
       {
         "antwort": "Brings",
@@ -5548,6 +8007,82 @@
       {
         "antwort": "Beginner",
         "aliase": ["Absolute Beginner"]
+      },
+      {
+        "antwort": "Bauhaus",
+        "aliase": []
+      },
+      {
+        "antwort": "Billy Talent",
+        "aliase": []
+      },
+      {
+        "antwort": "Bloodhound Gang",
+        "aliase": []
+      },
+      {
+        "antwort": "Böhse Onkelz",
+        "aliase": []
+      },
+      {
+        "antwort": "Bullet for My Valentine",
+        "aliase": []
+      },
+      {
+        "antwort": "Bush",
+        "aliase": []
+      },
+      {
+        "antwort": "Buzzcocks",
+        "aliase": []
+      },
+      {
+        "antwort": "Bon Iver",
+        "aliase": []
+      },
+      {
+        "antwort": "Blumentopf",
+        "aliase": []
+      },
+      {
+        "antwort": "Broilers",
+        "aliase": []
+      },
+      {
+        "antwort": "Basement Jaxx",
+        "aliase": []
+      },
+      {
+        "antwort": "Bay City Rollers",
+        "aliase": []
+      },
+      {
+        "antwort": "Boston",
+        "aliase": []
+      },
+      {
+        "antwort": "Blues Brothers",
+        "aliase": ["The Blues Brothers"]
+      },
+      {
+        "antwort": "BossHoss",
+        "aliase": ["The BossHoss"]
+      },
+      {
+        "antwort": "Blind Guardian",
+        "aliase": []
+      },
+      {
+        "antwort": "Boyz II Men",
+        "aliase": []
+      },
+      {
+        "antwort": "Bad Company",
+        "aliase": []
+      },
+      {
+        "antwort": "Belle and Sebastian",
+        "aliase": []
       }
     ]
   },
@@ -5610,7 +8145,7 @@
       },
       {
         "antwort": "Sportfreunde Stiller",
-        "aliase": []
+        "aliase": ["Sportfreunde"]
       },
       {
         "antwort": "Silbermond",
@@ -5650,7 +8185,7 @@
       },
       {
         "antwort": "System of a Down",
-        "aliase": []
+        "aliase": ["SOAD"]
       },
       {
         "antwort": "Sigur Rós",
@@ -5718,6 +8253,90 @@
       },
       {
         "antwort": "Sepultura",
+        "aliase": []
+      },
+      {
+        "antwort": "Silly",
+        "aliase": []
+      },
+      {
+        "antwort": "Smokie",
+        "aliase": []
+      },
+      {
+        "antwort": "Spider Murphy Gang",
+        "aliase": []
+      },
+      {
+        "antwort": "Spliff",
+        "aliase": []
+      },
+      {
+        "antwort": "Schandmaul",
+        "aliase": []
+      },
+      {
+        "antwort": "Saltatio Mortis",
+        "aliase": []
+      },
+      {
+        "antwort": "Santiano",
+        "aliase": []
+      },
+      {
+        "antwort": "Simon & Garfunkel",
+        "aliase": ["Simon and Garfunkel", "Simon und Garfunkel"]
+      },
+      {
+        "antwort": "Sly and the Family Stone",
+        "aliase": []
+      },
+      {
+        "antwort": "Spin Doctors",
+        "aliase": []
+      },
+      {
+        "antwort": "Stray Cats",
+        "aliase": []
+      },
+      {
+        "antwort": "Styx",
+        "aliase": []
+      },
+      {
+        "antwort": "Survivor",
+        "aliase": []
+      },
+      {
+        "antwort": "Sweet",
+        "aliase": ["The Sweet"]
+      },
+      {
+        "antwort": "Sisters of Mercy",
+        "aliase": ["The Sisters of Mercy"]
+      },
+      {
+        "antwort": "Siouxsie and the Banshees",
+        "aliase": []
+      },
+      {
+        "antwort": "Skunk Anansie",
+        "aliase": []
+      },
+      {
+        "antwort": "Stone Temple Pilots",
+        "aliase": []
+      },
+      {
+        "antwort": "S Club 7",
+        "aliase": []
+      },
+      {
+        "antwort": "Scissor Sisters",
+        "aliase": []
+      },
+      {
+        "antwort": "Saxon",
         "aliase": []
       }
     ]
@@ -5837,6 +8456,54 @@
       },
       {
         "antwort": "Tindersticks",
+        "aliase": []
+      },
+      {
+        "antwort": "Toten Hosen",
+        "aliase": ["Tote Hosen"]
+      },
+      {
+        "antwort": "Tic Tac Toe",
+        "aliase": []
+      },
+      {
+        "antwort": "Trailerpark",
+        "aliase": []
+      },
+      {
+        "antwort": "Thompson Twins",
+        "aliase": []
+      },
+      {
+        "antwort": "Traffic",
+        "aliase": []
+      },
+      {
+        "antwort": "t.A.T.u.",
+        "aliase": []
+      },
+      {
+        "antwort": "Truck Stop",
+        "aliase": ["Truckstop"]
+      },
+      {
+        "antwort": "Tomte",
+        "aliase": []
+      },
+      {
+        "antwort": "Turbostaat",
+        "aliase": []
+      },
+      {
+        "antwort": "Toploader",
+        "aliase": []
+      },
+      {
+        "antwort": "Tankard",
+        "aliase": []
+      },
+      {
+        "antwort": "Torfrock",
         "aliase": []
       }
     ]
@@ -5964,19 +8631,87 @@
       },
       {
         "antwort": "Bragg",
-        "aliase": []
+        "aliase": ["William Henry Bragg", "Lawrence Bragg"]
       },
       {
         "antwort": "Berzelius",
-        "aliase": []
+        "aliase": ["Jöns Jakob Berzelius"]
       },
       {
         "antwort": "Bethe",
-        "aliase": []
+        "aliase": ["Hans Bethe"]
       },
       {
         "antwort": "Bjerknes",
-        "aliase": []
+        "aliase": ["Vilhelm Bjerknes"]
+      },
+      {
+        "antwort": "Baird",
+        "aliase": ["John Logie Baird"]
+      },
+      {
+        "antwort": "Barnard",
+        "aliase": ["Christiaan Barnard"]
+      },
+      {
+        "antwort": "Bednorz",
+        "aliase": ["Georg Bednorz"]
+      },
+      {
+        "antwort": "Berliner",
+        "aliase": ["Emil Berliner"]
+      },
+      {
+        "antwort": "Bernard",
+        "aliase": ["Claude Bernard"]
+      },
+      {
+        "antwort": "Binnig",
+        "aliase": ["Gerd Binnig"]
+      },
+      {
+        "antwort": "Black",
+        "aliase": ["Joseph Black"]
+      },
+      {
+        "antwort": "Blériot",
+        "aliase": ["Louis Blériot", "Bleriot"]
+      },
+      {
+        "antwort": "Bloch",
+        "aliase": ["Felix Bloch"]
+      },
+      {
+        "antwort": "Bonpland",
+        "aliase": ["Aimé Bonpland"]
+      },
+      {
+        "antwort": "Boveri",
+        "aliase": ["Theodor Boveri"]
+      },
+      {
+        "antwort": "Brattain",
+        "aliase": ["Walter Brattain"]
+      },
+      {
+        "antwort": "Broglie",
+        "aliase": ["Louis de Broglie", "de Broglie"]
+      },
+      {
+        "antwort": "Bruno",
+        "aliase": ["Giordano Bruno"]
+      },
+      {
+        "antwort": "Buchner",
+        "aliase": ["Eduard Buchner"]
+      },
+      {
+        "antwort": "Burnell",
+        "aliase": ["Jocelyn Bell Burnell"]
+      },
+      {
+        "antwort": "Butenandt",
+        "aliase": ["Adolf Butenandt"]
       }
     ]
   },
@@ -6003,7 +8738,7 @@
       },
       {
         "antwort": "Hertz",
-        "aliase": ["Heinrich Hertz"]
+        "aliase": ["Heinrich Hertz", "Gustav Hertz"]
       },
       {
         "antwort": "Hubble",
@@ -6091,23 +8826,83 @@
       },
       {
         "antwort": "Harrison",
-        "aliase": []
+        "aliase": ["John Harrison"]
       },
       {
         "antwort": "Huxley",
-        "aliase": []
+        "aliase": ["Thomas Henry Huxley"]
       },
       {
         "antwort": "Hess",
-        "aliase": []
+        "aliase": ["Victor Franz Hess"]
       },
       {
         "antwort": "Heinkel",
-        "aliase": []
+        "aliase": ["Ernst Heinkel"]
       },
       {
         "antwort": "Hargreaves",
+        "aliase": ["James Hargreaves"]
+      },
+      {
+        "antwort": "Hale",
+        "aliase": ["George Ellery Hale"]
+      },
+      {
+        "antwort": "Henle",
+        "aliase": ["Jakob Henle"]
+      },
+      {
+        "antwort": "Hevelius",
+        "aliase": ["Johannes Hevelius"]
+      },
+      {
+        "antwort": "Heyerdahl",
+        "aliase": ["Thor Heyerdahl"]
+      },
+      {
+        "antwort": "Hipparchos",
+        "aliase": ["Hipparch"]
+      },
+      {
+        "antwort": "Hofmann",
+        "aliase": ["August Wilhelm von Hofmann"]
+      },
+      {
+        "antwort": "Horch",
+        "aliase": ["August Horch"]
+      },
+      {
+        "antwort": "Hounsfield",
+        "aliase": ["Godfrey Hounsfield"]
+      },
+      {
+        "antwort": "Hunter",
+        "aliase": ["John Hunter"]
+      },
+      {
+        "antwort": "Hypatia",
         "aliase": []
+      },
+      {
+        "antwort": "Hedin",
+        "aliase": ["Sven Hedin"]
+      },
+      {
+        "antwort": "Hudson",
+        "aliase": ["Henry Hudson"]
+      },
+      {
+        "antwort": "Hahnemann",
+        "aliase": ["Samuel Hahnemann"]
+      },
+      {
+        "antwort": "Hausen",
+        "aliase": ["Harald zur Hausen"]
+      },
+      {
+        "antwort": "Hillary",
+        "aliase": ["Edmund Hillary"]
       }
     ]
   },
@@ -6226,27 +9021,67 @@
       },
       {
         "antwort": "Morgan",
-        "aliase": []
+        "aliase": ["Thomas Hunt Morgan"]
       },
       {
         "antwort": "Mandelbrot",
-        "aliase": []
+        "aliase": ["Benoît Mandelbrot"]
       },
       {
         "antwort": "Morley",
-        "aliase": []
+        "aliase": ["Edward Morley"]
       },
       {
         "antwort": "Möbius",
-        "aliase": []
+        "aliase": ["August Ferdinand Möbius"]
       },
       {
         "antwort": "Mullis",
-        "aliase": []
+        "aliase": ["Kary Mullis"]
       },
       {
         "antwort": "Moog",
-        "aliase": []
+        "aliase": ["Robert Moog"]
+      },
+      {
+        "antwort": "Magellan",
+        "aliase": ["Ferdinand Magellan"]
+      },
+      {
+        "antwort": "Mariotte",
+        "aliase": ["Edme Mariotte"]
+      },
+      {
+        "antwort": "Meyer",
+        "aliase": ["Lothar Meyer"]
+      },
+      {
+        "antwort": "Miller",
+        "aliase": ["Stanley Miller"]
+      },
+      {
+        "antwort": "Minkowski",
+        "aliase": ["Hermann Minkowski"]
+      },
+      {
+        "antwort": "Mead",
+        "aliase": ["Margaret Mead"]
+      },
+      {
+        "antwort": "Mechnikow",
+        "aliase": ["Ilja Mechnikow"]
+      },
+      {
+        "antwort": "Meyerhof",
+        "aliase": ["Otto Meyerhof"]
+      },
+      {
+        "antwort": "Mauchly",
+        "aliase": ["John Mauchly"]
+      },
+      {
+        "antwort": "Muybridge",
+        "aliase": ["Eadweard Muybridge"]
       }
     ]
   },
@@ -6317,7 +9152,7 @@
       },
       {
         "antwort": "Bami Goreng",
-        "aliase": []
+        "aliase": ["Bami"]
       },
       {
         "antwort": "Bratkartoffeln",
@@ -6377,7 +9212,47 @@
       },
       {
         "antwort": "Baozi",
+        "aliase": ["Bao", "Bao Bun"]
+      },
+      {
+        "antwort": "Babi Pangang",
         "aliase": []
+      },
+      {
+        "antwort": "Baked Beans",
+        "aliase": []
+      },
+      {
+        "antwort": "Bangers and Mash",
+        "aliase": []
+      },
+      {
+        "antwort": "Barbacoa",
+        "aliase": []
+      },
+      {
+        "antwort": "Bitterballen",
+        "aliase": []
+      },
+      {
+        "antwort": "Black Pudding",
+        "aliase": []
+      },
+      {
+        "antwort": "Buffalo Wings",
+        "aliase": []
+      },
+      {
+        "antwort": "Brandade",
+        "aliase": []
+      },
+      {
+        "antwort": "Bresaola",
+        "aliase": []
+      },
+      {
+        "antwort": "Bryndzové halušky",
+        "aliase": ["Bryndzove halusky"]
       }
     ]
   },
@@ -6404,7 +9279,7 @@
       },
       {
         "antwort": "Kebab",
-        "aliase": ["Döner Kebab"]
+        "aliase": ["Döner Kebab", "Kebap"]
       },
       {
         "antwort": "Kimchi",
@@ -6412,7 +9287,7 @@
       },
       {
         "antwort": "Königsberger Klopse",
-        "aliase": []
+        "aliase": ["Klopse"]
       },
       {
         "antwort": "Kartoffelpuffer",
@@ -6424,7 +9299,7 @@
       },
       {
         "antwort": "Kohlrouladen",
-        "aliase": ["Krautwickel"]
+        "aliase": ["Krautwickel", "Kohlroulade"]
       },
       {
         "antwort": "Kroketten",
@@ -6456,11 +9331,11 @@
       },
       {
         "antwort": "Knödel",
-        "aliase": ["Klöße"]
+        "aliase": ["Klöße", "Kartoffelknödel", "Kartoffelklöße"]
       },
       {
         "antwort": "Kung Pao",
-        "aliase": []
+        "aliase": ["Kung Pao Chicken", "Kung-Pao-Huhn"]
       },
       {
         "antwort": "Kleftiko",
@@ -6509,6 +9384,58 @@
       {
         "antwort": "Kasnocken",
         "aliase": []
+      },
+      {
+        "antwort": "Kedgeree",
+        "aliase": []
+      },
+      {
+        "antwort": "Kalbsbraten",
+        "aliase": []
+      },
+      {
+        "antwort": "Kalbshaxe",
+        "aliase": []
+      },
+      {
+        "antwort": "Kartoffelauflauf",
+        "aliase": []
+      },
+      {
+        "antwort": "Kotelett",
+        "aliase": []
+      },
+      {
+        "antwort": "Karpfen blau",
+        "aliase": []
+      },
+      {
+        "antwort": "Krautfleckerl",
+        "aliase": []
+      },
+      {
+        "antwort": "Käsesuppe",
+        "aliase": []
+      },
+      {
+        "antwort": "Katsudon",
+        "aliase": []
+      },
+      {
+        "antwort": "Koshari",
+        "aliase": ["Kushari"]
+      },
+      {
+        "antwort": "Kesselgulasch",
+        "aliase": []
+      },
+      {
+        "antwort": "Kartoffelgulasch",
+        "aliase": []
+      },
+      {
+        "antwort": "Krabbencocktail",
+        "aliase": []
       }
     ]
   },
@@ -6527,7 +9454,7 @@
     "antworten": [
       {
         "antwort": "Pizza",
-        "aliase": []
+        "aliase": ["Pizzen"]
       },
       {
         "antwort": "Paella",
@@ -6579,7 +9506,7 @@
       },
       {
         "antwort": "Pfannkuchen",
-        "aliase": ["Pancakes"]
+        "aliase": ["Pancakes", "Palatschinken", "Pfannekuchen"]
       },
       {
         "antwort": "Pommes frites",
@@ -6648,6 +9575,74 @@
       {
         "antwort": "Pizza Margherita",
         "aliase": []
+      },
+      {
+        "antwort": "Penne all'arrabbiata",
+        "aliase": ["Penne Arrabbiata"]
+      },
+      {
+        "antwort": "Pastrami",
+        "aliase": []
+      },
+      {
+        "antwort": "Palak Paneer",
+        "aliase": []
+      },
+      {
+        "antwort": "Pakora",
+        "aliase": ["Pakoras"]
+      },
+      {
+        "antwort": "Pasta e fagioli",
+        "aliase": []
+      },
+      {
+        "antwort": "Pinsa",
+        "aliase": []
+      },
+      {
+        "antwort": "Piadina",
+        "aliase": []
+      },
+      {
+        "antwort": "Pörkölt",
+        "aliase": []
+      },
+      {
+        "antwort": "Pasta alla Norma",
+        "aliase": []
+      },
+      {
+        "antwort": "Puchero",
+        "aliase": []
+      },
+      {
+        "antwort": "Pan con tomate",
+        "aliase": ["Pa amb tomàquet"]
+      },
+      {
+        "antwort": "Pimientos de Padrón",
+        "aliase": ["Pimientos de Padron"]
+      },
+      {
+        "antwort": "Patatas bravas",
+        "aliase": []
+      },
+      {
+        "antwort": "Pulpo a la gallega",
+        "aliase": ["Pulpo gallega"]
+      },
+      {
+        "antwort": "Poffertjes",
+        "aliase": []
+      },
+      {
+        "antwort": "Pad Kra Pao",
+        "aliase": ["Pad Krapow"]
+      },
+      {
+        "antwort": "Panang Curry",
+        "aliase": []
       }
     ]
   },
@@ -6666,7 +9661,7 @@
     "antworten": [
       {
         "antwort": "Sushi",
-        "aliase": []
+        "aliase": ["Sushi-Rolle"]
       },
       {
         "antwort": "Schnitzel",
@@ -6774,7 +9769,7 @@
       },
       {
         "antwort": "Sarma",
-        "aliase": []
+        "aliase": ["Sarmale"]
       },
       {
         "antwort": "Schweinebraten",
@@ -6794,6 +9789,90 @@
       },
       {
         "antwort": "Szegediner Gulasch",
+        "aliase": []
+      },
+      {
+        "antwort": "Saag Paneer",
+        "aliase": []
+      },
+      {
+        "antwort": "Spaghetti aglio e olio",
+        "aliase": []
+      },
+      {
+        "antwort": "Spaghetti alle vongole",
+        "aliase": []
+      },
+      {
+        "antwort": "Soba",
+        "aliase": ["Sobanudeln"]
+      },
+      {
+        "antwort": "Som Tam",
+        "aliase": []
+      },
+      {
+        "antwort": "Spinatknödel",
+        "aliase": []
+      },
+      {
+        "antwort": "Steak frites",
+        "aliase": []
+      },
+      {
+        "antwort": "Sloppy Joe",
+        "aliase": []
+      },
+      {
+        "antwort": "Shabu-Shabu",
+        "aliase": []
+      },
+      {
+        "antwort": "Schäufele",
+        "aliase": []
+      },
+      {
+        "antwort": "Shish Kebab",
+        "aliase": ["Schisch Kebab"]
+      },
+      {
+        "antwort": "Steak tartare",
+        "aliase": ["Steak Tatar"]
+      },
+      {
+        "antwort": "Sülze",
+        "aliase": []
+      },
+      {
+        "antwort": "Svíčková",
+        "aliase": ["Svickova"]
+      },
+      {
+        "antwort": "Stamppot",
+        "aliase": []
+      },
+      {
+        "antwort": "Scotch Egg",
+        "aliase": []
+      },
+      {
+        "antwort": "Steak and Kidney Pie",
+        "aliase": []
+      },
+      {
+        "antwort": "Salade niçoise",
+        "aliase": ["Salade nicoise"]
+      },
+      {
+        "antwort": "Sauerfleisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Speckknödel",
+        "aliase": []
+      },
+      {
+        "antwort": "Spiegelei",
         "aliase": []
       }
     ]
@@ -6889,7 +9968,7 @@
       },
       {
         "antwort": "Bleu de Bresse",
-        "aliase": []
+        "aliase": ["Bresse Bleu"]
       },
       {
         "antwort": "Brunost",
@@ -6897,7 +9976,7 @@
       },
       {
         "antwort": "Babybel",
-        "aliase": ["Mini Babybel"]
+        "aliase": ["Mini Babybel", "Baby Bel"]
       },
       {
         "antwort": "Bonbel",
@@ -6913,6 +9992,26 @@
       },
       {
         "antwort": "Bergader",
+        "aliase": []
+      },
+      {
+        "antwort": "Blauschimmelkäse",
+        "aliase": []
+      },
+      {
+        "antwort": "Büffelmozzarella",
+        "aliase": []
+      },
+      {
+        "antwort": "Brie de Melun",
+        "aliase": []
+      },
+      {
+        "antwort": "Beemster",
+        "aliase": []
+      },
+      {
+        "antwort": "Boerenkaas",
         "aliase": []
       }
     ]
@@ -6932,11 +10031,11 @@
     "antworten": [
       {
         "antwort": "Camembert",
-        "aliase": []
+        "aliase": ["Camembertkäse"]
       },
       {
         "antwort": "Cheddar",
-        "aliase": []
+        "aliase": ["Cheddarkäse"]
       },
       {
         "antwort": "Comté",
@@ -6968,7 +10067,7 @@
       },
       {
         "antwort": "Cottage Cheese",
-        "aliase": []
+        "aliase": ["Cottage"]
       },
       {
         "antwort": "Coulommiers",
@@ -6992,7 +10091,7 @@
       },
       {
         "antwort": "Cheshire",
-        "aliase": []
+        "aliase": ["Chester", "Chesterkäse"]
       },
       {
         "antwort": "Cambozola",
@@ -7041,6 +10140,30 @@
       {
         "antwort": "Chavroux",
         "aliase": []
+      },
+      {
+        "antwort": "Canestrato",
+        "aliase": []
+      },
+      {
+        "antwort": "Caprino",
+        "aliase": []
+      },
+      {
+        "antwort": "Chimay",
+        "aliase": []
+      },
+      {
+        "antwort": "Charolais",
+        "aliase": []
+      },
+      {
+        "antwort": "Cotswold",
+        "aliase": []
+      },
+      {
+        "antwort": "Cream Cheese",
+        "aliase": []
       }
     ]
   },
@@ -7067,7 +10190,7 @@
       },
       {
         "antwort": "Munster",
-        "aliase": ["Münsterkäse"]
+        "aliase": ["Münsterkäse", "Muenster", "Munster-Géromé"]
       },
       {
         "antwort": "Mascarpone",
@@ -7075,7 +10198,7 @@
       },
       {
         "antwort": "Maasdamer",
-        "aliase": []
+        "aliase": ["Maasdam"]
       },
       {
         "antwort": "Mimolette",
@@ -7107,7 +10230,7 @@
       },
       {
         "antwort": "Mainzer Käse",
-        "aliase": []
+        "aliase": ["Mainzer Handkäse"]
       },
       {
         "antwort": "Milbenkäse",
@@ -7115,7 +10238,7 @@
       },
       {
         "antwort": "Myzithra",
-        "aliase": []
+        "aliase": ["Mizithra"]
       },
       {
         "antwort": "Mutschli",
@@ -7136,6 +10259,14 @@
       {
         "antwort": "Maribo",
         "aliase": []
+      },
+      {
+        "antwort": "Monte Veronese",
+        "aliase": []
+      },
+      {
+        "antwort": "Murazzano",
+        "aliase": []
       }
     ]
   },
@@ -7154,7 +10285,7 @@
     "antworten": [
       {
         "antwort": "Mojito",
-        "aliase": []
+        "aliase": ["Mohito"]
       },
       {
         "antwort": "Margarita",
@@ -7166,7 +10297,7 @@
       },
       {
         "antwort": "Manhattan",
-        "aliase": []
+        "aliase": ["Perfect Manhattan"]
       },
       {
         "antwort": "Mai Tai",
@@ -7174,7 +10305,7 @@
       },
       {
         "antwort": "Moscow Mule",
-        "aliase": []
+        "aliase": ["Moskau Mule"]
       },
       {
         "antwort": "Mimosa",
@@ -7223,6 +10354,22 @@
       {
         "antwort": "Mexican Mule",
         "aliase": []
+      },
+      {
+        "antwort": "Metropolitan",
+        "aliase": []
+      },
+      {
+        "antwort": "Milk Punch",
+        "aliase": []
+      },
+      {
+        "antwort": "Monte Carlo",
+        "aliase": []
+      },
+      {
+        "antwort": "Morning Glory Fizz",
+        "aliase": []
       }
     ]
   },
@@ -7241,7 +10388,7 @@
     "antworten": [
       {
         "antwort": "Sex on the Beach",
-        "aliase": []
+        "aliase": ["Sex on Beach"]
       },
       {
         "antwort": "Sidecar",
@@ -7261,7 +10408,7 @@
       },
       {
         "antwort": "Swimming Pool",
-        "aliase": []
+        "aliase": ["Swimmingpool"]
       },
       {
         "antwort": "Sea Breeze",
@@ -7305,7 +10452,7 @@
       },
       {
         "antwort": "Spritz",
-        "aliase": []
+        "aliase": ["Aperol Spritz", "Campari Spritz"]
       },
       {
         "antwort": "Strawberry Daiquiri",
@@ -7317,6 +10464,22 @@
       },
       {
         "antwort": "Snowball",
+        "aliase": []
+      },
+      {
+        "antwort": "Sangrita",
+        "aliase": []
+      },
+      {
+        "antwort": "Strawberry Margarita",
+        "aliase": []
+      },
+      {
+        "antwort": "Shirley Temple",
+        "aliase": []
+      },
+      {
+        "antwort": "Screaming Orgasm",
         "aliase": []
       }
     ]
@@ -7336,7 +10499,7 @@
     "antworten": [
       {
         "antwort": "Beagle",
-        "aliase": []
+        "aliase": ["Beagles"]
       },
       {
         "antwort": "Boxer",
@@ -7348,7 +10511,7 @@
       },
       {
         "antwort": "Berner Sennenhund",
-        "aliase": []
+        "aliase": ["Berner"]
       },
       {
         "antwort": "Border Collie",
@@ -7356,7 +10519,12 @@
       },
       {
         "antwort": "Bulldogge",
-        "aliase": ["Englische Bulldogge", "Bulldog"]
+        "aliase": [
+          "Englische Bulldogge",
+          "Bulldog",
+          "Französische Bulldogge",
+          "Amerikanische Bulldogge"
+        ]
       },
       {
         "antwort": "Basset",
@@ -7396,7 +10564,7 @@
       },
       {
         "antwort": "Barsoi",
-        "aliase": []
+        "aliase": ["Borzoi"]
       },
       {
         "antwort": "Bearded Collie",
@@ -7453,6 +10621,38 @@
       {
         "antwort": "Boerboel",
         "aliase": []
+      },
+      {
+        "antwort": "Barbet",
+        "aliase": []
+      },
+      {
+        "antwort": "Berger Blanc Suisse",
+        "aliase": []
+      },
+      {
+        "antwort": "Berger des Pyrénées",
+        "aliase": ["Berger des Pyrenees"]
+      },
+      {
+        "antwort": "Bracke",
+        "aliase": []
+      },
+      {
+        "antwort": "Brandlbracke",
+        "aliase": []
+      },
+      {
+        "antwort": "Broholmer",
+        "aliase": []
+      },
+      {
+        "antwort": "Biewer Terrier",
+        "aliase": ["Biewer Yorkshire Terrier"]
+      },
+      {
+        "antwort": "Bracco Italiano",
+        "aliase": []
       }
     ]
   },
@@ -7479,11 +10679,11 @@
       },
       {
         "antwort": "Pekinese",
-        "aliase": []
+        "aliase": ["Pekingese"]
       },
       {
         "antwort": "Pointer",
-        "aliase": []
+        "aliase": ["English Pointer"]
       },
       {
         "antwort": "Papillon",
@@ -7519,7 +10719,7 @@
       },
       {
         "antwort": "Pitbull",
-        "aliase": ["Pit Bull Terrier", "American Pit Bull Terrier"]
+        "aliase": ["Pit Bull Terrier", "American Pit Bull Terrier", "Pitbullterrier"]
       },
       {
         "antwort": "Petit Basset Griffon Vendéen",
@@ -7552,6 +10752,34 @@
       {
         "antwort": "Pembroke Welsh Corgi",
         "aliase": []
+      },
+      {
+        "antwort": "Peruanischer Nackthund",
+        "aliase": []
+      },
+      {
+        "antwort": "Petit Brabançon",
+        "aliase": ["Petit Brabancon"]
+      },
+      {
+        "antwort": "Phalène",
+        "aliase": ["Phalene"]
+      },
+      {
+        "antwort": "Podengo Português",
+        "aliase": ["Podengo"]
+      },
+      {
+        "antwort": "Polnischer Windhund",
+        "aliase": []
+      },
+      {
+        "antwort": "Pudelpointer",
+        "aliase": []
+      },
+      {
+        "antwort": "Pyrenäen-Mastiff",
+        "aliase": ["Pyrenäenmastiff"]
       }
     ]
   },
@@ -7582,7 +10810,7 @@
       },
       {
         "antwort": "Samojede",
-        "aliase": []
+        "aliase": ["Samojeden"]
       },
       {
         "antwort": "Shih Tzu",
@@ -7594,11 +10822,11 @@
       },
       {
         "antwort": "Siberian Husky",
-        "aliase": []
+        "aliase": ["Sibirischer Husky"]
       },
       {
         "antwort": "Springer Spaniel",
-        "aliase": ["English Springer Spaniel"]
+        "aliase": ["English Springer Spaniel", "Springer"]
       },
       {
         "antwort": "Saluki",
@@ -7618,7 +10846,7 @@
       },
       {
         "antwort": "Setter",
-        "aliase": ["Irish Setter", "English Setter"]
+        "aliase": ["Irish Setter", "English Setter", "Gordon Setter"]
       },
       {
         "antwort": "Staffordshire Terrier",
@@ -7670,10 +10898,38 @@
       },
       {
         "antwort": "Schweizer Sennenhund",
-        "aliase": []
+        "aliase": ["Sennenhund"]
       },
       {
         "antwort": "Silky Terrier",
+        "aliase": []
+      },
+      {
+        "antwort": "Shikoku",
+        "aliase": []
+      },
+      {
+        "antwort": "Slowakischer Tschuvatsch",
+        "aliase": []
+      },
+      {
+        "antwort": "Spanischer Wasserhund",
+        "aliase": []
+      },
+      {
+        "antwort": "Spanischer Windhund",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwarzer Russischer Terrier",
+        "aliase": []
+      },
+      {
+        "antwort": "Steirische Rauhhaarbracke",
+        "aliase": []
+      },
+      {
+        "antwort": "Sarplaninac",
         "aliase": []
       }
     ]
@@ -7693,7 +10949,7 @@
     "antworten": [
       {
         "antwort": "Buchfink",
-        "aliase": []
+        "aliase": ["Buchfinken"]
       },
       {
         "antwort": "Blaumeise",
@@ -7701,7 +10957,7 @@
       },
       {
         "antwort": "Bussard",
-        "aliase": []
+        "aliase": ["Bussarde"]
       },
       {
         "antwort": "Bachstelze",
@@ -7717,7 +10973,7 @@
       },
       {
         "antwort": "Blässhuhn",
-        "aliase": ["Blässralle"]
+        "aliase": ["Blässralle", "Blesshuhn"]
       },
       {
         "antwort": "Bergfink",
@@ -7826,6 +11082,62 @@
       {
         "antwort": "Blauhäher",
         "aliase": []
+      },
+      {
+        "antwort": "Bartkauz",
+        "aliase": []
+      },
+      {
+        "antwort": "Brachpieper",
+        "aliase": []
+      },
+      {
+        "antwort": "Bruchwasserläufer",
+        "aliase": []
+      },
+      {
+        "antwort": "Blutspecht",
+        "aliase": []
+      },
+      {
+        "antwort": "Bindenkreuzschnabel",
+        "aliase": []
+      },
+      {
+        "antwort": "Bienenelfe",
+        "aliase": []
+      },
+      {
+        "antwort": "Brauner Sichler",
+        "aliase": []
+      },
+      {
+        "antwort": "Brillenvogel",
+        "aliase": []
+      },
+      {
+        "antwort": "Blaustirnamazone",
+        "aliase": []
+      },
+      {
+        "antwort": "Bülbül",
+        "aliase": []
+      },
+      {
+        "antwort": "Buschhuhn",
+        "aliase": []
+      },
+      {
+        "antwort": "Baltimoretrupial",
+        "aliase": []
+      },
+      {
+        "antwort": "Bergstelze",
+        "aliase": []
+      },
+      {
+        "antwort": "Brillengrasmücke",
+        "aliase": []
       }
     ]
   },
@@ -7848,15 +11160,15 @@
       },
       {
         "antwort": "Kuckuck",
-        "aliase": []
+        "aliase": ["Kuckucke"]
       },
       {
         "antwort": "Krähe",
-        "aliase": []
+        "aliase": ["Krähen"]
       },
       {
         "antwort": "Kranich",
-        "aliase": []
+        "aliase": ["Kraniche"]
       },
       {
         "antwort": "Kormoran",
@@ -7977,6 +11289,62 @@
       {
         "antwort": "Krabbentaucher",
         "aliase": []
+      },
+      {
+        "antwort": "Kanadakranich",
+        "aliase": []
+      },
+      {
+        "antwort": "Kappensäger",
+        "aliase": []
+      },
+      {
+        "antwort": "Kiebitzregenpfeifer",
+        "aliase": []
+      },
+      {
+        "antwort": "Klappergrasmücke",
+        "aliase": []
+      },
+      {
+        "antwort": "Knutt",
+        "aliase": []
+      },
+      {
+        "antwort": "Kolbenente",
+        "aliase": []
+      },
+      {
+        "antwort": "Kragenente",
+        "aliase": []
+      },
+      {
+        "antwort": "Kampfadler",
+        "aliase": []
+      },
+      {
+        "antwort": "Kappengeier",
+        "aliase": []
+      },
+      {
+        "antwort": "Kronenadler",
+        "aliase": []
+      },
+      {
+        "antwort": "Königsgeier",
+        "aliase": []
+      },
+      {
+        "antwort": "Kahnschnabel",
+        "aliase": []
+      },
+      {
+        "antwort": "Kiefernkreuzschnabel",
+        "aliase": []
+      },
+      {
+        "antwort": "Kleines Sumpfhuhn",
+        "aliase": []
       }
     ]
   },
@@ -7995,19 +11363,19 @@
     "antworten": [
       {
         "antwort": "Spatz",
-        "aliase": ["Sperling"]
+        "aliase": ["Sperling", "Spatzen"]
       },
       {
         "antwort": "Star",
-        "aliase": []
+        "aliase": ["Stare"]
       },
       {
         "antwort": "Storch",
-        "aliase": []
+        "aliase": ["Störche"]
       },
       {
         "antwort": "Schwan",
-        "aliase": []
+        "aliase": ["Schwäne"]
       },
       {
         "antwort": "Specht",
@@ -8019,7 +11387,7 @@
       },
       {
         "antwort": "Schwalbe",
-        "aliase": []
+        "aliase": ["Schwalben"]
       },
       {
         "antwort": "Seeadler",
@@ -8031,7 +11399,7 @@
       },
       {
         "antwort": "Schneeeule",
-        "aliase": []
+        "aliase": ["Schnee-Eule"]
       },
       {
         "antwort": "Steinadler",
@@ -8160,6 +11528,82 @@
       {
         "antwort": "Sperlingskauz",
         "aliase": []
+      },
+      {
+        "antwort": "Schwarzhalstaucher",
+        "aliase": []
+      },
+      {
+        "antwort": "Seggenrohrsänger",
+        "aliase": []
+      },
+      {
+        "antwort": "Singschwan",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwarzkopfmöwe",
+        "aliase": []
+      },
+      {
+        "antwort": "Schlangenadler",
+        "aliase": []
+      },
+      {
+        "antwort": "Sichelstrandläufer",
+        "aliase": []
+      },
+      {
+        "antwort": "Sichler",
+        "aliase": []
+      },
+      {
+        "antwort": "Sperbergrasmücke",
+        "aliase": []
+      },
+      {
+        "antwort": "Sprosser",
+        "aliase": []
+      },
+      {
+        "antwort": "Steinhuhn",
+        "aliase": []
+      },
+      {
+        "antwort": "Sterntaucher",
+        "aliase": []
+      },
+      {
+        "antwort": "Strandpieper",
+        "aliase": []
+      },
+      {
+        "antwort": "Sumpfohreule",
+        "aliase": []
+      },
+      {
+        "antwort": "Sturmschwalbe",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwarzschwan",
+        "aliase": []
+      },
+      {
+        "antwort": "Schneegans",
+        "aliase": []
+      },
+      {
+        "antwort": "Seeregenpfeifer",
+        "aliase": []
+      },
+      {
+        "antwort": "Scharlachsichler",
+        "aliase": []
+      },
+      {
+        "antwort": "Schuhschnabel",
+        "aliase": []
       }
     ]
   },
@@ -8178,15 +11622,15 @@
     "antworten": [
       {
         "antwort": "Birke",
-        "aliase": []
+        "aliase": ["Birken"]
       },
       {
         "antwort": "Buche",
-        "aliase": []
+        "aliase": ["Buchen"]
       },
       {
         "antwort": "Birnbaum",
-        "aliase": ["Birne"]
+        "aliase": ["Birne", "Birnenbaum"]
       },
       {
         "antwort": "Bergahorn",
@@ -8263,6 +11707,38 @@
       {
         "antwort": "Bluthasel",
         "aliase": []
+      },
+      {
+        "antwort": "Bananenbaum",
+        "aliase": []
+      },
+      {
+        "antwort": "Bitterorange",
+        "aliase": []
+      },
+      {
+        "antwort": "Blasenbaum",
+        "aliase": []
+      },
+      {
+        "antwort": "Bitternuss",
+        "aliase": []
+      },
+      {
+        "antwort": "Bergföhre",
+        "aliase": []
+      },
+      {
+        "antwort": "Balsabaum",
+        "aliase": []
+      },
+      {
+        "antwort": "Blumenesche",
+        "aliase": []
+      },
+      {
+        "antwort": "Baumfarn",
+        "aliase": []
       }
     ]
   },
@@ -8281,11 +11757,11 @@
     "antworten": [
       {
         "antwort": "Kiefer",
-        "aliase": []
+        "aliase": ["Kiefern"]
       },
       {
         "antwort": "Kastanie",
-        "aliase": []
+        "aliase": ["Kastanien", "Kastanienbaum"]
       },
       {
         "antwort": "Kirschbaum",
@@ -8370,6 +11846,50 @@
       {
         "antwort": "Kuchenbaum",
         "aliase": []
+      },
+      {
+        "antwort": "Korkenzieherweide",
+        "aliase": []
+      },
+      {
+        "antwort": "Kugelahorn",
+        "aliase": []
+      },
+      {
+        "antwort": "Kugelakazie",
+        "aliase": []
+      },
+      {
+        "antwort": "Kopfweide",
+        "aliase": []
+      },
+      {
+        "antwort": "Korkbaum",
+        "aliase": []
+      },
+      {
+        "antwort": "Kaffeebaum",
+        "aliase": []
+      },
+      {
+        "antwort": "Kanadische Hemlocktanne",
+        "aliase": []
+      },
+      {
+        "antwort": "Königspalme",
+        "aliase": []
+      },
+      {
+        "antwort": "Kaurifichte",
+        "aliase": []
+      },
+      {
+        "antwort": "Krummholzkiefer",
+        "aliase": []
+      },
+      {
+        "antwort": "Kaiserbaum",
+        "aliase": []
       }
     ]
   },
@@ -8388,19 +11908,19 @@
     "antworten": [
       {
         "antwort": "Eiche",
-        "aliase": []
+        "aliase": ["Eichen", "Eichenbaum"]
       },
       {
         "antwort": "Esche",
-        "aliase": []
+        "aliase": ["Eschen"]
       },
       {
         "antwort": "Eibe",
-        "aliase": []
+        "aliase": ["Eiben"]
       },
       {
         "antwort": "Erle",
-        "aliase": []
+        "aliase": ["Erlen"]
       },
       {
         "antwort": "Eberesche",
@@ -8412,11 +11932,11 @@
       },
       {
         "antwort": "Eukalyptus",
-        "aliase": []
+        "aliase": ["Eukalyptusbaum"]
       },
       {
         "antwort": "Elsbeere",
-        "aliase": []
+        "aliase": ["Elsbeerbaum"]
       },
       {
         "antwort": "Ebenholzbaum",
@@ -8456,6 +11976,22 @@
       },
       {
         "antwort": "Espe",
+        "aliase": []
+      },
+      {
+        "antwort": "Echte Feige",
+        "aliase": []
+      },
+      {
+        "antwort": "Europäische Lärche",
+        "aliase": []
+      },
+      {
+        "antwort": "Europäischer Zürgelbaum",
+        "aliase": []
+      },
+      {
+        "antwort": "Echte Mehlbeere",
         "aliase": []
       }
     ]
@@ -8571,11 +12107,11 @@
       },
       {
         "antwort": "Boateng",
-        "aliase": []
+        "aliase": ["Jérôme Boateng", "Kevin-Prince Boateng"]
       },
       {
         "antwort": "Bergkamp",
-        "aliase": []
+        "aliase": ["Dennis Bergkamp"]
       },
       {
         "antwort": "Bjørndalen",
@@ -8583,7 +12119,75 @@
       },
       {
         "antwort": "Berger",
-        "aliase": []
+        "aliase": ["Gerhard Berger"]
+      },
+      {
+        "antwort": "Bierhoff",
+        "aliase": ["Oliver Bierhoff"]
+      },
+      {
+        "antwort": "Baumann",
+        "aliase": ["Dieter Baumann"]
+      },
+      {
+        "antwort": "Behle",
+        "aliase": ["Jochen Behle"]
+      },
+      {
+        "antwort": "Biedermann",
+        "aliase": ["Paul Biedermann"]
+      },
+      {
+        "antwort": "Barrichello",
+        "aliase": ["Rubens Barrichello"]
+      },
+      {
+        "antwort": "Bottas",
+        "aliase": ["Valtteri Bottas"]
+      },
+      {
+        "antwort": "Brabham",
+        "aliase": ["Jack Brabham"]
+      },
+      {
+        "antwort": "Bobic",
+        "aliase": ["Fredi Bobic"]
+      },
+      {
+        "antwort": "Bonds",
+        "aliase": ["Barry Bonds"]
+      },
+      {
+        "antwort": "Best",
+        "aliase": ["George Best"]
+      },
+      {
+        "antwort": "Banks",
+        "aliase": ["Gordon Banks"]
+      },
+      {
+        "antwort": "Basler",
+        "aliase": ["Mario Basler"]
+      },
+      {
+        "antwort": "Babbel",
+        "aliase": ["Markus Babbel"]
+      },
+      {
+        "antwort": "Bradl",
+        "aliase": ["Stefan Bradl"]
+      },
+      {
+        "antwort": "Busemann",
+        "aliase": ["Frank Busemann"]
+      },
+      {
+        "antwort": "Bonucci",
+        "aliase": ["Leonardo Bonucci"]
+      },
+      {
+        "antwort": "Brandt",
+        "aliase": ["Julian Brandt"]
       }
     ]
   },
@@ -8702,15 +12306,15 @@
       },
       {
         "antwort": "McGregor",
-        "aliase": []
+        "aliase": ["Conor McGregor"]
       },
       {
         "antwort": "Márquez",
-        "aliase": ["Marquez"]
+        "aliase": ["Marquez", "Marc Márquez"]
       },
       {
         "antwort": "Mané",
-        "aliase": ["Mane"]
+        "aliase": ["Mane", "Sadio Mané"]
       },
       {
         "antwort": "Mayer",
@@ -8718,7 +12322,47 @@
       },
       {
         "antwort": "Miller",
+        "aliase": ["Bode Miller"]
+      },
+      {
+        "antwort": "Mennea",
+        "aliase": ["Pietro Mennea"]
+      },
+      {
+        "antwort": "Moser-Pröll",
+        "aliase": ["Annemarie Moser-Pröll"]
+      },
+      {
+        "antwort": "Medwedew",
+        "aliase": ["Daniil Medwedew", "Medvedev"]
+      },
+      {
+        "antwort": "Mittermaier",
+        "aliase": ["Rosi Mittermaier"]
+      },
+      {
+        "antwort": "Meyfarth",
+        "aliase": ["Ulrike Meyfarth"]
+      },
+      {
+        "antwort": "Möller",
+        "aliase": ["Andreas Möller"]
+      },
+      {
+        "antwort": "Massa",
+        "aliase": ["Felipe Massa"]
+      },
+      {
+        "antwort": "Moss",
+        "aliase": ["Stirling Moss"]
+      },
+      {
+        "antwort": "Marta",
         "aliase": []
+      },
+      {
+        "antwort": "Mauresmo",
+        "aliase": ["Amélie Mauresmo"]
       }
     ]
   },
@@ -8837,23 +12481,71 @@
       },
       {
         "antwort": "Sané",
-        "aliase": ["Sane"]
+        "aliase": ["Sane", "Leroy Sané"]
       },
       {
         "antwort": "Spieth",
-        "aliase": []
+        "aliase": ["Jordan Spieth"]
       },
       {
         "antwort": "Schewtschenko",
-        "aliase": []
+        "aliase": ["Andrij Schewtschenko", "Shevchenko"]
       },
       {
         "antwort": "Stoch",
-        "aliase": []
+        "aliase": ["Kamil Stoch"]
       },
       {
         "antwort": "Swiatek",
-        "aliase": ["Świątek"]
+        "aliase": ["Świątek", "Iga Swiatek"]
+      },
+      {
+        "antwort": "Schmitt",
+        "aliase": ["Martin Schmitt"]
+      },
+      {
+        "antwort": "Seizinger",
+        "aliase": ["Katja Seizinger"]
+      },
+      {
+        "antwort": "Sotomayor",
+        "aliase": ["Javier Sotomayor"]
+      },
+      {
+        "antwort": "Sterling",
+        "aliase": ["Raheem Sterling"]
+      },
+      {
+        "antwort": "Shearer",
+        "aliase": ["Alan Shearer"]
+      },
+      {
+        "antwort": "Sneijder",
+        "aliase": ["Wesley Sneijder"]
+      },
+      {
+        "antwort": "Simeone",
+        "aliase": ["Diego Simeone"]
+      },
+      {
+        "antwort": "Schuster",
+        "aliase": ["Bernd Schuster"]
+      },
+      {
+        "antwort": "Stielike",
+        "aliase": ["Uli Stielike"]
+      },
+      {
+        "antwort": "Scholl",
+        "aliase": ["Mehmet Scholl"]
+      },
+      {
+        "antwort": "Seaman",
+        "aliase": ["David Seaman"]
+      },
+      {
+        "antwort": "Sainz",
+        "aliase": ["Carlos Sainz"]
       }
     ]
   },
@@ -8885,7 +12577,7 @@
       },
       {
         "antwort": "Levi's",
-        "aliase": []
+        "aliase": ["Levi Strauss"]
       },
       {
         "antwort": "Lufthansa",
@@ -8985,6 +12677,74 @@
       },
       {
         "antwort": "Lotto",
+        "aliase": []
+      },
+      {
+        "antwort": "Lambertz",
+        "aliase": []
+      },
+      {
+        "antwort": "Leerdammer",
+        "aliase": []
+      },
+      {
+        "antwort": "Liqui Moly",
+        "aliase": []
+      },
+      {
+        "antwort": "Loewe",
+        "aliase": []
+      },
+      {
+        "antwort": "Lurpak",
+        "aliase": []
+      },
+      {
+        "antwort": "Lavera",
+        "aliase": []
+      },
+      {
+        "antwort": "Lucky Strike",
+        "aliase": []
+      },
+      {
+        "antwort": "Linde",
+        "aliase": []
+      },
+      {
+        "antwort": "Lindor",
+        "aliase": []
+      },
+      {
+        "antwort": "Leitz",
+        "aliase": []
+      },
+      {
+        "antwort": "LinkedIn",
+        "aliase": []
+      },
+      {
+        "antwort": "Lacalut",
+        "aliase": []
+      },
+      {
+        "antwort": "Loacker",
+        "aliase": []
+      },
+      {
+        "antwort": "Lowa",
+        "aliase": []
+      },
+      {
+        "antwort": "Lancôme",
+        "aliase": ["Lancome"]
+      },
+      {
+        "antwort": "Lascana",
+        "aliase": []
+      },
+      {
+        "antwort": "La Roche-Posay",
         "aliase": []
       }
     ]
@@ -9090,6 +12850,38 @@
       {
         "antwort": "Neutrogena",
         "aliase": []
+      },
+      {
+        "antwort": "Nicorette",
+        "aliase": []
+      },
+      {
+        "antwort": "Neff",
+        "aliase": []
+      },
+      {
+        "antwort": "Niederegger",
+        "aliase": []
+      },
+      {
+        "antwort": "Nudossi",
+        "aliase": []
+      },
+      {
+        "antwort": "New Era",
+        "aliase": []
+      },
+      {
+        "antwort": "New Yorker",
+        "aliase": []
+      },
+      {
+        "antwort": "Nanu-Nana",
+        "aliase": []
+      },
+      {
+        "antwort": "Nobilia",
+        "aliase": []
       }
     ]
   },
@@ -9132,7 +12924,7 @@
       },
       {
         "antwort": "Alpha Centauri",
-        "aliase": []
+        "aliase": ["Alpha Centauri A", "Alpha Cen"]
       },
       {
         "antwort": "Ariel",
@@ -9180,7 +12972,7 @@
       },
       {
         "antwort": "Alkor",
-        "aliase": []
+        "aliase": ["Alcor"]
       },
       {
         "antwort": "Albireo",
@@ -9216,6 +13008,90 @@
       },
       {
         "antwort": "Alderamin",
+        "aliase": []
+      },
+      {
+        "antwort": "Adhara",
+        "aliase": []
+      },
+      {
+        "antwort": "Alnitak",
+        "aliase": []
+      },
+      {
+        "antwort": "Algieba",
+        "aliase": []
+      },
+      {
+        "antwort": "Algenib",
+        "aliase": []
+      },
+      {
+        "antwort": "Almach",
+        "aliase": []
+      },
+      {
+        "antwort": "Alhena",
+        "aliase": []
+      },
+      {
+        "antwort": "Ankaa",
+        "aliase": []
+      },
+      {
+        "antwort": "Atria",
+        "aliase": []
+      },
+      {
+        "antwort": "Avior",
+        "aliase": []
+      },
+      {
+        "antwort": "Alcyone",
+        "aliase": []
+      },
+      {
+        "antwort": "Asterope",
+        "aliase": []
+      },
+      {
+        "antwort": "Ascella",
+        "aliase": []
+      },
+      {
+        "antwort": "Arneb",
+        "aliase": []
+      },
+      {
+        "antwort": "Aludra",
+        "aliase": []
+      },
+      {
+        "antwort": "Amor",
+        "aliase": []
+      },
+      {
+        "antwort": "Achilles",
+        "aliase": []
+      },
+      {
+        "antwort": "Albiorix",
+        "aliase": []
+      },
+      {
+        "antwort": "Aegaeon",
+        "aliase": []
+      },
+      {
+        "antwort": "Aitne",
+        "aliase": []
+      },
+      {
+        "antwort": "Aoede",
+        "aliase": []
+      },
+      {
+        "antwort": "Arche",
         "aliase": []
       }
     ]
@@ -9255,7 +13131,7 @@
       },
       {
         "antwort": "Pfau",
-        "aliase": []
+        "aliase": ["Pavo"]
       },
       {
         "antwort": "Pfeil",
@@ -9328,6 +13204,62 @@
       {
         "antwort": "Pherkad",
         "aliase": []
+      },
+      {
+        "antwort": "Perdita",
+        "aliase": []
+      },
+      {
+        "antwort": "Portia",
+        "aliase": []
+      },
+      {
+        "antwort": "Prospero",
+        "aliase": []
+      },
+      {
+        "antwort": "Pleione",
+        "aliase": []
+      },
+      {
+        "antwort": "Phecda",
+        "aliase": ["Phad"]
+      },
+      {
+        "antwort": "Peacock",
+        "aliase": []
+      },
+      {
+        "antwort": "Phaethon",
+        "aliase": []
+      },
+      {
+        "antwort": "Pallene",
+        "aliase": []
+      },
+      {
+        "antwort": "Polydeuces",
+        "aliase": []
+      },
+      {
+        "antwort": "Psamathe",
+        "aliase": []
+      },
+      {
+        "antwort": "Praxidike",
+        "aliase": []
+      },
+      {
+        "antwort": "Pistolenstern",
+        "aliase": []
+      },
+      {
+        "antwort": "Pferdekopfnebel",
+        "aliase": []
+      },
+      {
+        "antwort": "Pelikannebel",
+        "aliase": []
       }
     ]
   },
@@ -9346,7 +13278,7 @@
     "antworten": [
       {
         "antwort": "Sonne",
-        "aliase": []
+        "aliase": ["Sol"]
       },
       {
         "antwort": "Saturn",
@@ -9366,7 +13298,7 @@
       },
       {
         "antwort": "Skorpion",
-        "aliase": []
+        "aliase": ["Scorpius"]
       },
       {
         "antwort": "Schwan",
@@ -9382,7 +13314,7 @@
       },
       {
         "antwort": "Schütze",
-        "aliase": []
+        "aliase": ["Sagittarius"]
       },
       {
         "antwort": "Sextant",
@@ -9451,6 +13383,78 @@
       {
         "antwort": "Setebos",
         "aliase": []
+      },
+      {
+        "antwort": "Schiffskompass",
+        "aliase": []
+      },
+      {
+        "antwort": "Sombrerogalaxie",
+        "aliase": []
+      },
+      {
+        "antwort": "Siebengestirn",
+        "aliase": []
+      },
+      {
+        "antwort": "Scheat",
+        "aliase": []
+      },
+      {
+        "antwort": "Schedar",
+        "aliase": []
+      },
+      {
+        "antwort": "Sadalmelik",
+        "aliase": []
+      },
+      {
+        "antwort": "Sadalsuud",
+        "aliase": []
+      },
+      {
+        "antwort": "Sabik",
+        "aliase": []
+      },
+      {
+        "antwort": "Suhail",
+        "aliase": []
+      },
+      {
+        "antwort": "Sualocin",
+        "aliase": []
+      },
+      {
+        "antwort": "Skat",
+        "aliase": []
+      },
+      {
+        "antwort": "Segin",
+        "aliase": []
+      },
+      {
+        "antwort": "Sargas",
+        "aliase": []
+      },
+      {
+        "antwort": "Siarnaq",
+        "aliase": []
+      },
+      {
+        "antwort": "Skathi",
+        "aliase": []
+      },
+      {
+        "antwort": "Stephano",
+        "aliase": []
+      },
+      {
+        "antwort": "Swift-Tuttle",
+        "aliase": []
+      },
+      {
+        "antwort": "Shoemaker-Levy 9",
+        "aliase": ["Shoemaker-Levy"]
       }
     ]
   },
@@ -9477,7 +13481,7 @@
       },
       {
         "antwort": "Ajax",
-        "aliase": ["Aias"]
+        "aliase": ["Aias", "Aias der Große"]
       },
       {
         "antwort": "Andromeda",
@@ -9525,7 +13529,7 @@
       },
       {
         "antwort": "Aeneas",
-        "aliase": []
+        "aliase": ["Aineias"]
       },
       {
         "antwort": "Argus",
@@ -9589,6 +13593,94 @@
       },
       {
         "antwort": "Argonauten",
+        "aliase": ["Argonaut"]
+      },
+      {
+        "antwort": "Aietes",
+        "aliase": []
+      },
+      {
+        "antwort": "Aithra",
+        "aliase": []
+      },
+      {
+        "antwort": "Aiakos",
+        "aliase": []
+      },
+      {
+        "antwort": "Akrisios",
+        "aliase": []
+      },
+      {
+        "antwort": "Alkinoos",
+        "aliase": []
+      },
+      {
+        "antwort": "Alkyone",
+        "aliase": []
+      },
+      {
+        "antwort": "Amaltheia",
+        "aliase": []
+      },
+      {
+        "antwort": "Amphitrite",
+        "aliase": []
+      },
+      {
+        "antwort": "Anchises",
+        "aliase": []
+      },
+      {
+        "antwort": "Antaios",
+        "aliase": []
+      },
+      {
+        "antwort": "Antenor",
+        "aliase": []
+      },
+      {
+        "antwort": "Arethusa",
+        "aliase": []
+      },
+      {
+        "antwort": "Aristaios",
+        "aliase": []
+      },
+      {
+        "antwort": "Astyanax",
+        "aliase": []
+      },
+      {
+        "antwort": "Atropos",
+        "aliase": []
+      },
+      {
+        "antwort": "Augias",
+        "aliase": []
+      },
+      {
+        "antwort": "Autolykos",
+        "aliase": []
+      },
+      {
+        "antwort": "Aglaia",
+        "aliase": []
+      },
+      {
+        "antwort": "Ate",
+        "aliase": []
+      },
+      {
+        "antwort": "Asteria",
+        "aliase": []
+      },
+      {
+        "antwort": "Astraia",
+        "aliase": []
+      },
+      {
+        "antwort": "Athamas",
         "aliase": []
       }
     ]
@@ -9632,7 +13724,7 @@
       },
       {
         "antwort": "Hephaistos",
-        "aliase": ["Hephaestus"]
+        "aliase": ["Hephaestus", "Hephäst", "Hephaistus"]
       },
       {
         "antwort": "Hestia",
@@ -9648,11 +13740,11 @@
       },
       {
         "antwort": "Hydra",
-        "aliase": []
+        "aliase": ["Lernäische Hydra"]
       },
       {
         "antwort": "Hekate",
-        "aliase": []
+        "aliase": ["Hecate"]
       },
       {
         "antwort": "Hypnos",
@@ -9717,6 +13809,54 @@
       {
         "antwort": "Hekatoncheiren",
         "aliase": []
+      },
+      {
+        "antwort": "Harmonia",
+        "aliase": []
+      },
+      {
+        "antwort": "Helle",
+        "aliase": []
+      },
+      {
+        "antwort": "Hellen",
+        "aliase": []
+      },
+      {
+        "antwort": "Hesione",
+        "aliase": []
+      },
+      {
+        "antwort": "Hesperos",
+        "aliase": []
+      },
+      {
+        "antwort": "Hippodameia",
+        "aliase": []
+      },
+      {
+        "antwort": "Hyaden",
+        "aliase": []
+      },
+      {
+        "antwort": "Hymenaios",
+        "aliase": []
+      },
+      {
+        "antwort": "Hypermnestra",
+        "aliase": []
+      },
+      {
+        "antwort": "Hypsipyle",
+        "aliase": []
+      },
+      {
+        "antwort": "Hyllos",
+        "aliase": []
+      },
+      {
+        "antwort": "Horen",
+        "aliase": []
       }
     ]
   },
@@ -9739,7 +13879,7 @@
       },
       {
         "antwort": "Prometheus",
-        "aliase": []
+        "aliase": ["Prometeus"]
       },
       {
         "antwort": "Paris",
@@ -9787,7 +13927,7 @@
       },
       {
         "antwort": "Polyphem",
-        "aliase": ["Polyphemos"]
+        "aliase": ["Polyphemos", "Polyphemus"]
       },
       {
         "antwort": "Pygmalion",
@@ -9848,6 +13988,82 @@
       {
         "antwort": "Polyneikes",
         "aliase": []
+      },
+      {
+        "antwort": "Pallas",
+        "aliase": []
+      },
+      {
+        "antwort": "Palamedes",
+        "aliase": []
+      },
+      {
+        "antwort": "Peirithoos",
+        "aliase": ["Pirithous", "Peirithous"]
+      },
+      {
+        "antwort": "Pelias",
+        "aliase": []
+      },
+      {
+        "antwort": "Philemon",
+        "aliase": []
+      },
+      {
+        "antwort": "Phineus",
+        "aliase": []
+      },
+      {
+        "antwort": "Phoibe",
+        "aliase": []
+      },
+      {
+        "antwort": "Phrixos",
+        "aliase": []
+      },
+      {
+        "antwort": "Pleiaden",
+        "aliase": []
+      },
+      {
+        "antwort": "Plutos",
+        "aliase": []
+      },
+      {
+        "antwort": "Polydektes",
+        "aliase": []
+      },
+      {
+        "antwort": "Polyxena",
+        "aliase": []
+      },
+      {
+        "antwort": "Pontos",
+        "aliase": []
+      },
+      {
+        "antwort": "Prokne",
+        "aliase": []
+      },
+      {
+        "antwort": "Prokris",
+        "aliase": []
+      },
+      {
+        "antwort": "Pyrrhos",
+        "aliase": []
+      },
+      {
+        "antwort": "Philomela",
+        "aliase": []
+      },
+      {
+        "antwort": "Phobos",
+        "aliase": []
+      },
+      {
+        "antwort": "Peitho",
+        "aliase": []
       }
     ]
   },
@@ -9866,19 +14082,19 @@
     "antworten": [
       {
         "antwort": "Gänseblümchen",
-        "aliase": []
+        "aliase": ["Gänseblume"]
       },
       {
         "antwort": "Geranie",
-        "aliase": []
+        "aliase": ["Geranien"]
       },
       {
         "antwort": "Gladiole",
-        "aliase": []
+        "aliase": ["Gladiolen"]
       },
       {
         "antwort": "Glockenblume",
-        "aliase": []
+        "aliase": ["Glockenblumen"]
       },
       {
         "antwort": "Ginster",
@@ -9886,7 +14102,7 @@
       },
       {
         "antwort": "Gerbera",
-        "aliase": []
+        "aliase": ["Gerberas"]
       },
       {
         "antwort": "Glyzinie",
@@ -9959,6 +14175,86 @@
       {
         "antwort": "Gartenrose",
         "aliase": []
+      },
+      {
+        "antwort": "Gardenie",
+        "aliase": []
+      },
+      {
+        "antwort": "Goldregen",
+        "aliase": []
+      },
+      {
+        "antwort": "Gilbweiderich",
+        "aliase": []
+      },
+      {
+        "antwort": "Goldnessel",
+        "aliase": []
+      },
+      {
+        "antwort": "Glockenrebe",
+        "aliase": []
+      },
+      {
+        "antwort": "Glücksklee",
+        "aliase": []
+      },
+      {
+        "antwort": "Gamander",
+        "aliase": []
+      },
+      {
+        "antwort": "Gauchheil",
+        "aliase": []
+      },
+      {
+        "antwort": "Gänsekresse",
+        "aliase": []
+      },
+      {
+        "antwort": "Guzmania",
+        "aliase": []
+      },
+      {
+        "antwort": "Gelber Enzian",
+        "aliase": []
+      },
+      {
+        "antwort": "Goldtaler",
+        "aliase": []
+      },
+      {
+        "antwort": "Gaura",
+        "aliase": []
+      },
+      {
+        "antwort": "Gelenkblume",
+        "aliase": []
+      },
+      {
+        "antwort": "Gelbstern",
+        "aliase": []
+      },
+      {
+        "antwort": "Grünlilie",
+        "aliase": []
+      },
+      {
+        "antwort": "Gloriosa",
+        "aliase": []
+      },
+      {
+        "antwort": "Goldmelisse",
+        "aliase": []
+      },
+      {
+        "antwort": "Geißblatt",
+        "aliase": []
+      },
+      {
+        "antwort": "Geißbart",
+        "aliase": []
       }
     ]
   },
@@ -9977,7 +14273,7 @@
     "antworten": [
       {
         "antwort": "Sonnenblume",
-        "aliase": []
+        "aliase": ["Sonnenblumen"]
       },
       {
         "antwort": "Schneeglöckchen",
@@ -10033,7 +14329,7 @@
       },
       {
         "antwort": "Schachblume",
-        "aliase": []
+        "aliase": ["Schachbrettblume"]
       },
       {
         "antwort": "Stockrose",
@@ -10094,6 +14390,86 @@
       {
         "antwort": "Sommeraster",
         "aliase": []
+      },
+      {
+        "antwort": "Steppensalbei",
+        "aliase": []
+      },
+      {
+        "antwort": "Schmetterlingsflieder",
+        "aliase": ["Sommerflieder"]
+      },
+      {
+        "antwort": "Scheinsonnenhut",
+        "aliase": []
+      },
+      {
+        "antwort": "Schneeflockenblume",
+        "aliase": []
+      },
+      {
+        "antwort": "Schleifenblume",
+        "aliase": []
+      },
+      {
+        "antwort": "Schmuckkörbchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Sumpfvergissmeinnicht",
+        "aliase": []
+      },
+      {
+        "antwort": "Silberblatt",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwarzäugige Susanne",
+        "aliase": []
+      },
+      {
+        "antwort": "Sternmiere",
+        "aliase": []
+      },
+      {
+        "antwort": "Seifenkraut",
+        "aliase": []
+      },
+      {
+        "antwort": "Spornblume",
+        "aliase": []
+      },
+      {
+        "antwort": "Strandflieder",
+        "aliase": []
+      },
+      {
+        "antwort": "Steinkraut",
+        "aliase": []
+      },
+      {
+        "antwort": "Seidenpflanze",
+        "aliase": []
+      },
+      {
+        "antwort": "Sonnenauge",
+        "aliase": []
+      },
+      {
+        "antwort": "Sternjasmin",
+        "aliase": []
+      },
+      {
+        "antwort": "Stechapfel",
+        "aliase": []
+      },
+      {
+        "antwort": "Scilla",
+        "aliase": []
+      },
+      {
+        "antwort": "Sumpfschwertlilie",
+        "aliase": []
       }
     ]
   },
@@ -10120,7 +14496,7 @@
       },
       {
         "antwort": "Sirtaki",
-        "aliase": []
+        "aliase": ["Syrtaki"]
       },
       {
         "antwort": "Slowfox",
@@ -10128,11 +14504,11 @@
       },
       {
         "antwort": "Swing",
-        "aliase": []
+        "aliase": ["Swingtanz"]
       },
       {
         "antwort": "Shuffle",
-        "aliase": []
+        "aliase": ["Shuffle Dance"]
       },
       {
         "antwort": "Schuhplattler",
@@ -10140,11 +14516,11 @@
       },
       {
         "antwort": "Square Dance",
-        "aliase": []
+        "aliase": ["Squaredance"]
       },
       {
         "antwort": "Stepptanz",
-        "aliase": ["Steppen", "Step"]
+        "aliase": ["Steppen", "Step", "Steptanz"]
       },
       {
         "antwort": "Schottisch",
@@ -10156,7 +14532,7 @@
       },
       {
         "antwort": "Sevillanas",
-        "aliase": []
+        "aliase": ["Sevillana"]
       },
       {
         "antwort": "Seguidilla",
@@ -10188,6 +14564,54 @@
       },
       {
         "antwort": "Slow Waltz",
+        "aliase": []
+      },
+      {
+        "antwort": "Schieber",
+        "aliase": []
+      },
+      {
+        "antwort": "Stomp",
+        "aliase": []
+      },
+      {
+        "antwort": "Shag",
+        "aliase": []
+      },
+      {
+        "antwort": "Säbeltanz",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwerttanz",
+        "aliase": []
+      },
+      {
+        "antwort": "Schleiertanz",
+        "aliase": []
+      },
+      {
+        "antwort": "Sega",
+        "aliase": []
+      },
+      {
+        "antwort": "Schreittanz",
+        "aliase": []
+      },
+      {
+        "antwort": "Stehblues",
+        "aliase": []
+      },
+      {
+        "antwort": "Schneewalzer",
+        "aliase": []
+      },
+      {
+        "antwort": "Strathspey",
+        "aliase": []
+      },
+      {
+        "antwort": "Shake",
         "aliase": []
       }
     ]

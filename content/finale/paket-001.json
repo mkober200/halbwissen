@@ -11,12 +11,7 @@
     "quelle": "Smithsonian Ocean",
     "thema": "Tiere",
     "frage": "Welches Tier hat drei Herzen?",
-    "optionen": [
-      "Seestern",
-      "Krake",
-      "Regenwurm",
-      "Qualle"
-    ],
+    "optionen": ["Seestern", "Krake", "Regenwurm", "Qualle"],
     "richtig": 1,
     "erklaerung": "Zwei Herzen pumpen Blut durch die Kiemen, das dritte durch den Körper."
   },
@@ -33,12 +28,7 @@
     "stand": 2025,
     "thema": "Weltraum",
     "frage": "Welcher Planet hat die meisten bekannten Monde?",
-    "optionen": [
-      "Jupiter",
-      "Saturn",
-      "Uranus",
-      "Neptun"
-    ],
+    "optionen": ["Jupiter", "Saturn", "Uranus", "Neptun"],
     "richtig": 1,
     "erklaerung": "Der Saturn hat inzwischen über 270 bekannte Monde, mehr als jeder andere Planet."
   },
@@ -54,12 +44,7 @@
     "quelle": "WWF Deutschland",
     "thema": "Tiere",
     "frage": "Welches ist das größte Raubtier an Land?",
-    "optionen": [
-      "Grizzlybär",
-      "Eisbär",
-      "Sibirischer Tiger",
-      "Löwe"
-    ],
+    "optionen": ["Grizzlybär", "Eisbär", "Sibirischer Tiger", "Löwe"],
     "richtig": 1,
     "erklaerung": "Eisbär-Männchen wiegen meist 350 bis 700 Kilogramm, Rekordtiere fast eine Tonne. Damit sind sie schwerer als jeder Tiger oder Grizzly."
   },
@@ -75,12 +60,7 @@
     "quelle": "Prometheus Lernatlas der Anatomie",
     "thema": "Der Körper",
     "frage": "Wie heißt der kleinste Knochen im menschlichen Körper?",
-    "optionen": [
-      "Amboss",
-      "Hammer",
-      "Steigbügel",
-      "Steißbein"
-    ],
+    "optionen": ["Amboss", "Hammer", "Steigbügel", "Steißbein"],
     "richtig": 2,
     "erklaerung": "Der Steigbügel im Ohr ist nur etwa 3 Millimeter groß."
   },
@@ -96,12 +76,7 @@
     "quelle": "Statistisches Bundesamt",
     "thema": "Deutschland",
     "frage": "Welches ist das kleinste Bundesland nach Fläche?",
-    "optionen": [
-      "Hamburg",
-      "Berlin",
-      "Saarland",
-      "Bremen"
-    ],
+    "optionen": ["Hamburg", "Berlin", "Saarland", "Bremen"],
     "richtig": 3,
     "erklaerung": "Bremen mit Bremerhaven hat nur gut 400 Quadratkilometer."
   },
@@ -117,12 +92,7 @@
     "quelle": "NASA",
     "thema": "Weltraum",
     "frage": "Wie lange braucht das Licht vom Mond bis zur Erde?",
-    "optionen": [
-      "gut 1 Sekunde",
-      "etwa 8 Sekunden",
-      "etwa 1 Minute",
-      "etwa 8 Minuten"
-    ],
+    "optionen": ["gut 1 Sekunde", "etwa 8 Sekunden", "etwa 1 Minute", "etwa 8 Minuten"],
     "richtig": 0,
     "erklaerung": "Es sind etwa 1,3 Sekunden. Die 8 Minuten braucht das Licht von der Sonne."
   },
@@ -138,12 +108,7 @@
     "quelle": "Polar Bears International",
     "thema": "Tiere",
     "frage": "Welche Farbe hat die Haut eines Eisbären unter dem Fell?",
-    "optionen": [
-      "Weiß",
-      "Rosa",
-      "Schwarz",
-      "Grau"
-    ],
+    "optionen": ["Weiß", "Rosa", "Schwarz", "Grau"],
     "richtig": 2,
     "erklaerung": "Die schwarze Haut nimmt Wärme auf, das Fell ist eigentlich durchsichtig."
   },
@@ -159,12 +124,7 @@
     "quelle": "Deutscher Imkerbund",
     "thema": "Tiere",
     "frage": "Wie viele Augen hat eine Honigbiene?",
-    "optionen": [
-      "2",
-      "4",
-      "5",
-      "6"
-    ],
+    "optionen": ["2", "4", "5", "6"],
     "richtig": 2,
     "erklaerung": "Zwei große Facettenaugen und drei kleine Punktaugen oben auf dem Kopf."
   },
@@ -180,12 +140,7 @@
     "quelle": "Internationale Kommission zum Schutz der Donau",
     "thema": "Flüsse",
     "frage": "Welcher Fluss fließt durch die meisten Länder?",
-    "optionen": [
-      "Nil",
-      "Rhein",
-      "Amazonas",
-      "Donau"
-    ],
+    "optionen": ["Nil", "Rhein", "Amazonas", "Donau"],
     "richtig": 3,
     "erklaerung": "Die Donau fließt durch 10 Länder, von Deutschland bis zur Ukraine."
   },
@@ -201,12 +156,7 @@
     "quelle": "Internationale Stiftung Mozarteum",
     "thema": "Komponisten",
     "frage": "Welche Oper von Mozart wurde gut zwei Monate vor seinem Tod uraufgeführt?",
-    "optionen": [
-      "Die Zauberflöte",
-      "Don Giovanni",
-      "Così fan tutte",
-      "Die Hochzeit des Figaro"
-    ],
+    "optionen": ["Die Zauberflöte", "Don Giovanni", "Così fan tutte", "Die Hochzeit des Figaro"],
     "richtig": 0,
     "erklaerung": "Die Uraufführung in Wien war am 30. September 1791, Mozart starb am 5. Dezember."
   },
@@ -222,12 +172,7 @@
     "quelle": "NABU",
     "thema": "Vögel",
     "frage": "Welches Tier kann seinen Kopf um bis zu 270 Grad drehen?",
-    "optionen": [
-      "Katze",
-      "Eule",
-      "Chamäleon",
-      "Giraffe"
-    ],
+    "optionen": ["Katze", "Eule", "Chamäleon", "Giraffe"],
     "richtig": 1,
     "erklaerung": "Eulen können ihre Augen kaum bewegen. Darum drehen sie den ganzen Kopf."
   },
@@ -243,12 +188,7 @@
     "quelle": "NASA",
     "thema": "Weltraum",
     "frage": "Welcher Planet dreht sich fast auf der Seite liegend um die Sonne?",
-    "optionen": [
-      "Venus",
-      "Mars",
-      "Uranus",
-      "Neptun"
-    ],
+    "optionen": ["Venus", "Mars", "Uranus", "Neptun"],
     "richtig": 2,
     "erklaerung": "Seine Achse ist um fast 98 Grad gekippt, vermutlich durch einen riesigen Zusammenstoß."
   },
@@ -264,12 +204,7 @@
     "quelle": "Deutsche Dermatologische Gesellschaft",
     "thema": "Der Körper",
     "frage": "Welches ist das größte Organ des Menschen?",
-    "optionen": [
-      "Leber",
-      "Lunge",
-      "Darm",
-      "Haut"
-    ],
+    "optionen": ["Leber", "Lunge", "Darm", "Haut"],
     "richtig": 3,
     "erklaerung": "Die Haut eines Erwachsenen hat eine Fläche von fast 2 Quadratmetern."
   },
@@ -285,12 +220,7 @@
     "quelle": "Internationales Olympisches Komitee",
     "thema": "Olympia",
     "frage": "In welchem Land fanden die ersten Olympischen Spiele der Neuzeit statt?",
-    "optionen": [
-      "Frankreich",
-      "Griechenland",
-      "England",
-      "USA"
-    ],
+    "optionen": ["Frankreich", "Griechenland", "England", "USA"],
     "richtig": 1,
     "erklaerung": "Sie fanden 1896 in Athen statt."
   },
@@ -306,12 +236,7 @@
     "quelle": "Deutsches Museum",
     "thema": "Erfindungen",
     "frage": "In welchem Land wurde das Papier erfunden?",
-    "optionen": [
-      "Ägypten",
-      "Griechenland",
-      "China",
-      "Indien"
-    ],
+    "optionen": ["Ägypten", "Griechenland", "China", "Indien"],
     "richtig": 2,
     "erklaerung": "In China gab es Papier schon vor rund 2.000 Jahren. Die Ägypter schrieben auf Papyrus, das ist kein Papier."
   },
@@ -327,12 +252,7 @@
     "quelle": "CIA World Factbook",
     "thema": "Afrika",
     "frage": "Welches ist das größte Land Afrikas?",
-    "optionen": [
-      "Sudan",
-      "Algerien",
-      "Libyen",
-      "DR Kongo"
-    ],
+    "optionen": ["Sudan", "Algerien", "Libyen", "DR Kongo"],
     "richtig": 1,
     "erklaerung": "Seit sich der Südsudan 2011 abgespalten hat, ist Algerien das größte."
   },
@@ -348,12 +268,7 @@
     "quelle": "NABU",
     "thema": "Vögel",
     "frage": "Welcher Vogel ist im Sturzflug der schnellste?",
-    "optionen": [
-      "Steinadler",
-      "Mauersegler",
-      "Wanderfalke",
-      "Albatros"
-    ],
+    "optionen": ["Steinadler", "Mauersegler", "Wanderfalke", "Albatros"],
     "richtig": 2,
     "erklaerung": "Im Sturzflug erreicht er über 300 km/h."
   },
@@ -369,12 +284,7 @@
     "quelle": "NASA",
     "thema": "Weltraum",
     "frage": "Welcher Planet ist der heißeste?",
-    "optionen": [
-      "Merkur",
-      "Venus",
-      "Mars",
-      "Jupiter"
-    ],
+    "optionen": ["Merkur", "Venus", "Mars", "Jupiter"],
     "richtig": 1,
     "erklaerung": "Merkur ist näher an der Sonne, aber die dichte Atmosphäre macht die Venus über 460 Grad heiß."
   },
@@ -390,12 +300,7 @@
     "quelle": "NOAA Fisheries",
     "thema": "Meer",
     "frage": "Wie schwer kann die Zunge eines Blauwals werden? So schwer wie …",
-    "optionen": [
-      "ein Fahrrad",
-      "ein Motorrad",
-      "ein Elefant",
-      "ein Bus"
-    ],
+    "optionen": ["ein Fahrrad", "ein Motorrad", "ein Elefant", "ein Bus"],
     "richtig": 2,
     "erklaerung": "Seine Zunge kann rund 2,7 Tonnen wiegen."
   },
@@ -411,12 +316,7 @@
     "quelle": "Australische Regierung",
     "thema": "Hauptstädte",
     "frage": "Welche Stadt ist die Hauptstadt von Australien?",
-    "optionen": [
-      "Sydney",
-      "Melbourne",
-      "Canberra",
-      "Perth"
-    ],
+    "optionen": ["Sydney", "Melbourne", "Canberra", "Perth"],
     "richtig": 2,
     "erklaerung": "Canberra wurde extra als Hauptstadt gebaut, weil sich Sydney und Melbourne nicht einigen konnten."
   },
@@ -432,12 +332,7 @@
     "quelle": "Encyclopaedia Britannica",
     "thema": "Kriege",
     "frage": "Wie lange dauerte der Hundertjährige Krieg?",
-    "optionen": [
-      "99 Jahre",
-      "100 Jahre",
-      "116 Jahre",
-      "132 Jahre"
-    ],
+    "optionen": ["99 Jahre", "100 Jahre", "116 Jahre", "132 Jahre"],
     "richtig": 2,
     "erklaerung": "Er dauerte von 1337 bis 1453, also 116 Jahre."
   },
@@ -453,12 +348,7 @@
     "quelle": "Encyclopaedia Britannica",
     "thema": "Flüsse",
     "frage": "Durch welche Hauptstadt fließt die Moldau?",
-    "optionen": [
-      "Wien",
-      "Budapest",
-      "Prag",
-      "Bratislava"
-    ],
+    "optionen": ["Wien", "Budapest", "Prag", "Bratislava"],
     "richtig": 2,
     "erklaerung": "Die Moldau mündet nördlich von Prag in die Elbe. Wien, Budapest und Bratislava liegen an der Donau."
   },
@@ -474,12 +364,7 @@
     "quelle": "Royal Society of Chemistry",
     "thema": "Chemie",
     "frage": "Welches Element ist bei Raumtemperatur flüssig, außer Quecksilber?",
-    "optionen": [
-      "Gallium",
-      "Brom",
-      "Cäsium",
-      "Jod"
-    ],
+    "optionen": ["Gallium", "Brom", "Cäsium", "Jod"],
     "richtig": 1,
     "erklaerung": "Brom ist rotbraun und flüssig. Gallium schmilzt erst bei knapp 30 Grad."
   },
@@ -495,12 +380,7 @@
     "quelle": "Gallerie degli Uffizi",
     "thema": "Malerei",
     "frage": "Wo hängt Botticellis „Die Geburt der Venus“?",
-    "optionen": [
-      "Louvre",
-      "Prado",
-      "Uffizien",
-      "Vatikanische Museen"
-    ],
+    "optionen": ["Louvre", "Prado", "Uffizien", "Vatikanische Museen"],
     "richtig": 2,
     "erklaerung": "Das Bild hängt in den Uffizien in Florenz."
   },
@@ -516,12 +396,7 @@
     "quelle": "Academy of Motion Picture Arts and Sciences",
     "thema": "Oscars",
     "frage": "Welcher Film gewann als erster nicht englischsprachiger den Oscar als bester Film?",
-    "optionen": [
-      "Das Leben ist schön",
-      "Roma",
-      "Parasite",
-      "Im Westen nichts Neues"
-    ],
+    "optionen": ["Das Leben ist schön", "Roma", "Parasite", "Im Westen nichts Neues"],
     "richtig": 2,
     "erklaerung": "Der südkoreanische Film gewann 2020."
   },
@@ -537,12 +412,7 @@
     "quelle": "Duden",
     "thema": "Wörter",
     "frage": "Aus welcher Sprache stammt das Wort „Roboter“?",
-    "optionen": [
-      "Russisch",
-      "Tschechisch",
-      "Japanisch",
-      "Latein"
-    ],
+    "optionen": ["Russisch", "Tschechisch", "Japanisch", "Latein"],
     "richtig": 1,
     "erklaerung": "Karel Čapek nutzte es 1920 in einem Theaterstück. „Robota“ heißt Fronarbeit."
   },
@@ -558,12 +428,7 @@
     "quelle": "CIA World Factbook",
     "thema": "Küsten",
     "frage": "Welches Land hat die längste Küstenlinie der Welt?",
-    "optionen": [
-      "Norwegen",
-      "Indonesien",
-      "Australien",
-      "Kanada"
-    ],
+    "optionen": ["Norwegen", "Indonesien", "Australien", "Kanada"],
     "richtig": 3,
     "erklaerung": "Mit all seinen Inseln kommt Kanada auf über 200.000 Kilometer."
   },
@@ -579,12 +444,7 @@
     "quelle": "U.S. National Archives",
     "thema": "USA",
     "frage": "In welcher Stadt wurde George Washington 1789 als erster Präsident der USA vereidigt?",
-    "optionen": [
-      "Philadelphia",
-      "Boston",
-      "New York",
-      "Baltimore"
-    ],
+    "optionen": ["Philadelphia", "Boston", "New York", "Baltimore"],
     "richtig": 2,
     "erklaerung": "New York war damals Sitz der neuen Regierung. Die Stadt Washington gab es noch gar nicht."
   },
@@ -600,12 +460,7 @@
     "quelle": "Umweltbundesamt",
     "thema": "Luft",
     "frage": "Welches Gas macht den größten Teil unserer Luft aus?",
-    "optionen": [
-      "Sauerstoff",
-      "Stickstoff",
-      "Argon",
-      "Kohlendioxid"
-    ],
+    "optionen": ["Sauerstoff", "Stickstoff", "Argon", "Kohlendioxid"],
     "richtig": 1,
     "erklaerung": "Stickstoff macht rund 78 Prozent aus, Sauerstoff nur 21."
   },
@@ -621,12 +476,7 @@
     "quelle": "World Snooker Tour",
     "thema": "Snooker",
     "frage": "Wie viele Punkte bringt die schwarze Kugel beim Snooker?",
-    "optionen": [
-      "5",
-      "6",
-      "7",
-      "10"
-    ],
+    "optionen": ["5", "6", "7", "10"],
     "richtig": 2,
     "erklaerung": "Schwarz ist die wertvollste Farbe, danach kommt Pink mit 6."
   },
@@ -642,12 +492,7 @@
     "quelle": "Botanischer Garten der Universität Bonn",
     "thema": "Obst",
     "frage": "Welche dieser Früchte ist botanisch eine Beere?",
-    "optionen": [
-      "Erdbeere",
-      "Himbeere",
-      "Kirsche",
-      "Banane"
-    ],
+    "optionen": ["Erdbeere", "Himbeere", "Kirsche", "Banane"],
     "richtig": 3,
     "erklaerung": "Die Banane ist eine Beere, Erdbeere und Himbeere sind keine."
   },
@@ -663,12 +508,7 @@
     "quelle": "CERN",
     "thema": "Internet",
     "frage": "Wer gilt als Erfinder des World Wide Web?",
-    "optionen": [
-      "Bill Gates",
-      "Vint Cerf",
-      "Tim Berners-Lee",
-      "Steve Jobs"
-    ],
+    "optionen": ["Bill Gates", "Vint Cerf", "Tim Berners-Lee", "Steve Jobs"],
     "richtig": 2,
     "erklaerung": "Er entwickelte es 1989 am CERN. Vint Cerf schuf Grundlagen des Internets selbst."
   },
@@ -684,12 +524,7 @@
     "quelle": "UNESCO",
     "thema": "Seen",
     "frage": "Welcher See ist der tiefste der Welt?",
-    "optionen": [
-      "Tanganjikasee",
-      "Kaspisches Meer",
-      "Baikalsee",
-      "Oberer See"
-    ],
+    "optionen": ["Tanganjikasee", "Kaspisches Meer", "Baikalsee", "Oberer See"],
     "richtig": 2,
     "erklaerung": "Der Baikalsee ist über 1.600 Meter tief."
   },
@@ -705,12 +540,7 @@
     "quelle": "Deutsches Literaturarchiv Marbach",
     "thema": "Literatur",
     "frage": "Wer schrieb „Die Verwandlung“?",
-    "optionen": [
-      "Rainer Maria Rilke",
-      "Franz Kafka",
-      "Thomas Mann",
-      "Hermann Hesse"
-    ],
+    "optionen": ["Rainer Maria Rilke", "Franz Kafka", "Thomas Mann", "Hermann Hesse"],
     "richtig": 1,
     "erklaerung": "Gregor Samsa erwacht darin als riesiges Insekt."
   },
@@ -726,12 +556,7 @@
     "quelle": "NASA",
     "thema": "Raumfahrt",
     "frage": "Wie hieß das erste Tier in einer Erdumlaufbahn?",
-    "optionen": [
-      "Ham",
-      "Belka",
-      "Laika",
-      "Félicette"
-    ],
+    "optionen": ["Ham", "Belka", "Laika", "Félicette"],
     "richtig": 2,
     "erklaerung": "Die Hündin Laika flog 1957 mit Sputnik 2."
   },
@@ -747,12 +572,7 @@
     "quelle": "Physikalisch-Technische Bundesanstalt",
     "thema": "Einheiten",
     "frage": "Was misst man in Lux?",
-    "optionen": [
-      "Lautstärke",
-      "Luftdruck",
-      "Beleuchtungsstärke",
-      "Strahlung"
-    ],
+    "optionen": ["Lautstärke", "Luftdruck", "Beleuchtungsstärke", "Strahlung"],
     "richtig": 2,
     "erklaerung": "Ein heller Sommertag hat rund 100.000 Lux, ein Büro etwa 500."
   },
@@ -769,12 +589,7 @@
     "stand": 2024,
     "thema": "Afrika",
     "frage": "Welches Land Afrikas hat die meisten Einwohner?",
-    "optionen": [
-      "Ägypten",
-      "Äthiopien",
-      "Nigeria",
-      "DR Kongo"
-    ],
+    "optionen": ["Ägypten", "Äthiopien", "Nigeria", "DR Kongo"],
     "richtig": 2,
     "erklaerung": "Nigeria hat über 220 Millionen Einwohner."
   },
@@ -790,12 +605,7 @@
     "quelle": "AMC",
     "thema": "Serien",
     "frage": "In welcher Stadt spielt die Serie „Breaking Bad“?",
-    "optionen": [
-      "Phoenix",
-      "El Paso",
-      "Albuquerque",
-      "Las Vegas"
-    ],
+    "optionen": ["Phoenix", "El Paso", "Albuquerque", "Las Vegas"],
     "richtig": 2,
     "erklaerung": "Gedreht wurde auch wirklich in Albuquerque, New Mexico."
   },
@@ -812,12 +622,7 @@
     "stand": 2024,
     "thema": "Sprachen",
     "frage": "Welche Sprache hat die meisten Muttersprachler?",
-    "optionen": [
-      "Englisch",
-      "Spanisch",
-      "Hindi",
-      "Mandarin"
-    ],
+    "optionen": ["Englisch", "Spanisch", "Hindi", "Mandarin"],
     "richtig": 3,
     "erklaerung": "Mandarin hat rund 940 Millionen Muttersprachler. Mit Fremdsprachlern liegt Englisch vorn."
   },
@@ -833,12 +638,7 @@
     "quelle": "Steinway & Sons",
     "thema": "Instrumente",
     "frage": "Wie viele Tasten hat ein normales Klavier?",
-    "optionen": [
-      "76",
-      "88",
-      "92",
-      "100"
-    ],
+    "optionen": ["76", "88", "92", "100"],
     "richtig": 1,
     "erklaerung": "52 weiße und 36 schwarze Tasten."
   },
@@ -854,12 +654,7 @@
     "quelle": "Consejo Regulador del Tequila",
     "thema": "Schnaps",
     "frage": "Aus welcher Pflanze wird Tequila gemacht?",
-    "optionen": [
-      "Kaktus",
-      "Blaue Agave",
-      "Zuckerrohr",
-      "Aloe"
-    ],
+    "optionen": ["Kaktus", "Blaue Agave", "Zuckerrohr", "Aloe"],
     "richtig": 1,
     "erklaerung": "Tequila kommt aus der Blauen Weber-Agave, die kein Kaktus ist."
   },
@@ -875,12 +670,7 @@
     "quelle": "International Bartenders Association",
     "thema": "Cocktails",
     "frage": "Welche Spirituose gehört in einen Negroni?",
-    "optionen": [
-      "Wodka",
-      "Gin",
-      "Rum",
-      "Whisky"
-    ],
+    "optionen": ["Wodka", "Gin", "Rum", "Whisky"],
     "richtig": 1,
     "erklaerung": "Gin, roter Wermut und Campari zu gleichen Teilen."
   },
@@ -896,12 +686,7 @@
     "quelle": "Duden",
     "thema": "Anstoßen",
     "frage": "Was bedeutet „Prost“ wörtlich?",
-    "optionen": [
-      "Auf die Gesundheit",
-      "Es möge nützen",
-      "Trink aus",
-      "Zum Wohl"
-    ],
+    "optionen": ["Auf die Gesundheit", "Es möge nützen", "Trink aus", "Zum Wohl"],
     "richtig": 1,
     "erklaerung": "Es kommt vom lateinischen „prosit“."
   },
@@ -918,12 +703,7 @@
     "stand": 2023,
     "thema": "Wein",
     "frage": "Welche Rebsorte wird in Deutschland am meisten angebaut?",
-    "optionen": [
-      "Müller-Thurgau",
-      "Spätburgunder",
-      "Riesling",
-      "Dornfelder"
-    ],
+    "optionen": ["Müller-Thurgau", "Spätburgunder", "Riesling", "Dornfelder"],
     "richtig": 2,
     "erklaerung": "Fast ein Viertel der deutschen Weinberge ist Riesling."
   },
@@ -939,14 +719,9 @@
     "quelle": "Deutscher Brauer-Bund",
     "thema": "Bier",
     "frage": "Welche Zutat fehlt im Reinheitsgebot von 1516?",
-    "optionen": [
-      "Hopfen",
-      "Gerste",
-      "Hefe",
-      "Wasser"
-    ],
+    "optionen": ["Hopfen", "Gerste", "Hefe", "Wasser"],
     "richtig": 2,
-    "erklaerung": "Hefe kannte man damals noch nicht als Zutat. Sie kam später ins Gesetz."
+    "erklaerung": "Man braute damals schon mit Hefe, wusste aber noch nicht, wie sie wirkt. Sie kam erst später ins Gesetz."
   },
   {
     "id": "fin-000146",
@@ -960,12 +735,7 @@
     "quelle": "Comité Champagne",
     "thema": "Sekt",
     "frage": "Wie heißt es, wenn man eine Sektflasche mit dem Säbel öffnet?",
-    "optionen": [
-      "Degorgieren",
-      "Sabrieren",
-      "Remuage",
-      "Dosage"
-    ],
+    "optionen": ["Degorgieren", "Sabrieren", "Remuage", "Dosage"],
     "richtig": 1,
     "erklaerung": "Der Säbel gleitet am Hals entlang, der Druck sprengt den Flaschenkopf ab."
   },
@@ -981,12 +751,7 @@
     "quelle": "Scotch Whisky Association",
     "thema": "Whisky",
     "frage": "Wie lange muss Scotch Whisky mindestens im Fass reifen?",
-    "optionen": [
-      "1 Jahr",
-      "3 Jahre",
-      "5 Jahre",
-      "10 Jahre"
-    ],
+    "optionen": ["1 Jahr", "3 Jahre", "5 Jahre", "10 Jahre"],
     "richtig": 1,
     "erklaerung": "So schreibt es das Gesetz vor, in Eichenfässern in Schottland."
   },
@@ -1002,12 +767,7 @@
     "quelle": "Spielbanken Bayern",
     "thema": "Casino",
     "frage": "Welches Feld gibt es nur beim amerikanischen Roulette?",
-    "optionen": [
-      "Die 0",
-      "Die 00",
-      "Die 13",
-      "Die 37"
-    ],
+    "optionen": ["Die 0", "Die 00", "Die 13", "Die 37"],
     "richtig": 1,
     "erklaerung": "Die Doppelnull erhöht den Vorteil der Bank."
   },
@@ -1023,12 +783,7 @@
     "quelle": "Spielbanken Bayern",
     "thema": "Casino",
     "frage": "Wie viele Zahlen hat ein europäischer Roulettekessel, die Null mitgezählt?",
-    "optionen": [
-      "36",
-      "37",
-      "38",
-      "40"
-    ],
+    "optionen": ["36", "37", "38", "40"],
     "richtig": 1,
     "erklaerung": "Die Zahlen 1 bis 36 und die Null."
   },
@@ -1044,12 +799,7 @@
     "quelle": "World Series of Poker",
     "thema": "Poker",
     "frage": "Welche dieser Pokerhände schlägt die anderen drei?",
-    "optionen": [
-      "Flush",
-      "Straße",
-      "Drilling",
-      "Full House"
-    ],
+    "optionen": ["Flush", "Straße", "Drilling", "Full House"],
     "richtig": 3,
     "erklaerung": "Full House schlägt Flush, Flush schlägt Straße, Straße schlägt Drilling."
   },
@@ -1066,12 +816,7 @@
     "stand": 2023,
     "thema": "Bier",
     "frage": "In welchem Land trinkt man pro Kopf am meisten Bier?",
-    "optionen": [
-      "Deutschland",
-      "Tschechien",
-      "Irland",
-      "Österreich"
-    ],
+    "optionen": ["Deutschland", "Tschechien", "Irland", "Österreich"],
     "richtig": 1,
     "erklaerung": "Tschechien liegt seit Jahrzehnten vorn, mit deutlich über 120 Litern pro Kopf und Jahr."
   },
@@ -1087,12 +832,7 @@
     "quelle": "CBS",
     "thema": "Serien",
     "frage": "Wie heißt die Bar, in der sich die Freunde in „How I Met Your Mother“ treffen?",
-    "optionen": [
-      "Central Perk",
-      "MacLaren's",
-      "Paddy's Pub",
-      "Moe's"
-    ],
+    "optionen": ["Central Perk", "MacLaren's", "Paddy's Pub", "Moe's"],
     "richtig": 1,
     "erklaerung": "Central Perk ist das Café aus „Friends“, Paddy's Pub die Kneipe aus „It's Always Sunny in Philadelphia“ und Moe's die Kneipe der „Simpsons“."
   },
@@ -1108,12 +848,7 @@
     "quelle": "GfK Entertainment",
     "thema": "Schlager",
     "frage": "Wer sang „Ein Bett im Kornfeld“?",
-    "optionen": [
-      "Wolfgang Petry",
-      "Roland Kaiser",
-      "Jürgen Drews",
-      "DJ Ötzi"
-    ],
+    "optionen": ["Wolfgang Petry", "Roland Kaiser", "Jürgen Drews", "DJ Ötzi"],
     "richtig": 2,
     "erklaerung": "Das Lied kam 1976 heraus und ist bis heute ein Partyklassiker."
   },
@@ -1129,12 +864,7 @@
     "quelle": "Duden",
     "thema": "Schnaps",
     "frage": "Wie wird Absinth auch genannt?",
-    "optionen": [
-      "Blauer Engel",
-      "Grüne Fee",
-      "Roter Teufel",
-      "Weiße Dame"
-    ],
+    "optionen": ["Blauer Engel", "Grüne Fee", "Roter Teufel", "Weiße Dame"],
     "richtig": 1,
     "erklaerung": "Wegen seiner Farbe und seines Rufs als Künstlergetränk."
   },
@@ -1171,12 +901,7 @@
     "quelle": "Kölner Brauerei-Verband",
     "thema": "Bier",
     "frage": "Wie heißt das typische Glas für Kölsch?",
-    "optionen": [
-      "Willibecher",
-      "Seidel",
-      "Stange",
-      "Tulpe"
-    ],
+    "optionen": ["Willibecher", "Seidel", "Stange", "Tulpe"],
     "richtig": 2,
     "erklaerung": "Die schmale Stange fasst meist nur 0,2 Liter."
   },
@@ -1192,12 +917,7 @@
     "quelle": "Landeshauptstadt München",
     "thema": "Oktoberfest",
     "frage": "Wie viele Münchner Brauereien dürfen auf dem Oktoberfest ausschenken?",
-    "optionen": [
-      "4",
-      "6",
-      "8",
-      "12"
-    ],
+    "optionen": ["4", "6", "8", "12"],
     "richtig": 1,
     "erklaerung": "Augustiner, Hacker-Pschorr, Hofbräu, Löwenbräu, Paulaner und Spaten."
   },
@@ -1213,12 +933,7 @@
     "quelle": "International Bartenders Association",
     "thema": "Cocktails",
     "frage": "Was ist in einem Long Island Iced Tea nicht drin?",
-    "optionen": [
-      "Tee",
-      "Wodka",
-      "Gin",
-      "Tequila"
-    ],
+    "optionen": ["Tee", "Wodka", "Gin", "Tequila"],
     "richtig": 0,
     "erklaerung": "Der Name täuscht: Die Farbe kommt von Cola, Tee ist keiner drin."
   },
@@ -1234,12 +949,7 @@
     "quelle": "International Bartenders Association",
     "thema": "Cocktails",
     "frage": "Mit welchem Schnaps mixt man einen echten Caipirinha?",
-    "optionen": [
-      "Rum",
-      "Pisco",
-      "Cachaça",
-      "Mezcal"
-    ],
+    "optionen": ["Rum", "Pisco", "Cachaça", "Mezcal"],
     "richtig": 2,
     "erklaerung": "Cachaça wird aus frischem Zuckerrohrsaft gebrannt, Rum meist aus Melasse."
   },
@@ -1255,12 +965,7 @@
     "quelle": "Deutscher Skatverband",
     "thema": "Kartenspiele",
     "frage": "Mit wie vielen Karten spielt man Skat?",
-    "optionen": [
-      "24",
-      "32",
-      "36",
-      "52"
-    ],
+    "optionen": ["24", "32", "36", "52"],
     "richtig": 1,
     "erklaerung": "Jeder bekommt 10 Karten, 2 kommen in den Skat."
   }

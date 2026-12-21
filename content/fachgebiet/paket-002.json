@@ -13,32 +13,17 @@
     "fragen": [
       {
         "frage": "Zu welchem Typ gehört Pikachu?",
-        "optionen": [
-          "Elektro",
-          "Feuer",
-          "Normal",
-          "Psycho"
-        ],
+        "optionen": ["Elektro", "Feuer", "Normal", "Psycho"],
         "richtig": 0
       },
       {
         "frage": "Welches Pokémon steht im Pokédex auf Nummer 1?",
-        "optionen": [
-          "Pikachu",
-          "Glumanda",
-          "Bisasam",
-          "Mew"
-        ],
+        "optionen": ["Pikachu", "Glumanda", "Bisasam", "Mew"],
         "richtig": 2
       },
       {
         "frage": "Wie heißt die Entwicklung von Glumanda?",
-        "optionen": [
-          "Glutexo",
-          "Glurak",
-          "Schiggy",
-          "Flamara"
-        ],
+        "optionen": ["Glutexo", "Glurak", "Schiggy", "Flamara"],
         "richtig": 0
       }
     ]
@@ -57,32 +42,17 @@
     "fragen": [
       {
         "frage": "Aus welchem Land kommt LEGO?",
-        "optionen": [
-          "Schweden",
-          "Deutschland",
-          "Niederlande",
-          "Dänemark"
-        ],
+        "optionen": ["Schweden", "Deutschland", "Niederlande", "Dänemark"],
         "richtig": 3
       },
       {
         "frage": "Was bedeutet der Name LEGO ursprünglich?",
-        "optionen": [
-          "Bau mit",
-          "Spiel gut",
-          "Kleiner Stein",
-          "Lass uns gehen"
-        ],
+        "optionen": ["Bau mit", "Spiel gut", "Kleiner Stein", "Lass uns gehen"],
         "richtig": 1
       },
       {
         "frage": "In welcher Stadt liegt das Legoland Deutschland?",
-        "optionen": [
-          "Soltau",
-          "Brühl",
-          "Rust",
-          "Günzburg"
-        ],
+        "optionen": ["Soltau", "Brühl", "Rust", "Günzburg"],
         "richtig": 3
       }
     ]
@@ -101,32 +71,17 @@
     "fragen": [
       {
         "frage": "Welchen Beruf hatte Mario 1981 in „Donkey Kong“, bevor er Klempner wurde?",
-        "optionen": [
-          "Bäcker",
-          "Postbote",
-          "Zimmermann",
-          "Polizist"
-        ],
+        "optionen": ["Bäcker", "Postbote", "Zimmermann", "Polizist"],
         "richtig": 2
       },
       {
         "frage": "Wie heißt Marios Bruder?",
-        "optionen": [
-          "Luigi",
-          "Wario",
-          "Toad",
-          "Yoshi"
-        ],
+        "optionen": ["Luigi", "Wario", "Toad", "Yoshi"],
         "richtig": 0
       },
       {
         "frage": "Wie heißt der große Gegner, der immer wieder Prinzessin Peach entführt?",
-        "optionen": [
-          "Donkey Kong",
-          "Waluigi",
-          "Bowser",
-          "König Buu Huu"
-        ],
+        "optionen": ["Donkey Kong", "Waluigi", "Bowser", "König Buu Huu"],
         "richtig": 2
       }
     ]
@@ -155,22 +110,12 @@
       },
       {
         "frage": "Wie heißen männliche Honigbienen?",
-        "optionen": [
-          "Arbeiter",
-          "Wächter",
-          "Pagen",
-          "Drohnen"
-        ],
+        "optionen": ["Arbeiter", "Wächter", "Pagen", "Drohnen"],
         "richtig": 3
       },
       {
         "frage": "Welche Form haben die Zellen einer Bienenwabe?",
-        "optionen": [
-          "Rund",
-          "Sechseckig",
-          "Viereckig",
-          "Dreieckig"
-        ],
+        "optionen": ["Rund", "Sechseckig", "Viereckig", "Dreieckig"],
         "richtig": 1
       }
     ]
@@ -199,12 +144,7 @@
       },
       {
         "frage": "Welcher Wal ist eigentlich ein großer Delfin?",
-        "optionen": [
-          "Pottwal",
-          "Buckelwal",
-          "Grönlandwal",
-          "Schwertwal"
-        ],
+        "optionen": ["Pottwal", "Buckelwal", "Grönlandwal", "Schwertwal"],
         "richtig": 3
       },
       {
@@ -233,32 +173,17 @@
     "fragen": [
       {
         "frage": "Welche Großkatze lebt in Rudeln?",
-        "optionen": [
-          "Löwe",
-          "Tiger",
-          "Leopard",
-          "Jaguar"
-        ],
+        "optionen": ["Löwe", "Tiger", "Leopard", "Jaguar"],
         "richtig": 0
       },
       {
         "frage": "Welche ist die größte Katzenart der Welt?",
-        "optionen": [
-          "Löwe",
-          "Jaguar",
-          "Tiger",
-          "Puma"
-        ],
+        "optionen": ["Löwe", "Jaguar", "Tiger", "Puma"],
         "richtig": 2
       },
       {
         "frage": "Wie nennt man einen schwarzen Leoparden?",
-        "optionen": [
-          "Panther",
-          "Puma",
-          "Ozelot",
-          "Luchs"
-        ],
+        "optionen": ["Panther", "Puma", "Ozelot", "Luchs"],
         "richtig": 0
       }
     ]
@@ -277,12 +202,7 @@
     "fragen": [
       {
         "frage": "Woraus besteht das Skelett eines Hais?",
-        "optionen": [
-          "Aus Knochen",
-          "Aus Kalk",
-          "Aus Horn",
-          "Aus Knorpel"
-        ],
+        "optionen": ["Aus Knochen", "Aus Kalk", "Aus Horn", "Aus Knorpel"],
         "richtig": 3
       },
       {
@@ -297,12 +217,7 @@
       },
       {
         "frage": "Welcher Hai hat einen Kopf, der aussieht wie ein Hammer?",
-        "optionen": [
-          "Walhai",
-          "Zitronenhai",
-          "Ammenhai",
-          "Hammerhai"
-        ],
+        "optionen": ["Walhai", "Zitronenhai", "Ammenhai", "Hammerhai"],
         "richtig": 3
       }
     ]
@@ -321,22 +236,12 @@
     "fragen": [
       {
         "frage": "Welches Reptil kann seine Farbe wechseln und die Augen getrennt bewegen?",
-        "optionen": [
-          "Gecko",
-          "Leguan",
-          "Chamäleon",
-          "Waran"
-        ],
+        "optionen": ["Gecko", "Leguan", "Chamäleon", "Waran"],
         "richtig": 2
       },
       {
         "frage": "Welche ist die größte Echse der Welt?",
-        "optionen": [
-          "Komodowaran",
-          "Grüner Leguan",
-          "Bartagame",
-          "Tejus"
-        ],
+        "optionen": ["Komodowaran", "Grüner Leguan", "Bartagame", "Tejus"],
         "richtig": 0
       },
       {
@@ -365,32 +270,17 @@
     "fragen": [
       {
         "frage": "Wo leben Eisbären?",
-        "optionen": [
-          "In der Antarktis",
-          "An beiden Polen",
-          "In der Arktis",
-          "Nur in Grönland"
-        ],
+        "optionen": ["In der Antarktis", "An beiden Polen", "In der Arktis", "Nur in Grönland"],
         "richtig": 2
       },
       {
         "frage": "Wie heißt die Zeit, in der die Sonne am Pol monatelang nicht aufgeht?",
-        "optionen": [
-          "Polarnacht",
-          "Mitternachtssonne",
-          "Sonnenwende",
-          "Schattenzeit"
-        ],
+        "optionen": ["Polarnacht", "Mitternachtssonne", "Sonnenwende", "Schattenzeit"],
         "richtig": 0
       },
       {
         "frage": "Welcher Kontinent liegt am Südpol?",
-        "optionen": [
-          "Arktis",
-          "Grönland",
-          "Antarktika",
-          "Patagonien"
-        ],
+        "optionen": ["Arktis", "Grönland", "Antarktika", "Patagonien"],
         "richtig": 2
       }
     ]
@@ -409,32 +299,17 @@
     "fragen": [
       {
         "frage": "In welchem Land liegt der größte Teil des Amazonas-Regenwalds?",
-        "optionen": [
-          "Peru",
-          "Brasilien",
-          "Kolumbien",
-          "Venezuela"
-        ],
+        "optionen": ["Peru", "Brasilien", "Kolumbien", "Venezuela"],
         "richtig": 1
       },
       {
         "frage": "Welches Tier hängt im Regenwald fast den ganzen Tag kopfüber im Baum?",
-        "optionen": [
-          "Ameisenbär",
-          "Tapir",
-          "Gürteltier",
-          "Faultier"
-        ],
+        "optionen": ["Ameisenbär", "Tapir", "Gürteltier", "Faultier"],
         "richtig": 3
       },
       {
         "frage": "Welche Frucht wächst ursprünglich im Regenwald und wird zu Schokolade?",
-        "optionen": [
-          "Kaffee",
-          "Kakao",
-          "Vanille",
-          "Kokos"
-        ],
+        "optionen": ["Kaffee", "Kakao", "Vanille", "Kokos"],
         "richtig": 1
       }
     ]
@@ -453,12 +328,7 @@
     "fragen": [
       {
         "frage": "Wer betrat 1969 als Erster den Mond?",
-        "optionen": [
-          "Neil Armstrong",
-          "Buzz Aldrin",
-          "Michael Collins",
-          "Juri Gagarin"
-        ],
+        "optionen": ["Neil Armstrong", "Buzz Aldrin", "Michael Collins", "Juri Gagarin"],
         "richtig": 0
       },
       {
@@ -473,12 +343,7 @@
       },
       {
         "frage": "Wie viele Menschen sind bisher auf dem Mond gelaufen?",
-        "optionen": [
-          "12",
-          "2",
-          "6",
-          "24"
-        ],
+        "optionen": ["12", "2", "6", "24"],
         "richtig": 0
       }
     ]
@@ -507,22 +372,12 @@
       },
       {
         "frage": "Wie viele Monde hat der Mars?",
-        "optionen": [
-          "0",
-          "2",
-          "1",
-          "4"
-        ],
+        "optionen": ["0", "2", "1", "4"],
         "richtig": 1
       },
       {
         "frage": "Wie heißt der Hubschrauber, der 2021 als erstes Fluggerät auf einem anderen Planeten flog?",
-        "optionen": [
-          "Curiosity",
-          "Perseverance",
-          "Sojourner",
-          "Ingenuity"
-        ],
+        "optionen": ["Curiosity", "Perseverance", "Sojourner", "Ingenuity"],
         "richtig": 3
       }
     ]
@@ -541,32 +396,17 @@
     "fragen": [
       {
         "frage": "Wie hieß die berühmte Piratenflagge mit Totenkopf?",
-        "optionen": [
-          "Black Pearl",
-          "Skull Jack",
-          "Union Jack",
-          "Jolly Roger"
-        ],
+        "optionen": ["Black Pearl", "Skull Jack", "Union Jack", "Jolly Roger"],
         "richtig": 3
       },
       {
         "frage": "Welcher berühmte Pirat hieß mit Spitznamen „Schwarzbart“?",
-        "optionen": [
-          "Francis Drake",
-          "Edward Teach",
-          "Henry Morgan",
-          "Klaus Störtebeker"
-        ],
+        "optionen": ["Francis Drake", "Edward Teach", "Henry Morgan", "Klaus Störtebeker"],
         "richtig": 1
       },
       {
         "frage": "Wie hieß der berühmteste Pirat der Nord- und Ostsee?",
-        "optionen": [
-          "Edward Teach",
-          "Jack Sparrow",
-          "William Kidd",
-          "Klaus Störtebeker"
-        ],
+        "optionen": ["Edward Teach", "Jack Sparrow", "William Kidd", "Klaus Störtebeker"],
         "richtig": 3
       }
     ]
@@ -585,32 +425,17 @@
     "fragen": [
       {
         "frage": "Woher kamen die Wikinger?",
-        "optionen": [
-          "Aus Irland",
-          "Aus Russland",
-          "Aus Skandinavien",
-          "Aus Island und Grönland"
-        ],
+        "optionen": ["Aus Irland", "Aus Russland", "Aus Skandinavien", "Aus Island und Grönland"],
         "richtig": 2
       },
       {
         "frage": "Welcher Wikinger erreichte schon um das Jahr 1000 Nordamerika?",
-        "optionen": [
-          "Leif Eriksson",
-          "Erik der Rote",
-          "Harald Blauzahn",
-          "Ragnar Lodbrok"
-        ],
+        "optionen": ["Leif Eriksson", "Erik der Rote", "Harald Blauzahn", "Ragnar Lodbrok"],
         "richtig": 0
       },
       {
         "frage": "Welche moderne Technik ist nach dem Wikingerkönig Harald Blauzahn benannt?",
-        "optionen": [
-          "WLAN",
-          "USB",
-          "Bluetooth",
-          "GPS"
-        ],
+        "optionen": ["WLAN", "USB", "Bluetooth", "GPS"],
         "richtig": 2
       }
     ]
@@ -629,32 +454,17 @@
     "fragen": [
       {
         "frage": "Wie heißt der Mann aus dem Eis, der vor über 5.000 Jahren in den Alpen starb?",
-        "optionen": [
-          "Lucy",
-          "Ötzi",
-          "Neandertaler",
-          "Homo erectus"
-        ],
+        "optionen": ["Lucy", "Ötzi", "Neandertaler", "Homo erectus"],
         "richtig": 1
       },
       {
         "frage": "Woraus machten Steinzeitmenschen scharfe Werkzeuge?",
-        "optionen": [
-          "Aus Eisen",
-          "Aus Bronze",
-          "Aus Glas",
-          "Aus Feuerstein"
-        ],
+        "optionen": ["Aus Eisen", "Aus Bronze", "Aus Glas", "Aus Feuerstein"],
         "richtig": 3
       },
       {
         "frage": "In welchem Land liegt die berühmte Höhle von Lascaux mit Tiermalereien?",
-        "optionen": [
-          "Spanien",
-          "Frankreich",
-          "Deutschland",
-          "Italien"
-        ],
+        "optionen": ["Spanien", "Frankreich", "Deutschland", "Italien"],
         "richtig": 1
       }
     ]
@@ -673,32 +483,17 @@
     "fragen": [
       {
         "frage": "Welche heutige Großstadt steht auf den Resten der Azteken-Hauptstadt Tenochtitlan?",
-        "optionen": [
-          "Mexiko-Stadt",
-          "Lima",
-          "Cancún",
-          "Guatemala-Stadt"
-        ],
+        "optionen": ["Mexiko-Stadt", "Lima", "Cancún", "Guatemala-Stadt"],
         "richtig": 0
       },
       {
         "frage": "Welches Getränk tranken die Azteken aus Kakaobohnen?",
-        "optionen": [
-          "Süße Milchschokolade",
-          "Kaffee",
-          "Bitteren Kakao",
-          "Mate"
-        ],
+        "optionen": ["Süße Milchschokolade", "Kaffee", "Bitteren Kakao", "Mate"],
         "richtig": 2
       },
       {
         "frage": "Welcher Spanier eroberte das Aztekenreich?",
-        "optionen": [
-          "Hernán Cortés",
-          "Francisco Pizarro",
-          "Christoph Kolumbus",
-          "Vasco da Gama"
-        ],
+        "optionen": ["Hernán Cortés", "Francisco Pizarro", "Christoph Kolumbus", "Vasco da Gama"],
         "richtig": 0
       }
     ]
@@ -727,22 +522,12 @@
       },
       {
         "frage": "Was war der Koloss von Rhodos?",
-        "optionen": [
-          "Ein Tempel",
-          "Ein Leuchtturm",
-          "Eine riesige Statue",
-          "Ein Palast"
-        ],
+        "optionen": ["Ein Tempel", "Ein Leuchtturm", "Eine riesige Statue", "Ein Palast"],
         "richtig": 2
       },
       {
         "frage": "In welcher Stadt stand ein berühmter Leuchtturm, eines der Weltwunder?",
-        "optionen": [
-          "Alexandria",
-          "Athen",
-          "Rom",
-          "Karthago"
-        ],
+        "optionen": ["Alexandria", "Athen", "Rom", "Karthago"],
         "richtig": 0
       }
     ]
@@ -761,32 +546,17 @@
     "fragen": [
       {
         "frage": "In welchem Jahr startete die Fußball-Bundesliga?",
-        "optionen": [
-          "1949",
-          "1954",
-          "1974",
-          "1963"
-        ],
+        "optionen": ["1949", "1954", "1974", "1963"],
         "richtig": 3
       },
       {
         "frage": "Wie viele Mannschaften spielen in der Bundesliga?",
-        "optionen": [
-          "16",
-          "18",
-          "20",
-          "22"
-        ],
+        "optionen": ["16", "18", "20", "22"],
         "richtig": 1
       },
       {
         "frage": "Welcher Verein wurde 1964 erster Meister der Bundesliga?",
-        "optionen": [
-          "FC Bayern München",
-          "Borussia Dortmund",
-          "Hamburger SV",
-          "1. FC Köln"
-        ],
+        "optionen": ["FC Bayern München", "Borussia Dortmund", "Hamburger SV", "1. FC Köln"],
         "richtig": 3
       }
     ]
@@ -805,32 +575,17 @@
     "fragen": [
       {
         "frage": "Bei welcher Sportart kombiniert man Skilanglauf und Schießen?",
-        "optionen": [
-          "Nordische Kombination",
-          "Curling",
-          "Biathlon",
-          "Skeleton"
-        ],
+        "optionen": ["Nordische Kombination", "Curling", "Biathlon", "Skeleton"],
         "richtig": 2
       },
       {
         "frage": "Wie heißt die Sportart, bei der man bäuchlings mit dem Kopf voraus den Eiskanal hinunterrast?",
-        "optionen": [
-          "Skeleton",
-          "Rodeln",
-          "Bob",
-          "Buckelpiste"
-        ],
+        "optionen": ["Skeleton", "Rodeln", "Bob", "Buckelpiste"],
         "richtig": 0
       },
       {
         "frage": "Wie heißt der Sprung beim Eiskunstlauf, bei dem man vorwärts abspringt?",
-        "optionen": [
-          "Rittberger",
-          "Salchow",
-          "Axel",
-          "Lutz"
-        ],
+        "optionen": ["Rittberger", "Salchow", "Axel", "Lutz"],
         "richtig": 2
       }
     ]
@@ -849,12 +604,7 @@
     "fragen": [
       {
         "frage": "Wie viele Disziplinen hat der Zehnkampf?",
-        "optionen": [
-          "7",
-          "10",
-          "5",
-          "12"
-        ],
+        "optionen": ["7", "10", "5", "12"],
         "richtig": 1
       },
       {
@@ -869,12 +619,7 @@
       },
       {
         "frage": "Wie lang ist eine Runde im Leichtathletik-Stadion auf der Innenbahn?",
-        "optionen": [
-          "200 Meter",
-          "400 Meter",
-          "500 Meter",
-          "1.000 Meter"
-        ],
+        "optionen": ["200 Meter", "400 Meter", "500 Meter", "1.000 Meter"],
         "richtig": 1
       }
     ]
@@ -893,22 +638,12 @@
     "fragen": [
       {
         "frage": "Welcher Schwimmstil ist der schnellste?",
-        "optionen": [
-          "Brust",
-          "Kraul",
-          "Rücken",
-          "Schmetterling"
-        ],
+        "optionen": ["Brust", "Kraul", "Rücken", "Schmetterling"],
         "richtig": 1
       },
       {
         "frage": "Welcher Schwimmer gewann die meisten olympischen Goldmedaillen?",
-        "optionen": [
-          "Mark Spitz",
-          "Ian Thorpe",
-          "Ryan Lochte",
-          "Michael Phelps"
-        ],
+        "optionen": ["Mark Spitz", "Ian Thorpe", "Ryan Lochte", "Michael Phelps"],
         "richtig": 3
       },
       {
@@ -937,32 +672,17 @@
     "fragen": [
       {
         "frage": "Wer schrieb „Emil und die Detektive“?",
-        "optionen": [
-          "Erich Kästner",
-          "Otfried Preußler",
-          "Michael Ende",
-          "James Krüss"
-        ],
+        "optionen": ["Erich Kästner", "Otfried Preußler", "Michael Ende", "James Krüss"],
         "richtig": 0
       },
       {
         "frage": "Wie heißt der Räuber in Otfried Preußlers berühmtem Buch?",
-        "optionen": [
-          "Rumpelstilzchen",
-          "Räuber Kneißl",
-          "Hotzenplotz",
-          "Schinderhannes"
-        ],
+        "optionen": ["Rumpelstilzchen", "Räuber Kneißl", "Hotzenplotz", "Schinderhannes"],
         "richtig": 2
       },
       {
         "frage": "Welches Tier ist Pu der Bär eigentlich?",
-        "optionen": [
-          "Ein Teddybär",
-          "Ein Waschbär",
-          "Ein Eisbär",
-          "Ein Koala"
-        ],
+        "optionen": ["Ein Teddybär", "Ein Waschbär", "Ein Eisbär", "Ein Koala"],
         "richtig": 0
       }
     ]
@@ -991,22 +711,12 @@
       },
       {
         "frage": "Wie heißt Majas bester Freund, eine etwas faule Biene?",
-        "optionen": [
-          "Max",
-          "Willi",
-          "Benjamin",
-          "Bruno"
-        ],
+        "optionen": ["Max", "Willi", "Benjamin", "Bruno"],
         "richtig": 1
       },
       {
         "frage": "Welcher Zeichentrick-Hase knabbert ständig an einer Karotte?",
-        "optionen": [
-          "Roger Rabbit",
-          "Klopfer",
-          "Max",
-          "Bugs Bunny"
-        ],
+        "optionen": ["Roger Rabbit", "Klopfer", "Max", "Bugs Bunny"],
         "richtig": 3
       }
     ]
@@ -1025,32 +735,17 @@
     "fragen": [
       {
         "frage": "In welchem Land bringt eine Hexe namens Befana die Geschenke?",
-        "optionen": [
-          "Spanien",
-          "Griechenland",
-          "Italien",
-          "Polen"
-        ],
+        "optionen": ["Spanien", "Griechenland", "Italien", "Polen"],
         "richtig": 2
       },
       {
         "frage": "Aus welchem Land stammt der Brauch, einen Weihnachtsbaum aufzustellen?",
-        "optionen": [
-          "Deutschland",
-          "England",
-          "USA",
-          "Schweden"
-        ],
+        "optionen": ["Deutschland", "England", "USA", "Schweden"],
         "richtig": 0
       },
       {
         "frage": "Wie heißt der Weihnachtsmann in Frankreich?",
-        "optionen": [
-          "Sinterklaas",
-          "Father Christmas",
-          "Père Noël",
-          "Julenisse"
-        ],
+        "optionen": ["Sinterklaas", "Father Christmas", "Père Noël", "Julenisse"],
         "richtig": 2
       }
     ]
@@ -1069,32 +764,17 @@
     "fragen": [
       {
         "frage": "Wie heißt eine Zahl, die nur durch 1 und sich selbst teilbar ist?",
-        "optionen": [
-          "Quadratzahl",
-          "Bruchzahl",
-          "Primzahl",
-          "Kubikzahl"
-        ],
+        "optionen": ["Quadratzahl", "Bruchzahl", "Primzahl", "Kubikzahl"],
         "richtig": 2
       },
       {
         "frage": "Was ist ein Dutzend?",
-        "optionen": [
-          "12 Stück",
-          "10 Stück",
-          "20 Stück",
-          "100 Stück"
-        ],
+        "optionen": ["12 Stück", "10 Stück", "20 Stück", "100 Stück"],
         "richtig": 0
       },
       {
         "frage": "Wie schreibt man die Zahl 10 in römischen Zahlen?",
-        "optionen": [
-          "V",
-          "L",
-          "X",
-          "C"
-        ],
+        "optionen": ["V", "L", "X", "C"],
         "richtig": 2
       }
     ]
@@ -1113,32 +793,17 @@
     "fragen": [
       {
         "frage": "Wie viele Ecken hat ein Würfel?",
-        "optionen": [
-          "6",
-          "8",
-          "12",
-          "4"
-        ],
+        "optionen": ["6", "8", "12", "4"],
         "richtig": 1
       },
       {
         "frage": "Wie nennt man ein Achteck mit Fachbegriff?",
-        "optionen": [
-          "Hexagon",
-          "Pentagon",
-          "Dodekagon",
-          "Oktogon"
-        ],
+        "optionen": ["Hexagon", "Pentagon", "Dodekagon", "Oktogon"],
         "richtig": 3
       },
       {
         "frage": "Welche Form haben Stoppschilder?",
-        "optionen": [
-          "Dreieckig",
-          "Achteckig",
-          "Rund",
-          "Sechseckig"
-        ],
+        "optionen": ["Dreieckig", "Achteckig", "Rund", "Sechseckig"],
         "richtig": 1
       }
     ]
@@ -1157,32 +822,17 @@
     "fragen": [
       {
         "frage": "Wie viele Sekunden hat eine Stunde?",
-        "optionen": [
-          "3.600",
-          "600",
-          "6.000",
-          "36.000"
-        ],
+        "optionen": ["3.600", "600", "6.000", "36.000"],
         "richtig": 0
       },
       {
         "frage": "In welcher Stadt steht die Atomuhr, die in Deutschland die offizielle Zeit angibt?",
-        "optionen": [
-          "Berlin",
-          "Frankfurt",
-          "Braunschweig",
-          "München"
-        ],
+        "optionen": ["Berlin", "Frankfurt", "Braunschweig", "München"],
         "richtig": 2
       },
       {
         "frage": "Wie heißt der große Glockenturm in London, der oft „Big Ben“ genannt wird, offiziell?",
-        "optionen": [
-          "Elizabeth Tower",
-          "Tower of London",
-          "Victoria Tower",
-          "Westminster Clock"
-        ],
+        "optionen": ["Elizabeth Tower", "Tower of London", "Victoria Tower", "Westminster Clock"],
         "richtig": 0
       }
     ]
@@ -1201,12 +851,7 @@
     "fragen": [
       {
         "frage": "Welche Farbe entsteht, wenn man Blau und Gelb mischt?",
-        "optionen": [
-          "Lila",
-          "Orange",
-          "Braun",
-          "Grün"
-        ],
+        "optionen": ["Lila", "Orange", "Braun", "Grün"],
         "richtig": 3
       },
       {
@@ -1221,12 +866,7 @@
       },
       {
         "frage": "Wie heißt die Farbe, die man aus Rot und Weiß mischt?",
-        "optionen": [
-          "Lila",
-          "Orange",
-          "Beige",
-          "Rosa"
-        ],
+        "optionen": ["Lila", "Orange", "Beige", "Rosa"],
         "richtig": 3
       }
     ]
@@ -1245,32 +885,17 @@
     "fragen": [
       {
         "frage": "Was passiert, wenn man zwei Nordpole von Magneten zusammenhält?",
-        "optionen": [
-          "Sie ziehen sich an",
-          "Nichts",
-          "Sie werden heiß",
-          "Sie stoßen sich ab"
-        ],
+        "optionen": ["Sie ziehen sich an", "Nichts", "Sie werden heiß", "Sie stoßen sich ab"],
         "richtig": 3
       },
       {
         "frage": "Welches Metall zieht ein Magnet an?",
-        "optionen": [
-          "Kupfer",
-          "Eisen",
-          "Aluminium",
-          "Gold"
-        ],
+        "optionen": ["Kupfer", "Eisen", "Aluminium", "Gold"],
         "richtig": 1
       },
       {
         "frage": "Wie heißt die Einheit, in der man elektrische Spannung misst?",
-        "optionen": [
-          "Watt",
-          "Meter",
-          "Gramm",
-          "Volt"
-        ],
+        "optionen": ["Watt", "Meter", "Gramm", "Volt"],
         "richtig": 3
       }
     ]
@@ -1289,32 +914,17 @@
     "fragen": [
       {
         "frage": "Bei wie viel Grad Celsius kocht Wasser auf Meereshöhe?",
-        "optionen": [
-          "90",
-          "80",
-          "100",
-          "120"
-        ],
+        "optionen": ["90", "80", "100", "120"],
         "richtig": 2
       },
       {
         "frage": "Wie viel Prozent des Wassers auf der Erde ist Salzwasser?",
-        "optionen": [
-          "Etwa 97 Prozent",
-          "Etwa 50 Prozent",
-          "Etwa 70 Prozent",
-          "Etwa 30 Prozent"
-        ],
+        "optionen": ["Etwa 97 Prozent", "Etwa 50 Prozent", "Etwa 70 Prozent", "Etwa 30 Prozent"],
         "richtig": 0
       },
       {
         "frage": "Wie heißt die chemische Formel für Wasser?",
-        "optionen": [
-          "CO₂",
-          "O₂",
-          "H₂O",
-          "NaCl"
-        ],
+        "optionen": ["CO₂", "O₂", "H₂O", "NaCl"],
         "richtig": 2
       }
     ]
@@ -1333,32 +943,17 @@
     "fragen": [
       {
         "frage": "Welches Gemüse ist eigentlich eine Frucht, weil es Kerne hat?",
-        "optionen": [
-          "Karotte",
-          "Tomate",
-          "Kartoffel",
-          "Spinat"
-        ],
+        "optionen": ["Karotte", "Tomate", "Kartoffel", "Spinat"],
         "richtig": 1
       },
       {
         "frage": "Welche Frucht hat ihre Samen außen auf der Haut?",
-        "optionen": [
-          "Kiwi",
-          "Himbeere",
-          "Weintraube",
-          "Erdbeere"
-        ],
+        "optionen": ["Kiwi", "Himbeere", "Weintraube", "Erdbeere"],
         "richtig": 3
       },
       {
         "frage": "Wie heißt die Frucht, die man auch „Chinesische Stachelbeere“ nannte?",
-        "optionen": [
-          "Litschi",
-          "Kiwi",
-          "Physalis",
-          "Granatapfel"
-        ],
+        "optionen": ["Litschi", "Kiwi", "Physalis", "Granatapfel"],
         "richtig": 1
       }
     ]
@@ -1377,12 +972,7 @@
     "fragen": [
       {
         "frage": "In welcher Stadt wurden die Gummibärchen erfunden?",
-        "optionen": [
-          "Bonn",
-          "Köln",
-          "Aachen",
-          "Berlin"
-        ],
+        "optionen": ["Bonn", "Köln", "Aachen", "Berlin"],
         "richtig": 0
       },
       {
@@ -1397,12 +987,7 @@
       },
       {
         "frage": "Welche Stadt ist für ihr Marzipan berühmt?",
-        "optionen": [
-          "Lübeck",
-          "Nürnberg",
-          "Aachen",
-          "Dresden"
-        ],
+        "optionen": ["Lübeck", "Nürnberg", "Aachen", "Dresden"],
         "richtig": 0
       }
     ]
@@ -1431,22 +1016,12 @@
       },
       {
         "frage": "Welche Stadt gab dem Christstollen seinen berühmtesten Namen?",
-        "optionen": [
-          "Leipzig",
-          "Nürnberg",
-          "Dresden",
-          "Aachen"
-        ],
+        "optionen": ["Leipzig", "Nürnberg", "Dresden", "Aachen"],
         "richtig": 2
       },
       {
         "frage": "Woraus wird Baiser gemacht?",
-        "optionen": [
-          "Eiweiß und Zucker",
-          "Eigelb und Mehl",
-          "Sahne und Zucker",
-          "Butter und Mehl"
-        ],
+        "optionen": ["Eiweiß und Zucker", "Eigelb und Mehl", "Sahne und Zucker", "Butter und Mehl"],
         "richtig": 0
       }
     ]
@@ -1465,32 +1040,17 @@
     "fragen": [
       {
         "frage": "Welches ist die größte Insel der Welt?",
-        "optionen": [
-          "Australien",
-          "Borneo",
-          "Madagaskar",
-          "Grönland"
-        ],
+        "optionen": ["Australien", "Borneo", "Madagaskar", "Grönland"],
         "richtig": 3
       },
       {
         "frage": "Welches ist die größte Insel Deutschlands?",
-        "optionen": [
-          "Usedom",
-          "Rügen",
-          "Sylt",
-          "Fehmarn"
-        ],
+        "optionen": ["Usedom", "Rügen", "Sylt", "Fehmarn"],
         "richtig": 1
       },
       {
         "frage": "Auf welcher Insel leben die meisten Lemuren?",
-        "optionen": [
-          "Sri Lanka",
-          "Borneo",
-          "Mauritius",
-          "Madagaskar"
-        ],
+        "optionen": ["Sri Lanka", "Borneo", "Mauritius", "Madagaskar"],
         "richtig": 3
       }
     ]
@@ -1509,22 +1069,12 @@
     "fragen": [
       {
         "frage": "Welche ist die größte heiße Wüste der Welt?",
-        "optionen": [
-          "Gobi",
-          "Kalahari",
-          "Sahara",
-          "Arabische Wüste"
-        ],
+        "optionen": ["Gobi", "Kalahari", "Sahara", "Arabische Wüste"],
         "richtig": 2
       },
       {
         "frage": "Wie heißt ein Ort in der Wüste mit Wasser und Pflanzen?",
-        "optionen": [
-          "Oase",
-          "Düne",
-          "Wadi",
-          "Savanne"
-        ],
+        "optionen": ["Oase", "Düne", "Wadi", "Savanne"],
         "richtig": 0
       },
       {
@@ -1553,32 +1103,17 @@
     "fragen": [
       {
         "frage": "Welcher ist der längste Fluss Europas?",
-        "optionen": [
-          "Donau",
-          "Wolga",
-          "Rhein",
-          "Dnepr"
-        ],
+        "optionen": ["Donau", "Wolga", "Rhein", "Dnepr"],
         "richtig": 1
       },
       {
         "frage": "Welches ist der höchste Berg der Alpen?",
-        "optionen": [
-          "Matterhorn",
-          "Großglockner",
-          "Zugspitze",
-          "Mont Blanc"
-        ],
+        "optionen": ["Matterhorn", "Großglockner", "Zugspitze", "Mont Blanc"],
         "richtig": 3
       },
       {
         "frage": "In welchem Land liegt die Stadt Porto?",
-        "optionen": [
-          "Spanien",
-          "Portugal",
-          "Italien",
-          "Brasilien"
-        ],
+        "optionen": ["Spanien", "Portugal", "Italien", "Brasilien"],
         "richtig": 1
       }
     ]
@@ -1597,32 +1132,17 @@
     "fragen": [
       {
         "frage": "Welcher ist der längste Fluss Afrikas?",
-        "optionen": [
-          "Kongo",
-          "Nil",
-          "Niger",
-          "Sambesi"
-        ],
+        "optionen": ["Kongo", "Nil", "Niger", "Sambesi"],
         "richtig": 1
       },
       {
         "frage": "Wie heißen die großen Wasserfälle zwischen Sambia und Simbabwe?",
-        "optionen": [
-          "Niagarafälle",
-          "Iguazú-Fälle",
-          "Angel Falls",
-          "Victoriafälle"
-        ],
+        "optionen": ["Niagarafälle", "Iguazú-Fälle", "Angel Falls", "Victoriafälle"],
         "richtig": 3
       },
       {
         "frage": "Wie heißt die Hauptstadt von Kenia?",
-        "optionen": [
-          "Daressalam",
-          "Nairobi",
-          "Addis Abeba",
-          "Kampala"
-        ],
+        "optionen": ["Daressalam", "Nairobi", "Addis Abeba", "Kampala"],
         "richtig": 1
       }
     ]
@@ -1641,32 +1161,17 @@
     "fragen": [
       {
         "frage": "Welches ist der höchste Berg der Welt?",
-        "optionen": [
-          "Mount Everest",
-          "K2",
-          "Kangchendzönga",
-          "Lhotse"
-        ],
+        "optionen": ["Mount Everest", "K2", "Kangchendzönga", "Lhotse"],
         "richtig": 0
       },
       {
         "frage": "Welches Land besteht aus über 17.000 Inseln?",
-        "optionen": [
-          "Japan",
-          "Philippinen",
-          "Indonesien",
-          "Malaysia"
-        ],
+        "optionen": ["Japan", "Philippinen", "Indonesien", "Malaysia"],
         "richtig": 2
       },
       {
         "frage": "Wie heißt die Hauptstadt von Japan?",
-        "optionen": [
-          "Tokio",
-          "Kyoto",
-          "Osaka",
-          "Seoul"
-        ],
+        "optionen": ["Tokio", "Kyoto", "Osaka", "Seoul"],
         "richtig": 0
       }
     ]
@@ -1685,32 +1190,17 @@
     "fragen": [
       {
         "frage": "Welcher Kanal verbindet Atlantik und Pazifik?",
-        "optionen": [
-          "Suezkanal",
-          "Nord-Ostsee-Kanal",
-          "Rhein-Main-Donau-Kanal",
-          "Panamakanal"
-        ],
+        "optionen": ["Suezkanal", "Nord-Ostsee-Kanal", "Rhein-Main-Donau-Kanal", "Panamakanal"],
         "richtig": 3
       },
       {
         "frage": "Wie heißt das längste Gebirge der Welt an Land?",
-        "optionen": [
-          "Rocky Mountains",
-          "Anden",
-          "Himalaya",
-          "Appalachen"
-        ],
+        "optionen": ["Rocky Mountains", "Anden", "Himalaya", "Appalachen"],
         "richtig": 1
       },
       {
         "frage": "In welchem Land liegt der Grand Canyon?",
-        "optionen": [
-          "Kanada",
-          "Mexiko",
-          "Peru",
-          "USA"
-        ],
+        "optionen": ["Kanada", "Mexiko", "Peru", "USA"],
         "richtig": 3
       }
     ]
@@ -1729,32 +1219,17 @@
     "fragen": [
       {
         "frage": "Wie heißt der berühmte rote Felsen mitten in Australien?",
-        "optionen": [
-          "Tafelberg",
-          "Ayers Peak",
-          "Uluru",
-          "Kata Rock"
-        ],
+        "optionen": ["Tafelberg", "Ayers Peak", "Uluru", "Kata Rock"],
         "richtig": 2
       },
       {
         "frage": "Wie heißt das größte Korallenriff der Welt vor Australien?",
-        "optionen": [
-          "Great Barrier Reef",
-          "Ningaloo Reef",
-          "Coral Bay",
-          "Blue Reef"
-        ],
+        "optionen": ["Great Barrier Reef", "Ningaloo Reef", "Coral Bay", "Blue Reef"],
         "richtig": 0
       },
       {
         "frage": "Welches Tier ist kein Beuteltier?",
-        "optionen": [
-          "Koala",
-          "Wombat",
-          "Dingo",
-          "Känguru"
-        ],
+        "optionen": ["Koala", "Wombat", "Dingo", "Känguru"],
         "richtig": 2
       }
     ]
@@ -1773,22 +1248,12 @@
     "fragen": [
       {
         "frage": "Wie hieß der berühmte Entfesselungskünstler, der sich aus Ketten und Wassertanks befreite?",
-        "optionen": [
-          "David Copperfield",
-          "Siegfried Fischbacher",
-          "Harry Houdini",
-          "Uri Geller"
-        ],
+        "optionen": ["David Copperfield", "Siegfried Fischbacher", "Harry Houdini", "Uri Geller"],
         "richtig": 2
       },
       {
         "frage": "Welcher Zauberer ließ 1983 die Freiheitsstatue scheinbar verschwinden?",
-        "optionen": [
-          "David Copperfield",
-          "Harry Houdini",
-          "Penn Jillette",
-          "Hans Klok"
-        ],
+        "optionen": ["David Copperfield", "Harry Houdini", "Penn Jillette", "Hans Klok"],
         "richtig": 0
       },
       {
@@ -1817,32 +1282,17 @@
     "fragen": [
       {
         "frage": "Welche Notrufnummer wählt man in ganz Europa für Feuerwehr und Rettungsdienst?",
-        "optionen": [
-          "110",
-          "112",
-          "911",
-          "999"
-        ],
+        "optionen": ["110", "112", "911", "999"],
         "richtig": 1
       },
       {
         "frage": "Was ist die Nummer 110 in Deutschland?",
-        "optionen": [
-          "Feuerwehr",
-          "Giftnotruf",
-          "Pannenhilfe",
-          "Polizei"
-        ],
+        "optionen": ["Feuerwehr", "Giftnotruf", "Pannenhilfe", "Polizei"],
         "richtig": 3
       },
       {
         "frage": "Womit löscht man brennendes Fett in der Pfanne am besten?",
-        "optionen": [
-          "Mit Wasser",
-          "Deckel drauf",
-          "Mit Mehl",
-          "Mit Durchpusten"
-        ],
+        "optionen": ["Mit Wasser", "Deckel drauf", "Mit Mehl", "Mit Durchpusten"],
         "richtig": 1
       }
     ]
@@ -1861,32 +1311,17 @@
     "fragen": [
       {
         "frage": "Wie heißt die linke Seite eines Schiffes in Fahrtrichtung?",
-        "optionen": [
-          "Backbord",
-          "Steuerbord",
-          "Heck",
-          "Bug"
-        ],
+        "optionen": ["Backbord", "Steuerbord", "Heck", "Bug"],
         "richtig": 0
       },
       {
         "frage": "Wie heißt der vordere Teil eines Schiffes?",
-        "optionen": [
-          "Heck",
-          "Kiel",
-          "Bug",
-          "Kombüse"
-        ],
+        "optionen": ["Heck", "Kiel", "Bug", "Kombüse"],
         "richtig": 2
       },
       {
         "frage": "Wie heißt die Küche auf einem Schiff?",
-        "optionen": [
-          "Kombüse",
-          "Kajüte",
-          "Brücke",
-          "Messe"
-        ],
+        "optionen": ["Kombüse", "Kajüte", "Brücke", "Messe"],
         "richtig": 0
       }
     ]
@@ -1905,32 +1340,17 @@
     "fragen": [
       {
         "frage": "Wie heißt ein junges Pferd?",
-        "optionen": [
-          "Kalb",
-          "Lamm",
-          "Ferkel",
-          "Fohlen"
-        ],
+        "optionen": ["Kalb", "Lamm", "Ferkel", "Fohlen"],
         "richtig": 3
       },
       {
         "frage": "Was frisst eine Kuh hauptsächlich?",
-        "optionen": [
-          "Getreide und Fleisch",
-          "Gras und Heu",
-          "Obst",
-          "Insekten"
-        ],
+        "optionen": ["Getreide und Fleisch", "Gras und Heu", "Obst", "Insekten"],
         "richtig": 1
       },
       {
         "frage": "Wie heißt das männliche Schwein?",
-        "optionen": [
-          "Bock",
-          "Hengst",
-          "Stier",
-          "Eber"
-        ],
+        "optionen": ["Bock", "Hengst", "Stier", "Eber"],
         "richtig": 3
       }
     ]
@@ -1949,12 +1369,7 @@
     "fragen": [
       {
         "frage": "Welches ist in Deutschland das häufigste Haustier?",
-        "optionen": [
-          "Hund",
-          "Kaninchen",
-          "Wellensittich",
-          "Katze"
-        ],
+        "optionen": ["Hund", "Kaninchen", "Wellensittich", "Katze"],
         "richtig": 3
       },
       {
@@ -1969,12 +1384,7 @@
       },
       {
         "frage": "Woher stammen Meerschweinchen ursprünglich?",
-        "optionen": [
-          "Aus Afrika",
-          "Aus Asien",
-          "Aus Australien",
-          "Aus Südamerika"
-        ],
+        "optionen": ["Aus Afrika", "Aus Asien", "Aus Australien", "Aus Südamerika"],
         "richtig": 3
       }
     ]
@@ -1993,12 +1403,7 @@
     "fragen": [
       {
         "frage": "Wie heißt der Freund und Helfer von Sherlock Holmes?",
-        "optionen": [
-          "Hercule Poirot",
-          "Inspektor Lestrade",
-          "Dr. Watson",
-          "Professor Moriarty"
-        ],
+        "optionen": ["Hercule Poirot", "Inspektor Lestrade", "Dr. Watson", "Professor Moriarty"],
         "richtig": 2
       },
       {
@@ -2013,12 +1418,7 @@
       },
       {
         "frage": "In welcher Straße wohnt Sherlock Holmes?",
-        "optionen": [
-          "Downing Street",
-          "Oxford Street",
-          "Baker Street",
-          "Abbey Road"
-        ],
+        "optionen": ["Downing Street", "Oxford Street", "Baker Street", "Abbey Road"],
         "richtig": 2
       }
     ]
@@ -2037,32 +1437,17 @@
     "fragen": [
       {
         "frage": "Wie heißt Spider-Man mit bürgerlichem Namen?",
-        "optionen": [
-          "Bruce Wayne",
-          "Peter Parker",
-          "Clark Kent",
-          "Tony Stark"
-        ],
+        "optionen": ["Bruce Wayne", "Peter Parker", "Clark Kent", "Tony Stark"],
         "richtig": 1
       },
       {
         "frage": "Von welchem Planeten stammt Superman?",
-        "optionen": [
-          "Vulkan",
-          "Asgard",
-          "Tatooine",
-          "Krypton"
-        ],
+        "optionen": ["Vulkan", "Asgard", "Tatooine", "Krypton"],
         "richtig": 3
       },
       {
         "frage": "Welcher Superheld trägt einen Schild mit Stern?",
-        "optionen": [
-          "Iron Man",
-          "Captain America",
-          "Thor",
-          "Hulk"
-        ],
+        "optionen": ["Iron Man", "Captain America", "Thor", "Hulk"],
         "richtig": 1
       }
     ]
@@ -2081,32 +1466,17 @@
     "fragen": [
       {
         "frage": "Was erfand Melitta Bentz 1908?",
-        "optionen": [
-          "Den Kaffeefilter aus Papier",
-          "Den Wasserkocher",
-          "Den Toaster",
-          "Den Mixer"
-        ],
+        "optionen": ["Den Kaffeefilter aus Papier", "Den Wasserkocher", "Den Toaster", "Den Mixer"],
         "richtig": 0
       },
       {
         "frage": "Wie heißt das Klebeband, das man in Deutschland oft nach einer Marke benennt?",
-        "optionen": [
-          "Duct",
-          "Uhu",
-          "Tesafilm",
-          "Isolierband"
-        ],
+        "optionen": ["Duct", "Uhu", "Tesafilm", "Isolierband"],
         "richtig": 2
       },
       {
         "frage": "Welche Erfindung verdanken wir dem Deutschen Artur Fischer?",
-        "optionen": [
-          "Den Spreizdübel",
-          "Den Reißverschluss",
-          "Den Kühlschrank",
-          "Den Staubsauger"
-        ],
+        "optionen": ["Den Spreizdübel", "Den Reißverschluss", "Den Kühlschrank", "Den Staubsauger"],
         "richtig": 0
       }
     ]
@@ -2125,22 +1495,12 @@
     "fragen": [
       {
         "frage": "Wie heißt das Schwert von König Artus?",
-        "optionen": [
-          "Excalibur",
-          "Durendal",
-          "Balmung",
-          "Notung"
-        ],
+        "optionen": ["Excalibur", "Durendal", "Balmung", "Notung"],
         "richtig": 0
       },
       {
         "frage": "Wie heißt der Zauberer am Hof von König Artus?",
-        "optionen": [
-          "Gandalf",
-          "Dumbledore",
-          "Merlin",
-          "Morgana"
-        ],
+        "optionen": ["Gandalf", "Dumbledore", "Merlin", "Morgana"],
         "richtig": 2
       },
       {
@@ -2169,32 +1529,17 @@
     "fragen": [
       {
         "frage": "In welchem Bundesland liegt der Europa-Park?",
-        "optionen": [
-          "Bayern",
-          "Rheinland-Pfalz",
-          "Hessen",
-          "Baden-Württemberg"
-        ],
+        "optionen": ["Bayern", "Rheinland-Pfalz", "Hessen", "Baden-Württemberg"],
         "richtig": 3
       },
       {
         "frage": "Wie heißt der Freizeitpark in Brühl bei Köln?",
-        "optionen": [
-          "Heide Park",
-          "Phantasialand",
-          "Movie Park",
-          "Hansa-Park"
-        ],
+        "optionen": ["Heide Park", "Phantasialand", "Movie Park", "Hansa-Park"],
         "richtig": 1
       },
       {
         "frage": "In welchem Land steht das allererste Disneyland?",
-        "optionen": [
-          "Frankreich",
-          "Japan",
-          "Kanada",
-          "USA"
-        ],
+        "optionen": ["Frankreich", "Japan", "Kanada", "USA"],
         "richtig": 3
       }
     ]
@@ -2213,32 +1558,17 @@
     "fragen": [
       {
         "frage": "In welcher Stadt leben die Simpsons?",
-        "optionen": [
-          "Shelbyville",
-          "Quahog",
-          "Springfield",
-          "South Park"
-        ],
+        "optionen": ["Shelbyville", "Quahog", "Springfield", "South Park"],
         "richtig": 2
       },
       {
         "frage": "Wo arbeitet Homer Simpson?",
-        "optionen": [
-          "Im Atomkraftwerk",
-          "In einer Brauerei",
-          "In der Schule",
-          "Im Supermarkt"
-        ],
+        "optionen": ["Im Atomkraftwerk", "In einer Brauerei", "In der Schule", "Im Supermarkt"],
         "richtig": 0
       },
       {
         "frage": "Wie heißt der Barkeeper in Homers Stammkneipe?",
-        "optionen": [
-          "Barney",
-          "Apu",
-          "Moe",
-          "Lenny"
-        ],
+        "optionen": ["Barney", "Apu", "Moe", "Lenny"],
         "richtig": 2
       }
     ]
@@ -2257,22 +1587,12 @@
     "fragen": [
       {
         "frage": "Welcher Schauspieler spielte James Bond als Erster im Kino?",
-        "optionen": [
-          "Roger Moore",
-          "Sean Connery",
-          "George Lazenby",
-          "David Niven"
-        ],
+        "optionen": ["Roger Moore", "Sean Connery", "George Lazenby", "David Niven"],
         "richtig": 1
       },
       {
         "frage": "Wie heißt der Erfinder der Bond-Gadgets?",
-        "optionen": [
-          "M",
-          "Moneypenny",
-          "Felix",
-          "Q"
-        ],
+        "optionen": ["M", "Moneypenny", "Felix", "Q"],
         "richtig": 3
       },
       {
@@ -2301,32 +1621,17 @@
     "fragen": [
       {
         "frage": "In welchen Berg muss der Eine Ring geworfen werden?",
-        "optionen": [
-          "Einsamer Berg",
-          "Schicksalsberg",
-          "Caradhras",
-          "Amon Hen"
-        ],
+        "optionen": ["Einsamer Berg", "Schicksalsberg", "Caradhras", "Amon Hen"],
         "richtig": 1
       },
       {
         "frage": "Wie heißt Frodos treuer Begleiter?",
-        "optionen": [
-          "Meriadoc Brandybock",
-          "Peregrin Tuk",
-          "Bilbo Beutlin",
-          "Samweis Gamdschie"
-        ],
+        "optionen": ["Meriadoc Brandybock", "Peregrin Tuk", "Bilbo Beutlin", "Samweis Gamdschie"],
         "richtig": 3
       },
       {
         "frage": "In welchem Land wurden die Filme gedreht?",
-        "optionen": [
-          "Irland",
-          "Neuseeland",
-          "Schottland",
-          "Kanada"
-        ],
+        "optionen": ["Irland", "Neuseeland", "Schottland", "Kanada"],
         "richtig": 1
       }
     ]
@@ -2345,32 +1650,17 @@
     "fragen": [
       {
         "frage": "Wie heißt Thors Hammer?",
-        "optionen": [
-          "Mjölnir",
-          "Stormbreaker",
-          "Gungnir",
-          "Excalibur"
-        ],
+        "optionen": ["Mjölnir", "Stormbreaker", "Gungnir", "Excalibur"],
         "richtig": 0
       },
       {
         "frage": "Welcher Schauspieler spielte Iron Man?",
-        "optionen": [
-          "Chris Evans",
-          "Chris Hemsworth",
-          "Robert Downey Jr.",
-          "Mark Ruffalo"
-        ],
+        "optionen": ["Chris Evans", "Chris Hemsworth", "Robert Downey Jr.", "Mark Ruffalo"],
         "richtig": 2
       },
       {
         "frage": "Wie viele Infinity-Steine gibt es?",
-        "optionen": [
-          "6",
-          "5",
-          "7",
-          "4"
-        ],
+        "optionen": ["6", "5", "7", "4"],
         "richtig": 0
       }
     ]
@@ -2389,32 +1679,17 @@
     "fragen": [
       {
         "frage": "Aus welchem Musical stammt „Memory“?",
-        "optionen": [
-          "Das Phantom der Oper",
-          "Evita",
-          "Les Misérables",
-          "Cats"
-        ],
+        "optionen": ["Das Phantom der Oper", "Evita", "Les Misérables", "Cats"],
         "richtig": 3
       },
       {
         "frage": "Wer komponierte „Das Phantom der Oper“?",
-        "optionen": [
-          "Stephen Sondheim",
-          "Andrew Lloyd Webber",
-          "Leonard Bernstein",
-          "Elton John"
-        ],
+        "optionen": ["Stephen Sondheim", "Andrew Lloyd Webber", "Leonard Bernstein", "Elton John"],
         "richtig": 1
       },
       {
         "frage": "Welches Musical erzählt Romeo und Julia in New York neu?",
-        "optionen": [
-          "Grease",
-          "Hair",
-          "Chicago",
-          "West Side Story"
-        ],
+        "optionen": ["Grease", "Hair", "Chicago", "West Side Story"],
         "richtig": 3
       }
     ]
@@ -2433,32 +1708,17 @@
     "fragen": [
       {
         "frage": "Welcher Gitarrist zündete 1967 beim Monterey Pop Festival seine Gitarre an?",
-        "optionen": [
-          "Eric Clapton",
-          "Jimmy Page",
-          "Jimi Hendrix",
-          "Pete Townshend"
-        ],
+        "optionen": ["Eric Clapton", "Jimmy Page", "Jimi Hendrix", "Pete Townshend"],
         "richtig": 2
       },
       {
         "frage": "Wie heißt der Sänger der Rolling Stones?",
-        "optionen": [
-          "Mick Jagger",
-          "Keith Richards",
-          "Roger Daltrey",
-          "Robert Plant"
-        ],
+        "optionen": ["Mick Jagger", "Keith Richards", "Roger Daltrey", "Robert Plant"],
         "richtig": 0
       },
       {
         "frage": "Welche Band veröffentlichte „Stairway to Heaven“?",
-        "optionen": [
-          "Deep Purple",
-          "Black Sabbath",
-          "Led Zeppelin",
-          "The Doors"
-        ],
+        "optionen": ["Deep Purple", "Black Sabbath", "Led Zeppelin", "The Doors"],
         "richtig": 2
       }
     ]
@@ -2477,32 +1737,17 @@
     "fragen": [
       {
         "frage": "In welchem Stadtteil von New York entstand der Hip-Hop?",
-        "optionen": [
-          "Brooklyn",
-          "Queens",
-          "Bronx",
-          "Manhattan"
-        ],
+        "optionen": ["Brooklyn", "Queens", "Bronx", "Manhattan"],
         "richtig": 2
       },
       {
         "frage": "Welche deutsche Band hatte 1992 mit „Die da!?!“ einen der ersten großen deutschen Rap-Hits?",
-        "optionen": [
-          "Die Fantastischen Vier",
-          "Fettes Brot",
-          "Absolute Beginner",
-          "Freundeskreis"
-        ],
+        "optionen": ["Die Fantastischen Vier", "Fettes Brot", "Absolute Beginner", "Freundeskreis"],
         "richtig": 0
       },
       {
         "frage": "Wie heißt der Rapper, der als Slim Shady bekannt ist?",
-        "optionen": [
-          "50 Cent",
-          "Dr. Dre",
-          "Eminem",
-          "Snoop Dogg"
-        ],
+        "optionen": ["50 Cent", "Dr. Dre", "Eminem", "Snoop Dogg"],
         "richtig": 2
       }
     ]
@@ -2521,32 +1766,17 @@
     "fragen": [
       {
         "frage": "Wer gewann 2010 für Deutschland den Eurovision Song Contest?",
-        "optionen": [
-          "Nicole",
-          "Lena",
-          "Michael Schulte",
-          "Roman Lob"
-        ],
+        "optionen": ["Nicole", "Lena", "Michael Schulte", "Roman Lob"],
         "richtig": 1
       },
       {
         "frage": "Mit welchem Lied gewann Nicole 1982 für Deutschland?",
-        "optionen": [
-          "Satellite",
-          "Dschinghis Khan",
-          "Johnny Blue",
-          "Ein bißchen Frieden"
-        ],
+        "optionen": ["Satellite", "Dschinghis Khan", "Johnny Blue", "Ein bißchen Frieden"],
         "richtig": 3
       },
       {
         "frage": "In welcher Stadt fand der Wettbewerb 2011 statt, nachdem Lena gewonnen hatte?",
-        "optionen": [
-          "Berlin",
-          "Düsseldorf",
-          "Hamburg",
-          "Köln"
-        ],
+        "optionen": ["Berlin", "Düsseldorf", "Hamburg", "Köln"],
         "richtig": 1
       }
     ]
@@ -2565,32 +1795,17 @@
     "fragen": [
       {
         "frage": "Wer sang „Atemlos durch die Nacht“?",
-        "optionen": [
-          "Helene Fischer",
-          "Andrea Berg",
-          "Vanessa Mai",
-          "Beatrice Egli"
-        ],
+        "optionen": ["Helene Fischer", "Andrea Berg", "Vanessa Mai", "Beatrice Egli"],
         "richtig": 0
       },
       {
         "frage": "Wer sang „99 Luftballons“?",
-        "optionen": [
-          "Ina Deter",
-          "Nina Hagen",
-          "Nena",
-          "Annette Humpe"
-        ],
+        "optionen": ["Ina Deter", "Nina Hagen", "Nena", "Annette Humpe"],
         "richtig": 2
       },
       {
         "frage": "Welcher Stadt, in der er aufwuchs, widmete Herbert Grönemeyer ein Lied?",
-        "optionen": [
-          "Bochum",
-          "Essen",
-          "Dortmund",
-          "Gelsenkirchen"
-        ],
+        "optionen": ["Bochum", "Essen", "Dortmund", "Gelsenkirchen"],
         "richtig": 0
       }
     ]
@@ -2609,32 +1824,17 @@
     "fragen": [
       {
         "frage": "In welcher Stadt gilt der Jazz als entstanden?",
-        "optionen": [
-          "Chicago",
-          "New York",
-          "Memphis",
-          "New Orleans"
-        ],
+        "optionen": ["Chicago", "New York", "Memphis", "New Orleans"],
         "richtig": 3
       },
       {
         "frage": "Welches Instrument spielte Louis Armstrong?",
-        "optionen": [
-          "Saxofon",
-          "Trompete",
-          "Klavier",
-          "Posaune"
-        ],
+        "optionen": ["Saxofon", "Trompete", "Klavier", "Posaune"],
         "richtig": 1
       },
       {
         "frage": "Unter wessen Namen erschien 1959 das Jazzalbum „Kind of Blue“?",
-        "optionen": [
-          "Dizzy Gillespie",
-          "Duke Ellington",
-          "Charlie Parker",
-          "Miles Davis"
-        ],
+        "optionen": ["Dizzy Gillespie", "Duke Ellington", "Charlie Parker", "Miles Davis"],
         "richtig": 3
       }
     ]
@@ -2663,22 +1863,12 @@
       },
       {
         "frage": "Wie heißt das berühmte Opernhaus in Mailand?",
-        "optionen": [
-          "La Fenice",
-          "Teatro alla Scala",
-          "Teatro di San Carlo",
-          "Arena di Verona"
-        ],
+        "optionen": ["La Fenice", "Teatro alla Scala", "Teatro di San Carlo", "Arena di Verona"],
         "richtig": 1
       },
       {
         "frage": "Welche Oper von Giuseppe Verdi spielt im alten Ägypten?",
-        "optionen": [
-          "La Traviata",
-          "Rigoletto",
-          "Nabucco",
-          "Aida"
-        ],
+        "optionen": ["La Traviata", "Rigoletto", "Nabucco", "Aida"],
         "richtig": 3
       }
     ]
@@ -2697,32 +1887,17 @@
     "fragen": [
       {
         "frage": "Welche Kunstschule wurde 1919 in Weimar gegründet?",
-        "optionen": [
-          "Werkbund",
-          "Jugendstil-Akademie",
-          "Bauhaus",
-          "Kunstgewerbeschule Dessau"
-        ],
+        "optionen": ["Werkbund", "Jugendstil-Akademie", "Bauhaus", "Kunstgewerbeschule Dessau"],
         "richtig": 2
       },
       {
         "frage": "Welcher Architekt entwarf die Sagrada Família in Barcelona?",
-        "optionen": [
-          "Antoni Gaudí",
-          "Le Corbusier",
-          "Frank Gehry",
-          "Santiago Calatrava"
-        ],
+        "optionen": ["Antoni Gaudí", "Le Corbusier", "Frank Gehry", "Santiago Calatrava"],
         "richtig": 0
       },
       {
         "frage": "Welcher Baustil hat spitze Bögen und große bunte Kirchenfenster?",
-        "optionen": [
-          "Romanik",
-          "Barock",
-          "Gotik",
-          "Renaissance"
-        ],
+        "optionen": ["Romanik", "Barock", "Gotik", "Renaissance"],
         "richtig": 2
       }
     ]
@@ -2741,32 +1916,17 @@
     "fragen": [
       {
         "frage": "Welche Modeschöpferin erfand das „kleine Schwarze“?",
-        "optionen": [
-          "Vivienne Westwood",
-          "Coco Chanel",
-          "Jil Sander",
-          "Donatella Versace"
-        ],
+        "optionen": ["Vivienne Westwood", "Coco Chanel", "Jil Sander", "Donatella Versace"],
         "richtig": 1
       },
       {
         "frage": "Aus welchem Land kommt das Modehaus Gucci?",
-        "optionen": [
-          "Frankreich",
-          "Spanien",
-          "Schweiz",
-          "Italien"
-        ],
+        "optionen": ["Frankreich", "Spanien", "Schweiz", "Italien"],
         "richtig": 3
       },
       {
         "frage": "Welcher deutsche Modeschöpfer war Chefdesigner bei Chanel?",
-        "optionen": [
-          "Wolfgang Joop",
-          "Karl Lagerfeld",
-          "Hugo Boss",
-          "Harald Glööckler"
-        ],
+        "optionen": ["Wolfgang Joop", "Karl Lagerfeld", "Hugo Boss", "Harald Glööckler"],
         "richtig": 1
       }
     ]
@@ -2785,32 +1945,17 @@
     "fragen": [
       {
         "frage": "Wie heißt die Öffnung im Objektiv, durch die Licht fällt und deren Größe man einstellt?",
-        "optionen": [
-          "Blende",
-          "Verschluss",
-          "Sucher",
-          "Zoom"
-        ],
+        "optionen": ["Blende", "Verschluss", "Sucher", "Zoom"],
         "richtig": 0
       },
       {
         "frage": "Was bedeutet das Wort „Pixel“?",
-        "optionen": [
-          "Bildgröße",
-          "Farbschicht",
-          "Bildpunkt",
-          "Lichtstärke"
-        ],
+        "optionen": ["Bildgröße", "Farbschicht", "Bildpunkt", "Lichtstärke"],
         "richtig": 2
       },
       {
         "frage": "Welche Firma brachte mit „Sofortbildkameras“ das Foto zum Sofortmitnehmen?",
-        "optionen": [
-          "Polaroid",
-          "Kodak",
-          "Leica",
-          "Canon"
-        ],
+        "optionen": ["Polaroid", "Kodak", "Leica", "Canon"],
         "richtig": 0
       }
     ]
@@ -2829,32 +1974,17 @@
     "fragen": [
       {
         "frage": "Welcher Künstler malte Suppendosen der Marke Campbell's?",
-        "optionen": [
-          "Andy Warhol",
-          "Roy Lichtenstein",
-          "Keith Haring",
-          "Jackson Pollock"
-        ],
+        "optionen": ["Andy Warhol", "Roy Lichtenstein", "Keith Haring", "Jackson Pollock"],
         "richtig": 0
       },
       {
         "frage": "Welcher Maler war Mitbegründer des Kubismus?",
-        "optionen": [
-          "Henri Matisse",
-          "Joan Miró",
-          "Pablo Picasso",
-          "Marc Chagall"
-        ],
+        "optionen": ["Henri Matisse", "Joan Miró", "Pablo Picasso", "Marc Chagall"],
         "richtig": 2
       },
       {
         "frage": "Welche Künstlergruppe gründeten Kandinsky und Franz Marc in München?",
-        "optionen": [
-          "Der Blaue Reiter",
-          "Die Brücke",
-          "Fluxus",
-          "Dada"
-        ],
+        "optionen": ["Der Blaue Reiter", "Die Brücke", "Fluxus", "Dada"],
         "richtig": 0
       }
     ]
@@ -2883,22 +2013,12 @@
       },
       {
         "frage": "Wer schrieb „Die Räuber“?",
-        "optionen": [
-          "Goethe",
-          "Friedrich Schiller",
-          "Georg Büchner",
-          "Heinrich von Kleist"
-        ],
+        "optionen": ["Goethe", "Friedrich Schiller", "Georg Büchner", "Heinrich von Kleist"],
         "richtig": 1
       },
       {
         "frage": "Wer erfand die Figur des „Struwwelpeter“?",
-        "optionen": [
-          "Wilhelm Busch",
-          "Jacob Grimm",
-          "E. T. A. Hoffmann",
-          "Heinrich Hoffmann"
-        ],
+        "optionen": ["Wilhelm Busch", "Jacob Grimm", "E. T. A. Hoffmann", "Heinrich Hoffmann"],
         "richtig": 3
       }
     ]
@@ -2927,12 +2047,7 @@
       },
       {
         "frage": "Wer schrieb „Krieg und Frieden“?",
-        "optionen": [
-          "Leo Tolstoi",
-          "Fjodor Dostojewski",
-          "Anton Tschechow",
-          "Alexander Puschkin"
-        ],
+        "optionen": ["Leo Tolstoi", "Fjodor Dostojewski", "Anton Tschechow", "Alexander Puschkin"],
         "richtig": 0
       },
       {
@@ -2961,32 +2076,17 @@
     "fragen": [
       {
         "frage": "Welcher Prinz sagt „Sein oder nicht sein“?",
-        "optionen": [
-          "Macbeth",
-          "Hamlet",
-          "Othello",
-          "Lear"
-        ],
+        "optionen": ["Macbeth", "Hamlet", "Othello", "Lear"],
         "richtig": 1
       },
       {
         "frage": "In welcher Stadt wurde Shakespeare geboren?",
-        "optionen": [
-          "London",
-          "Oxford",
-          "Canterbury",
-          "Stratford-upon-Avon"
-        ],
+        "optionen": ["London", "Oxford", "Canterbury", "Stratford-upon-Avon"],
         "richtig": 3
       },
       {
         "frage": "Wie hieß Shakespeares berühmtes Theater in London?",
-        "optionen": [
-          "Old Vic",
-          "Globe Theatre",
-          "Royal Albert Hall",
-          "Covent Garden"
-        ],
+        "optionen": ["Old Vic", "Globe Theatre", "Royal Albert Hall", "Covent Garden"],
         "richtig": 1
       }
     ]
@@ -3005,32 +2105,17 @@
     "fragen": [
       {
         "frage": "Welcher ägyptische Gott hat einen Schakalkopf?",
-        "optionen": [
-          "Horus",
-          "Anubis",
-          "Thot",
-          "Re"
-        ],
+        "optionen": ["Horus", "Anubis", "Thot", "Re"],
         "richtig": 1
       },
       {
         "frage": "Wie hieß der Sonnengott der alten Ägypter?",
-        "optionen": [
-          "Osiris",
-          "Seth",
-          "Ptah",
-          "Re"
-        ],
+        "optionen": ["Osiris", "Seth", "Ptah", "Re"],
         "richtig": 3
       },
       {
         "frage": "Welche Göttin wurde oft als Katze dargestellt?",
-        "optionen": [
-          "Isis",
-          "Bastet",
-          "Hathor",
-          "Sachmet"
-        ],
+        "optionen": ["Isis", "Bastet", "Hathor", "Sachmet"],
         "richtig": 1
       }
     ]
@@ -3049,12 +2134,7 @@
     "fragen": [
       {
         "frage": "Welches Gefängnis stürmten die Pariser am 14. Juli 1789?",
-        "optionen": [
-          "Bastille",
-          "Conciergerie",
-          "Louvre",
-          "Tuilerien"
-        ],
+        "optionen": ["Bastille", "Conciergerie", "Louvre", "Tuilerien"],
         "richtig": 0
       },
       {
@@ -3069,12 +2149,7 @@
       },
       {
         "frage": "Welcher König wurde 1793 hingerichtet?",
-        "optionen": [
-          "Ludwig XVI.",
-          "Ludwig XIV.",
-          "Ludwig XV.",
-          "Karl X."
-        ],
+        "optionen": ["Ludwig XVI.", "Ludwig XIV.", "Ludwig XV.", "Karl X."],
         "richtig": 0
       }
     ]
@@ -3113,12 +2188,7 @@
       },
       {
         "frage": "Nach welchem Seefahrer ist Amerika benannt?",
-        "optionen": [
-          "Christoph Kolumbus",
-          "John Cabot",
-          "Henry Hudson",
-          "Amerigo Vespucci"
-        ],
+        "optionen": ["Christoph Kolumbus", "John Cabot", "Henry Hudson", "Amerigo Vespucci"],
         "richtig": 3
       }
     ]
@@ -3137,32 +2207,17 @@
     "fragen": [
       {
         "frage": "Wer war der erste Präsident der USA?",
-        "optionen": [
-          "Thomas Jefferson",
-          "John Adams",
-          "George Washington",
-          "Benjamin Franklin"
-        ],
+        "optionen": ["Thomas Jefferson", "John Adams", "George Washington", "Benjamin Franklin"],
         "richtig": 2
       },
       {
         "frage": "Welcher Präsident schaffte die Sklaverei ab?",
-        "optionen": [
-          "Abraham Lincoln",
-          "Ulysses S. Grant",
-          "Andrew Jackson",
-          "Theodore Roosevelt"
-        ],
+        "optionen": ["Abraham Lincoln", "Ulysses S. Grant", "Andrew Jackson", "Theodore Roosevelt"],
         "richtig": 0
       },
       {
         "frage": "Welcher Präsident trat 1974 nach der Watergate-Affäre zurück?",
-        "optionen": [
-          "Gerald Ford",
-          "Lyndon B. Johnson",
-          "Richard Nixon",
-          "Jimmy Carter"
-        ],
+        "optionen": ["Gerald Ford", "Lyndon B. Johnson", "Richard Nixon", "Jimmy Carter"],
         "richtig": 2
       }
     ]
@@ -3181,32 +2236,17 @@
     "fragen": [
       {
         "frage": "Welcher Palast in London ist die offizielle Residenz des britischen Monarchen?",
-        "optionen": [
-          "Windsor Castle",
-          "Kensington Palace",
-          "Buckingham Palace",
-          "Balmoral"
-        ],
+        "optionen": ["Windsor Castle", "Kensington Palace", "Buckingham Palace", "Balmoral"],
         "richtig": 2
       },
       {
         "frage": "Wie heißt der älteste Sohn von König Charles III.?",
-        "optionen": [
-          "William",
-          "Harry",
-          "Andrew",
-          "Edward"
-        ],
+        "optionen": ["William", "Harry", "Andrew", "Edward"],
         "richtig": 0
       },
       {
-        "frage": "Welche Königin regierte Großbritannien 63 Jahre im 19. Jahrhundert?",
-        "optionen": [
-          "Elizabeth I.",
-          "Anne",
-          "Victoria",
-          "Mary"
-        ],
+        "frage": "Welche Königin regierte Großbritannien 63 Jahre lang, bis kurz nach 1900?",
+        "optionen": ["Elizabeth I.", "Anne", "Victoria", "Mary"],
         "richtig": 2
       }
     ]
@@ -3225,22 +2265,12 @@
     "fragen": [
       {
         "frage": "Welcher griechische Mathematiker ist für den Satz a² + b² = c² bekannt?",
-        "optionen": [
-          "Euklid",
-          "Pythagoras",
-          "Archimedes",
-          "Thales"
-        ],
+        "optionen": ["Euklid", "Pythagoras", "Archimedes", "Thales"],
         "richtig": 1
       },
       {
         "frage": "Welcher Mathematiker rief angeblich „Heureka!“ in der Badewanne?",
-        "optionen": [
-          "Pythagoras",
-          "Euklid",
-          "Platon",
-          "Archimedes"
-        ],
+        "optionen": ["Pythagoras", "Euklid", "Platon", "Archimedes"],
         "richtig": 3
       },
       {
@@ -3279,12 +2309,7 @@
       },
       {
         "frage": "Welcher Physiker entdeckte die nach ihm benannten Röntgenstrahlen?",
-        "optionen": [
-          "Max Planck",
-          "Heinrich Hertz",
-          "Wilhelm Conrad Röntgen",
-          "Albert Einstein"
-        ],
+        "optionen": ["Max Planck", "Heinrich Hertz", "Wilhelm Conrad Röntgen", "Albert Einstein"],
         "richtig": 2
       },
       {
@@ -3313,32 +2338,17 @@
     "fragen": [
       {
         "frage": "Welches Gas sorgt in Sprudelwasser für die Bläschen?",
-        "optionen": [
-          "Sauerstoff",
-          "Stickstoff",
-          "Helium",
-          "Kohlendioxid"
-        ],
+        "optionen": ["Sauerstoff", "Stickstoff", "Helium", "Kohlendioxid"],
         "richtig": 3
       },
       {
         "frage": "Was ist der chemische Name für Kochsalz?",
-        "optionen": [
-          "Kaliumchlorid",
-          "Natriumchlorid",
-          "Natriumcarbonat",
-          "Calciumchlorid"
-        ],
+        "optionen": ["Kaliumchlorid", "Natriumchlorid", "Natriumcarbonat", "Calciumchlorid"],
         "richtig": 1
       },
       {
         "frage": "Welchen pH-Wert hat reines Wasser?",
-        "optionen": [
-          "0",
-          "14",
-          "1",
-          "7"
-        ],
+        "optionen": ["0", "14", "1", "7"],
         "richtig": 3
       }
     ]
@@ -3357,32 +2367,17 @@
     "fragen": [
       {
         "frage": "Wie viele Chromosomen hat ein Mensch normalerweise?",
-        "optionen": [
-          "23",
-          "44",
-          "48",
-          "46"
-        ],
+        "optionen": ["23", "44", "48", "46"],
         "richtig": 3
       },
       {
         "frage": "Welcher Mönch entdeckte mit Erbsen die Regeln der Vererbung?",
-        "optionen": [
-          "Charles Darwin",
-          "Gregor Mendel",
-          "Louis Pasteur",
-          "Robert Koch"
-        ],
+        "optionen": ["Charles Darwin", "Gregor Mendel", "Louis Pasteur", "Robert Koch"],
         "richtig": 1
       },
       {
         "frage": "Wie hieß das erste Säugetier, das aus einer Körperzelle eines erwachsenen Tieres geklont wurde, ein Schaf?",
-        "optionen": [
-          "Molly",
-          "Polly",
-          "Daisy",
-          "Dolly"
-        ],
+        "optionen": ["Molly", "Polly", "Daisy", "Dolly"],
         "richtig": 3
       }
     ]
@@ -3401,32 +2396,17 @@
     "fragen": [
       {
         "frage": "Welcher Teil des Gehirns ist besonders wichtig für Gleichgewicht und Bewegung?",
-        "optionen": [
-          "Hirnstamm",
-          "Hypophyse",
-          "Kleinhirn",
-          "Hippocampus"
-        ],
+        "optionen": ["Hirnstamm", "Hypophyse", "Kleinhirn", "Hippocampus"],
         "richtig": 2
       },
       {
         "frage": "Welche Hirnregion ist besonders wichtig, um neue Erinnerungen zu bilden?",
-        "optionen": [
-          "Hippocampus",
-          "Kleinhirn",
-          "Mandelkern",
-          "Balken"
-        ],
+        "optionen": ["Hippocampus", "Kleinhirn", "Mandelkern", "Balken"],
         "richtig": 0
       },
       {
         "frage": "Wie nennt man die Nervenzellen im Gehirn?",
-        "optionen": [
-          "Synapsen",
-          "Axone",
-          "Neuronen",
-          "Gliazellen"
-        ],
+        "optionen": ["Synapsen", "Axone", "Neuronen", "Gliazellen"],
         "richtig": 2
       }
     ]
@@ -3445,32 +2425,17 @@
     "fragen": [
       {
         "frage": "Wofür steht „www“ in Internetadressen?",
-        "optionen": [
-          "World Wide Window",
-          "World Wide Web",
-          "Web Wide World",
-          "Wireless Web Work"
-        ],
+        "optionen": ["World Wide Window", "World Wide Web", "Web Wide World", "Wireless Web Work"],
         "richtig": 1
       },
       {
         "frage": "Welche Suchmaschine wurde 1998 gegründet und ist heute die größte der Welt?",
-        "optionen": [
-          "Yahoo",
-          "Bing",
-          "AltaVista",
-          "Google"
-        ],
+        "optionen": ["Yahoo", "Bing", "AltaVista", "Google"],
         "richtig": 3
       },
       {
         "frage": "Wie heißt die Plattform, auf der man Videos hochlädt und die seit 2006 zu Google gehört?",
-        "optionen": [
-          "Vimeo",
-          "YouTube",
-          "TikTok",
-          "Twitch"
-        ],
+        "optionen": ["Vimeo", "YouTube", "TikTok", "Twitch"],
         "richtig": 1
       }
     ]
@@ -3489,32 +2454,17 @@
     "fragen": [
       {
         "frage": "Wie hieß eines der ersten Videospiele, ein Tennisspiel mit zwei Strichen, von 1972?",
-        "optionen": [
-          "Pong",
-          "Tetris",
-          "Pac-Man",
-          "Asteroids"
-        ],
+        "optionen": ["Pong", "Tetris", "Pac-Man", "Asteroids"],
         "richtig": 0
       },
       {
         "frage": "Welche Firma stellt die PlayStation her?",
-        "optionen": [
-          "Nintendo",
-          "Microsoft",
-          "Sony",
-          "Sega"
-        ],
+        "optionen": ["Nintendo", "Microsoft", "Sony", "Sega"],
         "richtig": 2
       },
       {
         "frage": "Welche gelbe Spielfigur frisst in einem Labyrinth Punkte und flieht vor Geistern?",
-        "optionen": [
-          "Pac-Man",
-          "Kirby",
-          "Sonic",
-          "Yoshi"
-        ],
+        "optionen": ["Pac-Man", "Kirby", "Sonic", "Yoshi"],
         "richtig": 0
       }
     ]
@@ -3533,32 +2483,17 @@
     "fragen": [
       {
         "frage": "In welcher Stadt steht die Oper mit dem Dach aus weißen Segeln?",
-        "optionen": [
-          "Sydney",
-          "Melbourne",
-          "Auckland",
-          "Kapstadt"
-        ],
+        "optionen": ["Sydney", "Melbourne", "Auckland", "Kapstadt"],
         "richtig": 0
       },
       {
         "frage": "Welche Stadt nennt man „Big Apple“?",
-        "optionen": [
-          "Chicago",
-          "Los Angeles",
-          "New York",
-          "Boston"
-        ],
+        "optionen": ["Chicago", "Los Angeles", "New York", "Boston"],
         "richtig": 2
       },
       {
         "frage": "In welcher Stadt steht die Christusstatue auf dem Corcovado?",
-        "optionen": [
-          "Rio de Janeiro",
-          "São Paulo",
-          "Buenos Aires",
-          "Lissabon"
-        ],
+        "optionen": ["Rio de Janeiro", "São Paulo", "Buenos Aires", "Lissabon"],
         "richtig": 0
       }
     ]
@@ -3577,32 +2512,17 @@
     "fragen": [
       {
         "frage": "Welche Stadt nennt man „Elbflorenz“?",
-        "optionen": [
-          "Magdeburg",
-          "Hamburg",
-          "Meißen",
-          "Dresden"
-        ],
+        "optionen": ["Magdeburg", "Hamburg", "Meißen", "Dresden"],
         "richtig": 3
       },
       {
         "frage": "In welcher Stadt steht die Porta Nigra?",
-        "optionen": [
-          "Köln",
-          "Trier",
-          "Mainz",
-          "Aachen"
-        ],
+        "optionen": ["Köln", "Trier", "Mainz", "Aachen"],
         "richtig": 1
       },
       {
         "frage": "Welche Stadt ist die Landeshauptstadt von Niedersachsen?",
-        "optionen": [
-          "Braunschweig",
-          "Oldenburg",
-          "Göttingen",
-          "Hannover"
-        ],
+        "optionen": ["Braunschweig", "Oldenburg", "Göttingen", "Hannover"],
         "richtig": 3
       }
     ]
@@ -3621,22 +2541,12 @@
     "fragen": [
       {
         "frage": "Welcher war 1970 der erste Nationalpark Deutschlands?",
-        "optionen": [
-          "Berchtesgaden",
-          "Harz",
-          "Bayerischer Wald",
-          "Wattenmeer"
-        ],
+        "optionen": ["Berchtesgaden", "Harz", "Bayerischer Wald", "Wattenmeer"],
         "richtig": 2
       },
       {
         "frage": "Welcher ist der älteste Nationalpark der Welt?",
-        "optionen": [
-          "Yellowstone",
-          "Yosemite",
-          "Grand Canyon",
-          "Serengeti"
-        ],
+        "optionen": ["Yellowstone", "Yosemite", "Grand Canyon", "Serengeti"],
         "richtig": 0
       },
       {
@@ -3665,32 +2575,17 @@
     "fragen": [
       {
         "frage": "Wie heißt das Gebiet rund um den Pazifik mit besonders vielen Vulkanen?",
-        "optionen": [
-          "Ring of Ice",
-          "Pazifischer Feuerring",
-          "Pazifischer Gürtel",
-          "Magma-Bogen"
-        ],
+        "optionen": ["Ring of Ice", "Pazifischer Feuerring", "Pazifischer Gürtel", "Magma-Bogen"],
         "richtig": 1
       },
       {
         "frage": "Mit welchem Gerät misst man Erdbeben?",
-        "optionen": [
-          "Barometer",
-          "Hygrometer",
-          "Anemometer",
-          "Seismograf"
-        ],
+        "optionen": ["Barometer", "Hygrometer", "Anemometer", "Seismograf"],
         "richtig": 3
       },
       {
         "frage": "Welche römische Stadt wurde 79 nach Christus vom Vesuv verschüttet?",
-        "optionen": [
-          "Ostia",
-          "Pompeji",
-          "Paestum",
-          "Syrakus"
-        ],
+        "optionen": ["Ostia", "Pompeji", "Paestum", "Syrakus"],
         "richtig": 1
       }
     ]
@@ -3709,22 +2604,12 @@
     "fragen": [
       {
         "frage": "Welche Farbe hat ein Smaragd?",
-        "optionen": [
-          "Rot",
-          "Grün",
-          "Blau",
-          "Gelb"
-        ],
+        "optionen": ["Rot", "Grün", "Blau", "Gelb"],
         "richtig": 1
       },
       {
         "frage": "Aus welchem Material besteht eine Perle hauptsächlich?",
-        "optionen": [
-          "Quarz",
-          "Glas",
-          "Bernstein",
-          "Perlmutt aus Kalk"
-        ],
+        "optionen": ["Quarz", "Glas", "Bernstein", "Perlmutt aus Kalk"],
         "richtig": 3
       },
       {
@@ -3753,22 +2638,12 @@
     "fragen": [
       {
         "frage": "Welcher Pilz mit roter Kappe und weißen Punkten ist giftig?",
-        "optionen": [
-          "Fliegenpilz",
-          "Steinpilz",
-          "Pfifferling",
-          "Champignon"
-        ],
+        "optionen": ["Fliegenpilz", "Steinpilz", "Pfifferling", "Champignon"],
         "richtig": 0
       },
       {
         "frage": "Welcher sehr teure Pilz wächst unter der Erde und wird oft mit Hunden gesucht?",
-        "optionen": [
-          "Morchel",
-          "Shiitake",
-          "Trüffel",
-          "Austernpilz"
-        ],
+        "optionen": ["Morchel", "Shiitake", "Trüffel", "Austernpilz"],
         "richtig": 2
       },
       {
@@ -3797,32 +2672,17 @@
     "fragen": [
       {
         "frage": "Aus welchem Land stammt der Tee ursprünglich?",
-        "optionen": [
-          "Indien",
-          "Japan",
-          "England",
-          "China"
-        ],
+        "optionen": ["Indien", "Japan", "England", "China"],
         "richtig": 3
       },
       {
         "frage": "Welcher grüne Tee wird in Japan als Pulver aufgeschlagen?",
-        "optionen": [
-          "Sencha",
-          "Matcha",
-          "Oolong",
-          "Rooibos"
-        ],
+        "optionen": ["Sencha", "Matcha", "Oolong", "Rooibos"],
         "richtig": 1
       },
       {
         "frage": "Welche Region in Deutschland ist für ihren starken Tee mit Kluntje bekannt?",
-        "optionen": [
-          "Schwarzwald",
-          "Allgäu",
-          "Spreewald",
-          "Ostfriesland"
-        ],
+        "optionen": ["Schwarzwald", "Allgäu", "Spreewald", "Ostfriesland"],
         "richtig": 3
       }
     ]
@@ -3841,32 +2701,17 @@
     "fragen": [
       {
         "frage": "Welches Land erntet den meisten Kakao der Welt?",
-        "optionen": [
-          "Brasilien",
-          "Ghana",
-          "Elfenbeinküste",
-          "Ecuador"
-        ],
+        "optionen": ["Brasilien", "Ghana", "Elfenbeinküste", "Ecuador"],
         "richtig": 2
       },
       {
         "frage": "Welche Schokolade enthält keine fettfreie Kakaomasse, sondern als Kakaobestandteil nur Kakaobutter?",
-        "optionen": [
-          "Weiße Schokolade",
-          "Vollmilchschokolade",
-          "Zartbitterschokolade",
-          "Nougat"
-        ],
+        "optionen": ["Weiße Schokolade", "Vollmilchschokolade", "Zartbitterschokolade", "Nougat"],
         "richtig": 0
       },
       {
         "frage": "Wer erfand in der Schweiz das Conchieren, das Schokolade zartschmelzend macht?",
-        "optionen": [
-          "Henri Nestlé",
-          "Daniel Peter",
-          "Rodolphe Lindt",
-          "Philippe Suchard"
-        ],
+        "optionen": ["Henri Nestlé", "Daniel Peter", "Rodolphe Lindt", "Philippe Suchard"],
         "richtig": 2
       }
     ]
@@ -3885,32 +2730,17 @@
     "fragen": [
       {
         "frage": "Welche Pizza ist nach einer Königin benannt?",
-        "optionen": [
-          "Marinara",
-          "Capricciosa",
-          "Margherita",
-          "Quattro Stagioni"
-        ],
+        "optionen": ["Marinara", "Capricciosa", "Margherita", "Quattro Stagioni"],
         "richtig": 2
       },
       {
         "frage": "Was ist Risotto?",
-        "optionen": [
-          "Ein cremiges Reisgericht",
-          "Eine Nudelsorte",
-          "Ein Brot",
-          "Eine Fischsuppe"
-        ],
+        "optionen": ["Ein cremiges Reisgericht", "Eine Nudelsorte", "Ein Brot", "Eine Fischsuppe"],
         "richtig": 0
       },
       {
         "frage": "Welcher Käse gehört klassisch auf eine Pizza Margherita?",
-        "optionen": [
-          "Parmesan",
-          "Gorgonzola",
-          "Mozzarella",
-          "Pecorino"
-        ],
+        "optionen": ["Parmesan", "Gorgonzola", "Mozzarella", "Pecorino"],
         "richtig": 2
       }
     ]
@@ -3929,22 +2759,12 @@
     "fragen": [
       {
         "frage": "Wie heißt die scharfe grüne Paste, die oft zu Sushi gereicht wird?",
-        "optionen": [
-          "Miso",
-          "Wasabi",
-          "Gari",
-          "Sambal"
-        ],
+        "optionen": ["Miso", "Wasabi", "Gari", "Sambal"],
         "richtig": 1
       },
       {
         "frage": "Aus welchem Land stammt das Nudelgericht Pad Thai?",
-        "optionen": [
-          "Vietnam",
-          "China",
-          "Indonesien",
-          "Thailand"
-        ],
+        "optionen": ["Vietnam", "China", "Indonesien", "Thailand"],
         "richtig": 3
       },
       {
@@ -3973,32 +2793,17 @@
     "fragen": [
       {
         "frage": "Wie viele Feldspieler hat eine Handballmannschaft auf dem Platz, ohne Torwart?",
-        "optionen": [
-          "6",
-          "5",
-          "7",
-          "10"
-        ],
+        "optionen": ["6", "5", "7", "10"],
         "richtig": 0
       },
       {
         "frage": "Wie viele Schritte darf man mit dem Ball in der Hand höchstens machen?",
-        "optionen": [
-          "2",
-          "4",
-          "3",
-          "5"
-        ],
+        "optionen": ["2", "4", "3", "5"],
         "richtig": 2
       },
       {
         "frage": "Wann wurde Deutschland zuletzt Handball-Weltmeister der Männer?",
-        "optionen": [
-          "2007",
-          "1978",
-          "2016",
-          "1990"
-        ],
+        "optionen": ["2007", "1978", "2016", "1990"],
         "richtig": 0
       }
     ]
@@ -4017,32 +2822,17 @@
     "fragen": [
       {
         "frage": "Welcher Boxer sagte „Ich schwebe wie ein Schmetterling und steche wie eine Biene“?",
-        "optionen": [
-          "Mike Tyson",
-          "George Foreman",
-          "Joe Frazier",
-          "Muhammad Ali"
-        ],
+        "optionen": ["Mike Tyson", "George Foreman", "Joe Frazier", "Muhammad Ali"],
         "richtig": 3
       },
       {
         "frage": "Wie heißen die ukrainischen Brüder, die lange die Schwergewichts-Titel hielten?",
-        "optionen": [
-          "Usyk",
-          "Klitschko",
-          "Lomachenko",
-          "Glowazki"
-        ],
+        "optionen": ["Usyk", "Klitschko", "Lomachenko", "Glowazki"],
         "richtig": 1
       },
       {
         "frage": "Wie lange dauert eine Runde im Profiboxen der Männer?",
-        "optionen": [
-          "2 Minuten",
-          "5 Minuten",
-          "1 Minute",
-          "3 Minuten"
-        ],
+        "optionen": ["2 Minuten", "5 Minuten", "1 Minute", "3 Minuten"],
         "richtig": 3
       }
     ]
@@ -4061,32 +2851,17 @@
     "fragen": [
       {
         "frage": "Wie viele Löcher hat ein normaler Golfplatz?",
-        "optionen": [
-          "9",
-          "12",
-          "24",
-          "18"
-        ],
+        "optionen": ["9", "12", "24", "18"],
         "richtig": 3
       },
       {
         "frage": "Wie heißt ein Schlag, der ein Loch mit einem Schlag weniger als vorgesehen schafft?",
-        "optionen": [
-          "Bogey",
-          "Birdie",
-          "Eagle",
-          "Par"
-        ],
+        "optionen": ["Bogey", "Birdie", "Eagle", "Par"],
         "richtig": 1
       },
       {
         "frage": "Welches Land gilt als Heimat des modernen Golfsports?",
-        "optionen": [
-          "England",
-          "Irland",
-          "Niederlande",
-          "Schottland"
-        ],
+        "optionen": ["England", "Irland", "Niederlande", "Schottland"],
         "richtig": 3
       }
     ]
@@ -4105,32 +2880,17 @@
     "fragen": [
       {
         "frage": "Wie viele Karten hat ein Pokerspiel mit französischem Blatt ohne Joker?",
-        "optionen": [
-          "32",
-          "48",
-          "52",
-          "54"
-        ],
+        "optionen": ["32", "48", "52", "54"],
         "richtig": 2
       },
       {
         "frage": "Bei welchem Spiel ruft man „Mau“, wenn man nur noch eine Karte hat?",
-        "optionen": [
-          "Mau-Mau",
-          "Uno",
-          "Skat",
-          "Rommé"
-        ],
+        "optionen": ["Mau-Mau", "Uno", "Skat", "Rommé"],
         "richtig": 0
       },
       {
         "frage": "Wie viele Spieler spielen eine Runde Skat?",
-        "optionen": [
-          "2",
-          "4",
-          "3",
-          "5"
-        ],
+        "optionen": ["2", "4", "3", "5"],
         "richtig": 2
       }
     ]
@@ -4149,32 +2909,17 @@
     "fragen": [
       {
         "frage": "Ein Schläger und ein Ball kosten zusammen 1,10 Euro. Der Schläger kostet 1 Euro mehr als der Ball. Was kostet der Ball?",
-        "optionen": [
-          "10 Cent",
-          "5 Cent",
-          "1 Cent",
-          "15 Cent"
-        ],
+        "optionen": ["10 Cent", "5 Cent", "1 Cent", "15 Cent"],
         "richtig": 1
       },
       {
         "frage": "Welche Zahl kommt als Nächstes: 1, 1, 2, 3, 5, 8, …?",
-        "optionen": [
-          "11",
-          "12",
-          "16",
-          "13"
-        ],
+        "optionen": ["11", "12", "16", "13"],
         "richtig": 3
       },
       {
         "frage": "Wie viele Monate haben 28 Tage?",
-        "optionen": [
-          "1",
-          "Alle 12",
-          "2",
-          "6"
-        ],
+        "optionen": ["1", "Alle 12", "2", "6"],
         "richtig": 1
       }
     ]
@@ -4237,22 +2982,12 @@
     "fragen": [
       {
         "frage": "Wie lange hat man in der Regel Zeit, einen Online-Kauf ohne Grund zu widerrufen?",
-        "optionen": [
-          "14 Tage",
-          "7 Tage",
-          "30 Tage",
-          "2 Tage"
-        ],
+        "optionen": ["14 Tage", "7 Tage", "30 Tage", "2 Tage"],
         "richtig": 0
       },
       {
         "frage": "Wie heißt das Dokument, mit dem man festlegt, wer für einen entscheidet, wenn man es selbst nicht mehr kann?",
-        "optionen": [
-          "Testament",
-          "Erbschein",
-          "Vorsorgevollmacht",
-          "Patentvollmacht"
-        ],
+        "optionen": ["Testament", "Erbschein", "Vorsorgevollmacht", "Patentvollmacht"],
         "richtig": 2
       },
       {
@@ -4291,22 +3026,12 @@
       },
       {
         "frage": "In welchem Jahr trat das Grundgesetz in Kraft?",
-        "optionen": [
-          "1945",
-          "1949",
-          "1955",
-          "1990"
-        ],
+        "optionen": ["1945", "1949", "1955", "1990"],
         "richtig": 1
       },
       {
         "frage": "Welche Mehrheit braucht man im Bundestag, um das Grundgesetz zu ändern?",
-        "optionen": [
-          "Einfache Mehrheit",
-          "Drei Viertel",
-          "Alle Stimmen",
-          "Zwei Drittel"
-        ],
+        "optionen": ["Einfache Mehrheit", "Drei Viertel", "Alle Stimmen", "Zwei Drittel"],
         "richtig": 3
       }
     ]
@@ -4325,32 +3050,17 @@
     "fragen": [
       {
         "frage": "Wo tagt das Europäische Parlament zu seinen Plenarsitzungen hauptsächlich?",
-        "optionen": [
-          "Brüssel",
-          "Luxemburg",
-          "Straßburg",
-          "Den Haag"
-        ],
+        "optionen": ["Brüssel", "Luxemburg", "Straßburg", "Den Haag"],
         "richtig": 2
       },
       {
         "frage": "Welche Stadt gab den Verträgen von 1957 ihren Namen, mit denen die EWG gegründet wurde?",
-        "optionen": [
-          "Rom",
-          "Paris",
-          "Maastricht",
-          "Lissabon"
-        ],
+        "optionen": ["Rom", "Paris", "Maastricht", "Lissabon"],
         "richtig": 0
       },
       {
         "frage": "Wie viele Sterne hat die Flagge der EU?",
-        "optionen": [
-          "27",
-          "15",
-          "12",
-          "10"
-        ],
+        "optionen": ["27", "15", "12", "10"],
         "richtig": 2
       }
     ]
@@ -4369,12 +3079,7 @@
     "fragen": [
       {
         "frage": "Welcher Euro-Schein wird seit 2019 nicht mehr ausgegeben?",
-        "optionen": [
-          "200 Euro",
-          "500 Euro",
-          "100 Euro",
-          "5 Euro"
-        ],
+        "optionen": ["200 Euro", "500 Euro", "100 Euro", "5 Euro"],
         "richtig": 1
       },
       {
@@ -4389,12 +3094,7 @@
       },
       {
         "frage": "Bis zu welcher Summe sind Spareinlagen pro Person und Bank in der EU gesetzlich geschützt?",
-        "optionen": [
-          "50.000 Euro",
-          "100.000 Euro",
-          "250.000 Euro",
-          "1 Million Euro"
-        ],
+        "optionen": ["50.000 Euro", "100.000 Euro", "250.000 Euro", "1 Million Euro"],
         "richtig": 1
       }
     ]
@@ -4413,32 +3113,17 @@
     "fragen": [
       {
         "frage": "Welches Tier steht an der Börse für fallende Kurse?",
-        "optionen": [
-          "Bulle",
-          "Bär",
-          "Wolf",
-          "Adler"
-        ],
+        "optionen": ["Bulle", "Bär", "Wolf", "Adler"],
         "richtig": 1
       },
       {
         "frage": "Wie heißt der bekannte US-Aktienindex, der 30 große amerikanische Unternehmen umfasst?",
-        "optionen": [
-          "DAX",
-          "Nikkei",
-          "FTSE",
-          "Dow Jones"
-        ],
+        "optionen": ["DAX", "Nikkei", "FTSE", "Dow Jones"],
         "richtig": 3
       },
       {
         "frage": "Wie nennt man den Teil des Gewinns, den eine Firma an ihre Aktionäre auszahlt?",
-        "optionen": [
-          "Rendite",
-          "Dividende",
-          "Zins",
-          "Prämie"
-        ],
+        "optionen": ["Rendite", "Dividende", "Zins", "Prämie"],
         "richtig": 1
       }
     ]
@@ -4457,32 +3142,17 @@
     "fragen": [
       {
         "frage": "Wie hoch ist der normale Mehrwertsteuersatz in Deutschland?",
-        "optionen": [
-          "19 Prozent",
-          "16 Prozent",
-          "7 Prozent",
-          "21 Prozent"
-        ],
+        "optionen": ["19 Prozent", "16 Prozent", "7 Prozent", "21 Prozent"],
         "richtig": 0
       },
       {
         "frage": "Welche Steuer zahlt man, um ein Auto auf der Straße fahren zu dürfen?",
-        "optionen": [
-          "Mineralölsteuer",
-          "Straßennutzungssteuer",
-          "Kfz-Steuer",
-          "Umsatzsteuer"
-        ],
+        "optionen": ["Mineralölsteuer", "Straßennutzungssteuer", "Kfz-Steuer", "Umsatzsteuer"],
         "richtig": 2
       },
       {
         "frage": "Welche Behörde bearbeitet in Deutschland die Einkommensteuererklärung?",
-        "optionen": [
-          "Das Finanzamt",
-          "Das Bundeszentralamt",
-          "Das Ordnungsamt",
-          "Die Bundesbank"
-        ],
+        "optionen": ["Das Finanzamt", "Das Bundeszentralamt", "Das Ordnungsamt", "Die Bundesbank"],
         "richtig": 0
       }
     ]
@@ -4501,32 +3171,17 @@
     "fragen": [
       {
         "frage": "Wie viele Tage bezahlten Urlaub gibt es gesetzlich mindestens bei einer Fünftagewoche?",
-        "optionen": [
-          "24",
-          "25",
-          "30",
-          "20"
-        ],
+        "optionen": ["24", "25", "30", "20"],
         "richtig": 3
       },
       {
         "frage": "Wie heißt die Vertretung der Beschäftigten in einem Betrieb?",
-        "optionen": [
-          "Aufsichtsrat",
-          "Betriebsrat",
-          "Vorstand",
-          "Personalabteilung"
-        ],
+        "optionen": ["Aufsichtsrat", "Betriebsrat", "Vorstand", "Personalabteilung"],
         "richtig": 1
       },
       {
         "frage": "Wie lange zahlt der Arbeitgeber bei Krankheit den Lohn in der Regel weiter?",
-        "optionen": [
-          "2 Wochen",
-          "3 Monate",
-          "1 Jahr",
-          "6 Wochen"
-        ],
+        "optionen": ["2 Wochen", "3 Monate", "1 Jahr", "6 Wochen"],
         "richtig": 3
       }
     ]
@@ -4545,32 +3200,17 @@
     "fragen": [
       {
         "frage": "Welcher Begründer der Psychoanalyse deutete Träume?",
-        "optionen": [
-          "Carl Gustav Jung",
-          "Alfred Adler",
-          "Sigmund Freud",
-          "Wilhelm Wundt"
-        ],
+        "optionen": ["Carl Gustav Jung", "Alfred Adler", "Sigmund Freud", "Wilhelm Wundt"],
         "richtig": 2
       },
       {
         "frage": "Wie heißt es, wenn Geiseln Sympathie für ihre Entführer entwickeln?",
-        "optionen": [
-          "Stockholm-Syndrom",
-          "Helsinki-Effekt",
-          "Lima-Syndrom",
-          "Oslo-Reflex"
-        ],
+        "optionen": ["Stockholm-Syndrom", "Helsinki-Effekt", "Lima-Syndrom", "Oslo-Reflex"],
         "richtig": 0
       },
       {
         "frage": "Welcher Hund wurde in berühmten Versuchen darauf trainiert, beim Klang einer Glocke Speichel zu bilden?",
-        "optionen": [
-          "Skinners Hund",
-          "Freuds Hund",
-          "Pawlows Hund",
-          "Laikas Hund"
-        ],
+        "optionen": ["Skinners Hund", "Freuds Hund", "Pawlows Hund", "Laikas Hund"],
         "richtig": 2
       }
     ]
@@ -4589,32 +3229,17 @@
     "fragen": [
       {
         "frage": "Welcher deutsche Arzt entdeckte 1882 den Erreger der Tuberkulose?",
-        "optionen": [
-          "Rudolf Virchow",
-          "Paul Ehrlich",
-          "Robert Koch",
-          "Emil von Behring"
-        ],
+        "optionen": ["Rudolf Virchow", "Paul Ehrlich", "Robert Koch", "Emil von Behring"],
         "richtig": 2
       },
       {
         "frage": "Was misst man in „mmHg“?",
-        "optionen": [
-          "Den Blutdruck",
-          "Den Blutzucker",
-          "Die Körpertemperatur",
-          "Den Puls"
-        ],
+        "optionen": ["Den Blutdruck", "Den Blutzucker", "Die Körpertemperatur", "Den Puls"],
         "richtig": 0
       },
       {
         "frage": "Welches Organ ist bei einer Hepatitis entzündet?",
-        "optionen": [
-          "Niere",
-          "Lunge",
-          "Leber",
-          "Herz"
-        ],
+        "optionen": ["Niere", "Lunge", "Leber", "Herz"],
         "richtig": 2
       }
     ]
@@ -4633,32 +3258,17 @@
     "fragen": [
       {
         "frage": "In welcher Schlafphase träumen wir besonders lebhaft?",
-        "optionen": [
-          "Tiefschlaf",
-          "REM-Schlaf",
-          "Einschlafphase",
-          "Leichtschlaf"
-        ],
+        "optionen": ["Tiefschlaf", "REM-Schlaf", "Einschlafphase", "Leichtschlaf"],
         "richtig": 1
       },
       {
         "frage": "Welches Hormon macht uns abends müde?",
-        "optionen": [
-          "Adrenalin",
-          "Insulin",
-          "Cortisol",
-          "Melatonin"
-        ],
+        "optionen": ["Adrenalin", "Insulin", "Cortisol", "Melatonin"],
         "richtig": 3
       },
       {
         "frage": "Wie lange dauert ein Schlafzyklus ungefähr?",
-        "optionen": [
-          "30 Minuten",
-          "90 Minuten",
-          "3 Stunden",
-          "10 Minuten"
-        ],
+        "optionen": ["30 Minuten", "90 Minuten", "3 Stunden", "10 Minuten"],
         "richtig": 1
       }
     ]
@@ -4677,32 +3287,17 @@
     "fragen": [
       {
         "frage": "Welches Vitamin bildet der Körper mithilfe von Sonnenlicht?",
-        "optionen": [
-          "Vitamin D",
-          "Vitamin C",
-          "Vitamin A",
-          "Vitamin B12"
-        ],
+        "optionen": ["Vitamin D", "Vitamin C", "Vitamin A", "Vitamin B12"],
         "richtig": 0
       },
       {
         "frage": "Was liefert pro Gramm die meisten Kalorien?",
-        "optionen": [
-          "Eiweiß",
-          "Zucker",
-          "Fett",
-          "Ballaststoffe"
-        ],
+        "optionen": ["Eiweiß", "Zucker", "Fett", "Ballaststoffe"],
         "richtig": 2
       },
       {
         "frage": "Welche Krankheit bekamen Seeleute früher durch Mangel an Vitamin C?",
-        "optionen": [
-          "Skorbut",
-          "Rachitis",
-          "Beriberi",
-          "Pellagra"
-        ],
+        "optionen": ["Skorbut", "Rachitis", "Beriberi", "Pellagra"],
         "richtig": 0
       }
     ]
@@ -4721,22 +3316,12 @@
     "fragen": [
       {
         "frage": "An welcher Hand trägt man in Deutschland traditionell den Ehering?",
-        "optionen": [
-          "Links",
-          "An beiden",
-          "Nur am Daumen",
-          "Rechts"
-        ],
+        "optionen": ["Links", "An beiden", "Nur am Daumen", "Rechts"],
         "richtig": 3
       },
       {
         "frage": "Was feiert man am Abend vor der Hochzeit mit zerbrochenem Porzellan?",
-        "optionen": [
-          "Junggesellenabschied",
-          "Polterabend",
-          "Brautschau",
-          "Verlobung"
-        ],
+        "optionen": ["Junggesellenabschied", "Polterabend", "Brautschau", "Verlobung"],
         "richtig": 1
       },
       {
@@ -4775,22 +3360,12 @@
       },
       {
         "frage": "In welchem Ort bei Paris wurde 1919 der Friedensvertrag mit Deutschland unterzeichnet?",
-        "optionen": [
-          "Compiègne",
-          "Versailles",
-          "Locarno",
-          "Saint-Germain"
-        ],
+        "optionen": ["Compiègne", "Versailles", "Locarno", "Saint-Germain"],
         "richtig": 1
       },
       {
         "frage": "Welche Schlacht von 1916 in Frankreich wurde zum Sinnbild für den Stellungskrieg?",
-        "optionen": [
-          "Tannenberg",
-          "Marne",
-          "Gallipoli",
-          "Verdun"
-        ],
+        "optionen": ["Tannenberg", "Marne", "Gallipoli", "Verdun"],
         "richtig": 3
       }
     ]
@@ -4809,12 +3384,7 @@
     "fragen": [
       {
         "frage": "An welchem Tag endete der Zweite Weltkrieg in Europa?",
-        "optionen": [
-          "1. September 1945",
-          "30. April 1945",
-          "8. Mai 1945",
-          "6. August 1945"
-        ],
+        "optionen": ["1. September 1945", "30. April 1945", "8. Mai 1945", "6. August 1945"],
         "richtig": 2
       },
       {
@@ -4829,12 +3399,7 @@
       },
       {
         "frage": "Wer versteckte sich mit ihrer Familie in einem Hinterhaus in Amsterdam und schrieb ein Tagebuch?",
-        "optionen": [
-          "Sophie Scholl",
-          "Hannah Arendt",
-          "Anne Frank",
-          "Edith Stein"
-        ],
+        "optionen": ["Sophie Scholl", "Hannah Arendt", "Anne Frank", "Edith Stein"],
         "richtig": 2
       }
     ]
@@ -4853,32 +3418,17 @@
     "fragen": [
       {
         "frage": "Wie hieß das Militärbündnis der Ostblockstaaten?",
-        "optionen": [
-          "Comecon",
-          "Warschauer Pakt",
-          "NATO",
-          "Moskauer Vertrag"
-        ],
+        "optionen": ["Comecon", "Warschauer Pakt", "NATO", "Moskauer Vertrag"],
         "richtig": 1
       },
       {
         "frage": "Wie hieß die Versorgung West-Berlins aus der Luft 1948 und 1949?",
-        "optionen": [
-          "Rosinenbomber-Operation",
-          "Himmelsbrücke",
-          "Berliner Korridor",
-          "Luftbrücke"
-        ],
+        "optionen": ["Rosinenbomber-Operation", "Himmelsbrücke", "Berliner Korridor", "Luftbrücke"],
         "richtig": 3
       },
       {
         "frage": "Wer sagte 1963 in Berlin „Ich bin ein Berliner“?",
-        "optionen": [
-          "Ronald Reagan",
-          "John F. Kennedy",
-          "Richard Nixon",
-          "Willy Brandt"
-        ],
+        "optionen": ["Ronald Reagan", "John F. Kennedy", "Richard Nixon", "Willy Brandt"],
         "richtig": 1
       }
     ]
@@ -4897,12 +3447,7 @@
     "fragen": [
       {
         "frage": "Wie hieß das Auto, das in der DDR am häufigsten gebaut wurde?",
-        "optionen": [
-          "Trabant",
-          "Wartburg",
-          "Lada",
-          "Skoda"
-        ],
+        "optionen": ["Trabant", "Wartburg", "Lada", "Skoda"],
         "richtig": 0
       },
       {
@@ -4917,12 +3462,7 @@
       },
       {
         "frage": "Welche Partei regierte die DDR?",
-        "optionen": [
-          "SED",
-          "SPD",
-          "KPD",
-          "PDS"
-        ],
+        "optionen": ["SED", "SPD", "KPD", "PDS"],
         "richtig": 0
       }
     ]
@@ -4941,32 +3481,17 @@
     "fragen": [
       {
         "frage": "Welcher Politiker verkündete am 9. November 1989 versehentlich die sofortige Reisefreiheit?",
-        "optionen": [
-          "Günter Schabowski",
-          "Egon Krenz",
-          "Erich Honecker",
-          "Hans Modrow"
-        ],
+        "optionen": ["Günter Schabowski", "Egon Krenz", "Erich Honecker", "Hans Modrow"],
         "richtig": 0
       },
       {
         "frage": "An welchem Tag wurde Deutschland wiedervereinigt?",
-        "optionen": [
-          "9. November 1989",
-          "1. Juli 1990",
-          "3. Oktober 1990",
-          "18. März 1990"
-        ],
+        "optionen": ["9. November 1989", "1. Juli 1990", "3. Oktober 1990", "18. März 1990"],
         "richtig": 2
       },
       {
         "frage": "In welcher Stadt begannen 1989 die großen Montagsdemonstrationen?",
-        "optionen": [
-          "Leipzig",
-          "Dresden",
-          "Ost-Berlin",
-          "Rostock"
-        ],
+        "optionen": ["Leipzig", "Dresden", "Ost-Berlin", "Rostock"],
         "richtig": 0
       }
     ]
@@ -4985,32 +3510,17 @@
     "fragen": [
       {
         "frage": "Welcher griechische Philosoph wurde zum Tod durch einen Schierlingsbecher verurteilt?",
-        "optionen": [
-          "Platon",
-          "Aristoteles",
-          "Diogenes",
-          "Sokrates"
-        ],
+        "optionen": ["Platon", "Aristoteles", "Diogenes", "Sokrates"],
         "richtig": 3
       },
       {
         "frage": "Welcher Philosoph lebte angeblich in einer Tonne?",
-        "optionen": [
-          "Sokrates",
-          "Diogenes",
-          "Epikur",
-          "Heraklit"
-        ],
+        "optionen": ["Sokrates", "Diogenes", "Epikur", "Heraklit"],
         "richtig": 1
       },
       {
         "frage": "In welcher Stadt lebte und lehrte Immanuel Kant fast sein ganzes Leben?",
-        "optionen": [
-          "Berlin",
-          "Jena",
-          "Heidelberg",
-          "Königsberg"
-        ],
+        "optionen": ["Berlin", "Jena", "Heidelberg", "Königsberg"],
         "richtig": 3
       }
     ]
@@ -5029,32 +3539,17 @@
     "fragen": [
       {
         "frage": "In welcher Stadt steht das Hauptquartier der Vereinten Nationen?",
-        "optionen": [
-          "Genf",
-          "Wien",
-          "New York",
-          "Paris"
-        ],
+        "optionen": ["Genf", "Wien", "New York", "Paris"],
         "richtig": 2
       },
       {
         "frage": "Wie viele ständige Mitglieder hat der UN-Sicherheitsrat?",
-        "optionen": [
-          "5",
-          "7",
-          "10",
-          "15"
-        ],
+        "optionen": ["5", "7", "10", "15"],
         "richtig": 0
       },
       {
         "frage": "Wie heißt das Kinderhilfswerk der Vereinten Nationen?",
-        "optionen": [
-          "UNESCO",
-          "UNHCR",
-          "UNICEF",
-          "WHO"
-        ],
+        "optionen": ["UNESCO", "UNHCR", "UNICEF", "WHO"],
         "richtig": 2
       }
     ]
@@ -5073,32 +3568,17 @@
     "fragen": [
       {
         "frage": "Wie hieß die Verschlüsselungsmaschine der Wehrmacht, deren Code in Bletchley Park geknackt wurde?",
-        "optionen": [
-          "Sigaba",
-          "Enigma",
-          "Colossus",
-          "Kryptos"
-        ],
+        "optionen": ["Sigaba", "Enigma", "Colossus", "Kryptos"],
         "richtig": 1
       },
       {
         "frage": "Welcher Mathematiker half maßgeblich, den Enigma-Code zu knacken?",
-        "optionen": [
-          "John von Neumann",
-          "Kurt Gödel",
-          "Claude Shannon",
-          "Alan Turing"
-        ],
+        "optionen": ["John von Neumann", "Kurt Gödel", "Claude Shannon", "Alan Turing"],
         "richtig": 3
       },
       {
         "frage": "Wie hieß der DDR-Spion, dessen Enttarnung 1974 Willy Brandt zum Rücktritt brachte?",
-        "optionen": [
-          "Markus Wolf",
-          "Günter Guillaume",
-          "Heinz Felfe",
-          "Klaus Fuchs"
-        ],
+        "optionen": ["Markus Wolf", "Günter Guillaume", "Heinz Felfe", "Klaus Fuchs"],
         "richtig": 1
       }
     ]
@@ -5127,22 +3607,12 @@
       },
       {
         "frage": "Wie heißt der schwedische Kommissar aus den Romanen von Henning Mankell?",
-        "optionen": [
-          "Martin Beck",
-          "Harry Hole",
-          "Carl Mørck",
-          "Kurt Wallander"
-        ],
+        "optionen": ["Martin Beck", "Harry Hole", "Carl Mørck", "Kurt Wallander"],
         "richtig": 3
       },
       {
         "frage": "Wer schrieb „Der Richter und sein Henker“?",
-        "optionen": [
-          "Max Frisch",
-          "Friedrich Dürrenmatt",
-          "Bertolt Brecht",
-          "Heinrich Böll"
-        ],
+        "optionen": ["Max Frisch", "Friedrich Dürrenmatt", "Bertolt Brecht", "Heinrich Böll"],
         "richtig": 1
       }
     ]
@@ -5161,32 +3631,17 @@
     "fragen": [
       {
         "frage": "In welchem Jahr lief der erste Tatort?",
-        "optionen": [
-          "1970",
-          "1965",
-          "1978",
-          "1985"
-        ],
+        "optionen": ["1970", "1965", "1978", "1985"],
         "richtig": 0
       },
       {
         "frage": "In welcher Stadt ermitteln Thiel und Boerne?",
-        "optionen": [
-          "Köln",
-          "Bremen",
-          "Münster",
-          "Kiel"
-        ],
+        "optionen": ["Köln", "Bremen", "Münster", "Kiel"],
         "richtig": 2
       },
       {
         "frage": "Welcher Schauspieler spielte den Duisburger Kommissar Schimanski?",
-        "optionen": [
-          "Götz George",
-          "Manfred Krug",
-          "Til Schweiger",
-          "Horst Tappert"
-        ],
+        "optionen": ["Götz George", "Manfred Krug", "Til Schweiger", "Horst Tappert"],
         "richtig": 0
       }
     ]
@@ -5205,32 +3660,17 @@
     "fragen": [
       {
         "frage": "Wie heißt der Inspektor mit Trenchcoat und Zigarre, der immer „Nur noch eine Frage“ hat?",
-        "optionen": [
-          "Kojak",
-          "Derrick",
-          "Magnum",
-          "Columbo"
-        ],
+        "optionen": ["Kojak", "Derrick", "Magnum", "Columbo"],
         "richtig": 3
       },
       {
         "frage": "Welcher Kommissar ermittelte in der ZDF-Serie mit Horst Tappert?",
-        "optionen": [
-          "Der Alte",
-          "Derrick",
-          "Schimanski",
-          "Siska"
-        ],
+        "optionen": ["Der Alte", "Derrick", "Schimanski", "Siska"],
         "richtig": 1
       },
       {
         "frage": "In welcher Stadt spielt die Serie „The Wire“?",
-        "optionen": [
-          "Chicago",
-          "Detroit",
-          "Philadelphia",
-          "Baltimore"
-        ],
+        "optionen": ["Chicago", "Detroit", "Philadelphia", "Baltimore"],
         "richtig": 3
       }
     ]
@@ -5249,22 +3689,12 @@
     "fragen": [
       {
         "frage": "In welchem Hitchcock-Film wird eine Frau unter der Dusche ermordet?",
-        "optionen": [
-          "Die Vögel",
-          "Vertigo",
-          "Psycho",
-          "Das Fenster zum Hof"
-        ],
+        "optionen": ["Die Vögel", "Vertigo", "Psycho", "Das Fenster zum Hof"],
         "richtig": 2
       },
       {
         "frage": "Wie heißt das Motel in „Psycho“?",
-        "optionen": [
-          "Bates Motel",
-          "Overlook Motel",
-          "Norman Inn",
-          "Crane Motel"
-        ],
+        "optionen": ["Bates Motel", "Overlook Motel", "Norman Inn", "Crane Motel"],
         "richtig": 0
       },
       {
@@ -5293,32 +3723,17 @@
     "fragen": [
       {
         "frage": "Wie heißt der Bordcomputer in „2001: Odyssee im Weltraum“?",
-        "optionen": [
-          "Skynet",
-          "MU-TH-UR",
-          "HAL 9000",
-          "Deep Thought"
-        ],
+        "optionen": ["Skynet", "MU-TH-UR", "HAL 9000", "Deep Thought"],
         "richtig": 2
       },
       {
         "frage": "Welcher Kubrick-Film spielt im verschneiten Overlook Hotel?",
-        "optionen": [
-          "Shining",
-          "Uhrwerk Orange",
-          "Eyes Wide Shut",
-          "Barry Lyndon"
-        ],
+        "optionen": ["Shining", "Uhrwerk Orange", "Eyes Wide Shut", "Barry Lyndon"],
         "richtig": 0
       },
       {
         "frage": "Welcher Kubrick-Film handelt von Rekruten im Vietnamkrieg?",
-        "optionen": [
-          "Apocalypse Now",
-          "Platoon",
-          "Full Metal Jacket",
-          "Wege zum Ruhm"
-        ],
+        "optionen": ["Apocalypse Now", "Platoon", "Full Metal Jacket", "Wege zum Ruhm"],
         "richtig": 2
       }
     ]
@@ -5337,32 +3752,17 @@
     "fragen": [
       {
         "frage": "Wie viele Oscars gewann „Der Herr der Ringe: Die Rückkehr des Königs“?",
-        "optionen": [
-          "9",
-          "11",
-          "12",
-          "7"
-        ],
+        "optionen": ["9", "11", "12", "7"],
         "richtig": 1
       },
       {
         "frage": "Welcher Schauspieler bekam als einziger Mann drei Oscars als bester Hauptdarsteller?",
-        "optionen": [
-          "Jack Nicholson",
-          "Tom Hanks",
-          "Leonardo DiCaprio",
-          "Daniel Day-Lewis"
-        ],
+        "optionen": ["Jack Nicholson", "Tom Hanks", "Leonardo DiCaprio", "Daniel Day-Lewis"],
         "richtig": 3
       },
       {
         "frage": "Welcher deutsche Film gewann 2007 den Oscar als bester fremdsprachiger Film?",
-        "optionen": [
-          "Good Bye, Lenin!",
-          "Das Leben der Anderen",
-          "Der Untergang",
-          "Lola rennt"
-        ],
+        "optionen": ["Good Bye, Lenin!", "Das Leben der Anderen", "Der Untergang", "Lola rennt"],
         "richtig": 1
       }
     ]
@@ -5381,22 +3781,12 @@
     "fragen": [
       {
         "frage": "In welchem Jahr fand das Woodstock-Festival statt?",
-        "optionen": [
-          "1969",
-          "1967",
-          "1971",
-          "1965"
-        ],
+        "optionen": ["1969", "1967", "1971", "1965"],
         "richtig": 0
       },
       {
         "frage": "Welcher Musiker spielte in Woodstock die US-Nationalhymne auf der E-Gitarre?",
-        "optionen": [
-          "Carlos Santana",
-          "Neil Young",
-          "Jimi Hendrix",
-          "Eric Clapton"
-        ],
+        "optionen": ["Carlos Santana", "Neil Young", "Jimi Hendrix", "Eric Clapton"],
         "richtig": 2
       },
       {
@@ -5425,32 +3815,17 @@
     "fragen": [
       {
         "frage": "Wer sang „Like a Virgin“?",
-        "optionen": [
-          "Cyndi Lauper",
-          "Kim Wilde",
-          "Whitney Houston",
-          "Madonna"
-        ],
+        "optionen": ["Cyndi Lauper", "Kim Wilde", "Whitney Houston", "Madonna"],
         "richtig": 3
       },
       {
         "frage": "Welches deutschsprachige Lied des Österreichers Falco wurde 1986 in den USA die Nummer 1?",
-        "optionen": [
-          "Der Kommissar",
-          "Rock Me Amadeus",
-          "Jeanny",
-          "Vienna Calling"
-        ],
+        "optionen": ["Der Kommissar", "Rock Me Amadeus", "Jeanny", "Vienna Calling"],
         "richtig": 1
       },
       {
         "frage": "Welche Band sang „Take On Me“?",
-        "optionen": [
-          "Duran Duran",
-          "Depeche Mode",
-          "Alphaville",
-          "a-ha"
-        ],
+        "optionen": ["Duran Duran", "Depeche Mode", "Alphaville", "a-ha"],
         "richtig": 3
       }
     ]
@@ -5469,32 +3844,17 @@
     "fragen": [
       {
         "frage": "Welche Girlgroup sang „Wannabe“?",
-        "optionen": [
-          "All Saints",
-          "No Angels",
-          "TLC",
-          "Spice Girls"
-        ],
+        "optionen": ["All Saints", "No Angels", "TLC", "Spice Girls"],
         "richtig": 3
       },
       {
         "frage": "Welche Band aus Manchester sang „Wonderwall“?",
-        "optionen": [
-          "Blur",
-          "Oasis",
-          "Pulp",
-          "The Verve"
-        ],
+        "optionen": ["Blur", "Oasis", "Pulp", "The Verve"],
         "richtig": 1
       },
       {
         "frage": "Wer sang den Titanic-Song „My Heart Will Go On“?",
-        "optionen": [
-          "Whitney Houston",
-          "Mariah Carey",
-          "Toni Braxton",
-          "Céline Dion"
-        ],
+        "optionen": ["Whitney Houston", "Mariah Carey", "Toni Braxton", "Céline Dion"],
         "richtig": 3
       }
     ]
@@ -5513,12 +3873,7 @@
     "fragen": [
       {
         "frage": "Wie heißt der Schlagzeuger der Band Die Ärzte, der auch singt?",
-        "optionen": [
-          "Farin Urlaub",
-          "Campino",
-          "Bela B.",
-          "Rodrigo González"
-        ],
+        "optionen": ["Farin Urlaub", "Campino", "Bela B.", "Rodrigo González"],
         "richtig": 2
       },
       {
@@ -5533,12 +3888,7 @@
       },
       {
         "frage": "Aus welcher Stadt kommt die Band BAP?",
-        "optionen": [
-          "Düsseldorf",
-          "Bonn",
-          "Köln",
-          "Aachen"
-        ],
+        "optionen": ["Düsseldorf", "Bonn", "Köln", "Aachen"],
         "richtig": 2
       }
     ]
@@ -5577,12 +3927,7 @@
       },
       {
         "frage": "Wie heißt das berühmte Auktionshaus, das 1744 in London gegründet wurde?",
-        "optionen": [
-          "Christie's",
-          "Sotheby's",
-          "Dorotheum",
-          "Bonhams"
-        ],
+        "optionen": ["Christie's", "Sotheby's", "Dorotheum", "Bonhams"],
         "richtig": 1
       }
     ]
@@ -5601,32 +3946,17 @@
     "fragen": [
       {
         "frage": "Welcher Erfindung verdankte Alfred Nobel sein Vermögen?",
-        "optionen": [
-          "Dynamit",
-          "Glühbirne",
-          "Telegraf",
-          "Kugellager"
-        ],
+        "optionen": ["Dynamit", "Glühbirne", "Telegraf", "Kugellager"],
         "richtig": 0
       },
       {
         "frage": "In welcher Stadt wird der Friedensnobelpreis verliehen?",
-        "optionen": [
-          "Stockholm",
-          "Genf",
-          "Oslo",
-          "Kopenhagen"
-        ],
+        "optionen": ["Stockholm", "Genf", "Oslo", "Kopenhagen"],
         "richtig": 2
       },
       {
         "frage": "Wer bekam als Jüngste überhaupt einen Nobelpreis?",
-        "optionen": [
-          "Malala Yousafzai",
-          "Greta Thunberg",
-          "Marie Curie",
-          "Mutter Teresa"
-        ],
+        "optionen": ["Malala Yousafzai", "Greta Thunberg", "Marie Curie", "Mutter Teresa"],
         "richtig": 0
       }
     ]
@@ -5645,22 +3975,12 @@
     "fragen": [
       {
         "frage": "Welche Firma wirbt mit „Just do it“?",
-        "optionen": [
-          "Nike",
-          "Adidas",
-          "Puma",
-          "Reebok"
-        ],
+        "optionen": ["Nike", "Adidas", "Puma", "Reebok"],
         "richtig": 0
       },
       {
         "frage": "Welche Farbe hat die Milka-Kuh?",
-        "optionen": [
-          "Braun",
-          "Blau",
-          "Lila",
-          "Rosa"
-        ],
+        "optionen": ["Braun", "Blau", "Lila", "Rosa"],
         "richtig": 2
       },
       {
@@ -5689,32 +4009,17 @@
     "fragen": [
       {
         "frage": "Wer meldete 1886 das erste Automobil zum Patent an?",
-        "optionen": [
-          "Gottlieb Daimler",
-          "Henry Ford",
-          "Rudolf Diesel",
-          "Carl Benz"
-        ],
+        "optionen": ["Gottlieb Daimler", "Henry Ford", "Rudolf Diesel", "Carl Benz"],
         "richtig": 3
       },
       {
         "frage": "Welche Frau fuhr 1888 als Erste eine lange Strecke mit dem Auto, von Mannheim nach Pforzheim?",
-        "optionen": [
-          "Clärenore Stinnes",
-          "Bertha Benz",
-          "Mercedes Jellinek",
-          "Emilie Daimler"
-        ],
+        "optionen": ["Clärenore Stinnes", "Bertha Benz", "Mercedes Jellinek", "Emilie Daimler"],
         "richtig": 1
       },
       {
         "frage": "In welcher Stadt hat Porsche seinen Hauptsitz?",
-        "optionen": [
-          "Wolfsburg",
-          "Ingolstadt",
-          "München",
-          "Stuttgart"
-        ],
+        "optionen": ["Wolfsburg", "Ingolstadt", "München", "Stuttgart"],
         "richtig": 3
       }
     ]
@@ -5733,32 +4038,17 @@
     "fragen": [
       {
         "frage": "Welcher Deutsche gilt mit seinen Gleitflügen als „Vater der Fliegerei“?",
-        "optionen": [
-          "Ferdinand von Zeppelin",
-          "Hugo Junkers",
-          "Otto Lilienthal",
-          "Claude Dornier"
-        ],
+        "optionen": ["Ferdinand von Zeppelin", "Hugo Junkers", "Otto Lilienthal", "Claude Dornier"],
         "richtig": 2
       },
       {
         "frage": "Wie hieß das Überschall-Passagierflugzeug, das bis 2003 flog?",
-        "optionen": [
-          "Concorde",
-          "Tupolew Tu-144",
-          "Boeing 2707",
-          "Airbus A380"
-        ],
+        "optionen": ["Concorde", "Tupolew Tu-144", "Boeing 2707", "Airbus A380"],
         "richtig": 0
       },
       {
         "frage": "Wie hieß das Luftschiff, das 1937 in Lakehurst verbrannte?",
-        "optionen": [
-          "Graf Zeppelin",
-          "Bodensee",
-          "Hindenburg",
-          "Schwaben"
-        ],
+        "optionen": ["Graf Zeppelin", "Bodensee", "Hindenburg", "Schwaben"],
         "richtig": 2
       }
     ]
@@ -5777,32 +4067,17 @@
     "fragen": [
       {
         "frage": "Wie hieß der erste künstliche Satellit, den die Sowjetunion 1957 startete?",
-        "optionen": [
-          "Wostok",
-          "Sputnik",
-          "Explorer",
-          "Mir"
-        ],
+        "optionen": ["Wostok", "Sputnik", "Explorer", "Mir"],
         "richtig": 1
       },
       {
         "frage": "Welcher Deutsche flog 1978 als erster Deutscher ins All?",
-        "optionen": [
-          "Ulf Merbold",
-          "Alexander Gerst",
-          "Thomas Reiter",
-          "Sigmund Jähn"
-        ],
+        "optionen": ["Ulf Merbold", "Alexander Gerst", "Thomas Reiter", "Sigmund Jähn"],
         "richtig": 3
       },
       {
         "frage": "Welche Apollo-Mission musste nach einer Explosion umkehren, ohne auf dem Mond zu landen?",
-        "optionen": [
-          "Apollo 11",
-          "Apollo 13",
-          "Apollo 1",
-          "Apollo 17"
-        ],
+        "optionen": ["Apollo 11", "Apollo 13", "Apollo 1", "Apollo 17"],
         "richtig": 1
       }
     ]
@@ -5831,22 +4106,12 @@
       },
       {
         "frage": "Wie hieß der falsche Hauptmann, der 1906 das Rathaus von Köpenick besetzte?",
-        "optionen": [
-          "Karl May",
-          "Felix Krull",
-          "Gert Postel",
-          "Wilhelm Voigt"
-        ],
+        "optionen": ["Karl May", "Felix Krull", "Gert Postel", "Wilhelm Voigt"],
         "richtig": 3
       },
       {
         "frage": "Welche Mafiagröße wurde am Ende wegen Steuerhinterziehung verurteilt?",
-        "optionen": [
-          "Lucky Luciano",
-          "Al Capone",
-          "John Gotti",
-          "Bugsy Siegel"
-        ],
+        "optionen": ["Lucky Luciano", "Al Capone", "John Gotti", "Bugsy Siegel"],
         "richtig": 1
       }
     ]
@@ -5865,32 +4130,17 @@
     "fragen": [
       {
         "frage": "Wie heißt die schwere Wirtschaftskrise in den USA in den 1930er Jahren?",
-        "optionen": [
-          "Große Depression",
-          "Großer Crash",
-          "Ölkrise",
-          "Dotcom-Blase"
-        ],
+        "optionen": ["Große Depression", "Großer Crash", "Ölkrise", "Dotcom-Blase"],
         "richtig": 0
       },
       {
         "frage": "In welchem Jahr erreichte die Hyperinflation in Deutschland ihren Höhepunkt?",
-        "optionen": [
-          "1919",
-          "1929",
-          "1923",
-          "1933"
-        ],
+        "optionen": ["1919", "1929", "1923", "1933"],
         "richtig": 2
       },
       {
         "frage": "Welche US-Bank ging 2008 pleite und löste die Finanzkrise mit aus?",
-        "optionen": [
-          "Lehman Brothers",
-          "Goldman Sachs",
-          "JPMorgan",
-          "Citigroup"
-        ],
+        "optionen": ["Lehman Brothers", "Goldman Sachs", "JPMorgan", "Citigroup"],
         "richtig": 0
       }
     ]
@@ -5919,22 +4169,12 @@
       },
       {
         "frage": "Welches Netzwerk gründete Mark Zuckerberg 2004 an der Universität Harvard?",
-        "optionen": [
-          "MySpace",
-          "Facebook",
-          "Twitter",
-          "LinkedIn"
-        ],
+        "optionen": ["MySpace", "Facebook", "Twitter", "LinkedIn"],
         "richtig": 1
       },
       {
         "frage": "Was verkaufte Amazon ganz am Anfang?",
-        "optionen": [
-          "Elektronik",
-          "Kleidung",
-          "Lebensmittel",
-          "Bücher"
-        ],
+        "optionen": ["Elektronik", "Kleidung", "Lebensmittel", "Bücher"],
         "richtig": 3
       }
     ]
@@ -5953,32 +4193,17 @@
     "fragen": [
       {
         "frage": "Wie heißt das Café, in dem sich die Freunde in „Friends“ treffen?",
-        "optionen": [
-          "MacLaren's",
-          "Monk's Café",
-          "Central Perk",
-          "Cheers"
-        ],
+        "optionen": ["MacLaren's", "Monk's Café", "Central Perk", "Cheers"],
         "richtig": 2
       },
       {
         "frage": "Welcher Physiker sitzt in „The Big Bang Theory“ immer auf seinem festen Platz auf dem Sofa?",
-        "optionen": [
-          "Sheldon Cooper",
-          "Leonard Hofstadter",
-          "Howard Wolowitz",
-          "Raj Koothrappali"
-        ],
+        "optionen": ["Sheldon Cooper", "Leonard Hofstadter", "Howard Wolowitz", "Raj Koothrappali"],
         "richtig": 0
       },
       {
         "frage": "Welche deutsche Serie spielt in der Abteilung einer Versicherung mit Chef Bernd Stromberg?",
-        "optionen": [
-          "Pastewka",
-          "Der Tatortreiniger",
-          "Stromberg",
-          "Ladykracher"
-        ],
+        "optionen": ["Pastewka", "Der Tatortreiniger", "Stromberg", "Ladykracher"],
         "richtig": 2
       }
     ]
@@ -5997,32 +4222,17 @@
     "fragen": [
       {
         "frage": "Wie viele Stimmen hat man bei der Bundestagswahl?",
-        "optionen": [
-          "1",
-          "3",
-          "2",
-          "4"
-        ],
+        "optionen": ["1", "3", "2", "4"],
         "richtig": 2
       },
       {
         "frage": "Welche Stimme ist für die Sitzverteilung der Parteien im Bundestag entscheidend?",
-        "optionen": [
-          "Die Zweitstimme",
-          "Die Erststimme",
-          "Beide gleich",
-          "Die Briefwahlstimme"
-        ],
+        "optionen": ["Die Zweitstimme", "Die Erststimme", "Beide gleich", "Die Briefwahlstimme"],
         "richtig": 0
       },
       {
         "frage": "Wie viel Prozent der Zweitstimmen braucht eine Partei normalerweise, um in den Bundestag zu kommen?",
-        "optionen": [
-          "3 Prozent",
-          "7 Prozent",
-          "5 Prozent",
-          "10 Prozent"
-        ],
+        "optionen": ["3 Prozent", "7 Prozent", "5 Prozent", "10 Prozent"],
         "richtig": 2
       }
     ]
@@ -6041,12 +4251,7 @@
     "fragen": [
       {
         "frage": "Welcher Schauspieler spielte Tony Montana in „Scarface“?",
-        "optionen": [
-          "Robert De Niro",
-          "Al Pacino",
-          "Joe Pesci",
-          "Ray Liotta"
-        ],
+        "optionen": ["Robert De Niro", "Al Pacino", "Joe Pesci", "Ray Liotta"],
         "richtig": 1
       },
       {
@@ -6061,12 +4266,7 @@
       },
       {
         "frage": "Wie heißt Tony Sopranos Stripclub in „Die Sopranos“?",
-        "optionen": [
-          "Copacabana",
-          "Bada Bing!",
-          "Satriale’s",
-          "Vesuvio"
-        ],
+        "optionen": ["Copacabana", "Bada Bing!", "Satriale’s", "Vesuvio"],
         "richtig": 1
       }
     ]
@@ -6095,22 +4295,12 @@
       },
       {
         "frage": "Wen holte Orpheus aus der Unterwelt und verlor sie wieder, weil er sich umdrehte?",
-        "optionen": [
-          "Persephone",
-          "Helena",
-          "Eurydike",
-          "Penelope"
-        ],
+        "optionen": ["Persephone", "Helena", "Eurydike", "Penelope"],
         "richtig": 2
       },
       {
         "frage": "In wen ist Scarlett O'Hara in „Vom Winde verweht“ jahrelang vergeblich verliebt?",
-        "optionen": [
-          "Ashley Wilkes",
-          "Rhett Butler",
-          "Mr. Darcy",
-          "Heathcliff"
-        ],
+        "optionen": ["Ashley Wilkes", "Rhett Butler", "Mr. Darcy", "Heathcliff"],
         "richtig": 0
       }
     ]
@@ -6173,22 +4363,12 @@
     "fragen": [
       {
         "frage": "Welcher Flughafen hat das Kürzel „LHR“?",
-        "optionen": [
-          "Los Angeles",
-          "Lahore",
-          "Lyon",
-          "London Heathrow"
-        ],
+        "optionen": ["Los Angeles", "Lahore", "Lyon", "London Heathrow"],
         "richtig": 3
       },
       {
         "frage": "In welchem Land liegt die Felsenstadt Petra?",
-        "optionen": [
-          "Ägypten",
-          "Jordanien",
-          "Israel",
-          "Syrien"
-        ],
+        "optionen": ["Ägypten", "Jordanien", "Israel", "Syrien"],
         "richtig": 1
       },
       {
@@ -6217,32 +4397,17 @@
     "fragen": [
       {
         "frage": "Wer hielt 1963 die Rede „I Have a Dream“?",
-        "optionen": [
-          "Malcolm X",
-          "John F. Kennedy",
-          "Martin Luther King",
-          "Barack Obama"
-        ],
+        "optionen": ["Malcolm X", "John F. Kennedy", "Martin Luther King", "Barack Obama"],
         "richtig": 2
       },
       {
         "frage": "Welcher britische Premier versprach 1940 „Blut, Mühe, Tränen und Schweiß“?",
-        "optionen": [
-          "Winston Churchill",
-          "Neville Chamberlain",
-          "Clement Attlee",
-          "Anthony Eden"
-        ],
+        "optionen": ["Winston Churchill", "Neville Chamberlain", "Clement Attlee", "Anthony Eden"],
         "richtig": 0
       },
       {
         "frage": "Welcher US-Präsident forderte 1987 in Berlin: „Mr. Gorbachev, tear down this wall!“?",
-        "optionen": [
-          "George Bush",
-          "Jimmy Carter",
-          "Ronald Reagan",
-          "Bill Clinton"
-        ],
+        "optionen": ["George Bush", "Jimmy Carter", "Ronald Reagan", "Bill Clinton"],
         "richtig": 2
       }
     ]
@@ -6261,32 +4426,17 @@
     "fragen": [
       {
         "frage": "Welche App ist für kurze Videos bekannt und stammt aus China?",
-        "optionen": [
-          "Snapchat",
-          "TikTok",
-          "Instagram",
-          "Pinterest"
-        ],
+        "optionen": ["Snapchat", "TikTok", "Instagram", "Pinterest"],
         "richtig": 1
       },
       {
         "frage": "Wie hieß der Kurznachrichtendienst X früher?",
-        "optionen": [
-          "Tumblr",
-          "Threads",
-          "Vine",
-          "Twitter"
-        ],
+        "optionen": ["Tumblr", "Threads", "Vine", "Twitter"],
         "richtig": 3
       },
       {
         "frage": "Welche Firma kaufte 2012 Instagram?",
-        "optionen": [
-          "Google",
-          "Facebook",
-          "Apple",
-          "Microsoft"
-        ],
+        "optionen": ["Google", "Facebook", "Apple", "Microsoft"],
         "richtig": 1
       }
     ]

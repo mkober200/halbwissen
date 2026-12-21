@@ -52,3 +52,12 @@ describe('korrekturGrenzen (Listen-Spiele)', () => {
     expect(korrekturGrenzen(11)).toEqual({ auto: 3, frage: 4 });
   });
 });
+
+describe('Zeichen mit Bedeutung', () => {
+  it('unterscheidet C++ und C#', () => {
+    expect(normalisiere('C++')).toBe('c plus plus');
+    expect(normalisiere('C#')).toBe('c sharp');
+    expect(normalisiere('C#')).not.toBe(normalisiere('C++'));
+    expect(normalisiere('C Sharp')).toBe(normalisiere('C#'));
+  });
+});

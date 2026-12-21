@@ -29,6 +29,9 @@ export function normalisiere(text: string): string {
     .replace(/ö/g, 'oe')
     .replace(/ü/g, 'ue')
     .replace(/ß/g, 'ss')
+    // + und # tragen Bedeutung („C++“, „C#“, „Disney+“) und dürfen nicht einfach wegfallen.
+    .replace(/\+/g, ' plus ')
+    .replace(/#/g, ' sharp ')
     // Bindestriche und Schrägstriche trennen Wörter, andere Satzzeichen fallen weg.
     .replace(/[-–—/]/g, ' ')
     .replace(/[^\p{L}\p{N}\s]/gu, '')

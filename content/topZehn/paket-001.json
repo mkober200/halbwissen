@@ -80,17 +80,17 @@
       {
         "rang": 1,
         "antwort": "Bayern",
-        "aliase": []
+        "aliase": ["Freistaat Bayern"]
       },
       {
         "rang": 2,
         "antwort": "Niedersachsen",
-        "aliase": []
+        "aliase": ["Nds"]
       },
       {
         "rang": 3,
         "antwort": "Baden-Württemberg",
-        "aliase": ["BW"]
+        "aliase": ["BW", "Ba-Wü", "BaWü"]
       },
       {
         "rang": 4,
@@ -160,7 +160,13 @@
       {
         "rang": 4,
         "antwort": "USA",
-        "aliase": ["Vereinigte Staaten", "Amerika", "United States", "US"]
+        "aliase": [
+          "Vereinigte Staaten",
+          "Amerika",
+          "United States",
+          "US",
+          "Vereinigte Staaten von Amerika"
+        ]
       },
       {
         "rang": 5,
@@ -215,12 +221,18 @@
       {
         "rang": 2,
         "antwort": "China",
-        "aliase": []
+        "aliase": ["Volksrepublik China"]
       },
       {
         "rang": 3,
         "antwort": "USA",
-        "aliase": ["Vereinigte Staaten", "Amerika", "United States", "US"]
+        "aliase": [
+          "Vereinigte Staaten",
+          "Amerika",
+          "United States",
+          "US",
+          "Vereinigte Staaten von Amerika"
+        ]
       },
       {
         "rang": 4,
@@ -250,7 +262,7 @@
       {
         "rang": 9,
         "antwort": "Russland",
-        "aliase": ["Russia"]
+        "aliase": ["Russia", "Russische Föderation"]
       },
       {
         "rang": 10,
@@ -285,7 +297,7 @@
       {
         "rang": 3,
         "antwort": "Kangchendzönga",
-        "aliase": ["Kangchenjunga", "Kanchenjunga"]
+        "aliase": ["Kangchenjunga", "Kanchenjunga", "Kangchendzonga"]
       },
       {
         "rang": 4,
@@ -350,7 +362,7 @@
       {
         "rang": 3,
         "antwort": "Borneo",
-        "aliase": []
+        "aliase": ["Kalimantan"]
       },
       {
         "rang": 4,
@@ -415,7 +427,7 @@
       {
         "rang": 3,
         "antwort": "Jangtsekiang",
-        "aliase": ["Jangtse", "Yangtze", "Chang Jiang"]
+        "aliase": ["Jangtse", "Yangtze", "Chang Jiang", "Yangtse", "Changjiang"]
       },
       {
         "rang": 4,
@@ -425,12 +437,12 @@
       {
         "rang": 5,
         "antwort": "Jenissei",
-        "aliase": ["Yenisei", "Jenissej"]
+        "aliase": ["Yenisei", "Jenissej", "Jenisej"]
       },
       {
         "rang": 6,
         "antwort": "Gelber Fluss",
-        "aliase": ["Huang He", "Hwangho", "Yellow River"]
+        "aliase": ["Huang He", "Hwangho", "Yellow River", "Huangho", "Huang Ho"]
       },
       {
         "rang": 7,
@@ -445,7 +457,7 @@
       {
         "rang": 9,
         "antwort": "Kongo",
-        "aliase": ["Congo"]
+        "aliase": ["Congo", "Zaire"]
       },
       {
         "rang": 10,
@@ -470,7 +482,7 @@
       {
         "rang": 1,
         "antwort": "Kaspisches Meer",
-        "aliase": ["Kaspisee", "Kaspischer See", "Caspian Sea"]
+        "aliase": ["Kaspisee", "Kaspischer See", "Caspian Sea", "Kaspische See"]
       },
       {
         "rang": 2,
@@ -480,7 +492,7 @@
       {
         "rang": 3,
         "antwort": "Victoriasee",
-        "aliase": ["Viktoriasee", "Lake Victoria", "Victoria-See"]
+        "aliase": ["Viktoriasee", "Lake Victoria", "Victoria-See", "Victoria", "Viktoria"]
       },
       {
         "rang": 4,
@@ -495,7 +507,7 @@
       {
         "rang": 6,
         "antwort": "Tanganjikasee",
-        "aliase": ["Tanganyika", "Tanganjika"]
+        "aliase": ["Tanganyika", "Tanganjika", "Lake Tanganyika"]
       },
       {
         "rang": 7,
@@ -675,7 +687,7 @@
       {
         "rang": 3,
         "antwort": "Kiesinger",
-        "aliase": ["Kurt Georg Kiesinger"]
+        "aliase": ["Kurt Georg Kiesinger", "Kurt Kiesinger"]
       },
       {
         "rang": 4,
@@ -795,7 +807,7 @@
       {
         "rang": 1,
         "antwort": "Augustus",
-        "aliase": ["Octavian", "Oktavian"]
+        "aliase": ["Octavian", "Oktavian", "Octavianus"]
       },
       {
         "rang": 2,
@@ -865,17 +877,17 @@
       {
         "rang": 2,
         "antwort": "Eisenhower",
-        "aliase": ["Dwight D. Eisenhower", "Ike"]
+        "aliase": ["Dwight D. Eisenhower", "Ike", "Dwight Eisenhower"]
       },
       {
         "rang": 3,
         "antwort": "Kennedy",
-        "aliase": ["John F. Kennedy", "JFK"]
+        "aliase": ["John F. Kennedy", "JFK", "John Kennedy"]
       },
       {
         "rang": 4,
         "antwort": "Johnson",
-        "aliase": ["Lyndon B. Johnson", "LBJ"]
+        "aliase": ["Lyndon B. Johnson", "LBJ", "Lyndon Johnson"]
       },
       {
         "rang": 5,
@@ -925,7 +937,7 @@
       {
         "rang": 1,
         "antwort": "Thatcher",
-        "aliase": ["Margaret Thatcher"]
+        "aliase": ["Margaret Thatcher", "Maggie Thatcher"]
       },
       {
         "rang": 2,
@@ -955,7 +967,7 @@
       {
         "rang": 7,
         "antwort": "Johnson",
-        "aliase": ["Boris Johnson"]
+        "aliase": ["Boris Johnson", "Boris", "BoJo"]
       },
       {
         "rang": 8,
@@ -990,7 +1002,7 @@
       {
         "rang": 1,
         "antwort": "Mischling",
-        "aliase": ["Mischlinge", "Mischlingshund", "Mix"]
+        "aliase": ["Mischlinge", "Mischlingshund", "Mix", "Promenadenmischung"]
       },
       {
         "rang": 2,
@@ -1005,12 +1017,12 @@
       {
         "rang": 4,
         "antwort": "Deutscher Schäferhund",
-        "aliase": ["Schäferhund"]
+        "aliase": ["Schäferhund", "German Shepherd"]
       },
       {
         "rang": 5,
         "antwort": "Chihuahua",
-        "aliase": ["Chiwawa"]
+        "aliase": ["Chiwawa", "Chihuaua"]
       },
       {
         "rang": 6,
@@ -1020,7 +1032,7 @@
       {
         "rang": 7,
         "antwort": "Australian Shepherd",
-        "aliase": ["Aussie"]
+        "aliase": ["Aussie", "Australischer Schäferhund"]
       },
       {
         "rang": 8,
@@ -1135,7 +1147,7 @@
       {
         "rang": 4,
         "antwort": "Fluorit",
-        "aliase": ["Flussspat"]
+        "aliase": ["Flussspat", "Fluorspat"]
       },
       {
         "rang": 5,
@@ -1150,7 +1162,7 @@
       {
         "rang": 7,
         "antwort": "Quarz",
-        "aliase": []
+        "aliase": ["Bergkristall"]
       },
       {
         "rang": 8,
@@ -1390,7 +1402,7 @@
       {
         "rang": 3,
         "antwort": "Silur",
-        "aliase": ["Silurian"]
+        "aliase": ["Silurian", "Silurium"]
       },
       {
         "rang": 4,
@@ -1555,7 +1567,13 @@
       {
         "rang": 10,
         "antwort": "Deutschland",
-        "aliase": ["BRD", "Westdeutschland", "Bundesrepublik Deutschland"]
+        "aliase": [
+          "BRD",
+          "Westdeutschland",
+          "Bundesrepublik Deutschland",
+          "Germany",
+          "West Germany"
+        ]
       }
     ]
   },
@@ -1640,12 +1658,17 @@
       {
         "rang": 1,
         "antwort": "USA",
-        "aliase": ["Vereinigte Staaten", "Amerika", "United States"]
+        "aliase": [
+          "Vereinigte Staaten",
+          "Amerika",
+          "United States",
+          "Vereinigte Staaten von Amerika"
+        ]
       },
       {
         "rang": 2,
         "antwort": "China",
-        "aliase": []
+        "aliase": ["Volksrepublik China"]
       },
       {
         "rang": 3,
@@ -1670,12 +1693,12 @@
       {
         "rang": 7,
         "antwort": "Großbritannien",
-        "aliase": ["Great Britain", "England", "Vereinigtes Königreich"]
+        "aliase": ["Great Britain", "England", "Vereinigtes Königreich", "UK", "GB", "Team GB"]
       },
       {
         "rang": 8,
         "antwort": "Südkorea",
-        "aliase": ["Korea", "South Korea"]
+        "aliase": ["Korea", "South Korea", "Republik Korea"]
       },
       {
         "rang": 9,
@@ -1710,7 +1733,12 @@
       {
         "rang": 2,
         "antwort": "USA",
-        "aliase": ["Vereinigte Staaten", "Amerika", "United States"]
+        "aliase": [
+          "Vereinigte Staaten",
+          "Amerika",
+          "United States",
+          "Vereinigte Staaten von Amerika"
+        ]
       },
       {
         "rang": 3,
@@ -1845,7 +1873,7 @@
       {
         "rang": 3,
         "antwort": "Mexiko-Stadt",
-        "aliase": ["Mexico City", "Mexiko City", "Mexiko"]
+        "aliase": ["Mexico City", "Mexiko City", "Mexiko", "Ciudad de México"]
       },
       {
         "rang": 4,
@@ -1900,12 +1928,22 @@
       {
         "rang": 1,
         "antwort": "Arielle, die Meerjungfrau",
-        "aliase": ["Arielle", "The Little Mermaid", "Arielle die kleine Meerjungfrau"]
+        "aliase": [
+          "Arielle",
+          "The Little Mermaid",
+          "Arielle die kleine Meerjungfrau",
+          "Little Mermaid"
+        ]
       },
       {
         "rang": 2,
         "antwort": "Bernard und Bianca im Känguruland",
-        "aliase": ["Bernard und Bianca", "The Rescuers Down Under"]
+        "aliase": [
+          "Bernard und Bianca",
+          "The Rescuers Down Under",
+          "Bernard & Bianca",
+          "Bernhard und Bianca"
+        ]
       },
       {
         "rang": 3,
@@ -1920,7 +1958,7 @@
       {
         "rang": 5,
         "antwort": "Der König der Löwen",
-        "aliase": ["The Lion King"]
+        "aliase": ["The Lion King", "Lion King"]
       },
       {
         "rang": 6,
@@ -1930,7 +1968,7 @@
       {
         "rang": 7,
         "antwort": "Der Glöckner von Notre Dame",
-        "aliase": ["Der Glöckner", "The Hunchback of Notre Dame"]
+        "aliase": ["Der Glöckner", "The Hunchback of Notre Dame", "Hunchback of Notre Dame"]
       },
       {
         "rang": 8,
@@ -1965,7 +2003,7 @@
       {
         "rang": 1,
         "antwort": "James Bond jagt Dr. No",
-        "aliase": ["Dr. No", "Doktor No", "James Bond 007 jagt Dr. No"]
+        "aliase": ["Dr. No", "Doktor No", "James Bond 007 jagt Dr. No", "007 jagt Dr. No"]
       },
       {
         "rang": 2,
@@ -2035,7 +2073,7 @@
       {
         "rang": 2,
         "antwort": "Ein Minecraft Film",
-        "aliase": ["Minecraft", "A Minecraft Movie"]
+        "aliase": ["Minecraft", "A Minecraft Movie", "Minecraft Movie"]
       },
       {
         "rang": 3,
@@ -2045,12 +2083,12 @@
       {
         "rang": 4,
         "antwort": "Zoomania 2",
-        "aliase": ["Zootopia 2"]
+        "aliase": ["Zootopia 2", "Zoomania", "Zootopia"]
       },
       {
         "rang": 5,
         "antwort": "Avatar: Fire and Ash",
-        "aliase": ["Avatar 3", "Avatar"]
+        "aliase": ["Avatar 3", "Avatar", "Avatar Fire and Ash"]
       },
       {
         "rang": 6,
@@ -2075,7 +2113,13 @@
       {
         "rang": 10,
         "antwort": "Conjuring 4: Das letzte Kapitel",
-        "aliase": ["Conjuring 4", "Conjuring", "The Conjuring"]
+        "aliase": [
+          "Conjuring 4",
+          "Conjuring",
+          "The Conjuring",
+          "Conjuring Das letzte Kapitel",
+          "The Conjuring: Last Rites"
+        ]
       }
     ]
   },
@@ -2120,7 +2164,7 @@
       {
         "rang": 6,
         "antwort": "Parasite",
-        "aliase": ["Gisaengchung"]
+        "aliase": ["Gisaengchung", "Parasit"]
       },
       {
         "rang": 7,
@@ -2135,7 +2179,7 @@
       {
         "rang": 9,
         "antwort": "Everything Everywhere All at Once",
-        "aliase": ["Everything Everywhere"]
+        "aliase": ["Everything Everywhere", "EEAAO"]
       },
       {
         "rang": 10,
@@ -2175,12 +2219,16 @@
       {
         "rang": 4,
         "antwort": "Die Unglaublichen",
-        "aliase": ["The Incredibles"]
+        "aliase": ["The Incredibles", "Incredibles"]
       },
       {
         "rang": 5,
         "antwort": "Wallace & Gromit",
-        "aliase": ["Wallace und Gromit", "Auf der Jagd nach dem Riesenkaninchen"]
+        "aliase": [
+          "Wallace und Gromit",
+          "Auf der Jagd nach dem Riesenkaninchen",
+          "The Curse of the Were-Rabbit"
+        ]
       },
       {
         "rang": 6,
@@ -2330,7 +2378,7 @@
       {
         "rang": 9,
         "antwort": "White Album",
-        "aliase": ["The White Album", "Weißes Album", "Das weiße Album"]
+        "aliase": ["The White Album", "Weißes Album", "Das weiße Album", "The Beatles"]
       },
       {
         "rang": 10,
@@ -2375,22 +2423,22 @@
       {
         "rang": 5,
         "antwort": "Billie Eilish",
-        "aliase": ["Billie"]
+        "aliase": ["Billie", "Eilish"]
       },
       {
         "rang": 6,
         "antwort": "Kendrick Lamar",
-        "aliase": ["Kendrick"]
+        "aliase": ["Kendrick", "Lamar"]
       },
       {
         "rang": 7,
         "antwort": "Bruno Mars",
-        "aliase": ["Bruno"]
+        "aliase": ["Bruno", "Mars"]
       },
       {
         "rang": 8,
         "antwort": "Ariana Grande",
-        "aliase": ["Ariana"]
+        "aliase": ["Ariana", "Grande"]
       },
       {
         "rang": 9,
@@ -2505,7 +2553,12 @@
       {
         "rang": 5,
         "antwort": "USA",
-        "aliase": ["Vereinigte Staaten", "Amerika", "United States"]
+        "aliase": [
+          "Vereinigte Staaten",
+          "Amerika",
+          "United States",
+          "Vereinigte Staaten von Amerika"
+        ]
       },
       {
         "rang": 6,
@@ -2615,7 +2668,7 @@
       {
         "rang": 1,
         "antwort": "un",
-        "aliase": []
+        "aliase": ["une"]
       },
       {
         "rang": 2,
@@ -2945,7 +2998,7 @@
       {
         "rang": 2,
         "antwort": "Die goldene Sichel",
-        "aliase": []
+        "aliase": ["Asterix und die goldene Sichel"]
       },
       {
         "rang": 3,
@@ -2970,7 +3023,7 @@
       {
         "rang": 7,
         "antwort": "Der Kampf der Häuptlinge",
-        "aliase": []
+        "aliase": ["Asterix und der Kampf der Häuptlinge"]
       },
       {
         "rang": 8,
@@ -3275,7 +3328,7 @@
       {
         "rang": 3,
         "antwort": "Vierling",
-        "aliase": ["Poker", "Four of a Kind"]
+        "aliase": ["Poker", "Four of a Kind", "Quads", "Vier gleiche"]
       },
       {
         "rang": 4,
@@ -3295,7 +3348,7 @@
       {
         "rang": 7,
         "antwort": "Drilling",
-        "aliase": ["Three of a Kind"]
+        "aliase": ["Three of a Kind", "Trips"]
       },
       {
         "rang": 8,

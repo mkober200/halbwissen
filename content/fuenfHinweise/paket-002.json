@@ -116,7 +116,7 @@
     "quelle": "Wikipedia „Honig“",
     "art": "ding",
     "loesung": "Honig",
-    "aliase": [],
+    "aliase": ["Bienenhonig"],
     "hinweise": [
       "In altägyptischen Gräbern fand man jahrtausendealte Reste davon.",
       "Mit der Zeit wird er fest, verdirbt aber kaum.",
@@ -137,7 +137,7 @@
     "quelle": "Wikipedia „Karl der Große“",
     "art": "person",
     "loesung": "Karl der Große",
-    "aliase": ["Karl der Grosse", "Charlemagne", "Karl I."],
+    "aliase": ["Karl der Grosse", "Charlemagne", "Karl I.", "Carolus Magnus"],
     "hinweise": [
       "Seine Lieblingspfalz lag in Aachen, wo er auch begraben ist.",
       "Er soll erst spät und mit wenig Erfolg schreiben gelernt haben.",
@@ -158,7 +158,7 @@
     "quelle": "Wikipedia „New York City“",
     "art": "ort",
     "loesung": "New York",
-    "aliase": ["New York City", "NYC"],
+    "aliase": ["New York City", "NYC", "Big Apple"],
     "hinweise": [
       "Diese Stadt hieß früher Nieuw Amsterdam.",
       "Sie besteht aus fünf Bezirken, den Boroughs.",
@@ -200,7 +200,13 @@
     "quelle": "Wikipedia „Elisabeth II.“",
     "art": "person",
     "loesung": "Elisabeth II.",
-    "aliase": ["Elizabeth II.", "Queen Elizabeth", "Queen Elizabeth II.", "Königin Elisabeth"],
+    "aliase": [
+      "Elizabeth II.",
+      "Queen Elizabeth",
+      "Queen Elizabeth II.",
+      "Königin Elisabeth",
+      "Queen"
+    ],
     "hinweise": [
       "Im Zweiten Weltkrieg arbeitete sie beim Militär als Mechanikerin und Fahrerin.",
       "Ihre Lieblingshunde waren Corgis.",
@@ -263,7 +269,7 @@
     "quelle": "Wikipedia „Nelson Mandela“",
     "art": "person",
     "loesung": "Nelson Mandela",
-    "aliase": ["Mandela"],
+    "aliase": ["Mandela", "Madiba"],
     "hinweise": [
       "Sein Clan-Name, mit dem ihn viele liebevoll ansprachen, lautet Madiba.",
       "Er saß 27 Jahre in Haft, viele davon auf Robben Island.",
@@ -284,7 +290,13 @@
     "quelle": "Wikipedia „Pyramiden von Gizeh“",
     "art": "ort",
     "loesung": "Pyramiden von Gizeh",
-    "aliase": ["Pyramiden", "Gizeh-Pyramiden", "Pyramiden von Giseh"],
+    "aliase": [
+      "Pyramiden",
+      "Gizeh-Pyramiden",
+      "Pyramiden von Giseh",
+      "Pyramiden von Giza",
+      "Pyramide"
+    ],
     "hinweise": [
       "Die größte von ihnen war rund 3800 Jahre lang das höchste Bauwerk der Welt.",
       "Die größte wurde für den Pharao Cheops gebaut.",
@@ -347,7 +359,7 @@
     "quelle": "Wikipedia „Chinesische Mauer“",
     "art": "ort",
     "loesung": "Chinesische Mauer",
-    "aliase": ["Große Mauer", "Grosse Mauer"],
+    "aliase": ["Große Mauer", "Grosse Mauer", "Great Wall"],
     "hinweise": [
       "Große Teile der frühen Abschnitte bestehen aus gestampfter Erde statt aus Stein.",
       "Mit allen Abschnitten wird ihre Länge auf über 20.000 Kilometer geschätzt.",
@@ -368,7 +380,7 @@
     "quelle": "Wikipedia „Tomate“",
     "art": "ding",
     "loesung": "Tomate",
-    "aliase": ["Tomaten"],
+    "aliase": ["Tomaten", "Paradeiser"],
     "hinweise": [
       "Ein US-Gericht entschied 1893, dass sie beim Zoll als Gemüse gilt.",
       "In Österreich nennt man sie Paradeiser.",
@@ -473,7 +485,13 @@
     "quelle": "Wikipedia „Sydney Opera House“",
     "art": "ort",
     "loesung": "Sydney Opera House",
-    "aliase": ["Opernhaus Sydney", "Opernhaus von Sydney", "Sydney Opera"],
+    "aliase": [
+      "Opernhaus Sydney",
+      "Opernhaus von Sydney",
+      "Sydney Opera",
+      "Oper von Sydney",
+      "Sydney Opernhaus"
+    ],
     "hinweise": [
       "Sein Architekt Jørn Utzon hat das fertige Gebäude nie mit eigenen Augen gesehen.",
       "Der Bau dauerte 14 Jahre statt der geplanten vier.",
@@ -494,7 +512,7 @@
     "quelle": "Wikipedia „Jeans“",
     "art": "ding",
     "loesung": "Jeans",
-    "aliase": ["Bluejeans", "Blue Jeans"],
+    "aliase": ["Bluejeans", "Blue Jeans", "Jeanshose"],
     "hinweise": [
       "Der aus Franken stammende Levi Strauss ließ sie sich 1873 gemeinsam mit einem Schneider patentieren.",
       "Kleine Kupfernieten an den Taschen machen sie besonders robust.",
@@ -557,7 +575,7 @@
     "quelle": "Wikipedia „Mikrowellenherd“",
     "art": "ding",
     "loesung": "Mikrowelle",
-    "aliase": ["Mikrowellenherd"],
+    "aliase": ["Mikrowellenherd", "Mikrowellenofen"],
     "hinweise": [
       "Ihre Erfindung begann, als einem Ingenieur ein Schokoriegel in der Tasche schmolz.",
       "Sie arbeitet mit einer ähnlichen Frequenz wie viele WLAN-Router.",
@@ -662,7 +680,7 @@
     "quelle": "Wikipedia „Matterhorn“",
     "art": "ort",
     "loesung": "Matterhorn",
-    "aliase": [],
+    "aliase": ["Monte Cervino"],
     "hinweise": [
       "Bei seiner Erstbesteigung 1865 stürzten vier der sieben Bergsteiger beim Abstieg ab.",
       "Er steht an der Grenze zwischen der Schweiz und Italien.",
@@ -725,7 +743,7 @@
     "quelle": "Wikipedia „Totes Meer“",
     "art": "ort",
     "loesung": "Totes Meer",
-    "aliase": ["Tote Meer", "Toten Meer"],
+    "aliase": ["Tote Meer", "Toten Meer", "Dead Sea"],
     "hinweise": [
       "Sein Ufer ist mit über 400 Metern unter Normalnull die tiefste Landstelle der Erde.",
       "Es wird vom Jordan gespeist, hat aber keinen Abfluss.",
@@ -830,7 +848,7 @@
     "quelle": "Wikipedia „Schwarzwald“",
     "art": "ort",
     "loesung": "Schwarzwald",
-    "aliase": [],
+    "aliase": ["Black Forest"],
     "hinweise": [
       "In ihm entspringt die Donau.",
       "Sein höchster Berg ist der Feldberg.",
@@ -851,7 +869,7 @@
     "quelle": "Wikipedia „Schneewittchen“",
     "art": "person",
     "loesung": "Schneewittchen",
-    "aliase": [],
+    "aliase": ["Snow White"],
     "hinweise": [
       "In der ersten Fassung der Brüder Grimm ist es ihre eigene Mutter, die ihr schadet.",
       "Ein Jäger soll sie im Wald töten, lässt sie aber laufen.",
@@ -872,7 +890,7 @@
     "quelle": "Wikipedia „Skateboard“",
     "art": "ding",
     "loesung": "Skateboard",
-    "aliase": ["Skateboards"],
+    "aliase": ["Skateboards", "Rollbrett"],
     "hinweise": [
       "Surfer in Kalifornien erfanden es, um auch ohne Wellen fahren zu können.",
       "Der Sprung „Ollie“ ist die Grundlage vieler Tricks.",
@@ -914,7 +932,7 @@
     "quelle": "Wikipedia „Barbie“",
     "art": "ding",
     "loesung": "Barbie",
-    "aliase": [],
+    "aliase": ["Barbiepuppe"],
     "hinweise": [
       "Ihr Vorbild war die deutsche Puppe „Bild-Lilli“.",
       "Mit vollem Namen heißt sie Barbara Millicent Roberts.",
@@ -1103,7 +1121,7 @@
     "quelle": "Wikipedia „Internationale Raumstation“",
     "art": "ding",
     "loesung": "Internationale Raumstation",
-    "aliase": ["ISS", "International Space Station"],
+    "aliase": ["ISS", "International Space Station", "Raumstation"],
     "hinweise": [
       "Sie umkreist die Erde rund 16-mal am Tag.",
       "Sie fliegt in etwa 400 Kilometern Höhe.",
@@ -1208,7 +1226,7 @@
     "quelle": "Wikipedia „Mond“",
     "art": "ort",
     "loesung": "Mond",
-    "aliase": ["Erdmond"],
+    "aliase": ["Erdmond", "Moon", "Luna"],
     "hinweise": [
       "Er entfernt sich jedes Jahr etwa 3,8 Zentimeter von uns.",
       "Er zeigt uns immer dieselbe Seite.",
@@ -1229,7 +1247,7 @@
     "quelle": "Wikipedia „Regenbogen“",
     "art": "ding",
     "loesung": "Regenbogen",
-    "aliase": [],
+    "aliase": ["Rainbow"],
     "hinweise": [
       "Manchmal erscheint darüber ein zweiter, schwächerer mit umgekehrter Farbfolge.",
       "Man sieht ihn nur, wenn man die Sonne im Rücken hat.",
@@ -1271,7 +1289,7 @@
     "quelle": "Wikipedia „Niederlande“",
     "art": "ort",
     "loesung": "Niederlande",
-    "aliase": ["Holland"],
+    "aliase": ["Holland", "Netherlands", "Nederland"],
     "hinweise": [
       "Rund ein Viertel seiner Fläche liegt unter dem Meeresspiegel.",
       "Seine Hauptstadt ist nicht der Sitz der Regierung.",
@@ -1502,7 +1520,7 @@
     "quelle": "Wikipedia „Dracula“",
     "art": "person",
     "loesung": "Graf Dracula",
-    "aliase": ["Dracula", "Drakula"],
+    "aliase": ["Dracula", "Drakula", "Count Dracula"],
     "hinweise": [
       "Sein Autor Bram Stoker war Ire und arbeitete als Theatermanager.",
       "Als Vorbild gilt ein Fürst aus der Walachei mit dem Beinamen „der Pfähler“.",
@@ -1523,7 +1541,7 @@
     "quelle": "Wikipedia „Eiffelturm“",
     "art": "ort",
     "loesung": "Eiffelturm",
-    "aliase": ["Tour Eiffel"],
+    "aliase": ["Tour Eiffel", "Eiffel Tower"],
     "hinweise": [
       "Im Sommer ist er durch die Hitze bis zu 15 Zentimeter höher.",
       "Er sollte nach 20 Jahren eigentlich wieder abgerissen werden.",
@@ -1712,7 +1730,7 @@
     "quelle": "Wikipedia „Elbphilharmonie“",
     "art": "ort",
     "loesung": "Elbphilharmonie",
-    "aliase": ["Elphi"],
+    "aliase": ["Elphi", "Elbphi"],
     "hinweise": [
       "Ihr großer Saal ist mit rund 10.000 einzeln gefrästen Gipsfaserplatten verkleidet.",
       "Sie wurde auf einen alten Kaispeicher gebaut.",
@@ -1754,7 +1772,7 @@
     "quelle": "Wikipedia „Pelé“",
     "art": "person",
     "loesung": "Pelé",
-    "aliase": ["Pele"],
+    "aliase": ["Pele", "Edson Arantes do Nascimento"],
     "hinweise": [
       "Sein bürgerlicher Name ist Edson Arantes do Nascimento.",
       "Er wurde schon mit 17 Jahren Weltmeister.",
@@ -1943,7 +1961,7 @@
     "quelle": "Wikipedia „Elisabeth von Österreich-Ungarn“",
     "art": "person",
     "loesung": "Sissi",
-    "aliase": ["Sisi", "Kaiserin Elisabeth"],
+    "aliase": ["Sisi", "Kaiserin Elisabeth", "Elisabeth von Österreich"],
     "hinweise": [
       "Sie war eine leidenschaftliche Reiterin und lernte Griechisch.",
       "Sie wuchs in Possenhofen am Starnberger See auf.",
@@ -1964,7 +1982,7 @@
     "quelle": "Wikipedia „Ostsee“",
     "art": "ort",
     "loesung": "Ostsee",
-    "aliase": ["Baltisches Meer"],
+    "aliase": ["Baltisches Meer", "Baltic Sea"],
     "hinweise": [
       "Ihr Wasser ist nur schwach salzig, man nennt es Brackwasser.",
       "Ebbe und Flut sind hier kaum zu spüren.",
@@ -2027,7 +2045,7 @@
     "quelle": "Wikipedia „Schiefer Turm von Pisa“",
     "art": "ort",
     "loesung": "Schiefer Turm von Pisa",
-    "aliase": ["Turm von Pisa", "Pisa"],
+    "aliase": ["Turm von Pisa", "Pisa", "Schiefer Turm"],
     "hinweise": [
       "Galileo Galilei soll von hier oben Fallversuche gemacht haben.",
       "Er ist eigentlich der Campanile des Doms nebenan.",

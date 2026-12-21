@@ -447,7 +447,7 @@
     "frage": "Wie viele Kilometer lang ist die Nordschleife des Nürburgrings?",
     "antwort": 21,
     "einheit": "Kilometer",
-    "zusatzfakt": "Wegen ihrer vielen Kurven heißt sie auch „Grüne Hölle“."
+    "zusatzfakt": "Der Rennfahrer Jackie Stewart nannte sie wegen ihrer Lage im Wald und ihrer Gefährlichkeit „Grüne Hölle“."
   },
   {
     "id": "sw-000191",
@@ -1036,7 +1036,7 @@
     "frage": "Wie viele Milliarden Bäume gibt es nach einer großen Zählung auf der Erde?",
     "antwort": 3040,
     "einheit": "Milliarden",
-    "zusatzfakt": "Das sind fast 400 Bäume pro Mensch."
+    "zusatzfakt": "Das sind gut 400 Bäume pro Mensch."
   },
   {
     "id": "sw-000230",
@@ -1461,11 +1461,11 @@
     "sprache": "de",
     "tags": [],
     "version": 1,
-    "quelle": "UNESCO-Welterbe Via Appia",
+    "quelle": "Wikipedia „Via Appia“",
     "frage": "Wie viele Kilometer lang ist die antike Via Appia von Rom nach Brindisi?",
     "antwort": 540,
     "einheit": "Kilometer",
-    "zusatzfakt": "Teile des originalen Pflasters kann man heute noch befahren."
+    "zusatzfakt": "Teile des originalen Pflasters kann man heute noch begehen."
   },
   {
     "id": "sw-000258",
@@ -2112,11 +2112,11 @@
     "tags": [],
     "version": 1,
     "quelle": "ARD ZDF Deutschlandradio Beitragsservice",
-    "frage": "Wie viele Euro Rundfunkbeitrag zahlt ein Haushalt in Deutschland im Jahr?",
+    "frage": "Wie viele Euro Rundfunkbeitrag zahlt ein Haushalt in Deutschland derzeit im Jahr?",
     "antwort": 220,
     "einheit": "Euro",
     "zusatzfakt": "Es ist ein Beitrag pro Wohnung, egal wie viele Menschen darin leben.",
-    "stand": 2025
+    "stand": 2026
   },
   {
     "id": "sw-000300",

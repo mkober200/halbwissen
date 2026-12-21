@@ -95,7 +95,7 @@
     "quelle": "Wikipedia „Wolfgang Amadeus Mozart“",
     "art": "person",
     "loesung": "Wolfgang Amadeus Mozart",
-    "aliase": ["Mozart", "W. A. Mozart"],
+    "aliase": ["Mozart", "W. A. Mozart", "Amadeus"],
     "hinweise": [
       "Er schrieb über 600 Werke, obwohl er nur 35 Jahre alt wurde.",
       "Sein Vater Leopold reiste mit ihm schon als Kind zu Europas Fürstenhöfen.",
@@ -116,7 +116,7 @@
     "quelle": "Wikipedia „Island“",
     "art": "ort",
     "loesung": "Island",
-    "aliase": [],
+    "aliase": ["Iceland"],
     "hinweise": [
       "Sein Parlament, das Althing, gilt als eines der ältesten der Welt.",
       "Hier driften die Nordamerikanische und die Eurasische Platte auseinander.",
@@ -221,7 +221,7 @@
     "quelle": "Wikipedia „Franz Beckenbauer“",
     "art": "person",
     "loesung": "Franz Beckenbauer",
-    "aliase": ["Beckenbauer"],
+    "aliase": ["Beckenbauer", "Kaiser Franz"],
     "hinweise": [
       "In New York spielte er 1977 an der Seite von Pelé.",
       "Er prägte die Rolle des Liberos im Fußball.",
@@ -263,7 +263,7 @@
     "quelle": "Wikipedia „Fahrrad“",
     "art": "ding",
     "loesung": "Fahrrad",
-    "aliase": ["Rad", "Velo", "Drahtesel"],
+    "aliase": ["Rad", "Velo", "Drahtesel", "Bike"],
     "hinweise": [
       "Sein Urahn, die Laufmaschine von Karl Drais, hatte noch keine Pedale.",
       "In Kopenhagen und Amsterdam legen die Menschen besonders viele Wege damit zurück.",
@@ -326,7 +326,7 @@
     "quelle": "Wikipedia „Kolosseum“",
     "art": "ort",
     "loesung": "Kolosseum",
-    "aliase": ["Colosseum"],
+    "aliase": ["Colosseum", "Colosseo", "Flavisches Amphitheater"],
     "hinweise": [
       "Sein Name geht vermutlich auf eine riesige Kaiserstatue zurück, die daneben stand.",
       "Zur Eröffnung unter Kaiser Titus fanden 100 Tage lang Spiele statt.",
@@ -389,7 +389,7 @@
     "quelle": "Wikipedia „Venedig“",
     "art": "ort",
     "loesung": "Venedig",
-    "aliase": ["Venezia"],
+    "aliase": ["Venezia", "Venice"],
     "hinweise": [
       "Die Stadt steht auf Millionen von Holzpfählen im Boden.",
       "Bei Hochwasser heißt es hier „acqua alta“.",
@@ -410,7 +410,7 @@
     "quelle": "Wikipedia „Michael Jackson“",
     "art": "person",
     "loesung": "Michael Jackson",
-    "aliase": ["Jackson"],
+    "aliase": ["Jackson", "Jacko", "King of Pop"],
     "hinweise": [
       "Er wurde als Kind mit seinen Brüdern in einer Familienband bekannt.",
       "Ein einzelner glitzernder Handschuh war eines seiner Markenzeichen.",
@@ -433,7 +433,7 @@
     "loesung": "Pinguin",
     "aliase": ["Pinguine"],
     "hinweise": [
-      "Bei einer Art brüten die Männchen das Ei auf ihren Füßen aus.",
+      "Bei einigen Arten brüten die Männchen das Ei auf ihren Füßen aus.",
       "Seine Flügel sind zu Flossen geworden.",
       "Fast alle Arten leben auf der Südhalbkugel.",
       "An Land watschelt er, im Wasser ist er ein schneller Schwimmer.",
@@ -452,7 +452,7 @@
     "quelle": "Wikipedia „Kölner Dom“",
     "art": "ort",
     "loesung": "Kölner Dom",
-    "aliase": ["Koelner Dom"],
+    "aliase": ["Koelner Dom", "Dom zu Köln", "Kölner Kathedrale", "Cologne Cathedral"],
     "hinweise": [
       "Als er 1880 fertig wurde, war er kurze Zeit das höchste Bauwerk der Welt.",
       "Mit einer langen Pause dauerte sein Bau über 600 Jahre.",
@@ -473,7 +473,7 @@
     "quelle": "Wikipedia „Christoph Kolumbus“",
     "art": "person",
     "loesung": "Christoph Kolumbus",
-    "aliase": ["Kolumbus", "Columbus", "Christopher Columbus"],
+    "aliase": ["Kolumbus", "Columbus", "Christopher Columbus", "Cristoforo Colombo"],
     "hinweise": [
       "Er hielt die Erde für deutlich kleiner, als sie tatsächlich ist.",
       "Seine Reise bezahlte das spanische Königspaar Isabella und Ferdinand.",
@@ -515,7 +515,7 @@
     "quelle": "Wikipedia „Sahara“",
     "art": "ort",
     "loesung": "Sahara",
-    "aliase": [],
+    "aliase": ["Wüste Sahara"],
     "hinweise": [
       "Vor etwa 6000 Jahren war sie grün, mit Seen, Flusspferden und Giraffen.",
       "Ihr Staub düngt über den Atlantik hinweg den Amazonas-Regenwald.",
@@ -578,7 +578,7 @@
     "quelle": "Wikipedia „Mount Everest“",
     "art": "ort",
     "loesung": "Mount Everest",
-    "aliase": ["Everest"],
+    "aliase": ["Everest", "Mt. Everest", "Chomolungma", "Sagarmatha"],
     "hinweise": [
       "Benannt wurde er nach einem britischen Landvermesser.",
       "In Nepal heißt er Sagarmatha, in Tibet Chomolungma.",
@@ -599,7 +599,7 @@
     "quelle": "Wikipedia „Charlie Chaplin“",
     "art": "person",
     "loesung": "Charlie Chaplin",
-    "aliase": ["Chaplin"],
+    "aliase": ["Chaplin", "Charles Chaplin"],
     "hinweise": [
       "Er wurde in London geboren und starb am ersten Weihnachtstag 1977 in der Schweiz.",
       "Er war Mitgründer des Filmstudios United Artists.",
@@ -620,7 +620,7 @@
     "quelle": "Wikipedia „Mona Lisa“",
     "art": "ding",
     "loesung": "Mona Lisa",
-    "aliase": ["Gioconda", "La Gioconda", "Monalisa"],
+    "aliase": ["Gioconda", "La Gioconda", "Monalisa", "La Joconde"],
     "hinweise": [
       "1911 wurde sie gestohlen und erst über zwei Jahre später in Florenz wiedergefunden.",
       "Sie ist auf eine Holztafel aus Pappelholz gemalt.",
@@ -641,7 +641,7 @@
     "quelle": "Wikipedia „Nil“",
     "art": "ort",
     "loesung": "Nil",
-    "aliase": [],
+    "aliase": ["Nile"],
     "hinweise": [
       "Seine zwei großen Quellflüsse treffen sich in Khartum im Sudan.",
       "Er mündet mit einem großen Delta ins Mittelmeer.",
@@ -662,7 +662,7 @@
     "quelle": "Wikipedia „Marie Curie“",
     "art": "person",
     "loesung": "Marie Curie",
-    "aliase": ["Curie", "Marie Skłodowska-Curie", "Maria Skłodowska"],
+    "aliase": ["Curie", "Marie Skłodowska-Curie", "Maria Skłodowska", "Madame Curie"],
     "hinweise": [
       "In ihrer polnischen Heimat durften Frauen nicht studieren, also ging sie nach Paris.",
       "Ihre Notizbücher sind bis heute radioaktiv und lagern in Bleikisten.",
@@ -683,7 +683,7 @@
     "quelle": "Wikipedia „Westliche Honigbiene“",
     "art": "ding",
     "loesung": "Biene",
-    "aliase": ["Bienen"],
+    "aliase": ["Bienen", "Honigbiene"],
     "hinweise": [
       "Sie zeigt Artgenossen mit einem Tanz, wo es Futter gibt.",
       "In ihrem Staat gibt es eine Königin, Arbeiterinnen und Drohnen.",
@@ -725,7 +725,7 @@
     "quelle": "Wikipedia „Johann Wolfgang von Goethe“",
     "art": "person",
     "loesung": "Johann Wolfgang von Goethe",
-    "aliase": ["Goethe", "J. W. von Goethe"],
+    "aliase": ["Goethe", "J. W. von Goethe", "Johann Wolfgang Goethe"],
     "hinweise": [
       "Er forschte auch zur Farbenlehre und beschrieb beim Menschen den Zwischenkieferknochen.",
       "Er war viele Jahre Minister am Hof in Weimar.",
@@ -746,7 +746,7 @@
     "quelle": "Wikipedia „Zauberwürfel“",
     "art": "ding",
     "loesung": "Zauberwürfel",
-    "aliase": ["Rubik's Cube", "Rubiks Cube", "Rubik-Würfel"],
+    "aliase": ["Rubik's Cube", "Rubiks Cube", "Rubik-Würfel", "Rubiks Würfel"],
     "hinweise": [
       "Er hat über 43 Trillionen mögliche Stellungen.",
       "Sein ungarischer Erfinder unterrichtete eigentlich Architektur und Design.",
@@ -767,7 +767,7 @@
     "quelle": "Wikipedia „Bodensee“",
     "art": "ort",
     "loesung": "Bodensee",
-    "aliase": ["Schwäbisches Meer"],
+    "aliase": ["Schwäbisches Meer", "Lake Constance"],
     "hinweise": [
       "Für den größten Teil von ihm haben die Anrainer nie eine Grenze festgelegt.",
       "Über ihm fliegen Zeppeline mit Fahrgästen von Friedrichshafen aus.",
@@ -872,7 +872,7 @@
     "quelle": "Wikipedia „Ketchup“",
     "art": "ding",
     "loesung": "Ketchup",
-    "aliase": ["Ketschup"],
+    "aliase": ["Ketschup", "Tomatenketchup"],
     "hinweise": [
       "Sein Name geht vermutlich auf eine asiatische Fischsoße zurück.",
       "Henry John Heinz verkaufte es ab 1876 in Flaschen.",
@@ -998,7 +998,7 @@
     "quelle": "Wikipedia „Buchdruck“",
     "art": "ding",
     "loesung": "Buchdruck",
-    "aliase": ["Druckerpresse"],
+    "aliase": ["Druckerpresse", "Druckpresse", "Buchdruckerkunst", "Gutenberg-Presse"],
     "hinweise": [
       "In China und Korea gab es ähnliche Verfahren schon Jahrhunderte früher.",
       "Seine Einführung in Mainz um 1450 gilt als eine der wichtigsten Erfindungen des Jahrtausends.",
@@ -1082,7 +1082,7 @@
     "quelle": "Wikipedia „Neuseeland“",
     "art": "ort",
     "loesung": "Neuseeland",
-    "aliase": [],
+    "aliase": ["New Zealand", "Aotearoa"],
     "hinweise": [
       "Hier durften Frauen als erstes Land der Welt landesweit wählen.",
       "Hier leben deutlich mehr Schafe als Menschen.",
@@ -1166,7 +1166,7 @@
     "quelle": "Wikipedia „Isaac Newton“",
     "art": "person",
     "loesung": "Isaac Newton",
-    "aliase": ["Newton"],
+    "aliase": ["Newton", "Sir Isaac Newton"],
     "hinweise": [
       "Er leitete viele Jahre die königliche Münzprägeanstalt in London.",
       "Er baute ein Spiegelteleskop und zerlegte Licht mit einem Prisma.",
@@ -1187,7 +1187,7 @@
     "quelle": "Wikipedia „Brezel“",
     "art": "ding",
     "loesung": "Brezel",
-    "aliase": ["Breze", "Brezn", "Brezen"],
+    "aliase": ["Breze", "Brezn", "Brezen", "Laugenbrezel"],
     "hinweise": [
       "Ihr Name kommt wohl vom lateinischen Wort für Arm.",
       "Sie ist seit Jahrhunderten das Zunftzeichen der Bäcker.",
@@ -1211,7 +1211,7 @@
     "aliase": ["Canada"],
     "hinweise": [
       "Es hat die längste Küstenlinie aller Länder der Welt.",
-      "Mehr als die Hälfte aller Seen der Erde liegt in diesem Land.",
+      "Dort liegen mehr Seen als in jedem anderen Land.",
       "Neben Englisch ist Französisch eine Amtssprache.",
       "Seine Hauptstadt ist Ottawa, seine größte Stadt Toronto.",
       "Ein rotes Ahornblatt ziert die Flagge des zweitgrößten Landes der Erde."
@@ -1229,7 +1229,7 @@
     "quelle": "Wikipedia „Micky Maus“",
     "art": "person",
     "loesung": "Micky Maus",
-    "aliase": ["Mickey Mouse", "Micky", "Mickey Maus"],
+    "aliase": ["Mickey Mouse", "Micky", "Mickey Maus", "Mickey"],
     "hinweise": [
       "Sein erster Tonfilm hieß „Steamboat Willie“.",
       "Walt Disney lieh ihm anfangs selbst die Stimme.",
@@ -1334,7 +1334,7 @@
     "quelle": "Wikipedia „Mallorca“",
     "art": "ort",
     "loesung": "Mallorca",
-    "aliase": ["Majorca"],
+    "aliase": ["Majorca", "Malle"],
     "hinweise": [
       "Der Komponist Frédéric Chopin verbrachte hier einen Winter in einem Kloster.",
       "Die Insel gehört zu den Balearen.",
@@ -1397,7 +1397,7 @@
     "quelle": "Wikipedia „Rhein“",
     "art": "ort",
     "loesung": "Rhein",
-    "aliase": [],
+    "aliase": ["Rhine", "Vater Rhein"],
     "hinweise": [
       "Bei Schaffhausen bildet er den größten Wasserfall Mitteleuropas.",
       "Er fließt mitten durch den Bodensee.",
@@ -1418,7 +1418,7 @@
     "quelle": "Wikipedia „Freddie Mercury“",
     "art": "person",
     "loesung": "Freddie Mercury",
-    "aliase": ["Mercury"],
+    "aliase": ["Mercury", "Farrokh Bulsara"],
     "hinweise": [
       "Er wurde auf der Insel Sansibar geboren.",
       "Sein bürgerlicher Name war Farrokh Bulsara.",
@@ -1523,7 +1523,7 @@
     "quelle": "Wikipedia „Disneyland“",
     "art": "ort",
     "loesung": "Disneyland",
-    "aliase": [],
+    "aliase": ["Disneyland Park", "Disneyland Resort"],
     "hinweise": [
       "Der erste Park dieses Namens eröffnete 1955 in Anaheim in Kalifornien.",
       "In Europa gibt es einen bei Paris.",
@@ -1565,7 +1565,7 @@
     "quelle": "Wikipedia „Schach“",
     "art": "ding",
     "loesung": "Schach",
-    "aliase": ["Schachspiel"],
+    "aliase": ["Schachspiel", "Chess"],
     "hinweise": [
       "Es stammt vermutlich aus Indien, wo ein Vorläufer Chaturanga hieß.",
       "Der Computer Deep Blue besiegte darin 1997 den Weltmeister Kasparow.",
@@ -1628,7 +1628,7 @@
     "quelle": "Wikipedia „Internet“",
     "art": "ding",
     "loesung": "Internet",
-    "aliase": ["das Internet", "Web"],
+    "aliase": ["das Internet", "Web", "World Wide Web", "WWW", "Netz"],
     "hinweise": [
       "Sein Vorläufer ARPANET verband 1969 zunächst nur vier Rechner.",
       "Das Protokoll TCP/IP ist seine technische Grundlage.",
@@ -1691,7 +1691,7 @@
     "quelle": "Wikipedia „Schokolade“",
     "art": "ding",
     "loesung": "Schokolade",
-    "aliase": ["Schoki"],
+    "aliase": ["Schoki", "Schokoladentafel"],
     "hinweise": [
       "Die Azteken tranken sie bitter und mit Chili.",
       "Für Hunde ist sie wegen des Stoffs Theobromin giftig.",
@@ -1775,7 +1775,7 @@
     "quelle": "Wikipedia „Italien“",
     "art": "ort",
     "loesung": "Italien",
-    "aliase": ["Italia"],
+    "aliase": ["Italia", "Italy"],
     "hinweise": [
       "Innerhalb seiner Grenzen liegen zwei andere, kleine Staaten.",
       "Der Ätna auf Sizilien gehört zu diesem Land.",
@@ -1838,7 +1838,7 @@
     "quelle": "Wikipedia „Akropolis (Athen)“",
     "art": "ort",
     "loesung": "Akropolis",
-    "aliase": [],
+    "aliase": ["Acropolis"],
     "hinweise": [
       "1687 explodierte hier ein Pulverlager der Osmanen.",
       "Ihr berühmtester Tempel ist der Parthenon.",
@@ -1901,7 +1901,7 @@
     "quelle": "Wikipedia „Grönland“",
     "art": "ort",
     "loesung": "Grönland",
-    "aliase": ["Groenland", "Kalaallit Nunaat"],
+    "aliase": ["Groenland", "Kalaallit Nunaat", "Greenland"],
     "hinweise": [
       "Erik der Rote soll ihm einen verlockenden Namen gegeben haben, um Siedler anzulocken.",
       "Es gehört zum Königreich Dänemark.",
@@ -1943,7 +1943,7 @@
     "quelle": "Wikipedia „Kaffee“",
     "art": "ding",
     "loesung": "Kaffee",
-    "aliase": ["Kaffe", "Bohnenkaffee"],
+    "aliase": ["Kaffe", "Bohnenkaffee", "Coffee"],
     "hinweise": [
       "Der Legende nach entdeckte ein Ziegenhirte in Äthiopien seine Wirkung.",
       "Seine Bohnen wachsen an einem Strauch und werden geröstet.",
@@ -2006,7 +2006,7 @@
     "quelle": "Wikipedia „Elefanten“",
     "art": "ding",
     "loesung": "Elefant",
-    "aliase": ["Elefanten"],
+    "aliase": ["Elefanten", "Afrikanischer Elefant"],
     "hinweise": [
       "Seine Stoßzähne sind eigentlich verlängerte Schneidezähne.",
       "Er kann nicht springen.",

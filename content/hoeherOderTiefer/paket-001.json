@@ -15200,31 +15200,6 @@
     "version": 1
   },
   {
-    "id": "hot-000609",
-    "spiel": "hoeherOderTiefer",
-    "kategorie": "Natur & Tiere",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "reihe": "tiere-gewicht",
-    "paar": "tg-013/tg-014",
-    "frage": "Welches Tier ist schwerer?",
-    "richtung": "hoeher",
-    "einheit": "kg",
-    "a": {
-      "name": "Rotfuchs",
-      "wert": 6
-    },
-    "b": {
-      "name": "Koala",
-      "wert": 8
-    },
-    "quelle": "Encyclopaedia Britannica",
-    "stand": 2026,
-    "version": 1
-  },
-  {
     "id": "hot-000610",
     "spiel": "hoeherOderTiefer",
     "kategorie": "Natur & Tiere",
@@ -16475,31 +16450,6 @@
     "version": 1
   },
   {
-    "id": "hot-000660",
-    "spiel": "hoeherOderTiefer",
-    "kategorie": "Natur & Tiere",
-    "schwierigkeit": 3,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "reihe": "tiere-gewicht",
-    "paar": "tg-014/tg-032",
-    "frage": "Welches Tier ist schwerer?",
-    "richtung": "hoeher",
-    "einheit": "kg",
-    "a": {
-      "name": "Buckelwal",
-      "wert": 30000
-    },
-    "b": {
-      "name": "Koala",
-      "wert": 8
-    },
-    "quelle": "NOAA Fisheries; Encyclopaedia Britannica",
-    "stand": 2026,
-    "version": 1
-  },
-  {
     "id": "hot-000661",
     "spiel": "hoeherOderTiefer",
     "kategorie": "Natur & Tiere",
@@ -16546,31 +16496,6 @@
       "wert": 0.005
     },
     "quelle": "NOAA Fisheries; Encyclopaedia Britannica",
-    "stand": 2026,
-    "version": 1
-  },
-  {
-    "id": "hot-000663",
-    "spiel": "hoeherOderTiefer",
-    "kategorie": "Natur & Tiere",
-    "schwierigkeit": 2,
-    "altersstufe": "standard",
-    "sprache": "de",
-    "tags": [],
-    "reihe": "tiere-gewicht",
-    "paar": "tg-014/tg-024",
-    "frage": "Welches Tier ist schwerer?",
-    "richtung": "hoeher",
-    "einheit": "kg",
-    "a": {
-      "name": "Steppenzebra",
-      "wert": 300
-    },
-    "b": {
-      "name": "Koala",
-      "wert": 8
-    },
-    "quelle": "Encyclopaedia Britannica",
     "stand": 2026,
     "version": 1
   },
@@ -29146,6 +29071,31 @@
       "wert": 1892
     },
     "quelle": "Vereinsangabe",
+    "stand": 2026,
+    "version": 1
+  },
+  {
+    "id": "hot-001167",
+    "spiel": "hoeherOderTiefer",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "reihe": "tiere-gewicht",
+    "paar": "tg-009/tg-030",
+    "frage": "Welches Tier ist schwerer?",
+    "richtung": "hoeher",
+    "einheit": "kg",
+    "a": {
+      "name": "Meerschweinchen",
+      "wert": 1
+    },
+    "b": {
+      "name": "Asiatischer Elefant",
+      "wert": 4000
+    },
+    "quelle": "Encyclopaedia Britannica; WWF",
     "stand": 2026,
     "version": 1
   }
