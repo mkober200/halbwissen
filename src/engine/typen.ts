@@ -39,7 +39,8 @@ export type SpielId =
   | 'zeitstrahl'
   | 'summen'
   | 'emojiRaetsel'
-  | 'umrisseFlaggen';
+  | 'umrisseFlaggen'
+  | 'topZehn';
 
 /** Chip-Änderungen einer Aktion, pro Spieler (positiv oder negativ). */
 export type ChipAenderung = Readonly<Record<SpielerId, number>>;

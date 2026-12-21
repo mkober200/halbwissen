@@ -83,6 +83,17 @@ export function testInhalte(): InhaltsQuelle {
         } as MitId);
       } else if (wofuer === 'emojiRaetsel') {
         liste.push({ id, emojis: '🦁👑', loesung: 'Ein Testrätsel', art: 'film' } as MitId);
+      } else if (wofuer === 'topZehn') {
+        liste.push({
+          id,
+          titel: 'Die 10 größten Testdinge',
+          stand: 2025,
+          eintraege: Array.from({ length: 10 }, (_, i) => ({
+            rang: i + 1,
+            antwort: `Ding ${'ABCDEFGHIJ'[i]}`,
+            aliase: [],
+          })),
+        } as MitId);
       } else if (wofuer === 'umrisseFlaggen') {
         liste.push({
           id,

@@ -113,6 +113,7 @@ describe('Inhalte ziehen (SPEC 17.7)', () => {
         summen: [],
         emojiRaetsel: [],
         umrisseFlaggen: [],
+        topZehn: [],
       },
       {},
       'standard',

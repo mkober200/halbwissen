@@ -216,6 +216,10 @@ async function schritt(): Promise<void> {
         return druecke('uf-treffer');
       }
       return druecke('partie-weiter');
+    case 'topZehn':
+      if (name?.startsWith('nennen-')) return druecke('tz-passen');
+      if (name?.startsWith('pruefen-')) return druecke('tz-zaehlt');
+      return druecke('partie-weiter');
     case 'summen':
       if (name?.startsWith('waehlen-')) return druecke('sm-vorschlag-0');
       if (name?.startsWith('summen-') || name?.startsWith('wer-')) {
@@ -427,6 +431,7 @@ describe('Partie im Ein-Handy-Modus', () => {
       'summen',
       'emojiRaetsel',
       'umrisseFlaggen',
+      'topZehn',
       'finale',
     ]);
     expect(gespielt.size).toBe(15);

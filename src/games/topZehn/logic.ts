@@ -1,0 +1,303 @@
+/**
+ * Top-10-Liste (SPEC 6.4, DECISIONS.md „Top-10-Liste: Ablauf und Sonderfälle“): Eine Rangliste
+ * wird angesagt. Reihum tippt der Spieler am Zug einen Eintrag ein (15 s) oder passt. Treffer
+ * erscheinen auf ihrem Platz, der Spieler bleibt drin. Falsch, schon genannt, „Passen“ oder Zeit
+ * abgelaufen: Er ist raus. Ist eine Eingabe nur fast richtig, entscheidet die Runde („Zählt das?“).
+ * Ende, wenn alle raus sind oder alle 10 gefunden sind. Platz 1–3 +20, 4–6 +40, 7–8 +60,
+ * 9–10 +80, höchstens 300 pro Spieler.
+ */
+import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
+import { TOP_ZEHN } from '../../engine/scoring';
+import { levenshtein, normalisiere, toleranz } from '../../content/antwort';
+import { type ChipAenderung, erfolg, fehler, type SpielerId } from '../../engine/typen';
+import type { Liste } from './inhalt';
+
+/** Was zuletzt passiert ist, für die kurze Rückmeldung. */
+export type Ausgang = 'treffer' | 'falsch' | 'doppelt' | 'passen' | 'zeit' | 'abgelehnt';
+
+export type Zug = {
+  spieler: SpielerId;
+  eingabe: string | null;
+  ausgang: Ausgang;
+  /** Getroffener (oder schon gefundener) Platz. */
+  rang: number | null;
+};
+
+export type TopZehnZustand = {
+  teilnehmer: SpielerId[];
+  /** Geheim bis zum Fund bzw. zur Auflösung: die ganze Liste. */
+  liste: Liste | null;
+  /** Wer noch drin ist, in Zugreihenfolge; dran ist der Erste. */
+  reihe: SpielerId[];
+  /** Gefundene Plätze: Rang → wer ihn gefunden hat. */
+  gefunden: Record<number, SpielerId>;
+  schritt: 'nennen' | 'pruefen' | 'aufloesung' | 'fertig';
+  /** Unsichere Eingabe, über die die Runde entscheidet. */
+  pruefung: { spieler: SpielerId; eingabe: string; rang: number } | null;
+  zuege: Zug[];
+  ergebnis: { chips: ChipAenderung } | null;
+};
+
+export type TopZehnAktion =
+  | { typ: 'nennen'; spieler: SpielerId; text: string }
+  | { typ: 'passen'; spieler: SpielerId }
+  /** „Zählt das?“ bei einer unsicheren Eingabe. */
+  | { typ: 'urteil'; zaehlt: boolean };
+
+/** Chips für einen Platz (SPEC 6.4). */
+export function chipsFuerRang(rang: number): number {
+  return TOP_ZEHN.proRang[rang - 1] ?? 0;
+}
+
+/**
+ * Wie passt eine Eingabe zur Liste? Erst genau (Antwort oder Alias nach Normalisierung), dann
+ * mit Tippfehler-Toleranz (SPEC 17.6) der Platz mit dem kleinsten Abstand. Liegen zwei Plätze
+ * gleich nah, oder ist die Eingabe nur knapp außerhalb der Toleranz, ist sie „unsicher“.
+ */
+export function ordneZu(eingabe: string, liste: Liste): { rang: number; sicher: boolean } | null {
+  const getippt = normalisiere(eingabe);
+  if (getippt === '') return null;
+  const formen = (p: Liste['eintraege'][number]) =>
+    [p.antwort, ...p.aliase].map(normalisiere).filter(Boolean);
+  for (const p of liste.eintraege) {
+    if (formen(p).includes(getippt)) return { rang: p.rang, sicher: true };
+  }
+  let bester: { rang: number; abstand: number; grenze: number } | null = null;
+  let gleichauf = false;
+  for (const p of liste.eintraege) {
+    for (const form of formen(p)) {
+      const grenze = toleranz(form.length);
+      const abstand = levenshtein(getippt, form, grenze + 1);
+      // Knapp daneben zählt nur bei längeren Wörtern als „vielleicht“ (ab 4 Zeichen).
+      if (abstand > grenze + (form.length >= 4 ? 1 : 0)) continue;
+      if (!bester || abstand < bester.abstand) {
+        bester = { rang: p.rang, abstand, grenze };
+        gleichauf = false;
+      } else if (abstand === bester.abstand && p.rang !== bester.rang) {
+        gleichauf = true;
+      }
+    }
+  }
+  if (!bester || gleichauf) return null;
+  return { rang: bester.rang, sicher: bester.abstand <= bester.grenze };
+}
+
+function aufloesen(z: TopZehnZustand): Schrittergebnis<TopZehnZustand> {
+  const chips: Record<SpielerId, number> = {};
+  for (const [rang, id] of Object.entries(z.gefunden)) {
+    if (!z.teilnehmer.includes(id)) continue;
+    chips[id] = Math.min(TOP_ZEHN.max, (chips[id] ?? 0) + chipsFuerRang(Number(rang)));
+  }
+  return {
+    zustand: { ...z, schritt: 'aufloesung', pruefung: null, ergebnis: { chips } },
+    chips,
+  };
+}
+
+/** Nach einem Zug: Treffer bleibt drin (hinten anstellen), sonst raus; Ende prüfen. */
+function nachZug(z: TopZehnZustand, zug: Zug): Schrittergebnis<TopZehnZustand> {
+  const [dran, ...rest] = z.reihe;
+  const reihe = zug.ausgang === 'treffer' && dran ? [...rest, dran] : rest;
+  const gefunden =
+    zug.ausgang === 'treffer' && zug.rang !== null
+      ? { ...z.gefunden, [zug.rang]: zug.spieler }
+      : z.gefunden;
+  const neu: TopZehnZustand = {
+    ...z,
+    reihe,
+    gefunden,
+    zuege: [...z.zuege, zug],
+    schritt: 'nennen',
+    pruefung: null,
+  };
+  const alle = Object.keys(gefunden).length >= (z.liste?.eintraege.length ?? 0);
+  return reihe.length === 0 || alle ? aufloesen(neu) : { zustand: neu };
+}
+
+/** Ergebnis einer Eingabe, sobald die Zuordnung feststeht. */
+function werte(z: TopZehnZustand, spieler: SpielerId, eingabe: string, rang: number | null): Zug {
+  if (rang === null) return { spieler, eingabe, ausgang: 'falsch', rang: null };
+  if (rang in z.gefunden) return { spieler, eingabe, ausgang: 'doppelt', rang };
+  return { spieler, eingabe, ausgang: 'treffer', rang };
+}
+
+/** Für alle sichtbar: gefundene Plätze, wer noch drin ist, die laufende Prüfung. */
+export function ansicht(z: TopZehnZustand) {
+  const vorbei = z.schritt === 'aufloesung' || z.schritt === 'fertig';
+  return {
+    schritt: z.schritt,
+    titel: z.liste?.titel ?? null,
+    stand: z.liste?.stand ?? null,
+    // Nur gefundene Antworten, alle erst in der Auflösung.
+    plaetze: (z.liste?.eintraege ?? []).map((p) => ({
+      rang: p.rang,
+      antwort: vorbei || p.rang in z.gefunden ? p.antwort : null,
+      von: z.gefunden[p.rang] ?? null,
+    })),
+    reihe: z.reihe,
+    // Bei der Prüfung sieht die Runde, welchen Platz die App vermutet.
+    pruefung: z.pruefung
+      ? {
+          spieler: z.pruefung.spieler,
+          eingabe: z.pruefung.eingabe,
+          vermutet: z.liste?.eintraege[z.pruefung.rang - 1]?.antwort ?? null,
+        }
+      : null,
+    zuege: z.zuege,
+    ergebnis: z.ergebnis,
+  };
+}
+
+export const topZehn: Minispiel<TopZehnZustand, TopZehnAktion, Liste> = {
+  id: 'topZehn',
+  saeule: 'wissen',
+  minSpieler: 3,
+  langsam: false,
+  einstieg: false,
+  geheimeSchluessel: ['liste'],
+
+  inhaltsbedarf: () => 1,
+
+  start(kontext, inhalte) {
+    const teilnehmer = kontext.spieler.map((s) => s.id);
+    const z: TopZehnZustand = {
+      teilnehmer,
+      liste: inhalte[0] ?? null,
+      reihe: [...teilnehmer],
+      gefunden: {},
+      schritt: 'nennen',
+      pruefung: null,
+      zuege: [],
+      ergebnis: null,
+    };
+    return z.liste ? z : aufloesen(z).zustand;
+  },
+
+  schritt(z): Schritt {
+    if (z.schritt === 'nennen') {
+      const dran = z.reihe[0];
+      return {
+        name: `nennen-${z.zuege.length}`,
+        offen: dran ? [dran] : [],
+        geheim: false,
+        timerMs: TOP_ZEHN.nennenMs,
+      };
+    }
+    if (z.schritt === 'pruefen') {
+      // Die ganze Runde entscheidet, niemand einzeln.
+      return {
+        name: `pruefen-${z.zuege.length}`,
+        offen: [],
+        geheim: false,
+        timerMs: TOP_ZEHN.pruefenMs,
+      };
+    }
+    return { name: z.schritt, offen: [], geheim: false, timerMs: null };
+  },
+
+  reduce(z, aktion) {
+    switch (aktion.typ) {
+      case 'nennen': {
+        if (z.schritt !== 'nennen' || !z.liste) return fehler('falscher-schritt');
+        if (z.reihe[0] !== aktion.spieler) return fehler('nicht-offen');
+        const text = aktion.text.trim().slice(0, 60);
+        if (normalisiere(text) === '') return fehler('leer');
+        const zuordnung = ordneZu(text, z.liste);
+        if (zuordnung && !zuordnung.sicher && !(zuordnung.rang in z.gefunden)) {
+          return erfolg({
+            zustand: {
+              ...z,
+              schritt: 'pruefen',
+              pruefung: { spieler: aktion.spieler, eingabe: text, rang: zuordnung.rang },
+            },
+          });
+        }
+        return erfolg(nachZug(z, werte(z, aktion.spieler, text, zuordnung?.rang ?? null)));
+      }
+      case 'passen':
+        if (z.schritt !== 'nennen') return fehler('falscher-schritt');
+        if (z.reihe[0] !== aktion.spieler) return fehler('nicht-offen');
+        return erfolg(
+          nachZug(z, { spieler: aktion.spieler, eingabe: null, ausgang: 'passen', rang: null }),
+        );
+      case 'urteil': {
+        if (z.schritt !== 'pruefen' || !z.pruefung) return fehler('falscher-schritt');
+        const { spieler, eingabe, rang } = z.pruefung;
+        return erfolg(
+          nachZug(
+            z,
+            aktion.zaehlt
+              ? werte(z, spieler, eingabe, rang)
+              : { spieler, eingabe, ausgang: 'abgelehnt', rang: null },
+          ),
+        );
+      }
+      case 'zeitAbgelaufen': {
+        if (z.schritt === 'pruefen' && z.pruefung) {
+          // Keine Entscheidung: zählt wie Gleichstand als richtig (SPEC 6.4).
+          const { spieler, eingabe, rang } = z.pruefung;
+          return erfolg(nachZug(z, werte(z, spieler, eingabe, rang)));
+        }
+        if (z.schritt !== 'nennen' || z.reihe[0] !== aktion.spieler) return fehler('nicht-offen');
+        return erfolg(
+          nachZug(z, { spieler: aktion.spieler, eingabe: null, ausgang: 'zeit', rang: null }),
+        );
+      }
+      case 'weiter':
+        if (z.schritt !== 'aufloesung') return fehler('falscher-schritt');
+        return erfolg({ zustand: { ...z, schritt: 'fertig' } });
+      default:
+        return fehler('unbekannte-aktion');
+    }
+  },
+
+  spielerEntfernt(z, spieler) {
+    const teilnehmer = z.teilnehmer.filter((id) => id !== spieler);
+    const neu: TopZehnZustand = {
+      ...z,
+      teilnehmer,
+      reihe: z.reihe.filter((id) => id !== spieler),
+    };
+    if (z.schritt === 'pruefen' && z.pruefung?.spieler === spieler) {
+      neu.schritt = 'nennen';
+      neu.pruefung = null;
+    }
+    if ((neu.schritt === 'nennen' || neu.schritt === 'pruefen') && neu.reihe.length === 0) {
+      return aufloesen(neu);
+    }
+    return { zustand: neu };
+  },
+
+  fertig: (z) => z.schritt === 'fertig',
+
+  statistik(z) {
+    const werte: Record<SpielerId, Record<string, number>> = {};
+    for (const id of Object.values(z.gefunden)) {
+      werte[id] = { richtigWissen: (werte[id]?.richtigWissen ?? 0) + 1 };
+    }
+    return werte;
+  },
+
+  oeffentlich: ansicht,
+
+  privat: () => ({}),
+
+  zufallsAktion(z, _kontext, zufall) {
+    if (z.schritt === 'pruefen') {
+      return zufall.zahl() < 0.2
+        ? { typ: 'zeitAbgelaufen', spieler: z.teilnehmer[0] ?? '' }
+        : { typ: 'urteil', zaehlt: zufall.zahl() < 0.5 };
+    }
+    const spieler = z.reihe[0];
+    if (z.schritt !== 'nennen' || !spieler) return { typ: 'weiter' };
+    const wurf = zufall.zahl();
+    if (wurf < 0.08) return { typ: 'zeitAbgelaufen', spieler };
+    if (wurf < 0.15) return { typ: 'passen', spieler };
+    const eintraege = z.liste?.eintraege ?? [];
+    const ziel = eintraege[zufall.ganz(Math.max(1, eintraege.length))];
+    if (!ziel || wurf < 0.3) return { typ: 'nennen', spieler, text: 'Quatsch' };
+    // Manchmal mit Tippfehler, damit auch die Prüfung vorkommt.
+    const text = wurf < 0.4 ? `${ziel.antwort}xx` : ziel.antwort;
+    return { typ: 'nennen', spieler, text };
+  },
+};

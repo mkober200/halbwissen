@@ -1,0 +1,3642 @@
+[
+  {
+    "id": "top-000001",
+    "spiel": "topZehn",
+    "kategorie": "Geografie",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Statistisches Bundesamt, Fortschreibung auf Basis Zensus 2022 (Stand 31.12.2023)",
+    "stand": 2023,
+    "titel": "Die 10 größten Städte Deutschlands nach Einwohnern (Ende 2023, Zensus-Basis)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Berlin",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Hamburg",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "München",
+        "aliase": ["Munich"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Köln",
+        "aliase": ["Cologne"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Frankfurt",
+        "aliase": ["Frankfurt am Main", "Frankfurt/Main"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Düsseldorf",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Stuttgart",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "Leipzig",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "Dortmund",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "Bremen",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000002",
+    "spiel": "topZehn",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Statistisches Bundesamt: Fläche der Bundesländer",
+    "stand": 2025,
+    "titel": "Die 10 flächengrößten deutschen Bundesländer",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Bayern",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Niedersachsen",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "Baden-Württemberg",
+        "aliase": ["BW"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Nordrhein-Westfalen",
+        "aliase": ["NRW"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Brandenburg",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "Mecklenburg-Vorpommern",
+        "aliase": ["MV", "Meck-Pomm", "Mecklenburg"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Hessen",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "Sachsen-Anhalt",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "Rheinland-Pfalz",
+        "aliase": ["RLP"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Sachsen",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000003",
+    "spiel": "topZehn",
+    "kategorie": "Geografie",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: List of countries and dependencies by area (UN Statistics Division)",
+    "stand": 2025,
+    "titel": "Die 10 flächengrößten Länder der Welt (Gesamtfläche laut Wikipedia-Liste)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Russland",
+        "aliase": ["Russia", "Russische Föderation"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Kanada",
+        "aliase": ["Canada"]
+      },
+      {
+        "rang": 3,
+        "antwort": "China",
+        "aliase": ["Volksrepublik China"]
+      },
+      {
+        "rang": 4,
+        "antwort": "USA",
+        "aliase": ["Vereinigte Staaten", "Amerika", "United States", "US"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Brasilien",
+        "aliase": ["Brazil"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Australien",
+        "aliase": ["Australia"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Indien",
+        "aliase": ["India"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Argentinien",
+        "aliase": ["Argentina"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Kasachstan",
+        "aliase": ["Kazakhstan"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Algerien",
+        "aliase": ["Algeria"]
+      }
+    ]
+  },
+  {
+    "id": "top-000004",
+    "spiel": "topZehn",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "UN World Population Prospects 2024 (Wikipedia: List of countries by population (United Nations))",
+    "stand": 2023,
+    "titel": "Die 10 bevölkerungsreichsten Länder der Welt (UN-Schätzung Mitte 2023)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Indien",
+        "aliase": ["India"]
+      },
+      {
+        "rang": 2,
+        "antwort": "China",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "USA",
+        "aliase": ["Vereinigte Staaten", "Amerika", "United States", "US"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Indonesien",
+        "aliase": ["Indonesia"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Pakistan",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "Nigeria",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Brasilien",
+        "aliase": ["Brazil"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Bangladesch",
+        "aliase": ["Bangladesh"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Russland",
+        "aliase": ["Russia"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Mexiko",
+        "aliase": ["Mexico"]
+      }
+    ]
+  },
+  {
+    "id": "top-000005",
+    "spiel": "topZehn",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste der höchsten Berge der Erde",
+    "stand": 2025,
+    "titel": "Die 10 höchsten Berge der Welt",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Mount Everest",
+        "aliase": ["Everest", "Chomolungma", "Sagarmatha"]
+      },
+      {
+        "rang": 2,
+        "antwort": "K2",
+        "aliase": ["Chogori"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Kangchendzönga",
+        "aliase": ["Kangchenjunga", "Kanchenjunga"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Lhotse",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "Makalu",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "Cho Oyu",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Dhaulagiri",
+        "aliase": ["Dhaulagiri I"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Manaslu",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "Nanga Parbat",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "Annapurna",
+        "aliase": ["Annapurna I"]
+      }
+    ]
+  },
+  {
+    "id": "top-000006",
+    "spiel": "topZehn",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: List of islands by area",
+    "stand": 2025,
+    "titel": "Die 10 größten Inseln der Welt nach Fläche",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Grönland",
+        "aliase": ["Greenland"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Neuguinea",
+        "aliase": ["New Guinea", "Neu-Guinea"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Borneo",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "Madagaskar",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "Baffininsel",
+        "aliase": ["Baffin Island", "Baffin-Insel", "Baffinland"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Sumatra",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Honshū",
+        "aliase": ["Honshu", "Hondo"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Victoria-Insel",
+        "aliase": ["Victoria Island", "Victoriainsel"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Großbritannien",
+        "aliase": ["Great Britain", "Britannien"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Ellesmere-Insel",
+        "aliase": ["Ellesmere Island", "Ellesmere"]
+      }
+    ]
+  },
+  {
+    "id": "top-000007",
+    "spiel": "topZehn",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: List of river systems by length",
+    "stand": 2025,
+    "titel": "Die 10 längsten Flüsse der Welt (Flusssystem, gängige Längenangaben)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Nil",
+        "aliase": ["Nile"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Amazonas",
+        "aliase": ["Amazon"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Jangtsekiang",
+        "aliase": ["Jangtse", "Yangtze", "Chang Jiang"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Mississippi",
+        "aliase": ["Mississippi-Missouri", "Missouri"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Jenissei",
+        "aliase": ["Yenisei", "Jenissej"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Gelber Fluss",
+        "aliase": ["Huang He", "Hwangho", "Yellow River"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Ob",
+        "aliase": ["Ob-Irtysch", "Irtysch"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Paraná",
+        "aliase": ["Parana", "Río de la Plata", "Rio de la Plata"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Kongo",
+        "aliase": ["Congo"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Amur",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000008",
+    "spiel": "topZehn",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: List of lakes by area",
+    "stand": 2025,
+    "titel": "Die 10 größten Seen der Erde nach Fläche",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Kaspisches Meer",
+        "aliase": ["Kaspisee", "Kaspischer See", "Caspian Sea"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Oberer See",
+        "aliase": ["Lake Superior", "Superior"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Victoriasee",
+        "aliase": ["Viktoriasee", "Lake Victoria", "Victoria-See"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Huronsee",
+        "aliase": ["Lake Huron", "Huron"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Michigansee",
+        "aliase": ["Lake Michigan", "Michigan"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Tanganjikasee",
+        "aliase": ["Tanganyika", "Tanganjika"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Baikalsee",
+        "aliase": ["Baikal", "Bajkalsee"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Großer Bärensee",
+        "aliase": ["Great Bear Lake", "Bärensee"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Malawisee",
+        "aliase": ["Lake Malawi", "Malawi", "Njassasee"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Großer Sklavensee",
+        "aliase": ["Great Slave Lake", "Sklavensee"]
+      }
+    ]
+  },
+  {
+    "id": "top-000009",
+    "spiel": "topZehn",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Eurostat / Wikipedia: Member state of the European Union",
+    "stand": 2025,
+    "titel": "Die 10 flächengrößten Mitgliedstaaten der EU",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Frankreich",
+        "aliase": ["France"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Spanien",
+        "aliase": ["Spain"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Schweden",
+        "aliase": ["Sweden"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Deutschland",
+        "aliase": ["Germany"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Finnland",
+        "aliase": ["Finland"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Polen",
+        "aliase": ["Poland"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Italien",
+        "aliase": ["Italy"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Rumänien",
+        "aliase": ["Romania"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Griechenland",
+        "aliase": ["Greece"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Bulgarien",
+        "aliase": ["Bulgaria"]
+      }
+    ]
+  },
+  {
+    "id": "top-000010",
+    "spiel": "topZehn",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Statistik Austria, Bevölkerung am 1.1.2026",
+    "stand": 2026,
+    "titel": "Die 10 größten Städte Österreichs nach Einwohnern",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Wien",
+        "aliase": ["Vienna"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Graz",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "Linz",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "Salzburg",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "Innsbruck",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "Klagenfurt",
+        "aliase": ["Klagenfurt am Wörthersee"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Villach",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "Wels",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "St. Pölten",
+        "aliase": ["Sankt Pölten"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Dornbirn",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000011",
+    "spiel": "topZehn",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste der Bundeskanzler der Bundesrepublik Deutschland",
+    "stand": 2025,
+    "titel": "Die ersten 10 deutschen Bundeskanzler in der Reihenfolge ihres Amtsantritts",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Adenauer",
+        "aliase": ["Konrad Adenauer"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Erhard",
+        "aliase": ["Ludwig Erhard"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Kiesinger",
+        "aliase": ["Kurt Georg Kiesinger"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Brandt",
+        "aliase": ["Willy Brandt"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Schmidt",
+        "aliase": ["Helmut Schmidt"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Kohl",
+        "aliase": ["Helmut Kohl"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Schröder",
+        "aliase": ["Gerhard Schröder"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Merkel",
+        "aliase": ["Angela Merkel"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Scholz",
+        "aliase": ["Olaf Scholz"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Merz",
+        "aliase": ["Friedrich Merz"]
+      }
+    ]
+  },
+  {
+    "id": "top-000012",
+    "spiel": "topZehn",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Bundespräsident (Deutschland), Liste der Amtsinhaber",
+    "stand": 2025,
+    "titel": "Die ersten 10 Bundespräsidenten in der Reihenfolge ihres Amtsantritts",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Heuss",
+        "aliase": ["Theodor Heuss"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Lübke",
+        "aliase": ["Heinrich Lübke"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Heinemann",
+        "aliase": ["Gustav Heinemann"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Scheel",
+        "aliase": ["Walter Scheel"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Carstens",
+        "aliase": ["Karl Carstens"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Weizsäcker",
+        "aliase": ["Richard von Weizsäcker", "von Weizsäcker"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Herzog",
+        "aliase": ["Roman Herzog"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Rau",
+        "aliase": ["Johannes Rau"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Köhler",
+        "aliase": ["Horst Köhler"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Wulff",
+        "aliase": ["Christian Wulff"]
+      }
+    ]
+  },
+  {
+    "id": "top-000013",
+    "spiel": "topZehn",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste der römischen Kaiser der Antike",
+    "stand": 2025,
+    "titel": "Die ersten 10 römischen Kaiser in zeitlicher Reihenfolge",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Augustus",
+        "aliase": ["Octavian", "Oktavian"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Tiberius",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "Caligula",
+        "aliase": ["Gaius"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Claudius",
+        "aliase": ["Klaudius"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Nero",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "Galba",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Otho",
+        "aliase": ["Otto"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Vitellius",
+        "aliase": ["Vitellus"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Vespasian",
+        "aliase": ["Vespasianus"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Titus",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000014",
+    "spiel": "topZehn",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste der Präsidenten der Vereinigten Staaten",
+    "stand": 2025,
+    "titel": "Die ersten 10 US-Präsidenten ab 1945 in der Reihenfolge ihres Amtsantritts",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Truman",
+        "aliase": ["Harry S. Truman", "Harry Truman"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Eisenhower",
+        "aliase": ["Dwight D. Eisenhower", "Ike"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Kennedy",
+        "aliase": ["John F. Kennedy", "JFK"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Johnson",
+        "aliase": ["Lyndon B. Johnson", "LBJ"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Nixon",
+        "aliase": ["Richard Nixon"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Ford",
+        "aliase": ["Gerald Ford"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Carter",
+        "aliase": ["Jimmy Carter"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Reagan",
+        "aliase": ["Ronald Reagan"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Bush",
+        "aliase": ["George H. W. Bush", "George Bush", "Bush senior"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Clinton",
+        "aliase": ["Bill Clinton"]
+      }
+    ]
+  },
+  {
+    "id": "top-000015",
+    "spiel": "topZehn",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste der Premierminister des Vereinigten Königreichs",
+    "stand": 2024,
+    "titel": "Die ersten 10 britischen Premierminister ab 1979 nach Amtsantritt",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Thatcher",
+        "aliase": ["Margaret Thatcher"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Major",
+        "aliase": ["John Major"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Blair",
+        "aliase": ["Tony Blair"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Brown",
+        "aliase": ["Gordon Brown"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Cameron",
+        "aliase": ["David Cameron"]
+      },
+      {
+        "rang": 6,
+        "antwort": "May",
+        "aliase": ["Theresa May"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Johnson",
+        "aliase": ["Boris Johnson"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Truss",
+        "aliase": ["Liz Truss"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Sunak",
+        "aliase": ["Rishi Sunak"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Starmer",
+        "aliase": ["Keir Starmer"]
+      }
+    ]
+  },
+  {
+    "id": "top-000016",
+    "spiel": "topZehn",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Tasso e. V., Auswertung 2025 (t-online, 2026)",
+    "stand": 2025,
+    "titel": "Die 10 häufigsten Hunde im Tasso-Haustierregister 2025 (Rassen und Mischlinge)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Mischling",
+        "aliase": ["Mischlinge", "Mischlingshund", "Mix"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Labrador",
+        "aliase": ["Labrador Retriever"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Golden Retriever",
+        "aliase": ["Golden"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Deutscher Schäferhund",
+        "aliase": ["Schäferhund"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Chihuahua",
+        "aliase": ["Chiwawa"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Französische Bulldogge",
+        "aliase": ["Frenchie", "French Bulldog", "Bulldogge"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Australian Shepherd",
+        "aliase": ["Aussie"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Dackel",
+        "aliase": ["Teckel", "Dachshund"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Jack Russell Terrier",
+        "aliase": ["Jack Russell"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Zwergpudel",
+        "aliase": ["Pudel", "Toypudel"]
+      }
+    ]
+  },
+  {
+    "id": "top-000017",
+    "spiel": "topZehn",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Tasso e. V., Neuregistrierungen 2025 (Stuttgarter Zeitung, 2026)",
+    "stand": 2025,
+    "titel": "Die 10 beliebtesten Namen für Kater 2025 (Tasso-Haustierregister)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Simba",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Leo",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "Charly",
+        "aliase": ["Charlie"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Milo",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "Balu",
+        "aliase": ["Balou"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Findus",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Loki",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "Sammy",
+        "aliase": ["Sami"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Felix",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "Mogli",
+        "aliase": ["Mowgli"]
+      }
+    ]
+  },
+  {
+    "id": "top-000018",
+    "spiel": "topZehn",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Mohs-Härteskala",
+    "stand": 2025,
+    "titel": "Die Mohs-Härteskala: die 10 Referenzminerale von weich (1) nach hart (10)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Talk",
+        "aliase": ["Talkum"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Gips",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "Calcit",
+        "aliase": ["Kalzit", "Kalkspat"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Fluorit",
+        "aliase": ["Flussspat"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Apatit",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "Orthoklas",
+        "aliase": ["Feldspat"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Quarz",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "Topas",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "Korund",
+        "aliase": ["Rubin", "Saphir"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Diamant",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000019",
+    "spiel": "topZehn",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "NASA Planetary Fact Sheet; Wikipedia: Liste der größten Objekte im Sonnensystem",
+    "stand": 2025,
+    "titel": "Die 10 größten Himmelskörper unseres Sonnensystems nach Durchmesser",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Sonne",
+        "aliase": ["Sun"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Jupiter",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "Saturn",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "Uranus",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "Neptun",
+        "aliase": ["Neptune"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Erde",
+        "aliase": ["Earth"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Venus",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "Mars",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "Ganymed",
+        "aliase": ["Ganymede"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Titan",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000020",
+    "spiel": "topZehn",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "IUPAC Periodensystem",
+    "stand": 2025,
+    "titel": "Die ersten 10 Elemente des Periodensystems nach Ordnungszahl",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Wasserstoff",
+        "aliase": ["H", "Hydrogen"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Helium",
+        "aliase": ["He"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Lithium",
+        "aliase": ["Li"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Beryllium",
+        "aliase": ["Be"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Bor",
+        "aliase": ["B", "Boron"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Kohlenstoff",
+        "aliase": ["C", "Carbon"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Stickstoff",
+        "aliase": ["N", "Nitrogen"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Sauerstoff",
+        "aliase": ["O", "Oxygen"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Fluor",
+        "aliase": ["F", "Fluorine"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Neon",
+        "aliase": ["Ne"]
+      }
+    ]
+  },
+  {
+    "id": "top-000021",
+    "spiel": "topZehn",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "BIPM, SI-Broschüre (9. Auflage, Ergänzung 2022)",
+    "stand": 2025,
+    "titel": "Die 10 SI-Vorsätze ab Kilo aufwärts, vom kleinsten zum größten",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Kilo",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Mega",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "Giga",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "Tera",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "Peta",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "Exa",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Zetta",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "Yotta",
+        "aliase": ["Yota"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Ronna",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "Quetta",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000022",
+    "spiel": "topZehn",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "International Commission on Stratigraphy, Chronostratigraphische Tabelle",
+    "stand": 2025,
+    "titel": "Die ersten 10 Perioden der Erdgeschichte seit dem Kambrium, älteste zuerst",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Kambrium",
+        "aliase": ["Cambrian"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Ordovizium",
+        "aliase": ["Ordovician"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Silur",
+        "aliase": ["Silurian"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Devon",
+        "aliase": ["Devonian"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Karbon",
+        "aliase": ["Carboniferous"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Perm",
+        "aliase": ["Permian"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Trias",
+        "aliase": ["Triassic"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Jura",
+        "aliase": ["Jurassic"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Kreide",
+        "aliase": ["Kreidezeit", "Cretaceous"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Paläogen",
+        "aliase": ["Alttertiär", "Tertiär", "Paleogene", "Paleogen"]
+      }
+    ]
+  },
+  {
+    "id": "top-000023",
+    "spiel": "topZehn",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Mathematische Definition (Wikipedia: Primzahl)",
+    "stand": 2025,
+    "titel": "Die 10 kleinsten Primzahlen",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "2",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "3",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "5",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "7",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "11",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "13",
+        "aliase": ["dreizehn"]
+      },
+      {
+        "rang": 7,
+        "antwort": "17",
+        "aliase": ["siebzehn"]
+      },
+      {
+        "rang": 8,
+        "antwort": "19",
+        "aliase": ["neunzehn"]
+      },
+      {
+        "rang": 9,
+        "antwort": "23",
+        "aliase": ["dreiundzwanzig"]
+      },
+      {
+        "rang": 10,
+        "antwort": "29",
+        "aliase": ["neunundzwanzig"]
+      }
+    ]
+  },
+  {
+    "id": "top-000024",
+    "spiel": "topZehn",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "FIFA; Wikipedia: Fußball-Weltmeisterschaft",
+    "stand": 2025,
+    "titel": "Die Gastgeberländer der ersten 10 Fußball-Weltmeisterschaften (1930–1974)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Uruguay",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Italien",
+        "aliase": ["Italy"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Frankreich",
+        "aliase": ["France"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Brasilien",
+        "aliase": ["Brazil"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Schweiz",
+        "aliase": ["Switzerland"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Schweden",
+        "aliase": ["Sweden"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Chile",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "England",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "Mexiko",
+        "aliase": ["Mexico"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Deutschland",
+        "aliase": ["BRD", "Westdeutschland", "Bundesrepublik Deutschland"]
+      }
+    ]
+  },
+  {
+    "id": "top-000025",
+    "spiel": "topZehn",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "FIA; Wikipedia: Liste der Formel-1-Weltmeister",
+    "stand": 2016,
+    "titel": "Die 10 verschiedenen Formel-1-Weltmeister von 1994 bis 2016, nach ihrem ersten Titel",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Michael Schumacher",
+        "aliase": ["Schumacher", "Schumi"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Damon Hill",
+        "aliase": ["Hill"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Jacques Villeneuve",
+        "aliase": ["Villeneuve"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Mika Häkkinen",
+        "aliase": ["Häkkinen", "Hakkinen"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Fernando Alonso",
+        "aliase": ["Alonso"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Kimi Räikkönen",
+        "aliase": ["Räikkönen", "Raikkonen", "Kimi"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Lewis Hamilton",
+        "aliase": ["Hamilton"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Jenson Button",
+        "aliase": ["Button"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Sebastian Vettel",
+        "aliase": ["Vettel"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Nico Rosberg",
+        "aliase": ["Rosberg"]
+      }
+    ]
+  },
+  {
+    "id": "top-000026",
+    "spiel": "topZehn",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "IOC; Wikipedia: 2024 Summer Olympics medal table",
+    "stand": 2024,
+    "titel": "Die Top 10 im Medaillenspiegel Paris 2024 (nach Gold, dann Silber, Bronze)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "USA",
+        "aliase": ["Vereinigte Staaten", "Amerika", "United States"]
+      },
+      {
+        "rang": 2,
+        "antwort": "China",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "Japan",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "Australien",
+        "aliase": ["Australia"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Frankreich",
+        "aliase": ["France"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Niederlande",
+        "aliase": ["Holland", "Netherlands"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Großbritannien",
+        "aliase": ["Great Britain", "England", "Vereinigtes Königreich"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Südkorea",
+        "aliase": ["Korea", "South Korea"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Italien",
+        "aliase": ["Italy"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Deutschland",
+        "aliase": ["Germany"]
+      }
+    ]
+  },
+  {
+    "id": "top-000027",
+    "spiel": "topZehn",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "IOC; Wikipedia: 2026 Winter Olympics medal table",
+    "stand": 2026,
+    "titel": "Die Top 10 im Medaillenspiegel der Winterspiele 2026 (nach Goldmedaillen)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Norwegen",
+        "aliase": ["Norway"]
+      },
+      {
+        "rang": 2,
+        "antwort": "USA",
+        "aliase": ["Vereinigte Staaten", "Amerika", "United States"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Niederlande",
+        "aliase": ["Holland", "Netherlands"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Italien",
+        "aliase": ["Italy"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Deutschland",
+        "aliase": ["Germany"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Frankreich",
+        "aliase": ["France"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Schweden",
+        "aliase": ["Sweden"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Schweiz",
+        "aliase": ["Switzerland"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Österreich",
+        "aliase": ["Austria"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Japan",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000028",
+    "spiel": "topZehn",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "DFB; Wikipedia: List of Germany international footballers (Stand November 2026)",
+    "stand": 2026,
+    "titel": "Die 10 Spieler mit den meisten Länderspielen für Deutschland (Stand Nov. 2026)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Matthäus",
+        "aliase": ["Lothar Matthäus"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Klose",
+        "aliase": ["Miroslav Klose"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Thomas Müller",
+        "aliase": ["Müller"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Podolski",
+        "aliase": ["Lukas Podolski", "Poldi"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Neuer",
+        "aliase": ["Manuel Neuer"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Schweinsteiger",
+        "aliase": ["Bastian Schweinsteiger", "Schweini"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Kimmich",
+        "aliase": ["Joshua Kimmich"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Kroos",
+        "aliase": ["Toni Kroos"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Lahm",
+        "aliase": ["Philipp Lahm"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Klinsmann",
+        "aliase": ["Jürgen Klinsmann"]
+      }
+    ]
+  },
+  {
+    "id": "top-000029",
+    "spiel": "topZehn",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "IOC; Wikipedia: Olympische Sommerspiele",
+    "stand": 2025,
+    "titel": "Die Austragungsorte der Olympischen Sommerspiele von 1960 bis 1996",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Rom",
+        "aliase": ["Rome", "Roma"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Tokio",
+        "aliase": ["Tokyo"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Mexiko-Stadt",
+        "aliase": ["Mexico City", "Mexiko City", "Mexiko"]
+      },
+      {
+        "rang": 4,
+        "antwort": "München",
+        "aliase": ["Munich"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Montreal",
+        "aliase": ["Montréal"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Moskau",
+        "aliase": ["Moscow"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Los Angeles",
+        "aliase": ["LA"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Seoul",
+        "aliase": ["Söul"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Barcelona",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "Atlanta",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000030",
+    "spiel": "topZehn",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Disney Renaissance",
+    "stand": 2025,
+    "titel": "Die 10 Disney-Zeichentrickfilme der „Disney-Renaissance“ in Erscheinungsreihenfolge",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Arielle, die Meerjungfrau",
+        "aliase": ["Arielle", "The Little Mermaid", "Arielle die kleine Meerjungfrau"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Bernard und Bianca im Känguruland",
+        "aliase": ["Bernard und Bianca", "The Rescuers Down Under"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Die Schöne und das Biest",
+        "aliase": ["Beauty and the Beast"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Aladdin",
+        "aliase": ["Aladin"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Der König der Löwen",
+        "aliase": ["The Lion King"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Pocahontas",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Der Glöckner von Notre Dame",
+        "aliase": ["Der Glöckner", "The Hunchback of Notre Dame"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Hercules",
+        "aliase": ["Herkules"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Mulan",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "Tarzan",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000031",
+    "spiel": "topZehn",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Eon Productions; Wikipedia: James Bond 007 (Filmreihe)",
+    "stand": 2025,
+    "titel": "Die ersten 10 offiziellen James-Bond-Filme in Erscheinungsreihenfolge",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "James Bond jagt Dr. No",
+        "aliase": ["Dr. No", "Doktor No", "James Bond 007 jagt Dr. No"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Liebesgrüße aus Moskau",
+        "aliase": ["From Russia with Love"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Goldfinger",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "Feuerball",
+        "aliase": ["Thunderball"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Man lebt nur zweimal",
+        "aliase": ["You Only Live Twice"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Im Geheimdienst Ihrer Majestät",
+        "aliase": ["On Her Majesty's Secret Service", "OHMSS"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Diamantenfieber",
+        "aliase": ["Diamonds Are Forever"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Leben und sterben lassen",
+        "aliase": ["Live and Let Die"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Der Mann mit dem goldenen Colt",
+        "aliase": ["The Man with the Golden Gun", "Der goldene Colt"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Der Spion, der mich liebte",
+        "aliase": ["The Spy Who Loved Me"]
+      }
+    ]
+  },
+  {
+    "id": "top-000032",
+    "spiel": "topZehn",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "FFA: Top 50 Filme 2025",
+    "stand": 2025,
+    "titel": "Die 10 meistbesuchten Kinofilme in Deutschland 2025 (verkaufte Tickets)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Das Kanu des Manitu",
+        "aliase": ["Manitu"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Ein Minecraft Film",
+        "aliase": ["Minecraft", "A Minecraft Movie"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Lilo & Stitch",
+        "aliase": ["Lilo und Stitch", "Stitch"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Zoomania 2",
+        "aliase": ["Zootopia 2"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Avatar: Fire and Ash",
+        "aliase": ["Avatar 3", "Avatar"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Die Schule der magischen Tiere 4",
+        "aliase": ["Schule der magischen Tiere"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Jurassic World: Die Wiedergeburt",
+        "aliase": ["Jurassic World", "Jurassic World Rebirth"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Paddington in Peru",
+        "aliase": ["Paddington", "Paddington 3"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Mufasa: Der König der Löwen",
+        "aliase": ["Mufasa"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Conjuring 4: Das letzte Kapitel",
+        "aliase": ["Conjuring 4", "Conjuring", "The Conjuring"]
+      }
+    ]
+  },
+  {
+    "id": "top-000033",
+    "spiel": "topZehn",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Academy of Motion Picture Arts and Sciences; Wikipedia: Oscar/Bester Film",
+    "stand": 2024,
+    "titel": "Die Oscar-Gewinner „Bester Film“ der Verleihungen 2015 bis 2024",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Birdman",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Spotlight",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "Moonlight",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "Shape of Water",
+        "aliase": ["The Shape of Water", "Das Flüstern des Wassers"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Green Book",
+        "aliase": ["Green Book – Eine besondere Freundschaft"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Parasite",
+        "aliase": ["Gisaengchung"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Nomadland",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "CODA",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "Everything Everywhere All at Once",
+        "aliase": ["Everything Everywhere"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Oppenheimer",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000034",
+    "spiel": "topZehn",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Academy of Motion Picture Arts and Sciences; Wikipedia: Oscar/Bester animierter Spielfilm",
+    "stand": 2025,
+    "titel": "Die ersten 10 Oscar-Gewinner „Bester Animationsfilm“ (2002–2011)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Shrek",
+        "aliase": ["Shrek – Der tollkühne Held"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Chihiros Reise ins Zauberland",
+        "aliase": ["Chihiros Reise", "Spirited Away", "Chihiro"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Findet Nemo",
+        "aliase": ["Finding Nemo", "Nemo"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Die Unglaublichen",
+        "aliase": ["The Incredibles"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Wallace & Gromit",
+        "aliase": ["Wallace und Gromit", "Auf der Jagd nach dem Riesenkaninchen"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Happy Feet",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Ratatouille",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "WALL·E",
+        "aliase": ["Wall-E"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Oben",
+        "aliase": ["Up"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Toy Story 3",
+        "aliase": ["Toy Story"]
+      }
+    ]
+  },
+  {
+    "id": "top-000035",
+    "spiel": "topZehn",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Rolling Stone: 100 Greatest Artists of All Time (Wikipedia)",
+    "stand": 2011,
+    "titel": "Die Top 10 der Rolling-Stone-Liste „100 größte Musiker aller Zeiten“ (2011)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Beatles",
+        "aliase": ["The Beatles"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Bob Dylan",
+        "aliase": ["Dylan"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Elvis Presley",
+        "aliase": ["Elvis", "Presley"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Rolling Stones",
+        "aliase": ["The Rolling Stones", "Stones"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Chuck Berry",
+        "aliase": ["Berry"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Jimi Hendrix",
+        "aliase": ["Hendrix"]
+      },
+      {
+        "rang": 7,
+        "antwort": "James Brown",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "Little Richard",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "Aretha Franklin",
+        "aliase": ["Aretha"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Ray Charles",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000036",
+    "spiel": "topZehn",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: The Beatles discography",
+    "stand": 2025,
+    "titel": "Die ersten 10 Beatles-Studioalben (britische Original-LPs, ohne EPs)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Please Please Me",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "With the Beatles",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "A Hard Day's Night",
+        "aliase": ["Hard Days Night"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Beatles for Sale",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "Help!",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "Rubber Soul",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Revolver",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "Sgt. Pepper's Lonely Hearts Club Band",
+        "aliase": ["Sgt. Pepper", "Sergeant Pepper", "Sgt. Pepper's"]
+      },
+      {
+        "rang": 9,
+        "antwort": "White Album",
+        "aliase": ["The White Album", "Weißes Album", "Das weiße Album"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Yellow Submarine",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000037",
+    "spiel": "topZehn",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Spotify Newsroom: 2025 Wrapped (3.12.2025)",
+    "stand": 2025,
+    "titel": "Die 10 weltweit meistgestreamten Musiker bei Spotify 2025",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Bad Bunny",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Taylor Swift",
+        "aliase": ["Swift"]
+      },
+      {
+        "rang": 3,
+        "antwort": "The Weeknd",
+        "aliase": ["Weeknd"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Drake",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "Billie Eilish",
+        "aliase": ["Billie"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Kendrick Lamar",
+        "aliase": ["Kendrick"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Bruno Mars",
+        "aliase": ["Bruno"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Ariana Grande",
+        "aliase": ["Ariana"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Arijit Singh",
+        "aliase": ["Arijit"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Fuerza Regida",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000038",
+    "spiel": "topZehn",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Spotify Newsroom: 2025 Wrapped (3.12.2025)",
+    "stand": 2025,
+    "titel": "Die 10 weltweit meistgestreamten Songs bei Spotify 2025",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Die With A Smile",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Birds of a Feather",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "APT.",
+        "aliase": ["Apateu"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Ordinary",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "DtMF",
+        "aliase": ["Debí Tirar Más Fotos", "Debi Tirar Mas Fotos"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Back to Friends",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Golden",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "Luther",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "That's So True",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "Wildflower",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000039",
+    "spiel": "topZehn",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutsches Weininstitut: Deutscher Wein Statistik 2025",
+    "stand": 2024,
+    "titel": "Die 10 größten deutschen Weinanbaugebiete nach Rebfläche (Stand 2024)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Rheinhessen",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Pfalz",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "Baden",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "Württemberg",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "Mosel",
+        "aliase": ["Mosel-Saar-Ruwer"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Franken",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Nahe",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "Rheingau",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "Saale-Unstrut",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "Ahr",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000042",
+    "spiel": "topZehn",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "FAOSTAT 2022 (Wikipedia: List of countries by potato production)",
+    "stand": 2022,
+    "titel": "Die 10 größten Kartoffelproduzenten der Welt (FAO-Daten 2022)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "China",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Indien",
+        "aliase": ["India"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Ukraine",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "Russland",
+        "aliase": ["Russia"]
+      },
+      {
+        "rang": 5,
+        "antwort": "USA",
+        "aliase": ["Vereinigte Staaten", "Amerika", "United States"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Deutschland",
+        "aliase": ["Germany"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Bangladesch",
+        "aliase": ["Bangladesh"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Frankreich",
+        "aliase": ["France"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Pakistan",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "Niederlande",
+        "aliase": ["Holland", "Netherlands"]
+      }
+    ]
+  },
+  {
+    "id": "top-000043",
+    "spiel": "topZehn",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Langenscheidt, Jugendwort des Jahres (Wikipedia: Jugendwort des Jahres)",
+    "stand": 2021,
+    "titel": "Die Langenscheidt-Jugendwörter des Jahres 2011 bis 2021 (2019 keins)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Swag",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "YOLO",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "Babo",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "Läuft bei dir",
+        "aliase": ["Läuft"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Smombie",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "fly sein",
+        "aliase": ["fly"]
+      },
+      {
+        "rang": 7,
+        "antwort": "I bims",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "Ehrenmann",
+        "aliase": ["Ehrenfrau", "Ehrenmann/Ehrenfrau"]
+      },
+      {
+        "rang": 9,
+        "antwort": "lost",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "cringe",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000044",
+    "spiel": "topZehn",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Französische Grundzahlwörter (Wikipedia: Französische Zahlwörter)",
+    "stand": 2025,
+    "titel": "Die Zahlen von eins bis zehn auf Französisch",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "un",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "deux",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "trois",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "quatre",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "cinq",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "six",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "sept",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "huit",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "neuf",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "dix",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000045",
+    "spiel": "topZehn",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "DIN 5009 (Fassung bis 2022); Wikipedia: Buchstabiertafel",
+    "stand": 2025,
+    "titel": "Die deutsche Buchstabiertafel (klassische Fassung) von A bis J",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Anton",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Berta",
+        "aliase": ["Bertha"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Cäsar",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "Dora",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "Emil",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "Friedrich",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Gustav",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "Heinrich",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "Ida",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "Julius",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000046",
+    "spiel": "topZehn",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Oxford English Corpus (Wikipedia: Most common words in English)",
+    "stand": 2025,
+    "titel": "Die 10 häufigsten Wörter der englischen Sprache",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "the",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "be",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "to",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "of",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "and",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "a",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "in",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "that",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "have",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "I",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000047",
+    "spiel": "topZehn",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste der häufigsten Familiennamen in Deutschland",
+    "stand": 2004,
+    "titel": "Die 10 häufigsten Nachnamen in Deutschland",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Müller",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Schmidt",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "Schneider",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "Fischer",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "Weber",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "Meyer",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Wagner",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "Becker",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "Schulz",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "Hoffmann",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000048",
+    "spiel": "topZehn",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Auswertung Straßenverzeichnis, Stand 2013 (meinauto.de; Wikipedia: Straßenname)",
+    "stand": 2013,
+    "titel": "Die 10 häufigsten Straßennamen in Deutschland",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Hauptstraße",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Schulstraße",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "Gartenstraße",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "Dorfstraße",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "Bahnhofstraße",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "Bergstraße",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Birkenweg",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "Lindenstraße",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "Kirchstraße",
+        "aliase": ["Kirchenstraße"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Waldstraße",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000050",
+    "spiel": "topZehn",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Egmont Ehapa; Wikipedia: Liste der Asterix-Bände",
+    "stand": 2025,
+    "titel": "Die ersten 10 Asterix-Bände in deutscher Zählung",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Asterix der Gallier",
+        "aliase": ["Der Gallier"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Die goldene Sichel",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "Asterix und die Goten",
+        "aliase": ["Die Goten"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Asterix als Gladiator",
+        "aliase": ["Gladiator"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Tour de France",
+        "aliase": ["Asterix Tour de France", "Tour de France Asterix"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Asterix und Kleopatra",
+        "aliase": ["Kleopatra", "Cleopatra"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Der Kampf der Häuptlinge",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "Asterix bei den Briten",
+        "aliase": ["Bei den Briten", "Die Briten"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Asterix und die Normannen",
+        "aliase": ["Die Normannen"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Asterix als Legionär",
+        "aliase": ["Legionär"]
+      }
+    ]
+  },
+  {
+    "id": "top-000051",
+    "spiel": "topZehn",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Nobelpreis-Stiftung; Wikipedia: Liste der Nobelpreisträger für Literatur",
+    "stand": 2019,
+    "titel": "Die 10 deutschsprachigen Literaturnobelpreisträger von 1919 bis 2019, zeitlich geordnet",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Carl Spitteler",
+        "aliase": ["Spitteler"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Thomas Mann",
+        "aliase": ["Mann"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Hermann Hesse",
+        "aliase": ["Hesse"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Nelly Sachs",
+        "aliase": ["Sachs"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Heinrich Böll",
+        "aliase": ["Böll"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Elias Canetti",
+        "aliase": ["Canetti"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Günter Grass",
+        "aliase": ["Grass"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Elfriede Jelinek",
+        "aliase": ["Jelinek"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Herta Müller",
+        "aliase": ["Müller"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Peter Handke",
+        "aliase": ["Handke"]
+      }
+    ]
+  },
+  {
+    "id": "top-000053",
+    "spiel": "topZehn",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Hasbro/Parker, klassische deutsche Ausgabe (Wikipedia: Monopoly)",
+    "stand": 2025,
+    "titel": "Die ersten 10 Straßen auf dem klassischen deutschen Monopoly-Spielbrett ab Los",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Badstraße",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Turmstraße",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "Chausseestraße",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "Elisenstraße",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "Poststraße",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "Seestraße",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Hafenstraße",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "Neue Straße",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "Münchner Straße",
+        "aliase": ["Münchener Straße"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Wiener Straße",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000054",
+    "spiel": "topZehn",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Tierkreiszeichen",
+    "stand": 2025,
+    "titel": "Die ersten 10 Tierkreiszeichen, beginnend mit dem Widder",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Widder",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Stier",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "Zwillinge",
+        "aliase": ["Zwilling"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Krebs",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "Löwe",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "Jungfrau",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Waage",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "Skorpion",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "Schütze",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "Steinbock",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000055",
+    "spiel": "topZehn",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Chinesische Astrologie",
+    "stand": 2025,
+    "titel": "Die ersten 10 Tiere des chinesischen Tierkreises in ihrer Reihenfolge",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Ratte",
+        "aliase": ["Maus"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Büffel",
+        "aliase": ["Ochse", "Rind", "Stier"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Tiger",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "Hase",
+        "aliase": ["Kaninchen"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Drache",
+        "aliase": ["Drachen"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Schlange",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Pferd",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "Ziege",
+        "aliase": ["Schaf"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Affe",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "Hahn",
+        "aliase": ["Huhn"]
+      }
+    ]
+  },
+  {
+    "id": "top-000056",
+    "spiel": "topZehn",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Hand (Poker)",
+    "stand": 2025,
+    "titel": "Die 10 Pokerhände der Rangfolge nach, von der besten zur schwächsten",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Royal Flush",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Straight Flush",
+        "aliase": ["Straßenflush"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Vierling",
+        "aliase": ["Poker", "Four of a Kind"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Full House",
+        "aliase": ["Fullhouse"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Flush",
+        "aliase": ["Farbe"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Straße",
+        "aliase": ["Straight"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Drilling",
+        "aliase": ["Three of a Kind"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Zwei Paare",
+        "aliase": ["Two Pair", "Doppelpaar"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Ein Paar",
+        "aliase": ["One Pair", "Pair"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Höchste Karte",
+        "aliase": ["High Card", "Hohe Karte"]
+      }
+    ]
+  },
+  {
+    "id": "top-000057",
+    "spiel": "topZehn",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "World Darts Federation; Wikipedia: Dartscheibe",
+    "stand": 2025,
+    "titel": "Die Zahlen auf der Dartscheibe im Uhrzeigersinn, beginnend oben mit der 20",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "20",
+        "aliase": ["zwanzig"]
+      },
+      {
+        "rang": 2,
+        "antwort": "1",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "18",
+        "aliase": ["achtzehn"]
+      },
+      {
+        "rang": 4,
+        "antwort": "4",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "13",
+        "aliase": ["dreizehn"]
+      },
+      {
+        "rang": 6,
+        "antwort": "6",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "10",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "15",
+        "aliase": ["fünfzehn"]
+      },
+      {
+        "rang": 9,
+        "antwort": "2",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "17",
+        "aliase": ["siebzehn"]
+      }
+    ]
+  },
+  {
+    "id": "top-000058",
+    "spiel": "topZehn",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "The Pokémon Company; Wikipedia: Liste der Pokémon",
+    "stand": 2025,
+    "titel": "Die ersten 10 Pokémon im nationalen Pokédex",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Bisasam",
+        "aliase": ["Bulbasaur"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Bisaknosp",
+        "aliase": ["Ivysaur"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Bisaflor",
+        "aliase": ["Venusaur"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Glumanda",
+        "aliase": ["Charmander"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Glutexo",
+        "aliase": ["Charmeleon"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Glurak",
+        "aliase": ["Charizard"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Schiggy",
+        "aliase": ["Squirtle"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Schillok",
+        "aliase": ["Wartortle"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Turtok",
+        "aliase": ["Blastoise"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Raupy",
+        "aliase": ["Caterpie"]
+      }
+    ]
+  },
+  {
+    "id": "top-000059",
+    "spiel": "topZehn",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "DIN 2137 (QWERTZ-Belegung); Wikipedia: Tastaturbelegung",
+    "stand": 2025,
+    "titel": "Die obere Buchstabenreihe der deutschen Tastatur von links bis zum P",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Q",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "W",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "E",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "R",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "T",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "Z",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "U",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "I",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "O",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "P",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000060",
+    "spiel": "topZehn",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "NASA Solar System Exploration; Wikipedia: Liste der Monde im Sonnensystem",
+    "stand": 2025,
+    "titel": "Die 10 größten Monde unseres Sonnensystems nach Durchmesser",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Ganymed",
+        "aliase": ["Ganymede"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Titan",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "Kallisto",
+        "aliase": ["Callisto"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Io",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "Mond",
+        "aliase": ["Erdmond", "Luna", "Moon"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Europa",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Triton",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "Titania",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "Rhea",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "Oberon",
+        "aliase": []
+      }
+    ]
+  }
+]

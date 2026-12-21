@@ -1602,3 +1602,22 @@ Format pro Eintrag:
   - **Probe-Lobby:** Die gespielten Mitspieler bieten in der Wundertüte bis zu einer eigenen Grenze zwischen 50 und 300 Chips.
   - **Prüfung:** `src/games/lokal.test.ts` prüft zusätzlich an den Werten, dass der Inhalt der Tüten, die Wartezeiten und die nächsten Aufgaben kein Handy erreichen, bevor sie dran sind.
 - **Begründung:** Wunsch des Nutzers (20.12.2026): „Binde die neuen Spiele sofort alle ein.“ Dazu sein Wunsch vom 21.12.2026, dass der Host führt und es in der Lobby zügig geht: Darum starten Aufgaben von selbst, und die Versteigerung läuft auf allen Handys gleich. Beim Chipturm soll die Höhe der anderen eine Überraschung bleiben (Wunsch vom 20.12.2026).
+
+## 2026-12-21 · Top-10-Liste: Ablauf und Sonderfälle
+
+- **Betrifft:** SPEC 6.4 „Top-10-Liste“, 17.6 „Antworten prüfen“, ergänzt „Weitere Minispiele werden vorgezogen“
+- **Entscheidung:** Top-10-Liste kommt schon in Phase 2 dazu.
+  - **Ein Handy:** Das Handy geht offen reihum, ohne Gedrückthalten. Oben stehen Titel und Stand der Liste, darunter die 10 Plätze in zwei Spalten (offene Plätze zeigen, wie viele Chips sie bringen), darunter das Eingabefeld mit „Passen“ und „Abgeben“. 15 s pro Zug. Eine kurze Zeile sagt, was beim letzten Zug passiert ist („Mia: „Paris“ ist nicht dabei. Raus.“).
+  - Treffer: Der Platz zeigt die Antwort, der Spieler bleibt drin und stellt sich hinten an. Falsch, schon genannt, „Passen“ oder Zeit um: raus. Ende, wenn alle raus sind oder alle 10 gefunden sind. Danach die ganze Liste mit dem Namen des Finders unter jedem Platz.
+  - **Erkennen:** Erst genau (Antwort oder Alias nach SPEC 17.6 normalisiert), dann mit Tippfehler-Toleranz der Platz mit dem kleinsten Abstand. So wird „Englisch“ nicht zu „Bengalisch“. Liegen zwei Plätze gleich nah, zählt die Eingabe als falsch.
+  - **Unsicher:** Ist eine Eingabe einen Buchstaben weiter weg als erlaubt (ab 4 Zeichen), fragt die App „Zählt das?“ und zeigt, welchen Platz sie vermutet. Die Runde entscheidet zusammen, einer tippt „Zählt“ oder „Zählt nicht“ (15 s). Ohne Entscheidung zählt es, wie der Gleichstand in der SPEC.
+  - **Chips:** Platz 1–3 +20, 4–6 +40, 7–8 +60, 9–10 +80 (`TOP_ZEHN` in `src/engine/scoring.ts`), höchstens 300 pro Spieler. Keine Wette, wie in der SPEC.
+  - **Lobby:** kommt mit der Lobby-Ansicht (Lobby-Thread). Bis dahin wird das Spiel in der Lobby nicht ausgelost.
+  - **Inhalt:** 56 Listen (`top-000001` bis `top-000060`, 4 nach dem Faktencheck gestrichen: Wein, Kaffee, Sportverbände, Broadway), 25 Familie und 31 Standard, jede mit `titel`, `stand` (Pflicht) und 10 Plätzen mit `aliase`. Geschrieben mit Websuche, geprüft von einem getrennten Helfer; alle Funde eingearbeitet (Nachnamen neu sortiert, Titel genauer, Aliase ergänzt oder gestrichen, drei Listen auf Standard).
+  - **Ehrungen:** Jeder Treffer zählt für „Lexikon“.
+  - „Zeit halbieren“ und „Antwort klauen“ gehen hier nicht.
+  - Spielkarte „Top-10-Liste“:
+    - Prinzip: Nennt reihum Einträge einer Top-10-Liste.
+    - 1. Die Liste wird angesagt, das Handy geht offen reihum. 2. Wer dran ist, tippt einen Eintrag ein (15 Sekunden) oder passt. 3. Treffer bleiben drin. Falsch, doppelt oder passen heißt raus.
+    - Chips: Platz 1–3 +20, 4–6 +40, 7–8 +60, 9–10 +80 pro Treffer.
+- **Begründung:** Wunsch des Nutzers, die fehlenden Spiele zu bauen. Die SPEC legt Ablauf und Chips fest; offen waren die Abstimmung am einen Handy, wie bei zwei ähnlichen Plätzen entschieden wird, und die Obergrenze.

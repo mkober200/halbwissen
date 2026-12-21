@@ -71,6 +71,8 @@ const SCHAETZUNG: Record<SpielId, Schaetzung> = {
   summen: (n) => Math.min(SUMMEN.summerMax, n) * (15 + SUMMEN.summenMs / 1000 + 10) + AUFLOESUNG,
   emojiRaetsel: () => EMOJI_RAETSEL.raetsel * 23 + AUFLOESUNG,
   umrisseFlaggen: () => UMRISSE_FLAGGEN.bilder * 16 + AUFLOESUNG,
+  // Reihum, bis alle raus sind: grob 6 Treffer und jeder einmal raus, je 12 s.
+  topZehn: (n) => (6 + n) * 12 + AUFLOESUNG,
 };
 
 /** Geschätzte Dauer eines Minispiels in Sekunden. */

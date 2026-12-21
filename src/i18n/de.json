@@ -331,6 +331,14 @@
       "schritt2": "Wer es weiß, ruft das Land laut. Jeder darf pro Bild einmal rufen.",
       "schritt3": "Auflösen tippen und antippen, wer zuerst richtig gerufen hat. 8 Bilder, es wird schwerer.",
       "chips": "+75 pro Treffer."
+    },
+    "topZehn": {
+      "name": "Top-10-Liste",
+      "prinzip": "Nennt reihum Einträge einer Top-10-Liste.",
+      "schritt1": "Die Liste wird angesagt, das Handy geht offen reihum.",
+      "schritt2": "Wer dran ist, tippt einen Eintrag ein (15 Sekunden) oder passt.",
+      "schritt3": "Treffer bleiben drin. Falsch, doppelt oder passen heißt raus.",
+      "chips": "Platz 1–3 +20, 4–6 +40, 7–8 +60, 9–10 +80 pro Treffer."
     }
   },
   "avatar": {
@@ -1112,6 +1120,32 @@
     "waehleRater": "Tipp an, wer zuerst richtig war",
     "keiner": "Keiner hatte es",
     "ende": "Erkannt: {{anzahl}} von {{gesamt}}",
+    "treffer_one": "{{count}} Treffer",
+    "treffer_other": "{{count}} Treffer",
+    "keinTreffer": "kein Treffer"
+  },
+  "topZehn": {
+    "stand": "Stand {{jahr}}",
+    "eingabe": "Dein Eintrag",
+    "nennen": "Abgeben",
+    "passen": "Passen",
+    "platzA11y": "Platz {{rang}}: {{antwort}}",
+    "platzLeerA11y": "Platz {{rang}}: noch offen",
+    "ausgang": {
+      "treffer": "{{name}}: „{{eingabe}}“ ist dabei!",
+      "falsch": "{{name}}: „{{eingabe}}“ ist nicht dabei. Raus.",
+      "doppelt": "{{name}}: „{{eingabe}}“ hatten wir schon. Raus.",
+      "passen": "{{name}} passt und ist raus.",
+      "zeit": "{{name}}: Zeit um. Raus.",
+      "abgelehnt": "{{name}}: „{{eingabe}}“ zählt nicht. Raus."
+    },
+    "pruefenOben": "Fast richtig?",
+    "zaehltDas": "Zählt das?",
+    "vermutet": "{{name}} hat getippt. Gemeint ist wohl: {{antwort}}",
+    "pruefenHinweis": "Entscheidet zusammen. Ohne Entscheidung zählt es.",
+    "zaehlt": "Zählt",
+    "zaehltNicht": "Zählt nicht",
+    "ende": "{{anzahl}} von 10 gefunden",
     "treffer_one": "{{count}} Treffer",
     "treffer_other": "{{count}} Treffer",
     "keinTreffer": "kein Treffer"

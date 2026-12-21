@@ -259,3 +259,15 @@ export const UMRISSE_FLAGGEN = {
   /** Danach so lange Zeit, um anzutippen, wer zuerst richtig gerufen hat. */
   werMs: 30_000,
 } as const;
+
+/** Top-10-Liste (SPEC 6.4, DECISIONS.md „Top-10-Liste: Ablauf und Sonderfälle“). Zeiten in ms. */
+export const TOP_ZEHN = {
+  /** Chips pro gefundenem Platz 1 bis 10. */
+  proRang: [20, 20, 20, 40, 40, 40, 60, 60, 80, 80] as readonly number[],
+  /** Höchstens so viel Bonus pro Spieler (DECISIONS.md „Chips im Gleichgewicht“). */
+  max: 300,
+  /** Zeit zum Eintippen (SPEC 6.4). */
+  nennenMs: 15_000,
+  /** Zeit für „Zählt das?“ bei einer unsicheren Eingabe. */
+  pruefenMs: 15_000,
+} as const;

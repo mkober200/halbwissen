@@ -144,6 +144,9 @@ const { MicrophoneStageIcon } = require('phosphor-react-native/src/icons/Microph
 const { SmileyWinkIcon } = require('phosphor-react-native/src/icons/SmileyWink') as {
   SmileyWinkIcon: Icon;
 };
+const { ListNumbersIcon } = require('phosphor-react-native/src/icons/ListNumbers') as {
+  ListNumbersIcon: Icon;
+};
 const { GlobeHemisphereWestIcon } =
   require('phosphor-react-native/src/icons/GlobeHemisphereWest') as {
     GlobeHemisphereWestIcon: Icon;
@@ -187,6 +190,7 @@ export const spielSymbol: Record<SpielId | 'finale', Icon> = {
   summen: MicrophoneStageIcon,
   emojiRaetsel: SmileyWinkIcon,
   umrisseFlaggen: GlobeHemisphereWestIcon,
+  topZehn: ListNumbersIcon,
   finale: CrownIcon,
 };
 

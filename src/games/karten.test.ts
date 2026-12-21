@@ -62,6 +62,7 @@ const ABSCHNITTE = {
   summen: '### 6.18 Summen',
   emojiRaetsel: '### 6.17 Emoji-Rätsel',
   umrisseFlaggen: '### 6.7 Umrisse & Flaggen',
+  topZehn: '### 6.4 Top-10-Liste',
   finale: '## 7. Finale: Alles auf eine Karte',
 } as const;
 
