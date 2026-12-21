@@ -58,12 +58,8 @@ export function SpielkartenAnsicht({
       losTitel={losTitel}
       wartetText={wartetText}
       unterDemKnopf={unterDemKnopf}
-      vorDemKnopf={
-        <>
-          <ErklaerKnopf id={id} name={t(k.name)} />
-          {vorDemKnopf}
-        </>
-      }
+      vorDenChips={<ErklaerKnopf id={id} name={t(k.name)} />}
+      vorDemKnopf={vorDemKnopf}
       anBand
       testID={`spielkarte-${id}`}
     />

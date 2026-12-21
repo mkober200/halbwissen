@@ -60,6 +60,8 @@ type Props = SpielkartenText & {
   unterDemKnopf?: ReactNode;
   /** Zwischen Karte und „Los geht’s“, z. B. die Joker (SPEC 8). */
   vorDemKnopf?: ReactNode;
+  /** Zwischen dem letzten Schritt und „So gibt’s Chips“, z. B. „Erklärung ansehen“. */
+  vorDenChips?: ReactNode;
   /** Direkt unter dem Kopfband der Partie: Die Farbfläche setzt das Band fort. */
   anBand?: boolean;
   testID?: string;
@@ -87,6 +89,7 @@ export function Spielkarte({
   losTitel,
   wartetText,
   vorDemKnopf,
+  vorDenChips,
   unterDemKnopf,
   anBand = false,
   testID,
@@ -167,6 +170,8 @@ export function Spielkarte({
             </View>
           ))}
         </View>
+
+        {vorDenChips}
 
         <SchriftFarbeProvider value={textAufGold}>
           <View
