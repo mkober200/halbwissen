@@ -58,6 +58,10 @@ export type PostenArt =
   | 'nachHinweis'
   /** Fünf Hinweise: falsch geraten. */
   | 'falschGeraten'
+  /** Ich trau mir das zu: Gebot von `anzahl` Antworten geschafft. */
+  | 'gebotGeschafft'
+  /** Ich trau mir das zu: Gebot von `anzahl` Antworten verfehlt. */
+  | 'gebotVerfehlt'
   /** Finale: freier Einsatz gewonnen oder verloren (`betrag` positiv oder negativ). */
   | 'finale';
 

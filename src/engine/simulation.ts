@@ -98,6 +98,15 @@ export function testInhalte(): InhaltsQuelle {
             'Hinweis fünf',
           ],
         } as MitId);
+      } else if (wofuer === 'ichTrauMirDasZu') {
+        liste.push({
+          id,
+          thema: 'Testdinge',
+          antworten: Array.from({ length: 25 }, (_, n) => ({
+            antwort: `Ding Nummer ${String.fromCharCode(65 + n)}${n}`,
+            aliase: [],
+          })),
+        } as MitId);
       } else if (wofuer === 'einerMeinung') {
         liste.push({
           id,

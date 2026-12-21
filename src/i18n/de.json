@@ -408,6 +408,17 @@
       "lobby": {
         "schritt2": "Wer es weiß, tippt die Lösung auf seinem Handy ein. Jeder rät nur einmal pro Rätsel."
       }
+    },
+    "ichTrauMirDasZu": {
+      "name": "Ich trau mir das zu",
+      "prinzip": "Biete, wie viele du schaffst, und dann liefere.",
+      "schritt1": "Ein Thema erscheint, zum Beispiel Automarken. Reihum bietet jeder, wie viele Antworten er in 60 Sekunden eintippt, oder steigt aus.",
+      "schritt2": "Die anderen wetten, ob der Höchstbietende es schafft.",
+      "schritt3": "Er tippt los. Kennt die App eine Antwort nicht, entscheidet ihr: Zählt das?",
+      "chips": "Geschafft: +20 pro gebotener Antwort, höchstens +200. Verfehlt: −10 pro gebotener Antwort. Wetten: doppelt oder nichts.",
+      "lobby": {
+        "schritt3": "Er tippt auf seinem Handy, alle sehen die Treffer. Kennt die App eine Antwort nicht, entscheidet der Host: Zählt das?"
+      }
     }
   },
   "avatar": {
@@ -689,6 +700,10 @@
         "gleicheAntwort_other": "{{count}} Spieler mit derselben Antwort",
         "nachHinweis": "Richtig nach Hinweis {{anzahl}}",
         "falschGeraten": "Falsch geraten",
+        "gebotGeschafft_one": "Gebot von 1 geschafft",
+        "gebotGeschafft_other": "Gebot von {{count}} geschafft",
+        "gebotVerfehlt_one": "Gebot von 1 verfehlt",
+        "gebotVerfehlt_other": "Gebot von {{count}} verfehlt",
         "hoechstens": "Mehr als {{anzahl}} gibt es hier nicht",
         "finaleGewonnen": "Finale-Einsatz gewonnen",
         "finaleVerloren": "Finale-Einsatz verloren"
@@ -1426,5 +1441,46 @@
       "falsch": "Leider daneben. Warte auf die anderen.",
       "zuschauen": "Die anderen raten."
     }
+  },
+  "ichTrauMirDasZu": {
+    "oben": "Thema {{nummer}} von {{anzahl}}",
+    "bietenHinweis": "Wie viele schaffst du in 60 Sekunden? Höchstens {{hoechstes}}.",
+    "dran": "{{name}} ist dran",
+    "hoechstesGebot": "Höchstes Gebot: {{zahl}} von {{name}}",
+    "nochKeinGebot": "Noch kein Gebot. Wer anfängt, muss bieten.",
+    "weniger": "Eins weniger",
+    "mehr": "Eins mehr",
+    "bieten": "Ich schaffe {{zahl}}",
+    "aussteigen": "Aussteigen",
+    "raus": "raus",
+    "wetteFrage": "Schafft {{name}} {{zahl}}?",
+    "schafft": "Schafft es",
+    "schafftNicht": "Schafft es nicht",
+    "setzenMit": "{{betrag}} auf „{{wahl}}“",
+    "setzenOhne": "„{{wahl}}“ ohne Einsatz",
+    "keineWette": "Keine Wette",
+    "liefernOben": "{{name}} liefert {{zahl}}",
+    "stand": "{{treffer}} von {{zahl}}",
+    "eingabe": "Antwort eintippen",
+    "eintragen": "Eintragen",
+    "fertig": "Fertig",
+    "treffer": "zählt",
+    "doppelt": "doppelt",
+    "fraglich": "wird geprüft",
+    "zaehltNicht": "zählt nicht",
+    "pruefenOben": "Zählt das?",
+    "pruefenFrage": "Zählt „{{text}}“ bei {{thema}}?",
+    "pruefenHinweis": "Die App kennt diese Antwort nicht. Entscheidet gemeinsam.",
+    "pruefenLobby": "Der Host entscheidet. Ruft ihm zu!",
+    "zaehlt": "Zählt",
+    "nein": "Zählt nicht",
+    "geschafft": "{{name}} hat es geschafft!",
+    "verfehlt": "{{name}} hat es nicht geschafft",
+    "ergebnis": "{{treffer}} von {{zahl}} Antworten",
+    "beispiele": "Ging auch: {{liste}}",
+    "zeileBieter": "Gebot {{zahl}}",
+    "zeileWette": "{{betrag}} auf „{{wahl}}“",
+    "zeileKeine": "keine Wette",
+    "abgebrochen": "{{thema}}: Der Bieter ist nicht mehr dabei."
   }
 }

@@ -385,3 +385,28 @@ export const FUENF_HINWEISE = {
   /** Längste Eingabe. */
   maxZeichen: 40,
 } as const;
+
+/** Ich trau mir das zu (DECISIONS.md „Ich trau mir das zu: Ablauf und Sonderfälle“). */
+export const ICH_TRAU = {
+  /** Gebot geschafft: pro gebotener Antwort. */
+  proAntwort: 20,
+  /** Gebot geschafft: höchstens so viel pro Thema. */
+  maxGewinn: 200,
+  /** Gebot verfehlt: pro gebotener Antwort (negativ). */
+  verfehltProAntwort: -10,
+  /** Kleinstes und größtes Gebot. */
+  minGebot: 3,
+  maxGebot: 30,
+  /** Bonus höchstens pro Auftritt (wie alle Spiele). */
+  maxProAuftritt: 300,
+  /** Themen pro Auftritt. */
+  themen: 2,
+  /** Zeit pro Gebot und für die Wette. */
+  bietenMs: 30_000,
+  wetteMs: 30_000,
+  /** Zeit zum Liefern (Lars 21.12.: 60 Sekunden). */
+  liefernMs: 60_000,
+  /** „Zählt das?“ pro Antwort. */
+  pruefenMs: 20_000,
+  maxZeichen: 40,
+} as const;

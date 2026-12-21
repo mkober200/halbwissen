@@ -1995,3 +1995,21 @@ Format pro Eintrag:
   - Bei Namen aus mehreren Wörtern reicht das letzte Wort allein („Gagarin“ für „Juri Gagarin“), wenn es mindestens 4 Buchstaben hat. Kurze Nachnamen (4 oder 5 Buchstaben) müssen genau stimmen, damit nicht „Mond“ für „Bond“ zählt.
   - Bei Fünf Hinweise gilt der Nachname nur, wenn eine Person gesucht ist („Tor“ ist nicht „Brandenburger Tor“).
 - **Begründung:** Wunsch des Nutzers am 21.12.2026: „falsche Rechtschreibung oder nur Nachname ist nicht schlimm, solang die Bedeutung zu erkennen ist“. Eine größere Toleranz wurde an allen 200 Rätseln geprüft und hätte andere Lösungen durchgelassen („Mars“ für „Paris“, „Sissi“ für „Sushi“), darum diese Grenzen.
+
+## 2026-12-21 · Ich trau mir das zu: Ablauf und Sonderfälle
+
+- **Betrifft:** Neues Spiel (Säule Wissen), nicht in SPEC 6; Konzept aus dem Dokument „HALBWISSEN – neue Spielkonzepte“
+- **Entscheidung:**
+  - Pro Auftritt 2 Themen mit vielen möglichen Antworten („Automarken“, „Länder in Europa“, „Länder mit A oder B“). Bei jedem Thema fängt ein anderer mit dem Bieten an.
+  - Bieten reihum (30 Sekunden pro Zug): höher bieten oder aussteigen. Wer anfängt, muss bieten, mindestens 3. Höchstens 30 und nie mehr, als die Liste Antworten hat. Läuft die Zeit ab, steigt man aus (wer anfängt, bietet dann 3). Wer als Letzter übrig ist, liefert.
+  - Alle anderen wetten (30 Sekunden), ob er es schafft, mit dem gewohnten Regler, doppelt oder nichts. Am einen Handy reihum und offen, in der Lobby alle gleichzeitig.
+  - Liefern: 60 Sekunden eintippen (Wunsch des Nutzers am 21.12.2026). Die App prüft gegen die Liste wie in „Fünf Hinweise und Ich trau mir das zu: Bedeutung zählt“; dieselbe Antwort zweimal zählt einmal. Ist das Gebot erreicht, ist es sofort geschafft. „Fertig“ beendet früher.
+  - Danach „Zählt das?“ für Antworten, die die App nicht kennt, nur solange sie das Gebot noch retten können (20 Sekunden pro Antwort, ohne Entscheidung zählt sie nicht). Am einen Handy entscheidet die Runde, in der Lobby der Host.
+  - Chips: geschafft +20 pro gebotener Antwort, höchstens +200 pro Thema; verfehlt −10 pro gebotener Antwort. Der Bieter bekommt höchstens 300 Bonus pro Auftritt. Wetten doppelt oder nichts.
+  - Geht der Bieter, endet das Thema ohne Chips und ohne Wetten.
+  - 120 Themen (50 Familie, 70 Standard) mit 25 bis 150 Antworten, Faktencheck durch den Helfer `faktencheck` mit allen Funden eingearbeitet. „Länder mit A“ allein hat nur 13 Antworten, darum „Länder mit A oder B“.
+  - Spielkarte „Ich trau mir das zu“:
+    - Prinzip: Biete, wie viele du schaffst, und dann liefere.
+    - 1. Ein Thema erscheint, zum Beispiel Automarken. Reihum bietet jeder, wie viele Antworten er in 60 Sekunden eintippt, oder steigt aus. 2. Die anderen wetten, ob der Höchstbietende es schafft. 3. Er tippt los. Kennt die App eine Antwort nicht, entscheidet ihr: Zählt das?
+    - Chips: Geschafft: +20 pro gebotener Antwort, höchstens +200. Verfehlt: −10 pro gebotener Antwort. Wetten: doppelt oder nichts.
+- **Begründung:** Vom Nutzer am 21.12.2026 ausgewählt, mit eigenen Themen („Automarken“, „Länder mit A“, „in Europa“) und 60 Sekunden; Bau mit „Ja, so bauen“ freigegeben. Bieter im Schnitt etwa 0 bis 100 Chips pro Thema, die anderen je nach Wette: im Rahmen der übrigen Spiele.

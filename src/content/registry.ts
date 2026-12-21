@@ -13,6 +13,7 @@ import { emojiRaetselEintragSchema } from '../games/emojiRaetsel/inhalt';
 import { exotEintragSchema } from '../games/exot/inhalt';
 import { einerMeinungEintragSchema } from '../games/einerMeinung/inhalt';
 import { fuenfHinweiseEintragSchema } from '../games/fuenfHinweise/inhalt';
+import { ichTrauMirDasZuEintragSchema } from '../games/ichTrauMirDasZu/inhalt';
 import { erfundeneWahrheitEintragSchema } from '../games/erfundeneWahrheit/inhalt';
 import { topZehnEintragSchema } from '../games/topZehn/inhalt';
 import { umrisseFlaggenEintragSchema } from '../games/umrisseFlaggen/inhalt';
@@ -37,6 +38,7 @@ export const SPIEL_SCHEMAS = {
   erfundeneWahrheit: erfundeneWahrheitEintragSchema,
   einerMeinung: einerMeinungEintragSchema,
   fuenfHinweise: fuenfHinweiseEintragSchema,
+  ichTrauMirDasZu: ichTrauMirDasZuEintragSchema,
 } as const satisfies Record<string, z.ZodType>;
 
 export type InhaltsSpiel = keyof typeof SPIEL_SCHEMAS;

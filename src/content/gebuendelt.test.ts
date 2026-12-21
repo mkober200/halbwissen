@@ -59,6 +59,7 @@ describe('Gebündelte Inhalte (SPEC 17.8)', () => {
       'erfundeneWahrheit',
       'einerMeinung',
       'fuenfHinweise',
+      'ichTrauMirDasZu',
       'umrisseFlaggen',
       'summen',
       'werVonUns',

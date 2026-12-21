@@ -101,18 +101,35 @@ export function istRichtig(
  * hat. `nachname` schaltet Letzteres ab, wo das letzte Wort allein etwas anderes meint.
  */
 export function meintDasselbe(eingabe: string, ziele: readonly string[], nachname = true): boolean {
+  return naehe(eingabe, ziele, nachname) < Infinity;
+}
+
+/**
+ * Wie nah die Eingabe einem der Ziele kommt (für `meintDasselbe`): 0 genau, sonst die Zahl der
+ * falschen Buchstaben, nur der Nachname zählt einen halben mehr; Infinity, wenn es nicht passt.
+ * Damit gewinnt in einer Liste die beste Antwort („Kalzium“ ist Kalzium, nicht Kalium).
+ */
+export function naehe(eingabe: string, ziele: readonly string[], nachname = true): number {
   const getippt = normalisiere(eingabe);
-  if (getippt === '') return false;
-  const passt = (ziel: string, grenze: number) =>
-    getippt === ziel || (grenze > 0 && levenshtein(getippt, ziel, grenze) <= grenze);
-  return ziele.some((roh) => {
+  if (getippt === '') return Infinity;
+  const abstand = (ziel: string, grenze: number) => {
+    if (getippt === ziel) return 0;
+    if (grenze <= 0) return Infinity;
+    const wert = levenshtein(getippt, ziel, grenze);
+    return wert <= grenze ? wert : Infinity;
+  };
+  let beste = Infinity;
+  for (const roh of ziele) {
     const ziel = normalisiere(roh);
-    if (ziel === '') return false;
-    if (passt(ziel, toleranz(ziel.length))) return true;
+    if (ziel === '') continue;
+    beste = Math.min(beste, abstand(ziel, toleranz(ziel.length)));
     const woerter = ziel.split(' ');
     const letztes = woerter[woerter.length - 1] ?? '';
-    // Kurze Nachnamen nur genau („Bond“, nicht „Mond“), längere mit Tippfehler.
-    const grenze = letztes.length >= 6 ? toleranz(letztes.length) : 0;
-    return nachname && woerter.length > 1 && letztes.length >= 4 && passt(letztes, grenze);
-  });
+    if (nachname && woerter.length > 1 && letztes.length >= 4) {
+      // Kurze Nachnamen nur genau („Bond“, nicht „Mond“), längere mit Tippfehler.
+      const grenze = letztes.length >= 6 ? toleranz(letztes.length) : 0;
+      beste = Math.min(beste, abstand(letztes, grenze) + 0.5);
+    }
+  }
+  return beste;
 }
