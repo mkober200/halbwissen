@@ -301,6 +301,8 @@ function Aufloesung(props: Props) {
     ...offen.karten.flatMap((g) => g.spieler.map((id) => ({ id, gruppe: g as Gruppe | null }))),
     ...offen.ohneAntwort.map((id) => ({ id, gruppe: null })),
   ];
+  // Gold für alle in der größten Gruppe (bei Gleichstand mehrere Gruppen), wenn sie mehr als einer hat.
+  const groesste = Math.max(0, ...offen.karten.map((g) => g.spieler.length));
   return (
     <View style={styles.block} testID="aufloesung">
       <ErgebnisKopf wert={offen.frage ?? ''} klein />
@@ -322,7 +324,7 @@ function Aufloesung(props: Props) {
                   : t('einerMeinung.keine')
               }
               hinten={<ChipDelta betrag={chips[id] ?? 0} spieler={id} />}
-              hervorgehoben={gruppe === offen.karten[0] && andere > 0}
+              hervorgehoben={andere > 0 && gruppe?.spieler.length === groesste}
             />
           );
         })}
