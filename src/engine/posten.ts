@@ -62,6 +62,8 @@ export type PostenArt =
   | 'gebotGeschafft'
   /** Ich trau mir das zu: Gebot von `anzahl` Antworten verfehlt. */
   | 'gebotVerfehlt'
+  /** Halbe-halbe: die eigene Forderung bekommen. */
+  | 'forderung'
   /** Finale: freier Einsatz gewonnen oder verloren (`betrag` positiv oder negativ). */
   | 'finale';
 

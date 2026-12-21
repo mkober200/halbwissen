@@ -1,8 +1,8 @@
 /**
  * Ich trau mir das zu (DECISIONS.md „Ich trau mir das zu: Ablauf und Sonderfälle“): Ein Thema
  * mit vielen Antworten erscheint („Automarken“). Reihum bietet jeder, wie viele Antworten er in
- * 60 Sekunden eintippt, oder steigt aus. Die anderen wetten, ob der Höchstbietende es schafft.
- * Dann tippt er; die App prüft gegen die Liste, Unbekanntes entscheidet die Runde („Zählt das?“).
+ * 90 Sekunden eintippt, oder steigt aus. Die anderen wetten, ob der Höchstbietende es schafft.
+ * Dann tippt er (90 Sekunden); die App prüft gegen die Liste, Unbekanntes entscheidet die Runde („Zählt das?“).
  *
  * Geschafft: +20 pro gebotener Antwort, höchstens +200 pro Thema. Verfehlt: −10 pro gebotener
  * Antwort. Wetten: doppelt oder nichts.
@@ -391,7 +391,7 @@ export const ichTrauMirDasZu: Minispiel<IchTrauZustand, IchTrauAktion, Thema> = 
         }
         if (z.schritt === 'bieten') {
           const id = z.reihe[z.dran];
-          if (!id) return fehler('falscher-schritt');
+          if (!id || aktion.spieler !== id) return fehler('nicht-dran');
           // Ohne Gebot bietet die Uhr das kleinste, sonst steigt man aus.
           if (!z.gebot) {
             return erfolg({

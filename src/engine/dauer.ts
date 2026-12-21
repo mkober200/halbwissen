@@ -22,6 +22,7 @@ import { fragenAnzahl as werVonUnsFragen } from '../games/werVonUns/logic';
 import {
   EMOJI_RAETSEL,
   FUENF_HINWEISE,
+  HALBE_HALBE,
   ICH_TRAU,
   MERK_DIR_DAS,
   REAKTION,
@@ -115,11 +116,14 @@ const SCHAETZUNG: Record<SpielId, Schaetzung> = {
       (40 + (m === 'einHandy' ? Math.min(n, 6) * (WEITERGEBEN + 8) : 5) + 25) +
     AUFLOESUNG,
   // Pro Thema: Bieten (~4 s pro Spieler, in der Lobby ohne Weiterreichen ~3 s), Wetten (am einen
-  // Handy reihum), 60 s Liefern, Auflösung.
+  // Handy reihum), 90 s Liefern (oft kürzer), Auflösung.
   ichTrauMirDasZu: (n, m) =>
     ICH_TRAU.themen *
-      (n * (m === 'einHandy' ? 4 : 3) + (m === 'einHandy' ? (n - 1) * 8 : 12) + 60 + 25) +
+      (n * (m === 'einHandy' ? 4 : 3) + (m === 'einHandy' ? (n - 1) * 8 : 12) + 75 + 25) +
     AUFLOESUNG,
+  // Pro Runde: 45 s verhandeln (oft kürzer), fordern (am einen Handy verdeckt reihum), Auflösung.
+  halbeHalbe: (n, m) =>
+    HALBE_HALBE.runden * (35 + (m === 'einHandy' ? n * (WEITERGEBEN + 8) : 12) + 25) + AUFLOESUNG,
   exot: (n, m) =>
     aufgabenAnzahl(n, m) * ((m === 'einHandy' ? n * (WEITERGEBEN + 12) : 20) + 30) + AUFLOESUNG,
 };

@@ -412,12 +412,23 @@
     "ichTrauMirDasZu": {
       "name": "Ich trau mir das zu",
       "prinzip": "Biete, wie viele du schaffst, und dann liefere.",
-      "schritt1": "Ein Thema erscheint, zum Beispiel Automarken. Reihum bietet jeder, wie viele Antworten er in 60 Sekunden eintippt, oder steigt aus.",
+      "schritt1": "Ein Thema erscheint, zum Beispiel Automarken. Reihum bietet jeder, wie viele Antworten er in 90 Sekunden eintippt, oder steigt aus.",
       "schritt2": "Die anderen wetten, ob der Höchstbietende es schafft.",
       "schritt3": "Er tippt los. Kennt die App eine Antwort nicht, entscheidet ihr: Zählt das?",
       "chips": "Geschafft: +20 pro gebotener Antwort, höchstens +200. Verfehlt: −10 pro gebotener Antwort. Wetten: doppelt oder nichts.",
       "lobby": {
         "schritt3": "Er tippt auf seinem Handy, alle sehen die Treffer. Kennt die App eine Antwort nicht, entscheidet der Host: Zählt das?"
+      }
+    },
+    "halbeHalbe": {
+      "name": "Halbe-halbe",
+      "prinzip": "Teilt fair oder geht leer aus.",
+      "schritt1": "Die App teilt euch in Paare, bei ungerader Zahl gibt es eine Dreiergruppe. Jede Gruppe hat einen Topf: 60 Chips pro Kopf.",
+      "schritt2": "Alle verhandeln 45 Sekunden laut. Dann fordert jeder verdeckt, wie viel er aus dem Topf will.",
+      "schritt3": "Passt alles in den Topf, bekommt jeder seine Forderung. Sonst bekommt die ganze Gruppe nichts. Zwei Runden mit neuen Gruppen.",
+      "chips": "Die eigene Forderung, wenn die Gruppe zusammen nicht mehr als den Topf fordert. Sonst nichts.",
+      "lobby": {
+        "schritt2": "Alle verhandeln 45 Sekunden laut. Dann fordert jeder auf seinem Handy, wie viel er aus dem Topf will."
       }
     }
   },
@@ -704,6 +715,7 @@
         "gebotGeschafft_other": "Gebot von {{count}} geschafft",
         "gebotVerfehlt_one": "Gebot von 1 verfehlt",
         "gebotVerfehlt_other": "Gebot von {{count}} verfehlt",
+        "forderung": "Forderung bekommen",
         "hoechstens": "Mehr als {{anzahl}} gibt es hier nicht",
         "finaleGewonnen": "Finale-Einsatz gewonnen",
         "finaleVerloren": "Finale-Einsatz verloren"
@@ -1444,7 +1456,7 @@
   },
   "ichTrauMirDasZu": {
     "oben": "Thema {{nummer}} von {{anzahl}}",
-    "bietenHinweis": "Wie viele schaffst du in 60 Sekunden? Höchstens {{hoechstes}}.",
+    "bietenHinweis": "Wie viele schaffst du in 90 Sekunden? Höchstens {{hoechstes}}.",
     "dran": "{{name}} ist dran",
     "hoechstesGebot": "Höchstes Gebot: {{zahl}} von {{name}}",
     "nochKeinGebot": "Noch kein Gebot. Wer anfängt, muss bieten.",
@@ -1484,5 +1496,21 @@
     "abgebrochen": "{{thema}}: Der Bieter ist nicht mehr dabei.",
     "lobbyAndereWetten": "Die anderen wetten, ob du {{zahl}} schaffst. Gleich geht es los.",
     "lobbyGewettet": "Deine Wette steht. Gleich seht ihr, ob {{name}} {{zahl}} schafft."
+  },
+  "halbeHalbe": {
+    "oben": "Runde {{nummer}} von {{anzahl}}",
+    "verhandelt": "Verhandelt!",
+    "warten": "Die anderen fordern noch",
+    "regel": "Passt alles in den Topf, bekommt jeder seine Forderung. Sonst bekommt die Gruppe nichts.",
+    "topf": "{{betrag}} im Topf",
+    "fertigVerhandelt": "Fertig verhandelt",
+    "mit": "Deine Gruppe: du und {{namen}}",
+    "wieViel": "Wie viel von {{betrag}} forderst du?",
+    "fordern": "{{betrag}} fordern",
+    "einig_one": "{{count}} von {{anzahl}} Gruppen hat geteilt",
+    "einig_other": "{{count}} von {{anzahl}} Gruppen haben geteilt",
+    "passt": "Gefordert {{summe}} von {{topf}}: passt!",
+    "geplatzt": "Gefordert {{summe}} von {{topf}}: zu viel, alle gehen leer aus",
+    "zeile": "forderte {{betrag}}"
   }
 }

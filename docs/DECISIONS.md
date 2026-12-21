@@ -2025,3 +2025,30 @@ Format pro Eintrag:
   - **Uhr:** Nur wer dran ist, kann seine eigene Zeit ablaufen lassen. Kein Handy kann das Bieten, Liefern oder „Zählt das?“ für andere beenden.
   - Themen, Chips und Auflösung wie am einen Handy.
 - **Begründung:** Der Nutzer will alle neuen Spiele sofort in der Lobby (20.12.2026). Beim Liefern zählt Tempo, darum wartet das Handy des Bieters nicht auf den Host.
+
+## 2026-12-21 · Halbe-halbe: Ablauf und Sonderfälle
+
+- **Betrifft:** Neues Spiel (Säule Bluff), nicht in SPEC 6; Konzept aus dem Dokument „HALBWISSEN – neue Spielkonzepte“
+- **Entscheidung:**
+  - Die App lost Paare aus. Bei ungerader Spielerzahl gibt es genau eine Dreiergruppe, niemand sitzt draußen. Jede Gruppe hat einen Topf mit 60 Chips pro Kopf (Paar 120, Dreiergruppe 180).
+  - Alle verhandeln 45 Sekunden gleichzeitig laut; „Fertig verhandelt“ beendet früher (in der Lobby nur der Host). Absprachen sind nicht bindend.
+  - Dann fordert jeder verdeckt 0 bis zum ganzen Topf in Zehnerschritten per Regler, vorgewählt 60 (30 Sekunden). Am einen Handy geht das Handy verdeckt reihum, Gruppe für Gruppe; in der Lobby fordern alle gleichzeitig am eigenen Handy. Wer die Zeit verstreichen lässt, fordert 0.
+  - Ist die Summe einer Gruppe höchstens der Topf, bekommt jeder seine Forderung; sonst bekommt die ganze Gruppe nichts. Was im Topf übrig bleibt, verfällt.
+  - 2 Runden, die zweite möglichst mit neuen Partnern. Höchstens 300 Chips pro Spieler und Auftritt.
+  - Keine Wette vorab: Die Forderung ist schon das Risiko.
+  - Spielkarte „Halbe-halbe“:
+    - Prinzip: Teilt fair oder geht leer aus.
+    - 1. Die App teilt euch in Paare, bei ungerader Zahl gibt es eine Dreiergruppe. Jede Gruppe hat einen Topf: 60 Chips pro Kopf. 2. Alle verhandeln 45 Sekunden laut. Dann fordert jeder verdeckt, wie viel er aus dem Topf will. 3. Passt alles in den Topf, bekommt jeder seine Forderung. Sonst bekommt die ganze Gruppe nichts. Zwei Runden mit neuen Gruppen.
+    - Chips: Die eigene Forderung, wenn die Gruppe zusammen nicht mehr als den Topf fordert. Sonst nichts.
+- **Begründung:** Vom Nutzer am 21.12.2026 ausgewählt; seine Frage nach ungerader Spielerzahl ist mit der einen Dreiergruppe gelöst, die pro Kopf denselben Topf hat. Bau mit „Ja, so bauen“ freigegeben. Wer fair teilt, bekommt 60 pro Runde, also 120 pro Auftritt: im Rahmen der übrigen Spiele.
+
+## 2026-12-21 · Ich trau mir das zu: 90 Sekunden zum Liefern
+
+- **Betrifft:** „Ich trau mir das zu: Ablauf und Sonderfälle“
+- **Entscheidung:**
+  - Der Höchstbietende hat 90 statt 60 Sekunden zum Eintippen. Alles andere bleibt.
+  - Spielkarte „Ich trau mir das zu“:
+    - Prinzip: Biete, wie viele du schaffst, und dann liefere.
+    - 1. Ein Thema erscheint, zum Beispiel Automarken. Reihum bietet jeder, wie viele Antworten er in 90 Sekunden eintippt, oder steigt aus. 2. Die anderen wetten, ob der Höchstbietende es schafft. 3. Er tippt los. Kennt die App eine Antwort nicht, entscheidet ihr: Zählt das?
+    - Chips: Geschafft: +20 pro gebotener Antwort, höchstens +200. Verfehlt: −10 pro gebotener Antwort. Wetten: doppelt oder nichts.
+- **Begründung:** Wunsch des Nutzers am 21.12.2026 („mach 90 Sekunden“), weil das Eintippen am Handy Zeit kostet.

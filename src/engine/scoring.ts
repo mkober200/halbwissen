@@ -404,9 +404,25 @@ export const ICH_TRAU = {
   /** Zeit pro Gebot und für die Wette. */
   bietenMs: 30_000,
   wetteMs: 30_000,
-  /** Zeit zum Liefern (Lars 21.12.: 60 Sekunden). */
-  liefernMs: 60_000,
+  /** Zeit zum Liefern (Lars 21.12.: erst 60, dann 90 Sekunden). */
+  liefernMs: 90_000,
   /** „Zählt das?“ pro Antwort. */
   pruefenMs: 20_000,
   maxZeichen: 40,
+} as const;
+
+/** Halbe-halbe (DECISIONS.md „Halbe-halbe: Ablauf und Sonderfälle“). */
+export const HALBE_HALBE = {
+  /** Topf pro Kopf: Paar 120, Dreiergruppe 180. */
+  proKopf: 60,
+  /** Runden pro Auftritt, jedes Mal neue Gruppen. */
+  runden: 2,
+  /** Laut verhandeln. */
+  verhandelnMs: 45_000,
+  /** Geheim fordern. */
+  fordernMs: 30_000,
+  /** Forderung in Zehnerschritten. */
+  schritt: 10,
+  /** Bonus höchstens pro Auftritt (wie alle Spiele). */
+  maxProAuftritt: 300,
 } as const;

@@ -45,7 +45,8 @@ export type SpielId =
   | 'erfundeneWahrheit'
   | 'einerMeinung'
   | 'fuenfHinweise'
-  | 'ichTrauMirDasZu';
+  | 'ichTrauMirDasZu'
+  | 'halbeHalbe';
 
 /** Chip-Änderungen einer Aktion, pro Spieler (positiv oder negativ). */
 export type ChipAenderung = Readonly<Record<SpielerId, number>>;

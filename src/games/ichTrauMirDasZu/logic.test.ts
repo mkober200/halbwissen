@@ -157,7 +157,7 @@ describe('Ich trau mir das zu: Wetten und Liefern', () => {
       [true, 0],
     ]);
     expect(z.schritt).toBe('liefern');
-    expect(spiel.schritt(z).timerMs).toBe(60_000);
+    expect(spiel.schritt(z).timerMs).toBe(90_000);
     z = tu(z, { typ: 'antwort', spieler: a, text: 'VW' }).zustand;
     z = tu(z, { typ: 'antwort', spieler: a, text: 'Volkswagen' }).zustand; // doppelt
     expect(ansicht(z).treffer).toBe(1);

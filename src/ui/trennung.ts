@@ -11,6 +11,7 @@ export const TRENNSTELLEN: Readonly<Record<string, string>> = {
   Fachgebiet: 'Fach|gebiet',
   Wundertüte: 'Wunder|tüte',
   Chipturm: 'Chip|turm',
+  'Halbe-halbe': 'Halbe-|halbe',
   Reaktion: 'Reak|tion',
   Zeitstrahl: 'Zeit|strahl',
   'Emoji-Rätsel': 'Emoji-|Rätsel',
