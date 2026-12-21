@@ -1613,7 +1613,7 @@ Format pro Eintrag:
   - **Unsicher:** Ist eine Eingabe einen Buchstaben weiter weg als erlaubt (ab 4 Zeichen), fragt die App „Zählt das?“ und zeigt, welchen Platz sie vermutet. Die Runde entscheidet zusammen, einer tippt „Zählt“ oder „Zählt nicht“ (15 s). Ohne Entscheidung zählt es, wie der Gleichstand in der SPEC.
   - **Chips:** Platz 1–3 +20, 4–6 +40, 7–8 +60, 9–10 +80 (`TOP_ZEHN` in `src/engine/scoring.ts`), höchstens 300 pro Spieler. Keine Wette, wie in der SPEC.
   - **Lobby:** kommt mit der Lobby-Ansicht (Lobby-Thread). Bis dahin wird das Spiel in der Lobby nicht ausgelost.
-  - **Inhalt:** 56 Listen (`top-000001` bis `top-000060`, 4 nach dem Faktencheck gestrichen: Wein, Kaffee, Sportverbände, Broadway), 25 Familie und 31 Standard, jede mit `titel`, `stand` (Pflicht) und 10 Plätzen mit `aliase`. Geschrieben mit Websuche, geprüft von einem getrennten Helfer; alle Funde eingearbeitet (Nachnamen neu sortiert, Titel genauer, Aliase ergänzt oder gestrichen, drei Listen auf Standard).
+  - **Inhalt:** 55 Listen (`top-000001` bis `top-000060`, 5 nach dem Faktencheck gestrichen: Wein, Kaffee, Sportverbände, Broadway und die Spotify-Songs, die der Spotify-Künstler-Liste zu ähnlich waren), 21 Familie und 34 Standard, jede mit `titel`, `stand` (Pflicht) und 10 Plätzen mit `aliase`. Geschrieben mit Websuche, geprüft von einem getrennten Helfer; alle Funde eingearbeitet (Nachnamen neu sortiert, Titel genauer, Aliase ergänzt oder gestrichen, drei Listen auf Standard).
   - **Ehrungen:** Jeder Treffer zählt für „Lexikon“.
   - „Zeit halbieren“ und „Antwort klauen“ gehen hier nicht.
   - Spielkarte „Top-10-Liste“:
