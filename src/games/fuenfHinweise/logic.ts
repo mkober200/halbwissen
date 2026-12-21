@@ -11,7 +11,7 @@ import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel
 import { bisHier, ichZuerst, nurEigene } from '../../engine/minispiel';
 import type { Posten } from '../../engine/posten';
 import { FUENF_HINWEISE } from '../../engine/scoring';
-import { korrekturGrenzen, levenshtein, normalisiere } from '../../content/antwort';
+import { meintDasselbe, normalisiere } from '../../content/antwort';
 import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
 import type { Raetsel } from './inhalt';
 
@@ -44,15 +44,16 @@ export type FuenfHinweiseAktion =
   /** Nächsten Hinweis sofort zeigen (niemand weiß es). */
   | { typ: 'naechsterHinweis' };
 
-/** Ist die Eingabe die Lösung? Wie Top-10 und Exot mit Autokorrektur (DECISIONS „Autokorrektur“). */
-export function istLoesung(eingabe: string, raetsel: Pick<Raetsel, 'loesung' | 'aliase'>): boolean {
-  const getippt = normalisiere(eingabe);
-  if (getippt === '') return false;
-  return [raetsel.loesung, ...raetsel.aliase].some((ziel) => {
-    const richtig = normalisiere(ziel);
-    const grenze = korrekturGrenzen(richtig.length).auto;
-    return getippt === richtig || levenshtein(getippt, richtig, grenze) <= grenze;
-  });
+/**
+ * Ist die Eingabe die Lösung? Die Bedeutung zählt, nicht die Rechtschreibung: Tippfehler und
+ * bei Personen der Nachname allein reichen (DECISIONS „Fünf Hinweise und Ich trau mir das zu:
+ * Bedeutung zählt“).
+ */
+export function istLoesung(
+  eingabe: string,
+  raetsel: Pick<Raetsel, 'loesung' | 'aliase'> & { art?: Raetsel['art'] },
+): boolean {
+  return meintDasselbe(eingabe, [raetsel.loesung, ...raetsel.aliase], raetsel.art === 'person');
 }
 
 /** Chips für einen Versuch. */

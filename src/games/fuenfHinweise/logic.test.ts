@@ -55,10 +55,19 @@ describe('Fünf Hinweise: Lösung erkennen', () => {
     expect(istLoesung('Paris', paris)).toBe(true);
   });
 
+  it('bei Personen reicht der Nachname, auch mit Tippfehler; bei Orten nicht', () => {
+    const gagarin = { loesung: 'Juri Gagarin', aliase: [], art: 'person' as const };
+    expect(istLoesung('Gagarin', gagarin)).toBe(true);
+    expect(istLoesung('Gagarinn', gagarin)).toBe(true);
+    expect(istLoesung('Jury Gagarin', gagarin)).toBe(true);
+    expect(istLoesung('Tor', { loesung: 'Brandenburger Tor', aliase: [], art: 'ort' })).toBe(false);
+  });
+
   it('lehnt anderes und Leeres ab', () => {
     expect(istLoesung('Schiller', goethe)).toBe(false);
     expect(istLoesung('', goethe)).toBe(false);
     expect(istLoesung('Rom', paris)).toBe(false);
+    expect(istLoesung('Mars', paris)).toBe(false);
   });
 
   it('Chips: je früher, desto mehr; falsch kostet 20', () => {

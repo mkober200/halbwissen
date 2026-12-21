@@ -93,3 +93,26 @@ export function istRichtig(
     return levenshtein(getippt, richtig, grenze) <= grenze;
   });
 }
+
+/**
+ * Großzügiger Vergleich für Spiele ohne Abstimmung (DECISIONS.md „Fünf Hinweise und Ich trau
+ * mir das zu: Bedeutung zählt“): Tippfehler (ein Buchstabe, ab 8 Buchstaben zwei), bei Namen aus mehreren
+ * Wörtern reicht das letzte Wort („Gagarin“ für „Juri Gagarin“), wenn es mindestens 4 Buchstaben
+ * hat. `nachname` schaltet Letzteres ab, wo das letzte Wort allein etwas anderes meint.
+ */
+export function meintDasselbe(eingabe: string, ziele: readonly string[], nachname = true): boolean {
+  const getippt = normalisiere(eingabe);
+  if (getippt === '') return false;
+  const passt = (ziel: string, grenze: number) =>
+    getippt === ziel || (grenze > 0 && levenshtein(getippt, ziel, grenze) <= grenze);
+  return ziele.some((roh) => {
+    const ziel = normalisiere(roh);
+    if (ziel === '') return false;
+    if (passt(ziel, toleranz(ziel.length))) return true;
+    const woerter = ziel.split(' ');
+    const letztes = woerter[woerter.length - 1] ?? '';
+    // Kurze Nachnamen nur genau („Bond“, nicht „Mond“), längere mit Tippfehler.
+    const grenze = letztes.length >= 6 ? toleranz(letztes.length) : 0;
+    return nachname && woerter.length > 1 && letztes.length >= 4 && passt(letztes, grenze);
+  });
+}

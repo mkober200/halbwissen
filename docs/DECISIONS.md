@@ -1986,3 +1986,12 @@ Format pro Eintrag:
     - Chips: Wetten: richtig doppelt, falsch weg. Sprecher +100 pro Reingelegtem, höchstens 500.
   - **Einsatz-Texte:** Wo steht, worauf jemand gesetzt hat, steht jetzt „230 Chips auf Lars“ statt „230 auf Lars“ (Auflösungen, „Dein Tipp“, Gleichstand, Reaktion).
 - **Begründung:** Wunsch des Nutzers vom 21.12.2026 („da steht 230 Chips auf Lars, und bei dem Behauptung-Spiel soll das Limit 500 sein“).
+
+## 2026-12-21 · Fünf Hinweise und Ich trau mir das zu: Bedeutung zählt
+
+- **Betrifft:** „Fünf Hinweise: Ablauf und Sonderfälle“, das neue Spiel „Ich trau mir das zu“
+- **Entscheidung:**
+  - Eine Lösung zählt, wenn klar ist, was gemeint ist: Groß- und Kleinschreibung, Umlaute, Artikel und Satzzeichen sind egal, ein falscher Buchstabe ist erlaubt (ab 8 Buchstaben zwei).
+  - Bei Namen aus mehreren Wörtern reicht das letzte Wort allein („Gagarin“ für „Juri Gagarin“), wenn es mindestens 4 Buchstaben hat. Kurze Nachnamen (4 oder 5 Buchstaben) müssen genau stimmen, damit nicht „Mond“ für „Bond“ zählt.
+  - Bei Fünf Hinweise gilt der Nachname nur, wenn eine Person gesucht ist („Tor“ ist nicht „Brandenburger Tor“).
+- **Begründung:** Wunsch des Nutzers am 21.12.2026: „falsche Rechtschreibung oder nur Nachname ist nicht schlimm, solang die Bedeutung zu erkennen ist“. Eine größere Toleranz wurde an allen 200 Rätseln geprüft und hätte andere Lösungen durchgelassen („Mars“ für „Paris“, „Sissi“ für „Sushi“), darum diese Grenzen.
