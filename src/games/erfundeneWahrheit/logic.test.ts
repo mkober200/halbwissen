@@ -40,6 +40,12 @@ describe('Erfundene Wahrheit (SPEC 6.8, umgebaut)', () => {
     expect(zuNah('regengeruch', petrichor)).toBe(true);
     expect(zuNah('Geruch von Regen auf trockener Erde', petrichor)).toBe(true);
     expect(zuNah('Ein Stein, der im Dunkeln leuchtet', petrichor)).toBe(false);
+    // Die meisten Inhaltswörter der Wahrheit, nur umgestellt.
+    expect(zuNah('Wenn trockene Erde nach Regen riecht, der Geruch', petrichor)).toBe(true);
+    expect(zuNah('Der Duft von Regen', petrichor)).toBe(false);
+    const acht = { ...petrichor, antwort: 'Eine Kurve in Form einer liegenden Acht', aliase: [] };
+    expect(zuNah('Eine Kurve, die wie eine liegende Acht aussieht', acht)).toBe(true);
+    expect(zuNah('Eine Kurve in Form einer offenen Spirale', acht)).toBe(false);
   });
 
   it('baut drei Bedeutungen; ohne Erfindung zwei Köder; nie ein Köder gleich der Erfindung', () => {

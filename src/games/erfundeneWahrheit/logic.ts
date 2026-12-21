@@ -9,7 +9,7 @@
 import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
 import { offeneSpieler } from '../../engine/minispiel';
 import { ERFUNDENE_WAHRHEIT as EW } from '../../engine/scoring';
-import { istRichtig, normalisiere } from '../../content/antwort';
+import { istRichtig, levenshtein, normalisiere, toleranz } from '../../content/antwort';
 import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
 import type { Begriff } from './inhalt';
 
@@ -44,13 +44,43 @@ export function begriffeAnzahl(spielerzahl: number, modus: Modus): number {
   return modus === 'einHandy' && spielerzahl >= 6 ? EW.begriffeViele : EW.begriffe;
 }
 
-/** Zu nah an der Wahrheit (SPEC 17.6, 6.8 Schritt 2)? Gleiche Regeln wie bei Antworten. */
+/** Füllwörter, die beim Vergleich mit der Wahrheit nicht zählen. */
+const FUELLWOERTER = new Set(
+  'eine einer einem einen eines der die das den dem des von vom mit fuer und oder auf aus bei '
+    .concat('sich wird ist sind wie im in am an zu zum zur so dass als nach ueber unter etwas man')
+    .split(' '),
+);
+
+/** Inhaltswörter eines Satzes (normalisiert, ohne Füllwörter). */
+function inhaltswoerter(text: string): string[] {
+  return normalisiere(text)
+    .split(' ')
+    .filter((w) => (w.length >= 3 || /^\d+$/.test(w)) && !FUELLWOERTER.has(w));
+}
+
+/**
+ * Zu nah an der Wahrheit (SPEC 17.6, 6.8 Schritt 2)? Gleiche Regeln wie bei Antworten, dazu:
+ * fast wörtlich abgeschrieben, oder die meisten Inhaltswörter der Wahrheit (mindestens 60 %,
+ * kleine Abweichungen wie „liegende“/„liegenden“ zählen mit) stecken in der Erfindung.
+ */
 export function zuNah(text: string, begriff: Begriff): boolean {
   if (istRichtig(text, begriff.antwort, begriff.aliase)) return true;
-  // Wer die wahre Bedeutung fast wörtlich abschreibt, ist auch zu nah.
   const n = normalisiere(text);
   const wahr = normalisiere(begriff.antwort);
-  return n.length >= 8 && (wahr.includes(n) || n.includes(wahr));
+  if (n.length >= 8 && (wahr.includes(n) || n.includes(wahr))) return true;
+  const eigene = inhaltswoerter(text);
+  return [begriff.antwort, ...begriff.aliase].some((form) => {
+    const ziel = inhaltswoerter(form);
+    if (ziel.length < 2) return false;
+    const gleich = ziel.filter((w) =>
+      eigene.some(
+        (e) =>
+          levenshtein(e, w, toleranz(Math.min(e.length, w.length))) <=
+          toleranz(Math.min(e.length, w.length)),
+      ),
+    );
+    return gleich.length / ziel.length >= 0.6;
+  });
 }
 
 /** Die drei Bedeutungen in der gemischten Reihenfolge. Ohne Erfindung zwei Köder. */
