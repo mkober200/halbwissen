@@ -4,8 +4,8 @@ import type { Platz } from './rangliste';
 const platz = (spieler: string, p: number, chips: number): Platz => ({ spieler, platz: p, chips });
 const endstand = [platz('a', 1, 1500), platz('b', 2, 1200), platz('c', 3, 900), platz('d', 4, 700)];
 
-describe('Ehrungen (DECISIONS.md „Nur noch 5 Awards“)', () => {
-  it('vergibt die fünf Awards in fester Reihenfolge, jeder höchstens einen', () => {
+describe('Ehrungen (DECISIONS.md „Rollen mit dem Podium, etwa fünf“)', () => {
+  it('vergibt die Rollen in fester Reihenfolge, erst jeder höchstens eine', () => {
     const awards = vergebeAwards(
       {
         a: { reingelegt: 3, treffer: 9, einsatzSumme: 900 },
@@ -20,6 +20,92 @@ describe('Ehrungen (DECISIONS.md „Nur noch 5 Awards“)', () => {
       { typ: 'lexikon', spieler: 'b', wert: 6 },
       { typ: 'daumen', spieler: 'c', wert: 2 },
       { typ: 'zocker', spieler: 'd', wert: 400 },
+      // Jeder hat schon eine: Die fünfte Rolle geht an den Besten, auch mit zweiter Rolle.
+      { typ: 'pechvogel', spieler: 'b', wert: 300 },
+    ]);
+  });
+
+  it('nimmt Abräumer und Menschenkenner, wenn sonst weniger als fünf Rollen da wären', () => {
+    const fuenf = [...endstand, platz('e', 5, 600), platz('f', 6, 500)];
+    const awards = vergebeAwards(
+      {
+        a: { treffer: 5, groessterGewinn: 900 },
+        b: { einsatzSumme: 600, richtigerTipp: 1 },
+        c: { groessterVerlust: 400, richtigerTipp: 4 },
+        d: { groessterGewinn: 300 },
+        e: { richtigerTipp: 2 },
+      },
+      fuenf,
+    );
+    // Lügenbaron und Daumen fehlen (Spiele kamen nicht vor): Abräumer und Menschenkenner rücken nach.
+    expect(awards).toEqual([
+      { typ: 'lexikon', spieler: 'a', wert: 5 },
+      { typ: 'zocker', spieler: 'b', wert: 600 },
+      { typ: 'pechvogel', spieler: 'c', wert: 400 },
+      { typ: 'abraeumer', spieler: 'd', wert: 300 },
+      { typ: 'menschenkenner', spieler: 'e', wert: 2 },
+    ]);
+  });
+
+  it('zeigt höchstens fünf Rollen', () => {
+    const viele = [...endstand, platz('e', 5, 600), platz('f', 6, 500), platz('g', 7, 400)];
+    const awards = vergebeAwards(
+      {
+        a: { reingelegt: 2 },
+        b: { treffer: 3 },
+        c: { skillSiege: 1 },
+        d: { einsatzSumme: 100 },
+        e: { groessterVerlust: 50 },
+        f: { groessterGewinn: 70 },
+        g: { richtigerTipp: 1 },
+      },
+      viele,
+    );
+    expect(awards.map((a) => a.typ)).toEqual([
+      'luegenbaron',
+      'lexikon',
+      'daumen',
+      'zocker',
+      'pechvogel',
+    ]);
+  });
+
+  it('verteilt zweite Rollen erst an die mit nur einer', () => {
+    const drei = endstand.slice(0, 3);
+    const awards = vergebeAwards(
+      {
+        a: { treffer: 4, einsatzSumme: 900, groessterVerlust: 800 },
+        b: { reingelegt: 2, einsatzSumme: 100, groessterVerlust: 50 },
+        c: { skillSiege: 1, einsatzSumme: 200 },
+      },
+      drei,
+    );
+    // Zocker an a (alle haben eine), Pechvogel dann an b statt an a mit schon zwei Rollen.
+    expect(awards.map((x) => [x.typ, x.spieler])).toEqual([
+      ['luegenbaron', 'b'],
+      ['lexikon', 'a'],
+      ['daumen', 'c'],
+      ['zocker', 'a'],
+      ['pechvogel', 'b'],
+    ]);
+  });
+
+  it('bei 3 Spielern bekommt jemand eine zweite Rolle', () => {
+    const drei = endstand.slice(0, 3);
+    const awards = vergebeAwards(
+      {
+        a: { treffer: 4, einsatzSumme: 500, groessterGewinn: 400 },
+        b: { reingelegt: 2, einsatzSumme: 300 },
+        c: { skillSiege: 1, groessterVerlust: 200 },
+      },
+      drei,
+    );
+    expect(awards).toEqual([
+      { typ: 'luegenbaron', spieler: 'b', wert: 2 },
+      { typ: 'lexikon', spieler: 'a', wert: 4 },
+      { typ: 'daumen', spieler: 'c', wert: 1 },
+      { typ: 'zocker', spieler: 'a', wert: 500 },
+      { typ: 'pechvogel', spieler: 'c', wert: 200 },
     ]);
   });
 

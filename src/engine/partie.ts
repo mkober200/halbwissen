@@ -349,7 +349,10 @@ function rundeBeendet(z: PartieZustand): PartieZustand {
   return { ...z, statistik, phase: 'zwischenstand' };
 }
 
-/** Pechvogel (Awards): der größte Chipverlust in einer einzelnen Runde, als Höchstwert. */
+/**
+ * Pechvogel und Abräumer (Awards): der größte Chipverlust und der größte Chipgewinn in einer
+ * einzelnen Runde, jeweils als Höchstwert.
+ */
 function merkeVerlust(
   statistik: Record<SpielerId, Record<string, number>>,
   z: PartieZustand,
@@ -359,6 +362,9 @@ function merkeVerlust(
     const verlust = (z.chipsVorRunde[s.id] ?? s.chips) - s.chips;
     const bisher = neu[s.id]?.groessterVerlust ?? 0;
     if (verlust > bisher) neu[s.id] = { ...neu[s.id], groessterVerlust: verlust };
+    const gewinn = -verlust;
+    const bisherGewinn = neu[s.id]?.groessterGewinn ?? 0;
+    if (gewinn > bisherGewinn) neu[s.id] = { ...neu[s.id], groessterGewinn: gewinn };
   }
   return neu;
 }

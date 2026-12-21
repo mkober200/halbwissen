@@ -18,7 +18,8 @@ const UNTER_DEM_PODIUM = 2;
 
 /**
  * Endstand (SPEC 4.5) mit Siegerehrung (DECISIONS.md): Podium mit Platz 3, 2 und 1, dann der
- * Sieger groß, darunter die übrigen Plätze. „Revanche“ und „Zum Start“ sind immer da.
+ * Sieger groß, darunter die übrigen Plätze und die Ehrungen des Abends. „Revanche“ und „Zum
+ * Start“ sind immer da.
  */
 export function Endstand({
   zustand: z,
@@ -33,7 +34,6 @@ export function Endstand({
   const { t } = useTranslation();
   const [stufe, setStufe] = useState(0);
   const [alle, setAlle] = useState(false);
-  const [ehrungen, setEhrungen] = useState(false);
   const awards = useMemo(
     () => vergebeAwards(z.statistik, z.endstand ?? []),
     [z.statistik, z.endstand],
@@ -53,68 +53,46 @@ export function Endstand({
 
   return (
     <View style={styles.block} testID="endstand">
-      {/* Ehrungen nach dem Podium (DECISIONS.md); das Podium bleibt dabei stehen, ohne neu zu laufen. */}
-      {ehrungen ? (
-        <>
-          <Ehrungen awards={awards} spieler={z.spieler} />
-          <Knopf
-            art="text"
-            titel={t('ehrungen.zurueck')}
-            onPress={() => setEhrungen(false)}
-            testID="ehrungen-zurueck"
-          />
-        </>
+      <Podium eintraege={podium} onStufe={meldeStufe} />
+      {fertig ? (
+        <Schrift art="titel" mittig accessibilityRole="header" testID="sieger">
+          {t('partie.gewinnt', { name: sieger?.name ?? '' })}
+        </Schrift>
       ) : null}
-      <View style={[styles.block, ehrungen && styles.versteckt]}>
-        <Podium eintraege={podium} onStufe={meldeStufe} />
-        {fertig ? (
-          <Schrift art="titel" mittig accessibilityRole="header" testID="sieger">
-            {t('partie.gewinnt', { name: sieger?.name ?? '' })}
-          </Schrift>
-        ) : null}
-        {fertig && gezeigt.length > 0 ? <Rangliste eintraege={gezeigt} /> : null}
-        {fertig && rest.length > UNTER_DEM_PODIUM ? (
+      {fertig && gezeigt.length > 0 ? <Rangliste eintraege={gezeigt} /> : null}
+      {fertig && rest.length > UNTER_DEM_PODIUM ? (
+        <Knopf
+          art="text"
+          titel={alle ? t('podium.weniger') : t('podium.ganzeRangliste')}
+          onPress={() => setAlle(!alle)}
+          testID="ganze-rangliste"
+        />
+      ) : null}
+      {/* Die Rollen erscheinen gleich mit dem Podium, darunter (DECISIONS.md „Rollen mit dem Podium, etwa fünf“). */}
+      {fertig ? <Ehrungen awards={awards} spieler={z.spieler} /> : null}
+      {/* Nach dem Podium stehen Revanche und Zum Start nebeneinander. */}
+      <View style={fertig ? styles.zeile : styles.knoepfe}>
+        {/* In der Lobby startet nur der Host die Revanche. */}
+        {onRevanche ? (
           <Knopf
-            art="text"
-            titel={alle ? t('podium.weniger') : t('podium.ganzeRangliste')}
-            onPress={() => setAlle(!alle)}
-            testID="ganze-rangliste"
+            art={fertig ? 'zweit' : undefined}
+            titel={t('partie.revanche')}
+            symbol={symbol.revanche}
+            onPress={onRevanche}
+            kompakt={fertig}
+            style={fertig ? styles.flex : undefined}
+            testID="revanche"
           />
         ) : null}
-      </View>
-      <View style={styles.knoepfe}>
-        {fertig && !ehrungen ? (
-          <Knopf
-            titel={t('ehrungen.knopf')}
-            symbol={symbol.ehrungen}
-            onPress={() => setEhrungen(true)}
-            testID="ehrungen-ansehen"
-          />
-        ) : null}
-        {/* Nach dem Podium stehen Revanche und Zum Start nebeneinander, damit nichts scrollt. */}
-        <View style={fertig && !ehrungen ? styles.zeile : styles.knoepfe}>
-          {/* In der Lobby startet nur der Host die Revanche. */}
-          {onRevanche ? (
-            <Knopf
-              art={fertig && !ehrungen ? 'zweit' : undefined}
-              titel={t('partie.revanche')}
-              symbol={symbol.revanche}
-              onPress={onRevanche}
-              kompakt={fertig && !ehrungen}
-              style={fertig && !ehrungen ? styles.flex : undefined}
-              testID="revanche"
-            />
-          ) : null}
-          <Knopf
-            art="zweit"
-            titel={t('partie.zumStart')}
-            symbol={symbol.zumStart}
-            onPress={onZumStart}
-            kompakt={fertig && !ehrungen}
-            style={fertig && !ehrungen ? styles.flex : undefined}
-            testID="zum-start"
-          />
-        </View>
+        <Knopf
+          art="zweit"
+          titel={t('partie.zumStart')}
+          symbol={symbol.zumStart}
+          onPress={onZumStart}
+          kompakt={fertig}
+          style={fertig ? styles.flex : undefined}
+          testID="zum-start"
+        />
       </View>
     </View>
   );
@@ -123,7 +101,6 @@ export function Endstand({
 const styles = StyleSheet.create({
   block: { gap: abstand.m },
   knoepfe: { gap: abstand.s, marginTop: abstand.s },
-  zeile: { flexDirection: 'row', gap: abstand.s },
+  zeile: { flexDirection: 'row', gap: abstand.s, marginTop: abstand.s },
   flex: { flex: 1 },
-  versteckt: { display: 'none' },
 });

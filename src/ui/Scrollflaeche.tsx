@@ -57,6 +57,17 @@ const PlatzKontext = createContext<PlatzMelder | null>(null);
  */
 export const PlatzMelderProvider = PlatzKontext.Provider;
 
+/**
+ * Scrollt die Fläche sanft ganz nach unten, falls sie scrollt, etwa wenn unter dem Podium die
+ * Ehrungen erscheinen (DECISIONS.md „Rollen mit dem Podium, etwa fünf“). Außerhalb einer
+ * Scrollfläche tut die Funktion nichts.
+ */
+const ZumEndeKontext = createContext<() => void>(() => undefined);
+
+export function useZumEnde(): () => void {
+  return useContext(ZumEndeKontext);
+}
+
 export function Scrollflaeche({
   children,
   contentContainerStyle,
@@ -74,6 +85,7 @@ export function Scrollflaeche({
   const [hoehe, setHoehe] = useState(0);
   const [inhalt, setInhalt] = useState(0);
   const sperre = useCallback<Sperre>((g) => setGesperrt(g), []);
+  const zumEnde = useCallback(() => flaeche.current?.scrollToEnd({ animated: true }), []);
   const wert = useMemo(() => sperre, [sperre]);
   // Ein Punkt Spielraum, damit Rundungen nicht schon Scrollen erlauben.
   const zuGross = hoehe > 0 && inhalt > hoehe + 1;
@@ -127,7 +139,9 @@ export function Scrollflaeche({
         onLayout={(e) => setHoehe(e.nativeEvent.layout.height)}
         onContentSizeChange={(_, h) => setInhalt(h)}
       >
-        <ScrolltKontext.Provider value={zuGross}>{children}</ScrolltKontext.Provider>
+        <ScrolltKontext.Provider value={zuGross}>
+          <ZumEndeKontext.Provider value={zumEnde}>{children}</ZumEndeKontext.Provider>
+        </ScrolltKontext.Provider>
       </ScrollView>
     </SperrKontext.Provider>
   );

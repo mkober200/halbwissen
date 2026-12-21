@@ -621,7 +621,7 @@
     "ende": {
       "titel": "Sieg und Siegerehrung",
       "p1": "Gleichstand auf Platz 1? Dann entscheidet ein Stechen mit einer Schätzfrage.",
-      "p2": "Danach kommt das Podium. Mit „Ehrungen ansehen“ seht ihr, wer Lügenbaron, Wandelndes Lexikon, Schnellster Daumen, Zocker des Abends und Pechvogel geworden ist."
+      "p2": "Danach kommt das Podium. Gleich darunter erscheinen bis zu 5 Ehrungen des Abends, zum Beispiel Lügenbaron, Wandelndes Lexikon, Schnellster Daumen, Zocker des Abends, Pechvogel, Abräumer oder Menschenkenner. Bei wenigen Spielern kann jemand auch zwei Ehrungen bekommen."
     }
   },
   "gross": {
@@ -1202,10 +1202,9 @@
     "aufgedeckt": "Aufgedeckt: Joker dieser Runde"
   },
   "ehrungen": {
-    "knopf": "Ehrungen ansehen",
     "titel": "Ehrungen des Abends",
     "keine": "Diesmal hat niemand eine Ehrung verdient.",
-    "zurueck": "Zurück zum Podium",
+    "wer": "{{name}}: {{text}}",
     "luegenbaron": {
       "name": "Lügenbaron",
       "text_one": "hat {{anzahl}} Mitspieler reingelegt",
@@ -1230,6 +1229,16 @@
       "name": "Pechvogel",
       "text_one": "{{anzahl}} Chip in einer Runde verloren",
       "text_other": "{{anzahl}} Chips in einer Runde verloren"
+    },
+    "abraeumer": {
+      "name": "Abräumer",
+      "text_one": "{{anzahl}} Chip in einer Runde gewonnen",
+      "text_other": "{{anzahl}} Chips in einer Runde gewonnen"
+    },
+    "menschenkenner": {
+      "name": "Menschenkenner",
+      "text_one": "{{anzahl}}-mal richtig auf Mitspieler getippt",
+      "text_other": "{{anzahl}}-mal richtig auf Mitspieler getippt"
     }
   },
   "rueckmeldung": {

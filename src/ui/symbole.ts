@@ -20,6 +20,12 @@ const { BooksIcon } = require('phosphor-react-native/src/icons/Books') as { Book
 const { CloudRainIcon } = require('phosphor-react-native/src/icons/CloudRain') as {
   CloudRainIcon: Icon;
 };
+const { HandCoinsIcon } = require('phosphor-react-native/src/icons/HandCoins') as {
+  HandCoinsIcon: Icon;
+};
+const { BinocularsIcon } = require('phosphor-react-native/src/icons/Binoculars') as {
+  BinocularsIcon: Icon;
+};
 const { MedalIcon } = require('phosphor-react-native/src/icons/Medal') as { MedalIcon: Icon };
 const { GraduationCapIcon } = require('phosphor-react-native/src/icons/GraduationCap') as {
   GraduationCapIcon: Icon;
@@ -240,6 +246,8 @@ export const AWARD_SYMBOL: Record<AwardTyp, Icon> = {
   daumen: TimerIcon,
   zocker: CoinsIcon,
   pechvogel: CloudRainIcon,
+  abraeumer: HandCoinsIcon,
+  menschenkenner: BinocularsIcon,
 };
 
 /** Bedien-Symbole, ein einziges Set (SPEC 16.4). */

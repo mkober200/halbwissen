@@ -11,15 +11,18 @@ import { AWARD_SYMBOL, SYMBOL_GEWICHT } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
 import { abstand, radius } from '@/ui/tokens';
 import { formatiereZahl } from '@/ui/zahlen';
+import { useZumEnde } from '@/ui/Scrollflaeche';
 import { useBewegungReduziert } from '@/ui/zugang';
-import { BandBlock } from './gemeinsam';
 
 /** Abstand, in dem die Ehrungen nacheinander erscheinen. */
 export const EHRUNG_ABSTAND_MS = 900;
+/** Pause nach dem Sieger, bevor die erste Ehrung erscheint. */
+export const EHRUNG_START_MS = 1000;
 
 /**
- * Ehrungen nach dem Podium (DECISIONS.md „Ehrungen nach dem Podium“): Die Awards erscheinen
- * nacheinander als Karten. Mit „Bewegung reduzieren“ stehen alle sofort da.
+ * Ehrungen unter dem Podium (DECISIONS.md „Rollen mit dem Podium, etwa fünf“): Die Rollen
+ * erscheinen nacheinander als schmale Karten, die Fläche scrollt mit. Mit „Bewegung
+ * reduzieren“ stehen alle sofort da.
  */
 export function Ehrungen({
   awards,
@@ -30,25 +33,35 @@ export function Ehrungen({
 }) {
   const { t } = useTranslation();
   const reduziert = useBewegungReduziert();
+  const zumEnde = useZumEnde();
   const [sichtbar, setSichtbar] = useState(reduziert ? awards.length : 0);
 
   useEffect(() => {
     if (sichtbar >= awards.length) return;
     const timer = setTimeout(
       () => setSichtbar((n) => n + 1),
-      sichtbar === 0 ? 300 : EHRUNG_ABSTAND_MS,
+      sichtbar === 0 ? EHRUNG_START_MS : EHRUNG_ABSTAND_MS,
     );
     return () => clearTimeout(timer);
   }, [sichtbar, awards.length]);
 
+  // Jede neue Ehrung soll man sehen, auch wenn sie unter dem Bildschirmrand landet.
+  useEffect(() => {
+    if (sichtbar === 0 || reduziert) return;
+    const timer = setTimeout(zumEnde, 80);
+    return () => clearTimeout(timer);
+  }, [sichtbar, reduziert, zumEnde]);
+
   return (
     <View style={styles.block} testID="ehrungen">
-      <BandBlock>
-        <Schrift art="titel" mittig accessibilityRole="header">
-          {t('ehrungen.titel')}
+      <Schrift art="ueberschrift" mittig accessibilityRole="header">
+        {t('ehrungen.titel')}
+      </Schrift>
+      {awards.length === 0 ? (
+        <Schrift gedaempft mittig>
+          {t('ehrungen.keine')}
         </Schrift>
-      </BandBlock>
-      {awards.length === 0 ? <Schrift gedaempft>{t('ehrungen.keine')}</Schrift> : null}
+      ) : null}
       {awards.slice(0, sichtbar).map((a) => {
         const s = spieler.find((x) => x.id === a.spieler);
         return (
@@ -94,22 +107,22 @@ function AwardKarte({
       accessible
       accessibilityLabel={`${t(`ehrungen.${award.typ}.name`)}: ${name}`}
     >
-      <Symbol size={32} weight={SYMBOL_GEWICHT} color={farben.akzent} />
+      <Symbol size={28} weight={SYMBOL_GEWICHT} color={farben.akzent} />
       <View style={styles.flex}>
-        <Schrift art="etikett" gedaempft>
+        <Schrift art="ueberschrift" numberOfLines={1}>
           {t(`ehrungen.${award.typ}.name`)}
         </Schrift>
-        <Schrift art="ueberschrift" numberOfLines={1}>
-          {name}
-        </Schrift>
         <Schrift art="klein" gedaempft>
-          {t(`ehrungen.${award.typ}.text`, {
-            count: award.wert,
-            anzahl: formatiereZahl(award.wert),
+          {t('ehrungen.wer', {
+            name,
+            text: t(`ehrungen.${award.typ}.text`, {
+              count: award.wert,
+              anzahl: formatiereZahl(award.wert),
+            }),
           })}
         </Schrift>
       </View>
-      <Avatar wahl={avatar} groesse={44} />
+      <Avatar wahl={avatar} groesse={40} />
     </Animated.View>
   );
 }
@@ -121,7 +134,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: abstand.m,
-    padding: abstand.m,
+    paddingVertical: abstand.s,
+    paddingHorizontal: abstand.m,
     borderWidth: 1,
     borderRadius: radius.klein,
   },

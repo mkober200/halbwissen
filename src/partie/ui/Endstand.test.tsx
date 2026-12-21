@@ -37,13 +37,13 @@ describe('Endstand mit Podium', () => {
     expect(onZumStart).toHaveBeenCalled();
   });
 
-  it('zeigt nach dem Podium auf Knopfdruck die Ehrungen nacheinander', async () => {
+  it('zeigt mit dem Podium darunter die Ehrungen nacheinander, ohne Knopf', async () => {
     jest.useFakeTimers();
     await render(<Endstand zustand={zustand} onRevanche={jest.fn()} onZumStart={jest.fn()} />);
-    expect(screen.queryByTestId('ehrungen-ansehen')).toBeNull();
+    expect(screen.queryByTestId('ehrungen')).toBeNull();
     await fireEvent.press(screen.getByTestId('podium'));
-    await fireEvent.press(screen.getByTestId('ehrungen-ansehen'));
     expect(screen.getByTestId('ehrungen')).toBeOnTheScreen();
+    expect(screen.queryByTestId('ehrung-luegenbaron')).toBeNull();
     for (let i = 0; i < 6; i += 1) {
       await act(async () => {
         jest.advanceTimersByTime(1000);
@@ -53,8 +53,7 @@ describe('Endstand mit Podium', () => {
     expect(screen.getByTestId('ehrung-lexikon')).toHaveTextContent(/Ana/);
     expect(screen.getByTestId('ehrung-pechvogel')).toHaveTextContent(/Fiona.*250 Chips/);
     expect(screen.queryByTestId('ehrung-zocker')).toBeNull();
-    await fireEvent.press(screen.getByTestId('ehrungen-zurueck'));
-    expect(screen.queryByTestId('ehrungen')).toBeNull();
+    expect(screen.getByTestId('revanche')).toBeOnTheScreen();
     jest.useRealTimers();
   });
 });

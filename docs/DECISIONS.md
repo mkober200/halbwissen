@@ -2102,3 +2102,14 @@ Format pro Eintrag:
     - 1. Die App teilt euch in Paare, bei ungerader Zahl gibt es eine Dreiergruppe. Jede Gruppe hat einen Topf: 100 Chips pro Kopf. 2. Alle verhandeln 45 Sekunden laut. Dann fordert jeder verdeckt, wie viel er aus dem Topf will. 3. Passt alles in den Topf, bekommt jeder seine Forderung. Sonst bekommt die ganze Gruppe nichts. Zwei Runden mit neuen Gruppen.
     - Chips: Die eigene Forderung, wenn die Gruppe zusammen nicht mehr als den Topf fordert. Sonst nichts.
 - **Begründung:** Wunsch des Nutzers am 21.12.2026 („mach bei halbe halbe jeder 100“).
+
+## 2026-12-21 · Rollen mit dem Podium, etwa fünf
+
+- **Betrifft:** Endstand, Ehrungen (DECISIONS „Nur noch 5 Awards“, „Ehrungen nach dem Podium“), Anleitung
+- **Entscheidung:**
+  - Die Ehrungen kommen nicht mehr erst per Knopf „Ehrungen ansehen“. Sobald das Podium steht und der Sieger genannt ist, erscheinen sie darunter von selbst, eine nach der anderen (erste nach 1 Sekunde, dann alle 0,9 Sekunden). Die Fläche scrollt mit, damit man jede neue Rolle sieht. Darunter stehen „Revanche“ und „Zum Start“.
+  - Jede Rolle ist eine schmale Karte: Symbol, Name der Rolle, darunter „Name: was er geschafft hat“, rechts die Figur.
+  - Es gibt sieben Rollen in fester Reihenfolge: Lügenbaron, Wandelndes Lexikon, Schnellster Daumen, Zocker des Abends, Pechvogel, neu Abräumer (größter Chipgewinn in einer einzelnen Runde) und neu Menschenkenner (meiste richtige Tipps auf Mitspieler in „Wer von uns …?“, „Glaubst du mir?“ und „Kennst du mich?“). Gezeigt werden höchstens fünf.
+  - Vergabe: Erst bekommt jeder höchstens eine Rolle, in der Reihenfolge oben. Sind danach weniger als fünf vergeben (wenige Spieler oder ein Spiel kam nicht vor), geht jede übrige Rolle an den Besten unter denen mit nur einer Rolle, danach mit zwei und so weiter. So verteilen sich die Rollen möglichst breit. Eine Rolle gibt es nur, wenn der Wert über 0 liegt. Gleichstand wie bisher: höherer Chipstand, dann besserer Platz.
+  - Anleitung „Sieg und Siegerehrung“ entsprechend angepasst.
+- **Begründung:** Wunsch des Nutzers am 21.12.2026 („änder bei der siegerehrung, dass man nicht erst am Ende die Rollen sieht, und mach vielleicht insgesamt so 5 Rollen“), Zeitpunkt per Auswahl „Mit dem Podium, darunter“. Abräumer und Menschenkenner sind selbst gewählt, damit fast immer fünf Rollen zusammenkommen (in 100 simulierten Bot-Partien 90-mal genau fünf).
