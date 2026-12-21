@@ -2467,3 +2467,15 @@ Format pro Eintrag:
     - 1. Die App teilt euch in Paare, bei ungerader Zahl gibt es eine Dreiergruppe. Jede Gruppe hat einen Topf: 100 Chips pro Kopf. 2. Alle verhandeln 45 Sekunden laut. Dann legt jeder verdeckt eine Karte ab: Teilen oder Nehmen. 3. Die Karten werden umgedreht. Drei Runden mit neuen Gruppen.
     - Chips: Alle teilen: jeder 100. Nimmt genau einer: Er bekommt den ganzen Topf, die anderen nichts. Nehmen mehrere: Keiner bekommt etwas.
 - **Begründung:** Der Nutzer meldete am 21.12.2026, dass jemand 110 gefordert und nur 100 bekommen hat. Ursache war kein Rechenfehler, sondern die Obergrenze von 300: Wer zweimal fair 100 geteilt hatte, bekam in Runde 3 höchstens noch 100, ohne dass die App es sagte. Daraufhin wollte er das Spiel nach dem bekannten Teilen-oder-Nehmen-Prinzip („mach das so wie take or steal“) und wählte „So bauen, Grenze weg“, weil das Nehmen der Reiz des Spiels ist.
+
+## 2026-12-21 · Lobby: Joker-Ziehen und Walze gleichzeitig, der Host schaltet weiter
+
+- **Betrifft:** Lobby, DECISIONS „Lobby: Der Host führt“, „Lobby: Joker erst nach Freigabe durch den Host“, „Lobby: Ich bin bereit vor jeder Runde“, „Auslosung als Walze“
+- **Entscheidung:**
+  - Vor jeder Spielkarte gibt es in der Lobby einen Vorspann, der im Zustand des Hosts steht (`vorspann`: `joker`, `walze`, `karte`). Dadurch sehen alle Handys zur selben Zeit dasselbe, und nur der Host schaltet weiter (Aktionen `auslosen` und `gelost`, nur vom Host erlaubt).
+  - **Joker ziehen** (nur, wenn jemand noch ziehen muss, also zu Beginn): Nach der Freigabe durch den Host zieht jeder auf seinem Handy. Nach dem Aufdecken bleibt jeder bei seiner Karte; darunter steht, wer noch nicht gezogen hat, bei Mitspielern „Warten auf Host“, beim Host der Knopf „Spiel auslosen“. Wer bis dahin nicht gezogen hat (Handy weg), bekommt die erste Karte. Zuschauer sehen „Alle ziehen gerade ihren Joker.“ mit derselben Liste.
+  - **Walze:** Läuft bei allen gleichzeitig mit denselben Kacheln und bleibt auf dem gelosten Spiel stehen. Nur der Host kann überspringen (Tippen); bei ihm steht „Du bestimmst, wann es weitergeht. Tippen überspringt.“ Ist die Walze beim Host durch (nach dem kurzen Halten), schaltet sein Handy von selbst zur Spielkarte. Die Mitspieler bleiben beim Ergebnis stehen, bis der Host schaltet. Vor dem Finale gibt es keine Walze.
+  - **Spielkarte:** wie bisher mit „Ich bin bereit“. „Bereit“ wird vor der Spielkarte abgelehnt.
+  - Zwischenstand (Trommelwirbel), Podium, Ehrungen und Chipturm brauchten nichts Neues: Sie starten überall mit dem Wechsel der Phase, die der Host schickt, und der Host schaltet den Zwischenstand von selbst weiter.
+  - Ein-Handy-Modus bleibt unverändert (Nutzer, Karte 21.12.2026: „Alle Handys in der Lobby“).
+- **Begründung:** Wunsch des Nutzers (21.12.2026): „mach das auch, dass Animationen wie die Walze oder die Auswahl der Joker synchron bei allen ist und der Host das bei Lobby bestimmen kann.“ Bisher lief die Walze auf jedem Handy für sich, sobald der Spieler selbst gezogen hatte, und wer schnell war, sah die Spielkarte, während andere noch zogen.

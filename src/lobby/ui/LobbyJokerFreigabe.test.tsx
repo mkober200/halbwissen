@@ -125,27 +125,75 @@ describe('Lobby: Joker erst nach Freigabe durch den Host', () => {
     expect(senden).toHaveBeenCalledWith({ typ: 'jokerVorgestellt' });
   });
 
-  it('lässt Joker erst einsetzen, wenn alle gezogen haben', async () => {
+  it('hält jeden nach dem Ziehen bei seiner Karte, bis der Host die Walze startet', async () => {
     const p = await partie('gast');
     p.tu({ typ: 'jokerVorgestellt' });
     await p.neuerStand();
     await fireEvent.press(screen.getByTestId('joker-verdeckt-2'));
     await p.neuerStand(2_000);
-    await fireEvent.press(screen.getByTestId('joker-weiter'));
-    // Auslosung läuft aus, dann die Spielkarte.
-    await p.neuerStand(6_000);
-    expect(screen.getByTestId('spielkarte-los')).toBeOnTheScreen();
-    expect(screen.queryByTestId('joker-einsetzen')).toBeNull();
-    expect(screen.getByTestId('joker-gesperrt')).toHaveTextContent(
-      /geht, sobald alle gezogen haben/,
-    );
-    expect(screen.getByTestId('lobby-joker-offen')).toBeOnTheScreen();
+    // Kein „Weiter“: Es geht erst weiter, wenn der Host auslost.
+    expect(screen.queryByTestId('joker-weiter')).toBeNull();
+    expect(screen.getByTestId('lobby-joker-wartet')).toHaveTextContent('Warten auf Host');
+    expect(screen.getByTestId('lobby-joker-offen')).toHaveTextContent(/Noch nicht gezogen/);
+    await p.neuerStand(20_000);
+    expect(screen.getByTestId('joker-ziehen')).toBeOnTheScreen();
 
     for (const id of p.andere) p.tu({ typ: 'jokerZiehen', spieler: id, index: 0 });
     await p.neuerStand();
+    expect(screen.getByTestId('lobby-joker-offen')).toHaveTextContent('Alle haben gezogen.');
+
+    // Der Host lost aus: Bei allen läuft die Walze, Mitspieler können nicht überspringen.
+    p.tu({ typ: 'auslosen' });
+    await p.neuerStand();
+    expect(screen.getByTestId('auslosung')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByTestId('auslosung'));
+    await p.neuerStand(10_000);
+    expect(screen.getByTestId('auslosung')).toBeOnTheScreen();
+    expect(screen.queryByTestId('spielkarte-los')).toBeNull();
+
+    // Der Host schaltet zur Spielkarte: Alle haben einen Joker, nichts ist gesperrt.
+    p.tu({ typ: 'gelost' });
+    await p.neuerStand();
+    expect(screen.getByTestId('spielkarte-los')).toBeOnTheScreen();
     expect(screen.queryByTestId('lobby-joker-offen')).toBeNull();
-    // Ob der eigene Joker in diesem Spiel geht, hängt am Spiel; die Sperre „alle“ ist weg.
     expect(screen.queryByText(/geht, sobald alle gezogen haben/)).toBeNull();
     expect(p.abgelehnt).toEqual([]);
+  });
+
+  it('gibt dem Host „Spiel auslosen“ und lässt nur ihn die Walze überspringen', async () => {
+    const p = await partie('host');
+    await fireEvent.press(screen.getByTestId('joker-verstanden'));
+    await p.neuerStand();
+    await fireEvent.press(screen.getByTestId('joker-verdeckt-0'));
+    await p.neuerStand(2_000);
+    expect(screen.getByTestId('lobby-auslosen')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByTestId('lobby-auslosen'));
+    expect(senden).toHaveBeenCalledWith({ typ: 'auslosen' });
+    // Säumige bekamen die erste Karte, damit niemand aufhält.
+    expect(p.zustand().vorspann).toBe('walze');
+    expect(Object.keys(p.zustand().joker.karten)).toHaveLength(p.zustand().spieler.length);
+    await p.neuerStand();
+    expect(screen.getByTestId('auslosung')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByTestId('auslosung'));
+    expect(senden).toHaveBeenCalledWith({ typ: 'gelost' });
+    expect(p.zustand().vorspann).toBe('karte');
+    await p.neuerStand();
+    expect(screen.getByTestId('spielkarte-los')).toBeOnTheScreen();
+    expect(p.abgelehnt).toEqual([]);
+  });
+
+  it('schaltet beim Host nach dem Lauf der Walze von selbst zur Spielkarte', async () => {
+    const p = await partie('host');
+    await fireEvent.press(screen.getByTestId('joker-verstanden'));
+    await p.neuerStand();
+    await fireEvent.press(screen.getByTestId('joker-verdeckt-0'));
+    await p.neuerStand();
+    await fireEvent.press(screen.getByTestId('lobby-auslosen'));
+    await p.neuerStand();
+    expect(screen.getByTestId('auslosung')).toBeOnTheScreen();
+    await p.neuerStand(6_000);
+    expect(senden).toHaveBeenCalledWith({ typ: 'gelost' });
+    await p.neuerStand();
+    expect(screen.getByTestId('spielkarte-los')).toBeOnTheScreen();
   });
 });

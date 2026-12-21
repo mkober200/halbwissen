@@ -122,6 +122,7 @@ export class ProbeSpieler {
     }
     if (
       partie.phase === 'spielkarte' &&
+      (partie.vorspann ?? 'karte') === 'karte' &&
       partie.spieler.some((s) => s.id === ich) &&
       !(partie.bereit ?? []).includes(ich)
     ) {
@@ -294,6 +295,23 @@ export class ProbeSpieler {
           schluessel: `${stelle}-joker`,
           nachMs: 8_000,
           tun: () => this.sende({ typ: 'jokerVorgestellt' }),
+        };
+      }
+      // Vorspann (DECISIONS.md „Lobby: Joker-Ziehen und Walze gleichzeitig“): Der Host schaltet
+      // nach dem Ziehen zur Walze und nach der Walze zur Spielkarte.
+      if (partie.vorspann === 'joker') {
+        if (partie.jokerOffen.length > 0) return null;
+        return {
+          schluessel: `${stelle}-auslosen`,
+          nachMs: 3_000,
+          tun: () => this.sende({ typ: 'auslosen' }),
+        };
+      }
+      if (partie.vorspann === 'walze') {
+        return {
+          schluessel: `${stelle}-gelost`,
+          nachMs: 5_000,
+          tun: () => this.sende({ typ: 'gelost' }),
         };
       }
       if (partie.jokerOffen.length > 0) return null;

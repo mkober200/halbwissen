@@ -3,7 +3,7 @@
  * Karten verdeckt. Er tippt eine an, sie dreht sich um und zeigt seinen Joker. Danach drehen
  * sich die anderen drei leiser um, damit man sieht, was man hätte haben können.
  */
-import { useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { type LayoutChangeEvent, StyleSheet, View } from 'react-native';
 import Animated, {
@@ -48,9 +48,22 @@ type Props = {
   /** Nach dem Aufdecken: weiter zum nächsten Spieler oder zur ersten Runde. */
   weiterTitel: string;
   onWeiter: () => void;
+  /**
+   * Lobby: statt des Weiter-Knopfs nach dem Aufdecken, z. B. „Warten auf Host“ oder beim Host
+   * „Spiel auslosen“ (DECISIONS.md „Lobby: Joker-Ziehen und Walze gleichzeitig“).
+   */
+  fuss?: ReactNode;
 };
 
-export function JokerZiehen({ spieler, hand, gezogen, onZiehen, weiterTitel, onWeiter }: Props) {
+export function JokerZiehen({
+  spieler,
+  hand,
+  gezogen,
+  onZiehen,
+  weiterTitel,
+  onWeiter,
+  fuss,
+}: Props) {
   const { t } = useTranslation();
   const kurz = useKurzerBildschirm();
   const { farben } = useTheme();
@@ -118,7 +131,13 @@ export function JokerZiehen({ spieler, hand, gezogen, onZiehen, weiterTitel, onW
           </View>
         ) : null}
       </View>
-      {typ ? <Knopf titel={weiterTitel} onPress={onWeiter} testID="joker-weiter" /> : null}
+      {typ ? (
+        fuss !== undefined ? (
+          fuss
+        ) : (
+          <Knopf titel={weiterTitel} onPress={onWeiter} testID="joker-weiter" />
+        )
+      ) : null}
     </View>
   );
 }

@@ -30,6 +30,7 @@ beforeAll(async () => {
     s.partie?.phase === 'spielkarte' &&
     s.partie.rundeIndex > 0 &&
     !s.privat?.joker.ziehen &&
+    (s.partie.vorspann ?? 'karte') === 'karte' &&
     s.partie.jokerOffen.length === 0;
   hostSicht = (await sammleSichten('host', 11)).find(karte)!;
   gastSicht = (await sammleSichten('gast', 3)).find(karte)!;

@@ -20,7 +20,7 @@ const spieler: NeuerSpieler[] = ['Ana', 'Ben', 'Cem', 'Dan'].map((name, i) => ({
 }));
 
 function partie(modus: Modus = 'lobby'): PartieZustand {
-  return ok(
+  const neu = ok(
     neuePartie({
       modus,
       laenge: 'kurz',
@@ -31,6 +31,8 @@ function partie(modus: Modus = 'lobby'): PartieZustand {
       joker: false,
     }),
   );
+  // In der Lobby läuft erst die Walze; der Host schaltet zur Spielkarte.
+  return modus === 'lobby' ? ok(reducePartie(neu, { typ: 'gelost' })) : neu;
 }
 
 const tu = (z: PartieZustand, ...aktionen: PartieAktion[]) =>

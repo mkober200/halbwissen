@@ -110,13 +110,25 @@ export type PartieZustand = {
    * Runde (DECISIONS.md „Lobby: Ich bin bereit vor jeder Runde“). Fehlt = niemand.
    */
   bereit?: SpielerId[];
+  /**
+   * Lobby: Was vor der Spielkarte auf allen Handys gleichzeitig läuft (DECISIONS.md „Lobby:
+   * Joker-Ziehen und Walze gleichzeitig, der Host schaltet weiter“): erst Joker ziehen, dann die
+   * Auslosungs-Walze, dann die Spielkarte. Der Host schaltet weiter. Fehlt = Spielkarte.
+   */
+  vorspann?: Vorspann;
 };
+
+export type Vorspann = 'joker' | 'walze' | 'karte';
 
 export type PartieAktion =
   /** Von der Spielkarte ins Spiel („Los geht's“ oder Banner abgelaufen). */
   | { typ: 'losGehts' }
   /** Lobby: Ein Spieler hat die Spielkarte gelesen und ist bereit. */
   | { typ: 'bereit'; spieler: SpielerId }
+  /** Lobby, Host: Nach dem Joker-Ziehen startet die Walze auf allen Handys. */
+  | { typ: 'auslosen' }
+  /** Lobby, Host: Die Walze ist durch (oder übersprungen); alle sehen die Spielkarte. */
+  | { typ: 'gelost' }
   /** Joker einsetzen, im Joker-Fenster auf der Spielkarte (SPEC 8). */
   | { typ: 'joker'; spieler: SpielerId; ziel?: SpielerId }
   /** Die Erklärung der Joker zu Beginn wurde gezeigt (DECISIONS.md „Joker“). */
@@ -258,7 +270,7 @@ export function neuePartie(e: PartieEinrichtung): Ergebnis<PartieZustand> {
     name: s.name.trim(),
     chips: e.startchips ?? STARTCHIPS,
   }));
-  return erfolg({
+  const start: PartieZustand = {
     version: 1,
     modus: e.modus,
     laenge: e.laenge,
@@ -287,7 +299,8 @@ export function neuePartie(e: PartieEinrichtung): Ergebnis<PartieZustand> {
     reserve,
     tempo: e.tempo ?? 1,
     wortfilter: e.wortfilter ?? false,
-  });
+  };
+  return erfolg({ ...start, vorspann: vorspannFuer(start) });
 }
 
 /** Der größte Inhaltsbedarf eines Spiels über alle erlaubten Spielerzahlen. */
@@ -621,6 +634,20 @@ function losGehts(z: PartieZustand): PartieZustand {
   return starteRunde({ ...z, joker });
 }
 
+/**
+ * Lobby: Womit eine neue Spielkarte beginnt. Wer noch einen Joker ziehen muss, zieht ihn zuerst;
+ * vor dem Finale gibt es keine Walze.
+ */
+export function vorspannFuer(z: PartieZustand): Vorspann | undefined {
+  if (z.modus !== 'lobby') return undefined;
+  const joker = nochZiehen(
+    z.joker,
+    z.spieler.map((s) => s.id),
+  );
+  if (joker.length > 0) return 'joker';
+  return z.plan[z.rundeIndex]?.id === 'finale' ? 'karte' : 'walze';
+}
+
 /** Lobby: Wer auf der Spielkarte noch nicht „Ich bin bereit“ getippt hat. */
 export function nochNichtBereit(z: Pick<PartieZustand, 'spieler' | 'bereit'>): SpielerId[] {
   const bereit = z.bereit ?? [];
@@ -649,9 +676,33 @@ export function reducePartie(z: PartieZustand, aktion: PartieAktion): Ergebnis<P
       if (z.modus !== 'lobby') return fehler('nur-lobby');
       if (z.phase !== 'spielkarte') return fehler('falsche-phase');
       if (!z.spieler.some((s) => s.id === aktion.spieler)) return fehler('unbekannter-spieler');
+      // Bereit geht erst auf der Spielkarte, nicht während Joker-Ziehen oder Walze.
+      if (z.vorspann !== undefined && z.vorspann !== 'karte') return fehler('noch-vorspann');
       const bereit = z.bereit ?? [];
       if (bereit.includes(aktion.spieler)) return erfolg(z);
       return erfolg(startWennAlleBereit({ ...z, bereit: [...bereit, aktion.spieler] }));
+    }
+
+    case 'auslosen': {
+      if (z.modus !== 'lobby') return fehler('nur-lobby');
+      if (z.phase !== 'spielkarte') return fehler('falsche-phase');
+      if (z.vorspann !== 'joker') return erfolg(z);
+      // Wer noch nicht gezogen hat (Handy weg), bekommt die erste Karte, wie bei „Los geht's“.
+      let joker = { ...z.joker, vorgestellt: true };
+      for (const id of nochZiehen(
+        joker,
+        z.spieler.map((s) => s.id),
+      ))
+        joker = ziehe(joker, id, 0);
+      const vorspann: Vorspann = z.plan[z.rundeIndex]?.id === 'finale' ? 'karte' : 'walze';
+      return erfolg({ ...z, joker, vorspann });
+    }
+
+    case 'gelost': {
+      if (z.modus !== 'lobby') return fehler('nur-lobby');
+      if (z.phase !== 'spielkarte') return fehler('falsche-phase');
+      if (z.vorspann !== 'walze') return erfolg(z);
+      return erfolg({ ...z, vorspann: 'karte' });
     }
 
     case 'joker':
@@ -702,7 +753,8 @@ export function reducePartie(z: PartieZustand, aktion: PartieAktion): Ergebnis<P
         joker: { ...z.joker, runde: [] },
       };
       if (naechste >= z.plan.length) return erfolg(endeNachFinale(neu));
-      return erfolg({ ...neu, phase: 'spielkarte', bereit: [] });
+      const karte: PartieZustand = { ...neu, phase: 'spielkarte', bereit: [] };
+      return erfolg({ ...karte, vorspann: vorspannFuer(karte) });
     }
 
     case 'stechen': {

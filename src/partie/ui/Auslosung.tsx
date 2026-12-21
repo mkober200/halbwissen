@@ -93,6 +93,7 @@ export function Auslosung({
   runde,
   aus,
   fest = false,
+  hinweis,
   onFertig,
 }: {
   ziel: SpielId;
@@ -104,6 +105,8 @@ export function Auslosung({
    * und der Host bestimmt, wann es weitergeht.
    */
   fest?: boolean;
+  /** Text unter der Walze statt „Tippen überspringt“ (Lobby, Host). */
+  hinweis?: string;
   onFertig: () => void;
 }) {
   const { t } = useTranslation();
@@ -189,7 +192,7 @@ export function Auslosung({
         </View>
       </View>
       <Schrift art="klein" gedaempft style={styles.mittig}>
-        {steht ? t(karte.prinzip) : fest ? ' ' : t('auslosung.ueberspringen')}
+        {steht ? t(karte.prinzip) : fest ? ' ' : (hinweis ?? t('auslosung.ueberspringen'))}
       </Schrift>
     </Taste>
   );

@@ -393,10 +393,11 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
 type TeilProps = { sicht: LobbySicht; zustand: PartieZustand };
 
 /**
- * Anfang einer Runde auf dem eigenen Handy: Wer noch keinen Joker hat, zieht ihn jetzt. Dann die
- * Auslosung und die Spielkarte mit dem eigenen Joker. Der Host führt (DECISIONS.md „Lobby: Der
- * Host führt“): Nur er kann die Walze überspringen und mit „Los geht’s“ starten (SPEC 10.2);
- * bei allen anderen steht dort, auf wen sie warten.
+ * Anfang einer Runde auf dem eigenen Handy (DECISIONS.md „Lobby: Joker-Ziehen und Walze
+ * gleichzeitig, der Host schaltet weiter“): Der Vorspann steht im Zustand des Hosts, deshalb
+ * sehen alle Handys zur selben Zeit dasselbe. Erst ziehen alle ihren Joker (nur der Host kann
+ * „Spiel auslosen“), dann läuft die Walze überall gleich (nur der Host kann überspringen), dann
+ * die Spielkarte mit „Ich bin bereit“.
  */
 function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: () => void }) {
   const { t } = useTranslation();
@@ -404,9 +405,14 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
   const partie = sicht.partie!;
   const plan = partie.plan[partie.rundeIndex]!;
   const [erklaert, setErklaert] = useState(false);
-  const [zeigeKarte, setZeigeKarte] = useState(false);
-  const [gelost, setGelost] = useState(plan.id === 'finale');
   const selbst = spielerMitId(partie.spieler, ich);
+  const vorspann = partie.vorspann ?? 'karte';
+
+  // Sobald die Spielkarte da ist, zeigt das Band die Farbe der Säule.
+  useEffect(() => {
+    if (vorspann === 'karte') onGelost();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [vorspann]);
 
   // Der Host gibt das Ziehen frei (DECISIONS.md „Lobby: Joker erst nach Freigabe durch den
   // Host“): Er liest die Erklärung und tippt „Joker ziehen“. Bis dahin sehen die anderen dieselbe
@@ -415,49 +421,82 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
   const freigegeben = partie.joker.vorgestellt;
   const hostMussZiehen = !!privat?.joker.ziehen;
   useEffect(() => {
-    if (istHost && partie.joker.an && !freigegeben && !hostMussZiehen)
+    if (istHost && vorspann === 'joker' && !freigegeben && !hostMussZiehen)
       sendeLobby({ typ: 'jokerVorgestellt' });
-  }, [istHost, partie.joker.an, freigegeben, hostMussZiehen]);
+  }, [istHost, vorspann, freigegeben, hostMussZiehen]);
 
-  if (partie.joker.an && privat?.joker.ziehen && (istHost ? !erklaert : !freigegeben)) {
+  if (vorspann === 'joker') {
+    const offen = partie.jokerOffen.map((id) => spielerMitId(partie.spieler, id).name);
+    if (privat?.joker.ziehen && (istHost ? !erklaert : !freigegeben)) {
+      return (
+        <JokerErklaerung
+          onVerstanden={() => {
+            setErklaert(true);
+            if (istHost && !freigegeben) sendeLobby({ typ: 'jokerVorgestellt' });
+          }}
+          wartetText={istHost ? undefined : t('lobby.wartenAufHost')}
+        />
+      );
+    }
+    // Nach dem Aufdecken bleibt jeder bei seiner Karte, bis der Host die Walze startet.
+    const fuss = (
+      <View style={styles.leiste}>
+        <Schrift art="klein" gedaempft mittig testID="lobby-joker-offen">
+          {offen.length > 0
+            ? t('lobby.jokerOffen', { namen: offen.join(', ') })
+            : t('lobby.jokerAlleGezogen')}
+        </Schrift>
+        {istHost ? (
+          <Knopf
+            titel={t('lobby.auslosen')}
+            onPress={() => sendeLobby({ typ: 'auslosen' })}
+            testID="lobby-auslosen"
+          />
+        ) : (
+          <Schrift gedaempft mittig accessibilityLiveRegion="polite" testID="lobby-joker-wartet">
+            {t('lobby.wartenAufHost')}
+          </Schrift>
+        )}
+      </View>
+    );
+    if (privat && (privat.joker.ziehen || privat.joker.karte)) {
+      const karte = privat.joker.karte;
+      // Vor dem Ziehen liegen die Karten verdeckt: Was darunter ist, weiß nur der Host.
+      const hand = privat.joker.hand ?? JOKER_TYPEN;
+      return (
+        <JokerZiehen
+          spieler={selbst}
+          hand={hand}
+          gezogen={karte && privat.joker.hand ? hand.indexOf(karte.typ) : null}
+          onZiehen={(index) => sendeLobby({ typ: 'jokerZiehen', spieler: ich, index })}
+          weiterTitel={t('partie.weiter')}
+          onWeiter={() => {}}
+          fuss={fuss}
+        />
+      );
+    }
+    // Zuschauer und Spieler ohne Karten: wer noch zieht.
     return (
-      <JokerErklaerung
-        onVerstanden={() => {
-          setErklaert(true);
-          if (istHost && !freigegeben) sendeLobby({ typ: 'jokerVorgestellt' });
-        }}
-        wartetText={istHost ? undefined : t('lobby.wartenAufHost')}
-      />
+      <View style={styles.wartend}>
+        <Schrift art="ueberschrift" mittig accessibilityRole="header">
+          {t('lobby.jokerZiehenAlle')}
+        </Schrift>
+        {fuss}
+      </View>
     );
   }
-  if (privat && (privat.joker.ziehen || zeigeKarte)) {
-    const karte = privat.joker.karte;
-    // Vor dem Ziehen liegen die Karten verdeckt: Was darunter ist, weiß nur der Host.
-    const hand = privat.joker.hand ?? JOKER_TYPEN;
-    return (
-      <JokerZiehen
-        spieler={selbst}
-        hand={hand}
-        gezogen={karte && privat.joker.hand ? hand.indexOf(karte.typ) : null}
-        onZiehen={(index) => {
-          setZeigeKarte(true);
-          sendeLobby({ typ: 'jokerZiehen', spieler: ich, index });
-        }}
-        weiterTitel={t('partie.weiter')}
-        onWeiter={() => setZeigeKarte(false)}
-      />
-    );
-  }
-  if (!gelost && plan.id !== 'finale') {
+
+  if (vorspann === 'walze' && plan.id !== 'finale') {
     return (
       <Auslosung
+        key={partie.rundeIndex}
         ziel={plan.id}
         runde={partie.rundeIndex}
         aus={LOBBY_SPIELE}
         fest={!istHost}
+        hinweis={istHost ? t('lobby.walzeHost') : undefined}
         onFertig={() => {
-          setGelost(true);
-          onGelost();
+          if (istHost) sendeLobby({ typ: 'gelost' });
         }}
       />
     );
@@ -809,5 +848,6 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   leiste: { gap: abstand.s },
+  wartend: { flex: 1, justifyContent: 'center', gap: abstand.l },
   bereitStand: { alignItems: 'center', gap: abstand.xs },
 });
