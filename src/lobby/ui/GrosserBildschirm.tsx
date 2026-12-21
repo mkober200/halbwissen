@@ -347,9 +347,18 @@ function Links({ sicht, onVerlassen, onFernseher }: Props & { onFernseher: () =>
           ]}
           testID="gross-links"
         >
-          <Schrift art={partie ? 'ueberschrift' : 'titel'} accessibilityRole="header">
-            {t('gross.logo')}
-          </Schrift>
+          {/* Musik (und in der Partie das Fernseher-Symbol) oben rechts in der Ecke. */}
+          <View style={styles.kopfZeile}>
+            <Schrift
+              art={partie ? 'ueberschrift' : 'titel'}
+              accessibilityRole="header"
+              style={styles.flex}
+            >
+              {t('gross.logo')}
+            </Schrift>
+            {partie ? <FernseherKnopf onPress={onFernseher} /> : null}
+            <MusikKnopf testID="gross-musik" />
+          </View>
           <View style={styles.block}>
             <Schrift art="etikett">{t('lobby.raumCode')}</Schrift>
             <Code code={raum.code} gross={!partie} />
@@ -421,7 +430,7 @@ function Links({ sicht, onVerlassen, onFernseher }: Props & { onFernseher: () =>
               </View>
             ) : (
               <View style={styles.block}>
-                {/* Im Warteraum, wo eingerichtet wird, beschriftet; in der Partie nur das Symbol. */}
+                {/* Im Warteraum, wo eingerichtet wird, beschriftet; in der Partie oben als Symbol. */}
                 {partie ? null : (
                   <Knopf
                     titel={t('gross.fernseher')}
@@ -432,19 +441,14 @@ function Links({ sicht, onVerlassen, onFernseher }: Props & { onFernseher: () =>
                     testID="gross-fernseher-gross"
                   />
                 )}
-                <View style={styles.knoepfe}>
-                  <MusikKnopf testID="gross-musik" />
-                  {partie ? <FernseherKnopf onPress={onFernseher} /> : null}
-                  <View style={styles.flex}>
-                    <Knopf
-                      titel={t('gross.beenden')}
-                      art="zweit"
-                      kompakt
-                      onPress={() => setFrage(true)}
-                      testID="gross-beenden"
-                    />
-                  </View>
-                </View>
+                <Knopf
+                  titel={t('gross.beenden')}
+                  symbol={symbol.verlassen}
+                  art="zweit"
+                  kompakt
+                  onPress={() => setFrage(true)}
+                  testID="gross-beenden"
+                />
               </View>
             )}
           </View>
@@ -686,6 +690,7 @@ const styles = StyleSheet.create({
   },
   zeileEng: { minHeight: 44 },
   kreis: { borderWidth: 3, borderRadius: 99, marginHorizontal: 3 },
+  kopfZeile: { flexDirection: 'row', alignItems: 'center', gap: abstand.xs },
   symbolKnopf: {
     width: TIPPFLAECHE_MIN,
     height: TIPPFLAECHE_MIN,

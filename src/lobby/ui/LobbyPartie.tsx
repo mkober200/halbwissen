@@ -102,14 +102,16 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
 
   const partie = sicht.partie;
   const phase = partie?.phase;
+  // Zuschauer können jederzeit gehen, auch während Podium und Ehrungen (Wunsch des Nutzers).
+  const zuschauer = !sicht.istHost && !partie?.spieler.some((s) => s.id === sicht.ich);
   // Android-Zurück öffnet das Menü, statt die Partie zu verlassen (DECISIONS.md).
   useEffect(() => {
     const abo = BackHandler.addEventListener('hardwareBackPress', () => {
-      if (phase !== 'endstand') setMenue(true);
+      if (zuschauer || phase !== 'endstand') setMenue(true);
       return true;
     });
     return () => abo.remove();
-  }, [phase]);
+  }, [phase, zuschauer]);
 
   // Joker dieser Runde für die Chip-Anzeigen (SPEC 8).
   const jokerRunde = partie?.joker.runde;
@@ -129,6 +131,7 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
   const selbst = partie.spieler.find((s) => s.id === ich);
   const Hilfe = symbol.hilfe;
   const Menue = symbol.menue;
+  const Verlassen = symbol.verlassen;
   const titel =
     partie.phase === 'stechen'
       ? t('stechen.titel')
@@ -227,7 +230,19 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
                   </View>
                 </Taste>
               ) : null}
-              {!gross && partie.phase !== 'endstand' ? (
+              {!gross && zuschauer ? (
+                <Taste
+                  accessibilityRole="button"
+                  accessibilityLabel={t('lobby.verlassen')}
+                  onPress={() => setMenue(true)}
+                  style={styles.symbolKnopf}
+                  testID="lobby-zuschauer-verlassen"
+                >
+                  <View style={[styles.kreis, { backgroundColor: band.kante }]}>
+                    <Verlassen size={24} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
+                  </View>
+                </Taste>
+              ) : !gross && partie.phase !== 'endstand' ? (
                 <Taste
                   accessibilityRole="button"
                   accessibilityLabel={t('partie.menue')}
@@ -305,7 +320,7 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
           />
         ) : (
           <Dialog
-            sichtbar={menue && partie.phase !== 'endstand'}
+            sichtbar={menue && (zuschauer || partie.phase !== 'endstand')}
             titel={t('lobby.verlassenFrage')}
             text={t('lobby.verlassenText')}
             haupt={{

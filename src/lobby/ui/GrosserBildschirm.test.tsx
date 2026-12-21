@@ -166,6 +166,8 @@ describe('Großer Bildschirm: Knopf „Auf Fernseher zeigen“ (DECISIONS.md)', 
     const sicht = (await sammleSichten('zuschauer', 5)).find((s) => s.partie?.phase === 'spiel')!;
     await render(<GrosserBildschirm sicht={sicht} onVerlassen={jest.fn()} />);
     expect(screen.queryByTestId('gross-fernseher-gross')).toBeNull();
+    expect(screen.getByTestId('gross-musik')).toBeOnTheScreen();
+    expect(screen.getByTestId('gross-beenden')).toBeOnTheScreen();
     await fireEvent.press(screen.getByTestId('gross-fernseher'));
     expect(screen.getByTestId('gross-fernseher-hilfe')).toBeOnTheScreen();
     await fireEvent.press(screen.getByTestId('gross-fernseher-verstanden'));

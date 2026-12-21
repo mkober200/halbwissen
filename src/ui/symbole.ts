@@ -79,6 +79,9 @@ const { AirplayIcon } = require('phosphor-react-native/src/icons/Airplay') as {
 const { ScreencastIcon } = require('phosphor-react-native/src/icons/Screencast') as {
   ScreencastIcon: Icon;
 };
+const { SignOutIcon } = require('phosphor-react-native/src/icons/SignOut') as {
+  SignOutIcon: Icon;
+};
 const { QuestionIcon } = require('phosphor-react-native/src/icons/Question') as {
   QuestionIcon: Icon;
 };
@@ -286,6 +289,7 @@ export const symbol = {
   hinzufuegen: UserPlusIcon,
   pause: PauseIcon,
   beenden: FlagIcon,
+  verlassen: SignOutIcon,
   revanche: ArrowCounterClockwiseIcon,
   zumStart: HouseIcon,
   krone: CrownIcon,

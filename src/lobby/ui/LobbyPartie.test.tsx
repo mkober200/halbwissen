@@ -91,8 +91,35 @@ describe('Partie auf dem eigenen Handy', () => {
       expect(screen.getByTestId('lobby-zuschauer-schild')).toBeOnTheScreen();
       expect(screen.queryByTestId('mein-zug')).toBeNull();
       expect(screen.queryByTestId('joker-einsetzen')).toBeNull();
+      // Zuschauer können immer gehen, auch auf Podium und Ehrungen (Lars, 21.12.2026).
+      expect(screen.getByTestId('lobby-zuschauer-verlassen')).toBeOnTheScreen();
+      expect(screen.queryByTestId('partie-menue')).toBeNull();
     });
   }, 60_000);
+
+  it('lässt Zuschauer in jeder Phase nach einer Nachfrage gehen', async () => {
+    const sichten = await sammleSichten('zuschauer', 5);
+    const endstand = sichten.find((s) => s.partie?.phase === 'endstand');
+    const spiel = sichten.find((s) => s.partie?.phase === 'spiel');
+    expect(endstand).toBeDefined();
+    for (const sicht of [spiel!, endstand!]) {
+      const verlassen = jest.fn();
+      const { unmount } = await render(<LobbyPartie sicht={sicht} onVerlassen={verlassen} />);
+      await fireEvent.press(screen.getByTestId('lobby-zuschauer-verlassen'));
+      expect(screen.getByText('Raum verlassen?')).toBeOnTheScreen();
+      expect(verlassen).not.toHaveBeenCalled();
+      await fireEvent.press(screen.getByText('Raum verlassen'));
+      expect(verlassen).toHaveBeenCalledTimes(1);
+      await unmount();
+    }
+  });
+
+  it('zeigt Mitspielern statt des Ausgangs das Menü', async () => {
+    const sicht = (await sammleSichten('gast', 3)).find((s) => s.partie?.phase === 'spiel')!;
+    await render(<LobbyPartie sicht={sicht} onVerlassen={jest.fn()} />);
+    expect(screen.getByTestId('partie-menue')).toBeOnTheScreen();
+    expect(screen.queryByTestId('lobby-zuschauer-verlassen')).toBeNull();
+  });
 
   it.each(LOBBY_SPIELE)(
     '%s: zeigt jede Lage als Mitspieler, Host und Zuschauer',
