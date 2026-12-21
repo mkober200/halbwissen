@@ -67,8 +67,15 @@ describe('Erklärvideos: Daten', () => {
   });
 
   it('liefert jedes vertonte Spiel als fertiges Video', () => {
-    expect(spieleMitVideo()).toEqual(Object.keys(zeiten).filter((id) => id in KARTEN));
-    expect(spieleMitVideo()).toContain('schaetzWette');
+    expect([...spieleMitVideo()].sort()).toEqual(
+      Object.keys(zeiten)
+        .filter((id) => id in KARTEN)
+        .sort(),
+    );
+    // Reihenfolge wie in den Skripten (so stehen sie auch in der Anleitung).
+    expect(spieleMitVideo()).toEqual(Object.keys(skripte.spiele).filter((id) => id in KARTEN));
+    // Seit der Freigabe des Beispiels hat jedes Spiel samt Finale eine Erklärung.
+    expect([...spieleMitVideo()].sort()).toEqual(Object.keys(KARTEN).sort());
     const video = erklaervideo('schaetzWette')!;
     expect(video.szenen[0]!.ab).toBe(0);
     expect(video.szenen.map((s) => s.text)).toEqual(

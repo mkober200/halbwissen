@@ -3,6 +3,176 @@
  * die Texte stehen in `data/erklaerungen/skripte.json`, die Zeiten in `zeiten.json`.
  */
 export const ERKLAER_DATEIEN: Record<string, { ton: number; bilder: number[] }> = {
+  buchstabensalat: {
+    ton: require('../../assets/erklaerungen/buchstabensalat/ton.mp3'),
+    bilder: [
+      require('../../assets/erklaerungen/buchstabensalat/1-karte.jpg'),
+      require('../../assets/erklaerungen/buchstabensalat/2-legen.jpg'),
+      require('../../assets/erklaerungen/buchstabensalat/3-aufloesung.jpg'),
+    ],
+  },
+  chipturm: {
+    ton: require('../../assets/erklaerungen/chipturm/ton.mp3'),
+    bilder: [
+      require('../../assets/erklaerungen/chipturm/1-karte.jpg'),
+      require('../../assets/erklaerungen/chipturm/2-bauen.jpg'),
+      require('../../assets/erklaerungen/chipturm/3-aufloesung.jpg'),
+    ],
+  },
+  derTopf: {
+    ton: require('../../assets/erklaerungen/derTopf/ton.mp3'),
+    bilder: [
+      require('../../assets/erklaerungen/derTopf/1-karte.jpg'),
+      require('../../assets/erklaerungen/derTopf/2-einzahlen.jpg'),
+      require('../../assets/erklaerungen/derTopf/3-summe.jpg'),
+      require('../../assets/erklaerungen/derTopf/4-aufloesung.jpg'),
+    ],
+  },
+  einerMeinung: {
+    ton: require('../../assets/erklaerungen/einerMeinung/ton.mp3'),
+    bilder: [
+      require('../../assets/erklaerungen/einerMeinung/1-karte.jpg'),
+      require('../../assets/erklaerungen/einerMeinung/2-schreiben.jpg'),
+      require('../../assets/erklaerungen/einerMeinung/3-aufloesung.jpg'),
+    ],
+  },
+  emojiRaetsel: {
+    ton: require('../../assets/erklaerungen/emojiRaetsel/ton.mp3'),
+    bilder: [
+      require('../../assets/erklaerungen/emojiRaetsel/1-karte.jpg'),
+      require('../../assets/erklaerungen/emojiRaetsel/2-raten.jpg'),
+      require('../../assets/erklaerungen/emojiRaetsel/3-aufloesung.jpg'),
+    ],
+  },
+  erfundeneWahrheit: {
+    ton: require('../../assets/erklaerungen/erfundeneWahrheit/ton.mp3'),
+    bilder: [
+      require('../../assets/erklaerungen/erfundeneWahrheit/1-karte.jpg'),
+      require('../../assets/erklaerungen/erfundeneWahrheit/2-erfinden.jpg'),
+      require('../../assets/erklaerungen/erfundeneWahrheit/3-waehlen.jpg'),
+      require('../../assets/erklaerungen/erfundeneWahrheit/4-aufloesung.jpg'),
+    ],
+  },
+  exot: {
+    ton: require('../../assets/erklaerungen/exot/ton.mp3'),
+    bilder: [
+      require('../../assets/erklaerungen/exot/1-karte.jpg'),
+      require('../../assets/erklaerungen/exot/2-schreiben.jpg'),
+      require('../../assets/erklaerungen/exot/3-aufloesung.jpg'),
+    ],
+  },
+  fachgebiet: {
+    ton: require('../../assets/erklaerungen/fachgebiet/ton.mp3'),
+    bilder: [
+      require('../../assets/erklaerungen/fachgebiet/1-karte.jpg'),
+      require('../../assets/erklaerungen/fachgebiet/2-wette.jpg'),
+      require('../../assets/erklaerungen/fachgebiet/3-frage.jpg'),
+      require('../../assets/erklaerungen/fachgebiet/4-aufloesung.jpg'),
+    ],
+  },
+  finale: {
+    ton: require('../../assets/erklaerungen/finale/ton.mp3'),
+    bilder: [
+      require('../../assets/erklaerungen/finale/1-karte.jpg'),
+      require('../../assets/erklaerungen/finale/2-setzen.jpg'),
+      require('../../assets/erklaerungen/finale/3-frage.jpg'),
+    ],
+  },
+  fuenfHinweise: {
+    ton: require('../../assets/erklaerungen/fuenfHinweise/ton.mp3'),
+    bilder: [
+      require('../../assets/erklaerungen/fuenfHinweise/1-karte.jpg'),
+      require('../../assets/erklaerungen/fuenfHinweise/2-raten.jpg'),
+      require('../../assets/erklaerungen/fuenfHinweise/3-aufloesung.jpg'),
+    ],
+  },
+  glaubstDuMir: {
+    ton: require('../../assets/erklaerungen/glaubstDuMir/ton.mp3'),
+    bilder: [
+      require('../../assets/erklaerungen/glaubstDuMir/1-sprecher.jpg'),
+      require('../../assets/erklaerungen/glaubstDuMir/2-vorlesen.jpg'),
+      require('../../assets/erklaerungen/glaubstDuMir/3-wette.jpg'),
+      require('../../assets/erklaerungen/glaubstDuMir/4-karte.jpg'),
+    ],
+  },
+  halbeHalbe: {
+    ton: require('../../assets/erklaerungen/halbeHalbe/ton.mp3'),
+    bilder: [
+      require('../../assets/erklaerungen/halbeHalbe/1-karte.jpg'),
+      require('../../assets/erklaerungen/halbeHalbe/2-fordern.jpg'),
+      require('../../assets/erklaerungen/halbeHalbe/3-aufloesung.jpg'),
+    ],
+  },
+  handAufsHerz: {
+    ton: require('../../assets/erklaerungen/handAufsHerz/ton.mp3'),
+    bilder: [
+      require('../../assets/erklaerungen/handAufsHerz/1-karte.jpg'),
+      require('../../assets/erklaerungen/handAufsHerz/2-antwort.jpg'),
+      require('../../assets/erklaerungen/handAufsHerz/3-schaetzen.jpg'),
+      require('../../assets/erklaerungen/handAufsHerz/4-aufloesung.jpg'),
+    ],
+  },
+  hoeherOderTiefer: {
+    ton: require('../../assets/erklaerungen/hoeherOderTiefer/ton.mp3'),
+    bilder: [
+      require('../../assets/erklaerungen/hoeherOderTiefer/1-karte.jpg'),
+      require('../../assets/erklaerungen/hoeherOderTiefer/2-wette.jpg'),
+      require('../../assets/erklaerungen/hoeherOderTiefer/3-vergleich.jpg'),
+      require('../../assets/erklaerungen/hoeherOderTiefer/4-aufloesung.jpg'),
+    ],
+  },
+  ichTrauMirDasZu: {
+    ton: require('../../assets/erklaerungen/ichTrauMirDasZu/ton.mp3'),
+    bilder: [
+      require('../../assets/erklaerungen/ichTrauMirDasZu/1-karte.jpg'),
+      require('../../assets/erklaerungen/ichTrauMirDasZu/2-bieten.jpg'),
+      require('../../assets/erklaerungen/ichTrauMirDasZu/3-liefern.jpg'),
+      require('../../assets/erklaerungen/ichTrauMirDasZu/4-aufloesung.jpg'),
+    ],
+  },
+  innereUhr: {
+    ton: require('../../assets/erklaerungen/innereUhr/ton.mp3'),
+    bilder: [
+      require('../../assets/erklaerungen/innereUhr/1-karte.jpg'),
+      require('../../assets/erklaerungen/innereUhr/2-wette.jpg'),
+      require('../../assets/erklaerungen/innereUhr/3-messen.jpg'),
+      require('../../assets/erklaerungen/innereUhr/4-aufloesung.jpg'),
+    ],
+  },
+  kennstDuMich: {
+    ton: require('../../assets/erklaerungen/kennstDuMich/ton.mp3'),
+    bilder: [
+      require('../../assets/erklaerungen/kennstDuMich/1-karte.jpg'),
+      require('../../assets/erklaerungen/kennstDuMich/2-waehlen.jpg'),
+      require('../../assets/erklaerungen/kennstDuMich/3-tipp.jpg'),
+      require('../../assets/erklaerungen/kennstDuMich/4-aufloesung.jpg'),
+    ],
+  },
+  merkDirDas: {
+    ton: require('../../assets/erklaerungen/merkDirDas/ton.mp3'),
+    bilder: [
+      require('../../assets/erklaerungen/merkDirDas/1-karte.jpg'),
+      require('../../assets/erklaerungen/merkDirDas/2-ansehen.jpg'),
+      require('../../assets/erklaerungen/merkDirDas/3-finden.jpg'),
+      require('../../assets/erklaerungen/merkDirDas/4-aufloesung.jpg'),
+    ],
+  },
+  reaktion: {
+    ton: require('../../assets/erklaerungen/reaktion/ton.mp3'),
+    bilder: [
+      require('../../assets/erklaerungen/reaktion/1-wette.jpg'),
+      require('../../assets/erklaerungen/reaktion/2-warten.jpg'),
+      require('../../assets/erklaerungen/reaktion/3-jetzt.jpg'),
+    ],
+  },
+  ruhigeHand: {
+    ton: require('../../assets/erklaerungen/ruhigeHand/ton.mp3'),
+    bilder: [
+      require('../../assets/erklaerungen/ruhigeHand/1-karte.jpg'),
+      require('../../assets/erklaerungen/ruhigeHand/2-neigen.jpg'),
+      require('../../assets/erklaerungen/ruhigeHand/3-aufloesung.jpg'),
+    ],
+  },
   schaetzWette: {
     ton: require('../../assets/erklaerungen/schaetzWette/ton.mp3'),
     bilder: [
@@ -10,6 +180,54 @@ export const ERKLAER_DATEIEN: Record<string, { ton: number; bilder: number[] }> 
       require('../../assets/erklaerungen/schaetzWette/2-wette.jpg'),
       require('../../assets/erklaerungen/schaetzWette/3-schaetzen.jpg'),
       require('../../assets/erklaerungen/schaetzWette/4-aufloesung.jpg'),
+    ],
+  },
+  summen: {
+    ton: require('../../assets/erklaerungen/summen/ton.mp3'),
+    bilder: [
+      require('../../assets/erklaerungen/summen/1-karte.jpg'),
+      require('../../assets/erklaerungen/summen/2-waehlen.jpg'),
+      require('../../assets/erklaerungen/summen/3-summen.jpg'),
+    ],
+  },
+  topZehn: {
+    ton: require('../../assets/erklaerungen/topZehn/ton.mp3'),
+    bilder: [
+      require('../../assets/erklaerungen/topZehn/1-karte.jpg'),
+      require('../../assets/erklaerungen/topZehn/2-eintippen.jpg'),
+      require('../../assets/erklaerungen/topZehn/3-aufloesung.jpg'),
+    ],
+  },
+  umrisseFlaggen: {
+    ton: require('../../assets/erklaerungen/umrisseFlaggen/ton.mp3'),
+    bilder: [
+      require('../../assets/erklaerungen/umrisseFlaggen/1-karte.jpg'),
+      require('../../assets/erklaerungen/umrisseFlaggen/2-raten.jpg'),
+      require('../../assets/erklaerungen/umrisseFlaggen/3-aufloesung.jpg'),
+    ],
+  },
+  werVonUns: {
+    ton: require('../../assets/erklaerungen/werVonUns/ton.mp3'),
+    bilder: [
+      require('../../assets/erklaerungen/werVonUns/1-karte.jpg'),
+      require('../../assets/erklaerungen/werVonUns/2-abstimmen.jpg'),
+      require('../../assets/erklaerungen/werVonUns/3-aufloesung.jpg'),
+    ],
+  },
+  wundertuete: {
+    ton: require('../../assets/erklaerungen/wundertuete/ton.mp3'),
+    bilder: [
+      require('../../assets/erklaerungen/wundertuete/1-karte.jpg'),
+      require('../../assets/erklaerungen/wundertuete/2-bieten.jpg'),
+      require('../../assets/erklaerungen/wundertuete/3-aufloesung.jpg'),
+    ],
+  },
+  zeitstrahl: {
+    ton: require('../../assets/erklaerungen/zeitstrahl/ton.mp3'),
+    bilder: [
+      require('../../assets/erklaerungen/zeitstrahl/1-karte.jpg'),
+      require('../../assets/erklaerungen/zeitstrahl/2-einordnen.jpg'),
+      require('../../assets/erklaerungen/zeitstrahl/3-liegen.jpg'),
     ],
   },
 };
