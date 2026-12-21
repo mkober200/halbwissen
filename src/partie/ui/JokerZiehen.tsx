@@ -24,10 +24,11 @@ import { JokerKarte } from '@/ui/JokerKarte';
 import { Knopf } from '@/ui/Knopf';
 import { KARTEN_VERHAELTNIS, KartenRueckseite } from '@/ui/SaeulenKarte';
 import { Schrift } from '@/ui/Schrift';
-import { abstand, bewegung, federSanft } from '@/ui/tokens';
+import { abstand, bewegung, federSanft, radius } from '@/ui/tokens';
 import { useBewegungReduziert } from '@/ui/zugang';
-import { useKurzerBildschirm } from './gemeinsam';
 import { Taste } from '@/ui/Taste';
+import { useTheme } from '@/ui/theme';
+import { BandBlock, useKurzerBildschirm } from './gemeinsam';
 
 /** Abstand, mit dem die vier Karten nacheinander hereinfliegen. */
 const AUSTEILEN_MS = 110;
@@ -52,6 +53,7 @@ type Props = {
 export function JokerZiehen({ spieler, hand, gezogen, onZiehen, weiterTitel, onWeiter }: Props) {
   const { t } = useTranslation();
   const kurz = useKurzerBildschirm();
+  const { farben } = useTheme();
   const [platz, setPlatz] = useState({ breite: 0, hoehe: 0 });
   // Zwei Spalten, zwei Reihen; die Karte so groß, wie es Breite und Höhe erlauben.
   // Vor dem ersten Messen eine mittlere Größe, damit die Karten sofort da sind.
@@ -67,17 +69,34 @@ export function JokerZiehen({ spieler, hand, gezogen, onZiehen, weiterTitel, onW
 
   return (
     <View style={styles.ganz} testID="joker-ziehen">
-      <View style={styles.kopf}>
-        <Avatar wahl={spieler.avatar} groesse={kurz ? 32 : 40} />
-        <Schrift art="ueberschrift" style={styles.flex} accessibilityRole="header">
-          {typ
-            ? t('joker.deinJoker', { name: spieler.name })
-            : t('joker.ziehenTitel', { name: spieler.name })}
+      {/* Wer zieht, steht im Farbband wie bei „Lars ist dran“; solange er wählt, überlegt die Figur. */}
+      <BandBlock einzug={abstand.l}>
+        <View style={styles.kopf}>
+          <Avatar
+            wahl={spieler.avatar}
+            groesse={kurz ? 40 : 52}
+            stimmung={typ ? undefined : 'dran'}
+          />
+          <Schrift art="ueberschrift" style={styles.flex} accessibilityRole="header">
+            {typ
+              ? t('joker.deinJoker', { name: spieler.name })
+              : t('joker.ziehenTitel', { name: spieler.name })}
+          </Schrift>
+        </View>
+      </BandBlock>
+      {typ ? (
+        <View
+          style={[styles.wirkung, { backgroundColor: farben.flaeche, borderColor: farben.linien }]}
+        >
+          <Schrift art="textFett" testID="joker-ziehen-text">
+            {t(`joker.typ.${typ}.wirkung`)}
+          </Schrift>
+        </View>
+      ) : (
+        <Schrift gedaempft mittig testID="joker-ziehen-text">
+          {t('joker.ziehenHinweis')}
         </Schrift>
-      </View>
-      <Schrift gedaempft={!typ} art={typ ? 'textFett' : 'text'} testID="joker-ziehen-text">
-        {typ ? t(`joker.typ.${typ}.wirkung`) : t('joker.ziehenHinweis')}
-      </Schrift>
+      )}
       <View
         style={styles.tisch}
         onLayout={(e: LayoutChangeEvent) =>
@@ -214,6 +233,12 @@ const styles = StyleSheet.create({
   ganz: { flex: 1, gap: abstand.m },
   kopf: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
   flex: { flex: 1 },
+  wirkung: {
+    paddingHorizontal: abstand.m,
+    paddingVertical: abstand.s + 2,
+    borderWidth: 1.5,
+    borderRadius: radius.kachel,
+  },
   tisch: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   raster: {
     flexDirection: 'row',

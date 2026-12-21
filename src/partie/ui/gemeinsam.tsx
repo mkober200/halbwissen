@@ -284,11 +284,20 @@ export function ErgebnisKopf({
 }
 
 /** Das Kopfband geht weiter: Der Inhalt steht weiß auf der Farbfläche über dem Bogen. */
-export function BandBlock({ children, testID }: { children: ReactNode; testID?: string }) {
+export function BandBlock({
+  children,
+  einzug,
+  testID,
+}: {
+  children: ReactNode;
+  /** Seitenrand des Bildschirms, auf dem der Block steht, damit die Farbe bis an den Rand reicht. */
+  einzug?: number;
+  testID?: string;
+}) {
   const kurz = useKurzerBildschirm();
   return (
     <View style={kurz ? styles.bandKurz : styles.band} testID={testID}>
-      <BandFuss>{children}</BandFuss>
+      <BandFuss einzug={einzug}>{children}</BandFuss>
     </View>
   );
 }
@@ -666,8 +675,12 @@ const styles = StyleSheet.create({
     gap: abstand.s,
   },
   frageNummer: { flexGrow: 1, textAlign: 'right' },
+  // Schrumpft mit: Ein langer Hinweis („Antwort in … · Dein Tipp: …“) bricht in der Karte um,
+  // statt rechts hinauszulaufen.
   frageHinweis: {
     alignSelf: 'flex-start',
+    flexShrink: 1,
+    maxWidth: '100%',
     paddingHorizontal: abstand.s + 2,
     paddingVertical: 2,
     borderRadius: radius.klein,

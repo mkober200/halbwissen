@@ -50,7 +50,7 @@ export function JokerKarte({ typ, breite }: { typ: JokerTyp; breite: number }) {
           numberOfLines={2}
           adjustsFontSizeToFit
           minimumFontScale={0.75}
-          style={[styles.name, { color: farben.text }]}
+          style={[styles.name, { color: farben.text, fontSize: nameGroesse(breite) }]}
         >
           {name}
         </Text>
@@ -60,6 +60,17 @@ export function JokerKarte({ typ, breite }: { typ: JokerTyp; breite: number }) {
 }
 
 const RAHMEN_ABSTAND = 6;
+const NAME_RAND = RAHMEN_ABSTAND + abstand.s;
+/** Längstes Wort eines Joker-Namens („Doppelter“) mal mittlere Zeichenbreite der Titelschrift. */
+const NAME_ZEICHEN = 9 * 0.66;
+
+/**
+ * Schriftgröße des Namens: so, dass das längste Wort auch auf einer schmalen Karte in eine Zeile
+ * passt und nie ein Buchstabe allein in die nächste rutscht.
+ */
+export function nameGroesse(breite: number): number {
+  return Math.min(schriftgroesse.minimum + 2, Math.floor((breite - 2 * NAME_RAND) / NAME_ZEICHEN));
+}
 
 const styles = StyleSheet.create({
   karte: {
@@ -91,7 +102,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: abstand.xs,
-    paddingHorizontal: RAHMEN_ABSTAND + abstand.m,
+    paddingHorizontal: NAME_RAND,
   },
   etikett: {
     fontFamily: schriftfamilie.titel,

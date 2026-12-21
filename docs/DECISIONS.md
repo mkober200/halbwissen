@@ -1561,3 +1561,9 @@ Format pro Eintrag:
   - Die Anleitung nennt keine festen Minuten mehr, sondern verweist auf die graue Prognose.
   - Die Anzahl der Runden bei Kurz, Normal und Lang bleibt (6, 10, 15).
 - **Begründung:** Wunsch des Nutzers (21.12.2026): Die Partien sollen pro Spiel schneller gehen, damit es nicht langweilig wird, zum Beispiel Zeitmessen nur einmal. Spiele, die eher lange dauern, sollen seltener kommen, aber nicht ausgeschlossen sein. Unter den Längen soll grau eine Prognose stehen.
+
+## 2026-12-21 · Joker ziehen im neuen Design
+
+- **Betrifft:** ergänzt „Joker ziehen“ und „Spielbildschirme im neuen Design“; `src/partie/ui/JokerZiehen.tsx`, `src/partie/ui/Joker.tsx`, `src/ui/JokerKarte.tsx`, `src/partie/ui/gemeinsam.tsx` (`BandBlock`, `FrageKopf`)
+- **Entscheidung:** Der Ablauf bleibt gleich, nur das Aussehen ändert sich. Beim Ziehen steht „Lars, zieh deinen Joker!“ mit der Figur im Farbband wie bei „Lars ist dran“ (die Figur überlegt, solange er wählt). Nach dem Aufdecken steht die Wirkung des Jokers in einer Karte über den vier Karten. Der Name auf der Joker-Karte wird auf schmalen Karten kleiner, damit kein Buchstabe allein in die nächste Zeile rutscht („Doppelte/r“). Die Farbfläche von „Eure Joker“ reicht jetzt bis an den Bildschirmrand (vorher blieb links und rechts ein heller Streifen). Dazu: Das Schild unter der Frage („Antwort in … · Dein Tipp: …“) bricht bei langen Einheiten in der Karte um, statt rechts hinauszulaufen.
+- **Begründung:** Der Nutzer wollte „wirklich jedes Spiel“ im neuen Design; Joker ziehen war noch im alten Stil. Die beiden Fehler fielen in der Vorschau auf.

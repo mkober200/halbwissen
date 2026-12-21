@@ -85,7 +85,7 @@ export function JokerErklaerung({ onVerstanden }: { onVerstanden: () => void }) 
   return (
     <View style={styles.erklaerung} testID="joker-erklaerung">
       <View style={[styles.liste, kurz && styles.listeKurz]}>
-        <BandBlock>
+        <BandBlock einzug={abstand.l}>
           <Schrift art={kurz ? 'ueberschrift' : 'titel'} mittig accessibilityRole="header">
             {t('joker.titel')}
           </Schrift>
