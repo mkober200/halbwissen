@@ -2,8 +2,6 @@ import '@/i18n';
 
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
-import { bewegung } from '@/ui/tokens';
-
 import { Podium, PODIUM_ABLAUF, type PodiumEintrag } from './Podium';
 
 const mockKlang = jest.fn();
@@ -33,30 +31,18 @@ describe('Podium mit Ton (DECISIONS.md „Fanfare bei der Siegerehrung“)', () 
   });
   afterEach(() => jest.useRealTimers());
 
-  it('spielt vor Platz 1 den Trommelwirbel, sein Ende fällt auf Platz 1, dann die Fanfare', async () => {
+  it('startet die Fanfare mit dem Podium, genau einmal und ohne Trommelwirbel', async () => {
     await render(<Podium eintraege={EINTRAEGE} />);
-    const wirbelAb = PODIUM_ABLAUF[2] - bewegung.trommelwirbel;
-    await warte(wirbelAb - 1);
+    expect(gespielt('fanfare')).toBe(1);
+    await warte(PODIUM_ABLAUF[3] + 1000);
+    expect(gespielt('fanfare')).toBe(1);
     expect(gespielt('trommel')).toBe(0);
-    await warte(1);
-    expect(gespielt('trommel')).toBe(1);
-    expect(gespielt('fanfare')).toBe(0);
-    await warte(PODIUM_ABLAUF[2] - wirbelAb - 1);
-    expect(gespielt('fanfare')).toBe(0);
-    await warte(1);
-    expect(gespielt('fanfare')).toBe(1);
-    // Nur einmal, auch wenn danach der Rest erscheint.
-    await warte(PODIUM_ABLAUF[3]);
-    expect(gespielt('fanfare')).toBe(1);
-    expect(gespielt('trommel')).toBe(1);
   });
 
-  it('spielt beim Überspringen sofort die Fanfare und keinen Trommelwirbel mehr', async () => {
+  it('spielt beim Überspringen keine zweite Fanfare', async () => {
     await render(<Podium eintraege={EINTRAEGE} />);
     await fireEvent.press(screen.getByTestId('podium'));
-    expect(gespielt('fanfare')).toBe(1);
     await warte(PODIUM_ABLAUF[3]);
-    expect(gespielt('trommel')).toBe(0);
     expect(gespielt('fanfare')).toBe(1);
   });
 });

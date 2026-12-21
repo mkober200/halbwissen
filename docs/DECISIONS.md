@@ -2124,8 +2124,8 @@ Format pro Eintrag:
 ## 2026-12-21 · Fanfare bei der Siegerehrung
 
 - **Betrifft:** Podium (SPEC 10.2), „Klänge selbst errechnet“
-- **Entscheidung:** Bei der Siegerehrung läuft vor Platz 1 der Trommelwirbel; sein Schlussschlag fällt genau auf das Erscheinen von Platz 1, dann spielt eine Trompeten-Fanfare (gut 7 Sekunden). Wer das Podium überspringt, hört nur die Fanfare. Die Fanfare ist als einziger Klang keine eigene Rechnung, sondern eine Aufnahme, die Lars ausgesucht hat („Trumpet Fanfare - Free Sound Effect“ vom YouTube-Kanal „Free Sound Effects“, https://youtu.be/PJzz3dBJXoo), gekürzt auf den Ton ohne Stille (`assets/klaenge/fanfare.mp3`). Mit „Sound“ aus bleibt sie still.
-- **Begründung:** Wunsch des Nutzers am 21.12.2026 („diese fanfare“, vorher „benutze einfach die original mp3“). **Vor der Veröffentlichung offen:** Die Quelle ist bekannt (siehe oben), die Nutzungsbedingungen des Kanals sind aber nicht geprüft; „Free“ im Titel reicht als Nachweis nicht. Vor dem Gang in die Stores Quelle und Lizenz klären oder die Fanfare ersetzen.
+- **Entscheidung:** Mit dem Podium beginnt eine Trompeten-Fanfare. Ihr Höhepunkt, der lange Schlussakkord, kommt genau, wenn Platz 1 erscheint (7 Sekunden). Dafür ist die Aufnahme bearbeitet: Der Mittelteil (drei Takte) läuft zweimal, das Ganze ist um 2 % schneller. Wer das Podium überspringt, hört die Fanfare trotzdem weiter. Beim Podium gibt es keinen Trommelwirbel. Die Fanfare ist als einziger Klang keine eigene Rechnung, sondern die Aufnahme „Trumpet Fanfare“ von bevibeldesign auf Freesound (https://freesound.org/people/bevibeldesign/sounds/350428/), Lizenz CC0 (gemeinfrei, auch für Apps im Store, ohne Namensnennung). Datei `assets/klaenge/fanfare.mp3`. Mit „Sound“ aus bleibt sie still.
+- **Begründung:** Wunsch des Nutzers am 21.12.2026: Er hat aus sechs CC0-Fanfaren Nummer 3 gewählt („bearbeite das am Ende so, dass es zwar mit der Siegerehrung beginnt, aber mit dem ersten Platz das Highlight hat“). Die vorher eingebaute Fanfare von YouTube ist ersetzt, weil ihre Lizenz unklar war.
 
 ## 2026-12-21 · Web-App für Handys ohne App Store
 

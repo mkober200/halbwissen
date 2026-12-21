@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import Animated, {
@@ -75,29 +75,15 @@ export function Podium({
 
   const oben = eintraege.slice(0, 3);
 
-  // Siegerehrung mit Ton (Wunsch des Nutzers 21.12.): Vor Platz 1 läuft der Trommelwirbel, sein
-  // Schlussschlag fällt genau auf Platz 1, dann kommt die Fanfare. Wer überspringt, hört nur
-  // die Fanfare.
+  // Siegerehrung mit Ton (Wunsch des Nutzers 21.12.): Die Fanfare beginnt mit dem Podium, ihr
+  // Höhepunkt (der lange Schlussakkord) liegt in der Datei genau bei PODIUM_ABLAUF[2], wenn
+  // Platz 1 erscheint.
   const klang = useKlang();
-  const stufeRef = useRef(stufe);
   useEffect(() => {
-    stufeRef.current = stufe;
-  }, [stufe]);
-  useEffect(() => {
-    const zeit = setTimeout(() => {
-      if (stufeRef.current < oben.length) klang('trommel');
-    }, PODIUM_ABLAUF[2] - bewegung.trommelwirbel);
-    return () => clearTimeout(zeit);
+    klang('fanfare');
     // Nur einmal beim Erscheinen.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const fanfareGespielt = useRef(false);
-  useEffect(() => {
-    if (stufe >= oben.length && !fanfareGespielt.current) {
-      fanfareGespielt.current = true;
-      klang('fanfare');
-    }
-  }, [stufe, oben.length, klang]);
   // Sichtbare Reihenfolge: 2 – 1 – 3. `index` ist der Rang in der Liste (0 = bester).
   const spalten = [1, 0, 2].filter((index) => index < oben.length);
   // Platz 3 kommt zuerst, Platz 1 zuletzt.
