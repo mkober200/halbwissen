@@ -8,6 +8,7 @@ import type { SchaetzWetteAnsicht, SchaetzWetteEigenes } from '@/games/schaetzWe
 import type { LobbySicht } from '@/net/sitzung';
 
 import { sammleSichten } from '../probewelt';
+import { LOBBY_SPIELE } from '../spiele';
 import { LobbyPartie } from './LobbyPartie';
 import { SchaetzWetteLobby } from './spiele/SchaetzWetteLobby';
 
@@ -73,7 +74,7 @@ describe('Partie auf dem eigenen Handy', () => {
       expect(screen.queryByTestId('partie-wartet')).toBeNull();
     });
     expect(weiter).toBeGreaterThan(3);
-  });
+  }, 60_000);
 
   it('zeigt Zuschauern alles Öffentliche, aber keine Eingabe', async () => {
     const sichten = await sammleSichten('zuschauer', 5);
@@ -82,7 +83,31 @@ describe('Partie auf dem eigenen Handy', () => {
       expect(screen.queryByTestId('mein-zug')).toBeNull();
       expect(screen.queryByTestId('joker-einsetzen')).toBeNull();
     });
-  });
+  }, 60_000);
+
+  it.each(LOBBY_SPIELE)(
+    '%s: zeigt jede Lage als Mitspieler, Host und Zuschauer',
+    async (id) => {
+      for (const rolle of ['gast', 'host', 'zuschauer'] as const) {
+        const sichten = (await sammleSichten(rolle, 21, id)).filter(
+          (s) => s.partie?.phase === 'spiel' && s.partie.runde?.id === id,
+        );
+        expect(sichten.length).toBeGreaterThan(1);
+        let eingaben = 0;
+        await zeigeAlle(sichten, (s) => {
+          if (s.privat?.zug) {
+            eingaben += 1;
+            expect(screen.getByTestId('mein-zug')).toBeOnTheScreen();
+          } else {
+            expect(screen.queryByTestId('mein-zug')).toBeNull();
+          }
+        });
+        // Wundertüte kennt keinen eigenen Zug: Dort bieten alle jederzeit.
+        if (rolle === 'gast' && id !== 'wundertuete') expect(eingaben).toBeGreaterThan(0);
+      }
+    },
+    60_000,
+  );
 });
 
 describe('Musik auf dem eigenen Handy', () => {
@@ -108,16 +133,18 @@ describe('Musik auf dem eigenen Handy', () => {
 
 describe('Schätz & Wette auf dem eigenen Handy', () => {
   const lage = async (teil: 'wette' | 'schaetzung' | null) => {
-    // Bei Seed 3 ist „ich“ seit den neuen Inhalten zuletzt dran; Seed 2 zeigt alle Lagen.
-    const sichten = await sammleSichten('gast', 2);
-    const sicht = sichten.find(
-      (s) =>
-        s.partie?.runde?.id === 'schaetzWette' &&
-        (s.partie.runde.ansicht as SchaetzWetteAnsicht).schritt === 'schaetzen' &&
-        (s.privat?.runde as SchaetzWetteEigenes | undefined)?.teil === teil,
-    );
-    if (!sicht) throw new Error(`Keine Lage für ${teil}`);
-    return sicht;
+    // Nicht bei jedem Seed kommt jede Lage vor (z. B. ist „ich“ manchmal zuletzt dran).
+    for (let seed = 2; seed <= 9; seed += 1) {
+      const sichten = await sammleSichten('gast', seed, 'schaetzWette');
+      const sicht = sichten.find(
+        (s) =>
+          s.partie?.runde?.id === 'schaetzWette' &&
+          (s.partie.runde.ansicht as SchaetzWetteAnsicht).schritt === 'schaetzen' &&
+          (s.privat?.runde as SchaetzWetteEigenes | undefined)?.teil === teil,
+      );
+      if (sicht) return sicht;
+    }
+    throw new Error(`Keine Lage für ${teil}`);
   };
   const zeige = async (sicht: LobbySicht, senden: jest.Mock) =>
     render(

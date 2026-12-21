@@ -6,7 +6,12 @@
  * erraten; nur fast richtig (DECISIONS.md „Summen: bekannte Songs, neue Vorschläge, fast
  * richtig“) bringt beiden die Hälfte.
  */
-import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
+import {
+  type Minispiel,
+  nurEigene,
+  type Schritt,
+  type Schrittergebnis,
+} from '../../engine/minispiel';
 import { SUMMEN } from '../../engine/scoring';
 import { type ChipAenderung, erfolg, fehler, type SpielerId } from '../../engine/typen';
 import type { Song } from './inhalt';
@@ -239,6 +244,21 @@ export const summen: Minispiel<SummenZustand, SummenAktion, Song> = {
   privat(z, spieler) {
     if (z.summer[z.index] !== spieler) return {};
     return { vorschlaege: vorschlaege(z), neuMoeglich: neueMoeglich(z), gewaehlt: z.gewaehlt };
+  },
+
+  lokal(z, spieler) {
+    // In der Auflösung steht, was gesummt wurde; die übrigen Vorschläge braucht niemand.
+    if (z.schritt === 'aufloesung' || z.schritt === 'fertig') return { ...z, songs: {} };
+    // Die Vorschläge und den gewählten Song kennt nur der Summer. Was schon gesummt wurde, steht
+    // erst in der Auflösung.
+    const summer = z.summer[z.index];
+    const istSummer = spieler !== null && spieler === summer;
+    return {
+      ...z,
+      songs: istSummer ? nurEigene(z.songs, spieler) : {},
+      gewaehlt: istSummer ? z.gewaehlt : null,
+      auftritte: z.auftritte.map((a) => ({ ...a, song: { id: '', titel: '', interpret: '' } })),
+    };
   },
 
   zufallsAktion(z, _kontext, zufall) {

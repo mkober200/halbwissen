@@ -12,7 +12,13 @@
  * Wertung: Wer die meisten Ereignisse liegen hat, bekommt +300 (Gleichstand teilt), Wetten
  * doppelt oder nichts.
  */
-import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
+import {
+  ichZuerst,
+  type Minispiel,
+  nurEigene,
+  type Schritt,
+  type Schrittergebnis,
+} from '../../engine/minispiel';
 import { ZEITSTRAHL } from '../../engine/scoring';
 import {
   addiere,
@@ -180,6 +186,20 @@ function lege(
   return vorbei(neu) ? aufloesen(neu) : { zustand: neu };
 }
 
+/**
+ * Lobby: Alle legen dasselbe Ereignis. Was die anderen in diesem Zug schon gelegt haben, sieht
+ * man erst, wenn alle gelegt haben, sonst stünde das Jahr schon auf deren Leiste.
+ */
+function ohneLaufendenZug(z: ZeitstrahlZustand): Pick<ZeitstrahlZustand, 'leisten' | 'wuerfe'> {
+  const leisten = { ...z.leisten };
+  const wuerfe = { ...z.wuerfe };
+  for (const [id, wurf] of Object.entries(z.gelegt)) {
+    if (wurf.richtig) leisten[id] = (leisten[id] ?? []).filter((e) => e.id !== wurf.ereignis.id);
+    wuerfe[id] = (wuerfe[id] ?? []).slice(0, -1);
+  }
+  return { leisten, wuerfe };
+}
+
 export const zeitstrahl: Minispiel<ZeitstrahlZustand, ZeitstrahlAktion, Ereignis> = {
   id: 'zeitstrahl',
   saeule: 'wissen',
@@ -328,16 +348,46 @@ export const zeitstrahl: Minispiel<ZeitstrahlZustand, ZeitstrahlAktion, Ereignis
     return {
       schritt: z.schritt,
       offen: offen(z),
-      leisten: z.leisten,
+      // Ohne den laufenden Zug: Auf der Leiste stünde sonst schon das Jahr des aktuellen Ereignisses.
+      ...ohneLaufendenZug(z),
       zug: z.zug,
       maxZuege: z.maxZuege,
       aktuell: Object.fromEntries(offen(z).map((id) => [id, aktuell(id)])),
-      wuerfe: z.wuerfe,
       ergebnis: z.ergebnis ? { ...z.ergebnis, gesetzt: z.wetten } : undefined,
     };
   },
 
   privat: (z, spieler) => ({ eigeneWette: z.wetten[spieler] ?? null }),
+
+  lokal(z, spieler) {
+    const aufgeloest = z.schritt === 'aufloesung' || z.schritt === 'fertig';
+    // Das Jahr ist die Lösung: Vom aktuellen Ereignis kennt das Handy nur den Text, spätere
+    // und nicht gespielte Ereignisse verlassen den Host nicht.
+    const stapel = Object.fromEntries(
+      Object.entries(z.stapel).map(([id, liste]) => {
+        const jetzt = z.modus === 'lobby' ? z.zug : gespielt(z, id);
+        const aktuell = aufgeloest ? undefined : liste[jetzt];
+        const verdeckt = { ...(aktuell ?? { id: '', ereignis: '' }), jahr: 0 };
+        return [id, liste.map((e, i) => (i < jetzt ? e : verdeckt))];
+      }),
+    );
+    // Ob der eigene Wurf stimmt, zeigt sich erst, wenn alle gelegt haben: Alle legen dasselbe
+    // Ereignis, und auf der eigenen Leiste stünde sonst schon das Jahr.
+    const eigener = spieler !== null ? z.gelegt[spieler] : undefined;
+    return {
+      ...z,
+      ...ohneLaufendenZug(z),
+      teilnehmer: ichZuerst(z.teilnehmer, spieler),
+      stapel,
+      wetten: aufgeloest ? z.wetten : nurEigene(z.wetten, spieler),
+      gelegt:
+        spieler !== null && eigener
+          ? {
+              [spieler]: { ...eigener, richtig: false, ereignis: { ...eigener.ereignis, jahr: 0 } },
+            }
+          : {},
+    };
+  },
 
   zufallsAktion(z, kontext, zufall) {
     const spieler = offen(z)[0];

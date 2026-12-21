@@ -5,10 +5,12 @@
 import { zufallsAvatar } from '../engine/avatar';
 import { neuePartie } from '../engine/partie';
 import { testInhalte } from '../engine/simulation';
+import type { SpielId } from '../engine/typen';
 import { Zufall } from '../engine/zufall';
 import type { LobbyDienst, RaumZugang } from '../net/dienst';
 import { LobbyVerbindung } from '../net/LobbyVerbindung';
 import type { LobbySicht, PartieAnleger } from '../net/sitzung';
+import { mitErstemSpiel } from '../net/testwelt';
 import { TestUhr } from '../net/uhr';
 import { ProbeDienst, ProbeSpieler } from './probe';
 import type { Profil, RaumEinstellungen } from './raum';
@@ -17,20 +19,23 @@ import { LOBBY_SPIELE } from './spiele';
 export const PROBE_ICH: Profil = { name: 'Lars', avatar: zufallsAvatar(() => 0.4) };
 export const PROBE_EINSTELLUNGEN: RaumEinstellungen = { laenge: 'kurz', altersstufe: 'standard' };
 
-export function probewelt(seed = 7) {
+export function probewelt(seed = 7, erstesSpiel?: SpielId) {
   const uhr = new TestUhr();
   const zufall = new Zufall(seed);
-  const anlegen: PartieAnleger = ({ spieler, einstellungen }) =>
-    Promise.resolve(
-      neuePartie({
-        modus: 'lobby',
-        laenge: einstellungen.laenge,
-        spieler,
-        seed: zufall.ganz(2 ** 31),
-        inhalte: testInhalte(),
-        nurSpiele: LOBBY_SPIELE,
-      }),
+  const anlegen: PartieAnleger = ({ spieler, einstellungen }) => {
+    const neu = neuePartie({
+      modus: 'lobby',
+      laenge: einstellungen.laenge,
+      spieler,
+      seed: zufall.ganz(2 ** 31),
+      inhalte: testInhalte(),
+      nurSpiele: LOBBY_SPIELE,
+    });
+    // Für Tests, die genau ein Spiel prüfen: Es kommt in Runde 1.
+    return Promise.resolve(
+      neu.ok && erstesSpiel ? { ...neu, wert: mitErstemSpiel(neu.wert, erstesSpiel) } : neu,
     );
+  };
   const dienst = new ProbeDienst({ anlegen, uhr, zufall: () => zufall.zahl() });
   const ruhe = async () => {
     for (let i = 0; i < 40; i += 1) await Promise.resolve();
@@ -61,8 +66,9 @@ export function probewelt(seed = 7) {
 export async function sammleSichten(
   rolle: 'host' | 'gast' | 'zuschauer',
   seed = 7,
+  erstesSpiel?: SpielId,
 ): Promise<LobbySicht[]> {
-  const w = probewelt(seed);
+  const w = probewelt(seed, erstesSpiel);
   const zugang =
     rolle === 'host'
       ? await w.dienst.erstelleRaum(PROBE_ICH, PROBE_EINSTELLUNGEN)

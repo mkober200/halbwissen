@@ -14,7 +14,13 @@
  * In beiden Modi wird jeder Vergleich schwerer als der davor (siehe `haerte`).
  * Keine Antwort in der Zeit zählt als falsch (DECISIONS.md).
  */
-import { type Minispiel, type Schritt, type Schrittergebnis } from '../../engine/minispiel';
+import {
+  ichZuerst,
+  type Minispiel,
+  nurEigene,
+  type Schritt,
+  type Schrittergebnis,
+} from '../../engine/minispiel';
 import { BONUS } from '../../engine/scoring';
 import {
   addiere,
@@ -433,6 +439,45 @@ export const hoeherOderTiefer: Minispiel<
   },
 
   privat: (z, spieler) => ({ eigeneWette: z.wetten[spieler] ?? null }),
+
+  // Lobby: Bei jedem Vergleich läuft die Zeit neu, und „Zeit halbieren“ wirkt dort.
+  zug(z, spieler) {
+    if (!offen(z).includes(spieler)) return null;
+    if (z.schritt === 'wetten') return { name: 'wetten', timerMs: TIMER_MS.wetten };
+    return { name: `vergleich-${z.index}`, timerMs: TIMER_MS.jaNein, halbierbar: true };
+  },
+
+  lokal(z, spieler) {
+    const aufgeloest = z.schritt === 'aufloesung' || z.schritt === 'fertig';
+    // Die Werte sind die Lösung: Sie bleiben beim Host, bis der Vergleich aufgelöst ist. Spätere
+    // und nicht gespielte Vergleiche verlassen ihn gar nicht.
+    const leer = (v: Vergleich): Vergleich => ({
+      ...v,
+      frage: '',
+      a: { name: '', wert: 0 },
+      b: { name: '', wert: 0 },
+    });
+    const ohneWerte = (v: Vergleich): Vergleich => ({
+      ...v,
+      a: { ...v.a, wert: 0 },
+      b: { ...v.b, wert: 0 },
+    });
+    const jetzt = z.index - 1;
+    return {
+      ...z,
+      teilnehmer: ichZuerst(z.teilnehmer, spieler),
+      fuer: ichZuerst(z.fuer, spieler),
+      vergleiche: z.vergleiche.map((v, i) =>
+        i < jetzt || (i === jetzt && z.schritt !== 'vergleich')
+          ? v
+          : i === jetzt
+            ? ohneWerte(v)
+            : leer(v),
+      ),
+      wetten: aufgeloest ? z.wetten : nurEigene(z.wetten, spieler),
+      antworten: nurEigene(z.antworten, spieler),
+    };
+  },
 
   zufallsAktion(z, kontext, zufall) {
     const spieler = offen(z)[0];

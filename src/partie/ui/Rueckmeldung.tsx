@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useBandFarbe } from '@/ui/Kopfband';
+import { useLobbyZug } from './LobbyZugKontext';
 import { Schrift } from '@/ui/Schrift';
 import { useTheme } from '@/ui/theme';
 import {
@@ -29,6 +30,9 @@ export const RUECKMELDUNG_MS = 1200;
  * läuft.
  */
 export function useRueckmeldung() {
+  // Lobby: Die Lösung liegt beim Host, bis alle fertig sind. Der Tipp geht deshalb sofort ab,
+  // ohne Grün und Rot (DECISIONS.md „Lobby: alle Spiele auf dem eigenen Handy“).
+  const lobby = useLobbyZug() !== null;
   const [laufend, setLaufend] = useState<{ schluessel: string; wahl: number } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(
@@ -42,6 +46,10 @@ export function useRueckmeldung() {
     fuer: (schluessel: string): number | null =>
       laufend?.schluessel === schluessel ? laufend.wahl : null,
     tippe: (schluessel: string, wahl: number, abgeben: () => void) => {
+      if (lobby) {
+        abgeben();
+        return;
+      }
       if (timer.current) return;
       setLaufend({ schluessel, wahl });
       timer.current = setTimeout(() => {

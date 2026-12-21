@@ -5,8 +5,11 @@
  * Gezeigt wird nur die Anzahl der Ja-Stimmen, nie wer was geantwortet hat.
  */
 import {
+  bisHier,
+  ichZuerst,
   kleinste,
   type Minispiel,
+  nurEigene,
   offeneSpieler,
   type Schritt,
   type Schrittergebnis,
@@ -205,6 +208,17 @@ export const handAufsHerz: Minispiel<HandAufsHerzZustand, HandAufsHerzAktion, Ha
 
   privat(z, spieler) {
     return { eigeneAbgabe: z.abgaben[spieler] ?? null };
+  },
+
+  lokal(z, spieler) {
+    return {
+      ...z,
+      teilnehmer: ichZuerst(z.teilnehmer, spieler),
+      // Spätere Fragen verlassen den Host nicht.
+      fragen: bisHier(z.fragen, z.index),
+      // Wer Ja gesagt hat, erfährt niemand: Auch in der Auflösung steht nur, wie viele es waren.
+      abgaben: nurEigene(z.abgaben, spieler),
+    };
   },
 
   zufallsAktion(z, _kontext, zufall) {

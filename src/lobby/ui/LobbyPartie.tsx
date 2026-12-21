@@ -1,14 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  BackHandler,
-  Modal,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  useWindowDimensions,
-  View,
-} from 'react-native';
+import { BackHandler, Modal, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { doppelterEinsatz, halbierteZeit, JOKER_TYPEN } from '@/engine/joker';
@@ -40,12 +32,15 @@ import { useHintergrundmusik } from '@/ui/musik';
 import {
   Bandbogen,
   BandFarbeProvider,
+  BandMitte,
   BandVollProvider,
   INHALT_MAX,
   useBandMasse,
 } from '@/ui/Kopfband';
 import { Schrift } from '@/ui/Schrift';
+import { Scrollflaeche } from '@/ui/Scrollflaeche';
 import { SYMBOL_GEWICHT, symbol } from '@/ui/symbole';
+import { Taste } from '@/ui/Taste';
 import { useTheme } from '@/ui/theme';
 import {
   abstand,
@@ -58,7 +53,9 @@ import {
 
 import { entferneAusLobby, sendeLobby, starteLobbyPartie } from '../store';
 import { LobbyJokerLeiste } from './LobbyJoker';
+import { LobbySpiel } from './LobbySpiel';
 import { LobbyStechen } from './LobbyStechen';
+import { LOBBY_RUNDEN } from './runden';
 import { FinaleLobby } from './spiele/FinaleLobby';
 import { InnereUhrLobby } from './spiele/InnereUhrLobby';
 import { SchaetzWetteLobby } from './spiele/SchaetzWetteLobby';
@@ -199,7 +196,7 @@ export function LobbyPartie({ sicht, onVerlassen }: Props) {
               {/* Jeder schaltet die Musik auf seinem eigenen Handy (DECISIONS.md). */}
               <MusikKnopf testID="lobby-musik" />
               {plan && partie.phase !== 'endstand' ? (
-                <Pressable
+                <Taste
                   accessibilityRole="button"
                   accessibilityLabel={t('partie.hilfe')}
                   onPress={() => setAnleitung(true)}
@@ -209,10 +206,10 @@ export function LobbyPartie({ sicht, onVerlassen }: Props) {
                   <View style={[styles.kreis, { backgroundColor: band.kante }]}>
                     <Hilfe size={24} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
                   </View>
-                </Pressable>
+                </Taste>
               ) : null}
               {partie.phase !== 'endstand' ? (
-                <Pressable
+                <Taste
                   accessibilityRole="button"
                   accessibilityLabel={t('partie.menue')}
                   onPress={() => setMenue(true)}
@@ -222,7 +219,7 @@ export function LobbyPartie({ sicht, onVerlassen }: Props) {
                   <View style={[styles.kreis, { backgroundColor: band.kante }]}>
                     <Menue size={24} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
                   </View>
-                </Pressable>
+                </Taste>
               ) : null}
             </View>
             {!sicht.verbunden || sicht.hostFehlt ? (
@@ -254,16 +251,18 @@ export function LobbyPartie({ sicht, onVerlassen }: Props) {
                   />
                 </View>
               ) : (
-                <ScrollView
+                <Scrollflaeche
                   contentContainerStyle={[
                     styles.inhalt,
                     { paddingTop: masse.abstand, paddingBottom: abstand.s + rand.bottom },
                   ]}
-                  keyboardShouldPersistTaps="handled"
                 >
                   {bogen}
-                  <Inhalt sicht={sicht} zustand={z} onVerlassen={onVerlassen} />
-                </ScrollView>
+                  {/* Senkrecht mittig wie im Ein-Handy-Modus (DECISIONS.md „Alles senkrecht mittig“). */}
+                  <BandMitte>
+                    <Inhalt sicht={sicht} zustand={z} onVerlassen={onVerlassen} />
+                  </BandMitte>
+                </Scrollflaeche>
               )}
             </WeiterKontext.Provider>
           </JokerKontext.Provider>
@@ -530,9 +529,31 @@ function Inhalt({ sicht, zustand: z, onVerlassen }: TeilProps & { onVerlassen: (
               eigenes={eigenes as FinaleEigenes | null}
             />
           );
-        default:
-          // Kommt nicht vor: Die Lobby lost nur Spiele mit Einzel-Ansicht aus (`LOBBY_SPIELE`).
-          return <Schrift testID="lobby-spiel-fehlt">{t('lobby.spielFehlt')}</Schrift>;
+        default: {
+          // Alle anderen Spiele laufen mit ihrem Bildschirm aus dem Ein-Handy-Modus.
+          const eintrag = LOBBY_RUNDEN[runde.id];
+          if (!eintrag) {
+            // Kommt nicht vor: Die Lobby lost nur Spiele aus `LOBBY_SPIELE` aus.
+            return <Schrift testID="lobby-spiel-fehlt">{t('lobby.spielFehlt')}</Schrift>;
+          }
+          return (
+            <LobbySpiel
+              // Ein neuer Auftritt beginnt frisch, auch wenn dasselbe Spiel noch einmal kommt.
+              key={`${partie.rundeIndex}-${runde.id}`}
+              eintrag={eintrag}
+              ansicht={runde.ansicht}
+              anzeige={runde.anzeige}
+              privat={privat}
+              ich={ich}
+              istHost={istHost}
+              spieler={partie.spieler}
+              pausiert={partie.pausiert}
+              frist={frist}
+              abgelehnt={sicht.abgelehnt?.nr ?? null}
+              senden={rundeSenden}
+            />
+          );
+        }
       }
     }
     default:

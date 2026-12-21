@@ -5,7 +5,13 @@
  * der Beste +100; bei gleich vielen Treffern an der Spitze gibt es keinen Besten (DECISIONS.md
  * „Gleichstand an der Spitze: kein Sieger“).
  */
-import { type Minispiel, type Schritt, type Schrittergebnis } from '../../engine/minispiel';
+import {
+  ichZuerst,
+  type Minispiel,
+  nurEigene,
+  type Schritt,
+  type Schrittergebnis,
+} from '../../engine/minispiel';
 import { mitGeklautem } from '../../engine/joker';
 import { BONUS } from '../../engine/scoring';
 import {
@@ -19,7 +25,7 @@ import {
 } from '../../engine/siegerwette';
 import { TIMER_MS } from '../../engine/timer';
 import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
-import type { FachgebietThema } from './inhalt';
+import type { Fachfrage, FachgebietThema } from './inhalt';
 import { werteStaffel } from '../../engine/staffel';
 
 /** Eine Antwort: gewählte Option 0–3 (null = Zeit abgelaufen) und die gebrauchte Zeit. */
@@ -286,6 +292,39 @@ export const fachgebiet: Minispiel<FachgebietZustand, FachgebietAktion, Fachgebi
     const frage = nummer < z.anzahl ? z.thema?.fragen[nummer] : undefined;
     // Nur die Frage und die Antworten, nie die Lösung.
     return frage ? { aktuelleFrage: { nummer, text: frage.frage, optionen: frage.optionen } } : {};
+  },
+
+  // Lobby: Jeder setzt und antwortet für sich, mit eigener Zeit pro Teilschritt.
+  zug(z, spieler) {
+    if (!offen(z).includes(spieler)) return null;
+    if (wettetGerade(z, spieler)) return { name: 'setzen', timerMs: TIMER_MS.wetten };
+    return {
+      name: `frage-${beantwortet(z, spieler)}`,
+      timerMs: TIMER_MS.fachfrage,
+      halbierbar: true,
+    };
+  },
+
+  lokal(z, spieler) {
+    // In der Auflösung ist alles öffentlich.
+    if (z.schritt !== 'spielen') return z;
+    // Vorher: nur die eigene Wette und die eigenen Antworten. Die Lösungen bleiben beim Host,
+    // ebenso die Fragen, bei denen man noch nicht ist, und wer wem die Antwort klaut.
+    const { klauen: _klauen, ...rest } = z;
+    // Solange er setzt, sieht er nur das Thema.
+    const nummer =
+      spieler !== null && !wettetGerade(z, spieler)
+        ? Math.min(beantwortet(z, spieler), z.anzahl - 1)
+        : -1;
+    const leer: Fachfrage = { frage: '', optionen: ['', '', '', ''], richtig: -1 };
+    const fragen = z.thema?.fragen.map((f, i) => (i <= nummer ? { ...f, richtig: -1 } : leer));
+    return {
+      ...rest,
+      teilnehmer: ichZuerst(z.teilnehmer, spieler),
+      thema: z.thema && fragen ? { ...z.thema, fragen: fragen as typeof z.thema.fragen } : null,
+      wetten: nurEigene(z.wetten, spieler),
+      antworten: nurEigene(z.antworten, spieler),
+    };
   },
 
   zufallsAktion(z, kontext, zufall) {

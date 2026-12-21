@@ -8,6 +8,9 @@ import { zufallsAvatar } from '../engine/avatar';
 import type { PartieAktion } from '../engine/partie';
 import { type Ergebnis, fehler } from '../engine/typen';
 import type { BasisAktion } from '../engine/minispiel';
+import { chipsVon } from '../engine/partie';
+import { Zufall } from '../engine/zufall';
+import { MINISPIELE } from '../games';
 import type { FinaleAktion, FinaleEigenes } from '../games/finale/logic';
 import type { InnereUhrAktion, InnereUhrAnsicht, InnereUhrEigenes } from '../games/innereUhr/logic';
 import type { SchaetzWetteAktion, SchaetzWetteEigenes } from '../games/schaetzWette/logic';
@@ -89,7 +92,13 @@ export class ProbeSpieler {
   }
 
   private runde(
-    aktion: SchaetzWetteAktion | WerVonUnsAktion | InnereUhrAktion | FinaleAktion | BasisAktion,
+    aktion:
+      | SchaetzWetteAktion
+      | WerVonUnsAktion
+      | InnereUhrAktion
+      | FinaleAktion
+      | BasisAktion
+      | { typ: string },
   ): void {
     this.sende({ typ: 'runde', aktion });
   }
@@ -199,8 +208,26 @@ export class ProbeSpieler {
               tun: () => this.runde({ typ: 'antwort', spieler: ich, option: this.ganz(4) }),
             };
       }
-      default:
-        return null;
+      default: {
+        // Alle anderen Spiele: eine zufällige Eingabe aus dem, was dieses Handy sehen darf.
+        const id = partie.runde?.id;
+        if (!id || !privat.lokal) return null;
+        return {
+          schluessel,
+          nachMs: warte,
+          tun: () => {
+            const jetzt = this.verbindung.sicht();
+            const lokal = jetzt.privat?.lokal;
+            if (!lokal || !jetzt.partie || jetzt.partie.runde?.id !== id) return;
+            const kontext = {
+              spieler: jetzt.partie.spieler,
+              chips: chipsVon(jetzt.partie.spieler),
+            };
+            const zufall = new Zufall(Math.floor(this.zufall() * 2 ** 31));
+            this.runde(MINISPIELE[id].zufallsAktion(lokal, kontext, zufall));
+          },
+        };
+      }
     }
   }
 
@@ -242,7 +269,11 @@ export class ProbeSpieler {
     }
     if (partie.phase === 'spiel' && partie.runde) {
       const ansicht = partie.runde.ansicht as { schritt?: string; index?: number };
-      const zeigt = ['aufloesung', 'aufdecken', 'thema'].includes(ansicht.schritt ?? '');
+      // Anzeige-Schritte: die der drei ersten Spiele und alle, zu denen der Host eine Anzeige
+      // für alle schickt (`anzeige`).
+      const zeigt =
+        ['aufloesung', 'aufdecken', 'thema'].includes(ansicht.schritt ?? '') ||
+        partie.runde.anzeige !== undefined;
       if (!zeigt) return null;
       return {
         schluessel: `${stelle}-${ansicht.schritt}-${ansicht.index ?? 0}`,

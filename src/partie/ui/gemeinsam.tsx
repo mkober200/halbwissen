@@ -32,6 +32,7 @@ import { Weitergabe } from '@/ui/Weitergabe';
 import { formatiereZahl } from '@/ui/zahlen';
 import { useSchriftFaktor } from '@/ui/zugang';
 import { useJokerWirkung } from './JokerKontext';
+import { useLobbyZug } from './LobbyZugKontext';
 import { useWartenAuf } from './WeiterKontext';
 import { Taste } from '@/ui/Taste';
 
@@ -85,7 +86,9 @@ export function Reihum({
 }: ReihumProps) {
   const { t } = useTranslation();
   const kurz = useKurzerBildschirm();
-  const [aufgedeckt, setAufgedeckt] = useState(!geheim);
+  // Lobby: Das Handy gehört dem Spieler, niemand gibt es weiter. Die Zeit läuft beim Host ab.
+  const lobby = useLobbyZug();
+  const [aufgedeckt, setAufgedeckt] = useState(!geheim || lobby !== null);
   // Joker „Zeit halbieren“: dieser Spieler hat in der Runde nur die halbe Zeit (SPEC 8).
   const { halbiert } = useJokerWirkung();
   const dauerMs = halbierbar ? jokerTimer(timerMs, spieler.id, halbiert) : timerMs;
@@ -109,9 +112,20 @@ export function Reihum({
           <View style={styles.dran}>
             <Avatar wahl={spieler.avatar} groesse={kurz ? 40 : 52} stimmung="dran" />
             <Schrift art="ueberschrift" style={styles.flex} numberOfLines={2}>
-              {t('partie.istDran', { name: spieler.name })}
+              {lobby ? t('lobby.duBistDran') : t('partie.istDran', { name: spieler.name })}
             </Schrift>
-            {dauerMs !== null ? (
+            {lobby ? (
+              lobby.frist ? (
+                <Timer
+                  key={lobby.frist.name}
+                  dauerMs={lobby.frist.dauerMs}
+                  laeuft={lobby.frist.endet !== null}
+                  groesse={kurz ? 48 : 56}
+                  gefuellt
+                  testID="eingabe-timer"
+                />
+              ) : null
+            ) : dauerMs !== null ? (
               <Timer
                 key={timerSchluessel}
                 dauerMs={dauerMs}
@@ -333,7 +347,10 @@ export function Bereit({
   testID?: string;
   knopfTestID?: string;
 }) {
+  const { t } = useTranslation();
   const kurz = useKurzerBildschirm();
+  // Lobby: Niemand gibt das Handy weiter, also steht dort „Du bist dran“.
+  const lobby = useLobbyZug();
   return (
     <View style={[styles.reihum, kurz && styles.reihumKurz]} testID={testID}>
       <View style={kurz ? styles.bandKurz : styles.band}>
@@ -341,7 +358,7 @@ export function Bereit({
           <View style={styles.dran}>
             <Avatar wahl={spieler.avatar} groesse={kurz ? 48 : 64} stimmung="dran" />
             <Schrift art={kurz ? 'ueberschrift' : 'prinzip'} style={styles.flex}>
-              {titel}
+              {lobby ? t('lobby.duBistDran') : titel}
             </Schrift>
           </View>
         </BandFuss>

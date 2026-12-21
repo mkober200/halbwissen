@@ -5,7 +5,14 @@
  * falsche kosten den Einsatz. Der Sprecher bekommt +100 pro reingelegtem Spieler, höchstens 300.
  * 3 Sprecher pro Auftritt.
  */
-import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
+import {
+  bisHier,
+  ichZuerst,
+  type Minispiel,
+  nurEigene,
+  type Schritt,
+  type Schrittergebnis,
+} from '../../engine/minispiel';
 import {
   BONUS,
   BONUS_PRO_AUFTRITT_MAX,
@@ -48,6 +55,9 @@ export type GlaubstDuMirAktion =
   /** Der Sprecher legt fest, was er laut sagt: true = „Stimmt“. */
   | { typ: 'aussage'; spieler: SpielerId; stimmt: boolean }
   | { typ: 'wette'; spieler: SpielerId; glaube: boolean; einsatz: number };
+
+/** Lobby: So viel Zeit hat der Sprecher zusätzlich, um seinen Satz vorzulesen. */
+export const VORLESEN_MS = 20_000;
 
 /** Höchstens so viele Sprecher pro Auftritt (DECISIONS.md). */
 export const SPRECHER_PRO_AUFTRITT = 3;
@@ -257,6 +267,35 @@ export const glaubstDuMir: Minispiel<GlaubstDuMirZustand, GlaubstDuMirAktion, Be
       return { loesung: r.behauptung.wahr, begruendung: r.behauptung.erklaerung };
     }
     return {};
+  },
+
+  // Lobby: Der Sprecher liest auf seinem Handy vor, dafür bekommt er mehr Zeit. Kommt bis dahin
+  // nichts, zählt wie im Ein-Handy-Modus die Wahrheit.
+  zug(z, spieler) {
+    if (!offen(z).includes(spieler)) return null;
+    if (z.schritt === 'sprechen') {
+      return { name: `sprechen-${z.index}`, timerMs: TIMER_MS.sprecher + VORLESEN_MS };
+    }
+    return { name: `wetten-${z.index}`, timerMs: TIMER_MS.wetten };
+  },
+
+  lokal(z, spieler) {
+    const aktuell = runde(z);
+    const aufgeloest = z.schritt === 'aufloesung' || z.schritt === 'fertig';
+    // Ob die Behauptung stimmt, weiß bis zur Auflösung nur der Sprecher.
+    const verdeckt = (b: Behauptung): Behauptung => ({ ...b, wahr: false, erklaerung: '' });
+    const sichtbar =
+      aktuell && (aufgeloest || (z.schritt === 'sprechen' && aktuell.sprecher === spieler))
+        ? aktuell
+        : aktuell && { ...aktuell, behauptung: verdeckt(aktuell.behauptung) };
+    return {
+      ...z,
+      teilnehmer: ichZuerst(z.teilnehmer, spieler),
+      // Spätere Sprecher und Behauptungen verlassen den Host nicht.
+      runden: bisHier(z.runden, z.index, sichtbar),
+      // Die Wetten der anderen stehen erst in der Auflösung (dort im Ergebnis).
+      wetten: nurEigene(z.wetten, spieler),
+    };
   },
 
   zufallsAktion(z, kontext, zufall) {

@@ -27,7 +27,7 @@ export type Spielwelt = {
 export type SpielHandy = { verbindung: LobbyVerbindung; ich: string };
 
 /** Stellt ein bestimmtes Spiel an den Anfang, damit ein Test genau dieses Spiel prüfen kann. */
-function mitErstemSpiel(z: PartieZustand, id: SpielId): PartieZustand {
+export function mitErstemSpiel(z: PartieZustand, id: SpielId): PartieZustand {
   const plan = [...z.plan];
   const imPlan = plan.findIndex((p) => p.id === id);
   if (imPlan >= 0) {

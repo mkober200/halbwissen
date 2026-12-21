@@ -5,4 +5,15 @@
  */
 import type { SpielId } from '../engine/typen';
 
-export const LOBBY_SPIELE: readonly SpielId[] = ['schaetzWette', 'werVonUns', 'innereUhr'];
+export const LOBBY_SPIELE: readonly SpielId[] = [
+  'schaetzWette',
+  'werVonUns',
+  'innereUhr',
+  'fachgebiet',
+  'glaubstDuMir',
+  'handAufsHerz',
+  'kennstDuMich',
+  'hoeherOderTiefer',
+  'zeitstrahl',
+  'summen',
+];

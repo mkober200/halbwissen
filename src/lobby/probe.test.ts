@@ -49,7 +49,11 @@ describe('Probe-Lobby', () => {
     await w.vor(40 * 60_000, () => ich.sicht().partie?.phase === 'endstand');
     const partie = ich.sicht().partie;
     expect(partie?.phase).toBe('endstand');
-    expect(partie?.plan.map((p) => p.id).sort()).toEqual([...LOBBY_SPIELE, 'finale'].sort());
+    // Kurz: 5 Spiele aus der Lobby-Auswahl und das Finale.
+    const plan = partie?.plan.map((p) => p.id) ?? [];
+    expect(plan).toHaveLength(6);
+    expect(plan.at(-1)).toBe('finale');
+    for (const id of plan.slice(0, -1)) expect(LOBBY_SPIELE).toContain(id);
     expect(partie?.spieler).toHaveLength(4);
     hand.stoppe();
   });
@@ -111,10 +115,28 @@ describe('Probe-Lobby', () => {
       const phasen = new Set(sichten.map((s) => s.partie?.phase));
       expect(phasen).toEqual(new Set(['spielkarte', 'spiel', 'zwischenstand', 'endstand']));
       const spiele = new Set(sichten.map((s) => s.partie?.runde?.id).filter(Boolean));
-      expect(spiele).toEqual(new Set([...LOBBY_SPIELE, 'finale']));
+      expect(spiele.size).toBe(6);
+      for (const id of spiele) expect([...LOBBY_SPIELE, 'finale']).toContain(id);
     }
     expect(host.every((s) => s.istHost)).toBe(true);
     expect(gast.some((s) => s.privat?.zug)).toBe(true);
     expect(zuschauer.every((s) => s.privat === null)).toBe(true);
   });
+});
+
+describe('Jedes Spiel der Lobby', () => {
+  it.each(LOBBY_SPIELE)(
+    '%s: Mitspieler spielen es nur mit dem, was ihr Handy bekommt, bis zum Zwischenstand',
+    async (id) => {
+      for (const rolle of ['gast', 'host'] as const) {
+        const sichten = await sammleSichten(rolle, 21, id);
+        const runde1 = sichten.filter((s) => s.partie?.rundeIndex === 0);
+        expect(runde1.some((s) => s.partie?.runde?.id === id)).toBe(true);
+        // Die Runde kommt durch, ohne dass ein Handy hängen bleibt.
+        expect(runde1.some((s) => s.partie?.phase === 'zwischenstand')).toBe(true);
+        expect(sichten.some((s) => s.partie?.phase === 'endstand')).toBe(true);
+      }
+    },
+    60_000,
+  );
 });

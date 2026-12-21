@@ -85,6 +85,15 @@ export interface Rundenlogik<Z, A extends { typ: string }, I = never> {
    * Null, wenn der Spieler gerade nichts tun muss.
    */
   zug?(zustand: Z, spieler: SpielerId): Zug | null;
+  /**
+   * Lobby: der Zustand, wie ihn ein einzelnes Handy sehen darf (DECISIONS.md „Lobby: alle Spiele
+   * auf dem eigenen Handy“). Er hat die Form des vollen Zustands, damit dort dieselben Bildschirme
+   * laufen wie im Ein-Handy-Modus. Mit `spieler`: Seine eigenen Eingaben bleiben, die der anderen
+   * und alle Lösungen fehlen, bis sie aufgelöst sind; er steht in `teilnehmer` vorn, denn wer dort
+   * als Erster offen ist, ist in der Ein-Handy-Ansicht „dran“. Ohne `spieler` (null): nur, was
+   * alle sehen dürfen (Anzeige-Schritte und Zuschauer).
+   */
+  lokal?(zustand: Z, spieler: SpielerId | null): Z;
   /** Schlüssel, die in `oeffentlich` nie vorkommen dürfen (Prüfung in Tests und Simulation). */
   geheimeSchluessel: readonly string[];
   /** Für die Bot-Simulation: eine zufällige, meist gültige Aktion. */
@@ -120,6 +129,30 @@ export function offeneSpieler<T>(
   eingaben: Readonly<Record<SpielerId, T>>,
 ): SpielerId[] {
   return teilnehmer.filter((id) => !(id in eingaben));
+}
+
+/** Lobby: `ich` nach vorn. Wer in `teilnehmer` als Erster offen ist, ist am eigenen Handy dran. */
+export function ichZuerst(teilnehmer: readonly SpielerId[], ich: SpielerId | null): SpielerId[] {
+  return ich !== null && teilnehmer.includes(ich)
+    ? [ich, ...teilnehmer.filter((id) => id !== ich)]
+    : [...teilnehmer];
+}
+
+/** Lobby: von geheimen Eingaben bleibt nur die eigene. */
+export function nurEigene<T>(
+  eingaben: Readonly<Record<SpielerId, T>>,
+  ich: SpielerId | null,
+): Record<SpielerId, T> {
+  return ich !== null && ich in eingaben ? { [ich]: eingaben[ich] as T } : {};
+}
+
+/**
+ * Lobby: Inhalte, die erst später drankommen, verlassen den Host nicht. An ihrer Stelle steht der
+ * aktuelle Eintrag, so bleibt die Anzahl gleich („Frage 2 von 4“).
+ */
+export function bisHier<T>(liste: readonly T[], index: number, aktuell?: T): T[] {
+  const ersatz = aktuell ?? liste[index];
+  return liste.map((eintrag, i) => (i < index || ersatz === undefined ? eintrag : ersatz));
 }
 
 /** Summiert mehrere Chip-Änderungen. */

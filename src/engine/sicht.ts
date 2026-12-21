@@ -39,13 +39,35 @@ function stechenFuerAlle(z: PartieZustand) {
 }
 
 /**
+ * Anzeige-Schritte (Auflösung, Versteigerung): der Zustand ohne alles, was noch geheim ist, in
+ * der Form des vollen Zustands. Damit zeigen alle Handys dieselben Bildschirme wie im
+ * Ein-Handy-Modus (`lokal` der Rundenlogik). Solange jemand etwas eingeben muss, gibt es sie nicht.
+ */
+function anzeigeFuerAlle(z: PartieZustand): unknown {
+  if (z.phase !== 'spiel' || !z.runde) return undefined;
+  const logik = rundenlogik(z.runde.id);
+  if (!logik.lokal || logik.schritt(z.runde.zustand).offen.length > 0) return undefined;
+  return logik.lokal(z.runde.zustand, null);
+}
+
+/** Solange jemand etwas eingeben muss: der Zustand, wie ihn das Handy dieses Spielers sehen darf. */
+function lokalFuer(z: PartieZustand, spieler: SpielerId): unknown {
+  if (z.phase !== 'spiel' || !z.runde) return null;
+  const logik = rundenlogik(z.runde.id);
+  if (!logik.lokal || logik.schritt(z.runde.zustand).offen.length === 0) return null;
+  return logik.lokal(z.runde.zustand, spieler);
+}
+
+/**
  * Die öffentliche Sicht für alle Handys im Raum. Baut auf `oeffentlicherZustand` auf und lässt
  * zusätzlich den Zufall weg: Mit ihm ließe sich vorhersagen, was als Nächstes gelost wird.
  */
 export function oeffentlicheSicht(z: PartieZustand) {
-  const { zufall: _zufall, stechen: _stechen, ...rest } = oeffentlicherZustand(z);
+  const { zufall: _zufall, stechen: _stechen, runde, ...rest } = oeffentlicherZustand(z);
+  const anzeige = anzeigeFuerAlle(z);
   return {
     ...rest,
+    runde: runde ? { ...runde, ...(anzeige !== undefined ? { anzeige } : {}) } : null,
     stechen: stechenFuerAlle(z),
     /** Wer seinen Joker noch ziehen muss; die verdeckten Karten selbst sieht niemand. */
     jokerOffen: nochZiehen(
@@ -103,6 +125,11 @@ export type PrivateSicht = {
   zug: Zug | null;
   /** Private Sicht des laufenden Spiels (`privat` der Rundenlogik). */
   runde: unknown;
+  /**
+   * Der Zustand des laufenden Spiels, wie ihn dieses Handy sehen darf (`lokal` der Rundenlogik),
+   * solange jemand etwas eingeben muss; sonst null.
+   */
+  lokal: unknown;
   /** Eigene Schätzung im Stechen; null = keine Eingabe, undefined = noch offen oder nicht dabei. */
   stechen: number | null | undefined;
 };
@@ -122,6 +149,7 @@ export function privateSicht(z: PartieZustand, spieler: SpielerId): PrivateSicht
       z.phase === 'spiel' && z.runde
         ? rundenlogik(z.runde.id).privat(z.runde.zustand, spieler)
         : null,
+    lokal: lokalFuer(z, spieler),
     stechen: z.phase === 'stechen' ? z.stechen?.schaetzungen[spieler] : undefined,
   };
 }
@@ -129,7 +157,9 @@ export function privateSicht(z: PartieZustand, spieler: SpielerId): PrivateSicht
 /**
  * Darf dieses Handy diese Aktion schicken (SPEC 4.6, 18.4)? Der Host steuert den Ablauf (weiter,
  * Pause, Spieler entfernen, beenden). Alle anderen schicken nur Eingaben für sich selbst. Timer
- * laufen beim Host ab: „Zeit abgelaufen“ kommt nie von einem Mitspieler.
+ * laufen beim Host ab. „Zeit abgelaufen“ darf ein Mitspieler nur für sich selbst melden: Bei
+ * Geschicklichkeitsspielen misst das eigene Handy die Zeit (SPEC 18.7), und wer sie für sich
+ * selbst verfallen lässt, schadet nur sich.
  */
 export function darfSenden(aktion: PartieAktion, von: SpielerId, hostId: SpielerId): boolean {
   const istHost = von === hostId;
@@ -142,7 +172,6 @@ export function darfSenden(aktion: PartieAktion, von: SpielerId, hostId: Spieler
       const innen = aktion.aktion as { typ?: unknown; spieler?: unknown } | null | undefined;
       // Von einem anderen Handy kann alles kommen, auch Unsinn.
       if (typeof innen !== 'object' || innen === null) return false;
-      if (innen.typ === 'zeitAbgelaufen') return false;
       // Aktionen ohne Spieler steuern den Ablauf (z. B. „weiter“ nach der Auflösung).
       if (innen.spieler === undefined) return istHost;
       return innen.spieler === von;

@@ -180,7 +180,7 @@ describe('Partie in der Lobby (SPEC 18.4)', () => {
     // Niemand stimmt für einen anderen ab oder lässt dessen Zeit ablaufen.
     const fuerB = { typ: 'abgabe', spieler: b.ich, stimme: a.ich, einsatz: 0 };
     a.verbindung.sende(runde(fuerB));
-    a.verbindung.sende(runde({ typ: 'zeitAbgelaufen', spieler: a.ich }));
+    a.verbindung.sende(runde({ typ: 'zeitAbgelaufen', spieler: b.ich }));
     await w.setze();
     expect(a.verbindung.sicht().abgelehnt?.grund).toBe('nicht-erlaubt');
     expect((vollerZustand(host)!.runde!.zustand as { abgaben: object }).abgaben).toEqual({});
@@ -553,11 +553,14 @@ describe('Ganze Partien über die Leitung', () => {
           partie?: { runde?: { id: string } | null } | null;
         };
         if (nachricht.t !== 'stand' || !nachricht.partie) continue;
-        const schluessel = alleSchluessel(nachricht.partie);
+        // Die Anzeige für alle (`anzeige`) hat die Form des vollen Zustands, also auch dessen
+        // Schlüssel, nur ohne geheime Werte. Das prüft `src/games/lokal.test.ts` an den Werten.
+        const runde = nachricht.partie.runde as { id: string; anzeige?: unknown } | null;
+        const ohneAnzeige = runde ? { ...runde, anzeige: undefined } : null;
+        const schluessel = alleSchluessel({ ...nachricht.partie, runde: ohneAnzeige });
         for (const tabu of ['zufall', 'stechenFragen', 'reserve', 'inhalte']) {
           expect(schluessel.has(tabu)).toBe(false);
         }
-        const runde = nachricht.partie.runde;
         if (!runde) continue;
         for (const geheim of rundenlogik(runde.id as never).geheimeSchluessel) {
           expect([runde.id, geheim, schluessel.has(geheim)]).toEqual([runde.id, geheim, false]);

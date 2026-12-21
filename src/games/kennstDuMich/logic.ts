@@ -4,7 +4,14 @@
  * tippen geheim, was sie gewählt hat, und setzen 0–300 Chips darauf: richtig doppelt, falsch
  * weg. Die Person im Mittelpunkt bekommt +50 für jeden, der richtig tippt, höchstens 300.
  */
-import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
+import {
+  bisHier,
+  ichZuerst,
+  type Minispiel,
+  nurEigene,
+  type Schritt,
+  type Schrittergebnis,
+} from '../../engine/minispiel';
 import {
   BONUS,
   BONUS_PRO_AUFTRITT_MAX,
@@ -250,6 +257,19 @@ export const kennstDuMich: Minispiel<KennstDuMichZustand, KennstDuMichAktion, En
     if (r && r.person === spieler && z.schritt === 'tippen') return { eigeneWahl: z.antwort };
     const tipp = z.tipps[spieler];
     return tipp ? { eigenerTipp: tipp } : {};
+  },
+
+  lokal(z, spieler) {
+    const aufgeloest = z.schritt === 'aufloesung' || z.schritt === 'fertig';
+    return {
+      ...z,
+      teilnehmer: ichZuerst(z.teilnehmer, spieler),
+      // Spätere Personen und Fragen verlassen den Host nicht.
+      runden: bisHier(z.runden, z.index),
+      // Was die Person gewählt hat, weiß bis zur Auflösung nur sie selbst.
+      antwort: aufgeloest || runde(z)?.person === spieler ? z.antwort : null,
+      tipps: nurEigene(z.tipps, spieler),
+    };
   },
 
   zufallsAktion(z, kontext, zufall) {
