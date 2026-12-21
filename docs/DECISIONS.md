@@ -2124,8 +2124,8 @@ Format pro Eintrag:
 ## 2026-12-21 · Fanfare bei der Siegerehrung
 
 - **Betrifft:** Podium (SPEC 10.2), „Klänge selbst errechnet“
-- **Entscheidung:** Bei der Siegerehrung läuft vor Platz 1 der Trommelwirbel; sein Schlussschlag fällt genau auf das Erscheinen von Platz 1, dann spielt eine Trompeten-Fanfare (gut 7 Sekunden). Wer das Podium überspringt, hört nur die Fanfare. Die Fanfare ist als einziger Klang keine eigene Rechnung, sondern eine Aufnahme, die Lars ausgesucht hat („Trumpet Fanfare - Free Sound Effect“, als Video von YouTube), gekürzt auf den Ton ohne Stille (`assets/klaenge/fanfare.mp3`). Mit „Sound“ aus bleibt sie still.
-- **Begründung:** Wunsch des Nutzers am 21.12.2026 („diese fanfare“, vorher „benutze einfach die original mp3“). **Vor der Veröffentlichung offen:** Woher die Aufnahme stammt und unter welcher Lizenz sie steht, ist nicht geprüft; „Free“ im Titel reicht als Nachweis nicht. Vor dem Gang in die Stores Quelle und Lizenz klären oder die Fanfare ersetzen.
+- **Entscheidung:** Bei der Siegerehrung läuft vor Platz 1 der Trommelwirbel; sein Schlussschlag fällt genau auf das Erscheinen von Platz 1, dann spielt eine Trompeten-Fanfare (gut 7 Sekunden). Wer das Podium überspringt, hört nur die Fanfare. Die Fanfare ist als einziger Klang keine eigene Rechnung, sondern eine Aufnahme, die Lars ausgesucht hat („Trumpet Fanfare - Free Sound Effect“ vom YouTube-Kanal „Free Sound Effects“, https://youtu.be/PJzz3dBJXoo), gekürzt auf den Ton ohne Stille (`assets/klaenge/fanfare.mp3`). Mit „Sound“ aus bleibt sie still.
+- **Begründung:** Wunsch des Nutzers am 21.12.2026 („diese fanfare“, vorher „benutze einfach die original mp3“). **Vor der Veröffentlichung offen:** Die Quelle ist bekannt (siehe oben), die Nutzungsbedingungen des Kanals sind aber nicht geprüft; „Free“ im Titel reicht als Nachweis nicht. Vor dem Gang in die Stores Quelle und Lizenz klären oder die Fanfare ersetzen.
 
 ## 2026-12-21 · Web-App für Handys ohne App Store
 
