@@ -5,7 +5,8 @@
  * das Bild. Variante „Neu“: Ein Symbol wurde ausgetauscht. Variante „Fehlt“: Eines fehlt. Unten
  * stehen immer 4 Möglichkeiten, eine davon ist die Lösung. Ein falscher Tipp kostet 5 s Strafe, man tippt
  * weiter; beim 2. ist die Aufgabe verloren. Verloren oder zu
- * spät zählt genau 15 s. Kürzeste Gesamtzeit +100, Plätze 1–5 nach Gesamtzeit +100/+75/+50/+20/+20 (`werteZeitrennen`).
+ * spät zählt genau 15 s. Chips nach Platz (Gesamtzeit), wer eine Aufgabe nicht
+ * geschafft hat, kommt hinter alle anderen und bekommt nichts (`werteZeitrennen`).
  *
  * Ein Handy: reihum, jeder hat eigene Symbole, aber pro Aufgabe dieselbe Variante. Lobby: alle
  * gleichzeitig mit denselben Aufgaben. Die Zeit misst die Oberfläche ab dem Moment, in dem sich
@@ -143,6 +144,9 @@ export function gesamtzeit(antworten: readonly Antwort[]): number | null {
   );
 }
 
+/** Aufgabe verloren oder zu spät: Wer so eine hat, bekommt keine Chips (`werteZeitrennen`). */
+export const nichtGeschafft = (a: Antwort): boolean => !a.richtig;
+
 /** Die Aufgabe, die dieser Spieler als Nächstes spielt. */
 export function aktuelleAufgabe(z: MerkDirDasZustand, id: SpielerId): Aufgabe | undefined {
   return z.aufgaben[id]?.[z.antworten[id]?.length ?? 0];
@@ -173,10 +177,8 @@ function aufloesen(z: MerkDirDasZustand): Schrittergebnis<MerkDirDasZustand> {
   const zeiten = Object.fromEntries(
     z.teilnehmer.map((id) => [id, gesamtzeit(z.antworten[id] ?? [])]),
   );
-  // Wer eine Aufgabe nicht geschafft hat, bekommt keine Chips (Wunsch des Nutzers).
-  const fehlgeschlagen = z.teilnehmer.filter((id) =>
-    (z.antworten[id] ?? []).some((a) => !a.richtig),
-  );
+  // Wer eine Aufgabe nicht geschafft hat, kommt nach hinten und bekommt keine Chips.
+  const fehlgeschlagen = z.teilnehmer.filter((id) => (z.antworten[id] ?? []).some(nichtGeschafft));
   const w = werteZeitrennen(zeiten, fehlgeschlagen);
   const chips = addiere(w.bonus, werteSiegerwetten(z.wetten, w.erste));
   const posten = fuegePostenZusammen(

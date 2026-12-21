@@ -648,7 +648,7 @@
     "zeitrennen": {
       "titel": "Merk dir das und Buchstabensalat",
       "p1": "Vorher wettet jeder geheim, wer am schnellsten ist. Dann spielt jeder 3 Aufgaben hintereinander, erst danach geht das Handy weiter. Am einen Handy sind es ab 6 Spielern nur 2 Aufgaben, damit es nicht zu lange dauert. Die Zeiten werden zusammengezählt.",
-      "p2": "Chips gibt es nach Gesamtzeit, wie viele Plätze, steht unter „Chips nach Platz“. Wer eine Aufgabe nicht geschafft hat, bekommt keine Chips. Sind zwei gleich schnell, teilen sie sich den Bonus ihres Platzes.",
+      "p2": "Chips gibt es nach Gesamtzeit, wie viele Plätze, steht unter „Chips nach Platz“. Wer eine Aufgabe nicht geschafft hat, landet hinter allen, die alles geschafft haben, und bekommt keine Chips, auch wenn seine Gesamtzeit kürzer ist. Sind zwei gleich schnell, teilen sie sich den Bonus ihres Platzes.",
       "p3": "Merk dir das: 8 Sekunden lang Symbole ansehen, in der ersten Aufgabe 16, dann 20, dann 24 (bei 2 Aufgaben 16 und 20). Dann fehlt eines oder eines ist neu. Unten stehen 4 Symbole, du hast 15 Sekunden, um das richtige anzutippen. Ein falscher Tipp kostet 5 Strafsekunden, dann tippst du weiter. Beim zweiten falschen Tipp ist die Aufgabe verloren. Verloren oder zu spät zählt genau 15 Sekunden.",
       "p4": "Buchstabensalat: 3 Wörter mit 4, 5 und 6 Buchstaben (bei 2 Aufgaben 4 und 5). Tipp die gemischten Buchstaben in der richtigen Reihenfolge an. Pro Wort hast du 30 Sekunden und darfst so oft neu legen, wie du willst. Jedes echte Wort aus allen Buchstaben zählt. Nicht geschafft zählt 30 Sekunden."
     },
@@ -1067,7 +1067,7 @@
     "zeitUm": "Zeit um! Das wäre die Lösung gewesen.",
     "wegnehmen": "Noch mal antippen nimmt einen Buchstaben wieder weg.",
     "schnellste": "Am schnellsten: {{namen}}",
-    "keiner": "Niemand war am schnellsten.",
+    "keiner": "Niemand hat alle Wörter geschafft.",
     "gesamtZeit": "{{sekunden}} s gesamt, {{geschafft}} von {{anzahl}} Wörtern",
     "nichtsGeschafft": "kein Wort geschafft"
   },
@@ -1134,7 +1134,7 @@
     "richtig": "Richtig!",
     "falsch": "Leider falsch.",
     "schnellster": "Am schnellsten: {{name}}",
-    "keiner": "Niemand hat es richtig.",
+    "keiner": "Niemand hat alle Aufgaben geschafft.",
     "gesamtZeit": "{{sekunden}} s gesamt, {{richtig}} von {{anzahl}} richtig",
     "nichtsRichtig": "nichts richtig",
     "strafe": "Falsch! 5 Strafsekunden. Noch ein Versuch.",
@@ -1142,6 +1142,7 @@
   },
   "zeitrennen": {
     "platz": "Platz {{platz}}",
+    "nichtAlles": "nicht alles geschafft, keine Chips",
     "chips": "Chips nach Gesamtzeit. {{plaetze}} Alle anderen bekommen nichts."
   },
   "staffel": {

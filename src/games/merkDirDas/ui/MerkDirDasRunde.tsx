@@ -38,6 +38,7 @@ import {
   type MerkDirDasZustand,
   SYMBOLE,
   waehlbar,
+  nichtGeschafft,
 } from '../logic';
 import { MERK_SYMBOLE } from './symbolset';
 import { Taste } from '@/ui/Taste';
@@ -428,8 +429,9 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const { t } = useTranslation();
   const e = z.ergebnis;
   if (!e) return null;
-  const zeit = (id: SpielerId) => e.zeiten[id] ?? Number.POSITIVE_INFINITY;
-  const reihe = [...z.teilnehmer].sort((a, b) => zeit(a) - zeit(b));
+  // Nach Platz: Wer alles geschafft hat, steht vorn (`werteZeitrennen`); ohne Platz ganz unten.
+  const rang = (id: SpielerId) => e.platz[id] ?? Number.POSITIVE_INFINITY;
+  const reihe = [...z.teilnehmer].sort((a, b) => rang(a) - rang(b));
   const namen = e.erste.map((id) => spielerMitId(spieler, id).name).join(', ');
   return (
     <View style={styles.block} testID="aufloesung">
@@ -457,6 +459,8 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
           ];
           if (e.platz[id] !== undefined)
             teile.unshift(t('zeitrennen.platz', { platz: e.platz[id] }));
+          if (e.platz[id] !== undefined && antworten.some(nichtGeschafft))
+            teile.push(t('zeitrennen.nichtAlles'));
           const zuWette = wettText(t, spieler, z.wetten[id], e.erste);
           if (zuWette) teile.push(zuWette);
           return (

@@ -247,6 +247,56 @@ describe('Merk dir das (SPEC 6.21, DECISIONS.md)', () => {
     expect(z.ergebnis!.chips).toEqual({ s1: 150, s3: 75 });
   });
 
+  it.each(['einHandy', 'lobby'] as const)(
+    '%s: Sieger mit falscher Wette (90 auf einen anderen) bekommt Platz 1 +150 und −90 = +60',
+    (modus) => {
+      let z = spieleRunde(merkDirDas, mitWetten(modus), spieler, [
+        { typ: 'wette', spieler: 's1', auf: 's2', einsatz: 90 },
+        ohneWette('s2'),
+        ohneWette('s3'),
+      ]).zustand;
+      const zeiten: Record<string, number[]> = {
+        s1: [1000, 1000, 1000],
+        s2: [3000, 3000, 3000],
+        s3: [5000, 5000, 5000],
+      };
+      // Lobby: alle im Gleichschritt; Ein Handy: einer nach dem anderen. Diese Reihenfolge passt
+      // für beide, weil am einen Handy nur der Erste offen ist.
+      for (let i = 0; i < 3; i += 1) {
+        for (const id of ['s1', 's2', 's3']) {
+          if (modus === 'lobby') z = tu(z, richtig(z, id, zeiten[id]![i]!));
+        }
+      }
+      if (modus === 'einHandy') {
+        for (const id of ['s1', 's2', 's3']) z = dreiAufgaben(z, id, zeiten[id]!);
+      }
+      expect(z.ergebnis).toMatchObject({ erste: ['s1'], platz: { s1: 1, s2: 2, s3: 3 } });
+      expect(z.ergebnis!.chips.s1).toBe(60);
+      expect(z.ergebnis!.posten!.s1).toEqual([
+        { art: 'platz', betrag: 150, anzahl: 1 },
+        { art: 'wetteVerloren', betrag: -90, ziel: 's2' },
+      ]);
+      expect(merkDirDas.posten!(z)).toBe(z.ergebnis!.posten);
+    },
+  );
+
+  it('insgesamt am schnellsten, aber eine Aufgabe verpasst: hinten, keine Chips, Wetten gehen an den Schnellsten, der alles geschafft hat', () => {
+    let z = spieleRunde(merkDirDas, mitWetten(), spieler, [
+      { typ: 'wette', spieler: 's1', auf: 's2', einsatz: 90 },
+      { typ: 'wette', spieler: 's2', auf: 's1', einsatz: 50 },
+      ohneWette('s3'),
+    ]).zustand;
+    z = dreiAufgaben(z, 's1', [1000, 1000, null]); // 17 s, eine verpasst
+    z = dreiAufgaben(z, 's2', [8000, 8000, 8000]); // 24 s
+    z = dreiAufgaben(z, 's3', [9000, 9000, 9000]); // 27 s
+    expect(z.ergebnis).toMatchObject({
+      zeiten: { s1: 17000, s2: 24000, s3: 27000 },
+      erste: ['s2'],
+      platz: { s2: 1, s3: 2, s1: 3 },
+      chips: { s1: 90, s2: 100, s3: 75 },
+    });
+  });
+
   it('niemand trifft: keine Chips', () => {
     let z = start();
     for (const s of spieler) z = dreiAufgaben(z, s.id, [null, null, null]);

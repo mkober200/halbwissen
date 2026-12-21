@@ -4,8 +4,8 @@
  * am schnellsten ist. Dann legt jeder 3 Wörter hintereinander (4, 5 und 6 Buchstaben): Die
  * Buchstaben erscheinen gemischt, wer sie in der richtigen Reihenfolge antippt, hat das Wort.
  * Jedes Wort aus der Prüfwortliste, das alle Buchstaben nutzt, zählt. Innerhalb der 30 s darf man
- * beliebig oft neu legen; nicht geschafft zählt mit 30 s. Plätze nach Gesamtzeit +100/+75/+50/
- * +20/+20 (`werteZeitrennen`).
+ * beliebig oft neu legen; nicht geschafft zählt mit 30 s. Chips nach Platz (Gesamtzeit), wer ein
+ * Wort nicht geschafft hat, kommt hinter alle anderen und bekommt nichts (`werteZeitrennen`).
  *
  * Ein Handy: reihum, jeder bekommt eigene Wörter gleicher Länge. Lobby: alle gleichzeitig mit
  * denselben Wörtern. Die Zeit misst die Oberfläche (SPEC 18.7).
@@ -67,6 +67,9 @@ export type SalatAufgabe = {
 };
 
 export type SalatAntwort = { eingabe: string; zeitMs: number } | null;
+
+/** Wort nicht geschafft: Wer so eins hat, bekommt keine Chips (`werteZeitrennen`). */
+export const nichtGeschafft = (a: SalatAntwort): boolean => a === null;
 
 export type SalatErgebnis = {
   /** Gesamtzeit in ms (nicht geschafft zählt mit 30 s); `null` = kein Wort geschafft. */
@@ -148,10 +151,8 @@ function aufloesen(z: BuchstabensalatZustand): Schrittergebnis<BuchstabensalatZu
   const zeiten = Object.fromEntries(
     z.teilnehmer.map((id) => [id, gesamtzeit(z.antworten[id] ?? [])]),
   );
-  // Wer eine Aufgabe nicht geschafft hat, bekommt keine Chips (Wunsch des Nutzers).
-  const fehlgeschlagen = z.teilnehmer.filter((id) =>
-    (z.antworten[id] ?? []).some((a) => a === null),
-  );
+  // Wer ein Wort nicht geschafft hat, kommt nach hinten und bekommt keine Chips.
+  const fehlgeschlagen = z.teilnehmer.filter((id) => (z.antworten[id] ?? []).some(nichtGeschafft));
   const w = werteZeitrennen(zeiten, fehlgeschlagen);
   const chips = addiere(w.bonus, werteSiegerwetten(z.wetten, w.erste));
   const posten = fuegePostenZusammen(

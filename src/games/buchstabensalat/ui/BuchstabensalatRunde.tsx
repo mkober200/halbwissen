@@ -50,6 +50,7 @@ import {
   istLoesung,
   anzahlAufgaben,
   wortNummer,
+  nichtGeschafft,
 } from '../logic';
 import { Taste } from '@/ui/Taste';
 
@@ -494,8 +495,9 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const { t } = useTranslation();
   const e = z.ergebnis;
   if (!e) return null;
-  const zeit = (id: SpielerId) => e.zeiten[id] ?? Number.POSITIVE_INFINITY;
-  const reihe = [...z.teilnehmer].sort((a, b) => zeit(a) - zeit(b));
+  // Nach Platz: Wer alles geschafft hat, steht vorn (`werteZeitrennen`); ohne Platz ganz unten.
+  const rang = (id: SpielerId) => e.platz[id] ?? Number.POSITIVE_INFINITY;
+  const reihe = [...z.teilnehmer].sort((a, b) => rang(a) - rang(b));
   const sekunden = (ms: number) => (ms / 1000).toFixed(1).replace('.', ',');
   return (
     <View style={styles.block} testID="aufloesung">
@@ -526,6 +528,8 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
                   anzahl: anzahlAufgaben(z),
                 }),
           );
+          if (e.platz[id] !== undefined && antworten.some(nichtGeschafft))
+            teile.push(t('zeitrennen.nichtAlles'));
           const zuWette = wettText(t, spieler, z.wetten[id], e.erste);
           if (zuWette) teile.push(zuWette);
           return (

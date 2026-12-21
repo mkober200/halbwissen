@@ -159,6 +159,35 @@ describe('Buchstabensalat (SPEC 6.22, DECISIONS.md)', () => {
     expect(buchstabensalat.fertig(tu(z, { typ: 'weiter' }))).toBe(true);
   });
 
+  it('insgesamt am schnellsten, aber ein Wort verpasst: hinten, keine Chips, Wetten gehen an den Schnellsten, der alles geschafft hat', () => {
+    let z = spieleRunde(buchstabensalat, mitWetten(), spieler, [
+      { typ: 'wette', spieler: 's1', auf: 's2', einsatz: 90 },
+      ohneWette('s2'),
+      ohneWette('s3'),
+    ]).zustand;
+    z = dreiWoerter(z, 's1', [1000, 1000, null]); // 32 s, ein Wort verpasst
+    z = dreiWoerter(z, 's2', [12000, 12000, 12000]); // 36 s
+    z = dreiWoerter(z, 's3', [4000, 4000, 4000]); // 12 s
+    expect(z.ergebnis).toMatchObject({ erste: ['s3'], platz: { s3: 1, s2: 2, s1: 3 } });
+    expect(z.ergebnis!.chips).toEqual({ s1: -90, s2: 75, s3: 150 });
+  });
+
+  it('Sieger mit falscher Wette (90 auf einen anderen): Platz 1 +150 und −90 = +60', () => {
+    let z = spieleRunde(buchstabensalat, mitWetten(), spieler, [
+      { typ: 'wette', spieler: 's1', auf: 's2', einsatz: 90 },
+      ohneWette('s2'),
+      ohneWette('s3'),
+    ]).zustand;
+    z = dreiWoerter(z, 's1', [1000, 1000, 1000]);
+    z = dreiWoerter(z, 's2', [5000, 5000, 5000]);
+    z = dreiWoerter(z, 's3', [6000, 6000, 6000]);
+    expect(z.ergebnis!.chips.s1).toBe(60);
+    expect(z.ergebnis!.posten!.s1).toEqual([
+      { art: 'platz', betrag: 150, anzahl: 1 },
+      { art: 'wetteVerloren', betrag: -90, ziel: 's2' },
+    ]);
+  });
+
   it('Gleichstand vorn: beide je +75', () => {
     let z = start();
     z = dreiWoerter(z, 's1', [1000, 1000, 1000]);
