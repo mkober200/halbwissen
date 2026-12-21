@@ -385,7 +385,7 @@
       "schritt1": "Thema und Anfangsbuchstabe erscheinen, z. B. „Tier mit K“.",
       "schritt2": "Schreib geheim eine Antwort (30 Sekunden). Das Handy geht verdeckt reihum.",
       "schritt3": "Alle Antworten werden aufgedeckt. Was nicht in der Liste steht, entscheidet ihr zusammen.",
-      "chips": "Richtig und einzigartig +70. Doppelte oder falsche Antworten 0.",
+      "chips": "Richtig und einzigartig +70, richtig, aber doppelt +20. Am einen Handy ab 6 Spielern (nur 2 Aufgaben) +105 und +30. Falsch: 0.",
       "lobby": {
         "schritt2": "Schreib geheim eine Antwort auf deinem Handy (30 Sekunden).",
         "schritt3": "Aufdecken. Steht etwas nicht in der Liste, stimmen die anderen ab."
@@ -397,7 +397,7 @@
       "schritt1": "Ein seltener, echter Begriff erscheint. Reihum ist einer der Erfinder und sieht als Einziger die wahre Bedeutung.",
       "schritt2": "Der Erfinder schreibt geheim eine falsche Bedeutung (90 Sekunden).",
       "schritt3": "Die anderen wählen geheim aus drei Bedeutungen: der wahren, der erfundenen und einem Köder der App.",
-      "chips": "Wahre gefunden +60. Erfinder +50 pro reingelegtem Spieler. Köder bringt niemandem etwas."
+      "chips": "Wahre gefunden +75. Erfinder +50 pro reingelegtem Spieler. Köder bringt niemandem etwas."
     },
     "einerMeinung": {
       "name": "Einer Meinung",
@@ -405,7 +405,7 @@
       "schritt1": "Frage lesen.",
       "schritt2": "Geheim eine kurze Antwort schreiben (30 Sekunden). Das Handy geht verdeckt reihum.",
       "schritt3": "Gleiche Antworten werden gezählt. Was dasselbe meint, legt ihr zusammen.",
-      "chips": "+30 pro Spieler mit derselben Antwort, höchstens 150 pro Runde.",
+      "chips": "+50 pro Spieler mit derselben Antwort, höchstens 150 pro Runde.",
       "lobby": {
         "schritt2": "Geheim eine kurze Antwort auf deinem Handy schreiben (30 Sekunden).",
         "schritt3": "Gleiche Antworten werden gezählt. Was dasselbe meint, legt der Host zusammen: Ruft es ihm zu."
@@ -759,6 +759,7 @@
         "gefunden_one": "1 Antwort gefunden",
         "gefunden_other": "{{count}} Antworten gefunden",
         "einzigartig": "Antwort, die sonst niemand hatte",
+        "richtigDoppelt": "Richtig, aber nicht als Einziger",
         "wahrErkannt": "Echte Bedeutung erkannt",
         "reingefallen_one": "1 Spieler auf die Erfindung reingefallen",
         "reingefallen_other": "{{count}} Spieler auf die Erfindung reingefallen",

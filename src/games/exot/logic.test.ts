@@ -9,9 +9,12 @@ import {
   chipsFuer,
   exot,
   type ExotAktion,
+  exotWerte,
   type ExotZustand,
   findeInListe,
+  type Gruppe,
   gruppiere,
+  istEinzigartig,
   passtBuchstabe,
 } from './logic';
 
@@ -117,14 +120,50 @@ describe('Exot (SPEC 6.5)', () => {
     expect(zwei[0]!.spieler).toEqual(['s1', 's2']);
   });
 
-  it('gibt nur einzigartigen richtigen Antworten Chips', () => {
+  it('gibt einzigartigen richtigen Antworten +70, doppelten richtigen +20, falschen nichts', () => {
     expect(
       chipsFuer([
         { anzeige: 'Katze', spieler: ['s1', 's2'], quelle: 'liste', zaehlt: true },
         { anzeige: 'Koala', spieler: ['s3'], quelle: 'liste', zaehlt: true },
         { anzeige: 'Kiwi', spieler: ['s4'], quelle: 'neu', zaehlt: false },
       ]),
-    ).toEqual({ s3: EXOT.einzigartig });
+    ).toEqual({ s1: EXOT.doppelt, s2: EXOT.doppelt, s3: EXOT.einzigartig });
+    expect(EXOT.einzigartig).toBe(70);
+    expect(EXOT.doppelt).toBe(20);
+  });
+
+  it('zählt bei nur 2 Aufgaben jede anderthalbfach (+105 / +30), Höchstwert bleibt 210', () => {
+    const gruppen: Gruppe[] = [
+      { anzeige: 'Katze', spieler: ['s1', 's2'], quelle: 'liste', zaehlt: true },
+      { anzeige: 'Koala', spieler: ['s3'], quelle: 'liste', zaehlt: true },
+    ];
+    expect(chipsFuer(gruppen, 2)).toEqual({ s1: 30, s2: 30, s3: 105 });
+    expect(chipsFuer(gruppen, 3)).toEqual({ s1: 20, s2: 20, s3: 70 });
+    expect(exotWerte(2).einzigartig * 2).toBe(exotWerte(3).einzigartig * 3);
+    // Am einen Handy ab 6 Spielern: 2 Aufgaben, also die höheren Werte im Ablauf.
+    const sechs = spielerListe(6);
+    const k6 = kontext(sechs);
+    let r: { zustand: ExotZustand; chips?: Record<string, number> } = {
+      zustand: exot.start({ spieler: sechs, modus: 'einHandy' }, [tier, band], new Zufall(1)),
+    };
+    ['Koala', 'Katze', 'Katze', null, null, null].forEach((text, i) => {
+      const spieler = sechs[i]!.id;
+      const aktion: Aktion =
+        text === null ? { typ: 'zeitAbgelaufen', spieler } : { typ: 'schreiben', spieler, text };
+      r = ok(exot.reduce(r.zustand, aktion, k6));
+    });
+    expect(r.chips).toEqual({ [sechs[0]!.id]: 105, [sechs[1]!.id]: 30, [sechs[2]!.id]: 30 });
+  });
+
+  it('zeigt im Info-Fenster, ob eine Antwort einzigartig oder doppelt war', () => {
+    const r = alleSchreiben(neu(), ['Katze', 'Kater', 'Koala', null]);
+    expect(exot.posten!(r.zustand)).toEqual({
+      s1: [{ art: 'richtigDoppelt', betrag: 20 }],
+      s2: [{ art: 'richtigDoppelt', betrag: 20 }],
+      s3: [{ art: 'einzigartig', betrag: 70 }],
+    });
+    expect(istEinzigartig(105)).toBe(true);
+    expect(istEinzigartig(30)).toBe(false);
   });
 
   it('läuft ab: geheim schreiben, aufdecken mit Chips, nächste Aufgabe', () => {
@@ -133,7 +172,7 @@ describe('Exot (SPEC 6.5)', () => {
     expect(exot.schritt(z).offen).toEqual(ids);
     const r = alleSchreiben(z, ['Katze', 'Kater', 'Koala', null]);
     expect(r.zustand.schritt).toBe('aufdecken');
-    expect(r.chips).toEqual({ s3: 70 });
+    expect(r.chips).toEqual({ s1: 20, s2: 20, s3: 70 });
     expect(ansicht(r.zustand).antwortGruppen).toHaveLength(2);
     const weiter = tu(r.zustand, { typ: 'weiter' });
     expect(weiter).toMatchObject({ schritt: 'schreiben', index: 1, eingaben: {} });
@@ -151,7 +190,7 @@ describe('Exot (SPEC 6.5)', () => {
     const ende = ok(versuch(nachKiwi.zustand, { typ: 'zeitAbgelaufen', spieler: 's2' }));
     expect(ende.zustand.schritt).toBe('aufdecken');
     // Kiwi abgelehnt, Kolkrabe zählt (Zeit um), Koala doppelt.
-    expect(ende.chips).toEqual({ s2: 70 });
+    expect(ende.chips).toEqual({ s2: 70, s3: 20, s4: 20 });
   });
 
   it('verrät Liste und fremde Eingaben nicht vor dem Aufdecken', () => {
@@ -254,7 +293,7 @@ describe('Exot in der Lobby (DECISIONS „Exot in der Lobby“)', () => {
     z = ok(vl(z, { typ: 'stimme', spieler: 's3', zaehlt: false })).zustand;
     const ende = ok(vl(z, { typ: 'zeitAbgelaufen', spieler: 's4' }));
     expect(ende.zustand.schritt).toBe('aufdecken');
-    expect(ende.chips).toEqual({ s1: 70 });
+    expect(ende.chips).toEqual({ s1: 70, s2: 20, s3: 20, s4: 20 });
     // Niemand stimmt ab: zählt ebenfalls.
     let leer = r.zustand;
     for (const id of ['s2', 's3', 's4']) {
@@ -278,7 +317,8 @@ describe('Exot in der Lobby (DECISIONS „Exot in der Lobby“)', () => {
   it('zählt eine Antwort ohne Abstimmung, wenn alle sie geschrieben haben', () => {
     const r = schreibe(lobby(), ['Kiwi', 'Kiwi', 'Kiwi', 'Kiwi']);
     expect(r.zustand.schritt).toBe('aufdecken');
-    expect(r.chips).toEqual({});
+    // Richtig, aber doppelt: jeder +20, also für alle gleich.
+    expect(r.chips).toEqual({ s1: 20, s2: 20, s3: 20, s4: 20 });
     expect(ansicht(r.zustand).antwortGruppen[0]).toMatchObject({ zaehlt: true, quelle: 'neu' });
   });
 

@@ -46,6 +46,8 @@ export type PostenArt =
   | 'gefunden'
   /** Exot: Antwort, die sonst niemand hatte. */
   | 'einzigartig'
+  /** Exot: richtige Antwort, die auch andere hatten. */
+  | 'richtigDoppelt'
   /** Erfundene Wahrheit: den echten Begriff erkannt. */
   | 'wahrErkannt'
   /** Erfundene Wahrheit: `anzahl` Spieler sind auf die eigene Erfindung reingefallen. */

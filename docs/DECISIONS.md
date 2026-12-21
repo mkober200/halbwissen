@@ -2340,3 +2340,26 @@ Format pro Eintrag:
   - **Damit nichts hängen bleibt:** Fehlen nur noch Spieler, deren Handy nicht verbunden ist (App geschlossen, kein Netz), startet das Handy des Hosts die Runde nach 2 Sekunden ohne sie; auf der Karte steht „Mia ist nicht verbunden und wird übersprungen.“ Fehlt jemand, der verbunden ist, aber nicht tippt, bekommt der Host 30 Sekunden nachdem er selbst bereit ist den Knopf „Trotzdem starten“. Wird der Letzte, der fehlt, entfernt, startet die Runde sofort. In der Pause startet nichts; beim Fortsetzen geht es los, wenn alle bereit sind.
   - Im Ein-Handy-Modus ändert sich nichts.
 - **Begründung:** Wunsch des Nutzers (21.12.2026): „bevor man in das Spiel geht nach der Anleitung ‚ich bin bereit‘ machen … erst wenn alle bereit sind die Runde startet, damit wirklich jeder das Spiel verstanden hat“ und „verhindere aber, dass es dann gar nicht weiter geht, weil jemand das Spiel geschlossen hat“.
+
+## 2026-12-21 · Chip-Balance: gute Runde etwa 150
+
+- **Betrifft:** SPEC 6.5 Exot, 6.8 Erfundene Wahrheit, 6.13 Einer Meinung; DECISIONS „Chip-Balance: Ausreißer angeglichen“, „Chip-Balance: Einer Meinung höchstens 150“, „Exot: Ablauf und Sonderfälle“, „Exot in der Lobby“; `EXOT`, `ERFUNDENE_WAHRHEIT`, `EINER_MEINUNG` in `src/engine/scoring.ts`
+- **Entscheidung:** Wer in einem Spiel gut spielt, soll etwa 150 Chips holen können, so viel wie Platz 1 in den Skill-Spielen. Drei Spiele lagen darunter und bekommen mehr:
+  - **Exot:** Richtig und einzigartig bleibt +70. Neu: richtig, aber auch von anderen genannt +20 (vorher 0). Am einen Handy ab 6 Spielern gibt es nur 2 Aufgaben, dort zählt jede anderthalbfach: einzigartig +105, doppelt +30. So sind pro Auftritt höchstens 210 drin, wie bei 3 Aufgaben. Gute Runde (2 einzigartig, 1 doppelt) bei 3 Aufgaben 140 → 160, bei 2 Aufgaben (1 einzigartig, 1 doppelt) 70 → 135. Schreiben in der Lobby alle dieselbe Antwort außerhalb der Liste, zählt sie wie bisher ohne Abstimmung; jeder bekommt +20. Für die Ehrung „Lexikon“ zählen weiter nur einzigartige Treffer. Im Info-Fenster heißt der neue Posten „Richtig, aber nicht als Einziger“.
+  - **Erfundene Wahrheit:** Wahre Bedeutung gefunden +75 statt +60. Erfinder weiter +50 pro Reingelegtem, höchstens 300. Gute Runde (zweimal die wahre Bedeutung) 120 → 150.
+  - **Einer Meinung:** +50 statt +30 pro anderem Spieler mit derselben Antwort, höchstens 150 pro Auftritt bleibt. Gute Runde bei 4 Spielern 90 → 150, bei 6 Spielern am einen Handy 120 → 150, große Lobby-Runden bleiben bei 150.
+  - Unverändert: alle anderen Spiele, auch Halbe-halbe und Der Topf.
+  - Spielkarte „Exot“:
+    - Prinzip: Finde eine richtige Antwort, die sonst keiner hat.
+    - 1. Thema und Anfangsbuchstabe erscheinen, z. B. „Tier mit K“. 2. Schreib geheim eine Antwort (30 Sekunden). Das Handy geht verdeckt reihum. 3. Alle Antworten werden aufgedeckt. Was nicht in der Liste steht, entscheidet ihr zusammen.
+    - Chips: Richtig und einzigartig +70, richtig, aber doppelt +20. Am einen Handy ab 6 Spielern (nur 2 Aufgaben) +105 und +30. Falsch: 0.
+  - Spielkarte „Erfundene Wahrheit“:
+    - Prinzip: Erfinde eine falsche Bedeutung, die echt klingt, und finde die wahre.
+    - 1. Ein seltener, echter Begriff erscheint. Reihum ist einer der Erfinder und sieht als Einziger die wahre Bedeutung. 2. Der Erfinder schreibt geheim eine falsche Bedeutung (90 Sekunden). 3. Die anderen wählen geheim aus drei Bedeutungen: der wahren, der erfundenen und einem Köder der App.
+    - Chips: Wahre gefunden +75. Erfinder +50 pro reingelegtem Spieler. Köder bringt niemandem etwas.
+  - Spielkarte „Einer Meinung“:
+    - Prinzip: Schreib, was die anderen auch schreiben.
+    - 1. Frage lesen. 2. Geheim eine kurze Antwort schreiben (30 Sekunden). Das Handy geht verdeckt reihum. 3. Gleiche Antworten werden gezählt. Was dasselbe meint, legt ihr zusammen.
+    - Chips: +50 pro Spieler mit derselben Antwort, höchstens 150 pro Runde.
+  - Die Sprechtexte der Erklärungen passt der Thread „Erklärvideos“ an, der sie gerade ohnehin neu vertont.
+- **Begründung:** Wunsch des Nutzers (21.12.2026): „auf manche Spiele würde ich mehr Chips als Belohnung geben, sodass man immer, wenn man ganz gut spielt, 150 Chips bekommen kann … Einer Meinung, Erfundene Wahrheit oder Exot“ und „Hauptsache so, dass man bei jedem Spiel ähnlich viele Chips bekommen kann“. Er hat den Vorschlag „Alle drei so bauen“ gewählt. Die Werte für eine gute Runde sind gerechnet, nicht in echten Runden gemessen.

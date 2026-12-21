@@ -324,6 +324,14 @@ export const TOP_ZEHN = {
 export const EXOT = {
   /** Richtige Antwort, die sonst keiner hat (DECISIONS.md „Chip-Balance“: 70 statt 100). */
   einzigartig: 70,
+  /** Richtige Antwort, die auch andere haben (DECISIONS.md „Chip-Balance: gute Runde etwa 150“). */
+  doppelt: 20,
+  /**
+   * Bei nur 2 Aufgaben (Ein Handy ab 6 Spielern) zählt jede anderthalbfach, damit pro Auftritt
+   * gleich viel drin ist: einzigartig +105, doppelt +30 (Höchstwert bleibt 210).
+   */
+  einzigartigBeiZwei: 105,
+  doppeltBeiZwei: 30,
   /** Aufgaben pro Auftritt; im Ein-Handy-Modus ab 6 Spielern weniger (DECISIONS „Ein Handy: kürzere Spiele“). */
   aufgaben: 3,
   aufgabenViele: 2,
@@ -335,8 +343,8 @@ export const EXOT = {
 
 /** Erfundene Wahrheit (SPEC 6.8, DECISIONS.md „Erfundene Wahrheit: Fachbegriff, eine Erfindung, ein Köder“). */
 export const ERFUNDENE_WAHRHEIT = {
-  /** Die wahre Bedeutung gewählt (DECISIONS.md „Chip-Balance“: 60 statt 100). */
-  wahr: 60,
+  /** Die wahre Bedeutung gewählt (DECISIONS.md „Chip-Balance: gute Runde etwa 150“: 75, vorher 60). */
+  wahr: 75,
   /** Für den Erfinder, pro Spieler, der seine Erfindung gewählt hat. */
   reingelegt: 50,
   /** Höchstens so viel Bonus pro Spieler und Auftritt (DECISIONS.md „Chips im Gleichgewicht“). */
@@ -356,8 +364,8 @@ export const ERFUNDENE_WAHRHEIT = {
 
 /** Einer Meinung (SPEC 6.13, DECISIONS.md „Einer Meinung: Ablauf und Sonderfälle“). */
 export const EINER_MEINUNG = {
-  /** Pro anderem Spieler mit derselben Antwort. */
-  proGleichem: 30,
+  /** Pro anderem Spieler mit derselben Antwort (DECISIONS.md „Chip-Balance: gute Runde etwa 150“: 50, vorher 30). */
+  proGleichem: 50,
   /**
    * Höchstens so viel Bonus pro Spieler und Auftritt (DECISIONS.md „Chip-Balance: Einer Meinung
    * höchstens 150“, vorher 300).

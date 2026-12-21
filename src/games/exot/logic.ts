@@ -11,7 +11,7 @@
  */
 import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
 import { bisHier, ichZuerst, nurEigene, offeneSpieler } from '../../engine/minispiel';
-import { bonusPosten } from '../../engine/posten';
+import type { Posten } from '../../engine/posten';
 import { EXOT } from '../../engine/scoring';
 import { korrekturGrenzen, levenshtein, normalisiere, toleranz } from '../../content/antwort';
 import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
@@ -146,12 +146,35 @@ export function gruppiere(
   return [...ausListe.values(), ...neu.map((n) => n.gruppe), ...falsch];
 }
 
-/** Chips: richtig und nur von einem Spieler genannt (SPEC 6.5 Wertung). */
-export function chipsFuer(gruppen: readonly Gruppe[]): ChipAenderung {
+/**
+ * Chips pro Antwort bei so vielen Aufgaben: Bei nur 2 Aufgaben zählt jede anderthalbfach
+ * (DECISIONS.md „Chip-Balance: gute Runde etwa 150“).
+ */
+export function exotWerte(aufgaben: number): { einzigartig: number; doppelt: number } {
+  return aufgaben <= EXOT.aufgabenViele
+    ? { einzigartig: EXOT.einzigartigBeiZwei, doppelt: EXOT.doppeltBeiZwei }
+    : { einzigartig: EXOT.einzigartig, doppelt: EXOT.doppelt };
+}
+
+/** Ob ein Betrag einer Aufgabe für eine einzigartige Antwort steht (sonst: richtig, aber doppelt). */
+export function istEinzigartig(betrag: number): boolean {
+  return betrag >= EXOT.einzigartig;
+}
+
+/**
+ * Chips: richtig und nur von einem Spieler genannt +70, richtig, aber auch von anderen genannt
+ * +20 (bei 2 Aufgaben +105 / +30).
+ */
+export function chipsFuer(
+  gruppen: readonly Gruppe[],
+  aufgaben: number = EXOT.aufgaben,
+): ChipAenderung {
+  const werte = exotWerte(aufgaben);
   const chips: Record<SpielerId, number> = {};
   for (const g of gruppen) {
-    const [einziger] = g.spieler;
-    if (g.zaehlt === true && g.spieler.length === 1 && einziger) chips[einziger] = EXOT.einzigartig;
+    if (g.zaehlt !== true) continue;
+    const betrag = g.spieler.length === 1 ? werte.einzigartig : werte.doppelt;
+    for (const id of g.spieler) chips[id] = betrag;
   }
   return chips;
 }
@@ -181,7 +204,7 @@ function weiterNachEingabe(roh: ExotZustand): Schrittergebnis<ExotZustand> {
     if (z.modus !== 'lobby' || stimmtNoch(z).length > 0) return { zustand: z };
     z = { ...z, gruppen: mitUrteil(z.gruppen, true) };
   }
-  const chips = chipsFuer(z.gruppen);
+  const chips = chipsFuer(z.gruppen, z.aufgaben.length);
   return {
     zustand: { ...z, schritt: 'aufdecken', verlauf: [...z.verlauf, chips] },
     chips,
@@ -261,10 +284,17 @@ export const exot: Minispiel<ExotZustand, ExotAktion, Aufgabe> = {
   einstieg: false,
   geheimeSchluessel: ['aufgaben', 'eingaben', 'stimmen'],
 
-  // Einziger Posten: „Antwort, die sonst niemand hatte“ (aus den Chips des Aufdeckens).
+  // Posten: „Antwort, die sonst niemand hatte“ oder „Richtig, aber nicht allein“.
   posten(z) {
     if (z.schritt !== 'aufdecken') return null;
-    return bonusPosten(z.verlauf[z.verlauf.length - 1] ?? {}, 'einzigartig');
+    // Am Betrag erkennbar (einzigartig 70/105, doppelt 20/30); in der Lobby fehlen die Aufgaben.
+    const chips = z.verlauf[z.verlauf.length - 1] ?? {};
+    const ergebnis: Record<SpielerId, Posten[]> = {};
+    for (const [id, betrag] of Object.entries(chips)) {
+      if (!betrag) continue;
+      ergebnis[id] = [{ art: istEinzigartig(betrag) ? 'einzigartig' : 'richtigDoppelt', betrag }];
+    }
+    return ergebnis;
   },
 
   inhaltsbedarf: aufgabenAnzahl,
@@ -390,10 +420,11 @@ export const exot: Minispiel<ExotZustand, ExotAktion, Aufgabe> = {
   fertig: (z) => z.schritt === 'fertig',
 
   statistik(z) {
-    // Einzigartige Treffer über alle Aufgaben.
+    // Einzigartige Treffer über alle Aufgaben (doppelte zählen nicht für „Lexikon“).
     const werte: Record<SpielerId, Record<string, number>> = {};
     for (const chips of z.verlauf) {
-      for (const id of Object.keys(chips)) {
+      for (const [id, betrag] of Object.entries(chips)) {
+        if (!istEinzigartig(betrag)) continue;
         werte[id] = { richtigWissen: (werte[id]?.richtigWissen ?? 0) + 1 };
       }
     }

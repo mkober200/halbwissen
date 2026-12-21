@@ -76,13 +76,13 @@ describe('Einer Meinung (SPEC 6.13)', () => {
     ]);
   });
 
-  it('gibt +30 pro anderem Spieler in derselben Gruppe, höchstens 150 im Auftritt', () => {
+  it('gibt +50 pro anderem Spieler in derselben Gruppe, höchstens 150 im Auftritt', () => {
     const gruppen = [
       { anzeige: 'A', spieler: ['s1', 's2', 's3'], texte: [] },
       { anzeige: 'B', spieler: ['s4'], texte: [] },
     ];
-    expect(chipsFuer(gruppen)).toEqual({ s1: 60, s2: 60, s3: 60 });
-    expect(chipsFuer(gruppen, { s1: 130, s2: 150 })).toEqual({ s1: 20, s3: 60 });
+    expect(chipsFuer(gruppen)).toEqual({ s1: 100, s2: 100, s3: 100 });
+    expect(chipsFuer(gruppen, { s1: 130, s2: 150 })).toEqual({ s1: 20, s3: 100 });
   });
 
   it('legt Karten zusammen; die Zielkarte behält ihren Namen', () => {
@@ -115,7 +115,7 @@ describe('Einer Meinung (SPEC 6.13)', () => {
     expect(ansicht(z).veraendert).toBe(true);
     const ende = tu(z, { typ: 'festlegen' });
     expect(ende.zustand.schritt).toBe('aufloesung');
-    expect(ende.chips).toEqual({ s1: 30, s2: 30, s3: 60, s4: 60, s5: 60 });
+    expect(ende.chips).toEqual({ s1: 50, s2: 50, s3: 100, s4: 100, s5: 100 });
     // Größte Gruppe zuerst.
     expect(ansicht(ende.zustand).karten[0]?.anzeige).toBe('Bier');
     z = tu(ende.zustand, { typ: 'weiter' }).zustand;
@@ -138,7 +138,7 @@ describe('Einer Meinung (SPEC 6.13)', () => {
   it('überspringt das Zusammenlegen, wenn es weniger als 2 Karten gibt', () => {
     const r = alle(neu(), ['Bier', 'Pils', 'bier', null, 'Dosenbier']);
     expect(r.zustand.schritt).toBe('aufloesung');
-    expect(r.chips).toEqual({ s1: 90, s2: 90, s3: 90, s5: 90 });
+    expect(r.chips).toEqual({ s1: 150, s2: 150, s3: 150, s5: 150 });
     const leer = alle(neu(), [null, null, null, null, null]);
     expect(leer.zustand.schritt).toBe('aufloesung');
     expect(leer.chips).toEqual({});
@@ -148,9 +148,9 @@ describe('Einer Meinung (SPEC 6.13)', () => {
     let z = alle(neu(), ['Bier', 'Chips', null, null, null]).zustand;
     const r = tu(z, { typ: 'zusammenlegen', von: 1, nach: 0 });
     expect(r.zustand.schritt).toBe('aufloesung');
-    expect(r.chips).toEqual({ s1: 30, s2: 30 });
+    expect(r.chips).toEqual({ s1: 50, s2: 50 });
     z = r.zustand;
-    expect(z.bilanz).toEqual({ s1: 30, s2: 30 });
+    expect(z.bilanz).toEqual({ s1: 50, s2: 50 });
   });
 
   it('weist doppelte, leere, zu lange und falsche Eingaben ab', () => {
@@ -209,7 +209,7 @@ describe('Einer Meinung (SPEC 6.13)', () => {
     const r2 = einerMeinung.spielerEntfernt(r.zustand, 's3', k);
     const r3 = einerMeinung.spielerEntfernt(r2.zustand, 's4', k);
     expect(r3.zustand.schritt).toBe('aufloesung');
-    expect(r3.chips).toEqual({ s1: 30, s2: 30 });
+    expect(r3.chips).toEqual({ s1: 50, s2: 50 });
   });
 
   it('zählt für die Statistik, mit wie vielen man einer Meinung war', () => {
@@ -273,7 +273,7 @@ describe('Einer Meinung (SPEC 6.13)', () => {
       const r = tu(z, { typ: 'weiter' });
       expect(r.zustand.schritt).toBe('aufloesung');
       // Kippen/Tabak (s1, s3) und Bier mit Chips (s2, s4): je +30.
-      expect(r.chips).toEqual({ s1: 30, s3: 30, s2: 30, s4: 30 });
+      expect(r.chips).toEqual({ s1: 50, s3: 50, s2: 50, s4: 50 });
       expect(einerMeinung.ablauf!(r.zustand)).toBeNull();
       // Von der Auflösung führt „weiter“ wie immer zur nächsten Frage.
       expect(tu(r.zustand, { typ: 'weiter' }).zustand).toMatchObject({
