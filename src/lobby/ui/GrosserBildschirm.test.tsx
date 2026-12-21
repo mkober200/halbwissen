@@ -3,7 +3,7 @@ import '@/i18n';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { deactivateKeepAwake, activateKeepAwakeAsync } from 'expo-keep-awake';
 import { lockAsync } from 'expo-screen-orientation';
-import { StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 
 import type { LobbySicht } from '@/net/sitzung';
 
@@ -123,6 +123,53 @@ describe('Großer Bildschirm: Warteraum (DECISIONS.md „Großer Bildschirm: Stu
     await fireEvent.press(screen.getByTestId('gross-beenden'));
     await fireEvent.press(screen.getByTestId('gross-beenden-ja'));
     expect(verlassen).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('Großer Bildschirm: Knopf „Auf Fernseher zeigen“ (DECISIONS.md)', () => {
+  const urspruenglich = Platform.OS;
+  afterEach(() => {
+    Platform.OS = urspruenglich;
+  });
+
+  it('erklärt im Warteraum auf dem iPhone das Spiegeln über das Kontrollzentrum', async () => {
+    Platform.OS = 'ios';
+    await render(<GrosserBildschirm sicht={warteraum(3)} onVerlassen={jest.fn()} />);
+    expect(screen.queryByTestId('gross-fernseher-hilfe')).toBeNull();
+    expect(screen.getByTestId('gross-fernseher-gross')).toHaveTextContent('Auf Fernseher zeigen');
+    await fireEvent.press(screen.getByTestId('gross-fernseher-gross'));
+    expect(screen.getByTestId('gross-fernseher-hilfe')).toBeOnTheScreen();
+    expect(screen.getByTestId('gross-fernseher-fernseherIos1')).toHaveTextContent(
+      /Kontrollzentrum/,
+    );
+    expect(screen.getByTestId('gross-fernseher-fernseherIos2')).toHaveTextContent(
+      /Bildschirmsynchronisierung/,
+    );
+    expect(screen.getByTestId('gross-fernseher-fernseherIos3')).toHaveTextContent(/Apple TV/);
+    expect(screen.queryByTestId('gross-fernseher-fernseherAndroid1')).toBeNull();
+    await fireEvent.press(screen.getByTestId('gross-fernseher-verstanden'));
+    expect(screen.queryByTestId('gross-fernseher-hilfe')).toBeNull();
+  });
+
+  it('nennt auf Android die Schnelleinstellungen', async () => {
+    Platform.OS = 'android';
+    await render(<GrosserBildschirm sicht={warteraum(3)} onVerlassen={jest.fn()} />);
+    await fireEvent.press(screen.getByTestId('gross-fernseher-gross'));
+    expect(screen.getByTestId('gross-fernseher-fernseherAndroid1')).toHaveTextContent(
+      /Schnelleinstellungen/,
+    );
+    expect(screen.getByTestId('gross-fernseher-fernseherAndroid2')).toHaveTextContent(/Smart View/);
+    expect(screen.queryByTestId('gross-fernseher-fernseherIos1')).toBeNull();
+  });
+
+  it('bleibt in der Partie als kleines Symbol neben der Musik', async () => {
+    const sicht = (await sammleSichten('zuschauer', 5)).find((s) => s.partie?.phase === 'spiel')!;
+    await render(<GrosserBildschirm sicht={sicht} onVerlassen={jest.fn()} />);
+    expect(screen.queryByTestId('gross-fernseher-gross')).toBeNull();
+    await fireEvent.press(screen.getByTestId('gross-fernseher'));
+    expect(screen.getByTestId('gross-fernseher-hilfe')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByTestId('gross-fernseher-verstanden'));
+    expect(screen.queryByTestId('gross-fernseher-hilfe')).toBeNull();
   });
 });
 

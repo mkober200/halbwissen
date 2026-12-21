@@ -73,6 +73,12 @@ const { WarningCircleIcon } = require('phosphor-react-native/src/icons/WarningCi
 const { MusicNotesIcon } = require('phosphor-react-native/src/icons/MusicNotes') as {
   MusicNotesIcon: Icon;
 };
+const { AirplayIcon } = require('phosphor-react-native/src/icons/Airplay') as {
+  AirplayIcon: Icon;
+};
+const { ScreencastIcon } = require('phosphor-react-native/src/icons/Screencast') as {
+  ScreencastIcon: Icon;
+};
 const { QuestionIcon } = require('phosphor-react-native/src/icons/Question') as {
   QuestionIcon: Icon;
 };
@@ -259,6 +265,8 @@ export const symbol = {
   fehler: WarningCircleIcon,
   hilfe: QuestionIcon,
   musik: MusicNotesIcon,
+  airplay: AirplayIcon,
+  streamen: ScreencastIcon,
   einstellungen: GearSixIcon,
   hell: SunIcon,
   dunkel: MoonIcon,

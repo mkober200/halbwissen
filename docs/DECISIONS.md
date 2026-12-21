@@ -2241,3 +2241,12 @@ Format pro Eintrag:
   - **Lobby:** Es gelten die Hausregeln vom Handy des Hosts. Sie liegen nicht im Raum in Firebase (keine Änderung der Sicherheitsregeln); die anderen sehen im Warteraum weiter nur Altersstufe und Länge.
   - Tempo, Startchips und Wortfilter aus SPEC 15.2 kommen noch nicht.
 - **Begründung:** Wunsch des Nutzers (21.12.: „bearbeite … die Hausregeln“). SPEC 15.2 lässt offen, wo die Hausregeln stehen, wie sie ohne Gruppen gespeichert werden und ob alle Spiele abwählbar sind.
+
+## 2026-12-21 · Großer Bildschirm: Knopf „Auf Fernseher zeigen“
+
+- **Betrifft:** DECISIONS „Großer Bildschirm: Stufe 1“, Anleitung Lobby
+- **Entscheidung:**
+  - Der große Bildschirm bekommt einen Knopf „Auf Fernseher zeigen“. Im Warteraum steht er beschriftet über „Beenden“, in der Partie als kleines Symbol neben der Musik. Symbol auf dem iPhone: AirPlay, auf Android: Streamen.
+  - Er startet das Spiegeln nicht selbst, sondern öffnet eine Karte mit drei Schritten: iPhone über das Kontrollzentrum („Bildschirmsynchronisierung“), Android über die Schnelleinstellungen („Streamen“, „Smart View“ oder „Bildschirm übertragen“). Dazu der Hinweis, dass ein Kabel auch geht. „Verstanden“ schließt die Karte.
+  - Kein echter AirPlay- oder Cast-Knopf: Er braucht ein natives Paket, das in Expo Go fehlt, und auch damit darf eine App das Spiegeln des ganzen Bildschirms nicht selbst starten (Apple erlaubt das nur über das Kontrollzentrum). Ein Cast-Knopf für Chromecast bleibt wie bisher nicht freigegeben.
+- **Begründung:** Wunsch des Nutzers (21.12.: „direkt intuitiv den AirPlay-Button einbauen, wenn er nicht stört“), Auswahl per Karte: Hilfe-Knopf.

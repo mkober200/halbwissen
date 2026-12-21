@@ -1,6 +1,6 @@
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { SafeAreaInsetsContext, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { SPIELER_MAX, SPIELER_MIN } from '@/engine/scoring';
@@ -9,12 +9,14 @@ import { MINISPIELE } from '@/games';
 import type { LobbySicht } from '@/net/sitzung';
 import { MusikKnopf } from '@/partie/ui/MusikKnopf';
 import { Avatar } from '@/ui/Avatar';
+import { Karte } from '@/ui/Karte';
 import { FensterProvider } from '@/ui/fenster';
 import { Knopf } from '@/ui/Knopf';
-import { BandFarbeProvider } from '@/ui/Kopfband';
+import { BandFarbeProvider, useBandFarbe } from '@/ui/Kopfband';
 import { Schrift, SchriftFarbeProvider } from '@/ui/Schrift';
 import { PlatzMelderProvider } from '@/ui/Scrollflaeche';
 import { spielSymbol, SYMBOL_GEWICHT, symbol } from '@/ui/symbole';
+import { Taste } from '@/ui/Taste';
 import { useTheme } from '@/ui/theme';
 import {
   abstand,
@@ -27,6 +29,7 @@ import {
   saeulenFlaeche,
   textAufFlaeche,
   textAufGold,
+  TIPPFLAECHE_MIN,
 } from '@/ui/tokens';
 
 import { type Mitglied, spielerIm, zuschauerIm } from '../raum';
@@ -51,6 +54,19 @@ const OHNE_RAND = { top: 0, right: 0, bottom: 0, left: 0 };
 
 type Props = { sicht: LobbySicht; onVerlassen: () => void };
 
+/** Auf dem iPhone heißt Spiegeln AirPlay, auf Android Streamen: passendes Symbol und Schritte. */
+function fernseherArt() {
+  return Platform.OS === 'ios'
+    ? {
+        Symbol: symbol.airplay,
+        schritte: ['fernseherIos1', 'fernseherIos2', 'fernseherIos3'] as const,
+      }
+    : {
+        Symbol: symbol.streamen,
+        schritte: ['fernseherAndroid1', 'fernseherAndroid2', 'fernseherAndroid3'] as const,
+      };
+}
+
 /**
  * Großer Bildschirm (DECISIONS.md „Großer Bildschirm: Stufe 1“): Ein Zuschauer-Gerät im
  * Querformat, das auf den Fernseher gespiegelt wird. Links der Raum-Code und die Runde, in der
@@ -72,6 +88,7 @@ export function GrosserBildschirm({ sicht, onVerlassen }: Props) {
   const leinwand = { width: breit / massstab, height: hoch / massstab };
   const hochkant = geraet.height > geraet.width;
   const inhaltHoehe = Math.min(leinwand.height, INHALT_HOEHE_MAX);
+  const [hilfe, setHilfe] = useState(false);
 
   return (
     <View
@@ -96,7 +113,7 @@ export function GrosserBildschirm({ sicht, onVerlassen }: Props) {
           </Schrift>
         ) : null}
         <View style={[styles.inhalt, { height: inhaltHoehe - (hochkant ? 64 : 0) }]}>
-          <Links sicht={sicht} onVerlassen={onVerlassen} />
+          <Links sicht={sicht} onVerlassen={onVerlassen} onFernseher={() => setHilfe(true)} />
           {sicht.partie ? (
             <>
               <Buehne
@@ -111,8 +128,70 @@ export function GrosserBildschirm({ sicht, onVerlassen }: Props) {
             <Wartende sicht={sicht} />
           )}
         </View>
+        {hilfe ? <FernseherHilfe onSchliessen={() => setHilfe(false)} /> : null}
       </View>
     </View>
+  );
+}
+
+/**
+ * Hilfe zum Spiegeln (DECISIONS.md „Großer Bildschirm: Knopf ‚Auf Fernseher zeigen‘“). Eine App
+ * darf das Spiegeln weder auf dem iPhone noch auf Android selbst starten, darum erklärt der
+ * Knopf die drei Handgriffe im Kontrollzentrum bzw. in den Schnelleinstellungen.
+ */
+function FernseherHilfe({ onSchliessen }: { onSchliessen: () => void }) {
+  const { t } = useTranslation();
+  const { farben, modus } = useTheme();
+  const { Symbol: FernseherSymbol, schritte } = fernseherArt();
+  return (
+    <View style={styles.abdunkeln} testID="gross-fernseher-hilfe">
+      <Karte style={[styles.hilfeKarte, { borderColor: kraeftigerRand[modus] }]}>
+        <View style={styles.hilfeKopf}>
+          <FernseherSymbol size={40} color={farben.text} weight={SYMBOL_GEWICHT} />
+          <Schrift art="titel" accessibilityRole="header" style={styles.flex}>
+            {t('gross.fernseherTitel')}
+          </Schrift>
+        </View>
+        {schritte.map((s, i) => (
+          <View key={s} style={styles.schritt} testID={`gross-fernseher-${s}`}>
+            <View style={[styles.nummer, { backgroundColor: akzentFlaeche.basis }]}>
+              <Schrift art="textFett" farbe={textAufFlaeche}>
+                {i + 1}
+              </Schrift>
+            </View>
+            <Schrift art="prinzip" style={styles.flex}>
+              {t(`gross.${s}`)}
+            </Schrift>
+          </View>
+        ))}
+        <Schrift gedaempft>{t('gross.fernseherHinweis')}</Schrift>
+        <Knopf
+          titel={t('gross.fernseherVerstanden')}
+          onPress={onSchliessen}
+          testID="gross-fernseher-verstanden"
+        />
+      </Karte>
+    </View>
+  );
+}
+
+/** Runder Knopf neben der Musik, in der Partie statt des beschrifteten Knopfs. */
+function FernseherKnopf({ onPress }: { onPress: () => void }) {
+  const { t } = useTranslation();
+  const band = useBandFarbe();
+  const FernseherSymbol = fernseherArt().Symbol;
+  return (
+    <Taste
+      accessibilityRole="button"
+      accessibilityLabel={t('gross.fernseher')}
+      onPress={onPress}
+      style={styles.symbolKnopf}
+      testID="gross-fernseher"
+    >
+      <View style={[styles.symbolKreis, { backgroundColor: band.kante }]}>
+        <FernseherSymbol size={24} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
+      </View>
+    </Taste>
   );
 }
 
@@ -242,7 +321,7 @@ function Code({ code, gross }: { code: string; gross: boolean }) {
  * Runde. Unten Musik und „Beenden“ (mit Nachfrage, damit niemand den Fernseher versehentlich
  * abschaltet).
  */
-function Links({ sicht, onVerlassen }: Props) {
+function Links({ sicht, onVerlassen, onFernseher }: Props & { onFernseher: () => void }) {
   const { t } = useTranslation();
   const [frage, setFrage] = useState(false);
   const { raum, partie } = sicht;
@@ -341,16 +420,30 @@ function Links({ sicht, onVerlassen }: Props) {
                 </View>
               </View>
             ) : (
-              <View style={styles.knoepfe}>
-                <MusikKnopf testID="gross-musik" />
-                <View style={styles.flex}>
+              <View style={styles.block}>
+                {/* Im Warteraum, wo eingerichtet wird, beschriftet; in der Partie nur das Symbol. */}
+                {partie ? null : (
                   <Knopf
-                    titel={t('gross.beenden')}
+                    titel={t('gross.fernseher')}
+                    symbol={fernseherArt().Symbol}
                     art="zweit"
                     kompakt
-                    onPress={() => setFrage(true)}
-                    testID="gross-beenden"
+                    onPress={onFernseher}
+                    testID="gross-fernseher-gross"
                   />
+                )}
+                <View style={styles.knoepfe}>
+                  <MusikKnopf testID="gross-musik" />
+                  {partie ? <FernseherKnopf onPress={onFernseher} /> : null}
+                  <View style={styles.flex}>
+                    <Knopf
+                      titel={t('gross.beenden')}
+                      art="zweit"
+                      kompakt
+                      onPress={() => setFrage(true)}
+                      testID="gross-beenden"
+                    />
+                  </View>
                 </View>
               </View>
             )}
@@ -593,4 +686,38 @@ const styles = StyleSheet.create({
   },
   zeileEng: { minHeight: 44 },
   kreis: { borderWidth: 3, borderRadius: 99, marginHorizontal: 3 },
+  symbolKnopf: {
+    width: TIPPFLAECHE_MIN,
+    height: TIPPFLAECHE_MIN,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  symbolKreis: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  abdunkeln: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: abstand.l,
+    backgroundColor: 'rgba(20, 19, 24, 0.6)',
+  },
+  hilfeKarte: {
+    width: 560,
+    maxWidth: '100%',
+    gap: abstand.m,
+    padding: abstand.l,
+    borderWidth: 2.5,
+    borderBottomWidth: kante.knopf,
+    borderRadius: radius.gross,
+  },
+  hilfeKopf: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
 });
