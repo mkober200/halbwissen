@@ -29,6 +29,29 @@ function auftritt(z: SummenZustand, rater: string | null) {
 const anderer = (z: SummenZustand) => z.teilnehmer.find((id) => id !== dran(z))!;
 
 describe('Summen (SPEC 6.18)', () => {
+  it('merkt nur die Songs als gezeigt, die ein Summer wirklich gesehen hat', () => {
+    let z = neu(4);
+    const ids = () => summen.gezeigt!(z);
+    expect(ids()).toEqual(vorschlaege(z).map((s) => s.id));
+    z = tu(z, { typ: 'neueVorschlaege', spieler: dran(z) }).zustand;
+    expect(ids()).toHaveLength(4);
+    z = auftritt(z, null).zustand;
+    // Der zweite Summer sieht seine ersten 2 Vorschläge.
+    expect(ids()).toHaveLength(6);
+    expect(ids()).toEqual(expect.arrayContaining(vorschlaege(z).map((s) => s.id)));
+    z = auftritt(z, null).zustand;
+    z = auftritt(z, null).zustand;
+    expect(ids()).toHaveLength(8);
+    // Von 36 gezogenen Songs gelten nur 8 als gespielt.
+    expect(new Set(ids()).size).toBe(8);
+  });
+
+  it('verrät die gezeigten Songs nicht an andere Handys', () => {
+    const z = neu(4);
+    expect(summen.lokal!(z, null).gezeigt).toEqual([]);
+    expect(JSON.stringify(summen.oeffentlich(z))).not.toContain('gezeigt');
+  });
+
   it('hat bis zu 3 Summer mit je 2 Vorschlägen und 5-mal 2 Ersatz-Vorschlägen', () => {
     const z = neu(5);
     expect(z.summer).toHaveLength(SUMMEN.summerMax);

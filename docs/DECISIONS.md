@@ -2188,3 +2188,12 @@ Format pro Eintrag:
 - **Betrifft:** Startbildschirm und Intro (DECISIONS „Startbildschirm und Intro im neuen Design“)
 - **Entscheidung:** Zwischen den runden Knöpfen oben rechts (Hell/Dunkel, Anleitung, Einstellungen) und dem Schriftzug „HALB WISSEN“ ist zusätzlicher Abstand (knapp ein Viertel der Schriftgröße). Die großen, geneigten Buchstaben ragten auf dem iPhone über ihre Zeile hinaus, das rechte Ende von „HALB“ lag dadurch unter den Knöpfen. Im Intro steht der Schriftzug entsprechend etwas tiefer, sonst ist das Intro unverändert.
 - **Begründung:** Rückmeldung des Nutzers mit Bildschirmfoto am 21.12.2026: „Die Icons sollten über der Schrift sein und sich nicht überlappen.“
+
+## 2026-12-21 · Summen: nur gezeigte Songs gelten als gespielt
+
+- **Betrifft:** SPEC 17.7 (Inhalte ohne Wiederholung), Summen; `gezeigt` in der Rundenlogik, `gesehenInRunde` in `src/engine/partie.ts`, Gesehen-Verlauf am einen Handy und beim Host der Lobby
+- **Entscheidung:**
+  - Summen zieht pro Auftritt bis zu 36 Songs (3 Summer mit je 2 Vorschlägen und 5-mal 2 neuen), zeigt aber meist nur 6 bis 10. Als gespielt gemerkt werden jetzt nur die Songs, die ein Summer wirklich als Vorschlag gesehen hat. Die übrigen kommen in späteren Partien wieder in Frage.
+  - Allgemein: Ein Spiel kann angeben, welche Inhalte es wirklich gezeigt hat (`gezeigt`). Ohne Angabe gilt wie bisher alles der Runde ab ihrem Start als gesehen.
+  - 120 neue bekannte Songs (`content/summen/paket-002.json`, 70 Familie, 50 Standard, sm-000221 bis sm-000340), Faktencheck durch den Helfer `faktencheck` mit allen Funden eingearbeitet. Insgesamt 294 Songs (145 Familie, 149 Standard).
+- **Begründung:** Bei der Gesamtprüfung am 21.12.2026 wiederholte sich Summen schon nach etwa 6 (Familie) bis 14 Partien. Der Nutzer hat den Vorschlag am selben Tag freigegeben („ja und bringe ein paar mehr songs rein“). Mit beidem reicht Summen jetzt etwa fünf- bis zehnmal so lange.

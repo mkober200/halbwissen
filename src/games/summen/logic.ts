@@ -43,6 +43,11 @@ export type SummenZustand = {
   gewaehlt: Song | null;
   auftritte: SummAuftritt[];
   ergebnis: { chips: ChipAenderung; posten?: PostenListe } | null;
+  /**
+   * Geheim: IDs der Songs, die ein Summer wirklich als Vorschlag gesehen hat. Nur sie gelten als
+   * gespielt (DECISIONS.md „Summen: nur gezeigte Songs gelten als gespielt“). Fehlt in alten Ständen.
+   */
+  gezeigt?: string[];
 };
 
 export type SummenAktion =
@@ -57,6 +62,15 @@ export function vorschlaege(z: SummenZustand): Song[] {
   if (!summer) return [];
   const start = z.neu * SUMMEN.vorschlaege;
   return (z.songs[summer] ?? []).slice(start, start + SUMMEN.vorschlaege);
+}
+
+/** Merkt die Vorschläge, die der aktuelle Summer gerade sieht, als gezeigt. */
+function mitGezeigt(z: SummenZustand): SummenZustand {
+  const bisher = z.gezeigt ?? [];
+  const neu = vorschlaege(z)
+    .map((s) => s.id)
+    .filter((id) => !bisher.includes(id));
+  return neu.length > 0 ? { ...z, gezeigt: [...bisher, ...neu] } : z;
 }
 
 /** Gibt es noch neue Vorschläge für den aktuellen Summer? */
@@ -99,7 +113,7 @@ function naechster(z: SummenZustand, ab: number): Schrittergebnis<SummenZustand>
   while (index < z.summer.length && !z.teilnehmer.includes(z.summer[index]!)) index += 1;
   const neu: SummenZustand = { ...z, index, neu: 0, gewaehlt: null };
   if (index >= z.summer.length) return aufloesen(neu);
-  return { zustand: { ...neu, schritt: 'waehlen' } };
+  return { zustand: mitGezeigt({ ...neu, schritt: 'waehlen' }) };
 }
 
 function wahl(z: SummenZustand, nummer: number): Schrittergebnis<SummenZustand> {
@@ -140,7 +154,11 @@ export const summen: Minispiel<SummenZustand, SummenAktion, Song> = {
   minSpieler: 3,
   langsam: false,
   einstieg: false,
-  geheimeSchluessel: ['songs', 'gewaehlt'],
+  geheimeSchluessel: ['songs', 'gewaehlt', 'gezeigt'],
+
+  gezeigt(z) {
+    return z.gezeigt ?? [];
+  },
 
   posten(z) {
     return z.schritt === 'aufloesung' ? (z.ergebnis?.posten ?? null) : null;
@@ -174,8 +192,9 @@ export const summen: Minispiel<SummenZustand, SummenAktion, Song> = {
       gewaehlt: null,
       auftritte: [],
       ergebnis: null,
+      gezeigt: [],
     };
-    return mitSong.length > 0 ? z : aufloesen(z).zustand;
+    return mitSong.length > 0 ? mitGezeigt(z) : aufloesen(z).zustand;
   },
 
   schritt(z): Schritt {
@@ -198,7 +217,7 @@ export const summen: Minispiel<SummenZustand, SummenAktion, Song> = {
         if (z.schritt !== 'waehlen') return fehler('falscher-schritt');
         if (!amZug(z).includes(aktion.spieler)) return fehler('nicht-offen');
         if (!neueMoeglich(z)) return fehler('keine-neuen');
-        return erfolg({ zustand: { ...z, neu: z.neu + 1 } });
+        return erfolg({ zustand: mitGezeigt({ ...z, neu: z.neu + 1 }) });
       case 'waehle':
         if (z.schritt !== 'waehlen') return fehler('falscher-schritt');
         if (!amZug(z).includes(aktion.spieler)) return fehler('nicht-offen');
@@ -270,7 +289,9 @@ export const summen: Minispiel<SummenZustand, SummenAktion, Song> = {
 
   lokal(z, spieler) {
     // In der Auflösung steht, was gesummt wurde; die übrigen Vorschläge braucht niemand.
-    if (z.schritt === 'aufloesung' || z.schritt === 'fertig') return { ...z, songs: {} };
+    if (z.schritt === 'aufloesung' || z.schritt === 'fertig') {
+      return { ...z, songs: {}, gezeigt: [] };
+    }
     // Die Vorschläge und den gewählten Song kennt nur der Summer. Was schon gesummt wurde, steht
     // erst in der Auflösung.
     const summer = z.summer[z.index];
@@ -278,6 +299,7 @@ export const summen: Minispiel<SummenZustand, SummenAktion, Song> = {
     return {
       ...z,
       songs: istSummer ? nurEigene(z.songs, spieler) : {},
+      gezeigt: [],
       gewaehlt: istSummer ? z.gewaehlt : null,
       auftritte: z.auftritte.map((a) => ({ ...a, song: { id: '', titel: '', interpret: '' } })),
     };

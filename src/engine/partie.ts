@@ -757,3 +757,15 @@ export function oeffentlicherZustand(z: PartieZustand) {
       : null,
   };
 }
+
+/**
+ * Die Inhalte der laufenden Runde, die als gesehen gelten (SPEC 17.7): alle der Runde, außer das
+ * Spiel sagt selbst, was es wirklich gezeigt hat (DECISIONS.md „Summen: nur gezeigte Songs gelten
+ * als gespielt“). Ohne laufende Runde: keine.
+ */
+export function gesehenInRunde(z: PartieZustand): string[] {
+  if (z.phase !== 'spiel' || !z.runde) return [];
+  const logik = rundenlogik(z.runde.id);
+  if (logik.gezeigt) return [...logik.gezeigt(z.runde.zustand)];
+  return z.plan[z.rundeIndex]?.inhalte.map((e) => e.id) ?? [];
+}

@@ -119,6 +119,11 @@ export interface Rundenlogik<Z, A extends { typ: string }, I = never> {
    * neu. Im Ein-Handy-Modus misst ihn die Oberfläche.
    */
   ablauf?(zustand: Z): Ablauf | null;
+  /**
+   * IDs der Inhalte, die bisher wirklich angezeigt wurden. Ohne Angabe gelten alle Inhalte der
+   * Runde ab ihrem Start als gesehen (SPEC 17.7). Summen zieht mehr Songs, als es zeigt.
+   */
+  gezeigt?(zustand: Z): readonly string[];
   /** Schlüssel, die in `oeffentlich` nie vorkommen dürfen (Prüfung in Tests und Simulation). */
   geheimeSchluessel: readonly string[];
   /** Für die Bot-Simulation: eine zufällige, meist gültige Aktion. */

@@ -8,7 +8,12 @@ import { ladeGebuendeltePools } from '../content/gebuendelt';
 import { FluechtigerGesehenSpeicher, type GesehenSpeicher } from '../content/gesehen';
 import { type Altersstufe, type Gesehen, inhaltsQuelle, type Pools } from '../content/ziehen';
 import type { Verlauf } from '../engine/auswahl';
-import { neuePartie, type PartieAktion, type PartieZustand } from '../engine/partie';
+import {
+  gesehenInRunde,
+  neuePartie,
+  type PartieAktion,
+  type PartieZustand,
+} from '../engine/partie';
 import type { Ergebnis, SpielId } from '../engine/typen';
 import { fehler } from '../engine/typen';
 import { LocalTransport } from '../net/LocalTransport';
@@ -86,10 +91,9 @@ let abmelden: (() => void) | null = null;
 
 /** IDs der Inhalte, die gerade angezeigt werden: Runde gestartet oder Stechen-Frage offen. */
 function angezeigteInhalte(vorher: PartieZustand, nachher: PartieZustand): string[] {
-  const ids: string[] = [];
-  if (nachher.phase === 'spiel' && nachher.runde && vorher.phase !== 'spiel') {
-    ids.push(...(nachher.plan[nachher.rundeIndex]?.inhalte.map((e) => e.id) ?? []));
-  }
+  // Neu Gezeigtes der laufenden Runde (beim Rundenstart alles, bei Summen nach und nach).
+  const schon = new Set(gesehenInRunde(vorher));
+  const ids = gesehenInRunde(nachher).filter((id) => !schon.has(id));
   const stechen = nachher.stechen;
   if (stechen?.schritt === 'schaetzen') {
     const vorherIndex = vorher.stechen?.schritt === 'schaetzen' ? vorher.stechen.index : -1;

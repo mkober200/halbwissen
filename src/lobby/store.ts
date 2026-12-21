@@ -7,7 +7,7 @@
 import { create } from 'zustand';
 
 import { inhaltsQuelle } from '../content/ziehen';
-import { neuePartie, type PartieAktion } from '../engine/partie';
+import { gesehenInRunde, neuePartie, type PartieAktion } from '../engine/partie';
 import { type Ergebnis, erfolg, fehler } from '../engine/typen';
 import type { LobbyDienst, RaumZugang } from '../net/dienst';
 import { HostSitzung } from '../net/HostSitzung';
@@ -46,6 +46,8 @@ let dienst: LobbyDienst | null = null;
 let verbindung: LobbyVerbindung | null = null;
 let abmelden: (() => void) | null = null;
 let gesehenBis = -1;
+/** IDs, die der Host in dieser Runde schon gemerkt hat. */
+let gemerkt = new Set<string>();
 
 /** Legt fest, worüber die Lobby läuft; null schaltet sie ab („Bald“). */
 export function setzeLobbyDienst(neu: LobbyDienst | null, probe = false): void {
@@ -81,10 +83,15 @@ function merkeGesehen(): void {
   const sitzung = verbindung?.aktuell;
   if (!(sitzung instanceof HostSitzung)) return;
   const z = sitzung.vollerZustand();
-  if (!z || z.phase !== 'spiel' || z.rundeIndex === gesehenBis) return;
-  gesehenBis = z.rundeIndex;
-  const ids = z.plan[z.rundeIndex]?.inhalte.map((e) => e.id) ?? [];
+  if (!z || z.phase !== 'spiel') return;
+  if (z.rundeIndex !== gesehenBis) {
+    gesehenBis = z.rundeIndex;
+    gemerkt = new Set();
+  }
+  // Neu Gezeigtes der laufenden Runde (beim Rundenstart alles, bei Summen nach und nach).
+  const ids = gesehenInRunde(z).filter((id) => !gemerkt.has(id));
   if (ids.length === 0) return;
+  for (const id of ids) gemerkt.add(id);
   const d = holeDienste();
   void d
     .gesehen()
