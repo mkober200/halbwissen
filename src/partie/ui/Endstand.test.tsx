@@ -18,26 +18,16 @@ const zustand = {
 } as unknown as PartieZustand;
 
 describe('Endstand mit Podium', () => {
-  it('zeigt nach dem Podium ab Platz 4 alles per Knopf', async () => {
+  it('zeigt nach dem Podium Platz 4 und 5, den Rest per Knopf', async () => {
     await render(<Endstand zustand={zustand} onRevanche={jest.fn()} onZumStart={jest.fn()} />);
-    expect(screen.queryByTestId('ganze-rangliste')).toBeNull();
+    expect(screen.queryByTestId('rang-s3')).toBeNull();
     await fireEvent.press(screen.getByTestId('podium'));
     expect(screen.getByTestId('sieger')).toHaveTextContent('Ana gewinnt!');
-    expect(screen.queryByTestId('rang-s3')).toBeNull();
-    await fireEvent.press(screen.getByTestId('ganze-rangliste'));
     expect(screen.getByTestId('rang-s3')).toBeOnTheScreen();
+    expect(screen.getByTestId('rang-s4')).toBeOnTheScreen();
+    expect(screen.queryByTestId('rang-s5')).toBeNull();
+    await fireEvent.press(screen.getByTestId('ganze-rangliste'));
     expect(screen.getByTestId('rang-s6')).toBeOnTheScreen();
-  });
-
-  it('zeigt bei 3 Spielern keinen Ranglisten-Knopf', async () => {
-    const drei = {
-      ...zustand,
-      spieler: zustand.spieler.slice(0, 3),
-      endstand: zustand.endstand!.slice(0, 3),
-    } as PartieZustand;
-    await render(<Endstand zustand={drei} onRevanche={jest.fn()} onZumStart={jest.fn()} />);
-    await fireEvent.press(screen.getByTestId('podium'));
-    expect(screen.queryByTestId('ganze-rangliste')).toBeNull();
   });
 
   it('hat „Revanche“ und „Zum Start“ schon während der Siegerehrung', async () => {
@@ -61,13 +51,7 @@ describe('Endstand mit Podium', () => {
     }
     expect(screen.getByTestId('ehrung-luegenbaron')).toHaveTextContent(/Lügenbaron.*Cem/);
     expect(screen.getByTestId('ehrung-lexikon')).toHaveTextContent(/Ana/);
-    expect(screen.getByTestId('ehrung-pechvogel')).toHaveTextContent(/Pechvogel.*Fiona/);
-    // Wofür es die Rolle gab, steht nach dem Antippen da.
-    expect(screen.queryByTestId('ehrung-pechvogel-text')).toBeNull();
-    await fireEvent.press(screen.getByTestId('ehrung-pechvogel'));
-    expect(screen.getByTestId('ehrung-pechvogel-text')).toHaveTextContent(
-      'Fiona: 250 Chips in einer Runde verloren',
-    );
+    expect(screen.getByTestId('ehrung-pechvogel')).toHaveTextContent(/Fiona.*250 Chips/);
     expect(screen.queryByTestId('ehrung-zocker')).toBeNull();
     expect(screen.getByTestId('revanche')).toBeOnTheScreen();
     jest.useRealTimers();

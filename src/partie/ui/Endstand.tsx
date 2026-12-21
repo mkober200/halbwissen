@@ -13,6 +13,9 @@ import { spielerMitId } from './gemeinsam';
 import { Podium, PODIUM_ABLAUF } from './Podium';
 import { Rangliste } from './Rangliste';
 
+/** Unter dem Podium stehen Platz 4 und 5 als kleine Karten, der Rest per Knopf (DECISIONS.md). */
+const UNTER_DEM_PODIUM = 2;
+
 /**
  * Endstand (SPEC 4.5) mit Siegerehrung (DECISIONS.md): Podium mit Platz 3, 2 und 1, dann der
  * Sieger groß, darunter die übrigen Plätze und die Ehrungen des Abends. „Revanche“ und „Zum
@@ -44,6 +47,7 @@ export function Endstand({
   const sieger = plaetze[0]?.spieler;
   const podium = plaetze.slice(0, 3);
   const rest = plaetze.slice(3);
+  const gezeigt = alle ? rest : rest.slice(0, UNTER_DEM_PODIUM);
   // Erst wenn der Turm von Platz 1 steht, wird der Sieger genannt.
   const fertig = stufe >= PODIUM_ABLAUF.length;
 
@@ -55,10 +59,8 @@ export function Endstand({
           {t('partie.gewinnt', { name: sieger?.name ?? '' })}
         </Schrift>
       ) : null}
-      {/* Ab Platz 4 per Knopf, damit Podium und Rollen auf einen Bildschirm passen
-          (DECISIONS.md „Rollen mit dem Podium, etwa fünf“). */}
-      {fertig && alle ? <Rangliste eintraege={rest} /> : null}
-      {fertig && rest.length > 0 ? (
+      {fertig && gezeigt.length > 0 ? <Rangliste eintraege={gezeigt} /> : null}
+      {fertig && rest.length > UNTER_DEM_PODIUM ? (
         <Knopf
           art="text"
           titel={alle ? t('podium.weniger') : t('podium.ganzeRangliste')}
@@ -97,7 +99,7 @@ export function Endstand({
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.s },
+  block: { gap: abstand.m },
   knoepfe: { gap: abstand.s, marginTop: abstand.s },
   zeile: { flexDirection: 'row', gap: abstand.s, marginTop: abstand.s },
   flex: { flex: 1 },
