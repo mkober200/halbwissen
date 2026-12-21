@@ -62,3 +62,22 @@ describe('Warteraum: Prognose der Dauer (DECISIONS.md „Lobby: kürzere Spiele�
     expect(screen.queryByTestId('lobby-laenge')).toBeNull();
   });
 });
+
+describe('Warteraum: Fernseher-Tipp nur für Zuschauer', () => {
+  it('zeigt Host und Mitspielern keinen Tipp zum Spiegeln', async () => {
+    const host = await render(
+      <Warteraum sicht={sicht(4, true)} probe={false} onVerlassen={jest.fn()} />,
+    );
+    expect(screen.queryByTestId('lobby-tipp-fernseher')).toBeNull();
+    await host.unmount();
+    await render(<Warteraum sicht={sicht(4, false)} probe={false} onVerlassen={jest.fn()} />);
+    expect(screen.queryByTestId('lobby-tipp-fernseher')).toBeNull();
+  });
+
+  it('zeigt Zuschauern den Tipp', async () => {
+    const s = sicht(4, false);
+    s.raum.mitglieder.push({ ...mitglied(9), id: 'z', rolle: 'zuschauer' } as Mitglied);
+    await render(<Warteraum sicht={{ ...s, ich: 'z' }} probe={false} onVerlassen={jest.fn()} />);
+    expect(screen.getByTestId('lobby-tipp-fernseher')).toHaveTextContent(/Fernseher/);
+  });
+});

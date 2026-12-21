@@ -2363,3 +2363,9 @@ Format pro Eintrag:
     - Chips: +50 pro Spieler mit derselben Antwort, höchstens 150 pro Runde.
   - Die Sprechtexte der Erklärungen passt der Thread „Erklärvideos“ an, der sie gerade ohnehin neu vertont.
 - **Begründung:** Wunsch des Nutzers (21.12.2026): „auf manche Spiele würde ich mehr Chips als Belohnung geben, sodass man immer, wenn man ganz gut spielt, 150 Chips bekommen kann … Einer Meinung, Erfundene Wahrheit oder Exot“ und „Hauptsache so, dass man bei jedem Spiel ähnlich viele Chips bekommen kann“. Er hat den Vorschlag „Alle drei so bauen“ gewählt. Die Werte für eine gute Runde sind gerechnet, nicht in echten Runden gemessen.
+
+## 2026-12-21 · Fernseher-Tipp nur für Zuschauer
+
+- **Betrifft:** Lobby-Warteraum, DECISIONS „Großer Bildschirm: Knopf ‚Auf Fernseher zeigen‘“
+- **Entscheidung:** Den Satz „Tipp: Spiegle dein Handy auf den Fernseher …“ im Warteraum sehen nur noch Zuschauer. Host und Mitspieler sehen ihn nicht, sie brauchen ihr Handy zum Spielen. Der große Bildschirm behält seinen Knopf „Auf Fernseher zeigen“.
+- **Begründung:** Wunsch des Nutzers (21.12.: „nimm, wenn man Spieler ist, den Tipp raus, … das gehört zu dem Zuschauer-Feed“).

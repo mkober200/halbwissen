@@ -56,6 +56,8 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
   const [startet, setStartet] = useState(false);
   const [grund, setGrund] = useState<string | null>(null);
   const { raum, istHost, ich } = sicht;
+  // Der Fernseher-Tipp gehört zum Zuschauen, Spieler brauchen ihr Handy selbst (Wunsch des Nutzers).
+  const binZuschauer = raum.mitglieder.find((m) => m.id === ich)?.rolle === 'zuschauer';
   const spieler = spielerIm(raum);
   const zuschauer = zuschauerIm(raum);
   const genug = spieler.length >= SPIELER_MIN;
@@ -245,7 +247,11 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
           </View>
         )}
 
-        <Schrift gedaempft>{t('lobby.tippFernseher')}</Schrift>
+        {binZuschauer ? (
+          <Schrift gedaempft testID="lobby-tipp-fernseher">
+            {t('lobby.tippFernseher')}
+          </Schrift>
+        ) : null}
       </ScrollView>
 
       <SafeAreaView edges={['bottom']} style={styles.unten}>
