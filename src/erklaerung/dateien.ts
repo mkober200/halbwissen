@@ -111,7 +111,7 @@ export const ERKLAER_DATEIEN: Record<string, { ton: number; bilder: number[] }> 
     ton: require('../../assets/erklaerungen/halbeHalbe/ton.mp3'),
     bilder: [
       require('../../assets/erklaerungen/halbeHalbe/1-karte.jpg'),
-      require('../../assets/erklaerungen/halbeHalbe/2-fordern.jpg'),
+      require('../../assets/erklaerungen/halbeHalbe/2-waehlen.jpg'),
       require('../../assets/erklaerungen/halbeHalbe/3-aufloesung.jpg'),
       require('../../assets/erklaerungen/halbeHalbe/4-chips.jpg'),
     ],

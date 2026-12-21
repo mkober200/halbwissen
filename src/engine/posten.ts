@@ -64,8 +64,10 @@ export type PostenArt =
   | 'gebotGeschafft'
   /** Ich trau mir das zu: Gebot von `anzahl` Antworten verfehlt. */
   | 'gebotVerfehlt'
-  /** Halbe-halbe: die eigene Forderung bekommen. */
-  | 'forderung'
+  /** Halbe-halbe: Alle in der Gruppe haben geteilt. */
+  | 'geteilt'
+  /** Halbe-halbe: als Einziger genommen, den ganzen Topf bekommen. */
+  | 'genommen'
   /** Der Topf: Anteil aus allen Runden zusammen. */
   | 'anteil'
   /** Der Topf: selbst eingezahlt, alle Runden zusammen. */

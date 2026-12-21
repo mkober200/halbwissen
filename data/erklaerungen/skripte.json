@@ -533,16 +533,16 @@
           "text": "Halbe-halbe. Die App teilt euch in Paare ein, bei ungerader Zahl gibt es eine Dreiergruppe. Jede Gruppe hat einen Topf mit 100 Chips pro Kopf."
         },
         {
-          "bild": "2-fordern.jpg",
-          "text": "Ihr verhandelt 45 Sekunden lang laut, und dann fordert jeder verdeckt, wie viel er aus dem Topf haben will."
+          "bild": "2-waehlen.jpg",
+          "text": "Ihr verhandelt 45 Sekunden lang laut. Dann legt jeder verdeckt eine Karte ab: Teilen oder Nehmen."
         },
         {
           "bild": "3-aufloesung.jpg",
-          "text": "Danach seht ihr, welche Gruppen fair geteilt haben. Es gibt drei Runden, jedes Mal mit neuen Gruppen."
+          "text": "Danach werden die Karten umgedreht. Es gibt drei Runden, jedes Mal mit neuen Gruppen."
         },
         {
           "bild": "4-chips.jpg",
-          "text": "Passt alles zusammen in den Topf, bekommt jeder seine Forderung. Fordert die Gruppe mehr, bekommt sie gar nichts. Höchstens gibt es 300 Chips pro Spiel."
+          "text": "Teilen alle, bekommt jeder 100. Nimmt genau einer, bekommt er den ganzen Topf, und die anderen gehen leer aus. Nehmen mehrere, bekommt keiner etwas."
         }
       ]
     },

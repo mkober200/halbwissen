@@ -435,13 +435,13 @@
     },
     "halbeHalbe": {
       "name": "Halbe-halbe",
-      "prinzip": "Teilt fair oder geht leer aus.",
+      "prinzip": "Teilt ihr, oder nimmt einer alles?",
       "schritt1": "Die App teilt euch in Paare, bei ungerader Zahl gibt es eine Dreiergruppe. Jede Gruppe hat einen Topf: 100 Chips pro Kopf.",
-      "schritt2": "Alle verhandeln 45 Sekunden laut. Dann fordert jeder verdeckt, wie viel er aus dem Topf will.",
-      "schritt3": "Passt alles in den Topf, bekommt jeder seine Forderung. Sonst bekommt die ganze Gruppe nichts. Drei Runden mit neuen Gruppen.",
-      "chips": "Die eigene Forderung, wenn die Gruppe zusammen nicht mehr als den Topf fordert. Sonst nichts. Höchstens 300 pro Spiel.",
+      "schritt2": "Alle verhandeln 45 Sekunden laut. Dann legt jeder verdeckt eine Karte ab: Teilen oder Nehmen.",
+      "schritt3": "Die Karten werden umgedreht. Drei Runden mit neuen Gruppen.",
+      "chips": "Alle teilen: jeder 100. Nimmt genau einer: Er bekommt den ganzen Topf, die anderen nichts. Nehmen mehrere: Keiner bekommt etwas.",
       "lobby": {
-        "schritt2": "Alle verhandeln 45 Sekunden laut. Dann fordert jeder auf seinem Handy, wie viel er aus dem Topf will."
+        "schritt2": "Alle verhandeln 45 Sekunden laut. Dann legt jeder auf seinem Handy verdeckt eine Karte ab: Teilen oder Nehmen."
       }
     },
     "derTopf": {
@@ -627,7 +627,7 @@
       "p1": "Schätz & Wette: 3 Fragen, bei jeder setzt du neu. Wer den Joker „Antwort klauen“ einsetzt, sucht sich eine der 3 Fragen aus und tippt dort „Antwort klauen“. Ohne Wahl wird bei der letzten Frage geklaut.",
       "p2": "Summen: Der Summer sieht 2 bekannte Songs und darf bis zu 5-mal neue Vorschläge holen. Ruft jemand den Titel nur fast richtig, zum Beispiel „Break Free“ statt „I Want to Break Free“, bekommen Rater und Summer nur die Hälfte: je 50 statt 100 Chips.",
       "p3": "Top-10-Liste und Exot: Tippfehler korrigiert die App selbst, auch wenn ein Buchstabe mehr daneben ist, zum Beispiel „Duseldorff“ für Düsseldorf. Liegt es noch weiter daneben, entscheidet ihr mit „Zählt das?“.",
-      "p4": "Hier kann man auch Chips verlieren: Bei Fünf Hinweise kostet falsches Raten 20 Chips. Bei Ich trau mir das zu kostet ein verfehltes Gebot 10 Chips pro gebotener Antwort. Bei Halbe-halbe bekommt die ganze Gruppe nichts, wenn sie zusammen mehr fordert, als im Topf ist. Bei Der Topf verlierst du, wenn du viel gibst und die anderen wenig. Bei der Wundertüte macht Minus, wer mehr bietet, als drin ist."
+      "p4": "Hier kann man auch Chips verlieren: Bei Fünf Hinweise kostet falsches Raten 20 Chips. Bei Ich trau mir das zu kostet ein verfehltes Gebot 10 Chips pro gebotener Antwort. Bei Halbe-halbe geht leer aus, wer teilt, während ein anderer nimmt; nehmen mehrere, bekommt keiner etwas. Bei Der Topf verlierst du, wenn du viel gibst und die anderen wenig. Bei der Wundertüte macht Minus, wer mehr bietet, als drin ist."
     },
     "lobby": {
       "titel": "In der Lobby",
@@ -638,7 +638,7 @@
       "p5": "Top-10-Liste und Exot: Ist eine Antwort nur fast richtig oder steht nicht in der Liste, stimmen die anderen mit „Zählt“ oder „Zählt nicht“ ab. Die Mehrheit entscheidet, bei Gleichstand zählt es. Bei Exot schreiben alle gleichzeitig.",
       "p6": "Großer Bildschirm: Ein übriges Handy oder Tablet tritt mit „Nur zuschauen“ und „Großer Bildschirm“ bei. Spiegelt es auf den Fernseher (AirPlay, Chromecast oder Kabel). Wie das geht, zeigt dort der Knopf „Auf Fernseher zeigen“. Zuschauer können jederzeit oben rechts mit dem Ausgang-Symbol gehen. Nach der Partie kommen sie nach 45 Sekunden von selbst zum Start, außer sie tippen „Weiter zuschauen“; dann sehen sie auch eine Revanche. Dort sehen alle den Raum-Code, die Aufgabe, wer schon fertig ist, und die Auflösung. Tipps, Wetten und Antworten stehen dort nie vor der Auflösung.",
       "p7": "Einer Meinung: Alle schreiben gleichzeitig. Danach legt der Host die Karten zusammen, die dasselbe meinen. Ruft ihm zu, was zusammengehört. Ich trau mir das zu: Ihr bietet reihum und wettet gleichzeitig. Wer liefert, tippt auf seinem Handy, alle sehen die Treffer. Ob eine unbekannte Antwort zählt, entscheidet der Host.",
-      "p8": "Fünf Hinweise, Wundertüte, Halbe-halbe und Der Topf: Raten, Bieten, Fordern und Einzahlen macht jeder am eigenen Handy. Verhandelt und geredet wird trotzdem laut am Tisch."
+      "p8": "Fünf Hinweise, Wundertüte, Halbe-halbe und Der Topf: Raten, Bieten, Karte wählen und Einzahlen macht jeder am eigenen Handy. Verhandelt und geredet wird trotzdem laut am Tisch."
     },
     "finale": {
       "titel": "Finale: Alles auf eine Karte",
@@ -776,7 +776,8 @@
         "gebotGeschafft_other": "Gebot von {{count}} geschafft",
         "gebotVerfehlt_one": "Gebot von 1 verfehlt",
         "gebotVerfehlt_other": "Gebot von {{count}} verfehlt",
-        "forderung": "Forderung bekommen",
+        "geteilt": "Alle haben geteilt",
+        "genommen": "Als Einziger genommen: ganzer Topf",
         "anteil": "Anteil aus den Töpfen",
         "eingezahlt": "In den Topf gegeben",
         "hoechstens": "Mehr als {{anzahl}} gibt es hier nicht",
@@ -1577,19 +1578,30 @@
   "halbeHalbe": {
     "oben": "Runde {{nummer}} von {{anzahl}}",
     "verhandelt": "Jetzt laut verhandeln",
-    "warten": "Die anderen fordern noch",
-    "lobbyEigene": "Du forderst {{betrag}} von {{topf}}.",
-    "regel": "Passt alles in den Topf, bekommt jeder seine Forderung. Sonst bekommt die Gruppe nichts.",
+    "warten": "Die anderen wählen noch",
+    "lobbyEigene": "Deine Karte: {{wahl}}",
+    "regel": "Alle teilen: jeder 100. Nimmt genau einer: Er bekommt den ganzen Topf. Nehmen mehrere: Keiner bekommt etwas.",
     "topf": "{{betrag}} im Topf",
     "fertigVerhandelt": "Fertig verhandelt",
     "mit": "Deine Gruppe: du und {{namen}}",
-    "wieViel": "Wie viel von {{betrag}} forderst du?",
-    "fordern": "{{betrag}} fordern",
+    "frage": "Teilen oder Nehmen?",
+    "teilen": "Teilen",
+    "nehmen": "Nehmen",
+    "teilenText": "Teilen alle, bekommst du {{betrag}}.",
+    "nehmenText": "Nimmst nur du, bekommst du {{betrag}}.",
+    "waehleKarte": "Tippe eine Karte an",
+    "ablegen": "Karte verdeckt ablegen",
     "einig_one": "{{count}} von {{anzahl}} Gruppen hat geteilt",
     "einig_other": "{{count}} von {{anzahl}} Gruppen haben geteilt",
-    "passt": "Gefordert {{summe}} von {{topf}}: passt!",
-    "geplatzt": "Gefordert {{summe}} von {{topf}}: zu viel, alle gehen leer aus",
-    "zeile": "forderte {{betrag}}"
+    "ausgang": {
+      "geteilt": "Alle haben geteilt: jeder {{betrag}}",
+      "genommen": "{{name}} nimmt den ganzen Topf: {{betrag}}",
+      "leer": "Mehrere haben genommen: alle gehen leer aus"
+    },
+    "verdeckt": "Karte liegt verdeckt",
+    "umdrehen": "Die Karten werden umgedreht",
+    "zeileTeilen": "teilt",
+    "zeileNehmen": "nimmt"
   },
   "derTopf": {
     "oben": "Runde {{nummer}} von {{anzahl}}",

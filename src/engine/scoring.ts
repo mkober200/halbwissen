@@ -425,20 +425,16 @@ export const ICH_TRAU = {
   maxZeichen: 40,
 } as const;
 
-/** Halbe-halbe (DECISIONS.md „Halbe-halbe: Ablauf und Sonderfälle“). */
+/** Halbe-halbe (DECISIONS.md „Halbe-halbe: Teilen oder Nehmen“). */
 export const HALBE_HALBE = {
-  /** Topf pro Kopf: Paar 200, Dreiergruppe 300 (Wunsch des Nutzers, vorher 60). */
+  /** Topf pro Kopf: Paar 200, Dreiergruppe 300. Alle teilen: jeder bekommt so viel. */
   proKopf: 100,
   /** Runden pro Auftritt, jedes Mal neue Gruppen (Wunsch des Nutzers 21.12., vorher 2). */
   runden: 3,
   /** Laut verhandeln. */
   verhandelnMs: 45_000,
-  /** Geheim fordern. */
-  fordernMs: 30_000,
-  /** Forderung in Zehnerschritten. */
-  schritt: 10,
-  /** Bonus höchstens pro Auftritt (wie alle Spiele). */
-  maxProAuftritt: 300,
+  /** Verdeckt Teilen oder Nehmen wählen. Keine Obergrenze pro Auftritt (Wunsch des Nutzers 21.12.). */
+  waehlenMs: 30_000,
 } as const;
 
 /** Der Topf (DECISIONS.md „Der Topf: Ablauf und Sonderfälle“). */

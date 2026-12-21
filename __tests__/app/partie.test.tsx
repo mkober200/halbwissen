@@ -236,7 +236,10 @@ async function schritt(): Promise<void> {
       return druecke('partie-weiter');
     case 'halbeHalbe':
       if (name?.startsWith('verhandeln-')) return druecke('hh-verhandelt');
-      if (name?.startsWith('fordern-')) return druecke('hh-fordern');
+      if (name?.startsWith('waehlen-')) {
+        await druecke('hh-teilen');
+        return druecke('hh-ablegen');
+      }
       return druecke('partie-weiter');
     case 'derTopf':
       if (name?.startsWith('einzahlen-')) return druecke('topf-geben');

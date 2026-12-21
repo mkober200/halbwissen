@@ -1282,14 +1282,18 @@ describe('Halbe-halbe auf dem eigenen Handy (DECISIONS.md „Halbe-halbe in der 
     expect(host.senden).toHaveBeenCalledWith({ typ: 'verhandelt' });
   });
 
-  it('jeder fordert am eigenen Handy; danach sieht er nur die eigene Forderung', async () => {
+  it('jeder wählt am eigenen Handy; danach sieht er nur die eigene Karte', async () => {
     let z = tu(start(), { typ: 'weiter' });
     const { senden } = await zeige(HalbeHalbeRunde, halbeHalbe.lokal!(z, 'c'), 'c');
-    await fireEvent(screen.getByTestId('hh-fordern'), 'pressIn');
-    expect(senden).toHaveBeenCalledWith({ typ: 'fordern', spieler: 'c', betrag: 100 });
+    // Erst eine Karte antippen, dann ablegen.
+    await fireEvent(screen.getByTestId('hh-ablegen'), 'pressIn');
+    expect(senden).not.toHaveBeenCalled();
+    await fireEvent(screen.getByTestId('hh-nehmen'), 'pressIn');
+    await fireEvent(screen.getByTestId('hh-ablegen'), 'pressIn');
+    expect(senden).toHaveBeenCalledWith({ typ: 'waehlen', spieler: 'c', wahl: 'nehmen' });
     await screen.unmount();
-    z = tu(z, { typ: 'fordern', spieler: 'c', betrag: 80 });
-    z = tu(z, { typ: 'fordern', spieler: 'a', betrag: 110 });
+    z = tu(z, { typ: 'waehlen', spieler: 'c', wahl: 'teilen' });
+    z = tu(z, { typ: 'waehlen', spieler: 'a', wahl: 'nehmen' });
     await render(
       <HalbeHalbeWartet
         ansicht={halbeAnsicht(z)}
@@ -1298,8 +1302,8 @@ describe('Halbe-halbe auf dem eigenen Handy (DECISIONS.md „Halbe-halbe in der 
         spieler={SPIELER}
       />,
     );
-    expect(screen.getByTestId('hh-eigene')).toHaveTextContent('Du forderst 80 von 200.');
-    expect(screen.queryByText(/110/)).toBeNull();
+    expect(screen.getByTestId('hh-eigene')).toHaveTextContent('Deine Karte: Teilen');
+    expect(screen.queryByText(/Nehmen/)).toBeNull();
     expect(screen.getByTestId('hh-timer')).toBeOnTheScreen();
     await screen.unmount();
     // Zuschauer sehen nur die Gruppen.
@@ -1308,6 +1312,21 @@ describe('Halbe-halbe auf dem eigenen Handy (DECISIONS.md „Halbe-halbe in der 
     );
     expect(screen.queryByTestId('hh-eigene')).toBeNull();
     expect(screen.getByTestId('hh-gruppen')).toBeOnTheScreen();
+  });
+
+  it('Auflösung: Karten werden nacheinander umgedreht, Ergebnis und Chips erst danach', async () => {
+    let z = tu(start(), { typ: 'weiter' });
+    for (const id of halbeHalbe.schritt(z).offen) {
+      z = tu(z, { typ: 'waehlen', spieler: id, wahl: id === 'a' ? 'nehmen' : 'teilen' });
+    }
+    expect(z.schritt).toBe('aufloesung');
+    await zeige(HalbeHalbeRunde, halbeHalbe.lokal!(z, 'a'), 'a');
+    await vor(1_600);
+    expect(screen.getByTestId('hh-ergebnis')).toHaveTextContent('Die Karten werden umgedreht');
+    expect(screen.queryByText(/nimmt den ganzen Topf/)).toBeNull();
+    for (let i = 0; i < 8; i += 1) await vor(1_100);
+    expect(screen.getByText(/Spieler A nimmt den ganzen Topf/)).toBeOnTheScreen();
+    expect(screen.getByTestId('hh-ergebnis')).toHaveTextContent(/von \d Gruppen/);
   });
 });
 
