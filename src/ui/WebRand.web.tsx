@@ -68,6 +68,8 @@ function useStatusleistenFarbe(): void {
       meta.content = farbe;
       document.head.appendChild(meta);
       document.documentElement.style.backgroundColor = farbe;
+      // Das iPhone (iOS 26) nimmt für den Verlauf hinter der Statusleiste die Seitenfarbe.
+      document.body.style.backgroundColor = farbe;
     };
     pruefe();
     const takt = setInterval(pruefe, 400);

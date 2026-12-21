@@ -31,6 +31,7 @@ function neuesZiel(): number {
 export function ProbierRunde({ onFertig }: { onFertig: () => void }) {
   const { t } = useTranslation();
   const [stand, setStand] = useState<Stand>({ art: 'karte' });
+  const [timerHoehe, setTimerHoehe] = useState(0);
 
   if (stand.art === 'karte') {
     return (
@@ -59,9 +60,12 @@ export function ProbierRunde({ onFertig }: { onFertig: () => void }) {
     return (
       <View style={styles.block} testID="probe-messen">
         {kopf}
-        {/* Der Timer läuft nur bis „Start“, danach verschwindet jede Uhr (SPEC 6.16). */}
-        {stand.gestartet ? null : (
-          <View style={styles.timer}>
+        {/* Der Timer läuft nur bis „Start“, danach verschwindet jede Uhr (SPEC 6.16). Sein Platz
+            bleibt frei, sonst springen Uhr und Knopf beim Start nach oben (Wunsch des Nutzers). */}
+        {stand.gestartet ? (
+          <View style={{ height: timerHoehe }} />
+        ) : (
+          <View style={styles.timer} onLayout={(e) => setTimerHoehe(e.nativeEvent.layout.height)}>
             <Timer
               key={versuch}
               dauerMs={TIMER_MS.wetten}
