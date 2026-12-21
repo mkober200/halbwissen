@@ -38,8 +38,16 @@ function hoereAufNeueFinger(): void {
   const neu = () => {
     verbrauchtBis = 0;
   };
+  // Nicht „mousedown“: Das iPhone schickt nach dem Loslassen ein nachgemachtes mousedown, kurz
+  // vor dem „click“. Das hätte die Sperre zu früh aufgehoben (Innere Uhr stoppte sofort).
   document.addEventListener('touchstart', neu, { capture: true, passive: true });
-  document.addEventListener('mousedown', neu, { capture: true, passive: true });
+  document.addEventListener(
+    'pointerdown',
+    (e: PointerEvent) => {
+      if (e.pointerType === 'mouse') neu();
+    },
+    { capture: true, passive: true },
+  );
 }
 
 /** Meldet: Dieser Fingerdruck hat schon beim Aufsetzen ausgelöst. */

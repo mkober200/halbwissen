@@ -38,9 +38,9 @@ function messe(element: HTMLElement): EdgeInsets {
 
 const DURCHSICHTIG = /^(transparent|rgba\(.*,\s*0\))$/;
 
-/** Farbe ganz oben auf dem Bildschirm (Kopfband, Startbild …); null, wenn nichts Farbiges dort ist. */
-function farbeOben(): string | null {
-  let el = document.elementFromPoint(window.innerWidth / 2, 1) as Element | null;
+/** Farbe an dieser Höhe des Bildschirms (Kopfband, Startbild …); null, wenn nichts Farbiges dort ist. */
+function farbeBei(y: number): string | null {
+  let el = document.elementFromPoint(window.innerWidth / 2, y) as Element | null;
   while (el && el !== document.documentElement) {
     const stil = getComputedStyle(el);
     const svgFarbe = el instanceof SVGElement && stil.fill.startsWith('rgb') ? stil.fill : null;
@@ -59,17 +59,23 @@ function useStatusleistenFarbe(): void {
   useEffect(() => {
     let letzte = '';
     const pruefe = () => {
-      const farbe = farbeOben();
-      if (!farbe || farbe === letzte) return;
-      letzte = farbe;
+      const oben = farbeBei(1);
+      if (!oben) return;
+      const unten = farbeBei(window.innerHeight - 2) ?? oben;
+      if (`${oben}|${unten}` === letzte) return;
+      letzte = `${oben}|${unten}`;
       document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.remove());
       const meta = document.createElement('meta');
       meta.name = 'theme-color';
-      meta.content = farbe;
+      meta.content = oben;
       document.head.appendChild(meta);
-      document.documentElement.style.backgroundColor = farbe;
-      // Das iPhone (iOS 26) nimmt für den Verlauf hinter der Statusleiste die Seitenfarbe.
-      document.body.style.backgroundColor = farbe;
+      // Das iPhone (iOS 26) nimmt für den Verlauf hinter der Statusleiste die Seitenfarbe. Oben
+      // die Farbe von oben, unten (hinter dem Home-Balken) die von unten, sonst war die unterste
+      // Zeile im Dunkelmodus rot.
+      for (const el of [document.documentElement, document.body]) {
+        el.style.backgroundColor = unten;
+        el.style.backgroundImage = `linear-gradient(to bottom, ${oben} 50%, ${unten} 50%)`;
+      }
     };
     pruefe();
     const takt = setInterval(pruefe, 400);
