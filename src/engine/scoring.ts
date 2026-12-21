@@ -314,10 +314,10 @@ export const TOP_ZEHN = {
   proRang: [30, 30, 30, 60, 60, 60, 90, 90, 120, 120] as readonly number[],
   /** Höchstens so viel Bonus pro Spieler (DECISIONS.md „Chips im Gleichgewicht“). */
   max: 300,
-  /** Zeit zum Eintippen (SPEC 6.4). */
-  nennenMs: 15_000,
+  /** Zeit zum Eintippen (SPEC 6.4: 15 s; DECISIONS.md „Timer: genug Zeit und Eingetipptes zählt“: 20 s). */
+  nennenMs: 20_000,
   /** Zeit für „Zählt das?“ bei einer unsicheren Eingabe. */
-  pruefenMs: 15_000,
+  pruefenMs: 20_000,
 } as const;
 
 /** Exot (SPEC 6.5, DECISIONS.md „Exot: Ablauf und Sonderfälle“). */
@@ -327,10 +327,10 @@ export const EXOT = {
   /** Aufgaben pro Auftritt; im Ein-Handy-Modus ab 6 Spielern weniger (DECISIONS „Ein Handy: kürzere Spiele“). */
   aufgaben: 3,
   aufgabenViele: 2,
-  /** Zeit zum geheimen Aufschreiben (SPEC 4.7: kurzer Freitext). */
-  schreibenMs: 20_000,
+  /** Zeit zum geheimen Aufschreiben (SPEC 4.8: 20 s; DECISIONS.md „Timer: genug Zeit und Eingetipptes zählt“: 30 s). */
+  schreibenMs: 30_000,
   /** Zeit für „Zählt das?“ bei einer Antwort, die nicht in der Liste steht. */
-  pruefenMs: 15_000,
+  pruefenMs: 20_000,
 } as const;
 
 /** Erfundene Wahrheit (SPEC 6.8, DECISIONS.md „Erfundene Wahrheit: Fachbegriff, eine Erfindung, ein Köder“). */
@@ -346,10 +346,10 @@ export const ERFUNDENE_WAHRHEIT = {
   begriffeViele: 2,
   /** In der Lobby immer so viele (DECISIONS.md „Erfundene Wahrheit in der Lobby“). */
   begriffeLobby: 2,
-  /** Zeit zum Erfinden (SPEC 4.7: Bluff-Freitext). */
-  erfindenMs: 45_000,
-  /** Zeit zum Wählen. */
-  waehlenMs: 20_000,
+  /** Zeit zum Erfinden (SPEC 4.8: 45 s; DECISIONS.md „Timer: genug Zeit und Eingetipptes zählt“: 90 s). */
+  erfindenMs: 90_000,
+  /** Zeit zum Wählen (drei Bedeutungen lesen). */
+  waehlenMs: 30_000,
   /** Längste Erfindung. */
   maxZeichen: 80,
 } as const;
@@ -366,10 +366,10 @@ export const EINER_MEINUNG = {
   /** Fragen pro Auftritt; im Ein-Handy-Modus ab 6 Spielern weniger. */
   fragen: 3,
   fragenViele: 2,
-  /** Zeit zum Schreiben (SPEC 4.7: kurzer Freitext). */
-  schreibenMs: 20_000,
-  /** Zeit zum Zusammenlegen (SPEC 6.13 Schritt 3). */
-  zusammenlegenMs: 15_000,
+  /** Zeit zum Schreiben (SPEC 4.8: 20 s; DECISIONS.md „Timer: genug Zeit und Eingetipptes zählt“: 30 s). */
+  schreibenMs: 30_000,
+  /** Zeit zum Zusammenlegen (SPEC 6.13: 15 s; DECISIONS.md „Timer: genug Zeit und Eingetipptes zählt“: 30 s). */
+  zusammenlegenMs: 30_000,
   /** Längste Antwort. */
   maxZeichen: 30,
 } as const;
@@ -385,7 +385,7 @@ export const FUENF_HINWEISE = {
   /** Zeit pro Hinweis. */
   hinweisMs: 10_000,
   /** Am einen Handy: Zeit zum Eintippen nach „Stopp“. */
-  eingabeMs: 20_000,
+  eingabeMs: 30_000,
   /** Längste Eingabe. */
   maxZeichen: 40,
 } as const;

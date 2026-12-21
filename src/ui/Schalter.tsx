@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
@@ -30,6 +31,7 @@ const WEG = SPUR_BREITE - KNAUF - 2 * RAND - 2 * 2.5;
  * Haken im Knauf, aus = blass. An und Aus erkennt man an der Stellung, nicht nur an der Farbe.
  */
 export function Schalter({ titel, beschreibung, wert, onAendern, testID }: Props) {
+  const { t } = useTranslation();
   const { farben, modus } = useTheme();
   const reduziert = useBewegungReduziert();
   const stellung = useSharedValue(wert ? 1 : 0);
@@ -60,6 +62,15 @@ export function Schalter({ titel, beschreibung, wert, onAendern, testID }: Props
           </Schrift>
         ) : null}
       </View>
+      {/* Der Zustand steht auch als Wort daneben, damit niemand rätseln muss (Wunsch des Nutzers). */}
+      <Schrift
+        art="klein"
+        gedaempft={!wert}
+        style={styles.zustand}
+        testID={testID ? `${testID}-zustand` : undefined}
+      >
+        {wert ? t('allgemein.an') : t('allgemein.aus')}
+      </Schrift>
       <View
         style={[
           styles.spur,
@@ -95,6 +106,10 @@ const styles = StyleSheet.create({
   texte: {
     flex: 1,
     gap: 2,
+  },
+  zustand: {
+    minWidth: 28,
+    textAlign: 'right',
   },
   spur: {
     width: SPUR_BREITE,

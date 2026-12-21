@@ -34,6 +34,7 @@ import { useSchriftFaktor } from '@/ui/zugang';
 import { useJokerWirkung } from './JokerKontext';
 import { useLobbyZug } from './LobbyZugKontext';
 import { useWartenAuf } from './WeiterKontext';
+import { useAbgabeVorFristende, useZeitende, ZeitendeKontext } from './Zeitende';
 import { ZWEI_SPALTEN_AB, ZweiSpaltenProvider } from './zweiSpalten';
 import { Taste } from '@/ui/Taste';
 import { useFenster } from '@/ui/fenster';
@@ -97,6 +98,13 @@ export function Reihum({
   // Joker „Zeit halbieren“: dieser Spieler hat in der Runde nur die halbe Zeit (SPEC 8).
   const { halbiert } = useJokerWirkung();
   const dauerMs = halbierbar ? jokerTimer(timerMs, spieler.id, halbiert) : timerMs;
+  // Was schon eingetippt ist, zählt beim Zeitende (DECISIONS.md „Timer: genug Zeit und Eingetipptes zählt“).
+  const zeitende = useZeitende();
+  useAbgabeVorFristende(zeitende.abgeben, lobby?.frist?.endet ?? null, lobby?.frist?.name ?? null);
+  const zeitAbgelaufen = () => {
+    if (zeitende.abgeben()) return;
+    onZeitAbgelaufen();
+  };
 
   if (!aufgedeckt) {
     return (
@@ -137,7 +145,7 @@ export function Reihum({
                 dauerMs={dauerMs}
                 festeZeit={festeZeit}
                 laeuft={!pausiert}
-                onAbgelaufen={onZeitAbgelaufen}
+                onAbgelaufen={zeitAbgelaufen}
                 groesse={kurz ? 48 : 56}
                 gefuellt
                 testID="eingabe-timer"
@@ -146,7 +154,7 @@ export function Reihum({
           </View>
         </BandFuss>
       </View>
-      {children}
+      <ZeitendeKontext.Provider value={zeitende.kontext}>{children}</ZeitendeKontext.Provider>
     </View>
   );
 }

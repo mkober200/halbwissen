@@ -10,6 +10,7 @@ import type { BasisAktion } from '@/engine/minispiel';
 import type { Spieler, SpielerId } from '@/engine/typen';
 import type { Frist } from '@/net/sitzung';
 import { spielerMitId, useKurzerBildschirm } from '@/partie/ui/gemeinsam';
+import { useAbgabeVorFristende, useZeitende, ZeitendeKontext } from '@/partie/ui/Zeitende';
 import { Avatar } from '@/ui/Avatar';
 import { Schrift } from '@/ui/Schrift';
 import { useTheme } from '@/ui/theme';
@@ -44,6 +45,9 @@ type ZugProps = {
 export function MeinZug({ spieler, frist, ohneTimer = false, children }: ZugProps) {
   const { t } = useTranslation();
   const kurz = useKurzerBildschirm();
+  // Was schon eingetippt ist, zählt beim Fristende (DECISIONS.md „Timer: genug Zeit und Eingetipptes zählt“).
+  const zeitende = useZeitende();
+  useAbgabeVorFristende(zeitende.abgeben, frist?.endet ?? null, frist?.name ?? null);
   return (
     <View style={[styles.zug, kurz && styles.zugKurz]} testID="mein-zug">
       <View style={styles.dran}>
@@ -62,7 +66,7 @@ export function MeinZug({ spieler, frist, ohneTimer = false, children }: ZugProp
           />
         ) : null}
       </View>
-      {children}
+      <ZeitendeKontext.Provider value={zeitende.kontext}>{children}</ZeitendeKontext.Provider>
     </View>
   );
 }

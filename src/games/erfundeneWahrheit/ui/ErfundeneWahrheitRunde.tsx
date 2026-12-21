@@ -14,6 +14,7 @@ import {
   WeiterKnopf,
   Zeilen,
 } from '@/partie/ui/gemeinsam';
+import { useAbgabeBeiZeitende } from '@/partie/ui/Zeitende';
 import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { AntwortOption } from '@/partie/ui/Rueckmeldung';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
@@ -95,15 +96,17 @@ function Erfinden(props: Props & { wer: SpielerId }) {
   const [zuNahHinweis, setZuNahHinweis] = useState(false);
   const offen = ansicht(z);
   const begriff = z.begriffe[z.index];
-  if (!begriff) return null;
-  const abgeben = () => {
-    if (text.trim() === '') return;
+  const abgeben = (): boolean => {
+    if (!begriff || text.trim() === '') return false;
     if (zuNah(text, begriff)) {
       setZuNahHinweis(true);
-      return;
+      return false;
     }
     senden({ typ: 'erfinden', spieler: wer, text });
+    return true;
   };
+  useAbgabeBeiZeitende(abgeben);
+  if (!begriff) return null;
   return (
     <View style={styles.block}>
       <Kopf

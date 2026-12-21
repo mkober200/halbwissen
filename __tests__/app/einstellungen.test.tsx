@@ -1,6 +1,6 @@
 import '@/i18n';
 
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen, within } from '@testing-library/react-native';
 
 import { STANDARD_EINSTELLUNGEN } from '@/einstellungen/schema';
 import { useEinstellungsStore } from '@/einstellungen/store';
@@ -37,7 +37,7 @@ describe('Einstellungen', () => {
     expect(werte().haptik).toBe(false);
     await fireEvent.press(screen.getByText('Groß'));
     expect(werte().schriftgroesse).toBe('gross');
-    await fireEvent.press(screen.getByText('An'));
+    await fireEvent.press(within(screen.getByTestId('einstellungen-bewegung')).getByText('An'));
     expect(werte().bewegung).toBe('reduziert');
   });
 

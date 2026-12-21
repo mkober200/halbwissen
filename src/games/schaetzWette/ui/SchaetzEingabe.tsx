@@ -6,6 +6,7 @@ import { StyleSheet, View } from 'react-native';
 import { Knopf } from '@/ui/Knopf';
 import { ohneTausenderpunkte } from '@/ui/zahlen';
 import { useKurzerBildschirm } from '@/partie/ui/gemeinsam';
+import { useAbgabeBeiZeitende } from '@/partie/ui/Zeitende';
 import { Zahleneingabe } from '@/ui/Zahleneingabe';
 import { abstand } from '@/ui/tokens';
 
@@ -20,6 +21,12 @@ export function SchaetzEingabe({
   const kurz = useKurzerBildschirm();
   const { t } = useTranslation();
   const [ziffern, setZiffern] = useState('');
+  // Eine eingetippte Zahl zählt auch, wenn die Zeit abläuft (DECISIONS.md „Timer: genug Zeit und Eingetipptes zählt“).
+  useAbgabeBeiZeitende(() => {
+    if (ziffern === '') return false;
+    onFertig(Number(ziffern));
+    return true;
+  });
   return (
     <View style={styles.ganz}>
       <Zahleneingabe

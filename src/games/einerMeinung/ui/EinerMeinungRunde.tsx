@@ -15,6 +15,7 @@ import {
   WeiterKnopf,
   Zeilen,
 } from '@/partie/ui/gemeinsam';
+import { useAbgabeBeiZeitende } from '@/partie/ui/Zeitende';
 import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { useWartenAuf } from '@/partie/ui/WeiterKontext';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
@@ -109,10 +110,12 @@ function Schreiben(props: Props & { wer: SpielerId }) {
   const [text, setText] = useState('');
   const lobby = useLobbyZug();
   const offen = ansicht(z);
-  const abgeben = () => {
-    if (text.trim() === '') return;
+  const abgeben = (): boolean => {
+    if (text.trim() === '') return false;
     senden({ typ: 'schreiben', spieler: wer, text });
+    return true;
   };
+  useAbgabeBeiZeitende(abgeben);
   return (
     <View style={styles.block}>
       <FrageKopf

@@ -99,7 +99,7 @@ describe('Einer Meinung (SPEC 6.13)', () => {
 
   it('läuft ab: geheim schreiben, zusammenlegen, auflösen mit Chips, nächste Frage', () => {
     let z = neu();
-    expect(einerMeinung.schritt(z)).toMatchObject({ offen: ids, geheim: true, timerMs: 20_000 });
+    expect(einerMeinung.schritt(z)).toMatchObject({ offen: ids, geheim: true, timerMs: 30_000 });
     // Fremde Eingaben bleiben geheim, solange noch jemand schreibt.
     z = tu(z, { typ: 'schreiben', spieler: 's1', text: 'Kippen' }).zustand;
     expect(ansicht(z).karten).toEqual([]);
@@ -108,7 +108,7 @@ describe('Einer Meinung (SPEC 6.13)', () => {
     z = r.zustand;
     expect(z.schritt).toBe('zusammenlegen');
     expect(r.chips).toBeUndefined();
-    expect(einerMeinung.schritt(z)).toMatchObject({ offen: [], timerMs: 15_000 });
+    expect(einerMeinung.schritt(z)).toMatchObject({ offen: [], timerMs: 30_000 });
     expect(ansicht(z).karten.map((g) => g.anzeige)).toEqual(['Kippen', 'Bier', 'Kaugummi']);
     // „Kaugummi“ gehört für die Runde zu „Bier“ (nur zum Testen).
     z = tu(z, { typ: 'zusammenlegen', von: 2, nach: 1 }).zustand;

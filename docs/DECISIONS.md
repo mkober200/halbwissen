@@ -2289,3 +2289,30 @@ Format pro Eintrag:
   - Gehen alle Spieler und der Raum ist zu, kommen Zuschauer ohne Nachfrage zum Start. Spieler sehen dabei weiter „Raum geschlossen“.
   - Der große Bildschirm zählt nicht herunter: Er bleibt beim Endstand, bis jemand „Beenden“ tippt oder der Raum zu ist.
 - **Begründung:** Wunsch des Nutzers (21.12.: „nach der Runde automatisch wieder in den Home-Bereich oder die Möglichkeit, weiter zuzuschauen, falls die Personen weitermachen“). Die 45 Sekunden lassen Zeit für Podium und Rollen; selbst gewählt.
+
+## 2026-12-21 · Timer: genug Zeit und Eingetipptes zählt
+
+- **Betrifft:** SPEC 4.7, 4.8, 6.4, 6.5, 6.8, 6.13, 7; `src/engine/timer.ts`, `src/engine/scoring.ts`, `src/partie/ui/Zeitende.tsx`, Hausregeln
+- **Entscheidung:**
+  - **Eingetipptes zählt:** Läuft die Zeit ab, während schon etwas eingetippt, aber noch nicht abgeschickt ist, gibt die App es ab, statt „keine Antwort“ zu werten. Gilt bei Erfundene Wahrheit (Erfinden), Exot, Einer Meinung, Top-10-Liste und der Zahl bei Schätz & Wette und im Stechen, am einen Handy und in der Lobby (dort gibt das eigene Handy kurz vor Fristende ab). Ist das Feld leer oder die Erfindung zu nah an der Wahrheit, bleibt es bei SPEC 4.7. Nicht bei Fünf Hinweise: Dort kostet ein falscher Tipp Chips, eine halbe Eingabe würde bestraft.
+  - **Mehr Zeit (Tempo Normal, Schnell ×0,75, Gemütlich ×1,5):** Erfundene Wahrheit Erfinden 45 → 90 s, Wählen 20 → 30 s. Exot Schreiben 20 → 30 s, „Zählt das?“ 15 → 20 s. Einer Meinung Schreiben 20 → 30 s, Zusammenlegen 15 → 30 s. Top-10-Liste Eintippen 15 → 20 s, „Zählt das?“ 15 → 20 s. Fünf Hinweise Eintippen nach „Stopp“ 20 → 30 s. Glaubst du mir? Sprecher 20 → 30 s. Kennst du mich? Person im Mittelpunkt 20 → 30 s. Finale Einsatz und Antwort je 20 → 30 s.
+  - Alle anderen Zeiten bleiben. Jeder Schritt, in dem jemand etwas eingeben, wählen oder wetten muss, hat schon einen Timer. Ohne Timer bleiben mit Absicht: Messen bei Innere Uhr (keine Uhr sichtbar), Chipturm (Wunsch des Nutzers), Spielkarte, Joker und Auflösungen (dort tippt man „Weiter“).
+  - **Hausregeln:** Neben jedem Schalter steht „An“ oder „Aus“. Die Erklärung zum Joker nennt beide Fälle („An: Jeder zieht zu Beginn eine Joker-Karte und darf sie einmal einsetzen. Aus: …“), der Wortfilter ebenso.
+  - Spielkarte „Top-10-Liste“:
+    - Prinzip: Nennt reihum Einträge einer Top-10-Liste.
+    - 1. Die Liste wird angesagt, das Handy geht offen reihum. 2. Wer dran ist, tippt einen Eintrag ein (20 Sekunden) oder passt. 3. Treffer bleiben drin. Falsch, doppelt oder passen heißt raus.
+    - Chips: Platz 1–3 +30, 4–6 +60, 7–8 +90, 9–10 +120 pro Treffer.
+  - Spielkarte „Exot“:
+    - Prinzip: Finde eine richtige Antwort, die sonst keiner hat.
+    - 1. Thema und Anfangsbuchstabe erscheinen, z. B. „Tier mit K“. 2. Schreib geheim eine Antwort (30 Sekunden). Das Handy geht verdeckt reihum. 3. Alle Antworten werden aufgedeckt. Was nicht in der Liste steht, entscheidet ihr zusammen.
+    - Chips: Richtig und einzigartig +70. Doppelte oder falsche Antworten 0.
+  - Spielkarte „Erfundene Wahrheit“:
+    - Prinzip: Erfinde eine falsche Bedeutung, die echt klingt, und finde die wahre.
+    - 1. Ein seltener, echter Begriff erscheint. Reihum ist einer der Erfinder und sieht als Einziger die wahre Bedeutung. 2. Der Erfinder schreibt geheim eine falsche Bedeutung (90 Sekunden). 3. Die anderen wählen geheim aus drei Bedeutungen: der wahren, der erfundenen und einem Köder der App.
+    - Chips: Wahre gefunden +60. Erfinder +50 pro reingelegtem Spieler. Köder bringt niemandem etwas.
+  - Spielkarte „Einer Meinung“:
+    - Prinzip: Schreib, was die anderen auch schreiben.
+    - 1. Frage lesen. 2. Geheim eine kurze Antwort schreiben (30 Sekunden). Das Handy geht verdeckt reihum. 3. Gleiche Antworten werden gezählt. Was dasselbe meint, legt ihr zusammen.
+    - Chips: +30 pro Spieler mit derselben Antwort, höchstens 150 pro Runde.
+  - Lobby-Spielkarten: Exot „(30 Sekunden)“, Einer Meinung „(30 Sekunden)“.
+- **Begründung:** Wunsch des Nutzers (21.12.2026): „Bei jedem Spiel soll ein Timer ablaufen, wo es nötig ist, die Zeit setzt du fest … und genügend Zeit, bei dem, wo man einen Satz ausdenken musste, wurde nämlich einfach weitergemacht“ und „Joker sollte an und aus stehen, auch wenn es an ist“. 45 Sekunden reichen kaum, um sich eine glaubwürdige Bedeutung auszudenken und auf dem Handy zu tippen; Zeiten selbst festgelegt.
