@@ -37,7 +37,8 @@ describe('Kennst du mich? (DECISIONS.md)', () => {
     const z = start();
     expect(new Set(z.runden.map((r) => r.person)).size).toBe(3);
     expect([3, 6, 9, 12].map((n) => personenAnzahl(n, 'einHandy'))).toEqual([3, 2, 2, 2]);
-    expect(personenAnzahl(12, 'lobby')).toBe(3);
+    // Lobby: immer 2 (DECISIONS.md „Lobby: kürzere Spiele“).
+    expect([3, 5, 12].map((n) => personenAnzahl(n, 'lobby'))).toEqual([2, 2, 2]);
     expect(kennstDuMich.schritt(z)).toEqual({
       name: 'waehlen',
       offen: [person(z)],

@@ -1661,3 +1661,37 @@ Format pro Eintrag:
   - **Spielkarte in der Lobby:** Schritt 1 heißt dort „Die Liste wird angesagt. Alle sehen sie auf dem eigenen Handy.“
   - **Probe-Lobby:** Die gespielten Mitspieler kennen die Liste nicht und fliegen deshalb beim ersten Versuch raus.
 - **Begründung:** Wunsch des Nutzers (20.12.2026): „Binde die neuen Spiele sofort alle ein.“ Die Form steht in SPEC 6.4 (Lobby: Der Spieler am Zug tippt auf seinem Handy, alle sehen die Liste live; bei unsicheren Antworten Daumen der anderen).
+
+## 2026-12-21 · Lobby: kürzere Spiele
+
+- **Betrifft:** SPEC 4.3, 6.2, 6.11, 6.16, 6.18, ergänzt „Ein Handy: kürzere Spiele“, `src/engine/dauer.ts`, `src/lobby/ui/Warteraum.tsx`, Anleitung „In der Lobby“
+- **Entscheidung:**
+  - Weniger Durchgänge in der Lobby, egal wie viele mitspielen (dort spielen alle gleichzeitig, die Dauer hängt kaum von der Spielerzahl ab):
+    - Innere Uhr: 1 Durchgang (vorher 2). Damit misst man überall nur einmal.
+    - Wer von uns …? und Hand aufs Herz: 2 Fragen (vorher 3).
+    - Kennst du mich?: 2 Personen (vorher 3).
+    - Glaubst du mir?: 2 Sprecher (vorher 3).
+    - Summen: höchstens 2 Summer (vorher 3).
+    - Zeitstrahl: höchstens 7 gemeinsame Ereignisse (vorher 9).
+    - Emoji-Rätsel 4 Rätsel und Umrisse & Flaggen 6 Bilder (siehe ihre Einträge).
+    - Unverändert: Schätz & Wette 2 Fragen, Fachgebiet 3 Fragen pro Spieler, Merk dir das und Buchstabensalat 3 Aufgaben (Wunsch des Nutzers vom 20.12.), Höher oder tiefer, Wundertüte, Chipturm, Reaktion, Ruhige Hand, Top-10-Liste.
+  - Die geschätzte Dauer je Spiel in der Lobby ist neu gerechnet (`SCHAETZUNG` in `src/engine/dauer.ts`, grob geschätzt, nicht gemessen): 1 bis 2 Minuten pro Spiel, nur die Top-10-Liste bis etwa 4 Minuten bei 12 Spielern. Lange Spiele werden wie auf einem Handy seltener gelost, aber nie ausgeschlossen.
+  - Im Warteraum steht unter Kurz, Normal und Lang klein und grau die Prognose für die Lobby (`prognoseMinuten` mit `modus: 'lobby'` und den Lobby-Spielen): zurzeit ca. 15, 25 und 35 Minuten. Mitspieler sehen sie hinter der gewählten Länge („Standard · Normal (ca. 25 Min.)“). Auf einem Handy steht weiter die eigene, längere Prognose.
+  - Die Anleitung hat den neuen Abschnitt „In der Lobby“.
+- **Begründung:** Wunsch des Nutzers (21.12.2026): Die Lobby soll pro Spiel schneller gehen, „Zeit messen nur einmal und dann weiter“; unter Kurz, Normal und Lang soll grau eine Prognose stehen, die sich zwischen Lobby und einem Handy unterscheidet.
+
+## 2026-12-21 · Mindestzahl an Spielern pro Spiel
+
+- **Betrifft:** SPEC 4.3 „Auswahl der Minispiele“, 6.11, `minSpieler` in `src/games/*/logic.ts`, `src/engine/auswahl.ts`, Anleitung „So spielt ihr“
+- **Entscheidung:** Jedes Spiel hat eine Mindestzahl an Spielern (`minSpieler`). Die Auslosung und das Veto nehmen nur Spiele, die zur Spielerzahl passen, auf einem Handy und in der Lobby; auch die Prognose rechnet nur mit ihnen. „Wer von uns …?“ gibt es jetzt erst ab 4 Spielern (vorher ab 3), „Hand aufs Herz“ wie bisher ab 4. Alle anderen Spiele bleiben ab 3. Zu dritt bleiben 17 Spiele, das reicht auch für eine lange Partie.
+- **Begründung:** Wunsch des Nutzers (21.12.2026): Manche Spiele ergeben erst ab einer Mindestzahl Sinn, zum Beispiel mit Mehrheiten wie „Wer würde am ehesten“. Zu dritt gibt es dort fast nie eine Mehrheit. Welche Spiele noch eine höhere Mindestzahl bekommen, entscheidet der Nutzer nach dem Ausprobieren.
+
+## 2026-12-21 · Lobby: Der Host führt
+
+- **Betrifft:** SPEC 10.2, 18.4, `src/lobby/ui/LobbyPartie.tsx`, `src/ui/Spielkarte.tsx`, `src/partie/ui/Auslosung.tsx`
+- **Entscheidung:** In der Lobby bestimmt der Host den Ablauf, alle anderen Handys gehen von selbst mit:
+  - **Start der Runde:** Nur der Host hat „Los geht’s“. Bei allen anderen steht an derselben Stelle „… startet die Runde“ (nicht antippbar); die Spielkarte bleibt stehen, bis der Host startet. Den Zwischenbildschirm „Gleich geht es los“ gibt es nicht mehr.
+  - **Walze:** Sie startet auf allen Handys, sobald die Runde ankommt, und läuft überall gleich lang. Nur der Host kann sie durch Tippen überspringen.
+  - Wie bisher: „Weiter“ nach Auflösungen tippt nur der Host, der Zwischenstand geht nach 5 Sekunden beim Host von selbst weiter, Fristen und Countdowns laufen beim Host. Animationen (Trommelwirbel, Auflösung, Zwischenstand) starten auf jedem Handy mit dem neuen Stand des Hosts, also gleichzeitig bis auf die Laufzeit der Nachricht.
+  - Eigenes bleibt eigen: Joker ziehen, die eigene Eingabe, Musik an oder aus.
+- **Begründung:** Wunsch des Nutzers (21.12.2026): „Der Host sollte alles bestimmen und die anderen werden geführt und bekommen automatisch die Animationen, sodass alles synchron ist vom Host ausgehend.“

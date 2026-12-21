@@ -171,6 +171,7 @@
   "spielkarte": {
     "soGibtsChips": "So gibt’s Chips",
     "los": "Los geht’s",
+    "hostStartet": "{{name}} startet die Runde",
     "schritt": "Schritt {{nummer}}"
   },
   "auslosung": {
@@ -320,7 +321,10 @@
       "schritt1": "Der Summer sieht geheim 2 bekannte Songs und wählt einen. Bis zu 5-mal neue Vorschläge.",
       "schritt2": "20 Sekunden summen, keine Worte.",
       "schritt3": "Wer den Titel errät, ruft ihn. Fast richtig (z. B. „Break Free“) zählt halb. Bis zu 3 Summer.",
-      "chips": "Erster richtiger Rater +100, Summer +100, wenn erraten. Fast richtig: je +50."
+      "chips": "Erster richtiger Rater +100, Summer +100, wenn erraten. Fast richtig: je +50.",
+      "lobby": {
+        "schritt3": "Wer den Titel errät, ruft ihn. Fast richtig (z. B. „Break Free“) zählt halb. Bis zu 2 Summer."
+      }
     },
     "emojiRaetsel": {
       "name": "Emoji-Rätsel",
@@ -446,8 +450,6 @@
     "jokerGegen": "{{joker}}: Gegen wen?",
     "jokerZiel": "Gegen wen?",
     "jokerOffen": "Noch nicht gezogen: {{namen}}",
-    "gleichLos": "Gleich geht es los.",
-    "hostStartetRunde": "{{name}} startet die Runde.",
     "zuschauerSchild": "Zuschauer",
     "verlassenFrage": "Raum verlassen?",
     "verlassenText": "Du kannst mit dem Code wieder beitreten, solange der Raum offen ist.",
@@ -482,7 +484,7 @@
     },
     "modi": {
       "titel": "So spielt ihr",
-      "p1": "Ihr seid 3 bis 12 Spieler und sitzt alle im selben Raum.",
+      "p1": "Ihr seid 3 bis 12 Spieler und sitzt alle im selben Raum. „Wer von uns …?“ und „Hand aufs Herz“ kommen erst ab 4 Spielern, weil sie zu dritt wenig Sinn ergeben.",
       "p2": "Ein Handy: Es wird herumgereicht oder liegt in der Mitte. Geheimes siehst du erst, wenn du das Handy gedrückt hältst. Kein Internet nötig.",
       "p3": "Lobby: Jeder spielt am eigenen Handy. Ihr tretet mit Code, QR-Code oder Link bei. Bis zu 100 Leute können zuschauen."
     },
@@ -515,6 +517,14 @@
       "titel": "Besondere Regeln",
       "p1": "Schätz & Wette: Pro Runde setzt du nur einmal. Bei welcher Frage, entscheidest du selbst. Wer bei der ersten Frage ohne Wette weitergeht, kann bei der nächsten setzen.",
       "p2": "Summen: Der Summer sieht 2 bekannte Songs und darf bis zu 5-mal neue Vorschläge holen. Ruft jemand den Titel nur fast richtig, zum Beispiel „Break Free“ statt „I Want to Break Free“, bekommen Rater und Summer nur die Hälfte: je 50 statt 100 Chips."
+    },
+    "lobby": {
+      "titel": "In der Lobby",
+      "p1": "Alle spielen gleichzeitig am eigenen Handy, darum geht eine Partie schneller. Die Spiele haben dort weniger Durchgänge: Bei der Inneren Uhr messt ihr nur einmal, bei „Wer von uns …?“, „Hand aufs Herz“ und „Kennst du mich?“ gibt es 2 Fragen, bei „Glaubst du mir?“ und Summen 2 Sprecher oder Summer.",
+      "p2": "Der Host führt durch die Partie: Er startet die Runden und tippt auf „Weiter“, alle anderen Handys gehen von selbst mit.",
+      "p3": "Emoji-Rätsel: Jeder tippt die Lösung ein. Ihr habt 20 Sekunden und beliebig viele Versuche, auf die Rechtschreibung kommt es nicht an. Der Schnellste bekommt +80, die Nächsten weniger. Es gibt 4 Rätsel.",
+      "p4": "Umrisse & Flaggen: Ihr seht vier Antworten und tippt eine an. 10 Sekunden, ein Versuch. Richtig +50, dazu bis +50 für Tempo. Es gibt 6 Bilder.",
+      "p5": "Top-10-Liste: Ist eine Antwort nur fast richtig, stimmen die anderen mit „Zählt“ oder „Zählt nicht“ ab. Die Mehrheit entscheidet, bei Gleichstand zählt es."
     },
     "finale": {
       "titel": "Finale: Alles auf eine Karte",

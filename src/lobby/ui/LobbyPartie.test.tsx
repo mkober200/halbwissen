@@ -55,14 +55,23 @@ describe('Partie auf dem eigenen Handy', () => {
   it('zeigt als Mitspieler jede Lage einer ganzen Partie, nie „Handy weitergeben“', async () => {
     const sichten = await sammleSichten('gast', 3);
     expect(sichten.length).toBeGreaterThan(20);
+    let wartet = 0;
     await zeigeAlle(sichten, (s) => {
       expect(screen.getByTestId('lobby-meine-chips')).toBeOnTheScreen();
       // „Weiter“ gibt es nur beim Host.
       expect(screen.queryByTestId('partie-weiter')).toBeNull();
+      // Auch die Runde startet nur der Host: Auf der Spielkarte steht, auf wen alle warten.
+      expect(screen.queryByTestId('spielkarte-los')).toBeNull();
+      if (screen.queryByTestId('spielkarte-wartet')) {
+        wartet += 1;
+        expect(screen.getByTestId('spielkarte-wartet')).toHaveTextContent(/startet die Runde/);
+      }
       if (s.partie?.phase === 'spiel' && s.privat?.zug) {
         expect(screen.getByTestId('mein-zug')).toBeOnTheScreen();
       }
     });
+    // Meist läuft noch die Walze, wenn geprüft wird; im Finale gibt es keine.
+    expect(wartet).toBeGreaterThan(0);
   }, 30_000); // Zeigt jede Lage einer ganzen Partie, dauert unter Last länger als 5 s.
 
   it('zeigt als Host jede Lage, mit „Weiter“ in den Auflösungen', async () => {

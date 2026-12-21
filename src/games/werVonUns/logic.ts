@@ -57,7 +57,9 @@ export type WerVonUnsAktion = {
 
 /** Fragen pro Auftritt: 3; im Ein-Handy-Modus 5–8 Spieler 2, ab 9 Spielern 1 (DECISIONS.md „Ein Handy: kürzere Spiele“). */
 export function fragenAnzahl(spielerzahl: number, modus: Modus): number {
-  if (modus !== 'einHandy' || spielerzahl <= 4) return 3;
+  // Lobby: immer 2 Fragen (DECISIONS.md „Lobby: kürzere Spiele“).
+  if (modus === 'lobby') return 2;
+  if (spielerzahl <= 4) return 3;
   return spielerzahl <= 8 ? 2 : 1;
 }
 
@@ -147,7 +149,8 @@ export type WerVonUnsEigenes = ReturnType<typeof eigeneAnsicht>;
 export const werVonUns: Minispiel<WerVonUnsZustand, WerVonUnsAktion, WerVonUnsFrage> = {
   id: 'werVonUns',
   saeule: 'soziales',
-  minSpieler: 3,
+  // Mit 3 Spielern gibt es kaum Mehrheiten (DECISIONS.md „Mindestzahl an Spielern pro Spiel“).
+  minSpieler: 4,
   langsam: true,
   einstieg: true,
   geheimeSchluessel: ['abgaben', 'stimme'],

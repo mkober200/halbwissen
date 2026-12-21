@@ -9,17 +9,21 @@
 import { MINISPIELE, SPIEL_IDS } from '../games';
 import { dauerGewicht } from './auswahl';
 import { fragenProSpieler } from '../games/fachgebiet/logic';
+import { sprecherAnzahl } from '../games/glaubstDuMir/logic';
 import { durchgaenge } from '../games/innereUhr/logic';
 import { personenAnzahl } from '../games/kennstDuMich/logic';
 import { fragenAnzahl as schaetzFragen } from '../games/schaetzWette/logic';
+import { summerAnzahl } from '../games/summen/logic';
 import { fragenAnzahl as werVonUnsFragen } from '../games/werVonUns/logic';
 import {
   EMOJI_RAETSEL,
   MERK_DIR_DAS,
+  REAKTION,
   RUNDEN,
   SUMMEN,
   UMRISSE_FLAGGEN,
   ZEITRENNEN,
+  ZEITSTRAHL,
 } from './scoring';
 import type { Laenge, Modus, SpielId } from './typen';
 
@@ -32,8 +36,9 @@ type Schaetzung = (n: number, modus: Modus) => number;
 
 /**
  * Ein Handy: Wer dran ist, bekommt das Handy; also wächst die Dauer mit der Spielerzahl.
- * Lobby: Alle spielen gleichzeitig; Spiele, in denen einer nach dem anderen dran ist, bleiben
- * trotzdem länger. Die Lobby-Werte kann der Lobby-Teil genauer machen.
+ * Lobby: Alle spielen gleichzeitig, darum hängt die Dauer dort kaum von der Spielerzahl ab
+ * (eine Eingabe aller etwa 20 bis 35 s, weil man auf den Langsamsten wartet). Länger bleiben
+ * Spiele, in denen einer nach dem anderen dran ist (Top-10-Liste, Summen, Glaubst du mir?).
  */
 const SCHAETZUNG: Record<SpielId, Schaetzung> = {
   schaetzWette: (n, m) =>
@@ -43,8 +48,9 @@ const SCHAETZUNG: Record<SpielId, Schaetzung> = {
   werVonUns: (n, m) =>
     werVonUnsFragen(n, m) * (m === 'einHandy' ? n * (WEITERGEBEN + 12) + AUFLOESUNG : 40),
   innereUhr: (n, m) =>
-    durchgaenge(n, m) * (m === 'einHandy' ? n * (WEITERGEBEN + 22) + AUFLOESUNG : 45),
-  glaubstDuMir: (n, m) => 3 * (m === 'einHandy' ? 30 + n * 6 + AUFLOESUNG : 30 + AUFLOESUNG),
+    durchgaenge(n, m) * (m === 'einHandy' ? n * (WEITERGEBEN + 22) + AUFLOESUNG : 65),
+  glaubstDuMir: (n, m) =>
+    sprecherAnzahl(m) * (m === 'einHandy' ? 30 + n * 6 + AUFLOESUNG : 30 + AUFLOESUNG),
   handAufsHerz: (n, m) =>
     werVonUnsFragen(n, m) * (m === 'einHandy' ? n * (WEITERGEBEN + 14) + AUFLOESUNG : 45),
   fachgebiet: (n, m) =>
@@ -56,7 +62,11 @@ const SCHAETZUNG: Record<SpielId, Schaetzung> = {
   hoeherOderTiefer: (n, m) => (m === 'einHandy' ? n * (WEITERGEBEN + 20) : 90) + AUFLOESUNG,
   wundertuete: () => 90,
   chipturm: (n, m) => (m === 'einHandy' ? n * (WEITERGEBEN + 15) : 60) + AUFLOESUNG,
-  reaktion: (n) => Math.ceil(n / 2) * 30 + AUFLOESUNG,
+  // Höchstens zwei Duelle, alle anderen wetten vorher.
+  reaktion: (n, m) =>
+    (m === 'einHandy' ? n * (WEITERGEBEN + 8) : 20) +
+    Math.min(REAKTION.duelleMax, Math.floor(n / 2)) * 30 +
+    AUFLOESUNG,
   merkDirDas: (n, m) =>
     (m === 'einHandy' ? n * (WEITERGEBEN + 8) : 10) +
     (m === 'einHandy' ? n : 1) * ZEITRENNEN.aufgaben * (MERK_DIR_DAS.ansehenMs / 1000 + 8) +
@@ -67,10 +77,22 @@ const SCHAETZUNG: Record<SpielId, Schaetzung> = {
     AUFLOESUNG,
   ruhigeHand: (n, m) => (m === 'einHandy' ? n * (WEITERGEBEN + 8 + 20) : 40) + AUFLOESUNG,
   // Wer zuerst 6 Karten hat: grob 7 Züge pro Spieler.
-  zeitstrahl: (n, m) => (m === 'einHandy' ? n * 7 * 10 : 7 * 12) + AUFLOESUNG,
-  summen: (n) => Math.min(SUMMEN.summerMax, n) * (15 + SUMMEN.summenMs / 1000 + 10) + AUFLOESUNG,
-  emojiRaetsel: () => EMOJI_RAETSEL.raetsel * 23 + AUFLOESUNG,
-  umrisseFlaggen: () => UMRISSE_FLAGGEN.bilder * 16 + AUFLOESUNG,
+  // Lobby: gemeinsame Ereignisse, meist ist nach 6 von höchstens 7 Schluss.
+  zeitstrahl: (n, m) =>
+    (m === 'einHandy' ? n * 7 * 10 : (ZEITSTRAHL.zuegeLobby - 1) * 14) + AUFLOESUNG,
+  summen: (n, m) => summerAnzahl(n, m) * (15 + SUMMEN.summenMs / 1000 + 10) + AUFLOESUNG,
+  // Lobby: Eintippen mit 20 s, danach steht die Lösung; nicht jedes Rätsel läuft bis zum Ende.
+  emojiRaetsel: (_n, m) =>
+    m === 'einHandy'
+      ? EMOJI_RAETSEL.raetsel * 23 + AUFLOESUNG
+      : EMOJI_RAETSEL.lobbyRaetsel *
+        ((EMOJI_RAETSEL.lobbyMs * 0.8 + EMOJI_RAETSEL.lobbyLoesungMs) / 1000),
+  // Lobby: vier Antworten, 10 s, danach kurz die Lösung.
+  umrisseFlaggen: (_n, m) =>
+    m === 'einHandy'
+      ? UMRISSE_FLAGGEN.bilder * 16 + AUFLOESUNG
+      : UMRISSE_FLAGGEN.lobbyBilder *
+        ((UMRISSE_FLAGGEN.lobbyMs * 0.8 + UMRISSE_FLAGGEN.lobbyLoesungMs) / 1000),
   // Reihum, bis alle raus sind: grob 6 Treffer und jeder einmal raus, je 12 s.
   topZehn: (n) => (6 + n) * 12 + AUFLOESUNG,
 };

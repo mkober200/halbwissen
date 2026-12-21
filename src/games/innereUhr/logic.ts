@@ -77,8 +77,9 @@ export type InnereUhrAktion =
   | { typ: 'wette'; spieler: SpielerId; auf: SpielerId | null; einsatz: number };
 
 /** 2 Durchgänge; im Ein-Handy-Modus immer 1 (DECISIONS.md „Ein Handy: kürzere Spiele“). */
-export function durchgaenge(_spielerzahl: number, modus: Modus): number {
-  return modus === 'einHandy' ? 1 : 2;
+export function durchgaenge(_spielerzahl: number, _modus: Modus): number {
+  // Ein Handy und Lobby: Zeit messen nur einmal (DECISIONS.md „Lobby: kürzere Spiele“).
+  return 1;
 }
 
 function aufloesen(z: InnereUhrZustand): Schrittergebnis<InnereUhrZustand> {

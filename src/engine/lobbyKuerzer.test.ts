@@ -1,0 +1,110 @@
+/**
+ * Lobby: kürzere Spiele, Mindestzahl an Spielern und Prognose (DECISIONS.md „Lobby: kürzere
+ * Spiele“ und „Mindestzahl an Spielern pro Spiel“).
+ */
+import { MINISPIELE, SPIEL_IDS } from '../games';
+import { fragenProSpieler } from '../games/fachgebiet/logic';
+import { glaubstDuMir, sprecherAnzahl } from '../games/glaubstDuMir/logic';
+import { durchgaenge } from '../games/innereUhr/logic';
+import { personenAnzahl } from '../games/kennstDuMich/logic';
+import { fragenAnzahl as schaetzFragen } from '../games/schaetzWette/logic';
+import { summen, summerAnzahl } from '../games/summen/logic';
+import { fragenAnzahl } from '../games/werVonUns/logic';
+import { LOBBY_SPIELE } from '../lobby/spiele';
+import { dauerSekunden, prognoseMinuten } from './dauer';
+import { neuePartie } from './partie';
+import { EMOJI_RAETSEL, RUNDEN, UMRISSE_FLAGGEN, ZEITSTRAHL } from './scoring';
+import { testInhalte } from './simulation';
+import { spielerListe } from './testhilfen';
+import { Zufall } from './zufall';
+
+describe('Lobby: kürzere Spiele', () => {
+  it('spielt in der Lobby weniger Durchgänge als früher, egal wie viele mitspielen', () => {
+    for (const n of [3, 5, 8, 12]) {
+      expect(durchgaenge(n, 'lobby')).toBe(1);
+      expect(fragenAnzahl(n, 'lobby')).toBe(2);
+      expect(personenAnzahl(n, 'lobby')).toBe(2);
+      expect(summerAnzahl(n, 'lobby')).toBe(2);
+      // Unverändert: Schätz & Wette 2 Fragen, Fachgebiet 3 Fragen pro Spieler.
+      expect(schaetzFragen(n, 'lobby')).toBe(2);
+      expect(fragenProSpieler(n, 'lobby')).toBe(3);
+    }
+    expect([sprecherAnzahl('lobby'), sprecherAnzahl('einHandy')]).toEqual([2, 3]);
+    expect([summerAnzahl(8, 'einHandy'), summerAnzahl(2, 'einHandy')]).toEqual([3, 2]);
+    expect(ZEITSTRAHL.zuegeLobby).toBe(7);
+    expect([EMOJI_RAETSEL.lobbyRaetsel, UMRISSE_FLAGGEN.lobbyBilder]).toEqual([4, 6]);
+  });
+
+  it('hat in der Lobby 2 Sprecher und 2 Summer', () => {
+    const spieler = spielerListe(6);
+    const inhalte = testInhalte();
+    const zufall = new Zufall(3);
+    const g = glaubstDuMir.start(
+      { spieler, modus: 'lobby' },
+      inhalte('glaubstDuMir', glaubstDuMir.inhaltsbedarf(6, 'lobby'), new Set(), zufall) as never,
+      zufall,
+    );
+    expect(g.runden).toHaveLength(2);
+    const s = summen.start(
+      { spieler, modus: 'lobby' },
+      inhalte('summen', summen.inhaltsbedarf(6, 'lobby'), new Set(), zufall) as never,
+      zufall,
+    );
+    expect(s.summer).toHaveLength(2);
+  });
+
+  it('schätzt jedes Spiel in der Lobby auf höchstens 4 Minuten, fast unabhängig von der Spielerzahl', () => {
+    for (const id of LOBBY_SPIELE) {
+      for (const n of [3, 6, 12]) {
+        expect([id, dauerSekunden(id, 'lobby', n) <= 240]).toEqual([id, true]);
+      }
+      // Nur wo einer nach dem anderen dran ist, zählt die Spielerzahl.
+      if (id !== 'topZehn' && id !== 'reaktion') {
+        expect([id, dauerSekunden(id, 'lobby', 12)]).toEqual([id, dauerSekunden(id, 'lobby', 4)]);
+      }
+    }
+  });
+
+  it('sagt für die Lobby etwa 15, 25 und 35 Minuten voraus, kürzer als auf einem Handy', () => {
+    for (const n of [3, 5, 8, 12]) {
+      const lobby = (['kurz', 'normal', 'lang'] as const).map((l) =>
+        prognoseMinuten(l, 'lobby', n, LOBBY_SPIELE),
+      );
+      expect(lobby).toEqual([15, 25, 35]);
+      expect(prognoseMinuten('normal', 'einHandy', n)).toBeGreaterThan(lobby[1]!);
+    }
+  });
+});
+
+describe('Mindestzahl an Spielern pro Spiel', () => {
+  it('lost „Wer von uns …?“ und „Hand aufs Herz“ erst ab 4 Spielern aus', () => {
+    expect(SPIEL_IDS.filter((id) => MINISPIELE[id].minSpieler > 3).sort()).toEqual([
+      'handAufsHerz',
+      'werVonUns',
+    ]);
+    for (const modus of ['einHandy', 'lobby'] as const) {
+      const gesehen = { drei: new Set<string>(), vier: new Set<string>() };
+      for (let seed = 1; seed <= 60; seed += 1) {
+        for (const [name, anzahl] of [
+          ['drei', 3],
+          ['vier', 4],
+        ] as const) {
+          const partie = neuePartie({
+            modus,
+            laenge: 'lang',
+            spieler: spielerListe(anzahl),
+            seed,
+            inhalte: testInhalte(),
+            joker: false,
+          });
+          if (!partie.ok) throw new Error(partie.grund);
+          for (const p of partie.wert.plan) gesehen[name].add(p.id);
+          // Auch zu dritt reicht es für eine lange Partie.
+          expect(partie.wert.plan).toHaveLength(RUNDEN.lang);
+        }
+      }
+      expect(gesehen.drei.has('werVonUns') || gesehen.drei.has('handAufsHerz')).toBe(false);
+      expect(gesehen.vier.has('werVonUns') && gesehen.vier.has('handAufsHerz')).toBe(true);
+    }
+  });
+});

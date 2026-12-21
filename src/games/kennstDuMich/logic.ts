@@ -58,7 +58,8 @@ export type KennstDuMichAktion =
 
 /** 3 Personen pro Auftritt; im Ein-Handy-Modus ab 6 Spielern 2 (DECISIONS.md „Ein Handy: kürzere Spiele“). */
 export function personenAnzahl(spielerzahl: number, modus: Modus): number {
-  return modus === 'einHandy' && spielerzahl >= 6 ? 2 : 3;
+  // Lobby: immer 2 Personen (DECISIONS.md „Lobby: kürzere Spiele“).
+  return modus === 'lobby' || spielerzahl >= 6 ? 2 : 3;
 }
 
 function runde(z: KennstDuMichZustand) {

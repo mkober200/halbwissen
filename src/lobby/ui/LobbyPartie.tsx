@@ -35,7 +35,6 @@ import { Zwischenstand } from '@/partie/ui/Zwischenstand';
 import { Banner } from '@/ui/Banner';
 import { ChipAnzeige } from '@/ui/ChipAnzeige';
 import { Dialog } from '@/ui/Dialog';
-import { Knopf } from '@/ui/Knopf';
 import { useHintergrundmusik } from '@/ui/musik';
 import {
   Bandbogen,
@@ -349,8 +348,9 @@ type TeilProps = { sicht: LobbySicht; zustand: PartieZustand };
 
 /**
  * Anfang einer Runde auf dem eigenen Handy: Wer noch keinen Joker hat, zieht ihn jetzt. Dann die
- * Auslosung und die Spielkarte mit dem eigenen Joker. „Los geht’s“ startet nur beim Host
- * (SPEC 10.2); alle anderen sehen danach, auf wen sie warten.
+ * Auslosung und die Spielkarte mit dem eigenen Joker. Der Host führt (DECISIONS.md „Lobby: Der
+ * Host führt“): Nur er kann die Walze überspringen und mit „Los geht’s“ starten (SPEC 10.2);
+ * bei allen anderen steht dort, auf wen sie warten.
  */
 function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: () => void }) {
   const { t } = useTranslation();
@@ -360,7 +360,6 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
   const [erklaert, setErklaert] = useState(false);
   const [zeigeKarte, setZeigeKarte] = useState(false);
   const [gelost, setGelost] = useState(plan.id === 'finale');
-  const [bereit, setBereit] = useState(false);
   const selbst = spielerMitId(partie.spieler, ich);
   const host = raum.mitglieder.find((m) => m.id === raum.hostId);
 
@@ -398,6 +397,7 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
         ziel={plan.id}
         runde={partie.rundeIndex}
         aus={LOBBY_SPIELE}
+        fest={!istHost}
         onFertig={() => {
           setGelost(true);
           onGelost();
@@ -424,31 +424,14 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
     </View>
   );
 
-  if (!istHost && bereit) {
-    return (
-      <View style={styles.bereit} testID="lobby-bereit">
-        <View style={styles.mitte}>
-          <Schrift art="titel" mittig>
-            {t('lobby.gleichLos')}
-          </Schrift>
-          <Schrift mittig gedaempft>
-            {t('lobby.hostStartetRunde', { name: host?.name ?? '' })}
-          </Schrift>
-        </View>
-        {leiste}
-        <Knopf
-          art="text"
-          titel={t('partie.hilfe')}
-          onPress={() => setBereit(false)}
-          testID="lobby-karte-nochmal"
-        />
-      </View>
-    );
-  }
   return (
     <SpielkartenAnsicht
       id={plan.id}
-      onLos={() => (istHost ? sendeLobby({ typ: 'losGehts' }) : setBereit(true))}
+      onLos={() => {
+        if (istHost) sendeLobby({ typ: 'losGehts' });
+      }}
+      // Mitspieler werden geführt: Die Runde startet der Host, für alle zugleich.
+      wartetAuf={istHost ? undefined : (host?.name ?? '')}
       vorDemKnopf={leiste}
       spielerzahl={partie.spieler.length}
       lobby
@@ -644,6 +627,4 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   leiste: { gap: abstand.s },
-  bereit: { flex: 1, gap: abstand.m },
-  mitte: { flex: 1, justifyContent: 'center', gap: abstand.s },
 });

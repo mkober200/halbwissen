@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, Share, StyleSheet, View } from 'react-native';
+import { ScrollView, Share, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { prognoseMinuten } from '@/engine/dauer';
 import { RUNDEN, SPIELER_MAX, SPIELER_MIN } from '@/engine/scoring';
 import type { Laenge } from '@/engine/typen';
 import type { LobbySicht } from '@/net/sitzung';
@@ -15,6 +16,7 @@ import { Knopf } from '@/ui/Knopf';
 import { Kopfband } from '@/ui/Kopfband';
 import { Schrift } from '@/ui/Schrift';
 import { SYMBOL_GEWICHT, symbol } from '@/ui/symbole';
+import { Taste } from '@/ui/Taste';
 import { useTheme } from '@/ui/theme';
 import {
   abstand,
@@ -58,6 +60,12 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
   const { laenge, altersstufe } = raum.einstellungen;
   // Erst wenige Spiele haben eine Einzel-Ansicht: Dann ist die Partie kürzer (SPEC 4.3).
   const spiele = Math.min(LOBBY_SPIELE.length, RUNDEN[laenge] - 1);
+  // Graue Prognose der Dauer (DECISIONS.md „Lobby: kürzere Spiele“): für die Lobby gerechnet,
+  // mit den Spielen, die dort laufen, und mindestens für 3 Spieler.
+  const dauer = (l: Laenge) =>
+    t('einHandy.dauer', {
+      minuten: prognoseMinuten(l, 'lobby', Math.max(SPIELER_MIN, spieler.length), LOBBY_SPIELE),
+    });
   const Zurueck = symbol.zurueck;
   const Schliessen = symbol.schliessen;
 
@@ -79,7 +87,7 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
     <View style={[styles.wurzel, { backgroundColor: farben.hintergrund }]} testID="warteraum">
       <Kopfband farbe={akzentFlaeche} muster>
         <View style={styles.kopf}>
-          <Pressable
+          <Taste
             accessibilityRole="button"
             accessibilityLabel={t('lobby.verlassen')}
             onPress={onVerlassen}
@@ -88,7 +96,7 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
             testID="lobby-verlassen"
           >
             <Zurueck size={28} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
-          </Pressable>
+          </Taste>
           <Schrift art="etikett" farbe={textAufFlaeche} style={styles.flex}>
             {t('lobby.raumCode')}
           </Schrift>
@@ -151,7 +159,7 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
                     </Schrift>
                   </View>
                   {istHost && m.id !== ich ? (
-                    <Pressable
+                    <Taste
                       accessibilityRole="button"
                       accessibilityLabel={t('einHandy.entfernen', { name: m.name })}
                       onPress={() => setWeg(m)}
@@ -160,7 +168,7 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
                       testID={`lobby-entfernen-${m.id}`}
                     >
                       <Schliessen size={20} color={farben.textGedaempft} weight={SYMBOL_GEWICHT} />
-                    </Pressable>
+                    </Taste>
                   ) : null}
                 </View>
               </View>
@@ -200,9 +208,9 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
                 wert={laenge}
                 onWahl={(neu) => void stelleLobbyEin({ laenge: neu })}
                 optionen={[
-                  { wert: 'kurz', titel: t('einHandy.kurz') },
-                  { wert: 'normal', titel: t('einHandy.normal') },
-                  { wert: 'lang', titel: t('einHandy.lang') },
+                  { wert: 'kurz', titel: t('einHandy.kurz'), zusatz: dauer('kurz') },
+                  { wert: 'normal', titel: t('einHandy.normal'), zusatz: dauer('normal') },
+                  { wert: 'lang', titel: t('einHandy.lang'), zusatz: dauer('lang') },
                 ]}
                 testID="lobby-laenge"
               />
@@ -221,7 +229,7 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
             <Schrift testID="lobby-einstellungen">
               {t('lobby.einstellungenText', {
                 stufe: t(`alter.${altersstufe}.titel`),
-                laenge: t(`einHandy.${laenge}`),
+                laenge: `${t(`einHandy.${laenge}`)} (${dauer(laenge)})`,
               })}
             </Schrift>
           </View>

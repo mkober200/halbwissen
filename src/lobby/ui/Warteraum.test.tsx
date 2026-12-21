@@ -1,0 +1,63 @@
+import '@/i18n';
+
+import { render, screen } from '@testing-library/react-native';
+
+import type { LobbySicht } from '@/net/sitzung';
+
+import type { Mitglied } from '../raum';
+import { Warteraum } from './Warteraum';
+
+jest.mock('../store', () => ({
+  entferneAusLobby: jest.fn(),
+  starteLobbyPartie: jest.fn(),
+  stelleLobbyEin: jest.fn(),
+}));
+
+const mitglied = (i: number): Mitglied =>
+  ({
+    id: `m${i}`,
+    name: `Spieler ${i}`,
+    avatar: null,
+    rolle: 'spieler',
+    beigetreten: i,
+    anwesend: true,
+  }) as Mitglied;
+
+function sicht(anzahl: number, istHost: boolean): LobbySicht {
+  return {
+    ich: 'm1',
+    istHost,
+    raum: {
+      code: 'ABCD',
+      hostId: istHost ? 'm1' : 'm2',
+      status: 'warteraum',
+      einstellungen: { laenge: 'normal', altersstufe: 'standard' },
+      mitglieder: Array.from({ length: anzahl }, (_, i) => mitglied(i + 1)),
+      gesperrt: [],
+    },
+    partie: null,
+    privat: null,
+    frist: null,
+    verbunden: true,
+    hostFehlt: false,
+    ende: null,
+    abgelehnt: null,
+  };
+}
+
+describe('Warteraum: Prognose der Dauer (DECISIONS.md „Lobby: kürzere Spiele“)', () => {
+  it('zeigt dem Host unter Kurz, Normal und Lang, wie lange die Partie in der Lobby etwa dauert', async () => {
+    await render(<Warteraum sicht={sicht(5, true)} probe={false} onVerlassen={jest.fn()} />);
+    expect(screen.getByText('ca. 15 Min.')).toBeOnTheScreen();
+    expect(screen.getByText('ca. 25 Min.')).toBeOnTheScreen();
+    expect(screen.getByText('ca. 35 Min.')).toBeOnTheScreen();
+    // In der Lobby laufen alle Spiele: Der Hinweis auf eine kürzere Partie entfällt.
+    expect(screen.queryByTestId('lobby-kuerzer')).toBeNull();
+  });
+
+  it('zeigt Mitspielern die gewählte Länge mit der Prognose', async () => {
+    await render(<Warteraum sicht={sicht(4, false)} probe={false} onVerlassen={jest.fn()} />);
+    expect(screen.getByTestId('lobby-einstellungen')).toHaveTextContent(/Normal \(ca\. 25 Min\.\)/);
+    expect(screen.queryByTestId('lobby-laenge')).toBeNull();
+  });
+});

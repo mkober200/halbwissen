@@ -67,8 +67,9 @@ describe('Innere Uhr (SPEC 6.16 mit Siegerwette)', () => {
         else krumm += 1;
       }
     }
-    expect(ganz).toBeGreaterThan(100);
-    expect(krumm).toBeGreaterThan(100);
+    // Ein Durchgang pro Auftritt: etwa die Hälfte der Zielzeiten ist ganz, die Hälfte krumm.
+    expect(ganz).toBeGreaterThan(60);
+    expect(krumm).toBeGreaterThan(60);
   });
 
   it('zeigt krumme Zielzeiten mit Komma', () => {
@@ -149,8 +150,8 @@ describe('Innere Uhr (SPEC 6.16 mit Siegerwette)', () => {
     expect(chips).toEqual({ s1: -100, s2: 150, s3: 75 - 50 });
   });
 
-  it('spielt 2 Durchgänge, im Ein-Handy-Modus ab 9 Spielern 1', () => {
+  it('misst die Zeit nur einmal, auf einem Handy und in der Lobby', () => {
     expect([3, 8, 9, 12].map((n) => durchgaenge(n, 'einHandy'))).toEqual([1, 1, 1, 1]);
-    expect(durchgaenge(12, 'lobby')).toBe(2);
+    expect([3, 8, 12].map((n) => durchgaenge(n, 'lobby'))).toEqual([1, 1, 1]);
   });
 });

@@ -124,7 +124,8 @@ describe('Wer von uns …? (SPEC 6.11)', () => {
 
   it('Ein Handy kürzer: 3 Fragen, 5–8 Spieler 2, ab 9 Spielern 1', () => {
     expect([3, 4, 5, 8, 9, 12].map((n) => fragenAnzahl(n, 'einHandy'))).toEqual([3, 3, 2, 2, 1, 1]);
-    expect(fragenAnzahl(12, 'lobby')).toBe(3);
+    // Lobby: immer 2 (DECISIONS.md „Lobby: kürzere Spiele“).
+    expect([4, 8, 12].map((n) => fragenAnzahl(n, 'lobby'))).toEqual([2, 2, 2]);
   });
 
   it('spielt alle Fragen und zählt richtige Tipps für die Awards', () => {

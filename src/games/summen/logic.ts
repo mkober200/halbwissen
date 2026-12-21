@@ -13,7 +13,7 @@ import {
   type Schrittergebnis,
 } from '../../engine/minispiel';
 import { SUMMEN } from '../../engine/scoring';
-import { type ChipAenderung, erfolg, fehler, type SpielerId } from '../../engine/typen';
+import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
 import type { Song } from './inhalt';
 
 /**
@@ -118,6 +118,11 @@ const amZug = (z: SummenZustand): SpielerId[] => {
   return summer ? [summer] : [];
 };
 
+/** So viele Summer hat ein Auftritt: höchstens 3, in der Lobby höchstens 2. */
+export function summerAnzahl(spielerzahl: number, modus: Modus): number {
+  return Math.min(modus === 'lobby' ? SUMMEN.summerLobby : SUMMEN.summerMax, spielerzahl);
+}
+
 export const summen: Minispiel<SummenZustand, SummenAktion, Song> = {
   id: 'summen',
   saeule: 'skill',
@@ -126,13 +131,15 @@ export const summen: Minispiel<SummenZustand, SummenAktion, Song> = {
   einstieg: false,
   geheimeSchluessel: ['songs', 'gewaehlt'],
 
-  inhaltsbedarf(spielerzahl) {
-    return Math.min(SUMMEN.summerMax, spielerzahl) * (1 + SUMMEN.neueMax) * SUMMEN.vorschlaege;
+  inhaltsbedarf(spielerzahl, modus) {
+    return summerAnzahl(spielerzahl, modus) * (1 + SUMMEN.neueMax) * SUMMEN.vorschlaege;
   },
 
   start(kontext, inhalte, zufall) {
     const teilnehmer = kontext.spieler.map((s) => s.id);
-    const summer = zufall.mischen([...teilnehmer]).slice(0, SUMMEN.summerMax);
+    const summer = zufall
+      .mischen([...teilnehmer])
+      .slice(0, summerAnzahl(teilnehmer.length, kontext.modus));
     const gemischt = zufall.mischen([...inhalte]);
     const proSummer = (1 + SUMMEN.neueMax) * SUMMEN.vorschlaege;
     const songs: Record<SpielerId, Song[]> = {};

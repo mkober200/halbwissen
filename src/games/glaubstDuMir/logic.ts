@@ -22,7 +22,7 @@ import {
 } from '../../engine/scoring';
 import { addiere, zufallsEinsatz } from '../../engine/siegerwette';
 import { TIMER_MS } from '../../engine/timer';
-import { type ChipAenderung, erfolg, fehler, type SpielerId } from '../../engine/typen';
+import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
 import type { Behauptung } from './inhalt';
 
 /** Eine Wette auf den Sprecher. null = keine Eingabe (SPEC 4.7). */
@@ -61,6 +61,11 @@ export const VORLESEN_MS = 20_000;
 
 /** Höchstens so viele Sprecher pro Auftritt (DECISIONS.md). */
 export const SPRECHER_PRO_AUFTRITT = 3;
+/** Lobby: ein Sprecher weniger (DECISIONS.md „Lobby: kürzere Spiele“). */
+export const SPRECHER_LOBBY = 2;
+/** So viele Sprecher hat ein Auftritt in diesem Modus. */
+export const sprecherAnzahl = (modus: Modus): number =>
+  modus === 'lobby' ? SPRECHER_LOBBY : SPRECHER_PRO_AUFTRITT;
 
 function runde(z: GlaubstDuMirZustand) {
   return z.runden[z.index];
@@ -139,11 +144,11 @@ export const glaubstDuMir: Minispiel<GlaubstDuMirZustand, GlaubstDuMirAktion, Be
   einstieg: false,
   geheimeSchluessel: ['runden', 'wahr', 'erklaerung'],
 
-  inhaltsbedarf: () => SPRECHER_PRO_AUFTRITT,
+  inhaltsbedarf: (_spielerzahl, modus) => sprecherAnzahl(modus),
 
   start(kontext, inhalte, zufall) {
     const teilnehmer = kontext.spieler.map((s) => s.id);
-    const sprecher = zufall.mischen(teilnehmer).slice(0, SPRECHER_PRO_AUFTRITT);
+    const sprecher = zufall.mischen(teilnehmer).slice(0, sprecherAnzahl(kontext.modus));
     const runden = sprecher
       .slice(0, inhalte.length)
       .map((id, i) => ({ sprecher: id, behauptung: inhalte[i] as Behauptung }));

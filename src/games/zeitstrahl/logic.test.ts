@@ -68,7 +68,8 @@ describe('Zeitstrahl (SPEC 6.2, DECISIONS.md)', () => {
     expect(zuegeProSpieler(7)).toBe(3);
     expect(zeitstrahl.inhaltsbedarf(3, 'einHandy')).toBe(18);
     expect(zeitstrahl.inhaltsbedarf(8, 'einHandy')).toBe(32);
-    expect(zeitstrahl.inhaltsbedarf(8, 'lobby')).toBe(10);
+    // Lobby: ein Start-Ereignis und höchstens 7 gemeinsame.
+    expect(zeitstrahl.inhaltsbedarf(8, 'lobby')).toBe(8);
   });
 
   it('beginnt mit geheimen Siegerwetten, das Jahr des neuen Ereignisses bleibt geheim', () => {

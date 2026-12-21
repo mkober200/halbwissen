@@ -92,12 +92,18 @@ export function Auslosung({
   ziel,
   runde,
   aus,
+  fest = false,
   onFertig,
 }: {
   ziel: SpielId;
   runde: number;
   /** Nur diese Spiele laufen durch (Lobby). Ohne Angabe alle. */
   aus?: readonly SpielId[];
+  /**
+   * Lobby, Mitspieler: Tippen überspringt nicht. So läuft die Walze auf allen Handys gleich,
+   * und der Host bestimmt, wann es weitergeht.
+   */
+  fest?: boolean;
   onFertig: () => void;
 }) {
   const { t } = useTranslation();
@@ -148,12 +154,14 @@ export function Auslosung({
   return (
     <Taste
       style={styles.wurzel}
-      onPress={() => fertigRef.current()}
-      accessibilityRole="button"
+      onPress={() => {
+        if (!fest) fertigRef.current();
+      }}
+      accessibilityRole={fest ? 'text' : 'button'}
       accessibilityLabel={
         steht ? t('auslosung.gelost', { name: t(karte.name) }) : t('auslosung.titel')
       }
-      accessibilityHint={t('auslosung.ueberspringen')}
+      accessibilityHint={fest ? undefined : t('auslosung.ueberspringen')}
       testID="auslosung"
     >
       <Schrift art="etikett" gedaempft style={styles.mittig}>
@@ -181,7 +189,7 @@ export function Auslosung({
         </View>
       </View>
       <Schrift art="klein" gedaempft style={styles.mittig}>
-        {steht ? t(karte.prinzip) : t('auslosung.ueberspringen')}
+        {steht ? t(karte.prinzip) : fest ? ' ' : t('auslosung.ueberspringen')}
       </Schrift>
     </Taste>
   );

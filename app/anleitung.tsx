@@ -44,6 +44,16 @@ const ABSCHNITTE = [
     ],
   },
   { id: 'sonderregeln', absaetze: ['anleitung.sonderregeln.p1', 'anleitung.sonderregeln.p2'] },
+  {
+    id: 'lobby',
+    absaetze: [
+      'anleitung.lobby.p1',
+      'anleitung.lobby.p2',
+      'anleitung.lobby.p3',
+      'anleitung.lobby.p4',
+      'anleitung.lobby.p5',
+    ],
+  },
   { id: 'finale', absaetze: ['anleitung.finale.p1', 'anleitung.finale.p2'] },
   { id: 'ende', absaetze: ['anleitung.ende.p1', 'anleitung.ende.p2'] },
 ] as const;

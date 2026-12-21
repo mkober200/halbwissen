@@ -212,8 +212,8 @@ export const ZEITSTRAHL = {
   /** Ein Handy: höchstens so viele Züge pro Spieler, bis 6 Spieler bzw. ab 7 Spielern. */
   zuegeBisSechs: 5,
   zuegeAbSieben: 3,
-  /** Lobby: höchstens so viele gemeinsame Ereignisse (3 Minuten bei 20 s). */
-  zuegeLobby: 9,
+  /** Lobby: höchstens so viele gemeinsame Ereignisse (gut 2 Minuten bei 20 s). */
+  zuegeLobby: 7,
 } as const;
 
 /** Summen (SPEC 6.18, DECISIONS.md „Summen: Ablauf und Sonderfälle“). */
@@ -224,6 +224,8 @@ export const SUMMEN = {
   summer: 100,
   /** Höchstens so viele Summer pro Auftritt. */
   summerMax: 3,
+  /** Lobby: ein Summer weniger (DECISIONS.md „Lobby: kürzere Spiele“). */
+  summerLobby: 2,
   /** Vorschläge zur Wahl. */
   vorschlaege: 2,
   /** So oft darf jeder Summer „Neue Vorschläge“ holen (Wunsch des Nutzers, 21.12.2026). */

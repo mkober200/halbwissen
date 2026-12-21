@@ -48,6 +48,11 @@ type Props = SpielkartenText & {
   /** Kleine Illustration oder Animation je Schritt (SPEC 10.1). Ohne Angabe: Schrittnummer. */
   illustrationen?: readonly [ReactNode, ReactNode, ReactNode];
   onLos: () => void;
+  /**
+   * Lobby, Mitspieler: Die Runde startet der Host (SPEC 10.2). Statt „Los geht’s“ steht hier,
+   * auf wen alle warten.
+   */
+  wartetAuf?: string;
   /** Zwischen Karte und „Los geht’s“, z. B. die Joker (SPEC 8). */
   vorDemKnopf?: ReactNode;
   /** Direkt unter dem Kopfband der Partie: Die Farbfläche setzt das Band fort. */
@@ -74,6 +79,7 @@ export function Spielkarte({
   chips,
   illustrationen,
   onLos,
+  wartetAuf,
   vorDemKnopf,
   anBand = false,
   testID,
@@ -172,7 +178,16 @@ export function Spielkarte({
         </SchriftFarbeProvider>
       </ScrollView>
       {vorDemKnopf}
-      <Knopf titel={t('spielkarte.los')} onPress={onLos} testID="spielkarte-los" />
+      {wartetAuf !== undefined ? (
+        <Knopf
+          titel={t('spielkarte.hostStartet', { name: wartetAuf })}
+          deaktiviert
+          onPress={() => {}}
+          testID="spielkarte-wartet"
+        />
+      ) : (
+        <Knopf titel={t('spielkarte.los')} onPress={onLos} testID="spielkarte-los" />
+      )}
     </View>
   );
 }
