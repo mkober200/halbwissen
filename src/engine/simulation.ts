@@ -83,6 +83,15 @@ export function testInhalte(): InhaltsQuelle {
         } as MitId);
       } else if (wofuer === 'emojiRaetsel') {
         liste.push({ id, emojis: '🦁👑', loesung: 'Ein Testrätsel', art: 'film' } as MitId);
+      } else if (wofuer === 'einerMeinung') {
+        liste.push({
+          id,
+          frage: 'Was isst man im Kino?',
+          synonyme: [
+            ['Popcorn', 'Puffmais'],
+            ['Nachos', 'Tortilla-Chips'],
+          ],
+        } as MitId);
       } else if (wofuer === 'erfundeneWahrheit') {
         liste.push({
           id,

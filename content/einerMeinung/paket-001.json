@@ -1,0 +1,1650 @@
+[
+  {
+    "id": "eim-000001",
+    "spiel": "einerMeinung",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Vor welchem Tier ekeln sich die meisten?",
+    "synonyme": [
+      ["Spinne", "Spinnen", "Vogelspinne"],
+      ["Schlange", "Schlangen"],
+      ["Ratte", "Ratten"],
+      ["Kakerlake", "Kakerlaken", "Schabe", "Küchenschabe"],
+      ["Made", "Maden"],
+      ["Nacktschnecke", "Schnecke", "Schnecken", "Nacktschnecken"],
+      ["Wurm", "Würmer", "Regenwurm"],
+      ["Maus", "Mäuse"]
+    ]
+  },
+  {
+    "id": "eim-000002",
+    "spiel": "einerMeinung",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welches Geräusch hört man typischerweise am Sonntagmorgen?",
+    "synonyme": [
+      ["Kirchenglocken", "Glocken", "Glockenläuten", "Kirchenglocke"],
+      ["Vögel", "Vogelgezwitscher", "Zwitschern", "Vogelgesang"],
+      ["Kaffeemaschine", "Kaffee kochen", "Espressomaschine"],
+      ["Rasenmäher", "Mähen"],
+      ["Stille", "Nichts", "Ruhe"],
+      ["Schnarchen", "Schnarcher"]
+    ]
+  },
+  {
+    "id": "eim-000003",
+    "spiel": "einerMeinung",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welche Quizsendung kennt jeder?",
+    "synonyme": [
+      ["Wer wird Millionär", "WWM", "Günther Jauch", "Jauch"],
+      ["Gefragt – Gejagt", "Der Jäger"],
+      ["Quizduell", "Quizduell-Olymp"],
+      ["Wer weiß denn sowas?", "WWDS"],
+      ["Jeopardy", "Riskant"],
+      ["Der große Preis", "Großer Preis"]
+    ]
+  },
+  {
+    "id": "eim-000004",
+    "spiel": "einerMeinung",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Was isst man im Freibad?",
+    "synonyme": [
+      ["Pommes", "Pommes frites", "Fritten", "Pommes rot-weiß"],
+      ["Eis", "Eis am Stiel", "Wassereis", "Softeis"],
+      ["Currywurst", "Curry"],
+      ["Bratwurst", "Wurst"],
+      ["Melone", "Wassermelone"],
+      ["Brezel", "Brezn", "Breze"]
+    ]
+  },
+  {
+    "id": "eim-000005",
+    "spiel": "einerMeinung",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welches Spielzeug hatte jedes Kind?",
+    "synonyme": [
+      ["Lego", "Legosteine", "Duplo"],
+      ["Puppe", "Puppen", "Babypuppe"],
+      ["Barbie", "Barbies"],
+      ["Kuscheltier", "Teddy", "Teddybär", "Plüschtier", "Stofftier"],
+      ["Playmobil", "Playmo"],
+      ["Ball", "Fußball"],
+      ["Spielzeugautos", "Matchbox-Autos", "Autos", "Matchbox"]
+    ]
+  },
+  {
+    "id": "eim-000006",
+    "spiel": "einerMeinung",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Was bestellt man in der Kneipe als Erstes?",
+    "synonyme": [
+      ["Bier", "Pils", "Helles", "Kölsch", "Alt"],
+      ["Weizen", "Weißbier", "Hefeweizen", "Weizenbier"],
+      ["Radler", "Alsterwasser", "Alster"],
+      ["Cola", "Coke", "Cola Zero"],
+      ["Apfelschorle", "Apfelsaftschorle"],
+      ["Wasser", "Sprudel", "Mineralwasser"],
+      ["Schnaps", "Kurzer", "Shot", "Pinnchen"],
+      ["Wein", "Weißwein", "Rotwein", "Glas Wein"]
+    ]
+  },
+  {
+    "id": "eim-000007",
+    "spiel": "einerMeinung",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "An welches Tier denkt man bei „blitzschnell“?",
+    "synonyme": [
+      ["Gepard", "Geparden", "Cheetah"],
+      ["Wanderfalke", "Falke"],
+      ["Hase", "Hasen", "Feldhase"],
+      ["Windhund", "Greyhound"],
+      ["Pferd", "Rennpferd"],
+      ["Wiesel", "Wiesel flink"]
+    ]
+  },
+  {
+    "id": "eim-000008",
+    "spiel": "einerMeinung",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Was ist das deutscheste Hobby?",
+    "synonyme": [
+      ["Wandern", "Wanderung", "Bergwandern"],
+      ["Gartenarbeit", "Garten", "Gärtnern", "Schrebergarten", "Kleingarten"],
+      ["Verein", "Vereinsleben", "Vereinsmeier"],
+      ["Fußball", "Fußball gucken", "Bundesliga"],
+      ["Auto waschen", "Autowaschen", "Auto putzen"],
+      ["Mülltrennung", "Müll trennen", "Recycling"],
+      ["Meckern", "Nörgeln", "Beschweren"],
+      ["Modelleisenbahn", "Modellbahn", "Märklin"],
+      ["Kegeln", "Kegelclub", "Kegelverein"]
+    ]
+  },
+  {
+    "id": "eim-000009",
+    "spiel": "einerMeinung",
+    "kategorie": "Sport",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welche Sportart macht man im Winter?",
+    "synonyme": [
+      ["Skifahren", "Ski", "Ski fahren", "Skilaufen"],
+      ["Schlittschuhlaufen", "Schlittschuh", "Eislaufen"],
+      ["Rodeln", "Schlittenfahren", "Schlitten fahren", "Schlitten"],
+      ["Snowboarden", "Snowboard", "Boarden"],
+      ["Langlauf", "Langlaufen", "Skilanglauf"],
+      ["Eishockey", "Hockey"]
+    ]
+  },
+  {
+    "id": "eim-000010",
+    "spiel": "einerMeinung",
+    "kategorie": "Musik",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welchen Komponisten der Klassik kennt jeder?",
+    "synonyme": [
+      ["Mozart", "Wolfgang Amadeus Mozart", "Amadeus"],
+      ["Beethoven", "Ludwig van Beethoven"],
+      ["Bach", "Johann Sebastian Bach", "J. S. Bach"],
+      ["Vivaldi", "Antonio Vivaldi"],
+      ["Chopin", "Frédéric Chopin"],
+      ["Tschaikowsky", "Tschaikowski", "Tchaikovsky"],
+      ["Wagner", "Richard Wagner"],
+      ["Strauss", "Johann Strauss", "Walzerkönig"],
+      ["Händel", "Georg Friedrich Händel"]
+    ]
+  },
+  {
+    "id": "eim-000011",
+    "spiel": "einerMeinung",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welches Buch musste man in der Schule lesen?",
+    "synonyme": [
+      ["Faust", "Faust I", "Goethes Faust"],
+      ["Nathan der Weise", "Nathan"],
+      ["Emilia Galotti", "Emilia"],
+      ["Kabale und Liebe", "Kabale"],
+      ["Romeo und Julia", "Romeo & Julia"],
+      ["Physiker", "Die Physiker von Dürrenmatt"],
+      ["Welle", "Die Welle von Morton Rhue"],
+      ["Tschick", "Tschik"]
+    ]
+  },
+  {
+    "id": "eim-000012",
+    "spiel": "einerMeinung",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welches Tier hat man am häufigsten als Haustier?",
+    "synonyme": [
+      ["Katze", "Katzen", "Kater", "Mieze"],
+      ["Hund", "Hunde", "Hündchen", "Wauwau"],
+      ["Kaninchen", "Hase", "Hasen", "Zwergkaninchen"],
+      ["Meerschweinchen", "Meeri"],
+      ["Wellensittich", "Sittich", "Wellis"],
+      ["Goldfisch", "Fische", "Fisch", "Goldfische"]
+    ]
+  },
+  {
+    "id": "eim-000013",
+    "spiel": "einerMeinung",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welches Gericht kann wirklich jeder kochen?",
+    "synonyme": [
+      ["Nudeln", "Pasta", "Spaghetti", "Nudeln mit Tomatensoße"],
+      ["Spaghetti Bolognese", "Spaghetti Bolo", "Bolognese"],
+      ["Rührei", "Rühreier", "Eier"],
+      ["Spiegelei", "Spiegeleier"],
+      ["Fertigpizza", "Tiefkühlpizza", "Pizza", "TK-Pizza"],
+      ["Bratkartoffeln", "Bratkartoffel"],
+      ["Kartoffeln", "Salzkartoffeln", "Pellkartoffeln"],
+      ["Pfannkuchen", "Eierkuchen", "Pancakes"]
+    ]
+  },
+  {
+    "id": "eim-000014",
+    "spiel": "einerMeinung",
+    "kategorie": "Sport",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welche Fußballmannschaft kennt man auf der ganzen Welt?",
+    "synonyme": [
+      ["Real Madrid", "Real", "Madrid"],
+      ["FC Bayern", "Bayern", "Bayern München", "FCB"],
+      ["FC Barcelona", "Barcelona", "Barca", "Barça"],
+      ["Manchester United", "Man United", "ManU", "Man Utd"],
+      ["Borussia Dortmund", "Dortmund", "BVB"],
+      ["Juventus", "Juve", "Juventus Turin"],
+      ["Liverpool", "FC Liverpool", "LFC"],
+      ["Paris Saint-Germain", "PSG"],
+      ["Manchester City", "Man City"]
+    ]
+  },
+  {
+    "id": "eim-000015",
+    "spiel": "einerMeinung",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Womit belegt man sein Pausenbrot?",
+    "synonyme": [
+      ["Käse", "Käsescheibe", "Gouda"],
+      ["Wurst", "Aufschnitt", "Wurstbrot"],
+      ["Salami", "Salamibrot"],
+      ["Nutella", "Nuss-Nougat-Creme", "Schokocreme"],
+      ["Marmelade", "Konfitüre", "Gelee"],
+      ["Butter", "Nur Butter", "Butterbrot"],
+      ["Frischkäse", "Philadelphia"],
+      ["Schinken", "Kochschinken"]
+    ]
+  },
+  {
+    "id": "eim-000016",
+    "spiel": "einerMeinung",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Was guckt man an Silvester im Fernsehen?",
+    "synonyme": [
+      ["Dinner for One", "Dinner for 1", "Der 90. Geburtstag", "Miss Sophie"],
+      ["Feuerwerk", "Feuerwerk live", "Raketen"],
+      ["Countdown", "Countdown zum neuen Jahr"],
+      ["Silvesterstadl", "Stadl"],
+      ["Ein Herz und eine Seele", "Ekel Alfred"],
+      ["Silvesterparty", "Silvestershow", "Party am Brandenburger Tor"]
+    ]
+  },
+  {
+    "id": "eim-000017",
+    "spiel": "einerMeinung",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welche Süßigkeit kauft man an der Supermarktkasse?",
+    "synonyme": [
+      ["Kaugummi", "Kaugummis"],
+      ["Schokoriegel", "Riegel"],
+      ["Twix", "Raider"],
+      ["Überraschungsei", "Ü-Ei", "Kinder Überraschung"],
+      ["Tic Tac", "TicTac"],
+      ["Gummibärchen", "Gummibären", "Haribo"],
+      ["Schokolade", "Tafel Schokolade", "Schoki"]
+    ]
+  },
+  {
+    "id": "eim-000018",
+    "spiel": "einerMeinung",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Was bringt man als Gast zum Abendessen mit?",
+    "synonyme": [
+      ["Wein", "Flasche Wein", "Rotwein", "Weißwein"],
+      ["Blumen", "Blumenstrauß", "Strauß"],
+      ["Pralinen", "Praline", "Merci"],
+      ["Schokolade", "Schoki", "Tafel Schokolade"],
+      ["Nachtisch", "Dessert", "Nachspeise"],
+      ["Kuchen", "Torte", "Selbstgebackenes"],
+      ["Hunger", "Appetit", "Großen Hunger"],
+      ["Gute Laune", "Gute Stimmung"],
+      ["Bier", "Sixpack", "Kasten Bier"],
+      ["Sekt", "Prosecco", "Champagner", "Schaumwein"]
+    ]
+  },
+  {
+    "id": "eim-000019",
+    "spiel": "einerMeinung",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Was hat jeder im Keller?",
+    "synonyme": [
+      ["Getränkekisten", "Wasserkisten", "Bierkisten", "Getränke"],
+      ["Fahrrad", "Fahrräder", "Rad"],
+      ["Werkzeug", "Werkbank", "Werkzeugkasten"],
+      ["Weihnachtsdeko", "Deko", "Christbaumschmuck"],
+      ["Gerümpel", "Krempel", "Kram", "Plunder", "Ramsch"],
+      ["Vorräte", "Konserven", "Eingemachtes", "Einmachgläser"],
+      ["Kartons", "Umzugskartons"],
+      ["Waschmaschine", "Wama"],
+      ["Spinnen", "Spinne"]
+    ]
+  },
+  {
+    "id": "eim-000020",
+    "spiel": "einerMeinung",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welche Zeichentrickfigur kennt wirklich jedes Kind?",
+    "synonyme": [
+      ["Micky Maus", "Mickey Mouse", "Micky", "Mickey"],
+      ["SpongeBob", "SpongeBob Schwammkopf", "Schwammkopf"],
+      ["Biene Maja", "Maja"],
+      ["Peppa Wutz", "Peppa Pig", "Peppa"],
+      ["Pikachu", "Pokémon"],
+      ["Die Maus", "Sendung mit der Maus"]
+    ]
+  },
+  {
+    "id": "eim-000021",
+    "spiel": "einerMeinung",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welches englische Wort benutzt man im Deutschen ständig?",
+    "synonyme": [
+      ["Okay", "OK", "Okee", "Oki", "Okidoki"],
+      ["Cool", "Kuhl"],
+      ["Sorry", "Sorri"],
+      ["Meeting", "Meetings"],
+      ["Shoppen", "Shopping"],
+      ["Nice", "Nais"],
+      ["Job", "Jobs"],
+      ["Feedback", "Feedbacks"]
+    ]
+  },
+  {
+    "id": "eim-000022",
+    "spiel": "einerMeinung",
+    "kategorie": "Geografie",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welche deutsche Stadt kennt man auf der ganzen Welt?",
+    "synonyme": [
+      ["Berlin", "Hauptstadt"],
+      ["München", "Munich", "Minga"],
+      ["Hamburg", "HH"],
+      ["Köln", "Cologne"],
+      ["Frankfurt", "Frankfurt am Main", "Mainhattan"]
+    ]
+  },
+  {
+    "id": "eim-000023",
+    "spiel": "einerMeinung",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Was trinkt man im Sommer am liebsten?",
+    "synonyme": [
+      ["Wasser", "Mineralwasser", "Sprudel", "Selters"],
+      ["Eistee", "Ice Tea", "Icetea"],
+      ["Limonade", "Limo", "Brause"],
+      ["Apfelschorle", "Schorle", "Apfelsaftschorle", "Saftschorle"],
+      ["Cola", "Coca-Cola", "Coke"]
+    ]
+  },
+  {
+    "id": "eim-000024",
+    "spiel": "einerMeinung",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Was ist das nervigste Geräusch der Welt?",
+    "synonyme": [
+      ["Wecker", "Weckerklingeln", "Weckton"],
+      [
+        "Kreide auf Tafel",
+        "Kreide",
+        "Kratzen an der Tafel",
+        "Fingernägel auf Tafel",
+        "Tafel quietschen"
+      ],
+      ["Schmatzen", "Schmatzer", "Kauen"],
+      ["Schnarchen", "Schnarcher"],
+      ["Bohren", "Bohrmaschine", "Bohrer"],
+      ["Baustelle", "Baulärm", "Presslufthammer"],
+      ["Mücke", "Mückensummen", "Summen", "Sirren"],
+      ["Laubbläser", "Laubsauger"],
+      ["Martinshorn", "Sirene", "Alarm"],
+      ["Styropor", "Styropor quietschen"]
+    ]
+  },
+  {
+    "id": "eim-000025",
+    "spiel": "einerMeinung",
+    "kategorie": "Sport",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welches Spiel spielt man auf dem Schulhof?",
+    "synonyme": [
+      ["Fangen", "Fangen spielen", "Fangis", "Nachlaufen"],
+      ["Verstecken", "Versteckspiel", "Verstecken spielen"],
+      ["Fußball", "Kicken"],
+      ["Gummitwist", "Gummihopse"],
+      ["Seilspringen", "Seilhüpfen", "Springseil"],
+      ["Himmel und Hölle", "Hüpfekästchen", "Hickelkasten", "Hinkelkasten"]
+    ]
+  },
+  {
+    "id": "eim-000026",
+    "spiel": "einerMeinung",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Was findet man ganz hinten im Kühlschrank?",
+    "synonyme": [
+      ["Senf", "Mostrich"],
+      ["Abgelaufene Milch", "Saure Milch", "Milch"],
+      ["Schimmel", "Verschimmeltes", "Was Verschimmeltes"],
+      ["Käse", "Alter Käse"],
+      ["Eier", "Ei"],
+      ["Reste", "Essensreste", "Tupperdosen", "Tupper"],
+      ["Marmelade", "Marmeladenglas", "Konfitüre"],
+      ["Ketchup", "Ketschup"],
+      ["Gurken", "Gewürzgurken", "Gurkenglas"]
+    ]
+  },
+  {
+    "id": "eim-000027",
+    "spiel": "einerMeinung",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Was liegt in jedem Auto?",
+    "synonyme": [
+      ["Warnweste", "Warnwesten", "Sicherheitsweste"],
+      ["Verbandskasten", "Erste-Hilfe-Kasten", "Verbandkasten", "Verbandszeug"],
+      ["Warndreieck", "Dreieck"],
+      ["Eiskratzer", "Kratzer", "Scheibenkratzer"],
+      ["Parkscheibe", "Parkuhr"],
+      ["Kleingeld", "Münzen", "Parkgeld"],
+      ["Sonnenbrille", "Brille"],
+      ["Müll", "Pfandflaschen", "Leere Flaschen", "Flaschen"],
+      ["Ladekabel", "Kabel", "Handykabel"],
+      ["Taschentücher", "Tempo"],
+      ["Regenschirm", "Schirm"]
+    ]
+  },
+  {
+    "id": "eim-000028",
+    "spiel": "einerMeinung",
+    "kategorie": "Musik",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welches Weihnachtslied kennt jeder?",
+    "synonyme": [
+      ["Stille Nacht", "Stille Nacht, heilige Nacht"],
+      ["O Tannenbaum", "Oh Tannenbaum", "Tannenbaum"],
+      ["Jingle Bells", "Jingle Bell"],
+      ["Last Christmas", "Wham"],
+      ["Alle Jahre wieder", "Alle Jahre"],
+      ["Kling, Glöckchen", "Kling Glöckchen klingeling"],
+      ["Morgen Kinder wirds was geben", "Morgen Kinder"]
+    ]
+  },
+  {
+    "id": "eim-000029",
+    "spiel": "einerMeinung",
+    "kategorie": "Liebe & Flirt",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Was ist das größte No-Go beim ersten Date?",
+    "synonyme": [
+      ["Zu spät kommen", "Unpünktlich", "Verspätung", "Zu spät"],
+      ["Handy", "Am Handy sein", "Aufs Handy schauen"],
+      ["Über den Ex reden", "Ex", "Von der Ex reden", "Ex erwähnen"],
+      ["Schmatzen", "Laut essen"],
+      ["Nur von sich reden", "Angeben", "Prahlen"],
+      ["Betrunken sein", "Besoffen", "Zu viel trinken"],
+      ["Mutter mitbringen", "Mama dabei"]
+    ]
+  },
+  {
+    "id": "eim-000030",
+    "spiel": "einerMeinung",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Was liegt auf jedem Schreibtisch im Büro?",
+    "synonyme": [
+      ["Kaffeetasse", "Tasse", "Kaffeebecher", "Becher"],
+      ["Kugelschreiber", "Kuli", "Stift", "Stifte"],
+      ["Tastatur", "Keyboard"],
+      ["Bildschirm", "Monitor"],
+      ["Zettel", "Post-its", "Haftnotizen", "Notizzettel", "Klebezettel"],
+      ["Laptop", "Computer", "PC", "Rechner"],
+      ["Pflanze", "Zimmerpflanze", "Kaktus"],
+      ["Tacker", "Hefter", "Heftgerät"],
+      ["Papierstapel", "Papierkram", "Akten", "Papier"]
+    ]
+  },
+  {
+    "id": "eim-000031",
+    "spiel": "einerMeinung",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welche Blume schenkt man am häufigsten?",
+    "synonyme": [
+      ["Rosen", "Rose", "Rote Rosen"],
+      ["Tulpen", "Tulpe"],
+      ["Sonnenblumen", "Sonnenblume"],
+      ["Lilien", "Lilie"],
+      ["Gerbera", "Gerberas"],
+      ["Orchidee", "Orchideen"]
+    ]
+  },
+  {
+    "id": "eim-000032",
+    "spiel": "einerMeinung",
+    "kategorie": "Liebe & Flirt",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Was ist das klassische erste Date?",
+    "synonyme": [
+      ["Kino", "Kinobesuch", "Film"],
+      ["Essen gehen", "Abendessen", "Restaurant", "Dinner"],
+      ["Kaffee trinken", "Kaffee", "Café"],
+      ["Spaziergang", "Spazieren", "Spazieren gehen"],
+      ["Drinks", "Bar", "Cocktails", "Was trinken"],
+      ["Eis essen", "Eis", "Eisdiele"],
+      ["Picknick", "Picknicken"],
+      ["Minigolf", "Minigolfen"]
+    ]
+  },
+  {
+    "id": "eim-000033",
+    "spiel": "einerMeinung",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welche Eissorte bestellt man am häufigsten?",
+    "synonyme": [
+      ["Schokolade", "Schoko", "Schokoeis"],
+      ["Vanille", "Vanilleeis"],
+      ["Erdbeere", "Erdbeer", "Erdbeereis"],
+      ["Stracciatella", "Stracci"],
+      ["Zitrone", "Zitroneneis"],
+      ["Haselnuss", "Nuss", "Nusseis"]
+    ]
+  },
+  {
+    "id": "eim-000034",
+    "spiel": "einerMeinung",
+    "kategorie": "Geografie",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welche Insel kennt jeder in Deutschland?",
+    "synonyme": [
+      ["Mallorca", "Malle", "Mallorka"],
+      ["Teneriffa", "Tenerife"],
+      ["Kreta", "Crete"],
+      ["Gran Canaria", "Gran Can"],
+      ["Ibiza", "Eivissa"],
+      ["Sylt", "Insel Sylt"]
+    ]
+  },
+  {
+    "id": "eim-000035",
+    "spiel": "einerMeinung",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welches Ereignis der Geschichte hättest du gern live gesehen?",
+    "synonyme": [
+      ["Mauerfall", "Fall der Mauer", "Wende"],
+      ["Mondlandung", "Erste Mondlandung", "Mond"],
+      ["Wiedervereinigung", "Deutsche Einheit"],
+      ["WM 2014", "WM-Finale 2014", "Weltmeister 2014"],
+      ["WM 1954", "Wunder von Bern"],
+      ["Woodstock", "Woodstock 1969"],
+      ["Bau der Pyramiden", "Pyramidenbau", "Pyramiden"],
+      ["Dinosaurier", "Dinos"]
+    ]
+  },
+  {
+    "id": "eim-000036",
+    "spiel": "einerMeinung",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welches Kinderbuch kennen auch alle Erwachsenen?",
+    "synonyme": [
+      ["Raupe Nimmersatt", "Die kleine Raupe Nimmersatt", "Nimmersatt"],
+      ["Pippi Langstrumpf", "Pippi"],
+      ["Grüffelo", "Gruffalo"],
+      ["Jim Knopf", "Jim Knopf und Lukas"],
+      ["Unendliche Geschichte", "Neverending Story"],
+      ["Max und Moritz", "Max & Moritz"],
+      ["Sams", "Eine Woche voller Samstage"]
+    ]
+  },
+  {
+    "id": "eim-000037",
+    "spiel": "einerMeinung",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Was macht man als Erstes im Hotelzimmer?",
+    "synonyme": [
+      ["Bett testen", "Aufs Bett werfen", "Aufs Bett", "Bett"],
+      ["WLAN-Passwort suchen", "WLAN", "Internet", "WLAN verbinden"],
+      ["Aussicht checken", "Aussicht", "Fenster aufmachen", "Balkon"],
+      ["Bad anschauen", "Bad checken", "Badezimmer", "Bad"],
+      ["Koffer auspacken", "Auspacken", "Koffer"],
+      ["Minibar", "Minibar checken"],
+      ["Fernseher", "TV", "Fernseher anmachen"],
+      ["Duschen", "Dusche"],
+      ["Handy laden", "Laden", "Steckdose suchen", "Steckdose"]
+    ]
+  },
+  {
+    "id": "eim-000038",
+    "spiel": "einerMeinung",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Was verliert man ständig?",
+    "synonyme": [
+      ["Schlüssel", "Haustürschlüssel", "Schlüsselbund", "Autoschlüssel"],
+      ["Handy", "Smartphone", "Telefon"],
+      ["Socken", "Socke", "Einzelne Socken"],
+      ["Brille", "Lesebrille"],
+      ["Sonnenbrille", "Sonnenbrillen"],
+      ["Fernbedienung", "Fernbedienungen"],
+      ["Kugelschreiber", "Kuli", "Stift", "Kulis"],
+      ["Geduld", "Nerven"]
+    ]
+  },
+  {
+    "id": "eim-000039",
+    "spiel": "einerMeinung",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Was isst man auf dem Weihnachtsmarkt?",
+    "synonyme": [
+      ["Bratwurst", "Rostbratwurst", "Thüringer", "Wurst"],
+      ["Gebrannte Mandeln", "Mandeln", "Gebrannte Nüsse"],
+      ["Crêpes", "Crepes", "Crepe"],
+      ["Reibekuchen", "Kartoffelpuffer", "Reibeplätzchen", "Puffer", "Rievkooche"],
+      ["Lebkuchen", "Lebkuchenherz", "Pfefferkuchen"],
+      ["Schokofrüchte", "Schokobananen", "Schokospieße"],
+      ["Langos", "Lángos"]
+    ]
+  },
+  {
+    "id": "eim-000040",
+    "spiel": "einerMeinung",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welcher Schlager wird auf jeder Party mitgesungen?",
+    "synonyme": [
+      ["Atemlos", "Atemlos durch die Nacht", "Helene Fischer"],
+      ["Ein Stern", "Ein Stern der deinen Namen", "DJ Ötzi"],
+      ["Griechischer Wein", "Udo Jürgens"],
+      ["Skandal im Sperrbezirk", "Skandal"],
+      ["Verdammt, ich lieb dich", "Matthias Reim"],
+      ["Wahnsinn", "Hölle Hölle Hölle", "Hölle Hölle"],
+      ["Marmor, Stein und Eisen bricht", "Marmor Stein und Eisen"],
+      ["Joana", "Roland Kaiser"]
+    ]
+  },
+  {
+    "id": "eim-000041",
+    "spiel": "einerMeinung",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welche Fernsehsendung schaut die ganze Familie zusammen?",
+    "synonyme": [
+      ["Wetten, dass..?", "Thomas Gottschalk", "Gottschalk"],
+      ["Tatort", "Tatort am Sonntag"],
+      ["Sendung mit der Maus", "Die Maus"],
+      ["Tagesschau", "20-Uhr-Nachrichten"],
+      ["Wer wird Millionär", "WWM", "Günther Jauch"]
+    ]
+  },
+  {
+    "id": "eim-000042",
+    "spiel": "einerMeinung",
+    "kategorie": "Liebe & Flirt",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Wo lernt man heutzutage seinen Partner kennen?",
+    "synonyme": [
+      ["Online", "Internet", "Dating-App", "Tinder", "App"],
+      ["Arbeit", "Job", "Büro", "Kollegen", "Arbeitsplatz"],
+      ["Party", "Feier", "Partys"],
+      ["Freunde", "Freundeskreis", "Über Freunde"],
+      ["Bar", "Kneipe", "Pub"],
+      ["Club", "Disco", "Diskothek", "Clubbing"],
+      ["Uni", "Universität", "Studium", "Hochschule"],
+      ["Schule", "Schulzeit"],
+      ["Urlaub", "Reise"],
+      ["Fitnessstudio", "Gym", "Fitti"]
+    ]
+  },
+  {
+    "id": "eim-000043",
+    "spiel": "einerMeinung",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welches Land ist perfekt für einen Roadtrip?",
+    "synonyme": [
+      ["USA", "Amerika", "Vereinigte Staaten", "US", "Route 66", "Kalifornien"],
+      ["Norwegen", "Norge"],
+      ["Island", "Iceland"],
+      ["Australien", "Down Under"],
+      ["Neuseeland", "New Zealand"],
+      ["Kanada", "Canada"],
+      ["Schottland", "Highlands"],
+      ["Italien", "Toskana"],
+      ["Portugal", "Algarve"]
+    ]
+  },
+  {
+    "id": "eim-000044",
+    "spiel": "einerMeinung",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Was isst man im Kino?",
+    "synonyme": [
+      ["Popcorn", "Puffmais"],
+      ["Nachos", "Nachos mit Käse", "Tortilla-Chips"],
+      ["Chips", "Kartoffelchips"],
+      ["Gummibärchen", "Gummibären", "Haribo", "Fruchtgummi"],
+      ["Eis", "Eiscreme"]
+    ]
+  },
+  {
+    "id": "eim-000045",
+    "spiel": "einerMeinung",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welchen Film schaut man an Weihnachten?",
+    "synonyme": [
+      [
+        "3 Haselnüsse für Aschenbrödel",
+        "Aschenbrödel",
+        "Drei Nüsse für Aschenbrödel",
+        "3 Haselnüsse"
+      ],
+      ["Kevin allein zu Haus", "Kevin", "Home Alone", "Kevin allein zuhaus"],
+      ["Der kleine Lord", "Kleiner Lord"],
+      ["Tatsächlich… Liebe", "Love Actually"],
+      ["Grinch", "Der Grinch 2000"],
+      ["Stirb langsam", "Die Hard"],
+      ["Schöne Bescherung", "Christmas Vacation"],
+      ["Sissi", "Sisi", "Sissi-Filme"]
+    ]
+  },
+  {
+    "id": "eim-000046",
+    "spiel": "einerMeinung",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Auf welchem Kontinent leben die gefährlichsten Tiere?",
+    "synonyme": [
+      ["Australien", "Down Under", "Ozeanien"],
+      ["Südamerika", "Lateinamerika", "Amazonas"],
+      ["Afrika", "Afrikanischer Kontinent"]
+    ]
+  },
+  {
+    "id": "eim-000047",
+    "spiel": "einerMeinung",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welches Insekt nervt im Sommer am meisten?",
+    "synonyme": [
+      ["Mücke", "Mücken", "Stechmücke", "Schnake", "Gelse"],
+      ["Wespe", "Wespen"],
+      ["Fliege", "Fliegen", "Stubenfliege"],
+      ["Bremse", "Bremsen", "Pferdebremse"],
+      ["Ameisen", "Ameise"],
+      ["Zecke", "Zecken"]
+    ]
+  },
+  {
+    "id": "eim-000048",
+    "spiel": "einerMeinung",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Mit welcher Ausrede sagt man eine Party ab?",
+    "synonyme": [
+      ["Krank", "Bin krank", "Erkältet", "Kopfschmerzen"],
+      ["Müde", "Zu müde", "Erschöpft", "Kaputt"],
+      ["Keine Zeit", "Andere Pläne", "Schon was vor", "Termin"],
+      ["Arbeit", "Muss arbeiten", "Früh raus", "Muss früh raus"],
+      ["Babysitter", "Kein Babysitter"],
+      ["Familie", "Familienbesuch", "Besuch"],
+      ["Hund", "Hund allein"]
+    ]
+  },
+  {
+    "id": "eim-000049",
+    "spiel": "einerMeinung",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welche Superkraft hätte jeder gern?",
+    "synonyme": [
+      ["Fliegen", "Fliegen können"],
+      ["Unsichtbarkeit", "Unsichtbar sein", "Unsichtbar werden"],
+      ["Gedanken lesen", "Gedankenlesen", "Telepathie"],
+      ["Zeitreisen", "Zeitreise"],
+      ["Teleportieren", "Beamen", "Teleportation"],
+      ["Zeit anhalten", "Zeit stoppen"],
+      ["Superstärke", "Bärenkräfte"]
+    ]
+  },
+  {
+    "id": "eim-000050",
+    "spiel": "einerMeinung",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Wer ist der bekannteste Detektiv?",
+    "synonyme": [
+      ["Sherlock Holmes", "Sherlock", "Holmes"],
+      ["Die drei Fragezeichen", "Die drei ???", "Justus Jonas"],
+      ["Hercule Poirot", "Poirot"],
+      ["Miss Marple", "Marple"],
+      ["Columbo", "Inspektor Columbo"],
+      ["Kalle Blomquist", "Meisterdetektiv Blomquist"],
+      ["Derrick", "Stephan Derrick"],
+      ["Schimanski", "Horst Schimanski"],
+      ["Detektiv Conan", "Conan"]
+    ]
+  },
+  {
+    "id": "eim-000051",
+    "spiel": "einerMeinung",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Was macht man an einem verregneten Sonntag?",
+    "synonyme": [
+      ["Fernsehen", "Fernsehen gucken", "Fernsehen schauen", "TV", "Glotzen"],
+      ["Serien schauen", "Serien", "Netflix", "Streamen"],
+      ["Lesen", "Buch lesen", "Bücher lesen"],
+      ["Spiele spielen", "Brettspiele", "Gesellschaftsspiele", "Spieleabend"],
+      ["Schlafen", "Ausschlafen", "Pennen", "Nickerchen"],
+      ["Puzzeln", "Puzzle"],
+      ["Backen", "Kuchen backen"]
+    ]
+  },
+  {
+    "id": "eim-000052",
+    "spiel": "einerMeinung",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welche Figur aus der Sesamstraße kennt jeder?",
+    "synonyme": [
+      ["Krümelmonster", "Krümel", "Cookie Monster"],
+      ["Ernie und Bert", "Bert und Ernie"],
+      ["Grobi", "Grover"],
+      ["Bibo", "Big Bird"],
+      ["Oscar", "Oscar aus der Mülltonne"],
+      ["Elmo", "Elmo aus der Sesamstraße"]
+    ]
+  },
+  {
+    "id": "eim-000053",
+    "spiel": "einerMeinung",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welche Nachspeise passt immer?",
+    "synonyme": [
+      ["Eis", "Eiscreme", "Vanilleeis"],
+      ["Tiramisu", "Tiramisù"],
+      ["Pudding", "Schokopudding", "Vanillepudding"],
+      ["Mousse au Chocolat", "Schokomousse", "Mousse"],
+      ["Rote Grütze", "Grütze"],
+      ["Obstsalat", "Früchte", "Obst"],
+      ["Kuchen", "Torte"],
+      ["Apfelstrudel", "Strudel"],
+      ["Kaiserschmarrn", "Schmarrn"],
+      ["Panna Cotta", "Pannacotta"]
+    ]
+  },
+  {
+    "id": "eim-000054",
+    "spiel": "einerMeinung",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Was kauft man nachts an der Tanke?",
+    "synonyme": [
+      ["Zigaretten", "Kippen", "Tabak", "Zigis", "Zichten"],
+      ["Bier", "Pils", "Dosenbier", "Wegbier"],
+      ["Chips", "Kartoffelchips"],
+      ["Energydrink", "Energy", "Red Bull", "Monster"],
+      ["Benzin", "Sprit", "Diesel", "Tanken"],
+      ["Süßigkeiten", "Süßes", "Schokoriegel"],
+      ["Belegtes Brötchen", "Brötchen", "Sandwich", "Baguette"]
+    ]
+  },
+  {
+    "id": "eim-000055",
+    "spiel": "einerMeinung",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welches Gemüse mögen Kinder am wenigsten?",
+    "synonyme": [
+      ["Rosenkohl", "Kohlsprossen"],
+      ["Brokkoli", "Broccoli"],
+      ["Spinat", "Blattspinat"],
+      ["Blumenkohl", "Karfiol"],
+      ["Rote Bete", "Rote Rüben", "Randen"],
+      ["Erbsen", "Erbse"],
+      ["Pilze", "Champignons"],
+      ["Zucchini", "Zucchinis"]
+    ]
+  },
+  {
+    "id": "eim-000056",
+    "spiel": "einerMeinung",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welche Hausarbeit mag niemand?",
+    "synonyme": [
+      ["Bügeln", "Wäsche bügeln"],
+      ["Fensterputzen", "Fenster putzen", "Fenster"],
+      ["Klo putzen", "Toilette putzen", "Klo", "Bad putzen", "Badputzen"],
+      ["Staubsaugen", "Saugen", "Staub saugen"],
+      ["Abwaschen", "Spülen", "Abspülen", "Geschirr spülen", "Abwasch"],
+      ["Wäsche aufhängen", "Wäsche", "Wäsche waschen", "Wäsche falten"],
+      ["Staubwischen", "Staub wischen", "Abstauben"]
+    ]
+  },
+  {
+    "id": "eim-000057",
+    "spiel": "einerMeinung",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Was malen Kinder am allerliebsten?",
+    "synonyme": [
+      ["Haus", "Häuser", "Haus mit Garten"],
+      ["Sonne", "Sonnen"],
+      ["Tiere", "Tier"],
+      ["Pferd", "Pferde"],
+      ["Einhorn", "Einhörner"],
+      ["Familie", "Mama", "Mama und Papa", "Eltern"],
+      ["Regenbogen", "Regenbögen"],
+      ["Blumen", "Blume"],
+      ["Katze", "Katzen"]
+    ]
+  },
+  {
+    "id": "eim-000058",
+    "spiel": "einerMeinung",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Was macht man an Silvester um Mitternacht?",
+    "synonyme": [
+      ["Anstoßen", "Prosten", "Sekt trinken"],
+      ["Böller", "Feuerwerk", "Raketen", "Knallen", "Böllern"],
+      ["Umarmen", "Umarmungen", "Drücken"],
+      ["Küssen", "Kuss", "Knutschen"],
+      ["Frohes neues Jahr sagen", "Frohes Neues", "Gutes neues Jahr", "Prosit Neujahr"],
+      ["Bleigießen", "Wachsgießen", "Zinngießen"]
+    ]
+  },
+  {
+    "id": "eim-000059",
+    "spiel": "einerMeinung",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Wohin fährt man im Winter zum Skifahren?",
+    "synonyme": [
+      ["Österreich", "Tirol", "Salzburger Land", "Ischgl", "Kitzbühel"],
+      ["Schweiz", "Zermatt", "Davos"],
+      ["Südtirol", "Dolomiten"],
+      ["Bayern", "Allgäu", "Garmisch", "Zugspitze"],
+      ["Sauerland", "Winterberg"],
+      ["Harz", "Brocken"]
+    ]
+  },
+  {
+    "id": "eim-000060",
+    "spiel": "einerMeinung",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welches Tier sieht man bei einem Waldspaziergang am ehesten?",
+    "synonyme": [
+      ["Reh", "Rehe", "Rehkitz", "Bambi"],
+      ["Eichhörnchen", "Eichkätzchen", "Eichkater"],
+      ["Vögel", "Vogel"],
+      ["Specht", "Buntspecht"],
+      ["Fuchs", "Füchse"],
+      ["Wildschwein", "Wildschweine", "Keiler"],
+      ["Hund", "Hunde"],
+      ["Hirsch", "Hirsche"]
+    ]
+  },
+  {
+    "id": "eim-000061",
+    "spiel": "einerMeinung",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Was findet man in der Jackentasche, wenn man sie nach dem Sommer wieder anzieht?",
+    "synonyme": [
+      ["Taschentücher", "Taschentuch", "Tempo", "Benutzte Taschentücher"],
+      ["Kleingeld", "Münzen", "Geld", "Euro"],
+      ["Kassenzettel", "Bon", "Quittung", "Kassenbon"],
+      ["Handschuhe", "Handschuh"],
+      ["Kaugummi", "Kaugummipapier"],
+      ["Einkaufswagenchip", "Chip", "Einkaufschip"],
+      ["Krümel", "Fussel", "Dreck"],
+      ["Feuerzeug", "Feuerzeuge"]
+    ]
+  },
+  {
+    "id": "eim-000062",
+    "spiel": "einerMeinung",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Was ist die wichtigste Erfindung aller Zeiten?",
+    "synonyme": [
+      ["Rad", "Wagenrad"],
+      ["Feuer", "Feuer machen"],
+      ["Internet", "WWW", "World Wide Web"],
+      ["Strom", "Elektrizität"],
+      ["Glühbirne", "Glühlampe", "Licht"],
+      ["Buchdruck", "Druckerpresse", "Buchdruckerkunst"],
+      ["Handy", "Smartphone", "Telefon"],
+      ["Computer", "PC", "Rechner"]
+    ]
+  },
+  {
+    "id": "eim-000063",
+    "spiel": "einerMeinung",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Was darf auf keinem Kindergeburtstag fehlen?",
+    "synonyme": [
+      ["Kuchen", "Geburtstagskuchen", "Torte", "Geburtstagstorte"],
+      ["Kerzen", "Geburtstagskerzen", "Kerze"],
+      ["Luftballons", "Ballons", "Luftballon"],
+      ["Geschenke", "Geschenk"],
+      ["Schatzsuche", "Schnitzeljagd", "Schatzjagd"],
+      ["Spiele", "Partyspiele"],
+      ["Gäste", "Freunde", "Kinder"],
+      ["Süßigkeiten", "Süßes"]
+    ]
+  },
+  {
+    "id": "eim-000064",
+    "spiel": "einerMeinung",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welches Lied ist das romantischste aller Zeiten?",
+    "synonyme": [
+      ["My Heart Will Go On", "Titanic-Song", "Titanic"],
+      ["I Will Always Love You", "Always Love You"],
+      ["Perfect", "Perfect von Ed Sheeran"],
+      ["Can't Help Falling in Love", "Cant help falling"],
+      ["Unchained Melody", "Ghost-Song"],
+      ["Ein Kompliment", "Sportfreunde Stiller"],
+      ["All of Me", "All of me von John Legend"]
+    ]
+  },
+  {
+    "id": "eim-000065",
+    "spiel": "einerMeinung",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welches Märchen kennt jeder?",
+    "synonyme": [
+      ["Rotkäppchen", "Rotkäppchen und der Wolf"],
+      ["Hänsel und Gretel", "Hänsel & Gretel", "Hänsel"],
+      ["Schneewittchen", "Schneewittchen und 7 Zwerge"],
+      ["Aschenputtel", "Cinderella"],
+      ["Bremer Stadtmusikanten", "Stadtmusikanten"],
+      ["Froschkönig", "Froschprinz"]
+    ]
+  },
+  {
+    "id": "eim-000066",
+    "spiel": "einerMeinung",
+    "kategorie": "Sport",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Was schreit man im Fußballstadion?",
+    "synonyme": [
+      ["Tor", "Toooor", "Tooooor", "Treffer"],
+      ["Schiri", "Schiedsrichter"],
+      ["Abseits", "Abseits Schiri"],
+      ["Hand", "Handspiel"],
+      ["Elfmeter", "Elfer", "Strafstoß"],
+      ["Schieber", "Schiebung"],
+      ["Ole", "Olé", "Oleee"],
+      ["Foul", "Faul", "Foulspiel"]
+    ]
+  },
+  {
+    "id": "eim-000067",
+    "spiel": "einerMeinung",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welches Tier steht für Deutschland?",
+    "synonyme": [
+      ["Adler", "Bundesadler"],
+      ["Dackel", "Dackl", "Teckel", "Dachshund"],
+      ["Schäferhund", "Deutscher Schäferhund"],
+      ["Wolf", "Wölfe"],
+      ["Igel", "Igelchen"]
+    ]
+  },
+  {
+    "id": "eim-000068",
+    "spiel": "einerMeinung",
+    "kategorie": "Musik",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welches Lied singt man auf jedem Geburtstag?",
+    "synonyme": [
+      ["Happy Birthday", "Happy Birthday to you"],
+      ["Zum Geburtstag viel Glück", "Viel Glück"],
+      ["Hoch soll er leben", "Hoch soll sie leben", "Hoch sollst du leben", "Er lebe hoch"],
+      ["Wie schön dass du geboren bist", "Wie schön"]
+    ]
+  },
+  {
+    "id": "eim-000069",
+    "spiel": "einerMeinung",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Wofür ist die Schweiz berühmt?",
+    "synonyme": [
+      ["Käse", "Schweizer Käse", "Emmentaler", "Löcherkäse"],
+      ["Schokolade", "Schoggi", "Schweizer Schokolade"],
+      ["Uhren", "Uhr", "Schweizer Uhren"],
+      ["Berge", "Alpen", "Matterhorn"],
+      ["Taschenmesser", "Schweizer Taschenmesser", "Sackmesser", "Victorinox"],
+      ["Neutralität", "Neutral"],
+      ["Fondue", "Käsefondue"],
+      ["Kühe", "Kuh"]
+    ]
+  },
+  {
+    "id": "eim-000070",
+    "spiel": "einerMeinung",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welche Kultfigur aus deutschen Filmen kennt jeder?",
+    "synonyme": [
+      ["Winnetou", "Häuptling Winnetou"],
+      ["Werner", "Werner Beinhart"],
+      ["Otto", "Otto Waalkes", "Ottifant"],
+      ["Pumuckl", "Kobold Pumuckl"],
+      ["Manta Manni", "Manni"],
+      ["Schimanski", "Horst Schimanski"],
+      ["Abahachi", "Schuh des Manitu"],
+      ["Chantal", "Chantal Ackermann"]
+    ]
+  },
+  {
+    "id": "eim-000071",
+    "spiel": "einerMeinung",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Was steht bei Oma immer auf dem Tisch?",
+    "synonyme": [
+      ["Kuchen", "Selbstgebackener Kuchen"],
+      ["Kaffee", "Kaffeekanne", "Kanne Kaffee"],
+      ["Plätzchen", "Kekse", "Gebäck"],
+      ["Bonbons", "Bonbonschale", "Süßigkeiten"],
+      ["Tischdecke", "Spitzendeckchen", "Deckchen", "Häkeldeckchen"],
+      ["Blumen", "Blumenvase", "Vase"],
+      ["Obst", "Obstschale"],
+      ["Kerzen", "Kerze"]
+    ]
+  },
+  {
+    "id": "eim-000072",
+    "spiel": "einerMeinung",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Was trinkt man beim Grillen?",
+    "synonyme": [
+      ["Bier", "Pils", "Flaschenbier", "Helles"],
+      ["Radler", "Alsterwasser", "Alster"],
+      ["Wasser", "Sprudel", "Mineralwasser"],
+      ["Cola", "Coke"],
+      ["Apfelschorle", "Saftschorle"],
+      ["Weinschorle", "Schorle weiß", "Weißweinschorle"],
+      ["Rosé", "Roséwein"],
+      ["Aperol", "Aperol Spritz", "Spritz"]
+    ]
+  },
+  {
+    "id": "eim-000073",
+    "spiel": "einerMeinung",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welchen Disney-Film kennt jeder?",
+    "synonyme": [
+      ["König der Löwen", "Lion King", "Simba"],
+      ["Eiskönigin", "Frozen", "Elsa"],
+      ["Arielle", "Arielle die Meerjungfrau", "Die kleine Meerjungfrau"],
+      ["Schneewittchen", "Schneewittchen und 7 Zwerge"],
+      ["Aladdin", "Aladin"],
+      ["Dschungelbuch", "Jungle Book"],
+      ["Toy Story", "Toystory"],
+      ["Findet Nemo", "Nemo"]
+    ]
+  },
+  {
+    "id": "eim-000074",
+    "spiel": "einerMeinung",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Was ist das typische Essen in der Kantine?",
+    "synonyme": [
+      ["Schnitzel", "Schnitzel mit Pommes", "Jägerschnitzel"],
+      ["Currywurst", "Currywurst mit Pommes", "Curry"],
+      ["Nudeln", "Pasta", "Spaghetti"],
+      ["Eintopf", "Suppe", "Linseneintopf"],
+      ["Pommes", "Fritten"],
+      ["Salat", "Salatbar"],
+      ["Fischstäbchen", "Fisch", "Backfisch"],
+      ["Kartoffelbrei", "Püree", "Kartoffelpüree"],
+      ["Frikadelle", "Bulette", "Fleischpflanzerl", "Fleischküchle"],
+      ["Milchreis", "Milchreis mit Zimt"]
+    ]
+  },
+  {
+    "id": "eim-000075",
+    "spiel": "einerMeinung",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Was ist das Erste, was du morgens machst?",
+    "synonyme": [
+      ["Handy checken", "Aufs Handy schauen", "Handy", "Handy gucken", "Nachrichten checken"],
+      ["Wecker ausmachen", "Wecker aus", "Snooze", "Schlummertaste", "Wecker"],
+      ["Kaffee kochen", "Kaffee", "Kaffee machen", "Kaffee trinken"],
+      ["Aufs Klo gehen", "Klo", "Toilette", "Pinkeln"],
+      ["Zähne putzen", "Zähneputzen"],
+      ["Duschen", "Dusche"],
+      ["Strecken", "Dehnen", "Räkeln"],
+      ["Aufstehen", "Aufwachen", "Augen öffnen"]
+    ]
+  },
+  {
+    "id": "eim-000076",
+    "spiel": "einerMeinung",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Was sammelt man als Kind?",
+    "synonyme": [
+      ["Sticker", "Panini-Bilder", "Aufkleber", "Panini", "Fußballbilder", "Sammelbilder"],
+      ["Briefmarken", "Marken"],
+      ["Steine", "Kieselsteine", "Mineralien"],
+      ["Muscheln", "Muschel"],
+      ["Pokémon-Karten", "Pokémonkarten", "Pokemon", "Sammelkarten"],
+      ["Murmeln", "Klicker", "Marmeln"],
+      ["Ü-Ei-Figuren", "Überraschungseier", "Ü-Eier"],
+      ["Kastanien", "Kastanie"]
+    ]
+  },
+  {
+    "id": "eim-000077",
+    "spiel": "einerMeinung",
+    "kategorie": "Geografie",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Welches Land fällt dir zuerst ein, wenn du an Urlaub am Meer denkst?",
+    "synonyme": [
+      ["Italien", "Bella Italia"],
+      ["Spanien", "España"],
+      ["Mallorca", "Malle"],
+      ["Griechenland", "Hellas"],
+      ["Türkei", "Türkiye"],
+      ["Kroatien", "Hrvatska"]
+    ]
+  },
+  {
+    "id": "eim-000078",
+    "spiel": "einerMeinung",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Was isst man nach einer durchfeierten Nacht?",
+    "synonyme": [
+      ["Döner", "Döner Kebab", "Kebab", "Dürüm"],
+      ["Pizza", "Pizzastück"],
+      ["Burger", "Hamburger", "Cheeseburger", "McDonald's", "Mäcces"],
+      ["Pommes", "Fritten", "Pommes frites"],
+      ["Currywurst", "Curry-Wurst", "Currywurst Pommes"],
+      ["Rollmops", "Hering", "Katerfrühstück"],
+      ["Fettiges Essen", "Fettig"]
+    ]
+  },
+  {
+    "id": "eim-000079",
+    "spiel": "einerMeinung",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Was findet man unter jedem Sofa?",
+    "synonyme": [
+      ["Staub", "Wollmäuse", "Staubflusen", "Staubmäuse", "Fussel"],
+      ["Krümel", "Chipskrümel", "Brösel"],
+      ["Socken", "Socke", "Einzelne Socke"],
+      ["Kleingeld", "Münzen", "Geld", "Cent"],
+      ["Spielzeug", "Lego", "Legostein", "Legosteine"],
+      ["Fernbedienung", "Fernbedienungen"],
+      ["Haargummi", "Haargummis", "Zopfgummi"],
+      ["Katze", "Kater"],
+      ["Stifte", "Stift", "Kuli"]
+    ]
+  },
+  {
+    "id": "eim-000080",
+    "spiel": "einerMeinung",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Was gibt es bei euch an Heiligabend zu essen?",
+    "synonyme": [
+      [
+        "Kartoffelsalat mit Würstchen",
+        "Würstchen mit Kartoffelsalat",
+        "Kartoffelsalat",
+        "Würstchen",
+        "Wiener"
+      ],
+      ["Gans", "Weihnachtsgans", "Gänsebraten"],
+      ["Fondue", "Käsefondue", "Fleischfondue"],
+      ["Raclette", "Raclettegrill"],
+      ["Karpfen", "Fisch", "Weihnachtskarpfen"],
+      ["Ente", "Entenbraten"],
+      ["Braten", "Rinderbraten", "Schweinebraten"],
+      ["Rouladen", "Rinderrouladen"]
+    ]
+  }
+]

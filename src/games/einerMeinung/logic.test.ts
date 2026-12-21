@@ -1,0 +1,236 @@
+import type { BasisAktion } from '../../engine/minispiel';
+import { EINER_MEINUNG } from '../../engine/scoring';
+import { kontext, ok, spielerListe } from '../../engine/testhilfen';
+import { Zufall } from '../../engine/zufall';
+import type { Frage } from './inhalt';
+import {
+  ansicht,
+  chipsFuer,
+  einerMeinung,
+  type EinerMeinungAktion,
+  type EinerMeinungZustand,
+  fragenAnzahl,
+  gleicheAntwort,
+  gruppiere,
+  legeZusammen,
+} from './logic';
+
+type Aktion = EinerMeinungAktion | BasisAktion;
+const tanke: Frage = {
+  id: 'eim-000001',
+  frage: 'Was kauft man nachts an der Tanke?',
+  synonyme: [
+    ['Zigaretten', 'Kippen', 'Tabak'],
+    ['Bier', 'Pils', 'Dosenbier'],
+    ['Chips', 'Kartoffelchips'],
+  ],
+};
+const zoo: Frage = {
+  id: 'eim-000002',
+  frage: 'Welches Tier will jeder im Zoo sehen?',
+  synonyme: [],
+};
+const leute = spielerListe(5);
+const ids = leute.map((s) => s.id);
+const neu = (fragen: Frage[] = [tanke, zoo, tanke]) =>
+  einerMeinung.start({ spieler: leute, modus: 'einHandy' }, fragen, new Zufall(1));
+const k = kontext(leute);
+const versuch = (z: EinerMeinungZustand, a: Aktion) => einerMeinung.reduce(z, a, k);
+const tu = (z: EinerMeinungZustand, a: Aktion) => ok(versuch(z, a));
+/** Alle schreiben nacheinander; null = „Weiß nichts“. */
+const alle = (z: EinerMeinungZustand, texte: (string | null)[]) => {
+  let r: { zustand: EinerMeinungZustand; chips?: Record<string, number> } = { zustand: z };
+  texte.forEach((text, i) => {
+    const spieler = ids[i]!;
+    r = tu(
+      r.zustand,
+      text === null ? { typ: 'zeitAbgelaufen', spieler } : { typ: 'schreiben', spieler, text },
+    );
+  });
+  return r;
+};
+
+describe('Einer Meinung (SPEC 6.13)', () => {
+  it('erkennt gleiche Antworten: Schreibweise, Tippfehler, Artikel und Synonym-Listen', () => {
+    expect(gleicheAntwort('Zigaretten', 'zigaretten', tanke)).toBe(true);
+    expect(gleicheAntwort('Zigarretten', 'Zigaretten', tanke)).toBe(true);
+    expect(gleicheAntwort('Kippen', 'Tabak', tanke)).toBe(true);
+    expect(gleicheAntwort('ein Bier', 'Pils', tanke)).toBe(true);
+    expect(gleicheAntwort('Bier', 'Chips', tanke)).toBe(false);
+    expect(gleicheAntwort('Kaugummi', 'Kondome', tanke)).toBe(false);
+  });
+
+  it('fasst Eingaben zu Karten zusammen, die häufigste Schreibweise steht vorne', () => {
+    const gruppen = gruppiere(
+      { s1: 'Kippen', s2: 'Zigaretten', s3: 'Zigaretten', s4: 'Bier', s5: null },
+      ids,
+      tanke,
+    );
+    expect(gruppen).toEqual([
+      {
+        anzeige: 'Zigaretten',
+        spieler: ['s1', 's2', 's3'],
+        texte: ['Kippen', 'Zigaretten', 'Zigaretten'],
+      },
+      { anzeige: 'Bier', spieler: ['s4'], texte: ['Bier'] },
+    ]);
+  });
+
+  it('gibt +30 pro anderem Spieler in derselben Gruppe, höchstens 300 im Auftritt', () => {
+    const gruppen = [
+      { anzeige: 'A', spieler: ['s1', 's2', 's3'], texte: [] },
+      { anzeige: 'B', spieler: ['s4'], texte: [] },
+    ];
+    expect(chipsFuer(gruppen)).toEqual({ s1: 60, s2: 60, s3: 60 });
+    expect(chipsFuer(gruppen, { s1: 280, s2: 300 })).toEqual({ s1: 20, s3: 60 });
+  });
+
+  it('legt Karten zusammen; die Zielkarte behält ihren Namen', () => {
+    const gruppen = [
+      { anzeige: 'Löwe', spieler: ['s1'], texte: ['Löwe'] },
+      { anzeige: 'Elefant', spieler: ['s2', 's3'], texte: ['Elefant', 'Elefant'] },
+      { anzeige: 'Panda', spieler: ['s4'], texte: ['Panda'] },
+    ];
+    expect(legeZusammen(gruppen, 0, 2)).toEqual([
+      gruppen[1],
+      { anzeige: 'Panda', spieler: ['s4', 's1'], texte: ['Panda', 'Löwe'] },
+    ]);
+  });
+
+  it('läuft ab: geheim schreiben, zusammenlegen, auflösen mit Chips, nächste Frage', () => {
+    let z = neu();
+    expect(einerMeinung.schritt(z)).toMatchObject({ offen: ids, geheim: true, timerMs: 20_000 });
+    // Fremde Eingaben bleiben geheim, solange noch jemand schreibt.
+    z = tu(z, { typ: 'schreiben', spieler: 's1', text: 'Kippen' }).zustand;
+    expect(ansicht(z).karten).toEqual([]);
+    expect(JSON.stringify(ansicht(z))).not.toContain('Kippen');
+    const r = alle(neu(), ['Kippen', 'Zigaretten', 'Bier', 'Kaugummi', 'Dosenbier']);
+    z = r.zustand;
+    expect(z.schritt).toBe('zusammenlegen');
+    expect(r.chips).toBeUndefined();
+    expect(einerMeinung.schritt(z)).toMatchObject({ offen: [], timerMs: 15_000 });
+    expect(ansicht(z).karten.map((g) => g.anzeige)).toEqual(['Kippen', 'Bier', 'Kaugummi']);
+    // „Kaugummi“ gehört für die Runde zu „Bier“ (nur zum Testen).
+    z = tu(z, { typ: 'zusammenlegen', von: 2, nach: 1 }).zustand;
+    expect(ansicht(z).veraendert).toBe(true);
+    const ende = tu(z, { typ: 'festlegen' });
+    expect(ende.zustand.schritt).toBe('aufloesung');
+    expect(ende.chips).toEqual({ s1: 30, s2: 30, s3: 60, s4: 60, s5: 60 });
+    // Größte Gruppe zuerst.
+    expect(ansicht(ende.zustand).karten[0]?.anzeige).toBe('Bier');
+    z = tu(ende.zustand, { typ: 'weiter' }).zustand;
+    expect(z).toMatchObject({ schritt: 'schreiben', index: 1, eingaben: {}, gruppen: [] });
+  });
+
+  it('setzt zusammengelegte Karten zurück und löst nach Zeitablauf auf', () => {
+    let z = alle(neu(), ['Bier', 'Chips', 'Kippen', null, null]).zustand;
+    z = tu(z, { typ: 'zusammenlegen', von: 0, nach: 1 }).zustand;
+    expect(ansicht(z).karten).toHaveLength(2);
+    z = tu(z, { typ: 'zuruecksetzen' }).zustand;
+    expect(ansicht(z).karten).toHaveLength(3);
+    expect(ansicht(z).veraendert).toBe(false);
+    const r = tu(z, { typ: 'zeitAbgelaufen', spieler: 's1' });
+    expect(r.zustand.schritt).toBe('aufloesung');
+    expect(r.chips).toEqual({});
+    expect(ansicht(r.zustand).ohneAntwort).toEqual(['s4', 's5']);
+  });
+
+  it('überspringt das Zusammenlegen, wenn es weniger als 2 Karten gibt', () => {
+    const r = alle(neu(), ['Bier', 'Pils', 'bier', null, 'Dosenbier']);
+    expect(r.zustand.schritt).toBe('aufloesung');
+    expect(r.chips).toEqual({ s1: 90, s2: 90, s3: 90, s5: 90 });
+    const leer = alle(neu(), [null, null, null, null, null]);
+    expect(leer.zustand.schritt).toBe('aufloesung');
+    expect(leer.chips).toEqual({});
+  });
+
+  it('löst auf, sobald alles auf einer Karte liegt', () => {
+    let z = alle(neu(), ['Bier', 'Chips', null, null, null]).zustand;
+    const r = tu(z, { typ: 'zusammenlegen', von: 1, nach: 0 });
+    expect(r.zustand.schritt).toBe('aufloesung');
+    expect(r.chips).toEqual({ s1: 30, s2: 30 });
+    z = r.zustand;
+    expect(z.bilanz).toEqual({ s1: 30, s2: 30 });
+  });
+
+  it('weist doppelte, leere, zu lange und falsche Eingaben ab', () => {
+    let z = neu();
+    expect(versuch(z, { typ: 'schreiben', spieler: 's1', text: '  ' })).toMatchObject({
+      ok: false,
+    });
+    z = tu(z, { typ: 'schreiben', spieler: 's1', text: 'x'.repeat(50) }).zustand;
+    expect(z.eingaben.s1).toHaveLength(EINER_MEINUNG.maxZeichen);
+    expect(versuch(z, { typ: 'schreiben', spieler: 's1', text: 'Bier' })).toMatchObject({
+      ok: false,
+    });
+    expect(versuch(z, { typ: 'festlegen' })).toMatchObject({ ok: false });
+    expect(versuch(z, { typ: 'weiter' })).toMatchObject({ ok: false });
+    const zl = alle(neu(), ['Bier', 'Chips', null, null, null]).zustand;
+    expect(versuch(zl, { typ: 'zusammenlegen', von: 0, nach: 0 })).toMatchObject({ ok: false });
+    expect(versuch(zl, { typ: 'zusammenlegen', von: 0, nach: 5 })).toMatchObject({ ok: false });
+  });
+
+  it('deckelt den Bonus über mehrere Fragen bei 300', () => {
+    const viele = spielerListe(12);
+    let z = einerMeinung.start(
+      { spieler: viele, modus: 'lobby' },
+      [tanke, tanke, tanke],
+      new Zufall(1),
+    );
+    let summe = 0;
+    for (let f = 0; f < 3; f += 1) {
+      let r: { zustand: EinerMeinungZustand; chips?: Record<string, number> } = { zustand: z };
+      for (const s of viele) {
+        r = tu(r.zustand, { typ: 'schreiben', spieler: s.id, text: 'Bier' });
+      }
+      summe += r.chips?.[viele[0]!.id] ?? 0;
+      z = tu(r.zustand, { typ: 'weiter' }).zustand;
+    }
+    expect(summe).toBe(EINER_MEINUNG.max);
+    expect(z.schritt).toBe('fertig');
+  });
+
+  it('hat am einen Handy ab 6 Spielern nur 2 Fragen, in der Lobby immer 3', () => {
+    expect(fragenAnzahl(5, 'einHandy')).toBe(3);
+    expect(fragenAnzahl(6, 'einHandy')).toBe(2);
+    expect(fragenAnzahl(12, 'lobby')).toBe(3);
+    expect(einerMeinung.inhaltsbedarf(8, 'einHandy')).toBe(2);
+  });
+
+  it('wertet aus, wenn der letzte Offene entfernt wird; seine Antwort fällt weg', () => {
+    let z = neu();
+    z = tu(z, { typ: 'schreiben', spieler: 's1', text: 'Bier' }).zustand;
+    z = tu(z, { typ: 'schreiben', spieler: 's2', text: 'Pils' }).zustand;
+    z = tu(z, { typ: 'schreiben', spieler: 's3', text: 'Chips' }).zustand;
+    z = tu(z, { typ: 'schreiben', spieler: 's4', text: 'Kippen' }).zustand;
+    const r = einerMeinung.spielerEntfernt(z, 's5', k);
+    expect(r.zustand.schritt).toBe('zusammenlegen');
+    expect(ansicht(r.zustand).karten).toHaveLength(3);
+    const r2 = einerMeinung.spielerEntfernt(r.zustand, 's3', k);
+    const r3 = einerMeinung.spielerEntfernt(r2.zustand, 's4', k);
+    expect(r3.zustand.schritt).toBe('aufloesung');
+    expect(r3.chips).toEqual({ s1: 30, s2: 30 });
+  });
+
+  it('zählt für die Statistik, mit wie vielen man einer Meinung war', () => {
+    let z = alle(neu([tanke]), ['Bier', 'Pils', 'Bier', 'Chips', 'Chips']).zustand;
+    z = tu(z, { typ: 'festlegen' }).zustand;
+    z = tu(z, { typ: 'weiter' }).zustand;
+    expect(einerMeinung.fertig(z)).toBe(true);
+    expect(einerMeinung.statistik(z)).toEqual({
+      s1: { gleicheMeinung: 2 },
+      s2: { gleicheMeinung: 2 },
+      s3: { gleicheMeinung: 2 },
+      s4: { gleicheMeinung: 1 },
+      s5: { gleicheMeinung: 1 },
+    });
+  });
+
+  it('schickt in der Lobby keinem Handy fremde Eingaben, solange geschrieben wird', () => {
+    let z = einerMeinung.start({ spieler: leute, modus: 'lobby' }, [tanke, zoo], new Zufall(1));
+    z = tu(z, { typ: 'schreiben', spieler: 's1', text: 'Kaugummi' }).zustand;
+    const lokal = einerMeinung.lokal!(z, 's2') as EinerMeinungZustand;
+    expect(JSON.stringify(lokal)).not.toContain('Kaugummi');
+    expect(lokal.fragen[1]?.frage).toBe(tanke.frage);
+  });
+});

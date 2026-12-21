@@ -384,6 +384,17 @@
       "schritt2": "Der Erfinder schreibt geheim eine falsche Bedeutung (45 Sekunden).",
       "schritt3": "Die anderen wählen geheim aus drei Bedeutungen: der wahren, der erfundenen und einem Köder der App.",
       "chips": "Wahre gefunden +100. Erfinder +50 pro reingelegtem Spieler. Köder bringt niemandem etwas."
+    },
+    "einerMeinung": {
+      "name": "Einer Meinung",
+      "prinzip": "Schreib, was die anderen auch schreiben.",
+      "schritt1": "Frage lesen.",
+      "schritt2": "Geheim eine kurze Antwort schreiben (20 Sekunden). Das Handy geht verdeckt reihum.",
+      "schritt3": "Gleiche Antworten werden gezählt. Was dasselbe meint, legt ihr zusammen.",
+      "chips": "+30 pro Spieler mit derselben Antwort, höchstens 300 pro Runde.",
+      "lobby": {
+        "schritt2": "Geheim eine kurze Antwort auf deinem Handy schreiben (20 Sekunden)."
+      }
     }
   },
   "avatar": {
@@ -1302,5 +1313,22 @@
     "lobbyKeineErfindung": "Dir ist nichts eingefallen. Die App legt zwei Köder aus.",
     "lobbyDeineWahl": "Deine Wahl: {{buchstabe}}",
     "lobbyKeineWahl": "Zeit um. Du hast nichts gewählt."
+  },
+  "einerMeinung": {
+    "frage": "Frage {{nummer}} von {{anzahl}}",
+    "hinweis": "Schreib, was die meisten schreiben: +30 für jeden, der dasselbe hat.",
+    "eingabe": "Deine Antwort",
+    "nichts": "Weiß nichts",
+    "abgeben": "Abgeben",
+    "zusammenlegenOben": "Was ist dasselbe?",
+    "zusammenlegenHinweis": "Meinen zwei Karten dasselbe? Tippt erst die eine an, dann die andere.",
+    "zusammenlegenZiel": "Jetzt die Karte antippen, zu der „{{antwort}}“ gehört.",
+    "karteA11y": "{{antwort}}, {{anzahl}}-mal geschrieben",
+    "zuruecksetzen": "Zurücksetzen",
+    "fertig": "Fertig",
+    "gleich_one": "„{{antwort}}“ – mit 1 anderen",
+    "gleich_other": "„{{antwort}}“ – mit {{count}} anderen",
+    "allein": "„{{antwort}}“ – allein",
+    "keine": "keine Antwort"
   }
 }

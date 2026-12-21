@@ -41,5 +41,6 @@ export const KARTEN = {
   topZehn: schluesselFuer('topZehn'),
   exot: schluesselFuer('exot'),
   erfundeneWahrheit: schluesselFuer('erfundeneWahrheit'),
+  einerMeinung: schluesselFuer('einerMeinung'),
   finale: schluesselFuer('finale'),
 } as const satisfies Record<RundenId, KartenSchluessel>;

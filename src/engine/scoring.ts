@@ -337,3 +337,20 @@ export const ERFUNDENE_WAHRHEIT = {
   /** Längste Erfindung. */
   maxZeichen: 80,
 } as const;
+
+/** Einer Meinung (SPEC 6.13, DECISIONS.md „Einer Meinung: Ablauf und Sonderfälle“). */
+export const EINER_MEINUNG = {
+  /** Pro anderem Spieler mit derselben Antwort. */
+  proGleichem: 30,
+  /** Höchstens so viel Bonus pro Spieler und Auftritt (DECISIONS.md „Chips im Gleichgewicht“). */
+  max: 300,
+  /** Fragen pro Auftritt; im Ein-Handy-Modus ab 6 Spielern weniger. */
+  fragen: 3,
+  fragenViele: 2,
+  /** Zeit zum Schreiben (SPEC 4.7: kurzer Freitext). */
+  schreibenMs: 20_000,
+  /** Zeit zum Zusammenlegen (SPEC 6.13 Schritt 3). */
+  zusammenlegenMs: 15_000,
+  /** Längste Antwort. */
+  maxZeichen: 30,
+} as const;

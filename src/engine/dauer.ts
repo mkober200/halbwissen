@@ -15,6 +15,7 @@ import { personenAnzahl } from '../games/kennstDuMich/logic';
 import { aufgabenAnzahl } from '../games/exot/logic';
 import { zeitrennenAufgaben } from './zeitrennen';
 import { begriffeAnzahl } from '../games/erfundeneWahrheit/logic';
+import { fragenAnzahl as meinungFragen } from '../games/einerMeinung/logic';
 import { fragenAnzahl as schaetzFragen } from '../games/schaetzWette/logic';
 import { summerAnzahl } from '../games/summen/logic';
 import { fragenAnzahl as werVonUnsFragen } from '../games/werVonUns/logic';
@@ -103,6 +104,9 @@ const SCHAETZUNG: Record<SpielId, Schaetzung> = {
     begriffeAnzahl(n, m) *
       (30 + (m === 'einHandy' ? WEITERGEBEN + (n - 1) * (WEITERGEBEN + 8) : 15) + 25) +
     AUFLOESUNG,
+  // Pro Frage: alle schreiben (am einen Handy reihum), zusammenlegen (~12 s), Auflösung.
+  einerMeinung: (n, m) =>
+    meinungFragen(n, m) * ((m === 'einHandy' ? n * (WEITERGEBEN + 12) : 20) + 12 + 25) + AUFLOESUNG,
   exot: (n, m) =>
     aufgabenAnzahl(n, m) * ((m === 'einHandy' ? n * (WEITERGEBEN + 12) : 20) + 30) + AUFLOESUNG,
 };

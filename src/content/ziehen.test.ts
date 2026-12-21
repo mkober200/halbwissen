@@ -116,6 +116,7 @@ describe('Inhalte ziehen (SPEC 17.7)', () => {
         topZehn: [],
         exot: [],
         erfundeneWahrheit: [],
+        einerMeinung: [],
       },
       {},
       'standard',

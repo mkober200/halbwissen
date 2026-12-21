@@ -1832,3 +1832,22 @@ Format pro Eintrag:
   - **Nicht gebaut:** eine Webseite für den Fernseher (Weg B) und ein Cast-Knopf (Weg C). Beides braucht eine eigene Freigabe.
   - **Offen:** Skill-Spiele (z. B. Chipturm, Ruhige Hand) zeigen am großen Bildschirm nur, wer dran ist, nicht das Spielfeld live. Für eine Veröffentlichung im Store muss geprüft werden, ob das Drehen dort erlaubt ist (`orientation` in `app.json`, auf dem iPad `requireFullScreen`).
 - **Begründung:** Der Nutzer wünscht sich eine Ansicht zum Zuschauen am großen Bildschirm, die nichts verrät (21.12.2026). Aus dem Vorschlag mit drei Wegen hat er „Stufe 1 bauen (Zuschauer-Handy)“ gewählt. Dieser Weg braucht keinen neuen Dienst und keine neuen Regeln in der Datenbank, weil Zuschauer schon heute nur Öffentliches bekommen. Die Punkte „keine Chips am Rand“ und „verkleinern statt scrollen“ wurden ohne Rückfrage festgelegt, der Nutzer ist informiert.
+
+## 2026-12-21 · Einer Meinung: Ablauf und Sonderfälle
+
+- **Betrifft:** SPEC 6.13 „Einer Meinung“, 3.5, 17.6, ergänzt „Weitere Minispiele werden vorgezogen“ und „Ein Handy: kürzere Spiele“
+- **Entscheidung:**
+  - **Ablauf:** Eine Frage erscheint („Was kauft man nachts an der Tanke?“). Jeder schreibt geheim eine kurze Antwort (20 s, höchstens 30 Zeichen) oder tippt „Weiß nichts“. Die App fasst gleiche Antworten zusammen: gleiche Schreibweise nach SPEC 17.6, Tippfehler im Rahmen der Toleranz oder Antworten aus derselben Synonym-Liste der Frage („Kippen“ und „Zigaretten“). Die Karte zeigt die häufigste Schreibweise.
+  - **Zusammenlegen (15 s):** Statt Ziehen tippt man erst eine Karte an, dann die, zu der sie gehört (Ziehen ist auf dem Handy fummelig und dauert länger). „Zurücksetzen“ stellt die Karten der App wieder her, „Fertig“ löst sofort auf, nach 15 s wird von selbst aufgelöst. Am einen Handy tippt, wer es hält, nach Zuruf der Runde. Gibt es weniger als 2 Karten, entfällt der Schritt.
+  - **Fragen pro Auftritt:** 3, am einen Handy ab 6 Spielern 2 (wie Exot und Erfundene Wahrheit).
+  - **Auflösung:** Größte Gruppe zuerst, jeder Spieler mit seiner Antwort („mit 2 anderen“), wer nichts hatte, am Ende.
+  - **Chips:** +30 für jeden anderen Spieler in derselben Gruppe, pro Frage. Höchstens 300 pro Spieler und Auftritt (`EINER_MEINUNG` in `src/engine/scoring.ts`). Keine Wette.
+  - **Statistik:** `gleicheMeinung` zählt, mit wie vielen man einer Meinung war (für die spätere Ehrung „Gedankenleser“).
+  - **Lobby:** kommt mit der Lobby-Ansicht (Lobby-Thread): alle schreiben gleichzeitig, zusammenlegen tut der Host. Bis dahin wird das Spiel in der Lobby nicht ausgelost.
+  - **Inhalt:** 160 Fragen (`eim-000001` bis `eim-000160`; das Kürzel „em“ gehört schon dem Emoji-Rätsel), 60 Familie und 100 Standard, jede mit `frage` und `synonyme` (SPEC: `synonym_hinweise`). Meinungsfragen ohne Fakten, darum kein Faktencheck.
+  - „Zeit halbieren“ und „Antwort klauen“ gehen hier nicht.
+  - Spielkarte „Einer Meinung“:
+    - Prinzip: Schreib, was die anderen auch schreiben.
+    - 1. Frage lesen. 2. Geheim eine kurze Antwort schreiben (20 Sekunden). Das Handy geht verdeckt reihum. 3. Gleiche Antworten werden gezählt. Was dasselbe meint, legt ihr zusammen.
+    - Chips: +30 pro Spieler mit derselben Antwort, höchstens 300 pro Runde.
+- **Begründung:** Letztes der fehlenden Spiele aus SPEC 6, gebaut wie vom Nutzer gewünscht („die anderen Spiele erstellen, die noch fehlen“, 20.12.2026). Antippen statt Ziehen und die Kürzung am einen Handy folgen seinen Wünschen nach einfacher Bedienung und kürzeren Spielen.
