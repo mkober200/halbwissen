@@ -2137,4 +2137,5 @@ Format pro Eintrag:
   - **Haptik:** Safari auf dem iPhone kann nicht vibrieren. Dort fehlt der Schalter „Haptik“. Android vibriert auch im Browser.
   - **Ruhige Hand:** Auf dem iPhone fragt Safari einmal, ob die Seite die Neigung lesen darf. Statt „Los“ steht dann „Bewegung erlauben“ mit kurzer Erklärung; nach der Antwort geht es direkt los. Ohne Erlaubnis (oder wenn in der Lobby die Zeit abläuft) zieht man den Chip mit dem Finger wie bisher ohne Sensor.
   - **Lobby:** Anmeldung im Browser ohne Pop-up-Skripte von Google; Beitritt auch per Link `…/join/CODE`.
+  - **Hosting:** EAS Hosting unter `halbwissen.expo.app` (kostenloser Tarif). Hochladen: `npm run web:export`, dann `npx eas-cli deploy --prod`. Die Seite ist ein einziges Skript ohne nachgeladene Teile (`asyncRoutes` für Web aus), weil EAS Hosting die Datei für `/join/[code]` mit eckigen Klammern im Namen nicht ausliefert.
 - **Begründung:** Wunsch des Nutzers am 21.12.2026: Freunde mit iPhone sollen kostenlos ohne App Store und ohne Expo-Konto mitspielen.

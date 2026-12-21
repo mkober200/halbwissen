@@ -30,7 +30,14 @@
       "themeColor": "#F5F0E6"
     },
     "plugins": [
-      "expo-router",
+      [
+        "expo-router",
+        {
+          "asyncRoutes": {
+            "web": false
+          }
+        }
+      ],
       "expo-status-bar",
       [
         "expo-splash-screen",
