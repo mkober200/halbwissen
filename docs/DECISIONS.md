@@ -2434,3 +2434,13 @@ Format pro Eintrag:
     - Chips: +50 pro Spieler mit derselben Antwort, höchstens 150 im ganzen Spiel.
   - Lobby, „Glaubst du mir?“: Solange der Sprecher dran ist, sehen die anderen „Lars ist am Zug“ statt „Noch 1 überlegt“. Beim Wetten bleibt „Noch N überlegen“.
 - **Begründung:** Der Nutzer meldete am 21.12.2026: „bei aufs gleiche … der 3 hat kein chips bekommen“. Kein Rechenfehler: Wer schon 150 hatte, bekam nichts mehr, die Karte sagte aber „höchstens 150 pro Runde“. Er hat „150 fürs ganze Spiel, klar anzeigen“ gewählt. Zu „Glaubst du mir?“: „mach wenn einer dran ist … das er grade am zug ist anstatt überlegt“.
+
+## 2026-12-21 · Einer Meinung: keine Obergrenze
+
+- **Betrifft:** SPEC 6.13 „Einer Meinung“; ersetzt die Obergrenze aus DECISIONS „Chip-Balance: Einer Meinung höchstens 150“, „Chip-Balance: gute Runde etwa 150“ und „Einer Meinung: Obergrenze fürs ganze Spiel sichtbar“; `EINER_MEINUNG` in `src/engine/scoring.ts`
+- **Entscheidung:** Einer Meinung hat keine Obergrenze mehr. Jeder bekommt bei jeder Frage +50 pro anderem Spieler mit derselben Antwort, so oft es passt. Der Hinweis „Obergrenze 150 erreicht“ in der Auflösung entfällt.
+  - Spielkarte „Einer Meinung“:
+    - Prinzip: Schreib, was die anderen auch schreiben.
+    - 1. Frage lesen. 2. Geheim eine kurze Antwort schreiben (30 Sekunden). Das Handy geht verdeckt reihum. 3. Gleiche Antworten werden gezählt. Was dasselbe meint, legt ihr zusammen.
+    - Chips: +50 pro Spieler mit derselben Antwort.
+- **Begründung:** Der Nutzer hat am 21.12.2026 seine Wahl „150 fürs ganze Spiel“ geändert: „da keine obergenze mehr“. Bewusst in Kauf genommen: In großen Runden, in denen viele dasselbe schreiben, bringt das Spiel deutlich mehr Chips als andere (z. B. 8 Spieler, 5 Gleiche, 3 Fragen: bis 600 pro Spieler).

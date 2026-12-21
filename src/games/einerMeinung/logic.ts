@@ -3,7 +3,7 @@
  * erscheinen, jeder schreibt geheim eine kurze Antwort (20 s). Die App fasst gleiche Antworten
  * zusammen (SPEC 17.6 und die Synonym-Listen der Frage). Danach legt die Runde 15 s lang Karten
  * zusammen, die dasselbe meinen: erst eine Karte antippen, dann die, zu der sie gehört. In der
- * Auflösung bekommt jeder +30 pro anderem Spieler in seiner Gruppe, höchstens 300 pro Auftritt.
+ * Auflösung bekommt jeder +50 pro anderem Spieler in seiner Gruppe, ohne Obergrenze.
  *
  * Lobby: Alle schreiben gleichzeitig; das Zusammenlegen macht der Host.
  */
@@ -38,7 +38,7 @@ export type EinerMeinungZustand = {
   automatisch: Gruppe[];
   /** Chips pro Frage, für die Anzeige. */
   verlauf: ChipAenderung[];
-  /** Bonus bisher in diesem Auftritt (für die Obergrenze). */
+  /** Bonus bisher in diesem Auftritt. */
   bilanz: Record<SpielerId, number>;
 };
 
@@ -125,43 +125,28 @@ export function gruppiere(
   return [...nachWurzel.values()].map((g) => ({ ...g, anzeige: anzeigeVon(g.texte) }));
 }
 
-/** Chips: +30 pro anderem Spieler in derselben Gruppe, gedeckelt auf 300 pro Auftritt. */
-export function chipsFuer(
-  gruppen: readonly Gruppe[],
-  bilanz: Readonly<Record<SpielerId, number>> = {},
-): ChipAenderung {
+/** Chips: +50 pro anderem Spieler in derselben Gruppe, ohne Obergrenze. */
+export function chipsFuer(gruppen: readonly Gruppe[]): ChipAenderung {
   const chips: Record<SpielerId, number> = {};
   for (const g of gruppen) {
-    const roh = EINER_MEINUNG.proGleichem * (g.spieler.length - 1);
-    if (roh <= 0) continue;
-    for (const id of g.spieler) {
-      const wert = Math.min(roh, Math.max(0, EINER_MEINUNG.max - (bilanz[id] ?? 0)));
-      if (wert > 0) chips[id] = wert;
-    }
+    const wert = EINER_MEINUNG.proGleichem * (g.spieler.length - 1);
+    if (wert <= 0) continue;
+    for (const id of g.spieler) chips[id] = wert;
   }
   return chips;
 }
 
 /**
- * Posten der Auflösung (DECISIONS.md „Info-Knopf: Chips nach Posten“): „+30 für jeden mit
- * derselben Antwort“ und, wo der Deckel greift, der Abzug bis „höchstens 150“.
+ * Posten der Auflösung (DECISIONS.md „Info-Knopf: Chips nach Posten“): „+50 für jeden mit
+ * derselben Antwort“.
  */
-export function postenFuer(
-  gruppen: readonly Gruppe[],
-  bilanzVorher: Readonly<Record<SpielerId, number>> = {},
-): Record<SpielerId, Posten[]> {
+export function postenFuer(gruppen: readonly Gruppe[]): Record<SpielerId, Posten[]> {
   const posten: Record<SpielerId, Posten[]> = {};
   for (const g of gruppen) {
     const andere = g.spieler.length - 1;
-    const roh = EINER_MEINUNG.proGleichem * andere;
-    if (roh <= 0) continue;
-    for (const id of g.spieler) {
-      const wert = Math.min(roh, Math.max(0, EINER_MEINUNG.max - (bilanzVorher[id] ?? 0)));
-      posten[id] = [{ art: 'gleicheAntwort', betrag: roh, anzahl: andere }];
-      if (wert < roh) {
-        posten[id].push({ art: 'hoechstens', betrag: wert - roh, anzahl: EINER_MEINUNG.max });
-      }
-    }
+    const betrag = EINER_MEINUNG.proGleichem * andere;
+    if (betrag <= 0) continue;
+    for (const id of g.spieler) posten[id] = [{ art: 'gleicheAntwort', betrag, anzahl: andere }];
   }
   return posten;
 }
@@ -171,7 +156,7 @@ function aktuelle(z: EinerMeinungZustand): Frage | null {
 }
 
 function aufloesen(z: EinerMeinungZustand): Schrittergebnis<EinerMeinungZustand> {
-  const chips = chipsFuer(z.gruppen, z.bilanz);
+  const chips = chipsFuer(z.gruppen);
   const bilanz = { ...z.bilanz };
   for (const [id, wert] of Object.entries(chips)) bilanz[id] = (bilanz[id] ?? 0) + wert;
   // Größte Gruppe zuerst (SPEC 6.13 Schritt 4).
@@ -248,15 +233,7 @@ export const einerMeinung: Minispiel<EinerMeinungZustand, EinerMeinungAktion, Fr
   geheimeSchluessel: ['eingaben'],
 
   posten(z) {
-    if (z.schritt !== 'aufloesung') return null;
-    // Stand vor dieser Frage: die Bilanz ohne die Chips, die diese Auflösung gebracht hat.
-    const letzte = z.verlauf[z.verlauf.length - 1] ?? {};
-    const vorher = Object.fromEntries(
-      Object.entries(z.bilanz).map(([id, wert]) => [id, wert - (letzte[id] ?? 0)]),
-    );
-    const posten = postenFuer(z.gruppen, vorher);
-    // Wer wegen des Deckels nichts mehr bekam, hat auch keine Posten.
-    return Object.fromEntries(Object.entries(posten).filter(([id]) => (letzte[id] ?? 0) > 0));
+    return z.schritt === 'aufloesung' ? postenFuer(z.gruppen) : null;
   },
 
   inhaltsbedarf: fragenAnzahl,

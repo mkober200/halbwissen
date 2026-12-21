@@ -1000,7 +1000,7 @@ describe('Einer Meinung auf dem eigenen Handy (DECISIONS.md „Einer Meinung in 
     expect(nochmal).toHaveBeenLastCalledWith({ typ: 'zuruecksetzen' });
   });
 
-  it('gibt dem Dritten mit derselben Antwort Chips und zeigt, wenn die 150 erreicht sind', async () => {
+  it('gibt dem Dritten mit derselben Antwort Chips bei jeder Frage, ohne Obergrenze', async () => {
     // a, b und c schreiben dasselbe (Bier/Pils sind Synonyme), d etwas anderes.
     const runde = (z: EinerMeinungZustand) => {
       z = tu(z, { typ: 'schreiben', spieler: 'a', text: 'Bier' });
@@ -1020,18 +1020,14 @@ describe('Einer Meinung auf dem eigenen Handy (DECISIONS.md „Einer Meinung in 
     expect(screen.queryByText(/Obergrenze/)).toBeNull();
     await screen.unmount();
 
-    // Zweite Frage: nur noch 50 bis zur Obergrenze, für alle drei gleich.
-    z = runde(tu(z, { typ: 'weiter' }));
-    expect(z.verlauf[1]).toEqual({ a: 50, b: 50, c: 50 });
+    // Zweite und dritte Frage: wieder +100 für alle drei, keine Obergrenze.
+    for (const i of [1, 2]) {
+      z = runde(tu(z, { typ: 'weiter' }));
+      expect(z.verlauf[i]).toEqual({ a: 100, b: 100, c: 100 });
+    }
     await aufloesung(z);
-    expect(screen.getAllByText(/mit 2 anderen · Obergrenze 150 erreicht/)).toHaveLength(3);
-    await screen.unmount();
-
-    // Dritte Frage: Die 150 fürs ganze Spiel sind voll, das steht dabei.
-    z = runde(tu(z, { typ: 'weiter' }));
-    expect(z.verlauf[2]).toEqual({});
-    await aufloesung(z);
-    expect(screen.getAllByText(/Obergrenze 150 erreicht/)).toHaveLength(3);
+    expect(screen.getAllByText(/mit 2 anderen$/)).toHaveLength(3);
+    expect(screen.queryByText(/Obergrenze/)).toBeNull();
   });
 
   it('meldet beim Host kein „Zeit abgelaufen“: Die Zeit läuft in der Sitzung des Hosts ab', async () => {

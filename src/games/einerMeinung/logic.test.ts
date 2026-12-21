@@ -76,13 +76,12 @@ describe('Einer Meinung (SPEC 6.13)', () => {
     ]);
   });
 
-  it('gibt +50 pro anderem Spieler in derselben Gruppe, höchstens 150 im Auftritt', () => {
+  it('gibt +50 pro anderem Spieler in derselben Gruppe', () => {
     const gruppen = [
       { anzeige: 'A', spieler: ['s1', 's2', 's3'], texte: [] },
       { anzeige: 'B', spieler: ['s4'], texte: [] },
     ];
     expect(chipsFuer(gruppen)).toEqual({ s1: 100, s2: 100, s3: 100 });
-    expect(chipsFuer(gruppen, { s1: 130, s2: 150 })).toEqual({ s1: 20, s3: 100 });
   });
 
   it('legt Karten zusammen; die Zielkarte behält ihren Namen', () => {
@@ -170,7 +169,7 @@ describe('Einer Meinung (SPEC 6.13)', () => {
     expect(versuch(zl, { typ: 'zusammenlegen', von: 0, nach: 5 })).toMatchObject({ ok: false });
   });
 
-  it('deckelt den Bonus über mehrere Fragen bei 150', () => {
+  it('gibt bei jeder Frage wieder Chips, ohne Obergrenze', () => {
     const viele = spielerListe(12);
     let z = einerMeinung.start(
       { spieler: viele, modus: 'lobby' },
@@ -186,7 +185,8 @@ describe('Einer Meinung (SPEC 6.13)', () => {
       summe += r.chips?.[viele[0]!.id] ?? 0;
       z = tu(r.zustand, { typ: 'weiter' }).zustand;
     }
-    expect(summe).toBe(EINER_MEINUNG.max);
+    // 12 gleiche Antworten: +550 pro Frage, dreimal.
+    expect(summe).toBe(3 * 11 * EINER_MEINUNG.proGleichem);
     expect(z.schritt).toBe('fertig');
   });
 

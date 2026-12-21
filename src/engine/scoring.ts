@@ -372,11 +372,7 @@ export const ERFUNDENE_WAHRHEIT = {
 export const EINER_MEINUNG = {
   /** Pro anderem Spieler mit derselben Antwort (DECISIONS.md „Chip-Balance: gute Runde etwa 150“: 50, vorher 30). */
   proGleichem: 50,
-  /**
-   * Höchstens so viel Bonus pro Spieler und Auftritt (DECISIONS.md „Chip-Balance: Einer Meinung
-   * höchstens 150“, vorher 300).
-   */
-  max: 150,
+  // Keine Obergrenze mehr (DECISIONS.md „Einer Meinung: keine Obergrenze“).
   /** Fragen pro Auftritt; im Ein-Handy-Modus ab 6 Spielern weniger. */
   fragen: 3,
   fragenViele: 2,
