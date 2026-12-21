@@ -19,6 +19,7 @@ import {
 import { BONUS } from '../../engine/scoring';
 import {
   addiere,
+  KEINE_WETTE,
   normalisiere,
   pruefeSiegerwette,
   type Siegerwette,
@@ -329,12 +330,18 @@ export const schaetzWette: Minispiel<SchaetzWetteZustand, SchaetzWetteAktion, Sc
     const teilnehmer = z.teilnehmer.filter((id) => id !== spieler);
     const ohne = <T>(eingaben: Record<SpielerId, T>) =>
       Object.fromEntries(Object.entries(eingaben).filter(([id]) => id !== spieler));
-    // Er fällt ganz heraus; Wetten auf ihn können nicht mehr gewinnen.
+    // Er fällt ganz heraus. Wer auf ihn gesetzt hat, bekommt seinen Einsatz zurück, wie in den
+    // anderen Spielen mit Siegerwette.
     const neu: SchaetzWetteZustand = {
       ...z,
       teilnehmer,
       schaetzungen: ohne(z.schaetzungen),
-      wetten: ohne(z.wetten),
+      wetten: Object.fromEntries(
+        Object.entries(ohne(z.wetten)).map(([id, w]) => [
+          id,
+          w && w.auf === spieler ? KEINE_WETTE : w,
+        ]),
+      ),
     };
     return z.schritt === 'schaetzen' ? nachEingabe(neu) : { zustand: neu };
   },

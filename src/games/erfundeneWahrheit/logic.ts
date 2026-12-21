@@ -3,8 +3,8 @@
  * Wahrheit: Fachbegriff, eine Erfindung, ein Köder“): Ein seltener, echter Begriff erscheint.
  * Reihum ist pro Begriff ein Spieler der Erfinder: Er sieht die wahre Bedeutung und erfindet
  * geheim eine falsche. Die anderen wählen geheim aus drei Bedeutungen: der wahren, der
- * Erfindung und einem Köder der App. Wahr gewählt: +100 für den Wähler. Erfindung gewählt: +50
- * für den Erfinder. Köder gewählt: niemand bekommt etwas.
+ * Erfindung und einem Köder der App. Wahr gewählt: +75 für den Wähler. Erfindung gewählt: +50
+ * für den Erfinder. Köder gewählt: niemand bekommt etwas. Keine Obergrenze.
  *
  * Lobby (DECISIONS.md „Erfundene Wahrheit in der Lobby“): Der Erfinder schreibt am eigenen Handy,
  * danach wählen alle anderen gleichzeitig. Welche Bedeutung wahr ist, bleibt bis zur Auflösung
@@ -122,31 +122,19 @@ function waehler(z: ErfundeneWahrheitZustand): SpielerId[] {
   return z.teilnehmer.filter((id) => id !== e);
 }
 
-/** Chips für einen Begriff, gedeckelt auf `max` pro Auftritt. */
+/** Chips für einen Begriff, ohne Obergrenze (DECISIONS.md „Keine versteckten Obergrenzen mehr“). */
 export function chipsFuer(z: ErfundeneWahrheitZustand): ChipAenderung {
-  const roh: Record<SpielerId, number> = {};
-  const erfinder = erfinderVon(z);
-  for (const [id, wahl] of Object.entries(z.wahlen)) {
-    if (wahl === null || !z.teilnehmer.includes(id)) continue;
-    const art = z.optionen[wahl]?.art;
-    if (art === 'wahr') roh[id] = (roh[id] ?? 0) + EW.wahr;
-    if (art === 'erfunden' && erfinder && z.teilnehmer.includes(erfinder)) {
-      roh[erfinder] = (roh[erfinder] ?? 0) + EW.reingelegt;
-    }
-  }
   const chips: Record<SpielerId, number> = {};
-  for (const [id, wert] of Object.entries(roh)) {
-    const bisher = z.verlauf.reduce((s, c) => s + (c[id] ?? 0), 0);
-    const gedeckelt = Math.min(wert, Math.max(0, EW.max - bisher));
-    if (gedeckelt > 0) chips[id] = gedeckelt;
+  for (const [id, liste] of Object.entries(postenFuer(z))) {
+    const summe = liste.reduce((s, p) => s + p.betrag, 0);
+    if (summe > 0) chips[id] = summe;
   }
   return chips;
 }
 
 /**
  * Posten der Auflösung (DECISIONS.md „Info-Knopf: Chips nach Posten“), passend zu `chipsFuer`:
- * Wahrheit erkannt, Mitspieler auf die eigene Erfindung reingefallen, Abzug bis „höchstens 300“.
- * `z` ist der Zustand der Auflösung; `verlauf` enthält deren Chips schon als letzten Eintrag.
+ * Wahrheit erkannt und Mitspieler auf die eigene Erfindung reingefallen.
  */
 export function postenFuer(z: ErfundeneWahrheitZustand): Record<SpielerId, Posten[]> {
   const posten: Record<SpielerId, Posten[]> = {};
@@ -163,15 +151,6 @@ export function postenFuer(z: ErfundeneWahrheitZustand): Record<SpielerId, Poste
       ...(posten[erfinder] ?? []),
       { art: 'reingefallen', betrag: reingefallen * EW.reingelegt, anzahl: reingefallen },
     ];
-  }
-  const vorher = z.verlauf.slice(0, -1);
-  for (const [id, liste] of Object.entries(posten)) {
-    const roh = liste.reduce((s, p) => s + p.betrag, 0);
-    const bisher = vorher.reduce((s, c) => s + (c[id] ?? 0), 0);
-    const gedeckelt = Math.min(roh, Math.max(0, EW.max - bisher));
-    if (gedeckelt <= 0) delete posten[id];
-    else if (gedeckelt < roh)
-      liste.push({ art: 'hoechstens', betrag: gedeckelt - roh, anzahl: EW.max });
   }
   return posten;
 }

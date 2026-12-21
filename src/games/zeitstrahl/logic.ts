@@ -7,10 +7,10 @@
  * Ein Handy: reihum, jeder mit eigenen Ereignissen. Die Runde endet nach der Zugrunde, in der
  * jemand 6 Ereignisse erreicht (alle hatten gleich viele Züge), spätestens nach 5 Zügen pro
  * Spieler (bis 6 Spieler) bzw. 3 (ab 7). Lobby: alle gleichzeitig mit demselben Ereignis,
- * Ende sobald jemand 6 hat, spätestens nach 9 Ereignissen (3 Minuten).
+ * Ende sobald jemand 6 hat, spätestens nach 7 Ereignissen.
  *
  * Wertung: Wer die meisten Ereignisse liegen hat, bekommt +300 (Gleichstand teilt), Wetten
- * doppelt oder nichts.
+ * doppelt oder nichts. Wer kein Ereignis richtig gelegt hat, bekommt keinen Platz.
  */
 import {
   ichZuerst,
@@ -143,11 +143,20 @@ function vorbei(z: ZeitstrahlZustand): boolean {
   return z.teilnehmer.some((id) => !z.stapel[id]?.[runde]);
 }
 
+/** Wie viele Ereignisse dieser Spieler richtig gelegt hat (ohne das Start-Ereignis). */
+export const richtigGelegt = (z: ZeitstrahlZustand, id: SpielerId) =>
+  (z.wuerfe[id] ?? []).filter((w) => w.richtig).length;
+
 function aufloesen(z: ZeitstrahlZustand): Schrittergebnis<ZeitstrahlZustand> {
   const werte = Object.fromEntries(z.teilnehmer.map((id) => [id, anzahl(z, id)]));
   // Nur der Beste bekommt den Bonus, Gleichstand teilt (DECISIONS.md „Chips nach Platz: nach
-  // Spielerzahl“: Zeitstrahl ist ein Wissensspiel).
-  const staffel = werteStaffel(werte, {
+  // Spielerzahl“: Zeitstrahl ist ein Wissensspiel). Wer kein Ereignis richtig gelegt hat, hat nur
+  // sein Start-Ereignis und bekommt keinen Platz (DECISIONS.md „Zeitstrahl: nur richtig gelegte
+  // Ereignisse zählen“); liegt niemand richtig, gibt es keinen Sieger.
+  const mitTreffer = Object.fromEntries(
+    Object.entries(werte).filter(([id]) => richtigGelegt(z, id) > 0),
+  );
+  const staffel = werteStaffel(mitTreffer, {
     sieger: ZEITSTRAHL.siegerBonus,
     kleinerBesser: false,
   });

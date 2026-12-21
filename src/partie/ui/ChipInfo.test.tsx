@@ -146,11 +146,14 @@ describe('Info-Knopf in der Auflösung', () => {
     expect(sichtbarePosten(posten, -20, false)).toBeNull();
     expect(sichtbarePosten(undefined, 50, false)).toBeNull();
     expect(sichtbarePosten([], 0, false)).toBeNull();
-    // Doppelter Einsatz: nur Gewinne doppelt.
+    // Doppelter Einsatz: jeder Gewinn doppelt, Verluste einfach, auch wenn die Summe im Minus ist.
     expect(sichtbarePosten([{ art: 'platz', betrag: 150, anzahl: 1 }], 150, true)?.doppelt).toBe(
       150,
     );
-    expect(sichtbarePosten(posten, -10, true)?.doppelt).toBe(0);
+    expect(sichtbarePosten(posten, -10, true)?.doppelt).toBe(150);
+    expect(
+      sichtbarePosten([{ art: 'wetteVerloren', betrag: -160, ziel: 'm' }], -160, true)?.doppelt,
+    ).toBe(0);
   });
 
   it('listet im Fenster jeden Posten mit seinen Chips', async () => {

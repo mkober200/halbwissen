@@ -13,8 +13,10 @@ import {
   mitGeklautem,
   nochZiehen,
   teileHaendeAus,
+  jokerZusatz,
   verdopple,
 } from './joker';
+import type { Posten } from './posten';
 import {
   aktuellerPlan,
   jokerFensterOffen,
@@ -284,6 +286,35 @@ describe('Doppelter Einsatz', () => {
       c: 30,
     });
     expect(verdopple(undefined, new Set(['a']))).toBeUndefined();
+  });
+
+  it('jeder Gewinn zählt doppelt, jeder Verlust einfach, auch in derselben Auflösung', () => {
+    // Beste Schätzung +150, Wette verloren −100: +300 − 100 = +200 (nicht 2 × 50).
+    const schaetzung: Posten[] = [
+      { art: 'platz', betrag: 150, anzahl: 1 },
+      { art: 'wetteVerloren', betrag: -100, ziel: 'b' },
+    ];
+    expect(jokerZusatz(50, schaetzung)).toBe(150);
+    // Der Topf: 300 gegeben, 200 bekommen: +400 − 300 = +100 (nicht −100).
+    const topf: Posten[] = [
+      { art: 'anteil', betrag: 200 },
+      { art: 'eingezahlt', betrag: -300 },
+    ];
+    expect(verdopple({ a: -100, b: -100 }, new Set(['a']), { a: topf, b: topf })).toEqual({
+      a: 100,
+      b: -100,
+    });
+    // Nur Verluste: einfach.
+    expect(jokerZusatz(-150, [{ art: 'wetteVerloren', betrag: -150 }])).toBe(0);
+    // Ein Abzug „höchstens“ verringert den Gewinn: 600 reingelegt, höchstens 500.
+    const gedeckelt: Posten[] = [
+      { art: 'reingelegt', betrag: 600, anzahl: 6 },
+      { art: 'hoechstens', betrag: -100, anzahl: 500 },
+    ];
+    expect(jokerZusatz(500, gedeckelt)).toBe(500);
+    // Passen die Posten nicht zur Summe, zählt die Summe.
+    expect(jokerZusatz(80, [{ art: 'platz', betrag: 150 }])).toBe(80);
+    expect(jokerZusatz(-20, undefined)).toBe(0);
   });
 
   it('zählt in der Partie doppelt und merkt den Zusatzgewinn für den Award', () => {

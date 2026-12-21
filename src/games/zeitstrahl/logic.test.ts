@@ -1,4 +1,5 @@
 import type { BasisAktion } from '../../engine/minispiel';
+import { postenAbweichung } from '../../engine/posten';
 import { kontext, ok, spielerListe, spieleRunde } from '../../engine/testhilfen';
 import { Zufall } from '../../engine/zufall';
 import type { Ereignis } from './inhalt';
@@ -143,6 +144,32 @@ describe('Zeitstrahl (SPEC 6.2, DECISIONS.md)', () => {
     expect(z.schritt).toBe('aufloesung');
     expect(z.ergebnis).toMatchObject({ anzahl: { s1: 3, s2: 3, s3: 1 }, erste: ['s1', 's2'] });
     expect(z.ergebnis!.chips).toEqual({ s1: 150, s2: 150 });
+  });
+
+  it('liegt niemand richtig, gibt es keinen Sieger, keine Chips, und alle Wetten sind verloren', () => {
+    let z = spieleRunde(zeitstrahl, neu(), spieler, [
+      { typ: 'wette', spieler: 's1', auf: 's2', einsatz: 100 },
+      ohneWette('s2'),
+      ohneWette('s3'),
+    ]).zustand;
+    for (let runde = 0; runde < zuegeProSpieler(3); runde += 1) {
+      for (const id of ['s1', 's2', 's3']) z = lege(z, id, false);
+    }
+    expect(z.schritt).toBe('aufloesung');
+    expect(z.ergebnis).toMatchObject({ anzahl: { s1: 1, s2: 1, s3: 1 }, erste: [] });
+    expect(z.ergebnis!.chips).toEqual({ s1: -100 });
+    expect(postenAbweichung(z.ergebnis!.chips, z.ergebnis!.posten)).toBeNull();
+  });
+
+  it('nur wer etwas richtig gelegt hat, bekommt einen Platz', () => {
+    let z = gewettet();
+    for (let runde = 0; runde < zuegeProSpieler(3); runde += 1) {
+      z = lege(z, 's1', runde === 0);
+      z = lege(z, 's2', false);
+      z = lege(z, 's3', false);
+    }
+    expect(z.ergebnis).toMatchObject({ erste: ['s1'] });
+    expect(z.ergebnis!.chips).toEqual({ s1: 300 });
   });
 
   it('lehnt ungültige Lücken ab und nimmt nur, wer dran ist', () => {

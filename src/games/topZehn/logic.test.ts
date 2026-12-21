@@ -1,4 +1,5 @@
 import type { BasisAktion } from '../../engine/minispiel';
+import { postenAbweichung } from '../../engine/posten';
 import { TOP_ZEHN } from '../../engine/scoring';
 import { kontext, ok, spielerListe } from '../../engine/testhilfen';
 import { Zufall } from '../../engine/zufall';
@@ -115,13 +116,31 @@ describe('Top-10-Liste (SPEC 6.4)', () => {
     expect(zeit.gefunden[6]).toBe(a);
   });
 
-  it('endet, wenn alle 10 gefunden sind, und deckelt bei 300 pro Spieler', () => {
+  it('endet, wenn alle 10 gefunden sind, und zahlt jeden Treffer ohne Obergrenze', () => {
     let z = neu();
     for (const name of namen) z = nenne(z, name).zustand;
     expect(z.schritt).toBe('aufloesung');
     const summe = Object.values(z.ergebnis!.chips).reduce((s, x) => s + x, 0);
-    expect(summe).toBeLessThanOrEqual(3 * TOP_ZEHN.max);
-    expect(Math.max(...Object.values(z.ergebnis!.chips))).toBeLessThanOrEqual(TOP_ZEHN.max);
+    // Alle 10 Plätze zusammen, nichts abgezogen.
+    expect(summe).toBe(TOP_ZEHN.proRang.reduce((s, x) => s + x, 0));
+    expect(postenAbweichung(z.ergebnis!.chips, z.ergebnis!.posten)).toBeNull();
+    for (const posten of Object.values(z.ergebnis!.posten ?? {})) {
+      expect(posten.some((p) => p.art === 'hoechstens')).toBe(false);
+    }
+  });
+
+  it('ein Spieler allein bekommt auch über 300 Chips', () => {
+    let z = nenne(neu(), 'Bremen').zustand;
+    const allein = z.zuege[0]!.spieler;
+    z = tu(z, { typ: 'passen', spieler: dran(z) }).zustand;
+    z = tu(z, { typ: 'passen', spieler: dran(z) }).zustand;
+    for (const name of ['Dortmund', 'Leipzig', 'Stuttgart']) z = nenne(z, name).zustand;
+    z = tu(z, { typ: 'passen', spieler: dran(z) }).zustand;
+    expect(z.schritt).toBe('aufloesung');
+    expect(z.ergebnis!.chips).toEqual({ [allein]: 120 + 120 + 90 + 90 });
+    expect(z.ergebnis!.posten).toEqual({
+      [allein]: [{ art: 'gefunden', betrag: 420, anzahl: 4 }],
+    });
   });
 
   it('verrät nur gefundene Plätze, in der Auflösung alle', () => {

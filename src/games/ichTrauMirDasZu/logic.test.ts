@@ -215,7 +215,7 @@ describe('Ich trau mir das zu: Wetten und Liefern', () => {
     expect(versuch(z, { typ: 'antwort', spieler: b, text: 'Audi' }).ok).toBe(false);
   });
 
-  it('höchstens 300 pro Auftritt für den Bieter', () => {
+  it('höchstens 200 pro Thema, aber keine Obergrenze pro Auftritt', () => {
     let z = bieteUndRaus(12);
     z = wetten(z, [
       [true, 0],
@@ -244,12 +244,9 @@ describe('Ich trau mir das zu: Wetten und Liefern', () => {
         chips = r.chips;
       }
     }
-    expect(chips).toEqual({ [a]: 100 });
+    expect(chips).toEqual({ [a]: 200 });
     expect(postenAbweichung(chips, spiel.posten!(z))).toBeNull();
-    expect(spiel.posten!(z)![a]).toEqual([
-      { art: 'gebotGeschafft', betrag: 200, anzahl: 12 },
-      { art: 'hoechstens', betrag: -100, anzahl: 300 },
-    ]);
+    expect(spiel.posten!(z)![a]).toEqual([{ art: 'gebotGeschafft', betrag: 200, anzahl: 12 }]);
   });
 
   it('der Bieter geht: Thema endet ohne Chips', () => {

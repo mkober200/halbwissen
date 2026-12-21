@@ -118,6 +118,14 @@ describe('Schätz & Wette (SPEC 6.1 mit Siegerwette)', () => {
     expect(chips).toEqual({ s1: 150 - 50, s2: 50 });
   });
 
+  it('geht ein Spieler, bekommt zurück, wer auf ihn gesetzt hat', () => {
+    const vorher = spiele([...zug('s1', 90, 's3', 200), ...zug('s2', 130, 's1', 100)]).zustand;
+    const { zustand, chips } = schaetzWette.spielerEntfernt(vorher, 's3', kontext());
+    expect(zustand.schritt).toBe('aufloesung');
+    // s1 hat auf s3 gesetzt: Einsatz zurück (nicht −200). s2 hat richtig auf s1 gesetzt.
+    expect(chips).toEqual({ s1: 150, s2: 100 });
+  });
+
   it('wertet keine Eingabe als Einsatz 0 (SPEC 4.7)', () => {
     const { chips } = spiele(
       spieler.map((s) => ({ typ: 'zeitAbgelaufen' as const, spieler: s.id })),

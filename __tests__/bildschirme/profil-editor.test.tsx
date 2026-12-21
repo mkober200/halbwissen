@@ -41,7 +41,9 @@ describe('Figur bauen', () => {
         }
       }
     }
-  });
+    // Tippt jedes einzelne Teil an (über 100 Mal neu zeichnen): Auf langsamen Rechnern dauert
+    // das länger als die üblichen 5 Sekunden.
+  }, 30_000);
 
   it('markiert die gewählte Möglichkeit', async () => {
     await render(<Probe />);

@@ -40,14 +40,14 @@
     "dauer": 41.48
   },
   "fachgebiet": {
-    "pruefsumme": "de7384a00cab09a4",
-    "ab": [0, 4.16, 10.08, 15.36, 18.52],
-    "dauer": 29.8
+    "pruefsumme": "555243f81a7addfb",
+    "ab": [0, 4.16, 9.92, 18.88, 22],
+    "dauer": 33.08
   },
   "finale": {
-    "pruefsumme": "2c45aab7983e6d8d",
-    "ab": [0, 5.84, 8.68, 13.12, 17.12, 19.6],
-    "dauer": 26.52
+    "pruefsumme": "973948026575c830",
+    "ab": [0, 5.92, 8.8, 13.44, 17.44, 20],
+    "dauer": 28.6
   },
   "fuenfHinweise": {
     "pruefsumme": "76549a02a8a9e32b",
@@ -75,9 +75,9 @@
     "dauer": 47.8
   },
   "ichTrauMirDasZu": {
-    "pruefsumme": "03ca63af31be321f",
-    "ab": [0, 5.04, 14.96, 20.56, 23.2],
-    "dauer": 34.92
+    "pruefsumme": "5b3a7d5ca5686d33",
+    "ab": [0, 5.2, 17.12, 22.8, 25.44],
+    "dauer": 37.08
   },
   "innereUhr": {
     "pruefsumme": "e07d4db87da6d1fb",
@@ -130,8 +130,8 @@
     "dauer": 27.64
   },
   "zeitstrahl": {
-    "pruefsumme": "bf31af7d6b9b641e",
-    "ab": [0, 6.88, 15.12, 24.88],
-    "dauer": 31.8
+    "pruefsumme": "f70a68037cfc954a",
+    "ab": [0, 6.88, 15.08, 32.24],
+    "dauer": 42.92
   }
 }

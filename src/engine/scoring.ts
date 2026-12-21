@@ -318,8 +318,7 @@ export function umrisseLobbyChips(zeitMs: number): number {
 export const TOP_ZEHN = {
   /** Chips pro gefundenem Platz 1 bis 10 (DECISIONS.md „Chip-Balance“: anderthalbfach). */
   proRang: [30, 30, 30, 60, 60, 60, 90, 90, 120, 120] as readonly number[],
-  /** Höchstens so viel Bonus pro Spieler (DECISIONS.md „Chips im Gleichgewicht“). */
-  max: 300,
+  // Keine Obergrenze pro Spieler mehr (DECISIONS.md „Keine versteckten Obergrenzen mehr“).
   /** Zeit zum Eintippen (SPEC 6.4: 15 s; DECISIONS.md „Timer: genug Zeit und Eingetipptes zählt“: 20 s). */
   nennenMs: 20_000,
   /** Zeit für „Zählt das?“ bei einer unsicheren Eingabe. */
@@ -353,8 +352,7 @@ export const ERFUNDENE_WAHRHEIT = {
   wahr: 75,
   /** Für den Erfinder, pro Spieler, der seine Erfindung gewählt hat. */
   reingelegt: 50,
-  /** Höchstens so viel Bonus pro Spieler und Auftritt (DECISIONS.md „Chips im Gleichgewicht“). */
-  max: 300,
+  // Keine Obergrenze pro Auftritt mehr (DECISIONS.md „Keine versteckten Obergrenzen mehr“).
   /** Begriffe pro Auftritt; im Ein-Handy-Modus ab 6 Spielern weniger. */
   begriffe: 3,
   begriffeViele: 2,
@@ -411,8 +409,6 @@ export const ICH_TRAU = {
   /** Kleinstes und größtes Gebot. */
   minGebot: 3,
   maxGebot: 30,
-  /** Bonus höchstens pro Auftritt (wie alle Spiele). */
-  maxProAuftritt: 300,
   /** Themen pro Auftritt. */
   themen: 2,
   /** Zeit pro Gebot und für die Wette. */

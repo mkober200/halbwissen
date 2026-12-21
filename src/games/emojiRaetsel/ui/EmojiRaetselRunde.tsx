@@ -33,6 +33,7 @@ import {
   TIPPFLAECHE_MIN,
 } from '@/ui/tokens';
 import { useSchriftFaktor } from '@/ui/zugang';
+import { useAbgabeBeiZeitende } from '@/partie/ui/Zeitende';
 import { bildVon, zerlege } from '../bilder';
 import {
   aktuellesRaetsel,
@@ -217,15 +218,19 @@ function Eintippen({ zustand: z, pausiert, senden }: Props) {
 
   const r = aktuellesRaetsel(z);
   const ich = lobby?.ich ?? null;
-  if (!r || ich === null) return null;
-  const daneben = z.versuche[ich]?.at(-1);
   const sauber = text.trim();
-  const abschicken = () => {
-    if (sauber.length === 0 || pausiert) return;
+  const abschicken = (): boolean => {
+    if (!r || ich === null || sauber.length === 0 || pausiert) return false;
     const zeitMs = stoppuhr();
     setText('');
     senden({ typ: 'tipp', spieler: ich, text: sauber, zeitMs });
+    return true;
   };
+  // Was bei Zeitende eingetippt ist, zählt auch (DECISIONS.md „Timer: genug Zeit und
+  // Eingetipptes zählt“, ergänzt um Emoji-Rätsel in der Lobby).
+  useAbgabeBeiZeitende(abschicken);
+  if (!r || ich === null) return null;
+  const daneben = z.versuche[ich]?.at(-1);
   const frist = lobby?.frist ?? null;
   return (
     <View style={styles.block} testID={`em-tippen-${z.index}`}>

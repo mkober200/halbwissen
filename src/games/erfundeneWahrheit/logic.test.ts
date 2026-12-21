@@ -122,7 +122,7 @@ describe('Erfundene Wahrheit (SPEC 6.8, umgebaut)', () => {
     expect(chips).toEqual({});
   });
 
-  it('deckelt die Chips auf 300 pro Auftritt', () => {
+  it('zahlt dem Erfinder jeden Reingefallenen, ohne Obergrenze', () => {
     const viele = spielerListe(9);
     let z = spiel.start({ spieler: viele, modus: 'lobby' }, [petrichor], new Zufall(1));
     const e = erfinder(z);
@@ -137,7 +137,10 @@ describe('Erfundene Wahrheit (SPEC 6.8, umgebaut)', () => {
         ),
       );
     }
-    expect(r.chips).toEqual({ [e]: EW.max });
+    expect(r.chips).toEqual({ [e]: 8 * EW.reingelegt });
+    expect(spiel.posten!(r.zustand)).toEqual({
+      [e]: [{ art: 'reingefallen', betrag: 8 * EW.reingelegt, anzahl: 8 }],
+    });
   });
 
   it('weist falsche Eingaben ab', () => {

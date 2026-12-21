@@ -3,6 +3,7 @@
  * kann sie einmal pro Partie im Joker-Fenster vor einer Runde einsetzen, nie vor dem Finale.
  * Reines TypeScript; die Partie (`partie.ts`) ruft diese Hilfen auf.
  */
+import { type Posten, type PostenListe, postenSumme } from './posten';
 import type { ChipAenderung, SpielerId } from './typen';
 import { Zufall } from './zufall';
 
@@ -125,19 +126,36 @@ export function jokerTimer(
 }
 
 /**
- * Doppelter Einsatz (DECISIONS.md „Doppelter Einsatz: Gewinn doppelt, Verlust einfach“): Gewinne
- * der betroffenen Spieler zählen doppelt, Verluste nur einfach. Beispiel: 150 gesetzt und
- * gewonnen +300 statt +150; verloren −150.
+ * Doppelter Einsatz (DECISIONS.md „Doppelter Einsatz: Gewinn doppelt, Verlust einfach“ und
+ * „Doppelter Einsatz: jeder Gewinn doppelt“): So viel kommt für einen Spieler zu seiner
+ * Chip-Änderung `roh` dazu. Jeder Posten mit Plus zählt doppelt, jeder mit Minus einfach. Ein
+ * Abzug „höchstens“ verringert den Gewinn. Beispiel: beste Schätzung +150 und Wette verloren −100
+ * ergibt +300 − 100 = +200, also 150 dazu. Ohne passende Posten zählt die Summe, wenn sie im Plus
+ * ist.
+ */
+export function jokerZusatz(roh: number, posten?: readonly Posten[] | null): number {
+  if (!posten || posten.length === 0 || postenSumme(posten) !== roh) return Math.max(0, roh);
+  const gewinn = posten.reduce(
+    (summe, p) => summe + (p.betrag > 0 || p.art === 'hoechstens' ? p.betrag : 0),
+    0,
+  );
+  return Math.max(0, gewinn);
+}
+
+/**
+ * Wendet „Doppelter Einsatz“ auf die Chip-Änderung eines Schritts an (siehe `jokerZusatz`).
+ * `posten`: die Posten der Auflösung, die dieser Schritt zeigt.
  */
 export function verdopple(
   chips: ChipAenderung | undefined,
   doppelt: ReadonlySet<SpielerId>,
+  posten?: PostenListe | null,
 ): ChipAenderung | undefined {
   if (!chips || doppelt.size === 0) return chips;
   return Object.fromEntries(
     Object.entries(chips).map(([id, delta]) => [
       id,
-      doppelt.has(id) && delta > 0 ? delta * 2 : delta,
+      doppelt.has(id) ? delta + jokerZusatz(delta, posten?.[id]) : delta,
     ]),
   );
 }

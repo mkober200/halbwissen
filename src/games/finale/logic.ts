@@ -62,8 +62,9 @@ function aufdecken(z: FinaleZustand, kontext: AktionsKontext): Schrittergebnis<F
   );
   const aufdeckung = reihenfolge.map((id): Aufdeckung => {
     const option = z.antworten[id] ?? null;
-    // Ohne Antwort zählt der Einsatz als 0 (SPEC 4.7).
-    const einsatz = option === null ? 0 : (z.einsaetze[id] ?? 0);
+    // Ohne Antwort ist der Einsatz weg wie bei einer falschen Antwort, sonst könnte man ihn durch
+    // Abwarten retten (DECISIONS.md „Finale: keine Antwort zählt wie falsch“).
+    const einsatz = z.einsaetze[id] ?? 0;
     const richtig = frage !== null && option === frage.richtig;
     const aenderung = einsatz === 0 ? 0 : richtig ? einsatz : -einsatz;
     if (aenderung !== 0) chips[id] = aenderung;

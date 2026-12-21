@@ -417,14 +417,18 @@ function nachRundenschritt(
   runde: LaufendeRunde,
   roh: ChipAenderung | undefined,
 ): PartieZustand {
-  // Doppelter Einsatz: Gewinne und Verluste dieser Runde zählen doppelt (SPEC 8).
+  // Doppelter Einsatz: jeder Gewinn zählt doppelt, Verluste einfach (SPEC 8, DECISIONS.md
+  // „Doppelter Einsatz: jeder Gewinn doppelt“). Was ein Gewinn ist, sagen die Posten der Auflösung.
   const doppelt = doppelterEinsatz(z.joker);
-  const chips = verdopple(roh, doppelt);
+  const posten =
+    roh && doppelt.size > 0 ? (rundenlogik(runde.id).posten?.(runde.zustand) ?? null) : null;
+  const chips = verdopple(roh, doppelt, posten);
   let statistik = z.statistik;
-  if (roh && doppelt.size > 0) {
+  if (roh && chips && doppelt.size > 0) {
     const extra: Record<SpielerId, Record<string, number>> = {};
     for (const id of doppelt) {
-      if (roh[id]) extra[id] = { jokerGewinn: roh[id] };
+      const zusatz = (chips[id] ?? 0) - (roh[id] ?? 0);
+      if (roh[id] && zusatz !== 0) extra[id] = { jokerGewinn: zusatz };
     }
     statistik = fuegeStatistikHinzu(statistik, extra);
   }

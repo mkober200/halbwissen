@@ -46,7 +46,7 @@ export type IchTrauZustand = {
   /** Pruefen: welche Eingabe gerade beurteilt wird. */
   pruefen: number | null;
   geschafft: boolean | null;
-  /** Bonus des Bieters bisher (gedeckelt pro Auftritt). */
+  /** Bonus des Bieters bisher (nur zur Übersicht; eine Obergrenze pro Auftritt gibt es nicht mehr). */
   bonus: Record<SpielerId, number>;
   verlauf: ChipAenderung[];
 };
@@ -173,13 +173,9 @@ function chipsDerAufloesung(z: IchTrauZustand, geschafft: boolean): Record<Spiel
     .map(([id, w]) => ({ spieler: id, einsatz: w!.einsatz, richtig: w!.schafft === geschafft }));
   const chips = werteWetten(eintraege);
   if (!wer || !z.teilnehmer.includes(wer)) return chips;
-  return addiere(chips, { [wer]: gedeckelt(z, wer, bieterChips(z.gebot!.zahl, geschafft)) });
-}
-
-/** Bonus des Bieters nach dem Deckel pro Auftritt (Verluste werden nicht gedeckelt). */
-function gedeckelt(z: IchTrauZustand, wer: SpielerId, roh: number): number {
-  if (roh <= 0) return roh;
-  return Math.max(0, Math.min(roh, ICH_TRAU.maxProAuftritt - (z.bonus[wer] ?? 0)));
+  // Höchstens +200 pro Thema (`bieterChips`), aber keine Obergrenze pro Auftritt (DECISIONS.md
+  // „Keine versteckten Obergrenzen mehr“).
+  return addiere(chips, { [wer]: bieterChips(z.gebot!.zahl, geschafft) });
 }
 
 function aufloesen(z: IchTrauZustand, geschafft: boolean): Schrittergebnis<IchTrauZustand> {
@@ -500,11 +496,7 @@ export const ichTrauMirDasZu: Minispiel<IchTrauZustand, IchTrauAktion, Thema> = 
         betrag: roh,
         anzahl: z.gebot.zahl,
       };
-      const chips = z.verlauf[z.verlauf.length - 1]?.[wer] ?? 0;
-      liste[wer] =
-        chips < roh
-          ? [posten, { art: 'hoechstens', betrag: chips - roh, anzahl: ICH_TRAU.maxProAuftritt }]
-          : [posten];
+      liste[wer] = [posten];
     }
     return liste;
   },

@@ -62,7 +62,7 @@ describe('Finale „Alles auf eine Karte“ (SPEC 7)', () => {
     expect(finale.reduce(z, setze('s1', 300), k).ok).toBe(true);
   });
 
-  it('wertet ohne Antwort den Einsatz als 0 (SPEC 4.7)', () => {
+  it('ohne Einsatz gilt 0; wer gesetzt hat und nicht antwortet, verliert den Einsatz', () => {
     const { chips, zustand } = spieleRunde(finale, start(), spieler, [
       { typ: 'weiter' },
       setze('s1', 300),
@@ -72,8 +72,13 @@ describe('Finale „Alles auf eine Karte“ (SPEC 7)', () => {
       setze('s3', 600),
       antworte('s3', 2),
     ]);
-    expect(chips).toEqual({ s3: 600 });
+    expect(chips).toEqual({ s1: -300, s3: 600 });
     expect(zustand.aufdeckung.find((a) => a.spieler === 's1')).toMatchObject({
+      einsatz: 300,
+      option: null,
+      aenderung: -300,
+    });
+    expect(zustand.aufdeckung.find((a) => a.spieler === 's2')).toMatchObject({
       einsatz: 0,
       aenderung: 0,
     });

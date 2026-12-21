@@ -4,7 +4,7 @@ import { Children, type ReactNode, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { jokerTimer } from '@/engine/joker';
+import { jokerTimer, jokerZusatz } from '@/engine/joker';
 import { type BasisAktion, LOBBY_BEREIT_MS } from '@/engine/minispiel';
 import type { Spieler, SpielerId } from '@/engine/typen';
 import { Avatar } from '@/ui/Avatar';
@@ -32,6 +32,7 @@ import { Weitergabe } from '@/ui/Weitergabe';
 import { formatiereZahl } from '@/ui/zahlen';
 import { useSchriftFaktor } from '@/ui/zugang';
 import { useJokerWirkung } from './JokerKontext';
+import { usePosten } from './PostenKontext';
 import { useLobbyZug } from './LobbyZugKontext';
 import { useWartenAuf } from './WeiterKontext';
 import { useAbgabeVorFristende, useZeitende, ZeitendeKontext } from './Zeitende';
@@ -225,10 +226,13 @@ export function ChipDelta({
   const { t } = useTranslation();
   const { farben } = useTheme();
   const { doppelt } = useJokerWirkung();
-  // Nur Gewinne zählen doppelt, Verluste einfach (DECISIONS.md „Doppelter Einsatz: Gewinn
-  // doppelt, Verlust einfach“), genau wie `verdopple` in der Engine.
-  const verdoppelt = spieler !== undefined && doppelt.has(spieler) && roh > 0;
-  const betrag = verdoppelt ? roh * 2 : roh;
+  const wissen = usePosten();
+  // Jeder Gewinn zählt doppelt, Verluste einfach (DECISIONS.md „Doppelter Einsatz: jeder Gewinn
+  // doppelt“), genau wie `verdopple` in der Engine; was ein Gewinn ist, sagen die Posten.
+  const zusatz =
+    spieler !== undefined && doppelt.has(spieler) ? jokerZusatz(roh, wissen?.posten[spieler]) : 0;
+  const verdoppelt = zusatz > 0;
+  const betrag = roh + zusatz;
   if (betrag === 0) {
     return (
       <View style={[styles.delta, { backgroundColor: farben.linien }]}>

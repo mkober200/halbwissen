@@ -9,6 +9,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal, StyleSheet, View } from 'react-native';
 
+import { jokerZusatz } from '@/engine/joker';
 import { type Posten, postenSumme } from '@/engine/posten';
 import type { Avatar as AvatarTyp, SpielerId } from '@/engine/typen';
 import { Avatar } from '@/ui/Avatar';
@@ -57,8 +58,8 @@ export function postenText(
 
 /**
  * Die Posten, die das Fenster zeigt: nur, wenn sie genau die Chips der Zeile ergeben (sonst
- * passt etwas nicht zusammen, dann lieber nur die Summe). Mit „Doppelter Einsatz“ kommt der
- * Gewinn ein zweites Mal dazu; Verluste zählen einfach, wie in der Engine.
+ * passt etwas nicht zusammen, dann lieber nur die Summe). Mit „Doppelter Einsatz“ kommt jeder
+ * Gewinn ein zweites Mal dazu; Verluste zählen einfach, wie in der Engine (`jokerZusatz`).
  */
 export function sichtbarePosten(
   posten: readonly Posten[] | undefined,
@@ -66,7 +67,7 @@ export function sichtbarePosten(
   doppelt: boolean,
 ): { posten: readonly Posten[]; doppelt: number } | null {
   if (!posten || posten.length === 0 || postenSumme(posten) !== roh) return null;
-  return { posten, doppelt: doppelt && roh > 0 ? roh : 0 };
+  return { posten, doppelt: doppelt ? jokerZusatz(roh, posten) : 0 };
 }
 
 /**

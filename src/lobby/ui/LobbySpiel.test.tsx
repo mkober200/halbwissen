@@ -70,6 +70,7 @@ import { WundertueteRunde } from '@/games/wundertuete/ui/WundertueteRunde';
 import type { RundenProps } from '@/partie/ui/gemeinsam';
 import { LobbyZugKontext } from '@/partie/ui/LobbyZugKontext';
 import { WeiterKontext } from '@/partie/ui/WeiterKontext';
+import { ZeitendeKontext } from '@/partie/ui/Zeitende';
 
 import { DerTopfWartet } from './spiele/DerTopfWartet';
 import { EinerMeinungWartet } from './spiele/EinerMeinungWartet';
@@ -328,6 +329,42 @@ describe('Emoji-Rätsel auf dem eigenen Handy', () => {
     });
     // Das Feld ist wieder leer, damit man sofort weitertippen kann.
     expect(screen.getByTestId('em-feld').props.value).toBe('');
+  });
+
+  it('gibt bei Zeitende ab, was schon eingetippt ist', async () => {
+    const lokal = emojiRaetsel.lokal!(start(), 'b');
+    let abgabe: (() => boolean) | null = null;
+    const anmeldung = {
+      anmelden: (a: () => boolean) => {
+        abgabe = a;
+        return () => undefined;
+      },
+    };
+    const senden = jest.fn();
+    await render(
+      <ZeitendeKontext.Provider value={anmeldung}>
+        <LobbyZugKontext.Provider
+          value={{ ich: 'b', frist: null, istHost: false, pausiert: false }}
+        >
+          <EmojiRaetselRunde zustand={lokal} spieler={SPIELER} pausiert={false} senden={senden} />
+        </LobbyZugKontext.Provider>
+      </ZeitendeKontext.Provider>,
+    );
+    // Leeres Feld: nichts abzugeben.
+    expect(abgabe!()).toBe(false);
+    await vor(19_000);
+    await fireEvent.changeText(screen.getByTestId('em-feld'), 'Titanic');
+    let ergebnis = false;
+    await act(async () => {
+      ergebnis = abgabe!();
+    });
+    expect(ergebnis).toBe(true);
+    expect(senden).toHaveBeenCalledWith({
+      typ: 'tipp',
+      spieler: 'b',
+      text: 'Titanic',
+      zeitMs: 19_000,
+    });
   });
 
   it('sagt, wenn die Antwort nicht passt, und lässt weiter raten', async () => {

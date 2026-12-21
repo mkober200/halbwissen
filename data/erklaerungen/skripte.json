@@ -138,7 +138,7 @@
         },
         {
           "bild": "3-frage.jpg",
-          "text": "Dann beantwortest du geheim drei Fragen dazu, mit jeweils vier Antworten zur Wahl."
+          "text": "Dann beantwortest du geheim drei Fragen dazu, mit jeweils vier Antworten zur Wahl. Spielt ihr ab sechs Leuten an einem Handy, sind es zwei Fragen."
         },
         {
           "bild": "4-aufloesung.jpg",
@@ -310,11 +310,11 @@
         },
         {
           "bild": "3-liegen.jpg",
-          "text": "Liegt es richtig, bleibt es liegen, und dein Zeitstrahl wächst. Liegt es falsch, fliegt es raus. Hat jemand sechs Ereignisse, ist nach dieser Runde Schluss."
+          "text": "Liegt es richtig, bleibt es liegen, und dein Zeitstrahl wächst. Liegt es falsch, fliegt es raus. Hat jemand sechs Ereignisse, ist nach dieser Runde Schluss. Sonst endet das Spiel nach fünf Zügen pro Spieler, ab sieben Spielern nach drei, und in der Lobby nach sieben Ereignissen."
         },
         {
           "bild": "4-chips.jpg",
-          "text": "Wer die meisten Ereignisse liegen hat, bekommt 300 Chips. Deine Wette gilt doppelt oder nichts."
+          "text": "Wer die meisten Ereignisse richtig gelegt hat, bekommt 300 Chips. Hat niemand eins richtig gelegt, bekommt keiner etwas. Deine Wette gilt doppelt oder nichts."
         }
       ]
     },
@@ -510,7 +510,7 @@
         },
         {
           "bild": "2-bieten.jpg",
-          "text": "Reihum bietet jeder, wie viele Antworten er in 90 Sekunden eintippen kann, oder steigt aus. Die anderen wetten dann, ob der Höchstbietende es schafft."
+          "text": "Reihum bietet jeder, wie viele Antworten er in 90 Sekunden eintippen kann. Der Erste muss bieten, danach darf man aussteigen. Die anderen wetten dann, ob der Höchstbietende es schafft."
         },
         {
           "bild": "3-liefern.jpg",
@@ -594,7 +594,7 @@
         },
         {
           "bild": "6-chips.jpg",
-          "text": "Richtig verdoppelt deinen Einsatz, falsch heißt: Einsatz weg. Danach steht fest, wer gewinnt."
+          "text": "Richtig verdoppelt deinen Einsatz. Falsch oder gar keine Antwort heißt: Einsatz weg. Danach steht fest, wer gewinnt."
         }
       ]
     }

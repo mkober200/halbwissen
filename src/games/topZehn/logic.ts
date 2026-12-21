@@ -3,8 +3,8 @@
  * wird angesagt. Reihum tippt der Spieler am Zug einen Eintrag ein (15 s) oder passt. Treffer
  * erscheinen auf ihrem Platz, der Spieler bleibt drin. Falsch, schon genannt, „Passen“ oder Zeit
  * abgelaufen: Er ist raus. Ist eine Eingabe nur fast richtig, entscheidet die Runde („Zählt das?“).
- * Ende, wenn alle raus sind oder alle 10 gefunden sind. Platz 1–3 +20, 4–6 +40, 7–8 +60,
- * 9–10 +80, höchstens 300 pro Spieler.
+ * Ende, wenn alle raus sind oder alle 10 gefunden sind. Chips pro Treffer nach Platz
+ * (`TOP_ZEHN.proRang`), ohne Obergrenze.
  *
  * Lobby (DECISIONS.md „Top-10-Liste in der Lobby“): Wer dran ist, tippt auf dem eigenen Handy,
  * alle sehen die Liste live. Bei „Zählt das?“ stimmen die anderen mit Daumen ab: Mehrheit
@@ -17,7 +17,7 @@ import {
   type Schritt,
   type Schrittergebnis,
 } from '../../engine/minispiel';
-import { gedeckelterPosten, type PostenListe } from '../../engine/posten';
+import type { PostenListe } from '../../engine/posten';
 import { TOP_ZEHN } from '../../engine/scoring';
 import { korrekturGrenzen, levenshtein, normalisiere } from '../../content/antwort';
 import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
@@ -99,21 +99,18 @@ export function ordneZu(eingabe: string, liste: Liste): { rang: number; sicher: 
 }
 
 function aufloesen(z: TopZehnZustand): Schrittergebnis<TopZehnZustand> {
+  // Keine Obergrenze (DECISIONS.md „Keine versteckten Obergrenzen mehr“).
   const chips: Record<SpielerId, number> = {};
-  const roh: Record<SpielerId, { anzahl: number; betrag: number }> = {};
+  const anzahl: Record<SpielerId, number> = {};
   for (const [rang, id] of Object.entries(z.gefunden)) {
     if (!z.teilnehmer.includes(id)) continue;
-    chips[id] = Math.min(TOP_ZEHN.max, (chips[id] ?? 0) + chipsFuerRang(Number(rang)));
-    const bisher = roh[id] ?? { anzahl: 0, betrag: 0 };
-    roh[id] = { anzahl: bisher.anzahl + 1, betrag: bisher.betrag + chipsFuerRang(Number(rang)) };
+    chips[id] = (chips[id] ?? 0) + chipsFuerRang(Number(rang));
+    anzahl[id] = (anzahl[id] ?? 0) + 1;
   }
-  const posten = Object.fromEntries(
-    Object.entries(roh)
-      .filter(([, r]) => r.betrag > 0)
-      .map(([id, r]) => [
-        id,
-        gedeckelterPosten({ art: 'gefunden', betrag: r.betrag, anzahl: r.anzahl }, TOP_ZEHN.max),
-      ]),
+  const posten: PostenListe = Object.fromEntries(
+    Object.entries(chips)
+      .filter(([, betrag]) => betrag > 0)
+      .map(([id, betrag]) => [id, [{ art: 'gefunden', betrag, anzahl: anzahl[id] ?? 0 }]]),
   );
   return {
     zustand: {

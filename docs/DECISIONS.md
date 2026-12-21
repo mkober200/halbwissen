@@ -2485,3 +2485,53 @@ Format pro Eintrag:
 - **Betrifft:** SPEC 10.1 (Spielkarte), Lobby und Ein Handy; Ergänzung zu „Erklärvideos zu den Spielen“ (Knopf „Erklärung ansehen“)
 - **Entscheidung:** Die Spielkarte misst, ob alles über dem festen Fuß (Joker-Zeile, Hauptknopf, „x von y bereit“) Platz hat. Wenn nicht, wird sie Stufe um Stufe knapper, bis „So gibt’s Chips“ ganz zu sehen ist: 1. engere Abstände und kleinerer Name, 2. Spielsymbol neben statt über dem Namen, 3. Prinzip und Schritte in kleinerer Schrift, 4. auch der Chips-Satz in Mindestgröße (15 pt). Sie wird nie wieder größer, damit nichts springt. Reicht selbst die letzte Stufe nicht (sehr kleines iPhone in der Lobby bei langen Kartentexten), scrollt der Inhalt über dem Fuß, und die Scrollleiste blinkt kurz auf.
 - **Begründung:** Lars’ Foto (21.12., Lobby, Merk dir das, 6 Spieler, großes iPhone): Seit dem Knopf „Erklärung ansehen“ verdeckte der Fuß den Kasten „So gibt’s Chips“ zur Hälfte. Große iPhones galten bisher nicht als „eng“. Lars mag kein Scrollen in Spielbildschirmen. Web-Vorschau mit allen 26 Karten: Auf großen und normalen iPhones passt jetzt jede Karte samt Lobby-Fuß ohne Scrollen.
+
+## 2026-12-21 · Keine versteckten Obergrenzen mehr
+
+- **Betrifft:** Top-10-Liste, Erfundene Wahrheit, Ich trau mir das zu; `src/engine/scoring.ts`
+- **Entscheidung:** Die drei Obergrenzen, die auf keiner Spielkarte standen, fallen weg: Top-10-Liste zahlt jeden Treffer (vorher höchstens 300 pro Spieler), Erfundene Wahrheit zahlt dem Erfinder jeden Reingefallenen (vorher höchstens 300 pro Auftritt), Ich trau mir das zu zahlt pro Thema bis +200 wie auf der Karte, ohne zusätzliche Grenze pro Auftritt (vorher 300). Grenzen, die auf der Karte stehen (Glaubst du mir? 500, Kennst du mich? 300, Ich trau +200 pro Thema), bleiben.
+- **Begründung:** Lars' Wahl am 21.12.2026 („Beheben, Grenzen streichen“) nach der Prüfung aller Spiele, wie vorher bei Einer Meinung: Was die Karte nicht nennt, soll auch nicht gelten.
+
+## 2026-12-21 · Zeitstrahl: nur richtig gelegte Ereignisse zählen
+
+- **Betrifft:** Zeitstrahl (Ein Handy und Lobby)
+- **Entscheidung:** Für Platz 1 zählen nur Ereignisse, die man selbst richtig gelegt hat, das Start-Ereignis zählt nicht mit. Hat niemand ein Ereignis richtig gelegt, gibt es keinen Sieger, keine +300, und alle Wetten sind verloren. Die Spielkarte nennt jetzt auch das Ende nach Zügen (am einen Handy 5 Züge pro Spieler, ab 7 Spielern 3).
+  - Spielkarte „Zeitstrahl“:
+    - Prinzip: Leg Ereignisse an die richtige Stelle in der Zeit.
+    - 1. Chips auf den setzen, der am Ende die meisten Ereignisse liegen hat. 2. Du bekommst ein Ereignis ohne Jahr und tippst die Lücke, wo es hingehört. 3. Richtig bleibt liegen, falsch fliegt raus. Hat jemand 6, ist nach dieser Runde Schluss, sonst nach 5 Zügen pro Spieler (ab 7 Spielern 3).
+    - Chips: Die meisten richtig gelegten Ereignisse +300. Wetten: richtig doppelt, falsch weg.
+- **Begründung:** Lars' Wahl am 21.12.2026 („Beheben, Grenzen streichen“). Vorher teilten sich alle die 300 Chips, wenn niemand etwas richtig gelegt hatte (4 Spieler je +75), und jede Wette kam zurück.
+
+## 2026-12-21 · Finale: keine Antwort zählt wie falsch
+
+- **Betrifft:** Finale (SPEC 7, SPEC 4.7)
+- **Entscheidung:** Wer gesetzt hat und bis zum Zeitende nicht antwortet, verliert seinen Einsatz wie bei einer falschen Antwort. Wer 0 setzt, verliert nichts.
+  - Spielkarte „Alles auf eine Karte“:
+    - Prinzip: Setz so viel du willst auf eine letzte Frage.
+    - 1. Das Thema der Frage erscheint. 2. Geheim beliebig viele Chips setzen. 3. Frage beantworten.
+    - Chips: Richtig: Einsatz verdoppelt. Falsch oder keine Antwort: Einsatz weg.
+- **Begründung:** Lars' Wahl am 21.12.2026 („Beheben, Grenzen streichen“). Vorher galt der Einsatz bei abgelaufener Zeit als 0: Man konnte viel setzen, die Frage ansehen und bei Unsicherheit die Zeit ablaufen lassen, ohne etwas zu verlieren.
+
+## 2026-12-21 · Doppelter Einsatz: jeder Gewinn doppelt, jeder Verlust einfach
+
+- **Betrifft:** Joker „Doppelter Einsatz“ (SPEC 8), alle Spiele
+- **Entscheidung:** Der Joker verdoppelt jeden einzelnen Gewinn der Runde (Bonus, Platz, gewonnene Wette, Anteil), Verluste zählen einfach, auch wenn beides in derselben Auflösung passiert. Beispiel Schätz & Wette: Bonus +150 und verlorene Wette −100 ergibt +200 (vorher wurde erst verrechnet: +50, verdoppelt +100). Beispiel Der Topf: 300 eingezahlt, 200 Anteil bekommen ergibt +100 (vorher −100). Gleiche Rechnung in der Auflösung und im „!“-Fenster.
+- **Begründung:** Lars' Wahl am 21.12.2026 („Beheben, Grenzen streichen“): so, wie es in der Anleitung und auf der Joker-Karte steht („Gewinne doppelt, Verluste nur einfach“). Bekannte Folge: Bei der Wundertüte zählt der Inhalt doppelt, das Gebot einfach; der Joker lohnt sich dort besonders.
+
+## 2026-12-21 · Kleinigkeiten aus der Prüfung aller Spiele
+
+- **Betrifft:** Schätz & Wette, Emoji-Rätsel (Lobby), Fachgebiet, Ich trau mir das zu
+- **Entscheidung:**
+  - Schätz & Wette: Verlässt ein Spieler die Partie, bekommt zurück, wer auf ihn gesetzt hat (wie in den anderen Spielen).
+  - Emoji-Rätsel in der Lobby: Was beim Zeitende im Feld steht, wird noch abgegeben (wie in den anderen Spielen, DECISIONS „Timer: genug Zeit und Eingetipptes zählt“).
+  - Fachgebiet: Die Karte nennt, dass es am einen Handy ab 6 Spielern 2 Fragen sind.
+  - Ich trau mir das zu: Die Karte sagt, dass der Erste bieten muss.
+  - Spielkarte „Fachgebiet“:
+    - Prinzip: Wer kennt sich mit dem Thema am besten aus?
+    - 1. Thema lesen, Chips auf den setzen, der am meisten weiß. 2. Geheim 3 Fragen zum Thema beantworten (am einen Handy ab 6 Spielern 2), je 4 Antworten zur Wahl. 3. Wer am meisten richtig hat, liegt vorn. Gleichstand teilt die Chips.
+    - Chips: Pro richtiger Antwort +50, der Beste +100. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Ich trau mir das zu“:
+    - Prinzip: Biete, wie viele du schaffst, und dann liefere.
+    - 1. Ein Thema erscheint, zum Beispiel Automarken. Reihum bietet jeder, wie viele Antworten er in 90 Sekunden eintippt. Der Erste muss bieten, danach darf man aussteigen. 2. Die anderen wetten, ob der Höchstbietende es schafft. 3. Er tippt los. Kennt die App eine Antwort nicht, entscheidet ihr: Zählt das?
+    - Chips: Geschafft: +20 pro gebotener Antwort, höchstens +200. Verfehlt: −10 pro gebotener Antwort. Wetten: doppelt oder nichts.
+- **Begründung:** Lars' Wahl am 21.12.2026 („Beheben, Grenzen streichen“): alle Funde der Prüfung beheben, Karten und Erklärungen anpassen.

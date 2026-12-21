@@ -228,7 +228,7 @@
       "name": "Fachgebiet",
       "prinzip": "Wer kennt sich mit dem Thema am besten aus?",
       "schritt1": "Thema lesen, Chips auf den setzen, der am meisten weiß.",
-      "schritt2": "Geheim 3 Fragen zum Thema beantworten, je 4 Antworten zur Wahl.",
+      "schritt2": "Geheim 3 Fragen zum Thema beantworten (am einen Handy ab 6 Spielern 2), je 4 Antworten zur Wahl.",
       "schritt3": "Wer am meisten richtig hat, liegt vorn. Gleichstand teilt die Chips.",
       "chips": "Pro richtiger Antwort +50, der Beste +100. Wetten: richtig doppelt, falsch weg."
     },
@@ -306,8 +306,8 @@
       "prinzip": "Leg Ereignisse an die richtige Stelle in der Zeit.",
       "schritt1": "Chips auf den setzen, der am Ende die meisten Ereignisse liegen hat.",
       "schritt2": "Du bekommst ein Ereignis ohne Jahr und tippst die Lücke, wo es hingehört.",
-      "schritt3": "Richtig bleibt liegen, falsch fliegt raus. Hat jemand 6, ist nach dieser Runde Schluss.",
-      "chips": "Die meisten Ereignisse +300. Wetten: richtig doppelt, falsch weg.",
+      "schritt3": "Richtig bleibt liegen, falsch fliegt raus. Hat jemand 6, ist nach dieser Runde Schluss, sonst nach 5 Zügen pro Spieler (ab 7 Spielern 3).",
+      "chips": "Die meisten richtig gelegten Ereignisse +300. Wetten: richtig doppelt, falsch weg.",
       "lobby": {
         "schritt2": "Alle bekommen dasselbe Ereignis ohne Jahr und tippen auf dem eigenen Handy die Lücke, wo es hingehört.",
         "schritt3": "Richtig bleibt liegen, falsch fliegt raus. Hat jemand 6 oder sind 7 Ereignisse gespielt, ist Schluss."
@@ -327,7 +327,7 @@
       "schritt1": "Das Thema der Frage erscheint.",
       "schritt2": "Geheim beliebig viele Chips setzen.",
       "schritt3": "Frage beantworten.",
-      "chips": "Richtig: Einsatz verdoppelt. Falsch: Einsatz weg."
+      "chips": "Richtig: Einsatz verdoppelt. Falsch oder keine Antwort: Einsatz weg."
     },
     "summen": {
       "name": "Summen",
@@ -425,7 +425,7 @@
     "ichTrauMirDasZu": {
       "name": "Ich trau mir das zu",
       "prinzip": "Biete, wie viele du schaffst, und dann liefere.",
-      "schritt1": "Ein Thema erscheint, zum Beispiel Automarken. Reihum bietet jeder, wie viele Antworten er in 90 Sekunden eintippt, oder steigt aus.",
+      "schritt1": "Ein Thema erscheint, zum Beispiel Automarken. Reihum bietet jeder, wie viele Antworten er in 90 Sekunden eintippt. Der Erste muss bieten, danach darf man aussteigen.",
       "schritt2": "Die anderen wetten, ob der Höchstbietende es schafft.",
       "schritt3": "Er tippt los. Kennt die App eine Antwort nicht, entscheidet ihr: Zählt das?",
       "chips": "Geschafft: +20 pro gebotener Antwort, höchstens +200. Verfehlt: −10 pro gebotener Antwort. Wetten: doppelt oder nichts.",
@@ -647,7 +647,7 @@
     "finale": {
       "titel": "Finale: Alles auf eine Karte",
       "p1": "Die letzte Runde. Setz geheim so viele Chips, wie du willst, auf eine letzte Frage.",
-      "p2": "Richtig: Einsatz verdoppelt. Falsch: Einsatz weg."
+      "p2": "Richtig: Einsatz verdoppelt. Falsch oder keine Antwort: Einsatz weg."
     },
     "zeitrennen": {
       "titel": "Merk dir das und Buchstabensalat",
@@ -1117,7 +1117,7 @@
     "liegen": "{{anzahl}} von {{ziel}} liegen",
     "vChr": "{{jahr}} v. Chr.",
     "meiste": "Die meisten Ereignisse: {{namen}}",
-    "niemand": "Niemand hat etwas gelegt.",
+    "niemand": "Niemand hat ein Ereignis richtig gelegt.",
     "anzahl": "{{anzahl}} Ereignisse",
     "nichtGespielt": "nicht gespielt"
   },
