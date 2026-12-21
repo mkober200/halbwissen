@@ -1,0 +1,216 @@
+import type { BasisAktion } from '../../engine/minispiel';
+import { FUENF_HINWEISE } from '../../engine/scoring';
+import { kontext, ok, spielerListe } from '../../engine/testhilfen';
+import type { Modus } from '../../engine/typen';
+import { Zufall } from '../../engine/zufall';
+import type { Raetsel } from './inhalt';
+import {
+  ansicht,
+  chipsFuerVersuch,
+  fuenfHinweise,
+  type FuenfHinweiseAktion,
+  type FuenfHinweiseZustand,
+  istLoesung,
+} from './logic';
+
+type Aktion = FuenfHinweiseAktion | BasisAktion;
+const goethe: Raetsel = {
+  id: 'fh-000001',
+  art: 'person',
+  loesung: 'Johann Wolfgang von Goethe',
+  aliase: ['Goethe'],
+  hinweise: [
+    'Hinweis A eins',
+    'Hinweis B zwei',
+    'Hinweis C drei',
+    'Hinweis D vier',
+    'Hinweis E fünf',
+  ],
+};
+const paris: Raetsel = {
+  id: 'fh-000002',
+  art: 'ort',
+  loesung: 'Paris',
+  aliase: [],
+  hinweise: ['Ort A eins', 'Ort B zwei', 'Ort C drei', 'Ort D vier', 'Ort E fünf'],
+};
+const leute = spielerListe(4);
+const ids = leute.map((s) => s.id);
+const [a, b, c, d] = ids as [string, string, string, string];
+const neu = (modus: Modus = 'einHandy') =>
+  fuenfHinweise.start({ spieler: leute, modus }, [goethe, paris], new Zufall(1));
+const k = kontext(leute);
+const versuch = (z: FuenfHinweiseZustand, x: Aktion) => fuenfHinweise.reduce(z, x, k);
+const tu = (z: FuenfHinweiseZustand, x: Aktion) => ok(versuch(z, x));
+/** Ein Handy: Stopp rufen und eintippen. */
+const rate = (z: FuenfHinweiseZustand, spieler: string, text: string) =>
+  tu(tu(z, { typ: 'stopp', spieler }).zustand, { typ: 'raten', spieler, text });
+
+describe('Fünf Hinweise: Lösung erkennen', () => {
+  it('nimmt Lösung, Alias, Groß/klein und einen Tippfehler', () => {
+    expect(istLoesung('Goethe', goethe)).toBe(true);
+    expect(istLoesung('goethe', goethe)).toBe(true);
+    expect(istLoesung('Göthe', goethe)).toBe(true);
+    expect(istLoesung('johann wolfgang von goethe', goethe)).toBe(true);
+    expect(istLoesung('Paris', paris)).toBe(true);
+  });
+
+  it('lehnt anderes und Leeres ab', () => {
+    expect(istLoesung('Schiller', goethe)).toBe(false);
+    expect(istLoesung('', goethe)).toBe(false);
+    expect(istLoesung('Rom', paris)).toBe(false);
+  });
+
+  it('Chips: je früher, desto mehr; falsch kostet 20', () => {
+    expect(
+      [0, 1, 2, 3, 4].map((h) => chipsFuerVersuch({ text: 'x', hinweis: h, richtig: true })),
+    ).toEqual([100, 80, 60, 40, 20]);
+    expect(chipsFuerVersuch({ text: 'x', hinweis: 0, richtig: false })).toBe(-20);
+  });
+});
+
+describe('Fünf Hinweise am einen Handy', () => {
+  it('startet mit dem ersten Hinweis und 10 s Uhr, ohne die Lösung zu zeigen', () => {
+    const z = neu();
+    const s = fuenfHinweise.schritt(z);
+    expect(s.timerMs).toBe(FUENF_HINWEISE.hinweisMs);
+    expect(s.offen).toEqual([]);
+    const o = ansicht(z);
+    expect(o.hinweise).toEqual(['Hinweis A eins']);
+    expect(o.loesung).toBeNull();
+    expect(o.jetzt).toBe(100);
+    expect(JSON.stringify(o)).not.toContain('Goethe');
+  });
+
+  it('Zeit um zeigt den nächsten Hinweis, nach dem fünften kommt die Auflösung', () => {
+    let z = neu();
+    for (let i = 1; i < 5; i += 1) {
+      z = tu(z, { typ: 'zeitAbgelaufen', spieler: a }).zustand;
+      expect(ansicht(z).hinweise).toHaveLength(i + 1);
+    }
+    const r = tu(z, { typ: 'zeitAbgelaufen', spieler: a });
+    expect(r.zustand.schritt).toBe('aufloesung');
+    expect(r.chips).toEqual({});
+    expect(ansicht(r.zustand).loesung).toBe('Johann Wolfgang von Goethe');
+  });
+
+  it('„Nächster Hinweis“ geht sofort weiter', () => {
+    const z = tu(neu(), { typ: 'naechsterHinweis' }).zustand;
+    expect(z.hinweis).toBe(1);
+    expect(ansicht(z).jetzt).toBe(80);
+  });
+
+  it('Stopp: Eingabe verdeckt mit 20 s, die Hinweis-Uhr steht', () => {
+    const z = tu(neu(), { typ: 'stopp', spieler: b }).zustand;
+    expect(z.schritt).toBe('eingabe');
+    const s = fuenfHinweise.schritt(z);
+    expect(s).toMatchObject({ offen: [b], geheim: true, timerMs: FUENF_HINWEISE.eingabeMs });
+    expect(versuch(z, { typ: 'naechsterHinweis' }).ok).toBe(false);
+  });
+
+  it('richtig nach Hinweis 2 merkt +80, sichtbar nur „richtig“, nicht der Text', () => {
+    let z = tu(neu(), { typ: 'naechsterHinweis' }).zustand;
+    z = rate(z, a, 'Goethe').zustand;
+    expect(z.schritt).toBe('raten');
+    const o = ansicht(z);
+    expect(o.geraten).toEqual({ [a]: 'richtig' });
+    expect(JSON.stringify(o)).not.toContain('Goethe');
+    expect(fuenfHinweise.privat(z, a)).toEqual({ meinVersuch: 'Goethe' });
+  });
+
+  it('jeder rät nur einmal', () => {
+    const z = rate(neu(), a, 'Schiller').zustand;
+    expect(versuch(z, { typ: 'stopp', spieler: a }).ok).toBe(false);
+  });
+
+  it('haben alle geraten, wird aufgelöst: richtig nach Hinweis, falsch −20', () => {
+    let z = neu();
+    z = rate(z, a, 'Goethe').zustand; // Hinweis 1: +100
+    z = tu(z, { typ: 'naechsterHinweis' }).zustand;
+    z = tu(z, { typ: 'naechsterHinweis' }).zustand;
+    z = rate(z, b, 'goethe').zustand; // Hinweis 3: +60
+    z = rate(z, c, 'Schiller').zustand; // falsch: −20
+    const r = rate(z, d, 'Göthe'); // Hinweis 3, Tippfehler: +60
+    expect(r.zustand.schritt).toBe('aufloesung');
+    expect(r.chips).toEqual({ [a]: 100, [b]: 60, [c]: -20, [d]: 60 });
+    const o = ansicht(r.zustand);
+    expect(o.auflistung.find((x) => x.spieler === c)?.versuch?.text).toBe('Schiller');
+  });
+
+  it('„Doch nicht“ und zu langsames Eintippen: darf später noch raten', () => {
+    let z = tu(neu(), { typ: 'stopp', spieler: a }).zustand;
+    z = tu(z, { typ: 'abbrechen' }).zustand;
+    expect(z.schritt).toBe('raten');
+    z = tu(z, { typ: 'stopp', spieler: a }).zustand;
+    z = tu(z, { typ: 'zeitAbgelaufen', spieler: a }).zustand;
+    expect(z.schritt).toBe('raten');
+    expect(z.hinweis).toBe(0);
+    expect(tu(z, { typ: 'stopp', spieler: a }).zustand.schritt).toBe('eingabe');
+  });
+
+  it('leere Eingabe zählt nicht', () => {
+    const z = tu(neu(), { typ: 'stopp', spieler: a }).zustand;
+    expect(versuch(z, { typ: 'raten', spieler: a, text: '   ' }).ok).toBe(false);
+  });
+
+  it('nur wer dran ist, darf eintippen', () => {
+    const z = tu(neu(), { typ: 'stopp', spieler: a }).zustand;
+    expect(versuch(z, { typ: 'raten', spieler: b, text: 'Goethe' }).ok).toBe(false);
+  });
+
+  it('nach dem Weiter kommt Rätsel 2 frisch, danach ist Schluss', () => {
+    let z = neu();
+    for (let i = 0; i < 5; i += 1) z = tu(z, { typ: 'naechsterHinweis' }).zustand;
+    z = tu(z, { typ: 'weiter' }).zustand;
+    expect(z).toMatchObject({ index: 1, hinweis: 0, schritt: 'raten', versuche: {} });
+    expect(ansicht(z).art).toBe('ort');
+    for (let i = 0; i < 5; i += 1) z = tu(z, { typ: 'naechsterHinweis' }).zustand;
+    z = tu(z, { typ: 'weiter' }).zustand;
+    expect(fuenfHinweise.fertig(z)).toBe(true);
+  });
+
+  it('wer geht, während er eintippt: es geht weiter', () => {
+    let z = rate(neu(), a, 'Goethe').zustand;
+    z = rate(z, b, 'Goethe').zustand;
+    z = rate(z, c, 'Goethe').zustand;
+    z = tu(z, { typ: 'stopp', spieler: d }).zustand;
+    const r = fuenfHinweise.spielerEntfernt(z, d, k);
+    expect(r.zustand.schritt).toBe('aufloesung');
+    expect(r.chips).toEqual({ [a]: 100, [b]: 100, [c]: 100 });
+  });
+
+  it('zählt richtige Lösungen für die Ehrungen', () => {
+    let z = neu();
+    z = rate(z, a, 'Goethe').zustand;
+    z = rate(z, b, 'Rom').zustand;
+    z = rate(z, c, 'Goethe').zustand;
+    z = rate(z, d, 'Goethe').zustand;
+    expect(fuenfHinweise.statistik(z)).toEqual({
+      [a]: { richtigWissen: 1 },
+      [c]: { richtigWissen: 1 },
+      [d]: { richtigWissen: 1 },
+    });
+  });
+});
+
+describe('Fünf Hinweise in der Lobby', () => {
+  it('jeder tippt direkt, offen sind alle, die noch nicht geraten haben', () => {
+    let z = neu('lobby');
+    expect(fuenfHinweise.schritt(z).offen).toEqual(ids);
+    expect(versuch(z, { typ: 'stopp', spieler: a }).ok).toBe(false);
+    z = tu(z, { typ: 'raten', spieler: a, text: 'Goethe' }).zustand;
+    expect(fuenfHinweise.schritt(z).offen).toEqual([b, c, d]);
+  });
+
+  it('das eigene Handy sieht weder Lösung noch spätere Hinweise noch fremde Texte', () => {
+    let z = neu('lobby');
+    z = tu(z, { typ: 'raten', spieler: a, text: 'Goethe' }).zustand;
+    const fuerB = JSON.stringify(fuenfHinweise.lokal!(z, b));
+    expect(fuerB).not.toContain('Goethe');
+    expect(fuerB).not.toContain('Hinweis B zwei');
+    expect(fuerB).not.toContain('Paris');
+    const fuerA = JSON.stringify(fuenfHinweise.lokal!(z, a));
+    expect(fuerA).toContain('"text":"Goethe"');
+    expect(fuerA).not.toContain('Wolfgang');
+  });
+});

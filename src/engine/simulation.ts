@@ -83,6 +83,20 @@ export function testInhalte(): InhaltsQuelle {
         } as MitId);
       } else if (wofuer === 'emojiRaetsel') {
         liste.push({ id, emojis: '🦁👑', loesung: 'Ein Testrätsel', art: 'film' } as MitId);
+      } else if (wofuer === 'fuenfHinweise') {
+        liste.push({
+          id,
+          art: 'ding',
+          loesung: 'Testding',
+          aliase: ['Probeding'],
+          hinweise: [
+            'Hinweis eins',
+            'Hinweis zwei',
+            'Hinweis drei',
+            'Hinweis vier',
+            'Hinweis fünf',
+          ],
+        } as MitId);
       } else if (wofuer === 'einerMeinung') {
         liste.push({
           id,

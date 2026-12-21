@@ -20,6 +20,7 @@ import { topZehn } from './topZehn/logic';
 import { exot } from './exot/logic';
 import { einerMeinung } from './einerMeinung/logic';
 import { erfundeneWahrheit } from './erfundeneWahrheit/logic';
+import { fuenfHinweise } from './fuenfHinweise/logic';
 import { umrisseFlaggen } from './umrisseFlaggen/logic';
 import { summen } from './summen/logic';
 import { zeitstrahl } from './zeitstrahl/logic';
@@ -50,6 +51,7 @@ export const MINISPIELE: Readonly<Record<SpielId, BeliebigesMinispiel>> = {
   exot,
   erfundeneWahrheit,
   einerMeinung,
+  fuenfHinweise,
 };
 
 export const SPIEL_IDS = Object.keys(MINISPIELE) as SpielId[];

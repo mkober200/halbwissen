@@ -21,6 +21,7 @@ import { summerAnzahl } from '../games/summen/logic';
 import { fragenAnzahl as werVonUnsFragen } from '../games/werVonUns/logic';
 import {
   EMOJI_RAETSEL,
+  FUENF_HINWEISE,
   MERK_DIR_DAS,
   REAKTION,
   RUNDEN,
@@ -107,6 +108,11 @@ const SCHAETZUNG: Record<SpielId, Schaetzung> = {
   // Pro Frage: alle schreiben (am einen Handy reihum), zusammenlegen (~12 s), Auflösung.
   einerMeinung: (n, m) =>
     meinungFragen(n, m) * ((m === 'einHandy' ? n * (WEITERGEBEN + 12) : 20) + 12 + 25) + AUFLOESUNG,
+  // Pro Rätsel: bis zu fünf Hinweise à 10 s, dazu Eingaben (am einen Handy verdeckt), Auflösung.
+  fuenfHinweise: (n, m) =>
+    FUENF_HINWEISE.raetsel *
+      (40 + (m === 'einHandy' ? Math.min(n, 6) * (WEITERGEBEN + 8) : 5) + 25) +
+    AUFLOESUNG,
   exot: (n, m) =>
     aufgabenAnzahl(n, m) * ((m === 'einHandy' ? n * (WEITERGEBEN + 12) : 20) + 30) + AUFLOESUNG,
 };

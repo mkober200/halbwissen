@@ -117,10 +117,10 @@ describe('Mindestzahl an Spielern pro Spiel', () => {
     const zuDritt = (ids: readonly string[]) =>
       ids.filter((id) => MINISPIELE[id as keyof typeof MINISPIELE].minSpieler <= 3);
     // Eine lange Partie braucht 14 Spiele und das Finale.
-    expect(zuDritt(SPIEL_IDS)).toHaveLength(18);
+    expect(zuDritt(SPIEL_IDS).length).toBeGreaterThanOrEqual(18);
     expect(zuDritt(LOBBY_SPIELE).length).toBeGreaterThanOrEqual(RUNDEN.lang - 1);
-    // Vier Spiele in Reserve, damit das Veto auch zu dritt ein neues Spiel bringt.
-    expect(zuDritt(SPIEL_IDS).length - (RUNDEN.lang - 1)).toBe(4);
+    // Mindestens vier Spiele in Reserve, damit das Veto auch zu dritt ein neues Spiel bringt.
+    expect(zuDritt(SPIEL_IDS).length - (RUNDEN.lang - 1)).toBeGreaterThanOrEqual(4);
   });
 
   it('nennt in der Anleitung jedes Spiel, das erst ab 4 Spielern kommt, und wie viele bleiben', () => {

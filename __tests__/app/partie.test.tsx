@@ -224,6 +224,9 @@ async function schritt(): Promise<void> {
       if (name?.startsWith('schreiben-')) return druecke('eim-nichts');
       if (name?.startsWith('zusammenlegen-')) return druecke('eim-fertig');
       return druecke('partie-weiter');
+    case 'fuenfHinweise':
+      if (name?.startsWith('raten-')) return druecke('fh-naechster');
+      return druecke('partie-weiter');
     case 'exot':
       if (name?.startsWith('schreiben-')) return druecke('ex-nichts');
       if (name?.startsWith('pruefen-')) return druecke('ex-zaehlt');
@@ -447,6 +450,7 @@ describe('Partie im Ein-Handy-Modus', () => {
       'exot',
       'erfundeneWahrheit',
       'einerMeinung',
+      'fuenfHinweise',
       'finale',
     ]);
     expect(gespielt.size).toBe(15);

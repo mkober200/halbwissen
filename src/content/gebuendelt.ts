@@ -29,6 +29,8 @@ import exot001 from '../../content/exot/paket-001.json';
 import exot002 from '../../content/exot/paket-002.json';
 import einerMeinung001 from '../../content/einerMeinung/paket-001.json';
 import einerMeinung002 from '../../content/einerMeinung/paket-002.json';
+import fuenfHinweise001 from '../../content/fuenfHinweise/paket-001.json';
+import fuenfHinweise002 from '../../content/fuenfHinweise/paket-002.json';
 import erfundeneWahrheit001 from '../../content/erfundeneWahrheit/paket-001.json';
 import umrisseFlaggen001 from '../../content/umrisseFlaggen/paket-001.json';
 import { type InhaltsSpiel, SPIEL_SCHEMAS } from './registry';
@@ -64,6 +66,8 @@ export const GEBUENDELTE_DATEIEN: Readonly<Record<string, unknown>> = {
   'erfundeneWahrheit/paket-001.json': erfundeneWahrheit001,
   'einerMeinung/paket-001.json': einerMeinung001,
   'einerMeinung/paket-002.json': einerMeinung002,
+  'fuenfHinweise/paket-001.json': fuenfHinweise001,
+  'fuenfHinweise/paket-002.json': fuenfHinweise002,
 };
 
 /**

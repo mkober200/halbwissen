@@ -1932,3 +1932,21 @@ Format pro Eintrag:
   - **Nicht enthalten:** Eine Aufteilung der Chips in einzelne Posten (zum Beispiel „Bonus +150, Wette −160“). Die Spiellogik liefert pro Spieler nur die Summe der Runde; die Aufteilung bräuchte eine Änderung in der Wertung jedes Spiels.
   - **Anleitung und Einführung:** Die Anleitung erklärt das Ausrufezeichen im Abschnitt „Chips“, die Probierrunde der Einführung unter dem Ergebnis.
 - **Begründung:** Wunsch des Nutzers vom 21.12.2026: Jeder soll nach der Runde nachvollziehen können, wie seine Chips zustande kamen, gerade weil die Zeile in zwei Spalten den Einsatz nicht mehr zeigt. Der Tipp auf die ganze Zeile statt nur auf das kleine Zeichen hält die Tippfläche über 48 pt.
+
+## 2026-12-21 · Fünf Hinweise: Ablauf und Sonderfälle
+
+- **Betrifft:** Neues Spiel (Säule Wissen), nicht in SPEC 6; Konzept aus dem Dokument „HALBWISSEN – neue Spielkonzepte“
+- **Entscheidung:**
+  - Gesucht ist eine Person, ein Ort oder ein Ding. Pro Auftritt 2 Rätsel, jedes mit 5 Hinweisen vom schweren zum leichten. Alle 10 Sekunden kommt ein Hinweis dazu; „Nächster Hinweis“ zeigt ihn sofort.
+  - Jeder rät pro Rätsel einmal. Richtig nach Hinweis 1 bis 5: +100, +80, +60, +40, +20. Falsch: −20. Wer nicht rät, bekommt nichts.
+  - Ein Handy: Wer es weiß, tippt auf seinen Namen, bekommt das Handy verdeckt (Gedrückthalten) und tippt die Lösung ein (20 Sekunden). Die Hinweis-Uhr steht so lange. „Doch nicht“ oder abgelaufene Zeit zählen nicht als Versuch.
+  - Lobby: Jeder tippt am eigenen Handy, die Hinweise laufen beim Host.
+  - Alle sehen sofort, wer richtig oder daneben lag, aber nicht, was er getippt hat. Das zeigt erst die Auflösung, ebenso die Lösung.
+  - Aufgelöst wird, wenn alle geraten haben oder nach dem fünften Hinweis.
+  - Lösungen werden wie bei Top-10 und Exot großzügig erkannt (Groß/klein, Akzente, kleine Tippfehler, Kurzformen als `aliase` im Inhalt).
+  - 200 Rätsel (80 Familie, 120 Standard), Faktencheck durch den Helfer `faktencheck` mit allen Funden eingearbeitet.
+  - Spielkarte „Fünf Hinweise“:
+    - Prinzip: Wer es zuerst weiß, kassiert am meisten.
+    - 1. Gesucht ist eine Person, ein Ort oder ein Ding. Alle 10 Sekunden kommt ein Hinweis dazu, vom schweren zum leichten. 2. Wer es weiß, tippt auf seinen Namen und gibt die Lösung verdeckt ein. Jeder rät nur einmal pro Rätsel. 3. Nach dem fünften Hinweis oder wenn alle geraten haben, kommt die Lösung.
+    - Chips: Richtig nach Hinweis 1: +100, nach 2: +80, nach 3: +60, nach 4: +40, nach 5: +20. Falsch: −20.
+- **Begründung:** Der Nutzer wollte am 21.12.2026 neue Spiele mit weniger Geschicklichkeit und hat „Fünf Hinweise“ ausgewählt („klingt spannend“) und den Bau mit „Ja, so bauen“ freigegeben. Bei 4 bis 5 Spielern bringt das Spiel etwa 60 bis 120 Chips pro Spieler, also im Normalbereich; die −20 halten wildes Raten beim ersten Hinweis in Grenzen.

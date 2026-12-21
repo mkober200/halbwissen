@@ -47,6 +47,8 @@ import type { TopZehnZustand } from '@/games/topZehn/logic';
 import { TopZehnRunde } from '@/games/topZehn/ui/TopZehnRunde';
 import type { ExotZustand } from '@/games/exot/logic';
 import type { EinerMeinungZustand } from '@/games/einerMeinung/logic';
+import type { FuenfHinweiseZustand } from '@/games/fuenfHinweise/logic';
+import { FuenfHinweiseRunde } from '@/games/fuenfHinweise/ui/FuenfHinweiseRunde';
 import { EinerMeinungRunde } from '@/games/einerMeinung/ui/EinerMeinungRunde';
 import type { ErfundeneWahrheitZustand } from '@/games/erfundeneWahrheit/logic';
 import { ErfundeneWahrheitRunde } from '@/games/erfundeneWahrheit/ui/ErfundeneWahrheitRunde';
@@ -273,6 +275,8 @@ function Inhalt({ zustand: z, weiter }: { zustand: PartieZustand; weiter: () => 
           );
         case 'einerMeinung':
           return <EinerMeinungRunde {...basis} zustand={runde.zustand as EinerMeinungZustand} />;
+        case 'fuenfHinweise':
+          return <FuenfHinweiseRunde {...basis} zustand={runde.zustand as FuenfHinweiseZustand} />;
         case 'exot':
           return <ExotRunde {...basis} zustand={runde.zustand as ExotZustand} />;
         case 'finale':

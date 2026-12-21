@@ -397,6 +397,17 @@
         "schritt2": "Geheim eine kurze Antwort auf deinem Handy schreiben (20 Sekunden).",
         "schritt3": "Gleiche Antworten werden gezählt. Was dasselbe meint, legt der Host zusammen: Ruft es ihm zu."
       }
+    },
+    "fuenfHinweise": {
+      "name": "Fünf Hinweise",
+      "prinzip": "Wer es zuerst weiß, kassiert am meisten.",
+      "schritt1": "Gesucht ist eine Person, ein Ort oder ein Ding. Alle 10 Sekunden kommt ein Hinweis dazu, vom schweren zum leichten.",
+      "schritt2": "Wer es weiß, tippt auf seinen Namen und gibt die Lösung verdeckt ein. Jeder rät nur einmal pro Rätsel.",
+      "schritt3": "Nach dem fünften Hinweis oder wenn alle geraten haben, kommt die Lösung.",
+      "chips": "Richtig nach Hinweis 1: +100, nach 2: +80, nach 3: +60, nach 4: +40, nach 5: +20. Falsch: −20.",
+      "lobby": {
+        "schritt2": "Wer es weiß, tippt die Lösung auf seinem Handy ein. Jeder rät nur einmal pro Rätsel."
+      }
     }
   },
   "avatar": {
@@ -1343,5 +1354,35 @@
     "lobbyNichts": "Du hast nichts geschrieben.",
     "lobbyHinweis": "Meinen zwei Karten dasselbe? Tipp erst die eine an, dann die andere. Die anderen rufen dir zu.",
     "lobbyHostLegt": "{{name}} legt zusammen. Ruft, was dasselbe meint!"
+  },
+  "fuenfHinweise": {
+    "oben": "Rätsel {{nummer}} von {{anzahl}} · Gesucht",
+    "art": {
+      "person": "eine Person",
+      "ort": "ein Ort",
+      "ding": "ein Ding"
+    },
+    "gesucht": {
+      "person": "Gesucht war die Person",
+      "ort": "Gesucht war der Ort",
+      "ding": "Gesucht war das Ding"
+    },
+    "jetzt": "Jetzt richtig: +{{chips}} · falsch: −{{falsch}}",
+    "werWeiss": "Wer weiß es? Tipp auf deinen Namen.",
+    "richtig": "richtig",
+    "falsch": "daneben",
+    "naechster": "Nächster Hinweis",
+    "aufloesen": "Lösung zeigen",
+    "eingabe": "Deine Lösung",
+    "raten": "Raten",
+    "dochNicht": "Doch nicht",
+    "zeileRichtig": "„{{text}}“ nach Hinweis {{hinweis}}",
+    "zeileFalsch": "„{{text}}“ – daneben",
+    "zeileNichts": "hat nicht geraten",
+    "lobby": {
+      "richtig": "Richtig! Warte auf die anderen.",
+      "falsch": "Leider daneben. Warte auf die anderen.",
+      "zuschauen": "Die anderen raten."
+    }
   }
 }

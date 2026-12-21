@@ -363,3 +363,19 @@ export const EINER_MEINUNG = {
   /** Längste Antwort. */
   maxZeichen: 30,
 } as const;
+
+/** Fünf Hinweise (DECISIONS.md „Fünf Hinweise: Ablauf und Sonderfälle“). */
+export const FUENF_HINWEISE = {
+  /** Chips für eine richtige Lösung nach Hinweis 1 bis 5. */
+  proHinweis: [100, 80, 60, 40, 20],
+  /** Falsch geraten. */
+  falsch: -20,
+  /** Rätsel pro Auftritt. */
+  raetsel: 2,
+  /** Zeit pro Hinweis. */
+  hinweisMs: 10_000,
+  /** Am einen Handy: Zeit zum Eintippen nach „Stopp“. */
+  eingabeMs: 20_000,
+  /** Längste Eingabe. */
+  maxZeichen: 40,
+} as const;
