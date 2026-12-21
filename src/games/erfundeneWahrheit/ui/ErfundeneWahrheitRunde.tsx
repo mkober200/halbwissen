@@ -14,6 +14,7 @@ import {
   WeiterKnopf,
   Zeilen,
 } from '@/partie/ui/gemeinsam';
+import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { AntwortOption } from '@/partie/ui/Rueckmeldung';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { Knopf } from '@/ui/Knopf';
@@ -36,7 +37,8 @@ const BUCHSTABEN = ['A', 'B', 'C'] as const;
 /**
  * Erfundene Wahrheit (SPEC 6.8, DECISIONS.md „Erfundene Wahrheit: Fachbegriff, eine Erfindung,
  * ein Köder“): Erst bekommt der Erfinder das Handy verdeckt, dann wählen die anderen reihum
- * verdeckt eine der drei Bedeutungen. Danach die Auflösung für alle.
+ * verdeckt eine der drei Bedeutungen. Danach die Auflösung für alle. In der Lobby schreibt der
+ * Erfinder am eigenen Handy, und die anderen wählen gleichzeitig.
  */
 export function ErfundeneWahrheitRunde(props: Props) {
   const { zustand: z, spieler, pausiert, senden } = props;
@@ -88,6 +90,7 @@ function Erfinden(props: Props & { wer: SpielerId }) {
   const { t } = useTranslation();
   const { farben, modus } = useTheme();
   const faktor = useSchriftFaktor();
+  const lobby = useLobbyZug();
   const [text, setText] = useState('');
   const [zuNahHinweis, setZuNahHinweis] = useState(false);
   const offen = ansicht(z);
@@ -136,6 +139,7 @@ function Erfinden(props: Props & { wer: SpielerId }) {
         accessibilityLabel={t('erfundeneWahrheit.eingabe')}
         autoCorrect
         autoCapitalize="sentences"
+        autoFocus={lobby !== null}
         testID="ew-eingabe"
         style={[
           styles.feld,

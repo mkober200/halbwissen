@@ -328,6 +328,8 @@ export const ERFUNDENE_WAHRHEIT = {
   /** Begriffe pro Auftritt; im Ein-Handy-Modus ab 6 Spielern weniger. */
   begriffe: 3,
   begriffeViele: 2,
+  /** In der Lobby immer so viele (DECISIONS.md „Erfundene Wahrheit in der Lobby“). */
+  begriffeLobby: 2,
   /** Zeit zum Erfinden (SPEC 4.7: Bluff-Freitext). */
   erfindenMs: 45_000,
   /** Zeit zum Wählen. */

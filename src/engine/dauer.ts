@@ -101,7 +101,7 @@ const SCHAETZUNG: Record<SpielId, Schaetzung> = {
   // Pro Begriff: einer erfindet (~30 s), die anderen wählen (am einen Handy reihum), Auflösung.
   erfundeneWahrheit: (n, m) =>
     begriffeAnzahl(n, m) *
-      (WEITERGEBEN + 30 + (m === 'einHandy' ? (n - 1) * (WEITERGEBEN + 8) : 15) + 25) +
+      (30 + (m === 'einHandy' ? WEITERGEBEN + (n - 1) * (WEITERGEBEN + 8) : 15) + 25) +
     AUFLOESUNG,
   exot: (n, m) =>
     aufgabenAnzahl(n, m) * ((m === 'einHandy' ? n * (WEITERGEBEN + 12) : 20) + 30) + AUFLOESUNG,

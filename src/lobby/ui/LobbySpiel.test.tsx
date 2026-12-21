@@ -13,6 +13,13 @@ import { ChipturmRunde } from '@/games/chipturm/ui/ChipturmRunde';
 import type { EmojiRaetsel } from '@/games/emojiRaetsel/inhalt';
 import { emojiRaetsel, type EmojiRaetselZustand } from '@/games/emojiRaetsel/logic';
 import { EmojiRaetselRunde } from '@/games/emojiRaetsel/ui/EmojiRaetselRunde';
+import type { Begriff } from '@/games/erfundeneWahrheit/inhalt';
+import {
+  ansicht as erfundenAnsicht,
+  erfundeneWahrheit,
+  type ErfundeneWahrheitZustand,
+} from '@/games/erfundeneWahrheit/logic';
+import { ErfundeneWahrheitRunde } from '@/games/erfundeneWahrheit/ui/ErfundeneWahrheitRunde';
 import type { Aufgabe } from '@/games/exot/inhalt';
 import { ansicht as exotAnsicht, exot, type ExotZustand } from '@/games/exot/logic';
 import { ExotRunde } from '@/games/exot/ui/ExotRunde';
@@ -32,6 +39,7 @@ import type { RundenProps } from '@/partie/ui/gemeinsam';
 import { LobbyZugKontext } from '@/partie/ui/LobbyZugKontext';
 
 import { EmojiWartet } from './spiele/EmojiWartet';
+import { ErfundenWartet } from './spiele/ErfundenWartet';
 import { ExotWartet } from './spiele/ExotWartet';
 import { TopZehnWartet } from './spiele/TopZehnWartet';
 import { UmrisseWartet } from './spiele/UmrisseWartet';
@@ -634,5 +642,120 @@ describe('Exot auf dem eigenen Handy', () => {
     });
     expect(screen.getAllByText('„Koala“ – hatten mehrere', { exact: false })).toHaveLength(2);
     expect(screen.getByTestId('ex-beispiele')).toHaveTextContent(/Kröte/);
+  });
+});
+
+describe('Erfundene Wahrheit auf dem eigenen Handy', () => {
+  const BEGRIFF: Begriff = {
+    id: 'ew-000001',
+    begriff: 'Petrichor',
+    antwort: 'Der Geruch von Regen auf trockener Erde',
+    aliase: ['Regengeruch'],
+    koeder: ['Das Knistern von Laub unter den Füßen', 'Der Glanz von Tau auf einem Spinnennetz'],
+    erklaerung: 'Aus dem Griechischen: Stein und Götterblut.',
+  };
+  const ERFINDUNG = 'Ein Stein, der im Dunkeln leuchtet';
+  const start = () => erfundeneWahrheit.start(START, [BEGRIFF, BEGRIFF], new Zufall(1));
+  const tu = (
+    z: ErfundeneWahrheitZustand,
+    aktion: Parameters<typeof erfundeneWahrheit.reduce>[1],
+  ) => {
+    const neu = erfundeneWahrheit.reduce(z, aktion, KONTEXT);
+    if (!neu.ok) throw new Error(neu.grund);
+    return neu.wert.zustand;
+  };
+  const erfinderVon = (z: ErfundeneWahrheitZustand) => erfundenAnsicht(z).erfinderId!;
+  const wartet = (z: ErfundeneWahrheitZustand, ich: string, zuschauer = false) =>
+    render(
+      <ErfundenWartet
+        ansicht={erfundenAnsicht(z)}
+        zustand={zuschauer ? null : erfundeneWahrheit.lokal!(z, ich)}
+        ich={ich}
+        spieler={SPIELER}
+      />,
+    );
+
+  it('lässt den Erfinder am eigenen Handy schreiben, ohne Weitergabe', async () => {
+    const z = start();
+    const e = erfinderVon(z);
+    const { senden } = await zeige(ErfundeneWahrheitRunde, erfundeneWahrheit.lokal!(z, e), e);
+    expect(screen.queryByTestId('weitergabe')).toBeNull();
+    expect(screen.getByTestId('ew-begriff')).toHaveTextContent('Petrichor');
+    expect(screen.getByTestId('ew-wahr')).toHaveTextContent(BEGRIFF.antwort);
+    // Zu nah an der Wahrheit: Das merkt schon das eigene Handy.
+    await fireEvent.changeText(screen.getByTestId('ew-eingabe'), 'Der Geruch von Regen auf Erde');
+    await fireEvent(screen.getByTestId('ew-abgeben'), 'pressIn');
+    expect(screen.getByTestId('ew-zu-nah')).toBeOnTheScreen();
+    expect(senden).not.toHaveBeenCalled();
+    await fireEvent.changeText(screen.getByTestId('ew-eingabe'), ERFINDUNG);
+    await fireEvent(screen.getByTestId('ew-abgeben'), 'pressIn');
+    expect(senden).toHaveBeenCalledWith({ typ: 'erfinden', spieler: e, text: ERFINDUNG });
+  });
+
+  it('zeigt den anderen beim Erfinden den Begriff, aber nicht die Bedeutung', async () => {
+    const z = start();
+    const e = erfinderVon(z);
+    const anderer = SPIELER.find((s) => s.id !== e)!;
+    await wartet(z, anderer.id);
+    expect(screen.getByText('Petrichor')).toBeOnTheScreen();
+    expect(screen.getByTestId('erfunden-erfindet')).toHaveTextContent(
+      `Spieler ${e.toUpperCase()} denkt sich eine falsche Bedeutung aus. Überleg schon mal, was das Wort heißen könnte.`,
+    );
+    expect(screen.queryByText(/Geruch/)).toBeNull();
+  });
+
+  it('lässt alle anderen gleichzeitig wählen und zeigt danach nur die eigene Wahl', async () => {
+    let z = start();
+    const e = erfinderVon(z);
+    const [a, b] = SPIELER.map((s) => s.id).filter((id) => id !== e) as [string, string];
+    z = tu(z, { typ: 'erfinden', spieler: e, text: ERFINDUNG });
+    // B wählt, obwohl A noch nicht gewählt hat.
+    const { senden } = await zeige(ErfundeneWahrheitRunde, erfundeneWahrheit.lokal!(z, b), b);
+    expect(screen.queryByTestId('weitergabe')).toBeNull();
+    for (const o of z.optionen) expect(screen.getByText(o.text)).toBeOnTheScreen();
+    await fireEvent(screen.getByTestId('ew-option-2'), 'pressIn');
+    expect(senden).toHaveBeenCalledWith({ typ: 'waehlen', spieler: b, option: 2 });
+    await screen.unmount();
+
+    z = tu(z, { typ: 'waehlen', spieler: b, option: 2 });
+    z = tu(z, { typ: 'waehlen', spieler: a, option: 0 });
+    await wartet(z, b);
+    expect(screen.getByTestId('erfunden-wahl')).toHaveTextContent('Deine Wahl: C');
+    expect(screen.getByText(z.optionen[2]!.text)).toBeOnTheScreen();
+    expect(screen.queryByText(z.optionen[0]!.text)).toBeNull();
+    await screen.unmount();
+
+    // Der Erfinder sieht währenddessen seine Erfindung, Zuschauer nur den Begriff.
+    await wartet(z, e);
+    expect(screen.getByTestId('erfunden-eigenes')).toHaveTextContent(
+      `Deine Erfindung: ${ERFINDUNG}`,
+    );
+    await screen.unmount();
+    await wartet(z, 'zuschauer', true);
+    expect(screen.getByText('Petrichor')).toBeOnTheScreen();
+    expect(screen.queryByTestId('erfunden-wahl')).toBeNull();
+    expect(screen.queryByTestId('erfunden-eigenes')).toBeNull();
+  });
+
+  it('sagt dem Erfinder, wenn ihm nichts eingefallen ist, und zeigt allen die Auflösung', async () => {
+    let z = start();
+    const e = erfinderVon(z);
+    z = tu(z, { typ: 'zeitAbgelaufen', spieler: e });
+    await wartet(z, e);
+    expect(screen.getByTestId('erfunden-eigenes')).toHaveTextContent(
+      'Dir ist nichts eingefallen. Die App legt zwei Köder aus.',
+    );
+    await screen.unmount();
+
+    const wahr = z.optionen.findIndex((o) => o.art === 'wahr');
+    for (const id of SPIELER.map((s) => s.id).filter((id) => id !== e)) {
+      z = tu(z, { typ: 'waehlen', spieler: id, option: wahr });
+    }
+    expect(z.schritt).toBe('aufloesung');
+    await zeige(ErfundeneWahrheitRunde, erfundeneWahrheit.lokal!(z, e), e);
+    await vor(2_000);
+    expect(screen.getByTestId('aufloesung')).toBeOnTheScreen();
+    expect(screen.getByTestId('ew-erklaerung')).toHaveTextContent(BEGRIFF.erklaerung);
+    expect(screen.getAllByText(/hat die wahre gefunden/)).toHaveLength(3);
   });
 });

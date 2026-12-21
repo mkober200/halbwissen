@@ -1783,3 +1783,14 @@ Format pro Eintrag:
   - **Ein Handy wie Lobby:** Auch im Ein-Handy-Modus rückt der Inhalt auf dem iPhone über die Tastatur (vorher nur in der Lobby). Seit alles mittig sitzt, läge ein Eingabefeld sonst hinter der Tastatur.
   - **Abstand unter der Farbfläche:** `BandBlock` zieht eine folgende Karte absichtlich in den Bogen. Folgt Fließtext, klebte er am Bogen; mit `luft` bekommt er den normalen Abstand.
 - **Begründung:** Meldung des Nutzers nach dem Test auf dem Handy: Bei der Top-10-Liste („3 von 10 gefunden“) und beim Zwischenstand sitzt alles zu weit oben und ist oben abgeschnitten, bei Exot steht die Schrift zu nah unter der Farbfläche.
+
+## 2026-12-21 · Erfundene Wahrheit in der Lobby
+
+- **Betrifft:** SPEC 6.8 „Erfundene Wahrheit“, ergänzt „Erfundene Wahrheit: Fachbegriff, eine Erfindung, ein Köder“ und „Lobby: alle Spiele auf dem eigenen Handy“
+- **Entscheidung:** Erfundene Wahrheit wird auch in der Lobby ausgelost (damit 21 Spiele).
+  - **Erfinden:** Der Erfinder schreibt am eigenen Handy (45 s), die Tastatur geht sofort auf. Die anderen sehen währenddessen den Begriff und wer erfindet, damit sie schon überlegen können.
+  - **Wählen:** Alle anderen wählen gleichzeitig am eigenen Handy (20 s). Wer gewählt hat, sieht seine Wahl und wer noch überlegt. Der Erfinder sieht seine eigene Erfindung.
+  - **Geheim:** Die wahre Bedeutung bekommt nur das Handy des Erfinders, und nur solange er schreibt. Beim Wählen gehen die drei Texte ohne Herkunft raus, fremde Wahlen gar nicht. Erst die Auflösung bringt Herkunft, Wahlen und Erklärung. Spätere Begriffe und die Köder bleiben bis dahin beim Host.
+  - **Kürzer:** In der Lobby gibt es immer 2 Begriffe (am einen Handy 3, ab 6 Spielern 2).
+  - **Chips:** unverändert, wahre Bedeutung gefunden +100, Erfinder +50 pro reingelegtem Spieler, Köder nichts.
+- **Begründung:** Der Nutzer will alle neuen Spiele sofort in der Lobby und dort kürzere Runden. Gleichzeitig wählen spart die meiste Zeit; 2 Begriffe passen zu „Glaubst du mir?“ (2 Sprecher). Die Zahl der Begriffe wurde ohne Rückfrage festgelegt, der Nutzer ist informiert.

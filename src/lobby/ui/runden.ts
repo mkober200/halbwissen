@@ -7,6 +7,7 @@ import type { SpielId } from '@/engine/typen';
 import { BuchstabensalatRunde } from '@/games/buchstabensalat/ui/BuchstabensalatRunde';
 import { ChipturmRunde } from '@/games/chipturm/ui/ChipturmRunde';
 import { EmojiRaetselRunde } from '@/games/emojiRaetsel/ui/EmojiRaetselRunde';
+import { ErfundeneWahrheitRunde } from '@/games/erfundeneWahrheit/ui/ErfundeneWahrheitRunde';
 import { ExotRunde } from '@/games/exot/ui/ExotRunde';
 import { FachgebietRunde } from '@/games/fachgebiet/ui/FachgebietRunde';
 import { GlaubstDuMirRunde } from '@/games/glaubstDuMir/ui/GlaubstDuMirRunde';
@@ -24,6 +25,7 @@ import { ZeitstrahlRunde } from '@/games/zeitstrahl/ui/ZeitstrahlRunde';
 
 import type { LobbyEintrag } from './LobbySpiel';
 import { EmojiWartet } from './spiele/EmojiWartet';
+import { ErfundenWartet } from './spiele/ErfundenWartet';
 import { ExotWartet } from './spiele/ExotWartet';
 import { ReaktionWartet } from './spiele/ReaktionWartet';
 import { SummenWartet } from './spiele/SummenWartet';
@@ -54,4 +56,5 @@ export const LOBBY_RUNDEN: Partial<Record<SpielId, LobbyEintrag>> = {
   umrisseFlaggen: eintrag(UmrisseFlaggenRunde, { Wartet: UmrisseWartet }),
   topZehn: eintrag(TopZehnRunde, { Wartet: TopZehnWartet }),
   exot: eintrag(ExotRunde, { Wartet: ExotWartet }),
+  erfundeneWahrheit: eintrag(ErfundeneWahrheitRunde, { Wartet: ErfundenWartet }),
 };

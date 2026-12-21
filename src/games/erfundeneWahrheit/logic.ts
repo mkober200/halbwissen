@@ -5,9 +5,13 @@
  * geheim eine falsche. Die anderen wählen geheim aus drei Bedeutungen: der wahren, der
  * Erfindung und einem Köder der App. Wahr gewählt: +100 für den Wähler. Erfindung gewählt: +50
  * für den Erfinder. Köder gewählt: niemand bekommt etwas.
+ *
+ * Lobby (DECISIONS.md „Erfundene Wahrheit in der Lobby“): Der Erfinder schreibt am eigenen Handy,
+ * danach wählen alle anderen gleichzeitig. Welche Bedeutung wahr ist, bleibt bis zur Auflösung
+ * beim Host.
  */
 import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
-import { offeneSpieler } from '../../engine/minispiel';
+import { bisHier, ichZuerst, nurEigene, offeneSpieler } from '../../engine/minispiel';
 import { ERFUNDENE_WAHRHEIT as EW } from '../../engine/scoring';
 import { istRichtig, levenshtein, normalisiere, toleranz } from '../../content/antwort';
 import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
@@ -41,7 +45,8 @@ export type ErfundeneWahrheitAktion =
 
 /** Begriffe pro Auftritt. */
 export function begriffeAnzahl(spielerzahl: number, modus: Modus): number {
-  return modus === 'einHandy' && spielerzahl >= 6 ? EW.begriffeViele : EW.begriffe;
+  if (modus === 'lobby') return EW.begriffeLobby;
+  return spielerzahl >= 6 ? EW.begriffeViele : EW.begriffe;
 }
 
 /** Füllwörter, die beim Vergleich mit der Wahrheit nicht zählen. */
@@ -180,6 +185,13 @@ export function ansicht(z: ErfundeneWahrheitZustand) {
     anzahl: z.begriffe.length,
     begriff: begriff?.begriff ?? null,
     erfinderId: erfinderVon(z),
+    // Wer noch etwas eingeben muss: erst der Erfinder, dann alle, die noch nicht gewählt haben.
+    offen:
+      z.schritt === 'erfinden'
+        ? z.erfinder.slice(z.index, z.index + 1)
+        : z.schritt === 'waehlen'
+          ? offeneSpieler(waehler(z), z.wahlen)
+          : [],
     // Beim Wählen nur die Texte, ohne Art.
     bedeutungen: z.schritt === 'waehlen' || vorbei ? z.optionen.map((o) => o.text) : [],
     gewaehlt: Object.keys(z.wahlen),
@@ -330,6 +342,57 @@ export const erfundeneWahrheit: Minispiel<
     }
     if (z.schritt === 'waehlen' && spieler in z.wahlen) return { meineWahl: z.wahlen[spieler] };
     return {};
+  },
+
+  /** Lobby: Der Erfinder schreibt am eigenen Handy, danach wählen alle anderen gleichzeitig. */
+  zug(z, spieler) {
+    if (z.schritt === 'erfinden' && spieler === erfinderVon(z)) {
+      return { name: `erfinden-${z.index}`, timerMs: EW.erfindenMs };
+    }
+    if (z.schritt === 'waehlen' && offeneSpieler(waehler(z), z.wahlen).includes(spieler)) {
+      return { name: `waehlen-${z.index}`, timerMs: EW.waehlenMs };
+    }
+    return null;
+  },
+
+  /**
+   * Lobby: Die wahre Bedeutung bekommt nur der Erfinder, und nur solange er schreibt. Beim Wählen
+   * gehen die drei Texte ohne Herkunft raus (der Erfinder erkennt nur seinen eigenen wieder), von
+   * den Wahlen bleibt die eigene. Erst die Auflösung bringt Herkunft, Wahlen und Erklärung.
+   */
+  lokal(z, spieler) {
+    const vorbei = z.schritt === 'aufloesung' || z.schritt === 'fertig';
+    const erfinder = erfinderVon(z);
+    const begriff = aktuell(z);
+    const leer = (b: Begriff): Begriff => ({
+      ...b,
+      antwort: '',
+      aliase: [],
+      koeder: ['', ''],
+      erklaerung: '',
+    });
+    const schreibt = z.schritt === 'erfinden' && spieler !== null && spieler === erfinder;
+    const sichtbar = !begriff
+      ? undefined
+      : schreibt
+        ? { ...leer(begriff), antwort: begriff.antwort, aliase: begriff.aliase }
+        : vorbei
+          ? { ...leer(begriff), erklaerung: begriff.erklaerung }
+          : leer(begriff);
+    return {
+      ...z,
+      teilnehmer: ichZuerst(z.teilnehmer, spieler),
+      begriffe: bisHier(z.begriffe.map(leer), z.index, sichtbar),
+      mischungen: z.mischungen.map(() => [0, 1, 2]),
+      optionen: vorbei
+        ? z.optionen
+        : z.optionen.map((o) => ({
+            text: o.text,
+            art:
+              o.art === 'erfunden' && spieler !== null && spieler === erfinder ? o.art : 'koeder',
+          })),
+      wahlen: vorbei ? z.wahlen : nurEigene(z.wahlen, spieler),
+    };
   },
 
   zufallsAktion(z, _kontext, zufall) {

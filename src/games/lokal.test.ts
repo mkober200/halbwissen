@@ -68,6 +68,13 @@ function andereLoesung(wofuer: string, eintrag: MitId, seed: number): MitId {
           aliase: [],
         })),
       } as unknown as MitId;
+    case 'erfundeneWahrheit':
+      return {
+        ...e,
+        antwort: `${e.antwort as string} ganz anders`,
+        aliase: [],
+        erklaerung: 'Eine andere Erklärung, die nichts verrät.',
+      } as unknown as MitId;
     case 'exot':
       return {
         ...e,
@@ -214,6 +221,7 @@ function eingeweiht(id: SpielId, z: PartieZustand, spieler: SpielerId): boolean 
     index?: number;
     runden?: { sprecher?: SpielerId }[];
     summer?: SpielerId[];
+    erfinder?: SpielerId[];
   };
   if (id === 'glaubstDuMir') {
     return (
@@ -221,6 +229,9 @@ function eingeweiht(id: SpielId, z: PartieZustand, spieler: SpielerId): boolean 
     );
   }
   if (id === 'summen') return zustand.summer?.[zustand.index ?? 0] === spieler;
+  if (id === 'erfundeneWahrheit') {
+    return zustand.schritt === 'erfinden' && zustand.erfinder?.[zustand.index ?? 0] === spieler;
+  }
   return false;
 }
 
@@ -234,6 +245,7 @@ const MIT_LOESUNG = (
     'emojiRaetsel',
     'topZehn',
     'exot',
+    'erfundeneWahrheit',
   ] as SpielId[]
 ).filter((id) => MIT_LOKAL.includes(id));
 
@@ -334,12 +346,39 @@ function verfremde(id: SpielId, roh: unknown, laufend = false): unknown {
         z.optionen[i] = [...z.optionen[i]].reverse();
       }
     }
+  } else if (id === 'erfundeneWahrheit') {
+    // Welche der drei Bedeutungen wahr ist, und alles von den Begriffen, die noch kommen.
+    if (z.schritt === 'waehlen') {
+      const wahr = z.optionen.findIndex((o: any) => o.art === 'wahr');
+      const koeder = z.optionen.findIndex((o: any) => o.art === 'koeder');
+      if (wahr >= 0 && koeder >= 0) {
+        z.optionen[wahr].art = 'koeder';
+        z.optionen[koeder].art = 'wahr';
+        z.begriffe[z.index].antwort = z.optionen[koeder].text;
+        z.begriffe[z.index].erklaerung = 'Eine ganz andere Erklärung für dieses Wort.';
+        geaendert = true;
+      }
+    }
+    for (let i = z.index + 1; i < z.begriffe.length; i += 1) {
+      z.begriffe[i].begriff = `Anderswort ${i}`;
+      z.begriffe[i].antwort = 'Etwas völlig anderes als vorher';
+      z.begriffe[i].koeder = [...z.begriffe[i].koeder].reverse();
+      geaendert = true;
+    }
+    if (geaendert) z.mischungen = z.mischungen.map((m: number[]) => [...m].reverse());
   } else return null;
   return geaendert ? z : null;
 }
 
 const MIT_ERZEUGTEM = (
-  ['wundertuete', 'reaktion', 'merkDirDas', 'buchstabensalat', 'umrisseFlaggen'] as SpielId[]
+  [
+    'wundertuete',
+    'reaktion',
+    'merkDirDas',
+    'buchstabensalat',
+    'umrisseFlaggen',
+    'erfundeneWahrheit',
+  ] as SpielId[]
 ).filter((id) => MIT_LOKAL.includes(id));
 
 describe.each(MIT_ERZEUGTEM)('%s: Was das Spiel selbst auslost, bleibt beim Host', (id) => {

@@ -26,4 +26,5 @@ export const LOBBY_SPIELE: readonly SpielId[] = [
   'umrisseFlaggen',
   'topZehn',
   'exot',
+  'erfundeneWahrheit',
 ];
