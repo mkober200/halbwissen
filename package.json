@@ -21,7 +21,8 @@
     "content:dedupe": "tsx scripts/dedupe.ts",
     "content:hoeher-oder-tiefer": "tsx scripts/hoeher-oder-tiefer.ts",
     "klaenge": "tsx scripts/klaenge.ts",
-    "emoji": "tsx scripts/emoji.ts"
+    "emoji": "tsx scripts/emoji.ts",
+    "content:umrisse": "tsx scripts/umrisse.ts"
   },
   "dependencies": {
     "@expo-google-fonts/atkinson-hyperlegible": "^0.4.1",
@@ -59,20 +60,30 @@
   "devDependencies": {
     "@testing-library/react-native": "^14.1.1",
     "@twemoji/svg": "^15.0.0",
+    "@types/d3-geo": "^3.1.1",
+    "@types/geojson": "^7946.0.16",
     "@types/jest": "^30.0.0",
     "@types/node": "^22.20.8",
     "@types/opentype.js": "^1.3.10",
     "@types/react": "~19.3.0",
+    "@types/topojson-client": "^3.1.5",
+    "@types/topojson-simplify": "^3.0.3",
+    "d3-geo": "^3.1.2",
     "eslint": "^9.39.5",
     "eslint-config-expo": "~58.0.4",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",
+    "flag-icons": "^7.9.0",
+    "i18n-iso-countries": "^7.14.0",
     "jest": "^30.5.2",
     "jest-expo": "~58.0.17",
     "opentype.js": "^2.0.2",
     "prettier": "^3.10.3",
     "sharp": "^0.35.6",
+    "topojson-client": "^3.1.0",
+    "topojson-simplify": "^3.0.3",
     "tsx": "^4.23.16",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "world-atlas": "^2.0.2"
   }
 }

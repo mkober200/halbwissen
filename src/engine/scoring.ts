@@ -245,3 +245,15 @@ export const EMOJI_RAETSEL = {
   /** Danach so lange Zeit, um anzutippen, wer zuerst richtig gerufen hat. */
   werMs: 30_000,
 } as const;
+
+/** Umrisse & Flaggen (SPEC 6.7, DECISIONS.md „Umrisse & Flaggen: Ablauf und Sonderfälle“). */
+export const UMRISSE_FLAGGEN = {
+  /** Ein Handy: wer zuerst richtig gerufen hat. */
+  treffer: 75,
+  /** Bilder pro Auftritt, die Schwierigkeit steigt. */
+  bilder: 8,
+  /** So lange darf geraten werden, dann deckt die App von selbst auf. */
+  ratenMs: 20_000,
+  /** Danach so lange Zeit, um anzutippen, wer zuerst richtig gerufen hat. */
+  werMs: 30_000,
+} as const;

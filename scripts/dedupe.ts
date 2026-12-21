@@ -28,7 +28,15 @@ function textVon(eintrag: Roh): string {
   const fragen = Array.isArray(eintrag.fragen)
     ? eintrag.fragen.map((f: { frage?: unknown }) => f?.frage)
     : [];
-  return [eintrag.thema, eintrag.frage, eintrag.behauptung, eintrag.ereignis, eintrag.titel, eintrag.loesung, ...fragen]
+  return [
+    eintrag.thema,
+    eintrag.frage,
+    eintrag.behauptung,
+    eintrag.ereignis,
+    eintrag.titel,
+    eintrag.loesung,
+    ...fragen,
+  ]
     .filter((t) => typeof t === 'string')
     .join(' ');
 }
@@ -38,8 +46,11 @@ const { dateien } = leseInhaltsdateien();
 // Höher oder tiefer erzeugt seine Paare per Skript; dort gibt es keine Dubletten, weil jedes
 // Paar (`paar`) nur einmal vorkommt (Test in hoeherOderTieferPaare.test.ts). Alle Paare einer
 // Reihe haben dieselbe Frage und wären hier sonst „ähnlich“.
+// Umrisse & Flaggen wird ebenfalls aus Geodaten erzeugt (scripts/umrisse.ts): Umriss und Flagge
+// desselben Landes haben absichtlich dieselbe Lösung.
+const SELBST_ERZEUGT = ['hoeherOderTiefer', 'umrisseFlaggen'];
 const eintraege: Vergleichbar[] = dateien.flatMap((datei) =>
-  Array.isArray(datei.daten) && datei.spiel !== 'hoeherOderTiefer'
+  Array.isArray(datei.daten) && !SELBST_ERZEUGT.includes(String(datei.spiel))
     ? (datei.daten as Roh[]).map((e) => ({
         id: String(e.id),
         spiel: String(e.spiel),

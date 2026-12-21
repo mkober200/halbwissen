@@ -209,6 +209,13 @@ async function schritt(): Promise<void> {
         return druecke('em-treffer');
       }
       return druecke('partie-weiter');
+    case 'umrisseFlaggen':
+      if (name?.startsWith('raten-')) return druecke('uf-aufdecken');
+      if (name?.startsWith('wer-')) {
+        await fireEvent.press(within(screen.getByTestId('uf-rater')).getAllByRole('radio')[0]!);
+        return druecke('uf-treffer');
+      }
+      return druecke('partie-weiter');
     case 'summen':
       if (name?.startsWith('waehlen-')) return druecke('sm-vorschlag-0');
       if (name?.startsWith('summen-') || name?.startsWith('wer-')) {
@@ -419,6 +426,7 @@ describe('Partie im Ein-Handy-Modus', () => {
       'zeitstrahl',
       'summen',
       'emojiRaetsel',
+      'umrisseFlaggen',
       'finale',
     ]);
     expect(gespielt.size).toBe(15);

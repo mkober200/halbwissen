@@ -323,6 +323,14 @@
       "schritt2": "Wer es weiß, ruft die Lösung laut. Jeder darf pro Rätsel einmal rufen.",
       "schritt3": "Auflösen tippen und antippen, wer zuerst richtig gerufen hat. 5 Rätsel.",
       "chips": "+80 pro Treffer."
+    },
+    "umrisseFlaggen": {
+      "name": "Umrisse & Flaggen",
+      "prinzip": "Erkenne das Land am Umriss oder an der Flagge.",
+      "schritt1": "Das Handy liegt in der Mitte: ein Umriss oder eine Flagge erscheint.",
+      "schritt2": "Wer es weiß, ruft das Land laut. Jeder darf pro Bild einmal rufen.",
+      "schritt3": "Auflösen tippen und antippen, wer zuerst richtig gerufen hat. 8 Bilder, es wird schwerer.",
+      "chips": "+75 pro Treffer."
     }
   },
   "avatar": {
@@ -1059,6 +1067,30 @@
     "keiner": "Keiner hatte es",
     "emojisA11y": "Emojis: {{emojis}}",
     "ende": "Gelöst: {{anzahl}} von {{gesamt}}",
+    "treffer_one": "{{count}} Treffer",
+    "treffer_other": "{{count}} Treffer",
+    "keinTreffer": "kein Treffer"
+  },
+  "umrisseFlaggen": {
+    "bildVon": "Bild {{nummer}} von {{anzahl}}",
+    "frage": {
+      "land": "Welches Land ist das?",
+      "bundesland": "Welches Bundesland ist das?",
+      "flagge": "Welches Land hat diese Flagge?"
+    },
+    "bildA11y": {
+      "land": "Umriss eines Landes",
+      "bundesland": "Umriss eines Bundeslandes",
+      "flagge": "Eine Flagge"
+    },
+    "rufen": "Handy in die Mitte. Wer es weiß, ruft laut!",
+    "aufdecken": "Auflösen",
+    "loesung": "Die Lösung",
+    "werFrage": "Wer hat zuerst richtig gerufen?",
+    "trefferVon": "{{name}} war zuerst richtig",
+    "waehleRater": "Tipp an, wer zuerst richtig war",
+    "keiner": "Keiner hatte es",
+    "ende": "Erkannt: {{anzahl}} von {{gesamt}}",
     "treffer_one": "{{count}} Treffer",
     "treffer_other": "{{count}} Treffer",
     "keinTreffer": "kein Treffer"

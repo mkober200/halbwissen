@@ -37,5 +37,6 @@ export const KARTEN = {
   zeitstrahl: schluesselFuer('zeitstrahl'),
   summen: schluesselFuer('summen'),
   emojiRaetsel: schluesselFuer('emojiRaetsel'),
+  umrisseFlaggen: schluesselFuer('umrisseFlaggen'),
   finale: schluesselFuer('finale'),
 } as const satisfies Record<RundenId, KartenSchluessel>;

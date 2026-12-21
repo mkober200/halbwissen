@@ -1497,3 +1497,20 @@ Format pro Eintrag:
 - **Betrifft:** SPEC 16 (Layout), ergänzt „Spielbildschirme im neuen Design“; `src/ui/Kopfband.tsx` (`BandMitte`, `BandFuss`), `app/partie.tsx`
 - **Entscheidung:** In der Partie sitzt der Inhalt jedes Bildschirms senkrecht in der Mitte des Platzes unter der Kopfzeile: Ist er kürzer als der Bildschirm, bleibt oben und unten gleich viel frei. Das gilt für Zwischenstand, Auflösungen, Wetten, Eingaben und Weitergabe. Die Farbfläche am Anfang eines Bildschirms („Lars ist dran“, „Zwischenstand“, die richtige Antwort) wächst dabei nach oben bis an die Kopfzeile, damit keine Lücke entsteht. Füllt der Inhalt den Bildschirm schon oder ist er länger, ändert sich nichts; es scrollt dadurch nichts zusätzlich. Bildschirme, die den ganzen Platz selbst aufteilen (Chipturm, Ruhige Hand, Reaktion, Finale-Karte, Podium), bleiben, wie sie sind.
 - **Begründung:** Wunsch des Nutzers: „Der Zwischenstand ist oft zu weit oben, also achte darauf, dass alles zentriert ist auf dem Bildschirm.“ Auf großen Handys stand der Inhalt oben und die untere Hälfte war leer; mittig liegen die Knöpfe näher am Daumen.
+
+## 2026-12-21 · Umrisse & Flaggen: Ablauf und Sonderfälle
+
+- **Betrifft:** SPEC 6.7 „Umrisse & Flaggen“, 3.4 „Ruf-Modus“, 17.4 „Generierte Inhalte“, 17.5 „Lizenzen“, ergänzt „Weitere Minispiele werden vorgezogen“
+- **Entscheidung:** Umrisse & Flaggen kommt schon in Phase 2 dazu.
+  - **Ein Handy (Ruf-Modus):** 8 Bilder, vom leichtesten zum schwersten. Oben „Bild 1 von 8“, die Frage („Welches Land ist das?“, „Welches Bundesland ist das?“, „Welches Land hat diese Flagge?“) und ein Timer, darunter groß der Umriss oder die Flagge. Wer es weiß, ruft. Irgendwer tippt „Auflösen“, nach 10 s (SPEC 9) deckt die App selbst auf. Dann steht die Lösung grün da, man tippt an, wer zuerst richtig gerufen hat, oder „Keiner hatte es“. Dafür bleiben 30 s, danach zählt es als keiner.
+  - **Lobby (Phase 3):** vier Antworten zum Antippen wie in der SPEC, kommt mit der Lobby-Ansicht. Bis dahin wird das Spiel in der Lobby nicht ausgelost.
+  - **Keine Wette** und keine Plätze: Wer zuerst richtig gerufen hat, bekommt +75 pro Bild (`UMRISSE_FLAGGEN` in `src/engine/scoring.ts`), gesammelt in der Auflösung.
+  - **Inhalt:** `npm run content:umrisse` erzeugt `content/umrisseFlaggen/paket-001.json` aus Geodaten: 152 Länder-Umrisse, 16 Bundesländer-Umrisse und 143 Flaggen (`uf-000001` bis `uf-000311`). Umrisse sind flächentreu projiziert, vereinfacht und als ein SVG-Pfad gespeichert; weit entfernte Gebiete (z. B. Französisch-Guayana bei Frankreich) fallen weg. Kleine Länder unter 20.000 km² fehlen, außer sehr bekannten; Flaggen mit sehr großen Bildern (Wappen) fehlen, außer Spanien und Mexiko. Westsahara, Palästina, Kosovo und die Antarktis sind nicht dabei, damit es keinen Streit um Grenzen gibt. Inseln fehlen, weil es dafür keine passenden Daten gibt.
+  - **Schwierigkeit:** 1 = sehr bekannte Länder und Flaggen, 2 = bekannte und einfache Bundesländer, 3 = der Rest. Stufe 1 und 2 gelten für die Altersstufe Familie. Zusätzliche Schreibweisen (amtlicher Name, englischer Name, Abkürzungen wie USA) stehen in `aliase`.
+  - **Ehrungen:** Jeder Treffer zählt für „Lexikon“ (richtige Antworten in der Säule Wissen). Den eigenen Award „Weltenbummler“ aus der SPEC gibt es nicht, weil es nur noch 5 Awards gibt.
+  - „Zeit halbieren“ und „Antwort klauen“ gehen hier nicht.
+  - Spielkarte „Umrisse & Flaggen“:
+    - Prinzip: Erkenne das Land am Umriss oder an der Flagge.
+    - 1. Das Handy liegt in der Mitte: ein Umriss oder eine Flagge erscheint. 2. Wer es weiß, ruft das Land laut. Jeder darf pro Bild einmal rufen. 3. Auflösen tippen und antippen, wer zuerst richtig gerufen hat. 8 Bilder, es wird schwerer.
+    - Chips: +75 pro Treffer.
+- **Begründung:** Wunsch des Nutzers, die fehlenden Spiele zu bauen. Die SPEC legt Ablauf, Chips und die Geodaten fest; offen waren die Datenquellen, welche Länder dabei sind und die Zeit fürs Antippen.

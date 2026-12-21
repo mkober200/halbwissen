@@ -83,6 +83,16 @@ export function testInhalte(): InhaltsQuelle {
         } as MitId);
       } else if (wofuer === 'emojiRaetsel') {
         liste.push({ id, emojis: '🦁👑', loesung: 'Ein Testrätsel', art: 'film' } as MitId);
+      } else if (wofuer === 'umrisseFlaggen') {
+        liste.push({
+          id,
+          motiv: 'land',
+          code: 'tl',
+          pfad: 'M0 0L1 0L1 1Z',
+          loesung: 'Testland',
+          aliase: [],
+          schwierigkeit: 1,
+        } as MitId);
       } else if (wofuer === 'summen') {
         liste.push({ id, titel: 'Ein Testlied', interpret: 'Die Tester' } as MitId);
       } else if (wofuer === 'zeitstrahl') {
