@@ -132,6 +132,7 @@ export function Reihum({
                 <Timer
                   key={lobby.frist.name}
                   dauerMs={lobby.frist.dauerMs}
+                  bis={lobby.frist}
                   festeZeit
                   laeuft={lobby.frist.endet !== null}
                   groesse={kurz ? 48 : 56}

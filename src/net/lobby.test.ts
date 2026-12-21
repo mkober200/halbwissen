@@ -321,6 +321,42 @@ describe('Partie in der Lobby (SPEC 18.4)', () => {
     expect(draht(b.verbindung.sicht().partie)).toEqual(draht(host.verbindung.sicht().partie));
   });
 
+  it('zeigt Wartenden die Uhr der anderen (DECISIONS.md „Timer: genug Zeit und Eingetipptes zählt“)', async () => {
+    const w = testwelt(3, { erstesSpiel: 'werVonUns', joker: false });
+    const { host, gaeste } = await w.raumMit(3);
+    await insSpiel(w, host);
+    const [a, b] = gaeste as [Handy, Handy];
+
+    await w.vor(10_000);
+    a.verbindung.sende(runde({ typ: 'abgabe', spieler: a.ich, stimme: b.ich, einsatz: 0 }));
+    await w.setze();
+    // a hat abgegeben und sieht, wie lange die anderen noch haben, mit der eigenen Uhr gerechnet.
+    expect(a.verbindung.sicht().frist).toBeNull();
+    for (const handy of [host, a, b]) {
+      expect(handy.verbindung.sicht().uhr).toMatchObject({
+        dauerMs: 30_000,
+        endet: w.uhr.jetzt() + 20_000,
+      });
+    }
+
+    // In der Pause steht auch diese Uhr.
+    host.verbindung.sende({ typ: 'pause' });
+    await w.setze();
+    expect(a.verbindung.sicht().uhr).toMatchObject({ endet: null, restMs: 20_000 });
+    host.verbindung.sende({ typ: 'fortsetzen' });
+    await w.setze();
+
+    // Haben alle abgegeben, läuft keine Uhr mehr.
+    for (const handy of [host, b]) {
+      handy.verbindung.sende(
+        runde({ typ: 'abgabe', spieler: handy.ich, stimme: a.ich, einsatz: 0 }),
+      );
+    }
+    await w.setze();
+    expect(a.verbindung.sicht().uhr).toBeNull();
+    expect(host.verbindung.sicht().uhr).toBeNull();
+  });
+
   it('hält in der Pause alle Timer an (SPEC 4.6)', async () => {
     const w = testwelt(3, { erstesSpiel: 'werVonUns', joker: false });
     const { host, gaeste } = await w.raumMit(3);

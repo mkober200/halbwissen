@@ -132,6 +132,7 @@ export class HostSitzung implements Sitzung {
       frist: frist
         ? { name: frist.name, dauerMs: frist.dauerMs, endet: frist.endet, restMs: frist.restMs }
         : null,
+      uhr: this.wartenUhr(),
       verbunden: this.verbunden,
       hostFehlt: false,
       ende: this.ende,
@@ -164,11 +165,37 @@ export class HostSitzung implements Sitzung {
   }
 
   private standNachricht() {
+    const uhr = this.wartenUhr();
     return {
       t: 'stand' as const,
       host: this.ich,
       version: this.version,
       partie: this.zustand ? oeffentlicheSicht(this.zustand) : null,
+      uhr: uhr
+        ? {
+            name: uhr.name,
+            dauerMs: uhr.dauerMs,
+            restMs: uhr.endet !== null ? Math.max(0, uhr.endet - this.uhr.jetzt()) : uhr.restMs,
+            laeuft: uhr.endet !== null,
+          }
+        : null,
+    };
+  }
+
+  /** Die längste laufende Frist: So lange müssen die Wartenden höchstens noch warten. */
+  private wartenUhr(): Frist | null {
+    const jetzt = this.uhr.jetzt();
+    const rest = (f: LaufendeFrist) => (f.endet !== null ? Math.max(0, f.endet - jetzt) : f.restMs);
+    let laengste: LaufendeFrist | null = null;
+    for (const f of this.fristen.values()) {
+      if (!laengste || rest(f) > rest(laengste)) laengste = f;
+    }
+    if (!laengste) return null;
+    return {
+      name: laengste.name,
+      dauerMs: laengste.dauerMs,
+      endet: laengste.endet,
+      restMs: laengste.restMs,
     };
   }
 
@@ -510,6 +537,7 @@ export class HostSitzung implements Sitzung {
     // Nimmt die Engine das nicht an, läuft die Frist neu: So bleibt nie jemand ohne Timer offen.
     if (!ergebnis.ok) {
       this.planeFristen();
+      this.sendeStand();
       this.sendePrivat(id);
       this.melde();
     }

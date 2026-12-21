@@ -35,7 +35,14 @@ export type AnHost =
 export type AnAlle =
   | { t: 'raum'; raum: Raum }
   /** `host` ist der Absender: Was nicht vom aktuellen Host kommt, wird verworfen. */
-  | { t: 'stand'; host: string; version: number; partie: OeffentlichePartie | null }
+  | {
+      t: 'stand';
+      host: string;
+      version: number;
+      partie: OeffentlichePartie | null;
+      /** Die Uhr für alle, die gerade warten: die längste laufende Frist (DECISIONS.md „Timer“). */
+      uhr?: FristNachricht | null;
+    }
   /** Der Host verlässt den Raum: Ein anderer Spieler übernimmt sofort (SPEC 18.4). */
   | { t: 'hostGeht' };
 
@@ -94,6 +101,7 @@ const vomHostSchema = z.discriminatedUnion('t', [
     host: z.string(),
     version: z.number().int(),
     partie: z.looseObject({}).nullable(),
+    uhr: fristSchema.nullable().optional(),
   }),
   z.object({ t: z.literal('hostGeht') }),
   z.object({

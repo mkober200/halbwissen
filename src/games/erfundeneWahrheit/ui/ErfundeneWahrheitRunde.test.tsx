@@ -78,7 +78,12 @@ describe('Erfundene Wahrheit: Zeit läuft beim Erfinden ab', () => {
     const z = neu();
     const wer = erfundeneWahrheit.schritt(z).offen[0]!;
     const senden = jest.fn();
-    const frist = { name: 'erfinden-0', dauerMs: 90_000, endet: Date.now() + 90_000 };
+    const frist = {
+      name: 'erfinden-0',
+      dauerMs: 90_000,
+      endet: Date.now() + 90_000,
+      restMs: 90_000,
+    };
     await render(
       <LobbyZugKontext.Provider value={{ ich: wer, frist, istHost: false, pausiert: false }}>
         <ErfundeneWahrheitRunde zustand={z} spieler={SPIELER} pausiert={false} senden={senden} />

@@ -50,6 +50,7 @@ function warteraum(spieler: number, weitereZuschauer = 0): LobbySicht {
     partie: null,
     privat: null,
     frist: null,
+    uhr: null,
     verbunden: true,
     hostFehlt: false,
     ende: null,

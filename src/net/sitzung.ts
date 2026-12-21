@@ -29,6 +29,11 @@ export type LobbySicht = {
   /** Null für Zuschauer und im Warteraum. */
   privat: PrivateSicht | null;
   frist: Frist | null;
+  /**
+   * Die Uhr für alle, die gerade warten (nach der eigenen Abgabe, Zuschauer): so lange haben die
+   * anderen noch, die längste laufende Frist (DECISIONS.md „Timer: genug Zeit und Eingetipptes zählt“).
+   */
+  uhr: Frist | null;
   /** Ob dieses Handy gerade verbunden ist (SPEC 18.8: Banner bei Verbindungsverlust). */
   verbunden: boolean;
   /** Der Host ist gerade nicht erreichbar; nach 15 Sekunden übernimmt ein anderer (SPEC 18.4). */

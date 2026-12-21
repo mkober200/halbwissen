@@ -8,7 +8,7 @@ import { createContext, useContext } from 'react';
 import type { SpielerId } from '@/engine/typen';
 
 /** Die eigene Frist; sie läuft beim Host ab (SPEC 18.4). */
-export type LobbyFrist = { name: string; dauerMs: number; endet: number | null };
+export type LobbyFrist = { name: string; dauerMs: number; endet: number | null; restMs: number };
 
 export type LobbyZug = {
   /** Wem dieses Handy gehört; null bei Zuschauern. */

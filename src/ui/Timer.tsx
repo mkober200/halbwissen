@@ -20,6 +20,13 @@ import { useHaptik } from './zugang';
 type Props = {
   /** Gesamtdauer in ms. Für einen neuen Timer die Komponente mit neuem `key` rendern. */
   dauerMs: number;
+  /**
+   * Lobby: Die Zeit läuft schon (Endzeit mit der Uhr dieses Handys, oder der Rest in der Pause).
+   * Der Timer beginnt dann mit dem, was noch übrig ist. Ohne Angabe: die ganze Dauer.
+   */
+  bis?: { endet: number | null; restMs: number };
+  /** Ohne Vibration, z. B. die Uhr der anderen beim Warten: Man muss selbst nichts mehr tun. */
+  leise?: boolean;
   /** false hält den Timer an (z. B. Pause, „?“-Knopf im Ein-Handy-Modus, SPEC 10.2). */
   laeuft: boolean;
   onAbgelaufen?: () => void;
@@ -40,6 +47,8 @@ export const WARNZEIT_MS = 5000;
 const TAKT_MS = 100;
 const STRICH = 8;
 
+const KEINE_HAPTIK = () => {};
+
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
 /**
@@ -55,6 +64,8 @@ export function Timer({ dauerMs: grundMs, festeZeit = false, ...rest }: Props) {
 
 function TimerRing({
   dauerMs,
+  bis,
+  leise = false,
   laeuft,
   onAbgelaufen,
   groesse = 96,
@@ -63,12 +74,17 @@ function TimerRing({
 }: Omit<Props, 'festeZeit'>) {
   const { t } = useTranslation();
   const { farben } = useTheme();
-  const haptik = useHaptik();
-  const [restMs, setRestMs] = useState(dauerMs);
-  const rest = useRef(dauerMs);
+  const haptikAn = useHaptik();
+  const haptik = leise ? KEINE_HAPTIK : haptikAn;
+  const [anfang] = useState(() => {
+    const start = !bis ? dauerMs : bis.endet !== null ? bis.endet - Date.now() : bis.restMs;
+    return Math.max(0, Math.min(dauerMs, start));
+  });
+  const [restMs, setRestMs] = useState(anfang);
+  const rest = useRef(anfang);
   const fertig = useRef(false);
   const gewarnt = useRef(false);
-  const anteil = useSharedValue(1);
+  const anteil = useSharedValue(dauerMs > 0 ? anfang / dauerMs : 0);
   const beiAblauf = useRef(onAbgelaufen);
 
   useEffect(() => {

@@ -62,6 +62,7 @@ import { FinaleLobby } from './spiele/FinaleLobby';
 import { InnereUhrLobby } from './spiele/InnereUhrLobby';
 import { SchaetzWetteLobby } from './spiele/SchaetzWetteLobby';
 import { WerVonUnsLobby } from './spiele/WerVonUnsLobby';
+import { WarteUhrKontext } from './zug';
 import { useFenster } from '@/ui/fenster';
 
 /**
@@ -306,13 +307,15 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
                       {bogen}
                       {/* Senkrecht mittig wie im Ein-Handy-Modus (DECISIONS.md „Alles senkrecht mittig“). */}
                       <BandMitte>
-                        <Inhalt
-                          sicht={sicht}
-                          zustand={z}
-                          onVerlassen={onVerlassen}
-                          zuschauer={zuschauer}
-                          gross={gross}
-                        />
+                        <WarteUhrKontext.Provider value={sicht.uhr}>
+                          <Inhalt
+                            sicht={sicht}
+                            zustand={z}
+                            onVerlassen={onVerlassen}
+                            zuschauer={zuschauer}
+                            gross={gross}
+                          />
+                        </WarteUhrKontext.Provider>
                       </BandMitte>
                     </Scrollflaeche>
                   </KeyboardAvoidingView>

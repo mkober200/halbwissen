@@ -15,7 +15,7 @@ import {
 } from '../lobby/raum';
 import type { LobbyDienst } from './dienst';
 import type { Leitung } from './leitung';
-import type { AnEinen } from './protokoll';
+import type { AnEinen, FristNachricht } from './protokoll';
 import {
   type Frist,
   HALLO_WIEDERHOLEN_MS,
@@ -51,6 +51,7 @@ export class GastSitzung implements Sitzung {
   private partie: OeffentlichePartie | null = null;
   private privat: PrivateSicht | null = null;
   private frist: Frist | null = null;
+  private uhrFuerAlle: Frist | null = null;
   private version = -1;
   private privatVersion = -1;
   /**
@@ -58,10 +59,11 @@ export class GastSitzung implements Sitzung {
    * ein neuer Stand erst, wenn beide zur selben Version gehören. Sonst stünde für einen Moment
    * die eigene Eingabe der letzten Frage unter der neuen.
    */
-  private gezeigt: Pick<LobbySicht, 'partie' | 'privat' | 'frist'> = {
+  private gezeigt: Pick<LobbySicht, 'partie' | 'privat' | 'frist' | 'uhr'> = {
     partie: null,
     privat: null,
     frist: null,
+    uhr: null,
   };
   private nachzueglerAus: (() => void) | null = null;
   private anwesend: ReadonlySet<string>;
@@ -143,7 +145,12 @@ export class GastSitzung implements Sitzung {
   private zeige(): void {
     this.nachzueglerAus?.();
     this.nachzueglerAus = null;
-    this.gezeigt = { partie: this.partie, privat: this.privat, frist: this.frist };
+    this.gezeigt = {
+      partie: this.partie,
+      privat: this.privat,
+      frist: this.frist,
+      uhr: this.uhrFuerAlle,
+    };
   }
 
   private melde(): void {
@@ -194,6 +201,7 @@ export class GastSitzung implements Sitzung {
         this.begruesst = true;
         this.version = nachricht.version;
         this.partie = nachricht.partie;
+        this.uhrFuerAlle = nachricht.uhr ? alsFrist(nachricht.uhr, this.uhr.jetzt()) : null;
         if (!nachricht.partie) {
           this.privat = null;
           this.frist = null;
@@ -204,15 +212,7 @@ export class GastSitzung implements Sitzung {
         if (nachricht.version < this.version) return;
         this.privatVersion = nachricht.version;
         this.privat = nachricht.sicht;
-        const f = nachricht.frist;
-        this.frist = f
-          ? {
-              name: f.name,
-              dauerMs: f.dauerMs,
-              endet: f.laeuft ? this.uhr.jetzt() + f.restMs : null,
-              restMs: f.restMs,
-            }
-          : null;
+        this.frist = nachricht.frist ? alsFrist(nachricht.frist, this.uhr.jetzt()) : null;
         this.gleicheAb();
         break;
       }
@@ -332,4 +332,14 @@ export class GastSitzung implements Sitzung {
     for (const ab of this.abmelden) ab();
     this.leitung.schliessen();
   }
+}
+
+/** Eine Frist vom Host, mit der Uhr dieses Handys weitergerechnet. */
+function alsFrist(f: FristNachricht, jetzt: number): Frist {
+  return {
+    name: f.name,
+    dauerMs: f.dauerMs,
+    endet: f.laeuft ? jetzt + f.restMs : null,
+    restMs: f.restMs,
+  };
 }

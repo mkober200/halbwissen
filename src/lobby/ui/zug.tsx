@@ -2,7 +2,7 @@
  * Bausteine für die Einzel-Ansicht in der Lobby (DECISIONS.md „Lobby“): Jeder spielt auf dem
  * eigenen Handy, alle gleichzeitig. Den Weitergabe-Screen gibt es hier nicht.
  */
-import type { ReactNode } from 'react';
+import { createContext, type ReactNode, useContext } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -29,6 +29,12 @@ export type LobbySpielProps<Ansicht, Eigenes, Aktion> = {
   frist: Frist | null;
   senden: (aktion: Aktion | BasisAktion) => void;
 };
+
+/**
+ * Die Uhr für alle, die warten (DECISIONS.md „Timer: genug Zeit und Eingetipptes zählt“): so lange
+ * haben die anderen noch. Kommt vom Host; null, wenn keine Zeit läuft.
+ */
+export const WarteUhrKontext = createContext<Frist | null>(null);
 
 type ZugProps = {
   spieler: Spieler;
@@ -59,6 +65,7 @@ export function MeinZug({ spieler, frist, ohneTimer = false, children }: ZugProp
           <Timer
             key={frist.name}
             dauerMs={frist.dauerMs}
+            bis={frist}
             festeZeit
             laeuft={frist.endet !== null}
             groesse={kurz ? 48 : 56}
@@ -79,15 +86,18 @@ type WartenProps = {
   /** Wer noch überlegt. */
   offen: readonly SpielerId[];
   spieler: readonly Spieler[];
+  /** Ohne Uhr, z. B. bei der Inneren Uhr: Dort darf keine Zeit zu sehen sein. */
+  ohneUhr?: boolean;
 };
 
 /**
  * Nach der eigenen Eingabe, oder als Zuschauer: Man sieht, wer noch überlegt. Was die anderen
  * eingegeben haben, steht erst in der Auflösung.
  */
-export function Warten({ children, abgegeben, offen, spieler }: WartenProps) {
+export function Warten({ children, abgegeben, offen, spieler, ohneUhr = false }: WartenProps) {
   const { t } = useTranslation();
   const { farben } = useTheme();
+  const uhr = useContext(WarteUhrKontext);
   return (
     <View style={styles.zug} testID="lobby-warten">
       {children}
@@ -103,9 +113,23 @@ export function Warten({ children, abgegeben, offen, spieler }: WartenProps) {
           {abgegeben ? <Schrift>{abgegeben}</Schrift> : null}
         </View>
       ) : null}
-      <Schrift art="etikett" gedaempft>
-        {t('lobby.nochDran', { count: offen.length })}
-      </Schrift>
+      <View style={styles.dran}>
+        <Schrift art="etikett" gedaempft style={styles.flex}>
+          {t('lobby.nochDran', { count: offen.length })}
+        </Schrift>
+        {uhr && !ohneUhr && offen.length > 0 ? (
+          <Timer
+            key={uhr.name}
+            dauerMs={uhr.dauerMs}
+            bis={uhr}
+            festeZeit
+            leise
+            laeuft={uhr.endet !== null}
+            groesse={48}
+            testID="warten-timer"
+          />
+        ) : null}
+      </View>
       <View style={styles.offen}>
         {offen.map((id) => {
           const s = spielerMitId(spieler, id);

@@ -101,7 +101,7 @@ export function InnereUhrLobby({ ansicht, eigenes, ich, spieler, pausiert, frist
       ? t('innereUhr.aufMich', { betrag: wette.einsatz })
       : null;
   return (
-    <Warten abgegeben={abgegeben} offen={ansicht.offen} spieler={spieler}>
+    <Warten abgegeben={abgegeben} offen={ansicht.offen} spieler={spieler} ohneUhr>
       {durchgang}
       <Schrift art="ueberschrift">
         {t('innereUhr.zielKurz', { count: ziel, zahl: formatiereZiel(ziel) })}

@@ -38,6 +38,7 @@ function sicht(anzahl: number, istHost: boolean): LobbySicht {
     partie: null,
     privat: null,
     frist: null,
+    uhr: null,
     verbunden: true,
     hostFehlt: false,
     ende: null,
