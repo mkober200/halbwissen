@@ -73,10 +73,10 @@ export function ErfundeneWahrheitRunde(props: Props) {
 }
 
 /** Kopf mit dem Begriff. */
-function Kopf({ zustand: z, oben }: Props & { oben: string }) {
+function Kopf({ zustand: z, oben, luft = false }: Props & { oben: string; luft?: boolean }) {
   const offen = ansicht(z);
   return (
-    <BandBlock>
+    <BandBlock luft={luft}>
       <Schrift art="etikett">{oben}</Schrift>
       <Schrift art="ueberschrift" testID="ew-begriff">
         {offen.begriff}
@@ -188,6 +188,7 @@ function Waehlen(props: Props & { wer: SpielerId }) {
       <Kopf
         {...props}
         oben={t('erfundeneWahrheit.wasBedeutet', { nummer: offen.nummer, anzahl: offen.anzahl })}
+        luft
       />
       <Schrift art="klein" gedaempft mittig>
         {t('erfundeneWahrheit.waehlenHinweis', { name: erfinder })}
