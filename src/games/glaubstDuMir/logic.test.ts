@@ -45,6 +45,27 @@ describe('Glaubst du mir? (DECISIONS.md)', () => {
     expect(zustand.ergebnisse[0]?.reingelegt.sort()).toEqual([a, c].sort());
   });
 
+  it('gibt dem Sprecher höchstens 500, mit Posten und Abzug (DECISIONS.md „Sprecher bis 500“)', () => {
+    const viele = spielerListe(8);
+    const z = glaubstDuMir.start(
+      { spieler: viele, modus: 'einHandy' },
+      behauptungen,
+      new Zufall(1),
+    );
+    const sprecher = sprecherVon(z);
+    const anderen = viele.map((s) => s.id).filter((id) => id !== sprecher);
+    // b1 ist wahr, der Sprecher lügt, alle 7 glauben ihm: 7 × 100 = 700, gedeckelt auf 500.
+    const { zustand, chips } = spieleRunde(glaubstDuMir, z, viele, [
+      { typ: 'aussage', spieler: sprecher, stimmt: false },
+      ...anderen.map((id) => wette(id, true, 0)),
+    ]);
+    expect(chips[sprecher]).toBe(500);
+    expect(zustand.ergebnisse[0]?.posten?.[sprecher]).toEqual([
+      { art: 'reingelegt', betrag: 700, anzahl: 7 },
+      { art: 'hoechstens', betrag: -200, anzahl: 500 },
+    ]);
+  });
+
   it('lässt den Sprecher bei abgelaufener Zeit die Wahrheit sagen', () => {
     const z = start();
     const { zustand } = spieleRunde(glaubstDuMir, z, spieler, [

@@ -96,6 +96,12 @@ export const WUNDERTUETE = {
  */
 export const BONUS_PRO_AUFTRITT_MAX = 300;
 
+/**
+ * Glaubst du mir?: Höchstbonus für den Sprecher pro Auftritt (Wunsch des Nutzers vom 21.12.2026,
+ * DECISIONS.md „Glaubst du mir?: Sprecher bis 500“). Gutes Bluffen soll sich in großen Runden lohnen.
+ */
+export const GLAUBST_DU_MIR_MAX = 500;
+
 /** Eine Wette: wer, wie viel, und ob sie aufgeht. */
 export type WettEintrag = { spieler: string; einsatz: number; richtig: boolean };
 

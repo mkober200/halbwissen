@@ -2,7 +2,7 @@
  * Glaubst du mir? (DECISIONS.md, ersetzt SPEC 6.10): Der Sprecher sieht geheim, ob eine
  * Behauptung stimmt, und sagt laut „Stimmt“ oder „Unsinn“, ehrlich oder gelogen. Alle anderen
  * wetten „Glaub ich“ oder „Glaub ich nicht“ mit 0–300 Chips. Richtige Wetten zahlen doppelt,
- * falsche kosten den Einsatz. Der Sprecher bekommt +100 pro reingelegtem Spieler, höchstens 300.
+ * falsche kosten den Einsatz. Der Sprecher bekommt +100 pro reingelegtem Spieler, höchstens 500.
  * 3 Sprecher pro Auftritt.
  */
 import {
@@ -15,7 +15,7 @@ import {
 } from '../../engine/minispiel';
 import {
   BONUS,
-  BONUS_PRO_AUFTRITT_MAX,
+  GLAUBST_DU_MIR_MAX,
   pruefeEinsatz,
   WETT_MAX,
   werteWetten,
@@ -115,12 +115,12 @@ function aufloesen(z: GlaubstDuMirZustand): Schrittergebnis<GlaubstDuMirZustand>
     if (!richtig) reingelegt.push(id);
     eintraege.push({ spieler: id, einsatz: wette.einsatz, richtig });
   }
-  // Doppelt oder nichts (DECISIONS.md), dazu +100 für den Sprecher pro reingelegtem Spieler, höchstens 300.
+  // Doppelt oder nichts (DECISIONS.md), dazu +100 für den Sprecher pro reingelegtem Spieler, höchstens 500.
   const sprecherBonus =
     reingelegt.length > 0
       ? {
           [r.sprecher]: Math.min(
-            BONUS_PRO_AUFTRITT_MAX,
+            GLAUBST_DU_MIR_MAX,
             reingelegt.length * BONUS.sprecherProReingelegtem,
           ),
         }
@@ -143,7 +143,7 @@ function aufloesen(z: GlaubstDuMirZustand): Schrittergebnis<GlaubstDuMirZustand>
                 betrag: reingelegt.length * BONUS.sprecherProReingelegtem,
                 anzahl: reingelegt.length,
               },
-              BONUS_PRO_AUFTRITT_MAX,
+              GLAUBST_DU_MIR_MAX,
             ),
           }
         : {},

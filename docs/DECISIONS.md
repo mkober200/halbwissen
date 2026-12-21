@@ -1974,3 +1974,15 @@ Format pro Eintrag:
   - **Geheim:** Lösung, spätere Hinweise und spätere Rätsel bleiben beim Host, fremde Tipps gehen ohne Text raus.
   - Rätsel, Chips und Auflösung wie am einen Handy (2 Rätsel, +100 bis +20, falsch −20).
 - **Begründung:** Der Nutzer will alle neuen Spiele sofort in der Lobby (20.12.2026). Eine Frist pro Spieler würde den nächsten Hinweis mehrfach auslösen; darum zählt nur die Uhr des Hosts.
+
+## 2026-12-21 · Glaubst du mir?: Sprecher bis 500, Einsatz mit „Chips“
+
+- **Betrifft:** „Chips im Gleichgewicht“ (Deckel für den Sprecher in Glaubst du mir?), SPEC 6.12, Texte der Auflösungen
+- **Entscheidung:**
+  - **Glaubst du mir?:** Der Sprecher bekommt weiter +100 pro reingelegtem Spieler, aber höchstens 500 statt 300 pro Auftritt (`GLAUBST_DU_MIR_MAX`). Kennst du mich? bleibt bei höchstens 300.
+  - Spielkarte „Glaubst du mir?“:
+    - Prinzip: Einer kennt die Wahrheit. Sagt er sie auch?
+    - 1. Der Sprecher sieht geheim, ob eine Behauptung stimmt. 2. Er liest einen fertigen Satz vor, der mit „stimmt“ oder „Unsinn“ endet, ehrlich oder gelogen. 3. Alle anderen wetten: Glaubst du ihm?
+    - Chips: Wetten: richtig doppelt, falsch weg. Sprecher +100 pro Reingelegtem, höchstens 500.
+  - **Einsatz-Texte:** Wo steht, worauf jemand gesetzt hat, steht jetzt „230 Chips auf Lars“ statt „230 auf Lars“ (Auflösungen, „Dein Tipp“, Gleichstand, Reaktion).
+- **Begründung:** Wunsch des Nutzers vom 21.12.2026 („da steht 230 Chips auf Lars, und bei dem Behauptung-Spiel soll das Limit 500 sein“).
