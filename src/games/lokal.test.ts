@@ -241,6 +241,12 @@ function eingeweiht(id: SpielId, z: PartieZustand, spieler: SpielerId): boolean 
     );
   }
   if (id === 'summen') return zustand.summer?.[zustand.index ?? 0] === spieler;
+  // Höher oder tiefer in der Lobby: Wer einen Vergleich beantwortet hat, sieht dessen Werte; dass
+  // spätere verdeckt bleiben, prüft logic.test („jedes Handy sieht nur die eigene Serie“).
+  if (id === 'hoeherOderTiefer') {
+    const zuege = (z.runde!.zustand as { zuege?: { fuer: SpielerId[] }[] }).zuege ?? [];
+    return zuege.some((zug) => zug.fuer.includes(spieler));
+  }
   if (id === 'erfundeneWahrheit') {
     return zustand.schritt === 'erfinden' && zustand.erfinder?.[zustand.index ?? 0] === spieler;
   }

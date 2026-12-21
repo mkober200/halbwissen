@@ -33,6 +33,9 @@ import {
   type HalbeHalbeZustand,
 } from '@/games/halbeHalbe/logic';
 import { HalbeHalbeRunde } from '@/games/halbeHalbe/ui/HalbeHalbeRunde';
+import { richtigeSeite, type Vergleich } from '@/games/hoeherOderTiefer/inhalt';
+import { hoeherOderTiefer, type HoeherOderTieferZustand } from '@/games/hoeherOderTiefer/logic';
+import { HoeherOderTieferRunde } from '@/games/hoeherOderTiefer/ui/HoeherOderTieferRunde';
 import type { Thema } from '@/games/ichTrauMirDasZu/inhalt';
 import {
   ansicht as ichTrauAnsicht,
@@ -73,6 +76,7 @@ import { EinerMeinungWartet } from './spiele/EinerMeinungWartet';
 import { EmojiWartet } from './spiele/EmojiWartet';
 import { FuenfHinweiseWartet } from './spiele/FuenfHinweiseWartet';
 import { HalbeHalbeWartet } from './spiele/HalbeHalbeWartet';
+import { HoeherOderTieferWartet } from './spiele/HoeherOderTieferWartet';
 import { IchTrauWartet } from './spiele/IchTrauWartet';
 import { LOBBY_RUNDEN } from './runden';
 import { ErfundenWartet } from './spiele/ErfundenWartet';
@@ -409,6 +413,96 @@ describe('Emoji-Rätsel auf dem eigenen Handy', () => {
     expect(screen.getByText('+40')).toBeOnTheScreen();
     await fireEvent(screen.getByText('Nächstes Rätsel'), 'pressIn');
     expect(senden).toHaveBeenCalledWith({ typ: 'weiter' });
+  });
+});
+
+describe('Höher oder tiefer auf dem eigenen Handy (DECISIONS.md „… jeder spielt seine Serie“)', () => {
+  const VERGLEICHE: Vergleich[] = Array.from({ length: 10 }, (_, i) => ({
+    id: `hot-${String(i + 1).padStart(6, '0')}`,
+    frage: 'Was ist schwerer?',
+    richtung: 'hoeher',
+    einheit: 'kg',
+    a: { name: `Groß ${i}`, wert: 200 + i },
+    b: { name: `Klein ${i}`, wert: 100 },
+  }));
+  const tu = (
+    z: HoeherOderTieferZustand,
+    aktion: Parameters<typeof hoeherOderTiefer.reduce>[1],
+  ) => {
+    const neu = hoeherOderTiefer.reduce(z, aktion, KONTEXT);
+    if (!neu.ok) throw new Error(neu.grund);
+    return neu.wert.zustand;
+  };
+  const losGehts = () => {
+    let z = hoeherOderTiefer.start(START, VERGLEICHE, new Zufall(3));
+    for (const s of SPIELER) z = tu(z, { typ: 'wette', spieler: s.id, auf: null, einsatz: 0 });
+    return z;
+  };
+  const antworte = (z: HoeherOderTieferZustand, spieler: string, gut: boolean) => {
+    const v = z.vergleiche[z.serien[spieler] ?? 0]!;
+    const r = richtigeSeite(v);
+    return tu(z, { typ: 'antwort', spieler, seite: gut ? r : r === 'a' ? 'b' : 'a' });
+  };
+
+  it('zeigt jedem seinen eigenen Vergleich und nach einem Treffer, was richtig war', async () => {
+    let z = losGehts();
+    z = antworte(z, 'a', true);
+    z = antworte(z, 'a', true);
+    // b ist noch beim ersten Vergleich, a schon beim dritten.
+    await zeige(HoeherOderTieferRunde, hoeherOderTiefer.lokal!(z, 'b'), 'b');
+    expect(screen.getByText(z.vergleiche[0]!.a.name)).toBeOnTheScreen();
+    expect(screen.getByText(/Vergleich 1 von 10/)).toBeOnTheScreen();
+    expect(screen.queryByTestId('hot-vorher')).toBeNull();
+    await screen.unmount();
+    const { senden } = await zeige(HoeherOderTieferRunde, hoeherOderTiefer.lokal!(z, 'a'), 'a');
+    expect(screen.getByText(z.vergleiche[2]!.a.name)).toBeOnTheScreen();
+    expect(screen.getByText(/Vergleich 3 von 10/)).toBeOnTheScreen();
+    expect(screen.getByTestId('hot-vorher')).toHaveTextContent(/^Richtig! Groß/);
+    await fireEvent(screen.getByTestId('hot-b'), 'pressIn');
+    expect(senden).toHaveBeenCalledWith({ typ: 'antwort', spieler: 'a', seite: 'b' });
+  });
+
+  it('sagt beim Warten nur, wie weit man selbst kam, nie den Namen eines anderen', async () => {
+    let z = losGehts();
+    z = antworte(z, 'a', true);
+    z = antworte(z, 'b', false);
+    z = antworte(z, 'a', false);
+    const zeigeWartet = (ich: string, zustand: unknown) =>
+      render(
+        <HoeherOderTieferWartet
+          ansicht={hoeherOderTiefer.oeffentlich(z)}
+          zustand={zustand}
+          ich={ich}
+          spieler={SPIELER}
+        />,
+      );
+    await zeigeWartet('a', hoeherOderTiefer.lokal!(z, 'a'));
+    expect(screen.getByText('Falsch! Deine Serie: 1')).toBeOnTheScreen();
+    expect(screen.queryByText(/Spieler/)).toBeNull();
+    await screen.unmount();
+    await zeigeWartet('b', hoeherOderTiefer.lokal!(z, 'b'));
+    expect(screen.getByText('Falsch! Deine Serie: 0')).toBeOnTheScreen();
+    await screen.unmount();
+    await zeigeWartet('x', null);
+    expect(screen.getByText(/Jeder spielt gerade seine eigene Serie/)).toBeOnTheScreen();
+  });
+
+  it('löst erst auf, wenn alle fertig sind: längste Serie zuerst', async () => {
+    let z = losGehts();
+    z = antworte(z, 'a', true);
+    z = antworte(z, 'a', false);
+    z = antworte(z, 'b', true);
+    z = antworte(z, 'b', true);
+    z = antworte(z, 'b', false);
+    z = antworte(z, 'c', false);
+    expect(z.schritt).toBe('vergleich');
+    z = antworte(z, 'd', false);
+    expect(z.schritt).toBe('aufloesung');
+    await zeige(HoeherOderTieferRunde, hoeherOderTiefer.lokal!(z, null), 'c');
+    // Erst die Spannung („Und …“), dann das Ergebnis.
+    await vor(10_000);
+    expect(screen.getByText('Spieler B hat die längste Serie!')).toBeOnTheScreen();
+    expect(screen.getByText('Serie: 2')).toBeOnTheScreen();
   });
 });
 

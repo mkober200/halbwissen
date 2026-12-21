@@ -11,6 +11,7 @@ import {
   naechsterAmZug,
   SERIE_MAX,
   stufe,
+  vergleichFuer,
   vergleichsbedarf,
 } from './logic';
 
@@ -219,35 +220,101 @@ describe('Höher oder tiefer (SPEC 6.3)', () => {
     expect(hot.reduce(z, wette('s1', 'niemand', 50), kontext(spieler)).ok).toBe(false);
   });
 
-  it('Lobby: alle gleichzeitig; liegen alle falsch, scheidet niemand aus', () => {
+  it('Lobby: jeder spielt seine Serie im eigenen Tempo, alle mit denselben Vergleichen', () => {
     const spieler = spielerListe(3);
     let { zustand } = spieleRunde(hot, start(3, 'lobby'), spieler, ohneWetten(3));
     expect(hot.schritt(zustand).offen).toEqual(['s1', 's2', 's3']);
-    ({ zustand } = spieleRunde(hot, zustand, spieler, [falsch('s1'), falsch('s2'), falsch('s3')]));
-    expect(zustand.zuege[0]?.raus).toEqual([]);
+    // s1 ist schon zwei weiter, s2 erst einen: Jeder steht an seiner eigenen Stelle.
+    ({ zustand } = spieleRunde(hot, zustand, spieler, [
+      richtig('s1'),
+      richtig('s1'),
+      richtig('s2'),
+    ]));
+    expect(zustand.serien).toEqual({ s1: 2, s2: 1, s3: 0 });
+    expect(vergleichFuer(zustand, 's1')).toBe(zustand.vergleiche[2]);
+    expect(vergleichFuer(zustand, 's2')).toBe(zustand.vergleiche[1]);
+    expect(vergleichFuer(zustand, 's3')).toBe(zustand.vergleiche[0]);
+    // Die Zeit läuft für jeden pro Vergleich neu.
+    expect(hot.zug?.(zustand, 's1')?.name).toBe('vergleich-2');
+    expect(hot.zug?.(zustand, 's3')?.name).toBe('vergleich-0');
+    // Wer falsch tippt, ist raus; die anderen spielen weiter, es gibt keinen Zwischenstand.
+    ({ zustand } = spieleRunde(hot, zustand, spieler, [falsch('s2')]));
+    expect(zustand.schritt).toBe('vergleich');
+    expect(hot.schritt(zustand).offen).toEqual(['s1', 's3']);
+    expect(zustand.zuege.at(-1)).toMatchObject({ fuer: ['s2'], raus: ['s2'] });
     const { zustand: ende, chips } = spieleRunde(hot, zustand, spieler, [
-      weiter,
+      falsch('s3'),
+      richtig('s1'),
       falsch('s1'),
-      falsch('s2'),
-      richtig('s3'),
     ]);
-    expect(ende.drin).toEqual(['s3']);
-    const { chips: bonus } = spieleRunde(hot, ende, spieler, [weiter]);
-    expect(chips).toEqual({});
-    // Gemeinsam ausgeschieden: beide teilen sich Platz 2 (bei 3 Spielern +150, je 75).
-    expect(bonus).toEqual({ s3: 300, s1: 75, s2: 75 });
+    // Erst wenn alle fertig sind, wird aufgelöst: s1 kam am weitesten.
+    expect(ende.schritt).toBe('aufloesung');
+    expect(ende.ergebnis).toMatchObject({ gewinner: ['s1'], zweite: ['s2'] });
+    // 3 Spieler: Platz 1 +300, Platz 2 +150; s3 hat keinen geschafft und bekommt nichts.
+    expect(chips).toEqual({ s1: 300, s2: 150 });
   });
 
-  it('Lobby: höchstens 10 Vergleiche', () => {
+  it('Lobby: Vergleiche vom leichtesten zum schwersten, für alle gleich', () => {
     const spieler = spielerListe(3);
-    const aktionen: (HoeherOderTieferAktion | { typ: 'weiter' })[] = [...ohneWetten(3)];
-    for (let i = 0; i < 10; i += 1)
-      aktionen.push(richtig('s1'), richtig('s2'), richtig('s3'), weiter);
+    const gemischt = vergleiche(10).map((v, i) => ({
+      ...v,
+      schwierigkeit: (((i * 7) % 3) + 1) as 1 | 2 | 3,
+      b: { ...v.b, wert: 10 + i },
+    }));
+    const z0 = hot.start({ spieler: spieler, modus: 'lobby' }, gemischt, new Zufall(1));
+    const { zustand } = spieleRunde(hot, z0, spieler, ohneWetten(3));
+    const h = zustand.vergleiche.map(haerte);
+    for (let i = 1; i < h.length; i += 1) expect(h[i]).toBeGreaterThanOrEqual(h[i - 1]!);
+  });
+
+  it('Lobby: höchstens 10 Vergleiche; wer alle schafft, teilt sich Platz 1', () => {
+    const spieler = spielerListe(3);
+    const aktionen: HoeherOderTieferAktion[] = [...ohneWetten(3)];
+    for (let i = 0; i < 10; i += 1) aktionen.push(richtig('s1'), richtig('s2'));
+    aktionen.push(falsch('s3'));
     const { zustand, chips } = spieleRunde(hot, start(3, 'lobby'), spieler, aktionen);
     expect(zustand.schritt).toBe('aufloesung');
-    expect(zustand.zuege).toHaveLength(10);
-    // Alle drei bis zum Ende drin: Sie teilen sich +300.
-    expect(chips).toEqual({ s1: 100, s2: 100, s3: 100 });
+    expect(zustand.serien).toEqual({ s1: 10, s2: 10, s3: 0 });
+    // Gleich weit vorn: Sie teilen sich die +300 (wie bisher).
+    expect(chips).toEqual({ s1: 150, s2: 150 });
+  });
+
+  it('Lobby: keine Antwort in der Zeit beendet nur die eigene Serie', () => {
+    const spieler = spielerListe(3);
+    const { zustand } = spieleRunde(hot, start(3, 'lobby'), spieler, [
+      ...ohneWetten(3),
+      richtig('s1'),
+      { typ: 'zeitAbgelaufen', spieler: 's1' },
+    ]);
+    expect(zustand.serien.s1).toBe(1);
+    expect(hot.schritt(zustand).offen).toEqual(['s2', 's3']);
+    expect(zustand.zuege.at(-1)?.antworten).toEqual({ s1: null });
+  });
+
+  it('Lobby: jedes Handy sieht nur die eigene Serie, öffentlich gibt es keinen Zwischenstand', () => {
+    const spieler = spielerListe(3);
+    const { zustand } = spieleRunde(hot, start(3, 'lobby'), spieler, [
+      ...ohneWetten(3),
+      richtig('s1'),
+      richtig('s1'),
+      falsch('s2'),
+    ]);
+    const oeffentlich = hot.oeffentlich(zustand) as Record<string, unknown>;
+    expect(oeffentlich.serien).toBeUndefined();
+    expect(oeffentlich.drin).toBeUndefined();
+    expect(oeffentlich.offen).toEqual(['s1', 's3']);
+    const s3 = hot.lokal!(zustand, 's3') as typeof zustand;
+    expect(s3.serien).toEqual({ s3: 0 });
+    expect(s3.zuege).toEqual([]);
+    // Der eigene Vergleich ohne Werte, die schon gespielten von s1 gar nicht.
+    expect(s3.vergleiche[0]?.a.name).toBe(zustand.vergleiche[0]?.a.name);
+    expect(s3.vergleiche[0]?.a.wert).toBe(0);
+    expect(s3.vergleiche[1]?.a.name).toBe('');
+    const s2 = hot.lokal!(zustand, 's2') as typeof zustand;
+    // s2 ist raus und sieht seinen Vergleich mit Werten.
+    expect(s2.zuege).toHaveLength(1);
+    expect(s2.vergleiche[0]?.a.wert).toBe(20);
+    expect(s2.vergleiche[1]?.a.wert).toBe(0);
   });
 
   it('endet, wenn die Vergleiche ausgehen', () => {
@@ -282,19 +349,19 @@ describe('Höher oder tiefer (SPEC 6.3)', () => {
     expect(nach.serien).toEqual({ s1: 0 });
   });
 
-  it('Lobby: bleibt nach dem Entfernen nur einer drin, gewinnt er', () => {
+  it('Lobby: spielt nach dem Entfernen niemand mehr, wird aufgelöst', () => {
     const spieler = spielerListe(3);
     const { zustand } = spieleRunde(hot, start(3, 'lobby'), spieler, [
       ...ohneWetten(3),
       falsch('s1'),
       richtig('s2'),
+      falsch('s2'),
       richtig('s3'),
-      weiter,
     ]);
     const nach = hot.spielerEntfernt(zustand, 's3', kontext(spieler));
     expect(nach.zustand.schritt).toBe('aufloesung');
-    expect(nach.zustand.ergebnis).toMatchObject({ gewinner: ['s2'], zweite: ['s1'] });
-    expect(nach.chips).toEqual({ s2: 300, s1: 150 });
+    expect(nach.zustand.ergebnis).toMatchObject({ gewinner: ['s2'], zweite: [] });
+    expect(nach.chips).toEqual({ s2: 300 });
   });
 
   it('verrät die Werte erst nach dem Vergleich', () => {

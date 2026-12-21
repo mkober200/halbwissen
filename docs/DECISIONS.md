@@ -2409,3 +2409,17 @@ Format pro Eintrag:
     - Chips: +75 pro Treffer. Wer am Ende die meisten hat, bekommt noch +50.
   - Lobby-Spielkarte, Chips: „+20 pro richtiger Antwort, dazu bis +20 für Tempo. Wer am Ende die meisten Chips hat, bekommt noch +50.“
 - **Begründung:** Wunsch des Nutzers (21.12.2026): zuerst „pro ding 50 bekommt und tempo nochmal bis zu 50“, dann zurückgenommen: „ne lass so wie davor nur am ende insgesamt nochmal 50 punkte“, die +50 gehen an den Besten der Runde (bestätigt mit „ja“).
+
+## 2026-12-21 · Höher oder tiefer in der Lobby: jeder spielt seine Serie
+
+- **Betrifft:** SPEC 6.3 (Höher oder tiefer), DECISIONS „Höher oder tiefer: Ablauf, Wette und Inhalte“ (Lobby-Teil), „Lobby: alle Spiele auf dem eigenen Handy“ (Höher oder tiefer), „Chips nach Platz: nach Spielerzahl“ (Höher oder tiefer in der Lobby); Lobby-Spielkarte, Anleitung „In der Lobby“, Erklärung zu Höher oder tiefer
+- **Entscheidung:**
+  - In der Lobby beantworten nicht mehr alle gleichzeitig denselben Vergleich. Jeder spielt auf dem eigenen Handy in seinem eigenen Tempo seine Serie, bis er falsch tippt, keine Antwort gibt (10 s pro Vergleich wie bisher, „Zeit halbieren“ wirkt weiter) oder alle 10 Vergleiche geschafft hat.
+  - Alle bekommen dieselben 10 Vergleiche in derselben Reihenfolge, vom leichtesten zum schwersten.
+  - Nach einem richtigen Tipp kommt sofort der nächste Vergleich; oben steht kurz, was richtig war („Richtig! Elefant 6.000 kg · Nashorn 2.300 kg“). Wer fertig ist, sieht nur das eigene Ergebnis („Falsch! Deine Serie: 4“) und wer noch spielt. Zwischenstände der anderen gibt es nicht, auch nicht für Zuschauer.
+  - Erst wenn alle fertig sind, kommt die Auflösung: wer am weitesten kam, längste Serie zuerst.
+  - Chips und Siegerwette bleiben: Chips nach Platz nach der Länge der Serie (Platz 1 +300, dahinter je nach Spielerzahl weitere Plätze), eine Serie zählt ab 1, gleich lange teilen. Die Wette geht wie am einen Handy auf die längste Serie. Die Regel „Liegen alle falsch, bleiben alle drin“ entfällt.
+  - Am einen Handy ändert sich nichts.
+  - Behoben: Nach jedem Vergleich stand in der Lobby der Name des ersten Spielers („Max ist raus“) und ob irgendwer raus war, nicht ob dieser Spieler raus war. Diesen gemeinsamen Zwischenbildschirm gibt es in der Lobby nicht mehr.
+  - Auf der Spielkarte in der Lobby stehen als Schritte 2 und 3: 2. Jeder spielt auf dem eigenen Handy in seinem Tempo: Tipp, welches von zwei Dingen mehr hat. 3. Jeder Vergleich wird schwerer, falsch beendet deine Serie. Wer am weitesten kam, seht ihr erst am Ende.
+- **Begründung:** Meldung und Wunsch des Nutzers (21.12.2026): „da steht max ist raus obwohl ich drin war und bleibt drin als ich raus war und mach so das jeder einzeln spielt in seinem eigenen tempo und nur ganz am ende aufgelöst wird wer am weitesten kam“.

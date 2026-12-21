@@ -8,10 +8,12 @@
  *   nach dem anderen spielt seine Serie, bis er falsch liegt oder SERIE_MAX Vergleiche geschafft
  *   hat. Die längste Serie +300, die zweitlängste +100 (nur bei einem einzigen Sieger). Hat
  *   niemand einen Vergleich geschafft, gewinnt keiner.
- * - Lobby: Alle beantworten denselben Vergleich gleichzeitig. Liegen alle Verbliebenen falsch,
- *   scheidet niemand aus. Höchstens 10 Vergleiche. Der Letzte im Spiel +300, wer als Letzter
- *   vor ihm ausgeschieden ist +100; bleiben mehrere übrig, bekommen alle +300.
- * In beiden Modi wird jeder Vergleich schwerer als der davor (siehe `haerte`).
+ * - Lobby (DECISIONS.md „Höher oder tiefer in der Lobby: jeder spielt seine Serie“): Alle spielen
+ *   gleichzeitig, jeder auf seinem Handy in seinem eigenen Tempo seine Serie, alle mit denselben
+ *   Vergleichen in derselben Reihenfolge, höchstens 10. Zwischenstände gibt es nicht: Erst wenn
+ *   alle fertig sind, wird aufgelöst, wer am weitesten kam.
+ * In beiden Modi zählt die Länge der Serie (Chips nach Platz), und jeder Vergleich wird schwerer
+ * als der davor (siehe `haerte`).
  * Keine Antwort in der Zeit zählt als falsch (DECISIONS.md).
  */
 import {
@@ -88,9 +90,14 @@ export type HoeherOderTieferZustand = {
   wetten: Record<SpielerId, Siegerwette | null>;
   /** Ein Handy: wer seine Serie noch spielt oder noch spielen wird; der Erste ist dran. */
   reihe: SpielerId[];
-  /** Ein Handy: richtige Vergleiche in Folge pro Spieler. */
+  /**
+   * Richtige Vergleiche in Folge pro Spieler. In der Lobby zugleich die Stelle in `vergleiche`,
+   * an der der Spieler gerade steht.
+   */
   serien: Record<SpielerId, number>;
-  /** Der laufende Vergleich: wer antworten muss und was schon gewählt ist. */
+  /**
+   * Ein Handy: wer den laufenden Vergleich beantworten muss. Lobby: wer seine Serie noch spielt.
+   */
   fuer: SpielerId[];
   antworten: Record<SpielerId, Seite | null>;
   zuege: Zug[];
@@ -133,6 +140,25 @@ export function stufe(v: Vergleich): 'leicht' | 'mittel' | 'schwer' {
 /** Der laufende Vergleich (der zuletzt begonnene). */
 export function aktuellerVergleich(z: HoeherOderTieferZustand): Vergleich | undefined {
   return z.vergleiche[z.index - 1];
+}
+
+/** Lobby: So viele Vergleiche hat jede Serie höchstens. */
+function lobbyZiel(z: HoeherOderTieferZustand): number {
+  return Math.min(VERGLEICHE_LOBBY, z.vergleiche.length);
+}
+
+/** Der Vergleich, den `spieler` gerade beantworten muss (Lobby: jeder hat seinen eigenen). */
+export function vergleichFuer(
+  z: HoeherOderTieferZustand,
+  spieler: SpielerId,
+): Vergleich | undefined {
+  if (z.schritt !== 'vergleich' || !z.fuer.includes(spieler)) return undefined;
+  return z.modus === 'lobby' ? z.vergleiche[z.serien[spieler] ?? 0] : aktuellerVergleich(z);
+}
+
+/** Lobby: die Vergleiche, die `spieler` schon beantwortet hat, der letzte zuletzt. */
+export function eigeneZuege(z: HoeherOderTieferZustand, spieler: SpielerId): Zug[] {
+  return z.zuege.filter((zug) => zug.fuer.includes(spieler));
 }
 
 /** Ein Handy: die laufende Serie des Spielers, der gerade dran ist. */
@@ -179,17 +205,17 @@ function zieheVergleich(z: HoeherOderTieferZustand, k: number, schritte: number)
 function naechsterVergleich(z: HoeherOderTieferZustand): Schrittergebnis<HoeherOderTieferZustand> {
   if (z.index >= z.vergleiche.length) return aufloesen(z);
   if (z.modus === 'lobby') {
-    if (z.drin.length <= 1 || z.zuege.length >= VERGLEICHE_LOBBY) return aufloesen(z);
-    return {
-      zustand: {
-        ...z,
-        schritt: 'vergleich',
-        vergleiche: zieheVergleich(z, z.zuege.length, VERGLEICHE_LOBBY),
-        index: z.index + 1,
-        fuer: [...z.drin],
-        antworten: {},
-      },
+    // Alle bekommen dieselben Vergleiche, vom leichtesten zum schwersten, und legen los.
+    const sortiert = [...z.vergleiche].sort((x, y) => haerte(x) - haerte(y));
+    const los: HoeherOderTieferZustand = {
+      ...z,
+      schritt: 'vergleich',
+      vergleiche: sortiert,
+      serien: Object.fromEntries(z.drin.map((id) => [id, 0])),
+      fuer: [...z.drin],
+      antworten: {},
     };
+    return lobbyZiel(los) === 0 || los.fuer.length === 0 ? aufloesen(los) : { zustand: los };
   }
   // Ein Handy: Wer dran ist, spielt weiter, bis er raus ist oder die Serie voll hat.
   const am = z.reihe[0];
@@ -206,15 +232,44 @@ function naechsterVergleich(z: HoeherOderTieferZustand): Schrittergebnis<HoeherO
   };
 }
 
-/** Alle haben geantwortet: wer falsch lag, ist raus. */
+/**
+ * Lobby: `spieler` hat seinen Vergleich beantwortet (null = keine Antwort in der Zeit). Richtig:
+ * Er bekommt den nächsten. Falsch oder alle geschafft: Seine Serie ist vorbei. Sind alle fertig,
+ * wird aufgelöst.
+ */
+function lobbyAntwort(
+  z: HoeherOderTieferZustand,
+  spieler: SpielerId,
+  seite: Seite | null,
+): Schrittergebnis<HoeherOderTieferZustand> {
+  const stelle = z.serien[spieler] ?? 0;
+  const vergleich = z.vergleiche[stelle];
+  if (!vergleich) return aufloesen(z);
+  const loesung = richtigeSeite(vergleich);
+  const richtig = seite === loesung;
+  const serie = stelle + (richtig ? 1 : 0);
+  const fertig = !richtig || serie >= lobbyZiel(z);
+  const raus = richtig ? [] : [spieler];
+  const neu: HoeherOderTieferZustand = {
+    ...z,
+    serien: { ...z.serien, [spieler]: serie },
+    zuege: [
+      ...z.zuege,
+      { vergleich, fuer: [spieler], antworten: { [spieler]: seite }, loesung, raus },
+    ],
+    drin: z.drin.filter((id) => !raus.includes(id)),
+    ausgeschieden: richtig ? z.ausgeschieden : [...z.ausgeschieden, raus],
+    fuer: fertig ? z.fuer.filter((id) => id !== spieler) : z.fuer,
+  };
+  return neu.fuer.length === 0 ? aufloesen(neu) : { zustand: neu };
+}
+
+/** Ein Handy: Der Spieler hat geantwortet. Lag er falsch, ist seine Serie vorbei. */
 function zugAuswerten(z: HoeherOderTieferZustand): Schrittergebnis<HoeherOderTieferZustand> {
   const vergleich = aktuellerVergleich(z);
   if (!vergleich) return aufloesen(z);
   const loesung = richtigeSeite(vergleich);
-  const falsch = z.fuer.filter((id) => z.antworten[id] !== loesung);
-  // Lobby: Liegen alle Verbliebenen gleichzeitig falsch, scheidet niemand aus (SPEC 6.3).
-  const alleFalsch = z.modus === 'lobby' && falsch.length === z.drin.length;
-  const raus = alleFalsch ? [] : falsch;
+  const raus = z.fuer.filter((id) => z.antworten[id] !== loesung);
   const zug: Zug = { vergleich, fuer: z.fuer, antworten: z.antworten, loesung, raus };
   let { reihe, serien } = z;
   const am = z.fuer[0];
@@ -239,14 +294,9 @@ function zugAuswerten(z: HoeherOderTieferZustand): Schrittergebnis<HoeherOderTie
 
 function aufloesen(z: HoeherOderTieferZustand): Schrittergebnis<HoeherOderTieferZustand> {
   // Chips nach Platz, Gleichstand teilt (DECISIONS.md „Chips nach Platz: nach Spielerzahl“).
-  // Ein Handy: Länge der Serie (ab 1). Lobby: wer länger drin war, liegt vorn.
+  // Länge der Serie (ab 1), in beiden Modi.
   const rang: Record<SpielerId, number> = {};
-  if (z.modus === 'einHandy') {
-    for (const id of z.teilnehmer) if ((z.serien[id] ?? 0) > 0) rang[id] = z.serien[id]!;
-  } else {
-    z.ausgeschieden.forEach((gruppe, i) => gruppe.forEach((id) => (rang[id] = i)));
-    for (const id of z.drin) rang[id] = z.ausgeschieden.length;
-  }
+  for (const id of z.teilnehmer) if ((z.serien[id] ?? 0) > 0) rang[id] = z.serien[id]!;
   const staffel = werteStaffel(rang, {
     sieger: BONUS.hoeherTieferLetzter,
     kleinerBesser: false,
@@ -343,6 +393,7 @@ export const hoeherOderTiefer: Minispiel<
         if (z.schritt !== 'vergleich') return fehler('falscher-schritt');
         if (!offen(z).includes(aktion.spieler)) return fehler('nicht-offen');
         if (aktion.seite !== 'a' && aktion.seite !== 'b') return fehler('seite-ungueltig');
+        if (z.modus === 'lobby') return erfolg(lobbyAntwort(z, aktion.spieler, aktion.seite));
         return erfolg(
           nachEingabe({ ...z, antworten: { ...z.antworten, [aktion.spieler]: aktion.seite } }),
         );
@@ -353,6 +404,7 @@ export const hoeherOderTiefer: Minispiel<
         if (z.schritt === 'wetten') {
           return erfolg(nachEingabe({ ...z, wetten: { ...z.wetten, [aktion.spieler]: null } }));
         }
+        if (z.modus === 'lobby') return erfolg(lobbyAntwort(z, aktion.spieler, null));
         return erfolg(nachEingabe({ ...z, antworten: { ...z.antworten, [aktion.spieler]: null } }));
       }
       case 'weiter': {
@@ -389,9 +441,10 @@ export const hoeherOderTiefer: Minispiel<
     };
     if (z.schritt === 'wetten') return nachEingabe(neu);
     if (z.schritt === 'vergleich') {
+      // Lobby: Spielt sonst niemand mehr, wird aufgelöst.
+      if (neu.modus === 'lobby') return neu.fuer.length === 0 ? aufloesen(neu) : { zustand: neu };
       // War er allein dran (Ein Handy), fällt sein Vergleich weg.
       if (neu.fuer.length === 0) return naechsterVergleich(neu);
-      if (neu.modus === 'lobby' && neu.drin.length <= 1) return aufloesen(neu);
       return nachEingabe(neu);
     }
     return { zustand: neu };
@@ -422,15 +475,17 @@ export const hoeherOderTiefer: Minispiel<
     const v = aktuellerVergleich(z);
     const letzter = z.zuege[z.zuege.length - 1];
     const e = z.ergebnis;
+    // Lobby: Bis zur Auflösung keine Zwischenstände, nur wer noch spielt (`offen`).
+    const verdeckt = z.modus === 'lobby' && (z.schritt === 'wetten' || z.schritt === 'vergleich');
     return {
       schritt: z.schritt,
-      drin: z.drin,
+      drin: verdeckt ? undefined : z.drin,
       offen: offen(z),
-      serien: z.serien,
+      serien: verdeckt ? undefined : z.serien,
       amZug: z.modus === 'einHandy' ? (z.reihe[0] ?? null) : null,
       // Während des Vergleichs nur Frage und Namen, die Werte erst danach.
       vergleich:
-        z.schritt === 'vergleich' && v
+        z.schritt === 'vergleich' && v && z.modus === 'einHandy'
           ? { frage: v.frage, einheit: v.einheit, namen: [v.a.name, v.b.name] }
           : undefined,
       zug:
@@ -458,7 +513,9 @@ export const hoeherOderTiefer: Minispiel<
   zug(z, spieler) {
     if (!offen(z).includes(spieler)) return null;
     if (z.schritt === 'wetten') return { name: 'wetten', timerMs: TIMER_MS.wetten };
-    return { name: `vergleich-${z.index}`, timerMs: TIMER_MS.jaNein, halbierbar: true };
+    // Lobby: Jeder hat seine eigene Stelle in der Serie, die Zeit läuft pro Vergleich neu.
+    const nr = z.modus === 'lobby' ? (z.serien[spieler] ?? 0) : z.index;
+    return { name: `vergleich-${nr}`, timerMs: TIMER_MS.jaNein, halbierbar: true };
   },
 
   lokal(z, spieler) {
@@ -476,6 +533,30 @@ export const hoeherOderTiefer: Minispiel<
       a: { ...v.a, wert: 0 },
       b: { ...v.b, wert: 0 },
     });
+    if (z.modus === 'lobby') {
+      // Jeder sieht nur seine eigene Serie: die Werte dessen, was er schon beantwortet hat, den
+      // eigenen laufenden Vergleich ohne Werte, sonst nichts. Keine Zwischenstände der anderen.
+      const eigene = spieler ? eigeneZuege(z, spieler) : [];
+      const spielt = spieler !== null && z.schritt === 'vergleich' && z.fuer.includes(spieler);
+      const stelle = spieler ? (z.serien[spieler] ?? 0) : 0;
+      const nurIch = <T>(r: Record<SpielerId, T>) =>
+        aufgeloest || !spieler ? r : spieler in r ? { [spieler]: r[spieler] as T } : {};
+      return {
+        ...z,
+        teilnehmer: ichZuerst(z.teilnehmer, spieler),
+        fuer: ichZuerst(z.fuer, spieler),
+        drin: aufgeloest ? z.drin : [],
+        serien: nurIch(z.serien),
+        // Auch nach der Auflösung nur die eigenen Vergleiche: Die Werte braucht dort niemand.
+        zuege: eigene,
+        ausgeschieden: aufgeloest ? z.ausgeschieden : [],
+        vergleiche: z.vergleiche.map((v, i) =>
+          i < eigene.length ? v : spielt && i === stelle ? ohneWerte(v) : leer(v),
+        ),
+        wetten: aufgeloest ? z.wetten : nurEigene(z.wetten, spieler),
+        antworten: {},
+      };
+    }
     const jetzt = z.index - 1;
     return {
       ...z,
@@ -502,7 +583,7 @@ export const hoeherOderTiefer: Minispiel<
       return { typ: 'wette', spieler, ...wette };
     }
     // Meist richtig, damit es auch längere Runden gibt.
-    const v = aktuellerVergleich(z);
+    const v = vergleichFuer(z, spieler);
     const richtig = v ? richtigeSeite(v) : 'a';
     const seite = zufall.zahl() < 0.75 ? richtig : richtig === 'a' ? 'b' : 'a';
     return { typ: 'antwort', spieler, seite };

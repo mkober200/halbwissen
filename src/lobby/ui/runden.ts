@@ -33,6 +33,7 @@ import { DerTopfWartet } from './spiele/DerTopfWartet';
 import { EinerMeinungWartet } from './spiele/EinerMeinungWartet';
 import { EmojiWartet } from './spiele/EmojiWartet';
 import { FuenfHinweiseWartet } from './spiele/FuenfHinweiseWartet';
+import { HoeherOderTieferWartet } from './spiele/HoeherOderTieferWartet';
 import { HalbeHalbeWartet } from './spiele/HalbeHalbeWartet';
 import { IchTrauWartet } from './spiele/IchTrauWartet';
 import { ErfundenWartet } from './spiele/ErfundenWartet';
@@ -52,7 +53,7 @@ export const LOBBY_RUNDEN: Partial<Record<SpielId, LobbyEintrag>> = {
   glaubstDuMir: eintrag(GlaubstDuMirRunde),
   handAufsHerz: eintrag(HandAufsHerzRunde),
   kennstDuMich: eintrag(KennstDuMichRunde),
-  hoeherOderTiefer: eintrag(HoeherOderTieferRunde),
+  hoeherOderTiefer: eintrag(HoeherOderTieferRunde, { Wartet: HoeherOderTieferWartet }),
   zeitstrahl: eintrag(ZeitstrahlRunde),
   summen: eintrag(SummenRunde, { Wartet: SummenWartet }),
   wundertuete: eintrag(WundertueteRunde),
