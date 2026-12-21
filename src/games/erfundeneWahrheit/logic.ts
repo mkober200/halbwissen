@@ -12,6 +12,7 @@
  */
 import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
 import { bisHier, ichZuerst, nurEigene, offeneSpieler } from '../../engine/minispiel';
+import type { Posten } from '../../engine/posten';
 import { ERFUNDENE_WAHRHEIT as EW } from '../../engine/scoring';
 import { istRichtig, levenshtein, normalisiere, toleranz } from '../../content/antwort';
 import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
@@ -142,6 +143,39 @@ export function chipsFuer(z: ErfundeneWahrheitZustand): ChipAenderung {
   return chips;
 }
 
+/**
+ * Posten der Auflösung (DECISIONS.md „Info-Knopf: Chips nach Posten“), passend zu `chipsFuer`:
+ * Wahrheit erkannt, Mitspieler auf die eigene Erfindung reingefallen, Abzug bis „höchstens 300“.
+ * `z` ist der Zustand der Auflösung; `verlauf` enthält deren Chips schon als letzten Eintrag.
+ */
+export function postenFuer(z: ErfundeneWahrheitZustand): Record<SpielerId, Posten[]> {
+  const posten: Record<SpielerId, Posten[]> = {};
+  const erfinder = erfinderVon(z);
+  let reingefallen = 0;
+  for (const [id, wahl] of Object.entries(z.wahlen)) {
+    if (wahl === null || !z.teilnehmer.includes(id)) continue;
+    const art = z.optionen[wahl]?.art;
+    if (art === 'wahr') posten[id] = [{ art: 'wahrErkannt', betrag: EW.wahr }];
+    if (art === 'erfunden' && erfinder && z.teilnehmer.includes(erfinder)) reingefallen += 1;
+  }
+  if (erfinder && reingefallen > 0) {
+    posten[erfinder] = [
+      ...(posten[erfinder] ?? []),
+      { art: 'reingefallen', betrag: reingefallen * EW.reingelegt, anzahl: reingefallen },
+    ];
+  }
+  const vorher = z.verlauf.slice(0, -1);
+  for (const [id, liste] of Object.entries(posten)) {
+    const roh = liste.reduce((s, p) => s + p.betrag, 0);
+    const bisher = vorher.reduce((s, c) => s + (c[id] ?? 0), 0);
+    const gedeckelt = Math.min(roh, Math.max(0, EW.max - bisher));
+    if (gedeckelt <= 0) delete posten[id];
+    else if (gedeckelt < roh)
+      liste.push({ art: 'hoechstens', betrag: gedeckelt - roh, anzahl: EW.max });
+  }
+  return posten;
+}
+
 function zumWaehlen(
   z: ErfundeneWahrheitZustand,
   erfindung: string | null,
@@ -221,6 +255,10 @@ export const erfundeneWahrheit: Minispiel<
   langsam: true,
   einstieg: false,
   geheimeSchluessel: ['begriffe', 'mischungen', 'optionen', 'wahlen'],
+
+  posten(z) {
+    return z.schritt === 'aufloesung' ? postenFuer(z) : null;
+  },
 
   inhaltsbedarf: begriffeAnzahl,
 

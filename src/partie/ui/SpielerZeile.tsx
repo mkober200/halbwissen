@@ -9,8 +9,10 @@ import { Schrift, SchriftFarbeProvider } from '@/ui/Schrift';
 import { Taste } from '@/ui/Taste';
 import { useTheme } from '@/ui/theme';
 import { useSchriftFaktor } from '@/ui/zugang';
-import { ChipInfoFenster, ChipInfoMarke } from './ChipInfo';
+import { ChipInfoFenster, ChipInfoMarke, sichtbarePosten } from './ChipInfo';
 import { ChipDelta } from './gemeinsam';
+import { useJokerWirkung } from './JokerKontext';
+import { usePosten } from './PostenKontext';
 import { kurzerZusatz, useZweiSpalten } from './zweiSpalten';
 import {
   abstand,
@@ -70,11 +72,14 @@ export function SpielerZeile({
   const schmal = useZweiSpalten();
   const faktor = useSchriftFaktor();
   // Steht rechts ein Gewinn oder Verlust, zeigt die Figur ihn auch im Gesicht.
-  const mitChips = isValidElement<{ betrag: number }>(hinten) && hinten.type === ChipDelta;
+  const mitChips =
+    isValidElement<{ betrag: number; spieler?: string }>(hinten) && hinten.type === ChipDelta;
   const ausDelta = mitChips ? stimmungFuer(hinten.props.betrag) : 'normal';
   // Zeile einer Auflösung (rechts stehen Chips): Ein Tipp zeigt, wie sie zustande kamen.
   const { t } = useTranslation();
   const [info, setInfo] = useState(false);
+  const wissen = usePosten();
+  const { doppelt } = useJokerWirkung();
   const zeile = (
     <View
       testID={testID}
@@ -162,6 +167,16 @@ export function SpielerZeile({
           avatar={avatar}
           zusatz={zusatz}
           chips={hinten}
+          posten={
+            hinten.props.spieler !== undefined
+              ? sichtbarePosten(
+                  wissen?.posten[hinten.props.spieler],
+                  hinten.props.betrag,
+                  doppelt.has(hinten.props.spieler),
+                )
+              : null
+          }
+          namen={wissen?.namen}
           onSchliessen={() => setInfo(false)}
         />
       ) : null}

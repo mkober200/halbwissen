@@ -11,6 +11,7 @@
  */
 import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
 import { bisHier, ichZuerst, nurEigene, offeneSpieler } from '../../engine/minispiel';
+import { bonusPosten } from '../../engine/posten';
 import { EXOT } from '../../engine/scoring';
 import { korrekturGrenzen, levenshtein, normalisiere, toleranz } from '../../content/antwort';
 import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
@@ -259,6 +260,12 @@ export const exot: Minispiel<ExotZustand, ExotAktion, Aufgabe> = {
   langsam: true,
   einstieg: false,
   geheimeSchluessel: ['aufgaben', 'eingaben', 'stimmen'],
+
+  // Einziger Posten: „Antwort, die sonst niemand hatte“ (aus den Chips des Aufdeckens).
+  posten(z) {
+    if (z.schritt !== 'aufdecken') return null;
+    return bonusPosten(z.verlauf[z.verlauf.length - 1] ?? {}, 'einzigartig');
+  },
 
   inhaltsbedarf: aufgabenAnzahl,
 

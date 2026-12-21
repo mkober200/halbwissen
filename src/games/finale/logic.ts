@@ -107,6 +107,16 @@ export type FinaleEigenes = ReturnType<typeof eigeneAnsicht>;
 export const finale: Rundenlogik<FinaleZustand, FinaleAktion, FinaleFrage> = {
   geheimeSchluessel: ['einsaetze', 'antworten'],
 
+  // Ein Posten pro Spieler: der freie Einsatz, gewonnen oder verloren.
+  posten(z) {
+    if (z.schritt !== 'aufdecken') return null;
+    return Object.fromEntries(
+      z.aufdeckung
+        .filter((a) => a.aenderung !== 0)
+        .map((a) => [a.spieler, [{ art: 'finale', betrag: a.aenderung }]]),
+    );
+  },
+
   start(kontext, inhalte) {
     const frage = inhalte[0] ?? null;
     return {

@@ -7,6 +7,7 @@ import type {
   InnereUhrZustand,
 } from '@/games/innereUhr/logic';
 import { InnereUhrRunde, Messung } from '@/games/innereUhr/ui/InnereUhrRunde';
+import { MitPosten } from '@/partie/ui/PostenKontext';
 import { spielerMitId } from '@/partie/ui/gemeinsam';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { Schrift } from '@/ui/Schrift';
@@ -36,7 +37,9 @@ export function InnereUhrLobby({ ansicht, eigenes, ich, spieler, pausiert, frist
       ergebnisse: [{ ...rest, wetten: gesetzt }],
     };
     return (
-      <InnereUhrRunde zustand={zustand} spieler={spieler} pausiert={pausiert} senden={senden} />
+      <MitPosten spiel="innereUhr" zustand={zustand} spieler={spieler}>
+        <InnereUhrRunde zustand={zustand} spieler={spieler} pausiert={pausiert} senden={senden} />
+      </MitPosten>
     );
   }
 

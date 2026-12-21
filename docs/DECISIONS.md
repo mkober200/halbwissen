@@ -1929,7 +1929,7 @@ Format pro Eintrag:
   - **Inhalt:** Figur und Name, darunter jede Angabe der Runde in einer eigenen Zeile (eigenes Ergebnis, Einsatz und worauf gesetzt wurde), ungekürzt, auch wenn die Zeile in zwei Spalten nur das eigene Ergebnis zeigt. Darunter „Chips in dieser Runde“ mit derselben grünen oder roten Pille wie in der Zeile (mit „Doppelter Einsatz“, wenn der Joker wirkt).
   - **Schließen:** Knopf „Alles klar“ oder Tipp neben das Fenster. Wechselt der Bildschirm, verschwindet es von selbst.
   - **Wo:** In allen Spielen und im Finale, am einen Handy und in der Lobby, weil alle dieselbe Zeile (`SpielerZeile` mit `ChipDelta`) benutzen. Nicht im Zwischenstand und Endstand: Dort stehen keine Angaben zur Runde.
-  - **Nicht enthalten:** Eine Aufteilung der Chips in einzelne Posten (zum Beispiel „Bonus +150, Wette −160“). Die Spiellogik liefert pro Spieler nur die Summe der Runde; die Aufteilung bräuchte eine Änderung in der Wertung jedes Spiels.
+  - **Posten:** Seit „Info-Knopf: Chips nach Posten“ zeigt das Fenster auch, woraus sich die Chips zusammensetzen.
   - **Anleitung und Einführung:** Die Anleitung erklärt das Ausrufezeichen im Abschnitt „Chips“, die Probierrunde der Einführung unter dem Ergebnis.
 - **Begründung:** Wunsch des Nutzers vom 21.12.2026: Jeder soll nach der Runde nachvollziehen können, wie seine Chips zustande kamen, gerade weil die Zeile in zwei Spalten den Einsatz nicht mehr zeigt. Der Tipp auf die ganze Zeile statt nur auf das kleine Zeichen hält die Tippfläche über 48 pt.
 
@@ -1950,3 +1950,16 @@ Format pro Eintrag:
     - 1. Gesucht ist eine Person, ein Ort oder ein Ding. Alle 10 Sekunden kommt ein Hinweis dazu, vom schweren zum leichten. 2. Wer es weiß, tippt auf seinen Namen und gibt die Lösung verdeckt ein. Jeder rät nur einmal pro Rätsel. 3. Nach dem fünften Hinweis oder wenn alle geraten haben, kommt die Lösung.
     - Chips: Richtig nach Hinweis 1: +100, nach 2: +80, nach 3: +60, nach 4: +40, nach 5: +20. Falsch: −20.
 - **Begründung:** Der Nutzer wollte am 21.12.2026 neue Spiele mit weniger Geschicklichkeit und hat „Fünf Hinweise“ ausgewählt („klingt spannend“) und den Bau mit „Ja, so bauen“ freigegeben. Bei 4 bis 5 Spielern bringt das Spiel etwa 60 bis 120 Chips pro Spieler, also im Normalbereich; die −20 halten wildes Raten beim ersten Hinweis in Grenzen.
+
+## 2026-12-21 · Info-Knopf: Chips nach Posten
+
+- **Betrifft:** „Info-Knopf in der Auflösung“ (ersetzt dort „Nicht enthalten“), alle 22 Spiele und das Finale, SPEC 15 (Anleitung, Einführung)
+- **Entscheidung:** Das Fenster hinter dem „!“ zeigt unter den Angaben der Runde einen Abschnitt „So setzen sich die Chips zusammen“: jeder Posten in einer Zeile mit seiner grünen oder roten Pille, darunter wie bisher „Chips in dieser Runde“.
+  - **Posten:** Platz (Skill-Spiele und bester Tipp), Wette auf … gewonnen / verloren / Gleichstand mit Einsatz zurück, richtig getippt, genau oder um eins getroffen, Spieler reingelegt, richtig eingeschätzt, richtige Antworten, Inhalt der Tüte und Gebot, Duell gewonnen, Treffer und Tempobonus, gesummter Song erraten, Antworten gefunden, einzigartige Antwort, echte Bedeutung erkannt, auf die Erfindung reingefallen, gleiche Antwort, Finale-Einsatz.
+  - **Deckel:** Bringt ein Spiel mehr, als es pro Auftritt geben darf, steht der volle Betrag da und darunter ein Abzug „Mehr als N gibt es hier nicht“.
+  - **Joker „Doppelter Einsatz“:** Ist die Runde im Plus, kommt eine Zeile „Joker ‚Doppelter Einsatz‘“ mit demselben Betrag dazu. Verluste zählen einfach. Die Chip-Pille in der Zeile zeigt Verluste jetzt ebenfalls einfach (vorher fälschlich verdoppelt angezeigt, gerechnet wurde schon richtig).
+  - **Wer von uns …?:** Die Wett-Posten nennen kein Ziel, damit geheim bleibt, wer für wen gestimmt hat.
+  - **Übersichten über mehrere Durchgänge** (Emoji-Rätsel und Umrisse & Flaggen in der Lobby, Summen): gleiche Posten zusammengefasst, z. B. „Platz 1 (2×)“, „3 Treffer“.
+  - **Sicherheit:** Ergeben die Posten nicht genau die Chips der Zeile (etwa bei einem alten Spielstand), zeigt das Fenster nur die Angaben und die Summe. Die Bot-Simulation prüft bei jeder Chip-Änderung, dass die Posten genau aufgehen und in der Lobby auf allen Handys gleich sind.
+  - **Anleitung und Einführung** nennen die Posten.
+- **Begründung:** Wunsch des Nutzers vom 21.12.2026 („ja, damit man es auch versteht und nachvollziehen kann“). Die Spiele liefern die Posten in ihrer Wertung mit (`posten` in `src/engine/posten.ts`, Methode `posten` jeder Rundenlogik); die Chip-Werte selbst ändern sich nicht.

@@ -19,6 +19,12 @@ import {
   WETT_MAX,
   werteWetten,
 } from '../../engine/scoring';
+import {
+  fuegePostenZusammen,
+  gedeckelterPosten,
+  type PostenListe,
+  wettPosten,
+} from '../../engine/posten';
 import { addiere, zufallsEinsatz } from '../../engine/siegerwette';
 import { TIMER_MS } from '../../engine/timer';
 import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
@@ -36,6 +42,8 @@ export type KennstDuMichErgebnis = {
   /** Wer richtig getippt hat. */
   erkannt: SpielerId[];
   chips: ChipAenderung;
+  /** Woraus sich `chips` zusammensetzt (fehlt in Ständen von vor dem 21.12.2026). */
+  posten?: PostenListe;
 };
 
 export type KennstDuMichZustand = {
@@ -115,6 +123,21 @@ function aufloesen(z: KennstDuMichZustand): Schrittergebnis<KennstDuMichZustand>
     tipps: z.tipps,
     erkannt,
     chips,
+    posten: fuegePostenZusammen(
+      wettPosten(eintraege),
+      erkannt.length > 0
+        ? {
+            [r.person]: gedeckelterPosten(
+              {
+                art: 'erkannt',
+                betrag: erkannt.length * BONUS.erkanntProTreffer,
+                anzahl: erkannt.length,
+              },
+              BONUS_PRO_AUFTRITT_MAX,
+            ),
+          }
+        : {},
+    ),
   };
   return {
     zustand: { ...z, schritt: 'aufloesung', ergebnisse: [...z.ergebnisse, ergebnis] },
@@ -135,6 +158,11 @@ export const kennstDuMich: Minispiel<KennstDuMichZustand, KennstDuMichAktion, En
   langsam: false,
   einstieg: false,
   geheimeSchluessel: ['antwort', 'tipps'],
+
+  posten(z) {
+    if (z.schritt !== 'aufloesung') return null;
+    return z.ergebnisse[z.ergebnisse.length - 1]?.posten ?? null;
+  },
 
   inhaltsbedarf: personenAnzahl,
 

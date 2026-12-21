@@ -20,6 +20,12 @@ import {
   WETT_MAX,
   werteWetten,
 } from '../../engine/scoring';
+import {
+  fuegePostenZusammen,
+  gedeckelterPosten,
+  type PostenListe,
+  wettPosten,
+} from '../../engine/posten';
 import { addiere, zufallsEinsatz } from '../../engine/siegerwette';
 import { TIMER_MS } from '../../engine/timer';
 import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
@@ -37,6 +43,8 @@ export type GlaubstDuMirErgebnis = {
   /** Wer falsch lag und dem Sprecher +50 bringt. */
   reingelegt: SpielerId[];
   chips: ChipAenderung;
+  /** Woraus sich `chips` zusammensetzt (fehlt in Ständen von vor dem 21.12.2026). */
+  posten?: PostenListe;
 };
 
 export type GlaubstDuMirZustand = {
@@ -125,6 +133,21 @@ function aufloesen(z: GlaubstDuMirZustand): Schrittergebnis<GlaubstDuMirZustand>
     wetten: z.wetten,
     reingelegt,
     chips,
+    posten: fuegePostenZusammen(
+      wettPosten(eintraege),
+      reingelegt.length > 0
+        ? {
+            [r.sprecher]: gedeckelterPosten(
+              {
+                art: 'reingelegt',
+                betrag: reingelegt.length * BONUS.sprecherProReingelegtem,
+                anzahl: reingelegt.length,
+              },
+              BONUS_PRO_AUFTRITT_MAX,
+            ),
+          }
+        : {},
+    ),
   };
   return {
     zustand: { ...z, schritt: 'aufloesung', ergebnisse: [...z.ergebnisse, ergebnis] },
@@ -143,6 +166,11 @@ export const glaubstDuMir: Minispiel<GlaubstDuMirZustand, GlaubstDuMirAktion, Be
   langsam: false,
   einstieg: false,
   geheimeSchluessel: ['runden', 'wahr', 'erklaerung'],
+
+  posten(z) {
+    if (z.schritt !== 'aufloesung') return null;
+    return z.ergebnisse[z.ergebnisse.length - 1]?.posten ?? null;
+  },
 
   inhaltsbedarf: (_spielerzahl, modus) => sprecherAnzahl(modus),
 

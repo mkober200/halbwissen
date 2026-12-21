@@ -4,6 +4,7 @@
  * Host-Menü. Geprüft wird nach jedem Schritt, dass nichts hängt und alle Regeln halten.
  */
 import { nochZiehen } from './joker';
+import { postenAbweichung } from './posten';
 import { stechenZufallsAktion } from './stechen';
 import {
   chipsVon,
@@ -268,6 +269,42 @@ export function waehleAktion(
  * Spielt eine Partie bis zum Endstand. Mit `ueberJson` geht der Zustand nach jedem Schritt
  * einmal durch JSON, wie beim Speichern und Fortsetzen nach einem Absturz (SPEC 18).
  */
+/** Enthält ein Wert irgendwo `undefined`? Die Lobby (Firebase) lehnt solche Werte ab. */
+function hatUndefiniert(wert: unknown): boolean {
+  if (wert === undefined) return true;
+  if (wert === null || typeof wert !== 'object') return false;
+  return Object.values(wert).some(hatUndefiniert);
+}
+
+/**
+ * Posten (DECISIONS.md „Info-Knopf: Chips nach Posten“): Bringt eine Rundenaktion Chips, müssen
+ * die Posten der Auflösung genau diese Chips ergeben, ohne `undefined`, und in der Lobby auf
+ * allen Handys dieselben sein.
+ */
+export function pruefePosten(z: PartieZustand, aktion: PartieAktion): string | null {
+  if (aktion.typ !== 'runde' || z.phase !== 'spiel' || !z.runde || z.pausiert) return null;
+  const logik = rundenlogik(z.runde.id);
+  const kontext = { spieler: z.spieler, chips: chipsVon(z.spieler) };
+  const ergebnis = logik.reduce(z.runde.zustand, aktion.aktion, kontext);
+  if (!ergebnis.ok) return null;
+  const { zustand, chips } = ergebnis.wert;
+  if (!chips || Object.values(chips).every((c) => c === 0)) return null;
+  if (!logik.posten) return `Keine Posten: ${z.runde.id}`;
+  const posten = logik.posten(zustand);
+  const abweichung = postenAbweichung(chips, posten);
+  if (abweichung !== null) {
+    return `Posten passen nicht: ${z.runde.id} ${abweichung} ${chips[abweichung] ?? 0} ≠ ${JSON.stringify(posten?.[abweichung])}`;
+  }
+  if (hatUndefiniert(posten)) return `Posten mit undefined: ${z.runde.id}`;
+  if (logik.lokal && logik.schritt(zustand).offen.length === 0) {
+    const anzeige = JSON.parse(JSON.stringify(logik.lokal(zustand, null))) as never;
+    if (JSON.stringify(logik.posten(anzeige)) !== JSON.stringify(posten)) {
+      return `Posten in der Lobby anders: ${z.runde.id}`;
+    }
+  }
+  return null;
+}
+
 export function spielePartie(
   seed: number,
   { ueberJson = false }: { ueberJson?: boolean } = {},
@@ -305,7 +342,13 @@ export function spielePartie(
       fehler.push(`Hänger in Phase ${z.phase} (${z.runde?.id ?? '-'})`);
       break;
     }
-    const ergebnis = reducePartie(z, waehleAktion(z, zufall, naechsteId));
+    const aktion = waehleAktion(z, zufall, naechsteId);
+    const postenFehler = pruefePosten(z, aktion);
+    if (postenFehler) {
+      fehler.push(postenFehler);
+      break;
+    }
+    const ergebnis = reducePartie(z, aktion);
     schritte += 1;
     if (!ergebnis.ok) {
       abgelehnt += 1;

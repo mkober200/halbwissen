@@ -14,6 +14,7 @@ import {
   type Schritt,
   type Schrittergebnis,
 } from '../../engine/minispiel';
+import { bonusPosten, type PostenListe } from '../../engine/posten';
 import { BONUS } from '../../engine/scoring';
 import { TIMER_MS } from '../../engine/timer';
 import { type ChipAenderung, erfolg, fehler, type SpielerId } from '../../engine/typen';
@@ -31,6 +32,8 @@ export type HandAufsHerzErgebnis = {
   /** Wer am genauesten geschätzt hat. */
   beste: SpielerId[];
   chips: ChipAenderung;
+  /** Woraus sich `chips` zusammensetzt (fehlt in Ständen von vor dem 21.12.2026). */
+  posten?: PostenListe;
 };
 
 export type HandAufsHerzZustand = {
@@ -84,6 +87,14 @@ function aufloesen(z: HandAufsHerzZustand): Schrittergebnis<HandAufsHerzZustand>
     ),
     beste,
     chips,
+    // Genau getroffen oder um eins daneben (nur das kann Chips bringen).
+    posten: Object.fromEntries(
+      Object.entries(chips).map(([id, betrag]) => {
+        const a = z.abgaben[id];
+        const art = a && a.schaetzung === jaAnzahl ? 'genau' : 'umEins';
+        return [id, bonusPosten({ [id]: betrag }, art)[id] ?? []];
+      }),
+    ),
   };
   return {
     zustand: { ...z, schritt: 'aufloesung', ergebnisse: [...z.ergebnisse, ergebnis] },
@@ -102,6 +113,11 @@ export const handAufsHerz: Minispiel<HandAufsHerzZustand, HandAufsHerzAktion, Ha
   langsam: true,
   einstieg: false,
   geheimeSchluessel: ['abgaben', 'ja'],
+
+  posten(z) {
+    if (z.schritt !== 'aufloesung') return null;
+    return z.ergebnisse[z.ergebnisse.length - 1]?.posten ?? null;
+  },
 
   // 3 Fragen, im Ein-Handy-Modus nach SPEC 3.5 weniger.
   inhaltsbedarf: fragenAnzahl,

@@ -21,6 +21,12 @@ import {
   type Schritt,
   type Schrittergebnis,
 } from '../../engine/minispiel';
+import {
+  fuegePostenZusammen,
+  type PostenListe,
+  siegerwettenPosten,
+  staffelPosten,
+} from '../../engine/posten';
 import { BONUS } from '../../engine/scoring';
 import {
   addiere,
@@ -64,6 +70,8 @@ export type HoeherOderTieferErgebnis = {
   zweite: SpielerId[];
   wetten: Record<SpielerId, Siegerwette | null>;
   chips: ChipAenderung;
+  /** Woraus sich `chips` zusammensetzt (fehlt in Ständen von vor dem 21.12.2026). */
+  posten?: PostenListe;
 };
 
 export type HoeherOderTieferZustand = {
@@ -238,16 +246,17 @@ function aufloesen(z: HoeherOderTieferZustand): Schrittergebnis<HoeherOderTiefer
     z.ausgeschieden.forEach((gruppe, i) => gruppe.forEach((id) => (rang[id] = i)));
     for (const id of z.drin) rang[id] = z.ausgeschieden.length;
   }
-  const {
-    erste: gewinner,
-    zweite,
-    bonus,
-  } = werteStaffel(rang, {
+  const staffel = werteStaffel(rang, {
     sieger: BONUS.hoeherTieferLetzter,
     kleinerBesser: false,
     spielerzahl: z.teilnehmer.length,
   });
+  const { erste: gewinner, zweite, bonus } = staffel;
   const chips = addiere(bonus, werteSiegerwetten(z.wetten, gewinner));
+  const posten = fuegePostenZusammen(
+    staffelPosten(staffel),
+    siegerwettenPosten(z.wetten, gewinner),
+  );
   return {
     zustand: {
       ...z,
@@ -255,7 +264,7 @@ function aufloesen(z: HoeherOderTieferZustand): Schrittergebnis<HoeherOderTiefer
       reihe: [],
       fuer: [],
       antworten: {},
-      ergebnis: { gewinner, zweite, wetten: z.wetten, chips },
+      ergebnis: { gewinner, zweite, wetten: z.wetten, chips, posten },
     },
     chips,
   };
@@ -280,6 +289,10 @@ export const hoeherOderTiefer: Minispiel<
   einstieg: true,
   // `vergleiche` und `wert` enthalten die Lösungen; aufgedeckt heißen die Werte `werte`.
   geheimeSchluessel: ['wetten', 'vergleiche', 'wert'],
+
+  posten(z) {
+    return z.schritt === 'aufloesung' ? (z.ergebnis?.posten ?? null) : null;
+  },
 
   inhaltsbedarf: vergleichsbedarf,
 

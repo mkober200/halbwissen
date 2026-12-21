@@ -195,7 +195,7 @@ function Aufdecken({ zustand: z, spieler, senden }: Props) {
               avatar={s.avatar}
               zusatz={t('finale.aufgedeckt', { betrag: a.einsatz, antwort: gewaehlt })}
               hervorgehoben={a.richtig && a.einsatz > 0}
-              hinten={<ChipDelta betrag={a.aenderung} />}
+              hinten={<ChipDelta betrag={a.aenderung} spieler={a.spieler} />}
             />
           );
         })}

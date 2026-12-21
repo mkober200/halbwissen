@@ -11,6 +11,12 @@ import {
   type Schritt,
   type Schrittergebnis,
 } from '../../engine/minispiel';
+import {
+  fuegePostenZusammen,
+  type PostenListe,
+  siegerwettenPosten,
+  staffelPosten,
+} from '../../engine/posten';
 import { BONUS } from '../../engine/scoring';
 import {
   addiere,
@@ -58,6 +64,8 @@ export type DurchgangErgebnis = {
   gewinner: SpielerId[];
   wetten: Record<SpielerId, Siegerwette | null>;
   chips: ChipAenderung;
+  /** Woraus sich `chips` zusammensetzt (fehlt in Ständen von vor dem 21.12.2026). */
+  posten?: PostenListe;
 };
 
 export type InnereUhrZustand = {
@@ -104,7 +112,11 @@ function aufloesen(z: InnereUhrZustand): Schrittergebnis<InnereUhrZustand> {
   const gewinner = staffel.erste;
   const bonus = staffel.bonus;
   const chips = addiere(bonus, werteSiegerwetten(z.wetten, gewinner));
-  const ergebnis = { zielSekunden: ziel, abweichungen, gewinner, wetten: z.wetten, chips };
+  const posten = fuegePostenZusammen(
+    staffelPosten(staffel),
+    siegerwettenPosten(z.wetten, gewinner),
+  );
+  const ergebnis = { zielSekunden: ziel, abweichungen, gewinner, wetten: z.wetten, chips, posten };
   return {
     zustand: { ...z, schritt: 'aufloesung', ergebnisse: [...z.ergebnisse, ergebnis] },
     chips,
@@ -170,6 +182,11 @@ export const innereUhr: Minispiel<InnereUhrZustand, InnereUhrAktion> = {
   langsam: false,
   einstieg: true,
   geheimeSchluessel: ['wetten'],
+
+  posten(z) {
+    if (z.schritt !== 'aufloesung') return null;
+    return z.ergebnisse[z.ergebnisse.length - 1]?.posten ?? null;
+  },
 
   inhaltsbedarf: () => 0,
 

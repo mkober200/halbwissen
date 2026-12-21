@@ -18,6 +18,7 @@ import {
   type Schritt,
   type Schrittergebnis,
 } from '../../engine/minispiel';
+import { bonusPosten, buendeleListen, type Posten, type PostenListe } from '../../engine/posten';
 import { UMRISSE_FLAGGEN, umrisseLobbyChips } from '../../engine/scoring';
 import { erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
 import type { Bild } from './inhalt';
@@ -32,6 +33,8 @@ export type BildRunde = {
   /** Welche der Antworten richtig war. */
   richtig: number;
   chips: Record<SpielerId, number>;
+  /** Woraus sich `chips` zusammensetzt (fehlt in Ständen von vor dem 21.12.2026). */
+  posten?: PostenListe;
 };
 
 export type UmrisseFlaggenZustand = {
@@ -50,7 +53,7 @@ export type UmrisseFlaggenZustand = {
   tipps: Record<SpielerId, Tipp>;
   /** Lobby: die abgeschlossenen Bilder. */
   runden: BildRunde[];
-  ergebnis: { chips: Record<SpielerId, number> } | null;
+  ergebnis: { chips: Record<SpielerId, number>; posten?: PostenListe } | null;
 };
 
 export type UmrisseFlaggenAktion =
@@ -64,7 +67,8 @@ function aufloesen(z: UmrisseFlaggenZustand): Schrittergebnis<UmrisseFlaggenZust
   for (const id of z.treffer) {
     if (id && z.teilnehmer.includes(id)) chips[id] = (chips[id] ?? 0) + UMRISSE_FLAGGEN.treffer;
   }
-  return { zustand: { ...z, schritt: 'aufloesung', ergebnis: { chips } }, chips };
+  const posten = bonusPosten(chips, 'treffer', (id) => z.treffer.filter((t) => t === id).length);
+  return { zustand: { ...z, schritt: 'aufloesung', ergebnis: { chips, posten } }, chips };
 }
 
 function treffer(z: UmrisseFlaggenZustand, rater: SpielerId | null) {
@@ -90,18 +94,24 @@ function loesen(z: UmrisseFlaggenZustand): Schrittergebnis<UmrisseFlaggenZustand
     z.teilnehmer.map((id) => [id, z.tipps[id] ?? { option: null, zeitMs: 0 }]),
   );
   const chips: Record<SpielerId, number> = {};
+  const posten: Record<SpielerId, Posten[]> = {};
   let schnellster: SpielerId | null = null;
   for (const id of z.teilnehmer) {
     const tipp = tipps[id]!;
     if (tipp.option !== richtig) continue;
     chips[id] = umrisseLobbyChips(tipp.zeitMs);
+    const tempo = chips[id] - UMRISSE_FLAGGEN.lobbyRichtig;
+    posten[id] = [
+      { art: 'treffer', betrag: UMRISSE_FLAGGEN.lobbyRichtig, anzahl: 1 },
+      ...(tempo > 0 ? [{ art: 'tempo', betrag: tempo } satisfies Posten] : []),
+    ];
     if (schnellster === null || tipp.zeitMs < tipps[schnellster]!.zeitMs) schnellster = id;
   }
   return {
     zustand: {
       ...z,
       schritt: 'loesung',
-      runden: [...z.runden, { getippt: tipps, richtig, chips }],
+      runden: [...z.runden, { getippt: tipps, richtig, chips, posten }],
       treffer: [...z.treffer, schnellster],
     },
     chips,
@@ -121,6 +131,19 @@ function summe(runden: readonly BildRunde[]): Record<SpielerId, number> {
   return chips;
 }
 
+/** Übersicht: „1 Treffer“ dreimal wird zu „3 Treffer“. */
+function alleTreffer(liste: Record<SpielerId, Posten[]>): Record<SpielerId, Posten[]> {
+  return Object.fromEntries(
+    Object.entries(liste).map(([id, posten]) => [
+      id,
+      // Ohne `mal`: In der Lobby darf kein Feld undefined sein (Firebase lehnt das ab).
+      posten.map(({ mal, ...p }) =>
+        p.art === 'treffer' ? { ...p, anzahl: mal ?? 1 } : mal ? { ...p, mal } : p,
+      ),
+    ]),
+  );
+}
+
 /** Ein Bild ohne Lösung, für die Handys in der Lobby. */
 const ohneLoesung = (b: Bild): Bild => ({ ...b, loesung: '', falsch: [] });
 
@@ -131,6 +154,12 @@ export const umrisseFlaggen: Minispiel<UmrisseFlaggenZustand, UmrisseFlaggenAkti
   langsam: false,
   einstieg: false,
   geheimeSchluessel: ['bilder', 'tipps'],
+
+  posten(z) {
+    if (z.schritt === 'loesung') return z.runden[z.runden.length - 1]?.posten ?? null;
+    if (z.schritt === 'aufloesung' || z.schritt === 'fertig') return z.ergebnis?.posten ?? null;
+    return null;
+  },
 
   inhaltsbedarf(_spielerzahl, modus) {
     return modus === 'lobby' ? UMRISSE_FLAGGEN.lobbyBilder : UMRISSE_FLAGGEN.bilder;
@@ -239,7 +268,14 @@ export const umrisseFlaggen: Minispiel<UmrisseFlaggenZustand, UmrisseFlaggenAkti
             return erfolg({ zustand: { ...z, index: z.index + 1, schritt: 'raten', tipps: {} } });
           }
           return erfolg({
-            zustand: { ...z, schritt: 'fertig', ergebnis: { chips: summe(z.runden) } },
+            zustand: {
+              ...z,
+              schritt: 'fertig',
+              ergebnis: {
+                chips: summe(z.runden),
+                posten: alleTreffer(buendeleListen(z.runden.map((r) => r.posten))),
+              },
+            },
           });
         }
         if (z.schritt !== 'aufloesung') return fehler('falscher-schritt');

@@ -8,6 +8,7 @@
  * „weiter“: Zuschlag für das höchste Gebot.
  */
 import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
+import type { Posten, PostenListe } from '../../engine/posten';
 import { TIMER_MS } from '../../engine/timer';
 import { WUNDERTUETE } from '../../engine/scoring';
 import { type ChipAenderung, erfolg, fehler, type SpielerId } from '../../engine/typen';
@@ -26,6 +27,8 @@ export type WundertueteErgebnis = {
   kaeufer: SpielerId | null;
   preis: number;
   chips: ChipAenderung;
+  /** Woraus sich `chips` zusammensetzt (fehlt in Ständen von vor dem 21.12.2026). */
+  posten?: PostenListe;
 };
 
 export type WundertueteZustand = {
@@ -86,6 +89,14 @@ function aufloesen(z: WundertueteZustand): Schrittergebnis<WundertueteZustand> {
     kaeufer: gebot?.spieler ?? null,
     preis: gebot?.betrag ?? 0,
     chips,
+    posten: gebot
+      ? {
+          [gebot.spieler]: [
+            { art: 'tuete', betrag: tuete.inhalt },
+            { art: 'gebot', betrag: -gebot.betrag },
+          ] satisfies Posten[],
+        }
+      : {},
   };
   return {
     zustand: { ...z, schritt: 'aufloesung', ergebnisse: [...z.ergebnisse, ergebnis] },
@@ -108,6 +119,11 @@ export const wundertuete: Minispiel<WundertueteZustand, WundertueteAktion> = {
   langsam: false,
   einstieg: false,
   geheimeSchluessel: ['tueten', 'inhalt'],
+
+  posten(z) {
+    if (z.schritt !== 'aufloesung') return null;
+    return z.ergebnisse[z.ergebnisse.length - 1]?.posten ?? null;
+  },
 
   inhaltsbedarf: () => 0,
 

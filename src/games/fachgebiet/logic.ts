@@ -13,6 +13,13 @@ import {
   type Schrittergebnis,
 } from '../../engine/minispiel';
 import { mitGeklautem } from '../../engine/joker';
+import {
+  bonusPosten,
+  fuegePostenZusammen,
+  type PostenListe,
+  siegerwettenPosten,
+  staffelPosten,
+} from '../../engine/posten';
 import { BONUS } from '../../engine/scoring';
 import {
   addiere,
@@ -44,6 +51,8 @@ export type FachgebietErgebnis = {
   /** Joker „Antwort klauen“: wer die Antworten von wem übernommen hat (Dieb → Gegner). */
   geklaut?: Record<SpielerId, SpielerId>;
   chips: ChipAenderung;
+  /** Woraus sich `chips` zusammensetzt (fehlt in Ständen von vor dem 21.12.2026). */
+  posten?: PostenListe;
 };
 
 export type FachgebietZustand = {
@@ -130,6 +139,17 @@ function aufloesen(z: FachgebietZustand): Schrittergebnis<FachgebietZustand> {
     gewaehlt,
     ...(Object.keys(geklaut).length > 0 ? { geklaut } : {}),
     chips,
+    posten: fuegePostenZusammen(
+      bonusPosten(
+        Object.fromEntries(
+          Object.entries(treffer).map(([id, n]) => [id, n * BONUS.fachgebietRichtig]),
+        ),
+        'richtigeAntworten',
+        (id) => treffer[id],
+      ),
+      staffelPosten(staffel),
+      siegerwettenPosten(z.wetten, beste, geklaut),
+    ),
   };
   return { zustand: { ...z, schritt: 'aufloesung', ergebnis }, chips };
 }
@@ -152,6 +172,10 @@ export const fachgebiet: Minispiel<FachgebietZustand, FachgebietAktion, Fachgebi
   einstieg: false,
   antwortKlauen: true,
   geheimeSchluessel: ['wetten', 'antworten', 'fragen', 'richtig'],
+
+  posten(z) {
+    return z.schritt === 'aufloesung' ? (z.ergebnis?.posten ?? null) : null;
+  },
 
   // Ein Thema pro Auftritt.
   inhaltsbedarf: () => 1,

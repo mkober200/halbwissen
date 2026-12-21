@@ -60,6 +60,12 @@ describe('Wundertüte (DECISIONS.md)', () => {
       preis: 150,
       drin: 300,
       chips: { s3: 150 },
+      posten: {
+        s3: [
+          { art: 'tuete', betrag: 300 },
+          { art: 'gebot', betrag: -150 },
+        ],
+      },
     });
     expect(chips).toEqual({ s3: 150 });
   });

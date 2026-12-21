@@ -28,6 +28,12 @@ import {
   werteSiegerwetten,
   zufallsWette,
 } from '../../engine/siegerwette';
+import {
+  bonusPosten,
+  fuegePostenZusammen,
+  type PostenListe,
+  siegerwettenPosten,
+} from '../../engine/posten';
 import { werteStaffel } from '../../engine/staffel';
 import { TIMER_MS } from '../../engine/timer';
 import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
@@ -38,6 +44,8 @@ export type ZeitstrahlErgebnis = {
   anzahl: Record<SpielerId, number>;
   erste: SpielerId[];
   chips: ChipAenderung;
+  /** Woraus sich `chips` zusammensetzt (fehlt in Ständen von vor dem 21.12.2026). */
+  posten?: PostenListe;
 };
 
 /** Ein gelegtes Ereignis und ob es richtig lag; `luecke` null = Zeit abgelaufen. */
@@ -139,13 +147,18 @@ function aufloesen(z: ZeitstrahlZustand): Schrittergebnis<ZeitstrahlZustand> {
   const werte = Object.fromEntries(z.teilnehmer.map((id) => [id, anzahl(z, id)]));
   // Nur der Beste bekommt den Bonus, Gleichstand teilt (DECISIONS.md „Chips nach Platz: nach
   // Spielerzahl“: Zeitstrahl ist ein Wissensspiel).
-  const { erste, bonus } = werteStaffel(werte, {
+  const staffel = werteStaffel(werte, {
     sieger: ZEITSTRAHL.siegerBonus,
     kleinerBesser: false,
   });
+  const { erste, bonus } = staffel;
   const chips = addiere(bonus, werteSiegerwetten(z.wetten, erste));
+  const posten = fuegePostenZusammen(
+    bonusPosten(bonus, 'platz', (id) => staffel.platz[id]),
+    siegerwettenPosten(z.wetten, erste),
+  );
   return {
-    zustand: { ...z, schritt: 'aufloesung', ergebnis: { anzahl: werte, erste, chips } },
+    zustand: { ...z, schritt: 'aufloesung', ergebnis: { anzahl: werte, erste, chips, posten } },
     chips,
   };
 }
@@ -207,6 +220,10 @@ export const zeitstrahl: Minispiel<ZeitstrahlZustand, ZeitstrahlAktion, Ereignis
   langsam: false,
   einstieg: false,
   geheimeSchluessel: ['wetten', 'stapel'],
+
+  posten(z) {
+    return z.schritt === 'aufloesung' ? (z.ergebnis?.posten ?? null) : null;
+  },
 
   inhaltsbedarf(spielerzahl, modus) {
     if (modus === 'lobby') return 1 + ZEITSTRAHL.zuegeLobby;

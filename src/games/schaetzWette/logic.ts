@@ -10,6 +10,12 @@ import {
   type Schrittergebnis,
 } from '../../engine/minispiel';
 import { mitGeklautem } from '../../engine/joker';
+import {
+  fuegePostenZusammen,
+  type PostenListe,
+  siegerwettenPosten,
+  staffelPosten,
+} from '../../engine/posten';
 import { BONUS } from '../../engine/scoring';
 import {
   addiere,
@@ -43,6 +49,8 @@ export type FragenErgebnis = {
   /** Besitzer der besten Schätzung(en). */
   gewinner: SpielerId[];
   chips: ChipAenderung;
+  /** Woraus sich `chips` zusammensetzt (fehlt in Ständen von vor dem 21.12.2026). */
+  posten?: PostenListe;
 };
 
 export type SchaetzWetteZustand = {
@@ -152,6 +160,10 @@ function aufloesen(z: SchaetzWetteZustand): Schrittergebnis<SchaetzWetteZustand>
     ...(Object.keys(geklaut).length > 0 ? { geklaut } : {}),
     gewinner,
     chips: mitWetten,
+    posten: fuegePostenZusammen(
+      staffelPosten(staffel),
+      siegerwettenPosten(z.wetten, gewinner, geklaut),
+    ),
   };
   return {
     zustand: { ...z, schritt: 'aufloesung', ergebnisse: [...z.ergebnisse, ergebnis] },
@@ -214,6 +226,11 @@ export const schaetzWette: Minispiel<SchaetzWetteZustand, SchaetzWetteAktion, Sc
   einstieg: true,
   antwortKlauen: true,
   geheimeSchluessel: ['schaetzungen', 'wetten'],
+
+  posten(z) {
+    if (z.schritt !== 'aufloesung') return null;
+    return z.ergebnisse[z.ergebnisse.length - 1]?.posten ?? null;
+  },
 
   inhaltsbedarf: fragenAnzahl,
 

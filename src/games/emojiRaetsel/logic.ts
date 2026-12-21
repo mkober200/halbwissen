@@ -19,6 +19,7 @@ import {
   type Schritt,
   type Schrittergebnis,
 } from '../../engine/minispiel';
+import { bonusPosten, buendeleListen, type PostenListe, staffelPosten } from '../../engine/posten';
 import { EMOJI_RAETSEL } from '../../engine/scoring';
 import { werteStaffel } from '../../engine/staffel';
 import { erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
@@ -34,6 +35,8 @@ export type RaetselRunde = {
   /** Platz unter den Richtigen (1 = am schnellsten). */
   platz: Record<SpielerId, number>;
   chips: Record<SpielerId, number>;
+  /** Woraus sich `chips` zusammensetzt (fehlt in Ständen von vor dem 21.12.2026). */
+  posten?: PostenListe;
 };
 
 export type EmojiRaetselZustand = {
@@ -52,7 +55,7 @@ export type EmojiRaetselZustand = {
   versuche: Record<SpielerId, string[]>;
   /** Lobby: die abgeschlossenen Rätsel. */
   runden: RaetselRunde[];
-  ergebnis: { chips: Record<SpielerId, number> } | null;
+  ergebnis: { chips: Record<SpielerId, number>; posten?: PostenListe } | null;
 };
 
 export type EmojiRaetselAktion =
@@ -71,7 +74,8 @@ function aufloesen(z: EmojiRaetselZustand): Schrittergebnis<EmojiRaetselZustand>
   for (const id of z.treffer) {
     if (id && z.teilnehmer.includes(id)) chips[id] = (chips[id] ?? 0) + EMOJI_RAETSEL.treffer;
   }
-  return { zustand: { ...z, schritt: 'aufloesung', ergebnis: { chips } }, chips };
+  const posten = bonusPosten(chips, 'treffer', (id) => z.treffer.filter((t) => t === id).length);
+  return { zustand: { ...z, schritt: 'aufloesung', ergebnis: { chips, posten } }, chips };
 }
 
 function treffer(z: EmojiRaetselZustand, rater: SpielerId | null) {
@@ -107,7 +111,13 @@ function loesen(z: EmojiRaetselZustand): Schrittergebnis<EmojiRaetselZustand> {
     const letzter = z.versuche[id]?.at(-1);
     if (zeiten[id] === null && letzter !== undefined) daneben[id] = letzter;
   }
-  const runde: RaetselRunde = { zeiten, daneben, platz: w.platz, chips: w.bonus };
+  const runde: RaetselRunde = {
+    zeiten,
+    daneben,
+    platz: w.platz,
+    chips: w.bonus,
+    posten: staffelPosten(w),
+  };
   return {
     zustand: {
       ...z,
@@ -142,6 +152,12 @@ export const emojiRaetsel: Minispiel<EmojiRaetselZustand, EmojiRaetselAktion, Em
   langsam: false,
   einstieg: false,
   geheimeSchluessel: ['raetsel', 'versuche'],
+
+  posten(z) {
+    if (z.schritt === 'loesung') return z.runden[z.runden.length - 1]?.posten ?? null;
+    if (z.schritt === 'aufloesung' || z.schritt === 'fertig') return z.ergebnis?.posten ?? null;
+    return null;
+  },
 
   inhaltsbedarf(_spielerzahl, modus) {
     return modus === 'lobby' ? EMOJI_RAETSEL.lobbyRaetsel : EMOJI_RAETSEL.raetsel;
@@ -238,7 +254,14 @@ export const emojiRaetsel: Minispiel<EmojiRaetselZustand, EmojiRaetselAktion, Em
             });
           }
           return erfolg({
-            zustand: { ...z, schritt: 'fertig', ergebnis: { chips: summe(z.runden) } },
+            zustand: {
+              ...z,
+              schritt: 'fertig',
+              ergebnis: {
+                chips: summe(z.runden),
+                posten: buendeleListen(z.runden.map((r) => r.posten)),
+              },
+            },
           });
         }
         if (z.schritt !== 'aufloesung') return fehler('falscher-schritt');

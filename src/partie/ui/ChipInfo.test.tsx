@@ -1,11 +1,12 @@
-import '@/i18n';
-
 import { fireEvent, render, screen, within } from '@testing-library/react-native';
 
 import type { Avatar } from '@/engine/typen';
 import { ChipAnzeige } from '@/ui/ChipAnzeige';
-import { chipInfoTeile } from './ChipInfo';
+import i18n from '@/i18n';
+import { chipInfoTeile, postenText, sichtbarePosten } from './ChipInfo';
 import { ChipDelta, Zeilen } from './gemeinsam';
+import { JokerKontext } from './JokerKontext';
+import { PostenKontext } from './PostenKontext';
 import { SpielerZeile } from './SpielerZeile';
 
 const AVATAR = { figur: 0, farbe: 0 } as unknown as Avatar;
@@ -110,5 +111,133 @@ describe('Info-Knopf in der Auflösung', () => {
     expect(screen.queryByTestId('ohne-info')).toBeNull();
     expect(screen.queryByTestId('stand-info')).toBeNull();
     expect(screen.queryByRole('button')).toBeNull();
+  });
+
+  it('benennt jeden Posten verständlich', () => {
+    const t = i18n.t.bind(i18n);
+    const namen = { m: 'Mia' };
+    expect(postenText(t, { art: 'platz', betrag: 90, anzahl: 2 })).toBe('Platz 2');
+    expect(postenText(t, { art: 'wetteVerloren', betrag: -160, ziel: 'm' }, namen)).toBe(
+      'Wette auf Mia verloren',
+    );
+    expect(postenText(t, { art: 'wetteGewonnen', betrag: 40 })).toBe('Wette gewonnen');
+    expect(postenText(t, { art: 'wetteZurueck', betrag: 0, ziel: 'm' }, namen)).toBe(
+      'Wette auf Mia: Gleichstand, Einsatz zurück',
+    );
+    expect(postenText(t, { art: 'reingelegt', betrag: 300, anzahl: 3 })).toBe(
+      '3 Spieler reingelegt',
+    );
+    expect(postenText(t, { art: 'richtigeAntworten', betrag: 50, anzahl: 1 })).toBe(
+      '1 richtige Antwort',
+    );
+    expect(postenText(t, { art: 'hoechstens', betrag: -100, anzahl: 300 })).toBe(
+      'Mehr als 300 gibt es hier nicht',
+    );
+    expect(postenText(t, { art: 'finale', betrag: -500 })).toBe('Finale-Einsatz verloren');
+    expect(postenText(t, { art: 'platz', betrag: 200, anzahl: 1, mal: 2 })).toBe('Platz 1 (2×)');
+  });
+
+  it('zeigt Posten nur, wenn sie genau die Chips der Zeile ergeben', () => {
+    const posten = [
+      { art: 'platz' as const, betrag: 150, anzahl: 1 },
+      { art: 'wetteVerloren' as const, betrag: -160, ziel: 'm' },
+    ];
+    expect(sichtbarePosten(posten, -10, false)).toEqual({ posten, doppelt: 0 });
+    expect(sichtbarePosten(posten, -20, false)).toBeNull();
+    expect(sichtbarePosten(undefined, 50, false)).toBeNull();
+    expect(sichtbarePosten([], 0, false)).toBeNull();
+    // Doppelter Einsatz: nur Gewinne doppelt.
+    expect(sichtbarePosten([{ art: 'platz', betrag: 150, anzahl: 1 }], 150, true)?.doppelt).toBe(
+      150,
+    );
+    expect(sichtbarePosten(posten, -10, true)?.doppelt).toBe(0);
+  });
+
+  it('listet im Fenster jeden Posten mit seinen Chips', async () => {
+    await render(
+      <PostenKontext.Provider
+        value={{
+          posten: {
+            c: [
+              { art: 'platz', betrag: 150, anzahl: 1 },
+              { art: 'wetteVerloren', betrag: -160, ziel: 'm' },
+            ],
+          },
+          namen: { m: 'Mia', c: 'Cem' },
+        }}
+      >
+        <SpielerZeile
+          name="Cem"
+          avatar={AVATAR}
+          zusatz="1.521 Tassen · 160 auf Mia"
+          hinten={<ChipDelta betrag={-10} spieler="c" />}
+          testID="cem"
+        />
+      </PostenKontext.Provider>,
+    );
+    await fireEvent.press(screen.getByTestId('cem-info'));
+    const posten = within(screen.getByTestId('chip-info-posten'));
+    expect(posten.getByText('So setzen sich die Chips zusammen')).toBeOnTheScreen();
+    expect(posten.getByText('Platz 1')).toBeOnTheScreen();
+    expect(posten.getByText('+150')).toBeOnTheScreen();
+    expect(posten.getByText('Wette auf Mia verloren')).toBeOnTheScreen();
+    expect(posten.getByText(/^[−-]160$/)).toBeOnTheScreen();
+    expect(within(screen.getByTestId('chip-info')).getByText(/^[−-]10$/)).toBeOnTheScreen();
+  });
+
+  it('ohne passende Posten bleibt es bei Angaben und Summe', async () => {
+    await render(
+      <PostenKontext.Provider
+        value={{ posten: { c: [{ art: 'platz', betrag: 150, anzahl: 1 }] }, namen: {} }}
+      >
+        <SpielerZeile
+          name="Cem"
+          avatar={AVATAR}
+          zusatz="1.521 Tassen"
+          hinten={<ChipDelta betrag={-10} spieler="c" />}
+          testID="cem"
+        />
+      </PostenKontext.Provider>,
+    );
+    await fireEvent.press(screen.getByTestId('cem-info'));
+    expect(screen.queryByTestId('chip-info-posten')).toBeNull();
+    expect(within(screen.getByTestId('chip-info')).getByText('1.521 Tassen')).toBeOnTheScreen();
+  });
+
+  it('Doppelter Einsatz: Gewinn als eigener Posten, Verlust zählt einfach', async () => {
+    const wirkung = { halbiert: new Set<string>(), doppelt: new Set(['c', 'd']) };
+    await render(
+      <JokerKontext.Provider value={wirkung}>
+        <PostenKontext.Provider
+          value={{
+            posten: {
+              c: [{ art: 'platz', betrag: 150, anzahl: 1 }],
+              d: [{ art: 'wetteVerloren', betrag: -50, ziel: 'c' }],
+            },
+            namen: { c: 'Cem', d: 'Dora' },
+          }}
+        >
+          <SpielerZeile
+            name="Cem"
+            avatar={AVATAR}
+            hinten={<ChipDelta betrag={150} spieler="c" />}
+            testID="cem"
+          />
+          <SpielerZeile
+            name="Dora"
+            avatar={AVATAR}
+            hinten={<ChipDelta betrag={-50} spieler="d" />}
+            testID="dora"
+          />
+        </PostenKontext.Provider>
+      </JokerKontext.Provider>,
+    );
+    // In der Zeile: Gewinn verdoppelt, Verlust nicht (wie die Engine rechnet).
+    expect(screen.getByText('+300 (doppelt)')).toBeOnTheScreen();
+    expect(screen.getByText(/^[−-]50$/)).toBeOnTheScreen();
+    await fireEvent.press(screen.getByTestId('cem-info'));
+    const posten = within(screen.getByTestId('chip-info-posten'));
+    expect(posten.getByText('Joker „Doppelter Einsatz“')).toBeOnTheScreen();
+    expect(posten.getAllByText('+150')).toHaveLength(2);
   });
 });

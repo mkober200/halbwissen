@@ -1,13 +1,16 @@
 /**
- * „Wie kommen meine Chips zustande?“ (DECISIONS.md „Info-Knopf in der Auflösung“): Jede Zeile
- * einer Auflösung trägt ein kleines Ausrufezeichen. Ein Tipp darauf zeigt, was der Spieler in
- * dieser Runde gemacht und gesetzt hat und wie viele Chips ihm die Runde gebracht hat.
+ * „Wie kommen meine Chips zustande?“ (DECISIONS.md „Info-Knopf in der Auflösung“ und „Info-Knopf:
+ * Chips nach Posten“): Jede Zeile einer Auflösung trägt ein kleines Ausrufezeichen. Ein Tipp
+ * darauf zeigt, was der Spieler in dieser Runde gemacht und gesetzt hat, die einzelnen Posten
+ * (Platz, Wette, Joker …) und wie viele Chips ihm die Runde gebracht hat.
  */
+import type { TFunction } from 'i18next';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal, StyleSheet, View } from 'react-native';
 
-import type { Avatar as AvatarTyp } from '@/engine/typen';
+import { type Posten, postenSumme } from '@/engine/posten';
+import type { Avatar as AvatarTyp, SpielerId } from '@/engine/typen';
 import { Avatar } from '@/ui/Avatar';
 import { Karte } from '@/ui/Karte';
 import { Knopf } from '@/ui/Knopf';
@@ -16,6 +19,7 @@ import { symbol } from '@/ui/symbole';
 import { Taste } from '@/ui/Taste';
 import { useTheme } from '@/ui/theme';
 import { abstand, goldFlaeche, kante, kraeftigerRand, radius, textAufGold } from '@/ui/tokens';
+import { ChipDelta } from './gemeinsam';
 
 /** Die einzelnen Angaben einer Zeile: „1.405 Tassen · 160 auf Mia“ wird zu zwei Zeilen. */
 export function chipInfoTeile(zusatz: string | undefined): string[] {
@@ -23,6 +27,46 @@ export function chipInfoTeile(zusatz: string | undefined): string[] {
     .split(' · ')
     .map((teil) => teil.trim())
     .filter((teil) => teil.length > 0);
+}
+
+/** Der Text eines Postens, z. B. „Wette auf Mia verloren“ oder „Platz 2“. */
+export function postenText(
+  t: TFunction,
+  p: Posten,
+  namen: Readonly<Record<SpielerId, string>> = {},
+): string {
+  const name = p.ziel !== undefined ? namen[p.ziel] : undefined;
+  let text: string;
+  if (p.art === 'wetteGewonnen' || p.art === 'wetteVerloren' || p.art === 'wetteZurueck') {
+    text = name
+      ? t(`partie.chipInfo.posten.${p.art}`, { name })
+      : t(`partie.chipInfo.posten.${p.art}Ohne`);
+  } else if (p.art === 'finale') {
+    text = t(
+      p.betrag >= 0
+        ? 'partie.chipInfo.posten.finaleGewonnen'
+        : 'partie.chipInfo.posten.finaleVerloren',
+    );
+  } else if (p.art === 'platz' || p.art === 'hoechstens') {
+    text = t(`partie.chipInfo.posten.${p.art}`, { anzahl: p.anzahl ?? 1 });
+  } else {
+    text = t(`partie.chipInfo.posten.${p.art}`, { count: p.anzahl ?? 1 });
+  }
+  return p.mal && p.mal > 1 ? t('partie.chipInfo.mal', { text, mal: p.mal }) : text;
+}
+
+/**
+ * Die Posten, die das Fenster zeigt: nur, wenn sie genau die Chips der Zeile ergeben (sonst
+ * passt etwas nicht zusammen, dann lieber nur die Summe). Mit „Doppelter Einsatz“ kommt der
+ * Gewinn ein zweites Mal dazu; Verluste zählen einfach, wie in der Engine.
+ */
+export function sichtbarePosten(
+  posten: readonly Posten[] | undefined,
+  roh: number,
+  doppelt: boolean,
+): { posten: readonly Posten[]; doppelt: number } | null {
+  if (!posten || posten.length === 0 || postenSumme(posten) !== roh) return null;
+  return { posten, doppelt: doppelt && roh > 0 ? roh : 0 };
 }
 
 /**
@@ -70,11 +114,24 @@ type Props = {
   zusatz?: string;
   /** Die Chip-Pille der Zeile (`ChipDelta`). */
   chips: ReactNode;
+  /** Woraus sich die Chips zusammensetzen (siehe `sichtbarePosten`), null = nur die Summe. */
+  posten?: { posten: readonly Posten[]; doppelt: number } | null;
+  /** Namen aller Spieler, für „Wette auf Mia“. */
+  namen?: Readonly<Record<SpielerId, string>>;
   onSchliessen: () => void;
 };
 
 /** Das Fenster mit den Angaben eines Spielers zu dieser Runde. */
-export function ChipInfoFenster({ sichtbar, name, avatar, zusatz, chips, onSchliessen }: Props) {
+export function ChipInfoFenster({
+  sichtbar,
+  name,
+  avatar,
+  zusatz,
+  chips,
+  posten,
+  namen,
+  onSchliessen,
+}: Props) {
   const { t } = useTranslation();
   const { farben, modus } = useTheme();
   const teile = chipInfoTeile(zusatz);
@@ -115,6 +172,25 @@ export function ChipInfoFenster({ sichtbar, name, avatar, zusatz, chips, onSchli
                     <Schrift style={styles.flex}>{teil}</Schrift>
                   </View>
                 ))}
+              </View>
+            ) : null}
+            {posten ? (
+              <View style={styles.teile} testID="chip-info-posten">
+                <Schrift art="etikett" gedaempft>
+                  {t('partie.chipInfo.zusammen')}
+                </Schrift>
+                {posten.posten.map((p, i) => (
+                  <View key={i} style={styles.posten}>
+                    <Schrift style={styles.flex}>{postenText(t, p, namen)}</Schrift>
+                    <ChipDelta betrag={p.betrag} />
+                  </View>
+                ))}
+                {posten.doppelt > 0 ? (
+                  <View style={styles.posten}>
+                    <Schrift style={styles.flex}>{t('partie.chipInfo.doppelt')}</Schrift>
+                    <ChipDelta betrag={posten.doppelt} />
+                  </View>
+                ) : null}
               </View>
             ) : null}
             <View style={[styles.summe, { borderTopColor: farben.linien }]}>
@@ -160,6 +236,7 @@ const styles = StyleSheet.create({
   teile: { gap: abstand.s },
   teil: { flexDirection: 'row', alignItems: 'flex-start', gap: abstand.s },
   punkt: { width: 6, height: 6, borderRadius: 3, marginTop: 10 },
+  posten: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
   summe: {
     flexDirection: 'row',
     alignItems: 'center',

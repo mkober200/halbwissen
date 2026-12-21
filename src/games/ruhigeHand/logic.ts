@@ -26,6 +26,12 @@ import {
   werteSiegerwetten,
   zufallsWette,
 } from '../../engine/siegerwette';
+import {
+  bonusPosten,
+  fuegePostenZusammen,
+  type PostenListe,
+  siegerwettenPosten,
+} from '../../engine/posten';
 import { TIMER_MS } from '../../engine/timer';
 import { type ChipAenderung, erfolg, fehler, type SpielerId } from '../../engine/typen';
 import type { Zufall } from '../../engine/zufall';
@@ -43,6 +49,8 @@ export type RuhigeHandErgebnis = {
   erste: SpielerId[];
   zweite: SpielerId[];
   chips: ChipAenderung;
+  /** Woraus sich `chips` zusammensetzt (fehlt in Ständen von vor dem 21.12.2026). */
+  posten?: PostenListe;
 };
 
 export type RuhigeHandZustand = {
@@ -112,14 +120,19 @@ function aufloesen(z: RuhigeHandZustand): Schrittergebnis<RuhigeHandZustand> {
   const imZiel = Object.fromEntries(
     Object.entries(zeiten).filter((e): e is [SpielerId, number] => e[1] !== null && e[1] > 0),
   );
-  const { erste, zweite, bonus } = werteStaffel(imZiel, {
+  const staffel = werteStaffel(imZiel, {
     sieger: RUHIGE_HAND.besterBonus,
     kleinerBesser: false,
     spielerzahl: z.teilnehmer.length,
   });
+  const { erste, zweite, bonus } = staffel;
   const chips = addiere(bonus, werteSiegerwetten(z.wetten, erste));
+  const posten = fuegePostenZusammen(
+    bonusPosten(bonus, 'platz', (id) => staffel.platz[id]),
+    siegerwettenPosten(z.wetten, erste),
+  );
   return {
-    zustand: { ...z, schritt: 'aufloesung', ergebnis: { zeiten, erste, zweite, chips } },
+    zustand: { ...z, schritt: 'aufloesung', ergebnis: { zeiten, erste, zweite, chips, posten } },
     chips,
   };
 }
@@ -138,6 +151,10 @@ export const ruhigeHand: Minispiel<RuhigeHandZustand, RuhigeHandAktion> = {
   langsam: false,
   einstieg: false,
   geheimeSchluessel: ['wetten'],
+
+  posten(z) {
+    return z.schritt === 'aufloesung' ? (z.ergebnis?.posten ?? null) : null;
+  },
 
   inhaltsbedarf: () => 0,
 

@@ -17,6 +17,7 @@ import {
   type Schritt,
   type Schrittergebnis,
 } from '../../engine/minispiel';
+import { gedeckelterPosten, type PostenListe } from '../../engine/posten';
 import { TOP_ZEHN } from '../../engine/scoring';
 import { korrekturGrenzen, levenshtein, normalisiere } from '../../content/antwort';
 import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
@@ -48,7 +49,7 @@ export type TopZehnZustand = {
   /** Lobby, „Zählt das?“: die Daumen der anderen; null = Zeit um. Geheim, bis alle fertig sind. */
   daumen: Record<SpielerId, boolean | null>;
   zuege: Zug[];
-  ergebnis: { chips: ChipAenderung } | null;
+  ergebnis: { chips: ChipAenderung; posten?: PostenListe } | null;
 };
 
 export type TopZehnAktion =
@@ -99,12 +100,29 @@ export function ordneZu(eingabe: string, liste: Liste): { rang: number; sicher: 
 
 function aufloesen(z: TopZehnZustand): Schrittergebnis<TopZehnZustand> {
   const chips: Record<SpielerId, number> = {};
+  const roh: Record<SpielerId, { anzahl: number; betrag: number }> = {};
   for (const [rang, id] of Object.entries(z.gefunden)) {
     if (!z.teilnehmer.includes(id)) continue;
     chips[id] = Math.min(TOP_ZEHN.max, (chips[id] ?? 0) + chipsFuerRang(Number(rang)));
+    const bisher = roh[id] ?? { anzahl: 0, betrag: 0 };
+    roh[id] = { anzahl: bisher.anzahl + 1, betrag: bisher.betrag + chipsFuerRang(Number(rang)) };
   }
+  const posten = Object.fromEntries(
+    Object.entries(roh)
+      .filter(([, r]) => r.betrag > 0)
+      .map(([id, r]) => [
+        id,
+        gedeckelterPosten({ art: 'gefunden', betrag: r.betrag, anzahl: r.anzahl }, TOP_ZEHN.max),
+      ]),
+  );
   return {
-    zustand: { ...z, schritt: 'aufloesung', pruefung: null, daumen: {}, ergebnis: { chips } },
+    zustand: {
+      ...z,
+      schritt: 'aufloesung',
+      pruefung: null,
+      daumen: {},
+      ergebnis: { chips, posten },
+    },
     chips,
   };
 }
@@ -195,6 +213,10 @@ export const topZehn: Minispiel<TopZehnZustand, TopZehnAktion, Liste> = {
   langsam: false,
   einstieg: false,
   geheimeSchluessel: ['liste', 'daumen'],
+
+  posten(z) {
+    return z.schritt === 'aufloesung' ? (z.ergebnis?.posten ?? null) : null;
+  },
 
   inhaltsbedarf: () => 1,
 

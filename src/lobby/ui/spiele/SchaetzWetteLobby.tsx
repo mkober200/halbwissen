@@ -8,6 +8,7 @@ import type {
 } from '@/games/schaetzWette/logic';
 import { einheitHinweis, SchaetzEingabe } from '@/games/schaetzWette/ui/SchaetzEingabe';
 import { SchaetzWetteRunde } from '@/games/schaetzWette/ui/SchaetzWetteRunde';
+import { MitPosten } from '@/partie/ui/PostenKontext';
 import { FrageKopf, spielerMitId, useKurzerBildschirm } from '@/partie/ui/gemeinsam';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { Knopf } from '@/ui/Knopf';
@@ -48,7 +49,14 @@ export function SchaetzWetteLobby({
       ergebnisse: [{ ...rest, schaetzungen: aufgedeckt, wetten: gesetzt }],
     };
     return (
-      <SchaetzWetteRunde zustand={zustand} spieler={spieler} pausiert={pausiert} senden={senden} />
+      <MitPosten spiel="schaetzWette" zustand={zustand} spieler={spieler}>
+        <SchaetzWetteRunde
+          zustand={zustand}
+          spieler={spieler}
+          pausiert={pausiert}
+          senden={senden}
+        />
+      </MitPosten>
     );
   }
 

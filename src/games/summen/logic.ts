@@ -12,6 +12,7 @@ import {
   type Schritt,
   type Schrittergebnis,
 } from '../../engine/minispiel';
+import { buendele, type Posten, type PostenListe } from '../../engine/posten';
 import { SUMMEN } from '../../engine/scoring';
 import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
 import type { Song } from './inhalt';
@@ -41,7 +42,7 @@ export type SummenZustand = {
   /** Geheim bis zur Auflösung: der gewählte Song des aktuellen Summers. */
   gewaehlt: Song | null;
   auftritte: SummAuftritt[];
-  ergebnis: { chips: ChipAenderung } | null;
+  ergebnis: { chips: ChipAenderung; posten?: PostenListe } | null;
 };
 
 export type SummenAktion =
@@ -70,16 +71,26 @@ export function neueMoeglich(z: SummenZustand): boolean {
 
 function aufloesen(z: SummenZustand): Schrittergebnis<SummenZustand> {
   const chips: Record<SpielerId, number> = {};
-  const plus = (id: SpielerId, betrag: number) => {
-    if (z.teilnehmer.includes(id)) chips[id] = (chips[id] ?? 0) + betrag;
+  const einzeln: Record<SpielerId, Posten[]> = {};
+  const plus = (id: SpielerId, betrag: number, art: 'treffer' | 'erraten') => {
+    if (!z.teilnehmer.includes(id)) return;
+    chips[id] = (chips[id] ?? 0) + betrag;
+    einzeln[id] = [...(einzeln[id] ?? []), { art, betrag }];
   };
   for (const a of z.auftritte) {
     if (!a.rater) continue;
     const anteil = a.halb ? 0.5 : 1;
-    plus(a.rater, Math.round(SUMMEN.rater * anteil));
-    plus(a.summer, Math.round(SUMMEN.summer * anteil));
+    plus(a.rater, Math.round(SUMMEN.rater * anteil), 'treffer');
+    plus(a.summer, Math.round(SUMMEN.summer * anteil), 'erraten');
   }
-  return { zustand: { ...z, schritt: 'aufloesung', ergebnis: { chips } }, chips };
+  // Pro Spieler zusammengefasst: „2 Songs erraten +100“, „1-mal wurde dein Song erkannt +50“.
+  const posten = Object.fromEntries(
+    Object.entries(einzeln).map(([id, liste]) => [
+      id,
+      buendele(liste).map(({ mal, ...p }) => ({ ...p, anzahl: mal ?? 1 })),
+    ]),
+  );
+  return { zustand: { ...z, schritt: 'aufloesung', ergebnis: { chips, posten } }, chips };
 }
 
 /** Zum nächsten Summer, der noch mitspielt, oder zur Auflösung. */
@@ -130,6 +141,10 @@ export const summen: Minispiel<SummenZustand, SummenAktion, Song> = {
   langsam: false,
   einstieg: false,
   geheimeSchluessel: ['songs', 'gewaehlt'],
+
+  posten(z) {
+    return z.schritt === 'aufloesung' ? (z.ergebnis?.posten ?? null) : null;
+  },
 
   inhaltsbedarf(spielerzahl, modus) {
     return summerAnzahl(spielerzahl, modus) * (1 + SUMMEN.neueMax) * SUMMEN.vorschlaege;

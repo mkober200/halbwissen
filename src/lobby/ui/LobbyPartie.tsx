@@ -19,6 +19,7 @@ import { Spannung, spielerMitId } from '@/partie/ui/gemeinsam';
 import { HostMenue } from '@/partie/ui/HostMenue';
 import { JokerErklaerung } from '@/partie/ui/Joker';
 import { JokerKontext } from '@/partie/ui/JokerKontext';
+import { MitPosten } from '@/partie/ui/PostenKontext';
 import { JokerZiehen } from '@/partie/ui/JokerZiehen';
 import { MusikKnopf } from '@/partie/ui/MusikKnopf';
 import { SpielkartenAnsicht } from '@/partie/ui/SpielkartenAnsicht';
@@ -549,21 +550,23 @@ function Inhalt({ sicht, zustand: z, onVerlassen }: TeilProps & { onVerlassen: (
             return <Schrift testID="lobby-spiel-fehlt">{t('lobby.spielFehlt')}</Schrift>;
           }
           return (
-            <LobbySpiel
-              // Ein neuer Auftritt beginnt frisch, auch wenn dasselbe Spiel noch einmal kommt.
-              key={`${partie.rundeIndex}-${runde.id}`}
-              eintrag={eintrag}
-              ansicht={runde.ansicht}
-              anzeige={runde.anzeige}
-              privat={privat}
-              ich={ich}
-              istHost={istHost}
-              spieler={partie.spieler}
-              pausiert={partie.pausiert}
-              frist={frist}
-              abgelehnt={sicht.abgelehnt?.nr ?? null}
-              senden={rundeSenden}
-            />
+            <MitPosten spiel={runde.id} zustand={runde.anzeige} spieler={partie.spieler}>
+              <LobbySpiel
+                // Ein neuer Auftritt beginnt frisch, auch wenn dasselbe Spiel noch einmal kommt.
+                key={`${partie.rundeIndex}-${runde.id}`}
+                eintrag={eintrag}
+                ansicht={runde.ansicht}
+                anzeige={runde.anzeige}
+                privat={privat}
+                ich={ich}
+                istHost={istHost}
+                spieler={partie.spieler}
+                pausiert={partie.pausiert}
+                frist={frist}
+                abgelehnt={sicht.abgelehnt?.nr ?? null}
+                senden={rundeSenden}
+              />
+            </MitPosten>
           );
         }
       }

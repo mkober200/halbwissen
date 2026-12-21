@@ -57,7 +57,7 @@
       "ergebnis": "{{sekunden}} s daneben!",
       "keineEingabe": "Diesmal keine Zeit gestoppt.",
       "erklaerung": "In einer echten Partie bekommt, wer am genauesten stoppt, +{{bonus}} Chips. Hier ist es nur zum Üben, deine Chips bleiben gleich.",
-      "info": "Nach jeder Runde siehst du alle Spieler mit ihren Chips. Tipp auf einen Spieler mit dem kleinen Ausrufezeichen, dann siehst du, wie seine Chips zustande kamen.",
+      "info": "Nach jeder Runde siehst du alle Spieler mit ihren Chips. Tipp auf einen Spieler mit dem kleinen Ausrufezeichen, dann siehst du, woraus sich seine Chips zusammensetzen: Bonus, Wette und Joker einzeln.",
       "nochmal": "Nochmal"
     }
   },
@@ -545,7 +545,7 @@
       "p3": "Rettungsring: Wer zu Beginn einer Runde 0 Chips hat, bekommt 50 Chips.",
       "p4": "In den meisten Spielen bekommt nur der Beste den Bonus. In sechs Spielen gibt es Chips nach Platz, siehe nächster Abschnitt.",
       "p5": "Gleichstand an der Spitze: Hast du auf einen der Gleichen gesetzt, bekommst du deinen Einsatz zurück. Hast du auf jemand anderen gesetzt, ist der Einsatz weg. Bei „Wer von uns …?“ gibt es bei Gleichstand an der Spitze keinen Bonus für Tipps.",
-      "p6": "Nachvollziehen: In jeder Auflösung trägt jeder Spieler ein kleines Ausrufezeichen an der Figur. Tipp auf den Spieler, dann siehst du, was er in der Runde gemacht und gesetzt hat und wie viele Chips sie ihm gebracht hat."
+      "p6": "Nachvollziehen: In jeder Auflösung trägt jeder Spieler ein kleines Ausrufezeichen an der Figur. Tipp auf den Spieler, dann siehst du, was er in der Runde gemacht und gesetzt hat und woraus sich seine Chips zusammensetzen, zum Beispiel „Platz 1 +150“ und „Wette auf Mia verloren −160“."
     },
     "plaetze": {
       "titel": "Chips nach Platz",
@@ -649,8 +649,48 @@
     "chipInfo": {
       "oeffnen": "{{name}}: ansehen, wie die Chips dieser Runde zustande kommen",
       "runde": "So lief diese Runde",
+      "zusammen": "So setzen sich die Chips zusammen",
       "chips": "Chips in dieser Runde",
-      "zu": "Alles klar"
+      "zu": "Alles klar",
+      "mal": "{{text}} ({{mal}}×)",
+      "doppelt": "Joker „Doppelter Einsatz“",
+      "posten": {
+        "platz": "Platz {{anzahl}}",
+        "wetteGewonnen": "Wette auf {{name}} gewonnen",
+        "wetteGewonnenOhne": "Wette gewonnen",
+        "wetteVerloren": "Wette auf {{name}} verloren",
+        "wetteVerlorenOhne": "Wette verloren",
+        "wetteZurueck": "Wette auf {{name}}: Gleichstand, Einsatz zurück",
+        "wetteZurueckOhne": "Gleichstand, Einsatz zurück",
+        "richtigerTipp": "Richtig getippt",
+        "genau": "Anzahl genau getroffen",
+        "umEins": "Um eins daneben",
+        "reingelegt_one": "1 Spieler reingelegt",
+        "reingelegt_other": "{{count}} Spieler reingelegt",
+        "erkannt_one": "1 Spieler hat richtig getippt",
+        "erkannt_other": "{{count}} Spieler haben richtig getippt",
+        "richtigeAntworten_one": "1 richtige Antwort",
+        "richtigeAntworten_other": "{{count}} richtige Antworten",
+        "tuete": "Inhalt der Tüte",
+        "gebot": "Gebot bezahlt",
+        "duell": "Duell gewonnen",
+        "treffer_one": "1 Treffer",
+        "treffer_other": "{{count}} Treffer",
+        "tempo": "Schnell geantwortet",
+        "erraten_one": "Gesummter Song wurde erraten",
+        "erraten_other": "{{count}} gesummte Songs wurden erraten",
+        "gefunden_one": "1 Antwort gefunden",
+        "gefunden_other": "{{count}} Antworten gefunden",
+        "einzigartig": "Antwort, die sonst niemand hatte",
+        "wahrErkannt": "Echte Bedeutung erkannt",
+        "reingefallen_one": "1 Spieler auf die Erfindung reingefallen",
+        "reingefallen_other": "{{count}} Spieler auf die Erfindung reingefallen",
+        "gleicheAntwort_one": "1 Spieler mit derselben Antwort",
+        "gleicheAntwort_other": "{{count}} Spieler mit derselben Antwort",
+        "hoechstens": "Mehr als {{anzahl}} gibt es hier nicht",
+        "finaleGewonnen": "Finale-Einsatz gewonnen",
+        "finaleVerloren": "Finale-Einsatz verloren"
+      }
     },
     "weiter": "Weiter",
     "fertig": "Fertig",

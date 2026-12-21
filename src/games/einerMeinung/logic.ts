@@ -9,6 +9,7 @@
  */
 import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
 import { bisHier, ichZuerst, nurEigene, offeneSpieler } from '../../engine/minispiel';
+import type { Posten } from '../../engine/posten';
 import { EINER_MEINUNG } from '../../engine/scoring';
 import { levenshtein, normalisiere, toleranz } from '../../content/antwort';
 import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
@@ -141,6 +142,30 @@ export function chipsFuer(
   return chips;
 }
 
+/**
+ * Posten der Auflösung (DECISIONS.md „Info-Knopf: Chips nach Posten“): „+30 für jeden mit
+ * derselben Antwort“ und, wo der Deckel greift, der Abzug bis „höchstens 150“.
+ */
+export function postenFuer(
+  gruppen: readonly Gruppe[],
+  bilanzVorher: Readonly<Record<SpielerId, number>> = {},
+): Record<SpielerId, Posten[]> {
+  const posten: Record<SpielerId, Posten[]> = {};
+  for (const g of gruppen) {
+    const andere = g.spieler.length - 1;
+    const roh = EINER_MEINUNG.proGleichem * andere;
+    if (roh <= 0) continue;
+    for (const id of g.spieler) {
+      const wert = Math.min(roh, Math.max(0, EINER_MEINUNG.max - (bilanzVorher[id] ?? 0)));
+      posten[id] = [{ art: 'gleicheAntwort', betrag: roh, anzahl: andere }];
+      if (wert < roh) {
+        posten[id].push({ art: 'hoechstens', betrag: wert - roh, anzahl: EINER_MEINUNG.max });
+      }
+    }
+  }
+  return posten;
+}
+
 function aktuelle(z: EinerMeinungZustand): Frage | null {
   return z.fragen[z.index] ?? null;
 }
@@ -221,6 +246,18 @@ export const einerMeinung: Minispiel<EinerMeinungZustand, EinerMeinungAktion, Fr
   langsam: true,
   einstieg: false,
   geheimeSchluessel: ['eingaben'],
+
+  posten(z) {
+    if (z.schritt !== 'aufloesung') return null;
+    // Stand vor dieser Frage: die Bilanz ohne die Chips, die diese Auflösung gebracht hat.
+    const letzte = z.verlauf[z.verlauf.length - 1] ?? {};
+    const vorher = Object.fromEntries(
+      Object.entries(z.bilanz).map(([id, wert]) => [id, wert - (letzte[id] ?? 0)]),
+    );
+    const posten = postenFuer(z.gruppen, vorher);
+    // Wer wegen des Deckels nichts mehr bekam, hat auch keine Posten.
+    return Object.fromEntries(Object.entries(posten).filter(([id]) => (letzte[id] ?? 0) > 0));
+  },
 
   inhaltsbedarf: fragenAnzahl,
 

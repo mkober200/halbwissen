@@ -10,6 +10,12 @@ import {
   type Schritt,
   type Schrittergebnis,
 } from '../../engine/minispiel';
+import {
+  bonusPosten,
+  fuegePostenZusammen,
+  type PostenListe,
+  siegerwettenPosten,
+} from '../../engine/posten';
 import { BONUS } from '../../engine/scoring';
 import {
   addiere,
@@ -34,6 +40,8 @@ export type WerVonUnsErgebnis = {
   /** Einsätze auf die Tipps, für die Awards (Zocker des Abends). */
   einsaetze: Record<SpielerId, number>;
   chips: ChipAenderung;
+  /** Woraus sich `chips` zusammensetzt (fehlt in Ständen von vor dem 21.12.2026). */
+  posten?: PostenListe;
 };
 
 export type WerVonUnsZustand = {
@@ -96,6 +104,13 @@ function aufloesen(z: WerVonUnsZustand): Schrittergebnis<WerVonUnsZustand> {
   const einsaetze = Object.fromEntries(
     Object.entries(z.abgaben).map(([id, a]) => [id, a?.einsatz ?? 0]),
   );
+  // Wer für wen gestimmt hat, bleibt geheim: Die Wett-Posten nennen kein Ziel.
+  const wettPostenOhneZiel = Object.fromEntries(
+    Object.entries(siegerwettenPosten(wetten, spitze)).map(([id, posten]) => [
+      id,
+      posten.map(({ ziel: _ziel, ...rest }) => rest),
+    ]),
+  );
   const ergebnis: WerVonUnsErgebnis = {
     frage,
     stimmenProPerson,
@@ -103,6 +118,7 @@ function aufloesen(z: WerVonUnsZustand): Schrittergebnis<WerVonUnsZustand> {
     richtigGetippt,
     einsaetze,
     chips,
+    posten: fuegePostenZusammen(bonusPosten(bonus, 'richtigerTipp'), wettPostenOhneZiel),
   };
   return {
     zustand: { ...z, schritt: 'aufloesung', ergebnisse: [...z.ergebnisse, ergebnis] },
@@ -134,6 +150,7 @@ function ansicht(z: WerVonUnsZustand) {
             // Die Einsätze stehen in der Auflösung neben den Chips; die Stimmen nie.
             gesetzt: letztes.einsaetze,
             chips: letztes.chips,
+            ...(letztes.posten ? { posten: letztes.posten } : {}),
           }
         : undefined,
   };
@@ -154,6 +171,11 @@ export const werVonUns: Minispiel<WerVonUnsZustand, WerVonUnsAktion, WerVonUnsFr
   langsam: true,
   einstieg: true,
   geheimeSchluessel: ['abgaben', 'stimme'],
+
+  posten(z) {
+    if (z.schritt !== 'aufloesung') return null;
+    return z.ergebnisse[z.ergebnisse.length - 1]?.posten ?? null;
+  },
 
   inhaltsbedarf: fragenAnzahl,
 

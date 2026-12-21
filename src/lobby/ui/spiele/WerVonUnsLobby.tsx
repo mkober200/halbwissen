@@ -9,6 +9,7 @@ import type {
   WerVonUnsZustand,
 } from '@/games/werVonUns/logic';
 import { WerVonUnsRunde } from '@/games/werVonUns/ui/WerVonUnsRunde';
+import { MitPosten } from '@/partie/ui/PostenKontext';
 import { FrageKopf, spielerMitId } from '@/partie/ui/gemeinsam';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 
@@ -37,7 +38,9 @@ export function WerVonUnsLobby({ ansicht, eigenes, ich, spieler, pausiert, frist
       ergebnisse: [{ ...rest, frage, einsaetze: gesetzt }],
     };
     return (
-      <WerVonUnsRunde zustand={zustand} spieler={spieler} pausiert={pausiert} senden={senden} />
+      <MitPosten spiel="werVonUns" zustand={zustand} spieler={spieler}>
+        <WerVonUnsRunde zustand={zustand} spieler={spieler} pausiert={pausiert} senden={senden} />
+      </MitPosten>
     );
   }
 

@@ -72,6 +72,7 @@ import { HostMenue } from '@/partie/ui/HostMenue';
 import { bildschirmSchluessel } from '@/partie/bildschirmSchluessel';
 import { JokerTor } from '@/partie/ui/Joker';
 import { JokerKontext } from '@/partie/ui/JokerKontext';
+import { MitPosten } from '@/partie/ui/PostenKontext';
 import { MusikKnopf } from '@/partie/ui/MusikKnopf';
 import { SpielkartenAnsicht } from '@/partie/ui/SpielkartenAnsicht';
 import { RundenStart } from '@/partie/ui/RundenStart';
@@ -164,7 +165,9 @@ export default function Partie() {
       onMenue={z.phase !== 'endstand' ? () => setMenue(true) : undefined}
     >
       <JokerKontext.Provider value={jokerWirkung}>
-        <Inhalt zustand={z} weiter={weiter} />
+        <MitPosten spiel={z.runde?.id ?? null} zustand={z.runde?.zustand} spieler={z.spieler}>
+          <Inhalt zustand={z} weiter={weiter} />
+        </MitPosten>
       </JokerKontext.Provider>
       <HostMenue
         // Im Endstand ist das Menü nie offen, damit nichts über „Revanche“ liegt.

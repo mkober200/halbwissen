@@ -176,6 +176,11 @@ describe('Emoji-Rätsel in der Lobby (DECISIONS.md „Emoji-Rätsel in der Lobby
         daneben: { s4: 'Irgendwas' },
         platz: { s2: 1, s1: 2, s3: 3 },
         chips: { s2: 80, s1: 50, s3: 25 },
+        posten: {
+          s2: [{ art: 'platz', betrag: 80, anzahl: 1 }],
+          s1: [{ art: 'platz', betrag: 50, anzahl: 2 }],
+          s3: [{ art: 'platz', betrag: 25, anzahl: 3 }],
+        },
       },
     ]);
     expect(z.treffer).toEqual(['s2']);
@@ -250,7 +255,13 @@ describe('Emoji-Rätsel in der Lobby (DECISIONS.md „Emoji-Rätsel in der Lobby
     }
     expect(emojiRaetsel.fertig(z)).toBe(true);
     expect(gesamt).toEqual({ s1: 160, s2: 160 });
-    expect(z.ergebnis).toEqual({ chips: { s1: 160, s2: 160 } });
+    expect(z.ergebnis).toEqual({
+      chips: { s1: 160, s2: 160 },
+      posten: {
+        s1: [{ art: 'platz', betrag: 160, anzahl: 1, mal: 2 }],
+        s2: [{ art: 'platz', betrag: 160, anzahl: 1, mal: 2 }],
+      },
+    });
     expect(emojiRaetsel.statistik(z)).toEqual({ s1: { skillSiege: 2 }, s2: { skillSiege: 2 } });
   });
 

@@ -31,6 +31,12 @@ import {
   werteSiegerwetten,
   zufallsWette,
 } from '../../engine/siegerwette';
+import {
+  bonusPosten,
+  fuegePostenZusammen,
+  type PostenListe,
+  siegerwettenPosten,
+} from '../../engine/posten';
 import { TIMER_MS } from '../../engine/timer';
 import { werteZeitrennen, aufgabenInPartie, zeitrennenAufgaben } from '../../engine/zeitrennen';
 import { erfolg, fehler, type SpielerId } from '../../engine/typen';
@@ -68,6 +74,8 @@ export type SalatErgebnis = {
   erste: SpielerId[];
   platz: Record<SpielerId, number>;
   chips: Record<SpielerId, number>;
+  /** Woraus sich `chips` zusammensetzt (fehlt in Ständen von vor dem 21.12.2026). */
+  posten?: PostenListe;
 };
 
 export type BuchstabensalatZustand = {
@@ -146,7 +154,11 @@ function aufloesen(z: BuchstabensalatZustand): Schrittergebnis<BuchstabensalatZu
   );
   const w = werteZeitrennen(zeiten, fehlgeschlagen);
   const chips = addiere(w.bonus, werteSiegerwetten(z.wetten, w.erste));
-  const ergebnis = { zeiten, erste: w.erste, platz: w.platz, chips };
+  const posten = fuegePostenZusammen(
+    bonusPosten(w.bonus, 'platz', (id) => w.platz[id]),
+    siegerwettenPosten(z.wetten, w.erste),
+  );
+  const ergebnis = { zeiten, erste: w.erste, platz: w.platz, chips, posten };
   return { zustand: { ...z, schritt: 'aufloesung', ergebnis }, chips };
 }
 
@@ -184,6 +196,10 @@ export const buchstabensalat: Minispiel<BuchstabensalatZustand, BuchstabensalatA
   langsam: false,
   einstieg: false,
   geheimeSchluessel: ['wort', 'wetten'],
+
+  posten(z) {
+    return z.schritt === 'aufloesung' ? (z.ergebnis?.posten ?? null) : null;
+  },
 
   inhaltsbedarf: () => 0,
 

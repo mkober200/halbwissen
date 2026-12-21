@@ -25,6 +25,12 @@ import {
   werteSiegerwetten,
   zufallsWette,
 } from '../../engine/siegerwette';
+import {
+  bonusPosten,
+  fuegePostenZusammen,
+  type PostenListe,
+  siegerwettenPosten,
+} from '../../engine/posten';
 import { TIMER_MS } from '../../engine/timer';
 import { type ChipAenderung, erfolg, fehler, type SpielerId } from '../../engine/typen';
 import { werteStaffel } from '../../engine/staffel';
@@ -52,6 +58,8 @@ export type ChipturmErgebnis = {
   zweite: SpielerId[];
   wetten: Record<SpielerId, Siegerwette | null>;
   chips: ChipAenderung;
+  /** Woraus sich `chips` zusammensetzt (fehlt in Ständen von vor dem 21.12.2026). */
+  posten?: PostenListe;
 };
 
 export type ChipturmZustand = {
@@ -146,7 +154,11 @@ function aufloesen(z: ChipturmZustand): Schrittergebnis<ChipturmZustand> {
   });
   const { erste, zweite, bonus } = staffel;
   const chips = addiere(bonus, werteSiegerwetten(z.wetten, erste));
-  const ergebnis = { hoehen, erste, zweite, wetten: z.wetten, chips };
+  const posten = fuegePostenZusammen(
+    bonusPosten(bonus, 'platz', (id) => staffel.platz[id]),
+    siegerwettenPosten(z.wetten, erste),
+  );
+  const ergebnis = { hoehen, erste, zweite, wetten: z.wetten, chips, posten };
   return { zustand: { ...z, schritt: 'aufloesung', ergebnis }, chips };
 }
 
@@ -164,6 +176,10 @@ export const chipturm: Minispiel<ChipturmZustand, ChipturmAktion> = {
   langsam: false,
   einstieg: false,
   geheimeSchluessel: ['wetten'],
+
+  posten(z) {
+    return z.schritt === 'aufloesung' ? (z.ergebnis?.posten ?? null) : null;
+  },
 
   inhaltsbedarf: () => 0,
 

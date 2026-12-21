@@ -208,7 +208,9 @@ export function ChipDelta({
   const { t } = useTranslation();
   const { farben } = useTheme();
   const { doppelt } = useJokerWirkung();
-  const verdoppelt = spieler !== undefined && doppelt.has(spieler) && roh !== 0;
+  // Nur Gewinne zählen doppelt, Verluste einfach (DECISIONS.md „Doppelter Einsatz: Gewinn
+  // doppelt, Verlust einfach“), genau wie `verdopple` in der Engine.
+  const verdoppelt = spieler !== undefined && doppelt.has(spieler) && roh > 0;
   const betrag = verdoppelt ? roh * 2 : roh;
   if (betrag === 0) {
     return (

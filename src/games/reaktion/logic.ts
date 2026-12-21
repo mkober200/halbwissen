@@ -25,6 +25,7 @@ import {
   werteSiegerwetten,
   zufallsWette,
 } from '../../engine/siegerwette';
+import { fuegePostenZusammen, type PostenListe, siegerwettenPosten } from '../../engine/posten';
 import { TIMER_MS } from '../../engine/timer';
 import { type ChipAenderung, erfolg, fehler, type SpielerId } from '../../engine/typen';
 import type { Zufall } from '../../engine/zufall';
@@ -61,6 +62,8 @@ export type Duell = {
   sieger: SpielerId | null;
   /** Steht fest, sobald das Duell entschieden ist. */
   chips: ChipAenderung | null;
+  /** Woraus sich `chips` zusammensetzt (fehlt in Ständen von vor dem 21.12.2026). */
+  posten?: PostenListe;
   /** Das Duell fiel aus, weil ein Duellant entfernt wurde. */
   ausgefallen?: boolean;
 };
@@ -204,7 +207,13 @@ function abrechnen(
   const chips: ChipAenderung = sieger
     ? addiere({ [sieger]: REAKTION.siegerBonus }, werteSiegerwetten(duell.wetten, [sieger]))
     : {};
-  const fertig = { ...duell, sieger, chips };
+  const posten: PostenListe = sieger
+    ? fuegePostenZusammen(
+        { [sieger]: [{ art: 'duell', betrag: REAKTION.siegerBonus }] },
+        siegerwettenPosten(duell.wetten, [sieger]),
+      )
+    : {};
+  const fertig = { ...duell, sieger, chips, posten };
   return { zustand: { ...ersetzeDuell(z, fertig), schritt: 'ergebnis' }, chips };
 }
 
@@ -240,6 +249,11 @@ export const reaktion: Minispiel<ReaktionZustand, ReaktionAktion> = {
   langsam: false,
   einstieg: false,
   geheimeSchluessel: ['wetten', 'wartezeiten'],
+
+  posten(z) {
+    if (z.schritt !== 'ergebnis') return null;
+    return z.duelle[z.aktuell]?.posten ?? null;
+  },
 
   inhaltsbedarf: () => 0,
 

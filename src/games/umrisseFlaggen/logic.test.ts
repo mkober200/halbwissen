@@ -183,6 +183,16 @@ describe('Umrisse & Flaggen in der Lobby (SPEC 6.7, DECISIONS.md „Umrisse & Fl
         },
         richtig: r,
         chips: { s1: 30, s2: 40 },
+        posten: {
+          s1: [
+            { art: 'treffer', betrag: 20, anzahl: 1 },
+            { art: 'tempo', betrag: 10 },
+          ],
+          s2: [
+            { art: 'treffer', betrag: 20, anzahl: 1 },
+            { art: 'tempo', betrag: 20 },
+          ],
+        },
       },
     ]);
     // Der Schnellste unter den Richtigen.
@@ -228,7 +238,10 @@ describe('Umrisse & Flaggen in der Lobby (SPEC 6.7, DECISIONS.md „Umrisse & Fl
     }
     expect(umrisseFlaggen.fertig(z)).toBe(true);
     expect(gesamt).toEqual({ s1: 210 });
-    expect(z.ergebnis).toEqual({ chips: { s1: 210 } });
+    // Übersicht: alle Treffer zusammen, dazu der Tempobonus aller Bilder.
+    expect(z.ergebnis?.chips).toEqual({ s1: 210 });
+    expect(z.ergebnis?.posten?.s1?.[0]).toEqual({ art: 'treffer', betrag: 120, anzahl: 6 });
+    expect(z.ergebnis?.posten?.s1?.reduce((s, p) => s + p.betrag, 0)).toBe(210);
     // Für die Ehrung „Lexikon“ zählt jede richtige Antwort.
     expect(umrisseFlaggen.statistik(z)).toEqual({ s1: { richtigWissen: 6 } });
   });

@@ -3,6 +3,7 @@
  * dieselbe Logik. Eingaben werden pro Spieler gesammelt: Im Ein-Handy-Modus gibt die
  * Oberfläche sie reihum ab, in der Lobby alle gleichzeitig.
  */
+import type { PostenListe } from './posten';
 import type { Saeule } from './saeulen';
 import type { ChipAenderung, Ergebnis, Modus, SpielId, Spieler, SpielerId } from './typen';
 import type { Zufall } from './zufall';
@@ -87,6 +88,12 @@ export interface Rundenlogik<Z, A extends { typ: string }, I = never> {
   spielerEntfernt(zustand: Z, spieler: SpielerId, kontext: AktionsKontext): Schrittergebnis<Z>;
   fertig(zustand: Z): boolean;
   statistik(zustand: Z): Statistik;
+  /**
+   * Woraus sich die Chips der gerade gezeigten Auflösung zusammensetzen (DECISIONS.md „Info-Knopf:
+   * Chips nach Posten“). Die Summe pro Spieler ist genau die Chip-Änderung, die diese Auflösung
+   * gebracht hat. Null, wenn gerade keine Auflösung zu sehen ist.
+   */
+  posten?(zustand: Z): PostenListe | null;
   /** Für alle sichtbar. Nie Geheimes, solange es geheim ist. */
   oeffentlich(zustand: Z): unknown;
   /** Zusätzlich nur für diesen Spieler sichtbar. */

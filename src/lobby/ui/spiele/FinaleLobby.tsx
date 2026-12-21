@@ -10,6 +10,7 @@ import {
   schnellEinsatz,
 } from '@/games/finale/logic';
 import { FinaleRunde } from '@/games/finale/ui/FinaleRunde';
+import { MitPosten } from '@/partie/ui/PostenKontext';
 import { FrageKopf, spielerMitId, WeiterKnopf } from '@/partie/ui/gemeinsam';
 import { AntwortOption } from '@/partie/ui/Rueckmeldung';
 import { ChipAnzeige } from '@/ui/ChipAnzeige';
@@ -55,7 +56,11 @@ export function FinaleLobby({ ansicht, eigenes, ich, spieler, pausiert, frist, s
       antworten: {},
       aufdeckung: ansicht.aufdeckung,
     };
-    return <FinaleRunde zustand={zustand} spieler={spieler} pausiert={pausiert} senden={senden} />;
+    return (
+      <MitPosten spiel="finale" zustand={zustand} spieler={spieler}>
+        <FinaleRunde zustand={zustand} spieler={spieler} pausiert={pausiert} senden={senden} />
+      </MitPosten>
+    );
   }
 
   if (ansicht.schritt !== 'eingabe') return null;
