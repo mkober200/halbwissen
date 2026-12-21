@@ -66,6 +66,9 @@
          Hand) setzen selbst „none“. */
       * {
         touch-action: manipulation;
+        /* Wischen bleibt in der Fläche, in der es beginnt, auch an ihrem Anfang oder Ende. Sonst
+           landet es bei der festen Seite, und nichts bewegt sich. */
+        overscroll-behavior: contain;
       }
       input,
       textarea {

@@ -21,3 +21,35 @@ export const SOFORT_DRUECKEN: object = WEB ? { delayPressIn: 0 } : {};
 export const NUR_DAS_SPIEL_ZIEHT: ViewStyle | null = WEB
   ? ({ touchAction: 'none' } as unknown as ViewStyle)
   : null;
+
+/**
+ * Doppeltes Auslösen verhindern: Eine Taste löst schon beim Aufsetzen des Fingers aus. Im Browser
+ * kommt beim Loslassen noch ein „click“, und zwar bei dem Element, das dann unter dem Finger
+ * liegt. Steht dort schon der Knopf des nächsten Schritts (Einführung: „Weiter“), würde er gleich
+ * mit gedrückt. Darum gilt: Hat dieser Fingerdruck schon ausgelöst, zählt sein „click“ nirgends.
+ * Mit dem nächsten Aufsetzen (oder nach einer Sekunde) ist das vorbei.
+ */
+let verbrauchtBis = 0;
+let abgehoert = false;
+
+function hoereAufNeueFinger(): void {
+  if (abgehoert || !WEB || typeof document === 'undefined') return;
+  abgehoert = true;
+  const neu = () => {
+    verbrauchtBis = 0;
+  };
+  document.addEventListener('touchstart', neu, { capture: true, passive: true });
+  document.addEventListener('mousedown', neu, { capture: true, passive: true });
+}
+
+/** Meldet: Dieser Fingerdruck hat schon beim Aufsetzen ausgelöst. */
+export function merkeSofortTipp(): void {
+  if (!WEB) return;
+  hoereAufNeueFinger();
+  verbrauchtBis = Date.now() + 1000;
+}
+
+/** `true`, wenn ein „click“ nur das Loslassen eines schon ausgelösten Fingerdrucks ist. */
+export function istNachklang(): boolean {
+  return WEB && Date.now() < verbrauchtBis;
+}

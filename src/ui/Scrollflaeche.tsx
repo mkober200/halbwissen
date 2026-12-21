@@ -97,7 +97,10 @@ export function Scrollflaeche({
 
   // Der Inhalt passt (wieder) auf den Bildschirm: zurück nach oben. Solange die Tastatur offen
   // ist, nicht, sonst verschwände das Eingabefeld hinter ihr.
+  // Im Browser nicht: Dort schwankt die Messung beim Wischen, und die Fläche sprang mitten im
+  // Scrollen nach oben (das Wischen ging „ins Leere“).
   useEffect(() => {
+    if (Platform.OS === 'web') return;
     if (!zuGross && !tastaturOffen.current) nachOben();
   }, [zuGross, hoehe, inhalt, nachOben]);
 
@@ -119,11 +122,15 @@ export function Scrollflaeche({
         contentContainerStyle={contentContainerStyle}
         scrollEventThrottle={32}
         onScroll={(e) => {
-          // Verschoben, obwohl alles passt und keine Tastatur offen ist: zurück.
+          // Verschoben, obwohl alles passt und keine Tastatur offen ist: zurück. Nicht im
+          // Browser (siehe oben); dort kann eine Fläche, deren Inhalt passt, nicht verrutschen.
+          if (Platform.OS === 'web') return;
           if (!zuGross && !tastaturOffen.current && e.nativeEvent.contentOffset.y > 0.5) nachOben();
         }}
         keyboardShouldPersistTaps="handled"
-        scrollEnabled={zuGross && !gesperrt}
+        // Im Browser scrollt eine Fläche, deren Inhalt passt, ohnehin nicht. Dort nicht auf die
+        // Messung warten: Bis sie da war, blieb eine neu geöffnete Seite sonst kurz starr.
+        scrollEnabled={(zuGross || Platform.OS === 'web') && !gesperrt}
         onLayout={(e) => setHoehe(e.nativeEvent.layout.height)}
         onContentSizeChange={(_, h) => setInhalt(h)}
       >

@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { type GestureResponderEvent, Pressable, type PressableProps } from 'react-native';
 
 import { useScrollt } from './Scrollflaeche';
-import { SOFORT_DRUECKEN } from './webBeruehrung';
+import { istNachklang, merkeSofortTipp, SOFORT_DRUECKEN } from './webBeruehrung';
 
 type Props = PressableProps & {
   /**
@@ -58,6 +58,7 @@ export function Taste({
         onPressIn?.(e);
         if (!direkt) return;
         ausgeloest.current = true;
+        merkeSofortTipp();
         onPress?.(e);
       }}
       onPress={(e: GestureResponderEvent) => {
@@ -65,6 +66,8 @@ export function Taste({
           ausgeloest.current = false;
           return;
         }
+        // Browser: das Loslassen eines Fingers, der woanders schon ausgelöst hat.
+        if (istNachklang()) return;
         onPress?.(e);
       }}
       onPressOut={(e: GestureResponderEvent) => {

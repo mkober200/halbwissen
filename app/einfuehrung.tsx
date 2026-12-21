@@ -4,6 +4,7 @@ import {
   type LayoutChangeEvent,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
+  Platform,
   ScrollView,
   type ScrollViewInstance,
   StyleSheet,
@@ -181,6 +182,9 @@ export default function Einfuehrung() {
               pagingEnabled
               showsHorizontalScrollIndicator={false}
               onMomentumScrollEnd={gewischt}
+              // Im Browser gibt es kein Ende des Schwungs: dort beim Wischen mitzählen.
+              onScroll={Platform.OS === 'web' ? gewischt : undefined}
+              scrollEventThrottle={100}
             >
               {KARTEN.map(({ text, Bild }, index) => (
                 <View key={text} style={[styles.seite, { width: breite }]}>
