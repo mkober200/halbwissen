@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { RundenId } from '@/engine/partie';
 import { KARTEN } from '@/games/karten';
+import { ErklaerKnopf } from '@/erklaerung/ErklaerKnopf';
 import { MINISPIELE } from '@/games';
 import { kartenChips, lobbyKartenChips } from '@/partie/staffelText';
 import { Spielkarte } from '@/ui/Spielkarte';
@@ -50,7 +51,12 @@ export function SpielkartenAnsicht({
       }
       onLos={onLos}
       wartetAuf={wartetAuf}
-      vorDemKnopf={vorDemKnopf}
+      vorDemKnopf={
+        <>
+          <ErklaerKnopf id={id} name={t(k.name)} />
+          {vorDemKnopf}
+        </>
+      }
       anBand
       testID={`spielkarte-${id}`}
     />

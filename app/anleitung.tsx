@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { SAEULEN } from '@/engine/saeulen';
+import { ErklaerKnopf } from '@/erklaerung/ErklaerKnopf';
+import { spieleMitVideo } from '@/erklaerung/videos';
 import { KARTEN } from '@/games/karten';
 import { plaetzeText, STAFFEL_SIEGER, type StaffelSpiel } from '@/partie/staffelText';
 import { Auswahl } from '@/ui/Auswahl';
@@ -72,6 +74,7 @@ const ABSCHNITTE = [
     ],
   },
   { id: 'finale', absaetze: ['anleitung.finale.p1', 'anleitung.finale.p2'] },
+  { id: 'erklaerungen', absaetze: ['anleitung.erklaerungen.p1'] },
   { id: 'ende', absaetze: ['anleitung.ende.p1', 'anleitung.ende.p2', 'anleitung.ende.p3'] },
 ] as const;
 
@@ -127,6 +130,17 @@ export default function Anleitung() {
               <Schrift>{t('anleitung.plaetze.p2')}</Schrift>
             </>
           )}
+          {id === 'erklaerungen' &&
+            spieleMitVideo().map((spiel) => (
+              <ErklaerKnopf
+                key={spiel}
+                id={spiel}
+                name={t(KARTEN[spiel].name)}
+                titel={t(KARTEN[spiel].name)}
+                art="zweit"
+                style={styles.erklaerung}
+              />
+            ))}
           {id === 'saeulen' &&
             SAEULEN.map((saeule) => {
               const Symbol = saeulenSymbol[saeule];
@@ -158,6 +172,7 @@ export default function Anleitung() {
 
 const styles = StyleSheet.create({
   abschnitt: { gap: abstand.s },
+  erklaerung: { alignSelf: 'stretch' },
   platzZeile: { gap: 2 },
   saeule: { flexDirection: 'row', gap: abstand.m, alignItems: 'flex-start' },
   /** Farbfeld der Säule mit dunklerer Unterkante, wie die Kopfbänder im Spiel. */

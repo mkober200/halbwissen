@@ -1,0 +1,27 @@
+{
+  "stimme": { "id": "NE7AIW5DoJ7lUosXV2KR", "name": "Ela" },
+  "modell": "eleven_multilingual_v2",
+  "einstellungen": { "stability": 0.5, "similarity_boost": 0.75, "style": 0.2 },
+  "spiele": {
+    "schaetzWette": {
+      "szenen": [
+        {
+          "bild": "1-karte.jpg",
+          "text": "Schätz & Wette! Hier geht es um Zahlen, die niemand genau weiß. Es gibt 3 Fragen."
+        },
+        {
+          "bild": "2-wette.jpg",
+          "text": "Bei jeder Frage wettest du zuerst: Tipp an, wer am nächsten dran sein wird. Das darfst auch du selbst sein. Mit dem Regler setzt du Chips darauf."
+        },
+        {
+          "bild": "3-schaetzen.jpg",
+          "text": "Dann tippst du geheim deine eigene Schätzung ein. Die anderen sehen sie erst bei der Auflösung."
+        },
+        {
+          "bild": "4-aufloesung.jpg",
+          "text": "Zum Schluss kommt die Auflösung. Die beste Schätzung bekommt 150 Chips. Wer richtig gewettet hat, bekommt seinen Einsatz doppelt zurück. Wer falsch lag, verliert ihn. Viel Glück!"
+        }
+      ]
+    }
+  }
+}

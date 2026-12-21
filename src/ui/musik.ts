@@ -41,22 +41,43 @@ function holePlayer(): Musikspieler | null {
   }
 }
 
+/** Ob die Partie gerade Musik will (unabhängig davon, ob sie kurz stumm ist). */
+let gewuenscht = false;
+/** Kurz stumm, z. B. während ein Erklärvideo spricht. */
+let stumm = false;
+
+/**
+ * Musik kurz anhalten und danach weiterlaufen lassen, z. B. während ein Erklärvideo spricht
+ * (DECISIONS.md „Erklärvideos zu den Spielen“).
+ */
+export function setzeMusikStumm(an: boolean): void {
+  stumm = an;
+  try {
+    if (an) player?.pause();
+    else if (gewuenscht) holePlayer()?.play();
+  } catch {
+    // Musik darf nie das Spiel stören.
+  }
+}
+
 /** Spielt die Musik, solange `aktiv` und die Einstellung „Musik“ an sind. */
 export function useHintergrundmusik(aktiv: boolean): void {
   const an = useEinstellung('musik');
   const spielen = aktiv && an;
   useEffect(() => {
+    gewuenscht = spielen;
     if (!spielen) {
       player?.pause();
       return;
     }
     const p = holePlayer();
     try {
-      p?.play();
+      if (!stumm) p?.play();
     } catch {
       // Musik darf nie das Spiel stören.
     }
     return () => {
+      gewuenscht = false;
       try {
         p?.pause();
       } catch {

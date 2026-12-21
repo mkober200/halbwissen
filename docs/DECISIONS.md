@@ -2317,3 +2317,15 @@ Format pro Eintrag:
     - Chips: +30 pro Spieler mit derselben Antwort, höchstens 150 pro Runde.
   - Lobby-Spielkarten: Exot „(30 Sekunden)“, Einer Meinung „(30 Sekunden)“.
 - **Begründung:** Wunsch des Nutzers (21.12.2026): „Bei jedem Spiel soll ein Timer ablaufen, wo es nötig ist, die Zeit setzt du fest … und genügend Zeit, bei dem, wo man einen Satz ausdenken musste, wurde nämlich einfach weitergemacht“ und „Joker sollte an und aus stehen, auch wenn es an ist“. 45 Sekunden reichen kaum, um sich eine glaubwürdige Bedeutung auszudenken und auf dem Handy zu tippen; Zeiten selbst festgelegt.
+
+## 2026-12-21 · Erklärvideos zu den Spielen
+
+- **Betrifft:** SPEC 10.1 (Spielkarte), Anleitung, SPEC 15.1 (Musik)
+- **Entscheidung:**
+  - Zu jedem Spiel gibt es eine kurze Erklärung zum Anschauen (etwa 30–40 Sekunden). Kein echtes Video, damit die App klein bleibt: Bilder aus den echten Spielbildschirmen wechseln passend zur Stimme, darunter steht der gesprochene Satz als Untertitel, dazu ein Fortschrittsbalken und ein Knopf „Pause“ / „Weiter abspielen“ / „Nochmal ansehen“.
+  - Stimme: „Ela“ von ElevenLabs (Modell Multilingual v2), vom Nutzer aus drei Hörproben gewählt.
+  - Aufrufen: Knopf „Erklärung ansehen“ auf der Spielkarte vor jeder Runde (Ein Handy und Lobby) und in der Anleitung unter „Erklärungen zum Anschauen“, je ein Knopf pro Spiel. Spiele ohne Erklärung zeigen keinen Knopf.
+  - Während die Erklärung spricht, schweigt die Hintergrundmusik und läuft danach weiter. Die Erklärung spricht auch, wenn „Sound“ aus ist, weil man sie selbst startet.
+  - Sprechtexte stehen in `data/erklaerungen/skripte.json` und halten sich an die Spielkarte. `npm run erklaerungen -- --vertonen` vertont nur geänderte Texte (Prüfsumme), damit keine Zeichen doppelt verbraucht werden; ein Test meldet, wenn ein Text geändert, aber nicht neu vertont wurde. Ändert sich eine Regel, müssen Text und Ton mit angepasst werden.
+  - Zuerst nur Schätz & Wette als Beispiel; die übrigen Spiele folgen nach Freigabe des Beispiels.
+- **Begründung:** Wunsch des Nutzers (21.12.2026): „für jedes Spiel ein Erklärvideo …, wo das Spiel nochmal erklärt wird, mit ElevenLabs eingesprochen“. Echte Videodateien für 27 Spiele würden die App um etwa 50 MB vergrößern; Bilder und Ton kosten etwa 400 KB pro Spiel.

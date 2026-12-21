@@ -641,6 +641,10 @@
       "p3": "Merk dir das: 8 Sekunden lang Symbole ansehen, in der ersten Aufgabe 16, dann 20, dann 24 (bei 2 Aufgaben 16 und 20). Dann fehlt eines oder eines ist neu. Unten stehen 4 Symbole, du hast 15 Sekunden, um das richtige anzutippen. Ein falscher Tipp kostet 5 Strafsekunden, dann tippst du weiter. Beim zweiten falschen Tipp ist die Aufgabe verloren. Verloren oder zu spät zählt genau 15 Sekunden.",
       "p4": "Buchstabensalat: 3 Wörter mit 4, 5 und 6 Buchstaben (bei 2 Aufgaben 4 und 5). Tipp die gemischten Buchstaben in der richtigen Reihenfolge an. Pro Wort hast du 30 Sekunden und darfst so oft neu legen, wie du willst. Jedes echte Wort aus allen Buchstaben zählt. Nicht geschafft zählt 30 Sekunden."
     },
+    "erklaerungen": {
+      "titel": "Erklärungen zum Anschauen",
+      "p1": "Zu diesen Spielen gibt es eine kurze Erklärung mit Bildern und Stimme. Du findest sie auch auf der Spielkarte vor jeder Runde unter „Erklärung ansehen“."
+    },
     "ende": {
       "titel": "Sieg und Siegerehrung",
       "p1": "Gleichstand auf Platz 1? Dann entscheidet ein Stechen mit einer Schätzfrage.",
@@ -1629,5 +1633,14 @@
     "tempoKurz": "Tempo {{tempo}}",
     "startchips": "Startchips",
     "chipsKurz": "{{chips}} Chips"
+  },
+  "erklaerung": {
+    "ansehen": "Erklärung ansehen",
+    "ansehenFuer": "Erklärung zu {{name}} ansehen",
+    "etikett": "Erklärung",
+    "schliessen": "Schließen",
+    "pause": "Pause",
+    "weiter": "Weiter abspielen",
+    "nochmal": "Nochmal ansehen"
   }
 }
