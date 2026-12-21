@@ -24,6 +24,7 @@ import {
   textAufFlaeche,
   TIPPFLAECHE_MIN,
 } from './tokens';
+import { SOFORT_DRUECKEN } from './webBeruehrung';
 import { useHaptik } from './zugang';
 
 type Props = {
@@ -150,6 +151,7 @@ export function HaltenKnopf({ titel, hinweis, onFertig }: HaltenProps) {
         if (e.nativeEvent.actionName === 'activate') onFertig();
       }}
       onPressIn={start}
+      {...SOFORT_DRUECKEN}
       onPressOut={loslassen}
       testID="halten-knopf"
       style={[styles.knopf, { borderColor: harteKante[modus], backgroundColor: farben.flaeche }]}

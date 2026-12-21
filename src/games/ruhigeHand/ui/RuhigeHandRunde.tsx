@@ -33,6 +33,7 @@ import { Schrift } from '@/ui/Schrift';
 import { useScrollSperre } from '@/ui/Scrollflaeche';
 import { useTheme } from '@/ui/theme';
 import { abstand, harteKante, radius, spieltisch } from '@/ui/tokens';
+import { NUR_DAS_SPIEL_ZIEHT } from '@/ui/webBeruehrung';
 import { useHaptik } from '@/ui/zugang';
 import { aboNeigung, erlaubeSensor, pruefeSensor, type SensorStand } from './neigung';
 import {
@@ -410,7 +411,7 @@ function Spielfeld({
           ]}
         >
           <View
-            style={styles.filz}
+            style={[styles.filz, NUR_DAS_SPIEL_ZIEHT]}
             accessible
             accessibilityLabel={t('ruhigeHand.feld')}
             ref={feldRef}

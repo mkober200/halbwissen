@@ -7,6 +7,7 @@ import { useTheme } from './theme';
 import { formatiereZahl } from './zahlen';
 import { useKlang } from './klang';
 import { abstand, goldFlaeche, kraeftigerRand, TIPPFLAECHE_MIN } from './tokens';
+import { NUR_DAS_SPIEL_ZIEHT } from './webBeruehrung';
 import { useHaptik } from './zugang';
 
 /** Mindestabstand zwischen zwei Klicks beim Ziehen. */
@@ -139,7 +140,7 @@ export function EinsatzRegler({
       onLayout={(e: LayoutChangeEvent) => {
         setBreite(e.nativeEvent.layout.width);
       }}
-      style={styles.flaeche}
+      style={[styles.flaeche, NUR_DAS_SPIEL_ZIEHT]}
       testID={testID}
       {...handler}
     >

@@ -36,6 +36,11 @@
           background-color: #141318;
         }
       }
+      html {
+        /* Keine automatisch vergrößerte Schrift im Querformat. */
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
       body {
         overflow: hidden;
         /* Kein Gummiband-Ziehen und kein Neuladen durch Herunterziehen. */
@@ -45,15 +50,35 @@
         -webkit-touch-callout: none;
         -webkit-user-select: none;
         user-select: none;
-        /* Kein Zoom durch doppeltes Antippen. */
+      }
+      /* Kein Zoom durch doppeltes Antippen und kein Warten darauf: Tipps kommen sofort an.
+         touch-action wird nicht vererbt, darum für alle Elemente. Zieh-Flächen (Regler, Ruhige
+         Hand) setzen selbst „none“. */
+      * {
         touch-action: manipulation;
       }
       input,
       textarea {
         -webkit-user-select: text;
         user-select: text;
-        /* Kein blauer Browser-Rahmen: Die Felder zeigen den Fokus selbst (farbiger Rand). */
+        /* Kein blauer Browser-Rahmen und keine Safari-Schatten: Die Felder zeichnen sich selbst. */
         outline: none;
+        -webkit-appearance: none;
+        appearance: none;
+        border-radius: 0;
+      }
+      /* Bilder und Figuren lassen sich nicht herausziehen oder speichern. */
+      img,
+      svg {
+        -webkit-user-drag: none;
+        user-select: none;
+      }
+      /* Keine Scrollbalken (auf dem Computer sichtbar); Wischen geht weiter. */
+      * {
+        scrollbar-width: none;
+      }
+      *::-webkit-scrollbar {
+        display: none;
       }
       /* Ein Handyspiel zum Antippen: kein Browser-Fokusrahmen um getippte Flächen. */
       *:focus {
@@ -70,5 +95,17 @@
   <body>
     <noscript>HALBWISSEN braucht JavaScript.</noscript>
     <div id="root"></div>
+    <script>
+      // Safari auf dem iPhone ignoriert „kein Zoomen“ im viewport: Zwei-Finger-Zoom hier abfangen,
+      // sonst verrutscht mitten im Spiel der ganze Bildschirm.
+      document.addEventListener('gesturestart', function (e) {
+        e.preventDefault();
+      });
+      // Langes Drücken öffnet kein Kontextmenü (Bild sichern, Link kopieren), außer in Textfeldern.
+      document.addEventListener('contextmenu', function (e) {
+        var ziel = e.target;
+        if (!ziel || (ziel.tagName !== 'INPUT' && ziel.tagName !== 'TEXTAREA')) e.preventDefault();
+      });
+    </script>
   </body>
 </html>

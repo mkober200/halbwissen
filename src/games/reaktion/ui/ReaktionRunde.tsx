@@ -27,6 +27,7 @@ import { saeulenSymbol, SYMBOL_GEWICHT } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
 import { abstand, akzentFlaeche, kante, radius, textAufFlaeche } from '@/ui/tokens';
 import { useHaptik } from '@/ui/zugang';
+import { SOFORT_DRUECKEN } from '@/ui/webBeruehrung';
 import {
   type Duell,
   type Durchgang,
@@ -402,6 +403,7 @@ function Haelfte({
       accessibilityLiveRegion="assertive"
       // onPressIn kommt auf iOS und Android ohne Verzögerung, die Zeit stimmt also.
       onPressIn={onTippen}
+      {...SOFORT_DRUECKEN}
       style={[
         styles.haelfte,
         signal

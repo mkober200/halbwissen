@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { type GestureResponderEvent, Pressable, type PressableProps } from 'react-native';
 
 import { useScrollt } from './Scrollflaeche';
+import { SOFORT_DRUECKEN } from './webBeruehrung';
 
 type Props = PressableProps & {
   /**
@@ -50,6 +51,7 @@ export function Taste({
   return (
     <Pressable
       {...rest}
+      {...SOFORT_DRUECKEN}
       pressRetentionOffset={pressRetentionOffset ?? ABRUTSCHEN}
       onLongPress={onLongPress}
       onPressIn={(e: GestureResponderEvent) => {
