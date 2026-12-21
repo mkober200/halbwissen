@@ -1,0 +1,82 @@
+/**
+ * Sicherer Rand in der Web-App (DECISIONS.md „Web-App für Handys ohne App Store“).
+ *
+ * Vom Home-Bildschirm reicht die Seite unter die Statusleiste. react-native-safe-area-context
+ * misst den Rand im Browser mit der alten Schreibweise `constant()`, sobald Safari sie noch
+ * kennt; neuere iPhones liefern damit 0, und die Statusleiste deckte Knöpfe ab. Hier wird der
+ * Rand selbst mit `env()` gemessen, beim Start mehrmals (Safari setzt ihn manchmal verspätet)
+ * und bei jeder Größenänderung, und allen Bildschirmen darunter gegeben.
+ */
+import { type ReactNode, useEffect, useState } from 'react';
+import { type EdgeInsets, SafeAreaInsetsContext } from 'react-native-safe-area-context';
+
+type Navigator = { standalone?: boolean; userAgent?: string };
+
+/** Mindestabstand oben, wenn ein iPhone mit Notch vom Home-Bildschirm trotzdem 0 meldet. */
+const IPHONE_STATUSLEISTE = 47;
+
+function messe(element: HTMLElement): EdgeInsets {
+  const stil = getComputedStyle(element);
+  const wert = (s: string) => Math.round(parseFloat(s) || 0);
+  const rand = {
+    top: wert(stil.paddingTop),
+    right: wert(stil.paddingRight),
+    bottom: wert(stil.paddingBottom),
+    left: wert(stil.paddingLeft),
+  };
+  const nav = navigator as Navigator;
+  const iphone = /iPhone/.test(nav.userAgent ?? '');
+  const mitNotch = Math.max(screen.width, screen.height) >= 812;
+  if (rand.top === 0 && nav.standalone === true && iphone && mitNotch) {
+    rand.top = IPHONE_STATUSLEISTE;
+    rand.bottom = Math.max(rand.bottom, 34);
+  }
+  return rand;
+}
+
+export function WebRand({ children }: { children: ReactNode }) {
+  const [rand, setRand] = useState<EdgeInsets | null>(null);
+
+  useEffect(() => {
+    const element = document.createElement('div');
+    const s = element.style;
+    s.position = 'fixed';
+    s.top = '0';
+    s.left = '0';
+    s.width = '0';
+    s.height = '0';
+    s.visibility = 'hidden';
+    s.pointerEvents = 'none';
+    // `--hw-rand-*` nur für Tests am Computer, wo es keinen Rand gibt.
+    s.paddingTop = 'max(env(safe-area-inset-top, 0px), var(--hw-rand-oben, 0px))';
+    s.paddingRight = 'env(safe-area-inset-right, 0px)';
+    s.paddingBottom = 'max(env(safe-area-inset-bottom, 0px), var(--hw-rand-unten, 0px))';
+    s.paddingLeft = 'env(safe-area-inset-left, 0px)';
+    document.body.appendChild(element);
+
+    const neu = () =>
+      setRand((alt) => {
+        const r = messe(element);
+        return alt &&
+          alt.top === r.top &&
+          alt.bottom === r.bottom &&
+          alt.left === r.left &&
+          alt.right === r.right
+          ? alt
+          : r;
+      });
+    neu();
+    const zeiten = [100, 500, 1500].map((ms) => setTimeout(neu, ms));
+    window.addEventListener('resize', neu);
+    window.addEventListener('orientationchange', neu);
+    return () => {
+      zeiten.forEach(clearTimeout);
+      window.removeEventListener('resize', neu);
+      window.removeEventListener('orientationchange', neu);
+      element.remove();
+    };
+  }, []);
+
+  if (!rand) return children;
+  return <SafeAreaInsetsContext.Provider value={rand}>{children}</SafeAreaInsetsContext.Provider>;
+}
