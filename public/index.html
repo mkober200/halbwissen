@@ -30,6 +30,16 @@
         height: 100%;
         background-color: #f5f0e6;
       }
+      /* Die Seite selbst kann nie scrollen, nur die Flächen darin. Sonst landet auf dem iPhone
+         nach einem Tipp das nächste Wischen manchmal bei der (gesperrten) Seite und nichts
+         bewegt sich, bis man es zwei-, dreimal versucht. */
+      html,
+      body {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        overflow: hidden;
+      }
       @media (prefers-color-scheme: dark) {
         html,
         body {

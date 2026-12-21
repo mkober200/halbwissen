@@ -27,15 +27,57 @@ function messe(element: HTMLElement): EdgeInsets {
   const nav = navigator as Navigator;
   const iphone = /iPhone/.test(nav.userAgent ?? '');
   const mitNotch = Math.max(screen.width, screen.height) >= 812;
-  if (rand.top === 0 && nav.standalone === true && iphone && mitNotch) {
+  const vomHomeBildschirm =
+    nav.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  if (rand.top === 0 && vomHomeBildschirm && iphone && mitNotch) {
     rand.top = IPHONE_STATUSLEISTE;
     rand.bottom = Math.max(rand.bottom, 34);
   }
   return rand;
 }
 
+const DURCHSICHTIG = /^(transparent|rgba\(.*,\s*0\))$/;
+
+/** Farbe ganz oben auf dem Bildschirm (Kopfband, Startbild …); null, wenn nichts Farbiges dort ist. */
+function farbeOben(): string | null {
+  let el = document.elementFromPoint(window.innerWidth / 2, 1) as Element | null;
+  while (el && el !== document.documentElement) {
+    const stil = getComputedStyle(el);
+    const svgFarbe = el instanceof SVGElement && stil.fill.startsWith('rgb') ? stil.fill : null;
+    const farbe = svgFarbe ?? stil.backgroundColor;
+    if (farbe && !DURCHSICHTIG.test(farbe)) return farbe;
+    el = el.parentElement;
+  }
+  return null;
+}
+
+/**
+ * Safari färbt den Streifen hinter Uhr und Akku in der `theme-color` (sonst dunkel verwischt).
+ * Damit das Kopfband bis ganz oben reicht, bekommt er die Farbe, die gerade oben zu sehen ist.
+ */
+function useStatusleistenFarbe(): void {
+  useEffect(() => {
+    let letzte = '';
+    const pruefe = () => {
+      const farbe = farbeOben();
+      if (!farbe || farbe === letzte) return;
+      letzte = farbe;
+      document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.remove());
+      const meta = document.createElement('meta');
+      meta.name = 'theme-color';
+      meta.content = farbe;
+      document.head.appendChild(meta);
+      document.documentElement.style.backgroundColor = farbe;
+    };
+    pruefe();
+    const takt = setInterval(pruefe, 400);
+    return () => clearInterval(takt);
+  }, []);
+}
+
 export function WebRand({ children }: { children: ReactNode }) {
   const [rand, setRand] = useState<EdgeInsets | null>(null);
+  useStatusleistenFarbe();
 
   useEffect(() => {
     const element = document.createElement('div');
