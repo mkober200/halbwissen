@@ -59,10 +59,10 @@ export type PartieAnleger = (einrichtung: {
 /** So viel länger wartet der Host nach Ablauf einer Frist, damit knappe Eingaben noch zählen. */
 export const KULANZ_MS = 1_500;
 /**
- * Der Zwischenstand geht beim Host von selbst weiter: nach dem Trommelwirbel (1,5 s) und den
+ * Der Zwischenstand geht beim Host von selbst weiter: nach dem Trommelwirbel (3,6 s, wie `bewegung.trommelwirbel`) und den
  * 5 Sekunden aus SPEC 4.4.
  */
-export const TROMMELWIRBEL_MS = 1_500;
+export const TROMMELWIRBEL_MS = 3_600;
 /**
  * Ein Countdown für alle (z. B. der Zuschlag in der Wundertüte) läuft beim Host so viel länger:
  * Die anderen Handys sehen den Stand einen Moment später, ihr letztes Gebot soll noch zählen.

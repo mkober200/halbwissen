@@ -2113,3 +2113,15 @@ Format pro Eintrag:
   - Vergabe: Erst bekommt jeder höchstens eine Rolle, in der Reihenfolge oben. Sind danach weniger als fünf vergeben (wenige Spieler oder ein Spiel kam nicht vor), geht jede übrige Rolle an den Besten unter denen mit nur einer Rolle, danach mit zwei und so weiter. So verteilen sich die Rollen möglichst breit. Eine Rolle gibt es nur, wenn der Wert über 0 liegt. Gleichstand wie bisher: höherer Chipstand, dann besserer Platz.
   - Anleitung „Sieg und Siegerehrung“ entsprechend angepasst.
 - **Begründung:** Wunsch des Nutzers am 21.12.2026 („änder bei der siegerehrung, dass man nicht erst am Ende die Rollen sieht, und mach vielleicht insgesamt so 5 Rollen“), Zeitpunkt per Auswahl „Mit dem Podium, darunter“. Abräumer und Menschenkenner sind selbst gewählt, damit fast immer fünf Rollen zusammenkommen (in 100 simulierten Bot-Partien 90-mal genau fünf).
+
+## 2026-12-21 · Trommelwirbel vor dem Zwischenstand nach Lars' Vorbild
+
+- **Betrifft:** SPEC 4.4 (Spannungspause 1–2 Sekunden), „Chipturm ohne Rekordlinie, Trommelwirbel vor dem Zwischenstand“, „Trommelwirbel mit Tusch, Walze 3 s“
+- **Entscheidung:** Der Trommelwirbel vor jedem Zwischenstand klingt wie das Vorbild, das Lars geschickt hat: erst ein Auftakt-Schlag, dann ein ganz leiser, dichter Wirbel auf der kleinen Trommel, der über gut eine Sekunde anschwillt, kurz laut bleibt und mit einem kurzen, harten Schlag endet. Der Klang ist weiter selbst errechnet (`npm run klaenge`), aus dem Vorbild sind nur Länge, Lautstärkeverlauf und Klangfarbe abgeschaut. Die Spannungspause vor dem Zwischenstand dauert dadurch 3,6 Sekunden statt 1,5 Sekunden (Ein Handy und Lobby). Die Spannungspause vor Auflösungen bleibt 1,5 Sekunden ohne Klang.
+- **Begründung:** Lars (21.12.2026): „der kurze ist gut für den Zwischenstand“. Der Wirbel braucht seine Länge für das Anschwellen; die Rangliste erscheint genau mit dem Schlussschlag.
+
+## 2026-12-21 · Fanfare bei der Siegerehrung
+
+- **Betrifft:** Podium (SPEC 10.2), „Klänge selbst errechnet“
+- **Entscheidung:** Bei der Siegerehrung läuft vor Platz 1 der Trommelwirbel; sein Schlussschlag fällt genau auf das Erscheinen von Platz 1, dann spielt eine Trompeten-Fanfare (gut 7 Sekunden). Wer das Podium überspringt, hört nur die Fanfare. Die Fanfare ist als einziger Klang keine eigene Rechnung, sondern eine Aufnahme, die Lars ausgesucht hat („Trumpet Fanfare - Free Sound Effect“, als Video von YouTube), gekürzt auf den Ton ohne Stille (`assets/klaenge/fanfare.mp3`). Mit „Sound“ aus bleibt sie still.
+- **Begründung:** Wunsch des Nutzers am 21.12.2026 („diese fanfare“, vorher „benutze einfach die original mp3“). **Vor der Veröffentlichung offen:** Woher die Aufnahme stammt und unter welcher Lizenz sie steht, ist nicht geprüft; „Free“ im Titel reicht als Nachweis nicht. Vor dem Gang in die Stores Quelle und Lizenz klären oder die Fanfare ersetzen.

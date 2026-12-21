@@ -1,6 +1,7 @@
 /**
- * Kurze Klänge (SPEC 15.1 „Sound“). Die Dateien erzeugt `npm run klaenge` rechnerisch, es gibt
- * keine fremden Aufnahmen. Mit „Sound“ aus in den Einstellungen bleibt alles still. Klänge und
+ * Kurze Klänge (SPEC 15.1 „Sound“). Die Dateien erzeugt `npm run klaenge` rechnerisch. Einzige
+ * Ausnahme ist `fanfare.mp3` (Siegerehrung), eine Aufnahme, die der Nutzer ausgesucht hat
+ * (DECISIONS.md „Fanfare bei der Siegerehrung“). Mit „Sound“ aus in den Einstellungen bleibt alles still. Klänge und
  * Musik spielen auch, wenn das iPhone auf lautlos steht (DECISIONS.md „Ton auch bei
  * Stumm-Schalter“); andere Musik (z. B. Spotify) läuft weiter.
  */
@@ -14,6 +15,7 @@ const DATEIEN = {
   stapel: require('../../assets/klaenge/stapel.wav') as number,
   tick: require('../../assets/klaenge/tick.wav') as number,
   trommel: require('../../assets/klaenge/trommel.wav') as number,
+  fanfare: require('../../assets/klaenge/fanfare.mp3') as number,
 } as const;
 
 export type Klang = keyof typeof DATEIEN;

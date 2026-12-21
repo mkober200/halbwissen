@@ -30,6 +30,7 @@ import Partie from '../../app/partie';
 import { WALZE_HALTEN_MS, WALZE_MS } from '@/partie/ui/Auslosung';
 import { STANDARD_EINSTELLUNGEN } from '@/einstellungen/schema';
 import { useEinstellungsStore } from '@/einstellungen/store';
+import { bewegung } from '@/ui/tokens';
 
 jest.mock('expo-router', () => ({
   router: { replace: jest.fn(), push: jest.fn(), back: jest.fn() },
@@ -619,7 +620,7 @@ describe('Partie im Ein-Handy-Modus', () => {
     expect(screen.getByTestId(`auslosung-ziel-${neu}`)).toBeOnTheScreen();
   });
 
-  it('spielt vor dem Zwischenstand einen kurzen Trommelwirbel', async () => {
+  it('spielt vor dem Zwischenstand den Trommelwirbel', async () => {
     const audio = jest.requireMock('expo-audio') as { __player: { play: jest.Mock } };
     audio.__player.play.mockClear();
     await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
@@ -636,7 +637,10 @@ describe('Partie im Ein-Handy-Modus', () => {
     expect(screen.getByTestId('spannung')).toBeOnTheScreen();
     expect(audio.__player.play).toHaveBeenCalled();
     expect(screen.queryByTestId('zwischenstand')).toBeNull();
-    await warte(1600);
+    // Der Wirbel braucht seine Länge (DECISIONS.md „Trommelwirbel … nach Lars' Vorbild“).
+    await warte(bewegung.trommelwirbel - 100);
+    expect(screen.queryByTestId('zwischenstand')).toBeNull();
+    await warte(100);
     expect(screen.getByTestId('zwischenstand')).toBeOnTheScreen();
   }, 30_000);
 

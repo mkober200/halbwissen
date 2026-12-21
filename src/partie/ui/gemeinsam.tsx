@@ -148,7 +148,7 @@ export function Reihum({
 
 /**
  * Kurze Spannungspause (SPEC 4.4: Trommelwirbel, 1–2 Sekunden). Mit `trommel` ist der
- * Trommelwirbel auch zu hören, z. B. vor dem Zwischenstand (DECISIONS.md).
+ * Trommelwirbel auch zu hören und die Pause dauert 3,6 s, z. B. vor dem Zwischenstand (DECISIONS.md).
  */
 export function Spannung({
   children,
@@ -162,7 +162,10 @@ export function Spannung({
   const [fertig, setFertig] = useState(false);
   useEffect(() => {
     if (trommel) klang('trommel');
-    const zeit = setTimeout(() => setFertig(true), bewegung.spannungspause);
+    const zeit = setTimeout(
+      () => setFertig(true),
+      trommel ? bewegung.trommelwirbel : bewegung.spannungspause,
+    );
     return () => clearTimeout(zeit);
     // Nur einmal beim Erscheinen.
     // eslint-disable-next-line react-hooks/exhaustive-deps
