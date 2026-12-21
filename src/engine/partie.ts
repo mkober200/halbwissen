@@ -105,11 +105,18 @@ export type PartieZustand = {
   tempo?: Tempo;
   /** Hausregel „Wortfilter“ (SPEC 15.2, 15.4); fehlt bei älteren Partien, dann aus. */
   wortfilter?: boolean;
+  /**
+   * Lobby: Wer auf der Spielkarte „Ich bin bereit“ getippt hat. Sind alle bereit, startet die
+   * Runde (DECISIONS.md „Lobby: Ich bin bereit vor jeder Runde“). Fehlt = niemand.
+   */
+  bereit?: SpielerId[];
 };
 
 export type PartieAktion =
   /** Von der Spielkarte ins Spiel („Los geht's“ oder Banner abgelaufen). */
   | { typ: 'losGehts' }
+  /** Lobby: Ein Spieler hat die Spielkarte gelesen und ist bereit. */
+  | { typ: 'bereit'; spieler: SpielerId }
   /** Joker einsetzen, im Joker-Fenster auf der Spielkarte (SPEC 8). */
   | { typ: 'joker'; spieler: SpielerId; ziel?: SpielerId }
   /** Die Erklärung der Joker zu Beginn wurde gezeigt (DECISIONS.md „Joker“). */
@@ -457,6 +464,7 @@ function starteRunde(z: PartieZustand): PartieZustand {
     phase: 'spiel',
     runde,
     joker: { ...z.joker, karten },
+    bereit: [],
   };
   return logik.fertig(zustand) ? rundeBeendet(neu) : neu;
 }
@@ -591,19 +599,48 @@ function setzeJoker(
   });
 }
 
+/** Von der Spielkarte ins Spiel. Wer seinen Joker nicht gezogen hat, bekommt die erste Karte. */
+function losGehts(z: PartieZustand): PartieZustand {
+  let joker = { ...z.joker, vorgestellt: true };
+  for (const id of nochZiehen(
+    joker,
+    z.spieler.map((s) => s.id),
+  ))
+    joker = ziehe(joker, id, 0);
+  return starteRunde({ ...z, joker });
+}
+
+/** Lobby: Wer auf der Spielkarte noch nicht „Ich bin bereit“ getippt hat. */
+export function nochNichtBereit(z: Pick<PartieZustand, 'spieler' | 'bereit'>): SpielerId[] {
+  const bereit = z.bereit ?? [];
+  return z.spieler.filter((s) => !bereit.includes(s.id)).map((s) => s.id);
+}
+
+/**
+ * Lobby: Sind alle Spieler bereit, startet die Runde von selbst (DECISIONS.md „Lobby: Ich bin
+ * bereit vor jeder Runde“). Gilt nach „bereit“, nach dem Fortsetzen und wenn jemand gehen muss.
+ */
+function startWennAlleBereit(z: PartieZustand): PartieZustand {
+  if (z.modus !== 'lobby' || z.phase !== 'spielkarte' || z.pausiert) return z;
+  if ((z.bereit ?? []).length === 0 || nochNichtBereit(z).length > 0) return z;
+  return losGehts(z);
+}
+
 export function reducePartie(z: PartieZustand, aktion: PartieAktion): Ergebnis<PartieZustand> {
   switch (aktion.typ) {
     case 'losGehts': {
       if (z.phase !== 'spielkarte') return fehler('falsche-phase');
       if (z.pausiert) return fehler('pausiert');
-      // Wer nicht gezogen hat, bekommt die erste verdeckte Karte.
-      let joker = { ...z.joker, vorgestellt: true };
-      for (const id of nochZiehen(
-        joker,
-        z.spieler.map((s) => s.id),
-      ))
-        joker = ziehe(joker, id, 0);
-      return erfolg(starteRunde({ ...z, joker }));
+      return erfolg(losGehts(z));
+    }
+
+    case 'bereit': {
+      if (z.modus !== 'lobby') return fehler('nur-lobby');
+      if (z.phase !== 'spielkarte') return fehler('falsche-phase');
+      if (!z.spieler.some((s) => s.id === aktion.spieler)) return fehler('unbekannter-spieler');
+      const bereit = z.bereit ?? [];
+      if (bereit.includes(aktion.spieler)) return erfolg(z);
+      return erfolg(startWennAlleBereit({ ...z, bereit: [...bereit, aktion.spieler] }));
     }
 
     case 'joker':
@@ -651,7 +688,7 @@ export function reducePartie(z: PartieZustand, aktion: PartieAktion): Ergebnis<P
         joker: { ...z.joker, runde: [] },
       };
       if (naechste >= z.plan.length) return erfolg(endeNachFinale(neu));
-      return erfolg({ ...neu, phase: 'spielkarte' });
+      return erfolg({ ...neu, phase: 'spielkarte', bereit: [] });
     }
 
     case 'stechen': {
@@ -670,7 +707,7 @@ export function reducePartie(z: PartieZustand, aktion: PartieAktion): Ergebnis<P
       return erfolg({ ...z, pausiert: true });
 
     case 'fortsetzen':
-      return erfolg({ ...z, pausiert: false });
+      return erfolg(startWennAlleBereit({ ...z, pausiert: false }));
 
     case 'spielerEntfernen': {
       if (z.phase === 'endstand') return fehler('falsche-phase');
@@ -696,6 +733,12 @@ export function reducePartie(z: PartieZustand, aktion: PartieAktion): Ergebnis<P
           kontextVon(neu),
         );
         neu = nachRundenschritt(neu, { id: z.runde.id, zustand }, chips);
+      }
+      if (neu.phase === 'spielkarte') {
+        neu = startWennAlleBereit({
+          ...neu,
+          bereit: (neu.bereit ?? []).filter((id) => id !== aktion.spieler),
+        });
       }
       if (neu.phase === 'stechen' && neu.stechen) {
         const stechen = stechenOhne(neu.stechen, aktion.spieler);

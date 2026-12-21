@@ -79,6 +79,7 @@ export async function spieleUeberNetz(
       }
       case 'joker':
       case 'jokerZiehen':
+      case 'bereit':
         handys.get(aktion.spieler)?.verbindung.sende(aktion);
         return;
       case 'runde':

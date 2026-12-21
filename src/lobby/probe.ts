@@ -118,6 +118,18 @@ export class ProbeSpieler {
         tun: () => this.sende({ typ: 'jokerZiehen', spieler: ich, index: this.ganz(4) }),
       };
     }
+    if (
+      partie.phase === 'spielkarte' &&
+      partie.spieler.some((s) => s.id === ich) &&
+      !(partie.bereit ?? []).includes(ich)
+    ) {
+      // Die Spielkarte lesen, dann „Ich bin bereit“ (DECISIONS.md „Lobby: Ich bin bereit …“).
+      return {
+        schluessel: `bereit-${partie.rundeIndex}`,
+        nachMs: warte + 2_000,
+        tun: () => this.sende({ typ: 'bereit', spieler: ich }),
+      };
+    }
     const chips = partie.spieler.find((s) => s.id === ich)?.chips ?? 0;
     if (partie.phase === 'spiel' && partie.runde?.id === 'wundertuete') {
       // Wundertüte: Bieten kann jeder jederzeit, einen eigenen Zug gibt es nicht.
@@ -283,9 +295,10 @@ export class ProbeSpieler {
         };
       }
       if (partie.jokerOffen.length > 0) return null;
+      // Wie ein Host, der auf Säumige nicht ewig wartet: „Trotzdem starten“.
       return {
         schluessel: `${stelle}-los`,
-        nachMs: 12_000,
+        nachMs: 45_000,
         tun: () => this.sende({ typ: 'losGehts' }),
       };
     }

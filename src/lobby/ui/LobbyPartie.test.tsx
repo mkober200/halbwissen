@@ -60,12 +60,17 @@ describe('Partie auf dem eigenen Handy', () => {
       expect(screen.getByTestId('lobby-meine-chips')).toBeOnTheScreen();
       // „Weiter“ gibt es nur beim Host.
       expect(screen.queryByTestId('partie-weiter')).toBeNull();
-      // Auch die Runde startet nur der Host: Auf der Spielkarte steht, auf wen alle warten.
-      expect(screen.queryByTestId('spielkarte-los')).toBeNull();
-      if (screen.queryByTestId('spielkarte-wartet')) {
+      // Auf der Spielkarte gibt es kein „Los geht’s“, sondern „Ich bin bereit“; wer bereit ist,
+      // sieht, auf wen alle warten (DECISIONS.md „Lobby: Ich bin bereit vor jeder Runde“).
+      if (screen.queryByTestId('spielkarte-los')) {
         wartet += 1;
-        expect(screen.getByTestId('spielkarte-wartet')).toHaveTextContent(/startet die Runde/);
+        expect(screen.getByTestId('spielkarte-los')).toHaveTextContent('Ich bin bereit');
       }
+      if (screen.queryByTestId('spielkarte-wartet')) {
+        expect(screen.getByTestId('spielkarte-wartet')).toHaveTextContent(/Warten auf/);
+      }
+      // „Trotzdem starten“ gibt es nur beim Host.
+      expect(screen.queryByTestId('lobby-trotzdem-starten')).toBeNull();
       if (s.partie?.phase === 'spiel' && s.privat?.zug) {
         expect(screen.getByTestId('mein-zug')).toBeOnTheScreen();
       }

@@ -13,16 +13,21 @@ import { spielSymbol } from '@/ui/symbole';
 export function SpielkartenAnsicht({
   id,
   onLos,
-  wartetAuf,
+  losTitel,
+  wartetText,
   vorDemKnopf,
+  unterDemKnopf,
   spielerzahl,
   lobby = false,
 }: {
   id: RundenId;
   onLos: () => void;
-  /** Lobby, Mitspieler: Der Host startet; statt „Los geht’s“ steht hier sein Name. */
-  wartetAuf?: string;
+  /** Lobby: „Ich bin bereit“ statt „Los geht’s“. */
+  losTitel?: string;
+  /** Lobby: Statt des Knopfs steht hier, auf wen dieses Handy wartet. */
+  wartetText?: string;
   vorDemKnopf?: ReactNode;
+  unterDemKnopf?: ReactNode;
   /** In der Partie: Die Karte nennt dann die Chips nach Platz genau für so viele Spieler. */
   spielerzahl?: number;
   /**
@@ -50,7 +55,9 @@ export function SpielkartenAnsicht({
           : kartenChips(t, id, spielerzahl)
       }
       onLos={onLos}
-      wartetAuf={wartetAuf}
+      losTitel={losTitel}
+      wartetText={wartetText}
+      unterDemKnopf={unterDemKnopf}
       vorDemKnopf={
         <>
           <ErklaerKnopf id={id} name={t(k.name)} />

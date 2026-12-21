@@ -184,6 +184,7 @@ export function darfSenden(aktion: PartieAktion, von: SpielerId, hostId: Spieler
   switch (aktion.typ) {
     case 'joker':
     case 'jokerZiehen':
+    case 'bereit':
       return aktion.spieler === von;
     case 'runde':
     case 'stechen': {

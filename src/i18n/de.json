@@ -175,7 +175,6 @@
   "spielkarte": {
     "soGibtsChips": "So gibt’s Chips",
     "los": "Los geht’s",
-    "hostStartet": "{{name}} startet die Runde",
     "schritt": "Schritt {{nummer}}"
   },
   "auslosung": {
@@ -541,6 +540,13 @@
     "jokerGegen": "{{joker}}: Gegen wen?",
     "jokerZiel": "Gegen wen?",
     "jokerOffen": "Noch nicht gezogen: {{namen}}",
+    "bereit": "Ich bin bereit",
+    "wartenAuf": "Warten auf {{namen}}",
+    "wartenAufViele": "Warten auf {{count}} Spieler",
+    "bereitStand": "{{bereit}} von {{alle}} bereit. Es geht los, wenn alle bereit sind.",
+    "bereitOfflineEiner": "{{namen}} ist nicht verbunden und wird übersprungen.",
+    "bereitOfflineMehrere": "{{namen}} sind nicht verbunden und werden übersprungen.",
+    "trotzdemStarten": "Trotzdem starten",
     "zuschauerSchild": "Zuschauer",
     "verlassenFrage": "Raum verlassen?",
     "verlassenText": "Du kannst mit dem Code wieder beitreten, solange der Raum offen ist.",
@@ -621,7 +627,7 @@
     "lobby": {
       "titel": "In der Lobby",
       "p1": "Alle spielen gleichzeitig am eigenen Handy, darum geht eine Partie schneller. Die Spiele haben dort weniger Durchgänge: Bei der Inneren Uhr messt ihr nur einmal, bei „Wer von uns …?“, „Hand aufs Herz“ und „Kennst du mich?“ gibt es 2 Fragen, bei „Glaubst du mir?“ und Summen 2 Sprecher oder Summer, bei Erfundene Wahrheit 2 Begriffe. Beim Zeitstrahl bekommen alle dieselben Ereignisse, höchstens 7. Bei Höher oder tiefer tippen alle gleichzeitig denselben Vergleich; wer falsch liegt, ist raus.",
-      "p2": "Der Host führt durch die Partie: Er startet die Runden und tippt auf „Weiter“, alle anderen Handys gehen von selbst mit.",
+      "p2": "Der Host führt durch die Partie: Er tippt auf „Weiter“, alle anderen Handys gehen von selbst mit. Vor jedem Spiel liest jeder die Spielkarte und tippt „Ich bin bereit“. Sind alle bereit, startet die Runde. Ist ein Handy nicht verbunden (App zu, kein Netz), geht es ohne es los. Hängt jemand fest, kann der Host nach 30 Sekunden „Trotzdem starten“.",
       "p3": "Emoji-Rätsel: Jeder tippt die Lösung ein. Ihr habt 20 Sekunden und beliebig viele Versuche, auf die Rechtschreibung kommt es nicht an. Der Schnellste bekommt +80, die Nächsten weniger. Es gibt 4 Rätsel.",
       "p4": "Umrisse & Flaggen: Ihr seht vier Antworten und tippt eine an. 10 Sekunden, ein Versuch. Richtig +20, dazu bis +20 für Tempo. Es gibt 6 Bilder.",
       "p5": "Top-10-Liste und Exot: Ist eine Antwort nur fast richtig oder steht nicht in der Liste, stimmen die anderen mit „Zählt“ oder „Zählt nicht“ ab. Die Mehrheit entscheidet, bei Gleichstand zählt es. Bei Exot schreiben alle gleichzeitig.",

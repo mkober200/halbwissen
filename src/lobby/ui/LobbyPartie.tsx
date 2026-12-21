@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
+import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { BackHandler, KeyboardAvoidingView, Modal, Platform, StyleSheet, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { doppelterEinsatz, halbierteZeit, JOKER_TYPEN } from '@/engine/joker';
+import { nochNichtBereit } from '@/engine/partie';
 import type { PartieAktion, PartieZustand } from '@/engine/partie';
 import type { OeffentlichePartie } from '@/engine/sicht';
 import type { FinaleAnsicht, FinaleEigenes } from '@/games/finale/logic';
@@ -29,6 +31,7 @@ import { Zwischenstand } from '@/partie/ui/Zwischenstand';
 import { Banner } from '@/ui/Banner';
 import { ChipAnzeige } from '@/ui/ChipAnzeige';
 import { Dialog } from '@/ui/Dialog';
+import { Knopf } from '@/ui/Knopf';
 import { useHintergrundmusik } from '@/ui/musik';
 import {
   Bandbogen,
@@ -404,7 +407,6 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
   const [zeigeKarte, setZeigeKarte] = useState(false);
   const [gelost, setGelost] = useState(plan.id === 'finale');
   const selbst = spielerMitId(partie.spieler, ich);
-  const host = raum.mitglieder.find((m) => m.id === raum.hostId);
 
   if (partie.joker.an && privat?.joker.ziehen && !erklaert) {
     return (
@@ -467,18 +469,131 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
     </View>
   );
 
+  // „Ich bin bereit“ (DECISIONS.md „Lobby: Ich bin bereit vor jeder Runde“): Jeder Spieler
+  // bestätigt, dass er die Spielkarte gelesen hat; sind alle bereit, startet die Runde.
+  const fehlen = nochNichtBereit(partie);
+  const istSpieler = partie.spieler.some((s) => s.id === ich);
+  const ichBereit = istSpieler && !fehlen.includes(ich);
+  const namen = (ids: string[]) => ids.map((id) => spielerMitId(partie.spieler, id).name);
+  const nichtDa = fehlen.filter((id) => !raum.mitglieder.find((m) => m.id === id)?.anwesend);
+  const wartetText = !istSpieler || ichBereit ? wartenAufText(t, namen(fehlen)) : undefined;
+
   return (
-    <SpielkartenAnsicht
-      id={plan.id}
-      onLos={() => {
-        if (istHost) sendeLobby({ typ: 'losGehts' });
-      }}
-      // Mitspieler werden geführt: Die Runde startet der Host, für alle zugleich.
-      wartetAuf={istHost ? undefined : (host?.name ?? '')}
-      vorDemKnopf={leiste}
-      spielerzahl={partie.spieler.length}
-      lobby
-    />
+    <>
+      <BereitStart
+        aktiv={istHost}
+        pausiert={partie.pausiert}
+        runde={partie.rundeIndex}
+        alleDaBereit={fehlen.length > 0 && fehlen.length === nichtDa.length}
+        hostBereit={ichBereit}
+      />
+      <SpielkartenAnsicht
+        id={plan.id}
+        onLos={() => {
+          if (istSpieler) sendeLobby({ typ: 'bereit', spieler: ich });
+        }}
+        losTitel={t('lobby.bereit')}
+        wartetText={wartetText}
+        vorDemKnopf={leiste}
+        unterDemKnopf={
+          <BereitStand
+            bereit={partie.spieler.length - fehlen.length}
+            alle={partie.spieler.length}
+            nichtDa={namen(nichtDa)}
+            trotzdem={istHost && ichBereit && fehlen.length > 0}
+            runde={partie.rundeIndex}
+          />
+        }
+        spielerzahl={partie.spieler.length}
+        lobby
+      />
+    </>
+  );
+}
+
+/** Nach so langer Wartezeit kann der Host die Runde auch ohne die Letzten starten. */
+export const TROTZDEM_NACH_MS = 30_000;
+/** Kurze Pause, bevor der Host ohne nicht verbundene Spieler startet. */
+const OHNE_GETRENNTE_NACH_MS = 2_000;
+
+function wartenAufText(t: TFunction, namen: string[]): string {
+  if (namen.length === 0) return t('spielkarte.los');
+  if (namen.length > 3) return t('lobby.wartenAufViele', { count: namen.length });
+  return t('lobby.wartenAuf', { namen: namen.join(', ') });
+}
+
+/**
+ * Beim Host: Sind alle verbundenen Spieler bereit und fehlen nur Handys ohne Verbindung (App
+ * geschlossen, kein Netz), startet er die Runde nach kurzer Pause ohne sie. So bleibt die Partie
+ * nie hängen, weil jemand gegangen ist.
+ */
+function BereitStart({
+  aktiv,
+  pausiert,
+  runde,
+  alleDaBereit,
+  hostBereit,
+}: {
+  aktiv: boolean;
+  pausiert: boolean;
+  runde: number;
+  alleDaBereit: boolean;
+  hostBereit: boolean;
+}) {
+  const los = aktiv && !pausiert && alleDaBereit && hostBereit;
+  useEffect(() => {
+    if (!los) return;
+    const zeit = setTimeout(() => sendeLobby({ typ: 'losGehts' }), OHNE_GETRENNTE_NACH_MS);
+    return () => clearTimeout(zeit);
+  }, [los, runde]);
+  return null;
+}
+
+/** Unter dem Knopf: wie viele bereit sind, wer übersprungen wird, und beim Host „Trotzdem starten“. */
+function BereitStand({
+  bereit,
+  alle,
+  nichtDa,
+  trotzdem,
+  runde,
+}: {
+  bereit: number;
+  alle: number;
+  nichtDa: string[];
+  trotzdem: boolean;
+  runde: number;
+}) {
+  const { t } = useTranslation();
+  // Die Wartezeit beginnt neu, sobald der Host bereit ist, und in jeder Runde.
+  const [abgelaufenIn, setAbgelaufenIn] = useState<number | null>(null);
+  useEffect(() => {
+    if (!trotzdem) return;
+    const zeit = setTimeout(() => setAbgelaufenIn(runde), TROTZDEM_NACH_MS);
+    return () => {
+      clearTimeout(zeit);
+      setAbgelaufenIn(null);
+    };
+  }, [trotzdem, runde]);
+  const abgelaufen = abgelaufenIn === runde;
+  if (bereit === alle) return null;
+  return (
+    <View style={styles.bereitStand}>
+      <Schrift art="klein" gedaempft mittig testID="lobby-bereit-stand">
+        {nichtDa.length > 0
+          ? t(nichtDa.length === 1 ? 'lobby.bereitOfflineEiner' : 'lobby.bereitOfflineMehrere', {
+              namen: nichtDa.join(', '),
+            })
+          : t('lobby.bereitStand', { bereit, alle })}
+      </Schrift>
+      {trotzdem && abgelaufen ? (
+        <Knopf
+          art="text"
+          titel={t('lobby.trotzdemStarten')}
+          onPress={() => sendeLobby({ typ: 'losGehts' })}
+          testID="lobby-trotzdem-starten"
+        />
+      ) : null}
+    </View>
   );
 }
 
@@ -682,4 +797,5 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   leiste: { gap: abstand.s },
+  bereitStand: { alignItems: 'center', gap: abstand.xs },
 });

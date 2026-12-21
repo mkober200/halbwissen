@@ -49,11 +49,15 @@ type Props = SpielkartenText & {
   /** Kleine Illustration oder Animation je Schritt (SPEC 10.1). Ohne Angabe: Schrittnummer. */
   illustrationen?: readonly [ReactNode, ReactNode, ReactNode];
   onLos: () => void;
+  /** Eigene Beschriftung des Hauptknopfs, z. B. „Ich bin bereit“ in der Lobby. */
+  losTitel?: string;
   /**
-   * Lobby, Mitspieler: Die Runde startet der Host (SPEC 10.2). Statt „Los geht’s“ steht hier,
-   * auf wen alle warten.
+   * Lobby: Statt des Hauptknopfs steht hier, worauf dieses Handy wartet, z. B. „Warten auf Mia“
+   * (DECISIONS.md „Lobby: Ich bin bereit vor jeder Runde“).
    */
-  wartetAuf?: string;
+  wartetText?: string;
+  /** Unter dem Hauptknopf, z. B. „Trotzdem starten“ für den Host. */
+  unterDemKnopf?: ReactNode;
   /** Zwischen Karte und „Los geht’s“, z. B. die Joker (SPEC 8). */
   vorDemKnopf?: ReactNode;
   /** Direkt unter dem Kopfband der Partie: Die Farbfläche setzt das Band fort. */
@@ -80,8 +84,10 @@ export function Spielkarte({
   chips,
   illustrationen,
   onLos,
-  wartetAuf,
+  losTitel,
+  wartetText,
   vorDemKnopf,
+  unterDemKnopf,
   anBand = false,
   testID,
 }: Props) {
@@ -179,16 +185,12 @@ export function Spielkarte({
         </SchriftFarbeProvider>
       </ScrollView>
       {vorDemKnopf}
-      {wartetAuf !== undefined ? (
-        <Knopf
-          titel={t('spielkarte.hostStartet', { name: wartetAuf })}
-          deaktiviert
-          onPress={() => {}}
-          testID="spielkarte-wartet"
-        />
+      {wartetText !== undefined ? (
+        <Knopf titel={wartetText} deaktiviert onPress={() => {}} testID="spielkarte-wartet" />
       ) : (
-        <Knopf titel={t('spielkarte.los')} onPress={onLos} testID="spielkarte-los" />
+        <Knopf titel={losTitel ?? t('spielkarte.los')} onPress={onLos} testID="spielkarte-los" />
       )}
+      {unterDemKnopf}
     </View>
   );
 }
