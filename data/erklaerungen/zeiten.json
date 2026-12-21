@@ -1,137 +1,137 @@
 {
   "schaetzWette": {
-    "pruefsumme": "933983f0860c52e9",
-    "ab": [0, 5.68, 15.86, 21.88],
-    "dauer": 34.42
+    "pruefsumme": "adec7eac1a84c2dd",
+    "ab": [0, 6.4, 15.36, 20.56, 26.4],
+    "dauer": 36.12
   },
   "buchstabensalat": {
-    "pruefsumme": "42ab38d1b5021dd9",
-    "ab": [0, 4.67, 19.24],
-    "dauer": 39.99
+    "pruefsumme": "6a2441c6c3f970e0",
+    "ab": [0, 5.16, 19.28],
+    "dauer": 41.96
   },
   "chipturm": {
-    "pruefsumme": "ebe86599cd902c9a",
-    "ab": [0, 6.64, 19.32],
-    "dauer": 37.21
+    "pruefsumme": "a36a0e04719001de",
+    "ab": [0, 7.12, 19.92, 22.24],
+    "dauer": 42.44
   },
   "derTopf": {
-    "pruefsumme": "03821fd6958e2376",
-    "ab": [0, 4.23, 8.36, 16.02],
-    "dauer": 26.27
+    "pruefsumme": "9146d2da76bbae6c",
+    "ab": [0, 4.72, 10.16, 18.4, 23.68],
+    "dauer": 30.84
   },
   "einerMeinung": {
-    "pruefsumme": "b8908dd540072a92",
-    "ab": [0, 5.32, 10.07],
-    "dauer": 23.01
+    "pruefsumme": "960bd5f30a0f66cf",
+    "ab": [0, 6.56, 12.48, 19.44],
+    "dauer": 26.36
   },
   "emojiRaetsel": {
-    "pruefsumme": "6cea5cf9d90585d3",
-    "ab": [0, 6.48, 21.46],
-    "dauer": 35.14
+    "pruefsumme": "064bd06592080e21",
+    "ab": [0, 6, 19.44, 28.88],
+    "dauer": 39.16
   },
   "erfundeneWahrheit": {
-    "pruefsumme": "b65f1127e6fe793c",
-    "ab": [0, 9.95, 16.52, 23.21],
-    "dauer": 31.89
+    "pruefsumme": "c4cc946e5a6f4b0d",
+    "ab": [0, 7.76, 17.84, 25.04, 27.84],
+    "dauer": 37.48
   },
   "exot": {
-    "pruefsumme": "df25fe116ae18f50",
-    "ab": [0, 8.56, 18.05],
-    "dauer": 31.71
+    "pruefsumme": "f7c6aa5aa84cfaea",
+    "ab": [0, 9.12, 18.16, 24.56],
+    "dauer": 41.48
   },
   "fachgebiet": {
-    "pruefsumme": "38e00d2b42446e1b",
-    "ab": [0, 3.36, 8.72, 14.36],
-    "dauer": 25.7
+    "pruefsumme": "de7384a00cab09a4",
+    "ab": [0, 4.16, 10.08, 15.36, 18.52],
+    "dauer": 29.8
   },
   "finale": {
-    "pruefsumme": "ad2f726a5b451775",
-    "ab": [0, 5.74, 10.61],
-    "dauer": 19.08
+    "pruefsumme": "2c45aab7983e6d8d",
+    "ab": [0, 5.84, 8.68, 13.12, 17.12, 19.6],
+    "dauer": 26.52
   },
   "fuenfHinweise": {
-    "pruefsumme": "46573c12057d1385",
-    "ab": [0, 8.93, 16.97],
-    "dauer": 30.09
+    "pruefsumme": "76549a02a8a9e32b",
+    "ab": [0, 9.92, 18.96, 21.76],
+    "dauer": 34.84
   },
   "glaubstDuMir": {
-    "pruefsumme": "e191862b30e5026c",
-    "ab": [0, 7.81, 16.15, 25.22],
-    "dauer": 32.75
+    "pruefsumme": "aa2f42e579893d7f",
+    "ab": [0, 4.52, 8.64, 17.52, 21.12],
+    "dauer": 33.88
   },
   "halbeHalbe": {
-    "pruefsumme": "485de481f45bd047",
-    "ab": [0, 9.16, 14.88],
-    "dauer": 26.24
+    "pruefsumme": "6385de0019bcecf6",
+    "ab": [0, 10.4, 17.28, 23.92],
+    "dauer": 33.48
   },
   "handAufsHerz": {
-    "pruefsumme": "7daa7c5b23b6b137",
-    "ab": [0, 6.35, 12.1, 17],
-    "dauer": 23.11
+    "pruefsumme": "ceca2a5aea67613f",
+    "ab": [0, 7.68, 13.44, 18.32, 22.56],
+    "dauer": 30.76
   },
   "hoeherOderTiefer": {
-    "pruefsumme": "887702cafda1124c",
-    "ab": [0, 7.76, 11.53, 21.85],
-    "dauer": 38.93
+    "pruefsumme": "81948dd6ddf65d4b",
+    "ab": [0, 7.28, 11.12, 21.52, 24.48],
+    "dauer": 43.64
   },
   "ichTrauMirDasZu": {
-    "pruefsumme": "18dd8f761ff6d808",
-    "ab": [0, 4.98, 14.8, 20.25],
-    "dauer": 31.29
+    "pruefsumme": "03ca63af31be321f",
+    "ab": [0, 5.04, 14.96, 20.56, 23.2],
+    "dauer": 34.92
   },
   "innereUhr": {
-    "pruefsumme": "8387b883e4cec25d",
-    "ab": [0, 7.77, 14.29, 20.91],
-    "dauer": 38.99
+    "pruefsumme": "e07d4db87da6d1fb",
+    "ab": [0, 7.68, 13.92, 21.76, 24.8],
+    "dauer": 45.88
   },
   "kennstDuMich": {
-    "pruefsumme": "df74478a30ed71fb",
-    "ab": [0, 3.1, 8.71, 13.63],
-    "dauer": 24.75
+    "pruefsumme": "4512521e2eb5962a",
+    "ab": [0, 4.4, 11.76, 16.08, 18.88],
+    "dauer": 31.32
   },
   "merkDirDas": {
-    "pruefsumme": "7bb9005cccdeb64f",
-    "ab": [0, 4.3, 15.17, 28.94],
-    "dauer": 48.53
+    "pruefsumme": "796002e41f6bee64",
+    "ab": [0, 4.64, 16.16, 29.8],
+    "dauer": 51.32
   },
   "reaktion": {
-    "pruefsumme": "a3443d4e6b5bd921",
-    "ab": [0, 8.07, 15.6],
-    "dauer": 31.88
+    "pruefsumme": "6f8ce6926088c250",
+    "ab": [0, 5.92, 9.44, 17.92, 24.96],
+    "dauer": 33.4
   },
   "ruhigeHand": {
-    "pruefsumme": "45ecef58dd55958e",
-    "ab": [0, 4.82, 11.89],
-    "dauer": 30.77
+    "pruefsumme": "54c5fb5c8cffc7cb",
+    "ab": [0, 6, 13.84, 16.96],
+    "dauer": 37.64
   },
   "summen": {
-    "pruefsumme": "152af5247de73fc2",
-    "ab": [0, 3.87, 11.23],
-    "dauer": 31.78
+    "pruefsumme": "675b31d77344e141",
+    "ab": [0, 4.56, 12.6, 23.44],
+    "dauer": 34.84
   },
   "topZehn": {
-    "pruefsumme": "a595ed040f1e660c",
-    "ab": [0, 5.76, 13.74],
-    "dauer": 32.93
+    "pruefsumme": "4cb2d38c284acdd0",
+    "ab": [0, 5.92, 13.68, 19.44],
+    "dauer": 34.28
   },
   "umrisseFlaggen": {
-    "pruefsumme": "dc3e5d4b0135a87e",
-    "ab": [0, 6.41, 23.08],
-    "dauer": 34.88
+    "pruefsumme": "380cb3663028ee16",
+    "ab": [0, 6.96, 21.04, 29.2],
+    "dauer": 38.76
   },
   "werVonUns": {
-    "pruefsumme": "e89a3cbc633b7d30",
-    "ab": [0, 10.43, 17.98],
-    "dauer": 35.78
+    "pruefsumme": "f88d2638b83988f2",
+    "ab": [0, 10.08, 17.68, 23.36],
+    "dauer": 36.52
   },
   "wundertuete": {
-    "pruefsumme": "259d1fc910439db1",
-    "ab": [0, 5.77, 16.96],
-    "dauer": 23.13
+    "pruefsumme": "94788f492e030aa6",
+    "ab": [0, 6.96, 18.24, 20.08],
+    "dauer": 27.64
   },
   "zeitstrahl": {
-    "pruefsumme": "5cbf5b2eec8cf897",
-    "ab": [0, 5.92, 14.63],
-    "dauer": 27.83
+    "pruefsumme": "bf31af7d6b9b641e",
+    "ab": [0, 6.88, 15.12, 24.88],
+    "dauer": 31.8
   }
 }

@@ -2323,7 +2323,8 @@ Format pro Eintrag:
 - **Betrifft:** SPEC 10.1 (Spielkarte), Anleitung, SPEC 15.1 (Musik)
 - **Entscheidung:**
   - Zu jedem Spiel gibt es eine kurze Erklärung zum Anschauen (etwa 30–40 Sekunden). Kein echtes Video, damit die App klein bleibt: Bilder aus den echten Spielbildschirmen wechseln passend zur Stimme, darunter steht der gesprochene Satz als Untertitel, dazu ein Fortschrittsbalken und ein Knopf „Pause“ / „Weiter abspielen“ / „Nochmal ansehen“.
-  - Stimme: „Ela“ von ElevenLabs (Modell Multilingual v2), vom Nutzer aus drei Hörproben gewählt.
+  - Stimme: „Ela“ von ElevenLabs, vom Nutzer aus drei Hörproben gewählt. Seit 21.12.2026 abends mit dem Modell Eleven v4 statt Multilingual v2, weil es natürlicher klingt (Nutzer hat zwischen zwei Proben gewählt). Die Sprechtexte sind flüssig formuliert, ohne „…“ (z. B. „Wer von uns?“ als Frage) und ohne Wörter, die englisch gelesen würden („Summer“).
+  - Aufbau jeder Erklärung: zuerst die Spielkarte, dann die Spielschritte, ggf. die Auflösung und zum Schluss eine Chips-Seite: der Kasten „So gibt’s Chips“ der Spielkarte groß hervorgehoben, während die Belohnungen gesagt werden. Keine Bilder vom Weitergeben („Gib das Handy an …“).
   - Aufrufen: Knopf „Erklärung ansehen“ auf der Spielkarte vor jeder Runde (Ein Handy und Lobby) und in der Anleitung unter „Erklärungen zum Anschauen“, je ein Knopf pro Spiel. Spiele ohne Erklärung zeigen keinen Knopf.
   - Während die Erklärung spricht, schweigt die Hintergrundmusik und läuft danach weiter. Die Erklärung spricht auch, wenn „Sound“ aus ist, weil man sie selbst startet.
   - Sprechtexte stehen in `data/erklaerungen/skripte.json` und halten sich an die Spielkarte. `npm run erklaerungen -- --vertonen` vertont nur geänderte Texte (Prüfsumme), damit keine Zeichen doppelt verbraucht werden; ein Test meldet, wenn ein Text geändert, aber nicht neu vertont wurde. Ändert sich eine Regel, müssen Text und Ton mit angepasst werden.

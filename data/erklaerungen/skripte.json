@@ -3,30 +3,34 @@
     "id": "NE7AIW5DoJ7lUosXV2KR",
     "name": "Ela"
   },
-  "modell": "eleven_multilingual_v2",
+  "modell": "eleven_v4",
   "einstellungen": {
     "stability": 0.5,
     "similarity_boost": 0.75,
-    "style": 0.2
+    "style": 0.3
   },
   "spiele": {
     "schaetzWette": {
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Schätz & Wette! Hier geht es um Zahlen, die niemand genau weiß. Es gibt 3 Fragen."
+          "text": "Schätz und Wette. Hier geht es um Zahlen, die niemand genau weiß, und es gibt drei Fragen."
         },
         {
           "bild": "2-wette.jpg",
-          "text": "Bei jeder Frage wettest du zuerst: Tipp an, wer am nächsten dran sein wird. Das darfst auch du selbst sein. Mit dem Regler setzt du Chips darauf."
+          "text": "Bei jeder Frage wettest du zuerst: Tipp an, wer wohl am nächsten dran sein wird, gern auch du selbst, und schieb mit dem Regler deine Chips darauf."
         },
         {
           "bild": "3-schaetzen.jpg",
-          "text": "Dann tippst du geheim deine eigene Schätzung ein. Die anderen sehen sie erst bei der Auflösung."
+          "text": "Dann tippst du geheim deine Schätzung ein. Die anderen sehen sie erst bei der Auflösung."
         },
         {
           "bild": "4-aufloesung.jpg",
-          "text": "Zum Schluss kommt die Auflösung. Die beste Schätzung bekommt 150 Chips. Wer richtig gewettet hat, bekommt seinen Einsatz doppelt zurück. Wer falsch lag, verliert ihn. Viel Glück!"
+          "text": "Und dann wird aufgelöst: Alle Schätzungen erscheinen, sortiert danach, wie nah sie dran sind."
+        },
+        {
+          "bild": "5-chips.jpg",
+          "text": "Die beste Schätzung bekommt 150 Chips. Wer richtig gewettet hat, bekommt seinen Einsatz doppelt zurück, wer falsch lag, verliert ihn. Viel Glück!"
         }
       ]
     },
@@ -34,15 +38,19 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Wer von uns …? Eine Frage über euch, zum Beispiel: Wer von uns würde am ehesten eine Beschwerde-E-Mail schreiben? Das Spiel gibt es ab 4 Spielern."
+          "text": "Wer von uns? Hier geht es um euch, zum Beispiel: Wer von uns würde am ehesten eine Beschwerde-Mail schreiben? Gespielt wird ab vier Spielern."
         },
         {
           "bild": "2-abstimmen.jpg",
-          "text": "Stimm geheim für die Person, die am besten passt. Gleichzeitig setzt du Chips darauf, dass sie die meisten Stimmen bekommt."
+          "text": "Du stimmst geheim für die Person, die am besten passt, und setzt gleichzeitig Chips darauf, dass sie die meisten Stimmen bekommt."
         },
         {
           "bild": "3-aufloesung.jpg",
-          "text": "Dann wird aufgedeckt, wer die meisten Stimmen hat. Wer für wen gestimmt hat, bleibt geheim. Richtig getippt bringt 50 Chips, und die Wette gilt doppelt oder nichts. Bei Gleichstand an der Spitze gibt es die 50 Chips nicht. Haben alle gleich viele Stimmen, bekommt jeder seinen Einsatz zurück."
+          "text": "Danach seht ihr, wer die meisten Stimmen hat. Wer für wen gestimmt hat, bleibt aber geheim."
+        },
+        {
+          "bild": "4-chips.jpg",
+          "text": "Lagst du richtig, bekommst du 50 Chips, und deine Wette gilt doppelt oder nichts. Bei Gleichstand an der Spitze gibt es die 50 Chips nicht, und haben alle gleich viele Stimmen, bekommt jeder seinen Einsatz zurück."
         }
       ]
     },
@@ -50,39 +58,47 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Innere Uhr! Du bekommst eine Zielzeit, zum Beispiel 12 Sekunden, und stoppst ganz ohne Uhr."
+          "text": "Innere Uhr. Du bekommst eine Zielzeit, zum Beispiel zwölf Sekunden, und stoppst sie ganz ohne Uhr."
         },
         {
           "bild": "2-wette.jpg",
-          "text": "Vorher setzt du Chips darauf, dass du selbst am genauesten stoppst. Auf andere wetten geht hier nicht."
+          "text": "Vorher setzt du Chips darauf, dass du selbst am genauesten bist. Auf andere wetten geht hier nicht."
         },
         {
           "bild": "3-messen.jpg",
-          "text": "Tipp auf Start. Die Uhr verschwindet, du zählst im Kopf und tippst Stopp, wenn die Zeit um ist."
+          "text": "Dann tippst du auf Start, die Uhr verschwindet, und du zählst im Kopf mit. Wenn du glaubst, die Zeit ist um, tippst du auf Stopp."
         },
         {
           "bild": "4-aufloesung.jpg",
-          "text": "Wer am genauesten ist, bekommt 150 Chips. Wie viele Plätze Chips bekommen, hängt davon ab, wie viele ihr seid: zu dritt oder zu viert die besten 2, bei 5 bis 7 Spielern die besten 3, ab 8 Spielern die besten 5. Die Wette gilt doppelt oder nichts."
+          "text": "Zum Schluss seht ihr, wie weit jeder daneben lag."
+        },
+        {
+          "bild": "5-chips.jpg",
+          "text": "Wer am genauesten ist, bekommt 150 Chips, und die nächsten Plätze bekommen etwas weniger. Wie viele Plätze etwas bekommen, hängt von eurer Zahl ab: Zu dritt oder zu viert sind es die besten zwei, bei 5 bis 7 Spielern die besten drei und ab 8 Spielern die besten fünf. Deine Wette gilt doppelt oder nichts."
         }
       ]
     },
     "glaubstDuMir": {
       "szenen": [
         {
-          "bild": "1-sprecher.jpg",
-          "text": "Glaubst du mir? Reihum ist einer der Sprecher. Nur er sieht, ob eine Behauptung stimmt oder Unsinn ist."
+          "bild": "1-karte.jpg",
+          "text": "Glaubst du mir? Ein Bluff-Spiel, bei dem ihr reihum Sprecher seid."
         },
         {
-          "bild": "2-vorlesen.jpg",
-          "text": "Er liest einen fertigen Satz vor, der mit stimmt oder Unsinn endet. Ob er dabei ehrlich ist oder lügt, entscheidet er selbst."
+          "bild": "2-sprecher.jpg",
+          "text": "Nur der Sprecher sieht, ob eine Behauptung stimmt oder Unsinn ist."
         },
         {
-          "bild": "3-wette.jpg",
-          "text": "Alle anderen wetten geheim: Glaubst du ihm oder nicht? Richtig heißt Einsatz doppelt zurück, falsch heißt Einsatz weg."
+          "bild": "3-vorlesen.jpg",
+          "text": "Er liest dann einen fertigen Satz vor, der mit „stimmt“ oder „Unsinn“ endet. Ob er dabei ehrlich ist oder lügt, entscheidet er ganz allein."
         },
         {
-          "bild": "4-karte.jpg",
-          "text": "Für jeden, den er reinlegt, bekommt der Sprecher 100 Chips, höchstens 500. Also: gut schauspielern!"
+          "bild": "4-wette.jpg",
+          "text": "Alle anderen wetten geheim, ob sie ihm glauben oder nicht."
+        },
+        {
+          "bild": "5-chips.jpg",
+          "text": "Wer richtig liegt, bekommt seinen Einsatz doppelt zurück, wer falsch liegt, verliert ihn. Der Sprecher bekommt 100 Chips für jeden, den er reinlegt, höchstens 500. Also: gut schauspielern!"
         }
       ]
     },
@@ -90,19 +106,23 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Hand aufs Herz! Wie viele von euch haben das schon mal gemacht? Das Spiel gibt es ab 4 Spielern."
+          "text": "Hand aufs Herz. Die Frage ist immer: Wie viele von euch haben das schon mal gemacht? Gespielt wird ab vier Spielern."
         },
         {
           "bild": "2-antwort.jpg",
-          "text": "Lies die Frage und tipp geheim Ja oder Nein. Niemand sieht deine Antwort."
+          "text": "Du liest die Frage und tippst geheim Ja oder Nein. Niemand sieht deine Antwort."
         },
         {
           "bild": "3-schaetzen.jpg",
-          "text": "Dann schätzt du, wie viele von euch Ja gesagt haben, dich mitgezählt."
+          "text": "Dann schätzt du, wie viele von euch Ja gesagt haben, dich selbst mitgezählt."
         },
         {
           "bild": "4-aufloesung.jpg",
-          "text": "Genau richtig bringt 100 Chips. Ab 6 Spielern gibt es auch für um eins daneben noch 50 Chips."
+          "text": "Bei der Auflösung seht ihr nur die Zahl, nicht wer was gesagt hat."
+        },
+        {
+          "bild": "5-chips.jpg",
+          "text": "Liegst du genau richtig, bekommst du 100 Chips. Ab sechs Spielern gibt es auch für „um eins daneben“ noch 50 Chips."
         }
       ]
     },
@@ -110,19 +130,23 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Fachgebiet! Wer kennt sich mit dem Thema am besten aus?"
+          "text": "Fachgebiet. Wer kennt sich mit dem Thema am besten aus?"
         },
         {
           "bild": "2-wette.jpg",
-          "text": "Ein Thema erscheint. Setz zuerst Chips auf den, der sich damit am besten auskennt."
+          "text": "Zuerst erscheint das Thema, und du setzt Chips auf den, der sich damit wohl am besten auskennt."
         },
         {
           "bild": "3-frage.jpg",
-          "text": "Dann beantwortest du geheim 3 Fragen zum Thema, mit je 4 Antworten zur Wahl."
+          "text": "Dann beantwortest du geheim drei Fragen dazu, mit jeweils vier Antworten zur Wahl."
         },
         {
           "bild": "4-aufloesung.jpg",
-          "text": "Jede richtige Antwort bringt 50 Chips. Wer am meisten richtig hat, bekommt noch 100 dazu, bei Gleichstand wird geteilt. Die Wette gilt doppelt oder nichts."
+          "text": "Am Ende seht ihr, wer wie viele richtig hatte."
+        },
+        {
+          "bild": "5-chips.jpg",
+          "text": "Jede richtige Antwort bringt 50 Chips, und wer die meisten richtig hat, bekommt noch 100 dazu. Bei Gleichstand wird geteilt. Deine Wette gilt doppelt oder nichts."
         }
       ]
     },
@@ -130,19 +154,23 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Kennst du mich? Wie gut kennt ihr euch wirklich?"
+          "text": "Kennst du mich? Hier zeigt sich, wie gut ihr euch wirklich kennt."
         },
         {
           "bild": "2-waehlen.jpg",
-          "text": "Einer wählt geheim zwischen zwei Dingen, zum Beispiel Spukschloss oder Nacht im Wald."
+          "text": "Einer wählt geheim zwischen zwei Dingen, zum Beispiel: lieber eine Nacht im Spukschloss oder eine Nacht im Wald?"
         },
         {
           "bild": "3-tipp.jpg",
-          "text": "Alle anderen tippen geheim, was gewählt wurde, und setzen Chips darauf."
+          "text": "Alle anderen tippen geheim, was er gewählt hat, und setzen Chips darauf."
         },
         {
           "bild": "4-aufloesung.jpg",
-          "text": "Wer richtig liegt, bekommt seinen Einsatz doppelt zurück. Wer gewählt hat, bekommt 50 Chips für jeden richtigen Tipp, höchstens 300. Je besser ihr euch kennt, desto mehr Chips."
+          "text": "Dann wird aufgedeckt, was er wirklich gewählt hat."
+        },
+        {
+          "bild": "5-chips.jpg",
+          "text": "Wer richtig liegt, bekommt seinen Einsatz doppelt zurück. Und wer gewählt hat, bekommt 50 Chips für jeden richtigen Tipp, höchstens 300. Je besser ihr euch kennt, desto mehr Chips gibt es."
         }
       ]
     },
@@ -150,19 +178,23 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Höher oder tiefer! Zwei Dinge, eine Frage: Was hat mehr? Wer falsch tippt, fliegt raus."
+          "text": "Höher oder tiefer. Du siehst zwei Dinge und entscheidest, was mehr hat. Wer falsch tippt, fliegt raus."
         },
         {
           "bild": "2-wette.jpg",
-          "text": "Zuerst setzt du Chips auf den, der die längste Serie schafft."
+          "text": "Vorher setzt du Chips auf den, der die längste Serie schafft."
         },
         {
           "bild": "3-vergleich.jpg",
-          "text": "Am einen Handy ist einer nach dem anderen dran und tippt, bis er falsch liegt. In der Lobby tippen alle gleichzeitig. Jeder Vergleich wird schwerer."
+          "text": "Am einen Handy ist einer nach dem anderen dran und tippt so lange, bis er danebenliegt. In der Lobby tippen alle gleichzeitig. Und mit jedem Vergleich wird es schwerer."
         },
         {
           "bild": "4-aufloesung.jpg",
-          "text": "Die längste Serie bringt 300 Chips. Wie viele Plätze Chips bekommen, hängt davon ab, wie viele ihr seid: zu dritt oder zu viert die besten 2, bei 5 bis 7 Spielern die besten 3, ab 8 Spielern die besten 5. Die Wette gilt doppelt oder nichts."
+          "text": "Am Ende seht ihr, wer die längste Serie hatte."
+        },
+        {
+          "bild": "5-chips.jpg",
+          "text": "Die längste Serie bringt 300 Chips, die nächsten Plätze etwas weniger. Wie viele Plätze etwas bekommen, hängt von eurer Zahl ab: Zu dritt oder zu viert sind es die besten zwei, bei 5 bis 7 Spielern die besten drei und ab 8 Spielern die besten fünf. Deine Wette gilt doppelt oder nichts."
         }
       ]
     },
@@ -170,15 +202,19 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Wundertüte! In der Tüte sind zwischen 0 und 500 Chips. Keiner weiß, wie viele."
+          "text": "Wundertüte. In der Tüte stecken zwischen 0 und 500 Chips, aber keiner weiß, wie viele."
         },
         {
           "bild": "2-bieten.jpg",
-          "text": "Ihr versteigert sie. Jedes Gebot ist 50 Chips mehr, höchstens 500. Kommt kein neues Gebot, heißt es: zum Ersten, zum Zweiten, zum Dritten."
+          "text": "Ihr versteigert sie: Jedes Gebot ist 50 Chips mehr, höchstens 500. Kommt kein neues Gebot, heißt es: zum Ersten, zum Zweiten, zum Dritten."
         },
         {
           "bild": "3-aufloesung.jpg",
-          "text": "Wer am meisten bietet, zahlt sein Gebot und bekommt den Inhalt. Wer zu viel bietet, macht Minus."
+          "text": "Dann wird die Tüte geöffnet."
+        },
+        {
+          "bild": "4-chips.jpg",
+          "text": "Wer am meisten geboten hat, zahlt sein Gebot und bekommt dafür den Inhalt. Wer zu viel bietet, macht also Minus."
         }
       ]
     },
@@ -186,31 +222,43 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Chipturm! Wer stapelt die Chips am höchsten? Setz zuerst Chips auf den, der am höchsten baut."
+          "text": "Chipturm. Wer stapelt die Chips am höchsten? Vorher setzt du Chips auf den, der am höchsten baut."
         },
         {
           "bild": "2-bauen.jpg",
-          "text": "Ein Chip gleitet hin und her. Tipp, um ihn auf deinen Turm fallen zu lassen. Was übersteht, fällt ab. Je höher der Turm, desto schneller wird es. Dreimal perfekt macht ihn wieder breiter."
+          "text": "Ein Chip gleitet hin und her, und mit einem Tipp lässt du ihn auf deinen Turm fallen. Was übersteht, fällt ab. Je höher der Turm, desto schneller wird es, und dreimal perfekt macht ihn wieder breiter."
         },
         {
           "bild": "3-aufloesung.jpg",
-          "text": "Der höchste Turm bringt 150 Chips. Wie viele Plätze Chips bekommen, hängt davon ab, wie viele ihr seid: zu dritt oder zu viert die besten 2, bei 5 bis 7 Spielern die besten 3, ab 8 Spielern die besten 5. Die Wette gilt doppelt oder nichts."
+          "text": "Am Ende werden die Türme verglichen."
+        },
+        {
+          "bild": "4-chips.jpg",
+          "text": "Der höchste Turm bringt 150 Chips, die nächsten Plätze etwas weniger. Wie viele Plätze etwas bekommen, hängt von eurer Zahl ab: Zu dritt oder zu viert sind es die besten zwei, bei 5 bis 7 Spielern die besten drei und ab 8 Spielern die besten fünf. Deine Wette gilt doppelt oder nichts."
         }
       ]
     },
     "reaktion": {
       "szenen": [
         {
-          "bild": "1-wette.jpg",
-          "text": "Reaktion! Zwei treten im Duell gegeneinander an, es gibt 2 Duelle. Alle anderen setzen vorher Chips darauf, wer gewinnt."
+          "bild": "1-karte.jpg",
+          "text": "Reaktion. Zwei treten im Duell gegeneinander an, und es gibt zwei Duelle."
         },
         {
-          "bild": "2-warten.jpg",
-          "text": "Am einen Handy legt jeder den Daumen auf seine Hälfte, in der Lobby spielt jeder am eigenen Handy. Wartet auf das Signal."
+          "bild": "2-wette.jpg",
+          "text": "Alle anderen setzen vorher Chips darauf, wer gewinnt."
         },
         {
-          "bild": "3-jetzt.jpg",
-          "text": "Sobald die Farbe wechselt, tippen! Wer zuerst tippt, gewinnt den Durchgang, wer zu früh tippt, verliert ihn. Wer zuerst 2 Durchgänge gewinnt, gewinnt das Duell und bekommt 150 Chips. Die Wetten gelten doppelt oder nichts."
+          "bild": "3-warten.jpg",
+          "text": "Am einen Handy legt jeder den Daumen auf seine Hälfte, in der Lobby spielt jeder am eigenen Handy. Und dann heißt es warten."
+        },
+        {
+          "bild": "4-jetzt.jpg",
+          "text": "Sobald die Farbe wechselt, tippen! Wer zuerst tippt, gewinnt den Durchgang. Wer zu früh tippt, verliert ihn."
+        },
+        {
+          "bild": "5-chips.jpg",
+          "text": "Wer zuerst zwei Durchgänge gewinnt, gewinnt das Duell und bekommt 150 Chips. Die Wetten gelten doppelt oder nichts."
         }
       ]
     },
@@ -218,15 +266,15 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Buchstabensalat! Setz zuerst Chips auf den, der am schnellsten ist."
+          "text": "Buchstabensalat. Vorher setzt du Chips auf den, der am schnellsten ist."
         },
         {
           "bild": "2-legen.jpg",
-          "text": "Dann tippst du die gemischten Buchstaben in der richtigen Reihenfolge an. Es gibt 3 Wörter mit 4, 5 und 6 Buchstaben, am einen Handy ab 6 Spielern nur 2. Pro Wort hast du 30 Sekunden."
+          "text": "Dann tippst du die gemischten Buchstaben in der richtigen Reihenfolge an. Es gibt drei Wörter, mit vier, fünf und sechs Buchstaben, am einen Handy ab sechs Spielern nur zwei. Für jedes Wort hast du 30 Sekunden."
         },
         {
-          "bild": "3-aufloesung.jpg",
-          "text": "Die Zeiten zählen zusammen. Der Schnellste bekommt 150 Chips. Wie viele Plätze Chips bekommen, hängt davon ab, wie viele ihr seid: zu dritt oder zu viert die besten 2, bei 5 bis 7 Spielern die besten 3, ab 8 Spielern die besten 5. Wer ein Wort nicht schafft, bekommt nichts."
+          "bild": "3-chips.jpg",
+          "text": "Deine Zeiten werden zusammengezählt, und der Schnellste bekommt 150 Chips, die nächsten Plätze etwas weniger. Wie viele Plätze etwas bekommen, hängt von eurer Zahl ab: Zu dritt oder zu viert sind es die besten zwei, bei 5 bis 7 Spielern die besten drei und ab 8 Spielern die besten fünf. Wer ein Wort nicht schafft, bekommt nichts."
         }
       ]
     },
@@ -234,15 +282,19 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Ruhige Hand! Setz zuerst Chips auf den, der den Chip am längsten im Ziel hält."
+          "text": "Ruhige Hand. Vorher setzt du Chips auf den, der den Chip am längsten im Ziel hält."
         },
         {
           "bild": "2-neigen.jpg",
-          "text": "Halte das Handy flach. Durch Neigen rollst du den Chip, und das Ziel wandert. Du hast 10 Sekunden."
+          "text": "Du hältst das Handy flach und rollst den Chip durch Neigen. Das Ziel wandert dabei langsam herum, und du hast zehn Sekunden."
         },
         {
           "bild": "3-aufloesung.jpg",
-          "text": "Wer am längsten im Ziel bleibt, bekommt 150 Chips. Wie viele Plätze Chips bekommen, hängt davon ab, wie viele ihr seid: zu dritt oder zu viert die besten 2, bei 5 bis 7 Spielern die besten 3, ab 8 Spielern die besten 5. Die Wette gilt doppelt oder nichts."
+          "text": "Am Ende seht ihr, wer wie lange im Ziel war."
+        },
+        {
+          "bild": "4-chips.jpg",
+          "text": "Wer am längsten drin bleibt, bekommt 150 Chips, die nächsten Plätze etwas weniger. Wie viele Plätze etwas bekommen, hängt von eurer Zahl ab: Zu dritt oder zu viert sind es die besten zwei, bei 5 bis 7 Spielern die besten drei und ab 8 Spielern die besten fünf. Deine Wette gilt doppelt oder nichts."
         }
       ]
     },
@@ -250,15 +302,19 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Zeitstrahl! Setz zuerst Chips auf den, der am Ende die meisten Ereignisse liegen hat."
+          "text": "Zeitstrahl. Vorher setzt du Chips auf den, der am Ende die meisten Ereignisse richtig liegen hat."
         },
         {
           "bild": "2-einordnen.jpg",
-          "text": "Du bekommst ein Ereignis ohne Jahreszahl und tippst die Lücke, wo es hingehört. In der Lobby bekommen alle dasselbe Ereignis."
+          "text": "Du bekommst ein Ereignis ohne Jahreszahl und tippst auf die Lücke, wo es hingehört. In der Lobby bekommen alle dasselbe Ereignis."
         },
         {
           "bild": "3-liegen.jpg",
-          "text": "Richtig bleibt liegen, falsch fliegt raus. Hat jemand 6 Ereignisse, ist nach dieser Runde Schluss. Die meisten Ereignisse bringen 300 Chips, die Wette gilt doppelt oder nichts."
+          "text": "Liegt es richtig, bleibt es liegen, und dein Zeitstrahl wächst. Liegt es falsch, fliegt es raus. Hat jemand sechs Ereignisse, ist nach dieser Runde Schluss."
+        },
+        {
+          "bild": "4-chips.jpg",
+          "text": "Wer die meisten Ereignisse liegen hat, bekommt 300 Chips. Deine Wette gilt doppelt oder nichts."
         }
       ]
     },
@@ -266,19 +322,19 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Merk dir das! Setz zuerst Chips auf den, der am schnellsten ist."
+          "text": "Merk dir das. Vorher setzt du Chips auf den, der am schnellsten ist."
         },
         {
           "bild": "2-ansehen.jpg",
-          "text": "Du siehst 8 Sekunden lang Symbole, erst 16, dann 20, dann 24. Dann ändert sich das Bild: Eines fehlt, oder eines ist neu."
+          "text": "Du siehst acht Sekunden lang ein paar Symbole, erst 16, dann 20, dann 24. Danach ändert sich das Bild: Eines fehlt, oder eines ist neu dazugekommen."
         },
         {
           "bild": "3-finden.jpg",
-          "text": "Unten stehen 4 Symbole, tipp das richtige an. Ein falscher Tipp kostet 5 Strafsekunden, beim zweiten ist die Aufgabe verloren. Es gibt 3 Aufgaben, am einen Handy ab 6 Spielern nur 2."
+          "text": "Unten stehen vier Symbole, und du tippst das richtige an. Ein falscher Tipp kostet fünf Strafsekunden, beim zweiten ist die Aufgabe verloren. Es gibt drei Aufgaben, am einen Handy ab sechs Spielern nur zwei."
         },
         {
-          "bild": "4-aufloesung.jpg",
-          "text": "Die Zeiten zählen zusammen. Der Schnellste bekommt 150 Chips. Wie viele Plätze Chips bekommen, hängt davon ab, wie viele ihr seid: zu dritt oder zu viert die besten 2, bei 5 bis 7 Spielern die besten 3, ab 8 Spielern die besten 5. Wer eine Aufgabe nicht schafft, bekommt nichts."
+          "bild": "4-chips.jpg",
+          "text": "Deine Zeiten werden zusammengezählt, und der Schnellste bekommt 150 Chips, die nächsten Plätze etwas weniger. Wie viele Plätze etwas bekommen, hängt von eurer Zahl ab: Zu dritt oder zu viert sind es die besten zwei, bei 5 bis 7 Spielern die besten drei und ab 8 Spielern die besten fünf. Wer eine Aufgabe nicht schafft, bekommt nichts."
         }
       ]
     },
@@ -286,15 +342,19 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Summen! Summ den Song, die anderen raten."
+          "text": "Summen. Einer summt einen Song, und die anderen raten."
         },
         {
           "bild": "2-waehlen.jpg",
-          "text": "Einer ist der Summer. Er sieht geheim 2 bekannte Songs und wählt einen. Bis zu fünfmal darf er neue Vorschläge holen."
+          "text": "Wer summt, sieht geheim zwei bekannte Songs und sucht sich einen aus. Bis zu fünfmal darf er sich neue Vorschläge holen."
         },
         {
           "bild": "3-summen.jpg",
-          "text": "Dann summt er 20 Sekunden lang, ganz ohne Worte. Wer den Titel erkennt, ruft ihn laut. Der erste richtige Rater bekommt 100 Chips, der Summer auch 100, wenn sein Song erraten wird. Fast richtig zählt halb, also je 50. Es gibt bis zu 3 Summer, in der Lobby bis zu 2."
+          "text": "Dann summt er 20 Sekunden lang, ganz ohne Worte. Wer den Titel erkennt, ruft ihn laut. Pro Runde summen bis zu drei von euch, in der Lobby bis zu zwei."
+        },
+        {
+          "bild": "4-chips.jpg",
+          "text": "Wer zuerst richtig rät, bekommt 100 Chips, und wer gesummt hat, bekommt ebenfalls 100, wenn sein Song erraten wird. Fast richtig zählt halb, also je 50."
         }
       ]
     },
@@ -302,15 +362,19 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Emoji-Rätsel! Ein paar Emojis stehen für etwas. Lies, was gesucht ist, und rate."
+          "text": "Emoji-Rätsel. Ein paar Emojis stehen für etwas, und ihr ratet, wofür."
         },
         {
           "bild": "2-raten.jpg",
-          "text": "Am einen Handy liegt das Handy in der Mitte. Wer es weiß, ruft die Lösung laut, jeder einmal pro Rätsel. Dann tippt ihr auf Auflösen und wählt, wer zuerst richtig war. Jeder Treffer bringt 80 Chips, es gibt 5 Rätsel."
+          "text": "Am einen Handy liegt das Handy in der Mitte. Wer es weiß, ruft die Lösung laut, jeder einmal pro Rätsel. Dann tippt ihr auf Auflösen und wählt, wer zuerst richtig war. Es gibt fünf Rätsel."
         },
         {
           "bild": "3-aufloesung.jpg",
-          "text": "In der Lobby tippt jeder die Lösung ein, mit 20 Sekunden und beliebig vielen Versuchen. Der Schnellste bekommt 80 Chips, die Nächsten je nach Spielerzahl weniger. Dort gibt es 4 Rätsel."
+          "text": "In der Lobby tippt dagegen jeder die Lösung selbst ein, mit 20 Sekunden Zeit und so vielen Versuchen, wie du willst. Dort gibt es vier Rätsel."
+        },
+        {
+          "bild": "4-chips.jpg",
+          "text": "Am einen Handy bringt jeder Treffer 80 Chips. In der Lobby bekommt der Schnellste 80 Chips, und die nächsten bekommen je nach Spielerzahl etwas weniger."
         }
       ]
     },
@@ -318,15 +382,19 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Umrisse und Flaggen! Ein Umriss oder eine Flagge erscheint. Welches Land ist das?"
+          "text": "Umrisse und Flaggen. Ein Umriss oder eine Flagge erscheint, und ihr ratet, welches Land das ist."
         },
         {
           "bild": "2-raten.jpg",
-          "text": "Am einen Handy liegt es in der Mitte. Wer es weiß, ruft das Land, jeder einmal pro Bild. Dann tippt ihr auf Auflösen und wählt, wer zuerst richtig war. Jeder Treffer bringt 75 Chips. Es gibt 8 Bilder, und es wird immer schwerer."
+          "text": "Am einen Handy liegt das Handy in der Mitte. Wer es weiß, ruft das Land, jeder einmal pro Bild. Dann tippt ihr auf Auflösen und wählt, wer zuerst richtig war. Es gibt acht Bilder, und es wird immer schwerer."
         },
         {
           "bild": "3-aufloesung.jpg",
-          "text": "In der Lobby wählt jeder aus vier Antworten, mit 10 Sekunden und nur einem Versuch. Richtig bringt 20 Chips, dazu bis zu 20 für Tempo. Dort gibt es 6 Bilder."
+          "text": "In der Lobby wählt jeder selbst aus vier Antworten, mit zehn Sekunden Zeit und nur einem Versuch. Dort gibt es sechs Bilder."
+        },
+        {
+          "bild": "4-chips.jpg",
+          "text": "Am einen Handy bringt jeder Treffer 75 Chips. In der Lobby gibt es für richtig 20 Chips und für Tempo noch bis zu 20 dazu."
         }
       ]
     },
@@ -334,15 +402,19 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Top-10-Liste! Eine Liste wird angesagt, und ihr nennt reihum Einträge daraus."
+          "text": "Top-10-Liste. Eine Liste wird angesagt, und ihr nennt reihum Einträge daraus."
         },
         {
           "bild": "2-eintippen.jpg",
-          "text": "Wer dran ist, tippt einen Eintrag ein, mit 20 Sekunden Zeit, oder passt. Kleine Tippfehler korrigiert die App."
+          "text": "Wer dran ist, tippt einen Eintrag ein und hat dafür 20 Sekunden, oder passt. Kleine Tippfehler korrigiert die App."
         },
         {
           "bild": "3-aufloesung.jpg",
-          "text": "Treffer bleiben drin. Falsch, doppelt oder passen heißt raus. Je weiter unten der Treffer auf der Liste steht, desto mehr Chips: Platz 1 bis 3 bringt 30, 4 bis 6 bringt 60, 7 und 8 bringen 90, 9 und 10 bringen 120."
+          "text": "Treffer bleiben drin. Wer falsch liegt, etwas doppelt nennt oder passt, ist raus."
+        },
+        {
+          "bild": "4-chips.jpg",
+          "text": "Je weiter unten der Treffer auf der Liste steht, desto mehr Chips gibt es: Platz 1 bis 3 bringt 30, Platz 4 bis 6 bringt 60, Platz 7 und 8 bringen 90, und Platz 9 und 10 bringen 120."
         }
       ]
     },
@@ -350,15 +422,19 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Exot! Thema und Anfangsbuchstabe erscheinen, zum Beispiel Tier mit K. Das Spiel gibt es ab 4 Spielern."
+          "text": "Exot. Ein Thema und ein Anfangsbuchstabe erscheinen, zum Beispiel: ein Tier mit K. Gespielt wird ab vier Spielern."
         },
         {
           "bild": "2-schreiben.jpg",
-          "text": "Schreib geheim eine Antwort, du hast 30 Sekunden. Am einen Handy geht es verdeckt reihum, in der Lobby schreiben alle gleichzeitig."
+          "text": "Du schreibst geheim eine Antwort und hast dafür 30 Sekunden. Am einen Handy geht es verdeckt reihum, in der Lobby schreiben alle gleichzeitig."
         },
         {
           "bild": "3-aufloesung.jpg",
-          "text": "Dann wird alles aufgedeckt. Eine richtige Antwort, die sonst keiner hat, bringt 70 Chips. Doppelte oder falsche Antworten bringen nichts. Steht etwas nicht in der Liste, entscheidet ihr zusammen."
+          "text": "Dann wird alles aufgedeckt. Steht etwas nicht in der Liste der App, entscheidet ihr gemeinsam, ob es zählt."
+        },
+        {
+          "bild": "4-chips.jpg",
+          "text": "Eine richtige Antwort, die sonst keiner hat, bringt 70 Chips. Ist sie richtig, hat sie aber noch jemand, gibt es 20. Am einen Handy gibt es ab sechs Spielern nur zwei Aufgaben, dafür dann 105 und 30 Chips. Falsche Antworten bringen nichts."
         }
       ]
     },
@@ -366,11 +442,11 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Erfundene Wahrheit! Ein seltener, echter Begriff erscheint. Reihum ist einer der Erfinder und sieht als Einziger, was er wirklich bedeutet."
+          "text": "Erfundene Wahrheit. Ein seltener, echter Begriff erscheint, und reihum ist einer von euch der Erfinder."
         },
         {
           "bild": "2-erfinden.jpg",
-          "text": "Der Erfinder schreibt geheim eine falsche Bedeutung, die echt klingt. Dafür hat er 90 Sekunden."
+          "text": "Nur der Erfinder sieht, was der Begriff wirklich bedeutet. Er schreibt geheim eine falsche Bedeutung, die möglichst echt klingt, und hat dafür 90 Sekunden."
         },
         {
           "bild": "3-waehlen.jpg",
@@ -378,7 +454,11 @@
         },
         {
           "bild": "4-aufloesung.jpg",
-          "text": "Wer die wahre findet, bekommt 60 Chips. Der Erfinder bekommt 50 für jeden, den er reinlegt. Der Köder bringt niemandem etwas."
+          "text": "Dann wird aufgelöst, welche die wahre war."
+        },
+        {
+          "bild": "5-chips.jpg",
+          "text": "Wer die wahre Bedeutung findet, bekommt 75 Chips. Der Erfinder bekommt 50 für jeden, den er reinlegt, und der Köder bringt niemandem etwas."
         }
       ]
     },
@@ -386,15 +466,19 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Einer Meinung! Schreib, was die anderen auch schreiben. Das Spiel gibt es ab 4 Spielern."
+          "text": "Einer Meinung. Du schreibst das, was die anderen wohl auch schreiben. Gespielt wird ab vier Spielern."
         },
         {
           "bild": "2-schreiben.jpg",
-          "text": "Lies die Frage und schreib geheim eine kurze Antwort, du hast 30 Sekunden."
+          "text": "Du liest die Frage und schreibst geheim eine kurze Antwort, dafür hast du 30 Sekunden."
         },
         {
           "bild": "3-aufloesung.jpg",
-          "text": "Dann werden gleiche Antworten gezählt. Was dasselbe meint, legt ihr zusammen, in der Lobby macht das der Host. Du bekommst 30 Chips für jeden Spieler mit derselben Antwort, höchstens 150 pro Runde."
+          "text": "Dann werden gleiche Antworten gezählt. Was dasselbe meint, legt ihr zusammen, in der Lobby macht das der Gastgeber."
+        },
+        {
+          "bild": "4-chips.jpg",
+          "text": "Du bekommst 50 Chips für jeden, der dieselbe Antwort hat wie du, höchstens 150 pro Runde."
         }
       ]
     },
@@ -402,15 +486,19 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Fünf Hinweise! Gesucht ist eine Person, ein Ort oder ein Ding. Alle 10 Sekunden kommt ein Hinweis dazu, vom schweren zum leichten."
+          "text": "Fünf Hinweise. Gesucht ist eine Person, ein Ort oder ein Ding, und alle zehn Sekunden kommt ein Hinweis dazu, vom schweren zum leichten."
         },
         {
           "bild": "2-raten.jpg",
-          "text": "Wer es weiß, tippt auf seinen Namen und gibt die Lösung verdeckt ein, in der Lobby am eigenen Handy. Jeder rät nur einmal pro Rätsel."
+          "text": "Wer es weiß, tippt auf seinen Namen und gibt die Lösung verdeckt ein, in der Lobby am eigenen Handy. Jeder darf pro Rätsel nur einmal raten."
         },
         {
           "bild": "3-aufloesung.jpg",
-          "text": "Je früher, desto mehr: Richtig nach dem ersten Hinweis bringt 100 Chips, dann 80, 60, 40 und nach dem fünften noch 20. Falsch raten kostet 20 Chips."
+          "text": "Am Ende seht ihr, wer wann richtig lag."
+        },
+        {
+          "bild": "4-chips.jpg",
+          "text": "Je früher, desto mehr: Nach dem ersten Hinweis bringt richtig 100 Chips, dann 80, 60 und 40, und nach dem fünften noch 20. Falsch raten kostet 20 Chips."
         }
       ]
     },
@@ -418,18 +506,22 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Ich trau mir das zu! Ein Thema erscheint, zum Beispiel Automarken."
+          "text": "Ich trau mir das zu. Ein Thema erscheint, zum Beispiel Automarken."
         },
         {
           "bild": "2-bieten.jpg",
-          "text": "Reihum bietet jeder, wie viele Antworten er in 90 Sekunden eintippen kann, oder steigt aus. Die anderen wetten, ob der Höchstbietende es schafft."
+          "text": "Reihum bietet jeder, wie viele Antworten er in 90 Sekunden eintippen kann, oder steigt aus. Die anderen wetten dann, ob der Höchstbietende es schafft."
         },
         {
           "bild": "3-liefern.jpg",
-          "text": "Dann tippt er los. Kennt die App eine Antwort nicht, entscheidet ihr, ob sie zählt."
+          "text": "Dann tippt er los. Kennt die App eine Antwort nicht, entscheidet ihr gemeinsam, ob sie zählt."
         },
         {
           "bild": "4-aufloesung.jpg",
+          "text": "Am Ende seht ihr, ob er es geschafft hat."
+        },
+        {
+          "bild": "5-chips.jpg",
           "text": "Geschafft bringt 20 Chips pro gebotener Antwort, höchstens 200. Verfehlt kostet 10 Chips pro gebotener Antwort. Die Wetten gelten doppelt oder nichts."
         }
       ]
@@ -438,15 +530,19 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Halbe-halbe! Die App teilt euch in Paare, bei ungerader Zahl gibt es eine Dreiergruppe. Jede Gruppe hat einen Topf mit 100 Chips pro Kopf."
+          "text": "Halbe-halbe. Die App teilt euch in Paare ein, bei ungerader Zahl gibt es eine Dreiergruppe. Jede Gruppe hat einen Topf mit 100 Chips pro Kopf."
         },
         {
           "bild": "2-fordern.jpg",
-          "text": "Ihr verhandelt 45 Sekunden laut. Dann fordert jeder verdeckt, wie viel er aus dem Topf will."
+          "text": "Ihr verhandelt 45 Sekunden lang laut, und dann fordert jeder verdeckt, wie viel er aus dem Topf haben will."
         },
         {
           "bild": "3-aufloesung.jpg",
-          "text": "Passt alles zusammen in den Topf, bekommt jeder seine Forderung. Fordert die Gruppe mehr, bekommt sie gar nichts. Es gibt drei Runden mit neuen Gruppen, höchstens 300 Chips pro Spiel."
+          "text": "Danach seht ihr, welche Gruppen fair geteilt haben. Es gibt drei Runden, jedes Mal mit neuen Gruppen."
+        },
+        {
+          "bild": "4-chips.jpg",
+          "text": "Passt alles zusammen in den Topf, bekommt jeder seine Forderung. Fordert die Gruppe mehr, bekommt sie gar nichts. Höchstens gibt es 300 Chips pro Spiel."
         }
       ]
     },
@@ -454,19 +550,23 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Der Topf! Gebt in den Topf, und er verdoppelt sich für alle."
+          "text": "Der Topf. Gebt in den Topf, und er verdoppelt sich für alle."
         },
         {
           "bild": "2-einzahlen.jpg",
-          "text": "Jeder zahlt verdeckt 0 bis 300 Chips in einen gemeinsamen Topf."
+          "text": "Jeder zahlt verdeckt zwischen 0 und 300 Chips in einen gemeinsamen Topf ein."
         },
         {
           "bild": "3-summe.jpg",
-          "text": "Der Topf wird verdoppelt und gleich an alle verteilt, auch an die, die nichts gegeben haben. Ihr seht zuerst nur die Summe."
+          "text": "Der Topf wird verdoppelt und gleichmäßig an alle verteilt, auch an die, die nichts gegeben haben. Ihr seht zuerst nur die Summe."
         },
         {
           "bild": "4-aufloesung.jpg",
-          "text": "Du bekommst deinen Anteil minus das, was du gegeben hast. Erst danach zeigt die App, wer wie viel gegeben hat. Es gibt nur eine Runde. Vertraut ihr euch?"
+          "text": "Erst danach zeigt die App, wer wie viel gegeben hat. Es gibt nur eine Runde."
+        },
+        {
+          "bild": "5-chips.jpg",
+          "text": "Du bekommst deinen Anteil am Topf, minus das, was du selbst gegeben hast. Also: Vertraut ihr euch?"
         }
       ]
     },
@@ -474,15 +574,27 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Das Finale! Die letzte Runde. Zuerst erscheint das Thema der Frage."
+          "text": "Alles auf eine Karte. Das ist das Finale, die letzte Frage der Partie."
         },
         {
-          "bild": "2-setzen.jpg",
+          "bild": "2-thema.jpg",
+          "text": "Zuerst erscheint nur das Thema der Frage."
+        },
+        {
+          "bild": "3-setzen.jpg",
           "text": "Dann setzt jeder geheim so viele Chips, wie er will, auch alles."
         },
         {
-          "bild": "3-frage.jpg",
-          "text": "Jetzt kommt die Frage. Richtig verdoppelt den Einsatz, falsch heißt Einsatz weg. Danach steht fest, wer gewinnt."
+          "bild": "4-frage.jpg",
+          "text": "Jetzt kommt die Frage, und jeder tippt geheim seine Antwort."
+        },
+        {
+          "bild": "5-aufloesung.jpg",
+          "text": "Dann wird die richtige Antwort aufgedeckt."
+        },
+        {
+          "bild": "6-chips.jpg",
+          "text": "Richtig verdoppelt deinen Einsatz, falsch heißt: Einsatz weg. Danach steht fest, wer gewinnt."
         }
       ]
     }
