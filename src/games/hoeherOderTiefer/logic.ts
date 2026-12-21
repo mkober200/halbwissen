@@ -111,15 +111,16 @@ export function vergleichsbedarf(spielerzahl: number, modus: Modus): number {
 /**
  * Wie schwer ein Vergleich ist, von 1 (leicht) bis 4 (sehr schwer): die Schwierigkeit des
  * Eintrags (1–3, hängt an der Bekanntheit der Dinge) plus 0 bis 1 dafür, wie nah die beiden Werte
- * beieinander liegen (Verhältnis 5 oder mehr: 0, Verhältnis 1,1: 1). Bei Jahreszahlen zählt das
- * Alter.
+ * beieinander liegen (Verhältnis 3 oder mehr: 0, Verhältnis 1,1: 1; die Paare liegen seit
+ * DECISIONS „Höher oder tiefer: knappere Vergleiche“ höchstens Faktor 3 auseinander). Bei
+ * Jahreszahlen zählt das Alter.
  */
 export function haerte(v: Vergleich): number {
   const wert = (x: number) => Math.abs(v.einheit === 'Jahr' ? BEZUGSJAHR - x : x);
   const klein = Math.min(wert(v.a.wert), wert(v.b.wert));
   const gross = Math.max(wert(v.a.wert), wert(v.b.wert));
   const verhaeltnis = klein > 0 ? gross / klein : Infinity;
-  const nah = 1 - Math.log(verhaeltnis / 1.1) / Math.log(5 / 1.1);
+  const nah = 1 - Math.log(verhaeltnis / 1.1) / Math.log(3 / 1.1);
   return (v.schwierigkeit ?? 2) + Math.min(1, Math.max(0, nah));
 }
 

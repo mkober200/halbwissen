@@ -1,6 +1,6 @@
 id,name,wert,einheit,quelle,stand,bekanntheit
 001,Papier (Cai Lun),105,Jahr,Encyclopaedia Britannica,2026,2
-002,Buchdruck mit beweglichen Lettern,1450,Jahr,Encyclopaedia Britannica,2026,1
+002,Gutenberg-Bibel (Druck fertig),1455,Jahr,Encyclopaedia Britannica,2026,1
 003,Fernrohr,1608,Jahr,Encyclopaedia Britannica,2026,1
 004,Rechenmaschine von Pascal,1642,Jahr,Encyclopaedia Britannica,2026,3
 005,Pendeluhr,1656,Jahr,Encyclopaedia Britannica,2026,3
@@ -8,11 +8,11 @@ id,name,wert,einheit,quelle,stand,bekanntheit
 007,Dampfmaschine von James Watt,1769,Jahr,Encyclopaedia Britannica,2026,1
 008,Heißluftballon,1783,Jahr,Encyclopaedia Britannica,2026,1
 009,Pockenimpfung,1796,Jahr,Encyclopaedia Britannica,2026,3
-010,Konservendose,1810,Jahr,Encyclopaedia Britannica,2026,2
+010,Konservendose (Durand-Patent),1810,Jahr,Encyclopaedia Britannica,2026,2
 011,Stethoskop,1816,Jahr,Encyclopaedia Britannica,2026,2
 012,Laufmaschine (Draisine),1817,Jahr,Encyclopaedia Britannica,2026,1
-013,Morsetelegraf,1837,Jahr,Encyclopaedia Britannica,2026,2
-014,Fotografie (Daguerreotypie),1839,Jahr,Encyclopaedia Britannica,2026,2
+013,Morsetelegraf (Patent),1837,Jahr,Encyclopaedia Britannica,2026,2
+014,Daguerreotypie (Fotografie),1839,Jahr,Encyclopaedia Britannica,2026,2
 015,Sicherheitsnadel,1849,Jahr,Encyclopaedia Britannica,2026,2
 016,Dynamit,1867,Jahr,Encyclopaedia Britannica,2026,2
 017,Verkehrsampel,1868,Jahr,Encyclopaedia Britannica,2026,1
@@ -23,12 +23,12 @@ id,name,wert,einheit,quelle,stand,bekanntheit
 022,Kaffeefilter (Melitta),1908,Jahr,Unternehmensangabe,2026,2
 023,Gummibärchen (Haribo),1922,Jahr,Unternehmensangabe (Haribo),2026,1
 024,Computer Zuse Z3,1941,Jahr,Deutsches Museum,2026,2
-026,Klettverschluss (Patent),1951,Jahr,Encyclopaedia Britannica,2026,2
+026,Klettverschluss (Patentanmeldung),1951,Jahr,WIPO,2026,2
 027,Fischer-Dübel,1958,Jahr,Unternehmensangabe,2026,3
 028,Lego-Stein (Noppenpatent),1958,Jahr,Unternehmensangabe,2026,2
 029,Barbie-Puppe,1959,Jahr,Unternehmensangabe (Mattel),2026,1
 030,Videospiel Pong,1972,Jahr,Encyclopaedia Britannica,2026,2
-031,Zauberwürfel,1974,Jahr,Encyclopaedia Britannica,2026,1
+031,Zauberwürfel (Erfindung),1974,Jahr,Encyclopaedia Britannica,2026,1
 032,Walkman,1979,Jahr,Unternehmensangabe (Sony),2026,2
 033,Post-it (Markteinführung),1980,Jahr,Unternehmensangabe (3M),2026,2
 034,CD (Markteinführung),1982,Jahr,Encyclopaedia Britannica,2026,1

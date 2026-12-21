@@ -1,39 +1,39 @@
 id,name,wert,einheit,quelle,stand,bekanntheit
-001,Metropolis,1927,Jahr,Lexikon des internationalen Films,2026,3
-002,King Kong und die weiße Frau,1933,Jahr,Lexikon des internationalen Films,2026,3
-003,Schneewittchen (Disney),1937,Jahr,Lexikon des internationalen Films,2026,1
-004,Der Zauberer von Oz,1939,Jahr,Lexikon des internationalen Films,2026,2
-005,Bambi,1942,Jahr,Lexikon des internationalen Films,2026,1
-006,Casablanca,1942,Jahr,Lexikon des internationalen Films,2026,2
-007,Die Feuerzangenbowle,1944,Jahr,Lexikon des internationalen Films,2026,2
-008,Sissi,1955,Jahr,Lexikon des internationalen Films,2026,2
-009,Psycho,1960,Jahr,Lexikon des internationalen Films,2026,2
-010,Mary Poppins,1964,Jahr,Lexikon des internationalen Films,2026,1
-011,Das Dschungelbuch,1967,Jahr,Lexikon des internationalen Films,2026,1
-012,Der Pate,1972,Jahr,Lexikon des internationalen Films,2026,2
-013,Der weiße Hai,1975,Jahr,Lexikon des internationalen Films,2026,2
-014,Krieg der Sterne,1977,Jahr,Lexikon des internationalen Films,2026,1
-015,Das Boot,1981,Jahr,Lexikon des internationalen Films,2026,2
-016,E.T. – Der Außerirdische,1982,Jahr,Lexikon des internationalen Films,2026,1
-017,Die unendliche Geschichte,1984,Jahr,Lexikon des internationalen Films,2026,1
-018,Zurück in die Zukunft,1985,Jahr,Lexikon des internationalen Films,2026,1
-019,Top Gun,1986,Jahr,Lexikon des internationalen Films,2026,2
-020,Kevin – Allein zu Haus,1990,Jahr,Lexikon des internationalen Films,2026,1
-021,Die Schöne und das Biest,1991,Jahr,Lexikon des internationalen Films,2026,2
-022,Jurassic Park,1993,Jahr,Lexikon des internationalen Films,2026,1
-023,Der König der Löwen,1994,Jahr,Lexikon des internationalen Films,2026,1
-024,Toy Story,1995,Jahr,Lexikon des internationalen Films,2026,1
-025,Titanic,1997,Jahr,Lexikon des internationalen Films,2026,1
-026,Lola rennt,1998,Jahr,Lexikon des internationalen Films,2026,3
-027,Matrix,1999,Jahr,Lexikon des internationalen Films,2026,2
-028,Harry Potter (Stein der Weisen),2001,Jahr,Lexikon des internationalen Films,2026,1
-029,Der Schuh des Manitu,2001,Jahr,Lexikon des internationalen Films,2026,2
-030,Findet Nemo,2003,Jahr,Lexikon des internationalen Films,2026,1
-031,"Good Bye, Lenin!",2003,Jahr,Lexikon des internationalen Films,2026,2
-032,Ratatouille,2007,Jahr,Lexikon des internationalen Films,2026,2
-033,Avatar,2009,Jahr,Lexikon des internationalen Films,2026,2
-034,Inception,2010,Jahr,Lexikon des internationalen Films,2026,3
-035,Die Eiskönigin,2013,Jahr,Lexikon des internationalen Films,2026,1
-036,Fack ju Göhte,2013,Jahr,Lexikon des internationalen Films,2026,2
-037,Coco,2017,Jahr,Lexikon des internationalen Films,2026,2
-038,Barbie,2023,Jahr,Lexikon des internationalen Films,2026,2
+001,Metropolis,1927,Jahr,Wikipedia (Erstaufführung),2026,3
+002,King Kong und die weiße Frau,1933,Jahr,Wikipedia (Erstaufführung),2026,3
+003,Schneewittchen (Disney),1937,Jahr,Wikipedia (Erstaufführung),2026,1
+004,Der Zauberer von Oz,1939,Jahr,Wikipedia (Erstaufführung),2026,2
+005,Bambi,1942,Jahr,Wikipedia (Erstaufführung),2026,1
+006,Casablanca,1942,Jahr,Wikipedia (Erstaufführung),2026,2
+007,Die Feuerzangenbowle,1944,Jahr,Wikipedia (Erstaufführung),2026,2
+008,Sissi,1955,Jahr,Wikipedia (Erstaufführung),2026,2
+009,Psycho,1960,Jahr,Wikipedia (Erstaufführung),2026,2
+010,Mary Poppins,1964,Jahr,Wikipedia (Erstaufführung),2026,1
+011,Das Dschungelbuch,1967,Jahr,Wikipedia (Erstaufführung),2026,1
+012,Der Pate,1972,Jahr,Wikipedia (Erstaufführung),2026,2
+013,Der weiße Hai,1975,Jahr,Wikipedia (Erstaufführung),2026,2
+014,Krieg der Sterne,1977,Jahr,Wikipedia (Erstaufführung),2026,1
+015,Das Boot,1981,Jahr,Wikipedia (Erstaufführung),2026,2
+016,E.T. – Der Außerirdische,1982,Jahr,Wikipedia (Erstaufführung),2026,1
+017,Die unendliche Geschichte,1984,Jahr,Wikipedia (Erstaufführung),2026,1
+018,Zurück in die Zukunft,1985,Jahr,Wikipedia (Erstaufführung),2026,1
+019,Top Gun,1986,Jahr,Wikipedia (Erstaufführung),2026,2
+020,Kevin – Allein zu Haus,1990,Jahr,Wikipedia (Erstaufführung),2026,1
+021,Die Schöne und das Biest,1991,Jahr,Wikipedia (Erstaufführung),2026,2
+022,Jurassic Park,1993,Jahr,Wikipedia (Erstaufführung),2026,1
+023,Der König der Löwen,1994,Jahr,Wikipedia (Erstaufführung),2026,1
+024,Toy Story,1995,Jahr,Wikipedia (Erstaufführung),2026,1
+025,Titanic,1997,Jahr,Wikipedia (Erstaufführung),2026,1
+026,Lola rennt,1998,Jahr,Wikipedia (Erstaufführung),2026,3
+027,Matrix,1999,Jahr,Wikipedia (Erstaufführung),2026,2
+028,Harry Potter (Stein der Weisen),2001,Jahr,Wikipedia (Erstaufführung),2026,1
+029,Der Schuh des Manitu,2001,Jahr,Wikipedia (Erstaufführung),2026,2
+030,Findet Nemo,2003,Jahr,Wikipedia (Erstaufführung),2026,1
+031,"Good Bye, Lenin!",2003,Jahr,Wikipedia (Erstaufführung),2026,2
+032,Ratatouille,2007,Jahr,Wikipedia (Erstaufführung),2026,2
+033,Avatar,2009,Jahr,Wikipedia (Erstaufführung),2026,2
+034,Inception,2010,Jahr,Wikipedia (Erstaufführung),2026,3
+035,Die Eiskönigin,2013,Jahr,Wikipedia (Erstaufführung),2026,1
+036,Fack ju Göhte,2013,Jahr,Wikipedia (Erstaufführung),2026,2
+037,Coco,2017,Jahr,Wikipedia (Erstaufführung),2026,2
+038,Barbie,2023,Jahr,Wikipedia (Erstaufführung),2026,2

@@ -1,37 +1,37 @@
 id,name,wert,einheit,quelle,stand,bekanntheit
-001,Berlin,3755251,Einwohner,Destatis 2022,2022,1
-002,Hamburg,1892122,Einwohner,Destatis 2022,2022,1
-003,München,1512491,Einwohner,Destatis 2022,2022,1
-004,Köln,1084831,Einwohner,Destatis 2022,2022,1
-005,Frankfurt am Main,773068,Einwohner,Destatis 2022,2022,1
-006,Stuttgart,632865,Einwohner,Destatis 2022,2022,1
-007,Leipzig,616093,Einwohner,Destatis 2022,2022,1
-008,Dortmund,593317,Einwohner,Destatis 2022,2022,1
-009,Bremen,569396,Einwohner,Destatis 2022,2022,1
-010,Dresden,563311,Einwohner,Destatis 2022,2022,1
-011,Nürnberg,523026,Einwohner,Destatis 2022,2022,1
-012,Duisburg,502211,Einwohner,Destatis 2022,2022,2
-013,Bochum,365742,Einwohner,Destatis 2022,2022,2
-014,Bielefeld,338332,Einwohner,Destatis 2022,2022,2
-015,Münster,320946,Einwohner,Destatis 2022,2022,2
-016,Karlsruhe,308707,Einwohner,Destatis 2022,2022,2
-017,Augsburg,301033,Einwohner,Destatis 2022,2022,2
-018,Wiesbaden,283083,Einwohner,Destatis 2022,2022,3
-019,Kiel,247717,Einwohner,Destatis 2022,2022,1
-020,Freiburg im Breisgau,236140,Einwohner,Destatis 2022,2022,2
-021,Mainz,220552,Einwohner,Destatis 2022,2022,2
-022,Rostock,209920,Einwohner,Destatis 2022,2022,1
-023,Kassel,204202,Einwohner,Destatis 2022,2022,3
-024,Potsdam,185750,Einwohner,Destatis 2022,2022,1
-025,Oldenburg,172830,Einwohner,Destatis 2022,2022,3
-026,Heidelberg,162273,Einwohner,Destatis 2022,2022,1
-027,Ingolstadt,141029,Einwohner,Destatis 2022,2022,3
-028,Ulm,128928,Einwohner,Destatis 2022,2022,3
-029,Göttingen,118946,Einwohner,Destatis 2022,2022,3
-030,Jena,111191,Einwohner,Destatis 2022,2022,3
-031,Schwerin,98596,Einwohner,Destatis 2022,2022,3
-032,Konstanz,85859,Einwohner,Destatis 2022,2022,3
-033,Bamberg,79935,Einwohner,Destatis 2022,2022,3
-034,Weimar,65620,Einwohner,Destatis 2022,2022,2
-035,Baden-Baden,57025,Einwohner,Destatis 2022,2022,3
-036,Passau,53907,Einwohner,Destatis 2022,2022,3
+001,Berlin,3662381,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,1
+002,Hamburg,1851596,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,1
+003,München,1488719,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,1
+004,Köln,1024408,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,1
+005,Frankfurt am Main,749596,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,1
+006,Stuttgart,613111,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,1
+007,Leipzig,608013,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,1
+008,Dortmund,601343,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,1
+009,Bremen,584332,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,1
+010,Dresden,563019,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,1
+011,Nürnberg,526606,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,1
+012,Duisburg,503185,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,2
+013,Bochum,357024,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,2
+014,Bielefeld,331519,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,2
+015,Münster,307071,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,2
+016,Karlsruhe,308197,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,2
+017,Augsburg,298972,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,2
+018,Wiesbaden,287241,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,3
+019,Kiel,251751,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,1
+020,Freiburg im Breisgau,236236,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,2
+021,Mainz,223871,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,2
+022,Rostock,204948,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,1
+023,Kassel,197065,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,3
+024,Potsdam,184290,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,1
+025,Oldenburg,176242,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,3
+026,Heidelberg,155175,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,1
+027,Ingolstadt,139536,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,3
+028,Ulm,128998,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,3
+029,Göttingen,126968,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,3
+030,Jena,110076,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,3
+031,Schwerin,97850,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,3
+032,Konstanz,86898,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,3
+033,Bamberg,75087,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,3
+034,Weimar,65528,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,2
+035,Baden-Baden,56526,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,3
+036,Passau,52894,Einwohner,"Destatis (Zensus 2022, Stand 31.12.2023)",2023,3

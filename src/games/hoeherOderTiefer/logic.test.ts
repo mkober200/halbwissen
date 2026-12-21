@@ -67,8 +67,8 @@ describe('Höher oder tiefer (SPEC 6.3)', () => {
     });
     expect(haerte(v(1, 100, 1000))).toBe(1);
     expect(haerte(v(3, 100, 105))).toBe(4);
-    expect(haerte(v(2, 100, 300))).toBeGreaterThan(2);
-    expect(haerte(v(2, 100, 300))).toBeLessThan(haerte(v(2, 100, 150)));
+    expect(haerte(v(2, 100, 250))).toBeGreaterThan(2);
+    expect(haerte(v(2, 100, 250))).toBeLessThan(haerte(v(2, 100, 150)));
     // Jahreszahlen: Es zählt das Alter, 1900 gegen 1950 ist kein knapper Vergleich.
     expect(haerte(v(2, 1900, 1950, 'Jahr'))).toBeLessThan(haerte(v(2, 1900, 1950)));
     expect(stufe(v(1, 100, 1000))).toBe('leicht');

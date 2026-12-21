@@ -4,11 +4,11 @@ id,name,wert,einheit,quelle,stand,bekanntheit
 003,Hausmaus,0.02,kg,Encyclopaedia Britannica,2026,1
 004,Wellensittich,0.035,kg,Encyclopaedia Britannica,2026,2
 005,Europäischer Maulwurf,0.08,kg,Encyclopaedia Britannica,2026,2
-006,Goldhamster,0.15,kg,Encyclopaedia Britannica,2026,1
+006,Goldhamster,0.12,kg,Encyclopaedia Britannica,2026,1
 007,Eichhörnchen,0.3,kg,Encyclopaedia Britannica,2026,1
 008,Erdmännchen,0.75,kg,Encyclopaedia Britannica,2026,2
 009,Meerschweinchen,1,kg,Encyclopaedia Britannica,2026,1
-010,Haushuhn,2,kg,Encyclopaedia Britannica,2026,1
+010,Haushuhn (Henne),2,kg,Encyclopaedia Britannica,2026,1
 011,Weißstorch,3.5,kg,Encyclopaedia Britannica,2026,2
 012,Hauskatze,4.5,kg,Encyclopaedia Britannica,2026,1
 013,Rotfuchs,6,kg,Encyclopaedia Britannica,2026,2
@@ -16,18 +16,33 @@ id,name,wert,einheit,quelle,stand,bekanntheit
 016,Reh,22,kg,Encyclopaedia Britannica,2026,1
 017,Kaiserpinguin,30,kg,Encyclopaedia Britannica,2026,2
 018,Grauwolf,40,kg,Encyclopaedia Britannica,2026,2
-019,Komodowaran,80,kg,Smithsonian National Zoo,2026,3
-020,Großer Panda,100,kg,WWF,2026,1
+019,Komodowaran,70,kg,Smithsonian National Zoo,2026,3
+020,Großer Panda,115,kg,WWF,2026,1
 021,Strauß,120,kg,Encyclopaedia Britannica,2026,2
-022,Löwe,160,kg,Encyclopaedia Britannica,2026,1
+022,Löwe (Männchen),190,kg,Encyclopaedia Britannica,2026,1
 023,Großer Tümmler,200,kg,Encyclopaedia Britannica,2026,2
 024,Steppenzebra,300,kg,Encyclopaedia Britannica,2026,2
 025,Dromedar,500,kg,Encyclopaedia Britannica,2026,2
 026,Milchkuh (Holstein),650,kg,Encyclopaedia Britannica,2026,1
-027,Giraffe,1000,kg,Encyclopaedia Britannica,2026,1
+027,Giraffe (Bulle),1200,kg,Encyclopaedia Britannica,2026,1
 028,Flusspferd,1500,kg,Encyclopaedia Britannica,2026,1
 029,Breitmaulnashorn,2000,kg,WWF,2026,3
-030,Asiatischer Elefant,4000,kg,WWF,2026,2
-031,Afrikanischer Elefant,6000,kg,WWF,2026,1
+030,Asiatischer Elefant (Bulle),4000,kg,WWF,2026,2
+031,Afrikanischer Elefant (Bulle),6000,kg,WWF,2026,1
 032,Buckelwal,30000,kg,NOAA Fisheries,2026,3
 033,Blauwal,100000,kg,NOAA Fisheries,2026,1
+034,Wanderratte,0.35,kg,Encyclopaedia Britannica,2026,2
+035,Feldhase,4,kg,Encyclopaedia Britannica,2026,1
+036,Uhu,2.5,kg,Encyclopaedia Britannica,2026,2
+037,Dachs,12,kg,Encyclopaedia Britannica,2026,2
+038,Biber,20,kg,Encyclopaedia Britannica,2026,2
+039,Schimpanse,45,kg,Encyclopaedia Britannica,2026,2
+040,Rotes Riesenkänguru (Männchen),70,kg,Encyclopaedia Britannica,2026,2
+041,Wildschwein (Bache),80,kg,Encyclopaedia Britannica,2026,1
+042,Lama,150,kg,Encyclopaedia Britannica,2026,2
+043,Rothirsch (Hirsch),200,kg,Encyclopaedia Britannica,2026,2
+044,Tiger (Männchen),220,kg,Encyclopaedia Britannica,2026,1
+045,Braunbär,250,kg,Encyclopaedia Britannica,2026,1
+046,Eisbär (Männchen),450,kg,Encyclopaedia Britannica,2026,1
+047,Walross (Männchen),1200,kg,Encyclopaedia Britannica,2026,2
+048,Schwertwal (Männchen),5000,kg,NOAA Fisheries,2026,2

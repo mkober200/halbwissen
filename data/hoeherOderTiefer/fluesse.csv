@@ -5,7 +5,7 @@ id,name,wert,einheit,quelle,stand,bekanntheit
 004,Gelber Fluss (Huang He),5464,km,Encyclopaedia Britannica,2024,2
 005,Lena,4400,km,Encyclopaedia Britannica,2024,3
 006,Niger,4180,km,Encyclopaedia Britannica,2024,3
-007,Mississippi,3734,km,USGS,2024,1
+007,Mississippi (ohne Missouri),3734,km,Encyclopaedia Britannica,2024,1
 008,Wolga,3530,km,Encyclopaedia Britannica,2024,1
 009,Yukon,3185,km,Encyclopaedia Britannica,2024,3
 010,Indus,3180,km,Encyclopaedia Britannica,2024,3
@@ -26,7 +26,7 @@ id,name,wert,einheit,quelle,stand,bekanntheit
 025,Mosel,544,km,Wikipedia (de),2024,1
 026,Main,527,km,Wikipedia (de),2024,1
 027,Inn,517,km,Wikipedia (de),2024,2
-028,Weser,452,km,Wikipedia (de),2024,1
+028,Weser (ab Hann. Münden),452,km,Wikipedia (de),2024,1
 029,Saale,413,km,Wikipedia (de),2024,3
 030,Tiber,405,km,Wikipedia (de),2024,2
 031,Spree,400,km,Wikipedia (de),2024,1

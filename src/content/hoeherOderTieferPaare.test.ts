@@ -9,6 +9,8 @@ import {
   type Datenwert,
   erzeugePaare,
   leseCsv,
+  FAMILIE_VERHAELTNIS,
+  MAX_VERHAELTNIS_STANDARD,
   MIN_VERHAELTNIS,
   type Reihe,
   schwierigkeit,
@@ -71,24 +73,30 @@ describe('Paare für Höher oder tiefer', () => {
   });
 
   it('bestimmt Schwierigkeit und Altersstufe aus Verhältnis und Bekanntheit', () => {
-    expect(schwierigkeit(5, 1)).toBe(1);
-    expect(schwierigkeit(2, 1)).toBe(2);
+    expect(schwierigkeit(2.5, 1)).toBe(1);
+    expect(schwierigkeit(1.6, 1)).toBe(2);
     expect(schwierigkeit(1.2, 1)).toBe(3);
-    expect(schwierigkeit(5, 3)).toBe(3);
+    expect(schwierigkeit(2.5, 3)).toBe(3);
     expect(altersstufe(2, 1)).toBe('familie');
+    expect(altersstufe(3, 1)).toBe('familie');
     expect(altersstufe(1.3, 1)).toBe('standard');
-    expect(altersstufe(5, 2)).toBe('standard');
+    expect(altersstufe(1.9, 2)).toBe('standard');
+    // Zu leicht: kommt gar nicht vor (DECISIONS „Höher oder tiefer: knappere Vergleiche“).
+    expect(altersstufe(3.5, 1)).toBeNull();
+    expect(altersstufe(2.5, 2)).toBeNull();
   });
 
   it('bildet nur Paare mit mindestens 10 % Unterschied und behält bestehende IDs', () => {
-    const werte = [wert('001', 100), wert('002', 105), wert('003', 300), wert('004', 1000)];
+    const werte = [wert('001', 100), wert('002', 105), wert('003', 300), wert('004', 700)];
     const erst = erzeugePaare([{ reihe: testReihe, werte }], []);
     expect(erst.map((e) => e.paar)).not.toContain('te-001/te-002');
+    // Faktor 7 ist zu leicht und kommt nicht vor.
+    expect(erst.map((e) => e.paar)).not.toContain('te-001/te-004');
     const zweit = erzeugePaare([{ reihe: testReihe, werte }], erst);
     expect(zweit).toEqual(erst);
     // Ändert sich ein Wert, bleibt die ID und die Version steigt.
     const geaendert = erzeugePaare(
-      [{ reihe: testReihe, werte: [...werte.slice(0, 3), wert('004', 2000)] }],
+      [{ reihe: testReihe, werte: [...werte.slice(0, 3), wert('004', 800)] }],
       erst,
     );
     const alt = erst.find((e) => e.paar === 'te-003/te-004');
@@ -107,7 +115,12 @@ describe('Paare für Höher oder tiefer', () => {
     for (const e of eintraege) {
       const reihe = reihen.find((r) => r.reihe === e.reihe) as Reihe;
       const verh = verhaeltnis(vergleichswert(reihe, e.a), vergleichswert(reihe, e.b));
-      expect(verh).toBeGreaterThanOrEqual(MIN_VERHAELTNIS);
+      expect(verh).toBeGreaterThanOrEqual(reihe.mindestabstand ?? MIN_VERHAELTNIS);
+      // Knapp genug zum Nachdenken: Standard höchstens Faktor 2, Familie 1,5 bis 3.
+      if (e.altersstufe === 'familie') {
+        expect(verh).toBeGreaterThanOrEqual(FAMILIE_VERHAELTNIS.min);
+        expect(verh).toBeLessThanOrEqual(FAMILIE_VERHAELTNIS.max);
+      } else expect(verh).toBeLessThanOrEqual(MAX_VERHAELTNIS_STANDARD);
       expect(['a', 'b']).toContain(richtigeSeite(e));
     }
   });

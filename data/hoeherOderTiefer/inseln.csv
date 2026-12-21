@@ -6,7 +6,7 @@ id,name,wert,einheit,quelle,stand,bekanntheit
 005,Baffininsel,507451,km²,Encyclopaedia Britannica,2024,3
 006,Sumatra,473481,km²,Encyclopaedia Britannica,2024,3
 007,Honshu,227960,km²,Encyclopaedia Britannica,2024,3
-008,Großbritannien,209331,km²,Encyclopaedia Britannica,2024,1
+008,Großbritannien (Hauptinsel),209331,km²,Encyclopaedia Britannica,2024,1
 009,Südinsel (Neuseeland),150437,km²,Wikipedia (de),2024,3
 010,Kuba (Hauptinsel),104556,km²,Wikipedia (de),2024,2
 011,Irland,84421,km²,Encyclopaedia Britannica,2024,1
@@ -14,7 +14,7 @@ id,name,wert,einheit,quelle,stand,bekanntheit
 013,Sizilien,25711,km²,Istat,2024,1
 014,Sardinien,24090,km²,Istat,2024,1
 015,Hawaii (Big Island),10432,km²,Wikipedia (de),2024,3
-016,Zypern,9251,km²,Encyclopaedia Britannica,2024,2
+016,Zypern (ganze Insel),9251,km²,Encyclopaedia Britannica,2024,2
 017,Korsika,8680,km²,INSEE,2024,2
 018,Kreta,8336,km²,Wikipedia (de),2024,1
 019,Bali,5780,km²,Wikipedia (de),2024,2
@@ -30,4 +30,20 @@ id,name,wert,einheit,quelle,stand,bekanntheit
 029,Föhr,83,km²,Wikipedia (de),2024,3
 030,Manhattan,59,km²,U.S. Census Bureau,2020,2
 031,Borkum,31,km²,Wikipedia (de),2024,3
-032,Helgoland (Hauptinsel),1,km²,Wikipedia (de),2024,1
+032,Helgoland (ohne Düne),1,km²,Wikipedia (de),2024,1
+033,Island,102775,km²,Encyclopaedia Britannica,2024,1
+034,Java,128297,km²,Encyclopaedia Britannica,2024,2
+035,Nordinsel (Neuseeland),113729,km²,Encyclopaedia Britannica,2024,3
+036,Hokkaido,77981,km²,Encyclopaedia Britannica,2024,3
+037,Jamaika,10991,km²,Encyclopaedia Britannica,2024,2
+038,Gran Canaria,1560,km²,Encyclopaedia Britannica,2024,1
+039,Fuerteventura,1660,km²,Encyclopaedia Britannica,2024,2
+040,Lanzarote,846,km²,Encyclopaedia Britannica,2024,2
+041,Menorca,696,km²,Encyclopaedia Britannica,2024,2
+042,Madeira (Hauptinsel),741,km²,Encyclopaedia Britannica,2024,2
+043,Rhodos,1401,km²,Encyclopaedia Britannica,2024,2
+044,Korfu,593,km²,Wikipedia (de),2024,2
+045,Elba,224,km²,Encyclopaedia Britannica,2024,2
+046,Norderney,26.3,km²,Encyclopaedia Britannica,2024,2
+047,Amrum,20.5,km²,Encyclopaedia Britannica,2024,3
+048,Capri,10.4,km²,Encyclopaedia Britannica,2024,2

@@ -3,9 +3,12 @@
  * Reines TypeScript ohne Dateizugriff, damit es testbar ist; das Skript
  * `scripts/hoeher-oder-tiefer.ts` liest und schreibt die Dateien.
  *
- * - Zwei Werte eines Paars unterscheiden sich um mindestens 10 % (SPEC 6.3). Bei Jahreszahlen
- *   („Was ist älter?“) zählt das Alter ab dem Bezugsjahr, sonst wären 10 % von 1900 schon 190
- *   Jahre (DECISIONS.md).
+ * - Zwei Werte eines Paars unterscheiden sich um mindestens 10 % (SPEC 6.3), in Reihen mit
+ *   streuenden Werten (Tiere, Kalorien) um mehr (`mindestabstand` in reihen.json). Bei
+ *   Jahreszahlen („Was ist älter?“) zählt das Alter ab dem Bezugsjahr, sonst wären 10 % von 1900
+ *   schon 190 Jahre (DECISIONS.md).
+ * - Paare sollen zum Nachdenken zwingen (DECISIONS.md „Höher oder tiefer: knappere Vergleiche“):
+ *   Standard höchstens Faktor 2 auseinander, Familie nur sehr bekannte Dinge mit Faktor 1,5 bis 3.
  * - Die Schwierigkeit kommt aus dem Verhältnis der Werte und der Bekanntheit der beiden Dinge.
  * - Bestehende Paare behalten ihre ID; neue IDs schließen an.
  */
@@ -19,6 +22,8 @@ export type Reihe = {
   richtung: 'hoeher' | 'tiefer';
   vergleich: 'wert' | 'alter';
   kategorie: (typeof KATEGORIEN)[number];
+  /** Mindestverhältnis in dieser Reihe, wenn die Werte streuen; sonst `MIN_VERHAELTNIS`. */
+  mindestabstand?: number;
 };
 
 export type Datenwert = {
@@ -35,10 +40,14 @@ export type Datenwert = {
 export const MIN_VERHAELTNIS = 1.1;
 /** Jahr, ab dem bei Jahreszahlen das Alter gerechnet wird. */
 export const BEZUGSJAHR = 2026;
-/** So oft kommt ein Datenwert höchstens in Paaren vor, damit sich nichts wiederholt. */
-export const PAARE_PRO_WERT = 5;
-/** So viele Paare pro Datenwert und Reihe werden angestrebt. */
-export const PAARE_ZIEL_PRO_WERT = 2;
+/** Standard (und 18+): Die Werte liegen höchstens so weit auseinander. */
+export const MAX_VERHAELTNIS_STANDARD = 2;
+/** Familie: Verhältnis zwischen diesen Grenzen, damit es lösbar bleibt, aber nicht geschenkt ist. */
+export const FAMILIE_VERHAELTNIS = { min: 1.5, max: 3 } as const;
+/** So oft kommt ein Datenwert pro Altersstufe höchstens in Paaren vor. */
+export const PAARE_PRO_WERT = 6;
+/** So viele Paare pro Datenwert, Reihe und Altersstufe werden angestrebt. */
+export const PAARE_ZIEL_PRO_WERT = 3;
 
 /** Liest eine CSV-Zeile mit Feldern in doppelten Anführungszeichen. */
 export function csvZeile(zeile: string): string[] {
@@ -114,13 +123,19 @@ export function verhaeltnis(a: number, b: number): number {
 
 /** Schwierigkeit 1–3: großer Unterschied leicht, knapper schwer; unbekannte Dinge schwerer. */
 export function schwierigkeit(verh: number, bekanntheit: number): 1 | 2 | 3 {
-  const nachVerhaeltnis = verh >= 3 ? 1 : verh >= 1.6 ? 2 : 3;
+  const nachVerhaeltnis = verh >= 2 ? 1 : verh >= 1.4 ? 2 : 3;
   return Math.max(nachVerhaeltnis, bekanntheit) as 1 | 2 | 3;
 }
 
-/** Familie: nur Dinge, die fast jeder kennt, und kein ganz knapper Unterschied. */
-export function altersstufe(verh: number, bekanntheit: number): 'familie' | 'standard' {
-  return bekanntheit === 1 && verh >= 1.6 ? 'familie' : 'standard';
+/**
+ * Familie: nur Dinge, die fast jeder kennt, Verhältnis 1,5 bis 3. Standard: höchstens Faktor 2.
+ * null: Das Paar ist zu leicht (oder für Familie zu knapp und für Standard zu weit) und kommt
+ * nicht vor.
+ */
+export function altersstufe(verh: number, bekanntheit: number): 'familie' | 'standard' | null {
+  if (bekanntheit === 1 && verh >= FAMILIE_VERHAELTNIS.min && verh <= FAMILIE_VERHAELTNIS.max)
+    return 'familie';
+  return verh <= MAX_VERHAELTNIS_STANDARD ? 'standard' : null;
 }
 
 /** Kleiner, deterministischer Zufall aus einem Text (für feste Ergebnisse beim Neuerzeugen). */
@@ -160,7 +175,7 @@ export function eintragAus(
     spiel: 'hoeherOderTiefer',
     kategorie: reihe.kategorie,
     schwierigkeit: schwierigkeit(verh, bek),
-    altersstufe: altersstufe(verh, bek),
+    altersstufe: altersstufe(verh, bek) ?? 'standard',
     sprache: 'de',
     tags: [],
     reihe: reihe.reihe,
@@ -176,7 +191,7 @@ export function eintragAus(
   };
 }
 
-/** Alle möglichen Paare einer Reihe mit genug Unterschied. */
+/** Alle möglichen Paare einer Reihe: genug Unterschied, aber nicht zu viel (siehe `altersstufe`). */
 export function moeglichePaare(
   reihe: Reihe,
   werte: readonly Datenwert[],
@@ -189,7 +204,9 @@ export function moeglichePaare(
       const va = vergleichswert(reihe, a);
       const vb = vergleichswert(reihe, b);
       if (va <= 0 || vb <= 0) continue;
-      if (verhaeltnis(va, vb) >= MIN_VERHAELTNIS) paare.push([a, b]);
+      const verh = verhaeltnis(va, vb);
+      if (verh < (reihe.mindestabstand ?? MIN_VERHAELTNIS)) continue;
+      if (altersstufe(verh, Math.max(a.bekanntheit, b.bekanntheit))) paare.push([a, b]);
     }
   }
   return paare;
@@ -208,9 +225,9 @@ function inhaltlich(e: HoeherOderTieferEintrag): string {
 
 /**
  * Erzeugt alle Einträge. Bestehende Paare bleiben mit ID (bei geänderten Daten Version + 1),
- * Paare mit verschwundenen Werten oder zu wenig Unterschied fallen weg. Neue Paare kommen dazu,
- * bis jeder Wert im Schnitt in `PAARE_ZIEL_PRO_WERT` Paaren steckt, abwechselnd aus leichten,
- * mittleren und schweren.
+ * Paare mit verschwundenen Werten oder nicht mehr passendem Abstand fallen weg. Neue Paare kommen
+ * dazu, getrennt für Familie und Standard, bis jeder Wert im Schnitt in `PAARE_ZIEL_PRO_WERT`
+ * Paaren seiner Stufe steckt, abwechselnd aus leichten, mittleren und schweren.
  */
 export function erzeugePaare(
   reihen: readonly { reihe: Reihe; werte: readonly Datenwert[] }[],
@@ -225,15 +242,23 @@ export function erzeugePaare(
   for (const { reihe, werte } of reihen) {
     const zufall = zufallAus(reihe.reihe);
     const kandidaten = moeglichePaare(reihe, werte);
+    const verh = ([a, b]: [Datenwert, Datenwert]) =>
+      verhaeltnis(vergleichswert(reihe, a), vergleichswert(reihe, b));
+    const bek = ([a, b]: [Datenwert, Datenwert]) => Math.max(a.bekanntheit, b.bekanntheit);
+    const stufeVon = (p: [Datenwert, Datenwert]) => altersstufe(verh(p), bek(p)) ?? 'standard';
     const nutzung = new Map<string, number>();
-    const zaehle = (a: Datenwert, b: Datenwert) => {
-      nutzung.set(a.id, (nutzung.get(a.id) ?? 0) + 1);
-      nutzung.set(b.id, (nutzung.get(b.id) ?? 0) + 1);
+    const zaehle = (stufe: string, a: Datenwert, b: Datenwert) => {
+      for (const w of [a, b]) {
+        const k = `${stufe}/${w.id}`;
+        nutzung.set(k, (nutzung.get(k) ?? 0) + 1);
+      }
     };
     const gewaehlt = new Set<string>();
+    const anzahl = { familie: 0, standard: 0 };
 
     // 1. Bestehende Paare behalten, wenn es sie noch gibt.
-    for (const [a, b] of kandidaten) {
+    for (const paar of kandidaten) {
+      const [a, b] = paar;
       const schluessel = paarSchluessel(reihe, a, b);
       const alt = altNachPaar.get(schluessel);
       if (!alt) continue;
@@ -242,42 +267,45 @@ export function erzeugePaare(
         inhaltlich(neu) === inhaltlich(alt) ? alt : { ...neu, version: alt.version + 1 },
       );
       gewaehlt.add(schluessel);
-      zaehle(a, b);
+      anzahl[stufeVon(paar)] += 1;
+      zaehle(stufeVon(paar), a, b);
     }
 
-    // 2. Neue Paare: gemischt, nach Schwierigkeit abwechselnd, jeder Wert nicht zu oft.
-    const ziel = werte.length * PAARE_ZIEL_PRO_WERT;
-    const eimer: [Datenwert, Datenwert][][] = [[], [], []];
-    for (const paar of kandidaten) {
-      const [a, b] = paar;
-      if (gewaehlt.has(paarSchluessel(reihe, a, b))) continue;
-      const verh = verhaeltnis(vergleichswert(reihe, a), vergleichswert(reihe, b));
-      eimer[schwierigkeit(verh, Math.max(a.bekanntheit, b.bekanntheit)) - 1]?.push(paar);
-    }
-    for (const e of eimer) {
-      for (let i = e.length - 1; i > 0; i -= 1) {
-        const j = Math.floor(zufall() * (i + 1));
-        [e[i], e[j]] = [e[j] as [Datenwert, Datenwert], e[i] as [Datenwert, Datenwert]];
+    // 2. Neue Paare je Altersstufe: gemischt, nach Schwierigkeit abwechselnd, jeder Wert nicht
+    // zu oft.
+    for (const stufe of ['familie', 'standard'] as const) {
+      const ziel =
+        (stufe === 'familie' ? werte.filter((w) => w.bekanntheit === 1).length : werte.length) *
+        PAARE_ZIEL_PRO_WERT;
+      const eimer: [Datenwert, Datenwert][][] = [[], [], []];
+      for (const paar of kandidaten) {
+        if (stufeVon(paar) !== stufe || gewaehlt.has(paarSchluessel(reihe, ...paar))) continue;
+        eimer[schwierigkeit(verh(paar), bek(paar)) - 1]?.push(paar);
       }
-    }
-    let stufe = 0;
-    let leer = 0;
-    while (gewaehlt.size < ziel && leer < 3) {
-      const e = eimer[stufe % 3] as [Datenwert, Datenwert][];
-      stufe += 1;
-      const index = e.findIndex(
-        ([a, b]) =>
-          (nutzung.get(a.id) ?? 0) < PAARE_PRO_WERT && (nutzung.get(b.id) ?? 0) < PAARE_PRO_WERT,
-      );
-      if (index < 0) {
-        leer += 1;
-        continue;
+      for (const e of eimer) {
+        for (let i = e.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(zufall() * (i + 1));
+          [e[i], e[j]] = [e[j] as [Datenwert, Datenwert], e[i] as [Datenwert, Datenwert]];
+        }
       }
-      leer = 0;
-      const [[a, b]] = e.splice(index, 1) as [[Datenwert, Datenwert]];
-      gewaehlt.add(paarSchluessel(reihe, a, b));
-      zaehle(a, b);
-      ergebnis.push(eintragAus(reihe, a, b, neueId(), 1));
+      const frei = (w: Datenwert) => (nutzung.get(`${stufe}/${w.id}`) ?? 0) < PAARE_PRO_WERT;
+      let runde = 0;
+      let leer = 0;
+      while (anzahl[stufe] < ziel && leer < 3) {
+        const e = eimer[runde % 3] as [Datenwert, Datenwert][];
+        runde += 1;
+        const index = e.findIndex(([a, b]) => frei(a) && frei(b));
+        if (index < 0) {
+          leer += 1;
+          continue;
+        }
+        leer = 0;
+        const [[a, b]] = e.splice(index, 1) as [[Datenwert, Datenwert]];
+        gewaehlt.add(paarSchluessel(reihe, a, b));
+        anzahl[stufe] += 1;
+        zaehle(stufe, a, b);
+        ergebnis.push(eintragAus(reihe, a, b, neueId(), 1));
+      }
     }
   }
   return ergebnis.sort((x, y) => (x.id < y.id ? -1 : 1));

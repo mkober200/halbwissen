@@ -20,6 +20,5 @@ id,name,wert,einheit,quelle,stand,bekanntheit
 019,Titania,1578,km,NASA Solar System Exploration,2026,3
 020,Charon,1212,km,NASA Solar System Exploration,2026,3
 021,Ceres,940,km,NASA Solar System Exploration,2026,3
-022,Vesta,525,km,NASA Solar System Exploration,2026,3
+022,Vesta (mittlerer Durchmesser),525,km,NASA Solar System Exploration,2026,3
 023,Enceladus,504,km,NASA Solar System Exploration,2026,3
-024,Phobos,22,km,NASA Solar System Exploration,2026,3

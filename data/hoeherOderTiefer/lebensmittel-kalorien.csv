@@ -23,7 +23,7 @@ id,name,wert,einheit,quelle,stand,bekanntheit
 023,Toastbrot,266,kcal,USDA FoodData Central,2026,2
 024,Rosinen,299,kcal,USDA FoodData Central,2026,2
 025,Honig,304,kcal,USDA FoodData Central,2026,2
-026,Pommes frites,312,kcal,USDA FoodData Central,2026,1
+026,Pommes frites (frittiert),312,kcal,USDA FoodData Central,2026,1
 027,Gummibärchen (Haribo Goldbären),343,kcal,Herstellerangabe,2026,1
 028,Kokosnuss (Fruchtfleisch),354,kcal,USDA FoodData Central,2026,3
 029,Gouda,356,kcal,USDA FoodData Central,2026,2
