@@ -67,7 +67,7 @@ const ABSCHNITTE = [
     ],
   },
   { id: 'finale', absaetze: ['anleitung.finale.p1', 'anleitung.finale.p2'] },
-  { id: 'ende', absaetze: ['anleitung.ende.p1', 'anleitung.ende.p2'] },
+  { id: 'ende', absaetze: ['anleitung.ende.p1', 'anleitung.ende.p2', 'anleitung.ende.p3'] },
 ] as const;
 
 /** Die drei Stufen der Chips nach Platz mit je einer Spielerzahl, die für die Stufe steht. */

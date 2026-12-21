@@ -636,7 +636,8 @@
     "ende": {
       "titel": "Sieg und Siegerehrung",
       "p1": "Gleichstand auf Platz 1? Dann entscheidet ein Stechen mit einer Schätzfrage.",
-      "p2": "Danach kommt das Podium. Gleich darunter erscheinen bis zu 5 Ehrungen des Abends, zum Beispiel Lügenbaron, Wandelndes Lexikon, Schnellster Daumen, Zocker des Abends, Pechvogel, Abräumer oder Menschenkenner. Bei wenigen Spielern kann jemand auch zwei Ehrungen bekommen."
+      "p2": "Danach kommt das Podium. Gleich darunter erscheinen bis zu 5 Ehrungen des Abends, zum Beispiel Lügenbaron, Wandelndes Lexikon, Schnellster Daumen, Zocker des Abends, Pechvogel, Abräumer oder Menschenkenner. Bei wenigen Spielern kann jemand auch zwei Ehrungen bekommen.",
+      "p3": "Ihr wollt früher aufhören? Im Menü der Partie gibt es „Siegerehrung jetzt“: Die Partie endet mit den Chips bis dahin, dann kommt das Podium. „Partie beenden“ führt dagegen ohne Siegerehrung zurück zum Start."
     }
   },
   "gross": {
@@ -774,7 +775,10 @@
     "mindestens": "Es müssen mindestens {{anzahl}} Spieler bleiben.",
     "beenden": "Partie beenden",
     "beendenFrage": "Partie beenden?",
-    "beendenText": "Es geht sofort zum Endstand. Die Chips bis jetzt zählen.",
+    "beendenText": "Es geht zurück zum Start, ohne Siegerehrung. Diese Partie ist dann vorbei.",
+    "siegerehrung": "Siegerehrung jetzt",
+    "siegerehrungFrage": "Siegerehrung jetzt?",
+    "siegerehrungText": "Die Partie endet hier. Die Chips bis jetzt zählen, dann kommt das Podium.",
     "abbrechen": "Abbrechen",
     "schliessen": "Schließen",
     "pikant": "🌶️",

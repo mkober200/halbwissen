@@ -182,6 +182,7 @@ export default function Partie() {
         senden={(aktion: PartieAktion) => sende(aktion)}
         onSpielerHinzufuegen={() => router.push('/ein-handy/neuer-spieler?ziel=partie')}
         onSchliessen={() => setMenue(false)}
+        onVerlassen={() => verlassePartie()}
       />
       {plan ? (
         <Modal visible={anleitung} animationType="slide" onRequestClose={hilfeSchliessen}>

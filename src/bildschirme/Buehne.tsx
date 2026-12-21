@@ -172,6 +172,12 @@ export function Buehne({ art, kopf, unten, children, testID }: Props) {
   const name = `${t('app.nameOben')}\n${t('app.nameUnten')}`;
   /** Harter Tintenschatten unter dem Schriftzug. */
   const schatten = Math.max(4, Math.round(schrift * 0.08));
+  /**
+   * Luft zwischen den Kopf-Knöpfen und dem Schriftzug: Die Großbuchstaben ragen auf dem iPhone
+   * über die enge Zeilenhöhe hinaus, und die Neigung hebt das rechte Ende von „HALB“ an, genau
+   * unter die Knöpfe (DECISIONS.md „Startbildschirm: Knöpfe über dem Schriftzug“).
+   */
+  const luftUeberSchrift = Math.round(schrift * 0.24);
 
   return (
     <View style={[styles.ganz, { backgroundColor: farben.hintergrund }]} testID={testID}>
@@ -184,7 +190,11 @@ export function Buehne({ art, kopf, unten, children, testID }: Props) {
         ) : null}
         <View style={styles.kopf}>{kopf}</View>
         <Animated.View
-          style={[styles.schriftzug, { paddingBottom: schatten }, schriftzugStil]}
+          style={[
+            styles.schriftzug,
+            { paddingBottom: schatten, marginTop: luftUeberSchrift },
+            schriftzugStil,
+          ]}
           accessible
           accessibilityRole="header"
           accessibilityLabel={t('app.name')}

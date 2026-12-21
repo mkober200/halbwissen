@@ -20,9 +20,27 @@ type Props = {
   senden: (aktion: PartieAktion) => void;
   onSpielerHinzufuegen: () => void;
   onSchliessen: () => void;
+  /**
+   * „Partie beenden“: zurück zum Start ohne Siegerehrung. Ohne Angabe gibt es den Knopf nicht
+   * (Lobby); „Siegerehrung jetzt“ gibt es immer (DECISIONS.md „Partie beenden führt zum Start“).
+   */
+  onVerlassen?: () => void;
 };
 
-type Rueckfrage = { art: 'beenden' } | { art: 'entfernen'; id: string; name: string } | null;
+type Rueckfrage =
+  | { art: 'beenden' }
+  | { art: 'siegerehrung' }
+  | { art: 'entfernen'; id: string; name: string }
+  | null;
+
+const FRAGE = {
+  beenden: { titel: 'partie.beendenFrage', text: 'partie.beendenText', ja: 'partie.beenden' },
+  siegerehrung: {
+    titel: 'partie.siegerehrungFrage',
+    text: 'partie.siegerehrungText',
+    ja: 'partie.siegerehrung',
+  },
+} as const;
 
 /** Host-Menü (SPEC 4.6). Im Ein-Handy-Modus darf es jeder öffnen. */
 export function HostMenue({
@@ -31,6 +49,7 @@ export function HostMenue({
   senden,
   onSpielerHinzufuegen,
   onSchliessen,
+  onVerlassen,
 }: Props) {
   const { t } = useTranslation();
   const { modus } = useTheme();
@@ -58,19 +77,26 @@ export function HostMenue({
             titel={
               rueckfrage.art === 'entfernen'
                 ? t('partie.entfernenFrage', { name: rueckfrage.name })
-                : t('partie.beendenFrage')
+                : t(FRAGE[rueckfrage.art].titel)
             }
             text={
-              rueckfrage.art === 'entfernen' ? t('partie.entfernenText') : t('partie.beendenText')
+              rueckfrage.art === 'entfernen'
+                ? t('partie.entfernenText')
+                : t(FRAGE[rueckfrage.art].text)
             }
             haupt={{
-              titel: rueckfrage.art === 'entfernen' ? t('partie.entfernen') : t('partie.beenden'),
+              titel:
+                rueckfrage.art === 'entfernen'
+                  ? t('partie.entfernen')
+                  : t(FRAGE[rueckfrage.art].ja),
               onPress: () => {
                 if (rueckfrage.art === 'entfernen')
                   senden({ typ: 'spielerEntfernen', spieler: rueckfrage.id });
-                if (rueckfrage.art === 'beenden') senden({ typ: 'beenden' });
+                // Die Engine-Aktion „beenden“ führt zum Endstand, also zur Siegerehrung.
+                if (rueckfrage.art === 'siegerehrung') senden({ typ: 'beenden' });
                 setRueckfrage(null);
                 schliessen();
+                if (rueckfrage.art === 'beenden') onVerlassen?.();
               },
             }}
             zweit={{ titel: t('partie.abbrechen'), onPress: () => setRueckfrage(null) }}
@@ -148,11 +174,20 @@ export function HostMenue({
                     />
                     <Knopf
                       art="zweit"
-                      symbol={symbol.beenden}
-                      titel={t('partie.beenden')}
-                      onPress={() => setRueckfrage({ art: 'beenden' })}
-                      testID="menue-beenden"
+                      symbol={symbol.ehrungen}
+                      titel={t('partie.siegerehrung')}
+                      onPress={() => setRueckfrage({ art: 'siegerehrung' })}
+                      testID="menue-siegerehrung"
                     />
+                    {onVerlassen ? (
+                      <Knopf
+                        art="zweit"
+                        symbol={symbol.beenden}
+                        titel={t('partie.beenden')}
+                        onPress={() => setRueckfrage({ art: 'beenden' })}
+                        testID="menue-beenden"
+                      />
+                    ) : null}
                     <Knopf
                       titel={t('partie.schliessen')}
                       onPress={schliessen}

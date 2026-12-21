@@ -2172,3 +2172,19 @@ Format pro Eintrag:
 - **Betrifft:** „Web-App für Handys ohne App Store“
 - **Entscheidung:** Die Arbeit an der Web-App ruht. Getestet wird weiter über Expo Go. Der Code für den Browser bleibt im Repository (er ändert nichts an der App), die Seite `halbwissen.expo.app` bleibt mit dem letzten Stand online, wird aber nicht mehr aktualisiert. Offen beim Anhalten: doppelter Tipp auf dem iPhone (Innere Uhr stoppte sofort, Einführung übersprang eine Karte).
 - **Begründung:** Wunsch des Nutzers am 21.12.2026: „lass das mit der web app erstmal, das funktioniert nicht gut, mache es weiterhin über die expo app“.
+
+## 2026-12-21 · Partie beenden führt zum Start, „Siegerehrung jetzt“ als eigener Knopf
+
+- **Betrifft:** SPEC 4.5, 4.6; ändert „Partie beenden führt immer direkt zum Endstand“, Host-Menü, Anleitung „Sieg und Siegerehrung“
+- **Entscheidung:**
+  - Im Host-Menü (Ein Handy) gibt es zwei Knöpfe: „Siegerehrung jetzt“ beendet die Partie mit den Chips bis dahin und zeigt Podium und Ehrungen (das, was „Partie beenden“ bisher tat: sofort Endstand, kein Stechen, gleicher Chipstand nach den Regeln aus „Keine geteilten Plätze“). „Partie beenden“ führt nach der Rückfrage ohne Siegerehrung zurück zum Startbildschirm; der gespeicherte Stand für „Partie fortsetzen?“ wird dabei gelöscht.
+  - Rückfragen: „Siegerehrung jetzt? Die Partie endet hier. Die Chips bis jetzt zählen, dann kommt das Podium.“ und „Partie beenden? Es geht zurück zum Start, ohne Siegerehrung. Diese Partie ist dann vorbei.“
+  - Lobby: Dort zeigt das Host-Menü nur „Siegerehrung jetzt“ (vorher „Partie beenden“, gleiche Wirkung). Ein „Partie beenden“ für alle Handys gibt es dort vorerst nicht; jeder kann die Lobby wie bisher selbst verlassen.
+  - Die Anleitung erklärt beide Knöpfe.
+- **Begründung:** Wunsch des Nutzers am 21.12.2026: „beim Beenden des Spiels zurück zum Start und nicht zur Siegerehrung, dafür sollte es einen Button geben mit frühere Siegerehrung oder so, der genau das macht“.
+
+## 2026-12-21 · Startbildschirm: Knöpfe über dem Schriftzug
+
+- **Betrifft:** Startbildschirm und Intro (DECISIONS „Startbildschirm und Intro im neuen Design“)
+- **Entscheidung:** Zwischen den runden Knöpfen oben rechts (Hell/Dunkel, Anleitung, Einstellungen) und dem Schriftzug „HALB WISSEN“ ist zusätzlicher Abstand (knapp ein Viertel der Schriftgröße). Die großen, geneigten Buchstaben ragten auf dem iPhone über ihre Zeile hinaus, das rechte Ende von „HALB“ lag dadurch unter den Knöpfen. Im Intro steht der Schriftzug entsprechend etwas tiefer, sonst ist das Intro unverändert.
+- **Begründung:** Rückmeldung des Nutzers mit Bildschirmfoto am 21.12.2026: „Die Icons sollten über der Schrift sein und sich nicht überlappen.“

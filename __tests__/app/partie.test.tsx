@@ -423,8 +423,8 @@ describe('Partie im Ein-Handy-Modus', () => {
     expect(usePartieStore.getState().zustand?.phase).toBe('spielkarte');
 
     await druecke('partie-menue');
-    await druecke('menue-beenden');
-    await fireEvent.press(screen.getAllByText('Partie beenden').at(-1)!);
+    await druecke('menue-siegerehrung');
+    await fireEvent.press(screen.getAllByText('Siegerehrung jetzt').at(-1)!);
     expect(usePartieStore.getState().zustand?.phase).toBe('endstand');
   }, 30_000); // Ganze Partie durch die Oberfläche, dauert unter Last länger.
 
@@ -522,28 +522,40 @@ describe('Partie im Ein-Handy-Modus', () => {
     expect(useEinstellungsStore.getState().werte.musik).toBe(true);
   });
 
-  it('beendet die Partie über das Host-Menü direkt zum Endstand, ohne Stechen', async () => {
+  it('„Siegerehrung jetzt“ im Host-Menü führt direkt zum Endstand, ohne Stechen', async () => {
     await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
     await render(<Partie />);
     await druecke('partie-menue');
     expect(screen.getByTestId('host-menue')).toBeOnTheScreen();
-    await druecke('menue-beenden');
-    expect(screen.getByText('Partie beenden?')).toBeOnTheScreen();
-    await fireEvent.press(screen.getAllByText('Partie beenden').at(-1)!);
+    await druecke('menue-siegerehrung');
+    expect(screen.getByText('Siegerehrung jetzt?')).toBeOnTheScreen();
+    await fireEvent.press(screen.getAllByText('Siegerehrung jetzt').at(-1)!);
     expect(usePartieStore.getState().zustand?.phase).toBe('endstand');
     expect(screen.getByTestId('endstand')).toBeOnTheScreen();
     await druecke('zum-start');
     expect(mockRouter.replace).toHaveBeenCalledWith('/start');
   });
 
-  it('zeigt die Rückfrage zum Beenden im Menü-Fenster und startet danach eine Revanche', async () => {
+  it('„Partie beenden“ im Host-Menü führt zum Start, ohne Siegerehrung', async () => {
     await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
     await render(<Partie />);
     await druecke('partie-menue');
     await druecke('menue-beenden');
+    expect(screen.getByText('Partie beenden?')).toBeOnTheScreen();
+    await druecke('rueckfrage-ja');
+    expect(usePartieStore.getState().zustand).toBeNull();
+    expect(screen.queryByTestId('endstand')).toBeNull();
+    expect(mockRouter.replace).toHaveBeenCalledWith('/start');
+  });
+
+  it('zeigt die Rückfrage zur Siegerehrung im Menü-Fenster und startet danach eine Revanche', async () => {
+    await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
+    await render(<Partie />);
+    await druecke('partie-menue');
+    await druecke('menue-siegerehrung');
     // Nur ein Fenster: Die Rückfrage ersetzt die Menü-Karte (sonst hängt iOS ein Fenster fest).
     expect(screen.getByTestId('rueckfrage')).toBeOnTheScreen();
-    expect(screen.queryByTestId('menue-beenden')).toBeNull();
+    expect(screen.queryByTestId('menue-siegerehrung')).toBeNull();
     await druecke('rueckfrage-ja');
     expect(screen.queryByTestId('host-menue')).toBeNull();
     await druecke('revanche');
