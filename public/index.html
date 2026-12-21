@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <!-- Web-App (DECISIONS.md „Web-App für Handys ohne App Store“): kein Zoomen beim Tippen in
+         ein Textfeld, Inhalt bis in die Ecken, Abstand über die Safe Area. -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+    />
+    <title>HALBWISSEN</title>
+    <meta name="description" content="Das Partyspiel für den Spieleabend am Küchentisch." />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="HALBWISSEN" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="theme-color" content="#F5F0E6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141318" media="(prefers-color-scheme: dark)" />
+    <meta name="format-detection" content="telephone=no" />
+    <style id="expo-reset">
+      html,
+      body {
+        height: 100%;
+        background-color: #f5f0e6;
+      }
+      @media (prefers-color-scheme: dark) {
+        html,
+        body {
+          background-color: #141318;
+        }
+      }
+      body {
+        overflow: hidden;
+        /* Kein Gummiband-Ziehen und kein Neuladen durch Herunterziehen. */
+        overscroll-behavior: none;
+        /* Kein grauer Blitz beim Antippen, kein Lupen- oder Kopieren-Menü beim langen Drücken. */
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        user-select: none;
+        /* Kein Zoom durch doppeltes Antippen. */
+        touch-action: manipulation;
+      }
+      input,
+      textarea {
+        -webkit-user-select: text;
+        user-select: text;
+      }
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  </head>
+
+  <body>
+    <noscript>HALBWISSEN braucht JavaScript.</noscript>
+    <div id="root"></div>
+  </body>
+</html>

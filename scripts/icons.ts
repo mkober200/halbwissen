@@ -10,6 +10,7 @@
  * - assets/android-icon-monochrome.png   adaptives Android-Icon, einfarbig (Themen-Icons)
  * - assets/splash-icon.png           Splash, heller Modus
  * - assets/splash-icon-dark.png      Splash, dunkler Modus (mit hellem Umriss)
+ * - public/icons/*.png               Web-App: Home-Bildschirm-Icons (180, 192, 512 px) und Favicon
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -182,6 +183,17 @@ async function main(): Promise<void> {
     chipSvg(schriftzug, { pixel: 1024, anteil: 1, umriss: farben.dunkel.text }),
     'assets/splash-icon-dark.png',
   );
+  // Web-App (DECISIONS.md „Web-App für Handys ohne App Store“): iPhone rundet die Ecken selbst ab,
+  // Android schneidet „maskable“-Icons zu; mit 80 % Chip auf Papier passt beides.
+  const webIcons: [number, string][] = [
+    [180, 'public/icons/apple-touch-icon.png'],
+    [192, 'public/icons/icon-192.png'],
+    [512, 'public/icons/icon-512.png'],
+    [48, 'public/favicon.png'],
+  ];
+  for (const [pixel, ziel] of webIcons) {
+    await png(chipSvg(schriftzug, { pixel, anteil: 0.8, hintergrund: papier }), ziel);
+  }
 }
 
 main().catch((fehler: unknown) => {

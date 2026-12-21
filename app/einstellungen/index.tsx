@@ -1,7 +1,7 @@
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 
 import { BAUSTEINE_FREIGESCHALTET } from '@/bildschirme/bausteineFreigeschaltet';
 import { setzeEinstellung, useEinstellung } from '@/einstellungen/store';
@@ -15,6 +15,7 @@ import { Schrift } from '@/ui/Schrift';
 import { SYMBOL_GEWICHT, symbol } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
 import { abstand, kraeftigerRand, TIPPFLAECHE_MIN } from '@/ui/tokens';
+import { KANN_VIBRIEREN } from '@/ui/zugang';
 import { Taste } from '@/ui/Taste';
 
 /**
@@ -61,7 +62,11 @@ export default function Einstellungen() {
       <Karte style={styles.gruppe}>
         <Schalter
           titel={t('einstellungen.sound')}
-          beschreibung={t('einstellungen.soundBeschreibung')}
+          beschreibung={t(
+            Platform.OS === 'web'
+              ? 'einstellungen.soundBeschreibungWeb'
+              : 'einstellungen.soundBeschreibung',
+          )}
           wert={sound}
           onAendern={(wert) => void setzeEinstellung('sound', wert)}
           testID="einstellungen-sound"
@@ -73,13 +78,16 @@ export default function Einstellungen() {
           onAendern={(wert) => void setzeEinstellung('musik', wert)}
           testID="einstellungen-musik"
         />
-        <Schalter
-          titel={t('einstellungen.haptik')}
-          beschreibung={t('einstellungen.haptikBeschreibung')}
-          wert={haptik}
-          onAendern={(wert) => void setzeEinstellung('haptik', wert)}
-          testID="einstellungen-haptik"
-        />
+        {/* Web-App auf dem iPhone: Safari kann nicht vibrieren, also kein Schalter dafür. */}
+        {KANN_VIBRIEREN ? (
+          <Schalter
+            titel={t('einstellungen.haptik')}
+            beschreibung={t('einstellungen.haptikBeschreibung')}
+            wert={haptik}
+            onAendern={(wert) => void setzeEinstellung('haptik', wert)}
+            testID="einstellungen-haptik"
+          />
+        ) : null}
         <Schalter
           titel={t('einstellungen.farbsehschwaeche')}
           beschreibung={t('einstellungen.farbsehschwaecheBeschreibung')}

@@ -2125,3 +2125,15 @@ Format pro Eintrag:
 - **Betrifft:** Podium (SPEC 10.2), „Klänge selbst errechnet“
 - **Entscheidung:** Bei der Siegerehrung läuft vor Platz 1 der Trommelwirbel; sein Schlussschlag fällt genau auf das Erscheinen von Platz 1, dann spielt eine Trompeten-Fanfare (gut 7 Sekunden). Wer das Podium überspringt, hört nur die Fanfare. Die Fanfare ist als einziger Klang keine eigene Rechnung, sondern eine Aufnahme, die Lars ausgesucht hat („Trumpet Fanfare - Free Sound Effect“, als Video von YouTube), gekürzt auf den Ton ohne Stille (`assets/klaenge/fanfare.mp3`). Mit „Sound“ aus bleibt sie still.
 - **Begründung:** Wunsch des Nutzers am 21.12.2026 („diese fanfare“, vorher „benutze einfach die original mp3“). **Vor der Veröffentlichung offen:** Woher die Aufnahme stammt und unter welcher Lizenz sie steht, ist nicht geprüft; „Free“ im Titel reicht als Nachweis nicht. Vor dem Gang in die Stores Quelle und Lizenz klären oder die Fanfare ersetzen.
+
+## 2026-12-21 · Web-App für Handys ohne App Store
+
+- **Betrifft:** SPEC 1 („Plattformen: iOS und Android“), SPEC 18.1 (lokale Daten mit expo-sqlite), SPEC 15.1 (Sound, Haptik)
+- **Entscheidung:** HALBWISSEN gibt es zusätzlich als Web-App (PWA): ein Link, den man in Safari oder Chrome öffnet und auf den Home-Bildschirm legt. Dann startet sie im Vollbild ohne Adressleiste. Gleicher Code, gleiche Spiele, echte Lobby über Firebase.
+  - **Bauen:** `npm run web:export` legt die Seite in `dist/` (eine `index.html`, Ausgabe `single`). Vorlage mit Home-Bildschirm-Angaben in `public/index.html`, `public/manifest.json`; Icons erzeugt `npm run icons` mit.
+  - **Speicher:** Im Browser gibt es kein SQLite. Einstellungen, Mitspieler, Gesehen-Verlauf, „Bekannte Spiele“ und die laufende Partie liegen als JSON im `localStorage` (`src/speicher/ablage.ts`, Klassen `Ablage…Speicher`). „Partie fortsetzen?“ funktioniert auch dort. Eine neue Fassung der Seite verwirft einen alten Spielstand wie ein neues Update in der App.
+  - **Ton:** Im Browser über Web Audio statt expo-audio (`src/ui/webTon.ts`), sonst wäre die Musik auf dem iPhone so laut wie die Klänge. Ton kommt erst nach dem ersten Antippen; auf dem iPhone ist er mit Stumm-Schalter aus (Safari erlaubt nichts anderes). Der Text bei „Sound“ sagt das im Browser.
+  - **Haptik:** Safari auf dem iPhone kann nicht vibrieren. Dort fehlt der Schalter „Haptik“. Android vibriert auch im Browser.
+  - **Ruhige Hand:** Auf dem iPhone fragt Safari einmal, ob die Seite die Neigung lesen darf. Statt „Los“ steht dann „Bewegung erlauben“ mit kurzer Erklärung; nach der Antwort geht es direkt los. Ohne Erlaubnis (oder wenn in der Lobby die Zeit abläuft) zieht man den Chip mit dem Finger wie bisher ohne Sensor.
+  - **Lobby:** Anmeldung im Browser ohne Pop-up-Skripte von Google; Beitritt auch per Link `…/join/CODE`.
+- **Begründung:** Wunsch des Nutzers am 21.12.2026: Freunde mit iPhone sollen kostenlos ohne App Store und ohne Expo-Konto mitspielen.

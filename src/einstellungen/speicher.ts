@@ -1,4 +1,5 @@
 import type { Einstellungen } from './schema';
+import { type Ablage, liesAblage, schreibeAblage } from '../speicher/ablage';
 
 /** Wo die Einstellungen liegen. In der App expo-sqlite, in Tests ein Speicher im Arbeitsspeicher. */
 export type EinstellungsSpeicher = {
@@ -62,5 +63,24 @@ export class SqliteSpeicher implements EinstellungsSpeicher {
         );
       }
     });
+  }
+}
+
+/** Im Browser (Web-App): alle Einstellungen als ein JSON-Objekt in der Ablage. */
+export class AblageSpeicher implements EinstellungsSpeicher {
+  constructor(private readonly ablage: Ablage) {}
+
+  lade(): Promise<Record<string, unknown>> {
+    const roh = liesAblage(this.ablage, 'einstellungen');
+    return Promise.resolve(
+      typeof roh === 'object' && roh !== null && !Array.isArray(roh)
+        ? (roh as Record<string, unknown>)
+        : {},
+    );
+  }
+
+  async speichere(werte: Partial<Einstellungen>): Promise<void> {
+    const bisher = await this.lade();
+    schreibeAblage(this.ablage, 'einstellungen', { ...bisher, ...werte });
   }
 }

@@ -7,8 +7,13 @@
  */
 import { type AudioPlayer, createAudioPlayer, setAudioModeAsync } from 'expo-audio';
 import { useCallback } from 'react';
+import { Platform } from 'react-native';
 
 import { useEinstellung } from '../einstellungen/store';
+import { ladeWebKlang, spieleWebKlang } from './webTon';
+
+/** Im Browser (Web-App) spielt Web Audio statt expo-audio (siehe `webTon.ts`). */
+const WEB = Platform.OS === 'web';
 
 const DATEIEN = {
   chip: require('../../assets/klaenge/chip.wav') as number,
@@ -36,7 +41,7 @@ let modusGesetzt = false;
  * ein iPhone im Lautlos-Modus komplett still (Standard von expo-audio auf iOS).
  */
 export function bereiteAudioVor(): void {
-  if (modusGesetzt) return;
+  if (modusGesetzt || WEB) return;
   modusGesetzt = true;
   try {
     void setAudioModeAsync({ playsInSilentMode: true, interruptionMode: 'mixWithOthers' }).catch(
@@ -49,6 +54,10 @@ export function bereiteAudioVor(): void {
 
 /** Lädt alle Klänge vorab, damit schon der erste Klang sofort kommt. */
 export function ladeKlaenge(): void {
+  if (WEB) {
+    for (const datei of Object.values(DATEIEN)) void ladeWebKlang(datei);
+    return;
+  }
   bereiteAudioVor();
   for (const klang of Object.keys(DATEIEN) as Klang[]) holeSpieler(klang);
 }
@@ -76,6 +85,10 @@ export function useKlang(): (klang: Klang) => void {
   return useCallback(
     (klang: Klang) => {
       if (!an) return;
+      if (WEB) {
+        spieleWebKlang(DATEIEN[klang]);
+        return;
+      }
       const p = holeSpieler(klang);
       if (!p) return;
       try {

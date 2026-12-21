@@ -6,8 +6,15 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getApps, initializeApp } from 'firebase/app';
 import * as authModul from 'firebase/auth';
-import { getAuth, initializeAuth, type Persistence } from 'firebase/auth';
+import {
+  browserLocalPersistence,
+  getAuth,
+  indexedDBLocalPersistence,
+  initializeAuth,
+  type Persistence,
+} from 'firebase/auth';
 import { getDatabase } from 'firebase/database';
+import { Platform } from 'react-native';
 
 import type { LobbyDienst } from '../dienst';
 import { echterBaum } from './echterBaum';
@@ -37,9 +44,14 @@ export function firebaseDienst(werte: FirebaseWerte): LobbyDienst {
   const app = schonDa ?? initializeApp(werte);
   // Die anonyme Anmeldung bleibt auf dem Gerät gespeichert (SPEC 18.4): So kommt man nach einem
   // Neustart der App auf seinen Platz zurück.
-  const auth =
-    schonDa || !getReactNativePersistence
-      ? getAuth(app)
-      : initializeAuth(app, { persistence: getReactNativePersistence(AsyncStorage) });
+  // Im Browser (Web-App) ohne Pop-up-Anmeldung: `getAuth` würde dafür Skripte von Google
+  // nachladen, die die anonyme Anmeldung nicht braucht.
+  const auth = schonDa
+    ? getAuth(app)
+    : Platform.OS === 'web'
+      ? initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] })
+      : getReactNativePersistence
+        ? initializeAuth(app, { persistence: getReactNativePersistence(AsyncStorage) })
+        : getAuth(app);
   return new FirebaseDienst({ baum: echterBaum(auth, getDatabase(app)) });
 }

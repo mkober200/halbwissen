@@ -4,6 +4,7 @@
  * aktuellen Spieler es mindestens zweimal gespielt haben; dann reicht das kurze Banner.
  */
 import type { RundenId } from '../engine/partie';
+import { type Ablage, liesAblage, schreibeAblage } from '../speicher/ablage';
 
 /** Ab so vielen Runden gilt ein Spiel für einen Spieler als bekannt (SPEC 10.2). */
 export const BEKANNT_AB = 2;
@@ -83,5 +84,30 @@ export class SqliteGespieltSpeicher implements GespieltSpeicher {
         );
       }
     });
+  }
+}
+
+/** Im Browser (Web-App): die ganze Zählung als ein JSON-Objekt in der Ablage. */
+export class AblageGespieltSpeicher implements GespieltSpeicher {
+  constructor(private readonly ablage: Ablage) {}
+
+  lade(): Promise<Gespielt> {
+    const roh = liesAblage(this.ablage, 'gespielt');
+    const werte: Gespielt = {};
+    if (typeof roh === 'object' && roh !== null && !Array.isArray(roh)) {
+      for (const [profil, spiele] of Object.entries(roh)) {
+        if (typeof spiele !== 'object' || spiele === null || Array.isArray(spiele)) continue;
+        const zahlen: Partial<Record<RundenId, number>> = {};
+        for (const [spiel, anzahl] of Object.entries(spiele)) {
+          if (typeof anzahl === 'number') zahlen[spiel as RundenId] = anzahl;
+        }
+        werte[profil] = zahlen;
+      }
+    }
+    return Promise.resolve(werte);
+  }
+
+  async merke(spiel: RundenId, namen: readonly string[]): Promise<void> {
+    schreibeAblage(this.ablage, 'gespielt', zaehle(await this.lade(), spiel, namen));
   }
 }

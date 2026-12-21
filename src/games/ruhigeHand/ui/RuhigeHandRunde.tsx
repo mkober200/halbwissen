@@ -1,12 +1,10 @@
 import { staffelSatz } from '@/partie/staffelText';
-import { Accelerometer } from 'expo-sensors';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   type GestureResponderEvent,
   type HostInstance,
   type LayoutChangeEvent,
-  Platform,
   StyleSheet,
   View,
 } from 'react-native';
@@ -36,6 +34,7 @@ import { useScrollSperre } from '@/ui/Scrollflaeche';
 import { useTheme } from '@/ui/theme';
 import { abstand, harteKante, radius, spieltisch } from '@/ui/tokens';
 import { useHaptik } from '@/ui/zugang';
+import { aboNeigung, erlaubeSensor, pruefeSensor, type SensorStand } from './neigung';
 import {
   type Pfad,
   ruhigeHand,
@@ -121,29 +120,23 @@ function Wetten({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId }
 }
 
 /** Steht ein Bewegungssensor zur Verfügung? `null`, solange es noch nicht feststeht. */
-function useSensor(): boolean | null {
-  const [da, setDa] = useState<boolean | null>(null);
+function useSensor(): [SensorStand | null, (stand: SensorStand) => void] {
+  const [stand, setStand] = useState<SensorStand | null>(null);
   useEffect(() => {
     let aktiv = true;
-    Accelerometer.isAvailableAsync()
-      .then((ja) => {
-        // Manche Browser melden einen Sensor, liefern aber nichts: Abo einmal ausprobieren.
-        if (ja) Accelerometer.addListener(() => undefined).remove();
-        if (aktiv) setDa(ja);
-      })
-      .catch(() => aktiv && setDa(false));
+    void pruefeSensor().then((s) => aktiv && setStand(s));
     return () => {
       aktiv = false;
     };
   }, []);
-  return da;
+  return [stand, setStand];
 }
 
 type Phase = 'bereit' | 'countdown' | 'spielen' | 'ergebnis';
 
 function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: SpielerId }) {
   const { t } = useTranslation();
-  const sensor = useSensor();
+  const [sensor, setSensor] = useSensor();
   const [phase, setPhase] = useState<Phase>('bereit');
   const [ergebnis, setErgebnis] = useState(0);
   const s = spielerMitId(spieler, wer);
@@ -156,6 +149,35 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
     [],
   );
 
+  if (phase === 'bereit' && sensor === 'erlaubnis') {
+    // Web-App auf dem iPhone: Safari fragt einmal, ob die Seite die Neigung lesen darf. Die Frage
+    // kommt nur beim Loslassen eines Tipps, darum hier ohne „sofort“. Danach geht es direkt los.
+    return (
+      <Bereit
+        spieler={s}
+        titel={t('ruhigeHand.bereit', { name: s.name })}
+        text={[t('ruhigeHand.bereitText'), t('ruhigeHand.erlaubnisText')].join(' ')}
+        fett={staffelSatz(t, RUHIGE_HAND.besterBonus, z.teilnehmer.length)}
+        knopf={t('ruhigeHand.bewegungErlauben')}
+        sofort={false}
+        onLos={() => {
+          void erlaubeSensor().then((ja) => {
+            setSensor(ja ? 'da' : 'fehlt');
+            setPhase('countdown');
+          });
+        }}
+        // Lobby: Läuft die Zeit ab, ohne dass jemand tippt, geht es mit dem Finger los.
+        onAbgelaufen={() => {
+          setSensor('fehlt');
+          setPhase('countdown');
+        }}
+        deaktiviert={pausiert}
+        testID="rh-bereit"
+        knopfTestID="rh-erlauben"
+      />
+    );
+  }
+
   if (phase === 'bereit') {
     return (
       <Bereit
@@ -163,7 +185,7 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
         titel={t('ruhigeHand.bereit', { name: s.name })}
         text={[
           t('ruhigeHand.bereitText'),
-          ...(sensor === false ? [t('ruhigeHand.ohneSensor')] : []),
+          ...(sensor === 'fehlt' ? [t('ruhigeHand.ohneSensor')] : []),
         ].join(' ')}
         fett={staffelSatz(t, RUHIGE_HAND.besterBonus, z.teilnehmer.length)}
         knopf={t('ruhigeHand.los', { name: s.name })}
@@ -188,7 +210,7 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
       <Spielfeld
         pfad={z.pfad}
         phase={phase}
-        mitSensor={sensor === true}
+        mitSensor={sensor === 'da'}
         pausiert={pausiert}
         onCountdownVorbei={() => setPhase('spielen')}
         onFertig={(drinMs) => {
@@ -268,13 +290,9 @@ function Spielfeld({
   // Bewegungssensor: Neigung in Bildschirmrichtung (x nach rechts, y nach unten).
   useEffect(() => {
     if (!mitSensor) return;
-    Accelerometer.setUpdateInterval(16);
-    // iOS meldet die Schwerkraft, Android die Gegenkraft: Vorzeichen angleichen.
-    const vz = Platform.OS === 'android' ? -1 : 1;
-    const abo = Accelerometer.addListener(({ x, y }) => {
-      lauf.current.neigung = { x: vz * x, y: -vz * y };
+    return aboNeigung((neigung) => {
+      lauf.current.neigung = neigung;
     });
-    return () => abo.remove();
   }, [mitSensor]);
 
   useEffect(() => {

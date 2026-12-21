@@ -4,7 +4,7 @@
     "slug": "halbwissen",
     "scheme": "halbwissen",
     "version": "0.1.0",
-    "platforms": ["ios", "android"],
+    "platforms": ["ios", "android", "web"],
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -19,6 +19,15 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "single",
+      "bundler": "metro",
+      "name": "HALBWISSEN",
+      "shortName": "HALBWISSEN",
+      "lang": "de",
+      "backgroundColor": "#F5F0E6",
+      "themeColor": "#F5F0E6"
     },
     "plugins": [
       "expo-router",

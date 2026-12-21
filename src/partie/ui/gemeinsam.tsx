@@ -342,6 +342,8 @@ export function Bereit({
   fett,
   knopf,
   onLos,
+  onAbgelaufen,
+  sofort,
   deaktiviert = false,
   testID,
   knopfTestID,
@@ -356,6 +358,10 @@ export function Bereit({
   fett?: string;
   knopf: string;
   onLos: () => void;
+  /** Lobby: wenn die Zeit ohne Tipp abläuft; sonst wie `onLos`. */
+  onAbgelaufen?: () => void;
+  /** `false`: Der Knopf löst erst beim Loslassen aus (nötig für Erlaubnis-Fragen im Browser). */
+  sofort?: boolean;
   deaktiviert?: boolean;
   testID?: string;
   knopfTestID?: string;
@@ -378,7 +384,7 @@ export function Bereit({
               <Timer
                 dauerMs={LOBBY_BEREIT_MS}
                 laeuft={!lobby.pausiert && !deaktiviert}
-                onAbgelaufen={onLos}
+                onAbgelaufen={onAbgelaufen ?? onLos}
                 groesse={kurz ? 48 : 56}
                 gefuellt
                 testID="bereit-timer"
@@ -390,7 +396,13 @@ export function Bereit({
       {oben || text || fett ? (
         <Merkzettel oben={oben} obenTestID={obenTestID} text={text} fett={fett} />
       ) : null}
-      <Knopf titel={knopf} onPress={onLos} deaktiviert={deaktiviert} testID={knopfTestID} />
+      <Knopf
+        titel={knopf}
+        onPress={onLos}
+        sofort={sofort}
+        deaktiviert={deaktiviert}
+        testID={knopfTestID}
+      />
     </View>
   );
 }

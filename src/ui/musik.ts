@@ -5,23 +5,37 @@
  */
 import { type AudioPlayer, createAudioPlayer } from 'expo-audio';
 import { useEffect } from 'react';
+import { Platform } from 'react-native';
 
 import { useEinstellung } from '../einstellungen/store';
 import { bereiteAudioVor } from './klang';
+import { WebSchleife } from './webTon';
 
 /** Leise genug, dass man sich gut unterhalten kann und Klänge darüber hörbar bleiben. */
 export const MUSIK_LAUTSTAERKE = 0.14;
 
-let player: AudioPlayer | null = null;
+const DATEI = require('../../assets/klaenge/musik.wav') as number;
 
-function holePlayer(): AudioPlayer | null {
+/** Was die Musik zum Abspielen braucht: in der App ein expo-audio-Spieler, im Browser Web Audio. */
+type Musikspieler = Pick<AudioPlayer, 'play' | 'pause'>;
+
+let player: Musikspieler | null = null;
+
+function holePlayer(): Musikspieler | null {
   if (player) return player;
+  if (Platform.OS === 'web') {
+    // Im Browser (Web-App): Nur so wirkt die leise Lautstärke auch auf dem iPhone (`webTon.ts`).
+    const schleife = new WebSchleife(DATEI, MUSIK_LAUTSTAERKE);
+    player = { play: () => schleife.spiele(), pause: () => schleife.pausiere() };
+    return player;
+  }
   bereiteAudioVor();
   try {
-    player = createAudioPlayer(require('../../assets/klaenge/musik.wav') as number);
-    player.loop = true;
-    player.volume = MUSIK_LAUTSTAERKE;
-    return player;
+    const p = createAudioPlayer(DATEI);
+    p.loop = true;
+    p.volume = MUSIK_LAUTSTAERKE;
+    player = p;
+    return p;
   } catch {
     return null;
   }

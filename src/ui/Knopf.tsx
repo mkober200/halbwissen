@@ -34,6 +34,8 @@ type Props = {
   /** Wenig Innenabstand, für mehrere Knöpfe nebeneinander. */
   kompakt?: boolean;
   style?: StyleProp<ViewStyle>;
+  /** `false`: erst beim Loslassen auslösen (siehe `Taste`). */
+  sofort?: boolean;
 };
 
 /**
@@ -50,6 +52,7 @@ export function Knopf({
   testID,
   kompakt = false,
   style,
+  sofort,
 }: Props) {
   const { farben, modus } = useTheme();
   const reduziert = useBewegungReduziert();
@@ -97,6 +100,7 @@ export function Knopf({
       accessibilityState={{ disabled: deaktiviert }}
       disabled={deaktiviert}
       onPress={onPress}
+      sofort={sofort}
       onPressIn={() => druck(1)}
       onPressOut={() => druck(0)}
       testID={testID}

@@ -1,5 +1,6 @@
 import * as Haptics from 'expo-haptics';
 import { useCallback } from 'react';
+import { Platform } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 
 import { useEinstellung } from '../einstellungen/store';
@@ -23,6 +24,14 @@ export function useSchriftFaktor(): number {
 export function useFarbsehschwaeche(): boolean {
   return useEinstellung('farbsehschwaeche');
 }
+
+/**
+ * Kann das Gerät vibrieren? In der App immer (ohne Motor passiert einfach nichts). Im Browser
+ * (Web-App) nur, wo es `navigator.vibrate` gibt: Android ja, iPhone nein.
+ */
+export const KANN_VIBRIEREN =
+  Platform.OS !== 'web' ||
+  typeof (globalThis as { navigator?: { vibrate?: unknown } }).navigator?.vibrate === 'function';
 
 /** `auswahl`: das feinste Ticken, z. B. bei jedem Schritt des Einsatz-Reglers. */
 export type HaptikArt = 'tipp' | 'auswahl' | 'erfolg' | 'fehler' | 'warnung';

@@ -1,5 +1,8 @@
+import { Platform } from 'react-native';
+
+import { browserAblage } from '../speicher/ablage';
 import { datenbank } from '../speicher/datenbank';
-import { FluechtigerSpeicher, SqliteSpeicher } from './speicher';
+import { AblageSpeicher, FluechtigerSpeicher, SqliteSpeicher } from './speicher';
 import { ladeEinstellungen } from './store';
 
 /**
@@ -7,6 +10,12 @@ import { ladeEinstellungen } from './store';
  * Datenbank nicht öffnen, läuft die App mit Standardwerten weiter (nur bis zum Beenden).
  */
 export async function ladeGespeicherteEinstellungen(): Promise<void> {
+  // Im Browser (Web-App) liegen die Einstellungen im localStorage.
+  const ablage = Platform.OS === 'web' ? browserAblage() : null;
+  if (ablage) {
+    await ladeEinstellungen(new AblageSpeicher(ablage));
+    return;
+  }
   try {
     await ladeEinstellungen(new SqliteSpeicher(await datenbank()));
   } catch (fehler) {

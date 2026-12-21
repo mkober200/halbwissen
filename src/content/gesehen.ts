@@ -3,6 +3,7 @@
  * Ein Eintrag gilt als gesehen, sobald er in einer Runde angezeigt wurde.
  */
 import type { Gesehen } from './ziehen';
+import { type Ablage, liesAblage, schreibeAblage } from '../speicher/ablage';
 
 export type GesehenSpeicher = {
   lade(): Promise<Gesehen>;
@@ -57,5 +58,28 @@ export class SqliteGesehenSpeicher implements GesehenSpeicher {
         );
       }
     });
+  }
+}
+
+/** Im Browser (Web-App): ID → Zeitpunkt als ein JSON-Objekt in der Ablage. */
+export class AblageGesehenSpeicher implements GesehenSpeicher {
+  constructor(private readonly ablage: Ablage) {}
+
+  lade(): Promise<Gesehen> {
+    const roh = liesAblage(this.ablage, 'gesehen');
+    const werte: Record<string, number> = {};
+    if (typeof roh === 'object' && roh !== null && !Array.isArray(roh)) {
+      for (const [id, zeit] of Object.entries(roh)) {
+        if (typeof zeit === 'number') werte[id] = zeit;
+      }
+    }
+    return Promise.resolve(werte);
+  }
+
+  async merke(ids: readonly string[], zeit: number): Promise<void> {
+    if (ids.length === 0) return;
+    const werte = { ...(await this.lade()) };
+    for (const id of ids) werte[id] = zeit;
+    schreibeAblage(this.ablage, 'gesehen', werte);
   }
 }

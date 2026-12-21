@@ -5,6 +5,7 @@
 import type { NeuerSpieler } from '../engine/typen';
 import { leseAvatar } from '../engine/avatar';
 import { NAME_MAX_ZEICHEN } from '../einstellungen/schema';
+import { type Ablage, liesAblage, schreibeAblage } from '../speicher/ablage';
 
 /** Feste ID für das Profil des Geräte-Besitzers (DECISIONS.md). */
 export const ICH = 'ich';
@@ -112,4 +113,43 @@ export function letzteRunde(liste: readonly Mitspieler[]): Mitspieler[] {
 /** Neue, eindeutige ID für einen Mitspieler. */
 export function neueMitspielerId(jetzt: number, zufall: number): string {
   return `m-${jetzt.toString(36)}-${Math.floor(zufall * 1e6).toString(36)}`;
+}
+
+/** Im Browser (Web-App): die Liste als JSON in der Ablage, höchstens `MITSPIELER_MAX` Einträge. */
+export class AblageMitspielerSpeicher implements MitspielerSpeicher {
+  constructor(private readonly ablage: Ablage) {}
+
+  lade(): Promise<Mitspieler[]> {
+    const roh = liesAblage(this.ablage, 'mitspieler');
+    const liste: Mitspieler[] = [];
+    if (Array.isArray(roh)) {
+      for (const z of roh as unknown[]) {
+        if (typeof z !== 'object' || z === null) continue;
+        const { id, name, avatar, zuletzt } = z as Record<string, unknown>;
+        if (typeof id !== 'string' || typeof name !== 'string' || typeof zuletzt !== 'number') {
+          continue;
+        }
+        liste.push({
+          id,
+          name: name.slice(0, NAME_MAX_ZEICHEN),
+          avatar: leseAvatar(avatar ?? null),
+          zuletzt,
+        });
+      }
+    }
+    return Promise.resolve(sortiert(liste));
+  }
+
+  async merke(spieler: readonly NeuerSpieler[], zeit: number): Promise<void> {
+    const werte = new Map((await this.lade()).map((m) => [m.id, m]));
+    for (const s of spieler) {
+      if (s.id !== ICH) werte.set(s.id, { ...s, zuletzt: zeit });
+    }
+    schreibeAblage(this.ablage, 'mitspieler', sortiert([...werte.values()]));
+  }
+
+  async entferne(id: string): Promise<void> {
+    const liste = (await this.lade()).filter((m) => m.id !== id);
+    schreibeAblage(this.ablage, 'mitspieler', liste);
+  }
 }

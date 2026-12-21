@@ -8,6 +8,7 @@ import type { Verlauf } from '../engine/auswahl';
 import type { PartieZustand } from '../engine/partie';
 import type { Laenge, NeuerSpieler, SpielId } from '../engine/typen';
 import { MINISPIELE } from '../games';
+import { type Ablage, liesAblage, loescheAblage, schreibeAblage } from '../speicher/ablage';
 
 /**
  * Hochzählen, sobald sich der Aufbau des Partie-Zustands so ändert, dass ein alter Stand nicht
@@ -162,5 +163,36 @@ export class SqliteSpielstandSpeicher implements SpielstandSpeicher {
 
   async speichereVerlauf(verlauf: Verlauf): Promise<void> {
     await this.schreibe(VERLAUF, verlauf);
+  }
+}
+
+/** Im Browser (Web-App): dieselben zwei Schlüssel wie in der Tabelle `ablage`. */
+export class AblageSpielstandSpeicher implements SpielstandSpeicher {
+  constructor(
+    private readonly ablage: Ablage,
+    private readonly appStand: string | null,
+  ) {}
+
+  lade(): Promise<Spielstand | null> {
+    return Promise.resolve(pruefeSpielstand(liesAblage(this.ablage, PARTIE), this.appStand));
+  }
+
+  speichere(stand: Spielstand): Promise<void> {
+    schreibeAblage(this.ablage, PARTIE, stand);
+    return Promise.resolve();
+  }
+
+  loesche(): Promise<void> {
+    loescheAblage(this.ablage, PARTIE);
+    return Promise.resolve();
+  }
+
+  ladeVerlauf(): Promise<Verlauf | null> {
+    return Promise.resolve(pruefeVerlauf(liesAblage(this.ablage, VERLAUF)));
+  }
+
+  speichereVerlauf(verlauf: Verlauf): Promise<void> {
+    schreibeAblage(this.ablage, VERLAUF, verlauf);
+    return Promise.resolve();
   }
 }
