@@ -366,6 +366,13 @@ function verfremde(id: SpielId, roh: unknown, laufend = false): unknown {
       geaendert = true;
     }
     if (geaendert) z.mischungen = z.mischungen.map((m: number[]) => [...m].reverse());
+  } else if (id === 'einerMeinung') {
+    // Die Fragen, die noch kommen.
+    for (let i = z.index + 1; i < z.fragen.length; i += 1) {
+      z.fragen[i].frage = `Eine ganz andere Frage Nummer ${i}?`;
+      z.fragen[i].synonyme = [['Anders', 'Verschieden']];
+      geaendert = true;
+    }
   } else return null;
   return geaendert ? z : null;
 }
@@ -378,6 +385,7 @@ const MIT_ERZEUGTEM = (
     'buchstabensalat',
     'umrisseFlaggen',
     'erfundeneWahrheit',
+    'einerMeinung',
   ] as SpielId[]
 ).filter((id) => MIT_LOKAL.includes(id));
 

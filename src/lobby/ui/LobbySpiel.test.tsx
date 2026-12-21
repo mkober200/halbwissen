@@ -10,6 +10,13 @@ import type { Spieler } from '@/engine/typen';
 import { Zufall } from '@/engine/zufall';
 import { chipturm } from '@/games/chipturm/logic';
 import { ChipturmRunde } from '@/games/chipturm/ui/ChipturmRunde';
+import type { Frage } from '@/games/einerMeinung/inhalt';
+import {
+  ansicht as meinungAnsicht,
+  einerMeinung,
+  type EinerMeinungZustand,
+} from '@/games/einerMeinung/logic';
+import { EinerMeinungRunde } from '@/games/einerMeinung/ui/EinerMeinungRunde';
 import type { EmojiRaetsel } from '@/games/emojiRaetsel/inhalt';
 import { emojiRaetsel, type EmojiRaetselZustand } from '@/games/emojiRaetsel/logic';
 import { EmojiRaetselRunde } from '@/games/emojiRaetsel/ui/EmojiRaetselRunde';
@@ -37,7 +44,9 @@ import { wundertuete } from '@/games/wundertuete/logic';
 import { WundertueteRunde } from '@/games/wundertuete/ui/WundertueteRunde';
 import type { RundenProps } from '@/partie/ui/gemeinsam';
 import { LobbyZugKontext } from '@/partie/ui/LobbyZugKontext';
+import { WeiterKontext } from '@/partie/ui/WeiterKontext';
 
+import { EinerMeinungWartet } from './spiele/EinerMeinungWartet';
 import { EmojiWartet } from './spiele/EmojiWartet';
 import { ErfundenWartet } from './spiele/ErfundenWartet';
 import { ExotWartet } from './spiele/ExotWartet';
@@ -757,5 +766,154 @@ describe('Erfundene Wahrheit auf dem eigenen Handy', () => {
     expect(screen.getByTestId('aufloesung')).toBeOnTheScreen();
     expect(screen.getByTestId('ew-erklaerung')).toHaveTextContent(BEGRIFF.erklaerung);
     expect(screen.getAllByText(/hat die wahre gefunden/)).toHaveLength(3);
+  });
+});
+
+describe('Einer Meinung auf dem eigenen Handy (DECISIONS.md „Einer Meinung in der Lobby“)', () => {
+  const TANKE: Frage = {
+    id: 'eim-000001',
+    frage: 'Was kauft man nachts an der Tanke?',
+    synonyme: [
+      ['Zigaretten', 'Kippen', 'Tabak'],
+      ['Bier', 'Pils'],
+    ],
+  };
+  const start = () => einerMeinung.start(START, [TANKE, TANKE, TANKE], new Zufall(1));
+  const tu = (z: EinerMeinungZustand, aktion: Parameters<typeof einerMeinung.reduce>[1]) => {
+    const neu = einerMeinung.reduce(z, aktion, KONTEXT);
+    if (!neu.ok) throw new Error(neu.grund);
+    return neu.wert.zustand;
+  };
+  /** a und c meinen dasselbe (Synonyme), b und d schreiben je etwas Eigenes. */
+  const geschrieben = () => {
+    let z = start();
+    z = tu(z, { typ: 'schreiben', spieler: 'a', text: 'Kippen' });
+    z = tu(z, { typ: 'schreiben', spieler: 'b', text: 'Bier' });
+    z = tu(z, { typ: 'schreiben', spieler: 'c', text: 'Tabak' });
+    return tu(z, { typ: 'schreiben', spieler: 'd', text: 'Radler' });
+  };
+  /** Der Schritt „Zusammenlegen“ so, wie ihn das Handy von `ich` zeigt. */
+  async function zusammenlegen(z: EinerMeinungZustand, ich: string | null, istHost: boolean) {
+    const senden = jest.fn();
+    const fuerAlle = einerMeinung.lokal!(z, null) as EinerMeinungZustand;
+    await render(
+      <LobbyZugKontext.Provider value={{ ich, frist: null, istHost, pausiert: false }}>
+        <WeiterKontext.Provider value={istHost ? null : { wartenAuf: 'Spieler A' }}>
+          <EinerMeinungRunde
+            zustand={fuerAlle}
+            spieler={SPIELER}
+            pausiert={false}
+            senden={senden}
+          />
+        </WeiterKontext.Provider>
+      </LobbyZugKontext.Provider>,
+    );
+    return senden;
+  }
+
+  it('lässt jeden am eigenen Handy schreiben, ohne Weitergabe', async () => {
+    const z = start();
+    const { senden } = await zeige(EinerMeinungRunde, einerMeinung.lokal!(z, 'c'), 'c');
+    expect(screen.queryByTestId('weitergabe')).toBeNull();
+    expect(screen.getByTestId('eim-frage')).toHaveTextContent(TANKE.frage);
+    await fireEvent.changeText(screen.getByTestId('eim-eingabe'), 'Tabak');
+    await fireEvent(screen.getByTestId('eim-abgeben'), 'pressIn');
+    expect(senden).toHaveBeenCalledWith({ typ: 'schreiben', spieler: 'c', text: 'Tabak' });
+  });
+
+  it('schickt „Weiß nichts“ für das eigene Handy', async () => {
+    const z = start();
+    const { senden } = await zeige(EinerMeinungRunde, einerMeinung.lokal!(z, 'b'), 'b');
+    await fireEvent(screen.getByTestId('eim-nichts'), 'pressIn');
+    expect(senden).toHaveBeenCalledWith({ typ: 'zeitAbgelaufen', spieler: 'b' });
+  });
+
+  it('zeigt beim Warten die Frage und die eigene Antwort, nie die der anderen', async () => {
+    let z = start();
+    z = tu(z, { typ: 'schreiben', spieler: 'a', text: 'Kippen' });
+    z = tu(z, { typ: 'zeitAbgelaufen', spieler: 'b' });
+    const wartet = (ich: string, zuschauer = false) =>
+      render(
+        <EinerMeinungWartet
+          ansicht={meinungAnsicht(z)}
+          zustand={zuschauer ? null : einerMeinung.lokal!(z, ich)}
+          ich={ich}
+          spieler={SPIELER}
+        />,
+      );
+    await wartet('a');
+    expect(screen.getByTestId('eim-frage')).toHaveTextContent(TANKE.frage);
+    expect(screen.getByTestId('eim-eigenes')).toHaveTextContent('Deine Antwort: Kippen');
+    await screen.unmount();
+
+    await wartet('b');
+    expect(screen.getByTestId('eim-eigenes')).toHaveTextContent('Du hast nichts geschrieben.');
+    expect(screen.queryByText(/Kippen/)).toBeNull();
+    await screen.unmount();
+
+    // Zuschauer sehen die Frage, aber keine Antwort.
+    await wartet('x', true);
+    expect(screen.getByTestId('eim-wartet')).toBeOnTheScreen();
+    expect(screen.queryByTestId('eim-eigenes')).toBeNull();
+    expect(screen.queryByText(/Kippen/)).toBeNull();
+  });
+
+  it('lässt nur den Host Karten zusammenlegen, zurücksetzen und fertig melden', async () => {
+    let z = geschrieben();
+    expect(z.schritt).toBe('zusammenlegen');
+    const senden = await zusammenlegen(z, 'a', true);
+    expect(screen.getByText(/Die anderen rufen dir zu/)).toBeOnTheScreen();
+    expect(screen.getByTestId('eim-timer')).toBeOnTheScreen();
+    // Karten: Kippen (a, c), Bier (b), Radler (d). Radler gehört zu Bier.
+    await fireEvent(screen.getByTestId('eim-karte-2'), 'pressIn');
+    expect(screen.getByText('Jetzt die Karte antippen, zu der „Radler“ gehört.')).toBeOnTheScreen();
+    await fireEvent(screen.getByTestId('eim-karte-1'), 'pressIn');
+    expect(senden).toHaveBeenLastCalledWith({ typ: 'zusammenlegen', von: 2, nach: 1 });
+    await fireEvent(screen.getByTestId('eim-fertig'), 'pressIn');
+    expect(senden).toHaveBeenLastCalledWith({ typ: 'festlegen' });
+    await screen.unmount();
+
+    z = tu(z, { typ: 'zusammenlegen', von: 2, nach: 1 });
+    const nochmal = await zusammenlegen(z, 'a', true);
+    await fireEvent(screen.getByTestId('eim-zuruecksetzen'), 'pressIn');
+    expect(nochmal).toHaveBeenLastCalledWith({ typ: 'zuruecksetzen' });
+  });
+
+  it('meldet beim Host kein „Zeit abgelaufen“: Die Zeit läuft in der Sitzung des Hosts ab', async () => {
+    const senden = await zusammenlegen(geschrieben(), 'a', true);
+    await vor(20_000);
+    expect(senden).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['Mitspieler', 'b'],
+    ['Zuschauer', null],
+  ])('zeigt %s die Karten nur zum Mitlesen', async (_wer, ich) => {
+    const senden = await zusammenlegen(geschrieben(), ich, false);
+    expect(screen.getByTestId('eim-zusammenlegen')).toBeOnTheScreen();
+    expect(
+      screen.getByText('Spieler A legt zusammen. Ruft, was dasselbe meint!'),
+    ).toBeOnTheScreen();
+    expect(screen.getByTestId('eim-karte-0')).toHaveTextContent(/Kippen/);
+    expect(screen.getByTestId('eim-karte-2')).toHaveTextContent(/Radler/);
+    expect(screen.getByTestId('eim-timer')).toBeOnTheScreen();
+    await fireEvent(screen.getByTestId('eim-karte-2'), 'pressIn');
+    await fireEvent(screen.getByTestId('eim-karte-1'), 'pressIn');
+    await fireEvent.press(screen.getByTestId('eim-karte-1'));
+    expect(senden).not.toHaveBeenCalled();
+    expect(screen.queryByTestId('eim-fertig')).toBeNull();
+    expect(screen.queryByTestId('eim-zuruecksetzen')).toBeNull();
+    await vor(20_000);
+    expect(senden).not.toHaveBeenCalled();
+  });
+
+  it('zeigt nach dem Zusammenlegen allen die Gruppen und die Chips', async () => {
+    let z = tu(geschrieben(), { typ: 'zusammenlegen', von: 2, nach: 1 });
+    z = tu(z, { typ: 'weiter' });
+    expect(z.schritt).toBe('aufloesung');
+    await zeige(EinerMeinungRunde, einerMeinung.lokal!(z, null), 'b');
+    await vor(2_000);
+    expect(screen.getByTestId('aufloesung')).toBeOnTheScreen();
+    expect(screen.getAllByText(/mit 1 anderen/)).toHaveLength(4);
   });
 });

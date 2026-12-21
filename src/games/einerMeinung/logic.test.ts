@@ -233,4 +233,75 @@ describe('Einer Meinung (SPEC 6.13)', () => {
     expect(JSON.stringify(lokal)).not.toContain('Kaugummi');
     expect(lokal.fragen[1]?.frage).toBe(tanke.frage);
   });
+
+  describe('in der Lobby (DECISIONS.md „Einer Meinung in der Lobby“)', () => {
+    const lobby = () =>
+      einerMeinung.start({ spieler: leute, modus: 'lobby' }, [tanke, zoo, tanke], new Zufall(1));
+    const geschrieben = () => alle(lobby(), ['Kippen', 'Bier', 'Tabak', 'Chips', null]).zustand;
+
+    it('lässt alle gleichzeitig schreiben, jeder mit eigener Frist', () => {
+      let z = lobby();
+      for (const id of ids) {
+        expect(einerMeinung.zug!(z, id)).toEqual({
+          name: 'schreiben-0',
+          timerMs: EINER_MEINUNG.schreibenMs,
+        });
+      }
+      // Noch kein Countdown für alle: Der beginnt erst mit dem Zusammenlegen.
+      expect(einerMeinung.ablauf!(z)).toBeNull();
+      z = tu(z, { typ: 'schreiben', spieler: 's3', text: 'Bier' }).zustand;
+      expect(einerMeinung.zug!(z, 's3')).toBeNull();
+      expect(ansicht(z).offen).toEqual(['s1', 's2', 's4', 's5']);
+    });
+
+    it('zeigt beim Zusammenlegen einen Countdown für alle, niemand hat einen eigenen Zug', () => {
+      const z = geschrieben();
+      expect(z.schritt).toBe('zusammenlegen');
+      expect(einerMeinung.ablauf!(z)).toEqual({
+        name: 'zusammenlegen-0',
+        timerMs: EINER_MEINUNG.zusammenlegenMs,
+      });
+      for (const id of ids) expect(einerMeinung.zug!(z, id)).toBeNull();
+      expect(ansicht(z).offen).toEqual([]);
+      // Für alle sichtbar: die Karten, wie die App sie zusammengefasst hat.
+      const fuerAlle = einerMeinung.lokal!(z, null) as EinerMeinungZustand;
+      expect(fuerAlle.gruppen.map((g) => g.anzeige)).toEqual(['Kippen', 'Bier', 'Chips']);
+    });
+
+    it('löst auf, wenn der Countdown des Hosts um ist („weiter“)', () => {
+      const z = tu(geschrieben(), { typ: 'zusammenlegen', von: 2, nach: 1 }).zustand;
+      const r = tu(z, { typ: 'weiter' });
+      expect(r.zustand.schritt).toBe('aufloesung');
+      // Kippen/Tabak (s1, s3) und Bier mit Chips (s2, s4): je +30.
+      expect(r.chips).toEqual({ s1: 30, s3: 30, s2: 30, s4: 30 });
+      expect(einerMeinung.ablauf!(r.zustand)).toBeNull();
+      // Von der Auflösung führt „weiter“ wie immer zur nächsten Frage.
+      expect(tu(r.zustand, { typ: 'weiter' }).zustand).toMatchObject({
+        schritt: 'schreiben',
+        index: 1,
+      });
+    });
+
+    it('lässt kein Handy das Zusammenlegen mit „Zeit abgelaufen“ beenden', () => {
+      const z = geschrieben();
+      expect(versuch(z, { typ: 'zeitAbgelaufen', spieler: 's2' })).toEqual({
+        ok: false,
+        grund: 'falscher-schritt',
+      });
+    });
+
+    it('beginnt bei jeder Frage einen neuen Countdown', () => {
+      let z = tu(tu(geschrieben(), { typ: 'festlegen' }).zustand, { typ: 'weiter' }).zustand;
+      z = alle(z, ['Affe', 'Löwe', 'Panda', 'Affe', 'Löwe']).zustand;
+      expect(einerMeinung.ablauf!(z)?.name).toBe('zusammenlegen-1');
+    });
+  });
+
+  it('am einen Handy gibt es keinen Countdown beim Host, und „weiter“ löst dort nicht auf', () => {
+    const z = alle(neu(), ['Kippen', 'Bier', 'Tabak', 'Chips', null]).zustand;
+    expect(z.schritt).toBe('zusammenlegen');
+    expect(einerMeinung.ablauf!(z)).toBeNull();
+    expect(versuch(z, { typ: 'weiter' })).toEqual({ ok: false, grund: 'falscher-schritt' });
+    expect(tu(z, { typ: 'zeitAbgelaufen', spieler: 's1' }).zustand.schritt).toBe('aufloesung');
+  });
 });

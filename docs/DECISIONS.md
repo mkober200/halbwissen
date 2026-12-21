@@ -1851,3 +1851,15 @@ Format pro Eintrag:
     - 1. Frage lesen. 2. Geheim eine kurze Antwort schreiben (20 Sekunden). Das Handy geht verdeckt reihum. 3. Gleiche Antworten werden gezählt. Was dasselbe meint, legt ihr zusammen.
     - Chips: +30 pro Spieler mit derselben Antwort, höchstens 300 pro Runde.
 - **Begründung:** Letztes der fehlenden Spiele aus SPEC 6, gebaut wie vom Nutzer gewünscht („die anderen Spiele erstellen, die noch fehlen“, 20.12.2026). Antippen statt Ziehen und die Kürzung am einen Handy folgen seinen Wünschen nach einfacher Bedienung und kürzeren Spielen.
+
+## 2026-12-21 · Einer Meinung in der Lobby
+
+- **Betrifft:** SPEC 6.13 „Einer Meinung“, ergänzt „Einer Meinung: Ablauf und Sonderfälle“ und „Lobby: alle Spiele auf dem eigenen Handy“
+- **Entscheidung:** Einer Meinung wird auch in der Lobby ausgelost (damit 22 Spiele, alle Spiele der App).
+  - **Schreiben:** Alle schreiben gleichzeitig am eigenen Handy (20 s), die Tastatur geht sofort auf. Wer fertig ist, sieht die Frage, seine eigene Antwort und wer noch schreibt.
+  - **Zusammenlegen (15 s):** Alle sehen dieselben Karten mit einer Uhr. Nur der Host kann Karten antippen, „Zurücksetzen“ und „Fertig“ drücken. Auf allen anderen Handys steht „… legt zusammen. Ruft, was dasselbe meint!“. Nach 15 s wird von selbst aufgelöst; die Zeit läuft beim Host ab.
+  - **Geheim:** Fremde Antworten bleiben beim Host, bis alle geschrieben haben. Spätere Fragen verlassen den Host nicht.
+  - **Schutz:** In der Lobby kann kein anderes Handy das Zusammenlegen beenden oder Karten verschieben; solche Eingaben lehnt der Host ab.
+  - **Fragen und Chips:** unverändert, 3 Fragen, +30 pro Spieler mit derselben Antwort, höchstens 300 pro Runde.
+  - **Spielkarte in der Lobby:** Schritt 3 heißt dort „Gleiche Antworten werden gezählt. Was dasselbe meint, legt der Host zusammen: Ruft es ihm zu.“
+- **Begründung:** Der Nutzer will alle neuen Spiele sofort in der Lobby (20.12.2026). Der Host führt schon durch die Partie, darum legt er auch zusammen; würden alle gleichzeitig tippen, kämen sich die Handys in die Quere.

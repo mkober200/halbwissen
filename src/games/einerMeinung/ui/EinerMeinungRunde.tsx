@@ -16,6 +16,7 @@ import {
   Zeilen,
 } from '@/partie/ui/gemeinsam';
 import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
+import { useWartenAuf } from '@/partie/ui/WeiterKontext';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { useBandFarbe } from '@/ui/Kopfband';
 import { Knopf } from '@/ui/Knopf';
@@ -174,6 +175,9 @@ function namen(gruppe: Gruppe, spieler: Props['spieler']): string {
 /**
  * Karten zusammenlegen (SPEC 6.13 Schritt 3): erst eine Karte antippen, dann die, zu der sie
  * gehört. Die Runde sagt laut, was dasselbe ist; wer das Handy hält, tippt.
+ *
+ * Lobby (DECISIONS.md „Einer Meinung in der Lobby“): Alle sehen die Karten, nur der Host tippt.
+ * Die Zeit läuft beim Host ab.
  */
 function Zusammenlegen(props: Props) {
   const { zustand: z, spieler, pausiert, senden } = props;
@@ -183,6 +187,9 @@ function Zusammenlegen(props: Props) {
   const offen = ansicht(z);
   const schritt = einerMeinung.schritt(z);
   const lobby = useLobbyZug();
+  const host = useWartenAuf();
+  // Im Ein-Handy-Modus tippt, wer das Handy hält; in der Lobby nur der Host.
+  const darf = !lobby || lobby.istHost;
   const [gewaehlt, setGewaehlt] = useState<number | null>(null);
   const tippe = (i: number) => {
     if (gewaehlt === null) setGewaehlt(i);
@@ -192,33 +199,32 @@ function Zusammenlegen(props: Props) {
       setGewaehlt(null);
     }
   };
-  const uhr = lobby?.frist ? (
-    <Timer
-      key={lobby.frist.name}
-      dauerMs={lobby.frist.dauerMs}
-      laeuft={lobby.frist.endet !== null}
-      groesse={56}
-      gefuellt
-      testID="eim-timer"
-    />
-  ) : !lobby && schritt.timerMs !== null ? (
-    <Timer
-      key={schritt.name}
-      dauerMs={schritt.timerMs}
-      laeuft={!pausiert}
-      onAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: z.teilnehmer[0] ?? '' })}
-      groesse={56}
-      gefuellt
-      testID="eim-timer"
-    />
-  ) : null;
+  // Lobby: Die Uhr zeigt nur an. Ist die Zeit um, löst der Host von selbst auf.
+  const uhr =
+    schritt.timerMs !== null ? (
+      <Timer
+        key={schritt.name}
+        dauerMs={schritt.timerMs}
+        laeuft={!pausiert}
+        onAbgelaufen={
+          lobby
+            ? undefined
+            : () => senden({ typ: 'zeitAbgelaufen', spieler: z.teilnehmer[0] ?? '' })
+        }
+        groesse={56}
+        gefuellt
+        testID="eim-timer"
+      />
+    ) : null;
   return (
     <View style={styles.block} testID="eim-zusammenlegen">
       <FrageKopf {...props} oben={t('einerMeinung.zusammenlegenOben')} luft rechts={uhr} />
       <Schrift art="klein" gedaempft mittig>
-        {gewaehlt === null
-          ? t('einerMeinung.zusammenlegenHinweis')
-          : t('einerMeinung.zusammenlegenZiel', { antwort: offen.karten[gewaehlt]?.anzeige })}
+        {!darf
+          ? t('einerMeinung.lobbyHostLegt', { name: host ?? '' })
+          : gewaehlt !== null
+            ? t('einerMeinung.zusammenlegenZiel', { antwort: offen.karten[gewaehlt]?.anzeige })
+            : t(lobby ? 'einerMeinung.lobbyHinweis' : 'einerMeinung.zusammenlegenHinweis')}
       </Schrift>
       <View style={styles.karten}>
         {offen.karten.map((g, i) => {
@@ -226,13 +232,13 @@ function Zusammenlegen(props: Props) {
           return (
             <Taste
               key={`${g.anzeige}-${g.spieler.join('-')}`}
-              accessibilityRole="button"
-              accessibilityState={{ selected: aktiv, disabled: pausiert }}
+              accessibilityRole={darf ? 'button' : 'text'}
+              accessibilityState={darf ? { selected: aktiv, disabled: pausiert } : undefined}
               accessibilityLabel={t('einerMeinung.karteA11y', {
                 antwort: g.anzeige,
                 anzahl: g.spieler.length,
               })}
-              disabled={pausiert}
+              disabled={pausiert || !darf}
               onPress={() => tippe(i)}
               testID={`eim-karte-${i}`}
               style={({ pressed }) => [
@@ -263,30 +269,32 @@ function Zusammenlegen(props: Props) {
           );
         })}
       </View>
-      <View style={styles.knoepfe}>
-        {offen.veraendert ? (
+      {darf ? (
+        <View style={styles.knoepfe}>
+          {offen.veraendert ? (
+            <View style={styles.flex}>
+              <Knopf
+                titel={t('einerMeinung.zuruecksetzen')}
+                art="zweit"
+                deaktiviert={pausiert}
+                onPress={() => {
+                  setGewaehlt(null);
+                  senden({ typ: 'zuruecksetzen' });
+                }}
+                testID="eim-zuruecksetzen"
+              />
+            </View>
+          ) : null}
           <View style={styles.flex}>
             <Knopf
-              titel={t('einerMeinung.zuruecksetzen')}
-              art="zweit"
+              titel={t('einerMeinung.fertig')}
               deaktiviert={pausiert}
-              onPress={() => {
-                setGewaehlt(null);
-                senden({ typ: 'zuruecksetzen' });
-              }}
-              testID="eim-zuruecksetzen"
+              onPress={() => senden({ typ: 'festlegen' })}
+              testID="eim-fertig"
             />
           </View>
-        ) : null}
-        <View style={styles.flex}>
-          <Knopf
-            titel={t('einerMeinung.fertig')}
-            deaktiviert={pausiert}
-            onPress={() => senden({ typ: 'festlegen' })}
-            testID="eim-fertig"
-          />
         </View>
-      </View>
+      ) : null}
     </View>
   );
 }

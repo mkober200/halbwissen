@@ -286,7 +286,11 @@ export const einerMeinung: Minispiel<EinerMeinungZustand, EinerMeinungAktion, Fr
         if (z.schritt !== 'zusammenlegen') return fehler('falscher-schritt');
         return erfolg(aufloesen(z));
       case 'zeitAbgelaufen': {
-        if (z.schritt === 'zusammenlegen') return erfolg(aufloesen(z));
+        if (z.schritt === 'zusammenlegen') {
+          // Lobby: Diese Zeit läuft nur beim Host ab (`ablauf`), er schickt dann „weiter“. Sonst
+          // könnte jedes Handy das Zusammenlegen vorzeitig beenden.
+          return z.modus === 'lobby' ? fehler('falscher-schritt') : erfolg(aufloesen(z));
+        }
         if (z.schritt !== 'schreiben') return fehler('falscher-schritt');
         if (!z.teilnehmer.includes(aktion.spieler) || aktion.spieler in z.eingaben) {
           return fehler('nicht-offen');
@@ -294,6 +298,8 @@ export const einerMeinung: Minispiel<EinerMeinungZustand, EinerMeinungAktion, Fr
         return erfolg(nachEingabe({ ...z, eingaben: { ...z.eingaben, [aktion.spieler]: null } }));
       }
       case 'weiter':
+        // Lobby: Der Countdown des Hosts beim Zusammenlegen ist um (`ablauf`).
+        if (z.schritt === 'zusammenlegen' && z.modus === 'lobby') return erfolg(aufloesen(z));
         if (z.schritt !== 'aufloesung') return fehler('falscher-schritt');
         return erfolg({ zustand: naechsteFrage(z) });
       default:
@@ -354,6 +360,15 @@ export const einerMeinung: Minispiel<EinerMeinungZustand, EinerMeinungAktion, Fr
     return null;
   },
 
+  /**
+   * Lobby: Das Zusammenlegen dauert für alle gleich lang. Die Zeit läuft beim Host ab, danach
+   * wird von selbst aufgelöst (DECISIONS.md „Einer Meinung in der Lobby“).
+   */
+  ablauf(z) {
+    if (z.modus !== 'lobby' || z.schritt !== 'zusammenlegen') return null;
+    return { name: `zusammenlegen-${z.index}`, timerMs: EINER_MEINUNG.zusammenlegenMs };
+  },
+
   /** Lobby: Fremde Eingaben bleiben beim Host, bis alle geschrieben haben. */
   lokal(z, spieler) {
     return {
@@ -372,9 +387,11 @@ export const einerMeinung: Minispiel<EinerMeinungZustand, EinerMeinungAktion, Fr
         return { typ: 'zusammenlegen', von, nach };
       }
       if (zufall.zahl() < 0.1) return { typ: 'zuruecksetzen' };
-      return zufall.zahl() < 0.2
-        ? { typ: 'zeitAbgelaufen', spieler: z.teilnehmer[0] ?? '' }
-        : { typ: 'festlegen' };
+      if (zufall.zahl() >= 0.2) return { typ: 'festlegen' };
+      // Zeit um: In der Lobby meldet das der Host mit „weiter“.
+      return z.modus === 'lobby'
+        ? { typ: 'weiter' }
+        : { typ: 'zeitAbgelaufen', spieler: z.teilnehmer[0] ?? '' };
     }
     const spieler = offeneSpieler(z.teilnehmer, z.eingaben)[0];
     if (z.schritt !== 'schreiben' || !spieler) return { typ: 'weiter' };
