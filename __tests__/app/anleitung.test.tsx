@@ -11,7 +11,7 @@ describe('Anleitung', () => {
     await render(<Anleitung />);
     for (const titel of [
       "Worum geht's?",
-      '22 Minispiele in vier Säulen',
+      '26 Minispiele in vier Säulen',
       'So spielt ihr',
       'Ablauf einer Partie',
       'Chips und Einsätze',
@@ -22,7 +22,7 @@ describe('Anleitung', () => {
     ]) {
       expect(screen.getByRole('header', { name: titel })).toBeOnTheScreen();
     }
-    expect(screen.getByText('Bluff · 3 Spiele')).toBeOnTheScreen();
+    expect(screen.getByText('Bluff · 4 Spiele')).toBeOnTheScreen();
     expect(screen.queryByText(/anleitung\./)).toBeNull();
   });
 

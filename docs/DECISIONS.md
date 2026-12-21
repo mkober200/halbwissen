@@ -2052,3 +2052,21 @@ Format pro Eintrag:
     - 1. Ein Thema erscheint, zum Beispiel Automarken. Reihum bietet jeder, wie viele Antworten er in 90 Sekunden eintippt, oder steigt aus. 2. Die anderen wetten, ob der Höchstbietende es schafft. 3. Er tippt los. Kennt die App eine Antwort nicht, entscheidet ihr: Zählt das?
     - Chips: Geschafft: +20 pro gebotener Antwort, höchstens +200. Verfehlt: −10 pro gebotener Antwort. Wetten: doppelt oder nichts.
 - **Begründung:** Wunsch des Nutzers am 21.12.2026 („mach 90 Sekunden“), weil das Eintippen am Handy Zeit kostet.
+
+## 2026-12-21 · Der Topf: Ablauf und Sonderfälle
+
+- **Betrifft:** Neues Spiel (Säule Soziales), nicht in SPEC 6; Konzept aus dem Dokument „HALBWISSEN – neue Spielkonzepte“
+- **Entscheidung:**
+  - Jeder zahlt verdeckt 0 bis 300 Chips in einen gemeinsamen Topf, per Regler wie beim Wetten: Zehnerschritte, vorgewählt 50, höchstens so viel, wie man gerade hat (30 Sekunden). Am einen Handy geht das Handy verdeckt reihum; in der Lobby zahlen alle gleichzeitig am eigenen Handy ein. Wer die Zeit verstreichen lässt, gibt nichts.
+  - Der Topf wird verdoppelt und gleich an alle verteilt, auch an die, die nichts gegeben haben. Geht es nicht auf, wird jeder Anteil auf die nächste Zehnerzahl aufgerundet (Beispiel: 3 Spieler, 100 im Topf, verdoppelt 200, jeder bekommt 70).
+  - Nach jeder Runde zeigt die App nur die Summe, den verdoppelten Topf und den Anteil pro Kopf. Dann wird kurz geredet. 3 Runden.
+  - Erst nach der dritten Runde zeigt die App, wer in jeder Runde wie viel gegeben hat, und bucht die Chips: alle Anteile minus alles Gegebene. Darum zählt beim Einzahlen schon mit, was man in den Runden davor bekommen und gegeben hat.
+  - Keine Höchstgrenze von 300 pro Auftritt: Alle haben dieselbe Chance auf den Topf, darum darf es mehr werden (Wunsch des Nutzers). Man kann auch verlieren, wenn man viel gibt und die anderen wenig.
+  - Keine Wette vorab: Was man einzahlt, ist schon der Einsatz.
+  - Spielerwechsel: Wer während einer Runde geht, fällt aus dieser Runde; die Übrigen teilen den Topf.
+  - Spielkarte „Der Topf“:
+    - Prinzip: Gebt in den Topf, und er verdoppelt sich für alle.
+    - 1. Jeder zahlt verdeckt 0 bis 300 Chips in einen gemeinsamen Topf. 2. Der Topf wird verdoppelt und gleich an alle verteilt, auch an die, die nichts gegeben haben. Ihr seht nur die Summe. 3. Drei Runden. Erst am Ende zeigt die App, wer wie viel gegeben hat.
+    - Chips: Dein Anteil aus allen drei Töpfen minus das, was du gegeben hast. Geht der Anteil nicht auf, wird er auf die nächste Zehnerzahl aufgerundet.
+  - Die Anleitung nennt jetzt alle 26 Minispiele in ihren Säulen (Wissen 9, Bluff 4, Soziales 5, Skill 8); zu dritt bleiben 22 Spiele. Ein Test prüft, dass das mit neuen Spielen stimmt.
+- **Begründung:** Vom Nutzer am 21.12.2026 ausgewählt und mit „Ja, so bauen“ freigegeben. Seine Änderung vom selben Tag: Regler bis 300 wie beim Wetten statt 0/40/80, Topf ×2 statt ×1,5, aufrunden, „weil es ja alle die selben Chancen auf Chips haben“. Er wollte den Topf ausdrücklich nicht abschwächen.

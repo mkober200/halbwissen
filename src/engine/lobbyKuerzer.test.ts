@@ -132,6 +132,7 @@ describe('Mindestzahl an Spielern pro Spiel', () => {
       expect([id, text.includes(de.spiele[id as 'exot'].name)]).toEqual([id, true]);
     }
     expect(text).toContain('erst ab 4 Spielern');
-    expect(text).toContain('Zu dritt bleiben 18 Spiele');
+    const zuDritt = SPIEL_IDS.filter((id) => MINISPIELE[id].minSpieler <= 3).length;
+    expect(text).toContain(`Zu dritt bleiben ${zuDritt} Spiele`);
   });
 });

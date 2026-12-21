@@ -426,3 +426,19 @@ export const HALBE_HALBE = {
   /** Bonus höchstens pro Auftritt (wie alle Spiele). */
   maxProAuftritt: 300,
 } as const;
+
+/** Der Topf (DECISIONS.md „Der Topf: Ablauf und Sonderfälle“). */
+export const DER_TOPF = {
+  /** Runden pro Auftritt. */
+  runden: 3,
+  /** Der Topf wird so oft vervielfacht, dann gleich verteilt. */
+  faktor: 2,
+  /** Einzahlen per Regler wie beim Wetten: 0 bis 300 in Zehnerschritten, vorgewählt 50. */
+  max: WETT_MAX,
+  schritt: WETT_SCHRITT,
+  vorwahl: WETT_VORWAHL,
+  /** Geht der Anteil nicht auf, wird er auf die nächste Zehnerzahl aufgerundet. */
+  aufrunden: 10,
+  /** Geheim einzahlen. */
+  einzahlenMs: 30_000,
+} as const;

@@ -237,6 +237,9 @@ async function schritt(): Promise<void> {
       if (name?.startsWith('verhandeln-')) return druecke('hh-verhandelt');
       if (name?.startsWith('fordern-')) return druecke('hh-fordern');
       return druecke('partie-weiter');
+    case 'derTopf':
+      if (name?.startsWith('einzahlen-')) return druecke('topf-geben');
+      return druecke('partie-weiter');
     case 'exot':
       if (name?.startsWith('schreiben-')) return druecke('ex-nichts');
       if (name?.startsWith('pruefen-')) return druecke('ex-zaehlt');
@@ -463,6 +466,7 @@ describe('Partie im Ein-Handy-Modus', () => {
       'fuenfHinweise',
       'ichTrauMirDasZu',
       'halbeHalbe',
+      'derTopf',
       'finale',
     ]);
     expect(gespielt.size).toBe(15);

@@ -69,6 +69,7 @@ const ABSCHNITTE = {
   fuenfHinweise: '',
   ichTrauMirDasZu: '',
   halbeHalbe: '',
+  derTopf: '',
   finale: '## 7. Finale: Alles auf eine Karte',
 } as const;
 

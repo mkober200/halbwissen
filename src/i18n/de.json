@@ -12,7 +12,7 @@
     "hinweis": "Tippen überspringt das Intro."
   },
   "start": {
-    "saeulenTitel": "22 Minispiele in vier Säulen",
+    "saeulenTitel": "26 Minispiele in vier Säulen",
     "saeuleLabel": "Säule {{name}}",
     "einstellungen": "Einstellungen",
     "spielStarten": "Spiel starten",
@@ -430,6 +430,17 @@
       "lobby": {
         "schritt2": "Alle verhandeln 45 Sekunden laut. Dann fordert jeder auf seinem Handy, wie viel er aus dem Topf will."
       }
+    },
+    "derTopf": {
+      "name": "Der Topf",
+      "prinzip": "Gebt in den Topf, und er verdoppelt sich für alle.",
+      "schritt1": "Jeder zahlt verdeckt 0 bis 300 Chips in einen gemeinsamen Topf.",
+      "schritt2": "Der Topf wird verdoppelt und gleich an alle verteilt, auch an die, die nichts gegeben haben. Ihr seht nur die Summe.",
+      "schritt3": "Drei Runden. Erst am Ende zeigt die App, wer wie viel gegeben hat.",
+      "chips": "Dein Anteil aus allen drei Töpfen minus das, was du gegeben hast. Geht der Anteil nicht auf, wird er auf die nächste Zehnerzahl aufgerundet.",
+      "lobby": {
+        "schritt1": "Jeder zahlt auf seinem Handy verdeckt 0 bis 300 Chips in einen gemeinsamen Topf."
+      }
     }
   },
   "avatar": {
@@ -538,19 +549,19 @@
       "p2": "Wer wenig weiß, kann trotzdem gewinnen. Am Ende gewinnt, wer die meisten Chips hat."
     },
     "saeulen": {
-      "titel": "22 Minispiele in vier Säulen",
-      "wissen": "Wissen & Wetten · 7 Spiele",
-      "wissenSpiele": "Schätz & Wette, Zeitstrahl, Höher oder tiefer, Top-10-Liste, Exot, Fachgebiet, Umrisse & Flaggen",
-      "bluff": "Bluff · 3 Spiele",
-      "bluffSpiele": "Erfundene Wahrheit, Wundertüte, Glaubst du mir?",
-      "soziales": "Soziales · 4 Spiele",
-      "sozialesSpiele": "Wer von uns …?, Kennst du mich?, Einer Meinung, Hand aufs Herz",
+      "titel": "26 Minispiele in vier Säulen",
+      "wissen": "Wissen & Wetten · 9 Spiele",
+      "wissenSpiele": "Schätz & Wette, Zeitstrahl, Höher oder tiefer, Top-10-Liste, Exot, Fachgebiet, Umrisse & Flaggen, Fünf Hinweise, Ich trau mir das zu",
+      "bluff": "Bluff · 4 Spiele",
+      "bluffSpiele": "Erfundene Wahrheit, Wundertüte, Glaubst du mir?, Halbe-halbe",
+      "soziales": "Soziales · 5 Spiele",
+      "sozialesSpiele": "Wer von uns …?, Kennst du mich?, Einer Meinung, Hand aufs Herz, Der Topf",
       "skill": "Skill · 8 Spiele",
       "skillSpiele": "Reaktion, Innere Uhr, Emoji-Rätsel, Summen, Ruhige Hand, Chipturm, Merk dir das, Buchstabensalat"
     },
     "modi": {
       "titel": "So spielt ihr",
-      "p1": "Ihr seid 3 bis 12 Spieler und sitzt alle im selben Raum. Vier Spiele kommen erst ab 4 Spielern, weil sie zu dritt wenig Sinn ergeben: „Wer von uns …?“, „Hand aufs Herz“, Exot und Einer Meinung. Zu dritt bleiben 18 Spiele, das reicht auch für eine lange Partie.",
+      "p1": "Ihr seid 3 bis 12 Spieler und sitzt alle im selben Raum. Vier Spiele kommen erst ab 4 Spielern, weil sie zu dritt wenig Sinn ergeben: „Wer von uns …?“, „Hand aufs Herz“, Exot und Einer Meinung. Zu dritt bleiben 22 Spiele, das reicht auch für eine lange Partie.",
       "p2": "Ein Handy: Es wird herumgereicht oder liegt in der Mitte. Geheimes siehst du erst, wenn du das Handy gedrückt hältst. Kein Internet nötig.",
       "p3": "Lobby: Jeder spielt am eigenen Handy. Ihr tretet mit Code, QR-Code oder Link bei. Bis zu 100 Leute können zuschauen."
     },
@@ -716,6 +727,8 @@
         "gebotVerfehlt_one": "Gebot von 1 verfehlt",
         "gebotVerfehlt_other": "Gebot von {{count}} verfehlt",
         "forderung": "Forderung bekommen",
+        "anteil": "Anteil aus den Töpfen",
+        "eingezahlt": "In den Topf gegeben",
         "hoechstens": "Mehr als {{anzahl}} gibt es hier nicht",
         "finaleGewonnen": "Finale-Einsatz gewonnen",
         "finaleVerloren": "Finale-Einsatz verloren"
@@ -1513,5 +1526,23 @@
     "passt": "Gefordert {{summe}} von {{topf}}: passt!",
     "geplatzt": "Gefordert {{summe}} von {{topf}}: zu viel, alle gehen leer aus",
     "zeile": "forderte {{betrag}}"
+  },
+  "derTopf": {
+    "oben": "Runde {{nummer}} von {{anzahl}}",
+    "wieViel": "Wie viel gibst du in den Topf?",
+    "regel": "Der Topf wird verdoppelt und an alle gleich verteilt, auch an die, die nichts geben.",
+    "einzahlen": "Einzahlen",
+    "geben": "{{betrag}} einzahlen",
+    "nichts": "Nichts geben",
+    "warten": "Die anderen zahlen noch ein",
+    "imTopf": "{{betrag}} im Topf",
+    "eingezahlt": "Alle zusammen gegeben",
+    "verdoppelt": "Verdoppelt",
+    "jeder": "Für jeden von {{anzahl}}",
+    "jederBekommt": "Jeder bekommt {{betrag}}",
+    "reden": "Wer hat wenig gegeben? Redet kurz drüber. Wer wie viel gab, zeigt die App erst am Ende.",
+    "gleichAufloesung": "Gleich zeigt die App, wer wie viel gegeben hat.",
+    "zusammen": "Drei Runden zusammen",
+    "zeile": "gab {{betraege}}"
   }
 }

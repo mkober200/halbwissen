@@ -64,6 +64,10 @@ export type PostenArt =
   | 'gebotVerfehlt'
   /** Halbe-halbe: die eigene Forderung bekommen. */
   | 'forderung'
+  /** Der Topf: Anteil aus allen Runden zusammen. */
+  | 'anteil'
+  /** Der Topf: selbst eingezahlt, alle Runden zusammen. */
+  | 'eingezahlt'
   /** Finale: freier Einsatz gewonnen oder verloren (`betrag` positiv oder negativ). */
   | 'finale';
 

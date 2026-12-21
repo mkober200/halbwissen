@@ -159,6 +159,9 @@ const { HandFistIcon } = require('phosphor-react-native/src/icons/HandFist') as 
 const { ScalesIcon } = require('phosphor-react-native/src/icons/Scales') as {
   ScalesIcon: Icon;
 };
+const { CookingPotIcon } = require('phosphor-react-native/src/icons/CookingPot') as {
+  CookingPotIcon: Icon;
+};
 const { PenNibIcon } = require('phosphor-react-native/src/icons/PenNib') as {
   PenNibIcon: Icon;
 };
@@ -218,6 +221,7 @@ export const spielSymbol: Record<SpielId | 'finale', Icon> = {
   fuenfHinweise: MagnifyingGlassIcon,
   ichTrauMirDasZu: HandFistIcon,
   halbeHalbe: ScalesIcon,
+  derTopf: CookingPotIcon,
   finale: CrownIcon,
 };
 
