@@ -3,6 +3,7 @@
  * schickt allen die öffentliche Sicht und jedem Spieler dazu nur seine private. Der volle
  * Zustand verlässt das Host-Handy nie (außer als Snapshot für den Host-Wechsel).
  */
+import { mitTempo } from './timer';
 import { halbierteZeit, type JokerKarte, jokerTimer, type JokerTyp, nochZiehen } from './joker';
 import type { Ablauf, Zug } from './minispiel';
 import {
@@ -89,7 +90,10 @@ export function zugVon(z: PartieZustand, spieler: SpielerId): Zug | null {
   if (z.phase === 'stechen' && z.stechen) {
     const schritt = stechenSchritt(z.stechen);
     if (!schritt.offen.includes(spieler)) return null;
-    return { name: `stechen-${z.stechen.index}`, timerMs: schritt.timerMs };
+    return {
+      name: `stechen-${z.stechen.index}`,
+      timerMs: schritt.timerMs === null ? null : mitTempo(schritt.timerMs, z.tempo),
+    };
   }
   if (z.phase !== 'spiel' || !z.runde) return null;
   const logik = rundenlogik(z.runde.id);
@@ -97,11 +101,14 @@ export function zugVon(z: PartieZustand, spieler: SpielerId): Zug | null {
   if (!schritt.offen.includes(spieler)) return null;
   const zug: Zug | null = logik.zug
     ? logik.zug(z.runde.zustand, spieler)
-    : { name: schritt.name, timerMs: schritt.timerMs };
+    : { name: schritt.name, timerMs: schritt.timerMs, festeZeit: schritt.festeZeit };
   if (!zug) return null;
+  // Hausregel „Tempo“ zuerst, dann „Zeit halbieren“ (SPEC 4.8, 8).
+  const mitHausregel =
+    zug.timerMs === null || zug.festeZeit ? zug.timerMs : mitTempo(zug.timerMs, z.tempo);
   const timerMs = zug.halbierbar
-    ? jokerTimer(zug.timerMs, spieler, halbierteZeit(z.joker))
-    : zug.timerMs;
+    ? jokerTimer(mitHausregel, spieler, halbierteZeit(z.joker))
+    : mitHausregel;
   return { ...zug, timerMs };
 }
 
@@ -111,7 +118,9 @@ export function zugVon(z: PartieZustand, spieler: SpielerId): Zug | null {
  */
 export function ablaufVon(z: PartieZustand): Ablauf | null {
   if (z.phase !== 'spiel' || !z.runde) return null;
-  return rundenlogik(z.runde.id).ablauf?.(z.runde.zustand) ?? null;
+  const ablauf = rundenlogik(z.runde.id).ablauf?.(z.runde.zustand) ?? null;
+  if (!ablauf || ablauf.festeZeit) return ablauf;
+  return { ...ablauf, timerMs: mitTempo(ablauf.timerMs, z.tempo) };
 }
 
 /** Was nur dieser Spieler sieht: sein Joker, sein Zug und seine geheimen Eingaben. */

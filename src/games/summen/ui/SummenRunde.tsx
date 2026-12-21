@@ -57,6 +57,7 @@ export function SummenRunde(props: Props) {
         geheim={false}
         timerMs={schritt.timerMs}
         timerSchluessel={schritt.name}
+        festeZeit={schritt.festeZeit}
         pausiert={pausiert}
         onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}
       >

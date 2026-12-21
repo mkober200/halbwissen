@@ -9,6 +9,7 @@ import { create } from 'zustand';
 import { inhaltsQuelle } from '../content/ziehen';
 import { useEinstellungsStore } from '../einstellungen/store';
 import { gesehenInRunde, neuePartie, type PartieAktion } from '../engine/partie';
+import { TEMPI } from '../engine/timer';
 import { type Ergebnis, erfolg, fehler } from '../engine/typen';
 import type { LobbyDienst, RaumZugang } from '../net/dienst';
 import { HostSitzung } from '../net/HostSitzung';
@@ -81,6 +82,9 @@ export const legePartieAn: PartieAnleger = async ({ spieler, einstellungen }) =>
     // nicht abgewählt sind.
     joker: hausregeln.joker,
     nurSpiele: aktiveSpiele(LOBBY_SPIELE, hausregeln.abgewaehlteSpiele),
+    tempo: TEMPI[hausregeln.tempo],
+    startchips: hausregeln.startchips,
+    wortfilter: hausregeln.wortfilter,
   });
 };
 

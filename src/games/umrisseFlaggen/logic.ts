@@ -344,7 +344,7 @@ export const umrisseFlaggen: Minispiel<UmrisseFlaggenZustand, UmrisseFlaggenAkti
 
   zug(z, spieler) {
     if (!offen(z).includes(spieler)) return null;
-    return { name: `raten-${z.index}`, timerMs: UMRISSE_FLAGGEN.lobbyMs };
+    return { name: `raten-${z.index}`, timerMs: UMRISSE_FLAGGEN.lobbyMs, festeZeit: true };
   },
 
   /** Lobby: Die Lösung steht kurz, dann geht es beim Host von selbst weiter. */

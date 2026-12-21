@@ -55,6 +55,7 @@ export function MeinZug({ spieler, frist, ohneTimer = false, children }: ZugProp
           <Timer
             key={frist.name}
             dauerMs={frist.dauerMs}
+            festeZeit
             laeuft={frist.endet !== null}
             groesse={kurz ? 48 : 56}
             testID="eingabe-timer"

@@ -78,6 +78,7 @@ import { HostMenue } from '@/partie/ui/HostMenue';
 import { bildschirmSchluessel } from '@/partie/bildschirmSchluessel';
 import { JokerTor } from '@/partie/ui/Joker';
 import { JokerKontext } from '@/partie/ui/JokerKontext';
+import { TempoKontext } from '@/ui/tempo';
 import { MitPosten } from '@/partie/ui/PostenKontext';
 import { MusikKnopf } from '@/partie/ui/MusikKnopf';
 import { SpielkartenAnsicht } from '@/partie/ui/SpielkartenAnsicht';
@@ -171,9 +172,12 @@ export default function Partie() {
       onMenue={z.phase !== 'endstand' ? () => setMenue(true) : undefined}
     >
       <JokerKontext.Provider value={jokerWirkung}>
-        <MitPosten spiel={z.runde?.id ?? null} zustand={z.runde?.zustand} spieler={z.spieler}>
-          <Inhalt zustand={z} weiter={weiter} />
-        </MitPosten>
+        {/* Hausregel „Tempo“ für alle Timer (SPEC 4.8, 15.2). */}
+        <TempoKontext.Provider value={z.tempo ?? 1}>
+          <MitPosten spiel={z.runde?.id ?? null} zustand={z.runde?.zustand} spieler={z.spieler}>
+            <Inhalt zustand={z} weiter={weiter} />
+          </MitPosten>
+        </TempoKontext.Provider>
       </JokerKontext.Provider>
       <HostMenue
         // Im Endstand ist das Menü nie offen, damit nichts über „Revanche“ liegt.

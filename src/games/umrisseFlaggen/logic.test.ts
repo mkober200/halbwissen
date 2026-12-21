@@ -147,7 +147,11 @@ describe('Umrisse & Flaggen in der Lobby (SPEC 6.7, DECISIONS.md „Umrisse & Fl
       geheim: true,
       timerMs: 10_000,
     });
-    expect(umrisseFlaggen.zug?.(z, 's3')).toEqual({ name: 'raten-0', timerMs: 10_000 });
+    expect(umrisseFlaggen.zug?.(z, 's3')).toEqual({
+      name: 'raten-0',
+      timerMs: 10_000,
+      festeZeit: true,
+    });
     expect(umrisseFlaggen.ablauf?.(z)).toBeNull();
   });
 

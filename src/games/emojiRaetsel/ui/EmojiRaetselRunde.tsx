@@ -142,6 +142,7 @@ function Raetsel({ zustand: z, spieler, pausiert, senden }: Props) {
             <Timer
               key={schritt.name}
               dauerMs={schritt.timerMs}
+              festeZeit={schritt.festeZeit}
               laeuft={!pausiert}
               onAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: z.teilnehmer[0] ?? '' })}
               groesse={56}
@@ -243,6 +244,7 @@ function Eintippen({ zustand: z, pausiert, senden }: Props) {
             <Timer
               key={frist.name}
               dauerMs={frist.dauerMs}
+              festeZeit
               laeuft={frist.endet !== null}
               groesse={56}
               gefuellt

@@ -2239,7 +2239,7 @@ Format pro Eintrag:
   - **Kürzere Partie:** Bleiben weniger mögliche Spiele (aktiv und Mindestspielerzahl erfüllt) als Runden, steht unter der Länge, dass die Partie kürzer wird (SPEC 4.3 Punkt 6). Die Längen 6/10/15 bleiben unverändert. Die Dauer-Prognose rechnet nur mit den aktiven Spielen.
   - **Gespeichert:** Pro Handy (Einstellungen `joker` und `abgewaehlteSpiele`), weil es noch keine Gruppen gibt (SPEC 14). Gespeichert werden die abgewählten Spiele, damit neue Spiele nach einem Update von selbst dabei sind. Eine Revanche übernimmt die Hausregeln der Partie.
   - **Lobby:** Es gelten die Hausregeln vom Handy des Hosts. Sie liegen nicht im Raum in Firebase (keine Änderung der Sicherheitsregeln); die anderen sehen im Warteraum weiter nur Altersstufe und Länge.
-  - Tempo, Startchips und Wortfilter aus SPEC 15.2 kommen noch nicht.
+  - Tempo, Startchips und Wortfilter: siehe „Hausregeln: Tempo, Startchips und Wortfilter“.
 - **Begründung:** Wunsch des Nutzers (21.12.: „bearbeite … die Hausregeln“). SPEC 15.2 lässt offen, wo die Hausregeln stehen, wie sie ohne Gruppen gespeichert werden und ob alle Spiele abwählbar sind.
 
 ## 2026-12-21 · Großer Bildschirm: Knopf „Auf Fernseher zeigen“
@@ -2269,3 +2269,13 @@ Format pro Eintrag:
 - **Betrifft:** SPEC 13 (Zuschauer), Lobby-Partie
 - **Entscheidung:** Zuschauer sehen in der Lobby-Partie oben rechts statt des Menüs ein Ausgang-Symbol. Es ist in jeder Phase da, auch auf Podium, Ehrungen und Endstand, und fragt nur „Raum verlassen?“. Android-Zurück macht dasselbe. Für Mitspieler und Host bleibt das Menü wie bisher. Der große Bildschirm hat dafür weiter „Beenden“.
 - **Begründung:** Wunsch des Nutzers (21.12.: „als Zuschauer immer die Möglichkeit haben, die Runde zu verlassen“). Vorher war das Menü auf Podium und Endstand ausgeblendet, und das Drei-Punkte-Menü war als Ausgang schwer zu finden.
+
+## 2026-12-21 · Hausregeln: Tempo, Startchips und Wortfilter
+
+- **Betrifft:** SPEC 4.8, 5, 15.2, 15.4; ergänzt „Hausregeln: Joker an/aus und Spiele abwählen“
+- **Entscheidung:**
+  - **Tempo:** Schnell 0,75×, Normal 1×, Gemütlich 1,5×, auf ganze Sekunden gerundet. Gilt für alle Zeiten zum Wetten, Eingeben, Abstimmen, Verhandeln und für gemeinsame Countdowns (auch Stechen und Finale). **Nicht** für Zeiten, die selbst die Aufgabe sind oder über Chips entscheiden: Fragen bei Fachgebiet (Antwortzeit zählt für den Besten), Buchstabensalat, Merk dir das, Reaktion, Ruhige Hand, Chipturm, Messen bei Innere Uhr, Liefern bei „Ich trau mir das zu“, Summen und Raten bei Emoji-Rätsel und Umrisse & Flaggen in der Lobby (Tempo-Bonus). „Zeit halbieren“ halbiert die schon umgerechnete Zeit. Die Dauer-Prognose unter der Länge rechnet weiter mit normalem Tempo.
+  - **Startchips:** 500, 1.000 (vorgewählt), 1.500 oder 2.000. 1.500 ist dazugekommen (Wunsch des Nutzers). Rettungsring (50) und alle Boni bleiben gleich.
+  - **Wortfilter:** Ein Schalter, **überall erst aus, auch bei Familie** (Wunsch des Nutzers; SPEC sagte „an in Familie“). An: In eingetippten Antworten (Exot, Einer Meinung, Erfundene Wahrheit, Top-10, Fünf Hinweise, Emoji-Rätsel, „Ich trau mir das zu“) wird jedes Wort, das mit einem Eintrag der Liste `/data/wortfilter.json` beginnt, zu „_**“, bevor das Spiel es sieht. Eine Antwort, die dann nur noch aus „**_“ besteht, gilt als leer. Die Liste enthält nur eindeutige Beleidigungen, keine Wortanfänge normaler Wörter (z. B. nicht „Bastard“ wegen Bastardmakrele). Das Ausblenden einzelner Antworten durch den Host (SPEC 15.4) kommt nicht.
+  - Gespeichert pro Handy wie die übrigen Hausregeln; in der Lobby gelten die des Hosts. Die Zeile beim Einrichten nennt alle Hausregeln.
+- **Begründung:** Wunsch des Nutzers am 21.12.2026 („mach die weiteren Hausregeln“, „es ist erstmal überall aus … auch bei Familie“, „mach Chips 500 1000 1500 2000“). Ohne Ausnahmen würde „Gemütlich“ Geschicklichkeits-Spiele leichter machen und Tempo-Boni verfälschen.

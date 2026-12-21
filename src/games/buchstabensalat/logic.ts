@@ -348,6 +348,7 @@ export const buchstabensalat: Minispiel<BuchstabensalatZustand, BuchstabensalatA
     return {
       name: `wort-${wortNummer(z, spieler)}`,
       timerMs: LOBBY_BEREIT_MS + BUCHSTABENSALAT.zeitMs + LOBBY_PUFFER_MS,
+      festeZeit: true,
     };
   },
 

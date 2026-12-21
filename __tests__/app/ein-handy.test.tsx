@@ -46,7 +46,13 @@ beforeEach(() => {
 afterEach(() => {
   verlassePartie();
   useEinstellungsStore.setState((z) => ({
-    werte: { ...z.werte, joker: true, abgewaehlteSpiele: [] },
+    werte: {
+      ...z.werte,
+      joker: true,
+      abgewaehlteSpiele: [],
+      startchips: 1000,
+      tempo: 'normal',
+    },
   }));
 });
 
@@ -100,13 +106,15 @@ describe('Ein Handy: Spieler wählen', () => {
       werte: {
         ...z.werte,
         joker: false,
+        startchips: 1500,
+        tempo: 'gemuetlich',
         abgewaehlteSpiele: SPIEL_IDS.filter((id) => !nur.includes(id)),
       },
     }));
     await render(<EinHandy />);
     await geladen();
     expect(screen.getByTestId('hausregeln-zeile')).toHaveTextContent(
-      `4 von ${alle} Spielen, Joker aus.`,
+      `4 von ${alle} Spielen, Joker aus, Tempo Gemütlich, 1.500 Chips, Wortfilter aus.`,
     );
     expect(screen.getByTestId('ein-handy-kuerzer')).toHaveTextContent(/kürzer: 4 Spiele/);
     await fireEvent.press(screen.getByTestId('hausregeln-zeile-knopf'));
@@ -115,6 +123,9 @@ describe('Ein Handy: Spieler wählen', () => {
     await geladen();
     const z = usePartieStore.getState().zustand!;
     expect(z.joker.an).toBe(false);
+    expect(z.tempo).toBe(1.5);
+    expect(z.spieler.every((s) => s.chips === 1500)).toBe(true);
+    expect(z.wortfilter).toBe(false);
     expect(
       z.plan
         .filter((p) => p.id !== 'finale')

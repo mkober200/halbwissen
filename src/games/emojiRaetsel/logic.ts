@@ -319,7 +319,7 @@ export const emojiRaetsel: Minispiel<EmojiRaetselZustand, EmojiRaetselAktion, Em
 
   zug(z, spieler) {
     if (!offen(z).includes(spieler)) return null;
-    return { name: `raten-${z.index}`, timerMs: EMOJI_RAETSEL.lobbyMs };
+    return { name: `raten-${z.index}`, timerMs: EMOJI_RAETSEL.lobbyMs, festeZeit: true };
   },
 
   /** Lobby: Die Lösung steht 10 Sekunden, dann geht es beim Host von selbst weiter. */

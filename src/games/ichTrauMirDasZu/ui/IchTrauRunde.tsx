@@ -105,6 +105,7 @@ function Kopf({
           <Timer
             key={schritt.name}
             dauerMs={schritt.timerMs}
+            festeZeit={schritt.festeZeit}
             laeuft={!pausiert}
             onAbgelaufen={lobby ? undefined : () => senden({ typ: 'zeitAbgelaufen', spieler: wer })}
             groesse={56}

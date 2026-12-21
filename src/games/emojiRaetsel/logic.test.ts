@@ -128,7 +128,11 @@ describe('Emoji-Rätsel in der Lobby (DECISIONS.md „Emoji-Rätsel in der Lobby
       geheim: true,
       timerMs: 20_000,
     });
-    expect(emojiRaetsel.zug?.(z, 's2')).toEqual({ name: 'raten-0', timerMs: 20_000 });
+    expect(emojiRaetsel.zug?.(z, 's2')).toEqual({
+      name: 'raten-0',
+      timerMs: 20_000,
+      festeZeit: true,
+    });
     expect(emojiRaetsel.ablauf?.(z)).toBeNull();
   });
 

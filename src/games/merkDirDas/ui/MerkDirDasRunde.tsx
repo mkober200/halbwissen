@@ -296,6 +296,7 @@ function Kopf({
         </Schrift>
         <Timer
           dauerMs={dauerMs}
+          festeZeit
           laeuft={laeuft}
           onAbgelaufen={onAbgelaufen}
           groesse={52}

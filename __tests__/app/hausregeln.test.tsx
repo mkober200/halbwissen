@@ -5,6 +5,8 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { STANDARD_EINSTELLUNGEN } from '@/einstellungen/schema';
 import { useEinstellungsStore } from '@/einstellungen/store';
 import { SPIEL_IDS } from '@/games';
+import { TempoKontext } from '@/ui/tempo';
+import { Timer } from '@/ui/Timer';
 
 import Hausregeln from '../../app/hausregeln';
 
@@ -18,6 +20,30 @@ const werte = () => useEinstellungsStore.getState().werte;
 beforeEach(() => useEinstellungsStore.setState({ werte: STANDARD_EINSTELLUNGEN }));
 
 describe('Hausregeln', () => {
+  it('stellt Tempo, Startchips und Wortfilter ein (Wortfilter erst aus)', async () => {
+    await render(<Hausregeln />);
+    const filter = screen.getByTestId('hausregeln-wortfilter');
+    expect(filter).not.toBeChecked();
+    await fireEvent.press(filter);
+    expect(werte().wortfilter).toBe(true);
+    await fireEvent.press(screen.getByText('Gemütlich'));
+    expect(werte().tempo).toBe('gemuetlich');
+    expect(screen.getByText('1,5× Zeit')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByText('1.500'));
+    expect(werte().startchips).toBe(1500);
+  });
+
+  it('Timer rechnen mit dem Tempo, feste Zeiten nicht', async () => {
+    await render(
+      <TempoKontext.Provider value={1.5}>
+        <Timer dauerMs={30_000} laeuft={false} testID="t1" />
+        <Timer dauerMs={30_000} laeuft={false} festeZeit testID="t2" />
+      </TempoKontext.Provider>,
+    );
+    expect(screen.getByTestId('t1')).toHaveTextContent(/45/);
+    expect(screen.getByTestId('t2')).toHaveTextContent(/30/);
+  });
+
   it('schaltet die Joker aus und wieder an', async () => {
     await render(<Hausregeln />);
     const joker = screen.getByTestId('hausregeln-joker');

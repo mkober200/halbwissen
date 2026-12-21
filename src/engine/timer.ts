@@ -1,4 +1,4 @@
-/** Standard-Timer in Millisekunden (SPEC 4.8, Tempo-Faktor 1,0; die Hausregel kommt in Phase 7). */
+/** Standard-Timer in Millisekunden (SPEC 4.8, Tempo-Faktor 1,0; die Hausregel „Tempo“ rechnet `mitTempo`). */
 export const TIMER_MS = {
   zahlEingeben: 30_000,
   /** 30 s statt 20 s (SPEC 4.8), Wunsch des Nutzers (DECISIONS.md). */
@@ -22,3 +22,17 @@ export const TIMER_MS = {
 
 /** Der Zwischenstand geht nach so vielen Millisekunden von selbst weiter (SPEC 4.4). */
 export const ZWISCHENSTAND_MS = 5_000;
+
+/** Hausregel „Tempo“ (SPEC 4.8, 15.2): schnell, normal, gemütlich. */
+export const TEMPI = { schnell: 0.75, normal: 1, gemuetlich: 1.5 } as const;
+export type TempoName = keyof typeof TEMPI;
+export type Tempo = (typeof TEMPI)[TempoName];
+
+/**
+ * Ein Timer mit Tempo-Faktor, auf ganze Sekunden gerundet (DECISIONS.md „Hausregeln: Tempo,
+ * Startchips und Wortfilter“). Ohne Faktor oder mit 1 bleibt er genau, wie er ist.
+ */
+export function mitTempo(ms: number, tempo: number | undefined): number {
+  if (!tempo || tempo === 1) return ms;
+  return Math.max(1000, Math.round((ms * tempo) / 1000) * 1000);
+}

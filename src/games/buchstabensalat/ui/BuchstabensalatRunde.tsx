@@ -324,6 +324,7 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
           </Schrift>
           <Timer
             dauerMs={BUCHSTABENSALAT.zeitMs}
+            festeZeit
             laeuft={!pausiert && ergebnis !== 'richtig' && !aufloesen}
             onAbgelaufen={loesungZeigen}
             groesse={52}

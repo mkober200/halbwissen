@@ -2,6 +2,11 @@ import { z } from 'zod';
 
 import { ALTERSSTUFEN } from '../content/schema';
 import { type AvatarWahl, leseAvatar } from '../engine/avatar';
+import { type Startchips, STARTCHIPS_WAHL } from '../engine/scoring';
+import { TEMPI, type TempoName } from '../engine/timer';
+
+/** Die Namen der Tempo-Stufen, für das Schema. */
+const TEMPO_NAMEN = Object.keys(TEMPI) as [TempoName, ...TempoName[]];
 
 /** Höchstlänge eines Spielernamens (DECISIONS.md). */
 export const NAME_MAX_ZEICHEN = 16;
@@ -50,6 +55,15 @@ export const einstellungenSchema = z.object({
    * Spiele, damit neue Spiele nach einem Update von selbst dabei sind.
    */
   abgewaehlteSpiele: z.array(z.string()).catch([]),
+  /** Hausregel „Tempo“ (SPEC 4.8, 15.2). */
+  tempo: z.enum(TEMPO_NAMEN).catch('normal'),
+  /** Hausregel „Startchips“ (SPEC 5, 15.2; 1.500 auf Wunsch des Nutzers). */
+  startchips: z
+    .number()
+    .refine((n): n is Startchips => (STARTCHIPS_WAHL as readonly number[]).includes(n))
+    .catch(1000),
+  /** Hausregel „Wortfilter“ (SPEC 15.4); überall erst aus, auch bei Familie (Wunsch des Nutzers). */
+  wortfilter: z.boolean().catch(false),
 });
 
 export type Einstellungen = z.infer<typeof einstellungenSchema>;

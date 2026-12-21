@@ -294,6 +294,9 @@ export async function starteEinHandyPartie(
     // Hausregeln (SPEC 15.2); eine Revanche übernimmt sie mit der Einrichtung.
     joker: einrichtung.joker,
     nurSpiele: einrichtung.nurSpiele,
+    tempo: einrichtung.tempo,
+    startchips: einrichtung.startchips,
+    wortfilter: einrichtung.wortfilter,
   });
   if (!ergebnis.ok) return ergebnis;
 

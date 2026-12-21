@@ -19,6 +19,7 @@ import { Spannung, spielerMitId } from '@/partie/ui/gemeinsam';
 import { HostMenue } from '@/partie/ui/HostMenue';
 import { JokerErklaerung } from '@/partie/ui/Joker';
 import { JokerKontext } from '@/partie/ui/JokerKontext';
+import { TempoKontext } from '@/ui/tempo';
 import { MitPosten } from '@/partie/ui/PostenKontext';
 import { JokerZiehen } from '@/partie/ui/JokerZiehen';
 import { MusikKnopf } from '@/partie/ui/MusikKnopf';
@@ -268,45 +269,49 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
           </View>
 
           <JokerKontext.Provider value={jokerWirkung}>
-            <WeiterKontext.Provider value={istHost ? null : { wartenAuf: host?.name ?? '' }}>
-              {partie.phase === 'spielkarte' && plan ? (
-                <View
-                  style={[
-                    styles.karte,
-                    { paddingTop: masse.abstand, paddingBottom: abstand.l + rand.bottom },
-                  ]}
-                >
-                  {bogen}
-                  <RundenStart
-                    key={rundenSchluessel}
-                    sicht={sicht}
-                    zustand={z}
-                    onGelost={() => setGelost(rundenSchluessel)}
-                  />
-                </View>
-              ) : (
-                // Mit Tastatur (Emoji-Rätsel) rückt der Inhalt auf dem iPhone über sie; Android
-                // verkleinert das Fenster von selbst.
-                <KeyboardAvoidingView
-                  style={styles.wurzel}
-                  behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-                >
-                  <Scrollflaeche
-                    schluessel={bildschirm}
-                    contentContainerStyle={[
-                      styles.inhalt,
-                      { paddingTop: masse.abstand, paddingBottom: abstand.s + rand.bottom },
+            {/* Hausregel „Tempo“: Fristen vom Host sind schon umgerechnet, die Anzeigen für
+                Wartende rechnen hier (SPEC 4.8, 15.2). */}
+            <TempoKontext.Provider value={partie.tempo ?? 1}>
+              <WeiterKontext.Provider value={istHost ? null : { wartenAuf: host?.name ?? '' }}>
+                {partie.phase === 'spielkarte' && plan ? (
+                  <View
+                    style={[
+                      styles.karte,
+                      { paddingTop: masse.abstand, paddingBottom: abstand.l + rand.bottom },
                     ]}
                   >
                     {bogen}
-                    {/* Senkrecht mittig wie im Ein-Handy-Modus (DECISIONS.md „Alles senkrecht mittig“). */}
-                    <BandMitte>
-                      <Inhalt sicht={sicht} zustand={z} onVerlassen={onVerlassen} />
-                    </BandMitte>
-                  </Scrollflaeche>
-                </KeyboardAvoidingView>
-              )}
-            </WeiterKontext.Provider>
+                    <RundenStart
+                      key={rundenSchluessel}
+                      sicht={sicht}
+                      zustand={z}
+                      onGelost={() => setGelost(rundenSchluessel)}
+                    />
+                  </View>
+                ) : (
+                  // Mit Tastatur (Emoji-Rätsel) rückt der Inhalt auf dem iPhone über sie; Android
+                  // verkleinert das Fenster von selbst.
+                  <KeyboardAvoidingView
+                    style={styles.wurzel}
+                    behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+                  >
+                    <Scrollflaeche
+                      schluessel={bildschirm}
+                      contentContainerStyle={[
+                        styles.inhalt,
+                        { paddingTop: masse.abstand, paddingBottom: abstand.s + rand.bottom },
+                      ]}
+                    >
+                      {bogen}
+                      {/* Senkrecht mittig wie im Ein-Handy-Modus (DECISIONS.md „Alles senkrecht mittig“). */}
+                      <BandMitte>
+                        <Inhalt sicht={sicht} zustand={z} onVerlassen={onVerlassen} />
+                      </BandMitte>
+                    </Scrollflaeche>
+                  </KeyboardAvoidingView>
+                )}
+              </WeiterKontext.Provider>
+            </TempoKontext.Provider>
           </JokerKontext.Provider>
         </View>
 

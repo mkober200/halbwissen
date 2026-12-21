@@ -1,0 +1,149 @@
+{
+  "hinweis": "Wortfilter (SPEC 15.4): Wortanfänge beleidigender Begriffe. Ein Wort, das so beginnt, wird in eingetippten Antworten durch *** ersetzt. Nur eindeutige Beleidigungen, keine Wörter, mit denen normale Wörter beginnen.",
+  "liste": [
+    {
+      "id": "wf-0001",
+      "wort": "arschloch"
+    },
+    {
+      "id": "wf-0002",
+      "wort": "arschgesicht"
+    },
+    {
+      "id": "wf-0003",
+      "wort": "arschgeige"
+    },
+    {
+      "id": "wf-0004",
+      "wort": "wichser"
+    },
+    {
+      "id": "wf-0005",
+      "wort": "fotze"
+    },
+    {
+      "id": "wf-0006",
+      "wort": "hurensohn"
+    },
+    {
+      "id": "wf-0007",
+      "wort": "hure"
+    },
+    {
+      "id": "wf-0008",
+      "wort": "nutte"
+    },
+    {
+      "id": "wf-0009",
+      "wort": "schlampe"
+    },
+    {
+      "id": "wf-0010",
+      "wort": "fick"
+    },
+    {
+      "id": "wf-0011",
+      "wort": "missgeburt"
+    },
+    {
+      "id": "wf-0012",
+      "wort": "mistgeburt"
+    },
+    {
+      "id": "wf-0013",
+      "wort": "spast"
+    },
+    {
+      "id": "wf-0014",
+      "wort": "behindi"
+    },
+    {
+      "id": "wf-0015",
+      "wort": "schwuchtel"
+    },
+    {
+      "id": "wf-0016",
+      "wort": "kanake"
+    },
+    {
+      "id": "wf-0017",
+      "wort": "neger"
+    },
+    {
+      "id": "wf-0019",
+      "wort": "kackbratze"
+    },
+    {
+      "id": "wf-0020",
+      "wort": "pisser"
+    },
+    {
+      "id": "wf-0021",
+      "wort": "drecksau"
+    },
+    {
+      "id": "wf-0022",
+      "wort": "dreckssau"
+    },
+    {
+      "id": "wf-0023",
+      "wort": "drecksack"
+    },
+    {
+      "id": "wf-0024",
+      "wort": "sackgesicht"
+    },
+    {
+      "id": "wf-0025",
+      "wort": "schwanzlutscher"
+    },
+    {
+      "id": "wf-0027",
+      "wort": "vollpfosten"
+    },
+    {
+      "id": "wf-0028",
+      "wort": "fuck"
+    },
+    {
+      "id": "wf-0029",
+      "wort": "motherfucker"
+    },
+    {
+      "id": "wf-0030",
+      "wort": "bitch"
+    },
+    {
+      "id": "wf-0031",
+      "wort": "cunt"
+    },
+    {
+      "id": "wf-0032",
+      "wort": "asshole"
+    },
+    {
+      "id": "wf-0033",
+      "wort": "nigger"
+    },
+    {
+      "id": "wf-0034",
+      "wort": "nigga"
+    },
+    {
+      "id": "wf-0035",
+      "wort": "faggot"
+    },
+    {
+      "id": "wf-0036",
+      "wort": "retard"
+    },
+    {
+      "id": "wf-0037",
+      "wort": "whore"
+    },
+    {
+      "id": "wf-0038",
+      "wort": "slut"
+    }
+  ]
+}

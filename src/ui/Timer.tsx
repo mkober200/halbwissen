@@ -10,7 +10,10 @@ import Animated, {
 } from 'react-native-reanimated';
 import Svg, { Circle } from 'react-native-svg';
 
+import { mitTempo } from '@/engine/timer';
+
 import { Schrift } from './Schrift';
+import { useTempo } from './tempo';
 import { useTheme } from './theme';
 import { useHaptik } from './zugang';
 
@@ -24,6 +27,11 @@ type Props = {
   groesse?: number;
   /** Mit eigener Fläche als Hintergrund, damit er auch auf einer Farbfläche gut lesbar ist. */
   gefuellt?: boolean;
+  /**
+   * Die Hausregel „Tempo“ ändert diese Zeit nicht: weil die Zeit Teil der Aufgabe ist, oder weil
+   * sie in der Lobby schon beim Host eingerechnet wurde.
+   */
+  festeZeit?: boolean;
   testID?: string;
 };
 
@@ -39,14 +47,20 @@ const AnimatedCircle = Animated.createAnimatedComponent(Circle);
  * ruckelnder Darstellung nicht abdriftet. In den letzten 5 Sekunden wird er rot und das
  * Handy vibriert einmal kurz, am Ende noch einmal (SPEC 4.8, 16.5).
  */
-export function Timer({
+export function Timer({ dauerMs: grundMs, festeZeit = false, ...rest }: Props) {
+  const tempo = useTempo();
+  const dauerMs = festeZeit ? grundMs : mitTempo(grundMs, tempo);
+  return <TimerRing {...rest} dauerMs={dauerMs} />;
+}
+
+function TimerRing({
   dauerMs,
   laeuft,
   onAbgelaufen,
   groesse = 96,
   gefuellt = false,
   testID,
-}: Props) {
+}: Omit<Props, 'festeZeit'>) {
   const { t } = useTranslation();
   const { farben } = useTheme();
   const haptik = useHaptik();

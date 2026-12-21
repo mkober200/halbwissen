@@ -27,6 +27,9 @@ export function HausregelnZeile({ alle, lobby, testID = 'hausregeln-zeile' }: Pr
   const { t } = useTranslation();
   const joker = useEinstellung('joker');
   const abgewaehlt = useEinstellung('abgewaehlteSpiele');
+  const tempo = useEinstellung('tempo');
+  const startchips = useEinstellung('startchips');
+  const wortfilter = useEinstellung('wortfilter');
   const aktiv = aktiveSpiele(alle, abgewaehlt).length;
   const spiele =
     aktiv === alle.length
@@ -38,10 +41,13 @@ export function HausregelnZeile({ alle, lobby, testID = 'hausregeln-zeile' }: Pr
         {t('hausregeln.titel')}
       </Schrift>
       <Schrift gedaempft testID={testID}>
-        {t('hausregeln.zusammenfassung', {
+        {[
           spiele,
-          joker: t(joker ? 'hausregeln.jokerAn' : 'hausregeln.jokerAus'),
-        })}
+          t(joker ? 'hausregeln.jokerAn' : 'hausregeln.jokerAus'),
+          t('hausregeln.tempoKurz', { tempo: t(`hausregeln.tempoStufe.${tempo}`) }),
+          t('hausregeln.chipsKurz', { chips: startchips.toLocaleString('de-DE') }),
+          t(wortfilter ? 'hausregeln.wortfilterAn' : 'hausregeln.wortfilterAus'),
+        ].join(', ') + '.'}
       </Schrift>
       <Knopf
         art="zweit"

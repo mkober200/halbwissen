@@ -276,6 +276,7 @@ export const ruhigeHand: Minispiel<RuhigeHandZustand, RuhigeHandAktion> = {
     return {
       name: 'spielen',
       timerMs: LOBBY_BEREIT_MS + COUNTDOWN_MS + RUHIGE_HAND.dauerMs + LOBBY_PUFFER_MS,
+      festeZeit: true,
     };
   },
 

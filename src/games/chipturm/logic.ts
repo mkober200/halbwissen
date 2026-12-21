@@ -303,7 +303,7 @@ export const chipturm: Minispiel<ChipturmZustand, ChipturmAktion> = {
   zug(z, spieler) {
     if (!offen(z).includes(spieler)) return null;
     if (z.schritt === 'wetten') return { name: 'wetten', timerMs: TIMER_MS.wetten };
-    return { name: 'bauen', timerMs: LOBBY_BEREIT_MS + LOBBY_BAUEN_MS };
+    return { name: 'bauen', timerMs: LOBBY_BEREIT_MS + LOBBY_BAUEN_MS, festeZeit: true };
   },
 
   /**

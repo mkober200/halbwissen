@@ -51,6 +51,8 @@ export function FachgebietRunde(props: Props) {
         timerMs={schritt.timerMs}
         timerSchluessel={setzt ? 'setzen' : `frage-${nummer}`}
         halbierbar={!setzt}
+        // Die Antwortzeit entscheidet über den Besten: Tempo ändert sie nicht.
+        festeZeit={!setzt}
         pausiert={pausiert || rueckmeldung.aktiv}
         onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}
       >

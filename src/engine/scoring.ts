@@ -3,8 +3,12 @@
  * Zeiten stehen in `timer.ts`.
  */
 
-/** Startchips (SPEC 5). Die Hausregel 500/1.000/2.000 kommt in Phase 7. */
+/** Startchips (SPEC 5), wenn die Hausregel nichts anderes sagt. */
 export const STARTCHIPS = 1000;
+
+/** Hausregel „Startchips“ (SPEC 15.2). */
+export const STARTCHIPS_WAHL = [500, 1000, 1500, 2000] as const;
+export type Startchips = (typeof STARTCHIPS_WAHL)[number];
 
 /** Wer zu Beginn einer Runde 0 Chips hat, bekommt so viele (SPEC 5). */
 export const RETTUNGSRING = 50;

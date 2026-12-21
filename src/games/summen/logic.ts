@@ -203,7 +203,13 @@ export const summen: Minispiel<SummenZustand, SummenAktion, Song> = {
       return { name: `waehlen-${z.index}`, offen, geheim: true, timerMs: SUMMEN.waehlenMs };
     }
     if (z.schritt === 'summen') {
-      return { name: `summen-${z.index}`, offen, geheim: false, timerMs: SUMMEN.summenMs };
+      return {
+        name: `summen-${z.index}`,
+        offen,
+        geheim: false,
+        timerMs: SUMMEN.summenMs,
+        festeZeit: true,
+      };
     }
     if (z.schritt === 'wer') {
       return { name: `wer-${z.index}`, offen, geheim: false, timerMs: SUMMEN.werMs };

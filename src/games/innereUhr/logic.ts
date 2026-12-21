@@ -306,7 +306,7 @@ export const innereUhr: Minispiel<InnereUhrZustand, InnereUhrAktion> = {
     // Zum Messen bleibt Zeit für „Start“ und die längste Messung, die noch zählt.
     return teil === 'wette'
       ? { name: `wette-${z.index}`, timerMs: TIMER_MS.wetten }
-      : { name: `messung-${z.index}`, timerMs: MESSEN_FRIST_MS };
+      : { name: `messung-${z.index}`, timerMs: MESSEN_FRIST_MS, festeZeit: true };
   },
 
   zufallsAktion(z, kontext, zufall) {

@@ -384,6 +384,7 @@ export const reaktion: Minispiel<ReaktionZustand, ReaktionAktion> = {
     return {
       name: `duell-${z.aktuell}-${d.durchgaenge.length}`,
       timerMs: LOBBY_VORLAUF_MS + REAKTION.wartenMaxMs + REAKTION.tippenBisMs + LOBBY_PUFFER_MS,
+      festeZeit: true,
     };
   },
 

@@ -294,6 +294,7 @@ export const ichTrauMirDasZu: Minispiel<IchTrauZustand, IchTrauAktion, Thema> = 
           offen: bieter(z) ? [bieter(z)!] : [],
           geheim: false,
           timerMs: ICH_TRAU.liefernMs,
+          festeZeit: true,
         };
       case 'pruefen':
         return {

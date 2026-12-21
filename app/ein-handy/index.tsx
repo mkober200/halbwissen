@@ -8,6 +8,7 @@ import { setzeEinstellung, useEinstellung } from '@/einstellungen/store';
 import type { Laenge } from '@/engine/typen';
 import { prognoseMinuten } from '@/engine/dauer';
 import { RUNDEN, SPIELER_MAX, SPIELER_MIN } from '@/engine/scoring';
+import { TEMPI } from '@/engine/timer';
 import { SPIEL_IDS } from '@/games';
 import {
   entferne,
@@ -83,6 +84,9 @@ export default function EinHandy() {
   const genug = spieler.length >= SPIELER_MIN;
   const jokerAn = useEinstellung('joker');
   const abgewaehlt = useEinstellung('abgewaehlteSpiele');
+  const tempo = useEinstellung('tempo');
+  const startchips = useEinstellung('startchips');
+  const wortfilter = useEinstellung('wortfilter');
   // Hausregeln (SPEC 15.2): nur Spiele, die nicht abgewählt sind.
   const aktiv = aktiveSpiele(SPIEL_IDS, abgewaehlt);
   const spielerzahl = Math.max(SPIELER_MIN, spieler.length);
@@ -101,6 +105,9 @@ export default function EinHandy() {
       // Nur mitgeben, wenn etwas abgewählt ist: Dann bleibt eine Revanche nach einem Update offen
       // für neue Spiele.
       nurSpiele: aktiv.length < SPIEL_IDS.length ? aktiv : undefined,
+      tempo: TEMPI[tempo],
+      startchips,
+      wortfilter,
     });
     setStartet(false);
     if (ergebnis.ok) router.replace('/partie');

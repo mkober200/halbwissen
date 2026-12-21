@@ -395,6 +395,7 @@ export const merkDirDas: Minispiel<MerkDirDasZustand, MerkDirDasAktion> = {
     return {
       name: `aufgabe-${aufgabenNummer(z, spieler)}`,
       timerMs: LOBBY_BEREIT_MS + MERK_DIR_DAS.ansehenMs + MERK_DIR_DAS.antwortMs + LOBBY_PUFFER_MS,
+      festeZeit: true,
     };
   },
 

@@ -6,6 +6,8 @@
 import type { Altersstufe } from '../content/ziehen';
 import type { Verlauf } from '../engine/auswahl';
 import type { PartieZustand } from '../engine/partie';
+import type { Startchips } from '../engine/scoring';
+import type { Tempo } from '../engine/timer';
 import type { Laenge, NeuerSpieler, SpielId } from '../engine/typen';
 import { MINISPIELE } from '../games';
 import { type Ablage, liesAblage, loescheAblage, schreibeAblage } from '../speicher/ablage';
@@ -24,6 +26,10 @@ export type Einrichtung = {
   joker?: boolean;
   /** Hausregel „Einzelne Minispiele an/aus“: nur diese Spiele; ohne Angabe alle. */
   nurSpiele?: SpielId[];
+  /** Hausregeln „Tempo“, „Startchips“ und „Wortfilter“; ohne Angabe normal, 1.000, aus. */
+  tempo?: Tempo;
+  startchips?: Startchips;
+  wortfilter?: boolean;
 };
 
 export type Spielstand = {

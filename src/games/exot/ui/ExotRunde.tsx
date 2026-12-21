@@ -184,6 +184,7 @@ function Pruefen(props: Props) {
             <Timer
               key={lobby.frist.name}
               dauerMs={lobby.frist.dauerMs}
+              festeZeit
               laeuft={lobby.frist.endet !== null}
               groesse={56}
               gefuellt

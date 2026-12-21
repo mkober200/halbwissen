@@ -31,6 +31,7 @@ import {
   SPIELER_MAX,
   SPIELER_MIN,
   STARTCHIPS,
+  type Startchips,
 } from './scoring';
 import {
   type StechenAktion,
@@ -52,6 +53,8 @@ import {
   type Spieler,
   type SpielerId,
 } from './typen';
+import type { Tempo } from './timer';
+import { filtereText } from './wortfilter';
 import { Zufall } from './zufall';
 
 export type RundenId = SpielId | 'finale';
@@ -95,6 +98,13 @@ export type PartieZustand = {
   joker: JokerZustand;
   /** Spiele mit Inhalt, die nicht im Plan sind: daraus zieht das Veto (SPEC 8). */
   reserve: RundenPlan[];
+  /**
+   * Hausregel „Tempo“ (SPEC 4.8, 15.2): Faktor für die Timer, 0,75, 1 oder 1,5. Fehlt bei
+   * Partien, die vor der Hausregel gespeichert wurden; dann 1.
+   */
+  tempo?: Tempo;
+  /** Hausregel „Wortfilter“ (SPEC 15.2, 15.4); fehlt bei älteren Partien, dann aus. */
+  wortfilter?: boolean;
 };
 
 export type PartieAktion =
@@ -142,6 +152,12 @@ export type PartieEinrichtung = {
    * nennt hier die Spiele, die schon eine Einzel-Ansicht haben (DECISIONS.md „Lobby“).
    */
   nurSpiele?: readonly SpielId[];
+  /** Hausregel „Tempo“ (SPEC 15.2); ohne Angabe normal. */
+  tempo?: Tempo;
+  /** Hausregel „Startchips“ (SPEC 5, 15.2); ohne Angabe 1.000. */
+  startchips?: Startchips;
+  /** Hausregel „Wortfilter“ (SPEC 15.2, 15.4); ohne Angabe aus (Wunsch des Nutzers). */
+  wortfilter?: boolean;
 };
 
 /** Fragen, die für ein Stechen bereitliegen. */
@@ -230,7 +246,11 @@ export function neuePartie(e: PartieEinrichtung): Ergebnis<PartieZustand> {
 
   if (plan.length === 0) return fehler('keine-inhalte');
 
-  const spieler = e.spieler.map((s) => ({ ...s, name: s.name.trim(), chips: STARTCHIPS }));
+  const spieler = e.spieler.map((s) => ({
+    ...s,
+    name: s.name.trim(),
+    chips: e.startchips ?? STARTCHIPS,
+  }));
   return erfolg({
     version: 1,
     modus: e.modus,
@@ -258,6 +278,8 @@ export function neuePartie(e: PartieEinrichtung): Ergebnis<PartieZustand> {
       e.joker ?? true,
     ),
     reserve,
+    tempo: e.tempo ?? 1,
+    wortfilter: e.wortfilter ?? false,
   });
 }
 
@@ -609,7 +631,9 @@ export function reducePartie(z: PartieZustand, aktion: PartieAktion): Ergebnis<P
       if (z.phase !== 'spiel' || !z.runde) return fehler('falsche-phase');
       if (z.pausiert) return fehler('pausiert');
       const logik = rundenlogik(z.runde.id);
-      const ergebnis = logik.reduce(z.runde.zustand, aktion.aktion, kontextVon(z));
+      // Hausregel „Wortfilter“: eingetippte Texte werden gefiltert, bevor das Spiel sie sieht.
+      const eingabe = z.wortfilter ? mitWortfilter(aktion.aktion) : aktion.aktion;
+      const ergebnis = logik.reduce(z.runde.zustand, eingabe, kontextVon(z));
       if (!ergebnis.ok) return ergebnis;
       const { zustand, chips } = ergebnis.wert;
       return erfolg(nachRundenschritt(z, { id: z.runde.id, zustand }, chips));
@@ -768,4 +792,11 @@ export function gesehenInRunde(z: PartieZustand): string[] {
   const logik = rundenlogik(z.runde.id);
   if (logik.gezeigt) return [...logik.gezeigt(z.runde.zustand)];
   return z.plan[z.rundeIndex]?.inhalte.map((e) => e.id) ?? [];
+}
+
+/** Filtert den eingetippten Text einer Spielaktion (Feld `text`), alles andere bleibt. */
+export function mitWortfilter<A extends { typ: string }>(aktion: A): A {
+  const text = (aktion as { text?: unknown }).text;
+  if (typeof text !== 'string') return aktion;
+  return { ...aktion, text: filtereText(text) };
 }

@@ -557,7 +557,7 @@
     "titel": "Anleitung",
     "worum": {
       "titel": "Worum geht's?",
-      "p1": "Jeder startet mit 1.000 Chips. Punkte gibt es für Wissen, aber auch fürs Wetten, Bluffen und Durchschauen.",
+      "p1": "Jeder startet mit 1.000 Chips (in den Hausregeln auch 500, 1.500 oder 2.000). Punkte gibt es für Wissen, aber auch fürs Wetten, Bluffen und Durchschauen.",
       "p2": "Wer wenig weiß, kann trotzdem gewinnen. Am Ende gewinnt, wer die meisten Chips hat."
     },
     "saeulen": {
@@ -582,7 +582,7 @@
       "p1": "Wählt die Länge: Kurz (6 Runden), Normal (10 Runden) oder Lang (15 Runden). Unter jeder Länge steht grau, wie lange es mit eurer Spielerzahl ungefähr dauert. Am einen Handy dauert es mit mehr Spielern länger, weil das Handy herumgeht.",
       "p2": "Jede Runde ist ein Minispiel. Eine Walze lost es aus: Sie läuft durch alle Spiele, wird langsamer und bleibt auf einem stehen (Tippen überspringt). Danach erklärt eine Spielkarte, wie es geht. Kennen alle das Spiel schon (zweimal gespielt), kommt nur ein kurzes Banner, und es geht nach 4 Sekunden von selbst los. Das „?“ zeigt die Anleitung jederzeit.",
       "p3": "Nach jeder Runde seht ihr, wer Chips gewonnen oder verloren hat, und den Zwischenstand.",
-      "p4": "Hausregeln: Beim Einrichten tippt ihr auf „Hausregeln ändern“. Dort schaltet ihr die Joker aus oder wählt einzelne Spiele oder ganze Säulen ab. Abgewählte Spiele lost die Walze nie aus, auch nicht per Veto. Bleiben weniger Spiele übrig als Runden, wird die Partie kürzer; das steht vor dem Start unter der Länge. Das Handy merkt sich die Hausregeln für die nächsten Partien. In der Lobby stellt sie der Host auf seinem Handy ein."
+      "p4": "Hausregeln: Beim Einrichten tippt ihr auf „Hausregeln ändern“. Dort schaltet ihr die Joker aus, wählt einzelne Spiele oder ganze Säulen ab, stellt das Tempo ein (schnell 0,75×, normal, gemütlich 1,5× Zeit zum Wetten, Antworten und Abstimmen; wo die Zeit selbst die Aufgabe ist, bleibt sie gleich), wählt die Startchips (500, 1.000, 1.500 oder 2.000) und schaltet den Wortfilter an (Schimpfwörter in eingetippten Antworten werden zu ***). Abgewählte Spiele lost die Walze nie aus, auch nicht per Veto. Bleiben weniger Spiele übrig als Runden, wird die Partie kürzer; das steht vor dem Start unter der Länge. Das Handy merkt sich die Hausregeln für die nächsten Partien. In der Lobby stellt sie der Host auf seinem Handy ein."
     },
     "chips": {
       "titel": "Chips und Einsätze",
@@ -1608,6 +1608,20 @@
     "einigeSpiele": "{{anzahl}} von {{von}} Spielen",
     "jokerAn": "Joker an",
     "jokerAus": "Joker aus",
-    "zusammenfassung": "{{spiele}}, {{joker}}."
+    "wortfilter": "Wortfilter",
+    "wortfilterBeschreibung": "An: Schimpfwörter in eingetippten Antworten (z. B. Exot, Einer Meinung, Erfundene Wahrheit) werden als *** gezeigt und zählen nicht.",
+    "wortfilterAn": "Wortfilter an",
+    "wortfilterAus": "Wortfilter aus",
+    "tempo": "Tempo",
+    "tempoStufe": {
+      "schnell": "Schnell",
+      "normal": "Normal",
+      "gemuetlich": "Gemütlich"
+    },
+    "faktor": "{{faktor}}× Zeit",
+    "tempoBeschreibung": "Gilt für die Zeit zum Wetten, Antworten und Abstimmen. Wo die Zeit selbst die Aufgabe ist (z. B. Buchstabensalat, Reaktion, Fragen bei Fachgebiet), bleibt sie gleich.",
+    "tempoKurz": "Tempo {{tempo}}",
+    "startchips": "Startchips",
+    "chipsKurz": "{{chips}} Chips"
   }
 }

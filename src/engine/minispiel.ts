@@ -18,6 +18,11 @@ export type Schritt = {
   geheim: boolean;
   /** Eingabe-Timer pro Spieler; null ohne Timer. */
   timerMs: number | null;
+  /**
+   * Die Zeit ist hier Teil der Aufgabe (Geschicklichkeit, Tempo-Bonus): Die Hausregel „Tempo“
+   * ändert sie nicht (DECISIONS.md „Hausregeln: Tempo, Startchips und Wortfilter“).
+   */
+  festeZeit?: boolean;
 };
 
 /**
@@ -35,10 +40,12 @@ export type Zug = {
   timerMs: number | null;
   /** Hier wirkt der Joker „Zeit halbieren“ (DECISIONS.md „Zeit halbieren nur, wo …“). */
   halbierbar?: boolean;
+  /** Wie bei `Schritt`: Die Hausregel „Tempo“ ändert diese Zeit nicht. */
+  festeZeit?: boolean;
 };
 
 /** Lobby: ein Countdown für alle (siehe `Rundenlogik.ablauf`). */
-export type Ablauf = { name: string; timerMs: number };
+export type Ablauf = { name: string; timerMs: number; festeZeit?: boolean };
 
 /**
  * Lobby: So lange zeigt das eigene Handy vor einer Geschicklichkeits-Aufgabe „Du bist dran“ mit

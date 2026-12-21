@@ -69,6 +69,8 @@ type ReihumProps = {
    * (DECISIONS.md „Zeit halbieren nur, wo man eine Antwort treffen muss“).
    */
   halbierbar?: boolean;
+  /** Die Hausregel „Tempo“ ändert diese Zeit nicht (Zeit ist Teil der Aufgabe). */
+  festeZeit?: boolean;
   children: ReactNode;
 };
 
@@ -84,6 +86,7 @@ export function Reihum({
   pausiert,
   onZeitAbgelaufen,
   halbierbar = false,
+  festeZeit = false,
   children,
 }: ReihumProps) {
   const { t } = useTranslation();
@@ -121,6 +124,7 @@ export function Reihum({
                 <Timer
                   key={lobby.frist.name}
                   dauerMs={lobby.frist.dauerMs}
+                  festeZeit
                   laeuft={lobby.frist.endet !== null}
                   groesse={kurz ? 48 : 56}
                   gefuellt
@@ -131,6 +135,7 @@ export function Reihum({
               <Timer
                 key={timerSchluessel}
                 dauerMs={dauerMs}
+                festeZeit={festeZeit}
                 laeuft={!pausiert}
                 onAbgelaufen={onZeitAbgelaufen}
                 groesse={kurz ? 48 : 56}
@@ -383,6 +388,7 @@ export function Bereit({
             {lobby ? (
               <Timer
                 dauerMs={LOBBY_BEREIT_MS}
+                festeZeit
                 laeuft={!lobby.pausiert && !deaktiviert}
                 onAbgelaufen={onAbgelaufen ?? onLos}
                 groesse={kurz ? 48 : 56}

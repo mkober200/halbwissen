@@ -326,6 +326,8 @@ export const fachgebiet: Minispiel<FachgebietZustand, FachgebietAktion, Fachgebi
       name: `frage-${beantwortet(z, spieler)}`,
       timerMs: TIMER_MS.fachfrage,
       halbierbar: true,
+      // Die Antwortzeit entscheidet über den Besten.
+      festeZeit: true,
     };
   },
 

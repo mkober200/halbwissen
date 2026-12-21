@@ -41,4 +41,19 @@ describe('Lobby: Hausregeln vom Handy des Hosts (SPEC 15.2)', () => {
     expect(e.wert.plan.map((p) => p.id).sort()).toEqual(['chipturm', 'finale', 'schaetzWette']);
     expect(e.wert.reserve.every((r) => !aus.includes(r.id as never))).toBe(true);
   });
+
+  it('Tempo, Startchips und Wortfilter kommen vom Host', async () => {
+    useEinstellungsStore.setState({
+      werte: { ...STANDARD_EINSTELLUNGEN, tempo: 'schnell', startchips: 2000, wortfilter: true },
+    });
+    const e = await legePartieAn({
+      spieler,
+      einstellungen: { laenge: 'kurz', altersstufe: 'standard' },
+    });
+    expect(e.ok).toBe(true);
+    if (!e.ok) return;
+    expect(e.wert.tempo).toBe(0.75);
+    expect(e.wert.wortfilter).toBe(true);
+    expect(e.wert.spieler.every((s) => s.chips === 2000)).toBe(true);
+  });
 });

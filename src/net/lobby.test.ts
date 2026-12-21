@@ -430,7 +430,11 @@ describe('Partie in der Lobby (SPEC 18.4)', () => {
       h.verbindung.sicht().privat?.lokal as { zeiten: unknown; versuche: unknown } | null;
     const alles = () => JSON.stringify([host, a, b].map((h) => h.verbindung.sicht()));
     expect(ansicht()).toMatchObject({ schritt: 'raten', index: 0, aktuell: { loesung: null } });
-    expect(a.verbindung.sicht().privat?.zug).toEqual({ name: 'raten-0', timerMs: 20_000 });
+    expect(a.verbindung.sicht().privat?.zug).toEqual({
+      name: 'raten-0',
+      timerMs: 20_000,
+      festeZeit: true,
+    });
 
     // Daneben: Nur das eigene Handy erfährt es, und man ist weiter dran.
     a.verbindung.sende(
@@ -472,7 +476,11 @@ describe('Partie in der Lobby (SPEC 18.4)', () => {
     await w.vor(1);
     await w.setze();
     expect(ansicht()).toMatchObject({ schritt: 'raten', index: 1, aktuell: { loesung: null } });
-    expect(b.verbindung.sicht().privat?.zug).toEqual({ name: 'raten-1', timerMs: 20_000 });
+    expect(b.verbindung.sicht().privat?.zug).toEqual({
+      name: 'raten-1',
+      timerMs: 20_000,
+      festeZeit: true,
+    });
   });
 
   it('bringt jemanden nach einer Unterbrechung auf den aktuellen Stand (SPEC 18.4)', async () => {

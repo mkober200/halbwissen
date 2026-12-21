@@ -5,11 +5,13 @@ import { StyleSheet, View } from 'react-native';
 
 import { setzeEinstellung, useEinstellung } from '@/einstellungen/store';
 import { SAEULEN } from '@/engine/saeulen';
-import { SPIELER_MIN } from '@/engine/scoring';
+import { type Startchips, SPIELER_MIN, STARTCHIPS_WAHL } from '@/engine/scoring';
+import { TEMPI, type TempoName } from '@/engine/timer';
 import type { SpielId } from '@/engine/typen';
 import { MINISPIELE, SPIEL_IDS } from '@/games';
 import { LOBBY_SPIELE } from '@/lobby/spiele';
 import { aktiveSpiele, schalteSpiel, schalteSpiele } from '@/partie/hausregeln';
+import { Auswahl } from '@/ui/Auswahl';
 import { Bildschirm } from '@/ui/Bildschirm';
 import { Karte } from '@/ui/Karte';
 import { Knopf } from '@/ui/Knopf';
@@ -29,6 +31,9 @@ export default function Hausregeln() {
   const alle: readonly SpielId[] = lobby ? LOBBY_SPIELE : SPIEL_IDS;
   const joker = useEinstellung('joker');
   const abgewaehlt = useEinstellung('abgewaehlteSpiele');
+  const wortfilter = useEinstellung('wortfilter');
+  const tempo = useEinstellung('tempo');
+  const startchips = useEinstellung('startchips');
   const [letztesSpiel, setLetztesSpiel] = useState(false);
   const aktiv = aktiveSpiele(alle, abgewaehlt);
 
@@ -59,6 +64,42 @@ export default function Hausregeln() {
           wert={joker}
           onAendern={(wert) => void setzeEinstellung('joker', wert)}
           testID="hausregeln-joker"
+        />
+        <Schalter
+          titel={t('hausregeln.wortfilter')}
+          beschreibung={t('hausregeln.wortfilterBeschreibung')}
+          wert={wortfilter}
+          onAendern={(wert) => void setzeEinstellung('wortfilter', wert)}
+          testID="hausregeln-wortfilter"
+        />
+      </Karte>
+
+      <Karte style={styles.gruppe}>
+        <Schrift art="textFett">{t('hausregeln.tempo')}</Schrift>
+        <Auswahl<TempoName>
+          beschriftung={t('hausregeln.tempo')}
+          wert={tempo}
+          onWahl={(wert) => void setzeEinstellung('tempo', wert)}
+          optionen={TEMPO_NAMEN.map((name) => ({
+            wert: name,
+            titel: t(`hausregeln.tempoStufe.${name}`),
+            zusatz: t('hausregeln.faktor', { faktor: formatiereFaktor(TEMPI[name]) }),
+          }))}
+          testID="hausregeln-tempo"
+        />
+        <Schrift art="klein" gedaempft>
+          {t('hausregeln.tempoBeschreibung')}
+        </Schrift>
+        <Schrift art="textFett">{t('hausregeln.startchips')}</Schrift>
+        <Auswahl<string>
+          beschriftung={t('hausregeln.startchips')}
+          wert={String(startchips)}
+          onWahl={(wert) => void setzeEinstellung('startchips', Number(wert) as Startchips)}
+          optionen={STARTCHIPS_WAHL.map((chips) => ({
+            wert: String(chips),
+            titel: chips.toLocaleString('de-DE'),
+          }))}
+          testID="hausregeln-startchips"
         />
       </Karte>
 
@@ -125,6 +166,13 @@ export default function Hausregeln() {
       })}
     </Bildschirm>
   );
+}
+
+const TEMPO_NAMEN = Object.keys(TEMPI) as TempoName[];
+
+/** 0.75 → „0,75“ */
+function formatiereFaktor(faktor: number): string {
+  return faktor.toLocaleString('de-DE');
 }
 
 const styles = StyleSheet.create({

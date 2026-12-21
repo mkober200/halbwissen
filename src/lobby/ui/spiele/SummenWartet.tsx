@@ -35,7 +35,7 @@ export function SummenWartet({ ansicht, spieler }: WartetProps) {
       </View>
       {a.schritt === 'summen' ? (
         // Die Zeit läuft beim Host; hier zeigt die Uhr sie nur an.
-        <Timer key={`summen-${a.index}`} dauerMs={SUMMEN.summenMs} laeuft groesse={56} />
+        <Timer key={`summen-${a.index}`} dauerMs={SUMMEN.summenMs} festeZeit laeuft groesse={56} />
       ) : null}
     </View>
   );
