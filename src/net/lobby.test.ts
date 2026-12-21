@@ -240,6 +240,7 @@ describe('Partie in der Lobby (SPEC 18.4)', () => {
       eigeneSchaetzung: 7,
       eigeneWette: { auf: b.ich, einsatz: 100 },
       teil: null,
+      klau: null,
     });
     // b hat noch nichts eingegeben: Er muss erst wetten.
     expect(b.verbindung.sicht().privat?.runde).toEqual({

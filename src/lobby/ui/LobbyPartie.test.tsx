@@ -186,6 +186,35 @@ describe('Schätz & Wette auf dem eigenen Handy', () => {
     });
   });
 
+  it('lässt den Dieb bei „Antwort klauen“ die Frage am eigenen Handy aussuchen', async () => {
+    const sicht = await lage('schaetzung');
+    const eigenes = sicht.privat!.runde as SchaetzWetteEigenes;
+    const opfer = sicht.partie!.spieler.find((s) => s.id !== sicht.ich)!;
+    const mit = (klau: SchaetzWetteEigenes['klau']): LobbySicht => ({
+      ...sicht,
+      privat: { ...sicht.privat!, runde: { ...eigenes, klau } },
+    });
+    // Ohne Joker steht nichts davon da.
+    const ohne = await zeige(mit(null), jest.fn());
+    expect(screen.queryByTestId('hier-klauen')).toBeNull();
+    expect(screen.queryByTestId('klaut-hier')).toBeNull();
+    await ohne.unmount();
+
+    const senden = jest.fn();
+    const waehlbar = await zeige(mit({ opfer: opfer.id, kannHier: true, hier: false }), senden);
+    expect(screen.getByText(`Bei dieser Frage ${opfer.name}s Antwort klauen`)).toBeOnTheScreen();
+    await fireEvent(screen.getByTestId('hier-klauen'), 'pressIn');
+    expect(senden).toHaveBeenCalledWith({ typ: 'hierKlauen', spieler: sicht.ich });
+    await waehlbar.unmount();
+
+    // Gewählt (oder letzte Frage): Der Knopf ist weg, es steht da, was gilt.
+    await zeige(mit({ opfer: opfer.id, kannHier: false, hier: true }), jest.fn());
+    expect(screen.queryByTestId('hier-klauen')).toBeNull();
+    expect(screen.getByTestId('klaut-hier')).toHaveTextContent(
+      `Bei dieser Frage zählt ${opfer.name}s Schätzung statt deiner.`,
+    );
+  });
+
   it('zeigt nach der Abgabe die eigene Schätzung und wer noch überlegt', async () => {
     const sicht = await lage(null);
     await zeige(sicht, jest.fn());

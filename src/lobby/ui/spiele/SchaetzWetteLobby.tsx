@@ -10,6 +10,8 @@ import { einheitHinweis, SchaetzEingabe } from '@/games/schaetzWette/ui/SchaetzE
 import { SchaetzWetteRunde } from '@/games/schaetzWette/ui/SchaetzWetteRunde';
 import { FrageKopf, spielerMitId, useKurzerBildschirm } from '@/partie/ui/gemeinsam';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
+import { Knopf } from '@/ui/Knopf';
+import { Schrift } from '@/ui/Schrift';
 import { mitEinheit } from '@/ui/zahlen';
 
 import { type LobbySpielProps, MeinZug, Warten } from '../zug';
@@ -64,6 +66,9 @@ export function SchaetzWetteLobby({
         })
       : null;
 
+  const klau = eigenes?.klau ?? null;
+  const klauName = klau ? spielerMitId(spieler, klau.opfer).name : '';
+
   if (eigenes?.teil === 'wette') {
     return (
       <MeinZug key={`wette-${ansicht.index}`} spieler={selbst} frist={frist}>
@@ -86,6 +91,20 @@ export function SchaetzWetteLobby({
           kompakt={kurz}
           unten={tipp ? `${unten} · ${tipp}` : unten}
         />
+        {/* Joker „Antwort klauen“: Der Dieb sucht sich eine der Fragen aus, wie am einen Handy. */}
+        {klau?.kannHier ? (
+          <Knopf
+            titel={t('schaetzWette.hierKlauen', { name: klauName })}
+            art="zweit"
+            deaktiviert={pausiert}
+            onPress={() => senden({ typ: 'hierKlauen', spieler: ich })}
+            testID="hier-klauen"
+          />
+        ) : klau?.hier ? (
+          <Schrift art="klein" mittig testID="klaut-hier">
+            {t('schaetzWette.klautHier', { name: klauName })}
+          </Schrift>
+        ) : null}
         <SchaetzEingabe
           einheit={frage.einheit}
           onFertig={(wert) => senden({ typ: 'schaetzung', spieler: ich, wert })}

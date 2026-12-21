@@ -1794,3 +1794,9 @@ Format pro Eintrag:
   - **Kürzer:** In der Lobby gibt es immer 2 Begriffe (am einen Handy 3, ab 6 Spielern 2).
   - **Chips:** unverändert, wahre Bedeutung gefunden +100, Erfinder +50 pro reingelegtem Spieler, Köder nichts.
 - **Begründung:** Der Nutzer will alle neuen Spiele sofort in der Lobby und dort kürzere Runden. Gleichzeitig wählen spart die meiste Zeit; 2 Begriffe passen zu „Glaubst du mir?“ (2 Sprecher). Die Zahl der Begriffe wurde ohne Rückfrage festgelegt, der Nutzer ist informiert.
+
+## 2026-12-21 · Schätz & Wette in der Lobby: Antwort klauen bei einer Frage
+
+- **Betrifft:** „Schätz & Wette: wieder 3 Fragen, Antwort klauen bei einer Frage“, „Lobby: Einzel-Ansicht auf dem eigenen Handy“
+- **Entscheidung:** Auch in der Lobby sucht sich der Dieb eine der 3 Fragen aus. Auf seinem Handy steht nach der Wette über der Zahleneingabe der Knopf „Bei dieser Frage …s Antwort klauen“. Hat er gewählt oder ist es die letzte Frage, steht dort stattdessen „Bei dieser Frage zählt …s Schätzung statt deiner.“ Nur das Handy des Diebs erfährt, bei wem und wann er klaut; alle anderen sehen es wie bisher erst in der Auflösung.
+- **Begründung:** Die Regel des Nutzers vom 21.12.2026 soll in beiden Modi gleich gelten. Ohne den Knopf hätte der Dieb in der Lobby immer nur bei der letzten Frage klauen können.

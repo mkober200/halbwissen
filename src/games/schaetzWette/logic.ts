@@ -185,10 +185,19 @@ function ansicht(z: SchaetzWetteZustand) {
 /** Nur für diesen Spieler: seine Eingaben und was er gerade tun muss (Lobby). */
 function eigeneAnsicht(z: SchaetzWetteZustand, spieler: SpielerId) {
   const dran = z.schritt === 'schaetzen' && offen(z).includes(spieler);
+  const opfer = z.klauen?.[spieler];
   return {
     eigeneSchaetzung: z.schaetzungen[spieler] ?? null,
     eigeneWette: z.wetten[spieler] ?? null,
     teil: !dran ? null : wettetGerade(z, spieler) ? ('wette' as const) : ('schaetzung' as const),
+    // Joker „Antwort klauen“: Nur der Dieb erfährt, bei wem er klaut und ob er hier wählen darf.
+    klau: opfer
+      ? {
+          opfer,
+          kannHier: kannHierKlauen(z, spieler),
+          hier: klauFrageVon(z, spieler) === z.index,
+        }
+      : null,
   };
 }
 

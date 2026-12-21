@@ -6,6 +6,7 @@ import {
   kannHierKlauen,
   schaetzWette,
   type SchaetzWetteAktion,
+  type SchaetzWetteEigenes,
   type SchaetzWetteZustand,
 } from './logic';
 
@@ -34,6 +35,8 @@ const zug = (s: string, wert: number, auf: string | null = null, einsatz = 0) =>
 ];
 const spiele = (aktionen: Parameters<typeof spieleRunde>[3], z: SchaetzWetteZustand = start()) =>
   spieleRunde(schaetzWette, z, spieler, aktionen);
+const eigenes = (z: SchaetzWetteZustand, id: string) =>
+  schaetzWette.privat(z, id) as SchaetzWetteEigenes;
 const kontext = (chips = 1000) => ({ spieler, chips: { s1: chips, s2: 1000, s3: 1000 } });
 
 describe('Schätz & Wette (SPEC 6.1 mit Siegerwette)', () => {
@@ -158,6 +161,44 @@ describe('Schätz & Wette (SPEC 6.1 mit Siegerwette)', () => {
     expect(ende.chips).toEqual({ s1: 50, s2: 250 });
   });
 
+  it('Antwort klauen in der Lobby: Nur das Handy des Diebs erfährt, wann er wählen darf', () => {
+    const drei = [frage('f1', 100), frage('f2', 50), frage('f3', 10)];
+    let z = schaetzWette.start(
+      { spieler, modus: 'lobby', klauen: { s1: 's2' } },
+      drei,
+      new Zufall(1),
+    );
+    // Erst wetten, dann darf er wählen.
+    expect(eigenes(z, 's1').klau).toEqual({
+      opfer: 's2',
+      kannHier: false,
+      hier: false,
+    });
+    expect(eigenes(z, 's2').klau).toBeNull();
+    expect(JSON.stringify(schaetzWette.oeffentlich(z))).not.toContain('klau');
+    z = spiele([wette('s1', null, 0)], z).zustand;
+    expect(eigenes(z, 's1').klau).toEqual({ opfer: 's2', kannHier: true, hier: false });
+    z = spiele([{ typ: 'hierKlauen', spieler: 's1' } as SchaetzWetteAktion], z).zustand;
+    expect(eigenes(z, 's1').klau).toEqual({ opfer: 's2', kannHier: false, hier: true });
+    // Ohne Wahl gilt die letzte Frage: Dort steht es von Anfang an fest.
+    let ohne = schaetzWette.start(
+      { spieler, modus: 'lobby', klauen: { s1: 's2' } },
+      drei,
+      new Zufall(1),
+    );
+    for (let i = 0; i < 2; i += 1) {
+      ohne = spiele(
+        [...zug('s1', 5), ...zug('s2', 100), ...zug('s3', 0), { typ: 'weiter' }],
+        ohne,
+      ).zustand;
+    }
+    expect(eigenes(ohne, 's1').klau).toEqual({
+      opfer: 's2',
+      kannHier: false,
+      hier: true,
+    });
+  });
+
   it('Antwort klauen: der Dieb wählt eine Frage, ohne Wahl gilt die letzte', () => {
     const drei = [frage('f1', 100), frage('f2', 50), frage('f3', 10)];
     const mitDieb = () =>
@@ -210,6 +251,7 @@ describe('Schätz & Wette (SPEC 6.1 mit Siegerwette)', () => {
       eigeneSchaetzung: 77,
       eigeneWette: { auf: 's2', einsatz: 150 },
       teil: null,
+      klau: null,
     });
     const fertig = spiele([...zug('s1', 77, 's2', 150), ...zug('s2', 1), ...zug('s3', 2)]).zustand;
     expect(schaetzWette.oeffentlich(fertig)).toMatchObject({
