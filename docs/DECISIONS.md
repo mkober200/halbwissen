@@ -2080,3 +2080,13 @@ Format pro Eintrag:
   - **Danach:** Man sieht die Gruppen, die eigene Forderung und wer noch fordert. Fremde Forderungen bleiben bis zur Auflösung beim Host.
   - Runden, Töpfe, Chips und Auflösung wie am einen Handy.
 - **Begründung:** Der Nutzer will alle neuen Spiele sofort in der Lobby (20.12.2026).
+
+## 2026-12-21 · Der Topf in der Lobby
+
+- **Betrifft:** ergänzt „Der Topf: Ablauf und Sonderfälle“ und „Lobby: alle Spiele auf dem eigenen Handy“
+- **Entscheidung:** Der Topf wird auch in der Lobby ausgelost.
+  - **Einzahlen:** Alle zahlen gleichzeitig am eigenen Handy ein (30 Sekunden). Läuft die Zeit ab, gibt man nichts; das kann jeder nur für sich selbst auslösen.
+  - **Danach:** Man sieht die Runde, die Uhr, den eigenen Beitrag und wer noch einzahlt. Fremde Beiträge bleiben bis zur Auflösung beim Host.
+  - **Summe nach jeder Runde:** sehen alle gleich, nur die Summe, verdoppelt und pro Kopf. Weiter tippt der Host.
+  - Runden, Chips und Auflösung wie am einen Handy.
+- **Begründung:** Der Nutzer will alle neuen Spiele sofort in der Lobby (20.12.2026).

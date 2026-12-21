@@ -160,6 +160,19 @@ describe('Der Topf: Ablauf', () => {
     expect(spiel.lokal!(z, 's3').einzahlungen[0]).toEqual({ s1: 0, s2: 0 });
   });
 
+  it('Lobby: Die öffentliche Sicht sagt, wer noch einzahlt, ohne Beträge', () => {
+    let z = neu(4, 'lobby');
+    expect(ansicht(z).offen).toEqual(['s1', 's2', 's3', 's4']);
+    z = tu(z, { typ: 'einzahlen', spieler: 's2', betrag: 170 }).zustand;
+    expect(ansicht(z).offen).toEqual(['s1', 's3', 's4']);
+    expect(JSON.stringify(ansicht(z))).not.toContain('170');
+    // Die Zeit kann jeder nur für sich selbst ablaufen lassen.
+    expect(spiel.reduce(z, { typ: 'zeitAbgelaufen', spieler: 's2' }, k4).ok).toBe(false);
+    for (const id of ['s1', 's3', 's4']) z = tu(z, { typ: 'zeitAbgelaufen', spieler: id }).zustand;
+    expect(z.schritt).toBe('topf');
+    expect(ansicht(z).offen).toEqual([]);
+  });
+
   it('Bots spielen ohne Hänger durch', () => {
     const zufall = new Zufall(7);
     for (const modus of ['einHandy', 'lobby'] as const) {

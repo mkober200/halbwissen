@@ -109,6 +109,8 @@ export function ansicht(z: DerTopfZustand) {
     schritt: z.schritt,
     runde: z.runde + 1,
     anzahl: DER_TOPF.runden,
+    /** Wer noch einzahlen muss (Lobby: alle anderen warten). */
+    offen: derTopf.schritt(z).offen,
     gegeben: Object.keys(aktuell(z)),
     runden: z.runden,
     beitraege: aufgeloest ? z.einzahlungen : ([] as Record<SpielerId, number>[]),

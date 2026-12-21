@@ -6,6 +6,7 @@
 import type { SpielId } from '@/engine/typen';
 import { BuchstabensalatRunde } from '@/games/buchstabensalat/ui/BuchstabensalatRunde';
 import { ChipturmRunde } from '@/games/chipturm/ui/ChipturmRunde';
+import { DerTopfRunde } from '@/games/derTopf/ui/DerTopfRunde';
 import { EinerMeinungRunde } from '@/games/einerMeinung/ui/EinerMeinungRunde';
 import { FuenfHinweiseRunde } from '@/games/fuenfHinweise/ui/FuenfHinweiseRunde';
 import { EmojiRaetselRunde } from '@/games/emojiRaetsel/ui/EmojiRaetselRunde';
@@ -28,6 +29,7 @@ import { WundertueteRunde } from '@/games/wundertuete/ui/WundertueteRunde';
 import { ZeitstrahlRunde } from '@/games/zeitstrahl/ui/ZeitstrahlRunde';
 
 import type { LobbyEintrag } from './LobbySpiel';
+import { DerTopfWartet } from './spiele/DerTopfWartet';
 import { EinerMeinungWartet } from './spiele/EinerMeinungWartet';
 import { EmojiWartet } from './spiele/EmojiWartet';
 import { FuenfHinweiseWartet } from './spiele/FuenfHinweiseWartet';
@@ -70,4 +72,5 @@ export const LOBBY_RUNDEN: Partial<Record<SpielId, LobbyEintrag>> = {
   // Beim Liefern tippt man viele Antworten schnell nacheinander: nicht auf den Host warten.
   ichTrauMirDasZu: eintrag(IchTrauRunde, { Wartet: IchTrauWartet, fliessend: true }),
   halbeHalbe: eintrag(HalbeHalbeRunde, { Wartet: HalbeHalbeWartet }),
+  derTopf: eintrag(DerTopfRunde, { Wartet: DerTopfWartet }),
 };

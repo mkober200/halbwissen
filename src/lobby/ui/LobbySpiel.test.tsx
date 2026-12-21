@@ -10,6 +10,8 @@ import type { Spieler } from '@/engine/typen';
 import { Zufall } from '@/engine/zufall';
 import { chipturm } from '@/games/chipturm/logic';
 import { ChipturmRunde } from '@/games/chipturm/ui/ChipturmRunde';
+import { ansicht as topfAnsicht, derTopf, type DerTopfZustand } from '@/games/derTopf/logic';
+import { DerTopfRunde } from '@/games/derTopf/ui/DerTopfRunde';
 import type { Frage } from '@/games/einerMeinung/inhalt';
 import {
   ansicht as meinungAnsicht,
@@ -66,6 +68,7 @@ import type { RundenProps } from '@/partie/ui/gemeinsam';
 import { LobbyZugKontext } from '@/partie/ui/LobbyZugKontext';
 import { WeiterKontext } from '@/partie/ui/WeiterKontext';
 
+import { DerTopfWartet } from './spiele/DerTopfWartet';
 import { EinerMeinungWartet } from './spiele/EinerMeinungWartet';
 import { EmojiWartet } from './spiele/EmojiWartet';
 import { FuenfHinweiseWartet } from './spiele/FuenfHinweiseWartet';
@@ -1181,5 +1184,61 @@ describe('Halbe-halbe auf dem eigenen Handy (DECISIONS.md „Halbe-halbe in der 
     );
     expect(screen.queryByTestId('hh-eigene')).toBeNull();
     expect(screen.getByTestId('hh-gruppen')).toBeOnTheScreen();
+  });
+});
+
+describe('Der Topf auf dem eigenen Handy (DECISIONS.md „Der Topf in der Lobby“)', () => {
+  const start = () => derTopf.start(START, [], new Zufall(2));
+  const tu = (z: DerTopfZustand, aktion: Parameters<typeof derTopf.reduce>[1]) => {
+    const neu = derTopf.reduce(z, aktion, KONTEXT);
+    if (!neu.ok) throw new Error(neu.grund);
+    return neu.wert.zustand;
+  };
+
+  it('ist eingetragen', () => {
+    expect(LOBBY_RUNDEN.derTopf?.Wartet).toBe(DerTopfWartet);
+  });
+
+  it('jeder zahlt am eigenen Handy ein; danach sieht er nur den eigenen Beitrag', async () => {
+    let z = start();
+    const { senden } = await zeige(DerTopfRunde, derTopf.lokal!(z, 'b'), 'b');
+    await fireEvent(screen.getByTestId('topf-geben'), 'pressIn');
+    expect(senden).toHaveBeenCalledWith({ typ: 'einzahlen', spieler: 'b', betrag: 50 });
+    await screen.unmount();
+    z = tu(z, { typ: 'einzahlen', spieler: 'b', betrag: 120 });
+    z = tu(z, { typ: 'einzahlen', spieler: 'a', betrag: 270 });
+    const wartet = (ich: string, mitZustand: boolean) =>
+      render(
+        <DerTopfWartet
+          ansicht={topfAnsicht(z)}
+          zustand={mitZustand ? derTopf.lokal!(z, ich) : null}
+          ich={ich}
+          spieler={SPIELER}
+        />,
+      );
+    await wartet('b', true);
+    expect(screen.getByTestId('topf-eigener')).toHaveTextContent('Du gibst 120 in den Topf.');
+    expect(screen.queryByText(/270/)).toBeNull();
+    expect(screen.getByTestId('topf-timer')).toBeOnTheScreen();
+    await screen.unmount();
+    // Zuschauer sehen keinen Beitrag.
+    await wartet('x', false);
+    expect(screen.queryByTestId('topf-eigener')).toBeNull();
+  });
+
+  it('nach der Runde sehen alle nur die Summe; weiter geht es vom Host', async () => {
+    let z = start();
+    for (const id of ['a', 'b', 'c', 'd']) z = tu(z, { typ: 'einzahlen', spieler: id, betrag: 50 });
+    expect(z.schritt).toBe('topf');
+    const fuerAlle = derTopf.lokal!(z, null);
+    await render(
+      <LobbyZugKontext.Provider value={{ ich: 'b', frist: null, istHost: false, pausiert: false }}>
+        <WeiterKontext.Provider value={{ wartenAuf: 'Spieler A' }}>
+          <DerTopfRunde zustand={fuerAlle} spieler={SPIELER} pausiert={false} senden={jest.fn()} />
+        </WeiterKontext.Provider>
+      </LobbyZugKontext.Provider>,
+    );
+    expect(screen.getByTestId('topf-summe')).toHaveTextContent(/100/);
+    expect(screen.queryByText(/gab 50/)).toBeNull();
   });
 });

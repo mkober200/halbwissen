@@ -1536,6 +1536,8 @@
     "geben": "{{betrag}} einzahlen",
     "nichts": "Nichts geben",
     "warten": "Die anderen zahlen noch ein",
+    "lobbyEigene": "Du gibst {{betrag}} in den Topf.",
+    "lobbyNichts": "Du gibst diesmal nichts.",
     "imTopf": "{{betrag}} im Topf",
     "eingezahlt": "Alle zusammen gegeben",
     "verdoppelt": "Verdoppelt",
