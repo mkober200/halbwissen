@@ -167,6 +167,8 @@ export const STAFFEL = {
 export const ZEITRENNEN = {
   sieger: 100,
   aufgaben: 3,
+  /** Im Ein-Handy-Modus ab 6 Spielern (Wahl des Nutzers 21.12.2026). */
+  aufgabenViele: 2,
 } as const;
 
 /** Merk dir das (SPEC 6.21, DECISIONS.md „Merk dir das: Ablauf und Sonderfälle“). Zeiten in ms. */

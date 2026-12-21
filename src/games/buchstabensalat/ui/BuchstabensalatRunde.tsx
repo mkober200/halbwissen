@@ -50,6 +50,7 @@ import {
   type BuchstabensalatAktion,
   type BuchstabensalatZustand,
   istLoesung,
+  anzahlAufgaben,
   wortNummer,
 } from '../logic';
 import { Taste } from '@/ui/Taste';
@@ -255,7 +256,7 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
         }
         oben={t('buchstabensalat.wortNummer', {
           nummer: nummer + 1,
-          anzahl: ZEITRENNEN.aufgaben,
+          anzahl: anzahlAufgaben(z),
           laenge: steine.length,
         })}
         text={nummer === 0 ? t('buchstabensalat.bereitText') : undefined}
@@ -511,7 +512,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
               : t('buchstabensalat.gesamtZeit', {
                   sekunden: sekunden(gesamt),
                   geschafft: antworten.filter((a) => a !== null).length,
-                  anzahl: ZEITRENNEN.aufgaben,
+                  anzahl: anzahlAufgaben(z),
                 }),
           );
           const zuWette = wettText(t, spieler, z.wetten[id], e.erste);

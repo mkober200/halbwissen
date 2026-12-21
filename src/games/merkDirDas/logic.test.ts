@@ -5,6 +5,7 @@ import type { BasisAktion } from '../../engine/minispiel';
 import { kontext, ok, spielerListe, spieleRunde } from '../../engine/testhilfen';
 import { Zufall } from '../../engine/zufall';
 import {
+  anzahlAufgaben,
   aktuelleAufgabe,
   aufgabenNummer,
   gesamtzeit,
@@ -310,5 +311,20 @@ describe('Merk dir das (SPEC 6.21, DECISIONS.md)', () => {
       }
       expect(merkDirDas.fertig(z)).toBe(true);
     }
+  });
+
+  it('hat am einen Handy ab 6 Spielern nur 2 Aufgaben (Wahl des Nutzers), in der Lobby immer 3', () => {
+    const sechs = spielerListe(6);
+    const z = merkDirDas.start({ spieler: sechs, modus: 'einHandy' }, [], new Zufall(1));
+    expect(anzahlAufgaben(z)).toBe(2);
+    expect(z.aufgaben['s1']!.map((a) => a.vorher.length)).toEqual([16, 20]);
+    const fuenf = merkDirDas.start(
+      { spieler: spielerListe(5), modus: 'einHandy' },
+      [],
+      new Zufall(1),
+    );
+    expect(anzahlAufgaben(fuenf)).toBe(3);
+    const lobby = merkDirDas.start({ spieler: sechs, modus: 'lobby' }, [], new Zufall(1));
+    expect(anzahlAufgaben(lobby)).toBe(3);
   });
 });

@@ -22,7 +22,7 @@ import {
   type Schritt,
   type Schrittergebnis,
 } from '../../engine/minispiel';
-import { MERK_DIR_DAS, ZEITRENNEN } from '../../engine/scoring';
+import { MERK_DIR_DAS } from '../../engine/scoring';
 import {
   addiere,
   normalisiere,
@@ -32,7 +32,7 @@ import {
   zufallsWette,
 } from '../../engine/siegerwette';
 import { TIMER_MS } from '../../engine/timer';
-import { werteZeitrennen } from '../../engine/zeitrennen';
+import { werteZeitrennen, aufgabenInPartie, zeitrennenAufgaben } from '../../engine/zeitrennen';
 import { erfolg, fehler, type SpielerId } from '../../engine/typen';
 import type { Zufall } from '../../engine/zufall';
 
@@ -140,6 +140,11 @@ export function aktuelleAufgabe(z: MerkDirDasZustand, id: SpielerId): Aufgabe | 
   return z.aufgaben[id]?.[z.antworten[id]?.length ?? 0];
 }
 
+/** Aufgaben pro Spieler in dieser Partie (3, am einen Handy ab 6 Spielern 2). */
+export function anzahlAufgaben(z: MerkDirDasZustand): number {
+  return aufgabenInPartie(z.aufgaben);
+}
+
 /** Nummer der aktuellen Aufgabe dieses Spielers, ab 0. */
 export function aufgabenNummer(z: MerkDirDasZustand, id: SpielerId): number {
   return z.antworten[id]?.length ?? 0;
@@ -149,7 +154,7 @@ export function aufgabenNummer(z: MerkDirDasZustand, id: SpielerId): number {
 function offen(z: MerkDirDasZustand): SpielerId[] {
   if (z.schritt === 'wetten') return z.teilnehmer.filter((id) => !(id in z.wetten));
   if (z.schritt !== 'spielen') return [];
-  const nochDa = z.teilnehmer.filter((id) => aufgabenNummer(z, id) < ZEITRENNEN.aufgaben);
+  const nochDa = z.teilnehmer.filter((id) => aufgabenNummer(z, id) < anzahlAufgaben(z));
   if (z.modus === 'einHandy') return nochDa.slice(0, 1);
   const min = Math.min(...nochDa.map((id) => aufgabenNummer(z, id)));
   return nochDa.filter((id) => aufgabenNummer(z, id) === min);
@@ -199,8 +204,9 @@ export const merkDirDas: Minispiel<MerkDirDasZustand, MerkDirDasAktion> = {
   start(kontext, _inhalte, zufall) {
     const teilnehmer = kontext.spieler.map((s) => s.id);
     // Pro Aufgabe bekommen alle dieselbe Variante, damit es gleich schwer ist.
-    const varianten = Array.from({ length: ZEITRENNEN.aufgaben }, (): Variante =>
-      zufall.zahl() < 0.5 ? 'neu' : 'fehlt',
+    const varianten = Array.from(
+      { length: zeitrennenAufgaben(teilnehmer.length, kontext.modus) },
+      (): Variante => (zufall.zahl() < 0.5 ? 'neu' : 'fehlt'),
     );
     const gemeinsam =
       kontext.modus === 'lobby'

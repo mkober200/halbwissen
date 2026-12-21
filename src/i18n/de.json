@@ -184,7 +184,7 @@
     "schaetzWette": {
       "name": "Schätz & Wette",
       "prinzip": "Wette, wer am nächsten dran ist, und schätz dann selbst.",
-      "schritt1": "Frage lesen. Einmal pro Runde Chips auf den Besten setzen, bei welcher Frage, entscheidest du.",
+      "schritt1": "Frage lesen, Chips auf den Besten setzen.",
       "schritt2": "Deine Zahl geheim eingeben.",
       "schritt3": "Auflösung: Wer war am nächsten dran?",
       "chips": "Beste Schätzung +150. Wetten: richtig doppelt, falsch weg."
@@ -280,7 +280,7 @@
       "prinzip": "Ordne die Buchstaben zum richtigen Wort.",
       "schritt1": "Chips auf den setzen, der am schnellsten ist.",
       "schritt2": "Gemischte Buchstaben in der richtigen Reihenfolge antippen.",
-      "schritt3": "3 Wörter hintereinander, die Zeiten zählen zusammen.",
+      "schritt3": "3 Wörter hintereinander (am einen Handy ab 6 Spielern 2), die Zeiten zählen zusammen.",
       "chips": "Platz 1 +100, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg."
     },
     "ruhigeHand": {
@@ -304,7 +304,7 @@
       "prinzip": "Merk dir die Dinge und finde, was sich geändert hat.",
       "schritt1": "Chips auf den setzen, der am schnellsten ist.",
       "schritt2": "Symbole ansehen (erst 16, dann 20, dann 24), dann ändert sich das Bild.",
-      "schritt3": "Unten aus 4 tippen, was fehlt oder neu ist. 3-mal, die Zeiten zählen zusammen.",
+      "schritt3": "Unten aus 4 tippen, was fehlt oder neu ist. 3-mal (am einen Handy ab 6 Spielern 2-mal), die Zeiten zählen zusammen.",
       "chips": "Platz 1 +100, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg."
     },
     "finale": {
@@ -530,12 +530,12 @@
     },
     "joker": {
       "titel": "Joker",
-      "p1": "Jeder bekommt zu Beginn eine Joker-Karte: Zeit halbieren (ein Gegner hat zum Antworten nur die halbe Zeit, nur bei Schätz & Wette, Fachgebiet und Höher oder tiefer), Antwort klauen (du übernimmst die Antwort eines Gegners, nur bei Schätz & Wette und Fachgebiet), Doppelter Einsatz (deine Gewinne der Runde zählen doppelt, Verluste nur einfach) oder Veto (das angesagte Spiel wird gegen ein zufällig gelostes getauscht, immer außer im Finale).",
+      "p1": "Jeder bekommt zu Beginn eine Joker-Karte: Zeit halbieren (ein Gegner hat zum Antworten nur die halbe Zeit, nur bei Schätz & Wette, Fachgebiet und Höher oder tiefer), Antwort klauen (du übernimmst die Antwort eines Gegners, nur bei Schätz & Wette bei einer Frage deiner Wahl und bei Fachgebiet), Doppelter Einsatz (deine Gewinne der Runde zählen doppelt, Verluste nur einfach) oder Veto (das angesagte Spiel wird gegen ein zufällig gelostes getauscht, immer außer im Finale).",
       "p2": "Du setzt ihn vor einer Runde ein: Auf der Spielkarte oder im Banner auf „Joker einsetzen“ tippen. Einmal pro Partie. Im Finale gibt es keine Joker."
     },
     "sonderregeln": {
       "titel": "Besondere Regeln",
-      "p1": "Schätz & Wette: Pro Runde setzt du nur einmal. Bei welcher Frage, entscheidest du selbst. Wer bei der ersten Frage ohne Wette weitergeht, kann bei der nächsten setzen.",
+      "p1": "Schätz & Wette: 3 Fragen, bei jeder setzt du neu. Wer den Joker „Antwort klauen“ einsetzt, sucht sich eine der 3 Fragen aus und tippt dort „Antwort klauen“. Ohne Wahl wird bei der letzten Frage geklaut.",
       "p2": "Summen: Der Summer sieht 2 bekannte Songs und darf bis zu 5-mal neue Vorschläge holen. Ruft jemand den Titel nur fast richtig, zum Beispiel „Break Free“ statt „I Want to Break Free“, bekommen Rater und Summer nur die Hälfte: je 50 statt 100 Chips."
     },
     "lobby": {
@@ -553,10 +553,10 @@
     },
     "zeitrennen": {
       "titel": "Merk dir das und Buchstabensalat",
-      "p1": "Vorher wettet jeder geheim, wer am schnellsten ist. Dann spielt jeder 3 Aufgaben hintereinander, erst danach geht das Handy weiter. Die drei Zeiten werden zusammengezählt.",
+      "p1": "Vorher wettet jeder geheim, wer am schnellsten ist. Dann spielt jeder 3 Aufgaben hintereinander, erst danach geht das Handy weiter. Am einen Handy sind es ab 6 Spielern nur 2 Aufgaben, damit es nicht zu lange dauert. Die Zeiten werden zusammengezählt.",
       "p2": "Chips gibt es nach Gesamtzeit, wie viele Plätze, steht unter „Chips nach Platz“. Wer eine Aufgabe nicht geschafft hat, bekommt keine Chips. Sind zwei gleich schnell, teilen sie sich den Bonus ihres Platzes.",
-      "p3": "Merk dir das: 8 Sekunden lang Symbole ansehen, in der ersten Aufgabe 16, dann 20, dann 24. Dann fehlt eines oder eines ist neu. Unten stehen 4 Symbole, du hast 15 Sekunden, um das richtige anzutippen. Ein falscher Tipp kostet 5 Strafsekunden, dann tippst du weiter. Beim zweiten falschen Tipp ist die Aufgabe verloren. Verloren oder zu spät zählt genau 15 Sekunden.",
-      "p4": "Buchstabensalat: 3 Wörter mit 4, 5 und 6 Buchstaben. Tipp die gemischten Buchstaben in der richtigen Reihenfolge an. Pro Wort hast du 30 Sekunden und darfst so oft neu legen, wie du willst. Jedes echte Wort aus allen Buchstaben zählt. Nicht geschafft zählt 30 Sekunden."
+      "p3": "Merk dir das: 8 Sekunden lang Symbole ansehen, in der ersten Aufgabe 16, dann 20, dann 24 (bei 2 Aufgaben 16 und 20). Dann fehlt eines oder eines ist neu. Unten stehen 4 Symbole, du hast 15 Sekunden, um das richtige anzutippen. Ein falscher Tipp kostet 5 Strafsekunden, dann tippst du weiter. Beim zweiten falschen Tipp ist die Aufgabe verloren. Verloren oder zu spät zählt genau 15 Sekunden.",
+      "p4": "Buchstabensalat: 3 Wörter mit 4, 5 und 6 Buchstaben (bei 2 Aufgaben 4 und 5). Tipp die gemischten Buchstaben in der richtigen Reihenfolge an. Pro Wort hast du 30 Sekunden und darfst so oft neu legen, wie du willst. Jedes echte Wort aus allen Buchstaben zählt. Nicht geschafft zählt 30 Sekunden."
     },
     "ende": {
       "titel": "Sieg und Siegerehrung",
@@ -636,7 +636,8 @@
     "richtig": "Richtig ist",
     "wetteFrage": "Wer ist am nächsten dran?",
     "alleSchaetzungen": "Alle Schätzungen, die beste zuerst:",
-    "einsatzEinmal": "Wie viel setzt du? Nur einmal pro Runde, sonst bei der nächsten Frage."
+    "hierKlauen": "Bei dieser Frage {{name}}s Antwort klauen",
+    "klautHier": "Bei dieser Frage zählt {{name}}s Schätzung statt deiner."
   },
   "werVonUns": {
     "stimme": "Deine Stimme: Wer passt am besten?",

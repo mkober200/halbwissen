@@ -3,6 +3,7 @@ import { Zufall } from '../../engine/zufall';
 import type { SchaetzFrage } from './inhalt';
 import {
   fragenAnzahl,
+  kannHierKlauen,
   schaetzWette,
   type SchaetzWetteAktion,
   type SchaetzWetteZustand,
@@ -145,24 +146,59 @@ describe('Schätz & Wette (SPEC 6.1 mit Siegerwette)', () => {
     expect(schaetzWette.fertig(zustand)).toBe(true);
   });
 
-  it('setzt pro Runde nur einmal: wer gesetzt hat, schätzt bei Frage 2 nur noch', () => {
-    // s1 setzt bei Frage 1, s2 und s3 nicht.
+  it('wettet bei jeder Frage neu', () => {
     const frage1 = [...zug('s1', 90, 's1', 100), ...zug('s2', 50), ...zug('s3', 20)];
     const { zustand } = spiele([...frage1, { typ: 'weiter' }]);
-    expect(zustand.hatGesetzt).toEqual(['s1']);
-    // Bei Frage 2 schätzt s1 direkt, s2 darf noch setzen.
-    expect(schaetzWette.reduce(zustand, wette('s1', 's2', 50), kontext()).ok).toBe(false);
-    const nachS1 = schaetzWette.reduce(zustand, schaetze('s1', 40), kontext());
-    expect(nachS1.ok).toBe(true);
-    if (!nachS1.ok) return;
-    expect(schaetzWette.schritt(nachS1.wert.zustand)).toMatchObject({ name: 'wetten' });
+    expect(schaetzWette.schritt(zustand)).toMatchObject({ name: 'wetten' });
     const ende = spiele(
-      [...zug('s2', 50, 's2', 100), ...zug('s3', 10), { typ: 'weiter' }],
-      nachS1.wert.zustand,
+      [...zug('s1', 40, 's2', 50), ...zug('s2', 50, 's2', 100), ...zug('s3', 10)],
+      zustand,
     );
-    // Frage 2: Antwort 50, s2 trifft genau: +150 und Wette +100. s1 hatte keine zweite Wette.
-    expect(ende.chips).toEqual({ s2: 250 });
-    expect(ende.zustand.ergebnisse[1]?.wetten.s1).toBeUndefined();
+    // Frage 2: Antwort 50, s2 trifft genau: +150 und Wette +100; s1 gewinnt seine Wette +50.
+    expect(ende.chips).toEqual({ s1: 50, s2: 250 });
+  });
+
+  it('Antwort klauen: der Dieb wählt eine Frage, ohne Wahl gilt die letzte', () => {
+    const drei = [frage('f1', 100), frage('f2', 50), frage('f3', 10)];
+    const mitDieb = () =>
+      schaetzWette.start({ spieler, modus: 'einHandy', klauen: { s1: 's2' } }, drei, new Zufall(1));
+    // s1 klaut bei Frage 2.
+    let z = spiele(
+      [...zug('s1', 5), ...zug('s2', 100), ...zug('s3', 0), { typ: 'weiter' }],
+      mitDieb(),
+    ).zustand;
+    expect(z.ergebnisse[0]?.geklaut).toBeUndefined();
+    expect(kannHierKlauen(z, 's1')).toBe(false); // erst wetten
+    z = spiele([wette('s1', null, 0)], z).zustand;
+    expect(kannHierKlauen(z, 's1')).toBe(true);
+    expect(kannHierKlauen(z, 's2')).toBe(false);
+    z = spiele(
+      [
+        { typ: 'hierKlauen', spieler: 's1' } as SchaetzWetteAktion,
+        schaetze('s1', 1),
+        ...zug('s2', 50),
+        ...zug('s3', 0),
+      ],
+      z,
+    ).zustand;
+    expect(z.ergebnisse[1]?.geklaut).toEqual({ s1: 's2' });
+    expect(z.ergebnisse[1]?.schaetzungen['s1']).toBe(50);
+    // Danach nicht noch einmal.
+    z = spiele([{ typ: 'weiter' }, wette('s1', null, 0)], z).zustand;
+    expect(kannHierKlauen(z, 's1')).toBe(false);
+    expect(schaetzWette.reduce(z, { typ: 'hierKlauen', spieler: 's1' }, kontext()).ok).toBe(false);
+    // Ohne Wahl: bei der letzten Frage.
+    let ohne = spiele(
+      [...zug('s1', 5), ...zug('s2', 100), ...zug('s3', 0), { typ: 'weiter' }],
+      mitDieb(),
+    ).zustand;
+    ohne = spiele(
+      [...zug('s1', 5), ...zug('s2', 50), ...zug('s3', 0), { typ: 'weiter' }],
+      ohne,
+    ).zustand;
+    expect(kannHierKlauen(spiele([wette('s1', null, 0)], ohne).zustand, 's1')).toBe(false);
+    ohne = spiele([...zug('s1', 5), ...zug('s2', 10), ...zug('s3', 0)], ohne).zustand;
+    expect(ohne.ergebnisse.map((e) => e.geklaut ?? null)).toEqual([null, null, { s1: 's2' }]);
   });
 
   it('hält Schätzungen und Wetten geheim bis zur Auflösung', () => {
@@ -181,11 +217,9 @@ describe('Schätz & Wette (SPEC 6.1 mit Siegerwette)', () => {
     });
   });
 
-  it('skaliert nach SPEC 3.5: 2 Fragen, im Ein-Handy-Modus ab 10 Spielern 1', () => {
-    expect([3, 6, 7, 9, 10, 12].map((n) => fragenAnzahl(n, 'einHandy'))).toEqual([
-      2, 1, 1, 1, 1, 1,
-    ]);
-    expect(fragenAnzahl(12, 'lobby')).toBe(2);
+  it('hat immer 3 Fragen (Wunsch des Nutzers)', () => {
+    expect([3, 6, 12].map((n) => fragenAnzahl(n, 'einHandy'))).toEqual([3, 3, 3]);
+    expect(fragenAnzahl(12, 'lobby')).toBe(3);
   });
 
   it('zählt für die Awards richtige Schätzungen und Einsätze', () => {

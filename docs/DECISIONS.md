@@ -1745,3 +1745,31 @@ Format pro Eintrag:
     - 1. Ein seltener, echter Begriff erscheint. Reihum ist einer der Erfinder und sieht als Einziger die wahre Bedeutung. 2. Der Erfinder schreibt geheim eine falsche Bedeutung (45 Sekunden). 3. Die anderen wählen geheim aus drei Bedeutungen: der wahren, der erfundenen und einem Köder der App.
     - Chips: Wahre gefunden +100. Erfinder +50 pro reingelegtem Spieler. Köder bringt niemandem etwas.
 - **Begründung:** Wunsch des Nutzers (20.12.2026): Man denkt sich zu einem Fachbegriff etwas aus, die anderen wählen aus drei Antworten, zwei falsch und eine richtig. Beim Köder des Computers bekommt keiner Punkte, wer reinfällt, bringt dem Erfinder Punkte, wer richtig liegt, bekommt selbst Punkte. Die Höhe der Chips stammt aus der SPEC.
+
+## 2026-12-21 · Merk dir das und Buchstabensalat: am einen Handy ab 6 Spielern 2 Aufgaben
+
+- **Betrifft:** „Merk dir das und Buchstabensalat: 3 Aufgaben, Gesamtzeit, Wetten“, „Ein Handy: kürzere Spiele“, `ZEITRENNEN` in `src/engine/scoring.ts`, `src/engine/zeitrennen.ts`
+- **Entscheidung:** Im Ein-Handy-Modus spielt ab 6 Spielern jeder nur 2 Aufgaben statt 3. Merk dir das zeigt dann 16 und 20 Symbole, Buchstabensalat Wörter mit 4 und 5 Buchstaben. Bis 5 Spieler und in der Lobby bleiben es 3. Wertung, Wetten und Strafzeiten bleiben gleich; gezählt wird die Gesamtzeit aller Aufgaben. Anleitung und Spielkarten sagen es.
+  - Spielkarte „Merk dir das“:
+    - Prinzip: Merk dir die Dinge und finde, was sich geändert hat.
+    - 1. Chips auf den setzen, der am schnellsten ist. 2. Symbole ansehen (erst 16, dann 20, dann 24), dann ändert sich das Bild. 3. Unten aus 4 tippen, was fehlt oder neu ist. 3-mal (am einen Handy ab 6 Spielern 2-mal), die Zeiten zählen zusammen.
+    - Chips: Platz 1 +100, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Buchstabensalat“:
+    - Prinzip: Ordne die Buchstaben zum richtigen Wort.
+    - 1. Chips auf den setzen, der am schnellsten ist. 2. Gemischte Buchstaben in der richtigen Reihenfolge antippen. 3. 3 Wörter hintereinander (am einen Handy ab 6 Spielern 2), die Zeiten zählen zusammen.
+    - Chips: Platz 1 +100, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg.
+- **Begründung:** Wahl des Nutzers auf der Karte vom 21.12.2026 („Ab 6 Spielern 2 Aufgaben“), damit das Spiel am einen Handy bei vielen Spielern nicht zu lange dauert.
+
+## 2026-12-21 · Schätz & Wette: wieder 3 Fragen, Antwort klauen bei einer Frage
+
+- **Betrifft:** SPEC 6.1, 8 (Antwort klauen), „Schätz & Wette: nur einmal pro Runde setzen“ (aufgehoben), „Ein Handy: kürzere Spiele“ (für Schätz & Wette aufgehoben), „Joker“
+- **Entscheidung:** Der Nutzer hatte „nur einmal setzen“ anders gemeint. Jetzt gilt:
+  - Schätz & Wette hat immer 3 Fragen, am einen Handy und in der Lobby, bei jeder Spielerzahl.
+  - Gewettet wird wieder bei jeder Frage (vor der eigenen Schätzung), wie vor dem 21.12.
+  - Joker „Antwort klauen“: Der Dieb sucht sich eine der 3 Fragen aus. Bei seiner Schätzung steht der Knopf „Bei dieser Frage …s Antwort klauen“; tippt er ihn, zählt bei dieser Frage die Schätzung des Gegners statt seiner. Ohne Wahl wird bei der letzten Frage geklaut (dort steht es als Hinweis). Bei Fachgebiet bleibt es bei allen Antworten.
+  - Anleitung (Besondere Regeln, Joker) und Spielkarte angepasst.
+  - Spielkarte „Schätz & Wette“:
+    - Prinzip: Wette, wer am nächsten dran ist, und schätz dann selbst.
+    - 1. Frage lesen, Chips auf den Besten setzen. 2. Deine Zahl geheim eingeben. 3. Auflösung: Wer war am nächsten dran?
+    - Chips: Beste Schätzung +150. Wetten: richtig doppelt, falsch weg.
+- **Begründung:** Klarstellung des Nutzers (21.12.2026): „dass es bei 3 Runden bleiben sollte, man nur als Spieler, wenn man den Joker Antwort klauen gesetzt hat, eine der 3 Fragen individuell aussuchen darf, dessen Antwort man klaut.“

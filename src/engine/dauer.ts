@@ -13,6 +13,7 @@ import { sprecherAnzahl } from '../games/glaubstDuMir/logic';
 import { durchgaenge } from '../games/innereUhr/logic';
 import { personenAnzahl } from '../games/kennstDuMich/logic';
 import { aufgabenAnzahl } from '../games/exot/logic';
+import { zeitrennenAufgaben } from './zeitrennen';
 import { begriffeAnzahl } from '../games/erfundeneWahrheit/logic';
 import { fragenAnzahl as schaetzFragen } from '../games/schaetzWette/logic';
 import { summerAnzahl } from '../games/summen/logic';
@@ -24,7 +25,6 @@ import {
   RUNDEN,
   SUMMEN,
   UMRISSE_FLAGGEN,
-  ZEITRENNEN,
   ZEITSTRAHL,
 } from './scoring';
 import type { Laenge, Modus, SpielId } from './typen';
@@ -71,11 +71,11 @@ const SCHAETZUNG: Record<SpielId, Schaetzung> = {
     AUFLOESUNG,
   merkDirDas: (n, m) =>
     (m === 'einHandy' ? n * (WEITERGEBEN + 8) : 10) +
-    (m === 'einHandy' ? n : 1) * ZEITRENNEN.aufgaben * (MERK_DIR_DAS.ansehenMs / 1000 + 8) +
+    (m === 'einHandy' ? n : 1) * zeitrennenAufgaben(n, m) * (MERK_DIR_DAS.ansehenMs / 1000 + 8) +
     AUFLOESUNG,
   buchstabensalat: (n, m) =>
     (m === 'einHandy' ? n * (WEITERGEBEN + 8) : 10) +
-    (m === 'einHandy' ? n : 1) * ZEITRENNEN.aufgaben * 18 +
+    (m === 'einHandy' ? n : 1) * zeitrennenAufgaben(n, m) * 18 +
     AUFLOESUNG,
   ruhigeHand: (n, m) => (m === 'einHandy' ? n * (WEITERGEBEN + 8 + 20) : 40) + AUFLOESUNG,
   // Wer zuerst 6 Karten hat: grob 7 Züge pro Spieler.

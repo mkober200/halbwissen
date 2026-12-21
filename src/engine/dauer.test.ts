@@ -2,13 +2,14 @@ import { SPIEL_IDS } from '../games';
 import { dauerSekunden, prognoseMinuten } from './dauer';
 
 describe('Dauer und Prognose (DECISIONS.md „Ein Handy: kürzere Spiele“)', () => {
-  it('schätzt jedes Spiel auf 1 bis 15 Minuten', () => {
+  it('schätzt jedes Spiel auf 1 bis 20 Minuten', () => {
     for (const modus of ['einHandy', 'lobby'] as const) {
       for (const n of [3, 6, 12]) {
         for (const id of SPIEL_IDS) {
           const s = dauerSekunden(id, modus, n);
           expect(s).toBeGreaterThanOrEqual(60);
-          expect(s).toBeLessThanOrEqual(15 * 60);
+          // Schätz & Wette mit 12 Spielern am einen Handy: 3 Fragen reihum, gut 15 Minuten.
+          expect(s).toBeLessThanOrEqual(20 * 60);
         }
       }
     }

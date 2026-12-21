@@ -2,6 +2,7 @@ import type { BasisAktion } from '../../engine/minispiel';
 import { kontext, ok, spielerListe, spieleRunde } from '../../engine/testhilfen';
 import { Zufall } from '../../engine/zufall';
 import {
+  anzahlAufgaben,
   aktuelleAufgabe,
   buchstabensalat,
   type BuchstabensalatAktion,
@@ -204,5 +205,20 @@ describe('Buchstabensalat (SPEC 6.22, DECISIONS.md)', () => {
       }
       expect(buchstabensalat.fertig(z)).toBe(true);
     }
+  });
+
+  it('hat am einen Handy ab 6 Spielern nur 2 Aufgaben (Wahl des Nutzers), in der Lobby immer 3', () => {
+    const sechs = spielerListe(6);
+    const z = buchstabensalat.start({ spieler: sechs, modus: 'einHandy' }, [], new Zufall(1));
+    expect(anzahlAufgaben(z)).toBe(2);
+    expect(z.aufgaben['s1']!.map((a) => a.wort.length)).toEqual([4, 5]);
+    const fuenf = buchstabensalat.start(
+      { spieler: spielerListe(5), modus: 'einHandy' },
+      [],
+      new Zufall(1),
+    );
+    expect(anzahlAufgaben(fuenf)).toBe(3);
+    const lobby = buchstabensalat.start({ spieler: sechs, modus: 'lobby' }, [], new Zufall(1));
+    expect(anzahlAufgaben(lobby)).toBe(3);
   });
 });

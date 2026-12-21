@@ -55,22 +55,26 @@ export type SchaetzWetteZustand = {
   schaetzungen: Record<SpielerId, number | null>;
   wetten: Record<SpielerId, Wette | null>;
   ergebnisse: FragenErgebnis[];
-  /**
-   * Wer in dieser Runde schon gesetzt hat (DECISIONS.md „Schätz & Wette: nur einmal setzen“).
-   * Fehlt bei alten Ständen, dann gilt: noch niemand.
-   */
+  /** Veraltet (bis 21.12.2026 „nur einmal setzen“), wird nicht mehr gelesen. */
   hatGesetzt?: SpielerId[];
-  /** Joker „Antwort klauen“ (SPEC 8): Dieb → Gegner, gilt für jede Frage der Runde. */
+  /** Joker „Antwort klauen“ (SPEC 8): Dieb → Gegner. */
   klauen?: Record<SpielerId, SpielerId>;
+  /**
+   * Bei welcher Frage (Index) der Dieb klaut (DECISIONS.md „Schätz & Wette: wieder 3 Fragen,
+   * Antwort klauen bei einer Frage“). Ohne Wahl gilt die letzte Frage.
+   */
+  klauFrage?: Record<SpielerId, number>;
 };
 
 export type SchaetzWetteAktion =
   | { typ: 'schaetzung'; spieler: SpielerId; wert: number }
-  | { typ: 'wette'; spieler: SpielerId; auf: SpielerId | null; einsatz: number };
+  | { typ: 'wette'; spieler: SpielerId; auf: SpielerId | null; einsatz: number }
+  /** Joker „Antwort klauen“: Der Dieb klaut bei der aktuellen Frage. */
+  | { typ: 'hierKlauen'; spieler: SpielerId };
 
-/** Fragen pro Auftritt: 2, im Ein-Handy-Modus ab 6 Spielern 1 (DECISIONS.md „Ein Handy: kürzere Spiele“). */
-export function fragenAnzahl(spielerzahl: number, modus: Modus): number {
-  return modus === 'einHandy' && spielerzahl >= 6 ? 1 : 2;
+/** Fragen pro Auftritt: immer 3 (Wunsch des Nutzers 21.12.2026). */
+export function fragenAnzahl(_spielerzahl: number, _modus: Modus): number {
+  return 3;
 }
 
 /** Größte erlaubte Schätzung: schützt vor Überläufen in der Anzeige. */
@@ -81,25 +85,33 @@ function offen(z: SchaetzWetteZustand): SpielerId[] {
   return offeneSpieler(z.teilnehmer, z.schaetzungen);
 }
 
-/**
- * Muss dieser Spieler gerade wetten (noch keine Wette, also auch keine Schätzung)? Pro Runde
- * setzt jeder höchstens einmal: Wer bei einer früheren Frage gesetzt hat, schätzt nur noch.
- */
+/** Muss dieser Spieler gerade wetten (noch keine Wette, also auch keine Schätzung)? */
 export function wettetGerade(z: SchaetzWetteZustand, id: SpielerId): boolean {
-  return z.schritt === 'schaetzen' && !(id in z.wetten) && !(z.hatGesetzt ?? []).includes(id);
+  return z.schritt === 'schaetzen' && !(id in z.wetten);
 }
 
-/** Wer nach dieser Frage schon gesetzt hat: die bisherigen und alle mit Einsatz jetzt. */
-function nachDerFrage(z: SchaetzWetteZustand): SpielerId[] {
-  const jetzt = Object.entries(z.wetten)
-    .filter(([, w]) => w && w.einsatz > 0)
-    .map(([id]) => id);
-  return [...new Set([...(z.hatGesetzt ?? []), ...jetzt])];
+/** Joker „Antwort klauen“: Bei welcher Frage klaut dieser Dieb? Ohne Wahl bei der letzten. */
+export function klauFrageVon(z: SchaetzWetteZustand, dieb: SpielerId): number {
+  return z.klauFrage?.[dieb] ?? z.fragen.length - 1;
 }
 
-/** Darf dieser Spieler bei einer späteren Frage noch setzen? (Hinweis in der Eingabe) */
-export function nochEineFrage(z: SchaetzWetteZustand): boolean {
-  return z.index < z.fragen.length - 1;
+/** Darf der Dieb bei der aktuellen Frage noch „Hier klauen“ wählen? */
+export function kannHierKlauen(z: SchaetzWetteZustand, id: SpielerId): boolean {
+  return (
+    z.schritt === 'schaetzen' &&
+    !!z.klauen?.[id] &&
+    z.klauFrage?.[id] === undefined &&
+    z.index < z.fragen.length - 1 &&
+    offen(z).includes(id) &&
+    !wettetGerade(z, id)
+  );
+}
+
+/** Die Diebstähle, die bei der aktuellen Frage gelten. */
+function klauenHier(z: SchaetzWetteZustand): Record<SpielerId, SpielerId> {
+  return Object.fromEntries(
+    Object.entries(z.klauen ?? {}).filter(([dieb]) => klauFrageVon(z, dieb) === z.index),
+  );
 }
 
 function nachEingabe(z: SchaetzWetteZustand): Schrittergebnis<SchaetzWetteZustand> {
@@ -111,9 +123,10 @@ function aufloesen(z: SchaetzWetteZustand): Schrittergebnis<SchaetzWetteZustand>
   const frage = z.fragen[z.index];
   if (!frage) return { zustand: { ...z, schritt: 'fertig' } };
   // Antwort klauen: nach der Eingabe übernimmt der Dieb die Schätzung des Gegners (SPEC 8).
-  const schaetzungen = mitGeklautem(z.schaetzungen, z.klauen, (w) => typeof w === 'number');
+  const klauen = klauenHier(z);
+  const schaetzungen = mitGeklautem(z.schaetzungen, klauen, (w) => typeof w === 'number');
   const geklaut = Object.fromEntries(
-    Object.entries(z.klauen ?? {}).filter(
+    Object.entries(klauen).filter(
       ([dieb, opfer]) => dieb in z.schaetzungen && typeof z.schaetzungen[opfer] === 'number',
     ),
   );
@@ -247,6 +260,12 @@ export const schaetzWette: Minispiel<SchaetzWetteZustand, SchaetzWetteAktion, Sc
           zustand: { ...z, wetten: { ...z.wetten, [aktion.spieler]: normalisiere(wette) } },
         });
       }
+      case 'hierKlauen': {
+        if (!kannHierKlauen(z, aktion.spieler)) return fehler('nicht-erlaubt');
+        return erfolg({
+          zustand: { ...z, klauFrage: { ...z.klauFrage, [aktion.spieler]: z.index } },
+        });
+      }
       case 'zeitAbgelaufen': {
         // Läuft die Zeit ab, zählt, was fehlt, als keine Eingabe (SPEC 4.7).
         if (z.schritt !== 'schaetzen' || !offen(z).includes(aktion.spieler))
@@ -272,7 +291,6 @@ export const schaetzWette: Minispiel<SchaetzWetteZustand, SchaetzWetteAktion, Sc
             schritt: 'schaetzen',
             schaetzungen: {},
             wetten: {},
-            hatGesetzt: nachDerFrage(z),
           },
         });
       }
@@ -291,7 +309,6 @@ export const schaetzWette: Minispiel<SchaetzWetteZustand, SchaetzWetteAktion, Sc
       teilnehmer,
       schaetzungen: ohne(z.schaetzungen),
       wetten: ohne(z.wetten),
-      ...(z.hatGesetzt ? { hatGesetzt: z.hatGesetzt.filter((id) => id !== spieler) } : {}),
     };
     return z.schritt === 'schaetzen' ? nachEingabe(neu) : { zustand: neu };
   },
@@ -330,6 +347,7 @@ export const schaetzWette: Minispiel<SchaetzWetteZustand, SchaetzWetteAktion, Sc
     if (!spieler) return { typ: 'weiter' };
     const wurf = zufall.zahl();
     if (wurf < 0.08) return { typ: 'zeitAbgelaufen', spieler };
+    if (kannHierKlauen(z, spieler) && wurf < 0.3) return { typ: 'hierKlauen', spieler };
     if (wettetGerade(z, spieler)) {
       const wette = zufallsWette(z.teilnehmer, kontext.chips[spieler] ?? 0, () => zufall.zahl());
       return { typ: 'wette', spieler, ...wette };

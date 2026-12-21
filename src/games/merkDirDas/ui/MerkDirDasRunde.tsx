@@ -31,6 +31,7 @@ import { useHaptik } from '@/ui/zugang';
 import {
   aktuelleAufgabe,
   type Aufgabe,
+  anzahlAufgaben,
   aufgabenNummer,
   merkDirDas,
   type MerkDirDasAktion,
@@ -175,11 +176,11 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
         titel={
           nummer === 0
             ? t('merkDirDas.bereit', { name: s.name })
-            : t('merkDirDas.aufgabe', { nummer: nummer + 1, anzahl: ZEITRENNEN.aufgaben })
+            : t('merkDirDas.aufgabe', { nummer: nummer + 1, anzahl: anzahlAufgaben(z) })
         }
         oben={
           nummer === 0
-            ? t('merkDirDas.aufgabe', { nummer: 1, anzahl: ZEITRENNEN.aufgaben })
+            ? t('merkDirDas.aufgabe', { nummer: 1, anzahl: anzahlAufgaben(z) })
             : undefined
         }
         obenTestID="md-aufgabe"
@@ -450,7 +451,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
               : t('merkDirDas.gesamtZeit', {
                   sekunden: (gesamt / 1000).toFixed(1).replace('.', ','),
                   richtig,
-                  anzahl: ZEITRENNEN.aufgaben,
+                  anzahl: anzahlAufgaben(z),
                 }),
           ];
           if (e.platz[id] !== undefined)

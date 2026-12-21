@@ -25,8 +25,9 @@ describe('Lobby: kürzere Spiele', () => {
       expect(fragenAnzahl(n, 'lobby')).toBe(2);
       expect(personenAnzahl(n, 'lobby')).toBe(2);
       expect(summerAnzahl(n, 'lobby')).toBe(2);
-      // Unverändert: Schätz & Wette 2 Fragen, Fachgebiet 3 Fragen pro Spieler.
-      expect(schaetzFragen(n, 'lobby')).toBe(2);
+      // Schätz & Wette hat immer 3 Fragen (DECISIONS.md „Schätz & Wette: wieder 3 Fragen …“),
+      // Fachgebiet 3 Fragen pro Spieler.
+      expect(schaetzFragen(n, 'lobby')).toBe(3);
       expect(fragenProSpieler(n, 'lobby')).toBe(3);
     }
     expect([sprecherAnzahl('lobby'), sprecherAnzahl('einHandy')]).toEqual([2, 3]);

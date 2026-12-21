@@ -22,7 +22,7 @@ import {
   type Schritt,
   type Schrittergebnis,
 } from '../../engine/minispiel';
-import { BUCHSTABENSALAT, ZEITRENNEN } from '../../engine/scoring';
+import { BUCHSTABENSALAT } from '../../engine/scoring';
 import {
   addiere,
   normalisiere,
@@ -32,7 +32,7 @@ import {
   zufallsWette,
 } from '../../engine/siegerwette';
 import { TIMER_MS } from '../../engine/timer';
-import { werteZeitrennen } from '../../engine/zeitrennen';
+import { werteZeitrennen, aufgabenInPartie, zeitrennenAufgaben } from '../../engine/zeitrennen';
 import { erfolg, fehler, type SpielerId } from '../../engine/typen';
 import type { Zufall } from '../../engine/zufall';
 
@@ -121,11 +121,16 @@ export function aktuelleAufgabe(
   return z.aufgaben[id]?.[wortNummer(z, id)];
 }
 
+/** Wörter pro Spieler in dieser Partie (3, am einen Handy ab 6 Spielern 2: die zwei kürzeren). */
+export function anzahlAufgaben(z: BuchstabensalatZustand): number {
+  return aufgabenInPartie(z.aufgaben);
+}
+
 /** Erst wetten alle; dann Ein Handy: einer nach dem anderen alle 3 Wörter, Lobby: im Gleichschritt. */
 function offen(z: BuchstabensalatZustand): SpielerId[] {
   if (z.schritt === 'wetten') return z.teilnehmer.filter((id) => !(id in z.wetten));
   if (z.schritt !== 'spielen') return [];
-  const nochDa = z.teilnehmer.filter((id) => wortNummer(z, id) < ZEITRENNEN.aufgaben);
+  const nochDa = z.teilnehmer.filter((id) => wortNummer(z, id) < anzahlAufgaben(z));
   if (z.modus === 'einHandy') return nochDa.slice(0, 1);
   const min = Math.min(...nochDa.map((id) => wortNummer(z, id)));
   return nochDa.filter((id) => wortNummer(z, id) === min);
@@ -187,7 +192,8 @@ export const buchstabensalat: Minispiel<BuchstabensalatZustand, BuchstabensalatA
     const benutzt = new Set<string>();
     const lobby = kontext.modus === 'lobby';
     // Pro Länge so viele Wörter wie nötig (Lobby: eines für alle).
-    const proLaenge = BUCHSTABENSALAT.laengen.map((laenge) =>
+    const anzahl = zeitrennenAufgaben(teilnehmer.length, kontext.modus);
+    const proLaenge = BUCHSTABENSALAT.laengen.slice(0, anzahl).map((laenge) =>
       zieheWoerter(laenge, lobby ? 1 : teilnehmer.length, benutzt, zufall).map((w) => ({
         wortId: w.id,
         wort: w.wort,

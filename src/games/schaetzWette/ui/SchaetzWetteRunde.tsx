@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import type { SpielerId } from '@/engine/typen';
+import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { abstand } from '@/ui/tokens';
 import { mitEinheit } from '@/ui/zahlen';
@@ -24,7 +25,8 @@ import {
   schaetzWette,
   type SchaetzWetteAktion,
   type SchaetzWetteZustand,
-  nochEineFrage,
+  kannHierKlauen,
+  klauFrageVon,
   wettetGerade,
 } from '../logic';
 import { einheitHinweis, SchaetzEingabe } from './SchaetzEingabe';
@@ -76,14 +78,16 @@ export function SchaetzWetteRunde(props: Props) {
             spieler={z.teilnehmer.map((id) => spielerMitId(spieler, id))}
             chips={spielerMitId(spieler, am).chips}
             frage={t('schaetzWette.wetteFrage')}
-            {...(nochEineFrage(z) ? { einsatzFrage: t('schaetzWette.einsatzEinmal') } : {})}
             onAbgeben={(wette) => senden({ typ: 'wette', spieler: am, ...wette })}
           />
         ) : (
-          <SchaetzEingabe
-            einheit={frage.einheit}
-            onFertig={(wert) => senden({ typ: 'schaetzung', spieler: am, wert })}
-          />
+          <>
+            <KlauenHinweis {...props} am={am} />
+            <SchaetzEingabe
+              einheit={frage.einheit}
+              onFertig={(wert) => senden({ typ: 'schaetzung', spieler: am, wert })}
+            />
+          </>
         )}
       </Reihum>
     );
@@ -97,6 +101,33 @@ export function SchaetzWetteRunde(props: Props) {
     );
   }
   return null;
+}
+
+/**
+ * Joker „Antwort klauen“: Der Dieb sucht sich eine der Fragen aus (DECISIONS.md „Schätz & Wette:
+ * wieder 3 Fragen, Antwort klauen bei einer Frage“). Ohne Wahl klaut er bei der letzten.
+ */
+function KlauenHinweis({ zustand: z, spieler, senden, am }: Props & { am: SpielerId }) {
+  const { t } = useTranslation();
+  const opfer = z.klauen?.[am];
+  if (!opfer) return null;
+  const name = spielerMitId(spieler, opfer).name;
+  if (kannHierKlauen(z, am)) {
+    return (
+      <Knopf
+        titel={t('schaetzWette.hierKlauen', { name })}
+        art="zweit"
+        onPress={() => senden({ typ: 'hierKlauen', spieler: am })}
+        testID="hier-klauen"
+      />
+    );
+  }
+  if (klauFrageVon(z, am) !== z.index) return null;
+  return (
+    <Schrift art="klein" mittig testID="klaut-hier">
+      {t('schaetzWette.klautHier', { name })}
+    </Schrift>
+  );
 }
 
 /** Richtige Zahl, Quelle, Zusatzfakt und wer was gewonnen hat (SPEC 6.1 Schritt 4). */
