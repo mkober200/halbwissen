@@ -2166,3 +2166,9 @@ Format pro Eintrag:
     - 1. Die App teilt euch in Paare, bei ungerader Zahl gibt es eine Dreiergruppe. Jede Gruppe hat einen Topf: 100 Chips pro Kopf. 2. Alle verhandeln 45 Sekunden laut. Dann fordert jeder verdeckt, wie viel er aus dem Topf will. 3. Passt alles in den Topf, bekommt jeder seine Forderung. Sonst bekommt die ganze Gruppe nichts. Zwei Runden mit neuen Gruppen.
     - Chips: Die eigene Forderung, wenn die Gruppe zusammen nicht mehr als den Topf fordert. Sonst nichts. Höchstens 300 pro Spiel.
 - **Begründung:** Wunsch des Nutzers bei der Gesamtprüfung am 21.12.2026: Anleitung und Spielbeschreibungen sollen leicht zu verstehen, aber nicht zu kurz und ungenau sein, und Unterschiede zwischen Ein Handy und Lobby nennen.
+
+## 2026-12-21 · Web-App ruht
+
+- **Betrifft:** „Web-App für Handys ohne App Store“
+- **Entscheidung:** Die Arbeit an der Web-App ruht. Getestet wird weiter über Expo Go. Der Code für den Browser bleibt im Repository (er ändert nichts an der App), die Seite `halbwissen.expo.app` bleibt mit dem letzten Stand online, wird aber nicht mehr aktualisiert. Offen beim Anhalten: doppelter Tipp auf dem iPhone (Innere Uhr stoppte sofort, Einführung übersprang eine Karte).
+- **Begründung:** Wunsch des Nutzers am 21.12.2026: „lass das mit der web app erstmal, das funktioniert nicht gut, mache es weiterhin über die expo app“.
