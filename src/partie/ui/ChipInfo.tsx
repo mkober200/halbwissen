@@ -47,7 +47,7 @@ export function postenText(
         ? 'partie.chipInfo.posten.finaleGewonnen'
         : 'partie.chipInfo.posten.finaleVerloren',
     );
-  } else if (p.art === 'platz' || p.art === 'hoechstens') {
+  } else if (p.art === 'platz' || p.art === 'hoechstens' || p.art === 'nachHinweis') {
     text = t(`partie.chipInfo.posten.${p.art}`, { anzahl: p.anzahl ?? 1 });
   } else {
     text = t(`partie.chipInfo.posten.${p.art}`, { count: p.anzahl ?? 1 });

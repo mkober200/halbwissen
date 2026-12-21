@@ -54,6 +54,10 @@ export type PostenArt =
   | 'gleicheAntwort'
   /** Abzug, weil ein Spiel höchstens so viele Chips pro Auftritt bringt; `anzahl` = Höchstwert. */
   | 'hoechstens'
+  /** Fünf Hinweise: richtig nach Hinweis `anzahl`. */
+  | 'nachHinweis'
+  /** Fünf Hinweise: falsch geraten. */
+  | 'falschGeraten'
   /** Finale: freier Einsatz gewonnen oder verloren (`betrag` positiv oder negativ). */
   | 'finale';
 

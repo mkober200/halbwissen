@@ -687,6 +687,8 @@
         "reingefallen_other": "{{count}} Spieler auf die Erfindung reingefallen",
         "gleicheAntwort_one": "1 Spieler mit derselben Antwort",
         "gleicheAntwort_other": "{{count}} Spieler mit derselben Antwort",
+        "nachHinweis": "Richtig nach Hinweis {{anzahl}}",
+        "falschGeraten": "Falsch geraten",
         "hoechstens": "Mehr als {{anzahl}} gibt es hier nicht",
         "finaleGewonnen": "Finale-Einsatz gewonnen",
         "finaleVerloren": "Finale-Einsatz verloren"

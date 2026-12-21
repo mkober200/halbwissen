@@ -1953,9 +1953,9 @@ Format pro Eintrag:
 
 ## 2026-12-21 · Info-Knopf: Chips nach Posten
 
-- **Betrifft:** „Info-Knopf in der Auflösung“ (ersetzt dort „Nicht enthalten“), alle 22 Spiele und das Finale, SPEC 15 (Anleitung, Einführung)
+- **Betrifft:** „Info-Knopf in der Auflösung“ (ersetzt dort „Nicht enthalten“), alle 23 Spiele und das Finale, SPEC 15 (Anleitung, Einführung)
 - **Entscheidung:** Das Fenster hinter dem „!“ zeigt unter den Angaben der Runde einen Abschnitt „So setzen sich die Chips zusammen“: jeder Posten in einer Zeile mit seiner grünen oder roten Pille, darunter wie bisher „Chips in dieser Runde“.
-  - **Posten:** Platz (Skill-Spiele und bester Tipp), Wette auf … gewonnen / verloren / Gleichstand mit Einsatz zurück, richtig getippt, genau oder um eins getroffen, Spieler reingelegt, richtig eingeschätzt, richtige Antworten, Inhalt der Tüte und Gebot, Duell gewonnen, Treffer und Tempobonus, gesummter Song erraten, Antworten gefunden, einzigartige Antwort, echte Bedeutung erkannt, auf die Erfindung reingefallen, gleiche Antwort, Finale-Einsatz.
+  - **Posten:** Platz (Skill-Spiele und bester Tipp), Wette auf … gewonnen / verloren / Gleichstand mit Einsatz zurück, richtig getippt, genau oder um eins getroffen, Spieler reingelegt, richtig eingeschätzt, richtige Antworten, Inhalt der Tüte und Gebot, Duell gewonnen, Treffer und Tempobonus, gesummter Song erraten, Antworten gefunden, einzigartige Antwort, echte Bedeutung erkannt, auf die Erfindung reingefallen, gleiche Antwort, richtig nach Hinweis N oder falsch geraten (Fünf Hinweise), Finale-Einsatz.
   - **Deckel:** Bringt ein Spiel mehr, als es pro Auftritt geben darf, steht der volle Betrag da und darunter ein Abzug „Mehr als N gibt es hier nicht“.
   - **Joker „Doppelter Einsatz“:** Ist die Runde im Plus, kommt eine Zeile „Joker ‚Doppelter Einsatz‘“ mit demselben Betrag dazu. Verluste zählen einfach. Die Chip-Pille in der Zeile zeigt Verluste jetzt ebenfalls einfach (vorher fälschlich verdoppelt angezeigt, gerechnet wurde schon richtig).
   - **Wer von uns …?:** Die Wett-Posten nennen kein Ziel, damit geheim bleibt, wer für wen gestimmt hat.

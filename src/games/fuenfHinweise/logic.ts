@@ -9,6 +9,7 @@
  */
 import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
 import { bisHier, ichZuerst, nurEigene } from '../../engine/minispiel';
+import type { Posten } from '../../engine/posten';
 import { FUENF_HINWEISE } from '../../engine/scoring';
 import { korrekturGrenzen, levenshtein, normalisiere } from '../../content/antwort';
 import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
@@ -137,6 +138,24 @@ export const fuenfHinweise: Minispiel<FuenfHinweiseZustand, FuenfHinweiseAktion,
   langsam: false,
   einstieg: false,
   geheimeSchluessel: ['raetsel', 'versuche'],
+
+  // Ein Posten pro Spieler, der geraten hat: richtig nach Hinweis N oder falsch geraten.
+  posten(z) {
+    if (z.schritt !== 'aufloesung') return null;
+    return Object.fromEntries(
+      Object.entries(z.versuche)
+        .filter(([id]) => z.teilnehmer.includes(id))
+        .map(([id, v]) => [
+          id,
+          [
+            v.richtig
+              ? { art: 'nachHinweis', betrag: chipsFuerVersuch(v), anzahl: v.hinweis + 1 }
+              : { art: 'falschGeraten', betrag: chipsFuerVersuch(v) },
+          ] satisfies Posten[],
+        ])
+        .filter(([, posten]) => (posten as Posten[])[0]!.betrag !== 0),
+    );
+  },
 
   inhaltsbedarf: () => FUENF_HINWEISE.raetsel,
 

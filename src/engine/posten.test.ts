@@ -158,6 +158,7 @@ describe('Posten in echten Partien', () => {
       'exot',
       'erfundeneWahrheit',
       'einerMeinung',
+      'fuenfHinweise',
       'finale',
     ];
     expect(alle.filter((id) => !geprueft.has(id))).toEqual([]);
