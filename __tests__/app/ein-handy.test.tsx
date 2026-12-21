@@ -4,6 +4,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import { FluechtigerGesehenSpeicher } from '@/content/gesehen';
 import { useEinstellungsStore } from '@/einstellungen/store';
+import { SPIEL_IDS } from '@/games';
 import { useSpielerAuswahl } from '@/partie/auswahl';
 import { FluechtigerMitspielerSpeicher, ICH } from '@/partie/mitspieler';
 import { setzeDienste, usePartieStore, verlassePartie } from '@/partie/store';
@@ -42,7 +43,12 @@ beforeEach(() => {
   });
 });
 
-afterEach(() => verlassePartie());
+afterEach(() => {
+  verlassePartie();
+  useEinstellungsStore.setState((z) => ({
+    werte: { ...z.werte, joker: true, abgewaehlteSpiele: [] },
+  }));
+});
 
 describe('Ein Handy: Spieler wählen', () => {
   it('hat das eigene Profil schon drin und startet erst ab 3 Spielern', async () => {
@@ -78,6 +84,43 @@ describe('Ein Handy: Spieler wählen', () => {
       'Cem',
     ]);
     expect(mockRouter.replace).toHaveBeenCalledWith('/partie');
+  });
+
+  it('zeigt die Hausregeln, wird mit wenigen Spielen kürzer und startet mit ihnen', async () => {
+    await mitspieler.merke(
+      [
+        { id: 'm1', name: 'Ben', avatar: null },
+        { id: 'm2', name: 'Cem', avatar: null },
+      ],
+      10,
+    );
+    const alle = SPIEL_IDS.length;
+    const nur = ['schaetzWette', 'innereUhr', 'fachgebiet', 'chipturm'];
+    useEinstellungsStore.setState((z) => ({
+      werte: {
+        ...z.werte,
+        joker: false,
+        abgewaehlteSpiele: SPIEL_IDS.filter((id) => !nur.includes(id)),
+      },
+    }));
+    await render(<EinHandy />);
+    await geladen();
+    expect(screen.getByTestId('hausregeln-zeile')).toHaveTextContent(
+      `4 von ${alle} Spielen, Joker aus.`,
+    );
+    expect(screen.getByTestId('ein-handy-kuerzer')).toHaveTextContent(/kürzer: 4 Spiele/);
+    await fireEvent.press(screen.getByTestId('hausregeln-zeile-knopf'));
+    expect(mockRouter.push).toHaveBeenCalledWith('/hausregeln');
+    await fireEvent.press(screen.getByTestId('ein-handy-starten'));
+    await geladen();
+    const z = usePartieStore.getState().zustand!;
+    expect(z.joker.an).toBe(false);
+    expect(
+      z.plan
+        .filter((p) => p.id !== 'finale')
+        .map((p) => p.id)
+        .sort(),
+    ).toEqual([...nur].sort());
   });
 
   it('holt entfernte Mitspieler mit einem Tipp zurück', async () => {

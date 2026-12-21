@@ -291,6 +291,9 @@ export async function starteEinHandyPartie(
       gesehen,
       einrichtung.altersstufe ?? dienste.altersstufe(),
     ),
+    // Hausregeln (SPEC 15.2); eine Revanche übernimmt sie mit der Einrichtung.
+    joker: einrichtung.joker,
+    nurSpiele: einrichtung.nurSpiele,
   });
   if (!ergebnis.ok) return ergebnis;
 

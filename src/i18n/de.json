@@ -520,7 +520,7 @@
     "zuschauerAnzahl_other": "{{count}} Zuschauer",
     "einladen": "Einladen",
     "einladung": "Spiel mit bei HALBWISSEN! Code: {{code}}\n{{link}}",
-    "kuerzer": "In der Lobby gibt es bisher {{anzahl}} Spiele und das Finale. Weitere folgen.",
+    "kuerzer": "Es stehen nur {{anzahl}} Minispiele zur Wahl (Hausregeln und Spielerzahl). Darum ist diese Partie kürzer: {{anzahl}} Spiele und das Finale.",
     "einstellungen": "Einstellungen",
     "einstellungenText": "{{stufe}} · {{laenge}}",
     "tippFernseher": "Tipp: Spiegle dein Handy auf den Fernseher, dann sehen alle das Spielfeld.",
@@ -581,7 +581,8 @@
       "titel": "Ablauf einer Partie",
       "p1": "Wählt die Länge: Kurz (6 Runden), Normal (10 Runden) oder Lang (15 Runden). Unter jeder Länge steht grau, wie lange es mit eurer Spielerzahl ungefähr dauert. Am einen Handy dauert es mit mehr Spielern länger, weil das Handy herumgeht.",
       "p2": "Jede Runde ist ein Minispiel. Eine Walze lost es aus: Sie läuft durch alle Spiele, wird langsamer und bleibt auf einem stehen (Tippen überspringt). Danach erklärt eine Spielkarte, wie es geht. Kennen alle das Spiel schon (zweimal gespielt), kommt nur ein kurzes Banner, und es geht nach 4 Sekunden von selbst los. Das „?“ zeigt die Anleitung jederzeit.",
-      "p3": "Nach jeder Runde seht ihr, wer Chips gewonnen oder verloren hat, und den Zwischenstand."
+      "p3": "Nach jeder Runde seht ihr, wer Chips gewonnen oder verloren hat, und den Zwischenstand.",
+      "p4": "Hausregeln: Beim Einrichten tippt ihr auf „Hausregeln ändern“. Dort schaltet ihr die Joker aus oder wählt einzelne Spiele oder ganze Säulen ab. Abgewählte Spiele lost die Walze nie aus, auch nicht per Veto. Bleiben weniger Spiele übrig als Runden, wird die Partie kürzer; das steht vor dem Start unter der Länge. Das Handy merkt sich die Hausregeln für die nächsten Partien. In der Lobby stellt sie der Host auf seinem Handy ein."
     },
     "chips": {
       "titel": "Chips und Einsätze",
@@ -601,7 +602,8 @@
     "joker": {
       "titel": "Joker",
       "p1": "Jeder bekommt zu Beginn eine Joker-Karte: Zeit halbieren (ein Gegner hat zum Antworten nur die halbe Zeit, nur bei Schätz & Wette, Fachgebiet und Höher oder tiefer), Antwort klauen (du übernimmst die Antwort eines Gegners, nur bei Schätz & Wette bei einer Frage deiner Wahl und bei Fachgebiet), Doppelter Einsatz (deine Gewinne der Runde zählen doppelt, Verluste nur einfach) oder Veto (das angesagte Spiel wird gegen ein zufällig gelostes getauscht, immer außer im Finale).",
-      "p2": "Du setzt ihn vor einer Runde ein: Auf der Spielkarte oder im Banner auf „Joker einsetzen“ tippen. Einmal pro Partie. Im Finale gibt es keine Joker."
+      "p2": "Du setzt ihn vor einer Runde ein: Auf der Spielkarte oder im Banner auf „Joker einsetzen“ tippen. Einmal pro Partie. Im Finale gibt es keine Joker.",
+      "p3": "Ohne Joker spielen: In den Hausregeln den Schalter „Joker“ ausschalten."
     },
     "sonderregeln": {
       "titel": "Besondere Regeln",
@@ -678,7 +680,7 @@
     "kurz": "Kurz",
     "normal": "Normal",
     "lang": "Lang",
-    "kuerzer": "Es gibt erst {{anzahl}} Minispiele. Darum ist diese Partie kürzer: {{anzahl}} Spiele und das Finale.",
+    "kuerzer": "Es stehen nur {{anzahl}} Minispiele zur Wahl (Hausregeln und Spielerzahl). Darum ist diese Partie kürzer: {{anzahl}} Spiele und das Finale.",
     "mindestens": "Ihr braucht mindestens {{anzahl}} Spieler.",
     "starten": "Spiel starten",
     "hinzufuegen": "Hinzufügen",
@@ -1579,5 +1581,23 @@
     "zusammen": "Alle zusammen",
     "eineRunde": "Eine Runde",
     "zeile": "gab {{betraege}}"
+  },
+  "hausregeln": {
+    "titel": "Hausregeln",
+    "hinweis": "Stellt euren Abend selbst zusammen. Das gilt für alle nächsten Partien auf diesem Handy, am einen Handy und wenn du eine Lobby leitest.",
+    "joker": "Joker",
+    "jokerBeschreibung": "Aus: Niemand bekommt eine Joker-Karte, es gibt kein Ziehen und kein „Joker einsetzen“.",
+    "spiele": "Spiele ({{anzahl}} von {{von}} an)",
+    "alleAn": "Alle an",
+    "alleAus": "Alle aus",
+    "abSpielern": "Nur ab {{anzahl}} Spielern.",
+    "letztesSpiel": "Mindestens ein Spiel bleibt an.",
+    "fertig": "Fertig",
+    "aendern": "Hausregeln ändern",
+    "alleSpiele": "Alle {{anzahl}} Spiele",
+    "einigeSpiele": "{{anzahl}} von {{von}} Spielen",
+    "jokerAn": "Joker an",
+    "jokerAus": "Joker aus",
+    "zusammenfassung": "{{spiele}}, {{joker}}."
   }
 }

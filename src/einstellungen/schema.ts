@@ -43,6 +43,13 @@ export const einstellungenSchema = z.object({
   farbschema: z.enum(FARBSCHEMATA).catch('system'),
   altersstufe: z.enum(ALTERSSTUFEN).catch('standard'),
   einfuehrungGesehen: z.boolean().catch(false),
+  /** Hausregel „Joker an/aus“ (SPEC 8, 15.2), gilt für die nächsten Partien auf diesem Handy. */
+  joker: z.boolean().catch(true),
+  /**
+   * Hausregel „Einzelne Minispiele an/aus“ (SPEC 15.2). Gespeichert werden die abgewählten
+   * Spiele, damit neue Spiele nach einem Update von selbst dabei sind.
+   */
+  abgewaehlteSpiele: z.array(z.string()).catch([]),
 });
 
 export type Einstellungen = z.infer<typeof einstellungenSchema>;

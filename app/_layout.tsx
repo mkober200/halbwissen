@@ -67,6 +67,7 @@ export default function RootLayout() {
         <Stack.Screen name="einfuehrung" options={{ animation: 'fade', gestureEnabled: false }} />
         <Stack.Screen name="spielen" />
         <Stack.Screen name="anleitung" />
+        <Stack.Screen name="hausregeln" />
         <Stack.Screen name="ein-handy/index" />
         <Stack.Screen name="ein-handy/neuer-spieler" options={{ presentation: 'modal' }} />
         {/* Während der Partie führt Zurück ins Host-Menü, nie aus der Partie (DECISIONS.md). */}

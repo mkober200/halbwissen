@@ -20,7 +20,12 @@ const ABSCHNITTE = [
   { id: 'modi', absaetze: ['anleitung.modi.p1', 'anleitung.modi.p2', 'anleitung.modi.p3'] },
   {
     id: 'ablauf',
-    absaetze: ['anleitung.ablauf.p1', 'anleitung.ablauf.p2', 'anleitung.ablauf.p3'],
+    absaetze: [
+      'anleitung.ablauf.p1',
+      'anleitung.ablauf.p2',
+      'anleitung.ablauf.p3',
+      'anleitung.ablauf.p4',
+    ],
   },
   {
     id: 'chips',
@@ -34,7 +39,7 @@ const ABSCHNITTE = [
     ],
   },
   { id: 'plaetze', absaetze: ['anleitung.plaetze.p1'] },
-  { id: 'joker', absaetze: ['anleitung.joker.p1', 'anleitung.joker.p2'] },
+  { id: 'joker', absaetze: ['anleitung.joker.p1', 'anleitung.joker.p2', 'anleitung.joker.p3'] },
   {
     id: 'zeitrennen',
     absaetze: [

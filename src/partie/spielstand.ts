@@ -16,7 +16,15 @@ import { type Ablage, liesAblage, loescheAblage, schreibeAblage } from '../speic
  */
 export const SPIELSTAND_FORMAT = 1;
 
-export type Einrichtung = { spieler: NeuerSpieler[]; laenge: Laenge; altersstufe?: Altersstufe };
+export type Einrichtung = {
+  spieler: NeuerSpieler[];
+  laenge: Laenge;
+  altersstufe?: Altersstufe;
+  /** Hausregel „Joker an/aus“; ohne Angabe an. */
+  joker?: boolean;
+  /** Hausregel „Einzelne Minispiele an/aus“: nur diese Spiele; ohne Angabe alle. */
+  nurSpiele?: SpielId[];
+};
 
 export type Spielstand = {
   format: number;

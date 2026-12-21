@@ -7,6 +7,7 @@
 import { create } from 'zustand';
 
 import { inhaltsQuelle } from '../content/ziehen';
+import { useEinstellungsStore } from '../einstellungen/store';
 import { gesehenInRunde, neuePartie, type PartieAktion } from '../engine/partie';
 import { type Ergebnis, erfolg, fehler } from '../engine/typen';
 import type { LobbyDienst, RaumZugang } from '../net/dienst';
@@ -14,6 +15,7 @@ import { HostSitzung } from '../net/HostSitzung';
 import { LobbyVerbindung } from '../net/LobbyVerbindung';
 import type { LobbySicht, PartieAnleger, SitzungsEnde } from '../net/sitzung';
 import { echteUhr } from '../net/uhr';
+import { aktiveSpiele } from '../partie/hausregeln';
 import { holeDienste, usePartieStore } from '../partie/store';
 import type { Profil, RaumEinstellungen } from './raum';
 import { LOBBY_SPIELE } from './spiele';
@@ -61,6 +63,7 @@ export function setzeLobbyDienst(neu: LobbyDienst | null, probe = false): void {
  */
 export const legePartieAn: PartieAnleger = async ({ spieler, einstellungen }) => {
   const d = holeDienste();
+  const hausregeln = useEinstellungsStore.getState().werte;
   let gesehen = {};
   try {
     gesehen = await (await d.gesehen()).lade();
@@ -74,7 +77,10 @@ export const legePartieAn: PartieAnleger = async ({ spieler, einstellungen }) =>
     seed: d.seed(),
     verlauf: usePartieStore.getState().verlauf,
     inhalte: inhaltsQuelle(d.pools(), gesehen, einstellungen.altersstufe),
-    nurSpiele: LOBBY_SPIELE,
+    // Hausregeln vom Handy des Hosts (SPEC 15.2): nur Spiele, die es in der Lobby gibt und die
+    // nicht abgewählt sind.
+    joker: hausregeln.joker,
+    nurSpiele: aktiveSpiele(LOBBY_SPIELE, hausregeln.abgewaehlteSpiele),
   });
 };
 

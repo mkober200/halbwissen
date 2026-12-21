@@ -7,7 +7,10 @@ import { prognoseMinuten } from '@/engine/dauer';
 import { RUNDEN, SPIELER_MAX, SPIELER_MIN } from '@/engine/scoring';
 import type { Laenge } from '@/engine/typen';
 import type { LobbySicht } from '@/net/sitzung';
+import { useEinstellung } from '@/einstellungen/store';
+import { aktiveSpiele, moeglicheSpiele } from '@/partie/hausregeln';
 import { AltersWahl } from '@/partie/ui/AltersWahl';
+import { HausregelnZeile } from '@/partie/ui/HausregelnZeile';
 import { Auswahl } from '@/ui/Auswahl';
 import { Avatar } from '@/ui/Avatar';
 import { Banner } from '@/ui/Banner';
@@ -58,13 +61,19 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
   const genug = spieler.length >= SPIELER_MIN;
   const host = raum.mitglieder.find((m) => m.id === raum.hostId);
   const { laenge, altersstufe } = raum.einstellungen;
-  // Erst wenige Spiele haben eine Einzel-Ansicht: Dann ist die Partie kürzer (SPEC 4.3).
-  const spiele = Math.min(LOBBY_SPIELE.length, RUNDEN[laenge] - 1);
+  // Hausregeln vom Handy des Hosts (SPEC 15.2); die anderen sehen sie nicht.
+  const abgewaehlt = useEinstellung('abgewaehlteSpiele');
+  const aktiv = istHost ? aktiveSpiele(LOBBY_SPIELE, abgewaehlt) : LOBBY_SPIELE;
+  // Mit wenigen möglichen Spielen ist die Partie kürzer (SPEC 4.3 Punkt 6).
+  const spiele = Math.min(
+    moeglicheSpiele(aktiv, Math.max(SPIELER_MIN, spieler.length)),
+    RUNDEN[laenge] - 1,
+  );
   // Graue Prognose der Dauer (DECISIONS.md „Lobby: kürzere Spiele“): für die Lobby gerechnet,
   // mit den Spielen, die dort laufen, und mindestens für 3 Spieler.
   const dauer = (l: Laenge) =>
     t('einHandy.dauer', {
-      minuten: prognoseMinuten(l, 'lobby', Math.max(SPIELER_MIN, spieler.length), LOBBY_SPIELE),
+      minuten: prognoseMinuten(l, 'lobby', Math.max(SPIELER_MIN, spieler.length), aktiv),
     });
   const Zurueck = symbol.zurueck;
   const Schliessen = symbol.schliessen;
@@ -220,6 +229,7 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
                 </Schrift>
               ) : null}
             </View>
+            <HausregelnZeile alle={LOBBY_SPIELE} lobby testID="lobby-hausregeln" />
           </>
         ) : (
           <View style={styles.abschnitt}>

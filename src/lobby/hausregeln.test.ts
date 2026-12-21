@@ -1,0 +1,44 @@
+import { FluechtigerGesehenSpeicher } from '../content/gesehen';
+import { useEinstellungsStore } from '../einstellungen/store';
+import { STANDARD_EINSTELLUNGEN } from '../einstellungen/schema';
+import { setzeDienste } from '../partie/store';
+import { LOBBY_SPIELE } from './spiele';
+import { legePartieAn } from './store';
+
+const spieler = ['Ana', 'Ben', 'Cem', 'Dan'].map((name, i) => ({
+  id: `s${i}`,
+  name,
+  avatar: null,
+}));
+
+beforeEach(() => {
+  const gesehen = new FluechtigerGesehenSpeicher();
+  setzeDienste({ gesehen: () => Promise.resolve(gesehen), seed: () => 11 });
+});
+afterEach(() => useEinstellungsStore.setState({ werte: STANDARD_EINSTELLUNGEN }));
+
+describe('Lobby: Hausregeln vom Handy des Hosts (SPEC 15.2)', () => {
+  it('ohne Hausregeln: Joker an, alle Lobby-Spiele möglich', async () => {
+    const e = await legePartieAn({
+      spieler,
+      einstellungen: { laenge: 'kurz', altersstufe: 'standard' },
+    });
+    expect(e.ok && e.wert.joker.an).toBe(true);
+  });
+
+  it('Joker aus und abgewählte Spiele kommen weder in den Plan noch in die Reserve', async () => {
+    const aus = LOBBY_SPIELE.filter((id) => id !== 'schaetzWette' && id !== 'chipturm');
+    useEinstellungsStore.setState({
+      werte: { ...STANDARD_EINSTELLUNGEN, joker: false, abgewaehlteSpiele: aus },
+    });
+    const e = await legePartieAn({
+      spieler,
+      einstellungen: { laenge: 'normal', altersstufe: 'standard' },
+    });
+    expect(e.ok).toBe(true);
+    if (!e.ok) return;
+    expect(e.wert.joker.an).toBe(false);
+    expect(e.wert.plan.map((p) => p.id).sort()).toEqual(['chipturm', 'finale', 'schaetzWette']);
+    expect(e.wert.reserve.every((r) => !aus.includes(r.id as never))).toBe(true);
+  });
+});

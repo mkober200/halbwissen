@@ -1,4 +1,5 @@
 import { FluechtigerGesehenSpeicher } from '../content/gesehen';
+import type { SpielId } from '../engine/typen';
 import { FluechtigerMitspielerSpeicher } from './mitspieler';
 import { FluechtigerSpielstandSpeicher } from './spielstand';
 import {
@@ -54,6 +55,27 @@ describe('Partie-Store (Ein Handy)', () => {
     await Promise.resolve();
     const ids = z.plan[0]!.inhalte.map((e) => e.id);
     expect(Object.keys(await gesehen.lade()).sort()).toEqual([...ids].sort());
+  });
+
+  it('übernimmt die Hausregeln: Joker aus, nur gewählte Spiele, auch bei der Revanche', async () => {
+    dienste();
+    const nurSpiele: SpielId[] = ['schaetzWette', 'innereUhr', 'fachgebiet'];
+    await starteEinHandyPartie({ spieler, laenge: 'normal', joker: false, nurSpiele });
+    const pruefe = () => {
+      const z = usePartieStore.getState().zustand!;
+      expect(z.joker.an).toBe(false);
+      const ids = z.plan.map((p) => p.id).filter((id) => id !== 'finale');
+      // Zu wenige Spiele für „Normal“: Die Partie wird kürzer (SPEC 4.3 Punkt 6).
+      expect([...ids].sort()).toEqual([...nurSpiele].sort());
+      // Auch ein Veto könnte nur gewählte Spiele bringen.
+      expect(z.reserve.every((r) => nurSpiele.includes(r.id as SpielId))).toBe(true);
+      expect(sende({ typ: 'joker', spieler: 's0' }).ok).toBe(false);
+    };
+    pruefe();
+    sende({ typ: 'losGehts' });
+    await new Promise((r) => setTimeout(r, 0));
+    await revanche();
+    pruefe();
   });
 
   it('meidet bei der nächsten Partie die Spiele der letzten (SPEC 4.3)', async () => {

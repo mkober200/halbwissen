@@ -18,7 +18,9 @@ import {
 } from '@/partie/auswahl';
 import { richtePartieDiensteEin } from '@/partie/dienste';
 import { ICH, letzteRunde, type Mitspieler } from '@/partie/mitspieler';
+import { aktiveSpiele, moeglicheSpiele } from '@/partie/hausregeln';
 import { starteEinHandyPartie } from '@/partie/store';
+import { HausregelnZeile } from '@/partie/ui/HausregelnZeile';
 import { AltersWahl } from '@/partie/ui/AltersWahl';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { holeMitspieler, vergissMitspieler } from '@/partie/mitspielerLaden';
@@ -79,14 +81,27 @@ export default function EinHandy() {
   const nichtAusgewaehlt = zuletzt.filter((m) => !spieler.some((s) => s.id === m.id));
   const voll = spieler.length >= SPIELER_MAX;
   const genug = spieler.length >= SPIELER_MIN;
-  // Mit erst wenigen Minispielen wird die Partie kürzer (SPEC 4.3 Punkt 6).
-  const spiele = Math.min(SPIEL_IDS.length, RUNDEN[laenge] - 1);
+  const jokerAn = useEinstellung('joker');
+  const abgewaehlt = useEinstellung('abgewaehlteSpiele');
+  // Hausregeln (SPEC 15.2): nur Spiele, die nicht abgewählt sind.
+  const aktiv = aktiveSpiele(SPIEL_IDS, abgewaehlt);
+  const spielerzahl = Math.max(SPIELER_MIN, spieler.length);
+  // Mit wenigen möglichen Minispielen wird die Partie kürzer (SPEC 4.3 Punkt 6).
+  const spiele = Math.min(moeglicheSpiele(aktiv, spielerzahl), RUNDEN[laenge] - 1);
   const kuerzer = spiele < RUNDEN[laenge] - 1;
 
   const starten = async () => {
     setStartet(true);
     richtePartieDiensteEin();
-    const ergebnis = await starteEinHandyPartie({ spieler, laenge, altersstufe });
+    const ergebnis = await starteEinHandyPartie({
+      spieler,
+      laenge,
+      altersstufe,
+      joker: jokerAn,
+      // Nur mitgeben, wenn etwas abgewählt ist: Dann bleibt eine Revanche nach einem Update offen
+      // für neue Spiele.
+      nurSpiele: aktiv.length < SPIEL_IDS.length ? aktiv : undefined,
+    });
     setStartet(false);
     if (ergebnis.ok) router.replace('/partie');
   };
@@ -234,7 +249,7 @@ export default function EinHandy() {
             // Graue Prognose der Dauer für diese Spielerzahl (DECISIONS.md „Ein Handy: kürzere
             // Spiele“), mindestens für 3 Spieler gerechnet.
             zusatz: t('einHandy.dauer', {
-              minuten: prognoseMinuten(l, 'einHandy', Math.max(SPIELER_MIN, spieler.length)),
+              minuten: prognoseMinuten(l, 'einHandy', spielerzahl, aktiv),
             }),
           }))}
           testID="ein-handy-laenge"
@@ -245,6 +260,8 @@ export default function EinHandy() {
           </Schrift>
         ) : null}
       </View>
+
+      <HausregelnZeile alle={SPIEL_IDS} />
     </Bildschirm>
   );
 }

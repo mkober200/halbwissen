@@ -2228,3 +2228,16 @@ Format pro Eintrag:
     - 1. Die App teilt euch in Paare, bei ungerader Zahl gibt es eine Dreiergruppe. Jede Gruppe hat einen Topf: 100 Chips pro Kopf. 2. Alle verhandeln 45 Sekunden laut. Dann fordert jeder verdeckt, wie viel er aus dem Topf will. 3. Passt alles in den Topf, bekommt jeder seine Forderung. Sonst bekommt die ganze Gruppe nichts. Drei Runden mit neuen Gruppen.
     - Chips: Die eigene Forderung, wenn die Gruppe zusammen nicht mehr als den Topf fordert. Sonst nichts. Höchstens 300 pro Spiel.
 - **Begründung:** Wunsch des Nutzers am 21.12.2026 („mache bei der topf immer nur eine runde und bei halbe halbe 3 runden“), weil bei beiden alle dieselbe Chance haben. Vorschlag „Topf sonst unverändert“ hat er mit „ja ist gut so“ bestätigt. Pro Spieler bringt Der Topf so höchstens 300, wenn alle alles geben; wer nichts gibt, während alle anderen alles geben, bekommt bei 5 Spielern bis zu 480 (bei 12 Spielern bis zu 550), wer allein alles gibt, verliert bei 5 Spielern bis zu 180.
+
+## 2026-12-21 · Hausregeln: Joker an/aus und Spiele abwählen
+
+- **Betrifft:** SPEC 4.1 (Punkt 5), 4.3 (Punkt 1 und 6), 8 (Hausregel Joker), 15.2
+- **Entscheidung:**
+  - **Wo:** Beim Einrichten (Ein Handy und Warteraum des Hosts) steht unter der Länge der Abschnitt „Hausregeln“ mit einer Zeile, was gilt („Alle 26 Spiele, Joker an.“), und dem Knopf „Hausregeln ändern“. Er öffnet einen eigenen Bildschirm. Statt „Mehr Optionen“ heißt es gleich „Hausregeln“.
+  - **Joker an/aus:** Ein Schalter. Aus: keine Joker-Erklärung, kein Ziehen, kein „Joker einsetzen“.
+  - **Spiele an/aus:** Alle Spiele nach Säulen sortiert, jedes mit Schalter und Kurzbeschreibung; Spiele ab 4 Spielern sagen das dazu. Pro Säule „Alle an“/„Alle aus“ (ersetzt „Kategorien an/aus“ aus SPEC 15.2). Abgewählte Spiele lost weder die Walze noch ein Veto aus. Mindestens ein Spiel bleibt an; wer das letzte ausschalten will, sieht „Mindestens ein Spiel bleibt an.“
+  - **Kürzere Partie:** Bleiben weniger mögliche Spiele (aktiv und Mindestspielerzahl erfüllt) als Runden, steht unter der Länge, dass die Partie kürzer wird (SPEC 4.3 Punkt 6). Die Längen 6/10/15 bleiben unverändert. Die Dauer-Prognose rechnet nur mit den aktiven Spielen.
+  - **Gespeichert:** Pro Handy (Einstellungen `joker` und `abgewaehlteSpiele`), weil es noch keine Gruppen gibt (SPEC 14). Gespeichert werden die abgewählten Spiele, damit neue Spiele nach einem Update von selbst dabei sind. Eine Revanche übernimmt die Hausregeln der Partie.
+  - **Lobby:** Es gelten die Hausregeln vom Handy des Hosts. Sie liegen nicht im Raum in Firebase (keine Änderung der Sicherheitsregeln); die anderen sehen im Warteraum weiter nur Altersstufe und Länge.
+  - Tempo, Startchips und Wortfilter aus SPEC 15.2 kommen noch nicht.
+- **Begründung:** Wunsch des Nutzers (21.12.: „bearbeite … die Hausregeln“). SPEC 15.2 lässt offen, wo die Hausregeln stehen, wie sie ohne Gruppen gespeichert werden und ob alle Spiele abwählbar sind.

@@ -39,6 +39,8 @@ describe('Schema der Einstellungen (SPEC 15.1)', () => {
       bewegung: 'system',
       altersstufe: 'standard',
       einfuehrungGesehen: false,
+      joker: true,
+      abgewaehlteSpiele: [],
     });
   });
 
