@@ -17,7 +17,10 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="HALBWISSEN" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <!-- Vom Home-Bildschirm: Die Seite reicht unter die Statusleiste, der Abstand kommt aus der
+         Safe Area (wie in der App). Mit „default“ meldet das iPhone keinen Abstand und die Leiste
+         deckt das Kopfband ab. Die Uhr ist dann weiß, oben liegt überall ein Farbband. -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="theme-color" content="#F5F0E6" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#141318" media="(prefers-color-scheme: dark)" />
     <meta name="format-detection" content="telephone=no" />
@@ -49,6 +52,12 @@
       textarea {
         -webkit-user-select: text;
         user-select: text;
+        /* Kein blauer Browser-Rahmen: Die Felder zeigen den Fokus selbst (farbiger Rand). */
+        outline: none;
+      }
+      /* Ein Handyspiel zum Antippen: kein Browser-Fokusrahmen um getippte Flächen. */
+      *:focus {
+        outline: none;
       }
       #root {
         display: flex;
