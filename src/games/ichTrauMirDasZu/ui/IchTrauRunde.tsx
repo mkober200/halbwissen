@@ -351,7 +351,7 @@ function Liefern(props: Props) {
         {t('ichTrauMirDasZu.stand', { treffer: offen.treffer, zahl: offen.gebot?.zahl ?? 0 })}
       </Schrift>
       {ich ? (
-        <View style={styles.knoepfe}>
+        <>
           <TextInput
             ref={feld}
             value={text}
@@ -377,26 +377,30 @@ function Liefern(props: Props) {
               },
             ]}
           />
-          <Knopf
-            titel={t('ichTrauMirDasZu.eintragen')}
-            kompakt
-            deaktiviert={pausiert || text.trim() === ''}
-            onPress={eintragen}
-            testID="itm-eintragen"
-          />
-        </View>
+          <View style={styles.knoepfe}>
+            <View style={styles.flex}>
+              <Knopf
+                titel={t('ichTrauMirDasZu.fertig')}
+                art="zweit"
+                kompakt
+                deaktiviert={pausiert}
+                onPress={() => senden({ typ: 'fertigGetippt', spieler: wer })}
+                testID="itm-fertig"
+              />
+            </View>
+            <View style={styles.flex}>
+              <Knopf
+                titel={t('ichTrauMirDasZu.eintragen')}
+                kompakt
+                deaktiviert={pausiert || text.trim() === ''}
+                onPress={eintragen}
+                testID="itm-eintragen"
+              />
+            </View>
+          </View>
+        </>
       ) : null}
       <Eingaben {...props} />
-      {ich ? (
-        <Knopf
-          titel={t('ichTrauMirDasZu.fertig')}
-          art="zweit"
-          kompakt
-          deaktiviert={pausiert}
-          onPress={() => senden({ typ: 'fertigGetippt', spieler: wer })}
-          testID="itm-fertig"
-        />
-      ) : null}
     </View>
   );
 }
@@ -585,7 +589,6 @@ const styles = StyleSheet.create({
   zahl: { minWidth: 56, textAlign: 'center', fontSize: 40, lineHeight: 48 },
   knoepfe: { flexDirection: 'row', gap: abstand.s, alignItems: 'center' },
   feld: {
-    flex: 1,
     minHeight: 52,
     borderWidth: 2,
     borderRadius: radius.kachel - 4,
