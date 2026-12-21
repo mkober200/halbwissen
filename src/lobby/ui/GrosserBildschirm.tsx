@@ -277,7 +277,10 @@ function Links({ sicht, onVerlassen }: Props) {
           </View>
           {partie ? (
             <>
-              <Schrift>{t('lobby.neueSpielerText')}</Schrift>
+              {/* Nach dem Finale gibt es keine nächste Runde mehr, in die jemand einsteigen könnte. */}
+              {partie.phase === 'endstand' ? null : (
+                <Schrift testID="gross-einsteigen">{t('lobby.neueSpielerText')}</Schrift>
+              )}
               <View style={styles.block}>
                 <Schrift art="titel" testID="gross-runde">
                   {runde}

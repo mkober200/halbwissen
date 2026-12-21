@@ -232,6 +232,13 @@ describe('Großer Bildschirm: Partie', () => {
             expect(screen.queryByTestId('gross-spiel')).toBeNull();
           }
           expect(screen.getByTestId('gross-runde')).toBeOnTheScreen();
+          // Einsteigen kann man nur, solange noch eine Runde kommt.
+          if (partie.phase === 'endstand') {
+            expect(screen.queryByTestId('gross-einsteigen')).toBeNull();
+            expect(screen.getByTestId('gross-runde')).toHaveTextContent('Endstand');
+          } else {
+            expect(screen.getByTestId('gross-einsteigen')).toBeOnTheScreen();
+          }
         } catch (grund) {
           throw new Error(`${beschreibe(sicht)}: ${(grund as Error).message}`);
         }
