@@ -11024,11 +11024,11 @@
     "antworten": [
       {
         "antwort": "Auto",
-        "aliase": []
+        "aliase": ["Pkw", "Automobil", "Personenkraftwagen"]
       },
       {
         "antwort": "Bus",
-        "aliase": ["Linienbus"]
+        "aliase": ["Linienbus", "Omnibus"]
       },
       {
         "antwort": "Zug",
@@ -11036,7 +11036,7 @@
       },
       {
         "antwort": "Straßenbahn",
-        "aliase": ["Tram", "Bim"]
+        "aliase": ["Tram", "Bim", "Trambahn"]
       },
       {
         "antwort": "U-Bahn",
@@ -11056,7 +11056,7 @@
       },
       {
         "antwort": "Motorrad",
-        "aliase": []
+        "aliase": ["Krad"]
       },
       {
         "antwort": "Motorroller",
@@ -11096,7 +11096,7 @@
       },
       {
         "antwort": "Hubschrauber",
-        "aliase": ["Helikopter"]
+        "aliase": ["Helikopter", "Heli"]
       },
       {
         "antwort": "Heißluftballon",
@@ -11303,14 +11303,6 @@
         "aliase": ["Pferdewagen", "Ochsenkarren"]
       },
       {
-        "antwort": "Esel",
-        "aliase": []
-      },
-      {
-        "antwort": "Elefant",
-        "aliase": []
-      },
-      {
         "antwort": "Hoverboard",
         "aliase": []
       },
@@ -11361,14 +11353,6 @@
       {
         "antwort": "Skilift",
         "aliase": ["Schlepplift"]
-      },
-      {
-        "antwort": "Aufzug",
-        "aliase": ["Fahrstuhl"]
-      },
-      {
-        "antwort": "Rolltreppe",
-        "aliase": []
       },
       {
         "antwort": "Privatjet",
@@ -19391,10 +19375,6 @@
         "aliase": []
       },
       {
-        "antwort": "Schwimmflügel",
-        "aliase": []
-      },
-      {
         "antwort": "Zinnsoldaten",
         "aliase": ["Spielzeugsoldaten"]
       },
@@ -19476,7 +19456,7 @@
       },
       {
         "antwort": "Knete",
-        "aliase": []
+        "aliase": ["Knetmasse"]
       },
       {
         "antwort": "Wasserbombe",
@@ -19485,14 +19465,6 @@
       {
         "antwort": "Tipi",
         "aliase": ["Spielzelt"]
-      },
-      {
-        "antwort": "Schaukel",
-        "aliase": []
-      },
-      {
-        "antwort": "Rutsche",
-        "aliase": []
       },
       {
         "antwort": "Spielzeugkran",
@@ -19579,20 +19551,12 @@
         "aliase": ["Spielkarten"]
       },
       {
-        "antwort": "Brettspiel",
-        "aliase": []
-      },
-      {
         "antwort": "Zauberkasten",
         "aliase": []
       },
       {
         "antwort": "Experimentierkasten",
         "aliase": ["Chemiebaukasten"]
-      },
-      {
-        "antwort": "Mikroskop",
-        "aliase": []
       },
       {
         "antwort": "Walkie-Talkie",
@@ -19649,6 +19613,14 @@
       {
         "antwort": "Kasperletheater",
         "aliase": []
+      },
+      {
+        "antwort": "Spielzeugbagger",
+        "aliase": ["Bagger"]
+      },
+      {
+        "antwort": "Tischkicker",
+        "aliase": ["Kicker"]
       }
     ]
   },

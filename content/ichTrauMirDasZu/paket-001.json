@@ -17976,10 +17976,6 @@
         "aliase": ["60m Hürden"]
       },
       {
-        "antwort": "300-Meter-Lauf",
-        "aliase": ["300 Meter", "300m"]
-      },
-      {
         "antwort": "4-mal-200-Meter-Staffel",
         "aliase": ["4x200 Meter", "4x200m"]
       },
@@ -22176,7 +22172,7 @@
     "sprache": "de",
     "tags": [],
     "version": 1,
-    "quelle": "DFL Deutsche Fußball Liga; Ewige Tabelle der Bundesliga (Stand Saison 2025/26)",
+    "quelle": "DFL Deutsche Fußball Liga; Ewige Tabelle der Bundesliga (Stand Saison 2026/27)",
     "stand": 2026,
     "thema": "Vereine der Fußball-Bundesliga seit 1963",
     "antworten": [
