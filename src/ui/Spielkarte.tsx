@@ -1,7 +1,7 @@
 import type { Icon } from 'phosphor-react-native';
-import type { ReactNode } from 'react';
+import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, type ScrollViewInstance, StyleSheet, View } from 'react-native';
 
 import type { Saeule } from '../engine/saeulen';
 import { Fortschritt } from './Banner';
@@ -27,7 +27,7 @@ import {
   textAufGold,
 } from './tokens';
 import { useGetrennterName } from './trennung';
-import { useFarbsehschwaeche } from './zugang';
+import { useFarbsehschwaeche, useSchriftFaktor } from './zugang';
 import { useFenster } from './fenster';
 
 /** Was neben dem Spielnamen von der Bildschirmbreite abgeht: Ränder, im Banner auch das Symbol. */
@@ -97,45 +97,74 @@ export function Spielkarte({
   const { t } = useTranslation();
   const { modus } = useTheme();
   const muster = useFarbsehschwaeche();
+  const faktor = useSchriftFaktor();
   const Symbol = spielSymbol ?? (saeule ? saeulenSymbol[saeule] : symbol.krone);
   const flaeche = flaecheFuer(saeule);
-  // Unter Max-Größe rückt alles enger zusammen, damit die Karte ohne Scrollen passt.
-  const eng = useFenster().height < 900;
+  // Unter Max-Größe rückt alles enger zusammen, damit die Karte ohne Scrollen passt. Passt sie
+  // trotzdem nicht (langer Text, Joker und Bereit-Zeile darunter, große Systemschrift), wird sie
+  // Stufe um Stufe knapper, bis „So gibt’s Chips“ ganz zu sehen ist
+  // (DECISIONS.md „Spielkarte passt auf einen Bildschirm“).
+  const stufe = useKnappheit(useFenster().height < 900 ? 1 : 0);
+  const eng = stufe.wert >= 1;
+  // Symbol neben statt über dem Namen: spart die meiste Höhe, ohne dass Text kleiner wird.
+  const reihe = stufe.wert >= 2;
+  const knapp = stufe.wert >= 3;
+  // Letzte Stufe, v. a. kleine iPhones in der Lobby: auch der Chips-Satz in Mindestgröße.
+  const winzig = stufe.wert >= 4;
+  // Passt es selbst so nicht (sehr kleines iPhone in der Lobby), bleibt nur Scrollen: Die
+  // Scrollleiste blinkt kurz auf, damit man sieht, dass unten noch etwas kommt.
+  const blatt = useRef<ScrollViewInstance>(null);
+  useEffect(() => {
+    if (stufe.ueberlauf) blatt.current?.flashScrollIndicators();
+  }, [stufe.ueberlauf]);
   const SaeulenSymbol = saeule ? saeulenSymbol[saeule] : null;
-  const marke = eng ? MARKE_ENG : MARKE;
+  const marke = knapp ? MARKE_KNAPP : eng ? MARKE_ENG : MARKE;
+  const nameGroesse = knapp ? NAME_KNAPP : eng ? 28 : schriftgroesse.titel;
   // Ein langer Name wird mit Bindestrich getrennt, nie mitten im Wort umbrochen.
-  const nameZeilen = useGetrennterName(name, eng ? 28 : schriftgroesse.titel, NAME_RAND);
+  const nameZeilen = useGetrennterName(name, nameGroesse, reihe ? BANNER_RAND : NAME_RAND);
 
   const kopf = (
-    <View style={[styles.kopf, eng && styles.kopfEng]} accessible accessibilityRole="header">
+    <View
+      style={[styles.kopf, eng && styles.kopfEng, reihe && styles.kopfReihe]}
+      accessible
+      accessibilityRole="header"
+    >
       <View
         style={[
           styles.symbol,
           eng && styles.symbolEng,
+          reihe && styles.symbolReihe,
           { backgroundColor: textAufFlaeche, borderColor: harteKante[modus] },
         ]}
       >
-        <Symbol size={eng ? 30 : 40} color={flaeche.basis} weight={SYMBOL_GEWICHT} />
+        <Symbol size={reihe ? 24 : eng ? 30 : 40} color={flaeche.basis} weight={SYMBOL_GEWICHT} />
       </View>
-      <Schrift art="titel" mittig farbe={textAufFlaeche} style={eng && styles.nameEng}>
-        {nameZeilen}
-      </Schrift>
-      {spielSymbol && saeule && SaeulenSymbol ? (
-        <View style={styles.saeule}>
-          <SaeulenSymbol size={16} color={textAufFlaeche} weight="fill" />
-          <Schrift art="etikett" farbe={textAufFlaeche}>
-            {t('start.saeuleLabel', { name: t(`saeule.${saeule}`) })}
-          </Schrift>
-        </View>
-      ) : null}
-      {muster && saeule ? (
-        <SaeulenMuster saeule={saeule} farbe={textAufFlaeche} hoehe={10} />
-      ) : null}
+      <View style={[styles.kopfText, eng && styles.kopfEng, reihe && styles.kopfTextReihe]}>
+        <Schrift
+          art="titel"
+          mittig={!reihe}
+          farbe={textAufFlaeche}
+          style={knapp ? styles.nameKnapp : eng && styles.nameEng}
+        >
+          {nameZeilen}
+        </Schrift>
+        {spielSymbol && saeule && SaeulenSymbol ? (
+          <View style={styles.saeule}>
+            <SaeulenSymbol size={16} color={textAufFlaeche} weight="fill" />
+            <Schrift art="etikett" farbe={textAufFlaeche}>
+              {t('start.saeuleLabel', { name: t(`saeule.${saeule}`) })}
+            </Schrift>
+          </View>
+        ) : null}
+        {muster && saeule ? (
+          <SaeulenMuster saeule={saeule} farbe={textAufFlaeche} hoehe={10} />
+        ) : null}
+      </View>
     </View>
   );
 
   return (
-    <View style={styles.ganz} testID={testID}>
+    <View style={[styles.ganz, knapp && styles.ganzKnapp]} testID={testID}>
       {anBand ? (
         <BandFuss farbe={flaeche} einzug={abstand.l}>
           {kopf}
@@ -145,10 +174,27 @@ export function Spielkarte({
           {kopf}
         </View>
       )}
-      <ScrollView contentContainerStyle={[styles.blatt, eng && styles.blattEng]}>
-        <Schrift art={eng ? 'ueberschrift' : 'prinzip'}>{prinzip}</Schrift>
+      <ScrollView
+        ref={blatt}
+        persistentScrollbar={stufe.ueberlauf}
+        contentContainerStyle={[
+          styles.blatt,
+          eng && styles.blattEng,
+          knapp && styles.blattKnapp,
+          winzig && styles.blattWinzig,
+        ]}
+        onLayout={(e) => stufe.messeFenster(e.nativeEvent.layout.height)}
+        onContentSizeChange={(_, hoehe) => stufe.messeInhalt(hoehe)}
+        testID="spielkarte-blatt"
+      >
+        <Schrift
+          art={eng ? 'ueberschrift' : 'prinzip'}
+          style={knapp && { fontSize: 19 * faktor, lineHeight: Math.round(23 * faktor) }}
+        >
+          {prinzip}
+        </Schrift>
 
-        <View style={[styles.schritte, eng && styles.schritteEng]}>
+        <View style={[styles.schritte, eng && styles.schritteEng, winzig && styles.schritteWinzig]}>
           {schritte.map((schritt, i) => (
             <View key={i} style={styles.schritt}>
               <View
@@ -161,12 +207,14 @@ export function Spielkarte({
                 accessibilityLabel={t('spielkarte.schritt', { nummer: i + 1 })}
               >
                 {illustrationen?.[i] ?? (
-                  <Schrift art="knopf" farbe={textAufFlaeche}>
+                  <Schrift art={knapp ? 'textFett' : 'knopf'} farbe={textAufFlaeche}>
                     {i + 1}
                   </Schrift>
                 )}
               </View>
-              <Schrift style={styles.schrittText}>{schritt}</Schrift>
+              <Schrift art={knapp ? 'klein' : 'text'} style={styles.schrittText}>
+                {schritt}
+              </Schrift>
             </View>
           ))}
         </View>
@@ -178,13 +226,24 @@ export function Spielkarte({
             style={[
               styles.chips,
               eng && styles.chipsEng,
+              knapp && styles.chipsKnapp,
               { backgroundColor: goldFlaeche.basis, borderColor: goldFlaeche.kante },
             ]}
           >
-            <SpielChip groesse={eng ? 30 : 36} />
+            <SpielChip groesse={knapp ? 26 : eng ? 30 : 36} />
             <View style={styles.chipsText}>
               <Schrift art="etikett">{t('spielkarte.soGibtsChips')}</Schrift>
-              <Schrift art="textFett">{chips}</Schrift>
+              <Schrift
+                art="textFett"
+                style={
+                  winzig && {
+                    fontSize: schriftgroesse.minimum * faktor,
+                    lineHeight: Math.round(schriftgroesse.minimum * faktor * 1.3),
+                  }
+                }
+              >
+                {chips}
+              </Schrift>
             </View>
           </View>
         </SchriftFarbeProvider>
@@ -258,12 +317,51 @@ export function SpielBanner({
 
 const MARKE = 44;
 const MARKE_ENG = 36;
+const MARKE_KNAPP = 30;
+const NAME_KNAPP = 24;
+/** Knappste Stufe: kleiner geht es nicht, ohne unter die Mindestschrift zu fallen. */
+const STUFE_MAX = 4;
+
+/**
+ * Wie knapp die Spielkarte gesetzt wird: 0 normal, 1 eng, 2 Symbol neben dem Namen, 3 dazu
+ * kleinere Schrift, 4 auch der Chips-Satz klein. Ragt der Inhalt über den
+ * sichtbaren Bereich hinaus, geht es eine Stufe weiter, nie zurück (sonst springt die Karte hin und
+ * her). Erst die knappste Stufe darf noch scrollen.
+ */
+export function useKnappheit(start: number) {
+  const [wert, setWert] = useState(Math.min(start, STUFE_MAX));
+  const [ueberlauf, setUeberlauf] = useState(false);
+  const fenster = useRef(0);
+  const inhalt = useRef(0);
+  const pruefe = useCallback(() => {
+    if (fenster.current <= 0 || inhalt.current <= 0) return;
+    const zuLang = inhalt.current > fenster.current + 1;
+    setWert((w) => (zuLang ? Math.min(w + 1, STUFE_MAX) : w));
+    setUeberlauf(zuLang);
+  }, []);
+  const messeFenster = useCallback(
+    (hoehe: number) => {
+      fenster.current = hoehe;
+      pruefe();
+    },
+    [pruefe],
+  );
+  const messeInhalt = useCallback(
+    (hoehe: number) => {
+      inhalt.current = hoehe;
+      pruefe();
+    },
+    [pruefe],
+  );
+  return { wert, ueberlauf: ueberlauf && wert === STUFE_MAX, messeFenster, messeInhalt };
+}
 
 const styles = StyleSheet.create({
   ganz: {
     flex: 1,
     gap: abstand.m,
   },
+  ganzKnapp: { gap: abstand.s },
   /** Ohne Kopfband darüber (Bausteine, Einführung): die Farbfläche als eigene Karte. */
   frei: {
     borderRadius: radius.gross,
@@ -277,6 +375,9 @@ const styles = StyleSheet.create({
     paddingBottom: abstand.xs,
   },
   kopfEng: { gap: abstand.xs },
+  kopfReihe: { flexDirection: 'row', justifyContent: 'center', gap: abstand.m },
+  kopfText: { alignItems: 'center', gap: abstand.s },
+  kopfTextReihe: { alignItems: 'flex-start', gap: 0, flexShrink: 1 },
   symbol: {
     width: 72,
     height: 72,
@@ -288,7 +389,9 @@ const styles = StyleSheet.create({
     transform: [{ rotate: '-4deg' }],
   },
   symbolEng: { width: 56, height: 56, borderRadius: 16 },
+  symbolReihe: { width: 46, height: 46, borderRadius: 13 },
   nameEng: { fontSize: 28, lineHeight: 32 },
+  nameKnapp: { fontSize: NAME_KNAPP, lineHeight: 28 },
   saeule: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -301,12 +404,15 @@ const styles = StyleSheet.create({
     paddingVertical: abstand.xs,
   },
   blattEng: { gap: abstand.s + 2 },
+  blattKnapp: { gap: abstand.s, paddingVertical: 0 },
+  blattWinzig: { gap: abstand.xs },
   schritte: {
     gap: abstand.m,
   },
   schritteEng: {
     gap: abstand.s,
   },
+  schritteWinzig: { gap: abstand.xs },
   schritt: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -330,6 +436,10 @@ const styles = StyleSheet.create({
   },
   chipsEng: {
     padding: abstand.s + 2,
+  },
+  chipsKnapp: {
+    paddingVertical: abstand.s,
+    gap: abstand.s,
   },
   chipsText: {
     flex: 1,

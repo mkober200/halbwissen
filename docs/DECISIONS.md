@@ -2479,3 +2479,9 @@ Format pro Eintrag:
   - Zwischenstand (Trommelwirbel), Podium, Ehrungen und Chipturm brauchten nichts Neues: Sie starten überall mit dem Wechsel der Phase, die der Host schickt, und der Host schaltet den Zwischenstand von selbst weiter.
   - Ein-Handy-Modus bleibt unverändert (Nutzer, Karte 21.12.2026: „Alle Handys in der Lobby“).
 - **Begründung:** Wunsch des Nutzers (21.12.2026): „mach das auch, dass Animationen wie die Walze oder die Auswahl der Joker synchron bei allen ist und der Host das bei Lobby bestimmen kann.“ Bisher lief die Walze auf jedem Handy für sich, sobald der Spieler selbst gezogen hatte, und wer schnell war, sah die Spielkarte, während andere noch zogen.
+
+## 2026-12-21 · Spielkarte passt auf einen Bildschirm
+
+- **Betrifft:** SPEC 10.1 (Spielkarte), Lobby und Ein Handy; Ergänzung zu „Erklärvideos zu den Spielen“ (Knopf „Erklärung ansehen“)
+- **Entscheidung:** Die Spielkarte misst, ob alles über dem festen Fuß (Joker-Zeile, Hauptknopf, „x von y bereit“) Platz hat. Wenn nicht, wird sie Stufe um Stufe knapper, bis „So gibt’s Chips“ ganz zu sehen ist: 1. engere Abstände und kleinerer Name, 2. Spielsymbol neben statt über dem Namen, 3. Prinzip und Schritte in kleinerer Schrift, 4. auch der Chips-Satz in Mindestgröße (15 pt). Sie wird nie wieder größer, damit nichts springt. Reicht selbst die letzte Stufe nicht (sehr kleines iPhone in der Lobby bei langen Kartentexten), scrollt der Inhalt über dem Fuß, und die Scrollleiste blinkt kurz auf.
+- **Begründung:** Lars’ Foto (21.12., Lobby, Merk dir das, 6 Spieler, großes iPhone): Seit dem Knopf „Erklärung ansehen“ verdeckte der Fuß den Kasten „So gibt’s Chips“ zur Hälfte. Große iPhones galten bisher nicht als „eng“. Lars mag kein Scrollen in Spielbildschirmen. Web-Vorschau mit allen 26 Karten: Auf großen und normalen iPhones passt jetzt jede Karte samt Lobby-Fuß ohne Scrollen.
