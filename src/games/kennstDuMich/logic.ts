@@ -49,9 +49,9 @@ export type KennstDuMichAktion =
   | { typ: 'antwort'; spieler: SpielerId; wahl: number }
   | { typ: 'tipp'; spieler: SpielerId; wahl: number; einsatz: number };
 
-/** 3 Personen pro Auftritt; im Ein-Handy-Modus ab 9 Spielern 2 (SPEC 3.5, DECISIONS.md). */
+/** 3 Personen pro Auftritt; im Ein-Handy-Modus ab 6 Spielern 2 (DECISIONS.md „Ein Handy: kürzere Spiele“). */
 export function personenAnzahl(spielerzahl: number, modus: Modus): number {
-  return modus === 'einHandy' && spielerzahl >= 9 ? 2 : 3;
+  return modus === 'einHandy' && spielerzahl >= 6 ? 2 : 3;
 }
 
 function runde(z: KennstDuMichZustand) {

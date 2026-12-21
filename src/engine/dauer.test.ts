@@ -1,0 +1,46 @@
+import { SPIEL_IDS } from '../games';
+import { dauerSekunden, prognoseMinuten } from './dauer';
+
+describe('Dauer und Prognose (DECISIONS.md „Ein Handy: kürzere Spiele“)', () => {
+  it('schätzt jedes Spiel auf 1 bis 15 Minuten', () => {
+    for (const modus of ['einHandy', 'lobby'] as const) {
+      for (const n of [3, 6, 12]) {
+        for (const id of SPIEL_IDS) {
+          const s = dauerSekunden(id, modus, n);
+          expect(s).toBeGreaterThanOrEqual(60);
+          expect(s).toBeLessThanOrEqual(15 * 60);
+        }
+      }
+    }
+  });
+
+  it('dauert im Ein-Handy-Modus mit mehr Spielern länger, die Lobby bleibt gleich', () => {
+    expect(dauerSekunden('innereUhr', 'einHandy', 8)).toBeGreaterThan(
+      dauerSekunden('innereUhr', 'einHandy', 4),
+    );
+    expect(dauerSekunden('innereUhr', 'lobby', 8)).toBe(dauerSekunden('innereUhr', 'lobby', 4));
+  });
+
+  it('gibt eine Prognose in 5-Minuten-Schritten: Kurz < Normal < Lang', () => {
+    for (const modus of ['einHandy', 'lobby'] as const) {
+      for (const n of [3, 6, 12]) {
+        const [k, m, l] = (['kurz', 'normal', 'lang'] as const).map((x) =>
+          prognoseMinuten(x, modus, n),
+        );
+        expect(k! % 5).toBe(0);
+        expect(k).toBeLessThan(m!);
+        expect(m).toBeLessThan(l!);
+      }
+    }
+    // Mehr Spieler am einen Handy dauern länger.
+    expect(prognoseMinuten('normal', 'einHandy', 10)).toBeGreaterThan(
+      prognoseMinuten('normal', 'einHandy', 4),
+    );
+  });
+
+  it('zählt nur Spiele, die es gibt: mit nur einem Spiel ist Lang so lang wie Kurz', () => {
+    expect(prognoseMinuten('lang', 'einHandy', 4, ['wundertuete'])).toBe(
+      prognoseMinuten('kurz', 'einHandy', 4, ['wundertuete']),
+    );
+  });
+});

@@ -459,7 +459,7 @@
     },
     "ablauf": {
       "titel": "Ablauf einer Partie",
-      "p1": "Wählt die Länge: Kurz (6 Runden, ca. 15 Min.), Normal (10 Runden, ca. 25 Min.) oder Lang (15 Runden, ca. 40 Min.).",
+      "p1": "Wählt die Länge: Kurz (6 Runden), Normal (10 Runden) oder Lang (15 Runden). Unter jeder Länge steht grau, wie lange es mit eurer Spielerzahl ungefähr dauert. Am einen Handy dauert es mit mehr Spielern länger, weil das Handy herumgeht.",
       "p2": "Jede Runde ist ein Minispiel. Eine Walze lost es aus: Sie läuft durch alle Spiele, wird langsamer und bleibt auf einem stehen (Tippen überspringt). Danach erklärt eine Spielkarte, wie es geht. Kennen alle das Spiel schon (zweimal gespielt), kommt nur ein kurzes Banner, und es geht nach 4 Sekunden von selbst los. Das „?“ zeigt die Anleitung jederzeit.",
       "p3": "Nach jeder Runde seht ihr, wer Chips gewonnen oder verloren hat, und den Zwischenstand."
     },
@@ -525,7 +525,8 @@
     "mindestens": "Ihr braucht mindestens {{anzahl}} Spieler.",
     "starten": "Spiel starten",
     "hinzufuegen": "Hinzufügen",
-    "nameVergeben": "Diesen Namen gibt es schon in der Runde."
+    "nameVergeben": "Diesen Namen gibt es schon in der Runde.",
+    "dauer": "ca. {{minuten}} Min."
   },
   "partie": {
     "rundeVon": "Runde {{nummer}} von {{anzahl}}",

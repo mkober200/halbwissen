@@ -9,6 +9,7 @@ import { type BeliebigesMinispiel, MINISPIELE, SPIEL_IDS } from '../games';
 import { finale } from '../games/finale/logic';
 import type { SchaetzFrage } from '../games/schaetzWette/inhalt';
 import { type Verlauf, waehleSpiele } from './auswahl';
+import { dauerSekunden } from './dauer';
 import {
   doppelterEinsatz,
   JOKER_MIT_ZIEL,
@@ -195,7 +196,11 @@ export function neuePartie(e: PartieEinrichtung): Ergebnis<PartieZustand> {
   const geplanteRunden = RUNDEN[e.laenge];
   const spiele = waehleSpiele(
     {
-      spiele: [...inhalteFuer.keys()].map((id) => MINISPIELE[id]),
+      // Lange Spiele seltener (DECISIONS.md „Ein Handy: kürzere Spiele“).
+      spiele: [...inhalteFuer.keys()].map((id) => ({
+        ...MINISPIELE[id],
+        dauer: dauerSekunden(id, e.modus, n),
+      })),
       anzahl: geplanteRunden - 1,
       spielerzahl: n,
       modus: e.modus,

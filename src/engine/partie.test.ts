@@ -35,7 +35,9 @@ const tu = (z: PartieZustand, ...aktionen: PartieAktion[]) =>
 function rundeOhneEingaben(z: PartieZustand): PartieZustand {
   let stand = z;
   for (let i = 0; stand.phase === 'spiel' && i < 500; i += 1) {
-    const offen = aktuellerSchritt(stand)?.offen[0];
+    const schritt = aktuellerSchritt(stand);
+    // Ruf-Modus (Emoji-Rätsel, Umrisse & Flaggen): niemand ist „offen“, aber die Uhr läuft.
+    const offen = schritt?.offen[0] ?? (schritt?.timerMs ? stand.spieler[0]?.id : undefined);
     const aktion = offen ? { typ: 'zeitAbgelaufen', spieler: offen } : { typ: 'weiter' };
     stand = tu(stand, { typ: 'runde', aktion });
   }

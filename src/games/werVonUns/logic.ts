@@ -55,10 +55,10 @@ export type WerVonUnsAktion = {
   einsatz: number;
 };
 
-/** Fragen pro Auftritt: 3; im Ein-Handy-Modus 7–9 Spieler 2, ab 10 Spielern 1 (SPEC 3.5). */
+/** Fragen pro Auftritt: 3; im Ein-Handy-Modus 5–8 Spieler 2, ab 9 Spielern 1 (DECISIONS.md „Ein Handy: kürzere Spiele“). */
 export function fragenAnzahl(spielerzahl: number, modus: Modus): number {
-  if (modus !== 'einHandy' || spielerzahl <= 6) return 3;
-  return spielerzahl <= 9 ? 2 : 1;
+  if (modus !== 'einHandy' || spielerzahl <= 4) return 3;
+  return spielerzahl <= 8 ? 2 : 1;
 }
 
 function aufloesen(z: WerVonUnsZustand): Schrittergebnis<WerVonUnsZustand> {

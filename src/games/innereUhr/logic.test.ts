@@ -150,7 +150,7 @@ describe('Innere Uhr (SPEC 6.16 mit Siegerwette)', () => {
   });
 
   it('spielt 2 Durchgänge, im Ein-Handy-Modus ab 9 Spielern 1', () => {
-    expect([3, 8, 9, 12].map((n) => durchgaenge(n, 'einHandy'))).toEqual([2, 2, 1, 1]);
+    expect([3, 8, 9, 12].map((n) => durchgaenge(n, 'einHandy'))).toEqual([1, 1, 1, 1]);
     expect(durchgaenge(12, 'lobby')).toBe(2);
   });
 });

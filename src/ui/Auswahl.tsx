@@ -6,7 +6,8 @@ import { useTheme } from './theme';
 import { abstand, gewaehltFlaeche, kante, radius, textAufFlaeche, TIPPFLAECHE_MIN } from './tokens';
 import { Taste } from './Taste';
 
-export type Option<W extends string> = { wert: W; titel: string };
+/** `zusatz`: kleine graue Zeile unter dem Titel, z. B. „ca. 20 Min.“ bei der Länge. */
+export type Option<W extends string> = { wert: W; titel: string; zusatz?: string };
 
 type Props<W extends string> = {
   optionen: readonly Option<W>[];
@@ -47,7 +48,7 @@ export function Auswahl<W extends string>({
             key={option.wert}
             accessibilityRole="radio"
             accessibilityState={{ checked: gewaehlt }}
-            accessibilityLabel={option.titel}
+            accessibilityLabel={option.zusatz ? `${option.titel}, ${option.zusatz}` : option.titel}
             onPress={() => onWahl(option.wert)}
             style={[
               styles.option,
@@ -60,6 +61,16 @@ export function Auswahl<W extends string>({
             <Schrift art="textFett" mittig>
               {option.titel}
             </Schrift>
+            {option.zusatz ? (
+              <Schrift
+                art="klein"
+                gedaempft
+                mittig
+                testID={testID && `${testID}-${option.wert}-zusatz`}
+              >
+                {option.zusatz}
+              </Schrift>
+            ) : null}
             {gewaehlt ? (
               <View style={[styles.haken, { backgroundColor: farben.akzent }]}>
                 <Haken size={12} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />

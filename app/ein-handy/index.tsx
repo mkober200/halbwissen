@@ -6,6 +6,7 @@ import { StyleSheet, View } from 'react-native';
 import type { Altersstufe } from '@/content/ziehen';
 import { setzeEinstellung, useEinstellung } from '@/einstellungen/store';
 import type { Laenge } from '@/engine/typen';
+import { prognoseMinuten } from '@/engine/dauer';
 import { RUNDEN, SPIELER_MAX, SPIELER_MIN } from '@/engine/scoring';
 import { SPIEL_IDS } from '@/games';
 import {
@@ -227,11 +228,15 @@ export default function EinHandy() {
           beschriftung={t('einHandy.laenge')}
           wert={laenge}
           onWahl={setLaenge}
-          optionen={[
-            { wert: 'kurz', titel: t('einHandy.kurz') },
-            { wert: 'normal', titel: t('einHandy.normal') },
-            { wert: 'lang', titel: t('einHandy.lang') },
-          ]}
+          optionen={LAENGEN.map((l) => ({
+            wert: l,
+            titel: t(`einHandy.${l}`),
+            // Graue Prognose der Dauer für diese Spielerzahl (DECISIONS.md „Ein Handy: kürzere
+            // Spiele“), mindestens für 3 Spieler gerechnet.
+            zusatz: t('einHandy.dauer', {
+              minuten: prognoseMinuten(l, 'einHandy', Math.max(SPIELER_MIN, spieler.length)),
+            }),
+          }))}
           testID="ein-handy-laenge"
         />
         {kuerzer ? (
@@ -243,6 +248,8 @@ export default function EinHandy() {
     </Bildschirm>
   );
 }
+
+const LAENGEN: readonly Laenge[] = ['kurz', 'normal', 'lang'];
 
 const styles = StyleSheet.create({
   abschnitt: { gap: abstand.s },

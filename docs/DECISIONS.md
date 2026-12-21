@@ -1544,3 +1544,20 @@ Format pro Eintrag:
     - Chips: Erster richtiger Rater +100, Summer +100, wenn erraten. Fast richtig: je +50.
   - Die Anleitung erklärt das im Abschnitt „Besondere Regeln“.
 - **Begründung:** Wunsch des Nutzers (21.12.2026): nur bekannte Songs, mehr neue Vorschläge, und fast richtige Titel sollen halb zählen.
+
+## 2026-12-21 · Ein Handy: kürzere Spiele
+
+- **Betrifft:** SPEC 3.5 „Skalierung bei vielen Spielern“, 4.3 „Auswahl der Minispiele“ (Regel „langsam ab 9 Spielern“), 6.1, 6.9, 6.11, 6.12, 6.13, 6.16; Anleitung „Ablauf einer Partie“
+- **Entscheidung:**
+  - Weniger Durchgänge im Ein-Handy-Modus (die Lobby bleibt, wie sie ist; dort kürzt der Lobby-Teil selbst):
+    - Innere Uhr: immer 1 Durchgang (vorher 2, ab 9 Spielern 1).
+    - Schätz & Wette: ab 6 Spielern 1 Frage (vorher ab 10).
+    - Fachgebiet: ab 6 Spielern 2 Fragen pro Spieler (vorher ab 9).
+    - Kennst du mich?: ab 6 Spielern 2 Personen (vorher ab 9).
+    - Wer von uns …? und Hand aufs Herz: bis 4 Spieler 3 Fragen, 5 bis 8 Spieler 2, ab 9 Spielern 1 (vorher 3 bis 6 Spieler 3, 7 bis 9 Spieler 2, ab 10 Spielern 1).
+    - Merk dir das und Buchstabensalat behalten ihre 3 Aufgaben (Wunsch des Nutzers vom 20.12.), werden aber wie alle langen Spiele seltener gelost.
+  - Jedes Spiel hat eine geschätzte Dauer je Modus und Spielerzahl (`src/engine/dauer.ts`, grob geschätzt, nicht gemessen). Beim Auslosen zählt sie statt „langsam ab 9 Spielern“: Bis 3 Minuten Gewicht 1, darüber 3 Minuten geteilt durch die Dauer, aber nie unter 0,4. Lange Spiele kommen also seltener, sind aber nie ausgeschlossen. Beispiel 6 Spieler: Zeitstrahl, Merk dir das und Buchstabensalat etwa halb so oft wie Emoji-Rätsel oder Summen.
+  - Unter Kurz, Normal und Lang steht klein und grau eine Prognose für die gewählte Spielerzahl, auf 5 Minuten gerundet, z. B. „ca. 25 Min.“ (`prognoseMinuten`). Sie rechnet mit dem gewichteten Mittel der möglichen Spiele, 40 s pro Runde für Walze, Spielkarte und Zwischenstand, dem Finale und 2 Minuten für Joker und Podium. Der Lobby-Teil nutzt dieselbe Rechnung mit `modus: 'lobby'` und seinen Spielen.
+  - Die Anleitung nennt keine festen Minuten mehr, sondern verweist auf die graue Prognose.
+  - Die Anzahl der Runden bei Kurz, Normal und Lang bleibt (6, 10, 15).
+- **Begründung:** Wunsch des Nutzers (21.12.2026): Die Partien sollen pro Spiel schneller gehen, damit es nicht langweilig wird, zum Beispiel Zeitmessen nur einmal. Spiele, die eher lange dauern, sollen seltener kommen, aber nicht ausgeschlossen sein. Unter den Längen soll grau eine Prognose stehen.

@@ -33,10 +33,10 @@ const tipp = (s: string, wahl: number, einsatz = 0): KennstDuMichAktion => ({
 });
 
 describe('Kennst du mich? (DECISIONS.md)', () => {
-  it('hat 3 verschiedene Personen, im Ein-Handy-Modus ab 9 Spielern 2', () => {
+  it('hat 3 verschiedene Personen, im Ein-Handy-Modus ab 6 Spielern 2', () => {
     const z = start();
     expect(new Set(z.runden.map((r) => r.person)).size).toBe(3);
-    expect([3, 8, 9, 12].map((n) => personenAnzahl(n, 'einHandy'))).toEqual([3, 3, 2, 2]);
+    expect([3, 6, 9, 12].map((n) => personenAnzahl(n, 'einHandy'))).toEqual([3, 2, 2, 2]);
     expect(personenAnzahl(12, 'lobby')).toBe(3);
     expect(kennstDuMich.schritt(z)).toEqual({
       name: 'waehlen',

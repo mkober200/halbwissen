@@ -68,9 +68,9 @@ export type SchaetzWetteAktion =
   | { typ: 'schaetzung'; spieler: SpielerId; wert: number }
   | { typ: 'wette'; spieler: SpielerId; auf: SpielerId | null; einsatz: number };
 
-/** Fragen pro Auftritt: 2, im Ein-Handy-Modus ab 10 Spielern 1 (SPEC 3.5). */
+/** Fragen pro Auftritt: 2, im Ein-Handy-Modus ab 6 Spielern 1 (DECISIONS.md „Ein Handy: kürzere Spiele“). */
 export function fragenAnzahl(spielerzahl: number, modus: Modus): number {
-  return modus === 'einHandy' && spielerzahl >= 10 ? 1 : 2;
+  return modus === 'einHandy' && spielerzahl >= 6 ? 1 : 2;
 }
 
 /** Größte erlaubte Schätzung: schützt vor Überläufen in der Anzeige. */

@@ -10,6 +10,11 @@ export type AuswahlSpiel = {
   minSpieler: number;
   langsam: boolean;
   einstieg: boolean;
+  /**
+   * Geschätzte Dauer in Sekunden für diese Spielerzahl und diesen Modus (`dauerSekunden` in
+   * dauer.ts). Ist sie gesetzt, ersetzt sie die alte Regel „langsam ab 9 Spielern“.
+   */
+  dauer?: number;
 };
 
 export type Verlauf = {
@@ -34,9 +39,25 @@ export function gewicht(spiel: AuswahlSpiel, eingabe: AuswahlEingabe): number {
   let g: number = AUSWAHL_GEWICHT.grund;
   if (eingabe.verlauf.letzte.includes(spiel.id)) g *= AUSWAHL_GEWICHT.letztePartie;
   if (eingabe.verlauf.vorletzte.includes(spiel.id)) g *= AUSWAHL_GEWICHT.vorletztePartie;
-  if (eingabe.modus === 'einHandy' && eingabe.spielerzahl >= LANGSAM_AB_SPIELERN && spiel.langsam)
+  if (spiel.dauer !== undefined) g *= dauerGewicht(spiel.dauer);
+  else if (
+    eingabe.modus === 'einHandy' &&
+    eingabe.spielerzahl >= LANGSAM_AB_SPIELERN &&
+    spiel.langsam
+  )
     g *= AUSWAHL_GEWICHT.langsamViele;
   return g;
+}
+
+/** Bis zu dieser Dauer wird ein Spiel normal oft ausgelost (DECISIONS.md „Ein Handy: kürzere Spiele“). */
+export const DAUER_ZIEL_SEKUNDEN = 180;
+/** So selten wird ein sehr langes Spiel höchstens: nie ganz ausgeschlossen. */
+export const DAUER_GEWICHT_MIN = 0.4;
+
+/** Gewicht nach Dauer: bis 3 Minuten 1, darüber kleiner, aber nie unter 0,4. */
+export function dauerGewicht(sekunden: number): number {
+  if (sekunden <= DAUER_ZIEL_SEKUNDEN) return 1;
+  return Math.max(DAUER_GEWICHT_MIN, DAUER_ZIEL_SEKUNDEN / sekunden);
 }
 
 /** Fehler einer Reihenfolge: gleiche Säulen direkt hintereinander, kein Einstiegsspiel vorn. */

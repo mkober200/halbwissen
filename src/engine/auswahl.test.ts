@@ -1,5 +1,11 @@
 import { MINISPIELE } from '../games';
-import { type AuswahlSpiel, gewicht, reihenfolgeFehler, waehleSpiele } from './auswahl';
+import {
+  type AuswahlSpiel,
+  dauerGewicht,
+  gewicht,
+  reihenfolgeFehler,
+  waehleSpiele,
+} from './auswahl';
 import { Zufall } from './zufall';
 
 const spiel = (
@@ -72,6 +78,17 @@ describe('Rundenauswahl (SPEC 4.3)', () => {
     expect(gewicht(s, eingabe({ verlauf: { letzte: [], vorletzte: ['w1'] } }))).toBeCloseTo(0.6);
     expect(gewicht(s, eingabe({ spielerzahl: 9 }))).toBe(0.5);
     expect(gewicht(s, eingabe({ spielerzahl: 9, modus: 'lobby' }))).toBe(1);
+  });
+
+  it('lost lange Spiele seltener, aber nie unter 0,4 (DECISIONS.md „Ein Handy: kürzere Spiele“)', () => {
+    expect(dauerGewicht(90)).toBe(1);
+    expect(dauerGewicht(180)).toBe(1);
+    expect(dauerGewicht(360)).toBeCloseTo(0.5);
+    expect(dauerGewicht(2000)).toBe(0.4);
+    // Mit Dauer gilt die alte Regel „langsam ab 9 Spielern“ nicht mehr.
+    const s = spiel('w1', 'wissen', { langsam: true, dauer: 120 });
+    expect(gewicht(s, eingabe({ spielerzahl: 9 }))).toBe(1);
+    expect(gewicht({ ...s, dauer: 360 }, eingabe())).toBeCloseTo(0.5);
   });
 
   it('zieht Spiele der letzten Partie seltener', () => {

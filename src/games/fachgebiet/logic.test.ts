@@ -182,7 +182,7 @@ describe('Fachgebiet (DECISIONS.md)', () => {
   });
 
   it('spielt 3 Fragen, im Ein-Handy-Modus ab 9 Spielern 2, und endet nach „Weiter“', () => {
-    expect([3, 8, 9, 12].map((n) => fragenProSpieler(n, 'einHandy'))).toEqual([3, 3, 2, 2]);
+    expect([3, 6, 9, 12].map((n) => fragenProSpieler(n, 'einHandy'))).toEqual([3, 2, 2, 2]);
     expect(fragenProSpieler(12, 'lobby')).toBe(3);
     expect(start(9).anzahl).toBe(2);
     const ende = spieleRunde(fachgebiet, start(), spieler, [

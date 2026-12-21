@@ -59,9 +59,9 @@ export type FachgebietAktion =
   | { typ: 'wette'; spieler: SpielerId; auf: SpielerId | null; einsatz: number }
   | { typ: 'antwort'; spieler: SpielerId; wahl: number; zeitMs: number };
 
-/** 3 Fragen; im Ein-Handy-Modus ab 9 Spielern 2, damit es nicht zu lange dauert (SPEC 3.5). */
+/** 3 Fragen; im Ein-Handy-Modus ab 6 Spielern 2, damit es nicht zu lange dauert (DECISIONS.md „Ein Handy: kürzere Spiele“). */
 export function fragenProSpieler(spielerzahl: number, modus: Modus): number {
-  return modus === 'einHandy' && spielerzahl >= 9 ? 2 : 3;
+  return modus === 'einHandy' && spielerzahl >= 6 ? 2 : 3;
 }
 
 function beantwortet(z: FachgebietZustand, id: SpielerId): number {

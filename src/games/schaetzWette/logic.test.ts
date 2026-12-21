@@ -183,7 +183,7 @@ describe('Schätz & Wette (SPEC 6.1 mit Siegerwette)', () => {
 
   it('skaliert nach SPEC 3.5: 2 Fragen, im Ein-Handy-Modus ab 10 Spielern 1', () => {
     expect([3, 6, 7, 9, 10, 12].map((n) => fragenAnzahl(n, 'einHandy'))).toEqual([
-      2, 2, 2, 2, 1, 1,
+      2, 1, 1, 1, 1, 1,
     ]);
     expect(fragenAnzahl(12, 'lobby')).toBe(2);
   });
