@@ -208,7 +208,14 @@ function eingeweiht(id: SpielId, z: PartieZustand, spieler: SpielerId): boolean 
 }
 
 const MIT_LOESUNG = (
-  ['glaubstDuMir', 'fachgebiet', 'hoeherOderTiefer', 'zeitstrahl', 'summen'] as SpielId[]
+  [
+    'glaubstDuMir',
+    'fachgebiet',
+    'hoeherOderTiefer',
+    'zeitstrahl',
+    'summen',
+    'emojiRaetsel',
+  ] as SpielId[]
 ).filter((id) => MIT_LOKAL.includes(id));
 
 describe.each(MIT_LOESUNG)('%s: Die Lösung bleibt beim Host', (id) => {

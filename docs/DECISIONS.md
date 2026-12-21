@@ -1621,3 +1621,20 @@ Format pro Eintrag:
     - 1. Die Liste wird angesagt, das Handy geht offen reihum. 2. Wer dran ist, tippt einen Eintrag ein (15 Sekunden) oder passt. 3. Treffer bleiben drin. Falsch, doppelt oder passen heißt raus.
     - Chips: Platz 1–3 +20, 4–6 +40, 7–8 +60, 9–10 +80 pro Treffer.
 - **Begründung:** Wunsch des Nutzers, die fehlenden Spiele zu bauen. Die SPEC legt Ablauf und Chips fest; offen waren die Abstimmung am einen Handy, wie bei zwei ähnlichen Plätzen entschieden wird, und die Obergrenze.
+
+## 2026-12-21 · Emoji-Rätsel in der Lobby: eintippen
+
+- **Betrifft:** SPEC 6.17 (Emoji-Rätsel), 3.4 (Ruf-Modus), 18.4, 18.7, `src/games/emojiRaetsel/logic.ts`, `src/games/emojiRaetsel/vergleich.ts`, `src/games/emojiRaetsel/ui/EmojiRaetselRunde.tsx`, `src/lobby/ui/spiele/EmojiWartet.tsx`, `src/engine/scoring.ts`, `content/emojiRaetsel`
+- **Entscheidung:** In der Lobby tippt jeder die Lösung auf dem eigenen Handy ein. Auf einem Handy bleibt das Spiel, wie es ist (rufen, der erste Treffer zählt).
+  - **Ablauf:** 4 Rätsel. Alle sehen dasselbe Rätsel zur selben Zeit und haben immer 20 Sekunden. Man darf beliebig oft tippen; war die Antwort daneben, steht das sofort da und man tippt weiter. Haben alle richtig getippt oder ist die Zeit um, sehen alle die Lösung, wer wie schnell war und was die anderen zuletzt getippt haben. Die Lösung steht 10 Sekunden, dann kommt das nächste Rätsel von selbst; der Host kann vorher „Nächstes Rätsel“ tippen.
+  - **Chips:** Pro Rätsel nach Zeit, mit der Staffel für Geschicklichkeitsspiele („Chips nach Platz: nach Spielerzahl“): Der Schnellste +80, die Nächsten je nach Spielerzahl weniger (3–4 Spieler: 80/40; 5–7: 80/50/25; 8–12: 80/60/40/15/15). Gleich schnell teilt. Wer es nicht löst, bekommt nichts.
+  - **Es zählt die Bedeutung, nicht die Rechtschreibung:** Groß und klein, Umlaute, Satzzeichen, Artikel, Endungen und Tippfehler spielen keine Rolle (je länger das Wort, desto mehr Tippfehler sind erlaubt; der erste Buchstabe muss stimmen). Zusammen oder getrennt geschrieben ist gleich. Bei langen Lösungen genügt die Hälfte der wichtigen Wörter, mindestens zwei. Andere Wörter für dasselbe stehen als `aliase` beim Rätsel: „Schwein gehabt“ gilt auch als „Schweineglück“, „Sau Glück“, „Glück gehabt“ oder „Glücksschwein“. Ein Test prüft über alle Rätsel, dass die Lösung eines Rätsels nie für ein anderes der gleichen Art gilt.
+  - **Geheim:** Die Lösung verlässt den Host erst, wenn das Rätsel vorbei ist. Der Host prüft jede getippte Antwort. Zeiten und falsche Versuche der anderen sieht man erst mit der Lösung. Die Zeit bis zur richtigen Antwort misst das eigene Handy (SPEC 18.7), Pausen zählen nicht mit; mehr als 20 Sekunden lässt der Host nie gelten.
+  - **Probe-Lobby:** Die gespielten Mitspieler sehen wie echte Handys keine Lösung und lösen deshalb kein Rätsel.
+- **Begründung:** Wunsch des Nutzers (21.12.2026): In der Lobby eintippen, mehrere passende Antworten, Bedeutung statt Rechtschreibung („Schweine oder Sau Glück“), immer 20 Sekunden, die schnellste Zeit zählt mit Platzierung und Belohnung, danach die richtige Lösung nennen; auf einem Handy bleibt das Spiel, wie es ist. Vier statt fünf Rätsel, weil die Lobby pro Spiel schneller gehen soll (gleicher Wunsch).
+
+## 2026-12-21 · Spielkarten in der Lobby mit eigenem Text
+
+- **Betrifft:** SPEC 4.3 (Spielkarte), `src/partie/ui/SpielkartenAnsicht.tsx`, `src/partie/staffelText.ts`, `src/i18n/de.json` (`spiele.<id>.lobby`)
+- **Entscheidung:** Wo ein Spiel in der Lobby anders läuft als auf einem Handy, zeigt die Spielkarte dort eigene Sätze. Sie stehen unter `spiele.<id>.lobby` und ersetzen nur die Sätze, die es dort gibt. Bisher: Emoji-Rätsel (eintippen statt rufen, Chips nach Zeit), Wundertüte (eigener Knopf zum Bieten), Reaktion (jeder auf dem eigenen Handy).
+- **Begründung:** Wunsch des Nutzers (21.12.2026): „Passe die Beschreibungen jeweils an.“ Sätze wie „Das Handy liegt in der Mitte“ stimmen in der Lobby nicht.

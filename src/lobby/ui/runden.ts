@@ -6,6 +6,7 @@
 import type { SpielId } from '@/engine/typen';
 import { BuchstabensalatRunde } from '@/games/buchstabensalat/ui/BuchstabensalatRunde';
 import { ChipturmRunde } from '@/games/chipturm/ui/ChipturmRunde';
+import { EmojiRaetselRunde } from '@/games/emojiRaetsel/ui/EmojiRaetselRunde';
 import { FachgebietRunde } from '@/games/fachgebiet/ui/FachgebietRunde';
 import { GlaubstDuMirRunde } from '@/games/glaubstDuMir/ui/GlaubstDuMirRunde';
 import { HandAufsHerzRunde } from '@/games/handAufsHerz/ui/HandAufsHerzRunde';
@@ -19,6 +20,7 @@ import { WundertueteRunde } from '@/games/wundertuete/ui/WundertueteRunde';
 import { ZeitstrahlRunde } from '@/games/zeitstrahl/ui/ZeitstrahlRunde';
 
 import type { LobbyEintrag } from './LobbySpiel';
+import { EmojiWartet } from './spiele/EmojiWartet';
 import { ReaktionWartet } from './spiele/ReaktionWartet';
 import { SummenWartet } from './spiele/SummenWartet';
 
@@ -42,4 +44,5 @@ export const LOBBY_RUNDEN: Partial<Record<SpielId, LobbyEintrag>> = {
   merkDirDas: eintrag(MerkDirDasRunde),
   buchstabensalat: eintrag(BuchstabensalatRunde),
   ruhigeHand: eintrag(RuhigeHandRunde),
+  emojiRaetsel: eintrag(EmojiRaetselRunde, { Wartet: EmojiWartet }),
 };

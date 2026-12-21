@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import type { RundenId } from '@/engine/partie';
 import { KARTEN } from '@/games/karten';
 import { MINISPIELE } from '@/games';
-import { kartenChips } from '@/partie/staffelText';
+import { kartenChips, lobbyKartenChips } from '@/partie/staffelText';
 import { Spielkarte } from '@/ui/Spielkarte';
 import { spielSymbol } from '@/ui/symbole';
 
@@ -14,23 +14,37 @@ export function SpielkartenAnsicht({
   onLos,
   vorDemKnopf,
   spielerzahl,
+  lobby = false,
 }: {
   id: RundenId;
   onLos: () => void;
   vorDemKnopf?: ReactNode;
   /** In der Partie: Die Karte nennt dann die Chips nach Platz genau für so viele Spieler. */
   spielerzahl?: number;
+  /**
+   * Lobby: Wo ein Spiel dort anders läuft, stehen unter `spiele.<id>.lobby` eigene Texte
+   * (DECISIONS.md „Spielkarten in der Lobby“).
+   */
+  lobby?: boolean;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const k = KARTEN[id];
+  const text = (teil: 'schritt1' | 'schritt2' | 'schritt3') => {
+    const eigener = `spiele.${id}.lobby.${teil}`;
+    return lobby && i18n.exists(eigener) ? t(eigener as typeof k.schritt1) : t(k[teil]);
+  };
   return (
     <Spielkarte
       saeule={id === 'finale' ? undefined : MINISPIELE[id].saeule}
       spielSymbol={spielSymbol[id]}
       name={t(k.name)}
       prinzip={t(k.prinzip)}
-      schritte={[t(k.schritt1), t(k.schritt2), t(k.schritt3)]}
-      chips={kartenChips(t, id, spielerzahl)}
+      schritte={[text('schritt1'), text('schritt2'), text('schritt3')]}
+      chips={
+        lobby && i18n.exists(`spiele.${id}.lobby.chips`)
+          ? lobbyKartenChips(t, id, spielerzahl)
+          : kartenChips(t, id, spielerzahl)
+      }
       onLos={onLos}
       vorDemKnopf={vorDemKnopf}
       anBand

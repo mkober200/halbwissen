@@ -246,6 +246,12 @@ export const EMOJI_RAETSEL = {
   ratenMs: 30_000,
   /** Danach so lange Zeit, um anzutippen, wer zuerst richtig gerufen hat. */
   werMs: 30_000,
+  /** Lobby: Rätsel pro Auftritt (DECISIONS.md „Emoji-Rätsel in der Lobby: eintippen“). */
+  lobbyRaetsel: 4,
+  /** Lobby: So lange hat jeder Zeit zum Eintippen, immer (Wunsch des Nutzers). */
+  lobbyMs: 20_000,
+  /** Lobby: So lange steht die Lösung, bevor das nächste Rätsel von selbst kommt. */
+  lobbyLoesungMs: 10_000,
 } as const;
 
 /** Umrisse & Flaggen (SPEC 6.7, DECISIONS.md „Umrisse & Flaggen: Ablauf und Sonderfälle“). */

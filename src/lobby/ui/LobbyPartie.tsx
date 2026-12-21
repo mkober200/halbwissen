@@ -1,6 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BackHandler, Modal, StyleSheet, useWindowDimensions, View } from 'react-native';
+import {
+  BackHandler,
+  KeyboardAvoidingView,
+  Modal,
+  Platform,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+} from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { doppelterEinsatz, halbierteZeit, JOKER_TYPEN } from '@/engine/joker';
@@ -251,18 +259,25 @@ export function LobbyPartie({ sicht, onVerlassen }: Props) {
                   />
                 </View>
               ) : (
-                <Scrollflaeche
-                  contentContainerStyle={[
-                    styles.inhalt,
-                    { paddingTop: masse.abstand, paddingBottom: abstand.s + rand.bottom },
-                  ]}
+                // Mit Tastatur (Emoji-Rätsel) rückt der Inhalt auf dem iPhone über sie; Android
+                // verkleinert das Fenster von selbst.
+                <KeyboardAvoidingView
+                  style={styles.wurzel}
+                  behavior={Platform.OS === 'ios' ? 'padding' : undefined}
                 >
-                  {bogen}
-                  {/* Senkrecht mittig wie im Ein-Handy-Modus (DECISIONS.md „Alles senkrecht mittig“). */}
-                  <BandMitte>
-                    <Inhalt sicht={sicht} zustand={z} onVerlassen={onVerlassen} />
-                  </BandMitte>
-                </Scrollflaeche>
+                  <Scrollflaeche
+                    contentContainerStyle={[
+                      styles.inhalt,
+                      { paddingTop: masse.abstand, paddingBottom: abstand.s + rand.bottom },
+                    ]}
+                  >
+                    {bogen}
+                    {/* Senkrecht mittig wie im Ein-Handy-Modus (DECISIONS.md „Alles senkrecht mittig“). */}
+                    <BandMitte>
+                      <Inhalt sicht={sicht} zustand={z} onVerlassen={onVerlassen} />
+                    </BandMitte>
+                  </Scrollflaeche>
+                </KeyboardAvoidingView>
               )}
             </WeiterKontext.Provider>
           </JokerKontext.Provider>
@@ -320,6 +335,7 @@ export function LobbyPartie({ sicht, onVerlassen }: Props) {
                 id={plan.id}
                 onLos={() => setAnleitung(false)}
                 spielerzahl={partie.spieler.length}
+                lobby
               />
             </SafeAreaView>
           </Modal>
@@ -435,6 +451,7 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
       onLos={() => (istHost ? sendeLobby({ typ: 'losGehts' }) : setBereit(true))}
       vorDemKnopf={leiste}
       spielerzahl={partie.spieler.length}
+      lobby
     />
   );
 }

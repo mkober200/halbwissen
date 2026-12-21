@@ -250,7 +250,10 @@
       "schritt1": "In der Tüte sind 0 bis 500 Chips.",
       "schritt2": "Versteigert die Tüte laut, bis höchstens 500 Chips.",
       "schritt3": "Wer am meisten bietet, zahlt und bekommt den Inhalt.",
-      "chips": "Inhalt minus Gebot. Wer zu viel bietet, macht Minus."
+      "chips": "Inhalt minus Gebot. Wer zu viel bietet, macht Minus.",
+      "lobby": {
+        "schritt2": "Biete mit deinem Knopf. Jedes Gebot ist 50 mehr, höchstens 500 Chips."
+      }
     },
     "chipturm": {
       "name": "Chipturm",
@@ -266,7 +269,10 @@
       "schritt1": "Daumen auf deine Hälfte.",
       "schritt2": "Warte auf das Signal.",
       "schritt3": "Wer zuerst tippt, gewinnt, zu früh heißt verloren.",
-      "chips": "Duell-Sieger +150. Wetten: richtig doppelt, falsch weg."
+      "chips": "Duell-Sieger +150. Wetten: richtig doppelt, falsch weg.",
+      "lobby": {
+        "schritt1": "Zwei treten gegeneinander an, jeder am eigenen Handy. Alle anderen wetten."
+      }
     },
     "buchstabensalat": {
       "name": "Buchstabensalat",
@@ -322,7 +328,13 @@
       "schritt1": "Das Handy liegt in der Mitte: Emojis ansehen und lesen, was gesucht ist.",
       "schritt2": "Wer es weiß, ruft die Lösung laut. Jeder darf pro Rätsel einmal rufen.",
       "schritt3": "Auflösen tippen und antippen, wer zuerst richtig gerufen hat. 5 Rätsel.",
-      "chips": "+80 pro Treffer."
+      "chips": "+80 pro Treffer.",
+      "lobby": {
+        "schritt1": "Emojis ansehen und lesen, was gesucht ist.",
+        "schritt2": "Tippe die Lösung ein. Du hast 20 Sekunden und beliebig viele Versuche. Auf die Rechtschreibung kommt es nicht an.",
+        "schritt3": "Wer am schnellsten richtig ist, liegt vorn. Danach seht ihr die Lösung. 4 Rätsel.",
+        "chips": "Pro Rätsel nach Zeit. {{staffel}}"
+      }
     },
     "umrisseFlaggen": {
       "name": "Umrisse & Flaggen",
@@ -1098,7 +1110,18 @@
     "ende": "Gelöst: {{anzahl}} von {{gesamt}}",
     "treffer_one": "{{count}} Treffer",
     "treffer_other": "{{count}} Treffer",
-    "keinTreffer": "kein Treffer"
+    "keinTreffer": "kein Treffer",
+    "lobbyEingabe": "Deine Antwort",
+    "lobbySenden": "Senden",
+    "lobbyHinweis": "Tippe die Lösung ein. Auf die Rechtschreibung kommt es nicht an.",
+    "lobbyDaneben": "„{{text}}“ passt nicht. Versuch es noch mal!",
+    "lobbyRichtig": "Richtig in {{sekunden}} Sekunden!",
+    "lobbyZeitUm": "Zeit um!",
+    "lobbyWarten": "Die anderen tippen noch.",
+    "lobbyZeit": "richtig in {{sekunden}} s",
+    "lobbyGetippt": "tippte „{{text}}“",
+    "lobbyKeineAntwort": "keine Antwort",
+    "lobbyNaechstes": "Nächstes Rätsel"
   },
   "umrisseFlaggen": {
     "bildVon": "Bild {{nummer}} von {{anzahl}}",

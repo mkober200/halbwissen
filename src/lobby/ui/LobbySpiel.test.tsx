@@ -10,6 +10,9 @@ import type { Spieler } from '@/engine/typen';
 import { Zufall } from '@/engine/zufall';
 import { chipturm } from '@/games/chipturm/logic';
 import { ChipturmRunde } from '@/games/chipturm/ui/ChipturmRunde';
+import type { EmojiRaetsel } from '@/games/emojiRaetsel/inhalt';
+import { emojiRaetsel, type EmojiRaetselZustand } from '@/games/emojiRaetsel/logic';
+import { EmojiRaetselRunde } from '@/games/emojiRaetsel/ui/EmojiRaetselRunde';
 import { LOBBY_VORLAUF_MS, reaktion } from '@/games/reaktion/logic';
 import { ReaktionRunde } from '@/games/reaktion/ui/ReaktionRunde';
 import { ruhigeHand } from '@/games/ruhigeHand/logic';
@@ -18,6 +21,8 @@ import { wundertuete } from '@/games/wundertuete/logic';
 import { WundertueteRunde } from '@/games/wundertuete/ui/WundertueteRunde';
 import type { RundenProps } from '@/partie/ui/gemeinsam';
 import { LobbyZugKontext } from '@/partie/ui/LobbyZugKontext';
+
+import { EmojiWartet } from './spiele/EmojiWartet';
 
 const SPIELER: Spieler[] = ['a', 'b', 'c', 'd'].map((id) => ({
   id,
@@ -37,16 +42,18 @@ async function zeige<Z>(
 ) {
   const senden = jest.fn();
   const R = Runde as ComponentType<RundenProps<Z, { typ: string }>>;
-  const pausiert = mehr.pausiert ?? false;
-  const baum = (z: Z) => (
+  const baum = (z: Z, pausiert: boolean) => (
     <LobbyZugKontext.Provider
       value={{ ich, frist: null, istHost: mehr.istHost ?? false, pausiert }}
     >
       <R zustand={z} spieler={SPIELER} pausiert={pausiert} senden={senden} />
     </LobbyZugKontext.Provider>
   );
-  const { rerender } = await render(baum(zustand));
-  return { senden, neu: (z: Z) => rerender(baum(z)) };
+  const { rerender } = await render(baum(zustand, mehr.pausiert ?? false));
+  return {
+    senden,
+    neu: (z: Z, pausiert = mehr.pausiert ?? false) => rerender(baum(z, pausiert)),
+  };
 }
 
 const vor = (ms: number) =>
@@ -223,5 +230,128 @@ describe('Ruhige Hand auf dem eigenen Handy', () => {
     expect(screen.queryByTestId('weitergabe')).toBeNull();
     await vor(LOBBY_BEREIT_MS + 200);
     expect(screen.queryByTestId('bereit-timer')).toBeNull();
+  });
+});
+
+describe('Emoji-Rätsel auf dem eigenen Handy', () => {
+  const RAETSEL: EmojiRaetsel[] = [
+    { id: 'em-000001', emojis: '🚢🧊', loesung: 'Titanic', art: 'film' },
+    { id: 'em-000002', emojis: '🦁👑', loesung: 'König der Löwen', art: 'film' },
+  ];
+  const start = () => emojiRaetsel.start(START, RAETSEL, new Zufall(3));
+  const tu = (z: EmojiRaetselZustand, aktion: Parameters<typeof emojiRaetsel.reduce>[1]) => {
+    const neu = emojiRaetsel.reduce(z, aktion, KONTEXT);
+    if (!neu.ok) throw new Error(neu.grund);
+    return neu.wert.zustand;
+  };
+
+  it('schickt die getippte Antwort mit der Zeit, die das Handy gemessen hat', async () => {
+    const z = start();
+    const { senden } = await zeige(EmojiRaetselRunde, emojiRaetsel.lokal!(z, 'b'), 'b');
+    expect(screen.getByTestId('em-tippen-0')).toBeOnTheScreen();
+    // Auflösen und Antippen gibt es nur auf einem Handy, die Lösung steht nirgends.
+    expect(screen.queryByTestId('em-aufdecken')).toBeNull();
+    expect(screen.queryByText(z.raetsel[0]!.loesung)).toBeNull();
+    // Ohne Text passiert nichts.
+    await fireEvent(screen.getByTestId('em-senden'), 'pressIn');
+    expect(senden).not.toHaveBeenCalled();
+
+    await vor(7_400);
+    await fireEvent.changeText(screen.getByTestId('em-feld'), '  Titanik ');
+    await fireEvent(screen.getByTestId('em-senden'), 'pressIn');
+    expect(senden).toHaveBeenCalledTimes(1);
+    expect(senden).toHaveBeenCalledWith({
+      typ: 'tipp',
+      spieler: 'b',
+      text: 'Titanik',
+      zeitMs: 7_400,
+    });
+    // Das Feld ist wieder leer, damit man sofort weitertippen kann.
+    expect(screen.getByTestId('em-feld').props.value).toBe('');
+  });
+
+  it('sagt, wenn die Antwort nicht passt, und lässt weiter raten', async () => {
+    const z = tu(start(), { typ: 'tipp', spieler: 'b', text: 'Der weiße Hai', zeitMs: 2_000 });
+    const { senden } = await zeige(EmojiRaetselRunde, emojiRaetsel.lokal!(z, 'b'), 'b');
+    expect(screen.getByTestId('em-daneben')).toHaveTextContent(
+      '„Der weiße Hai“ passt nicht. Versuch es noch mal!',
+    );
+    await fireEvent.changeText(screen.getByTestId('em-feld'), 'x');
+    await fireEvent(screen.getByTestId('em-feld'), 'submitEditing');
+    expect(senden).toHaveBeenCalledWith(expect.objectContaining({ typ: 'tipp', text: 'x' }));
+  });
+
+  it('zählt eine Pause nicht zur Zeit und nimmt währenddessen nichts an', async () => {
+    const lokal = emojiRaetsel.lokal!(start(), 'b');
+    const { senden, neu } = await zeige(EmojiRaetselRunde, lokal, 'b');
+    await vor(3_000);
+    await neu(lokal, true);
+    await vor(30_000);
+    await fireEvent.changeText(screen.getByTestId('em-feld'), 'Titanic');
+    await fireEvent(screen.getByTestId('em-senden'), 'pressIn');
+    expect(senden).not.toHaveBeenCalled();
+    await neu(lokal, false);
+    await vor(1_000);
+    await fireEvent.changeText(screen.getByTestId('em-feld'), 'Titanic');
+    await fireEvent(screen.getByTestId('em-senden'), 'pressIn');
+    expect(senden).toHaveBeenCalledWith({
+      typ: 'tipp',
+      spieler: 'b',
+      text: 'Titanic',
+      zeitMs: 4_000,
+    });
+  });
+
+  it('zeigt beim Warten das Rätsel und die eigene Zeit, aber nie die Lösung', async () => {
+    let z = start();
+    const loesung = z.raetsel[0]!.loesung;
+    z = tu(z, { typ: 'tipp', spieler: 'b', text: loesung, zeitMs: 7_400 });
+    z = tu(z, { typ: 'zeitAbgelaufen', spieler: 'c' });
+    const zeigeWartet = (ich: string, zustand: unknown) =>
+      render(
+        <EmojiWartet
+          ansicht={emojiRaetsel.oeffentlich(z)}
+          zustand={zustand}
+          ich={ich}
+          spieler={SPIELER}
+        />,
+      );
+    await zeigeWartet('b', emojiRaetsel.lokal!(z, 'b'));
+    expect(screen.getByTestId('emoji-eigenes')).toHaveTextContent('Richtig in 7,4 Sekunden!');
+    expect(screen.queryByText(loesung)).toBeNull();
+    await screen.unmount();
+
+    await zeigeWartet('c', emojiRaetsel.lokal!(z, 'c'));
+    expect(screen.getByTestId('emoji-eigenes')).toHaveTextContent('Zeit um!');
+    await screen.unmount();
+
+    // Zuschauer bekommen keinen eigenen Zustand.
+    await zeigeWartet('x', null);
+    expect(screen.getByTestId('emoji-wartet')).toBeOnTheScreen();
+    expect(screen.queryByTestId('emoji-eigenes')).toBeNull();
+  });
+
+  it('zeigt nach dem Rätsel allen die Lösung, die Zeiten und die Chips', async () => {
+    let z = start();
+    const loesung = z.raetsel[0]!.loesung;
+    z = tu(z, { typ: 'tipp', spieler: 'b', text: loesung, zeitMs: 7_400 });
+    z = tu(z, { typ: 'tipp', spieler: 'a', text: loesung, zeitMs: 12_000 });
+    z = tu(z, { typ: 'tipp', spieler: 'c', text: 'Der weiße Hai', zeitMs: 5_000 });
+    z = tu(z, { typ: 'zeitAbgelaufen', spieler: 'c' });
+    z = tu(z, { typ: 'zeitAbgelaufen', spieler: 'd' });
+    expect(z.schritt).toBe('loesung');
+    const { senden } = await zeige(EmojiRaetselRunde, emojiRaetsel.lokal!(z, null), 'c', {
+      istHost: true,
+    });
+    expect(screen.getByTestId('em-loesung')).toHaveTextContent(new RegExp(loesung));
+    expect(screen.getByText('richtig in 7,4 s')).toBeOnTheScreen();
+    expect(screen.getByText('richtig in 12,0 s')).toBeOnTheScreen();
+    expect(screen.getByText('tippte „Der weiße Hai“')).toBeOnTheScreen();
+    expect(screen.getByText('keine Antwort')).toBeOnTheScreen();
+    // 4 Spieler: der Schnellste +80, der Zweite die Hälfte.
+    expect(screen.getByText('+80')).toBeOnTheScreen();
+    expect(screen.getByText('+40')).toBeOnTheScreen();
+    await fireEvent(screen.getByText('Nächstes Rätsel'), 'pressIn');
+    expect(senden).toHaveBeenCalledWith({ typ: 'weiter' });
   });
 });

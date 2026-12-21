@@ -1,5 +1,6 @@
 import { type PartieAktion, rundenlogik } from '../engine/partie';
 import { oeffentlicheSicht, privateSicht } from '../engine/sicht';
+import { EMOJI_RAETSEL } from '../engine/scoring';
 import { ok } from '../engine/testhilfen';
 import { TIMER_MS, ZWISCHENSTAND_MS } from '../engine/timer';
 import { istCode } from '../lobby/code';
@@ -415,6 +416,61 @@ describe('Partie in der Lobby (SPEC 18.4)', () => {
     await w.vor(TIMER_MS.ersteGebot + ABLAUF_KULANZ_MS);
     await w.setze();
     expect(ansicht()).toMatchObject({ schritt: 'aufloesung', ergebnis: { kaeufer: null } });
+  });
+
+  it('prüft getippte Antworten beim Host und verrät die Lösung erst nach dem Rätsel', async () => {
+    const w = testwelt(5, { erstesSpiel: 'emojiRaetsel', joker: false });
+    const { host, gaeste } = await w.raumMit(3);
+    await insSpiel(w, host);
+    const [a, b] = gaeste as [Handy, Handy];
+    const ansicht = () => b.verbindung.sicht().partie?.runde?.ansicht;
+    const eigenes = (h: Handy) =>
+      h.verbindung.sicht().privat?.lokal as { zeiten: unknown; versuche: unknown } | null;
+    const alles = () => JSON.stringify([host, a, b].map((h) => h.verbindung.sicht()));
+    expect(ansicht()).toMatchObject({ schritt: 'raten', index: 0, aktuell: { loesung: null } });
+    expect(a.verbindung.sicht().privat?.zug).toEqual({ name: 'raten-0', timerMs: 20_000 });
+
+    // Daneben: Nur das eigene Handy erfährt es, und man ist weiter dran.
+    a.verbindung.sende(
+      runde({ typ: 'tipp', spieler: a.ich, text: 'Der weiße Hai', zeitMs: 2_000 }),
+    );
+    // Für andere tippen geht nicht.
+    a.verbindung.sende(runde({ typ: 'tipp', spieler: b.ich, text: 'Ein Testrätsel', zeitMs: 1 }));
+    await w.setze();
+    expect(eigenes(a)).toMatchObject({ versuche: { [a.ich]: ['Der weiße Hai'] }, zeiten: {} });
+    expect(eigenes(b)).toMatchObject({ versuche: {}, zeiten: {} });
+    expect(JSON.stringify(b.verbindung.sicht())).not.toContain('Hai');
+    expect(a.verbindung.sicht().privat?.zug).not.toBeNull();
+
+    // Richtig gemeint, falsch geschrieben: Der Host lässt es gelten und merkt sich die Zeit.
+    a.verbindung.sende(
+      runde({ typ: 'tipp', spieler: a.ich, text: 'ein testraetzel', zeitMs: 5_200 }),
+    );
+    await w.setze();
+    expect(eigenes(a)).toMatchObject({ zeiten: { [a.ich]: 5_200 } });
+    expect(eigenes(b)).toMatchObject({ zeiten: {} });
+    expect(a.verbindung.sicht().privat?.zug).toBeNull();
+    expect((ansicht() as { offen: string[] }).offen).not.toContain(a.ich);
+    // Die Lösung hat bis hierher kein Handy bekommen.
+    expect(alles()).not.toContain('Testrätsel');
+
+    // Nach 20 Sekunden ist für die anderen Schluss, dann sehen alle die Lösung.
+    await w.vor(EMOJI_RAETSEL.lobbyMs + KULANZ_MS);
+    await w.setze();
+    expect(ansicht()).toMatchObject({
+      schritt: 'loesung',
+      aktuell: { loesung: 'Ein Testrätsel' },
+      runden: [{ chips: { [a.ich]: 80 }, platz: { [a.ich]: 1 } }],
+    });
+    expect(b.verbindung.sicht().partie?.runde?.anzeige).toMatchObject({ schritt: 'loesung' });
+
+    // Die Lösung steht 10 Sekunden, dann kommt das nächste Rätsel von selbst.
+    await w.vor(EMOJI_RAETSEL.lobbyLoesungMs + ABLAUF_KULANZ_MS - 1);
+    expect(ansicht()).toMatchObject({ schritt: 'loesung', index: 0 });
+    await w.vor(1);
+    await w.setze();
+    expect(ansicht()).toMatchObject({ schritt: 'raten', index: 1, aktuell: { loesung: null } });
+    expect(b.verbindung.sicht().privat?.zug).toEqual({ name: 'raten-1', timerMs: 20_000 });
   });
 
   it('bringt jemanden nach einer Unterbrechung auf den aktuellen Stand (SPEC 18.4)', async () => {

@@ -37,4 +37,7 @@ export const emojiRaetselEintragSchema = basisEintragSchema.extend({
 export type EmojiRaetselEintrag = z.infer<typeof emojiRaetselEintragSchema>;
 
 /** Was die Spiellogik von einem Eintrag braucht. */
-export type EmojiRaetsel = Pick<EmojiRaetselEintrag, 'id' | 'emojis' | 'loesung' | 'art'>;
+export type EmojiRaetsel = Pick<EmojiRaetselEintrag, 'id' | 'emojis' | 'loesung' | 'art'> & {
+  /** Weitere richtige Antworten; in der Lobby gelten sie beim Eintippen. */
+  aliase?: readonly string[];
+};
