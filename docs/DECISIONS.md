@@ -2107,8 +2107,9 @@ Format pro Eintrag:
 
 - **Betrifft:** Endstand, Ehrungen (DECISIONS „Nur noch 5 Awards“, „Ehrungen nach dem Podium“), Anleitung
 - **Entscheidung:**
-  - Die Ehrungen kommen nicht mehr erst per Knopf „Ehrungen ansehen“. Sobald das Podium steht und der Sieger genannt ist, erscheinen sie darunter von selbst, eine nach der anderen (erste nach 1 Sekunde, dann alle 0,9 Sekunden). Die Fläche scrollt mit, damit man jede neue Rolle sieht. Darunter stehen „Revanche“ und „Zum Start“.
-  - Jede Rolle ist eine schmale Karte: Symbol, Name der Rolle, darunter „Name: was er geschafft hat“, rechts die Figur.
+  - Die Ehrungen kommen nicht mehr erst per Knopf „Ehrungen ansehen“. Sobald das Podium steht und der Sieger genannt ist, erscheinen sie darunter von selbst, eine nach der anderen (erste nach 1 Sekunde, dann alle 0,9 Sekunden). Darunter stehen „Revanche“ und „Zum Start“. Die Fläche scrollt nicht von selbst mit (das schob das Podium unter die Kopfzeile, Rückmeldung des Nutzers zu Testversion 5o).
+  - Jede Rolle ist eine einzeilige Karte: Symbol, Name der Rolle, rechts Spielername und Figur mit kleinem Ausrufezeichen. Antippen klappt darunter auf, wofür es die Rolle gab („Mia: 3.975 Chips gesetzt“). So passen Podium, Sieger und fünf Rollen auf einen Bildschirm (390x844 ohne Scrollen).
+  - Platz 4 und 5 stehen nicht mehr unter dem Podium (ersetzt den Teil aus „Siegerehrung“ mit Platz 4 und 5 als kleinen Karten): Ab 4 Spielern zeigt „Ganze Rangliste“ alle Plätze ab 4.
   - Es gibt sieben Rollen in fester Reihenfolge: Lügenbaron, Wandelndes Lexikon, Schnellster Daumen, Zocker des Abends, Pechvogel, neu Abräumer (größter Chipgewinn in einer einzelnen Runde) und neu Menschenkenner (meiste richtige Tipps auf Mitspieler in „Wer von uns …?“, „Glaubst du mir?“ und „Kennst du mich?“). Gezeigt werden höchstens fünf.
   - Vergabe: Erst bekommt jeder höchstens eine Rolle, in der Reihenfolge oben. Sind danach weniger als fünf vergeben (wenige Spieler oder ein Spiel kam nicht vor), geht jede übrige Rolle an den Besten unter denen mit nur einer Rolle, danach mit zwei und so weiter. So verteilen sich die Rollen möglichst breit. Eine Rolle gibt es nur, wenn der Wert über 0 liegt. Gleichstand wie bisher: höherer Chipstand, dann besserer Platz.
   - Anleitung „Sieg und Siegerehrung“ entsprechend angepasst.

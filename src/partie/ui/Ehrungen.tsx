@@ -11,8 +11,9 @@ import { AWARD_SYMBOL, SYMBOL_GEWICHT } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
 import { abstand, radius } from '@/ui/tokens';
 import { formatiereZahl } from '@/ui/zahlen';
-import { useZumEnde } from '@/ui/Scrollflaeche';
+import { Taste } from '@/ui/Taste';
 import { useBewegungReduziert } from '@/ui/zugang';
+import { ChipInfoMarke } from './ChipInfo';
 
 /** Abstand, in dem die Ehrungen nacheinander erscheinen. */
 export const EHRUNG_ABSTAND_MS = 900;
@@ -21,8 +22,8 @@ export const EHRUNG_START_MS = 1000;
 
 /**
  * Ehrungen unter dem Podium (DECISIONS.md „Rollen mit dem Podium, etwa fünf“): Die Rollen
- * erscheinen nacheinander als schmale Karten, die Fläche scrollt mit. Mit „Bewegung
- * reduzieren“ stehen alle sofort da.
+ * erscheinen nacheinander als einzeilige Karten, damit alles ohne Scrollen auf den Bildschirm
+ * passt. Antippen zeigt, wofür es die Rolle gab. Mit „Bewegung reduzieren“ stehen alle sofort da.
  */
 export function Ehrungen({
   awards,
@@ -33,7 +34,6 @@ export function Ehrungen({
 }) {
   const { t } = useTranslation();
   const reduziert = useBewegungReduziert();
-  const zumEnde = useZumEnde();
   const [sichtbar, setSichtbar] = useState(reduziert ? awards.length : 0);
 
   useEffect(() => {
@@ -45,16 +45,9 @@ export function Ehrungen({
     return () => clearTimeout(timer);
   }, [sichtbar, awards.length]);
 
-  // Jede neue Ehrung soll man sehen, auch wenn sie unter dem Bildschirmrand landet.
-  useEffect(() => {
-    if (sichtbar === 0 || reduziert) return;
-    const timer = setTimeout(zumEnde, 80);
-    return () => clearTimeout(timer);
-  }, [sichtbar, reduziert, zumEnde]);
-
   return (
     <View style={styles.block} testID="ehrungen">
-      <Schrift art="ueberschrift" mittig accessibilityRole="header">
+      <Schrift art="etikett" gedaempft mittig accessibilityRole="header">
         {t('ehrungen.titel')}
       </Schrift>
       {awards.length === 0 ? (
@@ -91,6 +84,7 @@ function AwardKarte({
 }) {
   const { t } = useTranslation();
   const { farben } = useTheme();
+  const [offen, setOffen] = useState(false);
   const da = useSharedValue(reduziert ? 1 : 0);
   useEffect(() => {
     da.set(withTiming(1, { duration: reduziert ? 0 : 400 }));
@@ -100,41 +94,57 @@ function AwardKarte({
     transform: [{ translateY: (1 - da.get()) * 24 }, { scale: 0.92 + 0.08 * da.get() }],
   }));
   const Symbol = AWARD_SYMBOL[award.typ];
+  const rolle = t(`ehrungen.${award.typ}.name`);
+  const erklaerung = t('ehrungen.wer', {
+    name,
+    text: t(`ehrungen.${award.typ}.text`, {
+      count: award.wert,
+      anzahl: formatiereZahl(award.wert),
+    }),
+  });
   return (
-    <Animated.View
-      style={[styles.karte, { backgroundColor: farben.flaeche, borderColor: farben.linien }, stil]}
-      testID={`ehrung-${award.typ}`}
-      accessible
-      accessibilityLabel={`${t(`ehrungen.${award.typ}.name`)}: ${name}`}
-    >
-      <Symbol size={28} weight={SYMBOL_GEWICHT} color={farben.akzent} />
-      <View style={styles.flex}>
-        <Schrift art="ueberschrift" numberOfLines={1}>
-          {t(`ehrungen.${award.typ}.name`)}
-        </Schrift>
-        <Schrift art="klein" gedaempft>
-          {t('ehrungen.wer', {
-            name,
-            text: t(`ehrungen.${award.typ}.text`, {
-              count: award.wert,
-              anzahl: formatiereZahl(award.wert),
-            }),
-          })}
-        </Schrift>
-      </View>
-      <Avatar wahl={avatar} groesse={40} />
+    <Animated.View style={stil}>
+      {/* Eine Zeile pro Rolle, damit Podium und Rollen auf einen Bildschirm passen. Antippen zeigt,
+          wofür es die Rolle gab (DECISIONS.md „Rollen mit dem Podium, etwa fünf“). */}
+      <Taste
+        onPress={() => setOffen(!offen)}
+        style={[styles.karte, { backgroundColor: farben.flaeche, borderColor: farben.linien }]}
+        testID={`ehrung-${award.typ}`}
+        accessibilityRole="button"
+        accessibilityState={{ expanded: offen }}
+        accessibilityLabel={`${rolle}: ${erklaerung}`}
+      >
+        <View style={styles.zeile}>
+          <Symbol size={24} weight={SYMBOL_GEWICHT} color={farben.akzent} />
+          <Schrift art="textFett" numberOfLines={1} style={styles.rolle}>
+            {rolle}
+          </Schrift>
+          <Schrift numberOfLines={1} style={styles.name}>
+            {name}
+          </Schrift>
+          <View>
+            <Avatar wahl={avatar} groesse={30} />
+            <ChipInfoMarke />
+          </View>
+        </View>
+        {offen ? (
+          <Schrift art="klein" gedaempft testID={`ehrung-${award.typ}-text`}>
+            {erklaerung}
+          </Schrift>
+        ) : null}
+      </Taste>
     </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.s },
-  flex: { flex: 1 },
+  block: { gap: abstand.xs },
+  zeile: { flexDirection: 'row', alignItems: 'center', gap: abstand.s },
+  rolle: { flexShrink: 0 },
+  name: { flex: 1, textAlign: 'right' },
   karte: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: abstand.m,
-    paddingVertical: abstand.s,
+    gap: abstand.xs,
+    paddingVertical: abstand.xs,
     paddingHorizontal: abstand.m,
     borderWidth: 1,
     borderRadius: radius.klein,
