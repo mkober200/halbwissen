@@ -37,8 +37,8 @@ describe('Auflösung in zwei Spalten ab 8 Spielern', () => {
     await render(<Liste anzahl={9} />);
     const spalten = screen.getByTestId('zeilen-zwei-spalten').children;
     expect(spalten).toHaveLength(2);
-    expect(screen.getAllByTestId(/^zeile-/)).toHaveLength(9);
-    const links = screen.getAllByTestId(/^zeile-/).map((z) => z.props.testID);
+    expect(screen.getAllByTestId(/^zeile-\d+$/)).toHaveLength(9);
+    const links = screen.getAllByTestId(/^zeile-\d+$/).map((z) => z.props.testID);
     // Reihenfolge im Baum: erst die linke Spalte (1–5), dann die rechte (6–9).
     expect(links).toEqual(Array.from({ length: 9 }, (_, i) => `zeile-${i}`));
   });

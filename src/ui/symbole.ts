@@ -55,6 +55,9 @@ const { DeviceMobileIcon } = require('phosphor-react-native/src/icons/DeviceMobi
   DeviceMobileIcon: Icon;
 };
 const { InfoIcon } = require('phosphor-react-native/src/icons/Info') as { InfoIcon: Icon };
+const { ExclamationMarkIcon } = require('phosphor-react-native/src/icons/ExclamationMark') as {
+  ExclamationMarkIcon: Icon;
+};
 const { CheckCircleIcon } = require('phosphor-react-native/src/icons/CheckCircle') as {
   CheckCircleIcon: Icon;
 };
@@ -227,6 +230,7 @@ export const AWARD_SYMBOL: Record<AwardTyp, Icon> = {
 export const symbol = {
   loeschen: BackspaceIcon,
   info: InfoIcon,
+  ausrufezeichen: ExclamationMarkIcon,
   erfolg: CheckCircleIcon,
   fehler: WarningCircleIcon,
   hilfe: QuestionIcon,

@@ -57,6 +57,7 @@
       "ergebnis": "{{sekunden}} s daneben!",
       "keineEingabe": "Diesmal keine Zeit gestoppt.",
       "erklaerung": "In einer echten Partie bekommt, wer am genauesten stoppt, +{{bonus}} Chips. Hier ist es nur zum Üben, deine Chips bleiben gleich.",
+      "info": "Nach jeder Runde siehst du alle Spieler mit ihren Chips. Tipp auf einen Spieler mit dem kleinen Ausrufezeichen, dann siehst du, wie seine Chips zustande kamen.",
       "nochmal": "Nochmal"
     }
   },
@@ -532,7 +533,8 @@
       "p2": "Doppelt oder nichts: Liegst du richtig, bekommst du deinen Einsatz doppelt zurück. Wer 250 Chips setzt, hat danach 250 mehr. Liegst du falsch, ist der Einsatz weg.",
       "p3": "Rettungsring: Wer zu Beginn einer Runde 0 Chips hat, bekommt 50 Chips.",
       "p4": "In den meisten Spielen bekommt nur der Beste den Bonus. In sechs Spielen gibt es Chips nach Platz, siehe nächster Abschnitt.",
-      "p5": "Gleichstand an der Spitze: Hast du auf einen der Gleichen gesetzt, bekommst du deinen Einsatz zurück. Hast du auf jemand anderen gesetzt, ist der Einsatz weg. Bei „Wer von uns …?“ gibt es bei Gleichstand an der Spitze keinen Bonus für Tipps."
+      "p5": "Gleichstand an der Spitze: Hast du auf einen der Gleichen gesetzt, bekommst du deinen Einsatz zurück. Hast du auf jemand anderen gesetzt, ist der Einsatz weg. Bei „Wer von uns …?“ gibt es bei Gleichstand an der Spitze keinen Bonus für Tipps.",
+      "p6": "Nachvollziehen: In jeder Auflösung trägt jeder Spieler ein kleines Ausrufezeichen an der Figur. Tipp auf den Spieler, dann siehst du, was er in der Runde gemacht und gesetzt hat und wie viele Chips sie ihm gebracht hat."
     },
     "plaetze": {
       "titel": "Chips nach Platz",
@@ -633,6 +635,12 @@
     "istDran": "{{name}} ist dran",
     "trommelwirbel": "Und …",
     "deltaBeschriftung": "{{betrag}} Chips",
+    "chipInfo": {
+      "oeffnen": "{{name}}: ansehen, wie die Chips dieser Runde zustande kommen",
+      "runde": "So lief diese Runde",
+      "chips": "Chips in dieser Runde",
+      "zu": "Alles klar"
+    },
     "weiter": "Weiter",
     "fertig": "Fertig",
     "frageVon": "Frage {{nummer}} von {{anzahl}}",

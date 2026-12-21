@@ -1921,3 +1921,14 @@ Format pro Eintrag:
     - 1. Frage lesen. 2. Geheim eine kurze Antwort schreiben (20 Sekunden). Das Handy geht verdeckt reihum. 3. Gleiche Antworten werden gezählt. Was dasselbe meint, legt ihr zusammen.
     - Chips: +30 pro Spieler mit derselben Antwort, höchstens 150 pro Runde.
 - **Begründung:** Nachträgliche Auswertung wie bei „Chip-Balance: Ausreißer angeglichen“: Bei 4 bis 5 Spielern liegt das Spiel mit etwa 40 bis 50 Chips pro Spieler im Rahmen, bei 8 bis 12 Spielern in der Lobby aber bei 125 bis 240, je nachdem, wie oft alle dasselbe schreiben. Mit höchstens 150 bleiben es dort etwa 110 bis 140; kleine Runden merken davon praktisch nichts. Der Nutzer hat am 21.12.2026 „Ja, höchstens 150“ gewählt.
+
+## 2026-12-21 · Info-Knopf in der Auflösung
+
+- **Betrifft:** SPEC 16 (Auflösungen aller Spiele), SPEC 15 (Anleitung, Einführung); ergänzt „Auflösung in zwei Spalten ab 8 Spielern“
+- **Entscheidung:** In jeder Auflösung trägt jeder Spieler ein kleines Ausrufezeichen unten rechts an seiner Figur. Ein Tipp auf die Zeile des Spielers öffnet ein Fenster „So lief diese Runde“.
+  - **Inhalt:** Figur und Name, darunter jede Angabe der Runde in einer eigenen Zeile (eigenes Ergebnis, Einsatz und worauf gesetzt wurde), ungekürzt, auch wenn die Zeile in zwei Spalten nur das eigene Ergebnis zeigt. Darunter „Chips in dieser Runde“ mit derselben grünen oder roten Pille wie in der Zeile (mit „Doppelter Einsatz“, wenn der Joker wirkt).
+  - **Schließen:** Knopf „Alles klar“ oder Tipp neben das Fenster. Wechselt der Bildschirm, verschwindet es von selbst.
+  - **Wo:** In allen Spielen und im Finale, am einen Handy und in der Lobby, weil alle dieselbe Zeile (`SpielerZeile` mit `ChipDelta`) benutzen. Nicht im Zwischenstand und Endstand: Dort stehen keine Angaben zur Runde.
+  - **Nicht enthalten:** Eine Aufteilung der Chips in einzelne Posten (zum Beispiel „Bonus +150, Wette −160“). Die Spiellogik liefert pro Spieler nur die Summe der Runde; die Aufteilung bräuchte eine Änderung in der Wertung jedes Spiels.
+  - **Anleitung und Einführung:** Die Anleitung erklärt das Ausrufezeichen im Abschnitt „Chips“, die Probierrunde der Einführung unter dem Ergebnis.
+- **Begründung:** Wunsch des Nutzers vom 21.12.2026: Jeder soll nach der Runde nachvollziehen können, wie seine Chips zustande kamen, gerade weil die Zeile in zwei Spalten den Einsatz nicht mehr zeigt. Der Tipp auf die ganze Zeile statt nur auf das kleine Zeichen hält die Tippfläche über 48 pt.

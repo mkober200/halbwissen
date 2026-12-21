@@ -1,12 +1,15 @@
-import { isValidElement, type ReactNode } from 'react';
+import { isValidElement, type ReactNode, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import type { Stimmung } from '@/engine/avatar';
 import type { Avatar as AvatarTyp } from '@/engine/typen';
 import { Avatar } from '@/ui/Avatar';
 import { Schrift, SchriftFarbeProvider } from '@/ui/Schrift';
+import { Taste } from '@/ui/Taste';
 import { useTheme } from '@/ui/theme';
 import { useSchriftFaktor } from '@/ui/zugang';
+import { ChipInfoFenster, ChipInfoMarke } from './ChipInfo';
 import { ChipDelta } from './gemeinsam';
 import { kurzerZusatz, useZweiSpalten } from './zweiSpalten';
 import {
@@ -61,17 +64,17 @@ export function SpielerZeile({
   testID,
 }: Props) {
   const { farben, modus } = useTheme();
-  // Auf normal hohen Handys kompakter, damit Auflösungen ohne Scrollen passen. Die Zeile ist
-  // keine Tippfläche, die 48-pt-Regel gilt hier nicht.
+  // Auf normal hohen Handys kompakter, damit Auflösungen ohne Scrollen passen.
   const eng = useFenster().height < 900;
   // In zwei Spalten hat die Zeile nur die halbe Breite: kleinere Figur und Schrift, kurzer Zusatz.
   const schmal = useZweiSpalten();
   const faktor = useSchriftFaktor();
   // Steht rechts ein Gewinn oder Verlust, zeigt die Figur ihn auch im Gesicht.
-  const ausDelta =
-    isValidElement<{ betrag: number }>(hinten) && hinten.type === ChipDelta
-      ? stimmungFuer(hinten.props.betrag)
-      : 'normal';
+  const mitChips = isValidElement<{ betrag: number }>(hinten) && hinten.type === ChipDelta;
+  const ausDelta = mitChips ? stimmungFuer(hinten.props.betrag) : 'normal';
+  // Zeile einer Auflösung (rechts stehen Chips): Ein Tipp zeigt, wie sie zustande kamen.
+  const { t } = useTranslation();
+  const [info, setInfo] = useState(false);
   const zeile = (
     <View
       testID={testID}
@@ -85,7 +88,14 @@ export function SpielerZeile({
       ]}
     >
       {vorne}
-      <Avatar wahl={avatar} groesse={schmal ? 28 : eng ? 34 : 44} stimmung={stimmung ?? ausDelta} />
+      <View>
+        <Avatar
+          wahl={avatar}
+          groesse={schmal ? 28 : eng ? 34 : 44}
+          stimmung={stimmung ?? ausDelta}
+        />
+        {mitChips ? <ChipInfoMarke gross={!schmal} aufGold={hervorgehoben} /> : null}
+      </View>
       {schmal ? (
         // Halbe Breite: Name und Chips in einer Zeile, der kurze Zusatz darunter über die ganze Breite.
         <View style={styles.name}>
@@ -129,10 +139,33 @@ export function SpielerZeile({
     </View>
   );
   // Auf Gold ist alle Schrift Tinte, auch im dunklen Design.
-  return hervorgehoben ? (
+  const farbig = hervorgehoben ? (
     <SchriftFarbeProvider value={textAufGold}>{zeile}</SchriftFarbeProvider>
   ) : (
     zeile
+  );
+  if (!mitChips) return farbig;
+  return (
+    <>
+      <Taste
+        accessibilityRole="button"
+        accessibilityLabel={t('partie.chipInfo.oeffnen', { name })}
+        onPress={() => setInfo(true)}
+        testID={testID ? `${testID}-info` : 'chip-info-oeffnen'}
+      >
+        {farbig}
+      </Taste>
+      {info ? (
+        <ChipInfoFenster
+          sichtbar
+          name={name}
+          avatar={avatar}
+          zusatz={zusatz}
+          chips={hinten}
+          onSchliessen={() => setInfo(false)}
+        />
+      ) : null}
+    </>
   );
 }
 

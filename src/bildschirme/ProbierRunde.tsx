@@ -107,6 +107,9 @@ export function ProbierRunde({ onFertig }: { onFertig: () => void }) {
       <Schrift mittig>
         {t('einfuehrung.probe.erklaerung', { bonus: BONUS.innereUhrBester })}
       </Schrift>
+      <Schrift art="klein" gedaempft mittig testID="probe-info">
+        {t('einfuehrung.probe.info')}
+      </Schrift>
       <View style={styles.knoepfe}>
         <Knopf titel={t('einfuehrung.weiter')} onPress={onFertig} testID="probe-weiter" />
         <Knopf
