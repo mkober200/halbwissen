@@ -38,6 +38,11 @@ export type LobbyEintrag = {
    * nicht auf die Antwort des Hosts.
    */
   fliessend?: boolean;
+  /**
+   * Ist gerade einer allein dran (z. B. der Sprecher bei „Glaubst du mir?“)? Dann sehen die
+   * anderen „Lars ist am Zug“ statt „Noch 1 überlegt“.
+   */
+  amZug?: (ansicht: unknown) => boolean;
 };
 
 type Props = {
@@ -114,7 +119,7 @@ export function LobbySpiel(props: Props) {
   }
   if (offen.length > 0) {
     return (
-      <Warten offen={offen} spieler={spieler}>
+      <Warten offen={offen} spieler={spieler} amZug={eintrag.amZug?.(ansicht) ?? false}>
         {Wartet ? <Wartet ansicht={ansicht} zustand={lokal} ich={ich} spieler={spieler} /> : null}
       </Warten>
     );

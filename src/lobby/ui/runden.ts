@@ -50,7 +50,10 @@ const eintrag = (Runde: unknown, mehr: Omit<LobbyEintrag, 'Runde'> = {}): LobbyE
 
 export const LOBBY_RUNDEN: Partial<Record<SpielId, LobbyEintrag>> = {
   fachgebiet: eintrag(FachgebietRunde),
-  glaubstDuMir: eintrag(GlaubstDuMirRunde),
+  // Der Sprecher ist allein dran: „Lars ist am Zug“ statt „Noch 1 überlegt“.
+  glaubstDuMir: eintrag(GlaubstDuMirRunde, {
+    amZug: (ansicht) => (ansicht as { schritt?: string } | null)?.schritt === 'sprechen',
+  }),
   handAufsHerz: eintrag(HandAufsHerzRunde),
   kennstDuMich: eintrag(KennstDuMichRunde),
   hoeherOderTiefer: eintrag(HoeherOderTieferRunde, { Wartet: HoeherOderTieferWartet }),

@@ -405,7 +405,7 @@
       "schritt1": "Frage lesen.",
       "schritt2": "Geheim eine kurze Antwort schreiben (30 Sekunden). Das Handy geht verdeckt reihum.",
       "schritt3": "Gleiche Antworten werden gezählt. Was dasselbe meint, legt ihr zusammen.",
-      "chips": "+50 pro Spieler mit derselben Antwort, höchstens 150 pro Runde.",
+      "chips": "+50 pro Spieler mit derselben Antwort, höchstens 150 im ganzen Spiel.",
       "lobby": {
         "schritt2": "Geheim eine kurze Antwort auf deinem Handy schreiben (30 Sekunden).",
         "schritt3": "Gleiche Antworten werden gezählt. Was dasselbe meint, legt der Host zusammen: Ruft es ihm zu."
@@ -534,6 +534,7 @@
     "duBistDran": "Du bist dran",
     "abgegeben": "Abgegeben",
     "finaleHinweis": "Ein Tipp zählt. Ob er stimmt, seht ihr alle bei der Auflösung.",
+    "istAmZug": "{{name}} ist am Zug",
     "nochDran_one": "Noch {{count}} überlegt",
     "nochDran_other": "Noch {{count}} überlegen",
     "deineSchaetzung": "Deine Schätzung: {{zahl}}",
@@ -1491,6 +1492,7 @@
     "fertig": "Fertig",
     "gleich_one": "„{{antwort}}“ – mit 1 anderen",
     "gleich_other": "„{{antwort}}“ – mit {{count}} anderen",
+    "deckel": "Obergrenze {{max}} erreicht",
     "allein": "„{{antwort}}“ – allein",
     "keine": "keine Antwort",
     "lobbyDeineAntwort": "Deine Antwort: {{antwort}}",

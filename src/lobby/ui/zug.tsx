@@ -88,13 +88,22 @@ type WartenProps = {
   spieler: readonly Spieler[];
   /** Ohne Uhr, z. B. bei der Inneren Uhr: Dort darf keine Zeit zu sehen sein. */
   ohneUhr?: boolean;
+  /** Einer ist allein dran (z. B. der Sprecher): „Lars ist am Zug“ statt „Noch 1 überlegt“. */
+  amZug?: boolean;
 };
 
 /**
  * Nach der eigenen Eingabe, oder als Zuschauer: Man sieht, wer noch überlegt. Was die anderen
  * eingegeben haben, steht erst in der Auflösung.
  */
-export function Warten({ children, abgegeben, offen, spieler, ohneUhr = false }: WartenProps) {
+export function Warten({
+  children,
+  abgegeben,
+  offen,
+  spieler,
+  ohneUhr = false,
+  amZug = false,
+}: WartenProps) {
   const { t } = useTranslation();
   const { farben } = useTheme();
   const uhr = useContext(WarteUhrKontext);
@@ -114,8 +123,10 @@ export function Warten({ children, abgegeben, offen, spieler, ohneUhr = false }:
         </View>
       ) : null}
       <View style={styles.dran}>
-        <Schrift art="etikett" gedaempft style={styles.flex}>
-          {t('lobby.nochDran', { count: offen.length })}
+        <Schrift art="etikett" gedaempft style={styles.flex} testID="lobby-noch-dran">
+          {amZug && offen.length === 1
+            ? t('lobby.istAmZug', { name: spielerMitId(spieler, offen[0]!).name })
+            : t('lobby.nochDran', { count: offen.length })}
         </Schrift>
         {uhr && !ohneUhr && offen.length > 0 ? (
           <Timer

@@ -334,7 +334,12 @@ function Aufloesung(props: Props) {
                   ? t(andere > 0 ? 'einerMeinung.gleich' : 'einerMeinung.allein', {
                       antwort: gruppe.anzeige,
                       count: andere,
-                    })
+                    }) +
+                    // Weniger als +50 pro Gleichem: Die 150 fürs ganze Spiel sind erreicht
+                    // (DECISIONS.md „Einer Meinung: Obergrenze fürs ganze Spiel sichtbar“).
+                    (andere > 0 && (chips[id] ?? 0) < EINER_MEINUNG.proGleichem * andere
+                      ? ` · ${t('einerMeinung.deckel', { max: EINER_MEINUNG.max })}`
+                      : '')
                   : t('einerMeinung.keine')
               }
               hinten={<ChipDelta betrag={chips[id] ?? 0} spieler={id} />}

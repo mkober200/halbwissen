@@ -2423,3 +2423,14 @@ Format pro Eintrag:
   - Behoben: Nach jedem Vergleich stand in der Lobby der Name des ersten Spielers („Max ist raus“) und ob irgendwer raus war, nicht ob dieser Spieler raus war. Diesen gemeinsamen Zwischenbildschirm gibt es in der Lobby nicht mehr.
   - Auf der Spielkarte in der Lobby stehen als Schritte 2 und 3: 2. Jeder spielt auf dem eigenen Handy in seinem Tempo: Tipp, welches von zwei Dingen mehr hat. 3. Jeder Vergleich wird schwerer, falsch beendet deine Serie. Wer am weitesten kam, seht ihr erst am Ende.
 - **Begründung:** Meldung und Wunsch des Nutzers (21.12.2026): „da steht max ist raus obwohl ich drin war und bleibt drin als ich raus war und mach so das jeder einzeln spielt in seinem eigenen tempo und nur ganz am ende aufgelöst wird wer am weitesten kam“.
+
+## 2026-12-21 · Einer Meinung: Obergrenze fürs ganze Spiel sichtbar
+
+- **Betrifft:** SPEC 6.13 „Einer Meinung“, DECISIONS „Chip-Balance: Einer Meinung höchstens 150“ und „Chip-Balance: gute Runde etwa 150“; Lobby-Warten bei „Glaubst du mir?“
+- **Entscheidung:** Die Obergrenze bleibt 150 Chips pro Spieler für das ganze Spiel (alle Fragen zusammen), +50 pro anderem Spieler mit derselben Antwort bleibt. Die Spielkarte sagt das jetzt deutlich, statt „pro Runde“. In der Auflösung steht bei jedem, der wegen der Obergrenze weniger als +50 pro Gleichem bekommt, „Obergrenze 150 erreicht“ hinter seiner Antwort, auch wenn es 0 ist.
+  - Spielkarte „Einer Meinung“:
+    - Prinzip: Schreib, was die anderen auch schreiben.
+    - 1. Frage lesen. 2. Geheim eine kurze Antwort schreiben (30 Sekunden). Das Handy geht verdeckt reihum. 3. Gleiche Antworten werden gezählt. Was dasselbe meint, legt ihr zusammen.
+    - Chips: +50 pro Spieler mit derselben Antwort, höchstens 150 im ganzen Spiel.
+  - Lobby, „Glaubst du mir?“: Solange der Sprecher dran ist, sehen die anderen „Lars ist am Zug“ statt „Noch 1 überlegt“. Beim Wetten bleibt „Noch N überlegen“.
+- **Begründung:** Der Nutzer meldete am 21.12.2026: „bei aufs gleiche … der 3 hat kein chips bekommen“. Kein Rechenfehler: Wer schon 150 hatte, bekam nichts mehr, die Karte sagte aber „höchstens 150 pro Runde“. Er hat „150 fürs ganze Spiel, klar anzeigen“ gewählt. Zu „Glaubst du mir?“: „mach wenn einer dran ist … das er grade am zug ist anstatt überlegt“.
