@@ -58,10 +58,12 @@ describe('Lobby: kürzere Spiele', () => {
   it('schätzt jedes Spiel in der Lobby auf höchstens 4 Minuten, fast unabhängig von der Spielerzahl', () => {
     for (const id of LOBBY_SPIELE) {
       for (const n of [3, 6, 12]) {
-        expect([id, dauerSekunden(id, 'lobby', n) <= 240]).toEqual([id, true]);
+        // Ich trau mir das zu: Geboten wird reihum, bei vielen Spielern bis etwa 5 Minuten.
+        const hoechstens = id === 'ichTrauMirDasZu' ? 300 : 240;
+        expect([id, dauerSekunden(id, 'lobby', n) <= hoechstens]).toEqual([id, true]);
       }
       // Nur wo einer nach dem anderen dran ist, zählt die Spielerzahl.
-      if (id !== 'topZehn' && id !== 'reaktion') {
+      if (id !== 'topZehn' && id !== 'reaktion' && id !== 'ichTrauMirDasZu') {
         expect([id, dauerSekunden(id, 'lobby', 12)]).toEqual([id, dauerSekunden(id, 'lobby', 4)]);
       }
     }
@@ -72,9 +74,9 @@ describe('Lobby: kürzere Spiele', () => {
       const lobby = (['kurz', 'normal', 'lang'] as const).map((l) =>
         prognoseMinuten(l, 'lobby', n, LOBBY_SPIELE),
       );
-      // Lang: Mit allen 22 Spielen rundet die Prognose auf 40. Zu dritt fehlen vier eher lange
-      // Spiele (ab 4 Spielern), dort bleibt es bei 35.
-      expect(lobby).toEqual([15, 25, n === 3 ? 35 : 40]);
+      // Lang: Mit allen Spielen rundet die Prognose auf 40, seit „Ich trau mir das zu“ dabei ist
+      // auch zu dritt (dort fehlen vier eher lange Spiele ab 4 Spielern).
+      expect(lobby).toEqual([15, 25, 40]);
       expect(prognoseMinuten('normal', 'einHandy', n)).toBeGreaterThan(lobby[1]!);
     }
   });

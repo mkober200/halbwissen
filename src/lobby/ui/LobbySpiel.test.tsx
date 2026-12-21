@@ -25,6 +25,13 @@ import {
   type FuenfHinweiseZustand,
 } from '@/games/fuenfHinweise/logic';
 import { FuenfHinweiseRunde } from '@/games/fuenfHinweise/ui/FuenfHinweiseRunde';
+import type { Thema } from '@/games/ichTrauMirDasZu/inhalt';
+import {
+  ansicht as ichTrauAnsicht,
+  ichTrauMirDasZu,
+  type IchTrauZustand,
+} from '@/games/ichTrauMirDasZu/logic';
+import { IchTrauRunde } from '@/games/ichTrauMirDasZu/ui/IchTrauRunde';
 import { emojiRaetsel, type EmojiRaetselZustand } from '@/games/emojiRaetsel/logic';
 import { EmojiRaetselRunde } from '@/games/emojiRaetsel/ui/EmojiRaetselRunde';
 import type { Begriff } from '@/games/erfundeneWahrheit/inhalt';
@@ -56,6 +63,8 @@ import { WeiterKontext } from '@/partie/ui/WeiterKontext';
 import { EinerMeinungWartet } from './spiele/EinerMeinungWartet';
 import { EmojiWartet } from './spiele/EmojiWartet';
 import { FuenfHinweiseWartet } from './spiele/FuenfHinweiseWartet';
+import { IchTrauWartet } from './spiele/IchTrauWartet';
+import { LOBBY_RUNDEN } from './runden';
 import { ErfundenWartet } from './spiele/ErfundenWartet';
 import { ExotWartet } from './spiele/ExotWartet';
 import { TopZehnWartet } from './spiele/TopZehnWartet';
@@ -1008,5 +1017,107 @@ describe('Fünf Hinweise auf dem eigenen Handy (DECISIONS.md „Fünf Hinweise i
     await vor(2_000);
     expect(screen.getByTestId('fh-loesung')).toHaveTextContent('Paris');
     expect(screen.getByText(/„Lyon“/)).toBeOnTheScreen();
+  });
+});
+
+describe('Ich trau mir das zu auf dem eigenen Handy (DECISIONS.md „Ich trau mir das zu in der Lobby“)', () => {
+  const AUTOS: Thema = {
+    id: 'itm-000001',
+    thema: 'Automarken',
+    antworten: ['Audi', 'Opel', 'Ford', 'Fiat', 'Kia', 'Lamborghini'].map((antwort) => ({
+      antwort,
+      aliase: [],
+    })),
+  };
+  const start = () => ichTrauMirDasZu.start(START, [AUTOS, AUTOS], new Zufall(1));
+  const tu = (z: IchTrauZustand, aktion: Parameters<typeof ichTrauMirDasZu.reduce>[1]) => {
+    const neu = ichTrauMirDasZu.reduce(z, aktion, KONTEXT);
+    if (!neu.ok) throw new Error(neu.grund);
+    return neu.wert.zustand;
+  };
+  /** a bietet 3, alle anderen steigen aus. */
+  const geboten = () => {
+    let z = tu(start(), { typ: 'bieten', spieler: 'a', zahl: 3 });
+    for (const id of ['b', 'c', 'd']) z = tu(z, { typ: 'aussteigen', spieler: id });
+    return z;
+  };
+  const liefern = () => {
+    let z = tu(geboten(), { typ: 'wette', spieler: 'b', schafft: false, einsatz: 120 });
+    z = tu(z, { typ: 'wette', spieler: 'c', schafft: true, einsatz: 0 });
+    return tu(z, { typ: 'wette', spieler: 'd', schafft: true, einsatz: 0 });
+  };
+  const wartet = (z: IchTrauZustand, ich: string) =>
+    render(
+      <IchTrauWartet ansicht={ichTrauAnsicht(z)} zustand={null} ich={ich} spieler={SPIELER} />,
+    );
+
+  it('ist eingetragen und tippt beim Liefern ohne Warten auf den Host', () => {
+    expect(LOBBY_RUNDEN.ichTrauMirDasZu?.Wartet).toBe(IchTrauWartet);
+    expect(LOBBY_RUNDEN.ichTrauMirDasZu?.fliessend).toBe(true);
+  });
+
+  it('wer dran ist, bietet am eigenen Handy; die Uhr meldet nichts', async () => {
+    const z = start();
+    const { senden } = await zeige(IchTrauRunde, ichTrauMirDasZu.lokal!(z, 'a'), 'a');
+    await vor(35_000);
+    expect(senden).not.toHaveBeenCalled();
+    await fireEvent(screen.getByTestId('itm-bieten'), 'pressIn');
+    expect(senden).toHaveBeenCalledWith({ typ: 'bieten', spieler: 'a', zahl: 5 });
+  });
+
+  it('wer wartet, sieht beim Bieten das Thema und die Gebote', async () => {
+    const z = tu(start(), { typ: 'bieten', spieler: 'a', zahl: 4 });
+    await wartet(z, 'c');
+    expect(screen.getByTestId('itm-thema')).toHaveTextContent('Automarken');
+    expect(screen.getByTestId('itm-stand')).toHaveTextContent('Höchstes Gebot: 4 von Spieler A');
+    expect(screen.getByTestId('itm-marken')).toHaveTextContent(/Spieler B/);
+  });
+
+  it('beim Wetten: der Bieter wartet, wer gewettet hat, sieht keinen fremden Einsatz', async () => {
+    let z = geboten();
+    await wartet(z, 'a');
+    expect(screen.getByTestId('itm-wartet-text')).toHaveTextContent(
+      /Die anderen wetten, ob du 3 schaffst/,
+    );
+    await screen.unmount();
+    z = tu(z, { typ: 'wette', spieler: 'b', schafft: false, einsatz: 120 });
+    await wartet(z, 'b');
+    expect(screen.getByTestId('itm-wartet-text')).toHaveTextContent(/Deine Wette steht/);
+    expect(screen.queryByText(/120/)).toBeNull();
+  });
+
+  it('der Bieter tippt am eigenen Handy, alle anderen sehen die Treffer, nie die Liste', async () => {
+    let z = liefern();
+    const { senden } = await zeige(IchTrauRunde, ichTrauMirDasZu.lokal!(z, 'a'), 'a');
+    await fireEvent.changeText(screen.getByTestId('itm-eingabe'), 'Audi');
+    await fireEvent(screen.getByTestId('itm-eintragen'), 'pressIn');
+    expect(senden).toHaveBeenCalledWith({ typ: 'antwort', spieler: 'a', text: 'Audi' });
+    expect(screen.getByTestId('itm-eingabe').props.value).toBe('');
+    await screen.unmount();
+    z = tu(z, { typ: 'antwort', spieler: 'a', text: 'Audi' });
+    await wartet(z, 'b');
+    expect(screen.getByTestId('itm-treffer')).toHaveTextContent('1 von 3');
+    expect(screen.getByTestId('itm-eingaben')).toHaveTextContent(/Audi/);
+    expect(screen.queryByText(/Lamborghini/)).toBeNull();
+  });
+
+  it('„Zählt das?“ entscheidet nur der Host; die Uhr meldet nichts', async () => {
+    let z = liefern();
+    z = tu(z, { typ: 'antwort', spieler: 'a', text: 'Audi' });
+    z = tu(z, { typ: 'antwort', spieler: 'a', text: 'Opel' });
+    z = tu(z, { typ: 'antwort', spieler: 'a', text: 'Trabant' });
+    z = tu(z, { typ: 'fertigGetippt', spieler: 'a' });
+    expect(z.schritt).toBe('pruefen');
+    const fuerAlle = ichTrauMirDasZu.lokal!(z, null);
+    const gast = await zeige(IchTrauRunde, fuerAlle, 'b');
+    expect(screen.getByTestId('itm-pruefen-text')).toHaveTextContent(/Trabant/);
+    expect(screen.queryByTestId('itm-zaehlt')).toBeNull();
+    expect(screen.getByText('Der Host entscheidet. Ruft ihm zu!')).toBeOnTheScreen();
+    await vor(25_000);
+    expect(gast.senden).not.toHaveBeenCalled();
+    await screen.unmount();
+    const host = await zeige(IchTrauRunde, fuerAlle, 'c', { istHost: true });
+    await fireEvent(screen.getByTestId('itm-zaehlt'), 'pressIn');
+    expect(host.senden).toHaveBeenCalledWith({ typ: 'urteil', zaehlt: true });
   });
 });

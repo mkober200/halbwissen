@@ -13,6 +13,7 @@ import { ErfundeneWahrheitRunde } from '@/games/erfundeneWahrheit/ui/ErfundeneWa
 import { ExotRunde } from '@/games/exot/ui/ExotRunde';
 import { FachgebietRunde } from '@/games/fachgebiet/ui/FachgebietRunde';
 import { GlaubstDuMirRunde } from '@/games/glaubstDuMir/ui/GlaubstDuMirRunde';
+import { IchTrauRunde } from '@/games/ichTrauMirDasZu/ui/IchTrauRunde';
 import { HandAufsHerzRunde } from '@/games/handAufsHerz/ui/HandAufsHerzRunde';
 import { HoeherOderTieferRunde } from '@/games/hoeherOderTiefer/ui/HoeherOderTieferRunde';
 import { KennstDuMichRunde } from '@/games/kennstDuMich/ui/KennstDuMichRunde';
@@ -29,6 +30,7 @@ import type { LobbyEintrag } from './LobbySpiel';
 import { EinerMeinungWartet } from './spiele/EinerMeinungWartet';
 import { EmojiWartet } from './spiele/EmojiWartet';
 import { FuenfHinweiseWartet } from './spiele/FuenfHinweiseWartet';
+import { IchTrauWartet } from './spiele/IchTrauWartet';
 import { ErfundenWartet } from './spiele/ErfundenWartet';
 import { ExotWartet } from './spiele/ExotWartet';
 import { ReaktionWartet } from './spiele/ReaktionWartet';
@@ -63,4 +65,6 @@ export const LOBBY_RUNDEN: Partial<Record<SpielId, LobbyEintrag>> = {
   erfundeneWahrheit: eintrag(ErfundeneWahrheitRunde, { Wartet: ErfundenWartet }),
   einerMeinung: eintrag(EinerMeinungRunde, { Wartet: EinerMeinungWartet }),
   fuenfHinweise: eintrag(FuenfHinweiseRunde, { Wartet: FuenfHinweiseWartet }),
+  // Beim Liefern tippt man viele Antworten schnell nacheinander: nicht auf den Host warten.
+  ichTrauMirDasZu: eintrag(IchTrauRunde, { Wartet: IchTrauWartet, fliessend: true }),
 };

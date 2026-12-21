@@ -78,6 +78,15 @@ function andereLoesung(wofuer: string, eintrag: MitId, seed: number): MitId {
         aliase: [],
         erklaerung: 'Eine andere Erklärung, die nichts verrät.',
       } as unknown as MitId;
+    case 'ichTrauMirDasZu':
+      // Nur die Antwortliste: Das Thema selbst steht von Anfang an für alle da.
+      return {
+        ...e,
+        antworten: (e.antworten as { antwort: string }[]).map((a) => ({
+          antwort: `${a.antwort} anders`,
+          aliase: [],
+        })),
+      } as unknown as MitId;
     case 'exot':
       return {
         ...e,
@@ -250,6 +259,7 @@ const MIT_LOESUNG = (
     'exot',
     'erfundeneWahrheit',
     'fuenfHinweise',
+    'ichTrauMirDasZu',
   ] as SpielId[]
 ).filter((id) => MIT_LOKAL.includes(id));
 
@@ -383,6 +393,17 @@ function verfremde(id: SpielId, roh: unknown, laufend = false): unknown {
         z.raetsel[i].art = z.raetsel[i].art === 'ort' ? 'ding' : 'ort';
       }
     }
+  } else if (id === 'ichTrauMirDasZu') {
+    // Die Antwortliste des laufenden Themas bis zur Auflösung und alle späteren Themen.
+    const offen = z.schritt !== 'aufloesung' && z.schritt !== 'fertig';
+    for (let i = offen ? z.index : z.index + 1; i < z.themen.length; i += 1) {
+      z.themen[i].antworten = [...z.themen[i].antworten].reverse().map((a: any) => ({
+        ...a,
+        antwort: `${a.antwort} Anders`,
+      }));
+      if (i > z.index) z.themen[i].thema = `Ein ganz anderes Thema ${i}`;
+      geaendert = true;
+    }
   } else if (id === 'einerMeinung') {
     // Die Fragen, die noch kommen.
     for (let i = z.index + 1; i < z.fragen.length; i += 1) {
@@ -404,6 +425,7 @@ const MIT_ERZEUGTEM = (
     'erfundeneWahrheit',
     'einerMeinung',
     'fuenfHinweise',
+    'ichTrauMirDasZu',
   ] as SpielId[]
 ).filter((id) => MIT_LOKAL.includes(id));
 

@@ -213,6 +213,9 @@ export function ansicht(z: IchTrauZustand) {
     thema: t?.thema ?? '',
     hoechstes: t ? hoechstesGebot(t) : ICH_TRAU.maxGebot,
     dran: z.schritt === 'bieten' ? (z.reihe[z.dran] ?? null) : null,
+    /** Wer gerade etwas eingeben muss (Lobby: alle anderen warten). */
+    offen: ichTrauMirDasZu.schritt(z).offen,
+    reihe: z.reihe,
     gebot: z.gebot,
     raus: z.raus,
     gewettet: Object.keys(z.wetten),
@@ -380,6 +383,12 @@ export const ichTrauMirDasZu: Minispiel<IchTrauZustand, IchTrauAktion, Thema> = 
         return erfolg(nachLiefern({ ...z, eingaben }));
       }
       case 'zeitAbgelaufen': {
+        // Lobby: Die Uhr läuft beim Host für den, der dran ist. Niemand darf sie für andere
+        // ablaufen lassen; „Zählt das?“ endet über `ablauf` beim Host (DECISIONS.md „Ich trau
+        // mir das zu in der Lobby“).
+        if (z.modus === 'lobby' && !ichTrauMirDasZu.schritt(z).offen.includes(aktion.spieler)) {
+          return fehler('nicht-offen');
+        }
         if (z.schritt === 'bieten') {
           const id = z.reihe[z.dran];
           if (!id) return fehler('falscher-schritt');
@@ -392,9 +401,9 @@ export const ichTrauMirDasZu: Minispiel<IchTrauZustand, IchTrauAktion, Thema> = 
           return erfolg({ zustand: weiterBieten({ ...z, raus: [...z.raus, id] }) });
         }
         if (z.schritt === 'wetten') {
-          const offen = ichTrauMirDasZu.schritt(z).offen;
+          const offen = z.modus === 'lobby' ? [aktion.spieler] : ichTrauMirDasZu.schritt(z).offen;
           const wetten = { ...z.wetten };
-          // Am einen Handy verfällt die Wette des Dran-Spielers, in der Lobby alle offenen.
+          // Am einen Handy verfällt die Wette des Dran-Spielers, in der Lobby die eigene.
           for (const id of offen) wetten[id] = null;
           const neu = { ...z, wetten };
           return erfolg({
@@ -409,6 +418,10 @@ export const ichTrauMirDasZu: Minispiel<IchTrauZustand, IchTrauAktion, Thema> = 
         return fehler('falscher-schritt');
       }
       case 'weiter':
+        // Lobby: Die „Zählt das?“-Uhr ist beim Host abgelaufen, niemand hat entschieden.
+        if (z.modus === 'lobby' && z.schritt === 'pruefen') {
+          return ichTrauMirDasZu.reduce(z, { typ: 'urteil', zaehlt: false }, kontext);
+        }
         if (z.schritt !== 'aufloesung') return fehler('falscher-schritt');
         return erfolg({
           zustand:
@@ -495,6 +508,12 @@ export const ichTrauMirDasZu: Minispiel<IchTrauZustand, IchTrauAktion, Thema> = 
     return liste;
   },
 
+  /** Lobby: Die „Zählt das?“-Uhr gilt für alle und läuft beim Host ab. */
+  ablauf(z) {
+    if (z.modus !== 'lobby' || z.schritt !== 'pruefen') return null;
+    return { name: `pruefen-${z.index}-${z.pruefen ?? 0}`, timerMs: ICH_TRAU.pruefenMs };
+  },
+
   oeffentlich: ansicht,
 
   privat(z, spieler) {
@@ -506,13 +525,18 @@ export const ichTrauMirDasZu: Minispiel<IchTrauZustand, IchTrauAktion, Thema> = 
   lokal(z, spieler) {
     const t = thema(z);
     const aufgeloest = z.schritt === 'aufloesung' || z.schritt === 'fertig';
-    const sichtbar = t ? { ...t, antworten: aufgeloest ? t.antworten : [] } : undefined;
+    // Bis zur Auflösung nur leere Plätze: Wie viele es gibt (höchstes Gebot), ist öffentlich.
+    const leer = (n: number) => Array.from({ length: n }, () => ({ antwort: '', aliase: [] }));
+    const sichtbar = t
+      ? { ...t, antworten: aufgeloest ? t.antworten : leer(t.antworten.length) }
+      : undefined;
     const wettenOffen = z.schritt === 'bieten' || z.schritt === 'wetten';
     const wetten = wettenOffen
       ? Object.fromEntries(
           Object.entries(z.wetten).map(([id, w]) => [
             id,
-            id === spieler || !w ? w : { schafft: true, einsatz: 0 },
+            // Auch „verfallen“ (null) bleibt verdeckt: Wer gewettet hat, sehen alle, mehr nicht.
+            id === spieler ? w : { schafft: true, einsatz: 0 },
           ]),
         )
       : z.wetten;
@@ -560,7 +584,11 @@ export const ichTrauMirDasZu: Minispiel<IchTrauZustand, IchTrauAktion, Thema> = 
         };
       }
       case 'pruefen':
-        if (wurf < 0.1) return { typ: 'zeitAbgelaufen', spieler: z.teilnehmer[0] ?? '' };
+        if (wurf < 0.1) {
+          return z.modus === 'lobby'
+            ? { typ: 'weiter' }
+            : { typ: 'zeitAbgelaufen', spieler: z.teilnehmer[0] ?? '' };
+        }
         return { typ: 'urteil', zaehlt: wurf < 0.5 };
       default:
         return { typ: 'weiter' };

@@ -114,9 +114,12 @@ const SCHAETZUNG: Record<SpielId, Schaetzung> = {
     FUENF_HINWEISE.raetsel *
       (40 + (m === 'einHandy' ? Math.min(n, 6) * (WEITERGEBEN + 8) : 5) + 25) +
     AUFLOESUNG,
-  // Pro Thema: Bieten (~4 s pro Spieler), Wetten (am einen Handy reihum), 60 s Liefern, Auflösung.
+  // Pro Thema: Bieten (~4 s pro Spieler, in der Lobby ohne Weiterreichen ~3 s), Wetten (am einen
+  // Handy reihum), 60 s Liefern, Auflösung.
   ichTrauMirDasZu: (n, m) =>
-    ICH_TRAU.themen * (n * 4 + (m === 'einHandy' ? (n - 1) * 8 : 12) + 60 + 25) + AUFLOESUNG,
+    ICH_TRAU.themen *
+      (n * (m === 'einHandy' ? 4 : 3) + (m === 'einHandy' ? (n - 1) * 8 : 12) + 60 + 25) +
+    AUFLOESUNG,
   exot: (n, m) =>
     aufgabenAnzahl(n, m) * ((m === 'einHandy' ? n * (WEITERGEBEN + 12) : 20) + 30) + AUFLOESUNG,
 };

@@ -281,4 +281,86 @@ describe('Ich trau mir das zu in der Lobby', () => {
     expect(JSON.stringify(spiel.lokal!(z, b))).toContain('120');
     expect(JSON.stringify(ansicht(z))).not.toContain('120');
   });
+
+  /** Lobby: a bietet n, die anderen steigen aus, dann wetten b, c, d ohne Einsatz. */
+  const lobbyLiefern = (n: number) => {
+    let z = tu(neu('lobby'), { typ: 'bieten', spieler: a, zahl: n }).zustand;
+    for (const id of [b, c, d]) z = tu(z, { typ: 'aussteigen', spieler: id }).zustand;
+    for (const id of [b, c, d]) {
+      z = tu(z, { typ: 'wette', spieler: id, schafft: true, einsatz: 0 }).zustand;
+    }
+    return z;
+  };
+
+  it('die Uhr läuft nur für den ab, der dran ist', () => {
+    const z = neu('lobby');
+    expect(ansicht(z).offen).toEqual([a]);
+    expect(versuch(z, { typ: 'zeitAbgelaufen', spieler: b }).ok).toBe(false);
+    expect(tu(z, { typ: 'zeitAbgelaufen', spieler: a }).zustand.gebot).toEqual({ von: a, zahl: 3 });
+  });
+
+  it('beim Wetten verfällt nur die eigene Wette', () => {
+    let z = tu(neu('lobby'), { typ: 'bieten', spieler: a, zahl: 3 }).zustand;
+    for (const id of [b, c, d]) z = tu(z, { typ: 'aussteigen', spieler: id }).zustand;
+    z = tu(z, { typ: 'zeitAbgelaufen', spieler: b }).zustand;
+    expect(z.wetten).toEqual({ [b]: null });
+    expect(spiel.schritt(z).offen).toEqual([c, d]);
+    expect(versuch(z, { typ: 'zeitAbgelaufen', spieler: a }).ok).toBe(false);
+    expect(versuch(z, { typ: 'zeitAbgelaufen', spieler: b }).ok).toBe(false);
+  });
+
+  it('nur der Bieter kann sein Liefern beenden', () => {
+    const z = lobbyLiefern(3);
+    expect(z.schritt).toBe('liefern');
+    expect(ansicht(z).offen).toEqual([a]);
+    expect(versuch(z, { typ: 'zeitAbgelaufen', spieler: b }).ok).toBe(false);
+    expect(tu(z, { typ: 'zeitAbgelaufen', spieler: a }).zustand.schritt).toBe('aufloesung');
+  });
+
+  it('„Zählt das?“: der Host entscheidet, sonst zählt es nach der Uhr beim Host nicht', () => {
+    let z = lobbyLiefern(3);
+    z = tu(z, { typ: 'antwort', spieler: a, text: 'Audi' }).zustand;
+    z = tu(z, { typ: 'antwort', spieler: a, text: 'Opel' }).zustand;
+    z = tu(z, { typ: 'antwort', spieler: a, text: 'Trabant' }).zustand;
+    z = tu(z, { typ: 'antwort', spieler: a, text: 'Wartburg' }).zustand;
+    z = tu(z, { typ: 'fertigGetippt', spieler: a }).zustand;
+    expect(z.schritt).toBe('pruefen');
+    expect(ansicht(z).offen).toEqual([]);
+    expect(spiel.ablauf!(z)).toEqual({ name: 'pruefen-0-2', timerMs: ICH_TRAU.pruefenMs });
+    // Niemand darf die Uhr für alle ablaufen lassen.
+    for (const id of ids) expect(versuch(z, { typ: 'zeitAbgelaufen', spieler: id }).ok).toBe(false);
+    z = tu(z, { typ: 'weiter' }).zustand;
+    expect(z.eingaben[2]!.zaehlt).toBe(false);
+    expect(spiel.ablauf!(z)).toEqual({ name: 'pruefen-0-3', timerMs: ICH_TRAU.pruefenMs });
+    const r = tu(z, { typ: 'urteil', zaehlt: true });
+    expect(r.zustand.schritt).toBe('aufloesung');
+    expect(r.zustand.geschafft).toBe(true);
+    expect(spiel.ablauf!(r.zustand)).toBeNull();
+  });
+
+  it('am einen Handy gibt es keine Uhr beim Host', () => {
+    let z = bieteUndRaus(3);
+    z = wetten(z, [
+      [true, 0],
+      [true, 0],
+      [true, 0],
+    ]);
+    z = tu(z, { typ: 'antwort', spieler: a, text: 'Audi' }).zustand;
+    z = tu(z, { typ: 'antwort', spieler: a, text: 'Trabant' }).zustand;
+    z = tu(z, { typ: 'antwort', spieler: a, text: 'Wartburg' }).zustand;
+    z = tu(z, { typ: 'fertigGetippt', spieler: a }).zustand;
+    expect(z.schritt).toBe('pruefen');
+    expect(spiel.ablauf!(z)).toBeNull();
+    expect(versuch(z, { typ: 'weiter' }).ok).toBe(false);
+  });
+
+  it('fremde Wetten bleiben verdeckt, auch verfallene', () => {
+    let z = tu(neu('lobby'), { typ: 'bieten', spieler: a, zahl: 3 }).zustand;
+    for (const id of [b, c, d]) z = tu(z, { typ: 'aussteigen', spieler: id }).zustand;
+    const verfallen = tu(z, { typ: 'zeitAbgelaufen', spieler: b }).zustand;
+    const gesetzt = tu(z, { typ: 'wette', spieler: b, schafft: false, einsatz: 0 }).zustand;
+    expect(JSON.stringify(spiel.lokal!(verfallen, c))).toBe(
+      JSON.stringify(spiel.lokal!(gesetzt, c)),
+    );
+  });
 });

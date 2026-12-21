@@ -2013,3 +2013,15 @@ Format pro Eintrag:
     - 1. Ein Thema erscheint, zum Beispiel Automarken. Reihum bietet jeder, wie viele Antworten er in 60 Sekunden eintippt, oder steigt aus. 2. Die anderen wetten, ob der Höchstbietende es schafft. 3. Er tippt los. Kennt die App eine Antwort nicht, entscheidet ihr: Zählt das?
     - Chips: Geschafft: +20 pro gebotener Antwort, höchstens +200. Verfehlt: −10 pro gebotener Antwort. Wetten: doppelt oder nichts.
 - **Begründung:** Vom Nutzer am 21.12.2026 ausgewählt, mit eigenen Themen („Automarken“, „Länder mit A“, „in Europa“) und 60 Sekunden; Bau mit „Ja, so bauen“ freigegeben. Bieter im Schnitt etwa 0 bis 100 Chips pro Thema, die anderen je nach Wette: im Rahmen der übrigen Spiele.
+
+## 2026-12-21 · Ich trau mir das zu in der Lobby
+
+- **Betrifft:** ergänzt „Ich trau mir das zu: Ablauf und Sonderfälle“ und „Lobby: alle Spiele auf dem eigenen Handy“
+- **Entscheidung:** Ich trau mir das zu wird auch in der Lobby ausgelost.
+  - **Bieten:** Reihum wie am einen Handy, 30 Sekunden pro Zug. Wer dran ist, bietet am eigenen Handy. Alle anderen sehen das Thema, das höchste Gebot und wer ausgestiegen ist.
+  - **Wetten:** Alle außer dem Bieter wetten gleichzeitig am eigenen Handy (30 Sekunden). Läuft die Zeit ab, verfällt nur die eigene Wette. Wer gewettet hat, sieht keine fremden Einsätze, auch nicht, wessen Wette verfallen ist; alle Einsätze stehen erst ab dem Liefern offen.
+  - **Liefern:** Der Bieter tippt am eigenen Handy, ohne nach jeder Antwort auf den Host zu warten. Alle anderen sehen live, was er tippt, und wie viele schon zählen. Die Antwortliste bleibt bis zur Auflösung beim Host.
+  - **Zählt das?:** Der Host entscheidet, alle anderen rufen ihm zu. Die 20 Sekunden laufen beim Host; entscheidet er nicht, zählt die Antwort nicht.
+  - **Uhr:** Nur wer dran ist, kann seine eigene Zeit ablaufen lassen. Kein Handy kann das Bieten, Liefern oder „Zählt das?“ für andere beenden.
+  - Themen, Chips und Auflösung wie am einen Handy.
+- **Begründung:** Der Nutzer will alle neuen Spiele sofort in der Lobby (20.12.2026). Beim Liefern zählt Tempo, darum wartet das Handy des Bieters nicht auf den Host.

@@ -581,7 +581,7 @@
       "p2": "Der Host führt durch die Partie: Er startet die Runden und tippt auf „Weiter“, alle anderen Handys gehen von selbst mit.",
       "p3": "Emoji-Rätsel: Jeder tippt die Lösung ein. Ihr habt 20 Sekunden und beliebig viele Versuche, auf die Rechtschreibung kommt es nicht an. Der Schnellste bekommt +80, die Nächsten weniger. Es gibt 4 Rätsel.",
       "p4": "Umrisse & Flaggen: Ihr seht vier Antworten und tippt eine an. 10 Sekunden, ein Versuch. Richtig +20, dazu bis +20 für Tempo. Es gibt 6 Bilder.",
-      "p5": "Top-10-Liste und Exot: Ist eine Antwort nur fast richtig oder steht nicht in der Liste, stimmen die anderen mit „Zählt“ oder „Zählt nicht“ ab. Die Mehrheit entscheidet, bei Gleichstand zählt es. Bei Exot schreiben alle gleichzeitig. Einer Meinung: Auch dort schreiben alle gleichzeitig. Danach legt der Host die Karten zusammen, die dasselbe meinen. Ruft ihm zu, was zusammengehört.",
+      "p5": "Top-10-Liste und Exot: Ist eine Antwort nur fast richtig oder steht nicht in der Liste, stimmen die anderen mit „Zählt“ oder „Zählt nicht“ ab. Die Mehrheit entscheidet, bei Gleichstand zählt es. Bei Exot schreiben alle gleichzeitig. Einer Meinung: Auch dort schreiben alle gleichzeitig. Danach legt der Host die Karten zusammen, die dasselbe meinen. Ruft ihm zu, was zusammengehört. Ich trau mir das zu: Ihr bietet reihum und wettet gleichzeitig. Wer liefert, tippt auf seinem Handy, alle sehen die Treffer. Ob eine unbekannte Antwort zählt, entscheidet der Host.",
       "p6": "Großer Bildschirm: Ein übriges Handy oder Tablet tritt mit „Nur zuschauen“ und „Großer Bildschirm“ bei. Spiegelt es auf den Fernseher (AirPlay, Chromecast oder Kabel). Dort sehen alle den Raum-Code, die Aufgabe, wer schon fertig ist, und die Auflösung. Tipps, Wetten und Antworten stehen dort nie vor der Auflösung."
     },
     "finale": {
@@ -1481,6 +1481,8 @@
     "zeileBieter": "Gebot {{zahl}}",
     "zeileWette": "{{betrag}} auf „{{wahl}}“",
     "zeileKeine": "keine Wette",
-    "abgebrochen": "{{thema}}: Der Bieter ist nicht mehr dabei."
+    "abgebrochen": "{{thema}}: Der Bieter ist nicht mehr dabei.",
+    "lobbyAndereWetten": "Die anderen wetten, ob du {{zahl}} schaffst. Gleich geht es los.",
+    "lobbyGewettet": "Deine Wette steht. Gleich seht ihr, ob {{name}} {{zahl}} schafft."
   }
 }

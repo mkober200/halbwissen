@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { type ReactNode, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, TextInput, View } from 'react-native';
 
@@ -97,17 +97,11 @@ function Kopf({
   const schritt = ichTrauMirDasZu.schritt(z);
   const wer = schritt.offen[0] ?? z.teilnehmer[0] ?? '';
   return (
-    <BandBlock luft>
-      <View style={styles.kopf}>
-        <View style={styles.flex}>
-          <Schrift art="etikett">
-            {oben ?? t('ichTrauMirDasZu.oben', { nummer: offen.nummer, anzahl: offen.anzahl })}
-          </Schrift>
-          <Schrift art="ueberschrift" testID="itm-thema">
-            {titel ?? offen.thema}
-          </Schrift>
-        </View>
-        {uhr && schritt.timerMs !== null ? (
+    <ThemaBand
+      oben={oben ?? t('ichTrauMirDasZu.oben', { nummer: offen.nummer, anzahl: offen.anzahl })}
+      titel={titel ?? offen.thema}
+      uhr={
+        uhr && schritt.timerMs !== null ? (
           <Timer
             key={schritt.name}
             dauerMs={schritt.timerMs}
@@ -117,7 +111,24 @@ function Kopf({
             gefuellt
             testID="itm-timer"
           />
-        ) : null}
+        ) : null
+      }
+    />
+  );
+}
+
+/** Der farbige Kopf mit Thema und Uhr; auch für die Lobby-Ansicht der Wartenden. */
+export function ThemaBand({ oben, titel, uhr }: { oben: string; titel: string; uhr: ReactNode }) {
+  return (
+    <BandBlock luft>
+      <View style={styles.kopf}>
+        <View style={styles.flex}>
+          <Schrift art="etikett">{oben}</Schrift>
+          <Schrift art="ueberschrift" testID="itm-thema">
+            {titel}
+          </Schrift>
+        </View>
+        {uhr}
       </View>
     </BandBlock>
   );
@@ -127,7 +138,6 @@ function Bieten(props: Props) {
   const { zustand: z, spieler, pausiert, senden } = props;
   const { t } = useTranslation();
   const { farben } = useTheme();
-  const band = useBandFarbe();
   const lobby = useLobbyZug();
   const offen = ansicht(z);
   const dran = offen.dran;
@@ -143,32 +153,7 @@ function Bieten(props: Props) {
           ? t('ichTrauMirDasZu.hoechstesGebot', { zahl: offen.gebot!.zahl, name: hoechster.name })
           : t('ichTrauMirDasZu.nochKeinGebot')}
       </Schrift>
-      <View style={styles.reihe}>
-        {z.reihe.map((id) => {
-          const p = spielerMitId(spieler, id);
-          const aktiv = id === dran;
-          const raus = offen.raus.includes(id);
-          return (
-            <View
-              key={id}
-              style={[
-                styles.marke,
-                { borderColor: aktiv ? band.basis : farben.linien, opacity: raus ? 0.5 : 1 },
-                aktiv && styles.markeAktiv,
-              ]}
-            >
-              <Schrift art={aktiv ? 'textFett' : 'klein'} numberOfLines={1}>
-                {p.name}
-              </Schrift>
-              {raus || offen.gebot?.von === id ? (
-                <Schrift art="klein" gedaempft>
-                  {raus ? t('ichTrauMirDasZu.raus') : String(offen.gebot!.zahl)}
-                </Schrift>
-              ) : null}
-            </View>
-          );
-        })}
-      </View>
+      <GebotsMarken offen={offen} spieler={spieler} />
       {dran ? (
         <Schrift art="ueberschrift" mittig>
           {t('ichTrauMirDasZu.dran', { name: spielerMitId(spieler, dran).name })}
@@ -233,6 +218,43 @@ function Bieten(props: Props) {
           </View>
         </>
       ) : null}
+    </View>
+  );
+}
+
+type Offen = ReturnType<typeof ansicht>;
+
+/** Wer mitbietet: wer dran ist (dick), wer ausgestiegen ist, wer das Höchstgebot hält. */
+export function GebotsMarken({ offen, spieler }: { offen: Offen; spieler: Props['spieler'] }) {
+  const { t } = useTranslation();
+  const { farben } = useTheme();
+  const band = useBandFarbe();
+  return (
+    <View style={styles.reihe} testID="itm-marken">
+      {offen.reihe.map((id) => {
+        const p = spielerMitId(spieler, id);
+        const aktiv = id === offen.dran;
+        const raus = offen.raus.includes(id);
+        return (
+          <View
+            key={id}
+            style={[
+              styles.marke,
+              { borderColor: aktiv ? band.basis : farben.linien, opacity: raus ? 0.5 : 1 },
+              aktiv && styles.markeAktiv,
+            ]}
+          >
+            <Schrift art={aktiv ? 'textFett' : 'klein'} numberOfLines={1}>
+              {p.name}
+            </Schrift>
+            {raus || offen.gebot?.von === id ? (
+              <Schrift art="klein" gedaempft>
+                {raus ? t('ichTrauMirDasZu.raus') : String(offen.gebot!.zahl)}
+              </Schrift>
+            ) : null}
+          </View>
+        );
+      })}
     </View>
   );
 }
@@ -400,17 +422,16 @@ function Liefern(props: Props) {
           </View>
         </>
       ) : null}
-      <Eingaben {...props} />
+      <EingabenListe offen={offen} />
     </View>
   );
 }
 
 /** Die getippten Antworten, neueste zuerst: grün zählt, grau doppelt, gelb wird geprüft. */
-function Eingaben({ zustand: z }: Props) {
+export function EingabenListe({ offen }: { offen: Offen }) {
   const { t } = useTranslation();
   const { farben } = useTheme();
   const band = useBandFarbe();
-  const offen = ansicht(z);
   return (
     <View style={styles.marken} testID="itm-eingaben">
       {[...offen.eingaben].reverse().map((e, i) => {
