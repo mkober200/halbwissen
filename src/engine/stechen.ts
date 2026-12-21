@@ -85,6 +85,22 @@ function aufloesen(z: StechenZustand): StechenZustand {
   };
 }
 
+/** Die Gleich-Nächsten der letzten Frage, die noch mitspielen. */
+function vorn(z: StechenZustand): SpielerId[] {
+  const letzte = z.runden[z.runden.length - 1];
+  return (letzte?.naechste ?? []).filter((id) => z.beteiligte.includes(id));
+}
+
+/**
+ * Wer im Stechen noch um Platz 1 spielt: nach einer Frage ohne Sieger nur die Gleich-Nächsten,
+ * sonst alle Beteiligten. Wer schon weiter weg lag, kann Platz 1 nicht mehr bekommen, auch wenn
+ * die Fragen ausgehen (DECISIONS.md „Stechen: Wer ausgeschieden ist, wird nicht Erster“).
+ */
+export function nochImStechen(z: StechenZustand): SpielerId[] {
+  const nochVorn = z.schritt === 'aufloesung' || z.schritt === 'fertig' ? vorn(z) : [];
+  return nochVorn.length > 0 ? nochVorn : z.beteiligte;
+}
+
 export function stechenReduce(z: StechenZustand, aktion: StechenAktion): Ergebnis<StechenZustand> {
   switch (aktion.typ) {
     case 'weiter': {
@@ -94,8 +110,8 @@ export function stechenReduce(z: StechenZustand, aktion: StechenAktion): Ergebni
       const naechsteFrage = z.index + 1;
       if (naechsteFrage >= z.fragen.length) return erfolg({ ...z, schritt: 'fertig' });
       // Nur die Gleich-Nächsten spielen weiter; hat niemand geschätzt, alle.
-      const letzte = z.runden[z.runden.length - 1];
-      const beteiligte = letzte && letzte.naechste.length > 1 ? letzte.naechste : z.beteiligte;
+      const nochVorn = vorn(z);
+      const beteiligte = nochVorn.length > 1 ? nochVorn : z.beteiligte;
       return erfolg({
         ...z,
         beteiligte,
@@ -139,7 +155,14 @@ export function stechenOhne(z: StechenZustand, spieler: SpielerId): StechenZusta
     Object.entries(z.schaetzungen).filter(([id]) => id !== spieler),
   );
   const neu = { ...z, beteiligte, schaetzungen };
-  return z.schritt === 'schaetzen' ? aufloesen(neu) : neu;
+  if (z.schritt === 'schaetzen') return aufloesen(neu);
+  if (z.schritt !== 'aufloesung') return neu;
+  // In der Auflösung: Ging der Sieger, gibt es noch keinen; es folgt eine neue Frage. Ging einer
+  // von zwei Gleich-Nächsten, hat der andere gewonnen.
+  if (z.sieger === spieler) return { ...neu, sieger: null };
+  const nochVorn = vorn(neu);
+  if (z.sieger === null && nochVorn.length === 1) return { ...neu, sieger: nochVorn[0]! };
+  return neu;
 }
 
 export function stechenZufallsAktion(z: StechenZustand, zufall: Zufall): StechenAktion {

@@ -8,12 +8,25 @@
  * Antwort. Wetten: doppelt oder nichts.
  */
 import { meintDasselbe, naehe, normalisiere } from '../../content/antwort';
-import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
-import { bisHier, ichZuerst } from '../../engine/minispiel';
+import type {
+  AktionsKontext,
+  BasisAktion,
+  Minispiel,
+  Schritt,
+  Schrittergebnis,
+} from '../../engine/minispiel';
+import { bisHier, ichZuerst, mitVerlustgrenze } from '../../engine/minispiel';
 import { type Posten, wettPosten } from '../../engine/posten';
 import { ICH_TRAU, pruefeEinsatz, werteWetten } from '../../engine/scoring';
 import { addiere, zufallsEinsatz } from '../../engine/siegerwette';
-import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
+import {
+  type ChipAenderung,
+  type Ergebnis,
+  erfolg,
+  fehler,
+  type Modus,
+  type SpielerId,
+} from '../../engine/typen';
 import type { Thema } from './inhalt';
 
 export type Wette = { schafft: boolean; einsatz: number };
@@ -49,6 +62,8 @@ export type IchTrauZustand = {
   /** Bonus des Bieters bisher (nur zur Übersicht; eine Obergrenze pro Auftritt gibt es nicht mehr). */
   bonus: Record<SpielerId, number>;
   verlauf: ChipAenderung[];
+  /** Wer sein Gebot geschafft hat, pro Thema einmal (für die Ehrung „Lexikon“). Fehlt in alten Ständen. */
+  geschafftVon?: SpielerId[];
 };
 
 export type IchTrauAktion =
@@ -183,6 +198,10 @@ function aufloesen(z: IchTrauZustand, geschafft: boolean): Schrittergebnis<IchTr
   const wer = bieter(z);
   const bonus = { ...z.bonus };
   if (wer && (chips[wer] ?? 0) > 0) bonus[wer] = (bonus[wer] ?? 0) + chips[wer]!;
+  const geschafftVon =
+    geschafft && wer && z.teilnehmer.includes(wer)
+      ? [...(z.geschafftVon ?? []), wer]
+      : (z.geschafftVon ?? []);
   return {
     zustand: {
       ...z,
@@ -190,6 +209,7 @@ function aufloesen(z: IchTrauZustand, geschafft: boolean): Schrittergebnis<IchTr
       pruefen: null,
       geschafft,
       bonus,
+      geschafftVon,
       verlauf: [...z.verlauf, chips],
     },
     chips,
@@ -230,6 +250,134 @@ export function ansicht(z: IchTrauZustand) {
         : [],
     verlauf: z.verlauf,
   };
+}
+
+function fuehreAus(
+  z: IchTrauZustand,
+  aktion: IchTrauAktion | BasisAktion,
+  kontext: AktionsKontext,
+): Ergebnis<Schrittergebnis<IchTrauZustand>> {
+  const t = thema(z);
+  switch (aktion.typ) {
+    case 'bieten': {
+      if (z.schritt !== 'bieten' || !t) return fehler('falscher-schritt');
+      if (z.reihe[z.dran] !== aktion.spieler) return fehler('nicht-dran');
+      const mindestens = Math.max(ICH_TRAU.minGebot, (z.gebot?.zahl ?? 0) + 1);
+      if (!Number.isInteger(aktion.zahl) || aktion.zahl < mindestens) {
+        return fehler('gebot-zu-niedrig');
+      }
+      if (aktion.zahl > hoechstesGebot(t)) return fehler('gebot-zu-hoch');
+      return erfolg({
+        zustand: weiterBieten({ ...z, gebot: { von: aktion.spieler, zahl: aktion.zahl } }),
+      });
+    }
+    case 'aussteigen': {
+      if (z.schritt !== 'bieten') return fehler('falscher-schritt');
+      if (z.reihe[z.dran] !== aktion.spieler) return fehler('nicht-dran');
+      // Wer anfängt, muss bieten: Ohne Gebot gibt es niemanden, der liefert.
+      if (!z.gebot) return fehler('erstes-gebot');
+      return erfolg({ zustand: weiterBieten({ ...z, raus: [...z.raus, aktion.spieler] }) });
+    }
+    case 'wette': {
+      if (z.schritt !== 'wetten') return fehler('falscher-schritt');
+      if (!ichTrauMirDasZu.schritt(z).offen.includes(aktion.spieler)) return fehler('nicht-offen');
+      const grund = pruefeEinsatz(aktion.einsatz, kontext.chips[aktion.spieler] ?? 0);
+      if (grund) return fehler(grund);
+      const neu = {
+        ...z,
+        wetten: {
+          ...z.wetten,
+          [aktion.spieler]: { schafft: aktion.schafft, einsatz: aktion.einsatz },
+        },
+      };
+      return erfolg({
+        zustand: offeneWetten(neu).length === 0 ? { ...neu, schritt: 'liefern' as const } : neu,
+      });
+    }
+    case 'antwort': {
+      if (z.schritt !== 'liefern' || !t) return fehler('falscher-schritt');
+      if (aktion.spieler !== bieter(z)) return fehler('nicht-dran');
+      const text = aktion.text.trim().slice(0, ICH_TRAU.maxZeichen);
+      if (normalisiere(text) === '') return fehler('leer');
+      const genannt = new Set(
+        z.eingaben.map((e) => e.index).filter((i): i is number => i !== undefined),
+      );
+      const index = findeAntwort(text, t, genannt);
+      let eingabe: Eingabe;
+      if (index >= 0) {
+        eingabe = z.eingaben.some((e) => e.index === index)
+          ? { text, status: 'doppelt', index }
+          : { text, status: 'treffer', index };
+      } else {
+        const schonDa = z.eingaben.some(
+          (e) => e.status === 'fraglich' && meintDasselbe(text, [e.text], false),
+        );
+        eingabe = schonDa ? { text, status: 'doppelt' } : { text, status: 'fraglich' };
+      }
+      const neu = { ...z, eingaben: [...z.eingaben, eingabe] };
+      // Gebot erreicht: sofort geschafft, niemand muss warten.
+      if (zaehlTreffer(neu.eingaben) >= (z.gebot?.zahl ?? 0)) return erfolg(aufloesen(neu, true));
+      return erfolg({ zustand: neu });
+    }
+    case 'fertigGetippt':
+      if (z.schritt !== 'liefern') return fehler('falscher-schritt');
+      if (aktion.spieler !== bieter(z)) return fehler('nicht-dran');
+      return erfolg(nachLiefern(z));
+    case 'urteil': {
+      if (z.schritt !== 'pruefen' || z.pruefen === null) return fehler('falscher-schritt');
+      const eingaben = z.eingaben.map((e, i) =>
+        i === z.pruefen ? { ...e, zaehlt: aktion.zaehlt } : e,
+      );
+      return erfolg(nachLiefern({ ...z, eingaben }));
+    }
+    case 'zeitAbgelaufen': {
+      // Lobby: Die Uhr läuft beim Host für den, der dran ist. Niemand darf sie für andere
+      // ablaufen lassen; „Zählt das?“ endet über `ablauf` beim Host (DECISIONS.md „Ich trau
+      // mir das zu in der Lobby“).
+      if (z.modus === 'lobby' && !ichTrauMirDasZu.schritt(z).offen.includes(aktion.spieler)) {
+        return fehler('nicht-offen');
+      }
+      if (z.schritt === 'bieten') {
+        const id = z.reihe[z.dran];
+        if (!id || aktion.spieler !== id) return fehler('nicht-dran');
+        // Ohne Gebot bietet die Uhr das kleinste, sonst steigt man aus.
+        if (!z.gebot) {
+          return erfolg({
+            zustand: weiterBieten({ ...z, gebot: { von: id, zahl: ICH_TRAU.minGebot } }),
+          });
+        }
+        return erfolg({ zustand: weiterBieten({ ...z, raus: [...z.raus, id] }) });
+      }
+      if (z.schritt === 'wetten') {
+        const offen = z.modus === 'lobby' ? [aktion.spieler] : ichTrauMirDasZu.schritt(z).offen;
+        const wetten = { ...z.wetten };
+        // Am einen Handy verfällt die Wette des Dran-Spielers, in der Lobby die eigene.
+        for (const id of offen) wetten[id] = null;
+        const neu = { ...z, wetten };
+        return erfolg({
+          zustand: offeneWetten(neu).length === 0 ? { ...neu, schritt: 'liefern' as const } : neu,
+        });
+      }
+      if (z.schritt === 'liefern') return erfolg(nachLiefern(z));
+      if (z.schritt === 'pruefen') {
+        // Niemand hat entschieden: zählt nicht.
+        return fuehreAus(z, { typ: 'urteil', zaehlt: false }, kontext);
+      }
+      return fehler('falscher-schritt');
+    }
+    case 'weiter':
+      // Lobby: Die „Zählt das?“-Uhr ist beim Host abgelaufen, niemand hat entschieden.
+      if (z.modus === 'lobby' && z.schritt === 'pruefen') {
+        return fuehreAus(z, { typ: 'urteil', zaehlt: false }, kontext);
+      }
+      if (z.schritt !== 'aufloesung') return fehler('falscher-schritt');
+      return erfolg({
+        zustand:
+          z.index + 1 < z.themen.length ? startThema(z, z.index + 1) : { ...z, schritt: 'fertig' },
+      });
+    default:
+      return fehler('unbekannte-aktion');
+  }
 }
 
 export const ichTrauMirDasZu: Minispiel<IchTrauZustand, IchTrauAktion, Thema> = {
@@ -305,130 +453,9 @@ export const ichTrauMirDasZu: Minispiel<IchTrauZustand, IchTrauAktion, Thema> = 
   },
 
   reduce(z, aktion, kontext) {
-    const t = thema(z);
-    switch (aktion.typ) {
-      case 'bieten': {
-        if (z.schritt !== 'bieten' || !t) return fehler('falscher-schritt');
-        if (z.reihe[z.dran] !== aktion.spieler) return fehler('nicht-dran');
-        const mindestens = Math.max(ICH_TRAU.minGebot, (z.gebot?.zahl ?? 0) + 1);
-        if (!Number.isInteger(aktion.zahl) || aktion.zahl < mindestens) {
-          return fehler('gebot-zu-niedrig');
-        }
-        if (aktion.zahl > hoechstesGebot(t)) return fehler('gebot-zu-hoch');
-        return erfolg({
-          zustand: weiterBieten({ ...z, gebot: { von: aktion.spieler, zahl: aktion.zahl } }),
-        });
-      }
-      case 'aussteigen': {
-        if (z.schritt !== 'bieten') return fehler('falscher-schritt');
-        if (z.reihe[z.dran] !== aktion.spieler) return fehler('nicht-dran');
-        // Wer anfängt, muss bieten: Ohne Gebot gibt es niemanden, der liefert.
-        if (!z.gebot) return fehler('erstes-gebot');
-        return erfolg({ zustand: weiterBieten({ ...z, raus: [...z.raus, aktion.spieler] }) });
-      }
-      case 'wette': {
-        if (z.schritt !== 'wetten') return fehler('falscher-schritt');
-        if (!ichTrauMirDasZu.schritt(z).offen.includes(aktion.spieler))
-          return fehler('nicht-offen');
-        const grund = pruefeEinsatz(aktion.einsatz, kontext.chips[aktion.spieler] ?? 0);
-        if (grund) return fehler(grund);
-        const neu = {
-          ...z,
-          wetten: {
-            ...z.wetten,
-            [aktion.spieler]: { schafft: aktion.schafft, einsatz: aktion.einsatz },
-          },
-        };
-        return erfolg({
-          zustand: offeneWetten(neu).length === 0 ? { ...neu, schritt: 'liefern' as const } : neu,
-        });
-      }
-      case 'antwort': {
-        if (z.schritt !== 'liefern' || !t) return fehler('falscher-schritt');
-        if (aktion.spieler !== bieter(z)) return fehler('nicht-dran');
-        const text = aktion.text.trim().slice(0, ICH_TRAU.maxZeichen);
-        if (normalisiere(text) === '') return fehler('leer');
-        const genannt = new Set(
-          z.eingaben.map((e) => e.index).filter((i): i is number => i !== undefined),
-        );
-        const index = findeAntwort(text, t, genannt);
-        let eingabe: Eingabe;
-        if (index >= 0) {
-          eingabe = z.eingaben.some((e) => e.index === index)
-            ? { text, status: 'doppelt', index }
-            : { text, status: 'treffer', index };
-        } else {
-          const schonDa = z.eingaben.some(
-            (e) => e.status === 'fraglich' && meintDasselbe(text, [e.text], false),
-          );
-          eingabe = schonDa ? { text, status: 'doppelt' } : { text, status: 'fraglich' };
-        }
-        const neu = { ...z, eingaben: [...z.eingaben, eingabe] };
-        // Gebot erreicht: sofort geschafft, niemand muss warten.
-        if (zaehlTreffer(neu.eingaben) >= (z.gebot?.zahl ?? 0)) return erfolg(aufloesen(neu, true));
-        return erfolg({ zustand: neu });
-      }
-      case 'fertigGetippt':
-        if (z.schritt !== 'liefern') return fehler('falscher-schritt');
-        if (aktion.spieler !== bieter(z)) return fehler('nicht-dran');
-        return erfolg(nachLiefern(z));
-      case 'urteil': {
-        if (z.schritt !== 'pruefen' || z.pruefen === null) return fehler('falscher-schritt');
-        const eingaben = z.eingaben.map((e, i) =>
-          i === z.pruefen ? { ...e, zaehlt: aktion.zaehlt } : e,
-        );
-        return erfolg(nachLiefern({ ...z, eingaben }));
-      }
-      case 'zeitAbgelaufen': {
-        // Lobby: Die Uhr läuft beim Host für den, der dran ist. Niemand darf sie für andere
-        // ablaufen lassen; „Zählt das?“ endet über `ablauf` beim Host (DECISIONS.md „Ich trau
-        // mir das zu in der Lobby“).
-        if (z.modus === 'lobby' && !ichTrauMirDasZu.schritt(z).offen.includes(aktion.spieler)) {
-          return fehler('nicht-offen');
-        }
-        if (z.schritt === 'bieten') {
-          const id = z.reihe[z.dran];
-          if (!id || aktion.spieler !== id) return fehler('nicht-dran');
-          // Ohne Gebot bietet die Uhr das kleinste, sonst steigt man aus.
-          if (!z.gebot) {
-            return erfolg({
-              zustand: weiterBieten({ ...z, gebot: { von: id, zahl: ICH_TRAU.minGebot } }),
-            });
-          }
-          return erfolg({ zustand: weiterBieten({ ...z, raus: [...z.raus, id] }) });
-        }
-        if (z.schritt === 'wetten') {
-          const offen = z.modus === 'lobby' ? [aktion.spieler] : ichTrauMirDasZu.schritt(z).offen;
-          const wetten = { ...z.wetten };
-          // Am einen Handy verfällt die Wette des Dran-Spielers, in der Lobby die eigene.
-          for (const id of offen) wetten[id] = null;
-          const neu = { ...z, wetten };
-          return erfolg({
-            zustand: offeneWetten(neu).length === 0 ? { ...neu, schritt: 'liefern' as const } : neu,
-          });
-        }
-        if (z.schritt === 'liefern') return erfolg(nachLiefern(z));
-        if (z.schritt === 'pruefen') {
-          // Niemand hat entschieden: zählt nicht.
-          return ichTrauMirDasZu.reduce(z, { typ: 'urteil', zaehlt: false }, kontext);
-        }
-        return fehler('falscher-schritt');
-      }
-      case 'weiter':
-        // Lobby: Die „Zählt das?“-Uhr ist beim Host abgelaufen, niemand hat entschieden.
-        if (z.modus === 'lobby' && z.schritt === 'pruefen') {
-          return ichTrauMirDasZu.reduce(z, { typ: 'urteil', zaehlt: false }, kontext);
-        }
-        if (z.schritt !== 'aufloesung') return fehler('falscher-schritt');
-        return erfolg({
-          zustand:
-            z.index + 1 < z.themen.length
-              ? startThema(z, z.index + 1)
-              : { ...z, schritt: 'fertig' },
-        });
-      default:
-        return fehler('unbekannte-aktion');
-    }
+    const ergebnis = fuehreAus(z, aktion, kontext);
+    // Niemand verliert mehr, als er hat (DECISIONS.md „Abzüge nie höher als der Chipstand“).
+    return ergebnis.ok ? erfolg(mitVerlustgrenze(ergebnis.wert, kontext)) : ergebnis;
   },
 
   spielerEntfernt(z, spieler) {
@@ -465,11 +492,10 @@ export const ichTrauMirDasZu: Minispiel<IchTrauZustand, IchTrauAktion, Thema> = 
   fertig: (z) => z.schritt === 'fertig',
 
   statistik(z) {
+    // Nur ein geschafftes Gebot zählt für „Lexikon“, nicht eine gewonnene Wette.
     const werte: Record<SpielerId, Record<string, number>> = {};
-    for (const chips of z.verlauf) {
-      for (const [id, wert] of Object.entries(chips)) {
-        if (wert > 0) werte[id] = { richtigWissen: (werte[id]?.richtigWissen ?? 0) + 1 };
-      }
+    for (const id of z.geschafftVon ?? []) {
+      werte[id] = { richtigWissen: (werte[id]?.richtigWissen ?? 0) + 1 };
     }
     return werte;
   },
@@ -490,13 +516,14 @@ export const ichTrauMirDasZu: Minispiel<IchTrauZustand, IchTrauAktion, Thema> = 
         })),
     );
     if (wer && z.gebot && z.geschafft !== null && z.teilnehmer.includes(wer)) {
-      const roh = bieterChips(z.gebot.zahl, z.geschafft);
+      // Verfehlt kostet höchstens den Chipstand; so steht es im Verlauf.
+      const gebucht = z.verlauf[z.verlauf.length - 1]?.[wer] ?? 0;
       const posten: Posten = {
         art: z.geschafft ? 'gebotGeschafft' : 'gebotVerfehlt',
-        betrag: roh,
+        betrag: z.geschafft ? bieterChips(z.gebot.zahl, true) : gebucht,
         anzahl: z.gebot.zahl,
       };
-      liste[wer] = [posten];
+      if (posten.betrag !== 0) liste[wer] = [posten];
     }
     return liste;
   },

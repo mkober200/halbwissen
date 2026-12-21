@@ -35,6 +35,7 @@ import {
 } from './scoring';
 import {
   type StechenAktion,
+  nochImStechen,
   stechenOhne,
   stechenReduce,
   type StechenZustand,
@@ -376,6 +377,7 @@ function zumEndstand(z: PartieZustand, sieger: SpielerId | null): PartieZustand 
       z.chipsVorFinale,
       sieger,
       new Zufall(z.zufall).mischen(z.spieler.map((s) => s.id)),
+      z.stechen ? nochImStechen(z.stechen) : [],
     ),
   };
 }

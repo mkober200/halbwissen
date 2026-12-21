@@ -277,6 +277,28 @@ describe('Umrisse & Flaggen in der Lobby (SPEC 6.7, DECISIONS.md „Umrisse & Fl
     expect(umrisseFlaggen.statistik(z)).toEqual({ s1: { richtigWissen: 6 } });
   });
 
+  it('gibt die +50 am Ende dem Besten der Übrigen, wenn der Beste gegangen ist', () => {
+    let z = lobby();
+    for (let i = 0; i < UMRISSE_FLAGGEN.lobbyBilder - 1; i += 1) {
+      for (const s of vier) {
+        // s1 immer richtig, s2 nur beim ersten Bild.
+        const gut = s.id === 's1' || (s.id === 's2' && i === 0);
+        z = los(z, tipp(s.id, gut ? richtig(z) : falsch(z), 2_500)).zustand;
+      }
+      z = los(z, { typ: 'weiter' }).zustand;
+    }
+    z = umrisseFlaggen.spielerEntfernt(z, 's1', kl).zustand;
+    let chips: Record<string, number> = {};
+    for (const id of ['s2', 's3', 's4']) {
+      const e = los(z, tipp(id, falsch(z), 2_500));
+      z = e.zustand;
+      chips = { ...chips, ...e.chips };
+    }
+    expect(z.schritt).toBe('loesung');
+    expect(chips).toEqual({ s2: 50 });
+    expect(z.runden.at(-1)?.posten?.s2).toEqual([{ art: 'platz', betrag: 50, anzahl: 1 }]);
+  });
+
   it('löst auf, wenn der Letzte, der noch tippt, die Partie verlässt', () => {
     let z = lobby();
     for (const id of ['s1', 's2', 's3']) z = los(z, tipp(id, richtig(z), 5_000)).zustand;

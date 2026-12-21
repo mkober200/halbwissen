@@ -291,3 +291,22 @@ describe('Fünf Hinweise in der Lobby', () => {
     }
   });
 });
+
+describe('Fünf Hinweise: Abzüge nie höher als der Chipstand', () => {
+  it('zieht für falsches Raten höchstens ab, was der Spieler hat, und zeigt genau das', () => {
+    // a hat nur 10 Chips, b hat 0, c hat genug.
+    const arm = leute.map((s, i) => ({ ...s, chips: [10, 0, 1000, 1000][i]! }));
+    const ka = kontext(arm);
+    let z = neu('lobby');
+    for (const spieler of [a, b, c]) {
+      z = ok(fuenfHinweise.reduce(z, { typ: 'raten', spieler, text: 'Schiller' }, ka)).zustand;
+    }
+    const e = ok(fuenfHinweise.reduce(z, { typ: 'raten', spieler: d, text: 'Goethe' }, ka));
+    expect(e.chips).toEqual({ [a]: -10, [c]: -20, [d]: 100 });
+    expect(e.zustand.verlauf.at(-1)).toEqual(e.chips);
+    const posten = fuenfHinweise.posten!(e.zustand)!;
+    expect(posten[a]).toEqual([{ art: 'falschGeraten', betrag: -10 }]);
+    expect(posten[b]).toBeUndefined();
+    expect(posten[c]).toEqual([{ art: 'falschGeraten', betrag: -20 }]);
+  });
+});

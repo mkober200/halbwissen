@@ -62,4 +62,15 @@ describe('Rangliste und Stechen-Bedarf (DECISIONS.md)', () => {
       ['p5', 7],
     ]);
   });
+
+  it('setzt nach einem Stechen ohne Sieger keinen Ausgeschiedenen auf Platz 1', () => {
+    // c hatte vor dem Finale am meisten, lag im Stechen aber schon weiter weg als a und b.
+    const spieler = [s('a', 900), s('b', 900), s('c', 900)];
+    const vorFinale = { a: 100, b: 200, c: 800 };
+    const plaetze = rangliste(spieler, vorFinale, null, [], ['a', 'b']);
+    expect(plaetze.map((p) => p.spieler)).toEqual(['b', 'a', 'c']);
+    // Weniger Chips schlägt das Stechen nie.
+    const andere = rangliste([s('a', 900), s('b', 900), s('d', 950)], null, null, [], ['a', 'b']);
+    expect(andere[0]?.spieler).toBe('d');
+  });
 });

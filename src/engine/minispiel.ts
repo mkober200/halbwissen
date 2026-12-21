@@ -201,6 +201,37 @@ export function summiereChips(...teile: ChipAenderung[]): ChipAenderung {
   return summe;
 }
 
+/**
+ * Niemand verliert mehr, als er hat: Der Chipstand fällt nie unter 0 (SPEC 5). Kürzt Abzüge auf
+ * den Chipstand, damit die Auflösung genau das zeigt, was wirklich abgezogen wird (DECISIONS.md
+ * „Abzüge nie höher als der Chipstand“). Wer dadurch nichts verliert, fällt heraus.
+ */
+export function hoechstensAlles(
+  chips: ChipAenderung,
+  stand: Readonly<Record<SpielerId, number>>,
+): Record<SpielerId, number> {
+  const ergebnis: Record<SpielerId, number> = {};
+  for (const [id, betrag] of Object.entries(chips)) {
+    const gekuerzt = betrag < 0 ? -Math.min(-betrag, Math.max(0, stand[id] ?? 0)) : betrag;
+    if (gekuerzt !== 0 || betrag === 0) ergebnis[id] = gekuerzt;
+  }
+  return ergebnis;
+}
+
+/**
+ * Für Spiele mit Abzügen, die ihre Chips pro Auflösung in `verlauf` merken: kürzt die Abzüge der
+ * gerade gebuchten Auflösung auf den Chipstand, im Ergebnis und im Verlauf.
+ */
+export function mitVerlustgrenze<Z extends { verlauf: ChipAenderung[] }>(
+  ergebnis: Schrittergebnis<Z>,
+  kontext: AktionsKontext,
+): Schrittergebnis<Z> {
+  if (!ergebnis.chips) return ergebnis;
+  const chips = hoechstensAlles(ergebnis.chips, kontext.chips);
+  const verlauf = [...ergebnis.zustand.verlauf.slice(0, -1), chips];
+  return { zustand: { ...ergebnis.zustand, verlauf }, chips };
+}
+
 /** Alle IDs mit dem kleinsten Wert (Gleichstände zählen alle). Leer, wenn es keine Werte gibt. */
 export function kleinste(werte: Readonly<Record<SpielerId, number>>): SpielerId[] {
   const eintraege = Object.entries(werte);

@@ -1,6 +1,7 @@
 import type { SchaetzFrage } from '../games/schaetzWette/inhalt';
 import { ok } from './testhilfen';
 import {
+  nochImStechen,
   type StechenAktion,
   stechenOhne,
   stechenReduce,
@@ -93,5 +94,51 @@ describe('Stechen (DECISIONS.md)', () => {
       schaetze('b', 0),
     );
     expect(stechenOhne(z, 'c')).toMatchObject({ schritt: 'aufloesung', sieger: 'a' });
+  });
+
+  it('merkt sich, wer bis zuletzt um Platz 1 spielt, auch wenn die Fragen ausgehen', () => {
+    const z = spiele(
+      starteStechen(['a', 'b', 'c'], [frage('f1', 100)]),
+      { typ: 'weiter' },
+      schaetze('a', 90),
+      schaetze('b', 110),
+      schaetze('c', 0),
+    );
+    expect(nochImStechen(z)).toEqual(['a', 'b']);
+    const ende = spiele(z, { typ: 'weiter' });
+    expect(ende).toMatchObject({ schritt: 'fertig', sieger: null });
+    // c lag weiter weg und kann nicht mehr Erster werden.
+    expect(nochImStechen(ende)).toEqual(['a', 'b']);
+    // Vor der ersten Auflösung spielen alle.
+    expect(nochImStechen(starteStechen(['a', 'b', 'c'], FRAGEN))).toEqual(['a', 'b', 'c']);
+  });
+
+  it('macht den anderen Gleich-Nächsten zum Sieger, wenn einer von zweien geht', () => {
+    const z = spiele(
+      starteStechen(['a', 'b', 'c'], FRAGEN),
+      { typ: 'weiter' },
+      schaetze('a', 90),
+      schaetze('b', 110),
+      schaetze('c', 0),
+    );
+    const ohne = stechenOhne(z, 'a');
+    expect(ohne).toMatchObject({ schritt: 'aufloesung', sieger: 'b', beteiligte: ['b', 'c'] });
+    expect(spiele(ohne, { typ: 'weiter' })).toMatchObject({ schritt: 'fertig', sieger: 'b' });
+  });
+
+  it('stellt eine neue Frage, wenn der Sieger während der Auflösung geht', () => {
+    const z = spiele(
+      starteStechen(['a', 'b', 'c'], FRAGEN),
+      { typ: 'weiter' },
+      schaetze('a', 100),
+      schaetze('b', 0),
+      schaetze('c', 5),
+    );
+    expect(z.sieger).toBe('a');
+    const ohne = stechenOhne(z, 'a');
+    expect(ohne).toMatchObject({ schritt: 'aufloesung', sieger: null, beteiligte: ['b', 'c'] });
+    const neu = spiele(ohne, { typ: 'weiter' });
+    expect(neu).toMatchObject({ schritt: 'schaetzen', index: 1, beteiligte: ['b', 'c'] });
+    expect(stechenSchritt(neu).offen).toEqual(['b', 'c']);
   });
 });

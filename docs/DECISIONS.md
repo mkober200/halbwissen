@@ -2535,3 +2535,31 @@ Format pro Eintrag:
     - 1. Ein Thema erscheint, zum Beispiel Automarken. Reihum bietet jeder, wie viele Antworten er in 90 Sekunden eintippt. Der Erste muss bieten, danach darf man aussteigen. 2. Die anderen wetten, ob der Höchstbietende es schafft. 3. Er tippt los. Kennt die App eine Antwort nicht, entscheidet ihr: Zählt das?
     - Chips: Geschafft: +20 pro gebotener Antwort, höchstens +200. Verfehlt: −10 pro gebotener Antwort. Wetten: doppelt oder nichts.
 - **Begründung:** Lars' Wahl am 21.12.2026 („Beheben, Grenzen streichen“): alle Funde der Prüfung beheben, Karten und Erklärungen anpassen.
+
+## 2026-12-22 · Stechen: Wer ausgeschieden ist, wird nicht Erster
+
+- **Betrifft:** SPEC 4.5 (Stechen, Rangliste), DECISIONS „Stechen statt geteiltem Sieg“, „Keine geteilten Plätze“
+- **Entscheidung:**
+  - Stechen zu dritt oder mehr: Wer bei einer Frage weiter weg lag als die Gleich-Nächsten, spielt nicht mehr um Platz 1. Gehen danach die Fragen aus, entscheiden die Chips vor dem Finale (dann das Los) nur noch unter denen, die bis zuletzt im Stechen waren. Die schon Ausgeschiedenen kommen dahinter.
+  - Verlässt während der Auflösung einer von zwei Gleich-Nächsten die Partie, hat der andere gewonnen. Verlässt der Sieger die Partie, bevor es weitergeht, folgt eine neue Frage für die Übrigen.
+- **Begründung:** Prüfung auf Logikfehler (Wunsch des Nutzers vom 22.12.2026). Vorher konnte ein Spieler, der im Stechen schon ausgeschieden war, über die Chips vor dem Finale doch noch Erster werden. Und ging ein Gleich-Nächster, wartete die nächste Frage auf ihn.
+
+## 2026-12-22 · Abzüge nie höher als der Chipstand
+
+- **Betrifft:** SPEC 5 (Chipstand fällt nie unter 0), Fünf Hinweise, Ich trau mir das zu, DECISIONS „Info-Knopf: Chips nach Posten“
+- **Entscheidung:** Kostet etwas mehr Chips, als ein Spieler hat (falsch geraten −20, Gebot verfehlt −10 pro gebotener Antwort), wird nur abgezogen, was er hat. Die Auflösung, das Info-Fenster und der Zwischenstand zeigen genau diesen Betrag. Beispiel: 150 Chips, Gebot 20 verfehlt: −150 statt −200. An den Regeln ändert sich nichts.
+- **Begründung:** Prüfung, ob Chips überall richtig angezeigt werden (Wunsch des Nutzers vom 22.12.2026). Vorher stand in der Auflösung der volle Abzug, obwohl der Chipstand nur bis 0 fiel.
+
+## 2026-12-22 · Kleinigkeiten aus der Prüfung auf Logikfehler
+
+- **Betrifft:** Umrisse & Flaggen (Lobby), Ich trau mir das zu (Ehrungen)
+- **Entscheidung:**
+  - Umrisse & Flaggen in der Lobby: Die +50 am Ende bekommt der Beste von denen, die noch mitspielen. Hat der Beste die Partie verlassen, verfällt der Bonus nicht mehr.
+  - Ich trau mir das zu: Für die Ehrung „Lexikon“ zählt nur ein geschafftes Gebot, nicht mehr eine gewonnene Wette.
+- **Begründung:** Prüfung auf Logikfehler (Wunsch des Nutzers vom 22.12.2026).
+
+## 2026-12-22 · Anleitung gekürzt
+
+- **Betrifft:** Anleitung (SPEC 11), DECISIONS „Spielkarten und Anleitung genauer“
+- **Entscheidung:** Die Anleitung ist etwa ein Fünftel kürzer, ohne dass eine Regel fehlt. Gestrichen sind Wiederholungen (was schon in einem anderen Abschnitt oder auf der Spielkarte steht) und Füllsätze. Die Spielkarten bleiben, wie sie sind: Sie haben schon nur drei kurze Schritte und den Chips-Kasten, und ihr Wortlaut ist einzeln festgelegt.
+- **Begründung:** Wunsch des Nutzers vom 22.12.2026: „wo es geht noch die Anleitung kürzen, ohne dass man es weniger versteht“.

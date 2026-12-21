@@ -138,7 +138,12 @@ function loesen(z: UmrisseFlaggenZustand): Schrittergebnis<UmrisseFlaggenZustand
   }
   // Nach dem letzten Bild: +50 für den mit den meisten Chips aus allen Bildern.
   if (z.index + 1 >= z.bilder.length) {
-    const bisher = summe([...z.runden, { getippt: tipps, richtig, chips }]);
+    // Nur wer noch mitspielt: Ist der Beste gegangen, bekommt der Beste der Übrigen den Bonus.
+    const bisher = Object.fromEntries(
+      Object.entries(summe([...z.runden, { getippt: tipps, richtig, chips }])).filter(([id]) =>
+        z.teilnehmer.includes(id),
+      ),
+    );
     const bester = besterBonus(bisher);
     for (const [id, b] of Object.entries(bester.bonus)) {
       chips[id] = (chips[id] ?? 0) + b;

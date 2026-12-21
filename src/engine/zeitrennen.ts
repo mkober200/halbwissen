@@ -1,6 +1,6 @@
 /**
  * Wertung für Zeitrennen (DECISIONS.md „Merk dir das und Buchstabensalat: 3 Aufgaben,
- * Gesamtzeit“): kürzeste Gesamtzeit vorn, Chips nach Platz (`werteStaffel`, Siegerbonus 100).
+ * Gesamtzeit“): kürzeste Gesamtzeit vorn, Chips nach Platz (`werteStaffel`, Siegerbonus 150).
  * Wer keine Aufgabe geschafft hat (`null`), bekommt nichts und keinen Platz.
  */
 import { ZEITRENNEN } from './scoring';

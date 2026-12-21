@@ -1,6 +1,7 @@
 /**
  * Rangliste am Ende (SPEC 4.5, DECISIONS.md „Keine geteilten Plätze“): Jeder Platz ist
- * genau einmal vergeben. Bei gleichen Chips entscheidet zuerst das Stechen (nur Platz 1),
+ * genau einmal vergeben. Bei gleichen Chips entscheidet zuerst das Stechen (nur Platz 1; wer
+ * dort bis zuletzt um Platz 1 gespielt hat, liegt vor denen, die schon ausgeschieden waren),
  * dann wer vor dem Finale mehr Chips hatte, zuletzt das Los.
  */
 import type { Spieler, SpielerId } from './typen';
@@ -21,6 +22,8 @@ export function rangliste(
   stechenSieger: SpielerId | null,
   /** Reihenfolge für das Los, z. B. die Spieler-IDs gemischt mit dem Zufall der Partie. */
   los: readonly SpielerId[] = [],
+  /** Wer im Stechen bis zuletzt um Platz 1 gespielt hat (`nochImStechen`). */
+  imStechen: readonly SpielerId[] = [],
 ): Platz[] {
   const vorFinale = (id: SpielerId) => chipsVorFinale?.[id] ?? 0;
   const losPlatz = (id: SpielerId) => {
@@ -31,6 +34,7 @@ export function rangliste(
     (a, b) =>
       b.chips - a.chips ||
       Number(b.id === stechenSieger) - Number(a.id === stechenSieger) ||
+      Number(imStechen.includes(b.id)) - Number(imStechen.includes(a.id)) ||
       vorFinale(b.id) - vorFinale(a.id) ||
       losPlatz(a.id) - losPlatz(b.id),
   );

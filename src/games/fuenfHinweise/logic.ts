@@ -7,12 +7,25 @@
  * Ein Handy: Wer die Lösung weiß, tippt auf seinen Namen („Stopp“), bekommt das Handy verdeckt
  * und tippt sie ein; die Hinweis-Uhr steht so lange. Lobby: Jeder tippt am eigenen Handy.
  */
-import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
-import { bisHier, ichZuerst, nurEigene } from '../../engine/minispiel';
+import type {
+  AktionsKontext,
+  BasisAktion,
+  Minispiel,
+  Schritt,
+  Schrittergebnis,
+} from '../../engine/minispiel';
+import { bisHier, ichZuerst, mitVerlustgrenze, nurEigene } from '../../engine/minispiel';
 import type { Posten } from '../../engine/posten';
 import { FUENF_HINWEISE } from '../../engine/scoring';
 import { meintDasselbe, normalisiere } from '../../content/antwort';
-import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
+import {
+  type ChipAenderung,
+  type Ergebnis,
+  erfolg,
+  fehler,
+  type Modus,
+  type SpielerId,
+} from '../../engine/typen';
 import type { Raetsel } from './inhalt';
 
 /** Ein Rateversuch: was getippt wurde, nach welchem Hinweis (0–4) und ob es stimmt. */
@@ -132,6 +145,51 @@ function rate(
   return nachVersuch({ ...z, versuche: { ...z.versuche, [spieler]: versuch } });
 }
 
+function fuehreAus(
+  z: FuenfHinweiseZustand,
+  aktion: FuenfHinweiseAktion | BasisAktion,
+  kontext: AktionsKontext,
+): Ergebnis<Schrittergebnis<FuenfHinweiseZustand>> {
+  switch (aktion.typ) {
+    case 'stopp':
+      if (z.modus !== 'einHandy' || z.schritt !== 'raten') return fehler('falscher-schritt');
+      if (!offene(z).includes(aktion.spieler)) return fehler('nicht-offen');
+      return erfolg({ zustand: { ...z, schritt: 'eingabe', eingabeVon: aktion.spieler } });
+    case 'abbrechen':
+      if (z.schritt !== 'eingabe') return fehler('falscher-schritt');
+      return erfolg({ zustand: { ...z, schritt: 'raten', eingabeVon: null } });
+    case 'raten': {
+      const darf =
+        z.modus === 'lobby'
+          ? z.schritt === 'raten' && offene(z).includes(aktion.spieler)
+          : z.schritt === 'eingabe' && z.eingabeVon === aktion.spieler;
+      if (!darf) return fehler('nicht-offen');
+      const r = rate(z, aktion.spieler, aktion.text);
+      return r ? erfolg(r) : fehler('leer');
+    }
+    case 'naechsterHinweis':
+      if (z.schritt !== 'raten') return fehler('falscher-schritt');
+      return erfolg(naechsterHinweis(z));
+    case 'zeitAbgelaufen':
+      // Lobby: Die Hinweis-Uhr läuft beim Host (`ablauf`, danach „weiter“). Ein einzelnes Handy
+      // darf den nächsten Hinweis nicht für alle auslösen.
+      if (z.modus === 'lobby') return fehler('falscher-schritt');
+      // Eintippen zu langsam: zählt wie „doch nicht“, der Spieler darf später noch raten.
+      if (z.schritt === 'eingabe') {
+        return erfolg({ zustand: { ...z, schritt: 'raten', eingabeVon: null } });
+      }
+      if (z.schritt !== 'raten') return fehler('falscher-schritt');
+      return erfolg(naechsterHinweis(z));
+    case 'weiter':
+      // Lobby: Die 10 Sekunden des Hosts sind um, der nächste Hinweis kommt.
+      if (z.schritt === 'raten' && z.modus === 'lobby') return erfolg(naechsterHinweis(z));
+      if (z.schritt !== 'aufloesung') return fehler('falscher-schritt');
+      return erfolg({ zustand: naechstesRaetsel(z) });
+    default:
+      return fehler('unbekannte-aktion');
+  }
+}
+
 export const fuenfHinweise: Minispiel<FuenfHinweiseZustand, FuenfHinweiseAktion, Raetsel> = {
   id: 'fuenfHinweise',
   saeule: 'wissen',
@@ -143,6 +201,8 @@ export const fuenfHinweise: Minispiel<FuenfHinweiseZustand, FuenfHinweiseAktion,
   // Ein Posten pro Spieler, der geraten hat: richtig nach Hinweis N oder falsch geraten.
   posten(z) {
     if (z.schritt !== 'aufloesung') return null;
+    // Der Abzug für falsches Raten ist höchstens der Chipstand; so steht er im Verlauf.
+    const gebucht = z.verlauf[z.verlauf.length - 1] ?? {};
     return Object.fromEntries(
       Object.entries(z.versuche)
         .filter(([id]) => z.teilnehmer.includes(id))
@@ -151,7 +211,7 @@ export const fuenfHinweise: Minispiel<FuenfHinweiseZustand, FuenfHinweiseAktion,
           [
             v.richtig
               ? { art: 'nachHinweis', betrag: chipsFuerVersuch(v), anzahl: v.hinweis + 1 }
-              : { art: 'falschGeraten', betrag: chipsFuerVersuch(v) },
+              : { art: 'falschGeraten', betrag: gebucht[id] ?? 0 },
           ] satisfies Posten[],
         ])
         .filter(([, posten]) => (posten as Posten[])[0]!.betrag !== 0),
@@ -196,54 +256,21 @@ export const fuenfHinweise: Minispiel<FuenfHinweiseZustand, FuenfHinweiseAktion,
     return { name: `${z.schritt}-${z.index}`, offen: [], geheim: false, timerMs: null };
   },
 
-  reduce(z, aktion) {
-    switch (aktion.typ) {
-      case 'stopp':
-        if (z.modus !== 'einHandy' || z.schritt !== 'raten') return fehler('falscher-schritt');
-        if (!offene(z).includes(aktion.spieler)) return fehler('nicht-offen');
-        return erfolg({ zustand: { ...z, schritt: 'eingabe', eingabeVon: aktion.spieler } });
-      case 'abbrechen':
-        if (z.schritt !== 'eingabe') return fehler('falscher-schritt');
-        return erfolg({ zustand: { ...z, schritt: 'raten', eingabeVon: null } });
-      case 'raten': {
-        const darf =
-          z.modus === 'lobby'
-            ? z.schritt === 'raten' && offene(z).includes(aktion.spieler)
-            : z.schritt === 'eingabe' && z.eingabeVon === aktion.spieler;
-        if (!darf) return fehler('nicht-offen');
-        const r = rate(z, aktion.spieler, aktion.text);
-        return r ? erfolg(r) : fehler('leer');
-      }
-      case 'naechsterHinweis':
-        if (z.schritt !== 'raten') return fehler('falscher-schritt');
-        return erfolg(naechsterHinweis(z));
-      case 'zeitAbgelaufen':
-        // Lobby: Die Hinweis-Uhr läuft beim Host (`ablauf`, danach „weiter“). Ein einzelnes Handy
-        // darf den nächsten Hinweis nicht für alle auslösen.
-        if (z.modus === 'lobby') return fehler('falscher-schritt');
-        // Eintippen zu langsam: zählt wie „doch nicht“, der Spieler darf später noch raten.
-        if (z.schritt === 'eingabe') {
-          return erfolg({ zustand: { ...z, schritt: 'raten', eingabeVon: null } });
-        }
-        if (z.schritt !== 'raten') return fehler('falscher-schritt');
-        return erfolg(naechsterHinweis(z));
-      case 'weiter':
-        // Lobby: Die 10 Sekunden des Hosts sind um, der nächste Hinweis kommt.
-        if (z.schritt === 'raten' && z.modus === 'lobby') return erfolg(naechsterHinweis(z));
-        if (z.schritt !== 'aufloesung') return fehler('falscher-schritt');
-        return erfolg({ zustand: naechstesRaetsel(z) });
-      default:
-        return fehler('unbekannte-aktion');
-    }
+  reduce(z, aktion, kontext) {
+    const ergebnis = fuehreAus(z, aktion, kontext);
+    // Niemand verliert mehr, als er hat (DECISIONS.md „Abzüge nie höher als der Chipstand“).
+    return ergebnis.ok ? erfolg(mitVerlustgrenze(ergebnis.wert, kontext)) : ergebnis;
   },
 
-  spielerEntfernt(z, spieler) {
+  spielerEntfernt(z, spieler, kontext) {
     const teilnehmer = z.teilnehmer.filter((id) => id !== spieler);
     const versuche = { ...z.versuche };
     delete versuche[spieler];
     const neu: FuenfHinweiseZustand = { ...z, teilnehmer, versuche };
-    if (z.schritt === 'eingabe' && z.eingabeVon === spieler) return nachVersuch(neu);
-    if (z.schritt === 'raten' && offene(neu).length === 0) return aufloesen(neu);
+    if (z.schritt === 'eingabe' && z.eingabeVon === spieler)
+      return mitVerlustgrenze(nachVersuch(neu), kontext);
+    if (z.schritt === 'raten' && offene(neu).length === 0)
+      return mitVerlustgrenze(aufloesen(neu), kontext);
     return { zustand: neu };
   },
 
