@@ -2197,3 +2197,17 @@ Format pro Eintrag:
   - Allgemein: Ein Spiel kann angeben, welche Inhalte es wirklich gezeigt hat (`gezeigt`). Ohne Angabe gilt wie bisher alles der Runde ab ihrem Start als gesehen.
   - 120 neue bekannte Songs (`content/summen/paket-002.json`, 70 Familie, 50 Standard, sm-000221 bis sm-000340), Faktencheck durch den Helfer `faktencheck` mit allen Funden eingearbeitet. Insgesamt 294 Songs (145 Familie, 149 Standard).
 - **Begründung:** Bei der Gesamtprüfung am 21.12.2026 wiederholte sich Summen schon nach etwa 6 (Familie) bis 14 Partien. Der Nutzer hat den Vorschlag am selben Tag freigegeben („ja und bringe ein paar mehr songs rein“). Mit beidem reicht Summen jetzt etwa fünf- bis zehnmal so lange.
+
+## 2026-12-21 · Wer von uns …?: alle gleich viele Stimmen
+
+- **Betrifft:** SPEC 6.11; ergänzt „Gleichstand an der Spitze: kein Sieger“; Ein Handy und Lobby
+- **Entscheidung:**
+  - Haben alle Spieler gleich viele Stimmen (z. B. jeder genau eine), bekommt jeder seinen Einsatz zurück: kein Gewinn, kein Verlust, kein Bonus für Tipps.
+  - Das ergibt sich schon aus der Gleichstand-Regel, weil jede Stimme zugleich der Tipp ist und damit auf einen der Gleichen geht. Die Rechnung ändert sich darum nicht. Neu ist der Satz in der Auflösung: „Alle haben gleich viele Stimmen. Jeder bekommt seinen Einsatz zurück, einen Bonus gibt es nicht.“ (statt der Liste aller Namen).
+  - Sind nur einige gleichauf an der Spitze (z. B. weil jemand nicht abgestimmt hat und einer 0 Stimmen hat), gilt weiter die Gleichstand-Regel: Einsatz zurück bei einem der Gleichen, sonst weg.
+  - Die Anleitung (Chips und Einsätze, Gleichstand) sagt dasselbe.
+  - Spielkarte „Wer von uns …?“:
+    - Prinzip: Wer aus der Runde passt am besten?
+    - 1. Frage lesen. 2. Stimm geheim für jemanden und setz Chips darauf, dass er die meisten Stimmen bekommt. 3. Wer die meisten Stimmen hat, wird aufgedeckt. Wer für wen gestimmt hat, bleibt geheim.
+    - Chips: Auf den mit den meisten Stimmen getippt +50, bei Gleichstand nicht. Wetten: richtig doppelt, falsch weg. Haben alle gleich viele Stimmen, bekommt jeder seinen Einsatz zurück.
+- **Begründung:** Wunsch des Nutzers am 21.12.2026: „falls jeder gleich viele Stimmen hat, bekommt jeder sein Einsatz zurück“.

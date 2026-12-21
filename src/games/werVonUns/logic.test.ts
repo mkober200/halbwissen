@@ -2,7 +2,7 @@ import { spielerListe, spieleRunde } from '../../engine/testhilfen';
 import { TIMER_MS } from '../../engine/timer';
 import { Zufall } from '../../engine/zufall';
 import type { WerVonUnsFrage } from './inhalt';
-import { fragenAnzahl, werVonUns, type WerVonUnsAktion } from './logic';
+import { alleGleichViele, fragenAnzahl, werVonUns, type WerVonUnsAktion } from './logic';
 
 const fragen = ['f1', 'f2', 'f3'].map(
   (id) => ({ id, frage: 'Wer würde am ehesten …?' }) as WerVonUnsFrage,
@@ -69,6 +69,29 @@ describe('Wer von uns …? (SPEC 6.11)', () => {
     expect(zustand.ergebnisse[0]?.richtigGetippt).toEqual([]);
     // s1 hat 100 auf einen der Gleichen gesetzt: Einsatz zurück, also keine Änderung.
     expect(chips).toEqual({});
+  });
+
+  it('gibt jedem seinen Einsatz zurück, wenn alle gleich viele Stimmen haben', () => {
+    const { zustand, chips } = spieleRunde(werVonUns, start(), spieler, [
+      abgabe('s1', 's2', 300),
+      abgabe('s2', 's3', 100),
+      abgabe('s3', 's4', 50),
+      abgabe('s4', 's1', 200),
+    ]);
+    const ergebnis = zustand.ergebnisse[0];
+    expect(ergebnis?.stimmenProPerson).toEqual({ s1: 1, s2: 1, s3: 1, s4: 1 });
+    expect(alleGleichViele(ergebnis?.stimmenProPerson ?? {})).toBe(true);
+    // Kein Gewinn, kein Verlust, kein Bonus.
+    expect(ergebnis?.richtigGetippt).toEqual([]);
+    expect(chips).toEqual({});
+    expect(ergebnis?.einsaetze).toEqual({ s1: 300, s2: 100, s3: 50, s4: 200 });
+  });
+
+  it('erkennt „alle gleich viele Stimmen“ nur, wenn wirklich alle gleich sind', () => {
+    expect(alleGleichViele({ a: 2, b: 2, c: 2 })).toBe(true);
+    expect(alleGleichViele({ a: 1, b: 1, c: 0 })).toBe(false);
+    expect(alleGleichViele({ a: 0, b: 0, c: 0 })).toBe(false);
+    expect(alleGleichViele({ a: 3 })).toBe(false);
   });
 
   it('erlaubt die Stimme für sich selbst, aber nicht für Fremde', () => {

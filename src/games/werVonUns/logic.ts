@@ -71,6 +71,17 @@ export function fragenAnzahl(spielerzahl: number, modus: Modus): number {
   return spielerzahl <= 8 ? 2 : 1;
 }
 
+/**
+ * Haben alle in der Runde gleich viele Stimmen (mindestens eine)? Dann bekommt jeder seinen Einsatz
+ * zurück, niemand bekommt einen Bonus (DECISIONS.md „Wer von uns …?: alle gleich viele Stimmen“).
+ * Das folgt schon aus dem Gleichstand an der Spitze, weil jede Stimme auf einen der Gleichen geht;
+ * die Auflösung sagt es aber eigens.
+ */
+export function alleGleichViele(stimmenProPerson: Readonly<Record<SpielerId, number>>): boolean {
+  const werte = Object.values(stimmenProPerson);
+  return werte.length > 1 && (werte[0] ?? 0) > 0 && werte.every((n) => n === werte[0]);
+}
+
 function aufloesen(z: WerVonUnsZustand): Schrittergebnis<WerVonUnsZustand> {
   const frage = z.fragen[z.index];
   if (!frage) return { zustand: { ...z, schritt: 'fertig' } };

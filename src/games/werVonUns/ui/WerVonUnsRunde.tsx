@@ -24,7 +24,7 @@ import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { GleichstandHinweis } from '@/partie/ui/Gleichstand';
 import { istGleichstand } from '@/engine/siegerwette';
-import { werVonUns, type WerVonUnsAktion, type WerVonUnsZustand } from '../logic';
+import { alleGleichViele, werVonUns, type WerVonUnsAktion, type WerVonUnsZustand } from '../logic';
 import { useFenster } from '@/ui/fenster';
 
 type Props = RundenProps<WerVonUnsZustand, WerVonUnsAktion>;
@@ -101,6 +101,7 @@ function Balken({ zustand: z, spieler, senden }: Props) {
   const spitze = new Set(ergebnis.spitze);
   const richtig = ergebnis.richtigGetippt.map((id) => spielerMitId(spieler, id).name);
   const gleichstand = istGleichstand(ergebnis.spitze);
+  const alleGleich = alleGleichViele(ergebnis.stimmenProPerson);
 
   return (
     <View style={[styles.block, eng && styles.blockEng]} testID="aufloesung">
@@ -155,7 +156,11 @@ function Balken({ zustand: z, spieler, senden }: Props) {
           );
         })}
       </View>
-      {gleichstand ? (
+      {alleGleich ? (
+        <Schrift art="textFett" testID="gleichstand">
+          {t('werVonUns.alleGleich')}
+        </Schrift>
+      ) : gleichstand ? (
         <GleichstandHinweis vorn={ergebnis.spitze} spieler={spieler} ohneBonus />
       ) : (
         <Schrift testID="richtig-getippt">
