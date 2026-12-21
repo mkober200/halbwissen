@@ -16,6 +16,7 @@ import { MerkDirDasRunde } from '@/games/merkDirDas/ui/MerkDirDasRunde';
 import { ReaktionRunde } from '@/games/reaktion/ui/ReaktionRunde';
 import { RuhigeHandRunde } from '@/games/ruhigeHand/ui/RuhigeHandRunde';
 import { SummenRunde } from '@/games/summen/ui/SummenRunde';
+import { TopZehnRunde } from '@/games/topZehn/ui/TopZehnRunde';
 import { UmrisseFlaggenRunde } from '@/games/umrisseFlaggen/ui/UmrisseFlaggenRunde';
 import { WundertueteRunde } from '@/games/wundertuete/ui/WundertueteRunde';
 import { ZeitstrahlRunde } from '@/games/zeitstrahl/ui/ZeitstrahlRunde';
@@ -24,6 +25,7 @@ import type { LobbyEintrag } from './LobbySpiel';
 import { EmojiWartet } from './spiele/EmojiWartet';
 import { ReaktionWartet } from './spiele/ReaktionWartet';
 import { SummenWartet } from './spiele/SummenWartet';
+import { TopZehnWartet } from './spiele/TopZehnWartet';
 import { UmrisseWartet } from './spiele/UmrisseWartet';
 
 const eintrag = (Runde: unknown, mehr: Omit<LobbyEintrag, 'Runde'> = {}): LobbyEintrag => ({
@@ -48,4 +50,5 @@ export const LOBBY_RUNDEN: Partial<Record<SpielId, LobbyEintrag>> = {
   ruhigeHand: eintrag(RuhigeHandRunde),
   emojiRaetsel: eintrag(EmojiRaetselRunde, { Wartet: EmojiWartet }),
   umrisseFlaggen: eintrag(UmrisseFlaggenRunde, { Wartet: UmrisseWartet }),
+  topZehn: eintrag(TopZehnRunde, { Wartet: TopZehnWartet }),
 };

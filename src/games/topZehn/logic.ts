@@ -5,11 +5,21 @@
  * abgelaufen: Er ist raus. Ist eine Eingabe nur fast richtig, entscheidet die Runde („Zählt das?“).
  * Ende, wenn alle raus sind oder alle 10 gefunden sind. Platz 1–3 +20, 4–6 +40, 7–8 +60,
  * 9–10 +80, höchstens 300 pro Spieler.
+ *
+ * Lobby (DECISIONS.md „Top-10-Liste in der Lobby“): Wer dran ist, tippt auf dem eigenen Handy,
+ * alle sehen die Liste live. Bei „Zählt das?“ stimmen die anderen mit Daumen ab: Mehrheit
+ * entscheidet, Gleichstand zählt als richtig (SPEC 6.4).
  */
-import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
+import {
+  ichZuerst,
+  type Minispiel,
+  nurEigene,
+  type Schritt,
+  type Schrittergebnis,
+} from '../../engine/minispiel';
 import { TOP_ZEHN } from '../../engine/scoring';
 import { levenshtein, normalisiere, toleranz } from '../../content/antwort';
-import { type ChipAenderung, erfolg, fehler, type SpielerId } from '../../engine/typen';
+import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
 import type { Liste } from './inhalt';
 
 /** Was zuletzt passiert ist, für die kurze Rückmeldung. */
@@ -25,6 +35,7 @@ export type Zug = {
 
 export type TopZehnZustand = {
   teilnehmer: SpielerId[];
+  modus: Modus;
   /** Geheim bis zum Fund bzw. zur Auflösung: die ganze Liste. */
   liste: Liste | null;
   /** Wer noch drin ist, in Zugreihenfolge; dran ist der Erste. */
@@ -34,6 +45,8 @@ export type TopZehnZustand = {
   schritt: 'nennen' | 'pruefen' | 'aufloesung' | 'fertig';
   /** Unsichere Eingabe, über die die Runde entscheidet. */
   pruefung: { spieler: SpielerId; eingabe: string; rang: number } | null;
+  /** Lobby, „Zählt das?“: die Daumen der anderen; null = Zeit um. Geheim, bis alle fertig sind. */
+  daumen: Record<SpielerId, boolean | null>;
   zuege: Zug[];
   ergebnis: { chips: ChipAenderung } | null;
 };
@@ -42,7 +55,9 @@ export type TopZehnAktion =
   | { typ: 'nennen'; spieler: SpielerId; text: string }
   | { typ: 'passen'; spieler: SpielerId }
   /** „Zählt das?“ bei einer unsicheren Eingabe. */
-  | { typ: 'urteil'; zaehlt: boolean };
+  | { typ: 'urteil'; zaehlt: boolean }
+  /** Lobby: der eigene Daumen bei „Zählt das?“. */
+  | { typ: 'daumen'; spieler: SpielerId; zaehlt: boolean };
 
 /** Chips für einen Platz (SPEC 6.4). */
 export function chipsFuerRang(rang: number): number {
@@ -89,7 +104,7 @@ function aufloesen(z: TopZehnZustand): Schrittergebnis<TopZehnZustand> {
     chips[id] = Math.min(TOP_ZEHN.max, (chips[id] ?? 0) + chipsFuerRang(Number(rang)));
   }
   return {
-    zustand: { ...z, schritt: 'aufloesung', pruefung: null, ergebnis: { chips } },
+    zustand: { ...z, schritt: 'aufloesung', pruefung: null, daumen: {}, ergebnis: { chips } },
     chips,
   };
 }
@@ -109,6 +124,7 @@ function nachZug(z: TopZehnZustand, zug: Zug): Schrittergebnis<TopZehnZustand> {
     zuege: [...z.zuege, zug],
     schritt: 'nennen',
     pruefung: null,
+    daumen: {},
   };
   const alle = Object.keys(gefunden).length >= (z.liste?.eintraege.length ?? 0);
   return reihe.length === 0 || alle ? aufloesen(neu) : { zustand: neu };
@@ -119,6 +135,27 @@ function werte(z: TopZehnZustand, spieler: SpielerId, eingabe: string, rang: num
   if (rang === null) return { spieler, eingabe, ausgang: 'falsch', rang: null };
   if (rang in z.gefunden) return { spieler, eingabe, ausgang: 'doppelt', rang };
   return { spieler, eingabe, ausgang: 'treffer', rang };
+}
+
+/** Lobby, „Zählt das?“: Wer seinen Daumen noch nicht abgegeben hat (alle außer dem Tipper). */
+function stimmtNoch(z: TopZehnZustand): SpielerId[] {
+  if (z.modus !== 'lobby' || z.schritt !== 'pruefen' || !z.pruefung) return [];
+  return z.teilnehmer.filter((id) => id !== z.pruefung?.spieler && !(id in z.daumen));
+}
+
+/** Lobby: Haben alle abgestimmt, entscheidet die Mehrheit; Gleichstand zählt als richtig. */
+function nachDaumen(z: TopZehnZustand): Schrittergebnis<TopZehnZustand> {
+  if (!z.pruefung || stimmtNoch(z).length > 0) return { zustand: z };
+  const stimmen = Object.values(z.daumen);
+  const ja = stimmen.filter((d) => d === true).length;
+  const nein = stimmen.filter((d) => d === false).length;
+  const { spieler, eingabe, rang } = z.pruefung;
+  return nachZug(
+    z,
+    ja >= nein
+      ? werte(z, spieler, eingabe, rang)
+      : { spieler, eingabe, ausgang: 'abgelehnt', rang: null },
+  );
 }
 
 /** Für alle sichtbar: gefundene Plätze, wer noch drin ist, die laufende Prüfung. */
@@ -135,6 +172,9 @@ export function ansicht(z: TopZehnZustand) {
       von: z.gefunden[p.rang] ?? null,
     })),
     reihe: z.reihe,
+    // Wer gerade etwas eingeben muss: der Spieler am Zug, in der Lobby bei „Zählt das?“ alle,
+    // die noch abstimmen.
+    offen: z.schritt === 'nennen' ? z.reihe.slice(0, 1) : stimmtNoch(z),
     // Bei der Prüfung sieht die Runde, welchen Platz die App vermutet.
     pruefung: z.pruefung
       ? {
@@ -154,7 +194,7 @@ export const topZehn: Minispiel<TopZehnZustand, TopZehnAktion, Liste> = {
   minSpieler: 3,
   langsam: false,
   einstieg: false,
-  geheimeSchluessel: ['liste'],
+  geheimeSchluessel: ['liste', 'daumen'],
 
   inhaltsbedarf: () => 1,
 
@@ -162,11 +202,13 @@ export const topZehn: Minispiel<TopZehnZustand, TopZehnAktion, Liste> = {
     const teilnehmer = kontext.spieler.map((s) => s.id);
     const z: TopZehnZustand = {
       teilnehmer,
+      modus: kontext.modus,
       liste: inhalte[0] ?? null,
       reihe: [...teilnehmer],
       gefunden: {},
       schritt: 'nennen',
       pruefung: null,
+      daumen: {},
       zuege: [],
       ergebnis: null,
     };
@@ -181,6 +223,15 @@ export const topZehn: Minispiel<TopZehnZustand, TopZehnAktion, Liste> = {
         offen: dran ? [dran] : [],
         geheim: false,
         timerMs: TOP_ZEHN.nennenMs,
+      };
+    }
+    if (z.schritt === 'pruefen' && z.modus === 'lobby') {
+      // Lobby: Die anderen stimmen einzeln ab, jeder auf dem eigenen Handy.
+      return {
+        name: `pruefen-${z.zuege.length}`,
+        offen: stimmtNoch(z),
+        geheim: true,
+        timerMs: TOP_ZEHN.pruefenMs,
       };
     }
     if (z.schritt === 'pruefen') {
@@ -204,13 +255,14 @@ export const topZehn: Minispiel<TopZehnZustand, TopZehnAktion, Liste> = {
         if (normalisiere(text) === '') return fehler('leer');
         const zuordnung = ordneZu(text, z.liste);
         if (zuordnung && !zuordnung.sicher && !(zuordnung.rang in z.gefunden)) {
-          return erfolg({
-            zustand: {
-              ...z,
-              schritt: 'pruefen',
-              pruefung: { spieler: aktion.spieler, eingabe: text, rang: zuordnung.rang },
-            },
-          });
+          const pruefen: TopZehnZustand = {
+            ...z,
+            schritt: 'pruefen',
+            pruefung: { spieler: aktion.spieler, eingabe: text, rang: zuordnung.rang },
+            daumen: {},
+          };
+          // Lobby: Ist niemand da, der abstimmen kann, zählt es.
+          return erfolg(z.modus === 'lobby' ? nachDaumen(pruefen) : { zustand: pruefen });
         }
         return erfolg(nachZug(z, werte(z, aktion.spieler, text, zuordnung?.rang ?? null)));
       }
@@ -220,7 +272,17 @@ export const topZehn: Minispiel<TopZehnZustand, TopZehnAktion, Liste> = {
         return erfolg(
           nachZug(z, { spieler: aktion.spieler, eingabe: null, ausgang: 'passen', rang: null }),
         );
+      case 'daumen': {
+        if (z.modus !== 'lobby' || z.schritt !== 'pruefen') return fehler('falscher-schritt');
+        if (!stimmtNoch(z).includes(aktion.spieler)) return fehler('nicht-offen');
+        if (typeof aktion.zaehlt !== 'boolean') return fehler('daumen-ungueltig');
+        return erfolg(
+          nachDaumen({ ...z, daumen: { ...z.daumen, [aktion.spieler]: aktion.zaehlt } }),
+        );
+      }
       case 'urteil': {
+        // In der Lobby stimmen die anderen ab, niemand entscheidet allein.
+        if (z.modus === 'lobby') return fehler('falscher-schritt');
         if (z.schritt !== 'pruefen' || !z.pruefung) return fehler('falscher-schritt');
         const { spieler, eingabe, rang } = z.pruefung;
         return erfolg(
@@ -233,6 +295,11 @@ export const topZehn: Minispiel<TopZehnZustand, TopZehnAktion, Liste> = {
         );
       }
       case 'zeitAbgelaufen': {
+        if (z.modus === 'lobby' && z.schritt === 'pruefen') {
+          // Lobby: Wer nicht abstimmt, enthält sich.
+          if (!stimmtNoch(z).includes(aktion.spieler)) return fehler('nicht-offen');
+          return erfolg(nachDaumen({ ...z, daumen: { ...z.daumen, [aktion.spieler]: null } }));
+        }
         if (z.schritt === 'pruefen' && z.pruefung) {
           // Keine Entscheidung: zählt wie Gleichstand als richtig (SPEC 6.4).
           const { spieler, eingabe, rang } = z.pruefung;
@@ -257,15 +324,18 @@ export const topZehn: Minispiel<TopZehnZustand, TopZehnAktion, Liste> = {
       ...z,
       teilnehmer,
       reihe: z.reihe.filter((id) => id !== spieler),
+      daumen: Object.fromEntries(Object.entries(z.daumen).filter(([id]) => id !== spieler)),
     };
     if (z.schritt === 'pruefen' && z.pruefung?.spieler === spieler) {
       neu.schritt = 'nennen';
       neu.pruefung = null;
+      neu.daumen = {};
     }
     if ((neu.schritt === 'nennen' || neu.schritt === 'pruefen') && neu.reihe.length === 0) {
       return aufloesen(neu);
     }
-    return { zustand: neu };
+    // Lobby: Hat nur noch sein Daumen gefehlt, ist die Abstimmung damit vorbei.
+    return neu.modus === 'lobby' && neu.schritt === 'pruefen' ? nachDaumen(neu) : { zustand: neu };
   },
 
   fertig: (z) => z.schritt === 'fertig',
@@ -282,7 +352,48 @@ export const topZehn: Minispiel<TopZehnZustand, TopZehnAktion, Liste> = {
 
   privat: () => ({}),
 
+  zug(z, spieler) {
+    if (z.schritt === 'nennen' && z.reihe[0] === spieler) {
+      return { name: `nennen-${z.zuege.length}`, timerMs: TOP_ZEHN.nennenMs };
+    }
+    if (stimmtNoch(z).includes(spieler)) {
+      return { name: `pruefen-${z.zuege.length}`, timerMs: TOP_ZEHN.pruefenMs };
+    }
+    return null;
+  },
+
+  /**
+   * Lobby: Die Liste bleibt beim Host. Die Handys bekommen nur die gefundenen Einträge (und bei
+   * „Zählt das?“ den, um den es geht); alles erst mit der Auflösung. Die Daumen der anderen
+   * sieht man nicht.
+   */
+  lokal(z, spieler) {
+    const vorbei = z.schritt === 'aufloesung' || z.schritt === 'fertig';
+    const sichtbar = (rang: number) =>
+      vorbei || rang in z.gefunden || (z.schritt === 'pruefen' && z.pruefung?.rang === rang);
+    return {
+      ...z,
+      teilnehmer: ichZuerst(z.teilnehmer, spieler),
+      liste: z.liste && {
+        ...z.liste,
+        eintraege: z.liste.eintraege.map((p) => ({
+          ...p,
+          antwort: sichtbar(p.rang) ? p.antwort : '',
+          aliase: [],
+        })),
+      },
+      daumen: nurEigene(z.daumen, spieler),
+    };
+  },
+
   zufallsAktion(z, _kontext, zufall) {
+    if (z.modus === 'lobby' && z.schritt === 'pruefen') {
+      const spieler = stimmtNoch(z)[0];
+      if (!spieler) return { typ: 'weiter' };
+      return zufall.zahl() < 0.2
+        ? { typ: 'zeitAbgelaufen', spieler }
+        : { typ: 'daumen', spieler, zaehlt: zufall.zahl() < 0.5 };
+    }
     if (z.schritt === 'pruefen') {
       return zufall.zahl() < 0.2
         ? { typ: 'zeitAbgelaufen', spieler: z.teilnehmer[0] ?? '' }
@@ -295,7 +406,10 @@ export const topZehn: Minispiel<TopZehnZustand, TopZehnAktion, Liste> = {
     if (wurf < 0.15) return { typ: 'passen', spieler };
     const eintraege = z.liste?.eintraege ?? [];
     const ziel = eintraege[zufall.ganz(Math.max(1, eintraege.length))];
-    if (!ziel || wurf < 0.3) return { typ: 'nennen', spieler, text: 'Quatsch' };
+    // Am eigenen Handy in der Lobby kennt niemand die Liste.
+    if (!ziel || ziel.antwort === '' || wurf < 0.3) {
+      return { typ: 'nennen', spieler, text: 'Quatsch' };
+    }
     // Manchmal mit Tippfehler, damit auch die Prüfung vorkommt.
     const text = wurf < 0.4 ? `${ziel.antwort}xx` : ziel.antwort;
     return { typ: 'nennen', spieler, text };

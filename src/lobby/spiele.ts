@@ -24,4 +24,5 @@ export const LOBBY_SPIELE: readonly SpielId[] = [
   'ruhigeHand',
   'emojiRaetsel',
   'umrisseFlaggen',
+  'topZehn',
 ];

@@ -1651,3 +1651,13 @@ Format pro Eintrag:
   - **Ehrungen:** In der Lobby zählt jede richtige Antwort für „Lexikon“.
   - **Spielkarte in der Lobby:** 1. Ein Umriss oder eine Flagge erscheint, dazu vier Antworten. 2. Tipp die richtige an. Du hast 10 Sekunden und nur einen Versuch. 3. Danach seht ihr die Lösung. 6 Bilder, es wird schwerer. Chips: +50 pro richtiger Antwort, dazu bis +50 für Tempo.
 - **Begründung:** Wunsch des Nutzers (20.12.2026): „Binde die neuen Spiele sofort alle ein.“ Die Form steht in SPEC 6.7 und in „Umrisse & Flaggen: Ablauf und Sonderfälle“. Weniger Bilder, weil die Lobby pro Spiel schneller gehen soll (Wunsch vom 21.12.2026) und ein Auftritt nicht mehr bringen soll als auf einem Handy.
+
+## 2026-12-21 · Top-10-Liste in der Lobby
+
+- **Betrifft:** SPEC 6.4 (Top-10-Liste), ergänzt „Top-10-Liste: Ablauf und Sonderfälle“, `src/games/topZehn/logic.ts`, `src/games/topZehn/ui/TopZehnRunde.tsx`, `src/lobby/ui/spiele/TopZehnWartet.tsx`
+- **Entscheidung:** In der Lobby läuft das Spiel wie in der SPEC: Wer dran ist, tippt auf dem eigenen Handy (15 Sekunden) oder passt. Alle anderen sehen die Liste live mit den gefundenen Plätzen und dem letzten Zug. Regeln und Chips sind dieselben wie auf einem Handy.
+  - **„Zählt das?“:** Ist eine Eingabe nur fast richtig, stimmen alle anderen auf dem eigenen Handy ab (Daumen: „Zählt“ oder „Zählt nicht“, 15 Sekunden). Die Mehrheit entscheidet, Gleichstand zählt als richtig. Wer nicht abstimmt, enthält sich; stimmt niemand ab, zählt es. Der Tipper stimmt nicht mit ab. Auf einem Handy entscheidet weiter die Runde zusammen.
+  - **Geheim:** Die Liste bleibt beim Host. Die Handys bekommen nur gefundene Einträge (und bei „Zählt das?“ den, um den es geht), alles erst mit der Auflösung. Die Daumen der anderen sieht man nicht.
+  - **Spielkarte in der Lobby:** Schritt 1 heißt dort „Die Liste wird angesagt. Alle sehen sie auf dem eigenen Handy.“
+  - **Probe-Lobby:** Die gespielten Mitspieler kennen die Liste nicht und fliegen deshalb beim ersten Versuch raus.
+- **Begründung:** Wunsch des Nutzers (20.12.2026): „Binde die neuen Spiele sofort alle ein.“ Die Form steht in SPEC 6.4 (Lobby: Der Spieler am Zug tippt auf seinem Handy, alle sehen die Liste live; bei unsicheren Antworten Daumen der anderen).

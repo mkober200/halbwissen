@@ -15,6 +15,7 @@ import {
   WeiterKnopf,
   Zeilen,
 } from '@/partie/ui/gemeinsam';
+import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
@@ -66,13 +67,23 @@ export function TopZehnRunde(props: Props) {
   return null;
 }
 
-/** Die zehn Plätze in zwei Spalten; gefundene mit Antwort und Finder, die anderen leer. */
 function Liste({ zustand: z, spieler, alle }: Props & { alle?: boolean }) {
+  return <Plaetze plaetze={ansicht(z).plaetze} spieler={spieler} alle={alle} />;
+}
+
+/** Die zehn Plätze in zwei Spalten; gefundene mit Antwort und Finder, die anderen leer. */
+export function Plaetze({
+  plaetze,
+  spieler,
+  alle,
+}: Pick<Props, 'spieler'> & {
+  plaetze: ReturnType<typeof ansicht>['plaetze'];
+  alle?: boolean;
+}) {
   const { t } = useTranslation();
   const { farben, modus } = useTheme();
   const kurz = useKurzerBildschirm();
-  const offen = ansicht(z);
-  const spalten = [offen.plaetze.slice(0, 5), offen.plaetze.slice(5, 10)];
+  const spalten = [plaetze.slice(0, 5), plaetze.slice(5, 10)];
   return (
     <View style={styles.liste} testID="tz-liste">
       {spalten.map((spalte, i) => (
@@ -142,7 +153,7 @@ function Titel({ zustand: z }: Props) {
 }
 
 /** Was beim letzten Zug passiert ist, z. B. „Mia: „Paris“ ist nicht dabei. Raus.“ */
-function LetzterZug({ zug, spieler }: { zug: Zug | undefined } & Pick<Props, 'spieler'>) {
+export function LetzterZug({ zug, spieler }: { zug: Zug | undefined } & Pick<Props, 'spieler'>) {
   const { t } = useTranslation();
   if (!zug) return null;
   const name = spielerMitId(spieler, zug.spieler).name;
@@ -165,6 +176,8 @@ function Nennen(props: Props & { wer: SpielerId }) {
   const { farben, modus } = useTheme();
   const faktor = useSchriftFaktor();
   const [text, setText] = useState('');
+  // Lobby: Das Feld ist sofort bereit, niemand muss erst das Handy übernehmen.
+  const lobby = useLobbyZug();
   const abgeben = () => {
     if (text.trim() === '') return;
     senden({ typ: 'nennen', spieler: wer, text });
@@ -184,6 +197,7 @@ function Nennen(props: Props & { wer: SpielerId }) {
         autoCorrect={false}
         autoCapitalize="sentences"
         returnKeyType="done"
+        autoFocus={lobby !== null}
         onSubmitEditing={abgeben}
         testID="tz-eingabe"
         style={[
@@ -225,6 +239,11 @@ function Pruefen(props: Props) {
   const offen = ansicht(z);
   const p = offen.pruefung;
   const schritt = topZehn.schritt(z);
+  // Lobby (SPEC 6.4): Jeder gibt auf dem eigenen Handy seinen Daumen ab.
+  const lobby = useLobbyZug();
+  const ich = lobby?.ich ?? null;
+  const urteil = (zaehlt: boolean) =>
+    senden(ich !== null ? { typ: 'daumen', spieler: ich, zaehlt } : { typ: 'urteil', zaehlt });
   if (!p) return null;
   return (
     <View style={styles.block} testID="tz-pruefen">
@@ -234,7 +253,17 @@ function Pruefen(props: Props) {
             <Schrift art="etikett">{t('topZehn.pruefenOben')}</Schrift>
             <Schrift art="ueberschrift">{t('topZehn.zaehltDas')}</Schrift>
           </View>
-          {schritt.timerMs !== null ? (
+          {lobby?.frist ? (
+            // Die Zeit läuft beim Host ab; die Uhr hier zeigt sie nur an.
+            <Timer
+              key={lobby.frist.name}
+              dauerMs={lobby.frist.dauerMs}
+              laeuft={lobby.frist.endet !== null}
+              groesse={56}
+              gefuellt
+              testID="tz-timer"
+            />
+          ) : !lobby && schritt.timerMs !== null ? (
             <Timer
               key={schritt.name}
               dauerMs={schritt.timerMs}
@@ -257,17 +286,19 @@ function Pruefen(props: Props) {
         })}
       </Schrift>
       <Schrift art="klein" gedaempft mittig>
-        {t('topZehn.pruefenHinweis')}
+        {t(lobby ? 'topZehn.lobbyPruefenHinweis' : 'topZehn.pruefenHinweis')}
       </Schrift>
       <Knopf
         titel={t('topZehn.zaehlt')}
-        onPress={() => senden({ typ: 'urteil', zaehlt: true })}
+        deaktiviert={pausiert}
+        onPress={() => urteil(true)}
         testID="tz-zaehlt"
       />
       <Knopf
         titel={t('topZehn.zaehltNicht')}
         art="zweit"
-        onPress={() => senden({ typ: 'urteil', zaehlt: false })}
+        deaktiviert={pausiert}
+        onPress={() => urteil(false)}
         testID="tz-zaehlt-nicht"
       />
     </View>

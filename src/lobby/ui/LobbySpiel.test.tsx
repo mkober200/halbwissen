@@ -17,6 +17,9 @@ import { LOBBY_VORLAUF_MS, reaktion } from '@/games/reaktion/logic';
 import { ReaktionRunde } from '@/games/reaktion/ui/ReaktionRunde';
 import { ruhigeHand } from '@/games/ruhigeHand/logic';
 import { RuhigeHandRunde } from '@/games/ruhigeHand/ui/RuhigeHandRunde';
+import type { Liste } from '@/games/topZehn/inhalt';
+import { ansicht as topZehnAnsicht, topZehn, type TopZehnZustand } from '@/games/topZehn/logic';
+import { TopZehnRunde } from '@/games/topZehn/ui/TopZehnRunde';
 import type { Bild } from '@/games/umrisseFlaggen/inhalt';
 import { umrisseFlaggen, type UmrisseFlaggenZustand } from '@/games/umrisseFlaggen/logic';
 import { UmrisseFlaggenRunde } from '@/games/umrisseFlaggen/ui/UmrisseFlaggenRunde';
@@ -26,6 +29,7 @@ import type { RundenProps } from '@/partie/ui/gemeinsam';
 import { LobbyZugKontext } from '@/partie/ui/LobbyZugKontext';
 
 import { EmojiWartet } from './spiele/EmojiWartet';
+import { TopZehnWartet } from './spiele/TopZehnWartet';
 import { UmrisseWartet } from './spiele/UmrisseWartet';
 
 const SPIELER: Spieler[] = ['a', 'b', 'c', 'd'].map((id) => ({
@@ -451,5 +455,82 @@ describe('Umrisse & Flaggen auf dem eigenen Handy', () => {
     expect(screen.getByText('+75')).toBeOnTheScreen();
     await fireEvent(screen.getByText('Nächstes Bild'), 'pressIn');
     expect(senden).toHaveBeenCalledWith({ typ: 'weiter' });
+  });
+});
+
+describe('Top-10-Liste auf dem eigenen Handy', () => {
+  const NAMEN = ['Berlin', 'Hamburg', 'München', 'Köln', 'Frankfurt'];
+  const LISTE: Liste = {
+    id: 'top-000001',
+    titel: 'Die 10 größten Städte Deutschlands',
+    stand: 2023,
+    eintraege: [...NAMEN, 'Düsseldorf', 'Stuttgart', 'Leipzig', 'Dortmund', 'Bremen'].map(
+      (antwort, i) => ({ rang: i + 1, antwort, aliase: [] }),
+    ),
+  };
+  const start = () => topZehn.start(START, [LISTE], new Zufall(1));
+  const tu = (z: TopZehnZustand, aktion: Parameters<typeof topZehn.reduce>[1]) => {
+    const neu = topZehn.reduce(z, aktion, KONTEXT);
+    if (!neu.ok) throw new Error(neu.grund);
+    return neu.wert.zustand;
+  };
+
+  it('lässt den Spieler am Zug auf seinem Handy tippen oder passen', async () => {
+    const z = tu(start(), { typ: 'nennen', spieler: 'a', text: 'Köln' });
+    const { senden } = await zeige(TopZehnRunde, topZehn.lokal!(z, 'b'), 'b');
+    expect(screen.getByText('Du bist dran')).toBeOnTheScreen();
+    expect(screen.queryByTestId('weitergabe')).toBeNull();
+    // Die Liste zeigt, was schon gefunden ist, und sonst nichts.
+    expect(screen.getByTestId('tz-platz-4')).toHaveTextContent(/Köln/);
+    expect(screen.queryByText('Berlin')).toBeNull();
+    await fireEvent.changeText(screen.getByTestId('tz-eingabe'), 'Hamburg');
+    await fireEvent(screen.getByTestId('tz-nennen'), 'pressIn');
+    expect(senden).toHaveBeenCalledWith({ typ: 'nennen', spieler: 'b', text: 'Hamburg' });
+    await fireEvent(screen.getByTestId('tz-passen'), 'pressIn');
+    expect(senden).toHaveBeenLastCalledWith({ typ: 'passen', spieler: 'b' });
+  });
+
+  it('zeigt allen anderen die Liste live und was zuletzt passiert ist', async () => {
+    let z = tu(start(), { typ: 'nennen', spieler: 'a', text: 'Köln' });
+    z = tu(z, { typ: 'nennen', spieler: 'b', text: 'Paris' });
+    await render(
+      <TopZehnWartet
+        ansicht={topZehnAnsicht(z)}
+        zustand={topZehn.lokal!(z, 'd')}
+        ich="d"
+        spieler={SPIELER}
+      />,
+    );
+    expect(screen.getByText('Die 10 größten Städte Deutschlands')).toBeOnTheScreen();
+    expect(screen.getByTestId('tz-platz-4')).toHaveTextContent(/Köln/);
+    expect(screen.getByTestId('tz-letzter')).toHaveTextContent(
+      'Spieler B: „Paris“ ist nicht dabei. Raus.',
+    );
+  });
+
+  it('lässt bei „Zählt das?“ jeden den eigenen Daumen abgeben', async () => {
+    const z = tu(start(), { typ: 'nennen', spieler: 'a', text: 'Duseldorff' });
+    expect(z.schritt).toBe('pruefen');
+    const { senden } = await zeige(TopZehnRunde, topZehn.lokal!(z, 'c'), 'c');
+    expect(screen.getByTestId('tz-eingegeben')).toHaveTextContent('„Duseldorff“');
+    expect(
+      screen.getByText('Stimm ab. Die Mehrheit entscheidet, bei Gleichstand zählt es.'),
+    ).toBeOnTheScreen();
+    await fireEvent(screen.getByTestId('tz-zaehlt-nicht'), 'pressIn');
+    expect(senden).toHaveBeenCalledWith({ typ: 'daumen', spieler: 'c', zaehlt: false });
+    await screen.unmount();
+
+    // Der Tipper wartet und sieht, worüber abgestimmt wird.
+    await render(
+      <TopZehnWartet
+        ansicht={topZehnAnsicht(z)}
+        zustand={topZehn.lokal!(z, 'a')}
+        ich="a"
+        spieler={SPIELER}
+      />,
+    );
+    expect(screen.getByTestId('topzehn-pruefung')).toHaveTextContent(
+      'Spieler A hat „Duseldorff“ getippt. Zählt das? Die anderen stimmen ab.',
+    );
   });
 });

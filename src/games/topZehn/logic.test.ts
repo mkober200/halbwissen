@@ -143,3 +143,138 @@ describe('Top-10-Liste (SPEC 6.4)', () => {
     expect(dran(z)).toBe(b);
   });
 });
+
+describe('Top-10-Liste in der Lobby (SPEC 6.4, DECISIONS.md „Top-10-Liste in der Lobby“)', () => {
+  const vier = spielerListe(4);
+  const kl = kontext(vier);
+  /** Fast „Düsseldorf“, aber zu weit weg, um sicher zu sein. */
+  const UNSICHER = 'Duseldorff';
+  const lobby = () => topZehn.start({ spieler: vier, modus: 'lobby' }, [liste], new Zufall(1));
+  const los = (z: TopZehnZustand, a: Aktion) => ok(topZehn.reduce(z, a, kl));
+  /** s1 tippt „Düsseldorff“-artig daneben, sodass die anderen abstimmen müssen. */
+  const unsicher = () => {
+    const z = los(lobby(), { typ: 'nennen', spieler: 's1', text: UNSICHER }).zustand;
+    expect(z.schritt).toBe('pruefen');
+    return z;
+  };
+
+  it('lässt nur den Spieler am Zug tippen, mit 15 Sekunden', () => {
+    const z = lobby();
+    expect(topZehn.schritt(z)).toMatchObject({ name: 'nennen-0', offen: ['s1'], timerMs: 15_000 });
+    expect(topZehn.zug?.(z, 's1')).toEqual({ name: 'nennen-0', timerMs: 15_000 });
+    expect(topZehn.zug?.(z, 's2')).toBeNull();
+    expect(ansicht(z).offen).toEqual(['s1']);
+    expect(topZehn.reduce(z, { typ: 'nennen', spieler: 's2', text: 'Berlin' }, kl)).toEqual({
+      ok: false,
+      grund: 'nicht-offen',
+    });
+  });
+
+  it('lässt bei „Zählt das?“ alle anderen mit Daumen abstimmen, nicht den Tipper', () => {
+    const z = unsicher();
+    expect(topZehn.schritt(z)).toEqual({
+      name: 'pruefen-0',
+      offen: ['s2', 's3', 's4'],
+      geheim: true,
+      timerMs: TOP_ZEHN.pruefenMs,
+    });
+    expect(topZehn.zug?.(z, 's1')).toBeNull();
+    expect(topZehn.zug?.(z, 's3')).toEqual({ name: 'pruefen-0', timerMs: TOP_ZEHN.pruefenMs });
+    const nein = (a: Aktion) => topZehn.reduce(z, a, kl);
+    expect(nein({ typ: 'daumen', spieler: 's1', zaehlt: true })).toEqual({
+      ok: false,
+      grund: 'nicht-offen',
+    });
+    // Allein entscheiden wie auf einem Handy geht in der Lobby nicht.
+    expect(nein({ typ: 'urteil', zaehlt: true })).toEqual({ ok: false, grund: 'falscher-schritt' });
+    const einer = los(z, { typ: 'daumen', spieler: 's2', zaehlt: true }).zustand;
+    expect(einer.schritt).toBe('pruefen');
+    expect(topZehn.reduce(einer, { typ: 'daumen', spieler: 's2', zaehlt: false }, kl)).toEqual({
+      ok: false,
+      grund: 'nicht-offen',
+    });
+  });
+
+  it.each([
+    ['Mehrheit dafür', [true, true, false], 'treffer'],
+    ['Mehrheit dagegen', [false, true, false], 'abgelehnt'],
+    ['Gleichstand zählt', [true, false, null], 'treffer'],
+    ['niemand stimmt ab: zählt', [null, null, null], 'treffer'],
+    ['eine Stimme dagegen', [null, false, null], 'abgelehnt'],
+  ] as const)('entscheidet nach Daumen: %s', (_name, stimmen, ausgang) => {
+    let z = unsicher();
+    ['s2', 's3', 's4'].forEach((id, i) => {
+      const d = stimmen[i]!;
+      z = los(
+        z,
+        d === null
+          ? { typ: 'zeitAbgelaufen', spieler: id }
+          : { typ: 'daumen', spieler: id, zaehlt: d },
+      ).zustand;
+    });
+    expect(z.schritt).toBe('nennen');
+    expect(z.zuege.at(-1)).toMatchObject({ spieler: 's1', ausgang });
+    expect(z.daumen).toEqual({});
+    // Treffer: bleibt drin und stellt sich hinten an. Abgelehnt: raus.
+    expect(z.reihe).toEqual(ausgang === 'treffer' ? ['s2', 's3', 's4', 's1'] : ['s2', 's3', 's4']);
+  });
+
+  it('beendet die Abstimmung, wenn der Letzte, der noch fehlt, die Partie verlässt', () => {
+    let z = unsicher();
+    z = los(z, { typ: 'daumen', spieler: 's2', zaehlt: false }).zustand;
+    z = los(z, { typ: 'daumen', spieler: 's3', zaehlt: false }).zustand;
+    const e = topZehn.spielerEntfernt(z, 's4', kl);
+    expect(e.zustand.schritt).toBe('nennen');
+    expect(e.zustand.zuege.at(-1)).toMatchObject({ ausgang: 'abgelehnt' });
+    // Geht der Tipper selbst, ist die Frage erledigt.
+    const ohneTipper = topZehn.spielerEntfernt(unsicher(), 's1', kl).zustand;
+    expect([ohneTipper.schritt, ohneTipper.pruefung, ohneTipper.reihe]).toEqual([
+      'nennen',
+      null,
+      ['s2', 's3', 's4'],
+    ]);
+  });
+
+  it('schickt den Handys nur gefundene Einträge, die ganze Liste erst mit der Auflösung', () => {
+    let z = lobby();
+    z = los(z, { typ: 'nennen', spieler: 's1', text: 'Köln' }).zustand;
+    const meins = topZehn.lokal!(z, 's3');
+    expect(meins.teilnehmer[0]).toBe('s3');
+    expect(meins.liste?.eintraege.map((p) => p.antwort)).toEqual([
+      '',
+      '',
+      '',
+      'Köln',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+    ]);
+    expect(meins.liste?.eintraege.every((p) => p.aliase.length === 0)).toBe(true);
+    expect(JSON.stringify([meins, ansicht(z)])).not.toMatch(/Berlin|Frankfurt|Bremen/);
+    expect(ansicht(meins).plaetze[3]).toMatchObject({ antwort: 'Köln', von: 's1' });
+
+    // Bei „Zählt das?“ sehen alle, was gemeint sein könnte, aber nicht die Daumen der anderen.
+    z = los(z, { typ: 'nennen', spieler: 's2', text: UNSICHER }).zustand;
+    expect(z.schritt).toBe('pruefen');
+    z = los(z, { typ: 'daumen', spieler: 's3', zaehlt: false }).zustand;
+    expect(ansicht(topZehn.lokal!(z, 's4')).pruefung?.vermutet).toBe(ansicht(z).pruefung?.vermutet);
+    expect(topZehn.lokal!(z, 's4').daumen).toEqual({});
+    expect(topZehn.lokal!(z, 's3').daumen).toEqual({ s3: false });
+    expect(JSON.stringify(ansicht(z))).not.toContain('daumen');
+
+    // Auflösung: alles.
+    let ende = z;
+    for (let i = 0; i < 40 && ende.schritt !== 'aufloesung'; i += 1) {
+      const wer = topZehn.schritt(ende).offen[0]!;
+      ende = los(ende, {
+        typ: ende.schritt === 'pruefen' ? 'zeitAbgelaufen' : 'passen',
+        spieler: wer,
+      }).zustand;
+    }
+    expect(ende.schritt).toBe('aufloesung');
+    expect(topZehn.lokal!(ende, null).liste?.eintraege.map((p) => p.antwort)).toEqual(namen);
+  });
+});

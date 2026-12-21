@@ -59,6 +59,15 @@ function andereLoesung(wofuer: string, eintrag: MitId, seed: number): MitId {
       return { ...e, titel: 'Ein anderes Lied' } as unknown as MitId;
     case 'emojiRaetsel':
       return { ...e, loesung: 'Ein anderes Rätsel' } as unknown as MitId;
+    case 'topZehn':
+      return {
+        ...e,
+        eintraege: (e.eintraege as { antwort: string }[]).map((p) => ({
+          ...p,
+          antwort: `${p.antwort} anders`,
+          aliase: [],
+        })),
+      } as unknown as MitId;
     default:
       return eintrag;
   }
@@ -215,6 +224,7 @@ const MIT_LOESUNG = (
     'zeitstrahl',
     'summen',
     'emojiRaetsel',
+    'topZehn',
   ] as SpielId[]
 ).filter((id) => MIT_LOKAL.includes(id));
 
