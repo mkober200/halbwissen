@@ -29,9 +29,7 @@ import { RUECKMELDUNG_MS } from '@/partie/ui/Rueckmeldung';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { Avatar } from '@/ui/Avatar';
-import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
-import { symbol } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
 import { Timer } from '@/ui/Timer';
 import {
@@ -280,8 +278,19 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
     );
   }
 
+  /** Ein gelegter Buchstabe geht durch erneutes Antippen wieder weg (Wunsch des Nutzers). */
+  const wegnehmen = (index: number) => {
+    if (ergebnis || aufloesen || pausiert || !gelegt.includes(index)) return;
+    haptik('tipp');
+    setGelegt((alt) => alt.filter((i) => i !== index));
+  };
+
   const tippen = (index: number) => {
-    if (ergebnis || aufloesen || pausiert || gelegt.includes(index)) return;
+    if (gelegt.includes(index)) {
+      wegnehmen(index);
+      return;
+    }
+    if (ergebnis || aufloesen || pausiert) return;
     haptik('tipp');
     const neu = [...gelegt, index];
     setGelegt(neu);
@@ -306,7 +315,6 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
     }
   };
 
-  const Zurueck = symbol.zurueck;
   const rahmen =
     ergebnis === 'richtig'
       ? plusFlaeche
@@ -348,11 +356,18 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
         testID="bs-wort"
       >
         {steine.map((_, i) => (
-          <View
+          <Taste
             key={i}
+            accessible={false}
+            disabled={gelegt[i] === undefined}
+            onPress={() => {
+              const stein = gelegt[i];
+              if (stein !== undefined) wegnehmen(stein);
+            }}
             onLayout={(e: LayoutChangeEvent) => {
               lage.current.felder[i] = e.nativeEvent.layout;
             }}
+            testID={`bs-feld-${i}`}
             style={[
               styles.feld,
               {
@@ -370,7 +385,7 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
                   ? steine[gelegt[i]!]
                   : ''}
             </Schrift>
-          </View>
+          </Taste>
         ))}
       </View>
       <Schrift
@@ -402,7 +417,7 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
               key={i}
               accessibilityRole="button"
               accessibilityLabel={b}
-              accessibilityState={{ disabled: benutzt }}
+              accessibilityState={{ selected: benutzt }}
               onPress={() => tippen(i)}
               onLayout={(e: LayoutChangeEvent) => {
                 lage.current.steine[i] = e.nativeEvent.layout;
@@ -468,14 +483,9 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
             );
           })
         : null}
-      <Knopf
-        titel={t('buchstabensalat.zurueck')}
-        art="zweit"
-        symbol={Zurueck}
-        deaktiviert={gelegt.length === 0 || ergebnis !== null || aufloesen}
-        onPress={() => setGelegt((alt) => alt.slice(0, -1))}
-        testID="bs-zurueck"
-      />
+      <Schrift art="klein" mittig testID="bs-hinweis">
+        {t('buchstabensalat.wegnehmen')}
+      </Schrift>
     </View>
   );
 }

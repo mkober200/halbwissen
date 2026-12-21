@@ -2381,3 +2381,16 @@ Format pro Eintrag:
   - Stürzt die Anzeige im Raum ab, erscheint statt eines leeren schwarzen oder weißen Bildschirms „Hier hakt etwas“ mit „Neu anzeigen“ und der Fehlermeldung in kleiner Schrift.
   - Ein-Handy-Modus bleibt unverändert.
 - **Begründung:** Meldung des Nutzers (21.12.2026): „wenn ich eine lobby erstellt habe und die joker gezogen worden sind kommt bei anderen black screen oder white screen und man kann die joker schon wählen bevor der host es freigibt“. Nachgestellt mit drei Browsern in der echten Lobby: Mitspieler konnten ziehen, die Spielkarte sehen und sogar ein Veto einsetzen, während der Host noch die Erklärung las. Ein Veto tauscht das Spiel und baut dabei bei allen den Rundenanfang neu auf. Den leeren Bildschirm konnten wir am Computer nicht nachstellen; der Absturz-Schutz zeigt künftig die Ursache.
+
+## 2026-12-21 · Buchstabensalat: Buchstaben durch erneutes Antippen wegnehmen
+
+- **Betrifft:** SPEC 6.22 (Buchstabensalat), Spielkarte, Erklärung zu Buchstabensalat
+- **Entscheidung:**
+  - Der Knopf „Zurück“ entfällt. Einen gelegten Buchstaben nimmt man weg, indem man seinen Stein noch einmal antippt oder sein Feld im gelegten Wort antippt. Die Buchstaben dahinter rücken nach vorn.
+  - Gilt am einen Handy und in der Lobby (gleiche Spielansicht). Unter den Steinen steht der Hinweis „Noch mal antippen nimmt einen Buchstaben wieder weg.“; Spielkarte, Bereit-Text und die Erklärung zum Anschauen sagen es ebenfalls.
+  - Ändert sich ein Spiel, wird seine Erklärung zum Anschauen (Text, Bilder, Stimme) immer mit angepasst.
+  - Spielkarte „Buchstabensalat“:
+    - Prinzip: Ordne die Buchstaben zum richtigen Wort.
+    - 1. Chips auf den setzen, der am schnellsten ist. 2. Gemischte Buchstaben in der richtigen Reihenfolge antippen. Noch mal antippen nimmt einen wieder weg. 3. 3 Wörter hintereinander (am einen Handy ab 6 Spielern 2), die Zeiten zählen zusammen.
+    - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg.
+- **Begründung:** Wunsch des Nutzers (21.12.2026): „dass man nicht mit dem Zurück-Button den Buchstaben entfernt, sondern durch erneutes Tippen“ und „passe dann immer die Erklärvideos an, falls sich was am Spiel ändert“.
