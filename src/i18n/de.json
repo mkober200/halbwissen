@@ -1484,6 +1484,7 @@
     "pruefenFrage": "Zählt „{{text}}“ bei {{thema}}?",
     "pruefenHinweis": "Die App kennt diese Antwort nicht. Entscheidet gemeinsam.",
     "pruefenLobby": "Der Host entscheidet. Ruft ihm zu!",
+    "pruefenHost": "Die App kennt diese Antwort nicht. Du entscheidest, hör auf die anderen.",
     "zaehlt": "Zählt",
     "nein": "Zählt nicht",
     "geschafft": "{{name}} hat es geschafft!",

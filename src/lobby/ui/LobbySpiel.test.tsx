@@ -1117,6 +1117,7 @@ describe('Ich trau mir das zu auf dem eigenen Handy (DECISIONS.md „Ich trau mi
     expect(gast.senden).not.toHaveBeenCalled();
     await screen.unmount();
     const host = await zeige(IchTrauRunde, fuerAlle, 'c', { istHost: true });
+    expect(screen.getByText(/Du entscheidest/)).toBeOnTheScreen();
     await fireEvent(screen.getByTestId('itm-zaehlt'), 'pressIn');
     expect(host.senden).toHaveBeenCalledWith({ typ: 'urteil', zaehlt: true });
   });

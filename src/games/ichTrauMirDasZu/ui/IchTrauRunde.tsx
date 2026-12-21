@@ -490,7 +490,13 @@ function Pruefen(props: Props) {
         </Schrift>
       </View>
       <Schrift art="klein" gedaempft mittig>
-        {t(darf ? 'ichTrauMirDasZu.pruefenHinweis' : 'ichTrauMirDasZu.pruefenLobby')}
+        {t(
+          !darf
+            ? 'ichTrauMirDasZu.pruefenLobby'
+            : lobby
+              ? 'ichTrauMirDasZu.pruefenHost'
+              : 'ichTrauMirDasZu.pruefenHinweis',
+        )}
       </Schrift>
       {darf ? (
         <View style={styles.knoepfe}>
