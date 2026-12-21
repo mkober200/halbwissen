@@ -195,3 +195,131 @@ describe('Exot (SPEC 6.5)', () => {
     expect(aufgabenAnzahl(10, 'lobby')).toBe(3);
   });
 });
+
+describe('Exot in der Lobby (DECISIONS „Exot in der Lobby“)', () => {
+  const lobby = (aufgaben: Aufgabe[] = [tier, band, tier]) =>
+    exot.start({ spieler: leute, modus: 'lobby' }, aufgaben, new Zufall(1));
+  const kl = kontext(leute);
+  const vl = (z: ExotZustand, a: Aktion) => exot.reduce(z, a, kl);
+  const schreibe = (z: ExotZustand, texte: (string | null)[]) => {
+    let r: { zustand: ExotZustand; chips?: Record<string, number> } = { zustand: z };
+    texte.forEach((text, i) => {
+      const spieler = ids[i]!;
+      r = ok(
+        vl(
+          r.zustand,
+          text === null ? { typ: 'zeitAbgelaufen', spieler } : { typ: 'schreiben', spieler, text },
+        ),
+      );
+    });
+    return r;
+  };
+
+  it('lässt alle gleichzeitig am eigenen Handy schreiben, jeder mit eigener Frist', () => {
+    const z = lobby();
+    for (const id of ids) {
+      expect(exot.zug?.(z, id)).toEqual({ name: 'schreiben-0', timerMs: EXOT.schreibenMs });
+    }
+    expect(ansicht(z).offen).toEqual(ids);
+    const nach = ok(vl(z, { typ: 'schreiben', spieler: 's3', text: 'Koala' })).zustand;
+    expect(exot.zug?.(nach, 's3')).toBeNull();
+    expect(ansicht(nach).offen).toEqual(['s1', 's2', 's4']);
+  });
+
+  it('stimmt bei „Zählt das?“ ab: Mehrheit entscheidet, der Autor stimmt nicht mit', () => {
+    const r = schreibe(lobby(), ['Kiwi', 'Koala', 'Kuh', 'Kamel']);
+    expect(r.zustand.schritt).toBe('pruefen');
+    expect(exot.zug?.(r.zustand, 's1')).toBeNull();
+    expect(exot.schritt(r.zustand).offen).toEqual(['s2', 's3', 's4']);
+    expect(exot.zug?.(r.zustand, 's2')).toEqual({ name: 'pruefen-0-3', timerMs: EXOT.pruefenMs });
+    // Der Autor und ein einzelnes „Urteil“ entscheiden nichts.
+    expect(vl(r.zustand, { typ: 'stimme', spieler: 's1', zaehlt: true }).ok).toBe(false);
+    expect(vl(r.zustand, { typ: 'urteil', zaehlt: true }).ok).toBe(false);
+    let z = ok(vl(r.zustand, { typ: 'stimme', spieler: 's2', zaehlt: false })).zustand;
+    expect(z.schritt).toBe('pruefen');
+    // Zweimal abstimmen geht nicht.
+    expect(vl(z, { typ: 'stimme', spieler: 's2', zaehlt: true }).ok).toBe(false);
+    z = ok(vl(z, { typ: 'stimme', spieler: 's3', zaehlt: false })).zustand;
+    const ende = ok(vl(z, { typ: 'stimme', spieler: 's4', zaehlt: true }));
+    expect(ende.zustand.schritt).toBe('aufdecken');
+    // Kiwi mit 1:2 abgelehnt; die drei aus der Liste sind einzigartig.
+    expect(ende.chips).toEqual({ s2: 100, s3: 100, s4: 100 });
+  });
+
+  it('zählt bei Gleichstand als richtig; wer die Zeit verstreichen lässt, enthält sich', () => {
+    const r = schreibe(lobby(), ['Kiwi', 'Koala', 'Koala', 'Koala']);
+    let z = ok(vl(r.zustand, { typ: 'stimme', spieler: 's2', zaehlt: true })).zustand;
+    z = ok(vl(z, { typ: 'stimme', spieler: 's3', zaehlt: false })).zustand;
+    const ende = ok(vl(z, { typ: 'zeitAbgelaufen', spieler: 's4' }));
+    expect(ende.zustand.schritt).toBe('aufdecken');
+    expect(ende.chips).toEqual({ s1: 100 });
+    // Niemand stimmt ab: zählt ebenfalls.
+    let leer = r.zustand;
+    for (const id of ['s2', 's3', 's4']) {
+      leer = ok(vl(leer, { typ: 'zeitAbgelaufen', spieler: id })).zustand;
+    }
+    expect(ansicht(leer).antwortGruppen.find((g) => g.anzeige === 'Kiwi')?.zaehlt).toBe(true);
+  });
+
+  it('fragt nacheinander nach jeder Antwort außerhalb der Liste, mit frischen Stimmen', () => {
+    const r = schreibe(lobby(), ['Kiwi', 'Kolkrabe', 'Koala', 'Kuh']);
+    let z = r.zustand;
+    for (const id of ['s2', 's3', 's4']) {
+      z = ok(vl(z, { typ: 'stimme', spieler: id, zaehlt: false })).zustand;
+    }
+    expect(z.schritt).toBe('pruefen');
+    expect(ansicht(z).pruefung?.anzeige).toBe('Kolkrabe');
+    expect(z.stimmen).toEqual({});
+    expect(exot.schritt(z).offen).toEqual(['s1', 's3', 's4']);
+  });
+
+  it('zählt eine Antwort ohne Abstimmung, wenn alle sie geschrieben haben', () => {
+    const r = schreibe(lobby(), ['Kiwi', 'Kiwi', 'Kiwi', 'Kiwi']);
+    expect(r.zustand.schritt).toBe('aufdecken');
+    expect(r.chips).toEqual({});
+    expect(ansicht(r.zustand).antwortGruppen[0]).toMatchObject({ zaehlt: true, quelle: 'neu' });
+  });
+
+  it('entscheidet neu, wenn der letzte fehlende Abstimmer geht', () => {
+    const r = schreibe(lobby(), ['Kiwi', 'Koala', 'Kuh', 'Kamel']);
+    let z = ok(vl(r.zustand, { typ: 'stimme', spieler: 's2', zaehlt: true })).zustand;
+    z = ok(vl(z, { typ: 'stimme', spieler: 's3', zaehlt: true })).zustand;
+    const ende = exot.spielerEntfernt(z, 's4', kl);
+    expect(ende.zustand.schritt).toBe('aufdecken');
+    expect(ende.chips).toEqual({ s1: 100, s2: 100, s3: 100 });
+  });
+
+  it('schickt dem Handy weder die Antwortliste noch fremde Eingaben oder Stimmen', () => {
+    let z = ok(vl(lobby(), { typ: 'schreiben', spieler: 's1', text: 'Kiwi' })).zustand;
+    const mitten = JSON.stringify(exot.lokal?.(z, 's2'));
+    expect(mitten).not.toContain('Kiwi');
+    expect(mitten).not.toContain('Katze');
+    expect(mitten).not.toContain('Beatles');
+    expect(JSON.stringify(exot.lokal?.(z, 's1'))).toContain('Kiwi');
+    for (const id of ['s2', 's3', 's4']) {
+      z = ok(vl(z, { typ: 'schreiben', spieler: id, text: 'Koala' })).zustand;
+    }
+    z = ok(vl(z, { typ: 'stimme', spieler: 's2', zaehlt: false })).zustand;
+    // Bei der Abstimmung sieht jeder nur die eigene Stimme.
+    expect((exot.lokal?.(z, 's3') as ExotZustand).stimmen).toEqual({});
+    expect((exot.lokal?.(z, 's2') as ExotZustand).stimmen).toEqual({ s2: false });
+    const offen = JSON.stringify(exot.oeffentlich(z));
+    for (const schluessel of exot.geheimeSchluessel) expect(offen).not.toContain(`"${schluessel}"`);
+  });
+
+  it('zeigt beim Aufdecken nur die Beispiele, die niemand hatte', () => {
+    let z = lobby();
+    z = ok(vl(z, { typ: 'schreiben', spieler: 's1', text: 'Koala' })).zustand;
+    z = ok(vl(z, { typ: 'schreiben', spieler: 's2', text: 'Kuh' })).zustand;
+    z = ok(vl(z, { typ: 'zeitAbgelaufen', spieler: 's3' })).zustand;
+    z = ok(vl(z, { typ: 'schreiben', spieler: 's4', text: 'Kamel' })).zustand;
+    expect(z.schritt).toBe('aufdecken');
+    const meins = exot.lokal?.(z, 's3') as ExotZustand;
+    expect(ansicht(meins).beispiele).toEqual(ansicht(z).beispiele);
+    expect(ansicht(meins).beispiele.length).toBeGreaterThan(0);
+    expect(JSON.stringify(meins)).not.toContain('Katze');
+    // Spätere Aufgaben verlassen den Host nicht.
+    expect(JSON.stringify(meins)).not.toContain('Beatles');
+    expect(meins.aufgaben).toHaveLength(3);
+  });
+});

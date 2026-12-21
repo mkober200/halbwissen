@@ -14,6 +14,7 @@ import {
   WeiterKnopf,
   Zeilen,
 } from '@/partie/ui/gemeinsam';
+import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
@@ -28,7 +29,8 @@ type Props = RundenProps<ExotZustand, ExotAktion>;
 /**
  * Exot (SPEC 6.5, DECISIONS.md „Exot: Ablauf und Sonderfälle“): Das Handy geht verdeckt reihum,
  * jeder schreibt eine Antwort. Danach prüft die Runde, was nicht in der Liste steht, und alle
- * Antworten werden aufgedeckt.
+ * Antworten werden aufgedeckt. In der Lobby (DECISIONS.md „Exot in der Lobby“) schreibt jeder
+ * am eigenen Handy, und bei „Zählt das?“ stimmt jeder für sich ab.
  */
 export function ExotRunde(props: Props) {
   const { zustand: z, spieler, pausiert, senden } = props;
@@ -60,7 +62,7 @@ export function ExotRunde(props: Props) {
 }
 
 /** Thema und Buchstabe, groß. */
-function Aufgabe({ zustand: z }: Props) {
+export function Aufgabe({ zustand: z }: Pick<Props, 'zustand'>) {
   const { t } = useTranslation();
   const offen = ansicht(z);
   return (
@@ -93,6 +95,7 @@ function Schreiben(props: Props & { wer: SpielerId }) {
   const { farben, modus } = useTheme();
   const faktor = useSchriftFaktor();
   const [text, setText] = useState('');
+  const lobby = useLobbyZug();
   const buchstabe = ansicht(z).buchstabe ?? '';
   const abgeben = () => {
     if (text.trim() === '') return;
@@ -113,6 +116,8 @@ function Schreiben(props: Props & { wer: SpielerId }) {
         accessibilityLabel={t('exot.eingabe', { buchstabe })}
         autoCorrect={false}
         autoCapitalize="sentences"
+        // In der Lobby ist man sofort dran: Die Tastatur geht gleich auf.
+        autoFocus={lobby !== null}
         returnKeyType="done"
         onSubmitEditing={abgeben}
         testID="ex-eingabe"
@@ -152,13 +157,17 @@ function namen(gruppe: Gruppe, spieler: Props['spieler']): string {
   return gruppe.spieler.map((id) => spielerMitId(spieler, id).name).join(', ');
 }
 
-/** Nicht in der Liste: Die Runde entscheidet laut, einer tippt. */
+/** Nicht in der Liste: Die Runde entscheidet laut, einer tippt. In der Lobby stimmt jeder ab. */
 function Pruefen(props: Props) {
   const { zustand: z, spieler, pausiert, senden } = props;
   const { t } = useTranslation();
   const offen = ansicht(z);
   const p = offen.pruefung;
   const schritt = exot.schritt(z);
+  const lobby = useLobbyZug();
+  const ich = lobby?.ich ?? null;
+  const urteil = (zaehlt: boolean) =>
+    senden(ich !== null ? { typ: 'stimme', spieler: ich, zaehlt } : { typ: 'urteil', zaehlt });
   if (!p) return null;
   return (
     <View style={styles.block} testID="ex-pruefen">
@@ -170,7 +179,17 @@ function Pruefen(props: Props) {
             </Schrift>
             <Schrift art="ueberschrift">{t('exot.zaehltDas')}</Schrift>
           </View>
-          {schritt.timerMs !== null ? (
+          {lobby?.frist ? (
+            // Die Zeit läuft beim Host ab; die Uhr hier zeigt sie nur an.
+            <Timer
+              key={lobby.frist.name}
+              dauerMs={lobby.frist.dauerMs}
+              laeuft={lobby.frist.endet !== null}
+              groesse={56}
+              gefuellt
+              testID="ex-timer"
+            />
+          ) : !lobby && schritt.timerMs !== null ? (
             <Timer
               key={schritt.name}
               dauerMs={schritt.timerMs}
@@ -188,17 +207,19 @@ function Pruefen(props: Props) {
       </Schrift>
       <Schrift mittig>{t('exot.nichtInListe', { namen: namen(p, spieler) })}</Schrift>
       <Schrift art="klein" gedaempft mittig>
-        {t('exot.pruefenHinweis')}
+        {t(lobby ? 'exot.lobbyPruefenHinweis' : 'exot.pruefenHinweis')}
       </Schrift>
       <Knopf
         titel={t('exot.zaehlt')}
-        onPress={() => senden({ typ: 'urteil', zaehlt: true })}
+        deaktiviert={pausiert}
+        onPress={() => urteil(true)}
         testID="ex-zaehlt"
       />
       <Knopf
         titel={t('exot.zaehltNicht')}
         art="zweit"
-        onPress={() => senden({ typ: 'urteil', zaehlt: false })}
+        deaktiviert={pausiert}
+        onPress={() => urteil(false)}
         testID="ex-zaehlt-nicht"
       />
     </View>

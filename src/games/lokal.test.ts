@@ -68,6 +68,14 @@ function andereLoesung(wofuer: string, eintrag: MitId, seed: number): MitId {
           aliase: [],
         })),
       } as unknown as MitId;
+    case 'exot':
+      return {
+        ...e,
+        antworten: (e.antworten as { antwort: string }[]).map((a) => ({
+          antwort: `${a.antwort} anders`,
+          aliase: [],
+        })),
+      } as unknown as MitId;
     default:
       return eintrag;
   }
@@ -225,6 +233,7 @@ const MIT_LOESUNG = (
     'summen',
     'emojiRaetsel',
     'topZehn',
+    'exot',
   ] as SpielId[]
 ).filter((id) => MIT_LOKAL.includes(id));
 

@@ -13,6 +13,9 @@ import { ChipturmRunde } from '@/games/chipturm/ui/ChipturmRunde';
 import type { EmojiRaetsel } from '@/games/emojiRaetsel/inhalt';
 import { emojiRaetsel, type EmojiRaetselZustand } from '@/games/emojiRaetsel/logic';
 import { EmojiRaetselRunde } from '@/games/emojiRaetsel/ui/EmojiRaetselRunde';
+import type { Aufgabe } from '@/games/exot/inhalt';
+import { ansicht as exotAnsicht, exot, type ExotZustand } from '@/games/exot/logic';
+import { ExotRunde } from '@/games/exot/ui/ExotRunde';
 import { LOBBY_VORLAUF_MS, reaktion } from '@/games/reaktion/logic';
 import { ReaktionRunde } from '@/games/reaktion/ui/ReaktionRunde';
 import { ruhigeHand } from '@/games/ruhigeHand/logic';
@@ -29,6 +32,7 @@ import type { RundenProps } from '@/partie/ui/gemeinsam';
 import { LobbyZugKontext } from '@/partie/ui/LobbyZugKontext';
 
 import { EmojiWartet } from './spiele/EmojiWartet';
+import { ExotWartet } from './spiele/ExotWartet';
 import { TopZehnWartet } from './spiele/TopZehnWartet';
 import { UmrisseWartet } from './spiele/UmrisseWartet';
 
@@ -532,5 +536,103 @@ describe('Top-10-Liste auf dem eigenen Handy', () => {
     expect(screen.getByTestId('topzehn-pruefung')).toHaveTextContent(
       'Spieler A hat „Duseldorff“ getippt. Zählt das? Die anderen stimmen ab.',
     );
+  });
+});
+
+describe('Exot auf dem eigenen Handy', () => {
+  const TIERE = ['Katze', 'Kuh', 'Koala', 'Krokodil', 'Kamel', 'Kakadu', 'Kranich', 'Kröte'];
+  const AUFGABE: Aufgabe = {
+    id: 'ex-000001',
+    thema: 'Tier',
+    buchstabe: 'K',
+    antworten: TIERE.map((antwort) => ({ antwort, aliase: [] })),
+  };
+  const start = () => exot.start(START, [AUFGABE, AUFGABE], new Zufall(1));
+  const tu = (z: ExotZustand, aktion: Parameters<typeof exot.reduce>[1]) => {
+    const neu = exot.reduce(z, aktion, KONTEXT);
+    if (!neu.ok) throw new Error(neu.grund);
+    return neu.wert.zustand;
+  };
+
+  it('lässt jeden gleich auf dem eigenen Handy schreiben, ohne Weitergabe', async () => {
+    const z = tu(start(), { typ: 'schreiben', spieler: 'a', text: 'Koala' });
+    const { senden } = await zeige(ExotRunde, exot.lokal!(z, 'c'), 'c');
+    expect(screen.getByText('Du bist dran')).toBeOnTheScreen();
+    expect(screen.queryByTestId('weitergabe')).toBeNull();
+    expect(screen.getByTestId('ex-thema')).toHaveTextContent('Tier');
+    expect(screen.getByTestId('ex-buchstabe')).toHaveTextContent('K');
+    expect(screen.queryByText(/Koala/)).toBeNull();
+    await fireEvent.changeText(screen.getByTestId('ex-eingabe'), 'Kuh');
+    await fireEvent(screen.getByTestId('ex-abgeben'), 'pressIn');
+    expect(senden).toHaveBeenCalledWith({ typ: 'schreiben', spieler: 'c', text: 'Kuh' });
+    await fireEvent(screen.getByTestId('ex-nichts'), 'pressIn');
+    expect(senden).toHaveBeenLastCalledWith({ typ: 'zeitAbgelaufen', spieler: 'c' });
+  });
+
+  it('zeigt beim Warten Thema, Buchstabe und die eigene Antwort, aber keine fremde', async () => {
+    let z = tu(start(), { typ: 'schreiben', spieler: 'a', text: 'Koala' });
+    z = tu(z, { typ: 'schreiben', spieler: 'b', text: 'Kuh' });
+    await render(
+      <ExotWartet
+        ansicht={exotAnsicht(z)}
+        zustand={exot.lokal!(z, 'b')}
+        ich="b"
+        spieler={SPIELER}
+      />,
+    );
+    expect(screen.getByTestId('exot-eigenes')).toHaveTextContent('Deine Antwort: Kuh');
+    expect(screen.queryByText(/Koala/)).toBeNull();
+  });
+
+  it('lässt bei „Zählt das?“ jeden für sich abstimmen; der Autor wartet', async () => {
+    let z = start();
+    for (const [id, text] of [
+      ['a', 'Kiwi'],
+      ['b', 'Koala'],
+      ['c', 'Kuh'],
+      ['d', 'Kamel'],
+    ] as const) {
+      z = tu(z, { typ: 'schreiben', spieler: id, text });
+    }
+    expect(z.schritt).toBe('pruefen');
+    const { senden } = await zeige(ExotRunde, exot.lokal!(z, 'c'), 'c');
+    expect(screen.getByTestId('ex-eingegeben')).toHaveTextContent('„Kiwi“');
+    expect(
+      screen.getByText('Stimm ab. Die Mehrheit entscheidet, bei Gleichstand zählt es.'),
+    ).toBeOnTheScreen();
+    await fireEvent(screen.getByTestId('ex-zaehlt-nicht'), 'pressIn');
+    expect(senden).toHaveBeenCalledWith({ typ: 'stimme', spieler: 'c', zaehlt: false });
+    await fireEvent(screen.getByTestId('ex-zaehlt'), 'pressIn');
+    expect(senden).toHaveBeenLastCalledWith({ typ: 'stimme', spieler: 'c', zaehlt: true });
+    await render(
+      <ExotWartet
+        ansicht={exotAnsicht(z)}
+        zustand={exot.lokal!(z, 'a')}
+        ich="a"
+        spieler={SPIELER}
+      />,
+    );
+    expect(screen.getByTestId('exot-pruefung')).toHaveTextContent(
+      '„Kiwi“ von Spieler A steht nicht in unserer Liste. Zählt das? Die anderen stimmen ab.',
+    );
+  });
+
+  it('zeigt beim Aufdecken allen dasselbe, mit Beispielen aus der Liste', async () => {
+    let z = start();
+    for (const [id, text] of [
+      ['a', 'Katze'],
+      ['b', 'Koala'],
+      ['c', 'Koala'],
+      ['d', 'Kamel'],
+    ] as const) {
+      z = tu(z, { typ: 'schreiben', spieler: id, text });
+    }
+    expect(z.schritt).toBe('aufdecken');
+    await zeige(ExotRunde, exot.lokal!(z, 'b'), 'b', { istHost: true });
+    await act(async () => {
+      jest.advanceTimersByTime(3_000);
+    });
+    expect(screen.getAllByText('„Koala“ – hatten mehrere', { exact: false })).toHaveLength(2);
+    expect(screen.getByTestId('ex-beispiele')).toHaveTextContent(/Kröte/);
   });
 });

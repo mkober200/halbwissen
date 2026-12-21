@@ -1714,3 +1714,15 @@ Format pro Eintrag:
     - 1. Thema und Anfangsbuchstabe erscheinen, z. B. „Tier mit K“. 2. Schreib geheim eine Antwort (20 Sekunden). Das Handy geht verdeckt reihum. 3. Alle Antworten werden aufgedeckt. Was nicht in der Liste steht, entscheidet ihr zusammen.
     - Chips: Richtig und einzigartig +100. Doppelte oder falsche Antworten 0.
 - **Begründung:** Wunsch des Nutzers, die fehlenden Spiele zu bauen. Die SPEC legt Ablauf und Chips fest; offen waren die Prüfrunde am einen Handy, wie Tippfehler und der Anfangsbuchstabe zählen und die Länge bei vielen Spielern.
+
+## 2026-12-21 · Exot in der Lobby
+
+- **Betrifft:** SPEC 6.5 „Exot“, ergänzt „Exot: Ablauf und Sonderfälle“ und „Lobby: alle Spiele auf dem eigenen Handy“
+- **Entscheidung:** Exot wird auch in der Lobby ausgelost (damit 20 Spiele).
+  - **Schreiben:** Alle schreiben gleichzeitig am eigenen Handy, jeder hat 20 s. Die Tastatur geht sofort auf. Wer fertig ist, sieht Thema, Buchstabe und die eigene Antwort und wer noch schreibt. Es bleiben 3 Aufgaben.
+  - **„Zählt das?“ (SPEC 6.5 Schritt 4):** Steht eine Antwort nicht in der Liste, stimmen die anderen auf ihrem Handy mit „Zählt“ oder „Zählt nicht“ ab (15 s). Wer die Antwort geschrieben hat, stimmt nicht mit und sieht, dass abgestimmt wird. Die Mehrheit entscheidet, bei Gleichstand zählt die Antwort. Wer die Zeit verstreichen lässt, enthält sich. Haben alle dieselbe Antwort geschrieben, zählt sie ohne Abstimmung (Chips gibt es dafür ohnehin nicht).
+  - **Geheim:** Die Antwortlisten bleiben beim Host. Fremde Antworten sieht man erst nach dem Schreiben, fremde Stimmen gar nicht. Beim Aufdecken schickt der Host nur die bis zu 6 Beispiele mit, die niemand hatte.
+  - **Chips:** unverändert, richtig und einzigartig +100 pro Aufgabe.
+  - Spielkarte in der Lobby: 2. „Schreib geheim eine Antwort auf deinem Handy (20 Sekunden).“ 3. „Alle Antworten werden aufgedeckt. Was nicht in der Liste steht: Die anderen stimmen ab.“
+  - Dazu: Die Spielkarte von Emoji-Rätsel in der Lobby ist kürzer gefasst, weil der Chips-Kasten sonst abgeschnitten war.
+- **Begründung:** Wunsch des Nutzers („binde die neuen Spiele sofort alle ein“). Die Abstimmung ohne den Autor steht so in der SPEC; sie läuft wie der Daumen bei der Top-10-Liste.

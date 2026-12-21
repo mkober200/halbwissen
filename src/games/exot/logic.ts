@@ -4,9 +4,13 @@
  * Antworten aus der Liste zählen sofort, falscher Anfangsbuchstabe zählt nicht. Steht eine
  * Antwort nicht in der Liste, entscheidet die Runde („Zählt das?“, ohne Entscheidung zählt sie).
  * Gleiche Antworten werden zusammengefasst. Richtig und von niemand anderem genannt: +100.
+ *
+ * Lobby (DECISIONS.md „Exot in der Lobby“): Alle schreiben gleichzeitig am eigenen Handy. Bei
+ * „Zählt das?“ stimmen die anderen ab (Mehrheit, Gleichstand zählt, wer sie geschrieben hat,
+ * stimmt nicht mit). Die Antwortlisten bleiben beim Host.
  */
 import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
-import { offeneSpieler } from '../../engine/minispiel';
+import { bisHier, ichZuerst, nurEigene, offeneSpieler } from '../../engine/minispiel';
 import { EXOT } from '../../engine/scoring';
 import { levenshtein, normalisiere, toleranz } from '../../content/antwort';
 import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
@@ -26,6 +30,7 @@ export type Gruppe = {
 };
 
 export type ExotZustand = {
+  modus: Modus;
   teilnehmer: SpielerId[];
   /** Geheim: alle Aufgaben samt Antwortlisten. */
   aufgaben: Aufgabe[];
@@ -34,6 +39,11 @@ export type ExotZustand = {
   /** Geheim bis zum Aufdecken: Eingaben dieser Aufgabe (null = nichts geschrieben). */
   eingaben: Record<SpielerId, string | null>;
   gruppen: Gruppe[];
+  /**
+   * Lobby, „Zählt das?“: Stimmen zur Antwort, über die gerade entschieden wird (null = Zeit
+   * abgelaufen, enthält sich). Geheim, bis alle abgestimmt haben.
+   */
+  stimmen: Record<SpielerId, boolean | null>;
   /** Chips pro Aufgabe, für die Anzeige. */
   verlauf: ChipAenderung[];
 };
@@ -41,7 +51,9 @@ export type ExotZustand = {
 export type ExotAktion =
   | { typ: 'schreiben'; spieler: SpielerId; text: string }
   /** „Zählt das?“ für die erste noch offene Antwort, die nicht in der Liste steht. */
-  | { typ: 'urteil'; zaehlt: boolean };
+  | { typ: 'urteil'; zaehlt: boolean }
+  /** Lobby: die eigene Stimme bei „Zählt das?“. */
+  | { typ: 'stimme'; spieler: SpielerId; zaehlt: boolean };
 
 /** Aufgaben pro Auftritt. */
 export function aufgabenAnzahl(spielerzahl: number, modus: Modus): number {
@@ -144,14 +156,37 @@ function offenePruefung(z: ExotZustand): Gruppe | null {
   return z.gruppen.find((g) => g.zaehlt === null) ?? null;
 }
 
+/** Lobby, „Zählt das?“: Wer noch abstimmen muss (alle außer denen, die es geschrieben haben). */
+function stimmtNoch(z: ExotZustand): SpielerId[] {
+  const p = z.modus === 'lobby' && z.schritt === 'pruefen' ? offenePruefung(z) : null;
+  if (!p) return [];
+  return z.teilnehmer.filter((id) => !p.spieler.includes(id) && !(id in z.stimmen));
+}
+
 /** Aufdecken oder erst prüfen; beim Aufdecken gibt es die Chips. */
-function weiterNachEingabe(z: ExotZustand): Schrittergebnis<ExotZustand> {
-  if (offenePruefung(z)) return { zustand: { ...z, schritt: 'pruefen' } };
+function weiterNachEingabe(roh: ExotZustand): Schrittergebnis<ExotZustand> {
+  let z: ExotZustand = { ...roh, stimmen: {} };
+  while (offenePruefung(z)) {
+    z = { ...z, schritt: 'pruefen' };
+    // Lobby: Kann niemand abstimmen (alle haben dasselbe geschrieben), zählt die Antwort.
+    if (z.modus !== 'lobby' || stimmtNoch(z).length > 0) return { zustand: z };
+    z = { ...z, gruppen: mitUrteil(z.gruppen, true) };
+  }
   const chips = chipsFuer(z.gruppen);
   return {
     zustand: { ...z, schritt: 'aufdecken', verlauf: [...z.verlauf, chips] },
     chips,
   };
+}
+
+/** Die erste noch offene Antwort bekommt ihr Urteil. */
+function mitUrteil(gruppen: readonly Gruppe[], zaehlt: boolean): Gruppe[] {
+  let erledigt = false;
+  return gruppen.map((g) => {
+    if (erledigt || g.zaehlt !== null) return g;
+    erledigt = true;
+    return { ...g, zaehlt };
+  });
 }
 
 /** Alle haben geschrieben: zusammenfassen. */
@@ -162,13 +197,16 @@ function auswerten(z: ExotZustand): Schrittergebnis<ExotZustand> {
 }
 
 function entscheide(z: ExotZustand, zaehlt: boolean): Schrittergebnis<ExotZustand> {
-  let erledigt = false;
-  const gruppen = z.gruppen.map((g) => {
-    if (erledigt || g.zaehlt !== null) return g;
-    erledigt = true;
-    return { ...g, zaehlt };
-  });
-  return weiterNachEingabe({ ...z, gruppen });
+  return weiterNachEingabe({ ...z, gruppen: mitUrteil(z.gruppen, zaehlt) });
+}
+
+/** Lobby: Haben alle abgestimmt, entscheidet die Mehrheit; Gleichstand zählt als richtig. */
+function nachStimme(z: ExotZustand): Schrittergebnis<ExotZustand> {
+  if (stimmtNoch(z).length > 0) return { zustand: z };
+  const stimmen = Object.values(z.stimmen);
+  const ja = stimmen.filter((s) => s === true).length;
+  const nein = stimmen.filter((s) => s === false).length;
+  return entscheide(z, ja >= nein);
 }
 
 /** Für alle sichtbar. Die Antwortliste und fremde Eingaben bleiben bis zum Aufdecken geheim. */
@@ -182,6 +220,9 @@ export function ansicht(z: ExotZustand) {
     thema: aufgabe?.thema ?? null,
     buchstabe: aufgabe?.buchstabe ?? null,
     geschrieben: Object.keys(z.eingaben),
+    // Wer gerade etwas eingeben muss: beim Schreiben alle, die noch nicht fertig sind, in der
+    // Lobby bei „Zählt das?“ alle, die noch abstimmen.
+    offen: z.schritt === 'schreiben' ? offeneSpieler(z.teilnehmer, z.eingaben) : stimmtNoch(z),
     // Erst nach dem Schreiben: die zusammengefassten Antworten.
     antwortGruppen: z.schritt === 'schreiben' ? [] : z.gruppen,
     pruefung,
@@ -199,7 +240,7 @@ export function ansicht(z: ExotZustand) {
 
 function naechsteAufgabe(z: ExotZustand): ExotZustand {
   if (z.index + 1 >= z.aufgaben.length) return { ...z, schritt: 'fertig' };
-  return { ...z, index: z.index + 1, schritt: 'schreiben', eingaben: {}, gruppen: [] };
+  return { ...z, index: z.index + 1, schritt: 'schreiben', eingaben: {}, gruppen: [], stimmen: {} };
 }
 
 export const exot: Minispiel<ExotZustand, ExotAktion, Aufgabe> = {
@@ -208,18 +249,20 @@ export const exot: Minispiel<ExotZustand, ExotAktion, Aufgabe> = {
   minSpieler: 3,
   langsam: true,
   einstieg: false,
-  geheimeSchluessel: ['aufgaben', 'eingaben'],
+  geheimeSchluessel: ['aufgaben', 'eingaben', 'stimmen'],
 
   inhaltsbedarf: aufgabenAnzahl,
 
   start(kontext, inhalte) {
     const z: ExotZustand = {
+      modus: kontext.modus,
       teilnehmer: kontext.spieler.map((s) => s.id),
       aufgaben: [...inhalte],
       index: 0,
       schritt: 'schreiben',
       eingaben: {},
       gruppen: [],
+      stimmen: {},
       verlauf: [],
     };
     return z.aufgaben.length > 0 ? z : { ...z, schritt: 'fertig' };
@@ -235,11 +278,11 @@ export const exot: Minispiel<ExotZustand, ExotAktion, Aufgabe> = {
       };
     }
     if (z.schritt === 'pruefen') {
-      // Die ganze Runde entscheidet gemeinsam.
+      // Am einen Handy entscheidet die ganze Runde gemeinsam, in der Lobby stimmt jeder ab.
       const nr = z.gruppen.findIndex((g) => g.zaehlt === null);
       return {
         name: `pruefen-${z.index}-${nr}`,
-        offen: [],
+        offen: stimmtNoch(z),
         geheim: false,
         timerMs: EXOT.pruefenMs,
       };
@@ -264,9 +307,22 @@ export const exot: Minispiel<ExotZustand, ExotAktion, Aufgabe> = {
         );
       }
       case 'urteil':
-        if (z.schritt !== 'pruefen') return fehler('falscher-schritt');
+        // In der Lobby entscheidet die Abstimmung, nicht ein einzelnes Handy.
+        if (z.schritt !== 'pruefen' || z.modus === 'lobby') return fehler('falscher-schritt');
         return erfolg(entscheide(z, aktion.zaehlt));
+      case 'stimme':
+        if (z.modus !== 'lobby' || z.schritt !== 'pruefen') return fehler('falscher-schritt');
+        if (!stimmtNoch(z).includes(aktion.spieler)) return fehler('nicht-offen');
+        if (typeof aktion.zaehlt !== 'boolean') return fehler('stimme-ungueltig');
+        return erfolg(
+          nachStimme({ ...z, stimmen: { ...z.stimmen, [aktion.spieler]: aktion.zaehlt } }),
+        );
       case 'zeitAbgelaufen': {
+        if (z.modus === 'lobby' && z.schritt === 'pruefen') {
+          // Wer nicht rechtzeitig abstimmt, enthält sich.
+          if (!stimmtNoch(z).includes(aktion.spieler)) return fehler('nicht-offen');
+          return erfolg(nachStimme({ ...z, stimmen: { ...z.stimmen, [aktion.spieler]: null } }));
+        }
         // Prüfung ohne Entscheidung: zählt wie Gleichstand als richtig (SPEC 6.5 Schritt 4).
         if (z.schritt === 'pruefen') return erfolg(entscheide(z, true));
         if (z.schritt !== 'schreiben') return fehler('falscher-schritt');
@@ -292,16 +348,25 @@ export const exot: Minispiel<ExotZustand, ExotAktion, Aufgabe> = {
     const teilnehmer = z.teilnehmer.filter((id) => id !== spieler);
     const eingaben = { ...z.eingaben };
     delete eingaben[spieler];
-    const neu: ExotZustand = { ...z, teilnehmer, eingaben };
+    const stimmen = { ...z.stimmen };
+    delete stimmen[spieler];
+    const neu: ExotZustand = { ...z, teilnehmer, eingaben, stimmen };
     if (z.schritt === 'schreiben') {
       return offeneSpieler(teilnehmer, eingaben).length === 0 ? auswerten(neu) : { zustand: neu };
     }
     if (z.schritt === 'pruefen') {
       // Seine Antworten fallen weg; Gruppen ohne Spieler verschwinden.
+      const vorher = offenePruefung(z);
       const gruppen = z.gruppen
         .map((g) => ({ ...g, spieler: g.spieler.filter((id) => id !== spieler) }))
         .filter((g) => g.spieler.length > 0);
-      return weiterNachEingabe({ ...neu, gruppen });
+      const mit: ExotZustand = { ...neu, gruppen };
+      const jetzt = offenePruefung(mit);
+      // Lobby: Geht es weiter um dieselbe Antwort, bleiben die Stimmen der anderen stehen.
+      if (z.modus === 'lobby' && vorher && jetzt && jetzt.anzeige === vorher.anzeige) {
+        return nachStimme(mit);
+      }
+      return weiterNachEingabe(mit);
     }
     return { zustand: neu };
   },
@@ -325,7 +390,45 @@ export const exot: Minispiel<ExotZustand, ExotAktion, Aufgabe> = {
     return z.schritt === 'schreiben' && spieler in z.eingaben ? { meine: z.eingaben[spieler] } : {};
   },
 
+  zug(z, spieler) {
+    if (z.schritt === 'schreiben' && z.teilnehmer.includes(spieler) && !(spieler in z.eingaben)) {
+      return { name: `schreiben-${z.index}`, timerMs: EXOT.schreibenMs };
+    }
+    if (stimmtNoch(z).includes(spieler)) {
+      const nr = z.gruppen.findIndex((g) => g.zaehlt === null);
+      return { name: `pruefen-${z.index}-${nr}`, timerMs: EXOT.pruefenMs };
+    }
+    return null;
+  },
+
+  /**
+   * Lobby: Die Antwortlisten bleiben beim Host. Die Handys bekommen Thema und Buchstabe, die
+   * eigene Eingabe und die eigene Stimme; beim Aufdecken dazu die Beispiele, die niemand hatte.
+   */
+  lokal(z, spieler) {
+    const aufgabe = aktuelle(z);
+    const beispiele = ansicht(z).beispiele.map((antwort) => ({ antwort, aliase: [] }));
+    return {
+      ...z,
+      teilnehmer: ichZuerst(z.teilnehmer, spieler),
+      aufgaben: bisHier(
+        z.aufgaben.map((a) => ({ ...a, antworten: [] })),
+        z.index,
+        aufgabe ? { ...aufgabe, antworten: beispiele } : undefined,
+      ),
+      eingaben: nurEigene(z.eingaben, spieler),
+      stimmen: nurEigene(z.stimmen, spieler),
+    };
+  },
+
   zufallsAktion(z, _kontext, zufall) {
+    if (z.modus === 'lobby' && z.schritt === 'pruefen') {
+      const spieler = stimmtNoch(z)[0];
+      if (!spieler) return { typ: 'weiter' };
+      return zufall.zahl() < 0.2
+        ? { typ: 'zeitAbgelaufen', spieler }
+        : { typ: 'stimme', spieler, zaehlt: zufall.zahl() < 0.5 };
+    }
     if (z.schritt === 'pruefen') {
       return zufall.zahl() < 0.2
         ? { typ: 'zeitAbgelaufen', spieler: z.teilnehmer[0] ?? '' }
@@ -339,6 +442,11 @@ export const exot: Minispiel<ExotZustand, ExotAktion, Aufgabe> = {
     if (wurf < 0.1) return { typ: 'zeitAbgelaufen', spieler };
     if (!aufgabe || wurf < 0.2) return { typ: 'schreiben', spieler, text: 'Quatsch' };
     if (wurf < 0.3) return { typ: 'schreiben', spieler, text: `${aufgabe.buchstabe}uxtabel` };
+    if (aufgabe.antworten.length === 0) {
+      // Probe-Lobby: Das Handy kennt die Liste nicht und rät etwas mit dem Buchstaben.
+      const ende = ['ella', 'olino', 'ander', 'imbo'][zufall.ganz(4)] ?? 'ella';
+      return { typ: 'schreiben', spieler, text: `${aufgabe.buchstabe}${ende}` };
+    }
     const ziel = aufgabe.antworten[zufall.ganz(Math.min(5, aufgabe.antworten.length))];
     return { typ: 'schreiben', spieler, text: ziel?.antwort ?? 'Quatsch' };
   },

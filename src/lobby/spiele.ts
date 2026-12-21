@@ -25,4 +25,5 @@ export const LOBBY_SPIELE: readonly SpielId[] = [
   'emojiRaetsel',
   'umrisseFlaggen',
   'topZehn',
+  'exot',
 ];
