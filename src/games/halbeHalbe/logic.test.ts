@@ -2,6 +2,7 @@ import type { BasisAktion } from '../../engine/minispiel';
 import { postenAbweichung } from '../../engine/posten';
 import { kontext, ok, spielerListe } from '../../engine/testhilfen';
 import type { Modus } from '../../engine/typen';
+import { HALBE_HALBE } from '../../engine/scoring';
 import { Zufall } from '../../engine/zufall';
 import {
   ansicht,
@@ -56,6 +57,15 @@ describe('Halbe-halbe: Gruppen', () => {
       expect(r2!.flat().sort()).toEqual(ids);
       const paare = (g: string[][]) => g.map((x) => [...x].sort().join());
       expect(paare(r1!).filter((p) => paare(r2!).includes(p))).toEqual([]);
+    }
+  });
+
+  it('bei drei Runden spielt jeder in jeder Runde mit', () => {
+    for (let seed = 1; seed <= 20; seed += 1) {
+      const ids = ['a', 'b', 'c', 'd', 'e'];
+      const runden = loseGruppen(ids, 3, new Zufall(seed));
+      expect(runden).toHaveLength(3);
+      for (const r of runden) expect(r.flat().sort()).toEqual(ids);
     }
   });
 });
@@ -115,12 +125,27 @@ describe('Halbe-halbe: Ablauf', () => {
     expect(tu(z, { typ: 'zeitAbgelaufen', spieler: id }).zustand.forderungen[id]).toBe(0);
   });
 
-  it('zwei Runden, dann fertig', () => {
-    let z = allesFordern(tu(neu(), { typ: 'verhandelt' }).zustand).zustand;
-    z = tu(z, { typ: 'weiter' }).zustand;
-    expect(z).toMatchObject({ runde: 1, schritt: 'verhandeln', forderungen: {} });
-    z = allesFordern(tu(z, { typ: 'verhandelt' }).zustand).zustand;
-    expect(spiel.fertig(tu(z, { typ: 'weiter' }).zustand)).toBe(true);
+  it('drei Runden, dann fertig', () => {
+    expect(HALBE_HALBE.runden).toBe(3);
+    let z = neu();
+    expect(ansicht(z).anzahl).toBe(3);
+    for (let runde = 0; runde < 3; runde += 1) {
+      expect(z).toMatchObject({ runde, schritt: 'verhandeln', forderungen: {} });
+      z = allesFordern(tu(z, { typ: 'verhandelt' }).zustand).zustand;
+      z = tu(z, { typ: 'weiter' }).zustand;
+    }
+    expect(spiel.fertig(z)).toBe(true);
+  });
+
+  it('wer dreimal fair teilt, bekommt genau 300', () => {
+    let z = neu();
+    let summe = 0;
+    for (let runde = 0; runde < 3; runde += 1) {
+      const r = allesFordern(tu(z, { typ: 'verhandelt' }).zustand, {});
+      summe += r.chips?.s1 ?? 0;
+      z = tu(r.zustand, { typ: 'weiter' }).zustand;
+    }
+    expect(summe).toBe(300);
   });
 
   it('höchstens 300 pro Auftritt', () => {

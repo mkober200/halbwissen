@@ -415,8 +415,8 @@ export const ICH_TRAU = {
 export const HALBE_HALBE = {
   /** Topf pro Kopf: Paar 200, Dreiergruppe 300 (Wunsch des Nutzers, vorher 60). */
   proKopf: 100,
-  /** Runden pro Auftritt, jedes Mal neue Gruppen. */
-  runden: 2,
+  /** Runden pro Auftritt, jedes Mal neue Gruppen (Wunsch des Nutzers 21.12., vorher 2). */
+  runden: 3,
   /** Laut verhandeln. */
   verhandelnMs: 45_000,
   /** Geheim fordern. */
@@ -429,8 +429,8 @@ export const HALBE_HALBE = {
 
 /** Der Topf (DECISIONS.md „Der Topf: Ablauf und Sonderfälle“). */
 export const DER_TOPF = {
-  /** Runden pro Auftritt. */
-  runden: 3,
+  /** Runden pro Auftritt (Wunsch des Nutzers 21.12., vorher 3). */
+  runden: 1,
   /** Der Topf wird so oft vervielfacht, dann gleich verteilt. */
   faktor: 2,
   /** Einzahlen per Regler wie beim Wetten: 0 bis 300 in Zehnerschritten, vorgewählt 50. */

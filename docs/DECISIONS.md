@@ -2211,3 +2211,20 @@ Format pro Eintrag:
     - 1. Frage lesen. 2. Stimm geheim für jemanden und setz Chips darauf, dass er die meisten Stimmen bekommt. 3. Wer die meisten Stimmen hat, wird aufgedeckt. Wer für wen gestimmt hat, bleibt geheim.
     - Chips: Auf den mit den meisten Stimmen getippt +50, bei Gleichstand nicht. Wetten: richtig doppelt, falsch weg. Haben alle gleich viele Stimmen, bekommt jeder seinen Einsatz zurück.
 - **Begründung:** Wunsch des Nutzers am 21.12.2026: „falls jeder gleich viele Stimmen hat, bekommt jeder sein Einsatz zurück“.
+
+## 2026-12-21 · Der Topf eine Runde, Halbe-halbe drei Runden
+
+- **Betrifft:** „Der Topf: Ablauf und Sonderfälle“, „Halbe-halbe: Ablauf und Sonderfälle“, „Halbe-halbe: 100 Chips pro Kopf“, „Der Topf in der Lobby“, „Halbe-halbe in der Lobby“
+- **Entscheidung:**
+  - **Der Topf** hat nur noch 1 Runde statt 3. Alles andere bleibt: Regler 0 bis 300 in Zehnerschritten, Topf ×2, gleich an alle verteilt, Anteil auf die nächste Zehnerzahl aufgerundet, keine Höchstgrenze von 300. Nach dem Einzahlen zeigt die App die Summe, den verdoppelten Topf und den Anteil pro Kopf, danach wer wie viel gegeben hat, und bucht die Chips. Oben steht „Eine Runde“ statt „Runde 1 von 1“.
+  - **Halbe-halbe** hat 3 Runden statt 2, jede möglichst mit neuen Partnern. Weiter 100 Chips pro Kopf im Topf, höchstens 300 Chips pro Spieler und Auftritt. Wer dreimal fair teilt, bekommt genau 300.
+  - Gilt am einen Handy und in der Lobby. Die Zeitschätzung für Der Topf in der Lobby rechnet fürs Einzahlen jetzt 20 statt 12 Sekunden (eine Runde mit 30 Sekunden Uhr).
+  - Spielkarte „Der Topf“:
+    - Prinzip: Gebt in den Topf, und er verdoppelt sich für alle.
+    - 1. Jeder zahlt verdeckt 0 bis 300 Chips in einen gemeinsamen Topf. 2. Der Topf wird verdoppelt und gleich an alle verteilt, auch an die, die nichts gegeben haben. Ihr seht nur die Summe. 3. Nur eine Runde. Erst danach zeigt die App, wer wie viel gegeben hat.
+    - Chips: Dein Anteil am Topf minus das, was du gegeben hast. Geht der Anteil nicht auf, wird er auf die nächste Zehnerzahl aufgerundet.
+  - Spielkarte „Halbe-halbe“:
+    - Prinzip: Teilt fair oder geht leer aus.
+    - 1. Die App teilt euch in Paare, bei ungerader Zahl gibt es eine Dreiergruppe. Jede Gruppe hat einen Topf: 100 Chips pro Kopf. 2. Alle verhandeln 45 Sekunden laut. Dann fordert jeder verdeckt, wie viel er aus dem Topf will. 3. Passt alles in den Topf, bekommt jeder seine Forderung. Sonst bekommt die ganze Gruppe nichts. Drei Runden mit neuen Gruppen.
+    - Chips: Die eigene Forderung, wenn die Gruppe zusammen nicht mehr als den Topf fordert. Sonst nichts. Höchstens 300 pro Spiel.
+- **Begründung:** Wunsch des Nutzers am 21.12.2026 („mache bei der topf immer nur eine runde und bei halbe halbe 3 runden“), weil bei beiden alle dieselbe Chance haben. Vorschlag „Topf sonst unverändert“ hat er mit „ja ist gut so“ bestätigt. Pro Spieler bringt Der Topf so höchstens 300, wenn alle alles geben; wer nichts gibt, während alle anderen alles geben, bekommt bei 5 Spielern bis zu 480 (bei 12 Spielern bis zu 550), wer allein alles gibt, verliert bei 5 Spielern bis zu 180.

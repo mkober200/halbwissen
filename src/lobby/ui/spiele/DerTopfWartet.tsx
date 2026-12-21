@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { DER_TOPF } from '@/engine/scoring';
 import type { ansicht as topfAnsicht, DerTopfZustand } from '@/games/derTopf/logic';
+import { rundenText } from '@/games/derTopf/ui/DerTopfRunde';
 import { BandBlock } from '@/partie/ui/gemeinsam';
 import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { Schrift } from '@/ui/Schrift';
@@ -28,9 +29,7 @@ export function DerTopfWartet({ ansicht, zustand, ich }: WartetProps) {
       <BandBlock luft>
         <View style={styles.kopf}>
           <View style={styles.flex}>
-            <Schrift art="etikett">
-              {t('derTopf.oben', { nummer: a.runde, anzahl: a.anzahl })}
-            </Schrift>
+            <Schrift art="etikett">{rundenText(t, a)}</Schrift>
             <Schrift art="ueberschrift">{t('derTopf.warten')}</Schrift>
           </View>
           <Timer

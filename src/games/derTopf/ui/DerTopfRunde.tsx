@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -83,7 +84,7 @@ function Einzahlen(props: Props & { wer: SpielerId }) {
   return (
     <View style={styles.block}>
       <Schrift art="etikett" gedaempft>
-        {t('derTopf.oben', { nummer: offen.runde, anzahl: offen.anzahl })}
+        {rundenText(t, offen)}
       </Schrift>
       <Schrift art="ueberschrift">{t('derTopf.wieViel')}</Schrift>
       <Schrift art="klein" gedaempft>
@@ -108,6 +109,13 @@ function Einzahlen(props: Props & { wer: SpielerId }) {
   );
 }
 
+/** „Runde 1 von 3“, bei nur einer Runde (seit 21.12.) schlicht „Eine Runde“. */
+export function rundenText(t: TFunction, a: { runde: number; anzahl: number }): string {
+  return a.anzahl > 1
+    ? t('derTopf.oben', { nummer: a.runde, anzahl: a.anzahl })
+    : t('derTopf.eineRunde');
+}
+
 /** Lobby: Wer schon gegeben hat, wartet auf die anderen. */
 function Warten({ zustand: z }: Props) {
   const { t } = useTranslation();
@@ -115,9 +123,7 @@ function Warten({ zustand: z }: Props) {
   return (
     <View style={styles.block}>
       <BandBlock luft>
-        <Schrift art="etikett">
-          {t('derTopf.oben', { nummer: offen.runde, anzahl: offen.anzahl })}
-        </Schrift>
+        <Schrift art="etikett">{rundenText(t, offen)}</Schrift>
         <Schrift art="ueberschrift">{t('derTopf.warten')}</Schrift>
       </BandBlock>
       <Schrift art="klein" gedaempft mittig>
@@ -165,7 +171,7 @@ function Topf({ zustand: z, senden }: Props) {
   return (
     <View style={styles.block} testID="topf-runde">
       <ErgebnisKopf
-        oben={t('derTopf.oben', { nummer: offen.runde, anzahl: offen.anzahl })}
+        oben={rundenText(t, offen)}
         wert={t('derTopf.jederBekommt', { betrag: formatiereZahl(r.anteil) })}
         klein
         testID="topf-summe"

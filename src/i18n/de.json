@@ -437,7 +437,7 @@
       "prinzip": "Teilt fair oder geht leer aus.",
       "schritt1": "Die App teilt euch in Paare, bei ungerader Zahl gibt es eine Dreiergruppe. Jede Gruppe hat einen Topf: 100 Chips pro Kopf.",
       "schritt2": "Alle verhandeln 45 Sekunden laut. Dann fordert jeder verdeckt, wie viel er aus dem Topf will.",
-      "schritt3": "Passt alles in den Topf, bekommt jeder seine Forderung. Sonst bekommt die ganze Gruppe nichts. Zwei Runden mit neuen Gruppen.",
+      "schritt3": "Passt alles in den Topf, bekommt jeder seine Forderung. Sonst bekommt die ganze Gruppe nichts. Drei Runden mit neuen Gruppen.",
       "chips": "Die eigene Forderung, wenn die Gruppe zusammen nicht mehr als den Topf fordert. Sonst nichts. Höchstens 300 pro Spiel.",
       "lobby": {
         "schritt2": "Alle verhandeln 45 Sekunden laut. Dann fordert jeder auf seinem Handy, wie viel er aus dem Topf will."
@@ -448,8 +448,8 @@
       "prinzip": "Gebt in den Topf, und er verdoppelt sich für alle.",
       "schritt1": "Jeder zahlt verdeckt 0 bis 300 Chips in einen gemeinsamen Topf.",
       "schritt2": "Der Topf wird verdoppelt und gleich an alle verteilt, auch an die, die nichts gegeben haben. Ihr seht nur die Summe.",
-      "schritt3": "Drei Runden. Erst am Ende zeigt die App, wer wie viel gegeben hat.",
-      "chips": "Dein Anteil aus allen drei Töpfen minus das, was du gegeben hast. Geht der Anteil nicht auf, wird er auf die nächste Zehnerzahl aufgerundet.",
+      "schritt3": "Nur eine Runde. Erst danach zeigt die App, wer wie viel gegeben hat.",
+      "chips": "Dein Anteil am Topf minus das, was du gegeben hast. Geht der Anteil nicht auf, wird er auf die nächste Zehnerzahl aufgerundet.",
       "lobby": {
         "schritt1": "Jeder zahlt auf seinem Handy verdeckt 0 bis 300 Chips in einen gemeinsamen Topf."
       }
@@ -1576,7 +1576,8 @@
     "jederBekommt": "Jeder bekommt {{betrag}}",
     "reden": "Wer hat wenig gegeben? Redet kurz drüber. Wer wie viel gab, zeigt die App erst am Ende.",
     "gleichAufloesung": "Gleich zeigt die App, wer wie viel gegeben hat.",
-    "zusammen": "Drei Runden zusammen",
+    "zusammen": "Alle zusammen",
+    "eineRunde": "Eine Runde",
     "zeile": "gab {{betraege}}"
   }
 }

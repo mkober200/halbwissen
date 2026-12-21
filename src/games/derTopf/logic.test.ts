@@ -2,6 +2,7 @@ import type { BasisAktion } from '../../engine/minispiel';
 import { postenAbweichung } from '../../engine/posten';
 import { kontext, ok, spielerListe } from '../../engine/testhilfen';
 import type { Modus } from '../../engine/typen';
+import { DER_TOPF } from '../../engine/scoring';
 import { Zufall } from '../../engine/zufall';
 import {
   anteil,
@@ -26,11 +27,11 @@ const runde = (z: DerTopfZustand, betraege: Record<string, number> = {}, k = k4)
   }
   return r.zustand;
 };
-/** Drei Runden mit denselben Beträgen bis zur Auflösung. */
-const dreiRunden = (betraege: Record<string, number>, n = 4) => {
+/** Alle Runden (seit 21.12. nur eine) mit denselben Beträgen bis zur Auflösung. */
+const alleRunden = (betraege: Record<string, number>, n = 4) => {
   let z = neu(n);
   let chips: Record<string, number> | undefined;
-  for (let r = 0; r < 3; r += 1) {
+  for (let r = 0; r < DER_TOPF.runden; r += 1) {
     z = runde(z, betraege);
     const w = tu(z, { typ: 'weiter' });
     z = w.zustand;
@@ -75,16 +76,21 @@ describe('Der Topf: Ablauf', () => {
     expect(JSON.stringify(a)).not.toContain('einzahlungen');
   });
 
-  it('drei Runden, dann Chips: Anteil minus Gegebenes', () => {
-    // Pro Runde: 300 + 0 + 100 + 100 = 500, verdoppelt 1.000, je 250.
-    const { z, chips } = dreiRunden({ s1: 300, s2: 0, s3: 100, s4: 100 });
+  it('spielt genau eine Runde', () => {
+    expect(DER_TOPF.runden).toBe(1);
+    expect(ansicht(neu()).anzahl).toBe(1);
+  });
+
+  it('eine Runde, dann Chips: Anteil minus Gegebenes', () => {
+    // 300 + 0 + 100 + 100 = 500, verdoppelt 1.000, je 250.
+    const { z, chips } = alleRunden({ s1: 300, s2: 0, s3: 100, s4: 100 });
     expect(z.schritt).toBe('aufloesung');
-    expect(chips).toEqual({ s1: -150, s2: 750, s3: 450, s4: 450 });
+    expect(chips).toEqual({ s1: -50, s2: 250, s3: 150, s4: 150 });
     expect(postenAbweichung(chips, spiel.posten!(z))).toBeNull();
-    expect(spiel.posten!(z)!.s2).toEqual([{ art: 'anteil', betrag: 750 }]);
+    expect(spiel.posten!(z)!.s2).toEqual([{ art: 'anteil', betrag: 250 }]);
     expect(spiel.posten!(z)!.s1).toEqual([
-      { art: 'anteil', betrag: 750 },
-      { art: 'eingezahlt', betrag: -900 },
+      { art: 'anteil', betrag: 250 },
+      { art: 'eingezahlt', betrag: -300 },
     ]);
     // Erst jetzt sieht man, wer was gab.
     expect(ansicht(z).beitraege[0]).toEqual({ s1: 300, s2: 0, s3: 100, s4: 100 });
@@ -92,13 +98,13 @@ describe('Der Topf: Ablauf', () => {
   });
 
   it('gibt keiner etwas, gibt es nichts', () => {
-    const { chips } = dreiRunden({ s1: 0, s2: 0, s3: 0, s4: 0 });
+    const { chips } = alleRunden({ s1: 0, s2: 0, s3: 0, s4: 0 });
     expect(chips).toEqual({});
   });
 
   it('geben alle gleich viel, gewinnen alle gleich viel', () => {
-    const { chips } = dreiRunden({ s1: 50, s2: 50, s3: 50, s4: 50 });
-    expect(chips).toEqual({ s1: 150, s2: 150, s3: 150, s4: 150 });
+    const { chips } = alleRunden({ s1: 50, s2: 50, s3: 50, s4: 50 });
+    expect(chips).toEqual({ s1: 50, s2: 50, s3: 50, s4: 50 });
   });
 
   it('nimmt nur Zehnerschritte von 0 bis 300', () => {
@@ -112,7 +118,7 @@ describe('Der Topf: Ablauf', () => {
     expect(spiel.reduce(z, { typ: 'einzahlen', spieler: 's2', betrag: 50 }, k4).ok).toBe(false);
   });
 
-  it('niemand gibt mehr, als er hat; was er schon bekommen hat, zählt mit', () => {
+  it('niemand gibt mehr, als er hat', () => {
     const arm = kontext(spielerListe(4, 120));
     const z = neu();
     expect(hoechstens(z, 's1', 120)).toBe(120);
@@ -121,11 +127,11 @@ describe('Der Topf: Ablauf', () => {
       ok: false,
       grund: 'zu-wenig-chips',
     });
-    // Runde 1: s1 gibt 120, die anderen 0 → Topf 240, je 60. s1 hat dann noch 60.
-    let r = runde(z, { s1: 120, s2: 0, s3: 0, s4: 0 }, arm);
-    r = tu(r, { typ: 'weiter' }, arm).zustand;
-    expect(hoechstens(r, 's1', 120)).toBe(60);
-    expect(hoechstens(r, 's2', 120)).toBe(180);
+    // s1 gibt 120, die anderen 0 → Topf 240, je 60. Nach der einen Runde kommt die Auflösung.
+    const r = runde(z, { s1: 120, s2: 0, s3: 0, s4: 0 }, arm);
+    const w = tu(r, { typ: 'weiter' }, arm);
+    expect(w.zustand.schritt).toBe('aufloesung');
+    expect(w.chips).toEqual({ s1: -60, s2: 60, s3: 60, s4: 60 });
   });
 
   it('wer die Zeit verstreichen lässt, gibt nichts', () => {

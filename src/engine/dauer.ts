@@ -125,9 +125,10 @@ const SCHAETZUNG: Record<SpielId, Schaetzung> = {
   // Pro Runde: 45 s verhandeln (oft kürzer), fordern (am einen Handy verdeckt reihum), Auflösung.
   halbeHalbe: (n, m) =>
     HALBE_HALBE.runden * (35 + (m === 'einHandy' ? n * (WEITERGEBEN + 8) : 12) + 25) + AUFLOESUNG,
-  // Pro Runde: einzahlen (am einen Handy verdeckt reihum), Summe zeigen und kurz reden.
+  // Pro Runde: einzahlen (am einen Handy verdeckt reihum, in der Lobby gut die halbe Uhr),
+  // Summe zeigen und kurz reden.
   derTopf: (n, m) =>
-    DER_TOPF.runden * ((m === 'einHandy' ? n * (WEITERGEBEN + 6) : 12) + 20) + AUFLOESUNG,
+    DER_TOPF.runden * ((m === 'einHandy' ? n * (WEITERGEBEN + 6) : 20) + 20) + AUFLOESUNG,
   exot: (n, m) =>
     aufgabenAnzahl(n, m) * ((m === 'einHandy' ? n * (WEITERGEBEN + 12) : 20) + 30) + AUFLOESUNG,
 };
