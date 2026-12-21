@@ -58,8 +58,9 @@ describe('Lobby: kürzere Spiele', () => {
   it('schätzt jedes Spiel in der Lobby auf höchstens 4 Minuten, fast unabhängig von der Spielerzahl', () => {
     for (const id of LOBBY_SPIELE) {
       for (const n of [3, 6, 12]) {
-        // Ich trau mir das zu: Geboten wird reihum, bei vielen Spielern bis etwa 5 Minuten.
-        const hoechstens = id === 'ichTrauMirDasZu' ? 300 : 240;
+        // Ich trau mir das zu: Geboten wird reihum und geliefert 90 Sekunden lang (Wunsch des
+        // Nutzers), bei vielen Spielern bis etwa 5,5 Minuten.
+        const hoechstens = id === 'ichTrauMirDasZu' ? 330 : 240;
         expect([id, dauerSekunden(id, 'lobby', n) <= hoechstens]).toEqual([id, true]);
       }
       // Nur wo einer nach dem anderen dran ist, zählt die Spielerzahl.
