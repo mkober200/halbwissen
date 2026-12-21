@@ -45,7 +45,15 @@ export function ChipSeite({ breite, hoehe, farbe, versatz = 0 }: Props) {
         />
       ))}
       {/* Licht von oben, Schatten unten: gibt dem Chip Dicke. */}
-      <Rect x={r} y={1} width={breite - 2 * r} height={hoehe * 0.2} fill="#FFFFFF" opacity={0.28} />
+      {/* Bei sehr schmalen Resten bliebe für den Lichtstreifen keine Breite. */}
+      <Rect
+        x={r}
+        y={1}
+        width={Math.max(0, breite - 2 * r)}
+        height={hoehe * 0.2}
+        fill="#FFFFFF"
+        opacity={0.28}
+      />
       <Rect
         x={0}
         y={hoehe * 0.72}
@@ -58,8 +66,8 @@ export function ChipSeite({ breite, hoehe, farbe, versatz = 0 }: Props) {
       <Rect
         x={0.5}
         y={0.5}
-        width={breite - 1}
-        height={hoehe - 1}
+        width={Math.max(0, breite - 1)}
+        height={Math.max(0, hoehe - 1)}
         rx={r}
         fill="none"
         stroke="#000000"

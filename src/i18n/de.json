@@ -337,7 +337,7 @@
         "schritt1": "Emojis ansehen und lesen, was gesucht ist.",
         "schritt2": "Lösung eintippen: 20 Sekunden, beliebig viele Versuche. Rechtschreibung ist egal.",
         "schritt3": "4 Rätsel. Nach jedem seht ihr die Lösung.",
-        "chips": "Wer schneller richtig ist, bekommt mehr. {{staffel}}"
+        "chips": "Je schneller, desto mehr. {{staffel}}"
       }
     },
     "umrisseFlaggen": {
@@ -374,7 +374,7 @@
       "chips": "Richtig und einzigartig +100. Doppelte oder falsche Antworten 0.",
       "lobby": {
         "schritt2": "Schreib geheim eine Antwort auf deinem Handy (20 Sekunden).",
-        "schritt3": "Alle Antworten werden aufgedeckt. Was nicht in der Liste steht: Die anderen stimmen ab."
+        "schritt3": "Aufdecken. Steht etwas nicht in der Liste, stimmen die anderen ab."
       }
     }
   },
@@ -456,8 +456,8 @@
     "nochDran_one": "Noch {{count}} überlegt",
     "nochDran_other": "Noch {{count}} überlegen",
     "deineSchaetzung": "Deine Schätzung: {{zahl}}",
-    "jokerEinsetzen": "Joker einsetzen: {{joker}}",
-    "deinJoker": "Dein Joker: {{joker}}. {{grund}}",
+    "jokerEinsetzen": "Joker: {{joker}}",
+    "deinJoker": "Dein Joker: {{joker}} ({{grund}})",
     "jokerJetzt": "Jetzt einsetzen",
     "jokerGegen": "{{joker}}: Gegen wen?",
     "jokerZiel": "Gegen wen?",
