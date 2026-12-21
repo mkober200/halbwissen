@@ -276,6 +276,7 @@ function Zusammenlegen(props: Props) {
               <Knopf
                 titel={t('einerMeinung.zuruecksetzen')}
                 art="zweit"
+                kompakt
                 deaktiviert={pausiert}
                 onPress={() => {
                   setGewaehlt(null);
@@ -288,6 +289,8 @@ function Zusammenlegen(props: Props) {
           <View style={styles.flex}>
             <Knopf
               titel={t('einerMeinung.fertig')}
+              // Zu zweit nebeneinander: weniger Rand, damit „Zurücksetzen“ in eine Zeile passt.
+              kompakt={offen.veraendert}
               deaktiviert={pausiert}
               onPress={() => senden({ typ: 'festlegen' })}
               testID="eim-fertig"
