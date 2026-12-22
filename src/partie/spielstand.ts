@@ -23,6 +23,8 @@ export type Einrichtung = {
   laenge: Laenge;
   /** Hausregel „Eigene Rundenzahl“ (nur Vollversion), mit Finale; ohne Angabe die der Länge. */
   runden?: number;
+  /** Hausregel „Finale“ zur eigenen Rundenzahl; ohne Angabe an. */
+  finale?: boolean;
   /** Schwierigkeit und 18+-Schalter (SPEC 15.3); ohne Angabe die gespeicherte Stufe ohne 18+. */
   stufe?: Spielstufe;
   /** Hausregel „Joker an/aus“; ohne Angabe an. */

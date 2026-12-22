@@ -162,6 +162,7 @@ export function prognoseMinuten(
   modus: Modus,
   spielerzahl: number,
   spiele: readonly SpielId[] = SPIEL_IDS,
+  finale = true,
 ): number {
   const moeglich = spiele.filter((id) => MINISPIELE[id].minSpieler <= spielerzahl);
   let summe = 0;
@@ -173,10 +174,19 @@ export function prognoseMinuten(
     gewichte += g;
   }
   const mittel = gewichte > 0 ? summe / gewichte : 0;
-  // Eine Zahl ist eine eigene Rundenzahl mit Finale (Hausregel der Vollversion).
-  const runden = typeof laenge === 'number' ? laenge : RUNDEN[laenge];
-  const spieleAnzahl = Math.min(moeglich.length, runden - 1);
+  // Eine Zahl ist eine eigene Rundenzahl (Hausregel der Vollversion): Die Spiele wiederholen sich
+  // dann reihum, und das Finale lässt sich abschalten.
+  const eigene = typeof laenge === 'number';
+  const runden = eigene ? laenge : RUNDEN[laenge];
+  const mitFinale = !eigene || finale;
+  const spieleAnzahl = eigene
+    ? moeglich.length > 0
+      ? runden - (mitFinale ? 1 : 0)
+      : 0
+    : Math.min(moeglich.length, runden - 1);
   const sekunden =
-    RAHMEN + spieleAnzahl * (mittel + PRO_RUNDE) + finaleSekunden(spielerzahl, modus) + PRO_RUNDE;
+    RAHMEN +
+    spieleAnzahl * (mittel + PRO_RUNDE) +
+    (mitFinale ? finaleSekunden(spielerzahl, modus) + PRO_RUNDE : 0);
   return Math.max(5, Math.round(sekunden / 60 / 5) * 5);
 }

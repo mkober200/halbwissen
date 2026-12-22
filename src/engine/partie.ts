@@ -198,6 +198,12 @@ export type PartieEinrichtung = {
    * (DECISIONS.md „Partielänge: 6, 8 oder 10 Runden, frei mit Vollversion“).
    */
   runden?: number;
+  /**
+   * Hausregel „Finale“ (nur mit eigener Rundenzahl); ohne Angabe an. Aus: Jede Runde ist ein
+   * Spiel, nach der letzten geht es direkt zur Siegerehrung (DECISIONS.md „Eigene Rundenzahl:
+   * Finale an oder aus, Spiele wiederholen“).
+   */
+  finale?: boolean;
   spieler: readonly NeuerSpieler[];
   seed: number;
   verlauf?: Verlauf;
@@ -269,21 +275,36 @@ export function neuePartie(e: PartieEinrichtung): Ergebnis<PartieZustand> {
   }
 
   const geplanteRunden = rundenzahl(e);
-  const spiele = waehleSpiele(
+  const mitFinale = e.runden === undefined || e.finale !== false;
+  const spieleAnzahl = mitFinale ? geplanteRunden - 1 : geplanteRunden;
+  const gewaehlt = waehleSpiele(
     {
       // Lange Spiele seltener (DECISIONS.md „Ein Handy: kürzere Spiele“).
       spiele: [...inhalteFuer.keys()].map((id) => ({
         ...MINISPIELE[id],
         dauer: dauerSekunden(id, e.modus, n),
       })),
-      anzahl: geplanteRunden - 1,
+      anzahl: spieleAnzahl,
       spielerzahl: n,
       modus: e.modus,
       verlauf: e.verlauf ?? LEERER_VERLAUF,
     },
     zufall,
   );
-  const plan: RundenPlan[] = spiele.map((id) => ({ id, inhalte: inhalteFuer.get(id) ?? [] }));
+  const plan: RundenPlan[] = gewaehlt.map((id) => ({ id, inhalte: inhalteFuer.get(id) ?? [] }));
+  // Eigene Rundenzahl: Sind weniger Spiele an als Runden, kommen sie reihum noch einmal dran,
+  // jedes Mal mit neuen Inhalten. So geht auch ein einzelnes Spiel über mehrere Runden.
+  if (e.runden !== undefined && gewaehlt.length > 0) {
+    for (let i = 0; plan.length < spieleAnzahl; i += 1) {
+      const id = gewaehlt[i % gewaehlt.length] as SpielId;
+      const bedarf = groessterBedarf(MINISPIELE[id], e.modus);
+      const inhalte = bedarf === 0 ? [] : e.inhalte(id, bedarf, benutzt, zufall);
+      if (bedarf > 0 && inhalte.length < bedarf) break;
+      for (const eintrag of inhalte) benutzt.add(eintrag.id);
+      plan.push({ id, inhalte });
+    }
+  }
+  const spiele = [...new Set(gewaehlt)];
   const reserve: RundenPlan[] = [...inhalteFuer.entries()]
     .filter(([id]) => !spiele.includes(id))
     .map(([id, inhalte]) => ({ id, inhalte }));
@@ -299,7 +320,7 @@ export function neuePartie(e: PartieEinrichtung): Ergebnis<PartieZustand> {
     for (const eintrag of inhalte) benutzt.add(eintrag.id);
     if (inhalte.length >= bedarf) reserve.push({ id, inhalte });
   }
-  const finaleInhalt = e.inhalte('finale', 1, benutzt, zufall);
+  const finaleInhalt = mitFinale ? e.inhalte('finale', 1, benutzt, zufall) : [];
   if (finaleInhalt.length > 0) plan.push({ id: 'finale', inhalte: finaleInhalt });
   const stechenFragen = e.inhalte('stechen', STECHEN_FRAGEN, benutzt, zufall) as SchaetzFrage[];
 

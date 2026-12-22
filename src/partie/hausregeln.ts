@@ -149,6 +149,15 @@ export function eigeneRunden(werte: {
   return werte.vollversion ? werte.rundenzahl : null;
 }
 
+/** Kommt am Ende ein Finale? Ausschalten geht nur zusammen mit der eigenen Rundenzahl. */
+export function mitFinale(werte: {
+  vollversion: boolean;
+  rundenzahl: number | null;
+  finale: boolean;
+}): boolean {
+  return eigeneRunden(werte) === null || werte.finale;
+}
+
 /** Aktive Spiele, die bei dieser Spielerzahl nicht gehen (zu wenige Spieler). */
 export function zuWenigSpieler(aktiv: readonly SpielId[], spielerzahl: number): SpielId[] {
   return aktiv.filter((id) => MINISPIELE[id].minSpieler > spielerzahl);

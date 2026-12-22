@@ -53,6 +53,7 @@ export default function Hausregeln() {
   const vollversion = useEinstellung('vollversion');
   const rundenzahl = useEinstellung('rundenzahl');
   const ohnePakete = useEinstellung('abgewaehltePakete');
+  const finale = useEinstellung('finale');
   const [grenze, setGrenze] = useState<AbwahlGrenze | null>(null);
   const aktiv = aktiveSpiele(alle, abgewaehlt, vollversion);
 
@@ -143,10 +144,20 @@ export default function Hausregeln() {
           testID="hausregeln-eigene-runden"
         />
         {vollversion && rundenzahl !== null ? (
-          <RundenRegler
-            wert={rundenzahl}
-            onAendern={(neu) => void setzeEinstellung('rundenzahl', neu)}
-          />
+          <>
+            <RundenRegler
+              wert={rundenzahl}
+              finale={finale}
+              onAendern={(neu) => void setzeEinstellung('rundenzahl', neu)}
+            />
+            <Schalter
+              titel={t('hausregeln.finale')}
+              beschreibung={t('hausregeln.finaleBeschreibung')}
+              wert={finale}
+              onAendern={(an) => void setzeEinstellung('finale', an)}
+              testID="hausregeln-finale"
+            />
+          </>
         ) : null}
       </Karte>
 
@@ -284,7 +295,15 @@ function PaketSchalter({
   );
 }
 
-function RundenRegler({ wert, onAendern }: { wert: number; onAendern: (neu: number) => void }) {
+function RundenRegler({
+  wert,
+  finale,
+  onAendern,
+}: {
+  wert: number;
+  finale: boolean;
+  onAendern: (neu: number) => void;
+}) {
   const { t } = useTranslation();
   const { farben } = useTheme();
   const knopf = (zeichen: string, neu: number, aus: boolean, testID: string, label: string) => (
@@ -319,7 +338,9 @@ function RundenRegler({ wert, onAendern }: { wert: number; onAendern: (neu: numb
           {wert}
         </Schrift>
         <Schrift art="klein" gedaempft mittig>
-          {t('hausregeln.rundenMitFinale', { anzahl: wert - 1 })}
+          {finale
+            ? t('hausregeln.rundenMitFinale', { anzahl: wert - 1 })
+            : t('hausregeln.rundenOhneFinale', { anzahl: wert })}
         </Schrift>
       </View>
       {knopf(

@@ -39,6 +39,8 @@ export function SpieleHinweis({ aktiv, spielerzahl, laenge, bereich, testID }: P
     );
   }
   if (spiele >= runden - 1) return null;
+  // Eigene Rundenzahl: Die Spiele wiederholen sich reihum, es wird also nicht kürzer.
+  if (typeof laenge === 'number' && moeglich > 0) return null;
   const satz =
     spiele === 1 ? t(`${bereich}.kuerzerEins`) : t(`${bereich}.kuerzer`, { anzahl: spiele });
   return (

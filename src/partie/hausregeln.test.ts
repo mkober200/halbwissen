@@ -4,6 +4,7 @@ import { SPIEL_IDS } from '../games';
 import {
   aktiveSpiele,
   eigeneRunden,
+  mitFinale,
   moeglicheSpiele,
   passendeLaenge,
   schalteSpiel,
@@ -128,6 +129,10 @@ describe('Hausregeln (SPEC 15.2)', () => {
   it('nutzen die eigene Rundenzahl nur mit Vollversion', () => {
     expect(eigeneRunden({ vollversion: true, rundenzahl: 12 })).toBe(12);
     expect(eigeneRunden({ vollversion: false, rundenzahl: 12 })).toBeNull();
+    // Finale aus geht nur mit eigener Rundenzahl (Vollversion).
+    expect(mitFinale({ vollversion: true, rundenzahl: 12, finale: false })).toBe(false);
+    expect(mitFinale({ vollversion: true, rundenzahl: null, finale: false })).toBe(true);
+    expect(mitFinale({ vollversion: false, rundenzahl: 12, finale: false })).toBe(true);
     expect(eigeneRunden({ vollversion: true, rundenzahl: null })).toBeNull();
   });
 

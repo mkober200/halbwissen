@@ -305,6 +305,7 @@ export async function starteEinHandyPartie(
     modus: 'einHandy',
     laenge: einrichtung.laenge,
     runden: einrichtung.runden,
+    finale: einrichtung.finale,
     spieler: einrichtung.spieler,
     seed: dienste.seed(),
     verlauf,

@@ -132,6 +132,64 @@ describe('Partie anlegen (SPEC 4.1–4.3)', () => {
     expect(rundenzahl({ laenge: 'lang' })).toBe(10);
   });
 
+  it('wiederholt bei eigener Rundenzahl die gewählten Spiele mit neuen Inhalten (auch ein einzelnes)', () => {
+    const z = ok(
+      neuePartie({
+        modus: 'einHandy',
+        laenge: 'kurz',
+        runden: 5,
+        nurSpiele: ['schaetzWette'],
+        spieler: neu(4),
+        seed: 3,
+        inhalte: testInhalte(),
+      }),
+    );
+    expect(z.plan.map((p) => p.id)).toEqual([
+      'schaetzWette',
+      'schaetzWette',
+      'schaetzWette',
+      'schaetzWette',
+      'finale',
+    ]);
+    const ids = z.plan.flatMap((p) => p.inhalte.map((i) => i.id));
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('lässt das Finale weg, wenn es aus ist: jede Runde ist ein Spiel, dann Siegerehrung', () => {
+    const z = ok(
+      neuePartie({
+        modus: 'einHandy',
+        laenge: 'kurz',
+        runden: 3,
+        finale: false,
+        nurSpiele: ['schaetzWette', 'fachgebiet'],
+        spieler: neu(4),
+        seed: 2,
+        inhalte: testInhalte(),
+      }),
+    );
+    expect(z.plan).toHaveLength(3);
+    expect(z.plan.some((p) => p.id === 'finale')).toBe(false);
+    const { ende, phasen } = bisZumEnde(z);
+    expect(['endstand', 'stechen']).toContain(ende.phase);
+    expect(phasen).not.toContain('finale');
+  });
+
+  it('wiederholt ohne eigene Rundenzahl nichts und behält das Finale', () => {
+    const z = ok(
+      neuePartie({
+        modus: 'einHandy',
+        laenge: 'lang',
+        finale: false,
+        nurSpiele: ['schaetzWette', 'fachgebiet'],
+        spieler: neu(4),
+        seed: 2,
+        inhalte: testInhalte(),
+      }),
+    );
+    expect(z.plan.map((p) => p.id).sort()).toEqual(['fachgebiet', 'finale', 'schaetzWette']);
+  });
+
   it('ergibt mit gleichem Seed dieselbe Partie', () => {
     expect(partie(5, 'lang', 9)).toEqual(partie(5, 'lang', 9));
   });

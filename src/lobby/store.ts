@@ -16,7 +16,7 @@ import { HostSitzung } from '../net/HostSitzung';
 import { LobbyVerbindung } from '../net/LobbyVerbindung';
 import type { LobbySicht, PartieAnleger, SitzungsEnde } from '../net/sitzung';
 import { echteUhr } from '../net/uhr';
-import { aktiveSpiele, eigeneRunden } from '../partie/hausregeln';
+import { aktiveSpiele, eigeneRunden, mitFinale } from '../partie/hausregeln';
 import { holeDienste, usePartieStore } from '../partie/store';
 import type { Profil, RaumEinstellungen } from './raum';
 import { LOBBY_SPIELE } from './spiele';
@@ -86,6 +86,7 @@ export const legePartieAn: PartieAnleger = async ({
     laenge: einstellungen.laenge,
     // Eigene Rundenzahl vom Handy des Hosts (Hausregel der Vollversion).
     runden: eigeneRunden(hausregeln) ?? undefined,
+    finale: mitFinale(hausregeln),
     spieler,
     seed: d.seed(),
     verlauf: usePartieStore.getState().verlauf,

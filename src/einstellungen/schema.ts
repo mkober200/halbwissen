@@ -80,6 +80,11 @@ export const einstellungenSchema = z.object({
    * (DECISIONS.md „Partielänge: 6, 8 oder 10 Runden, frei mit Vollversion“).
    */
   rundenzahl: z.number().int().min(RUNDEN_FREI.min).max(RUNDEN_FREI.max).nullable().catch(null),
+  /**
+   * Hausregel „Finale“ zur eigenen Rundenzahl (nur Vollversion); aus = jede Runde ist ein Spiel
+   * (DECISIONS.md „Eigene Rundenzahl: Finale an oder aus, Spiele wiederholen“).
+   */
+  finale: z.boolean().catch(true),
   /** Hausregel „Wortfilter“ (SPEC 15.4); überall erst aus, auch bei Familie (Wunsch des Nutzers). */
   wortfilter: z.boolean().catch(false),
   /**

@@ -32,6 +32,7 @@ export function HausregelnZeile({ alle, lobby, testID = 'hausregeln-zeile' }: Pr
   const wortfilter = useEinstellung('wortfilter');
   const vollversion = useEinstellung('vollversion');
   const rundenzahl = useEinstellung('rundenzahl');
+  const finaleAn = useEinstellung('finale');
   const runden = eigeneRunden({ vollversion, rundenzahl });
   const aktiv = aktiveSpiele(alle, abgewaehlt, vollversion).length;
   const spiele =
@@ -46,7 +47,12 @@ export function HausregelnZeile({ alle, lobby, testID = 'hausregeln-zeile' }: Pr
       <Schrift gedaempft testID={testID}>
         {[
           spiele,
-          ...(runden === null ? [] : [t('hausregeln.rundenKurz', { anzahl: runden })]),
+          ...(runden === null
+            ? []
+            : [
+                t('hausregeln.rundenKurz', { anzahl: runden }) +
+                  (finaleAn ? '' : ` ${t('hausregeln.ohneFinaleKurz')}`),
+              ]),
           t(joker ? 'hausregeln.jokerAn' : 'hausregeln.jokerAus'),
           t('hausregeln.tempoKurz', { tempo: t(`hausregeln.tempoStufe.${tempo}`) }),
           t('hausregeln.chipsKurz', { chips: startchips.toLocaleString('de-DE') }),

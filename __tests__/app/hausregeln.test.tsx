@@ -61,6 +61,17 @@ describe('Hausregeln', () => {
     expect(werte().abgewaehltePakete).toHaveLength(11);
   });
 
+  it('schaltet bei eigener Rundenzahl das Finale aus', async () => {
+    useEinstellungsStore.setState({
+      werte: { ...STANDARD_EINSTELLUNGEN, vollversion: true, rundenzahl: 5 },
+    });
+    await render(<Hausregeln />);
+    expect(screen.getByText('Runden: 4 Spiele und das Finale')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByTestId('hausregeln-finale'));
+    expect(werte().finale).toBe(false);
+    expect(screen.getByText('Runden: 5 Spiele, kein Finale')).toBeOnTheScreen();
+  });
+
   it('schaltet die Joker aus und wieder an', async () => {
     await render(<Hausregeln />);
     const joker = screen.getByTestId('hausregeln-joker');
