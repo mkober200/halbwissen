@@ -20,6 +20,7 @@ import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { useFenster } from '@/ui/fenster';
 import { useBandFarbe } from '@/ui/Kopfband';
+import { EinsatzRegler } from '@/ui/EinsatzRegler';
 import { Knopf } from '@/ui/Knopf';
 import { KartenRueckseite } from '@/ui/SaeulenKarte';
 import { Schrift } from '@/ui/Schrift';
@@ -51,6 +52,12 @@ export function HalbeHalbeRunde(props: Props) {
   const lobby = useLobbyZug();
   const schritt = halbeHalbe.schritt(z);
   if (z.schritt === 'verhandeln') return <Verhandeln key={schritt.name} {...props} />;
+  if (z.schritt === 'aufteilen') {
+    const wer = lobby ? lobby.ich : (schritt.offen[0] ?? null);
+    if (!wer || !schritt.offen.includes(wer))
+      return <Verhandeln key={schritt.name} {...props} warten />;
+    return <Aufteilen key={schritt.name} {...props} wer={wer} />;
+  }
   if (z.schritt === 'waehlen') {
     if (lobby) {
       return lobby.ich && schritt.offen.includes(lobby.ich) ? (
@@ -102,6 +109,7 @@ export function GruppenListe({
           spieler={spieler}
           ids={g.spieler}
           betrag={g.topf}
+          anteile={g.festgelegt ? g.anteile : undefined}
           hervor={ich !== null && g.spieler.includes(ich)}
         />
       ))}
@@ -114,11 +122,14 @@ function Gruppe({
   spieler,
   ids,
   betrag,
+  anteile,
   hervor = false,
 }: {
   spieler: Props['spieler'];
   ids: readonly SpielerId[];
   betrag: number;
+  /** Die festgelegte Aufteilung; dann steht hinter jedem Namen sein Teil. */
+  anteile?: Readonly<Record<SpielerId, number>>;
   hervor?: boolean;
 }) {
   const { t } = useTranslation();
@@ -133,7 +144,12 @@ function Gruppe({
       ]}
     >
       <Schrift art="textFett" style={styles.flex} numberOfLines={2}>
-        {ids.map((id) => spielerMitId(spieler, id).name).join(' · ')}
+        {ids
+          .map((id) => {
+            const name = spielerMitId(spieler, id).name;
+            return anteile ? `${name} ${formatiereZahl(anteile[id] ?? 0)}` : name;
+          })
+          .join(' · ')}
       </Schrift>
       <View style={styles.topf}>
         <SpielChip groesse={20} />
@@ -157,7 +173,13 @@ function Verhandeln(props: Props & { warten?: boolean }) {
         <View style={styles.kopf}>
           <View style={styles.flex}>
             <Schrift art="ueberschrift">
-              {t(warten ? 'halbeHalbe.warten' : 'halbeHalbe.verhandelt')}
+              {t(
+                !warten
+                  ? 'halbeHalbe.verhandelt'
+                  : z.schritt === 'aufteilen'
+                    ? 'halbeHalbe.aufteilenWarten'
+                    : 'halbeHalbe.warten',
+              )}
             </Schrift>
           </View>
           {schritt.timerMs !== null ? (
@@ -179,6 +201,11 @@ function Verhandeln(props: Props & { warten?: boolean }) {
         {t('halbeHalbe.regel')}
       </Schrift>
       <GruppenListe offen={offen} spieler={spieler} ich={ich} />
+      {!warten ? (
+        <Schrift art="klein" gedaempft mittig>
+          {t('halbeHalbe.verhandelnHinweis')}
+        </Schrift>
+      ) : null}
       {!warten && (!lobby || lobby.istHost) ? (
         <Knopf
           titel={t('halbeHalbe.fertigVerhandelt')}
@@ -187,6 +214,110 @@ function Verhandeln(props: Props & { warten?: boolean }) {
           testID="hh-verhandelt"
         />
       ) : null}
+    </Block>
+  );
+}
+
+/**
+ * Die Gruppe stellt ein, wer wie viel bekommt, wenn alle teilen (DECISIONS.md „Halbe-halbe:
+ * Aufteilung aushandeln“): bei einem Paar ein Regler, bei einer Dreiergruppe zwei; der Letzte
+ * bekommt den Rest. Zehnerschritte, vorgewählt gleich verteilt.
+ */
+function Aufteilen(props: Props & { wer: SpielerId }) {
+  const { zustand: z, spieler, pausiert, senden, wer } = props;
+  const { t } = useTranslation();
+  const lobby = useLobbyZug();
+  const schritt = halbeHalbe.schritt(z);
+  const gruppe = ansicht(z).gruppen.find((g) => g.spieler.includes(wer));
+  const ids = gruppe?.spieler ?? [wer];
+  const ganz = gruppe?.topf ?? HALBE_HALBE.proKopf * 2;
+  const schrittweite = HALBE_HALBE.aufteilenSchritt;
+  // Alle außer dem Letzten haben einen Regler; der Letzte bekommt, was übrig ist.
+  const [werte, setWerte] = useState<number[]>(() =>
+    ids.slice(0, -1).map(() => HALBE_HALBE.proKopf),
+  );
+  const vergeben = werte.reduce((n, w) => n + w, 0);
+  const anteile: Record<SpielerId, number> = Object.fromEntries(
+    ids.map((id, i) => [id, i < werte.length ? werte[i]! : ganz - vergeben]),
+  );
+  const name = (id: SpielerId) => spielerMitId(spieler, id).name;
+  return (
+    <Block eng testID="hh-aufteilen">
+      <BandBlock>
+        <View style={styles.kopf}>
+          <View style={styles.flex}>
+            <Schrift art="etikett">{ids.map(name).join(' · ')}</Schrift>
+            <Schrift art="ueberschrift">{t('halbeHalbe.aufteilenFrage')}</Schrift>
+          </View>
+          {schritt.timerMs !== null ? (
+            <Timer
+              key={schritt.name}
+              dauerMs={schritt.timerMs}
+              laeuft={!pausiert}
+              onAbgelaufen={
+                lobby ? undefined : () => senden({ typ: 'zeitAbgelaufen', spieler: wer })
+              }
+              groesse={56}
+              gefuellt
+              testID="hh-timer"
+            />
+          ) : null}
+        </View>
+      </BandBlock>
+      <Schrift art="klein" gedaempft mittig>
+        {t('halbeHalbe.aufteilenHinweis', { betrag: formatiereZahl(ganz) })}
+      </Schrift>
+      {werte.map((wert, i) => {
+        const id = ids[i]!;
+        // Höchstens so viel, wie die Regler davor übrig lassen.
+        const max = ganz - werte.slice(0, i).reduce((n, w) => n + w, 0);
+        return (
+          <View key={id} style={styles.regler}>
+            <View style={styles.zeile}>
+              <Schrift art="textFett" style={styles.flex}>
+                {name(id)}
+              </Schrift>
+              <Schrift art="textFett" testID={`hh-anteil-${id}`}>
+                {formatiereZahl(wert)}
+              </Schrift>
+            </View>
+            <EinsatzRegler
+              wert={wert}
+              max={max}
+              schritt={schrittweite}
+              beschriftung={t('halbeHalbe.anteilVon', { name: name(id) })}
+              testID={`hh-regler-${i}`}
+              onAendern={(neu) =>
+                setWerte((alt) => {
+                  const naechste = [...alt];
+                  naechste[i] = neu;
+                  // Spätere Regler dürfen zusammen nicht mehr als den Rest haben.
+                  let rest = ganz - naechste.slice(0, i + 1).reduce((n, w) => n + w, 0);
+                  for (let j = i + 1; j < naechste.length; j += 1) {
+                    naechste[j] = Math.min(naechste[j]!, rest);
+                    rest -= naechste[j]!;
+                  }
+                  return naechste;
+                })
+              }
+            />
+          </View>
+        );
+      })}
+      <View style={styles.zeile}>
+        <Schrift art="textFett" style={styles.flex}>
+          {name(ids[ids.length - 1]!)}
+        </Schrift>
+        <Schrift art="textFett" testID={`hh-anteil-${ids[ids.length - 1]}`}>
+          {formatiereZahl(anteile[ids[ids.length - 1]!] ?? 0)}
+        </Schrift>
+      </View>
+      <Knopf
+        titel={t('halbeHalbe.festlegen')}
+        deaktiviert={pausiert}
+        onPress={() => senden({ typ: 'aufteilen', spieler: wer, anteile })}
+        testID="hh-festlegen"
+      />
     </Block>
   );
 }
@@ -207,7 +338,9 @@ function Waehlen(props: Props & { wer: SpielerId }) {
     .join(' und ');
   const breite = Math.min(150, Math.round((fenster.width - abstand.m * 3 - abstand.l * 2) / 2));
   const texte: Record<Wahl, string> = {
-    teilen: t('halbeHalbe.teilenText', { betrag: formatiereZahl(HALBE_HALBE.proKopf) }),
+    teilen: t('halbeHalbe.teilenText', {
+      betrag: formatiereZahl(gruppe?.anteile[wer] ?? HALBE_HALBE.proKopf),
+    }),
     nehmen: t('halbeHalbe.nehmenText', { betrag: formatiereZahl(ganzerTopf) }),
   };
   return (
@@ -311,7 +444,7 @@ function Aufloesung(props: Props) {
             <Schrift art="klein" gedaempft={!fertig} mittig testID={`hh-ausgang-${g.spieler[0]}`}>
               {fertig && g.ausgang
                 ? t(`halbeHalbe.ausgang.${g.ausgang}`, {
-                    betrag: formatiereZahl(g.ausgang === 'geteilt' ? HALBE_HALBE.proKopf : g.topf),
+                    betrag: formatiereZahl(g.topf),
                     name: nehmer ? spielerMitId(spieler, nehmer).name : '',
                   })
                 : t('halbeHalbe.topf', { betrag: formatiereZahl(g.topf) })}
@@ -383,4 +516,5 @@ const styles = StyleSheet.create({
     borderRadius: radius.kachel,
   },
   miniPlatz: { width: 30 },
+  regler: { gap: abstand.xs },
 });

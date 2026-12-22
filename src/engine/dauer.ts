@@ -122,9 +122,15 @@ const SCHAETZUNG: Record<SpielId, Schaetzung> = {
     ICH_TRAU.themen *
       (n * (m === 'einHandy' ? 4 : 3) + (m === 'einHandy' ? (n - 1) * 8 : 12) + 75 + 25) +
     AUFLOESUNG,
-  // Pro Runde: 45 s verhandeln (oft kürzer), fordern (am einen Handy verdeckt reihum), Auflösung.
+  // Pro Runde: 45 s verhandeln (oft kürzer), Aufteilung einstellen (am einen Handy Gruppe für
+  // Gruppe, gut 10 s), wählen (am einen Handy verdeckt reihum), Auflösung.
   halbeHalbe: (n, m) =>
-    HALBE_HALBE.runden * (35 + (m === 'einHandy' ? n * (WEITERGEBEN + 8) : 12) + 25) + AUFLOESUNG,
+    HALBE_HALBE.runden *
+      (35 +
+        (m === 'einHandy' ? Math.ceil(n / 2) * 10 : 12) +
+        (m === 'einHandy' ? n * (WEITERGEBEN + 8) : 12) +
+        25) +
+    AUFLOESUNG,
   // Pro Runde: einzahlen (am einen Handy verdeckt reihum, in der Lobby gut die halbe Uhr),
   // Summe zeigen und kurz reden.
   derTopf: (n, m) =>

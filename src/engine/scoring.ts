@@ -445,12 +445,19 @@ export const ICH_TRAU = {
 /** Halbe-halbe (DECISIONS.md „Halbe-halbe: Teilen oder Nehmen“). */
 export const HALBE_HALBE = {
   /**
-   * Topf pro Kopf: Paar 150, Dreiergruppe 225. Alle teilen: jeder bekommt so viel (Lars 22.12.2026,
-   * DECISIONS.md „Halbe-halbe: 75 Chips pro Kopf“; vorher 100).
+   * Topf pro Kopf: Paar 200, Dreiergruppe 300 (Lars 22.12.2026 spät, DECISIONS.md „Halbe-halbe:
+   * Aufteilung aushandeln“; kurz davor 75). Ohne Absprache bekommt jeder beim Teilen so viel.
    */
-  proKopf: 75,
-  /** Runden pro Auftritt, jedes Mal neue Gruppen (Wunsch des Nutzers 21.12., vorher 2). */
-  runden: 3,
+  proKopf: 100,
+  /** Die ausgehandelte Aufteilung geht in Zehnerschritten. */
+  aufteilenSchritt: 10,
+  /** Zeit, um die Aufteilung einzustellen (am einen Handy pro Gruppe). */
+  aufteilenMs: 30_000,
+  /**
+   * Runden pro Auftritt, jedes Mal neue Gruppen (Lars 22.12.2026 spät: 2, weil der Topf wieder 200
+   * pro Paar hat; davor 3).
+   */
+  runden: 2,
   /** Laut verhandeln. */
   verhandelnMs: 45_000,
   /** Verdeckt Teilen oder Nehmen wählen. Keine Obergrenze pro Auftritt (Wunsch des Nutzers 21.12.). */

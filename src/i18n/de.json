@@ -572,12 +572,12 @@
     "halbeHalbe": {
       "name": "Halbe-halbe",
       "prinzip": "Teilt ihr, oder nimmt einer alles?",
-      "schritt1": "Die App teilt euch in Paare, bei ungerader Zahl gibt es eine Dreiergruppe. Jede Gruppe hat einen Topf: 75 Chips pro Kopf.",
-      "schritt2": "Alle verhandeln 45 Sekunden laut. Dann legt jeder verdeckt eine Karte ab: Teilen oder Nehmen.",
-      "schritt3": "Die Karten werden umgedreht. Drei Runden mit neuen Gruppen.",
-      "chips": "Alle teilen: jeder 75. Nimmt genau einer: Er bekommt den ganzen Topf, die anderen nichts. Nehmen mehrere: Keiner bekommt etwas.",
+      "schritt1": "Die App teilt euch in Paare, bei ungerader Zahl gibt es eine Dreiergruppe. Jede Gruppe hat einen Topf: 200 Chips für ein Paar, 300 für eine Dreiergruppe.",
+      "schritt2": "Verhandelt 45 Sekunden laut, wer wie viel bekommt, zum Beispiel 90 und 110 Chips. Stellt die Aufteilung ein. Dann legt jeder verdeckt eine Karte ab: Teilen oder Nehmen.",
+      "schritt3": "Die Karten werden umgedreht. Zwei Runden mit neuen Gruppen.",
+      "chips": "Alle teilen: Jeder bekommt seinen ausgehandelten Teil. Nimmt genau einer: Er bekommt den ganzen Topf, die anderen nichts. Nehmen mehrere: Keiner bekommt etwas.",
       "lobby": {
-        "schritt2": "Alle verhandeln 45 Sekunden laut. Dann legt jeder auf seinem Handy verdeckt eine Karte ab: Teilen oder Nehmen."
+        "schritt2": "Verhandelt 45 Sekunden laut, wer wie viel bekommt, zum Beispiel 90 und 110 Chips. Stellt die Aufteilung ein. Dann legt jeder auf seinem Handy verdeckt eine Karte ab: Teilen oder Nehmen."
       }
     },
     "derTopf": {
@@ -1782,7 +1782,7 @@
     "verhandelt": "Jetzt laut verhandeln",
     "warten": "Die anderen wählen noch",
     "lobbyEigene": "Deine Karte: {{wahl}}",
-    "regel": "Alle teilen: jeder 75. Nimmt genau einer: Er bekommt den ganzen Topf. Nehmen mehrere: Keiner bekommt etwas.",
+    "regel": "Teilen alle: Jeder bekommt seinen ausgehandelten Teil. Nimmt genau einer: Er bekommt den ganzen Topf. Nehmen mehrere: Keiner bekommt etwas.",
     "topf": "{{betrag}} im Topf",
     "fertigVerhandelt": "Fertig verhandelt",
     "mit": "Deine Gruppe: du und {{namen}}",
@@ -1796,14 +1796,20 @@
     "einig_one": "{{count}} von {{anzahl}} Gruppen hat geteilt",
     "einig_other": "{{count}} von {{anzahl}} Gruppen haben geteilt",
     "ausgang": {
-      "geteilt": "Alle haben geteilt: jeder {{betrag}}",
+      "geteilt": "Alle haben geteilt, wie abgesprochen",
       "genommen": "{{name}} nimmt den ganzen Topf: {{betrag}}",
       "leer": "Mehrere haben genommen: alle gehen leer aus"
     },
     "verdeckt": "Karte liegt verdeckt",
     "umdrehen": "Die Karten werden umgedreht",
     "zeileTeilen": "teilt",
-    "zeileNehmen": "nimmt"
+    "zeileNehmen": "nimmt",
+    "verhandelnHinweis": "Sprecht ab, wer wie viel bekommt, wenn alle teilen. Danach stellt jede Gruppe ihre Aufteilung ein.",
+    "aufteilenFrage": "Wie teilt ihr auf?",
+    "aufteilenHinweis": "Stellt ein, was jeder von den {{betrag}} bekommt, wenn alle teilen. Ohne Einstellung wird gleich geteilt.",
+    "anteilVon": "Anteil von {{name}}",
+    "festlegen": "Aufteilung festlegen",
+    "aufteilenWarten": "Die anderen Gruppen teilen noch auf"
   },
   "derTopf": {
     "oben": "Runde {{nummer}} von {{anzahl}}",

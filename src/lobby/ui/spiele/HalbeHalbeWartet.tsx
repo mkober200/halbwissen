@@ -22,6 +22,29 @@ export function HalbeHalbeWartet({ ansicht, zustand, ich, spieler }: WartetProps
   const { t } = useTranslation();
   const lobby = useLobbyZug();
   const a = ansicht as ReturnType<typeof halbeAnsicht>;
+  if (a.schritt === 'aufteilen') {
+    // Die eigene Gruppe hat schon festgelegt; die anderen stellen noch ein.
+    return (
+      <Block eng testID="hh-wartet">
+        <BandBlock>
+          <View style={styles.kopf}>
+            <View style={styles.flex}>
+              <Schrift art="ueberschrift">{t('halbeHalbe.aufteilenWarten')}</Schrift>
+            </View>
+            <Timer
+              key={`aufteilen-${a.runde}`}
+              dauerMs={HALBE_HALBE.aufteilenMs}
+              laeuft={!(lobby?.pausiert ?? false)}
+              groesse={56}
+              gefuellt
+              testID="hh-timer"
+            />
+          </View>
+        </BandBlock>
+        <GruppenListe offen={a} spieler={spieler} ich={ich} />
+      </Block>
+    );
+  }
   if (a.schritt !== 'waehlen') return null;
   const eigene = (zustand as HalbeHalbeZustand | null)?.wahlen?.[ich];
   return (

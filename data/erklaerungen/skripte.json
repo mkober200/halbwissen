@@ -530,19 +530,23 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Halbe-halbe. Die App teilt euch in Paare ein, bei ungerader Zahl gibt es eine Dreiergruppe. Jede Gruppe hat einen Topf mit 75 Chips pro Kopf."
+          "text": "Halbe-halbe. Die App teilt euch in Paare ein, bei ungerader Zahl gibt es eine Dreiergruppe. Ein Paar hat 200 Chips im Topf, eine Dreiergruppe 300."
         },
         {
-          "bild": "2-waehlen.jpg",
-          "text": "Ihr verhandelt 45 Sekunden lang laut. Dann legt jeder verdeckt eine Karte ab: Teilen oder Nehmen."
+          "bild": "2-aufteilen.jpg",
+          "text": "Ihr verhandelt 45 Sekunden lang laut, wer wie viel bekommt, zum Beispiel 90 und 110. Diese Aufteilung stellt ihr dann ein."
         },
         {
-          "bild": "3-aufloesung.jpg",
-          "text": "Danach werden die Karten umgedreht. Es gibt drei Runden, jedes Mal mit neuen Gruppen."
+          "bild": "3-waehlen.jpg",
+          "text": "Danach legt jeder verdeckt eine Karte ab: Teilen oder Nehmen."
         },
         {
-          "bild": "4-chips.jpg",
-          "text": "Teilen alle, bekommt jeder 75. Nimmt genau einer, bekommt er den ganzen Topf, und die anderen gehen leer aus. Nehmen mehrere, bekommt keiner etwas."
+          "bild": "4-aufloesung.jpg",
+          "text": "Dann werden die Karten umgedreht. Es gibt zwei Runden, jedes Mal mit neuen Gruppen."
+        },
+        {
+          "bild": "5-chips.jpg",
+          "text": "Teilen alle, bekommt jeder seinen ausgehandelten Teil. Nimmt genau einer, bekommt er den ganzen Topf, und die anderen gehen leer aus. Nehmen mehrere, bekommt keiner etwas."
         }
       ]
     },
