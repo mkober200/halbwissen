@@ -16,7 +16,7 @@ import type { RundenProps } from '@/partie/ui/gemeinsam';
 import { LobbyZugKontext } from '@/partie/ui/LobbyZugKontext';
 import { abstand } from '@/ui/tokens';
 
-import { Warten } from './zug';
+import { type Taetigkeit, Warten } from './zug';
 
 /** Was beim Warten oben steht, z. B. „Lisa summt – ratet laut!“. */
 export type WartetProps = {
@@ -43,6 +43,8 @@ export type LobbyEintrag = {
    * anderen „Lars ist am Zug“ statt „Noch 1 überlegt“.
    */
   amZug?: (ansicht: unknown) => boolean;
+  /** Was die anderen gerade tun: „Noch 2 stimmen ab“ statt „Noch 2 überlegen“. */
+  taetigkeit?: (ansicht: unknown) => Taetigkeit;
 };
 
 type Props = {
@@ -119,7 +121,12 @@ export function LobbySpiel(props: Props) {
   }
   if (offen.length > 0) {
     return (
-      <Warten offen={offen} spieler={spieler} amZug={eintrag.amZug?.(ansicht) ?? false}>
+      <Warten
+        offen={offen}
+        spieler={spieler}
+        amZug={eintrag.amZug?.(ansicht) ?? false}
+        taetigkeit={eintrag.taetigkeit?.(ansicht)}
+      >
         {Wartet ? <Wartet ansicht={ansicht} zustand={lokal} ich={ich} spieler={spieler} /> : null}
       </Warten>
     );

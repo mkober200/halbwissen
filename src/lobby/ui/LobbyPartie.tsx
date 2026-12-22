@@ -485,7 +485,6 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
   const { istHost, ich, privat, raum } = sicht;
   const partie = sicht.partie!;
   const plan = partie.plan[partie.rundeIndex]!;
-  const [erklaert, setErklaert] = useState(false);
   const selbst = spielerMitId(partie.spieler, ich);
   const vorspann = partie.vorspann ?? 'karte';
 
@@ -495,28 +494,54 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [vorspann]);
 
-  // Der Host gibt das Ziehen frei (DECISIONS.md „Lobby: Joker erst nach Freigabe durch den
-  // Host“): Er liest die Erklärung und tippt „Joker ziehen“. Bis dahin sehen die anderen dieselbe
-  // Erklärung und warten auf ihn; danach geht es bei allen zugleich zu den Karten. Muss der Host
-  // selbst nicht ziehen (neuer Host mitten in der Partie), gibt sein Handy von selbst frei.
+  // Erst tippt jeder, der ziehen muss, an der Erklärung „Ich bin bereit“ (DECISIONS.md „Lobby:
+  // Alle tippen „Bereit“, bevor die Joker gezogen werden“). Sind alle bereit, geht es bei allen
+  // zugleich zu den Karten. Wie auf der Spielkarte überspringt der Host Handys ohne Verbindung
+  // und kann nach 30 Sekunden ohne die Letzten freigeben.
   const freigegeben = partie.joker.vorgestellt;
-  const hostMussZiehen = !!privat?.joker.ziehen;
-  useEffect(() => {
-    if (istHost && vorspann === 'joker' && !freigegeben && !hostMussZiehen)
-      sendeLobby({ typ: 'jokerVorgestellt' });
-  }, [istHost, vorspann, freigegeben, hostMussZiehen]);
 
   if (vorspann === 'joker') {
     const offen = partie.jokerOffen.map((id) => spielerMitId(partie.spieler, id).name);
-    if (privat?.joker.ziehen && (istHost ? !erklaert : !freigegeben)) {
+    if (!freigegeben) {
+      const bereit = partie.bereit ?? [];
+      const fehlen = partie.jokerOffen.filter((id) => !bereit.includes(id));
+      const mussZiehen = !!privat?.joker.ziehen;
+      const ichBereit = mussZiehen && !fehlen.includes(ich);
+      const nichtDa = fehlen.filter((id) => !raum.mitglieder.find((m) => m.id === id)?.anwesend);
+      const namen = (ids: string[]) => ids.map((id) => spielerMitId(partie.spieler, id).name);
+      const freigeben = () => sendeLobby({ typ: 'jokerVorgestellt' });
       return (
-        <JokerErklaerung
-          onVerstanden={() => {
-            setErklaert(true);
-            if (istHost && !freigegeben) sendeLobby({ typ: 'jokerVorgestellt' });
-          }}
-          wartetText={istHost ? undefined : t('lobby.wartenAufHost')}
-        />
+        <>
+          <BereitStart
+            aktiv={istHost}
+            pausiert={partie.pausiert}
+            runde={partie.rundeIndex}
+            alleDaBereit={fehlen.length > 0 && fehlen.length === nichtDa.length}
+            hostBereit={ichBereit || !mussZiehen}
+            onLos={freigeben}
+          />
+          <JokerErklaerung
+            onVerstanden={() => {
+              if (mussZiehen) sendeLobby({ typ: 'bereit', spieler: ich });
+            }}
+            knopfTitel={t('lobby.bereit')}
+            wartetText={!mussZiehen || ichBereit ? wartenAufText(t, namen(fehlen)) : undefined}
+            fuss={
+              <BereitStand
+                bereit={partie.jokerOffen.length - fehlen.length}
+                alle={partie.jokerOffen.length}
+                nichtDa={namen(nichtDa)}
+                trotzdem={istHost && (ichBereit || !mussZiehen) && fehlen.length > 0}
+                runde={partie.rundeIndex}
+                onTrotzdem={freigeben}
+                text={t('lobby.jokerBereitStand', {
+                  bereit: partie.jokerOffen.length - fehlen.length,
+                  alle: partie.jokerOffen.length,
+                })}
+              />
+            }
+          />
+        </>
       );
     }
     // Nach dem Aufdecken bleibt jeder bei seiner Karte, bis der Host die Walze startet.
@@ -665,18 +690,22 @@ function BereitStart({
   runde,
   alleDaBereit,
   hostBereit,
+  onLos = () => sendeLobby({ typ: 'losGehts' }),
 }: {
   aktiv: boolean;
   pausiert: boolean;
   runde: number;
   alleDaBereit: boolean;
   hostBereit: boolean;
+  /** Was „ohne sie weiter“ heißt; sonst startet die Runde. */
+  onLos?: () => void;
 }) {
   const los = aktiv && !pausiert && alleDaBereit && hostBereit;
   useEffect(() => {
     if (!los) return;
-    const zeit = setTimeout(() => sendeLobby({ typ: 'losGehts' }), OHNE_GETRENNTE_NACH_MS);
+    const zeit = setTimeout(onLos, OHNE_GETRENNTE_NACH_MS);
     return () => clearTimeout(zeit);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [los, runde]);
   return null;
 }
@@ -688,12 +717,17 @@ function BereitStand({
   nichtDa,
   trotzdem,
   runde,
+  onTrotzdem = () => sendeLobby({ typ: 'losGehts' }),
+  text,
 }: {
   bereit: number;
   alle: number;
   nichtDa: string[];
   trotzdem: boolean;
   runde: number;
+  onTrotzdem?: () => void;
+  /** Statt „… Es geht los, wenn alle bereit sind.“ */
+  text?: string;
 }) {
   const { t } = useTranslation();
   // Die Wartezeit beginnt neu, sobald der Host bereit ist, und in jeder Runde.
@@ -715,13 +749,13 @@ function BereitStand({
           ? t(nichtDa.length === 1 ? 'lobby.bereitOfflineEiner' : 'lobby.bereitOfflineMehrere', {
               namen: nichtDa.join(', '),
             })
-          : t('lobby.bereitStand', { bereit, alle })}
+          : (text ?? t('lobby.bereitStand', { bereit, alle }))}
       </Schrift>
       {trotzdem && abgelaufen ? (
         <Knopf
           art="text"
           titel={t('lobby.trotzdemStarten')}
-          onPress={() => sendeLobby({ typ: 'losGehts' })}
+          onPress={onTrotzdem}
           testID="lobby-trotzdem-starten"
         />
       ) : null}

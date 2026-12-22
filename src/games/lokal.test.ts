@@ -167,6 +167,14 @@ describe.each(MIT_LOKAL)('%s auf dem eigenen Handy', (id) => {
           for (const s of z.spieler) expect(privateSicht(z, s.id).lokal).toBeNull();
         } else {
           expect(anzeige).toBeUndefined();
+          // Wer nicht dran ist, sieht, auf wen alle warten. Ohne `offen` bliebe sein Bildschirm
+          // leer (DECISIONS.md „Lobby: Hängenbleiben und Wiedereinstieg“).
+          const offen = (oeffentlicheSicht(z).runde?.ansicht as { offen?: SpielerId[] }).offen;
+          expect([seed, schritt.name, [...(offen ?? [])].sort()]).toEqual([
+            seed,
+            schritt.name,
+            [...schritt.offen].sort(),
+          ]);
         }
         const aktion = naechste(z, zufall);
         if (schritt.offen.length > 0 && 'spieler' in aktion) {

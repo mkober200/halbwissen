@@ -737,8 +737,32 @@ export function nochNichtBereit(z: Pick<PartieZustand, 'spieler' | 'bereit'>): S
  */
 function startWennAlleBereit(z: PartieZustand): PartieZustand {
   if (z.modus !== 'lobby' || z.phase !== 'spielkarte' || z.pausiert) return z;
-  if ((z.bereit ?? []).length === 0 || nochNichtBereit(z).length > 0) return z;
+  if ((z.bereit ?? []).length === 0) return z;
+  // Vor dem Joker-Ziehen heißt „alle bereit“: Jetzt dürfen alle ziehen (DECISIONS.md „Lobby:
+  // Alle tippen „Bereit“, bevor die Joker gezogen werden“).
+  if (jokerBereitOffen(z)) {
+    if (nochNichtBereitZumZiehen(z).length > 0) return z;
+    return { ...z, joker: { ...z.joker, vorgestellt: true }, bereit: [] };
+  }
+  if (z.vorspann !== undefined && z.vorspann !== 'karte') return z;
+  if (nochNichtBereit(z).length > 0) return z;
   return losGehts(z);
+}
+
+/** Lobby, an der Joker-Erklärung: Wer noch ziehen muss und noch nicht „Bereit“ getippt hat. */
+export function nochNichtBereitZumZiehen(
+  z: Pick<PartieZustand, 'spieler' | 'bereit' | 'joker'>,
+): SpielerId[] {
+  const bereit = z.bereit ?? [];
+  return nochZiehen(
+    z.joker,
+    z.spieler.map((s) => s.id),
+  ).filter((id) => !bereit.includes(id));
+}
+
+/** Lobby: Die Joker-Erklärung steht, und noch ist das Ziehen nicht freigegeben. */
+export function jokerBereitOffen(z: Pick<PartieZustand, 'modus' | 'vorspann' | 'joker'>): boolean {
+  return z.modus === 'lobby' && z.vorspann === 'joker' && !z.joker.vorgestellt;
 }
 
 /**
@@ -789,8 +813,10 @@ export function reducePartie(z: PartieZustand, aktion: PartieAktion): Ergebnis<P
       if (z.modus !== 'lobby') return fehler('nur-lobby');
       if (z.phase !== 'spielkarte') return fehler('falsche-phase');
       if (!z.spieler.some((s) => s.id === aktion.spieler)) return fehler('unbekannter-spieler');
-      // Bereit geht erst auf der Spielkarte, nicht während Joker-Ziehen oder Walze.
-      if (z.vorspann !== undefined && z.vorspann !== 'karte') return fehler('noch-vorspann');
+      // Bereit geht auf der Spielkarte und an der Joker-Erklärung, nicht beim Ziehen oder in der
+      // Walze.
+      if (z.vorspann !== undefined && z.vorspann !== 'karte' && !jokerBereitOffen(z))
+        return fehler('noch-vorspann');
       const bereit = z.bereit ?? [];
       if (bereit.includes(aktion.spieler)) return erfolg(z);
       return erfolg(startWennAlleBereit({ ...z, bereit: [...bereit, aktion.spieler] }));
@@ -808,7 +834,8 @@ export function reducePartie(z: PartieZustand, aktion: PartieAktion): Ergebnis<P
       ))
         joker = ziehe(joker, id, 0);
       const vorspann: Vorspann = z.plan[z.rundeIndex]?.id === 'finale' ? 'karte' : 'walze';
-      return erfolg({ ...z, joker, vorspann });
+      // „Bereit“ an der Joker-Erklärung zählt nicht für die Spielkarte.
+      return erfolg({ ...z, joker, vorspann, bereit: [] });
     }
 
     case 'gelost': {
@@ -822,7 +849,12 @@ export function reducePartie(z: PartieZustand, aktion: PartieAktion): Ergebnis<P
       return setzeJoker(z, aktion.spieler, aktion.ziel);
 
     case 'jokerVorgestellt':
-      return erfolg({ ...z, joker: { ...z.joker, vorgestellt: true } });
+      // Lobby: Der Host gibt auch ohne die Letzten frei; „bereit“ zählt dann für die Spielkarte neu.
+      return erfolg({
+        ...z,
+        joker: { ...z.joker, vorgestellt: true },
+        ...(jokerBereitOffen(z) ? { bereit: [] } : {}),
+      });
 
     case 'jokerZiehen': {
       if (!z.joker.an) return fehler('joker-aus');
@@ -916,8 +948,12 @@ export function reducePartie(z: PartieZustand, aktion: PartieAktion): Ergebnis<P
         abwesend: (z.abwesend ?? []).filter((s) => s.id !== aktion.spieler),
         wartend: [...z.wartend, zurueck],
       };
-      // Im laufenden Spiel und auf der Spielkarte wartet er, bis das nächste Spiel startet.
-      return erfolg(z.phase === 'zwischenstand' ? mitRueckkehrern(neu) : neu);
+      // Im laufenden Spiel wartet er, bis das nächste Spiel startet. Im Zwischenstand und auf
+      // der Spielkarte (das Spiel hat noch nicht begonnen) ist er sofort wieder dabei
+      // (DECISIONS.md „Lobby: Hängenbleiben und Wiedereinstieg“).
+      return erfolg(
+        z.phase === 'zwischenstand' || z.phase === 'spielkarte' ? mitRueckkehrern(neu) : neu,
+      );
     }
 
     case 'spielerHinzufuegen': {

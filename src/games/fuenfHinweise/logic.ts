@@ -123,6 +123,11 @@ export function ansicht(z: FuenfHinweiseZustand) {
     /** Was eine richtige Lösung jetzt bringt. */
     jetzt: FUENF_HINWEISE.proHinweis[z.hinweis] ?? 0,
     eingabeVon: z.eingabeVon,
+    /**
+     * Lobby: wer noch rät. Ohne diese Liste blieb nach dem eigenen Tipp der Bildschirm leer
+     * (DECISIONS.md „Lobby: Hängenbleiben und Wiedereinstieg“).
+     */
+    offen: z.modus === 'lobby' && z.schritt === 'raten' ? offene(z) : [],
     geraten: Object.fromEntries(
       Object.entries(z.versuche).map(([id, v]) => [id, v.richtig ? 'richtig' : 'falsch']),
     ) as Record<SpielerId, 'richtig' | 'falsch'>,

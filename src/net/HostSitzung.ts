@@ -387,9 +387,20 @@ export class HostSitzung implements Sitzung {
           spieler: { id: m.id, name: m.name, avatar: m.avatar },
         });
     }
-    for (const s of [...z.spieler, ...z.wartend, ...(z.abwesend ?? [])]) {
-      // Geht es nicht (sonst wären es zu wenige), bleibt der Platz leer: keine Eingabe.
-      if (!imRaum.has(s.id)) this.wende({ typ: 'spielerEntfernen', spieler: s.id });
+    for (const s of [...z.spieler, ...z.wartend]) {
+      if (imRaum.has(s.id)) continue;
+      // Vom Host entfernt: Er kommt nicht wieder. Wer selbst gegangen ist, setzt nur aus und
+      // bekommt mit dem Code seinen Platz samt Chips zurück (DECISIONS.md „Lobby: Hängenbleiben
+      // und Wiedereinstieg“). Geht beides nicht (sonst wären es zu wenige), bleibt der Platz
+      // leer: keine Eingabe.
+      this.wende({
+        typ: this.raum.gesperrt.includes(s.id) ? 'spielerEntfernen' : 'spielerAussetzen',
+        spieler: s.id,
+      });
+    }
+    for (const s of z.abwesend ?? []) {
+      if (!imRaum.has(s.id) && this.raum.gesperrt.includes(s.id))
+        this.wende({ typ: 'spielerEntfernen', spieler: s.id });
     }
   }
 

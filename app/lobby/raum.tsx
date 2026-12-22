@@ -6,6 +6,7 @@ import { zumStart } from '@/bildschirme/zumStart';
 import { bestaetigeLobbyEnde, useLobbyStore, verlasseLobby } from '@/lobby/store';
 import { GrosserBildschirm } from '@/lobby/ui/GrosserBildschirm';
 import { Fehlerfang } from '@/lobby/ui/Fehlerfang';
+import type { LobbySicht } from '@/net/sitzung';
 import { LobbyPartie } from '@/lobby/ui/LobbyPartie';
 import { useWach } from '@/lobby/ui/wach';
 import { Warteraum } from '@/lobby/ui/Warteraum';
@@ -73,7 +74,7 @@ export default function LobbyRaum() {
   // Großer Bildschirm: Warteraum und Partie im Querformat, mit eigener Nachfrage beim Beenden.
   if (gross)
     return (
-      <Fehlerfang>
+      <Fehlerfang schluessel={standSchluessel(sicht)} onVerlassen={verlassen}>
         <GrosserBildschirm sicht={sicht} onVerlassen={verlassen} />
       </Fehlerfang>
     );
@@ -81,7 +82,7 @@ export default function LobbyRaum() {
   return (
     <>
       {sicht.partie ? (
-        <Fehlerfang>
+        <Fehlerfang schluessel={standSchluessel(sicht)} onVerlassen={verlassen}>
           <LobbyPartie sicht={sicht} onVerlassen={verlassen} />
         </Fehlerfang>
       ) : (
@@ -97,5 +98,15 @@ export default function LobbyRaum() {
         testID="lobby-verlassen-frage"
       />
     </>
+  );
+}
+
+/** Was sich mit jedem Schritt der Partie ändert: Danach versucht der Fehlerfang es neu. */
+function standSchluessel(sicht: LobbySicht): string {
+  const p = sicht.partie;
+  if (!p) return '';
+  const a = (p.runde?.ansicht ?? null) as { schritt?: unknown; index?: unknown } | null;
+  return [p.phase, p.rundeIndex, p.vorspann, a?.schritt, a?.index, sicht.privat?.zug?.name].join(
+    '|',
   );
 }

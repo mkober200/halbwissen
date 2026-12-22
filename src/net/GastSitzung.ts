@@ -79,6 +79,15 @@ export class GastSitzung implements Sitzung {
   private halloAus: (() => void) | null = null;
   private uebernahmeAus: (() => void) | null = null;
   private zwischenspeicher: LobbySicht | null = null;
+  /**
+   * Was beim Host-Wechsel zu früh kam: Stand und eigene Sicht des neuen Hosts, bevor der Raum ihn
+   * als Host nennt. Die Datenbank schickt sie nicht noch einmal, darum werden sie nachgeholt,
+   * sobald der Wechsel da ist (DECISIONS.md „Lobby: Hängenbleiben und Wiedereinstieg“).
+   */
+  private zuFrueh: { stand: AnEinen | null; privat: AnEinen | null } = {
+    stand: null,
+    privat: null,
+  };
 
   constructor(o: GastOptionen) {
     this.dienst = o.dienst;
@@ -180,6 +189,10 @@ export class GastSitzung implements Sitzung {
       this.version = -1;
       this.privatVersion = -1;
       this.hostGegangen = false;
+      const { stand, privat } = this.zuFrueh;
+      this.zuFrueh = { stand: null, privat: null };
+      if (stand?.t === 'stand' && stand.host === neu.hostId) this.empfange(stand);
+      if (privat?.t === 'privat' && privat.version >= this.version) this.empfange(privat);
     }
     if (!mitglied(this.raum, this.ich)) {
       // Nicht mehr in der Liste: vom Host entfernt.
@@ -197,7 +210,11 @@ export class GastSitzung implements Sitzung {
         this.setzeRaum(nachricht.raum);
         break;
       case 'stand':
-        if (nachricht.host !== this.raum.hostId || nachricht.version < this.version) return;
+        if (nachricht.host !== this.raum.hostId) {
+          this.zuFrueh.stand = nachricht;
+          return;
+        }
+        if (nachricht.version < this.version) return;
         this.begruesst = true;
         this.version = nachricht.version;
         this.partie = nachricht.partie;
@@ -212,7 +229,10 @@ export class GastSitzung implements Sitzung {
         this.gleicheAb();
         break;
       case 'privat': {
-        if (nachricht.version < this.version) return;
+        if (nachricht.version < this.version) {
+          this.zuFrueh.privat = nachricht;
+          return;
+        }
         this.privatVersion = nachricht.version;
         this.privat = nachricht.sicht;
         this.frist = nachricht.frist ? alsFrist(nachricht.frist, this.uhr.jetzt()) : null;

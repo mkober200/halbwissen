@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { ModusKarte } from '@/bildschirme/ModusKarte';
 import { useVollversion } from '@/kauf';
+import { useEinstellung } from '@/einstellungen/store';
 import { useLobbyStore } from '@/lobby/store';
 import { Bildschirm } from '@/ui/Bildschirm';
 import { symbol } from '@/ui/symbole';
@@ -19,9 +20,26 @@ export default function Spielen() {
   const { t } = useTranslation();
   const lobby = useLobbyStore((s) => s.verfuegbar);
   const vollversion = useVollversion();
+  const imRaum = useLobbyStore((s) => s.sicht !== null);
+  const letzterRaum = useEinstellung('letzterRaum');
   return (
     <Bildschirm titel={t('modus.titel')} onZurueck={() => router.back()} testID="modus">
       <View style={styles.liste}>
+        {/* Nach einem Neustart der App zurück auf den eigenen Platz (DECISIONS.md „Lobby:
+            Hängenbleiben und Wiedereinstieg“). */}
+        {lobby && letzterRaum !== '' ? (
+          <ModusKarte
+            titel={t('modus.zurueckInRaum', { code: letzterRaum })}
+            text={t('modus.zurueckInRaumText')}
+            symbol={symbol.geraete}
+            onPress={() =>
+              imRaum
+                ? router.push('/lobby/raum')
+                : router.push({ pathname: '/lobby/beitreten', params: { code: letzterRaum } })
+            }
+            testID="modus-zurueck-in-raum"
+          />
+        ) : null}
         <ModusKarte
           titel={t('modus.einHandy')}
           text={t('modus.einHandyText')}

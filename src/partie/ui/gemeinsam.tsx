@@ -103,6 +103,11 @@ type ReihumProps = {
   halbierbar?: boolean;
   /** Die Hausregel „Tempo“ ändert diese Zeit nicht (Zeit ist Teil der Aufgabe). */
   festeZeit?: boolean;
+  /**
+   * Lobby: Die Uhr steht in der Eingabe selbst (z. B. neben dem Textfeld), weil die Tastatur den
+   * Kopf verdeckt. Dann steht oben keine zweite.
+   */
+  uhrImInhalt?: boolean;
   children: ReactNode;
 };
 
@@ -119,6 +124,7 @@ export function Reihum({
   onZeitAbgelaufen,
   halbierbar = false,
   festeZeit = false,
+  uhrImInhalt = false,
   children,
 }: ReihumProps) {
   const { t } = useTranslation();
@@ -159,7 +165,7 @@ export function Reihum({
               {lobby ? t('lobby.duBistDran') : t('partie.istDran', { name: spieler.name })}
             </Schrift>
             {lobby ? (
-              lobby.frist ? (
+              lobby.frist && !uhrImInhalt ? (
                 <Timer
                   key={lobby.frist.name}
                   dauerMs={lobby.frist.dauerMs}

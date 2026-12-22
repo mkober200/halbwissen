@@ -5,6 +5,7 @@
 import type { PartieAktion } from '../engine/partie';
 import { ok } from '../engine/testhilfen';
 import { TIMER_MS, ZWISCHENSTAND_MS } from '../engine/timer';
+import { LobbyVerbindung } from './LobbyVerbindung';
 import { KULANZ_MS, OFFLINE_RAUS_MS, TROMMELWIRBEL_MS } from './sitzung';
 import { type Handy, testwelt, vollerZustand } from './testwelt';
 
@@ -185,5 +186,57 @@ describe('Lobby: Wer offline ist, setzt aus', () => {
     expect(vollerZustand(host)?.phase).toBe('endstand');
     expect(vollerZustand(host)?.endstand).toHaveLength(5);
     expect(vollerZustand(host)?.abwesend ?? []).toEqual([]);
+  });
+
+  it('wer den Raum selbst verlässt, bekommt mit dem Code seinen Platz samt Chips zurück', async () => {
+    const { w, host, gaeste, code } = await imSpiel(5);
+    const weg = gaeste[3]!;
+    await weg.verbindung.verlasse();
+    await w.setze();
+    // Er setzt aus wie einer, der offline ist; entfernt hat ihn niemand.
+    expect(vollerZustand(host)?.entfernt).toEqual([]);
+    expect(vollerZustand(host)?.abwesend?.map((s) => s.name)).toEqual(['Gast 4']);
+
+    // Mit dem Code wieder rein (dasselbe Handy, z. B. nach einem Neustart der App).
+    const zugang = await weg.dienst.tritBei(code, { name: 'Gast 4', avatar: null }, false);
+    if (!zugang.ok) throw new Error(zugang.grund);
+    const wieder = new LobbyVerbindung({
+      dienst: weg.dienst,
+      zugang: zugang.wert,
+      uhr: w.uhr,
+      anlegen: w.anlegen,
+    });
+    await w.vor(3_000);
+    expect(vollerZustand(host)?.wartend.map((s) => s.name)).toEqual(['Gast 4']);
+    expect(wieder.sicht().partie?.wartend.map((s) => s.name)).toEqual(['Gast 4']);
+
+    // Ab dem nächsten Spiel spielt er wieder mit, mit seinen Chips.
+    for (let i = 0; i < 20 && vollerZustand(host)?.phase === 'spiel'; i += 1) {
+      const ansicht = host.verbindung.sicht().partie?.runde?.ansicht as { schritt?: string };
+      if (ansicht.schritt === 'aufloesung') host.verbindung.sende(runde({ typ: 'weiter' }));
+      await w.vor(TIMER_MS.wetten + KULANZ_MS);
+    }
+    await w.vor(TROMMELWIRBEL_MS + ZWISCHENSTAND_MS);
+    expect(vollerZustand(host)?.phase).toBe('spielkarte');
+    expect(namen(host)).toEqual(['Host', 'Gast 1', 'Gast 2', 'Gast 3', 'Gast 4']);
+    expect(vollerZustand(host)?.spieler.find((s) => s.id === weg.ich)?.chips).toBe(1000);
+    expect(wieder.sicht().privat).not.toBeNull();
+  });
+
+  it('wer auf der Spielkarte zurückkommt, ist gleich in diesem Spiel dabei', async () => {
+    const w = testwelt(7, { erstesSpiel: 'schaetzWette', joker: false });
+    const { host, gaeste, code } = await w.raumMit(5);
+    ok(await host.verbindung.starte());
+    await w.setze();
+    const weg = gaeste[3]!;
+    await offline(w, code, weg, true);
+    await w.vor(OFFLINE_RAUS_MS);
+    expect(namen(host)).toHaveLength(4);
+    expect(vollerZustand(host)?.phase).toBe('spielkarte');
+    await offline(w, code, weg, false);
+    await w.vor(1_000);
+    // Das Spiel hat noch nicht begonnen: Er ist sofort wieder Spieler.
+    expect(namen(host)).toEqual(['Host', 'Gast 1', 'Gast 2', 'Gast 3', 'Gast 4']);
+    expect(vollerZustand(host)?.wartend).toEqual([]);
   });
 });

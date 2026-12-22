@@ -79,6 +79,7 @@ import { FuenfHinweiseWartet } from './spiele/FuenfHinweiseWartet';
 import { HalbeHalbeWartet } from './spiele/HalbeHalbeWartet';
 import { HoeherOderTieferWartet } from './spiele/HoeherOderTieferWartet';
 import { IchTrauWartet } from './spiele/IchTrauWartet';
+import { LobbySpiel } from './LobbySpiel';
 import { LOBBY_RUNDEN } from './runden';
 import { ErfundenWartet } from './spiele/ErfundenWartet';
 import { ExotWartet } from './spiele/ExotWartet';
@@ -859,6 +860,28 @@ describe('Erfundene Wahrheit auf dem eigenen Handy', () => {
     expect(senden).toHaveBeenCalledWith({ typ: 'erfinden', spieler: e, text: ERFINDUNG });
   });
 
+  it('zeigt dem Erfinder seine Uhr direkt am Textfeld, nur einmal', async () => {
+    const z = start();
+    const e = erfinderVon(z);
+    const frist = {
+      name: 'erfinden-0',
+      dauerMs: 90_000,
+      endet: Date.now() + 90_000,
+      restMs: 90_000,
+    };
+    await render(
+      <LobbyZugKontext.Provider value={{ ich: e, frist, istHost: false, pausiert: false }}>
+        <ErfundeneWahrheitRunde
+          zustand={erfundeneWahrheit.lokal!(z, e) as ErfundeneWahrheitZustand}
+          spieler={SPIELER}
+          pausiert={false}
+          senden={jest.fn()}
+        />
+      </LobbyZugKontext.Provider>,
+    );
+    expect(screen.getAllByTestId('eingabe-timer')).toHaveLength(1);
+  });
+
   it('zeigt den anderen beim Erfinden den Begriff, aber nicht die Bedeutung', async () => {
     const z = start();
     const e = erfinderVon(z);
@@ -1175,6 +1198,36 @@ describe('Fünf Hinweise auf dem eigenen Handy (DECISIONS.md „Fünf Hinweise i
     await wartet('x');
     expect(screen.getByTestId('fh-hinweis-0')).toBeOnTheScreen();
     expect(screen.getByTestId('fh-eigenes')).toHaveTextContent('Die anderen raten.');
+  });
+
+  it('zeigt nach dem eigenen Tipp den Wartebildschirm, nie einen leeren (Lars, 22.12.2026)', async () => {
+    let z = start();
+    z = tu(z, { typ: 'raten', spieler: 'b', text: 'Lyon' });
+    const eintrag = LOBBY_RUNDEN.fuenfHinweise!;
+    const { toJSON } = await render(
+      <LobbySpiel
+        eintrag={eintrag}
+        ansicht={hinweisAnsicht(z)}
+        anzeige={undefined}
+        privat={{
+          joker: { karte: null, ziehen: false, hand: null, sperre: null, ziele: [] },
+          zug: null,
+          runde: {},
+          lokal: fuenfHinweise.lokal!(z, 'b'),
+          stechen: undefined,
+        }}
+        ich="b"
+        istHost={false}
+        spieler={SPIELER}
+        pausiert={false}
+        frist={null}
+        abgelehnt={null}
+        senden={jest.fn()}
+      />,
+    );
+    expect(toJSON()).not.toBeNull();
+    expect(screen.getByTestId('fh-wartet')).toBeOnTheScreen();
+    expect(screen.getByTestId('lobby-noch-dran')).toHaveTextContent('Noch 3 raten');
   });
 
   it('zeigt in der Auflösung allen die Lösung und die Tipps', async () => {

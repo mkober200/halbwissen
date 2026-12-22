@@ -112,8 +112,15 @@ export class ProbeSpieler {
     if (!partie || !privat || partie.pausiert) return null;
     const warte = 2_000 + this.ganz(4_000);
     if (partie.phase === 'spielkarte' && privat.joker.ziehen) {
-      // Gezogen wird erst, wenn der Host die Joker freigegeben hat.
-      if (!partie.joker.vorgestellt) return null;
+      // Erst „Ich bin bereit“ an der Erklärung, gezogen wird, wenn alle bereit sind.
+      if (!partie.joker.vorgestellt) {
+        if ((partie.bereit ?? []).includes(ich)) return null;
+        return {
+          schluessel: `joker-bereit-${partie.rundeIndex}`,
+          nachMs: warte,
+          tun: () => this.sende({ typ: 'bereit', spieler: ich }),
+        };
+      }
       return {
         schluessel: 'joker-ziehen',
         nachMs: warte,
@@ -291,9 +298,10 @@ export class ProbeSpieler {
     const stelle = `${partie.rundeIndex}-${partie.phase}`;
     if (partie.phase === 'spielkarte') {
       if (partie.joker.an && !partie.joker.vorgestellt) {
+        // Wie ein Host, der auf Säumige nicht ewig wartet: „Trotzdem starten“.
         return {
           schluessel: `${stelle}-joker`,
-          nachMs: 8_000,
+          nachMs: 45_000,
           tun: () => this.sende({ typ: 'jokerVorgestellt' }),
         };
       }

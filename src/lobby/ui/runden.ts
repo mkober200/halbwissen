@@ -29,6 +29,7 @@ import { WundertueteRunde } from '@/games/wundertuete/ui/WundertueteRunde';
 import { ZeitstrahlRunde } from '@/games/zeitstrahl/ui/ZeitstrahlRunde';
 
 import type { LobbyEintrag } from './LobbySpiel';
+import type { Taetigkeit } from './zug';
 import { DerTopfWartet } from './spiele/DerTopfWartet';
 import { EinerMeinungWartet } from './spiele/EinerMeinungWartet';
 import { EmojiWartet } from './spiele/EmojiWartet';
@@ -48,33 +49,86 @@ const eintrag = (Runde: unknown, mehr: Omit<LobbyEintrag, 'Runde'> = {}): LobbyE
   ...mehr,
 });
 
+const schrittVon = (ansicht: unknown) => (ansicht as { schritt?: string } | null)?.schritt;
+/** Ist in diesen Schritten einer allein dran: „Lars ist am Zug“. */
+const alleinIn =
+  (...schritte: string[]) =>
+  (ansicht: unknown) =>
+    schritte.includes(schrittVon(ansicht) ?? '');
+/** Immer dasselbe Tun, z. B. „Noch 2 raten“. */
+const immer = (taetigkeit: Taetigkeit) => () => taetigkeit;
+/** Je nach Schritt; sonst „überlegen“. */
+const jeSchritt =
+  (nach: Record<string, Taetigkeit>) =>
+  (ansicht: unknown): Taetigkeit =>
+    nach[schrittVon(ansicht) ?? ''] ?? 'ueberlegt';
+
 export const LOBBY_RUNDEN: Partial<Record<SpielId, LobbyEintrag>> = {
-  fachgebiet: eintrag(FachgebietRunde),
+  fachgebiet: eintrag(FachgebietRunde, { taetigkeit: immer('spielt') }),
   // Der Sprecher ist allein dran: „Lars ist am Zug“ statt „Noch 1 überlegt“.
   glaubstDuMir: eintrag(GlaubstDuMirRunde, {
-    amZug: (ansicht) => (ansicht as { schritt?: string } | null)?.schritt === 'sprechen',
+    amZug: alleinIn('sprechen'),
+    taetigkeit: immer('entscheidet'),
   }),
-  handAufsHerz: eintrag(HandAufsHerzRunde),
-  kennstDuMich: eintrag(KennstDuMichRunde),
-  hoeherOderTiefer: eintrag(HoeherOderTieferRunde, { Wartet: HoeherOderTieferWartet }),
-  zeitstrahl: eintrag(ZeitstrahlRunde),
-  summen: eintrag(SummenRunde, { Wartet: SummenWartet }),
+  handAufsHerz: eintrag(HandAufsHerzRunde, { taetigkeit: immer('antwortet') }),
+  kennstDuMich: eintrag(KennstDuMichRunde, {
+    amZug: alleinIn('waehlen'),
+    taetigkeit: immer('raet'),
+  }),
+  hoeherOderTiefer: eintrag(HoeherOderTieferRunde, {
+    Wartet: HoeherOderTieferWartet,
+    taetigkeit: immer('spielt'),
+  }),
+  zeitstrahl: eintrag(ZeitstrahlRunde, { taetigkeit: immer('spielt') }),
+  summen: eintrag(SummenRunde, { Wartet: SummenWartet, amZug: alleinIn('summen') }),
   wundertuete: eintrag(WundertueteRunde),
   // Chips fallen schnell nacheinander: Das Handy wartet dazwischen nicht auf den Host.
-  chipturm: eintrag(ChipturmRunde, { fliessend: true }),
-  reaktion: eintrag(ReaktionRunde, { Wartet: ReaktionWartet }),
-  merkDirDas: eintrag(MerkDirDasRunde),
-  buchstabensalat: eintrag(BuchstabensalatRunde),
-  ruhigeHand: eintrag(RuhigeHandRunde),
-  emojiRaetsel: eintrag(EmojiRaetselRunde, { Wartet: EmojiWartet }),
-  umrisseFlaggen: eintrag(UmrisseFlaggenRunde, { Wartet: UmrisseWartet }),
-  topZehn: eintrag(TopZehnRunde, { Wartet: TopZehnWartet }),
-  exot: eintrag(ExotRunde, { Wartet: ExotWartet }),
-  erfundeneWahrheit: eintrag(ErfundeneWahrheitRunde, { Wartet: ErfundenWartet }),
-  einerMeinung: eintrag(EinerMeinungRunde, { Wartet: EinerMeinungWartet }),
-  fuenfHinweise: eintrag(FuenfHinweiseRunde, { Wartet: FuenfHinweiseWartet }),
+  chipturm: eintrag(ChipturmRunde, { fliessend: true, taetigkeit: immer('baut') }),
+  reaktion: eintrag(ReaktionRunde, { Wartet: ReaktionWartet, taetigkeit: immer('spielt') }),
+  merkDirDas: eintrag(MerkDirDasRunde, { taetigkeit: immer('spielt') }),
+  buchstabensalat: eintrag(BuchstabensalatRunde, {
+    taetigkeit: jeSchritt({ wetten: 'entscheidet', spielen: 'spielt' }),
+  }),
+  ruhigeHand: eintrag(RuhigeHandRunde, {
+    taetigkeit: jeSchritt({ wetten: 'entscheidet', spielen: 'spielt' }),
+  }),
+  emojiRaetsel: eintrag(EmojiRaetselRunde, { Wartet: EmojiWartet, taetigkeit: immer('raet') }),
+  umrisseFlaggen: eintrag(UmrisseFlaggenRunde, {
+    Wartet: UmrisseWartet,
+    taetigkeit: immer('raet'),
+  }),
+  topZehn: eintrag(TopZehnRunde, {
+    Wartet: TopZehnWartet,
+    amZug: alleinIn('nennen'),
+    taetigkeit: jeSchritt({ pruefen: 'stimmtAb' }),
+  }),
+  exot: eintrag(ExotRunde, {
+    Wartet: ExotWartet,
+    taetigkeit: jeSchritt({ schreiben: 'schreibt', pruefen: 'stimmtAb' }),
+  }),
+  erfundeneWahrheit: eintrag(ErfundeneWahrheitRunde, {
+    Wartet: ErfundenWartet,
+    amZug: alleinIn('erfinden'),
+    taetigkeit: immer('stimmtAb'),
+  }),
+  einerMeinung: eintrag(EinerMeinungRunde, {
+    Wartet: EinerMeinungWartet,
+    taetigkeit: immer('schreibt'),
+  }),
+  fuenfHinweise: eintrag(FuenfHinweiseRunde, {
+    Wartet: FuenfHinweiseWartet,
+    taetigkeit: immer('raet'),
+  }),
   // Beim Liefern tippt man viele Antworten schnell nacheinander: nicht auf den Host warten.
-  ichTrauMirDasZu: eintrag(IchTrauRunde, { Wartet: IchTrauWartet, fliessend: true }),
-  halbeHalbe: eintrag(HalbeHalbeRunde, { Wartet: HalbeHalbeWartet }),
-  derTopf: eintrag(DerTopfRunde, { Wartet: DerTopfWartet }),
+  ichTrauMirDasZu: eintrag(IchTrauRunde, {
+    Wartet: IchTrauWartet,
+    fliessend: true,
+    amZug: alleinIn('bieten', 'liefern'),
+    taetigkeit: immer('entscheidet'),
+  }),
+  halbeHalbe: eintrag(HalbeHalbeRunde, {
+    Wartet: HalbeHalbeWartet,
+    taetigkeit: immer('entscheidet'),
+  }),
+  derTopf: eintrag(DerTopfRunde, { Wartet: DerTopfWartet, taetigkeit: immer('entscheidet') }),
 };

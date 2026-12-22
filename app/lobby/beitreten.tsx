@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import { setzeEinstellung, useEinstellung } from '@/einstellungen/store';
 import { bereinigeCode, istCode } from '@/lobby/code';
 import { tritLobbyBei, useLobbyStore } from '@/lobby/store';
 import { CodeFeld, NameFeld } from '@/lobby/ui/Eingaben';
@@ -27,6 +28,7 @@ export default function LobbyBeitreten() {
   const { code: ausLink } = useLocalSearchParams<{ code?: string }>();
   const { name, setName, avatar, merke } = useLobbyProfil();
   const probe = useLobbyStore((s) => s.probe);
+  const letzterRaum = useEinstellung('letzterRaum');
   const [code, setCode] = useState(() => bereinigeCode(ausLink ?? ''));
   const [zuschauen, setZuschauen] = useState(false);
   const [gross, setGross] = useState(false);
@@ -46,7 +48,12 @@ export default function LobbyBeitreten() {
     );
     setLaeuft(false);
     if (ergebnis.ok) router.replace('/lobby/raum');
-    else setGrund(ergebnis.grund);
+    else {
+      setGrund(ergebnis.grund);
+      // Den Raum gibt es nicht mehr: „Zurück in den Raum“ verschwindet.
+      if (ergebnis.grund === 'kein-raum' && code === letzterRaum)
+        void setzeEinstellung('letzterRaum', '');
+    }
   };
 
   return (

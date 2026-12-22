@@ -1,6 +1,7 @@
 /**
- * Lobby: Joker erst nach Freigabe durch den Host (DECISIONS.md). Ein Mitspieler-Handy bleibt die
- * ganze Zeit eingeschaltet, die echte Engine spielt den Host.
+ * Lobby: Alle tippen „Bereit“, bevor die Joker gezogen werden (DECISIONS.md; davor „Joker erst
+ * nach Freigabe durch den Host“). Ein Handy bleibt die ganze Zeit eingeschaltet, die echte Engine
+ * spielt den Host.
  */
 import '@/i18n';
 
@@ -75,21 +76,33 @@ async function partie(rolle: 'gast' | 'host') {
     });
   };
   const andere = spieler.map((s) => s.id).filter((id) => id !== ich);
-  return { tu, neuerStand, andere, hostId, abgelehnt, zustand: () => z };
+  /** Alle anderen tippen an der Erklärung „Ich bin bereit“. */
+  const andereBereit = () => {
+    for (const id of andere) tu({ typ: 'bereit', spieler: id });
+  };
+  return { tu, neuerStand, andere, andereBereit, hostId, abgelehnt, zustand: () => z };
 }
 
-describe('Lobby: Joker erst nach Freigabe durch den Host', () => {
-  it('lässt Mitspieler warten, bis der Host freigibt, dann geht es gleich zu den Karten', async () => {
+describe('Lobby: Alle tippen „Bereit“, bevor die Joker gezogen werden', () => {
+  it('zeigt jedem die Erklärung mit „Ich bin bereit“; gezogen wird, wenn alle bereit sind', async () => {
     const p = await partie('gast');
     expect(screen.getByTestId('joker-erklaerung')).toBeOnTheScreen();
+    expect(screen.getByTestId('joker-verstanden')).toHaveTextContent('Ich bin bereit');
+    await fireEvent.press(screen.getByTestId('joker-verstanden'));
+    expect(senden).toHaveBeenCalledWith({ typ: 'bereit', spieler: vorlage.ich });
+    await p.neuerStand();
+    // Wer bereit ist, sieht, auf wen alle warten; noch keine Karten.
     expect(screen.queryByTestId('joker-verstanden')).toBeNull();
-    expect(screen.getByTestId('joker-wartet')).toHaveTextContent('Warten auf Host');
-    // Ein paar Sekunden später: immer noch dieselbe Erklärung, keine Karten.
+    expect(screen.getByTestId('joker-wartet')).toHaveTextContent(/Warten auf/);
+    expect(screen.getByTestId('lobby-bereit-stand')).toHaveTextContent(/1 von \d+ bereit/);
     await p.neuerStand(10_000);
     expect(screen.queryByTestId('joker-ziehen')).toBeNull();
 
-    p.tu({ typ: 'jokerVorgestellt' });
+    p.andereBereit();
     await p.neuerStand();
+    expect(p.zustand().joker.vorgestellt).toBe(true);
+    // „Bereit“ an der Erklärung zählt nicht für die Spielkarte.
+    expect(p.zustand().bereit).toEqual([]);
     expect(screen.queryByTestId('joker-erklaerung')).toBeNull();
     expect(screen.getByTestId('joker-ziehen')).toBeOnTheScreen();
     await fireEvent.press(screen.getByTestId('joker-verdeckt-1'));
@@ -97,37 +110,33 @@ describe('Lobby: Joker erst nach Freigabe durch den Host', () => {
     expect(p.abgelehnt).toEqual([]);
   });
 
-  it('zeigt dem Host die Erklärung mit „Joker ziehen“; sein Tipp gibt für alle frei', async () => {
+  it('lässt vor dem „Bereit“ aller niemanden ziehen, auch den Host nicht', async () => {
     const p = await partie('host');
-    expect(screen.queryByTestId('joker-wartet')).toBeNull();
     await fireEvent.press(screen.getByTestId('joker-verstanden'));
+    expect(senden).toHaveBeenCalledWith({ typ: 'bereit', spieler: p.hostId });
+    expect(p.zustand().joker.vorgestellt).toBe(false);
+    p.tu({ typ: 'jokerZiehen', spieler: p.hostId, index: 0 });
+    expect(p.abgelehnt).toEqual(['joker-nicht-freigegeben']);
+  });
+
+  it('gibt dem Host nach 30 Sekunden „Trotzdem starten“, das das Ziehen freigibt', async () => {
+    const p = await partie('host');
+    await fireEvent.press(screen.getByTestId('joker-verstanden'));
+    await p.neuerStand();
+    expect(screen.queryByTestId('lobby-trotzdem-starten')).toBeNull();
+    await p.neuerStand(30_000);
+    await fireEvent.press(screen.getByTestId('lobby-trotzdem-starten'));
     expect(senden).toHaveBeenCalledWith({ typ: 'jokerVorgestellt' });
     expect(p.zustand().joker.vorgestellt).toBe(true);
+    expect(p.zustand().bereit).toEqual([]);
     await p.neuerStand();
     expect(screen.getByTestId('joker-ziehen')).toBeOnTheScreen();
   });
 
-  it('gibt von selbst frei, wenn der Host nicht mehr ziehen muss (neuer Host)', async () => {
-    const p = await partie('host');
-    // Der neue Host hatte schon gezogen, bevor er Host wurde; die Freigabe fehlt noch.
-    p.tu({ typ: 'jokerVorgestellt' });
-    p.tu({ typ: 'jokerZiehen', spieler: p.hostId, index: 0 });
-    const ohneFreigabe = { ...p.zustand(), joker: { ...p.zustand().joker, vorgestellt: false } };
-    senden.mockClear();
-    const sicht: LobbySicht = {
-      ...vorlage,
-      ich: p.hostId,
-      istHost: true,
-      partie: oeffentlicheSicht(ohneFreigabe),
-      privat: privateSicht(ohneFreigabe, p.hostId),
-    };
-    await render(<LobbyPartie sicht={sicht} onVerlassen={() => {}} />);
-    expect(senden).toHaveBeenCalledWith({ typ: 'jokerVorgestellt' });
-  });
-
   it('hält jeden nach dem Ziehen bei seiner Karte, bis der Host die Walze startet', async () => {
     const p = await partie('gast');
-    p.tu({ typ: 'jokerVorgestellt' });
+    p.tu({ typ: 'bereit', spieler: vorlage.ich });
+    p.andereBereit();
     await p.neuerStand();
     await fireEvent.press(screen.getByTestId('joker-verdeckt-2'));
     await p.neuerStand(2_000);
@@ -163,6 +172,7 @@ describe('Lobby: Joker erst nach Freigabe durch den Host', () => {
   it('gibt dem Host „Spiel auslosen“ und lässt nur ihn die Walze überspringen', async () => {
     const p = await partie('host');
     await fireEvent.press(screen.getByTestId('joker-verstanden'));
+    p.andereBereit();
     await p.neuerStand();
     await fireEvent.press(screen.getByTestId('joker-verdeckt-0'));
     await p.neuerStand(2_000);
@@ -185,6 +195,7 @@ describe('Lobby: Joker erst nach Freigabe durch den Host', () => {
   it('schaltet beim Host nach dem Lauf der Walze von selbst zur Spielkarte', async () => {
     const p = await partie('host');
     await fireEvent.press(screen.getByTestId('joker-verstanden'));
+    p.andereBereit();
     await p.neuerStand();
     await fireEvent.press(screen.getByTestId('joker-verdeckt-0'));
     await p.neuerStand();

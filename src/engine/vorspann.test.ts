@@ -116,4 +116,52 @@ describe('Lobby: Vorspann vor der Spielkarte', () => {
     expect(darfSenden({ typ: 'auslosen' }, 's2', 's1')).toBe(false);
     expect(darfSenden({ typ: 'gelost' }, 's2', 's1')).toBe(false);
   });
+
+  it('gibt das Ziehen frei, sobald alle, die ziehen müssen, „Bereit“ getippt haben', () => {
+    let z = tu(partie(), { typ: 'bereit', spieler: 's1' }, { typ: 'bereit', spieler: 's2' });
+    expect(z.joker.vorgestellt).toBe(false);
+    expect(reducePartie(z, ziehen('s1'))).toEqual({ ok: false, grund: 'joker-nicht-freigegeben' });
+    z = tu(z, { typ: 'bereit', spieler: 's3' }, { typ: 'bereit', spieler: 's4' });
+    expect(z.joker.vorgestellt).toBe(true);
+    expect(z.vorspann).toBe('joker');
+    // Das „Bereit“ an der Erklärung zählt nicht für die Spielkarte.
+    expect(z.bereit).toEqual([]);
+    z = tu(z, ...spieler.map((s) => ziehen(s.id)), { typ: 'auslosen' }, { typ: 'gelost' });
+    expect(z.phase).toBe('spielkarte');
+    expect(z.bereit).toEqual([]);
+  });
+
+  it('lässt den Host ohne die Letzten freigeben; ihr „Bereit“ verfällt', () => {
+    const z = tu(partie(), { typ: 'bereit', spieler: 's1' }, { typ: 'jokerVorgestellt' });
+    expect(z.joker.vorgestellt).toBe(true);
+    expect(z.bereit).toEqual([]);
+    expect(darfSenden({ typ: 'jokerVorgestellt' }, 's2', 's1')).toBe(false);
+  });
+
+  it('lässt beim Auslosen kein „Bereit“ von der Erklärung stehen', () => {
+    const z = tu(partie(), { typ: 'bereit', spieler: 's2' }, { typ: 'auslosen' });
+    expect(z.vorspann).toBe('walze');
+    expect(z.bereit).toEqual([]);
+  });
+
+  it('startet keine Runde, wenn jemand während der Joker-Erklärung geht', () => {
+    const fuenf = ok(
+      neuePartie({
+        modus: 'lobby',
+        laenge: 'kurz',
+        spieler: [...spieler, { id: 's5', name: 'Eva', avatar: null }],
+        seed: 5,
+        inhalte: testInhalte(),
+        nurSpiele: ['schaetzWette', 'werVonUns', 'innereUhr', 'fachgebiet'],
+      }),
+    );
+    let z = tu(
+      fuenf,
+      ...['s1', 's2', 's3', 's4'].map((id) => ({ typ: 'bereit', spieler: id }) as PartieAktion),
+    );
+    z = tu(z, { typ: 'spielerAussetzen', spieler: 's5' });
+    expect(z.phase).toBe('spielkarte');
+    expect(z.joker.vorgestellt).toBe(true);
+    expect(z.vorspann).toBe('joker');
+  });
 });

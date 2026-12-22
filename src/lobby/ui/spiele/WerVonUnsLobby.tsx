@@ -85,7 +85,7 @@ export function WerVonUnsLobby({ ansicht, eigenes, ich, spieler, pausiert, frist
         : t('werVonUns.abgebenOhne', { name: nameVon(abgabe.stimme) })
       : t('partie.keineEingabe');
   return (
-    <Warten abgegeben={abgegeben} offen={ansicht.offen} spieler={spieler}>
+    <Warten abgegeben={abgegeben} offen={ansicht.offen} spieler={spieler} taetigkeit="stimmtAb">
       <FrageKopf frage={text} />
     </Warten>
   );

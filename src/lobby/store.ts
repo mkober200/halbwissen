@@ -7,7 +7,7 @@
 import { create } from 'zustand';
 
 import { inhaltsQuelle } from '../content/ziehen';
-import { useEinstellungsStore } from '../einstellungen/store';
+import { setzeEinstellung, useEinstellungsStore } from '../einstellungen/store';
 import { gesehenInRunde, neuePartie, type PartieAktion } from '../engine/partie';
 import { TEMPI } from '../engine/timer';
 import { type Ergebnis, erfolg, fehler } from '../engine/typen';
@@ -121,6 +121,12 @@ function merkeGesehen(): void {
     .catch((grund: unknown) => console.warn('Gesehen-Verlauf nicht gespeichert.', grund));
 }
 
+/** Der Raum ist zu Ende oder selbst verlassen: kein „Zurück in den Raum“ mehr. */
+function vergissRaum(): void {
+  if (useEinstellungsStore.getState().werte.letzterRaum !== '')
+    void setzeEinstellung('letzterRaum', '');
+}
+
 function trenne(): void {
   abmelden?.();
   abmelden = null;
@@ -139,6 +145,7 @@ function verbinde(d: LobbyDienst, zugang: RaumZugang): void {
     if (sicht.ende) {
       // Entfernt, Raum geschlossen oder selbst gegangen: Die Oberfläche zeigt den Grund.
       trenne();
+      vergissRaum();
       useLobbyStore.setState({ sicht: null, ende: sicht.ende });
       return;
     }
@@ -149,6 +156,9 @@ function verbinde(d: LobbyDienst, zugang: RaumZugang): void {
   };
   abmelden = neu.abonnieren(uebernimm);
   useLobbyStore.setState({ ende: null });
+  // Nach einem Neustart der App geht es mit diesem Code zurück auf den eigenen Platz.
+  if (useEinstellungsStore.getState().werte.letzterRaum !== zugang.raum.code)
+    void setzeEinstellung('letzterRaum', zugang.raum.code);
   uebernimm();
 }
 
@@ -228,6 +238,7 @@ export async function verlasseLobby(): Promise<void> {
     console.warn('Lobby: Verlassen nicht gemeldet.', grund);
   }
   if (verbindung === alt) trenne();
+  vergissRaum();
   useLobbyStore.setState({ sicht: null, ende: null, gross: false });
 }
 

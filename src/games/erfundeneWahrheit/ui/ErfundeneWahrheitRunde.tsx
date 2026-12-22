@@ -23,6 +23,7 @@ import { AntwortOption } from '@/partie/ui/Rueckmeldung';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
+import { Timer } from '@/ui/Timer';
 import { useSchriftFaktor } from '@/ui/zugang';
 import { useTheme } from '@/ui/theme';
 import { useBandFarbe } from '@/ui/Kopfband';
@@ -66,6 +67,8 @@ export function ErfundeneWahrheitRunde(props: Props) {
         timerMs={schritt.timerMs}
         pausiert={pausiert}
         onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}
+        // Lobby: Beim Schreiben verdeckt die Tastatur den Kopf, die Uhr steht am Textfeld.
+        uhrImInhalt={z.schritt === 'erfinden'}
       >
         {z.schritt === 'erfinden' ? (
           <Erfinden {...props} wer={am} />
@@ -137,31 +140,48 @@ function Erfinden(props: Props & { wer: SpielerId }) {
       <Schrift art="klein" gedaempft mittig>
         {t('erfundeneWahrheit.erfindenHinweis')}
       </Schrift>
-      <TextInput
-        value={text}
-        onChangeText={(neu) => {
-          setText(neu.slice(0, EW.maxZeichen));
-          setZuNahHinweis(false);
-        }}
-        maxLength={EW.maxZeichen}
-        multiline
-        placeholder={t('erfundeneWahrheit.eingabe')}
-        placeholderTextColor={farben.textGedaempft}
-        accessibilityLabel={t('erfundeneWahrheit.eingabe')}
-        autoCorrect
-        autoCapitalize="sentences"
-        autoFocus={lobby !== null}
-        testID="ew-eingabe"
-        style={[
-          styles.feld,
-          {
-            borderColor: kraeftigerRand[modus],
-            backgroundColor: farben.flaeche,
-            color: farben.text,
-            fontSize: schriftgroesse.text * faktor,
-          },
-        ]}
-      />
+      <View style={styles.feldZeile}>
+        <TextInput
+          value={text}
+          onChangeText={(neu) => {
+            setText(neu.slice(0, EW.maxZeichen));
+            setZuNahHinweis(false);
+          }}
+          maxLength={EW.maxZeichen}
+          multiline
+          placeholder={t('erfundeneWahrheit.eingabe')}
+          placeholderTextColor={farben.textGedaempft}
+          accessibilityLabel={t('erfundeneWahrheit.eingabe')}
+          autoCorrect
+          autoCapitalize="sentences"
+          autoFocus={lobby !== null}
+          testID="ew-eingabe"
+          style={[
+            styles.feld,
+            styles.flex,
+            {
+              borderColor: kraeftigerRand[modus],
+              backgroundColor: farben.flaeche,
+              color: farben.text,
+              fontSize: schriftgroesse.text * faktor,
+            },
+          ]}
+        />
+        {/* Lobby: Der Erfinder sieht seine Zeit auch, wenn die Tastatur offen ist (Wunsch des
+          Nutzers 22.12.2026). */}
+        {lobby?.frist ? (
+          <Timer
+            key={lobby.frist.name}
+            dauerMs={lobby.frist.dauerMs}
+            bis={lobby.frist}
+            festeZeit
+            laeuft={lobby.frist.endet !== null}
+            groesse={48}
+            gefuellt
+            testID="eingabe-timer"
+          />
+        ) : null}
+      </View>
       {zuNahHinweis ? (
         <Schrift art="klein" mittig accessibilityLiveRegion="polite" testID="ew-zu-nah">
           {t('erfundeneWahrheit.zuNah')}
@@ -375,4 +395,5 @@ const styles = StyleSheet.create({
     textAlignVertical: 'top',
   },
   knoepfe: { flexDirection: 'row', gap: abstand.s },
+  feldZeile: { flexDirection: 'row', alignItems: 'center', gap: abstand.s },
 });

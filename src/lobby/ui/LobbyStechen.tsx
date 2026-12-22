@@ -62,6 +62,7 @@ export function LobbyStechen({ partie, privat, ich, frist, senden }: Props) {
         }
         offen={s.offen}
         spieler={spieler}
+        taetigkeit="schaetzt"
       >
         {kopf}
       </Warten>

@@ -47,6 +47,7 @@ describe('Schema der Einstellungen (SPEC 15.1)', () => {
       rundenzahl: null,
       startchips: 1000,
       wortfilter: false,
+      letzterRaum: '',
     });
   });
 

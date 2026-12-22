@@ -82,10 +82,16 @@ export function JokerTor({
 export function JokerErklaerung({
   onVerstanden,
   wartetText,
+  knopfTitel,
+  fuss,
 }: {
   onVerstanden: () => void;
-  /** Lobby, Mitspieler: statt des Knopfs, auf wen sie warten. Der Host gibt das Ziehen frei. */
+  /** Lobby: statt des Knopfs, auf wen alle warten. */
   wartetText?: string;
+  /** Lobby: „Ich bin bereit“ statt „Verstanden“. */
+  knopfTitel?: string;
+  /** Lobby: unter dem Knopf, wie viele bereit sind. */
+  fuss?: ReactNode;
 }) {
   const { t } = useTranslation();
   const { farben } = useTheme();
@@ -126,8 +132,13 @@ export function JokerErklaerung({
           {wartetText}
         </Schrift>
       ) : (
-        <Knopf titel={t('joker.verstanden')} onPress={onVerstanden} testID="joker-verstanden" />
+        <Knopf
+          titel={knopfTitel ?? t('joker.verstanden')}
+          onPress={onVerstanden}
+          testID="joker-verstanden"
+        />
       )}
+      {fuss}
     </View>
   );
 }

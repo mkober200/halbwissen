@@ -77,6 +77,12 @@ export const einstellungenSchema = z.object({
   rundenzahl: z.number().int().min(RUNDEN_FREI.min).max(RUNDEN_FREI.max).nullable().catch(null),
   /** Hausregel „Wortfilter“ (SPEC 15.4); überall erst aus, auch bei Familie (Wunsch des Nutzers). */
   wortfilter: z.boolean().catch(false),
+  /**
+   * Lobby: Code des Raums, in dem dieses Handy zuletzt war, solange es ihn nicht selbst verlassen
+   * hat. Nach einem Neustart der App führt „Zurück in den Raum“ dorthin (DECISIONS.md „Lobby:
+   * Hängenbleiben und Wiedereinstieg“).
+   */
+  letzterRaum: z.string().catch(''),
 });
 
 export type Einstellungen = z.infer<typeof einstellungenSchema>;

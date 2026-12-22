@@ -2840,3 +2840,31 @@ Format pro Eintrag:
 - **Betrifft:** Modus-Bildschirm („Spiel starten“), Bildschirm Vollversion, Einstellungen > Eigene Fragen
 - **Entscheidung:** Auf „Spiel starten“ steht unter „Lobby beitreten“ eine goldene Karte „Vollversion“, die zur Vorschau führt; wer die Vollversion hat, sieht sie nicht. Die Vorschau zeigt oben Preis und „Kein Abo“, dann alle Vorteile mit Symbol (keine Werbung, 11 Zusatzpakete mit rund 1.000 Fragen, eigene Fragen mit Beispielkarte, eigene Rundenzahl 2–25, beliebig viele Spiele abwählen), danach je Paket eine farbige Kachel mit einer echten Beispielfrage aus dem Paket („Nach Mitternacht“ ohne Beispiel, nur mit 18+), den Hinweis, dass in der Lobby die Vollversion des Hosts reicht, und Kaufen/Wiederherstellen. Der Bildschirm „Eigene Fragen“ hat einen farbigen Kopf mit Zähler, Spielwahl als Kacheln mit Symbol, drei antippbare Satzanfänge je Spiel, eine Live-Vorschau der Frage als Karte, wie sie in der Partie erscheint, und eine Liste nach Spiel gruppiert.
 - **Begründung:** Lars 22.12.2026: „man sollte die vollversion auch bei spiel starten unter lobby beitreten sehen und dann eine vorschau bekommen was sie alles bringt gestalte das so anschaulich wie möglich das man das verlangen hat zu kaufen“ und „eigene fragen auch schöner gestalten also anschaulicher“. Die Beispielfragen kommen per stabiler ID aus /content (`src/entitlements/beispiele.ts`).
+
+## 2026-12-22 · Lobby: Hängenbleiben und Wiedereinstieg
+
+- **Betrifft:** SPEC 4.6, 18.4; Fünf Hinweise in der Lobby, `HostSitzung`, `GastSitzung`, Fehlerfang im Raum, „Modus wählen“; ergänzt „Lobby: Wer offline ist, setzt aus“
+- **Entscheidung:**
+  - **Fünf Hinweise:** Wer geraten hat, sieht die weiteren Hinweise, ob er richtig lag, und wer noch rät. Vorher blieb sein Bildschirm leer, bis alle geraten hatten oder alle Hinweise durch waren (die öffentliche Sicht nannte nicht, wer noch rät). Ein Test prüft das jetzt für alle Spiele.
+  - **Wer den Raum selbst verlässt, setzt nur aus.** Kommt er mit dem Code wieder (z. B. nach einem Neustart der App), bekommt er seinen Platz und seine Chips zurück, wie jemand, der offline war. Vorher galt er als entfernt und kam nie mehr ins Spiel, obwohl er wieder im Raum war. Wen der Host entfernt, der bleibt draußen.
+  - **Zurück auf der Spielkarte:** Wer zurückkommt, bevor das nächste Spiel begonnen hat (Zwischenstand oder Spielkarte), spielt dieses Spiel schon mit. Nur wer mitten in einem Spiel zurückkommt, wartet bis zum nächsten.
+  - **„Zurück in den Raum ABCD“:** Das Handy merkt sich den Code des Raums, bis man ihn selbst verlässt oder der Raum zu Ende ist. Nach einem Neustart der App steht unter „Modus wählen“ ganz oben „Zurück in den Raum“; der Code ist dann schon eingetragen.
+  - **Absturz der Anzeige:** Die Meldung „Hier hakt etwas“ verschwindet von selbst, sobald es in der Partie weitergeht, und bietet „Raum verlassen“. Vorher kam man dort nur mit „Neu anzeigen“ weiter.
+  - **Host-Wechsel:** Kommen Stand und eigene Sicht des neuen Hosts an, bevor das Handy vom Wechsel weiß, werden sie nachgeholt statt verworfen.
+  - **Erfundene Wahrheit:** Die Uhr des Erfinders steht in der Lobby direkt neben dem Textfeld, damit die Tastatur sie nicht verdeckt (oben steht dann keine zweite).
+- **Begründung:** Lars (22.12.2026) meldete aus einer Lobby-Runde: Zweimal blieb jemand in einem Bildschirm hängen und kam auch nach dem Wiederöffnen der App nicht weiter, bei Fünf Hinweise musste eine Person raus und kam nicht mehr rein, nach dem Abstimmen war der Bildschirm leer, und der Erfinder soll die Uhr sehen. Die beiden ersten Fehler passen genau zu diesen Meldungen. Auf echten Handys nachgestellt ist es nicht.
+
+## 2026-12-22 · Lobby: Alle tippen „Bereit“, bevor die Joker gezogen werden
+
+- **Betrifft:** SPEC 8, Lobby-Vorspann; ersetzt „Lobby: Joker erst nach Freigabe durch den Host“
+- **Entscheidung:**
+  - An der Joker-Erklärung tippt jeder, der einen Joker ziehen muss, „Ich bin bereit“. Sind alle bereit, kommen bei allen zugleich die vier verdeckten Karten. Vorher gab der Host allein mit „Joker ziehen“ frei.
+  - Wer bereit ist, sieht „Warten auf …“ und „2 von 4 bereit. Gezogen wird, wenn alle bereit sind.“
+  - Wie auf der Spielkarte: Handys ohne Verbindung werden übersprungen, und der Host kann nach 30 Sekunden „Trotzdem starten“. Dieses „Bereit“ zählt nicht für die Spielkarte; dort tippt jeder noch einmal.
+- **Begründung:** Wunsch von Lars (22.12.2026): „bevor man die joker wählen kann sollte jeder bereit tippen bevor man ziehen kann“.
+
+## 2026-12-22 · Lobby: Beim Warten steht, was die anderen tun
+
+- **Betrifft:** Wartebildschirm der Lobby (`Warten`), alle Spiele
+- **Entscheidung:** Statt immer „Noch 2 überlegen“ steht je nach Spiel und Schritt „stimmen ab“ (Wer von uns …?, Erfundene Wahrheit, „Zählt das?“ bei Exot und Top-10-Liste), „entscheiden sich“ (Glaubst du mir?, Halbe-halbe, Der Topf, Ich trau mir das zu, Wetten vor Ruhige Hand und Buchstabensalat, Finale), „raten“ (Fünf Hinweise, Emoji-Rätsel, Umrisse & Flaggen, Kennst du mich?), „schätzen“ (Schätz & Wette, Stechen), „schreiben“ (Exot, Einer Meinung), „antworten“ (Ganz ehrlich), „bauen“ (Chipturm) und „spielen“ (Geschicklichkeit, Fachgebiet, Höher oder tiefer, Zeitstrahl). Ist einer allein dran (Sprecher, Summer, Erfinder, wer bei Kennst du mich? wählt, wer bei Top-10-Liste oder Ich trau mir das zu dran ist), steht „Lisa ist am Zug“.
+- **Begründung:** Wunsch von Lars (22.12.2026): „da sollte stehen stimmt ab oder entscheidet je nach spiel“.

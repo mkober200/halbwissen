@@ -126,7 +126,7 @@ export function SchaetzWetteLobby({
         ...(tipp ? [tipp] : []),
       ].join(' · ');
   return (
-    <Warten abgegeben={abgegeben} offen={ansicht.offen} spieler={spieler}>
+    <Warten abgegeben={abgegeben} offen={ansicht.offen} spieler={spieler} taetigkeit="schaetzt">
       <FrageKopf frage={frage.frage} unten={unten} />
     </Warten>
   );

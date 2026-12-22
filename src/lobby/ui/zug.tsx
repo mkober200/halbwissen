@@ -78,6 +78,22 @@ export function MeinZug({ spieler, frist, ohneTimer = false, children }: ZugProp
   );
 }
 
+/**
+ * Was die anderen gerade tun, für „Noch 2 stimmen ab“ (Wunsch des Nutzers 22.12.2026: nicht
+ * überall „überlegt“, sondern je nach Spiel).
+ */
+export type Taetigkeit =
+  | 'ueberlegt'
+  | 'stimmtAb'
+  | 'entscheidet'
+  | 'schaetzt'
+  | 'raet'
+  | 'schreibt'
+  | 'spielt'
+  | 'baut'
+  | 'antwortet'
+  | 'tippt';
+
 type WartenProps = {
   /** Was oben steht, z. B. die Frage. */
   children?: ReactNode;
@@ -90,6 +106,8 @@ type WartenProps = {
   ohneUhr?: boolean;
   /** Einer ist allein dran (z. B. der Sprecher): „Lars ist am Zug“ statt „Noch 1 überlegt“. */
   amZug?: boolean;
+  /** Was die anderen tun: „Noch 2 stimmen ab“. Ohne Angabe „überlegen“. */
+  taetigkeit?: Taetigkeit;
 };
 
 /**
@@ -103,6 +121,7 @@ export function Warten({
   spieler,
   ohneUhr = false,
   amZug = false,
+  taetigkeit = 'ueberlegt',
 }: WartenProps) {
   const { t } = useTranslation();
   const { farben } = useTheme();
@@ -126,7 +145,7 @@ export function Warten({
         <Schrift art="etikett" gedaempft style={styles.flex} testID="lobby-noch-dran">
           {amZug && offen.length === 1
             ? t('lobby.istAmZug', { name: spielerMitId(spieler, offen[0]!).name })
-            : t('lobby.nochDran', { count: offen.length })}
+            : t(`lobby.noch.${taetigkeit}`, { count: offen.length })}
         </Schrift>
         {uhr && !ohneUhr && offen.length > 0 ? (
           <Timer
