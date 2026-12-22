@@ -14,7 +14,7 @@
       {
         "titel": "Kurz gesagt",
         "absaetze": [
-          "HALBWISSEN braucht kein Konto, keine E-Mail-Adresse und keine Telefonnummer. Es gibt keine Werbung, kein Tracking und keine Analyse-Dienste.",
+          "HALBWISSEN braucht kein Konto, keine E-Mail-Adresse und keine Telefonnummer. Es gibt keine Werbung, kein Tracking und keine Analyse-Dienste. Die App enthält keine künstliche Intelligenz und gibt keine Daten an KI-Dienste weiter.",
           "Im Spiel an einem Handy bleibt alles auf deinem Gerät. Daten verlassen dein Gerät nur, wenn du eine Lobby öffnest oder einer beitrittst, und wenn die App nach Aktualisierungen sucht."
         ]
       },
@@ -28,7 +28,7 @@
       {
         "titel": "Was nur auf deinem Gerät bleibt",
         "absaetze": [
-          "Dein Name und deine Figur, deine Einstellungen (zum Beispiel Sound, Musik, Hausregeln), die Namen deiner Mitspieler, welche Fragen schon gespielt wurden und eine laufende Partie (für „Partie fortsetzen?“) speichert die App nur auf deinem Gerät. Wir bekommen diese Daten nicht.",
+          "Dein Name und deine Figur, deine Einstellungen (zum Beispiel Sound, Musik, Hausregeln), die Namen deiner Mitspieler, welche Fragen schon gespielt wurden, wie oft jemand ein Spiel schon kennt (für die kurze Einblendung statt der ganzen Spielkarte) und eine laufende Partie (für „Partie fortsetzen?“) speichert die App nur auf deinem Gerät. Wir bekommen diese Daten nicht.",
           "Das Speichern ist nötig, damit die App so funktioniert, wie du es willst (§ 25 Abs. 2 Nr. 2 TDDDG). Du löschst alles, indem du die App löschst."
         ]
       },
@@ -216,6 +216,16 @@
         "was": "Fanfare bei der Siegerehrung",
         "wer": "„Trumpet Fanfare“ von bevibeldesign (freesound.org/s/350428), bearbeitet",
         "lizenz": "CC0 1.0 (gemeinfrei)"
+      },
+      {
+        "was": "Stimme der Erklärungen",
+        "wer": "Künstlich erzeugt mit ElevenLabs (elevenlabs.io), Stimme „Ela“, Modell Eleven v4. Kommerzielle Nutzung im bezahlten Tarif erlaubt.",
+        "lizenz": "Nutzungsbedingungen von ElevenLabs"
+      },
+      {
+        "was": "Einsatz von KI",
+        "wer": "Bei der Entwicklung von HALBWISSEN wurde KI eingesetzt: Programmcode, Fragen, Texte, Figuren und Logo sind mit Claude (Anthropic) entstanden, Klänge und Musik errechnet Code, den Claude geschrieben hat. Die Fakten wurden in einem getrennten Durchgang mit Quellen geprüft, alles wurde in Testrunden gespielt. Die Stimme der Erklärungen ist künstlich erzeugt (ElevenLabs). Die App selbst enthält keine KI.",
+        "lizenz": "Freiwilliger Hinweis (EU-Verordnung über künstliche Intelligenz)"
       },
       {
         "was": "Zahlen in „Höher oder tiefer“ und Fakten in den Fragen",

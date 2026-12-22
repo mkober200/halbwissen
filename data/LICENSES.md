@@ -40,3 +40,14 @@ Dieselbe Liste erscheint später im Bildschirm „Lizenzen“ der App.
 | Bundesländer-Umrisse (`data/umrisse/bundeslaender.geojson`)                 | Natural Earth 1:10m „Admin 1 – States, Provinces“      | gemeinfrei                                          | Natural Earth (https://www.naturalearthdata.com)                           |
 | Flaggen (`content/umrisseFlaggen`, verkleinert)                             | npm-Paket `flag-icons` 7.9.0                           | MIT                                                 | Panayiotis Lipiridis und Mitwirkende (https://github.com/lipis/flag-icons) |
 | Deutsche Ländernamen                                                        | npm-Paket `i18n-iso-countries` 7.14.0                  | MIT                                                 | Michael Wittig und Mitwirkende                                             |
+
+## Klänge, Musik und Stimme
+
+| Asset                                                       | Quelle                                                                                    | Lizenz                                                                       | Urheber                                                                    |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Klänge und Hintergrundmusik (`assets/klaenge/*.wav`)        | selbst errechnet mit `scripts/klaenge.ts` und `scripts/klangBausteine.ts`                 | gehört zum Projekt                                                           | HALBWISSEN (Code mit Claude geschrieben, siehe `docs/recht/ki-nutzung.md`) |
+| Fanfare bei der Siegerehrung (`assets/klaenge/fanfare.mp3`) | „Trumpet Fanfare“, https://freesound.org/s/350428, bearbeitet                             | CC0 1.0 (gemeinfrei)                                                         | bevibeldesign (freesound.org)                                              |
+| Stimme der Erklärvideos (`assets/erklaerungen/*/ton.mp3`)   | ElevenLabs Text-zu-Sprache, Stimme „Ela“, Modell Eleven v4; Texte in `data/erklaerungen/` | kommerzielle Nutzung im bezahlten Tarif (Starter), keine Namensnennung nötig | künstlich erzeugt (ElevenLabs); Texte HALBWISSEN                           |
+| Bilder der Erklärvideos (`assets/erklaerungen/*/*.jpg`)     | Bildschirmfotos der App                                                                   | gehört zum Projekt                                                           | HALBWISSEN                                                                 |
+
+Wo beim Bau KI benutzt wurde, steht in `docs/recht/ki-nutzung.md`.
