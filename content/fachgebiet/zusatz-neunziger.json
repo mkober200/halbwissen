@@ -3,7 +3,7 @@
     "id": "fg-900201",
     "spiel": "fachgebiet",
     "kategorie": "Kurioses",
-    "schwierigkeit": 1,
+    "schwierigkeit": 2,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:neunziger"],
@@ -67,7 +67,7 @@
     "spiel": "fachgebiet",
     "kategorie": "Film & Fernsehen",
     "schwierigkeit": 1,
-    "altersstufe": "standard",
+    "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:neunziger"],
     "version": 1,
@@ -129,7 +129,7 @@
     "id": "fg-900205",
     "spiel": "fachgebiet",
     "kategorie": "Alltag & Deutschland",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:neunziger"],
@@ -156,6 +156,311 @@
         "frage": "Welches Wort wählte die Gesellschaft für deutsche Sprache zum Wort des Jahres 2002?",
         "optionen": ["Ich-AG", "Klimakatastrophe", "Teuro", "Handygeneration"],
         "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-911001",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "quelle": "Academy of Motion Picture Arts and Sciences; Universal Pictures",
+    "thema": "Kinohits der 90er",
+    "fragen": [
+      {
+        "frage": "Wer spielte die Titelrolle in „Forrest Gump“?",
+        "optionen": ["Kevin Costner", "Tom Hanks", "Robin Williams", "Jim Carrey"],
+        "richtig": 1
+      },
+      {
+        "frage": "Welche Schauspielerin spielte 1990 die Hauptrolle in „Pretty Woman“?",
+        "optionen": ["Meg Ryan", "Sandra Bullock", "Demi Moore", "Julia Roberts"],
+        "richtig": 3
+      },
+      {
+        "frage": "In welchem Film von 1993 fliehen Besucher eines Freizeitparks auf einer Insel vor Dinosauriern?",
+        "optionen": ["Jurassic Park", "Godzilla", "Twister", "Independence Day"],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-911002",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "quelle": "Europäische Zentralbank; Deutsche Bundesbank",
+    "thema": "Der Euro",
+    "fragen": [
+      {
+        "frage": "In welcher Stadt hat die Europäische Zentralbank ihren Sitz?",
+        "optionen": ["Brüssel", "Luxemburg", "Frankfurt am Main", "Straßburg"],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche Euromünze ist die kleinste?",
+        "optionen": ["1 Cent", "2 Cent", "5 Cent", "10 Cent"],
+        "richtig": 0
+      },
+      {
+        "frage": "Was zeigen die deutschen 1- und 2-Euro-Münzen?",
+        "optionen": [
+          "Das Brandenburger Tor",
+          "Einen Eichenzweig",
+          "Das Reichstagsgebäude",
+          "Den Bundesadler"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-911003",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "quelle": "Sega; Nintendo; Sony Interactive Entertainment",
+    "thema": "Konsolen der 90er",
+    "fragen": [
+      {
+        "frage": "Wie hieß die letzte Spielkonsole von Sega, die 1998 in Japan erschien?",
+        "optionen": ["Saturn", "Dreamcast", "Mega CD", "Game Gear"],
+        "richtig": 1
+      },
+      {
+        "frage": "Welches Spiel lag dem ersten Game Boy in Europa beim Kauf bei?",
+        "optionen": ["Super Mario Land", "Pokémon Rot", "Tetris", "The Legend of Zelda"],
+        "richtig": 2
+      },
+      {
+        "frage": "Welches Tier ist Crash, der Held der PlayStation-Spiele „Crash Bandicoot“?",
+        "optionen": ["Ein Fuchs", "Ein Wombat", "Ein Opossum", "Ein Nasenbeutler"],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-911004",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "quelle": "Microsoft; Netscape Communications",
+    "thema": "Am PC um das Jahr 2000",
+    "fragen": [
+      {
+        "frage": "Wie hieß die sprechende Büroklammer, die in Microsoft Office ungefragt Hilfe anbot, auf Deutsch?",
+        "optionen": ["Paul Papier", "Karl Klammer", "Otto Ordner", "Max Maus"],
+        "richtig": 1
+      },
+      {
+        "frage": "Welcher Browser verlor Ende der 90er den „Browserkrieg“ gegen den Internet Explorer?",
+        "optionen": ["Opera", "Mosaic", "Netscape Navigator", "Firefox"],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie hieß das Windows-Spiel, bei dem man auf einem Raster versteckten Minen ausweichen muss?",
+        "optionen": ["Minesweeper", "Solitär", "Hearts", "3D Pinball"],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-911005",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "quelle": "Official Charts Company; Billboard",
+    "thema": "Boygroups und Girlgroups",
+    "fragen": [
+      {
+        "frage": "Mit welcher Boygroup wurde Justin Timberlake berühmt?",
+        "optionen": ["Backstreet Boys", "Boyzone", "*NSYNC", "Westlife"],
+        "richtig": 2
+      },
+      {
+        "frage": "Aus welchem Land kommt die Boygroup Westlife?",
+        "optionen": ["England", "Irland", "Schottland", "USA"],
+        "richtig": 1
+      },
+      {
+        "frage": "Mit welcher Gruppe wurde Beyoncé berühmt?",
+        "optionen": ["Destiny’s Child", "All Saints", "Sugababes", "TLC"],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-911006",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "quelle": "ProSieben; Sat.1; Hape Kerkeling",
+    "thema": "Comedy im deutschen Fernsehen",
+    "fragen": [
+      {
+        "frage": "Welche Sendung moderierte Stefan Raab ab 1999 auf ProSieben?",
+        "optionen": ["Schlag den Raab", "Die Harald Schmidt Show", "Wetten, dass..?", "TV total"],
+        "richtig": 3
+      },
+      {
+        "frage": "Mit welcher Kunstfigur, einem Lokalreporter aus Grevenbroich, hatte Hape Kerkeling in den 2000ern großen Erfolg?",
+        "optionen": ["Horst Schlämmer", "Siggi Schwäbli", "Uschi Blum", "Hannilein"],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie hieß die Sat.1-Sendung, in der Anke Engelke und Bastian Pastewka ab 1996 die Nachrichten der Woche parodierten?",
+        "optionen": ["RTL Samstag Nacht", "Die Wochenshow", "Switch", "Freitag Nacht News"],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-911007",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "quelle": "Buffalo Boots GmbH; Duden",
+    "thema": "Mode der 90er und 2000er",
+    "fragen": [
+      {
+        "frage": "Wie hieß die Marke der klobigen Plateau-Turnschuhe, die durch die Spice Girls berühmt wurden?",
+        "optionen": ["Converse", "Vans", "Buffalo", "Dr. Martens"],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie heißt die weite Hose mit aufgesetzten Taschen an den Beinen, die in den 2000ern überall zu sehen war?",
+        "optionen": ["Karottenhose", "Cargohose", "Schlaghose", "Haremshose"],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie hieß das eng anliegende Halsband aus gedehntem Plastikfaden, das in den 90ern Kult war?",
+        "optionen": ["Panzerkette", "Perlenkette", "Gliederkette", "Tattoo-Kette"],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-911008",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "quelle": "RTL; ProSieben; Sat.1",
+    "thema": "Daily Soaps und Nachmittagsfernsehen",
+    "fragen": [
+      {
+        "frage": "Welche Daily Soap läuft seit 1992 und ist damit die älteste im deutschen Fernsehen?",
+        "optionen": ["Gute Zeiten, schlechte Zeiten", "Verbotene Liebe", "Marienhof", "Unter uns"],
+        "richtig": 0
+      },
+      {
+        "frage": "Auf welchem Sender lief die Talkshow „Arabella“?",
+        "optionen": ["RTL", "Sat.1", "ProSieben", "RTL II"],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie hieß die Gerichtsshow mit einer echten Richterin, die ab 1999 bei Sat.1 lief?",
+        "optionen": [
+          "Richter Alexander Hold",
+          "Das Familiengericht",
+          "Streit um drei",
+          "Richterin Barbara Salesch"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-911009",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "quelle": "Iomega; Sony; DVD Forum",
+    "thema": "Speichermedien",
+    "fragen": [
+      {
+        "frage": "Wie hieß die 100-Megabyte-Diskette der Firma Iomega, die Ende der 90er beliebt war?",
+        "optionen": ["Jaz", "ZIP", "SuperDisk", "MiniDisc"],
+        "richtig": 1
+      },
+      {
+        "frage": "Welche Firma brachte 1992 die MiniDisc heraus?",
+        "optionen": ["Philips", "Panasonic", "Toshiba", "Sony"],
+        "richtig": 3
+      },
+      {
+        "frage": "Wofür steht DVD nach der gängigsten Erklärung?",
+        "optionen": [
+          "Digital Versatile Disc",
+          "Digital Video Device",
+          "Data Visual Disk",
+          "Direct Video Drive"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-911010",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "quelle": "Mars Wrigley (Unternehmensgeschichte)",
+    "thema": "Süßigkeiten der 90er",
+    "fragen": [
+      {
+        "frage": "Unter welchem Namen gab es den Schokoriegel Twix in Deutschland bis 1991?",
+        "optionen": ["Treets", "Banjo", "Raider", "Nuts"],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie hieß der Kaugummi von Hubba Bubba, der als fast zwei Meter langes Band in einer runden Dose steckte?",
+        "optionen": ["Bubble Tape", "Big Red", "Airwaves", "Chewits"],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie hieß der extrem saure Kaugummi mit flüssiger Füllung, mit dem man sich in den 90ern gegenseitig auf die Probe stellte?",
+        "optionen": ["Mentos", "Center Shock", "Hitschler", "Brause-Ufo"],
+        "richtig": 1
       }
     ]
   }

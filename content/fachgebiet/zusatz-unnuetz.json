@@ -3,7 +3,7 @@
     "id": "fg-900901",
     "spiel": "fachgebiet",
     "kategorie": "Wissenschaft & Technik",
-    "schwierigkeit": 2,
+    "schwierigkeit": 3,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:unnuetz"],
@@ -120,7 +120,7 @@
     "id": "fg-900904",
     "spiel": "fachgebiet",
     "kategorie": "Geschichte",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:unnuetz"],
@@ -149,7 +149,7 @@
     "id": "fg-900905",
     "spiel": "fachgebiet",
     "kategorie": "Alltag & Deutschland",
-    "schwierigkeit": 1,
+    "schwierigkeit": 2,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:unnuetz"],
@@ -186,6 +186,331 @@
           "Zum Druckausgleich zwischen den Scheiben"
         ],
         "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-918001",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "quelle": "Duden, Stichwörter „Mainhattan“, „Millionendorf“, „Bundesdorf“",
+    "thema": "Spitznamen deutscher Städte",
+    "fragen": [
+      {
+        "frage": "Welche Stadt nennt man wegen ihrer Hochhäuser „Mainhattan“?",
+        "optionen": ["Offenbach", "Würzburg", "Frankfurt am Main", "Mainz"],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche Stadt wird scherzhaft „Millionendorf“ genannt?",
+        "optionen": ["München", "Hamburg", "Köln", "Berlin"],
+        "richtig": 0
+      },
+      {
+        "frage": "Welche Stadt nannte man als Regierungssitz der alten Bundesrepublik spöttisch „Bundesdorf“?",
+        "optionen": ["Karlsruhe", "Wiesbaden", "Kassel", "Bonn"],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-918002",
+    "spiel": "fachgebiet",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "quelle": "Lacoste (Markengeschichte); Stellantis (Peugeot); Porsche AG",
+    "thema": "Tiere in Firmenlogos",
+    "fragen": [
+      {
+        "frage": "Welches Tier trägt die Modemarke Lacoste im Logo?",
+        "optionen": ["Einen Tiger", "Ein Krokodil", "Ein Pferd", "Einen Adler"],
+        "richtig": 1
+      },
+      {
+        "frage": "Welches Tier zeigt das Logo des Autoherstellers Peugeot?",
+        "optionen": ["Einen Bären", "Einen Adler", "Einen Stier", "Einen Löwen"],
+        "richtig": 3
+      },
+      {
+        "frage": "Welches Tier steht in der Mitte des Porsche-Wappens?",
+        "optionen": ["Ein Pferd", "Ein Hirsch", "Ein Stier", "Ein Löwe"],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-918003",
+    "spiel": "fachgebiet",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "quelle": "Deutsches Jagd- und Fischereimuseum München (Wolpertinger); Stadt Neustadt an der Weinstraße (Elwetritschebrunnen); Encyclopaedia Britannica, „Yeti“",
+    "thema": "Fabelwesen",
+    "fragen": [
+      {
+        "frage": "In welchem Gebirge soll der Yeti leben?",
+        "optionen": ["In den Anden", "In den Alpen", "Im Himalaya", "In den Rocky Mountains"],
+        "richtig": 2
+      },
+      {
+        "frage": "Aus welcher Gegend stammt der Wolpertinger, ein Fabeltier mit Geweih und Flügeln?",
+        "optionen": ["Aus Bayern", "Aus Ostfriesland", "Aus dem Saarland", "Aus Mecklenburg"],
+        "richtig": 0
+      },
+      {
+        "frage": "Wo jagt man der Sage nach den Elwetritsch, einen hühnerartigen Fabelvogel?",
+        "optionen": ["Im Allgäu", "In Thüringen", "Im Spreewald", "In der Pfalz"],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-918004",
+    "spiel": "fachgebiet",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "quelle": "Pschyrembel Klinisches Wörterbuch; Duden",
+    "thema": "Wie heißt das eigentlich?",
+    "fragen": [
+      {
+        "frage": "Wie heißt die kleine Rinne zwischen Nase und Oberlippe?",
+        "optionen": ["Septum", "Philtrum", "Glabella", "Kolumella"],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißt die glatte Stelle zwischen den Augenbrauen?",
+        "optionen": ["Glabella", "Philtrum", "Lunula", "Uvula"],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher Nerv sorgt für das Kribbeln, wenn man sich den „Musikantenknochen“ am Ellenbogen stößt?",
+        "optionen": ["Der Ischiasnerv", "Der Speichennerv", "Der Gesichtsnerv", "Der Ellennerv"],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-918005",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "quelle": "Duden; Brockhaus, Stichwörter „Gros“, „Stiege“, „Bäckerdutzend“",
+    "thema": "Alte Zählmaße",
+    "fragen": [
+      {
+        "frage": "Wie viele Stück sind ein „Bäckerdutzend“?",
+        "optionen": ["12", "13", "14", "15"],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie viele Stück sind ein „Gros“, also ein Dutzend Dutzend?",
+        "optionen": ["120", "100", "144", "160"],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie viele Stück sind eine „Stiege“, eine alte Zählmenge etwa für Eier oder Garben?",
+        "optionen": ["10", "15", "30", "20"],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-918006",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "quelle": "Sueton, Vespasian 23; Livius, Ab urbe condita V 47; Duden, Herkunftswörterbuch",
+    "thema": "Kurioses aus dem alten Rom",
+    "fragen": [
+      {
+        "frage": "Was besteuerte Kaiser Vespasian, was zum Spruch „Geld stinkt nicht“ führte?",
+        "optionen": [
+          "Urin aus öffentlichen Latrinen",
+          "Den Handel mit Knoblauch",
+          "Fischsoße aus Spanien",
+          "Mist aus den Pferdeställen"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welche Tiere retteten der Sage nach das Kapitol vor einem nächtlichen Angriff der Gallier?",
+        "optionen": ["Hunde", "Pferde", "Gänse", "Raben"],
+        "richtig": 2
+      },
+      {
+        "frage": "Woher kommt das Wort „Kandidat“?",
+        "optionen": [
+          "Von „candela“, der Kerze",
+          "Von der weißen Toga der Bewerber",
+          "Von „cantare“, dem Singen",
+          "Von „canis“, dem Hund"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-918007",
+    "spiel": "fachgebiet",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "quelle": "Duden, Band 11: Redewendungen",
+    "thema": "Zahlen in Redewendungen",
+    "fragen": [
+      {
+        "frage": "Auf welcher Wolke schwebt man, wenn man sehr verliebt oder glücklich ist?",
+        "optionen": ["Auf Wolke drei", "Auf Wolke sieben", "Auf Wolke neun", "Auf Wolke zwölf"],
+        "richtig": 1
+      },
+      {
+        "frage": "Das wievielte Rad am Wagen ist jemand, der überflüssig ist?",
+        "optionen": ["Das vierte", "Das sechste", "Das fünfte", "Das dritte"],
+        "richtig": 2
+      },
+      {
+        "frage": "Wer etwas ahnt, das man nicht sehen kann, hat einen …",
+        "optionen": ["sechsten Sinn", "siebten Sinn", "achten Sinn", "fünften Sinn"],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-918008",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "quelle": "Beiersdorf AG; Ferrero Deutschland; EDEKA-Verband (Unternehmensgeschichte)",
+    "thema": "Was Markennamen bedeuten",
+    "fragen": [
+      {
+        "frage": "Was bedeutet der aus dem Lateinischen abgeleitete Markenname „Nivea“?",
+        "optionen": ["Die Weiche", "Die Reine", "Die Schneeweiße", "Die Frische"],
+        "richtig": 2
+      },
+      {
+        "frage": "Wofür steht der Name der Waffel „Hanuta“?",
+        "optionen": [
+          "Haselnusstafel",
+          "Hanseatische Nusstüte",
+          "Halbe Nusstorte",
+          "Hafer-Nuss-Taler"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wofür stand „Edeka“ ursprünglich?",
+        "optionen": [
+          "Erste Deutsche Kaufhaus-AG",
+          "Einkaufsgenossenschaft der Kolonialwarenhändler",
+          "Einheitliche Deutsche Kassen",
+          "Echt Deutsche Kaufleute"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-918009",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "quelle": "Hessisches Statistisches Landesamt; Gemeinde Tarsdorf (Oberösterreich); Visit Wales",
+    "thema": "Seltsame Ortsnamen",
+    "fragen": [
+      {
+        "frage": "In welchem Bundesland liegt die Gemeinde Linsengericht?",
+        "optionen": ["Bayern", "Niedersachsen", "Sachsen", "Hessen"],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie heißt das österreichische Dorf Fucking seit dem 1. Januar 2021?",
+        "optionen": ["Fugging", "Fuckingdorf", "Fuggerau", "Fuchsing"],
+        "richtig": 0
+      },
+      {
+        "frage": "In welchem Teil Großbritanniens liegt der Ort, dessen 58 Buchstaben langer Name mit „Llanfairpwllgwyngyll“ beginnt?",
+        "optionen": ["Schottland", "Wales", "England", "Nordirland"],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-918010",
+    "spiel": "fachgebiet",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "quelle": "The Strong National Museum of Play; Hasbro (Play-Doh); Wham-O (Frisbee)",
+    "thema": "Spielzeug mit überraschender Herkunft",
+    "fragen": [
+      {
+        "frage": "Wofür wurde die Knetmasse Play-Doh ursprünglich hergestellt?",
+        "optionen": [
+          "Als Abdruckmasse für Zahnärzte",
+          "Als Tapetenreiniger",
+          "Als Fensterkitt",
+          "Als Dichtmasse für Rohre"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Was warfen sich Studenten in den USA zu, bevor es die Frisbee gab?",
+        "optionen": [
+          "Kuchenformen aus Blech",
+          "Deckel von Farbeimern",
+          "Alte Schallplatten",
+          "Radkappen"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Woran arbeitete der Marineingenieur Richard James, als er auf die Spiralfeder „Slinky“ kam?",
+        "optionen": [
+          "An Federn für Bürostühle",
+          "An einem Katzenspielzeug",
+          "An Federn für empfindliche Schiffsinstrumente",
+          "An einem Sprungseil"
+        ],
+        "richtig": 2
       }
     ]
   }

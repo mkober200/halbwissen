@@ -4,7 +4,7 @@
     "spiel": "fachgebiet",
     "kategorie": "Wissenschaft & Technik",
     "schwierigkeit": 1,
-    "altersstufe": "standard",
+    "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:technik"],
     "version": 1,
@@ -33,7 +33,7 @@
     "spiel": "fachgebiet",
     "kategorie": "Kurioses",
     "schwierigkeit": 1,
-    "altersstufe": "standard",
+    "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:technik"],
     "version": 1,
@@ -134,7 +134,7 @@
     "id": "fg-901005",
     "spiel": "fachgebiet",
     "kategorie": "Wissenschaft & Technik",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:technik"],
@@ -161,6 +161,316 @@
         "frage": "Welches Programm von DeepMind besiegte 2016 den Go-Spitzenspieler Lee Sedol?",
         "optionen": ["Deep Blue", "Watson", "AlphaGo", "Stockfish"],
         "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-919001",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "quelle": "Microsoft Support, „Tastenkombinationen in Windows“",
+    "thema": "Tastenkürzel am Computer",
+    "fragen": [
+      {
+        "frage": "Was macht die Tastenkombination Strg + C?",
+        "optionen": ["Kopieren", "Ausschneiden", "Einfügen", "Speichern"],
+        "richtig": 0
+      },
+      {
+        "frage": "Mit welcher Tastenkombination macht man den letzten Schritt meist rückgängig?",
+        "optionen": ["Strg + Y", "Strg + Z", "Strg + R", "Strg + U"],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißt die Taste, mit der man dauerhaft in Großbuchstaben schreibt?",
+        "optionen": ["Umschalttaste", "Tabulatortaste", "Feststelltaste", "Alt-Taste"],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-919002",
+    "spiel": "fachgebiet",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "quelle": "Microsoft; Sega; Nintendo",
+    "thema": "Spielkonsolen",
+    "fragen": [
+      {
+        "frage": "Welche Firma stellt die Spielkonsole Xbox her?",
+        "optionen": ["Sony", "Nintendo", "Sega", "Microsoft"],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie heißt der blaue Igel aus den Videospielen von Sega?",
+        "optionen": ["Sonic", "Knuckles", "Spyro", "Crash"],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie heißt die Nintendo-Konsole von 2017, mit der man am Fernseher und unterwegs spielen kann?",
+        "optionen": ["Wii U", "Switch", "GameCube", "Nintendo DS"],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-919003",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "quelle": "Pixar (WALL·E, 2008); Lucasfilm; Orion Pictures (Terminator, 1984)",
+    "thema": "Roboter im Film",
+    "fragen": [
+      {
+        "frage": "Wie heißt der kleine Müllroboter im Pixar-Film von 2008?",
+        "optionen": ["EVE", "Baymax", "WALL·E", "Johnny 5"],
+        "richtig": 2
+      },
+      {
+        "frage": "In welchem Film spielt Arnold Schwarzenegger eine Kampfmaschine aus der Zukunft?",
+        "optionen": ["RoboCop", "Predator", "Total Recall", "Terminator"],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie heißt der goldene, sehr förmliche Protokolldroide aus „Star Wars“?",
+        "optionen": ["C-3PO", "R2-D2", "BB-8", "K-2SO"],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-919004",
+    "spiel": "fachgebiet",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "quelle": "Adobe (PDF); W3C (HTML); IEC 60050 (LED)",
+    "thema": "Abkürzungen der Technik",
+    "fragen": [
+      {
+        "frage": "Wofür steht die Abkürzung PDF?",
+        "optionen": [
+          "Printable Data File",
+          "Portable Document Format",
+          "Public Document Form",
+          "Personal Digital File"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wofür steht die Abkürzung LED?",
+        "optionen": [
+          "Low Energy Device",
+          "Laser Emission Display",
+          "Light-Emitting Diode",
+          "Light Electric Dimmer"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wofür steht HTML, die Sprache, in der Webseiten geschrieben sind?",
+        "optionen": [
+          "High Transfer Mail Language",
+          "Home Tool Markup Language",
+          "Hyperlink Text Media Logic",
+          "Hypertext Markup Language"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-919005",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "quelle": "EU Agency for the Space Programme (EUSPA); Roskosmos; China Satellite Navigation Office",
+    "thema": "Satellitennavigation",
+    "fragen": [
+      {
+        "frage": "Wie heißt das Satellitennavigationssystem der Europäischen Union?",
+        "optionen": ["Galileo", "Copernicus", "Kepler", "Ariane"],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie heißt das russische Satellitennavigationssystem?",
+        "optionen": ["SPUTNIK", "GLONASS", "MIR-NAV", "SOJUS"],
+        "richtig": 1
+      },
+      {
+        "frage": "Welches Land betreibt das Satellitennavigationssystem BeiDou?",
+        "optionen": ["Japan", "Indien", "China", "Südkorea"],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-919006",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "quelle": "ADAC; Bundesnetzagentur, Ladesäulenverordnung",
+    "thema": "Elektroautos",
+    "fragen": [
+      {
+        "frage": "Wie nennt man es, wenn ein Elektroauto beim Bremsen Strom zurückgewinnt?",
+        "optionen": ["Induktion", "Kompression", "Konvektion", "Rekuperation"],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher Stecker ist in Europa an öffentlichen Ladesäulen für Wechselstrom Standard?",
+        "optionen": ["Typ 2", "Typ 1", "Schuko", "CHAdeMO"],
+        "richtig": 0
+      },
+      {
+        "frage": "In welcher Einheit gibt man an, wie viel Energie in den Akku eines Elektroautos passt?",
+        "optionen": ["Kilowatt", "Kilowattstunden", "Volt", "Ampere"],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-919007",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "quelle": "Bundesamt für Sicherheit in der Informationstechnik (BSI)",
+    "thema": "Sicher im Netz",
+    "fragen": [
+      {
+        "frage": "Wie nennt man gefälschte Mails, mit denen Betrüger Passwörter oder Kontodaten abgreifen wollen?",
+        "optionen": ["Sniffing", "Trolling", "Phishing", "Spamming"],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie heißt Schadsoftware, die Daten verschlüsselt und für die Freigabe Lösegeld verlangt?",
+        "optionen": ["Spyware", "Adware", "Firmware", "Ransomware"],
+        "richtig": 3
+      },
+      {
+        "frage": "Was bedeutet Zwei-Faktor-Authentisierung?",
+        "optionen": [
+          "Man meldet sich mit zwei verschiedenen Nachweisen an",
+          "Das Passwort braucht zwei Sonderzeichen",
+          "Zwei Personen müssen die Anmeldung erlauben",
+          "Man muss das Passwort zweimal eintippen"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-919008",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "quelle": "CERN, „The birth of the Web“; National Center for Supercomputing Applications (NCSA)",
+    "thema": "Die Erfindung des Webs",
+    "fragen": [
+      {
+        "frage": "Wer gilt als Erfinder des World Wide Web?",
+        "optionen": ["Vint Cerf", "Tim Berners-Lee", "Bill Gates", "Marc Andreessen"],
+        "richtig": 1
+      },
+      {
+        "frage": "An welcher Forschungseinrichtung entstand das World Wide Web?",
+        "optionen": ["MIT", "NASA", "CERN", "Fraunhofer"],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie hieß der grafische Webbrowser von 1993, der das Web für viele erst bekannt machte?",
+        "optionen": ["Netscape", "Opera", "Lynx", "Mosaic"],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-919009",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "quelle": "Deutsches Technikmuseum Berlin; Deutsches Rundfunkarchiv",
+    "thema": "Fernsehtechnik",
+    "fragen": [
+      {
+        "frage": "Welcher deutsche Ingenieur entwickelte bei Telefunken das Farbfernsehsystem PAL?",
+        "optionen": ["Walter Bruch", "Manfred von Ardenne", "Paul Nipkow", "Karl Ferdinand Braun"],
+        "richtig": 0
+      },
+      {
+        "frage": "Nach welchem Physiker ist die Bildröhre alter Fernseher im Deutschen benannt?",
+        "optionen": ["Nipkow", "Braun", "Hertz", "Röntgen"],
+        "richtig": 1
+      },
+      {
+        "frage": "Welches Farbfernsehsystem nutzte Frankreich statt PAL?",
+        "optionen": ["NTSC", "MAC", "SECAM", "DVB"],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-919010",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "quelle": "SD Association; Philips, Unternehmensgeschichte",
+    "thema": "Speichermedien",
+    "fragen": [
+      {
+        "frage": "Wie heißen Datenspeicher ohne bewegliche Teile, die in Laptops die Festplatte abgelöst haben?",
+        "optionen": ["HDD", "RAM", "DVD", "SSD"],
+        "richtig": 3
+      },
+      {
+        "frage": "Wofür steht SD bei der Speicherkarte, die in vielen Kameras steckt?",
+        "optionen": ["Secure Digital", "Small Disk", "Super Data", "Storage Device"],
+        "richtig": 0
+      },
+      {
+        "frage": "Welche Firma brachte 1963 die Musikkassette heraus?",
+        "optionen": ["Sony", "Philips", "Grundig", "BASF"],
+        "richtig": 1
       }
     ]
   }

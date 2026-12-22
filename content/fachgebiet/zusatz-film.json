@@ -4,7 +4,7 @@
     "spiel": "fachgebiet",
     "kategorie": "Film & Fernsehen",
     "schwierigkeit": 1,
-    "altersstufe": "standard",
+    "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:film"],
     "version": 1,
@@ -33,7 +33,7 @@
     "spiel": "fachgebiet",
     "kategorie": "Film & Fernsehen",
     "schwierigkeit": 1,
-    "altersstufe": "standard",
+    "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:film"],
     "version": 1,
@@ -61,7 +61,7 @@
     "id": "fg-900603",
     "spiel": "fachgebiet",
     "kategorie": "Film & Fernsehen",
-    "schwierigkeit": 2,
+    "schwierigkeit": 3,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:film"],
@@ -150,6 +150,321 @@
       {
         "frage": "Wie heißt der Effekt aus „Matrix“, bei dem die Kamera um den in der Luft erstarrten Neo zu kreisen scheint?",
         "optionen": ["Slow Burn", "Frozen Frame", "Bullet Time", "Matrix Spin"],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-915001",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "quelle": "DreamWorks Animation",
+    "thema": "DreamWorks-Animationsfilme",
+    "fragen": [
+      {
+        "frage": "In welchem Film lebt ein grüner Oger allein in einem Sumpf, bis Märchenfiguren ihn stören?",
+        "optionen": ["Shrek", "Madagascar", "Kung Fu Panda", "Große Haie – Kleine Fische"],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie heißt der schwarze Drache, mit dem sich Hicks in „Drachenzähmen leicht gemacht“ anfreundet?",
+        "optionen": ["Fuchur", "Ohnezahn", "Smaug", "Mushu"],
+        "richtig": 1
+      },
+      {
+        "frage": "Wen soll Shrek für Lord Farquaad aus einem Turm befreien?",
+        "optionen": ["Rapunzel", "Dornröschen", "Prinzessin Fiona", "Aschenputtel"],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-915002",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "quelle": "CBS; AMC; NBC",
+    "thema": "Berühmte Serienfiguren",
+    "fragen": [
+      {
+        "frage": "In welcher Serie arbeitet der Physiker Sheldon Cooper?",
+        "optionen": ["How I Met Your Mother", "Scrubs", "The Big Bang Theory", "Friends"],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie heißt der Chemielehrer, der in „Breaking Bad“ zum Drogenkoch wird?",
+        "optionen": ["Jesse Pinkman", "Saul Goodman", "Hank Schrader", "Walter White"],
+        "richtig": 3
+      },
+      {
+        "frage": "Welche Figur aus „Friends“ arbeitet als Köchin?",
+        "optionen": ["Monica Geller", "Rachel Green", "Phoebe Buffay", "Carol Willick"],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-915003",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "quelle": "Hollywood Pictures, The Sixth Sense (1999); Warner Bros., Shining (1980); Stephen King",
+    "thema": "Horrorfilme",
+    "fragen": [
+      {
+        "frage": "In welchem Film sagt ein Junge den berühmten Satz „Ich sehe tote Menschen“?",
+        "optionen": ["The Others", "The Sixth Sense", "Poltergeist", "Das Omen"],
+        "richtig": 1
+      },
+      {
+        "frage": "In welchem Hotel verbringt Jack Torrance mit seiner Familie den Winter in „Shining“?",
+        "optionen": ["Bates Motel", "Hotel Cortez", "Grand Hotel", "Overlook Hotel"],
+        "richtig": 3
+      },
+      {
+        "frage": "Wer schrieb die Romane, nach denen „Carrie“, „Es“ und „Friedhof der Kuscheltiere“ verfilmt wurden?",
+        "optionen": ["Dean Koontz", "Clive Barker", "Stephen King", "H. P. Lovecraft"],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-915004",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "quelle": "filmportal.de; ARD (Sechs auf einen Streich); Wilhelm Hauff",
+    "thema": "Märchenfilme",
+    "fragen": [
+      {
+        "frage": "Bei welchem Schloss in Sachsen wurde „Drei Haselnüsse für Aschenbrödel“ zum Teil gedreht?",
+        "optionen": [
+          "Albrechtsburg Meißen",
+          "Schloss Moritzburg",
+          "Schloss Pillnitz",
+          "Festung Königstein"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welches Märchen von Wilhelm Hauff erzählt vom Köhler Peter Munk, der sein Herz gegen einen Stein tauscht?",
+        "optionen": ["Zwerg Nase", "Der kleine Muck", "Kalif Storch", "Das kalte Herz"],
+        "richtig": 3
+      },
+      {
+        "frage": "Unter welchem Titel zeigt die ARD seit 2008 jedes Jahr neue Märchenverfilmungen?",
+        "optionen": [
+          "Märchenperlen",
+          "SimsalaGrimm",
+          "Sechs auf einen Streich",
+          "Die Märchenbraut"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-915005",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "quelle": "Academy of Motion Picture Arts and Sciences; Lucasfilm; DreamWorks Pictures",
+    "thema": "Steven Spielberg",
+    "fragen": [
+      {
+        "frage": "Für welchen Film bekam Steven Spielberg seinen ersten Oscar als bester Regisseur?",
+        "optionen": [
+          "Der weiße Hai",
+          "E.T. – Der Außerirdische",
+          "Schindlers Liste",
+          "Jurassic Park"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welcher Spielberg-Film beginnt mit der Landung der Alliierten am Omaha Beach in der Normandie?",
+        "optionen": ["Der Soldat James Ryan", "Das Reich der Sonne", "Gefährten", "München"],
+        "richtig": 0
+      },
+      {
+        "frage": "Bei welcher Filmreihe führte Spielberg Regie, während George Lucas die Geschichte entwickelte?",
+        "optionen": ["Star Wars", "Zurück in die Zukunft", "Gremlins", "Indiana Jones"],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-915006",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "quelle": "HBO; George R. R. Martin, Das Lied von Eis und Feuer",
+    "thema": "Game of Thrones",
+    "fragen": [
+      {
+        "frage": "Wie heißt der Kontinent, auf dem die Sieben Königslande liegen?",
+        "optionen": ["Essos", "Westeros", "Valyria", "Sothoryos"],
+        "richtig": 1
+      },
+      {
+        "frage": "Welches Bauwerk trennt die Sieben Königslande von den Gebieten der Wildlinge?",
+        "optionen": ["Sturmkap", "Die Zwillinge", "Die Mauer", "Hohenehr"],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie heißt der größte der drei Drachen von Daenerys Targaryen?",
+        "optionen": ["Rhaegal", "Viserion", "Balerion", "Drogon"],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-915007",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "quelle": "Mario Puzo; Patrick Süskind; Michael Crichton",
+    "thema": "Romanverfilmungen",
+    "fragen": [
+      {
+        "frage": "Wer schrieb den Roman, nach dem „Der Pate“ verfilmt wurde?",
+        "optionen": ["Mario Puzo", "Dennis Lehane", "Elmore Leonard", "James Ellroy"],
+        "richtig": 0
+      },
+      {
+        "frage": "Wessen Roman liegt Tom Tykwers Film „Das Parfum“ zugrunde?",
+        "optionen": ["Daniel Kehlmann", "Patrick Süskind", "Bernhard Schlink", "Siegfried Lenz"],
+        "richtig": 1
+      },
+      {
+        "frage": "Auf wessen Roman beruht Spielbergs „Jurassic Park“?",
+        "optionen": ["Dan Brown", "Tom Clancy", "Michael Crichton", "John Grisham"],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-915008",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "quelle": "British Film Institute; Warner Bros.; Christopher Nolan",
+    "thema": "Christopher Nolan",
+    "fragen": [
+      {
+        "frage": "In welchem Nolan-Film wird die Geschichte rückwärts erzählt, weil der Held sich nichts Neues merken kann?",
+        "optionen": ["Insomnia", "Memento", "Following", "Inception"],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißt Nolans Film über zwei rivalisierende Zauberkünstler, gespielt von Hugh Jackman und Christian Bale?",
+        "optionen": ["The Illusionist", "Die Unfassbaren", "Duell der Magier", "Prestige"],
+        "richtig": 3
+      },
+      {
+        "frage": "In welcher Stadt wurde Christopher Nolan geboren?",
+        "optionen": ["London", "Chicago", "Dublin", "Toronto"],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-915009",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "quelle": "Deutsche Filmakademie; Crew United (Berufsbilder der Filmbranche)",
+    "thema": "Berufe am Filmset",
+    "fragen": [
+      {
+        "frage": "Wofür ist am Filmset der „Gaffer“ zuständig?",
+        "optionen": ["Für den Ton", "Für die Requisiten", "Für das Licht", "Für die Kostüme"],
+        "richtig": 2
+      },
+      {
+        "frage": "Wer achtet beim Dreh darauf, dass zwischen zwei Einstellungen nichts verrutscht, etwa der Füllstand eines Glases?",
+        "optionen": ["Script-Continuity", "Best Boy", "Grip", "Kameraassistenz"],
+        "richtig": 0
+      },
+      {
+        "frage": "Was macht ein „Foley Artist“?",
+        "optionen": [
+          "Er sucht Drehorte",
+          "Er erzeugt Geräusche nach",
+          "Er schminkt die Darsteller",
+          "Er schreibt Dialoge um"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-915010",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "quelle": "Deutsche Synchronkartei",
+    "thema": "Synchronsprecher",
+    "fragen": [
+      {
+        "frage": "Wer ist seit Jahrzehnten die deutsche Stimme von Robert De Niro?",
+        "optionen": [
+          "Christian Brückner",
+          "Thomas Danneberg",
+          "Manfred Lehmann",
+          "Joachim Tennstedt"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wer sprach Arnold Schwarzenegger in den meisten deutschen Fassungen seiner Filme?",
+        "optionen": ["Manfred Lehmann", "Thomas Danneberg", "Christian Brückner", "Tobias Meister"],
+        "richtig": 1
+      },
+      {
+        "frage": "Welchem Hollywood-Star leiht Manfred Lehmann seit vielen Jahren seine deutsche Stimme?",
+        "optionen": ["Tom Hanks", "Kevin Costner", "Bruce Willis", "Harrison Ford"],
         "richtig": 2
       }
     ]
