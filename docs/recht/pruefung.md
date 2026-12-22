@@ -10,7 +10,7 @@ Stand: 22.12.2026, Code-Stand `main` 2963ef7. Geprüft von Claude (kein Anwalt).
 - **Inhalte und Material sind sauber.** Fragen, Songtitel, Datenreihen, Flaggen, Umrisse, Emojis, Schriften, Klänge, Musik und die KI-Stimme dürfen auch kommerziell genutzt werden. Pflicht ist nur die Namensnennung (Twemoji, Schriften, Open-Source-Software): Dafür gibt es jetzt den Bildschirm „Lizenzen“.
 - **Vor dem Release nötig:** Impressum, Datenschutzerklärung (in der App und als Internetseite für die Stores), Löschfristen in Firebase umsetzen, Alterseinstufung ehrlich ausfüllen (simuliertes Glücksspiel), Händlerstatus in den Stores klären. Entwürfe aller Texte liegen in der App, nur die persönlichen Angaben fehlen (Platzhalter).
 - **Werbung und In-App-Käufe** machen aus dem Hobby ein Gewerbe. Das ist machbar, bringt aber Pflichten mit (Gewerbeanmeldung, Steuern, öffentliche Adresse und Telefonnummer in den Stores, Einwilligungsabfrage für Werbung, Widerruf). Chips dürfen nie käuflich sein.
-- **Name HALBWISSEN:** Im Netz und in Suchergebnissen kein Spiel und keine App mit diesem Namen gefunden. Die Markenregister (DPMA, EUIPO) konnte ich nicht durchsuchen, weil die Seiten in dieser Umgebung gesperrt sind.
+- **Name HALBWISSEN:** Keine Marke „Halbwissen“ oder ähnlich im DPMAregister (deutsche, Unions- und internationale Marken, auch abgelaufene), und im Netz kein Spiel und keine App mit diesem Namen.
 
 ## 1. Rechte an Inhalten
 
@@ -36,9 +36,9 @@ Stand: 22.12.2026, Code-Stand `main` 2963ef7. Geprüft von Claude (kein Anwalt).
 ## 2. Name und Marke
 
 - Websuche (Spiele, Apps, Brettspiele) ohne Treffer für ein Produkt namens „HALBWISSEN“; das Wort taucht nur als Redewendung auf. belegt (Suche 22.12.).
-- DPMAregister, EUIPO und TMview sind in dieser Umgebung gesperrt, Apple-Suche (itunes.apple.com) auch. **Nicht geprüft.** vor Release.
+- DPMAregister-Basisrecherche am 22.12.2026 (Datenbestand: nationale Marken, Unionsmarken, internationale Marken; auch nicht mehr gültige): **keine Treffer** für „halbwissen“, „halb?wissen“, „halb*wiss*“, „halbes wissen“, „halbwisser“. Gegenprobe „besserwisser“ lieferte 9 Treffer, die Suche funktionierte also. belegt. TMview (weitere nationale Register, z. B. Österreich, Schweiz) lud in dieser Umgebung nicht; die App-Stores selbst konnte ich nicht durchsuchen. Nicht geprüft: Firmennamen und nicht eingetragene Werktitel anderer Spiele (dafür nur Websuche).
 - „Halbwissen“ ist ein gewöhnliches Wort. Für ein Quizspiel ist es eher anspielend als beschreibend, also wahrscheinlich eintragbar. Einschätzung.
-- Empfehlung: Vor dem Release im DPMAregister und in TMview nach „Halbwissen“ in den Klassen 9 (Apps), 28 (Spiele) und 41 (Unterhaltung) suchen. Wer später Geld verdient, sollte eine deutsche Wortmarke anmelden (online ab etwa 290 Euro für 3 Klassen, Betrag auf dpma.de prüfen). Anwalt, wenn ähnliche Marken auftauchen.
+- Empfehlung: Wer später Geld verdient, sollte eine deutsche Wortmarke anmelden (online ab etwa 290 Euro für 3 Klassen, Betrag auf dpma.de prüfen). Anwalt, wenn ähnliche Marken auftauchen.
 
 ## 3. Datenschutz
 
@@ -119,13 +119,14 @@ Achtung: CLAUDE.md und SPEC sagen für Version 1 „keine Zahlungs-, Werbe- oder
 4. Alterseinstufung: 18+ wegen der Chip-Wetten hinnehmen (Empfehlung) oder Spiele umbauen.
 5. Händlerstatus: zum Start ohne Einnahmen „kein Händler“, mit Werbung/Käufen „Händler“ (dann Telefon und Adresse öffentlich).
 6. Werbung/Käufe: erst Gewerbe und Steuer klären, dann als Änderung freigeben.
-7. Markenregister prüfen (oder die Seiten für Claude freigeben).
+7. Vor dem Start einmal im App Store und bei Google Play nach „Halbwissen“ suchen (Register sind frei, siehe 2.).
 8. Expo um einen Auftragsverarbeitungsvertrag bitten; Firebase-Bedingungen in der Konsole annehmen.
 9. Vor dem Start: Rechtstexte von einem Anwalt für IT-Recht ansehen lassen.
 
 ## Quellen
 
 - ElevenLabs, kommerzielle Nutzung: https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform · Nutzungsbedingungen EWR: https://elevenlabs.io/terms-of-use-eu · Voice Library: https://elevenlabs.io/vla · Eleven v4: https://elevenlabs.io/docs/changelog/2026/9/28
+- DPMAregister: https://register.dpma.de/DPMAregister/marke/basis
 - Freesound Fanfare (CC0): https://freesound.org/people/bevibeldesign/sounds/350428/
 - EU AI Act Art. 50: https://www.goodwinlaw.com/en/insights/publications/2026/08/alerts-technology-dpc-eu-ai-act-transparency-obligations-now-in-force
 - Apple App Review Guidelines (1.2, 1.4.3, 5.1.1): https://developer.apple.com/app-store/review/guidelines/ · Altersstufen: https://developer.apple.com/help/app-store-connect/reference/age-ratings · Händlerstatus: https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements · EU-Änderungen 2026: https://www.apple.com/li/newsroom/2026/08/apple-announces-changes-for-apps-in-the-european-union/
