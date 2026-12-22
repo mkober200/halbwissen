@@ -13,8 +13,8 @@ Offen, bevor die Texte hochgeladen werden:
 
 - Links zu Datenschutz und Support (Seiten online unter `https://halbwissen.expo.app/datenschutz`
   und `/impressum`).
-- Werbung und Käufe: Kommen sie, muss die Beschreibung das sagen („enthält Werbung“, „In-App-Käufe“
-  zeigen die Stores selbst an).
+- Werbung und Käufe stehen in der Beschreibung. „Enthält Werbung“ und „In-App-Käufe“ zeigen die Stores
+  selbst an; in beiden Konsolen müssen sie angekreuzt werden.
 
 ## Name (Apple 30, Google 30)
 
@@ -26,7 +26,7 @@ Quiz, Bluff und Chips setzen
 
 ## Kurzbeschreibung (nur Google, 80)
 
-Das Partyspiel für den Küchentisch: 26 Minispiele, Chips setzen, ein Handy reicht.
+Partyspiel für den Küchentisch: 26 Minispiele, Chips setzen, ein Handy reicht.
 
 ## Werbetext (nur Apple, 170, jederzeit ohne Prüfung änderbar)
 
@@ -37,28 +37,36 @@ Schätzen, bluffen, Freunde durchschauen: 26 Minispiele für 3 bis 12 Leute. Ein
 HALBWISSEN ist das Partyspiel für euren nächsten Spieleabend. Ihr sitzt zusammen am Tisch, und das Handy führt durch die Partie: Minispiele aus Wissen, Bluff, Bauchgefühl und Geschick. Wer am Ende die meisten Chips hat, gewinnt.
 
 SO SPIELT IHR
-• Ein Handy: Ihr gebt ein Handy reihum weiter. 3 bis 12 Spieler, kein Internet nötig (ohne Vollversion nach zwei Partien einmal kurz online).
-• Lobby: Jeder spielt auf seinem eigenen Handy. Einer macht einen Raum auf, die anderen treten mit einem Code bei.
-• Kurze, normale oder lange Partie. Am Ende kommt das Finale, in dem jeder so viele Chips setzt, wie er sich traut.
+• Ein Handy: Ihr gebt ein Handy reihum weiter. 3 bis 12 Spieler. Das geht auch ohne Internet.
+• Lobby: Jeder spielt auf seinem eigenen Handy. Einer öffnet einen Raum, die anderen treten mit einem Code bei. Dafür braucht ihr Internet.
+• Kurz, Normal oder Lang: 6, 8 oder 10 Runden. Zum Schluss kommt das Finale, in dem jeder so viele Chips setzt, wie er sich traut.
 
 26 MINISPIELE, ZUM BEISPIEL
 • Schätz & Wette: Wie viele Kilometer …? Wer liegt am nächsten dran?
 • Glaubst du mir?: Einer kennt die Wahrheit. Sagt er sie auch?
 • Wer von uns …?: Wer aus der Runde passt am besten? Stimmt geheim ab.
 • Innere Uhr: Stoppt genau nach 13 Sekunden, ohne Uhr.
-• Höher oder tiefer, Zeitstrahl, Top-10-Liste, Emoji-Rätsel, Umrisse & Flaggen, Summen, Chipturm, Ruhige Hand und viele mehr.
+• Höher oder tiefer, Zeitstrahl, Top-10-Liste, Emoji-Rätsel, Umrisse & Flaggen, Ganz ehrlich, Was fehlt?, Chipturm und viele mehr.
 
 CHIPS SETZEN STATT NUR PUNKTE SAMMELN
-Bei vielen Spielen setzt ihr vorher Chips: auf euch selbst oder darauf, wer gewinnt. Richtig getippt, gibt es den Einsatz doppelt. Die Chips sind reine Spielpunkte. Man kann sie weder kaufen noch auszahlen lassen. Weil man mit ihnen setzt, ist HALBWISSEN ab 18 Jahren freigegeben.
+Bei vielen Spielen setzt ihr vorher Chips: auf euch selbst oder darauf, wer gewinnt. Wer richtig tippt, bekommt den Einsatz doppelt zurück. Die Chips sind reine Spielpunkte. Man kann sie weder kaufen noch auszahlen lassen. Weil man mit ihnen setzt, ist HALBWISSEN ab 18 Jahren freigegeben.
 
 FÜR JEDE RUNDE DIE PASSENDEN FRAGEN
-• Über 5.000 Fragen, Begriffe und Aufgaben, alle auf Deutsch.
-• Drei Stufen, von leichteren Fragen bis zu spicy Fragen. Die Stufe wählt ihr vor jeder Partie.
-• Joker, Hausregeln und eigene Spielauswahl: Ihr bestimmt, wie ihr spielt.
+• Über 8.000 Fragen, Begriffe und Aufgaben, alle auf Deutsch.
+• Leicht, Mittel oder Schwer: Ihr wählt vor jeder Partie, wie anspruchsvoll es wird. Mit dem Schalter 18+ kommen spicy Fragen dazu.
+• Joker und Hausregeln: Ihr bestimmt, wie ihr spielt.
 • Jedes Spiel erklärt sich in einem kurzen Video, bevor es losgeht.
 
 KOSTENLOS ODER VOLLVERSION
-Alle 26 Spiele sind kostenlos dabei. Nach der Partie kommt dann eine Werbung. Die Vollversion ist ein einmaliger Kauf, kein Abo: keine Werbung, 11 Zusatzpakete mit über 3.000 weiteren Fragen (jede in Leicht, Mittel oder Schwer, jedes Paket einzeln an- und ausschaltbar), offline ohne Grenze, eigene Fragen über eure Runde, eine eigene Rundenzahl mit oder ohne Finale (auch nur euer Lieblingsspiel, Runde für Runde) und so viele Spiele abwählen, wie ihr wollt. In der Lobby reicht eine Vollversion im Raum, dann spielen alle mit den Zusatzpaketen.
+Alle 26 Spiele sind kostenlos. Nach jeder Partie zeigt die App Werbung. Ohne Vollversion muss das Handy nach zwei Partien ohne Internet einmal kurz online gehen.
+
+Die Vollversion ist ein einmaliger Kauf, kein Abo. Sie bringt:
+• keine Werbung, und am einen Handy spielt ihr ohne Internet, so lange ihr wollt,
+• 11 Zusatzpakete mit über 3.000 neuen Fragen, von Sport bis Liebe & Beziehung, jede in Leicht, Mittel oder Schwer. Jedes Paket könnt ihr einzeln an- und ausschalten,
+• eigene Fragen über eure Runde,
+• eine eigene Rundenzahl, mit oder ohne Finale. So geht auch euer Lieblingsspiel Runde für Runde,
+• so viele Spiele abwählen, wie ihr wollt.
+In der Lobby reicht eine Vollversion im Raum, dann spielen alle mit den Zusatzpaketen.
 
 OHNE KONTO, OHNE TRACKING
 Ihr braucht kein Konto und keine E-Mail-Adresse. Namen und Figuren bleiben auf dem Handy. In der Lobby werden sie nur für die Dauer des Raums gespeichert.
