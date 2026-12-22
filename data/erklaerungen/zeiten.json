@@ -5,9 +5,9 @@
     "dauer": 36.12
   },
   "buchstabensalat": {
-    "pruefsumme": "e40b1258e1e93f06",
-    "ab": [0, 5.04, 22.72],
-    "dauer": 44.6
+    "pruefsumme": "ffa78b72e11de7fa",
+    "ab": [0, 5.12, 23.28],
+    "dauer": 44.84
   },
   "chipturm": {
     "pruefsumme": "a36a0e04719001de",
@@ -90,8 +90,8 @@
     "dauer": 31.32
   },
   "merkDirDas": {
-    "pruefsumme": "ece457af516981d7",
-    "ab": [0, 4.72, 13.28, 27.36],
+    "pruefsumme": "e9055b7c8569160a",
+    "ab": [0, 4.64, 14.4, 28.08],
     "dauer": 49.64
   },
   "reaktion": {
