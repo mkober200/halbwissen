@@ -16,6 +16,8 @@ import {
 } from '@/partie/ui/gemeinsam';
 import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
+import { useHaptik } from '@/ui/zugang';
+import { useKlang } from '@/ui/klang';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { spielSymbol } from '@/ui/symbole';
@@ -77,13 +79,25 @@ function Ansage({
     return () => clearInterval(takt);
   }, [laeuft]);
   const drittel = dauer / 3;
+  const stufe = vorGebot !== undefined ? 0 : ms < drittel ? 1 : ms < 2 * drittel ? 2 : 3;
   const text =
     vorGebot ??
-    (ms < drittel
+    (stufe === 1
       ? t('wundertuete.zumErsten')
-      : ms < 2 * drittel
+      : stufe === 2
         ? t('wundertuete.zumZweiten')
         : t('wundertuete.zumDritten'));
+  // Auktionshammer bei „Zum Ersten“, „Zum Zweiten“ und „Zum Dritten“ (am kräftigsten), jeder
+  // Schlag auch als kräftiger Stoß zu spüren (Wunsch des Nutzers 22.12.).
+  const klang = useKlang();
+  const haptik = useHaptik();
+  useEffect(() => {
+    if (!laeuft || stufe === 0) return;
+    klang(`hammer${stufe as 1 | 2 | 3}`);
+    haptik('schlag');
+    // Nur beim Wechsel der Stufe.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stufe]);
   return (
     <Schrift art="ueberschrift" accessibilityLiveRegion="polite" testID="wt-ansage">
       {text}

@@ -30,6 +30,15 @@ describe('Neue Klänge (DECISIONS.md „Neue Klänge“)', () => {
     expect(gespielt('falsch')).toBe(2);
   });
 
+  it('klopft in den letzten 5 Sekunden je Sekunde einmal, von countdown5 bis countdown1', async () => {
+    jest.useFakeTimers();
+    await render(<Timer dauerMs={8_000} laeuft />);
+    await act(() => jest.advanceTimersByTime(8_500));
+    const folge = mockKlang.mock.calls.map(([k]) => k).filter((k) => k.startsWith('countdown'));
+    expect(folge).toEqual(['countdown5', 'countdown4', 'countdown3', 'countdown2', 'countdown1']);
+    jest.useRealTimers();
+  });
+
   it('zeigt „Zeit um!“ mit Klang, wenn der Timer abläuft; die Uhr der anderen bleibt still', async () => {
     jest.useFakeTimers();
     const leise = await render(

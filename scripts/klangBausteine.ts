@@ -226,3 +226,31 @@ export function aufLautheit(p: Float32Array, dbfs: number, von = 0, bis = p.leng
   const faktor = 10 ** (dbfs / 20) / Math.sqrt(summe / Math.max(1, bis - von));
   for (let i = 0; i < p.length; i += 1) p[i] = Math.tanh(p[i]! * faktor);
 }
+
+/**
+ * Harter Holzschlag (Auktionshammer): mehrere Holz-Eigentöne mit kurzem Abklingen, knackiger
+ * Aufprall und ein dumpfer Tischton. `tief` < 1 macht Hammer und Block schwerer.
+ */
+export function holzSchlag(p: Float32Array, t0: number, laut: number, seed: number, tief = 1) {
+  const r = zufall(seed);
+  const s = Math.floor(t0 * RATE);
+  const moden = [
+    [310 * tief, 1, 0.05],
+    [520 * tief, 0.8, 0.035],
+    [870, 0.55, 0.022],
+    [1350, 0.35, 0.012],
+    [2100, 0.18, 0.006],
+  ] as const;
+  let a = 0;
+  for (let i = 0; i < 0.3 * RATE && s + i < p.length; i += 1) {
+    const t = i / RATE;
+    let w = 0;
+    for (const [f, amp, d] of moden) {
+      w += amp * Math.sin(2 * Math.PI * f * t + seed) * Math.exp(-t / d);
+    }
+    a += 0.45 * (r() * 2 - 1 - a);
+    w += a * 1.6 * Math.exp(-t / 0.0018);
+    p[s + i]! += w * laut * Math.min(1, t / 0.0004);
+  }
+  dumpf(p, t0, 110 * tief, 0.9 * laut, 0.07);
+}

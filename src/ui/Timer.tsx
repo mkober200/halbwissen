@@ -58,7 +58,7 @@ const AnimatedCircle = Animated.createAnimatedComponent(Circle);
  * ruckelnder Darstellung nicht abdriftet. In den letzten 5 Sekunden wird er rot und das
  * Handy vibriert jede Sekunde einmal kurz (bei 5, 4, 3, 2 und 1), am Ende noch einmal
  * (SPEC 4.8, 16.5, DECISIONS.md „Timer: in den letzten 5 Sekunden vibriert es jede Sekunde“).
- * Bei 0 kommt der Klang „Zeit um“ und der Schriftzug „Zeit um!“ (DECISIONS.md „Neue Klänge“);
+ * Dazu je Sekunde ein Holzklopfer, der steigt. Bei 0 kommt der Klang „Zeit um“ und der Schriftzug „Zeit um!“ (DECISIONS.md „Neue Klänge“);
  * mit `leise` nicht.
  */
 export function Timer({ dauerMs: grundMs, festeZeit = false, ...rest }: Props) {
@@ -116,6 +116,8 @@ function TimerRing({
       if (neu > 0 && neu <= WARNZEIT_MS && gewarnt.current !== sekunde) {
         gewarnt.current = sekunde;
         haptik('takt');
+        // Holzklopfer, jede Sekunde höher und lauter (Wunsch des Nutzers 22.12.).
+        if (sekunde >= 1 && sekunde <= 5) klang(`countdown${sekunde as 1 | 2 | 3 | 4 | 5}`);
       }
       if (neu === 0) {
         fertig.current = true;

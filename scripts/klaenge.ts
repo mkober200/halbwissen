@@ -15,10 +15,11 @@ import { join } from 'node:path';
 import { WALZE_MS, walzeKlackZeiten } from '../src/partie/walzeTakt';
 import {
   alsWav,
-  basstrommel,
+  aufLautheit,
   beckenSchlag,
   dumpf,
   holz,
+  holzSchlag,
   klack,
   marimba,
   RATE,
@@ -37,15 +38,22 @@ writeFileSync(join(ordner, 'chip.wav'), alsWav(chip));
 // Walze: ein Klack für jede Kachel, die die Markierung passiert, genau im Takt der Bewegung
 // (walzeTakt.ts). Eine durchgehende Datei statt vieler einzelner Klacks, die das Handy bei
 // schnellem Takt verschluckt.
-const walze = new Float32Array(Math.floor((WALZE_MS / 1000 + 0.3) * RATE));
+const walze = new Float32Array(Math.floor((WALZE_MS / 1000 + 0.4) * RATE));
 {
-  const rw = zufall(31);
+  // Pokerchips, tiefer und weicher (Wahl des Nutzers 22.12., Probe „Walze C“).
+  const rw = zufall(7);
   walzeKlackZeiten().forEach((ms, k) => {
-    klack(walze, ms / 1000, 0.8 + rw() * 0.2, 0.96 + rw() * 0.08, 300 + k);
+    klack(walze, ms / 1000, 0.7 + rw() * 0.2, 0.72 + rw() * 0.06, 500 + k);
   });
   // Die Walze steht: ein tieferer, satter Klack.
-  klack(walze, WALZE_MS / 1000, 1, 0.62, 999);
-  basstrommel(walze, WALZE_MS / 1000, 0.25, 0.06);
+  klack(walze, WALZE_MS / 1000, 1, 0.55, 999);
+  dumpf(walze, WALZE_MS / 1000, 90, 0.5, 0.08);
+  // Sanfter Tiefpass: weicher, nichts Klirrendes.
+  let tief = 0;
+  for (let i = 0; i < walze.length; i += 1) {
+    tief += 0.35 * (walze[i]! - tief);
+    walze[i] = tief;
+  }
 }
 writeFileSync(join(ordner, 'walze.wav'), alsWav(walze));
 
@@ -183,49 +191,71 @@ for (let i = 0; i < 10; i += 1) {
 writeFileSync(join(ordner, 'stapel.wav'), alsWav(stapel));
 
 /**
- * Trommelwirbel vor dem Zwischenstand. Erst nach dem Vorbild des Nutzers mit Auftakt und
- * Anschwellen (21.12.); das Ende wurde ihm zu laut, darum seit 22.12. auf einem Level: Der
- * Wirbel blendet kurz ein, bleibt gleich laut und endet mit einem Schlussschlag, der nicht
- * lauter ist als der Wirbel. Geschlossener Wirbel: abwechselnd rechts und links, jede Hand
- * 11,5 Schläge pro Sekunde, jeder Schlag prallt zweimal nach.
- * Der Schlussschlag fällt auf TROMMELWIRBEL_S (= bewegung.trommelwirbel), dann erscheint der Stand.
+ * Trommelwirbel vor dem Zwischenstand (Wahl des Nutzers 22.12., Probe „Trommelwirbel C“): kleine
+ * Trommel mit leiser Pauke darunter, die ganze Zeit gleich laut (kein Anschwellen, das war ihm
+ * am Ende zu laut). Schluss: Pauke, Trommel und Becken. Der Schlussschlag fällt auf
+ * TROMMELWIRBEL_S (= bewegung.trommelwirbel), dann erscheint der Stand.
  */
 const TROMMELWIRBEL_S = 3.6;
-const trommel = new Float32Array(Math.floor((TROMMELWIRBEL_S + 0.9) * RATE));
+const trommel = new Float32Array(Math.floor((TROMMELWIRBEL_S + 1) * RATE));
 {
-  const rt = zufall(23);
   const wirbelS = TROMMELWIRBEL_S - 0.05;
-  // Kurz einblenden, dann gleich laut bis zum Schluss.
-  const lautheit = (t: number) => Math.min(1, 0.35 + (0.65 * t) / 0.25);
-  const hand = 1 / 11.5;
+  const rt = zufall(29);
   let schlag = 0;
-  for (let t0 = 0; t0 < wirbelS; t0 += hand / 2, schlag += 1) {
-    const puls = 0.9 + 0.1 * Math.cos((2 * Math.PI * t0) / 0.21);
-    const laut = lautheit(t0) * puls * (schlag % 2 ? 0.85 : 1) * (0.92 + 0.16 * rt());
-    const t = t0 + (rt() - 0.5) * 0.004;
-    for (let b = 0; b < 3; b += 1) {
-      snare(
-        trommel,
-        t + b * 0.0145 + rt() * 0.002,
-        laut * [1, 0.6, 0.35][b]!,
-        1000 + schlag * 7 + b,
-        0.035,
-      );
+  for (let t0 = 0; t0 < wirbelS; t0 += 1 / 23, schlag += 1) {
+    const laut = Math.min(1, 0.4 + t0 / 0.3) * (schlag % 2 ? 0.85 : 1) * (0.92 + 0.16 * rt());
+    for (let b = 0; b < 2; b += 1) {
+      snare(trommel, t0 + b * 0.0145, laut * [0.8, 0.4][b]!, 2000 + schlag * 7 + b, 0.03);
     }
+    if (schlag % 2 === 0) dumpf(trommel, t0, 92, 0.35 * laut, 0.1);
   }
-  const ende = wirbelS + 0.03;
-  snare(trommel, ende, 1.1, 999, 0.1);
-  basstrommel(trommel, ende, 0.45, 0.15);
-  beckenSchlag(trommel, ende, 0.5, 0.12);
-  // Auf eine feste, mittlere Lautheit des Wirbels bringen (Effektivwert -22 dBFS).
-  let summe = 0;
-  const von = Math.floor(0.5 * RATE);
-  const bis = Math.floor(wirbelS * RATE);
-  for (let i = von; i < bis; i += 1) summe += trommel[i]! ** 2;
-  const faktor = 10 ** (-22 / 20) / Math.sqrt(summe / (bis - von));
-  for (let i = 0; i < trommel.length; i += 1) trommel[i] = Math.tanh(trommel[i]! * faktor);
+  const ende = TROMMELWIRBEL_S;
+  dumpf(trommel, ende, 65, 1.3, 0.35);
+  snare(trommel, ende, 1.2, 998, 0.1);
+  beckenSchlag(trommel, ende, 1.2, 0.6);
+  aufLautheit(trommel, -19, Math.floor(0.5 * RATE), Math.floor(wirbelS * RATE));
 }
 writeFileSync(join(ordner, 'trommel.wav'), alsWav(trommel, RATE, null));
+
+/**
+ * Auktionshammer für die Wundertüte (Nutzer 22.12.: kräftiger auf Holz; Probe „neu A kräftig“):
+ * hammer1/hammer2 bei „Zum Ersten/Zweiten“, hammer3 bei „Zum Dritten“ am härtesten mit
+ * Nachprellen. Gemeinsamer Faktor, damit der dritte lauter bleibt.
+ */
+{
+  const h1 = new Float32Array(Math.floor(0.5 * RATE));
+  const h2 = new Float32Array(Math.floor(0.5 * RATE));
+  const h3 = new Float32Array(Math.floor(0.7 * RATE));
+  holzSchlag(h1, 0, 0.8, 1);
+  holzSchlag(h2, 0, 0.85, 2);
+  holzSchlag(h3, 0, 1.2, 3, 0.9);
+  holzSchlag(h3, 0.11, 0.25, 4, 0.9);
+  let spitze = 0;
+  for (const p of [h1, h2, h3]) for (const x of p) spitze = Math.max(spitze, Math.abs(x));
+  [h1, h2, h3].forEach((p, k) => {
+    for (let i = 0; i < p.length; i += 1) p[i] = (p[i]! / spitze) * 0.9;
+    writeFileSync(join(ordner, `hammer${k + 1}.wav`), alsWav(p, RATE, null));
+  });
+}
+
+/**
+ * Letzte 5 Sekunden des Timers (Wahl des Nutzers 22.12., Probe „Holz steigend“): je Sekunde ein
+ * Holzklopfer, jede Sekunde höher und lauter. Eine Datei pro Sekunde (countdown5 … countdown1),
+ * damit der Timer pausieren kann; alle mit demselben Faktor, damit das Steigen erhalten bleibt.
+ */
+{
+  const ticks = [50, 53, 56, 59, 62].map((note, k) => {
+    const p = new Float32Array(Math.floor(0.3 * RATE));
+    holz(p, 0, 2 * 440 * 2 ** ((note - 69) / 12), 0.45 + k * 0.14, 20 + k, 0.03);
+    return p;
+  });
+  let spitze = 0;
+  for (const p of ticks) for (const x of p) spitze = Math.max(spitze, Math.abs(x));
+  ticks.forEach((p, k) => {
+    for (let i = 0; i < p.length; i += 1) p[i] = (p[i]! / spitze) * 0.7;
+    writeFileSync(join(ordner, `countdown${5 - k}.wav`), alsWav(p, RATE, null));
+  });
+}
 
 /*
  * Hintergrundmusik „Casino-Lounge“ (Wahl des Nutzers): ruhiger Jazz mit Swing, 88 Schläge pro Minute,

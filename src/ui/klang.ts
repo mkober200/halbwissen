@@ -30,6 +30,14 @@ const DATEIEN = {
   beitritt: require('../../assets/klaenge/beitritt.wav') as number,
   buchstaben: require('../../assets/klaenge/buchstaben.wav') as number,
   joker: require('../../assets/klaenge/joker.wav') as number,
+  countdown5: require('../../assets/klaenge/countdown5.wav') as number,
+  countdown4: require('../../assets/klaenge/countdown4.wav') as number,
+  countdown3: require('../../assets/klaenge/countdown3.wav') as number,
+  countdown2: require('../../assets/klaenge/countdown2.wav') as number,
+  countdown1: require('../../assets/klaenge/countdown1.wav') as number,
+  hammer1: require('../../assets/klaenge/hammer1.wav') as number,
+  hammer2: require('../../assets/klaenge/hammer2.wav') as number,
+  hammer3: require('../../assets/klaenge/hammer3.wav') as number,
   fanfare: require('../../assets/klaenge/fanfare.mp3') as number,
 } as const;
 

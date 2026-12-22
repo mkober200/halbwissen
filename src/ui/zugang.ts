@@ -35,9 +35,10 @@ export const KANN_VIBRIEREN =
 
 /**
  * `auswahl`: das feinste Ticken, z. B. bei jedem Schritt des Einsatz-Reglers. `takt`: deutlich
- * spürbar, für jede der letzten 5 Sekunden eines Timers.
+ * spürbar, für jede der letzten 5 Sekunden eines Timers. `schlag`: der kräftigste Stoß, z. B.
+ * zu jedem Schlag des Auktionshammers.
  */
-export type HaptikArt = 'tipp' | 'takt' | 'auswahl' | 'erfolg' | 'fehler' | 'warnung';
+export type HaptikArt = 'tipp' | 'takt' | 'auswahl' | 'schlag' | 'erfolg' | 'fehler' | 'warnung';
 
 /** Kurze Vibration (SPEC 16.5), nur wenn Haptik in den Einstellungen an ist. */
 export function useHaptik(): (art: HaptikArt) => void {
@@ -52,13 +53,15 @@ export function useHaptik(): (art: HaptikArt) => void {
             ? Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
             : art === 'takt'
               ? Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)
-              : Haptics.notificationAsync(
-                  art === 'erfolg'
-                    ? Haptics.NotificationFeedbackType.Success
-                    : art === 'fehler'
-                      ? Haptics.NotificationFeedbackType.Error
-                      : Haptics.NotificationFeedbackType.Warning,
-                );
+              : art === 'schlag'
+                ? Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy)
+                : Haptics.notificationAsync(
+                    art === 'erfolg'
+                      ? Haptics.NotificationFeedbackType.Success
+                      : art === 'fehler'
+                        ? Haptics.NotificationFeedbackType.Error
+                        : Haptics.NotificationFeedbackType.Warning,
+                  );
       // Ohne Vibrationsmotor (z. B. manche Tablets) passiert einfach nichts.
       vibration.catch(() => undefined);
     },
