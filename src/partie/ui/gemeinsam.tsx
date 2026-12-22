@@ -38,11 +38,8 @@ import { useWartenAuf } from './WeiterKontext';
 import { useAbgabeVorFristende, useZeitende, ZeitendeKontext } from './Zeitende';
 import { ZWEI_SPALTEN_AB, ZweiSpaltenProvider } from './zweiSpalten';
 import { Taste } from '@/ui/Taste';
-import { ENGE_MAX, useEnge } from '@/ui/enge';
+import { ENGE_KNAPP, ENGE_MAX, KURZ_UNTER, useEnge } from '@/ui/enge';
 import { useNutzhoehe } from '@/ui/fenster';
-
-/** Unter so viel nutzbarer Höhe gilt ein Handy als klein. */
-export const KURZ_UNTER = 720;
 
 /**
  * Kleine Handys (z. B. iPhone SE): dort rückt alles noch enger, damit nichts scrollt. Gemessen
@@ -52,7 +49,7 @@ export const KURZ_UNTER = 720;
  */
 export function useKurzerBildschirm(): boolean {
   const enge = useEnge();
-  return useNutzhoehe() < KURZ_UNTER || enge >= 1;
+  return useNutzhoehe() < KURZ_UNTER || enge >= ENGE_KNAPP;
 }
 
 /** Selbst die knappe Fassung passt nicht: Jetzt entfällt, was nicht nötig ist. */

@@ -43,7 +43,7 @@ const BILD_HOEHE = 220;
  * Mit der Lösung und den Spielern darunter ist das Bild kleiner, damit nichts scrollt: je knapper
  * der Bildschirm gesetzt ist, desto kleiner (DECISIONS.md „Kein Scrollen: Bildschirme passen sich an“).
  */
-const BILD_HOEHE_WER = [188, 150, 112] as const;
+const BILD_HOEHE_WER = [188, 168, 150, 112] as const;
 /** Lobby: Unter dem Bild stehen vier Antworten, darum ist es dort kleiner. */
 const BILD_HOEHE_LOBBY = 150;
 /** Lobby: In der Lösung steht darunter die Liste aller Spieler. */

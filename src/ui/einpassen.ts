@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { type Enge, ENGE_MAX } from './enge';
-import { useFenster } from './fenster';
+import { type Enge, ENGE_KNAPP, ENGE_MAX, KURZ_UNTER } from './enge';
+import { useFenster, useNutzhoehe } from './fenster';
 import { type PlatzMelder, usePlatzMelder } from './Scrollflaeche';
 
 /** So lange müssen Höhe und Inhalt ruhig sein, bevor gerechnet wird: Sie werden einzeln gemessen. */
@@ -13,8 +13,24 @@ export const EINPASSEN_PAUSE_MS = 120;
  */
 const TASTATUR_ANTEIL = 0.6;
 
+/** Fehlt nur so wenig, reicht es meist, den Bogen flach und die Abstände kleiner zu setzen. */
+const LEICHT_BIS = 24;
+
 /** Fehlt nach der knappen Fassung voraussichtlich immer noch Platz, gleich die sehr knappe. */
 const SPRUNG_AB = 70;
+
+/**
+ * Nächste Stufe für einen Bildschirm, dem `fehlt` Punkte fehlen. Es geht in kleinen Schritten,
+ * damit sich ein Bildschirm, dem nur wenig fehlt, kaum ändert. Auf kleinen Handys steht die knappe
+ * Fassung schon: Dort bringt die leichte Stufe nichts, sie wird übersprungen.
+ */
+export function naechsteEnge(bisher: Enge, fehlt: number, kleinesHandy: boolean): Enge {
+  if (bisher >= ENGE_KNAPP) return ENGE_MAX;
+  if (bisher === 1) return fehlt <= SPRUNG_AB ? ENGE_KNAPP : ENGE_MAX;
+  if (kleinesHandy) return fehlt <= SPRUNG_AB ? ENGE_KNAPP : ENGE_MAX;
+  if (fehlt <= LEICHT_BIS) return 1;
+  return fehlt <= LEICHT_BIS + SPRUNG_AB ? ENGE_KNAPP : ENGE_MAX;
+}
 
 /**
  * Was in dieser Sitzung schon einmal nicht gepasst hat: Der gleiche Schritt desselben Spiels
@@ -41,6 +57,7 @@ export function useEinpassen(
   art: string,
 ): { enge: Enge; meldePlatz: PlatzMelder } {
   const fenster = useFenster();
+  const kleinesHandy = useNutzhoehe() < KURZ_UNTER;
   // Auf dem großen Bildschirm verkleinert die Bühne sich selbst: dort nichts ändern.
   const aussen = usePlatzMelder();
   // Die Stufe gilt für diese Fenstergröße: Dreht oder ändert sich das Fenster, wird neu gemessen.
@@ -66,11 +83,11 @@ export function useEinpassen(
       const bisher = alt.schluessel === schluessel ? alt.enge : (gemerkt.get(merkName) ?? 0);
       if (bisher >= ENGE_MAX)
         return alt.schluessel === schluessel ? alt : { schluessel, enge: bisher };
-      const neu: Enge = bisher === 0 && inhalt - platz <= SPRUNG_AB ? 1 : ENGE_MAX;
+      const neu = naechsteEnge(bisher, inhalt - platz, kleinesHandy);
       gemerkt.set(merkName, neu);
       return { schluessel, enge: neu };
     });
-  }, [fenster.height, merkName, schluessel]);
+  }, [fenster.height, kleinesHandy, merkName, schluessel]);
 
   const plane = useCallback(
     (ms: number) => {

@@ -63,7 +63,8 @@ describe('knapp gesetzte Bildschirme', () => {
   it.each([
     [0, abstand.m],
     [1, abstand.s],
-    [2, abstand.xs + 2],
+    [2, abstand.s],
+    [3, abstand.xs + 2],
   ] as const)('Stufe %i: Bausteine haben %i pt Abstand', async (enge, erwartet) => {
     await render(
       <Schirm enge={enge}>
@@ -83,7 +84,7 @@ describe('knapp gesetzte Bildschirme', () => {
     );
     expect(StyleSheet.flatten(screen.getByTestId('block').props.style)?.gap).toBe(abstand.s);
     await ansicht.rerender(
-      <Schirm enge={2}>
+      <Schirm enge={3}>
         <Block eng testID="block" />
       </Schirm>,
     );
@@ -99,12 +100,33 @@ describe('knapp gesetzte Bildschirme', () => {
     expect(screen.getByTestId('frage-karte')).toBeOnTheScreen();
   });
 
-  it('ab Stufe 1 gilt die Fassung der kleinen Handys: Frage ohne Karte, flacher Bogen', async () => {
+  it('Stufe 1 rafft nur leicht: flacher Bogen, die Fragekarte bleibt', async () => {
+    function Masse() {
+      return <Schrift testID="bogen">{String(useBandMasse().bogen)}</Schrift>;
+    }
+    const ansicht = await render(
+      <Schirm enge={0}>
+        <FrageKopf frage="Wie viele Tasten hat ein Klavier?" />
+        <Masse />
+      </Schirm>,
+    );
+    expect(screen.getByTestId('bogen')).toHaveTextContent('28');
+    await ansicht.rerender(
+      <Schirm enge={1}>
+        <FrageKopf frage="Wie viele Tasten hat ein Klavier?" />
+        <Masse />
+      </Schirm>,
+    );
+    expect(screen.getByTestId('frage-karte')).toBeOnTheScreen();
+    expect(screen.getByTestId('bogen')).toHaveTextContent('14');
+  });
+
+  it('ab Stufe 2 gilt die Fassung der kleinen Handys: Frage ohne Karte, flacher Bogen', async () => {
     function Masse() {
       return <Schrift testID="bogen">{String(useBandMasse().bogen)}</Schrift>;
     }
     await render(
-      <Schirm enge={1}>
+      <Schirm enge={2}>
         <FrageKopf frage="Wie viele Tasten hat ein Klavier?" />
         <Masse />
       </Schirm>,
@@ -123,18 +145,18 @@ describe('knapp gesetzte Bildschirme', () => {
     expect(screen.queryByTestId('frage-karte')).toBeNull();
   });
 
-  it('Stufe 2: Name und Zusatz der Spielerzeile stehen in einer Zeile', async () => {
+  it('Stufe 3: Name und Zusatz der Spielerzeile stehen in einer Zeile', async () => {
     const ansicht = await render(
-      <Schirm enge={1}>
+      <Schirm enge={2}>
         <Liste anzahl={4} />
       </Schirm>,
     );
     const zusatz = () => screen.getByText('1.405 Tassen · 160 auf Mia');
     expect(zeilenRichtung('zeile-0')).toBe('row');
-    // Bis Stufe 1 steht der Zusatz unter dem Namen und darf zwei Zeilen haben.
+    // Bis Stufe 2 steht der Zusatz unter dem Namen und darf zwei Zeilen haben.
     expect(zusatz().props.numberOfLines).toBe(2);
     await ansicht.rerender(
-      <Schirm enge={2}>
+      <Schirm enge={3}>
         <Liste anzahl={4} />
       </Schirm>,
     );
@@ -143,9 +165,9 @@ describe('knapp gesetzte Bildschirme', () => {
     expect(screen.getByText('+150')).toBeOnTheScreen();
   });
 
-  it('Stufe 2 in zwei Spalten: nur Name und Chips, der Zusatz steht hinter dem „!“', async () => {
+  it('Stufe 3 in zwei Spalten: nur Name und Chips, der Zusatz steht hinter dem „!“', async () => {
     await render(
-      <Schirm enge={2}>
+      <Schirm enge={3}>
         <Liste anzahl={9} />
       </Schirm>,
     );
@@ -182,15 +204,15 @@ describe('knapp gesetzte Bildschirme', () => {
     );
   });
 
-  it('Stufe 2: Im Ergebnis-Kopf entfällt die Frage zur Erinnerung, die Antwort bleibt', async () => {
+  it('Stufe 3: Im Ergebnis-Kopf entfällt die Frage zur Erinnerung, die Antwort bleibt', async () => {
     const ansicht = await render(
-      <Schirm enge={1}>
+      <Schirm enge={2}>
         <ErgebnisKopf frage="Wie lang ist der Kanal?" oben="Richtig ist" wert="98 Kilometer" />
       </Schirm>,
     );
     expect(screen.getByText('Wie lang ist der Kanal?')).toBeOnTheScreen();
     await ansicht.rerender(
-      <Schirm enge={2}>
+      <Schirm enge={3}>
         <ErgebnisKopf frage="Wie lang ist der Kanal?" oben="Richtig ist" wert="98 Kilometer" />
       </Schirm>,
     );

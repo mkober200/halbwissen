@@ -1,4 +1,4 @@
-import { ENGE_MAX, useEnge } from '@/ui/enge';
+import { ENGE_KNAPP, ENGE_MAX, useEnge } from '@/ui/enge';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, TextInput, View } from 'react-native';
@@ -94,7 +94,7 @@ export function HinweisListe({
   const band = useBandFarbe();
   // Passt der Bildschirm nicht, werden die älteren Hinweise gekürzt: Der neue bleibt ganz lesbar.
   const enge = useEnge();
-  const alteZeilen = enge >= ENGE_MAX ? 1 : enge >= 1 ? 2 : undefined;
+  const alteZeilen = enge >= ENGE_MAX ? 1 : enge >= ENGE_KNAPP ? 2 : undefined;
   return (
     <>
       <BandBlock>

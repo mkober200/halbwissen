@@ -1,7 +1,7 @@
 import { act, render, screen } from '@testing-library/react-native';
 import { useEffect } from 'react';
 
-import { EINPASSEN_PAUSE_MS, useEinpassen, vergissEnge } from './einpassen';
+import { EINPASSEN_PAUSE_MS, naechsteEnge, useEinpassen, vergissEnge } from './einpassen';
 import { FensterProvider } from './fenster';
 import { type PlatzMelder, PlatzMelderProvider } from './Scrollflaeche';
 import { Schrift } from './Schrift';
@@ -21,9 +21,10 @@ function Probe({ schluessel, art }: { schluessel: string; art: string }) {
 async function zeige(
   schluessel = 'spiel|0|schaetzWette|eingabe|m1',
   art = 'spiel|schaetzWette|eingabe|4',
+  hoehe = 844,
 ) {
   return render(
-    <FensterProvider value={{ width: 390, height: 844 }}>
+    <FensterProvider value={{ width: 390, height: hoehe }}>
       <Probe schluessel={schluessel} art={art} />
     </FensterProvider>,
   );
@@ -51,19 +52,21 @@ describe('Bildschirm wird knapper gesetzt, wenn er nicht passt', () => {
     expect(screen.getByTestId('enge')).toHaveTextContent('0');
   });
 
-  it('fehlt wenig Platz: erst knapp, dann sehr knapp, nie zurück', async () => {
+  it('fehlt wenig Platz: erst leicht gerafft, dann knapp, dann sehr knapp, nie zurück', async () => {
     await zeige();
-    await messe(730, 700);
+    await messe(715, 700);
     expect(screen.getByTestId('enge')).toHaveTextContent('1');
-    await messe(712, 700);
+    await messe(708, 700);
     expect(screen.getByTestId('enge')).toHaveTextContent('2');
+    await messe(704, 700);
+    expect(screen.getByTestId('enge')).toHaveTextContent('3');
     // Knapper geht es nicht, und passt es wieder, bleibt die Stufe (sonst spränge der Bildschirm).
-    await messe(712, 700);
+    await messe(704, 700);
     await messe(600, 700);
-    expect(screen.getByTestId('enge')).toHaveTextContent('2');
+    expect(screen.getByTestId('enge')).toHaveTextContent('3');
   });
 
-  it('bringt die knappe Fassung nichts, folgt die sehr knappe von selbst', async () => {
+  it('bringt eine Stufe nichts, folgt die nächste von selbst', async () => {
     await zeige();
     await messe(713, 700);
     expect(screen.getByTestId('enge')).toHaveTextContent('1');
@@ -74,11 +77,45 @@ describe('Bildschirm wird knapper gesetzt, wenn er nicht passt', () => {
     expect(screen.getByTestId('enge')).toHaveTextContent('2');
   });
 
-  it('fehlt viel Platz: gleich sehr knapp', async () => {
+  it('fehlt mehr Platz: gleich die knappe Fassung', async () => {
     await zeige();
-    await messe(800, 700);
+    await messe(750, 700);
     expect(screen.getByTestId('enge')).toHaveTextContent('2');
   });
+
+  it('fehlt viel Platz: gleich die sehr knappe Fassung', async () => {
+    await zeige();
+    await messe(800, 700);
+    expect(screen.getByTestId('enge')).toHaveTextContent('3');
+  });
+
+  it('kleines Handy: Die knappe Fassung steht schon, die leichte Stufe wird übersprungen', async () => {
+    await zeige(undefined, undefined, 667);
+    await messe(560, 550);
+    expect(screen.getByTestId('enge')).toHaveTextContent('2');
+    await messe(556, 550);
+    expect(screen.getByTestId('enge')).toHaveTextContent('3');
+  });
+
+  it.each([
+    [0, 10, false, 1],
+    [0, 24, false, 1],
+    [0, 25, false, 2],
+    [0, 94, false, 2],
+    [0, 95, false, 3],
+    [1, 70, false, 2],
+    [1, 71, false, 3],
+    [2, 1, false, 3],
+    [0, 10, true, 2],
+    [0, 70, true, 2],
+    [0, 71, true, 3],
+    [2, 5, true, 3],
+  ] as const)(
+    'Stufe %i, es fehlen %i pt (kleines Handy: %s): weiter mit Stufe %i',
+    (bisher, fehlt, klein, neu) => {
+      expect(naechsteEnge(bisher, fehlt, klein)).toBe(neu);
+    },
+  );
 
   it('gerechnet wird erst, wenn die Messung zur Ruhe gekommen ist', async () => {
     await zeige();
@@ -100,7 +137,7 @@ describe('Bildschirm wird knapper gesetzt, wenn er nicht passt', () => {
 
   it('derselbe Schritt beginnt beim nächsten Spieler gleich knapp, ein anderer wieder normal', async () => {
     const ansicht = await zeige();
-    await messe(730, 700);
+    await messe(715, 700);
     expect(screen.getByTestId('enge')).toHaveTextContent('1');
     await ansicht.rerender(
       <FensterProvider value={{ width: 390, height: 844 }}>

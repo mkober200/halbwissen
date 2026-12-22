@@ -1,3 +1,4 @@
+import { ENGE_KNAPP, useEnge } from '@/ui/enge';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, TextInput, View } from 'react-native';
@@ -221,6 +222,8 @@ function Aufloesung(props: Props) {
   const { farben } = useTheme();
   const band = useBandFarbe();
   const sehrEng = useSehrEng();
+  // Passt die Auflösung nicht, stehen die Bedeutungen als schlanke Liste statt als große Kacheln.
+  const schlank = useEnge() >= ENGE_KNAPP;
   const offen = ansicht(z);
   const auf = offen.aufgedeckt;
   if (!auf) return null;
@@ -267,9 +270,9 @@ function Aufloesung(props: Props) {
             ? t('erfundeneWahrheit.gewaehltVon', { namen: namen(wer) })
             : t('erfundeneWahrheit.keiner')
         }`;
-        // Sehr knapp: die Bedeutungen als schlanke Liste statt als große Kacheln, damit die
-        // Chips aller Spieler mit auf den Bildschirm passen.
-        if (sehrEng)
+        // Knapp: die Bedeutungen als schlanke Liste, damit die Chips aller Spieler mit auf den
+        // Bildschirm passen. Sehr knapp entfällt außerdem die Erklärung.
+        if (schlank)
           return (
             <View key={i} style={styles.schlank} testID={`ew-aufgedeckt-${i}`}>
               <View
@@ -293,7 +296,7 @@ function Aufloesung(props: Props) {
                 </Schrift>
                 <Schrift
                   art="klein"
-                  numberOfLines={1}
+                  numberOfLines={sehrEng ? 1 : 2}
                   gedaempft={art !== 'wahr'}
                   farbe={art === 'wahr' ? farben.richtig : undefined}
                 >
