@@ -70,10 +70,10 @@ describe('Fünf Hinweise: Lösung erkennen', () => {
     expect(istLoesung('Mars', paris)).toBe(false);
   });
 
-  it('Chips: je früher, desto mehr; falsch kostet 20', () => {
+  it('Chips: je früher, desto mehr; falsch kostet nichts', () => {
     expect(
       [0, 1, 2, 3, 4].map((h) => chipsFuerVersuch({ text: 'x', hinweis: h, richtig: true })),
-    ).toEqual([100, 80, 60, 40, 20]);
+    ).toEqual([150, 125, 100, 75, 50]);
     expect(chipsFuerVersuch({ text: 'x', hinweis: 0, richtig: false })).toBe(0);
   });
 });
@@ -87,7 +87,7 @@ describe('Fünf Hinweise am einen Handy', () => {
     const o = ansicht(z);
     expect(o.hinweise).toEqual(['Hinweis A eins']);
     expect(o.loesung).toBeNull();
-    expect(o.jetzt).toBe(100);
+    expect(o.jetzt).toBe(150);
     expect(JSON.stringify(o)).not.toContain('Goethe');
   });
 
@@ -106,7 +106,7 @@ describe('Fünf Hinweise am einen Handy', () => {
   it('„Nächster Hinweis“ geht sofort weiter', () => {
     const z = tu(neu(), { typ: 'naechsterHinweis' }).zustand;
     expect(z.hinweis).toBe(1);
-    expect(ansicht(z).jetzt).toBe(80);
+    expect(ansicht(z).jetzt).toBe(125);
   });
 
   it('Stopp: Eingabe verdeckt mit 20 s, die Hinweis-Uhr steht', () => {
@@ -117,7 +117,7 @@ describe('Fünf Hinweise am einen Handy', () => {
     expect(versuch(z, { typ: 'naechsterHinweis' }).ok).toBe(false);
   });
 
-  it('richtig nach Hinweis 2 merkt +80, sichtbar nur „richtig“, nicht der Text', () => {
+  it('richtig nach Hinweis 2 merkt +125, sichtbar nur „richtig“, nicht der Text', () => {
     let z = tu(neu(), { typ: 'naechsterHinweis' }).zustand;
     z = rate(z, a, 'Goethe').zustand;
     expect(z.schritt).toBe('raten');
@@ -134,14 +134,14 @@ describe('Fünf Hinweise am einen Handy', () => {
 
   it('haben alle geraten, wird aufgelöst: richtig nach Hinweis, falsch kostet nichts', () => {
     let z = neu();
-    z = rate(z, a, 'Goethe').zustand; // Hinweis 1: +100
+    z = rate(z, a, 'Goethe').zustand; // Hinweis 1: +150
     z = tu(z, { typ: 'naechsterHinweis' }).zustand;
     z = tu(z, { typ: 'naechsterHinweis' }).zustand;
-    z = rate(z, b, 'goethe').zustand; // Hinweis 3: +60
+    z = rate(z, b, 'goethe').zustand; // Hinweis 3: +100
     z = rate(z, c, 'Schiller').zustand; // falsch: 0
-    const r = rate(z, d, 'Göthe'); // Hinweis 3, Tippfehler: +60
+    const r = rate(z, d, 'Göthe'); // Hinweis 3, Tippfehler: +100
     expect(r.zustand.schritt).toBe('aufloesung');
-    expect(r.chips).toEqual({ [a]: 100, [b]: 60, [c]: 0, [d]: 60 });
+    expect(r.chips).toEqual({ [a]: 150, [b]: 100, [c]: 0, [d]: 100 });
     const o = ansicht(r.zustand);
     expect(o.auflistung.find((x) => x.spieler === c)?.versuch?.text).toBe('Schiller');
   });
@@ -185,7 +185,7 @@ describe('Fünf Hinweise am einen Handy', () => {
     z = tu(z, { typ: 'stopp', spieler: d }).zustand;
     const r = fuenfHinweise.spielerEntfernt(z, d, k);
     expect(r.zustand.schritt).toBe('aufloesung');
-    expect(r.chips).toEqual({ [a]: 100, [b]: 100, [c]: 100 });
+    expect(r.chips).toEqual({ [a]: 150, [b]: 150, [c]: 150 });
   });
 
   it('zählt richtige Lösungen für die Ehrungen', () => {
@@ -246,7 +246,7 @@ describe('Fünf Hinweise in der Lobby', () => {
     z = tu(z, { typ: 'weiter' }).zustand;
     expect(ansicht(z).hinweise).toHaveLength(2);
     expect(fuenfHinweise.ablauf!(z)?.name).toBe('hinweis-0-1');
-    // Richtig nach dem zweiten Hinweis: +80.
+    // Richtig nach dem zweiten Hinweis: +125.
     const r = tu(z, { typ: 'raten', spieler: b, text: 'Goethe' });
     expect(ansicht(r.zustand).geraten).toEqual({ [b]: 'richtig' });
     z = r.zustand;
@@ -255,7 +255,7 @@ describe('Fünf Hinweise in der Lobby', () => {
     // Nach dem fünften Hinweis löst „weiter“ auf.
     const aus = tu(z, { typ: 'weiter' });
     expect(aus.zustand.schritt).toBe('aufloesung');
-    expect(aus.chips).toEqual({ [b]: 80 });
+    expect(aus.chips).toEqual({ [b]: 125 });
     expect(fuenfHinweise.ablauf!(aus.zustand)).toBeNull();
     expect(fuenfHinweise.zug!(aus.zustand, a)).toBeNull();
   });
@@ -305,7 +305,7 @@ describe('Fünf Hinweise: falsch raten kostet nichts (DECISIONS.md „Fünf Hinw
     const e = ok(fuenfHinweise.reduce(z, { typ: 'raten', spieler: d, text: 'Goethe' }, ka));
     expect(e.chips?.[a] ?? 0).toBe(0);
     expect(e.chips?.[c] ?? 0).toBe(0);
-    expect(e.chips?.[d]).toBe(100);
+    expect(e.chips?.[d]).toBe(150);
     const posten = fuenfHinweise.posten!(e.zustand)!;
     expect(posten[a]).toBeUndefined();
     expect(posten[c]).toBeUndefined();

@@ -553,7 +553,7 @@
       "schritt1": "Gesucht ist eine Person, ein Ort oder ein Ding. Alle 15 Sekunden kommt ein Hinweis dazu, vom schweren zum leichten.",
       "schritt2": "Wer es weiß, tippt auf seinen Namen und gibt die Lösung verdeckt ein. Jeder rät nur einmal pro Rätsel.",
       "schritt3": "Nach dem fünften Hinweis oder wenn alle geraten haben, kommt die Lösung.",
-      "chips": "Richtig nach Hinweis 1: +100, nach 2: +80, nach 3: +60, nach 4: +40, nach 5: +20. Falsch kostet nichts.",
+      "chips": "Richtig nach Hinweis 1: +150, nach 2: +125, nach 3: +100, nach 4: +75, nach 5: +50. Falsch kostet nichts.",
       "lobby": {
         "schritt2": "Wer es weiß, tippt die Lösung auf seinem Handy ein. Jeder rät nur einmal pro Rätsel."
       }

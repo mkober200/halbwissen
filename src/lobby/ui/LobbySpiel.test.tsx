@@ -1157,7 +1157,7 @@ describe('Fünf Hinweise auf dem eigenen Handy (DECISIONS.md „Fünf Hinweise i
     await neu(fuenfHinweise.lokal!(z, 'b'));
     expect(screen.getByTestId('fh-hinweis-1')).toHaveTextContent('Ort zwei');
     expect(screen.getByTestId('fh-eingabe').props.value).toBe('Pari');
-    expect(screen.getByTestId('fh-jetzt')).toHaveTextContent(/\+80/);
+    expect(screen.getByTestId('fh-jetzt')).toHaveTextContent(/\+125/);
     await fireEvent.changeText(screen.getByTestId('fh-eingabe'), 'Paris');
     await fireEvent(screen.getByTestId('fh-raten'), 'pressIn');
     expect(senden).toHaveBeenCalledWith({ typ: 'raten', spieler: 'b', text: 'Paris' });

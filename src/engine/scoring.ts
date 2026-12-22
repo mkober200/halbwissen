@@ -405,7 +405,7 @@ export const EINER_MEINUNG = {
 /** Fünf Hinweise (DECISIONS.md „Fünf Hinweise: Ablauf und Sonderfälle“). */
 export const FUENF_HINWEISE = {
   /** Chips für eine richtige Lösung nach Hinweis 1 bis 5. */
-  proHinweis: [100, 80, 60, 40, 20],
+  proHinweis: [150, 125, 100, 75, 50], // Lars 22.12. abends (vorher 100, 80, 60, 40, 20)
   /** Falsch geraten kostet nichts (DECISIONS.md „Fünf Hinweise ohne Abzug“). */
   falsch: 0,
   /** Rätsel pro Auftritt. */

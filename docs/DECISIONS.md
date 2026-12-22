@@ -3045,3 +3045,13 @@ Format pro Eintrag:
     - 1. Lies die Frage. 2. Schreibe geheim eine kurze Antwort (45 Sekunden). Das Handy geht verdeckt reihum. 3. Gleiche Antworten werden gezählt. Was dasselbe meint, legt ihr zusammen.
     - Chips: +50 pro Spieler mit derselben Antwort.
 - **Begründung:** Lars am 22.12.2026: „teste die grammatik und formulierung überall … es sollte schon einfach und ansprechend sein“, Vorbild im Ton andere Partyspiele (z. B. Splash), Umgangssprache in Anleitungen weiterhin nicht.
+
+## 2026-12-22 · Fünf Hinweise: mehr Chips für frühes Raten
+
+- **Betrifft:** „Fünf Hinweise: Ablauf und Sonderfälle“, „Rückmeldungen aus der Testrunde am Abend“ (Fünf Hinweise ohne Abzug), Spielkarte, Erklärung.
+- **Entscheidung:** Richtig nach Hinweis 1 bis 5 bringt 150, 125, 100, 75, 50 Chips (vorher 100, 80, 60, 40, 20). Falsch raten kostet weiter nichts. 2 Rätsel pro Auftritt bleiben. Grob nachgerechnet: Wer meist beim dritten oder vierten Hinweis richtig liegt, bekommt etwa 175 bis 200 pro Auftritt (vorher etwa 100 bis 120), höchstens 300. Damit liegt das Spiel im Rahmen der anderen Wissensspiele (Fachgebiet höchstens 250, Schätz & Wette bis 450 für den Besten).
+  - Spielkarte „Fünf Hinweise“:
+    - Prinzip: Wer es zuerst weiß, bekommt am meisten.
+    - 1. Gesucht ist eine Person, ein Ort oder ein Ding. Alle 15 Sekunden kommt ein Hinweis dazu, vom schweren zum leichten. 2. Wer es weiß, tippt auf seinen Namen und gibt die Lösung verdeckt ein. Jeder rät nur einmal pro Rätsel. 3. Nach dem fünften Hinweis oder wenn alle geraten haben, kommt die Lösung.
+    - Chips: Richtig nach Hinweis 1: +150, nach 2: +125, nach 3: +100, nach 4: +75, nach 5: +50. Falsch kostet nichts.
+- **Begründung:** Lars am 22.12.2026 abends: „mach bei 5 hinweise bitte 150 beim ersten tipp und dann 125, 100, 75, 50“.
