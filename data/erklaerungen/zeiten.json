@@ -1,8 +1,8 @@
 {
   "schaetzWette": {
-    "pruefsumme": "adec7eac1a84c2dd",
-    "ab": [0, 6.4, 15.36, 20.56, 26.4],
-    "dauer": 36.12
+    "pruefsumme": "bccecddf9c35c7db",
+    "ab": [0, 6.8, 16.16, 21.36, 27.28],
+    "dauer": 37.32
   },
   "buchstabensalat": {
     "pruefsumme": "4fbae37a3e90c0ba",
@@ -55,9 +55,9 @@
     "dauer": 40.52
   },
   "glaubstDuMir": {
-    "pruefsumme": "00e7f58d15fcb4ad",
-    "ab": [0, 4.72, 8.8, 21.44, 25.12],
-    "dauer": 38.12
+    "pruefsumme": "90cdba831db8712e",
+    "ab": [0, 4.56, 8.72, 20.88, 24.64],
+    "dauer": 37.64
   },
   "halbeHalbe": {
     "pruefsumme": "c1ef8cf33d2b0d2a",
@@ -65,9 +65,9 @@
     "dauer": 33.8
   },
   "handAufsHerz": {
-    "pruefsumme": "9c334f9cdb62a8d9",
-    "ab": [0, 7.84, 13.36, 18, 22.24],
-    "dauer": 30.28
+    "pruefsumme": "3ae3d8d43aae30a2",
+    "ab": [0, 8, 13.52, 18.24, 22.4],
+    "dauer": 30.44
   },
   "hoeherOderTiefer": {
     "pruefsumme": "4f095dd4f2a12443",
