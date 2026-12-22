@@ -194,11 +194,6 @@ export function setzeEinstellungen(
   return erfolg({ ...raum, einstellungen: { ...raum.einstellungen, ...einstellungen } });
 }
 
-export function setzeStatus(raum: Raum, von: string, status: RaumStatus): Ergebnis<Raum> {
-  if (von !== raum.hostId) return fehler('nur-host');
-  return erfolg({ ...raum, status });
-}
-
 /** Warum die Partie noch nicht starten kann; null, wenn sie kann (SPEC 3.1: 3 bis 12 Spieler). */
 export function startSperre(raum: Raum, von: string): 'nur-host' | 'zu-wenige-spieler' | null {
   if (von !== raum.hostId) return 'nur-host';

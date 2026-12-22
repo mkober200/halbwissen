@@ -221,15 +221,6 @@ export function bisHier<T>(liste: readonly T[], index: number, aktuell?: T): T[]
   return liste.map((eintrag, i) => (i < index || ersatz === undefined ? eintrag : ersatz));
 }
 
-/** Summiert mehrere Chip-Änderungen. */
-export function summiereChips(...teile: ChipAenderung[]): ChipAenderung {
-  const summe: Record<SpielerId, number> = {};
-  for (const teil of teile) {
-    for (const [id, wert] of Object.entries(teil)) summe[id] = (summe[id] ?? 0) + wert;
-  }
-  return summe;
-}
-
 /**
  * Niemand verliert mehr, als er hat: Der Chipstand fällt nie unter 0 (SPEC 5). Kürzt Abzüge auf
  * den Chipstand, damit die Auflösung genau das zeigt, was wirklich abgezogen wird (DECISIONS.md
