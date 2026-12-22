@@ -8,8 +8,6 @@ Offen, bevor die Texte hochgeladen werden:
 
 - Links zu Datenschutz und Support (Seiten plant der Rechts-Thread unter `https://halbwissen.expo.app/datenschutz`
   und `/impressum`).
-- Altersfreigabe (siehe `docs/store/veroeffentlichung.md`, Abschnitt „Altersfreigabe“). Je nach Entscheidung
-  muss der Absatz über 18+-Fragen angepasst werden.
 - Werbung und Käufe: Kommen sie, muss die Beschreibung das sagen („enthält Werbung“, „In-App-Käufe“
   zeigen die Stores selbst an).
 
@@ -46,11 +44,11 @@ SO SPIELT IHR
 • Höher oder tiefer, Zeitstrahl, Top-10-Liste, Emoji-Rätsel, Umrisse & Flaggen, Summen, Chipturm, Ruhige Hand und viele mehr.
 
 CHIPS SETZEN STATT NUR PUNKTE SAMMELN
-Bei vielen Spielen setzt ihr vorher Chips: auf euch selbst oder darauf, wer gewinnt. Richtig getippt, gibt es den Einsatz doppelt. Die Chips sind reine Spielpunkte. Man kann sie weder kaufen noch auszahlen lassen.
+Bei vielen Spielen setzt ihr vorher Chips: auf euch selbst oder darauf, wer gewinnt. Richtig getippt, gibt es den Einsatz doppelt. Die Chips sind reine Spielpunkte. Man kann sie weder kaufen noch auszahlen lassen. Weil man mit ihnen setzt, ist HALBWISSEN ab 18 Jahren freigegeben.
 
 FÜR JEDE RUNDE DIE PASSENDEN FRAGEN
 • Über 5.000 Fragen, Begriffe und Aufgaben, alle auf Deutsch.
-• Drei Stufen: Familie, Standard und 18+. Die Stufe wählt ihr vor jeder Partie.
+• Drei Stufen, von leichteren Fragen bis zu spicy Fragen. Die Stufe wählt ihr vor jeder Partie.
 • Joker, Hausregeln und eigene Spielauswahl: Ihr bestimmt, wie ihr spielt.
 • Jedes Spiel erklärt sich in einem kurzen Video, bevor es losgeht.
 
@@ -61,11 +59,11 @@ Viel Spaß beim Spieleabend!
 
 ## Stichwörter (nur Apple, 100, durch Kommas getrennt, ohne Leerzeichen)
 
-partyspiel,quiz,schätzen,bluff,freunde,spieleabend,gruppenspiel,wissen,familie,lobby
+partyspiel,quiz,schätzen,bluff,freunde,spieleabend,gruppenspiel,wissen,gruppe,lobby
 
 ## Kategorie
 
-- Apple: Spiele, Unterkategorien Quiz (Trivia) und Familie (Family).
+- Apple: Spiele, Unterkategorien Quiz (Trivia) und Brettspiele (Board). Nicht „Familie“, weil die App ab 18 ist.
 - Google: Spiele › Quiz.
 
 ## Was ist neu (erste Version)
