@@ -13,6 +13,7 @@ import {
   Spannung,
   SpielerWahl,
   spielerMitId,
+  useSehrEng,
   WeiterKnopf,
   Zeilen,
   Block,
@@ -123,6 +124,8 @@ export function Emojis({ emojis, flach = false }: { emojis: string; flach?: bool
 function Raetsel({ zustand: z, spieler, pausiert, senden }: Props) {
   const { t } = useTranslation();
   const [rater, setRater] = useState<SpielerId | null>(null);
+  // Sehr knapp: nach dem Aufdecken kleinere Emojis und die Lösung ohne Etikett.
+  const sehrEng = useSehrEng();
   const r = aktuellesRaetsel(z);
   const schritt = emojiRaetsel.schritt(z);
   if (!r) return null;
@@ -151,13 +154,13 @@ function Raetsel({ zustand: z, spieler, pausiert, senden }: Props) {
           ) : null}
         </View>
       </BandBlock>
-      <Emojis emojis={r.emojis} />
+      <Emojis emojis={r.emojis} flach={aufgedeckt && sehrEng} />
       {aufgedeckt ? (
         <>
           <Merkzettel
             art="richtig"
             titel={r.loesung}
-            oben={t('emojiRaetsel.loesung')}
+            oben={sehrEng ? undefined : t('emojiRaetsel.loesung')}
             testID="em-loesung"
           />
           <SpielerWahl

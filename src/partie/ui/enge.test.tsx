@@ -177,6 +177,29 @@ describe('knapp gesetzte Bildschirme', () => {
     expect(screen.getAllByText('−50').length + screen.getAllByText('+150').length).toBe(9);
   });
 
+  it('kleines Handy, Stufe 3, sieben Zeilen: so flach wie möglich; auf dem normalen iPhone nicht', async () => {
+    const hoehe = (testID: string) =>
+      StyleSheet.flatten(screen.getByTestId(testID).props.style)?.borderBottomWidth;
+    const ansicht = await render(
+      <Schirm enge={3} hoehe={667}>
+        <Liste anzahl={7} />
+      </Schirm>,
+    );
+    expect(hoehe('zeile-0')).toBe(3);
+    await ansicht.rerender(
+      <Schirm enge={3} hoehe={844}>
+        <Liste anzahl={7} />
+      </Schirm>,
+    );
+    expect(hoehe('zeile-0')).toBe(4);
+    await ansicht.rerender(
+      <Schirm enge={3} hoehe={667}>
+        <Liste anzahl={4} />
+      </Schirm>,
+    );
+    expect(hoehe('zeile-0')).toBe(4);
+  });
+
   it('der Gleichstand-Hinweis ist ab Stufe 1 ein kurzer Satz', async () => {
     const ansicht = await render(
       <Schirm enge={0}>

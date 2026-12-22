@@ -36,7 +36,7 @@ import { usePosten } from './PostenKontext';
 import { useLobbyZug } from './LobbyZugKontext';
 import { useWartenAuf } from './WeiterKontext';
 import { useAbgabeVorFristende, useZeitende, ZeitendeKontext } from './Zeitende';
-import { ZWEI_SPALTEN_AB, ZweiSpaltenProvider } from './zweiSpalten';
+import { FLACH_AB, FlachProvider, ZWEI_SPALTEN_AB, ZweiSpaltenProvider } from './zweiSpalten';
 import { Taste } from '@/ui/Taste';
 import { ENGE_KNAPP, ENGE_MAX, KURZ_UNTER, useEnge } from '@/ui/enge';
 import { useNutzhoehe } from '@/ui/fenster';
@@ -531,8 +531,18 @@ export function Merkzettel({
  */
 export function Zeilen({ children }: { children: ReactNode }) {
   const alle = Children.toArray(children);
+  const sehrEng = useSehrEng();
+  const kleinesHandy = useNutzhoehe() < KURZ_UNTER;
   // Wenige Spieler: untereinander. Ab 8 passen sie sonst nicht mehr auf den Bildschirm.
-  if (alle.length < ZWEI_SPALTEN_AB) return <View style={styles.zeilen}>{children}</View>;
+  if (alle.length < ZWEI_SPALTEN_AB) {
+    // Sechs oder sieben Zeilen auf einem kleinen Handy: sehr knapp so flach wie möglich.
+    const flach = sehrEng && kleinesHandy && alle.length >= FLACH_AB;
+    return (
+      <FlachProvider value={flach}>
+        <View style={[styles.zeilen, flach && styles.zeilenFlach]}>{children}</View>
+      </FlachProvider>
+    );
+  }
   // Links die vordere Hälfte, rechts die hintere: Die Reihenfolge liest sich spaltenweise.
   const halb = Math.ceil(alle.length / 2);
   return (
@@ -773,6 +783,7 @@ const styles = StyleSheet.create({
   weiter: { marginTop: abstand.s },
   ergebnis: { alignItems: 'center', gap: 2, paddingTop: abstand.xs },
   zeilen: { gap: 6 },
+  zeilenFlach: { gap: 3 },
   spalten: { flexDirection: 'row', gap: 6 },
   spalte: { flex: 1 },
   zettel: {

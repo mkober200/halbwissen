@@ -13,7 +13,7 @@ import { ChipInfoFenster, ChipInfoMarke, sichtbarePosten } from './ChipInfo';
 import { ChipDelta, useSehrEng } from './gemeinsam';
 import { useJokerWirkung } from './JokerKontext';
 import { usePosten } from './PostenKontext';
-import { kurzerZusatz, useZweiSpalten } from './zweiSpalten';
+import { kurzerZusatz, useFlach, useZweiSpalten } from './zweiSpalten';
 import {
   abstand,
   goldFlaeche,
@@ -65,9 +65,11 @@ export function SpielerZeile({
   hinten,
   hervorgehoben,
   stimmung,
-  winzig = false,
+  winzig: winzigGewollt = false,
   testID,
 }: Props) {
+  const flach = useFlach();
+  const winzig = winzigGewollt || flach;
   const { farben, modus } = useTheme();
   // Auf normal hohen Handys kompakter, damit Auflösungen ohne Scrollen passen.
   const eng = useFenster().height < 900;
