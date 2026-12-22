@@ -324,10 +324,10 @@
     "tags": ["paket:sport"],
     "version": 1,
     "quelle": "FIBA, Official Basketball Rules",
-    "behauptung": "Beim Basketball zählt ein Wurf von hinter der Mittellinie vier Punkte.",
-    "dass": "beim Basketball ein Wurf von hinter der Mittellinie vier Punkte zählt",
+    "behauptung": "Nach den offiziellen Basketball-Regeln zählt ein Wurf von hinter der Mittellinie vier Punkte.",
+    "dass": "nach den offiziellen Basketball-Regeln ein Wurf von hinter der Mittellinie vier Punkte zählt",
     "wahr": false,
-    "erklaerung": "Mehr als drei Punkte bringt ein einzelner Wurf nie, egal aus welcher Entfernung."
+    "erklaerung": "Nach den Regeln von FIBA und NBA bringt ein Wurf aus dem Spiel höchstens drei Punkte, egal aus welcher Entfernung."
   },
   {
     "id": "wou-910003",
@@ -372,7 +372,7 @@
     "behauptung": "Viele Curling-Steine für Olympia stammen aus Granit von einer kleinen schottischen Insel.",
     "dass": "viele Curling-Steine für Olympia aus Granit von einer kleinen schottischen Insel stammen",
     "wahr": true,
-    "erklaerung": "Der Granit kommt von Ailsa Craig im Firth of Clyde. Er nimmt kaum Wasser auf und springt deshalb nicht so leicht."
+    "erklaerung": "Der Granit kommt von Ailsa Craig im Firth of Clyde. Er nimmt kaum Wasser auf und bekommt deshalb nicht so leicht Risse."
   },
   {
     "id": "wou-910006",
@@ -597,7 +597,7 @@
     "behauptung": "Henry Maske hat als Profiboxer nur einen einzigen Kampf verloren.",
     "dass": "Henry Maske als Profiboxer nur einen einzigen Kampf verloren hat",
     "wahr": true,
-    "erklaerung": "1996 unterlag er Virgil Hill. Elf Jahre später gewann er das Rückspiel."
+    "erklaerung": "1996 unterlag er Virgil Hill. Elf Jahre später gewann er das Rückkampf."
   },
   {
     "id": "wou-910021",
@@ -653,7 +653,7 @@
     "sprache": "de",
     "tags": ["paket:sport"],
     "version": 1,
-    "quelle": "IHF, Spielregeln (Regel 6)",
+    "quelle": "IHF, Spielregeln (Regel 5)",
     "behauptung": "Beim Handball darf der Torwart den Torraum nicht verlassen, solange er den Ball unter Kontrolle hat.",
     "dass": "der Torwart beim Handball den Torraum nicht verlassen darf, solange er den Ball unter Kontrolle hat",
     "wahr": true,
@@ -718,7 +718,7 @@
     "behauptung": "Karate war bei den Olympischen Spielen bisher nur ein einziges Mal dabei.",
     "dass": "Karate bei den Olympischen Spielen bisher nur ein einziges Mal dabei war",
     "wahr": true,
-    "erklaerung": "Es war bei den Spielen von Tokio olympisch, in Paris 2024 schon nicht mehr. Judo gehört dagegen seit 1964 fest dazu."
+    "erklaerung": "Es war bei den Spielen von Tokio olympisch, in Paris 2024 schon nicht mehr. Judo gehört dagegen seit 1972 ununterbrochen dazu."
   },
   {
     "id": "wou-910029",
@@ -745,8 +745,8 @@
     "tags": ["paket:sport"],
     "version": 1,
     "quelle": "ISU, Speed Skating Rules",
-    "behauptung": "Beim Eisschnelllauf auf der 400-Meter-Bahn wechseln die Läufer in jeder Runde die Bahn.",
-    "dass": "die Läufer beim Eisschnelllauf auf der 400-Meter-Bahn in jeder Runde die Bahn wechseln",
+    "behauptung": "Beim Eisschnelllauf auf der 400-Meter-Bahn wechseln die Läufer in den Einzelrennen zu zweit in jeder Runde die Bahn.",
+    "dass": "die Läufer beim Eisschnelllauf auf der 400-Meter-Bahn in den Einzelrennen zu zweit in jeder Runde die Bahn wechseln",
     "wahr": true,
     "erklaerung": "Auf der Wechselgeraden tauscht innen gegen außen. So laufen am Ende beide genau gleich weit."
   },

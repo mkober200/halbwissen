@@ -588,8 +588,8 @@
     "version": 1,
     "quelle": "Guinness World Records",
     "stand": 2008,
-    "frage": "Wie viele Kilometer pro Stunde erreichte das schnellste je gemessene Rennpferd über eine Viertelmeile?",
-    "antwort": 70.76,
+    "frage": "Wie viele Kilometer pro Stunde erreichte ein Englisches Vollblut beim schnellsten gemessenen Schnitt über eine Viertelmeile?",
+    "antwort": 70.35,
     "einheit": "km/h",
     "zusatzfakt": "Den Rekord hält die Stute Winning Brew, gemessen 2008 in Pennsylvania, USA."
   },
@@ -696,7 +696,7 @@
     "tags": ["paket:tiere"],
     "version": 1,
     "quelle": "Bundesinformationszentrum Landwirtschaft",
-    "frage": "Wie viele Liter fasst der Pansen, der größte Magen einer ausgewachsenen Kuh, bis zu?",
+    "frage": "Wie viele Liter fasst der Pansen, der größte Magen einer ausgewachsenen Kuh, höchstens ungefähr?",
     "antwort": 200,
     "einheit": "Liter",
     "zusatzfakt": "Darin zersetzen Milliarden Mikroben das Gras. Die Kuh würgt es zum Wiederkäuen immer wieder hoch."
@@ -714,7 +714,7 @@
     "frage": "Wie viele Zentimeter lang kann der Stoßzahn eines männlichen Narwals werden?",
     "antwort": 300,
     "einheit": "Zentimeter",
-    "zusatzfakt": "Der Stoßzahn ist ein Eckzahn, der spiralförmig aus der Oberlippe wächst. Er steckt voller Nerven und dient wohl auch als Sinnesorgan."
+    "zusatzfakt": "Der Stoßzahn ist ein Eckzahn, der spiralförmig aus dem Oberkiefer durch die Oberlippe wächst. Er steckt voller Nerven und dient wohl auch als Sinnesorgan."
   },
   {
     "id": "sw-917023",
@@ -832,10 +832,10 @@
     "version": 1,
     "quelle": "Rote Liste der Brutvögel Deutschlands, 6. Fassung (2020)",
     "stand": 2020,
-    "frage": "Wie viele Vogelarten brüten regelmäßig in Deutschland?",
+    "frage": "Wie viele heimische Vogelarten brüten regelmäßig in Deutschland?",
     "antwort": 259,
     "einheit": "Arten",
-    "zusatzfakt": "Fast die Hälfte davon steht auf der Roten Liste oder auf der Vorwarnliste."
+    "zusatzfakt": "Gut die Hälfte davon steht auf der Roten Liste oder auf der Vorwarnliste."
   },
   {
     "id": "sw-917031",
@@ -893,9 +893,9 @@
     "version": 1,
     "quelle": "Henningsson, Johansson & Hedenström, Journal of Avian Biology (2010)",
     "frage": "Wie viele Kilometer pro Stunde schnell flog ein Mauersegler beim schnellsten gemessenen Flug ohne Sturzflug?",
-    "antwort": 111.6,
+    "antwort": 112,
     "einheit": "km/h",
-    "zusatzfakt": "Schwedische Forscher maßen das 2010 mit Radar bei der Balz. Das ist der höchste gemessene Wert im waagrechten Flug."
+    "zusatzfakt": "Schwedische Forscher maßen das mit Hochgeschwindigkeitskameras bei Balzflügen. Im Sturzflug sind andere Vögel wie der Wanderfalke noch viel schneller."
   },
   {
     "id": "sw-917035",

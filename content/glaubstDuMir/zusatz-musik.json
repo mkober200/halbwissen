@@ -303,16 +303,16 @@
     "id": "wou-916001",
     "spiel": "glaubstDuMir",
     "kategorie": "Musik",
-    "schwierigkeit": 2,
+    "schwierigkeit": 3,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:musik"],
     "version": 1,
-    "quelle": "Encyclopaedia Britannica; Dolly Parton (dollyparton.com)",
-    "behauptung": "„I Will Always Love You“ hat Whitney Houston selbst geschrieben.",
-    "dass": "„I Will Always Love You“ Whitney Houston selbst geschrieben hat",
-    "wahr": false,
-    "erklaerung": "Geschrieben und zuerst gesungen hat es Dolly Parton im Jahr 1974. Whitney Houston machte es 1992 mit dem Film „Bodyguard“ zum Welthit."
+    "quelle": "Encyclopaedia Britannica; SACEM",
+    "behauptung": "Der Song „My Way“ stammt im Original aus Frankreich.",
+    "dass": "der Song „My Way“ im Original aus Frankreich stammt",
+    "wahr": true,
+    "erklaerung": "Die Melodie gehört zum französischen Chanson „Comme d’habitude“ von Claude François aus dem Jahr 1967. Paul Anka schrieb dazu einen englischen Text, Frank Sinatra machte ihn 1969 berühmt."
   },
   {
     "id": "wou-916002",
@@ -357,7 +357,7 @@
     "behauptung": "Mozart wurde gar nicht auf den Namen Amadeus getauft.",
     "dass": "Mozart gar nicht auf den Namen Amadeus getauft wurde",
     "wahr": true,
-    "erklaerung": "Getauft wurde er als Joannes Chrysostomus Wolfgangus Theophilus. „Amadeus“ ist die lateinische Form von Theophilus, also „Gottlieb“."
+    "erklaerung": "Getauft wurde er als Joannes Chrysostomus Wolfgangus Theophilus. „Amadeus“ ist die lateinische Übersetzung des griechischen Namens Theophilus, also „Gottlieb“."
   },
   {
     "id": "wou-916005",
@@ -747,7 +747,8 @@
     "behauptung": "Udo Lindenberg wohnt seit vielen Jahren in einem Hotel.",
     "dass": "Udo Lindenberg seit vielen Jahren in einem Hotel wohnt",
     "wahr": true,
-    "erklaerung": "Seit den 1990er-Jahren lebt er im Hotel Atlantic an der Hamburger Außenalster."
+    "erklaerung": "Seit den 1990er-Jahren lebt er im Hotel Atlantic an der Hamburger Außenalster.",
+    "stand": 2026
   },
   {
     "id": "wou-916031",
@@ -759,10 +760,10 @@
     "tags": ["paket:musik"],
     "version": 1,
     "quelle": "Philips; Polygram (Werk Langenhagen)",
-    "behauptung": "Das erste Pop-Album, das in Serie auf CD gepresst wurde, stammte von ABBA.",
-    "dass": "das erste Pop-Album, das in Serie auf CD gepresst wurde, von ABBA stammte",
+    "behauptung": "Eine der ersten CDs, die je in Serie gepresst wurden, war ein Album von ABBA.",
+    "dass": "eine der ersten CDs, die je in Serie gepresst wurden, ein Album von ABBA war",
     "wahr": true,
-    "erklaerung": "Im Werk Langenhagen bei Hannover lief 1982 „The Visitors“ als eines der ersten CD-Alben überhaupt vom Band."
+    "erklaerung": "Im Werk Langenhagen bei Hannover lief 1982 „The Visitors“ als eine der ersten CDs überhaupt vom Band."
   },
   {
     "id": "wou-916032",
@@ -867,7 +868,7 @@
     "behauptung": "Die Band Kiss trat nie ohne ihre berühmte Schminke auf.",
     "dass": "die Band Kiss nie ohne ihre berühmte Schminke auftrat",
     "wahr": false,
-    "erklaerung": "Von 1983 bis 1996 spielten Kiss ganz ohne Masken. Erst zur Reunion kam die Schminke zurück."
+    "erklaerung": "Von 1983 bis 1996 spielten Kiss ganz ohne Schminke. Erst zur Reunion kam sie zurück."
   },
   {
     "id": "wou-916039",
@@ -1029,10 +1030,10 @@
     "tags": ["paket:musik"],
     "version": 1,
     "quelle": "Nena (nena.de); Encyclopaedia Britannica",
-    "behauptung": "Nena war ursprünglich der Name einer ganzen Band und nicht nur der Sängerin.",
-    "dass": "Nena ursprünglich der Name einer ganzen Band und nicht nur der Sängerin war",
+    "behauptung": "Die Sängerin Nena trug ihren Künstlernamen schon als Kind.",
+    "dass": "die Sängerin Nena ihren Künstlernamen schon als Kind trug",
     "wahr": true,
-    "erklaerung": "Die Band Nena um Gabriele Kerner landete 1983 mit „99 Luftballons“ ihren größten Hit. Erst später trat sie allein unter dem Namen auf."
+    "erklaerung": "Gabriele Kerner bekam den Spitznamen in einem Spanienurlaub als kleines Mädchen, nach dem spanischen „niña“. Später hieß auch ihre Band so."
   },
   {
     "id": "wou-916050",

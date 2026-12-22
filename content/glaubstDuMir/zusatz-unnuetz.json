@@ -324,8 +324,8 @@
     "tags": ["paket:unnuetz"],
     "version": 1,
     "quelle": "BBC News (2012); Perth and Kinross Council",
-    "behauptung": "Der schottische Ort Dull und der US-Ort Boring sind offiziell Partnerorte.",
-    "dass": "der schottische Ort Dull und der US-Ort Boring offiziell Partnerorte sind",
+    "behauptung": "Der schottische Ort Dull und der US-Ort Boring haben eine Partnerschaft geschlossen.",
+    "dass": "der schottische Ort Dull und der US-Ort Boring eine Partnerschaft geschlossen haben",
     "wahr": true,
     "erklaerung": "Seit 2012 verbindet die beiden „langweiligen“ Orte eine Partnerschaft. 2013 kam Bland in Australien als dritter im Bunde dazu."
   },
@@ -413,11 +413,11 @@
     "sprache": "de",
     "tags": ["paket:unnuetz"],
     "version": 1,
-    "quelle": "Aristophanes, „Die Wolken“ (423 v. Chr.); Martial, Epigramme",
+    "quelle": "Aristophanes, „Die Wolken“ (423 v. Chr.); Diogenes Laertios, Leben und Meinungen berühmter Philosophen VI 34f.; Martial, Epigramme",
     "behauptung": "Schon im antiken Griechenland galt der ausgestreckte Mittelfinger als Beleidigung.",
     "dass": "schon im antiken Griechenland der ausgestreckte Mittelfinger als Beleidigung galt",
     "wahr": true,
-    "erklaerung": "In der Komödie „Die Wolken“ von Aristophanes zeigt eine Figur den Mittelfinger. Die Römer nannten ihn später „digitus impudicus“, den schamlosen Finger."
+    "erklaerung": "In der Komödie „Die Wolken“ von Aristophanes wird auf die Geste angespielt. Ausdrücklich überliefert ist sie von Diogenes, der damit auf den Redner Demosthenes gezeigt haben soll. Die Römer nannten den Finger „digitus impudicus“, den schamlosen."
   },
   {
     "id": "wou-918009",
@@ -536,7 +536,7 @@
     "version": 1,
     "quelle": "Arithmetik (Quadrate von Zahlen aus lauter Einsen)",
     "behauptung": "111.111.111 mal 111.111.111 ergibt 12.345.678.987.654.321.",
-    "dass": "111.111.111 mal 111.111.111 12.345.678.987.654.321 ergibt",
+    "dass": "beim Malnehmen von 111.111.111 mit sich selbst 12.345.678.987.654.321 herauskommt",
     "wahr": true,
     "erklaerung": "Beim Malnehmen steigen die Ziffern wie eine Treppe bis zur 9 und wieder hinab. Das klappt bis zu neun Einsen, danach gibt es Überträge."
   },
@@ -658,7 +658,7 @@
     "behauptung": "Die Farbe Magenta ist nach einer Schlacht benannt.",
     "dass": "die Farbe Magenta nach einer Schlacht benannt ist",
     "wahr": true,
-    "erklaerung": "Der Farbstoff kam 1859 auf den Markt, kurz nach der Schlacht bei Magenta in Norditalien, und bekam ihren Namen."
+    "erklaerung": "Der rote Farbstoff kam 1859 zuerst als „Fuchsin“ auf den Markt und wurde kurz darauf nach der Schlacht bei Magenta in Norditalien benannt."
   },
   {
     "id": "wou-918025",
@@ -703,7 +703,7 @@
     "behauptung": "Mozart unterschrieb seine Briefe meistens mit „Amadeus“.",
     "dass": "Mozart seine Briefe meistens mit „Amadeus“ unterschrieb",
     "wahr": false,
-    "erklaerung": "Er nannte sich fast immer „Wolfgang Amadè“. „Amadeus“ schrieb er nur im Scherz, berühmt wurde die Form erst nach seinem Tod."
+    "erklaerung": "Er schrieb meist „Wolfgang Amadè“ oder kürzte ab. „Amadeus“ benutzte er nur im Scherz, berühmt wurde die Form erst nach seinem Tod."
   },
   {
     "id": "wou-918028",
@@ -1048,6 +1048,6 @@
     "behauptung": "„Stille Nacht, heilige Nacht“ wurde in Deutschland komponiert.",
     "dass": "„Stille Nacht, heilige Nacht“ in Deutschland komponiert wurde",
     "wahr": false,
-    "erklaerung": "Franz Xaver Gruber komponierte das Lied 1818 im österreichischen Oberndorf bei Salzburg. Den Text hatte Joseph Mohr geschrieben."
+    "erklaerung": "Franz Xaver Gruber komponierte die Melodie 1818 bei Salzburg. Uraufgeführt wurde das Lied an Heiligabend 1818 in Oberndorf bei Salzburg, den Text hatte Joseph Mohr geschrieben."
   }
 ]

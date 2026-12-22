@@ -338,11 +338,11 @@
     "sprache": "de",
     "tags": ["paket:neunziger"],
     "version": 1,
-    "quelle": "Sharp Corporation",
+    "quelle": "Kyocera; Sharp Corporation",
     "behauptung": "Das erste Handy mit eingebauter Kamera kam in Japan auf den Markt.",
     "dass": "das erste Handy mit eingebauter Kamera in Japan auf den Markt kam",
     "wahr": true,
-    "erklaerung": "Im Jahr 2000 brachte Sharp dort das J-SH04 heraus. Die Fotos hatten nur 0,1 Megapixel."
+    "erklaerung": "Schon 1999 kam dort das Kyocera VP-210 mit Kamera für Videotelefonie heraus. Im Jahr 2000 folgte Sharps J-SH04, das als erstes Kamerahandy für Fotos gilt."
   },
   {
     "id": "wou-911004",
@@ -543,7 +543,7 @@
     "id": "wou-911017",
     "spiel": "glaubstDuMir",
     "kategorie": "Musik",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:neunziger"],
@@ -729,6 +729,7 @@
     "tags": ["paket:neunziger"],
     "version": 1,
     "quelle": "Women’s Tennis Association (WTA)",
+    "stand": 2026,
     "behauptung": "Steffi Graf und Andre Agassi sind miteinander verheiratet.",
     "dass": "Steffi Graf und Andre Agassi miteinander verheiratet sind",
     "wahr": true,
@@ -759,6 +760,7 @@
     "tags": ["paket:neunziger"],
     "version": 1,
     "quelle": "World Athletics",
+    "stand": 2026,
     "behauptung": "Usain Bolt stellte seinen Weltrekord über 100 Meter in Berlin auf.",
     "dass": "Usain Bolt seinen Weltrekord über 100 Meter in Berlin aufstellte",
     "wahr": true,
@@ -789,8 +791,8 @@
     "tags": ["paket:neunziger"],
     "version": 1,
     "quelle": "Apple",
-    "behauptung": "Mit dem ersten iPhone konnte man keine Videos aufnehmen.",
-    "dass": "man mit dem ersten iPhone keine Videos aufnehmen konnte",
+    "behauptung": "Die Kamera-App des ersten iPhone konnte keine Videos aufnehmen.",
+    "dass": "die Kamera-App des ersten iPhone keine Videos aufnehmen konnte",
     "wahr": true,
     "erklaerung": "Die Kamera machte nur Fotos mit 2 Megapixeln. Videos gingen erst ab dem iPhone 3GS."
   },
@@ -819,10 +821,10 @@
     "tags": ["paket:neunziger"],
     "version": 1,
     "quelle": "Duden",
-    "behauptung": "Die Abkürzung „LOL“ stand ursprünglich für „Lots of Love“.",
-    "dass": "die Abkürzung „LOL“ ursprünglich für „Lots of Love“ stand",
+    "behauptung": "Im Internet-Chat steht „LOL“ für „Lots of Love“.",
+    "dass": "im Internet-Chat „LOL“ für „Lots of Love“ steht",
     "wahr": false,
-    "erklaerung": "Im Chat bedeutet sie „laughing out loud“, also lautes Lachen."
+    "erklaerung": "Im Chat bedeutet „LOL“ „laughing out loud“, also lautes Lachen."
   },
   {
     "id": "wou-911036",
@@ -1002,7 +1004,7 @@
     "behauptung": "Die erste Mercedes A-Klasse kippte 1997 bei einem Ausweichtest in Schweden um.",
     "dass": "die erste Mercedes A-Klasse 1997 bei einem Ausweichtest in Schweden umkippte",
     "wahr": true,
-    "erklaerung": "Der „Elchtest“ einer Zeitschrift wurde weltberühmt. Mercedes stoppte die Auslieferung und rüstete ein Schleudersystem nach."
+    "erklaerung": "Der „Elchtest“ einer Zeitschrift wurde weltberühmt. Mercedes stoppte die Auslieferung und baute serienmäßig das Stabilitätsprogramm ESP ein, das Schleudern verhindert."
   },
   {
     "id": "wou-911048",

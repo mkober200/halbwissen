@@ -387,7 +387,7 @@
     "frage": "Wie viele Zentimeter Durchmesser hat eine Langspielplatte aus Vinyl?",
     "antwort": 30,
     "einheit": "Zentimeter",
-    "zusatzfakt": "Das sind 12 Zoll. Darum heißen große Platten im Englischen auch „Twelve Inch“."
+    "zusatzfakt": "Das sind 12 Zoll. Mit „Twelve Inch“ meint man allerdings meist die Maxi-Single im selben Format."
   },
   {
     "id": "sw-916002",
@@ -458,8 +458,8 @@
     "sprache": "de",
     "tags": ["paket:musik"],
     "version": 1,
-    "quelle": "Bundeszentrale für gesundheitliche Aufklärung (infektionsschutz.de)",
-    "frage": "Wie viele Sekunden lang sollte man sich laut Gesundheitsbehörden die Hände waschen, also etwa zweimal „Happy Birthday“ lang?",
+    "quelle": "Bundesinstitut für Öffentliche Gesundheit (infektionsschutz.de)",
+    "frage": "Wie viele Sekunden lang sollte man sich laut Gesundheitsbehörden mindestens die Hände waschen, also etwa zweimal „Happy Birthday“ lang?",
     "antwort": 20,
     "einheit": "Sekunden",
     "zusatzfakt": "Empfohlen werden 20 bis 30 Sekunden. Das Geburtstagslied ist dafür eine bekannte Eselsbrücke."
@@ -627,7 +627,7 @@
     "frage": "Wie viele Zentimeter lang ist eine Sopranblockflöte, wie man sie aus der Schule kennt, ungefähr?",
     "antwort": 32,
     "einheit": "Zentimeter",
-    "zusatzfakt": "Die Altblockflöte ist schon fast eine Handbreit länger."
+    "zusatzfakt": "Die Altblockflöte ist rund 15 Zentimeter länger."
   },
   {
     "id": "sw-916018",
@@ -728,11 +728,11 @@
     "sprache": "de",
     "tags": ["paket:musik"],
     "version": 1,
-    "quelle": "Westgate Las Vegas (früher International Hotel)",
+    "quelle": "Graceland-Archiv (Angie Marchese) nach Las Vegas Sun, 2015",
     "frage": "Wie viele Auftritte hintereinander gab Elvis Presley von 1969 bis 1976 im International Hotel in Las Vegas, alle ausverkauft?",
     "antwort": 636,
     "einheit": "Auftritte",
-    "zusatzfakt": "Vor dem Hotel steht heute eine Elvis-Statue."
+    "zusatzfakt": "In der Lobby des Hotels steht heute eine Elvis-Statue."
   },
   {
     "id": "sw-916025",
@@ -1002,7 +1002,7 @@
     "frage": "Mit wie vielen Umdrehungen pro Minute liefen die alten Schellackplatten auf dem Grammophon?",
     "antwort": 78,
     "einheit": "Umdrehungen pro Minute",
-    "zusatzfakt": "Mehr als drei bis vier Minuten Musik passten deshalb kaum auf eine Seite."
+    "zusatzfakt": "Auf eine Seite passten deshalb nur etwa drei bis fünf Minuten Musik."
   },
   {
     "id": "sw-916043",

@@ -212,12 +212,12 @@
       },
       {
         "frage": "Welcher Vogel ist als Männchen ganz schwarz und hat einen gelben Schnabel?",
-        "optionen": ["Amsel", "Star", "Dohle", "Rabenkrähe"],
+        "optionen": ["Amsel", "Elster", "Dohle", "Rabenkrähe"],
         "richtig": 0
       },
       {
-        "frage": "Welche Meise hat eine blaue Kappe und einen gelben Bauch?",
-        "optionen": ["Kohlmeise", "Blaumeise", "Sumpfmeise", "Haubenmeise"],
+        "frage": "Welcher Gartenvogel hat einen schwarzen Kopf, weiße Wangen und einen schwarzen Längsstreifen auf dem gelben Bauch?",
+        "optionen": ["Blaumeise", "Kohlmeise", "Sumpfmeise", "Haubenmeise"],
         "richtig": 1
       }
     ]
@@ -405,7 +405,7 @@
     "id": "fg-917009",
     "spiel": "fachgebiet",
     "kategorie": "Natur & Tiere",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:tiere"],
@@ -453,8 +453,8 @@
         "richtig": 3
       },
       {
-        "frage": "Was bedeutet der Gattungsname „Tyrannosaurus“?",
-        "optionen": ["Tyrannenechse", "Schreckenszahn", "Königsdrache", "Riesenräuber"],
+        "frage": "Was bedeutet der Gattungsname „Stegosaurus“?",
+        "optionen": ["Dachechse", "Stachelschwanz", "Plattenpanzer", "Riesenrücken"],
         "richtig": 0
       },
       {

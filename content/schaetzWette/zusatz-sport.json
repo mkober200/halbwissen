@@ -387,10 +387,10 @@
     "tags": ["paket:sport"],
     "version": 1,
     "quelle": "World Aquatics, Facilities Rules",
-    "frage": "Wie viele Meter lang ist ein Schwimmbecken für olympische Wettkämpfe?",
-    "antwort": 50,
-    "einheit": "Meter",
-    "zusatzfakt": "Bei Kurzbahn-Wettkämpfen ist das Becken nur 25 Meter lang."
+    "frage": "Wie viele Grad Celsius muss das Wasser in einem Becken für olympische Schwimmwettkämpfe mindestens haben?",
+    "antwort": 25,
+    "einheit": "Grad Celsius",
+    "zusatzfakt": "Erlaubt sind 25 bis 28 Grad, wärmer wäre für Höchstleistungen zu warm."
   },
   {
     "id": "sw-910002",
@@ -463,9 +463,9 @@
     "version": 1,
     "quelle": "FIBA, Official Basketball Rules",
     "frage": "Wie viele Gramm darf ein Basketball der Größe 7 höchstens wiegen?",
-    "antwort": 650,
+    "antwort": 620,
     "einheit": "Gramm",
-    "zusatzfakt": "Erlaubt sind 567 bis 650 Gramm."
+    "zusatzfakt": "Erlaubt sind 580 bis 620 Gramm."
   },
   {
     "id": "sw-910007",
@@ -627,12 +627,12 @@
     "sprache": "de",
     "tags": ["paket:sport"],
     "version": 1,
-    "quelle": "DOSB, Bestandserhebung",
-    "stand": 2024,
+    "quelle": "DOSB, Bestandserhebung 2026",
+    "stand": 2026,
     "frage": "Wie viele Mitgliedschaften zählen die Sportvereine in Deutschland ungefähr?",
-    "antwort": 28000000,
+    "antwort": 30000000,
     "einheit": "Mitgliedschaften",
-    "zusatzfakt": "Wer in zwei Vereinen ist, zählt doppelt. Verteilt sind sie auf rund 86.000 Vereine."
+    "zusatzfakt": "Wer in zwei Vereinen ist, zählt doppelt. Verteilt sind sie auf rund 85.000 Vereine."
   },
   {
     "id": "sw-910018",
@@ -658,11 +658,11 @@
     "sprache": "de",
     "tags": ["paket:sport"],
     "version": 1,
-    "quelle": "IFAB, Fußballregeln (Regel 7)",
-    "frage": "Wie viele Minuten dauert eine Verlängerung im Fußball insgesamt?",
-    "antwort": 30,
-    "einheit": "Minuten",
-    "zusatzfakt": "Sie besteht aus zwei Hälften zu je 15 Minuten."
+    "quelle": "IBU, Wettkampfregeln",
+    "frage": "Wie viele Kilometer lang ist ein Sprintrennen der Männer im Biathlon?",
+    "antwort": 10,
+    "einheit": "Kilometer",
+    "zusatzfakt": "Unterwegs wird zweimal geschossen, einmal liegend und einmal stehend."
   },
   {
     "id": "sw-910020",
@@ -902,7 +902,7 @@
     "frage": "Wie viele Vereine spielten in der ersten Bundesliga-Saison 1963/64?",
     "antwort": 16,
     "einheit": "Vereine",
-    "zusatzfakt": "Seit 1965 sind es 18 Vereine."
+    "zusatzfakt": "Seit 1965 sind es in der Regel 18 Vereine, nur 1991/92 waren es nach der Wiedervereinigung 20."
   },
   {
     "id": "sw-910036",
@@ -974,7 +974,7 @@
     "tags": ["paket:sport"],
     "version": 1,
     "quelle": "NBA",
-    "frage": "Wie viele Punkte erzielte Dirk Nowitzki in seiner NBA-Karriere?",
+    "frage": "Wie viele Punkte erzielte Dirk Nowitzki in seiner Karriere in der NBA-Hauptrunde?",
     "antwort": 31560,
     "einheit": "Punkte",
     "zusatzfakt": "Er spielte alle 21 Spielzeiten für die Dallas Mavericks."
@@ -1020,11 +1020,11 @@
     "sprache": "de",
     "tags": ["paket:sport"],
     "version": 1,
-    "quelle": "Guinness World Records",
-    "frage": "Wie viele Kilometer pro Stunde erreichte der schnellste je gemessene Rennrodler?",
+    "quelle": "vol.at, Manuel Pfister im Training mit Geschwindigkeits-Weltrekord (2010); FIL (2009)",
+    "frage": "Wie viele Kilometer pro Stunde erreichte der österreichische Rennrodler Manuel Pfister 2010 bei seiner Rekordfahrt im Olympiatraining in Whistler?",
     "antwort": 154,
     "einheit": "km/h",
-    "zusatzfakt": "Manuel Pfister schaffte das 2009 auf der Olympiabahn von Whistler in Kanada."
+    "zusatzfakt": "Damit übertraf er knapp die 153,98 km/h, die Felix Loch 2009 auf derselben Bahn gefahren war."
   },
   {
     "id": "sw-910044",

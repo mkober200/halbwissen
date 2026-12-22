@@ -525,7 +525,7 @@
     "frage": "Der Name Google kommt von der Zahl Googol. Wie viele Nullen hat ein Googol?",
     "antwort": 100,
     "einheit": "Nullen",
-    "zusatzfakt": "Ausgedacht hat sich den Namen 1920 der neunjährige Neffe eines US-Mathematikers."
+    "zusatzfakt": "Das Wort „Googol“ dachte sich 1920 der neunjährige Neffe eines US-Mathematikers aus."
   },
   {
     "id": "sw-911011",
@@ -582,10 +582,11 @@
     "tags": ["paket:neunziger"],
     "version": 1,
     "quelle": "Shanghai Maglev Transportation",
-    "frage": "Wie viele Kilometer pro Stunde erreicht der Transrapid in Shanghai im Linienbetrieb höchstens?",
+    "stand": 2026,
+    "frage": "Wie viele Kilometer pro Stunde erreichte der Transrapid in Shanghai in seinen ersten Jahren im Linienbetrieb höchstens?",
     "antwort": 431,
     "einheit": "km/h",
-    "zusatzfakt": "Die Magnetschwebebahn aus deutscher Entwicklung fährt dort seit 2004 zum Flughafen."
+    "zusatzfakt": "Die Magnetschwebebahn aus deutscher Entwicklung fährt dort seit 2004 zum Flughafen. Seit 2021 ist sie auf 300 km/h gedrosselt."
   },
   {
     "id": "sw-911015",
@@ -795,7 +796,7 @@
     "frage": "Wie viele Zoll maß der Röhrenbildschirm des ersten bunten iMac von 1998?",
     "antwort": 15,
     "einheit": "Zoll",
-    "zusatzfakt": "Den Computer gab es zuerst nur in Blau, ein Jahr später in fünf Bonbonfarben."
+    "zusatzfakt": "Den Computer gab es zuerst nur in Blau, ab Anfang 1999 in fünf Bonbonfarben."
   },
   {
     "id": "sw-911029",
@@ -840,7 +841,7 @@
     "frage": "In wie viele unabhängige Staaten zerfiel die Sowjetunion im Jahr 1991?",
     "antwort": 15,
     "einheit": "Staaten",
-    "zusatzfakt": "Der größte davon ist Russland, der kleinste Estland."
+    "zusatzfakt": "Der größte davon ist Russland, der flächenmäßig kleinste Armenien."
   },
   {
     "id": "sw-911032",
@@ -870,7 +871,7 @@
     "frage": "Mit wie vielen Apps startete der App Store von Apple im Juli 2008?",
     "antwort": 500,
     "einheit": "Apps",
-    "zusatzfakt": "Heute sind es fast zwei Millionen."
+    "zusatzfakt": "Wenige Jahre später waren es schon über eine Million."
   },
   {
     "id": "sw-911034",
@@ -976,7 +977,7 @@
     "frage": "Wie viele Folgen hat „Akte X“ in den ersten neun Staffeln bis 2002?",
     "antwort": 202,
     "einheit": "Folgen",
-    "zusatzfakt": "Später kamen noch zwei kurze Staffeln und zwei Kinofilme dazu."
+    "zusatzfakt": "Später kamen noch zwei Kinofilme und zwei spätere Staffeln dazu."
   },
   {
     "id": "sw-911041",
@@ -996,17 +997,17 @@
   {
     "id": "sw-911042",
     "spiel": "schaetzWette",
-    "kategorie": "Wissenschaft & Technik",
-    "schwierigkeit": 1,
-    "altersstufe": "familie",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:neunziger"],
     "version": 1,
-    "quelle": "ITU-T Empfehlung E.161 (Tastenbelegung)",
-    "frage": "Wie viele Tasten hat das klassische Zahlenfeld eines Tastenhandys, mit Stern und Raute?",
-    "antwort": 12,
-    "einheit": "Tasten",
-    "zusatzfakt": "Die Anordnung mit der 1 oben links stammt vom Tastentelefon, beim Taschenrechner steht die 1 unten."
+    "quelle": "IEC 60094 (Kompaktkassette)",
+    "frage": "Wie viele Meter Magnetband stecken ungefähr in einer C90-Kassette?",
+    "antwort": 130,
+    "einheit": "Meter",
+    "zusatzfakt": "Das Band läuft mit 4,76 Zentimetern pro Sekunde, eine Seite dauert 45 Minuten: macht knapp 130 Meter. Die zweite Seite nutzt dasselbe Band."
   },
   {
     "id": "sw-911043",
@@ -1051,7 +1052,7 @@
     "frage": "Wie viele Millimeter misst eine 3,5-Zoll-Diskette an ihrer kürzeren Seite?",
     "antwort": 90,
     "einheit": "Millimeter",
-    "zusatzfakt": "Die Zollangabe bezieht sich auf die Scheibe im Inneren, nicht auf die Hülle."
+    "zusatzfakt": "3,5 Zoll sind rund 89 mm. Die Magnetscheibe im Inneren ist noch etwas kleiner."
   },
   {
     "id": "sw-911046",
@@ -1066,6 +1067,6 @@
     "frage": "Wie viele Tage dauerten die Olympischen Sommerspiele 2000 in Sydney, von der Eröffnung bis zur Schlussfeier?",
     "antwort": 17,
     "einheit": "Tage",
-    "zusatzfakt": "Es waren die ersten Sommerspiele mit Triathlon und Taekwondo."
+    "zusatzfakt": "Es waren die ersten Sommerspiele mit Triathlon, und erstmals gab es Medaillen im Taekwondo."
   }
 ]

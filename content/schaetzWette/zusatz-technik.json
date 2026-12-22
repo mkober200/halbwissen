@@ -579,7 +579,7 @@
     "tags": ["paket:technik"],
     "version": 1,
     "quelle": "Guinness World Records (ThrustSSC, 1997)",
-    "frage": "Wie viele Kilometer pro Stunde fuhr das Raketenauto ThrustSSC 1997 beim bis heute gültigen Geschwindigkeitsrekord an Land?",
+    "frage": "Wie viele Kilometer pro Stunde fuhr das Düsenauto ThrustSSC 1997 beim bis heute gültigen Geschwindigkeitsrekord an Land?",
     "antwort": 1228,
     "einheit": "km/h",
     "zusatzfakt": "Es durchbrach dabei als erstes Auto die Schallmauer. Angetrieben wurde es von zwei Düsentriebwerken aus einem Kampfflugzeug."
@@ -627,7 +627,7 @@
     "frage": "Wie viele Ziffern passen höchstens in einen einzigen QR-Code?",
     "antwort": 7089,
     "einheit": "Ziffern",
-    "zusatzfakt": "Erfunden hat den QR-Code 1994 die japanische Firma Denso Wave, um Autoteile in der Fabrik zu verfolgen."
+    "zusatzfakt": "Erfunden wurde der QR-Code 1994 bei der japanischen Firma Denso, um Autoteile in der Fabrik zu verfolgen."
   },
   {
     "id": "sw-919018",
@@ -654,7 +654,7 @@
     "tags": ["paket:technik"],
     "version": 1,
     "quelle": "Bandai Namco; Smithsonian Magazine",
-    "frage": "Ab dem wievielten Level stürzt das Original-Automatenspiel Pac-Man ab und zeigt auf der halben Seite nur noch Zeichensalat?",
+    "frage": "In welchem Level zerfällt beim Original-Automatenspiel Pac-Man die rechte Bildschirmhälfte in Zeichensalat?",
     "antwort": 256,
     "einheit": "Level",
     "zusatzfakt": "Der Zähler für die Level hatte nur 8 Bit. Bei Level 256 lief er über, deshalb ist dieses Level nicht zu schaffen."
@@ -684,7 +684,7 @@
     "tags": ["paket:technik"],
     "version": 1,
     "quelle": "USB Implementers Forum, USB Type-C Specification",
-    "frage": "Wie viele Kontakte hat ein USB-C-Stecker?",
+    "frage": "Wie viele Kontakte hat eine voll belegte USB-C-Buchse?",
     "antwort": 24,
     "einheit": "Kontakte",
     "zusatzfakt": "Sie liegen in zwei Reihen gespiegelt. Darum passt der Stecker in beide Richtungen."
@@ -834,7 +834,7 @@
     "tags": ["paket:technik"],
     "version": 1,
     "quelle": "Musée de l'Air et de l'Espace; Encyclopaedia Britannica",
-    "frage": "Wie viele Minuten dauerte 1783 in Paris die erste Fahrt von Menschen in einem Heißluftballon der Brüder Montgolfier?",
+    "frage": "Wie viele Minuten dauerte 1783 in Paris die erste freie Fahrt von Menschen in einem Heißluftballon der Brüder Montgolfier?",
     "antwort": 25,
     "einheit": "Minuten",
     "zusatzfakt": "Die beiden Passagiere legten dabei rund neun Kilometer zurück. Zuvor waren schon ein Schaf, eine Ente und ein Hahn aufgestiegen."
@@ -868,7 +868,7 @@
     "frage": "Wie viele Kilogramm darf ein Paket bei DHL in Deutschland höchstens wiegen?",
     "antwort": 31.5,
     "einheit": "Kilogramm",
-    "zusatzfakt": "Schwerere Sendungen gelten als Sperrgut oder Spedition."
+    "zusatzfakt": "Was schwerer ist, muss per Spedition verschickt werden."
   },
   {
     "id": "sw-919034",
@@ -940,7 +940,7 @@
     "tags": ["paket:technik"],
     "version": 1,
     "quelle": "DIN EN 81-20 (Personenaufzüge)",
-    "frage": "Wie viele Kilogramm darf ein Aufzug für acht Personen laut Norm höchstens befördern?",
+    "frage": "Welche Tragkraft in Kilogramm hat der gängige Standard-Aufzug für acht Personen?",
     "antwort": 630,
     "einheit": "Kilogramm",
     "zusatzfakt": "Die Norm rechnet grob mit 75 Kilogramm pro Person."

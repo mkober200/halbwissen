@@ -265,7 +265,7 @@
       },
       {
         "frage": "Wie heißt die Paarungszeit beim Wildschwein?",
-        "optionen": ["Brunft", "Balz", "Rausche", "Ranz"],
+        "optionen": ["Rammelzeit", "Blattzeit", "Rausche", "Setzzeit"],
         "richtig": 2
       }
     ]
@@ -411,7 +411,7 @@
       {
         "frage": "Was meint „Love Bombing“?",
         "optionen": [
-          "Jemanden mit übertriebener Zuneigung überschütten",
+          "Jemanden mit Zuneigung überschütten",
           "Sich gleich nach dem ersten Date trennen",
           "Mehrere Dates an einem Abend haben",
           "Liebesbriefe ohne Absender verschicken"
@@ -421,10 +421,10 @@
       {
         "frage": "Was bedeutet „Breadcrumbing“?",
         "optionen": [
-          "Sich nur zum Essen verabreden, nie zu mehr",
-          "Ab und zu kleine Signale senden, ohne es ernst zu meinen",
-          "Alte Nachrichten wieder hervorholen",
-          "Beim Date heimlich die Rechnung teilen"
+          "Sich nur zum Essen verabreden, aber nie zu mehr",
+          "Kleine Signale senden, ohne es ernst zu meinen",
+          "Alte Nachrichten des Ex immer wieder neu lesen",
+          "Beim Date heimlich die Rechnung untereinander teilen"
         ],
         "richtig": 1
       }

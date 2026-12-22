@@ -535,9 +535,9 @@
     "sprache": "de",
     "tags": ["paket:unnuetz"],
     "version": 1,
-    "quelle": "NASA, Apollo 17 Mission Report",
+    "quelle": "NASA NSSDC, The Apollo Lunar Roving Vehicle",
     "frage": "Wie viele Kilometer legten die Astronauten von Apollo 17 im Jahr 1972 mit ihrem Mondauto insgesamt zurück?",
-    "antwort": 35.7,
+    "antwort": 35.9,
     "einheit": "Kilometer",
     "zusatzfakt": "Die Mondautos von Apollo 15, 16 und 17 stehen bis heute dort, wo die Astronauten sie geparkt haben."
   },
@@ -584,7 +584,7 @@
     "frage": "Wie viele Minuten lang applaudierte das Publikum 1991 an der Wiener Staatsoper dem Tenor Plácido Domingo nach Verdis „Otello“?",
     "antwort": 80,
     "einheit": "Minuten",
-    "zusatzfakt": "Er musste 101-mal vor den Vorhang. Guinness führt das als längsten Applaus der Operngeschichte."
+    "zusatzfakt": "Er musste 101-mal vor den Vorhang. Der Beifall gilt als einer der längsten Applause der Operngeschichte."
   },
   {
     "id": "sw-918016",
@@ -764,7 +764,7 @@
     "frage": "Wie viele Stunden steht die Sonne in Hamburg am längsten Tag des Jahres ungefähr am Himmel?",
     "antwort": 17,
     "einheit": "Stunden",
-    "zusatzfakt": "In München sind es knapp 16. Je weiter nördlich, desto länger ist der Sommertag."
+    "zusatzfakt": "In München sind es gut 16. Je weiter nördlich, desto länger ist der Sommertag."
   },
   {
     "id": "sw-918028",
@@ -861,7 +861,7 @@
     "spiel": "schaetzWette",
     "kategorie": "Essen & Trinken",
     "schwierigkeit": 1,
-    "altersstufe": "familie",
+    "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:unnuetz"],
     "version": 1,
@@ -1046,7 +1046,7 @@
     "tags": ["paket:unnuetz"],
     "version": 1,
     "quelle": "Fédération Aéronautique Internationale (FAI); Breitling Orbiter 3",
-    "frage": "Wie viele Tage brauchten Bertrand Piccard und Brian Jones 1999 für die erste Nonstop-Weltumrundung im Ballon?",
+    "frage": "Wie viele Tage waren Bertrand Piccard und Brian Jones 1999 bei der ersten Nonstop-Weltumrundung im Ballon insgesamt vom Start bis zur Landung in der Luft?",
     "antwort": 20,
     "einheit": "Tage",
     "zusatzfakt": "Genauer waren es 19 Tage und knapp 22 Stunden. Die Gondel ihres Ballons „Breitling Orbiter 3“ steht heute im Smithsonian-Museum in Washington."

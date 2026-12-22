@@ -299,7 +299,7 @@
     "id": "fg-919005",
     "spiel": "fachgebiet",
     "kategorie": "Wissenschaft & Technik",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:technik"],
@@ -430,7 +430,7 @@
     "fragen": [
       {
         "frage": "Welcher deutsche Ingenieur entwickelte bei Telefunken das Farbfernsehsystem PAL?",
-        "optionen": ["Walter Bruch", "Manfred von Ardenne", "Paul Nipkow", "Karl Ferdinand Braun"],
+        "optionen": ["Walter Bruch", "Manfred von Ardenne", "Paul Nipkow", "Rudolf Hell"],
         "richtig": 0
       },
       {

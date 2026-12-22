@@ -493,7 +493,7 @@
     "tags": ["paket:film"],
     "version": 1,
     "quelle": "Motion Picture Association; National Association of Theatre Owners",
-    "frage": "Wie viele Sekunden darf ein Kinotrailer in den USA nach der Branchenregel höchstens dauern?",
+    "frage": "Wie viele Sekunden darf ein Kinotrailer in den USA nach der Regel des Filmverbands MPA höchstens dauern?",
     "antwort": 150,
     "einheit": "Sekunden",
     "zusatzfakt": "Also zweieinhalb Minuten. Jedes Studio darf die Regel einmal im Jahr brechen."
@@ -586,7 +586,7 @@
     "frage": "Wie viele Ringe der Macht gibt es in „Der Herr der Ringe“, den Einen Ring mitgezählt?",
     "antwort": 20,
     "einheit": "Ringe",
-    "zusatzfakt": "Drei für die Elben, sieben für die Zwerge, neun für die Menschen und der Eine Ring."
+    "zusatzfakt": "Die Elben haben drei, die Zwerge sieben und die Menschen neun, dazu kommt der Eine Ring Saurons."
   },
   {
     "id": "sw-915015",
@@ -643,11 +643,11 @@
     "sprache": "de",
     "tags": ["paket:film"],
     "version": 1,
-    "quelle": "Lucasfilm, Krieg der Sterne (1977)",
+    "quelle": "Lucasfilm, Die Rückkehr der Jedi-Ritter (1983)",
     "frage": "Wie viele Formen der Kommunikation beherrscht der Roboter C-3PO aus „Star Wars“ nach eigener Aussage?",
     "antwort": 6000000,
     "einheit": "Formen",
-    "zusatzfakt": "Er sagt „über sechs Millionen“. Sein Begleiter R2-D2 piept nur."
+    "zusatzfakt": "Genauer gesagt über sechs Millionen. Sein Begleiter R2-D2 verständigt sich nur mit Piepsen."
   },
   {
     "id": "sw-915019",
@@ -738,7 +738,7 @@
     "frage": "Wie viele Jahre alt wird Meister Yoda in „Star Wars“?",
     "antwort": 900,
     "einheit": "Jahre",
-    "zusatzfakt": "Er sagt: „Wenn neunhundert Jahre alt du wirst, so gut aussehen du nicht wirst.“"
+    "zusatzfakt": "Yoda stirbt in „Die Rückkehr der Jedi-Ritter“ im hohen Alter von neunhundert Jahren."
   },
   {
     "id": "sw-915025",
@@ -933,7 +933,7 @@
     "version": 1,
     "quelle": "Academy of Motion Picture Arts and Sciences",
     "stand": 2025,
-    "frage": "Wie oft wurde Filmkomponist John Williams für einen Oscar nominiert?",
+    "frage": "Wie oft wurde Filmkomponist John Williams bis einschließlich 2025 für einen Oscar nominiert?",
     "antwort": 54,
     "einheit": "Nominierungen",
     "zusatzfakt": "Er gewann fünfmal, unter anderem für „Der weiße Hai“ und „Star Wars“."
@@ -951,7 +951,7 @@
     "frage": "Wie viele Tage lang läuft Forrest Gump im Film quer durch die USA, bevor er einfach aufhört?",
     "antwort": 1170,
     "einheit": "Tage",
-    "zusatzfakt": "Im Film heißt es: drei Jahre, zwei Monate, vierzehn Tage und sechzehn Stunden."
+    "zusatzfakt": "Laut Film sind es drei Jahre, zwei Monate, vierzehn Tage und sechzehn Stunden."
   },
   {
     "id": "sw-915039",
@@ -978,7 +978,7 @@
     "tags": ["paket:film"],
     "version": 1,
     "quelle": "RKO Pictures, King Kong (1933)",
-    "frage": "Wie viele Zentimeter groß war das Modell, mit dem King Kong 1933 im Trickfilmverfahren bewegt wurde?",
+    "frage": "Wie viele Zentimeter groß war das Modell, mit dem King Kong 1933 in den Dschungelszenen im Trickfilmverfahren bewegt wurde?",
     "antwort": 46,
     "einheit": "Zentimeter",
     "zusatzfakt": "Der Riesenaffe war eine Puppe mit Fell, die Bild für Bild bewegt wurde."
@@ -1008,7 +1008,7 @@
     "tags": ["paket:film"],
     "version": 1,
     "quelle": "Bavaria Film, Das Boot (1981)",
-    "frage": "Wie viele Meter lang war der U-Boot-Nachbau in Originalgröße für Wolfgang Petersens „Das Boot“?",
+    "frage": "Wie viele Meter lang war das schwimmfähige Außenmodell des U-Boots in Originalgröße für Wolfgang Petersens „Das Boot“?",
     "antwort": 67,
     "einheit": "Meter",
     "zusatzfakt": "Er war so lang wie ein echtes U-Boot vom Typ VII C."
@@ -1023,6 +1023,7 @@
     "tags": ["paket:film"],
     "version": 1,
     "quelle": "Kinepolis Group; Guinness World Records",
+    "stand": 2026,
     "frage": "Wie viele Sitzplätze hat das Kinepolis in Madrid, eines der größten Kinos der Welt?",
     "antwort": 9200,
     "einheit": "Sitzplätze",

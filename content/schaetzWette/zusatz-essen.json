@@ -4,7 +4,7 @@
     "spiel": "schaetzWette",
     "kategorie": "Essen & Trinken",
     "schwierigkeit": 1,
-    "altersstufe": "familie",
+    "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:essen"],
     "version": 1,
@@ -49,7 +49,7 @@
     "spiel": "schaetzWette",
     "kategorie": "Alltag & Deutschland",
     "schwierigkeit": 1,
-    "altersstufe": "familie",
+    "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:essen"],
     "version": 1,
@@ -124,7 +124,7 @@
     "spiel": "schaetzWette",
     "kategorie": "Essen & Trinken",
     "schwierigkeit": 1,
-    "altersstufe": "familie",
+    "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:essen"],
     "version": 1,
@@ -320,7 +320,7 @@
     "spiel": "schaetzWette",
     "kategorie": "Essen & Trinken",
     "schwierigkeit": 1,
-    "altersstufe": "familie",
+    "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:essen"],
     "version": 1,
@@ -393,17 +393,17 @@
   {
     "id": "sw-912002",
     "spiel": "schaetzWette",
-    "kategorie": "Kunst & Kultur",
+    "kategorie": "Wissenschaft & Technik",
     "schwierigkeit": 1,
     "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:essen"],
     "version": 1,
-    "quelle": "Leonardo da Vinci, „Das letzte Abendmahl“ (Santa Maria delle Grazie, Mailand)",
-    "frage": "Wie viele Personen sitzen auf Leonardo da Vincis Wandbild „Das letzte Abendmahl“ am Tisch?",
-    "antwort": 13,
-    "einheit": "Personen",
-    "zusatzfakt": "Jesus sitzt in der Mitte, die zwölf Apostel in Dreiergruppen links und rechts."
+    "quelle": "Fachliteratur Lebensmittelchemie (Dichte von Olivenöl etwa 0,91 bis 0,92 Gramm pro Kubikzentimeter)",
+    "frage": "Wie viele Gramm wiegt ein Liter Olivenöl ungefähr?",
+    "antwort": 915,
+    "einheit": "Gramm",
+    "zusatzfakt": "Öl ist leichter als Wasser, darum schwimmt es oben auf der Suppe."
   },
   {
     "id": "sw-912003",
@@ -433,7 +433,7 @@
     "frage": "Wie viel Prozent Fett muss Schlagsahne in Deutschland mindestens enthalten?",
     "antwort": 30,
     "einheit": "Prozent",
-    "zusatzfakt": "Unter 30 Prozent lässt sie sich kaum noch steif schlagen. Kaffeesahne hat nur 10 Prozent."
+    "zusatzfakt": "Unter 30 Prozent lässt sie sich kaum noch steif schlagen. Kaffeesahne braucht nur 10 Prozent."
   },
   {
     "id": "sw-912005",
@@ -519,7 +519,7 @@
     "sprache": "de",
     "tags": ["paket:essen"],
     "version": 1,
-    "quelle": "Möbelfachhandel; DIN EN 1730 (übliche Tischhöhen 72 bis 78 Zentimeter)",
+    "quelle": "Möbelfachhandel (übliche Tischhöhe etwa 72 bis 78 Zentimeter)",
     "frage": "Wie viele Zentimeter hoch ist ein üblicher Esstisch ungefähr?",
     "antwort": 75,
     "einheit": "Zentimeter",
@@ -628,7 +628,7 @@
     "frage": "Wie viele verschiedene Leckereien frisst sich die kleine Raupe Nimmersatt am Samstag durch?",
     "antwort": 10,
     "einheit": "Leckereien",
-    "zusatzfakt": "Unter anderem Schokoladenkuchen, eine saure Gurke, Salami und ein Stück Melone. Danach hat sie Bauchweh."
+    "zusatzfakt": "Unter anderem Schokoladenkuchen, eine saure Gurke, ein Stück Wurst und ein Stück Melone. Danach hat sie Bauchweh."
   },
   {
     "id": "sw-912018",
@@ -747,10 +747,10 @@
     "version": 1,
     "quelle": "Deutsche Gesellschaft für Ernährung (DGE), Lebensmittelbezogene Ernährungsempfehlungen 2024",
     "stand": 2024,
-    "frage": "Wie viele Gramm Gemüse am Tag empfiehlt die Deutsche Gesellschaft für Ernährung mindestens?",
-    "antwort": 400,
+    "frage": "Wie viele Gramm Obst und Gemüse zusammen empfiehlt die Deutsche Gesellschaft für Ernährung pro Tag mindestens?",
+    "antwort": 550,
     "einheit": "Gramm",
-    "zusatzfakt": "Das entspricht drei Portionen. Dazu kommen zwei Portionen Obst mit zusammen etwa 250 Gramm."
+    "zusatzfakt": "Das sind fünf Portionen zu je etwa 110 Gramm, davon drei Portionen Gemüse und zwei Portionen Obst."
   },
   {
     "id": "sw-912026",
@@ -791,7 +791,7 @@
     "sprache": "de",
     "tags": ["paket:essen"],
     "version": 1,
-    "quelle": "Durchführungsverordnung (EU) Nr. 1333/2011 (Vermarktungsnormen für Bananen)",
+    "quelle": "Delegierte Verordnung (EU) 2023/2429 (Vermarktungsnormen für Bananen)",
     "frage": "Wie viele Zentimeter lang muss eine Banane mindestens sein, damit sie in der EU normal verkauft werden darf?",
     "antwort": 14,
     "einheit": "Zentimeter",
@@ -926,11 +926,12 @@
     "sprache": "de",
     "tags": ["paket:essen"],
     "version": 1,
-    "quelle": "Konfitürenverordnung (KonfV), Anlage 1",
+    "quelle": "Richtlinie (EU) 2024/1438 (Änderung der Konfitüren-Richtlinie 2001/113/EG), gilt seit 14.06.2026",
+    "stand": 2026,
     "frage": "Wie viel Prozent Frucht muss „Konfitüre extra“ mindestens enthalten?",
-    "antwort": 45,
+    "antwort": 50,
     "einheit": "Prozent",
-    "zusatzfakt": "Bei einfacher Konfitüre reichen 35 Prozent."
+    "zusatzfakt": "Bei einfacher Konfitüre reichen 45 Prozent. Bis Juni 2026 waren die Werte niedriger."
   },
   {
     "id": "sw-912038",

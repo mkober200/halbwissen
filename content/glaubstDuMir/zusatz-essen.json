@@ -199,7 +199,7 @@
     "spiel": "glaubstDuMir",
     "kategorie": "Essen & Trinken",
     "schwierigkeit": 1,
-    "altersstufe": "familie",
+    "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:essen"],
     "version": 1,
@@ -343,7 +343,7 @@
     "behauptung": "In Bayern heißt die Brezel meist „Breze“.",
     "dass": "die Brezel in Bayern meist „Breze“ heißt",
     "wahr": true,
-    "erklaerung": "In Bayern sagt man „Breze“ oder „Brezn“, in Schwaben eher „Brezel“ oder „Bretzet“. Das Wort geht auf das lateinische „bracchium“ für Arm zurück."
+    "erklaerung": "In Bayern sagt man „Breze“ oder „Brezn“, in Schwaben eher „Brezel“. Das Wort geht auf das lateinische „bracchium“ für Arm zurück."
   },
   {
     "id": "wou-912004",
@@ -718,7 +718,7 @@
     "behauptung": "„Tiramisu“ bedeutet auf Italienisch ungefähr „Zieh mich hoch“.",
     "dass": "„Tiramisu“ auf Italienisch ungefähr „Zieh mich hoch“ bedeutet",
     "wahr": true,
-    "erklaerung": "Gemeint ist „Mach mich munter“, wegen des Kaffees und des Kakaos. Das Dessert stammt aus Venetien."
+    "erklaerung": "Gemeint ist „Mach mich munter“, wegen des Kaffees und des Kakaos. Das Dessert stammt aus Nordostitalien."
   },
   {
     "id": "wou-912029",
@@ -774,11 +774,11 @@
     "sprache": "de",
     "tags": ["paket:essen"],
     "version": 1,
-    "quelle": "Duden; Bundeszentrum für Ernährung (BZfE)",
-    "behauptung": "Der Eisbergsalat heißt so, weil er früher unter Eis transportiert wurde.",
-    "dass": "der Eisbergsalat so heißt, weil er früher unter Eis transportiert wurde",
+    "quelle": "Encyclopaedia Britannica: Oyster; Alfred-Wegener-Institut",
+    "behauptung": "Austern können im Laufe ihres Lebens das Geschlecht wechseln.",
+    "dass": "Austern im Laufe ihres Lebens das Geschlecht wechseln können",
     "wahr": true,
-    "erklaerung": "In Kalifornien packte man die Köpfe für die lange Bahnfahrt quer durch die USA in zerstoßenes Eis. Die Wagen sahen aus wie Eisberge."
+    "erklaerung": "Viele Austern beginnen als Männchen und werden später zu Weibchen, manche wechseln sogar mehrmals hin und her."
   },
   {
     "id": "wou-912033",
@@ -844,7 +844,7 @@
     "id": "wou-912037",
     "spiel": "glaubstDuMir",
     "kategorie": "Natur & Tiere",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:essen"],
@@ -954,11 +954,11 @@
     "sprache": "de",
     "tags": ["paket:essen"],
     "version": 1,
-    "quelle": "Kluge: Etymologisches Wörterbuch der deutschen Sprache; Duden",
-    "behauptung": "Das Eisbein hat seinen Namen, weil man aus dem Knochen früher Kufen für das Eis machte.",
-    "dass": "das Eisbein seinen Namen hat, weil man aus dem Knochen früher Kufen für das Eis machte",
+    "quelle": "Duden; Kluge: Etymologisches Wörterbuch der deutschen Sprache",
+    "behauptung": "Das Wort „Kotelett“ kommt von einem französischen Wort für Rippe.",
+    "dass": "das Wort „Kotelett“ von einem französischen Wort für Rippe kommt",
     "wahr": true,
-    "erklaerung": "Die glatten Schienbeinknochen von Schweinen wurden unter die Schuhe gebunden. So glitt man über zugefrorene Seen."
+    "erklaerung": "„Côtelette“ heißt „Rippchen“, von „côte“ für Rippe. Ein Kotelett wird darum mit dem Rippenknochen geschnitten."
   },
   {
     "id": "wou-912045",

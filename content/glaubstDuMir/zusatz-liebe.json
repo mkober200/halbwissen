@@ -368,11 +368,11 @@
     "sprache": "de",
     "tags": ["paket:liebe"],
     "version": 1,
-    "quelle": "Casablanca (1942), deutsche Synchronfassung (1952)",
+    "quelle": "Casablanca (1942), deutsche Synchronfassung der ARD (1975)",
     "behauptung": "„Schau mir in die Augen, Kleines“ ist die wörtliche Übersetzung von Humphrey Bogarts Satz in „Casablanca“.",
     "dass": "„Schau mir in die Augen, Kleines“ die wörtliche Übersetzung von Humphrey Bogarts Satz in „Casablanca“ ist",
     "wahr": false,
-    "erklaerung": "Im Original sagt Bogart „Here’s looking at you, kid“, wörtlich etwa „Auf dich, Kleines“. Der deutsche Satz ist eine freie Lösung der Synchronfassung."
+    "erklaerung": "Im Original ist der Satz eher ein Trinkspruch. Die deutsche Fassung hat ihn frei übertragen."
   },
   {
     "id": "wou-920006",
@@ -864,10 +864,10 @@
     "tags": ["paket:liebe"],
     "version": 1,
     "quelle": "Wedekind, C. et al.: MHC-dependent mate preferences in humans. Proc. R. Soc. B 260 (1995)",
-    "behauptung": "In einem Experiment fanden Frauen getragene T-Shirts angenehmer, wenn der Mann andere Immun-Gene hatte als sie.",
-    "dass": "in einem Experiment Frauen getragene T-Shirts angenehmer fanden, wenn der Mann andere Immun-Gene hatte als sie",
+    "behauptung": "In einem Experiment fanden Frauen, die nicht die Pille nahmen, getragene T-Shirts angenehmer, wenn der Mann andere Immun-Gene hatte als sie.",
+    "dass": "in einem Experiment Frauen, die nicht die Pille nahmen, getragene T-Shirts angenehmer fanden, wenn der Mann andere Immun-Gene hatte als sie",
     "wahr": true,
-    "erklaerung": "Das berühmte „T-Shirt-Experiment“ deutet an, dass der Geruch bei der Partnerwahl mitredet."
+    "erklaerung": "Das berühmte „T-Shirt-Experiment“ deutet an, dass der Geruch bei der Partnerwahl mitredet. Bei Frauen mit Pille kehrte sich die Vorliebe sogar um."
   },
   {
     "id": "wou-920039",
@@ -1039,7 +1039,7 @@
     "spiel": "glaubstDuMir",
     "kategorie": "Sprache & Wörter",
     "schwierigkeit": 1,
-    "altersstufe": "familie",
+    "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:liebe"],
     "version": 1,

@@ -308,11 +308,11 @@
     "sprache": "de",
     "tags": ["paket:film"],
     "version": 1,
-    "quelle": "Lucasfilm",
-    "behauptung": "Der Satz „Möge die Macht mit dir sein“ stammt aus „Star Trek“.",
-    "dass": "der Satz „Möge die Macht mit dir sein“ aus „Star Trek“ stammt",
+    "quelle": "Lucasfilm; Paramount",
+    "behauptung": "Die Jedi-Ritter und ihre „Macht“ gehören zu „Star Trek“.",
+    "dass": "die Jedi-Ritter und ihre „Macht“ zu „Star Trek“ gehören",
     "wahr": false,
-    "erklaerung": "Der Satz stammt aus „Star Wars“. Bei „Star Trek“ heißt es „Lebe lang und in Frieden“."
+    "erklaerung": "Die Jedi stammen aus „Star Wars“. Bei „Star Trek“ reist die Crew der Enterprise mit Figuren wie Mister Spock durchs All."
   },
   {
     "id": "wou-915002",
@@ -402,7 +402,7 @@
     "behauptung": "In „E.T.“ lockt der Junge Elliott den Außerirdischen mit Süßigkeiten an.",
     "dass": "der Junge Elliott in „E.T.“ den Außerirdischen mit Süßigkeiten anlockt",
     "wahr": true,
-    "erklaerung": "Er legt eine Spur aus bunten Schokodragees der Marke Reese’s Pieces."
+    "erklaerung": "Er legt eine Spur aus bunten Erdnussbutter-Dragees der Marke Reese’s Pieces."
   },
   {
     "id": "wou-915008",
@@ -878,11 +878,11 @@
     "sprache": "de",
     "tags": ["paket:film"],
     "version": 1,
-    "quelle": "Warner Bros., Casablanca (1942); American Film Institute",
-    "behauptung": "Der berühmte Satz „Spiel’s noch einmal, Sam“ fällt so in „Casablanca“ gar nicht.",
-    "dass": "der berühmte Satz „Spiel’s noch einmal, Sam“ so in „Casablanca“ gar nicht fällt",
+    "quelle": "City of Carmel-by-the-Sea; Los Angeles Times",
+    "behauptung": "Clint Eastwood war zwei Jahre lang Bürgermeister einer Kleinstadt in Kalifornien.",
+    "dass": "Clint Eastwood zwei Jahre lang Bürgermeister einer Kleinstadt in Kalifornien war",
     "wahr": true,
-    "erklaerung": "Im Original sagt Ilsa nur „Play it, Sam“. Die bekannte Fassung ist ein falsch erinnertes Zitat."
+    "erklaerung": "Von 1986 bis 1988 leitete er Carmel-by-the-Sea an der Pazifikküste, danach drehte er weiter Filme."
   },
   {
     "id": "wou-915040",
@@ -938,11 +938,11 @@
     "sprache": "de",
     "tags": ["paket:film"],
     "version": 1,
-    "quelle": "Walt Disney Pictures; Deutsche Synchronkartei",
-    "behauptung": "In der deutschen Fassung von Disneys „Mulan“ spricht Michael „Bully“ Herbig den kleinen Drachen Mushu.",
-    "dass": "Michael „Bully“ Herbig in der deutschen Fassung von Disneys „Mulan“ den kleinen Drachen Mushu spricht",
+    "quelle": "Oriana Fallaci, Interview mit Alfred Hitchcock (1963); British Film Institute",
+    "behauptung": "Alfred Hitchcock ekelte sich nach eigener Aussage vor Eiern.",
+    "dass": "Alfred Hitchcock sich nach eigener Aussage vor Eiern ekelte",
     "wahr": true,
-    "erklaerung": "Im englischen Original ist es Eddie Murphy."
+    "erklaerung": "Er sagte in einem Interview, Eier widerten ihn an, und Eigelb habe er nie probiert."
   },
   {
     "id": "wou-915044",
@@ -1023,7 +1023,7 @@
     "id": "wou-915049",
     "spiel": "glaubstDuMir",
     "kategorie": "Film & Fernsehen",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:film"],
