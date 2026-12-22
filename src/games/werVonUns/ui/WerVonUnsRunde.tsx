@@ -27,7 +27,8 @@ import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { GleichstandHinweis } from '@/partie/ui/Gleichstand';
 import { istGleichstand } from '@/engine/siegerwette';
 import { alleGleichViele, werVonUns, type WerVonUnsAktion, type WerVonUnsZustand } from '../logic';
-import { useFenster } from '@/ui/fenster';
+import { KURZ_UNTER } from '@/ui/enge';
+import { useFenster, useNutzhoehe } from '@/ui/fenster';
 
 type Props = RundenProps<WerVonUnsZustand, WerVonUnsAktion>;
 
@@ -88,6 +89,9 @@ export function WerVonUnsRunde(props: Props) {
   return null;
 }
 
+/** Auf kleinen Handys stehen die Balken schon ab so vielen Spielern in zwei Spalten, wenn es sonst nicht passt. */
+const ZWEI_SPALTEN_KLEIN_AB = 5;
+
 /** Stimmen pro Person als Balken. Wer für wen gestimmt hat, steht nirgends (SPEC 6.11). */
 function Balken({ zustand: z, spieler, senden }: Props) {
   const { t } = useTranslation();
@@ -98,6 +102,7 @@ function Balken({ zustand: z, spieler, senden }: Props) {
   // Passt es trotzdem nicht, werden die Balken noch flacher (DECISIONS.md „Kein Scrollen:
   // Bildschirme passen sich an“). Ab 8 Spielern stehen sie wie die Chips in zwei Spalten.
   const sehrEng = useSehrEng();
+  const kleinesHandy = useNutzhoehe() < KURZ_UNTER;
   const ergebnis = z.ergebnisse[z.ergebnisse.length - 1];
   if (!ergebnis) return null;
   const meiste = Math.max(1, ...Object.values(ergebnis.stimmenProPerson));
@@ -106,7 +111,12 @@ function Balken({ zustand: z, spieler, senden }: Props) {
   const richtig = ergebnis.richtigGetippt.map((id) => spielerMitId(spieler, id).name);
   const gleichstand = istGleichstand(ergebnis.spitze);
   const alleGleich = alleGleichViele(ergebnis.stimmenProPerson);
-  const zweiSpalten = reihenfolge.length >= ZWEI_SPALTEN_AB;
+  // Auf kleinen Handys reicht der Platz sonst schon ab fünf Spielern nicht.
+  const zweiSpalten =
+    reihenfolge.length >= ZWEI_SPALTEN_AB ||
+    (sehrEng && kleinesHandy && reihenfolge.length >= ZWEI_SPALTEN_KLEIN_AB);
+  // Sehr knapp in einer Spalte: Name, Balken und Zahl stehen in einer Zeile.
+  const einzeilig = sehrEng && !zweiSpalten;
   const halb = Math.ceil(reihenfolge.length / 2);
 
   return (
@@ -142,11 +152,17 @@ function Balken({ zustand: z, spieler, senden }: Props) {
                       groesse={sehrEng ? 22 : eng ? 28 : 36}
                       stimmung={spitze.has(id) && !gleichstand ? 'froh' : 'normal'}
                     />
-                    <View style={[styles.balkenSpalte, sehrEng && styles.balkenSpalteEng]}>
+                    <View
+                      style={[
+                        styles.balkenSpalte,
+                        sehrEng && styles.balkenSpalteEng,
+                        einzeilig && styles.balkenSpalteEinzeilig,
+                      ]}
+                    >
                       <Schrift
                         art={sehrEng ? 'klein' : 'textFett'}
                         numberOfLines={1}
-                        style={sehrEng ? styles.fett : undefined}
+                        style={[sehrEng && styles.fett, einzeilig && styles.nameEinzeilig]}
                       >
                         {s.name}
                       </Schrift>
@@ -155,6 +171,7 @@ function Balken({ zustand: z, spieler, senden }: Props) {
                           styles.spur,
                           eng && styles.spurEng,
                           sehrEng && styles.spurSehrEng,
+                          einzeilig && styles.spurEinzeilig,
                           { backgroundColor: farben.flaeche, borderColor: kraeftigerRand[modus] },
                         ]}
                       >
@@ -184,7 +201,11 @@ function Balken({ zustand: z, spieler, senden }: Props) {
       ) : gleichstand ? (
         <GleichstandHinweis vorn={ergebnis.spitze} spieler={spieler} ohneBonus />
       ) : (
-        <Schrift testID="richtig-getippt">
+        <Schrift
+          art={sehrEng ? 'klein' : 'text'}
+          numberOfLines={sehrEng ? 1 : undefined}
+          testID="richtig-getippt"
+        >
           {richtig.length > 0
             ? t('werVonUns.richtigGetippt', { namen: richtig.join(', ') })
             : t('werVonUns.niemandRichtig')}
@@ -232,6 +253,9 @@ const styles = StyleSheet.create({
   zeileEng: { gap: abstand.s },
   balkenSpalte: { flex: 1, gap: 2 },
   balkenSpalteEng: { gap: 0 },
+  balkenSpalteEinzeilig: { flexDirection: 'row', alignItems: 'center', gap: abstand.s },
+  nameEinzeilig: { width: 84 },
+  spurEinzeilig: { flex: 1, height: 10 },
   balkenListe: { gap: 3 },
   spalten: { flexDirection: 'row', gap: abstand.m },
   spalte: { flex: 1 },

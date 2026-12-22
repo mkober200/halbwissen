@@ -660,9 +660,10 @@ type WahlProps = {
  * Wie viele Spalten die Spieler-Kacheln bekommen: wenige Spieler groß untereinander, viele
  * kleiner nebeneinander, damit nie gescrollt werden muss (DECISIONS.md).
  */
-export function spaltenFuer(anzahl: number, kurz: boolean): 1 | 2 | 3 | 4 {
+export function spaltenFuer(anzahl: number, kurz: boolean, sehrEng = false): 1 | 2 | 3 | 4 {
   if (anzahl <= 3) return 1;
-  if (anzahl <= 8) return 2;
+  // Passt der Bildschirm sonst nicht, stehen schon fünf bis acht Spieler zu dritt nebeneinander.
+  if (anzahl <= 8) return sehrEng && anzahl >= 5 ? 3 : 2;
   if (anzahl <= 9 || !kurz) return 3;
   return 4;
 }
@@ -689,9 +690,10 @@ export function SpielerWahl({
 }: WahlProps) {
   const { farben, modus } = useTheme();
   const kurz = useKurzerBildschirm();
+  const sehrEng = useSehrEng();
   // Bis sechs Spieler: große Kacheln mit der Figur oben, drei nebeneinander.
   const hochkant = raster && hochkantFuer(spieler.length, kurz);
-  const spalten = hochkant ? 3 : raster ? spaltenFuer(spieler.length, kurz) : 1;
+  const spalten = hochkant ? 3 : raster ? spaltenFuer(spieler.length, kurz, sehrEng) : 1;
   const Haken = symbol.haken;
   return (
     <View

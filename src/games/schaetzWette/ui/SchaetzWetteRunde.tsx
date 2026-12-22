@@ -168,7 +168,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
         </View>
       ) : null}
       <GleichstandHinweis vorn={ergebnis.gewinner} spieler={spieler} geklaut={ergebnis.geklaut} />
-      <Schrift art="textFett">{t('schaetzWette.alleSchaetzungen')}</Schrift>
+      {sehrEng ? null : <Schrift art="textFett">{t('schaetzWette.alleSchaetzungen')}</Schrift>}
       <Zeilen>
         {reihenfolge.map((id) => {
           const s = spielerMitId(spieler, id);

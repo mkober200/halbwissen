@@ -8,4 +8,10 @@ describe('Spieler-Kacheln passen sich der Spielerzahl an', () => {
   it('nimmt auf kleinen Handys ab 10 Spielern vier Spalten', () => {
     expect([3, 4, 9, 10, 12].map((n) => spaltenFuer(n, true))).toEqual([1, 2, 3, 4, 4]);
   });
+
+  // DECISIONS.md „Kein Scrollen: Bildschirme passen sich an“
+  it('sehr knapp gesetzt stehen schon 5 bis 8 Spieler zu dritt nebeneinander', () => {
+    expect([3, 4, 5, 7, 8, 9].map((n) => spaltenFuer(n, true, true))).toEqual([1, 2, 3, 3, 3, 3]);
+    expect([4, 5, 8, 12].map((n) => spaltenFuer(n, false, true))).toEqual([2, 3, 3, 3]);
+  });
 });

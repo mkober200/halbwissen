@@ -17,6 +17,7 @@ import {
   type RundenProps,
   Spannung,
   spielerMitId,
+  useSehrEng,
   WeiterKnopf,
   Zeilen,
   Block,
@@ -158,6 +159,8 @@ function Antwort({
 function Aufdecken({ zustand: z, spieler, senden }: Props) {
   const { t } = useTranslation();
   const [offen, setOffen] = useState(0);
+  // Sehr knapp entfällt die Quelle, damit alle Einsätze auf den Bildschirm passen.
+  const sehrEng = useSehrEng();
   const frage = z.frage;
   if (!frage) return null;
   const alle = offen >= z.aufdeckung.length;
@@ -171,7 +174,7 @@ function Aufdecken({ zustand: z, spieler, senden }: Props) {
       />
       <Merkzettel
         text={frage.erklaerung}
-        klein={frage.quelle ? t('partie.quelle', { quelle: frage.quelle }) : undefined}
+        klein={frage.quelle && !sehrEng ? t('partie.quelle', { quelle: frage.quelle }) : undefined}
       />
       <Zeilen>
         {z.aufdeckung.slice(0, offen).map((a) => {

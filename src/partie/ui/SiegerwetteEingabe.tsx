@@ -7,7 +7,7 @@ import type { Spieler, SpielerId } from '@/engine/typen';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 
-import { SpielerWahl, useKurzerBildschirm, Block } from './gemeinsam';
+import { SpielerWahl, useKurzerBildschirm, useSehrEng, Block } from './gemeinsam';
 import { WettEinsatz } from './WettEinsatz';
 
 type Props = {
@@ -58,6 +58,7 @@ export function SiegerwetteEingabe({
 }: Props) {
   const { t } = useTranslation();
   const kurz = useKurzerBildschirm();
+  const sehrEng = useSehrEng();
   const [auf, setAuf] = useState<SpielerId | null>(vorgewaehlt);
   const [einsatz, setEinsatz] = useState(0);
   const ziel = nurEinsatz ? vorgewaehlt : auf;
@@ -93,8 +94,9 @@ export function SiegerwetteEingabe({
         onAendern={setEinsatz}
         testID="wette-einsatz"
       />
-      {/* Die Regel steht auch auf der Spielkarte; auf kleinen Handys fehlt dafür der Platz. */}
-      {fehltName || (!kurz && !children) ? (
+      {/* Die Regel steht auch auf der Spielkarte; auf kleinen Handys fehlt dafür der Platz.
+          Sehr knapp entfällt auch der Hinweis: Der Knopf sagt selbst, was noch fehlt. */}
+      {(fehltName && !sehrEng) || (!kurz && !children) ? (
         <Schrift art="klein" gedaempft>
           {fehltName ? t('siegerwette.erstName') : t('siegerwette.regel')}
         </Schrift>

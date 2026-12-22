@@ -13,6 +13,7 @@ import {
   type RundenProps,
   Spannung,
   spielerMitId,
+  useSehrEng,
   WeiterKnopf,
   Zeilen,
   Block,
@@ -202,6 +203,7 @@ function Frage({
 
 function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const { t } = useTranslation();
+  const sehrEng = useSehrEng();
   const e = z.ergebnis;
   if (!e || !z.thema) return null;
   const fragen = z.thema.fragen.slice(0, z.anzahl);
@@ -227,8 +229,11 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
       {/* Die richtigen Antworten kurz in einer Zeile pro Frage, damit die Spieler darunter Platz haben. */}
       <View style={styles.loesungen}>
         {fragen.map((f, i) => (
-          <Schrift key={i} art="klein" numberOfLines={2}>
-            <Schrift art="klein" gedaempft>{`${i + 1}. ${f.frage} `}</Schrift>
+          <Schrift key={i} art="klein" numberOfLines={sehrEng ? 1 : 2}>
+            {/* Sehr knapp steht nur die Antwort da, damit sie nicht abgeschnitten wird. */}
+            <Schrift art="klein" gedaempft>
+              {sehrEng ? `${i + 1}. ` : `${i + 1}. ${f.frage} `}
+            </Schrift>
             <Schrift art="klein" style={styles.fett}>
               {`${BUCHSTABEN[f.richtig]}: ${f.optionen[f.richtig]}`}
             </Schrift>
