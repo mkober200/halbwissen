@@ -37,7 +37,7 @@ describe('Exot am einen Handy (DECISIONS.md „Zweite Testrunde“)', () => {
     await fireEvent(screen.getByTestId('halten-knopf'), 'pressIn');
     await warte(700);
     expect(screen.getByTestId('eingabe-timer')).toBeOnTheScreen();
-    // 20 der 30 Sekunden sind um, dann gibt der Erste ab.
+    // 20 der 45 Sekunden sind um, dann gibt der Erste ab.
     await warte(20_000);
     z = ok(
       exot.reduce(z, { typ: 'schreiben', spieler: 's1', text: 'Katze' }, kontext(leute)),
@@ -47,8 +47,8 @@ describe('Exot am einen Handy (DECISIONS.md „Zweite Testrunde“)', () => {
     expect(screen.getByTestId('weitergabe')).toHaveTextContent(/Ben/);
     await fireEvent(screen.getByTestId('halten-knopf'), 'pressIn');
     await warte(700);
-    // Der Zweite hat wieder die vollen 30 Sekunden: Nach 25 ist noch nichts abgelaufen.
-    await warte(25_000);
+    // Der Zweite hat wieder die vollen 45 Sekunden: Nach 40 ist noch nichts abgelaufen.
+    await warte(40_000);
     expect(senden).not.toHaveBeenCalled();
     await warte(6_000);
     expect(senden).toHaveBeenCalledWith({ typ: 'zeitAbgelaufen', spieler: 's2' });

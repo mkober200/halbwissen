@@ -372,7 +372,7 @@ describe('Emoji-Rätsel auf dem eigenen Handy', () => {
     const z = tu(start(), { typ: 'tipp', spieler: 'b', text: 'Der weiße Hai', zeitMs: 2_000 });
     const { senden } = await zeige(EmojiRaetselRunde, emojiRaetsel.lokal!(z, 'b'), 'b');
     expect(screen.getByTestId('em-daneben')).toHaveTextContent(
-      '„Der weiße Hai“ passt nicht. Versuch es noch mal!',
+      '„Der weiße Hai“ passt nicht. Versuche es noch einmal!',
     );
     await fireEvent.changeText(screen.getByTestId('em-feld'), 'x');
     await fireEvent(screen.getByTestId('em-feld'), 'submitEditing');
@@ -496,7 +496,7 @@ describe('Höher oder tiefer auf dem eigenen Handy (DECISIONS.md „… jeder sp
     expect(screen.getByText(z.vergleiche[2]!.a.name)).toBeOnTheScreen();
     expect(screen.getByText(/Vergleich 3 von 10/)).toBeOnTheScreen();
     expect(screen.getByTestId('hot-vorher')).toHaveTextContent(/^Richtig! Groß/);
-    await fireEvent(screen.getByTestId('hot-b'), 'pressIn');
+    await fireEvent(screen.getByTestId('hot-b'), 'press');
     expect(senden).toHaveBeenCalledWith({ typ: 'antwort', spieler: 'a', seite: 'b' });
   });
 
@@ -573,10 +573,10 @@ describe('Umrisse & Flaggen auf dem eigenen Handy', () => {
     expect(screen.getAllByTestId(/^uf-option-/)).toHaveLength(4);
 
     await vor(2_300);
-    await fireEvent(screen.getByTestId('uf-option-2'), 'pressIn');
+    await fireEvent(screen.getByTestId('uf-option-2'), 'press');
     expect(senden).toHaveBeenCalledWith({ typ: 'antwort', spieler: 'b', option: 2, zeitMs: 2_300 });
     // Ein zweiter Tipp zählt nicht.
-    await fireEvent(screen.getByTestId('uf-option-0'), 'pressIn');
+    await fireEvent(screen.getByTestId('uf-option-0'), 'press');
     expect(senden).toHaveBeenCalledTimes(1);
   });
 
@@ -584,7 +584,7 @@ describe('Umrisse & Flaggen auf dem eigenen Handy', () => {
     const { senden } = await zeige(UmrisseFlaggenRunde, umrisseFlaggen.lokal!(start(), 'b'), 'b', {
       pausiert: true,
     });
-    await fireEvent(screen.getByTestId('uf-option-1'), 'pressIn');
+    await fireEvent(screen.getByTestId('uf-option-1'), 'press');
     expect(senden).not.toHaveBeenCalled();
   });
 
@@ -632,7 +632,7 @@ describe('Umrisse & Flaggen auf dem eigenen Handy', () => {
     expect(screen.getByText(`tippte ${z.optionen[0]![daneben]}`)).toBeOnTheScreen();
     expect(screen.getByText('keine Antwort')).toBeOnTheScreen();
     expect(screen.getByText('+40')).toBeOnTheScreen();
-    expect(screen.getByText('+30')).toBeOnTheScreen();
+    expect(screen.getByText('+35')).toBeOnTheScreen();
     await fireEvent(screen.getByText('Nächstes Bild'), 'pressIn');
     expect(senden).toHaveBeenCalledWith({ typ: 'weiter' });
   });
@@ -903,7 +903,7 @@ describe('Erfundene Wahrheit auf dem eigenen Handy', () => {
     const { senden } = await zeige(ErfundeneWahrheitRunde, erfundeneWahrheit.lokal!(z, b), b);
     expect(screen.queryByTestId('weitergabe')).toBeNull();
     for (const o of z.optionen) expect(screen.getByText(o.text)).toBeOnTheScreen();
-    await fireEvent(screen.getByTestId('ew-option-2'), 'pressIn');
+    await fireEvent(screen.getByTestId('ew-option-2'), 'press');
     expect(senden).toHaveBeenCalledWith({ typ: 'waehlen', spieler: b, option: 2 });
     await screen.unmount();
 
@@ -1230,6 +1230,25 @@ describe('Fünf Hinweise auf dem eigenen Handy (DECISIONS.md „Fünf Hinweise i
     expect(screen.getByTestId('lobby-noch-dran')).toHaveTextContent('Noch 3 raten');
   });
 
+  it('zeigt nach dem eigenen Tipp gleich die richtige Lösung, grün oder rot', async () => {
+    let z = start();
+    z = tu(z, { typ: 'raten', spieler: 'a', text: 'Paris' });
+    z = tu(z, { typ: 'raten', spieler: 'b', text: 'Lyon' });
+    // Wer noch nicht geraten hat, bekommt die Lösung nicht aufs Handy.
+    expect(JSON.stringify(fuenfHinweise.lokal!(z, 'c'))).not.toContain('Paris');
+    await render(
+      <FuenfHinweiseWartet
+        ansicht={hinweisAnsicht(z)}
+        zustand={fuenfHinweise.lokal!(z, 'b')}
+        ich="b"
+        spieler={SPIELER}
+      />,
+    );
+    expect(screen.getByTestId('fh-eigenes')).toHaveTextContent(/Leider daneben/);
+    expect(screen.getByText('Paris')).toBeOnTheScreen();
+    expect(screen.getByText('Die richtige Antwort ist')).toBeOnTheScreen();
+  });
+
   it('zeigt in der Auflösung allen die Lösung und die Tipps', async () => {
     let z = start();
     z = tu(z, { typ: 'raten', spieler: 'a', text: 'Paris' });
@@ -1378,8 +1397,8 @@ describe('Halbe-halbe auf dem eigenen Handy (DECISIONS.md „Halbe-halbe in der 
     // Erst eine Karte antippen, dann ablegen.
     await fireEvent(screen.getByTestId('hh-ablegen'), 'pressIn');
     expect(senden).not.toHaveBeenCalled();
-    await fireEvent(screen.getByTestId('hh-nehmen'), 'pressIn');
-    await fireEvent(screen.getByTestId('hh-ablegen'), 'pressIn');
+    await fireEvent(screen.getByTestId('hh-nehmen'), 'press');
+    await fireEvent(screen.getByTestId('hh-ablegen'), 'press');
     expect(senden).toHaveBeenCalledWith({ typ: 'waehlen', spieler: 'c', wahl: 'nehmen' });
     await screen.unmount();
     z = tu(z, { typ: 'waehlen', spieler: 'c', wahl: 'teilen' });

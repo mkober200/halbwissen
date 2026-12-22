@@ -87,6 +87,7 @@ export function AntwortOption({
   const band = useBandFarbe();
   return (
     <Taste
+      auswahl
       accessibilityRole="button"
       accessibilityLabel={`${buchstabe}: ${text}`}
       accessibilityState={{ disabled }}

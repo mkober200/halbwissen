@@ -429,9 +429,29 @@ describe('Antwort klauen', () => {
       { typ: 'wette' as const, spieler: s, auf: null, einsatz: 0 },
       ...wahlen.map((wahl) => ({ typ: 'antwort' as const, spieler: s, wahl, zeitMs })),
     ];
-    // Der Dieb setzt nur und beantwortet keine Frage (Wunsch des Nutzers 22.12.2026).
-    const nachWette = spieleRunde(fachgebiet, start, spieler, [
+    // Der Dieb setzt und beantwortet keine Frage (Wunsch des Nutzers 22.12.2026). Er sieht die
+    // Fragen nur an und geht mit „Weiter“ zur nächsten (DECISIONS.md „Fachgebiet: Wer klaut, sieht
+    // die Fragen“); antworten kann er nicht.
+    const gesetzt = spieleRunde(fachgebiet, start, spieler, [
       { typ: 'wette' as const, spieler: 's3', auf: null, einsatz: 0 },
+    ]).zustand;
+    expect(fachgebiet.schritt(gesetzt).offen).toEqual(['s1', 's2', 's3']);
+    const kontext = {
+      spieler,
+      modus: 'einHandy' as const,
+      chips: { s1: 1000, s2: 1000, s3: 1000 },
+    };
+    expect(
+      fachgebiet.reduce(
+        gesetzt,
+        { typ: 'antwort', spieler: 's3', wahl: 0, zeitMs: 1 },
+        kontext as never,
+      ).ok,
+    ).toBe(false);
+    const nachWette = spieleRunde(fachgebiet, gesetzt, spieler, [
+      { typ: 'ansehen' as const, spieler: 's3' },
+      { typ: 'ansehen' as const, spieler: 's3' },
+      { typ: 'ansehen' as const, spieler: 's3' },
     ]).zustand;
     expect(fachgebiet.schritt(nachWette).offen).toEqual(['s1', 's2']);
     const { zustand } = spieleRunde(fachgebiet, nachWette, spieler, [

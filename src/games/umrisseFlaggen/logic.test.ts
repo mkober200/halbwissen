@@ -141,11 +141,11 @@ describe('Umrisse & Flaggen in der Lobby (SPEC 6.7, DECISIONS.md „Umrisse & Fl
 
   it('gibt +20 und für Tempo bis zu +20 dazu, linear und auf 5 gerundet', () => {
     expect([0, 1_000, 2_500, 5_000, 7_400, 9_900, 10_000, 60_000].map(umrisseLobbyChips)).toEqual([
-      40, 40, 35, 30, 25, 20, 20, 20,
+      40, 40, 35, 35, 30, 25, 25, 20,
     ]);
   });
 
-  it('zeigt 6 Bilder mit je vier Antworten, eine davon richtig, und jeder hat 10 Sekunden', () => {
+  it('zeigt 6 Bilder mit je vier Antworten, eine davon richtig, und jeder hat 15 Sekunden', () => {
     const z = lobby();
     expect(umrisseFlaggen.inhaltsbedarf(4, 'lobby')).toBe(6);
     expect(umrisseFlaggen.inhaltsbedarf(4, 'einHandy')).toBe(8);
@@ -168,11 +168,11 @@ describe('Umrisse & Flaggen in der Lobby (SPEC 6.7, DECISIONS.md „Umrisse & Fl
       name: 'raten-0',
       offen: ['s1', 's2', 's3', 's4'],
       geheim: true,
-      timerMs: 10_000,
+      timerMs: 15_000,
     });
     expect(umrisseFlaggen.zug?.(z, 's3')).toEqual({
       name: 'raten-0',
-      timerMs: 10_000,
+      timerMs: 15_000,
       festeZeit: true,
     });
     expect(umrisseFlaggen.ablauf?.(z)).toBeNull();
@@ -198,7 +198,7 @@ describe('Umrisse & Flaggen in der Lobby (SPEC 6.7, DECISIONS.md „Umrisse & Fl
     expect(z.schritt).toBe('raten');
     const ende = los(z, { typ: 'zeitAbgelaufen', spieler: 's4' });
     z = ende.zustand;
-    expect(ende.chips).toEqual({ s1: 30, s2: 40 });
+    expect(ende.chips).toEqual({ s1: 35, s2: 40 });
     expect(z.schritt).toBe('loesung');
     expect(z.runden).toEqual([
       {
@@ -206,14 +206,14 @@ describe('Umrisse & Flaggen in der Lobby (SPEC 6.7, DECISIONS.md „Umrisse & Fl
           s1: { option: r, zeitMs: 5_000 },
           s2: { option: r, zeitMs: 1_000 },
           s3: { option: (r + 1) % 4, zeitMs: 500 },
-          s4: { option: null, zeitMs: 10_000 },
+          s4: { option: null, zeitMs: 15_000 },
         },
         richtig: r,
-        chips: { s1: 30, s2: 40 },
+        chips: { s1: 35, s2: 40 },
         posten: {
           s1: [
             { art: 'treffer', betrag: 20, anzahl: 1 },
-            { art: 'tempo', betrag: 10 },
+            { art: 'tempo', betrag: 15 },
           ],
           s2: [
             { art: 'treffer', betrag: 20, anzahl: 1 },
@@ -235,7 +235,7 @@ describe('Umrisse & Flaggen in der Lobby (SPEC 6.7, DECISIONS.md „Umrisse & Fl
     expect(sicht.aktuell.loesung).toBe(z.bilder[0]!.loesung);
   });
 
-  it('lehnt Unsinn ab und lässt die Zeit nie über 10 Sekunden gelten', () => {
+  it('lehnt Unsinn ab und lässt die Zeit nie über 15 Sekunden gelten', () => {
     let z = lobby();
     const nein = (a: Aktion) => umrisseFlaggen.reduce(z, a, kl);
     expect(nein(tipp('s1', 4, 1_000))).toEqual({ ok: false, grund: 'option-ungueltig' });
@@ -247,7 +247,7 @@ describe('Umrisse & Flaggen in der Lobby (SPEC 6.7, DECISIONS.md „Umrisse & Fl
     expect(nein({ typ: 'treffer', rater: 's1' })).toEqual({ ok: false, grund: 'falscher-schritt' });
     expect(nein({ typ: 'weiter' })).toEqual({ ok: false, grund: 'falscher-schritt' });
     z = los(z, tipp('s1', richtig(z), 99_000)).zustand;
-    expect(z.tipps.s1).toEqual({ option: richtig(z), zeitMs: 10_000 });
+    expect(z.tipps.s1).toEqual({ option: richtig(z), zeitMs: 15_000 });
   });
 
   it('spielt alle Bilder und zählt am Ende die Chips zusammen', () => {
@@ -304,7 +304,7 @@ describe('Umrisse & Flaggen in der Lobby (SPEC 6.7, DECISIONS.md „Umrisse & Fl
     for (const id of ['s1', 's2', 's3']) z = los(z, tipp(id, richtig(z), 5_000)).zustand;
     const e = umrisseFlaggen.spielerEntfernt(z, 's4', kl);
     expect(e.zustand.schritt).toBe('loesung');
-    expect(e.chips).toEqual({ s1: 30, s2: 30, s3: 30 });
+    expect(e.chips).toEqual({ s1: 35, s2: 35, s3: 35 });
     expect(e.zustand.runden[0]!.getippt).not.toHaveProperty('s4');
     // Mehrere gleich schnell: Der Erste in der Reihe gilt als Schnellster für die Statistik.
     expect(e.zustand.treffer).toEqual(['s1']);

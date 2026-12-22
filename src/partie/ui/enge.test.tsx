@@ -151,7 +151,7 @@ describe('knapp gesetzte Bildschirme', () => {
         <Liste anzahl={4} />
       </Schirm>,
     );
-    const zusatz = () => screen.getByText('1.405 Tassen · 160 auf Mia');
+    const zusatz = () => screen.getByText('1.405 Tassen');
     expect(zeilenRichtung('zeile-0')).toBe('row');
     // Bis Stufe 2 steht der Zusatz unter dem Namen und darf zwei Zeilen haben.
     expect(zusatz().props.numberOfLines).toBe(2);

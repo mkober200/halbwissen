@@ -67,7 +67,7 @@ describe('Hausregeln', () => {
       screen.getByText(`Spiele (${SPIEL_IDS.length - 1} von ${SPIEL_IDS.length} an)`),
     ).toBeOnTheScreen();
     // Spiele ab 4 Spielern sagen das dazu.
-    expect(screen.getByTestId('hausregeln-spiel-werVonUns')).toHaveTextContent(
+    expect(screen.getByTestId('hausregeln-spiel-werVonUns-zeile')).toHaveTextContent(
       /Nur ab 4 Spielern\./,
     );
   });

@@ -223,6 +223,7 @@ function Waehlen(props: Props & { wer: SpielerId }) {
           const gewaehlt = wahl === w;
           return (
             <Taste
+              auswahl
               key={w}
               accessibilityRole="button"
               accessibilityLabel={`${t(`halbeHalbe.${w}`)}. ${texte[w]}`}

@@ -127,9 +127,9 @@ describe('Buchstabensalat (SPEC 6.22, DECISIONS.md)', () => {
     expect(buchstabensalat.reduce(z, loese(z, 's2', 10), k).ok).toBe(false);
   });
 
-  it('zählt die Gesamtzeit, nicht geschafft mit 30 s; ganz ohne Wort keine Zeit', () => {
+  it('zählt die Gesamtzeit, nicht geschafft mit 40 s; ganz ohne Wort keine Zeit', () => {
     expect(gesamtzeit([{ eingabe: 'X', zeitMs: 5000 }, null, { eingabe: 'Y', zeitMs: 7000 }])).toBe(
-      42000,
+      52000,
     );
     expect(gesamtzeit([null, null, null])).toBe(null);
   });
@@ -145,7 +145,7 @@ describe('Buchstabensalat (SPEC 6.22, DECISIONS.md)', () => {
     z = dreiWoerter(z, 's3', [4000, 5000, 6000]);
     expect(z.schritt).toBe('aufloesung');
     expect(z.ergebnis).toMatchObject({
-      zeiten: { s1: 18000, s2: 48000, s3: 15000 },
+      zeiten: { s1: 18000, s2: 58000, s3: 15000 },
       erste: ['s3'],
       platz: { s3: 1, s1: 2, s2: 3 },
       chips: { s1: 175, s2: -50, s3: 150 },

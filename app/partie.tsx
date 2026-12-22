@@ -183,7 +183,12 @@ export default function Partie() {
       <JokerKontext.Provider value={jokerWirkung}>
         {/* Hausregel „Tempo“ für alle Timer (SPEC 4.8, 15.2). */}
         <TempoKontext.Provider value={z.tempo ?? 1}>
-          <MitPosten spiel={z.runde?.id ?? null} zustand={z.runde?.zustand} spieler={z.spieler}>
+          <MitPosten
+            spiel={z.runde?.id ?? null}
+            zustand={z.runde?.zustand}
+            spieler={z.spieler}
+            erklaeren={z.rundeIndex === 0}
+          >
             <Inhalt zustand={z} weiter={weiter} />
           </MitPosten>
         </TempoKontext.Provider>

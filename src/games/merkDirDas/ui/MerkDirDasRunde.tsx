@@ -58,9 +58,10 @@ const jetzt = (): number =>
     : Date.now();
 
 /**
- * Merk dir das (SPEC 6.21, DECISIONS.md): Erst wettet jeder geheim, wer am schnellsten ist. Dann
- * hat reihum jeder einen eigenen Durchgang: Handy weitergeben und starten, 8 s ansehen, dann auf
- * Zeit unten aus 4 Symbolen das Neue bzw. Fehlende tippen.
+ * Was fehlt? (früher „Merk dir das“; SPEC 6.21, DECISIONS.md „Was fehlt? statt Merk dir das“):
+ * Erst wettet jeder geheim, wer am schnellsten ist. Dann hat reihum jeder einen eigenen Durchgang:
+ * Handy weitergeben und starten. Oben stehen alle Symbole, unten dieselben ohne eines; auf Zeit
+ * tippt man oben das an, das unten fehlt. Merken muss man sich nichts.
  */
 export function MerkDirDasRunde(props: Props) {
   const { zustand: z, spieler, pausiert, senden } = props;
@@ -112,7 +113,7 @@ function Wetten({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId }
   );
 }
 
-type Phase = 'bereit' | 'ansehen' | 'antworten';
+type Phase = 'bereit' | 'antworten';
 
 function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: SpielerId }) {
   const { t } = useTranslation();
@@ -199,25 +200,11 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
           plaetze: staffelSatz(t, ZEITRENNEN.sieger, z.teilnehmer.length),
         })}
         knopf={t('merkDirDas.los', { name: s.name })}
-        onLos={() => setPhase('ansehen')}
+        onLos={zurAntwort}
         deaktiviert={pausiert}
         testID="md-bereit"
         knopfTestID="md-start"
       />
-    );
-  }
-
-  if (phase === 'ansehen') {
-    return (
-      <View style={styles.zug} testID="md-ansehen">
-        <Kopf
-          titel={t('merkDirDas.merken')}
-          dauerMs={MERK_DIR_DAS.ansehenMs}
-          laeuft={!pausiert}
-          onAbgelaufen={zurAntwort}
-        />
-        <Raster ids={aufgabe.vorher} />
-      </View>
     );
   }
 
@@ -267,17 +254,35 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
           {t('merkDirDas.strafe')}
         </Schrift>
       ) : null}
-      <Raster ids={aufgabe.nachher} klein />
-      <Schrift art="textFett">
-        {aufgabe.variante === 'neu' ? t('merkDirDas.waehleNeu') : t('merkDirDas.waehleFehlt')}
-      </Schrift>
-      <Optionen
-        aufgabe={aufgabe}
-        onTippen={tippen}
-        getippt={getippt}
-        richtig={richtig}
-        gesperrt={versuche}
-      />
+      {aufgabe.variante === 'neu' ? (
+        <>
+          <Raster ids={aufgabe.nachher} klein />
+          <Schrift art="textFett">{t('merkDirDas.waehleNeu')}</Schrift>
+          <Optionen
+            aufgabe={aufgabe}
+            onTippen={tippen}
+            getippt={getippt}
+            richtig={richtig}
+            gesperrt={versuche}
+          />
+        </>
+      ) : (
+        <>
+          {/* Oben alle Symbole zum Antippen, unten dieselben ohne eines (nur zum Vergleichen). */}
+          <Raster
+            ids={aufgabe.vorher}
+            onTippen={tippen}
+            getippt={getippt}
+            richtig={richtig}
+            gesperrt={versuche}
+            testID="md-oben"
+          />
+          <Schrift art="klein" gedaempft>
+            {t('merkDirDas.waehleFehlt')}
+          </Schrift>
+          <Raster ids={aufgabe.nachher} klein testID="md-unten" />
+        </>
+      )}
     </View>
   );
 }
@@ -322,26 +327,33 @@ function Raster({
   onTippen,
   getippt = null,
   richtig = null,
+  gesperrt = [],
   klein = false,
+  testID,
 }: {
   ids: readonly string[];
   onTippen?: (id: string) => void;
   getippt?: string | null;
   richtig?: string | null;
+  /** Schon falsch getippte Symbole: rot und gesperrt. */
+  gesperrt?: readonly string[];
   klein?: boolean;
+  testID?: string;
 }) {
   const kurz = useKurzerBildschirm();
   const spalten = Math.max(4, Math.ceil(ids.length / 4));
-  const groesse = Math.round(((klein || kurz ? 34 : 44) * 4) / spalten);
+  const groesse = Math.round(((klein || kurz ? 30 : 40) * 4) / spalten);
   return (
-    <View style={styles.raster}>
+    <View style={styles.raster} testID={testID}>
       {ids.map((id) => (
         <View key={id} style={[styles.zelle, { width: `${100 / spalten}%` }]}>
           <SymbolKachel
             id={id}
             groesse={groesse}
-            onTippen={onTippen}
-            zustand={id === richtig ? 'richtig' : id === getippt ? 'falsch' : null}
+            onTippen={gesperrt.includes(id) ? undefined : onTippen}
+            zustand={
+              id === richtig ? 'richtig' : id === getippt || gesperrt.includes(id) ? 'falsch' : null
+            }
             klein={klein}
           />
         </View>
@@ -389,6 +401,7 @@ function SymbolKachel({
   }
   return (
     <Taste
+      auswahl
       accessibilityRole="button"
       accessibilityLabel={eintrag?.name}
       onPress={() => onTippen(id)}
@@ -500,7 +513,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  kachelKlein: { aspectRatio: 1.25 },
+  // Die Gruppe zum Vergleichen ist nicht antippbar und darf flacher sein.
+  kachelKlein: { aspectRatio: 1.35, minHeight: 0, borderBottomWidth: 2 },
   kachelMarkiert: { borderWidth: 4, borderBottomWidth: kante.kachel + 2 },
   optionen: { flexDirection: 'row', marginHorizontal: -abstand.xs },
   option: { flex: 1, padding: abstand.xs },

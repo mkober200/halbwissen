@@ -91,6 +91,8 @@ export function ZeitstrahlRunde(props: Props) {
         geheim
         timerMs={schritt.timerMs}
         timerSchluessel={schluessel}
+        // Bei Zeitende zeigt der Zug selbst „Zeit um!“ mit dem Jahr.
+        ohneZeitUm
         pausiert={pausiert || rueckmeldung.aktiv}
         onZeitAbgelaufen={() =>
           rueckmeldung.tippe(schluessel, ZEIT_UM, () =>
@@ -281,6 +283,7 @@ function Luecke({
   const gesperrt = gewaehlt !== null;
   return (
     <Taste
+      auswahl
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityState={{ disabled: gesperrt }}

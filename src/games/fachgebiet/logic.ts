@@ -72,7 +72,9 @@ export type FachgebietZustand = {
 
 export type FachgebietAktion =
   | { typ: 'wette'; spieler: SpielerId; auf: SpielerId | null; einsatz: number }
-  | { typ: 'antwort'; spieler: SpielerId; wahl: number; zeitMs: number };
+  | { typ: 'antwort'; spieler: SpielerId; wahl: number; zeitMs: number }
+  /** Wer „Antwort klauen“ eingesetzt hat: Frage angesehen, weiter zur nächsten. */
+  | { typ: 'ansehen'; spieler: SpielerId };
 
 /** 3 Fragen; im Ein-Handy-Modus ab 6 Spielern 2, damit es nicht zu lange dauert (DECISIONS.md „Ein Handy: kürzere Spiele“). */
 export function fragenProSpieler(spielerzahl: number, modus: Modus): number {
@@ -159,14 +161,13 @@ function nachEingabe(z: FachgebietZustand): Schrittergebnis<FachgebietZustand> {
 }
 
 /**
- * Nach der Wette kommen die Fragen. Wer „Antwort klauen“ eingesetzt hat, beantwortet keine:
- * Es zählen die Antworten des Gegners (Wunsch des Nutzers 22.12.2026). Seine eigenen bleiben
- * leer; hat der Gegner keine einzige Antwort, hat er keinen Treffer.
+ * Wer „Antwort klauen“ eingesetzt hat, beantwortet keine Frage: Es zählen die Antworten des
+ * Gegners (Wunsch des Nutzers 22.12.2026). Er sieht die Fragen aber nacheinander an und geht mit
+ * „Weiter“ zur nächsten (DECISIONS.md „Fachgebiet: Wer klaut, sieht die Fragen“). Seine eigenen
+ * Antworten bleiben leer; hat der Gegner keine einzige Antwort, hat er keinen Treffer.
  */
-function nachWette(z: FachgebietZustand, id: SpielerId): Schrittergebnis<FachgebietZustand> {
-  if (!z.klauen?.[id]) return { zustand: z };
-  const leer: Antwort[] = Array.from({ length: z.anzahl }, () => ({ wahl: null, zeitMs: 0 }));
-  return nachEingabe({ ...z, antworten: { ...z.antworten, [id]: leer } });
+function klaut(z: FachgebietZustand, id: SpielerId): boolean {
+  return z.klauen?.[id] !== undefined;
 }
 
 function mitAntwort(z: FachgebietZustand, id: SpielerId, antwort: Antwort): FachgebietZustand {
@@ -229,33 +230,37 @@ export const fachgebiet: Minispiel<FachgebietZustand, FachgebietAktion, Fachgebi
         const wette = { auf: aktion.auf, einsatz: aktion.einsatz };
         const grund = pruefeSiegerwette(wette, z.teilnehmer, kontext.chips[aktion.spieler] ?? 0);
         if (grund) return fehler(grund);
-        return erfolg(
-          nachWette(
-            { ...z, wetten: { ...z.wetten, [aktion.spieler]: normalisiere(wette) } },
-            aktion.spieler,
-          ),
-        );
+        return erfolg({
+          zustand: { ...z, wetten: { ...z.wetten, [aktion.spieler]: normalisiere(wette) } },
+        });
       }
       case 'antwort': {
         if (z.schritt !== 'spielen') return fehler('falscher-schritt');
         // Erst setzen, dann antworten (DECISIONS.md).
         if (!offen(z).includes(aktion.spieler) || wettetGerade(z, aktion.spieler))
           return fehler('nicht-offen');
+        // Wer klaut, gibt nichts ein (Dauerregel des Nutzers): Er sieht die Fragen nur an.
+        if (klaut(z, aktion.spieler)) return fehler('klaut');
         if (!Number.isInteger(aktion.wahl) || aktion.wahl < 0 || aktion.wahl > 3)
           return fehler('wahl-ungueltig');
         if (!Number.isFinite(aktion.zeitMs) || aktion.zeitMs < 0) return fehler('zeit-ungueltig');
         const zeitMs = Math.min(Math.round(aktion.zeitMs), TIMER_MS.fachfrage);
         return erfolg(nachEingabe(mitAntwort(z, aktion.spieler, { wahl: aktion.wahl, zeitMs })));
       }
+      case 'ansehen': {
+        if (z.schritt !== 'spielen') return fehler('falscher-schritt');
+        if (!offen(z).includes(aktion.spieler) || wettetGerade(z, aktion.spieler))
+          return fehler('nicht-offen');
+        if (!klaut(z, aktion.spieler)) return fehler('klaut-nicht');
+        return erfolg(nachEingabe(mitAntwort(z, aktion.spieler, { wahl: null, zeitMs: 0 })));
+      }
       case 'zeitAbgelaufen': {
         if (!offen(z).includes(aktion.spieler)) return fehler('nicht-offen');
         // Beim Setzen: ohne Wette weiter zu den Fragen. Bei einer Frage: falsch, volle Zeit.
         if (wettetGerade(z, aktion.spieler)) {
-          return erfolg(
-            nachWette({ ...z, wetten: { ...z.wetten, [aktion.spieler]: null } }, aktion.spieler),
-          );
+          return erfolg({ zustand: { ...z, wetten: { ...z.wetten, [aktion.spieler]: null } } });
         }
-        const antwort = { wahl: null, zeitMs: TIMER_MS.fachfrage };
+        const antwort = { wahl: null, zeitMs: klaut(z, aktion.spieler) ? 0 : TIMER_MS.fachfrage };
         return erfolg(nachEingabe(mitAntwort(z, aktion.spieler, antwort)));
       }
       case 'weiter': {
@@ -380,6 +385,7 @@ export const fachgebiet: Minispiel<FachgebietZustand, FachgebietAktion, Fachgebi
       const wette = zufallsWette(z.teilnehmer, kontext.chips[spieler] ?? 0, () => zufall.zahl());
       return { typ: 'wette', spieler, ...wette };
     }
+    if (klaut(z, spieler)) return { typ: 'ansehen', spieler };
     // Manchmal ungültig: eine fünfte Antwort.
     const wahl = zufall.zahl() < 0.03 ? 4 : zufall.ganz(4);
     return { typ: 'antwort', spieler, wahl, zeitMs: zufall.ganz(TIMER_MS.fachfrage) };

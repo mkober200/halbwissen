@@ -196,20 +196,18 @@ export const ZEITRENNEN = {
 /** Merk dir das (SPEC 6.21, DECISIONS.md „Merk dir das: Ablauf und Sonderfälle“). Zeiten in ms. */
 export const MERK_DIR_DAS = {
   /**
-   * Symbole pro Aufgabe je Schwierigkeit (1 Leicht, 2 Mittel, 3 Schwer): jede Aufgabe 4 mehr
-   * (DECISIONS.md „Schwierigkeit: Spielstart, 18+-Schalter und Skill-Spiele“).
+   * Symbole pro Aufgabe je Schwierigkeit (1 Leicht, 2 Mittel, 3 Schwer), jede Aufgabe mehr. Seit
+   * „Was fehlt?“ stehen beide Gruppen zugleich da (DECISIONS.md „Was fehlt? statt Merk dir das“).
    */
   symbole: {
-    1: [12, 16, 20],
-    2: [16, 20, 24],
-    3: [20, 24, 28],
+    1: [9, 12, 15],
+    2: [12, 16, 20],
+    3: [16, 20, 24],
   } as Readonly<Record<1 | 2 | 3, readonly number[]>>,
-  /** Möglichkeiten unten, eine davon fehlt bzw. ist neu. */
+  /** Möglichkeiten unten in der alten Variante „Neu“ (nur noch für gespeicherte Partien). */
   optionen: 4,
-  /** So lange sind die Symbole zu sehen. */
-  ansehenMs: 8_000,
-  /** So lange hat man danach Zeit zum Tippen; verloren oder zu spät zählt mit dieser Zeit. */
-  antwortMs: 15_000,
+  /** So lange hat man Zeit zum Finden; verloren oder zu spät zählt mit dieser Zeit. */
+  antwortMs: 30_000,
   /** Strafzeit pro falschem Tipp, wenn man danach noch richtig tippt. */
   strafeMs: 5_000,
   /** Beim so vielten falschen Tipp ist die Aufgabe verloren. */
@@ -219,7 +217,7 @@ export const MERK_DIR_DAS = {
 /** Buchstabensalat (SPEC 6.22, DECISIONS.md „Buchstabensalat: Ablauf und Sonderfälle“). */
 export const BUCHSTABENSALAT = {
   /** So lange hat man für ein Wort Zeit (ms); nicht geschafft zählt mit dieser Zeit. */
-  zeitMs: 30_000,
+  zeitMs: 40_000, // Mehr Zeit nach der Testrunde (vorher 30_000)
   /**
    * Die 3 Wörter hintereinander, mit steigender Länge, je Schwierigkeit (1 Leicht, 2 Mittel,
    * 3 Schwer; DECISIONS.md „Schwierigkeit: Spielstart, 18+-Schalter und Skill-Spiele“).
@@ -248,7 +246,7 @@ export const ZEITSTRAHL = {
   /** Die Runde endet, sobald jemand so viele Ereignisse liegen hat (Start-Ereignis zählt mit). */
   ziel: 6,
   /** Zeit pro Ereignis. */
-  zugMs: 20_000,
+  zugMs: 30_000, // Mehr Zeit nach der Testrunde (vorher 20_000)
   /** Ein Handy: höchstens so viele Züge pro Spieler, bis 6 Spieler bzw. ab 7 Spielern. */
   zuegeBisSechs: 5,
   zuegeAbSieben: 3,
@@ -271,7 +269,7 @@ export const SUMMEN = {
   /** So oft darf jeder Summer „Neue Vorschläge“ holen (Wunsch des Nutzers, 21.12.2026). */
   neueMax: 5,
   /** Zeit zum Wählen des Songs. */
-  waehlenMs: 20_000,
+  waehlenMs: 30_000, // Mehr Zeit nach der Testrunde (vorher 20_000)
   /** Zeit zum Summen. */
   summenMs: 20_000,
   /** Danach so lange Zeit, um anzutippen, wer es erraten hat. */
@@ -291,7 +289,7 @@ export const EMOJI_RAETSEL = {
   /** Lobby: Rätsel pro Auftritt (DECISIONS.md „Emoji-Rätsel in der Lobby: eintippen“). */
   lobbyRaetsel: 4,
   /** Lobby: So lange hat jeder Zeit zum Eintippen, immer (Wunsch des Nutzers). */
-  lobbyMs: 20_000,
+  lobbyMs: 30_000, // Mehr Zeit nach der Testrunde (vorher 20_000)
   /** Lobby: So lange steht die Lösung, bevor das nächste Rätsel von selbst kommt. */
   lobbyLoesungMs: 10_000,
 } as const;
@@ -309,7 +307,7 @@ export const UMRISSE_FLAGGEN = {
   /** Bilder pro Auftritt, die Schwierigkeit steigt. */
   bilder: 8,
   /** So lange darf geraten werden, dann deckt die App von selbst auf. */
-  ratenMs: 20_000,
+  ratenMs: 30_000, // Mehr Zeit nach der Testrunde (vorher 20_000)
   /** Danach so lange Zeit, um anzutippen, wer zuerst richtig gerufen hat. */
   werMs: 30_000,
   /** Lobby: Bilder pro Auftritt (DECISIONS.md „Umrisse & Flaggen in der Lobby“). */
@@ -317,7 +315,7 @@ export const UMRISSE_FLAGGEN = {
   /** Lobby: Antworten zum Antippen pro Bild, eine davon richtig (SPEC 6.7). */
   lobbyOptionen: 4,
   /** Lobby: So lange hat jeder Zeit für seinen einen Tipp (SPEC 6.7). */
-  lobbyMs: 10_000,
+  lobbyMs: 15_000, // Mehr Zeit nach der Testrunde (vorher 10_000)
   /** Lobby: jede richtige Antwort (SPEC 6.7; DECISIONS.md „Chip-Balance“: 20 statt 50). */
   lobbyRichtig: 20,
   /** Lobby: Tempobonus höchstens, linear nach der Zeit, die noch übrig war (20 statt 50). */
@@ -342,9 +340,9 @@ export const TOP_ZEHN = {
   proRang: [30, 30, 30, 60, 60, 60, 90, 90, 120, 120] as readonly number[],
   // Keine Obergrenze pro Spieler mehr (DECISIONS.md „Keine versteckten Obergrenzen mehr“).
   /** Zeit zum Eintippen (SPEC 6.4: 15 s; DECISIONS.md „Timer: genug Zeit und Eingetipptes zählt“: 20 s). */
-  nennenMs: 20_000,
+  nennenMs: 30_000, // Mehr Zeit nach der Testrunde (vorher 20_000)
   /** Zeit für „Zählt das?“ bei einer unsicheren Eingabe. */
-  pruefenMs: 20_000,
+  pruefenMs: 30_000, // Mehr Zeit nach der Testrunde (vorher 20_000)
 } as const;
 
 /** Exot (SPEC 6.5, DECISIONS.md „Exot: Ablauf und Sonderfälle“). */
@@ -363,9 +361,9 @@ export const EXOT = {
   aufgaben: 3,
   aufgabenViele: 2,
   /** Zeit zum geheimen Aufschreiben (SPEC 4.8: 20 s; DECISIONS.md „Timer: genug Zeit und Eingetipptes zählt“: 30 s). */
-  schreibenMs: 30_000,
+  schreibenMs: 45_000, // Mehr Zeit nach der Testrunde (vorher 30_000)
   /** Zeit für „Zählt das?“ bei einer Antwort, die nicht in der Liste steht. */
-  pruefenMs: 20_000,
+  pruefenMs: 30_000, // Mehr Zeit nach der Testrunde (vorher 20_000)
 } as const;
 
 /** Erfundene Wahrheit (SPEC 6.8, DECISIONS.md „Erfundene Wahrheit: Fachbegriff, eine Erfindung, ein Köder“). */
@@ -397,7 +395,7 @@ export const EINER_MEINUNG = {
   fragen: 3,
   fragenViele: 2,
   /** Zeit zum Schreiben (SPEC 4.8: 20 s; DECISIONS.md „Timer: genug Zeit und Eingetipptes zählt“: 30 s). */
-  schreibenMs: 30_000,
+  schreibenMs: 45_000, // Mehr Zeit nach der Testrunde (vorher 30_000)
   /** Zeit zum Zusammenlegen (SPEC 6.13: 15 s; DECISIONS.md „Timer: genug Zeit und Eingetipptes zählt“: 30 s). */
   zusammenlegenMs: 30_000,
   /** Längste Antwort. */
@@ -408,12 +406,12 @@ export const EINER_MEINUNG = {
 export const FUENF_HINWEISE = {
   /** Chips für eine richtige Lösung nach Hinweis 1 bis 5. */
   proHinweis: [100, 80, 60, 40, 20],
-  /** Falsch geraten. */
-  falsch: -20,
+  /** Falsch geraten kostet nichts (DECISIONS.md „Fünf Hinweise ohne Abzug“). */
+  falsch: 0,
   /** Rätsel pro Auftritt. */
   raetsel: 2,
   /** Zeit pro Hinweis. */
-  hinweisMs: 10_000,
+  hinweisMs: 15_000, // Mehr Zeit nach der Testrunde (vorher 10_000)
   /** Am einen Handy: Zeit zum Eintippen nach „Stopp“. */
   eingabeMs: 30_000,
   /** Längste Eingabe. */
@@ -439,7 +437,7 @@ export const ICH_TRAU = {
   /** Zeit zum Liefern (Lars 21.12.: erst 60, dann 90 Sekunden; 22.12. wieder 60). */
   liefernMs: 60_000,
   /** „Zählt das?“ pro Antwort. */
-  pruefenMs: 20_000,
+  pruefenMs: 30_000, // Mehr Zeit nach der Testrunde (vorher 20_000)
   maxZeichen: 40,
 } as const;
 

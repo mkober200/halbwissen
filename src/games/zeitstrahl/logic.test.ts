@@ -83,7 +83,7 @@ describe('Zeitstrahl (SPEC 6.2, DECISIONS.md)', () => {
     expect(zeitstrahl.schritt(z)).toMatchObject({
       name: 'legen-0',
       offen: ['s1'],
-      timerMs: 20_000,
+      timerMs: 30_000,
     });
     const oeffentlich = zeitstrahl.oeffentlich(z) as { aktuell: Record<string, object> };
     const e = aktuellesEreignis(z, 's1')!;

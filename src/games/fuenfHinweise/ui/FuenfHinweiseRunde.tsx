@@ -39,7 +39,7 @@ type Props = RundenProps<FuenfHinweiseZustand, FuenfHinweiseAktion>;
 /**
  * Fünf Hinweise (DECISIONS.md „Fünf Hinweise: Ablauf und Sonderfälle“): Alle 10 Sekunden kommt
  * ein Hinweis dazu. Wer es weiß, tippt auf seinen Namen, bekommt das Handy verdeckt und tippt
- * die Lösung ein. Je früher richtig, desto mehr Chips; falsch kostet 20.
+ * die Lösung ein. Je früher richtig, desto mehr Chips; falsch kostet nichts.
  */
 export function FuenfHinweiseRunde(props: Props) {
   const { zustand: z, spieler, pausiert, senden } = props;
@@ -179,7 +179,7 @@ function Raten(props: Props) {
     <Block eng>
       <Hinweise zustand={z} rechts={uhr} />
       <Schrift art="klein" gedaempft mittig testID="fh-jetzt">
-        {t('fuenfHinweise.jetzt', { chips: offen.jetzt, falsch: -FUENF_HINWEISE.falsch })}
+        {t('fuenfHinweise.jetzt', { chips: offen.jetzt })}
       </Schrift>
       {lobby ? (
         ich && !(ich in offen.geraten) ? (
@@ -283,7 +283,7 @@ function Eingabe(props: Props & { wer: SpielerId }) {
     <Block eng>
       <Hinweise zustand={z} />
       <Schrift art="klein" gedaempft mittig>
-        {t('fuenfHinweise.jetzt', { chips: offen.jetzt, falsch: -FUENF_HINWEISE.falsch })}
+        {t('fuenfHinweise.jetzt', { chips: offen.jetzt })}
       </Schrift>
       <Feld
         onRaten={(text) => senden({ typ: 'raten', spieler: wer, text })}

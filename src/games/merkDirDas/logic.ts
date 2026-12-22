@@ -1,11 +1,11 @@
 /**
- * Merk dir das (SPEC 6.21, DECISIONS.md „Merk dir das: Ablauf und Sonderfälle“ und „Merk dir das
- * und Buchstabensalat: 3 Aufgaben, Gesamtzeit“): Erst wettet jeder geheim, wer am schnellsten ist.
- * Dann spielt jeder 3 Aufgaben hintereinander: 16 Symbole 8 Sekunden ansehen, danach ändert sich
- * das Bild: Eines fehlt (die Variante „Neu“, ein Symbol ausgetauscht, wird seit 22.12.2026 nicht mehr gelost). Unten
- * stehen immer 4 Möglichkeiten, eine davon ist die Lösung. Ein falscher Tipp kostet 5 s Strafe, man tippt
- * weiter; beim 2. ist die Aufgabe verloren. Verloren oder zu
- * spät zählt genau 15 s. Chips nach Platz (Gesamtzeit), wer eine Aufgabe nicht
+ * Was fehlt? (früher „Merk dir das“; SPEC 6.21, DECISIONS.md „Merk dir das: Ablauf und
+ * Sonderfälle“, „Merk dir das und Buchstabensalat: 3 Aufgaben, Gesamtzeit“ und „Was fehlt? statt
+ * Merk dir das“): Erst wettet jeder geheim, wer am schnellsten ist. Dann spielt jeder 3 Aufgaben
+ * hintereinander: Oben stehen alle Symbole, unten dieselben ohne eines. Nichts muss man sich
+ * merken; man tippt oben das an, das unten fehlt (die alte Variante „Neu“ wird nicht mehr gelost).
+ * Ein falscher Tipp kostet 5 s Strafe, man tippt weiter; beim 2. ist die Aufgabe verloren.
+ * Verloren oder zu spät zählt genau 30 s. Chips nach Platz (Gesamtzeit), wer eine Aufgabe nicht
  * geschafft hat, kommt hinter alle anderen und bekommt nichts (`werteZeitrennen`).
  *
  * Ein Handy: reihum, jeder hat eigene Symbole, aber pro Aufgabe dieselbe Variante. Lobby: alle
@@ -120,16 +120,17 @@ export function neueAufgabe(variante: Variante, zufall: Zufall, n: number): Aufg
       loesung: neu,
     };
   }
+  // „Was fehlt?“: Oben stehen alle Symbole, jedes ist antippbar; unten dieselben ohne eines.
   return {
     variante,
     vorher,
     nachher: zufall.mischen(bleiben),
-    optionen: zufall.mischen([weg, ...ablenkung]),
+    optionen: vorher,
     loesung: weg,
   };
 }
 
-/** Was man in dieser Aufgabe antippen kann: immer die 4 Möglichkeiten unten. */
+/** Was man in dieser Aufgabe antippen kann: bei „Fehlt“ alle Symbole oben, bei „Neu“ die 4 unten. */
 export function waehlbar(aufgabe: Aufgabe): string[] {
   return aufgabe.optionen;
 }
@@ -398,7 +399,7 @@ export const merkDirDas: Minispiel<MerkDirDasZustand, MerkDirDasAktion> = {
     // einem Handy gar nichts kommt.
     return {
       name: `aufgabe-${aufgabenNummer(z, spieler)}`,
-      timerMs: LOBBY_BEREIT_MS + MERK_DIR_DAS.ansehenMs + MERK_DIR_DAS.antwortMs + LOBBY_PUFFER_MS,
+      timerMs: LOBBY_BEREIT_MS + MERK_DIR_DAS.antwortMs + LOBBY_PUFFER_MS,
       festeZeit: true,
     };
   },

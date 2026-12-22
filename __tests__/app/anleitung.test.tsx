@@ -10,7 +10,7 @@ describe('Anleitung', () => {
   it('erklärt Prinzip, Säulen, Ablauf, Chips, Joker, Finale und Siegerehrung', async () => {
     await render(<Anleitung />);
     for (const titel of [
-      "Worum geht's?",
+      "Worum geht es?",
       '26 Minispiele in vier Säulen',
       'So spielt ihr',
       'Ablauf einer Partie',
@@ -39,7 +39,7 @@ describe('Anleitung', () => {
     // Merk dir das und Buchstabensalat haben seit „Chip-Balance“ denselben Siegerbonus wie Innere Uhr.
     expect(screen.queryByTestId('anleitung-plaetze-100')).toBeNull();
     expect(screen.getByTestId('anleitung-plaetze-150')).toHaveTextContent(
-      /Merk dir das, Buchstabensalat.*1\. \+150, 2\. \+75$/,
+      /Was fehlt\?, Buchstabensalat.*1\. \+150, 2\. \+75$/,
     );
     await fireEvent.press(screen.getByLabelText('8–12'));
     expect(screen.getByTestId('anleitung-plaetze-150')).toHaveTextContent(

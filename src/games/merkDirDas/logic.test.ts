@@ -88,23 +88,23 @@ describe('Merk dir das (SPEC 6.21, DECISIONS.md)', () => {
     }
   });
 
-  it('„Fehlt“: 15 Symbole, 4 Möglichkeiten, genau eine fehlt wirklich', () => {
+  it('„Was fehlt?“: oben 16 Symbole zum Antippen, unten 15, genau eines fehlt', () => {
     const zufall = new Zufall(6);
     for (let i = 0; i < 200; i += 1) {
       const a = neueAufgabe('fehlt', zufall, 16);
       expect(a.vorher).toHaveLength(16);
       expect(a.nachher).toHaveLength(15);
       expect(a.vorher.filter((id) => !a.nachher.includes(id))).toEqual([a.loesung]);
-      expect(a.optionen).toHaveLength(4);
-      expect(a.optionen.filter((id) => !a.nachher.includes(id))).toEqual([a.loesung]);
+      // Antippen kann man jedes Symbol der oberen Gruppe (DECISIONS.md „Was fehlt? statt Merk dir das“).
+      expect(waehlbar(a)).toEqual(a.vorher);
     }
   });
 
-  it('jede Aufgabe hat 4 Symbole mehr: 16, 20, 24', () => {
+  it('jede Aufgabe hat mehr Symbole: 12, 16, 20 (Mittel)', () => {
     const z = mitWetten();
     for (const aufgaben of Object.values(z.aufgaben)) {
-      expect(aufgaben.map((a) => a.vorher.length)).toEqual([16, 20, 24]);
-      for (const a of aufgaben) expect(a.optionen).toHaveLength(4);
+      expect(aufgaben.map((a) => a.vorher.length)).toEqual([12, 16, 20]);
+      for (const a of aufgaben) expect(a.nachher).toHaveLength(a.vorher.length - 1);
     }
   });
 
@@ -175,23 +175,23 @@ describe('Merk dir das (SPEC 6.21, DECISIONS.md)', () => {
     z = tu(z, falsch(z, 's1'));
     expect(z.antworten.s1![1]).toMatchObject({ richtig: false, fehler: 2 });
     expect(aufgabenNummer(z, 's1')).toBe(2);
-    // Ein Fehler, dann Zeit abgelaufen: genau 15 s.
+    // Ein Fehler, dann Zeit abgelaufen: genau 30 s.
     z = tu(z, falsch(z, 's1'));
     z = tu(z, { typ: 'zeitAbgelaufen', spieler: 's1' });
-    expect(z.antworten.s1![2]).toEqual({ wahl: null, zeitMs: 15000, richtig: false, fehler: 1 });
-    // 4 + 5 | 15 | 15
-    expect(gesamtzeit(z.antworten.s1!)).toBe(39000);
+    expect(z.antworten.s1![2]).toEqual({ wahl: null, zeitMs: 30000, richtig: false, fehler: 1 });
+    // 4 + 5 | 30 | 30
+    expect(gesamtzeit(z.antworten.s1!)).toBe(69000);
   });
 
-  it('zählt die Gesamtzeit: richtig + 5 s pro Fehler, verloren oder zu spät genau 15 s; ganz ohne Treffer keine Zeit', () => {
+  it('zählt die Gesamtzeit: richtig + 5 s pro Fehler, verloren oder zu spät genau 30 s; ganz ohne Treffer keine Zeit', () => {
     expect(
       gesamtzeit([
         { wahl: 'a', zeitMs: 2000, richtig: true, fehler: 0 },
         { wahl: 'b', zeitMs: 3000, richtig: false, fehler: 2 },
         { wahl: 'c', zeitMs: 6000, richtig: true, fehler: 1 },
       ]),
-    ).toBe(28000);
-    const weg = { wahl: null, zeitMs: 15000, richtig: false, fehler: 0 };
+    ).toBe(43000);
+    const weg = { wahl: null, zeitMs: 30000, richtig: false, fehler: 0 };
     expect(gesamtzeit([weg, weg, weg])).toBe(null);
   });
 
@@ -288,11 +288,11 @@ describe('Merk dir das (SPEC 6.21, DECISIONS.md)', () => {
       { typ: 'wette', spieler: 's2', auf: 's1', einsatz: 50 },
       ohneWette('s3'),
     ]).zustand;
-    z = dreiAufgaben(z, 's1', [1000, 1000, null]); // 17 s, eine verpasst
-    z = dreiAufgaben(z, 's2', [8000, 8000, 8000]); // 24 s
-    z = dreiAufgaben(z, 's3', [9000, 9000, 9000]); // 27 s
+    z = dreiAufgaben(z, 's1', [1000, 1000, null]); // 32 s, eine verpasst
+    z = dreiAufgaben(z, 's2', [12000, 12000, 12000]); // 36 s
+    z = dreiAufgaben(z, 's3', [13000, 13000, 13000]); // 39 s
     expect(z.ergebnis).toMatchObject({
-      zeiten: { s1: 17000, s2: 24000, s3: 27000 },
+      zeiten: { s1: 32000, s2: 36000, s3: 39000 },
       erste: ['s2'],
       platz: { s2: 1, s3: 2, s1: 3 },
       chips: { s1: 90, s2: 100, s3: 75 },
@@ -306,15 +306,15 @@ describe('Merk dir das (SPEC 6.21, DECISIONS.md)', () => {
     expect(z.ergebnis!.chips).toEqual({});
   });
 
-  it('lehnt Symbole ab, die nicht unter den 4 Möglichkeiten stehen, und ungültige Zeiten', () => {
+  it('lehnt Symbole ab, die oben nicht stehen, und ungültige Zeiten', () => {
     const z = start();
     expect(
       merkDirDas.reduce(z, { typ: 'antwort', spieler: 's1', wahl: 'md-999', zeitMs: 10 }, k).ok,
     ).toBe(false);
     const a = aktuelleAufgabe(z, 's1')!;
-    const nurOben = a.nachher.find((id) => !a.optionen.includes(id))!;
+    const fremd = SYMBOLE.find((s) => !a.vorher.includes(s.id))!.id;
     expect(
-      merkDirDas.reduce(z, { typ: 'antwort', spieler: 's1', wahl: nurOben, zeitMs: 10 }, k).ok,
+      merkDirDas.reduce(z, { typ: 'antwort', spieler: 's1', wahl: fremd, zeitMs: 10 }, k).ok,
     ).toBe(false);
     expect(merkDirDas.reduce(z, { ...richtig(z, 's1', 10), zeitMs: -1 } as Aktion, k).ok).toBe(
       false,
@@ -369,7 +369,7 @@ describe('Merk dir das (SPEC 6.21, DECISIONS.md)', () => {
     const sechs = spielerListe(6);
     const z = merkDirDas.start({ spieler: sechs, modus: 'einHandy' }, [], new Zufall(1));
     expect(anzahlAufgaben(z)).toBe(2);
-    expect(z.aufgaben['s1']!.map((a) => a.vorher.length)).toEqual([16, 20]);
+    expect(z.aufgaben['s1']!.map((a) => a.vorher.length)).toEqual([12, 16]);
     const fuenf = merkDirDas.start(
       { spieler: spielerListe(5), modus: 'einHandy' },
       [],
@@ -382,7 +382,7 @@ describe('Merk dir das (SPEC 6.21, DECISIONS.md)', () => {
 });
 
 describe('Merk dir das: Schwierigkeit (DECISIONS.md „Schwierigkeit: Spielstart, 18+-Schalter und Skill-Spiele“)', () => {
-  it('zeigt bei Leicht 4 Symbole weniger und bei Schwer 4 mehr als bei Mittel', () => {
+  it('zeigt bei Leicht weniger und bei Schwer mehr Symbole als bei Mittel', () => {
     const anzahl = (schwierigkeit?: 1 | 2 | 3) => {
       const z = merkDirDas.start(
         { spieler, modus: 'einHandy', ...(schwierigkeit ? { schwierigkeit } : {}) },
@@ -391,9 +391,9 @@ describe('Merk dir das: Schwierigkeit (DECISIONS.md „Schwierigkeit: Spielstart
       );
       return z.aufgaben[spieler[0]!.id]!.map((a) => a.vorher.length);
     };
-    expect(anzahl(1)).toEqual([12, 16, 20]);
-    expect(anzahl(2)).toEqual([16, 20, 24]);
-    expect(anzahl(3)).toEqual([20, 24, 28]);
-    expect(anzahl()).toEqual([16, 20, 24]);
+    expect(anzahl(1)).toEqual([9, 12, 15]);
+    expect(anzahl(2)).toEqual([12, 16, 20]);
+    expect(anzahl(3)).toEqual([16, 20, 24]);
+    expect(anzahl()).toEqual([12, 16, 20]);
   });
 });

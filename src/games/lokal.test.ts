@@ -258,6 +258,13 @@ function eingeweiht(id: SpielId, z: PartieZustand, spieler: SpielerId): boolean 
   if (id === 'erfundeneWahrheit') {
     return zustand.schritt === 'erfinden' && zustand.erfinder?.[zustand.index ?? 0] === spieler;
   }
+  // Fünf Hinweise in der Lobby: Wer geraten hat, bekommt die Lösung (DECISIONS.md „Fünf Hinweise
+  // ohne Abzug“).
+  if (id === 'fuenfHinweise') {
+    return (
+      spieler in ((z.runde!.zustand as { versuche?: Record<SpielerId, unknown> }).versuche ?? {})
+    );
+  }
   return false;
 }
 

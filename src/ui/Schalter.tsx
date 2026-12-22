@@ -22,11 +22,13 @@ const SPUR_BREITE = 58;
 const SPUR_HOEHE = 34;
 const KNAUF = 24;
 const RAND = 2.5;
+/** Der Schalter ist nur 34 pt hoch: So groß ist die Fläche, die einen Tipp annimmt (mind. 48 pt). */
+const TREFFER_RAND = { top: 10, bottom: 10, left: 12, right: 12 } as const;
 /** So weit wandert der Knauf von „aus“ nach „an“. */
 const WEG = SPUR_BREITE - KNAUF - 2 * RAND - 2 * 2.5;
 
 /**
- * Zeile mit An/Aus-Schalter. Die ganze Zeile ist antippbar. Der Schalter ist selbst gezeichnet,
+ * Zeile mit An/Aus-Schalter. Nur der Schalter selbst ist antippbar, nicht die Zeile. Der Schalter ist selbst gezeichnet,
  * damit er auf iOS und Android gleich aussieht und zum Tintenrand der Knöpfe passt: an = rot mit
  * Haken im Knauf, aus = blass. An und Aus erkennt man an der Stellung, nicht nur an der Farbe.
  */
@@ -45,15 +47,7 @@ export function Schalter({ titel, beschreibung, wert, onAendern, testID }: Props
   const knauf = useAnimatedStyle(() => ({ transform: [{ translateX: stellung.value * WEG }] }));
 
   return (
-    <Taste
-      accessibilityRole="switch"
-      accessibilityState={{ checked: wert }}
-      accessibilityLabel={titel}
-      accessibilityHint={beschreibung}
-      onPress={() => onAendern(!wert)}
-      testID={testID}
-      style={styles.zeile}
-    >
+    <View style={styles.zeile} testID={testID ? `${testID}-zeile` : undefined}>
       <View style={styles.texte}>
         <Schrift art="textFett">{titel}</Schrift>
         {beschreibung ? (
@@ -71,7 +65,15 @@ export function Schalter({ titel, beschreibung, wert, onAendern, testID }: Props
       >
         {wert ? t('allgemein.an') : t('allgemein.aus')}
       </Schrift>
-      <View
+      {/* Nur der Schalter selbst schaltet, nicht die ganze Zeile (DECISIONS.md „Auswahl nur mit echtem Tipp“). */}
+      <Taste
+        accessibilityRole="switch"
+        accessibilityState={{ checked: wert }}
+        accessibilityLabel={titel}
+        accessibilityHint={beschreibung}
+        onPress={() => onAendern(!wert)}
+        hitSlop={TREFFER_RAND}
+        testID={testID}
         style={[
           styles.spur,
           {
@@ -90,8 +92,8 @@ export function Schalter({ titel, beschreibung, wert, onAendern, testID }: Props
           {/* Fett, weil der normale Strich in 12 pt zu dünn wäre. */}
           {wert ? <Haken size={12} color={farben.akzent} weight="bold" /> : null}
         </Animated.View>
-      </View>
-    </Taste>
+      </Taste>
+    </View>
   );
 }
 

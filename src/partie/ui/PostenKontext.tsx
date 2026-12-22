@@ -13,6 +13,8 @@ export type PostenWissen = {
   posten: PostenListe;
   /** Namen aller Spieler, für „Wette auf Mia“. */
   namen: Readonly<Record<SpielerId, string>>;
+  /** Erste Auflösung der Partie: Ein Satz erklärt das „!“ (DECISIONS.md „Info-Knopf neben dem Ergebnis“). */
+  erklaeren?: boolean;
 };
 
 export const PostenKontext = createContext<PostenWissen | null>(null);
@@ -26,12 +28,15 @@ export function MitPosten({
   spiel,
   zustand,
   spieler,
+  erklaeren = false,
   children,
 }: {
   /** null = gerade keine Runde. */
   spiel: RundenId | null;
   zustand: unknown;
   spieler: readonly { id: SpielerId; name: string }[];
+  /** Erste Runde der Partie: In der Auflösung erklärt ein Satz das „!“. */
+  erklaeren?: boolean;
   children: ReactNode;
 }) {
   const wissen = useMemo((): PostenWissen | null => {
@@ -44,7 +49,11 @@ export function MitPosten({
       posten = null;
     }
     if (!posten) return null;
-    return { posten, namen: Object.fromEntries(spieler.map((s) => [s.id, s.name])) };
-  }, [spiel, zustand, spieler]);
+    return {
+      posten,
+      namen: Object.fromEntries(spieler.map((s) => [s.id, s.name])),
+      erklaeren,
+    };
+  }, [spiel, zustand, spieler, erklaeren]);
   return <PostenKontext.Provider value={wissen}>{children}</PostenKontext.Provider>;
 }

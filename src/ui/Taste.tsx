@@ -10,10 +10,21 @@ type Props = PressableProps & {
    * die man seitlich wischt.
    */
   sofort?: boolean;
+  /**
+   * Eine Auswahl (z. B. eine Antwort): erst beim Loslassen und nur, wenn der Finger auf der Fläche
+   * geblieben ist. Für Rollen `radio`, `switch` und `checkbox` gilt das von selbst.
+   */
+  auswahl?: boolean;
 };
 
 /** So weit darf der Finger abrutschen, ohne dass der Tipp verfällt (rundum, in pt). */
 const ABRUTSCHEN = { top: 48, left: 48, right: 48, bottom: 48 } as const;
+/**
+ * Bei einer Auswahl (Antwort, Spieler, Schalter) zählt nur ein echter Tipp: Wer mit dem Finger
+ * darüber wischt oder ihn wegzieht, wählt nichts aus (DECISIONS.md „Auswahl nur mit echtem Tipp“).
+ */
+const ABRUTSCHEN_AUSWAHL = { top: 8, left: 8, right: 8, bottom: 8 } as const;
+const AUSWAHL_ROLLEN: ReadonlySet<string> = new Set(['radio', 'switch', 'checkbox']);
 
 /**
  * Tippfläche, die sofort reagiert (DECISIONS.md „Knöpfe reagieren sofort“): Sie löst schon beim
@@ -24,10 +35,14 @@ const ABRUTSCHEN = { top: 48, left: 48, right: 48, bottom: 48 } as const;
  * sonst würde jedes Wischen über einen Knopf ihn drücken. Dafür darf der Finger dort weiter
  * abrutschen als üblich.
  *
+ * Auswahlen (Rolle `radio`, `switch`, `checkbox`) lösen immer erst beim Loslassen aus, und nur,
+ * wenn der Finger auf der Fläche geblieben ist. So wählt ein Wischen nichts versehentlich aus.
+ *
  * Screenreader lösen ohne Berührung aus; das kommt weiter über `onPress` an.
  */
 export function Taste({
   sofort = true,
+  auswahl: auswahlGewollt,
   onPress,
   onPressIn,
   onPressOut,
@@ -39,7 +54,8 @@ export function Taste({
   // Dieser Fingerdruck hat schon beim Berühren ausgelöst: Das Loslassen zählt nicht noch einmal.
   const ausgeloest = useRef(false);
   const zeit = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const direkt = sofort && !scrollt && onPress != null && onLongPress == null;
+  const auswahl = auswahlGewollt ?? AUSWAHL_ROLLEN.has(rest.accessibilityRole ?? '');
+  const direkt = sofort && !auswahl && !scrollt && onPress != null && onLongPress == null;
 
   useEffect(
     () => () => {
@@ -52,7 +68,7 @@ export function Taste({
     <Pressable
       {...rest}
       {...SOFORT_DRUECKEN}
-      pressRetentionOffset={pressRetentionOffset ?? ABRUTSCHEN}
+      pressRetentionOffset={pressRetentionOffset ?? (auswahl ? ABRUTSCHEN_AUSWAHL : ABRUTSCHEN)}
       onLongPress={onLongPress}
       onPressIn={(e: GestureResponderEvent) => {
         onPressIn?.(e);

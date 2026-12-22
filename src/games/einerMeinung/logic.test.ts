@@ -145,7 +145,7 @@ describe('Einer Meinung (SPEC 6.13)', () => {
 
   it('läuft ab: geheim schreiben, zusammenlegen, auflösen mit Chips, nächste Frage', () => {
     let z = neu();
-    expect(einerMeinung.schritt(z)).toMatchObject({ offen: ids, geheim: true, timerMs: 30_000 });
+    expect(einerMeinung.schritt(z)).toMatchObject({ offen: ids, geheim: true, timerMs: 45_000 });
     // Fremde Eingaben bleiben geheim, solange noch jemand schreibt.
     z = tu(z, { typ: 'schreiben', spieler: 's1', text: 'Kippen' }).zustand;
     expect(ansicht(z).karten).toEqual([]);

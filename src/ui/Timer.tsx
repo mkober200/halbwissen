@@ -29,6 +29,12 @@ type Props = {
   bis?: { endet: number | null; restMs: number };
   /** Ohne Vibration, z. B. die Uhr der anderen beim Warten: Man muss selbst nichts mehr tun. */
   leise?: boolean;
+  /**
+   * Bei 0 kommen Klang und Schriftzug „Zeit um!“. Nur, wo man damit etwas verpasst hat (keine
+   * Eingabe rechtzeitig), nicht wo die Zeit einfach einen Abschnitt beendet und nicht, wo das
+   * Spiel selbst „Zeit um“ mit der Lösung zeigt (DECISIONS.md „Zeit um nur, wenn man etwas verpasst“).
+   */
+  zeitUm?: boolean;
   /** false hält den Timer an (z. B. Pause, „?“-Knopf im Ein-Handy-Modus, SPEC 10.2). */
   laeuft: boolean;
   onAbgelaufen?: () => void;
@@ -58,8 +64,9 @@ const AnimatedCircle = Animated.createAnimatedComponent(Circle);
  * ruckelnder Darstellung nicht abdriftet. In den letzten 5 Sekunden wird er rot und das
  * Handy vibriert jede Sekunde einmal kurz (bei 5, 4, 3, 2 und 1), am Ende noch einmal
  * (SPEC 4.8, 16.5, DECISIONS.md „Timer: in den letzten 5 Sekunden vibriert es jede Sekunde“).
- * Dazu je Sekunde ein Holzklopfer, der steigt. Bei 0 kommt der Klang „Zeit um“ und der Schriftzug „Zeit um!“ (DECISIONS.md „Neue Klänge“);
- * mit `leise` nicht.
+ * Dazu je Sekunde ein Holzklopfer, der steigt. Mit `zeitUm` kommt bei 0 der Klang „Zeit um“ und
+ * der Schriftzug „Zeit um!“ (DECISIONS.md „Neue Klänge“ und „Zeit um nur, wenn man etwas
+ * verpasst“); mit `leise` nicht.
  */
 export function Timer({ dauerMs: grundMs, festeZeit = false, ...rest }: Props) {
   const tempo = useTempo();
@@ -71,6 +78,7 @@ function TimerRing({
   dauerMs,
   bis,
   leise = false,
+  zeitUm = false,
   laeuft,
   onAbgelaufen,
   groesse = 96,
@@ -123,7 +131,7 @@ function TimerRing({
         fertig.current = true;
         clearInterval(takt);
         haptik('warnung');
-        if (!leise) {
+        if (!leise && zeitUm) {
           // Zeit um: Klang und großer Schriftzug über dem Bildschirm (Wunsch des Nutzers 22.12.).
           klang('zeitUm');
           zeigeZeitUm();
@@ -136,7 +144,7 @@ function TimerRing({
       clearInterval(takt);
       rest.current = Math.max(0, ende - Date.now());
     };
-  }, [laeuft, dauerMs, anteil, haptik, klang, leise]);
+  }, [laeuft, dauerMs, anteil, haptik, klang, leise, zeitUm]);
 
   const sekunden = Math.ceil(restMs / 1000);
   const warnung = restMs <= WARNZEIT_MS;

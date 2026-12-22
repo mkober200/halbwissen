@@ -108,6 +108,8 @@ type ReihumProps = {
    * Kopf verdeckt. Dann steht oben keine zweite.
    */
   uhrImInhalt?: boolean;
+  /** Das Spiel zeigt bei Zeitende selbst „Zeit um“ mit der Lösung: kein großer Schriftzug darüber. */
+  ohneZeitUm?: boolean;
   children: ReactNode;
 };
 
@@ -125,6 +127,7 @@ export function Reihum({
   halbierbar = false,
   festeZeit = false,
   uhrImInhalt = false,
+  ohneZeitUm = false,
   children,
 }: ReihumProps) {
   const { t } = useTranslation();
@@ -171,6 +174,7 @@ export function Reihum({
                   dauerMs={lobby.frist.dauerMs}
                   bis={lobby.frist}
                   festeZeit
+                  zeitUm={!ohneZeitUm}
                   laeuft={lobby.frist.endet !== null}
                   groesse={kurz ? 48 : 56}
                   gefuellt
@@ -182,6 +186,7 @@ export function Reihum({
                 key={timerSchluessel}
                 dauerMs={dauerMs}
                 festeZeit={festeZeit}
+                zeitUm={!ohneZeitUm}
                 laeuft={!pausiert}
                 onAbgelaufen={zeitAbgelaufen}
                 groesse={kurz ? 48 : 56}
@@ -566,9 +571,17 @@ export function WeiterKnopf({ onPress, titel }: { onPress: () => void; titel?: s
   const { t } = useTranslation();
   // Lobby: Weiter tippt nur der Host; alle anderen sehen, auf wen sie warten.
   const wartenAuf = useWartenAuf();
+  // In der ersten Auflösung der Partie erklärt ein Satz, wofür das „!“ neben den Chips ist.
+  const posten = usePosten();
+  const erklaerung = posten?.erklaeren ? (
+    <Schrift art="klein" gedaempft mittig testID="chip-info-erklaerung">
+      {t('partie.chipInfo.erklaerung')}
+    </Schrift>
+  ) : null;
   if (wartenAuf !== null) {
     return (
       <View style={styles.weiter} testID="partie-wartet">
+        {erklaerung}
         <Schrift gedaempft mittig>
           {t('lobby.hostMachtWeiter', { name: wartenAuf })}
         </Schrift>
@@ -577,6 +590,7 @@ export function WeiterKnopf({ onPress, titel }: { onPress: () => void; titel?: s
   }
   return (
     <View style={styles.weiter}>
+      {erklaerung}
       <Knopf titel={titel ?? t('partie.weiter')} onPress={onPress} testID="partie-weiter" />
     </View>
   );
@@ -786,7 +800,7 @@ const styles = StyleSheet.create({
   einsatzKopf: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', gap: abstand.s },
   flex: { flex: 1 },
   spannung: { flexGrow: 1, minHeight: 240, alignItems: 'center', justifyContent: 'center' },
-  weiter: { marginTop: abstand.s },
+  weiter: { marginTop: abstand.s, gap: abstand.xs },
   ergebnis: { alignItems: 'center', gap: 2, paddingTop: abstand.xs },
   zeilen: { gap: 6 },
   zeilenFlach: { gap: 3 },

@@ -265,7 +265,7 @@ describe('Ein Handy: Schwierigkeit und 18+ beim Spielstart', () => {
     expect(screen.getByTestId('alter-schwer')).toHaveTextContent(
       'SchwerAnspruchsvolle Fragen, die ein gutes Allgemeinwissen voraussetzen.',
     );
-    expect(screen.getByTestId('alter-ab18')).toHaveTextContent(/Spicy Fragen/);
+    expect(screen.getByTestId('alter-ab18-zeile')).toHaveTextContent(/Spicy Fragen/);
   });
 
   it('wählt 18+ erst nach Bestätigung und startet die Partie damit', async () => {

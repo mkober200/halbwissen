@@ -877,7 +877,12 @@ function Inhalt({
             return <Schrift testID="lobby-spiel-fehlt">{t('lobby.spielFehlt')}</Schrift>;
           }
           return (
-            <MitPosten spiel={runde.id} zustand={runde.anzeige} spieler={partie.spieler}>
+            <MitPosten
+              spiel={runde.id}
+              zustand={runde.anzeige}
+              spieler={partie.spieler}
+              erklaeren={partie.rundeIndex === 0}
+            >
               <LobbySpiel
                 // Ein neuer Auftritt beginnt frisch, auch wenn dasselbe Spiel noch einmal kommt.
                 key={`${partie.rundeIndex}-${runde.id}`}

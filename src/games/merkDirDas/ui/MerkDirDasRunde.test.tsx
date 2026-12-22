@@ -59,6 +59,7 @@ describe('Merk dir das: Auflösung, wenn der Schnellste eine Aufgabe verpasst ha
     await act(() => jest.advanceTimersByTime(5_000));
     const name = (id: string) => leute.find((s) => s.id === id)!.name;
     expect(screen.getByText(`Am schnellsten: ${name('s2')}`)).toBeTruthy();
-    expect(screen.getByText(/Platz 3 · .*nicht alles geschafft, keine Chips/)).toBeTruthy();
+    // In der Zeile steht nur der Platz; „nicht alles geschafft, keine Chips“ steht hinter dem „!“.
+    expect(screen.getByText('Platz 3')).toBeTruthy();
   });
 });

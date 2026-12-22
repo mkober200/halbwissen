@@ -39,22 +39,24 @@ describe('Neue Klänge (DECISIONS.md „Neue Klänge“)', () => {
     jest.useRealTimers();
   });
 
-  it('zeigt „Zeit um!“ mit Klang, wenn der Timer abläuft; die Uhr der anderen bleibt still', async () => {
+  it('zeigt „Zeit um!“ mit Klang nur, wo man etwas verpasst; sonst und bei den anderen bleibt es still', async () => {
     jest.useFakeTimers();
-    const leise = await render(
-      <>
-        <Timer dauerMs={2_000} laeuft leise />
-        <ZeitUmEinblendung />
-      </>,
-    );
-    await act(() => jest.advanceTimersByTime(2_500));
-    expect(screen.queryByTestId('zeit-um')).toBeNull();
-    expect(gespielt('zeitUm')).toBe(0);
-    await leise.unmount();
+    for (const props of [{ leise: true, zeitUm: true }, {}]) {
+      const still = await render(
+        <>
+          <Timer dauerMs={2_000} laeuft {...props} />
+          <ZeitUmEinblendung />
+        </>,
+      );
+      await act(() => jest.advanceTimersByTime(2_500));
+      expect(screen.queryByTestId('zeit-um')).toBeNull();
+      expect(gespielt('zeitUm')).toBe(0);
+      await still.unmount();
+    }
 
     await render(
       <>
-        <Timer dauerMs={2_000} laeuft />
+        <Timer dauerMs={2_000} laeuft zeitUm />
         <ZeitUmEinblendung />
       </>,
     );

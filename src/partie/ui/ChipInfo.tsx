@@ -71,7 +71,7 @@ export function sichtbarePosten(
 }
 
 /**
- * Das kleine Ausrufezeichen an der Figur: zeigt, dass ein Tipp auf die Zeile mehr verrät.
+ * Das kleine Ausrufezeichen neben dem Ergebnis: zeigt, dass ein Tipp auf die Zeile mehr verrät.
  * Kräftig gefüllt (Tinte im hellen, Papier im dunklen Design), damit man es auch klein sieht.
  */
 export function ChipInfoMarke({
@@ -84,7 +84,7 @@ export function ChipInfoMarke({
 }) {
   const { farben } = useTheme();
   const Zeichen = symbol.ausrufezeichen;
-  const mass = gross ? 18 : 16;
+  const mass = gross ? 22 : 18;
   const flaeche = aufGold ? textAufGold : farben.text;
   const rand = aufGold ? goldFlaeche.basis : farben.flaeche;
   return (
@@ -211,9 +211,6 @@ export function ChipInfoFenster({
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   marke: {
-    position: 'absolute',
-    right: -5,
-    bottom: -3,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1.5,

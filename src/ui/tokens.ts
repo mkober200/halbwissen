@@ -197,7 +197,8 @@ export const bewegung = {
   kurz: 150,
   normal: 200,
   lang: 250,
-  spannungspause: 1500,
+  /** „Und …“ vor jeder Auflösung (DECISIONS.md „Kürzere Spannungspause vor der Auflösung“). */
+  spannungspause: 800,
   /** Spannungspause mit hörbarem Trommelwirbel vor dem Zwischenstand (Länge von trommel.wav bis zum Schlussschlag). */
   trommelwirbel: 3600,
   /** Abstand zwischen zwei ausgeteilten Karten. */

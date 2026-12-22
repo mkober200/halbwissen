@@ -76,7 +76,7 @@ const SCHAETZUNG: Record<SpielId, Schaetzung> = {
     AUFLOESUNG,
   merkDirDas: (n, m) =>
     (m === 'einHandy' ? n * (WEITERGEBEN + 8) : 10) +
-    (m === 'einHandy' ? n : 1) * zeitrennenAufgaben(n, m) * (MERK_DIR_DAS.ansehenMs / 1000 + 8) +
+    (m === 'einHandy' ? n : 1) * zeitrennenAufgaben(n, m) * (MERK_DIR_DAS.antwortMs / 2000 + 6) +
     AUFLOESUNG,
   buchstabensalat: (n, m) =>
     (m === 'einHandy' ? n * (WEITERGEBEN + 8) : 10) +

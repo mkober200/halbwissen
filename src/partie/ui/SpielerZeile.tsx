@@ -9,7 +9,7 @@ import { Schrift, SchriftFarbeProvider } from '@/ui/Schrift';
 import { Taste } from '@/ui/Taste';
 import { useTheme } from '@/ui/theme';
 import { useSchriftFaktor } from '@/ui/zugang';
-import { ChipInfoFenster, ChipInfoMarke, sichtbarePosten } from './ChipInfo';
+import { chipInfoTeile, ChipInfoFenster, ChipInfoMarke, sichtbarePosten } from './ChipInfo';
 import { ChipDelta, useSehrEng } from './gemeinsam';
 import { useJokerWirkung } from './JokerKontext';
 import { usePosten } from './PostenKontext';
@@ -88,6 +88,17 @@ export function SpielerZeile({
   const [info, setInfo] = useState(false);
   const wissen = usePosten();
   const { doppelt } = useJokerWirkung();
+  // Das „!“ steht direkt neben dem Ergebnis (Wunsch des Nutzers, DECISIONS.md „Info-Knopf neben
+  // dem Ergebnis“). In der Zeile steht nur das Wichtigste, alles andere im Fenster dahinter.
+  const rechts = mitChips ? (
+    <View style={styles.rechts}>
+      {hinten}
+      <ChipInfoMarke gross={!schmal} aufGold={hervorgehoben} />
+    </View>
+  ) : (
+    hinten
+  );
+  const kurz = mitChips && zusatz ? (chipInfoTeile(zusatz)[0] ?? zusatz) : zusatz;
   const zeile = (
     <View
       testID={testID}
@@ -103,14 +114,11 @@ export function SpielerZeile({
       ]}
     >
       {vorne}
-      <View>
-        <Avatar
-          wahl={avatar}
-          groesse={winzig ? 22 : schmal && dicht ? 24 : schmal || dicht ? 28 : eng ? 34 : 44}
-          stimmung={stimmung ?? ausDelta}
-        />
-        {mitChips ? <ChipInfoMarke gross={!schmal} aufGold={hervorgehoben} /> : null}
-      </View>
+      <Avatar
+        wahl={avatar}
+        groesse={winzig ? 22 : schmal && dicht ? 24 : schmal || dicht ? 28 : eng ? 34 : 44}
+        stimmung={stimmung ?? ausDelta}
+      />
       {schmal ? (
         // Halbe Breite: Name und Chips in einer Zeile, der kurze Zusatz darunter über die ganze Breite.
         <View style={styles.name}>
@@ -128,11 +136,11 @@ export function SpielerZeile({
             >
               {name}
             </Schrift>
-            {hinten}
+            {rechts}
           </View>
           {zusatz && !dicht ? (
             <Schrift art="klein" gedaempft numberOfLines={1}>
-              {kurzerZusatz(zusatz)}
+              {kurzerZusatz(kurz ?? '')}
             </Schrift>
           ) : null}
         </View>
@@ -142,13 +150,13 @@ export function SpielerZeile({
             <Schrift art="textFett" numberOfLines={1} style={styles.dichtName}>
               {name}
             </Schrift>
-            {zusatz ? (
+            {kurz ? (
               <Schrift art="klein" gedaempft numberOfLines={1} style={styles.name}>
-                {zusatz}
+                {kurz}
               </Schrift>
             ) : null}
           </View>
-          {hinten}
+          {rechts}
         </>
       ) : (
         <>
@@ -156,13 +164,13 @@ export function SpielerZeile({
             <Schrift art="textFett" numberOfLines={1}>
               {name}
             </Schrift>
-            {zusatz ? (
+            {kurz ? (
               <Schrift art="klein" gedaempft numberOfLines={2}>
-                {zusatz}
+                {kurz}
               </Schrift>
             ) : null}
           </View>
-          {hinten}
+          {rechts}
         </>
       )}
     </View>
@@ -242,4 +250,5 @@ const styles = StyleSheet.create({
   dichtName: { flexShrink: 1 },
   schmalKopf: { flexDirection: 'row', alignItems: 'center', gap: abstand.xs },
   name: { flex: 1 },
+  rechts: { flexDirection: 'row', alignItems: 'center', gap: 4 },
 });

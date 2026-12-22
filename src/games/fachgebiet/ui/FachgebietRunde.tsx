@@ -23,8 +23,10 @@ import { AntwortOption, RueckmeldungZeile, useRueckmeldung } from '@/partie/ui/R
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
 import { istGleichstand } from '@/engine/siegerwette';
+import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
-import { abstand, schriftfamilie } from '@/ui/tokens';
+import { symbol } from '@/ui/symbole';
+import { abstand, minusFlaeche, plusFlaeche, schriftfamilie, textAufFlaeche } from '@/ui/tokens';
 import { formatiereSekunden } from '@/ui/zahlen';
 import { fachgebiet, type FachgebietAktion, type FachgebietZustand } from '../logic';
 
@@ -68,6 +70,8 @@ export function FachgebietRunde(props: Props) {
             {...props}
             wer={am}
             nummer={nummer}
+            klautVon={z.klauen?.[am] ? spielerMitId(spieler, z.klauen[am]).name : null}
+            onAnsehen={() => senden({ typ: 'ansehen', spieler: am })}
             gewaehlt={rueckmeldung.fuer(`${am}-${nummer}`)}
             onTipp={(wahl, zeitMs) =>
               rueckmeldung.tippe(`${am}-${nummer}`, wahl, () =>
@@ -136,9 +140,14 @@ function Frage({
   nummer,
   gewaehlt,
   onTipp,
+  klautVon,
+  onAnsehen,
 }: Props & {
   wer: SpielerId;
   nummer: number;
+  /** „Antwort klauen“: Name des Gegners. Dann sieht man die Frage nur an und antwortet nicht. */
+  klautVon: string | null;
+  onAnsehen: () => void;
   /** Getippte Antwort, solange die Rückmeldung steht. */
   gewaehlt: number | null;
   onTipp: (wahl: number, zeitMs: number) => void;
@@ -167,6 +176,7 @@ function Frage({
   const frage = z.thema?.fragen[nummer];
   if (!frage) return null;
   const getippt = gewaehlt !== null;
+  const nurAnsehen = klautVon !== null;
   return (
     <Block>
       <FrageKopf
@@ -185,12 +195,26 @@ function Frage({
           text={option}
           richtig={getippt && i === frage.richtig}
           falsch={getippt && i === gewaehlt && i !== frage.richtig}
-          disabled={pausiert || getippt}
+          disabled={pausiert || getippt || nurAnsehen}
           onPress={() => waehle(i)}
           testID={`fach-option-${i}`}
         />
       ))}
-      {getippt ? (
+      {nurAnsehen ? (
+        <>
+          <Schrift art="klein" gedaempft mittig testID="fach-nur-ansehen">
+            {t('fachgebiet.nurAnsehen', { name: klautVon })}
+          </Schrift>
+          <Knopf
+            titel={t(
+              nummer + 1 >= z.anzahl ? 'fachgebiet.fertigAngesehen' : 'fachgebiet.naechsteFrage',
+            )}
+            deaktiviert={pausiert}
+            onPress={onAnsehen}
+            testID="fach-ansehen-weiter"
+          />
+        </>
+      ) : getippt ? (
         <RueckmeldungZeile richtig={gewaehlt === frage.richtig} />
       ) : (
         <Schrift art="klein" gedaempft>
@@ -198,6 +222,52 @@ function Frage({
         </Schrift>
       )}
     </Block>
+  );
+}
+
+/**
+ * Pro Frage ein Kästchen: grün mit Haken, wenn der Spieler sie richtig hatte, sonst rot mit Kreuz
+ * (Wunsch des Nutzers; DECISIONS.md „Fachgebiet: Wer klaut, sieht die Fragen“). Die Farbe ist
+ * nie die einzige Auskunft (SPEC 16.2).
+ */
+function TrefferMarken({
+  gewaehlt,
+  richtig,
+  testID,
+}: {
+  gewaehlt: readonly (number | null)[];
+  richtig: readonly number[];
+  testID?: string;
+}) {
+  const { t } = useTranslation();
+  const Haken = symbol.haken;
+  const Kreuz = symbol.schliessen;
+  const treffer = richtig.map((r, i) => gewaehlt[i] !== null && gewaehlt[i] === r);
+  return (
+    <View
+      style={styles.marken}
+      accessible
+      accessibilityLabel={treffer
+        .map((ok, i) =>
+          t(ok ? 'fachgebiet.markeRichtig' : 'fachgebiet.markeFalsch', { nummer: i + 1 }),
+        )
+        .join(', ')}
+      testID={testID}
+    >
+      {treffer.map((ok, i) => (
+        <View
+          key={i}
+          style={[styles.marke, { backgroundColor: ok ? plusFlaeche : minusFlaeche }]}
+          testID={testID ? `${testID}-${i}-${ok ? 'richtig' : 'falsch'}` : undefined}
+        >
+          {ok ? (
+            <Haken size={12} color={textAufFlaeche} weight="bold" />
+          ) : (
+            <Kreuz size={12} color={textAufFlaeche} weight="bold" />
+          )}
+        </View>
+      ))}
+    </View>
   );
 }
 
@@ -257,6 +327,13 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
               key={id}
               name={s.name}
               avatar={s.avatar}
+              vorne={
+                <TrefferMarken
+                  gewaehlt={e.gewaehlt[id] ?? []}
+                  richtig={fragen.map((f) => f.richtig)}
+                  testID={`fach-marken-${id}`}
+                />
+              }
               zusatz={teile.join(' · ')}
               hinten={<ChipDelta betrag={e.chips[id] ?? 0} spieler={id} />}
               hervorgehoben={e.beste.includes(id)}
@@ -272,4 +349,12 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
 const styles = StyleSheet.create({
   loesungen: { gap: abstand.xs },
   fett: { fontFamily: schriftfamilie.textFett },
+  marken: { flexDirection: 'row', gap: 3 },
+  marke: {
+    width: 18,
+    height: 18,
+    borderRadius: 5,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 });

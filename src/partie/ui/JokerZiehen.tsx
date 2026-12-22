@@ -229,6 +229,7 @@ function VerdeckteKarte({
   return (
     <Animated.View style={[styles.zelle, lage]}>
       <Taste
+        auswahl
         accessibilityRole="button"
         accessibilityLabel={
           gezogen === null

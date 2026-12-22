@@ -13,7 +13,16 @@ export function DurchgangZeile({ durchgang }: { durchgang: Durchgang | null }) {
   const { t } = useTranslation();
   if (!durchgang) return null;
   return (
-    <Schrift art="klein" farbe={textAufFlaeche} numberOfLines={1} testID="partie-durchgang">
+    // Passt die Zeile nicht ins Schild, wird sie etwas kleiner statt abgeschnitten („Durchgang …“,
+    // Rückmeldung des Nutzers 22.12.2026).
+    <Schrift
+      art="klein"
+      farbe={textAufFlaeche}
+      numberOfLines={1}
+      adjustsFontSizeToFit
+      minimumFontScale={0.7}
+      testID="partie-durchgang"
+    >
       {t(`partie.durchgang.${durchgang.art}`, {
         nummer: durchgang.nummer,
         anzahl: durchgang.anzahl,

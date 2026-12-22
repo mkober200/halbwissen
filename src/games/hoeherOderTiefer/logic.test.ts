@@ -105,7 +105,7 @@ describe('Höher oder tiefer (SPEC 6.3)', () => {
     expect(haerte(ersterVonS2)).toBeLessThan(haerten[5] as number);
   });
 
-  it('beginnt mit der geheimen Wette aller, dann reihum offen mit 10 s', () => {
+  it('beginnt mit der geheimen Wette aller, dann reihum offen mit 15 s', () => {
     const z = start();
     expect(hot.schritt(z)).toMatchObject({
       name: 'wetten',
@@ -118,7 +118,7 @@ describe('Höher oder tiefer (SPEC 6.3)', () => {
       name: 'vergleich',
       offen: ['s1'],
       geheim: false,
-      timerMs: 10_000,
+      timerMs: 15_000,
     });
     // Ein Spieler kann nicht für einen anderen antworten.
     expect(hot.reduce(zustand, richtig('s2'), kontext(spielerListe(3))).ok).toBe(false);

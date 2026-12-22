@@ -468,7 +468,7 @@ describe('Partie in der Lobby (SPEC 18.4)', () => {
     expect(ansicht()).toMatchObject({ schritt: 'raten', index: 0, aktuell: { loesung: null } });
     expect(a.verbindung.sicht().privat?.zug).toEqual({
       name: 'raten-0',
-      timerMs: 20_000,
+      timerMs: EMOJI_RAETSEL.lobbyMs,
       festeZeit: true,
     });
 
@@ -496,7 +496,7 @@ describe('Partie in der Lobby (SPEC 18.4)', () => {
     // Die Lösung hat bis hierher kein Handy bekommen.
     expect(alles()).not.toContain('Testrätsel');
 
-    // Nach 20 Sekunden ist für die anderen Schluss, dann sehen alle die Lösung.
+    // Nach 30 Sekunden ist für die anderen Schluss, dann sehen alle die Lösung.
     await w.vor(EMOJI_RAETSEL.lobbyMs + KULANZ_MS);
     await w.setze();
     expect(ansicht()).toMatchObject({
@@ -514,7 +514,7 @@ describe('Partie in der Lobby (SPEC 18.4)', () => {
     expect(ansicht()).toMatchObject({ schritt: 'raten', index: 1, aktuell: { loesung: null } });
     expect(b.verbindung.sicht().privat?.zug).toEqual({
       name: 'raten-1',
-      timerMs: 20_000,
+      timerMs: EMOJI_RAETSEL.lobbyMs,
       festeZeit: true,
     });
   });

@@ -2868,3 +2868,88 @@ Format pro Eintrag:
 - **Betrifft:** Wartebildschirm der Lobby (`Warten`), alle Spiele
 - **Entscheidung:** Statt immer „Noch 2 überlegen“ steht je nach Spiel und Schritt „stimmen ab“ (Wer von uns …?, Erfundene Wahrheit, „Zählt das?“ bei Exot und Top-10-Liste), „entscheiden sich“ (Glaubst du mir?, Halbe-halbe, Der Topf, Ich trau mir das zu, Wetten vor Ruhige Hand und Buchstabensalat, Finale), „raten“ (Fünf Hinweise, Emoji-Rätsel, Umrisse & Flaggen, Kennst du mich?), „schätzen“ (Schätz & Wette, Stechen), „schreiben“ (Exot, Einer Meinung), „antworten“ (Ganz ehrlich), „bauen“ (Chipturm) und „spielen“ (Geschicklichkeit, Fachgebiet, Höher oder tiefer, Zeitstrahl). Ist einer allein dran (Sprecher, Summer, Erfinder, wer bei Kennst du mich? wählt, wer bei Top-10-Liste oder Ich trau mir das zu dran ist), steht „Lisa ist am Zug“.
 - **Begründung:** Wunsch von Lars (22.12.2026): „da sollte stehen stimmt ab oder entscheidet je nach spiel“.
+
+## 2026-12-22 · Rückmeldungen aus der Testrunde am Abend: Spiele, Zeiten, Anzeigen, Texte
+
+- **Betrifft:** „Knöpfe reagieren sofort“, „Info-Knopf in der Auflösung“, SPEC 4.4 (Spannungspause), „Fünf Hinweise: Ablauf und Sonderfälle“, „Fachgebiet“, Joker „Antwort klauen“, SPEC 6.21 „Merk dir das“, „Neue Klänge“ (Zeit um), SPEC 4.8 (Timer), Spielkarten und Anleitung.
+- **Entscheidung:**
+  - **Auswahl nur mit echtem Tipp:** Antworten, Spieler, Karten und andere Auswahlen (Rolle Auswahl oder Schalter, dazu die Antwortfelder, Teilen/Nehmen, Höher oder tiefer, Zeitstrahl-Lücken, Joker-Karten und die Symbole bei „Was fehlt?“) lösen erst beim Loslassen aus und nur, wenn der Finger auf der Fläche geblieben ist (höchstens 8 pt daneben). Wischen wählt nichts mehr aus. Gewöhnliche Knöpfe reagieren weiter sofort beim Berühren.
+  - **Schalter:** Nur der Schalter selbst schaltet (mit 48 pt Tippfläche), nicht mehr die ganze Zeile. Das gilt für 18+ und alle anderen Schalter.
+  - **Info-Knopf neben dem Ergebnis:** Das „!“ steht nicht mehr an der Figur, sondern rechts neben den Chips. In der Zeile steht nur noch die erste, wichtigste Angabe (z. B. die Schätzung oder der Platz); alles Weitere (Wette, Zeit, Joker) steht im Fenster hinter dem „!“. In der ersten Auflösung jeder Partie steht über „Weiter“ ein Satz, wofür das „!“ ist.
+  - **Kürzere Spannungspause vor der Auflösung:** „Und …“ steht 0,8 statt 1,5 Sekunden. Der Trommelwirbel vor dem Zwischenstand bleibt, wie er ist (Lars' Vorbild).
+  - **Fünf Hinweise ohne Abzug:** Falsch raten kostet nichts mehr (vorher −20). In der Lobby sieht jeder nach dem eigenen Tipp sofort die richtige Antwort, grün, wenn er richtig lag, rot, wenn nicht; wer noch nicht geraten hat, bekommt sie nicht aufs Handy. Personen sind leichter: Nur noch sehr bekannte Personen kommen bei Leicht (75), bekannte bei Mittel (64, vorher Leicht), alle früheren Mittel- und Schwer-Personen nur noch bei Schwer.
+  - **Fachgebiet: Wer klaut, sieht die Fragen:** Wer „Antwort klauen“ eingesetzt hat, sieht nach dem Setzen jede Frage mit den Antworten, kann aber nicht antworten und geht mit „Nächste Frage“ bzw. „Fertig“ weiter (Aktion `ansehen`). Es zählen wie bisher die Antworten des Gegners. In der Auflösung steht vor jedem Spieler pro Frage ein Kästchen, grün mit Haken für richtig, rot mit Kreuz für falsch. Zeit pro Frage 25 statt 15 Sekunden.
+  - **Was fehlt? statt Merk dir das:** Das Spiel heißt „Was fehlt?“ (Kennung `merkDirDas` bleibt). Nichts muss man sich mehr merken: Oben stehen alle Symbole, unten dieselben ohne eines, beide zugleich. Man tippt oben das Symbol an, das unten fehlt. Symbole je Aufgabe: Leicht 9, 12, 15; Mittel 12, 16, 20; Schwer 16, 20, 24. 30 Sekunden pro Aufgabe; verloren oder zu spät zählt 30 Sekunden. Strafe und zweiter Fehltipp wie bisher.
+  - **Zeit um nur, wenn man etwas verpasst:** Klang und großer Schriftzug „Zeit um!“ kommen nur noch, wenn man selbst eine Eingabe nicht rechtzeitig gemacht hat (Eingabe-Uhr am einen Handy und in der Lobby). Nicht mehr, wenn die Zeit nur einen Abschnitt beendet (nächster Hinweis, Aufdecken, Verhandeln, Summen, Ruhige Hand), und nicht in Spielen, die selbst „Zeit um“ mit der Lösung zeigen (Buchstabensalat, „Was fehlt?“, Zeitstrahl).
+  - **Mehr Zeit nach der Testrunde (lieber zu viel als zu wenig):** Abstimmen 30 statt 20 s, Ja/Nein (Höher oder tiefer) 15 statt 10 s, Fachgebiet 25 statt 15 s, Zeitstrahl 30 statt 20 s, Summen Song wählen 30 statt 20 s, Emoji-Rätsel Lobby 30 statt 20 s, Umrisse & Flaggen am einen Handy 30 statt 20 s und in der Lobby 15 statt 10 s (Tempobonus über 15 s), Top-10-Liste Nennen und Prüfen 30 statt 20 s, Exot Schreiben 45 statt 30 s und Prüfen 30 statt 20 s, Einer Meinung Schreiben 45 statt 30 s, Fünf Hinweise ein Hinweis alle 15 statt 10 s, Ich trau mir das zu Prüfen 30 statt 20 s, Buchstabensalat 40 statt 30 s pro Wort (nicht geschafft zählt 40 s).
+  - **Durchgang im Kopfschild:** Passt „Durchgang 1 von 3“ nicht ins Schild, wird die Zeile etwas kleiner statt mit „…“ abgeschnitten.
+  - **Texte:** Anleitungen und Spielkarten in korrektem Deutsch ohne Umgangssprache: Befehlsform mit „e“ („Tippe“, „Wähle“, „Schreibe“, „Setze“), keine Kurzformen wie „gibt’s“. Die Fachgebiet-Karte sagte fälschlich „Gleichstand teilt die Chips“; richtig ist: bei Gleichstand vorn kein Bonus.
+  - Spielkarte „Schätz & Wette“:
+    - Prinzip: Wette, wer am nächsten dran ist, und schätze dann selbst.
+    - 1. 3 Fragen. Bei jeder Frage setzt du zuerst Chips auf den, der am nächsten dran sein wird. 2. Dann gibst du geheim deine eigene Schätzung ein. 3. Auflösung: Wer war am nächsten dran? Danach kommt die nächste Frage.
+    - Chips: Beste Schätzung +150 pro Frage. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Wer von uns …?“:
+    - Prinzip: Wer aus der Runde passt am besten?
+    - 1. Frage lesen. 2. Stimme geheim für jemanden und setze Chips darauf, dass er die meisten Stimmen bekommt. 3. Wer die meisten Stimmen hat, wird aufgedeckt. Wer für wen gestimmt hat, bleibt geheim.
+    - Chips: Auf den mit den meisten Stimmen getippt +50, bei Gleichstand nicht. Wetten: richtig doppelt, falsch weg. Haben alle gleich viele Stimmen, bekommt jeder seinen Einsatz zurück.
+  - Spielkarte „Innere Uhr“:
+    - Prinzip: Stoppe genau nach der genannten Zeit, ohne Uhr.
+    - 1. Zielzeit lesen, Chips darauf setzen, dass du am genauesten stoppst. 2. Start tippen, die Uhr verschwindet. 3. Stopp tippen, wenn die Zeit um ist.
+    - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wette nur auf dich selbst: richtig doppelt, falsch weg.
+  - Spielkarte „Fachgebiet“:
+    - Prinzip: Wer kennt sich mit dem Thema am besten aus?
+    - 1. Thema lesen, Chips auf den setzen, der am meisten weiß. 2. Geheim 3 Fragen zum Thema beantworten (am einen Handy ab 6 Spielern 2), je 4 Antworten zur Wahl. 3. Wer am meisten richtig hat, liegt vorn. Bei Gleichstand vorn gibt es keinen Bonus.
+    - Chips: Pro richtiger Antwort +50, der Beste +100. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Ganz ehrlich“:
+    - Prinzip: Wie viele von euch haben das schon einmal gemacht?
+    - 1. Frage lesen. 2. Geheim Ja oder Nein tippen. 3. Schätzen, wie viele Ja sagen, dich mitgezählt.
+    - Chips: Genau richtig +100. Ab 6 Spielern auch um eins daneben +50.
+  - Spielkarte „Höher oder tiefer“:
+    - Prinzip: Was ist größer? Wer falsch tippt, fliegt raus.
+    - 1. Chips auf den setzen, der die längste Serie schafft. 2. Einer nach dem anderen: Tippe an, welches von zwei Dingen mehr hat. 3. Jeder Vergleich wird schwerer, falsch beendet deine Serie.
+    - Chips: Platz 1 +300, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Chipturm“:
+    - Prinzip: Staple die Chips so hoch wie möglich.
+    - 1. Chips auf den setzen, der am höchsten baut. 2. Ein Chip gleitet hin und her. Tippe, um ihn auf deinen Turm fallen zu lassen. 3. Was übersteht, fällt ab. 3× perfekt macht ihn breiter, je höher, desto schneller.
+    - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Reaktion“:
+    - Prinzip: Tippe, sobald die Farbe wechselt, nicht früher.
+    - 1. Daumen auf deine Hälfte. 2. Warte auf das Signal. 3. Wer zuerst tippt, gewinnt. Wer zu früh tippt, verliert.
+    - Chips: Duell-Sieger +150. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Buchstabensalat“:
+    - Prinzip: Ordne die Buchstaben zum richtigen Wort.
+    - 1. Chips auf den setzen, der am schnellsten ist. 2. Gemischte Buchstaben in der richtigen Reihenfolge antippen. Ein zweites Antippen nimmt einen Buchstaben wieder weg. 3. 3 Wörter hintereinander (am einen Handy ab 6 Spielern 2), je schwerer die Stufe, desto länger. Die Zeiten zählen zusammen.
+    - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Zeitstrahl“:
+    - Prinzip: Lege Ereignisse an die richtige Stelle in der Zeit.
+    - 1. Chips auf den setzen, der am Ende die meisten Ereignisse liegen hat. 2. Du bekommst ein Ereignis ohne Jahr und tippst die Lücke an, in die es gehört. 3. Richtig bleibt liegen, falsch fliegt raus. Jeder macht seine 5 Züge am Stück (ab 7 Spielern 3), dann ist der Nächste dran.
+    - Chips: Die meisten richtig gelegten Ereignisse +300. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Was fehlt?“:
+    - Prinzip: Vergleiche zwei Gruppen und finde, was fehlt.
+    - 1. Chips auf den setzen, der am schnellsten ist. 2. Oben stehen Symbole (Mittel: erst 12, dann 16, dann 20; Leicht weniger, Schwer mehr), unten dieselben ohne eines. Merken musst du dir nichts. 3. Tippe oben an, was unten fehlt. 3-mal (am einen Handy ab 6 Spielern 2-mal), die Zeiten zählen zusammen.
+    - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Summen“:
+    - Prinzip: Du summst einen Song, die anderen raten.
+    - 1. Der Summer sieht geheim 2 bekannte Songs und wählt einen. Bis zu 5-mal neue Vorschläge. 2. 20 Sekunden summen, keine Worte. 3. Wer den Titel errät, ruft ihn. Fast richtig (z. B. „Break Free“) zählt halb. Bis zu 3 Summer.
+    - Chips: Erster richtiger Rater +100, Summer +100, wenn erraten. Fast richtig: je +50.
+  - Spielkarte „Alles auf eine Karte“:
+    - Prinzip: Setze so viel, wie du willst, auf eine letzte Frage.
+    - 1. Das Thema der Frage erscheint. 2. Geheim beliebig viele Chips setzen. 3. Frage beantworten.
+    - Chips: Richtig: Einsatz verdoppelt. Falsch oder keine Antwort: Einsatz weg.
+  - Spielkarte „Top-10-Liste“:
+    - Prinzip: Nennt reihum Einträge einer Top-10-Liste.
+    - 1. Die Liste wird angesagt, das Handy geht offen reihum. 2. Wer dran ist, tippt einen Eintrag ein (30 Sekunden) oder passt. 3. Treffer bleiben drin. Wer falsch oder doppelt nennt oder passt, ist raus.
+    - Chips: Platz 1–3 +30, 4–6 +60, 7–8 +90, 9–10 +120 pro Treffer.
+  - Spielkarte „Exot“:
+    - Prinzip: Finde eine richtige Antwort, die sonst keiner hat.
+    - 1. Thema und Anfangsbuchstabe erscheinen, z. B. „Tier mit K“. 2. Schreibe geheim eine Antwort (45 Sekunden). Das Handy geht verdeckt reihum. 3. Alle Antworten werden aufgedeckt. Was nicht in der Liste steht, entscheidet ihr zusammen.
+    - Chips: Richtig und einzigartig +70, richtig, aber doppelt +20. Am einen Handy ab 6 Spielern (nur 2 Aufgaben) +105 und +30. Falsch: 0.
+  - Spielkarte „Einer Meinung“:
+    - Prinzip: Schreibe, was die anderen auch schreiben.
+    - 1. Frage lesen. 2. Geheim eine kurze Antwort schreiben (45 Sekunden). Das Handy geht verdeckt reihum. 3. Gleiche Antworten werden gezählt. Was dasselbe meint, legt ihr zusammen.
+    - Chips: +50 pro Spieler mit derselben Antwort.
+  - Spielkarte „Fünf Hinweise“:
+    - Prinzip: Wer es zuerst weiß, bekommt am meisten.
+    - 1. Gesucht ist eine Person, ein Ort oder ein Ding. Alle 15 Sekunden kommt ein Hinweis dazu, vom schweren zum leichten. 2. Wer es weiß, tippt auf seinen Namen und gibt die Lösung verdeckt ein. Jeder rät nur einmal pro Rätsel. 3. Nach dem fünften Hinweis oder wenn alle geraten haben, kommt die Lösung.
+    - Chips: Richtig nach Hinweis 1: +100, nach 2: +80, nach 3: +60, nach 4: +40, nach 5: +20. Falsch kostet nichts.
+- **Begründung:** Lars' Rückmeldungen aus der Testrunde am 22.12.2026 abends (u. a. „beim auswählen zu leicht andere dinge ausgewählt“, „bei 18 plus nur auf den regler“, „das ! sollte neben das ergebniss“, „die und... animation muss gekürzt werden“, „bei 5 hinweise sollte man kein minus … die personen sind zu schwer“, „merk dir das wird zu vergleiche“, auf der Karte „Was fehlt?“ gewählt, „mehr zeit … eher etwas zu viel als zu wenig“, „tippe anstatt tipp“).

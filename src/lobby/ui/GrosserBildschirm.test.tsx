@@ -205,7 +205,7 @@ describe('Großer Bildschirm: Querformat und wach bleiben', () => {
   it('bittet im Hochformat darum, das Gerät zu drehen', async () => {
     // Die Testumgebung meldet ein Gerät im Hochformat (750 × 1334).
     await render(<GrosserBildschirm sicht={warteraum(3)} onVerlassen={jest.fn()} />);
-    expect(screen.getByTestId('gross-quer')).toHaveTextContent('Dreh das Gerät ins Querformat.');
+    expect(screen.getByTestId('gross-quer')).toHaveTextContent('Drehe das Gerät ins Querformat.');
   });
 });
 

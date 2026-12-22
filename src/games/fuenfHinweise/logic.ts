@@ -1,7 +1,7 @@
 /**
  * Fünf Hinweise (DECISIONS.md „Fünf Hinweise: Ablauf und Sonderfälle“): Gesucht ist eine Person,
  * ein Ort oder ein Ding. Alle 10 s kommt ein neuer Hinweis, vom schweren zum leichten. Jeder darf
- * einmal raten: richtig nach Hinweis 1 gibt +100, nach Hinweis 5 nur +20, falsch kostet 20.
+ * einmal raten: richtig nach Hinweis 1 gibt +100, nach Hinweis 5 nur +20, falsch kostet nichts.
  * Ob jemand richtig lag, sehen alle sofort; was er getippt hat, erst in der Auflösung.
  *
  * Ein Handy: Wer die Lösung weiß, tippt auf seinen Namen („Stopp“), bekommt das Handy verdeckt
@@ -321,14 +321,19 @@ export const fuenfHinweise: Minispiel<FuenfHinweiseZustand, FuenfHinweiseAktion,
     return { name: `hinweis-${z.index}-${z.hinweis}`, timerMs: FUENF_HINWEISE.hinweisMs };
   },
 
-  /** Lobby: Lösung und spätere Hinweise bleiben beim Host, fremde Versuche ohne Text. */
+  /**
+   * Lobby: Lösung und spätere Hinweise bleiben beim Host, fremde Versuche ohne Text. Wer selbst
+   * schon geraten hat, bekommt die Lösung gleich auf sein Handy (DECISIONS.md „Fünf Hinweise ohne
+   * Abzug“); die anderen sehen sie erst mit der Auflösung.
+   */
   lokal(z, spieler) {
     const r = aktuelles(z);
     const aufgeloest = z.schritt === 'aufloesung' || z.schritt === 'fertig';
+    const geraten = spieler !== null && spieler in z.versuche;
     const sichtbar = r
       ? {
           ...r,
-          loesung: aufgeloest ? r.loesung : '',
+          loesung: aufgeloest || geraten ? r.loesung : '',
           aliase: [],
           hinweise: r.hinweise.map((h, i) => (aufgeloest || i <= z.hinweis ? h : '')),
         }

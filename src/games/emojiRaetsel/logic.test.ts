@@ -117,7 +117,7 @@ describe('Emoji-Rätsel in der Lobby (DECISIONS.md „Emoji-Rätsel in der Lobby
   });
   const loesung = (z: EmojiRaetselZustand) => z.raetsel[z.index]!.loesung;
 
-  it('hat 4 Rätsel, jeder tippt für sich und hat 20 Sekunden', () => {
+  it('hat 4 Rätsel, jeder tippt für sich und hat 30 Sekunden', () => {
     const z = lobby();
     expect(emojiRaetsel.inhaltsbedarf?.(5, 'lobby')).toBe(4);
     expect(emojiRaetsel.inhaltsbedarf?.(5, 'einHandy')).toBe(5);
@@ -126,11 +126,11 @@ describe('Emoji-Rätsel in der Lobby (DECISIONS.md „Emoji-Rätsel in der Lobby
       name: 'raten-0',
       offen: ['s1', 's2', 's3', 's4', 's5'],
       geheim: true,
-      timerMs: 20_000,
+      timerMs: 30_000,
     });
     expect(emojiRaetsel.zug?.(z, 's2')).toEqual({
       name: 'raten-0',
-      timerMs: 20_000,
+      timerMs: 30_000,
       festeZeit: true,
     });
     expect(emojiRaetsel.ablauf?.(z)).toBeNull();
@@ -216,10 +216,10 @@ describe('Emoji-Rätsel in der Lobby (DECISIONS.md „Emoji-Rätsel in der Lobby
     expect(keiner.zustand.schritt).toBe('loesung');
   });
 
-  it('lässt die Zeit nie über 20 Sekunden gelten und lehnt Unsinn ab', () => {
+  it('lässt die Zeit nie über 30 Sekunden gelten und lehnt Unsinn ab', () => {
     let z = lobby();
     z = los(z, tipp('s1', loesung(z), 99_000)).zustand;
-    expect(z.zeiten.s1).toBe(20_000);
+    expect(z.zeiten.s1).toBe(30_000);
     const nein = (a: Aktion) => emojiRaetsel.reduce(z, a, kl);
     expect(nein(tipp('s2', '   ', 1_000))).toEqual({ ok: false, grund: 'text-ungueltig' });
     expect(nein(tipp('s2', 'x'.repeat(61), 1_000))).toEqual({ ok: false, grund: 'text-zu-lang' });

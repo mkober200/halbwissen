@@ -27,10 +27,12 @@ function Liste({ anzahl }: { anzahl: number }) {
 }
 
 describe('Auflösung in zwei Spalten ab 8 Spielern', () => {
-  it('bis 7 Spieler bleibt eine Spalte mit dem ganzen Zusatz', async () => {
+  it('bis 7 Spieler bleibt eine Spalte; in der Zeile steht nur das Wichtigste', async () => {
     await render(<Liste anzahl={ZWEI_SPALTEN_AB - 1} />);
     expect(screen.queryByTestId('zeilen-zwei-spalten')).toBeNull();
-    expect(screen.getByText('1.405 Tassen · 160 auf Mia')).toBeOnTheScreen();
+    // Der Rest steht im Fenster hinter dem „!“ (DECISIONS.md „Info-Knopf neben dem Ergebnis“).
+    expect(screen.getByText('1.405 Tassen')).toBeOnTheScreen();
+    expect(screen.queryByText('1.405 Tassen · 160 auf Mia')).toBeNull();
   });
 
   it('ab 8 Spielern zwei Spalten: links die vordere, rechts die hintere Hälfte', async () => {

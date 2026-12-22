@@ -3,18 +3,21 @@ export const TIMER_MS = {
   zahlEingeben: 30_000,
   /** 30 s statt 20 s (SPEC 4.8), Wunsch des Nutzers (DECISIONS.md). */
   wetten: 30_000,
-  abstimmen: 20_000,
+  /** 30 s statt 20 s (DECISIONS.md „Mehr Zeit nach der Testrunde“). */
+  abstimmen: 30_000,
   /** Finale: 30 s statt 20 s (DECISIONS.md „Timer: genug Zeit und Eingetipptes zählt“). */
   finaleEinsatz: 30_000,
   finaleAntwort: 30_000,
   /** Glaubst du mir?: Der Sprecher liest Lösung und Erklärung und legt fest, was er sagt (30 s). */
   sprecher: 30_000,
   /** Fachgebiet: eine Frage mit 4 Antworten (DECISIONS.md). */
-  fachfrage: 15_000,
+  /** 25 s statt 15 s (DECISIONS.md „Mehr Zeit nach der Testrunde“). */
+  fachfrage: 25_000,
   /** Kennst du mich?: Die Person im Mittelpunkt wählt ihre Antwort (DECISIONS.md). */
   mittelpunkt: 30_000,
   /** Ja/Nein-Entscheidung, z. B. Höher oder tiefer (SPEC 4.8). */
-  jaNein: 10_000,
+  /** 15 s statt 10 s (DECISIONS.md „Mehr Zeit nach der Testrunde“). */
+  jaNein: 15_000,
   /** Wundertüte: so lange bis zum ersten Gebot, sonst bleibt die Tüte zu (DECISIONS.md). */
   ersteGebot: 20_000,
   /** Wundertüte: Countdown nach jedem Gebot, „Zum Ersten, zum Zweiten, zum Dritten“ (DECISIONS.md). */

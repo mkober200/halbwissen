@@ -205,6 +205,7 @@ function SeitenKnopf({
   const { farben, modus } = useTheme();
   return (
     <Taste
+      auswahl
       accessibilityRole="button"
       accessibilityLabel={name}
       disabled={disabled}
