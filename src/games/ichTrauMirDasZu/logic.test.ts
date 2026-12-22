@@ -76,11 +76,13 @@ const wetten = (z: IchTrauZustand, w: [boolean, number][]) => {
 };
 
 describe('Ich trau mir das zu: Wertung', () => {
-  it('geschafft +20 pro Antwort, höchstens 200; verfehlt −10 pro Antwort', () => {
-    expect(bieterChips(5, true)).toBe(100);
-    expect(bieterChips(12, true)).toBe(200);
-    expect(bieterChips(5, false)).toBe(-50);
-    expect(bieterChips(20, false)).toBe(-200);
+  it('geschafft +15 pro Antwort und +150 dazu, ohne Obergrenze; verfehlt nichts', () => {
+    expect(bieterChips(3, true)).toBe(195);
+    expect(bieterChips(5, true)).toBe(225);
+    expect(bieterChips(12, true)).toBe(330);
+    expect(bieterChips(30, true)).toBe(600);
+    expect(bieterChips(5, false)).toBe(0);
+    expect(bieterChips(20, false)).toBe(0);
   });
 
   it('höchstes Gebot: nie mehr als die Liste hergibt', () => {
@@ -164,11 +166,11 @@ describe('Ich trau mir das zu: Wetten und Liefern', () => {
     z = tu(z, { typ: 'antwort', spieler: a, text: 'Audi' }).zustand;
     const r = tu(z, { typ: 'antwort', spieler: a, text: 'Ferari' });
     expect(r.zustand.schritt).toBe('aufloesung');
-    expect(r.chips).toEqual({ [a]: 60, [b]: 100, [c]: -50 });
+    expect(r.chips).toEqual({ [a]: 195, [b]: 100, [c]: -50 });
     expect(postenAbweichung(r.chips, spiel.posten!(r.zustand))).toBeNull();
   });
 
-  it('nicht geschafft: −10 pro Gebot; Unbekanntes, das nichts mehr ändert, wird nicht geprüft', () => {
+  it('nicht geschafft: nichts für den Bieter; Unbekanntes, das nichts mehr ändert, wird nicht geprüft', () => {
     let z = wetten(bieteUndRaus(5), [
       [true, 100],
       [false, 50],
@@ -178,7 +180,7 @@ describe('Ich trau mir das zu: Wetten und Liefern', () => {
     z = tu(z, { typ: 'antwort', spieler: a, text: 'Trabant' }).zustand;
     const r = tu(z, { typ: 'zeitAbgelaufen', spieler: a });
     expect(r.zustand.schritt).toBe('aufloesung');
-    expect(r.chips).toEqual({ [a]: -50, [b]: -100, [c]: 50 });
+    expect(r.chips).toEqual({ [a]: 0, [b]: -100, [c]: 50 });
     expect(postenAbweichung(r.chips, spiel.posten!(r.zustand))).toBeNull();
   });
 
@@ -203,7 +205,7 @@ describe('Ich trau mir das zu: Wetten und Liefern', () => {
     expect(ansicht(z).eingaben[3]!.status).toBe('doppelt');
     const r = tu(z, { typ: 'urteil', zaehlt: true });
     expect(r.zustand.geschafft).toBe(true);
-    expect(r.chips).toEqual({ [a]: 60 });
+    expect(r.chips).toEqual({ [a]: 195 });
   });
 
   it('nur der Bieter tippt', () => {
@@ -215,7 +217,7 @@ describe('Ich trau mir das zu: Wetten und Liefern', () => {
     expect(versuch(z, { typ: 'antwort', spieler: b, text: 'Audi' }).ok).toBe(false);
   });
 
-  it('höchstens 200 pro Thema, aber keine Obergrenze pro Auftritt', () => {
+  it('keine Obergrenze pro Thema und pro Auftritt', () => {
     let z = bieteUndRaus(12);
     z = wetten(z, [
       [true, 0],
@@ -225,7 +227,7 @@ describe('Ich trau mir das zu: Wetten und Liefern', () => {
     for (const n of NAMEN.slice(0, 12)) {
       if (z.schritt === 'liefern') z = tu(z, { typ: 'antwort', spieler: a, text: n }).zustand;
     }
-    expect(z.verlauf[0]).toEqual({ [a]: 200 });
+    expect(z.verlauf[0]).toEqual({ [a]: 330 });
     // Zweites Thema: a bietet wieder hoch.
     z = tu(z, { typ: 'weiter' }).zustand;
     z = tu(z, { typ: 'bieten', spieler: b, zahl: 3 }).zustand;
@@ -244,9 +246,9 @@ describe('Ich trau mir das zu: Wetten und Liefern', () => {
         chips = r.chips;
       }
     }
-    expect(chips).toEqual({ [a]: 200 });
+    expect(chips).toEqual({ [a]: 330 });
     expect(postenAbweichung(chips, spiel.posten!(z))).toBeNull();
-    expect(spiel.posten!(z)![a]).toEqual([{ art: 'gebotGeschafft', betrag: 200, anzahl: 12 }]);
+    expect(spiel.posten!(z)![a]).toEqual([{ art: 'gebotGeschafft', betrag: 330, anzahl: 12 }]);
   });
 
   it('der Bieter geht: Thema endet ohne Chips', () => {
@@ -362,22 +364,21 @@ describe('Ich trau mir das zu in der Lobby', () => {
   });
 });
 
-describe('Ich trau mir das zu: Abzüge nie höher als der Chipstand', () => {
-  it('verfehlt kostet höchstens den Chipstand, und die Auflösung zeigt genau das', () => {
+describe('Ich trau mir das zu: verfehlt kostet nichts', () => {
+  it('verfehlt bringt dem Bieter nichts und kostet ihn nichts, auch bei wenig Chips', () => {
     let z = wetten(bieteUndRaus(20), [
       [false, 0],
       [false, 0],
       [false, 0],
     ]);
     expect(z.schritt).toBe('liefern');
-    // a hat nur 150 Chips, verfehlte 20 Antworten würden 200 kosten.
     const arm = kontext(leute.map((s) => (s.id === a ? { ...s, chips: 150 } : s)));
     const e = ok(spiel.reduce(z, { typ: 'zeitAbgelaufen', spieler: a }, arm));
     z = e.zustand;
     expect(z.schritt).toBe('aufloesung');
-    expect(e.chips).toEqual({ [a]: -150 });
-    expect(z.verlauf.at(-1)).toEqual({ [a]: -150 });
-    expect(spiel.posten!(z)![a]).toEqual([{ art: 'gebotVerfehlt', betrag: -150, anzahl: 20 }]);
+    expect(e.chips?.[a] ?? 0).toBe(0);
+    expect(z.verlauf.at(-1)?.[a] ?? 0).toBe(0);
+    expect(spiel.posten!(z)![a]).toBeUndefined();
     expect(postenAbweichung(e.chips!, spiel.posten!(z))).toBeNull();
   });
 
@@ -391,7 +392,7 @@ describe('Ich trau mir das zu: Abzüge nie höher als der Chipstand', () => {
       z = tu(z, { typ: 'antwort', spieler: a, text }).zustand;
     }
     expect(z.schritt).toBe('aufloesung');
-    expect(z.verlauf.at(-1)).toEqual({ [a]: 60, [b]: 100, [c]: -100 });
+    expect(z.verlauf.at(-1)).toEqual({ [a]: 195, [b]: 100, [c]: -100 });
     expect(spiel.statistik(z)).toEqual({ [a]: { richtigWissen: 1 } });
   });
 });

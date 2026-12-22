@@ -45,9 +45,9 @@ describe('Halbe-halbe: Gruppen', () => {
     expect(bildeGruppen(['a', 'b', 'c'])).toEqual([['a', 'b', 'c']]);
   });
 
-  it('Topf: 100 pro Kopf', () => {
-    expect(topf(['a', 'b'])).toBe(200);
-    expect(topf(['a', 'b', 'c'])).toBe(300);
+  it('Topf: 75 pro Kopf', () => {
+    expect(topf(['a', 'b'])).toBe(150);
+    expect(topf(['a', 'b', 'c'])).toBe(225);
   });
 
   it('jeder spielt mit, und die zweite Runde hat möglichst neue Partner', () => {
@@ -72,19 +72,19 @@ describe('Halbe-halbe: Gruppen', () => {
 });
 
 describe('Halbe-halbe: Wertung (Teilen oder Nehmen)', () => {
-  it('Paar: beide teilen, jeder bekommt 100', () => {
+  it('Paar: beide teilen, jeder bekommt 75', () => {
     expect(werteGruppe(['a', 'b'], { a: 'teilen', b: 'teilen' })).toEqual({
       ausgang: 'geteilt',
       nehmer: [],
-      chips: { a: 100, b: 100 },
+      chips: { a: 75, b: 75 },
     });
   });
 
-  it('Paar: einer nimmt, er bekommt den ganzen Topf (200), der andere nichts', () => {
+  it('Paar: einer nimmt, er bekommt den ganzen Topf (150), der andere nichts', () => {
     expect(werteGruppe(['a', 'b'], { a: 'teilen', b: 'nehmen' })).toEqual({
       ausgang: 'genommen',
       nehmer: ['b'],
-      chips: { a: 0, b: 200 },
+      chips: { a: 0, b: 150 },
     });
   });
 
@@ -96,17 +96,17 @@ describe('Halbe-halbe: Wertung (Teilen oder Nehmen)', () => {
     });
   });
 
-  it('Dreiergruppe: alle teilen je 100, genau einer nimmt 300, zwei nehmen nichts', () => {
+  it('Dreiergruppe: alle teilen je 75, genau einer nimmt 225, zwei nehmen nichts', () => {
     const g = ['a', 'b', 'c'];
     expect(werteGruppe(g, { a: 'teilen', b: 'teilen', c: 'teilen' }).chips).toEqual({
-      a: 100,
-      b: 100,
-      c: 100,
+      a: 75,
+      b: 75,
+      c: 75,
     });
     expect(werteGruppe(g, { a: 'teilen', b: 'teilen', c: 'nehmen' }).chips).toEqual({
       a: 0,
       b: 0,
-      c: 300,
+      c: 225,
     });
     expect(werteGruppe(g, { a: 'nehmen', b: 'teilen', c: 'nehmen' })).toMatchObject({
       ausgang: 'leer',
@@ -150,9 +150,9 @@ describe('Halbe-halbe: Ablauf', () => {
     const r = allesWaehlen(z, { [g2![0]!]: 'nehmen', [g2![1]!]: 'nehmen' });
     expect(r.zustand.schritt).toBe('aufloesung');
     expect(erste).toBe(g1![0]);
-    expect(r.chips).toEqual({ [g1![0]!]: 200 });
+    expect(r.chips).toEqual({ [g1![0]!]: 150 });
     expect(postenAbweichung(r.chips, spiel.posten!(r.zustand))).toBeNull();
-    expect(spiel.posten!(r.zustand)).toEqual({ [g1![0]!]: [{ art: 'genommen', betrag: 200 }] });
+    expect(spiel.posten!(r.zustand)).toEqual({ [g1![0]!]: [{ art: 'genommen', betrag: 150 }] });
     const a = ansicht(r.zustand);
     expect(a.gruppen.map((g) => g.ausgang)).toEqual(['genommen', 'leer']);
     expect(a.karten[g1![1]!]).toBe('teilen');
@@ -176,16 +176,16 @@ describe('Halbe-halbe: Ablauf', () => {
     expect(spiel.fertig(z)).toBe(true);
   });
 
-  it('wer dreimal teilt, bekommt 300', () => {
+  it('wer dreimal teilt, bekommt 225', () => {
     let z = neu();
     let summe = 0;
     for (let runde = 0; runde < 3; runde += 1) {
       const r = allesWaehlen(tu(z, { typ: 'verhandelt' }).zustand);
       summe += r.chips?.s1 ?? 0;
-      expect(spiel.posten!(r.zustand)!.s1).toEqual([{ art: 'geteilt', betrag: 100 }]);
+      expect(spiel.posten!(r.zustand)!.s1).toEqual([{ art: 'geteilt', betrag: 75 }]);
       z = tu(r.zustand, { typ: 'weiter' }).zustand;
     }
-    expect(summe).toBe(300);
+    expect(summe).toBe(225);
   });
 
   it('keine Obergrenze: nach zweimal Teilen bringt Nehmen in Runde 3 den ganzen Topf', () => {
@@ -195,7 +195,7 @@ describe('Halbe-halbe: Ablauf', () => {
       z = tu(allesWaehlen(tu(z, { typ: 'verhandelt' }).zustand).zustand, { typ: 'weiter' }).zustand;
     }
     const r = allesWaehlen(tu(z, { typ: 'verhandelt' }).zustand, { s1: 'nehmen' });
-    expect(r.chips?.s1).toBe(200);
+    expect(r.chips?.s1).toBe(150);
     expect(postenAbweichung(r.chips, spiel.posten!(r.zustand))).toBeNull();
   });
 
@@ -207,7 +207,7 @@ describe('Halbe-halbe: Ablauf', () => {
     const r = spiel.spielerEntfernt!(z, reihe[3]!, k4);
     expect(r.zustand.schritt).toBe('aufloesung');
     // Der Partner des Gegangenen teilt allein: Er bekommt seinen Anteil.
-    expect(r.chips?.[reihe[2]!]).toBe(100);
+    expect(r.chips?.[reihe[2]!]).toBe(75);
   });
 
   it('Lobby: alle wählen gleichzeitig, fremde Karten bleiben beim Host', () => {

@@ -420,12 +420,13 @@ export const FUENF_HINWEISE = {
 
 /** Ich trau mir das zu (DECISIONS.md „Ich trau mir das zu: Ablauf und Sonderfälle“). */
 export const ICH_TRAU = {
-  /** Gebot geschafft: pro gebotener Antwort. */
-  proAntwort: 20,
-  /** Gebot geschafft: höchstens so viel pro Thema. */
-  maxGewinn: 200,
-  /** Gebot verfehlt: pro gebotener Antwort (negativ). */
-  verfehltProAntwort: -10,
+  /**
+   * Gebot geschafft: pro gebotener Antwort, dazu einmal `geschafftBonus`. Verfehlt bringt nichts und
+   * kostet nichts (Lars 22.12.2026, DECISIONS.md „Ich trau mir das zu: 15 pro Antwort und 150 fürs
+   * Schaffen“; vorher +20 pro Antwort bis 200, verfehlt −10 pro Antwort).
+   */
+  proAntwort: 15,
+  geschafftBonus: 150,
   /** Kleinstes und größtes Gebot. */
   minGebot: 3,
   maxGebot: 30,
@@ -443,8 +444,11 @@ export const ICH_TRAU = {
 
 /** Halbe-halbe (DECISIONS.md „Halbe-halbe: Teilen oder Nehmen“). */
 export const HALBE_HALBE = {
-  /** Topf pro Kopf: Paar 200, Dreiergruppe 300. Alle teilen: jeder bekommt so viel. */
-  proKopf: 100,
+  /**
+   * Topf pro Kopf: Paar 150, Dreiergruppe 225. Alle teilen: jeder bekommt so viel (Lars 22.12.2026,
+   * DECISIONS.md „Halbe-halbe: 75 Chips pro Kopf“; vorher 100).
+   */
+  proKopf: 75,
   /** Runden pro Auftritt, jedes Mal neue Gruppen (Wunsch des Nutzers 21.12., vorher 2). */
   runden: 3,
   /** Laut verhandeln. */

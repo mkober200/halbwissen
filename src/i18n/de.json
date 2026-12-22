@@ -564,7 +564,7 @@
       "schritt1": "Ein Thema erscheint, zum Beispiel Automarken. Reihum bietet jeder, wie viele Antworten er in 60 Sekunden eintippt. Der Erste muss bieten, danach darf man aussteigen.",
       "schritt2": "Die anderen wetten, ob der Höchstbietende es schafft.",
       "schritt3": "Er tippt los. Kennt die App eine Antwort nicht, entscheidet ihr: Zählt das?",
-      "chips": "Geschafft: +20 pro gebotener Antwort, höchstens +200. Verfehlt: −10 pro gebotener Antwort. Wetten: doppelt oder nichts.",
+      "chips": "Geschafft: +15 pro gebotener Antwort und +150 dazu. Verfehlt: nichts. Wetten: doppelt oder nichts.",
       "lobby": {
         "schritt3": "Er tippt auf seinem Handy, alle sehen die Treffer. Kennt die App eine Antwort nicht, entscheidet der Host: Zählt das?"
       }
@@ -572,10 +572,10 @@
     "halbeHalbe": {
       "name": "Halbe-halbe",
       "prinzip": "Teilt ihr, oder nimmt einer alles?",
-      "schritt1": "Die App teilt euch in Paare, bei ungerader Zahl gibt es eine Dreiergruppe. Jede Gruppe hat einen Topf: 100 Chips pro Kopf.",
+      "schritt1": "Die App teilt euch in Paare, bei ungerader Zahl gibt es eine Dreiergruppe. Jede Gruppe hat einen Topf: 75 Chips pro Kopf.",
       "schritt2": "Alle verhandeln 45 Sekunden laut. Dann legt jeder verdeckt eine Karte ab: Teilen oder Nehmen.",
       "schritt3": "Die Karten werden umgedreht. Drei Runden mit neuen Gruppen.",
-      "chips": "Alle teilen: jeder 100. Nimmt genau einer: Er bekommt den ganzen Topf, die anderen nichts. Nehmen mehrere: Keiner bekommt etwas.",
+      "chips": "Alle teilen: jeder 75. Nimmt genau einer: Er bekommt den ganzen Topf, die anderen nichts. Nehmen mehrere: Keiner bekommt etwas.",
       "lobby": {
         "schritt2": "Alle verhandeln 45 Sekunden laut. Dann legt jeder auf seinem Handy verdeckt eine Karte ab: Teilen oder Nehmen."
       }
@@ -800,7 +800,7 @@
       "p1": "Schätz & Wette: 3 Fragen, bei jeder setzt du neu. Mit dem Joker „Antwort klauen“ suchst du dir eine der 3 Fragen aus; ohne Wahl gilt die letzte. Bei dieser Frage setzt du nur und tippst nichts ein. In Fachgebiet siehst du mit diesem Joker die Fragen nur an und antwortest nicht.",
       "p2": "Summen: Der Summer sieht 2 bekannte Songs und darf bis zu 5-mal neue holen. Ist der gerufene Titel nur fast richtig, zum Beispiel „Break Free“ statt „I Want to Break Free“, bekommen Rater und Summer je 50 statt 100 Chips.",
       "p3": "Top-10-Liste und Exot: Tippfehler erkennt die App selbst, zum Beispiel „Duseldorff“ für Düsseldorf. Liegt es weiter daneben, entscheidet ihr mit „Zählt das?“.",
-      "p4": "Hier kann man Chips verlieren: Ich trau mir das zu (Gebot verfehlt: −10 pro gebotener Antwort), Wundertüte (mehr geboten, als drin ist) und Der Topf (viel gegeben, die anderen wenig). Bei Halbe-halbe geht leer aus, wer teilt, während ein anderer nimmt; nehmen mehrere, bekommt keiner etwas."
+      "p4": "Hier kann man Chips verlieren: Wundertüte (mehr geboten, als drin ist) und Der Topf (viel gegeben, die anderen wenig). Bei Halbe-halbe geht leer aus, wer teilt, während ein anderer nimmt; nehmen mehrere, bekommt keiner etwas."
     },
     "lobby": {
       "titel": "In der Lobby",
@@ -1781,7 +1781,7 @@
     "verhandelt": "Jetzt laut verhandeln",
     "warten": "Die anderen wählen noch",
     "lobbyEigene": "Deine Karte: {{wahl}}",
-    "regel": "Alle teilen: jeder 100. Nimmt genau einer: Er bekommt den ganzen Topf. Nehmen mehrere: Keiner bekommt etwas.",
+    "regel": "Alle teilen: jeder 75. Nimmt genau einer: Er bekommt den ganzen Topf. Nehmen mehrere: Keiner bekommt etwas.",
     "topf": "{{betrag}} im Topf",
     "fertigVerhandelt": "Fertig verhandelt",
     "mit": "Deine Gruppe: du und {{namen}}",

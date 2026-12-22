@@ -4,8 +4,8 @@
  * 60 Sekunden eintippt, oder steigt aus. Die anderen wetten, ob der Höchstbietende es schafft.
  * Dann tippt er (60 Sekunden); die App prüft gegen die Liste, Unbekanntes entscheidet die Runde („Zählt das?“).
  *
- * Geschafft: +20 pro gebotener Antwort, höchstens +200 pro Thema. Verfehlt: −10 pro gebotener
- * Antwort. Wetten: doppelt oder nichts.
+ * Geschafft: +15 pro gebotener Antwort und +150 dazu. Verfehlt: nichts. Wetten: doppelt oder
+ * nichts.
  */
 import { meintDasselbe, naehe, normalisiere } from '../../content/antwort';
 import type {
@@ -81,11 +81,9 @@ export function hoechstesGebot(thema: Pick<Thema, 'antworten'>): number {
   return Math.min(ICH_TRAU.maxGebot, thema.antworten.length);
 }
 
-/** Chips für den Bieter vor dem Deckel pro Auftritt. */
+/** Chips für den Bieter: geschafft 15 pro gebotener Antwort plus 150, verfehlt nichts. */
 export function bieterChips(zahl: number, geschafft: boolean): number {
-  return geschafft
-    ? Math.min(ICH_TRAU.maxGewinn, zahl * ICH_TRAU.proAntwort)
-    : zahl * ICH_TRAU.verfehltProAntwort;
+  return geschafft ? zahl * ICH_TRAU.proAntwort + ICH_TRAU.geschafftBonus : 0;
 }
 
 /**
@@ -188,8 +186,7 @@ function chipsDerAufloesung(z: IchTrauZustand, geschafft: boolean): Record<Spiel
     .map(([id, w]) => ({ spieler: id, einsatz: w!.einsatz, richtig: w!.schafft === geschafft }));
   const chips = werteWetten(eintraege);
   if (!wer || !z.teilnehmer.includes(wer)) return chips;
-  // Höchstens +200 pro Thema (`bieterChips`), aber keine Obergrenze pro Auftritt (DECISIONS.md
-  // „Keine versteckten Obergrenzen mehr“).
+  // Keine Obergrenze (DECISIONS.md „Keine versteckten Obergrenzen mehr“).
   return addiere(chips, { [wer]: bieterChips(z.gebot!.zahl, geschafft) });
 }
 

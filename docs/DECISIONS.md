@@ -3061,3 +3061,23 @@ Format pro Eintrag:
 - **Betrifft:** „Hintergrundmusik“ (Musik „Casino-Lounge“ als WAV).
 - **Entscheidung:** Die Hintergrundmusik liegt jetzt als AAC-Datei `assets/klaenge/musik.m4a` in der App (gut 0,8 MB statt 3,8 MB). Musik, Länge und Lautstärke bleiben gleich (gemessener Abstand zur WAV-Fassung rund 49 dB, also nicht hörbar). Die Lücke an der Naht, wegen der die Musik bisher WAV war, verhindert eine sample-genaue Schnittliste in der Datei: Sie schneidet den Anlauf des Kodierers und die Füllstille am Ende weg; vor der Schleife steht zum Einschwingen ihr letztes Stück, das ebenfalls weggeschnitten wird (`scripts/schleifePacken.ts`, aufgerufen von `npm run klaenge`, braucht ffmpeg). iOS (AVPlayer) und Android (ExoPlayer) halten sich an diese Schnittliste. Die kurzen Klänge bleiben WAV, weil sie ohne Verzögerung einsetzen müssen.
 - **Begründung:** Lars am 22.12.2026: App kleiner machen, „ohne auf was in der App verzichten zu müssen“.
+
+## 2026-12-22 · Halbe-halbe: 75 Chips pro Kopf
+
+- **Betrifft:** „Halbe-halbe: Teilen oder Nehmen“, Spielkarte, Lobby-Regeltext, Erklärung.
+- **Entscheidung:** Der Topf hat 75 Chips pro Kopf statt 100: Paar 150, Dreiergruppe 225. Alle teilen: jeder 75. Nimmt genau einer: Er bekommt den ganzen Topf. Nehmen mehrere: Keiner bekommt etwas. 3 Runden mit neuen Gruppen und keine Obergrenze bleiben.
+  - Spielkarte „Halbe-halbe“:
+    - Prinzip: Teilt ihr, oder nimmt einer alles?
+    - 1. Die App teilt euch in Paare, bei ungerader Zahl gibt es eine Dreiergruppe. Jede Gruppe hat einen Topf: 75 Chips pro Kopf. 2. Alle verhandeln 45 Sekunden laut. Dann legt jeder verdeckt eine Karte ab: Teilen oder Nehmen. 3. Die Karten werden umgedreht. Drei Runden mit neuen Gruppen.
+    - Chips: Alle teilen: jeder 75. Nimmt genau einer: Er bekommt den ganzen Topf, die anderen nichts. Nehmen mehrere: Keiner bekommt etwas.
+- **Begründung:** Nachrechnung aller Spiele am 22.12.2026 abends (geschätzte Trefferquoten): Halbe-halbe brachte im Schnitt etwa 260 Chips pro Spieler und Auftritt, die meisten anderen Spiele 40 bis 120. Mit 75 pro Kopf sind es etwa 195. Lars am 22.12.2026 auf den Vorschlag „50 pro Kopf“: „ne dann 75“.
+
+## 2026-12-22 · Ich trau mir das zu: 15 pro Antwort und 150 fürs Schaffen
+
+- **Betrifft:** „Ich trau mir das zu: Ablauf und Sonderfälle“, „Keine versteckten Obergrenzen mehr“, Spielkarte, Anleitung „Besondere Regeln“, Erklärung.
+- **Entscheidung:** Schafft der Höchstbietende sein Gebot, bekommt er +15 pro gebotener Antwort und +150 dazu, ohne Obergrenze (Gebot 10: +300). Verfehlt er es, bekommt er nichts und verliert nichts (vorher −10 pro gebotener Antwort). Die Wetten der anderen bleiben doppelt oder nichts. Die Anleitung nennt das Spiel nicht mehr bei „Hier kann man Chips verlieren“.
+  - Spielkarte „Ich trau mir das zu“:
+    - Prinzip: Biete, wie viele du schaffst, und dann liefere.
+    - 1. Ein Thema erscheint, zum Beispiel Automarken. Reihum bietet jeder, wie viele Antworten er in 60 Sekunden eintippt. Der Erste muss bieten, danach darf man aussteigen. 2. Die anderen wetten, ob der Höchstbietende es schafft. 3. Er tippt los. Kennt die App eine Antwort nicht, entscheidet ihr: Zählt das?
+    - Chips: Geschafft: +15 pro gebotener Antwort und +150 dazu. Verfehlt: nichts. Wetten: doppelt oder nichts.
+- **Begründung:** Nachrechnung aller Spiele am 22.12.2026 abends: Das Spiel brachte im Schnitt nur etwa 25 Chips pro Spieler, weil nur einer liefert und ein Fehlschlag kostet. Lars am 22.12.2026: „ich traum mir das zu sollte 150 bekommen weil die anderen ja auch wetten können“ und „pro richtige antwort 15 und wenn man es schafft zusätzlich 150 wenn nicht gibt es garnichts“.

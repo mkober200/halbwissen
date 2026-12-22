@@ -522,7 +522,7 @@
         },
         {
           "bild": "5-chips.jpg",
-          "text": "Geschafft bringt 20 Chips pro gebotener Antwort, höchstens 200. Verfehlt kostet 10 Chips pro gebotener Antwort. Die Wetten gelten doppelt oder nichts."
+          "text": "Geschafft bringt 15 Chips pro gebotener Antwort und 150 dazu. Verfehlt bringt nichts, kostet aber auch nichts. Die Wetten gelten doppelt oder nichts."
         }
       ]
     },
@@ -530,7 +530,7 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Halbe-halbe. Die App teilt euch in Paare ein, bei ungerader Zahl gibt es eine Dreiergruppe. Jede Gruppe hat einen Topf mit 100 Chips pro Kopf."
+          "text": "Halbe-halbe. Die App teilt euch in Paare ein, bei ungerader Zahl gibt es eine Dreiergruppe. Jede Gruppe hat einen Topf mit 75 Chips pro Kopf."
         },
         {
           "bild": "2-waehlen.jpg",
@@ -542,7 +542,7 @@
         },
         {
           "bild": "4-chips.jpg",
-          "text": "Teilen alle, bekommt jeder 100. Nimmt genau einer, bekommt er den ganzen Topf, und die anderen gehen leer aus. Nehmen mehrere, bekommt keiner etwas."
+          "text": "Teilen alle, bekommt jeder 75. Nimmt genau einer, bekommt er den ganzen Topf, und die anderen gehen leer aus. Nehmen mehrere, bekommt keiner etwas."
         }
       ]
     },

@@ -2,7 +2,7 @@
  * Halbe-halbe (DECISIONS.md „Halbe-halbe: Teilen oder Nehmen“): Die App teilt alle in Paare,
  * bei ungerader Zahl gibt es genau eine Dreiergruppe. Jede Gruppe hat einen Topf (100 pro Kopf).
  * Alle verhandeln 45 Sekunden gleichzeitig laut, dann wählt jeder verdeckt „Teilen“ oder
- * „Nehmen“. Alle teilen: jeder 100. Genau einer nimmt: er bekommt den ganzen Topf. Nehmen
+ * „Nehmen“. Alle teilen: jeder 75. Genau einer nimmt: er bekommt den ganzen Topf. Nehmen
  * mehrere: keiner etwas. Drei Runden mit neuen Gruppen.
  */
 import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
