@@ -81,6 +81,7 @@ import topZehn003 from '../../content/topZehn/paket-003.json';
 import topZehn004 from '../../content/topZehn/paket-004.json';
 import zeitstrahl005 from '../../content/zeitstrahl/paket-005.json';
 import zeitstrahl006 from '../../content/zeitstrahl/paket-006.json';
+import { eintragFreigeschaltet, type Freischaltung, OHNE_KAUF } from '../entitlements';
 import { type InhaltsSpiel, SPIEL_SCHEMAS } from './registry';
 import type { Pools } from './ziehen';
 
@@ -168,9 +169,11 @@ export const GEBUENDELTE_DATEIEN: Readonly<Record<string, unknown>> = {
 
 /**
  * Liest alle gebündelten Dateien und behält nur gültige Einträge. Ungültige fallen hier
- * still heraus; `npm run content:validate` meldet sie schon vor dem Bauen.
+ * still heraus; `npm run content:validate` meldet sie schon vor dem Bauen. Einträge aus
+ * Zusatzpaketen (Tag `paket:…`) kommen nur mit Vollversion dazu; ohne Angabe nie
+ * (DECISIONS „Zusatzpakete der Vollversion“).
  */
-export function ladeGebuendeltePools(): Pools {
+export function ladeGebuendeltePools(stand: Freischaltung = OHNE_KAUF): Pools {
   const pools = Object.fromEntries(
     Object.keys(SPIEL_SCHEMAS).map((spiel) => [spiel, [] as unknown[]]),
   ) as Record<InhaltsSpiel, unknown[]>;
@@ -180,7 +183,9 @@ export function ladeGebuendeltePools(): Pools {
     if (!schema || !Array.isArray(daten)) continue;
     for (const eintrag of daten) {
       const ergebnis = schema.safeParse(eintrag);
-      if (ergebnis.success) pools[spiel].push(ergebnis.data);
+      if (ergebnis.success && eintragFreigeschaltet(ergebnis.data.tags, stand)) {
+        pools[spiel].push(ergebnis.data);
+      }
     }
   }
   return pools as unknown as Pools;

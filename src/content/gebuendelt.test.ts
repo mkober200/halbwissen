@@ -90,3 +90,21 @@ describe('Gebündelte Inhalte (SPEC 17.8)', () => {
     expect(gezogen.every((e) => e.altersstufe === 'familie')).toBe(true);
   });
 });
+
+describe('Zusatzpakete (DECISIONS „Zusatzpakete der Vollversion“)', () => {
+  const mitPaket = (pools: Record<string, readonly { tags: readonly string[] }[]>) =>
+    Object.values(pools)
+      .flat()
+      .filter((e) => e.tags.some((t) => t.startsWith('paket:'))).length;
+
+  it('lässt Paket-Einträge ohne Vollversion weg', () => {
+    expect(mitPaket(ladeGebuendeltePools() as never)).toBe(0);
+  });
+
+  it('nimmt mit Vollversion alle Paket-Einträge auf', () => {
+    const roh = Object.values(GEBUENDELTE_DATEIEN)
+      .flat()
+      .filter((e) => (e as { tags?: string[] }).tags?.some((t) => t.startsWith('paket:'))).length;
+    expect(mitPaket(ladeGebuendeltePools({ vollversion: true }) as never)).toBe(roh);
+  });
+});
