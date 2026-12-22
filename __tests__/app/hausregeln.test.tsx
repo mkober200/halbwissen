@@ -72,7 +72,7 @@ describe('Hausregeln', () => {
     );
   });
 
-  it('schaltet ganze Säulen, lässt aber nie alle Spiele aus', async () => {
+  it('schaltet ganze Säulen, lässt aber immer 4 Spiele an', async () => {
     await render(<Hausregeln />);
     for (const saeule of ['wissen', 'bluff', 'soziales']) {
       await fireEvent.press(screen.getByTestId(`hausregeln-saeule-${saeule}`));
@@ -80,7 +80,7 @@ describe('Hausregeln', () => {
     expect(screen.queryByTestId('hausregeln-letztes')).toBeNull();
     await fireEvent.press(screen.getByTestId('hausregeln-saeule-skill'));
     expect(screen.getByTestId('hausregeln-letztes')).toHaveTextContent(
-      'Mindestens ein Spiel bleibt an.',
+      /Mindestens 4 Spiele, die schon zu dritt gehen, bleiben an\./,
     );
     expect(werte().abgewaehlteSpiele.length).toBeLessThan(SPIEL_IDS.length);
     // „Alle an“ holt eine Säule zurück.

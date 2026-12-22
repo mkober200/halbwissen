@@ -125,6 +125,25 @@ export function gruppiere(
   return [...nachWurzel.values()].map((g) => ({ ...g, anzeige: anzeigeVon(g.texte) }));
 }
 
+/**
+ * Alle verschiedenen Schreibweisen einer Karte, die Anzeige zuerst. Legt die Runde zwei Karten
+ * zusammen, bleibt so jede Antwort lesbar („Superman / Spider-Man“), nichts wird umbenannt.
+ */
+export function schreibweisen(gruppe: Gruppe): string[] {
+  const formen = new Set<string>();
+  return [gruppe.anzeige, ...gruppe.texte].filter((text) => {
+    const f = form(text);
+    if (formen.has(f)) return false;
+    formen.add(f);
+    return true;
+  });
+}
+
+/** Was dieser Spieler selbst geschrieben hat (die Karte kann anders heißen). */
+export function eigeneAntwort(gruppe: Gruppe, spieler: SpielerId): string {
+  return gruppe.texte[gruppe.spieler.indexOf(spieler)] ?? gruppe.anzeige;
+}
+
 /** Chips: +50 pro anderem Spieler in derselben Gruppe, ohne Obergrenze. */
 export function chipsFuer(gruppen: readonly Gruppe[]): ChipAenderung {
   const chips: Record<SpielerId, number> = {};

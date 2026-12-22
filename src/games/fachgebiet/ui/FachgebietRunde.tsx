@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+
+import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { StyleSheet, View } from 'react-native';
 
 import type { SpielerId } from '@/engine/typen';
@@ -90,6 +92,7 @@ function Setzen({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId }
   const { t } = useTranslation();
   const teilnehmer = z.teilnehmer.map((id) => spielerMitId(spieler, id));
   const nameVon = (id: SpielerId | null) => (id ? spielerMitId(spieler, id).name : '');
+  const lobby = useLobbyZug();
   return (
     <View style={styles.block}>
       <FrageKopf
@@ -99,7 +102,9 @@ function Setzen({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId }
       />
       {z.klauen?.[wer] ? (
         <Schrift art="klein" mittig testID="klaut-alles">
-          {t('fachgebiet.klautAlles', { name: nameVon(z.klauen[wer] ?? null) })}
+          {t(lobby ? 'fachgebiet.klautAllesLobby' : 'fachgebiet.klautAlles', {
+            name: nameVon(z.klauen[wer] ?? null),
+          })}
         </Schrift>
       ) : null}
       <SiegerwetteEingabe

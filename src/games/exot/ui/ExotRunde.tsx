@@ -40,7 +40,8 @@ export function ExotRunde(props: Props) {
   if (z.schritt === 'schreiben' && am) {
     return (
       <Reihum
-        key={schritt.name}
+        // Pro Spieler neu: sonst fehlen die Weitergabe und die frische Uhr für den Nächsten.
+        key={`${schritt.name}-${am}`}
         spieler={spielerMitId(spieler, am)}
         geheim
         timerMs={schritt.timerMs}

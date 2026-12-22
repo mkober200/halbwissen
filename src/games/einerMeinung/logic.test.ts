@@ -6,6 +6,7 @@ import type { Frage } from './inhalt';
 import {
   ansicht,
   chipsFuer,
+  eigeneAntwort,
   einerMeinung,
   type EinerMeinungAktion,
   type EinerMeinungZustand,
@@ -13,6 +14,7 @@ import {
   gleicheAntwort,
   gruppiere,
   legeZusammen,
+  schreibweisen,
 } from './logic';
 
 type Aktion = EinerMeinungAktion | BasisAktion;
@@ -94,6 +96,51 @@ describe('Einer Meinung (SPEC 6.13)', () => {
       gruppen[1],
       { anzeige: 'Panda', spieler: ['s4', 's1'], texte: ['Panda', 'Löwe'] },
     ]);
+  });
+
+  it('hält Spider-Man und Superman auseinander, auch mit Tippfehlern (Meldung des Nutzers 22.12.2026)', () => {
+    const helden: Frage = {
+      id: 'eim-000132',
+      frage: 'Welchen Superhelden kennt jedes Kind?',
+      synonyme: [
+        ['Spider-Man', 'Spinnenmann'],
+        ['Superman', 'Supermann'],
+      ],
+    };
+    for (const spinne of ['Spider-Man', 'spinnenmann', 'Spiderman', 'Spidermann']) {
+      for (const super_ of ['Superman', 'Supermann', 'superman']) {
+        expect([spinne, super_, gleicheAntwort(spinne, super_, helden)]).toEqual([
+          spinne,
+          super_,
+          false,
+        ]);
+      }
+    }
+    const gruppen = gruppiere(
+      { s1: 'Superman', s2: 'Spider-Man', s3: 'spinnenmann', s4: 'Supermann' },
+      ids,
+      helden,
+    );
+    expect(gruppen.map((g) => [g.anzeige, g.spieler])).toEqual([
+      ['Superman', ['s1', 's4']],
+      ['Spider-Man', ['s2', 's3']],
+    ]);
+  });
+
+  it('benennt beim Zusammenlegen nichts um: Die Karte zeigt alle Schreibweisen, jeder behält seine Antwort', () => {
+    const gruppen = [
+      { anzeige: 'Spider-Man', spieler: ['s2', 's3'], texte: ['Spider-Man', 'spinnenmann'] },
+      { anzeige: 'Superman', spieler: ['s1'], texte: ['Superman'] },
+    ];
+    const [karte] = legeZusammen(gruppen, 0, 1);
+    expect(schreibweisen(karte!)).toEqual(['Superman', 'Spider-Man', 'spinnenmann']);
+    expect(eigeneAntwort(karte!, 's1')).toBe('Superman');
+    expect(eigeneAntwort(karte!, 's2')).toBe('Spider-Man');
+    expect(eigeneAntwort(karte!, 's3')).toBe('spinnenmann');
+    // Gleiche Schreibweisen stehen nur einmal da.
+    expect(
+      schreibweisen({ anzeige: 'Bier', spieler: ['s1', 's2'], texte: ['bier', 'Bier'] }),
+    ).toEqual(['Bier']);
   });
 
   it('läuft ab: geheim schreiben, zusammenlegen, auflösen mit Chips, nächste Frage', () => {

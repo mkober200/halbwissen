@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, TextInput, View } from 'react-native';
 
@@ -44,6 +44,7 @@ export function TopZehnRunde(props: Props) {
   const schritt = topZehn.schritt(z);
   const am = schritt.offen[0];
   const [schlussGesehen, setSchlussGesehen] = useState(false);
+  const zurAufloesung = useCallback(() => setSchlussGesehen(true), []);
   if (z.schritt === 'nennen' && am) {
     return (
       <Reihum
@@ -60,10 +61,10 @@ export function TopZehnRunde(props: Props) {
   }
   if (z.schritt === 'pruefen') return <Pruefen key={schritt.name} {...props} />;
   if (z.schritt === 'aufloesung') {
-    // Am einen Handy erst in Ruhe lesen, was zuletzt passiert ist, dann die Chips (Wunsch des
-    // Nutzers 22.12.2026: sonst ging es zu schnell zur Verteilung).
-    if (z.modus === 'einHandy' && !schlussGesehen) {
-      return <Schluss {...props} onWeiter={() => setSchlussGesehen(true)} />;
+    // Erst in Ruhe lesen, was zuletzt passiert ist, dann die Chips (Wunsch des Nutzers
+    // 22.12.2026: sonst ging es zu schnell zur Verteilung). In der Lobby tippt jeder für sich.
+    if (!schlussGesehen) {
+      return <Schluss {...props} onWeiter={zurAufloesung} />;
     }
     return (
       <Spannung key="tz-aufloesung">
@@ -74,11 +75,22 @@ export function TopZehnRunde(props: Props) {
   return null;
 }
 
-/** Ein Handy: Der letzte Zug und die Liste, wie sie am Ende steht, bevor die Chips kommen. */
+/** Lobby: So lange steht der letzte Zug da, bevor die Chips von selbst kommen. */
+export const SCHLUSS_LOBBY_MS = 5_000;
+
+/** Der letzte Zug und die Liste, wie sie am Ende steht, bevor die Chips kommen. */
 function Schluss(props: Props & { onWeiter: () => void }) {
   const { zustand: z, spieler, onWeiter } = props;
   const { t } = useTranslation();
   const zug = z.zuege[z.zuege.length - 1];
+  // Lobby: Nach ein paar Sekunden geht es von selbst weiter, damit kein Handy (und kein
+  // Zuschauer am Fernseher) hängen bleibt.
+  const lobby = z.modus === 'lobby';
+  useEffect(() => {
+    if (!lobby) return;
+    const warte = setTimeout(onWeiter, SCHLUSS_LOBBY_MS);
+    return () => clearTimeout(warte);
+  }, [lobby, onWeiter]);
   return (
     <View style={styles.block} testID="tz-schluss">
       <Titel {...props} />

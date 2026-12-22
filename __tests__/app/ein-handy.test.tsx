@@ -168,7 +168,7 @@ describe('Ein Handy: Spieler wählen', () => {
     expect(z.plan.filter((p) => p.id !== 'finale')).toHaveLength(moeglich);
   });
 
-  it('sperrt den Start, wenn keins der ausgewählten Spiele zur Spielerzahl passt', async () => {
+  it('hält immer 4 Spiele plus Finale spielbar, auch wenn (aus einer älteren Version) fast alles abgewählt ist', async () => {
     await mitspieler.merke(
       [
         { id: 'm1', name: 'Ben', avatar: null },
@@ -184,10 +184,11 @@ describe('Ein Handy: Spieler wählen', () => {
     }));
     await render(<EinHandy />);
     await geladen();
+    // Nur zwei Spiele ab 4 Spielern wären an: Vier Spiele, die zu dritt gehen, kommen dazu.
     expect(screen.getByTestId('ein-handy-kuerzer')).toHaveTextContent(
-      /Keins eurer ausgewählten Spiele geht mit 3 Spielern/,
+      /spielt ihr 4 Spiele und das Finale/,
     );
-    expect(screen.getByTestId('ein-handy-starten')).toBeDisabled();
+    expect(screen.getByTestId('ein-handy-starten')).not.toBeDisabled();
   });
 
   it('holt entfernte Mitspieler mit einem Tipp zurück', async () => {

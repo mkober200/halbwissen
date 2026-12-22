@@ -11,6 +11,14 @@ import {
 } from './hausregeln';
 
 const DREI: SpielId[] = ['schaetzWette', 'werVonUns', 'innereUhr'];
+const SECHS: SpielId[] = [
+  'schaetzWette',
+  'werVonUns',
+  'fachgebiet',
+  'glaubstDuMir',
+  'innereUhr',
+  'chipturm',
+];
 
 describe('Hausregeln (SPEC 15.2)', () => {
   it('sind ohne gespeicherte Werte: Joker an, kein Spiel abgewählt', () => {
@@ -36,24 +44,41 @@ describe('Hausregeln (SPEC 15.2)', () => {
   });
 
   it('schalten ein Spiel aus und wieder an', () => {
-    const aus = schalteSpiel(DREI, [], 'innereUhr', false);
+    const aus = schalteSpiel(SECHS, [], 'innereUhr', false);
     expect(aus).toEqual(['innereUhr']);
-    expect(schalteSpiel(DREI, aus!, 'innereUhr', true)).toEqual([]);
+    expect(schalteSpiel(SECHS, aus!, 'innereUhr', true)).toEqual([]);
   });
 
-  it('lassen das letzte Spiel nicht abwählen', () => {
-    expect(schalteSpiel(DREI, ['schaetzWette', 'werVonUns'], 'innereUhr', false)).toBeNull();
+  it('lassen immer 4 Spiele an, die schon zu dritt gehen (Wunsch des Nutzers 22.12.2026)', () => {
+    // Fünf der sechs gehen zu dritt; „Wer von uns …?“ erst ab 4 Spielern.
+    const eins = schalteSpiel(SECHS, [], 'innereUhr', false)!;
+    expect(schalteSpiel(SECHS, eins, 'chipturm', false)).toBeNull();
+    // „Wer von uns …?“ zählt nicht mit und darf jederzeit aus.
+    expect(schalteSpiel(SECHS, eins, 'werVonUns', false)).toEqual(['innereUhr', 'werVonUns']);
   });
 
-  it('schalten eine ganze Säule, aber nie alle Spiele aus', () => {
-    expect(schalteSpiele(DREI, [], ['schaetzWette', 'werVonUns'], false)).toEqual([
-      'schaetzWette',
+  it('schalten eine ganze Säule, aber nie unter 4 Spiele', () => {
+    expect(schalteSpiele(SECHS, [], ['werVonUns', 'innereUhr'], false)).toEqual([
       'werVonUns',
-    ]);
-    expect(schalteSpiele(DREI, ['innereUhr'], ['schaetzWette', 'werVonUns'], false)).toBeNull();
-    expect(schalteSpiele(DREI, ['schaetzWette', 'innereUhr'], ['schaetzWette'], true)).toEqual([
       'innereUhr',
     ]);
+    expect(schalteSpiele(SECHS, [], ['innereUhr', 'chipturm'], false)).toBeNull();
+    expect(schalteSpiele(SECHS, ['werVonUns', 'innereUhr'], ['werVonUns'], true)).toEqual([
+      'innereUhr',
+    ]);
+  });
+
+  it('holen bei einer alten, zu kleinen Auswahl die ersten Spiele zurück, bis 4 zu dritt gehen', () => {
+    const alt = SECHS.filter((id) => id !== 'werVonUns');
+    expect(aktiveSpiele(SECHS, alt)).toEqual([
+      'schaetzWette',
+      'werVonUns',
+      'fachgebiet',
+      'glaubstDuMir',
+      'innereUhr',
+    ]);
+    // Wer danach etwas anschaltet, behält die zurückgeholten Spiele.
+    expect(schalteSpiel(SECHS, alt, 'chipturm', true)).toEqual([]);
   });
 
   it('zählen nur Spiele, deren Mindestspielerzahl erfüllt ist', () => {

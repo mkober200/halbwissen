@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { RundenId } from '@/engine/partie';
+import { durchgaengeFuer } from '@/games/durchgaenge';
 import { KARTEN } from '@/games/karten';
 import { ErklaerKnopf } from '@/erklaerung/ErklaerKnopf';
 import { MINISPIELE } from '@/games';
@@ -42,13 +43,20 @@ export function SpielkartenAnsicht({
     const eigener = `spiele.${id}.lobby.${teil}`;
     return lobby && i18n.exists(eigener) ? t(eigener as typeof k.schritt1) : t(k[teil]);
   };
+  // In der Partie steht vorn, wie viele Durchgänge es werden („3 Fragen.“), wo der Kartentext
+  // das nicht schon sagt (DECISIONS.md „Zweite Testrunde“).
+  const zahl =
+    spielerzahl === undefined
+      ? null
+      : durchgaengeFuer(id, spielerzahl, lobby ? 'lobby' : 'einHandy');
+  const vorn = zahl ? `${t(`spielkarte.durchgaenge.${zahl.art}`, { count: zahl.anzahl })} ` : '';
   return (
     <Spielkarte
       saeule={id === 'finale' ? undefined : MINISPIELE[id].saeule}
       spielSymbol={spielSymbol[id]}
       name={t(k.name)}
       prinzip={t(k.prinzip)}
-      schritte={[text('schritt1'), text('schritt2'), text('schritt3')]}
+      schritte={[`${vorn}${text('schritt1')}`, text('schritt2'), text('schritt3')]}
       chips={
         lobby && i18n.exists(`spiele.${id}.lobby.chips`)
           ? lobbyKartenChips(t, id, spielerzahl)

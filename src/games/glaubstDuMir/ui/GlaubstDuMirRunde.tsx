@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+
+import { useAbgabeBeiZeitende } from '@/partie/ui/Zeitende';
 import { StyleSheet, View } from 'react-native';
 
 import { WETT_VORWAHL } from '@/engine/scoring';
@@ -158,6 +160,12 @@ function Vorlesen({
   const { t } = useTranslation();
   const band = useBandFarbe();
   const runde = z.runden[z.index];
+  // Läuft die Zeit beim Vorlesen ab, gilt, was der Sprecher gewählt hat (auch in der Lobby, wo die
+  // Uhr beim Host läuft): Er hat es ja schon laut gesagt.
+  useAbgabeBeiZeitende(() => {
+    onFertig();
+    return true;
+  });
   if (!runde) return null;
   return (
     <View style={styles.block} testID="vorlesen">

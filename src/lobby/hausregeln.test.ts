@@ -27,7 +27,8 @@ describe('Lobby: Hausregeln vom Handy des Hosts (SPEC 15.2)', () => {
   });
 
   it('Joker aus und abgewählte Spiele kommen weder in den Plan noch in die Reserve', async () => {
-    const aus = LOBBY_SPIELE.filter((id) => id !== 'schaetzWette' && id !== 'chipturm');
+    const an = ['schaetzWette', 'chipturm', 'innereUhr', 'fachgebiet'];
+    const aus = LOBBY_SPIELE.filter((id) => !an.includes(id));
     useEinstellungsStore.setState({
       werte: { ...STANDARD_EINSTELLUNGEN, joker: false, abgewaehlteSpiele: aus },
     });
@@ -38,7 +39,7 @@ describe('Lobby: Hausregeln vom Handy des Hosts (SPEC 15.2)', () => {
     expect(e.ok).toBe(true);
     if (!e.ok) return;
     expect(e.wert.joker.an).toBe(false);
-    expect(e.wert.plan.map((p) => p.id).sort()).toEqual(['chipturm', 'finale', 'schaetzWette']);
+    expect(e.wert.plan.map((p) => p.id).sort()).toEqual([...an, 'finale'].sort());
     expect(e.wert.reserve.every((r) => !aus.includes(r.id as never))).toBe(true);
   });
 

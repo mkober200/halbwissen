@@ -36,7 +36,9 @@ import {
 } from '@/ui/tokens';
 import {
   ansicht,
+  eigeneAntwort,
   einerMeinung,
+  schreibweisen,
   type EinerMeinungAktion,
   type EinerMeinungZustand,
   type Gruppe,
@@ -57,7 +59,8 @@ export function EinerMeinungRunde(props: Props) {
   if (z.schritt === 'schreiben' && am) {
     return (
       <Reihum
-        key={schritt.name}
+        // Pro Spieler neu: sonst fehlen die Weitergabe und die frische Uhr für den Nächsten.
+        key={`${schritt.name}-${am}`}
         spieler={spielerMitId(spieler, am)}
         geheim
         timerMs={schritt.timerMs}
@@ -171,6 +174,11 @@ function Schreiben(props: Props & { wer: SpielerId }) {
   );
 }
 
+/** Alle Schreibweisen einer Karte: „Superman / Spider-Man“. */
+function kartenText(gruppe: Gruppe | undefined): string {
+  return gruppe ? schreibweisen(gruppe).join(' / ') : '';
+}
+
 function namen(gruppe: Gruppe, spieler: Props['spieler']): string {
   return gruppe.spieler.map((id) => spielerMitId(spieler, id).name).join(', ');
 }
@@ -226,7 +234,9 @@ function Zusammenlegen(props: Props) {
         {!darf
           ? t('einerMeinung.lobbyHostLegt', { name: host ?? '' })
           : gewaehlt !== null
-            ? t('einerMeinung.zusammenlegenZiel', { antwort: offen.karten[gewaehlt]?.anzeige })
+            ? t('einerMeinung.zusammenlegenZiel', {
+                antwort: kartenText(offen.karten[gewaehlt]),
+              })
             : t(lobby ? 'einerMeinung.lobbyHinweis' : 'einerMeinung.zusammenlegenHinweis')}
       </Schrift>
       <View style={styles.karten}>
@@ -238,7 +248,7 @@ function Zusammenlegen(props: Props) {
               accessibilityRole={darf ? 'button' : 'text'}
               accessibilityState={darf ? { selected: aktiv, disabled: pausiert } : undefined}
               accessibilityLabel={t('einerMeinung.karteA11y', {
-                antwort: g.anzeige,
+                antwort: kartenText(g),
                 anzahl: g.spieler.length,
               })}
               disabled={pausiert || !darf}
@@ -254,8 +264,8 @@ function Zusammenlegen(props: Props) {
               ]}
             >
               <View style={styles.karteZeile}>
-                <Schrift art="textFett" style={styles.flex}>
-                  {g.anzeige}
+                <Schrift art="textFett" style={styles.flex} testID={`eim-karte-text-${i}`}>
+                  {kartenText(g)}
                 </Schrift>
                 {g.spieler.length > 1 ? (
                   <View style={[styles.zahl, { backgroundColor: band.basis }]}>
@@ -332,7 +342,9 @@ function Aufloesung(props: Props) {
               zusatz={
                 gruppe
                   ? t(andere > 0 ? 'einerMeinung.gleich' : 'einerMeinung.allein', {
-                      antwort: gruppe.anzeige,
+                      // Die eigene Antwort, so wie sie geschrieben wurde: Die Karte kann nach
+                      // dem Zusammenlegen anders heißen.
+                      antwort: eigeneAntwort(gruppe, id),
                       count: andere,
                     })
                   : t('einerMeinung.keine')

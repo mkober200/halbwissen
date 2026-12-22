@@ -351,8 +351,10 @@ export const fachgebiet: Minispiel<FachgebietZustand, FachgebietAktion, Fachgebi
     // In der Auflösung ist alles öffentlich.
     if (z.schritt !== 'spielen') return z;
     // Vorher: nur die eigene Wette und die eigenen Antworten. Die Lösungen bleiben beim Host,
-    // ebenso die Fragen, bei denen man noch nicht ist, und wer wem die Antwort klaut.
-    const { klauen: _klauen, ...rest } = z;
+    // ebenso die Fragen, bei denen man noch nicht ist. Wer wem die Antwort klaut, erfährt nur
+    // der Dieb selbst (für den Hinweis „Du setzt nur“).
+    const { klauen, ...rest } = z;
+    const eigenes = nurEigene(klauen ?? {}, spieler);
     // Solange er setzt, sieht er nur das Thema.
     const nummer =
       spieler !== null && !wettetGerade(z, spieler)
@@ -362,6 +364,7 @@ export const fachgebiet: Minispiel<FachgebietZustand, FachgebietAktion, Fachgebi
     const fragen = z.thema?.fragen.map((f, i) => (i <= nummer ? { ...f, richtig: -1 } : leer));
     return {
       ...rest,
+      ...(Object.keys(eigenes).length > 0 ? { klauen: eigenes } : {}),
       teilnehmer: ichZuerst(z.teilnehmer, spieler),
       thema: z.thema && fragen ? { ...z.thema, fragen: fragen as typeof z.thema.fragen } : null,
       wetten: nurEigene(z.wetten, spieler),

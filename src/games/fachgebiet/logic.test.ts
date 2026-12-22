@@ -199,4 +199,15 @@ describe('Fachgebiet (DECISIONS.md)', () => {
     const leer = fachgebiet.start({ spieler, modus: 'einHandy' }, [], new Zufall(1));
     expect(fachgebiet.fertig(leer)).toBe(true);
   });
+
+  it('Lobby: Wer die Antworten klaut, sieht das selbst, die anderen nicht (für den Hinweis „Du setzt nur“)', () => {
+    const z = fachgebiet.start(
+      { spieler: spielerListe(4), modus: 'lobby', klauen: { s1: 's2' } },
+      [thema],
+      new Zufall(1),
+    );
+    expect(fachgebiet.lokal!(z, 's1').klauen).toEqual({ s1: 's2' });
+    expect(fachgebiet.lokal!(z, 's2').klauen).toBeUndefined();
+    expect(fachgebiet.lokal!(z, null).klauen).toBeUndefined();
+  });
 });

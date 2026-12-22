@@ -175,7 +175,27 @@
   "spielkarte": {
     "soGibtsChips": "So gibt’s Chips",
     "los": "Los geht’s",
-    "schritt": "Schritt {{nummer}}"
+    "schritt": "Schritt {{nummer}}",
+    "durchgaenge": {
+      "fragen_one": "{{count}} Frage.",
+      "fragen_other": "{{count}} Fragen.",
+      "sprecher_one": "{{count}} Sprecher.",
+      "sprecher_other": "{{count}} Sprecher.",
+      "durchgaenge_one": "{{count}} Durchgang.",
+      "durchgaenge_other": "{{count}} Durchgänge.",
+      "tueten_one": "{{count}} Tüte.",
+      "tueten_other": "{{count}} Tüten.",
+      "duelle_one": "{{count}} Duell.",
+      "duelle_other": "{{count}} Duelle.",
+      "aufgaben_one": "{{count}} Aufgabe.",
+      "aufgaben_other": "{{count}} Aufgaben.",
+      "begriffe_one": "{{count}} Begriff.",
+      "begriffe_other": "{{count}} Begriffe.",
+      "raetsel_one": "{{count}} Rätsel.",
+      "raetsel_other": "{{count}} Rätsel.",
+      "themen_one": "{{count}} Thema.",
+      "themen_other": "{{count}} Themen."
+    }
   },
   "auslosung": {
     "runde": "Runde {{nummer}}",
@@ -610,7 +630,7 @@
       "p1": "Wählt die Länge: Kurz (6 Runden), Normal (10 Runden) oder Lang (15 Runden). Darunter steht, wie lange es mit eurer Spielerzahl ungefähr dauert.",
       "p2": "Jede Runde ist ein Minispiel. Eine Walze lost es aus (Tippen überspringt), danach erklärt eine Spielkarte, wie es geht. Kennen alle das Spiel schon, kommt nur ein kurzes Banner. Das „?“ zeigt die Anleitung jederzeit.",
       "p3": "Nach jeder Runde seht ihr, wer Chips gewonnen oder verloren hat, und den Zwischenstand.",
-      "p4": "Hausregeln: Beim Einrichten auf „Hausregeln ändern“ tippen. Dort könnt ihr die Joker ausschalten, Spiele oder ganze Säulen abwählen, das Tempo ändern (0,75×, normal oder 1,5× Zeit; wo die Zeit selbst die Aufgabe ist, bleibt sie gleich), die Startchips wählen (500, 1.000, 1.500 oder 2.000) und einen Wortfilter für Schimpfwörter einschalten. Abgewählte Spiele kommen nie, auch nicht per Veto. Bleiben weniger Spiele als Runden, wird die Partie kürzer. Das Handy merkt sich die Hausregeln. In der Lobby stellt sie der Host ein.",
+      "p4": "Hausregeln: Beim Einrichten auf „Hausregeln ändern“ tippen. Dort könnt ihr die Joker ausschalten, Spiele oder ganze Säulen abwählen, das Tempo ändern (0,75×, normal oder 1,5× Zeit; wo die Zeit selbst die Aufgabe ist, bleibt sie gleich), die Startchips wählen (500, 1.000, 1.500 oder 2.000) und einen Wortfilter für Schimpfwörter einschalten. Abgewählte Spiele kommen nie, auch nicht per Veto. Mindestens 4 Spiele, die schon zu dritt gehen, bleiben immer an. Bleiben weniger Spiele als Runden, wird die Partie kürzer. Das Handy merkt sich die Hausregeln. In der Lobby stellt sie der Host ein.",
       "p5": "Timer: In den letzten 5 Sekunden vibriert das Handy jede Sekunde (abschaltbar in den Einstellungen). Läuft die Zeit beim Wetten ab, setzt du nichts, darfst aber noch antworten."
     },
     "chips": {
@@ -968,6 +988,7 @@
   },
   "fachgebiet": {
     "klautAlles": "Du klaust die Antworten von {{name}}. Du setzt nur und gibst dann das Handy weiter.",
+    "klautAllesLobby": "Du klaust die Antworten von {{name}}. Du setzt nur, Fragen bekommst du keine.",
     "dasThema": "Das Thema",
     "wetteFrage": "Wer weiß hier am meisten?",
     "setzenMit": "{{betrag}} Chips auf {{name}}, Fragen zeigen",
@@ -1658,7 +1679,7 @@
     "alleAn": "Alle an",
     "alleAus": "Alle aus",
     "abSpielern": "Nur ab {{anzahl}} Spielern.",
-    "letztesSpiel": "Mindestens ein Spiel bleibt an.",
+    "letztesSpiel": "Mindestens 4 Spiele, die schon zu dritt gehen, bleiben an. So könnt ihr immer 4 Spiele und das Finale spielen.",
     "fertig": "Fertig",
     "aendern": "Hausregeln ändern",
     "alleSpiele": "Alle {{anzahl}} Spiele",
