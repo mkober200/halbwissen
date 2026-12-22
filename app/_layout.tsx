@@ -14,6 +14,7 @@ import { useEffect } from 'react';
 import { ladeGespeicherteEinstellungen } from '@/einstellungen/laden';
 import { useEinstellungsStore } from '@/einstellungen/store';
 import { richteLobbyEin } from '@/lobby/einrichten';
+import { sperreHochformat } from '@/lobby/ui/querformat';
 import { richtePartieDiensteEin } from '@/partie/dienste';
 import { ladeKlaenge } from '@/ui/klang';
 import { WebRand } from '@/ui/WebRand';
@@ -36,6 +37,7 @@ export default function RootLayout() {
 
   useEffect(() => {
     void ladeGespeicherteEinstellungen();
+    sperreHochformat();
     richtePartieDiensteEin();
     richteLobbyEin();
     ladeKlaenge();

@@ -41,6 +41,7 @@ Lies vor jeder Aufgabe die betroffenen Abschnitte. Offene Entscheidungen stehen 
 - faktencheck: prüft Fakteninhalte unabhängig (SPEC 17.9), ändert nichts.
 - fragen-autor: schreibt neue Inhaltspakete nach allen Regeln.
 - testversion: lädt eine Testversion hoch und erzeugt den QR-Code.
+- store-pruefung: prüft vor dem Hochladen in die Stores die technischen Vorgaben (docs/store/), ändert nichts.
 - Projekt-Anweisungen und Startwissen für ein Claude-Code-Projekt stehen in docs/projekt/.
 
 ## Befehle

@@ -44,14 +44,23 @@ function mitFrist<T>(aufruf: Promise<T>): Promise<T> {
 
 export function echterBaum(auth: Auth, db: Database): Baum {
   // Die Uhr der Datenbank: Firebase sagt, um wie viel die Uhr dieses Handys abweicht.
+  // Erst beim Anmelden (also erst in der Lobby) abfragen: Jeder Zuhörer baut die Verbindung zur
+  // Datenbank auf, und jede offene Verbindung zählt gegen die Höchstzahl gleichzeitiger
+  // Verbindungen des Firebase-Tarifs. Wer nur am einen Handy spielt, soll keine belegen.
   let versatz = 0;
-  onValue(ref(db, '.info/serverTimeOffset'), (s) => {
-    const wert: unknown = s.val();
-    versatz = typeof wert === 'number' ? wert : 0;
-  });
+  let uhrAbgefragt = false;
+  const frageUhr = () => {
+    if (uhrAbgefragt) return;
+    uhrAbgefragt = true;
+    onValue(ref(db, '.info/serverTimeOffset'), (s) => {
+      const wert: unknown = s.val();
+      versatz = typeof wert === 'number' ? wert : 0;
+    });
+  };
 
   return {
     async anmelden() {
+      frageUhr();
       try {
         // Erst abwarten, ob auf dem Gerät schon eine Anmeldung gespeichert ist.
         await mitFrist(auth.authStateReady());

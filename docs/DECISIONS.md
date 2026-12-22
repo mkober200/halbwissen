@@ -2597,3 +2597,15 @@ Format pro Eintrag:
 - **Betrifft:** SPEC 15.1 (Datenschutz, Impressum, Lizenzen), SPEC 17.5, SPEC 18.9, SPEC 19
 - **Entscheidung:** Die Einstellungen haben unten den Bereich „Rechtliches“ mit vier Seiten: Datenschutz, Impressum, Nutzungsbedingungen (neu gegenüber der SPEC) und Lizenzen. Die Texte stehen in einer eigenen Sprachdatei `src/i18n/recht.de.json` und liegen in der App, damit sie auch ohne Internet erreichbar sind. Persönliche Angaben des Anbieters stehen dort als Platzhalter (`[[EMAIL]]` usw.) und werden erst kurz vor der Veröffentlichung eingetragen; `npm run recht:pruefen` zeigt, was noch offen ist. Die Lizenzseite nennt alle fremden Werke (Schriften, Twemoji, Flaggen, Umrisse, Fanfare) und alle Software-Pakete mit Lizenztexten; die Paketliste erzeugt `npm run recht:lizenzen`. Die Prüfung mit allen Funden steht in `docs/recht/pruefung.md`, der Helfer `rechtspruefung` wiederholt sie.
 - **Begründung:** Wunsch des Nutzers (22.12.2026), die App rechtlich auf die Veröffentlichung vorzubereiten. Nutzungsbedingungen halten fest, dass Chips keinen Geldwert haben und wer die 18+-Bestätigung verantwortet.
+
+## 2026-12-22 · Eigenständige App: Einstellungen für die Stores
+
+- **Betrifft:** SPEC 18.1 (Builds), 19, 20 (Phase 10); `app.json`, `eas.json`, `store.config.json`, `docs/store/`
+- **Entscheidung:** Die App ist für eigenständige Builds mit EAS Build vorbereitet (Lars 22.12.: „bereite meine App darauf vor, veröffentlicht zu werden“).
+  - Kennung `com.bobabax.halbwissen` für iOS und Android (nach dem ersten Hochladen nicht mehr änderbar). Build-Nummern zählt EAS selbst (`appVersionSource: remote`).
+  - Keine Mikrofon-Berechtigung, keine Wiedergabe im Hintergrund (beides kam ungewollt mit expo-audio), auf Android keine Speicher-, Überlagerungs- und Vordergrund-Dienst-Berechtigungen. Bewegungssensor mit deutschem Hinweistext. Nur Standard-Verschlüsselung (`usesNonExemptEncryption: false`).
+  - `orientation: "default"`, damit der große Bildschirm auch in der eigenständigen iPhone-App ins Querformat darf. Die App sperrt sich beim Start selbst aufs Hochformat (`sperreHochformat`).
+  - `eas.json` mit den Profilen `preview` (Testgeräte, Kanal `preview`) und `production` (Stores, Kanal `production`). Die drei Firebase-Werte stehen als EAS-Umgebungsvariablen in Expo, nicht im Repository.
+  - Die Lobby baut die Verbindung zu Firebase erst beim Anmelden auf, nicht beim App-Start. Sonst belegte jedes geöffnete Handy eine der gleichzeitigen Verbindungen des Tarifs.
+  - Store-Texte (Entwurf) in `docs/store/store-texte.md` und `store.config.json`; Vorgaben, Altersfreigabe, Vorschlag zu Werbung und Käufen, Firebase-Plan in `docs/store/veroeffentlichung.md`. Werbung und Käufe sind nicht gebaut (CLAUDE.md: keine Zahlungs- und Werbe-SDKs in Version 1).
+- **Begründung:** Apple und Google verlangen eine feste Kennung und nur nötige Berechtigungen; eine unbenutzte Mikrofon-Abfrage führt bei Apple zur Ablehnung. Ohne Querformat in der Info.plist ließe sich der große Bildschirm auf dem iPhone nicht drehen.
