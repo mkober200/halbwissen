@@ -5,11 +5,12 @@
  * assets/klaenge/stapel.wav – mehrere Chips fallen schnell hintereinander auf einen Stapel
  * assets/klaenge/trommel.wav – Trommelwirbel (3,6 s), gleich laut, mit kurzem Schlussschlag
  * assets/klaenge/tick.wav   – leises Klicken für jeden Schritt am Einsatz-Regler
- * assets/klaenge/musik.wav   – Hintergrundmusik „Casino-Lounge“, nahtlos wiederholbar (gut 85 s)
+ * assets/klaenge/musik.m4a   – Hintergrundmusik „Casino-Lounge“, nahtlos wiederholbar (gut 85 s)
  * (assets/klaenge/fanfare.mp3 und hammer1–3.wav sind Aufnahmen und werden hier nicht erzeugt.)
  * Aufruf: npm run klaenge
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { WALZE_MS, walzeKlackZeiten } from '../src/partie/walzeTakt';
@@ -26,6 +27,7 @@ import {
   snare,
   zufall,
 } from './klangBausteine';
+import { packeSchleife } from './schleifePacken';
 
 const ordner = join(__dirname, '..', 'assets', 'klaenge');
 mkdirSync(ordner, { recursive: true });
@@ -431,8 +433,11 @@ for (const staerke of [0.5, 0.5]) {
     }
   }
 }
-// Bewusst WAV statt MP3: MP3 und AAC hängen Stille an den Anfang, dann hätte die Schleife eine
-// hörbare Lücke.
-writeFileSync(join(ordner, 'musik.wav'), alsWav(musik, MUSIK_RATE, 0.5, false));
+// Als AAC gepackt (gut 0,8 MB statt 3,8 MB als WAV). Die Schnittliste in der Datei schneidet
+// Anlauf und Füllstille weg, so bleibt die Schleife ohne Lücke (`schleifePacken.ts`).
+const musikWav = join(tmpdir(), 'halbwissen-musik.wav');
+writeFileSync(musikWav, alsWav(musik, MUSIK_RATE, 0.5, false));
+packeSchleife(musikWav, join(ordner, 'musik.m4a'));
+rmSync(musikWav, { force: true });
 
 console.log('Klänge erzeugt in assets/klaenge');

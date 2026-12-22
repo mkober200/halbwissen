@@ -14,7 +14,7 @@ import { WebSchleife } from './webTon';
 /** Leise genug, dass man sich gut unterhalten kann und Klänge darüber hörbar bleiben. */
 export const MUSIK_LAUTSTAERKE = 0.14;
 
-const DATEI = require('../../assets/klaenge/musik.wav') as number;
+const DATEI = require('../../assets/klaenge/musik.m4a') as number;
 
 /** Was die Musik zum Abspielen braucht: in der App ein expo-audio-Spieler, im Browser Web Audio. */
 type Musikspieler = Pick<AudioPlayer, 'play' | 'pause'>;

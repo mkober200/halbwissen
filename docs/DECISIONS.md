@@ -3055,3 +3055,9 @@ Format pro Eintrag:
     - 1. Gesucht ist eine Person, ein Ort oder ein Ding. Alle 15 Sekunden kommt ein Hinweis dazu, vom schweren zum leichten. 2. Wer es weiß, tippt auf seinen Namen und gibt die Lösung verdeckt ein. Jeder rät nur einmal pro Rätsel. 3. Nach dem fünften Hinweis oder wenn alle geraten haben, kommt die Lösung.
     - Chips: Richtig nach Hinweis 1: +150, nach 2: +125, nach 3: +100, nach 4: +75, nach 5: +50. Falsch kostet nichts.
 - **Begründung:** Lars am 22.12.2026 abends: „mach bei 5 hinweise bitte 150 beim ersten tipp und dann 125, 100, 75, 50“.
+
+## 2026-12-22 · Hintergrundmusik als AAC statt WAV
+
+- **Betrifft:** „Hintergrundmusik“ (Musik „Casino-Lounge“ als WAV).
+- **Entscheidung:** Die Hintergrundmusik liegt jetzt als AAC-Datei `assets/klaenge/musik.m4a` in der App (gut 0,8 MB statt 3,8 MB). Musik, Länge und Lautstärke bleiben gleich (gemessener Abstand zur WAV-Fassung rund 49 dB, also nicht hörbar). Die Lücke an der Naht, wegen der die Musik bisher WAV war, verhindert eine sample-genaue Schnittliste in der Datei: Sie schneidet den Anlauf des Kodierers und die Füllstille am Ende weg; vor der Schleife steht zum Einschwingen ihr letztes Stück, das ebenfalls weggeschnitten wird (`scripts/schleifePacken.ts`, aufgerufen von `npm run klaenge`, braucht ffmpeg). iOS (AVPlayer) und Android (ExoPlayer) halten sich an diese Schnittliste. Die kurzen Klänge bleiben WAV, weil sie ohne Verzögerung einsetzen müssen.
+- **Begründung:** Lars am 22.12.2026: App kleiner machen, „ohne auf was in der App verzichten zu müssen“.
