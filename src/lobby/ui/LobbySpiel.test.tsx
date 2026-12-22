@@ -694,7 +694,7 @@ describe('Top-10-Liste auf dem eigenen Handy', () => {
     const { senden } = await zeige(TopZehnRunde, topZehn.lokal!(z, 'c'), 'c');
     expect(screen.getByTestId('tz-eingegeben')).toHaveTextContent('„Duselldorrf“');
     expect(
-      screen.getByText('Stimm ab. Die Mehrheit entscheidet, bei Gleichstand zählt es.'),
+      screen.getByText('Stimme ab. Die Mehrheit entscheidet, bei Gleichstand zählt es.'),
     ).toBeOnTheScreen();
     await fireEvent(screen.getByTestId('tz-zaehlt-nicht'), 'pressIn');
     expect(senden).toHaveBeenCalledWith({ typ: 'daumen', spieler: 'c', zaehlt: false });
@@ -774,7 +774,7 @@ describe('Exot auf dem eigenen Handy', () => {
     const { senden } = await zeige(ExotRunde, exot.lokal!(z, 'c'), 'c');
     expect(screen.getByTestId('ex-eingegeben')).toHaveTextContent('„Kiwi“');
     expect(
-      screen.getByText('Stimm ab. Die Mehrheit entscheidet, bei Gleichstand zählt es.'),
+      screen.getByText('Stimme ab. Die Mehrheit entscheidet, bei Gleichstand zählt es.'),
     ).toBeOnTheScreen();
     await fireEvent(screen.getByTestId('ex-zaehlt-nicht'), 'pressIn');
     expect(senden).toHaveBeenCalledWith({ typ: 'stimme', spieler: 'c', zaehlt: false });
@@ -889,7 +889,7 @@ describe('Erfundene Wahrheit auf dem eigenen Handy', () => {
     await wartet(z, anderer.id);
     expect(screen.getByText('Petrichor')).toBeOnTheScreen();
     expect(screen.getByTestId('erfunden-erfindet')).toHaveTextContent(
-      `Spieler ${e.toUpperCase()} denkt sich eine falsche Bedeutung aus. Überleg schon mal, was das Wort heißen könnte.`,
+      `Spieler ${e.toUpperCase()} denkt sich eine falsche Bedeutung aus. Überlege schon einmal, was das Wort heißen könnte.`,
     );
     expect(screen.queryByText(/Geruch/)).toBeNull();
   });

@@ -122,7 +122,7 @@ function Schreiben(props: Props & { wer: SpielerId }) {
     <Block eng>
       <FrageKopf {...props} />
       <Schrift art="klein" gedaempft mittig>
-        {t('einerMeinung.hinweis')}
+        {t('einerMeinung.hinweis', { chips: EINER_MEINUNG.proGleichem })}
       </Schrift>
       <TextInput
         value={text}

@@ -41,10 +41,10 @@ describe('Einführung', () => {
       screen.getByText('Jeder startet mit 1.000 Chips. Wissen, Bluffen und Wetten bringen mehr.'),
     ).toBeOnTheScreen();
     expect(
-      screen.getByText('Spielt mit einem Handy zum Herumreichen oder jeder mit seinem eigenen.'),
+      screen.getByText('Spielt mit einem Handy, das ihr herumreicht, oder jeder an seinem eigenen.'),
     ).toBeOnTheScreen();
     expect(
-      screen.getByText('Vor jeder Runde erklärt eine Karte das Spiel. Das ‚?‘ hilft jederzeit.'),
+      screen.getByText('Vor jeder Runde erklärt eine Karte das Spiel. Das „?“ hilft jederzeit.'),
     ).toBeOnTheScreen();
     await weiter();
     await weiter();

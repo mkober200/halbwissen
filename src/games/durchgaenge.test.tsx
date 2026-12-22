@@ -168,11 +168,11 @@ describe('Durchgänge auf der Spielkarte (DECISIONS.md „Zweite Testrunde“)',
     const { rerender } = await render(
       <SpielkartenAnsicht id="werVonUns" onLos={() => {}} spielerzahl={4} />,
     );
-    expect(screen.getByText('3 Fragen. Frage lesen.')).toBeOnTheScreen();
+    expect(screen.getByText('3 Fragen. Lies die Frage.')).toBeOnTheScreen();
     await rerender(<SpielkartenAnsicht id="werVonUns" onLos={() => {}} spielerzahl={10} />);
-    expect(screen.getByText('1 Frage. Frage lesen.')).toBeOnTheScreen();
+    expect(screen.getByText('1 Frage. Lies die Frage.')).toBeOnTheScreen();
     await rerender(<SpielkartenAnsicht id="werVonUns" onLos={() => {}} />);
-    expect(screen.getByText('Frage lesen.')).toBeOnTheScreen();
+    expect(screen.getByText('Lies die Frage.')).toBeOnTheScreen();
     await rerender(<SpielkartenAnsicht id="exot" onLos={() => {}} spielerzahl={4} lobby />);
     expect(screen.getByText(/^\d Aufgaben\. Thema und Anfangsbuchstabe/)).toBeOnTheScreen();
   });

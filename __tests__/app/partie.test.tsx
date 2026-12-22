@@ -587,7 +587,7 @@ describe('Partie im Ein-Handy-Modus', () => {
     expect(screen.getByTestId('joker-erklaerung')).toBeOnTheScreen();
     expect(screen.getByText('Doppelter Einsatz')).toBeOnTheScreen();
     await druecke('joker-verstanden');
-    expect(screen.getByText('Ana, zieh deinen Joker!')).toBeOnTheScreen();
+    expect(screen.getByText('Ana, ziehe deinen Joker!')).toBeOnTheScreen();
     expect(screen.queryByTestId('joker-weiter')).toBeNull();
     // Ana tippt auf die Karte, unter der „Doppelter Einsatz“ liegt.
     const hand = usePartieStore.getState().zustand!.joker.haende['s0']!;

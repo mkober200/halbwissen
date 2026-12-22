@@ -2971,3 +2971,77 @@ Format pro Eintrag:
 - **Betrifft:** Lobby, Zusatzpakete, Firebase-Regeln, Datenschutz, Vollversion-Vorschau, Store-Text
 - **Entscheidung:** In der Lobby kommen die Zusatzpakete für alle, sobald der Host oder irgendein Spieler im Raum die Vollversion hat (Zuschauer zählen nicht). Beim Beitritt schickt das Handy dafür `vollversion: true` mit; der Host übernimmt es in den Mitglieds-Eintrag und prüft es beim Anlegen jeder Partie (auch bei der Revanche). Die Firebase-Regeln erlauben das Feld nur mit dem Wert `true`. Persönlich bleiben: keine Werbung, eigene Rundenzahl und unbegrenztes Abwählen (Hausregeln des Hosts) sowie eigene Fragen (nur vom Handy des Hosts). Wer erst nach dem Beitritt kauft, zählt ab dem nächsten Beitritt. Ersetzt „in der Lobby zählt die Vollversion des Hosts“ aus „Zusatzpakete der Vollversion“.
 - **Begründung:** Lars 22.12.2026, Karte „Wie soll die Vollversion in der Lobby für die anderen zählen?“: „Einer reicht, egal wer“. Das Feld wird nicht vom Store geprüft; wer die App verändert, könnte sich so die Pakete erschleichen. Das ist bei einem Partyspiel ohne Server bewusst hingenommen.
+
+## 2026-12-22 · Texte der App: richtiges Deutsch, einfach und ansprechend
+
+- **Betrifft:** Alle UI-Texte außer Vollversion, Kauf, Werbung und „Eigene Fragen“ (die prüft ein anderer Thread), Spielkarten, Anleitung.
+- **Entscheidung:**
+  - Spielkarten sprechen einheitlich in der Du-Form („Lies die Frage.“, „Setze Chips auf den, der …“, „Tippe auf Start …“) statt in der Grundform („Frage lesen.“). Mehrere am Tisch werden mit „ihr“ angesprochen.
+  - Keine Umgangssprache: „noch einmal“ statt „noch mal/nochmal“, „Ich glaube es / Ich glaube es nicht“ statt „Glaub ich“, „Suche dir“, „Ziehe deinen Joker“, „Stimme ab“, „Überlege“, „Höre auf die anderen“, „Keines“ statt „Keins“. „Los geht’s“ bleibt als fester Ausruf.
+  - Kleinere Umformulierungen, damit Sätze kürzer und klarer sind (z. B. „Tippe eine Antwort an und gib dann das Handy weiter.“, „Antippen gibt die Antwort ab.“, „Farbe des Oberteils“). Einladung in die Lobby: „Komm in meine HALBWISSEN-Runde!“.
+  - Fehler behoben: „Einer Meinung“ zeigte beim Schreiben „+30 für jeden“, richtig sind +50 (jetzt aus `scoring.ts`).
+  - Spielkarte „Wer von uns …?“:
+    - Prinzip: Wer aus der Runde passt am besten?
+    - 1. Lies die Frage. 2. Stimme geheim für jemanden und setze Chips darauf, dass er die meisten Stimmen bekommt. 3. Wer die meisten Stimmen hat, wird aufgedeckt. Wer für wen gestimmt hat, bleibt geheim.
+    - Chips: Auf den mit den meisten Stimmen getippt +50, bei Gleichstand nicht. Wetten: richtig doppelt, falsch weg. Haben alle gleich viele Stimmen, bekommt jeder seinen Einsatz zurück.
+  - Spielkarte „Innere Uhr“:
+    - Prinzip: Stoppe genau nach der genannten Zeit, ohne Uhr.
+    - 1. Lies die Zielzeit und setze Chips darauf, dass du am genauesten stoppst. 2. Tippe auf Start, dann verschwindet die Uhr. 3. Tippe auf Stopp, wenn die Zeit um ist.
+    - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wette nur auf dich selbst: richtig doppelt, falsch weg.
+  - Spielkarte „Ganz ehrlich“:
+    - Prinzip: Wie viele von euch haben das schon einmal gemacht?
+    - 1. Lies die Frage. 2. Tippe geheim Ja oder Nein. 3. Schätze, wie viele Ja sagen, dich mitgezählt.
+    - Chips: Genau richtig +100. Ab 6 Spielern auch um eins daneben +50.
+  - Spielkarte „Fachgebiet“:
+    - Prinzip: Wer kennt sich mit dem Thema am besten aus?
+    - 1. Lies das Thema und setze Chips auf den, der am meisten weiß. 2. Beantworte geheim 3 Fragen zum Thema (am einen Handy ab 6 Spielern 2), je 4 Antworten zur Wahl. 3. Wer am meisten richtig hat, liegt vorn. Bei Gleichstand vorn gibt es keinen Bonus.
+    - Chips: Pro richtiger Antwort +50, der Beste +100. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Höher oder tiefer“:
+    - Prinzip: Was ist größer? Wer falsch tippt, fliegt raus.
+    - 1. Setze Chips auf den, der die längste Serie schafft. 2. Einer nach dem anderen: Tippe an, welches von zwei Dingen mehr hat. 3. Jeder Vergleich wird schwerer, falsch beendet deine Serie.
+    - Chips: Platz 1 +300, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Chipturm“:
+    - Prinzip: Staple die Chips so hoch wie möglich.
+    - 1. Setze Chips auf den, der am höchsten baut. 2. Ein Chip gleitet hin und her. Tippe, um ihn auf deinen Turm fallen zu lassen. 3. Was übersteht, fällt ab. 3× perfekt macht ihn breiter, je höher, desto schneller.
+    - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Reaktion“:
+    - Prinzip: Tippe, sobald die Farbe wechselt, nicht früher.
+    - 1. Lege den Daumen auf deine Hälfte. 2. Warte auf das Signal. 3. Wer zuerst tippt, gewinnt. Wer zu früh tippt, verliert.
+    - Chips: Duell-Sieger +150. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Buchstabensalat“:
+    - Prinzip: Ordne die Buchstaben zum richtigen Wort.
+    - 1. Setze Chips auf den, der am schnellsten ist. 2. Tippe die gemischten Buchstaben in der richtigen Reihenfolge an. Tippst du einen noch einmal an, ist er wieder weg. 3. 3 Wörter hintereinander (am einen Handy ab 6 Spielern 2), je schwerer die Stufe, desto länger. Die Zeiten zählen zusammen.
+    - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Ruhige Hand“:
+    - Prinzip: Halte den Chip im Ziel, nur durch Neigen.
+    - 1. Setze Chips auf den, der am längsten im Ziel bleibt. 2. Halte das Handy flach und den Chip durch Neigen im wandernden Ziel. 3. Jeder hat 10 Sekunden. Wer am längsten drin bleibt, gewinnt.
+    - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Zeitstrahl“:
+    - Prinzip: Lege Ereignisse an die richtige Stelle in der Zeit.
+    - 1. Setze Chips auf den, der am Ende die meisten Ereignisse richtig liegen hat. 2. Du bekommst ein Ereignis ohne Jahr und tippst die Lücke an, in die es gehört. 3. Richtig bleibt liegen, falsch fliegt raus. Jeder macht seine 5 Züge am Stück (ab 7 Spielern 3), dann ist der Nächste dran.
+    - Chips: Die meisten richtig gelegten Ereignisse +300. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Was fehlt?“:
+    - Prinzip: Vergleiche zwei Gruppen und finde, was fehlt.
+    - 1. Setze Chips auf den, der am schnellsten ist. 2. Oben stehen Symbole (Mittel: erst 12, dann 16, dann 20; Leicht weniger, Schwer mehr), unten dieselben ohne eines. Merken musst du dir nichts. 3. Tippe oben an, was unten fehlt. 3-mal (am einen Handy ab 6 Spielern 2-mal), die Zeiten zählen zusammen.
+    - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Alles auf eine Karte“:
+    - Prinzip: Setze so viel, wie du willst, auf eine letzte Frage.
+    - 1. Das Thema der Frage erscheint. 2. Setze geheim so viele Chips, wie du willst. 3. Beantworte die Frage.
+    - Chips: Richtig: Einsatz verdoppelt. Falsch oder keine Antwort: Einsatz weg.
+  - Spielkarte „Summen“:
+    - Prinzip: Du summst einen Song, die anderen raten.
+    - 1. Der Summer sieht geheim 2 bekannte Songs und wählt einen. Bis zu 5-mal neue Vorschläge. 2. Der Summer summt 20 Sekunden lang, ohne Worte. 3. Wer den Titel errät, ruft ihn. Fast richtig (z. B. „Break Free“) zählt halb. Bis zu 3 Summer.
+    - Chips: Erster richtiger Rater +100, Summer +100, wenn erraten. Fast richtig: je +50.
+  - Spielkarte „Emoji-Rätsel“:
+    - Prinzip: Errate, was die Emojis bedeuten.
+    - 1. Das Handy liegt in der Mitte. Seht euch die Emojis an und lest, was gesucht ist. 2. Wer es weiß, ruft die Lösung laut. Jeder darf pro Rätsel einmal rufen. 3. Tippt auf „Auflösen“ und dann auf den, der zuerst richtig gerufen hat. 5 Rätsel.
+    - Chips: +80 pro Treffer.
+  - Spielkarte „Umrisse & Flaggen“:
+    - Prinzip: Erkenne das Land am Umriss oder an der Flagge.
+    - 1. Das Handy liegt in der Mitte. Ein Umriss oder eine Flagge erscheint. 2. Wer es weiß, ruft das Land laut. Jeder darf pro Bild einmal rufen. 3. Tippt auf „Auflösen“ und dann auf den, der zuerst richtig gerufen hat. 8 Bilder, es wird immer schwerer.
+    - Chips: +75 pro Treffer. Wer am Ende die meisten hat, bekommt noch +50.
+  - Spielkarte „Einer Meinung“:
+    - Prinzip: Schreibe, was die anderen auch schreiben.
+    - 1. Lies die Frage. 2. Schreibe geheim eine kurze Antwort (45 Sekunden). Das Handy geht verdeckt reihum. 3. Gleiche Antworten werden gezählt. Was dasselbe meint, legt ihr zusammen.
+    - Chips: +50 pro Spieler mit derselben Antwort.
+- **Begründung:** Lars am 22.12.2026: „teste die grammatik und formulierung überall … es sollte schon einfach und ansprechend sein“, Vorbild im Ton andere Partyspiele (z. B. Splash), Umgangssprache in Anleitungen weiterhin nicht.

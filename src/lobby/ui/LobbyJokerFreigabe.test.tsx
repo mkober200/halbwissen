@@ -142,7 +142,9 @@ describe('Lobby: Alle tippen „Bereit“, bevor die Joker gezogen werden', () =
     await p.neuerStand(2_000);
     // Kein „Weiter“: Es geht erst weiter, wenn der Host auslost.
     expect(screen.queryByTestId('joker-weiter')).toBeNull();
-    expect(screen.getByTestId('lobby-joker-wartet')).toHaveTextContent('Warten auf Host');
+    expect(screen.getByTestId('lobby-joker-wartet')).toHaveTextContent(
+      'Warten auf die Spielleitung',
+    );
     expect(screen.getByTestId('lobby-joker-offen')).toHaveTextContent(/Noch nicht gezogen/);
     await p.neuerStand(20_000);
     expect(screen.getByTestId('joker-ziehen')).toBeOnTheScreen();
