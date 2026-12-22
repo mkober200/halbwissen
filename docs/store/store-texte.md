@@ -8,9 +8,6 @@ Wie die Texte in die Konsolen kommen (Feld für Feld): `docs/store/store-eintrae
 
 Offen, bevor die Texte hochgeladen werden:
 
-- Der Satz „In der Lobby werden sie nur für die Dauer des Raums gespeichert.“ stimmt erst, wenn verwaiste Räume
-  automatisch gelöscht werden (`docs/recht/pruefung.md`, Datenschutz Fund 2). Bis dahin nicht hochladen.
-
 - Links zu Datenschutz und Support (Seiten online unter `https://halbwissen.expo.app/datenschutz`
   und `/impressum`).
 - Werbung und Käufe stehen in der Beschreibung. „Enthält Werbung“ und „In-App-Käufe“ zeigen die Stores
@@ -69,7 +66,7 @@ Die Vollversion ist ein einmaliger Kauf, kein Abo. Sie bringt:
 In der Lobby reicht eine Vollversion im Raum, dann spielen alle mit den Zusatzpaketen.
 
 OHNE KONTO, OHNE TRACKING
-Ihr braucht kein Konto und keine E-Mail-Adresse. Namen und Figuren bleiben auf dem Handy. In der Lobby werden sie nur für die Dauer des Raums gespeichert.
+Ihr braucht kein Konto und keine E-Mail-Adresse. Namen und Figuren bleiben auf dem Handy. In der Lobby werden sie nur für die Dauer des Raums gespeichert und danach automatisch gelöscht.
 
 Viel Spaß beim Spieleabend!
 
