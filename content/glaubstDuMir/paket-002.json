@@ -10,6 +10,7 @@
     "version": 1,
     "quelle": "McLennan, University of Northampton (2013)",
     "behauptung": "Kühe haben beste Freundinnen und sind weniger gestresst, wenn sie bei ihnen stehen.",
+    "dass": "Kühe beste Freundinnen haben und weniger gestresst sind, wenn sie bei ihnen stehen",
     "wahr": true,
     "erklaerung": "Eine Studie maß bei Kühen einen ruhigeren Puls, wenn ihre Lieblingspartnerin neben ihnen stand."
   },
@@ -24,6 +25,7 @@
     "version": 1,
     "quelle": "American Kennel Club",
     "behauptung": "Hunde sehen die Welt nur in Schwarz-Weiß.",
+    "dass": "Hunde die Welt nur in Schwarz-Weiß sehen",
     "wahr": false,
     "erklaerung": "Hunde sehen Farben, vor allem Blau und Gelb. Rot und Grün können sie schlecht unterscheiden."
   },
@@ -38,6 +40,7 @@
     "version": 1,
     "quelle": "National Geographic",
     "behauptung": "Ein Faultier kann länger die Luft anhalten als ein Großer Tümmler.",
+    "dass": "ein Faultier länger die Luft anhalten kann als ein Großer Tümmler",
     "wahr": true,
     "erklaerung": "Faultiere verlangsamen ihren Herzschlag und schaffen bis zu 40 Minuten. Große Tümmler halten höchstens etwa 8 bis 10 Minuten durch."
   },
@@ -52,6 +55,7 @@
     "version": 1,
     "quelle": "Florida Museum of Natural History",
     "behauptung": "Alle Haie müssen ständig schwimmen, sonst ersticken sie.",
+    "dass": "alle Haie ständig schwimmen müssen, weil sie sonst ersticken",
     "wahr": false,
     "erklaerung": "Nur manche Arten. Ammenhaie zum Beispiel liegen stundenlang auf dem Meeresboden und pumpen Wasser über ihre Kiemen."
   },
@@ -66,6 +70,7 @@
     "version": 1,
     "quelle": "Smithsonian's National Zoo",
     "behauptung": "Flamingos sind rosa, weil sie kleine Krebse und Algen mit rosa Farbstoff fressen.",
+    "dass": "Flamingos rosa sind, weil sie kleine Krebse und Algen mit rosa Farbstoff fressen",
     "wahr": true,
     "erklaerung": "Ohne dieses Futter werden ihre Federn mit der Zeit blass."
   },
@@ -80,6 +85,7 @@
     "version": 1,
     "quelle": "NABU",
     "behauptung": "Igel tragen Äpfel auf ihren Stacheln nach Hause.",
+    "dass": "Igel Äpfel auf ihren Stacheln nach Hause tragen",
     "wahr": false,
     "erklaerung": "Das ist ein Märchen. Igel fressen vor allem Käfer, Würmer und Schnecken, und Vorräte legen sie gar nicht an."
   },
@@ -94,6 +100,7 @@
     "version": 1,
     "quelle": "Snow Leopard Trust",
     "behauptung": "Schneeleoparden können nicht brüllen.",
+    "dass": "Schneeleoparden nicht brüllen können",
     "wahr": true,
     "erklaerung": "Ihr Kehlkopf ist anders gebaut als bei Löwen oder Tigern. Sie fauchen, maunzen und knurren."
   },
@@ -108,6 +115,7 @@
     "version": 1,
     "quelle": "Senckenberg Gesellschaft für Naturforschung",
     "behauptung": "Eintagsfliegen leben nur einen einzigen Tag.",
+    "dass": "Eintagsfliegen nur einen einzigen Tag leben",
     "wahr": false,
     "erklaerung": "Als Larve im Wasser leben sie oft ein bis drei Jahre. Nur das fertige Insekt lebt danach wenige Stunden bis Tage."
   },
@@ -122,6 +130,7 @@
     "version": 1,
     "quelle": "Polar Bears International",
     "behauptung": "Die Haare eines Eisbären sind nicht weiß, sondern durchsichtig.",
+    "dass": "die Haare eines Eisbären nicht weiß sind, sondern durchsichtig",
     "wahr": true,
     "erklaerung": "Die hohlen Haare streuen das Licht. Darum sieht das Fell weiß aus."
   },
@@ -136,6 +145,7 @@
     "version": 1,
     "quelle": "Encyclopaedia Britannica",
     "behauptung": "Lemminge stürzen sich in großen Gruppen absichtlich von Klippen.",
+    "dass": "Lemminge sich in großen Gruppen absichtlich von Klippen stürzen",
     "wahr": false,
     "erklaerung": "Das Bild stammt aus einem Disney-Film von 1958, für den Lemminge vor der Kamera von einer Klippe gescheucht wurden."
   },
@@ -150,6 +160,7 @@
     "version": 1,
     "quelle": "Monterey Bay Aquarium",
     "behauptung": "Seeotter halten sich beim Schlafen manchmal an den Pfoten, damit sie nicht auseinandertreiben.",
+    "dass": "Seeotter sich beim Schlafen manchmal an den Pfoten halten, damit sie nicht auseinandertreiben",
     "wahr": true,
     "erklaerung": "Oft wickeln sie sich zusätzlich in Seetang ein, der sie an Ort und Stelle hält."
   },
@@ -164,6 +175,7 @@
     "version": 1,
     "quelle": "NASA",
     "behauptung": "Die Erde ist eine perfekte Kugel.",
+    "dass": "die Erde eine perfekte Kugel ist",
     "wahr": false,
     "erklaerung": "Sie ist an den Polen leicht abgeplattet. Am Äquator ist ihr Durchmesser rund 43 Kilometer größer."
   },
@@ -178,6 +190,7 @@
     "version": 1,
     "quelle": "NASA",
     "behauptung": "Auf dem Mars sieht ein Sonnenuntergang bläulich aus.",
+    "dass": "ein Sonnenuntergang auf dem Mars bläulich aussieht",
     "wahr": true,
     "erklaerung": "Der feine Staub in der Marsluft lässt blaues Licht in der Nähe der Sonne besonders gut durch."
   },
@@ -192,6 +205,7 @@
     "version": 1,
     "quelle": "NASA",
     "behauptung": "Sterne funkeln, weil sie ihr Licht immer wieder an- und ausschalten.",
+    "dass": "Sterne funkeln, weil sie ihr Licht immer wieder an- und ausschalten",
     "wahr": false,
     "erklaerung": "Das Funkeln entsteht in unserer Luft, die ständig in Bewegung ist und das Licht hin und her lenkt."
   },
@@ -206,6 +220,7 @@
     "version": 1,
     "quelle": "NASA",
     "behauptung": "Die Fußspuren der Astronauten auf dem Mond sind wahrscheinlich heute noch da.",
+    "dass": "die Fußspuren der Astronauten auf dem Mond wahrscheinlich heute noch da sind",
     "wahr": true,
     "erklaerung": "Auf dem Mond gibt es keinen Wind und keinen Regen, der sie verwischen könnte."
   },
@@ -220,6 +235,7 @@
     "version": 1,
     "quelle": "NASA",
     "behauptung": "Astronauten auf der ISS schweben, weil es dort oben keine Schwerkraft gibt.",
+    "dass": "Astronauten auf der ISS schweben, weil es dort oben keine Schwerkraft gibt",
     "wahr": false,
     "erklaerung": "In der Höhe der ISS ist die Schwerkraft noch fast 90 Prozent so stark. Sie schweben, weil die Station ständig um die Erde fällt."
   },
@@ -234,6 +250,7 @@
     "version": 1,
     "quelle": "Physikalisch-Technische Bundesanstalt",
     "behauptung": "Wasser kann gleichzeitig kochen und gefrieren.",
+    "dass": "Wasser gleichzeitig kochen und gefrieren kann",
     "wahr": true,
     "erklaerung": "Bei einem ganz bestimmten niedrigen Druck und knapp über 0 Grad, dem Tripelpunkt, passiert genau das."
   },
@@ -248,6 +265,7 @@
     "version": 1,
     "quelle": "Royal Society of Chemistry",
     "behauptung": "Heißes Wasser gefriert immer schneller als kaltes.",
+    "dass": "heißes Wasser immer schneller gefriert als kaltes",
     "wahr": false,
     "erklaerung": "Das klappt nur manchmal und unter besonderen Bedingungen. Forscher streiten bis heute, ob es den Effekt wirklich gibt."
   },
@@ -262,6 +280,7 @@
     "version": 1,
     "quelle": "Deutscher Imkerbund",
     "behauptung": "Für einen Teelöffel Honig arbeiten etwa zwölf Bienen ihr ganzes Leben lang.",
+    "dass": "für einen Teelöffel Honig etwa zwölf Bienen ihr ganzes Leben lang arbeiten",
     "wahr": true,
     "erklaerung": "Eine Arbeiterin sammelt in ihrem kurzen Leben nur etwa einen Zwölftel Teelöffel."
   },
@@ -276,6 +295,7 @@
     "version": 1,
     "quelle": "Encyclopaedia Britannica",
     "behauptung": "Schokolade wurde in der Schweiz erfunden.",
+    "dass": "Schokolade in der Schweiz erfunden wurde",
     "wahr": false,
     "erklaerung": "Schon die Maya und Azteken tranken Kakao. Die Schweiz wurde erst viel später durch Milchschokolade berühmt."
   },
@@ -290,6 +310,7 @@
     "version": 1,
     "quelle": "Bundeszentrum für Ernährung",
     "behauptung": "Eine Gurke besteht zu über 95 Prozent aus Wasser.",
+    "dass": "eine Gurke zu über 95 Prozent aus Wasser besteht",
     "wahr": true,
     "erklaerung": "Damit gehört sie zu den wasserreichsten Lebensmitteln überhaupt."
   },
@@ -304,6 +325,7 @@
     "version": 1,
     "quelle": "Bundeszentrum für Ernährung",
     "behauptung": "Spinat hat so viel Eisen, dass er unter allen Gemüsen einsame Spitze ist.",
+    "dass": "Spinat so viel Eisen hat, dass er unter allen Gemüsen einsame Spitze ist",
     "wahr": false,
     "erklaerung": "Spinat hat ordentlich Eisen, aber nicht außergewöhnlich viel. Petersilie oder Schwarzwurzeln haben ähnlich viel oder mehr."
   },
@@ -318,6 +340,7 @@
     "version": 1,
     "quelle": "Smithsonian Magazine",
     "behauptung": "Tomatenketchup wurde früher als Heilmittel angepriesen.",
+    "dass": "Tomatenketchup früher als Heilmittel angepriesen wurde",
     "wahr": true,
     "erklaerung": "Der Arzt John Cooke Bennett pries ihn 1834 als Medizin an. Bald darauf wurden in den USA Tomatenpillen gegen Verdauungsprobleme verkauft."
   },
@@ -332,6 +355,7 @@
     "version": 1,
     "quelle": "Popcorn Board",
     "behauptung": "Popcorn springt auf, weil das Wasser im Maiskorn zu Dampf wird.",
+    "dass": "Popcorn aufspringt, weil das Wasser im Maiskorn zu Dampf wird",
     "wahr": true,
     "erklaerung": "Der Dampf baut Druck auf, bis die harte Schale platzt."
   },
@@ -346,6 +370,7 @@
     "version": 1,
     "quelle": "Société d'Exploitation de la Tour Eiffel",
     "behauptung": "Der Eiffelturm war von Anfang an für die Ewigkeit gebaut.",
+    "dass": "der Eiffelturm von Anfang an für die Ewigkeit gebaut war",
     "wahr": false,
     "erklaerung": "Er war für die Weltausstellung 1889 gedacht und sollte nach 20 Jahren wieder abgebaut werden. Als Funkturm wurde er gerettet."
   },
@@ -360,6 +385,7 @@
     "version": 1,
     "quelle": "Société d'Exploitation de la Tour Eiffel",
     "behauptung": "Der Eiffelturm ist im Sommer etwas höher als im Winter.",
+    "dass": "der Eiffelturm im Sommer etwas höher ist als im Winter",
     "wahr": true,
     "erklaerung": "Das Eisen dehnt sich bei Wärme aus. An sonnigen Tagen neigt sich die Spitze außerdem um bis zu 15 Zentimeter von der Sonne weg."
   },
@@ -374,6 +400,7 @@
     "version": 1,
     "quelle": "Encyclopaedia Britannica",
     "behauptung": "Die Titanic hatte genug Rettungsboote für alle Menschen an Bord.",
+    "dass": "die Titanic genug Rettungsboote für alle Menschen an Bord hatte",
     "wahr": false,
     "erklaerung": "Die Boote reichten für nur etwa die Hälfte. Damals schrieben die Regeln nicht mehr vor."
   },
@@ -388,6 +415,7 @@
     "version": 1,
     "quelle": "Archäologischer Park Pompeji",
     "behauptung": "Schon im alten Rom gab es Imbissbuden an der Straße.",
+    "dass": "es schon im alten Rom Imbissbuden an der Straße gab",
     "wahr": true,
     "erklaerung": "In Pompeji hat man rund 80 solcher Stände ausgegraben, mit Töpfen für warmes Essen in der Theke."
   },
@@ -402,6 +430,7 @@
     "version": 1,
     "quelle": "Encyclopaedia Britannica",
     "behauptung": "Kolumbus wollte mit seiner Reise beweisen, dass die Erde rund ist.",
+    "dass": "Kolumbus mit seiner Reise beweisen wollte, dass die Erde rund ist",
     "wahr": false,
     "erklaerung": "Gebildete Menschen wussten das längst. Kolumbus wollte einen Seeweg nach Asien finden."
   },
@@ -416,6 +445,7 @@
     "version": 1,
     "quelle": "Guinness World Records",
     "behauptung": "Lego stellt jedes Jahr mehr Reifen her als jede Reifenfirma der Welt.",
+    "dass": "Lego jedes Jahr mehr Reifen herstellt als jede Reifenfirma der Welt",
     "wahr": true,
     "erklaerung": "Gezählt nach Stückzahl: Hunderte Millionen kleine Gummireifen für Spielzeugautos."
   },
@@ -430,6 +460,7 @@
     "version": 1,
     "quelle": "The Coca-Cola Company",
     "behauptung": "Der Weihnachtsmann trägt erst seit einer Coca-Cola-Werbung einen roten Mantel.",
+    "dass": "der Weihnachtsmann erst seit einer Coca-Cola-Werbung einen roten Mantel trägt",
     "wahr": false,
     "erklaerung": "Rote Mäntel trug er schon lange vorher auf Postkarten und Zeichnungen. Die Werbung ab 1931 machte das Bild nur weltbekannt."
   },
@@ -444,6 +475,7 @@
     "version": 1,
     "quelle": "Naismith Memorial Basketball Hall of Fame",
     "behauptung": "Beim ersten Basketball holte man den Ball nach jedem Korb wieder aus einem Pfirsichkorb heraus.",
+    "dass": "man beim ersten Basketball den Ball nach jedem Korb wieder aus einem Pfirsichkorb herausholte",
     "wahr": true,
     "erklaerung": "Die Körbe hatten noch einen Boden, man brauchte eine Leiter oder einen Stock."
   },
@@ -458,6 +490,7 @@
     "version": 1,
     "quelle": "FIFA",
     "behauptung": "Die Idee für Gelbe und Rote Karten im Fußball kam einem Schiedsrichter an einer Ampel.",
+    "dass": "die Idee für Gelbe und Rote Karten im Fußball einem Schiedsrichter an einer Ampel kam",
     "wahr": true,
     "erklaerung": "Der Engländer Ken Aston hatte den Einfall im Auto. Bei der WM 1970 gab es die Karten zum ersten Mal."
   },
@@ -472,6 +505,7 @@
     "version": 1,
     "quelle": "Encyclopaedia Britannica",
     "behauptung": "Die Dellen machen einen Golfball langsamer, darum fliegt er nicht so weit.",
+    "dass": "die Dellen einen Golfball langsamer machen und er darum nicht so weit fliegt",
     "wahr": false,
     "erklaerung": "Genau umgekehrt: Mit Dellen fliegt er etwa doppelt so weit wie ein glatter Ball."
   },
@@ -486,6 +520,7 @@
     "version": 1,
     "quelle": "Internationales Olympisches Komitee",
     "behauptung": "Die Farben der Olympischen Ringe wurden so gewählt, dass sich daraus jede Nationalflagge von damals zusammensetzen ließ.",
+    "dass": "die Farben der Olympischen Ringe so gewählt wurden, dass sich daraus jede Nationalflagge von damals zusammensetzen ließ",
     "wahr": true,
     "erklaerung": "Pierre de Coubertin wählte 1913 fünf Ringfarben auf weißem Grund. Zusammen sollten diese sechs Farben die Flaggen aller Länder wiedergeben."
   },
@@ -500,6 +535,7 @@
     "version": 1,
     "quelle": "VDE Verband der Elektrotechnik",
     "behauptung": "Im Auto ist man bei Gewitter sicher, weil die Gummireifen den Blitz abhalten.",
+    "dass": "man im Auto bei Gewitter sicher ist, weil die Gummireifen den Blitz abhalten",
     "wahr": false,
     "erklaerung": "Es liegt an der Hülle aus Metall. Der Strom fließt außen herum in den Boden, die Reifen spielen kaum eine Rolle."
   },
@@ -514,6 +550,7 @@
     "version": 1,
     "quelle": "Monell Chemical Senses Center",
     "behauptung": "Mit zugehaltener Nase kann man einen Apfel kaum von einer rohen Kartoffel unterscheiden.",
+    "dass": "man mit zugehaltener Nase einen Apfel kaum von einer rohen Kartoffel unterscheiden kann",
     "wahr": true,
     "erklaerung": "Den Großteil des Geschmacks nehmen wir über die Nase wahr."
   },
@@ -528,6 +565,7 @@
     "version": 1,
     "quelle": "Monell Chemical Senses Center",
     "behauptung": "Auf der Zunge gibt es für jeden Geschmack eine eigene Zone.",
+    "dass": "es auf der Zunge für jeden Geschmack eine eigene Zone gibt",
     "wahr": false,
     "erklaerung": "Diese Zungenkarte ist ein alter Irrtum. Jede Stelle kann alle Geschmäcker wahrnehmen."
   },
@@ -542,6 +580,7 @@
     "version": 1,
     "quelle": "American Academy of Dermatology",
     "behauptung": "Fingernägel wachsen schneller als Fußnägel.",
+    "dass": "Fingernägel schneller wachsen als Fußnägel",
     "wahr": true,
     "erklaerung": "Etwa zwei- bis dreimal so schnell."
   },
@@ -556,6 +595,7 @@
     "version": 1,
     "quelle": "Cleveland Clinic",
     "behauptung": "Nach dem Tod wachsen Haare und Nägel noch ein paar Tage weiter.",
+    "dass": "Haare und Nägel nach dem Tod noch ein paar Tage weiterwachsen",
     "wahr": false,
     "erklaerung": "Die Haut trocknet aus und zieht sich zurück. Dadurch sehen Haare und Nägel nur länger aus."
   },
@@ -570,6 +610,7 @@
     "version": 1,
     "quelle": "Kobayashi et al., PLoS ONE (2009)",
     "behauptung": "Menschen leuchten ganz schwach im Dunkeln, nur viel zu schwach für unsere Augen.",
+    "dass": "Menschen ganz schwach im Dunkeln leuchten, nur viel zu schwach für unsere Augen",
     "wahr": true,
     "erklaerung": "Japanische Forscher haben dieses Leuchten 2009 mit sehr empfindlichen Kameras gefilmt."
   },
@@ -584,6 +625,7 @@
     "version": 1,
     "quelle": "Deutsche Lebens-Rettungs-Gesellschaft",
     "behauptung": "Wer direkt nach dem Essen schwimmen geht, ertrinkt leicht.",
+    "dass": "man leicht ertrinkt, wenn man direkt nach dem Essen schwimmen geht",
     "wahr": false,
     "erklaerung": "Dass man dann leichter ertrinkt, ist nicht belegt. Mit sehr vollem Bauch ist man aber träge, darum raten Rettungsschwimmer, kurz zu warten."
   },
@@ -598,6 +640,7 @@
     "version": 1,
     "quelle": "NASA",
     "behauptung": "Die Sonne macht über 99 Prozent der Masse unseres Sonnensystems aus.",
+    "dass": "die Sonne über 99 Prozent der Masse unseres Sonnensystems ausmacht",
     "wahr": true,
     "erklaerung": "Alle Planeten, Monde und Kometen zusammen sind dagegen fast nichts."
   },
@@ -612,6 +655,7 @@
     "version": 1,
     "quelle": "Internationale Astronomische Union",
     "behauptung": "Pluto zählt offiziell zu den Planeten unseres Sonnensystems.",
+    "dass": "Pluto offiziell zu den Planeten unseres Sonnensystems zählt",
     "wahr": false,
     "erklaerung": "Seit 2006 gilt Pluto als Zwergplanet."
   },
@@ -626,6 +670,7 @@
     "version": 1,
     "quelle": "National Science Foundation",
     "behauptung": "In der Antarktis gibt es einen blutroten Wasserfall.",
+    "dass": "es in der Antarktis einen blutroten Wasserfall gibt",
     "wahr": true,
     "erklaerung": "Das Wasser enthält viel Eisen, das an der Luft rostet. Er heißt Blood Falls."
   },
@@ -640,6 +685,7 @@
     "version": 1,
     "quelle": "National Geographic",
     "behauptung": "Der Amazonas-Regenwald liefert ein Fünftel des Sauerstoffs, den wir atmen.",
+    "dass": "der Amazonas-Regenwald ein Fünftel des Sauerstoffs liefert, den wir atmen",
     "wahr": false,
     "erklaerung": "Der Wald produziert viel Sauerstoff, verbraucht aber fast genauso viel selbst wieder."
   },
@@ -654,6 +700,7 @@
     "version": 1,
     "quelle": "Australian Museum",
     "behauptung": "Kängurus können nicht gut rückwärts hüpfen.",
+    "dass": "Kängurus nicht gut rückwärts hüpfen können",
     "wahr": true,
     "erklaerung": "Ihr dicker Schwanz und die großen Hinterbeine sind nur für vorwärts gebaut."
   },
@@ -668,6 +715,7 @@
     "version": 1,
     "quelle": "National Geographic",
     "behauptung": "Elefanten haben Angst vor Mäusen.",
+    "dass": "Elefanten Angst vor Mäusen haben",
     "wahr": false,
     "erklaerung": "Elefanten erschrecken vor allem, was sich plötzlich bewegt. Vor Mäusen fürchten sie sich nicht besonders."
   },
@@ -682,6 +730,7 @@
     "version": 1,
     "quelle": "National Park Service",
     "behauptung": "Die Freiheitsstatue wurde in Frankreich gebaut.",
+    "dass": "die Freiheitsstatue in Frankreich gebaut wurde",
     "wahr": true,
     "erklaerung": "Sie war ein Geschenk. Man baute sie in Paris, zerlegte sie in Kisten und schickte sie per Schiff nach New York."
   },
@@ -696,6 +745,7 @@
     "version": 1,
     "quelle": "Beethoven-Haus Bonn",
     "behauptung": "Beethoven komponierte seine 9. Sinfonie, als er schon taub war.",
+    "dass": "Beethoven seine 9. Sinfonie komponierte, als er schon taub war",
     "wahr": true,
     "erklaerung": "Bei der Uraufführung musste man ihn umdrehen, damit er den Applaus sehen konnte."
   },
@@ -710,6 +760,7 @@
     "version": 1,
     "quelle": "NASA",
     "behauptung": "Ein heutiges Smartphone rechnet schneller als die Computer, die Apollo 11 zum Mond brachten.",
+    "dass": "ein heutiges Smartphone schneller rechnet als die Computer, die Apollo 11 zum Mond brachten",
     "wahr": true,
     "erklaerung": "Und zwar millionenfach schneller."
   },
@@ -724,6 +775,7 @@
     "version": 1,
     "quelle": "Encyclopaedia Britannica",
     "behauptung": "Thomas Edison hat die Glühbirne als Erster erfunden.",
+    "dass": "Thomas Edison die Glühbirne als Erster erfunden hat",
     "wahr": false,
     "erklaerung": "Andere hatten schon vor ihm Glühlampen gebaut. Edison machte sie langlebig und verkaufbar."
   },
@@ -738,6 +790,7 @@
     "version": 1,
     "quelle": "University of Cambridge",
     "behauptung": "Die erste Webcam der Welt filmte eine Kaffeemaschine.",
+    "dass": "die erste Webcam der Welt eine Kaffeemaschine filmte",
     "wahr": true,
     "erklaerung": "Forscher in Cambridge wollten sehen, ob noch Kaffee da ist, ohne aufzustehen."
   },
@@ -752,6 +805,7 @@
     "version": 1,
     "quelle": "Encyclopaedia Britannica",
     "behauptung": "Das @-Zeichen wurde für E-Mails erfunden.",
+    "dass": "das @-Zeichen für E-Mails erfunden wurde",
     "wahr": false,
     "erklaerung": "Es ist Hunderte Jahre alt. Kaufleute nutzten es schon für Mengen und Preise."
   },
@@ -766,6 +820,7 @@
     "version": 1,
     "quelle": "Duden",
     "behauptung": "Wer in England „Handy“ sagt, wird oft nicht verstanden.",
+    "dass": "man in England oft nicht verstanden wird, wenn man „Handy“ sagt",
     "wahr": true,
     "erklaerung": "Dort heißt es „mobile phone“. „Handy“ bedeutet auf Englisch „praktisch“."
   },
@@ -780,6 +835,7 @@
     "version": 1,
     "quelle": "Duden",
     "behauptung": "Ein Oldtimer heißt auf Englisch auch „oldtimer“.",
+    "dass": "ein Oldtimer auf Englisch auch „oldtimer“ heißt",
     "wahr": false,
     "erklaerung": "Englisch sagt man „classic car“ oder „vintage car“. „Old-timer“ ist dort ein alter Hase oder ein älterer Mensch."
   },
@@ -794,6 +850,7 @@
     "version": 1,
     "quelle": "Merriam-Webster",
     "behauptung": "Das Wort „Kindergarten“ benutzt man auch im Englischen.",
+    "dass": "man das Wort „Kindergarten“ auch im Englischen benutzt",
     "wahr": true,
     "erklaerung": "Friedrich Fröbel prägte das Wort, und es wanderte mit seiner Idee um die Welt."
   },
@@ -808,6 +865,7 @@
     "version": 1,
     "quelle": "Museum und Park Kalkriese",
     "behauptung": "Man weiß sicher, dass die Varusschlacht im heutigen Teutoburger Wald stattfand.",
+    "dass": "man sicher weiß, dass die Varusschlacht im heutigen Teutoburger Wald stattfand",
     "wahr": false,
     "erklaerung": "Wo genau sie war, ist umstritten. Viele Forscher vermuten das Schlachtfeld bei Kalkriese nahe Osnabrück, nicht im Teutoburger Wald."
   },
@@ -822,6 +880,7 @@
     "version": 1,
     "quelle": "Encyclopaedia Britannica",
     "behauptung": "Der Erste Weltkrieg begann, nachdem sich ein Fahrer in Sarajevo verfahren hatte.",
+    "dass": "der Erste Weltkrieg begann, nachdem sich ein Fahrer in Sarajevo verfahren hatte",
     "wahr": true,
     "erklaerung": "Der Wagen des Thronfolgers bog falsch ab und hielt genau vor dem Attentäter."
   },
@@ -836,6 +895,7 @@
     "version": 1,
     "quelle": "Encyclopaedia Britannica",
     "behauptung": "Marie Antoinette sagte: „Wenn sie kein Brot haben, sollen sie doch Kuchen essen.“",
+    "dass": "Marie Antoinette gesagt hat: „Wenn sie kein Brot haben, sollen sie doch Kuchen essen.“",
     "wahr": false,
     "erklaerung": "Es gibt keinen Beleg dafür. Der Satz tauchte schon auf, als sie noch ein Kind war."
   },
@@ -850,6 +910,7 @@
     "version": 1,
     "quelle": "Smithsonian Magazine",
     "behauptung": "Im Mittelalter stellte man auch Tiere vor Gericht.",
+    "dass": "man im Mittelalter auch Tiere vor Gericht stellte",
     "wahr": true,
     "erklaerung": "Schweine, Ratten und sogar Insekten wurden angeklagt, manche bekamen sogar einen Anwalt."
   },
@@ -864,6 +925,7 @@
     "version": 1,
     "quelle": "Encyclopaedia Britannica",
     "behauptung": "Die Menschen im Mittelalter glaubten, die Erde sei eine Scheibe.",
+    "dass": "die Menschen im Mittelalter glaubten, die Erde sei eine Scheibe",
     "wahr": false,
     "erklaerung": "Gebildete Menschen wussten seit der Antike, dass sie rund ist."
   },
@@ -878,6 +940,7 @@
     "version": 1,
     "quelle": "Encyclopaedia Britannica",
     "behauptung": "Kleopatra stammte aus einer griechisch-makedonischen Familie.",
+    "dass": "Kleopatra aus einer griechisch-makedonischen Familie stammte",
     "wahr": true,
     "erklaerung": "Ihre Familie regierte Ägypten seit dem Tod Alexanders des Großen. Laut Plutarch war sie die Erste davon, die Ägyptisch lernte."
   },
@@ -892,6 +955,7 @@
     "version": 1,
     "quelle": "Albert Einstein Archives",
     "behauptung": "Albert Einstein war in der Schule schlecht in Mathe.",
+    "dass": "Albert Einstein in der Schule schlecht in Mathe war",
     "wahr": false,
     "erklaerung": "Er war in Mathe sehr gut. Das Gerücht hält sich trotzdem hartnäckig."
   },
@@ -906,6 +970,7 @@
     "version": 1,
     "quelle": "Guinness World Records",
     "behauptung": "Es gab einen Krieg, der nur etwa 40 Minuten dauerte.",
+    "dass": "es einen Krieg gab, der nur etwa 40 Minuten dauerte",
     "wahr": true,
     "erklaerung": "1896 kapitulierte Sansibar nach kurzem Beschuss durch die britische Flotte."
   },
@@ -920,6 +985,7 @@
     "version": 1,
     "quelle": "Encyclopaedia Britannica",
     "behauptung": "Die Guillotine wurde von Joseph-Ignace Guillotin erfunden.",
+    "dass": "die Guillotine von Joseph-Ignace Guillotin erfunden wurde",
     "wahr": false,
     "erklaerung": "Der Arzt schlug nur eine schnelle Hinrichtungsart vor. Gebaut wurde sie nach Plänen des Chirurgen Antoine Louis."
   },
@@ -934,6 +1000,7 @@
     "version": 1,
     "quelle": "Nintendo",
     "behauptung": "Die Firma Nintendo gab es schon, bevor Ford sein Modell T baute.",
+    "dass": "es die Firma Nintendo schon gab, bevor Ford sein Modell T baute",
     "wahr": true,
     "erklaerung": "Nintendo wurde 1889 gegründet und machte Spielkarten. Das Modell T kam 1908."
   },
@@ -948,6 +1015,7 @@
     "version": 1,
     "quelle": "NASA",
     "behauptung": "Die Hündin Laika kam lebend aus dem Weltall zurück.",
+    "dass": "die Hündin Laika lebend aus dem Weltall zurückkam",
     "wahr": false,
     "erklaerung": "Eine Rückkehr war nie geplant. Sie starb schon wenige Stunden nach dem Start an Überhitzung."
   },
@@ -962,6 +1030,7 @@
     "version": 1,
     "quelle": "Physikalisch-Technische Bundesanstalt",
     "behauptung": "Nicht jedes Jahr, das durch vier teilbar ist, ist ein Schaltjahr.",
+    "dass": "nicht jedes Jahr, das durch vier teilbar ist, ein Schaltjahr ist",
     "wahr": true,
     "erklaerung": "Volle Jahrhunderte zählen nur, wenn sie durch 400 teilbar sind. 1900 war kein Schaltjahr, 2000 schon."
   },
@@ -976,6 +1045,7 @@
     "version": 1,
     "quelle": "NASA",
     "behauptung": "Die Erde braucht für eine Drehung genau 24 Stunden.",
+    "dass": "die Erde für eine Drehung genau 24 Stunden braucht",
     "wahr": false,
     "erklaerung": "Gegenüber den Sternen sind es etwa 23 Stunden und 56 Minuten. Die 24 Stunden gelten nur gemessen an der Sonne."
   },
@@ -990,6 +1060,7 @@
     "version": 1,
     "quelle": "Encyclopaedia Britannica",
     "behauptung": "Reines Gold ist so weich, dass man es mit den Zähnen eindrücken kann.",
+    "dass": "reines Gold so weich ist, dass man es mit den Zähnen eindrücken kann",
     "wahr": true,
     "erklaerung": "Darum biss man früher auf Münzen, um echtes Gold zu prüfen."
   },
@@ -1004,6 +1075,7 @@
     "version": 1,
     "quelle": "Dyer et al., Journal of Experimental Biology (2005)",
     "behauptung": "Bienen können menschliche Gesichter wiedererkennen.",
+    "dass": "Bienen menschliche Gesichter wiedererkennen können",
     "wahr": true,
     "erklaerung": "In Versuchen lernten Honigbienen, bestimmte Fotos von Gesichtern zu erkennen."
   },
@@ -1018,6 +1090,7 @@
     "version": 1,
     "quelle": "Scientific American",
     "behauptung": "Jeder Mensch verschluckt im Schlaf pro Jahr ungefähr acht Spinnen.",
+    "dass": "jeder Mensch im Schlaf pro Jahr ungefähr acht Spinnen verschluckt",
     "wahr": false,
     "erklaerung": "Dafür gibt es keinen Beleg. Spinnen meiden schlafende Menschen eher."
   },
@@ -1032,6 +1105,7 @@
     "version": 1,
     "quelle": "National Institutes of Health",
     "behauptung": "Bei den meisten Erwachsenen auf der Welt lässt die Fähigkeit nach, Milchzucker zu verdauen.",
+    "dass": "bei den meisten Erwachsenen auf der Welt die Fähigkeit nachlässt, Milchzucker zu verdauen",
     "wahr": true,
     "erklaerung": "Bei etwa zwei Dritteln wird nach der Kindheit weniger von dem Enzym gebildet. Kleine Mengen Milch vertragen viele trotzdem."
   },
@@ -1046,6 +1120,7 @@
     "version": 1,
     "quelle": "Wolraich et al., JAMA (1995)",
     "behauptung": "Zucker macht Kinder nachweislich zappelig.",
+    "dass": "Zucker Kinder nachweislich zappelig macht",
     "wahr": false,
     "erklaerung": "Viele Studien fanden keinen Unterschied. Oft erwarten Eltern es nur und sehen es deshalb."
   },
@@ -1060,6 +1135,7 @@
     "version": 1,
     "quelle": "Encyclopaedia Britannica",
     "behauptung": "Bevor es Radiergummis gab, radierte man mit Brotkrumen.",
+    "dass": "man mit Brotkrumen radierte, bevor es Radiergummis gab",
     "wahr": true,
     "erklaerung": "Weiches Brot nimmt Graphit auf. Erst um 1770 kam Kautschuk dafür in Mode."
   },
@@ -1074,6 +1150,7 @@
     "version": 1,
     "quelle": "Encyclopaedia Britannica",
     "behauptung": "Sushi heißt auf Japanisch „roher Fisch“.",
+    "dass": "Sushi auf Japanisch „roher Fisch“ heißt",
     "wahr": false,
     "erklaerung": "Sushi bezieht sich auf den gesäuerten Reis. Roher Fisch allein heißt Sashimi."
   },
@@ -1088,6 +1165,7 @@
     "version": 1,
     "quelle": "BBC",
     "behauptung": "Die Pizza Hawaii wurde in Kanada erfunden.",
+    "dass": "die Pizza Hawaii in Kanada erfunden wurde",
     "wahr": true,
     "erklaerung": "Ein griechischstämmiger Wirt in Ontario legte 1962 zum ersten Mal Ananas auf die Pizza."
   },
@@ -1102,6 +1180,7 @@
     "version": 1,
     "quelle": "Verein türkischer Dönerhersteller in Europa",
     "behauptung": "Der Döner im Brot mit Salat und Soße kam fertig aus der Türkei nach Deutschland.",
+    "dass": "der Döner im Brot mit Salat und Soße fertig aus der Türkei nach Deutschland kam",
     "wahr": false,
     "erklaerung": "In dieser Form entstand er in den 1970er Jahren in Berlin."
   },
@@ -1116,6 +1195,7 @@
     "version": 1,
     "quelle": "Internationales Olympisches Komitee",
     "behauptung": "Bei Olympischen Spielen gab es früher Medaillen für Malerei und Musik.",
+    "dass": "es bei Olympischen Spielen früher Medaillen für Malerei und Musik gab",
     "wahr": true,
     "erklaerung": "Von 1912 bis 1948 gab es Kunstwettbewerbe neben den Sportarten."
   },
@@ -1130,6 +1210,7 @@
     "version": 1,
     "quelle": "World Athletics",
     "behauptung": "Der erste Marathonläufer lief 42 Kilometer von Marathon nach Sparta.",
+    "dass": "der erste Marathonläufer 42 Kilometer von Marathon nach Sparta lief",
     "wahr": false,
     "erklaerung": "Der Sage nach lief er nach Athen. Die 42,195 Kilometer gehen auf die Spiele 1908 in London zurück und gelten seit 1921 offiziell."
   },
@@ -1144,6 +1225,7 @@
     "version": 1,
     "quelle": "Statistisches Bundesamt",
     "behauptung": "Kein EU-Land hat innerhalb Europas mehr Nachbarländer als Deutschland.",
+    "dass": "kein EU-Land innerhalb Europas mehr Nachbarländer hat als Deutschland",
     "wahr": true,
     "erklaerung": "Deutschland grenzt an neun Länder."
   },
@@ -1158,6 +1240,7 @@
     "version": 1,
     "quelle": "Statistisches Bundesamt",
     "behauptung": "Berlin ist auch nach der Fläche die größte Stadt Deutschlands.",
+    "dass": "Berlin auch nach der Fläche die größte Stadt Deutschlands ist",
     "wahr": true,
     "erklaerung": "Mit gut 890 Quadratkilometern ist Berlin rund doppelt so groß wie Köln."
   },
@@ -1172,6 +1255,7 @@
     "version": 1,
     "quelle": "Leibniz-Institut für Ostseeforschung",
     "behauptung": "Die Ostsee ist genauso salzig wie die Nordsee.",
+    "dass": "die Ostsee genauso salzig ist wie die Nordsee",
     "wahr": false,
     "erklaerung": "Die Ostsee ist viel weniger salzig, weil viele Flüsse Süßwasser hineinbringen."
   },
@@ -1186,6 +1270,7 @@
     "version": 1,
     "quelle": "Bayerische Schlösserverwaltung",
     "behauptung": "Schloss Neuschwanstein war ein Vorbild für das Disney-Schloss.",
+    "dass": "Schloss Neuschwanstein ein Vorbild für das Disney-Schloss war",
     "wahr": true,
     "erklaerung": "Walt Disney ließ sich für das Dornröschenschloss in Kalifornien davon inspirieren."
   },
@@ -1200,6 +1285,7 @@
     "version": 1,
     "quelle": "Bayerische Schlösserverwaltung",
     "behauptung": "Schloss Neuschwanstein stammt aus dem Mittelalter.",
+    "dass": "Schloss Neuschwanstein aus dem Mittelalter stammt",
     "wahr": false,
     "erklaerung": "Ludwig II. ließ es ab 1869 bauen, also lange nach dem Mittelalter."
   },
@@ -1214,6 +1300,7 @@
     "version": 1,
     "quelle": "Smithsonian National Museum of American History",
     "behauptung": "Das Wort „Bug“ für einen Computerfehler wurde durch eine echte Motte berühmt.",
+    "dass": "das Wort „Bug“ für einen Computerfehler durch eine echte Motte berühmt wurde",
     "wahr": true,
     "erklaerung": "1947 fand man eine Motte in einem Rechner in Harvard und klebte sie ins Logbuch."
   },
@@ -1228,6 +1315,7 @@
     "version": 1,
     "quelle": "ADFC",
     "behauptung": "Wer in Deutschland auf einem normalen Fahrrad ohne Helm fährt, kann ein Bußgeld bekommen.",
+    "dass": "man in Deutschland ein Bußgeld bekommen kann, wenn man auf einem normalen Fahrrad ohne Helm fährt",
     "wahr": false,
     "erklaerung": "Eine Helmpflicht für Fahrräder gibt es nicht. Nur auf schnellen S-Pedelecs bis 45 km/h muss man einen Helm tragen."
   },
@@ -1242,6 +1330,7 @@
     "version": 1,
     "quelle": "Bürgerliches Gesetzbuch, § 1312",
     "behauptung": "In Deutschland kann man ohne Trauzeugen heiraten.",
+    "dass": "man in Deutschland ohne Trauzeugen heiraten kann",
     "wahr": true,
     "erklaerung": "Trauzeugen sind seit 1998 freiwillig."
   },
@@ -1256,6 +1345,7 @@
     "version": 1,
     "quelle": "Bürgerliches Gesetzbuch, § 973",
     "behauptung": "Wer einen Fund beim Fundbüro abgibt und sich niemand meldet, bekommt ihn in der Regel nach sechs Monaten.",
+    "dass": "man einen Fund in der Regel nach sechs Monaten bekommt, wenn man ihn beim Fundbüro abgibt und sich niemand meldet",
     "wahr": true,
     "erklaerung": "Dann wird der Finder Eigentümer. Meldet sich der Eigentümer vorher, steht dem Finder Finderlohn zu. Ausnahme: Funde in Behörden, Bussen oder Bahnen."
   },
@@ -1270,6 +1360,7 @@
     "version": 1,
     "quelle": "Nachweisgesetz",
     "behauptung": "Ein Arbeitsvertrag, der nur mündlich abgeschlossen wurde, ist in Deutschland ungültig.",
+    "dass": "ein Arbeitsvertrag, der nur mündlich abgeschlossen wurde, in Deutschland ungültig ist",
     "wahr": false,
     "erklaerung": "Er gilt trotzdem. Der Arbeitgeber muss die wichtigsten Punkte aber schriftlich oder, seit 2025, meist auch per E-Mail nachweisen."
   },
@@ -1284,6 +1375,7 @@
     "version": 1,
     "quelle": "Bürgerliches Gesetzbuch, § 623",
     "behauptung": "Eine Kündigung per WhatsApp ist im Arbeitsrecht wirksam.",
+    "dass": "eine Kündigung per WhatsApp im Arbeitsrecht wirksam ist",
     "wahr": false,
     "erklaerung": "Eine Kündigung muss auf Papier stehen und eigenhändig unterschrieben sein."
   },
@@ -1298,6 +1390,7 @@
     "version": 1,
     "quelle": "Bürgerliches Gesetzbuch",
     "behauptung": "Ein Mietvertrag kann in Deutschland auch mündlich abgeschlossen werden.",
+    "dass": "ein Mietvertrag in Deutschland auch mündlich abgeschlossen werden kann",
     "wahr": true,
     "erklaerung": "Er ist gültig. Schriftlich ist er aber viel leichter zu beweisen."
   },
@@ -1312,6 +1405,7 @@
     "version": 1,
     "quelle": "Verbraucherzentrale",
     "behauptung": "Im Restaurant darf man die Rechnung verweigern, wenn es einem nicht geschmeckt hat.",
+    "dass": "man im Restaurant die Rechnung verweigern darf, wenn es einem nicht geschmeckt hat",
     "wahr": false,
     "erklaerung": "Geschmack allein reicht nicht. Nur bei echten Mängeln, etwa kaltem oder verdorbenem Essen, darf man den Preis mindern."
   },
@@ -1326,6 +1420,7 @@
     "version": 1,
     "quelle": "Bußgeldkatalog",
     "behauptung": "Fußgänger, die bei Rot gehen, müssen in Deutschland kein Bußgeld fürchten.",
+    "dass": "Fußgänger, die bei Rot gehen, in Deutschland kein Bußgeld fürchten müssen",
     "wahr": false,
     "erklaerung": "Es kostet 5 Euro Verwarnungsgeld, mit Unfall 10 Euro."
   },
@@ -1340,6 +1435,7 @@
     "version": 1,
     "quelle": "Strafgesetzbuch, § 185",
     "behauptung": "Ein ausgestreckter Mittelfinger im Verkehr kann teurer werden als 40 km/h zu schnell in der Stadt.",
+    "dass": "ein ausgestreckter Mittelfinger im Verkehr teurer werden kann als 40 km/h zu schnell in der Stadt",
     "wahr": true,
     "erklaerung": "Die Beleidigung wird als Straftat oft mit Geldstrafen von über tausend Euro geahndet."
   },
@@ -1354,6 +1450,7 @@
     "version": 1,
     "quelle": "Strafgesetzbuch, § 78",
     "behauptung": "Mord verjährt in Deutschland nach 30 Jahren.",
+    "dass": "Mord in Deutschland nach 30 Jahren verjährt",
     "wahr": false,
     "erklaerung": "Mord verjährt nie."
   },
@@ -1368,6 +1465,7 @@
     "version": 1,
     "quelle": "Strafprozessordnung, § 52",
     "behauptung": "Ehepartner und sogar Verlobte dürfen vor Gericht die Aussage gegeneinander verweigern.",
+    "dass": "Ehepartner und sogar Verlobte vor Gericht die Aussage gegeneinander verweigern dürfen",
     "wahr": true,
     "erklaerung": "Das Zeugnisverweigerungsrecht gilt für nahe Angehörige."
   },
@@ -1382,6 +1480,7 @@
     "version": 1,
     "quelle": "Bundesgerichtshof (1998)",
     "behauptung": "Das Ergebnis eines Lügendetektors gilt vor deutschen Gerichten als Beweis.",
+    "dass": "das Ergebnis eines Lügendetektors vor deutschen Gerichten als Beweis gilt",
     "wahr": false,
     "erklaerung": "Der Bundesgerichtshof hält solche Tests für völlig ungeeignet als Beweis."
   },
@@ -1396,6 +1495,7 @@
     "version": 1,
     "quelle": "Bond & DePaulo, Personality and Social Psychology Review (2006)",
     "behauptung": "Die meisten Menschen merken ziemlich zuverlässig, wenn jemand lügt.",
+    "dass": "die meisten Menschen ziemlich zuverlässig merken, wenn jemand lügt",
     "wahr": false,
     "erklaerung": "In Studien liegen Menschen nur bei etwa 54 Prozent richtig, kaum besser als Raten."
   },
@@ -1410,6 +1510,7 @@
     "version": 1,
     "quelle": "Montoya et al., Journal of Social and Personal Relationships (2008)",
     "behauptung": "Gegensätze ziehen sich bei Paaren meistens an.",
+    "dass": "sich Gegensätze bei Paaren meistens anziehen",
     "wahr": false,
     "erklaerung": "Studien zeigen das Gegenteil: Paare ähneln sich eher in Werten, Bildung und Interessen."
   },
@@ -1424,6 +1525,7 @@
     "version": 1,
     "quelle": "Tea-makorn & Kosinski, Scientific Reports (2020)",
     "behauptung": "Paare sehen sich nach vielen gemeinsamen Jahren im Gesicht immer ähnlicher.",
+    "dass": "Paare sich nach vielen gemeinsamen Jahren im Gesicht immer ähnlicher sehen",
     "wahr": false,
     "erklaerung": "Eine große Studie von 2020 fand keinen Beleg dafür. Ähnlich sahen sie sich schon am Anfang."
   },
@@ -1438,6 +1540,7 @@
     "version": 1,
     "quelle": "Joly-Mascheroni et al., Biology Letters (2008)",
     "behauptung": "Gähnen kann sogar von Menschen auf Hunde überspringen.",
+    "dass": "Gähnen sogar von Menschen auf Hunde überspringen kann",
     "wahr": true,
     "erklaerung": "In Versuchen gähnten viele Hunde, nachdem ein Mensch vor ihnen gegähnt hatte."
   },
@@ -1452,6 +1555,7 @@
     "version": 1,
     "quelle": "Deutsche Gesellschaft für Schlafforschung und Schlafmedizin",
     "behauptung": "Einen Schlafwandler zu wecken ist gefährlich.",
+    "dass": "es gefährlich ist, einen Schlafwandler zu wecken",
     "wahr": false,
     "erklaerung": "Für den Schlafwandler ist es nicht gefährlich, er ist nur verwirrt und kann erschrocken reagieren. Sanft zurück ins Bett führen ist trotzdem meist besser."
   },
@@ -1466,6 +1570,7 @@
     "version": 1,
     "quelle": "Einkommensteuergesetz",
     "behauptung": "Auf einen Lottogewinn muss man in Deutschland Einkommensteuer zahlen.",
+    "dass": "man auf einen Lottogewinn in Deutschland Einkommensteuer zahlen muss",
     "wahr": false,
     "erklaerung": "Der Gewinn selbst ist steuerfrei. Nur Zinsen darauf werden später besteuert."
   },
@@ -1480,6 +1585,7 @@
     "version": 1,
     "quelle": "Einkommensteuergesetz, § 3 Nr. 51",
     "behauptung": "Trinkgeld vom Gast ist für Angestellte in Deutschland steuerfrei.",
+    "dass": "Trinkgeld vom Gast für Angestellte in Deutschland steuerfrei ist",
     "wahr": true,
     "erklaerung": "Solange der Gast es freiwillig und zusätzlich zum Preis gibt. Inhaber und Selbstständige müssen Trinkgeld dagegen versteuern."
   },
@@ -1494,6 +1600,7 @@
     "version": 1,
     "quelle": "Deutsche Bundesbank",
     "behauptung": "Ein Geschäft in Deutschland darf Bargeld niemals ablehnen.",
+    "dass": "ein Geschäft in Deutschland Bargeld niemals ablehnen darf",
     "wahr": false,
     "erklaerung": "Bisher darf ein Geschäft Bargeld ausschließen, wenn es vorher deutlich darauf hinweist. Die EU will das künftig weitgehend verbieten, mit einigen Ausnahmen."
   },
@@ -1508,6 +1615,7 @@
     "version": 1,
     "quelle": "EU-Verordnung Nr. 974/98, Artikel 11",
     "behauptung": "Niemand muss bei einer Zahlung mehr als 50 Münzen annehmen.",
+    "dass": "niemand bei einer Zahlung mehr als 50 Münzen annehmen muss",
     "wahr": true,
     "erklaerung": "Das steht so in einer EU-Verordnung zum Euro."
   },
@@ -1522,6 +1630,7 @@
     "version": 1,
     "quelle": "Deutscher Gewerkschaftsbund",
     "behauptung": "Wer krankgeschrieben ist, darf das Haus nicht verlassen.",
+    "dass": "man das Haus nicht verlassen darf, wenn man krankgeschrieben ist",
     "wahr": false,
     "erklaerung": "Erlaubt ist alles, was die Genesung nicht stört, auch Einkaufen oder ein Spaziergang."
   },
@@ -1536,6 +1645,7 @@
     "version": 1,
     "quelle": "Arbeitszeitgesetz",
     "behauptung": "Im Job steht jedem in Deutschland eine Raucherpause gesetzlich zu.",
+    "dass": "jedem in Deutschland im Job eine Raucherpause gesetzlich zusteht",
     "wahr": false,
     "erklaerung": "Es gibt nur die normalen Ruhepausen. Ob man darin raucht, ist egal."
   },
@@ -1550,6 +1660,7 @@
     "version": 1,
     "quelle": "Industrieverband Heimtierbedarf; Statistisches Bundesamt",
     "behauptung": "In Deutschland leben mehr Haustiere als Kinder und Jugendliche.",
+    "dass": "in Deutschland mehr Haustiere leben als Kinder und Jugendliche",
     "wahr": true,
     "erklaerung": "Über 30 Millionen Hunde, Katzen und Kleintiere stehen etwa 14 Millionen unter 18-Jährigen gegenüber."
   },
@@ -1564,6 +1675,7 @@
     "version": 1,
     "quelle": "Personalausweisgesetz",
     "behauptung": "Einen Doktortitel kann man in Deutschland in den Personalausweis eintragen lassen.",
+    "dass": "man einen Doktortitel in Deutschland in den Personalausweis eintragen lassen kann",
     "wahr": true,
     "erklaerung": "Als einziger akademischer Grad. Einen Professorentitel gibt es dort nicht."
   },
@@ -1578,6 +1690,7 @@
     "version": 1,
     "quelle": "Technische Regeln für Arbeitsstätten, ASR A3.5",
     "behauptung": "Ab 30 Grad im Büro bekommt man in Deutschland hitzefrei.",
+    "dass": "man in Deutschland ab 30 Grad im Büro hitzefrei bekommt",
     "wahr": false,
     "erklaerung": "Einen Anspruch gibt es nicht. Der Chef muss dann aber etwas tun, zum Beispiel Lüften oder Getränke bereitstellen."
   },
@@ -1592,6 +1705,7 @@
     "version": 1,
     "quelle": "Deutsche Rentenversicherung",
     "behauptung": "Als Bismarck die Rente einführte, gab es sie erst ab 70.",
+    "dass": "es die Rente erst ab 70 gab, als Bismarck sie einführte",
     "wahr": true,
     "erklaerung": "1889 lag das Rentenalter bei 70 Jahren. Nur wenige erreichten es."
   },
@@ -1606,6 +1720,7 @@
     "version": 1,
     "quelle": "Williamson & Feyer, Occupational and Environmental Medicine (2000)",
     "behauptung": "Wer eine Nacht durchmacht, reagiert ähnlich langsam wie jemand mit Alkohol im Blut.",
+    "dass": "jemand, der eine Nacht durchmacht, ähnlich langsam reagiert wie jemand mit Alkohol im Blut",
     "wahr": true,
     "erklaerung": "Schon nach 17 bis 19 Stunden ohne Schlaf entsprach die Leistung etwa 0,5 Promille, nach einer ganzen Nacht noch mehr."
   },
@@ -1620,6 +1735,7 @@
     "version": 1,
     "quelle": "Schweizerische Eidgenossenschaft",
     "behauptung": "In der Schweiz dürfen Frauen erst seit 1971 auf Bundesebene wählen und abstimmen.",
+    "dass": "Frauen in der Schweiz erst seit 1971 auf Bundesebene wählen und abstimmen dürfen",
     "wahr": true,
     "erklaerung": "Im Kanton Appenzell Innerrhoden auf Kantonsebene sogar erst ab 1990."
   },
@@ -1634,6 +1750,7 @@
     "version": 1,
     "quelle": "Deutscher Bundestag",
     "behauptung": "Die Ehe für alle gibt es in Deutschland schon seit 2001.",
+    "dass": "es die Ehe für alle in Deutschland schon seit 2001 gibt",
     "wahr": false,
     "erklaerung": "2001 kam die eingetragene Lebenspartnerschaft. Die Ehe für alle gibt es seit 2017."
   },
@@ -1648,6 +1765,7 @@
     "version": 1,
     "quelle": "Bundeszentrale für politische Bildung",
     "behauptung": "Bis 1977 durfte eine Ehefrau in Westdeutschland nur arbeiten, wenn es mit ihren Pflichten in Ehe und Familie vereinbar war.",
+    "dass": "eine Ehefrau in Westdeutschland bis 1977 nur arbeiten durfte, wenn es mit ihren Pflichten in Ehe und Familie vereinbar war",
     "wahr": true,
     "erklaerung": "So stand es im Bürgerlichen Gesetzbuch, bis das Eherecht reformiert wurde."
   },
@@ -1662,6 +1780,7 @@
     "version": 1,
     "quelle": "Bürgerliches Gesetzbuch, § 1355",
     "behauptung": "Wer in Deutschland heiratet, muss einen gemeinsamen Nachnamen wählen.",
+    "dass": "man einen gemeinsamen Nachnamen wählen muss, wenn man in Deutschland heiratet",
     "wahr": false,
     "erklaerung": "Jeder kann seinen Namen behalten. Seit 2025 sind auch Doppelnamen für beide möglich."
   },
@@ -1676,6 +1795,7 @@
     "version": 1,
     "quelle": "Baranska et al., Journal of Experimental Medicine (2018)",
     "behauptung": "Ein Tattoo hält, weil Fresszellen die Farbe immer wieder aufnehmen und weiterreichen.",
+    "dass": "ein Tattoo hält, weil Fresszellen die Farbe immer wieder aufnehmen und weiterreichen",
     "wahr": true,
     "erklaerung": "Stirbt eine solche Zelle, schnappt sich die nächste die Farbteilchen."
   },
@@ -1690,6 +1810,7 @@
     "version": 1,
     "quelle": "Encyclopaedia Britannica",
     "behauptung": "Der Mensch hat genau fünf Sinne.",
+    "dass": "der Mensch genau fünf Sinne hat",
     "wahr": false,
     "erklaerung": "Dazu kommen unter anderem Gleichgewicht, Temperatur, Schmerz und das Gespür für die eigene Körperhaltung."
   },
@@ -1704,6 +1825,7 @@
     "version": 1,
     "quelle": "Killingsworth, Kahneman & Mellers, PNAS (2023)",
     "behauptung": "Ab einem Einkommen von etwa 75.000 Dollar im Jahr macht mehr Geld nachweislich nicht glücklicher.",
+    "dass": "mehr Geld ab einem Einkommen von etwa 75.000 Dollar im Jahr nachweislich nicht glücklicher macht",
     "wahr": false,
     "erklaerung": "Neuere Studien zeigen, dass das Glück bei den meisten Menschen mit dem Einkommen weiter steigt."
   },
@@ -1718,6 +1840,7 @@
     "version": 1,
     "quelle": "Bundesarbeitsgericht; Gewerbeordnung, § 109",
     "behauptung": "Ein Arbeitszeugnis in Deutschland muss wohlwollend formuliert sein.",
+    "dass": "ein Arbeitszeugnis in Deutschland wohlwollend formuliert sein muss",
     "wahr": true,
     "erklaerung": "Das verlangen die Arbeitsgerichte, neben der Wahrheit. Daraus entstand eine eigene Zeugnissprache mit abgestuften Formeln. Versteckte Geheimcodes sind dagegen verboten."
   },
@@ -1732,6 +1855,7 @@
     "version": 1,
     "quelle": "Deutscher Gewerkschaftsbund",
     "behauptung": "„Stets zu unserer Zufriedenheit“ ist im Arbeitszeugnis die beste Bewertung.",
+    "dass": "„stets zu unserer Zufriedenheit“ im Arbeitszeugnis die beste Bewertung ist",
     "wahr": false,
     "erklaerung": "Das entspricht eher einer Drei. Die Eins heißt „stets zu unserer vollsten Zufriedenheit“."
   },
@@ -1746,6 +1870,7 @@
     "version": 1,
     "quelle": "Coles et al., Psychological Bulletin (2019)",
     "behauptung": "Ein vorgetäuschtes Lächeln kann die Laune tatsächlich etwas heben.",
+    "dass": "ein vorgetäuschtes Lächeln die Laune tatsächlich etwas heben kann",
     "wahr": true,
     "erklaerung": "Eine Auswertung vieler Studien fand einen kleinen, aber messbaren Effekt."
   }

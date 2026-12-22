@@ -10,6 +10,7 @@
     "version": 1,
     "quelle": "Smithsonian Ocean",
     "behauptung": "Ein Oktopus hat drei Herzen.",
+    "dass": "ein Oktopus drei Herzen hat",
     "wahr": true,
     "erklaerung": "Zwei pumpen das Blut durch die Kiemen, das dritte durch den restlichen Körper."
   },
@@ -24,6 +25,7 @@
     "version": 1,
     "quelle": "University of Plymouth",
     "behauptung": "Goldfische können sich nur drei Sekunden lang an etwas erinnern.",
+    "dass": "Goldfische sich nur drei Sekunden lang an etwas erinnern können",
     "wahr": false,
     "erklaerung": "Versuche zeigen, dass sie sich monatelang erinnern und sogar Kunststücke lernen können."
   },
@@ -38,6 +40,7 @@
     "version": 1,
     "quelle": "Encyclopaedia Britannica",
     "behauptung": "Bananen sind botanisch gesehen Beeren.",
+    "dass": "Bananen botanisch gesehen Beeren sind",
     "wahr": true,
     "erklaerung": "Die ganze Frucht entsteht aus einem einzigen Fruchtknoten, die Samen liegen im Fruchtfleisch: Das macht sie zur Beere."
   },
@@ -52,6 +55,7 @@
     "version": 1,
     "quelle": "Encyclopaedia Britannica",
     "behauptung": "Erdbeeren sind botanisch gesehen Beeren.",
+    "dass": "Erdbeeren botanisch gesehen Beeren sind",
     "wahr": false,
     "erklaerung": "Botanisch ist die Erdbeere eine Sammelnussfrucht, die eigentlichen Früchte sind die kleinen Nüsschen außen."
   },
@@ -66,6 +70,7 @@
     "version": 1,
     "quelle": "NASA",
     "behauptung": "Die Chinesische Mauer kann man vom Mond aus mit bloßem Auge sehen.",
+    "dass": "man die Chinesische Mauer vom Mond aus mit bloßem Auge sehen kann",
     "wahr": false,
     "erklaerung": "Sie ist zwar sehr lang, aber nur wenige Meter breit. Selbst aus der Erdumlaufbahn sieht man sie kaum."
   },
@@ -80,6 +85,7 @@
     "version": 1,
     "quelle": "Smithsonian Magazine",
     "behauptung": "Richtig gelagerter Honig kann Jahrtausende überdauern, ohne zu verderben.",
+    "dass": "richtig gelagerter Honig Jahrtausende überdauern kann, ohne zu verderben",
     "wahr": true,
     "erklaerung": "In altägyptischen Gräbern fand man Honig, der noch nicht verdorben war. Viel Zucker und wenig Wasser lassen Keime kaum wachsen."
   },
@@ -94,6 +100,7 @@
     "version": 1,
     "quelle": "Encyclopaedia Britannica",
     "behauptung": "Stiere werden von der Farbe Rot wütend.",
+    "dass": "Stiere von der Farbe Rot wütend werden",
     "wahr": false,
     "erklaerung": "Rinder können Rot kaum von anderen Farben unterscheiden. Den Stier reizt die Bewegung des Tuchs."
   },
@@ -108,6 +115,7 @@
     "version": 1,
     "quelle": "NASA",
     "behauptung": "Ein Tag auf der Venus dauert länger als ein Jahr auf der Venus.",
+    "dass": "ein Tag auf der Venus länger dauert als ein Jahr auf der Venus",
     "wahr": true,
     "erklaerung": "Für eine Drehung um sich selbst braucht sie 243 Erdtage, für eine Runde um die Sonne nur 225."
   },
@@ -122,6 +130,7 @@
     "version": 1,
     "quelle": "U.S. Geological Survey",
     "behauptung": "Vom Fuß bis zur Spitze gemessen ist der Mount Everest der höchste Berg der Erde.",
+    "dass": "der Mount Everest vom Fuß bis zur Spitze gemessen der höchste Berg der Erde ist",
     "wahr": false,
     "erklaerung": "Der Mauna Kea auf Hawaii ist vom Meeresboden aus gemessen über 10.000 Meter hoch, ragt aber nur gut 4.200 Meter aus dem Wasser."
   },
@@ -136,6 +145,7 @@
     "version": 1,
     "quelle": "U.S. National Weather Service",
     "behauptung": "Ein Blitz ist heißer als die Oberfläche der Sonne.",
+    "dass": "ein Blitz heißer ist als die Oberfläche der Sonne",
     "wahr": true,
     "erklaerung": "Ein Blitz erhitzt die Luft auf fast 30.000 Grad Celsius, die Oberfläche der Sonne hat etwa 5.500 Grad."
   },
@@ -150,6 +160,7 @@
     "version": 1,
     "quelle": "Scientific American",
     "behauptung": "Menschen nutzen nur zehn Prozent ihres Gehirns.",
+    "dass": "Menschen nur zehn Prozent ihres Gehirns nutzen",
     "wahr": false,
     "erklaerung": "Hirnscans zeigen, dass praktisch alle Bereiche arbeiten, nur nicht alle gleichzeitig."
   },
@@ -164,6 +175,7 @@
     "version": 1,
     "quelle": "NABU",
     "behauptung": "Das Haus einer Schnecke wächst mit der Schnecke mit.",
+    "dass": "das Haus einer Schnecke mit der Schnecke mitwächst",
     "wahr": true,
     "erklaerung": "Die Schnecke baut es am Rand ständig weiter. Verlassen kann sie es nicht, es ist mit ihrem Körper verwachsen."
   },
@@ -178,6 +190,7 @@
     "version": 1,
     "quelle": "NABU",
     "behauptung": "Fledermäuse sind blind.",
+    "dass": "Fledermäuse blind sind",
     "wahr": false,
     "erklaerung": "Alle Fledermäuse können sehen, manche sogar sehr gut. Nachts orientieren sie sich zusätzlich mit Ultraschall."
   },
@@ -193,6 +206,7 @@
     "quelle": "Deutsches Brotinstitut",
     "stand": 2024,
     "behauptung": "In Deutschland gibt es über 3.000 Brotsorten.",
+    "dass": "es in Deutschland über 3.000 Brotsorten gibt",
     "wahr": true,
     "erklaerung": "Das Deutsche Brotregister zählt über 3.200 Sorten. Die deutsche Brotkultur steht im bundesweiten Verzeichnis des immateriellen Kulturerbes."
   },
@@ -207,6 +221,7 @@
     "version": 1,
     "quelle": "Encyclopaedia Britannica",
     "behauptung": "Schon die alten Römer aßen Tomaten.",
+    "dass": "schon die alten Römer Tomaten aßen",
     "wahr": false,
     "erklaerung": "Tomaten stammen aus Amerika und kamen erst im 16. Jahrhundert nach Europa."
   },
@@ -221,6 +236,7 @@
     "version": 1,
     "quelle": "National Geographic",
     "behauptung": "Bei Seepferdchen bringen die Männchen die Jungen zur Welt.",
+    "dass": "bei Seepferdchen die Männchen die Jungen zur Welt bringen",
     "wahr": true,
     "erklaerung": "Das Weibchen legt die Eier in eine Bruttasche am Bauch des Männchens, das sie dort austrägt."
   },
@@ -235,6 +251,7 @@
     "version": 1,
     "quelle": "San Diego Zoo Wildlife Alliance",
     "behauptung": "Ein Strauß steckt bei Gefahr den Kopf in den Sand.",
+    "dass": "ein Strauß bei Gefahr den Kopf in den Sand steckt",
     "wahr": false,
     "erklaerung": "Er legt sich flach auf den Boden oder rennt davon. Von Weitem sieht das nur so aus, als stecke der Kopf im Sand."
   },
@@ -249,6 +266,7 @@
     "version": 1,
     "quelle": "Polar Bears International",
     "behauptung": "Eisbären haben schwarze Haut.",
+    "dass": "Eisbären schwarze Haut haben",
     "wahr": true,
     "erklaerung": "Unter dem dichten Fell ist die Haut schwarz. Die Haare selbst sind durchsichtig und wirken nur weiß."
   },
@@ -263,6 +281,7 @@
     "version": 1,
     "quelle": "Encyclopaedia Britannica",
     "behauptung": "Napoleon war für seine Zeit besonders klein.",
+    "dass": "Napoleon für seine Zeit besonders klein war",
     "wahr": false,
     "erklaerung": "Er war etwa 1,69 Meter groß und damit für einen Franzosen seiner Zeit eher durchschnittlich."
   },
@@ -277,6 +296,7 @@
     "version": 1,
     "quelle": "NASA",
     "behauptung": "Der höchste Vulkan auf dem Mars ist mehr als doppelt so hoch wie der Mount Everest.",
+    "dass": "der höchste Vulkan auf dem Mars mehr als doppelt so hoch ist wie der Mount Everest",
     "wahr": true,
     "erklaerung": "Der Olympus Mons ragt rund 22 Kilometer auf, der Mount Everest knapp 9."
   },
@@ -291,6 +311,7 @@
     "version": 1,
     "quelle": "Mayo Clinic",
     "behauptung": "Verschluckter Kaugummi bleibt sieben Jahre im Magen.",
+    "dass": "verschluckter Kaugummi sieben Jahre im Magen bleibt",
     "wahr": false,
     "erklaerung": "Der Körper kann ihn nicht verdauen, scheidet ihn aber nach wenigen Tagen ganz normal aus."
   },
@@ -305,6 +326,7 @@
     "version": 1,
     "quelle": "VisitScotland",
     "behauptung": "Schottlands Nationaltier ist das Einhorn.",
+    "dass": "Schottlands Nationaltier das Einhorn ist",
     "wahr": true,
     "erklaerung": "Das Einhorn steht schon seit dem Mittelalter im schottischen Königswappen."
   },
@@ -319,6 +341,7 @@
     "version": 1,
     "quelle": "American Journal of Physics",
     "behauptung": "Alte Kirchenfenster sind unten dicker, weil Glas über Jahrhunderte langsam nach unten fließt.",
+    "dass": "alte Kirchenfenster unten dicker sind, weil Glas über Jahrhunderte langsam nach unten fließt",
     "wahr": false,
     "erklaerung": "Glas fließt bei Raumtemperatur praktisch nicht. Die Scheiben waren schon beim Einbau ungleich dick."
   },
@@ -333,6 +356,7 @@
     "version": 1,
     "quelle": "NASA",
     "behauptung": "Ein Stück Neutronenstern so groß wie ein Würfelzucker würde auf der Erde rund eine Milliarde Tonnen wiegen.",
+    "dass": "ein Stück Neutronenstern so groß wie ein Würfelzucker auf der Erde rund eine Milliarde Tonnen wiegen würde",
     "wahr": true,
     "erklaerung": "Neutronensterne sind so dicht gepackt, dass schon ein winziges Stück so viel wiegt wie ein Berg."
   },
@@ -347,6 +371,7 @@
     "version": 1,
     "quelle": "U.S. National Weather Service",
     "behauptung": "Ein Blitz schlägt nie zweimal an derselben Stelle ein.",
+    "dass": "ein Blitz nie zweimal an derselben Stelle einschlägt",
     "wahr": false,
     "erklaerung": "Hohe Gebäude werden sogar besonders oft getroffen, das Empire State Building etwa 20- bis 25-mal im Jahr."
   },
@@ -361,6 +386,7 @@
     "version": 1,
     "quelle": "Smithsonian's National Zoo",
     "behauptung": "Kolibris können rückwärts fliegen.",
+    "dass": "Kolibris rückwärts fliegen können",
     "wahr": true,
     "erklaerung": "Sie drehen ihre Flügel so, dass sie in der Luft stehen und sogar rückwärts fliegen können."
   },
@@ -375,6 +401,7 @@
     "version": 1,
     "quelle": "NOAA Fisheries",
     "behauptung": "Der Walhai ist ein Wal.",
+    "dass": "der Walhai ein Wal ist",
     "wahr": false,
     "erklaerung": "Der Walhai ist ein Hai und damit ein Fisch, der größte Fisch der Welt."
   },
@@ -389,6 +416,7 @@
     "version": 1,
     "quelle": "Natural History Museum London",
     "behauptung": "Die Zunge eines Blauwals kann so viel wiegen wie ein Elefant.",
+    "dass": "die Zunge eines Blauwals so viel wiegen kann wie ein Elefant",
     "wahr": true,
     "erklaerung": "Sie wiegt rund 2,7 bis 4 Tonnen."
   },
@@ -403,6 +431,7 @@
     "version": 1,
     "quelle": "NASA",
     "behauptung": "Im Sommer auf der Nordhalbkugel ist die Erde der Sonne am nächsten.",
+    "dass": "die Erde im Sommer auf der Nordhalbkugel der Sonne am nächsten ist",
     "wahr": false,
     "erklaerung": "Am nächsten ist sie Anfang Januar. Die Jahreszeiten entstehen durch die schräge Erdachse."
   },
@@ -417,6 +446,7 @@
     "version": 1,
     "quelle": "NOAA",
     "behauptung": "Unter dem Eis am Nordpol gibt es kein Land, nur Meer.",
+    "dass": "es unter dem Eis am Nordpol kein Land gibt, nur Meer",
     "wahr": true,
     "erklaerung": "Der Nordpol liegt mitten im Arktischen Ozean, das Eis schwimmt auf dem Wasser."
   },
@@ -432,6 +462,7 @@
     "quelle": "Australian Bureau of Statistics",
     "stand": 2024,
     "behauptung": "In Australien leben mehr Menschen als in Deutschland.",
+    "dass": "in Australien mehr Menschen leben als in Deutschland",
     "wahr": false,
     "erklaerung": "Australien hat rund 27 Millionen Einwohner, Deutschland rund 84 Millionen."
   },
@@ -446,6 +477,7 @@
     "version": 1,
     "quelle": "Rijkswaterstaat",
     "behauptung": "Rund ein Viertel der Niederlande liegt unter dem Meeresspiegel.",
+    "dass": "rund ein Viertel der Niederlande unter dem Meeresspiegel liegt",
     "wahr": true,
     "erklaerung": "Etwa 26 Prozent des Landes liegen tiefer als der Meeresspiegel, geschützt durch Deiche und Dünen."
   },
@@ -460,6 +492,7 @@
     "version": 1,
     "quelle": "Nationalmuseum Dänemark",
     "behauptung": "Wikinger trugen Helme mit Hörnern.",
+    "dass": "Wikinger Helme mit Hörnern trugen",
     "wahr": false,
     "erklaerung": "Das Bild stammt aus Opernkostümen des 19. Jahrhunderts. Echte Wikingerhelme hatten keine Hörner."
   },
@@ -474,6 +507,7 @@
     "version": 1,
     "quelle": "National Geographic",
     "behauptung": "Manche Ameisen können das 50-Fache ihres Körpergewichts tragen.",
+    "dass": "manche Ameisen das 50-Fache ihres Körpergewichts tragen können",
     "wahr": true,
     "erklaerung": "Je nach Art schaffen sie das 10- bis 50-Fache ihres eigenen Gewichts."
   },
@@ -488,6 +522,7 @@
     "version": 1,
     "quelle": "Land Berlin",
     "behauptung": "Das Brandenburger Tor ist älter als die Vereinigten Staaten von Amerika.",
+    "dass": "das Brandenburger Tor älter ist als die Vereinigten Staaten von Amerika",
     "wahr": false,
     "erklaerung": "Die USA erklärten 1776 ihre Unabhängigkeit, das Tor wurde erst 1791 fertig."
   },
@@ -502,6 +537,7 @@
     "version": 1,
     "quelle": "University of Oxford",
     "behauptung": "Die Universität Oxford ist älter als das Aztekenreich.",
+    "dass": "die Universität Oxford älter ist als das Aztekenreich",
     "wahr": true,
     "erklaerung": "In Oxford wurde schon um 1096 gelehrt. Die Azteken gründeten ihre Hauptstadt Tenochtitlan erst 1325."
   },
@@ -516,6 +552,7 @@
     "version": 1,
     "quelle": "Encyclopaedia Britannica",
     "behauptung": "Kleopatra lebte zeitlich näher am Bau der großen Pyramide von Gizeh als an der Mondlandung.",
+    "dass": "Kleopatra zeitlich näher am Bau der großen Pyramide von Gizeh lebte als an der Mondlandung",
     "wahr": false,
     "erklaerung": "Als sie geboren wurde, war die große Pyramide schon rund 2.500 Jahre alt. Bis zur Mondlandung waren es nur rund 2.000 Jahre."
   },
@@ -530,6 +567,7 @@
     "version": 1,
     "quelle": "Encyclopaedia Britannica",
     "behauptung": "Erdnüsse sind keine Nüsse, sondern Hülsenfrüchte.",
+    "dass": "Erdnüsse keine Nüsse sind, sondern Hülsenfrüchte",
     "wahr": true,
     "erklaerung": "Sie sind mit Erbsen und Bohnen verwandt und reifen unter der Erde."
   },
@@ -544,6 +582,7 @@
     "version": 1,
     "quelle": "Encyclopaedia Britannica",
     "behauptung": "Pinguine leben fast nur auf der Südhalbkugel.",
+    "dass": "Pinguine fast nur auf der Südhalbkugel leben",
     "wahr": true,
     "erklaerung": "Nur der Galápagos-Pinguin kommt bis knapp nördlich des Äquators vor."
   },
@@ -558,6 +597,7 @@
     "version": 1,
     "quelle": "Cleveland Clinic",
     "behauptung": "Erwachsene haben mehr Knochen als Neugeborene.",
+    "dass": "Erwachsene mehr Knochen haben als Neugeborene",
     "wahr": false,
     "erklaerung": "Babys haben rund 300 Knochen und Knorpelteile. Viele wachsen zusammen, bis es 206 sind."
   },
@@ -572,6 +612,7 @@
     "version": 1,
     "quelle": "BBC",
     "behauptung": "Auf der Mona Lisa sind keine Augenbrauen zu sehen.",
+    "dass": "auf der Mona Lisa keine Augenbrauen zu sehen sind",
     "wahr": true,
     "erklaerung": "Ob Leonardo sie nie gemalt hat oder ob sie beim Reinigen verblasst sind, ist bis heute umstritten."
   },
@@ -586,6 +627,7 @@
     "version": 1,
     "quelle": "U.S. National Park Service",
     "behauptung": "Die Freiheitsstatue war schon immer grün.",
+    "dass": "die Freiheitsstatue schon immer grün war",
     "wahr": false,
     "erklaerung": "Anfangs glänzte sie kupferbraun. Die grüne Schicht bildete sich erst im Lauf von 20 bis 30 Jahren."
   },
@@ -600,6 +642,7 @@
     "version": 1,
     "quelle": "NASA",
     "behauptung": "Ein Jahr auf dem Neptun dauert rund 165 Erdjahre.",
+    "dass": "ein Jahr auf dem Neptun rund 165 Erdjahre dauert",
     "wahr": true,
     "erklaerung": "Seit seiner Entdeckung 1846 hat er die Sonne erst ein einziges Mal umrundet, im Jahr 2011."
   },
@@ -614,6 +657,7 @@
     "version": 1,
     "quelle": "San Diego Zoo Wildlife Alliance",
     "behauptung": "Kamele speichern Wasser in ihren Höckern.",
+    "dass": "Kamele Wasser in ihren Höckern speichern",
     "wahr": false,
     "erklaerung": "Im Höcker steckt Fett als Energievorrat. Wasser speichern sie im Blut und im Gewebe."
   },
@@ -628,6 +672,7 @@
     "version": 1,
     "quelle": "National Geographic",
     "behauptung": "Krokodile können ihre Zunge nicht herausstrecken.",
+    "dass": "Krokodile ihre Zunge nicht herausstrecken können",
     "wahr": true,
     "erklaerung": "Die Zunge ist mit einer Haut am Boden des Mauls festgewachsen."
   },
@@ -642,6 +687,7 @@
     "version": 1,
     "quelle": "Encyclopaedia Britannica",
     "behauptung": "Die Sahara ist die größte Wüste der Welt, auch wenn man Eiswüsten mitzählt.",
+    "dass": "die Sahara die größte Wüste der Welt ist, auch wenn man Eiswüsten mitzählt",
     "wahr": false,
     "erklaerung": "Die Antarktis ist eine Kältewüste und größer. Die Sahara ist nur die größte Hitzewüste."
   },
@@ -656,6 +702,7 @@
     "version": 1,
     "quelle": "Hafen Hamburg Marketing",
     "behauptung": "Der Hamburger Hafen liegt über 100 Kilometer von der offenen Nordsee entfernt.",
+    "dass": "der Hamburger Hafen über 100 Kilometer von der offenen Nordsee entfernt liegt",
     "wahr": true,
     "erklaerung": "Die Schiffe fahren dafür je nach Messpunkt rund 110 bis 130 Kilometer die Elbe hinauf."
   },
@@ -670,6 +717,7 @@
     "version": 1,
     "quelle": "Encyclopaedia Britannica",
     "behauptung": "Möhren waren schon immer orange.",
+    "dass": "Möhren schon immer orange waren",
     "wahr": false,
     "erklaerung": "Früher waren sie vor allem violett, gelb oder weiß. Die orange Möhre setzte sich erst im 17. Jahrhundert durch."
   },
@@ -684,6 +732,7 @@
     "version": 1,
     "quelle": "Met Office",
     "behauptung": "Ein Regenbogen ist eigentlich ein ganzer Kreis.",
+    "dass": "ein Regenbogen eigentlich ein ganzer Kreis ist",
     "wahr": true,
     "erklaerung": "Vom Boden aus verdeckt ihn der Horizont. Aus dem Flugzeug sieht man manchmal den vollen Kreis."
   },
@@ -698,6 +747,7 @@
     "version": 1,
     "quelle": "Encyclopaedia Britannica",
     "behauptung": "Die Titanic funkte als erstes Schiff der Welt den Notruf SOS.",
+    "dass": "die Titanic als erstes Schiff der Welt den Notruf SOS funkte",
     "wahr": false,
     "erklaerung": "SOS war schon seit 1908 im Einsatz. Die Titanic funkte es 1912, aber nicht als Erste."
   },
@@ -712,6 +762,7 @@
     "version": 1,
     "quelle": "Coca-Cola Deutschland",
     "behauptung": "Fanta wurde in Deutschland erfunden.",
+    "dass": "Fanta in Deutschland erfunden wurde",
     "wahr": true,
     "erklaerung": "Sie entstand 1940, weil im Krieg kein Coca-Cola-Sirup mehr eingeführt werden konnte."
   },
@@ -726,6 +777,7 @@
     "version": 1,
     "quelle": "Smithsonian National Museum of Natural History",
     "behauptung": "Der Mensch stammt vom Schimpansen ab.",
+    "dass": "der Mensch vom Schimpansen abstammt",
     "wahr": false,
     "erklaerung": "Mensch und Schimpanse haben gemeinsame Vorfahren, die vor etwa 6 bis 7 Millionen Jahren lebten."
   },
@@ -740,6 +792,7 @@
     "version": 1,
     "quelle": "Soft Matter (Yang u. a., 2021)",
     "behauptung": "Wombats machen würfelförmigen Kot.",
+    "dass": "Wombats würfelförmigen Kot machen",
     "wahr": true,
     "erklaerung": "Ihr Darm formt die Kanten. Mit den Würfeln markieren sie ihr Revier, und die rollen nicht weg."
   },
@@ -754,6 +807,7 @@
     "version": 1,
     "quelle": "NASA",
     "behauptung": "Im Weltall kann man Explosionen laut hören.",
+    "dass": "man im Weltall Explosionen laut hören kann",
     "wahr": false,
     "erklaerung": "Im luftleeren Raum gibt es nichts, das den Schall weiterträgt."
   },
@@ -768,6 +822,7 @@
     "version": 1,
     "quelle": "Nature (Crowther u. a., 2015)",
     "behauptung": "Auf der Erde gibt es mehr Bäume als Sterne in der Milchstraße.",
+    "dass": "es auf der Erde mehr Bäume gibt als Sterne in der Milchstraße",
     "wahr": true,
     "erklaerung": "Forscher schätzen rund 3 Billionen Bäume. Die Milchstraße hat 100 bis 400 Milliarden Sterne."
   },
@@ -782,6 +837,7 @@
     "version": 1,
     "quelle": "HARIBO",
     "behauptung": "Der Name Haribo kommt vom Gründer und seiner Heimatstadt.",
+    "dass": "der Name Haribo vom Gründer und seiner Heimatstadt kommt",
     "wahr": true,
     "erklaerung": "Hans Riegel aus Bonn gründete die Firma 1920: Ha-Ri-Bo."
   },
@@ -796,6 +852,7 @@
     "version": 1,
     "quelle": "NASA (New Horizons)",
     "behauptung": "Russland hat eine größere Fläche als der ganze Zwergplanet Pluto.",
+    "dass": "Russland eine größere Fläche hat als der ganze Zwergplanet Pluto",
     "wahr": false,
     "erklaerung": "Das galt lange. Doch die Sonde New Horizons hat Pluto 2015 genau vermessen: Seine Oberfläche ist rund 17,6 Millionen Quadratkilometer groß, Russland hat nur rund 17,1 Millionen."
   },
@@ -810,6 +867,7 @@
     "version": 1,
     "quelle": "Encyclopaedia Britannica",
     "behauptung": "Frankreich hat mehr Zeitzonen als jedes andere Land der Welt.",
+    "dass": "Frankreich mehr Zeitzonen hat als jedes andere Land der Welt",
     "wahr": true,
     "erklaerung": "Durch seine Überseegebiete kommt Frankreich auf 12 Zeitzonen, mehr als Russland oder die USA."
   },
@@ -824,6 +882,7 @@
     "version": 1,
     "quelle": "Oxford English Dictionary",
     "behauptung": "Das Wort „Ketchup“ stammt aus dem Englischen.",
+    "dass": "das Wort „Ketchup“ aus dem Englischen stammt",
     "wahr": false,
     "erklaerung": "Es kommt vermutlich aus einer südchinesischen Sprache. Ursprünglich war Ketchup eine Fischsoße."
   },
@@ -838,6 +897,7 @@
     "version": 1,
     "quelle": "Nobelstiftung",
     "behauptung": "Albert Einstein bekam seinen Nobelpreis nicht für die Relativitätstheorie.",
+    "dass": "Albert Einstein seinen Nobelpreis nicht für die Relativitätstheorie bekam",
     "wahr": true,
     "erklaerung": "Er bekam ihn für die Erklärung des photoelektrischen Effekts."
   },
@@ -852,6 +912,7 @@
     "version": 1,
     "quelle": "Bundeszentrale für politische Bildung",
     "behauptung": "Die Berliner Mauer stand länger, als sie inzwischen weg ist.",
+    "dass": "die Berliner Mauer länger stand, als sie inzwischen weg ist",
     "wahr": false,
     "erklaerung": "Sie stand gut 28 Jahre. Seit ihrem Fall 1989 sind schon über 35 Jahre vergangen."
   },
@@ -866,6 +927,7 @@
     "version": 1,
     "quelle": "World Athletics",
     "behauptung": "Ein Marathon ist länger als 42 Kilometer.",
+    "dass": "ein Marathon länger als 42 Kilometer ist",
     "wahr": true,
     "erklaerung": "Er misst genau 42,195 Kilometer."
   },
@@ -880,6 +942,7 @@
     "version": 1,
     "quelle": "IFAB Fußballregeln",
     "behauptung": "Beim Elfmeter darf sich der Torwart erst bewegen, wenn der Ball getreten wird.",
+    "dass": "sich der Torwart beim Elfmeter erst bewegen darf, wenn der Ball getreten wird",
     "wahr": false,
     "erklaerung": "Er darf sich auf der Torlinie seitlich bewegen und springen. Beim Schuss muss nur noch ein Fuß die Linie berühren oder auf ihrer Höhe sein."
   },
@@ -894,6 +957,7 @@
     "version": 1,
     "quelle": "NPR",
     "behauptung": "Der Mann, der das moderne Frisbee entwickelte, ließ seine Asche in Frisbees einarbeiten.",
+    "dass": "der Mann, der das moderne Frisbee entwickelte, seine Asche in Frisbees einarbeiten ließ",
     "wahr": true,
     "erklaerung": "Ed Headrick wünschte sich das. Einige Scheiben gingen an Familie und Freunde, der Rest wurde für ein Museum verkauft."
   },
@@ -909,6 +973,7 @@
     "quelle": "Eidgenössisches Departement für auswärtige Angelegenheiten",
     "stand": 2026,
     "behauptung": "Die Schweiz ist Mitglied der Europäischen Union.",
+    "dass": "die Schweiz Mitglied der Europäischen Union ist",
     "wahr": false,
     "erklaerung": "Die Schweiz gehört nicht zur EU, ist aber über viele Verträge eng mit ihr verbunden."
   },
@@ -924,6 +989,7 @@
     "quelle": "Japan Pet Food Association; Statistics Bureau of Japan",
     "stand": 2024,
     "behauptung": "In Japan gibt es mehr Hunde und Katzen als Kinder unter 15 Jahren.",
+    "dass": "es in Japan mehr Hunde und Katzen gibt als Kinder unter 15 Jahren",
     "wahr": true,
     "erklaerung": "Dort leben rund 16 Millionen Hunde und Katzen, aber nur rund 14 Millionen Kinder unter 15."
   },
@@ -938,6 +1004,7 @@
     "version": 1,
     "quelle": "Deutsche Bundesbank",
     "behauptung": "Euro-Scheine und -Münzen gibt es in Deutschland seit 1999.",
+    "dass": "es Euro-Scheine und -Münzen in Deutschland seit 1999 gibt",
     "wahr": false,
     "erklaerung": "1999 kam der Euro nur als Buchgeld. Scheine und Münzen gibt es erst seit dem 1. Januar 2002."
   },
@@ -952,6 +1019,7 @@
     "version": 1,
     "quelle": "The Royal Family",
     "behauptung": "Queen Elizabeth II. hatte nie einen Reisepass.",
+    "dass": "Queen Elizabeth II. nie einen Reisepass hatte",
     "wahr": true,
     "erklaerung": "Britische Pässe werden im Namen des Monarchen ausgestellt, darum brauchte sie selbst keinen."
   },
@@ -966,6 +1034,7 @@
     "version": 1,
     "quelle": "NASA",
     "behauptung": "Ein Jahr auf dem Mars dauert ungefähr so lange wie ein Jahr auf der Erde.",
+    "dass": "ein Jahr auf dem Mars ungefähr so lange dauert wie ein Jahr auf der Erde",
     "wahr": false,
     "erklaerung": "Ein Marsjahr dauert 687 Erdtage, also fast zwei Erdjahre."
   },
@@ -980,6 +1049,7 @@
     "version": 1,
     "quelle": "FIFA",
     "behauptung": "Bei der ersten Fußball-WM 1930 spielte keine deutsche Mannschaft mit.",
+    "dass": "bei der ersten Fußball-WM 1930 keine deutsche Mannschaft mitspielte",
     "wahr": true,
     "erklaerung": "Nur vier Teams aus Europa reisten nach Uruguay, Deutschland war nicht darunter."
   },
@@ -994,6 +1064,7 @@
     "version": 1,
     "quelle": "Amaury Sport Organisation",
     "behauptung": "Die Tour de France führt nur durch Frankreich.",
+    "dass": "die Tour de France nur durch Frankreich führt",
     "wahr": false,
     "erklaerung": "Sie startet oft im Ausland und führt regelmäßig durch Nachbarländer, 2017 zum Beispiel ab Düsseldorf."
   },
@@ -1009,6 +1080,7 @@
     "quelle": "Generalzolldirektion",
     "stand": 2026,
     "behauptung": "Die deutsche Sektsteuer wurde eingeführt, um Kriegsschiffe zu bezahlen.",
+    "dass": "die deutsche Sektsteuer eingeführt wurde, um Kriegsschiffe zu bezahlen",
     "wahr": true,
     "erklaerung": "Die Schaumweinsteuer kam 1902, um die kaiserliche Flotte mitzufinanzieren, und gilt bis heute."
   },
@@ -1023,6 +1095,7 @@
     "version": 1,
     "quelle": "Mayo Clinic",
     "behauptung": "Alkohol wärmt den Körper bei Kälte auf.",
+    "dass": "Alkohol den Körper bei Kälte aufwärmt",
     "wahr": false,
     "erklaerung": "Er weitet die Blutgefäße in der Haut. Man fühlt sich warm, verliert aber schneller Wärme."
   },
@@ -1038,6 +1111,7 @@
     "quelle": "Verordnung (EU) 2019/787",
     "stand": 2026,
     "behauptung": "Ohne Wacholder darf eine Spirituose in der EU nicht Gin heißen.",
+    "dass": "eine Spirituose in der EU ohne Wacholder nicht Gin heißen darf",
     "wahr": true,
     "erklaerung": "Wacholder muss den Geschmack prägen, so steht es in der EU-Spirituosenverordnung."
   },
@@ -1052,6 +1126,7 @@
     "version": 1,
     "quelle": "Bundeszentrale für gesundheitliche Aufklärung",
     "behauptung": "Mit starkem Kaffee wird man schneller wieder nüchtern.",
+    "dass": "man mit starkem Kaffee schneller wieder nüchtern wird",
     "wahr": false,
     "erklaerung": "Kaffee macht wacher, aber der Promillewert sinkt nur so schnell, wie die Leber den Alkohol abbaut."
   },
@@ -1066,6 +1141,7 @@
     "version": 1,
     "quelle": "Deutsche Hauptstelle für Suchtfragen",
     "behauptung": "Ein Konterbier heilt den Kater.",
+    "dass": "ein Konterbier den Kater heilt",
     "wahr": false,
     "erklaerung": "Es verschiebt den Kater nur nach hinten, weil der Körper noch mehr Alkohol abbauen muss."
   },
@@ -1080,6 +1156,7 @@
     "version": 1,
     "quelle": "Scotch Whisky Association",
     "behauptung": "Whisky aus Schottland wird ohne „e“ geschrieben, der aus Irland meist mit.",
+    "dass": "Whisky aus Schottland ohne „e“ geschrieben wird, der aus Irland meist mit",
     "wahr": true,
     "erklaerung": "Schottland schreibt „Whisky“, Irland und die USA meist „Whiskey“."
   },
@@ -1094,6 +1171,7 @@
     "version": 1,
     "quelle": "Landeshauptstadt München",
     "behauptung": "Die meisten Tage des Oktoberfests liegen im Oktober.",
+    "dass": "die meisten Tage des Oktoberfests im Oktober liegen",
     "wahr": false,
     "erklaerung": "Es beginnt im September und endet am ersten Oktoberwochenende. Die meisten Tage liegen im September."
   },
@@ -1109,6 +1187,7 @@
     "quelle": "Jugendschutzgesetz § 9",
     "stand": 2026,
     "behauptung": "In Deutschland darf man ab 16 Bier kaufen, Schnaps aber erst ab 18.",
+    "dass": "man in Deutschland ab 16 Bier kaufen darf, Schnaps aber erst ab 18",
     "wahr": true,
     "erklaerung": "So regelt es das Jugendschutzgesetz."
   },
@@ -1124,6 +1203,7 @@
     "quelle": "ADAC",
     "stand": 2026,
     "behauptung": "Wer auf der Autobahn mit leerem Tank liegen bleibt, kann ein Bußgeld bekommen.",
+    "dass": "man ein Bußgeld bekommen kann, wenn man auf der Autobahn mit leerem Tank liegen bleibt",
     "wahr": true,
     "erklaerung": "Liegenbleiben wegen leeren Tanks gilt als vermeidbares Halten auf der Autobahn."
   },
@@ -1139,6 +1219,7 @@
     "quelle": "ADAC",
     "stand": 2026,
     "behauptung": "Ab 1,6 Promille droht auch Radfahrern in Deutschland eine MPU.",
+    "dass": "ab 1,6 Promille auch Radfahrern in Deutschland eine MPU droht",
     "wahr": true,
     "erklaerung": "Ab diesem Wert gilt man auch auf dem Fahrrad als absolut fahruntüchtig."
   },
@@ -1153,6 +1234,7 @@
     "version": 1,
     "quelle": "Duden",
     "behauptung": "Das Wort „Bankrott“ kommt von einer zerbrochenen Bank.",
+    "dass": "das Wort „Bankrott“ von einer zerbrochenen Bank kommt",
     "wahr": true,
     "erklaerung": "Es stammt vom italienischen „banca rotta“: Der Legende nach zerschlug man zahlungsunfähigen Geldwechslern den Tisch."
   },
@@ -1167,6 +1249,7 @@
     "version": 1,
     "quelle": "Scientific Reports (Devi u. a., 2023)",
     "behauptung": "Kopfschmerzen nach Rotwein kommen vor allem von den Sulfiten.",
+    "dass": "Kopfschmerzen nach Rotwein vor allem von den Sulfiten kommen",
     "wahr": false,
     "erklaerung": "Weißwein enthält meist sogar mehr Sulfite. Forscher verdächtigen eher andere Stoffe aus der Traube."
   },
@@ -1181,6 +1264,7 @@
     "version": 1,
     "quelle": "Deutscher Brauer-Bund",
     "behauptung": "Hefe stand schon 1516 im Reinheitsgebot.",
+    "dass": "Hefe schon 1516 im Reinheitsgebot stand",
     "wahr": false,
     "erklaerung": "Erlaubt waren nur Gerste, Hopfen und Wasser. Hefe kannte man als Zutat noch nicht."
   },
@@ -1195,6 +1279,7 @@
     "version": 1,
     "quelle": "Duden",
     "behauptung": "Der Kater nach dem Feiern hat seinen Namen vermutlich vom „Katarrh“.",
+    "dass": "der Kater nach dem Feiern seinen Namen vermutlich vom „Katarrh“ hat",
     "wahr": true,
     "erklaerung": "Studenten machten im 19. Jahrhundert aus dem Katarrh den Kater."
   },
@@ -1209,6 +1294,7 @@
     "version": 1,
     "quelle": "Consejo Regulador del Tequila",
     "behauptung": "Tequila wird aus Kakteen gebrannt.",
+    "dass": "Tequila aus Kakteen gebrannt wird",
     "wahr": false,
     "erklaerung": "Er wird aus der blauen Agave gemacht, und Agaven sind keine Kakteen."
   }

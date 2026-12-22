@@ -12,6 +12,7 @@ import { GlaubstDuMirRunde } from './GlaubstDuMirRunde';
 const behauptungen: Behauptung[] = [true, false, true].map((wahr, i) => ({
   id: `b${i + 1}`,
   behauptung: `Ein Oktopus hat ${i + 3} Herzen`,
+  dass: `ein Oktopus ${i + 3} Herzen hat`,
   wahr,
   erklaerung: 'Darum.',
 })) as Behauptung[];
@@ -27,7 +28,7 @@ describe('Glaubst du mir?: Vorlesen (DECISIONS.md „Rückmeldungen aus der Test
   beforeEach(() => jest.useFakeTimers());
   afterEach(() => jest.useRealTimers());
 
-  it('zeigt „Es stimmt nicht: …“, startet den Timer neu und gibt bei Zeitende die gewählte Aussage ab', async () => {
+  it('zeigt „Es stimmt nicht, dass …“, startet den Timer neu und gibt bei Zeitende die gewählte Aussage ab', async () => {
     const zustand = glaubstDuMir.start(
       { spieler: spielerListe(3), modus: 'einHandy' },
       behauptungen,
@@ -49,12 +50,30 @@ describe('Glaubst du mir?: Vorlesen (DECISIONS.md „Rückmeldungen aus der Test
     await warte(20_000);
     await fireEvent.press(screen.getByTestId('sage-unsinn'));
     expect(screen.getByTestId('vorlesen-antwort')).toHaveTextContent(
-      '„Es stimmt nicht: Ein Oktopus hat 3 Herzen.“',
+      '„Es stimmt nicht, dass ein Oktopus 3 Herzen hat.“',
     );
     // Zum Vorlesen gibt es wieder volle 30 Sekunden.
     await warte(25_000);
     expect(gesendet).toEqual([]);
     await warte(6_000);
     expect(gesendet).toEqual([{ typ: 'aussage', spieler: sprecher, stimmt: false }]);
+  });
+
+  it('nimmt ohne Nebensatz die ganze Behauptung nach einem Doppelpunkt', async () => {
+    const ohne = behauptungen.map(({ dass: _d, ...b }) => b) as Behauptung[];
+    const zustand = glaubstDuMir.start(
+      { spieler: spielerListe(3), modus: 'einHandy' },
+      ohne,
+      new Zufall(1),
+    );
+    await render(
+      <GlaubstDuMirRunde zustand={zustand} spieler={spieler} pausiert={false} senden={() => {}} />,
+    );
+    await fireEvent(screen.getByTestId('halten-knopf'), 'pressIn');
+    await warte(700);
+    await fireEvent.press(screen.getByTestId('sage-stimmt'));
+    expect(screen.getByTestId('vorlesen-antwort')).toHaveTextContent(
+      '„Es stimmt: Ein Oktopus hat 3 Herzen.“',
+    );
   });
 });

@@ -146,7 +146,7 @@ function Sprechen({
 /** Die Behauptung mit Satzzeichen am Ende, damit der fertige Satz flüssig weitergeht. */
 export function mitPunkt(satz: string): string {
   const s = satz.trim();
-  return /[.!?…]$/.test(s) ? s : `${s}.`;
+  return /[.!?…“"]$/.test(s) ? s : `${s}.`;
 }
 
 /** Nur der Sprecher: ein fertiger Satz zum Vorlesen, mit seiner Antwort am Ende. */
@@ -167,9 +167,13 @@ function Vorlesen({
       {/* Ein fertiger Satz zum Vorlesen, je nach Wahl mit „stimmt“ oder „Unsinn“ am Ende. */}
       <View style={[styles.sag, { backgroundColor: band.basis, borderColor: band.kante }]}>
         <Schrift art="ueberschrift" farbe={textAufFlaeche} testID="vorlesen-antwort">
-          {t(stimmt ? 'glaubstDuMir.satzGanzStimmt' : 'glaubstDuMir.satzGanzUnsinn', {
-            behauptung: mitPunkt(runde.behauptung.behauptung),
-          })}
+          {runde.behauptung.dass
+            ? t(stimmt ? 'glaubstDuMir.satzDassStimmt' : 'glaubstDuMir.satzDassUnsinn', {
+                dass: mitPunkt(runde.behauptung.dass),
+              })
+            : t(stimmt ? 'glaubstDuMir.satzGanzStimmt' : 'glaubstDuMir.satzGanzUnsinn', {
+                behauptung: mitPunkt(runde.behauptung.behauptung),
+              })}
         </Schrift>
       </View>
       <Knopf titel={t('glaubstDuMir.vorgelesen')} onPress={onFertig} testID="vorgelesen" />

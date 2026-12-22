@@ -932,6 +932,8 @@
     "liesVor": "Lies diesen Satz laut und überzeugend vor, nur du siehst ihn:",
     "satzGanzStimmt": "„Es stimmt: {{behauptung}}“",
     "satzGanzUnsinn": "„Es stimmt nicht: {{behauptung}}“",
+    "satzDassStimmt": "„Es stimmt, dass {{dass}}“",
+    "satzDassUnsinn": "„Es stimmt nicht, dass {{dass}}“",
     "vorgelesen": "Vorgelesen, jetzt stimmen die anderen ab",
     "sagStimmt": "Ich sage: Stimmt",
     "sagUnsinn": "Ich sage: Unsinn",
