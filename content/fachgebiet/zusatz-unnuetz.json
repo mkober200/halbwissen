@@ -323,12 +323,12 @@
         "richtig": 1
       },
       {
-        "frage": "Wie viele Stück sind ein „Gros“, also ein Dutzend Dutzend?",
+        "frage": "Wie viele Stück sind ein „Gros“, ein altes Zählmaß im Handel?",
         "optionen": ["120", "100", "144", "160"],
         "richtig": 2
       },
       {
-        "frage": "Wie viele Stück sind eine „Stiege“, eine alte Zählmenge etwa für Eier oder Garben?",
+        "frage": "Wie viele Stück sind eine „Stiege“, eine alte Zählmenge etwa für Eier?",
         "optionen": ["10", "15", "30", "20"],
         "richtig": 3
       }
@@ -365,7 +365,7 @@
         "frage": "Woher kommt das Wort „Kandidat“?",
         "optionen": [
           "Von „candela“, der Kerze",
-          "Von der weißen Toga der Bewerber",
+          "Von „candidus“, weiß wie die Toga",
           "Von „cantare“, dem Singen",
           "Von „canis“, dem Hund"
         ],
@@ -397,7 +397,7 @@
       },
       {
         "frage": "Wer etwas ahnt, das man nicht sehen kann, hat einen …",
-        "optionen": ["sechsten Sinn", "siebten Sinn", "achten Sinn", "fünften Sinn"],
+        "optionen": ["sechsten Sinn", "zweiten Sinn", "achten Sinn", "zehnten Sinn"],
         "richtig": 0
       }
     ]
@@ -432,10 +432,10 @@
       {
         "frage": "Wofür stand „Edeka“ ursprünglich?",
         "optionen": [
-          "Erste Deutsche Kaufhaus-AG",
+          "Erste Deutsche Kaufhaus-Aktiengesellschaft",
           "Einkaufsgenossenschaft der Kolonialwarenhändler",
-          "Einheitliche Deutsche Kassen",
-          "Echt Deutsche Kaufleute"
+          "Einheitlicher Dienst für Kaufmannsläden und Kontore",
+          "Echter Deutscher Kaufleutebund zu Köln am Rhein"
         ],
         "richtig": 1
       }
@@ -493,7 +493,7 @@
         "richtig": 1
       },
       {
-        "frage": "Was warfen sich Studenten in den USA zu, bevor es die Frisbee gab?",
+        "frage": "Was warfen sich Studenten in den USA zu, bevor es das Frisbee gab?",
         "optionen": [
           "Kuchenformen aus Blech",
           "Deckel von Farbeimern",
@@ -503,7 +503,7 @@
         "richtig": 0
       },
       {
-        "frage": "Woran arbeitete der Marineingenieur Richard James, als er auf die Spiralfeder „Slinky“ kam?",
+        "frage": "Woran arbeitete der Ingenieur Richard James, als er auf die Spiralfeder „Slinky“ kam?",
         "optionen": [
           "An Federn für Bürostühle",
           "An einem Katzenspielzeug",

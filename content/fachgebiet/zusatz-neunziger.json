@@ -274,7 +274,7 @@
         "richtig": 2
       },
       {
-        "frage": "Wie hieß das Windows-Spiel, bei dem man auf einem Raster versteckten Minen ausweichen muss?",
+        "frage": "Bei welchem Windows-Spiel verraten Zahlen, wie viele Gefahren in den Nachbarfeldern lauern?",
         "optionen": ["Minesweeper", "Solitär", "Hearts", "3D Pinball"],
         "richtig": 0
       }
@@ -327,7 +327,7 @@
         "richtig": 3
       },
       {
-        "frage": "Mit welcher Kunstfigur, einem Lokalreporter aus Grevenbroich, hatte Hape Kerkeling in den 2000ern großen Erfolg?",
+        "frage": "Mit welcher Kunstfigur, einem Lokaljournalisten aus Grevenbroich, hatte Hape Kerkeling in den 2000ern großen Erfolg?",
         "optionen": ["Horst Schlämmer", "Siggi Schwäbli", "Uschi Blum", "Hannilein"],
         "richtig": 0
       },
@@ -380,7 +380,7 @@
     "thema": "Daily Soaps und Nachmittagsfernsehen",
     "fragen": [
       {
-        "frage": "Welche Daily Soap läuft seit 1992 und ist damit die älteste im deutschen Fernsehen?",
+        "frage": "Welche deutsche Daily Soap läuft seit 1992 und ist damit die älteste im deutschen Fernsehen?",
         "optionen": ["Gute Zeiten, schlechte Zeiten", "Verbotene Liebe", "Marienhof", "Unter uns"],
         "richtig": 0
       },
@@ -390,7 +390,7 @@
         "richtig": 2
       },
       {
-        "frage": "Wie hieß die Gerichtsshow mit einer echten Richterin, die ab 1999 bei Sat.1 lief?",
+        "frage": "Wie hieß die Gerichtsshow, die ab 1999 bei Sat.1 lief?",
         "optionen": [
           "Richter Alexander Hold",
           "Das Familiengericht",
@@ -405,7 +405,7 @@
     "id": "fg-911009",
     "spiel": "fachgebiet",
     "kategorie": "Wissenschaft & Technik",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:neunziger"],
@@ -444,7 +444,7 @@
     "sprache": "de",
     "tags": ["paket:neunziger"],
     "version": 1,
-    "quelle": "Mars Wrigley (Unternehmensgeschichte)",
+    "quelle": "Mars Wrigley; Perfetti Van Melle",
     "thema": "Süßigkeiten der 90er",
     "fragen": [
       {

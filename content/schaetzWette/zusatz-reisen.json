@@ -382,7 +382,7 @@
     "frage": "Wie viele Meter hoch ist der Teide auf Teneriffa, der höchste Berg Spaniens?",
     "antwort": 3715,
     "einheit": "Meter",
-    "zusatzfakt": "Der Teide ist ein Vulkan; zuletzt brach er 1909 an einer Flanke aus."
+    "zusatzfakt": "Der Teide ist ein Vulkan; zuletzt brach er 1909 am Chinyero aus, nordwestlich des Gipfels."
   },
   {
     "id": "sw-913002",
@@ -402,18 +402,17 @@
   {
     "id": "sw-913003",
     "spiel": "schaetzWette",
-    "kategorie": "Alltag & Deutschland",
+    "kategorie": "Wissenschaft & Technik",
     "schwierigkeit": 3,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:reisen"],
     "version": 1,
-    "quelle": "Estrel Berlin",
-    "stand": 2024,
-    "frage": "Wie viele Zimmer hat das Estrel in Berlin, das größte Hotel Deutschlands?",
-    "antwort": 1125,
-    "einheit": "Zimmer",
-    "zusatzfakt": "Zum Haus gehört auch ein großes Kongresszentrum mit eigener Showbühne."
+    "quelle": "Deutsche Bahn / Landesbetrieb Straßenbau und Verkehr Schleswig-Holstein",
+    "frage": "Wie viele Meter lang ist die Fehmarnsundbrücke, über die man auf die Ostseeinsel Fehmarn fährt?",
+    "antwort": 963,
+    "einheit": "Meter",
+    "zusatzfakt": "Wegen ihrer Form nennen sie viele „Kleiderbügel“; auf ihr teilen sich Autos und Züge die Brücke."
   },
   {
     "id": "sw-913004",
@@ -425,7 +424,7 @@
     "tags": ["paket:reisen"],
     "version": 1,
     "quelle": "Blue Lagoon Iceland",
-    "frage": "Wie viele Grad Celsius hat das Wasser in der Blauen Lagune auf Island im Schnitt?",
+    "frage": "Wie viele Grad Celsius hat das Wasser in der Blauen Lagune auf Island im Schnitt ungefähr?",
     "antwort": 38,
     "einheit": "Grad Celsius",
     "zusatzfakt": "Das milchig-blaue Wasser kommt aus einem benachbarten Erdwärmekraftwerk."
@@ -576,7 +575,7 @@
     "version": 1,
     "quelle": "Rhätische Bahn",
     "frage": "Wie viele Kilometer lang ist die Strecke des Bernina Express von Chur nach Tirano?",
-    "antwort": 122,
+    "antwort": 144,
     "einheit": "Kilometer",
     "zusatzfakt": "Die Albula- und Berninalinie gehören zum UNESCO-Welterbe."
   },
@@ -725,8 +724,8 @@
     "tags": ["paket:reisen"],
     "version": 1,
     "quelle": "Istituto Geografico Militare",
-    "frage": "Wie viele Kilometer lang ist Italien von den Alpen bis zur Stiefelspitze ungefähr?",
-    "antwort": 1200,
+    "frage": "Wie viele Kilometer Luftlinie sind es ungefähr vom Brennerpass bis zur Stiefelspitze Italiens?",
+    "antwort": 1080,
     "einheit": "Kilometer",
     "zusatzfakt": "Im Norden grenzt Italien an Frankreich, die Schweiz, Österreich und Slowenien."
   },
@@ -741,7 +740,7 @@
     "version": 1,
     "quelle": "Syndicat mixte de la Grande Dune du Pilat",
     "stand": 2024,
-    "frage": "Wie viele Meter hoch ist die Dune du Pilat bei Bordeaux, die höchste Wanderdüne Europas?",
+    "frage": "Wie viele Meter hoch ist die Dune du Pilat bei Bordeaux, die höchste Wanderdüne Europas, ungefähr?",
     "antwort": 100,
     "einheit": "Meter",
     "zusatzfakt": "Der Wind schiebt sie jedes Jahr ein paar Meter weiter ins Landesinnere."

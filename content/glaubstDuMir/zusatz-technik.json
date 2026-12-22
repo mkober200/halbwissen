@@ -385,10 +385,10 @@
     "tags": ["paket:technik"],
     "version": 1,
     "quelle": "Deutsches Museum München; Linde AG, Unternehmensgeschichte",
-    "behauptung": "Die Kältemaschine, auf der heutige Kühlschränke beruhen, hat ein deutscher Ingenieur erfunden.",
-    "dass": "ein deutscher Ingenieur die Kältemaschine erfunden hat, auf der heutige Kühlschränke beruhen",
+    "behauptung": "Carl von Linde baute seine Kältemaschinen anfangs vor allem für Brauereien.",
+    "dass": "Carl von Linde seine Kältemaschinen anfangs vor allem für Brauereien baute",
     "wahr": true,
-    "erklaerung": "Carl von Linde baute sie in den 1870ern in München, zuerst für Brauereien, die das ganze Jahr über Bier brauen wollten."
+    "erklaerung": "Brauereien wollten in den 1870ern das ganze Jahr über untergäriges Bier brauen und brauchten dafür zuverlässige Kühlung. Erst viel später zog die Kältetechnik in die Haushalte ein."
   },
   {
     "id": "wou-919007",
@@ -595,8 +595,8 @@
     "tags": ["paket:technik"],
     "version": 1,
     "quelle": "Google, Android-Versionsgeschichte",
-    "behauptung": "Die Versionen von Android trugen lange Namen von Süßigkeiten, und zwar in alphabetischer Reihenfolge.",
-    "dass": "die Versionen von Android lange Namen von Süßigkeiten trugen, und zwar in alphabetischer Reihenfolge",
+    "behauptung": "Die Versionen von Android waren jahrelang nach Süßigkeiten benannt, und zwar in alphabetischer Reihenfolge.",
+    "dass": "die Versionen von Android jahrelang nach Süßigkeiten benannt waren, und zwar in alphabetischer Reihenfolge",
     "wahr": true,
     "erklaerung": "Von „Cupcake“ und „Donut“ ging es bis „Pie“. Seit Android 10 gibt es offiziell nur noch Nummern."
   },
@@ -628,7 +628,7 @@
     "behauptung": "Den Startklang von Windows 95 komponierte der Musiker Brian Eno.",
     "dass": "der Musiker Brian Eno den Startklang von Windows 95 komponierte",
     "wahr": true,
-    "erklaerung": "Das Stück ist gut drei Sekunden lang. Eno erzählte, er habe es auf einem Apple-Computer komponiert."
+    "erklaerung": "Bestellt war ein Klang von gut drei Sekunden, fertig wurde er etwa sechs Sekunden lang. Eno erzählte, er habe ihn auf einem Apple-Computer komponiert."
   },
   {
     "id": "wou-919023",
@@ -703,7 +703,7 @@
     "behauptung": "Essen aus der Mikrowelle ist leicht radioaktiv.",
     "dass": "Essen aus der Mikrowelle leicht radioaktiv ist",
     "wahr": false,
-    "erklaerung": "Mikrowellen bringen nur die Wassermoleküle zum Schwingen und erwärmen so das Essen. Mit Radioaktivität hat das nichts zu tun."
+    "erklaerung": "Mikrowellen bringen vor allem die Wassermoleküle zum Schwingen und erwärmen so das Essen. Mit Radioaktivität hat das nichts zu tun."
   },
   {
     "id": "wou-919028",

@@ -579,8 +579,8 @@
     "tags": ["paket:tiere"],
     "version": 1,
     "quelle": "American Kennel Club",
-    "behauptung": "Hunde schwitzen vor allem über die Zunge.",
-    "dass": "Hunde vor allem über die Zunge schwitzen",
+    "behauptung": "Hunde haben die meisten ihrer Schweißdrüsen auf der Zunge.",
+    "dass": "Hunde die meisten ihrer Schweißdrüsen auf der Zunge haben",
     "wahr": false,
     "erklaerung": "Hunde kühlen sich durch Hecheln, dabei verdunstet Feuchtigkeit von Zunge und Atemwegen. Schweißdrüsen haben sie fast nur an den Pfotenballen."
   },
@@ -687,7 +687,7 @@
     "behauptung": "Die meisten Blitze schlagen gar nicht in den Boden ein.",
     "dass": "die meisten Blitze gar nicht in den Boden einschlagen",
     "wahr": true,
-    "erklaerung": "Der Großteil entlädt sich innerhalb einer Wolke oder zwischen Wolken. Nur etwa jeder vierte bis fünfte Blitz erreicht den Erdboden."
+    "erklaerung": "Der Großteil entlädt sich innerhalb einer Wolke oder zwischen Wolken. Höchstens etwa jeder sechste Blitz erreicht den Erdboden."
   },
   {
     "id": "wou-917027",
@@ -933,7 +933,7 @@
     "id": "wou-917043",
     "spiel": "glaubstDuMir",
     "kategorie": "Natur & Tiere",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:tiere"],
@@ -984,10 +984,10 @@
     "tags": ["paket:tiere"],
     "version": 1,
     "quelle": "Universität Wien, Safer et al. (2011)",
-    "behauptung": "Das Edelweiß stammt ursprünglich aus den Alpen.",
-    "dass": "das Edelweiß ursprünglich aus den Alpen stammt",
+    "behauptung": "Die Vorfahren des Edelweißes stammen aus den Alpen.",
+    "dass": "die Vorfahren des Edelweißes aus den Alpen stammen",
     "wahr": false,
-    "erklaerung": "Seine Vorfahren kommen aus den Gebirgen Zentralasiens. Erst während der Eiszeiten gelangte es bis in die Alpen."
+    "erklaerung": "Seine Vorfahren kommen aus den Gebirgen Asiens. Erst während der Eiszeiten gelangte das Edelweiß bis in die Alpen."
   },
   {
     "id": "wou-917047",
@@ -1002,7 +1002,7 @@
     "behauptung": "Beim Wanderfalken ist das Weibchen deutlich kleiner als das Männchen.",
     "dass": "beim Wanderfalken das Weibchen deutlich kleiner ist als das Männchen",
     "wahr": false,
-    "erklaerung": "Es ist umgekehrt: Das Weibchen ist etwa ein Drittel größer. Falkner nennen das Männchen deshalb „Terzel“, nach dem lateinischen Wort für den dritten Teil."
+    "erklaerung": "Es ist umgekehrt: Das Männchen ist etwa ein Drittel kleiner als das Weibchen, darum nennen Falkner es „Terzel“, nach dem lateinischen Wort für den dritten Teil."
   },
   {
     "id": "wou-917048",
@@ -1044,9 +1044,9 @@
     "tags": ["paket:tiere"],
     "version": 1,
     "quelle": "Landesbund für Vogel- und Naturschutz (LBV)",
-    "behauptung": "Die Zunge des Spechts ist so lang, dass sie in Ruhe hinten um den Schädel herum liegt.",
-    "dass": "die Zunge des Spechts so lang ist, dass sie in Ruhe hinten um den Schädel herum liegt",
+    "behauptung": "Beim Grünspecht ist das Zungenbein so lang, dass es hinten um den Schädel herum bis zur Stirn reicht.",
+    "dass": "beim Grünspecht das Zungenbein so lang ist, dass es hinten um den Schädel herum bis zur Stirn reicht",
     "wahr": true,
-    "erklaerung": "Zunge und Zungenbein ziehen sich um den Hinterkopf bis zur Stirn. Ein Grünspecht kann sie so über zehn Zentimeter weit herausschnellen lassen und Ameisen aus ihren Gängen holen."
+    "erklaerung": "Dadurch kann er seine Zunge bis zu zehn Zentimeter weit herausschnellen lassen und Ameisen aus ihren Gängen holen."
   }
 ]

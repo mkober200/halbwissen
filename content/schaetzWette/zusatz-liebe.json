@@ -404,8 +404,8 @@
     "tags": ["paket:liebe"],
     "version": 1,
     "quelle": "Goethe-Handbuch / Klassik Stiftung Weimar",
-    "frage": "Wie alt war Goethe, als er um die 19-jährige Ulrike von Levetzow warb?",
-    "antwort": 74,
+    "frage": "Wie alt war Goethe, als er im Sommer 1823 um die 19-jährige Ulrike von Levetzow warb?",
+    "antwort": 73,
     "einheit": "Jahre",
     "zusatzfakt": "Sie lehnte ab. Goethe verarbeitete den Schmerz in der „Marienbader Elegie“."
   },
@@ -452,7 +452,7 @@
     "frage": "Wie viele Schiffe zählt Homers „Ilias“ im Schiffskatalog, mit denen die Griechen wegen der schönen Helena nach Troja zogen?",
     "antwort": 1186,
     "einheit": "Schiffe",
-    "zusatzfakt": "Daher kommt der berühmte Vers über „das Antlitz, das tausend Schiffe in See stechen ließ“."
+    "zusatzfakt": "Darauf spielt der berühmte Vers von Christopher Marlowe über „das Antlitz, das tausend Schiffe in See stechen ließ“ an."
   },
   {
     "id": "sw-920011",
@@ -497,7 +497,7 @@
     "frage": "Wie viele Fragen umfasst der berühmte Fragenkatalog des Psychologen Arthur Aron, mit dem sich zwei Fremde näherkommen sollen?",
     "antwort": 36,
     "einheit": "Fragen",
-    "zusatzfakt": "Zum Schluss sollen sich die beiden vier Minuten schweigend in die Augen sehen."
+    "zusatzfakt": "Die berühmten vier Minuten Blickkontakt am Ende stammen nicht aus Arons Studie, sondern aus einem Essay in der New York Times von 2015."
   },
   {
     "id": "sw-920014",
@@ -540,7 +540,7 @@
     "version": 1,
     "quelle": "Rosenfeld, M. J. et al.: Disintermediating your friends. PNAS 116 (2019)",
     "stand": 2017,
-    "frage": "Wie viel Prozent der Paare, die 2017 in den USA zusammenkamen, hatten sich online kennengelernt?",
+    "frage": "Wie viel Prozent der Frau-Mann-Paare, die 2017 in den USA zusammenkamen, hatten sich online kennengelernt?",
     "antwort": 39,
     "einheit": "Prozent",
     "zusatzfakt": "Damit hatte das Internet Freundeskreis, Arbeit und Bar als häufigsten Ort des Kennenlernens überholt."
@@ -585,10 +585,10 @@
     "tags": ["paket:liebe"],
     "version": 1,
     "quelle": "NABU, Vogelporträt Nachtigall",
-    "frage": "Wie viele verschiedene Strophen kann ein Nachtigall-Männchen ungefähr singen, um ein Weibchen zu beeindrucken?",
+    "frage": "Bis zu wie viele verschiedene Strophentypen kann ein Nachtigall-Männchen singen, um ein Weibchen zu beeindrucken?",
     "antwort": 200,
     "einheit": "Strophen",
-    "zusatzfakt": "Je nach Vogel sind es etwa 180 bis 260. Unverpaarte Männchen singen sogar die ganze Nacht."
+    "zusatzfakt": "Unverpaarte Männchen singen sogar die ganze Nacht."
   },
   {
     "id": "sw-920020",
@@ -649,7 +649,8 @@
     "frage": "Wie viele Wochen am Stück stand Bryan Adams mit „(Everything I Do) I Do It for You“ auf Platz 1 der britischen Charts?",
     "antwort": 16,
     "einheit": "Wochen",
-    "zusatzfakt": "Das ist bis heute Rekord für die längste ununterbrochene Zeit an der Spitze in Großbritannien."
+    "zusatzfakt": "Das ist bis heute Rekord für die längste ununterbrochene Zeit an der Spitze in Großbritannien.",
+    "stand": 2026
   },
   {
     "id": "sw-920024",
@@ -949,10 +950,10 @@
     "version": 1,
     "quelle": "Guinness World Records (Oldest newlywed couple, 2024)",
     "stand": 2024,
-    "frage": "Wie alt waren Braut und Bräutigam zusammen, als das älteste Brautpaar der Welt Ende 2023 heiratete?",
+    "frage": "Wie alt waren Braut und Bräutigam zusammen, als das älteste Brautpaar der Welt 2024 heiratete?",
     "antwort": 202,
     "einheit": "Jahre",
-    "zusatzfakt": "Er war 100, sie 102 Jahre alt. Kennengelernt hatten sie sich fast 60 Jahre zuvor an der Uni."
+    "zusatzfakt": "Er war 100, sie 102 Jahre alt. Geheiratet wurde am 19. Mai 2024; kennengelernt hatten sie sich etwa neun Jahre zuvor in einer Seniorenresidenz in Philadelphia."
   },
   {
     "id": "sw-920044",
@@ -980,9 +981,10 @@
     "version": 1,
     "quelle": "Gretna Green Ltd / VisitScotland",
     "frage": "Wie viele Hochzeiten werden im schottischen Gretna Green ungefähr in einem Jahr gefeiert?",
-    "antwort": 5000,
+    "antwort": 4000,
     "einheit": "Hochzeiten",
-    "zusatzfakt": "Früher flohen junge Paare aus England dorthin, weil sie in Schottland ohne Zustimmung der Eltern heiraten konnten."
+    "zusatzfakt": "Früher flohen junge Paare aus England dorthin, weil sie in Schottland ohne Zustimmung der Eltern heiraten konnten.",
+    "stand": 2024
   },
   {
     "id": "sw-920046",

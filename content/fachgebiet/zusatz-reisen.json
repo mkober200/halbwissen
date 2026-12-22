@@ -250,7 +250,7 @@
         "richtig": 3
       },
       {
-        "frage": "Nach welchem Verleger aus Koblenz nennt man Reiseführer bis heute manchmal einfach so?",
+        "frage": "Wie hieß der Verleger aus Koblenz, dessen Name bis heute manchmal einfach für „Reiseführer“ steht?",
         "optionen": ["Karl Baedeker", "Friedrich Brockhaus", "Joseph Meyer", "Ernst Klett"],
         "richtig": 0
       }
@@ -337,7 +337,7 @@
         "richtig": 0
       },
       {
-        "frage": "Welche Ferienstraße führt von Mannheim über Rothenburg ob der Tauber und Nürnberg bis nach Prag?",
+        "frage": "Welche Ferienstraße führt von Mannheim über Rothenburg ob der Tauber und Nürnberg bis nach Bayreuth?",
         "optionen": ["Romantische Straße", "Burgenstraße", "Porzellanstraße", "Glasstraße"],
         "richtig": 1
       }
@@ -395,7 +395,7 @@
         "richtig": 2
       },
       {
-        "frage": "Welche Hansestadt ist zusammen mit Stralsund mit ihrer Altstadt Welterbe?",
+        "frage": "Welche Hansestadt bildet mit ihrer Altstadt zusammen mit Stralsund eine gemeinsame Welterbestätte?",
         "optionen": ["Rostock", "Greifswald", "Lübeck", "Wismar"],
         "richtig": 3
       }

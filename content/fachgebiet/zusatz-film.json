@@ -225,7 +225,7 @@
     "thema": "Horrorfilme",
     "fragen": [
       {
-        "frage": "In welchem Film sagt ein Junge den berühmten Satz „Ich sehe tote Menschen“?",
+        "frage": "In welchem Film sieht ein kleiner Junge Geister und vertraut sich einem Kinderpsychologen an, gespielt von Bruce Willis?",
         "optionen": ["The Others", "The Sixth Sense", "Poltergeist", "Das Omen"],
         "richtig": 1
       },
@@ -303,7 +303,7 @@
         "richtig": 2
       },
       {
-        "frage": "Welcher Spielberg-Film beginnt mit der Landung der Alliierten am Omaha Beach in der Normandie?",
+        "frage": "Welcher Spielberg-Film zeigt gleich zu Beginn ausführlich die Landung der Alliierten am Omaha Beach in der Normandie?",
         "optionen": ["Der Soldat James Ryan", "Das Reich der Sonne", "Gefährten", "München"],
         "richtig": 0
       },

@@ -614,7 +614,7 @@
     "behauptung": "Die Schweiz gehört zum Schengen-Raum, obwohl sie nicht in der EU ist.",
     "dass": "die Schweiz zum Schengen-Raum gehört, obwohl sie nicht in der EU ist",
     "wahr": true,
-    "erklaerung": "Seit 2008 gibt es an den Grenzen der Schweiz in der Regel keine Personenkontrollen mehr. Auch Norwegen und Island sind dabei."
+    "erklaerung": "Seit 2008 macht die Schweiz beim Schengen-Raum mit, der feste Grenzkontrollen im Normalfall abschafft. Auch Norwegen und Island sind dabei."
   },
   {
     "id": "wou-913022",
@@ -640,11 +640,12 @@
     "sprache": "de",
     "tags": ["paket:reisen"],
     "version": 1,
-    "quelle": "Evangelische Münstergemeinde Ulm",
+    "quelle": "Basílica de la Sagrada Família / Evangelische Münstergemeinde Ulm",
+    "stand": 2026,
     "behauptung": "Der höchste Kirchturm der Welt gehört zum Kölner Dom.",
     "dass": "der höchste Kirchturm der Welt zum Kölner Dom gehört",
     "wahr": false,
-    "erklaerung": "Den höchsten Kirchturm hat das Ulmer Münster mit gut 161 Metern. Der Kölner Dom ist mit 157 Metern etwas niedriger."
+    "erklaerung": "Seit 2026 hat die Sagrada Família in Barcelona mit gut 172 Metern den höchsten Kirchturm der Welt. Davor war es das Ulmer Münster mit gut 161 Metern. Der Kölner Dom ist 157 Meter hoch."
   },
   {
     "id": "wou-913024",
@@ -930,7 +931,7 @@
     "behauptung": "Die Insel Madeira liegt näher an Afrika als an Portugals Festland.",
     "dass": "die Insel Madeira näher an Afrika liegt als an Portugals Festland",
     "wahr": true,
-    "erklaerung": "Bis zur Küste Marokkos sind es gut 500 Kilometer, bis nach Lissabon fast doppelt so weit."
+    "erklaerung": "Bis zur Küste Marokkos sind es rund 650 Kilometer, bis nach Lissabon fast 1.000."
   },
   {
     "id": "wou-913043",

@@ -269,7 +269,7 @@
         "richtig": 2
       },
       {
-        "frage": "Mit welchem Lied lieferte Herbert Grönemeyer den offiziellen Song der WM 2006?",
+        "frage": "Mit welchem Lied lieferte Herbert Grönemeyer die offizielle Hymne der WM 2006?",
         "optionen": ["„Mensch“", "„Der Weg“", "„Männer“", "„Zeit, dass sich was dreht“"],
         "richtig": 3
       }
@@ -318,7 +318,7 @@
     "fragen": [
       {
         "frage": "Wer wurde als „Queen of Disco“ bekannt?",
-        "optionen": ["Gloria Gaynor", "Diana Ross", "Tina Turner", "Donna Summer"],
+        "optionen": ["Cher", "Diana Ross", "Tina Turner", "Donna Summer"],
         "richtig": 3
       },
       {
