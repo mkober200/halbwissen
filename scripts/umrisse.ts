@@ -242,7 +242,16 @@ const basis = (schwierigkeit: 1 | 2 | 3) => ({
   tags: [] as string[],
   version: 1 as const,
 });
-const stufe = (code: string): 1 | 2 | 3 => (LEICHT.has(code) ? 1 : MITTEL.has(code) ? 2 : 3);
+/**
+ * Schwierigkeit je Motiv und Kürzel aus der Neueinstufung (DECISIONS „Schwierigkeit Leicht, Mittel,
+ * Schwer“). Fehlt ein Bild dort, gilt die alte Einteilung nach LEICHT und MITTEL.
+ */
+const STUFEN = JSON.parse(
+  readFileSync(join(WURZEL, 'data', 'umrisse', 'stufen.json'), 'utf8'),
+) as Record<string, 1 | 2 | 3>;
+const stufe = (motiv: Eintrag['motiv'], code: string, sonst: 1 | 2 | 3): 1 | 2 | 3 =>
+  STUFEN[`${motiv}:${code}`] ?? sonst;
+const alteStufe = (code: string): 1 | 2 | 3 => (LEICHT.has(code) ? 1 : MITTEL.has(code) ? 2 : 3);
 
 const eintraege: Omit<Eintrag, 'id'>[] = [];
 
@@ -270,7 +279,7 @@ for (const [code, geometrie] of [...proCode].sort(([a], [b]) => a.localeCompare(
   if (flaeche < MIN_FLAECHE_KM2 && !LEICHT.has(code)) continue;
   mitUmriss.add(code);
   eintraege.push({
-    ...basis(stufe(code)),
+    ...basis(stufe('land', code, alteStufe(code))),
     motiv: 'land',
     code,
     ...n,
@@ -292,7 +301,7 @@ for (const f of bl.features) {
       ? [f.geometry]
       : f.geometry.coordinates.map((c) => ({ type: 'Polygon', coordinates: c }) as Polygon);
   eintraege.push({
-    ...basis(LAENDER_LEICHT.has(f.properties.code) ? 2 : 3),
+    ...basis(stufe('bundesland', f.properties.code, LAENDER_LEICHT.has(f.properties.code) ? 2 : 3)),
     motiv: 'bundesland',
     code: f.properties.code,
     loesung,
@@ -326,7 +335,7 @@ for (const code of Object.keys(countries.getAlpha2Codes())
   // Nur Flaggen von Ländern, die man kennen kann: mit Umriss oder als leichtes/mittleres Land.
   if (!mitUmriss.has(code) && !LEICHT.has(code) && !MITTEL.has(code)) continue;
   eintraege.push({
-    ...basis(stufe(code)),
+    ...basis(stufe('flagge', code, alteStufe(code))),
     motiv: 'flagge',
     code,
     ...n,
