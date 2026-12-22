@@ -895,7 +895,8 @@
     "hinzufuegen": "Hinzufügen",
     "nameVergeben": "Diesen Namen gibt es schon in der Runde.",
     "dauer": "ca. {{minuten}} Min.",
-    "rundenUndDauer": "{{runden}} Runden · {{dauer}}"
+    "rundenUndDauer": "{{runden}} Runden · {{dauer}}",
+    "rundenUndDauerZeilen": "{{runden}} Runden\n{{dauer}}"
   },
   "partie": {
     "rundeVon": "Runde {{nummer}} von {{anzahl}}",

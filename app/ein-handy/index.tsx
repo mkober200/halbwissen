@@ -271,7 +271,7 @@ export default function EinHandy() {
               // Graue Prognose der Dauer für diese Spielerzahl (DECISIONS.md „Ein Handy: kürzere
               // Spiele“), mindestens für 3 Spieler gerechnet.
               // Rundenzahl inkl. Finale (Lars 22.12.2026: Kurz 6, Normal 8, Lang 10).
-              zusatz: t('einHandy.rundenUndDauer', {
+              zusatz: t('einHandy.rundenUndDauerZeilen', {
                 runden: RUNDEN[l],
                 dauer: t('einHandy.dauer', {
                   minuten: prognoseMinuten(l, 'einHandy', spielerzahl, aktiv),

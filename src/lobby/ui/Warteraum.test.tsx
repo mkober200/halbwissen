@@ -49,9 +49,9 @@ function sicht(anzahl: number, istHost: boolean): LobbySicht {
 describe('Warteraum: Prognose der Dauer (DECISIONS.md „Lobby: kürzere Spiele“)', () => {
   it('zeigt dem Host unter Kurz, Normal und Lang, wie lange die Partie in der Lobby etwa dauert', async () => {
     await render(<Warteraum sicht={sicht(5, true)} probe={false} onVerlassen={jest.fn()} />);
-    expect(screen.getByText('6 Runden · ca. 15 Min.')).toBeOnTheScreen();
-    expect(screen.getByText('8 Runden · ca. 20 Min.')).toBeOnTheScreen();
-    expect(screen.getByText('10 Runden · ca. 30 Min.')).toBeOnTheScreen();
+    expect(screen.getByText('6 Runden\nca. 15 Min.')).toBeOnTheScreen();
+    expect(screen.getByText('8 Runden\nca. 20 Min.')).toBeOnTheScreen();
+    expect(screen.getByText('10 Runden\nca. 30 Min.')).toBeOnTheScreen();
     // In der Lobby laufen alle Spiele: Der Hinweis auf eine kürzere Partie entfällt.
     expect(screen.queryByTestId('lobby-kuerzer')).toBeNull();
   });

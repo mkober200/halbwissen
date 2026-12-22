@@ -98,8 +98,11 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
       minuten: prognoseMinuten(l, 'lobby', spielerzahl, aktiv),
     });
   // Rundenzahl inkl. Finale (Lars 22.12.2026: Kurz 6, Normal 8, Lang 10) und Dauer.
-  const mitRunden = (l: Laenge) =>
-    t('einHandy.rundenUndDauer', { runden: RUNDEN[l], dauer: dauer(l) });
+  const mitRunden = (l: Laenge, zeilen = false) =>
+    t(zeilen ? 'einHandy.rundenUndDauerZeilen' : 'einHandy.rundenUndDauer', {
+      runden: RUNDEN[l],
+      dauer: dauer(l),
+    });
   const Zurueck = symbol.zurueck;
   const Schliessen = symbol.schliessen;
 
@@ -243,9 +246,13 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
                   wert={laenge}
                   onWahl={(neu) => void stelleLobbyEin({ laenge: neu })}
                   optionen={[
-                    { wert: 'kurz', titel: t('einHandy.kurz'), zusatz: mitRunden('kurz') },
-                    { wert: 'normal', titel: t('einHandy.normal'), zusatz: mitRunden('normal') },
-                    { wert: 'lang', titel: t('einHandy.lang'), zusatz: mitRunden('lang') },
+                    { wert: 'kurz', titel: t('einHandy.kurz'), zusatz: mitRunden('kurz', true) },
+                    {
+                      wert: 'normal',
+                      titel: t('einHandy.normal'),
+                      zusatz: mitRunden('normal', true),
+                    },
+                    { wert: 'lang', titel: t('einHandy.lang'), zusatz: mitRunden('lang', true) },
                   ]}
                   testID="lobby-laenge"
                 />
