@@ -1,0 +1,222 @@
+[
+  {
+    "id": "hah-901001",
+    "spiel": "handAufsHerz",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "frage": "Ist dir schon mal ein Handy so heruntergefallen, dass das Display gesprungen ist?"
+  },
+  {
+    "id": "hah-901002",
+    "spiel": "handAufsHerz",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "frage": "Ist dir schon mal ein Handy ins Wasser gefallen?"
+  },
+  {
+    "id": "hah-901003",
+    "spiel": "handAufsHerz",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "frage": "Hast du schon mal die Nutzungsbedingungen einer App komplett durchgelesen?"
+  },
+  {
+    "id": "hah-901004",
+    "spiel": "handAufsHerz",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "frage": "Hast du schon mal jemandem am Telefon erklärt, wie ein Gerät funktioniert, und dabei die Geduld verloren?"
+  },
+  {
+    "id": "hah-901005",
+    "spiel": "handAufsHerz",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "frage": "Hast du schon mal ein kaputtes Elektrogerät selbst repariert, sodass es danach wieder lief?"
+  },
+  {
+    "id": "hah-901006",
+    "spiel": "handAufsHerz",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "frage": "Hast du schon mal einen Computer selbst aus Einzelteilen zusammengebaut?"
+  },
+  {
+    "id": "hah-901007",
+    "spiel": "handAufsHerz",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "frage": "Hast du schon mal eine eigene Website gebaut?"
+  },
+  {
+    "id": "hah-901008",
+    "spiel": "handAufsHerz",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "frage": "Hast du schon mal selbst eine Drohne gesteuert?"
+  },
+  {
+    "id": "hah-901009",
+    "spiel": "handAufsHerz",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "frage": "Hast du schon mal mit einer VR-Brille gespielt?"
+  },
+  {
+    "id": "hah-901010",
+    "spiel": "handAufsHerz",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "frage": "Hast du schon mal einem Sprachassistenten eine Quatschfrage gestellt, nur um die Antwort zu hören?"
+  },
+  {
+    "id": "hah-901011",
+    "spiel": "handAufsHerz",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "frage": "Hast du schon mal ein Video ins Netz gestellt, das mehr als 1.000 Leute angeschaut haben?"
+  },
+  {
+    "id": "hah-901012",
+    "spiel": "handAufsHerz",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "frage": "Hast du schon mal dein Handy gesucht, während du es in der Hand hattest?"
+  },
+  {
+    "id": "hah-901013",
+    "spiel": "handAufsHerz",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "frage": "Hast du dich schon mal über die Bildschirmzeit erschrocken, die dein Handy dir angezeigt hat?"
+  },
+  {
+    "id": "hah-901014",
+    "spiel": "handAufsHerz",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "frage": "Hast du schon mal ein Gerät zurückgegeben, weil du es nicht eingerichtet bekommen hast?"
+  },
+  {
+    "id": "hah-901015",
+    "spiel": "handAufsHerz",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "frage": "Bist du schon mal mehrmals hintereinander am Test „Ich bin kein Roboter“ gescheitert?"
+  },
+  {
+    "id": "hah-901016",
+    "spiel": "handAufsHerz",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "frage": "Hast du dich schon mal von einer Karten-App zu einem Ort lotsen lassen, den du eigentlich kennst?"
+  },
+  {
+    "id": "hah-901017",
+    "spiel": "handAufsHerz",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "frage": "Hast du schon mal ein Handyspiel so lange gespielt, bis der Akku leer war?"
+  },
+  {
+    "id": "hah-901018",
+    "spiel": "handAufsHerz",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "frage": "Hast du schon mal selbst programmiert, und sei es nur ein paar Zeilen?"
+  },
+  {
+    "id": "hah-901019",
+    "spiel": "handAufsHerz",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "frage": "Hast du schon mal die Raumstation ISS mit bloßem Auge über den Himmel ziehen sehen?"
+  },
+  {
+    "id": "hah-901020",
+    "spiel": "handAufsHerz",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "frage": "Hast du schon mal Licht oder Heizung zu Hause mit dem Handy gesteuert?"
+  }
+]

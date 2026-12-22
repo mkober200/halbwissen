@@ -12,12 +12,12 @@
     "thema": "Spielzeug der 90er",
     "fragen": [
       {
-        "frage": "Aus welchem Land kam das Tamagotchi?",
-        "optionen": ["Japan", "USA", "Südkorea", "China"],
+        "frage": "Wie hießen die Metallbänder mit Stoffbezug, die sich mit einem Klaps ums Handgelenk rollten?",
+        "optionen": ["Schnapparmbänder", "Freundschaftsbänder", "Loom-Bänder", "Schweißbänder"],
         "richtig": 0
       },
       {
-        "frage": "Wie hießen die runden Pappscheiben, die Mitte der 90er auf Schulhöfen gesammelt und mit einem schweren Stein umgeschlagen wurden?",
+        "frage": "Wie hießen die runden Pappscheiben, die Mitte der 90er auf Schulhöfen gesammelt und mit einer schwereren Wurfscheibe, dem Slammer, umgedreht wurden?",
         "optionen": ["Gogos", "Pogs", "Diddl-Blätter", "Panini-Bilder"],
         "richtig": 1
       },
@@ -80,7 +80,7 @@
         "richtig": 2
       },
       {
-        "frage": "Wer wohnte in der Sendung „Löwenzahn“ jahrzehntelang in einem blauen Bauwagen?",
+        "frage": "Wer wohnte in den 90ern in der Sendung „Löwenzahn“ in einem blauen Bauwagen?",
         "optionen": ["Armin Maiwald", "Fritz Fuchs", "Ralph Caspers", "Peter Lustig"],
         "richtig": 3
       },

@@ -1,0 +1,222 @@
+[
+  {
+    "id": "wvu-900901",
+    "spiel": "werVonUns",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten auf einer Party ungefragt einen unnützen Fakt nach dem anderen erzählen?"
+  },
+  {
+    "id": "wvu-900902",
+    "spiel": "werVonUns",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten bei einer Stadtführung mehr wissen als der Stadtführer?"
+  },
+  {
+    "id": "wvu-900903",
+    "spiel": "werVonUns",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten einen Streit am Tisch mit „Moment, ich google das kurz“ beenden?"
+  },
+  {
+    "id": "wvu-900904",
+    "spiel": "werVonUns",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten im Museum jede einzelne Infotafel lesen, während die anderen längst im Café sitzen?"
+  },
+  {
+    "id": "wvu-900905",
+    "spiel": "werVonUns",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten jede Behauptung mit „Dazu gibt es eine Studie“ untermauern, ohne die Studie zu kennen?"
+  },
+  {
+    "id": "wvu-900906",
+    "spiel": "werVonUns",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten einen alten Mythos felsenfest als Tatsache verteidigen, etwa dass Goldfische nur drei Sekunden Gedächtnis haben?"
+  },
+  {
+    "id": "wvu-900907",
+    "spiel": "werVonUns",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten nachts um drei wach liegen und über die Größe des Universums nachdenken?"
+  },
+  {
+    "id": "wvu-900908",
+    "spiel": "werVonUns",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten einem Kind auf jede einzelne Warum-Frage eine echte Antwort geben?"
+  },
+  {
+    "id": "wvu-900909",
+    "spiel": "werVonUns",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten die Hauptstadt eines Landes kennen, von dem der Rest der Runde noch nie gehört hat?"
+  },
+  {
+    "id": "wvu-900910",
+    "spiel": "werVonUns",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten einen Fakt aus einem kurzen Handyvideo glauben und ihn sofort weitererzählen?"
+  },
+  {
+    "id": "wvu-900911",
+    "spiel": "werVonUns",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten beim Kreuzworträtsel den „Nebenfluss der Donau mit vier Buchstaben“ sofort wissen?"
+  },
+  {
+    "id": "wvu-900912",
+    "spiel": "werVonUns",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten beim Abendessen erklären, woher ein Wort ursprünglich kommt?"
+  },
+  {
+    "id": "wvu-900913",
+    "spiel": "werVonUns",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten im Urlaub lieber ein Museum für Kuriositäten besuchen als an den Strand gehen?"
+  },
+  {
+    "id": "wvu-900914",
+    "spiel": "werVonUns",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten aus Versehen einen Fakt erfinden und ihn dann den ganzen Abend verteidigen?"
+  },
+  {
+    "id": "wvu-900915",
+    "spiel": "werVonUns",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten einen Abreißkalender mit unnützem Wissen besitzen und jeden Morgen daraus vorlesen?"
+  },
+  {
+    "id": "wvu-900916",
+    "spiel": "werVonUns",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten beim Spieleabend heimlich die Antwortkarten auswendig lernen?"
+  },
+  {
+    "id": "wvu-900917",
+    "spiel": "werVonUns",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten wissen, welcher Promi am selben Tag Geburtstag hat wie er oder sie?"
+  },
+  {
+    "id": "wvu-900918",
+    "spiel": "werVonUns",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten bei einem Spaziergang die lateinischen Namen der Pflanzen am Wegrand aufzählen?"
+  },
+  {
+    "id": "wvu-900919",
+    "spiel": "werVonUns",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten ein Gespräch mit „Wusstest du eigentlich, dass …“ in eine völlig neue Richtung lenken?"
+  },
+  {
+    "id": "wvu-900920",
+    "spiel": "werVonUns",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten sich an das Jahr einer berühmten Schlacht erinnern, aber nicht daran, wo der Autoschlüssel liegt?"
+  }
+]

@@ -12,7 +12,7 @@
     "behauptung": "Das Tamagotchi wurde in Japan erfunden.",
     "dass": "das Tamagotchi in Japan erfunden wurde",
     "wahr": true,
-    "erklaerung": "Die Firma Bandai brachte das virtuelle Haustier 1996 in Japan heraus. Der Name verbindet die japanischen Wörter für Ei und Uhr."
+    "erklaerung": "Die Firma Bandai brachte das virtuelle Haustier 1996 in Japan heraus. Der Name verbindet ‚tamago‘, japanisch für Ei, mit dem englischen ‚watch‘ für Uhr."
   },
   {
     "id": "wou-900202",
@@ -147,7 +147,7 @@
     "behauptung": "Bei der ersten Love Parade 1989 in Berlin tanzten über 100.000 Menschen mit.",
     "dass": "bei der ersten Love Parade 1989 in Berlin über 100.000 Menschen mittanzten",
     "wahr": false,
-    "erklaerung": "Beim ersten Mal kamen nur etwa 150 Leute. Ende der 90er waren es dann weit über eine Million."
+    "erklaerung": "Beim ersten Mal kamen nur etwa 150 Leute. Ende der 90er waren es nach Angaben der Veranstalter bis zu 1,5 Millionen."
   },
   {
     "id": "wou-900211",

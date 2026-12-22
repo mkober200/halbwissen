@@ -1,0 +1,222 @@
+[
+  {
+    "id": "hah-900701",
+    "spiel": "handAufsHerz",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "frage": "Hast du schon mal in einem Chor gesungen?"
+  },
+  {
+    "id": "hah-900702",
+    "spiel": "handAufsHerz",
+    "kategorie": "Musik",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "frage": "Hast du schon mal Musikunterricht angefangen und wieder abgebrochen?"
+  },
+  {
+    "id": "hah-900703",
+    "spiel": "handAufsHerz",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "frage": "Warst du schon mal bei einem Konzert ganz vorne in der ersten Reihe?"
+  },
+  {
+    "id": "hah-900704",
+    "spiel": "handAufsHerz",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "frage": "Hast du schon mal auf einer Bühne vor mehr als 100 Leuten Musik gemacht?"
+  },
+  {
+    "id": "hah-900705",
+    "spiel": "handAufsHerz",
+    "kategorie": "Musik",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "frage": "Hast du schon mal eine Schallplatte gekauft?"
+  },
+  {
+    "id": "hah-900706",
+    "spiel": "handAufsHerz",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "frage": "Hast du schon mal ein eigenes Lied geschrieben?"
+  },
+  {
+    "id": "hah-900707",
+    "spiel": "handAufsHerz",
+    "kategorie": "Musik",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "frage": "Hast du schon mal den Eurovision Song Contest bis zur letzten Punktevergabe angeschaut?"
+  },
+  {
+    "id": "hah-900708",
+    "spiel": "handAufsHerz",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "frage": "Hast du schon mal einen Musikstar zufällig im Alltag getroffen, etwa im Zug oder im Supermarkt?"
+  },
+  {
+    "id": "hah-900709",
+    "spiel": "handAufsHerz",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "frage": "Hast du schon mal bei einer Castingshow per Telefon oder SMS abgestimmt?"
+  },
+  {
+    "id": "hah-900710",
+    "spiel": "handAufsHerz",
+    "kategorie": "Musik",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "frage": "Hast du schon mal mit einer Haarbürste als Mikrofon vor dem Spiegel gesungen?"
+  },
+  {
+    "id": "hah-900711",
+    "spiel": "handAufsHerz",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "frage": "Hast du schon mal eine Oper live gesehen?"
+  },
+  {
+    "id": "hah-900712",
+    "spiel": "handAufsHerz",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "frage": "Hast du schon mal in einer Band gespielt?"
+  },
+  {
+    "id": "hah-900713",
+    "spiel": "handAufsHerz",
+    "kategorie": "Musik",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "frage": "Hörst du heimlich ein Lied, das du vor anderen nie zugeben würdest?"
+  },
+  {
+    "id": "hah-900714",
+    "spiel": "handAufsHerz",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "frage": "Warst du schon mal auf einem Festival mit mehr als 50.000 Menschen?"
+  },
+  {
+    "id": "hah-900715",
+    "spiel": "handAufsHerz",
+    "kategorie": "Musik",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "frage": "Hast du schon mal per App herausgefunden, wie ein Lied heißt, das gerade im Laden lief?"
+  },
+  {
+    "id": "hah-900716",
+    "spiel": "handAufsHerz",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "frage": "Hast du schon mal auf der Straße Musik gemacht und dafür etwas in den Hut bekommen?"
+  },
+  {
+    "id": "hah-900717",
+    "spiel": "handAufsHerz",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "frage": "Hast du schon mal ein Konzert in einem Fußballstadion erlebt?"
+  },
+  {
+    "id": "hah-900718",
+    "spiel": "handAufsHerz",
+    "kategorie": "Musik",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "frage": "Hast du schon mal ein Musical im Theater gesehen?"
+  },
+  {
+    "id": "hah-900719",
+    "spiel": "handAufsHerz",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "frage": "Hast du schon mal bei einem Konzert vor Rührung geweint?"
+  },
+  {
+    "id": "hah-900720",
+    "spiel": "handAufsHerz",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "frage": "Hast du dir schon mal im Radio ein Lied gewünscht?"
+  }
+]

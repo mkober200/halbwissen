@@ -154,7 +154,7 @@
     "sprache": "de",
     "tags": ["paket:essen"],
     "version": 1,
-    "quelle": "International Bartenders Association (IBA), offizielle Cocktail-Rezepte",
+    "quelle": "IBA, offizielle Cocktail-Rezepte; Difford's Guide",
     "thema": "Cocktail-Klassiker",
     "fragen": [
       {
@@ -163,7 +163,7 @@
         "richtig": 0
       },
       {
-        "frage": "Was kommt in einen Gibson statt der Olive in den Martini?",
+        "frage": "Was kommt beim Gibson anstelle der Olive ins Glas?",
         "optionen": [
           "Eine Zitronenzeste",
           "Eine Silberzwiebel",
@@ -173,9 +173,9 @@
         "richtig": 1
       },
       {
-        "frage": "Welche Spirituose ist die Grundlage eines Caipirinha?",
-        "optionen": ["Weißer Rum", "Pisco", "Cachaça", "Tequila"],
-        "richtig": 2
+        "frage": "Aus welcher Frucht wird der Saft für einen klassischen Daiquiri gepresst?",
+        "optionen": ["Zitrone", "Limette", "Grapefruit", "Orange"],
+        "richtig": 1
       }
     ]
   }

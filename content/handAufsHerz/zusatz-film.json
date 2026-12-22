@@ -1,0 +1,222 @@
+[
+  {
+    "id": "hah-900601",
+    "spiel": "handAufsHerz",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "frage": "Hast du schon mal einen Film im Kino abgebrochen und bist vor dem Ende rausgegangen?"
+  },
+  {
+    "id": "hah-900602",
+    "spiel": "handAufsHerz",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "frage": "Hast du schon mal extra einen Drehort besucht, weil du ihn aus einem Film oder einer Serie kanntest?"
+  },
+  {
+    "id": "hah-900603",
+    "spiel": "handAufsHerz",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "frage": "Hast du dir bei einem Film schon mal die Augen zugehalten und durch die Finger geschaut?"
+  },
+  {
+    "id": "hah-900604",
+    "spiel": "handAufsHerz",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "frage": "Hast du schon mal bei einem Film- oder Fernsehdreh als Statist mitgemacht?"
+  },
+  {
+    "id": "hah-900605",
+    "spiel": "handAufsHerz",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "frage": "Hast du schon mal ein Autogramm von einer Schauspielerin oder einem Schauspieler bekommen?"
+  },
+  {
+    "id": "hah-900606",
+    "spiel": "handAufsHerz",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "frage": "Hast du schon mal den Soundtrack eines Films tagelang in Dauerschleife gehört?"
+  },
+  {
+    "id": "hah-900607",
+    "spiel": "handAufsHerz",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "frage": "Hast du schon mal ein Filmzitat als Spruch in deinem Profil oder Status stehen gehabt?"
+  },
+  {
+    "id": "hah-900608",
+    "spiel": "handAufsHerz",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "frage": "Hast du schon mal ganz allein einen Film im Kino gesehen?"
+  },
+  {
+    "id": "hah-900609",
+    "spiel": "handAufsHerz",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "frage": "Hast du schon mal Snacks heimlich ins Kino geschmuggelt?"
+  },
+  {
+    "id": "hah-900610",
+    "spiel": "handAufsHerz",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "frage": "Hast du schon mal in einem Autokino einen Film gesehen?"
+  },
+  {
+    "id": "hah-900611",
+    "spiel": "handAufsHerz",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "frage": "Hast du schon mal eine komplette Filmreihe an einem einzigen Tag durchgeschaut?"
+  },
+  {
+    "id": "hah-900612",
+    "spiel": "handAufsHerz",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "frage": "Hast du schon mal einen Film angehalten, um nachzuschauen, woher du einen Schauspieler kennst?"
+  },
+  {
+    "id": "hah-900613",
+    "spiel": "handAufsHerz",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "frage": "Hast du schon mal bei einer Fernsehsendung im Studiopublikum gesessen?"
+  },
+  {
+    "id": "hah-900614",
+    "spiel": "handAufsHerz",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "frage": "Hast du schon mal eine Filmpreisverleihung im Fernsehen bis zum Schluss angeschaut?"
+  },
+  {
+    "id": "hah-900615",
+    "spiel": "handAufsHerz",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "frage": "Hast du schon mal eine Serie nur angefangen, weil alle anderen darüber geredet haben?"
+  },
+  {
+    "id": "hah-900616",
+    "spiel": "handAufsHerz",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "frage": "Hast du schon mal nachgelesen, wie ein Film ausgeht, bevor du ihn zu Ende geschaut hast?"
+  },
+  {
+    "id": "hah-900617",
+    "spiel": "handAufsHerz",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "frage": "Hast du schon mal einen Film in Originalsprache ganz ohne Untertitel geschaut?"
+  },
+  {
+    "id": "hah-900618",
+    "spiel": "handAufsHerz",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "frage": "Hast du dich schon mal als Figur aus einem Film oder einer Serie verkleidet?"
+  },
+  {
+    "id": "hah-900619",
+    "spiel": "handAufsHerz",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "frage": "Hast du schon mal bei einer Kinovorstellung zum Mitsingen laut mitgesungen?"
+  },
+  {
+    "id": "hah-900620",
+    "spiel": "handAufsHerz",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "frage": "Hast du schon mal einen Film nur wegen des Trailers geschaut und dich hinterher geärgert?"
+  }
+]

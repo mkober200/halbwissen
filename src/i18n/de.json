@@ -121,8 +121,23 @@
   },
   "vollversion": {
     "titel": "Vollversion",
-    "ueberschrift": "Keine Werbung mehr",
+    "ueberschrift": "Keine Werbung, mehr Fragen",
     "vorteilWerbung": "Nach der Partie kommt keine Werbung mehr.",
+    "vorteilPakete": "{{anzahl}} Zusatzpakete mit rund 1.000 neuen Fragen. Sie mischen sich unter die Fragen von Schätz & Wette, Glaubst du mir?, Fachgebiet, Wer von uns …? und Ganz ehrlich. In der Lobby zählt die Vollversion des Hosts.",
+    "paketeTitel": "Die Zusatzpakete",
+    "pakete": {
+      "sport": "Sport",
+      "neunziger": "90er & 2000er",
+      "essen": "Essen & Trinken",
+      "reisen": "Reisen & Urlaub",
+      "film": "Film & Serien",
+      "musik": "Musik & Charts",
+      "tiere": "Tiere & Natur",
+      "unnuetz": "Unnützes Wissen",
+      "technik": "Technik & Internet",
+      "liebe": "Liebe & Beziehung",
+      "mitternacht": "Nach Mitternacht (nur 18+)"
+    },
     "vorteilEinmal": "Einmal zahlen, kein Abo. Der Kauf gilt auf allen Geräten mit deinem Apple- oder Google-Konto.",
     "vorteilSpiele": "Alle Spiele sind auch ohne Kauf dabei.",
     "kaufen": "Kaufen für {{preis}}",
@@ -134,7 +149,7 @@
     "wiederhergestellt": "Vollversion wiederhergestellt.",
     "nichtsGefunden": "Kein Kauf gefunden. Bist du mit demselben Konto angemeldet, mit dem du gekauft hast?",
     "fehler": "Das hat nicht geklappt. Prüf die Internetverbindung und versuch es noch einmal.",
-    "ausstehend": "Der Kauf wartet noch auf die Zahlung. Sobald sie durch ist, ist die Werbung weg.",
+    "ausstehend": "Der Kauf wartet noch auf die Zahlung. Sobald sie durch ist, ist alles freigeschaltet.",
     "probeHinweis": "Testversion: Das ist nur ein Probe-Kauf. Er kostet nichts und gilt nur auf diesem Handy.",
     "probeZuruecknehmen": "Probe-Kauf zurücknehmen"
   },

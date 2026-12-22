@@ -1,0 +1,192 @@
+[
+  {
+    "id": "fg-900901",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "quelle": "Smithsonian Magazine; American Chemical Society; Fahlberg-List (Firmenarchiv)",
+    "thema": "Erfindungen durch Zufall",
+    "fragen": [
+      {
+        "frage": "Was schmolz dem Ingenieur Percy Spencer 1945 neben einem Radargerät in der Tasche und brachte ihn auf die Idee zur Mikrowelle?",
+        "optionen": ["Ein Stück Butter", "Ein Schokoriegel", "Ein Hustenbonbon", "Ein Stück Seife"],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie kam der Chemiker Constantin Fahlberg 1879 dem Süßstoff Saccharin auf die Spur?",
+        "optionen": [
+          "Er verwechselte im Labor Zucker und Salz",
+          "Eine Laborratte stürzte sich auf die Probe",
+          "Ein Kollege verschüttete Sirup aufs Heft",
+          "Er wusch sich nach dem Labor nicht die Hände"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Woran forschte Roy Plunkett 1938, als er zufällig auf Teflon stieß?",
+        "optionen": [
+          "An einem neuen Kältemittel",
+          "An einer Farbe für Autos",
+          "An einem Klebstoff für Papier",
+          "An Treibstoff für Raketen"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-900902",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "quelle": "NASA History Office",
+    "thema": "Kurioses aus der Raumfahrt",
+    "fragen": [
+      {
+        "frage": "Was schmuggelte der Astronaut John Young 1965 an Bord der Raumkapsel Gemini 3?",
+        "optionen": [
+          "Eine Mundharmonika",
+          "Ein Kartenspiel",
+          "Einen goldenen Talisman",
+          "Ein Corned-Beef-Sandwich"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Was ließ der Astronaut Charles Duke 1972 auf dem Mond zurück?",
+        "optionen": [
+          "Ein Foto seiner Familie",
+          "Seinen Ehering",
+          "Einen Brief an Außerirdische",
+          "Ein Buch mit Gedichten"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welchen Sport trieb Alan Shepard 1971 als erster Mensch auf dem Mond?",
+        "optionen": ["Baseball", "Golf", "Tischtennis", "Frisbee"],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-900903",
+    "spiel": "fachgebiet",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "quelle": "Kluge, Etymologisches Wörterbuch; Duden Herkunftswörterbuch",
+    "thema": "Wörter, die einmal Menschen waren",
+    "fragen": [
+      {
+        "frage": "Das Wort „Boykott“ geht auf Charles Boycott zurück. Wer war er?",
+        "optionen": [
+          "Ein Fabrikbesitzer in Manchester",
+          "Ein Zeitungsverleger in Boston",
+          "Ein Gutsverwalter in Irland",
+          "Ein Bürgermeister in Liverpool"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wer war Étienne de Silhouette, nach dem der Schattenriss heißt?",
+        "optionen": [
+          "Ein Scherenschnittkünstler",
+          "Ein sparsamer Finanzminister",
+          "Ein Schattenspieler am Hof",
+          "Ein Maler von Porträts"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Woher stammte Adolphe Sax, der Erfinder des Saxophons?",
+        "optionen": ["Aus Sachsen", "Aus New Orleans", "Aus Wien", "Aus Belgien"],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-900904",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "quelle": "Australian War Memorial; US National Park Service (San Juan Island); Sueton, Caligula 55",
+    "thema": "Kurioses aus der Geschichte",
+    "fragen": [
+      {
+        "frage": "Wer ging 1932 in Westaustralien als Sieger aus dem „Emu-Krieg“ hervor?",
+        "optionen": ["Die australische Armee", "Die Emus", "Die Weizenfarmer", "Die Schafzüchter"],
+        "richtig": 1
+      },
+      {
+        "frage": "Welches einzige Opfer forderte der „Schweinekrieg“ von 1859 zwischen den USA und Großbritannien?",
+        "optionen": ["Einen Soldaten", "Zwei Farmer", "Ein Schwein", "Einen Hund"],
+        "richtig": 2
+      },
+      {
+        "frage": "Wen wollte Kaiser Caligula angeblich zum Konsul machen, wie der Geschichtsschreiber Sueton berichtet?",
+        "optionen": ["Sein Pferd", "Seinen Hund", "Seinen Affen", "Seinen Papagei"],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-900905",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "quelle": "Levi Strauss & Co.; ISO/IEC 9995-1 (Tastaturen); Boeing",
+    "thema": "Kleine Dinge mit Zweck",
+    "fragen": [
+      {
+        "frage": "Wofür war die kleine Extratasche vorn an Jeans ursprünglich gedacht?",
+        "optionen": [
+          "Für Streichhölzer",
+          "Für Zigaretten",
+          "Für eine Taschenuhr",
+          "Für Ersatznieten"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wozu haben die Tasten F und J auf der Computertastatur kleine Erhebungen?",
+        "optionen": [
+          "Damit man blind die Grundstellung findet",
+          "Damit sie sich langsamer abnutzen",
+          "Damit Staub besser abfällt",
+          "Damit sie in der Fabrik richtig sitzen"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wofür ist das winzige Loch in den Fenstern von Passagierflugzeugen?",
+        "optionen": [
+          "Für frische Luft in der Kabine",
+          "Damit die Scheibe nicht klirrt",
+          "Damit man Geräusche von außen hört",
+          "Zum Druckausgleich zwischen den Scheiben"
+        ],
+        "richtig": 3
+      }
+    ]
+  }
+]

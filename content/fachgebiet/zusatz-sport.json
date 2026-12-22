@@ -41,8 +41,8 @@
     "thema": "Fußballregeln",
     "fragen": [
       {
-        "frage": "Wie oft darf eine Mannschaft in einem Bundesligaspiel in der regulären Spielzeit höchstens auswechseln?",
-        "optionen": ["Dreimal", "Viermal", "Sechsmal", "Fünfmal"],
+        "frage": "Wie viele Spieler darf eine Mannschaft in einem Bundesligaspiel in der regulären Spielzeit höchstens einwechseln?",
+        "optionen": ["Drei", "Vier", "Sechs", "Fünf"],
         "richtig": 3
       },
       {

@@ -1,0 +1,167 @@
+[
+  {
+    "id": "fg-900801",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "quelle": "Schutzgemeinschaft Deutscher Wald",
+    "thema": "Bäume erkennen",
+    "fragen": [
+      {
+        "frage": "Welcher heimische Baum hat eine weiße Rinde mit schwarzen Stellen?",
+        "optionen": ["Birke", "Buche", "Esche", "Erle"],
+        "richtig": 0
+      },
+      {
+        "frage": "Aus den Blüten welches Baumes kocht man einen bekannten Tee gegen Erkältungen?",
+        "optionen": ["Eiche", "Ahorn", "Linde", "Pappel"],
+        "richtig": 2
+      },
+      {
+        "frage": "Welcher Baum trägt glänzend braune Früchte in stacheligen Schalen, mit denen Kinder im Herbst basteln?",
+        "optionen": ["Walnuss", "Eiche", "Buche", "Rosskastanie"],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-900802",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "quelle": "Deutscher Wetterdienst",
+    "thema": "Bauernregeln und Wetterzeiten",
+    "fragen": [
+      {
+        "frage": "Welcher Lostag am 27. Juni soll laut Bauernregel das Wetter der nächsten sieben Wochen bestimmen?",
+        "optionen": ["Johannistag", "Siebenschläfertag", "Laurentiustag", "Peter und Paul"],
+        "richtig": 1
+      },
+      {
+        "frage": "Vor welchen Tagen Mitte Mai warnen Gärtner, weil bis dahin noch Nachtfrost droht?",
+        "optionen": ["Schafskälte", "Hundstage", "Altweibersommer", "Eisheiligen"],
+        "richtig": 3
+      },
+      {
+        "frage": "Nach welchem Stern sind die Hundstage im Hochsommer benannt?",
+        "optionen": ["Sirius", "Polarstern", "Wega", "Beteigeuze"],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-900803",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "quelle": "Deutscher Wetterdienst",
+    "thema": "Himmelserscheinungen",
+    "fragen": [
+      {
+        "frage": "Was bringt Polarlichter zum Leuchten?",
+        "optionen": [
+          "Sonnenlicht, das an Eiskristallen gespiegelt wird",
+          "Leuchtende Gase aus Vulkanen",
+          "Elektrisch geladene Teilchen von der Sonne",
+          "Blitze hoch über den Wolken"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie heißt eine Luftspiegelung, bei der man über heißem Boden scheinbar Wasser oder ferne Orte sieht?",
+        "optionen": ["Elmsfeuer", "Fata Morgana", "Abendrot", "Glorie"],
+        "richtig": 1
+      },
+      {
+        "frage": "Was ist ein Halo am Himmel?",
+        "optionen": [
+          "Ein Regenbogen in der Nacht",
+          "Ein Komet mit zwei Schweifen",
+          "Ein Leuchtstreifen hinter einem Flugzeug",
+          "Ein Lichtring um Sonne oder Mond durch Eiskristalle"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-900804",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "quelle": "Deutscher Jagdverband",
+    "thema": "Jägersprache",
+    "fragen": [
+      {
+        "frage": "Was meint ein Jäger, wenn er vom „Schweiß“ eines Tieres spricht?",
+        "optionen": ["Das Blut", "Den Geruch", "Die Fährte", "Das Winterfell"],
+        "richtig": 0
+      },
+      {
+        "frage": "Was sind in der Jägersprache die „Lichter“ eines Rehs?",
+        "optionen": ["Die weißen Flecken am Hinterteil", "Die Ohren", "Die Augen", "Die Hufe"],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie nennt der Jäger den Schwanz eines Fuchses?",
+        "optionen": ["Blume", "Lunte", "Wedel", "Pürzel"],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-900805",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "quelle": "Senckenberg Gesellschaft für Naturforschung",
+    "thema": "Kuriose Meeresbewohner",
+    "fragen": [
+      {
+        "frage": "Welches Meerestier kann sich als ausgewachsenes Tier wieder in ein Jugendstadium zurückverwandeln und gilt deshalb als „unsterblich“?",
+        "optionen": [
+          "Der Pfeilschwanzkrebs",
+          "Der Röhrenwurm",
+          "Die Qualle Turritopsis dohrnii",
+          "Die Seegurke"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welches Tier betäubt seine Beute mit einem lauten Knall, den es mit seiner Schere erzeugt?",
+        "optionen": ["Pistolenkrebs", "Taschenkrebs", "Hummer", "Einsiedlerkrebs"],
+        "richtig": 0
+      },
+      {
+        "frage": "Was tun manche Seegurken, wenn sie angegriffen werden?",
+        "optionen": [
+          "Sie färben das Wasser schwarz",
+          "Sie stoßen Teile ihrer Eingeweide aus",
+          "Sie geben elektrische Schläge ab",
+          "Sie blasen sich zu einer Kugel auf"
+        ],
+        "richtig": 1
+      }
+    ]
+  }
+]

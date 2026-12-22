@@ -1,0 +1,152 @@
+[
+  {
+    "id": "fg-900701",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "quelle": "Brockhaus; Musikinstrumentenkunde",
+    "thema": "Rund um die Band",
+    "fragen": [
+      {
+        "frage": "Wie heißen die Metallstäbchen, die quer über das Griffbrett einer Gitarre laufen?",
+        "optionen": ["Bünde", "Stege", "Wirbel", "Sättel"],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie heißt die große Trommel im Schlagzeug, die man mit dem Fuß spielt?",
+        "optionen": ["Snare", "Bassdrum", "Hi-Hat", "Standtom"],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie nennt man das kleine Plättchen, mit dem man Gitarrensaiten anschlägt?",
+        "optionen": ["Kapodaster", "Bottleneck", "Plektrum", "Tremolo"],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-900702",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "quelle": "Roskilde Festival; Rock am Ring; Wacken Open Air",
+    "thema": "Musikfestivals",
+    "fragen": [
+      {
+        "frage": "In welchem Land findet das Roskilde Festival statt?",
+        "optionen": ["Schweden", "Norwegen", "Niederlande", "Dänemark"],
+        "richtig": 3
+      },
+      {
+        "frage": "An welcher Rennstrecke findet das Festival Rock am Ring statt?",
+        "optionen": ["Nürburgring", "Hockenheimring", "Sachsenring", "Lausitzring"],
+        "richtig": 0
+      },
+      {
+        "frage": "In welchem Bundesland liegt Wacken, der Ort des großen Metal-Festivals?",
+        "optionen": [
+          "Niedersachsen",
+          "Schleswig-Holstein",
+          "Mecklenburg-Vorpommern",
+          "Brandenburg"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-900703",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "quelle": "Sony; Philips; Spotify",
+    "thema": "Vom Walkman zum Streaming",
+    "fragen": [
+      {
+        "frage": "Aus welchem Land stammt der Streamingdienst Spotify?",
+        "optionen": ["Norwegen", "Finnland", "Schweden", "USA"],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche Firma brachte 1979 den ersten Walkman auf den Markt?",
+        "optionen": ["Panasonic", "Philips", "Grundig", "Sony"],
+        "richtig": 3
+      },
+      {
+        "frage": "Mit welcher Firma zusammen entwickelte Sony die Audio-CD?",
+        "optionen": ["Philips", "Toshiba", "Siemens", "Telefunken"],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-900704",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Künstlernamen",
+    "fragen": [
+      {
+        "frage": "Welche Sängerin heißt mit bürgerlichem Namen Gabriele Susanne Kerner?",
+        "optionen": ["Nicole", "Nena", "Juliane Werding", "Andrea Berg"],
+        "richtig": 1
+      },
+      {
+        "frage": "Unter welchem Namen wurde Reginald Dwight weltberühmt?",
+        "optionen": ["Rod Stewart", "Cliff Richard", "Elton John", "Billy Idol"],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie heißt Paul David Hewson als Musiker?",
+        "optionen": ["Sting", "Slash", "The Edge", "Bono"],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-900705",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Eurovision Song Contest (eurovision.tv)",
+    "thema": "Musik aus Österreich",
+    "fragen": [
+      {
+        "frage": "Wer sang „Griechischer Wein“?",
+        "optionen": ["Udo Jürgens", "Peter Alexander", "Roy Black", "Reinhard Mey"],
+        "richtig": 0
+      },
+      {
+        "frage": "Wer sang „I Am from Austria“?",
+        "optionen": ["Wolfgang Ambros", "Rainhard Fendrich", "Georg Danzer", "Falco"],
+        "richtig": 1
+      },
+      {
+        "frage": "Wer gewann 2014 für Österreich den Eurovision Song Contest?",
+        "optionen": ["Cesár Sampson", "Nathan Trent", "Conchita Wurst", "Zoë"],
+        "richtig": 2
+      }
+    ]
+  }
+]

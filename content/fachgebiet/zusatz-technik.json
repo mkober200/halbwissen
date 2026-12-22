@@ -1,0 +1,167 @@
+[
+  {
+    "id": "fg-901001",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "quelle": "Google (Android); Samsung; EMVCo",
+    "thema": "Smartphones",
+    "fragen": [
+      {
+        "frage": "Welche Firma stellt die Smartphones der Reihe „Galaxy“ her?",
+        "optionen": ["Samsung", "Huawei", "Sony", "Xiaomi"],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie heißt das Betriebssystem von Google, das auf den meisten Smartphones der Welt läuft?",
+        "optionen": ["iOS", "Android", "Symbian", "HarmonyOS"],
+        "richtig": 1
+      },
+      {
+        "frage": "Welche Funktechnik nutzt das Handy, wenn man an der Kasse kontaktlos damit bezahlt?",
+        "optionen": ["Bluetooth", "WLAN", "NFC", "LTE"],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-901002",
+    "spiel": "fachgebiet",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "quelle": "Duden; Oxford English Dictionary",
+    "thema": "Internet-Kultur",
+    "fragen": [
+      {
+        "frage": "Wofür steht die Abkürzung „LOL“ in Chats?",
+        "optionen": [
+          "Lord of laughter",
+          "Look online later",
+          "Leave our lobby",
+          "Laughing out loud"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie nennt man jemanden, der in Foren und Kommentaren absichtlich provoziert, um Streit auszulösen?",
+        "optionen": ["Troll", "Bot", "Lurker", "Noob"],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie nennt man ein lustiges Bild oder Video, das im Netz tausendfach abgewandelt und geteilt wird?",
+        "optionen": ["Hashtag", "Meme", "Thread", "Story"],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-901003",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "quelle": "Verbraucherzentrale; EU-Energielabel (Verordnung (EU) 2017/1369)",
+    "thema": "Technik in der Küche",
+    "fragen": [
+      {
+        "frage": "Wie heißt die sparsamste Klasse auf dem neuen EU-Energielabel für Kühlschränke?",
+        "optionen": ["A+++", "A++", "A", "A+"],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie erhitzt ein Induktionskochfeld den Topf?",
+        "optionen": [
+          "Mit Infrarotlampen unter dem Glas",
+          "Mit heißem Dampf im Kochfeld",
+          "Mit einer Heizspirale unter dem Glas",
+          "Mit einem wechselnden Magnetfeld"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Was transportiert im Kühlschrank die Wärme aus dem Innenraum nach draußen?",
+        "optionen": [
+          "Ein Kältemittel in Rohren",
+          "Ein Ventilator mit Eis",
+          "Ein Wassertank mit Salz",
+          "Ein kalter Metallblock"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-901004",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "quelle": "NASA; ESA; SpaceX",
+    "thema": "Raumfahrt heute",
+    "fragen": [
+      {
+        "frage": "Wie heißt das Raumfahrtunternehmen von Elon Musk?",
+        "optionen": ["Blue Origin", "SpaceX", "Rocket Lab", "Virgin Galactic"],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißt das NASA-Programm, mit dem wieder Menschen auf dem Mond landen sollen?",
+        "optionen": ["Gemini", "Mercury", "Artemis", "Apollo"],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie heißt die große europäische Trägerrakete, die 2024 zum ersten Mal vom Weltraumbahnhof Kourou startete?",
+        "optionen": ["Vega", "Sojus", "Falcon 9", "Ariane 6"],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-901005",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:technik"],
+    "version": 1,
+    "quelle": "OpenAI; Google DeepMind; Alan Turing (1950)",
+    "thema": "Künstliche Intelligenz",
+    "fragen": [
+      {
+        "frage": "Wofür steht „GPT“ im Namen ChatGPT?",
+        "optionen": [
+          "Generative Pre-trained Transformer",
+          "General Purpose Technology",
+          "Global Processing Tool",
+          "Guided Prediction Training"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie heißt der Test, bei dem ein Mensch per Text herausfinden soll, ob er mit einem Menschen oder einer Maschine schreibt?",
+        "optionen": ["Lovelace-Test", "Turing-Test", "Asimov-Test", "Neumann-Test"],
+        "richtig": 1
+      },
+      {
+        "frage": "Welches Programm von DeepMind besiegte 2016 den Go-Spitzenspieler Lee Sedol?",
+        "optionen": ["Deep Blue", "Watson", "AlphaGo", "Stockfish"],
+        "richtig": 2
+      }
+    ]
+  }
+]

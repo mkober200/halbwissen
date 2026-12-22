@@ -128,11 +128,11 @@
     "sprache": "de",
     "tags": ["paket:essen"],
     "version": 1,
-    "quelle": "Duden; Wolfgang Pfeifer: Etymologisches Wörterbuch des Deutschen",
+    "quelle": "wissen.de, Wahrig Herkunftswörterbuch; Berliner Zeitung",
     "behauptung": "Was anderswo Frikadelle heißt, nennt man in Berlin Bulette.",
     "dass": "man in Berlin Bulette nennt, was anderswo Frikadelle heißt",
     "wahr": true,
-    "erklaerung": "Das Wort kommt vom französischen „boulette“ für Kügelchen, mitgebracht von den Hugenotten."
+    "erklaerung": "Das Wort kommt vom französischen „boulette“ für Kügelchen. Französisch war in Berlin lange stark vertreten, durch Hugenotten, Adel und Besatzer."
   },
   {
     "id": "wou-900310",

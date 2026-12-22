@@ -12,7 +12,7 @@
     "behauptung": "Ein Torwart darf einen Ball, den ihm ein Mitspieler absichtlich mit dem Fuß zuspielt, nicht in die Hand nehmen.",
     "dass": "ein Torwart einen Ball, den ihm ein Mitspieler absichtlich mit dem Fuß zuspielt, nicht in die Hand nehmen darf",
     "wahr": true,
-    "erklaerung": "Die Rückpassregel gibt es seit 1992. Sonst gibt es einen indirekten Freistoß im Strafraum."
+    "erklaerung": "Die Rückpassregel gibt es seit 1992. Nimmt er den Ball trotzdem in die Hand, gibt es einen indirekten Freistoß im Strafraum."
   },
   {
     "id": "wou-900102",
@@ -222,7 +222,7 @@
     "behauptung": "Bei den Olympischen Spielen 2024 in Paris fand das Surfen auf Tahiti statt.",
     "dass": "bei den Olympischen Spielen 2024 in Paris das Surfen auf Tahiti stattfand",
     "wahr": true,
-    "erklaerung": "Die Wellen von Teahupo’o liegen rund 15.000 Kilometer von Paris entfernt, Tahiti gehört zu Französisch-Polynesien."
+    "erklaerung": "Die Wellen von Teahupo’o liegen fast 16.000 Kilometer von Paris entfernt, Tahiti gehört zu Französisch-Polynesien."
   },
   {
     "id": "wou-900116",

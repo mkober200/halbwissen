@@ -1,0 +1,222 @@
+[
+  {
+    "id": "hah-900901",
+    "spiel": "handAufsHerz",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Hast du schon mal einen unnützen Fakt erzählt, nur um eine peinliche Gesprächspause zu füllen?"
+  },
+  {
+    "id": "hah-900902",
+    "spiel": "handAufsHerz",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Hast du schon mal am Tisch etwas gegoogelt, nur um zu beweisen, dass du recht hast?"
+  },
+  {
+    "id": "hah-900903",
+    "spiel": "handAufsHerz",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Hast du schon mal einen Fakt weitererzählt, der sich später als falsch herausgestellt hat?"
+  },
+  {
+    "id": "hah-900904",
+    "spiel": "handAufsHerz",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Hast du schon mal nachts einen Wikipedia-Artikel gelesen, der überhaupt nichts mit deinem Leben zu tun hatte?"
+  },
+  {
+    "id": "hah-900905",
+    "spiel": "handAufsHerz",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Kannst du die acht Planeten unseres Sonnensystems in der richtigen Reihenfolge aufzählen?"
+  },
+  {
+    "id": "hah-900906",
+    "spiel": "handAufsHerz",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Kannst du das Alphabet fehlerfrei rückwärts aufsagen?"
+  },
+  {
+    "id": "hah-900907",
+    "spiel": "handAufsHerz",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Hast du schon mal eine Doku angefangen und bis tief in die Nacht weitergeschaut?"
+  },
+  {
+    "id": "hah-900908",
+    "spiel": "handAufsHerz",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Hast du schon mal wissend genickt, als jemand ein Fremdwort benutzt hat, das du nicht kanntest?"
+  },
+  {
+    "id": "hah-900909",
+    "spiel": "handAufsHerz",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Kennst du die Kreiszahl Pi auf mehr als fünf Stellen nach dem Komma?"
+  },
+  {
+    "id": "hah-900910",
+    "spiel": "handAufsHerz",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Hast du schon mal in einem Lexikon oder Atlas geblättert, einfach nur zum Spaß?"
+  },
+  {
+    "id": "hah-900911",
+    "spiel": "handAufsHerz",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Hast du schon mal geglaubt, dass man im Schlaf Spinnen verschluckt?"
+  },
+  {
+    "id": "hah-900912",
+    "spiel": "handAufsHerz",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Weißt du, an welchem Wochentag du geboren wurdest?"
+  },
+  {
+    "id": "hah-900913",
+    "spiel": "handAufsHerz",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Hattest du schon mal einen Abreißkalender mit Sprüchen oder Fakten?"
+  },
+  {
+    "id": "hah-900914",
+    "spiel": "handAufsHerz",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Hast du schon mal bei einer Führung eine Frage gestellt, die niemand beantworten konnte?"
+  },
+  {
+    "id": "hah-900915",
+    "spiel": "handAufsHerz",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Kannst du alle 16 Bundesländer mit ihren Landeshauptstädten aufzählen?"
+  },
+  {
+    "id": "hah-900916",
+    "spiel": "handAufsHerz",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Hast du schon mal einen Streit aufgegeben, obwohl du wusstest, dass du recht hattest?"
+  },
+  {
+    "id": "hah-900917",
+    "spiel": "handAufsHerz",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Hast du schon mal einen Fun Fact in einem Referat oder Vortrag untergebracht?"
+  },
+  {
+    "id": "hah-900918",
+    "spiel": "handAufsHerz",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Hast du schon mal einen Zauberwürfel ganz gelöst, ohne Anleitung?"
+  },
+  {
+    "id": "hah-900919",
+    "spiel": "handAufsHerz",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Hast du schon mal ein Wort im Wörterbuch nachgeschlagen, nur weil es so seltsam klang?"
+  },
+  {
+    "id": "hah-900920",
+    "spiel": "handAufsHerz",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:unnuetz"],
+    "version": 1,
+    "frage": "Hast du schon mal ein Buch mit Rekorden oder Kuriositäten von vorn bis hinten gelesen?"
+  }
+]

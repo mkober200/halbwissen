@@ -43,6 +43,6 @@ describe('Zusatzpakete', () => {
   });
 
   it('kennt fünf Pakete', () => {
-    expect(ZUSATZPAKETE).toHaveLength(5);
+    expect(ZUSATZPAKETE).toHaveLength(11);
   });
 });

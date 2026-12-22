@@ -1,0 +1,128 @@
+[
+  {
+    "id": "fg-901101",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:liebe"],
+    "version": 1,
+    "quelle": "Filmdatenbanken (Lexikon des internationalen Films)",
+    "thema": "Liebesfilme",
+    "fragen": [
+      {
+        "frage": "Wie heißt „Baby“ aus „Dirty Dancing“ mit richtigem Vornamen?",
+        "optionen": ["Frances", "Penny", "Lisa", "Marjorie"],
+        "richtig": 0
+      },
+      {
+        "frage": "Was verkauft Hugh Grant als William in „Notting Hill“ in seinem Laden?",
+        "optionen": ["Schallplatten", "Reisebücher", "Antiquitäten", "Blumen"],
+        "richtig": 1
+      },
+      {
+        "frage": "Auf welchem Gebäude treffen sich die Hauptfiguren am Ende von „Schlaflos in Seattle“?",
+        "optionen": [
+          "Space Needle",
+          "Chrysler Building",
+          "Empire State Building",
+          "Golden Gate Bridge"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-901102",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:liebe"],
+    "version": 1,
+    "quelle": "Offizielle Diskografien / Billboard",
+    "thema": "Liebeslieder",
+    "fragen": [
+      {
+        "frage": "Wer sang 1984 „I Just Called to Say I Love You“?",
+        "optionen": ["Lionel Richie", "Phil Collins", "Billy Ocean", "Stevie Wonder"],
+        "richtig": 3
+      },
+      {
+        "frage": "Welche Band veröffentlichte 1962 „Love Me Do“ als ihre erste Single?",
+        "optionen": ["The Beatles", "The Kinks", "The Hollies", "The Animals"],
+        "richtig": 0
+      },
+      {
+        "frage": "Welche Band sang 2002 „Ein Kompliment“?",
+        "optionen": ["Die Prinzen", "Sportfreunde Stiller", "Wir sind Helden", "Juli"],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-901103",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:liebe"],
+    "version": 1,
+    "quelle": "Reclams Romanführer / Kindlers Literatur Lexikon",
+    "thema": "Liebe in der Weltliteratur",
+    "fragen": [
+      {
+        "frage": "Wer schrieb das Drama „Kabale und Liebe“?",
+        "optionen": ["Lessing", "Goethe", "Schiller", "Kleist"],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie heißt der deutlich ältere Ehemann von Effi Briest in Fontanes Roman?",
+        "optionen": ["Crampas", "Gieshübler", "Wüllersdorf", "Innstetten"],
+        "richtig": 3
+      },
+      {
+        "frage": "Wer schrieb den Roman „Die Liebe in den Zeiten der Cholera“?",
+        "optionen": [
+          "Gabriel García Márquez",
+          "Isabel Allende",
+          "Mario Vargas Llosa",
+          "Jorge Luis Borges"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-901104",
+    "spiel": "fachgebiet",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:liebe"],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica / Japan National Tourism Organization",
+    "thema": "Liebe in Mythen und Bräuchen",
+    "fragen": [
+      {
+        "frage": "Wie heißt die römische Göttin der Liebe?",
+        "optionen": ["Juno", "Venus", "Minerva", "Diana"],
+        "richtig": 1
+      },
+      {
+        "frage": "Welcher griechische Gott trifft Menschen mit Liebespfeilen?",
+        "optionen": ["Hermes", "Apollon", "Eros", "Hephaistos"],
+        "richtig": 2
+      },
+      {
+        "frage": "In welchem Land schenken am Valentinstag vor allem Frauen den Männern Schokolade, die sich einen Monat später revanchieren?",
+        "optionen": ["China", "Indien", "Thailand", "Japan"],
+        "richtig": 3
+      }
+    ]
+  }
+]

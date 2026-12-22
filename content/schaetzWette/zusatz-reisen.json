@@ -12,7 +12,7 @@
     "frage": "Wie viele Meter lang ist die Karlsbrücke in Prag?",
     "antwort": 516,
     "einheit": "Meter",
-    "zusatzfakt": "Auf ihren Brüstungen stehen 30 Statuen, heute fast alle als Kopien."
+    "zusatzfakt": "Auf ihren Brüstungen stehen 30 Statuen, viele davon heute als Kopien."
   },
   {
     "id": "sw-900402",
@@ -116,10 +116,10 @@
     "tags": ["paket:reisen"],
     "version": 1,
     "quelle": "ICAO-Normatmosphäre (ISO 2533)",
-    "frage": "Wie viele Grad unter null hat die Luft laut Normatmosphäre in 11 Kilometern Höhe, wo Langstreckenflüge unterwegs sind?",
-    "antwort": 56,
+    "frage": "Wie viele Grad unter null hat die Luft laut Normatmosphäre in 11 Kilometern Höhe ungefähr, wo Langstreckenflüge unterwegs sind?",
+    "antwort": 57,
     "einheit": "Grad unter null",
-    "zusatzfakt": "Am Boden rechnet die Normatmosphäre mit 15 Grad plus."
+    "zusatzfakt": "Genau sind es 56,5 Grad unter null. Am Boden rechnet die Normatmosphäre mit 15 Grad plus."
   },
   {
     "id": "sw-900409",
@@ -145,11 +145,12 @@
     "sprache": "de",
     "tags": ["paket:reisen"],
     "version": 1,
-    "quelle": "Usedom Tourismus",
-    "frage": "Wie viele Meter weit ragt die Seebrücke in Heringsdorf auf Usedom, die längste Seebrücke Deutschlands, ins Meer?",
-    "antwort": 508,
+    "quelle": "Ostseebad Prerow",
+    "frage": "Wie viele Meter weit ragt die 2024 eröffnete Seebrücke in Prerow, die längste Seebrücke Deutschlands, ins Meer?",
+    "antwort": 720,
     "einheit": "Meter",
-    "zusatzfakt": "Am Ende legen im Sommer Ausflugsschiffe an."
+    "zusatzfakt": "An ihrem Ende liegt ein Inselhafen.",
+    "stand": 2024
   },
   {
     "id": "sw-900411",
@@ -254,7 +255,7 @@
     "tags": ["paket:reisen"],
     "version": 1,
     "quelle": "Singapore Airlines",
-    "stand": 2025,
+    "stand": 2026,
     "frage": "Wie viele Kilometer misst der längste Nonstop-Linienflug der Welt, von Singapur nach New York?",
     "antwort": 15300,
     "einheit": "Kilometer",
@@ -273,7 +274,7 @@
     "frage": "Wie viele Meter hoch ist der Zuckerhut in Rio de Janeiro?",
     "antwort": 396,
     "einheit": "Meter",
-    "zusatzfakt": "Die Seilbahn hinauf fährt schon seit 1912."
+    "zusatzfakt": "Die erste Seilbahnstrecke dort wurde schon 1912 eröffnet."
   },
   {
     "id": "sw-900419",
@@ -314,9 +315,9 @@
     "sprache": "de",
     "tags": ["paket:reisen"],
     "version": 1,
-    "quelle": "Bayern Tourismus",
+    "quelle": "Deutsche Alpenstraße",
     "frage": "Wie viele Kilometer lang ist die Deutsche Alpenstraße vom Bodensee bis zum Königssee ungefähr?",
-    "antwort": 450,
+    "antwort": 484,
     "einheit": "Kilometer",
     "zusatzfakt": "Sie gilt als älteste Ferienstraße Deutschlands."
   },

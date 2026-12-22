@@ -1,0 +1,157 @@
+[
+  {
+    "id": "fg-900601",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "quelle": "Thomas Harris; Disney; J. K. Rowling",
+    "thema": "Filmbösewichte",
+    "fragen": [
+      {
+        "frage": "Welcher Bösewicht aus „Das Schweigen der Lämmer“ ist Psychiater?",
+        "optionen": ["Hannibal Lecter", "Norman Bates", "Jack Torrance", "Hans Gruber"],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie heißt Harry Potters Gegenspieler, dessen Namen die meisten Zauberer nicht auszusprechen wagen?",
+        "optionen": ["Grindelwald", "Voldemort", "Draco Malfoy", "Severus Snape"],
+        "richtig": 1
+      },
+      {
+        "frage": "Welche Bösewichtin will in „101 Dalmatiner“ einen Mantel aus Welpenfell?",
+        "optionen": ["Ursula", "Malefiz", "Cruella de Vil", "Madame Medusa"],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-900602",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "quelle": "Netflix",
+    "thema": "Streaming-Serien",
+    "fragen": [
+      {
+        "frage": "In welcher Serie überfällt eine Bande in roten Overalls und Dalí-Masken die spanische Banknotendruckerei?",
+        "optionen": ["Narcos", "Élite", "Dark", "Haus des Geldes"],
+        "richtig": 3
+      },
+      {
+        "frage": "Um welche Königin dreht sich die Serie „The Crown“?",
+        "optionen": ["Elisabeth II.", "Victoria", "Anne", "Margaret"],
+        "richtig": 0
+      },
+      {
+        "frage": "In welcher Serie ist die Schachspielerin Beth Harmon die Hauptfigur?",
+        "optionen": ["Bridgerton", "Das Damengambit", "Wednesday", "Unorthodox"],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-900603",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "quelle": "Paramount; Fox Searchlight; Universal Pictures",
+    "thema": "Drehorte",
+    "fragen": [
+      {
+        "frage": "In welchem Land liegt die Felsenstadt Petra, in der „Indiana Jones und der letzte Kreuzzug“ endet?",
+        "optionen": ["Ägypten", "Marokko", "Jordanien", "Tunesien"],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche sächsische Stadt war der wichtigste Drehort von „Grand Budapest Hotel“?",
+        "optionen": ["Bautzen", "Meißen", "Freiberg", "Görlitz"],
+        "richtig": 3
+      },
+      {
+        "frage": "Auf welcher Insel entstanden die meisten Außenaufnahmen für „Jurassic Park“?",
+        "optionen": ["Kauai", "Mallorca", "Madagaskar", "Tahiti"],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-900604",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "quelle": "filmportal.de",
+    "thema": "Deutsche Kinokomödien",
+    "fragen": [
+      {
+        "frage": "Welche Schulkomödie mit Elyas M’Barek bekam zwei Fortsetzungen?",
+        "optionen": ["Türkisch für Anfänger", "Fack ju Göhte", "Die Welle", "Klassentreffen"],
+        "richtig": 1
+      },
+      {
+        "frage": "Wer spielte in „Keinohrhasen“ die Hauptrolle und führte auch Regie?",
+        "optionen": [
+          "Matthias Schweighöfer",
+          "Moritz Bleibtreu",
+          "Til Schweiger",
+          "Michael Bully Herbig"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche Komödie von Helmut Dietl erzählt von gefälschten Hitler-Tagebüchern?",
+        "optionen": ["Kir Royal", "Rossini", "Late Show", "Schtonk!"],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-900605",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:film"],
+    "version": 1,
+    "quelle": "L. Frank Baum, The Wonderful Wizard of Oz; Steve Lee, Hollywood Lost and Found; Warner Bros., The Matrix (1999)",
+    "thema": "Kurioses vom Set",
+    "fragen": [
+      {
+        "frage": "Dorothys Zauberschuhe wurden für den Farbfilm „Der Zauberer von Oz“ umgefärbt. Welche Farbe haben sie im Buch?",
+        "optionen": ["Silbern", "Golden", "Smaragdgrün", "Weiß"],
+        "richtig": 0
+      },
+      {
+        "frage": "Was ist der „Wilhelmsschrei“?",
+        "optionen": [
+          "Ein Regie-Kommando für den letzten Drehtag",
+          "Ein Archiv-Schrei, der in Hunderten Filmen vorkommt",
+          "Der Jubel des Publikums bei einer Weltpremiere",
+          "Ein Stunt, bei dem man rückwärts ins Wasser fällt"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißt der Effekt aus „Matrix“, bei dem die Kamera um den in der Luft erstarrten Neo zu kreisen scheint?",
+        "optionen": ["Slow Burn", "Frozen Frame", "Bullet Time", "Matrix Spin"],
+        "richtig": 2
+      }
+    ]
+  }
+]

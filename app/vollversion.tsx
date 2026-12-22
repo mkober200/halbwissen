@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import { ZUSATZPAKETE } from '@/entitlements';
 import { kaufDienst, nimmProbeKaufZurueck, type KaufErgebnis, useVollversion } from '@/kauf';
 import { Bildschirm } from '@/ui/Bildschirm';
 import { Karte } from '@/ui/Karte';
@@ -10,12 +11,18 @@ import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { abstand } from '@/ui/tokens';
 
+/** „Nach Mitternacht“ gibt es nur mit 18+, darum steht es am Ende der Liste. */
+const PAKETE_SICHTBAR = [...ZUSATZPAKETE].sort(
+  (a, b) => Number(a === 'mitternacht') - Number(b === 'mitternacht'),
+);
+
 type Meldung =
   Exclude<KaufErgebnis, 'gekauft' | 'abgebrochen'> | 'wiederhergestellt' | 'nichtsGefunden';
 
 /**
  * Vollversion kaufen (DECISIONS.md „Werbung und Vollversion zum Start“): ein einmaliger Kauf,
- * der die Werbung nach der Partie wegnimmt. Alle Spiele sind auch ohne Kauf dabei. Chips kann
+ * der die Werbung nach der Partie wegnimmt und die Zusatzpakete freischaltet
+ * (DECISIONS.md „Zusatzpakete der Vollversion“). Alle Spiele sind auch ohne Kauf dabei. Chips kann
  * man nie kaufen.
  */
 export default function Vollversion() {
@@ -83,8 +90,17 @@ export default function Vollversion() {
         </Schrift>
         <View style={styles.liste}>
           <Schrift>{t('vollversion.vorteilWerbung')}</Schrift>
+          <Schrift>{t('vollversion.vorteilPakete', { anzahl: ZUSATZPAKETE.length })}</Schrift>
           <Schrift>{t('vollversion.vorteilEinmal')}</Schrift>
           <Schrift gedaempft>{t('vollversion.vorteilSpiele')}</Schrift>
+        </View>
+        <View style={styles.liste} testID="vollversion-pakete">
+          <Schrift art="etikett" accessibilityRole="header">
+            {t('vollversion.paketeTitel')}
+          </Schrift>
+          <Schrift art="klein">
+            {PAKETE_SICHTBAR.map((paket) => t(`vollversion.pakete.${paket}`)).join(' · ')}
+          </Schrift>
         </View>
       </Karte>
 

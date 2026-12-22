@@ -5,6 +5,7 @@
 import { create } from 'zustand';
 
 import { ladeGebuendeltePools } from '../content/gebuendelt';
+import { useEinstellungsStore } from '../einstellungen/store';
 import { FluechtigerGesehenSpeicher, type GesehenSpeicher } from '../content/gesehen';
 import { type Gesehen, inhaltsQuelle, type Pools } from '../content/ziehen';
 import type { Schwierigkeit } from '../engine/minispiel';
@@ -72,7 +73,10 @@ let dienste: Dienste = {
   spielstand: () => Promise.resolve(new FluechtigerSpielstandSpeicher()),
   gespielt: () => Promise.resolve(new FluechtigerGespieltSpeicher()),
   appStand: () => null,
-  pools: ladeGebuendeltePools,
+  // Mit Vollversion mischen sich die Zusatzpakete unter die Fragen (DECISIONS „Zusatzpakete der Vollversion“).
+  // In der Lobby zieht der Host, also zählt seine Vollversion.
+  pools: () =>
+    ladeGebuendeltePools({ vollversion: useEinstellungsStore.getState().werte.vollversion }),
   schwierigkeit: () => 2,
   jetzt: () => Date.now(),
   seed: () => Math.floor(Math.random() * 2 ** 31),

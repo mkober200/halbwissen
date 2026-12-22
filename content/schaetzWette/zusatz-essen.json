@@ -23,11 +23,11 @@
     "sprache": "de",
     "tags": ["paket:essen"],
     "version": 1,
-    "quelle": "Encyclopaedia Britannica; Bundeszentrum für Ernährung",
-    "frage": "Wie viele Gramm wiegt ein Straußenei ungefähr?",
-    "antwort": 1500,
+    "quelle": "EU-Vermarktungsnormen für Eier",
+    "frage": "Wie viele Gramm muss ein Hühnerei der Größe M mindestens wiegen?",
+    "antwort": 53,
     "einheit": "Gramm",
-    "zusatzfakt": "Ein Rührei daraus reicht für eine ganze Runde, denn es entspricht etwa 24 Hühnereiern."
+    "zusatzfakt": "Ab 63 Gramm ist es Größe L."
   },
   {
     "id": "sw-900303",
@@ -87,7 +87,7 @@
     "frage": "Wie viele Milligramm Koffein stecken ungefähr in einer Tasse Filterkaffee mit 200 Millilitern?",
     "antwort": 90,
     "einheit": "Milligramm",
-    "zusatzfakt": "Ein einfacher Espresso hat mit rund 80 Milligramm fast genauso viel."
+    "zusatzfakt": "60 Milliliter Espresso, also etwa ein doppelter, kommen mit rund 80 Milligramm fast auf dasselbe."
   },
   {
     "id": "sw-900307",
@@ -203,12 +203,12 @@
     "sprache": "de",
     "tags": ["paket:essen"],
     "version": 1,
-    "quelle": "Deutscher Teeverband",
-    "stand": 2023,
-    "frage": "Wie viele Liter Tee trinkt ein Mensch in Ostfriesland im Schnitt pro Jahr?",
+    "quelle": "Deutscher Tee & Kräutertee Verband, Tee-Report 2025",
+    "stand": 2024,
+    "frage": "Wie viele Liter Schwarz- und Grüntee trinkt ein Mensch in Ostfriesland im Schnitt pro Jahr?",
     "antwort": 300,
     "einheit": "Liter",
-    "zusatzfakt": "Damit liegen die Ostfriesen weit vor dem deutschen Schnitt von rund 28 Litern."
+    "zusatzfakt": "Im deutschen Schnitt sind es nur rund 27 Liter."
   },
   {
     "id": "sw-900315",
@@ -294,7 +294,7 @@
     "sprache": "de",
     "tags": ["paket:essen"],
     "version": 1,
-    "quelle": "Larousse Gastronomique",
+    "quelle": "Snopes: Do the Folds in a Chef's Hat Represent All the Ways To Prepare Eggs?; Culinary Institute of America",
     "frage": "Wie viele Falten soll die hohe Kochmütze der Überlieferung nach haben?",
     "antwort": 100,
     "einheit": "Falten",
@@ -354,7 +354,7 @@
     "sprache": "de",
     "tags": ["paket:essen"],
     "version": 1,
-    "quelle": "Angaben der Hersteller; Lebensmittelinformationsverordnung (Abtropfgewicht)",
+    "quelle": "Angaben der Hersteller (Abtropfgewicht auf der Packung)",
     "frage": "Wie viele Gramm Käse stecken ohne die Lake in einer üblichen Packung Mozzarella?",
     "antwort": 125,
     "einheit": "Gramm",
@@ -370,9 +370,9 @@
     "tags": ["paket:essen"],
     "version": 1,
     "quelle": "Unione Italiana Food; Angaben der Hersteller",
-    "frage": "Wie viele Zentimeter ist eine ungekochte Spaghetti aus dem Supermarkt ungefähr lang?",
+    "frage": "Wie viele Zentimeter sind ungekochte Spaghetti aus dem Supermarkt ungefähr lang?",
     "antwort": 25,
     "einheit": "Zentimeter",
-    "zusatzfakt": "Früher waren Spaghetti oft doppelt so lang und wurden zusammengerollt verkauft."
+    "zusatzfakt": "Früher waren Spaghetti deutlich länger."
   }
 ]

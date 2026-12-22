@@ -99,10 +99,10 @@
     "tags": ["paket:sport"],
     "version": 1,
     "quelle": "FIFA",
-    "frage": "Wie viele Tore schoss Miroslav Klose bei Fußball-Weltmeisterschaften, so viele wie niemand sonst?",
+    "frage": "Wie viele Tore schoss Miroslav Klose insgesamt bei Fußball-Weltmeisterschaften?",
     "antwort": 16,
     "einheit": "Tore",
-    "zusatzfakt": "Er traf bei vier Turnieren, von 2002 bis 2014."
+    "zusatzfakt": "Er hielt den WM-Torrekord von 2014 bis 2026, dann überholten ihn Lionel Messi und Kylian Mbappé."
   },
   {
     "id": "sw-900108",
@@ -159,10 +159,11 @@
     "tags": ["paket:sport"],
     "version": 1,
     "quelle": "DFL",
-    "frage": "Wie viele Kilogramm wiegt die Meisterschale der Bundesliga?",
+    "frage": "Wie viele Kilogramm wiegt die Meisterschale der Bundesliga ungefähr?",
     "antwort": 11,
     "einheit": "Kilogramm",
-    "zusatzfakt": "Sie hat 59 Zentimeter Durchmesser, die Namen aller Meister sind darauf eingraviert."
+    "zusatzfakt": "2026 bekam sie einen neuen äußeren Ring, damit Platz für weitere Meisternamen ist.",
+    "stand": 2026
   },
   {
     "id": "sw-900112",
@@ -299,7 +300,7 @@
     "frage": "Wie viele WM-Punkte bekommt ein Formel-1-Fahrer für einen Sieg im Großen Preis?",
     "antwort": 25,
     "einheit": "Punkte",
-    "zusatzfakt": "Bis 2009 gab es für einen Sieg nur 10 Punkte."
+    "zusatzfakt": "Von 1991 bis 2009 gab es für einen Sieg nur 10 Punkte."
   },
   {
     "id": "sw-900121",
@@ -326,10 +327,10 @@
     "tags": ["paket:sport"],
     "version": 1,
     "quelle": "Internationales Olympisches Komitee",
-    "frage": "Wie viele Sportlerinnen und Sportler traten bei den Olympischen Sommerspielen 2024 in Paris an, ohne Paralympics?",
+    "frage": "Wie viele Startplätze für Sportlerinnen und Sportler hatte das IOC für die Olympischen Sommerspiele 2024 in Paris vorgesehen, ohne Paralympics?",
     "antwort": 10500,
-    "einheit": "Athleten",
-    "zusatzfakt": "Zum ersten Mal waren genau gleich viele Frauen und Männer gemeldet."
+    "einheit": "Startplätze",
+    "zusatzfakt": "Zum ersten Mal gingen genau gleich viele Plätze an Frauen und Männer."
   },
   {
     "id": "sw-900123",

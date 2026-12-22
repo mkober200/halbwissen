@@ -103,6 +103,36 @@ import werVonUnsZusatzMitternacht from '../../content/werVonUns/zusatz-mitternac
 import werVonUnsZusatzNeunziger from '../../content/werVonUns/zusatz-neunziger.json';
 import werVonUnsZusatzReisen from '../../content/werVonUns/zusatz-reisen.json';
 import werVonUnsZusatzSport from '../../content/werVonUns/zusatz-sport.json';
+import fachgebietZusatzFilm from '../../content/fachgebiet/zusatz-film.json';
+import fachgebietZusatzLiebe from '../../content/fachgebiet/zusatz-liebe.json';
+import fachgebietZusatzMusik from '../../content/fachgebiet/zusatz-musik.json';
+import fachgebietZusatzTechnik from '../../content/fachgebiet/zusatz-technik.json';
+import fachgebietZusatzTiere from '../../content/fachgebiet/zusatz-tiere.json';
+import fachgebietZusatzUnnuetz from '../../content/fachgebiet/zusatz-unnuetz.json';
+import glaubstDuMirZusatzFilm from '../../content/glaubstDuMir/zusatz-film.json';
+import glaubstDuMirZusatzLiebe from '../../content/glaubstDuMir/zusatz-liebe.json';
+import glaubstDuMirZusatzMusik from '../../content/glaubstDuMir/zusatz-musik.json';
+import glaubstDuMirZusatzTechnik from '../../content/glaubstDuMir/zusatz-technik.json';
+import glaubstDuMirZusatzTiere from '../../content/glaubstDuMir/zusatz-tiere.json';
+import glaubstDuMirZusatzUnnuetz from '../../content/glaubstDuMir/zusatz-unnuetz.json';
+import handAufsHerzZusatzFilm from '../../content/handAufsHerz/zusatz-film.json';
+import handAufsHerzZusatzLiebe from '../../content/handAufsHerz/zusatz-liebe.json';
+import handAufsHerzZusatzMusik from '../../content/handAufsHerz/zusatz-musik.json';
+import handAufsHerzZusatzTechnik from '../../content/handAufsHerz/zusatz-technik.json';
+import handAufsHerzZusatzTiere from '../../content/handAufsHerz/zusatz-tiere.json';
+import handAufsHerzZusatzUnnuetz from '../../content/handAufsHerz/zusatz-unnuetz.json';
+import schaetzWetteZusatzFilm from '../../content/schaetzWette/zusatz-film.json';
+import schaetzWetteZusatzLiebe from '../../content/schaetzWette/zusatz-liebe.json';
+import schaetzWetteZusatzMusik from '../../content/schaetzWette/zusatz-musik.json';
+import schaetzWetteZusatzTechnik from '../../content/schaetzWette/zusatz-technik.json';
+import schaetzWetteZusatzTiere from '../../content/schaetzWette/zusatz-tiere.json';
+import schaetzWetteZusatzUnnuetz from '../../content/schaetzWette/zusatz-unnuetz.json';
+import werVonUnsZusatzFilm from '../../content/werVonUns/zusatz-film.json';
+import werVonUnsZusatzLiebe from '../../content/werVonUns/zusatz-liebe.json';
+import werVonUnsZusatzMusik from '../../content/werVonUns/zusatz-musik.json';
+import werVonUnsZusatzTechnik from '../../content/werVonUns/zusatz-technik.json';
+import werVonUnsZusatzTiere from '../../content/werVonUns/zusatz-tiere.json';
+import werVonUnsZusatzUnnuetz from '../../content/werVonUns/zusatz-unnuetz.json';
 import { eintragFreigeschaltet, type Freischaltung, OHNE_KAUF } from '../entitlements';
 import { type InhaltsSpiel, SPIEL_SCHEMAS } from './registry';
 import type { Pools } from './ziehen';
@@ -209,6 +239,36 @@ export const GEBUENDELTE_DATEIEN: Readonly<Record<string, unknown>> = {
   'werVonUns/zusatz-neunziger.json': werVonUnsZusatzNeunziger,
   'werVonUns/zusatz-reisen.json': werVonUnsZusatzReisen,
   'werVonUns/zusatz-sport.json': werVonUnsZusatzSport,
+  'fachgebiet/zusatz-film.json': fachgebietZusatzFilm,
+  'fachgebiet/zusatz-liebe.json': fachgebietZusatzLiebe,
+  'fachgebiet/zusatz-musik.json': fachgebietZusatzMusik,
+  'fachgebiet/zusatz-technik.json': fachgebietZusatzTechnik,
+  'fachgebiet/zusatz-tiere.json': fachgebietZusatzTiere,
+  'fachgebiet/zusatz-unnuetz.json': fachgebietZusatzUnnuetz,
+  'glaubstDuMir/zusatz-film.json': glaubstDuMirZusatzFilm,
+  'glaubstDuMir/zusatz-liebe.json': glaubstDuMirZusatzLiebe,
+  'glaubstDuMir/zusatz-musik.json': glaubstDuMirZusatzMusik,
+  'glaubstDuMir/zusatz-technik.json': glaubstDuMirZusatzTechnik,
+  'glaubstDuMir/zusatz-tiere.json': glaubstDuMirZusatzTiere,
+  'glaubstDuMir/zusatz-unnuetz.json': glaubstDuMirZusatzUnnuetz,
+  'handAufsHerz/zusatz-film.json': handAufsHerzZusatzFilm,
+  'handAufsHerz/zusatz-liebe.json': handAufsHerzZusatzLiebe,
+  'handAufsHerz/zusatz-musik.json': handAufsHerzZusatzMusik,
+  'handAufsHerz/zusatz-technik.json': handAufsHerzZusatzTechnik,
+  'handAufsHerz/zusatz-tiere.json': handAufsHerzZusatzTiere,
+  'handAufsHerz/zusatz-unnuetz.json': handAufsHerzZusatzUnnuetz,
+  'schaetzWette/zusatz-film.json': schaetzWetteZusatzFilm,
+  'schaetzWette/zusatz-liebe.json': schaetzWetteZusatzLiebe,
+  'schaetzWette/zusatz-musik.json': schaetzWetteZusatzMusik,
+  'schaetzWette/zusatz-technik.json': schaetzWetteZusatzTechnik,
+  'schaetzWette/zusatz-tiere.json': schaetzWetteZusatzTiere,
+  'schaetzWette/zusatz-unnuetz.json': schaetzWetteZusatzUnnuetz,
+  'werVonUns/zusatz-film.json': werVonUnsZusatzFilm,
+  'werVonUns/zusatz-liebe.json': werVonUnsZusatzLiebe,
+  'werVonUns/zusatz-musik.json': werVonUnsZusatzMusik,
+  'werVonUns/zusatz-technik.json': werVonUnsZusatzTechnik,
+  'werVonUns/zusatz-tiere.json': werVonUnsZusatzTiere,
+  'werVonUns/zusatz-unnuetz.json': werVonUnsZusatzUnnuetz,
 };
 
 /**

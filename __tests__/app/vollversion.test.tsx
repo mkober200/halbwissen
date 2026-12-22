@@ -43,7 +43,8 @@ describe('Vollversion (DECISIONS „Werbung und Vollversion zum Start“)', () =
     jest.spyOn(dienst, 'kaufe').mockResolvedValue('fehler');
     await render(<Vollversion />);
     await waitFor(() => expect(screen.getByText('Kaufen für 4,99 €')).toBeTruthy());
-    expect(screen.getByText('Keine Werbung mehr')).toBeTruthy();
+    expect(screen.getByText('Keine Werbung, mehr Fragen')).toBeTruthy();
+    expect(screen.getByText(/Liebe & Beziehung/)).toBeTruthy();
     await fireEvent.press(screen.getByTestId('vollversion-kaufen'));
     await waitFor(() => expect(screen.getByTestId('vollversion-meldung')).toBeTruthy());
     expect(screen.getByText(/Das hat nicht geklappt/)).toBeTruthy();

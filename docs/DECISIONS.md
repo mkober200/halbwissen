@@ -2760,7 +2760,7 @@ Format pro Eintrag:
 - **Betrifft:** SPEC 1 (Version 1 ohne Werbung und Käufe), SPEC 14 (keine Werbung), SPEC 22 (Bezahlmodell), CLAUDE.md (keine Zahlungs- und Werbe-SDKs), `src/entitlements`, Datenschutz, Nutzungsbedingungen, Store-Angaben (`docs/store/`)
 - **Entscheidung:**
   - Schon die erste Store-Version hat Werbung und einen Kauf. Alle Spiele bleiben kostenlos, mit allen Stufen, im Ein-Handy-Modus und in der Lobby.
-  - **Vollversion:** einmaliger Kauf (kein Abo), Produktkennung `vollversion` in App Store und Google Play, 4,99 €. Sie nimmt die Werbung weg. Ob später Zusatzpakete darin enthalten sind oder einzeln kosten, ist offen; Pakete werden erst nach Lars' Freigabe gebaut. Chips kann man nie kaufen.
+  - **Vollversion:** einmaliger Kauf (kein Abo), Produktkennung `vollversion` in App Store und Google Play, 4,99 €. Sie nimmt die Werbung weg. Seit 22.12. schaltet sie auch die Zusatzpakete frei (siehe „Zusatzpakete der Vollversion“). Chips kann man nie kaufen.
   - **Werbung:** ein Vollbild von Google AdMob nach der Siegerehrung, wenn man „Revanche“ oder „Zum Start“ tippt; nie während einer Partie. In der Lobby nur bei „Zum Start“, nicht wenn der Host die Revanche startet (sonst warten alle anderen), und nie auf dem großen Bildschirm. Die Werbung hängt am eigenen Handy: Ohne eigene Vollversion kommt sie, auch wenn der Host gekauft hat. Steht keine Werbung bereit (kein Netz, keine Einwilligung), geht es sofort weiter. Anzeigen-Einstufung höchstens „T“.
   - **Einwilligung:** Beim Start fragt Googles Einwilligungsfenster (UMP), wie es Google in der EU verlangt. Verlangt Google einen Weg zum Ändern, steht unter Einstellungen > Rechtliches „Werbung: Datenschutz-Auswahl“. Auf dem iPhone keine Tracking-Abfrage (ATT), nur Werbung ohne Profil.
   - **Kauf:** über `expo-iap` direkt mit den Stores, ohne eigenen Server und ohne RevenueCat. Die App gleicht beim Start mit dem Store ab und merkt sich das Ergebnis (Einstellung `vollversion`), damit es auch ohne Netz gilt. Ein ausstehender Kauf schaltet noch nichts frei. Bildschirm „Vollversion“ (Einstellungen > Vollversion) mit „Kaufen für …“ und „Käufe wiederherstellen“.
@@ -2789,3 +2789,13 @@ Format pro Eintrag:
     - 1. Chips auf den setzen, der am schnellsten ist. 2. Gemischte Buchstaben in der richtigen Reihenfolge antippen. Noch mal antippen nimmt einen wieder weg. 3. 3 Wörter hintereinander (am einen Handy ab 6 Spielern 2), je schwerer die Stufe, desto länger. Die Zeiten zählen zusammen.
     - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg.
 - **Begründung:** Wunsch von Lars (22.12.): Schwierigkeit und 18+ unabhängig wählbar, die Stufen sollen sich wirklich unterscheiden.
+
+## 2026-12-22 · Zusatzpakete der Vollversion
+
+- **Betrifft:** Inhalte, Vollversion (`/src/entitlements`), Ziehen der Fragen, Bildschirm „Vollversion“.
+- **Entscheidung:**
+  - Die Vollversion (4,99 €) schaltet neben „keine Werbung“ auch Zusatzpakete frei, ohne Aufpreis. Lars hat die Themen ausgewählt: Sport, 90er & 2000er, Essen & Trinken, Reisen & Urlaub, Nach Mitternacht (nur 18+), Film & Serien, Musik & Charts, Tiere & Natur, Unnützes Wissen, Technik & Internet, Liebe & Beziehung (darf peinlich sein, Pikantes nur in 18+). Gestrichen: Weihnachten & Silvester. Nicht gewählt: Typisch Deutschland, Arbeit & Büro. Das Insider-Paket (die Gruppe schreibt eigene Fragen) folgt getrennt.
+  - Rund 1.000 Einträge in Schätz & Wette, Glaubst du mir?, Fachgebiet, Wer von uns …? und Ganz ehrlich, Dateien `content/<spiel>/zusatz-<paket>.json`, Tag `paket:<kennung>`, IDs ab 900001 je Kürzel (100er-Block je Paket). Fakteninhalte vom Helfer `faktencheck` geprüft.
+  - Mit Vollversion mischen sich die Paket-Einträge unter die normalen Fragen (es gibt keine eigene Paket-Auswahl). Ohne Vollversion werden sie nie gezogen. In der Lobby zieht der Host, darum zählt seine Vollversion.
+  - Der Bildschirm „Vollversion“ nennt alle Pakete.
+- **Begründung:** Wunsch von Lars (22.12.): „Vollversion 4,99 mit zusätzlichen Paketen, die du für mich entwickelst“ und „die Vollversion soll auch weitere Pakete freischalten“.

@@ -12,7 +12,7 @@
     "behauptung": "Tomatensaft schmeckt im Flugzeug vielen Menschen besser als am Boden.",
     "dass": "Tomatensaft im Flugzeug vielen Menschen besser schmeckt als am Boden",
     "wahr": true,
-    "erklaerung": "Trockene Luft, niedriger Druck und Lärm dämpfen salzig und süß. Der herzhafte Geschmack der Tomate kommt dadurch stärker durch."
+    "erklaerung": "Niedriger Druck und trockene Luft dämpfen salzig und süß. Der herzhafte Geschmack der Tomate kommt dadurch stärker durch."
   },
   {
     "id": "wou-900402",
@@ -68,11 +68,11 @@
     "sprache": "de",
     "tags": ["paket:reisen"],
     "version": 1,
-    "quelle": "Federal Aviation Administration / Airline-Vorschriften",
+    "quelle": "Fox News: Why pilots and co-pilots don't eat the same meals",
     "behauptung": "Bei vielen Fluggesellschaften essen Pilot und Copilot unterschiedliche Gerichte.",
     "dass": "bei vielen Fluggesellschaften Pilot und Copilot unterschiedliche Gerichte essen",
     "wahr": true,
-    "erklaerung": "So kann eine verdorbene Mahlzeit nie beide gleichzeitig außer Gefecht setzen."
+    "erklaerung": "So setzt eine verdorbene Mahlzeit nicht so leicht beide gleichzeitig außer Gefecht."
   },
   {
     "id": "wou-900406",
@@ -113,7 +113,7 @@
     "sprache": "de",
     "tags": ["paket:reisen"],
     "version": 1,
-    "quelle": "Personenstandsgesetz (PStG)",
+    "quelle": "§ 1310 BGB; Deutsche Flagge (BG Verkehr)",
     "behauptung": "Auf deutschen Schiffen darf der Kapitän ein Paar auf hoher See rechtsgültig trauen.",
     "dass": "auf deutschen Schiffen der Kapitän ein Paar auf hoher See rechtsgültig trauen darf",
     "wahr": false,

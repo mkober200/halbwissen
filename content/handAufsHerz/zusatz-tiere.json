@@ -1,0 +1,222 @@
+[
+  {
+    "id": "hah-900801",
+    "spiel": "handAufsHerz",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "frage": "Bist du schon mal auf einem Pferd geritten?"
+  },
+  {
+    "id": "hah-900802",
+    "spiel": "handAufsHerz",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "frage": "Hast du schon mal eine Kuh von Hand gemolken?"
+  },
+  {
+    "id": "hah-900803",
+    "spiel": "handAufsHerz",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "frage": "Hast du schon mal Pilze im Wald gesammelt und danach gegessen?"
+  },
+  {
+    "id": "hah-900804",
+    "spiel": "handAufsHerz",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "frage": "Hast du schon mal ein Polarlicht mit eigenen Augen gesehen?"
+  },
+  {
+    "id": "hah-900805",
+    "spiel": "handAufsHerz",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "frage": "Hast du schon mal einen Wal oder Delfin in freier Natur gesehen?"
+  },
+  {
+    "id": "hah-900806",
+    "spiel": "handAufsHerz",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "frage": "Hattest du schon mal ein Aquarium mit Fischen?"
+  },
+  {
+    "id": "hah-900807",
+    "spiel": "handAufsHerz",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "frage": "Hattest du als Kind ein Haustier?"
+  },
+  {
+    "id": "hah-900808",
+    "spiel": "handAufsHerz",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "frage": "Hast du schon mal absichtlich im Regen getanzt?"
+  },
+  {
+    "id": "hah-900809",
+    "spiel": "handAufsHerz",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "frage": "Hast du schon mal einen Baum gepflanzt?"
+  },
+  {
+    "id": "hah-900810",
+    "spiel": "handAufsHerz",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "frage": "Hast du als Kind Kaulquappen oder Frösche gefangen?"
+  },
+  {
+    "id": "hah-900811",
+    "spiel": "handAufsHerz",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "frage": "Hast du dir schon mal selbst eine Zecke entfernt?"
+  },
+  {
+    "id": "hah-900812",
+    "spiel": "handAufsHerz",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "frage": "Hast du schon mal eine Schlange in der Hand gehalten?"
+  },
+  {
+    "id": "hah-900813",
+    "spiel": "handAufsHerz",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "frage": "Hast du schon mal ein Vogelhäuschen oder ein Insektenhotel gebaut?"
+  },
+  {
+    "id": "hah-900814",
+    "spiel": "handAufsHerz",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "frage": "Hast du im Zoo schon mal ein Tier gefüttert, obwohl es verboten war?"
+  },
+  {
+    "id": "hah-900815",
+    "spiel": "handAufsHerz",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "frage": "Hast du schon mal mit einer Zimmerpflanze geredet?"
+  },
+  {
+    "id": "hah-900816",
+    "spiel": "handAufsHerz",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "frage": "Hast du schon mal einen Fuchs mitten in der Stadt gesehen?"
+  },
+  {
+    "id": "hah-900817",
+    "spiel": "handAufsHerz",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "frage": "Hast du schon mal bei einer Wattwanderung mitgemacht?"
+  },
+  {
+    "id": "hah-900818",
+    "spiel": "handAufsHerz",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "frage": "Hast du schon mal ein Tier aus dem Tierheim bei dir aufgenommen?"
+  },
+  {
+    "id": "hah-900819",
+    "spiel": "handAufsHerz",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "frage": "Hast du schon mal Brombeeren oder Walderdbeeren direkt vom Strauch gegessen?"
+  },
+  {
+    "id": "hah-900820",
+    "spiel": "handAufsHerz",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "frage": "Hast du schon mal ein vierblättriges Kleeblatt gefunden?"
+  }
+]
