@@ -1,6 +1,5 @@
 import { z } from 'zod';
 
-import { ALTERSSTUFEN } from '../content/schema';
 import { type AvatarWahl, leseAvatar } from '../engine/avatar';
 import { type Startchips, STARTCHIPS_WAHL } from '../engine/scoring';
 import { TEMPI, type TempoName } from '../engine/timer';
@@ -46,7 +45,8 @@ export const einstellungenSchema = z.object({
   farbsehschwaeche: z.boolean().catch(false),
   bewegung: z.enum(BEWEGUNGSARTEN).catch('system'),
   farbschema: z.enum(FARBSCHEMATA).catch('system'),
-  altersstufe: z.enum(ALTERSSTUFEN).catch('standard'),
+  /** Zuletzt gewählte Schwierigkeit (1 Leicht, 2 Mittel, 3 Schwer); 18+ wird nie gespeichert. */
+  schwierigkeit: z.union([z.literal(1), z.literal(2), z.literal(3)]).catch(2),
   einfuehrungGesehen: z.boolean().catch(false),
   /**
    * Zwischenspeicher: Hat dieses Gerät die Vollversion gekauft? Maßgeblich ist der Store, die App

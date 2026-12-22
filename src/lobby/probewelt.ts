@@ -17,7 +17,11 @@ import type { Profil, RaumEinstellungen } from './raum';
 import { LOBBY_SPIELE } from './spiele';
 
 export const PROBE_ICH: Profil = { name: 'Lars', avatar: zufallsAvatar(() => 0.4) };
-export const PROBE_EINSTELLUNGEN: RaumEinstellungen = { laenge: 'kurz', altersstufe: 'standard' };
+export const PROBE_EINSTELLUNGEN: RaumEinstellungen = {
+  laenge: 'kurz',
+  schwierigkeit: 2,
+  ab18: false,
+};
 
 export function probewelt(seed = 7, erstesSpiel?: SpielId) {
   const uhr = new TestUhr();

@@ -223,20 +223,21 @@ export const merkDirDas: Minispiel<MerkDirDasZustand, MerkDirDasAktion> = {
     const teilnehmer = kontext.spieler.map((s) => s.id);
     // Nur noch „Fehlt“: Mit neuen Symbolen war es zu schwer (Wunsch des Nutzers 22.12.2026).
     // Die Variante „Neu“ bleibt in der Logik, damit gespeicherte Partien weiterlaufen.
+    const symbole = MERK_DIR_DAS.symbole[kontext.schwierigkeit ?? 2];
     const varianten = Array.from(
       { length: zeitrennenAufgaben(teilnehmer.length, kontext.modus) },
       (): Variante => 'fehlt',
     );
     const gemeinsam =
       kontext.modus === 'lobby'
-        ? varianten.map((v, i) => neueAufgabe(v, zufall, MERK_DIR_DAS.symbole[i] ?? 16))
+        ? varianten.map((v, i) => neueAufgabe(v, zufall, symbole[i] ?? 16))
         : [];
     const aufgaben = Object.fromEntries(
       teilnehmer.map((id) => [
         id,
         kontext.modus === 'lobby'
           ? gemeinsam
-          : varianten.map((v, i) => neueAufgabe(v, zufall, MERK_DIR_DAS.symbole[i] ?? 16)),
+          : varianten.map((v, i) => neueAufgabe(v, zufall, symbole[i] ?? 16)),
       ]),
     );
     return {

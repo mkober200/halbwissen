@@ -17,13 +17,13 @@ import { abstand } from '@/ui/tokens';
 
 /**
  * Lobby erstellen (SPEC 3.3, 4.1): Name prüfen, dann entsteht der Raum und dieses Handy ist
- * Host. Länge und Altersstufe stellt der Host im Warteraum ein, während die anderen beitreten.
+ * Host. Länge, Schwierigkeit und 18+ stellt der Host im Warteraum ein, während die anderen beitreten.
  */
 export default function LobbyErstellen() {
   const { t } = useTranslation();
   const { name, setName, avatar, merke } = useLobbyProfil();
   const probe = useLobbyStore((s) => s.probe);
-  const stufe = useEinstellung('altersstufe');
+  const schwierigkeit = useEinstellung('schwierigkeit');
   const [laeuft, setLaeuft] = useState(false);
   const [grund, setGrund] = useState<string | null>(null);
   const leer = name.trim() === '';
@@ -35,7 +35,7 @@ export default function LobbyErstellen() {
     const ergebnis = await erstelleLobby(
       { name: name.trim(), avatar },
       // 18+ ist nie vorgewählt: Das bestätigt die Runde jedes Mal neu (SPEC 15.3).
-      { laenge: 'normal', altersstufe: stufe === 'erwachsen' ? 'standard' : stufe },
+      { laenge: 'normal', schwierigkeit, ab18: false },
     );
     setLaeuft(false);
     if (ergebnis.ok) router.replace('/lobby/raum');

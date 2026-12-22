@@ -3,7 +3,7 @@
  * ist. Reines TypeScript. Dieselben Regeln prüft der Server in `join_room`; hier stehen sie für
  * die Oberfläche, die Tests und den Speicher-Dienst (simulierte Handys).
  */
-import type { Altersstufe } from '../content/ziehen';
+import type { Schwierigkeit } from '../engine/minispiel';
 import { SPIELER_MAX, SPIELER_MIN } from '../engine/scoring';
 import { type Avatar, type Ergebnis, erfolg, fehler, type Laenge } from '../engine/typen';
 
@@ -33,7 +33,8 @@ export type Mitglied = Profil & {
   anwesend: boolean;
 };
 
-export type RaumEinstellungen = { laenge: Laenge; altersstufe: Altersstufe };
+/** Länge, Schwierigkeit und 18+-Schalter der Partie (SPEC 15.3, DECISIONS.md). */
+export type RaumEinstellungen = { laenge: Laenge; schwierigkeit: Schwierigkeit; ab18: boolean };
 
 /** warteraum: vor der Partie; partie: es wird gespielt; beendet: Endstand, Revanche möglich. */
 export type RaumStatus = 'warteraum' | 'partie' | 'beendet';

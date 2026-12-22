@@ -663,7 +663,7 @@ export class HostSitzung implements Sitzung {
 
   // ---------------------------------------------------------------- Host-Menü
 
-  /** Länge und Altersstufe, nur im Warteraum und zwischen zwei Partien. */
+  /** Länge, Schwierigkeit und 18+, nur im Warteraum und zwischen zwei Partien. */
   stelleEin(einstellungen: Partial<RaumEinstellungen>): Ergebnis<null> {
     const ergebnis = setzeEinstellungen(this.raum, this.ich, einstellungen);
     if (!ergebnis.ok) return ergebnis;

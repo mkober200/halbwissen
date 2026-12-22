@@ -363,6 +363,8 @@ export function spielePartie(
     spieler,
     seed: zufall.ganz(2 ** 31),
     inhalte: testInhalte(),
+    // Alle drei Schwierigkeiten abwechselnd (Merk dir das, Buchstabensalat).
+    schwierigkeit: ((seed % 3) + 1) as 1 | 2 | 3,
   });
   if (!start.ok)
     return { zustand: null, schritte: 0, abgelehnt: 0, fehler: [`Start: ${start.grund}`] };

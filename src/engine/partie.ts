@@ -22,7 +22,14 @@ import {
   verdopple,
   ziehe,
 } from './joker';
-import type { AktionsKontext, Durchgang, Rundenlogik, Schritt, Statistik } from './minispiel';
+import type {
+  AktionsKontext,
+  Durchgang,
+  Rundenlogik,
+  Schritt,
+  Schwierigkeit,
+  Statistik,
+} from './minispiel';
 import { type Platz, rangliste, stechenNoetig } from './rangliste';
 import {
   NACHRUECKEN_MINDESTENS,
@@ -115,6 +122,8 @@ export type PartieZustand = {
   tempo?: Tempo;
   /** Hausregel „Wortfilter“ (SPEC 15.2, 15.4); fehlt bei älteren Partien, dann aus. */
   wortfilter?: boolean;
+  /** Gewählte Schwierigkeit (SPEC 15.3, DECISIONS.md); fehlt bei älteren Partien, dann Mittel. */
+  schwierigkeit?: Schwierigkeit;
   /**
    * Lobby: Wer auf der Spielkarte „Ich bin bereit“ getippt hat. Sind alle bereit, startet die
    * Runde (DECISIONS.md „Lobby: Ich bin bereit vor jeder Runde“). Fehlt = niemand.
@@ -194,6 +203,8 @@ export type PartieEinrichtung = {
   startchips?: Startchips;
   /** Hausregel „Wortfilter“ (SPEC 15.2, 15.4); ohne Angabe aus (Wunsch des Nutzers). */
   wortfilter?: boolean;
+  /** Schwierigkeit für Spiele ohne Inhaltspool, z. B. Merk dir das (DECISIONS.md); ohne Angabe Mittel. */
+  schwierigkeit?: Schwierigkeit;
 };
 
 /** Fragen, die für ein Stechen bereitliegen. */
@@ -316,6 +327,7 @@ export function neuePartie(e: PartieEinrichtung): Ergebnis<PartieZustand> {
     reserve,
     tempo: e.tempo ?? 1,
     wortfilter: e.wortfilter ?? false,
+    schwierigkeit: e.schwierigkeit ?? 2,
   };
   return erfolg({ ...start, vorspann: vorspannFuer(start) });
 }
@@ -504,7 +516,12 @@ function starteRunde(z: PartieZustand): PartieZustand {
   const klauen =
     plan.id !== 'finale' && MINISPIELE[plan.id].antwortKlauen ? klauPaare(z.joker) : {};
   const zustand = logik.start(
-    { spieler, modus: z.modus, ...(Object.keys(klauen).length > 0 ? { klauen } : {}) },
+    {
+      spieler,
+      modus: z.modus,
+      schwierigkeit: z.schwierigkeit ?? 2,
+      ...(Object.keys(klauen).length > 0 ? { klauen } : {}),
+    },
     inhalte,
     zufall,
   );

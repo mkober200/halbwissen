@@ -15,7 +15,7 @@ const auswahl = (extra: Partial<Poolauswahl> = {}): Poolauswahl => ({
   anzahl: 2,
   ausgeschlossen: new Set(),
   gesehen: {},
-  altersstufe: 'standard',
+  stufe: { schwierigkeit: 2, ab18: false },
   zufall: new Zufall(1),
   ...extra,
 });
@@ -43,39 +43,62 @@ describe('Inhalte ziehen (SPEC 17.7)', () => {
     expect(gemischt).toEqual(['c', 'b']);
   });
 
-  it('zeigt nur die eigene Altersstufe und darunter (SPEC 15.3)', () => {
+  it('zeigt Einträge für Erwachsene nur mit 18+-Schalter (SPEC 15.3)', () => {
     const pool = [
       e('f'),
       e('s', { altersstufe: 'standard' }),
       e('x', { altersstufe: 'erwachsen' }),
     ];
-    const ids = (stufe: Poolauswahl['altersstufe']) =>
-      ziehe(pool, auswahl({ anzahl: 3, altersstufe: stufe }))
+    const ids = (ab18: boolean) =>
+      ziehe(pool, auswahl({ anzahl: 3, stufe: { schwierigkeit: 2, ab18 } }))
         .map((x) => x.id)
         .sort();
-    expect(ids('familie')).toEqual(['f']);
-    expect(ids('standard')).toEqual(['f', 's']);
-    expect(ids('erwachsen')).toEqual(['f', 's', 'x']);
+    expect(ids(false)).toEqual(['f', 's']);
+    expect(ids(true)).toEqual(['f', 's', 'x']);
   });
 
-  it('zieht zuerst Einträge genau der eingestellten Stufe, dann die darunter', () => {
+  it('zieht in Spielen mit Stufen zuerst die gewählte, dann Mittel, dann den Rest', () => {
     const pool = [
-      e('f1'),
-      e('f2'),
-      e('s1', { altersstufe: 'standard' }),
-      e('x1', { altersstufe: 'erwachsen' }),
-      e('x2', { altersstufe: 'erwachsen' }),
+      e('l1'),
+      e('l2'),
+      e('m1', { schwierigkeit: 2 }),
+      e('s1', { schwierigkeit: 3 }),
+      e('s2', { schwierigkeit: 3 }),
     ];
     for (let seed = 1; seed < 20; seed += 1) {
-      const ids = (stufe: Poolauswahl['altersstufe'], anzahl: number) =>
-        ziehe(pool, auswahl({ anzahl, altersstufe: stufe, zufall: new Zufall(seed) }))
+      const ids = (schwierigkeit: 1 | 2 | 3, anzahl: number, mitStufen = true) =>
+        ziehe(
+          pool,
+          auswahl({
+            anzahl,
+            stufe: { schwierigkeit, ab18: false },
+            mitStufen,
+            zufall: new Zufall(seed),
+          }),
+        )
           .map((x) => x.id)
           .sort();
-      expect(ids('erwachsen', 2)).toEqual(['x1', 'x2']);
-      expect(ids('erwachsen', 3)).toHaveLength(3);
-      expect(ids('erwachsen', 3).slice(-2)).toEqual(['x1', 'x2']);
-      expect(ids('standard', 1)).toEqual(['s1']);
-      expect(ids('familie', 2)).toEqual(['f1', 'f2']);
+      expect(ids(3, 2)).toEqual(['s1', 's2']);
+      expect(ids(3, 3)).toEqual(['m1', 's1', 's2']);
+      expect(ids(1, 3)).toEqual(['l1', 'l2', 'm1']);
+      expect(ids(2, 1)).toEqual(['m1']);
+      expect(ids(1, 5)).toHaveLength(5);
+    }
+  });
+
+  it('bringt mit 18+-Schalter bei frechen Spielen die Erwachsenen-Fragen zuerst', () => {
+    const pool = [e('f1'), e('f2'), e('x1', { altersstufe: 'erwachsen' })];
+    for (let seed = 1; seed < 20; seed += 1) {
+      const gezogen = ziehe(
+        pool,
+        auswahl({
+          anzahl: 1,
+          stufe: { schwierigkeit: 2, ab18: true },
+          frechZuerst: true,
+          zufall: new Zufall(seed),
+        }),
+      );
+      expect(gezogen.map((x) => x.id)).toEqual(['x1']);
     }
   });
 
@@ -121,7 +144,7 @@ describe('Inhalte ziehen (SPEC 17.7)', () => {
         ichTrauMirDasZu: [],
       },
       {},
-      'standard',
+      { schwierigkeit: 2, ab18: false },
     );
     expect(quelle('stechen', 3, new Set(), new Zufall(1)).map((x) => x.id)).toEqual(['sw-1']);
     expect(quelle('glaubstDuMir', 3, new Set(), new Zufall(1)).map((x) => x.id)).toEqual(['wou-1']);

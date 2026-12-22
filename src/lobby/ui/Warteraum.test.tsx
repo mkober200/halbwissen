@@ -31,7 +31,7 @@ function sicht(anzahl: number, istHost: boolean): LobbySicht {
       code: 'ABCD',
       hostId: istHost ? 'm1' : 'm2',
       status: 'warteraum',
-      einstellungen: { laenge: 'normal', altersstufe: 'standard' },
+      einstellungen: { laenge: 'normal', schwierigkeit: 2, ab18: false },
       mitglieder: Array.from({ length: anzahl }, (_, i) => mitglied(i + 1)),
       gesperrt: [],
     },

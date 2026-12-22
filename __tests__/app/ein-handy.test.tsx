@@ -222,7 +222,7 @@ describe('Ein Handy: Spieler wählen', () => {
   });
 });
 
-describe('Ein Handy: Altersstufe beim Spielstart', () => {
+describe('Ein Handy: Schwierigkeit und 18+ beim Spielstart', () => {
   async function mitDrei() {
     await mitspieler.merke(
       [
@@ -234,41 +234,48 @@ describe('Ein Handy: Altersstufe beim Spielstart', () => {
     await render(<EinHandy />);
     await geladen();
   }
-  const stufe = () => useEinstellungsStore.getState().werte.altersstufe;
+  const stufe = () => useEinstellungsStore.getState().werte.schwierigkeit;
 
   it('zeigt drei Knöpfe mit Erklärung', async () => {
     await mitDrei();
-    expect(screen.getByTestId('alter-familie')).toHaveTextContent(/^LeichtLeichtere Fragen/);
-    expect(screen.getByTestId('alter-familie')).not.toHaveTextContent(/Kinder/);
-    expect(screen.getByTestId('alter-standard')).toHaveTextContent(/Anspruchsvolle Fragen/);
-    expect(screen.getByTestId('alter-erwachsen')).toHaveTextContent(/spicy Fragen/);
+    expect(screen.getByTestId('alter-leicht')).toHaveTextContent(
+      'LeichtFragen für die ganze Runde. Hier kann jeder mitreden.',
+    );
+    expect(screen.getByTestId('alter-leicht')).not.toHaveTextContent(/Kinder|Familie/);
+    expect(screen.getByTestId('alter-mittel')).toHaveTextContent(
+      'MittelSchon anspruchsvoller, aber trotzdem gut machbar.',
+    );
+    expect(screen.getByTestId('alter-schwer')).toHaveTextContent(
+      'SchwerAnspruchsvolle Fragen, die ein gutes Allgemeinwissen voraussetzen.',
+    );
+    expect(screen.getByTestId('alter-ab18')).toHaveTextContent(/Spicy Fragen/);
   });
 
   it('wählt 18+ erst nach Bestätigung und startet die Partie damit', async () => {
-    useEinstellungsStore.setState((z) => ({ werte: { ...z.werte, altersstufe: 'standard' } }));
+    useEinstellungsStore.setState((z) => ({ werte: { ...z.werte, schwierigkeit: 2 } }));
     await mitDrei();
-    await fireEvent.press(screen.getByTestId('alter-erwachsen'));
+    await fireEvent.press(screen.getByTestId('alter-ab18'));
     await fireEvent.press(screen.getByText('Abbrechen'));
-    expect(screen.getByTestId('alter-standard')).toBeChecked();
-    expect(stufe()).toBe('standard');
-    await fireEvent.press(screen.getByTestId('alter-erwachsen'));
+    expect(screen.getByTestId('alter-ab18')).not.toBeChecked();
+    await fireEvent.press(screen.getByTestId('alter-ab18'));
     await fireEvent.press(screen.getByText('Alle hier sind mindestens 18'));
-    expect(screen.getByTestId('alter-erwachsen')).toBeChecked();
-    expect(stufe()).toBe('erwachsen');
+    expect(screen.getByTestId('alter-ab18')).toBeChecked();
+    expect(screen.getByTestId('alter-mittel')).toBeChecked();
     await fireEvent.press(screen.getByTestId('ein-handy-starten'));
     await geladen();
-    expect(usePartieStore.getState().einrichtung?.altersstufe).toBe('erwachsen');
+    expect(usePartieStore.getState().einrichtung?.stufe).toEqual({ schwierigkeit: 2, ab18: true });
   });
 
-  it('merkt sich Familie, aber 18+ muss jede Runde neu bestätigen', async () => {
-    useEinstellungsStore.setState((z) => ({ werte: { ...z.werte, altersstufe: 'erwachsen' } }));
+  it('merkt sich die Schwierigkeit, aber 18+ ist nie vorgewählt', async () => {
+    useEinstellungsStore.setState((z) => ({ werte: { ...z.werte, schwierigkeit: 3 } }));
     await mitDrei();
-    expect(screen.getByTestId('alter-standard')).toBeChecked();
-    await fireEvent.press(screen.getByTestId('alter-familie'));
-    expect(stufe()).toBe('familie');
+    expect(screen.getByTestId('alter-schwer')).toBeChecked();
+    expect(screen.getByTestId('alter-ab18')).not.toBeChecked();
+    await fireEvent.press(screen.getByTestId('alter-leicht'));
+    expect(stufe()).toBe(1);
     await fireEvent.press(screen.getByTestId('ein-handy-starten'));
     await geladen();
-    expect(usePartieStore.getState().einrichtung?.altersstufe).toBe('familie');
+    expect(usePartieStore.getState().einrichtung?.stufe).toEqual({ schwierigkeit: 1, ab18: false });
   });
 });
 

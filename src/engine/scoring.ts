@@ -189,8 +189,15 @@ export const ZEITRENNEN = {
 
 /** Merk dir das (SPEC 6.21, DECISIONS.md „Merk dir das: Ablauf und Sonderfälle“). Zeiten in ms. */
 export const MERK_DIR_DAS = {
-  /** Symbole pro Aufgabe: jede Runde 4 mehr (Raster 4 × 2, 4 × 3, 4 × 4). */
-  symbole: [16, 20, 24] as readonly number[],
+  /**
+   * Symbole pro Aufgabe je Schwierigkeit (1 Leicht, 2 Mittel, 3 Schwer): jede Aufgabe 4 mehr
+   * (DECISIONS.md „Schwierigkeit: Spielstart, 18+-Schalter und Skill-Spiele“).
+   */
+  symbole: {
+    1: [12, 16, 20],
+    2: [16, 20, 24],
+    3: [20, 24, 28],
+  } as Readonly<Record<1 | 2 | 3, readonly number[]>>,
   /** Möglichkeiten unten, eine davon fehlt bzw. ist neu. */
   optionen: 4,
   /** So lange sind die Symbole zu sehen. */
@@ -207,8 +214,15 @@ export const MERK_DIR_DAS = {
 export const BUCHSTABENSALAT = {
   /** So lange hat man für ein Wort Zeit (ms); nicht geschafft zählt mit dieser Zeit. */
   zeitMs: 30_000,
-  /** Die 3 Wörter hintereinander, mit steigender Länge (Ein Handy und Lobby). */
-  laengen: [4, 5, 6],
+  /**
+   * Die 3 Wörter hintereinander, mit steigender Länge, je Schwierigkeit (1 Leicht, 2 Mittel,
+   * 3 Schwer; DECISIONS.md „Schwierigkeit: Spielstart, 18+-Schalter und Skill-Spiele“).
+   */
+  laengen: {
+    1: [4, 4, 5],
+    2: [4, 5, 6],
+    3: [5, 6, 7],
+  } as Readonly<Record<1 | 2 | 3, readonly number[]>>,
 } as const;
 
 /** Ruhige Hand (DECISIONS.md „Neues Spiel „Ruhige Hand““ und „Ruhige Hand: Ablauf und Sonderfälle“). */

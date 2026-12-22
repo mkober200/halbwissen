@@ -340,7 +340,7 @@
       "prinzip": "Ordne die Buchstaben zum richtigen Wort.",
       "schritt1": "Chips auf den setzen, der am schnellsten ist.",
       "schritt2": "Gemischte Buchstaben in der richtigen Reihenfolge antippen. Noch mal antippen nimmt einen wieder weg.",
-      "schritt3": "3 Wörter hintereinander (am einen Handy ab 6 Spielern 2), die Zeiten zählen zusammen.",
+      "schritt3": "3 Wörter hintereinander (am einen Handy ab 6 Spielern 2), je schwerer die Stufe, desto länger. Die Zeiten zählen zusammen.",
       "chips": "Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg."
     },
     "ruhigeHand": {
@@ -367,7 +367,7 @@
       "name": "Merk dir das",
       "prinzip": "Merk dir die Dinge und finde, was sich geändert hat.",
       "schritt1": "Chips auf den setzen, der am schnellsten ist.",
-      "schritt2": "Symbole ansehen (erst 16, dann 20, dann 24), dann ändert sich das Bild.",
+      "schritt2": "Symbole ansehen (Mittel: erst 16, dann 20, dann 24; Leicht 4 weniger, Schwer 4 mehr), dann ändert sich das Bild.",
       "schritt3": "Unten aus 4 tippen, was fehlt. 3-mal (am einen Handy ab 6 Spielern 2-mal), die Zeiten zählen zusammen.",
       "chips": "Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg."
     },
@@ -557,7 +557,7 @@
       "offline": "Keine Verbindung. Prüfe dein Internet.",
       "kein-dienst": "Die Lobby ist auf diesem Handy noch nicht verfügbar.",
       "spielerzahl": "Zum Starten braucht ihr 3 bis 12 Spieler.",
-      "keine-inhalte": "Für diese Altersstufe fehlen Fragen. Wähle eine andere.",
+      "keine-inhalte": "Für diese Auswahl fehlen Fragen. Wähle eine andere Stufe.",
       "host-antwortet-nicht": "Der Raum antwortet nicht. Versuch es gleich noch einmal.",
       "unbekannt": "Das hat nicht geklappt. Versuch es noch einmal."
     },
@@ -657,7 +657,7 @@
     },
     "ablauf": {
       "titel": "Ablauf einer Partie",
-      "p1": "Wählt die Länge: Kurz (6 Runden), Normal (10 Runden) oder Lang (15 Runden). Darunter steht, wie lange es mit eurer Spielerzahl ungefähr dauert.",
+      "p1": "Wählt die Schwierigkeit: Leicht, Mittel oder Schwer. Sie gilt für alle Wissensspiele, bei Merk dir das (mehr Symbole) und Buchstabensalat (längere Wörter). Der Schalter 18+ bringt spicy Fragen bei „Wer von uns …?“ und „Ganz ehrlich“, dazu ein paar Fragen rund um Party und Alkohol; das muss jede Partie neu bestätigen. Dann wählt die Länge: Kurz (6 Runden), Normal (10 Runden) oder Lang (15 Runden). Darunter steht, wie lange es mit eurer Spielerzahl ungefähr dauert.",
       "p2": "Jede Runde ist ein Minispiel. Eine Walze lost es aus (Tippen überspringt), danach erklärt eine Spielkarte, wie es geht. Kennen alle das Spiel schon, kommt nur ein kurzes Banner. Das „?“ zeigt die Anleitung jederzeit.",
       "p3": "Nach jeder Runde seht ihr, wer Chips gewonnen oder verloren hat, und den Zwischenstand.",
       "p4": "Hausregeln: Beim Einrichten auf „Hausregeln ändern“ tippen. Dort könnt ihr die Joker ausschalten, Spiele oder ganze Säulen abwählen, das Tempo ändern (0,75×, normal oder 1,5× Zeit; wo die Zeit selbst die Aufgabe ist, bleibt sie gleich), die Startchips wählen (500, 1.000, 1.500 oder 2.000) und einen Wortfilter für Schimpfwörter einschalten. Abgewählte Spiele kommen nie, auch nicht per Veto. Mindestens 4 Spiele, die schon zu dritt gehen, bleiben immer an. Bleiben weniger Spiele als Runden, wird die Partie kürzer. Das Handy merkt sich die Hausregeln. In der Lobby stellt sie der Host ein.",
@@ -712,8 +712,8 @@
       "titel": "Merk dir das und Buchstabensalat",
       "p1": "Erst wettet jeder geheim, wer am schnellsten ist. Dann spielt jeder 3 Aufgaben am Stück (am einen Handy ab 6 Spielern 2). Die Zeiten werden zusammengezählt.",
       "p2": "Chips gibt es nach Gesamtzeit, siehe „Chips nach Platz“. Wer eine Aufgabe nicht schafft, landet hinter allen, die alles geschafft haben, und bekommt keine Chips.",
-      "p3": "Merk dir das: 8 Sekunden Symbole ansehen (erst 16, dann 20, dann 24). Dann fehlt eines: Tipp es unten aus 4 Symbolen an, du hast 15 Sekunden. Ein falscher Tipp kostet 5 Strafsekunden, beim zweiten ist die Aufgabe verloren. Verloren oder zu spät zählt 15 Sekunden.",
-      "p4": "Buchstabensalat: 3 Wörter mit 4, 5 und 6 Buchstaben. Tipp die Buchstaben in der richtigen Reihenfolge an. Pro Wort hast du 30 Sekunden und beliebig viele Versuche. Jedes echte Wort aus allen Buchstaben zählt. Nicht geschafft zählt 30 Sekunden."
+      "p3": "Merk dir das: 8 Sekunden Symbole ansehen (bei Mittel erst 16, dann 20, dann 24; bei Leicht je 4 weniger, bei Schwer je 4 mehr). Dann fehlt eines: Tipp es unten aus 4 Symbolen an, du hast 15 Sekunden. Ein falscher Tipp kostet 5 Strafsekunden, beim zweiten ist die Aufgabe verloren. Verloren oder zu spät zählt 15 Sekunden.",
+      "p4": "Buchstabensalat: 3 Wörter, bei Leicht mit 4, 4 und 5 Buchstaben, bei Mittel 4, 5 und 6, bei Schwer 5, 6 und 7. Tipp die Buchstaben in der richtigen Reihenfolge an. Pro Wort hast du 30 Sekunden und beliebig viele Versuche. Jedes echte Wort aus allen Buchstaben zählt. Nicht geschafft zählt 30 Sekunden."
     },
     "erklaerungen": {
       "titel": "Erklärungen zum Anschauen",
@@ -1055,21 +1055,25 @@
     "niemandErkannt": "Niemand hat {{name}} richtig eingeschätzt."
   },
   "alter": {
-    "titel": "Für wen?",
-    "familie": {
+    "titel": "Wie schwer?",
+    "leicht": {
       "titel": "Leicht",
-      "text": "Leichtere Fragen für entspannte Runden."
+      "text": "Fragen für die ganze Runde. Hier kann jeder mitreden."
     },
-    "standard": {
-      "titel": "Standard",
-      "text": "Anspruchsvolle Fragen."
+    "mittel": {
+      "titel": "Mittel",
+      "text": "Schon anspruchsvoller, aber trotzdem gut machbar."
     },
-    "erwachsen": {
+    "schwer": {
+      "titel": "Schwer",
+      "text": "Anspruchsvolle Fragen, die ein gutes Allgemeinwissen voraussetzen."
+    },
+    "ab18": {
       "titel": "18+",
-      "text": "Wie Standard, dazu spicy Fragen bei „Wer von uns …?“ und „Ganz ehrlich“."
+      "text": "Spicy Fragen bei „Wer von uns …?“ und „Ganz ehrlich“."
     },
     "dialogTitel": "Erwachsene (18+)",
-    "dialogText": "Gleich anspruchsvoll wie Standard. Bei „Wer von uns …?“ und „Ganz ehrlich“ wird es spicy, aber nie explizit.",
+    "dialogText": "Bei „Wer von uns …?“ und „Ganz ehrlich“ wird es spicy, aber nie explizit. Dazu kommen ein paar Fragen rund um Party und Alkohol.",
     "dialogBestaetigen": "Alle hier sind mindestens 18"
   },
   "hoeherOderTiefer": {

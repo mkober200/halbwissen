@@ -3,7 +3,7 @@
  * Ein-Handy-Partie verlieren“). Gespeichert wird der ganze Engine-Zustand samt Einrichtung,
  * dazu getrennt der Verlauf der letzten Partien (SPEC 4.3).
  */
-import type { Altersstufe } from '../content/ziehen';
+import type { Spielstufe } from '../content/ziehen';
 import type { Verlauf } from '../engine/auswahl';
 import type { PartieZustand } from '../engine/partie';
 import type { Startchips } from '../engine/scoring';
@@ -21,7 +21,8 @@ export const SPIELSTAND_FORMAT = 1;
 export type Einrichtung = {
   spieler: NeuerSpieler[];
   laenge: Laenge;
-  altersstufe?: Altersstufe;
+  /** Schwierigkeit und 18+-Schalter (SPEC 15.3); ohne Angabe die gespeicherte Stufe ohne 18+. */
+  stufe?: Spielstufe;
   /** Hausregel „Joker an/aus“; ohne Angabe an. */
   joker?: boolean;
   /** Hausregel „Einzelne Minispiele an/aus“: nur diese Spiele; ohne Angabe alle. */

@@ -23,7 +23,7 @@ import { werbeDienst } from '@/werbung';
 /**
  * Einstellungen (SPEC 15.1). Nur Einstellungen, die schon wirken (DECISIONS.md):
  * Spiele und Fehler melden kommen in Phase 7. Datenschutz, Impressum, Nutzungsbedingungen und
- * Lizenzen stehen unter „Rechtliches“ (Texte in `src/i18n/recht.de.json`). Die Altersstufe wählt
+ * Lizenzen stehen unter „Rechtliches“ (Texte in `src/i18n/recht.de.json`). Schwierigkeit und 18+ wählt
  * man beim Start der Partie (DECISIONS.md).
  */
 export default function Einstellungen() {

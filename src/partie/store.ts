@@ -6,7 +6,8 @@ import { create } from 'zustand';
 
 import { ladeGebuendeltePools } from '../content/gebuendelt';
 import { FluechtigerGesehenSpeicher, type GesehenSpeicher } from '../content/gesehen';
-import { type Altersstufe, type Gesehen, inhaltsQuelle, type Pools } from '../content/ziehen';
+import { type Gesehen, inhaltsQuelle, type Pools } from '../content/ziehen';
+import type { Schwierigkeit } from '../engine/minispiel';
 import type { Verlauf } from '../engine/auswahl';
 import {
   gesehenInRunde,
@@ -33,7 +34,7 @@ import {
   type SpielstandSpeicher,
 } from './spielstand';
 
-/** Altersstufe wird beim Start der Partie gewählt (DECISIONS.md); ohne Angabe gilt die gespeicherte. */
+/** Schwierigkeit und 18+ werden beim Start der Partie gewählt (DECISIONS.md); ohne Angabe gilt die gespeicherte Stufe ohne 18+. */
 export type { Einrichtung };
 
 type PartieStore = {
@@ -60,7 +61,7 @@ export type Dienste = {
   /** Kennung der laufenden App-Version; ein Stand aus einer anderen wird nicht fortgesetzt. */
   appStand: () => string | null;
   pools: () => Pools;
-  altersstufe: () => Altersstufe;
+  schwierigkeit: () => Schwierigkeit;
   jetzt: () => number;
   seed: () => number;
 };
@@ -72,7 +73,7 @@ let dienste: Dienste = {
   gespielt: () => Promise.resolve(new FluechtigerGespieltSpeicher()),
   appStand: () => null,
   pools: ladeGebuendeltePools,
-  altersstufe: () => 'standard',
+  schwierigkeit: () => 2,
   jetzt: () => Date.now(),
   seed: () => Math.floor(Math.random() * 2 ** 31),
 };
@@ -280,17 +281,15 @@ export async function starteEinHandyPartie(
   }
   await ladeGespielt();
   const { verlauf } = usePartieStore.getState();
+  const stufe = einrichtung.stufe ?? { schwierigkeit: dienste.schwierigkeit(), ab18: false };
   const ergebnis = neuePartie({
     modus: 'einHandy',
     laenge: einrichtung.laenge,
     spieler: einrichtung.spieler,
     seed: dienste.seed(),
     verlauf,
-    inhalte: inhaltsQuelle(
-      dienste.pools(),
-      gesehen,
-      einrichtung.altersstufe ?? dienste.altersstufe(),
-    ),
+    inhalte: inhaltsQuelle(dienste.pools(), gesehen, stufe),
+    schwierigkeit: stufe.schwierigkeit,
     // Hausregeln (SPEC 15.2); eine Revanche übernimmt sie mit der Einrichtung.
     joker: einrichtung.joker,
     nurSpiele: einrichtung.nurSpiele,
@@ -321,7 +320,7 @@ export function sende(aktion: PartieAktion): Ergebnis<PartieZustand> {
   return transport.senden(aktion);
 }
 
-/** Revanche (SPEC 4.5): gleiche Spieler, gleiche Länge und Altersstufe, neue Inhalte. */
+/** Revanche (SPEC 4.5): gleiche Spieler, gleiche Länge, Schwierigkeit und 18+-Schalter, neue Inhalte. */
 export async function revanche(): Promise<Ergebnis<PartieZustand>> {
   const { einrichtung, zustand } = usePartieStore.getState();
   if (!einrichtung) return fehler('keine-partie');

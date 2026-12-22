@@ -293,7 +293,7 @@ describe('Sicherheitsregeln', () => {
     meta: {
       hostId,
       status: 'warteraum',
-      einstellungen: { laenge: 'kurz', altersstufe: 'standard' },
+      einstellungen: { laenge: 'kurz', schwierigkeit: 2, ab18: false },
       herzschlag: 1_000_000,
       erstellt: 1_000_000,
     },

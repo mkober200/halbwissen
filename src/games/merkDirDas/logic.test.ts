@@ -380,3 +380,20 @@ describe('Merk dir das (SPEC 6.21, DECISIONS.md)', () => {
     expect(anzahlAufgaben(lobby)).toBe(3);
   });
 });
+
+describe('Merk dir das: Schwierigkeit (DECISIONS.md „Schwierigkeit: Spielstart, 18+-Schalter und Skill-Spiele“)', () => {
+  it('zeigt bei Leicht 4 Symbole weniger und bei Schwer 4 mehr als bei Mittel', () => {
+    const anzahl = (schwierigkeit?: 1 | 2 | 3) => {
+      const z = merkDirDas.start(
+        { spieler, modus: 'einHandy', ...(schwierigkeit ? { schwierigkeit } : {}) },
+        [],
+        new Zufall(3),
+      );
+      return z.aufgaben[spieler[0]!.id]!.map((a) => a.vorher.length);
+    };
+    expect(anzahl(1)).toEqual([12, 16, 20]);
+    expect(anzahl(2)).toEqual([16, 20, 24]);
+    expect(anzahl(3)).toEqual([20, 24, 28]);
+    expect(anzahl()).toEqual([16, 20, 24]);
+  });
+});

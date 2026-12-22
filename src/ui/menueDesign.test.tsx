@@ -4,8 +4,8 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { useState } from 'react';
 
 import { ModusKarte } from '../bildschirme/ModusKarte';
-import { AltersWahl } from '../partie/ui/AltersWahl';
-import type { Altersstufe } from '../content/ziehen';
+import { StufenWahl } from '../partie/ui/StufenWahl';
+import type { Spielstufe } from '../content/ziehen';
 import { Banner } from './Banner';
 import { Bildschirm } from './Bildschirm';
 import { DialogKarte } from './Dialog';
@@ -19,8 +19,8 @@ function SchalterTest() {
 }
 
 function AlterTest() {
-  const [stufe, setStufe] = useState<Altersstufe>('standard');
-  return <AltersWahl wert={stufe} onWahl={setStufe} />;
+  const [stufe, setStufe] = useState<Spielstufe>({ schwierigkeit: 2, ab18: false });
+  return <StufenWahl wert={stufe} onWahl={setStufe} />;
 }
 
 describe('Menüs im neuen Design', () => {
@@ -58,15 +58,19 @@ describe('Menüs im neuen Design', () => {
     expect(zeile).not.toBeChecked();
   });
 
-  it('Alterswahl: Familie sofort, 18+ erst nach der Bestätigung', async () => {
+  it('Stufenwahl: Stufe sofort, 18+ erst nach der Bestätigung, aus ohne Rückfrage', async () => {
     await render(<AlterTest />);
-    expect(screen.getByTestId('alter-standard')).toBeChecked();
-    await fireEvent.press(screen.getByTestId('alter-familie'));
-    expect(screen.getByTestId('alter-familie')).toBeChecked();
-    await fireEvent.press(screen.getByTestId('alter-erwachsen'));
-    expect(screen.getByTestId('alter-erwachsen')).not.toBeChecked();
+    expect(screen.getByTestId('alter-mittel')).toBeChecked();
+    await fireEvent.press(screen.getByTestId('alter-schwer'));
+    expect(screen.getByTestId('alter-schwer')).toBeChecked();
+    expect(screen.getByTestId('alter-mittel')).not.toBeChecked();
+    await fireEvent.press(screen.getByTestId('alter-ab18'));
+    expect(screen.getByTestId('alter-ab18')).not.toBeChecked();
     await fireEvent.press(screen.getByTestId('alters-dialog-ja'));
-    expect(screen.getByTestId('alter-erwachsen')).toBeChecked();
+    expect(screen.getByTestId('alter-ab18')).toBeChecked();
+    expect(screen.getByTestId('alter-schwer')).toBeChecked();
+    await fireEvent.press(screen.getByTestId('alter-ab18'));
+    expect(screen.getByTestId('alter-ab18')).not.toBeChecked();
   });
 
   it('Modus-Karte: ohne Aktion gesperrt und mit „Bald“ beschriftet', async () => {

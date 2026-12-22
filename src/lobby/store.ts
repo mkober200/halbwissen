@@ -83,7 +83,11 @@ export const legePartieAn: PartieAnleger = async ({ spieler, einstellungen }) =>
     spieler,
     seed: d.seed(),
     verlauf: usePartieStore.getState().verlauf,
-    inhalte: inhaltsQuelle(d.pools(), gesehen, einstellungen.altersstufe),
+    inhalte: inhaltsQuelle(d.pools(), gesehen, {
+      schwierigkeit: einstellungen.schwierigkeit,
+      ab18: einstellungen.ab18,
+    }),
+    schwierigkeit: einstellungen.schwierigkeit,
     // Hausregeln vom Handy des Hosts (SPEC 15.2): nur Spiele, die es in der Lobby gibt und die
     // nicht abgewählt sind.
     joker: hausregeln.joker,

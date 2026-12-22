@@ -24,12 +24,15 @@
           },
           "einstellungen": {
             ".write": "auth != null && root.child('raeume').child($code).child('meta').child('hostId').val() === auth.uid",
-            ".validate": "newData.hasChildren(['laenge', 'altersstufe'])",
+            ".validate": "newData.hasChildren(['laenge', 'schwierigkeit', 'ab18'])",
             "laenge": {
               ".validate": "newData.isString() && newData.val().matches(/^(kurz|normal|lang)$/)"
             },
-            "altersstufe": {
-              ".validate": "newData.isString() && newData.val().matches(/^(familie|standard|erwachsen)$/)"
+            "schwierigkeit": {
+              ".validate": "newData.isNumber() && (newData.val() === 1 || newData.val() === 2 || newData.val() === 3)"
+            },
+            "ab18": {
+              ".validate": "newData.isBoolean()"
             },
             "$anderes": {
               ".validate": false

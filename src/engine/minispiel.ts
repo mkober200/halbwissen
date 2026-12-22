@@ -63,11 +63,16 @@ export type BasisAktion =
   /** Der Timer eines Spielers ist abgelaufen: keine Eingabe (SPEC 4.7). */
   | { typ: 'zeitAbgelaufen'; spieler: SpielerId };
 
+/** Schwierigkeit der Partie: 1 Leicht, 2 Mittel, 3 Schwer (DECISIONS.md). */
+export type Schwierigkeit = 1 | 2 | 3;
+
 export type StartKontext = {
   spieler: readonly Spieler[];
   modus: Modus;
   /** Joker „Antwort klauen“ (SPEC 8): Dieb → Gegner. Nur bei Spielen mit `antwortKlauen`. */
   klauen?: Readonly<Record<SpielerId, SpielerId>>;
+  /** Gewählte Schwierigkeit der Partie (1 Leicht, 2 Mittel, 3 Schwer); fehlt = Mittel. */
+  schwierigkeit?: Schwierigkeit;
 };
 
 export type AktionsKontext = {

@@ -103,21 +103,24 @@ describe('Partie-Store (Ein Handy)', () => {
     expect(zweiteIds.some((id) => ersteRunde.has(id))).toBe(false);
   });
 
-  it('zieht nur Inhalte der gewählten Altersstufe und behält sie bei der Revanche', async () => {
+  it('zieht ohne 18+ keine Erwachsenen-Inhalte und behält Stufe und 18+ bei der Revanche', async () => {
     dienste();
-    setzeDienste({ altersstufe: () => 'erwachsen' });
-    await starteEinHandyPartie({ spieler, laenge: 'normal', altersstufe: 'familie' });
-    const nurFamilie = () =>
+    setzeDienste({ schwierigkeit: () => 3 });
+    const stufe = { schwierigkeit: 1, ab18: false } as const;
+    await starteEinHandyPartie({ spieler, laenge: 'normal', stufe });
+    const ohneErwachsen = () =>
       usePartieStore
         .getState()
         .zustand!.plan.flatMap((p) => p.inhalte)
         .map((e) => (e as { altersstufe?: string }).altersstufe)
-        .every((a) => a === 'familie');
-    expect(nurFamilie()).toBe(true);
+        .every((a) => a !== 'erwachsen');
+    expect(ohneErwachsen()).toBe(true);
+    expect(usePartieStore.getState().zustand!.schwierigkeit).toBe(1);
     await revanche();
-    expect(usePartieStore.getState().einrichtung?.altersstufe).toBe('familie');
-    expect(nurFamilie()).toBe(true);
-    setzeDienste({ altersstufe: () => 'standard' });
+    expect(usePartieStore.getState().einrichtung?.stufe).toEqual(stufe);
+    expect(usePartieStore.getState().zustand!.schwierigkeit).toBe(1);
+    expect(ohneErwachsen()).toBe(true);
+    setzeDienste({ schwierigkeit: () => 2 });
   });
 
   it('lehnt Aktionen ohne Partie ab', () => {
@@ -142,7 +145,11 @@ describe('Partie fortsetzen nach Absturz (SPEC 18)', () => {
 
   it('setzt genau dort fort, wo die Partie stand', async () => {
     dienste();
-    await starteEinHandyPartie({ spieler, laenge: 'normal', altersstufe: 'familie' });
+    await starteEinHandyPartie({
+      spieler,
+      laenge: 'normal',
+      stufe: { schwierigkeit: 1, ab18: true },
+    });
     sende({ typ: 'losGehts' });
     const vorher = usePartieStore.getState().zustand!;
     await sichereSpielstand();
@@ -151,7 +158,7 @@ describe('Partie fortsetzen nach Absturz (SPEC 18)', () => {
     expect(stand).not.toBeNull();
     await setzePartieFort(stand!);
     expect(usePartieStore.getState().zustand).toEqual(vorher);
-    expect(usePartieStore.getState().einrichtung?.altersstufe).toBe('familie');
+    expect(usePartieStore.getState().einrichtung?.stufe).toEqual({ schwierigkeit: 1, ab18: true });
     // Es geht wirklich weiter: Aktionen kommen bei der Engine an.
     expect(sende({ typ: 'pause' }).ok).toBe(true);
   });

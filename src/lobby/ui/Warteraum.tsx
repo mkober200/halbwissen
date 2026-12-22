@@ -10,7 +10,7 @@ import type { LobbySicht } from '@/net/sitzung';
 import { useEinstellung } from '@/einstellungen/store';
 import { aktiveSpiele, moeglicheSpiele, passendeLaenge } from '@/partie/hausregeln';
 import { SpieleHinweis } from '@/partie/ui/SpieleHinweis';
-import { AltersWahl } from '@/partie/ui/AltersWahl';
+import { STUFEN_NAMEN, StufenWahl } from '@/partie/ui/StufenWahl';
 import { HausregelnZeile } from '@/partie/ui/HausregelnZeile';
 import { useKlang } from '@/ui/klang';
 import { Auswahl } from '@/ui/Auswahl';
@@ -71,7 +71,8 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
     anzahlVorher.current = spieler.length;
   }, [spieler.length, klang]);
   const host = raum.mitglieder.find((m) => m.id === raum.hostId);
-  const { laenge, altersstufe } = raum.einstellungen;
+  const { laenge, schwierigkeit, ab18 } = raum.einstellungen;
+  const stufenName = t(`alter.${STUFEN_NAMEN[schwierigkeit]}.titel`);
   // Hausregeln vom Handy des Hosts (SPEC 15.2); die anderen sehen sie nicht.
   const abgewaehlt = useEinstellung('abgewaehlteSpiele');
   const aktiv = istHost ? aktiveSpiele(LOBBY_SPIELE, abgewaehlt) : LOBBY_SPIELE;
@@ -221,9 +222,9 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
               <Schrift art="ueberschrift" accessibilityRole="header">
                 {t('alter.titel')}
               </Schrift>
-              <AltersWahl
-                wert={altersstufe}
-                onWahl={(stufe) => void stelleLobbyEin({ altersstufe: stufe })}
+              <StufenWahl
+                wert={{ schwierigkeit, ab18 }}
+                onWahl={(stufe) => void stelleLobbyEin(stufe)}
               />
             </View>
             <View style={styles.abschnitt}>
@@ -258,7 +259,7 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
             </Schrift>
             <Schrift testID="lobby-einstellungen">
               {t('lobby.einstellungenText', {
-                stufe: t(`alter.${altersstufe}.titel`),
+                stufe: ab18 ? `${stufenName} · ${t('alter.ab18.titel')}` : stufenName,
                 laenge: `${t(`einHandy.${laenge}`)} (${dauer(laenge)})`,
               })}
             </Schrift>

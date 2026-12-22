@@ -18,7 +18,7 @@ import {
   zuschauerIm,
 } from './raum';
 
-const EINSTELLUNGEN = { laenge: 'normal', altersstufe: 'standard' } as const;
+const EINSTELLUNGEN = { laenge: 'normal', schwierigkeit: 2, ab18: false } as const;
 
 function wunsch(id: string, name = `Spieler ${id}`, zuschauen = false): BeitrittsWunsch {
   return { id, name, avatar: null, zuschauen };
@@ -165,7 +165,8 @@ describe('Raum der Lobby (SPEC 3.3)', () => {
     });
     expect(ok(setzeEinstellungen(raum, 'h', { laenge: 'kurz' })).einstellungen).toEqual({
       laenge: 'kurz',
-      altersstufe: 'standard',
+      schwierigkeit: 2,
+      ab18: false,
     });
     expect(setzeEinstellungen({ ...raum, status: 'partie' }, 'h', { laenge: 'lang' })).toEqual({
       ok: false,

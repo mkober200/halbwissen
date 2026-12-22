@@ -21,7 +21,7 @@ describe('Lobby: Hausregeln vom Handy des Hosts (SPEC 15.2)', () => {
   it('ohne Hausregeln: Joker an, alle Lobby-Spiele möglich', async () => {
     const e = await legePartieAn({
       spieler,
-      einstellungen: { laenge: 'kurz', altersstufe: 'standard' },
+      einstellungen: { laenge: 'kurz', schwierigkeit: 2, ab18: false },
     });
     expect(e.ok && e.wert.joker.an).toBe(true);
   });
@@ -34,7 +34,7 @@ describe('Lobby: Hausregeln vom Handy des Hosts (SPEC 15.2)', () => {
     });
     const e = await legePartieAn({
       spieler,
-      einstellungen: { laenge: 'normal', altersstufe: 'standard' },
+      einstellungen: { laenge: 'normal', schwierigkeit: 2, ab18: false },
     });
     expect(e.ok).toBe(true);
     if (!e.ok) return;
@@ -49,7 +49,7 @@ describe('Lobby: Hausregeln vom Handy des Hosts (SPEC 15.2)', () => {
     });
     const e = await legePartieAn({
       spieler,
-      einstellungen: { laenge: 'kurz', altersstufe: 'standard' },
+      einstellungen: { laenge: 'kurz', schwierigkeit: 2, ab18: false },
     });
     expect(e.ok).toBe(true);
     if (!e.ok) return;

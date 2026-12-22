@@ -28,7 +28,7 @@ describe('Gebündelte Inhalte (SPEC 17.8)', () => {
   });
 
   it('reicht für eine Partie mit echten Inhalten', () => {
-    const quelle = inhaltsQuelle(ladeGebuendeltePools(), {}, 'standard');
+    const quelle = inhaltsQuelle(ladeGebuendeltePools(), {}, { schwierigkeit: 2, ab18: false });
     const partie = neuePartie({
       modus: 'einHandy',
       laenge: 'lang',
@@ -81,13 +81,30 @@ describe('Gebündelte Inhalte (SPEC 17.8)', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it('zeigt in der Familien-Stufe keine Fragen für Erwachsene', () => {
-    const quelle = inhaltsQuelle(ladeGebuendeltePools(), {}, 'familie');
-    const gezogen = quelle('werVonUns', 50, new Set(), new Zufall(1)) as unknown as {
+  it('zeigt ohne 18+-Schalter keine Fragen für Erwachsene, mit Schalter zuerst die frechen', () => {
+    const ohne = inhaltsQuelle(ladeGebuendeltePools(), {}, { schwierigkeit: 1, ab18: false });
+    const gezogen = ohne('werVonUns', 100, new Set(), new Zufall(1)) as unknown as {
       altersstufe: string;
     }[];
-    expect(gezogen.length).toBeGreaterThan(0);
-    expect(gezogen.every((e) => e.altersstufe === 'familie')).toBe(true);
+    expect(gezogen.length).toBe(100);
+    expect(gezogen.every((e) => e.altersstufe !== 'erwachsen')).toBe(true);
+    const mit = inhaltsQuelle(ladeGebuendeltePools(), {}, { schwierigkeit: 1, ab18: true });
+    const frech = mit('werVonUns', 20, new Set(), new Zufall(1)) as unknown as {
+      altersstufe: string;
+    }[];
+    expect(frech.every((e) => e.altersstufe === 'erwachsen')).toBe(true);
+  });
+
+  it('zieht in jeder Stufe zuerst Fragen dieser Stufe', () => {
+    for (const schwierigkeit of [1, 2, 3] as const) {
+      const quelle = inhaltsQuelle(ladeGebuendeltePools(), {}, { schwierigkeit, ab18: false });
+      for (const spiel of ['schaetzWette', 'fachgebiet', 'finale', 'zeitstrahl'] as const) {
+        const gezogen = quelle(spiel, 20, new Set(), new Zufall(1)) as unknown as {
+          schwierigkeit: number;
+        }[];
+        expect(gezogen.every((e) => e.schwierigkeit === schwierigkeit)).toBe(true);
+      }
+    }
   });
 });
 

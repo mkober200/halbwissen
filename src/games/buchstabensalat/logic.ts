@@ -1,7 +1,7 @@
 /**
  * Buchstabensalat (SPEC 6.22, DECISIONS.md „Buchstabensalat: Ablauf, Wortlisten und Sonderfälle“
  * und „Merk dir das und Buchstabensalat: 3 Aufgaben, Gesamtzeit“): Erst wettet jeder geheim, wer
- * am schnellsten ist. Dann legt jeder 3 Wörter hintereinander (4, 5 und 6 Buchstaben): Die
+ * am schnellsten ist. Dann legt jeder 3 Wörter hintereinander (bei Mittel 4, 5 und 6 Buchstaben, je nach Stufe kürzer oder länger): Die
  * Buchstaben erscheinen gemischt, wer sie in der richtigen Reihenfolge antippt, hat das Wort.
  * Jedes Wort aus der Prüfwortliste, das alle Buchstaben nutzt, zählt. Innerhalb der 30 s darf man
  * beliebig oft neu legen; nicht geschafft zählt mit 30 s. Chips nach Platz (Gesamtzeit), wer ein
@@ -210,13 +210,15 @@ export const buchstabensalat: Minispiel<BuchstabensalatZustand, BuchstabensalatA
     const lobby = kontext.modus === 'lobby';
     // Pro Länge so viele Wörter wie nötig (Lobby: eines für alle).
     const anzahl = zeitrennenAufgaben(teilnehmer.length, kontext.modus);
-    const proLaenge = BUCHSTABENSALAT.laengen.slice(0, anzahl).map((laenge) =>
-      zieheWoerter(laenge, lobby ? 1 : teilnehmer.length, benutzt, zufall).map((w) => ({
-        wortId: w.id,
-        wort: w.wort,
-        steine: mische(w.wort, zufall),
-      })),
-    );
+    const proLaenge = BUCHSTABENSALAT.laengen[kontext.schwierigkeit ?? 2]
+      .slice(0, anzahl)
+      .map((laenge) =>
+        zieheWoerter(laenge, lobby ? 1 : teilnehmer.length, benutzt, zufall).map((w) => ({
+          wortId: w.id,
+          wort: w.wort,
+          steine: mische(w.wort, zufall),
+        })),
+      );
     const aufgaben = Object.fromEntries(
       teilnehmer.map((id, i) => [id, proLaenge.map((liste) => liste[lobby ? 0 : i]!)]),
     );

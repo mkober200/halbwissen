@@ -64,7 +64,8 @@ export function leseRaumWert(
       (['warteraum', 'partie', 'beendet'] as const).find((s) => s === m.status) ?? 'warteraum',
     einstellungen: {
       laenge: text(einstellungen?.laenge, 'normal'),
-      altersstufe: text(einstellungen?.altersstufe, 'standard'),
+      schwierigkeit: ([1, 2, 3] as const).find((s) => s === einstellungen?.schwierigkeit) ?? 2,
+      ab18: einstellungen?.ab18 === true,
     } as RaumEinstellungen,
     mitglieder: liste,
     gesperrt: Object.keys(objekt(gesperrt) ?? {}),

@@ -119,7 +119,7 @@ describe('Ablage (Web-App)', () => {
       laenge: 'normal',
       spieler,
       seed: 5,
-      inhalte: inhaltsQuelle(ladeGebuendeltePools(), {}, 'standard'),
+      inhalte: inhaltsQuelle(ladeGebuendeltePools(), {}, { schwierigkeit: 2, ab18: false }),
     });
     if (!r.ok) throw new Error(r.grund);
     const stand: Spielstand = {

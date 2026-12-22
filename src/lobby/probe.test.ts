@@ -9,7 +9,11 @@ const welt = probewelt;
 describe('Probe-Lobby', () => {
   it('füllt einen erstellten Raum nach und nach mit drei Mitspielern', async () => {
     const w = welt();
-    const zugang = await w.dienst.erstelleRaum(ICH, { laenge: 'kurz', altersstufe: 'standard' });
+    const zugang = await w.dienst.erstelleRaum(ICH, {
+      laenge: 'kurz',
+      schwierigkeit: 2,
+      ab18: false,
+    });
     if (!zugang.ok) throw new Error(zugang.grund);
     const ich = w.verbinde(w.dienst, zugang.wert);
     expect(ich.sicht().raum.mitglieder).toHaveLength(1);
@@ -28,7 +32,7 @@ describe('Probe-Lobby', () => {
     const w = welt();
     const zugang = await w.dienst.erstelleRaum(
       { ...ICH, name: ' mia ' },
-      { laenge: 'kurz', altersstufe: 'standard' },
+      { laenge: 'kurz', schwierigkeit: 2, ab18: false },
     );
     if (!zugang.ok) throw new Error(zugang.grund);
     const ich = w.verbinde(w.dienst, zugang.wert);
@@ -39,7 +43,11 @@ describe('Probe-Lobby', () => {
 
   it('spielt als Host eine ganze Partie bis zum Endstand, alle Handys sehen denselben Stand', async () => {
     const w = welt(11);
-    const zugang = await w.dienst.erstelleRaum(ICH, { laenge: 'kurz', altersstufe: 'standard' });
+    const zugang = await w.dienst.erstelleRaum(ICH, {
+      laenge: 'kurz',
+      schwierigkeit: 2,
+      ab18: false,
+    });
     if (!zugang.ok) throw new Error(zugang.grund);
     const ich = w.verbinde(w.dienst, zugang.wert);
     await w.vor(6_000);
@@ -97,7 +105,11 @@ describe('Probe-Lobby', () => {
     const erster = await w.dienst.tritBei('ABCD', ICH, false);
     if (!erster.ok) throw new Error(erster.grund);
     await w.vor(1_000);
-    const zweiter = await w.dienst.erstelleRaum(ICH, { laenge: 'kurz', altersstufe: 'standard' });
+    const zweiter = await w.dienst.erstelleRaum(ICH, {
+      laenge: 'kurz',
+      schwierigkeit: 2,
+      ab18: false,
+    });
     if (!zweiter.ok) throw new Error(zweiter.grund);
     const ich = w.verbinde(w.dienst, zweiter.wert);
     expect(zweiter.wert.raum.code).not.toBe(erster.wert.raum.code);

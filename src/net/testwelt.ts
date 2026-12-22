@@ -13,7 +13,11 @@ import { LobbyVerbindung } from './LobbyVerbindung';
 import type { PartieAnleger } from './sitzung';
 import { TestUhr } from './uhr';
 
-export const TEST_EINSTELLUNGEN: RaumEinstellungen = { laenge: 'kurz', altersstufe: 'standard' };
+export const TEST_EINSTELLUNGEN: RaumEinstellungen = {
+  laenge: 'kurz',
+  schwierigkeit: 2,
+  ab18: false,
+};
 
 export type Handy = { dienst: SpeicherDienst; verbindung: LobbyVerbindung; ich: string };
 

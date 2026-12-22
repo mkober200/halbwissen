@@ -2,9 +2,10 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { ALTERSSTUFEN } from '@/content/schema';
-import type { Altersstufe } from '@/content/ziehen';
+import type { Spielstufe } from '@/content/ziehen';
+import type { Schwierigkeit } from '@/engine/minispiel';
 import { Dialog } from '@/ui/Dialog';
+import { Schalter } from '@/ui/Schalter';
 import { Schrift } from '@/ui/Schrift';
 import { SYMBOL_GEWICHT, symbol } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
@@ -18,13 +19,22 @@ import {
 } from '@/ui/tokens';
 import { Taste } from '@/ui/Taste';
 
-type Props = { wert: Altersstufe; onWahl: (stufe: Altersstufe) => void };
+type Props = { wert: Spielstufe; onWahl: (stufe: Spielstufe) => void };
+
+/** Text-Schlüssel der Schwierigkeiten unter `alter.*`. */
+export const STUFEN_NAMEN = { 1: 'leicht', 2: 'mittel', 3: 'schwer' } as const satisfies Record<
+  Schwierigkeit,
+  string
+>;
+
+const STUFEN = ([1, 2, 3] as const).map((wert) => ({ wert, schluessel: STUFEN_NAMEN[wert] }));
 
 /**
- * Altersstufe beim Start der Partie (DECISIONS.md): drei Knöpfe, jeder sagt, was ihn ausmacht.
- * 18+ erst nach Bestätigung „Alle hier sind mindestens 18“ (SPEC 15.3).
+ * Schwierigkeit beim Start der Partie (DECISIONS.md „Schwierigkeit: Spielstart, 18+-Schalter und
+ * Skill-Spiele“): drei Knöpfe Leicht, Mittel, Schwer, jeder mit einem kurzen Satz, darunter der
+ * 18+-Schalter. 18+ geht nur nach Bestätigung „Alle hier sind mindestens 18“ (SPEC 15.3).
  */
-export function AltersWahl({ wert, onWahl }: Props) {
+export function StufenWahl({ wert, onWahl }: Props) {
   const { t } = useTranslation();
   const { farben, modus } = useTheme();
   const [dialog, setDialog] = useState(false);
@@ -37,16 +47,16 @@ export function AltersWahl({ wert, onWahl }: Props) {
       style={styles.gruppe}
       testID="alters-wahl"
     >
-      {ALTERSSTUFEN.map((stufe) => {
-        const gewaehlt = stufe === wert;
+      {STUFEN.map(({ wert: stufe, schluessel }) => {
+        const gewaehlt = stufe === wert.schwierigkeit;
         return (
           <Taste
             key={stufe}
             accessibilityRole="radio"
             accessibilityState={{ checked: gewaehlt }}
-            accessibilityLabel={`${t(`alter.${stufe}.titel`)}. ${t(`alter.${stufe}.text`)}`}
-            onPress={() => (stufe === 'erwachsen' && !gewaehlt ? setDialog(true) : onWahl(stufe))}
-            testID={`alter-${stufe}`}
+            accessibilityLabel={`${t(`alter.${schluessel}.titel`)}. ${t(`alter.${schluessel}.text`)}`}
+            onPress={() => onWahl({ ...wert, schwierigkeit: stufe })}
+            testID={`alter-${schluessel}`}
             style={({ pressed }) => [
               styles.knopf,
               gewaehlt
@@ -55,9 +65,9 @@ export function AltersWahl({ wert, onWahl }: Props) {
               pressed && styles.gedrueckt,
             ]}
           >
-            <Schrift art="textFett">{t(`alter.${stufe}.titel`)}</Schrift>
+            <Schrift art="textFett">{t(`alter.${schluessel}.titel`)}</Schrift>
             <Schrift art="klein" gedaempft={!gewaehlt}>
-              {t(`alter.${stufe}.text`)}
+              {t(`alter.${schluessel}.text`)}
             </Schrift>
             {gewaehlt ? (
               <View style={[styles.haken, { backgroundColor: farben.akzent }]}>
@@ -67,6 +77,13 @@ export function AltersWahl({ wert, onWahl }: Props) {
           </Taste>
         );
       })}
+      <Schalter
+        titel={t('alter.ab18.titel')}
+        beschreibung={t('alter.ab18.text')}
+        wert={wert.ab18}
+        onAendern={(an) => (an ? setDialog(true) : onWahl({ ...wert, ab18: false }))}
+        testID="alter-ab18"
+      />
       <Dialog
         sichtbar={dialog}
         titel={t('alter.dialogTitel')}
@@ -75,7 +92,7 @@ export function AltersWahl({ wert, onWahl }: Props) {
           titel: t('alter.dialogBestaetigen'),
           onPress: () => {
             setDialog(false);
-            onWahl('erwachsen');
+            onWahl({ ...wert, ab18: true });
           },
         }}
         zweit={{ titel: t('allgemein.abbrechen'), onPress: () => setDialog(false) }}

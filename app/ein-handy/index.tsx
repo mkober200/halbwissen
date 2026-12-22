@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import type { Altersstufe } from '@/content/ziehen';
+import type { Spielstufe } from '@/content/ziehen';
 import { setzeEinstellung, useEinstellung } from '@/einstellungen/store';
 import type { Laenge } from '@/engine/typen';
 import { prognoseMinuten } from '@/engine/dauer';
@@ -23,7 +23,7 @@ import { aktiveSpiele, moeglicheSpiele, passendeLaenge } from '@/partie/hausrege
 import { starteEinHandyPartie } from '@/partie/store';
 import { HausregelnZeile } from '@/partie/ui/HausregelnZeile';
 import { SpieleHinweis } from '@/partie/ui/SpieleHinweis';
-import { AltersWahl } from '@/partie/ui/AltersWahl';
+import { StufenWahl } from '@/partie/ui/StufenWahl';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { holeMitspieler, vergissMitspieler } from '@/partie/mitspielerLaden';
 import { Auswahl } from '@/ui/Auswahl';
@@ -37,9 +37,9 @@ import { abstand, kante, radius, TIPPFLAECHE_MIN } from '@/ui/tokens';
 import { Taste } from '@/ui/Taste';
 
 /**
- * Ein Handy einrichten (SPEC 3.2, 4.1): Spieler, Altersstufe und Länge wählen, dann „Spiel starten“.
+ * Ein Handy einrichten (SPEC 3.2, 4.1): Spieler, Schwierigkeit und Länge wählen, dann „Spiel starten“.
  * Das eigene Profil und die Spieler der letzten Partie sind schon ausgewählt (DECISIONS.md).
- * Die zuletzt gewählte Altersstufe ist vorgewählt, 18+ aber nie: Das muss jede Runde bestätigen.
+ * Die zuletzt gewählte Schwierigkeit ist vorgewählt, 18+ aber nie: Das muss jede Partie bestätigen.
  */
 export default function EinHandy() {
   const { t } = useTranslation();
@@ -48,10 +48,11 @@ export default function EinHandy() {
   const avatar = useEinstellung('avatar');
   const { spieler, vorbelegt } = useSpielerAuswahl();
   const [zuletzt, setZuletzt] = useState<Mitspieler[]>([]);
-  const gespeicherteStufe = useEinstellung('altersstufe');
-  const [altersstufe, setAltersstufe] = useState<Altersstufe>(
-    gespeicherteStufe === 'erwachsen' ? 'standard' : gespeicherteStufe,
-  );
+  const gespeicherteStufe = useEinstellung('schwierigkeit');
+  const [stufe, setStufe] = useState<Spielstufe>({
+    schwierigkeit: gespeicherteStufe,
+    ab18: false,
+  });
   const [laenge, setLaenge] = useState<Laenge>('normal');
   const [startet, setStartet] = useState(false);
   const [bearbeiten, setBearbeiten] = useState(false);
@@ -108,7 +109,7 @@ export default function EinHandy() {
     const ergebnis = await starteEinHandyPartie({
       spieler,
       laenge,
-      altersstufe,
+      stufe,
       joker: jokerAn,
       // Nur mitgeben, wenn etwas abgewählt ist: Dann bleibt eine Revanche nach einem Update offen
       // für neue Spiele.
@@ -241,11 +242,11 @@ export default function EinHandy() {
         <Schrift art="ueberschrift" accessibilityRole="header">
           {t('alter.titel')}
         </Schrift>
-        <AltersWahl
-          wert={altersstufe}
-          onWahl={(stufe) => {
-            setAltersstufe(stufe);
-            void setzeEinstellung('altersstufe', stufe);
+        <StufenWahl
+          wert={stufe}
+          onWahl={(neu) => {
+            setStufe(neu);
+            void setzeEinstellung('schwierigkeit', neu.schwierigkeit);
           }}
         />
       </View>

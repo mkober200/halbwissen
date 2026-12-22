@@ -433,7 +433,8 @@ export class ProbeDienst implements LobbyDienst {
     const host = this.server.handy();
     const raum = await host.erstelleRaum(this.profil(0, vergeben), {
       laenge: 'kurz',
-      altersstufe: 'standard',
+      schwierigkeit: 2,
+      ab18: false,
     });
     if (!raum.ok) return fehler(raum.grund);
     // In der Probe passt jeder Code: Der Raum bekommt seinen eigenen.

@@ -37,7 +37,7 @@ describe('Schema der Einstellungen (SPEC 15.1)', () => {
       farbsehschwaeche: false,
       farbschema: 'system',
       bewegung: 'system',
-      altersstufe: 'standard',
+      schwierigkeit: 2,
       einfuehrungGesehen: false,
       joker: true,
       abgewaehlteSpiele: [],
@@ -54,13 +54,13 @@ describe('Schema der Einstellungen (SPEC 15.1)', () => {
       haptik: 'ja',
       schriftgroesse: 'riesig',
       avatar: { figur: 30, farbe: 2 },
-      altersstufe: 'erwachsen',
+      schwierigkeit: 3,
     });
     expect(gelesen.name).toBe('Lea');
     expect(gelesen.haptik).toBe(true);
     expect(gelesen.schriftgroesse).toBe('system');
     expect(gelesen.avatar).toBeNull();
-    expect(gelesen.altersstufe).toBe('erwachsen');
+    expect(gelesen.schwierigkeit).toBe(3);
   });
 
   it('kürzt zu lange Namen', () => {

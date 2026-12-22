@@ -251,3 +251,23 @@ describe('Buchstabensalat (SPEC 6.22, DECISIONS.md)', () => {
     expect(anzahlAufgaben(lobby)).toBe(3);
   });
 });
+
+describe('Buchstabensalat: Schwierigkeit (DECISIONS.md „Schwierigkeit: Spielstart, 18+-Schalter und Skill-Spiele“)', () => {
+  it('legt bei Leicht kürzere und bei Schwer längere Wörter, für jeden Spieler', () => {
+    const zwoelf = spielerListe(12);
+    for (const [schwierigkeit, laengen] of [
+      [1, [4, 4, 5]],
+      [2, [4, 5, 6]],
+      [3, [5, 6, 7]],
+    ] as const) {
+      const z = buchstabensalat.start(
+        { spieler: zwoelf.slice(0, 5), modus: 'einHandy', schwierigkeit },
+        [],
+        new Zufall(7),
+      );
+      for (const s of zwoelf.slice(0, 5)) {
+        expect(z.aufgaben[s.id]!.map((a) => [...a.wort].length)).toEqual(laengen);
+      }
+    }
+  });
+});

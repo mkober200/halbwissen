@@ -39,7 +39,7 @@ function warteraum(spieler: number, weitereZuschauer = 0): LobbySicht {
       code: 'ABCD',
       hostId: 'm1',
       status: 'warteraum',
-      einstellungen: { laenge: 'normal', altersstufe: 'standard' },
+      einstellungen: { laenge: 'normal', schwierigkeit: 2, ab18: false },
       mitglieder: [
         ...Array.from({ length: spieler }, (_, i) => mitglied(i + 1)),
         { ...mitglied(90, 'zuschauer'), id: 'tv', name: 'Fernseher' },

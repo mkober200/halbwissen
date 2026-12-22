@@ -887,7 +887,7 @@ Ziel: in weniger als einer Minute spielbereit. Ein „Überspringen“-Knopf ist
 - Schriftgröße: System oder „Groß“
 - Modus für Farbsehschwäche (zusätzliche Symbole und Muster statt nur Farben)
 - Bewegung reduzieren (folgt standardmäßig der Systemeinstellung)
-- Altersstufe für eigene Partien (Abschnitt 15.3)
+- Schwierigkeit für eigene Partien (Abschnitt 15.3)
 - Einführung ansehen
 - Spiele (Spielübersicht)
 - Fehler melden / Feedback
@@ -907,15 +907,19 @@ Ziel: in weniger als einer Minute spielbereit. Ein „Überspringen“-Knopf ist
 
 Die Hausregeln einer Gruppe werden gespeichert und bei der nächsten Partie vorausgewählt.
 
-### 15.3 Altersstufen
+### 15.3 Schwierigkeit und 18+
 
-| Stufe | Inhalt | Standard |
+Beim Start der Partie (Ein Handy) bzw. im Warteraum (Lobby, nur der Host) wählt man eine Schwierigkeit und darunter einen Schalter 18+ (DECISIONS.md „Schwierigkeit: Spielstart, 18+-Schalter und Skill-Spiele“).
+
+| Stufe | Text unter dem Knopf | Standard |
 | --- | --- | --- |
-| Familie | kinderfreundlich, kein Alkohol, nichts Freches | |
-| Standard | locker, leicht frech, kein Alkohol-Schwerpunkt, nichts Zweideutiges | vorausgewählt |
-| Erwachsene (18+) | Party, Alkohol, leicht zweideutig, nie explizit | nur nach Bestätigung „Alle hier sind mindestens 18“ |
+| Leicht | Fragen für die ganze Runde. Hier kann jeder mitreden. | |
+| Mittel | Schon anspruchsvoller, aber trotzdem gut machbar. | vorausgewählt, danach die zuletzt gewählte |
+| Schwer | Anspruchsvolle Fragen, die ein gutes Allgemeinwissen voraussetzen. | |
 
-Jeder Inhaltseintrag hat eine Altersstufe. Eine Partie zeigt nur Einträge ihrer Stufe und darunter.
+- Jeder Inhaltseintrag hat eine Schwierigkeit 1 (Leicht), 2 (Mittel) oder 3 (Schwer). In den Wissensspielen kommt zuerst die gewählte Stufe, dann Mittel, dann der Rest, erst danach schon Gesehenes. Merk dir das zeigt je nach Stufe mehr Symbole, Buchstabensalat längere Wörter.
+- Schalter 18+ (zu jeder Stufe): spicy Fragen bei „Wer von uns …?“ und „Ganz ehrlich“ (dort kommen sie zuerst), dazu wenige Fragen rund um Party und Alkohol. Nie explizit. Nie vorausgewählt, nur nach Bestätigung „Alle hier sind mindestens 18“; eine Revanche behält ihn.
+- Jeder Inhaltseintrag hat außerdem eine Altersstufe. Einträge der Altersstufe „erwachsen“ erscheinen nur mit Schalter 18+; „familie“ und „standard“ erscheinen immer.
 
 ### 15.4 Freitext-Moderation
 

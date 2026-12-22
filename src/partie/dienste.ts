@@ -90,7 +90,7 @@ export function richtePartieDiensteEin(): void {
       new FluechtigerGespieltSpeicher(),
     ),
     appStand,
-    altersstufe: () => useEinstellungsStore.getState().werte.altersstufe,
+    schwierigkeit: () => useEinstellungsStore.getState().werte.schwierigkeit,
   });
   void ladeVerlauf();
   // Geht die App in den Hintergrund, wird der Stand sofort geschrieben, nicht erst gleich.
