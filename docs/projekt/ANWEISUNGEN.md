@@ -71,3 +71,4 @@ Diesen Text in **Project settings > General > Project instructions** einfügen. 
 - `faktencheck`: prüft Fakteninhalte, ändert nichts (Sonnet, medium).
 - `fragen-autor`: schreibt neue Inhaltspakete nach allen Regeln (Opus, medium).
 - `testversion`: lädt eine Testversion hoch und erzeugt den QR-Code (Haiku, low).
+- `pruefer`: Prüfung vor jeder Veröffentlichung (Technik, EU AI Act, KI-Hinweise, Datenschutz, Impressum, Kontakt, Lizenzen), verschlankt Code ohne sichtbare Änderung, bereitet die Store-Einträge vor; mit „nur Bericht“ ändert er nichts (Opus, high).

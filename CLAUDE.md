@@ -42,6 +42,8 @@ Lies vor jeder Aufgabe die betroffenen Abschnitte. Offene Entscheidungen stehen 
 - fragen-autor: schreibt neue Inhaltspakete nach allen Regeln.
 - testversion: lädt eine Testversion hoch und erzeugt den QR-Code.
 - store-pruefung: prüft vor dem Hochladen in die Stores die technischen Vorgaben (docs/store/), ändert nichts.
+- rechtspruefung: prüft rechtliche Risiken (docs/recht/), ändert nichts.
+- pruefer: Prüfung vor jeder Veröffentlichung (Technik, EU AI Act und KI-Hinweise, Datenschutz, Impressum, Kontakt, Lizenzen), verschlankt Code ohne sichtbare Änderung, bereitet die Store-Einträge vor. Mit „nur Bericht“ ändert er nichts. Lädt nie selbst in die Stores hoch.
 - Projekt-Anweisungen und Startwissen für ein Claude-Code-Projekt stehen in docs/projekt/.
 
 ## Befehle
