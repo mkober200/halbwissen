@@ -724,6 +724,7 @@ function Inhalt({
           {/* Beim Host geht es nach 5 Sekunden von selbst weiter; seine Sitzung zählt mit. */}
           <Zwischenstand
             zustand={z}
+            ich={zuschauer ? undefined : ich}
             onWeiter={() => {
               if (istHost) sendeLobby({ typ: 'weiter' });
             }}

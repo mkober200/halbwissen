@@ -16,6 +16,7 @@ import {
 import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
+import { useErgebnisKlang } from '@/ui/ergebnisKlang';
 import { useBandFarbe } from '@/ui/Kopfband';
 import { Schrift } from '@/ui/Schrift';
 import { useTheme } from '@/ui/theme';
@@ -283,6 +284,7 @@ export function Werte({
 function ZugErgebnis({ zustand: z, spieler, senden }: Props) {
   const { t } = useTranslation();
   const zug = z.zuege[z.zuege.length - 1];
+  useErgebnisKlang(zug ? zug.raus.length === 0 : null, z.zuege.length);
   if (!zug) return null;
   const wer = zug.fuer[0];
   const name = wer ? spielerMitId(spieler, wer).name : '';

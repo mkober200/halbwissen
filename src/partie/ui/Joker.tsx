@@ -19,6 +19,7 @@ import {
 } from '@/engine/partie';
 import type { SpielerId } from '@/engine/typen';
 import { KARTEN } from '@/games/karten';
+import { useKlang } from '@/ui/klang';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { jokerSymbol, SYMBOL_GEWICHT, symbol } from '@/ui/symbole';
@@ -166,6 +167,7 @@ export function JokerLeiste({
   const { t } = useTranslation();
   const { farben } = useTheme();
   const [offen, setOffen] = useState(false);
+  const klang = useKlang();
   if (!z.joker.an) return null;
   const jemand = z.spieler.some((s) => jokerSperre(z, s.id) === null);
 
@@ -208,6 +210,7 @@ export function JokerLeiste({
         zustand={z}
         onFertig={(spieler, ziel) => {
           setOffen(false);
+          klang('joker');
           senden({ typ: 'joker', spieler, ...(ziel ? { ziel } : {}) });
         }}
         onAbbrechen={() => setOffen(false)}

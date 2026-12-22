@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import { useErgebnisKlang } from '@/ui/ergebnisKlang';
 import { useBandFarbe } from '@/ui/Kopfband';
 import { useLobbyZug } from './LobbyZugKontext';
 import { Schrift } from '@/ui/Schrift';
@@ -127,6 +128,7 @@ export function AntwortOption({
 /** „Richtig!“ oder „Leider falsch.“ unter den Antworten. */
 export function RueckmeldungZeile({ richtig }: { richtig: boolean }) {
   const { t } = useTranslation();
+  useErgebnisKlang(richtig);
   const { farben } = useTheme();
   return (
     <Schrift

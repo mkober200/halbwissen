@@ -21,6 +21,15 @@ const DATEIEN = {
   tick: require('../../assets/klaenge/tick.wav') as number,
   trommel: require('../../assets/klaenge/trommel.wav') as number,
   walze: require('../../assets/klaenge/walze.wav') as number,
+  richtig: require('../../assets/klaenge/richtig.wav') as number,
+  falsch: require('../../assets/klaenge/falsch.wav') as number,
+  chipsPlus: require('../../assets/klaenge/chipsPlus.wav') as number,
+  chipsMinus: require('../../assets/klaenge/chipsMinus.wav') as number,
+  karte: require('../../assets/klaenge/karte.wav') as number,
+  zeitUm: require('../../assets/klaenge/zeitUm.wav') as number,
+  beitritt: require('../../assets/klaenge/beitritt.wav') as number,
+  buchstaben: require('../../assets/klaenge/buchstaben.wav') as number,
+  joker: require('../../assets/klaenge/joker.wav') as number,
   fanfare: require('../../assets/klaenge/fanfare.mp3') as number,
 } as const;
 

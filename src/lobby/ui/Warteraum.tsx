@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, Share, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -12,6 +12,7 @@ import { aktiveSpiele, moeglicheSpiele, passendeLaenge } from '@/partie/hausrege
 import { SpieleHinweis } from '@/partie/ui/SpieleHinweis';
 import { AltersWahl } from '@/partie/ui/AltersWahl';
 import { HausregelnZeile } from '@/partie/ui/HausregelnZeile';
+import { useKlang } from '@/ui/klang';
 import { Auswahl } from '@/ui/Auswahl';
 import { Avatar } from '@/ui/Avatar';
 import { Banner } from '@/ui/Banner';
@@ -62,6 +63,13 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
   const spieler = spielerIm(raum);
   const zuschauer = zuschauerIm(raum);
   const genug = spieler.length >= SPIELER_MIN;
+  // Kommt ein Spieler dazu, macht es leise „Plopp“ (Zuschauer nicht, das wären zu viele).
+  const klang = useKlang();
+  const anzahlVorher = useRef(spieler.length);
+  useEffect(() => {
+    if (spieler.length > anzahlVorher.current) klang('beitritt');
+    anzahlVorher.current = spieler.length;
+  }, [spieler.length, klang]);
   const host = raum.mitglieder.find((m) => m.id === raum.hostId);
   const { laenge, altersstufe } = raum.einstellungen;
   // Hausregeln vom Handy des Hosts (SPEC 15.2); die anderen sehen sie nicht.

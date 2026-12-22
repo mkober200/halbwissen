@@ -19,6 +19,7 @@ import Animated, {
 
 import type { JokerTyp } from '@/engine/joker';
 import type { Spieler } from '@/engine/typen';
+import { useKlang } from '@/ui/klang';
 import { Avatar } from '@/ui/Avatar';
 import { JokerKarte } from '@/ui/JokerKarte';
 import { Knopf } from '@/ui/Knopf';
@@ -164,6 +165,7 @@ function VerdeckteKarte({
   const hervor = useSharedValue(0);
   const leiser = useSharedValue(0);
   const gewaehlt = gezogen === index;
+  const klang = useKlang();
 
   // Austeilen: von unten hereinfliegen, leicht gedreht, nacheinander.
   useEffect(() => {
@@ -186,7 +188,10 @@ function VerdeckteKarte({
     );
     if (andere) {
       leiser.set(withDelay(verzoegerung, withTiming(1, { duration: dauer })));
-    } else if (!reduziert) {
+    } else {
+      klang('karte');
+    }
+    if (!andere && !reduziert) {
       hervor.set(
         withSequence(
           withTiming(1, { duration: dauer / 2, easing: Easing.out(Easing.quad) }),
@@ -194,7 +199,7 @@ function VerdeckteKarte({
         ),
       );
     }
-  }, [gezogen, hervor, index, leiser, reduziert, seite]);
+  }, [gezogen, hervor, index, leiser, reduziert, seite, klang]);
 
   const neigung = [-4, 3, -2, 5][index] ?? 0;
   const lage = useAnimatedStyle(() => ({

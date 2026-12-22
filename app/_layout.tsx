@@ -18,6 +18,7 @@ import { sperreHochformat } from '@/lobby/ui/querformat';
 import { richtePartieDiensteEin } from '@/partie/dienste';
 import { ladeKlaenge } from '@/ui/klang';
 import { WebRand } from '@/ui/WebRand';
+import { ZeitUmEinblendung } from '@/ui/ZeitUmEinblendung';
 import { useTheme } from '@/ui/theme';
 import { schriftfamilie } from '@/ui/tokens';
 
@@ -80,6 +81,7 @@ export default function RootLayout() {
         <Stack.Screen name="lobby/raum" options={{ gestureEnabled: false, animation: 'fade' }} />
         <Stack.Screen name="join/[code]" options={{ animation: 'none' }} />
       </Stack>
+      <ZeitUmEinblendung />
     </WebRand>
   );
 }

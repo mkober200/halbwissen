@@ -28,6 +28,8 @@ import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
 import { RUECKMELDUNG_MS } from '@/partie/ui/Rueckmeldung';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
+import { useKlang } from '@/ui/klang';
+import { useErgebnisKlang } from '@/ui/ergebnisKlang';
 import { Avatar } from '@/ui/Avatar';
 import { Schrift } from '@/ui/Schrift';
 import { useTheme } from '@/ui/theme';
@@ -154,6 +156,8 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
   // Indizes der angetippten Steine, in Reihenfolge.
   const [gelegt, setGelegt] = useState<number[]>([]);
   const [ergebnis, setErgebnis] = useState<'richtig' | 'falsch' | null>(null);
+  useErgebnisKlang(ergebnis === null ? null : ergebnis === 'richtig');
+  const klang = useKlang();
   // Zeit abgelaufen: Die Lösung fliegt Buchstabe für Buchstabe in die Felder (Wunsch des Nutzers).
   const [aufloesen, setAufloesen] = useState(false);
   const [angekommen, setAngekommen] = useState(0);
@@ -206,6 +210,7 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
     setAufloesen(true);
     setAngekommen(0);
     haptik('fehler');
+    klang('buchstaben');
     const neu = plan.map((_, k) => ({ weg: weg(k), wert: new Animated.Value(0) }));
     setFlieger(neu);
     Animated.stagger(

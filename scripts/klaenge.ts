@@ -13,7 +13,19 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { WALZE_MS, walzeKlackZeiten } from '../src/partie/walzeTakt';
-import { alsWav, basstrommel, beckenSchlag, klack, RATE, snare, zufall } from './klangBausteine';
+import {
+  alsWav,
+  basstrommel,
+  beckenSchlag,
+  dumpf,
+  holz,
+  klack,
+  marimba,
+  RATE,
+  rauschen,
+  snare,
+  zufall,
+} from './klangBausteine';
 
 const ordner = join(__dirname, '..', 'assets', 'klaenge');
 mkdirSync(ordner, { recursive: true });
@@ -36,6 +48,121 @@ const walze = new Float32Array(Math.floor((WALZE_MS / 1000 + 0.3) * RATE));
   basstrommel(walze, WALZE_MS / 1000, 0.25, 0.06);
 }
 writeFileSync(join(ordner, 'walze.wav'), alsWav(walze));
+
+// Spielklänge, die der Nutzer am 22.12. aus Vorschlägen ausgesucht hat (Holz, Chips, Karten;
+// keine hohen Töne).
+const neu = (s: number) => new Float32Array(Math.floor(s * RATE));
+{
+  // Richtig: zwei warme Marimba-Töne aufwärts (c' → g').
+  const p = neu(1.0);
+  marimba(p, 0, 60, 0.8);
+  marimba(p, 0.11, 67, 1);
+  marimba(p, 0.11, 55, 0.35);
+  writeFileSync(join(ordner, 'richtig.wav'), alsWav(p));
+}
+{
+  // Falsch: zwei tiefe, weiche Holzklopfer abwärts, nicht hämisch.
+  const p = neu(0.6);
+  holz(p, 0, 260, 1, 2);
+  holz(p, 0.14, 175, 1, 3);
+  writeFileSync(join(ordner, 'falsch.wav'), alsWav(p, RATE, 0.7));
+}
+{
+  // Chips gewonnen: Chips prasseln auf den Stapel, erst viele, dann wenige.
+  const p = neu(1.2);
+  const r = zufall(9);
+  for (let k = 0; k < 18; k += 1) {
+    const t = 0.9 * (1 - Math.sqrt(1 - k / 18));
+    klack(p, t + r() * 0.01, 0.6 + r() * 0.4, 0.9 + r() * 0.2, 50 + k);
+  }
+  writeFileSync(join(ordner, 'chipsPlus.wav'), alsWav(p));
+}
+{
+  // Chips verloren: Der Stapel wird über den Filz weggeschoben, ein paar Chips klappern nach.
+  const p = neu(1.0);
+  rauschen(
+    p,
+    0,
+    0.55,
+    (x) => Math.sin(Math.PI * x) ** 1.5,
+    (x) => 0.04 + 0.05 * (1 - x),
+    1.6,
+    7,
+  );
+  const r = zufall(4);
+  for (let k = 0; k < 4; k += 1)
+    klack(p, 0.45 + k * 0.09 + r() * 0.02, 0.35 - k * 0.06, 0.85, 80 + k);
+  writeFileSync(join(ordner, 'chipsMinus.wav'), alsWav(p, RATE, 0.6));
+}
+{
+  // Karte umdrehen: kurzes Wischen, dann liegt die Karte auf dem Tisch.
+  const p = neu(0.45);
+  rauschen(
+    p,
+    0,
+    0.16,
+    (x) => Math.sin(Math.PI * x),
+    (x) => 0.08 + 0.25 * x,
+    1.4,
+    11,
+  );
+  holz(p, 0.16, 210, 0.35, 6);
+  writeFileSync(join(ordner, 'karte.wav'), alsWav(p, RATE, 0.65));
+}
+{
+  // Zeit um: tiefer Marimba-Akkord, zweimal angeschlagen.
+  const p = neu(1.6);
+  for (const t of [0, 0.16]) for (const n of [48, 55, 60]) marimba(p, t, n, t ? 0.9 : 0.5, 0.5);
+  writeFileSync(join(ordner, 'zeitUm.wav'), alsWav(p, RATE, 0.7));
+}
+{
+  // Jemand kommt in die Lobby: weiches „Plopp“.
+  const p = neu(0.4);
+  let ph = 0;
+  for (let i = 0; i < 0.3 * RATE; i += 1) {
+    const t = i / RATE;
+    ph += (2 * Math.PI * (180 + 260 * Math.min(1, t / 0.06))) / RATE;
+    p[i]! += Math.sin(ph) * Math.exp(-t / 0.07) * Math.min(1, t / 0.004);
+  }
+  writeFileSync(join(ordner, 'beitritt.wav'), alsWav(p, RATE, 0.6));
+}
+{
+  // Buchstaben fliegen an ihren Platz (Buchstabensalat): schnelle Holztöne aufwärts.
+  const p = neu(1.3);
+  [57, 59, 60, 62, 64, 65, 67, 69].forEach((n, k) => {
+    rauschen(
+      p,
+      k * 0.1,
+      0.07,
+      (x) => Math.sin(Math.PI * x),
+      () => 0.15,
+      0.25,
+      40 + k,
+    );
+    marimba(p, k * 0.1 + 0.06, n, 0.5, 0.18);
+  });
+  marimba(p, 0.86, 72, 0.4, 0.5);
+  marimba(p, 0.86, 60, 0.6, 0.5);
+  writeFileSync(join(ordner, 'buchstaben.wav'), alsWav(p, RATE, 0.7));
+}
+{
+  // Joker eingesetzt: Karte knallt auf den Tisch, dazu ein kurzer tiefer Akzent.
+  const p = neu(0.9);
+  rauschen(
+    p,
+    0,
+    0.1,
+    (x) => x,
+    () => 0.2,
+    1.2,
+    51,
+  );
+  holz(p, 0.1, 160, 1, 52);
+  dumpf(p, 0.1, 70, 0.9, 0.15);
+  marimba(p, 0.12, 48, 0.4, 0.4);
+  marimba(p, 0.12, 55, 0.3, 0.4);
+  writeFileSync(join(ordner, 'joker.wav'), alsWav(p, RATE, 0.75));
+}
 
 // Tick: ein ganz kurzes, leises Klicken wie ein Rasten am Drehrad (Einsatz-Regler).
 const tick = new Float32Array(Math.floor(0.03 * RATE));
@@ -190,7 +317,7 @@ function kontrabass(startS: number, note: number, laut: number) {
   });
 }
 
-const rauschen = zufall(112);
+const musikRauschen = zufall(112);
 /**
  * Becken (Ride), bewusst weich: nur gefiltertes Rauschen, keine metallischen Sinustöne (die
  * klangen wie Quietschen).
@@ -199,7 +326,7 @@ function becken(startS: number, laut: number) {
   let a = 0;
   let b = 0;
   schreibe(startS, 0.5, (t) => {
-    const r = rauschen() * 2 - 1;
+    const r = musikRauschen() * 2 - 1;
     a += 0.6 * (r - a);
     b += 0.5 * (a - b);
     return (a - b) * laut * 0.1 * Math.min(1, t / 0.002) * Math.exp(-t / 0.12);
@@ -212,7 +339,7 @@ function besen(startS: number, laut: number) {
   let a = 0;
   let b = 0;
   schreibe(startS, dauer, (t) => {
-    const r = rauschen() * 2 - 1;
+    const r = musikRauschen() * 2 - 1;
     a += 0.3 * (r - a);
     b += 0.4 * (r - a - b);
     return b * laut * 0.25 * Math.sin(Math.PI * Math.min(1, t / dauer)) ** 1.5;
@@ -300,6 +427,4 @@ for (const staerke of [0.5, 0.5]) {
 // hörbare Lücke.
 writeFileSync(join(ordner, 'musik.wav'), alsWav(musik, MUSIK_RATE, 0.5, false));
 
-console.log(
-  'Klänge erzeugt: chip.wav, walze.wav, tick.wav, stapel.wav, trommel.wav, musik.wav in assets/klaenge',
-);
+console.log('Klänge erzeugt in assets/klaenge');

@@ -3,8 +3,10 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { type PartieZustand, veraenderung } from '@/engine/partie';
+import type { SpielerId } from '@/engine/typen';
 import { RETTUNGSRING } from '@/engine/scoring';
 import { ZWISCHENSTAND_MS } from '@/engine/timer';
+import { useKlang } from '@/ui/klang';
 import { Fortschritt } from '@/ui/Banner';
 import { Schrift } from '@/ui/Schrift';
 import { useTheme } from '@/ui/theme';
@@ -20,13 +22,27 @@ import { plaetzeNachChips, Rangliste } from './Rangliste';
 export function Zwischenstand({
   zustand: z,
   onWeiter,
+  ich,
 }: {
   zustand: PartieZustand;
   onWeiter: () => void;
+  /** Lobby: der eigene Spieler; der Klang richtet sich nach den eigenen Chips. */
+  ich?: SpielerId;
 }) {
   const { t } = useTranslation();
   const { farben } = useTheme();
   const delta = veraenderung(z);
+  const klang = useKlang();
+
+  // Chips-Klang beim Erscheinen: am einen Handy prasseln Chips, sobald jemand gewonnen hat,
+  // sonst rutschen sie weg, wenn jemand verloren hat. In der Lobby zählen die eigenen Chips.
+  useEffect(() => {
+    const werte = ich !== undefined ? [delta[ich] ?? 0] : Object.values(delta);
+    if (werte.some((d) => d > 0)) klang('chipsPlus');
+    else if (werte.some((d) => d < 0)) klang('chipsMinus');
+    // Nur einmal beim Erscheinen.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const ring = new Set(z.rettungsring);
   // Joker, die vor der Runde verdeckt waren, werden jetzt aufgedeckt (DECISIONS.md).
   const aufgedeckt = z.joker.runde.filter((e) => e.ziel !== undefined);

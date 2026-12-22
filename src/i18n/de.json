@@ -159,7 +159,8 @@
   },
   "timer": {
     "rest_one": "Noch {{count}} Sekunde",
-    "rest_other": "Noch {{count}} Sekunden"
+    "rest_other": "Noch {{count}} Sekunden",
+    "zeitUm": "Zeit um!"
   },
   "zahleneingabe": {
     "anzeige": "Eingabe: {{zahl}} {{einheit}}",

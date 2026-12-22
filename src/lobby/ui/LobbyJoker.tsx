@@ -13,6 +13,7 @@ import type { PrivateSicht } from '@/engine/sicht';
 import type { Spieler, SpielerId } from '@/engine/typen';
 import { SpielerWahl } from '@/partie/ui/gemeinsam';
 import { jokerAnsage } from '@/partie/ui/Joker';
+import { useKlang } from '@/ui/klang';
 import { Dialog } from '@/ui/Dialog';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
@@ -47,6 +48,7 @@ export function LobbyJokerLeiste({ zustand: z, privat, ich, spieler, senden }: P
   const { t } = useTranslation();
   const { farben } = useTheme();
   const [offen, setOffen] = useState(false);
+  const klang = useKlang();
   if (!z.joker.an) return null;
   const karte = privat?.joker.karte ?? null;
   const sperre = privat?.joker.sperre ?? null;
@@ -55,6 +57,7 @@ export function LobbyJokerLeiste({ zustand: z, privat, ich, spieler, senden }: P
   const grund = sperre && sperre in GRUND ? t(GRUND[sperre as keyof typeof GRUND]) : null;
   const einsetzen = (ziel?: SpielerId) => {
     setOffen(false);
+    klang('joker');
     senden({ typ: 'joker', spieler: ich, ...(ziel ? { ziel } : {}) });
   };
 

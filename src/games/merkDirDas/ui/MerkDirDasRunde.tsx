@@ -22,6 +22,7 @@ import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
 import { RUECKMELDUNG_MS } from '@/partie/ui/Rueckmeldung';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
+import { useKlang } from '@/ui/klang';
 import { Schrift } from '@/ui/Schrift';
 import { SYMBOL_GEWICHT } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
@@ -116,6 +117,7 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
   const { t } = useTranslation();
   const { farben } = useTheme();
   const haptik = useHaptik();
+  const klang = useKlang();
   const [phase, setPhase] = useState<Phase>('bereit');
   const [getippt, setGetippt] = useState<string | null>(null);
   const [zeitUm, setZeitUm] = useState(false);
@@ -151,6 +153,7 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
     const zeitMs = Math.max(0, Math.round(jetzt() - beginn.current));
     const richtig = id === aufgabe.loesung;
     haptik(richtig ? 'erfolg' : 'fehler');
+    klang(richtig ? 'richtig' : 'falsch');
     if (!richtig && versuche.length + 1 < MERK_DIR_DAS.fehlerMax) {
       // 5 s Strafe: Das Symbol wird rot und gesperrt, die Zeit läuft weiter.
       senden({ typ: 'antwort', spieler: wer, wahl: id, zeitMs });

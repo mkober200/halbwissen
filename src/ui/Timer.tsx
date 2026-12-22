@@ -12,9 +12,11 @@ import Svg, { Circle } from 'react-native-svg';
 
 import { mitTempo } from '@/engine/timer';
 
+import { useKlang } from './klang';
 import { Schrift } from './Schrift';
 import { useTempo } from './tempo';
 import { useTheme } from './theme';
+import { zeigeZeitUm } from './ZeitUmEinblendung';
 import { useHaptik } from './zugang';
 
 type Props = {
@@ -56,6 +58,8 @@ const AnimatedCircle = Animated.createAnimatedComponent(Circle);
  * ruckelnder Darstellung nicht abdriftet. In den letzten 5 Sekunden wird er rot und das
  * Handy vibriert jede Sekunde einmal kurz (bei 5, 4, 3, 2 und 1), am Ende noch einmal
  * (SPEC 4.8, 16.5, DECISIONS.md „Timer: in den letzten 5 Sekunden vibriert es jede Sekunde“).
+ * Bei 0 kommt der Klang „Zeit um“ und der Schriftzug „Zeit um!“ (DECISIONS.md „Neue Klänge“);
+ * mit `leise` nicht.
  */
 export function Timer({ dauerMs: grundMs, festeZeit = false, ...rest }: Props) {
   const tempo = useTempo();
@@ -77,6 +81,8 @@ function TimerRing({
   const { farben } = useTheme();
   const haptikAn = useHaptik();
   const haptik = leise ? KEINE_HAPTIK : haptikAn;
+  const klangAn = useKlang();
+  const klang = leise ? KEINE_HAPTIK : klangAn;
   const [anfang] = useState(() => {
     const start = !bis ? dauerMs : bis.endet !== null ? bis.endet - Date.now() : bis.restMs;
     return Math.max(0, Math.min(dauerMs, start));
@@ -115,6 +121,11 @@ function TimerRing({
         fertig.current = true;
         clearInterval(takt);
         haptik('warnung');
+        if (!leise) {
+          // Zeit um: Klang und großer Schriftzug über dem Bildschirm (Wunsch des Nutzers 22.12.).
+          klang('zeitUm');
+          zeigeZeitUm();
+        }
         beiAblauf.current?.();
       }
     }, TAKT_MS);
@@ -123,7 +134,7 @@ function TimerRing({
       clearInterval(takt);
       rest.current = Math.max(0, ende - Date.now());
     };
-  }, [laeuft, dauerMs, anteil, haptik]);
+  }, [laeuft, dauerMs, anteil, haptik, klang, leise]);
 
   const sekunden = Math.ceil(restMs / 1000);
   const warnung = restMs <= WARNZEIT_MS;

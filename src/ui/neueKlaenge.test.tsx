@@ -1,0 +1,59 @@
+import '@/i18n';
+import { act, render, renderHook, screen } from '@testing-library/react-native';
+
+import { useErgebnisKlang } from './ergebnisKlang';
+import { Timer } from './Timer';
+import { ZEIT_UM_MS, ZeitUmEinblendung } from './ZeitUmEinblendung';
+
+const mockKlang = jest.fn();
+jest.mock('@/ui/klang', () => ({ useKlang: () => mockKlang }));
+
+const gespielt = (name: string) => mockKlang.mock.calls.filter(([k]) => k === name).length;
+
+describe('Neue Klänge (DECISIONS.md „Neue Klänge“)', () => {
+  beforeEach(() => mockKlang.mockClear());
+
+  it('spielt richtig oder falsch einmal pro Tipp', async () => {
+    const { rerender } = await renderHook(
+      ({ e, k }: { e: boolean | null; k: number }) => useErgebnisKlang(e, k),
+      { initialProps: { e: null as boolean | null, k: 0 } },
+    );
+    expect(mockKlang).not.toHaveBeenCalled();
+    await rerender({ e: true, k: 1 });
+    await rerender({ e: true, k: 1 });
+    expect(gespielt('richtig')).toBe(1);
+    await rerender({ e: false, k: 2 });
+    expect(gespielt('falsch')).toBe(1);
+    // Ohne neuen Schlüssel erst wieder nach einer Pause (null).
+    await rerender({ e: null, k: 2 });
+    await rerender({ e: false, k: 2 });
+    expect(gespielt('falsch')).toBe(2);
+  });
+
+  it('zeigt „Zeit um!“ mit Klang, wenn der Timer abläuft; die Uhr der anderen bleibt still', async () => {
+    jest.useFakeTimers();
+    const leise = await render(
+      <>
+        <Timer dauerMs={2_000} laeuft leise />
+        <ZeitUmEinblendung />
+      </>,
+    );
+    await act(() => jest.advanceTimersByTime(2_500));
+    expect(screen.queryByTestId('zeit-um')).toBeNull();
+    expect(gespielt('zeitUm')).toBe(0);
+    await leise.unmount();
+
+    await render(
+      <>
+        <Timer dauerMs={2_000} laeuft />
+        <ZeitUmEinblendung />
+      </>,
+    );
+    await act(() => jest.advanceTimersByTime(2_500));
+    expect(screen.getByText('Zeit um!')).toBeOnTheScreen();
+    expect(gespielt('zeitUm')).toBe(1);
+    await act(() => jest.advanceTimersByTime(ZEIT_UM_MS + 500));
+    expect(screen.queryByTestId('zeit-um')).toBeNull();
+    jest.useRealTimers();
+  });
+});

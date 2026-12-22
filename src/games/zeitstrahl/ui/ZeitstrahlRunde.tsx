@@ -21,6 +21,7 @@ import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
 import { useRueckmeldung } from '@/partie/ui/Rueckmeldung';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
+import { useErgebnisKlang } from '@/ui/ergebnisKlang';
 import { useBandFarbe } from '@/ui/Kopfband';
 import { Schrift } from '@/ui/Schrift';
 import { useTheme } from '@/ui/theme';
@@ -157,9 +158,15 @@ function Zug({
   const { t } = useTranslation();
   const e = aktuellesEreignis(z, wer);
   const leiste = z.leisten[wer] ?? [];
+  const richtig =
+    !!e && gewaehlt !== null && gewaehlt !== ZEIT_UM && passt(leiste, e.jahr, gewaehlt);
+  // Zeit um hat schon seinen eigenen Klang (Timer).
+  useErgebnisKlang(
+    gewaehlt === null || gewaehlt === ZEIT_UM ? null : richtig,
+    `${wer}-${z.wuerfe[wer]?.length ?? 0}`,
+  );
   if (!e) return null;
   const nummer = (z.wuerfe[wer]?.length ?? 0) + 1;
-  const richtig = gewaehlt !== null && gewaehlt !== ZEIT_UM && passt(leiste, e.jahr, gewaehlt);
   const jahr = jahrText(t, e.jahr);
   const oben = [
     t('zeitstrahl.zugVon', { nummer, anzahl: z.maxZuege }),
