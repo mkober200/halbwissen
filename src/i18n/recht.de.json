@@ -23,7 +23,7 @@
       {
         "titel": "Wer ist verantwortlich?",
         "absaetze": [
-          "Verantwortlich im Sinne der Datenschutz-Grundverordnung (DSGVO) ist: [[ANBIETER_NAME]], [[ANSCHRIFT]], E-Mail: [[EMAIL]].",
+          "Verantwortlich im Sinne der Datenschutz-Grundverordnung (DSGVO) ist: Max Kober, Hintere Buchwiese 7, 57586 Weitefeld, Deutschland, E-Mail: info-halbwissen@web.de.",
           "Für Fragen zum Datenschutz schreib uns an diese Adresse."
         ]
       },
@@ -75,9 +75,9 @@
       {
         "titel": "Deine Rechte",
         "absaetze": [
-          "Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21). Schreib uns dafür an [[EMAIL]] oder über das Kontaktformular.",
+          "Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21). Schreib uns dafür an info-halbwissen@web.de oder über das Kontaktformular.",
           "Weil wir keine Konten führen, können wir dich in der Lobby nur über den Raumcode und deinen Namen finden. Gib diese Angaben bitte an, wenn du etwas löschen lassen willst.",
-          "Du kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Behörde deines Wohnorts oder bei [[AUFSICHTSBEHOERDE]]."
+          "Du kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Behörde deines Wohnorts oder bei dem Landesbeauftragten für den Datenschutz und die Informationsfreiheit Rheinland-Pfalz, Hintere Bleiche 34, 55116 Mainz (datenschutz.rlp.de)."
         ]
       },
       {
@@ -102,20 +102,20 @@
         "titel": "Anbieter",
         "absaetze": [
           "Angaben nach § 5 Digitale-Dienste-Gesetz (DDG):",
-          "[[ANBIETER_NAME]]\n[[ANSCHRIFT]]"
+          "Max Kober\nHintere Buchwiese 7\n57586 Weitefeld\nDeutschland"
         ]
       },
       {
         "titel": "Kontakt",
         "absaetze": [
-          "E-Mail: [[EMAIL]]",
+          "E-Mail: info-halbwissen@web.de",
           "Kontaktformular: in der App unter Einstellungen > Rechtliches > Kontakt."
         ]
       },
       {
         "titel": "Verantwortlich für den Inhalt",
         "absaetze": [
-          "[[ANBIETER_NAME]] (Anschrift wie oben). Die Spielinhalte sind sorgfältig geprüft, trotzdem können sich Fehler einschleichen oder Angaben veralten."
+          "Max Kober (Anschrift wie oben). Die Spielinhalte sind sorgfältig geprüft, trotzdem können sich Fehler einschleichen oder Angaben veralten."
         ]
       }
     ]
@@ -123,7 +123,7 @@
   "kontakt": {
     "titel": "Kontakt",
     "einleitung": "Fragen, Fehler, Ideen oder ein Problem mit einem Inhalt? Schreib uns hier. Deine Nachricht lesen nur wir.",
-    "nichtVerfuegbar": "Das Kontaktformular ist in dieser Fassung der App nicht verfügbar. Schreib uns bitte per E-Mail an [[EMAIL]].",
+    "nichtVerfuegbar": "Das Kontaktformular ist in dieser Fassung der App nicht verfügbar. Schreib uns bitte per E-Mail an info-halbwissen@web.de.",
     "nachricht": "Deine Nachricht",
     "zeichen": "{{anzahl}} von {{max}} Zeichen",
     "antwortAn": "Deine E-Mail-Adresse für die Antwort (freiwillig)",
@@ -139,7 +139,7 @@
       "adresse-ungueltig": "Diese E-Mail-Adresse sieht nicht richtig aus. Lass das Feld leer, wenn du keine Antwort brauchst.",
       "zu-schnell": "Du hast gerade schon geschrieben. Warte bitte eine Minute.",
       "offline": "Keine Verbindung. Prüf dein Internet und versuch es noch einmal.",
-      "nicht-verfuegbar": "Das Kontaktformular ist gerade nicht verfügbar. Schreib uns bitte per E-Mail an [[EMAIL]]."
+      "nicht-verfuegbar": "Das Kontaktformular ist gerade nicht verfügbar. Schreib uns bitte per E-Mail an info-halbwissen@web.de."
     }
   },
   "nutzungsbedingungen": {
@@ -149,7 +149,7 @@
       {
         "titel": "Worum es geht",
         "absaetze": [
-          "HALBWISSEN ist ein Partyspiel von [[ANBIETER_NAME]] (siehe Impressum). Die App ist kostenlos. Mit der Nutzung gelten diese Bedingungen. Zusätzlich gelten die Bedingungen des App Stores bzw. von Google Play, über den du die App geladen hast."
+          "HALBWISSEN ist ein Partyspiel von Max Kober (siehe Impressum). Die App ist kostenlos. Mit der Nutzung gelten diese Bedingungen. Zusätzlich gelten die Bedingungen des App Stores bzw. von Google Play, über den du die App geladen hast."
         ]
       },
       {
@@ -169,7 +169,7 @@
         "titel": "Fair bleiben in der Lobby",
         "absaetze": [
           "Namen und eingetippte Antworten sehen alle im Raum. Bitte keine Beleidigungen, keine Inhalte, die andere herabsetzen, und keine persönlichen Daten anderer. Der Host kann Spieler aus dem Raum entfernen; sie kommen dann nicht mehr hinein. Im Ein-Handy-Modus und in der Lobby kann der Wortfilter unter Hausregeln eingeschaltet werden.",
-          "Unangemessene Inhalte oder Fehler in Fragen kannst du an [[EMAIL]] melden. Wir sehen uns Meldungen zeitnah an."
+          "Unangemessene Inhalte oder Fehler in Fragen kannst du an info-halbwissen@web.de melden. Wir sehen uns Meldungen zeitnah an."
         ]
       },
       {
