@@ -13,5 +13,5 @@ module.exports = {
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/src/$1',
   },
-  testPathIgnorePatterns: ['/node_modules/', '/.expo/', '/dist/'],
+  testPathIgnorePatterns: ['/node_modules/', '/.expo/', '/dist/', '/functions/'],
 };

@@ -44,7 +44,7 @@ Budget-Warnung, Platzhalter im Impressum.
 | Kategorie                  | Primär: Spiele; Unterkategorien: Quiz, Brettspiele                                                                                      |
 | Inhaltsrechte              | „Enthält Inhalte Dritter?“ → **Ja**, „und ich habe die Rechte“ (Schriften OFL, Twemoji CC BY, Flaggen MIT, Fanfare CC0; siehe Lizenzen) |
 | Altersfreigabe             | Fragebogen ausfüllen, siehe 1.3                                                                                                         |
-| Datenschutzrichtlinien-URL | `[[DATENSCHUTZ_URL]]` (Vorschlag: `https://halbwissen.expo.app/datenschutz`, Seite gibt es noch nicht)                                  |
+| Datenschutzrichtlinien-URL | `https://halbwissen.expo.app/datenschutz` (online seit 22.12.2026)                                                                      |
 
 ### 1.3 Altersfreigabe (App-Informationen > Altersfreigabe > Bearbeiten)
 
@@ -106,7 +106,7 @@ Preis: Kostenlos. Länder: Deutschland, Österreich, Schweiz (später mehr). Fü
 | Werbetext              | aus `store-texte.md`                                                                                      |
 | Beschreibung           | aus `store-texte.md`                                                                                      |
 | Stichwörter            | aus `store-texte.md` (84 von 100 Byte)                                                                    |
-| Support-URL            | `[[SUPPORT_URL]]` (Pflicht; Vorschlag: Impressum-Seite mit Kontakt)                                       |
+| Support-URL            | `https://halbwissen.expo.app/kontakt`                                                                     |
 | Marketing-URL          | leer lassen                                                                                               |
 | Version                | 1.0.0 (vorher in `app.json` setzen, siehe `veroeffentlichung.md` Abschnitt 6)                             |
 | Copyright              | `2026 [[ANBIETER_NAME]]`                                                                                  |
@@ -151,7 +151,7 @@ Interne Tester (bis 100, ohne Prüfung) oder externe Tester (Prüfung durch Appl
 
 | Erklärung                     | Antwort                                                                                                                                                                                                                                                                                                                                                                                                      |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Datenschutzerklärung          | `[[DATENSCHUTZ_URL]]` (öffentliche Webseite, kein PDF)                                                                                                                                                                                                                                                                                                                                                       |
+| Datenschutzerklärung          | `https://halbwissen.expo.app/datenschutz`                                                                                                                                                                                                                                                                                                                                                                    |
 | Werbung                       | Nein, die App enthält keine Werbung                                                                                                                                                                                                                                                                                                                                                                          |
 | App-Zugriff                   | Alle Funktionen ohne besondere Zugriffsrechte verfügbar                                                                                                                                                                                                                                                                                                                                                      |
 | Einstufung des Inhalts (IARC) | E-Mail `[[EMAIL]]`, Kategorie „Spiel“. Fragen: Gewalt nein; Sexualität: nur zweideutige Fragen in der 18+-Stufe; Sprache: gelegentlich derb; Drogen/Alkohol: Bezüge ja, keine Verherrlichung; **simuliertes Glücksspiel: ja** (Chips ohne Geldwert); echtes Glücksspiel nein; Nutzer interagieren: ja (Lobby, Namen und Antworten); teilen Standort: nein; digitale Käufe: nein. Erwartung: PEGI 18 / USK 18 |
@@ -194,7 +194,7 @@ Interne Tester (bis 100, ohne Prüfung) oder externe Tester (Prüfung durch Appl
 | KI-Kennzeichnung pro Bild | Häkchen „mit KI erstellt“ **nicht** setzen, solange die Bilder echte Bildschirmfotos sind |
 
 Store-Einstellungen (Wachstum > Store-Präsenz > Store-Einstellungen): Kategorie Spiele › Quiz; Tags z. B.
-„Partyspiel“, „Quiz“, „Trivia“; Kontakt-E-Mail `[[EMAIL]]` (öffentlich), Website `[[SUPPORT_URL]]`, Telefon
+„Partyspiel“, „Quiz“, „Trivia“; Kontakt-E-Mail `[[EMAIL]]` (öffentlich), Website `https://halbwissen.expo.app`, Telefon
 freiwillig (als Nicht-Händler).
 
 ### 2.5 Länder und Test
@@ -208,7 +208,7 @@ freiwillig (als Nicht-Händler).
 
 ## 3. Was nach dem Anlegen noch offen bleibt
 
-- Platzhalter `[[DATENSCHUTZ_URL]]`, `[[SUPPORT_URL]]`, `[[ANBIETER_NAME]]`, `[[EMAIL]]`, `[[TELEFON]]` füllen
+- Platzhalter `[[ANBIETER_NAME]]`, `[[EMAIL]]`, `[[TELEFON]]` füllen (Werte stehen im Impressum der App)
   (Lars' Ja).
 - Werbung oder Käufe ändern fast alle Antworten oben (Händlerstatus, Werbung, Werbe-ID, Datensicherheit,
   App-Datenschutz, In-App-Käufe). Dann diese Datei mit dem Prüfer neu durchgehen.

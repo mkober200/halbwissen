@@ -11,7 +11,7 @@
   },
   "datenschutz": {
     "titel": "Datenschutz",
-    "stand": "[[STAND]]",
+    "stand": "22. Dezember 2026",
     "abschnitte": [
       {
         "titel": "Kurz gesagt",
@@ -38,10 +38,10 @@
         "titel": "Lobby: Spielen mit mehreren Handys",
         "absaetze": [
           "Wenn du eine Lobby öffnest oder mit einem Code beitrittst, nutzen wir Firebase von Google (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) als Auftragsverarbeiter.",
-          "Anmeldung: Die App meldet dein Gerät anonym an (Firebase Authentication). Dabei entsteht eine zufällige Nutzerkennung, die auf deinem Gerät gespeichert bleibt, damit du nach einem Neustart auf deinen Platz zurückkommst. Google verarbeitet dabei auch deine IP-Adresse und Gerätedaten (User-Agent), um Missbrauch zu verhindern, und speichert die IP-Adresse laut eigener Angabe einige Wochen. Firebase Authentication wird in den USA verarbeitet. Die Kennung selbst enthält nichts über dich; Kennungen, die [[ANMELDUNG_LOESCHFRIST]] nicht mehr benutzt wurden, löschen wir.",
+          "Anmeldung: Die App meldet dein Gerät anonym an (Firebase Authentication). Dabei entsteht eine zufällige Nutzerkennung, die auf deinem Gerät gespeichert bleibt, damit du nach einem Neustart auf deinen Platz zurückkommst. Google verarbeitet dabei auch deine IP-Adresse und Gerätedaten (User-Agent), um Missbrauch zu verhindern, und speichert die IP-Adresse laut eigener Angabe einige Wochen. Firebase Authentication wird in den USA verarbeitet. Die Kennung selbst enthält nichts über dich. Firebase löscht jede anonyme Kennung automatisch 30 Tage nach ihrer Erstellung; danach meldet die App dein Gerät beim nächsten Mal neu an.",
           "Spielraum: Für die Dauer der Partie speichert die Realtime Database (Rechenzentrum in Belgien) den Raumcode, die Namen und Figuren der Teilnehmer, ob jemand spielt oder zuschaut, die Beitrittszeit, den Spielstand und eure Antworten, auch eingetippte Texte. Geheime Infos (zum Beispiel deine eigene Rolle) sieht nur dein Gerät.",
           "Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO: Ohne diese Daten kann die Lobby, die du nutzen willst, nicht laufen.",
-          "Löschung: Verlässt der letzte Spieler den Raum, wird der Raum mit allen Daten sofort gelöscht. Wer einen Raum verlässt oder entfernt wird, wird sofort aus dem Raum gelöscht. Räume, die niemand schließt, löschen wir spätestens nach [[RAUM_LOESCHFRIST]].",
+          "Löschung: Verlässt der letzte Spieler den Raum, wird der Raum mit allen Daten sofort gelöscht. Wer einen Raum verlässt oder entfernt wird, wird sofort aus dem Raum gelöscht. Räume, die niemand schließt, löscht ein automatischer Aufräum-Auftrag spätestens 25 Stunden, nachdem sich das Handy der Spielleitung zuletzt gemeldet hat.",
           "Übermittlung in die USA: Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert (Angemessenheitsbeschluss der EU-Kommission, Art. 45 DSGVO). Zusätzlich gelten die Standardvertragsklauseln der EU-Kommission. Mehr dazu: firebase.google.com/support/privacy"
         ]
       },
@@ -50,7 +50,7 @@
         "absaetze": [
           "Wenn du uns über das Kontaktformular (Einstellungen > Rechtliches > Kontakt) schreibst, speichern wir deine Nachricht, die Uhrzeit, Plattform und App-Version (zum Beispiel „ios 1.0.0“) und, falls du sie angibst, deine E-Mail-Adresse für die Antwort. Die Nachricht liegt in der Firebase Realtime Database (Rechenzentrum in Belgien); dafür meldet die App dein Gerät anonym an wie bei der Lobby (siehe oben). Nur wir können die Nachricht lesen, andere Nutzer nicht.",
           "Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn es um deine Nutzung der App geht, sonst Art. 6 Abs. 1 lit. f DSGVO: Unser berechtigtes Interesse ist, deine Anfrage zu beantworten.",
-          "Wir löschen die Nachricht, sobald deine Anfrage erledigt ist, außer wir müssen sie aus gesetzlichen Gründen länger aufbewahren. Schreib nichts Vertrauliches hinein, was wir für die Antwort nicht brauchen."
+          "Wir löschen die Nachricht, sobald deine Anfrage erledigt ist, außer wir müssen sie aus gesetzlichen Gründen länger aufbewahren. Den Zeitpunkt deiner letzten Nachricht (er verhindert Massen-Nachrichten) löscht der Aufräum-Auftrag nach einem Tag, sobald keine Nachricht von dir mehr offen ist. Schreib nichts Vertrauliches hinein, was wir für die Antwort nicht brauchen."
         ]
       },
       {
@@ -64,6 +64,13 @@
         "titel": "App Store und Google Play",
         "absaetze": [
           "Wenn du die App herunterlädst, verarbeiten Apple oder Google Daten in eigener Verantwortung (zum Beispiel dein Konto und den Download). Dafür gelten deren Datenschutzerklärungen."
+        ]
+      },
+      {
+        "titel": "Webseite halbwissen.expo.app",
+        "absaetze": [
+          "Auf der Webseite halbwissen.expo.app stehen nur diese Rechtstexte. Sie wird bei Expo (650 Industries, Inc., USA) gehostet (EAS Hosting). Beim Aufruf verarbeitet Expo technisch nötige Daten wie deine IP-Adresse, Datum und Uhrzeit und die angefragte Seite, um die Seite auszuliefern und vor Angriffen zu schützen. Die Webseite setzt keine Cookies und nutzt kein Tracking.",
+          "Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO: Unser berechtigtes Interesse ist, die Rechtstexte öffentlich und sicher bereitzustellen. Expo ist nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO)."
         ]
       },
       {
@@ -96,7 +103,7 @@
   },
   "impressum": {
     "titel": "Impressum",
-    "stand": "[[STAND]]",
+    "stand": "22. Dezember 2026",
     "abschnitte": [
       {
         "titel": "Anbieter",
@@ -144,7 +151,7 @@
   },
   "nutzungsbedingungen": {
     "titel": "Nutzungsbedingungen",
-    "stand": "[[STAND]]",
+    "stand": "22. Dezember 2026",
     "abschnitte": [
       {
         "titel": "Worum es geht",

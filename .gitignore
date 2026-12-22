@@ -47,3 +47,7 @@ yarn-error.*
 
 # Firebase-Emulator (npm run test:firebase)
 *-debug.log
+
+# Cloud Functions (gebaut)
+functions/lib/
+dist-recht/

@@ -11,7 +11,7 @@ Offen, bevor die Texte hochgeladen werden:
 - Der Satz „In der Lobby werden sie nur für die Dauer des Raums gespeichert.“ stimmt erst, wenn verwaiste Räume
   automatisch gelöscht werden (`docs/recht/pruefung.md`, Datenschutz Fund 2). Bis dahin nicht hochladen.
 
-- Links zu Datenschutz und Support (Seiten plant der Rechts-Thread unter `https://halbwissen.expo.app/datenschutz`
+- Links zu Datenschutz und Support (Seiten online unter `https://halbwissen.expo.app/datenschutz`
   und `/impressum`).
 - Werbung und Käufe: Kommen sie, muss die Beschreibung das sagen („enthält Werbung“, „In-App-Käufe“
   zeigen die Stores selbst an).

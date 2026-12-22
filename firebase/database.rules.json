@@ -3,6 +3,7 @@
     ".read": false,
     ".write": false,
     "raeume": {
+      ".indexOn": ["meta/herzschlag"],
       "$code": {
         ".write": "auth != null && ((!data.exists() || data.child('meta/herzschlag').isNumber() && data.child('meta/herzschlag').val() < now - 21600000) && newData.child('meta/hostId').val() === auth.uid || data.child('meta/hostId').val() === auth.uid && !newData.exists())",
         ".validate": "$code.matches(/^[A-Z0-9]{4}$/) && newData.hasChild('meta')",

@@ -7,7 +7,7 @@ module.exports = defineConfig([
   expoConfig,
   prettierRecommended,
   {
-    ignores: ['dist/*', '.expo/*', 'ios/*', 'android/*', 'node_modules/*'],
+    ignores: ['dist/*', '.expo/*', 'ios/*', 'android/*', 'node_modules/*', 'functions/*'],
   },
   {
     // SPEC 18.3: Spiellogik ist reines TypeScript, ohne React und React Native. Das gilt auch
