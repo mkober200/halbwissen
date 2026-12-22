@@ -81,10 +81,10 @@ let dienste: Dienste = {
   // In der Lobby reicht die Vollversion irgendeines Spielers für die Pakete (DECISIONS „Lobby: Eine
   // Vollversion im Raum reicht“); eigene Fragen kommen nur vom Handy des Hosts.
   pools: (stand) => {
-    const { vollversion, eigeneFragen } = useEinstellungsStore.getState().werte;
+    const { vollversion, eigeneFragen, abgewaehltePakete } = useEinstellungsStore.getState().werte;
     const pakete = vollversion || stand?.paketeImRaum === true;
     return mitEigenen(
-      ladeGebuendeltePools({ vollversion: pakete }),
+      ladeGebuendeltePools({ vollversion: pakete }, abgewaehltePakete),
       vollversion ? eigeneFragen : [],
       {
         erklaerung: i18n.t('eigeneFragen.erklaerung'),

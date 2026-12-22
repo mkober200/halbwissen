@@ -37,7 +37,7 @@ Schätzen, bluffen, Freunde durchschauen: 26 Minispiele für 3 bis 12 Leute. Ein
 HALBWISSEN ist das Partyspiel für euren nächsten Spieleabend. Ihr sitzt zusammen am Tisch, und das Handy führt durch die Partie: Minispiele aus Wissen, Bluff, Bauchgefühl und Geschick. Wer am Ende die meisten Chips hat, gewinnt.
 
 SO SPIELT IHR
-• Ein Handy: Ihr gebt ein Handy reihum weiter. 3 bis 12 Spieler, kein Internet nötig.
+• Ein Handy: Ihr gebt ein Handy reihum weiter. 3 bis 12 Spieler, kein Internet nötig (ohne Vollversion nach zwei Partien einmal kurz online).
 • Lobby: Jeder spielt auf seinem eigenen Handy. Einer macht einen Raum auf, die anderen treten mit einem Code bei.
 • Kurze, normale oder lange Partie. Am Ende kommt das Finale, in dem jeder so viele Chips setzt, wie er sich traut.
 
@@ -58,7 +58,7 @@ FÜR JEDE RUNDE DIE PASSENDEN FRAGEN
 • Jedes Spiel erklärt sich in einem kurzen Video, bevor es losgeht.
 
 KOSTENLOS ODER VOLLVERSION
-Alle 26 Spiele sind kostenlos dabei. Nach der Partie kommt dann eine Werbung. Die Vollversion ist ein einmaliger Kauf, kein Abo: keine Werbung, 11 Zusatzpakete mit rund 1.000 weiteren Fragen, eigene Fragen über eure Runde, eine eigene Rundenzahl und so viele Spiele abwählen, wie ihr wollt. In der Lobby reicht eine Vollversion im Raum, dann spielen alle mit den Zusatzpaketen.
+Alle 26 Spiele sind kostenlos dabei. Nach der Partie kommt dann eine Werbung. Die Vollversion ist ein einmaliger Kauf, kein Abo: keine Werbung, 11 Zusatzpakete mit über 3.000 weiteren Fragen (jede in Leicht, Mittel oder Schwer, jedes Paket einzeln an- und ausschaltbar), offline ohne Grenze, eigene Fragen über eure Runde, eine eigene Rundenzahl und so viele Spiele abwählen, wie ihr wollt. In der Lobby reicht eine Vollversion im Raum, dann spielen alle mit den Zusatzpaketen.
 
 OHNE KONTO, OHNE TRACKING
 Ihr braucht kein Konto und keine E-Mail-Adresse. Namen und Figuren bleiben auf dem Handy. In der Lobby werden sie nur für die Dauer des Raums gespeichert.

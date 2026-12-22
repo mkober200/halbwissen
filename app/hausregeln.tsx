@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { setzeEinstellung, useEinstellung } from '@/einstellungen/store';
+import { ZUSATZPAKETE } from '@/entitlements';
 import { SAEULEN } from '@/engine/saeulen';
 import { RUNDEN_FREI, type Startchips, SPIELER_MIN, STARTCHIPS_WAHL } from '@/engine/scoring';
 import { TEMPI, type TempoName } from '@/engine/timer';
@@ -51,6 +52,7 @@ export default function Hausregeln() {
   const startchips = useEinstellung('startchips');
   const vollversion = useEinstellung('vollversion');
   const rundenzahl = useEinstellung('rundenzahl');
+  const ohnePakete = useEinstellung('abgewaehltePakete');
   const [grenze, setGrenze] = useState<AbwahlGrenze | null>(null);
   const aktiv = aktiveSpiele(alle, abgewaehlt, vollversion);
 
@@ -148,6 +150,13 @@ export default function Hausregeln() {
         ) : null}
       </Karte>
 
+      {vollversion ? (
+        <PaketSchalter
+          aus={ohnePakete}
+          onAendern={(neu) => void setzeEinstellung('abgewaehltePakete', neu)}
+        />
+      ) : null}
+
       <View style={styles.kopfzeile}>
         <Schrift art="ueberschrift" accessibilityRole="header" style={styles.flex}>
           {t('hausregeln.spiele', { anzahl: aktiv.length, von: alle.length })}
@@ -231,6 +240,50 @@ export default function Hausregeln() {
 }
 
 /** Eigene Rundenzahl mit „−“ und „+“ (Runden mit Finale). */
+/**
+ * Zusatzpakete einzeln an- und ausschalten (nur Vollversion, DECISIONS.md „Zusatzpakete einzeln
+ * an- und ausschalten“). Gespeichert werden die ausgeschalteten; in der Lobby gilt das Handy des Hosts.
+ */
+function PaketSchalter({
+  aus,
+  onAendern,
+}: {
+  aus: readonly string[];
+  onAendern: (neu: string[]) => void;
+}) {
+  const { t } = useTranslation();
+  const an = ZUSATZPAKETE.filter((p) => !aus.includes(p));
+  const alleAn = an.length === ZUSATZPAKETE.length;
+  return (
+    <Karte style={styles.gruppe} testID="hausregeln-pakete">
+      <View style={styles.kopfzeile}>
+        <Schrift art="ueberschrift" accessibilityRole="header" style={styles.flex}>
+          {t('hausregeln.pakete', { anzahl: an.length, von: ZUSATZPAKETE.length })}
+        </Schrift>
+        <Knopf
+          art="text"
+          titel={t(alleAn ? 'hausregeln.alleAus' : 'hausregeln.alleAn')}
+          onPress={() => onAendern(alleAn ? [...ZUSATZPAKETE] : [])}
+          testID="hausregeln-pakete-alle"
+        />
+      </View>
+      <Schrift art="klein" gedaempft>
+        {t('hausregeln.paketeBeschreibung')}
+      </Schrift>
+      {ZUSATZPAKETE.map((paket) => (
+        <Schalter
+          key={paket}
+          titel={t(`vollversion.pakete.${paket}`)}
+          beschreibung={paket === 'mitternacht' ? t('vollversion.nurAb18') : undefined}
+          wert={!aus.includes(paket)}
+          onAendern={(neuAn) => onAendern(neuAn ? aus.filter((p) => p !== paket) : [...aus, paket])}
+          testID={`hausregeln-paket-${paket}`}
+        />
+      ))}
+    </Karte>
+  );
+}
+
 function RundenRegler({ wert, onAendern }: { wert: number; onAendern: (neu: number) => void }) {
   const { t } = useTranslation();
   const { farben } = useTheme();

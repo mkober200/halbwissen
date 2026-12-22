@@ -275,9 +275,12 @@ export const GEBUENDELTE_DATEIEN: Readonly<Record<string, unknown>> = {
  * Liest alle gebündelten Dateien und behält nur gültige Einträge. Ungültige fallen hier
  * still heraus; `npm run content:validate` meldet sie schon vor dem Bauen. Einträge aus
  * Zusatzpaketen (Tag `paket:…`) kommen nur mit Vollversion dazu; ohne Angabe nie
- * (DECISIONS „Zusatzpakete der Vollversion“).
+ * (DECISIONS „Zusatzpakete der Vollversion“). `ohnePakete`: in den Hausregeln ausgeschaltete Pakete.
  */
-export function ladeGebuendeltePools(stand: Freischaltung = OHNE_KAUF): Pools {
+export function ladeGebuendeltePools(
+  stand: Freischaltung = OHNE_KAUF,
+  ohnePakete: readonly string[] = [],
+): Pools {
   const pools = Object.fromEntries(
     Object.keys(SPIEL_SCHEMAS).map((spiel) => [spiel, [] as unknown[]]),
   ) as Record<InhaltsSpiel, unknown[]>;
@@ -287,7 +290,7 @@ export function ladeGebuendeltePools(stand: Freischaltung = OHNE_KAUF): Pools {
     if (!schema || !Array.isArray(daten)) continue;
     for (const eintrag of daten) {
       const ergebnis = schema.safeParse(eintrag);
-      if (ergebnis.success && eintragFreigeschaltet(ergebnis.data.tags, stand)) {
+      if (ergebnis.success && eintragFreigeschaltet(ergebnis.data.tags, stand, ohnePakete)) {
         pools[spiel].push(ergebnis.data);
       }
     }

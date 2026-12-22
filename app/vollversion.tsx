@@ -102,6 +102,12 @@ export default function Vollversion() {
       farbe: saeulenFlaeche.wissen,
     },
     {
+      symbol: vollversionSymbol.offline,
+      titel: t('vollversion.offlineTitel'),
+      text: t('vollversion.offlineText'),
+      farbe: saeulenFlaeche.skill,
+    },
+    {
       symbol: vollversionSymbol.eigeneFragen,
       titel: t('vollversion.eigeneTitel'),
       text: t('vollversion.eigeneText'),

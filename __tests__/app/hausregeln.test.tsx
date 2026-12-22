@@ -44,6 +44,23 @@ describe('Hausregeln', () => {
     expect(screen.getByTestId('t2')).toHaveTextContent(/30/);
   });
 
+  it('schaltet Zusatzpakete nur mit Vollversion einzeln aus und wieder an', async () => {
+    const { unmount } = await render(<Hausregeln />);
+    expect(screen.queryByTestId('hausregeln-pakete')).toBeNull();
+    await unmount();
+    useEinstellungsStore.setState({ werte: { ...STANDARD_EINSTELLUNGEN, vollversion: true } });
+    await render(<Hausregeln />);
+    expect(screen.getByText('Zusatzpakete (11 von 11 an)')).toBeOnTheScreen();
+    const sport = screen.getByTestId('hausregeln-paket-sport');
+    await fireEvent.press(sport);
+    expect(werte().abgewaehltePakete).toEqual(['sport']);
+    expect(screen.getByText('Zusatzpakete (10 von 11 an)')).toBeOnTheScreen();
+    await fireEvent.press(sport);
+    expect(werte().abgewaehltePakete).toEqual([]);
+    await fireEvent.press(screen.getByTestId('hausregeln-pakete-alle'));
+    expect(werte().abgewaehltePakete).toHaveLength(11);
+  });
+
   it('schaltet die Joker aus und wieder an', async () => {
     await render(<Hausregeln />);
     const joker = screen.getByTestId('hausregeln-joker');
