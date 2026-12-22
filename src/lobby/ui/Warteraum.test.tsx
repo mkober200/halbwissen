@@ -51,7 +51,7 @@ describe('Warteraum: Prognose der Dauer (DECISIONS.md „Lobby: kürzere Spiele�
     await render(<Warteraum sicht={sicht(5, true)} probe={false} onVerlassen={jest.fn()} />);
     expect(screen.getByText('ca. 15 Min.')).toBeOnTheScreen();
     expect(screen.getByText('ca. 20 Min.')).toBeOnTheScreen();
-    expect(screen.getByText('ca. 25 Min.')).toBeOnTheScreen();
+    expect(screen.getByText('ca. 30 Min.')).toBeOnTheScreen();
     // In der Lobby laufen alle Spiele: Der Hinweis auf eine kürzere Partie entfällt.
     expect(screen.queryByTestId('lobby-kuerzer')).toBeNull();
   });
