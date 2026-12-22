@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
 
 import type { SpielerId } from '@/engine/typen';
 import {
@@ -15,11 +14,11 @@ import {
   spielerMitId,
   WeiterKnopf,
   Zeilen,
+  Block,
 } from '@/partie/ui/gemeinsam';
 import { AntwortOption } from '@/partie/ui/Rueckmeldung';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { Knopf } from '@/ui/Knopf';
-import { abstand } from '@/ui/tokens';
 import { SUMMEN } from '@/engine/scoring';
 import { neueMoeglich, summen, type SummenAktion, type SummenZustand, vorschlaege } from '../logic';
 
@@ -79,7 +78,7 @@ export function SummenRunde(props: Props) {
 function Waehlen({ zustand: z, senden, wer }: Props & { wer: SpielerId }) {
   const { t } = useTranslation();
   return (
-    <View style={styles.block} testID="sm-waehlen">
+    <Block testID="sm-waehlen">
       <Merkzettel fett={t('summen.waehlen')} text={t('summen.waehlenText')} />
       {vorschlaege(z).map((song, i) => (
         <AntwortOption
@@ -101,7 +100,7 @@ function Waehlen({ zustand: z, senden, wer }: Props & { wer: SpielerId }) {
           testID="sm-neue"
         />
       ) : null}
-    </View>
+    </Block>
   );
 }
 
@@ -113,7 +112,7 @@ function Summen({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId }
   if (!song) return null;
   const andere = z.teilnehmer.filter((id) => id !== wer).map((id) => spielerMitId(spieler, id));
   return (
-    <View style={styles.block} testID="sm-summen">
+    <Block testID="sm-summen">
       <FrageKopf
         oben={song.interpret}
         frage={song.titel}
@@ -154,7 +153,7 @@ function Summen({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId }
           testID="sm-keiner"
         />
       )}
-    </View>
+    </Block>
   );
 }
 
@@ -163,7 +162,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const chips = z.ergebnis?.chips ?? {};
   const erraten = z.auftritte.filter((a) => a.rater).length;
   return (
-    <View style={styles.block} testID="aufloesung">
+    <Block testID="aufloesung">
       <ErgebnisKopf
         wert={t('summen.ende', { anzahl: erraten, gesamt: z.auftritte.length })}
         klein
@@ -201,10 +200,6 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
         })}
       </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
-    </View>
+    </Block>
   );
 }
-
-const styles = StyleSheet.create({
-  block: { gap: abstand.m },
-});

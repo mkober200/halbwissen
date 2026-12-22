@@ -16,6 +16,7 @@ import {
   spielerMitId,
   WeiterKnopf,
   Zeilen,
+  Block,
 } from '@/partie/ui/gemeinsam';
 import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
 import { useRueckmeldung } from '@/partie/ui/Rueckmeldung';
@@ -174,7 +175,7 @@ function Zug({
   ].join(' · ');
 
   return (
-    <View style={styles.block} testID={`zs-zug-${wer}`}>
+    <Block testID={`zs-zug-${wer}`}>
       <FrageKopf
         oben={oben}
         frage={e.ereignis}
@@ -218,7 +219,7 @@ function Zug({
           onTipp={onTipp}
         />
       </View>
-    </View>
+    </Block>
   );
 }
 
@@ -309,7 +310,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const reihe = [...z.teilnehmer].sort((a, b) => (e.anzahl[b] ?? 0) - (e.anzahl[a] ?? 0));
   const namen = e.erste.map((id) => spielerMitId(spieler, id).name).join(', ');
   return (
-    <View style={styles.block} testID="aufloesung">
+    <Block testID="aufloesung">
       <ErgebnisKopf
         wert={e.erste.length > 0 ? t('zeitstrahl.meiste', { namen }) : t('zeitstrahl.niemand')}
         klein
@@ -339,12 +340,11 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
         })}
       </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
-    </View>
+    </Block>
   );
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.m },
   flex: { flex: 1 },
   strahl: { gap: abstand.xs },
   eintrag: {

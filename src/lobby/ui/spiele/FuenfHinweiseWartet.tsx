@@ -1,5 +1,5 @@
+import { Block } from '@/partie/ui/gemeinsam';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
 
 import { FUENF_HINWEISE } from '@/engine/scoring';
 import type { ansicht as hinweisAnsicht } from '@/games/fuenfHinweise/logic';
@@ -7,7 +7,6 @@ import { HinweisListe } from '@/games/fuenfHinweise/ui/FuenfHinweiseRunde';
 import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { Schrift } from '@/ui/Schrift';
 import { Timer } from '@/ui/Timer';
-import { abstand } from '@/ui/tokens';
 
 import type { WartetProps } from '../LobbySpiel';
 
@@ -23,7 +22,7 @@ export function FuenfHinweiseWartet({ ansicht, ich }: WartetProps) {
   if (a.schritt !== 'raten') return null;
   const eigenes = a.geraten[ich];
   return (
-    <View style={styles.block} testID="fh-wartet">
+    <Block eng testID="fh-wartet">
       <HinweisListe
         offen={a}
         rechts={
@@ -40,10 +39,6 @@ export function FuenfHinweiseWartet({ ansicht, ich }: WartetProps) {
       <Schrift art="textFett" mittig accessibilityLiveRegion="polite" testID="fh-eigenes">
         {eigenes ? t(`fuenfHinweise.lobby.${eigenes}`) : t('fuenfHinweise.lobby.zuschauen')}
       </Schrift>
-    </View>
+    </Block>
   );
 }
-
-const styles = StyleSheet.create({
-  block: { gap: abstand.s },
-});

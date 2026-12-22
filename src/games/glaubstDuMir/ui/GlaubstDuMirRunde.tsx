@@ -18,6 +18,7 @@ import {
   spielerMitId,
   WeiterKnopf,
   Zeilen,
+  Block,
 } from '@/partie/ui/gemeinsam';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { WettEinsatz } from '@/partie/ui/WettEinsatz';
@@ -107,7 +108,7 @@ function Sprechen({ zustand: z, onWahl }: Props & { onWahl: (stimmt: boolean) =>
   if (!runde) return null;
   const { behauptung } = runde;
   return (
-    <View style={styles.block}>
+    <Block>
       <FrageKopf frage={behauptung.behauptung} kompakt />
       <Merkzettel
         art={behauptung.wahr ? 'richtig' : 'falsch'}
@@ -131,7 +132,7 @@ function Sprechen({ zustand: z, onWahl }: Props & { onWahl: (stimmt: boolean) =>
           testID="sage-unsinn"
         />
       </View>
-    </View>
+    </Block>
   );
 }
 
@@ -158,7 +159,7 @@ function Vorlesen({
   });
   if (!runde) return null;
   return (
-    <View style={styles.block} testID="vorlesen">
+    <Block testID="vorlesen">
       <Schrift art="etikett" gedaempft>
         {t('glaubstDuMir.liesVor')}
       </Schrift>
@@ -175,7 +176,7 @@ function Vorlesen({
         </Schrift>
       </View>
       <Knopf titel={t('glaubstDuMir.vorgelesen')} onPress={onFertig} testID="vorgelesen" />
-    </View>
+    </Block>
   );
 }
 
@@ -191,7 +192,7 @@ function Wette({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId })
   const wahl =
     glaube === null ? '' : glaube ? t('glaubstDuMir.glaubIch') : t('glaubstDuMir.glaubIchNicht');
   return (
-    <View style={styles.block}>
+    <Block>
       <Schrift art="ueberschrift">{t('glaubstDuMir.glaubstDu', { name: sprecher.name })}</Schrift>
       <Auswahl<string>
         beschriftung={t('glaubstDuMir.glaubstDu', { name: sprecher.name })}
@@ -230,7 +231,7 @@ function Wette({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId })
         }}
         testID="glaube-abgeben"
       />
-    </View>
+    </Block>
   );
 }
 
@@ -242,7 +243,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const ehrlich = ergebnis.aussage === ergebnis.behauptung.wahr;
   const wahr = ergebnis.behauptung.wahr;
   return (
-    <View style={styles.block} testID="aufloesung">
+    <Block testID="aufloesung">
       <ErgebnisKopf
         frage={ergebnis.behauptung.behauptung}
         wert={wahr ? t('glaubstDuMir.loesungWahr') : t('glaubstDuMir.loesungUnsinn')}
@@ -295,12 +296,11 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
         })}
       </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
-    </View>
+    </Block>
   );
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.m },
   zeile: { flexDirection: 'row', alignItems: 'center', gap: abstand.s },
   flex: { flex: 1 },
   sag: {

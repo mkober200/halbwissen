@@ -11,7 +11,7 @@ import { Fortschritt } from '@/ui/Banner';
 import { Schrift } from '@/ui/Schrift';
 import { useTheme } from '@/ui/theme';
 import { abstand } from '@/ui/tokens';
-import { BandBlock, WeiterKnopf } from './gemeinsam';
+import { BandBlock, Block, WeiterKnopf } from './gemeinsam';
 import { jokerAnsage } from './Joker';
 import { plaetzeNachChips, Rangliste } from './Rangliste';
 
@@ -55,7 +55,7 @@ export function Zwischenstand({
   }, [z.pausiert, onWeiter]);
 
   return (
-    <View style={styles.block} testID="zwischenstand">
+    <Block testID="zwischenstand">
       <BandBlock>
         <Schrift art="titel" mittig accessibilityRole="header">
           {t('partie.zwischenstand')}
@@ -86,8 +86,8 @@ export function Zwischenstand({
         titel={finaleNaechstes ? t('partie.zumFinale') : t('partie.weiter')}
         onPress={onWeiter}
       />
-    </View>
+    </Block>
   );
 }
 
-const styles = StyleSheet.create({ block: { gap: abstand.m }, joker: { gap: abstand.xs } });
+const styles = StyleSheet.create({ joker: { gap: abstand.xs } });

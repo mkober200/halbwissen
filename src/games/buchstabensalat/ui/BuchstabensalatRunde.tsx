@@ -23,6 +23,7 @@ import {
   spielerMitId,
   WeiterKnopf,
   Zeilen,
+  Block,
 } from '@/partie/ui/gemeinsam';
 import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
 import { RUECKMELDUNG_MS } from '@/partie/ui/Rueckmeldung';
@@ -514,7 +515,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const reihe = [...z.teilnehmer].sort((a, b) => rang(a) - rang(b));
   const sekunden = (ms: number) => (ms / 1000).toFixed(1).replace('.', ',');
   return (
-    <View style={styles.block} testID="aufloesung">
+    <Block testID="aufloesung">
       <ErgebnisKopf
         wert={
           e.erste.length > 0
@@ -559,12 +560,11 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
         })}
       </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
-    </View>
+    </Block>
   );
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.m },
   zug: { flex: 1, gap: abstand.m, position: 'relative' },
   dran: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
   flex: { flex: 1 },

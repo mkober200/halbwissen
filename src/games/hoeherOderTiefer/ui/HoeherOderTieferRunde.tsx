@@ -12,6 +12,7 @@ import {
   spielerMitId,
   WeiterKnopf,
   Zeilen,
+  Block,
 } from '@/partie/ui/gemeinsam';
 import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
@@ -130,7 +131,7 @@ function VergleichWahl({ zustand: z, pausiert, senden, wer }: Props & { wer: Spi
   // Lobby: Was beim letzten eigenen Vergleich richtig war (nur nach einem richtigen Tipp).
   const vorher = z.modus === 'lobby' ? eigeneZuege(z, wer).at(-1) : undefined;
   return (
-    <View style={styles.block}>
+    <Block>
       {vorher ? <VorherRichtig vergleich={vorher.vergleich} loesung={vorher.loesung} /> : null}
       <FrageKopf
         oben={
@@ -170,7 +171,7 @@ function VergleichWahl({ zustand: z, pausiert, senden, wer }: Props & { wer: Spi
           ? t('hoeherOderTiefer.hinweisSerie')
           : t('hoeherOderTiefer.hinweis')}
       </Schrift>
-    </View>
+    </Block>
   );
 }
 
@@ -301,7 +302,7 @@ function ZugErgebnis({ zustand: z, spieler, senden }: Props) {
         : t('hoeherOderTiefer.istRausSerie', { name, serie });
   const naechster = naechsterAmZug(z);
   return (
-    <View style={styles.block} testID="hot-zug">
+    <Block testID="hot-zug">
       <ErgebnisKopf frage={zug.vergleich.frage} wert={titel} klein />
       <Werte vergleich={zug.vergleich} loesung={zug.loesung} gewaehlt={antwort} />
       {zug.vergleich.quelle ? (
@@ -323,7 +324,7 @@ function ZugErgebnis({ zustand: z, spieler, senden }: Props) {
               : t('hoeherOderTiefer.zurAufloesung')
         }
       />
-    </View>
+    </Block>
   );
 }
 
@@ -342,7 +343,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
         ? t('hoeherOderTiefer.laengsteSerie', { name: namen })
         : t('hoeherOderTiefer.gleichLang', { namen });
   return (
-    <View style={styles.block} testID="aufloesung">
+    <Block testID="aufloesung">
       <ErgebnisKopf wert={kopf} klein />
       <GleichstandHinweis vorn={e.gewinner} spieler={spieler} />
       <Zeilen>
@@ -368,12 +369,11 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
         })}
       </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
-    </View>
+    </Block>
   );
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.m },
   seite: {
     minHeight: TIPPFLAECHE_MIN * 2,
     alignItems: 'center',

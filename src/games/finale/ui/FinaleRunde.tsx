@@ -19,6 +19,7 @@ import {
   spielerMitId,
   WeiterKnopf,
   Zeilen,
+  Block,
 } from '@/partie/ui/gemeinsam';
 import { AntwortOption } from '@/partie/ui/Rueckmeldung';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
@@ -43,11 +44,11 @@ export function FinaleRunde(props: Props) {
 
   if (z.schritt === 'thema') {
     return (
-      <View style={styles.block} testID="finale-thema">
+      <Block testID="finale-thema">
         <ErgebnisKopf oben={t('finale.themaTitel')} wert={z.frage?.thema ?? ''} />
         <Merkzettel text={t('finale.themaText')} />
         <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
-      </View>
+      </Block>
     );
   }
 
@@ -94,7 +95,7 @@ function Einsatz({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId 
   const chips = spielerMitId(spieler, wer).chips;
   const [betrag, setBetrag] = useState(0);
   return (
-    <View style={styles.block}>
+    <Block>
       <FrageKopf unten={t('finale.themaTitel')} frage={z.frage?.thema ?? ''} />
       <Schrift>{t('finale.einsatzText', { betrag: chips })}</Schrift>
       <View style={styles.betrag}>
@@ -119,7 +120,7 @@ function Einsatz({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId 
         onPress={() => senden({ typ: 'einsatz', spieler: wer, betrag })}
         testID="einsatz-setzen"
       />
-    </View>
+    </Block>
   );
 }
 
@@ -132,7 +133,7 @@ function Antwort({
   const frage = z.frage;
   if (!frage) return null;
   return (
-    <View style={styles.block}>
+    <Block>
       <FrageKopf oben={frage.thema} frage={frage.frage} />
       {frage.optionen.map((option, i) => (
         <AntwortOption
@@ -149,7 +150,7 @@ function Antwort({
       <Schrift art="klein" gedaempft>
         {t('finale.antwortHinweis')}
       </Schrift>
-    </View>
+    </Block>
   );
 }
 
@@ -161,7 +162,7 @@ function Aufdecken({ zustand: z, spieler, senden }: Props) {
   if (!frage) return null;
   const alle = offen >= z.aufdeckung.length;
   return (
-    <View style={styles.block} testID="finale-aufdecken">
+    <Block testID="finale-aufdecken">
       <ErgebnisKopf
         frage={frage.frage}
         oben={t('finale.richtig')}
@@ -202,12 +203,11 @@ function Aufdecken({ zustand: z, spieler, senden }: Props) {
           testID="finale-naechster"
         />
       )}
-    </View>
+    </Block>
   );
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.m },
   flex: { flex: 1 },
   betrag: { alignItems: 'center' },
   schnell: { flexDirection: 'row', gap: abstand.s },

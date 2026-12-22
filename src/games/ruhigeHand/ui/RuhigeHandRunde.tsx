@@ -23,6 +23,7 @@ import {
   spielerMitId,
   WeiterKnopf,
   Zeilen,
+  Block,
 } from '@/partie/ui/gemeinsam';
 import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
@@ -503,7 +504,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const reihe = [...z.teilnehmer].sort((a, b) => zeit(b) - zeit(a));
   const namen = e.erste.map((id) => spielerMitId(spieler, id).name).join(', ');
   return (
-    <View style={styles.block} testID="aufloesung">
+    <Block testID="aufloesung">
       <ErgebnisKopf
         wert={e.erste.length > 0 ? t('ruhigeHand.ruhigste', { namen }) : t('ruhigeHand.niemand')}
         klein
@@ -534,12 +535,11 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
         })}
       </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
-    </View>
+    </Block>
   );
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.m },
   zug: { flex: 1, gap: abstand.m },
   dran: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
   flex: { flex: 1 },

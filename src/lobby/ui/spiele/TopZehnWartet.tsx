@@ -3,9 +3,8 @@ import { StyleSheet, View } from 'react-native';
 
 import type { ansicht as topZehnAnsicht } from '@/games/topZehn/logic';
 import { LetzterZug, Plaetze } from '@/games/topZehn/ui/TopZehnRunde';
-import { spielerMitId } from '@/partie/ui/gemeinsam';
+import { spielerMitId, Block } from '@/partie/ui/gemeinsam';
 import { Schrift } from '@/ui/Schrift';
-import { abstand } from '@/ui/tokens';
 
 import type { WartetProps } from '../LobbySpiel';
 
@@ -18,7 +17,7 @@ export function TopZehnWartet({ ansicht, spieler }: WartetProps) {
   const a = ansicht as ReturnType<typeof topZehnAnsicht>;
   if (!a.titel) return null;
   return (
-    <View style={styles.block} testID="topzehn-wartet">
+    <Block eng testID="topzehn-wartet">
       <View style={styles.titel}>
         <Schrift art="textFett">{a.titel}</Schrift>
         {a.stand !== null ? (
@@ -38,11 +37,10 @@ export function TopZehnWartet({ ansicht, spieler }: WartetProps) {
       ) : (
         <LetzterZug zug={a.zuege[a.zuege.length - 1]} spieler={spieler} />
       )}
-    </View>
+    </Block>
   );
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.s },
   titel: { gap: 2 },
 });

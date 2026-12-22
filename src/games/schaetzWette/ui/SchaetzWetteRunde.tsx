@@ -17,6 +17,8 @@ import {
   useKurzerBildschirm,
   WeiterKnopf,
   Zeilen,
+  Block,
+  useSehrEng,
 } from '@/partie/ui/gemeinsam';
 import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
@@ -135,6 +137,8 @@ function KlauenHinweis({ zustand: z, spieler, senden, am }: Props & { am: Spiele
 /** Richtige Zahl, Quelle, Zusatzfakt und wer was gewonnen hat (SPEC 6.1 Schritt 4). */
 function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const { t } = useTranslation();
+  // Sehr knapp: Die Quelle entfällt, damit alle Schätzungen auf den Bildschirm passen.
+  const sehrEng = useSehrEng();
   const ergebnis = z.ergebnisse[z.ergebnisse.length - 1];
   if (!ergebnis) return null;
   const { frage } = ergebnis;
@@ -146,17 +150,17 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const gewinner = new Set(ergebnis.gewinner);
 
   return (
-    <View style={styles.block} testID="aufloesung">
+    <Block testID="aufloesung">
       <ErgebnisKopf
         frage={frage.frage}
         oben={t('schaetzWette.richtig')}
         wert={mitEinheit(frage.antwort, frage.einheit)}
         testID="richtige-zahl"
       />
-      {frage.zusatzfakt || frage.quelle ? (
+      {frage.zusatzfakt || (frage.quelle && !sehrEng) ? (
         <View style={styles.antwort}>
           {frage.zusatzfakt ? <Schrift>{frage.zusatzfakt}</Schrift> : null}
-          {frage.quelle ? (
+          {frage.quelle && !sehrEng ? (
             <Schrift art="klein" gedaempft>
               {t('partie.quelle', { quelle: frage.quelle })}
             </Schrift>
@@ -191,11 +195,10 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
         })}
       </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
-    </View>
+    </Block>
   );
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.m },
   antwort: { gap: abstand.xs },
 });

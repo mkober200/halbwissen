@@ -15,6 +15,7 @@ import {
   spielerMitId,
   WeiterKnopf,
   Zeilen,
+  Block,
 } from '@/partie/ui/gemeinsam';
 import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
@@ -82,7 +83,7 @@ function Einzahlen(props: Props & { wer: SpielerId }) {
     Math.min(DER_TOPF.vorwahl, Math.floor(chips / DER_TOPF.schritt) * DER_TOPF.schritt),
   );
   return (
-    <View style={styles.block}>
+    <Block eng>
       <Schrift art="etikett" gedaempft>
         {rundenText(t, offen)}
       </Schrift>
@@ -105,7 +106,7 @@ function Einzahlen(props: Props & { wer: SpielerId }) {
         onPress={() => senden({ typ: 'einzahlen', spieler: wer, betrag })}
         testID="topf-geben"
       />
-    </View>
+    </Block>
   );
 }
 
@@ -121,7 +122,7 @@ function Warten({ zustand: z }: Props) {
   const { t } = useTranslation();
   const offen = ansicht(z);
   return (
-    <View style={styles.block}>
+    <Block eng>
       <BandBlock>
         <Schrift art="etikett">{rundenText(t, offen)}</Schrift>
         <Schrift art="ueberschrift">{t('derTopf.warten')}</Schrift>
@@ -129,7 +130,7 @@ function Warten({ zustand: z }: Props) {
       <Schrift art="klein" gedaempft mittig>
         {t('derTopf.regel')}
       </Schrift>
-    </View>
+    </Block>
   );
 }
 
@@ -169,7 +170,7 @@ function Topf({ zustand: z, senden }: Props) {
   const r = offen.runden[offen.runden.length - 1];
   if (!r) return null;
   return (
-    <View style={styles.block} testID="topf-runde">
+    <Block eng testID="topf-runde">
       <ErgebnisKopf
         oben={rundenText(t, offen)}
         wert={t('derTopf.jederBekommt', { betrag: formatiereZahl(r.anteil) })}
@@ -185,7 +186,7 @@ function Topf({ zustand: z, senden }: Props) {
         {t(offen.runde < offen.anzahl ? 'derTopf.reden' : 'derTopf.gleichAufloesung')}
       </Schrift>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
-    </View>
+    </Block>
   );
 }
 
@@ -201,7 +202,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const reihe = [...z.teilnehmer].sort((a, b) => gesamt(b) - gesamt(a));
   const summe = offen.runden.reduce((s, r) => s + r.summe, 0);
   return (
-    <View style={styles.block} testID="aufloesung">
+    <Block eng testID="aufloesung">
       <ErgebnisKopf
         oben={t('derTopf.zusammen')}
         wert={t('derTopf.imTopf', { betrag: formatiereZahl(summe) })}
@@ -227,12 +228,11 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
         })}
       </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
-    </View>
+    </Block>
   );
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.s },
   flex: { flex: 1 },
   rechnung: { gap: abstand.xs },
   posten: {

@@ -1,14 +1,12 @@
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
 
 import type { SpielerId } from '@/engine/typen';
 import type { Bild } from '@/games/umrisseFlaggen/inhalt';
 import type { Tipp } from '@/games/umrisseFlaggen/logic';
 import { BildKarte } from '@/games/umrisseFlaggen/ui/UmrisseFlaggenRunde';
-import { FrageKopf } from '@/partie/ui/gemeinsam';
+import { FrageKopf, Block } from '@/partie/ui/gemeinsam';
 import { Schrift } from '@/ui/Schrift';
 import { useTheme } from '@/ui/theme';
-import { abstand } from '@/ui/tokens';
 
 import type { WartetProps } from '../LobbySpiel';
 
@@ -31,7 +29,7 @@ export function UmrisseWartet({ ansicht, zustand, ich }: WartetProps) {
   const tipp = eigene?.[ich];
   if (!a.aktuell) return null;
   return (
-    <View style={styles.block} testID="umrisse-wartet">
+    <Block testID="umrisse-wartet">
       <FrageKopf frage={t(`umrisseFlaggen.frage.${a.aktuell.motiv}`)} />
       <BildKarte bild={a.aktuell} hoechstens={150} />
       {tipp ? (
@@ -48,10 +46,6 @@ export function UmrisseWartet({ ansicht, zustand, ich }: WartetProps) {
               })}
         </Schrift>
       ) : null}
-    </View>
+    </Block>
   );
 }
-
-const styles = StyleSheet.create({
-  block: { gap: abstand.m },
-});

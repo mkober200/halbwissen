@@ -997,6 +997,8 @@
   "gleichstand": {
     "hinweis": "Gleichstand an der Spitze: {{namen}}. Kein Bonus. Wer auf einen von ihnen gesetzt hat, bekommt seinen Einsatz zurück.",
     "geteilt": "Gleichstand an der Spitze: {{namen}}. Sie teilen sich die Chips ihres Platzes. Wer auf einen von ihnen gesetzt hat, bekommt seinen Einsatz zurück.",
+    "hinweisKurz": "Gleichstand an der Spitze: {{namen}}. Kein Bonus, Einsätze auf sie zurück.",
+    "geteiltKurz": "Gleichstand an der Spitze: {{namen}}. Sie teilen sich die Chips, Einsätze auf sie zurück.",
     "zurueck": "{{betrag}} Chips auf {{name}}: Gleichstand, Einsatz zurück"
   },
   "glaubstDuMir": {

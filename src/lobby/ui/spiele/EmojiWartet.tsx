@@ -1,12 +1,10 @@
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
 
 import type { SpielerId } from '@/engine/typen';
 import { Emojis, sekunden } from '@/games/emojiRaetsel/ui/EmojiRaetselRunde';
-import { FrageKopf } from '@/partie/ui/gemeinsam';
+import { FrageKopf, Block } from '@/partie/ui/gemeinsam';
 import { Schrift } from '@/ui/Schrift';
 import { useTheme } from '@/ui/theme';
-import { abstand } from '@/ui/tokens';
 
 import type { WartetProps } from '../LobbySpiel';
 
@@ -29,7 +27,7 @@ export function EmojiWartet({ ansicht, zustand, ich }: WartetProps) {
   const zeit = eigene?.[ich];
   if (!a.aktuell) return null;
   return (
-    <View style={styles.block} testID="emoji-wartet">
+    <Block testID="emoji-wartet">
       <FrageKopf
         frage={t('emojiRaetsel.gesucht', {
           art: t(`emojiRaetsel.art.${a.aktuell.art}` as 'emojiRaetsel.art.film'),
@@ -48,10 +46,6 @@ export function EmojiWartet({ ansicht, zustand, ich }: WartetProps) {
             : t('emojiRaetsel.lobbyRichtig', { sekunden: sekunden(zeit) })}
         </Schrift>
       ) : null}
-    </View>
+    </Block>
   );
 }
-
-const styles = StyleSheet.create({
-  block: { gap: abstand.m },
-});

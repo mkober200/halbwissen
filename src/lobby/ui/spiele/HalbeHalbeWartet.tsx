@@ -5,7 +5,7 @@ import { HALBE_HALBE } from '@/engine/scoring';
 import type { ansicht as halbeAnsicht, HalbeHalbeZustand } from '@/games/halbeHalbe/logic';
 import { GruppenListe } from '@/games/halbeHalbe/ui/HalbeHalbeRunde';
 import { WahlKarteVorne } from '@/games/halbeHalbe/ui/WahlKarte';
-import { BandBlock } from '@/partie/ui/gemeinsam';
+import { BandBlock, Block } from '@/partie/ui/gemeinsam';
 import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { Schrift } from '@/ui/Schrift';
 import { Timer } from '@/ui/Timer';
@@ -25,7 +25,7 @@ export function HalbeHalbeWartet({ ansicht, zustand, ich, spieler }: WartetProps
   if (a.schritt !== 'waehlen') return null;
   const eigene = (zustand as HalbeHalbeZustand | null)?.wahlen?.[ich];
   return (
-    <View style={styles.block} testID="hh-wartet">
+    <Block eng testID="hh-wartet">
       <BandBlock>
         <View style={styles.kopf}>
           <View style={styles.flex}>
@@ -50,12 +50,11 @@ export function HalbeHalbeWartet({ ansicht, zustand, ich, spieler }: WartetProps
         </View>
       ) : null}
       <GruppenListe offen={a} spieler={spieler} ich={ich} />
-    </View>
+    </Block>
   );
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.s },
   flex: { flex: 1 },
   kopf: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
   eigene: {

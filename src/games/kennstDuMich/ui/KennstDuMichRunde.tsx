@@ -15,6 +15,7 @@ import {
   spielerMitId,
   WeiterKnopf,
   Zeilen,
+  Block,
 } from '@/partie/ui/gemeinsam';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { WettEinsatz } from '@/partie/ui/WettEinsatz';
@@ -88,7 +89,7 @@ function Waehlen({ zustand: z, senden, wer }: Props & { wer: SpielerId }) {
   if (!runde) return null;
   const lang = runde.frage.optionen.some((option) => option.length > OPTION_LANG);
   return (
-    <View style={styles.block}>
+    <Block>
       <FrageKopf frage={runde.frage.frage} />
       <Schrift gedaempft>{t('kennstDuMich.nurDu')}</Schrift>
       {/* Lange Antworten untereinander, damit kein Wort umbricht. */}
@@ -103,7 +104,7 @@ function Waehlen({ zustand: z, senden, wer }: Props & { wer: SpielerId }) {
           />
         ))}
       </View>
-    </View>
+    </Block>
   );
 }
 
@@ -127,7 +128,7 @@ function Tippen({
   const frageText = t('kennstDuMich.wasHat', { name: person.name });
   const gewaehlt = wahl === null ? '' : runde.frage.optionen[wahl];
   return (
-    <View style={styles.block}>
+    <Block>
       <FrageKopf frage={runde.frage.frage} kompakt />
       <View style={styles.zeile}>
         <Avatar wahl={person.avatar} groesse={40} />
@@ -166,7 +167,7 @@ function Tippen({
         }}
         testID="kdm-abgeben"
       />
-    </View>
+    </Block>
   );
 }
 
@@ -177,7 +178,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const person = spielerMitId(spieler, e.person);
   const antwort = e.frage.optionen[e.wahl] ?? '';
   return (
-    <View style={styles.block} testID="aufloesung">
+    <Block testID="aufloesung">
       <ErgebnisKopf
         frage={e.frage.frage}
         oben={t('kennstDuMich.hatGewaehlt', { name: person.name })}
@@ -217,7 +218,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
         })}
       </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
-    </View>
+    </Block>
   );
 }
 
@@ -225,7 +226,6 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
 const OPTION_LANG = 12;
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.m },
   spalte: { gap: abstand.s },
   zeile: { flexDirection: 'row', alignItems: 'center', gap: abstand.s },
   flex: { flex: 1 },

@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import type { SpielerId } from '@/engine/typen';
 import type { ansicht as erfundenAnsicht, Option } from '@/games/erfundeneWahrheit/logic';
-import { BandBlock, spielerMitId } from '@/partie/ui/gemeinsam';
+import { BandBlock, spielerMitId, Block } from '@/partie/ui/gemeinsam';
 import { Schrift } from '@/ui/Schrift';
 import { abstand } from '@/ui/tokens';
 
@@ -27,7 +27,7 @@ export function ErfundenWartet({ ansicht, zustand, ich, spieler }: WartetProps) 
   const erfindung = eigenes?.optionen?.find((o) => o.art === 'erfunden')?.text ?? null;
   const wahl = eigenes?.wahlen && ich in eigenes.wahlen ? eigenes.wahlen[ich] : undefined;
   return (
-    <View style={styles.block} testID="erfunden-wartet">
+    <Block testID="erfunden-wartet">
       <BandBlock>
         <Schrift art="ueberschrift">{a.begriff}</Schrift>
       </BandBlock>
@@ -56,11 +56,10 @@ export function ErfundenWartet({ ansicht, zustand, ich, spieler }: WartetProps) 
           {wahl !== null ? <Schrift>{a.bedeutungen[wahl] ?? ''}</Schrift> : null}
         </View>
       ) : null}
-    </View>
+    </Block>
   );
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.m },
   eigenes: { gap: abstand.xs },
 });

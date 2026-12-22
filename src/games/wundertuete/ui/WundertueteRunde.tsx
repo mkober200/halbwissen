@@ -13,6 +13,7 @@ import {
   SpielerWahl,
   spielerMitId,
   WeiterKnopf,
+  Block,
 } from '@/partie/ui/gemeinsam';
 import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
@@ -118,7 +119,7 @@ function Versteigerung({ zustand: z, spieler, pausiert, senden }: Props) {
     teilnehmer.filter((s) => gebotSperre(z, s.id, s.chips) !== null).map((s) => s.id),
   );
   return (
-    <View style={styles.block} testID="wt-versteigerung">
+    <Block testID="wt-versteigerung">
       {/* Gebot und Countdown groß auf der Farbfläche, wie beim Auktionator. */}
       <BandBlock>
         <View style={styles.zeile}>
@@ -200,7 +201,7 @@ function Versteigerung({ zustand: z, spieler, pausiert, senden }: Props) {
           ) : null}
         </>
       )}
-    </View>
+    </Block>
   );
 }
 
@@ -241,7 +242,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const letzte = z.index + 1 >= z.tueten.length;
   const kaeufer = e.kaeufer ? spielerMitId(spieler, e.kaeufer) : null;
   return (
-    <View style={styles.block} testID="aufloesung">
+    <Block testID="aufloesung">
       <ErgebnisKopf
         symbol={spielSymbol.wundertuete}
         wert={t('wundertuete.warenDrin', { betrag: formatiereZahl(e.drin) })}
@@ -262,12 +263,11 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
         titel={letzte ? undefined : t('wundertuete.naechsteTuete')}
         onPress={() => senden({ typ: 'weiter' })}
       />
-    </View>
+    </Block>
   );
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.m },
   zeile: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
   flex: { flex: 1 },
 });

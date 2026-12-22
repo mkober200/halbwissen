@@ -1,11 +1,9 @@
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
 
 import { eigeneZuege, type HoeherOderTieferZustand } from '@/games/hoeherOderTiefer/logic';
 import { Werte } from '@/games/hoeherOderTiefer/ui/HoeherOderTieferRunde';
-import { ErgebnisKopf, FrageKopf } from '@/partie/ui/gemeinsam';
+import { ErgebnisKopf, FrageKopf, Block } from '@/partie/ui/gemeinsam';
 import { Schrift } from '@/ui/Schrift';
-import { abstand } from '@/ui/tokens';
 
 import type { WartetProps } from '../LobbySpiel';
 
@@ -22,9 +20,9 @@ export function HoeherOderTieferWartet({ ansicht, zustand, ich }: WartetProps) {
   const letzter = z ? eigeneZuege(z, ich).at(-1) : undefined;
   if (!z || !letzter) {
     return (
-      <View style={styles.block} testID="hot-wartet">
+      <Block testID="hot-wartet">
         <FrageKopf frage={t('hoeherOderTiefer.lobbyZuschauen')} />
-      </View>
+      </Block>
     );
   }
   const serie = z.serien[ich] ?? 0;
@@ -36,16 +34,12 @@ export function HoeherOderTieferWartet({ ansicht, zustand, ich }: WartetProps) {
         ? t('hoeherOderTiefer.eigeneSerieKeineAntwort', { serie })
         : t('hoeherOderTiefer.eigeneSerieRaus', { serie });
   return (
-    <View style={styles.block} testID="hot-wartet">
+    <Block testID="hot-wartet">
       <ErgebnisKopf frage={letzter.vergleich.frage} wert={titel} klein />
       <Werte vergleich={letzter.vergleich} loesung={letzter.loesung} gewaehlt={antwort} />
       <Schrift art="klein" gedaempft mittig>
         {t('hoeherOderTiefer.wartenAufAndere')}
       </Schrift>
-    </View>
+    </Block>
   );
 }
-
-const styles = StyleSheet.create({
-  block: { gap: abstand.m },
-});

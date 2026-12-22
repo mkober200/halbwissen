@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import type { SpielerId } from '@/engine/typen';
 import type { ansicht as exotAnsicht } from '@/games/exot/logic';
-import { BandBlock, spielerMitId } from '@/partie/ui/gemeinsam';
+import { BandBlock, spielerMitId, Block } from '@/partie/ui/gemeinsam';
 import { Schrift } from '@/ui/Schrift';
 import { abstand } from '@/ui/tokens';
 
@@ -20,7 +20,7 @@ export function ExotWartet({ ansicht, zustand, ich, spieler }: WartetProps) {
   if (!a.thema) return null;
   const p = a.pruefung;
   return (
-    <View style={styles.block} testID="exot-wartet">
+    <Block testID="exot-wartet">
       <BandBlock>
         <View style={styles.kopf}>
           <View style={styles.flex}>
@@ -45,12 +45,11 @@ export function ExotWartet({ ansicht, zustand, ich, spieler }: WartetProps) {
             : t('exot.lobbyDeineAntwort', { antwort: eigene[ich] })}
         </Schrift>
       ) : null}
-    </View>
+    </Block>
   );
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.m },
   flex: { flex: 1 },
   kopf: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
   buchstabe: { fontSize: 56, lineHeight: 64, minWidth: 56, textAlign: 'center' },

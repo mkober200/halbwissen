@@ -15,6 +15,7 @@ import {
   spielerMitId,
   WeiterKnopf,
   Zeilen,
+  Block,
 } from '@/partie/ui/gemeinsam';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { Auswahl } from '@/ui/Auswahl';
@@ -71,7 +72,7 @@ function Zug({ zustand: z, senden, wer }: Props & { wer: SpielerId }) {
 
   // Ohne Wette (DECISIONS.md): nur Ja oder Nein, die Schätzung und ein Knopf.
   return (
-    <View style={styles.block}>
+    <Block>
       <View style={styles.spalte}>
         <Schrift art="textFett">{t('handAufsHerz.undDu')}</Schrift>
         <Auswahl<string>
@@ -97,7 +98,7 @@ function Zug({ zustand: z, senden, wer }: Props & { wer: SpielerId }) {
         }}
         testID="hah-abgeben"
       />
-    </View>
+    </Block>
   );
 }
 
@@ -155,7 +156,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   if (!ergebnis) return null;
   const beste = ergebnis.beste.map((id) => spielerMitId(spieler, id).name);
   return (
-    <View style={styles.block} testID="aufloesung">
+    <Block testID="aufloesung">
       <ErgebnisKopf
         frage={frageText(ergebnis.frage, t('partie.pikant'))}
         wert={t('handAufsHerz.jaAnzahl', {
@@ -187,12 +188,11 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
         })}
       </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
-    </View>
+    </Block>
   );
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.m },
   spalte: { gap: abstand.s },
   stepper: {
     flexDirection: 'row',

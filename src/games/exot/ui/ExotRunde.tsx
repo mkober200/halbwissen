@@ -13,6 +13,7 @@ import {
   spielerMitId,
   WeiterKnopf,
   Zeilen,
+  Block,
 } from '@/partie/ui/gemeinsam';
 import { useAbgabeBeiZeitende } from '@/partie/ui/Zeitende';
 import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
@@ -103,7 +104,7 @@ function Schreiben(props: Props & { wer: SpielerId }) {
   };
   useAbgabeBeiZeitende(abgeben);
   return (
-    <View style={styles.block}>
+    <Block eng>
       <Aufgabe {...props} />
       <Schrift art="klein" gedaempft mittig>
         {t('exot.hinweis', { buchstabe })}
@@ -150,7 +151,7 @@ function Schreiben(props: Props & { wer: SpielerId }) {
           />
         </View>
       </View>
-    </View>
+    </Block>
   );
 }
 
@@ -171,7 +172,7 @@ function Pruefen(props: Props) {
     senden(ich !== null ? { typ: 'stimme', spieler: ich, zaehlt } : { typ: 'urteil', zaehlt });
   if (!p) return null;
   return (
-    <View style={styles.block} testID="ex-pruefen">
+    <Block eng testID="ex-pruefen">
       <BandBlock>
         <View style={styles.kopf}>
           <View style={styles.flex}>
@@ -224,7 +225,7 @@ function Pruefen(props: Props) {
         onPress={() => urteil(false)}
         testID="ex-zaehlt-nicht"
       />
-    </View>
+    </Block>
   );
 }
 
@@ -245,7 +246,7 @@ function Aufdecken(props: Props) {
   const gruppeVon = (id: SpielerId) => offen.antwortGruppen.find((g) => g.spieler.includes(id));
   const reihe = [...z.teilnehmer].sort((a, b) => (chips[b] ?? 0) - (chips[a] ?? 0));
   return (
-    <View style={styles.block} testID="aufloesung">
+    <Block eng testID="aufloesung">
       <ErgebnisKopf
         wert={t('exot.ergebnis', { thema: offen.thema, buchstabe: offen.buchstabe })}
         klein
@@ -277,12 +278,11 @@ function Aufdecken(props: Props) {
         </Schrift>
       ) : null}
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
-    </View>
+    </Block>
   );
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.s },
   flex: { flex: 1 },
   kopf: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
   buchstabe: { fontSize: 56, lineHeight: 64, minWidth: 56, textAlign: 'center' },

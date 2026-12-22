@@ -1,3 +1,4 @@
+import { ENGE_MAX, useEnge } from '@/ui/enge';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, TextInput, View } from 'react-native';
@@ -15,6 +16,7 @@ import {
   spielerMitId,
   WeiterKnopf,
   Zeilen,
+  Block,
 } from '@/partie/ui/gemeinsam';
 import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
@@ -90,6 +92,9 @@ export function HinweisListe({
   const { t } = useTranslation();
   const { farben } = useTheme();
   const band = useBandFarbe();
+  // Passt der Bildschirm nicht, werden die älteren Hinweise gekürzt: Der neue bleibt ganz lesbar.
+  const enge = useEnge();
+  const alteZeilen = enge >= ENGE_MAX ? 1 : enge >= 1 ? 2 : undefined;
   return (
     <>
       <BandBlock>
@@ -116,6 +121,7 @@ export function HinweisListe({
                   backgroundColor: farben.flaeche,
                 },
                 neu && styles.hinweisNeu,
+                enge >= ENGE_MAX && (neu ? styles.hinweisNeuEng : styles.hinweisEng),
               ]}
             >
               <View style={[styles.nummer, { backgroundColor: neu ? band.basis : farben.linien }]}>
@@ -125,6 +131,7 @@ export function HinweisListe({
               </View>
               <Schrift
                 art={neu ? 'textFett' : 'klein'}
+                numberOfLines={neu ? undefined : alteZeilen}
                 style={styles.flex}
                 testID={`fh-hinweis-${i}`}
               >
@@ -169,7 +176,7 @@ function Raten(props: Props) {
   };
   const ich = lobby?.ich ?? null;
   return (
-    <View style={styles.block}>
+    <Block eng>
       <Hinweise zustand={z} rechts={uhr} />
       <Schrift art="klein" gedaempft mittig testID="fh-jetzt">
         {t('fuenfHinweise.jetzt', { chips: offen.jetzt, falsch: -FUENF_HINWEISE.falsch })}
@@ -210,7 +217,7 @@ function Raten(props: Props) {
           />
         </>
       )}
-    </View>
+    </Block>
   );
 }
 
@@ -273,7 +280,7 @@ function Eingabe(props: Props & { wer: SpielerId }) {
   const { t } = useTranslation();
   const offen = ansicht(z);
   return (
-    <View style={styles.block}>
+    <Block eng>
       <Hinweise zustand={z} />
       <Schrift art="klein" gedaempft mittig>
         {t('fuenfHinweise.jetzt', { chips: offen.jetzt, falsch: -FUENF_HINWEISE.falsch })}
@@ -290,7 +297,7 @@ function Eingabe(props: Props & { wer: SpielerId }) {
         onPress={() => senden({ typ: 'abbrechen' })}
         testID="fh-doch-nicht"
       />
-    </View>
+    </Block>
   );
 }
 
@@ -304,7 +311,7 @@ function Aufloesung(props: Props) {
     v ? (v.richtig ? v.hinweis : 10 + v.hinweis) : 100;
   const zeilen = [...offen.auflistung].sort((a, b) => rang(a.versuch) - rang(b.versuch));
   return (
-    <View style={styles.block} testID="aufloesung">
+    <Block eng testID="aufloesung">
       <ErgebnisKopf
         oben={t(`fuenfHinweise.gesucht.${offen.art ?? 'ding'}`)}
         wert={offen.loesung ?? ''}
@@ -337,12 +344,11 @@ function Aufloesung(props: Props) {
         })}
       </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
-    </View>
+    </Block>
   );
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.s },
   flex: { flex: 1 },
   kopf: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
   liste: { gap: abstand.xs },
@@ -356,6 +362,8 @@ const styles = StyleSheet.create({
     paddingVertical: abstand.xs,
   },
   hinweisNeu: { borderWidth: 2, paddingVertical: abstand.s },
+  hinweisEng: { paddingVertical: 1 },
+  hinweisNeuEng: { paddingVertical: abstand.xs },
   nummer: {
     width: 26,
     height: 26,

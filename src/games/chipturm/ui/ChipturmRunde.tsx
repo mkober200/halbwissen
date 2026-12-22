@@ -21,6 +21,7 @@ import {
   spielerMitId,
   WeiterKnopf,
   Zeilen,
+  Block,
 } from '@/partie/ui/gemeinsam';
 import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
@@ -533,7 +534,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const reihenfolge = [...z.teilnehmer].sort((a, b) => (e.hoehen[b] ?? 0) - (e.hoehen[a] ?? 0));
   const namen = e.erste.map((id) => spielerMitId(spieler, id).name).join(', ');
   return (
-    <View style={styles.block} testID="aufloesung">
+    <Block testID="aufloesung">
       {e.erste.length === 0 ? (
         <ErgebnisKopf wert={t('chipturm.niemand')} klein />
       ) : (
@@ -561,12 +562,11 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
         })}
       </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
-    </View>
+    </Block>
   );
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.m },
   zug: { flex: 1, gap: abstand.m },
   dran: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
   flex: { flex: 1 },

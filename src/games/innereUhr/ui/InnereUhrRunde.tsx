@@ -22,6 +22,7 @@ import {
   useKurzerBildschirm,
   WeiterKnopf,
   Zeilen,
+  Block,
 } from '@/partie/ui/gemeinsam';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
@@ -240,7 +241,7 @@ function Ergebnis({ zustand: z, spieler, senden }: Props) {
     return text ? [text] : [];
   };
   return (
-    <View style={styles.block} testID="aufloesung">
+    <Block testID="aufloesung">
       <ErgebnisKopf
         oben={t('innereUhr.zielWar')}
         wert={t('innereUhr.sekunden', {
@@ -270,12 +271,11 @@ function Ergebnis({ zustand: z, spieler, senden }: Props) {
         })}
       </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
-    </View>
+    </Block>
   );
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.m },
   messung: { gap: abstand.m, paddingVertical: abstand.s },
   messungKurz: { gap: abstand.s, paddingVertical: 0 },
   uhr: { alignItems: 'center' },

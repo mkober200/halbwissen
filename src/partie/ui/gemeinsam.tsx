@@ -2,7 +2,7 @@
 import type { Icon } from 'phosphor-react-native';
 import { Children, type ReactNode, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, type ViewProps } from 'react-native';
 
 import { jokerTimer, jokerZusatz } from '@/engine/joker';
 import { type BasisAktion, LOBBY_BEREIT_MS } from '@/engine/minispiel';
@@ -38,11 +38,44 @@ import { useWartenAuf } from './WeiterKontext';
 import { useAbgabeVorFristende, useZeitende, ZeitendeKontext } from './Zeitende';
 import { ZWEI_SPALTEN_AB, ZweiSpaltenProvider } from './zweiSpalten';
 import { Taste } from '@/ui/Taste';
-import { useFenster } from '@/ui/fenster';
+import { ENGE_MAX, useEnge } from '@/ui/enge';
+import { useNutzhoehe } from '@/ui/fenster';
 
-/** Kleine Handys (z. B. iPhone SE): dort rückt alles noch enger, damit nichts scrollt. */
+/** Unter so viel nutzbarer Höhe gilt ein Handy als klein. */
+export const KURZ_UNTER = 720;
+
+/**
+ * Kleine Handys (z. B. iPhone SE): dort rückt alles noch enger, damit nichts scrollt. Gemessen
+ * wird die nutzbare Höhe ohne Statusleiste und Home-Balken. Dieselbe knappe Fassung bekommt ein
+ * Bildschirm, der auf einem größeren Handy nicht passt (DECISIONS.md „Kein Scrollen: Bildschirme
+ * passen sich an“).
+ */
 export function useKurzerBildschirm(): boolean {
-  return useFenster().height < 720;
+  const enge = useEnge();
+  return useNutzhoehe() < KURZ_UNTER || enge >= 1;
+}
+
+/** Selbst die knappe Fassung passt nicht: Jetzt entfällt, was nicht nötig ist. */
+export function useSehrEng(): boolean {
+  return useEnge() >= ENGE_MAX;
+}
+
+/**
+ * Bausteine eines Spielbildschirms untereinander. Der Abstand richtet sich danach, wie knapp der
+ * Bildschirm gesetzt ist: Passt er nicht, rücken die Bausteine zusammen, bevor gescrollt werden
+ * muss (DECISIONS.md „Kein Scrollen: Bildschirme passen sich an“).
+ */
+export function Block({
+  eng = false,
+  style,
+  ...rest
+}: ViewProps & {
+  /** Von vornherein mit kleinem Abstand (volle Bildschirme wie Listen zum Eintippen). */
+  eng?: boolean;
+}) {
+  const enge = useEnge();
+  const gap = enge >= ENGE_MAX ? abstand.xs + 2 : enge >= 1 || eng ? abstand.s : abstand.m;
+  return <View style={[{ gap }, style]} {...rest} />;
 }
 
 /** Was jede Runden-Ansicht bekommt. */
@@ -233,10 +266,17 @@ export function ChipDelta({
     spieler !== undefined && doppelt.has(spieler) ? jokerZusatz(roh, wissen?.posten[spieler]) : 0;
   const verdoppelt = zusatz > 0;
   const betrag = roh + zusatz;
+  // Sehr knapp gesetzter Bildschirm: flachere Pille, damit die Zeilen niedriger werden.
+  const flach = useSehrEng();
   if (betrag === 0) {
     return (
-      <View style={[styles.delta, { backgroundColor: farben.linien }]}>
-        <Schrift art="textFett" farbe={farben.text} testID={testID}>
+      <View style={[styles.delta, flach && styles.deltaFlach, { backgroundColor: farben.linien }]}>
+        <Schrift
+          art={flach ? 'klein' : 'textFett'}
+          style={flach ? styles.fett : undefined}
+          farbe={farben.text}
+          testID={testID}
+        >
           ±0
         </Schrift>
       </View>
@@ -245,9 +285,16 @@ export function ChipDelta({
   const zahl = betrag > 0 ? `+${formatiereZahl(betrag)}` : formatiereZahl(betrag);
   const text = verdoppelt ? t('joker.doppelt', { betrag: zahl }) : zahl;
   return (
-    <View style={[styles.delta, { backgroundColor: betrag > 0 ? plusFlaeche : minusFlaeche }]}>
+    <View
+      style={[
+        styles.delta,
+        flach && styles.deltaFlach,
+        { backgroundColor: betrag > 0 ? plusFlaeche : minusFlaeche },
+      ]}
+    >
       <Schrift
-        art="textFett"
+        art={flach ? 'klein' : 'textFett'}
+        style={flach ? styles.fett : undefined}
         farbe={textAufFlaeche}
         accessibilityLabel={t('partie.deltaBeschriftung', { betrag: text })}
         testID={testID}
@@ -286,6 +333,8 @@ export function ErgebnisKopf({
   testID?: string;
 }) {
   const kurz = useKurzerBildschirm();
+  // Sehr knapp: Die Frage hat gerade jeder gelesen, die Zeile zur Erinnerung entfällt.
+  const sehrEng = useSehrEng();
   return (
     <View>
       <BandFuss>
@@ -293,7 +342,7 @@ export function ErgebnisKopf({
           {Symbol ? (
             <Symbol size={kurz ? 36 : 48} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
           ) : null}
-          {frage ? (
+          {frage && !sehrEng ? (
             <Schrift art="klein" mittig numberOfLines={kurz ? 1 : 2}>
               {frage}
             </Schrift>
@@ -742,6 +791,8 @@ const styles = StyleSheet.create({
     paddingVertical: 2,
     borderRadius: radius.klein + 2,
   },
+  deltaFlach: { paddingVertical: 0, minWidth: 46 },
+  fett: { fontFamily: schriftfamilie.textFett },
   frage: {
     gap: abstand.s,
     paddingVertical: abstand.s + 2,

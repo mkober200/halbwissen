@@ -11,7 +11,7 @@ import {
 } from '@/games/finale/logic';
 import { FinaleRunde } from '@/games/finale/ui/FinaleRunde';
 import { MitPosten } from '@/partie/ui/PostenKontext';
-import { FrageKopf, spielerMitId, WeiterKnopf } from '@/partie/ui/gemeinsam';
+import { FrageKopf, spielerMitId, WeiterKnopf, Block } from '@/partie/ui/gemeinsam';
 import { AntwortOption } from '@/partie/ui/Rueckmeldung';
 import { ChipAnzeige } from '@/ui/ChipAnzeige';
 import { EinsatzRegler } from '@/ui/EinsatzRegler';
@@ -36,14 +36,14 @@ export function FinaleLobby({ ansicht, eigenes, ich, spieler, pausiert, frist, s
 
   if (ansicht.schritt === 'thema') {
     return (
-      <View style={styles.block} testID="finale-thema">
+      <Block testID="finale-thema">
         <Schrift art="etikett" gedaempft>
           {t('finale.themaTitel')}
         </Schrift>
         <Schrift art="logo">{ansicht.thema}</Schrift>
         <Schrift>{t('finale.themaText')}</Schrift>
         <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
-      </View>
+      </Block>
     );
   }
 
@@ -131,7 +131,7 @@ function Einsatz({ chips, onSetzen }: { chips: number; onSetzen: (betrag: number
   const { t } = useTranslation();
   const [betrag, setBetrag] = useState(0);
   return (
-    <View style={styles.block}>
+    <Block>
       <Schrift>{t('finale.einsatzText', { betrag: chips })}</Schrift>
       <View style={styles.betrag}>
         <ChipAnzeige betrag={betrag} groesse="gross" testID="einsatz-betrag" />
@@ -155,12 +155,11 @@ function Einsatz({ chips, onSetzen }: { chips: number; onSetzen: (betrag: number
         onPress={() => onSetzen(betrag)}
         testID="einsatz-setzen"
       />
-    </View>
+    </Block>
   );
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.m },
   flex: { flex: 1 },
   betrag: { alignItems: 'center' },
   schnell: { flexDirection: 'row', gap: abstand.s },

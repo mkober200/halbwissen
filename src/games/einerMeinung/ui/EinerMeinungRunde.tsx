@@ -14,6 +14,7 @@ import {
   spielerMitId,
   WeiterKnopf,
   Zeilen,
+  Block,
 } from '@/partie/ui/gemeinsam';
 import { useAbgabeBeiZeitende } from '@/partie/ui/Zeitende';
 import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
@@ -118,7 +119,7 @@ function Schreiben(props: Props & { wer: SpielerId }) {
   };
   useAbgabeBeiZeitende(abgeben);
   return (
-    <View style={styles.block}>
+    <Block eng>
       <FrageKopf {...props} />
       <Schrift art="klein" gedaempft mittig>
         {t('einerMeinung.hinweis')}
@@ -164,7 +165,7 @@ function Schreiben(props: Props & { wer: SpielerId }) {
           />
         </View>
       </View>
-    </View>
+    </Block>
   );
 }
 
@@ -222,7 +223,7 @@ function Zusammenlegen(props: Props) {
       />
     ) : null;
   return (
-    <View style={styles.block} testID="eim-zusammenlegen">
+    <Block eng testID="eim-zusammenlegen">
       <FrageKopf {...props} oben={t('einerMeinung.zusammenlegenOben')} rechts={uhr} />
       <Schrift art="klein" gedaempft mittig>
         {!darf
@@ -305,7 +306,7 @@ function Zusammenlegen(props: Props) {
           </View>
         </View>
       ) : null}
-    </View>
+    </Block>
   );
 }
 
@@ -322,7 +323,7 @@ function Aufloesung(props: Props) {
   // Gold für alle in der größten Gruppe (bei Gleichstand mehrere Gruppen), wenn sie mehr als einer hat.
   const groesste = Math.max(0, ...offen.karten.map((g) => g.spieler.length));
   return (
-    <View style={styles.block} testID="aufloesung">
+    <Block eng testID="aufloesung">
       <ErgebnisKopf wert={offen.frage ?? ''} klein />
       <Zeilen>
         {zeilen.map(({ id, gruppe }) => {
@@ -350,12 +351,11 @@ function Aufloesung(props: Props) {
         })}
       </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
-    </View>
+    </Block>
   );
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.s },
   flex: { flex: 1 },
   kopf: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
   feld: {

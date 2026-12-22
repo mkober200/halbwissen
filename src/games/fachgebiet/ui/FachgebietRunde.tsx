@@ -15,6 +15,7 @@ import {
   spielerMitId,
   WeiterKnopf,
   Zeilen,
+  Block,
 } from '@/partie/ui/gemeinsam';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { AntwortOption, RueckmeldungZeile, useRueckmeldung } from '@/partie/ui/Rueckmeldung';
@@ -94,7 +95,7 @@ function Setzen({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId }
   const nameVon = (id: SpielerId | null) => (id ? spielerMitId(spieler, id).name : '');
   const lobby = useLobbyZug();
   return (
-    <View style={styles.block}>
+    <Block>
       <FrageKopf
         unten={t('fachgebiet.dasThema')}
         frage={z.thema?.thema ?? ''}
@@ -118,7 +119,7 @@ function Setzen({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId }
         }
         onAbgeben={(wette) => senden({ typ: 'wette', spieler: wer, ...wette })}
       />
-    </View>
+    </Block>
   );
 }
 
@@ -166,7 +167,7 @@ function Frage({
   if (!frage) return null;
   const getippt = gewaehlt !== null;
   return (
-    <View style={styles.block}>
+    <Block>
       <FrageKopf
         oben={t('fachgebiet.frageVon', {
           nummer: nummer + 1,
@@ -195,7 +196,7 @@ function Frage({
           {t('fachgebiet.hinweis')}
         </Schrift>
       )}
-    </View>
+    </Block>
   );
 }
 
@@ -210,7 +211,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   );
   const beste = e.beste.map((id) => spielerMitId(spieler, id).name);
   return (
-    <View style={styles.block} testID="aufloesung">
+    <Block testID="aufloesung">
       <ErgebnisKopf
         oben={z.thema.thema}
         wert={
@@ -259,12 +260,11 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
         })}
       </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
-    </View>
+    </Block>
   );
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.m },
   loesungen: { gap: abstand.xs },
   fett: { fontFamily: schriftfamilie.textFett },
 });

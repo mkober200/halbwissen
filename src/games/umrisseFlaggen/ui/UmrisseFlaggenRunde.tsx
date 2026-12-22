@@ -1,3 +1,4 @@
+import { ENGE_MAX, useEnge } from '@/ui/enge';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { type LayoutChangeEvent, StyleSheet, View } from 'react-native';
@@ -15,6 +16,7 @@ import {
   spielerMitId,
   WeiterKnopf,
   Zeilen,
+  Block,
 } from '@/partie/ui/gemeinsam';
 import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { AntwortOption } from '@/partie/ui/Rueckmeldung';
@@ -37,8 +39,11 @@ type Props = RundenProps<UmrisseFlaggenZustand, UmrisseFlaggenAktion>;
 
 /** Höhe des Bilds in pt; auf kleinen Handys bleibt es kleiner, damit nichts scrollt. */
 const BILD_HOEHE = 220;
-/** Mit der Lösung und den Spielern darunter ist das Bild etwas kleiner, damit nichts scrollt. */
-const BILD_HOEHE_WER = 188;
+/**
+ * Mit der Lösung und den Spielern darunter ist das Bild kleiner, damit nichts scrollt: je knapper
+ * der Bildschirm gesetzt ist, desto kleiner (DECISIONS.md „Kein Scrollen: Bildschirme passen sich an“).
+ */
+const BILD_HOEHE_WER = [188, 150, 112] as const;
 /** Lobby: Unter dem Bild stehen vier Antworten, darum ist es dort kleiner. */
 const BILD_HOEHE_LOBBY = 150;
 /** Lobby: In der Lösung steht darunter die Liste aller Spieler. */
@@ -123,13 +128,14 @@ export function BildKarte({
 function Raten({ zustand: z, spieler, pausiert, senden }: Props) {
   const { t } = useTranslation();
   const [rater, setRater] = useState<SpielerId | null>(null);
+  const enge = useEnge();
   const r = aktuellesBild(z);
   const schritt = umrisseFlaggen.schritt(z);
   if (!r) return null;
   const aufgedeckt = z.schritt === 'wer';
   const teilnehmer = z.teilnehmer.map((id) => spielerMitId(spieler, id));
   return (
-    <View style={styles.block} testID={`uf-bild-${z.index}`}>
+    <Block testID={`uf-bild-${z.index}`}>
       <BandBlock>
         <View style={styles.kopf}>
           <View style={styles.flex}>
@@ -149,13 +155,13 @@ function Raten({ zustand: z, spieler, pausiert, senden }: Props) {
           ) : null}
         </View>
       </BandBlock>
-      <BildKarte bild={r} hoechstens={aufgedeckt ? BILD_HOEHE_WER : BILD_HOEHE} />
+      <BildKarte bild={r} hoechstens={aufgedeckt ? BILD_HOEHE_WER[enge] : BILD_HOEHE} />
       {aufgedeckt ? (
         <>
           <Merkzettel
             art="richtig"
             titel={r.loesung}
-            oben={t('umrisseFlaggen.loesung')}
+            oben={enge >= ENGE_MAX ? undefined : t('umrisseFlaggen.loesung')}
             testID="uf-loesung"
           />
           <SpielerWahl
@@ -195,7 +201,7 @@ function Raten({ zustand: z, spieler, pausiert, senden }: Props) {
           />
         </>
       )}
-    </View>
+    </Block>
   );
 }
 
@@ -218,7 +224,7 @@ function Antippen({ zustand: z, pausiert, senden }: Props) {
     senden({ typ: 'antwort', spieler: ich, option, zeitMs: stoppuhr() });
   };
   return (
-    <View style={styles.block} testID={`uf-tippen-${z.index}`}>
+    <Block testID={`uf-tippen-${z.index}`}>
       <BandBlock>
         <View style={styles.kopf}>
           <View style={styles.flex}>
@@ -254,7 +260,7 @@ function Antippen({ zustand: z, pausiert, senden }: Props) {
       <Schrift art="klein" gedaempft>
         {t('umrisseFlaggen.lobbyHinweis')}
       </Schrift>
-    </View>
+    </Block>
   );
 }
 
@@ -275,7 +281,7 @@ function Loesung({ zustand: z, spieler, senden }: Props) {
   const reihe = [...z.teilnehmer].sort((a, b) => rang(a) - rang(b));
   const letztes = z.index + 1 >= z.bilder.length;
   return (
-    <View style={styles.block} testID="aufloesung">
+    <Block testID="aufloesung">
       <BildKarte bild={r} hoechstens={BILD_HOEHE_LOESUNG} />
       <Merkzettel
         art="richtig"
@@ -310,7 +316,7 @@ function Loesung({ zustand: z, spieler, senden }: Props) {
         titel={letztes ? undefined : t('umrisseFlaggen.lobbyNaechstes')}
         onPress={() => senden({ typ: 'weiter' })}
       />
-    </View>
+    </Block>
   );
 }
 
@@ -321,7 +327,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const reihe = [...z.teilnehmer].sort((a, b) => anzahl(b) - anzahl(a));
   const geloest = z.treffer.filter(Boolean).length;
   return (
-    <View style={styles.block} testID="aufloesung">
+    <Block testID="aufloesung">
       <ErgebnisKopf
         wert={t('umrisseFlaggen.ende', { anzahl: geloest, gesamt: z.bilder.length })}
         klein
@@ -345,12 +351,11 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
         })}
       </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
-    </View>
+    </Block>
   );
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.m },
   flex: { flex: 1 },
   kopf: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
   karte: {

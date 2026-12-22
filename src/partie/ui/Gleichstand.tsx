@@ -4,10 +4,13 @@
  */
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
+import { StyleSheet } from 'react-native';
 
 import { einsatzZurueck, istGleichstand, type Siegerwette } from '@/engine/siegerwette';
 import type { Spieler, SpielerId } from '@/engine/typen';
+import { ENGE_MAX, useEnge } from '@/ui/enge';
 import { Schrift } from '@/ui/Schrift';
+import { schriftfamilie } from '@/ui/tokens';
 
 import { spielerMitId } from './gemeinsam';
 
@@ -30,11 +33,16 @@ export function GleichstandHinweis({
   ohneBonus?: boolean;
 }) {
   const { t } = useTranslation();
+  // Passt der Bildschirm nicht, steht der Hinweis in einem kurzen Satz da.
+  const enge = useEnge();
   if (!istGleichstand(vorn, geklaut)) return null;
   const namen = vorn.map((id) => spielerMitId(spieler, id).name).join(', ');
+  const text = ohneBonus
+    ? t(enge >= 1 ? 'gleichstand.hinweisKurz' : 'gleichstand.hinweis', { namen })
+    : t(enge >= 1 ? 'gleichstand.geteiltKurz' : 'gleichstand.geteilt', { namen });
   return (
-    <Schrift art="textFett" testID="gleichstand">
-      {ohneBonus ? t('gleichstand.hinweis', { namen }) : t('gleichstand.geteilt', { namen })}
+    <Schrift art={enge >= ENGE_MAX ? 'klein' : 'textFett'} style={styles.fett} testID="gleichstand">
+      {text}
     </Schrift>
   );
 }
@@ -53,3 +61,5 @@ export function wettText(
     ? t('gleichstand.zurueck', werte)
     : t('siegerwette.hatGesetzt', werte);
 }
+
+const styles = StyleSheet.create({ fett: { fontFamily: schriftfamilie.textFett } });

@@ -14,6 +14,7 @@ import {
   useKurzerBildschirm,
   WeiterKnopf,
   Zeilen,
+  Block,
 } from '@/partie/ui/gemeinsam';
 import { useAbgabeBeiZeitende } from '@/partie/ui/Zeitende';
 import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
@@ -92,7 +93,7 @@ function Schluss(props: Props & { onWeiter: () => void }) {
     return () => clearTimeout(warte);
   }, [lobby, onWeiter]);
   return (
-    <View style={styles.block} testID="tz-schluss">
+    <Block eng testID="tz-schluss">
       <Titel {...props} />
       <Liste {...props} />
       {zug ? (
@@ -104,7 +105,7 @@ function Schluss(props: Props & { onWeiter: () => void }) {
         </Schrift>
       ) : null}
       <Knopf titel={t('topZehn.zurAufloesung')} onPress={onWeiter} testID="tz-zur-aufloesung" />
-    </View>
+    </Block>
   );
 }
 
@@ -226,7 +227,7 @@ function Nennen(props: Props & { wer: SpielerId }) {
   };
   useAbgabeBeiZeitende(abgeben);
   return (
-    <View style={styles.block}>
+    <Block eng>
       <Titel {...props} />
       <Liste {...props} />
       <LetzterZug zug={z.zuege[z.zuege.length - 1]} spieler={spieler} />
@@ -271,7 +272,7 @@ function Nennen(props: Props & { wer: SpielerId }) {
           />
         </View>
       </View>
-    </View>
+    </Block>
   );
 }
 
@@ -289,7 +290,7 @@ function Pruefen(props: Props) {
     senden(ich !== null ? { typ: 'daumen', spieler: ich, zaehlt } : { typ: 'urteil', zaehlt });
   if (!p) return null;
   return (
-    <View style={styles.block} testID="tz-pruefen">
+    <Block eng testID="tz-pruefen">
       <BandBlock>
         <View style={styles.kopf}>
           <View style={styles.flex}>
@@ -345,7 +346,7 @@ function Pruefen(props: Props) {
         onPress={() => urteil(false)}
         testID="tz-zaehlt-nicht"
       />
-    </View>
+    </Block>
   );
 }
 
@@ -357,7 +358,7 @@ function Aufloesung(props: Props) {
   const anzahl = (id: SpielerId) => Object.values(z.gefunden).filter((x) => x === id).length;
   const reihe = [...z.teilnehmer].sort((a, b) => (chips[b] ?? 0) - (chips[a] ?? 0));
   return (
-    <View style={styles.block} testID="aufloesung">
+    <Block eng testID="aufloesung">
       <ErgebnisKopf wert={t('topZehn.ende', { anzahl: gefunden })} klein />
       <Liste {...props} alle />
       <Zeilen>
@@ -377,12 +378,11 @@ function Aufloesung(props: Props) {
         })}
       </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
-    </View>
+    </Block>
   );
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.s },
   flex: { flex: 1 },
   kopf: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
   titel: { gap: 2 },

@@ -16,6 +16,7 @@ import {
   spielerMitId,
   WeiterKnopf,
   Zeilen,
+  Block,
 } from '@/partie/ui/gemeinsam';
 import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
@@ -208,7 +209,7 @@ function DuellAnsicht({
 
   if (phase === 'bereit') {
     return (
-      <View style={styles.block} testID="re-bereit">
+      <Block testID="re-bereit">
         <BandBlock>
           <View style={styles.gegen}>
             <View style={styles.person}>
@@ -233,7 +234,7 @@ function DuellAnsicht({
           deaktiviert={pausiert}
           testID="re-start"
         />
-      </View>
+      </Block>
     );
   }
 
@@ -442,7 +443,7 @@ function Ergebnis({ spieler, senden, duell }: Props & { duell: Duell }) {
   const sieger = duell.sieger ? spielerMitId(spieler, duell.sieger) : null;
   const reihe = [duell.a, duell.b, ...duell.wettende];
   return (
-    <View style={styles.block} testID="aufloesung">
+    <Block testID="aufloesung">
       <ErgebnisKopf
         wert={sieger ? t('reaktion.sieger', { name: sieger.name }) : t('reaktion.unentschieden')}
         unten={t('reaktion.endstand', {
@@ -478,12 +479,11 @@ function Ergebnis({ spieler, senden, duell }: Props & { duell: Duell }) {
         })}
       </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
-    </View>
+    </Block>
   );
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.m },
   flex: { flex: 1 },
   gegen: {
     flexDirection: 'row',

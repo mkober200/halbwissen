@@ -8,7 +8,8 @@ import { TIMER_MS } from '@/engine/timer';
 import { Schrift } from '@/ui/Schrift';
 import { useTheme } from '@/ui/theme';
 import { useBandFarbe } from '@/ui/Kopfband';
-import { abstand, kraeftigerRand, radius } from '@/ui/tokens';
+import { abstand, kraeftigerRand, radius, schriftfamilie } from '@/ui/tokens';
+import { ZWEI_SPALTEN_AB } from '@/partie/ui/zweiSpalten';
 import {
   ChipDelta,
   ErgebnisKopf,
@@ -19,6 +20,7 @@ import {
   spielerMitId,
   WeiterKnopf,
   Zeilen,
+  useSehrEng,
 } from '@/partie/ui/gemeinsam';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
@@ -93,6 +95,9 @@ function Balken({ zustand: z, spieler, senden }: Props) {
   const band = useBandFarbe();
   // Auf normal hohen Handys enger, damit Balken und Chips ohne Scrollen passen.
   const eng = useFenster().height < 900;
+  // Passt es trotzdem nicht, werden die Balken noch flacher (DECISIONS.md „Kein Scrollen:
+  // Bildschirme passen sich an“). Ab 8 Spielern stehen sie wie die Chips in zwei Spalten.
+  const sehrEng = useSehrEng();
   const ergebnis = z.ergebnisse[z.ergebnisse.length - 1];
   if (!ergebnis) return null;
   const meiste = Math.max(1, ...Object.values(ergebnis.stimmenProPerson));
@@ -101,59 +106,76 @@ function Balken({ zustand: z, spieler, senden }: Props) {
   const richtig = ergebnis.richtigGetippt.map((id) => spielerMitId(spieler, id).name);
   const gleichstand = istGleichstand(ergebnis.spitze);
   const alleGleich = alleGleichViele(ergebnis.stimmenProPerson);
+  const zweiSpalten = reihenfolge.length >= ZWEI_SPALTEN_AB;
+  const halb = Math.ceil(reihenfolge.length / 2);
 
   return (
-    <View style={[styles.block, eng && styles.blockEng]} testID="aufloesung">
+    <View
+      style={[styles.block, eng && styles.blockEng, sehrEng && styles.blockSehrEng]}
+      testID="aufloesung"
+    >
       <ErgebnisKopf
         frage={frageText(ergebnis.frage, t('partie.pikant'))}
         oben={t('werVonUns.meisteStimmen')}
         wert={ergebnis.spitze.map((id) => spielerMitId(spieler, id).name).join(', ')}
         klein
       />
-      <View style={styles.balkenListe}>
-        {reihenfolge.map(([id, anzahl]) => {
-          const s = spielerMitId(spieler, id);
-          return (
-            <View
-              key={id}
-              style={styles.zeile}
-              accessible
-              accessibilityLabel={t('werVonUns.stimmenBeschriftung', {
-                name: s.name,
-                count: anzahl,
-              })}
-            >
-              <Avatar
-                wahl={s.avatar}
-                groesse={eng ? 28 : 36}
-                stimmung={spitze.has(id) && !gleichstand ? 'froh' : 'normal'}
-              />
-              <View style={styles.balkenSpalte}>
-                <Schrift art="textFett" numberOfLines={1}>
-                  {s.name}
-                </Schrift>
-                <View
-                  style={[
-                    styles.spur,
-                    eng && styles.spurEng,
-                    { backgroundColor: farben.flaeche, borderColor: kraeftigerRand[modus] },
-                  ]}
-                >
+      <View style={zweiSpalten ? styles.spalten : styles.balkenListe}>
+        {(zweiSpalten ? [reihenfolge.slice(0, halb), reihenfolge.slice(halb)] : [reihenfolge]).map(
+          (teil, spalte) => (
+            <View key={spalte} style={[styles.balkenListe, zweiSpalten && styles.spalte]}>
+              {teil.map(([id, anzahl]) => {
+                const s = spielerMitId(spieler, id);
+                return (
                   <View
-                    style={[
-                      styles.balken,
-                      {
-                        width: `${(anzahl / meiste) * 100}%`,
-                        backgroundColor: spitze.has(id) ? band.basis : farben.textGedaempft,
-                      },
-                    ]}
-                  />
-                </View>
-              </View>
-              <Schrift art="ueberschrift">{anzahl}</Schrift>
+                    key={id}
+                    style={[styles.zeile, (zweiSpalten || sehrEng) && styles.zeileEng]}
+                    accessible
+                    accessibilityLabel={t('werVonUns.stimmenBeschriftung', {
+                      name: s.name,
+                      count: anzahl,
+                    })}
+                    testID={`balken-${id}`}
+                  >
+                    <Avatar
+                      wahl={s.avatar}
+                      groesse={sehrEng ? 22 : eng ? 28 : 36}
+                      stimmung={spitze.has(id) && !gleichstand ? 'froh' : 'normal'}
+                    />
+                    <View style={[styles.balkenSpalte, sehrEng && styles.balkenSpalteEng]}>
+                      <Schrift
+                        art={sehrEng ? 'klein' : 'textFett'}
+                        numberOfLines={1}
+                        style={sehrEng ? styles.fett : undefined}
+                      >
+                        {s.name}
+                      </Schrift>
+                      <View
+                        style={[
+                          styles.spur,
+                          eng && styles.spurEng,
+                          sehrEng && styles.spurSehrEng,
+                          { backgroundColor: farben.flaeche, borderColor: kraeftigerRand[modus] },
+                        ]}
+                      >
+                        <View
+                          style={[
+                            styles.balken,
+                            {
+                              width: `${(anzahl / meiste) * 100}%`,
+                              backgroundColor: spitze.has(id) ? band.basis : farben.textGedaempft,
+                            },
+                          ]}
+                        />
+                      </View>
+                    </View>
+                    <Schrift art={sehrEng ? 'textFett' : 'ueberschrift'}>{anzahl}</Schrift>
+                  </View>
+                );
+              })}
             </View>
-          );
-        })}
+          ),
+        )}
       </View>
       {alleGleich ? (
         <Schrift art="textFett" testID="gleichstand">
@@ -205,10 +227,17 @@ function Balken({ zustand: z, spieler, senden }: Props) {
 const styles = StyleSheet.create({
   block: { gap: abstand.m },
   blockEng: { gap: 6 },
+  blockSehrEng: { gap: abstand.xs },
   zeile: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
+  zeileEng: { gap: abstand.s },
   balkenSpalte: { flex: 1, gap: 2 },
+  balkenSpalteEng: { gap: 0 },
   balkenListe: { gap: 3 },
+  spalten: { flexDirection: 'row', gap: abstand.m },
+  spalte: { flex: 1 },
+  fett: { fontFamily: schriftfamilie.textFett },
   spur: { height: 18, borderRadius: radius.klein, borderWidth: 2, overflow: 'hidden' },
   spurEng: { height: 10 },
+  spurSehrEng: { height: 8 },
   balken: { height: '100%' },
 });

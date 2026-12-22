@@ -5,8 +5,9 @@ import type { Spieler, SpielerId } from '@/engine/typen';
 import { ChipAnzeige } from '@/ui/ChipAnzeige';
 import { Schrift } from '@/ui/Schrift';
 import { abstand } from '@/ui/tokens';
-import { ChipDelta } from './gemeinsam';
+import { ChipDelta, useSehrEng } from './gemeinsam';
 import { SpielerZeile, stimmungFuer } from './SpielerZeile';
+import { ZWEI_SPALTEN_AB } from './zweiSpalten';
 
 export type RanglistenEintrag = {
   spieler: Spieler;
@@ -36,9 +37,16 @@ export function Rangliste({
 }) {
   const { t } = useTranslation();
   // Ab sieben Zeilen stehen Chips und Veränderung nebeneinander, damit die Liste auf den Bildschirm passt.
-  const dicht = eintraege.length > DICHT_AB;
+  // Ebenso, wenn der Bildschirm sonst nicht passt.
+  const sehrEng = useSehrEng();
+  const dicht = eintraege.length > DICHT_AB || sehrEng;
+  // Große Runde auf einem sehr knapp gesetzten Bildschirm: Zeilen so flach wie möglich.
+  const winzig = sehrEng && eintraege.length >= ZWEI_SPALTEN_AB;
   return (
-    <View style={[styles.liste, dicht && styles.listeDicht]} accessibilityRole="list">
+    <View
+      style={[styles.liste, dicht && styles.listeDicht, winzig && styles.listeWinzig]}
+      accessibilityRole="list"
+    >
       {eintraege.map((e) => (
         <SpielerZeile
           key={e.spieler.id}
@@ -48,10 +56,11 @@ export function Rangliste({
           hervorgehoben={hervorheben?.has(e.spieler.id)}
           stimmung={stimmungFuer(e.delta)}
           testID={`rang-${e.spieler.id}`}
+          winzig={winzig}
           vorne={
             <Schrift
-              art="ueberschrift"
-              style={styles.platz}
+              art={sehrEng ? 'textFett' : 'ueberschrift'}
+              style={sehrEng ? styles.platzEng : styles.platz}
               accessibilityLabel={t('partie.platz', { platz: e.platz })}
             >
               {e.platz}.
@@ -76,6 +85,8 @@ const styles = StyleSheet.create({
   liste: { gap: abstand.s },
   listeDicht: { gap: abstand.xs },
   chipsDicht: { flexDirection: 'row', alignItems: 'center', gap: abstand.s },
+  listeWinzig: { gap: 3 },
   platz: { minWidth: 32 },
+  platzEng: { minWidth: 24 },
   chips: { alignItems: 'flex-end', gap: abstand.xs },
 });

@@ -14,6 +14,7 @@ import {
   spielerMitId,
   WeiterKnopf,
   Zeilen,
+  Block,
 } from '@/partie/ui/gemeinsam';
 import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
@@ -155,7 +156,7 @@ function Bieten(props: Props) {
   const ich = !lobby || lobby.ich === dran;
   const hoechster = offen.gebot ? spielerMitId(spieler, offen.gebot.von) : null;
   return (
-    <View style={styles.block}>
+    <Block eng>
       <Kopf {...props} />
       <Schrift art="textFett" mittig testID="itm-stand">
         {hoechster
@@ -227,7 +228,7 @@ function Bieten(props: Props) {
           </View>
         </>
       ) : null}
-    </View>
+    </Block>
   );
 }
 
@@ -275,12 +276,12 @@ function Warten(props: Props & { text: 'wetteFrage' }) {
   const offen = ansicht(z);
   const name = offen.gebot ? spielerMitId(spieler, offen.gebot.von).name : '';
   return (
-    <View style={styles.block}>
+    <Block eng>
       <Kopf {...props} />
       <Schrift art="ueberschrift" mittig>
         {t(`ichTrauMirDasZu.${props.text}`, { name, zahl: offen.gebot?.zahl ?? 0 })}
       </Schrift>
-    </View>
+    </Block>
   );
 }
 
@@ -296,7 +297,7 @@ function Wette(props: Props & { wer: SpielerId }) {
   const wahl =
     schafft === null ? '' : t(schafft ? 'ichTrauMirDasZu.schafft' : 'ichTrauMirDasZu.schafftNicht');
   return (
-    <View style={styles.block}>
+    <Block eng>
       <Schrift art="etikett" gedaempft>
         {offen.thema}
       </Schrift>
@@ -350,7 +351,7 @@ function Wette(props: Props & { wer: SpielerId }) {
           />
         </View>
       </View>
-    </View>
+    </Block>
   );
 }
 
@@ -373,7 +374,7 @@ function Liefern(props: Props) {
     feld.current?.focus();
   };
   return (
-    <View style={styles.block}>
+    <Block eng>
       <Kopf
         {...props}
         oben={t('ichTrauMirDasZu.liefernOben', { name, zahl: offen.gebot?.zahl ?? 0 })}
@@ -432,7 +433,7 @@ function Liefern(props: Props) {
         </>
       ) : null}
       <EingabenListe offen={offen} />
-    </View>
+    </Block>
   );
 }
 
@@ -488,7 +489,7 @@ function Pruefen(props: Props) {
   const eingabe = offen.pruefen !== null ? offen.eingaben[offen.pruefen] : null;
   const darf = !lobby || lobby.istHost;
   return (
-    <View style={styles.block}>
+    <Block eng>
       <Kopf {...props} oben={t('ichTrauMirDasZu.pruefenOben')} />
       <Schrift art="titel" mittig testID="itm-treffer">
         {t('ichTrauMirDasZu.stand', { treffer: offen.treffer, zahl: offen.gebot?.zahl ?? 0 })}
@@ -528,7 +529,7 @@ function Pruefen(props: Props) {
           </View>
         </View>
       ) : null}
-    </View>
+    </Block>
   );
 }
 
@@ -542,7 +543,7 @@ function Aufloesung(props: Props) {
   const zahl = offen.gebot?.zahl ?? 0;
   const zeilen = wer ? [wer, ...z.teilnehmer.filter((id) => id !== wer)] : z.teilnehmer;
   return (
-    <View style={styles.block} testID="aufloesung">
+    <Block eng testID="aufloesung">
       <ErgebnisKopf
         oben={
           offen.geschafft === null
@@ -590,12 +591,11 @@ function Aufloesung(props: Props) {
           })}
       </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
-    </View>
+    </Block>
   );
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.s },
   flex: { flex: 1 },
   kopf: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
   reihe: { flexDirection: 'row', flexWrap: 'wrap', gap: abstand.xs, justifyContent: 'center' },

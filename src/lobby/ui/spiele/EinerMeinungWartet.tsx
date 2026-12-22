@@ -1,11 +1,9 @@
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
 
 import type { SpielerId } from '@/engine/typen';
 import type { ansicht as meinungAnsicht } from '@/games/einerMeinung/logic';
-import { BandBlock } from '@/partie/ui/gemeinsam';
+import { BandBlock, Block } from '@/partie/ui/gemeinsam';
 import { Schrift } from '@/ui/Schrift';
-import { abstand } from '@/ui/tokens';
 
 import type { WartetProps } from '../LobbySpiel';
 
@@ -19,7 +17,7 @@ export function EinerMeinungWartet({ ansicht, zustand, ich }: WartetProps) {
   const eigene = (zustand as { eingaben?: Record<SpielerId, string | null> } | null)?.eingaben;
   if (!a.frage) return null;
   return (
-    <View style={styles.block} testID="eim-wartet">
+    <Block testID="eim-wartet">
       <BandBlock>
         <Schrift art="ueberschrift" testID="eim-frage">
           {a.frage}
@@ -32,10 +30,6 @@ export function EinerMeinungWartet({ ansicht, zustand, ich }: WartetProps) {
             : t('einerMeinung.lobbyDeineAntwort', { antwort: eigene[ich] })}
         </Schrift>
       ) : null}
-    </View>
+    </Block>
   );
 }
-
-const styles = StyleSheet.create({
-  block: { gap: abstand.m },
-});

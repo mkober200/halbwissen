@@ -48,14 +48,19 @@ export function useScrollt(): boolean {
   return useContext(ScrolltKontext);
 }
 
-type PlatzMelder = (inhalt: number, platz: number) => void;
+export type PlatzMelder = (inhalt: number, platz: number) => void;
 const PlatzKontext = createContext<PlatzMelder | null>(null);
 /**
  * Erfährt, wie hoch der Inhalt ist und wie viel Platz er hat. Der große Bildschirm verkleinert
  * damit seine Bühne, bis alles passt: Dort kann niemand scrollen (DECISIONS.md „Großer
- * Bildschirm: Stufe 1“).
+ * Bildschirm: Stufe 1“). Auf dem Handy setzt die Partie den Bildschirm damit knapper
+ * (`useEinpassen`).
  */
 export const PlatzMelderProvider = PlatzKontext.Provider;
+/** Der Melder der Umgebung, falls es einen gibt (großer Bildschirm). */
+export function usePlatzMelder(): PlatzMelder | null {
+  return useContext(PlatzKontext);
+}
 
 export function Scrollflaeche({
   children,

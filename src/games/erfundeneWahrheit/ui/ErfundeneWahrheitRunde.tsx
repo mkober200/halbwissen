@@ -13,6 +13,8 @@ import {
   spielerMitId,
   WeiterKnopf,
   Zeilen,
+  Block,
+  useSehrEng,
 } from '@/partie/ui/gemeinsam';
 import { useAbgabeBeiZeitende } from '@/partie/ui/Zeitende';
 import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
@@ -22,7 +24,16 @@ import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { useSchriftFaktor } from '@/ui/zugang';
 import { useTheme } from '@/ui/theme';
-import { abstand, kraeftigerRand, radius, schriftgroesse } from '@/ui/tokens';
+import { useBandFarbe } from '@/ui/Kopfband';
+import {
+  abstand,
+  kraeftigerRand,
+  plusFlaeche,
+  radius,
+  schriftfamilie,
+  schriftgroesse,
+  textAufFlaeche,
+} from '@/ui/tokens';
 import {
   ansicht,
   erfundeneWahrheit,
@@ -107,7 +118,7 @@ function Erfinden(props: Props & { wer: SpielerId }) {
   useAbgabeBeiZeitende(abgeben);
   if (!begriff) return null;
   return (
-    <View style={styles.block}>
+    <Block eng>
       <Kopf {...props} oben={t('erfundeneWahrheit.duErfindest')} />
       <View
         style={[
@@ -173,7 +184,7 @@ function Erfinden(props: Props & { wer: SpielerId }) {
           />
         </View>
       </View>
-    </View>
+    </Block>
   );
 }
 
@@ -183,7 +194,7 @@ function Waehlen(props: Props & { wer: SpielerId }) {
   const offen = ansicht(z);
   const erfinder = offen.erfinderId ? spielerMitId(spieler, offen.erfinderId).name : '';
   return (
-    <View style={styles.block}>
+    <Block eng>
       <Kopf {...props} oben={t('erfundeneWahrheit.wasBedeutet')} />
       <Schrift art="klein" gedaempft mittig>
         {t('erfundeneWahrheit.waehlenHinweis', { name: erfinder })}
@@ -200,13 +211,16 @@ function Waehlen(props: Props & { wer: SpielerId }) {
           testID={`ew-option-${i}`}
         />
       ))}
-    </View>
+    </Block>
   );
 }
 
 function Aufloesung(props: Props) {
   const { zustand: z, spieler, senden } = props;
   const { t } = useTranslation();
+  const { farben } = useTheme();
+  const band = useBandFarbe();
+  const sehrEng = useSehrEng();
   const offen = ansicht(z);
   const auf = offen.aufgedeckt;
   if (!auf) return null;
@@ -243,11 +257,51 @@ function Aufloesung(props: Props) {
           : t('partie.keineEingabe');
   };
   return (
-    <View style={styles.block} testID="aufloesung">
+    <Block eng testID="aufloesung">
       <Kopf {...props} oben={t('erfundeneWahrheit.aufloesungOben')} />
       {offen.bedeutungen.map((text, i) => {
         const art = auf.arten[i] ?? 'koeder';
         const wer = auf.wer[i] ?? [];
+        const dazu = `${herkunft(art)} · ${
+          wer.length > 0
+            ? t('erfundeneWahrheit.gewaehltVon', { namen: namen(wer) })
+            : t('erfundeneWahrheit.keiner')
+        }`;
+        // Sehr knapp: die Bedeutungen als schlanke Liste statt als große Kacheln, damit die
+        // Chips aller Spieler mit auf den Bildschirm passen.
+        if (sehrEng)
+          return (
+            <View key={i} style={styles.schlank} testID={`ew-aufgedeckt-${i}`}>
+              <View
+                style={[
+                  styles.schlankMarke,
+                  { backgroundColor: art === 'wahr' ? plusFlaeche : band.basis },
+                ]}
+              >
+                <Schrift art="textFett" farbe={textAufFlaeche}>
+                  {BUCHSTABEN[i] ?? ''}
+                </Schrift>
+              </View>
+              <View style={styles.flex}>
+                <Schrift
+                  art="klein"
+                  numberOfLines={2}
+                  style={styles.schlankText}
+                  testID={`ew-aufgedeckt-option-${i}`}
+                >
+                  {text}
+                </Schrift>
+                <Schrift
+                  art="klein"
+                  numberOfLines={1}
+                  gedaempft={art !== 'wahr'}
+                  farbe={art === 'wahr' ? farben.richtig : undefined}
+                >
+                  {dazu}
+                </Schrift>
+              </View>
+            </View>
+          );
         return (
           <View key={i} style={styles.option} testID={`ew-aufgedeckt-${i}`}>
             <AntwortOption
@@ -260,15 +314,12 @@ function Aufloesung(props: Props) {
               testID={`ew-aufgedeckt-option-${i}`}
             />
             <Schrift art="klein" gedaempft={art !== 'wahr'}>
-              {herkunft(art)}
-              {wer.length > 0
-                ? ` · ${t('erfundeneWahrheit.gewaehltVon', { namen: namen(wer) })}`
-                : ` · ${t('erfundeneWahrheit.keiner')}`}
+              {dazu}
             </Schrift>
           </View>
         );
       })}
-      {auf.erklaerung ? (
+      {auf.erklaerung && !sehrEng ? (
         <Schrift art="klein" mittig testID="ew-erklaerung">
           {auf.erklaerung}
         </Schrift>
@@ -289,14 +340,22 @@ function Aufloesung(props: Props) {
         })}
       </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
-    </View>
+    </Block>
   );
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.s },
   flex: { flex: 1 },
   option: { gap: 2 },
+  schlank: { flexDirection: 'row', alignItems: 'flex-start', gap: abstand.s },
+  schlankMarke: {
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  schlankText: { fontFamily: schriftfamilie.textFett },
   wahr: {
     gap: 2,
     borderWidth: 2,

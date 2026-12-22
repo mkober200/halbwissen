@@ -1,14 +1,12 @@
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
 
 import { ICH_TRAU } from '@/engine/scoring';
 import type { ansicht as ichTrauAnsicht } from '@/games/ichTrauMirDasZu/logic';
 import { EingabenListe, GebotsMarken, ThemaBand } from '@/games/ichTrauMirDasZu/ui/IchTrauRunde';
-import { spielerMitId } from '@/partie/ui/gemeinsam';
+import { spielerMitId, Block } from '@/partie/ui/gemeinsam';
 import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { Schrift } from '@/ui/Schrift';
 import { Timer } from '@/ui/Timer';
-import { abstand } from '@/ui/tokens';
 
 import type { WartetProps } from '../LobbySpiel';
 
@@ -38,7 +36,7 @@ export function IchTrauWartet({ ansicht, ich, spieler }: WartetProps) {
 
   if (a.schritt === 'bieten') {
     return (
-      <View style={styles.block} testID="itm-wartet">
+      <Block eng testID="itm-wartet">
         <ThemaBand
           titel={a.thema}
           uhr={uhr(`bieten-${a.nummer}-${a.dran ?? ''}-${zahl}`, ICH_TRAU.bietenMs)}
@@ -49,7 +47,7 @@ export function IchTrauWartet({ ansicht, ich, spieler }: WartetProps) {
             : t('ichTrauMirDasZu.nochKeinGebot')}
         </Schrift>
         <GebotsMarken offen={a} spieler={spieler} />
-      </View>
+      </Block>
     );
   }
   if (a.schritt === 'wetten') {
@@ -60,17 +58,17 @@ export function IchTrauWartet({ ansicht, ich, spieler }: WartetProps) {
           ? t('ichTrauMirDasZu.lobbyGewettet', { name: bieter, zahl })
           : t('ichTrauMirDasZu.wetteFrage', { name: bieter, zahl });
     return (
-      <View style={styles.block} testID="itm-wartet">
+      <Block eng testID="itm-wartet">
         <ThemaBand titel={a.thema} uhr={uhr(`wetten-${a.nummer}`, ICH_TRAU.wetteMs)} />
         <Schrift art="ueberschrift" mittig testID="itm-wartet-text">
           {text}
         </Schrift>
-      </View>
+      </Block>
     );
   }
   if (a.schritt === 'liefern') {
     return (
-      <View style={styles.block} testID="itm-wartet">
+      <Block eng testID="itm-wartet">
         <ThemaBand
           oben={t('ichTrauMirDasZu.liefernOben', { name: bieter, zahl })}
           titel={a.thema}
@@ -80,12 +78,8 @@ export function IchTrauWartet({ ansicht, ich, spieler }: WartetProps) {
           {t('ichTrauMirDasZu.stand', { treffer: a.treffer, zahl })}
         </Schrift>
         <EingabenListe offen={a} />
-      </View>
+      </Block>
     );
   }
   return null;
 }
-
-const styles = StyleSheet.create({
-  block: { gap: abstand.s },
-});

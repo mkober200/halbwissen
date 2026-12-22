@@ -14,6 +14,7 @@ import {
   spielerMitId,
   WeiterKnopf,
   Zeilen,
+  Block,
 } from '@/partie/ui/gemeinsam';
 import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
@@ -151,7 +152,7 @@ function Verhandeln(props: Props & { warten?: boolean }) {
   const schritt = halbeHalbe.schritt(z);
   const ich = lobby?.ich ?? null;
   return (
-    <View style={styles.block}>
+    <Block eng>
       <BandBlock>
         <View style={styles.kopf}>
           <View style={styles.flex}>
@@ -186,7 +187,7 @@ function Verhandeln(props: Props & { warten?: boolean }) {
           testID="hh-verhandelt"
         />
       ) : null}
-    </View>
+    </Block>
   );
 }
 
@@ -210,7 +211,7 @@ function Waehlen(props: Props & { wer: SpielerId }) {
     nehmen: t('halbeHalbe.nehmenText', { betrag: formatiereZahl(ganzerTopf) }),
   };
   return (
-    <View style={styles.block}>
+    <Block eng>
       <Schrift art="etikett" gedaempft mittig>
         {t('halbeHalbe.mit', { namen: andere })}
       </Schrift>
@@ -257,7 +258,7 @@ function Waehlen(props: Props & { wer: SpielerId }) {
         }}
         testID="hh-ablegen"
       />
-    </View>
+    </Block>
   );
 }
 
@@ -288,7 +289,7 @@ function Aufloesung(props: Props) {
     offen.gruppen.slice(0, i).reduce((n, g) => n + g.spieler.length, 0),
   );
   return (
-    <View style={styles.block} testID="aufloesung">
+    <Block eng testID="aufloesung">
       <ErgebnisKopf
         // Erst wenn alle Karten offen liegen, sonst nimmt der Kopf das Ergebnis vorweg.
         wert={
@@ -305,7 +306,7 @@ function Aufloesung(props: Props) {
         const fertig = offenZahl >= erste + g.spieler.length;
         const nehmer = g.nehmer?.[0];
         return (
-          <View key={g.spieler.join('-')} style={styles.block}>
+          <Block key={g.spieler.join('-')} eng>
             <Schrift art="klein" gedaempft={!fertig} mittig testID={`hh-ausgang-${g.spieler[0]}`}>
               {fertig && g.ausgang
                 ? t(`halbeHalbe.ausgang.${g.ausgang}`, {
@@ -348,16 +349,15 @@ function Aufloesung(props: Props) {
                 );
               })}
             </Zeilen>
-          </View>
+          </Block>
         );
       })}
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
-    </View>
+    </Block>
   );
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.s },
   flex: { flex: 1 },
   kopf: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
   gruppen: { gap: abstand.xs },

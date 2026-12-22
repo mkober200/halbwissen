@@ -81,7 +81,7 @@ import { DurchgangZeile } from '@/partie/ui/DurchgangZeile';
 import { Endstand } from '@/partie/ui/Endstand';
 import { Spannung } from '@/partie/ui/gemeinsam';
 import { HostMenue } from '@/partie/ui/HostMenue';
-import { bildschirmSchluessel } from '@/partie/bildschirmSchluessel';
+import { bildschirmArt, bildschirmSchluessel } from '@/partie/bildschirmSchluessel';
 import { JokerTor } from '@/partie/ui/Joker';
 import { JokerKontext } from '@/partie/ui/JokerKontext';
 import { TempoKontext } from '@/ui/tempo';
@@ -102,7 +102,9 @@ import {
   useBandMasse,
 } from '@/ui/Kopfband';
 import { Schrift } from '@/ui/Schrift';
-import { Scrollflaeche } from '@/ui/Scrollflaeche';
+import { useEinpassen } from '@/ui/einpassen';
+import { EngeProvider } from '@/ui/enge';
+import { PlatzMelderProvider, Scrollflaeche } from '@/ui/Scrollflaeche';
 import { SYMBOL_GEWICHT, spielSymbol, symbol } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
 import {
@@ -365,7 +367,10 @@ function Rahmen({
   const [gelost, setGelost] = useState<string | null>(null);
   const band = bandFarbe(z, plan?.id === 'finale' || gelost === rundenSchluessel);
   const [voll, setVoll] = useState(false);
-  const masse = useBandMasse();
+  // Passt ein Bildschirm nicht, wird er knapper gesetzt (DECISIONS.md „Kein Scrollen: Bildschirme
+  // passen sich an“).
+  const einpassen = useEinpassen(bildschirmSchluessel(z), bildschirmArt(z));
+  const masse = useBandMasse(einpassen.enge);
   const bogen = voll ? null : (
     <View
       pointerEvents="none"
@@ -446,16 +451,20 @@ function Rahmen({
               style={styles.wurzel}
               behavior={Platform.OS === 'ios' ? 'padding' : undefined}
             >
-              <Scrollflaeche
-                schluessel={bildschirmSchluessel(z)}
-                contentContainerStyle={[
-                  styles.inhalt,
-                  { paddingTop: masse.abstand, paddingBottom: abstand.s + rand.bottom },
-                ]}
-              >
-                {bogen}
-                <BandMitte>{children}</BandMitte>
-              </Scrollflaeche>
+              <PlatzMelderProvider value={einpassen.meldePlatz}>
+                <Scrollflaeche
+                  schluessel={bildschirmSchluessel(z)}
+                  contentContainerStyle={[
+                    styles.inhalt,
+                    { paddingTop: masse.abstand, paddingBottom: abstand.s + rand.bottom },
+                  ]}
+                >
+                  <EngeProvider value={einpassen.enge}>
+                    {bogen}
+                    <BandMitte>{children}</BandMitte>
+                  </EngeProvider>
+                </Scrollflaeche>
+              </PlatzMelderProvider>
             </KeyboardAvoidingView>
           )}
         </View>

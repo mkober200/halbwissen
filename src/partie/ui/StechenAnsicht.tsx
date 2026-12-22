@@ -8,8 +8,21 @@ import { Avatar } from '@/ui/Avatar';
 import { Schrift } from '@/ui/Schrift';
 import { abstand } from '@/ui/tokens';
 import { mitEinheit } from '@/ui/zahlen';
-import { ErgebnisKopf, FrageKopf, Reihum, Spannung, spielerMitId, WeiterKnopf } from './gemeinsam';
+import {
+  ErgebnisKopf,
+  FrageKopf,
+  Reihum,
+  Spannung,
+  spielerMitId,
+  WeiterKnopf,
+  Block,
+  useSehrEng,
+  Zeilen,
+} from './gemeinsam';
 import { SpielerZeile } from './SpielerZeile';
+
+/** Größe der Figuren auf dem Gegen-Bildschirm: bis 3, bis 6, mehr Beteiligte. */
+const FIGUR = [72, 52, 36] as const;
 
 type Props = {
   stechen: StechenZustand;
@@ -24,10 +37,14 @@ export function StechenAnsicht({ stechen: z, spieler, pausiert, senden }: Props)
   const schritt = stechenSchritt(z);
   const am = schritt.offen[0];
   const frage = z.fragen[z.index];
+  // Viele Beteiligte (selten): kleinere Figuren, damit alle auf den Bildschirm passen.
+  const sehrEng = useSehrEng();
+  const viele = z.beteiligte.length > 6 ? 2 : z.beteiligte.length > 3 ? 1 : 0;
+  const figur = FIGUR[Math.min(2, viele + (sehrEng ? 1 : 0))] ?? 36;
 
   if (z.schritt === 'gegen') {
     return (
-      <View style={styles.block} testID="stechen-gegen">
+      <Block testID="stechen-gegen">
         <ErgebnisKopf wert={t('stechen.titel')} unten={t('stechen.text')} />
         <View style={styles.gegen}>
           {z.beteiligte.map((id, i) => {
@@ -39,14 +56,14 @@ export function StechenAnsicht({ stechen: z, spieler, pausiert, senden }: Props)
                     {t('stechen.gegen')}
                   </Schrift>
                 ) : null}
-                <Avatar wahl={s.avatar} groesse={72} stimmung="dran" />
+                <Avatar wahl={s.avatar} groesse={figur} stimmung="dran" />
                 <Schrift art="textFett">{s.name}</Schrift>
               </View>
             );
           })}
         </View>
         <WeiterKnopf titel={t('stechen.los')} onPress={() => senden({ typ: 'weiter' })} />
-      </View>
+      </Block>
     );
   }
 
@@ -76,28 +93,30 @@ export function StechenAnsicht({ stechen: z, spieler, pausiert, senden }: Props)
   const runde = z.runden[z.runden.length - 1];
   if (z.schritt === 'aufloesung' && runde) {
     const naechste = new Set<SpielerId>(runde.naechste);
+    const zeilen = runde.beteiligte.map((id) => {
+      const s = spielerMitId(spieler, id);
+      const wert = runde.schaetzungen[id];
+      return (
+        <SpielerZeile
+          key={id}
+          name={s.name}
+          avatar={s.avatar}
+          hervorgehoben={naechste.has(id)}
+          zusatz={
+            typeof wert === 'number'
+              ? mitEinheit(wert, runde.frage.einheit)
+              : t('partie.keineEingabe')
+          }
+        />
+      );
+    });
     return (
       <Spannung key={`stechen-aufloesung-${z.index}`}>
-        <View style={styles.block} testID="stechen-aufloesung">
+        <Block testID="stechen-aufloesung">
           <FrageKopf frage={runde.frage.frage} />
           <Schrift art="titel">{mitEinheit(runde.frage.antwort, runde.frage.einheit)}</Schrift>
-          {runde.beteiligte.map((id) => {
-            const s = spielerMitId(spieler, id);
-            const wert = runde.schaetzungen[id];
-            return (
-              <SpielerZeile
-                key={id}
-                name={s.name}
-                avatar={s.avatar}
-                hervorgehoben={naechste.has(id)}
-                zusatz={
-                  typeof wert === 'number'
-                    ? mitEinheit(wert, runde.frage.einheit)
-                    : t('partie.keineEingabe')
-                }
-              />
-            );
-          })}
+          {/* Ab vier Beteiligten eng untereinander, ab acht in zwei Spalten wie jede Auflösung. */}
+          {runde.beteiligte.length > 3 ? <Zeilen>{zeilen}</Zeilen> : zeilen}
           <Schrift art="ueberschrift">
             {z.sieger
               ? t('stechen.sieger', { name: spielerMitId(spieler, z.sieger).name })
@@ -106,7 +125,7 @@ export function StechenAnsicht({ stechen: z, spieler, pausiert, senden }: Props)
                 : t('stechen.geteilt')}
           </Schrift>
           <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
-        </View>
+        </Block>
       </Spannung>
     );
   }
@@ -114,7 +133,6 @@ export function StechenAnsicht({ stechen: z, spieler, pausiert, senden }: Props)
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.m },
   gegen: {
     flexDirection: 'row',
     flexWrap: 'wrap',

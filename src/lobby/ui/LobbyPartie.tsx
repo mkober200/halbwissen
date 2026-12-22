@@ -46,7 +46,9 @@ import {
 } from '@/ui/Kopfband';
 import { Schrift } from '@/ui/Schrift';
 import { useNachWerbung } from '@/werbung';
-import { Scrollflaeche } from '@/ui/Scrollflaeche';
+import { useEinpassen } from '@/ui/einpassen';
+import { EngeProvider } from '@/ui/enge';
+import { PlatzMelderProvider, Scrollflaeche } from '@/ui/Scrollflaeche';
 import { SYMBOL_GEWICHT, symbol } from '@/ui/symbole';
 import { Taste } from '@/ui/Taste';
 import { useTheme } from '@/ui/theme';
@@ -112,7 +114,6 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
   const [gemeldet, setGemeldet] = useState<string | null>(null);
   const rand = useSafeAreaInsets();
   const { width } = useFenster();
-  const masse = useBandMasse();
   useHintergrundmusik(true);
 
   const partie = sicht.partie;
@@ -137,6 +138,33 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
     }),
     [jokerRunde],
   );
+
+  // Neuer Bildschirm (Phase, Runde, Schritt oder eigener Zug): Die Scrollfläche beginnt wieder oben
+  // (DECISIONS.md „Nichts bleibt oben abgeschnitten“). Im eigenen Zug bleibt sie stehen.
+  const schritt = (partie?.runde?.ansicht as { schritt?: unknown } | undefined)?.schritt;
+  const schrittName = typeof schritt === 'string' ? schritt : '';
+  const zugName = sicht.privat?.zug?.name ?? '';
+  const bildschirm = [
+    partie?.phase ?? '',
+    partie?.rundeIndex ?? 0,
+    partie?.runde?.id ?? '',
+    schrittName,
+    zugName,
+  ].join('|');
+  // Passt ein Bildschirm nicht, wird er knapper gesetzt, wie im Ein-Handy-Modus (DECISIONS.md
+  // „Kein Scrollen: Bildschirme passen sich an“). Der eigene Zug sieht anders aus als das Warten.
+  const einpassen = useEinpassen(
+    bildschirm,
+    [
+      'lobby',
+      partie?.phase ?? '',
+      partie?.runde?.id ?? '',
+      schrittName,
+      zugName,
+      partie?.spieler.length ?? 0,
+    ].join('|'),
+  );
+  const masse = useBandMasse(einpassen.enge);
 
   if (!partie) return null;
   const { raum, istHost, ich } = sicht;
@@ -180,16 +208,6 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
 
   // Kopfband wie im Ein-Handy-Modus: Säulenfarbe, sobald das Spiel feststeht, Signalrot im Finale.
   const rundenSchluessel = `${partie.rundeIndex}-${plan?.id ?? ''}`;
-  // Neuer Bildschirm (Phase, Runde, Schritt oder eigener Zug): Die Scrollfläche beginnt wieder oben
-  // (DECISIONS.md „Nichts bleibt oben abgeschnitten“). Im eigenen Zug bleibt sie stehen.
-  const schritt = (partie.runde?.ansicht as { schritt?: unknown } | undefined)?.schritt;
-  const bildschirm = [
-    partie.phase,
-    partie.rundeIndex,
-    partie.runde?.id ?? '',
-    typeof schritt === 'string' ? schritt : '',
-    sicht.privat?.zug?.name ?? '',
-  ].join('|');
   const imSpiel =
     partie.phase === 'spiel' ||
     (partie.phase === 'spielkarte' && (plan?.id === 'finale' || gelost === rundenSchluessel));
@@ -365,27 +383,31 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
                     style={styles.wurzel}
                     behavior={Platform.OS === 'ios' ? 'padding' : undefined}
                   >
-                    <Scrollflaeche
-                      schluessel={bildschirm}
-                      contentContainerStyle={[
-                        styles.inhalt,
-                        { paddingTop: masse.abstand, paddingBottom: abstand.s + rand.bottom },
-                      ]}
-                    >
-                      {bogen}
-                      {/* Senkrecht mittig wie im Ein-Handy-Modus (DECISIONS.md „Alles senkrecht mittig“). */}
-                      <BandMitte>
-                        <WarteUhrKontext.Provider value={sicht.uhr}>
-                          <Inhalt
-                            sicht={sicht}
-                            zustand={z}
-                            onVerlassen={onVerlassen}
-                            zuschauer={zuschauer}
-                            gross={gross}
-                          />
-                        </WarteUhrKontext.Provider>
-                      </BandMitte>
-                    </Scrollflaeche>
+                    <PlatzMelderProvider value={einpassen.meldePlatz}>
+                      <Scrollflaeche
+                        schluessel={bildschirm}
+                        contentContainerStyle={[
+                          styles.inhalt,
+                          { paddingTop: masse.abstand, paddingBottom: abstand.s + rand.bottom },
+                        ]}
+                      >
+                        <EngeProvider value={einpassen.enge}>
+                          {bogen}
+                          {/* Senkrecht mittig wie im Ein-Handy-Modus (DECISIONS.md „Alles senkrecht mittig“). */}
+                          <BandMitte>
+                            <WarteUhrKontext.Provider value={sicht.uhr}>
+                              <Inhalt
+                                sicht={sicht}
+                                zustand={z}
+                                onVerlassen={onVerlassen}
+                                zuschauer={zuschauer}
+                                gross={gross}
+                              />
+                            </WarteUhrKontext.Provider>
+                          </BandMitte>
+                        </EngeProvider>
+                      </Scrollflaeche>
+                    </PlatzMelderProvider>
                   </KeyboardAvoidingView>
                 )}
               </WeiterKontext.Provider>

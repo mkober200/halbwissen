@@ -5,6 +5,7 @@ import Svg, { Circle, Path } from 'react-native-svg';
 
 import { SchriftFarbeProvider } from './Schrift';
 import { abstand, akzentFlaeche, type Flaechenfarbe, textAufFlaeche } from './tokens';
+import { type Enge, useEnge } from './enge';
 import { useFenster } from './fenster';
 
 /** Höhe des Bogens, mit dem jede Farbfläche unten endet. */
@@ -29,9 +30,14 @@ export const BAND_ABSTAND = BOGEN + abstand.xs;
 const BOGEN_FLACH = 14;
 const FLACH_UNTER = 800;
 
-/** Tiefe des Bogens und freier Platz darunter, passend zur Höhe des Bildschirms. */
-export function useBandMasse(): { bogen: number; abstand: number } {
-  const flach = useFenster().height < FLACH_UNTER;
+/**
+ * Tiefe des Bogens und freier Platz darunter, passend zur Höhe des Bildschirms. Ist ein Bildschirm
+ * knapp gesetzt, weil er sonst scrollen würde, ist der Bogen auch auf hohen Handys flach. Wer die
+ * Stufe selbst misst (der Rahmen der Partie), gibt sie mit.
+ */
+export function useBandMasse(enge?: Enge): { bogen: number; abstand: number } {
+  const umgebung = useEnge();
+  const flach = useFenster().height < FLACH_UNTER || (enge ?? umgebung) >= 1;
   return flach
     ? { bogen: BOGEN_FLACH, abstand: BOGEN_FLACH + abstand.xs }
     : { bogen: BOGEN, abstand: BAND_ABSTAND };

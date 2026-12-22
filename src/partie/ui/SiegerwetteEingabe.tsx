@@ -1,15 +1,13 @@
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
 
 import { WETT_VORWAHL } from '@/engine/scoring';
 import type { Siegerwette } from '@/engine/siegerwette';
 import type { Spieler, SpielerId } from '@/engine/typen';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
-import { abstand } from '@/ui/tokens';
 
-import { SpielerWahl, useKurzerBildschirm } from './gemeinsam';
+import { SpielerWahl, useKurzerBildschirm, Block } from './gemeinsam';
 import { WettEinsatz } from './WettEinsatz';
 
 type Props = {
@@ -74,7 +72,7 @@ export function SiegerwetteEingabe({
   };
 
   return (
-    <View style={styles.block} testID="siegerwette">
+    <Block eng testID="siegerwette">
       {nurEinsatz ? null : (
         <>
           <Schrift art="textFett">{frage}</Schrift>
@@ -117,10 +115,6 @@ export function SiegerwetteEingabe({
         onPress={() => onAbgeben(wette)}
         testID="wette-abgeben"
       />
-    </View>
+    </Block>
   );
 }
-
-const styles = StyleSheet.create({
-  block: { gap: abstand.s },
-});

@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { DER_TOPF } from '@/engine/scoring';
 import type { ansicht as topfAnsicht, DerTopfZustand } from '@/games/derTopf/logic';
 import { rundenText } from '@/games/derTopf/ui/DerTopfRunde';
-import { BandBlock } from '@/partie/ui/gemeinsam';
+import { BandBlock, Block } from '@/partie/ui/gemeinsam';
 import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { Schrift } from '@/ui/Schrift';
 import { Timer } from '@/ui/Timer';
@@ -25,7 +25,7 @@ export function DerTopfWartet({ ansicht, zustand, ich }: WartetProps) {
   if (a.schritt !== 'einzahlen') return null;
   const eigener = (zustand as DerTopfZustand | null)?.einzahlungen?.[a.runde - 1]?.[ich];
   return (
-    <View style={styles.block} testID="topf-wartet">
+    <Block eng testID="topf-wartet">
       <BandBlock>
         <View style={styles.kopf}>
           <View style={styles.flex}>
@@ -52,12 +52,11 @@ export function DerTopfWartet({ ansicht, zustand, ich }: WartetProps) {
       <Schrift art="klein" gedaempft mittig>
         {t('derTopf.regel')}
       </Schrift>
-    </View>
+    </Block>
   );
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.s },
   flex: { flex: 1 },
   kopf: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
 });

@@ -10,7 +10,7 @@ import { Taste } from '@/ui/Taste';
 import { useTheme } from '@/ui/theme';
 import { useSchriftFaktor } from '@/ui/zugang';
 import { ChipInfoFenster, ChipInfoMarke, sichtbarePosten } from './ChipInfo';
-import { ChipDelta } from './gemeinsam';
+import { ChipDelta, useSehrEng } from './gemeinsam';
 import { useJokerWirkung } from './JokerKontext';
 import { usePosten } from './PostenKontext';
 import { kurzerZusatz, useZweiSpalten } from './zweiSpalten';
@@ -42,6 +42,8 @@ type Props = {
    * Ohne Angabe richtet es sich nach der Chip-Veränderung, die rechts in der Zeile steht.
    */
   stimmung?: Stimmung;
+  /** Lange Rangliste auf einem sehr knapp gesetzten Bildschirm: kleinste Figur, kaum Rand. */
+  winzig?: boolean;
   testID?: string;
 };
 
@@ -63,6 +65,7 @@ export function SpielerZeile({
   hinten,
   hervorgehoben,
   stimmung,
+  winzig = false,
   testID,
 }: Props) {
   const { farben, modus } = useTheme();
@@ -70,6 +73,9 @@ export function SpielerZeile({
   const eng = useFenster().height < 900;
   // In zwei Spalten hat die Zeile nur die halbe Breite: kleinere Figur und Schrift, kurzer Zusatz.
   const schmal = useZweiSpalten();
+  // Passt der Bildschirm selbst knapp gesetzt nicht: Name und Zusatz in einer Zeile, in zwei
+  // Spalten nur der Name. Der ganze Zusatz steht weiter im Fenster hinter dem „!“.
+  const dicht = useSehrEng();
   const faktor = useSchriftFaktor();
   // Steht rechts ein Gewinn oder Verlust, zeigt die Figur ihn auch im Gesicht.
   const mitChips =
@@ -90,13 +96,15 @@ export function SpielerZeile({
           : { backgroundColor: farben.flaeche, borderColor: farben.linien },
         eng && styles.eng,
         schmal && styles.schmal,
+        dicht && (schmal ? styles.schmalDicht : styles.dicht),
+        winzig && styles.winzig,
       ]}
     >
       {vorne}
       <View>
         <Avatar
           wahl={avatar}
-          groesse={schmal ? 28 : eng ? 34 : 44}
+          groesse={winzig ? 22 : schmal && dicht ? 24 : schmal || dicht ? 28 : eng ? 34 : 44}
           stimmung={stimmung ?? ausDelta}
         />
         {mitChips ? <ChipInfoMarke gross={!schmal} aufGold={hervorgehoben} /> : null}
@@ -120,12 +128,26 @@ export function SpielerZeile({
             </Schrift>
             {hinten}
           </View>
-          {zusatz ? (
+          {zusatz && !dicht ? (
             <Schrift art="klein" gedaempft numberOfLines={1}>
               {kurzerZusatz(zusatz)}
             </Schrift>
           ) : null}
         </View>
+      ) : dicht ? (
+        <>
+          <View style={styles.dichtText}>
+            <Schrift art="textFett" numberOfLines={1} style={styles.dichtName}>
+              {name}
+            </Schrift>
+            {zusatz ? (
+              <Schrift art="klein" gedaempft numberOfLines={1} style={styles.name}>
+                {zusatz}
+              </Schrift>
+            ) : null}
+          </View>
+          {hinten}
+        </>
       ) : (
         <>
           <View style={styles.name}>
@@ -211,6 +233,11 @@ const styles = StyleSheet.create({
     gap: 6,
     borderBottomWidth: 5,
   },
+  schmalDicht: { minHeight: 0, paddingVertical: 2, borderBottomWidth: 4 },
+  dicht: { paddingVertical: 1, borderBottomWidth: 4 },
+  winzig: { paddingVertical: 0, borderBottomWidth: 3 },
+  dichtText: { flex: 1, flexDirection: 'row', alignItems: 'baseline', gap: abstand.s },
+  dichtName: { flexShrink: 1 },
   schmalKopf: { flexDirection: 'row', alignItems: 'center', gap: abstand.xs },
   name: { flex: 1 },
 });

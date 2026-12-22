@@ -15,6 +15,7 @@ import {
   spielerMitId,
   WeiterKnopf,
   Zeilen,
+  Block,
 } from '@/partie/ui/gemeinsam';
 import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { useStoppuhr } from '@/partie/ui/stoppuhr';
@@ -128,7 +129,7 @@ function Raetsel({ zustand: z, spieler, pausiert, senden }: Props) {
   const aufgedeckt = z.schritt === 'wer';
   const teilnehmer = z.teilnehmer.map((id) => spielerMitId(spieler, id));
   return (
-    <View style={styles.block} testID={`em-raetsel-${z.index}`}>
+    <Block testID={`em-raetsel-${z.index}`}>
       <BandBlock>
         <View style={styles.kopf}>
           <View style={styles.flex}>
@@ -196,7 +197,7 @@ function Raetsel({ zustand: z, spieler, pausiert, senden }: Props) {
           />
         </>
       )}
-    </View>
+    </Block>
   );
 }
 
@@ -230,7 +231,7 @@ function Eintippen({ zustand: z, pausiert, senden }: Props) {
   const daneben = z.versuche[ich]?.at(-1);
   const frist = lobby?.frist ?? null;
   return (
-    <View style={styles.block} testID={`em-tippen-${z.index}`}>
+    <Block testID={`em-tippen-${z.index}`}>
       <BandBlock>
         <View style={styles.kopf}>
           <View style={styles.flex}>
@@ -302,7 +303,7 @@ function Eintippen({ zustand: z, pausiert, senden }: Props) {
           {t('emojiRaetsel.lobbyHinweis')}
         </Schrift>
       )}
-    </View>
+    </Block>
   );
 }
 
@@ -322,7 +323,7 @@ function Loesung({ zustand: z, spieler, senden }: Props) {
   );
   const letztes = z.index + 1 >= z.raetsel.length;
   return (
-    <View style={styles.block} testID="aufloesung">
+    <Block testID="aufloesung">
       <Emojis emojis={r.emojis} flach />
       <Merkzettel
         art="richtig"
@@ -357,7 +358,7 @@ function Loesung({ zustand: z, spieler, senden }: Props) {
         titel={letztes ? undefined : t('emojiRaetsel.lobbyNaechstes')}
         onPress={() => senden({ typ: 'weiter' })}
       />
-    </View>
+    </Block>
   );
 }
 
@@ -368,7 +369,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const reihe = [...z.teilnehmer].sort((a, b) => anzahl(b) - anzahl(a));
   const geloest = z.treffer.filter(Boolean).length;
   return (
-    <View style={styles.block} testID="aufloesung">
+    <Block testID="aufloesung">
       <ErgebnisKopf
         wert={t('emojiRaetsel.ende', { anzahl: geloest, gesamt: z.raetsel.length })}
         klein
@@ -392,12 +393,11 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
         })}
       </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
-    </View>
+    </Block>
   );
 }
 
 const styles = StyleSheet.create({
-  block: { gap: abstand.m },
   flex: { flex: 1 },
   kopf: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
   karte: {
