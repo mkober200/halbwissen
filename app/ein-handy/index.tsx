@@ -19,7 +19,13 @@ import {
 } from '@/partie/auswahl';
 import { richtePartieDiensteEin } from '@/partie/dienste';
 import { ICH, letzteRunde, type Mitspieler } from '@/partie/mitspieler';
-import { aktiveSpiele, eigeneRunden, moeglicheSpiele, passendeLaenge } from '@/partie/hausregeln';
+import {
+  aktiveSpiele,
+  eigeneRunden,
+  mitFinale,
+  moeglicheSpiele,
+  passendeLaenge,
+} from '@/partie/hausregeln';
 import { starteEinHandyPartie } from '@/partie/store';
 import { HausregelnZeile } from '@/partie/ui/HausregelnZeile';
 import { SpieleHinweis } from '@/partie/ui/SpieleHinweis';
@@ -93,8 +99,10 @@ export default function EinHandy() {
   // Hausregeln (SPEC 15.2): nur Spiele, die nicht abgewählt sind.
   const vollversion = useEinstellung('vollversion');
   const rundenzahl = useEinstellung('rundenzahl');
+  const finaleAn = useEinstellung('finale');
   // Eigene Rundenzahl aus den Hausregeln (nur Vollversion) ersetzt die Länge.
   const runden = eigeneRunden({ vollversion, rundenzahl });
+  const finale = mitFinale({ vollversion, rundenzahl, finale: finaleAn });
   const aktiv = aktiveSpiele(SPIEL_IDS, abgewaehlt, vollversion);
   const spielerzahl = Math.max(SPIELER_MIN, spieler.length);
   const moeglich = moeglicheSpiele(aktiv, spielerzahl);
@@ -115,7 +123,7 @@ export default function EinHandy() {
     const ergebnis = await starteEinHandyPartie({
       spieler,
       laenge,
-      ...(runden === null ? {} : { runden }),
+      ...(runden === null ? {} : { runden, finale }),
       stufe,
       joker: jokerAn,
       // Nur mitgeben, wenn etwas abgewählt ist: Dann bleibt eine Revanche nach einem Update offen
@@ -284,10 +292,10 @@ export default function EinHandy() {
           />
         ) : (
           <Schrift testID="ein-handy-eigene-runden">
-            {t('einHandy.eigeneRunden', {
+            {t(finale ? 'einHandy.eigeneRunden' : 'einHandy.eigeneRundenOhneFinale', {
               anzahl: runden,
               dauer: t('einHandy.dauer', {
-                minuten: prognoseMinuten(runden, 'einHandy', spielerzahl, aktiv),
+                minuten: prognoseMinuten(runden, 'einHandy', spielerzahl, aktiv, finale),
               }),
             })}
           </Schrift>

@@ -8,7 +8,13 @@ import { RUNDEN, SPIELER_MAX, SPIELER_MIN } from '@/engine/scoring';
 import type { Laenge } from '@/engine/typen';
 import type { LobbySicht } from '@/net/sitzung';
 import { useEinstellung } from '@/einstellungen/store';
-import { aktiveSpiele, eigeneRunden, moeglicheSpiele, passendeLaenge } from '@/partie/hausregeln';
+import {
+  aktiveSpiele,
+  eigeneRunden,
+  mitFinale,
+  moeglicheSpiele,
+  passendeLaenge,
+} from '@/partie/hausregeln';
 import { SpieleHinweis } from '@/partie/ui/SpieleHinweis';
 import { STUFEN_NAMEN, StufenWahl } from '@/partie/ui/StufenWahl';
 import { HausregelnZeile } from '@/partie/ui/HausregelnZeile';
@@ -77,7 +83,9 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
   const abgewaehlt = useEinstellung('abgewaehlteSpiele');
   const vollversion = useEinstellung('vollversion');
   const rundenzahl = useEinstellung('rundenzahl');
+  const finaleAn = useEinstellung('finale');
   const runden = istHost ? eigeneRunden({ vollversion, rundenzahl }) : null;
+  const finale = mitFinale({ vollversion, rundenzahl, finale: finaleAn });
   const aktiv = istHost ? aktiveSpiele(LOBBY_SPIELE, abgewaehlt, vollversion) : LOBBY_SPIELE;
   const spielerzahl = Math.max(SPIELER_MIN, spieler.length);
   const moeglich = moeglicheSpiele(aktiv, spielerzahl);
@@ -95,7 +103,7 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
   // mit den Spielen, die dort laufen, und mindestens für 3 Spieler.
   const dauer = (l: Laenge | number) =>
     t('einHandy.dauer', {
-      minuten: prognoseMinuten(l, 'lobby', spielerzahl, aktiv),
+      minuten: prognoseMinuten(l, 'lobby', spielerzahl, aktiv, finale),
     });
   // Rundenzahl inkl. Finale (Lars 22.12.2026: Kurz 6, Normal 8, Lang 10) und Dauer.
   const mitRunden = (l: Laenge, zeilen = false) =>
@@ -258,7 +266,10 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
                 />
               ) : (
                 <Schrift testID="lobby-eigene-runden">
-                  {t('einHandy.eigeneRunden', { anzahl: runden, dauer: dauer(runden) })}
+                  {t(finale ? 'einHandy.eigeneRunden' : 'einHandy.eigeneRundenOhneFinale', {
+                    anzahl: runden,
+                    dauer: dauer(runden),
+                  })}
                 </Schrift>
               )}
               <SpieleHinweis

@@ -46,6 +46,7 @@ describe('Schema der Einstellungen (SPEC 15.1)', () => {
       vollversion: false,
       eigeneFragen: [],
       rundenzahl: null,
+      finale: true,
       startchips: 1000,
       wortfilter: false,
       letzterRaum: '',
