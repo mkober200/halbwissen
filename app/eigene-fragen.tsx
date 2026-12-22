@@ -112,7 +112,9 @@ export default function EigeneFragen() {
           {t(`eigeneFragen.tipp_${spiel}`)}
         </Schrift>
         <Feld
-          beschriftung={t('eigeneFragen.text')}
+          beschriftung={t(
+            spiel === 'glaubstDuMir' ? 'eigeneFragen.textBehauptung' : 'eigeneFragen.text',
+          )}
           value={text}
           onChangeText={(wert) => {
             setText(wert);
