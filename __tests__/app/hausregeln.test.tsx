@@ -77,7 +77,7 @@ describe('Hausregeln', () => {
     expect(screen.getByTestId('hausregeln-abwahl-hinweis')).toBeOnTheScreen();
     await fireEvent.press(screen.getByTestId('hausregeln-saeule-wissen'));
     expect(screen.getByTestId('hausregeln-letztes')).toHaveTextContent(
-      /Ohne Vollversion gehen höchstens 5 Spiele aus\./,
+      /Kostenlos gehen höchstens 5 Spiele aus\./,
     );
     expect(werte().abgewaehlteSpiele).toEqual([]);
     expect(screen.getByTestId('hausregeln-zur-vollversion')).toBeOnTheScreen();

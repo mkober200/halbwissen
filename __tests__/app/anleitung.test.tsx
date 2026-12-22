@@ -10,7 +10,7 @@ describe('Anleitung', () => {
   it('erklärt Prinzip, Säulen, Ablauf, Chips, Joker, Finale und Siegerehrung', async () => {
     await render(<Anleitung />);
     for (const titel of [
-      "Worum geht es?",
+      'Worum geht es?',
       '26 Minispiele in vier Säulen',
       'So spielt ihr',
       'Ablauf einer Partie',

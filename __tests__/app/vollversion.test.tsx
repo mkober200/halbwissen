@@ -43,12 +43,12 @@ describe('Vollversion (DECISIONS „Werbung und Vollversion zum Start“)', () =
     jest.spyOn(dienst, 'preis').mockResolvedValue('4,99 €');
     jest.spyOn(dienst, 'kaufe').mockResolvedValue('fehler');
     await render(<Vollversion />);
-    await waitFor(() => expect(screen.getByText('Kaufen für 4,99 €')).toBeTruthy());
+    await waitFor(() => expect(screen.getByText('Freischalten für 4,99 €')).toBeTruthy());
     expect(screen.getByText('Keine Werbung, mehr Fragen')).toBeTruthy();
-    expect(screen.getByText(/Liebe & Beziehung/)).toBeTruthy();
+    expect(screen.getAllByText(/Liebe & Beziehung/).length).toBeGreaterThan(0);
     await fireEvent.press(screen.getByTestId('vollversion-kaufen'));
     await waitFor(() => expect(screen.getByTestId('vollversion-meldung')).toBeTruthy());
-    expect(screen.getByText(/Das hat nicht geklappt/)).toBeTruthy();
+    expect(screen.getByText(/Hat nicht geklappt/)).toBeTruthy();
   });
 
   it('sagt beim Wiederherstellen, ob ein Kauf gefunden wurde', async () => {
@@ -65,7 +65,7 @@ describe('Vollversion (DECISIONS „Werbung und Vollversion zum Start“)', () =
       geladen: true,
     });
     await render(<Vollversion />);
-    expect(screen.getByText('Du hast die Vollversion. Danke!')).toBeTruthy();
+    expect(screen.getByText('Alles freigeschaltet. Danke!')).toBeTruthy();
     expect(screen.queryByTestId('vollversion-kaufen')).toBeNull();
   });
 });
@@ -89,8 +89,8 @@ describe('Vorschau der Vollversion auf „Spiel starten“ (DECISIONS „Vorscha
   it('zeigt alle Vorteile und je Paket eine Kachel mit Beispielfrage', async () => {
     await render(<Vollversion />);
     expect(screen.getByText('Keine Werbung')).toBeTruthy();
-    expect(screen.getByText('Eigene Fragen über euch')).toBeTruthy();
-    expect(screen.getByText('Eigene Rundenzahl')).toBeTruthy();
+    expect(screen.getByText('Eure eigenen Fragen')).toBeTruthy();
+    expect(screen.getByText('Eure Rundenzahl')).toBeTruthy();
     expect(screen.getByTestId('vollversion-paket-neunziger')).toHaveTextContent(/Nokia 3310/);
     expect(screen.getByTestId('vollversion-paket-mitternacht')).toHaveTextContent(/Nur mit 18\+/);
   });

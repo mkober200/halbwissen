@@ -111,7 +111,7 @@ describe('Einführung', () => {
   it('geht ohne Namen nicht weiter', async () => {
     await render(<Einfuehrung />);
     await fireEvent.press(screen.getByTestId('einfuehrung-ueberspringen'));
-    expect(screen.getByText("Gib deinen Namen ein, dann geht es los.")).toBeOnTheScreen();
+    expect(screen.getByText('Gib deinen Namen ein, dann geht es los.')).toBeOnTheScreen();
     await fireEvent.changeText(screen.getByTestId('profil-name'), '   ');
     await weiter();
     expect(werte().einfuehrungGesehen).toBe(false);

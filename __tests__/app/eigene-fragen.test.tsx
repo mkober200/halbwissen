@@ -34,7 +34,7 @@ describe('Eigene Fragen (DECISIONS „Insider-Paket: eigene Fragen der Runde“)
 
   it('verweist ohne Vollversion auf die Vollversion', async () => {
     await render(<EigeneFragen />);
-    expect(screen.getByText('Eigene Fragen gehören zur Vollversion.')).toBeTruthy();
+    expect(screen.getByText('Eigene Fragen gibt es mit der Vollversion.')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('eigene-fragen-vollversion'));
     expect(mockRouter.replace).toHaveBeenLastCalledWith('/vollversion');
   });

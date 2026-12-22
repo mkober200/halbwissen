@@ -219,18 +219,18 @@ function Kopf({ vollversion, preis }: { vollversion: boolean; preis: string | nu
     >
       <View style={[styles.schild, { backgroundColor: goldFlaeche.basis }]}>
         <Schrift art="etikett" farbe={textAufGold}>
-          {vollversion ? t('vollversion.schildGekauft') : t('vollversion.schild')}
+          {vollversion
+            ? t('vollversion.schildGekauft')
+            : preis
+              ? t('vollversion.schild', { preis })
+              : t('vollversion.schildOhnePreis')}
         </Schrift>
       </View>
       <Schrift art="titel" farbe={textAufFlaeche} mittig accessibilityRole="header">
         {vollversion ? t('vollversion.gekauft') : t('vollversion.ueberschrift')}
       </Schrift>
       <Schrift farbe={textAufFlaeche} mittig>
-        {vollversion
-          ? t('vollversion.gekauftText')
-          : preis
-            ? t('vollversion.untertitel', { preis })
-            : t('vollversion.untertitelOhnePreis')}
+        {vollversion ? t('vollversion.gekauftText') : t('vollversion.untertitel')}
       </Schrift>
     </View>
   );
