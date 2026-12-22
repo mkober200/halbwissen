@@ -21,7 +21,7 @@ oder Claude nach einem ausdrücklichen Ja.
 
 Vorher klären (siehe `docs/recht/pruefung.md`, Abschnitt „Was Lars noch tun oder entscheiden muss“):
 Datenschutz- und Impressum-Seite im Internet (Store-Pflicht), Löschfristen in Firebase, Firebase Blaze mit
-Budget-Warnung, Platzhalter im Impressum.
+Budget-Warnung, Platzhalter im Impressum. (Alle vier am 22.12.2026 erledigt.)
 
 ## 1. Apple: App Store Connect
 
