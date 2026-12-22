@@ -17,6 +17,7 @@ import { getDatabase } from 'firebase/database';
 import { Platform } from 'react-native';
 
 import type { LobbyDienst } from '../dienst';
+import type { Baum } from './baum';
 import { echterBaum } from './echterBaum';
 import { FirebaseDienst } from './FirebaseDienst';
 
@@ -39,7 +40,8 @@ export function firebaseWerte(): FirebaseWerte | null {
   return apiKey && databaseURL && projectId ? { apiKey, databaseURL, projectId } : null;
 }
 
-export function firebaseDienst(werte: FirebaseWerte): LobbyDienst {
+/** Die Datenbank des Projekts; Lobby und Kontaktformular teilen sich dieselbe Anmeldung. */
+export function firebaseBaum(werte: FirebaseWerte): Baum {
   const schonDa = getApps()[0];
   const app = schonDa ?? initializeApp(werte);
   // Die anonyme Anmeldung bleibt auf dem Gerät gespeichert (SPEC 18.4): So kommt man nach einem
@@ -53,5 +55,9 @@ export function firebaseDienst(werte: FirebaseWerte): LobbyDienst {
       : getReactNativePersistence
         ? initializeAuth(app, { persistence: getReactNativePersistence(AsyncStorage) })
         : getAuth(app);
-  return new FirebaseDienst({ baum: echterBaum(auth, getDatabase(app)) });
+  return echterBaum(auth, getDatabase(app));
+}
+
+export function firebaseDienst(baum: Baum): LobbyDienst {
+  return new FirebaseDienst({ baum });
 }

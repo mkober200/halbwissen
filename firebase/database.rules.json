@@ -165,6 +165,38 @@
           ".validate": false
         }
       }
+    },
+    "kontakt": {
+      "$uid": {
+        "zuletzt": {
+          ".write": "auth != null && auth.uid === $uid && newData.exists()",
+          ".validate": "newData.val() === now && (!data.exists() || data.val() <= now - 60000)"
+        },
+        "nachrichten": {
+          "$id": {
+            ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.exists()",
+            ".validate": "newData.hasChildren(['text', 'zeit', 'app']) && newData.parent().parent().child('zuletzt').val() === now",
+            "text": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 2000"
+            },
+            "antwortAn": {
+              ".validate": "newData.isString() && newData.val().length >= 3 && newData.val().length <= 200"
+            },
+            "zeit": {
+              ".validate": "newData.val() === now"
+            },
+            "app": {
+              ".validate": "newData.isString() && newData.val().length <= 40"
+            },
+            "$anderes": {
+              ".validate": false
+            }
+          }
+        },
+        "$anderes": {
+          ".validate": false
+        }
+      }
     }
   }
 }

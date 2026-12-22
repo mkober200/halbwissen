@@ -145,15 +145,17 @@ export default function Einstellungen() {
         <Schrift art="textFett" accessibilityRole="header">
           {tRecht('menue.titel')}
         </Schrift>
-        {(['datenschutz', 'impressum', 'nutzungsbedingungen', 'lizenzen'] as const).map((seite) => (
-          <Knopf
-            key={seite}
-            art="zweit"
-            titel={tRecht(`menue.${seite}`)}
-            onPress={() => router.push(`/recht/${seite}`)}
-            testID={`einstellungen-${seite}`}
-          />
-        ))}
+        {(['datenschutz', 'impressum', 'kontakt', 'nutzungsbedingungen', 'lizenzen'] as const).map(
+          (seite) => (
+            <Knopf
+              key={seite}
+              art="zweit"
+              titel={tRecht(`menue.${seite}`)}
+              onPress={() => router.push(`/recht/${seite}`)}
+              testID={`einstellungen-${seite}`}
+            />
+          ),
+        )}
       </View>
 
       <Schrift art="klein" gedaempft mittig>

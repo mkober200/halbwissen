@@ -3,6 +3,8 @@
     "titel": "Rechtliches",
     "datenschutz": "Datenschutz",
     "impressum": "Impressum",
+    "kontakt": "Kontakt",
+    "nachrichtSchreiben": "Nachricht schreiben",
     "nutzungsbedingungen": "Nutzungsbedingungen",
     "lizenzen": "Lizenzen",
     "stand": "Stand: {{stand}}"
@@ -15,7 +17,7 @@
         "titel": "Kurz gesagt",
         "absaetze": [
           "HALBWISSEN braucht kein Konto, keine E-Mail-Adresse und keine Telefonnummer. Es gibt keine Werbung, kein Tracking und keine Analyse-Dienste. Die App enthält keine künstliche Intelligenz und gibt keine Daten an KI-Dienste weiter.",
-          "Im Spiel an einem Handy bleibt alles auf deinem Gerät. Daten verlassen dein Gerät nur, wenn du eine Lobby öffnest oder einer beitrittst, und wenn die App nach Aktualisierungen sucht."
+          "Im Spiel an einem Handy bleibt alles auf deinem Gerät. Daten verlassen dein Gerät nur, wenn du eine Lobby öffnest oder einer beitrittst, wenn du uns über das Kontaktformular schreibst und wenn die App nach Aktualisierungen sucht."
         ]
       },
       {
@@ -44,6 +46,14 @@
         ]
       },
       {
+        "titel": "Kontaktformular",
+        "absaetze": [
+          "Wenn du uns über das Kontaktformular (Einstellungen > Rechtliches > Kontakt) schreibst, speichern wir deine Nachricht, die Uhrzeit, Plattform und App-Version (zum Beispiel „ios 1.0.0“) und, falls du sie angibst, deine E-Mail-Adresse für die Antwort. Die Nachricht liegt in der Firebase Realtime Database (Rechenzentrum in Belgien); dafür meldet die App dein Gerät anonym an wie bei der Lobby (siehe oben). Nur wir können die Nachricht lesen, andere Nutzer nicht.",
+          "Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn es um deine Nutzung der App geht, sonst Art. 6 Abs. 1 lit. f DSGVO: Unser berechtigtes Interesse ist, deine Anfrage zu beantworten.",
+          "Wir löschen die Nachricht, sobald deine Anfrage erledigt ist, außer wir müssen sie aus gesetzlichen Gründen länger aufbewahren. Schreib nichts Vertrauliches hinein, was wir für die Antwort nicht brauchen."
+        ]
+      },
+      {
         "titel": "Aktualisierungen der App",
         "absaetze": [
           "Beim Start fragt die App bei Expo (650 Industries, Inc., USA) nach, ob es eine neue Fassung der Spieldaten gibt (EAS Update). Dabei werden übermittelt: eine zufällige Installationskennung, Plattform (iOS oder Android), App-Version, die Kennung der laufenden Fassung und deine IP-Adresse. Startet eine Aktualisierung nicht, schickt die App einmal die Fehlermeldung mit (sie enthält keine persönlichen Daten); Expo löscht sie nach drei Tagen.",
@@ -65,7 +75,7 @@
       {
         "titel": "Deine Rechte",
         "absaetze": [
-          "Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21). Schreib uns dafür an [[EMAIL]].",
+          "Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21). Schreib uns dafür an [[EMAIL]] oder über das Kontaktformular.",
           "Weil wir keine Konten führen, können wir dich in der Lobby nur über den Raumcode und deinen Namen finden. Gib diese Angaben bitte an, wenn du etwas löschen lassen willst.",
           "Du kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Behörde deines Wohnorts oder bei [[AUFSICHTSBEHOERDE]]."
         ]
@@ -97,7 +107,10 @@
       },
       {
         "titel": "Kontakt",
-        "absaetze": ["E-Mail: [[EMAIL]]\n[[ZWEITER_KONTAKTWEG]]"]
+        "absaetze": [
+          "E-Mail: [[EMAIL]]",
+          "Kontaktformular: in der App unter Einstellungen > Rechtliches > Kontakt."
+        ]
       },
       {
         "titel": "Verantwortlich für den Inhalt",
@@ -106,6 +119,28 @@
         ]
       }
     ]
+  },
+  "kontakt": {
+    "titel": "Kontakt",
+    "einleitung": "Fragen, Fehler, Ideen oder ein Problem mit einem Inhalt? Schreib uns hier. Deine Nachricht lesen nur wir.",
+    "nichtVerfuegbar": "Das Kontaktformular ist in dieser Fassung der App nicht verfügbar. Schreib uns bitte per E-Mail an [[EMAIL]].",
+    "nachricht": "Deine Nachricht",
+    "zeichen": "{{anzahl}} von {{max}} Zeichen",
+    "antwortAn": "Deine E-Mail-Adresse für die Antwort (freiwillig)",
+    "datenschutz": "Wir speichern deine Nachricht und, falls angegeben, deine E-Mail-Adresse nur, um dir zu antworten. Mehr dazu unter Datenschutz.",
+    "senden": "Nachricht senden",
+    "sendet": "Wird gesendet …",
+    "gesendetTitel": "Danke, deine Nachricht ist angekommen.",
+    "gesendetMitAntwort": "Wir antworten dir per E-Mail.",
+    "gesendetOhneAntwort": "Du hast keine E-Mail-Adresse angegeben, darum können wir dir nicht antworten.",
+    "fertig": "Fertig",
+    "fehler": {
+      "text-leer": "Schreib bitte zuerst eine Nachricht.",
+      "adresse-ungueltig": "Diese E-Mail-Adresse sieht nicht richtig aus. Lass das Feld leer, wenn du keine Antwort brauchst.",
+      "zu-schnell": "Du hast gerade schon geschrieben. Warte bitte eine Minute.",
+      "offline": "Keine Verbindung. Prüf dein Internet und versuch es noch einmal.",
+      "nicht-verfuegbar": "Das Kontaktformular ist gerade nicht verfügbar. Schreib uns bitte per E-Mail an [[EMAIL]]."
+    }
   },
   "nutzungsbedingungen": {
     "titel": "Nutzungsbedingungen",

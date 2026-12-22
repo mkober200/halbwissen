@@ -14,7 +14,7 @@ Seit 2963ef7 geändert: neue Klänge (selbst errechnet), Erklärvideos mit neuen
 - **Store-Text** „In der Lobby werden sie nur für die Dauer des Raums gespeichert“ stimmt erst nach dem Aufräum-Auftrag (Fund 3.2). belegt (Code) · vor Release.
 - **Web-App** `halbwissen.expo.app` antwortet weiter (HTTP 200), ohne Impressum und Datenschutz (Fund 3.7). belegt · vor Release (abschalten oder mit Rechtsseiten neu hochladen).
 - **Urheberrecht an KI-Inhalten:** Rein KI-erzeugte Fragen, Texte und Grafiken sind in Deutschland meist nicht geschützt. Der Satz in den Nutzungsbedingungen „… sind geschützt“ ist deshalb zu weit. Vorschlag: „Die App ist geschützt, soweit Rechte bestehen“ oder Absatz vom Anwalt fassen lassen. Anwalt · bald.
-- **Zweiter Kontaktweg** (EuGH C-298/07, § 5 DDG) fehlt weiter (`[[ZWEITER_KONTAKTWEG]]`). Möglichkeiten siehe Bericht des Prüfers; ein Formular baut Claude nur nach Lars' Ja. vor Release.
+- **Zweiter Kontaktweg** (EuGH C-298/07, § 5 DDG): erledigt 22.12. mit dem Kontaktformular in der App (DECISIONS „Kontaktformular in der App“). Die Regeln in der Firebase-Konsole müssen dafür neu veröffentlicht werden.
 - **Lizenzen:** `data/LICENSES.md` nennt jetzt auch Klänge, Musik, Fanfare (CC0) und die Stimme. Lizenzliste der Software aktuell, kein Copyleft in der App (`node-forge` nur im Werkzeug, wahlweise BSD). ElevenLabs bezahlter Tarif: kommerziell erlaubt, keine Namensnennung; Anthropic überträgt Rechte an Ausgaben. belegt.
 
 ## Ergebnis in Kürze

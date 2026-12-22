@@ -15,9 +15,10 @@ import { connectDatabaseEmulator, getDatabase, goOffline, goOnline } from 'fireb
 
 import { oeffentlicheSicht, privateSicht } from '../src/engine/sicht';
 import { Zufall } from '../src/engine/zufall';
+import { kontaktPfade, sendeKontakt } from '../src/kontakt/kontakt';
 import { HOST_WEG_NACH_MS } from '../src/lobby/raum';
 import type { Baum } from '../src/net/firebase/baum';
-import { BaumFehler, pfade } from '../src/net/firebase/baum';
+import { BaumFehler, pfade, SERVER_ZEIT } from '../src/net/firebase/baum';
 import { echterBaum } from '../src/net/firebase/echterBaum';
 import { FirebaseDienst } from '../src/net/firebase/FirebaseDienst';
 import { LobbyVerbindung } from '../src/net/LobbyVerbindung';
@@ -369,11 +370,56 @@ async function ganzePartie(seed: number): Promise<void> {
   );
 }
 
+/**
+ * Kontaktformular (DECISIONS.md „Kontaktformular in der App“): nur im Emulator, damit im echten
+ * Projekt keine Test-Nachrichten liegen bleiben, die nur die Konsole löschen kann.
+ */
+async function kontaktformular(): Promise<void> {
+  const a = geraet(Math.random, echteUhr);
+  const b = geraet(Math.random, echteUhr);
+  gleich(
+    await sendeKontakt(a.baum, 'Test', 'a@b.de', 'web 0'),
+    { ok: true, wert: null },
+    'Nachricht geht durch',
+  );
+  gleich(
+    await sendeKontakt(a.baum, 'Gleich nochmal', '', 'web 0'),
+    { ok: false, grund: 'zu-schnell' },
+    'zweite Nachricht innerhalb einer Minute wird abgelehnt',
+  );
+  const ich = await a.baum.anmelden();
+  const p = kontaktPfade(ich);
+  await verboten(a.baum.lies(`kontakt/${ich}`), 'Absender liest seine Nachrichten');
+  await verboten(b.baum.lies('kontakt'), 'Fremder liest alle Nachrichten');
+  await verboten(a.baum.schreibe({ [p.zuletzt]: null }), 'Absender löscht die Zeitsperre');
+  await verboten(
+    b.baum.schreibe({
+      [p.zuletzt]: SERVER_ZEIT,
+      [p.nachricht('x')]: { text: 'Hi', zeit: SERVER_ZEIT, app: 'web' },
+    }),
+    'Fremder schreibt unter fremder Kennung',
+  );
+  const ichB = await b.baum.anmelden();
+  const pb = kontaktPfade(ichB);
+  await verboten(
+    b.baum.schreibe({ [pb.nachricht('x')]: { text: 'Hi', zeit: SERVER_ZEIT, app: 'web' } }),
+    'Nachricht ohne Zeitsperre',
+  );
+  await verboten(
+    b.baum.schreibe({
+      [pb.zuletzt]: SERVER_ZEIT,
+      [pb.nachricht('x')]: { text: 'Hi', zeit: SERVER_ZEIT, app: 'web', name: 'Mia' },
+    }),
+    'Nachricht mit fremdem Feld',
+  );
+}
+
 async function main(): Promise<void> {
   const teile: [string, () => Promise<void>][] = [
     ['Raum, Beitritt, Partie und Regeln', raumUndRegeln],
     ['Host-Wechsel', hostWechsel],
     ['Ganze Partie mit Bots', () => ganzePartie(4)],
+    ...(ECHT ? [] : ([['Kontaktformular', kontaktformular]] as [string, () => Promise<void>][])),
   ];
   for (const [name, teil] of teile) {
     const start = Date.now();

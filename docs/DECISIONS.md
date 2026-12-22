@@ -2688,3 +2688,9 @@ Format pro Eintrag:
   - Nicht gewünscht: Klang beim Weitergeben des Handys.
   - Alle anderen neuen Klänge sind selbst errechnet (`npm run klaenge`, Bausteine in `scripts/klangBausteine.ts`), ohne hohe Pfeiftöne.
 - **Begründung:** Lars wollte mehr Klänge im Spiel (22.12.) und hat jeden einzeln ausgewählt; Hammer „kräftiger auf Holz“ und „mit haptischem Element“.
+
+## 2026-12-22 · Kontaktformular in der App
+
+- **Betrifft:** SPEC 15.1 (Rechtliches), Impressum (§ 5 Abs. 1 Nr. 2 DDG), Datenschutz, `firebase/database.rules.json`
+- **Entscheidung:** Das Impressum bekommt neben der E-Mail ein Kontaktformular als zweiten schnellen Kontaktweg. Es steht unter Einstellungen > Rechtliches > Kontakt und als Knopf „Nachricht schreiben“ im Impressum. Felder: Nachricht (Pflicht, höchstens 2.000 Zeichen) und E-Mail-Adresse für die Antwort (freiwillig). Die Nachricht geht mit Zeit, Plattform und App-Version über die anonyme Firebase-Anmeldung nach `kontakt/<Kennung>/nachrichten`. Niemand kann dort über die App lesen, ändern oder löschen, auch der Absender nicht; der Anbieter liest und löscht in der Firebase-Konsole. Pro Gerät höchstens eine Nachricht pro Minute (Regel über `kontakt/<Kennung>/zuletzt`). Ohne Firebase (Probe-Lobby, Fassung ohne Firebase-Werte) verweist der Bildschirm auf die E-Mail. Datenschutz neu: Abschnitt „Kontaktformular“ (Daten, Rechtsgrundlage Art. 6 Abs. 1 lit. b bzw. f DSGVO, Löschung nach Erledigung). Kein fremder Formulardienst, keine Telefonnummer.
+- **Begründung:** Lars hat am 22.12.2026 auf der Entscheidungskarte „Kontaktformular in der App“ gewählt (statt öffentlicher Telefonnummer oder Formular auf einer Webseite). Die Prüfung vor der Veröffentlichung (Helfer `pruefer`) hatte den fehlenden zweiten Kontaktweg als „vor Release nötig“ gemeldet (EuGH C-298/07).
