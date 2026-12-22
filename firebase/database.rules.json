@@ -24,7 +24,7 @@
           },
           "einstellungen": {
             ".write": "auth != null && root.child('raeume').child($code).child('meta').child('hostId').val() === auth.uid",
-            ".validate": "newData.hasChildren(['laenge', 'schwierigkeit', 'ab18'])",
+            ".validate": "newData.hasChildren(['laenge', 'schwierigkeit', 'ab18']) || newData.hasChildren(['laenge', 'altersstufe'])",
             "laenge": {
               ".validate": "newData.isString() && newData.val().matches(/^(kurz|normal|lang)$/)"
             },
@@ -33,6 +33,9 @@
             },
             "ab18": {
               ".validate": "newData.isBoolean()"
+            },
+            "altersstufe": {
+              ".validate": "newData.isString() && newData.val().matches(/^(familie|standard|erwachsen)$/)"
             },
             "$anderes": {
               ".validate": false
