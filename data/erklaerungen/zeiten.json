@@ -5,9 +5,9 @@
     "dauer": 36.12
   },
   "buchstabensalat": {
-    "pruefsumme": "ffa78b72e11de7fa",
-    "ab": [0, 5.12, 23.28],
-    "dauer": 44.84
+    "pruefsumme": "4fbae37a3e90c0ba",
+    "ab": [0, 5.12, 23.84],
+    "dauer": 45.72
   },
   "chipturm": {
     "pruefsumme": "a36a0e04719001de",
@@ -20,14 +20,14 @@
     "dauer": 30.84
   },
   "einerMeinung": {
-    "pruefsumme": "a7cf56bceeff00fa",
-    "ab": [0, 6.8, 12.64, 19.68],
-    "dauer": 26.04
+    "pruefsumme": "b2ede5e5fe3c018a",
+    "ab": [0, 6.56, 12.72, 19.68],
+    "dauer": 25.96
   },
   "emojiRaetsel": {
-    "pruefsumme": "064bd06592080e21",
-    "ab": [0, 6, 19.44, 28.88],
-    "dauer": 39.16
+    "pruefsumme": "135c7a0a366b4b81",
+    "ab": [0, 5.92, 18.76, 27.92],
+    "dauer": 38.12
   },
   "erfundeneWahrheit": {
     "pruefsumme": "c4cc946e5a6f4b0d",
@@ -35,14 +35,14 @@
     "dauer": 37.48
   },
   "exot": {
-    "pruefsumme": "f7c6aa5aa84cfaea",
-    "ab": [0, 9.12, 18.16, 24.56],
+    "pruefsumme": "898b800cbf8ac1e1",
+    "ab": [0, 8.96, 18.32, 24.48],
     "dauer": 41.48
   },
   "fachgebiet": {
-    "pruefsumme": "555243f81a7addfb",
-    "ab": [0, 4.16, 9.92, 18.88, 22],
-    "dauer": 33.08
+    "pruefsumme": "f669a3e48858a487",
+    "ab": [0, 3.92, 9.52, 20.64, 27.44],
+    "dauer": 39.64
   },
   "finale": {
     "pruefsumme": "973948026575c830",
@@ -50,9 +50,9 @@
     "dauer": 28.6
   },
   "fuenfHinweise": {
-    "pruefsumme": "76549a02a8a9e32b",
-    "ab": [0, 9.92, 18.96, 21.76],
-    "dauer": 34.84
+    "pruefsumme": "cae4633c9e00eaa0",
+    "ab": [0, 10.16, 18.88, 28.48],
+    "dauer": 40.52
   },
   "glaubstDuMir": {
     "pruefsumme": "00e7f58d15fcb4ad",
@@ -90,9 +90,9 @@
     "dauer": 31.32
   },
   "merkDirDas": {
-    "pruefsumme": "e9055b7c8569160a",
-    "ab": [0, 4.64, 14.4, 28.08],
-    "dauer": 49.64
+    "pruefsumme": "13c9a3e1d86e5438",
+    "ab": [0, 4.92, 17.64, 34.44],
+    "dauer": 56.84
   },
   "reaktion": {
     "pruefsumme": "6f8ce6926088c250",
@@ -110,14 +110,14 @@
     "dauer": 34.84
   },
   "topZehn": {
-    "pruefsumme": "4cb2d38c284acdd0",
-    "ab": [0, 5.92, 13.68, 19.44],
-    "dauer": 34.28
+    "pruefsumme": "5f601c6a5042f717",
+    "ab": [0, 6.16, 14, 20],
+    "dauer": 34.84
   },
   "umrisseFlaggen": {
-    "pruefsumme": "b26fac797ed6f6ea",
-    "ab": [0, 7.28, 21.44, 29.84],
-    "dauer": 43.64
+    "pruefsumme": "0b2208d0806083a2",
+    "ab": [0, 7.12, 21.6, 30.08],
+    "dauer": 43.72
   },
   "werVonUns": {
     "pruefsumme": "f88d2638b83988f2",

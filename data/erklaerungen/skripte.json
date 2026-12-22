@@ -138,15 +138,15 @@
         },
         {
           "bild": "3-frage.jpg",
-          "text": "Dann beantwortest du geheim drei Fragen dazu, mit jeweils vier Antworten zur Wahl. Spielt ihr ab sechs Leuten an einem Handy, sind es zwei Fragen."
+          "text": "Dann beantwortest du geheim drei Fragen dazu, mit jeweils vier Antworten zur Wahl und 25 Sekunden pro Frage. Spielt ihr ab sechs Leuten an einem Handy, sind es zwei Fragen."
         },
         {
           "bild": "4-aufloesung.jpg",
-          "text": "Am Ende seht ihr, wer wie viele richtig hatte."
+          "text": "Am Ende seht ihr, wer wie viele richtig hatte: grün für jede richtige Antwort, rot für jede falsche."
         },
         {
           "bild": "5-chips.jpg",
-          "text": "Jede richtige Antwort bringt 50 Chips, und wer die meisten richtig hat, bekommt noch 100 dazu. Bei Gleichstand wird geteilt. Deine Wette gilt doppelt oder nichts."
+          "text": "Jede richtige Antwort bringt 50 Chips, und wer die meisten richtig hat, bekommt noch 100 dazu. Haben mehrere gleich viele, gibt es den Bonus nicht. Deine Wette gilt doppelt oder nichts."
         }
       ]
     },
@@ -270,7 +270,7 @@
         },
         {
           "bild": "2-legen.jpg",
-          "text": "Dann tippst du die gemischten Buchstaben in der richtigen Reihenfolge an. Vertippt? Tipp den Buchstaben einfach noch mal an, dann geht er wieder weg. Es gibt drei Wörter, je nach Stufe mit vier bis sieben Buchstaben, am einen Handy ab sechs Spielern nur zwei. Für jedes Wort hast du 30 Sekunden."
+          "text": "Dann tippst du die gemischten Buchstaben in der richtigen Reihenfolge an. Vertippt? Tippe den Buchstaben einfach noch einmal an, dann geht er wieder weg. Es gibt drei Wörter, je nach Stufe mit vier bis sieben Buchstaben, am einen Handy ab sechs Spielern nur zwei. Für jedes Wort hast du 40 Sekunden."
         },
         {
           "bild": "3-chips.jpg",
@@ -322,15 +322,15 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Merk dir das. Vorher setzt du Chips auf den, der am schnellsten ist."
+          "text": "Was fehlt? Vorher setzt du Chips auf den, der am schnellsten ist."
         },
         {
           "bild": "2-ansehen.jpg",
-          "text": "Du siehst acht Sekunden lang ein paar Symbole, jedes Mal vier mehr. Bei Leicht sind es weniger, bei Schwer mehr. Danach fehlt eines davon."
+          "text": "Merken musst du dir nichts. Oben siehst du ein paar Symbole, unten dieselben noch einmal, nur fehlt eines davon. Bei Leicht sind es weniger, bei Schwer mehr, und mit jeder Aufgabe werden es mehr."
         },
         {
           "bild": "3-finden.jpg",
-          "text": "Unten stehen vier Symbole, und du tippst das richtige an. Ein falscher Tipp kostet fünf Strafsekunden, beim zweiten ist die Aufgabe verloren. Es gibt drei Aufgaben, am einen Handy ab sechs Spielern nur zwei."
+          "text": "Vergleiche beide Gruppen und tippe oben das Symbol an, das unten fehlt. Dafür hast du 30 Sekunden. Ein falscher Tipp kostet fünf Strafsekunden, beim zweiten ist die Aufgabe verloren. Es gibt drei Aufgaben, am einen Handy ab sechs Spielern nur zwei."
         },
         {
           "bild": "4-chips.jpg",
@@ -370,7 +370,7 @@
         },
         {
           "bild": "3-aufloesung.jpg",
-          "text": "In der Lobby tippt dagegen jeder die Lösung selbst ein, mit 20 Sekunden Zeit und so vielen Versuchen, wie du willst. Dort gibt es vier Rätsel."
+          "text": "In der Lobby tippt dagegen jeder die Lösung selbst ein, mit 30 Sekunden Zeit und so vielen Versuchen, wie du willst. Dort gibt es vier Rätsel."
         },
         {
           "bild": "4-chips.jpg",
@@ -390,7 +390,7 @@
         },
         {
           "bild": "3-aufloesung.jpg",
-          "text": "In der Lobby wählt jeder selbst aus vier Antworten, mit zehn Sekunden Zeit und nur einem Versuch. Dort gibt es sechs Bilder."
+          "text": "In der Lobby wählt jeder selbst aus vier Antworten, mit fünfzehn Sekunden Zeit und nur einem Versuch. Dort gibt es sechs Bilder."
         },
         {
           "bild": "4-chips.jpg",
@@ -406,7 +406,7 @@
         },
         {
           "bild": "2-eintippen.jpg",
-          "text": "Wer dran ist, tippt einen Eintrag ein und hat dafür 20 Sekunden, oder passt. Kleine Tippfehler korrigiert die App."
+          "text": "Wer dran ist, tippt einen Eintrag ein und hat dafür 30 Sekunden, oder passt. Kleine Tippfehler korrigiert die App."
         },
         {
           "bild": "3-aufloesung.jpg",
@@ -426,7 +426,7 @@
         },
         {
           "bild": "2-schreiben.jpg",
-          "text": "Du schreibst geheim eine Antwort und hast dafür 30 Sekunden. Am einen Handy geht es verdeckt reihum, in der Lobby schreiben alle gleichzeitig."
+          "text": "Du schreibst geheim eine Antwort und hast dafür 45 Sekunden. Am einen Handy geht es verdeckt reihum, in der Lobby schreiben alle gleichzeitig."
         },
         {
           "bild": "3-aufloesung.jpg",
@@ -470,7 +470,7 @@
         },
         {
           "bild": "2-schreiben.jpg",
-          "text": "Du liest die Frage und schreibst geheim eine kurze Antwort, dafür hast du 30 Sekunden."
+          "text": "Du liest die Frage und schreibst geheim eine kurze Antwort, dafür hast du 45 Sekunden."
         },
         {
           "bild": "3-aufloesung.jpg",
@@ -486,7 +486,7 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Fünf Hinweise. Gesucht ist eine Person, ein Ort oder ein Ding, und alle zehn Sekunden kommt ein Hinweis dazu, vom schweren zum leichten."
+          "text": "Fünf Hinweise. Gesucht ist eine Person, ein Ort oder ein Ding, und alle fünfzehn Sekunden kommt ein Hinweis dazu, vom schweren zum leichten."
         },
         {
           "bild": "2-raten.jpg",
@@ -494,11 +494,11 @@
         },
         {
           "bild": "3-aufloesung.jpg",
-          "text": "Am Ende seht ihr, wer wann richtig lag."
+          "text": "Am Ende seht ihr, wer wann richtig lag. In der Lobby siehst du die richtige Antwort schon gleich nach deinem Tipp, grün, wenn du richtig lagst, und rot, wenn nicht."
         },
         {
           "bild": "4-chips.jpg",
-          "text": "Je früher, desto mehr: Nach dem ersten Hinweis bringt richtig 100 Chips, dann 80, 60 und 40, und nach dem fünften noch 20. Falsch raten kostet 20 Chips."
+          "text": "Je früher, desto mehr: Nach dem ersten Hinweis bringt richtig 100 Chips, dann 80, 60 und 40, und nach dem fünften noch 20. Falsch raten kostet nichts."
         }
       ]
     },
