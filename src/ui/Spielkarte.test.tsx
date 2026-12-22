@@ -1,14 +1,25 @@
 import { act, renderHook } from '@testing-library/react-native';
 
-import { useKnappheit } from './Spielkarte';
+import { KNAPPHEIT_PAUSE_MS, useKnappheit } from './Spielkarte';
+
+/** Lässt die Höhen zur Ruhe kommen, damit die Karte rechnet. */
+async function ruhe() {
+  await act(async () => {
+    jest.advanceTimersByTime(KNAPPHEIT_PAUSE_MS + 10);
+  });
+}
 
 describe('useKnappheit (Spielkarte passt auf einen Bildschirm)', () => {
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(() => jest.useRealTimers());
+
   it('bleibt, solange der Inhalt passt', async () => {
     const { result } = await renderHook(() => useKnappheit(0));
     await act(async () => {
       result.current.messeFenster(500);
       result.current.messeInhalt(500);
     });
+    await ruhe();
     expect(result.current.wert).toBe(0);
     expect(result.current.ueberlauf).toBe(false);
   });
@@ -19,14 +30,17 @@ describe('useKnappheit (Spielkarte passt auf einen Bildschirm)', () => {
       result.current.messeFenster(500);
       result.current.messeInhalt(560);
     });
+    await ruhe();
     expect(result.current.wert).toBe(2);
     await act(async () => {
       result.current.messeInhalt(530);
     });
+    await ruhe();
     expect(result.current.wert).toBe(3);
     await act(async () => {
       result.current.messeInhalt(500);
     });
+    await ruhe();
     expect(result.current.wert).toBe(3);
   });
 
@@ -36,9 +50,11 @@ describe('useKnappheit (Spielkarte passt auf einen Bildschirm)', () => {
       result.current.messeFenster(400);
       result.current.messeInhalt(450);
     });
+    await ruhe();
     await act(async () => {
       result.current.messeInhalt(380);
     });
+    await ruhe();
     expect(result.current.wert).toBe(1);
   });
 
@@ -47,19 +63,24 @@ describe('useKnappheit (Spielkarte passt auf einen Bildschirm)', () => {
     await act(async () => {
       result.current.messeFenster(300);
     });
+    await ruhe();
     for (let i = 0; i < 3; i++) {
       await act(async () => {
         result.current.messeInhalt(600);
       });
+      await ruhe();
+      expect(result.current.wert).toBe(i + 1);
       expect(result.current.ueberlauf).toBe(false);
     }
     await act(async () => {
       result.current.messeInhalt(600);
     });
+    await ruhe();
     expect(result.current.wert).toBe(4);
     await act(async () => {
       result.current.messeInhalt(600);
     });
+    await ruhe();
     expect(result.current.wert).toBe(4);
     expect(result.current.ueberlauf).toBe(true);
   });
@@ -69,6 +90,28 @@ describe('useKnappheit (Spielkarte passt auf einen Bildschirm)', () => {
     await act(async () => {
       result.current.messeInhalt(900);
     });
+    await ruhe();
     expect(result.current.wert).toBe(0);
+  });
+
+  it('springt nicht weiter, solange sich die Höhen nach einer Stufe noch melden', async () => {
+    const { result } = await renderHook(() => useKnappheit(0));
+    await act(async () => {
+      result.current.messeFenster(500);
+      result.current.messeInhalt(540);
+    });
+    await ruhe();
+    expect(result.current.wert).toBe(1);
+    // Neue Stufe: Erst meldet sich das größere Fenster, der Inhalt noch mit der alten Höhe …
+    await act(async () => {
+      result.current.messeFenster(520);
+    });
+    // … gleich danach der kürzere Inhalt. Er passt: keine weitere Stufe.
+    await act(async () => {
+      result.current.messeInhalt(510);
+    });
+    await ruhe();
+    expect(result.current.wert).toBe(1);
+    expect(result.current.ueberlauf).toBe(false);
   });
 });

@@ -323,35 +323,57 @@ const NAME_KNAPP = 24;
 const STUFE_MAX = 4;
 
 /**
+ * So lange müssen beide Höhen ruhig sein, bevor gerechnet wird. Nach jeder Stufe melden sich
+ * Fenster und Inhalt einzeln und mit Verzögerung neu; wer sofort rechnet, vergleicht die neue
+ * Fensterhöhe mit dem alten, längeren Inhalt und springt eine Stufe zu weit.
+ */
+export const KNAPPHEIT_PAUSE_MS = 120;
+
+/**
  * Wie knapp die Spielkarte gesetzt wird: 0 normal, 1 eng, 2 Symbol neben dem Namen, 3 dazu
- * kleinere Schrift, 4 auch der Chips-Satz klein. Ragt der Inhalt über den
- * sichtbaren Bereich hinaus, geht es eine Stufe weiter, nie zurück (sonst springt die Karte hin und
- * her). Erst die knappste Stufe darf noch scrollen.
+ * kleinere Schrift, 4 auch der Chips-Satz klein. Ragt der Inhalt über den sichtbaren Bereich
+ * hinaus, geht es eine Stufe weiter, nie zurück (sonst springt die Karte hin und her). Jede Stufe
+ * wird erst gemessen, bevor die nächste kommt, damit die Karte nur so weit schrumpft wie nötig.
+ * Erst die knappste Stufe darf noch scrollen.
  */
 export function useKnappheit(start: number) {
   const [wert, setWert] = useState(Math.min(start, STUFE_MAX));
   const [ueberlauf, setUeberlauf] = useState(false);
   const fenster = useRef(0);
   const inhalt = useRef(0);
+  const wartet = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pruefe = useCallback(() => {
+    wartet.current = null;
     if (fenster.current <= 0 || inhalt.current <= 0) return;
     const zuLang = inhalt.current > fenster.current + 1;
     setWert((w) => (zuLang ? Math.min(w + 1, STUFE_MAX) : w));
     setUeberlauf(zuLang);
   }, []);
+  const plane = useCallback(() => {
+    if (wartet.current) clearTimeout(wartet.current);
+    wartet.current = setTimeout(pruefe, KNAPPHEIT_PAUSE_MS);
+  }, [pruefe]);
+  // Nach jeder neuen Stufe noch einmal prüfen, auch wenn sich keine Höhe mehr meldet (z. B. weil
+  // die knappere Fassung gleich hoch ist).
+  useEffect(() => {
+    plane();
+    return () => {
+      if (wartet.current) clearTimeout(wartet.current);
+    };
+  }, [plane, wert]);
   const messeFenster = useCallback(
     (hoehe: number) => {
       fenster.current = hoehe;
-      pruefe();
+      plane();
     },
-    [pruefe],
+    [plane],
   );
   const messeInhalt = useCallback(
     (hoehe: number) => {
       inhalt.current = hoehe;
-      pruefe();
+      plane();
     },
-    [pruefe],
+    [plane],
   );
   return { wert, ueberlauf: ueberlauf && wert === STUFE_MAX, messeFenster, messeInhalt };
 }
