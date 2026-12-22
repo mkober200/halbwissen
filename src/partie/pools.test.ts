@@ -20,7 +20,19 @@ describe('Zusatzpakete beim Ziehen (DECISIONS „Zusatzpakete der Vollversion“
 
   it('mischt mit Vollversion die Paket-Fragen unter', () => {
     useEinstellungsStore.setState({ werte: { ...STANDARD_EINSTELLUNGEN, vollversion: true } });
-    expect(paketEintraege()).toBeGreaterThan(900);
+    expect(paketEintraege()).toBeGreaterThan(3000);
+  });
+
+  it('lässt ausgeschaltete Pakete weg (Hausregeln)', () => {
+    useEinstellungsStore.setState({
+      werte: { ...STANDARD_EINSTELLUNGEN, vollversion: true, abgewaehltePakete: ['sport'] },
+    });
+    const pakete = Object.values(holeDienste().pools())
+      .flat()
+      .map((e) => paketVon((e as { tags?: readonly string[] }).tags ?? []))
+      .filter((p) => p !== null);
+    expect(pakete).not.toContain('sport');
+    expect(pakete).toContain('film');
   });
 
   it('mischt sie in der Lobby auch ohne eigene Vollversion unter, wenn ein Spieler sie hat', () => {
@@ -28,7 +40,7 @@ describe('Zusatzpakete beim Ziehen (DECISIONS „Zusatzpakete der Vollversion“
     const pakete = Object.values(holeDienste().pools({ paketeImRaum: true }))
       .flat()
       .filter((e) => paketVon((e as { tags?: readonly string[] }).tags ?? []) !== null);
-    expect(pakete.length).toBeGreaterThan(900);
+    expect(pakete.length).toBeGreaterThan(3000);
   });
 });
 

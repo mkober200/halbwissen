@@ -168,13 +168,13 @@
       {
         "titel": "Worum es geht",
         "absaetze": [
-          "HALBWISSEN ist ein Partyspiel von Max Kober (siehe Impressum). Alle Spiele kannst du ohne Kauf spielen. Ohne Vollversion zeigt die App nach jeder Partie eine Werbung. Mit der Nutzung gelten diese Bedingungen. Zusätzlich gelten die Bedingungen des App Stores bzw. von Google Play, über den du die App geladen hast."
+          "HALBWISSEN ist ein Partyspiel von Max Kober (siehe Impressum). Alle Spiele kannst du ohne Kauf spielen. Ohne Vollversion zeigt die App nach jeder Partie eine Werbung. Kommt keine, weil dein Gerät offline ist, zeigt die App stattdessen einen Hinweis auf die Vollversion; nach zwei solchen Partien hintereinander muss dein Gerät einmal kurz online sein, bevor die nächste Partie startet. Eine laufende Partie wird dadurch nie unterbrochen. Mit der Nutzung gelten diese Bedingungen. Zusätzlich gelten die Bedingungen des App Stores bzw. von Google Play, über den du die App geladen hast."
         ]
       },
       {
         "titel": "Vollversion",
         "absaetze": [
-          "Mit der Vollversion entfällt die Werbung nach der Partie, und die Zusatzpakete mit weiteren Fragen werden freigeschaltet. In einer Lobby spielen alle Teilnehmer mit den Zusatzpaketen, sobald einer von ihnen die Vollversion hat. Welche Pakete dazugehören, steht in der App unter Einstellungen > Vollversion. Sie ist ein einmaliger Kauf, kein Abo. Du kaufst sie über den App Store bzw. Google Play; der Preis steht vor dem Kauf im Store. Bezahlung, Rechnung und Erstattungen laufen über den Store nach dessen Bedingungen.",
+          "Mit der Vollversion entfällt die Werbung nach der Partie (und damit auch die Grenze ohne Internet), und die Zusatzpakete mit weiteren Fragen werden freigeschaltet. In einer Lobby spielen alle Teilnehmer mit den Zusatzpaketen, sobald einer von ihnen die Vollversion hat. Welche Pakete dazugehören, steht in der App unter Einstellungen > Vollversion. Sie ist ein einmaliger Kauf, kein Abo. Du kaufst sie über den App Store bzw. Google Play; der Preis steht vor dem Kauf im Store. Bezahlung, Rechnung und Erstattungen laufen über den Store nach dessen Bedingungen.",
           "Der Kauf gilt für dein Apple- bzw. Google-Konto. Auf einem neuen Gerät mit demselben Konto holst du ihn unter Einstellungen > Vollversion > „Käufe wiederherstellen“ zurück. Chips kann man nie kaufen."
         ]
       },

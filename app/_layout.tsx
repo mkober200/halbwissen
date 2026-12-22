@@ -26,6 +26,7 @@ import { useTheme } from '@/ui/theme';
 import { farben as palette, schriftfamilie } from '@/ui/tokens';
 import { richteWerbungEin } from '@/werbung';
 import { ProbeWerbung } from '@/werbung/ProbeWerbung';
+import { WerbeEbene } from '@/werbung/WerbeEbene';
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -149,6 +150,7 @@ export default function RootLayout() {
       </Stack>
       <ZeitUmEinblendung />
       <ProbeWerbung />
+      <WerbeEbene />
     </WebRand>
   );
 }

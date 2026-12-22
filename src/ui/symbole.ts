@@ -123,6 +123,9 @@ const { PencilLineIcon } = require('phosphor-react-native/src/icons/PencilLine')
 const { SlidersHorizontalIcon } = require('phosphor-react-native/src/icons/SlidersHorizontal') as {
   SlidersHorizontalIcon: Icon;
 };
+const { WifiSlashIcon } = require('phosphor-react-native/src/icons/WifiSlash') as {
+  WifiSlashIcon: Icon;
+};
 const { ListChecksIcon } = require('phosphor-react-native/src/icons/ListChecks') as {
   ListChecksIcon: Icon;
 };
@@ -327,6 +330,7 @@ export const vollversionSymbol = {
   eigeneFragen: PencilLineIcon,
   runden: SlidersHorizontalIcon,
   spiele: ListChecksIcon,
+  offline: WifiSlashIcon,
 } as const satisfies Record<string, Icon>;
 
 /** Bedien-Symbole, ein einziges Set (SPEC 16.4). */

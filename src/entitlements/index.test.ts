@@ -42,7 +42,14 @@ describe('Zusatzpakete', () => {
     expect(eintragFreigeschaltet(['paket:sport'], { vollversion: true })).toBe(true);
   });
 
-  it('kennt fünf Pakete', () => {
+  it('lässt in den Hausregeln ausgeschaltete Pakete weg', () => {
+    const voll = { vollversion: true };
+    expect(eintragFreigeschaltet(['paket:sport'], voll, ['sport'])).toBe(false);
+    expect(eintragFreigeschaltet(['paket:film'], voll, ['sport'])).toBe(true);
+    expect(eintragFreigeschaltet([], voll, ['sport'])).toBe(true);
+  });
+
+  it('kennt elf Pakete', () => {
     expect(ZUSATZPAKETE).toHaveLength(11);
   });
 });

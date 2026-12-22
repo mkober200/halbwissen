@@ -160,7 +160,9 @@
     "werbungTitel": "Keine Werbung",
     "werbungText": "Nach der Partie geht es direkt weiter.",
     "paketeVorteilTitel": "{{anzahl}} Zusatzpakete",
-    "paketeVorteilText": "Rund 1.000 neue Fragen, von Sport bis Liebe & Beziehung.",
+    "paketeVorteilText": "Über 3.000 neue Fragen von Sport bis Liebe & Beziehung, jede in Leicht, Mittel oder Schwer. Jedes Paket könnt ihr einzeln an- und ausschalten.",
+    "offlineTitel": "Offline ohne Grenze",
+    "offlineText": "Ohne Internet spielt ihr so viele Partien, wie ihr wollt.",
     "eigeneTitel": "Eure eigenen Fragen",
     "eigeneText": "Schreibt Fragen über eure Runde. Insider garantiert.",
     "rundenTitel": "Eure Rundenzahl",
@@ -228,7 +230,15 @@
     "probeTitel": "Hier kommt Werbung",
     "probeText": "Hier zeigt die fertige App eine Werbung von Google. Mit der Vollversion fällt sie weg.",
     "schliessen": "Weiter",
-    "datenschutz": "Werbung: Datenschutz-Auswahl"
+    "datenschutz": "Werbung: Datenschutz-Auswahl",
+    "eigeneTitel": "Lust auf mehr?",
+    "eigeneText": "Mit der Vollversion gibt es keine Werbung, dafür {{anzahl}} Zusatzpakete mit über 3.000 neuen Fragen und eure eigenen Fragen. Ohne Internet spielt ihr so lange, wie ihr wollt.",
+    "zurVollversion": "Vollversion ansehen",
+    "grenzeTitel": "Kurz online gehen",
+    "grenzeText": "Ohne Internet gehen zwei Partien am Stück. Verbinde dein Handy einmal kurz mit WLAN oder mobilen Daten, dann geht es weiter. Mit der Vollversion spielt ihr offline ohne Grenze.",
+    "grenzePruefen": "Verbindung prüfen",
+    "grenzeImmerNoch": "Noch kein Internet. Schalte WLAN oder mobile Daten ein und prüfe noch einmal.",
+    "grenzeZurueck": "Zurück"
   },
   "bausteine": {
     "titel": "Bausteine",
@@ -763,7 +773,7 @@
     "modi": {
       "titel": "So spielt ihr",
       "p1": "Ihr seid 3 bis 12 Spieler im selben Raum. Vier Spiele kommen erst ab 4 Spielern: „Wer von uns …?“, „Ganz ehrlich“, Exot und Einer Meinung. Zu dritt bleiben 22 Spiele.",
-      "p2": "Ein Handy: Es wird herumgereicht oder liegt in der Mitte. Geheimes siehst du erst, wenn du das Handy gedrückt hältst. Kein Internet nötig.",
+      "p2": "Ein Handy: Es wird herumgereicht oder liegt in der Mitte. Geheimes siehst du erst, wenn du das Handy gedrückt hältst. Kein Internet nötig; ohne Vollversion muss das Handy nach zwei Partien ohne Internet einmal kurz online sein.",
       "p3": "Lobby: Jeder spielt am eigenen Handy. Ihr tretet mit Code, QR-Code oder Link bei. Bis zu 100 Leute können zuschauen."
     },
     "ablauf": {
@@ -1872,7 +1882,9 @@
     "rundenKurz": "{{anzahl}} Runden",
     "abwahlKostenlos": "Kostenlos könnt ihr bis zu {{anzahl}} Spiele abwählen. Mit der Vollversion so viele, wie ihr wollt.",
     "abwahlGrenze": "Kostenlos gehen höchstens {{anzahl}} Spiele aus. Mit der Vollversion so viele, wie ihr wollt.",
-    "letztesSpielVollversion": "Mindestens ein Spiel, das schon zu dritt geht, bleibt an."
+    "letztesSpielVollversion": "Mindestens ein Spiel, das schon zu dritt geht, bleibt an.",
+    "pakete": "Zusatzpakete ({{anzahl}} von {{von}} an)",
+    "paketeBeschreibung": "Nur Pakete, die an sind, mischen sich unter die Fragen. Sind alle aus, spielt ihr nur mit den normalen Fragen."
   },
   "erklaerung": {
     "ansehen": "Erklärung ansehen",

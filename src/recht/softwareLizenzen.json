@@ -2143,6 +2143,12 @@
       "urheber": "Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)"
     },
     {
+      "name": "expo-network",
+      "version": "58.0.6",
+      "lizenz": "MIT",
+      "urheber": "Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)"
+    },
+    {
       "name": "expo-router",
       "version": "58.1.1",
       "lizenz": "MIT",

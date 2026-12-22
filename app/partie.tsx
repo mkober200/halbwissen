@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Icon } from 'phosphor-react-native';
 import {
@@ -117,7 +117,7 @@ import {
   TIPPFLAECHE_MIN,
 } from '@/ui/tokens';
 import { Taste } from '@/ui/Taste';
-import { useNachWerbung } from '@/werbung';
+import { useMitOnlineGrenze, useNachWerbung } from '@/werbung';
 
 /**
  * Die laufende Partie im Ein-Handy-Modus (SPEC 4.4): zeigt je nach Phase Spielkarte, Runde,
@@ -221,7 +221,23 @@ function Inhalt({ zustand: z, weiter }: { zustand: PartieZustand; weiter: () => 
   const rundeSenden = (aktion: { typ: string }) => sende({ typ: 'runde', aktion });
   const basis = { spieler: z.spieler, pausiert: z.pausiert, senden: rundeSenden };
   // Nach der Siegerehrung kommt ohne Vollversion erst die Werbung (DECISIONS.md).
-  const nachWerbung = useNachWerbung();
+  const nachWerbungAlle = useNachWerbung();
+  // Ohne Internet darf die nächste Partie erst nach zwei Partien nicht starten (DECISIONS.md
+  // „Werbung ohne Internet: eigene Werbung und Grenze“); laufende Partien sind nie betroffen.
+  const mitOnlineGrenze = useMitOnlineGrenze();
+  // Je Siegerehrung nur einmal Werbung, auch wenn man nach „Zurück“ noch einmal tippt.
+  const schonWerbung = useRef(false);
+  useEffect(() => {
+    if (z.phase !== 'endstand') schonWerbung.current = false;
+  }, [z.phase]);
+  const nachWerbung = (weiter: () => void) => {
+    if (schonWerbung.current) {
+      weiter();
+      return;
+    }
+    schonWerbung.current = true;
+    nachWerbungAlle(weiter);
+  };
 
   switch (z.phase) {
     case 'zwischenstand':
@@ -244,7 +260,7 @@ function Inhalt({ zustand: z, weiter }: { zustand: PartieZustand; weiter: () => 
       return (
         <Endstand
           zustand={z}
-          onRevanche={() => nachWerbung(() => void revanche())}
+          onRevanche={() => nachWerbung(() => mitOnlineGrenze(() => void revanche()))}
           onZumStart={() => nachWerbung(() => verlassePartie())}
         />
       );

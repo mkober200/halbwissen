@@ -65,9 +65,16 @@ export function paketVon(tags: readonly string[]): string | null {
 }
 
 /**
- * Darf ein Eintrag gezogen werden? Das Grundspiel immer, Zusatzpakete nur mit Vollversion.
+ * Darf ein Eintrag gezogen werden? Das Grundspiel immer, Zusatzpakete nur mit Vollversion und
+ * nur, wenn das Paket nicht in den Hausregeln ausgeschaltet ist (`ohnePakete`).
  * In der Lobby reicht die Vollversion irgendeines Spielers im Raum (DECISIONS „Lobby: Eine Vollversion im Raum reicht“).
  */
-export function eintragFreigeschaltet(tags: readonly string[], stand: Freischaltung): boolean {
-  return paketVon(tags) === null || stand.vollversion;
+export function eintragFreigeschaltet(
+  tags: readonly string[],
+  stand: Freischaltung,
+  ohnePakete: readonly string[] = [],
+): boolean {
+  const paket = paketVon(tags);
+  if (paket === null) return true;
+  return stand.vollversion && !ohnePakete.includes(paket);
 }

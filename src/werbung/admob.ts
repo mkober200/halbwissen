@@ -67,17 +67,23 @@ export function erstelleAdmobWerbung(): WerbeDienst {
       const jetzt = werbung;
       if (!jetzt || !geladen) {
         lade();
-        return Promise.resolve();
+        return Promise.resolve(false);
       }
-      return new Promise<void>((fertig) => {
+      return new Promise<boolean>((fertig) => {
         const aus: (() => void)[] = [];
+        let gezeigt = false;
         const ende = () => {
           aus.forEach((f) => f());
           clearTimeout(notbremse);
           lade();
-          fertig();
+          fertig(gezeigt);
         };
         const notbremse = setTimeout(ende, HOECHSTENS_MS);
+        aus.push(
+          jetzt.addAdEventListener(ads.AdEventType.OPENED, () => {
+            gezeigt = true;
+          }),
+        );
         aus.push(jetzt.addAdEventListener(ads.AdEventType.CLOSED, ende));
         aus.push(jetzt.addAdEventListener(ads.AdEventType.ERROR, ende));
         jetzt.show().catch(ende);

@@ -35,6 +35,7 @@ import { SYMBOL_GEWICHT, symbol } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
 import { abstand, kante, radius, TIPPFLAECHE_MIN } from '@/ui/tokens';
 import { Taste } from '@/ui/Taste';
+import { useMitOnlineGrenze } from '@/werbung';
 
 /**
  * Ein Handy einrichten (SPEC 3.2, 4.1): Spieler, Schwierigkeit und Länge wählen, dann „Spiel starten“.
@@ -107,6 +108,7 @@ export default function EinHandy() {
     if (auswahl !== null) setLaenge(passendeLaenge(auswahl));
   }
 
+  const mitOnlineGrenze = useMitOnlineGrenze();
   const starten = async () => {
     setStartet(true);
     richtePartieDiensteEin();
@@ -143,7 +145,7 @@ export default function EinHandy() {
             titel={t('einHandy.starten')}
             symbol={symbol.spielen}
             deaktiviert={!genug || startet || !vorbelegt || moeglich === 0}
-            onPress={() => void starten()}
+            onPress={() => mitOnlineGrenze(() => void starten())}
             testID="ein-handy-starten"
           />
         </View>

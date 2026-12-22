@@ -63,6 +63,11 @@ export const einstellungenSchema = z.object({
    * Spiele, damit neue Spiele nach einem Update von selbst dabei sind.
    */
   abgewaehlteSpiele: z.array(z.string()).catch([]),
+  /**
+   * Hausregel „Zusatzpakete an/aus“ (nur Vollversion): ausgeschaltete Pakete, damit neue Pakete
+   * nach einem Update von selbst dabei sind (DECISIONS.md „Zusatzpakete einzeln an- und ausschalten“).
+   */
+  abgewaehltePakete: z.array(z.string()).catch([]),
   /** Hausregel „Tempo“ (SPEC 4.8, 15.2). */
   tempo: z.enum(TEMPO_NAMEN).catch('normal'),
   /** Hausregel „Startchips“ (SPEC 5, 15.2; 1.500 auf Wunsch des Nutzers). */
@@ -83,6 +88,11 @@ export const einstellungenSchema = z.object({
    * Hängenbleiben und Wiedereinstieg“).
    */
   letzterRaum: z.string().catch(''),
+  /**
+   * Partien hintereinander, nach denen keine Werbung kam (meist offline). Ab 2 muss das Handy vor
+   * der nächsten Partie einmal online sein (DECISIONS.md „Werbung ohne Internet: eigene Werbung und Grenze“).
+   */
+  partienOhneWerbung: z.number().int().min(0).catch(0),
 });
 
 export type Einstellungen = z.infer<typeof einstellungenSchema>;

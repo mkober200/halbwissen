@@ -41,6 +41,7 @@ describe('Schema der Einstellungen (SPEC 15.1)', () => {
       einfuehrungGesehen: false,
       joker: true,
       abgewaehlteSpiele: [],
+      abgewaehltePakete: [],
       tempo: 'normal',
       vollversion: false,
       eigeneFragen: [],
@@ -48,6 +49,7 @@ describe('Schema der Einstellungen (SPEC 15.1)', () => {
       startchips: 1000,
       wortfilter: false,
       letzterRaum: '',
+      partienOhneWerbung: 0,
     });
   });
 
