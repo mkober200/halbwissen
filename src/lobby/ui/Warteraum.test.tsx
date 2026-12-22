@@ -58,7 +58,9 @@ describe('Warteraum: Prognose der Dauer (DECISIONS.md „Lobby: kürzere Spiele�
 
   it('zeigt Mitspielern die gewählte Länge mit der Prognose', async () => {
     await render(<Warteraum sicht={sicht(4, false)} probe={false} onVerlassen={jest.fn()} />);
-    expect(screen.getByTestId('lobby-einstellungen')).toHaveTextContent(/Normal \(8 Runden · ca\. 20 Min\.\)/);
+    expect(screen.getByTestId('lobby-einstellungen')).toHaveTextContent(
+      /Normal \(8 Runden · ca\. 20 Min\.\)/,
+    );
     expect(screen.queryByTestId('lobby-laenge')).toBeNull();
   });
 });
