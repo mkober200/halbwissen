@@ -8,7 +8,6 @@ export type WerbeDienst = {
   start(): Promise<void>;
   /** Zeigt die vorgeladene Werbung. Fertig, wenn sie geschlossen ist oder keine bereitstand. */
   zeige(): Promise<void>;
-  /** Muss die App einen Weg anbieten, die Einwilligung zu ändern? (Einstellungen) */
-  datenschutzAuswahlNoetig(): boolean;
+  /** Googles Fenster, um die Einwilligung zu ändern oder zu widerrufen (Einstellungen). */
   zeigeDatenschutzAuswahl(): Promise<void>;
 };

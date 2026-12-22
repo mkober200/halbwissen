@@ -103,7 +103,8 @@ vor dem Ausfüllen mit Googles aktueller Anleitung „AdMob: Apple App Privacy�
 | Kennungen > Geräte-ID              | Kennung für Werbung ohne Werbe-ID (AdMob) |
 | Nutzungsdaten > Produktinteraktion | Aufrufe und Klicks der Werbung            |
 | Nutzungsdaten > Werbedaten         | angezeigte Werbung                        |
-| Diagnose > Andere Diagnosedaten    | Ladezeiten und Fehler der Werbung         |
+| Diagnose > Absturzdaten            | Abstürze im Werbe-Teil                    |
+| Diagnose > Leistungsdaten          | Ladezeiten der Werbung                    |
 | Standort > Ungefährer Standort     | aus der IP-Adresse, für Land und Sprache  |
 
 ### 1.5 Preise und Verfügbarkeit
@@ -162,20 +163,20 @@ Interne Tester (bis 100, ohne Prüfung) oder externe Tester (Prüfung durch Appl
 
 ### 2.2 App-Inhalte (Richtlinien und Programme > App-Inhalte)
 
-| Erklärung                     | Antwort                                                                                                                                                                                                                                                                                                                                                                                                      |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Datenschutzerklärung          | `https://halbwissen.expo.app/datenschutz`                                                                                                                                                                                                                                                                                                                                                                    |
-| Werbung                       | Nein, die App enthält keine Werbung                                                                                                                                                                                                                                                                                                                                                                          |
-| App-Zugriff                   | Alle Funktionen ohne besondere Zugriffsrechte verfügbar                                                                                                                                                                                                                                                                                                                                                      |
-| Einstufung des Inhalts (IARC) | E-Mail `[[EMAIL]]`, Kategorie „Spiel“. Fragen: Gewalt nein; Sexualität: nur zweideutige Fragen in der 18+-Stufe; Sprache: gelegentlich derb; Drogen/Alkohol: Bezüge ja, keine Verherrlichung; **simuliertes Glücksspiel: ja** (Chips ohne Geldwert); echtes Glücksspiel nein; Nutzer interagieren: ja (Lobby, Namen und Antworten); teilen Standort: nein; digitale Käufe: nein. Erwartung: PEGI 18 / USK 18 |
-| Zielgruppe und Inhalte        | Altersgruppe **nur 18 und älter**. „Könnte die App Kinder ansprechen?“ → Nein (Stufe heißt seit 22.12. „Leicht“, ohne „für Kinder“)                                                                                                                                                                                                                                                                          |
-| Datensicherheit               | siehe 2.3                                                                                                                                                                                                                                                                                                                                                                                                    |
-| Werbe-ID                      | Nein, die App nutzt keine Werbe-ID                                                                                                                                                                                                                                                                                                                                                                           |
-| Behörden-Apps                 | Nein                                                                                                                                                                                                                                                                                                                                                                                                         |
-| Finanzfunktionen              | Keine                                                                                                                                                                                                                                                                                                                                                                                                        |
-| Gesundheit                    | Keine Gesundheitsfunktionen                                                                                                                                                                                                                                                                                                                                                                                  |
-| Nachrichten-Apps              | Nein                                                                                                                                                                                                                                                                                                                                                                                                         |
-| Berechtigungen                | keine Erklärung nötig (nur INTERNET, VIBRATE, MODIFY_AUDIO_SETTINGS)                                                                                                                                                                                                                                                                                                                                         |
+| Erklärung                     | Antwort                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Datenschutzerklärung          | `https://halbwissen.expo.app/datenschutz`                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Werbung                       | **Ja**, Google AdMob: ein Vollbild nach der Partie (ohne Vollversion)                                                                                                                                                                                                                                                                                                                                                                     |
+| App-Zugriff                   | Alle Funktionen ohne besondere Zugriffsrechte verfügbar                                                                                                                                                                                                                                                                                                                                                                                   |
+| Einstufung des Inhalts (IARC) | E-Mail `[[EMAIL]]`, Kategorie „Spiel“. Fragen: Gewalt nein; Sexualität: nur zweideutige Fragen in der 18+-Stufe; Sprache: gelegentlich derb; Drogen/Alkohol: Bezüge ja, keine Verherrlichung; **simuliertes Glücksspiel: ja** (Chips ohne Geldwert); echtes Glücksspiel nein; Nutzer interagieren: ja (Lobby, Namen und Antworten); teilen Standort: nein; digitale Käufe: **ja** (Vollversion, keine Chips). Erwartung: PEGI 18 / USK 18 |
+| Zielgruppe und Inhalte        | Altersgruppe **nur 18 und älter**. „Könnte die App Kinder ansprechen?“ → Nein (Stufe heißt seit 22.12. „Leicht“, ohne „für Kinder“)                                                                                                                                                                                                                                                                                                       |
+| Datensicherheit               | siehe 2.3                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Werbe-ID                      | **Ja**, für Werbung und Betrugsschutz (AdMob fügt die Berechtigung AD_ID hinzu)                                                                                                                                                                                                                                                                                                                                                           |
+| Behörden-Apps                 | Nein                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Finanzfunktionen              | Keine                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Gesundheit                    | Keine Gesundheitsfunktionen                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Nachrichten-Apps              | Nein                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Berechtigungen                | keine Erklärung nötig (nur INTERNET, VIBRATE, MODIFY_AUDIO_SETTINGS)                                                                                                                                                                                                                                                                                                                                                                      |
 
 ### 2.3 Datensicherheit (Richtlinien und Programme > App-Inhalte > Datensicherheit)
 
@@ -194,13 +195,13 @@ Interne Tester (bis 100, ohne Prüfung) oder externe Tester (Prüfung durch Appl
 Dazu für die Werbung (Google AdMob, eigene Verantwortung von Google, also **geteilt**; vor dem Ausfüllen mit
 Googles aktueller Anleitung „AdMob: Datensicherheit in Google Play“ abgleichen):
 
-| Frage                                           | Antwort                                                                                              |
-| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| Geräte- oder andere Kennungen (Werbe-ID)        | erhoben und geteilt, erforderlich ohne Vollversion, Zwecke Werbung oder Marketing, Betrugsprävention |
-| App-Aktivität > App-Interaktionen               | erhoben und geteilt, Zweck Werbung oder Marketing, Analysen                                          |
-| App-Informationen und -Leistung > Diagnosedaten | erhoben und geteilt, Zweck Werbung oder Marketing, Analysen                                          |
-| Standort > Ungefährer Standort                  | erhoben und geteilt (aus der IP-Adresse), Zweck Werbung oder Marketing                               |
-| Finanzinformationen > Kaufverlauf               | erhoben, nicht geteilt, Zweck App-Funktionen (ob die Vollversion gekauft ist)                        |
+| Frage                                                | Antwort                                                                                              |
+| ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Geräte- oder andere Kennungen (Werbe-ID, App-Set-ID) | erhoben und geteilt, erforderlich ohne Vollversion, Zwecke Werbung oder Marketing, Betrugsprävention |
+| App-Aktivität > App-Interaktionen                    | erhoben und geteilt, Zweck Werbung oder Marketing, Analysen                                          |
+| App-Informationen und -Leistung > Diagnosedaten      | erhoben und geteilt, Zweck Werbung oder Marketing, Analysen                                          |
+| Standort > Ungefährer Standort                       | erhoben und geteilt (aus der IP-Adresse), Zwecke Werbung, Analysen, Betrugsprävention                |
+| Finanzinformationen > Kaufverlauf                    | erhoben, nicht geteilt, Zweck App-Funktionen (ob die Vollversion gekauft ist)                        |
 
 Im Abschnitt „App-Inhalte“ zusätzlich: „Enthält Anzeigen“ → **Ja**; Werbe-ID-Erklärung → **Ja, für Werbung**.
 
@@ -221,7 +222,7 @@ Im Abschnitt „App-Inhalte“ zusätzlich: „Enthält Anzeigen“ → **Ja**; 
 
 Store-Einstellungen (Wachstum > Store-Präsenz > Store-Einstellungen): Kategorie Spiele › Quiz; Tags z. B.
 „Partyspiel“, „Quiz“, „Trivia“; Kontakt-E-Mail `[[EMAIL]]` (öffentlich), Website `https://halbwissen.expo.app`, Telefon
-freiwillig (als Nicht-Händler).
+**Pflicht** (Händler).
 
 ### 2.5 Länder und Test
 
@@ -236,8 +237,9 @@ freiwillig (als Nicht-Händler).
 
 - Platzhalter `[[ANBIETER_NAME]]`, `[[EMAIL]]`, `[[TELEFON]]` füllen (Werte stehen im Impressum der App)
   (Lars' Ja).
-- Werbung oder Käufe ändern fast alle Antworten oben (Händlerstatus, Werbung, Werbe-ID, Datensicherheit,
-  App-Datenschutz, In-App-Käufe). Dann diese Datei mit dem Prüfer neu durchgehen.
+- Werbung und Vollversion sind seit 22.12.2026 eingetragen (DECISIONS „Werbung und Vollversion zum Start“).
+  Vor dem Ausfüllen mit Googles aktuellen Listen abgleichen: developers.google.com/admob/android/privacy/play-data-disclosure
+  und developers.google.com/admob/ios/privacy/data-disclosure.
 
 ## Quellen
 

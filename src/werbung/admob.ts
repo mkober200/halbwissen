@@ -24,7 +24,6 @@ export function erstelleAdmobWerbung(): WerbeDienst {
   // Solange es keine eigene Werbeeinheit gibt, zeigt Google seine Test-Werbung.
   const einheit = eigene || ads.TestIds.INTERSTITIAL;
   let darf = false;
-  let auswahlNoetig = false;
   let werbung: Vollbild | null = null;
   let geladen = false;
 
@@ -44,9 +43,6 @@ export function erstelleAdmobWerbung(): WerbeDienst {
   async function pruefeEinwilligung() {
     const info = await ads.AdsConsent.getConsentInfo();
     darf = info.canRequestAds;
-    auswahlNoetig =
-      info.privacyOptionsRequirementStatus ===
-      ads.AdsConsentPrivacyOptionsRequirementStatus.REQUIRED;
   }
 
   return {
@@ -87,14 +83,14 @@ export function erstelleAdmobWerbung(): WerbeDienst {
         jetzt.show().catch(ende);
       });
     },
-    datenschutzAuswahlNoetig: () => auswahlNoetig,
     async zeigeDatenschutzAuswahl() {
       try {
         await ads.AdsConsent.showPrivacyOptionsForm();
-      } finally {
-        await pruefeEinwilligung().catch(() => undefined);
-        if (darf && !werbung) lade();
+      } catch {
+        // Fenster ließ sich nicht öffnen (z. B. ohne Netz); der alte Stand bleibt.
       }
+      await pruefeEinwilligung().catch(() => undefined);
+      if (darf && !werbung) lade();
     },
   };
 }

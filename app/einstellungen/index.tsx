@@ -39,8 +39,8 @@ export default function Einstellungen() {
   const farbsehschwaeche = useEinstellung('farbsehschwaeche');
   const bewegung = useEinstellung('bewegung');
   const vollversion = useVollversion();
-  // Google verlangt in der EU einen Weg, die Einwilligung zur Werbung zu ändern.
-  const werbeAuswahl = !vollversion && werbeDienst().datenschutzAuswahlNoetig();
+  // Die Einwilligung zur Werbung lässt sich jederzeit ändern, solange Werbung kommt (DSGVO Art. 7).
+  const werbeAuswahl = !vollversion && werbeDienst().art === 'admob';
   const Weiter = symbol.weiter;
 
   return (

@@ -25,7 +25,6 @@ export function erstelleProbeWerbung(): WerbeDienst {
           },
         });
       }),
-    datenschutzAuswahlNoetig: () => false,
     zeigeDatenschutzAuswahl: () => Promise.resolve(),
   };
 }

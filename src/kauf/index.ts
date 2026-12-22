@@ -46,13 +46,23 @@ export const nimmProbeKaufZurueck = probe ? () => probe.nimmZurueck() : null;
 
 let eingerichtet = false;
 
-/** Beim Start, nach dem Laden der Einstellungen: Abgleich mit dem Store. */
-export function richteKaufEin(): void {
-  if (eingerichtet) return;
+/** So lange wartet der Start höchstens auf den Store, bevor die Werbung eingerichtet wird. */
+const ABGLEICH_HOECHSTENS_MS = 5000;
+
+/**
+ * Beim Start, nach dem Laden der Einstellungen: Abgleich mit dem Store. Fertig, wenn der Store
+ * geantwortet hat (oder nach höchstens fünf Sekunden), damit die Werbung erst danach startet.
+ */
+export function richteKaufEin(): Promise<void> {
+  if (eingerichtet) return Promise.resolve();
   eingerichtet = true;
-  void kaufDienst()
+  const abgleich = kaufDienst()
     .start((hat) => void setzeEinstellung('vollversion', hat))
     .catch((fehler: unknown) => console.warn('Store nicht erreichbar.', fehler));
+  return Promise.race([
+    abgleich,
+    new Promise<void>((fertig) => setTimeout(fertig, ABGLEICH_HOECHSTENS_MS)),
+  ]);
 }
 
 /** Hat dieses Gerät die Vollversion? */

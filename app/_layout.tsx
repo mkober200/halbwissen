@@ -55,8 +55,8 @@ export default function RootLayout() {
   // mit dem Store (DECISIONS.md „Werbung und Vollversion zum Start“).
   useEffect(() => {
     if (!einstellungenGeladen) return;
-    richteKaufEin();
-    richteWerbungEin();
+    // Mit gekaufter Vollversion (z. B. auf einem neuen Handy) soll Googles Werbung gar nicht laden.
+    void richteKaufEin().finally(richteWerbungEin);
   }, [einstellungenGeladen]);
 
   useEffect(() => {

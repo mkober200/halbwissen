@@ -14,7 +14,6 @@ const OHNE_WERBUNG: WerbeDienst = {
   art: 'keine',
   start: () => Promise.resolve(),
   zeige: () => Promise.resolve(),
-  datenschutzAuswahlNoetig: () => false,
   zeigeDatenschutzAuswahl: () => Promise.resolve(),
 };
 

@@ -109,12 +109,18 @@ direkt mit Werbung und Käufen“, „normale Spiele kostenlos aber Werbung und 
    Kennung `vollversion`, Name „Vollversion“, Preis 4,99 €.
 4. AdMob-Konto (admob.google.com) mit derselben Google-Anmeldung, zwei Apps anlegen (iOS, Android), je eine
    Werbeeinheit „Interstitial“. In AdMob unter Datenschutz und Mitteilungen eine DSGVO-Einwilligung
-   (Einwilligungsnachricht) für beide Apps veröffentlichen. Unter Sperrsteuerung die Kategorie „Glücksspiel und
+   (Einwilligungsnachricht) für beide Apps veröffentlichen: Knopf „Nicht einwilligen“ **an** (EWR, UK, Schweiz),
+   Werbepartner auf **nur Google** beschränken („Review your ad partners“; sonst müsste der Datenschutztext jeden
+   Partner nennen), Datenschutz-URL eintragen, Sprache Deutsch. Unter Sperrsteuerung die Kategorie „Glücksspiel und
    Wetten“ sperren, Anzeigen-Einstufung höchstens „T“ (in der App schon so eingestellt).
 5. Die vier Kennungen an Claude geben (sie sind nicht geheim): App-IDs (`ca-app-pub-…~…`) kommen in `app.json`
    statt der Test-IDs von Google, Einheiten-IDs (`ca-app-pub-…/…`) in `app.json` > `extra.werbung`. Solange
    dort nichts steht, zeigt die App Googles Test-Werbung. **Vor dem Store-Upload prüfen.**
-6. `app-ads.txt`: AdMob verlangt die Datei auf der Webseite des Entwicklers (halbwissen.expo.app/app-ads.txt),
+6. Vor dem Kauf-Start mit einem Anwalt klären (Rechtsprüfung 22.12.): Wer ist Vertragspartner (Apple
+   verkauft als Kommissionär, Google Play ab 01.03.2027 im EWR mit dem Entwickler als Verkäufer)? Braucht die
+   App dann eine Widerrufsbelehrung und einen Widerrufsknopf (§ 356a BGB, seit 19.06.2026)? Mit dem Gewerbe
+   kommt die Wirtschafts-Identifikationsnummer bzw. USt-ID ins Impressum (§ 5 DDG).
+7. `app-ads.txt`: AdMob verlangt die Datei auf der Webseite des Entwicklers (halbwissen.expo.app/app-ads.txt),
    Inhalt gibt AdMob vor.
 
 ## 5. Firebase-Lobby für viele Spieler
