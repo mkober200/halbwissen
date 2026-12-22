@@ -200,7 +200,8 @@ function Balken({ zustand: z, spieler, senden }: Props) {
         </Schrift>
       ) : gleichstand ? (
         <GleichstandHinweis vorn={ergebnis.spitze} spieler={spieler} ohneBonus />
-      ) : (
+      ) : sehrEng && kleinesHandy && zweiSpalten && richtig.length > 0 ? null : (
+        // Kleines Handy, große Runde: Wer richtig getippt hat, zeigen die Chips darunter.
         <Schrift
           art={sehrEng ? 'klein' : 'text'}
           numberOfLines={sehrEng ? 1 : undefined}
