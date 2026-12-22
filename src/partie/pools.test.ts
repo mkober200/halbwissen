@@ -22,6 +22,14 @@ describe('Zusatzpakete beim Ziehen (DECISIONS „Zusatzpakete der Vollversion“
     useEinstellungsStore.setState({ werte: { ...STANDARD_EINSTELLUNGEN, vollversion: true } });
     expect(paketEintraege()).toBeGreaterThan(900);
   });
+
+  it('mischt sie in der Lobby auch ohne eigene Vollversion unter, wenn ein Spieler sie hat', () => {
+    useEinstellungsStore.setState({ werte: { ...STANDARD_EINSTELLUNGEN, vollversion: false } });
+    const pakete = Object.values(holeDienste().pools({ paketeImRaum: true }))
+      .flat()
+      .filter((e) => paketVon((e as { tags?: readonly string[] }).tags ?? []) !== null);
+    expect(pakete.length).toBeGreaterThan(900);
+  });
 });
 
 describe('Eigene Fragen beim Ziehen (DECISIONS „Insider-Paket: eigene Fragen der Runde“)', () => {

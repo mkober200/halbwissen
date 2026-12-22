@@ -22,6 +22,7 @@ import {
   setzeAnwesende,
   setzeEinstellungen,
   spielerIm,
+  vollversionImRaum,
   startSperre,
 } from '../lobby/raum';
 import type { LobbyDienst, Snapshot } from './dienst';
@@ -692,7 +693,11 @@ export class HostSitzung implements Sitzung {
     if (sperre) return fehler(sperre);
     if (this.zustand && this.zustand.phase !== 'endstand') return fehler('partie-laeuft');
     const spieler = spielerIm(this.raum).map(({ id, name, avatar }) => ({ id, name, avatar }));
-    const ergebnis = await this.anlegen({ spieler, einstellungen: this.raum.einstellungen });
+    const ergebnis = await this.anlegen({
+      spieler,
+      einstellungen: this.raum.einstellungen,
+      vollversionImRaum: vollversionImRaum(this.raum),
+    });
     if (this.geschlossen) return fehler('geschlossen');
     if (!ergebnis.ok) return ergebnis;
     this.gesendet.clear();

@@ -68,7 +68,11 @@ export function setzeLobbyDienst(neu: LobbyDienst | null, probe = false): void {
  * Legt die Partie auf dem Host-Handy an (SPEC 4.3): Inhalte von diesem Handy, zuerst
  * Ungesehenes, und nur Spiele, die es in der Lobby schon gibt.
  */
-export const legePartieAn: PartieAnleger = async ({ spieler, einstellungen }) => {
+export const legePartieAn: PartieAnleger = async ({
+  spieler,
+  einstellungen,
+  vollversionImRaum,
+}) => {
   const d = holeDienste();
   const hausregeln = useEinstellungsStore.getState().werte;
   let gesehen = {};
@@ -85,7 +89,8 @@ export const legePartieAn: PartieAnleger = async ({ spieler, einstellungen }) =>
     spieler,
     seed: d.seed(),
     verlauf: usePartieStore.getState().verlauf,
-    inhalte: inhaltsQuelle(d.pools(), gesehen, {
+    // Zusatzpakete, wenn der Host oder irgendein Spieler im Raum die Vollversion hat.
+    inhalte: inhaltsQuelle(d.pools({ paketeImRaum: vollversionImRaum === true }), gesehen, {
       schwierigkeit: einstellungen.schwierigkeit,
       ab18: einstellungen.ab18,
     }),
@@ -199,7 +204,9 @@ export function tritLobbyBei(
   gross = false,
 ): Promise<Ergebnis<null>> {
   return mitDienst(async (d) => {
-    const zugang = await d.tritBei(code, profil, zuschauen);
+    // Eigene Vollversion mitschicken: Eine im Raum reicht für die Pakete aller.
+    const { vollversion } = useEinstellungsStore.getState().werte;
+    const zugang = await d.tritBei(code, { ...profil, vollversion }, zuschauen);
     if (!zugang.ok) return zugang;
     // Den großen Bildschirm gibt es nur für Zuschauer: Er darf nie etwas Eigenes zeigen.
     useLobbyStore.setState({ gross: zuschauen && gross });

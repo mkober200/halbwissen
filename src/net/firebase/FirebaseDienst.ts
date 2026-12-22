@@ -12,6 +12,7 @@ import {
   entferne,
   mitglied,
   neuerRaum,
+  type Mitglied,
   type Profil,
   pruefeName,
   type Raum,
@@ -145,16 +146,25 @@ export class FirebaseDienst implements LobbyDienst {
     const grund = pruefeName(profil.name);
     if (grund) return fehler(grund);
 
-    try {
-      await this.baum.schreibe({
+    const anfrage = (mitVollversion: boolean) =>
+      this.baum.schreibe({
         [p.antwort(ich)]: null,
         [p.anfrage(ich)]: {
           name: profil.name.trim(),
           avatar: JSON.stringify(profil.avatar ?? null),
+          ...(mitVollversion ? { vollversion: true } : {}),
           zuschauen,
           zeit: SERVER_ZEIT,
         },
       });
+    try {
+      try {
+        await anfrage(profil.vollversion === true);
+      } catch (ersterFehler) {
+        // Ältere Regeln kennen das Feld „vollversion“ noch nicht: dann ohne es beitreten.
+        if (!profil.vollversion) throw ersterFehler;
+        await anfrage(false);
+      }
     } catch (fehlerWert) {
       // Die Regeln lassen Gesperrte gar nicht erst anfragen.
       return fehler(grundAus(fehlerWert, 'gesperrt'));
@@ -361,7 +371,7 @@ export class FirebaseDienst implements LobbyDienst {
   private async nimmAn(
     code: string,
     id: string,
-    wunsch: { name: string; avatar: Profil['avatar']; zuschauen: boolean },
+    wunsch: { name: string; avatar: Profil['avatar']; zuschauen: boolean; vollversion: boolean },
   ): Promise<void> {
     const p = pfade(code);
     const raum = await this.lade(code);
@@ -372,9 +382,15 @@ export class FirebaseDienst implements LobbyDienst {
       return;
     }
     const neu = mitglied(ergebnis.wert.raum, id)!;
-    await this.baum.schreibe({
-      [p.mitglied(id)]: mitgliedAlsWert(neu),
-      [p.anfrage(id)]: null,
-    });
+    const nimmAuf = (m: Mitglied) =>
+      this.baum.schreibe({ [p.mitglied(id)]: mitgliedAlsWert(m), [p.anfrage(id)]: null });
+    try {
+      await nimmAuf(neu);
+    } catch (fehlerWert) {
+      // Ältere Regeln kennen das Feld „vollversion“ noch nicht: dann ohne es aufnehmen.
+      if (!neu.vollversion) throw fehlerWert;
+      const { vollversion: _weg, ...ohne } = neu;
+      await nimmAuf(ohne);
+    }
   }
 }

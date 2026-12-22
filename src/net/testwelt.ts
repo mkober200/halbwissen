@@ -50,11 +50,15 @@ export type WeltOptionen = {
   erstesSpiel?: SpielId;
   /** Ohne Joker geht es von der Spielkarte direkt ins Spiel. */
   joker?: boolean;
+  /** Sieht, womit der Host die Partie anlegt (z. B. ob jemand die Vollversion hat). */
+  beimAnlegen?: (einrichtung: Parameters<PartieAnleger>[0]) => void;
 };
 
 /** Legt Partien mit Testinhalten an, wie es in der App das Host-Handy tut. */
 export function testAnleger(zufall: Zufall, optionen: WeltOptionen = {}): PartieAnleger {
-  return ({ spieler, einstellungen }) => {
+  return (einrichtung) => {
+    optionen.beimAnlegen?.(einrichtung);
+    const { spieler, einstellungen } = einrichtung;
     const ergebnis = neuePartie({
       modus: 'lobby',
       laenge: einstellungen.laenge,
@@ -115,9 +119,14 @@ export function testwelt(seed = 1, optionen: WeltOptionen = {}) {
     return { dienst, verbindung, ich: zugang.wert.ich };
   };
 
-  const tritBei = async (code: string, name: string, zuschauen = false): Promise<Handy> => {
+  const tritBei = async (
+    code: string,
+    name: string,
+    zuschauen = false,
+    vollversion = false,
+  ): Promise<Handy> => {
     const dienst = server.handy();
-    const zugang = await dienst.tritBei(code, { name, avatar: null }, zuschauen);
+    const zugang = await dienst.tritBei(code, { name, avatar: null, vollversion }, zuschauen);
     if (!zugang.ok) throw new Error(`Beitritt abgelehnt: ${zugang.grund}`);
     const verbindung = new LobbyVerbindung({ dienst, zugang: zugang.wert, uhr, anlegen });
     await setze();

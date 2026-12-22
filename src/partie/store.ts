@@ -63,7 +63,8 @@ export type Dienste = {
   gespielt: () => Promise<GespieltSpeicher>;
   /** Kennung der laufenden App-Version; ein Stand aus einer anderen wird nicht fortgesetzt. */
   appStand: () => string | null;
-  pools: () => Pools;
+  /** Inhalte zum Ziehen; `paketeImRaum`: in der Lobby hat ein Spieler die Vollversion. */
+  pools: (stand?: { paketeImRaum?: boolean }) => Pools;
   schwierigkeit: () => Schwierigkeit;
   jetzt: () => number;
   seed: () => number;
@@ -76,14 +77,20 @@ let dienste: Dienste = {
   gespielt: () => Promise.resolve(new FluechtigerGespieltSpeicher()),
   appStand: () => null,
   // Mit Vollversion mischen sich die Zusatzpakete unter die Fragen (DECISIONS „Zusatzpakete der Vollversion“).
-  // In der Lobby zieht der Host, also zählt seine Vollversion.
   // Eigene Fragen (Insider-Paket) gehören auch zur Vollversion und kommen zuerst dran.
-  pools: () => {
+  // In der Lobby reicht die Vollversion irgendeines Spielers für die Pakete (DECISIONS „Lobby: Eine
+  // Vollversion im Raum reicht“); eigene Fragen kommen nur vom Handy des Hosts.
+  pools: (stand) => {
     const { vollversion, eigeneFragen } = useEinstellungsStore.getState().werte;
-    return mitEigenen(ladeGebuendeltePools({ vollversion }), vollversion ? eigeneFragen : [], {
-      erklaerung: i18n.t('eigeneFragen.erklaerung'),
-      quelle: i18n.t('eigeneFragen.quelle'),
-    });
+    const pakete = vollversion || stand?.paketeImRaum === true;
+    return mitEigenen(
+      ladeGebuendeltePools({ vollversion: pakete }),
+      vollversion ? eigeneFragen : [],
+      {
+        erklaerung: i18n.t('eigeneFragen.erklaerung'),
+        quelle: i18n.t('eigeneFragen.quelle'),
+      },
+    );
   },
   schwierigkeit: () => 2,
   jetzt: () => Date.now(),

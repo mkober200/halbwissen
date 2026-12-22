@@ -159,6 +159,28 @@ describe('Warteraum (SPEC 3.3)', () => {
   });
 });
 
+describe('Lobby: Eine Vollversion im Raum reicht (DECISIONS)', () => {
+  it('der Host legt die Partie mit Paketen an, sobald ein Spieler die Vollversion hat', async () => {
+    const gesehen: boolean[] = [];
+    const w = testwelt(3, { beimAnlegen: (e) => gesehen.push(e.vollversionImRaum === true) });
+    const { host } = await w.raumMit(3);
+    ok(await host.verbindung.starte());
+    await w.setze();
+    expect(gesehen).toEqual([false]);
+
+    const w2 = testwelt(4, { beimAnlegen: (e) => gesehen.push(e.vollversionImRaum === true) });
+    const zwei = await w2.raumMit(3);
+    await w2.tritBei(zwei.code, 'Vera', false, true);
+    await w2.setze();
+    expect(
+      zwei.host.verbindung.sicht().raum.mitglieder.find((m) => m.name === 'Vera'),
+    ).toMatchObject({ vollversion: true });
+    ok(await zwei.host.verbindung.starte());
+    await w2.setze();
+    expect(gesehen).toEqual([false, true]);
+  });
+});
+
 describe('Partie in der Lobby (SPEC 18.4)', () => {
   it('nimmt Absichten nur vom richtigen Handy an', async () => {
     const w = testwelt(3, { erstesSpiel: 'werVonUns', joker: false });

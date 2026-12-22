@@ -205,6 +205,20 @@ async function raumUndRegeln(): Promise<void> {
     'leerer Name',
   );
 
+  // Wer die Vollversion hat, steht so im Raum (DECISIONS „Lobby: Eine Vollversion im Raum reicht“).
+  const vera = neu();
+  const veraZugang = await vera.dienst.tritBei(
+    code,
+    { name: 'Vera', avatar: null, vollversion: true },
+    false,
+  );
+  pruefe(veraZugang.ok, 'Beitritt mit Vollversion');
+  const veraWert = veraZugang.ok
+    ? ((await host.baum.lies(p.mitglied(veraZugang.wert.ich))) as { vollversion?: unknown } | null)
+    : null;
+  pruefe(veraWert?.vollversion === true, 'im Raum steht, dass Vera die Vollversion hat');
+  if (veraZugang.ok) await vera.dienst.verlasse(code);
+
   // Partie starten, eine Eingabe machen, Sichten vergleichen.
   pruefe((await host.verbindung.starte()).ok, 'Partie startet');
   host.verbindung.sende({ typ: 'losGehts' });

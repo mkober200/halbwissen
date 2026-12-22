@@ -171,7 +171,7 @@
     "beispielTitel": "So sieht eine eigene Frage aus",
     "beispielEtikett": "Eigene Frage · Wer von uns …?",
     "nurAb18": "Freche Fragen für späte Runden. Nur mit 18+.",
-    "lobbyHinweis": "In der Lobby reicht es, wenn der Host die Vollversion hat. Dann spielen alle mit seinen Paketen und Fragen."
+    "lobbyHinweis": "In der Lobby reicht eine Vollversion im Raum: Hat sie irgendein Spieler, spielen alle mit den Zusatzpaketen. Keine Werbung gibt es nur auf dem eigenen Handy."
   },
   "eigeneFragen": {
     "titel": "Eigene Fragen",
@@ -1331,7 +1331,7 @@
     "aufgabe": "Aufgabe {{nummer}} von {{anzahl}}",
     "gesamt": "3 Aufgaben hintereinander, die Zeiten werden zusammengezählt. Ein falscher Tipp kostet 5 Strafsekunden, dann tippst du weiter. Beim zweiten falschen ist die Aufgabe verloren. Verloren oder zu spät zählt genau 30 Sekunden.",
     "los": "Los, {{name}}!",
-        "frageNeu": "Welches Symbol ist neu?",
+    "frageNeu": "Welches Symbol ist neu?",
     "frageFehlt": "Was fehlt unten?",
     "waehleFehlt": "Unten fehlt eines davon:",
     "waehleNeu": "Eines davon ist oben neu:",

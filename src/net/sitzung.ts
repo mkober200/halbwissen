@@ -59,6 +59,8 @@ export interface Sitzung {
 export type PartieAnleger = (einrichtung: {
   spieler: NeuerSpieler[];
   einstellungen: RaumEinstellungen;
+  /** Ein Spieler im Raum hat die Vollversion (DECISIONS „Lobby: Eine Vollversion im Raum reicht“). */
+  vollversionImRaum?: boolean;
 }) => Promise<Ergebnis<PartieZustand>>;
 
 /** So viel länger wartet der Host nach Ablauf einer Frist, damit knappe Eingaben noch zählen. */

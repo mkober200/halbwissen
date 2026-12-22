@@ -29,6 +29,8 @@ export function mitgliedAlsWert(m: Mitglied): Schreibwert {
   return {
     name: m.name,
     avatar: JSON.stringify(m.avatar ?? null),
+    // Nur wenn wahr: So bleibt der Eintrag für alle anderen wie bisher.
+    ...(m.vollversion ? { vollversion: true } : {}),
     rolle: m.rolle,
     beigetreten: m.beigetreten,
   };
@@ -50,6 +52,7 @@ export function leseRaumWert(
       id,
       name: text(e.name),
       avatar: leseAvatar(e.avatar),
+      ...(e.vollversion === true ? { vollversion: true } : {}),
       rolle: e.rolle === 'zuschauer' ? 'zuschauer' : 'spieler',
       beigetreten: zahl(e.beigetreten),
       anwesend: true,

@@ -350,4 +350,21 @@ describe('Sicherheitsregeln', () => {
     // Nur für sich selbst.
     expect(darfSchreiben(basis('y', alt), mit('Neu'), pfad)).toBe(false);
   });
+
+  it('nimmt beim Beitritt die Vollversion nur als „true“ an (DECISIONS „Lobby: Eine Vollversion im Raum reicht“)', () => {
+    const alt = { raeume: { ABCD: raum('h') } };
+    const mit = (vollversion: unknown) => ({
+      raeume: {
+        ABCD: raum('h', {
+          anfragen: {
+            x: { name: 'Neu', avatar: 'null', zuschauen: false, vollversion, zeit: 1_000_000 },
+          },
+        }),
+      },
+    });
+    const pfad = ['raeume', 'ABCD', 'anfragen', 'x'];
+    expect(darfSchreiben(basis('x', alt), mit(true), pfad)).toBe(true);
+    expect(darfSchreiben(basis('x', alt), mit(false), pfad)).toBe(false);
+    expect(darfSchreiben(basis('x', alt), mit('ja'), pfad)).toBe(false);
+  });
 });

@@ -63,6 +63,9 @@
             "rolle": {
               ".validate": "newData.isString() && newData.val().matches(/^(spieler|zuschauer)$/)"
             },
+            "vollversion": {
+              ".validate": "newData.val() === true"
+            },
             "beigetreten": {
               ".validate": "newData.isNumber()"
             },
@@ -92,6 +95,9 @@
             },
             "zuschauen": {
               ".validate": "newData.isBoolean()"
+            },
+            "vollversion": {
+              ".validate": "newData.val() === true"
             },
             "zeit": {
               ".validate": "newData.val() === now"

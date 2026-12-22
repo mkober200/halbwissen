@@ -13,6 +13,7 @@ import {
   startSperre,
   tritBei,
   verlasse,
+  vollversionImRaum,
   wechsleHost,
   ZUSCHAUER_MAX,
   zuschauerIm,
@@ -59,6 +60,16 @@ describe('Raum der Lobby (SPEC 3.3)', () => {
     expect(rolle).toBe('zuschauer');
     expect(spielerIm(raum)).toHaveLength(12);
     expect(zuschauerIm(raum).map((m) => m.id)).toEqual(['x']);
+  });
+
+  it('merkt sich, wer die Vollversion hat; nur Spieler zählen (DECISIONS „Lobby: Eine Vollversion im Raum reicht“)', () => {
+    const ohne = raumMit(3);
+    expect(vollversionImRaum(ohne)).toBe(false);
+    const zuschauer = ok(tritBei(ohne, { ...wunsch('z', 'Zoe', true), vollversion: true }, 9)).raum;
+    expect(vollversionImRaum(zuschauer)).toBe(false);
+    const { raum } = ok(tritBei(ohne, { ...wunsch('v', 'Vera'), vollversion: true }, 9));
+    expect(raum.mitglieder.at(-1)).toMatchObject({ id: 'v', vollversion: true });
+    expect(vollversionImRaum(raum)).toBe(true);
   });
 
   it('lässt jemanden auf Wunsch zuschauen (SPEC 13)', () => {

@@ -58,7 +58,7 @@ FÜR JEDE RUNDE DIE PASSENDEN FRAGEN
 • Jedes Spiel erklärt sich in einem kurzen Video, bevor es losgeht.
 
 KOSTENLOS ODER VOLLVERSION
-Alle 26 Spiele sind kostenlos dabei. Nach der Partie kommt dann eine Werbung. Die Vollversion ist ein einmaliger Kauf, kein Abo: keine Werbung, 11 Zusatzpakete mit rund 1.000 weiteren Fragen, eigene Fragen über eure Runde, eine eigene Rundenzahl und so viele Spiele abwählen, wie ihr wollt.
+Alle 26 Spiele sind kostenlos dabei. Nach der Partie kommt dann eine Werbung. Die Vollversion ist ein einmaliger Kauf, kein Abo: keine Werbung, 11 Zusatzpakete mit rund 1.000 weiteren Fragen, eigene Fragen über eure Runde, eine eigene Rundenzahl und so viele Spiele abwählen, wie ihr wollt. In der Lobby reicht eine Vollversion im Raum, dann spielen alle mit den Zusatzpaketen.
 
 OHNE KONTO, OHNE TRACKING
 Ihr braucht kein Konto und keine E-Mail-Adresse. Namen und Figuren bleiben auf dem Handy. In der Lobby werden sie nur für die Dauer des Raums gespeichert.

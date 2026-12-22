@@ -66,7 +66,7 @@ export function paketVon(tags: readonly string[]): string | null {
 
 /**
  * Darf ein Eintrag gezogen werden? Das Grundspiel immer, Zusatzpakete nur mit Vollversion.
- * In der Lobby gilt die Vollversion des Hosts, weil er die Inhalte zieht.
+ * In der Lobby reicht die Vollversion irgendeines Spielers im Raum (DECISIONS „Lobby: Eine Vollversion im Raum reicht“).
  */
 export function eintragFreigeschaltet(tags: readonly string[], stand: Freischaltung): boolean {
   return paketVon(tags) === null || stand.vollversion;

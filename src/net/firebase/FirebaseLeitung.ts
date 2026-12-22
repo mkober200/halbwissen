@@ -17,7 +17,7 @@ import { type AnAlle, type AnEinen, type AnHost, leseAnHost, leseVomHost } from 
 import { type Abmelden, type Baum, BaumFehler, pfade, type Schreibwert, type Wert } from './baum';
 import { leseRaumWert } from './raumWert';
 
-type Wunsch = { name: string; avatar: Profil['avatar']; zuschauen: boolean };
+type Wunsch = { name: string; avatar: Profil['avatar']; zuschauen: boolean; vollversion: boolean };
 
 export type LeitungOptionen = {
   baum: Baum;
@@ -92,6 +92,7 @@ export class FirebaseLeitung implements Leitung {
               name: typeof w.name === 'string' ? w.name : '',
               avatar: ausText(w.avatar ?? null) as Profil['avatar'],
               zuschauen: w.zuschauen === true,
+              vollversion: w.vollversion === true,
             };
             this.reihe = this.reihe
               .then(() => (this.geschlossen ? undefined : o.beiAnfrage(id, wunsch)))

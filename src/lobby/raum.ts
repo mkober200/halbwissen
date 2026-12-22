@@ -21,7 +21,15 @@ export const HERZSCHLAG_MS = 5_000;
 export type Rolle = 'spieler' | 'zuschauer';
 
 /** Name und Figur, mit denen jemand beitritt. */
-export type Profil = { name: string; avatar: Avatar };
+export type Profil = {
+  name: string;
+  avatar: Avatar;
+  /**
+   * Dieses Handy hat die Vollversion. Hat irgendein Spieler im Raum sie, kommen die Zusatzpakete
+   * für alle (DECISIONS „Lobby: Eine Vollversion im Raum reicht“).
+   */
+  vollversion?: boolean;
+};
 
 export type Mitglied = Profil & {
   /** Kennung der anonymen Anmeldung; bleibt auf dem Gerät gespeichert (SPEC 18.4). */
@@ -133,11 +141,17 @@ export function tritBei(
     id: wunsch.id,
     name: wunsch.name.trim(),
     avatar: wunsch.avatar,
+    ...(wunsch.vollversion ? { vollversion: true } : {}),
     rolle,
     beigetreten: jetzt,
     anwesend: true,
   };
   return erfolg({ raum: { ...raum, mitglieder: [...raum.mitglieder, neu] }, rolle });
+}
+
+/** Hat irgendein Spieler (nicht Zuschauer) im Raum die Vollversion? */
+export function vollversionImRaum(raum: Raum): boolean {
+  return spielerIm(raum).some((m) => m.vollversion === true);
 }
 
 export function setzeAnwesend(raum: Raum, id: string, anwesend: boolean): Raum {
