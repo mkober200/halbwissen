@@ -17,8 +17,10 @@ Schritte:
 2. Hochladen (die Nachricht bekommst du vom Aufrufer, zum Beispiel „Testversion 3h: …“):
 
    ```bash
-   EXPO_PUBLIC_BAUSTEINE=1 EXPO_TOKEN=proxy-injected NODE_USE_ENV_PROXY=1 EXPO_NO_TELEMETRY=1 npx eas-cli@latest update --branch preview --message "<Nachricht>" --environment preview --non-interactive --json 2>/dev/null
+   EXPO_PUBLIC_EXPO_GO=1 EXPO_PUBLIC_BAUSTEINE=1 EXPO_TOKEN=proxy-injected NODE_USE_ENV_PROXY=1 EXPO_NO_TELEMETRY=1 npx eas-cli@latest update --branch preview --message "<Nachricht>" --environment preview --non-interactive --json 2>/dev/null
    ```
+
+   `EXPO_PUBLIC_EXPO_GO=1` nie weglassen: Ohne es bleibt Expo Go auf Android beim Laden stehen (AdMob und expo-iap, siehe `app.config.js`).
 
    Aus der JSON-Ausgabe die `group` für `ios` und `android` lesen (beide gleich).
 
