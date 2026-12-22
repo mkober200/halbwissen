@@ -1,0 +1,227 @@
+{
+  "menue": {
+    "titel": "Rechtliches",
+    "datenschutz": "Datenschutz",
+    "impressum": "Impressum",
+    "nutzungsbedingungen": "Nutzungsbedingungen",
+    "lizenzen": "Lizenzen",
+    "stand": "Stand: {{stand}}"
+  },
+  "datenschutz": {
+    "titel": "Datenschutz",
+    "stand": "[[STAND]]",
+    "abschnitte": [
+      {
+        "titel": "Kurz gesagt",
+        "absaetze": [
+          "HALBWISSEN braucht kein Konto, keine E-Mail-Adresse und keine Telefonnummer. Es gibt keine Werbung, kein Tracking und keine Analyse-Dienste.",
+          "Im Spiel an einem Handy bleibt alles auf deinem Gerät. Daten verlassen dein Gerät nur, wenn du eine Lobby öffnest oder einer beitrittst, und wenn die App nach Aktualisierungen sucht."
+        ]
+      },
+      {
+        "titel": "Wer ist verantwortlich?",
+        "absaetze": [
+          "Verantwortlich im Sinne der Datenschutz-Grundverordnung (DSGVO) ist: [[ANBIETER_NAME]], [[ANSCHRIFT]], E-Mail: [[EMAIL]].",
+          "Für Fragen zum Datenschutz schreib uns an diese Adresse."
+        ]
+      },
+      {
+        "titel": "Was nur auf deinem Gerät bleibt",
+        "absaetze": [
+          "Dein Name und deine Figur, deine Einstellungen (zum Beispiel Sound, Musik, Hausregeln), die Namen deiner Mitspieler, welche Fragen schon gespielt wurden und eine laufende Partie (für „Partie fortsetzen?“) speichert die App nur auf deinem Gerät. Wir bekommen diese Daten nicht.",
+          "Das Speichern ist nötig, damit die App so funktioniert, wie du es willst (§ 25 Abs. 2 Nr. 2 TDDDG). Du löschst alles, indem du die App löschst."
+        ]
+      },
+      {
+        "titel": "Lobby: Spielen mit mehreren Handys",
+        "absaetze": [
+          "Wenn du eine Lobby öffnest oder mit einem Code beitrittst, nutzen wir Firebase von Google (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) als Auftragsverarbeiter.",
+          "Anmeldung: Die App meldet dein Gerät anonym an (Firebase Authentication). Dabei entsteht eine zufällige Nutzerkennung, die auf deinem Gerät gespeichert bleibt, damit du nach einem Neustart auf deinen Platz zurückkommst. Google verarbeitet dabei auch deine IP-Adresse und Gerätedaten (User-Agent), um Missbrauch zu verhindern, und speichert die IP-Adresse laut eigener Angabe einige Wochen. Firebase Authentication wird in den USA verarbeitet. Die Kennung selbst enthält nichts über dich; Kennungen, die [[ANMELDUNG_LOESCHFRIST]] nicht mehr benutzt wurden, löschen wir.",
+          "Spielraum: Für die Dauer der Partie speichert die Realtime Database (Rechenzentrum in Belgien) den Raumcode, die Namen und Figuren der Teilnehmer, ob jemand spielt oder zuschaut, die Beitrittszeit, den Spielstand und eure Antworten, auch eingetippte Texte. Geheime Infos (zum Beispiel deine eigene Rolle) sieht nur dein Gerät.",
+          "Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO: Ohne diese Daten kann die Lobby, die du nutzen willst, nicht laufen.",
+          "Löschung: Verlässt der letzte Spieler den Raum, wird der Raum mit allen Daten sofort gelöscht. Wer einen Raum verlässt oder entfernt wird, wird sofort aus dem Raum gelöscht. Räume, die niemand schließt, löschen wir spätestens nach [[RAUM_LOESCHFRIST]].",
+          "Übermittlung in die USA: Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert (Angemessenheitsbeschluss der EU-Kommission, Art. 45 DSGVO). Zusätzlich gelten die Standardvertragsklauseln der EU-Kommission. Mehr dazu: firebase.google.com/support/privacy"
+        ]
+      },
+      {
+        "titel": "Aktualisierungen der App",
+        "absaetze": [
+          "Beim Start fragt die App bei Expo (650 Industries, Inc., USA) nach, ob es eine neue Fassung der Spieldaten gibt (EAS Update). Dabei werden übermittelt: eine zufällige Installationskennung, Plattform (iOS oder Android), App-Version, die Kennung der laufenden Fassung und deine IP-Adresse. Startet eine Aktualisierung nicht, schickt die App einmal die Fehlermeldung mit (sie enthält keine persönlichen Daten); Expo löscht sie nach drei Tagen.",
+          "Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO: Unser berechtigtes Interesse ist, Fehler schnell zu beheben und allen die gleichen, korrekten Inhalte zu geben. Expo ist nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO). Mehr dazu: expo.dev/privacy"
+        ]
+      },
+      {
+        "titel": "App Store und Google Play",
+        "absaetze": [
+          "Wenn du die App herunterlädst, verarbeiten Apple oder Google Daten in eigener Verantwortung (zum Beispiel dein Konto und den Download). Dafür gelten deren Datenschutzerklärungen."
+        ]
+      },
+      {
+        "titel": "Berechtigungen",
+        "absaetze": [
+          "Für „Ruhige Hand“ liest die App den Bewegungssensor deines Handys. Die Werte bleiben auf dem Gerät und werden nicht gespeichert. Die App nutzt weder Kamera noch Mikrofon noch deinen Standort."
+        ]
+      },
+      {
+        "titel": "Deine Rechte",
+        "absaetze": [
+          "Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21). Schreib uns dafür an [[EMAIL]].",
+          "Weil wir keine Konten führen, können wir dich in der Lobby nur über den Raumcode und deinen Namen finden. Gib diese Angaben bitte an, wenn du etwas löschen lassen willst.",
+          "Du kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Behörde deines Wohnorts oder bei [[AUFSICHTSBEHOERDE]]."
+        ]
+      },
+      {
+        "titel": "Kinder",
+        "absaetze": [
+          "Die Lobby verarbeitet nur, was für das Spiel nötig ist. Wir erheben bewusst keine Daten, die Rückschlüsse auf das Alter oder die Person zulassen. Wer unter 16 ist, sollte die Lobby nur mit Einverständnis der Eltern nutzen."
+        ]
+      },
+      {
+        "titel": "Änderungen",
+        "absaetze": [
+          "Ändert sich die App so, dass andere Daten verarbeitet werden, passen wir diese Erklärung an. Die aktuelle Fassung steht immer in der App unter Einstellungen > Datenschutz."
+        ]
+      }
+    ]
+  },
+  "impressum": {
+    "titel": "Impressum",
+    "stand": "[[STAND]]",
+    "abschnitte": [
+      {
+        "titel": "Anbieter",
+        "absaetze": [
+          "Angaben nach § 5 Digitale-Dienste-Gesetz (DDG):",
+          "[[ANBIETER_NAME]]\n[[ANSCHRIFT]]"
+        ]
+      },
+      {
+        "titel": "Kontakt",
+        "absaetze": ["E-Mail: [[EMAIL]]\n[[ZWEITER_KONTAKTWEG]]"]
+      },
+      {
+        "titel": "Verantwortlich für den Inhalt",
+        "absaetze": [
+          "[[ANBIETER_NAME]] (Anschrift wie oben). Die Spielinhalte sind sorgfältig geprüft, trotzdem können sich Fehler einschleichen oder Angaben veralten."
+        ]
+      }
+    ]
+  },
+  "nutzungsbedingungen": {
+    "titel": "Nutzungsbedingungen",
+    "stand": "[[STAND]]",
+    "abschnitte": [
+      {
+        "titel": "Worum es geht",
+        "absaetze": [
+          "HALBWISSEN ist ein Partyspiel von [[ANBIETER_NAME]] (siehe Impressum). Die App ist kostenlos. Mit der Nutzung gelten diese Bedingungen. Zusätzlich gelten die Bedingungen des App Stores bzw. von Google Play, über den du die App geladen hast."
+        ]
+      },
+      {
+        "titel": "Chips haben keinen Geldwert",
+        "absaetze": [
+          "Chips, Einsätze und Wetten sind reine Spielpunkte. Sie lassen sich nicht kaufen, nicht auszahlen und nicht in Geld oder Waren tauschen. HALBWISSEN ist kein Glücksspiel. Bitte spielt nicht um echtes Geld."
+        ]
+      },
+      {
+        "titel": "Altersstufen",
+        "absaetze": [
+          "Die Stufe „18+“ enthält frechere Fragen und Bezüge zu Alkohol und Partys. Sie ist nur für Runden gedacht, in denen alle mindestens 18 Jahre alt sind. Wer „Alle hier sind mindestens 18“ bestätigt, ist dafür verantwortlich, dass das stimmt.",
+          "Die App fordert nicht zum Trinken auf. Wenn ihr dabei trinkt: Bitte in Maßen, und nie, wenn jemand noch fährt."
+        ]
+      },
+      {
+        "titel": "Fair bleiben in der Lobby",
+        "absaetze": [
+          "Namen und eingetippte Antworten sehen alle im Raum. Bitte keine Beleidigungen, keine Inhalte, die andere herabsetzen, und keine persönlichen Daten anderer. Der Host kann Spieler aus dem Raum entfernen; sie kommen dann nicht mehr hinein. Im Ein-Handy-Modus und in der Lobby kann der Wortfilter unter Hausregeln eingeschaltet werden.",
+          "Unangemessene Inhalte oder Fehler in Fragen kannst du an [[EMAIL]] melden. Wir sehen uns Meldungen zeitnah an."
+        ]
+      },
+      {
+        "titel": "Inhalte ohne Gewähr",
+        "absaetze": [
+          "Die Fragen und Antworten sind sorgfältig geprüft, aber es ist ein Spiel. Nichts in der App ist eine Rechts-, Gesundheits- oder Finanzberatung, auch nicht die Behauptungen in „Glaubst du mir?“."
+        ]
+      },
+      {
+        "titel": "Verfügbarkeit",
+        "absaetze": [
+          "Das Spiel an einem Handy funktioniert ohne Internet. Die Lobby braucht Internet und Dienste anderer Anbieter. Wir bemühen uns, dass sie läuft, können das aber nicht für jeden Zeitpunkt zusagen."
+        ]
+      },
+      {
+        "titel": "Haftung",
+        "absaetze": [
+          "Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder Gesundheit und nach dem Produkthaftungsgesetz. Weil die App kostenlos ist, haften wir im Übrigen nicht für leichte Fahrlässigkeit."
+        ]
+      },
+      {
+        "titel": "Rechte an der App",
+        "absaetze": [
+          "Die App, ihre Texte, Fragen, Grafiken, Klänge und die Stimme der Erklärungen sind geschützt. Du darfst die App für eure Spieleabende nutzen, aber nicht kopieren, verkaufen oder die Inhalte in eigene Produkte übernehmen. Werke anderer Urheber stehen mit ihrer Lizenz unter Einstellungen > Lizenzen."
+        ]
+      },
+      {
+        "titel": "Schluss",
+        "absaetze": [
+          "Es gilt deutsches Recht. Wenn du Verbraucher bist und in einem anderen Land wohnst, behältst du den Schutz der zwingenden Vorschriften deines Landes. Wir nehmen nicht an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teil und sind dazu nicht verpflichtet."
+        ]
+      }
+    ]
+  },
+  "lizenzen": {
+    "titel": "Lizenzen",
+    "einleitung": "HALBWISSEN nutzt Werke und Software anderer. Danke an alle, die sie frei zur Verfügung stellen.",
+    "eigenes": "Fragen, Texte, Figuren, Logo, Musik und fast alle Klänge sind eigens für HALBWISSEN gemacht. Die Stimme der Erklärungen ist mit ElevenLabs erzeugt (künstliche Stimme).",
+    "softwareTitel": "Software",
+    "softwareText": "Die App enthält Open-Source-Software. Hier stehen alle Pakete mit Lizenz und Urheber; darunter die vollständigen Lizenztexte.",
+    "lizenztexteTitel": "Lizenztexte",
+    "eintraege": [
+      {
+        "was": "Schrift Bricolage Grotesque",
+        "wer": "Copyright 2022 The Bricolage Grotesque Project Authors (github.com/ateliertriay/bricolage)",
+        "lizenz": "SIL Open Font License 1.1"
+      },
+      {
+        "was": "Schrift Atkinson Hyperlegible",
+        "wer": "Copyright 2020 Braille Institute of America, Inc.",
+        "lizenz": "SIL Open Font License 1.1"
+      },
+      {
+        "was": "Symbole: Phosphor Icons",
+        "wer": "Phosphor Icons (phosphoricons.com); Paket phosphor-react-native: Copyright (c) 2020 Dustin Do",
+        "lizenz": "MIT"
+      },
+      {
+        "was": "Emoji-Bilder im Emoji-Rätsel: Twemoji",
+        "wer": "Copyright 2019 Twitter, Inc and other contributors; seit 2023 jdecked und Mitwirkende (github.com/jdecked/twemoji). Nur die benutzten Bilder, unverändert.",
+        "lizenz": "CC BY 4.0 (creativecommons.org/licenses/by/4.0)"
+      },
+      {
+        "was": "Länder- und Bundesländer-Umrisse",
+        "wer": "Made with Natural Earth (naturalearthdata.com), über das Paket world-atlas, Copyright 2013-2019 Michael Bostock. Vereinfacht.",
+        "lizenz": "Gemeinfrei (Natural Earth); ISC (world-atlas)"
+      },
+      {
+        "was": "Flaggen",
+        "wer": "flag-icons, Copyright (c) 2013 Panayiotis Lipiridis und Mitwirkende",
+        "lizenz": "MIT"
+      },
+      {
+        "was": "Deutsche Ländernamen",
+        "wer": "i18n-iso-countries, Copyright (c) 2016 widdix GmbH",
+        "lizenz": "MIT"
+      },
+      {
+        "was": "Fanfare bei der Siegerehrung",
+        "wer": "„Trumpet Fanfare“ von bevibeldesign (freesound.org/s/350428), bearbeitet",
+        "lizenz": "CC0 1.0 (gemeinfrei)"
+      },
+      {
+        "was": "Zahlen in „Höher oder tiefer“ und Fakten in den Fragen",
+        "wer": "Eigene Zusammenstellung. Quellen u. a. Vereinte Nationen, Statistisches Bundesamt, NASA, USDA, CIA World Factbook, Encyclopaedia Britannica, Wikipedia.",
+        "lizenz": "Einzelne Fakten und Zahlen sind frei"
+      }
+    ]
+  }
+}

@@ -25,7 +25,9 @@
     "klaenge": "tsx scripts/klaenge.ts",
     "emoji": "tsx scripts/emoji.ts",
     "content:umrisse": "tsx scripts/umrisse.ts",
-    "erklaerungen": "tsx scripts/erklaerungen.ts"
+    "erklaerungen": "tsx scripts/erklaerungen.ts",
+    "recht:lizenzen": "tsx scripts/lizenzen.ts",
+    "recht:pruefen": "tsx scripts/recht-pruefen.ts"
   },
   "dependencies": {
     "@expo-google-fonts/atkinson-hyperlegible": "^0.4.1",

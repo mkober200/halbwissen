@@ -20,12 +20,13 @@ import { Taste } from '@/ui/Taste';
 
 /**
  * Einstellungen (SPEC 15.1). Nur Einstellungen, die schon wirken (DECISIONS.md):
- * Spiele und Fehler melden kommen in Phase 7,
- * Datenschutz, Impressum und Lizenzen in Phase 10. Die Altersstufe wählt man beim Start der
- * Partie (DECISIONS.md).
+ * Spiele und Fehler melden kommen in Phase 7. Datenschutz, Impressum, Nutzungsbedingungen und
+ * Lizenzen stehen unter „Rechtliches“ (Texte in `src/i18n/recht.de.json`). Die Altersstufe wählt
+ * man beim Start der Partie (DECISIONS.md).
  */
 export default function Einstellungen() {
   const { t } = useTranslation();
+  const { t: tRecht } = useTranslation('recht');
   const { farben, modus } = useTheme();
   const name = useEinstellung('name');
   const avatar = useEinstellung('avatar');
@@ -138,6 +139,21 @@ export default function Einstellungen() {
             testID="einstellungen-bausteine"
           />
         ) : null}
+      </View>
+
+      <View style={styles.links}>
+        <Schrift art="textFett" accessibilityRole="header">
+          {tRecht('menue.titel')}
+        </Schrift>
+        {(['datenschutz', 'impressum', 'nutzungsbedingungen', 'lizenzen'] as const).map((seite) => (
+          <Knopf
+            key={seite}
+            art="zweit"
+            titel={tRecht(`menue.${seite}`)}
+            onPress={() => router.push(`/recht/${seite}`)}
+            testID={`einstellungen-${seite}`}
+          />
+        ))}
       </View>
 
       <Schrift art="klein" gedaempft mittig>
