@@ -119,6 +119,31 @@
     "bausteine": "Bausteine ansehen (Testversion)",
     "version": "Version {{version}}"
   },
+  "vollversion": {
+    "titel": "Vollversion",
+    "ueberschrift": "Keine Werbung mehr",
+    "vorteilWerbung": "Nach der Partie kommt keine Werbung mehr.",
+    "vorteilEinmal": "Einmal zahlen, kein Abo. Der Kauf gilt auf allen Geräten mit deinem Apple- oder Google-Konto.",
+    "vorteilSpiele": "Alle Spiele sind auch ohne Kauf dabei.",
+    "kaufen": "Kaufen für {{preis}}",
+    "kaufenOhnePreis": "Kaufen",
+    "laedt": "Einen Moment …",
+    "gekauft": "Du hast die Vollversion. Danke!",
+    "gekauftKurz": "Vollversion: gekauft",
+    "wiederherstellen": "Käufe wiederherstellen",
+    "wiederhergestellt": "Vollversion wiederhergestellt.",
+    "nichtsGefunden": "Kein Kauf gefunden. Bist du mit demselben Konto angemeldet, mit dem du gekauft hast?",
+    "fehler": "Das hat nicht geklappt. Prüf die Internetverbindung und versuch es noch einmal.",
+    "ausstehend": "Der Kauf wartet noch auf die Zahlung. Sobald sie durch ist, ist die Werbung weg.",
+    "probeHinweis": "Testversion: Das ist nur ein Probe-Kauf. Er kostet nichts und gilt nur auf diesem Handy.",
+    "probeZuruecknehmen": "Probe-Kauf zurücknehmen"
+  },
+  "werbung": {
+    "probeTitel": "Hier kommt Werbung",
+    "probeText": "In der fertigen App zeigt Google an dieser Stelle eine Werbung. Mit der Vollversion entfällt sie.",
+    "schliessen": "Weiter",
+    "datenschutz": "Werbung: Datenschutz-Auswahl"
+  },
   "bausteine": {
     "titel": "Bausteine",
     "knoepfe": "Knöpfe",

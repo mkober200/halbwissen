@@ -91,11 +91,24 @@
         {
           "initialOrientation": "PORTRAIT_UP"
         }
+      ],
+      "expo-iap",
+      [
+        "react-native-google-mobile-ads",
+        {
+          "androidAppId": "ca-app-pub-3940256099942544~3347511713",
+          "iosAppId": "ca-app-pub-3940256099942544~1458002511",
+          "delayAppMeasurementInit": true
+        }
       ]
     ],
     "extra": {
       "eas": {
         "projectId": "2cda914a-918c-41d0-b5ec-3834059dd811"
+      },
+      "werbung": {
+        "iosEinheit": null,
+        "androidEinheit": null
       }
     },
     "owner": "bobabax",

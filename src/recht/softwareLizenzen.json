@@ -913,6 +913,12 @@
       "urheber": "copyright license to reproduce, prepare Derivative Works of,"
     },
     {
+      "name": "@iabtcf/core",
+      "version": "1.5.6",
+      "lizenz": "Apache-2.0",
+      "urheber": "copyright license to reproduce, prepare Derivative Works of,"
+    },
+    {
       "name": "@isaacs/ttlcache",
       "version": "1.4.1",
       "lizenz": "ISC",
@@ -1891,6 +1897,12 @@
       "urheber": "Copyright (c) 2014-2018 Douglas Christopher Wilson"
     },
     {
+      "name": "dequal",
+      "version": "2.0.3",
+      "lizenz": "MIT",
+      "urheber": "Copyright (c) Luke Edwards <luke.edwards05@gmail.com> (lukeed.com)"
+    },
+    {
       "name": "destroy",
       "version": "1.2.0",
       "lizenz": "MIT",
@@ -2063,6 +2075,12 @@
       "version": "58.0.8",
       "lizenz": "MIT",
       "urheber": "Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)"
+    },
+    {
+      "name": "expo-iap",
+      "version": "6.8.0",
+      "lizenz": "MIT",
+      "urheber": "Copyright (c) 2025 hyochan"
     },
     {
       "name": "expo-json-utils",
@@ -3175,6 +3193,12 @@
       "urheber": "Copyright (c) 2017 React Native Community"
     },
     {
+      "name": "react-native-google-mobile-ads",
+      "version": "17.6.1",
+      "lizenz": "Apache-2.0",
+      "urheber": "Copyright (c) 2021-present Invertase Limited <oss@invertase.io>"
+    },
+    {
       "name": "react-native-is-edge-to-edge",
       "version": "1.3.1",
       "lizenz": "MIT",
@@ -3647,6 +3671,12 @@
       "version": "1.4.0",
       "lizenz": "MIT",
       "urheber": "Copyright 2022 Andrey Sitnik <andrey@sitnik.es> and other contributors"
+    },
+    {
+      "name": "use-deep-compare-effect",
+      "version": "1.8.1",
+      "lizenz": "MIT",
+      "urheber": "Copyright (c) 2020 Kent C. Dodds"
     },
     {
       "name": "use-latest-callback",

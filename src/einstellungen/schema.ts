@@ -48,6 +48,11 @@ export const einstellungenSchema = z.object({
   farbschema: z.enum(FARBSCHEMATA).catch('system'),
   altersstufe: z.enum(ALTERSSTUFEN).catch('standard'),
   einfuehrungGesehen: z.boolean().catch(false),
+  /**
+   * Zwischenspeicher: Hat dieses Gerät die Vollversion gekauft? Maßgeblich ist der Store, die App
+   * gleicht beim Start ab. Der Wert hier hilft, wenn der Store gerade nicht erreichbar ist.
+   */
+  vollversion: z.boolean().catch(false),
   /** Hausregel „Joker an/aus“ (SPEC 8, 15.2), gilt für die nächsten Partien auf diesem Handy. */
   joker: z.boolean().catch(true),
   /**

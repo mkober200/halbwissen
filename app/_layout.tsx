@@ -13,6 +13,7 @@ import { useEffect } from 'react';
 
 import { ladeGespeicherteEinstellungen } from '@/einstellungen/laden';
 import { useEinstellungsStore } from '@/einstellungen/store';
+import { richteKaufEin } from '@/kauf';
 import { richteLobbyEin } from '@/lobby/einrichten';
 import { sperreHochformat } from '@/lobby/ui/querformat';
 import { richtePartieDiensteEin } from '@/partie/dienste';
@@ -21,6 +22,8 @@ import { WebRand } from '@/ui/WebRand';
 import { ZeitUmEinblendung } from '@/ui/ZeitUmEinblendung';
 import { useTheme } from '@/ui/theme';
 import { schriftfamilie } from '@/ui/tokens';
+import { richteWerbungEin } from '@/werbung';
+import { ProbeWerbung } from '@/werbung/ProbeWerbung';
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -47,6 +50,14 @@ export default function RootLayout() {
   useEffect(() => {
     if (bereit) void SplashScreen.hideAsync();
   }, [bereit]);
+
+  // Kauf und Werbung erst nach den Einstellungen, sonst überschriebe das Laden den Abgleich
+  // mit dem Store (DECISIONS.md „Werbung und Vollversion zum Start“).
+  useEffect(() => {
+    if (!einstellungenGeladen) return;
+    richteKaufEin();
+    richteWerbungEin();
+  }, [einstellungenGeladen]);
 
   useEffect(() => {
     void SystemUI.setBackgroundColorAsync(farben.hintergrund);
@@ -82,6 +93,7 @@ export default function RootLayout() {
         <Stack.Screen name="join/[code]" options={{ animation: 'none' }} />
       </Stack>
       <ZeitUmEinblendung />
+      <ProbeWerbung />
     </WebRand>
   );
 }

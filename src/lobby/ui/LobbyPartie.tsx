@@ -45,6 +45,7 @@ import {
   useBandMasse,
 } from '@/ui/Kopfband';
 import { Schrift } from '@/ui/Schrift';
+import { useNachWerbung } from '@/werbung';
 import { Scrollflaeche } from '@/ui/Scrollflaeche';
 import { SYMBOL_GEWICHT, symbol } from '@/ui/symbole';
 import { Taste } from '@/ui/Taste';
@@ -717,6 +718,11 @@ function Inhalt({
   const { istHost, ich, privat, frist, raum } = sicht;
   const partie = sicht.partie!;
   const host = raum.mitglieder.find((m) => m.id === raum.hostId);
+  // Nach der Siegerehrung kommt ohne Vollversion erst die Werbung, aber nur auf „Zum Start“:
+  // Die Revanche des Hosts wartet nicht auf eine Werbung, sonst warten alle anderen mit
+  // (DECISIONS.md „Werbung und Vollversion zum Start“). Der große Bildschirm zeigt keine.
+  const nachWerbung = useNachWerbung();
+  const zumStartNachWerbung = gross ? onVerlassen : () => nachWerbung(onVerlassen);
   const rundeSenden = (aktion: { typ: string }) => sendeLobby({ typ: 'runde', aktion });
   const basis = {
     ich,
@@ -756,7 +762,7 @@ function Inhalt({
           <Endstand
             zustand={z}
             onRevanche={istHost ? () => void starteLobbyPartie() : undefined}
-            onZumStart={onVerlassen}
+            onZumStart={zumStartNachWerbung}
           />
           {/* Zuschauer gehen nach einer Weile von selbst zum Start, außer sie schauen weiter zu;
               der große Bildschirm bleibt stehen, bis jemand „Beenden“ tippt. */}

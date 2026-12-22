@@ -16,8 +16,8 @@
       {
         "titel": "Kurz gesagt",
         "absaetze": [
-          "HALBWISSEN braucht kein Konto, keine E-Mail-Adresse und keine Telefonnummer. Es gibt keine Werbung, kein Tracking und keine Analyse-Dienste. Die App enthält keine künstliche Intelligenz und gibt keine Daten an KI-Dienste weiter.",
-          "Im Spiel an einem Handy bleibt alles auf deinem Gerät. Daten verlassen dein Gerät nur, wenn du eine Lobby öffnest oder einer beitrittst, wenn du uns über das Kontaktformular schreibst oder in der Lobby etwas meldest und wenn die App nach Aktualisierungen sucht."
+          "HALBWISSEN braucht kein Konto, keine E-Mail-Adresse und keine Telefonnummer. Wir selbst nutzen kein Tracking und keine Analyse-Dienste. Ohne Vollversion zeigt die App nach jeder Partie eine Werbung von Google; dafür fragt sie vorher nach deiner Einwilligung. Die App enthält keine künstliche Intelligenz und gibt keine Daten an KI-Dienste weiter.",
+          "Im Spiel an einem Handy bleibt alles auf deinem Gerät. Daten verlassen dein Gerät nur, wenn du eine Lobby öffnest oder einer beitrittst, wenn du uns über das Kontaktformular schreibst oder in der Lobby etwas meldest, wenn die App nach Aktualisierungen sucht, für die Werbung (ohne Vollversion) und wenn du die Vollversion kaufst oder deine Käufe abfragst."
         ]
       },
       {
@@ -30,7 +30,7 @@
       {
         "titel": "Was nur auf deinem Gerät bleibt",
         "absaetze": [
-          "Dein Name und deine Figur, deine Einstellungen (zum Beispiel Sound, Musik, Hausregeln), die Namen deiner Mitspieler, welche Fragen schon gespielt wurden, wie oft jemand ein Spiel schon kennt (für die kurze Einblendung statt der ganzen Spielkarte) und eine laufende Partie (für „Partie fortsetzen?“) speichert die App nur auf deinem Gerät. Wir bekommen diese Daten nicht.",
+          "Dein Name und deine Figur, deine Einstellungen (zum Beispiel Sound, Musik, Hausregeln), die Namen deiner Mitspieler, welche Fragen schon gespielt wurden, wie oft jemand ein Spiel schon kennt (für die kurze Einblendung statt der ganzen Spielkarte) eine laufende Partie (für „Partie fortsetzen?“) und ob du die Vollversion gekauft hast speichert die App nur auf deinem Gerät. Wir bekommen diese Daten nicht.",
           "Das Speichern ist nötig, damit die App so funktioniert, wie du es willst (§ 25 Abs. 2 Nr. 2 TDDDG). Du löschst alles, indem du die App löschst."
         ]
       },
@@ -62,9 +62,19 @@
         ]
       },
       {
-        "titel": "App Store und Google Play",
+        "titel": "App Store, Google Play und Käufe",
         "absaetze": [
-          "Wenn du die App herunterlädst, verarbeiten Apple oder Google Daten in eigener Verantwortung (zum Beispiel dein Konto und den Download). Dafür gelten deren Datenschutzerklärungen."
+          "Wenn du die App herunterlädst, verarbeiten Apple oder Google Daten in eigener Verantwortung (zum Beispiel dein Konto und den Download). Dafür gelten deren Datenschutzerklärungen.",
+          "Die Vollversion kaufst du über den App Store bzw. Google Play. Bezahlung und Abwicklung übernimmt der Store in eigener Verantwortung; wir bekommen weder deinen Namen noch deine Zahlungsdaten. Die App fragt beim Start und bei „Käufe wiederherstellen“ beim Store nach, ob du die Vollversion gekauft hast, und merkt sich das Ergebnis auf deinem Gerät. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Erfüllung des Kaufs)."
+        ]
+      },
+      {
+        "titel": "Werbung (Google AdMob)",
+        "absaetze": [
+          "Ohne Vollversion zeigt die App nach der Siegerehrung, wenn du „Revanche“ oder „Zum Start“ tippst, eine Werbung im Vollbild, nie während einer Partie. Die Werbung kommt von Google AdMob (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Mit der Vollversion lädt die App keine Werbung mehr.",
+          "Einwilligung: Beim ersten Start zeigt die App das Einwilligungsfenster von Google. Dort entscheidest du, ob Google Daten auf deinem Gerät speichern und lesen und dir personalisierte Werbung zeigen darf. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Lehnst du ab, zeigt Google nur eingeschränkte, nicht personalisierte Werbung. Deine Wahl kannst du jederzeit unter Einstellungen > Rechtliches > „Werbung: Datenschutz-Auswahl“ ändern oder widerrufen.",
+          "Welche Daten: Google verarbeitet beim Laden und Anzeigen der Werbung deine IP-Adresse, Gerätedaten (zum Beispiel Modell, Betriebssystem, Sprache), Angaben zur App, ob und wie du mit der Werbung umgehst und, nur mit deiner Einwilligung und nur auf Android, die Werbe-ID deines Geräts. Auf dem iPhone fragt die App nicht nach der Erlaubnis zum Tracking und zeigt nur Werbung ohne Profil. Google verarbeitet diese Daten auch zu eigenen Zwecken in eigener Verantwortung, zum Beispiel um Betrug zu verhindern und Werbung abzurechnen.",
+          "Übermittlung in die USA: Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO). Mehr dazu: policies.google.com/technologies/partner-sites"
         ]
       },
       {
@@ -157,7 +167,14 @@
       {
         "titel": "Worum es geht",
         "absaetze": [
-          "HALBWISSEN ist ein Partyspiel von Max Kober (siehe Impressum). Die App ist kostenlos. Mit der Nutzung gelten diese Bedingungen. Zusätzlich gelten die Bedingungen des App Stores bzw. von Google Play, über den du die App geladen hast."
+          "HALBWISSEN ist ein Partyspiel von Max Kober (siehe Impressum). Alle Spiele sind kostenlos. Ohne Kauf zeigt die App nach jeder Partie eine Werbung. Mit der Nutzung gelten diese Bedingungen. Zusätzlich gelten die Bedingungen des App Stores bzw. von Google Play, über den du die App geladen hast."
+        ]
+      },
+      {
+        "titel": "Vollversion",
+        "absaetze": [
+          "Mit der Vollversion entfällt die Werbung nach der Partie. Sie ist ein einmaliger Kauf, kein Abo. Du kaufst sie über den App Store bzw. Google Play; der Preis steht vor dem Kauf im Store. Bezahlung, Rechnung und Erstattungen laufen über den Store nach dessen Bedingungen.",
+          "Der Kauf gilt für dein Apple- bzw. Google-Konto. Auf einem neuen Gerät mit demselben Konto holst du ihn unter Einstellungen > Vollversion > „Käufe wiederherstellen“ zurück. Chips kann man nie kaufen."
         ]
       },
       {
@@ -195,7 +212,7 @@
       {
         "titel": "Haftung",
         "absaetze": [
-          "Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder Gesundheit und nach dem Produkthaftungsgesetz. Weil die App kostenlos ist, haften wir im Übrigen nicht für leichte Fahrlässigkeit."
+          "Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder Gesundheit und nach dem Produkthaftungsgesetz. Bei der kostenlosen Nutzung haften wir im Übrigen nicht für leichte Fahrlässigkeit. Bei der Vollversion haften wir für leichte Fahrlässigkeit nur, wenn wir eine wesentliche Vertragspflicht verletzen, und dann begrenzt auf den vorhersehbaren, typischen Schaden."
         ]
       },
       {

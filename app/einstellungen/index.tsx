@@ -5,6 +5,7 @@ import { Platform, StyleSheet, View } from 'react-native';
 
 import { BAUSTEINE_FREIGESCHALTET } from '@/bildschirme/bausteineFreigeschaltet';
 import { setzeEinstellung, useEinstellung } from '@/einstellungen/store';
+import { useVollversion } from '@/kauf';
 import { Auswahl } from '@/ui/Auswahl';
 import { Avatar } from '@/ui/Avatar';
 import { Bildschirm } from '@/ui/Bildschirm';
@@ -17,6 +18,7 @@ import { useTheme } from '@/ui/theme';
 import { abstand, kraeftigerRand, TIPPFLAECHE_MIN } from '@/ui/tokens';
 import { KANN_VIBRIEREN } from '@/ui/zugang';
 import { Taste } from '@/ui/Taste';
+import { werbeDienst } from '@/werbung';
 
 /**
  * Einstellungen (SPEC 15.1). Nur Einstellungen, die schon wirken (DECISIONS.md):
@@ -36,6 +38,9 @@ export default function Einstellungen() {
   const schriftgroesse = useEinstellung('schriftgroesse');
   const farbsehschwaeche = useEinstellung('farbsehschwaeche');
   const bewegung = useEinstellung('bewegung');
+  const vollversion = useVollversion();
+  // Google verlangt in der EU einen Weg, die Einwilligung zur Werbung zu ändern.
+  const werbeAuswahl = !vollversion && werbeDienst().datenschutzAuswahlNoetig();
   const Weiter = symbol.weiter;
 
   return (
@@ -59,6 +64,13 @@ export default function Einstellungen() {
           <Weiter size={24} color={farben.text} weight={SYMBOL_GEWICHT} />
         </Karte>
       </Taste>
+
+      <Knopf
+        art="zweit"
+        titel={vollversion ? t('vollversion.gekauftKurz') : t('vollversion.titel')}
+        onPress={() => router.push('/vollversion')}
+        testID="einstellungen-vollversion"
+      />
 
       <Karte style={styles.gruppe}>
         <Schalter
@@ -156,6 +168,14 @@ export default function Einstellungen() {
             />
           ),
         )}
+        {werbeAuswahl ? (
+          <Knopf
+            art="zweit"
+            titel={t('werbung.datenschutz')}
+            onPress={() => void werbeDienst().zeigeDatenschutzAuswahl()}
+            testID="einstellungen-werbung-datenschutz"
+          />
+        ) : null}
       </View>
 
       <Schrift art="klein" gedaempft mittig>

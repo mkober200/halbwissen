@@ -20,7 +20,7 @@ Lies vor jeder Aufgabe die betroffenen Abschnitte. Offene Entscheidungen stehen 
 - Alle Punktwerte in /src/engine/scoring.ts.
 - Inhalte nie im Code, immer aus /content; jeder Eintrag hat eine stabile ID.
 - Alle UI-Texte über /src/i18n, nie fest im Code.
-- /src/entitlements gibt in Version 1 immer "alles freigeschaltet" zurück. Keine Zahlungs-, Werbe- oder Tracking-SDKs.
+- Werbung (Google AdMob) und Vollversion (expo-iap) laufen nur über /src/werbung, /src/kauf und /src/entitlements (DECISIONS „Werbung und Vollversion zum Start“). Werbung nie während einer Partie. Keine Tracking- oder Analyse-SDKs, Chips nie verkaufen.
 
 ## Design
 - Leitidee "Spieleabend am Küchentisch", Tokens aus /src/ui/tokens.ts (SPEC 16).

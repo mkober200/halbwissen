@@ -115,6 +115,7 @@ import {
   TIPPFLAECHE_MIN,
 } from '@/ui/tokens';
 import { Taste } from '@/ui/Taste';
+import { useNachWerbung } from '@/werbung';
 
 /**
  * Die laufende Partie im Ein-Handy-Modus (SPEC 4.4): zeigt je nach Phase Spielkarte, Runde,
@@ -212,6 +213,8 @@ export default function Partie() {
 function Inhalt({ zustand: z, weiter }: { zustand: PartieZustand; weiter: () => void }) {
   const rundeSenden = (aktion: { typ: string }) => sende({ typ: 'runde', aktion });
   const basis = { spieler: z.spieler, pausiert: z.pausiert, senden: rundeSenden };
+  // Nach der Siegerehrung kommt ohne Vollversion erst die Werbung (DECISIONS.md).
+  const nachWerbung = useNachWerbung();
 
   switch (z.phase) {
     case 'zwischenstand':
@@ -234,8 +237,8 @@ function Inhalt({ zustand: z, weiter }: { zustand: PartieZustand; weiter: () => 
       return (
         <Endstand
           zustand={z}
-          onRevanche={() => void revanche()}
-          onZumStart={() => verlassePartie()}
+          onRevanche={() => nachWerbung(() => void revanche())}
+          onZumStart={() => nachWerbung(() => verlassePartie())}
         />
       );
     case 'spiel': {

@@ -64,7 +64,7 @@ Kennzeichen nach JuSchG anerkannt).
 | Gewalt, Horror, Sex/Nacktheit                            | Nein                                                                                                 |
 | Nutzer können miteinander kommunizieren / Inhalte teilen | Ja: In der Lobby sehen Mitspieler im selben Raum Namen und eingetippte Antworten. Kein offener Chat. |
 | Standort teilen                                          | Nein                                                                                                 |
-| Werbung                                                  | Version 1.0: nein                                                                                    |
+| Werbung                                                  | Ja (AdMob, nach der Partie)                                                                          |
 | Zielgruppe (Google)                                      | Nur 18 und älter. Damit gelten Googles Familienrichtlinien nicht.                                    |
 
 ### Was 18+ in Deutschland, Österreich und der Schweiz bedeutet
@@ -79,59 +79,43 @@ Kennzeichen nach JuSchG anerkannt).
 - **Stufe „Familie“:** seit 22.12.2026 „Leicht“ („Leichtere Fragen für entspannte Runden.“), „für Kinder“ und
   „für Jugendliche“ gestrichen (DECISIONS „Altersstufe „Leicht“ statt „Familie““). Die Store-Fotos
   `apple-2-einrichten`/`google-2-einrichten` zeigen noch den alten Text und müssen vor dem Hochladen neu entstehen.
-- **Werbung (falls später):** Keine Familienrichtlinien, normale Werbung erlaubt. In AdMob die Kategorie
+- **Werbung:** Keine Familienrichtlinien, normale Werbung erlaubt. In AdMob die Kategorie
   „Glücksspiel und Wetten“ sperren (Google verbietet Glücksspielwerbung in Apps mit simuliertem Glücksspiel)
   und die höchste Anzeigen-Einstufung bewusst wählen.
 - **Werbung für die App selbst:** Anzeigen für HALBWISSEN dürfen sich nur an Erwachsene richten.
 
 ## 4. Werbung und In-App-Käufe
 
-**Lars' Wunsch (22.12.):** erst kostenlos, mit In-App-Käufen und Werbung. Kaufen: eine Vollversion oder
-einzelne Pakete. Werbung immer nach einer Partie, nach der Siegerehrung. Start in Deutschland, Österreich und
-der Schweiz.
+**Gebaut am 22.12.2026** (DECISIONS „Werbung und Vollversion zum Start“). Lars: „wenn ich veröffentliche dann
+direkt mit Werbung und Käufen“, „normale Spiele kostenlos aber Werbung und Vollversion 4,99“.
 
-SPEC 22 sah ein Bezahlmodell erst nach Version 1 vor (Grundspiel kostenlos, Vollversion als Einmalkauf, nur der
-Host zahlt, keine Werbung während einer Partie). CLAUDE.md verbietet in Version 1 Zahlungs-, Werbe- und
-Tracking-Pakete. Darum ist noch nichts eingebaut. Lars' Wunsch passt zu SPEC 22 (Werbung erst nach der Partie
-ist „nicht während einer Partie“). Vor dem Bau braucht es seine Freigabe und einen Eintrag in DECISIONS.
+| Punkt                  | Stand                                                                                                                                                                                                                                          |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Kostenlos              | Alle Spiele, Ein Handy und Lobby, alle Stufen.                                                                                                                                                                                                 |
+| Vollversion            | Einmalkauf, Produktkennung `vollversion` in beiden Stores, Preis 4,99 € (legt Lars im Store fest). Nimmt die Werbung weg. Zusatzpakete: offen.                                                                                                 |
+| Werbung                | Vollbild (AdMob-Interstitial) nach der Siegerehrung, wenn man „Revanche“ oder „Zum Start“ tippt. In der Lobby nur bei „Zum Start“, nicht beim Start der Revanche (sonst warten alle). Nie während einer Partie, nie auf dem großen Bildschirm. |
+| Lobby                  | Werbung hängt am eigenen Handy: Wer die Vollversion nicht hat, sieht sie, auch wenn der Host sie hat.                                                                                                                                          |
+| Einwilligung           | Googles Einwilligungsfenster (UMP) beim Start. Einstellungen > Rechtliches > „Werbung: Datenschutz-Auswahl“, wenn Google es verlangt. iPhone: keine Tracking-Abfrage, nur Werbung ohne Profil.                                                 |
+| Käufe wiederherstellen | Einstellungen > Vollversion.                                                                                                                                                                                                                   |
+| Expo Go                | Probe-Werbung und Probe-Kauf (kostet nichts, „Probe-Kauf zurücknehmen“). Echte Werbung und Käufe nur in der eigenen App (EAS Build).                                                                                                           |
+| Technik                | `expo-iap` (Käufe, ohne eigenen Server, Kauf wird auf dem Gerät abgeschlossen), `react-native-google-mobile-ads` (Werbung). Code: `src/kauf/`, `src/werbung/`, `src/entitlements/`.                                                            |
 
-### Vorschlag
+### Was Lars dafür tun muss
 
-| Frage                       | Vorschlag                                                                                                                                                                                                                                                                            | Offen für Lars                                                       |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
-| Was bleibt kostenlos?       | Ein Grundspiel, mit dem ein ganzer Abend Spaß macht: etwa 10 der 26 Spiele mit allen Fragen, Finale, Ein Handy und Lobby, alle drei Altersstufen.                                                                                                                                    | Welche Spiele frei sind.                                             |
-| Was kostet die Vollversion? | Einmalkauf, alle Spiele und alle künftigen Pakete, **ohne Werbung**. Vorschlag 4,99 €.                                                                                                                                                                                               | Preis; ob künftige Pakete enthalten sind.                            |
-| Einzelne Pakete             | Thematisch gebündelt, damit es nicht zu viele werden, z. B. „Bluff-Paket“ (Glaubst du mir?, Erfundene Wahrheit, Exot …), „Geschick-Paket“, „Wissens-Paket“, später Fragenpakete (Weihnachten, Fußball, SPEC 22). Je 1,99 €. Wer alle Pakete hat, braucht die Vollversion nicht mehr. | Zuschnitt und Preis.                                                 |
-| Werbung                     | Ein Vollbild-Werbespot nach der Siegerehrung, bevor man zum Startbildschirm kommt. Nie während einer Partie, nie in der Lobby-Wartezeit. Nicht bei der ersten Partie nach der Installation. Wer irgendetwas gekauft hat, sieht keine Werbung.                                        | Ob Einzelpakete auch werbefrei machen.                               |
-| Käufe in der Lobby          | Wie SPEC 22: Nur der Host braucht den Kauf. Was der Host besitzt, spielen alle im Raum. Werbung nach der Partie hängt an den eigenen Käufen: Wer selbst nichts gekauft hat, sieht sie, auch wenn der Host gekauft hat.                                                               | Bestätigen, oder ob ein Host-Kauf allen im Raum die Werbung erspart. |
-| Ein Handy                   | Das Handy, auf dem gespielt wird, braucht den Kauf.                                                                                                                                                                                                                                  | –                                                                    |
-| Käufe wiederherstellen      | Knopf „Käufe wiederherstellen“ in den Einstellungen (Apple verlangt das). Ohne Konto gilt ein Kauf pro Store-Konto, also auf allen Handys desselben Apple- oder Google-Kontos.                                                                                                       | –                                                                    |
-
-### Was technisch dazukommt
-
-- **Eigenständige App statt Expo Go:** Käufe und Werbung laufen nicht in Expo Go. Ab dann testet Lars mit einer
-  installierten Test-App (EAS Build, Profil `preview`), Expo Go reicht nur noch für Teile.
-- **Käufe:** RevenueCat (kostenlos bis 2.500 USD Monatsumsatz, darüber 1 %, verwaltet Käufe für beide Stores, kein eigener
-  Server) oder `expo-iap` (kostenlos, aber Kaufprüfung selbst lösen). Empfehlung RevenueCat. `/src/entitlements`
-  liefert dann den echten Stand. Produkte werden in App Store Connect und Play Console angelegt.
-- **Werbung:** Google AdMob mit `react-native-google-mobile-ads`. Dazu nach EU-Recht eine Einwilligungs-Abfrage
-  (Googles „UMP“-Dialog mit zertifizierter Einwilligungsverwaltung) und auf dem iPhone die Tracking-Abfrage
-  (App Tracking Transparency). Lehnt jemand ab, gibt es nur nicht personalisierte Werbung. Altersfreigabe 18+
-  (Abschnitt 3) schränkt die Werbung kaum ein; bei einer Freigabe unter 18 müssen Anzeigen für Kinder geeignet
-  sein.
-- **Store-Angaben ändern sich:** „Enthält Werbung“ und „In-App-Käufe“ in beiden Stores, Datensicherheit/App-Datenschutz
-  mit Werbe-ID, Geräte-Kennungen und Datenweitergabe an Google, Datenschutzerklärung (Rechts-Thread).
-- **Konto-Folgen:** Mit Käufen oder Werbung ist Lars „Händler“ nach dem EU-Gesetz über digitale Dienste. Dann
-  stehen Adresse und Telefonnummer öffentlich im Store. Dazu Bankkonto und Steuerangaben in beiden Stores und in
-  AdMob. Apple und Google behalten 15 % (Programme für kleine Entwickler). Ob ein Gewerbe nötig ist, klärt der
-  Rechts-Thread.
-
-### Reihenfolge (Empfehlung)
-
-1. Version 1.0 kostenlos, ohne Käufe und Werbung, so schnell wie möglich in den Test mit 12 Personen. Dann kann
-   Lars sich als „kein Händler“ einordnen (Rechts-Thread prüft das), und die erste Prüfung bei Apple und Google
-   ist einfacher.
-2. Version 1.1 mit Vollversion, Paketen und Werbung, sobald Händlerfragen, Bank und Steuer geklärt sind.
+1. Gewerbe anmelden und beim Finanzamt melden (Rechts-Thread), dann in beiden Stores Händler („trader“) angeben.
+   Adresse, Telefon und E-Mail stehen dann öffentlich im Store.
+2. Bankkonto und Steuerangaben in App Store Connect (Vertrag „Paid Apps“) und Play Console (Zahlungsprofil).
+3. In beiden Stores ein In-App-Produkt anlegen: Typ „nicht verbrauchbar“ (Apple) bzw. „Einmalkauf“ (Google),
+   Kennung `vollversion`, Name „Vollversion“, Preis 4,99 €.
+4. AdMob-Konto (admob.google.com) mit derselben Google-Anmeldung, zwei Apps anlegen (iOS, Android), je eine
+   Werbeeinheit „Interstitial“. In AdMob unter Datenschutz und Mitteilungen eine DSGVO-Einwilligung
+   (Einwilligungsnachricht) für beide Apps veröffentlichen. Unter Sperrsteuerung die Kategorie „Glücksspiel und
+   Wetten“ sperren, Anzeigen-Einstufung höchstens „T“ (in der App schon so eingestellt).
+5. Die vier Kennungen an Claude geben (sie sind nicht geheim): App-IDs (`ca-app-pub-…~…`) kommen in `app.json`
+   statt der Test-IDs von Google, Einheiten-IDs (`ca-app-pub-…/…`) in `app.json` > `extra.werbung`. Solange
+   dort nichts steht, zeigt die App Googles Test-Werbung. **Vor dem Store-Upload prüfen.**
+6. `app-ads.txt`: AdMob verlangt die Datei auf der Webseite des Entwicklers (halbwissen.expo.app/app-ads.txt),
+   Inhalt gibt AdMob vor.
 
 ## 5. Firebase-Lobby für viele Spieler
 

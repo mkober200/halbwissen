@@ -11,13 +11,13 @@ oder Claude nach einem ausdrücklichen Ja.
 
 ## 0. Was Lars zuerst selbst tun muss (kann niemand für ihn)
 
-| Schritt                 | Apple                                                                                                              | Google                                                                                                                |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| Konto anlegen           | developer.apple.com/programs/enroll, als Einzelperson, mit Apple-Account mit Zwei-Faktor-Schutz                    | play.google.com/console/signup, Kontotyp **privat** (Persönlich)                                                      |
-| Identität bestätigen    | Apple prüft Name und Anschrift (Ausweis in der Apple-Developer-App)                                                | Ausweis und Adressnachweis; Telefonnummer und E-Mail bestätigen                                                       |
-| Gebühr                  | 99 USD pro Jahr (in Euro je nach Kurs)                                                                             | 25 USD einmalig                                                                                                       |
-| Händlerstatus (EU, DSA) | App Store Connect > Geschäftliches (Business) > Konformität: „kein Händler“, solange keine Werbung und keine Käufe | Beim Anlegen des Kontos gefragt: „kein Händler“ für 1.0 ohne Einnahmen                                                |
-| Danach                  | Zugang für Claude **nicht** nötig. EAS Build braucht beim ersten Mal Lars' Apple-Anmeldung (Schritt im Terminal)   | Beim ersten Mal lädt Lars die App-Datei (.aab) selbst hoch, danach geht es mit einem Dienstkonto auch über EAS Submit |
+| Schritt                 | Apple                                                                                                            | Google                                                                                                                |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Konto anlegen           | developer.apple.com/programs/enroll, als Einzelperson, mit Apple-Account mit Zwei-Faktor-Schutz                  | play.google.com/console/signup, Kontotyp **privat** (Persönlich)                                                      |
+| Identität bestätigen    | Apple prüft Name und Anschrift (Ausweis in der Apple-Developer-App)                                              | Ausweis und Adressnachweis; Telefonnummer und E-Mail bestätigen                                                       |
+| Gebühr                  | 99 USD pro Jahr (in Euro je nach Kurs)                                                                           | 25 USD einmalig                                                                                                       |
+| Händlerstatus (EU, DSA) | App Store Connect > Geschäftliches (Business) > Konformität: **„Händler“** (Werbung und Vollversion ab 1.0)      | Beim Anlegen des Kontos gefragt: **„Händler“** (Werbung und Vollversion ab 1.0)                                       |
+| Danach                  | Zugang für Claude **nicht** nötig. EAS Build braucht beim ersten Mal Lars' Apple-Anmeldung (Schritt im Terminal) | Beim ersten Mal lädt Lars die App-Datei (.aab) selbst hoch, danach geht es mit einem Dienstkonto auch über EAS Submit |
 
 Vorher klären (siehe `docs/recht/pruefung.md`, Abschnitt „Was Lars noch tun oder entscheiden muss“):
 Datenschutz- und Impressum-Seite im Internet (Store-Pflicht), Löschfristen in Firebase, Firebase Blaze mit
@@ -59,7 +59,7 @@ Ergebnis soll **18+** sein (Lars 22.12.: Chip-Wetten bleiben).
 |                             | Soziale Medien                        | Nein                                                                          |
 |                             | Nachrichten und Chat                  | Nein (kein Chat, nur Spielantworten)                                          |
 |                             | Geteilter Standort                    | Nein                                                                          |
-|                             | Werbung                               | Nein (Version 1.0)                                                            |
+|                             | Werbung                               | **Ja** (Google AdMob, nach der Partie)                                        |
 | Reife Themen                | Obszöne Sprache oder derber Humor     | Selten                                                                        |
 |                             | Horror/Angst                          | Keine                                                                         |
 |                             | Alkohol, Tabak, Drogen (Bezüge)       | Selten                                                                        |
@@ -92,10 +92,23 @@ Tracking.
 | Kontaktinformationen > E-Mail-Adresse | freiwillige Antwortadresse im Kontaktformular                 |
 | Nutzerinhalte > Kundensupport         | Nachricht aus dem Kontaktformular und Meldungen aus der Lobby |
 | Diagnose > Absturzdaten               | Startfehler einer Aktualisierung an Expo                      |
+| Käufe > Kaufverlauf                   | Abfrage, ob die Vollversion gekauft ist (App-Funktionalität)  |
+
+Dazu für die Werbung (Google AdMob, Zweck **Werbung von Drittanbietern**, nicht mit der Identität verknüpft,
+**kein** Tracking, weil die App auf dem iPhone keine Werbe-ID nutzt und nur Werbung ohne Profil zeigt;
+vor dem Ausfüllen mit Googles aktueller Anleitung „AdMob: Apple App Privacy“ abgleichen):
+
+| Datentyp (Apple)                   | Warum                                     |
+| ---------------------------------- | ----------------------------------------- |
+| Kennungen > Geräte-ID              | Kennung für Werbung ohne Werbe-ID (AdMob) |
+| Nutzungsdaten > Produktinteraktion | Aufrufe und Klicks der Werbung            |
+| Nutzungsdaten > Werbedaten         | angezeigte Werbung                        |
+| Diagnose > Andere Diagnosedaten    | Ladezeiten und Fehler der Werbung         |
+| Standort > Ungefährer Standort     | aus der IP-Adresse, für Land und Sprache  |
 
 ### 1.5 Preise und Verfügbarkeit
 
-Preis: Kostenlos. Länder: Deutschland, Österreich, Schweiz (später mehr). iPad: abgeschaltet
+Preis: Kostenlos (mit In-App-Kauf „Vollversion“, 4,99 €, siehe `veroeffentlichung.md` Abschnitt 4). Länder: Deutschland, Österreich, Schweiz (später mehr). iPad: abgeschaltet
 (`supportsTablet: false`, seit 22.12.2026), also keine iPad-Fotos nötig.
 
 ### 1.6 Version 1.0 (linke Spalte „iOS-App“ > 1.0 Zur Einreichung vorbereiten)
@@ -178,7 +191,20 @@ Interne Tester (bis 100, ohne Prüfung) oder externe Tester (Prüfung durch Appl
 | App-Informationen und -Leistung > Absturzprotokolle | erhoben, nicht geteilt, erforderlich, Zweck Analysen (Expo-Empfehlung)                                                                    |
 | Geräte- oder andere Kennungen                       | erhoben, nicht geteilt, erforderlich, Zwecke App-Funktionen und Analysen (Expo-Kennung, Firebase-Kennung)                                 |
 
-„Nicht geteilt“, weil Google (Firebase) und Expo als Dienstleister im Auftrag arbeiten. Einschätzung, gleicht
+Dazu für die Werbung (Google AdMob, eigene Verantwortung von Google, also **geteilt**; vor dem Ausfüllen mit
+Googles aktueller Anleitung „AdMob: Datensicherheit in Google Play“ abgleichen):
+
+| Frage                                           | Antwort                                                                                              |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Geräte- oder andere Kennungen (Werbe-ID)        | erhoben und geteilt, erforderlich ohne Vollversion, Zwecke Werbung oder Marketing, Betrugsprävention |
+| App-Aktivität > App-Interaktionen               | erhoben und geteilt, Zweck Werbung oder Marketing, Analysen                                          |
+| App-Informationen und -Leistung > Diagnosedaten | erhoben und geteilt, Zweck Werbung oder Marketing, Analysen                                          |
+| Standort > Ungefährer Standort                  | erhoben und geteilt (aus der IP-Adresse), Zweck Werbung oder Marketing                               |
+| Finanzinformationen > Kaufverlauf               | erhoben, nicht geteilt, Zweck App-Funktionen (ob die Vollversion gekauft ist)                        |
+
+Im Abschnitt „App-Inhalte“ zusätzlich: „Enthält Anzeigen“ → **Ja**; Werbe-ID-Erklärung → **Ja, für Werbung**.
+
+„Nicht geteilt“ bei den übrigen Daten, weil Google (Firebase) und Expo als Dienstleister im Auftrag arbeiten. Einschätzung, gleicht
 `docs/recht/pruefung.md` Abschnitt 3.
 
 ### 2.4 Store-Eintrag (Wachstum > Store-Präsenz > Haupteintrag)
