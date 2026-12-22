@@ -38,3 +38,31 @@ export type Kauf = { produkt: string; status: 'gekauft' | 'ausstehend' | 'unbeka
 export function hatVollversion(kaeufe: readonly Kauf[]): boolean {
   return kaeufe.some((k) => k.produkt === PRODUKT_VOLLVERSION && k.status === 'gekauft');
 }
+
+/** Zusatzpakete der Vollversion (DECISIONS „Zusatzpakete der Vollversion“). */
+export const ZUSATZPAKETE = [
+  'weihnachten',
+  'sport',
+  'neunziger',
+  'essen',
+  'reisen',
+  'mitternacht',
+] as const;
+export type Zusatzpaket = (typeof ZUSATZPAKETE)[number];
+
+/** So sind Paket-Einträge markiert: Tag `paket:<kennung>`. */
+const PAKET_TAG = 'paket:';
+
+/** Zu welchem Zusatzpaket gehört ein Eintrag? null = Grundspiel. */
+export function paketVon(tags: readonly string[]): string | null {
+  const tag = tags.find((t) => t.startsWith(PAKET_TAG));
+  return tag ? tag.slice(PAKET_TAG.length) : null;
+}
+
+/**
+ * Darf ein Eintrag gezogen werden? Das Grundspiel immer, Zusatzpakete nur mit Vollversion.
+ * In der Lobby gilt die Vollversion des Hosts, weil er die Inhalte zieht.
+ */
+export function eintragFreigeschaltet(tags: readonly string[], stand: Freischaltung): boolean {
+  return paketVon(tags) === null || stand.vollversion;
+}

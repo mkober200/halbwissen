@@ -1,8 +1,11 @@
 import {
+  eintragFreigeschaltet,
   hatVollversion,
   istFreigeschaltet,
   OHNE_KAUF,
   PRODUKT_VOLLVERSION,
+  paketVon,
+  ZUSATZPAKETE,
   zeigtWerbung,
 } from './index';
 
@@ -23,5 +26,23 @@ describe('Freischaltungen (DECISIONS „Werbung und Vollversion zum Start“)', 
     expect(hatVollversion([{ produkt: PRODUKT_VOLLVERSION, status: 'ausstehend' }])).toBe(false);
     expect(hatVollversion([{ produkt: PRODUKT_VOLLVERSION, status: 'unbekannt' }])).toBe(false);
     expect(hatVollversion([{ produkt: 'etwas-anderes', status: 'gekauft' }])).toBe(false);
+  });
+});
+
+describe('Zusatzpakete', () => {
+  it('erkennt das Paket eines Eintrags am Tag', () => {
+    expect(paketVon([])).toBeNull();
+    expect(paketVon(['pikant'])).toBeNull();
+    expect(paketVon(['pikant', 'paket:weihnachten'])).toBe('weihnachten');
+  });
+
+  it('gibt Paket-Einträge nur mit Vollversion frei, das Grundspiel immer', () => {
+    expect(eintragFreigeschaltet([], OHNE_KAUF)).toBe(true);
+    expect(eintragFreigeschaltet(['paket:sport'], OHNE_KAUF)).toBe(false);
+    expect(eintragFreigeschaltet(['paket:sport'], { vollversion: true })).toBe(true);
+  });
+
+  it('kennt sechs Pakete', () => {
+    expect(ZUSATZPAKETE).toHaveLength(6);
   });
 });
