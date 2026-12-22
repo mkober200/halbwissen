@@ -1714,5 +1714,38 @@
     "pause": "Pause",
     "weiter": "Weiter abspielen",
     "nochmal": "Nochmal ansehen"
+  },
+  "melden": {
+    "titel": "Melden",
+    "wasText": "Was möchtest du melden? Die Meldung geht nur an uns, die anderen im Raum erfahren nichts davon.",
+    "inhalt": "Frage oder Inhalt dieser Runde",
+    "spielerZiel": "{{name}}",
+    "grundText": "Was stimmt nicht mit „{{ziel}}“?",
+    "grund": {
+      "falsch": "Falsch",
+      "veraltet": "Veraltet",
+      "unpassend": "Unpassend oder anstößig",
+      "tippfehler": "Tippfehler",
+      "beleidigend": "Beleidigt oder belästigt andere",
+      "name": "Unpassender Name",
+      "antwort": "Unpassende Antworten",
+      "anderes": "Etwas anderes"
+    },
+    "zusammenfassung": "Du meldest „{{ziel}}“: {{grund}}.",
+    "kommentar": "Was genau? (freiwillig)",
+    "kommentarBeispiel": "Zum Beispiel die Frage oder was geschrieben wurde",
+    "datenschutz": "Wir bekommen Raum-Code, Spiel, Runde, Grund, deinen Kommentar und bei Mitspielern den Namen. Mehr dazu unter Datenschutz.",
+    "senden": "Meldung senden",
+    "sendet": "Wird gesendet …",
+    "danke": "Danke für deine Meldung",
+    "dankeText": "Wir sehen sie uns an und ändern oder entfernen Inhalte, die nicht in Ordnung sind.",
+    "entfernenHinweis": "Stört jemand die Runde? Der Host kann Mitspieler über das Menü entfernen. Sie können dem Raum dann nicht wieder beitreten.",
+    "fehler": {
+      "text-leer": "Da ist etwas schiefgegangen. Versuch es bitte noch einmal.",
+      "adresse-ungueltig": "Da ist etwas schiefgegangen. Versuch es bitte noch einmal.",
+      "zu-schnell": "Du hast gerade schon etwas gesendet. Warte bitte eine Minute.",
+      "offline": "Keine Verbindung. Prüf dein Internet und versuch es noch einmal.",
+      "nicht-verfuegbar": "Melden ist gerade nicht möglich. Schreib uns bitte über Einstellungen > Rechtliches > Kontakt."
+    }
   }
 }

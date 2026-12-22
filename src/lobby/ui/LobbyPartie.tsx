@@ -26,6 +26,8 @@ import { TempoKontext } from '@/ui/tempo';
 import { MitPosten } from '@/partie/ui/PostenKontext';
 import { JokerZiehen } from '@/partie/ui/JokerZiehen';
 import { MusikKnopf } from '@/partie/ui/MusikKnopf';
+import { LobbyMenue } from './LobbyMenue';
+import { MeldenKarte } from './Melden';
 import { SpielkartenAnsicht } from '@/partie/ui/SpielkartenAnsicht';
 import { WeiterKontext } from '@/partie/ui/WeiterKontext';
 import { Zwischenstand } from '@/partie/ui/Zwischenstand';
@@ -153,6 +155,15 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
     (partie.phase === 'spiel' && partie.rundeIndex >= partie.plan.length - 1);
   const abwesend = (partie.abwesend ?? []).filter((s) => s.id !== ich);
   const abwesendSchluessel = abwesend.map((s) => s.id).join(',');
+  // Melden (DECISIONS.md „Melden in der Lobby“): den Inhalt der laufenden Runde oder jemanden im Raum.
+  const melden = {
+    raum: raum.code,
+    spiel: partie.phase === 'spiel' || partie.phase === 'spielkarte' ? (plan?.id ?? null) : null,
+    runde: partie.phase === 'spiel' || partie.phase === 'spielkarte' ? partie.rundeIndex + 1 : null,
+    mitspieler: raum.mitglieder
+      .filter((m) => m.id !== ich)
+      .map((m) => ({ id: m.id, name: m.name })),
+  };
   const Hilfe = symbol.hilfe;
   const Menue = symbol.menue;
   const Verlassen = symbol.verlassen;
@@ -388,22 +399,16 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
             senden={hostSenden}
             onSpielerHinzufuegen={() => setNeue(true)}
             onSchliessen={() => setMenue(false)}
+            meldenKarte={(zurueck, schliessen) => (
+              <MeldenKarte {...melden} onZurueck={zurueck} onFertig={schliessen} />
+            )}
           />
         ) : (
-          <Dialog
+          <LobbyMenue
             sichtbar={menue && (zuschauer || partie.phase !== 'endstand')}
-            titel={t('lobby.verlassenFrage')}
-            text={t('lobby.verlassenText')}
-            haupt={{
-              titel: t('lobby.verlassen'),
-              onPress: () => {
-                setMenue(false);
-                onVerlassen();
-              },
-            }}
-            zweit={{ titel: t('lobby.bleiben'), onPress: () => setMenue(false) }}
             onSchliessen={() => setMenue(false)}
-            testID="lobby-verlassen-dialog"
+            onVerlassen={onVerlassen}
+            melden={melden}
           />
         )}
         <Dialog

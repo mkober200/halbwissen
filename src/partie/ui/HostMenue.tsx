@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal, ScrollView, StyleSheet, View } from 'react-native';
 
@@ -25,6 +25,11 @@ type Props = {
    * (Lobby); „Siegerehrung jetzt“ gibt es immer (DECISIONS.md „Partie beenden führt zum Start“).
    */
   onVerlassen?: () => void;
+  /**
+   * Lobby: „Melden“ (DECISIONS.md „Melden in der Lobby“). Liefert die Karte, die statt des Menüs
+   * im selben Fenster steht; ohne Angabe gibt es den Knopf nicht (Ein Handy).
+   */
+  meldenKarte?: (zurueck: () => void, schliessen: () => void) => ReactNode;
 };
 
 type Rueckfrage =
@@ -50,13 +55,16 @@ export function HostMenue({
   onSpielerHinzufuegen,
   onSchliessen,
   onVerlassen,
+  meldenKarte,
 }: Props) {
   const { t } = useTranslation();
   const { modus } = useTheme();
   const [entfernen, setEntfernen] = useState(false);
   const [rueckfrage, setRueckfrage] = useState<Rueckfrage>(null);
+  const [melden, setMelden] = useState(false);
   const schliessen = () => {
     setEntfernen(false);
+    setMelden(false);
     onSchliessen();
   };
   const hinzufuegenMoeglich =
@@ -69,11 +77,15 @@ export function HostMenue({
       transparent
       visible={sichtbar}
       animationType="fade"
-      onRequestClose={() => (rueckfrage ? setRueckfrage(null) : schliessen())}
+      onRequestClose={() =>
+        rueckfrage ? setRueckfrage(null) : melden ? setMelden(false) : schliessen()
+      }
       statusBarTranslucent
     >
       <View style={styles.abdunkeln} testID="host-menue">
-        {rueckfrage ? (
+        {melden && meldenKarte ? (
+          meldenKarte(() => setMelden(false), schliessen)
+        ) : rueckfrage ? (
           <DialogKarte
             titel={
               rueckfrage.art === 'entfernen'
@@ -174,6 +186,15 @@ export function HostMenue({
                       onPress={() => setEntfernen(true)}
                       testID="menue-entfernen"
                     />
+                    {meldenKarte ? (
+                      <Knopf
+                        art="zweit"
+                        symbol={symbol.melden}
+                        titel={t('melden.titel')}
+                        onPress={() => setMelden(true)}
+                        testID="menue-melden"
+                      />
+                    ) : null}
                     <Knopf
                       art="zweit"
                       symbol={symbol.ehrungen}

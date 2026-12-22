@@ -102,7 +102,7 @@ describe('Partie auf dem eigenen Handy', () => {
     });
   }, 60_000);
 
-  it('lässt Zuschauer in jeder Phase nach einer Nachfrage gehen', async () => {
+  it('lässt Zuschauer in jeder Phase über das Menü nach einer Nachfrage gehen', async () => {
     const sichten = await sammleSichten('zuschauer', 5);
     const endstand = sichten.find((s) => s.partie?.phase === 'endstand');
     const spiel = sichten.find((s) => s.partie?.phase === 'spiel');
@@ -111,6 +111,9 @@ describe('Partie auf dem eigenen Handy', () => {
       const verlassen = jest.fn();
       const { unmount } = await render(<LobbyPartie sicht={sicht} onVerlassen={verlassen} />);
       await fireEvent.press(screen.getByTestId('lobby-zuschauer-verlassen'));
+      // Das Menü bietet auch „Melden“ (DECISIONS.md „Melden in der Lobby“).
+      expect(screen.getByTestId('lobby-menue-melden')).toBeOnTheScreen();
+      await fireEvent.press(screen.getByTestId('lobby-menue-verlassen'));
       expect(screen.getByText('Raum verlassen?')).toBeOnTheScreen();
       expect(verlassen).not.toHaveBeenCalled();
       await fireEvent.press(screen.getByText('Raum verlassen'));

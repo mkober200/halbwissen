@@ -117,6 +117,7 @@ const { UserPlusIcon } = require('phosphor-react-native/src/icons/UserPlus') as 
 };
 const { PauseIcon } = require('phosphor-react-native/src/icons/Pause') as { PauseIcon: Icon };
 const { FlagIcon } = require('phosphor-react-native/src/icons/Flag') as { FlagIcon: Icon };
+const { WarningIcon } = require('phosphor-react-native/src/icons/Warning') as { WarningIcon: Icon };
 const { ArrowCounterClockwiseIcon } =
   require('phosphor-react-native/src/icons/ArrowCounterClockwise') as {
     ArrowCounterClockwiseIcon: Icon;
@@ -295,6 +296,7 @@ export const symbol = {
   hinzufuegen: UserPlusIcon,
   pause: PauseIcon,
   beenden: FlagIcon,
+  melden: WarningIcon,
   verlassen: SignOutIcon,
   revanche: ArrowCounterClockwiseIcon,
   zumStart: HouseIcon,

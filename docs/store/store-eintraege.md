@@ -83,15 +83,15 @@ Werbung) noch nicht; den Fragebogen deshalb **von Hand** ausfüllen.
 Gerätekennung zusätzlich **Analysen**, so empfiehlt es Expo), **nicht** mit der Identität verknüpft, **kein**
 Tracking.
 
-| Datentyp (Apple)                      | Warum                                                       |
-| ------------------------------------- | ----------------------------------------------------------- |
-| Kennungen > Geräte-ID                 | Expo-Installationskennung (Aktualisierungen)                |
-| Kennungen > Nutzer-ID                 | Firebase-Nutzerkennung der anonymen Lobby-Anmeldung         |
-| Kontaktinformationen > Name           | Spielername in der Lobby (frei wählbar, auch ein Spitzname) |
-| Nutzerinhalte > Andere Nutzerinhalte  | eingetippte Antworten in der Lobby                          |
-| Kontaktinformationen > E-Mail-Adresse | freiwillige Antwortadresse im Kontaktformular               |
-| Nutzerinhalte > Kundensupport         | Nachricht aus dem Kontaktformular                           |
-| Diagnose > Absturzdaten               | Startfehler einer Aktualisierung an Expo                    |
+| Datentyp (Apple)                      | Warum                                                         |
+| ------------------------------------- | ------------------------------------------------------------- |
+| Kennungen > Geräte-ID                 | Expo-Installationskennung (Aktualisierungen)                  |
+| Kennungen > Nutzer-ID                 | Firebase-Nutzerkennung der anonymen Lobby-Anmeldung           |
+| Kontaktinformationen > Name           | Spielername in der Lobby (frei wählbar, auch ein Spitzname)   |
+| Nutzerinhalte > Andere Nutzerinhalte  | eingetippte Antworten in der Lobby                            |
+| Kontaktinformationen > E-Mail-Adresse | freiwillige Antwortadresse im Kontaktformular                 |
+| Nutzerinhalte > Kundensupport         | Nachricht aus dem Kontaktformular und Meldungen aus der Lobby |
+| Diagnose > Absturzdaten               | Startfehler einer Aktualisierung an Expo                      |
 
 ### 1.5 Preise und Verfügbarkeit
 
@@ -166,17 +166,17 @@ Interne Tester (bis 100, ohne Prüfung) oder externe Tester (Prüfung durch Appl
 
 ### 2.3 Datensicherheit (Richtlinien und Programme > App-Inhalte > Datensicherheit)
 
-| Frage                                               | Antwort                                                                                                   |
-| --------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Erhebt oder teilt die App Nutzerdaten?              | Ja                                                                                                        |
-| Alle Daten bei der Übertragung verschlüsselt?       | Ja (HTTPS)                                                                                                |
-| Können Nutzer die Löschung beantragen?              | Ja, per E-Mail oder Kontaktformular (Datenschutzerklärung)                                                |
-| Persönliche Daten > E-Mail-Adresse                  | erhoben, nicht geteilt, optional (Antwortadresse im Kontaktformular), Zweck Kommunikation mit Entwickler  |
-| Nachrichten > Andere In-App-Nachrichten (Kontakt)   | erhoben, nicht geteilt, optional (Kontaktformular), Zweck Kommunikation mit Entwickler                    |
-| Persönliche Daten > Name                            | erhoben, nicht geteilt, optional (nur Lobby), Zweck App-Funktionen                                        |
-| Nachrichten > Andere In-App-Nachrichten             | erhoben, nicht geteilt, optional (Antworten in der Lobby), App-Funktionen                                 |
-| App-Informationen und -Leistung > Absturzprotokolle | erhoben, nicht geteilt, erforderlich, Zweck Analysen (Expo-Empfehlung)                                    |
-| Geräte- oder andere Kennungen                       | erhoben, nicht geteilt, erforderlich, Zwecke App-Funktionen und Analysen (Expo-Kennung, Firebase-Kennung) |
+| Frage                                               | Antwort                                                                                                                                   |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Erhebt oder teilt die App Nutzerdaten?              | Ja                                                                                                                                        |
+| Alle Daten bei der Übertragung verschlüsselt?       | Ja (HTTPS)                                                                                                                                |
+| Können Nutzer die Löschung beantragen?              | Ja, per E-Mail oder Kontaktformular (Datenschutzerklärung)                                                                                |
+| Persönliche Daten > E-Mail-Adresse                  | erhoben, nicht geteilt, optional (Antwortadresse im Kontaktformular), Zweck Kommunikation mit Entwickler                                  |
+| Nachrichten > Andere In-App-Nachrichten (Kontakt)   | erhoben, nicht geteilt, optional (Kontaktformular, Melden in der Lobby), Zweck Kommunikation mit Entwickler, Betrugsprävention/Sicherheit |
+| Persönliche Daten > Name                            | erhoben, nicht geteilt, optional (nur Lobby), Zweck App-Funktionen                                                                        |
+| Nachrichten > Andere In-App-Nachrichten             | erhoben, nicht geteilt, optional (Antworten in der Lobby), App-Funktionen                                                                 |
+| App-Informationen und -Leistung > Absturzprotokolle | erhoben, nicht geteilt, erforderlich, Zweck Analysen (Expo-Empfehlung)                                                                    |
+| Geräte- oder andere Kennungen                       | erhoben, nicht geteilt, erforderlich, Zwecke App-Funktionen und Analysen (Expo-Kennung, Firebase-Kennung)                                 |
 
 „Nicht geteilt“, weil Google (Firebase) und Expo als Dienstleister im Auftrag arbeiten. Einschätzung, gleicht
 `docs/recht/pruefung.md` Abschnitt 3.

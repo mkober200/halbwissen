@@ -17,7 +17,7 @@
         "titel": "Kurz gesagt",
         "absaetze": [
           "HALBWISSEN braucht kein Konto, keine E-Mail-Adresse und keine Telefonnummer. Es gibt keine Werbung, kein Tracking und keine Analyse-Dienste. Die App enthält keine künstliche Intelligenz und gibt keine Daten an KI-Dienste weiter.",
-          "Im Spiel an einem Handy bleibt alles auf deinem Gerät. Daten verlassen dein Gerät nur, wenn du eine Lobby öffnest oder einer beitrittst, wenn du uns über das Kontaktformular schreibst und wenn die App nach Aktualisierungen sucht."
+          "Im Spiel an einem Handy bleibt alles auf deinem Gerät. Daten verlassen dein Gerät nur, wenn du eine Lobby öffnest oder einer beitrittst, wenn du uns über das Kontaktformular schreibst oder in der Lobby etwas meldest und wenn die App nach Aktualisierungen sucht."
         ]
       },
       {
@@ -49,6 +49,7 @@
         "titel": "Kontaktformular",
         "absaetze": [
           "Wenn du uns über das Kontaktformular (Einstellungen > Rechtliches > Kontakt) schreibst, speichern wir deine Nachricht, die Uhrzeit, Plattform und App-Version (zum Beispiel „ios 1.0.0“) und, falls du sie angibst, deine E-Mail-Adresse für die Antwort. Die Nachricht liegt in der Firebase Realtime Database (Rechenzentrum in Belgien); dafür meldet die App dein Gerät anonym an wie bei der Lobby (siehe oben). Nur wir können die Nachricht lesen, andere Nutzer nicht.",
+          "Meldungen aus der Lobby (Menü > Melden) gehen denselben Weg. Sie enthalten den Raum-Code, das Spiel und die Runde, den Grund, deinen freiwilligen Kommentar und, wenn du einen Mitspieler meldest, dessen Namen im Raum. Die anderen im Raum erfahren nichts von deiner Meldung. Wir nutzen Meldungen nur, um fehlerhafte oder unpassende Inhalte zu prüfen und zu ändern und um gegen Missbrauch vorzugehen (Art. 6 Abs. 1 lit. f DSGVO).",
           "Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn es um deine Nutzung der App geht, sonst Art. 6 Abs. 1 lit. f DSGVO: Unser berechtigtes Interesse ist, deine Anfrage zu beantworten.",
           "Wir löschen die Nachricht, sobald deine Anfrage erledigt ist, außer wir müssen sie aus gesetzlichen Gründen länger aufbewahren. Den Zeitpunkt deiner letzten Nachricht (er verhindert Massen-Nachrichten) löscht der Aufräum-Auftrag nach einem Tag, sobald keine Nachricht von dir mehr offen ist. Schreib nichts Vertrauliches hinein, was wir für die Antwort nicht brauchen."
         ]
@@ -176,7 +177,7 @@
         "titel": "Fair bleiben in der Lobby",
         "absaetze": [
           "Namen und eingetippte Antworten sehen alle im Raum. Bitte keine Beleidigungen, keine Inhalte, die andere herabsetzen, und keine persönlichen Daten anderer. Der Host kann Spieler aus dem Raum entfernen; sie kommen dann nicht mehr hinein. Im Ein-Handy-Modus und in der Lobby kann der Wortfilter unter Hausregeln eingeschaltet werden.",
-          "Unangemessene Inhalte oder Fehler in Fragen kannst du an info-halbwissen@web.de melden. Wir sehen uns Meldungen zeitnah an."
+          "Unangemessene Inhalte, Fehler in Fragen oder Mitspieler, die andere beleidigen, kannst du in der Lobby über das Menü (Melden) oder an info-halbwissen@web.de melden. Wir sehen uns Meldungen zeitnah an."
         ]
       },
       {
