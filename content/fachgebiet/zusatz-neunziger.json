@@ -1,0 +1,162 @@
+[
+  {
+    "id": "fg-900201",
+    "spiel": "fachgebiet",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "quelle": "Bandai; Mattel; Encyclopaedia Britannica",
+    "thema": "Spielzeug der 90er",
+    "fragen": [
+      {
+        "frage": "Aus welchem Land kam das Tamagotchi?",
+        "optionen": ["Japan", "USA", "Südkorea", "China"],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie hießen die runden Pappscheiben, die Mitte der 90er auf Schulhöfen gesammelt und mit einem schweren Stein umgeschlagen wurden?",
+        "optionen": ["Gogos", "Pogs", "Diddl-Blätter", "Panini-Bilder"],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißt die Spielzeugreihe mit winzigen Figuren, die in aufklappbaren Dosen wohnen?",
+        "optionen": ["Sylvanian Families", "Littlest Pet Shop", "Polly Pocket", "My Little Pony"],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-900202",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "quelle": "ITU; ICQ; Tegic Communications",
+    "thema": "Handys und frühes Internet",
+    "fragen": [
+      {
+        "frage": "Wofür steht die Abkürzung SMS?",
+        "optionen": [
+          "Short Mail System",
+          "Simple Message Signal",
+          "Small Mobile Service",
+          "Short Message Service"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher Chatdienst meldete neue Nachrichten mit einem „Uh-oh“?",
+        "optionen": ["ICQ", "MSN Messenger", "Skype", "AOL Instant Messenger"],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie hieß die Worterkennung, mit der alte Handys aus wenigen Tastendrücken ganze Wörter machten?",
+        "optionen": ["Swype", "T9", "Autotext", "Wortblitz"],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-900203",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "quelle": "ZDF; Peter Maffay; BBC",
+    "thema": "Kinderfernsehen der 90er",
+    "fragen": [
+      {
+        "frage": "Wie heißt der kleine grüne Drache aus Peter Maffays Musikmärchen und der Zeichentrickserie?",
+        "optionen": ["Grisu", "Fuchur", "Tabaluga", "Nepomuk"],
+        "richtig": 2
+      },
+      {
+        "frage": "Wer wohnte in der Sendung „Löwenzahn“ jahrzehntelang in einem blauen Bauwagen?",
+        "optionen": ["Armin Maiwald", "Fritz Fuchs", "Ralph Caspers", "Peter Lustig"],
+        "richtig": 3
+      },
+      {
+        "frage": "Welche Farbe hat der Teletubby Po?",
+        "optionen": ["Rot", "Gelb", "Grün", "Lila"],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-900204",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "quelle": "RTL; RTL II; Official Charts Company",
+    "thema": "Pop der 2000er",
+    "fragen": [
+      {
+        "frage": "Aus welcher Castingshow ging die Girlgroup No Angels hervor?",
+        "optionen": [
+          "Deutschland sucht den Superstar",
+          "Popstars",
+          "Star Search",
+          "The Voice of Germany"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wer gewann 2003 die erste Staffel von „Deutschland sucht den Superstar“?",
+        "optionen": ["Daniel Küblböck", "Juliette Schoppmann", "Alexander Klaws", "Mark Medlock"],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche Sängerin hatte 2001 mit „Can’t Get You Out of My Head“ einen Welthit?",
+        "optionen": ["Britney Spears", "Nelly Furtado", "Shakira", "Kylie Minogue"],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-900205",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "quelle": "FIFA; Gesellschaft für deutsche Sprache",
+    "thema": "Deutschland in den Nullerjahren",
+    "fragen": [
+      {
+        "frage": "Welches Motto hatte die Fußball-WM 2006 in Deutschland?",
+        "optionen": [
+          "„Die Welt zu Gast bei Freunden“",
+          "„Zusammen ein Sommermärchen“",
+          "„Ein Ball, ein Land, ein Traum“",
+          "„Willkommen im Herzen Europas“"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie hieß der Löwe, der Maskottchen der WM 2006 war?",
+        "optionen": ["Footix", "Goleo", "Zakumi", "Striker"],
+        "richtig": 1
+      },
+      {
+        "frage": "Welches Wort wählte die Gesellschaft für deutsche Sprache zum Wort des Jahres 2002?",
+        "optionen": ["Ich-AG", "Klimakatastrophe", "Teuro", "Handygeneration"],
+        "richtig": 2
+      }
+    ]
+  }
+]

@@ -1,0 +1,222 @@
+[
+  {
+    "id": "wvu-900101",
+    "spiel": "werVonUns",
+    "kategorie": "Sport",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten beim Public Viewing die Nationalhymne als Einzige komplett mitsingen?"
+  },
+  {
+    "id": "wvu-900102",
+    "spiel": "werVonUns",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten nach einer Niederlage der Lieblingsmannschaft drei Tage lang keine Sportnachrichten lesen?"
+  },
+  {
+    "id": "wvu-900103",
+    "spiel": "werVonUns",
+    "kategorie": "Sport",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten das Büro-Tippspiel gewinnen, ohne ein einziges Spiel gesehen zu haben?"
+  },
+  {
+    "id": "wvu-900104",
+    "spiel": "werVonUns",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten am Kickertisch heimlich die Stangen kurbeln und es „Technik“ nennen?"
+  },
+  {
+    "id": "wvu-900105",
+    "spiel": "werVonUns",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten dem Schiedsrichter in der Kreisliga die Abseitsregel erklären, ohne sie selbst zu kennen?"
+  },
+  {
+    "id": "wvu-900106",
+    "spiel": "werVonUns",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Wer von uns würde sich am ehesten mitten in der Nacht den Wecker stellen, um ein Formel-1-Rennen live zu sehen?"
+  },
+  {
+    "id": "wvu-900107",
+    "spiel": "werVonUns",
+    "kategorie": "Sport",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten im Skiurlaub mehr Zeit in der Hütte verbringen als auf der Piste?"
+  },
+  {
+    "id": "wvu-900108",
+    "spiel": "werVonUns",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten bei Olympia um drei Uhr nachts beim Curling mitfiebern?"
+  },
+  {
+    "id": "wvu-900109",
+    "spiel": "werVonUns",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Wer von uns würde sich am ehesten ein Trikot mit dem eigenen Namen und der Nummer 10 bedrucken lassen?"
+  },
+  {
+    "id": "wvu-900110",
+    "spiel": "werVonUns",
+    "kategorie": "Sport",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten beim Bowling nach jedem Wurf einen eigenen Jubeltanz aufführen?"
+  },
+  {
+    "id": "wvu-900111",
+    "spiel": "werVonUns",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten das Kochen am Herd kommentieren wie ein Sportreporter beim Endspiel?"
+  },
+  {
+    "id": "wvu-900112",
+    "spiel": "werVonUns",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten beim Turnier der Kinder am Spielfeldrand ehrgeiziger sein als die Kinder selbst?"
+  },
+  {
+    "id": "wvu-900113",
+    "spiel": "werVonUns",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten eine Fußballwette verlieren und dann wirklich im Trikot des Rivalen zur Arbeit gehen?"
+  },
+  {
+    "id": "wvu-900114",
+    "spiel": "werVonUns",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten nach einer WM am Esstisch mit Salzstreuern die Viererkette erklären?"
+  },
+  {
+    "id": "wvu-900115",
+    "spiel": "werVonUns",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten für eine Runde um den See mit kompletter Profi-Wanderausrüstung auftauchen?"
+  },
+  {
+    "id": "wvu-900116",
+    "spiel": "werVonUns",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten aus reiner Neugier mit einer Sportart wie Unterwasserrugby anfangen?"
+  },
+  {
+    "id": "wvu-900117",
+    "spiel": "werVonUns",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Wer von uns würde beim Tennis am ehesten nach jedem verlorenen Punkt den Schläger prüfen, als wäre er schuld?"
+  },
+  {
+    "id": "wvu-900118",
+    "spiel": "werVonUns",
+    "kategorie": "Sport",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten beim Elfmeterschießen im Fernsehen nicht mehr hinschauen können und den Raum verlassen?"
+  },
+  {
+    "id": "wvu-900119",
+    "spiel": "werVonUns",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten beim Sommerfest das Tauziehen so ernst nehmen, dass vorher eine Taktikbesprechung nötig ist?"
+  },
+  {
+    "id": "wvu-900120",
+    "spiel": "werVonUns",
+    "kategorie": "Sport",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten bei der Siegerehrung im Fernsehen mehr weinen als die Sieger?"
+  }
+]

@@ -33,7 +33,7 @@ describe('Zusatzpakete', () => {
   it('erkennt das Paket eines Eintrags am Tag', () => {
     expect(paketVon([])).toBeNull();
     expect(paketVon(['pikant'])).toBeNull();
-    expect(paketVon(['pikant', 'paket:weihnachten'])).toBe('weihnachten');
+    expect(paketVon(['pikant', 'paket:sport'])).toBe('sport');
   });
 
   it('gibt Paket-Einträge nur mit Vollversion frei, das Grundspiel immer', () => {
@@ -42,7 +42,7 @@ describe('Zusatzpakete', () => {
     expect(eintragFreigeschaltet(['paket:sport'], { vollversion: true })).toBe(true);
   });
 
-  it('kennt sechs Pakete', () => {
-    expect(ZUSATZPAKETE).toHaveLength(6);
+  it('kennt fünf Pakete', () => {
+    expect(ZUSATZPAKETE).toHaveLength(5);
   });
 });

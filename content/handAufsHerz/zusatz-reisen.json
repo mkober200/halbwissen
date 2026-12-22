@@ -1,0 +1,211 @@
+[
+  {
+    "id": "hah-900401",
+    "spiel": "handAufsHerz",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Hast du im Urlaub schon mal dein eigenes Hotel nicht wiedergefunden?"
+  },
+  {
+    "id": "hah-900402",
+    "spiel": "handAufsHerz",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Hast du schon mal mit einem Handtuch eine Liege reserviert?"
+  },
+  {
+    "id": "hah-900403",
+    "spiel": "handAufsHerz",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Musstest du dich schon mal auf deinen Koffer setzen, damit er zugeht?"
+  },
+  {
+    "id": "hah-900404",
+    "spiel": "handAufsHerz",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Hast du am Flughafen schon mal am falschen Gate gewartet?"
+  },
+  {
+    "id": "hah-900405",
+    "spiel": "handAufsHerz",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Hast du im Urlaub schon mal so getan, als würdest du die Landessprache verstehen?"
+  },
+  {
+    "id": "hah-900406",
+    "spiel": "handAufsHerz",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Bist du schon mal mit einem Nachtzug gefahren?"
+  },
+  {
+    "id": "hah-900407",
+    "spiel": "handAufsHerz",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Hast du dir schon mal am ersten Urlaubstag so einen Sonnenbrand geholt, dass der Rest der Woche gelaufen war?"
+  },
+  {
+    "id": "hah-900408",
+    "spiel": "handAufsHerz",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Hast du im Flugzeug schon mal bei einem Film geweint?"
+  },
+  {
+    "id": "hah-900409",
+    "spiel": "handAufsHerz",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Hast du schon mal ein Getränk aus dem Urlaub mitgebracht, das zu Hause plötzlich furchtbar geschmeckt hat?"
+  },
+  {
+    "id": "hah-900411",
+    "spiel": "handAufsHerz",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Hast du eine Urlaubsbekanntschaft später wirklich wiedergetroffen?"
+  },
+  {
+    "id": "hah-900412",
+    "spiel": "handAufsHerz",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Hast du schon mal im Auto auf einem Rastplatz übernachtet?"
+  },
+  {
+    "id": "hah-900413",
+    "spiel": "handAufsHerz",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Hast du schon mal einen Urlaub abgebrochen und bist früher nach Hause gefahren?"
+  },
+  {
+    "id": "hah-900414",
+    "spiel": "handAufsHerz",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Warst du schon mal von einer berühmten Sehenswürdigkeit enttäuscht, weil sie viel kleiner war als gedacht?"
+  },
+  {
+    "id": "hah-900415",
+    "spiel": "handAufsHerz",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Hast du schon mal in einem Land Urlaub gemacht, dessen Hauptstadt du vorher nicht kanntest?"
+  },
+  {
+    "id": "hah-900416",
+    "spiel": "handAufsHerz",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Hast du schon mal eine Reise ganz allein gemacht?"
+  },
+  {
+    "id": "hah-900417",
+    "spiel": "handAufsHerz",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Hast du im Flugzeug schon mal die Lehne nach hinten gestellt, obwohl hinter dir jemand gegessen hat?"
+  },
+  {
+    "id": "hah-900418",
+    "spiel": "handAufsHerz",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Hast du im Urlaub schon mal einen ganzen Regentag im Hotelzimmer verbracht?"
+  },
+  {
+    "id": "hah-900419",
+    "spiel": "handAufsHerz",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Hast du dich am Ende eines Urlaubs schon mal mehr auf dein eigenes Bett gefreut als auf alles andere?"
+  },
+  {
+    "id": "hah-900420",
+    "spiel": "handAufsHerz",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Bist du auf der Autobahn schon mal in die falsche Richtung abgebogen und musstest ewig bis zur nächsten Ausfahrt fahren?"
+  }
+]

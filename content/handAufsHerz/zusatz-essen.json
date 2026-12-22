@@ -1,0 +1,222 @@
+[
+  {
+    "id": "hah-900301",
+    "spiel": "handAufsHerz",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Hast du schon mal eine Zutat aus dem Rezept einfach weggelassen, weil du keine Lust hattest, sie zu kaufen?"
+  },
+  {
+    "id": "hah-900302",
+    "spiel": "handAufsHerz",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Isst du Pizza mit Messer und Gabel?"
+  },
+  {
+    "id": "hah-900303",
+    "spiel": "handAufsHerz",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Hast du schon mal eine Nudel an die Wand geworfen, um zu prüfen, ob sie fertig ist?"
+  },
+  {
+    "id": "hah-900304",
+    "spiel": "handAufsHerz",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Hast du schon mal in einer WG oder im Büro etwas aus dem Kühlschrank gegessen, das nicht dir gehörte?"
+  },
+  {
+    "id": "hah-900305",
+    "spiel": "handAufsHerz",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Würdest du Heuschrecken oder andere Insekten probieren, wenn sie gut zubereitet sind?"
+  },
+  {
+    "id": "hah-900306",
+    "spiel": "handAufsHerz",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Hast du schon mal etwas im Supermarkt nur wegen der schönen Verpackung gekauft?"
+  },
+  {
+    "id": "hah-900307",
+    "spiel": "handAufsHerz",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Hast du schon mal Müsli mit Wasser gegessen, weil keine Milch mehr da war?"
+  },
+  {
+    "id": "hah-900308",
+    "spiel": "handAufsHerz",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Trinkst du deinen Kaffee am liebsten schwarz?"
+  },
+  {
+    "id": "hah-900309",
+    "spiel": "handAufsHerz",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Würdest du im Restaurant ein Überraschungsmenü essen, ohne vorher zu wissen, was kommt?"
+  },
+  {
+    "id": "hah-900310",
+    "spiel": "handAufsHerz",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Hast du schon mal Essen liefern lassen, obwohl der Kühlschrank voll war?"
+  },
+  {
+    "id": "hah-900311",
+    "spiel": "handAufsHerz",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Hast du schon mal Joghurt gegessen, dessen Mindesthaltbarkeitsdatum längst vorbei war?"
+  },
+  {
+    "id": "hah-900312",
+    "spiel": "handAufsHerz",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Hast du schon mal einen Kochkurs gemacht?"
+  },
+  {
+    "id": "hah-900313",
+    "spiel": "handAufsHerz",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Hast du schon mal Schokolade versteckt, damit niemand anderes sie findet?"
+  },
+  {
+    "id": "hah-900314",
+    "spiel": "handAufsHerz",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Würdest du für das beste Eis der Stadt eine halbe Stunde anstehen?"
+  },
+  {
+    "id": "hah-900315",
+    "spiel": "handAufsHerz",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Hast du schon mal ein Gericht nachgekocht, nur weil du es in einem kurzen Video gesehen hast?"
+  },
+  {
+    "id": "hah-900316",
+    "spiel": "handAufsHerz",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Hast du schon mal so lange dein Essen fotografiert, bis es kalt war?"
+  },
+  {
+    "id": "hah-900317",
+    "spiel": "handAufsHerz",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Hast du schon mal etwas von der Speisekarte bestellt, ohne zu wissen, was das Wort bedeutet?"
+  },
+  {
+    "id": "hah-900318",
+    "spiel": "handAufsHerz",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Hast du im Urlaub schon mal bei einer Fast-Food-Kette gegessen, obwohl es überall Landesküche gab?"
+  },
+  {
+    "id": "hah-900319",
+    "spiel": "handAufsHerz",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Kannst du ohne Rezept eine Soße kochen, die allen schmeckt?"
+  },
+  {
+    "id": "hah-900320",
+    "spiel": "handAufsHerz",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Hast du schon mal den Nachtisch vor dem Hauptgang gegessen?"
+  }
+]

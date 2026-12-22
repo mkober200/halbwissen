@@ -1,0 +1,157 @@
+[
+  {
+    "id": "fg-900401",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "quelle": "IATA / Europäische Kommission (Luftsicherheit)",
+    "thema": "Am Flughafen",
+    "fragen": [
+      {
+        "frage": "Welche Organisation vergibt die dreibuchstabigen Flughafen-Codes wie FRA oder MUC?",
+        "optionen": ["IATA", "ICAO", "EASA", "FAA"],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie viel darf ein einzelner Behälter mit Flüssigkeit im Handgepäck in der EU in der Regel höchstens fassen?",
+        "optionen": ["50 Milliliter", "100 Milliliter", "200 Milliliter", "250 Milliliter"],
+        "richtig": 1
+      },
+      {
+        "frage": "Was bedeutet „Duty-free“ im Flughafen-Laden?",
+        "optionen": [
+          "Einkaufen ohne Gepäckgebühr",
+          "Einkaufen ohne Wartezeit",
+          "Einkaufen ohne Zoll und Steuern",
+          "Einkaufen ohne Bordkarte"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-900402",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "quelle": "Visit Brussels / Visit Copenhagen / Visit Lisboa",
+    "thema": "Wahrzeichen Europas",
+    "fragen": [
+      {
+        "frage": "In welcher Stadt steht das Atomium?",
+        "optionen": ["Antwerpen", "Amsterdam", "Luxemburg", "Brüssel"],
+        "richtig": 3
+      },
+      {
+        "frage": "In welcher Stadt sitzt die Kleine Meerjungfrau auf einem Stein am Wasser?",
+        "optionen": ["Kopenhagen", "Oslo", "Stockholm", "Helsinki"],
+        "richtig": 0
+      },
+      {
+        "frage": "In welcher Stadt steht der Torre de Belém am Ufer des Tejo?",
+        "optionen": ["Porto", "Lissabon", "Sevilla", "Madrid"],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-900403",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "quelle": "DLRG / Foundation for Environmental Education",
+    "thema": "Am Strand",
+    "fragen": [
+      {
+        "frage": "Was bedeutet eine rote Flagge am bewachten Strand?",
+        "optionen": ["Quallen gesichtet", "Hunde erlaubt", "Baden verboten", "Wassersport frei"],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie heißt das Umweltzeichen für besonders saubere Badestrände und Sportboothäfen?",
+        "optionen": ["Grüner Anker", "Goldene Muschel", "Weiße Welle", "Blaue Flagge"],
+        "richtig": 3
+      },
+      {
+        "frage": "Welche Qualle sorgt an Nord- und Ostsee besonders oft für brennende Haut?",
+        "optionen": ["Feuerqualle", "Ohrenqualle", "Wurzelmundqualle", "Glasqualle"],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-900404",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "quelle": "Eurostar / Eurail / Encyclopaedia Britannica",
+    "thema": "Mit dem Zug durch Europa",
+    "fragen": [
+      {
+        "frage": "Wie heißt der Zug, der London durch den Kanaltunnel mit Paris verbindet?",
+        "optionen": ["Thalys", "Eurostar", "TGV Lyria", "Railjet"],
+        "richtig": 1
+      },
+      {
+        "frage": "Welcher berühmte Luxuszug fuhr ab 1883 von Paris bis Konstantinopel?",
+        "optionen": ["Rheingold", "Glacier Express", "Orient-Express", "Transsib"],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie heißt der Pass, mit dem junge Leute seit 1972 quer durch Europa Zug fahren?",
+        "optionen": ["Bahncard", "Eurocity", "Europass", "Interrail"],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-900405",
+    "spiel": "fachgebiet",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "quelle": "Duden / Digitales Wörterbuch der deutschen Sprache (DWDS)",
+    "thema": "Reisewörter mit Herkunft",
+    "fragen": [
+      {
+        "frage": "Was bedeutet das Wort „Safari“ auf Swahili ursprünglich?",
+        "optionen": ["Reise", "Jagd", "Wildnis", "Abenteuer"],
+        "richtig": 0
+      },
+      {
+        "frage": "Wovon leitet sich das spanische Wort „Siesta“ ab?",
+        "optionen": [
+          "Vom Wort für Schatten",
+          "Von der sechsten Stunde",
+          "Vom Wort für Hitze",
+          "Von der Mittagsglocke"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Was bedeutete der venezianische Gruß, aus dem „Ciao“ entstand?",
+        "optionen": ["Bis bald", "Guten Tag", "Ihr Diener", "Gott befohlen"],
+        "richtig": 2
+      }
+    ]
+  }
+]

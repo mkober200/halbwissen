@@ -81,6 +81,28 @@ import topZehn003 from '../../content/topZehn/paket-003.json';
 import topZehn004 from '../../content/topZehn/paket-004.json';
 import zeitstrahl005 from '../../content/zeitstrahl/paket-005.json';
 import zeitstrahl006 from '../../content/zeitstrahl/paket-006.json';
+import fachgebietZusatzEssen from '../../content/fachgebiet/zusatz-essen.json';
+import fachgebietZusatzNeunziger from '../../content/fachgebiet/zusatz-neunziger.json';
+import fachgebietZusatzReisen from '../../content/fachgebiet/zusatz-reisen.json';
+import fachgebietZusatzSport from '../../content/fachgebiet/zusatz-sport.json';
+import glaubstDuMirZusatzEssen from '../../content/glaubstDuMir/zusatz-essen.json';
+import glaubstDuMirZusatzNeunziger from '../../content/glaubstDuMir/zusatz-neunziger.json';
+import glaubstDuMirZusatzReisen from '../../content/glaubstDuMir/zusatz-reisen.json';
+import glaubstDuMirZusatzSport from '../../content/glaubstDuMir/zusatz-sport.json';
+import handAufsHerzZusatzEssen from '../../content/handAufsHerz/zusatz-essen.json';
+import handAufsHerzZusatzMitternacht from '../../content/handAufsHerz/zusatz-mitternacht.json';
+import handAufsHerzZusatzNeunziger from '../../content/handAufsHerz/zusatz-neunziger.json';
+import handAufsHerzZusatzReisen from '../../content/handAufsHerz/zusatz-reisen.json';
+import handAufsHerzZusatzSport from '../../content/handAufsHerz/zusatz-sport.json';
+import schaetzWetteZusatzEssen from '../../content/schaetzWette/zusatz-essen.json';
+import schaetzWetteZusatzNeunziger from '../../content/schaetzWette/zusatz-neunziger.json';
+import schaetzWetteZusatzReisen from '../../content/schaetzWette/zusatz-reisen.json';
+import schaetzWetteZusatzSport from '../../content/schaetzWette/zusatz-sport.json';
+import werVonUnsZusatzEssen from '../../content/werVonUns/zusatz-essen.json';
+import werVonUnsZusatzMitternacht from '../../content/werVonUns/zusatz-mitternacht.json';
+import werVonUnsZusatzNeunziger from '../../content/werVonUns/zusatz-neunziger.json';
+import werVonUnsZusatzReisen from '../../content/werVonUns/zusatz-reisen.json';
+import werVonUnsZusatzSport from '../../content/werVonUns/zusatz-sport.json';
 import { eintragFreigeschaltet, type Freischaltung, OHNE_KAUF } from '../entitlements';
 import { type InhaltsSpiel, SPIEL_SCHEMAS } from './registry';
 import type { Pools } from './ziehen';
@@ -165,6 +187,28 @@ export const GEBUENDELTE_DATEIEN: Readonly<Record<string, unknown>> = {
   'topZehn/paket-004.json': topZehn004,
   'zeitstrahl/paket-005.json': zeitstrahl005,
   'zeitstrahl/paket-006.json': zeitstrahl006,
+  'fachgebiet/zusatz-essen.json': fachgebietZusatzEssen,
+  'fachgebiet/zusatz-neunziger.json': fachgebietZusatzNeunziger,
+  'fachgebiet/zusatz-reisen.json': fachgebietZusatzReisen,
+  'fachgebiet/zusatz-sport.json': fachgebietZusatzSport,
+  'glaubstDuMir/zusatz-essen.json': glaubstDuMirZusatzEssen,
+  'glaubstDuMir/zusatz-neunziger.json': glaubstDuMirZusatzNeunziger,
+  'glaubstDuMir/zusatz-reisen.json': glaubstDuMirZusatzReisen,
+  'glaubstDuMir/zusatz-sport.json': glaubstDuMirZusatzSport,
+  'handAufsHerz/zusatz-essen.json': handAufsHerzZusatzEssen,
+  'handAufsHerz/zusatz-mitternacht.json': handAufsHerzZusatzMitternacht,
+  'handAufsHerz/zusatz-neunziger.json': handAufsHerzZusatzNeunziger,
+  'handAufsHerz/zusatz-reisen.json': handAufsHerzZusatzReisen,
+  'handAufsHerz/zusatz-sport.json': handAufsHerzZusatzSport,
+  'schaetzWette/zusatz-essen.json': schaetzWetteZusatzEssen,
+  'schaetzWette/zusatz-neunziger.json': schaetzWetteZusatzNeunziger,
+  'schaetzWette/zusatz-reisen.json': schaetzWetteZusatzReisen,
+  'schaetzWette/zusatz-sport.json': schaetzWetteZusatzSport,
+  'werVonUns/zusatz-essen.json': werVonUnsZusatzEssen,
+  'werVonUns/zusatz-mitternacht.json': werVonUnsZusatzMitternacht,
+  'werVonUns/zusatz-neunziger.json': werVonUnsZusatzNeunziger,
+  'werVonUns/zusatz-reisen.json': werVonUnsZusatzReisen,
+  'werVonUns/zusatz-sport.json': werVonUnsZusatzSport,
 };
 
 /**

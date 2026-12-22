@@ -1,0 +1,211 @@
+[
+  {
+    "id": "hah-900101",
+    "spiel": "handAufsHerz",
+    "kategorie": "Sport",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Warst du schon mal live im Stadion bei einem Bundesligaspiel?"
+  },
+  {
+    "id": "hah-900102",
+    "spiel": "handAufsHerz",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Hast du schon mal ein ganzes Fußballspiel geschaut, ohne zu wissen, welche Mannschaft welche ist?"
+  },
+  {
+    "id": "hah-900103",
+    "spiel": "handAufsHerz",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Hast du schon mal in einem Verein Fußball gespielt?"
+  },
+  {
+    "id": "hah-900104",
+    "spiel": "handAufsHerz",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Hast du schon mal in einem echten Spiel mit Schiedsrichter ein Tor geschossen?"
+  },
+  {
+    "id": "hah-900105",
+    "spiel": "handAufsHerz",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Hast du schon mal ein Tippspiel zu einer WM oder EM gewonnen?"
+  },
+  {
+    "id": "hah-900106",
+    "spiel": "handAufsHerz",
+    "kategorie": "Sport",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Besitzt du ein Fußballtrikot?"
+  },
+  {
+    "id": "hah-900107",
+    "spiel": "handAufsHerz",
+    "kategorie": "Sport",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Hast du schon mal bei einem Public Viewing mitgefeiert?"
+  },
+  {
+    "id": "hah-900108",
+    "spiel": "handAufsHerz",
+    "kategorie": "Sport",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Hast du schon mal so getan, als würdest du dich für Fußball interessieren, nur um mitreden zu können?"
+  },
+  {
+    "id": "hah-900109",
+    "spiel": "handAufsHerz",
+    "kategorie": "Sport",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Hast du schon mal auf Skiern oder einem Snowboard gestanden?"
+  },
+  {
+    "id": "hah-900111",
+    "spiel": "handAufsHerz",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Hast du schon mal ein Tennisturnier live vor Ort gesehen?"
+  },
+  {
+    "id": "hah-900112",
+    "spiel": "handAufsHerz",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Hast du schon mal ein Formel-1-Rennen von der Startaufstellung bis zur Zielflagge angeschaut?"
+  },
+  {
+    "id": "hah-900113",
+    "spiel": "handAufsHerz",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Bist du schon mal bei einem Volkslauf oder Stadtlauf mitgelaufen?"
+  },
+  {
+    "id": "hah-900114",
+    "spiel": "handAufsHerz",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Hast du schon mal das Deutsche Sportabzeichen gemacht?"
+  },
+  {
+    "id": "hah-900115",
+    "spiel": "handAufsHerz",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Hast du schon mal eine Sportart ausprobiert, nur weil du sie bei Olympia im Fernsehen gesehen hast?"
+  },
+  {
+    "id": "hah-900116",
+    "spiel": "handAufsHerz",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Bist du schon mal nachts aufgestanden, um ein Sportereignis live zu sehen?"
+  },
+  {
+    "id": "hah-900117",
+    "spiel": "handAufsHerz",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Hast du beim Bowling schon mal drei Strikes hintereinander geworfen?"
+  },
+  {
+    "id": "hah-900118",
+    "spiel": "handAufsHerz",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Hast du schon mal ein Autogramm von einer Sportlerin oder einem Sportler bekommen?"
+  },
+  {
+    "id": "hah-900119",
+    "spiel": "handAufsHerz",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Bist du schon mal mehr als 100 Kilometer an einem Tag Fahrrad gefahren?"
+  },
+  {
+    "id": "hah-900120",
+    "spiel": "handAufsHerz",
+    "kategorie": "Sport",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "frage": "Hast du schon mal bei einer Sportübertragung vor Freude oder Enttäuschung geweint?"
+  }
+]

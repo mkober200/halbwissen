@@ -1,0 +1,182 @@
+[
+  {
+    "id": "fg-900301",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Griechische Küche",
+    "fragen": [
+      {
+        "frage": "Woraus besteht Tzatziki vor allem?",
+        "optionen": [
+          "Joghurt, Gurke und Knoblauch",
+          "Quark, Zwiebel und Dill",
+          "Feta, Oliven und Paprika",
+          "Sahne, Kräuter und Zitrone"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Was ist Moussaka?",
+        "optionen": [
+          "Ein Spieß mit gegrilltem Schweinefleisch",
+          "Ein Auflauf mit Auberginen und Hackfleisch",
+          "Ein Blätterteig mit Spinat und Schafskäse",
+          "Ein Eintopf aus weißen Bohnen und Tomaten"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißen die mit Reis gefüllten Weinblätter?",
+        "optionen": ["Souvlaki", "Spanakopita", "Dolmades", "Keftedes"],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-900302",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "quelle": "Bundesministerium für Ernährung und Landwirtschaft; Verbraucherzentrale; EU-Vermarktungsnormen für Eier",
+    "thema": "Im Supermarkt",
+    "fragen": [
+      {
+        "frage": "Welche Stufe des Nutri-Score steht für die günstigste Zusammensetzung?",
+        "optionen": ["E", "C", "B", "A"],
+        "richtig": 3
+      },
+      {
+        "frage": "Welche Ziffer am Anfang des Codes auf einem Ei steht für Bio-Haltung?",
+        "optionen": ["0", "1", "2", "3"],
+        "richtig": 0
+      },
+      {
+        "frage": "Was bedeutet das Verbrauchsdatum, etwa auf Hackfleisch?",
+        "optionen": [
+          "Bis dahin muss der Laden es verkaufen",
+          "Danach sollte man es nicht mehr essen",
+          "Danach schmeckt es nur etwas fader",
+          "Bis dahin bleibt es tiefgefroren haltbar"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-900303",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "quelle": "Kulinarisches Erbe der Schweiz (Verein); Encyclopaedia Britannica",
+    "thema": "Schweizer Küche",
+    "fragen": [
+      {
+        "frage": "Welcher Arzt gab einem Frühstück aus Haferflocken, Äpfeln und Nüssen seinen Namen?",
+        "optionen": [
+          "Sebastian Kneipp",
+          "Henri Nestlé",
+          "Maximilian Bircher-Benner",
+          "Albert Hofmann"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Aus welcher Schweizer Stadt stammen die Läckerli, ein harter Honiglebkuchen?",
+        "optionen": ["Bern", "Zürich", "Luzern", "Basel"],
+        "richtig": 3
+      },
+      {
+        "frage": "Woraus wird Rösti gemacht?",
+        "optionen": [
+          "Aus geriebenen Kartoffeln",
+          "Aus altem Brot und Eiern",
+          "Aus Maisgrieß und Käse",
+          "Aus Mehl, Milch und Speck"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-900304",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "quelle": "Fisch-Informationszentrum (FIZ); Bundesanstalt für Landwirtschaft und Ernährung",
+    "thema": "Fisch und Meeresfrüchte",
+    "fragen": [
+      {
+        "frage": "Was ist Matjes?",
+        "optionen": [
+          "Geräuchertes Makrelenfilet",
+          "Junger, mild gesalzener Hering",
+          "In Essig eingelegter Seelachs",
+          "Getrockneter, gesalzener Kabeljau"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißt ein ganzer, heiß geräucherter Hering?",
+        "optionen": ["Rollmops", "Brathering", "Bückling", "Sprotte"],
+        "richtig": 2
+      },
+      {
+        "frage": "Unter welchem Namen wird der Dorsch aus Nordsee und Atlantik meist verkauft?",
+        "optionen": ["Seelachs", "Schellfisch", "Zander", "Kabeljau"],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-900305",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "quelle": "International Bartenders Association (IBA), offizielle Cocktail-Rezepte",
+    "thema": "Cocktail-Klassiker",
+    "fragen": [
+      {
+        "frage": "Welcher Cocktail besteht zu gleichen Teilen aus Gin, Campari und rotem Wermut?",
+        "optionen": ["Negroni", "Americano", "Manhattan", "Aperol Spritz"],
+        "richtig": 0
+      },
+      {
+        "frage": "Was kommt in einen Gibson statt der Olive in den Martini?",
+        "optionen": [
+          "Eine Zitronenzeste",
+          "Eine Silberzwiebel",
+          "Eine Cocktailkirsche",
+          "Eine Gurkenscheibe"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welche Spirituose ist die Grundlage eines Caipirinha?",
+        "optionen": ["Weißer Rum", "Pisco", "Cachaça", "Tequila"],
+        "richtig": 2
+      }
+    ]
+  }
+]

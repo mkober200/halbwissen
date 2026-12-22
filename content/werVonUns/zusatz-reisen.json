@@ -1,0 +1,211 @@
+[
+  {
+    "id": "wvu-900401",
+    "spiel": "werVonUns",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten drei Stunden vor Abflug am Flughafen sitzen, „nur zur Sicherheit“?"
+  },
+  {
+    "id": "wvu-900402",
+    "spiel": "werVonUns",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten erst an der Sicherheitskontrolle merken, dass der Ausweis noch zu Hause liegt?"
+  },
+  {
+    "id": "wvu-900403",
+    "spiel": "werVonUns",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten im Urlaub jeden Abend ins selbe Restaurant gehen, weil es am ersten Abend so gut war?"
+  },
+  {
+    "id": "wvu-900404",
+    "spiel": "werVonUns",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten um sechs Uhr morgens mit dem Handtuch eine Liege am Pool reservieren?"
+  },
+  {
+    "id": "wvu-900405",
+    "spiel": "werVonUns",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten für eine Woche Urlaub so viel packen, dass es für einen Monat reicht?"
+  },
+  {
+    "id": "wvu-900406",
+    "spiel": "werVonUns",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten im Ausland einfach lauter und langsamer Deutsch reden, bis man verstanden wird?"
+  },
+  {
+    "id": "wvu-900407",
+    "spiel": "werVonUns",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten auf der Autofahrt in den Urlaub alle zehn Minuten fragen, wann wir endlich da sind?"
+  },
+  {
+    "id": "wvu-900408",
+    "spiel": "werVonUns",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten im Flugzeug schon einschlafen, bevor es überhaupt gestartet ist?"
+  },
+  {
+    "id": "wvu-900409",
+    "spiel": "werVonUns",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten jede Sehenswürdigkeit nur durch die Handykamera anschauen?"
+  },
+  {
+    "id": "wvu-900410",
+    "spiel": "werVonUns",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten nach dem Urlaub einen Fotoabend mit 400 Bildern veranstalten?"
+  },
+  {
+    "id": "wvu-900411",
+    "spiel": "werVonUns",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten das Navi ignorieren und sich „nach Gefühl“ gründlich verfahren?"
+  },
+  {
+    "id": "wvu-900412",
+    "spiel": "werVonUns",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten nach drei Tagen Urlaub verkünden, für immer auszuwandern?"
+  },
+  {
+    "id": "wvu-900413",
+    "spiel": "werVonUns",
+    "kategorie": "Sport",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten auf einer Bergwanderung schon nach zehn Minuten nach der nächsten Hütte fragen?"
+  },
+  {
+    "id": "wvu-900414",
+    "spiel": "werVonUns",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten im Hotelzimmer als Allererstes das WLAN testen?"
+  },
+  {
+    "id": "wvu-900415",
+    "spiel": "werVonUns",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten eine Postkarte schicken, die erst nach der eigenen Rückkehr ankommt?"
+  },
+  {
+    "id": "wvu-900416",
+    "spiel": "werVonUns",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten im Zug den eigenen reservierten Platz besetzt finden und sich nicht trauen, etwas zu sagen?"
+  },
+  {
+    "id": "wvu-900417",
+    "spiel": "werVonUns",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten ein Souvenir kaufen, das zu Hause sofort für immer im Schrank verschwindet?"
+  },
+  {
+    "id": "wvu-900418",
+    "spiel": "werVonUns",
+    "kategorie": "Musik",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten im Mietwagen sofort die eigene Playlist anschließen und die Musik nie wieder hergeben?"
+  },
+  {
+    "id": "wvu-900419",
+    "spiel": "werVonUns",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten im Urlaub mit drei Wörtern Landessprache und viel Gestik alles regeln?"
+  }
+]

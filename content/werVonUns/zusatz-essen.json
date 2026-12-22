@@ -1,0 +1,222 @@
+[
+  {
+    "id": "wvu-900301",
+    "spiel": "werVonUns",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten jedes Gericht fotografieren, bevor irgendjemand anfangen darf zu essen?"
+  },
+  {
+    "id": "wvu-900302",
+    "spiel": "werVonUns",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten mit Einkaufsliste in den Supermarkt gehen und mit ganz anderen Sachen zurückkommen?"
+  },
+  {
+    "id": "wvu-900303",
+    "spiel": "werVonUns",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten im Urlaub stur nach einem deutschen Bäcker suchen?"
+  },
+  {
+    "id": "wvu-900304",
+    "spiel": "werVonUns",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten beim Grillen die Zange den ganzen Abend nicht mehr aus der Hand geben?"
+  },
+  {
+    "id": "wvu-900305",
+    "spiel": "werVonUns",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten erst mitten im Rezept merken, dass der Teig über Nacht ruhen muss?"
+  },
+  {
+    "id": "wvu-900306",
+    "spiel": "werVonUns",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten beim Buffet einen genauen Plan haben, welche Station wann drankommt?"
+  },
+  {
+    "id": "wvu-900307",
+    "spiel": "werVonUns",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten eine hitzige Diskussion anfangen, ob Ananas auf eine Pizza gehört?"
+  },
+  {
+    "id": "wvu-900308",
+    "spiel": "werVonUns",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten nachts vor dem offenen Kühlschrank stehen und das „nur kurz probieren“ nennen?"
+  },
+  {
+    "id": "wvu-900309",
+    "spiel": "werVonUns",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten ohne Rezept alles nach Gefühl würzen und trotzdem genau richtig treffen?"
+  },
+  {
+    "id": "wvu-900310",
+    "spiel": "werVonUns",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten ein Gericht bestellen, dessen Namen er oder sie nicht aussprechen kann?"
+  },
+  {
+    "id": "wvu-900311",
+    "spiel": "werVonUns",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten Sauerteig ansetzen und ihm einen eigenen Namen geben?"
+  },
+  {
+    "id": "wvu-900312",
+    "spiel": "werVonUns",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten beim Spieleabend die besten Snacks unauffällig neben den eigenen Platz stellen?"
+  },
+  {
+    "id": "wvu-900313",
+    "spiel": "werVonUns",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten nach einem Kochkurs nur noch mit Fachbegriffen wie „Mise en place“ um sich werfen?"
+  },
+  {
+    "id": "wvu-900314",
+    "spiel": "werVonUns",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten die Gewürze im Regal alphabetisch sortieren?"
+  },
+  {
+    "id": "wvu-900315",
+    "spiel": "werVonUns",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten im Supermarkt eine Frucht kaufen, die er oder sie noch nie gesehen hat, nur um sie zu probieren?"
+  },
+  {
+    "id": "wvu-900316",
+    "spiel": "werVonUns",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten auf dem Wochenmarkt mit jedem Stand plaudern und am Ende nur Petersilie kaufen?"
+  },
+  {
+    "id": "wvu-900317",
+    "spiel": "werVonUns",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten einen Streit darüber anfangen, ob man Spaghetti mit Löffel drehen darf?"
+  },
+  {
+    "id": "wvu-900318",
+    "spiel": "werVonUns",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten selbst gekochte Marmelade als Geschenk mitbringen, mit handgeschriebenem Etikett?"
+  },
+  {
+    "id": "wvu-900319",
+    "spiel": "werVonUns",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten bei der Essensbestellung für alle alles organisieren und am Ende vergessen, für sich selbst zu bestellen?"
+  },
+  {
+    "id": "wvu-900320",
+    "spiel": "werVonUns",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten im Restaurant nach langem Überlegen doch wieder dasselbe bestellen wie immer?"
+  }
+]

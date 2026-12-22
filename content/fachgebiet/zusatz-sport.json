@@ -1,0 +1,172 @@
+[
+  {
+    "id": "fg-900101",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "quelle": "FIFA",
+    "thema": "Spitznamen von Nationalteams",
+    "fragen": [
+      {
+        "frage": "Welches Land nennt seine Fußball-Nationalmannschaft „Oranje“?",
+        "optionen": ["Niederlande", "Belgien", "Irland", "Elfenbeinküste"],
+        "richtig": 0
+      },
+      {
+        "frage": "Welche Nationalmannschaft wird „La Albiceleste“ genannt, die Weiß-Himmelblaue?",
+        "optionen": ["Uruguay", "Argentinien", "Griechenland", "Honduras"],
+        "richtig": 1
+      },
+      {
+        "frage": "Welches Land schickt die „Socceroos“ aufs Feld?",
+        "optionen": ["Kanada", "Neuseeland", "Australien", "Südafrika"],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-900102",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "quelle": "IFAB, Fußballregeln",
+    "thema": "Fußballregeln",
+    "fragen": [
+      {
+        "frage": "Wie oft darf eine Mannschaft in einem Bundesligaspiel in der regulären Spielzeit höchstens auswechseln?",
+        "optionen": ["Dreimal", "Viermal", "Sechsmal", "Fünfmal"],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie zeigt der Schiedsrichter an, dass er „Vorteil“ laufen lässt?",
+        "optionen": [
+          "Beide Arme nach vorn gestreckt",
+          "Einen Arm senkrecht nach oben",
+          "Ein Rechteck in die Luft gemalt",
+          "Pfiff und Zeigen auf den Punkt"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wofür steht die Abkürzung VAR?",
+        "optionen": [
+          "Virtual Action Replay",
+          "Video Assistant Referee",
+          "Video Angle Review",
+          "Visual Assist Rule"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-900103",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "quelle": "FIS (Internationaler Skiverband)",
+    "thema": "Skispringen",
+    "fragen": [
+      {
+        "frage": "Welche Springen finden jedes Jahr rund um Neujahr in Oberstdorf, Garmisch-Partenkirchen, Innsbruck und Bischofshofen statt?",
+        "optionen": ["Raw Air", "Skiflug-WM", "Vierschanzentournee", "Weltcup-Finale"],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie heißt die Landung mit einem Bein vorn und einem hinten, für die es bessere Haltungsnoten gibt?",
+        "optionen": ["Axel", "Rittberger", "Christiania", "Telemark"],
+        "richtig": 3
+      },
+      {
+        "frage": "Wer gewann 2002 als Erster alle vier Springen der Vierschanzentournee?",
+        "optionen": ["Sven Hannawald", "Martin Schmitt", "Jens Weißflog", "Dieter Thoma"],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-900104",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "quelle": "Internationales Olympisches Komitee",
+    "thema": "Olympia 1972 in München",
+    "fragen": [
+      {
+        "frage": "Wie hieß das Maskottchen von München 1972, das erste offizielle olympische Maskottchen?",
+        "optionen": ["Mischa", "Waldi", "Hansi", "Bello"],
+        "richtig": 1
+      },
+      {
+        "frage": "Welches Tier war dieses Maskottchen?",
+        "optionen": ["Ein Bär", "Ein Adler", "Ein Dackel", "Ein Fuchs"],
+        "richtig": 2
+      },
+      {
+        "frage": "Wofür ist das Münchner Olympiastadion bis heute berühmt?",
+        "optionen": [
+          "Ein ausfahrbares Glasdach",
+          "Eine Hülle, die nachts leuchtet",
+          "Ein Rasen, der sich herausfahren lässt",
+          "Ein Zeltdach aus Acrylglas"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-900105",
+    "spiel": "fachgebiet",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "quelle": "DFB / UEFA",
+    "thema": "Kurioses aus dem Fußball",
+    "fragen": [
+      {
+        "frage": "Warum begann das Champions-League-Halbfinale Real Madrid gegen Borussia Dortmund 1998 mit über einer Stunde Verspätung?",
+        "optionen": [
+          "Ein Tor war umgestürzt",
+          "Das Flutlicht fiel aus",
+          "Dortmunds Bus stand im Stau",
+          "Der Rasen war überflutet"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Was ist ein „Phantomtor“, wie es 1994 im Spiel Bayern gegen Nürnberg gegeben wurde?",
+        "optionen": [
+          "Ein Tor in der letzten Sekunde",
+          "Ein Tor, obwohl der Ball nicht drin war",
+          "Ein Tor eines Ersatzspielers",
+          "Ein Tor, das niemand gesehen hat"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Aus welcher Sportart stammt das Wort „Hattrick“ ursprünglich?",
+        "optionen": ["Eishockey", "Rugby", "Cricket", "Pferderennen"],
+        "richtig": 2
+      }
+    ]
+  }
+]

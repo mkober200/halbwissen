@@ -1,0 +1,222 @@
+[
+  {
+    "id": "hah-900201",
+    "spiel": "handAufsHerz",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "frage": "Ist dir als Kind schon mal ein Tamagotchi gestorben?"
+  },
+  {
+    "id": "hah-900202",
+    "spiel": "handAufsHerz",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "frage": "Hast du schon mal ein Mixtape für jemanden aufgenommen, in den du verknallt warst?"
+  },
+  {
+    "id": "hah-900203",
+    "spiel": "handAufsHerz",
+    "kategorie": "Musik",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "frage": "Hast du schon mal eine Kassette mit einem Bleistift zurückgespult?"
+  },
+  {
+    "id": "hah-900204",
+    "spiel": "handAufsHerz",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "frage": "Hast du schon mal eine Ketten-SMS weitergeschickt, weil du Angst vor dem angedrohten Pech hattest?"
+  },
+  {
+    "id": "hah-900205",
+    "spiel": "handAufsHerz",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "frage": "Hattest du als Kind einen Game Boy?"
+  },
+  {
+    "id": "hah-900206",
+    "spiel": "handAufsHerz",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "frage": "Liegt bei dir heute noch ein altes Tastenhandy in einer Schublade?"
+  },
+  {
+    "id": "hah-900207",
+    "spiel": "handAufsHerz",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "frage": "Hast du schon mal Snake auf einem Nokia-Handy gespielt?"
+  },
+  {
+    "id": "hah-900208",
+    "spiel": "handAufsHerz",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "frage": "Hing bei dir früher ein Poster aus der Bravo an der Wand?"
+  },
+  {
+    "id": "hah-900209",
+    "spiel": "handAufsHerz",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "frage": "Hast du dich schon mal mit einem piepsenden Modem ins Internet eingewählt?"
+  },
+  {
+    "id": "hah-900210",
+    "spiel": "handAufsHerz",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "frage": "Hattest du ein Profil bei StudiVZ, SchülerVZ oder wer-kennt-wen?"
+  },
+  {
+    "id": "hah-900211",
+    "spiel": "handAufsHerz",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "frage": "Hast du früher Pokémon-Karten gesammelt?"
+  },
+  {
+    "id": "hah-900212",
+    "spiel": "handAufsHerz",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "frage": "Kannst du die Bewegungen zu „Macarena“ oder zum „Ketchup Song“ heute noch auswendig?"
+  },
+  {
+    "id": "hah-900213",
+    "spiel": "handAufsHerz",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "frage": "Hast du schon mal in einem Internetcafé deine E-Mails gelesen?"
+  },
+  {
+    "id": "hah-900214",
+    "spiel": "handAufsHerz",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "frage": "Hast du dir schon mal einen Klingelton per SMS bestellt?"
+  },
+  {
+    "id": "hah-900215",
+    "spiel": "handAufsHerz",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "frage": "Hattest du jemals Buffalo-Schuhe oder andere Plateauschuhe?"
+  },
+  {
+    "id": "hah-900216",
+    "spiel": "handAufsHerz",
+    "kategorie": "Musik",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "frage": "Stehen bei dir heute noch CDs aus den 90ern oder 2000ern im Regal?"
+  },
+  {
+    "id": "hah-900217",
+    "spiel": "handAufsHerz",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "frage": "Hast du schon mal eine Sendung auf Videokassette aufgenommen, und am Ende war etwas ganz anderes drauf?"
+  },
+  {
+    "id": "hah-900218",
+    "spiel": "handAufsHerz",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "frage": "Hattest du als Kind ein Freundebuch oder Poesiealbum?"
+  },
+  {
+    "id": "hah-900219",
+    "spiel": "handAufsHerz",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "frage": "Hast du früher Diddl-Blätter gesammelt und getauscht?"
+  },
+  {
+    "id": "hah-900220",
+    "spiel": "handAufsHerz",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:neunziger"],
+    "version": 1,
+    "frage": "Hast du dir die Sonnenfinsternis im August 1999 mit einer Spezialbrille angeschaut?"
+  }
+]

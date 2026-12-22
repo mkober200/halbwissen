@@ -40,14 +40,7 @@ export function hatVollversion(kaeufe: readonly Kauf[]): boolean {
 }
 
 /** Zusatzpakete der Vollversion (DECISIONS „Zusatzpakete der Vollversion“). */
-export const ZUSATZPAKETE = [
-  'weihnachten',
-  'sport',
-  'neunziger',
-  'essen',
-  'reisen',
-  'mitternacht',
-] as const;
+export const ZUSATZPAKETE = ['sport', 'neunziger', 'essen', 'reisen', 'mitternacht'] as const;
 export type Zusatzpaket = (typeof ZUSATZPAKETE)[number];
 
 /** So sind Paket-Einträge markiert: Tag `paket:<kennung>`. */
