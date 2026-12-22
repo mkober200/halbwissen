@@ -31,7 +31,6 @@ export function EmojiWartet({ ansicht, zustand, ich }: WartetProps) {
   return (
     <View style={styles.block} testID="emoji-wartet">
       <FrageKopf
-        oben={t('emojiRaetsel.raetselVon', { nummer: a.index + 1, anzahl: a.anzahl })}
         frage={t('emojiRaetsel.gesucht', {
           art: t(`emojiRaetsel.art.${a.aktuell.art}` as 'emojiRaetsel.art.film'),
         })}

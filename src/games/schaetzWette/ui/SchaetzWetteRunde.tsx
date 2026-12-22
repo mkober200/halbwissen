@@ -41,7 +41,6 @@ export function SchaetzWetteRunde(props: Props) {
   const schritt = schaetzWette.schritt(z);
   const frage = z.fragen[z.index];
   if (!frage) return null;
-  const oben = t('partie.frageVon', { nummer: z.index + 1, anzahl: z.fragen.length });
   const unten = einheitHinweis(t, frage.einheit);
   const am = schritt.offen[0];
 
@@ -61,7 +60,6 @@ export function SchaetzWetteRunde(props: Props) {
         onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}
       >
         <FrageKopf
-          oben={oben}
           frage={frage.frage}
           kompakt={wetten || kurz}
           unten={

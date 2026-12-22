@@ -132,9 +132,6 @@ function Raetsel({ zustand: z, spieler, pausiert, senden }: Props) {
       <BandBlock>
         <View style={styles.kopf}>
           <View style={styles.flex}>
-            <Schrift art="etikett">
-              {t('emojiRaetsel.raetselVon', { nummer: z.index + 1, anzahl: z.raetsel.length })}
-            </Schrift>
             <Schrift art="ueberschrift">
               {t('emojiRaetsel.gesucht', { art: t(`emojiRaetsel.art.${r.art}`) })}
             </Schrift>
@@ -237,9 +234,6 @@ function Eintippen({ zustand: z, pausiert, senden }: Props) {
       <BandBlock>
         <View style={styles.kopf}>
           <View style={styles.flex}>
-            <Schrift art="etikett">
-              {t('emojiRaetsel.raetselVon', { nummer: z.index + 1, anzahl: z.raetsel.length })}
-            </Schrift>
             <Schrift art="ueberschrift">
               {t('emojiRaetsel.gesucht', { art: t(`emojiRaetsel.art.${r.art}`) })}
             </Schrift>

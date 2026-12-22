@@ -94,7 +94,6 @@ function Erfinden(props: Props & { wer: SpielerId }) {
   const lobby = useLobbyZug();
   const [text, setText] = useState('');
   const [zuNahHinweis, setZuNahHinweis] = useState(false);
-  const offen = ansicht(z);
   const begriff = z.begriffe[z.index];
   const abgeben = (): boolean => {
     if (!begriff || text.trim() === '') return false;
@@ -109,10 +108,7 @@ function Erfinden(props: Props & { wer: SpielerId }) {
   if (!begriff) return null;
   return (
     <View style={styles.block}>
-      <Kopf
-        {...props}
-        oben={t('erfundeneWahrheit.duErfindest', { nummer: offen.nummer, anzahl: offen.anzahl })}
-      />
+      <Kopf {...props} oben={t('erfundeneWahrheit.duErfindest')} />
       <View
         style={[
           styles.wahr,
@@ -188,11 +184,7 @@ function Waehlen(props: Props & { wer: SpielerId }) {
   const erfinder = offen.erfinderId ? spielerMitId(spieler, offen.erfinderId).name : '';
   return (
     <View style={styles.block}>
-      <Kopf
-        {...props}
-        oben={t('erfundeneWahrheit.wasBedeutet', { nummer: offen.nummer, anzahl: offen.anzahl })}
-        luft
-      />
+      <Kopf {...props} oben={t('erfundeneWahrheit.wasBedeutet')} luft />
       <Schrift art="klein" gedaempft mittig>
         {t('erfundeneWahrheit.waehlenHinweis', { name: erfinder })}
       </Schrift>

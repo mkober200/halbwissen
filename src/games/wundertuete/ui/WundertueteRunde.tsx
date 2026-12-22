@@ -123,9 +123,7 @@ function Versteigerung({ zustand: z, spieler, pausiert, senden }: Props) {
       <BandBlock>
         <View style={styles.zeile}>
           <View style={styles.flex}>
-            <Schrift art="etikett">
-              {t('wundertuete.versteigerung', { nummer: z.index + 1, anzahl: z.tueten.length })}
-            </Schrift>
+            <Schrift art="etikett">{t('wundertuete.versteigerung')}</Schrift>
             <Schrift art="titel" testID="wt-hoechstgebot">
               {gebot
                 ? t('wundertuete.hoechstgebot', { betrag: formatiereZahl(gebot.betrag) })
@@ -246,7 +244,6 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
     <View style={styles.block} testID="aufloesung">
       <ErgebnisKopf
         symbol={spielSymbol.wundertuete}
-        oben={t('wundertuete.tuete', { nummer: z.index + 1, anzahl: z.tueten.length })}
         wert={t('wundertuete.warenDrin', { betrag: formatiereZahl(e.drin) })}
         klein
       />

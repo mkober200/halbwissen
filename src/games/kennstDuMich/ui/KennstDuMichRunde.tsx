@@ -33,11 +33,9 @@ type Props = RundenProps<KennstDuMichZustand, KennstDuMichAktion>;
  */
 export function KennstDuMichRunde(props: Props) {
   const { zustand: z, spieler, pausiert, senden } = props;
-  const { t } = useTranslation();
   const runde = z.runden[z.index];
   const am = kennstDuMich.schritt(z).offen[0];
   if (!runde) return null;
-  const oben = t('kennstDuMich.rundeVon', { nummer: z.index + 1, anzahl: z.runden.length });
 
   if (z.schritt === 'waehlen' && am) {
     return (
@@ -49,7 +47,7 @@ export function KennstDuMichRunde(props: Props) {
         pausiert={pausiert}
         onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}
       >
-        <Waehlen {...props} wer={am} oben={oben} />
+        <Waehlen {...props} wer={am} />
       </Reihum>
     );
   }
@@ -84,14 +82,14 @@ export function KennstDuMichRunde(props: Props) {
 }
 
 /** Nur die Person im Mittelpunkt: ein Tipp auf die eigene Antwort. */
-function Waehlen({ zustand: z, senden, wer, oben }: Props & { wer: SpielerId; oben: string }) {
+function Waehlen({ zustand: z, senden, wer }: Props & { wer: SpielerId }) {
   const { t } = useTranslation();
   const runde = z.runden[z.index];
   if (!runde) return null;
   const lang = runde.frage.optionen.some((option) => option.length > OPTION_LANG);
   return (
     <View style={styles.block}>
-      <FrageKopf oben={oben} frage={runde.frage.frage} />
+      <FrageKopf frage={runde.frage.frage} />
       <Schrift gedaempft>{t('kennstDuMich.nurDu')}</Schrift>
       {/* Lange Antworten untereinander, damit kein Wort umbricht. */}
       <View style={lang ? styles.spalte : styles.zeile}>

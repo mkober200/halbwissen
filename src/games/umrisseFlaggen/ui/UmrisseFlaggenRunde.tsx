@@ -131,9 +131,6 @@ function Raten({ zustand: z, spieler, pausiert, senden }: Props) {
       <BandBlock>
         <View style={styles.kopf}>
           <View style={styles.flex}>
-            <Schrift art="etikett">
-              {t('umrisseFlaggen.bildVon', { nummer: z.index + 1, anzahl: z.bilder.length })}
-            </Schrift>
             <Schrift art="ueberschrift">{t(`umrisseFlaggen.frage.${r.motiv}`)}</Schrift>
           </View>
           {schritt.timerMs !== null ? (
@@ -223,9 +220,6 @@ function Antippen({ zustand: z, pausiert, senden }: Props) {
       <BandBlock>
         <View style={styles.kopf}>
           <View style={styles.flex}>
-            <Schrift art="etikett">
-              {t('umrisseFlaggen.bildVon', { nummer: z.index + 1, anzahl: z.bilder.length })}
-            </Schrift>
             <Schrift art="ueberschrift">{t(`umrisseFlaggen.frage.${r.motiv}`)}</Schrift>
           </View>
           {frist ? (

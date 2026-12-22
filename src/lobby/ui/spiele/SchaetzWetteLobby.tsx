@@ -62,7 +62,6 @@ export function SchaetzWetteLobby({
 
   const frage = ansicht.frage;
   if (ansicht.schritt !== 'schaetzen' || !frage) return null;
-  const oben = t('partie.frageVon', { nummer: ansicht.index + 1, anzahl: ansicht.anzahl });
   const unten = einheitHinweis(t, frage.einheit);
   const selbst = spielerMitId(spieler, ich);
   const wette = eigenes?.eigeneWette;
@@ -80,7 +79,7 @@ export function SchaetzWetteLobby({
   if (eigenes?.teil === 'wette') {
     return (
       <MeinZug key={`wette-${ansicht.index}`} spieler={selbst} frist={frist}>
-        <FrageKopf oben={oben} frage={frage.frage} kompakt unten={unten} />
+        <FrageKopf frage={frage.frage} kompakt unten={unten} />
         {klau?.hier ? (
           <Schrift art="klein" mittig testID="klaut-hier">
             {t('schaetzWette.klautHierLobby', { name: klauName })}
@@ -98,12 +97,7 @@ export function SchaetzWetteLobby({
   if (eigenes?.teil === 'schaetzung') {
     return (
       <MeinZug key={`schaetzung-${ansicht.index}`} spieler={selbst} frist={frist}>
-        <FrageKopf
-          oben={oben}
-          frage={frage.frage}
-          kompakt={kurz}
-          unten={tipp ? `${unten} · ${tipp}` : unten}
-        />
+        <FrageKopf frage={frage.frage} kompakt={kurz} unten={tipp ? `${unten} · ${tipp}` : unten} />
         {/* Joker „Antwort klauen“: Der Dieb sucht sich eine der Fragen aus, wie am einen Handy. */}
         {klau?.kannHier ? (
           <Knopf
@@ -133,7 +127,7 @@ export function SchaetzWetteLobby({
       ].join(' · ');
   return (
     <Warten abgegeben={abgegeben} offen={ansicht.offen} spieler={spieler}>
-      <FrageKopf oben={oben} frage={frage.frage} unten={unten} />
+      <FrageKopf frage={frage.frage} unten={unten} />
     </Warten>
   );
 }

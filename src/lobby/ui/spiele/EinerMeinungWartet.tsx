@@ -21,9 +21,6 @@ export function EinerMeinungWartet({ ansicht, zustand, ich }: WartetProps) {
   return (
     <View style={styles.block} testID="eim-wartet">
       <BandBlock luft>
-        <Schrift art="etikett">
-          {t('einerMeinung.frage', { nummer: a.nummer, anzahl: a.anzahl })}
-        </Schrift>
         <Schrift art="ueberschrift" testID="eim-frage">
           {a.frage}
         </Schrift>

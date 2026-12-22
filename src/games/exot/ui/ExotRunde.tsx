@@ -71,9 +71,6 @@ export function Aufgabe({ zustand: z, luft = false }: Pick<Props, 'zustand'> & {
     <BandBlock luft={luft}>
       <View style={styles.kopf}>
         <View style={styles.flex}>
-          <Schrift art="etikett">
-            {t('exot.aufgabe', { nummer: offen.nummer, anzahl: offen.anzahl })}
-          </Schrift>
           <Schrift art="ueberschrift" testID="ex-thema">
             {offen.thema}
           </Schrift>

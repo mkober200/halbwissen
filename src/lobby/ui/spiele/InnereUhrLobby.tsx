@@ -46,16 +46,10 @@ export function InnereUhrLobby({ ansicht, eigenes, ich, spieler, pausiert, frist
   if (ansicht.schritt !== 'messen') return null;
   const ziel = ansicht.zielSekunden ?? 10;
   const selbst = spielerMitId(spieler, ich);
-  const durchgang = (
-    <Schrift art="etikett" gedaempft>
-      {t('innereUhr.durchgang', { nummer: ansicht.index + 1, anzahl: ansicht.anzahl })}
-    </Schrift>
-  );
 
   if (eigenes?.teil === 'wette') {
     return (
       <MeinZug key={`wette-${ansicht.index}`} spieler={selbst} frist={frist}>
-        {durchgang}
         <Schrift art="ueberschrift">
           {t('innereUhr.zielKurz', { count: ziel, zahl: formatiereZiel(ziel) })}
         </Schrift>
@@ -81,7 +75,6 @@ export function InnereUhrLobby({ ansicht, eigenes, ich, spieler, pausiert, frist
     return (
       // Ohne Uhr: Beim Messen darf keine Zeit zu sehen sein (SPEC 6.16).
       <MeinZug key={`messung-${ansicht.index}`} spieler={selbst} frist={frist} ohneTimer>
-        {durchgang}
         <Messung
           ziel={ziel}
           wer={ich}
@@ -102,7 +95,6 @@ export function InnereUhrLobby({ ansicht, eigenes, ich, spieler, pausiert, frist
       : null;
   return (
     <Warten abgegeben={abgegeben} offen={ansicht.offen} spieler={spieler} ohneUhr>
-      {durchgang}
       <Schrift art="ueberschrift">
         {t('innereUhr.zielKurz', { count: ziel, zahl: formatiereZiel(ziel) })}
       </Schrift>

@@ -40,7 +40,6 @@ export function WerVonUnsRunde(props: Props) {
   const frage = z.fragen[z.index];
   const am = schritt.offen[0];
   if (!frage) return null;
-  const oben = t('partie.frageVon', { nummer: z.index + 1, anzahl: z.fragen.length });
 
   if (z.schritt === 'abstimmen' && am) {
     const teilnehmer = z.teilnehmer.map((id) => spielerMitId(spieler, id));
@@ -54,7 +53,7 @@ export function WerVonUnsRunde(props: Props) {
         pausiert={pausiert}
         onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}
       >
-        <FrageKopf oben={oben} frage={frageText(frage, t('partie.pikant'))} kompakt />
+        <FrageKopf frage={frageText(frage, t('partie.pikant'))} kompakt />
         <SiegerwetteEingabe
           spieler={teilnehmer}
           chips={spielerMitId(spieler, am).chips}

@@ -29,9 +29,6 @@ export function ErfundenWartet({ ansicht, zustand, ich, spieler }: WartetProps) 
   return (
     <View style={styles.block} testID="erfunden-wartet">
       <BandBlock>
-        <Schrift art="etikett">
-          {t('erfundeneWahrheit.lobbyBegriff', { nummer: a.nummer, anzahl: a.anzahl })}
-        </Schrift>
         <Schrift art="ueberschrift">{a.begriff}</Schrift>
       </BandBlock>
       {a.schritt === 'erfinden' ? (

@@ -48,11 +48,7 @@ export function HandAufsHerzRunde(props: Props) {
         pausiert={pausiert}
         onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}
       >
-        <FrageKopf
-          oben={t('partie.frageVon', { nummer: z.index + 1, anzahl: z.fragen.length })}
-          frage={frageText(frage, t('partie.pikant'))}
-          kompakt
-        />
+        <FrageKopf frage={frageText(frage, t('partie.pikant'))} kompakt />
         <Zug {...props} wer={am} />
       </Reihum>
     );

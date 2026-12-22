@@ -80,11 +80,7 @@ function Waehlen({ zustand: z, senden, wer }: Props & { wer: SpielerId }) {
   const { t } = useTranslation();
   return (
     <View style={styles.block} testID="sm-waehlen">
-      <Merkzettel
-        oben={t('summen.summerVon', { nummer: z.index + 1, anzahl: z.summer.length })}
-        fett={t('summen.waehlen')}
-        text={t('summen.waehlenText')}
-      />
+      <Merkzettel fett={t('summen.waehlen')} text={t('summen.waehlenText')} />
       {vorschlaege(z).map((song, i) => (
         <AntwortOption
           key={song.id}

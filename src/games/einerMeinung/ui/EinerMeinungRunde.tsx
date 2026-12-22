@@ -88,13 +88,13 @@ export function FrageKopf({
   oben,
   luft = false,
   rechts,
-}: Pick<Props, 'zustand'> & { oben: string; luft?: boolean; rechts?: React.ReactNode }) {
+}: Pick<Props, 'zustand'> & { oben?: string; luft?: boolean; rechts?: React.ReactNode }) {
   const offen = ansicht(z);
   return (
     <BandBlock luft={luft}>
       <View style={styles.kopf}>
         <View style={styles.flex}>
-          <Schrift art="etikett">{oben}</Schrift>
+          {oben ? <Schrift art="etikett">{oben}</Schrift> : null}
           <Schrift art="ueberschrift" testID="eim-frage">
             {offen.frage}
           </Schrift>
@@ -106,13 +106,12 @@ export function FrageKopf({
 }
 
 function Schreiben(props: Props & { wer: SpielerId }) {
-  const { zustand: z, senden, wer } = props;
+  const { senden, wer } = props;
   const { t } = useTranslation();
   const { farben, modus } = useTheme();
   const faktor = useSchriftFaktor();
   const [text, setText] = useState('');
   const lobby = useLobbyZug();
-  const offen = ansicht(z);
   const abgeben = (): boolean => {
     if (text.trim() === '') return false;
     senden({ typ: 'schreiben', spieler: wer, text });
@@ -121,11 +120,7 @@ function Schreiben(props: Props & { wer: SpielerId }) {
   useAbgabeBeiZeitende(abgeben);
   return (
     <View style={styles.block}>
-      <FrageKopf
-        {...props}
-        oben={t('einerMeinung.frage', { nummer: offen.nummer, anzahl: offen.anzahl })}
-        luft
-      />
+      <FrageKopf {...props} luft />
       <Schrift art="klein" gedaempft mittig>
         {t('einerMeinung.hinweis')}
       </Schrift>

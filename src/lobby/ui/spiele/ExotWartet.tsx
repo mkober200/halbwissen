@@ -24,9 +24,6 @@ export function ExotWartet({ ansicht, zustand, ich, spieler }: WartetProps) {
       <BandBlock>
         <View style={styles.kopf}>
           <View style={styles.flex}>
-            <Schrift art="etikett">
-              {t('exot.aufgabe', { nummer: a.nummer, anzahl: a.anzahl })}
-            </Schrift>
             <Schrift art="ueberschrift">{a.thema}</Schrift>
           </View>
           <Schrift art="titel" style={styles.buchstabe}>

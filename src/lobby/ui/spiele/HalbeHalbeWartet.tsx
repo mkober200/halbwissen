@@ -29,9 +29,6 @@ export function HalbeHalbeWartet({ ansicht, zustand, ich, spieler }: WartetProps
       <BandBlock luft>
         <View style={styles.kopf}>
           <View style={styles.flex}>
-            <Schrift art="etikett">
-              {t('halbeHalbe.oben', { nummer: a.runde, anzahl: a.anzahl })}
-            </Schrift>
             <Schrift art="ueberschrift">{t('halbeHalbe.warten')}</Schrift>
           </View>
           <Timer

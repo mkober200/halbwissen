@@ -35,13 +35,11 @@ export function IchTrauWartet({ ansicht, ich, spieler }: WartetProps) {
       testID="itm-timer"
     />
   );
-  const oben = t('ichTrauMirDasZu.oben', { nummer: a.nummer, anzahl: a.anzahl });
 
   if (a.schritt === 'bieten') {
     return (
       <View style={styles.block} testID="itm-wartet">
         <ThemaBand
-          oben={oben}
           titel={a.thema}
           uhr={uhr(`bieten-${a.nummer}-${a.dran ?? ''}-${zahl}`, ICH_TRAU.bietenMs)}
         />
@@ -63,7 +61,7 @@ export function IchTrauWartet({ ansicht, ich, spieler }: WartetProps) {
           : t('ichTrauMirDasZu.wetteFrage', { name: bieter, zahl });
     return (
       <View style={styles.block} testID="itm-wartet">
-        <ThemaBand oben={oben} titel={a.thema} uhr={uhr(`wetten-${a.nummer}`, ICH_TRAU.wetteMs)} />
+        <ThemaBand titel={a.thema} uhr={uhr(`wetten-${a.nummer}`, ICH_TRAU.wetteMs)} />
         <Schrift art="ueberschrift" mittig testID="itm-wartet-text">
           {text}
         </Schrift>

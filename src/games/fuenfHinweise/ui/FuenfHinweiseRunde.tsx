@@ -95,9 +95,7 @@ export function HinweisListe({
       <BandBlock luft>
         <View style={styles.kopf}>
           <View style={styles.flex}>
-            <Schrift art="etikett">
-              {t('fuenfHinweise.oben', { nummer: offen.nummer, anzahl: offen.anzahl })}
-            </Schrift>
+            <Schrift art="etikett">{t('fuenfHinweise.oben')}</Schrift>
             <Schrift art="ueberschrift" testID="fh-art">
               {t(`fuenfHinweise.art.${offen.art ?? 'ding'}`)}
             </Schrift>

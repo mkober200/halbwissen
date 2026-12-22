@@ -841,7 +841,6 @@
     },
     "weiter": "Weiter",
     "fertig": "Fertig",
-    "frageVon": "Frage {{nummer}} von {{anzahl}}",
     "quelle": "Quelle: {{quelle}}",
     "keineEingabe": "keine Eingabe",
     "platz": "Platz {{platz}}",
@@ -901,7 +900,6 @@
     "abgebenOhne": "Stimme für {{name}}, ohne Einsatz"
   },
   "innereUhr": {
-    "durchgang": "Durchgang {{nummer}} von {{anzahl}}",
     "ziel": "Stopp nach genau",
     "sekunden_one": "{{zahl}} Sekunde",
     "sekunden_other": "{{zahl}} Sekunden",
@@ -962,7 +960,6 @@
     "zurueck": "{{betrag}} Chips auf {{name}}: Gleichstand, Einsatz zurück"
   },
   "glaubstDuMir": {
-    "sprecherVon": "Sprecher {{nummer}} von {{anzahl}}",
     "loesungWahr": "Die Behauptung stimmt.",
     "loesungUnsinn": "Die Behauptung ist Unsinn.",
     "nurDu": "Nur du siehst die Lösung. Ob du ehrlich bist, entscheidest du.",
@@ -1020,7 +1017,6 @@
     "sekunden": "{{zeit}} s"
   },
   "kennstDuMich": {
-    "rundeVon": "Runde {{nummer}} von {{anzahl}}",
     "nurDu": "Nur du siehst das. Antworte ehrlich: Je mehr dich richtig einschätzen, desto mehr Chips bekommst du.",
     "wasHat": "Was hat {{name}} gewählt?",
     "wieViel": "Wie viel setzt du darauf?",
@@ -1087,8 +1083,7 @@
     "zweitlaengste": "zweitlängste Serie"
   },
   "wundertuete": {
-    "tuete": "Tüte {{nummer}} von {{anzahl}}",
-    "versteigerung": "Tüte {{nummer}} von {{anzahl}} · Versteigerung",
+    "versteigerung": "Versteigerung",
     "hoechstgebot": "{{betrag}} Chips",
     "von": "Höchstgebot von {{name}}",
     "keinGebot": "Noch kein Gebot",
@@ -1222,7 +1217,6 @@
     "wetteFrage": "{{a}} gegen {{b}}: Wer gewinnt das Duell?",
     "setzenMit": "{{betrag}} Chips auf {{name}}",
     "setzenOhne": "Ohne Wette weiter",
-    "duellNummer": "Duell {{nummer}} von {{anzahl}}",
     "gegen": "gegen",
     "bereitText": "Legt das Handy zwischen euch. {{a}} sitzt unten, {{b}} oben. Jeder legt einen Daumen auf seine Hälfte. Wenn sie rot wird, tippen! Wer zu früh tippt, verliert den Durchgang. Wer zuerst zwei Durchgänge gewinnt, gewinnt das Duell.",
     "los": "Los geht's",
@@ -1243,7 +1237,7 @@
     "gesetztAuf": "{{betrag}} Chips auf {{name}}",
     "ohneWette": "ohne Wette",
     "lobbyAchtung": "Achtung …\nTippe, sobald die Farbe wechselt.",
-    "lobbyGegen": "Duell {{nummer}} von {{anzahl}} · gegen {{name}}",
+    "lobbyGegen": "Gegen {{name}}",
     "lobbyZeit": "{{ms}} ms",
     "lobbyWetten": "{{a}} gegen {{b}}. Die anderen wetten."
   },
@@ -1364,7 +1358,6 @@
     "gewaehlt": "{{name}} hat „{{antwort}}“ gewählt."
   },
   "summen": {
-    "summerVon": "Summer {{nummer}} von {{anzahl}}",
     "waehlen": "Such dir einen Song aus, den du summen kannst.",
     "waehlenText": "Die anderen dürfen nicht hinschauen. Danach hast du 20 Sekunden zum Summen.",
     "vorschlagA11y": "{{titel}} von {{interpret}}",
@@ -1389,7 +1382,6 @@
     "halbGeraten": "hat „{{titel}}“ fast erraten (halbe Chips)"
   },
   "emojiRaetsel": {
-    "raetselVon": "Rätsel {{nummer}} von {{anzahl}}",
     "gesucht": "Gesucht: {{art}}",
     "art": {
       "film": "ein Film",
@@ -1425,7 +1417,6 @@
     "lobbyNaechstes": "Nächstes Rätsel"
   },
   "umrisseFlaggen": {
-    "bildVon": "Bild {{nummer}} von {{anzahl}}",
     "frage": {
       "land": "Welches Land ist das?",
       "bundesland": "Welches Bundesland ist das?",
@@ -1485,7 +1476,6 @@
     "keinTreffer": "kein Treffer"
   },
   "exot": {
-    "aufgabe": "Aufgabe {{nummer}} von {{anzahl}}",
     "buchstabeA11y": "Anfangsbuchstabe {{buchstabe}}",
     "hinweis": "Je seltener, desto besser: Nur wer als Einziger eine richtige Antwort hat, bekommt Chips.",
     "eingabe": "Deine Antwort mit {{buchstabe}}",
@@ -1512,14 +1502,14 @@
     "beispiele": "Auch richtig gewesen: {{liste}}"
   },
   "erfundeneWahrheit": {
-    "duErfindest": "Begriff {{nummer}} von {{anzahl}} · Du erfindest",
+    "duErfindest": "Du erfindest",
     "wahreBedeutung": "Die wahre Bedeutung (nur du siehst sie)",
     "erfindenHinweis": "Erfinde eine falsche Bedeutung, die echt klingt. Wer darauf reinfällt, bringt dir +50.",
     "eingabe": "Deine erfundene Bedeutung",
     "zuNah": "Das ist zu nah an der Wahrheit. Denk dir was anderes aus.",
     "nichts": "Mir fällt nichts ein",
     "abgeben": "Abgeben",
-    "wasBedeutet": "Begriff {{nummer}} von {{anzahl}} · Was bedeutet das?",
+    "wasBedeutet": "Was bedeutet das?",
     "waehlenHinweis": "Eine Bedeutung ist wahr, eine hat {{name}} erfunden, eine ist ein Köder.",
     "aufloesungOben": "Auflösung",
     "herkunft": {
@@ -1536,7 +1526,6 @@
     "reingelegt_one": "hat {{count}} Spieler reingelegt",
     "reingelegt_other": "hat {{count}} Spieler reingelegt",
     "niemand": "Diesmal bekommt niemand Chips.",
-    "lobbyBegriff": "Begriff {{nummer}} von {{anzahl}}",
     "lobbyErfindet": "{{name}} denkt sich eine falsche Bedeutung aus. Überleg schon mal, was das Wort heißen könnte.",
     "lobbyAndereWaehlen": "Die anderen wählen jetzt.",
     "lobbyDeineErfindung": "Deine Erfindung: {{text}}",
@@ -1545,7 +1534,6 @@
     "lobbyKeineWahl": "Zeit um. Du hast nichts gewählt."
   },
   "einerMeinung": {
-    "frage": "Frage {{nummer}} von {{anzahl}}",
     "hinweis": "Schreib, was die meisten schreiben: +30 für jeden, der dasselbe hat.",
     "eingabe": "Deine Antwort",
     "nichts": "Weiß nichts",
@@ -1566,7 +1554,7 @@
     "lobbyHostLegt": "{{name}} legt zusammen. Ruft, was dasselbe meint!"
   },
   "fuenfHinweise": {
-    "oben": "Rätsel {{nummer}} von {{anzahl}} · Gesucht",
+    "oben": "Gesucht",
     "art": {
       "person": "eine Person",
       "ort": "ein Ort",
@@ -1596,7 +1584,6 @@
     }
   },
   "ichTrauMirDasZu": {
-    "oben": "Thema {{nummer}} von {{anzahl}}",
     "bietenHinweis": "Wie viele schaffst du in 60 Sekunden? Höchstens {{hoechstes}}.",
     "dran": "{{name}} ist dran",
     "hoechstesGebot": "Höchstes Gebot: {{zahl}} von {{name}}",
@@ -1640,7 +1627,6 @@
     "lobbyGewettet": "Deine Wette steht. Gleich seht ihr, ob {{name}} {{zahl}} schafft."
   },
   "halbeHalbe": {
-    "oben": "Runde {{nummer}} von {{anzahl}}",
     "verhandelt": "Jetzt laut verhandeln",
     "warten": "Die anderen wählen noch",
     "lobbyEigene": "Deine Karte: {{wahl}}",

@@ -37,7 +37,6 @@ type Props = RundenProps<GlaubstDuMirZustand, GlaubstDuMirAktion>;
  */
 export function GlaubstDuMirRunde(props: Props) {
   const { zustand: z, spieler, pausiert, senden } = props;
-  const { t } = useTranslation();
   const runde = z.runden[z.index];
   const am = glaubstDuMir.schritt(z).offen[0];
   // Was der Sprecher gewählt hat, solange er vorliest (pro Sprecher). Zum Vorlesen startet der
@@ -45,7 +44,6 @@ export function GlaubstDuMirRunde(props: Props) {
   const [vorlesen, setVorlesen] = useState<{ index: number; stimmt: boolean } | null>(null);
   if (!runde) return null;
   const sprecher = spielerMitId(spieler, runde.sprecher);
-  const oben = t('glaubstDuMir.sprecherVon', { nummer: z.index + 1, anzahl: z.runden.length });
 
   if (z.schritt === 'sprechen' && am) {
     return (
@@ -73,11 +71,7 @@ export function GlaubstDuMirRunde(props: Props) {
             }}
           />
         ) : (
-          <Sprechen
-            {...props}
-            oben={oben}
-            onWahl={(stimmt) => setVorlesen({ index: z.index, stimmt })}
-          />
+          <Sprechen {...props} onWahl={(stimmt) => setVorlesen({ index: z.index, stimmt })} />
         )}
       </Reihum>
     );
@@ -107,18 +101,14 @@ export function GlaubstDuMirRunde(props: Props) {
 }
 
 /** Nur der Sprecher sieht die Lösung und legt fest, was er sagt. */
-function Sprechen({
-  zustand: z,
-  oben,
-  onWahl,
-}: Props & { oben: string; onWahl: (stimmt: boolean) => void }) {
+function Sprechen({ zustand: z, onWahl }: Props & { onWahl: (stimmt: boolean) => void }) {
   const { t } = useTranslation();
   const runde = z.runden[z.index];
   if (!runde) return null;
   const { behauptung } = runde;
   return (
     <View style={styles.block}>
-      <FrageKopf oben={oben} frage={behauptung.behauptung} kompakt />
+      <FrageKopf frage={behauptung.behauptung} kompakt />
       <Merkzettel
         art={behauptung.wahr ? 'richtig' : 'falsch'}
         titel={behauptung.wahr ? t('glaubstDuMir.loesungWahr') : t('glaubstDuMir.loesungUnsinn')}

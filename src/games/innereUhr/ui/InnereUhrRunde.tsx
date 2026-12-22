@@ -59,7 +59,6 @@ export function InnereUhrRunde(props: Props) {
         {wetten ? (
           <>
             <FrageKopf
-              oben={t('innereUhr.durchgang', { nummer: z.index + 1, anzahl: z.zielzeiten.length })}
               frage={t('innereUhr.zielKurz', { count: ziel, zahl: formatiereZiel(ziel) })}
             />
             {/* Nur auf sich selbst (DECISIONS.md): kein Name zu wählen, nur der Einsatz. */}
@@ -79,12 +78,7 @@ export function InnereUhrRunde(props: Props) {
             />
           </>
         ) : (
-          <>
-            <Schrift art="etikett" gedaempft mittig>
-              {t('innereUhr.durchgang', { nummer: z.index + 1, anzahl: z.zielzeiten.length })}
-            </Schrift>
-            <Messung ziel={ziel} wer={am} senden={senden} />
-          </>
+          <Messung ziel={ziel} wer={am} senden={senden} />
         )}
       </Reihum>
     );

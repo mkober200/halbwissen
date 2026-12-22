@@ -32,10 +32,7 @@ export function UmrisseWartet({ ansicht, zustand, ich }: WartetProps) {
   if (!a.aktuell) return null;
   return (
     <View style={styles.block} testID="umrisse-wartet">
-      <FrageKopf
-        oben={t('umrisseFlaggen.bildVon', { nummer: a.index + 1, anzahl: a.anzahl })}
-        frage={t(`umrisseFlaggen.frage.${a.aktuell.motiv}`)}
-      />
+      <FrageKopf frage={t(`umrisseFlaggen.frage.${a.aktuell.motiv}`)} />
       <BildKarte bild={a.aktuell} hoechstens={150} />
       {tipp ? (
         <Schrift

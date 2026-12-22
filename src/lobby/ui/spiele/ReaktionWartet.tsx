@@ -27,7 +27,6 @@ export function ReaktionWartet({ ansicht, spieler }: WartetProps) {
   };
   return (
     <FrageKopf
-      oben={t('reaktion.duellNummer', { nummer: a.aktuell + 1, anzahl: a.duelle.length })}
       frage={
         a.schritt === 'wetten'
           ? t('reaktion.lobbyWetten', namen)

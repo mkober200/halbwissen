@@ -91,14 +91,13 @@ function Kopf({
   titel,
   uhr = true,
 }: Props & { oben?: string; titel?: string; uhr?: boolean }) {
-  const { t } = useTranslation();
   const lobby = useLobbyZug();
   const offen = ansicht(z);
   const schritt = ichTrauMirDasZu.schritt(z);
   const wer = schritt.offen[0] ?? z.teilnehmer[0] ?? '';
   return (
     <ThemaBand
-      oben={oben ?? t('ichTrauMirDasZu.oben', { nummer: offen.nummer, anzahl: offen.anzahl })}
+      oben={oben}
       titel={titel ?? offen.thema}
       uhr={
         uhr && schritt.timerMs !== null ? (
@@ -119,12 +118,21 @@ function Kopf({
 }
 
 /** Der farbige Kopf mit Thema und Uhr; auch für die Lobby-Ansicht der Wartenden. */
-export function ThemaBand({ oben, titel, uhr }: { oben: string; titel: string; uhr: ReactNode }) {
+export function ThemaBand({
+  oben,
+  titel,
+  uhr,
+}: {
+  /** Kleine Zeile über dem Thema; der Durchgang steht im Kopfschild. */
+  oben?: string;
+  titel: string;
+  uhr: ReactNode;
+}) {
   return (
     <BandBlock luft>
       <View style={styles.kopf}>
         <View style={styles.flex}>
-          <Schrift art="etikett">{oben}</Schrift>
+          {oben ? <Schrift art="etikett">{oben}</Schrift> : null}
           <Schrift art="ueberschrift" testID="itm-thema">
             {titel}
           </Schrift>

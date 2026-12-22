@@ -45,7 +45,6 @@ export function WerVonUnsLobby({ ansicht, eigenes, ich, spieler, pausiert, frist
   }
 
   if (ansicht.schritt !== 'abstimmen') return null;
-  const oben = t('partie.frageVon', { nummer: ansicht.index + 1, anzahl: ansicht.anzahl });
   const text = frageText(frage, t('partie.pikant'));
   const selbst = spielerMitId(spieler, ich);
   const nameVon = (id: SpielerId | null) => (id ? spielerMitId(spieler, id).name : '');
@@ -53,7 +52,7 @@ export function WerVonUnsLobby({ ansicht, eigenes, ich, spieler, pausiert, frist
   if (eigenes && ansicht.offen.includes(ich)) {
     return (
       <MeinZug key={`abstimmen-${ansicht.index}`} spieler={selbst} frist={frist}>
-        <FrageKopf oben={oben} frage={text} kompakt />
+        <FrageKopf frage={text} kompakt />
         <SiegerwetteEingabe
           spieler={ansicht.teilnehmer.map((id) => spielerMitId(spieler, id))}
           chips={selbst.chips}
@@ -87,7 +86,7 @@ export function WerVonUnsLobby({ ansicht, eigenes, ich, spieler, pausiert, frist
       : t('partie.keineEingabe');
   return (
     <Warten abgegeben={abgegeben} offen={ansicht.offen} spieler={spieler}>
-      <FrageKopf oben={oben} frage={text} />
+      <FrageKopf frage={text} />
     </Warten>
   );
 }

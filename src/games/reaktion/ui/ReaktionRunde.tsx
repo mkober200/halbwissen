@@ -210,9 +210,6 @@ function DuellAnsicht({
     return (
       <View style={styles.block} testID="re-bereit">
         <BandBlock>
-          <Schrift art="etikett" mittig>
-            {t('reaktion.duellNummer', { nummer: z.aktuell + 1, anzahl: z.duelle.length })}
-          </Schrift>
           <View style={styles.gegen}>
             <View style={styles.person}>
               <Avatar wahl={a.avatar} groesse={64} stimmung="dran" />
@@ -343,11 +340,7 @@ function DuellAllein({
   return (
     <View style={styles.feld} testID="re-allein">
       <Schrift art="etikett" mittig>
-        {t('reaktion.lobbyGegen', {
-          nummer: z.aktuell + 1,
-          anzahl: z.duelle.length,
-          name: gegner.name,
-        })}
+        {t('reaktion.lobbyGegen', { name: gegner.name })}
       </Schrift>
       <Haelfte
         name={spielerMitId(spieler, ich).name}

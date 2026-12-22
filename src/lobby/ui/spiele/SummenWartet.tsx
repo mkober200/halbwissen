@@ -21,7 +21,6 @@ export function SummenWartet({ ansicht, spieler }: WartetProps) {
   const summer = a.summer[a.index];
   if (!summer) return null;
   const name = spielerMitId(spieler, summer).name;
-  const oben = t('summen.summerVon', { nummer: a.index + 1, anzahl: a.summer.length });
   const satz =
     a.schritt === 'waehlen'
       ? t('summen.lobbyWaehlt', { name })
@@ -31,7 +30,7 @@ export function SummenWartet({ ansicht, spieler }: WartetProps) {
   return (
     <View style={styles.zeile} testID="summen-wartet">
       <View style={styles.flex}>
-        <FrageKopf oben={oben} frage={satz} />
+        <FrageKopf frage={satz} />
       </View>
       {a.schritt === 'summen' ? (
         // Die Zeit läuft beim Host; hier zeigt die Uhr sie nur an.

@@ -155,9 +155,6 @@ function Verhandeln(props: Props & { warten?: boolean }) {
       <BandBlock luft>
         <View style={styles.kopf}>
           <View style={styles.flex}>
-            <Schrift art="etikett">
-              {t('halbeHalbe.oben', { nummer: offen.runde, anzahl: offen.anzahl })}
-            </Schrift>
             <Schrift art="ueberschrift">
               {t(warten ? 'halbeHalbe.warten' : 'halbeHalbe.verhandelt')}
             </Schrift>
@@ -293,7 +290,6 @@ function Aufloesung(props: Props) {
   return (
     <View style={styles.block} testID="aufloesung">
       <ErgebnisKopf
-        oben={t('halbeHalbe.oben', { nummer: offen.runde, anzahl: offen.anzahl })}
         // Erst wenn alle Karten offen liegen, sonst nimmt der Kopf das Ergebnis vorweg.
         wert={
           offenZahl >= gesamt
