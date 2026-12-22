@@ -38,8 +38,8 @@ export const NACHRUECKEN_MINDESTENS = 500;
 export const BONUS = {
   /** Schätz & Wette: beste Schätzung (6.1; DECISIONS.md „Chips im Gleichgewicht“: 150 statt 100). */
   besteSchaetzung: 150,
-  /** Wer von uns …?: richtiger Tipp (6.11; DECISIONS.md „Chips im Gleichgewicht“: 50 statt 100). */
-  richtigerTipp: 50,
+  /** Wer von uns …?: richtiger Tipp (6.11; DECISIONS.md „Wer von uns …?: richtiger Tipp +100“, Lars 23.12.). */
+  richtigerTipp: 100,
   /** Innere Uhr: geringste Abweichung pro Durchgang (6.16). */
   innereUhrBester: 150,
   /** Ganz ehrlich: Anzahl der Ja-Stimmen genau getroffen (DECISIONS.md: 100 statt 150). */

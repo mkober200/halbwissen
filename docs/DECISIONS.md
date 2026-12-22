@@ -3130,3 +3130,23 @@ Format pro Eintrag:
   2. Nach einem Neustart der App des Hosts zählte seine neue Sitzung die Stände wieder von vorn (oder ab dem letzten gesicherten Stand). Die Handys der anderen hielten sie für veraltet und blieben stehen, bis die Zählung aufgeholt hatte; nach einer beendeten Partie erschien die nächste Partie bei niemandem. Jetzt zählt jede Host-Sitzung ab der Uhrzeit weiter und liegt damit immer über allem, was dieses Handy früher gesendet hat.
   3. Wer aussetzte oder auf das nächste Spiel wartete und seine App neu startete, bekam seine letzte eigene Sicht von vorher noch einmal und sah einen alten Zug, bis sich der Stand das nächste Mal änderte. Jetzt gilt eine eigene Sicht nur, wenn man mitspielt oder sie neuer ist als der Stand. Auch das Host-Handy zeigt nichts Eigenes, solange sein Spieler nicht mitspielt.
 - **Begründung:** Lars' Testrunde am 22.12.: Zweimal blieb ein einzelnes Handy stehen. Er will solche Hänger finden, bevor sie beim Spielen stören (Projekt-Chat 22.12. 23:25 MEZ: „ja mach 1 und 2“). Die Prüfung läuft nicht in `npm run check` (40 Partien je Spiel dauern gut zwei Minuten); ein kurzer Lauf mit 12 Partien ist Teil der Tests. Nicht abgedeckt sind die Bildschirme selbst (die Bots tippen nicht auf Knöpfe) und echte Handys.
+
+## 2026-12-23 · Wer von uns …?: richtiger Tipp +100
+
+- **Betrifft:** SPEC 6.11, DECISIONS „Chips im Gleichgewicht“, src/engine/scoring.ts (`BONUS.richtigerTipp`)
+- **Entscheidung:** Wer auf den Spieler mit den meisten Stimmen getippt hat, bekommt +100 statt +50. Alles andere bleibt: kein Bonus bei Gleichstand an der Spitze, Wette doppelt oder nichts, bei lauter gleichen Stimmen Einsatz zurück, gleiche Zahl an Fragen. Andere Spiele ändern sich nicht (der Wert wird nur hier benutzt).
+  - Spielkarte „Wer von uns …?“:
+    - Prinzip: Wer aus der Runde passt am besten?
+    - 1. Lies die Frage. 2. Stimme geheim für jemanden und setze Chips darauf, dass er die meisten Stimmen bekommt. 3. Wer die meisten Stimmen hat, wird aufgedeckt. Wer für wen gestimmt hat, bleibt geheim.
+    - Chips: Auf den mit den meisten Stimmen getippt +100, bei Gleichstand nicht. Wetten: richtig doppelt, falsch weg. Haben alle gleich viele Stimmen, bekommt jeder seinen Einsatz zurück.
+- **Begründung:** Nachrechnung der Chips am 22.12.2026: Wer von uns brachte im Schnitt nur etwa 60 (4 Spieler) bzw. 30 Chips (6 und 8 Spieler) und lag damit klar hinten. Lars wählte per Karte „Ja, +100“. Damit im Schnitt etwa 115 / 60 / 65 (Lobby) und im Mittelfeld. Spielkarte und Erklärung (Text, Chips-Bild, Stimme) angepasst.
+
+## 2026-12-23 · Innere Uhr: Wette auf jeden
+
+- **Betrifft:** DECISIONS „Innere Uhr: Wette nur auf sich selbst“ (überholt), Spielkarte „Innere Uhr“, Erklärung
+- **Entscheidung:** Bei Innere Uhr setzt man wie bei Chipturm, Ruhige Hand, Was fehlt?, Buchstabensalat und Höher oder tiefer darauf, wer am genauesten stoppt, auch auf sich selbst (Siegerwette). Gewettet wird weiter geheim im eigenen Zug vor der eigenen Messung, am einen Handy und in der Lobby. Gewinnziel und Gleichstand wie bei allen Siegerwetten: richtig doppelt, falsch weg; bei Gleichstand vorn bekommt zurück, wer auf einen der Gleichen gesetzt hat.
+  - Spielkarte „Innere Uhr“:
+    - Prinzip: Stoppe genau nach der genannten Zeit, ohne Uhr.
+    - 1. Lies die Zielzeit und setze Chips auf den, der am genauesten stoppt. 2. Tippe auf Start, dann verschwindet die Uhr. 3. Tippe auf Stopp, wenn die Zeit um ist.
+    - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg.
+- **Begründung:** Lars am 22.12.2026 auf die Frage, ob man in den Geschicklichkeitsspielen auf alle setzen können soll: „ne mach das bei innere uhr auch noch“. Damit fällt die frühere Sorge (jemand könnte absichtlich schlecht stoppen) bewusst weg.

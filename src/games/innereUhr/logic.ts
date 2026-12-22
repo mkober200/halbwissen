@@ -1,9 +1,9 @@
 /**
  * Innere Uhr (SPEC 6.16): nach der Zielzeit stoppen, ohne Uhr. Die Zeit misst die Oberfläche
  * und gibt nur die fertige Dauer an die Engine (DECISIONS.md), so bleibt die Engine
- * deterministisch. Vor dem eigenen Versuch setzt jeder geheim 0–300 Chips darauf, dass er selbst
- * am genauesten stoppt (Siegerwette nur auf sich selbst, DECISIONS.md „Innere Uhr: Wette nur
- * auf sich selbst“), sonst könnte man absichtlich schlecht stoppen.
+ * deterministisch. Vor dem eigenen Versuch setzt jeder geheim 0–300 Chips darauf, wer am
+ * genauesten stoppt, auch auf sich selbst (Siegerwette wie in den anderen Geschicklichkeits-
+ * spielen, DECISIONS.md „Innere Uhr: Wette auf jeden“).
  */
 import {
   type Minispiel,
@@ -239,8 +239,6 @@ export const innereUhr: Minispiel<InnereUhrZustand, InnereUhrAktion> = {
         if (!offen(z).includes(aktion.spieler) || !wettetGerade(z, aktion.spieler))
           return fehler('nicht-offen');
         const wette = { auf: aktion.auf, einsatz: aktion.einsatz };
-        // Nur auf sich selbst: Wer auf andere setzt, könnte absichtlich schlecht stoppen.
-        if (wette.einsatz > 0 && wette.auf !== aktion.spieler) return fehler('nur-auf-sich-selbst');
         const grund = pruefeSiegerwette(wette, z.teilnehmer, kontext.chips[aktion.spieler] ?? 0);
         if (grund) return fehler(grund);
         return erfolg({
@@ -317,7 +315,7 @@ export const innereUhr: Minispiel<InnereUhrZustand, InnereUhrAktion> = {
     if (!spieler) return { typ: 'weiter' };
     if (zufall.zahl() < 0.05) return { typ: 'zeitAbgelaufen', spieler };
     if (wettetGerade(z, spieler)) {
-      const wette = zufallsWette([spieler], kontext.chips[spieler] ?? 0, () => zufall.zahl());
+      const wette = zufallsWette(z.teilnehmer, kontext.chips[spieler] ?? 0, () => zufall.zahl());
       return { typ: 'wette', spieler, ...wette };
     }
     const ziel = (z.zielzeiten[z.index] ?? 10) * 1000;

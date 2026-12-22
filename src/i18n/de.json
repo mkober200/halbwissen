@@ -344,15 +344,15 @@
       "schritt1": "Lies die Frage.",
       "schritt2": "Stimme geheim für jemanden und setze Chips darauf, dass er die meisten Stimmen bekommt.",
       "schritt3": "Wer die meisten Stimmen hat, wird aufgedeckt. Wer für wen gestimmt hat, bleibt geheim.",
-      "chips": "Auf den mit den meisten Stimmen getippt +50, bei Gleichstand nicht. Wetten: richtig doppelt, falsch weg. Haben alle gleich viele Stimmen, bekommt jeder seinen Einsatz zurück."
+      "chips": "Auf den mit den meisten Stimmen getippt +100, bei Gleichstand nicht. Wetten: richtig doppelt, falsch weg. Haben alle gleich viele Stimmen, bekommt jeder seinen Einsatz zurück."
     },
     "innereUhr": {
       "name": "Innere Uhr",
       "prinzip": "Stoppe genau nach der genannten Zeit, ohne Uhr.",
-      "schritt1": "Lies die Zielzeit und setze Chips darauf, dass du am genauesten stoppst.",
+      "schritt1": "Lies die Zielzeit und setze Chips auf den, der am genauesten stoppt.",
       "schritt2": "Tippe auf Start, dann verschwindet die Uhr.",
       "schritt3": "Tippe auf Stopp, wenn die Zeit um ist.",
-      "chips": "Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wette nur auf dich selbst: richtig doppelt, falsch weg."
+      "chips": "Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg."
     },
     "glaubstDuMir": {
       "name": "Glaubst du mir?",
@@ -1061,8 +1061,8 @@
     "ergebnisTitel_one": "Ziel: {{zahl}} Sekunde",
     "ergebnisTitel_other": "Ziel: {{zahl}} Sekunden",
     "daneben": "{{sekunden}} s daneben!",
-    "wetteFrage": "Wie viel setzt du darauf, dass du am genauesten stoppst?",
-    "aufMich": "{{betrag}} Chips auf mich",
+    "wetteFrage": "Wer stoppt am genauesten?",
+    "setzenMit": "{{betrag}} Chips auf {{name}}",
     "zielKurz_one": "Diesmal: {{zahl}} Sekunde",
     "zielKurz_other": "Diesmal: {{zahl}} Sekunden"
   },

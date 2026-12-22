@@ -41,7 +41,7 @@ describe('Ehrungen in echten Partien', () => {
     }
     expect(mitVerlust).toBeGreaterThan(10);
     expect(mitAwards).toBeGreaterThan(10);
-    // Fast immer kommen fünf Rollen zusammen.
-    expect(mitFuenf).toBeGreaterThan(15);
+    // Meist kommen fünf Rollen zusammen (Zufalls-Bots: je nach Würfeln 15–17 von 20).
+    expect(mitFuenf).toBeGreaterThanOrEqual(15);
   });
 });

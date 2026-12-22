@@ -80,9 +80,9 @@
     "dauer": 36.6
   },
   "innereUhr": {
-    "pruefsumme": "e07d4db87da6d1fb",
-    "ab": [0, 7.68, 13.92, 21.76, 24.8],
-    "dauer": 45.88
+    "pruefsumme": "2cb8f9a73a5c5933",
+    "ab": [0, 7.6, 13.04, 20.96, 24],
+    "dauer": 45
   },
   "kennstDuMich": {
     "pruefsumme": "4512521e2eb5962a",
@@ -120,9 +120,9 @@
     "dauer": 43.72
   },
   "werVonUns": {
-    "pruefsumme": "f88d2638b83988f2",
-    "ab": [0, 10.08, 17.68, 23.36],
-    "dauer": 36.52
+    "pruefsumme": "8c7bc4ebcfe7b3ed",
+    "ab": [0, 9.92, 17.6, 23.28],
+    "dauer": 36.76
   },
   "wundertuete": {
     "pruefsumme": "119ca926dcc0221c",

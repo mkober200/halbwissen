@@ -566,7 +566,7 @@ describe('Partie in der Lobby (SPEC 18.4)', () => {
     w.server.vermittler.setzeVerbunden(code, a.ich, true);
     await w.setze();
     expect(draht(a.verbindung.sicht().partie)).toEqual(draht(host.verbindung.sicht().partie));
-    expect(a.verbindung.sicht().partie?.spieler.find((s) => s.id === a.ich)?.chips).toBe(1100);
+    expect(a.verbindung.sicht().partie?.spieler.find((s) => s.id === a.ich)?.chips).toBe(1150);
     expect(a.verbindung.sicht().raum.mitglieder.every((m) => m.anwesend)).toBe(true);
   });
 
