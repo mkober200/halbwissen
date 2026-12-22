@@ -237,6 +237,18 @@ export class GastSitzung implements Sitzung {
           this.zuFrueh.privat = nachricht;
           return;
         }
+        // Wer gerade nicht mitspielt (setzt aus oder wartet auf das nächste Spiel), hat nichts
+        // Eigenes. In der Datenbank liegt dann noch seine letzte Sicht von vorher: Sie darf nicht
+        // wieder auftauchen, sonst zeigt sein Handy einen alten Zug. Nur eine Sicht, die neuer
+        // ist als der Stand, gehört schon zum nächsten.
+        if (
+          this.partie &&
+          !this.partie.spieler.some((sp) => sp.id === this.ich) &&
+          nachricht.version <= this.version
+        ) {
+          this.begruesst = true;
+          return;
+        }
         this.begruesst = true;
         this.privatVersion = nachricht.version;
         this.privat = nachricht.sicht;

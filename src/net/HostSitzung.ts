@@ -101,7 +101,11 @@ export class HostSitzung implements Sitzung {
     this.beiAbgeloest = o.beiAbgeloest ?? (() => {});
     this.raum = o.raum;
     this.zustand = o.snapshot?.zustand ?? null;
-    this.version = (o.snapshot?.version ?? 0) + 1;
+    // Jede Host-Sitzung zählt ab der Uhrzeit weiter, also über allem, was dieses Handy früher
+    // gesendet hat. Sonst zählten die anderen nach einem Neustart der App des Hosts dessen neue
+    // Stände als veraltet und blieben stehen: Der Snapshot kann ein paar Stände alt sein, und
+    // ohne Snapshot (Warteraum, neue Partie) finge die Zählung wieder bei 1 an.
+    this.version = Math.max((o.snapshot?.version ?? 0) + 1, Math.floor(this.uhr.jetzt()));
     this.anwesend = new Set([o.ich]);
     this.leitung = o.dienst.verbinde(o.raum.code, true);
     this.leitung.kenne(o.raum.mitglieder.map((m) => m.id));
@@ -134,7 +138,11 @@ export class HostSitzung implements Sitzung {
       istHost: true,
       raum: this.raum,
       partie: this.zustand ? oeffentlicheSicht(this.zustand) : null,
-      privat: this.zustand ? privateSicht(this.zustand, this.ich) : null,
+      // Wer gerade nicht mitspielt (z. B. nach einer Zeit offline), hat nichts Eigenes; wie bei
+      // den Mitspielern (`GastSitzung`).
+      privat: this.zustand?.spieler.some((s) => s.id === this.ich)
+        ? privateSicht(this.zustand, this.ich)
+        : null,
       frist: frist
         ? { name: frist.name, dauerMs: frist.dauerMs, endet: frist.endet, restMs: frist.restMs }
         : null,

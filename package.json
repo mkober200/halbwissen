@@ -18,6 +18,7 @@
     "icons": "tsx scripts/icons.ts",
     "contrast:check": "tsx scripts/contrast-check.ts",
     "sim": "tsx scripts/sim.ts",
+    "lobby:haenger": "tsx scripts/lobby-haenger.ts",
     "test:firebase": "npx -y firebase-tools@13 emulators:exec --only auth,database --project demo-halbwissen \"tsx scripts/firebase-emulator.ts\"",
     "test:firebase:echt": "FIREBASE_ECHT=1 tsx scripts/firebase-emulator.ts",
     "content:dedupe": "tsx scripts/dedupe.ts",

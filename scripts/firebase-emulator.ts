@@ -21,6 +21,7 @@ import type { Baum } from '../src/net/firebase/baum';
 import { BaumFehler, pfade, SERVER_ZEIT } from '../src/net/firebase/baum';
 import { echterBaum } from '../src/net/firebase/echterBaum';
 import { FirebaseDienst } from '../src/net/firebase/FirebaseDienst';
+import { type JagdHandy, type JagdWelt, jageHaenger } from '../src/net/haengerjagd';
 import { LobbyVerbindung } from '../src/net/LobbyVerbindung';
 import { spieleUeberNetz } from '../src/net/netzsimulation';
 import {
@@ -36,6 +37,10 @@ const PROJEKT = 'demo-halbwissen';
 const ECHT = process.env.FIREBASE_ECHT === '1';
 /** So lange braucht die Datenbank höchstens, bis alle Handys eine Änderung haben. */
 const RUHE_MS = ECHT ? 500 : 120;
+/** Seeds der Hänger-Jagd; mit `JAGD=11,12,13` andere oder mehr. */
+const JAGD_SEEDS = (process.env.JAGD ?? '11').split(',').filter(Boolean).map(Number);
+/** Nur die Hänger-Jagd, ohne die übrigen Teile. */
+const NUR_JAGD = process.env.NUR_JAGD === '1';
 let appNr = 0;
 const apps: ReturnType<typeof initializeApp>[] = [];
 let geprueft = 0;
@@ -385,6 +390,112 @@ async function ganzePartie(seed: number): Promise<void> {
 }
 
 /**
+ * Hänger-Jagd (DECISIONS.md „Lobby: Hänger-Jagd“): ganze Partien, bei denen Handys vom Netz gehen,
+ * die App schließen oder den Raum verlassen und wiederkommen, auch das des Hosts. Hier mit der
+ * echten Bibliothek: Was ein Handy ohne Netz schreibt, schickt sie beim Wiederkommen nach.
+ */
+async function haengerJagd(seed: number): Promise<void> {
+  const uhr = new TestUhr();
+  const zufall = new Zufall(seed);
+  const anlegen = testAnleger(zufall);
+  const wuerfel = () => zufall.zahl();
+  const setze = async () => {
+    await schlafe(RUHE_MS);
+  };
+  const vor = async (ms: number) => {
+    const ziel = uhr.jetzt() + ms;
+    await setze();
+    for (;;) {
+      const faellig = uhr.naechsteFaellig();
+      if (faellig === null || faellig > ziel) break;
+      uhr.vor(Math.max(0, faellig - uhr.jetzt()));
+      await setze();
+    }
+    uhr.vor(ziel - uhr.jetzt());
+    await setze();
+  };
+  /** Tritt bei; antwortet kein Host, läuft die Frist des Beitritts mit der Testuhr ab. */
+  const betritt = async (g: Geraet, code: string, name: string, zuschauen: boolean) => {
+    const aufruf = g.dienst.tritBei(code, { name, avatar: null }, zuschauen);
+    let fertig = false;
+    void aufruf.finally(() => {
+      fertig = true;
+    });
+    for (let runde = 0; runde < 200 && !fertig; runde += 1) {
+      await schlafe(100);
+      if (runde % 10 === 9) uhr.vor(1_000);
+    }
+    if (!fertig) return 'beitritt-wird-nicht-fertig';
+    const zugang = await aufruf;
+    if (!zugang.ok) return zugang.grund;
+    const verbindung = new LobbyVerbindung({ dienst: g.dienst, zugang: zugang.wert, uhr, anlegen });
+    await setze();
+    return verbindung;
+  };
+  const alsJagd = (g: Geraet, verbindung: LobbyVerbindung, name: string, code: string) => {
+    const handy: JagdHandy = {
+      ich: verbindung.sicht().ich,
+      name,
+      verbindung,
+      trenne: (weg) => (weg ? goOffline(g.db) : goOnline(g.db)),
+      kommeZurueck: async () => {
+        const neu = await betritt(g, code, name, false);
+        if (typeof neu === 'string') return neu;
+        handy.verbindung = neu;
+        return 'drin';
+      },
+    };
+    return handy;
+  };
+  const tritBei: JagdWelt['tritBei'] = async (code, name, zuschauen = false) => {
+    const g = geraet(wuerfel, uhr);
+    const verbindung = await betritt(g, code, name, zuschauen);
+    return typeof verbindung === 'string' ? verbindung : alsJagd(g, verbindung, name, code);
+  };
+  const lauf = await jageHaenger(
+    seed,
+    {
+      setze,
+      vor,
+      tritBei,
+      raumMit: async (anzahl) => {
+        const g = geraet(wuerfel, uhr);
+        const zugang = await g.dienst.erstelleRaum(
+          { name: 'Host', avatar: null },
+          TEST_EINSTELLUNGEN,
+        );
+        if (!zugang.ok) throw new Error(`Raum nicht erstellt: ${zugang.grund}`);
+        const code = zugang.wert.raum.code;
+        codes.add(code);
+        const verbindung = new LobbyVerbindung({
+          dienst: g.dienst,
+          zugang: zugang.wert,
+          uhr,
+          anlegen,
+        });
+        await setze();
+        const gaeste: JagdHandy[] = [];
+        for (let i = 1; i < anzahl; i += 1) {
+          const gast = await tritBei(code, `Gast ${i}`);
+          if (typeof gast === 'string') throw new Error(`Beitritt abgelehnt: ${gast}`);
+          gaeste.push(gast);
+        }
+        return { host: alsJagd(g, verbindung, 'Host', code), gaeste, code };
+      },
+    },
+    { partien: 2, stoerRate: 0.06 },
+  );
+  for (const g of geraete) goOnline(g.db);
+  await setze();
+  const stoerungen = Object.values(lauf.stoerungen).reduce((a, b) => a + b, 0);
+  console.log(
+    `    Seed ${seed}: ${lauf.schritte} Schritte, ${stoerungen} Störungen, Spiele: ${lauf.spiele.join(', ')}`,
+  );
+  gleich(lauf.fehler, [], `Hänger-Jagd (Seed ${seed}): kein Handy bleibt stehen`);
+  pruefe(lauf.endstand, `Hänger-Jagd (Seed ${seed}) erreicht den Endstand`);
+}
+
+/**
  * Kontaktformular (DECISIONS.md „Kontaktformular in der App“): nur im Emulator, damit im echten
  * Projekt keine Test-Nachrichten liegen bleiben, die nur die Konsole löschen kann.
  */
@@ -433,11 +544,26 @@ async function main(): Promise<void> {
     ['Raum, Beitritt, Partie und Regeln', raumUndRegeln],
     ['Host-Wechsel', hostWechsel],
     ['Ganze Partie mit Bots', () => ganzePartie(4)],
+    ...JAGD_SEEDS.map(
+      (seed) =>
+        [`Hänger-Jagd mit Ausfällen (Seed ${seed})`, () => haengerJagd(seed)] as [
+          string,
+          () => Promise<void>,
+        ],
+    ),
     ...(ECHT ? [] : ([['Kontaktformular', kontaktformular]] as [string, () => Promise<void>][])),
   ];
   for (const [name, teil] of teile) {
+    if (NUR_JAGD && !name.startsWith('Hänger-Jagd')) continue;
     const start = Date.now();
-    await teil();
+    try {
+      await teil();
+    } catch (grund) {
+      // Auch nach einem Fehler bleibt kein Test-Raum liegen.
+      for (const g of geraete) goOnline(g.db);
+      await raeumeAuf().catch(() => {});
+      throw grund;
+    }
     await raeumeAuf();
     console.log(`ok  ${name} (${((Date.now() - start) / 1000).toFixed(1)} s)`);
   }
