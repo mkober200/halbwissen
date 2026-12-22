@@ -2609,3 +2609,13 @@ Format pro Eintrag:
   - Die Lobby baut die Verbindung zu Firebase erst beim Anmelden auf, nicht beim App-Start. Sonst belegte jedes geöffnete Handy eine der gleichzeitigen Verbindungen des Tarifs.
   - Store-Texte (Entwurf) in `docs/store/store-texte.md` und `store.config.json`; Vorgaben, Altersfreigabe, Vorschlag zu Werbung und Käufen, Firebase-Plan in `docs/store/veroeffentlichung.md`. Werbung und Käufe sind nicht gebaut (CLAUDE.md: keine Zahlungs- und Werbe-SDKs in Version 1).
 - **Begründung:** Apple und Google verlangen eine feste Kennung und nur nötige Berechtigungen; eine unbenutzte Mikrofon-Abfrage führt bei Apple zur Ablehnung. Ohne Querformat in der Info.plist ließe sich der große Bildschirm auf dem iPhone nicht drehen.
+
+## 2026-12-22 · Walze-Klang durchgehend, Trommelwirbel gleich laut
+
+- **Betrifft:** Auslosung als Walze, Trommelwirbel vor dem Zwischenstand, „Klänge selbst errechnet“
+- **Entscheidung:**
+  - Die Klacks der Walze kommen aus einer einzigen, selbst errechneten Datei (`walze.wav`, `npm run klaenge`), die genau im Takt der Bewegung läuft: ein Klack, wenn die Lücke zwischen zwei Kacheln die Markierung passiert, am Ende ein tieferer Klack, wenn die Walze steht. Vor dem Ziel laufen immer 65 Kacheln durch, auch mit weniger Spielen (Lobby, Hausregeln), damit die Datei immer passt.
+  - Die Walze bremst jetzt gleichmäßiger ab (quadratisch statt kubisch). Vorher kroch die letzte Kachel fast eine Sekunde ohne Klang.
+  - Wer die Walze überspringt, hört sofort nichts mehr. Dasselbe gilt in der Lobby, wenn der Host weiterschaltet.
+  - Der Trommelwirbel vor dem Zwischenstand bleibt die ganzen 3,6 Sekunden gleich laut (vorher leiser Anfang und lautes Anschwellen am Ende). Er blendet kurz ein, und der Schlussschlag ist nicht lauter als der Wirbel. Länge und Ablauf bleiben gleich.
+- **Begründung:** Lars (22.12.): Der Walze-Sound war nicht durchgehend und lief nach dem Überspringen weiter (viele einzelne Klacks kurz hintereinander verschluckt das Handy). Der Trommelwirbel wurde ihm am Ende zu laut, er soll auf einem Level bleiben.
