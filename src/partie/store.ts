@@ -5,7 +5,9 @@
 import { create } from 'zustand';
 
 import { ladeGebuendeltePools } from '../content/gebuendelt';
+import { mitEigenen } from '../content/eigene';
 import { useEinstellungsStore } from '../einstellungen/store';
+import i18n from '../i18n';
 import { FluechtigerGesehenSpeicher, type GesehenSpeicher } from '../content/gesehen';
 import { type Gesehen, inhaltsQuelle, type Pools } from '../content/ziehen';
 import type { Schwierigkeit } from '../engine/minispiel';
@@ -75,8 +77,14 @@ let dienste: Dienste = {
   appStand: () => null,
   // Mit Vollversion mischen sich die Zusatzpakete unter die Fragen (DECISIONS „Zusatzpakete der Vollversion“).
   // In der Lobby zieht der Host, also zählt seine Vollversion.
-  pools: () =>
-    ladeGebuendeltePools({ vollversion: useEinstellungsStore.getState().werte.vollversion }),
+  // Eigene Fragen (Insider-Paket) gehören auch zur Vollversion und kommen zuerst dran.
+  pools: () => {
+    const { vollversion, eigeneFragen } = useEinstellungsStore.getState().werte;
+    return mitEigenen(ladeGebuendeltePools({ vollversion }), vollversion ? eigeneFragen : [], {
+      erklaerung: i18n.t('eigeneFragen.erklaerung'),
+      quelle: i18n.t('eigeneFragen.quelle'),
+    });
+  },
   schwierigkeit: () => 2,
   jetzt: () => Date.now(),
   seed: () => Math.floor(Math.random() * 2 ** 31),

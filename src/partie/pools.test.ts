@@ -23,3 +23,23 @@ describe('Zusatzpakete beim Ziehen (DECISIONS „Zusatzpakete der Vollversion“
     expect(paketEintraege()).toBeGreaterThan(900);
   });
 });
+
+describe('Eigene Fragen beim Ziehen (DECISIONS „Insider-Paket: eigene Fragen der Runde“)', () => {
+  afterEach(() => useEinstellungsStore.setState({ werte: STANDARD_EINSTELLUNGEN }));
+  const eigeneFragen = [
+    { nr: 1, spiel: 'werVonUns' as const, text: 'Wer von uns lacht am lautesten?', ab18: false },
+  ];
+  const hatEigene = () =>
+    holeDienste()
+      .pools()
+      .werVonUns.some((e) => e.id === 'eig-000001');
+
+  it('nimmt eigene Fragen nur mit Vollversion', () => {
+    useEinstellungsStore.setState({ werte: { ...STANDARD_EINSTELLUNGEN, eigeneFragen } });
+    expect(hatEigene()).toBe(false);
+    useEinstellungsStore.setState({
+      werte: { ...STANDARD_EINSTELLUNGEN, eigeneFragen, vollversion: true },
+    });
+    expect(hatEigene()).toBe(true);
+  });
+});

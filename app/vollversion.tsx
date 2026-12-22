@@ -91,6 +91,7 @@ export default function Vollversion() {
         <View style={styles.liste}>
           <Schrift>{t('vollversion.vorteilWerbung')}</Schrift>
           <Schrift>{t('vollversion.vorteilPakete', { anzahl: ZUSATZPAKETE.length })}</Schrift>
+          <Schrift>{t('vollversion.vorteilEigene')}</Schrift>
           <Schrift>{t('vollversion.vorteilEinmal')}</Schrift>
           <Schrift gedaempft>{t('vollversion.vorteilSpiele')}</Schrift>
         </View>

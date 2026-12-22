@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { eigeneFragenSchema } from '../content/eigene';
 import { type AvatarWahl, leseAvatar } from '../engine/avatar';
 import { type Startchips, STARTCHIPS_WAHL } from '../engine/scoring';
 import { TEMPI, type TempoName } from '../engine/timer';
@@ -53,6 +54,8 @@ export const einstellungenSchema = z.object({
    * gleicht beim Start ab. Der Wert hier hilft, wenn der Store gerade nicht erreichbar ist.
    */
   vollversion: z.boolean().catch(false),
+  /** Insider-Paket: eigene Fragen der Runde, nur auf diesem Handy (gehört zur Vollversion). */
+  eigeneFragen: eigeneFragenSchema,
   /** Hausregel „Joker an/aus“ (SPEC 8, 15.2), gilt für die nächsten Partien auf diesem Handy. */
   joker: z.boolean().catch(true),
   /**

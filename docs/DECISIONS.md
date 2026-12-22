@@ -2812,3 +2812,14 @@ Format pro Eintrag:
   - **Stechen:** Bei mehr als 3 und mehr als 6 Beteiligten sind die Figuren kleiner, die Auflösung nutzt ab 8 Beteiligten zwei Spalten.
   - **Bewusst geblieben:** Im Endstand scrollt „Ganze Rangliste“ weiter, wenn man sie aufklappt.
 - **Begründung:** Der Nutzer will kein Scrollen in Spielbildschirmen. Am 22.12.2026 hat er zur Liste der Koordinatorin geschrieben „ja mach bei punkt 1 …“ (kleine Handys wie das iPhone SE so anpassen, dass man nicht mehr scrollen muss) und „okay mach beides“ (auch große Runden mit 7 bis 12 Spielern auf normalen Handys); zwei Spalten gelten weiter erst ab 8 Spielern, kleine Runden auf normalen Handys sollen bleiben, wie sie sind. Feste Regeln je Handygröße reichen dafür nicht: Wie hoch ein Bildschirm wird, hängt von Fragelänge, Spielerzahl, Gleichstand und Schriftumbruch ab. Darum misst die App und ändert nur, was sonst scrollen würde. Ein Verkleinern des ganzen Bildschirms wurde verworfen: Tippflächen fielen unter 48 pt, und Regler und Skill-Spiele rechnen mit Bildschirm-Koordinaten.
+
+## 2026-12-22 · Insider-Paket: eigene Fragen der Runde
+
+- **Betrifft:** Vollversion, Einstellungen, Ziehen der Fragen in Wer von uns …?, Ganz ehrlich und Glaubst du mir?.
+- **Entscheidung:**
+  - Mit der Vollversion schreibt die Runde unter Einstellungen > Eigene Fragen eigene Fragen für Wer von uns …? und Ganz ehrlich und eigene Behauptungen für Glaubst du mir? (mit „Stimmt“ oder „Unsinn“). 10 bis 140 Zeichen, höchstens 300 Fragen. Jede Frage kann „Nur mit 18+“ sein.
+  - Die Fragen liegen nur auf diesem Handy (Einstellung `eigeneFragen`, IDs `eig-000001` fortlaufend). Sie kommen in der Partie vor allen fertigen Fragen dran; was schon gespielt wurde, kommt wie sonst erst wieder, wenn alles andere durch ist. Ohne Vollversion werden sie nicht gezogen, bleiben aber gespeichert.
+  - In der Lobby zieht der Host, darum kommen seine eigenen Fragen. Die gerade gespielte Frage steht dann wie jede andere im Spielstand (Datenschutz ergänzt).
+  - Bei eigenen Behauptungen steht in der Auflösung „Eine eigene Behauptung aus eurer Runde.“ Wer die Behauptung geschrieben hat, kennt die Antwort; das nimmt die Runde in Kauf.
+  - Eigene Fragen prüft kein Faktencheck und kein Wortfilter; die Runde ist selbst verantwortlich.
+- **Begründung:** Lars hat das Insider-Paket ausgewählt (22.12.) und auf der Karte „Auch für Glaubst du mir?“ gewählt.

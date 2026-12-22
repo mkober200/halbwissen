@@ -6,10 +6,13 @@
  * 18+-Schalter und Skill-Spiele“): In Spielen mit Stufen kommt zuerst die gewählte Stufe, dann
  * Mittel, dann der Rest. Einträge der Altersstufe „erwachsen“ kommen nur mit 18+-Schalter; bei
  * Wer von uns …? und Ganz ehrlich kommen sie dann zuerst, damit sich 18+ danach anfühlt.
+ * Noch davor kommen die eigenen Fragen der Runde (DECISIONS.md „Insider-Paket: eigene Fragen
+ * der Runde“).
  */
 import type { InhaltsQuelle } from '../engine/partie';
 import type { Schwierigkeit } from '../engine/minispiel';
 import type { Zufall } from '../engine/zufall';
+import { istEigen } from './eigene';
 import type { BasisEintrag } from './schema';
 import type { InhaltsSpiel } from './registry';
 
@@ -72,7 +75,9 @@ function rang(e: Ziehbar, a: Poolauswahl): number {
         ? 1
         : 2;
   const frech = a.frechZuerst && a.stufe.ab18 && e.altersstufe !== 'erwachsen' ? 1 : 0;
-  return stufenRang * 2 + frech;
+  // Eigene Fragen der Runde (Insider-Paket) kommen vor allen fertigen dran.
+  const fertig = istEigen(e.id) ? 0 : 1;
+  return fertig * 10 + stufenRang * 2 + frech;
 }
 
 export function ziehe<T extends Ziehbar>(pool: readonly T[], a: Poolauswahl): T[] {

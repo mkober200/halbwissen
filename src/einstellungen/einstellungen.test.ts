@@ -43,6 +43,7 @@ describe('Schema der Einstellungen (SPEC 15.1)', () => {
       abgewaehlteSpiele: [],
       tempo: 'normal',
       vollversion: false,
+      eigeneFragen: [],
       startchips: 1000,
       wortfilter: false,
     });

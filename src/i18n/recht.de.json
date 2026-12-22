@@ -30,7 +30,7 @@
       {
         "titel": "Was nur auf deinem Gerät bleibt",
         "absaetze": [
-          "Dein Name und deine Figur, deine Einstellungen (zum Beispiel Sound, Musik, Hausregeln), die Namen deiner Mitspieler, welche Fragen schon gespielt wurden, wie oft jemand ein Spiel schon kennt (für die kurze Einblendung statt der ganzen Spielkarte) eine laufende Partie (für „Partie fortsetzen?“) und ob du die Vollversion gekauft hast speichert die App nur auf deinem Gerät. Wir bekommen diese Daten nicht.",
+          "Dein Name und deine Figur, deine Einstellungen (zum Beispiel Sound, Musik, Hausregeln), die Namen deiner Mitspieler, welche Fragen schon gespielt wurden, wie oft jemand ein Spiel schon kennt (für die kurze Einblendung statt der ganzen Spielkarte) eine laufende Partie (für „Partie fortsetzen?“), eure eigenen Fragen (Einstellungen > Eigene Fragen) und ob du die Vollversion gekauft hast speichert die App nur auf deinem Gerät. Wir bekommen diese Daten nicht.",
           "Das Speichern ist nötig, damit die App so funktioniert, wie du es willst (§ 25 Abs. 2 Nr. 2 TDDDG). Du löschst alles, indem du die App löschst."
         ]
       },
@@ -39,7 +39,7 @@
         "absaetze": [
           "Wenn du eine Lobby öffnest oder mit einem Code beitrittst, nutzen wir Firebase von Google (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) als Auftragsverarbeiter.",
           "Anmeldung: Die App meldet dein Gerät anonym an (Firebase Authentication). Dabei entsteht eine zufällige Nutzerkennung, die auf deinem Gerät gespeichert bleibt, damit du nach einem Neustart auf deinen Platz zurückkommst. Google verarbeitet dabei auch deine IP-Adresse und Gerätedaten (User-Agent), um Missbrauch zu verhindern, und speichert die IP-Adresse laut eigener Angabe einige Wochen. Firebase Authentication wird in den USA verarbeitet. Die Kennung selbst enthält nichts über dich. Firebase löscht jede anonyme Kennung automatisch 30 Tage nach ihrer Erstellung; danach meldet die App dein Gerät beim nächsten Mal neu an.",
-          "Spielraum: Für die Dauer der Partie speichert die Realtime Database (Rechenzentrum in Belgien) den Raumcode, die Namen und Figuren der Teilnehmer, ob jemand spielt oder zuschaut, die Beitrittszeit, den Spielstand und eure Antworten, auch eingetippte Texte. Geheime Infos (zum Beispiel deine eigene Rolle) sieht nur dein Gerät.",
+          "Spielraum: Für die Dauer der Partie speichert die Realtime Database (Rechenzentrum in Belgien) den Raumcode, die Namen und Figuren der Teilnehmer, ob jemand spielt oder zuschaut, die Beitrittszeit, den Spielstand und eure Antworten, auch eingetippte Texte. Spielt der Host eigene Fragen, steht die gerade gespielte Frage ebenfalls im Spielstand. Geheime Infos (zum Beispiel deine eigene Rolle) sieht nur dein Gerät.",
           "Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO: Ohne diese Daten kann die Lobby, die du nutzen willst, nicht laufen.",
           "Löschung: Verlässt der letzte Spieler den Raum, wird der Raum mit allen Daten sofort gelöscht. Wer einen Raum verlässt oder entfernt wird, wird sofort aus dem Raum gelöscht. Räume, die niemand schließt, löscht ein automatischer Aufräum-Auftrag spätestens 25 Stunden, nachdem sich das Handy der Spielleitung zuletzt gemeldet hat.",
           "Übermittlung in die USA: Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert (Angemessenheitsbeschluss der EU-Kommission, Art. 45 DSGVO). Zusätzlich gelten die Standardvertragsklauseln der EU-Kommission. Mehr dazu: firebase.google.com/support/privacy"

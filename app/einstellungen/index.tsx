@@ -39,6 +39,7 @@ export default function Einstellungen() {
   const farbsehschwaeche = useEinstellung('farbsehschwaeche');
   const bewegung = useEinstellung('bewegung');
   const vollversion = useVollversion();
+  const eigeneFragen = useEinstellung('eigeneFragen');
   // Die Einwilligung zur Werbung lässt sich jederzeit ändern, solange Werbung kommt (DSGVO Art. 7).
   const werbeAuswahl = !vollversion && werbeDienst().art === 'admob';
   const Weiter = symbol.weiter;
@@ -70,6 +71,16 @@ export default function Einstellungen() {
         titel={vollversion ? t('vollversion.gekauftKurz') : t('vollversion.titel')}
         onPress={() => router.push('/vollversion')}
         testID="einstellungen-vollversion"
+      />
+      <Knopf
+        art="zweit"
+        titel={
+          eigeneFragen.length > 0
+            ? t('eigeneFragen.knopfAnzahl', { anzahl: eigeneFragen.length })
+            : t('eigeneFragen.knopf')
+        }
+        onPress={() => router.push('/eigene-fragen')}
+        testID="einstellungen-eigene-fragen"
       />
 
       <Karte style={styles.gruppe}>
