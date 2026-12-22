@@ -12,6 +12,8 @@ import {
   type Schritt,
   type Schrittergebnis,
   durchgangAus,
+  serieVon,
+  spielerInBloecken,
 } from '../../engine/minispiel';
 import {
   BONUS,
@@ -157,6 +159,7 @@ export const kennstDuMich: Minispiel<KennstDuMichZustand, KennstDuMichAktion, En
   saeule: 'soziales',
   minSpieler: 3,
   langsam: false,
+  amStueck: true,
   einstieg: false,
   geheimeSchluessel: ['antwort', 'tipps'],
 
@@ -170,7 +173,10 @@ export const kennstDuMich: Minispiel<KennstDuMichZustand, KennstDuMichAktion, En
   start(kontext, inhalte, zufall) {
     const teilnehmer = kontext.spieler.map((s) => s.id);
     const anzahl = personenAnzahl(teilnehmer.length, kontext.modus);
-    const personen = zufall.mischen(teilnehmer).slice(0, Math.min(anzahl, inhalte.length));
+    const personen = spielerInBloecken(teilnehmer, anzahl, serieVon(kontext), zufall).slice(
+      0,
+      inhalte.length,
+    );
     const runden = personen.map((id, i) => ({ person: id, frage: inhalte[i] as EntwederOder }));
     return naechste(
       {

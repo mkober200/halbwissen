@@ -21,6 +21,7 @@ import {
   type Schritt,
   type Schrittergebnis,
   durchgangAus,
+  serieVon,
 } from '../../engine/minispiel';
 import {
   bonusPosten,
@@ -196,6 +197,7 @@ export const umrisseFlaggen: Minispiel<UmrisseFlaggenZustand, UmrisseFlaggenAkti
   saeule: 'wissen',
   minSpieler: 3,
   langsam: false,
+  amStueck: true,
   einstieg: false,
   geheimeSchluessel: ['bilder', 'tipps'],
 
@@ -214,7 +216,7 @@ export const umrisseFlaggen: Minispiel<UmrisseFlaggenZustand, UmrisseFlaggenAkti
     // Leicht zuerst, dann schwerer (SPEC 6.7); gleich schwere in zufälliger Reihenfolge.
     const bilder = zufall
       .mischen([...inhalte])
-      .slice(0, lobby ? UMRISSE_FLAGGEN.lobbyBilder : UMRISSE_FLAGGEN.bilder)
+      .slice(0, (lobby ? UMRISSE_FLAGGEN.lobbyBilder : UMRISSE_FLAGGEN.bilder) * serieVon(kontext))
       .sort((a, b) => a.schwierigkeit - b.schwierigkeit);
     const z: UmrisseFlaggenZustand = {
       teilnehmer: kontext.spieler.map((s) => s.id),

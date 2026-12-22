@@ -281,6 +281,7 @@ export const exot: Minispiel<ExotZustand, ExotAktion, Aufgabe> = {
   // Zu dritt wenig Sinn (DECISIONS.md „Exot und Einer Meinung erst ab 4 Spielern“).
   minSpieler: 4,
   langsam: true,
+  amStueck: true,
   einstieg: false,
   geheimeSchluessel: ['aufgaben', 'eingaben', 'stimmen'],
 

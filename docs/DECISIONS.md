@@ -3150,3 +3150,15 @@ Format pro Eintrag:
     - 1. Lies die Zielzeit und setze Chips auf den, der am genauesten stoppt. 2. Tippe auf Start, dann verschwindet die Uhr. 3. Tippe auf Stopp, wenn die Zeit um ist.
     - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg.
 - **Begründung:** Lars am 22.12.2026 auf die Frage, ob man in den Geschicklichkeitsspielen auf alle setzen können soll: „ne mach das bei innere uhr auch noch“. Damit fällt die frühere Sorge (jemand könnte absichtlich schlecht stoppen) bewusst weg.
+
+## 2026-12-23 · Ein Spiel am Stück über mehrere Runden
+
+- **Betrifft:** DECISIONS „Eigene Rundenzahl: Finale an oder aus, Spiele wiederholen“, Engine (Rundenplan, Zwischenstand), 16 Spiele, Hausregeln, Anleitung, Vollversion, Store-Texte
+- **Entscheidung:** Ist bei eigener Rundenzahl nur ein Spiel an, kommt es nicht mehr jede Runde neu, sondern läuft am Stück:
+  - Eine Spielkarte (und Walze) nur am Anfang. Das Banner zählt durch, zum Beispiel bei 3 Runden Schätz & Wette „Frage 4 von 9“.
+  - Nach jeder Runde (Block von Durchgängen) kommt der normale Zwischenstand mit den Chips dieser Runde, dann geht dasselbe Spiel ohne Spielkarte weiter. Der Rettungsring gilt wie zu Beginn jeder Runde.
+  - Chips pro Durchgang wie gewohnt. Ein Bonus für den Besten des ganzen Spiels (z. B. Emoji-Rätsel, Umrisse & Flaggen) kommt einmal am Ende, über alle Runden.
+  - Gilt für alle Spiele mit Durchgängen: Schätz & Wette, Wer von uns …?, Ganz ehrlich, Einer Meinung, Erfundene Wahrheit, Fünf Hinweise, Emoji-Rätsel, Umrisse & Flaggen, Ich trau mir das zu, Exot, Innere Uhr, Wundertüte, Reaktion, Halbe-halbe, Glaubst du mir?, Kennst du mich?. Bei Glaubst du mir? und Kennst du mich? kommt jeder Spieler einmal je Runde dran, nie zweimal direkt hintereinander. Umrisse & Flaggen wird über das ganze Spiel schwerer.
+  - Nicht am Stück: Summen (jeder summt eigene Songs) und Spiele, die ohnehin ein einziger Durchgang sind (Fachgebiet, Top 10, Zeitstrahl, Höher oder tiefer, Chipturm, Der Topf, Was fehlt?, Ruhige Hand, Buchstabensalat). Sie kommen weiter jede Runde als neues Spiel.
+  - Veto geht bei einem Spiel am Stück nicht. Joker der ersten Runde gelten für das ganze Spiel. Wer neu dazukommt oder in der Lobby zurückkommt, steigt erst nach dem ganzen Spiel ein; wer im Zwischenstand gehen muss, fehlt auch im weiterlaufenden Spiel.
+- **Begründung:** Lars am 23.12.2026: „kann man jetzt ein spiel was normalerweise 3 durchgänge hätte mit 9 spielen ohne dass man immer nach 3 neu anfangen muss? und werden oben die banner mit durchgängen auch angepasst“, dann „wie A aber bonus am ende zwischenstände ganz normal“ und auf die Empfehlung, nach jedem 3er-Block den Zwischenstand zu zeigen: „okay dann mach das so“. Dazu: „schau auch ob das alles bei jedem spiel sinn ergibt“.

@@ -73,6 +73,12 @@ export type StartKontext = {
   klauen?: Readonly<Record<SpielerId, SpielerId>>;
   /** Gewählte Schwierigkeit der Partie (1 Leicht, 2 Mittel, 3 Schwer); fehlt = Mittel. */
   schwierigkeit?: Schwierigkeit;
+  /**
+   * Eigene Rundenzahl: Kommt dasselbe Spiel mehrere Runden hintereinander, läuft es am Stück mit
+   * so vielen Blöcken seiner Durchgänge (DECISIONS.md „Ein Spiel am Stück über mehrere Runden“).
+   * Fehlt = 1. Nur bei Spielen mit `amStueck`.
+   */
+  serie?: number;
 };
 
 export type AktionsKontext = {
@@ -188,6 +194,11 @@ export interface Minispiel<Z, A extends { typ: string }, I = never> extends Rund
    * ohne Angabe nicht erlaubt.
    */
   zeitHalbieren?: boolean;
+  /**
+   * Kann über mehrere Runden am Stück laufen: `start` versteht `serie` und spielt dann so viele
+   * Blöcke seiner Durchgänge (DECISIONS.md „Ein Spiel am Stück über mehrere Runden“).
+   */
+  amStueck?: boolean;
   /** Wie viele Inhaltseinträge ein Auftritt braucht (0 = generiert). */
   inhaltsbedarf(spielerzahl: number, modus: Modus): number;
 }
@@ -271,4 +282,29 @@ export function groesste(werte: Readonly<Record<SpielerId, number>>): SpielerId[
   if (eintraege.length === 0) return [];
   const max = Math.max(...eintraege.map(([, w]) => w));
   return eintraege.filter(([, w]) => w === max).map(([id]) => id);
+}
+
+/** Wie viele Blöcke ein Auftritt am Stück spielt (mindestens 1). */
+export function serieVon(kontext: Pick<StartKontext, 'serie'>): number {
+  return Math.max(1, Math.floor(kontext.serie ?? 1));
+}
+
+/**
+ * Für Spiele, in denen jeder Durchgang einem Spieler gehört (Sprecher, Person): `anzahl` je Block,
+ * jeder Block neu gemischt, und nie derselbe Spieler zweimal direkt hintereinander.
+ */
+export function spielerInBloecken(
+  teilnehmer: readonly SpielerId[],
+  anzahl: number,
+  bloecke: number,
+  zufall: Zufall,
+): SpielerId[] {
+  const ergebnis: SpielerId[] = [];
+  for (let b = 0; b < bloecke; b += 1) {
+    let block = zufall.mischen([...teilnehmer]).slice(0, anzahl);
+    const letzter = ergebnis[ergebnis.length - 1];
+    if (block.length > 1 && block[0] === letzter) block = [...block.slice(1), block[0]!];
+    ergebnis.push(...block);
+  }
+  return ergebnis;
 }

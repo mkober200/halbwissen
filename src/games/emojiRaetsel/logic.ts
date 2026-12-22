@@ -19,6 +19,7 @@ import {
   type Schritt,
   type Schrittergebnis,
   durchgangAus,
+  serieVon,
 } from '../../engine/minispiel';
 import { bonusPosten, buendeleListen, type PostenListe, staffelPosten } from '../../engine/posten';
 import { EMOJI_RAETSEL } from '../../engine/scoring';
@@ -151,6 +152,7 @@ export const emojiRaetsel: Minispiel<EmojiRaetselZustand, EmojiRaetselAktion, Em
   saeule: 'skill',
   minSpieler: 3,
   langsam: false,
+  amStueck: true,
   einstieg: false,
   geheimeSchluessel: ['raetsel', 'versuche'],
 
@@ -165,7 +167,9 @@ export const emojiRaetsel: Minispiel<EmojiRaetselZustand, EmojiRaetselAktion, Em
   },
 
   start(kontext, inhalte, zufall) {
-    const anzahl = kontext.modus === 'lobby' ? EMOJI_RAETSEL.lobbyRaetsel : EMOJI_RAETSEL.raetsel;
+    const anzahl =
+      (kontext.modus === 'lobby' ? EMOJI_RAETSEL.lobbyRaetsel : EMOJI_RAETSEL.raetsel) *
+      serieVon(kontext);
     const z: EmojiRaetselZustand = {
       teilnehmer: kontext.spieler.map((s) => s.id),
       modus: kontext.modus,

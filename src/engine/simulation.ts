@@ -3,6 +3,7 @@
  * Bots machen meist gültige, manchmal ungültige Eingaben, lassen Timer ablaufen und nutzen das
  * Host-Menü. Geprüft wird nach jedem Schritt, dass nichts hängt und alle Regeln halten.
  */
+import { MINISPIELE, SPIEL_IDS } from '../games';
 import { nochZiehen } from './joker';
 import { postenAbweichung } from './posten';
 import { stechenZufallsAktion } from './stechen';
@@ -212,8 +213,10 @@ export function pruefeRegeln(z: PartieZustand): string[] {
   }
   const ids = z.plan.map((p) => p.id);
   // Ein Spiel darf durch ein Veto zweimal vorkommen (DECISIONS.md „Veto immer nutzbar“), aber nie
-  // direkt hintereinander und nie mit denselben Inhalten.
-  if (ids.some((id, i) => i > 0 && ids[i - 1] === id))
+  // direkt hintereinander und nie mit denselben Inhalten. Ausnahme: Die Runde hat mit eigener
+  // Rundenzahl nur ein einziges Spiel gewählt.
+  const nurEines = new Set(ids.filter((id) => id !== 'finale')).size === 1;
+  if (!nurEines && ids.some((id, i) => i > 0 && ids[i - 1] === id))
     fehler.push(`Spiel direkt hintereinander: ${ids.join(',')}`);
   const inhaltIds = z.plan.flatMap((p) => p.inhalte.map((e) => e.id));
   if (new Set(inhaltIds).size !== inhaltIds.length) fehler.push(`Inhalt doppelt: ${ids.join(',')}`);
@@ -357,10 +360,21 @@ export function spielePartie(
     const id = naechsteId();
     return { id, name: `Bot ${id}`, avatar: null };
   });
+  // Jede vierte Partie: Vollversion mit eigener Rundenzahl und nur einem Spiel. Das läuft dann
+  // am Stück (DECISIONS.md „Ein Spiel am Stück über mehrere Runden“).
+  const eigene =
+    seed % 4 === 0
+      ? {
+          runden: 2 + zufall.ganz(5),
+          finale: zufall.zahl() < 0.5,
+          nurSpiele: [zufall.waehle(SPIEL_IDS.filter((id) => MINISPIELE[id].minSpieler <= n))],
+        }
+      : {};
   const start = neuePartie({
     modus,
     laenge,
     spieler,
+    ...eigene,
     seed: zufall.ganz(2 ** 31),
     inhalte: testInhalte(),
     // Alle drei Schwierigkeiten abwechselnd (Merk dir das, Buchstabensalat).

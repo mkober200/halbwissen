@@ -11,6 +11,7 @@ import {
   type Schritt,
   type Schrittergebnis,
   durchgangAus,
+  serieVon,
 } from '../../engine/minispiel';
 import {
   fuegePostenZusammen,
@@ -181,6 +182,7 @@ export const innereUhr: Minispiel<InnereUhrZustand, InnereUhrAktion> = {
   saeule: 'skill',
   minSpieler: 3,
   langsam: false,
+  amStueck: true,
   einstieg: true,
   geheimeSchluessel: ['wetten'],
 
@@ -192,7 +194,7 @@ export const innereUhr: Minispiel<InnereUhrZustand, InnereUhrAktion> = {
   inhaltsbedarf: () => 0,
 
   start(kontext, _inhalte, zufall) {
-    const anzahl = durchgaenge(kontext.spieler.length, kontext.modus);
+    const anzahl = durchgaenge(kontext.spieler.length, kontext.modus) * serieVon(kontext);
     return {
       teilnehmer: kontext.spieler.map((s) => s.id),
       // Jeder Durchgang hat eine andere Zielzeit.

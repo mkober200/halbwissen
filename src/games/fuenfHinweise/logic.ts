@@ -206,6 +206,7 @@ export const fuenfHinweise: Minispiel<FuenfHinweiseZustand, FuenfHinweiseAktion,
   saeule: 'wissen',
   minSpieler: 3,
   langsam: false,
+  amStueck: true,
   einstieg: false,
   geheimeSchluessel: ['raetsel', 'versuche'],
 

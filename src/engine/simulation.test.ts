@@ -27,7 +27,10 @@ describe('Ehrungen in echten Partien', () => {
     let mitVerlust = 0;
     let mitAwards = 0;
     let mitFuenf = 0;
-    for (let seed = 1; seed <= 20; seed += 1) {
+    // Jede vierte Partie der Simulation hat nur ein Spiel (eigene Rundenzahl); die zählen hier
+    // nicht, sonst fehlen Rollen. So bleiben es 20 gemischte Partien.
+    const seeds = Array.from({ length: 27 }, (_, i) => i + 1).filter((s) => s % 4 !== 0);
+    for (const seed of seeds.slice(0, 20)) {
       const { zustand } = spielePartie(seed);
       if (!zustand?.endstand) continue;
       const werte = Object.values(zustand.statistik);

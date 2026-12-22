@@ -61,7 +61,7 @@ Die Vollversion ist ein einmaliger Kauf, kein Abo. Sie bringt:
 • keine Werbung, und am einen Handy spielt ihr ohne Internet, so lange ihr wollt,
 • 11 Zusatzpakete mit über 3.000 neuen Fragen, von Sport bis Liebe & Beziehung, jede in Leicht, Mittel oder Schwer. Jedes Paket könnt ihr einzeln an- und ausschalten,
 • eigene Fragen über eure Runde,
-• eine eigene Rundenzahl, mit oder ohne Finale. So geht auch euer Lieblingsspiel Runde für Runde,
+• eine eigene Rundenzahl, mit oder ohne Finale. So geht auch euer Lieblingsspiel am Stück,
 • so viele Spiele abwählen, wie ihr wollt.
 In der Lobby reicht eine Vollversion im Raum, dann spielen alle mit den Zusatzpaketen.
 

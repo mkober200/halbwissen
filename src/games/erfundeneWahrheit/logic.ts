@@ -232,6 +232,7 @@ export const erfundeneWahrheit: Minispiel<
   saeule: 'bluff',
   minSpieler: 3,
   langsam: true,
+  amStueck: true,
   einstieg: false,
   geheimeSchluessel: ['begriffe', 'mischungen', 'optionen', 'wahlen'],
 

@@ -8,7 +8,7 @@
  * etwas. Zwei Runden mit neuen Gruppen.
  */
 import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
-import { durchgangAus, ichZuerst, nurEigene } from '../../engine/minispiel';
+import { durchgangAus, ichZuerst, nurEigene, serieVon } from '../../engine/minispiel';
 import type { Posten } from '../../engine/posten';
 import { HALBE_HALBE } from '../../engine/scoring';
 import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
@@ -237,6 +237,7 @@ export const halbeHalbe: Minispiel<HalbeHalbeZustand, HalbeHalbeAktion> = {
   saeule: 'bluff',
   minSpieler: 3,
   langsam: true,
+  amStueck: true,
   einstieg: false,
   geheimeSchluessel: ['wahlen'],
 
@@ -247,7 +248,7 @@ export const halbeHalbe: Minispiel<HalbeHalbeZustand, HalbeHalbeAktion> = {
     return {
       modus: kontext.modus,
       teilnehmer,
-      gruppen: loseGruppen(teilnehmer, HALBE_HALBE.runden, zufall),
+      gruppen: loseGruppen(teilnehmer, HALBE_HALBE.runden * serieVon(kontext), zufall),
       runde: 0,
       schritt: 'verhandeln',
       wahlen: {},
