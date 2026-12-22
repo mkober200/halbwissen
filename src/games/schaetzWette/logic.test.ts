@@ -33,6 +33,7 @@ const zug = (s: string, wert: number, auf: string | null = null, einsatz = 0) =>
   wette(s, auf, einsatz),
   schaetze(s, wert),
 ];
+const zeitUm = (s: string) => ({ typ: 'zeitAbgelaufen' as const, spieler: s });
 const spiele = (aktionen: Parameters<typeof spieleRunde>[3], z: SchaetzWetteZustand = start()) =>
   spieleRunde(schaetzWette, z, spieler, aktionen);
 const eigenes = (z: SchaetzWetteZustand, id: string) =>
@@ -113,9 +114,38 @@ describe('Schätz & Wette (SPEC 6.1 mit Siegerwette)', () => {
     const { chips } = spiele([
       ...zug('s1', 100, 's3', 50),
       ...zug('s2', 10, 's1', 50),
+      // Erst läuft die Zeit beim Wetten ab, dann beim Schätzen.
+      { typ: 'zeitAbgelaufen', spieler: 's3' },
       { typ: 'zeitAbgelaufen', spieler: 's3' },
     ]);
     expect(chips).toEqual({ s1: 150 - 50, s2: 50 });
+  });
+
+  it('läuft die Zeit beim Wetten ab, verfällt nur die Wette: Schätzen geht noch', () => {
+    const nachWette = spiele([{ typ: 'zeitAbgelaufen', spieler: 's1' }]).zustand;
+    // Keine Wette, aber s1 ist weiter dran und schätzt jetzt.
+    expect(nachWette.wetten).toEqual({ s1: null });
+    expect('s1' in nachWette.schaetzungen).toBe(false);
+    expect(schaetzWette.schritt(nachWette)).toMatchObject({
+      name: 'schaetzen',
+      offen: ['s1', 's2', 's3'],
+    });
+    expect(eigenes(nachWette, 's1').teil).toBe('schaetzung');
+    // In der Lobby beginnt damit eine neue Frist für die Schätzung.
+    expect(schaetzWette.zug?.(nachWette, 's1')?.name).toBe('schaetzung-0');
+    // Eine Wette nimmt die Engine jetzt nicht mehr an.
+    expect(schaetzWette.reduce(nachWette, wette('s1', 's2', 50), kontext())).toEqual({
+      ok: false,
+      grund: 'nicht-offen',
+    });
+
+    const { zustand, chips } = spiele(
+      [schaetze('s1', 100), ...zug('s2', 10, 's1', 50), ...zug('s3', 500)],
+      nachWette,
+    );
+    // s1 trifft genau und bekommt die +150, obwohl die Wett-Zeit abgelaufen war.
+    expect(zustand.ergebnisse[0]?.gewinner).toEqual(['s1']);
+    expect(chips).toEqual({ s1: 150, s2: 50 });
   });
 
   it('geht ein Spieler, bekommt zurück, wer auf ihn gesetzt hat', () => {
@@ -127,16 +157,13 @@ describe('Schätz & Wette (SPEC 6.1 mit Siegerwette)', () => {
   });
 
   it('wertet keine Eingabe als Einsatz 0 (SPEC 4.7)', () => {
-    const { chips } = spiele(
-      spieler.map((s) => ({ typ: 'zeitAbgelaufen' as const, spieler: s.id })),
-    );
+    const { chips } = spiele(spieler.flatMap((s) => [zeitUm(s.id), zeitUm(s.id)]));
     expect(chips).toEqual({});
   });
 
   it('löst ohne Gewinner auf, wenn niemand geschätzt hat', () => {
-    const { zustand } = spiele(
-      spieler.map((s) => ({ typ: 'zeitAbgelaufen' as const, spieler: s.id })),
-    );
+    // Bei jedem läuft die Zeit zweimal ab: erst beim Wetten, dann beim Schätzen.
+    const { zustand } = spiele(spieler.flatMap((s) => [zeitUm(s.id), zeitUm(s.id)]));
     expect(zustand.schritt).toBe('aufloesung');
     expect(zustand.ergebnisse[0]?.gewinner).toEqual([]);
   });

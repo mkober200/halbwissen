@@ -42,7 +42,7 @@ type Props = {
   testID?: string;
 };
 
-/** Ab hier warnt der Timer (SPEC 4.8: letzte 5 Sekunden). */
+/** Ab hier warnt der Timer (SPEC 4.8: letzte 5 Sekunden): rot und jede Sekunde eine Vibration. */
 export const WARNZEIT_MS = 5000;
 const TAKT_MS = 100;
 const STRICH = 8;
@@ -54,7 +54,8 @@ const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 /**
  * Ring-Timer mit Restsekunden. Er rechnet gegen eine feste Endzeit, damit er auch bei
  * ruckelnder Darstellung nicht abdriftet. In den letzten 5 Sekunden wird er rot und das
- * Handy vibriert einmal kurz, am Ende noch einmal (SPEC 4.8, 16.5).
+ * Handy vibriert jede Sekunde einmal kurz (bei 5, 4, 3, 2 und 1), am Ende noch einmal
+ * (SPEC 4.8, 16.5, DECISIONS.md „Timer: in den letzten 5 Sekunden vibriert es jede Sekunde“).
  */
 export function Timer({ dauerMs: grundMs, festeZeit = false, ...rest }: Props) {
   const tempo = useTempo();
@@ -83,7 +84,8 @@ function TimerRing({
   const [restMs, setRestMs] = useState(anfang);
   const rest = useRef(anfang);
   const fertig = useRef(false);
-  const gewarnt = useRef(false);
+  /** Die Sekunde, für die schon vibriert wurde: so kommt jede Sekunde genau eine Vibration. */
+  const gewarnt = useRef<number | null>(null);
   const anteil = useSharedValue(dauerMs > 0 ? anfang / dauerMs : 0);
   const beiAblauf = useRef(onAbgelaufen);
 
@@ -104,9 +106,10 @@ function TimerRing({
       const neu = Math.max(0, ende - Date.now());
       rest.current = neu;
       setRestMs(neu);
-      if (!gewarnt.current && neu > 0 && neu <= WARNZEIT_MS) {
-        gewarnt.current = true;
-        haptik('tipp');
+      const sekunde = Math.ceil(neu / 1000);
+      if (neu > 0 && neu <= WARNZEIT_MS && gewarnt.current !== sekunde) {
+        gewarnt.current = sekunde;
+        haptik('takt');
       }
       if (neu === 0) {
         fertig.current = true;

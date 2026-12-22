@@ -2563,3 +2563,31 @@ Format pro Eintrag:
 - **Betrifft:** Anleitung (SPEC 11), DECISIONS „Spielkarten und Anleitung genauer“
 - **Entscheidung:** Die Anleitung ist etwa ein Fünftel kürzer, ohne dass eine Regel fehlt. Gestrichen sind Wiederholungen (was schon in einem anderen Abschnitt oder auf der Spielkarte steht) und Füllsätze. Die Spielkarten bleiben, wie sie sind: Sie haben schon nur drei kurze Schritte und den Chips-Kasten, und ihr Wortlaut ist einzeln festgelegt.
 - **Begründung:** Wunsch des Nutzers vom 22.12.2026: „wo es geht noch die Anleitung kürzen, ohne dass man es weniger versteht“.
+
+## 2026-12-22 · Wett-Zeit abgelaufen: nur die Wette verfällt
+
+- **Betrifft:** SPEC 4.7 (Keine Eingabe), Schätz & Wette, Innere Uhr
+- **Entscheidung:** Läuft in Schätz & Wette oder Innere Uhr die Zeit beim Wetten ab, setzt der Spieler nichts. Er bleibt aber dran und darf danach noch schätzen bzw. die Uhr stoppen, mit einem neuen Timer. Vorher war der ganze Zug weg. Läuft die Zeit erst beim Schätzen oder Stoppen ab, gilt wie bisher „keine Eingabe“, und eine schon abgegebene Wette bleibt stehen. Damit ist es in allen Spielen gleich (Fachgebiet, Finale und die übrigen Spiele mit Wette waren schon so). Die Anleitung sagt es im Abschnitt „Ablauf einer Partie“.
+- **Begründung:** Wahl des Nutzers vom 22.12.2026 („Ja, nur die Wette verfällt“). Wer beim Wetten zu langsam ist, soll nicht auch noch seine Schätzung verlieren. Bekannter Nachteil: In der Lobby läuft für ein Handy, das gar nicht reagiert, erst die Wett-Zeit und dann die Zeit zum Schätzen ab; siehe dazu „Lobby: Wer offline ist, setzt aus“.
+
+## 2026-12-22 · Lobby: Wer offline ist, setzt aus
+
+- **Betrifft:** SPEC 18.4 (Wiederverbinden, Platz 10 Minuten reserviert), SPEC 4.6, SPEC 20 Phase 3 (Keep-Awake), DECISIONS „Lobby: Ich bin bereit vor jeder Runde“
+- **Entscheidung:**
+  - Ist das Handy eines Spielers während der Partie 10 Sekunden am Stück nicht verbunden, nimmt das Handy des Hosts ihn aus dem laufenden Spiel (neue Aktion `spielerAussetzen`). Das Spiel rechnet wie beim Entfernen: Niemand wartet mehr auf ihn, seine Wetten fallen weg, Wetten auf ihn kommen zurück. Seine Chips behält er.
+  - Ist sein Handy wieder da, kommt er zurück (`spielerZurueck`) und spielt ab dem nächsten Spiel mit seinen eigenen Chips und seiner Joker-Karte weiter. Bis dahin sieht er zu; oben steht „Du warst offline und setzt dieses Spiel aus. Ab dem nächsten Spiel bist du wieder dabei.“ und sein Chipstand. Im Zwischenstand nach dem verpassten Spiel steht er schon wieder in der Liste.
+  - Die anderen sehen 6 Sekunden lang „Mia ist offline und setzt aus.“
+  - Ende der Partie: Wer wieder da ist, steht mit seinen Chips in der Rangliste, auch wenn kein Spiel mehr kam. Wer am Ende noch offline ist, steht nicht darin. Im Stechen gilt: Wer offline geht, kann es nicht mehr gewinnen.
+  - Er bleibt Mitglied des Raums; sein Platz und sein Name bleiben vergeben. Der Host kann ihn im Host-Menü ganz entfernen. Verlässt er den Raum, ist er wie bisher endgültig raus.
+  - Ausnahmen: Wären sonst weniger als 3 Spieler übrig, bleibt er dabei, und seine Timer laufen wie bisher ab. In der Pause, nach dem Ende der Partie und solange der Host selbst offline ist, setzt niemand aus; danach zählen die 10 Sekunden neu. Der Host selbst setzt nie aus (fehlt er 15 Sekunden, wechselt der Host, und für den alten Host gilt dann dieselbe Regel).
+  - Eine Unterbrechung unter 10 Sekunden kostet nichts.
+  - Damit niemand nur wegen der Bildschirmsperre rausfliegt, bleibt der Bildschirm im Raum einer Lobby an (Warteraum und Partie), wie es SPEC 20 für Phase 3 vorsieht.
+  - Die Regel „auf der Spielkarte wird ein nicht verbundenes Handy nach 2 Sekunden übersprungen“ bleibt.
+  - Die Anleitung erklärt es im Abschnitt „In der Lobby“.
+- **Begründung:** Wunsch des Nutzers vom 22.12.2026 („wenn du merkst, dass jemand offline ist, schmeiß ihn raus“), damit niemand auf ein Handy wartet, das nicht da ist. Per Karte gewählt: „Ja, ab dem nächsten Spiel“ (er darf mit seinen Chips zurück). Die 10 Sekunden sind selbst gewählt: lang genug für ein kurzes Funkloch, kurz genug, dass niemand lange wartet.
+
+## 2026-12-22 · Timer: in den letzten 5 Sekunden vibriert es jede Sekunde
+
+- **Betrifft:** SPEC 4.8 (letzte 5 Sekunden: einmal kurz vibrieren), SPEC 16.5
+- **Entscheidung:** In den letzten 5 Sekunden jedes Timers vibriert das Handy jede Sekunde einmal kurz (bei 5, 4, 3, 2 und 1), am Ende wie bisher noch einmal. Die Vibration ist etwas kräftiger als ein Tipp. Sie bleibt in der Pause aus und lässt sich mit dem Schalter „Haptik“ abschalten. Die Uhr der anderen beim Warten in der Lobby vibriert weiter nicht.
+- **Begründung:** Wunsch des Nutzers vom 22.12.2026 („mach bei den letzten 5 Sekunden jede Sekunde so eine Vibration“), damit man das Zeitende auch merkt, ohne auf die Uhr zu sehen.

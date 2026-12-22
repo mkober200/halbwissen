@@ -7,6 +7,7 @@ import { bestaetigeLobbyEnde, useLobbyStore, verlasseLobby } from '@/lobby/store
 import { GrosserBildschirm } from '@/lobby/ui/GrosserBildschirm';
 import { Fehlerfang } from '@/lobby/ui/Fehlerfang';
 import { LobbyPartie } from '@/lobby/ui/LobbyPartie';
+import { useWach } from '@/lobby/ui/wach';
 import { Warteraum } from '@/lobby/ui/Warteraum';
 import { Bildschirm } from '@/ui/Bildschirm';
 import { Dialog } from '@/ui/Dialog';
@@ -25,6 +26,8 @@ export default function LobbyRaum() {
   const gross = useLobbyStore((s) => s.gross);
   const zuschauer = useLobbyStore((s) => s.zuschauer);
   const [frage, setFrage] = useState(false);
+  // Solange man im Raum ist, bleibt der Bildschirm an: Ein gesperrtes Handy wäre offline.
+  useWach(!!sicht);
 
   // Ohne Raum (z. B. nach einem Neustart der App) gibt es hier nichts zu sehen.
   useEffect(() => {

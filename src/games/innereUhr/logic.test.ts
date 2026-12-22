@@ -80,6 +80,8 @@ describe('Innere Uhr (SPEC 6.16 mit Siegerwette)', () => {
 
   it('zählt keine Eingabe und Messungen über 60 Sekunden nicht', () => {
     const { zustand, chips } = spieleRunde(innereUhr, start(), spieler, [
+      // Erst läuft die Zeit beim Wetten ab, dann beim Messen.
+      { typ: 'zeitAbgelaufen', spieler: 's1' },
       { typ: 'zeitAbgelaufen', spieler: 's1' },
       ...zug('s2', MESSUNG_MAX_MS + 1),
       ...zug('s3', 30_000),
@@ -137,6 +139,37 @@ describe('Innere Uhr (SPEC 6.16 mit Siegerwette)', () => {
     });
     expect(innereUhr.reduce(start(), wette('s1', 's1', 100), k).ok).toBe(true);
     expect(innereUhr.reduce(start(), wette('s1', null, 0), k).ok).toBe(true);
+  });
+
+  it('läuft die Zeit beim Wetten ab, verfällt nur die Wette: Stoppen geht noch', () => {
+    const nachWette = spieleRunde(innereUhr, start(), spieler, [
+      { typ: 'zeitAbgelaufen', spieler: 's1' },
+    ]).zustand;
+    // Keine Wette, aber s1 ist weiter dran und misst jetzt.
+    expect(nachWette.wetten).toEqual({ s1: null });
+    expect('s1' in nachWette.messungen).toBe(false);
+    expect(innereUhr.schritt(nachWette)).toMatchObject({
+      name: 'messen',
+      offen: ['s1', 's2', 's3'],
+    });
+    // In der Lobby beginnt damit eine neue Frist für die Messung.
+    expect(innereUhr.zug?.(nachWette, 's1')?.name).toBe('messung-0');
+    // Eine Wette nimmt die Engine jetzt nicht mehr an.
+    expect(
+      innereUhr.reduce(nachWette, wette('s1', 's1', 50), { spieler, chips: { s1: 1000 } }),
+    ).toEqual({
+      ok: false,
+      grund: 'nicht-offen',
+    });
+
+    const { zustand, chips } = spieleRunde(innereUhr, nachWette, spieler, [
+      miss('s1', 10_010),
+      ...zug('s2', 12_000),
+      ...zug('s3', 5_000),
+    ]);
+    // s1 stoppt am besten und bekommt die +150, obwohl die Wett-Zeit abgelaufen war.
+    expect(zustand.ergebnisse[0]?.gewinner).toEqual(['s1']);
+    expect(chips).toEqual({ s1: 150, s2: 75 });
   });
 
   it('behält die Wette, wenn die Zeit beim Messen abläuft', () => {

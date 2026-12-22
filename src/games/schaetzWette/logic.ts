@@ -294,17 +294,15 @@ export const schaetzWette: Minispiel<SchaetzWetteZustand, SchaetzWetteAktion, Sc
         });
       }
       case 'zeitAbgelaufen': {
-        // Läuft die Zeit ab, zählt, was fehlt, als keine Eingabe (SPEC 4.7).
         if (z.schritt !== 'schaetzen' || !offen(z).includes(aktion.spieler))
           return fehler('nicht-offen');
-        const wetten =
-          aktion.spieler in z.wetten ? z.wetten : { ...z.wetten, [aktion.spieler]: null };
+        // Beim Wetten: Nur die Wette verfällt, die Schätzung kommt noch (DECISIONS.md).
+        if (wettetGerade(z, aktion.spieler)) {
+          return erfolg({ zustand: { ...z, wetten: { ...z.wetten, [aktion.spieler]: null } } });
+        }
+        // Beim Schätzen: keine Eingabe (SPEC 4.7). Die Wette bleibt.
         return erfolg(
-          nachEingabe({
-            ...z,
-            wetten,
-            schaetzungen: { ...z.schaetzungen, [aktion.spieler]: null },
-          }),
+          nachEingabe({ ...z, schaetzungen: { ...z.schaetzungen, [aktion.spieler]: null } }),
         );
       }
       case 'weiter': {

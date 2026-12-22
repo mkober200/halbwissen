@@ -71,6 +71,11 @@ export async function spieleUeberNetz(
       case 'spielerEntfernen':
         if (aktion.spieler !== host.ich) await host.verbindung.entferne(aktion.spieler);
         return;
+      case 'spielerAussetzen':
+        // Der Host selbst setzt nie aus. Die anderen sind hier verbunden: Der Host nimmt sie
+        // heraus und holt sie gleich zurück, sie warten dann auf das nächste Spiel.
+        if (aktion.spieler !== host.ich) host.verbindung.sende(aktion);
+        return;
       case 'spielerHinzufuegen': {
         nachzuegler += 1;
         const neu = await w.tritBei(code, `Nachzügler ${nachzuegler}`);

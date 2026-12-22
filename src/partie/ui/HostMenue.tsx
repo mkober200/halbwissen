@@ -60,7 +60,8 @@ export function HostMenue({
     onSchliessen();
   };
   const hinzufuegenMoeglich =
-    z.phase !== 'stechen' && z.spieler.length + z.wartend.length < SPIELER_MAX;
+    z.phase !== 'stechen' &&
+    z.spieler.length + z.wartend.length + (z.abwesend?.length ?? 0) < SPIELER_MAX;
   const entfernenMoeglich = z.spieler.length > SPIELER_MIN;
 
   return (
@@ -112,7 +113,8 @@ export function HostMenue({
                 {entfernen ? (
                   <>
                     <Schrift gedaempft>{t('partie.entfernenHinweis')}</Schrift>
-                    {[...z.spieler, ...z.wartend.map((s) => ({ ...s, chips: 0 }))].map((s) => (
+                    {/* Auch wer in der Lobby offline ist und aussetzt, lässt sich ganz entfernen. */}
+                    {[...z.spieler, ...z.wartend, ...(z.abwesend ?? [])].map((s) => (
                       <SpielerZeile
                         key={s.id}
                         name={s.name}

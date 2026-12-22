@@ -85,3 +85,8 @@ export const HOST_PUFFER_MS = 1_000;
 export const HOST_NOCHMAL_MS = 1_500;
 /** So lange sammelt der Host Eingaben, bevor er mitten in einem Schritt einen Snapshot schreibt. */
 export const SICHERN_NACH_MS = 400;
+/**
+ * So lange darf ein Handy während der Partie offline sein. Danach setzt sein Spieler aus und
+ * niemand wartet mehr auf ihn (DECISIONS.md „Lobby: Wer offline ist, setzt aus“).
+ */
+export const OFFLINE_RAUS_MS = 10_000;

@@ -249,11 +249,12 @@ export const innereUhr: Minispiel<InnereUhrZustand, InnereUhrAktion> = {
       case 'zeitAbgelaufen': {
         if (z.schritt !== 'messen' || !offen(z).includes(aktion.spieler))
           return fehler('nicht-offen');
-        const wetten =
-          aktion.spieler in z.wetten ? z.wetten : { ...z.wetten, [aktion.spieler]: null };
-        return erfolg(
-          nachEingabe({ ...z, wetten, messungen: { ...z.messungen, [aktion.spieler]: null } }),
-        );
+        // Beim Wetten: Nur die Wette verfällt, die Messung kommt noch (DECISIONS.md).
+        if (wettetGerade(z, aktion.spieler)) {
+          return erfolg({ zustand: { ...z, wetten: { ...z.wetten, [aktion.spieler]: null } } });
+        }
+        // Beim Messen: keine Eingabe (SPEC 4.7). Die Wette bleibt.
+        return erfolg(nachEingabe({ ...z, messungen: { ...z.messungen, [aktion.spieler]: null } }));
       }
       case 'weiter': {
         if (z.schritt !== 'aufloesung') return fehler('falscher-schritt');

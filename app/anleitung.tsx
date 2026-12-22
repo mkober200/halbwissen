@@ -27,6 +27,7 @@ const ABSCHNITTE = [
       'anleitung.ablauf.p2',
       'anleitung.ablauf.p3',
       'anleitung.ablauf.p4',
+      'anleitung.ablauf.p5',
     ],
   },
   {
@@ -65,6 +66,7 @@ const ABSCHNITTE = [
     absaetze: [
       'anleitung.lobby.p1',
       'anleitung.lobby.p2',
+      'anleitung.lobby.p2b',
       'anleitung.lobby.p3',
       'anleitung.lobby.p4',
       'anleitung.lobby.p5',

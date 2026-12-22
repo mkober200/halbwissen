@@ -202,9 +202,12 @@ export class GastSitzung implements Sitzung {
         this.version = nachricht.version;
         this.partie = nachricht.partie;
         this.uhrFuerAlle = nachricht.uhr ? alsFrist(nachricht.uhr, this.uhr.jetzt()) : null;
-        if (!nachricht.partie) {
+        // Ohne Partie, oder wer (z. B. nach einer Zeit offline) gerade nicht mitspielt, hat
+        // nichts Eigenes: Sonst bliebe sein letzter Zug stehen.
+        if (!nachricht.partie?.spieler.some((sp) => sp.id === this.ich)) {
           this.privat = null;
           this.frist = null;
+          this.privatVersion = -1;
         }
         this.gleicheAb();
         break;

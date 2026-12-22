@@ -33,8 +33,11 @@ export const KANN_VIBRIEREN =
   Platform.OS !== 'web' ||
   typeof (globalThis as { navigator?: { vibrate?: unknown } }).navigator?.vibrate === 'function';
 
-/** `auswahl`: das feinste Ticken, z. B. bei jedem Schritt des Einsatz-Reglers. */
-export type HaptikArt = 'tipp' | 'auswahl' | 'erfolg' | 'fehler' | 'warnung';
+/**
+ * `auswahl`: das feinste Ticken, z. B. bei jedem Schritt des Einsatz-Reglers. `takt`: deutlich
+ * spürbar, für jede der letzten 5 Sekunden eines Timers.
+ */
+export type HaptikArt = 'tipp' | 'takt' | 'auswahl' | 'erfolg' | 'fehler' | 'warnung';
 
 /** Kurze Vibration (SPEC 16.5), nur wenn Haptik in den Einstellungen an ist. */
 export function useHaptik(): (art: HaptikArt) => void {
@@ -47,13 +50,15 @@ export function useHaptik(): (art: HaptikArt) => void {
           ? Haptics.selectionAsync()
           : art === 'tipp'
             ? Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
-            : Haptics.notificationAsync(
-                art === 'erfolg'
-                  ? Haptics.NotificationFeedbackType.Success
-                  : art === 'fehler'
-                    ? Haptics.NotificationFeedbackType.Error
-                    : Haptics.NotificationFeedbackType.Warning,
-              );
+            : art === 'takt'
+              ? Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)
+              : Haptics.notificationAsync(
+                  art === 'erfolg'
+                    ? Haptics.NotificationFeedbackType.Success
+                    : art === 'fehler'
+                      ? Haptics.NotificationFeedbackType.Error
+                      : Haptics.NotificationFeedbackType.Warning,
+                );
       // Ohne Vibrationsmotor (z. B. manche Tablets) passiert einfach nichts.
       vibration.catch(() => undefined);
     },

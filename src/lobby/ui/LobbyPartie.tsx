@@ -77,6 +77,9 @@ function alsZustand(partie: OeffentlichePartie): PartieZustand {
   return partie as unknown as PartieZustand;
 }
 
+/** So lange steht der Hinweis „… ist offline und setzt aus“ oben. */
+const OFFLINE_HINWEIS_MS = 6_000;
+
 type Props = {
   sicht: LobbySicht;
   onVerlassen: () => void;
@@ -101,6 +104,8 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
   // Die Auslosung dieser Runde ist durch: Ab jetzt darf das Band die Farbe der Säule zeigen.
   const [gelost, setGelost] = useState<string | null>(null);
   const [voll, setVoll] = useState(false);
+  // Für welche Abwesenden der Hinweis „… ist offline und setzt aus“ schon durchgelaufen ist.
+  const [gemeldet, setGemeldet] = useState<string | null>(null);
   const rand = useSafeAreaInsets();
   const { width } = useFenster();
   const masse = useBandMasse();
@@ -135,6 +140,18 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
   const plan = partie.plan[partie.rundeIndex] ?? null;
   const host = raum.mitglieder.find((m) => m.id === raum.hostId);
   const selbst = partie.spieler.find((s) => s.id === ich);
+  // Wer offline war, setzt aus und behält seine Chips (DECISIONS.md „Lobby: Wer offline ist,
+  // setzt aus“). Er sieht sie weiter und erfährt, wann er wieder dabei ist.
+  const aussetzer = selbst
+    ? undefined
+    : [...partie.wartend, ...(partie.abwesend ?? [])].find(
+        (s) => s.id === ich && s.chips !== undefined,
+      );
+  const letztesSpielLaeuft =
+    partie.phase === 'stechen' ||
+    (partie.phase === 'spiel' && partie.rundeIndex >= partie.plan.length - 1);
+  const abwesend = (partie.abwesend ?? []).filter((s) => s.id !== ich);
+  const abwesendSchluessel = abwesend.map((s) => s.id).join(',');
   const Hilfe = symbol.hilfe;
   const Menue = symbol.menue;
   const Verlassen = symbol.verlassen;
@@ -210,9 +227,12 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
                   </Schrift>
                 ) : null}
               </View>
-              {gross ? null : selbst ? (
+              {gross ? null : selbst || aussetzer ? (
                 <View style={[styles.chips, { backgroundColor: farben.flaeche }]}>
-                  <ChipAnzeige betrag={selbst.chips} testID="lobby-meine-chips" />
+                  <ChipAnzeige
+                    betrag={selbst?.chips ?? aussetzer?.chips ?? 0}
+                    testID="lobby-meine-chips"
+                  />
                 </View>
               ) : (
                 <View style={[styles.chips, { backgroundColor: band.kante }]}>
@@ -268,6 +288,35 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
                   art="fehler"
                   text={t(!sicht.verbunden ? 'lobby.verbindungWeg' : 'lobby.hostFehlt')}
                   testID="lobby-getrennt"
+                />
+              </View>
+            ) : null}
+            {aussetzer && partie.phase !== 'endstand' ? (
+              <View style={styles.hinweis}>
+                <Banner
+                  art="info"
+                  text={t(
+                    letztesSpielLaeuft
+                      ? 'lobby.wiederDaEnde'
+                      : partie.phase === 'spiel'
+                        ? 'lobby.wiederDa'
+                        : 'lobby.wiederDaGleich',
+                  )}
+                  testID="lobby-setzt-aus"
+                />
+              </View>
+            ) : null}
+            {abwesend.length > 0 && gemeldet !== abwesendSchluessel ? (
+              <View style={styles.hinweis}>
+                <Banner
+                  key={abwesendSchluessel}
+                  art="info"
+                  text={t(abwesend.length === 1 ? 'lobby.offlineEiner' : 'lobby.offlineMehrere', {
+                    namen: abwesend.map((s) => s.name).join(', '),
+                  })}
+                  dauerMs={OFFLINE_HINWEIS_MS}
+                  onFertig={() => setGemeldet(abwesendSchluessel)}
+                  testID="lobby-offline"
                 />
               </View>
             ) : null}

@@ -73,8 +73,17 @@ export type PartieZustand = {
   /** Stand des Zufallsgenerators. */
   zufall: number;
   spieler: Spieler[];
-  /** Während der Partie hinzugefügt; steigen zur nächsten Runde ein (SPEC 4.6). */
-  wartend: NeuerSpieler[];
+  /**
+   * Während der Partie hinzugefügt; steigen zur nächsten Runde ein (SPEC 4.6). Wer nach einer
+   * Zeit offline zurückkommt, bringt seine Chips mit (`chips`), statt neu einzusteigen.
+   */
+  wartend: Wartender[];
+  /**
+   * Lobby: Wer zu lange offline war, setzt aus (DECISIONS.md „Lobby: Wer offline ist, setzt
+   * aus“). Er spielt nicht mit und niemand wartet auf ihn. Ist sein Handy wieder da, kommt er
+   * mit seinen Chips nach `wartend`. Fehlt = niemand.
+   */
+  abwesend?: Wartender[];
   /** Entfernte Spieler können nicht wieder beitreten (SPEC 4.6). */
   entfernt: SpielerId[];
   plan: RundenPlan[];
@@ -121,6 +130,9 @@ export type PartieZustand = {
 
 export type Vorspann = 'joker' | 'walze' | 'karte';
 
+/** Wartet auf die nächste Runde. Mit `chips`: war schon dabei und behält seinen Chipstand. */
+export type Wartender = NeuerSpieler & { chips?: number };
+
 export type PartieAktion =
   /** Von der Spielkarte ins Spiel („Los geht's“ oder Banner abgelaufen). */
   | { typ: 'losGehts' }
@@ -144,6 +156,10 @@ export type PartieAktion =
   | { typ: 'pause' }
   | { typ: 'fortsetzen' }
   | { typ: 'spielerEntfernen'; spieler: SpielerId }
+  /** Lobby, Host: Das Handy des Spielers ist offline. Er setzt aus, darf aber zurück. */
+  | { typ: 'spielerAussetzen'; spieler: SpielerId }
+  /** Lobby, Host: Das Handy ist wieder da. Er steigt zur nächsten Runde mit seinen Chips ein. */
+  | { typ: 'spielerZurueck'; spieler: SpielerId }
   | { typ: 'spielerHinzufuegen'; spieler: NeuerSpieler }
   | { typ: 'beenden' };
 
@@ -356,8 +372,30 @@ export function aktuellerSchritt(z: PartieZustand): Schritt | null {
   return null;
 }
 
+/**
+ * Wer offline war und wieder da ist, ist zwischen zwei Spielen wieder ein Spieler mit seinen
+ * Chips: im Zwischenstand und am Ende, auch wenn kein Spiel mehr kommt, zu dem er einsteigen
+ * könnte (DECISIONS.md „Lobby: Wer offline ist, setzt aus“). Wer neu dazukam und noch nie
+ * mitgespielt hat, wartet weiter bis zur nächsten Runde.
+ */
+function mitRueckkehrern(z: PartieZustand): PartieZustand {
+  const zurueck = z.wartend.flatMap((s) =>
+    s.chips === undefined ? [] : [{ ...s, chips: s.chips }],
+  );
+  if (zurueck.length === 0) return z;
+  return {
+    ...z,
+    spieler: [...z.spieler, ...zurueck],
+    wartend: z.wartend.filter((s) => s.chips === undefined),
+    chipsVorFinale: z.chipsVorFinale
+      ? { ...chipsVon(zurueck), ...z.chipsVorFinale }
+      : z.chipsVorFinale,
+  };
+}
+
 /** Ende nach dem Finale: Stechen bei Gleichstand auf Platz 1, sonst Endstand. */
-export function endeNachFinale(z: PartieZustand): PartieZustand {
+export function endeNachFinale(zuvor: PartieZustand): PartieZustand {
+  const z = mitRueckkehrern(zuvor);
   const basis: PartieZustand = { ...z, runde: null, pausiert: false };
   const oben = stechenNoetig(z.spieler);
   if (oben.length > 1 && z.stechenFragen.length > 0) {
@@ -366,7 +404,8 @@ export function endeNachFinale(z: PartieZustand): PartieZustand {
   return zumEndstand(basis, null);
 }
 
-function zumEndstand(z: PartieZustand, sieger: SpielerId | null): PartieZustand {
+function zumEndstand(zuvor: PartieZustand, sieger: SpielerId | null): PartieZustand {
+  const z = mitRueckkehrern(zuvor);
   return {
     ...z,
     phase: 'endstand',
@@ -390,7 +429,8 @@ function rundeBeendet(z: PartieZustand): PartieZustand {
     z,
   );
   if (z.runde.id === 'finale') return endeNachFinale({ ...z, statistik });
-  return { ...z, statistik, phase: 'zwischenstand' };
+  // Wer offline war und wieder da ist, steht ab jetzt wieder im Zwischenstand.
+  return { ...mitRueckkehrern(z), statistik, phase: 'zwischenstand' };
 }
 
 /**
@@ -443,9 +483,10 @@ function starteRunde(z: PartieZustand): PartieZustand {
   if (!plan) return endeNachFinale(z);
   // Wartende steigen ein: niedrigster Chipstand, mindestens 500 (SPEC 4.6).
   const niedrigster = Math.min(...z.spieler.map((s) => s.chips));
+  // Wer nur offline war, kommt mit seinen eigenen Chips zurück (DECISIONS.md).
   const nachruecker = z.wartend.map((s) => ({
     ...s,
-    chips: Math.max(NACHRUECKEN_MINDESTENS, niedrigster),
+    chips: s.chips ?? Math.max(NACHRUECKEN_MINDESTENS, niedrigster),
   }));
   const vorher = [...z.spieler, ...nachruecker];
   // Rettungsring zu Beginn jeder Runde (SPEC 5).
@@ -469,7 +510,8 @@ function starteRunde(z: PartieZustand): PartieZustand {
   );
   // Wer dazukommt, bekommt auch eine Joker-Karte (DECISIONS.md „Joker“).
   const karten = { ...z.joker.karten };
-  if (z.joker.an) for (const s of nachruecker) karten[s.id] = neueKarte(z.zufall, s.id);
+  // Wer zurückkommt, behält seine Karte, auch eine schon benutzte.
+  if (z.joker.an) for (const s of nachruecker) karten[s.id] ??= neueKarte(z.zufall, s.id);
   const runde: LaufendeRunde = { id: plan.id, zustand };
   const neu: PartieZustand = {
     ...z,
@@ -670,6 +712,42 @@ function startWennAlleBereit(z: PartieZustand): PartieZustand {
   return losGehts(z);
 }
 
+/**
+ * Nimmt einen Spieler aus der Partie: aus der laufenden Runde, von der Spielkarte, aus dem
+ * Stechen oder aus den Wartenden. Was danach mit ihm ist (entfernt oder setzt aus), entscheidet
+ * der Aufrufer.
+ */
+function nimmHeraus(z: PartieZustand, id: SpielerId): Ergebnis<PartieZustand> {
+  if (z.wartend.some((s) => s.id === id)) {
+    return erfolg({ ...z, wartend: z.wartend.filter((s) => s.id !== id) });
+  }
+  if ((z.abwesend ?? []).some((s) => s.id === id)) {
+    return erfolg({ ...z, abwesend: (z.abwesend ?? []).filter((s) => s.id !== id) });
+  }
+  if (!z.spieler.some((s) => s.id === id)) return fehler('unbekannter-spieler');
+  if (z.spieler.length - 1 < SPIELER_MIN) return fehler('zu-wenige-spieler');
+  let neu: PartieZustand = { ...z, spieler: z.spieler.filter((s) => s.id !== id) };
+  if (z.phase === 'spiel' && z.runde) {
+    const logik = rundenlogik(z.runde.id);
+    const { zustand, chips } = logik.spielerEntfernt(z.runde.zustand, id, kontextVon(neu));
+    neu = nachRundenschritt(neu, { id: z.runde.id, zustand }, chips);
+  }
+  if (neu.phase === 'spielkarte') {
+    neu = startWennAlleBereit({
+      ...neu,
+      bereit: (neu.bereit ?? []).filter((wer) => wer !== id),
+    });
+  }
+  if (neu.phase === 'stechen' && neu.stechen) {
+    const stechen = stechenOhne(neu.stechen, id);
+    neu =
+      stechen.schritt === 'fertig'
+        ? zumEndstand({ ...neu, stechen }, stechen.sieger)
+        : { ...neu, stechen };
+  }
+  return erfolg(neu);
+}
+
 export function reducePartie(z: PartieZustand, aktion: PartieAktion): Ergebnis<PartieZustand> {
   switch (aktion.typ) {
     case 'losGehts': {
@@ -783,51 +861,46 @@ export function reducePartie(z: PartieZustand, aktion: PartieAktion): Ergebnis<P
 
     case 'spielerEntfernen': {
       if (z.phase === 'endstand') return fehler('falsche-phase');
-      if (z.wartend.some((s) => s.id === aktion.spieler)) {
-        return erfolg({
-          ...z,
-          wartend: z.wartend.filter((s) => s.id !== aktion.spieler),
-          entfernt: [...z.entfernt, aktion.spieler],
-        });
-      }
-      if (!z.spieler.some((s) => s.id === aktion.spieler)) return fehler('unbekannter-spieler');
-      if (z.spieler.length - 1 < SPIELER_MIN) return fehler('zu-wenige-spieler');
-      let neu: PartieZustand = {
+      const ergebnis = nimmHeraus(z, aktion.spieler);
+      if (!ergebnis.ok) return ergebnis;
+      return erfolg({ ...ergebnis.wert, entfernt: [...ergebnis.wert.entfernt, aktion.spieler] });
+    }
+
+    case 'spielerAussetzen': {
+      if (z.phase === 'endstand') return fehler('falsche-phase');
+      // Wer schon aussetzt, setzt weiter aus. Sonst behält er, was er jetzt hat.
+      const merken: Wartender | undefined =
+        z.wartend.find((s) => s.id === aktion.spieler) ??
+        z.spieler.find((s) => s.id === aktion.spieler);
+      if (!merken) return fehler('unbekannter-spieler');
+      const ergebnis = nimmHeraus(z, aktion.spieler);
+      if (!ergebnis.ok) return ergebnis;
+      return erfolg({ ...ergebnis.wert, abwesend: [...(ergebnis.wert.abwesend ?? []), merken] });
+    }
+
+    case 'spielerZurueck': {
+      if (z.phase === 'endstand') return fehler('falsche-phase');
+      const zurueck = (z.abwesend ?? []).find((s) => s.id === aktion.spieler);
+      if (!zurueck) return fehler('unbekannter-spieler');
+      const neu: PartieZustand = {
         ...z,
-        spieler: z.spieler.filter((s) => s.id !== aktion.spieler),
-        entfernt: [...z.entfernt, aktion.spieler],
+        abwesend: (z.abwesend ?? []).filter((s) => s.id !== aktion.spieler),
+        wartend: [...z.wartend, zurueck],
       };
-      if (z.phase === 'spiel' && z.runde) {
-        const logik = rundenlogik(z.runde.id);
-        const { zustand, chips } = logik.spielerEntfernt(
-          z.runde.zustand,
-          aktion.spieler,
-          kontextVon(neu),
-        );
-        neu = nachRundenschritt(neu, { id: z.runde.id, zustand }, chips);
-      }
-      if (neu.phase === 'spielkarte') {
-        neu = startWennAlleBereit({
-          ...neu,
-          bereit: (neu.bereit ?? []).filter((id) => id !== aktion.spieler),
-        });
-      }
-      if (neu.phase === 'stechen' && neu.stechen) {
-        const stechen = stechenOhne(neu.stechen, aktion.spieler);
-        neu =
-          stechen.schritt === 'fertig'
-            ? zumEndstand({ ...neu, stechen }, stechen.sieger)
-            : { ...neu, stechen };
-      }
-      return erfolg(neu);
+      // Im laufenden Spiel und auf der Spielkarte wartet er, bis das nächste Spiel startet.
+      return erfolg(z.phase === 'zwischenstand' ? mitRueckkehrern(neu) : neu);
     }
 
     case 'spielerHinzufuegen': {
       if (z.phase === 'endstand' || z.phase === 'stechen') return fehler('falsche-phase');
       const { spieler } = aktion;
-      if (z.spieler.length + z.wartend.length >= SPIELER_MAX) return fehler('spielerzahl');
+      const abwesend = z.abwesend ?? [];
+      // Wer aussetzt, behält seinen Platz und seinen Namen.
+      if (z.spieler.length + z.wartend.length + abwesend.length >= SPIELER_MAX)
+        return fehler('spielerzahl');
       if (z.entfernt.includes(spieler.id)) return fehler('entfernt');
-      const namensfehler = pruefeNamen([...z.spieler, ...z.wartend, spieler]);
+      if (abwesend.some((s) => s.id === spieler.id)) return fehler('setzt-aus');
+      const namensfehler = pruefeNamen([...z.spieler, ...z.wartend, ...abwesend, spieler]);
       if (namensfehler) return fehler(namensfehler);
       return erfolg({ ...z, wartend: [...z.wartend, { ...spieler, name: spieler.name.trim() }] });
     }

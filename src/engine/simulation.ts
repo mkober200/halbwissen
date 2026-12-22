@@ -197,8 +197,19 @@ export function pruefeRegeln(z: PartieZustand): string[] {
     if (!Number.isInteger(s.chips) || s.chips < 0)
       fehler.push(`Chipstand ungültig: ${s.name} ${s.chips}`);
   }
-  if (z.spieler.length < SPIELER_MIN || z.spieler.length + z.wartend.length > SPIELER_MAX)
+  const abwesend = z.abwesend ?? [];
+  if (
+    z.spieler.length < SPIELER_MIN ||
+    z.spieler.length + z.wartend.length + abwesend.length > SPIELER_MAX
+  )
     fehler.push(`Spielerzahl ungültig: ${z.spieler.length}`);
+  // Jeder ist genau an einer Stelle: Spieler, wartet, setzt aus oder entfernt.
+  const alle = [...z.spieler, ...z.wartend, ...abwesend].map((s) => s.id).concat(z.entfernt);
+  if (new Set(alle).size !== alle.length) fehler.push('Spieler doppelt geführt');
+  for (const s of [...z.wartend, ...abwesend]) {
+    if (s.chips !== undefined && (!Number.isInteger(s.chips) || s.chips < 0))
+      fehler.push(`Chipstand ungültig: ${s.name} ${s.chips}`);
+  }
   const ids = z.plan.map((p) => p.id);
   // Ein Spiel darf durch ein Veto zweimal vorkommen (DECISIONS.md „Veto immer nutzbar“), aber nie
   // direkt hintereinander und nie mit denselben Inhalten.
@@ -246,6 +257,12 @@ export function waehleAktion(
     return { typ: 'spielerHinzufuegen', spieler: { id, name: `Bot ${id}`, avatar: null } };
   }
   if (wurf < 0.0215) return { typ: 'beenden' };
+  // Lobby: Ein Handy ist offline (sein Spieler setzt aus) oder wieder da (DECISIONS.md).
+  if (z.modus === 'lobby' && wurf < 0.0315) {
+    const weg = z.abwesend ?? [];
+    if (weg.length > 0 && wurf < 0.0265) return { typ: 'spielerZurueck', spieler: weg[0]!.id };
+    return { typ: 'spielerAussetzen', spieler: zufall.waehle(z.spieler).id };
+  }
   switch (z.phase) {
     case 'spielkarte': {
       // Joker: erst die Erklärung, dann ziehen, manchmal einsetzen (SPEC 8).

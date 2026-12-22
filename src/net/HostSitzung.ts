@@ -32,6 +32,7 @@ import {
   ABLAUF_KULANZ_MS,
   KULANZ_MS,
   type LobbySicht,
+  OFFLINE_RAUS_MS,
   SICHERN_NACH_MS,
   type PartieAnleger,
   type Sitzung,
@@ -74,6 +75,10 @@ export class HostSitzung implements Sitzung {
   private geschlossen = false;
 
   private readonly fristen = new Map<SpielerId, LaufendeFrist>();
+  /** Wessen Handy gerade offline ist, und die Uhr, nach der er aussetzt. */
+  private readonly offline = new Map<SpielerId, () => void>();
+  /** Erst wenn die Liste der Anwesenden einmal da war, lässt sich sagen, wer fehlt. */
+  private anwesenheitBekannt = false;
   private readonly gesendet = new Map<SpielerId, string>();
   private weiter: {
     schluessel: string;
@@ -262,8 +267,10 @@ export class HostSitzung implements Sitzung {
     if (this.geschlossen) return;
     const vorher = this.anwesend;
     this.anwesend = new Set([...ids, this.ich]);
+    this.anwesenheitBekannt = true;
     const neuDa = [...this.anwesend].filter((id) => !vorher.has(id));
     this.setzeRaum(setzeAnwesende(this.raum, this.anwesend));
+    this.pruefeOffline();
     if (neuDa.length === 0) return;
     this.inReihe(async () => {
       if (neuDa.some((id) => !mitglied(this.raum, id))) await this.ladeRaum();
@@ -274,6 +281,8 @@ export class HostSitzung implements Sitzung {
   private beiVerbindung(verbunden: boolean): void {
     if (this.verbunden === verbunden) return;
     this.verbunden = verbunden;
+    // Ist der Host selbst offline, weiß er nicht, wer fehlt: Dann setzt niemand aus.
+    this.pruefeOffline();
     this.melde();
     if (!verbunden) return;
     // Zurück nach einer Unterbrechung: Vielleicht ist inzwischen ein anderer Host.
@@ -370,6 +379,7 @@ export class HostSitzung implements Sitzung {
       const dabei =
         z.spieler.some((s) => s.id === m.id) ||
         z.wartend.some((s) => s.id === m.id) ||
+        (z.abwesend ?? []).some((s) => s.id === m.id) ||
         z.entfernt.includes(m.id);
       if (!dabei)
         this.wende({
@@ -377,10 +387,66 @@ export class HostSitzung implements Sitzung {
           spieler: { id: m.id, name: m.name, avatar: m.avatar },
         });
     }
-    for (const s of [...z.spieler, ...z.wartend]) {
+    for (const s of [...z.spieler, ...z.wartend, ...(z.abwesend ?? [])]) {
       // Geht es nicht (sonst wären es zu wenige), bleibt der Platz leer: keine Eingabe.
       if (!imRaum.has(s.id)) this.wende({ typ: 'spielerEntfernen', spieler: s.id });
     }
+  }
+
+  // ---------------------------------------------------------------- Offline
+
+  /**
+   * Wer offline ist, setzt aus (DECISIONS.md „Lobby: Wer offline ist, setzt aus“): Fehlt das
+   * Handy eines Spielers 10 Sekunden am Stück, nimmt der Host ihn aus dem laufenden Spiel, damit
+   * niemand auf ihn wartet. Ist sein Handy wieder da, steigt er zum nächsten Spiel mit seinen
+   * Chips wieder ein. In der Pause und solange der Host selbst offline ist, läuft keine Uhr.
+   */
+  private pruefeOffline(): void {
+    const z = this.zustand;
+    const laeuft =
+      !this.geschlossen &&
+      !!z &&
+      z.phase !== 'endstand' &&
+      !z.pausiert &&
+      this.verbunden &&
+      this.anwesenheitBekannt;
+    const fehlt = new Set<SpielerId>();
+    if (laeuft && z) {
+      for (const s of [...z.spieler, ...z.wartend]) {
+        if (s.id !== this.ich && !this.anwesend.has(s.id)) fehlt.add(s.id);
+      }
+    }
+    for (const [id, abbrechen] of this.offline) {
+      if (fehlt.has(id)) continue;
+      abbrechen();
+      this.offline.delete(id);
+    }
+    for (const id of fehlt) {
+      if (this.offline.has(id)) continue;
+      this.offline.set(
+        id,
+        this.uhr.nach(OFFLINE_RAUS_MS, () => {
+          this.offline.delete(id);
+          this.setzeAus(id);
+        }),
+      );
+    }
+    if (!z || z.phase === 'endstand' || !this.anwesenheitBekannt || this.geschlossen) return;
+    // Wieder da: zurück in die Partie, ab dem nächsten Spiel.
+    const zurueck = (z.abwesend ?? []).map((s) => s.id).filter((id) => this.anwesend.has(id));
+    for (const id of zurueck) {
+      if (this.zustand?.abwesend?.some((s) => s.id === id)) {
+        this.wende({ typ: 'spielerZurueck', spieler: id });
+      }
+    }
+  }
+
+  private setzeAus(id: SpielerId): void {
+    const z = this.zustand;
+    if (this.geschlossen || !z || z.phase === 'endstand' || z.pausiert || !this.verbunden) return;
+    if (this.anwesend.has(id)) return;
+    // Geht es nicht (sonst wären es zu wenige), bleibt er dabei: Dann laufen seine Timer ab.
+    this.wende({ typ: 'spielerAussetzen', spieler: id });
   }
 
   private setzeRaum(neu: Raum): void {
@@ -459,6 +525,7 @@ export class HostSitzung implements Sitzung {
     this.version += 1;
     this.planeFristen();
     this.planeWeiter();
+    this.pruefeOffline();
     this.sendeStand();
     // Zu jedem Stand gehört für jeden Spieler die private Sicht derselben Version, auch wenn sie
     // sich nicht geändert hat: Erst wenn beides da ist, zeigt sein Handy den neuen Stand.
@@ -630,7 +697,9 @@ export class HostSitzung implements Sitzung {
     const inPartie =
       z &&
       z.phase !== 'endstand' &&
-      (z.spieler.some((s) => s.id === id) || z.wartend.some((s) => s.id === id));
+      (z.spieler.some((s) => s.id === id) ||
+        z.wartend.some((s) => s.id === id) ||
+        (z.abwesend ?? []).some((s) => s.id === id));
     if (inPartie) {
       const ergebnis = this.wende({ typ: 'spielerEntfernen', spieler: id });
       if (!ergebnis.ok) return fehler(ergebnis.grund);
@@ -661,6 +730,8 @@ export class HostSitzung implements Sitzung {
     this.geschlossen = true;
     for (const frist of this.fristen.values()) frist.abbrechen?.();
     this.fristen.clear();
+    for (const abbrechen of this.offline.values()) abbrechen();
+    this.offline.clear();
     this.weiter?.abbrechen?.();
     this.weiter = null;
     this.herzschlagAus?.();

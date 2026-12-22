@@ -554,6 +554,11 @@
     "bereitStand": "{{bereit}} von {{alle}} bereit. Es geht los, wenn alle bereit sind.",
     "bereitOfflineEiner": "{{namen}} ist nicht verbunden und wird übersprungen.",
     "bereitOfflineMehrere": "{{namen}} sind nicht verbunden und werden übersprungen.",
+    "offlineEiner": "{{namen}} ist offline und setzt aus.",
+    "offlineMehrere": "{{namen}} sind offline und setzen aus.",
+    "wiederDa": "Du warst offline und setzt dieses Spiel aus. Ab dem nächsten Spiel bist du wieder dabei.",
+    "wiederDaGleich": "Du warst offline. Beim nächsten Spiel bist du wieder dabei.",
+    "wiederDaEnde": "Du warst offline und setzt aus. Deine Chips zählen am Ende mit.",
     "trotzdemStarten": "Trotzdem starten",
     "zuschauerSchild": "Zuschauer",
     "verlassenFrage": "Raum verlassen?",
@@ -602,7 +607,8 @@
       "p1": "Wählt die Länge: Kurz (6 Runden), Normal (10 Runden) oder Lang (15 Runden). Darunter steht, wie lange es mit eurer Spielerzahl ungefähr dauert.",
       "p2": "Jede Runde ist ein Minispiel. Eine Walze lost es aus (Tippen überspringt), danach erklärt eine Spielkarte, wie es geht. Kennen alle das Spiel schon, kommt nur ein kurzes Banner. Das „?“ zeigt die Anleitung jederzeit.",
       "p3": "Nach jeder Runde seht ihr, wer Chips gewonnen oder verloren hat, und den Zwischenstand.",
-      "p4": "Hausregeln: Beim Einrichten auf „Hausregeln ändern“ tippen. Dort könnt ihr die Joker ausschalten, Spiele oder ganze Säulen abwählen, das Tempo ändern (0,75×, normal oder 1,5× Zeit; wo die Zeit selbst die Aufgabe ist, bleibt sie gleich), die Startchips wählen (500, 1.000, 1.500 oder 2.000) und einen Wortfilter für Schimpfwörter einschalten. Abgewählte Spiele kommen nie, auch nicht per Veto. Bleiben weniger Spiele als Runden, wird die Partie kürzer. Das Handy merkt sich die Hausregeln. In der Lobby stellt sie der Host ein."
+      "p4": "Hausregeln: Beim Einrichten auf „Hausregeln ändern“ tippen. Dort könnt ihr die Joker ausschalten, Spiele oder ganze Säulen abwählen, das Tempo ändern (0,75×, normal oder 1,5× Zeit; wo die Zeit selbst die Aufgabe ist, bleibt sie gleich), die Startchips wählen (500, 1.000, 1.500 oder 2.000) und einen Wortfilter für Schimpfwörter einschalten. Abgewählte Spiele kommen nie, auch nicht per Veto. Bleiben weniger Spiele als Runden, wird die Partie kürzer. Das Handy merkt sich die Hausregeln. In der Lobby stellt sie der Host ein.",
+      "p5": "Timer: In den letzten 5 Sekunden vibriert das Handy jede Sekunde (abschaltbar in den Einstellungen). Läuft die Zeit beim Wetten ab, setzt du nichts, darfst aber noch antworten."
     },
     "chips": {
       "titel": "Chips und Einsätze",
@@ -635,7 +641,8 @@
     "lobby": {
       "titel": "In der Lobby",
       "p1": "Alle spielen gleichzeitig am eigenen Handy, darum geht es schneller. Einige Spiele sind dort kürzer: je 2 Fragen bei „Wer von uns …?“, „Hand aufs Herz“ und „Kennst du mich?“, 2 Sprecher bei „Glaubst du mir?“, 2 Summer bei Summen, 2 Begriffe bei Erfundene Wahrheit. Beim Zeitstrahl bekommen alle dieselben Ereignisse, höchstens 7. Bei Höher oder tiefer spielt jeder seine Serie im eigenen Tempo; wer am weitesten kam, seht ihr am Ende.",
-      "p2": "Der Host führt durch die Partie: Er tippt „Weiter“, alle Handys gehen mit. Vor jedem Spiel liest jeder die Spielkarte und tippt „Ich bin bereit“; sind alle bereit, geht es los. Auf ein Handy ohne Verbindung wird nicht gewartet, und nach 30 Sekunden kann der Host „Trotzdem starten“. Joker: Der Host tippt „Joker ziehen“, dann zieht jeder am eigenen Handy.",
+      "p2": "Der Host führt durch die Partie: Er tippt „Weiter“, alle Handys gehen mit. Vor jedem Spiel liest jeder die Spielkarte und tippt „Ich bin bereit“; sind alle bereit, geht es los. Nach 30 Sekunden kann der Host „Trotzdem starten“. Joker: Der Host tippt „Joker ziehen“, dann zieht jeder am eigenen Handy.",
+      "p2b": "Offline: Ist ein Handy 10 Sekunden nicht verbunden, setzt sein Spieler aus, und niemand wartet auf ihn. Ist es wieder da, spielt er ab dem nächsten Spiel mit seinen Chips weiter. Nur wenn sonst weniger als 3 Spieler übrig wären, bleibt er dabei. Der Bildschirm bleibt in der Lobby an.",
       "p3": "Emoji-Rätsel: Jeder tippt die Lösung ein. 20 Sekunden, beliebig viele Versuche, Rechtschreibung egal. Der Schnellste bekommt +80, die Nächsten weniger. 4 Rätsel.",
       "p4": "Umrisse & Flaggen: Tipp eine von vier Antworten an. 10 Sekunden, ein Versuch. Richtig +20, dazu bis +20 für Tempo. 6 Bilder; wer am Ende die meisten Chips hat, bekommt noch +50.",
       "p5": "Top-10-Liste und Exot: Ist eine Antwort nur fast richtig oder steht nicht in der Liste, stimmen die anderen ab. Die Mehrheit entscheidet, bei Gleichstand zählt es.",
