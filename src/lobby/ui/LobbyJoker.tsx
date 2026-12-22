@@ -17,6 +17,7 @@ import { useKlang } from '@/ui/klang';
 import { Dialog } from '@/ui/Dialog';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
+import { useNebenDemLos } from '@/ui/Spielkarte';
 import { jokerSymbol, SYMBOL_GEWICHT, symbol } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
 import { abstand, radius } from '@/ui/tokens';
@@ -49,6 +50,8 @@ export function LobbyJokerLeiste({ zustand: z, privat, ich, spieler, senden }: P
   const { farben } = useTheme();
   const [offen, setOffen] = useState(false);
   const klang = useKlang();
+  // Kleines iPhone: Der Knopf steht neben „Los geht’s“ und ist darum nur so breit wie nötig.
+  const neben = useNebenDemLos();
   if (!z.joker.an) return null;
   const karte = privat?.joker.karte ?? null;
   const sperre = privat?.joker.sperre ?? null;
@@ -83,7 +86,13 @@ export function LobbyJokerLeiste({ zustand: z, privat, ich, spieler, senden }: P
         <Knopf
           art="zweit"
           symbol={symbol.joker}
-          titel={t('lobby.jokerEinsetzen', { joker: t(`joker.typ.${karte.typ}.name`) })}
+          titel={
+            neben
+              ? t('joker.kurz')
+              : t('lobby.jokerEinsetzen', { joker: t(`joker.typ.${karte.typ}.name`) })
+          }
+          beschriftung={t('lobby.jokerEinsetzen', { joker: t(`joker.typ.${karte.typ}.name`) })}
+          kompakt={neben}
           onPress={() => setOffen(true)}
           testID="joker-einsetzen"
         />

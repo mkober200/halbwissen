@@ -64,7 +64,7 @@ describe('useKnappheit (Spielkarte passt auf einen Bildschirm)', () => {
       result.current.messeFenster(300);
     });
     await ruhe();
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 4; i++) {
       await act(async () => {
         result.current.messeInhalt(600);
       });
@@ -76,12 +76,12 @@ describe('useKnappheit (Spielkarte passt auf einen Bildschirm)', () => {
       result.current.messeInhalt(600);
     });
     await ruhe();
-    expect(result.current.wert).toBe(4);
+    expect(result.current.wert).toBe(5);
     await act(async () => {
       result.current.messeInhalt(600);
     });
     await ruhe();
-    expect(result.current.wert).toBe(4);
+    expect(result.current.wert).toBe(5);
     expect(result.current.ueberlauf).toBe(true);
   });
 

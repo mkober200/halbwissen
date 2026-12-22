@@ -1,5 +1,13 @@
 import type { Icon } from 'phosphor-react-native';
-import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import {
+  createContext,
+  type ReactNode,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, type ScrollViewInstance, StyleSheet, View } from 'react-native';
 
@@ -111,6 +119,8 @@ export function Spielkarte({
   const knapp = stufe.wert >= 3;
   // Letzte Stufe, v. a. kleine iPhones in der Lobby: auch der Chips-Satz in Mindestgröße.
   const winzig = stufe.wert >= 4;
+  // Allerletzte Stufe (kleines iPhone mit Joker-Knopf): Joker und „Los geht’s“ nebeneinander.
+  const nebeneinander = stufe.wert >= 5;
   // Passt es selbst so nicht (sehr kleines iPhone in der Lobby), bleibt nur Scrollen: Die
   // Scrollleiste blinkt kurz auf, damit man sieht, dass unten noch etwas kommt.
   const blatt = useRef<ScrollViewInstance>(null);
@@ -122,6 +132,13 @@ export function Spielkarte({
   const nameGroesse = knapp ? NAME_KNAPP : eng ? 28 : schriftgroesse.titel;
   // Ein langer Name wird mit Bindestrich getrennt, nie mitten im Wort umbrochen.
   const nameZeilen = useGetrennterName(name, nameGroesse, reihe ? BANNER_RAND : NAME_RAND);
+
+  const losKnopf =
+    wartetText !== undefined ? (
+      <Knopf titel={wartetText} deaktiviert onPress={() => {}} testID="spielkarte-wartet" />
+    ) : (
+      <Knopf titel={losTitel ?? t('spielkarte.los')} onPress={onLos} testID="spielkarte-los" />
+    );
 
   const kopf = (
     <View
@@ -248,11 +265,18 @@ export function Spielkarte({
           </View>
         </SchriftFarbeProvider>
       </ScrollView>
-      {vorDemKnopf}
-      {wartetText !== undefined ? (
-        <Knopf titel={wartetText} deaktiviert onPress={() => {}} testID="spielkarte-wartet" />
+      {nebeneinander ? (
+        <NebenDemLos.Provider value>
+          <View style={styles.knopfReihe}>
+            <View style={styles.nebenLinks}>{vorDemKnopf}</View>
+            <View style={styles.flex}>{losKnopf}</View>
+          </View>
+        </NebenDemLos.Provider>
       ) : (
-        <Knopf titel={losTitel ?? t('spielkarte.los')} onPress={onLos} testID="spielkarte-los" />
+        <>
+          {vorDemKnopf}
+          {losKnopf}
+        </>
       )}
       {unterDemKnopf}
     </View>
@@ -319,8 +343,21 @@ const MARKE = 44;
 const MARKE_ENG = 36;
 const MARKE_KNAPP = 30;
 const NAME_KNAPP = 24;
-/** Knappste Stufe: kleiner geht es nicht, ohne unter die Mindestschrift zu fallen. */
-const STUFE_MAX = 4;
+/**
+ * Knappste Stufe: kleiner geht es nicht, ohne unter die Mindestschrift zu fallen. Auf ihr stehen
+ * die Knöpfe unter der Karte (Joker) neben „Los geht’s“ statt darüber.
+ */
+const STUFE_MAX = 5;
+
+const NebenDemLos = createContext(false);
+
+/**
+ * `true`, wenn ein Knopf unter der Spielkarte neben „Los geht’s“ steht (knappste Stufe): Dann nur
+ * so breit wie nötig setzen.
+ */
+export function useNebenDemLos(): boolean {
+  return useContext(NebenDemLos);
+}
 
 /**
  * So lange müssen beide Höhen ruhig sein, bevor gerechnet wird. Nach jeder Stufe melden sich
@@ -331,7 +368,7 @@ export const KNAPPHEIT_PAUSE_MS = 120;
 
 /**
  * Wie knapp die Spielkarte gesetzt wird: 0 normal, 1 eng, 2 Symbol neben dem Namen, 3 dazu
- * kleinere Schrift, 4 auch der Chips-Satz klein. Ragt der Inhalt über den sichtbaren Bereich
+ * kleinere Schrift, 4 auch der Chips-Satz klein, 5 Joker-Knopf neben „Los geht’s“. Ragt der Inhalt über den sichtbaren Bereich
  * hinaus, geht es eine Stufe weiter, nie zurück (sonst springt die Karte hin und her). Jede Stufe
  * wird erst gemessen, bevor die nächste kommt, damit die Karte nur so weit schrumpft wie nötig.
  * Erst die knappste Stufe darf noch scrollen.
@@ -379,6 +416,9 @@ export function useKnappheit(start: number) {
 }
 
 const styles = StyleSheet.create({
+  knopfReihe: { flexDirection: 'row', alignItems: 'flex-end', gap: abstand.s },
+  nebenLinks: { flexShrink: 1 },
+  flex: { flex: 1 },
   ganz: {
     flex: 1,
     gap: abstand.m,

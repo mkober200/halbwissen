@@ -3081,3 +3081,9 @@ Format pro Eintrag:
     - 1. Ein Thema erscheint, zum Beispiel Automarken. Reihum bietet jeder, wie viele Antworten er in 60 Sekunden eintippt. Der Erste muss bieten, danach darf man aussteigen. 2. Die anderen wetten, ob der Höchstbietende es schafft. 3. Er tippt los. Kennt die App eine Antwort nicht, entscheidet ihr: Zählt das?
     - Chips: Geschafft: +15 pro gebotener Antwort und +150 dazu. Verfehlt: nichts. Wetten: doppelt oder nichts.
 - **Begründung:** Nachrechnung aller Spiele am 22.12.2026 abends: Das Spiel brachte im Schnitt nur etwa 25 Chips pro Spieler, weil nur einer liefert und ein Fehlschlag kostet. Lars am 22.12.2026: „ich traum mir das zu sollte 150 bekommen weil die anderen ja auch wetten können“ und „pro richtige antwort 15 und wenn man es schafft zusätzlich 150 wenn nicht gibt es garnichts“.
+
+## 2026-12-22 · Spielkarte: nur so knapp wie nötig, Joker neben „Los geht’s“
+
+- **Betrifft:** DECISIONS „Spielkarte passt auf einen Bildschirm“, „Kein Scrollen: Bildschirme passen sich an“.
+- **Entscheidung:** Die Spielkarte wird Stufe für Stufe knapper gesetzt und misst nach jeder Stufe neu, bevor die nächste kommt. Reicht auch die kleinste Schrift nicht (v. a. iPhone SE mit Joker), steht als letzte Stufe der Knopf „Joker“ (kurz) neben „Los geht’s“ statt darüber. Gilt am einen Handy und in der Lobby.
+- **Begründung:** Lars 22.12.2026 auf dem Store-Foto: Mit dem Joker-Knopf war die Karte zu stark verkleinert und oben leer („behebe ihn generell“). Ursache: Sie rechnete mit halb gemessenen Höhen und sprang zwei bis drei Stufen zu weit. Die Knöpfe nebeneinander hat Lars freigegeben („mach das mal“), damit auch das iPhone SE nicht scrollt.

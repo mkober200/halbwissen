@@ -22,6 +22,7 @@ import { KARTEN } from '@/games/karten';
 import { useKlang } from '@/ui/klang';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
+import { useNebenDemLos } from '@/ui/Spielkarte';
 import { jokerSymbol, SYMBOL_GEWICHT, symbol } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
 import { abstand, kante, neutralFlaeche, radius, textAufFlaeche } from '@/ui/tokens';
@@ -179,6 +180,8 @@ export function JokerLeiste({
   const { farben } = useTheme();
   const [offen, setOffen] = useState(false);
   const klang = useKlang();
+  // Kleines iPhone: Der Knopf steht neben „Los geht’s“ und ist darum nur so breit wie nötig.
+  const neben = useNebenDemLos();
   if (!z.joker.an) return null;
   const jemand = z.spieler.some((s) => jokerSperre(z, s.id) === null);
 
@@ -202,11 +205,13 @@ export function JokerLeiste({
       })}
       {jokerFensterOffen(z) && jemand ? (
         <View style={styles.knopfZeile}>
-          <View style={styles.flex}>
+          <View style={neben ? undefined : styles.flex}>
             <Knopf
-              titel={t('joker.einsetzen')}
+              titel={neben ? t('joker.kurz') : t('joker.einsetzen')}
+              beschriftung={t('joker.einsetzen')}
               art="zweit"
               symbol={symbol.joker}
+              kompakt={neben}
               onPress={() => {
                 onOeffnen?.();
                 setOffen(true);
