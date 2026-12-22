@@ -12,6 +12,7 @@ import type { AnEinen } from './protokoll';
 import {
   ABLAUF_KULANZ_MS,
   KULANZ_MS,
+  HALLO_WIEDERHOLEN_MS,
   NACHZUEGLER_MS,
   SICHERN_NACH_MS,
   TROMMELWIRBEL_MS,
@@ -829,6 +830,93 @@ describe('Öffentliches und Eigenes gehören zusammen', () => {
     expect(sitzung.sicht().partie?.pausiert).toBe(false);
     w.uhr.vor(NACHZUEGLER_MS);
     expect(sitzung.sicht().partie?.pausiert).toBe(true);
+    sitzung.schliesse();
+  });
+
+  it('nimmt die eigene Sicht, auch wenn sie älter als der Stand ankommt', async () => {
+    // Beim Öffnen der App liefert die Datenbank erst den Stand, dann die eigene Sicht. Hat der
+    // Host sie seitdem nicht neu geschickt (unverändert), ist ihre Version kleiner.
+    const w = testwelt(4, { erstesSpiel: 'schaetzWette', joker: false });
+    const { host, gaeste } = await w.raumMit(3);
+    await insSpiel(w, host);
+    const gast = gaeste[0]!;
+    const raum = host.verbindung.sicht().raum;
+    const partie = host.verbindung.sicht().partie!;
+    let zustellen: (nachricht: AnEinen) => void = () => {};
+    const leitung: Leitung = {
+      anAlle: () => {},
+      anEinen: () => {},
+      anHost: () => {},
+      kenne: () => {},
+      beiVomHost: (zuhoerer) => {
+        zustellen = zuhoerer;
+        return () => {};
+      },
+      beiAnHost: () => () => {},
+      beiAnwesenheit: () => () => {},
+      beiVerbindung: () => () => {},
+      schliessen: () => {},
+    };
+    const sitzung = new GastSitzung({
+      dienst: { ...gast.dienst, verbinde: () => leitung } as never,
+      ich: gast.ich,
+      raum,
+      uhr: w.uhr,
+    });
+    const privat = gast.verbindung.sicht().privat;
+    expect(privat).not.toBeNull();
+    zustellen({ t: 'stand', host: host.ich, version: 51, partie });
+    zustellen({ t: 'privat', version: 50, sicht: privat, frist: null });
+    w.uhr.vor(NACHZUEGLER_MS);
+    expect(sitzung.sicht().partie).toEqual(partie);
+    expect(sitzung.sicht().privat).toEqual(privat);
+    // Eine noch ältere eigene Sicht ersetzt die neuere nicht.
+    zustellen({ t: 'privat', version: 49, sicht: null, frist: null });
+    w.uhr.vor(NACHZUEGLER_MS);
+    expect(sitzung.sicht().privat).toEqual(privat);
+    sitzung.schliesse();
+  });
+
+  it('fragt den Host weiter nach der eigenen Sicht, bis sie da ist', async () => {
+    const w = testwelt(4, { erstesSpiel: 'schaetzWette', joker: false });
+    const { host, gaeste } = await w.raumMit(3);
+    await insSpiel(w, host);
+    const gast = gaeste[0]!;
+    const raum = host.verbindung.sicht().raum;
+    const partie = host.verbindung.sicht().partie!;
+    let zustellen: (nachricht: AnEinen) => void = () => {};
+    let hallos = 0;
+    const leitung: Leitung = {
+      anAlle: () => {},
+      anEinen: () => {},
+      anHost: (n) => {
+        if (n.t === 'hallo') hallos += 1;
+      },
+      kenne: () => {},
+      beiVomHost: (zuhoerer) => {
+        zustellen = zuhoerer;
+        return () => {};
+      },
+      beiAnHost: () => () => {},
+      beiAnwesenheit: () => () => {},
+      beiVerbindung: () => () => {},
+      schliessen: () => {},
+    };
+    const sitzung = new GastSitzung({
+      dienst: { ...gast.dienst, verbinde: () => leitung } as never,
+      ich: gast.ich,
+      raum,
+      uhr: w.uhr,
+    });
+    // Raum und Stand kommen direkt aus der Datenbank, die eigene Sicht fehlt noch.
+    zustellen({ t: 'raum', raum });
+    zustellen({ t: 'stand', host: host.ich, version: 51, partie });
+    expect(hallos).toBe(1);
+    w.uhr.vor(HALLO_WIEDERHOLEN_MS);
+    expect(hallos).toBe(2);
+    zustellen({ t: 'privat', version: 51, sicht: gast.verbindung.sicht().privat, frist: null });
+    w.uhr.vor(HALLO_WIEDERHOLEN_MS * 3);
+    expect(hallos).toBe(2);
     sitzung.schliesse();
   });
 

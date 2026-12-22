@@ -2953,3 +2953,9 @@ Format pro Eintrag:
     - 1. Gesucht ist eine Person, ein Ort oder ein Ding. Alle 15 Sekunden kommt ein Hinweis dazu, vom schweren zum leichten. 2. Wer es weiß, tippt auf seinen Namen und gibt die Lösung verdeckt ein. Jeder rät nur einmal pro Rätsel. 3. Nach dem fünften Hinweis oder wenn alle geraten haben, kommt die Lösung.
     - Chips: Richtig nach Hinweis 1: +100, nach 2: +80, nach 3: +60, nach 4: +40, nach 5: +20. Falsch kostet nichts.
 - **Begründung:** Lars' Rückmeldungen aus der Testrunde am 22.12.2026 abends (u. a. „beim auswählen zu leicht andere dinge ausgewählt“, „bei 18 plus nur auf den regler“, „das ! sollte neben das ergebniss“, „die und... animation muss gekürzt werden“, „bei 5 hinweise sollte man kein minus … die personen sind zu schwer“, „merk dir das wird zu vergleiche“, auf der Karte „Was fehlt?“ gewählt, „mehr zeit … eher etwas zu viel als zu wenig“, „tippe anstatt tipp“).
+
+## 2026-12-22 · Lobby: Ein Handy bleibt stehen
+
+- **Betrifft:** Lobby, Handys der Mitspieler (`src/net/GastSitzung.ts`).
+- **Entscheidung:** Lars meldete, dass ein einzelnes Handy stehen blieb, obwohl es die ganze Zeit verbunden war, und die anderen weitergingen (z. B. Umrisse & Flaggen, letzte Runde: nicht wählen können). Gefunden: Der Host schickt die eigene Sicht eines Spielers nur, wenn sie sich ändert. Kam sie dadurch mit einer älteren Nummer als der Stand an (so liefert es die Datenbank beim Öffnen und Neuverbinden), warf das Handy sie weg. Es zeigte dann das Spiel ohne eigenen Zug und konnte nichts tippen. Jetzt gilt die eigene Sicht, solange keine neuere da ist. Außerdem fragt das Handy den Host alle 2,5 Sekunden weiter nach seiner Sicht, bis sie da ist (vorher hörte es auf, sobald der Raum aus der Datenbank kam).
+- **Begründung:** Lars' Meldung vom 22.12.: „die anderen wurden weitergeleitet, während das beim anderen nicht so war“, die Person war die ganze Zeit drin.

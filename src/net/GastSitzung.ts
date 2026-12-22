@@ -206,7 +206,8 @@ export class GastSitzung implements Sitzung {
     if (this.geschlossen) return;
     switch (nachricht.t) {
       case 'raum':
-        this.begruesst = true;
+        // Raum und Stand liest das Handy direkt aus der Datenbank. Als begrüßt gilt es erst, wenn
+        // auch die eigene Sicht da ist (oder es keine braucht), sonst fragt es weiter nach.
         this.setzeRaum(nachricht.raum);
         break;
       case 'stand':
@@ -215,13 +216,13 @@ export class GastSitzung implements Sitzung {
           return;
         }
         if (nachricht.version < this.version) return;
-        this.begruesst = true;
         this.version = nachricht.version;
         this.partie = nachricht.partie;
         this.uhrFuerAlle = nachricht.uhr ? alsFrist(nachricht.uhr, this.uhr.jetzt()) : null;
         // Ohne Partie, oder wer (z. B. nach einer Zeit offline) gerade nicht mitspielt, hat
         // nichts Eigenes: Sonst bliebe sein letzter Zug stehen.
         if (!nachricht.partie?.spieler.some((sp) => sp.id === this.ich)) {
+          this.begruesst = true;
           this.privat = null;
           this.frist = null;
           this.privatVersion = -1;
@@ -229,10 +230,14 @@ export class GastSitzung implements Sitzung {
         this.gleicheAb();
         break;
       case 'privat': {
-        if (nachricht.version < this.version) {
+        // Der Host schickt die eigene Sicht nur, wenn sie sich ändert. Sie darf darum älter sein
+        // als der Stand: Sie gilt dann weiter. Nur eine ältere als die schon bekannte zählt nicht
+        // (DECISIONS.md „Lobby: Ein Handy bleibt stehen“).
+        if (nachricht.version < this.privatVersion) {
           this.zuFrueh.privat = nachricht;
           return;
         }
+        this.begruesst = true;
         this.privatVersion = nachricht.version;
         this.privat = nachricht.sicht;
         this.frist = nachricht.frist ? alsFrist(nachricht.frist, this.uhr.jetzt()) : null;
