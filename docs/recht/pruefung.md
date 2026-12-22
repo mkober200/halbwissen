@@ -132,7 +132,7 @@ Achtung: CLAUDE.md und SPEC sagen für Version 1 „keine Zahlungs-, Werbe- oder
 5. Händlerstatus: zum Start ohne Einnahmen „kein Händler“, mit Werbung/Käufen „Händler“ (dann Telefon und Adresse öffentlich).
 6. Werbung/Käufe: erst Gewerbe und Steuer klären, dann als Änderung freigeben.
 7. Vor dem Start einmal im App Store und bei Google Play nach „Halbwissen“ suchen (Register sind frei, siehe 2.).
-8. Expo um einen Auftragsverarbeitungsvertrag bitten; Firebase-Bedingungen in der Konsole annehmen.
+8. Expo um einen Auftragsverarbeitungsvertrag bitten; Firebase-Bedingungen in der Konsole annehmen. **Firebase (22.12.2026 geprüft):** Die Konsole hat unter Projekteinstellungen > Datenschutz keinen Knopf zum Annehmen mehr. Die Firebase Data Processing and Security Terms sind laut ihrem Text Teil des Firebase-Vertrags („incorporated into the Agreement“), den Lars beim Anlegen des Projekts angenommen hat; Dienste unter den Google-Cloud-Bedingungen (z. B. Cloud Functions) deckt laut Firebase-Datenschutzseite das Cloud Data Processing Addendum ab. Einschätzung, Anwalt kann es bestätigen. Expo bleibt offen (Lars).
 9. Vor dem Start: Rechtstexte von einem Anwalt für IT-Recht ansehen lassen.
 
 ## Quellen

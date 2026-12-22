@@ -167,9 +167,8 @@ Test vorab im Container: `npm --prefix functions install && npm --prefix functio
 
 - **Version:** `app.json` steht auf 0.1.0. Für den Start 1.0.0 setzen. Achtung: Damit ändert sich die
   `runtimeVersion`; Testversionen für Expo Go und Updates für die Store-App laufen dann getrennt.
-- **iPad:** `ios.supportsTablet` ist an. Dann prüft Apple die App auch auf dem iPad und verlangt iPad-Fotos.
-  Die Bildschirme sind fürs Handy gebaut. Entweder iPad abschalten (die App läuft dann auf dem iPad in
-  iPhone-Größe) oder auf dem iPad testen. Empfehlung für den Start: abschalten.
+- **iPad:** Seit 22.12.2026 abgeschaltet (`ios.supportsTablet: false`, Lars: „mach 7 8 9“, DECISIONS „Nur iPhone, kein eigenes iPad-Layout“). Auf dem iPad läuft die App in iPhone-Größe; Apple verlangt keine iPad-Fotos. Später per Update zuschaltbar, dann alle Bildschirme auf dem iPad prüfen.
+- **Version 1.0.0:** erst direkt vor dem ersten Store-Upload setzen (Lars 22.12. einverstanden). Grund: `runtimeVersion` folgt der App-Version, neue Testversionen laufen danach unter 1.0.0, alte QR-Codes bekommen nichts Neues mehr.
 - **Bildschirme Datenschutz, Impressum, Lizenzen** (SPEC 18.9, 17.5): baut der Rechts-Thread.
 - **Fehler melden** (SPEC 15.5) und **Bewertungsdialog** (SPEC 15.6): noch nicht gebaut. Fehler melden
   braucht einen Ort, wo Meldungen landen (in Firebase wäre das ein neuer Pfad und Teil der Datenschutzerklärung).

@@ -89,7 +89,7 @@ Die erste Version von HALBWISSEN. Viel Spaß beim Spieleabend!
 Entwürfe liegen unter `/mnt/project-files/store/bildschirmfotos/` (nicht im Repository):
 
 - Apple: iPhone 6,9 Zoll, 1320 × 2868 Pixel. Pflicht ist mindestens ein Foto; bis zu 10.
-- Apple iPad 13 Zoll, 2064 × 2752 Pixel: nur nötig, solange die App auch fürs iPad freigegeben ist
-  (`ios.supportsTablet` in `app.json`).
+- Apple iPad 13 Zoll, 2064 × 2752 Pixel: nicht nötig, seit 22.12.2026 ist die App nur fürs iPhone
+  freigegeben (`ios.supportsTablet: false` in `app.json`).
 - Google: Handy-Fotos 1080 × 1920 Pixel (Seitenverhältnis höchstens 2:1), mindestens 2, besser 4 bis 8.
 - Google: Vorstellungsgrafik 1024 × 500 Pixel und App-Symbol 512 × 512 Pixel.

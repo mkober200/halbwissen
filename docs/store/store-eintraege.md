@@ -95,8 +95,8 @@ Tracking.
 
 ### 1.5 Preise und Verfügbarkeit
 
-Preis: Kostenlos. Länder: Deutschland, Österreich, Schweiz (später mehr). Für iPad: siehe Abschnitt 6 von
-`veroeffentlichung.md` (Empfehlung: `supportsTablet` aus).
+Preis: Kostenlos. Länder: Deutschland, Österreich, Schweiz (später mehr). iPad: abgeschaltet
+(`supportsTablet: false`, seit 22.12.2026), also keine iPad-Fotos nötig.
 
 ### 1.6 Version 1.0 (linke Spalte „iOS-App“ > 1.0 Zur Einreichung vorbereiten)
 

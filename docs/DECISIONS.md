@@ -2730,3 +2730,9 @@ Format pro Eintrag:
   - Höher oder tiefer, Wer von uns …?, Hand aufs Herz, Kennst du mich?, Einer Meinung und die Spiele ohne Inhalte sind nicht betroffen.
   - Jede Stufe soll in jedem Wissensspiel gleich viele Einträge haben, nämlich so viele wie die heute größte Stufe des Spiels. Dafür kommen etwa 2.500 neue Einträge dazu. Ausnahme Umrisse & Flaggen: Es gibt nicht genug leichte Länder und Flaggen; dort füllt Mittel die Stufe Leicht auf.
 - **Begründung:** Wunsch des Nutzers am 22.12.2026: „leicht mittel schwer … und man dann jeweils 18 plus anschalten könnte“, die Schwierigkeiten müssen „wirklich passen“. Stichproben zeigten, dass etwa jede dritte alte Einstufung nicht stimmte. Den Plan hat der Nutzer mit „Plan so, 30 je Stufe“ freigegeben, die Beispiele mit „okay ist gut“ abgenommen und dazu gesagt: „überall sollte die gleiche anzahl an fragen sein also stocke auf“.
+
+## 2026-12-22 · Nur iPhone, kein eigenes iPad-Layout
+
+- **Betrifft:** `app.json` (`ios.supportsTablet`), Store-Angaben (`docs/store/`)
+- **Entscheidung:** Die App ist im App Store nur fürs iPhone freigegeben (`supportsTablet: false`). Auf dem iPad läuft sie in iPhone-Größe, Apple verlangt dann keine iPad-Fotos und prüft nicht auf dem iPad. Die Versionsnummer bleibt 0.1.0 und wird erst direkt vor dem ersten Store-Upload auf 1.0.0 gesetzt, weil die Testversionen an der App-Version hängen.
+- **Begründung:** Alle Bildschirme sind fürs Handy gebaut und nie auf dem iPad geprüft. Lars hat am 22.12.2026 auf die Liste „Was fehlt noch“ mit „ja okay mach 7 8 9“ geantwortet (9 = Version 1.0.0 und iPad abschalten) und vorher der Empfehlung zugestimmt, die Version erst beim Store-Upload umzustellen. Spiegeln auf den Fernseher geht weiter, auch vom iPad (dann in iPhone-Größe).
