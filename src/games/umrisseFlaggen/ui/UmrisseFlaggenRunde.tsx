@@ -37,6 +37,8 @@ type Props = RundenProps<UmrisseFlaggenZustand, UmrisseFlaggenAktion>;
 
 /** Höhe des Bilds in pt; auf kleinen Handys bleibt es kleiner, damit nichts scrollt. */
 const BILD_HOEHE = 220;
+/** Mit der Lösung und den Spielern darunter ist das Bild etwas kleiner, damit nichts scrollt. */
+const BILD_HOEHE_WER = 188;
 /** Lobby: Unter dem Bild stehen vier Antworten, darum ist es dort kleiner. */
 const BILD_HOEHE_LOBBY = 150;
 /** Lobby: In der Lösung steht darunter die Liste aller Spieler. */
@@ -147,7 +149,7 @@ function Raten({ zustand: z, spieler, pausiert, senden }: Props) {
           ) : null}
         </View>
       </BandBlock>
-      <BildKarte bild={r} />
+      <BildKarte bild={r} hoechstens={aufgedeckt ? BILD_HOEHE_WER : BILD_HOEHE} />
       {aufgedeckt ? (
         <>
           <Merkzettel

@@ -21,14 +21,19 @@ export function useBandFarbe(): Flaechenfarbe {
 
 /** So viel Platz lässt der Inhalt unter dem Kopfband frei: der Bogen und etwas Luft. */
 export const BAND_ABSTAND = BOGEN + abstand.xs;
-/** Kleine Handys (unter 720 pt Höhe): flacherer Bogen, damit im Spiel nichts scrollt. */
-const BOGEN_KURZ = 14;
+/**
+ * Handys unter 800 pt Höhe: flacherer Bogen, damit im Spiel nichts scrollt. Seit keine Karte mehr
+ * in den Bogen ragt (DECISIONS.md „Karten liegen nie über der Farbfläche“), gilt das auch für
+ * mittlere Handys, nicht nur für die kleinen unter 720 pt.
+ */
+const BOGEN_FLACH = 14;
+const FLACH_UNTER = 800;
 
 /** Tiefe des Bogens und freier Platz darunter, passend zur Höhe des Bildschirms. */
 export function useBandMasse(): { bogen: number; abstand: number } {
-  const kurz = useFenster().height < 720;
-  return kurz
-    ? { bogen: BOGEN_KURZ, abstand: BOGEN_KURZ + abstand.xs }
+  const flach = useFenster().height < FLACH_UNTER;
+  return flach
+    ? { bogen: BOGEN_FLACH, abstand: BOGEN_FLACH + abstand.xs }
     : { bogen: BOGEN, abstand: BAND_ABSTAND };
 }
 

@@ -1,6 +1,8 @@
 import { render, screen } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
 
+import { FensterProvider } from '@/ui/fenster';
+import { useBandMasse } from '@/ui/Kopfband';
 import { Schrift } from '@/ui/Schrift';
 import { BandBlock, FrageKopf } from './gemeinsam';
 
@@ -26,5 +28,28 @@ describe('Blöcke unter der Farbfläche', () => {
   it('die Fragekarte ragt nicht nach oben in den Bogen', async () => {
     await render(<FrageKopf frage="Wie viele Tasten hat ein Klavier?" unten="Antwort in Tasten" />);
     for (const wert of abstaende('frage-karte')) expect(wert).toBeGreaterThanOrEqual(0);
+  });
+});
+
+describe('Bogen der Farbfläche je Handyhöhe', () => {
+  function Masse() {
+    const { bogen, abstand: frei } = useBandMasse();
+    return <Schrift testID="masse">{`${bogen}/${frei}`}</Schrift>;
+  }
+
+  // Der Inhalt beginnt immer unter dem Bogen; auf kleineren Handys ist der Bogen flacher.
+  it.each([
+    [667, '14/18'],
+    [740, '14/18'],
+    [799, '14/18'],
+    [800, '28/32'],
+    [844, '28/32'],
+  ])('bei %i pt Höhe: Bogen/Abstand %s', async (height, erwartet) => {
+    await render(
+      <FensterProvider value={{ width: 360, height }}>
+        <Masse />
+      </FensterProvider>,
+    );
+    expect(screen.getByTestId('masse')).toHaveTextContent(erwartet);
   });
 });

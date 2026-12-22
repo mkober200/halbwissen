@@ -121,7 +121,7 @@ export function Reihum({
   return (
     <View style={[styles.reihum, kurz && styles.reihumKurz]} testID={`eingabe-${spieler.id}`}>
       {/* Das Kopfband geht weiter: Wer dran ist, steht groß auf der Farbfläche, mit nachdenklichem Gesicht. */}
-      <View>
+      <View style={kurz ? styles.reihumBandKurz : styles.reihumBand}>
         <BandFuss>
           <View style={styles.dran}>
             <Avatar wahl={spieler.avatar} groesse={kurz ? 40 : 52} stimmung="dran" />
@@ -385,7 +385,7 @@ export function Bereit({
   const lobby = useLobbyZug();
   return (
     <View style={[styles.reihum, kurz && styles.reihumKurz]} testID={testID}>
-      <View>
+      <View style={kurz ? styles.reihumBandKurz : styles.reihumBand}>
         <BandFuss>
           <View style={styles.dran}>
             <Avatar wahl={spieler.avatar} groesse={kurz ? 48 : 64} stimmung="dran" />
@@ -714,6 +714,10 @@ export function SpielerWahl({
 const styles = StyleSheet.create({
   reihum: { gap: abstand.m },
   reihumKurz: { gap: abstand.s },
+  // Der eigene Abstand von `reihum` ist bekannt: Das Folgende rückt bis auf 4 pt an den tiefsten
+  // Punkt des Bogens heran, ragt aber nie hinein (DECISIONS.md „Karten liegen nie über der Farbfläche“).
+  reihumBand: { marginBottom: abstand.xs - abstand.m },
+  reihumBandKurz: { marginBottom: abstand.xs - abstand.s },
   dran: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
   einsatzKopf: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', gap: abstand.s },
   flex: { flex: 1 },
