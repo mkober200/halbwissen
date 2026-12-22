@@ -2591,3 +2591,9 @@ Format pro Eintrag:
 - **Betrifft:** SPEC 4.8 (letzte 5 Sekunden: einmal kurz vibrieren), SPEC 16.5
 - **Entscheidung:** In den letzten 5 Sekunden jedes Timers vibriert das Handy jede Sekunde einmal kurz (bei 5, 4, 3, 2 und 1), am Ende wie bisher noch einmal. Die Vibration ist etwas kräftiger als ein Tipp. Sie bleibt in der Pause aus und lässt sich mit dem Schalter „Haptik“ abschalten. Die Uhr der anderen beim Warten in der Lobby vibriert weiter nicht.
 - **Begründung:** Wunsch des Nutzers vom 22.12.2026 („mach bei den letzten 5 Sekunden jede Sekunde so eine Vibration“), damit man das Zeitende auch merkt, ohne auf die Uhr zu sehen.
+
+## 2026-12-22 · Rechtliches in den Einstellungen
+
+- **Betrifft:** SPEC 15.1 (Datenschutz, Impressum, Lizenzen), SPEC 17.5, SPEC 18.9, SPEC 19
+- **Entscheidung:** Die Einstellungen haben unten den Bereich „Rechtliches“ mit vier Seiten: Datenschutz, Impressum, Nutzungsbedingungen (neu gegenüber der SPEC) und Lizenzen. Die Texte stehen in einer eigenen Sprachdatei `src/i18n/recht.de.json` und liegen in der App, damit sie auch ohne Internet erreichbar sind. Persönliche Angaben des Anbieters stehen dort als Platzhalter (`[[EMAIL]]` usw.) und werden erst kurz vor der Veröffentlichung eingetragen; `npm run recht:pruefen` zeigt, was noch offen ist. Die Lizenzseite nennt alle fremden Werke (Schriften, Twemoji, Flaggen, Umrisse, Fanfare) und alle Software-Pakete mit Lizenztexten; die Paketliste erzeugt `npm run recht:lizenzen`. Die Prüfung mit allen Funden steht in `docs/recht/pruefung.md`, der Helfer `rechtspruefung` wiederholt sie.
+- **Begründung:** Wunsch des Nutzers (22.12.2026), die App rechtlich auf die Veröffentlichung vorzubereiten. Nutzungsbedingungen halten fest, dass Chips keinen Geldwert haben und wer die 18+-Bestätigung verantwortet.
