@@ -48,7 +48,7 @@ describe('Vollversion (DECISIONS „Werbung und Vollversion zum Start“)', () =
     expect(screen.getAllByText(/Liebe & Beziehung/).length).toBeGreaterThan(0);
     await fireEvent.press(screen.getByTestId('vollversion-kaufen'));
     await waitFor(() => expect(screen.getByTestId('vollversion-meldung')).toBeTruthy());
-    expect(screen.getByText(/Hat nicht geklappt/)).toBeTruthy();
+    expect(screen.getByText(/Das hat nicht geklappt/)).toBeTruthy();
   });
 
   it('sagt beim Wiederherstellen, ob ein Kauf gefunden wurde', async () => {
