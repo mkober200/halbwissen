@@ -5,8 +5,8 @@ Diesen Text in **Project settings > Memory** einfügen (oder der Koordinatorin s
 ## Wo wir stehen
 
 - Phase 2 (Engine und Ein-Handy-Modus) läuft, nach SPEC 20 erweitert um vorgezogene Minispiele.
-- Spielbar im Ein-Handy-Modus: Schätz & Wette, Wer von uns …?, Innere Uhr, Glaubst du mir?, Hand aufs Herz, Fachgebiet, Kennst du mich?, dazu Finale, Stechen und Podium.
-- Inhalte: rund 200 Einträge pro Spiel (Fachgebiet 200 Themen mit je 3 Fragen, Finale gut 300), dazu 90 freche 18+-Fragen für „Wer von uns …?“ und „Hand aufs Herz“. Faktencheck bei allen Fakteninhalten erledigt.
+- Spielbar im Ein-Handy-Modus: Schätz & Wette, Wer von uns …?, Innere Uhr, Glaubst du mir?, Ganz ehrlich, Fachgebiet, Kennst du mich?, dazu Finale, Stechen und Podium.
+- Inhalte: rund 200 Einträge pro Spiel (Fachgebiet 200 Themen mit je 3 Fragen, Finale gut 300), dazu 90 freche 18+-Fragen für „Wer von uns …?“ und „Ganz ehrlich“. Faktencheck bei allen Fakteninhalten erledigt.
 - Altersstufe wird beim Spielstart gewählt (drei Knöpfe mit Erklärung), 18+ braucht jedes Mal die Bestätigung „Alle hier sind mindestens 18“.
 - Letzte Testversion: **3g** (Altersstufe beim Spielstart, pikante Fragen mit 🌶️).
 
@@ -15,7 +15,7 @@ Diesen Text in **Project settings > Memory** einfügen (oder der Koordinatorin s
 - Start 1.000 Chips, Rettungsring 50.
 - Einsatz per Regler 0 bis 300 in 10er-Schritten, vorgewählt 50.
 - Wetten: **doppelt oder nichts**. Richtig: Einsatz doppelt zurück (also +Einsatz). Falsch: Einsatz weg. Kein Pott, jede Wette steht für sich.
-- Boni u. a.: beste Schätzung +150, richtiger Tipp +50, Innere Uhr Bester +150, Hand aufs Herz genau +100 / um eins +50, Glaubst du mir? Sprecher +100 pro Reingelegtem, Fachgebiet +50 pro Richtiger und Bester +100, Kennst du mich? +50 pro Treffer. Höchstens 300 Bonus pro Auftritt.
+- Boni u. a.: beste Schätzung +150, richtiger Tipp +50, Innere Uhr Bester +150, Ganz ehrlich genau +100 / um eins +50, Glaubst du mir? Sprecher +100 pro Reingelegtem, Fachgebiet +50 pro Richtiger und Bester +100, Kennst du mich? +50 pro Treffer. Höchstens 300 Bonus pro Auftritt.
 - Finale: freier Einsatz, doppelt oder nichts.
 - Bewusst akzeptiert: Bei 12 Spielern ist die Wette auf einen Einzelsieger im Schnitt ein Minusgeschäft (in DECISIONS festgehalten).
 

@@ -242,7 +242,7 @@
       "chips": "Wetten: richtig doppelt, falsch weg. Sprecher +100 pro Reingelegtem, höchstens 500."
     },
     "handAufsHerz": {
-      "name": "Hand aufs Herz",
+      "name": "Ganz ehrlich",
       "prinzip": "Wie viele von euch haben das schon mal gemacht?",
       "schritt1": "Frage lesen.",
       "schritt2": "Geheim Ja oder Nein tippen.",
@@ -620,13 +620,13 @@
       "bluff": "Bluff · 4 Spiele",
       "bluffSpiele": "Erfundene Wahrheit, Wundertüte, Glaubst du mir?, Halbe-halbe",
       "soziales": "Soziales · 5 Spiele",
-      "sozialesSpiele": "Wer von uns …?, Kennst du mich?, Einer Meinung, Hand aufs Herz, Der Topf",
+      "sozialesSpiele": "Wer von uns …?, Kennst du mich?, Einer Meinung, Ganz ehrlich, Der Topf",
       "skill": "Skill · 8 Spiele",
       "skillSpiele": "Reaktion, Innere Uhr, Emoji-Rätsel, Summen, Ruhige Hand, Chipturm, Merk dir das, Buchstabensalat"
     },
     "modi": {
       "titel": "So spielt ihr",
-      "p1": "Ihr seid 3 bis 12 Spieler im selben Raum. Vier Spiele kommen erst ab 4 Spielern: „Wer von uns …?“, „Hand aufs Herz“, Exot und Einer Meinung. Zu dritt bleiben 22 Spiele.",
+      "p1": "Ihr seid 3 bis 12 Spieler im selben Raum. Vier Spiele kommen erst ab 4 Spielern: „Wer von uns …?“, „Ganz ehrlich“, Exot und Einer Meinung. Zu dritt bleiben 22 Spiele.",
       "p2": "Ein Handy: Es wird herumgereicht oder liegt in der Mitte. Geheimes siehst du erst, wenn du das Handy gedrückt hältst. Kein Internet nötig.",
       "p3": "Lobby: Jeder spielt am eigenen Handy. Ihr tretet mit Code, QR-Code oder Link bei. Bis zu 100 Leute können zuschauen."
     },
@@ -668,7 +668,7 @@
     },
     "lobby": {
       "titel": "In der Lobby",
-      "p1": "Alle spielen gleichzeitig am eigenen Handy, darum geht es schneller. Einige Spiele sind dort kürzer: je 2 Fragen bei „Wer von uns …?“, „Hand aufs Herz“ und „Kennst du mich?“, 2 Sprecher bei „Glaubst du mir?“, 2 Summer bei Summen, 2 Begriffe bei Erfundene Wahrheit. Beim Zeitstrahl bekommen alle dieselben Ereignisse, höchstens 7. Bei Höher oder tiefer spielt jeder seine Serie im eigenen Tempo; wer am weitesten kam, seht ihr am Ende.",
+      "p1": "Alle spielen gleichzeitig am eigenen Handy, darum geht es schneller. Einige Spiele sind dort kürzer: je 2 Fragen bei „Wer von uns …?“, „Ganz ehrlich“ und „Kennst du mich?“, 2 Sprecher bei „Glaubst du mir?“, 2 Summer bei Summen, 2 Begriffe bei Erfundene Wahrheit. Beim Zeitstrahl bekommen alle dieselben Ereignisse, höchstens 7. Bei Höher oder tiefer spielt jeder seine Serie im eigenen Tempo; wer am weitesten kam, seht ihr am Ende.",
       "p2": "Der Host führt durch die Partie: Er tippt „Weiter“, alle Handys gehen mit. Vor jedem Spiel liest jeder die Spielkarte und tippt „Ich bin bereit“; sind alle bereit, geht es los. Nach 30 Sekunden kann der Host „Trotzdem starten“. Joker: Der Host tippt „Joker ziehen“, dann zieht jeder am eigenen Handy.",
       "p2b": "Offline: Ist ein Handy 10 Sekunden nicht verbunden, setzt sein Spieler aus, und niemand wartet auf ihn. Ist es wieder da, spielt er ab dem nächsten Spiel mit seinen Chips weiter. Nur wenn sonst weniger als 3 Spieler übrig wären, bleibt er dabei. Der Bildschirm bleibt in der Lobby an.",
       "p3": "Emoji-Rätsel: Jeder tippt die Lösung ein. 20 Sekunden, beliebig viele Versuche, Rechtschreibung egal. Der Schnellste bekommt +80, die Nächsten weniger. 4 Rätsel.",
@@ -987,7 +987,7 @@
     "niemandReingelegt": "Niemand ist auf {{name}} reingefallen."
   },
   "handAufsHerz": {
-    "undDu": "Hand aufs Herz: Und du?",
+    "undDu": "Ganz ehrlich: Und du?",
     "ja": "Ja",
     "nein": "Nein",
     "wieViele": "Wie viele von euch {{anzahl}} sagen Ja? Du zählst mit.",
@@ -1041,10 +1041,10 @@
     },
     "erwachsen": {
       "titel": "18+",
-      "text": "Wie Standard, dazu spicy Fragen bei „Wer von uns …?“ und „Hand aufs Herz“."
+      "text": "Wie Standard, dazu spicy Fragen bei „Wer von uns …?“ und „Ganz ehrlich“."
     },
     "dialogTitel": "Erwachsene (18+)",
-    "dialogText": "Gleich anspruchsvoll wie Standard. Bei „Wer von uns …?“ und „Hand aufs Herz“ wird es spicy, aber nie explizit.",
+    "dialogText": "Gleich anspruchsvoll wie Standard. Bei „Wer von uns …?“ und „Ganz ehrlich“ wird es spicy, aber nie explizit.",
     "dialogBestaetigen": "Alle hier sind mindestens 18"
   },
   "hoeherOderTiefer": {

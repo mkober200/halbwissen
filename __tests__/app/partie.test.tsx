@@ -440,7 +440,7 @@ describe('Partie im Ein-Handy-Modus', () => {
     expect(usePartieStore.getState().zustand?.phase).toBe('endstand');
   }, 30_000); // Ganze Partie durch die Oberfläche, dauert unter Last länger.
 
-  it('spielt mit 4 Spielern alle Spiele, auch Hand aufs Herz', async () => {
+  it('spielt mit 4 Spielern alle Spiele, auch Ganz ehrlich', async () => {
     const vier = [...SPIELER, { id: 's3', name: 'Dora', avatar: null }];
     await starteEinHandyPartie({ spieler: vier, laenge: 'lang' });
     await render(<Partie />);

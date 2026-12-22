@@ -42,9 +42,9 @@ export const BONUS = {
   richtigerTipp: 50,
   /** Innere Uhr: geringste Abweichung pro Durchgang (6.16). */
   innereUhrBester: 150,
-  /** Hand aufs Herz: Anzahl der Ja-Stimmen genau getroffen (DECISIONS.md: 100 statt 150). */
+  /** Ganz ehrlich: Anzahl der Ja-Stimmen genau getroffen (DECISIONS.md: 100 statt 150). */
   handAufsHerzGenau: 100,
-  /** Hand aufs Herz: um eins daneben (DECISIONS.md), nur ab `handAufsHerzUmEinsAb` Spielern. */
+  /** Ganz ehrlich: um eins daneben (DECISIONS.md), nur ab `handAufsHerzUmEinsAb` Spielern. */
   handAufsHerzUmEins: 50,
   /**
    * Erst ab so vielen Spielern zählt „um eins daneben“; in kleinen Runden ist das zu leicht

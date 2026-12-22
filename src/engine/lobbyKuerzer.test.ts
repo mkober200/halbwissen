@@ -88,7 +88,7 @@ describe('Lobby: kürzere Spiele', () => {
 describe('Mindestzahl an Spielern pro Spiel', () => {
   const AB_VIER = ['einerMeinung', 'exot', 'handAufsHerz', 'werVonUns'];
 
-  it('lost „Wer von uns …?“, „Hand aufs Herz“, Exot und Einer Meinung erst ab 4 Spielern aus', () => {
+  it('lost „Wer von uns …?“, „Ganz ehrlich“, Exot und Einer Meinung erst ab 4 Spielern aus', () => {
     expect(SPIEL_IDS.filter((id) => MINISPIELE[id].minSpieler > 3).sort()).toEqual(AB_VIER);
     // Kein Spiel verlangt mehr als 4.
     expect(SPIEL_IDS.every((id) => MINISPIELE[id].minSpieler <= 4)).toBe(true);

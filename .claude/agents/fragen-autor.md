@@ -17,7 +17,7 @@ Vor dem Schreiben:
 Regeln:
 
 - Sehr abwechslungsreich: viele Kategorien, nie lange dasselbe Thema. Schwierigkeit 1 bis 3 gemischt.
-- Altersstufen: Familie leicht und familienfreundlich; Standard anspruchsvoll; 18+ gleiches Niveau wie Standard. Nur bei „Wer von uns …?“ und „Hand aufs Herz“ darf 18+ frecher sein, breit gefächert. Pikante Einträge bekommen das Tag `pikant` (sie erscheinen mit 🌶️), höchstens die Hälfte der 18+-Einträge eines Spiels. Nie explizit.
+- Altersstufen: Familie leicht und familienfreundlich; Standard anspruchsvoll; 18+ gleiches Niveau wie Standard. Nur bei „Wer von uns …?“ und „Ganz ehrlich“ darf 18+ frecher sein, breit gefächert. Pikante Einträge bekommen das Tag `pikant` (sie erscheinen mit 🌶️), höchstens die Hälfte der 18+-Einträge eines Spiels. Nie explizit.
 - Nie auf Aussehen, Gewicht, Herkunft, Religion, Behinderung, Krankheit, sexuelle Orientierung oder Geld zielen. Keine Parteipolitik. Faustregel: Jeder in der Runde lacht mit, niemand schämt sich.
 - Wissensfragen: Dinge, die belesene Erwachsene wissen können, keine abseitige Trivia. Falsche Optionen plausibel und etwa gleich lang wie die richtige. Die richtige Antwort steht abwechselnd an jeder Position.
 - Schätzfragen: man muss schätzen, nicht wissen; keine Jahreszahlen; Einheit nie „Jahr“; Antwort mindestens 10.

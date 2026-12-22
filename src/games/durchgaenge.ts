@@ -20,7 +20,7 @@ type Zaehler = { art: DurchgangArt; anzahl: (spielerzahl: number, modus: Modus) 
 
 const ZAEHLER: Partial<Record<RundenId, Zaehler>> = {
   werVonUns: { art: 'fragen', anzahl: werVonUnsFragen },
-  // Hand aufs Herz zählt wie „Wer von uns …?“.
+  // Ganz ehrlich zählt wie „Wer von uns …?“.
   handAufsHerz: { art: 'fragen', anzahl: werVonUnsFragen },
   einerMeinung: { art: 'fragen', anzahl: einerMeinungFragen },
   glaubstDuMir: { art: 'sprecher', anzahl: (_n, modus) => sprecherAnzahl(modus) },

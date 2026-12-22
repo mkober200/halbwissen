@@ -20,9 +20,9 @@ export type PostenArt =
   | 'wetteZurueck'
   /** Wer von uns …?: richtig getippt, wer die meisten Stimmen bekommt. */
   | 'richtigerTipp'
-  /** Hand aufs Herz: Anzahl genau getroffen. */
+  /** Ganz ehrlich: Anzahl genau getroffen. */
   | 'genau'
-  /** Hand aufs Herz: um eins daneben. */
+  /** Ganz ehrlich: um eins daneben. */
   | 'umEins'
   /** Glaubst du mir?: `anzahl` Spieler reingelegt. */
   | 'reingelegt'

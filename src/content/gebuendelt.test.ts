@@ -38,7 +38,7 @@ describe('Gebündelte Inhalte (SPEC 17.8)', () => {
     });
     expect(partie.ok).toBe(true);
     if (!partie.ok) return;
-    // Hand aufs Herz braucht 4 Spieler. Lang hat 15 Runden, es gibt mehr Spiele: alle aus der
+    // Ganz ehrlich braucht 4 Spieler. Lang hat 15 Runden, es gibt mehr Spiele: alle aus der
     // Liste, keines doppelt.
     const moeglich = [
       'buchstabensalat',

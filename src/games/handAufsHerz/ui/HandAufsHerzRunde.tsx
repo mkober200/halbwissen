@@ -28,7 +28,7 @@ import { Taste } from '@/ui/Taste';
 type Props = RundenProps<HandAufsHerzZustand, HandAufsHerzAktion>;
 
 /**
- * Hand aufs Herz (DECISIONS.md): ein geheimer Bildschirm pro Zug mit Ja oder Nein und der
+ * Ganz ehrlich (DECISIONS.md): ein geheimer Bildschirm pro Zug mit Ja oder Nein und der
  * Schätzung. Die Auflösung zeigt nur die Anzahl der Ja-Stimmen.
  */
 export function HandAufsHerzRunde(props: Props) {

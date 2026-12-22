@@ -1,5 +1,5 @@
 /**
- * Hand aufs Herz (DECISIONS.md, ersetzt SPEC 6.14): Jeder antwortet geheim Ja oder Nein und
+ * Ganz ehrlich (DECISIONS.md, ersetzt SPEC 6.14): Jeder antwortet geheim Ja oder Nein und
  * schätzt, wie viele Ja gesagt haben. Genau richtig +150, um eins daneben +50. Eine
  * Siegerwette gibt es nicht: Alle wissen gleich wenig, sie wäre nur Raten (DECISIONS.md).
  * Gezeigt wird nur die Anzahl der Ja-Stimmen, nie wer was geantwortet hat.

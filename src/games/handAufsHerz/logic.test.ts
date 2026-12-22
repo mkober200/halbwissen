@@ -15,7 +15,7 @@ const abgabe = (s: string, ja: boolean, schaetzung: number): HandAufsHerzAktion 
   schaetzung,
 });
 
-describe('Hand aufs Herz (DECISIONS.md)', () => {
+describe('Ganz ehrlich (DECISIONS.md)', () => {
   it('gibt genau richtig +100 und ab 6 Spielern um eins daneben +50', () => {
     expect([2, 1, 3, 0, 4].map((s) => schaetzChips(s, 2, 6))).toEqual([100, 50, 50, 0, 0]);
     expect([2, 1, 3, 0, 4].map((s) => schaetzChips(s, 2, 12))).toEqual([100, 50, 50, 0, 0]);

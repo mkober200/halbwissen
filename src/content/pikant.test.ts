@@ -11,7 +11,7 @@ describe('Pikante Fragen', () => {
     );
   });
 
-  it('gibt es nur ab 18 und nur bei Wer von uns …? und Hand aufs Herz', () => {
+  it('gibt es nur ab 18 und nur bei Wer von uns …? und Ganz ehrlich', () => {
     const pools = ladeGebuendeltePools() as unknown as Record<
       string,
       readonly { tags: string[]; altersstufe: string }[]

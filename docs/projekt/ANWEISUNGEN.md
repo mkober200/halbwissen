@@ -50,7 +50,7 @@ Diesen Text in **Project settings > General > Project instructions** einfügen. 
 - Altersstufen:
   - Familie: leichter, familienfreundlich.
   - Standard: anspruchsvoll.
-  - 18+: gleiches Niveau wie Standard. Nur bei „Wer von uns …?“ und „Hand aufs Herz“ frecher und breit gefächert. Pikante Fragen tragen das Tag `pikant` und erscheinen mit 🌶️. Höchstens die Hälfte der 18+-Fragen ist pikant. Nie explizit.
+  - 18+: gleiches Niveau wie Standard. Nur bei „Wer von uns …?“ und „Ganz ehrlich“ frecher und breit gefächert. Pikante Fragen tragen das Tag `pikant` und erscheinen mit 🌶️. Höchstens die Hälfte der 18+-Fragen ist pikant. Nie explizit.
 - Nie auf Aussehen, Gewicht, Herkunft, Religion, Behinderung, Krankheit, sexuelle Orientierung oder Geld zielen. Keine Parteipolitik.
 - Schätzfragen: man muss schätzen, nicht wissen; keine Jahreszahlen.
 

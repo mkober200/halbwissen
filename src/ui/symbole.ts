@@ -208,7 +208,7 @@ export const saeulenSymbol: Record<Saeule, Icon> = {
 /**
  * Jedes Spiel hat ein eigenes Symbol, das zeigt, worum es geht (DECISIONS.md): Zielscheibe
  * fürs Schätzen, Zeigefinger fürs Abstimmen, Stoppuhr für die Zeit, Daumen fürs Glauben,
- * Hand mit Herz für Hand aufs Herz, Doktorhut für Fachgebiet, Person im Fokus für „Kennst du
+ * Hand mit Herz für Ganz ehrlich, Doktorhut für Fachgebiet, Person im Fokus für „Kennst du
  * mich?“, Pfeile hoch und runter für Höher oder tiefer, ein Geschenk für die Wundertüte, ein Stapel für den Chipturm, ein tippender Finger für Reaktion, ein Gehirn für Merk dir das, Buchstaben für Buchstabensalat, eine flache Hand für Ruhige Hand. Die Säule steht klein daneben.
  */
 export const spielSymbol: Record<SpielId | 'finale', Icon> = {
