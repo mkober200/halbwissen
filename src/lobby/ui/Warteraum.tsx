@@ -4,7 +4,7 @@ import { ScrollView, Share, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { prognoseMinuten } from '@/engine/dauer';
-import { SPIELER_MAX, SPIELER_MIN } from '@/engine/scoring';
+import { RUNDEN, SPIELER_MAX, SPIELER_MIN } from '@/engine/scoring';
 import type { Laenge } from '@/engine/typen';
 import type { LobbySicht } from '@/net/sitzung';
 import { useEinstellung } from '@/einstellungen/store';
@@ -97,6 +97,9 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
     t('einHandy.dauer', {
       minuten: prognoseMinuten(l, 'lobby', spielerzahl, aktiv),
     });
+  // Rundenzahl inkl. Finale (Lars 22.12.2026: Kurz 6, Normal 8, Lang 10) und Dauer.
+  const mitRunden = (l: Laenge) =>
+    t('einHandy.rundenUndDauer', { runden: RUNDEN[l], dauer: dauer(l) });
   const Zurueck = symbol.zurueck;
   const Schliessen = symbol.schliessen;
 
@@ -240,9 +243,9 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
                   wert={laenge}
                   onWahl={(neu) => void stelleLobbyEin({ laenge: neu })}
                   optionen={[
-                    { wert: 'kurz', titel: t('einHandy.kurz'), zusatz: dauer('kurz') },
-                    { wert: 'normal', titel: t('einHandy.normal'), zusatz: dauer('normal') },
-                    { wert: 'lang', titel: t('einHandy.lang'), zusatz: dauer('lang') },
+                    { wert: 'kurz', titel: t('einHandy.kurz'), zusatz: mitRunden('kurz') },
+                    { wert: 'normal', titel: t('einHandy.normal'), zusatz: mitRunden('normal') },
+                    { wert: 'lang', titel: t('einHandy.lang'), zusatz: mitRunden('lang') },
                   ]}
                   testID="lobby-laenge"
                 />
@@ -269,7 +272,7 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
             <Schrift testID="lobby-einstellungen">
               {t('lobby.einstellungenText', {
                 stufe: ab18 ? `${stufenName} · ${t('alter.ab18.titel')}` : stufenName,
-                laenge: `${t(`einHandy.${laenge}`)} (${dauer(laenge)})`,
+                laenge: `${t(`einHandy.${laenge}`)} (${mitRunden(laenge)})`,
               })}
             </Schrift>
           </View>

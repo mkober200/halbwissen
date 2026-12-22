@@ -7,7 +7,7 @@ import type { Spielstufe } from '@/content/ziehen';
 import { setzeEinstellung, useEinstellung } from '@/einstellungen/store';
 import type { Laenge } from '@/engine/typen';
 import { prognoseMinuten } from '@/engine/dauer';
-import { SPIELER_MAX, SPIELER_MIN } from '@/engine/scoring';
+import { RUNDEN, SPIELER_MAX, SPIELER_MIN } from '@/engine/scoring';
 import { TEMPI } from '@/engine/timer';
 import { SPIEL_IDS } from '@/games';
 import {
@@ -270,8 +270,12 @@ export default function EinHandy() {
               titel: t(`einHandy.${l}`),
               // Graue Prognose der Dauer für diese Spielerzahl (DECISIONS.md „Ein Handy: kürzere
               // Spiele“), mindestens für 3 Spieler gerechnet.
-              zusatz: t('einHandy.dauer', {
-                minuten: prognoseMinuten(l, 'einHandy', spielerzahl, aktiv),
+              // Rundenzahl inkl. Finale (Lars 22.12.2026: Kurz 6, Normal 8, Lang 10).
+              zusatz: t('einHandy.rundenUndDauer', {
+                runden: RUNDEN[l],
+                dauer: t('einHandy.dauer', {
+                  minuten: prognoseMinuten(l, 'einHandy', spielerzahl, aktiv),
+                }),
               }),
             }))}
             testID="ein-handy-laenge"
