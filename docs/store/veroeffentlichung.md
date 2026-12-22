@@ -76,10 +76,9 @@ Kennzeichen nach JuSchG anerkannt).
   Rechts-Thread.
 - **Store-Texte:** Kategorie „Familie“ bei Apple gestrichen (passt nicht zu 18+). Die Beschreibung sagt offen,
   warum ab 18. Sie nennt die Stufe „Familie“ nicht.
-- **Widerspruch in der App:** Die Stufe „Familie“ heißt in der App „Leichtere Fragen, für Kinder und die ganze
-  Familie“. Eine 18+-App, die sich an Kinder wendet, passt nicht zusammen: Apple kann das bei der Prüfung
-  bemängeln, und Google prüft, ob eine App Kinder anspricht (dann gelten die Familienrichtlinien trotz
-  Zielgruppe 18+). Vorschlag: Stufe in „Leicht“ umbenennen und „für Kinder“ streichen. Entscheidung Lars.
+- **Stufe „Familie“:** seit 22.12.2026 „Leicht“ („Leichtere Fragen für entspannte Runden.“), „für Kinder“ und
+  „für Jugendliche“ gestrichen (DECISIONS „Altersstufe „Leicht“ statt „Familie““). Die Store-Fotos
+  `apple-2-einrichten`/`google-2-einrichten` zeigen noch den alten Text und müssen vor dem Hochladen neu entstehen.
 - **Werbung (falls später):** Keine Familienrichtlinien, normale Werbung erlaubt. In AdMob die Kategorie
   „Glücksspiel und Wetten“ sperren (Google verbietet Glücksspielwerbung in Apps mit simuliertem Glücksspiel)
   und die höchste Anzeigen-Einstufung bewusst wählen.

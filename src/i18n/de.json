@@ -1032,12 +1032,12 @@
   "alter": {
     "titel": "Für wen?",
     "familie": {
-      "titel": "Familie",
-      "text": "Leichtere Fragen, für Kinder und die ganze Familie."
+      "titel": "Leicht",
+      "text": "Leichtere Fragen für entspannte Runden."
     },
     "standard": {
       "titel": "Standard",
-      "text": "Anspruchsvolle Fragen für Jugendliche und Erwachsene."
+      "text": "Anspruchsvolle Fragen."
     },
     "erwachsen": {
       "titel": "18+",

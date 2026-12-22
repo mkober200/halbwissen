@@ -238,7 +238,8 @@ describe('Ein Handy: Altersstufe beim Spielstart', () => {
 
   it('zeigt drei Knöpfe mit Erklärung', async () => {
     await mitDrei();
-    expect(screen.getByTestId('alter-familie')).toHaveTextContent(/ganze Familie/);
+    expect(screen.getByTestId('alter-familie')).toHaveTextContent(/^LeichtLeichtere Fragen/);
+    expect(screen.getByTestId('alter-familie')).not.toHaveTextContent(/Kinder/);
     expect(screen.getByTestId('alter-standard')).toHaveTextContent(/Anspruchsvolle Fragen/);
     expect(screen.getByTestId('alter-erwachsen')).toHaveTextContent(/spicy Fragen/);
   });
