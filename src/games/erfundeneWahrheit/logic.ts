@@ -11,7 +11,7 @@
  * beim Host.
  */
 import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
-import { bisHier, ichZuerst, nurEigene, offeneSpieler } from '../../engine/minispiel';
+import { bisHier, durchgangAus, ichZuerst, nurEigene, offeneSpieler } from '../../engine/minispiel';
 import type { Posten } from '../../engine/posten';
 import { ERFUNDENE_WAHRHEIT as EW } from '../../engine/scoring';
 import { istRichtig, levenshtein, normalisiere, toleranz } from '../../content/antwort';
@@ -342,6 +342,7 @@ export const erfundeneWahrheit: Minispiel<
   },
 
   fertig: (z) => z.schritt === 'fertig',
+  durchgang: (z) => durchgangAus('begriffe', z.index, z.begriffe.length),
 
   statistik(z) {
     const werte: Record<SpielerId, Record<string, number>> = {};

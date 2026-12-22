@@ -404,11 +404,21 @@ describe('Partie im Ein-Handy-Modus', () => {
     await render(<Partie />);
     expect(screen.getByTestId('partie-runde')).toHaveTextContent('Runde 1 von 10');
     const gesehen = new Set<string>();
+    const durchgaenge = new Set<string>();
     for (let i = 0; i < 1500 && usePartieStore.getState().zustand?.phase !== 'endstand'; i += 1) {
-      gesehen.add(usePartieStore.getState().zustand!.phase);
+      const phase = usePartieStore.getState().zustand!.phase;
+      gesehen.add(phase);
+      // Kopfschild: der Durchgang des Spiels steht nur im laufenden Spiel unter der Runde.
+      const zeile = screen.queryByTestId('partie-durchgang');
+      if (zeile) {
+        expect(phase).toBe('spiel');
+        durchgaenge.add(String(zeile.props.children));
+      }
       await schritt();
     }
     expect(usePartieStore.getState().zustand?.phase).toBe('endstand');
+    expect(durchgaenge.size).toBeGreaterThan(3);
+    for (const text of durchgaenge) expect(text).toMatch(/^[A-ZÄÖÜ][a-zäöü]+ \d+ von \d+$/);
     expect(gesehen).toEqual(
       expect.objectContaining(new Set(['spielkarte', 'spiel', 'zwischenstand'])),
     );

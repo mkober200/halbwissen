@@ -18,6 +18,7 @@ import {
   nurEigene,
   type Schritt,
   type Schrittergebnis,
+  durchgangAus,
 } from '../../engine/minispiel';
 import { bonusPosten, buendeleListen, type PostenListe, staffelPosten } from '../../engine/posten';
 import { EMOJI_RAETSEL } from '../../engine/scoring';
@@ -286,6 +287,7 @@ export const emojiRaetsel: Minispiel<EmojiRaetselZustand, EmojiRaetselAktion, Em
   },
 
   fertig: (z) => z.schritt === 'fertig',
+  durchgang: (z) => durchgangAus('raetsel', z.index, z.raetsel.length),
 
   statistik(z) {
     const werte: Record<SpielerId, Record<string, number>> = {};

@@ -10,7 +10,7 @@
  * stimmt nicht mit). Die Antwortlisten bleiben beim Host.
  */
 import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
-import { bisHier, ichZuerst, nurEigene, offeneSpieler } from '../../engine/minispiel';
+import { bisHier, durchgangAus, ichZuerst, nurEigene, offeneSpieler } from '../../engine/minispiel';
 import type { Posten } from '../../engine/posten';
 import { EXOT } from '../../engine/scoring';
 import { korrekturGrenzen, levenshtein, normalisiere, toleranz } from '../../content/antwort';
@@ -418,6 +418,7 @@ export const exot: Minispiel<ExotZustand, ExotAktion, Aufgabe> = {
   },
 
   fertig: (z) => z.schritt === 'fertig',
+  durchgang: (z) => durchgangAus('aufgaben', z.index, z.aufgaben.length),
 
   statistik(z) {
     // Einzigartige Treffer über alle Aufgaben (doppelte zählen nicht für „Lexikon“).

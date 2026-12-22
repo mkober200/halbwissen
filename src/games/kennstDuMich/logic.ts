@@ -11,6 +11,7 @@ import {
   nurEigene,
   type Schritt,
   type Schrittergebnis,
+  durchgangAus,
 } from '../../engine/minispiel';
 import {
   BONUS,
@@ -240,6 +241,7 @@ export const kennstDuMich: Minispiel<KennstDuMichZustand, KennstDuMichAktion, En
   },
 
   fertig: (z) => z.schritt === 'fertig',
+  durchgang: (z) => durchgangAus('durchgaenge', z.index, z.runden.length),
 
   statistik(z) {
     const werte: Record<SpielerId, Record<string, number>> = {};

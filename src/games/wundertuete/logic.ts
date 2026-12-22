@@ -7,6 +7,7 @@
  * Den Countdown misst die Oberfläche (bzw. in der Lobby der Host). Ist er abgelaufen, schickt sie
  * „weiter“: Zuschlag für das höchste Gebot.
  */
+import { durchgangAus } from '../../engine/minispiel';
 import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
 import type { Posten, PostenListe } from '../../engine/posten';
 import { TIMER_MS } from '../../engine/timer';
@@ -183,6 +184,7 @@ export const wundertuete: Minispiel<WundertueteZustand, WundertueteAktion> = {
   },
 
   fertig: (z) => z.schritt === 'fertig',
+  durchgang: (z) => durchgangAus('tueten', z.index, z.tueten.length),
 
   statistik(z) {
     const werte: Record<SpielerId, Record<string, number>> = {};

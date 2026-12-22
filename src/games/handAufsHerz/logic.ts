@@ -13,6 +13,7 @@ import {
   offeneSpieler,
   type Schritt,
   type Schrittergebnis,
+  durchgangAus,
 } from '../../engine/minispiel';
 import { bonusPosten, type PostenListe } from '../../engine/posten';
 import { BONUS } from '../../engine/scoring';
@@ -192,6 +193,7 @@ export const handAufsHerz: Minispiel<HandAufsHerzZustand, HandAufsHerzAktion, Ha
   },
 
   fertig: (z) => z.schritt === 'fertig',
+  durchgang: (z) => durchgangAus('fragen', z.index, z.fragen.length),
 
   statistik(z) {
     const werte: Record<SpielerId, Record<string, number>> = {};

@@ -20,6 +20,7 @@ import {
   nurEigene,
   type Schritt,
   type Schrittergebnis,
+  durchgangAus,
 } from '../../engine/minispiel';
 import {
   bonusPosten,
@@ -341,6 +342,7 @@ export const umrisseFlaggen: Minispiel<UmrisseFlaggenZustand, UmrisseFlaggenAkti
   },
 
   fertig: (z) => z.schritt === 'fertig',
+  durchgang: (z) => durchgangAus('bilder', z.index, z.bilder.length),
 
   statistik(z) {
     const werte: Record<SpielerId, Record<string, number>> = {};

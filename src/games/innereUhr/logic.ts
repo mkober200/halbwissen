@@ -10,6 +10,7 @@ import {
   offeneSpieler,
   type Schritt,
   type Schrittergebnis,
+  durchgangAus,
 } from '../../engine/minispiel';
 import {
   fuegePostenZusammen,
@@ -283,6 +284,7 @@ export const innereUhr: Minispiel<InnereUhrZustand, InnereUhrAktion> = {
   },
 
   fertig: (z) => z.schritt === 'fertig',
+  durchgang: (z) => durchgangAus('durchgaenge', z.index, z.zielzeiten.length),
 
   statistik(z) {
     const werte: Record<SpielerId, Record<string, number>> = {};

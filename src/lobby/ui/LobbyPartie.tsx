@@ -15,6 +15,7 @@ import type { WerVonUnsAnsicht, WerVonUnsEigenes } from '@/games/werVonUns/logic
 import type { LobbySicht } from '@/net/sitzung';
 import { MINISPIELE } from '@/games';
 import { LOBBY_SPIELE } from '@/lobby/spiele';
+import { DurchgangZeile } from '@/partie/ui/DurchgangZeile';
 import { Auslosung } from '@/partie/ui/Auslosung';
 import { Endstand } from '@/partie/ui/Endstand';
 import { Spannung, spielerMitId } from '@/partie/ui/gemeinsam';
@@ -212,14 +213,17 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
             <View style={styles.kopf}>
               <View style={styles.titel} accessible accessibilityRole="header">
                 <View style={[styles.pille, { backgroundColor: band.kante }]}>
-                  <Schrift
-                    art="textFett"
-                    farbe={textAufFlaeche}
-                    numberOfLines={1}
-                    testID="partie-runde"
-                  >
-                    {titel}
-                  </Schrift>
+                  <View style={styles.pilleText}>
+                    <Schrift
+                      art="textFett"
+                      farbe={textAufFlaeche}
+                      numberOfLines={1}
+                      testID="partie-runde"
+                    >
+                      {titel}
+                    </Schrift>
+                    <DurchgangZeile durchgang={partie.runde?.durchgang ?? null} />
+                  </View>
                 </View>
                 {partie.pausiert ? (
                   <Schrift art="klein" farbe={textAufFlaeche} testID="partie-pausiert">
@@ -851,8 +855,11 @@ const styles = StyleSheet.create({
     gap: abstand.xs + 2,
     minHeight: 36,
     paddingHorizontal: abstand.m - 2,
+    // Mit der Durchgang-Zeile ist das Schild zweizeilig und braucht oben und unten etwas Luft.
+    paddingVertical: 3,
     borderRadius: 18,
   },
+  pilleText: { flexShrink: 1 },
   chips: {
     minHeight: 36,
     justifyContent: 'center',

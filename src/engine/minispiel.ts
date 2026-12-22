@@ -82,6 +82,29 @@ export type Schrittergebnis<Z> = { zustand: Z; chips?: ChipAenderung };
 /** Werte für die Awards (Phase 7), pro Spieler. */
 export type Statistik = Readonly<Record<SpielerId, Readonly<Record<string, number>>>>;
 
+/** Wie die Durchgänge eines Spiels heißen (Texte unter `partie.durchgang.<art>`). */
+export type DurchgangArt =
+  | 'fragen'
+  | 'sprecher'
+  | 'durchgaenge'
+  | 'tueten'
+  | 'duelle'
+  | 'aufgaben'
+  | 'begriffe'
+  | 'raetsel'
+  | 'themen'
+  | 'summer'
+  | 'bilder';
+
+/** Der laufende Durchgang eines Spiels, z. B. „Frage 2 von 3“ (`nummer` zählt ab 1). */
+export type Durchgang = { art: DurchgangArt; nummer: number; anzahl: number };
+
+/** Durchgang aus einem Index ab 0; null, wenn das Spiel nur einen einzigen Durchgang hat. */
+export function durchgangAus(art: DurchgangArt, index: number, anzahl: number): Durchgang | null {
+  if (anzahl <= 1) return null;
+  return { art, nummer: Math.min(Math.max(index, 0) + 1, anzahl), anzahl };
+}
+
 /** Logik einer Runde: alle Minispiele und das Finale. */
 export interface Rundenlogik<Z, A extends { typ: string }, I = never> {
   start(kontext: StartKontext, inhalte: readonly I[], zufall: Zufall): Z;
@@ -101,6 +124,12 @@ export interface Rundenlogik<Z, A extends { typ: string }, I = never> {
    * gebracht hat. Null, wenn gerade keine Auflösung zu sehen ist.
    */
   posten?(zustand: Z): PostenListe | null;
+  /**
+   * Der laufende Durchgang für die Kopfzeile (DECISIONS.md „Durchgänge im Spiel“). Nur bei
+   * Spielen, in denen alle denselben Durchgang spielen und es mehr als einen gibt. Für alle
+   * sichtbar, also nie etwas Geheimes.
+   */
+  durchgang?(zustand: Z): Durchgang | null;
   /** Für alle sichtbar. Nie Geheimes, solange es geheim ist. */
   oeffentlich(zustand: Z): unknown;
   /** Zusätzlich nur für diesen Spieler sichtbar. */

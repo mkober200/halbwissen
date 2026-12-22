@@ -11,6 +11,7 @@ import {
   nurEigene,
   type Schritt,
   type Schrittergebnis,
+  durchgangAus,
 } from '../../engine/minispiel';
 import { buendele, type Posten, type PostenListe } from '../../engine/posten';
 import { SUMMEN } from '../../engine/scoring';
@@ -265,6 +266,7 @@ export const summen: Minispiel<SummenZustand, SummenAktion, Song> = {
   },
 
   fertig: (z) => z.schritt === 'fertig',
+  durchgang: (z) => durchgangAus('summer', z.index, z.summer.length),
 
   statistik(z) {
     const werte: Record<SpielerId, Record<string, number>> = {};

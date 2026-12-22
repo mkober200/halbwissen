@@ -195,7 +195,11 @@
       "raetsel_one": "{{count}} Rätsel.",
       "raetsel_other": "{{count}} Rätsel.",
       "themen_one": "{{count}} Thema.",
-      "themen_other": "{{count}} Themen."
+      "themen_other": "{{count}} Themen.",
+      "summer_one": "{{count}} Summer.",
+      "summer_other": "{{count}} Summer.",
+      "bilder_one": "{{count}} Bild.",
+      "bilder_other": "{{count}} Bilder."
     }
   },
   "auslosung": {
@@ -757,6 +761,19 @@
   },
   "partie": {
     "rundeVon": "Runde {{nummer}} von {{anzahl}}",
+    "durchgang": {
+      "fragen": "Frage {{nummer}} von {{anzahl}}",
+      "sprecher": "Sprecher {{nummer}} von {{anzahl}}",
+      "durchgaenge": "Durchgang {{nummer}} von {{anzahl}}",
+      "tueten": "Tüte {{nummer}} von {{anzahl}}",
+      "duelle": "Duell {{nummer}} von {{anzahl}}",
+      "aufgaben": "Aufgabe {{nummer}} von {{anzahl}}",
+      "begriffe": "Begriff {{nummer}} von {{anzahl}}",
+      "raetsel": "Rätsel {{nummer}} von {{anzahl}}",
+      "themen": "Thema {{nummer}} von {{anzahl}}",
+      "summer": "Summer {{nummer}} von {{anzahl}}",
+      "bilder": "Bild {{nummer}} von {{anzahl}}"
+    },
     "finale": "Finale",
     "endstand": "Endstand",
     "pausiert": "Pausiert",

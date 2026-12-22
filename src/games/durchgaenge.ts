@@ -3,6 +3,7 @@
  * „bei allen Spielen die Anzahl der Durchgänge, die gespielt werden“). Nur für Spiele, deren
  * Kartentext die Zahl nicht schon nennt; Spiele mit einem einzigen Durchgang stehen nicht hier.
  */
+import type { DurchgangArt } from '../engine/minispiel';
 import type { RundenId } from '../engine/partie';
 import { FUENF_HINWEISE, ICH_TRAU, REAKTION, WUNDERTUETE } from '../engine/scoring';
 import type { Modus } from '../engine/typen';
@@ -13,17 +14,7 @@ import { sprecherAnzahl } from './glaubstDuMir/logic';
 import { personenAnzahl } from './kennstDuMich/logic';
 import { fragenAnzahl as werVonUnsFragen } from './werVonUns/logic';
 
-/** Wie die Durchgänge eines Spiels heißen (Texte unter `spielkarte.durchgaenge.<art>`). */
-export type DurchgangArt =
-  | 'fragen'
-  | 'sprecher'
-  | 'durchgaenge'
-  | 'tueten'
-  | 'duelle'
-  | 'aufgaben'
-  | 'begriffe'
-  | 'raetsel'
-  | 'themen';
+export type { DurchgangArt };
 
 type Zaehler = { art: DurchgangArt; anzahl: (spielerzahl: number, modus: Modus) => number };
 

@@ -12,6 +12,7 @@ import {
   nurEigene,
   type Schritt,
   type Schrittergebnis,
+  durchgangAus,
 } from '../../engine/minispiel';
 import {
   BONUS,
@@ -251,6 +252,7 @@ export const glaubstDuMir: Minispiel<GlaubstDuMirZustand, GlaubstDuMirAktion, Be
   },
 
   fertig: (z) => z.schritt === 'fertig',
+  durchgang: (z) => durchgangAus('sprecher', z.index, z.runden.length),
 
   statistik(z) {
     const werte: Record<SpielerId, Record<string, number>> = {};

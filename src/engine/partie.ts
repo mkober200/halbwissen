@@ -22,7 +22,7 @@ import {
   verdopple,
   ziehe,
 } from './joker';
-import type { AktionsKontext, Rundenlogik, Schritt, Statistik } from './minispiel';
+import type { AktionsKontext, Durchgang, Rundenlogik, Schritt, Statistik } from './minispiel';
 import { type Platz, rangliste, stechenNoetig } from './rangliste';
 import {
   NACHRUECKEN_MINDESTENS,
@@ -925,6 +925,15 @@ export function veraenderung(z: PartieZustand): Record<SpielerId, number> {
 
 /** Sichtbarer Zustand für alle (Lobby, Phase 3): ohne Geheimes der laufenden Runde. */
 /**
+ * Der laufende Durchgang des Spiels für die Kopfzeile, z. B. „Frage 2 von 3“ (DECISIONS.md
+ * „Durchgänge im Spiel“). Null außerhalb eines Spiels und bei Spielen mit nur einem Durchgang.
+ */
+export function durchgangDerRunde(z: PartieZustand): Durchgang | null {
+  if (z.phase !== 'spiel' || !z.runde) return null;
+  return rundenlogik(z.runde.id).durchgang?.(z.runde.zustand) ?? null;
+}
+
+/**
  * Gegen wen ein Joker der laufenden Runde geht, bleibt bis zum Zwischenstand verdeckt: Alle sehen
  * „Mia klaut eine Antwort!“, aber nicht, von wem (DECISIONS.md „Joker: Veto nur mit neuem Spiel,
  * verdeckte Ansage“).
@@ -957,7 +966,11 @@ export function oeffentlicherZustand(z: PartieZustand) {
         : { ...joker, haende: {} },
     plan: plan.map((p) => ({ id: p.id })),
     runde: runde
-      ? { id: runde.id, ansicht: rundenlogik(runde.id).oeffentlich(runde.zustand) }
+      ? {
+          id: runde.id,
+          ansicht: rundenlogik(runde.id).oeffentlich(runde.zustand),
+          durchgang: durchgangDerRunde(z),
+        }
       : null,
     stechen: stechen
       ? {

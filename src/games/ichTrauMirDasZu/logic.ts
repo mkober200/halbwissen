@@ -15,7 +15,7 @@ import type {
   Schritt,
   Schrittergebnis,
 } from '../../engine/minispiel';
-import { bisHier, ichZuerst, mitVerlustgrenze } from '../../engine/minispiel';
+import { bisHier, durchgangAus, ichZuerst, mitVerlustgrenze } from '../../engine/minispiel';
 import { type Posten, wettPosten } from '../../engine/posten';
 import { ICH_TRAU, pruefeEinsatz, werteWetten } from '../../engine/scoring';
 import { addiere, zufallsEinsatz } from '../../engine/siegerwette';
@@ -490,6 +490,7 @@ export const ichTrauMirDasZu: Minispiel<IchTrauZustand, IchTrauAktion, Thema> = 
   },
 
   fertig: (z) => z.schritt === 'fertig',
+  durchgang: (z) => durchgangAus('themen', z.index, z.themen.length),
 
   statistik(z) {
     // Nur ein geschafftes Gebot zählt für „Lexikon“, nicht eine gewonnene Wette.

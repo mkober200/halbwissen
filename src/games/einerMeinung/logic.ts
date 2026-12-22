@@ -8,7 +8,7 @@
  * Lobby: Alle schreiben gleichzeitig; das Zusammenlegen macht der Host.
  */
 import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
-import { bisHier, ichZuerst, nurEigene, offeneSpieler } from '../../engine/minispiel';
+import { bisHier, durchgangAus, ichZuerst, nurEigene, offeneSpieler } from '../../engine/minispiel';
 import type { Posten } from '../../engine/posten';
 import { EINER_MEINUNG } from '../../engine/scoring';
 import { levenshtein, normalisiere, toleranz } from '../../content/antwort';
@@ -366,6 +366,7 @@ export const einerMeinung: Minispiel<EinerMeinungZustand, EinerMeinungAktion, Fr
   },
 
   fertig: (z) => z.schritt === 'fertig',
+  durchgang: (z) => durchgangAus('fragen', z.index, z.fragen.length),
 
   statistik(z) {
     // Wie viele Mitspieler insgesamt dasselbe geschrieben haben (SPEC 12: Gedankenleser).

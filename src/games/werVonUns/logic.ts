@@ -9,6 +9,7 @@ import {
   offeneSpieler,
   type Schritt,
   type Schrittergebnis,
+  durchgangAus,
 } from '../../engine/minispiel';
 import {
   bonusPosten,
@@ -271,6 +272,7 @@ export const werVonUns: Minispiel<WerVonUnsZustand, WerVonUnsAktion, WerVonUnsFr
   },
 
   fertig: (z) => z.schritt === 'fertig',
+  durchgang: (z) => durchgangAus('fragen', z.index, z.fragen.length),
 
   statistik(z) {
     const werte: Record<SpielerId, Record<string, number>> = {};

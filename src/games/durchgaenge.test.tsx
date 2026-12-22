@@ -2,9 +2,145 @@ import '@/i18n';
 
 import { render, screen } from '@testing-library/react-native';
 
+import type { Durchgang } from '@/engine/minispiel';
+import { chipsVon, durchgangDerRunde, neuePartie, reducePartie } from '@/engine/partie';
+import type { PartieZustand } from '@/engine/partie';
+import { oeffentlicheSicht } from '@/engine/sicht';
+import { testInhalte } from '@/engine/simulation';
+import type { Modus, SpielId } from '@/engine/typen';
+import { Zufall } from '@/engine/zufall';
+import { mitErstemSpiel } from '@/net/testwelt';
+import { DurchgangZeile } from '@/partie/ui/DurchgangZeile';
 import { SpielkartenAnsicht } from '@/partie/ui/SpielkartenAnsicht';
 
 import { durchgaengeFuer } from './durchgaenge';
+import { MINISPIELE, SPIEL_IDS } from '.';
+
+function starte(id: SpielId, modus: Modus, anzahl: number, seed: number): PartieZustand {
+  const spieler = Array.from({ length: anzahl }, (_, i) => ({
+    id: `s${i + 1}`,
+    name: `Spieler ${i + 1}`,
+    avatar: null,
+  }));
+  const neu = neuePartie({
+    modus,
+    laenge: 'kurz',
+    spieler,
+    seed,
+    inhalte: testInhalte(),
+    joker: false,
+  });
+  if (!neu.ok) throw new Error(neu.grund);
+  const los = reducePartie(mitErstemSpiel(neu.wert, id), { typ: 'losGehts' });
+  if (!los.ok) throw new Error(los.grund);
+  return los.wert;
+}
+
+/** Spielt das erste Spiel mit Bots zu Ende und sammelt, was die Kopfzeile dabei zeigt. */
+function verlauf(id: SpielId, modus: Modus, anzahl: number, seed: number): (Durchgang | null)[] {
+  const zufall = new Zufall(seed * 17 + 3);
+  let z = starte(id, modus, anzahl, seed);
+  const gesehen: (Durchgang | null)[] = [];
+  for (let i = 0; i < 5000 && z.phase === 'spiel' && z.runde?.id === id; i += 1) {
+    const d = durchgangDerRunde(z);
+    gesehen.push(d);
+    // Die Lobby schickt allen Handys dasselbe.
+    expect(oeffentlicheSicht(z).runde?.durchgang ?? null).toEqual(d);
+    const kontext = { spieler: z.spieler, chips: chipsVon(z.spieler) };
+    const aktion = MINISPIELE[id].zufallsAktion(z.runde.zustand as never, kontext, zufall);
+    const weiter = reducePartie(z, { typ: 'runde', aktion });
+    if (weiter.ok) z = weiter.wert;
+  }
+  // Das Spiel ist wirklich zu Ende gespielt.
+  expect(z.phase === 'spiel' && z.runde?.id === id).toBe(false);
+  return gesehen;
+}
+
+const MIT_DURCHGANG = SPIEL_IDS.filter((id) => MINISPIELE[id].durchgang);
+
+describe('Durchgänge im Spiel (DECISIONS.md „Durchgänge im Spiel“)', () => {
+  it('gibt es für alle Spiele, in denen alle denselben Durchgang spielen', () => {
+    expect([...MIT_DURCHGANG].sort()).toEqual(
+      [
+        'einerMeinung',
+        'emojiRaetsel',
+        'erfundeneWahrheit',
+        'exot',
+        'fuenfHinweise',
+        'glaubstDuMir',
+        'halbeHalbe',
+        'handAufsHerz',
+        'ichTrauMirDasZu',
+        'innereUhr',
+        'kennstDuMich',
+        'reaktion',
+        'schaetzWette',
+        'summen',
+        'umrisseFlaggen',
+        'werVonUns',
+        'wundertuete',
+      ].sort(),
+    );
+  });
+
+  describe.each(MIT_DURCHGANG)('%s', (id) => {
+    it.each(['einHandy', 'lobby'] as const)(
+      'zählt im Modus %s von 1 bis zur Anzahl, ohne zurückzuspringen',
+      (modus) => {
+        for (const anzahl of [4, 6]) {
+          const gesehen = verlauf(id, modus, anzahl, anzahl + 1);
+          expect(gesehen.length).toBeGreaterThan(0);
+          const mit = gesehen.filter((d): d is Durchgang => d !== null);
+          // Ein einziger Durchgang: Dann steht oben nichts.
+          if (mit.length === 0) continue;
+          expect(mit.length).toBe(gesehen.length);
+          const gesamt = mit[0]!.anzahl;
+          expect(gesamt).toBeGreaterThan(1);
+          expect(mit[0]!.nummer).toBe(1);
+          let vorher = 1;
+          for (const d of mit) {
+            expect(d.anzahl).toBe(gesamt);
+            expect(d.nummer).toBeGreaterThanOrEqual(vorher);
+            expect(d.nummer).toBeLessThanOrEqual(vorher + 1);
+            vorher = d.nummer;
+          }
+          expect(vorher).toBe(gesamt);
+          // Dieselbe Zahl wie auf der Spielkarte.
+          const karte = durchgaengeFuer(id, anzahl, modus);
+          if (karte) expect(gesamt).toBe(karte.anzahl);
+        }
+      },
+    );
+  });
+
+  it('zeigt außerhalb eines Spiels nichts', () => {
+    const spieler = ['Ada', 'Ben', 'Cem'].map((name, i) => ({ id: `s${i}`, name, avatar: null }));
+    const neu = neuePartie({
+      modus: 'einHandy',
+      laenge: 'kurz',
+      spieler,
+      seed: 5,
+      inhalte: testInhalte(),
+      joker: false,
+    });
+    if (!neu.ok) throw new Error(neu.grund);
+    expect(neu.wert.phase).not.toBe('spiel');
+    expect(durchgangDerRunde(neu.wert)).toBeNull();
+  });
+
+  it('steht als Zeile im Kopfschild', async () => {
+    const { rerender } = await render(
+      <DurchgangZeile durchgang={{ art: 'fragen', nummer: 2, anzahl: 3 }} />,
+    );
+    expect(screen.getByTestId('partie-durchgang')).toHaveTextContent('Frage 2 von 3');
+    await rerender(<DurchgangZeile durchgang={{ art: 'sprecher', nummer: 1, anzahl: 4 }} />);
+    expect(screen.getByTestId('partie-durchgang')).toHaveTextContent('Sprecher 1 von 4');
+    await rerender(<DurchgangZeile durchgang={{ art: 'durchgaenge', nummer: 3, anzahl: 3 }} />);
+    expect(screen.getByTestId('partie-durchgang')).toHaveTextContent('Durchgang 3 von 3');
+    await rerender(<DurchgangZeile durchgang={null} />);
+    expect(screen.queryByTestId('partie-durchgang')).toBeNull();
+  });
+});
 
 describe('Durchgänge auf der Spielkarte (DECISIONS.md „Zweite Testrunde“)', () => {
   it('nennt die Zahl passend zu Spielerzahl und Modus', () => {

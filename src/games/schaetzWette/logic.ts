@@ -8,6 +8,7 @@ import {
   offeneSpieler,
   type Schritt,
   type Schrittergebnis,
+  durchgangAus,
 } from '../../engine/minispiel';
 import { mitGeklautem } from '../../engine/joker';
 import {
@@ -370,6 +371,7 @@ export const schaetzWette: Minispiel<SchaetzWetteZustand, SchaetzWetteAktion, Sc
   },
 
   fertig: (z) => z.schritt === 'fertig',
+  durchgang: (z) => durchgangAus('fragen', z.index, z.fragen.length),
 
   statistik(z) {
     const werte: Record<SpielerId, Record<string, number>> = {};

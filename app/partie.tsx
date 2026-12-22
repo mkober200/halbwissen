@@ -14,7 +14,12 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { doppelterEinsatz, halbierteZeit } from '@/engine/joker';
-import { aktuellerPlan, type PartieAktion, type PartieZustand } from '@/engine/partie';
+import {
+  aktuellerPlan,
+  durchgangDerRunde,
+  type PartieAktion,
+  type PartieZustand,
+} from '@/engine/partie';
 import type { StechenAktion } from '@/engine/stechen';
 import { MINISPIELE } from '@/games';
 import { FinaleRunde } from '@/games/finale/ui/FinaleRunde';
@@ -72,6 +77,7 @@ import { ReaktionRunde } from '@/games/reaktion/ui/ReaktionRunde';
 import { WundertueteRunde } from '@/games/wundertuete/ui/WundertueteRunde';
 import { WerVonUnsRunde } from '@/games/werVonUns/ui/WerVonUnsRunde';
 import { revanche, sende, usePartieStore, verlassePartie } from '@/partie/store';
+import { DurchgangZeile } from '@/partie/ui/DurchgangZeile';
 import { Endstand } from '@/partie/ui/Endstand';
 import { Spannung } from '@/partie/ui/gemeinsam';
 import { HostMenue } from '@/partie/ui/HostMenue';
@@ -380,9 +386,12 @@ function Rahmen({
                   {SpielSymbol ? (
                     <SpielSymbol size={18} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
                   ) : null}
-                  <Schrift art="textFett" farbe={textAufFlaeche} testID="partie-runde">
-                    {titel}
-                  </Schrift>
+                  <View style={styles.pilleText}>
+                    <Schrift art="textFett" farbe={textAufFlaeche} testID="partie-runde">
+                      {titel}
+                    </Schrift>
+                    <DurchgangZeile durchgang={durchgangDerRunde(z)} />
+                  </View>
                 </View>
                 {z.pausiert ? (
                   <Schrift art="klein" farbe={textAufFlaeche} testID="partie-pausiert">
@@ -519,8 +528,11 @@ const styles = StyleSheet.create({
     gap: abstand.xs + 2,
     minHeight: 36,
     paddingHorizontal: abstand.m - 2,
+    // Mit der Durchgang-Zeile ist das Schild zweizeilig und braucht oben und unten etwas Luft.
+    paddingVertical: 3,
     borderRadius: 18,
   },
+  pilleText: { flexShrink: 1 },
   symbolKnopf: {
     width: TIPPFLAECHE_MIN,
     height: TIPPFLAECHE_MIN,

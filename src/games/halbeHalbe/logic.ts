@@ -6,7 +6,7 @@
  * mehrere: keiner etwas. Drei Runden mit neuen Gruppen.
  */
 import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
-import { ichZuerst, nurEigene } from '../../engine/minispiel';
+import { durchgangAus, ichZuerst, nurEigene } from '../../engine/minispiel';
 import type { Posten } from '../../engine/posten';
 import { HALBE_HALBE } from '../../engine/scoring';
 import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
@@ -249,6 +249,7 @@ export const halbeHalbe: Minispiel<HalbeHalbeZustand, HalbeHalbeAktion> = {
   },
 
   fertig: (z) => z.schritt === 'fertig',
+  durchgang: (z) => durchgangAus('durchgaenge', z.runde, z.gruppen.length),
 
   statistik: () => ({}),
 

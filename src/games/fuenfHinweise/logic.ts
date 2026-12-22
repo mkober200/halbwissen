@@ -14,7 +14,13 @@ import type {
   Schritt,
   Schrittergebnis,
 } from '../../engine/minispiel';
-import { bisHier, ichZuerst, mitVerlustgrenze, nurEigene } from '../../engine/minispiel';
+import {
+  bisHier,
+  durchgangAus,
+  ichZuerst,
+  mitVerlustgrenze,
+  nurEigene,
+} from '../../engine/minispiel';
 import type { Posten } from '../../engine/posten';
 import { FUENF_HINWEISE } from '../../engine/scoring';
 import { meintDasselbe, normalisiere } from '../../content/antwort';
@@ -275,6 +281,7 @@ export const fuenfHinweise: Minispiel<FuenfHinweiseZustand, FuenfHinweiseAktion,
   },
 
   fertig: (z) => z.schritt === 'fertig',
+  durchgang: (z) => durchgangAus('raetsel', z.index, z.raetsel.length),
 
   statistik(z) {
     // Richtige Lösungen zählen für das „Wandelnde Lexikon“.

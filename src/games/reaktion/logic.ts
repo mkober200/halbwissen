@@ -15,6 +15,7 @@ import {
   nurEigene,
   type Schritt,
   type Schrittergebnis,
+  durchgangAus,
 } from '../../engine/minispiel';
 import { REAKTION } from '../../engine/scoring';
 import {
@@ -333,6 +334,7 @@ export const reaktion: Minispiel<ReaktionZustand, ReaktionAktion> = {
   },
 
   fertig: (z) => z.schritt === 'fertig',
+  durchgang: (z) => durchgangAus('duelle', z.aktuell, z.duelle.length),
 
   statistik(z) {
     const werte: Record<SpielerId, Record<string, number>> = {};
