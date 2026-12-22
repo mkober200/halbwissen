@@ -3,7 +3,10 @@
     "name": "HALBWISSEN",
     "nameOben": "HALB",
     "nameUnten": "WISSEN",
-    "slogan": "Das Partyspiel für alle, die von allem ein bisschen Ahnung haben."
+    "slogan": "Das Partyspiel für alle, die von allem ein bisschen Ahnung haben.",
+    "startFehlerTitel": "Der Start hat nicht geklappt",
+    "startFehlerText": "Bitte schick ein Foto von diesem Bildschirm. Die Zeile darunter zeigt, woran es lag.",
+    "startFehlerNeu": "Noch einmal versuchen"
   },
   "logo": {
     "beschriftung": "HALBWISSEN-Logo: Pokerchip, oben schwarz, unten rot"
