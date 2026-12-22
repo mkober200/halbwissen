@@ -92,6 +92,11 @@ function starte(
   return quelle;
 }
 
+/** Laufende Klänge je Datei, damit `stoppeWebKlang` sie anhalten kann. */
+const laufend = new Map<number, Set<AudioBufferSourceNode>>();
+/** Zählt jedes Anhalten je Datei; ein Klang, der noch lädt, startet danach nicht mehr. */
+const angehalten = new Map<number, number>();
+
 /** Spielt einen Klang einmal von vorn. Ist er noch nicht geladen, kommt er, sobald er da ist. */
 export function spieleWebKlang(modul: number, lautstaerke = 1): void {
   const ctx = holeKontext();
@@ -100,9 +105,31 @@ export function spieleWebKlang(modul: number, lautstaerke = 1): void {
     void ladeWebKlang(modul);
     return;
   }
+  const stand = angehalten.get(modul) ?? 0;
   void ladeWebKlang(modul).then((buffer) => {
-    if (buffer) starte(ctx, buffer, lautstaerke, false);
+    if (!buffer || (angehalten.get(modul) ?? 0) !== stand) return;
+    const quelle = starte(ctx, buffer, lautstaerke, false);
+    let liste = laufend.get(modul);
+    if (!liste) {
+      liste = new Set();
+      laufend.set(modul, liste);
+    }
+    liste.add(quelle);
+    quelle.onended = () => liste.delete(quelle);
   });
+}
+
+/** Hält alle laufenden (und gerade ladenden) Klänge einer Datei sofort an. */
+export function stoppeWebKlang(modul: number): void {
+  angehalten.set(modul, (angehalten.get(modul) ?? 0) + 1);
+  for (const quelle of laufend.get(modul) ?? []) {
+    try {
+      quelle.stop();
+    } catch {
+      // egal
+    }
+  }
+  laufend.get(modul)?.clear();
 }
 
 /** Eine Datei in Endlosschleife, z. B. die Hintergrundmusik. */

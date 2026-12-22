@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import { SPIEL_IDS } from '@/games';
 
+import { WALZE_KLACKS } from '../walzeTakt';
 import { Auslosung, WALZE_HALTEN_MS, WALZE_MS, walzenKacheln } from './Auslosung';
 
 describe('Auslosung als Walze (DECISIONS.md)', () => {
@@ -34,6 +35,17 @@ describe('Auslosung als Walze (DECISIONS.md)', () => {
     }
   });
 
+  it('hat immer gleich viele Kacheln vor dem Ziel, passend zum Klang walze.wav', () => {
+    const auswahlen = [SPIEL_IDS, ['schaetzWette', 'werVonUns', 'innereUhr'] as const];
+    for (const aus of auswahlen) {
+      for (const ziel of aus) {
+        for (let runde = 0; runde < 30; runde += 1) {
+          expect(walzenKacheln(ziel, runde, aus).length - 3).toBe(WALZE_KLACKS);
+        }
+      }
+    }
+  });
+
   it('läuft aus, zeigt das Spiel und ruft danach von selbst weiter', async () => {
     jest.useFakeTimers();
     const fertig = jest.fn();
@@ -52,10 +64,23 @@ describe('Auslosung als Walze (DECISIONS.md)', () => {
     jest.useRealTimers();
   });
 
-  it('lässt sich per Tippen überspringen', async () => {
+  it('lässt sich per Tippen überspringen, der Klang hört sofort auf', async () => {
+    const audio = jest.requireMock('expo-audio') as { __player: { pause: jest.Mock } };
+    audio.__player.pause.mockClear();
     const fertig = jest.fn();
     await render(<Auslosung ziel="fachgebiet" runde={0} onFertig={fertig} />);
     await fireEvent.press(screen.getByTestId('auslosung'));
     expect(fertig).toHaveBeenCalledTimes(1);
+    expect(audio.__player.pause).toHaveBeenCalled();
+  });
+
+  it('hält den Klang an, wenn die Walze verschwindet (Lobby: Host schaltet weiter)', async () => {
+    const audio = jest.requireMock('expo-audio') as { __player: { pause: jest.Mock } };
+    audio.__player.pause.mockClear();
+    const { unmount } = await render(
+      <Auslosung ziel="fachgebiet" runde={0} fest onFertig={jest.fn()} />,
+    );
+    await unmount();
+    expect(audio.__player.pause).toHaveBeenCalled();
   });
 });

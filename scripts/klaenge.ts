@@ -1,8 +1,9 @@
 /**
  * Erzeugt die Klänge der App rein rechnerisch (keine fremden Aufnahmen, keine Lizenzfragen):
  * assets/klaenge/chip.wav   – ein Chip landet auf einem anderen („klack“)
+ * assets/klaenge/walze.wav  – Klacks der Auslosungs-Walze, im Takt der Bewegung (3 s)
  * assets/klaenge/stapel.wav – mehrere Chips fallen schnell hintereinander auf einen Stapel
- * assets/klaenge/trommel.wav – Trommelwirbel (3,6 s) mit Anschwellen und kurzem Schlussschlag
+ * assets/klaenge/trommel.wav – Trommelwirbel (3,6 s), gleich laut, mit kurzem Schlussschlag
  * assets/klaenge/tick.wav   – leises Klicken für jeden Schritt am Einsatz-Regler
  * assets/klaenge/musik.wav   – Hintergrundmusik „Casino-Lounge“, nahtlos wiederholbar (gut 85 s)
  * (assets/klaenge/fanfare.mp3 ist eine Aufnahme und wird hier nicht erzeugt.)
@@ -10,6 +11,8 @@
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+
+import { WALZE_MS, walzeKlackZeiten } from '../src/partie/walzeTakt';
 
 const RATE = 44_100;
 
@@ -52,10 +55,16 @@ function klack(
   }
 }
 
-function alsWav(proben: Float32Array, rate = RATE, spitzeZiel = 0.8, rand = true): Buffer {
+/** `spitzeZiel` null: Proben unverändert übernehmen (schon auf ihre Lautheit gebracht). */
+function alsWav(
+  proben: Float32Array,
+  rate = RATE,
+  spitzeZiel: number | null = 0.8,
+  rand = true,
+): Buffer {
   let spitze = 0;
   for (const p of proben) spitze = Math.max(spitze, Math.abs(p));
-  const faktor = spitze > 0 ? spitzeZiel / spitze : 1;
+  const faktor = spitzeZiel !== null && spitze > 0 ? spitzeZiel / spitze : 1;
   const daten = Buffer.alloc(proben.length * 2);
   proben.forEach((p, i) => {
     // Kurzes Ein- und Ausblenden gegen Knackser an den Rändern.
@@ -85,6 +94,21 @@ mkdirSync(ordner, { recursive: true });
 const chip = new Float32Array(Math.floor(0.12 * RATE));
 klack(chip, 0, 1, 1, 7);
 writeFileSync(join(ordner, 'chip.wav'), alsWav(chip));
+
+// Walze: ein Klack für jede Kachel, die die Markierung passiert, genau im Takt der Bewegung
+// (walzeTakt.ts). Eine durchgehende Datei statt vieler einzelner Klacks, die das Handy bei
+// schnellem Takt verschluckt.
+const walze = new Float32Array(Math.floor((WALZE_MS / 1000 + 0.3) * RATE));
+{
+  const rw = zufall(31);
+  walzeKlackZeiten().forEach((ms, k) => {
+    klack(walze, ms / 1000, 0.8 + rw() * 0.2, 0.96 + rw() * 0.08, 300 + k);
+  });
+  // Die Walze steht: ein tieferer, satter Klack.
+  klack(walze, WALZE_MS / 1000, 1, 0.62, 999);
+  basstrommel(walze, WALZE_MS / 1000, 0.25, 0.06);
+}
+writeFileSync(join(ordner, 'walze.wav'), alsWav(walze));
 
 // Tick: ein ganz kurzes, leises Klicken wie ein Rasten am Drehrad (Einsatz-Regler).
 const tick = new Float32Array(Math.floor(0.03 * RATE));
@@ -167,10 +191,11 @@ function beckenSchlag(ziel: Float32Array, startS: number, lautstaerke: number, a
 }
 
 /**
- * Trommelwirbel vor dem Zwischenstand (Wunsch des Nutzers 21.12., nach seinem Vorbild nachgebaut,
- * nichts übernommen): Auftakt-Schlag, der Wirbel fällt ganz leise ab, schwillt über gut 1 s an,
- * bleibt kurz laut und endet mit einem kurzen, harten Schlag. Geschlossener Wirbel: abwechselnd
- * rechts und links, jede Hand 11,5 Schläge pro Sekunde, jeder Schlag prallt zweimal nach.
+ * Trommelwirbel vor dem Zwischenstand. Erst nach dem Vorbild des Nutzers mit Auftakt und
+ * Anschwellen (21.12.); das Ende wurde ihm zu laut, darum seit 22.12. auf einem Level: Der
+ * Wirbel blendet kurz ein, bleibt gleich laut und endet mit einem Schlussschlag, der nicht
+ * lauter ist als der Wirbel. Geschlossener Wirbel: abwechselnd rechts und links, jede Hand
+ * 11,5 Schläge pro Sekunde, jeder Schlag prallt zweimal nach.
  * Der Schlussschlag fällt auf TROMMELWIRBEL_S (= bewegung.trommelwirbel), dann erscheint der Stand.
  */
 const TROMMELWIRBEL_S = 3.6;
@@ -178,19 +203,13 @@ const trommel = new Float32Array(Math.floor((TROMMELWIRBEL_S + 0.9) * RATE));
 {
   const rt = zufall(23);
   const wirbelS = TROMMELWIRBEL_S - 0.05;
-  snare(trommel, 0, 1.6, 7, 0.09);
-  basstrommel(trommel, 0, 0.5, 0.12);
-  const lautheit = (t: number) => {
-    if (t < 0.35) return 0.55 - 0.45 * (t / 0.35);
-    if (t < 1.4) return 0.1;
-    if (t < 2.7) return 0.1 + 0.9 * Math.pow((t - 1.4) / 1.3, 1.6);
-    return 1;
-  };
+  // Kurz einblenden, dann gleich laut bis zum Schluss.
+  const lautheit = (t: number) => Math.min(1, 0.35 + (0.65 * t) / 0.25);
   const hand = 1 / 11.5;
   let schlag = 0;
-  for (let t0 = 0.12; t0 < wirbelS; t0 += hand / 2, schlag += 1) {
-    const puls = 0.85 + 0.15 * Math.cos((2 * Math.PI * t0) / 0.21);
-    const laut = lautheit(t0) * puls * (schlag % 2 ? 0.85 : 1) * (0.9 + 0.2 * rt());
+  for (let t0 = 0; t0 < wirbelS; t0 += hand / 2, schlag += 1) {
+    const puls = 0.9 + 0.1 * Math.cos((2 * Math.PI * t0) / 0.21);
+    const laut = lautheit(t0) * puls * (schlag % 2 ? 0.85 : 1) * (0.92 + 0.16 * rt());
     const t = t0 + (rt() - 0.5) * 0.004;
     for (let b = 0; b < 3; b += 1) {
       snare(
@@ -203,15 +222,18 @@ const trommel = new Float32Array(Math.floor((TROMMELWIRBEL_S + 0.9) * RATE));
     }
   }
   const ende = wirbelS + 0.03;
-  snare(trommel, ende, 2.4, 999, 0.1);
-  basstrommel(trommel, ende, 0.9, 0.15);
-  beckenSchlag(trommel, ende, 1.2, 0.12);
-  // Sanfter Begrenzer: kräftiger, ohne zu übersteuern.
-  let spitze = 0;
-  for (const p of trommel) spitze = Math.max(spitze, Math.abs(p));
-  for (let i = 0; i < trommel.length; i += 1) trommel[i] = Math.tanh((trommel[i]! / spitze) * 2.5);
+  snare(trommel, ende, 1.1, 999, 0.1);
+  basstrommel(trommel, ende, 0.45, 0.15);
+  beckenSchlag(trommel, ende, 0.5, 0.12);
+  // Auf eine feste, mittlere Lautheit des Wirbels bringen (Effektivwert -22 dBFS).
+  let summe = 0;
+  const von = Math.floor(0.5 * RATE);
+  const bis = Math.floor(wirbelS * RATE);
+  for (let i = von; i < bis; i += 1) summe += trommel[i]! ** 2;
+  const faktor = 10 ** (-22 / 20) / Math.sqrt(summe / (bis - von));
+  for (let i = 0; i < trommel.length; i += 1) trommel[i] = Math.tanh(trommel[i]! * faktor);
 }
-writeFileSync(join(ordner, 'trommel.wav'), alsWav(trommel, RATE, 0.89));
+writeFileSync(join(ordner, 'trommel.wav'), alsWav(trommel, RATE, null));
 
 /*
  * Hintergrundmusik „Casino-Lounge“ (Wahl des Nutzers): ruhiger Jazz mit Swing, 88 Schläge pro Minute,
@@ -414,5 +436,5 @@ for (const staerke of [0.5, 0.5]) {
 writeFileSync(join(ordner, 'musik.wav'), alsWav(musik, MUSIK_RATE, 0.5, false));
 
 console.log(
-  'Klänge erzeugt: chip.wav, tick.wav, stapel.wav, trommel.wav, musik.wav in assets/klaenge',
+  'Klänge erzeugt: chip.wav, walze.wav, tick.wav, stapel.wav, trommel.wav, musik.wav in assets/klaenge',
 );

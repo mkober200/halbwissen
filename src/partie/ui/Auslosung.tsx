@@ -11,7 +11,8 @@ import Animated, {
 import type { SpielId } from '@/engine/typen';
 import { MINISPIELE, SPIEL_IDS } from '@/games';
 import { KARTEN } from '@/games/karten';
-import { useKlang } from '@/ui/klang';
+import { WALZE_KLACKS, WALZE_MS } from '@/partie/walzeTakt';
+import { stoppeKlang, useKlang } from '@/ui/klang';
 import { Schrift } from '@/ui/Schrift';
 import { spielSymbol, SYMBOL_GEWICHT } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
@@ -20,8 +21,7 @@ import { trenneName } from '@/ui/trennung';
 import { useBewegungReduziert, useHaptik } from '@/ui/zugang';
 import { Taste } from '@/ui/Taste';
 
-/** So lange dreht die Walze, bis sie steht. */
-export const WALZE_MS = 3000;
+export { WALZE_MS };
 /** So lange bleibt das geloste Spiel stehen, bevor die Spielkarte kommt. */
 export const WALZE_HALTEN_MS = 1100;
 /** Mit „Bewegung reduzieren“: nur das geloste Spiel, kurz. */
@@ -33,11 +33,6 @@ const KACHEL_ABSTAND = abstand.s;
 /** So viele Zeichen passen sicher in eine Zeile der Kachel; längere Wörter werden getrennt. */
 const KACHEL_ZEICHEN = 10;
 const SCHRITT = KACHEL_BREITE + KACHEL_ABSTAND;
-/** Wie viele Kacheln vor dem Ziel durchlaufen: gut zweieinhalb Runden durch alle Spiele. */
-const RUNDEN = 2.5;
-
-/** Ease-out kubisch (schnell los, immer langsamer): Wann (Anteil der Zeit) ist Strecke `y` geschafft? */
-const zeitFuer = (y: number) => 1 - (1 - y) ** (1 / 3);
 
 /**
  * Feste Reihenfolge der Kacheln für eine Runde: alle Spiele gemischt, mehrmals hintereinander,
@@ -65,8 +60,9 @@ export function walzenKacheln(
     }
     return liste;
   };
-  // Immer gleich lang, damit die Walze mit wenigen Spielen genauso schnell läuft.
-  const laenge = Math.max(8, Math.round(SPIEL_IDS.length * RUNDEN));
+  // Immer gleich lang, damit die Walze mit wenigen Spielen genauso schnell läuft und der
+  // Klang (walze.wav, ein Klack pro Kachel) immer passt.
+  const laenge = WALZE_KLACKS;
   const kacheln: SpielId[] = [];
   while (kacheln.length < laenge) {
     for (const id of gemischt()) {
@@ -74,8 +70,12 @@ export function walzenKacheln(
       if (kacheln.at(-1) !== id) kacheln.push(id);
     }
   }
-  // Ziel ans Ende; davor kein gleiches Spiel, dahinter zwei weitere, damit rechts nichts leer ist.
-  if (kacheln.at(-1) === ziel) kacheln.pop();
+  // Ziel ans Ende; davor kein gleiches Spiel (dann wird die letzte Kachel getauscht, die Länge
+  // bleibt), dahinter zwei weitere, damit rechts nichts leer ist.
+  if (kacheln.at(-1) === ziel) {
+    const vorletzte = kacheln.at(-2);
+    kacheln[kacheln.length - 1] = alle.find((id) => id !== ziel && id !== vorletzte)!;
+  }
   kacheln.push(ziel);
   const danach = alle.filter((id) => id !== ziel);
   kacheln.push(danach[runde % danach.length]!, danach[(runde + 3) % danach.length]!);
@@ -85,8 +85,9 @@ export function walzenKacheln(
 /**
  * Auslosung vor jeder Runde (DECISIONS.md „Auslosung als Walze“): Ein Balken mit allen
  * Minispielen läuft durch, wird immer langsamer und bleibt unter der Markierung auf dem
- * gelosten Spiel stehen. Bei jeder Kachel, die die Mitte passiert, klackt ein Chip. Tippen
- * überspringt. Mit „Bewegung reduzieren“ steht das Spiel sofort da.
+ * gelosten Spiel stehen. Bei jeder Kachel, die die Mitte passiert, klackt ein Chip (eine
+ * durchgehende Datei, walze.wav, damit kein Klack verloren geht). Tippen überspringt und
+ * schaltet den Klang sofort ab. Mit „Bewegung reduzieren“ steht das Spiel sofort da.
  */
 export function Auslosung({
   ziel,
@@ -133,12 +134,10 @@ export function Auslosung({
       timer.push(setTimeout(() => fertigRef.current(), WALZE_REDUZIERT_MS));
       return () => timer.forEach(clearTimeout);
     }
-    x.value = withTiming(zielX, { duration: WALZE_MS, easing: Easing.out(Easing.cubic) });
-    // Ein Klack für jede Kachel, die die Markierung passiert: erst schnell, dann immer seltener.
-    for (let k = 1; k <= zielIndex; k += 1) {
-      const zeit = zeitFuer(k / zielIndex) * WALZE_MS;
-      timer.push(setTimeout(() => klang('chip'), zeit));
-    }
+    x.value = withTiming(zielX, { duration: WALZE_MS, easing: Easing.out(Easing.quad) });
+    // Ein Klack für jede Kachel, die die Markierung passiert, erst schnell, dann immer seltener:
+    // alles in einer Datei, im selben Takt wie die Bewegung (walzeTakt.ts).
+    klang('walze');
     timer.push(
       setTimeout(() => {
         setSteht(true);
@@ -146,7 +145,11 @@ export function Auslosung({
       }, WALZE_MS),
     );
     timer.push(setTimeout(() => fertigRef.current(), WALZE_MS + WALZE_HALTEN_MS));
-    return () => timer.forEach(clearTimeout);
+    return () => {
+      timer.forEach(clearTimeout);
+      // Übersprungen oder weitergeschaltet (Lobby): kein Klack mehr danach.
+      stoppeKlang('walze');
+    };
     // Nur einmal pro Auslosung starten.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -158,7 +161,9 @@ export function Auslosung({
     <Taste
       style={styles.wurzel}
       onPress={() => {
-        if (!fest) fertigRef.current();
+        if (fest) return;
+        stoppeKlang('walze');
+        fertigRef.current();
       }}
       accessibilityRole={fest ? 'text' : 'button'}
       accessibilityLabel={

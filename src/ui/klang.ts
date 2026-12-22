@@ -10,7 +10,7 @@ import { useCallback } from 'react';
 import { Platform } from 'react-native';
 
 import { useEinstellung } from '../einstellungen/store';
-import { ladeWebKlang, spieleWebKlang } from './webTon';
+import { ladeWebKlang, spieleWebKlang, stoppeWebKlang } from './webTon';
 
 /** Im Browser (Web-App) spielt Web Audio statt expo-audio (siehe `webTon.ts`). */
 const WEB = Platform.OS === 'web';
@@ -20,6 +20,7 @@ const DATEIEN = {
   stapel: require('../../assets/klaenge/stapel.wav') as number,
   tick: require('../../assets/klaenge/tick.wav') as number,
   trommel: require('../../assets/klaenge/trommel.wav') as number,
+  walze: require('../../assets/klaenge/walze.wav') as number,
   fanfare: require('../../assets/klaenge/fanfare.mp3') as number,
 } as const;
 
@@ -33,6 +34,11 @@ const spieler = new Map<Klang, AudioPlayer[]>();
  */
 const ANZAHL: Partial<Record<Klang, number>> = { tick: 6, chip: 6 };
 const naechster = new Map<Klang, number>();
+/**
+ * Zählt pro Klang jedes Abschalten mit. Ein Start, der noch auf das Zurückspulen wartet, prüft
+ * das und spielt nicht mehr los, wenn inzwischen abgeschaltet wurde.
+ */
+const abgeschaltet = new Map<Klang, number>();
 
 let modusGesetzt = false;
 
@@ -91,15 +97,37 @@ export function useKlang(): (klang: Klang) => void {
       }
       const p = holeSpieler(klang);
       if (!p) return;
+      const stand = abgeschaltet.get(klang) ?? 0;
       try {
         // Erst zurückspulen, dann spielen; sonst bleibt ein schon gespielter Klang manchmal stumm.
         void Promise.resolve(p.seekTo(0))
           .catch(() => undefined)
-          .then(() => p.play());
+          .then(() => {
+            if ((abgeschaltet.get(klang) ?? 0) === stand) p.play();
+          });
       } catch {
         // Ein fehlender Klang darf nie das Spiel stören.
       }
     },
     [an],
   );
+}
+
+/**
+ * Hält einen laufenden Klang sofort an, z. B. die Walze, wenn jemand sie überspringt. Auch ein
+ * Klang, der gerade erst gestartet wird, bleibt dann still.
+ */
+export function stoppeKlang(klang: Klang): void {
+  abgeschaltet.set(klang, (abgeschaltet.get(klang) ?? 0) + 1);
+  if (WEB) {
+    stoppeWebKlang(DATEIEN[klang]);
+    return;
+  }
+  for (const p of spieler.get(klang) ?? []) {
+    try {
+      p.pause();
+    } catch {
+      // Ein fehlender Klang darf nie das Spiel stören.
+    }
+  }
 }
