@@ -4,7 +4,7 @@
     "spiel": "fachgebiet",
     "kategorie": "Sport",
     "schwierigkeit": 1,
-    "altersstufe": "standard",
+    "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:sport"],
     "version": 1,
@@ -71,8 +71,8 @@
     "id": "fg-900103",
     "spiel": "fachgebiet",
     "kategorie": "Sport",
-    "schwierigkeit": 2,
-    "altersstufe": "standard",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:sport"],
     "version": 1,
@@ -100,7 +100,7 @@
     "id": "fg-900104",
     "spiel": "fachgebiet",
     "kategorie": "Sport",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:sport"],
@@ -166,6 +166,316 @@
         "frage": "Aus welcher Sportart stammt das Wort „Hattrick“ ursprünglich?",
         "optionen": ["Eishockey", "Rugby", "Cricket", "Pferderennen"],
         "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-910001",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "quelle": "Websites der Vereine",
+    "thema": "Berühmte Stadien",
+    "fragen": [
+      {
+        "frage": "In welcher Stadt steht der Signal Iduna Park?",
+        "optionen": ["Dortmund", "Gelsenkirchen", "Bochum", "Düsseldorf"],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher Verein spielt im Camp Nou?",
+        "optionen": ["Real Madrid", "FC Barcelona", "Atlético Madrid", "FC Valencia"],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißt das Stadion des FC Schalke 04 heute?",
+        "optionen": ["Allianz Arena", "Volksparkstadion", "Veltins-Arena", "Weserstadion"],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-910002",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "quelle": "DFL und Vereine",
+    "thema": "Spitznamen der Bundesliga-Klubs",
+    "fragen": [
+      {
+        "frage": "Welcher Verein wird „die Fohlen“ genannt?",
+        "optionen": [
+          "Hertha BSC",
+          "Eintracht Frankfurt",
+          "Hannover 96",
+          "Borussia Mönchengladbach"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher Verein trägt den Spitznamen „die Knappen“?",
+        "optionen": ["FC Schalke 04", "VfL Bochum", "1. FC Köln", "MSV Duisburg"],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher Verein heißt auch „die Werkself“?",
+        "optionen": ["VfL Wolfsburg", "Bayer 04 Leverkusen", "VfB Stuttgart", "SC Freiburg"],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-910003",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "quelle": "DFB und WTA",
+    "thema": "Spitznamen von Sportstars",
+    "fragen": [
+      {
+        "frage": "Wer wurde „der Kaiser“ genannt?",
+        "optionen": ["Gerd Müller", "Günter Netzer", "Franz Beckenbauer", "Uwe Seeler"],
+        "richtig": 2
+      },
+      {
+        "frage": "Welcher Torwart war als „der Titan“ bekannt?",
+        "optionen": ["Jens Lehmann", "Sepp Maier", "Manuel Neuer", "Oliver Kahn"],
+        "richtig": 3
+      },
+      {
+        "frage": "Welche Tennisspielerin hieß wegen ihres stärksten Schlags „Fräulein Vorhand“?",
+        "optionen": ["Steffi Graf", "Anke Huber", "Angelique Kerber", "Martina Navratilova"],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-910004",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "quelle": "DFB",
+    "thema": "Fußballsprache",
+    "fragen": [
+      {
+        "frage": "Was ist im Fußball eine „Schwalbe“?",
+        "optionen": [
+          "Ein hoher Flankenball",
+          "Ein vorgetäuschtes Foul",
+          "Ein Tor per Fallrückzieher",
+          "Ein Pass mit der Hacke"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Was ist ein „Tunnel“?",
+        "optionen": [
+          "Ein Lauf durch die Abwehrmitte",
+          "Ein Pass zurück zum Torwart",
+          "Ein Ball durch die Beine des Gegners",
+          "Ein Eckstoß direkt aufs Tor"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche Position meint man, wenn von „dem Sechser“ die Rede ist?",
+        "optionen": ["Linker Verteidiger", "Mittelstürmer", "Torwart", "Defensives Mittelfeld"],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-910005",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "quelle": "FIFA und DFB",
+    "thema": "Frauenfußball",
+    "fragen": [
+      {
+        "frage": "Welches Land gewann die Frauen-WM 2023 in Australien und Neuseeland?",
+        "optionen": ["Spanien", "England", "Schweden", "USA"],
+        "richtig": 0
+      },
+      {
+        "frage": "Welche deutsche Spielerin wurde dreimal Weltfußballerin des Jahres?",
+        "optionen": ["Nadine Angerer", "Birgit Prinz", "Alexandra Popp", "Steffi Jones"],
+        "richtig": 1
+      },
+      {
+        "frage": "Wo gewannen die deutschen Fußballerinnen olympisches Gold?",
+        "optionen": ["London 2012", "Peking 2008", "Rio de Janeiro 2016", "Tokio 2021"],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-910006",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "quelle": "UEFA",
+    "thema": "Deutsche Trainer im Ausland",
+    "fragen": [
+      {
+        "frage": "Mit welchem Verein gewann Jürgen Klopp 2019 die Champions League?",
+        "optionen": ["Manchester City", "FC Chelsea", "Tottenham Hotspur", "FC Liverpool"],
+        "richtig": 3
+      },
+      {
+        "frage": "Welches Land führte Otto Rehhagel 2004 zum EM-Titel?",
+        "optionen": ["Griechenland", "Portugal", "Dänemark", "Tschechien"],
+        "richtig": 0
+      },
+      {
+        "frage": "Mit welchem Verein gewann Thomas Tuchel 2021 die Champions League?",
+        "optionen": ["Paris Saint-Germain", "FC Chelsea", "FC Bayern München", "Manchester United"],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-910007",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "quelle": "Sportverbände (World Athletics, World Bowling, FIE)",
+    "thema": "Welche Sportart ist gemeint?",
+    "fragen": [
+      {
+        "frage": "In welcher Sportart gibt es den „Fosbury-Flop“?",
+        "optionen": ["Turmspringen", "Stabhochsprung", "Hochsprung", "Weitsprung"],
+        "richtig": 2
+      },
+      {
+        "frage": "In welcher Sportart wirft man einen „Spare“?",
+        "optionen": ["Darts", "Curling", "Boccia", "Bowling"],
+        "richtig": 3
+      },
+      {
+        "frage": "In welcher Sportart ruft man bei einem Treffer traditionell „Touché“?",
+        "optionen": ["Fechten", "Boxen", "Judo", "Ringen"],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-910008",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "quelle": "Formula 1",
+    "thema": "Rennstrecken der Formel 1",
+    "fragen": [
+      {
+        "frage": "Auf welcher Rennstrecke liegt die berühmte Kurvenkombination „Eau Rouge“?",
+        "optionen": ["Silverstone", "Spa-Francorchamps", "Monza", "Zandvoort"],
+        "richtig": 1
+      },
+      {
+        "frage": "Welche Strecke nennt man den „Tempel der Geschwindigkeit“?",
+        "optionen": ["Hockenheim", "Imola", "Monza", "Suzuka"],
+        "richtig": 2
+      },
+      {
+        "frage": "In welcher Stadt liegt der Circuit Gilles Villeneuve?",
+        "optionen": ["Melbourne", "Mexiko-Stadt", "São Paulo", "Montreal"],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-910009",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "quelle": "ISU und IOC",
+    "thema": "Eiskunstlauf",
+    "fragen": [
+      {
+        "frage": "Welche Eiskunstläuferin gewann für die DDR 1984 und 1988 olympisches Gold?",
+        "optionen": ["Katarina Witt", "Anett Pötzsch", "Gabriele Seyfert", "Tanja Szewczenko"],
+        "richtig": 0
+      },
+      {
+        "frage": "Welches Paar holte 2018 für Deutschland olympisches Gold im Paarlauf?",
+        "optionen": [
+          "Tatjana Wolossoschar und Maxim Trankow",
+          "Aljona Savchenko und Bruno Massot",
+          "Minerva Hase und Nikita Volodin",
+          "Mandy Wötzel und Ingo Steuer"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welcher Sprung ist nach einem deutschen Eiskunstläufer benannt?",
+        "optionen": ["Lutz", "Salchow", "Rittberger", "Axel"],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-910010",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:sport"],
+    "version": 1,
+    "quelle": "IOC",
+    "thema": "Olympische Gastgeberstädte",
+    "fragen": [
+      {
+        "frage": "Welche Stadt richtete 1964 als erste in Asien Olympische Sommerspiele aus?",
+        "optionen": ["Seoul", "Peking", "Manila", "Tokio"],
+        "richtig": 3
+      },
+      {
+        "frage": "Wo finden die Olympischen Sommerspiele 2032 statt?",
+        "optionen": ["Brisbane", "Doha", "Madrid", "Istanbul"],
+        "richtig": 0
+      },
+      {
+        "frage": "Welche Stadt war 1956 Gastgeber, obwohl die Reitwettbewerbe in Stockholm stattfanden?",
+        "optionen": ["Helsinki", "Melbourne", "Rom", "Cortina d’Ampezzo"],
+        "richtig": 1
       }
     ]
   }

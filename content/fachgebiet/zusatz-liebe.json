@@ -3,7 +3,7 @@
     "id": "fg-901101",
     "spiel": "fachgebiet",
     "kategorie": "Film & Fernsehen",
-    "schwierigkeit": 1,
+    "schwierigkeit": 2,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:liebe"],
@@ -37,8 +37,8 @@
     "id": "fg-901102",
     "spiel": "fachgebiet",
     "kategorie": "Musik",
-    "schwierigkeit": 2,
-    "altersstufe": "standard",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:liebe"],
     "version": 1,
@@ -66,7 +66,7 @@
     "id": "fg-901103",
     "spiel": "fachgebiet",
     "kategorie": "Kunst & Kultur",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:liebe"],
@@ -100,8 +100,8 @@
     "id": "fg-901104",
     "spiel": "fachgebiet",
     "kategorie": "Kurioses",
-    "schwierigkeit": 2,
-    "altersstufe": "standard",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:liebe"],
     "version": 1,
@@ -122,6 +122,340 @@
         "frage": "In welchem Land schenken am Valentinstag vor allem Frauen den Männern Schokolade, die sich einen Monat später revanchieren?",
         "optionen": ["China", "Indien", "Thailand", "Japan"],
         "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-920001",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": ["paket:liebe"],
+    "version": 1,
+    "quelle": "Lexikon des internationalen Films / IMDb",
+    "thema": "Traumpaare aus Film und Fernsehen",
+    "fragen": [
+      {
+        "frage": "Wie heißt die Frau von Homer Simpson?",
+        "optionen": ["Marge", "Patty", "Selma", "Lurleen"],
+        "richtig": 0
+      },
+      {
+        "frage": "In welchem Film verlieben sich Danny und Sandy in einem Sommer?",
+        "optionen": ["„Dirty Dancing“", "„Grease“", "„Footloose“", "„Flashdance“"],
+        "richtig": 1
+      },
+      {
+        "frage": "In wen verliebt sich Bella in der „Twilight“-Reihe zuerst?",
+        "optionen": ["Jacob", "Damon", "Edward", "Stefan"],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-920002",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": ["paket:liebe"],
+    "version": 1,
+    "quelle": "Brüder Grimm, Kinder- und Hausmärchen",
+    "thema": "Märchen und ihre Prinzen",
+    "fragen": [
+      {
+        "frage": "Welche Märchenfigur verliert auf der Schlosstreppe ihren Schuh?",
+        "optionen": ["Schneewittchen", "Rapunzel", "Dornröschen", "Aschenputtel"],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie viele Jahre schläft Dornröschen im Märchen der Brüder Grimm?",
+        "optionen": ["100", "7", "50", "1000"],
+        "richtig": 0
+      },
+      {
+        "frage": "Wer lässt im Märchen ihr langes Haar vom Turm herunter, damit der Prinz hinaufklettern kann?",
+        "optionen": ["Rotkäppchen", "Rapunzel", "Frau Holle", "Gretel"],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-920003",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:liebe"],
+    "version": 1,
+    "quelle": "Reclams Opernführer",
+    "thema": "Liebe in der Oper",
+    "fragen": [
+      {
+        "frage": "In welcher Stadt spielt Bizets Oper „Carmen“?",
+        "optionen": ["Madrid", "Barcelona", "Sevilla", "Granada"],
+        "richtig": 2
+      },
+      {
+        "frage": "Wer komponierte „La Bohème“ mit der Näherin Mimì?",
+        "optionen": ["Giuseppe Verdi", "Gioachino Rossini", "Gaetano Donizetti", "Giacomo Puccini"],
+        "richtig": 3
+      },
+      {
+        "frage": "In welcher Stadt spielt Puccinis „Madama Butterfly“?",
+        "optionen": ["Nagasaki", "Tokio", "Kyoto", "Osaka"],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-920004",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:liebe"],
+    "version": 1,
+    "quelle": "Kindlers Literatur Lexikon / Verlagsangaben",
+    "thema": "Romane über die Liebe",
+    "fragen": [
+      {
+        "frage": "Aus welcher englischen Region stammte Rosamunde Pilcher, die dort viele ihrer Romane spielen ließ?",
+        "optionen": ["Yorkshire", "Cornwall", "Devon", "Lake District"],
+        "richtig": 1
+      },
+      {
+        "frage": "Wer schrieb den Roman „Vom Winde verweht“?",
+        "optionen": ["Harper Lee", "Pearl S. Buck", "Margaret Mitchell", "Edith Wharton"],
+        "richtig": 2
+      },
+      {
+        "frage": "Wer schrieb den Roman „Wie ein einziger Tag“, verfilmt als „The Notebook“?",
+        "optionen": ["John Grisham", "Dan Brown", "Stephen King", "Nicholas Sparks"],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-920005",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:liebe"],
+    "version": 1,
+    "quelle": "Deutscher Jagdverband (DJV), Jägersprache",
+    "thema": "Paarungszeit in der Jägersprache",
+    "fragen": [
+      {
+        "frage": "Wie heißt die Paarungszeit beim Rothirsch?",
+        "optionen": ["Brunft", "Balz", "Ranz", "Rausche"],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie nennen Jäger die Paarungszeit beim Fuchs?",
+        "optionen": ["Brunft", "Ranz", "Balz", "Rausche"],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißt die Paarungszeit beim Wildschwein?",
+        "optionen": ["Brunft", "Balz", "Rausche", "Ranz"],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-920006",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:liebe"],
+    "version": 1,
+    "quelle": "Duden / Brauchtum der Hochzeitstage",
+    "thema": "Hochzeitstage",
+    "fragen": [
+      {
+        "frage": "Wie heißt der Hochzeitstag nach 25 Ehejahren?",
+        "optionen": ["Goldene Hochzeit", "Perlenhochzeit", "Rubinhochzeit", "Silberne Hochzeit"],
+        "richtig": 3
+      },
+      {
+        "frage": "Nach wie vielen Ehejahren feiert man die Diamantene Hochzeit?",
+        "optionen": ["60", "40", "50", "75"],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher Edelstein gibt dem 40. Hochzeitstag seinen Namen?",
+        "optionen": ["Smaragd", "Rubin", "Saphir", "Diamant"],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-920007",
+    "spiel": "fachgebiet",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:liebe"],
+    "version": 1,
+    "quelle": "Langenscheidt Wörterbücher",
+    "thema": "„Ich liebe dich“ in anderen Sprachen",
+    "fragen": [
+      {
+        "frage": "In welcher Sprache heißt „Ich liebe dich“ „Ik hou van jou“?",
+        "optionen": ["Dänisch", "Schwedisch", "Niederländisch", "Afrikaans"],
+        "richtig": 2
+      },
+      {
+        "frage": "In welcher Sprache sagt man „Kocham cię“?",
+        "optionen": ["Tschechisch", "Russisch", "Kroatisch", "Polnisch"],
+        "richtig": 3
+      },
+      {
+        "frage": "In welcher Sprache sagt man „Seni seviyorum“?",
+        "optionen": ["Türkisch", "Griechisch", "Ungarisch", "Albanisch"],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-920008",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": ["paket:liebe"],
+    "version": 1,
+    "quelle": "Offizielle Deutsche Charts / Diskografien",
+    "thema": "Deutsche Liebeslieder",
+    "fragen": [
+      {
+        "frage": "Wer sang 1990 „Verdammt, ich lieb’ dich“?",
+        "optionen": ["Wolfgang Petry", "Matthias Reim", "Roland Kaiser", "Andreas Martin"],
+        "richtig": 1
+      },
+      {
+        "frage": "Wer sang den Schlager „Er gehört zu mir“?",
+        "optionen": ["Nicole", "Katja Ebstein", "Marianne Rosenberg", "Juliane Werding"],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche Band sang „Liebe ist alles“?",
+        "optionen": ["Silbermond", "Juli", "Wir sind Helden", "Rosenstolz"],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-920009",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:liebe"],
+    "version": 1,
+    "quelle": "Musée Rodin / National Gallery London / Centre Pompidou",
+    "thema": "Liebe in der Kunst",
+    "fragen": [
+      {
+        "frage": "Welcher Bildhauer schuf die Marmorskulptur „Der Kuss“ mit einem eng umschlungenen Paar?",
+        "optionen": ["Auguste Rodin", "Antonio Canova", "Gian Lorenzo Bernini", "Michelangelo"],
+        "richtig": 0
+      },
+      {
+        "frage": "Wer malte das berühmte Doppelbildnis eines Paares, das als „Arnolfini-Hochzeit“ bekannt ist?",
+        "optionen": ["Hieronymus Bosch", "Jan van Eyck", "Albrecht Dürer", "Pieter Bruegel"],
+        "richtig": 1
+      },
+      {
+        "frage": "Welcher Maler ließ sich und seine Frau Bella in vielen Bildern verliebt über den Dächern schweben?",
+        "optionen": ["Joan Miró", "Paul Klee", "Marc Chagall", "Henri Matisse"],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-920010",
+    "spiel": "fachgebiet",
+    "kategorie": "Liebe & Flirt",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:liebe"],
+    "version": 1,
+    "quelle": "Duden / Oxford Learner’s Dictionaries",
+    "thema": "Dating-Begriffe",
+    "fragen": [
+      {
+        "frage": "Was bedeutet „Ghosting“?",
+        "optionen": [
+          "Heimlich das Profil der oder des Ex ansehen",
+          "Unter falschem Namen chatten",
+          "Ein Date absichtlich versetzen",
+          "Sich ohne Erklärung nicht mehr melden"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Was meint „Love Bombing“?",
+        "optionen": [
+          "Jemanden mit übertriebener Zuneigung überschütten",
+          "Sich gleich nach dem ersten Date trennen",
+          "Mehrere Dates an einem Abend haben",
+          "Liebesbriefe ohne Absender verschicken"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Was bedeutet „Breadcrumbing“?",
+        "optionen": [
+          "Sich nur zum Essen verabreden, nie zu mehr",
+          "Ab und zu kleine Signale senden, ohne es ernst zu meinen",
+          "Alte Nachrichten wieder hervorholen",
+          "Beim Date heimlich die Rechnung teilen"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-920011",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:liebe"],
+    "version": 1,
+    "quelle": "IOC, Olympische Ergebnisse / Presseberichte",
+    "thema": "Paare im Sport",
+    "fragen": [
+      {
+        "frage": "Mit welcher Tennisspielerin ist Andre Agassi verheiratet?",
+        "optionen": ["Martina Hingis", "Monica Seles", "Steffi Graf", "Gabriela Sabatini"],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche Sängerin war über zehn Jahre mit dem Fußballer Gerard Piqué liiert?",
+        "optionen": ["Jennifer Lopez", "Rosalía", "Beyoncé", "Shakira"],
+        "richtig": 3
+      },
+      {
+        "frage": "Mit wem gewann Aljona Savchenko 2018 Olympia-Gold im Paarlauf?",
+        "optionen": ["Bruno Massot", "Robin Szolkowy", "Ingo Steuer", "Daniel Wende"],
+        "richtig": 0
       }
     ]
   }

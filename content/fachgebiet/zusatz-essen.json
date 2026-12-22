@@ -4,7 +4,7 @@
     "spiel": "fachgebiet",
     "kategorie": "Essen & Trinken",
     "schwierigkeit": 1,
-    "altersstufe": "standard",
+    "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:essen"],
     "version": 1,
@@ -43,7 +43,7 @@
     "spiel": "fachgebiet",
     "kategorie": "Essen & Trinken",
     "schwierigkeit": 1,
-    "altersstufe": "standard",
+    "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:essen"],
     "version": 1,
@@ -149,7 +149,7 @@
     "id": "fg-900305",
     "spiel": "fachgebiet",
     "kategorie": "Essen & Trinken",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:essen"],
@@ -175,6 +175,366 @@
       {
         "frage": "Aus welcher Frucht wird der Saft für einen klassischen Daiquiri gepresst?",
         "optionen": ["Zitrone", "Limette", "Grapefruit", "Orange"],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-912001",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Frühstück in aller Welt",
+    "fragen": [
+      {
+        "frage": "Welches Gebäck in Halbmondform gehört zum klassischen französischen Frühstück?",
+        "optionen": ["Croissant", "Brioche", "Baguette", "Éclair"],
+        "richtig": 0
+      },
+      {
+        "frage": "Was ist Porridge, wie man ihn in Schottland und England frühstückt?",
+        "optionen": [
+          "Ein Rührei mit Speck",
+          "Ein Brei aus Haferflocken",
+          "Ein Toast mit Bohnen",
+          "Ein Pfannkuchen mit Sirup"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Was streuen viele Niederländer gern auf ihr Butterbrot, das sie „Hagelslag“ nennen?",
+        "optionen": ["Grobes Salz", "Geriebenen Käse", "Schokostreusel", "Gehackte Nüsse"],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-912002",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "quelle": "Duden; Bundeszentrum für Ernährung (BZfE); Deutscher Kartoffelhandelsverband",
+    "thema": "Kartoffeln",
+    "fragen": [
+      {
+        "frage": "Wie nennt man Kartoffeln in Österreich und Teilen Süddeutschlands oft?",
+        "optionen": ["Erdbirnen", "Bodenrüben", "Ackerknollen", "Erdäpfel"],
+        "richtig": 3
+      },
+      {
+        "frage": "Was sind Kroketten?",
+        "optionen": [
+          "Panierte und frittierte Röllchen aus Kartoffelteig",
+          "Dünne Scheiben aus rohen Kartoffeln",
+          "Kartoffelpuffer mit Apfelmus",
+          "Gekochte Kartoffeln mit Schale"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welche Kartoffelsorte nimmt man üblicherweise für Kartoffelsalat?",
+        "optionen": ["Mehligkochende", "Festkochende", "Süßkartoffeln", "Lila Kartoffeln"],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-912003",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "quelle": "Weber-Stephen Deutschland (Grillratgeber); Bundeszentrum für Ernährung",
+    "thema": "Grillen",
+    "fragen": [
+      {
+        "frage": "Was bedeutet „indirekt grillen“?",
+        "optionen": [
+          "Das Grillgut wird vorher in Folie gewickelt",
+          "Man grillt nur mit Gas statt Kohle",
+          "Das Grillgut liegt nicht direkt über der Glut",
+          "Man grillt bei geschlossenem Fenster drinnen"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Was ist „Pulled Pork“?",
+        "optionen": [
+          "Ein mariniertes Schweinekotelett",
+          "Ein Spieß mit Schweinefleisch und Paprika",
+          "Eine geräucherte Schweinswurst",
+          "Lange gegartes, zerrupftes Schweinefleisch"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Woraus wird Grillkohle hergestellt?",
+        "optionen": ["Aus Holz", "Aus Braunkohle", "Aus Torf", "Aus Steinkohle"],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-912004",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "quelle": "McDonald’s Deutschland (Produktbeschreibung); Duden; Stadt Köln",
+    "thema": "Imbiss und Fast Food",
+    "fragen": [
+      {
+        "frage": "Aus wie vielen Brötchenteilen besteht ein Big Mac?",
+        "optionen": ["Zwei", "Drei", "Vier", "Fünf"],
+        "richtig": 1
+      },
+      {
+        "frage": "Was bekommt man, wenn man „Pommes rot-weiß“ bestellt?",
+        "optionen": [
+          "Pommes mit Paprika und Salz",
+          "Pommes mit Currysoße und Zwiebeln",
+          "Pommes mit Ketchup und Mayonnaise",
+          "Pommes mit Tomaten und Zaziki"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Was ist ein „Halve Hahn“ in einer Kölner Kneipe?",
+        "optionen": [
+          "Ein halbes gegrilltes Hähnchen",
+          "Eine Frikadelle mit Senf",
+          "Ein Teller Hühnersuppe",
+          "Ein Roggenbrötchen mit Käse"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-912005",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Türkische Küche",
+    "fragen": [
+      {
+        "frage": "Was ist Ayran?",
+        "optionen": [
+          "Ein salziges Joghurtgetränk",
+          "Ein süßer Mokka mit Kardamom",
+          "Ein Tee aus Apfelstücken",
+          "Ein Saft aus Granatäpfeln"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Was ist Lahmacun?",
+        "optionen": [
+          "Ein Spieß mit Lammfleisch",
+          "Ein dünnes Fladenbrot mit würzigem Hackfleisch",
+          "Ein Eintopf aus roten Linsen",
+          "Eine gefüllte Paprikaschote"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißen die kleinen gefüllten Teigtaschen, die man mit Joghurt und Knoblauch isst?",
+        "optionen": ["Börek", "Köfte", "Mantı", "Pide"],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-912006",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Pesto-Konsortium Genua; Australian Macadamia Society",
+    "thema": "Nüsse und Samen",
+    "fragen": [
+      {
+        "frage": "Welche Kerne gehören in ein echtes Pesto alla genovese?",
+        "optionen": ["Walnüsse", "Sonnenblumenkerne", "Mandeln", "Pinienkerne"],
+        "richtig": 3
+      },
+      {
+        "frage": "Woher stammt die Macadamianuss ursprünglich?",
+        "optionen": ["Aus Australien", "Aus Brasilien", "Aus Hawaii", "Aus Südafrika"],
+        "richtig": 0
+      },
+      {
+        "frage": "Zu welcher Pflanzengattung gehört die Pflanze, die Chiasamen liefert?",
+        "optionen": ["Zu den Gräsern", "Zu den Salbeien", "Zu den Leinpflanzen", "Zu den Hirsen"],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-912007",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "quelle": "Deutsches Fleischerhandwerk; Encyclopaedia Britannica; Stadt München",
+    "thema": "Würste aus Deutschland",
+    "fragen": [
+      {
+        "frage": "In welcher Stadt soll die Weißwurst 1857 erfunden worden sein?",
+        "optionen": ["Regensburg", "Augsburg", "München", "Nürnberg"],
+        "richtig": 2
+      },
+      {
+        "frage": "Was ist „Pinkel“, den man in Bremen und Oldenburg zum Grünkohl isst?",
+        "optionen": [
+          "Eine geräucherte Leberwurst",
+          "Eine Bratwurst aus Kalbfleisch",
+          "Ein gepökeltes Rippchen",
+          "Eine Grützwurst mit Speck und Hafer"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Was unterscheidet ein echtes Frankfurter Würstchen von einem Wiener Würstchen?",
+        "optionen": [
+          "Es ist nur aus Schweinefleisch",
+          "Es ist nur aus Rindfleisch",
+          "Es wird gebraten statt gebrüht",
+          "Es ist nicht geräuchert"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-912008",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; J. Weck GmbH; Deutsches Museum",
+    "thema": "Konservieren und Haltbarmachen",
+    "fragen": [
+      {
+        "frage": "Wer erfand das Einkochen in luftdicht verschlossenen Gläsern, um Napoleons Armee zu versorgen?",
+        "optionen": ["Louis Pasteur", "Nicolas Appert", "Justus von Liebig", "Antoine Parmentier"],
+        "richtig": 1
+      },
+      {
+        "frage": "Welcher Firmenname wurde in Deutschland zum Wort für Einkochen?",
+        "optionen": ["Tupper", "Rex", "Weck", "Fido"],
+        "richtig": 2
+      },
+      {
+        "frage": "Was ist Lyophilisation, mit der man etwa Astronautennahrung und Instantkaffee macht?",
+        "optionen": [
+          "Haltbarmachen mit Milchsäure",
+          "Haltbarmachen mit Rauch",
+          "Erhitzen unter hohem Druck",
+          "Gefriertrocknung"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-912009",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "quelle": "Guide Michelin; Encyclopaedia Britannica: Ferran Adrià",
+    "thema": "Sterneküche",
+    "fragen": [
+      {
+        "frage": "Warum brachte die Reifenfirma Michelin um 1900 ihren Restaurantführer heraus?",
+        "optionen": [
+          "Damit die Menschen mehr Auto fahren und Reifen verschleißen",
+          "Weil der Firmengründer selbst Koch war",
+          "Um Werbeflächen an Restaurants zu verkaufen",
+          "Weil der französische Staat es verlangte"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Was bedeuten drei Michelin-Sterne nach der Erklärung des Guide Michelin?",
+        "optionen": [
+          "Einen Halt wert",
+          "Eine Reise wert",
+          "Einen Umweg wert",
+          "Ein Leben lang unvergesslich"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie hieß das Restaurant von Ferran Adrià in Katalonien, das als Wiege der Molekularküche gilt?",
+        "optionen": ["Noma", "Arzak", "El Bulli", "Osteria Francescana"],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-912010",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:essen"],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Bundeszentrum für Ernährung",
+    "thema": "Zitrusfrüchte",
+    "fragen": [
+      {
+        "frage": "Aus welcher Frucht kocht man klassisch die englische Orangenmarmelade?",
+        "optionen": ["Aus Blutorangen", "Aus Mandarinen", "Aus Navelorangen", "Aus Bitterorangen"],
+        "richtig": 3
+      },
+      {
+        "frage": "Woher stammt die Zitrusfrucht Yuzu, die in Spitzenküchen beliebt ist?",
+        "optionen": ["Aus Ostasien, vor allem Japan", "Aus Marokko", "Aus Mexiko", "Aus Sizilien"],
+        "richtig": 0
+      },
+      {
+        "frage": "Woraus wird Zitronat für Stollen und Früchtebrot gemacht?",
+        "optionen": [
+          "Aus der Schale von Limetten",
+          "Aus der Schale der Zedratzitrone",
+          "Aus getrocknetem Zitronensaft",
+          "Aus unreifen Orangen"
+        ],
         "richtig": 1
       }
     ]

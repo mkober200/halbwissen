@@ -4,7 +4,7 @@
     "spiel": "fachgebiet",
     "kategorie": "Musik",
     "schwierigkeit": 1,
-    "altersstufe": "standard",
+    "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:musik"],
     "version": 1,
@@ -32,7 +32,7 @@
     "id": "fg-900702",
     "spiel": "fachgebiet",
     "kategorie": "Musik",
-    "schwierigkeit": 1,
+    "schwierigkeit": 2,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:musik"],
@@ -95,7 +95,7 @@
     "id": "fg-900704",
     "spiel": "fachgebiet",
     "kategorie": "Musik",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:musik"],
@@ -146,6 +146,306 @@
         "frage": "Wer gewann 2014 für Österreich den Eurovision Song Contest?",
         "optionen": ["Cesár Sampson", "Nathan Trent", "Conchita Wurst", "Zoë"],
         "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-916001",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "quelle": "Duden; Allgemeine Musiklehre (Brockhaus)",
+    "thema": "Musikbegriffe",
+    "fragen": [
+      {
+        "frage": "Was bedeutet „a cappella“?",
+        "optionen": [
+          "Ohne Instrumente gesungen",
+          "Mit Orgel begleitet",
+          "Im Freien gesungen",
+          "Sehr schnell gesungen"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie heißt der Teil eines Popsongs, der sich wiederholt und den man am leichtesten mitsingt?",
+        "optionen": ["Strophe", "Refrain", "Bridge", "Intro"],
+        "richtig": 1
+      },
+      {
+        "frage": "Was gibt ein Metronom an?",
+        "optionen": ["Die Tonhöhe", "Die Lautstärke", "Das Tempo", "Die Tonart"],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-916002",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Instrumentenkunde (Brockhaus)",
+    "thema": "Instrumente der Welt",
+    "fragen": [
+      {
+        "frage": "Aus welchem Land stammt die Balalaika mit ihrem dreieckigen Korpus?",
+        "optionen": ["Polen", "Ungarn", "Griechenland", "Russland"],
+        "richtig": 3
+      },
+      {
+        "frage": "Welches Instrument stammt von den Aborigines in Australien?",
+        "optionen": ["Didgeridoo", "Ukulele", "Panflöte", "Marimba"],
+        "richtig": 0
+      },
+      {
+        "frage": "Aus welchem Land stammt die Sitar, die durch die Beatles im Westen bekannt wurde?",
+        "optionen": ["China", "Indien", "Iran", "Türkei"],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-916003",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "quelle": "Deutscher Tanzsportverband; Encyclopaedia Britannica",
+    "thema": "Tanzstile",
+    "fragen": [
+      {
+        "frage": "Aus welchem Land stammt der Samba?",
+        "optionen": ["Kuba", "Argentinien", "Brasilien", "Mexiko"],
+        "richtig": 2
+      },
+      {
+        "frage": "In welchem Takt tanzt man Walzer?",
+        "optionen": ["Zweivierteltakt", "Sechsachteltakt", "Viervierteltakt", "Dreivierteltakt"],
+        "richtig": 3
+      },
+      {
+        "frage": "Aus welcher spanischen Region stammt der Flamenco?",
+        "optionen": ["Andalusien", "Katalonien", "Galicien", "Baskenland"],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-916004",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "quelle": "UEFA; FC Liverpool; FIFA",
+    "thema": "Musik im Stadion",
+    "fragen": [
+      {
+        "frage": "Welches Lied singen die Fans des FC Liverpool vor jedem Heimspiel?",
+        "optionen": [
+          "„We Will Rock You“",
+          "„You’ll Never Walk Alone“",
+          "„Sweet Caroline“",
+          "„Hey Jude“"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Von welcher Band stammt „Seven Nation Army“, dessen Riff in Stadien gesungen wird?",
+        "optionen": ["The Strokes", "The Killers", "The White Stripes", "Arctic Monkeys"],
+        "richtig": 2
+      },
+      {
+        "frage": "Mit welchem Lied lieferte Herbert Grönemeyer den offiziellen Song der WM 2006?",
+        "optionen": ["„Mensch“", "„Der Weg“", "„Männer“", "„Zeit, dass sich was dreht“"],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-916005",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "quelle": "Deutsches Musikarchiv; GfK Entertainment (offizielle deutsche Charts)",
+    "thema": "Deutscher Schlager",
+    "fragen": [
+      {
+        "frage": "Wer sang 1965 „Marmor, Stein und Eisen bricht“?",
+        "optionen": ["Drafi Deutscher", "Roy Black", "Rex Gildo", "Heino"],
+        "richtig": 0
+      },
+      {
+        "frage": "Wer sang „Er gehört zu mir“?",
+        "optionen": ["Mary Roos", "Marianne Rosenberg", "Katja Ebstein", "Vicky Leandros"],
+        "richtig": 1
+      },
+      {
+        "frage": "Wer hatte 1980 mit „Santa Maria“ einen großen Hit?",
+        "optionen": ["Howard Carpendale", "Jürgen Drews", "Roland Kaiser", "Bernhard Brink"],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-916006",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Billboard",
+    "thema": "Disco",
+    "fragen": [
+      {
+        "frage": "Wer wurde als „Queen of Disco“ bekannt?",
+        "optionen": ["Gloria Gaynor", "Diana Ross", "Tina Turner", "Donna Summer"],
+        "richtig": 3
+      },
+      {
+        "frage": "Welche Gruppe des Produzenten Frank Farian sang „Daddy Cool“ und „Rivers of Babylon“?",
+        "optionen": ["Boney M.", "Dschinghis Khan", "Arabesque", "Silver Convention"],
+        "richtig": 0
+      },
+      {
+        "frage": "Wer sang „I Will Survive“?",
+        "optionen": ["Donna Summer", "Gloria Gaynor", "Grace Jones", "Chaka Khan"],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-916007",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "quelle": "GfK Entertainment (offizielle deutsche Charts); Bandwebsites",
+    "thema": "Deutsche Bands der 2000er",
+    "fragen": [
+      {
+        "frage": "Welche Band sang 2004 „Perfekte Welle“?",
+        "optionen": ["Silbermond", "Wir sind Helden", "Juli", "Revolverheld"],
+        "richtig": 2
+      },
+      {
+        "frage": "Aus welcher Stadt stammt die Band Silbermond?",
+        "optionen": ["Dresden", "Leipzig", "Chemnitz", "Bautzen"],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie heißt die Sängerin der Band Wir sind Helden?",
+        "optionen": ["Judith Holofernes", "Stefanie Kloß", "Eva Briegel", "Jeanette Biedermann"],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-916008",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "quelle": "Rolling Stone; Encyclopaedia Britannica",
+    "thema": "Gitarrenhelden",
+    "fragen": [
+      {
+        "frage": "Welcher Gitarrist trägt den Spitznamen „Slowhand“?",
+        "optionen": ["Jimmy Page", "Eric Clapton", "Keith Richards", "Mark Knopfler"],
+        "richtig": 1
+      },
+      {
+        "frage": "Wer spielte das Gitarrensolo in Michael Jacksons „Beat It“?",
+        "optionen": ["Slash", "Steve Vai", "Eddie Van Halen", "Carlos Santana"],
+        "richtig": 2
+      },
+      {
+        "frage": "In welcher Band spielte Mark Knopfler?",
+        "optionen": ["Eagles", "Toto", "Supertramp", "Dire Straits"],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-916009",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Puccini, Bizet und Co.",
+    "fragen": [
+      {
+        "frage": "In welcher Stadt spielt Bizets Oper „Carmen“?",
+        "optionen": ["Sevilla", "Madrid", "Barcelona", "Valencia"],
+        "richtig": 0
+      },
+      {
+        "frage": "Wer komponierte „Madama Butterfly“?",
+        "optionen": ["Giuseppe Verdi", "Giacomo Puccini", "Gaetano Donizetti", "Gioachino Rossini"],
+        "richtig": 1
+      },
+      {
+        "frage": "Wer bildete mit Luciano Pavarotti und Plácido Domingo die „Drei Tenöre“?",
+        "optionen": ["Andrea Bocelli", "Rolando Villazón", "José Carreras", "Jonas Kaufmann"],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-916010",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:musik"],
+    "version": 1,
+    "quelle": "Rock & Roll Hall of Fame; Encyclopaedia Britannica",
+    "thema": "Rock ’n’ Roll",
+    "fragen": [
+      {
+        "frage": "Wer sang „Johnny B. Goode“?",
+        "optionen": ["Little Richard", "Jerry Lee Lewis", "Buddy Holly", "Chuck Berry"],
+        "richtig": 3
+      },
+      {
+        "frage": "Wer sang mit seinen Comets „Rock Around the Clock“?",
+        "optionen": ["Bill Haley", "Fats Domino", "Eddie Cochran", "Gene Vincent"],
+        "richtig": 0
+      },
+      {
+        "frage": "Wer sang „Great Balls of Fire“?",
+        "optionen": ["Little Richard", "Jerry Lee Lewis", "Chuck Berry", "Carl Perkins"],
+        "richtig": 1
       }
     ]
   }

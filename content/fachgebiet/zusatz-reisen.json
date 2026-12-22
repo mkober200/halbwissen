@@ -3,8 +3,8 @@
     "id": "fg-900401",
     "spiel": "fachgebiet",
     "kategorie": "Alltag & Deutschland",
-    "schwierigkeit": 2,
-    "altersstufe": "standard",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:reisen"],
     "version": 1,
@@ -37,8 +37,8 @@
     "id": "fg-900402",
     "spiel": "fachgebiet",
     "kategorie": "Kunst & Kultur",
-    "schwierigkeit": 2,
-    "altersstufe": "standard",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:reisen"],
     "version": 1,
@@ -67,7 +67,7 @@
     "spiel": "fachgebiet",
     "kategorie": "Natur & Tiere",
     "schwierigkeit": 1,
-    "altersstufe": "standard",
+    "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:reisen"],
     "version": 1,
@@ -96,7 +96,7 @@
     "spiel": "fachgebiet",
     "kategorie": "Geschichte",
     "schwierigkeit": 1,
-    "altersstufe": "standard",
+    "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:reisen"],
     "version": 1,
@@ -151,6 +151,311 @@
         "frage": "Was bedeutete der venezianische Gruß, aus dem „Ciao“ entstand?",
         "optionen": ["Bis bald", "Guten Tag", "Ihr Diener", "Gott befohlen"],
         "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-913001",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "quelle": "ADAC Camping / Fahrerlaubnis-Verordnung",
+    "thema": "Auf dem Campingplatz",
+    "fragen": [
+      {
+        "frage": "Wie nennt man jemanden, der jahrelang denselben Stellplatz auf dem Campingplatz gemietet hat?",
+        "optionen": ["Dauercamper", "Langzeitzelter", "Platzwart", "Standcamper"],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie heißen die Metallstifte, mit denen man ein Zelt im Boden verankert?",
+        "optionen": ["Krampen", "Heringe", "Dübel", "Splinte"],
+        "richtig": 1
+      },
+      {
+        "frage": "Welche Führerscheinklasse reicht in Deutschland für ein Wohnmobil bis 3,5 Tonnen?",
+        "optionen": ["A", "C1", "B", "T"],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-913002",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "quelle": "Cunard Line / AIDA Cruises / CLIA",
+    "thema": "Kreuzfahrt",
+    "fragen": [
+      {
+        "frage": "Welches Schiff der Reederei Cunard überquert regelmäßig im Liniendienst den Atlantik zwischen Southampton und New York?",
+        "optionen": ["Queen Victoria", "Titanic", "Mein Schiff 1", "Queen Mary 2"],
+        "richtig": 3
+      },
+      {
+        "frage": "Was bedeutet „Tendern“ bei einer Kreuzfahrt?",
+        "optionen": [
+          "Passagiere mit kleinen Booten an Land bringen",
+          "Das Schiff im Hafen betanken",
+          "Die Kabinen täglich neu reinigen",
+          "Bei Sturm vor Anker abwarten"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welche Reederei erkennt man am Kussmund am Bug ihrer Schiffe?",
+        "optionen": ["TUI Cruises", "AIDA Cruises", "Costa Crociere", "MSC Cruises"],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-913003",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "quelle": "Deutsches Literaturarchiv Marbach / Baedeker",
+    "thema": "Reiseliteratur",
+    "fragen": [
+      {
+        "frage": "Wer schrieb die „Italienische Reise“ über seine Jahre in Italien ab 1786?",
+        "optionen": [
+          "Friedrich Schiller",
+          "Heinrich Heine",
+          "Johann Wolfgang von Goethe",
+          "Theodor Fontane"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie heißt Theodor Fontanes mehrbändiges Werk über Reisen durch seine Heimat?",
+        "optionen": [
+          "Die Harzreise",
+          "Reise um die Welt",
+          "Briefe aus der Lausitz",
+          "Wanderungen durch die Mark Brandenburg"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Nach welchem Verleger aus Koblenz nennt man Reiseführer bis heute manchmal einfach so?",
+        "optionen": ["Karl Baedeker", "Friedrich Brockhaus", "Joseph Meyer", "Ernst Klett"],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-913004",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "quelle": "ADAC Länderinfos",
+    "thema": "Autofahren im Ausland",
+    "fragen": [
+      {
+        "frage": "In welchem dieser Urlaubsländer herrscht Linksverkehr?",
+        "optionen": ["Kroatien", "Zypern", "Griechenland", "Portugal"],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißt die Autobahngebühr in Frankreich, die man an Zahlstellen entrichtet?",
+        "optionen": ["Octroi", "Douane", "Péage", "Vignette"],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche Farbe haben die Wegweiser auf Autobahnen in der Schweiz?",
+        "optionen": ["Blau", "Gelb", "Weiß", "Grün"],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-913005",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "quelle": "Japan National Tourism Organization / Paradores de Turismo / Office National Marocain du Tourisme",
+    "thema": "Übernachten in aller Welt",
+    "fragen": [
+      {
+        "frage": "Wie heißt ein traditionelles japanisches Gasthaus mit Tatami-Matten und Futons?",
+        "optionen": ["Ryokan", "Riad", "Pousada", "Datscha"],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie heißt ein marokkanisches Stadthaus mit Innenhof, das oft als kleines Hotel dient?",
+        "optionen": ["Kasbah", "Riad", "Medina", "Souk"],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißen die staatlich betriebenen Hotels in Spanien, die oft in Burgen und Klöstern liegen?",
+        "optionen": ["Haciendas", "Pousadas", "Paradores", "Fondas"],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-913006",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "quelle": "Deutsche Zentrale für Tourismus / Ferienstraßen-Arbeitsgemeinschaften",
+    "thema": "Ferienstraßen in Deutschland",
+    "fragen": [
+      {
+        "frage": "In welcher Stadt, dem Geburtsort der Brüder Grimm, beginnt die Deutsche Märchenstraße?",
+        "optionen": ["Kassel", "Marburg", "Göttingen", "Hanau"],
+        "richtig": 3
+      },
+      {
+        "frage": "In welchem Bundesland verläuft die Deutsche Weinstraße?",
+        "optionen": ["Rheinland-Pfalz", "Baden-Württemberg", "Hessen", "Saarland"],
+        "richtig": 0
+      },
+      {
+        "frage": "Welche Ferienstraße führt von Mannheim über Rothenburg ob der Tauber und Nürnberg bis nach Prag?",
+        "optionen": ["Romantische Straße", "Burgenstraße", "Porzellanstraße", "Glasstraße"],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-913007",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "quelle": "Duden / Stadtmarketing der Städte",
+    "thema": "Spitznamen von Städten",
+    "fragen": [
+      {
+        "frage": "Welche Stadt nennt man „die Ewige Stadt“?",
+        "optionen": ["Athen", "Jerusalem", "Rom", "Istanbul"],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche Stadt wird „die Goldene Stadt“ genannt?",
+        "optionen": ["Budapest", "Krakau", "Salzburg", "Prag"],
+        "richtig": 3
+      },
+      {
+        "frage": "Welche US-Stadt trägt den Spitznamen „Windy City“?",
+        "optionen": ["Chicago", "Boston", "Seattle", "Denver"],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-913008",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "quelle": "Deutsche UNESCO-Kommission",
+    "thema": "Welterbe in Deutschland",
+    "fragen": [
+      {
+        "frage": "Wie heißt die ehemalige Zeche in Essen, die zum UNESCO-Welterbe gehört?",
+        "optionen": ["Zollern", "Zollverein", "Prosper-Haniel", "Ewald"],
+        "richtig": 1
+      },
+      {
+        "frage": "In welchem Bundesland steht die Völklinger Hütte, ein Eisenwerk, das zum Welterbe gehört?",
+        "optionen": ["Nordrhein-Westfalen", "Rheinland-Pfalz", "Saarland", "Hessen"],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche Hansestadt ist zusammen mit Stralsund mit ihrer Altstadt Welterbe?",
+        "optionen": ["Rostock", "Greifswald", "Lübeck", "Wismar"],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-913009",
+    "spiel": "fachgebiet",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "quelle": "Duden / Langenscheidt",
+    "thema": "Danke in Urlaubssprachen",
+    "fragen": [
+      {
+        "frage": "Wie sagt man auf Griechisch „Danke“?",
+        "optionen": ["Efcharistó", "Kiitos", "Dziękuję", "Köszönöm"],
+        "richtig": 0
+      },
+      {
+        "frage": "In welchem Land sagt man „Kiitos“, wenn man sich bedankt?",
+        "optionen": ["Estland", "Finnland", "Ungarn", "Lettland"],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie bedankt man sich auf Kroatisch?",
+        "optionen": ["Děkuji", "Tak", "Hvala", "Merci"],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-913010",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:reisen"],
+    "version": 1,
+    "quelle": "Thomas Cook Archiv / Heiligendamm / St. Moritz Tourismus",
+    "thema": "Tourismusgeschichte",
+    "fragen": [
+      {
+        "frage": "Wer organisierte 1841 in England die erste Pauschalreise, eine Bahnfahrt für Abstinenzler?",
+        "optionen": ["Karl Baedeker", "Josef Neckermann", "Henry Wells", "Thomas Cook"],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher Ort an der Ostsee wurde 1793 als erstes Seebad Deutschlands gegründet?",
+        "optionen": ["Heiligendamm", "Travemünde", "Binz", "Warnemünde"],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher Schweizer Ort gilt als Wiege des Wintertourismus, weil ein Hotelier dort 1864 erstmals Sommergäste zum Überwintern einlud?",
+        "optionen": ["Davos", "St. Moritz", "Zermatt", "Gstaad"],
+        "richtig": 1
       }
     ]
   }

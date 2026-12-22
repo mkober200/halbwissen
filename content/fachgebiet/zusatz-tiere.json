@@ -4,7 +4,7 @@
     "spiel": "fachgebiet",
     "kategorie": "Natur & Tiere",
     "schwierigkeit": 1,
-    "altersstufe": "standard",
+    "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:tiere"],
     "version": 1,
@@ -160,6 +160,306 @@
           "Sie geben elektrische Schläge ab",
           "Sie blasen sich zu einer Kugel auf"
         ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-917001",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "quelle": "Deutscher Jagdverband",
+    "thema": "Tierkinder",
+    "fragen": [
+      {
+        "frage": "Wie heißt ein junges Wildschwein?",
+        "optionen": ["Frischling", "Kitz", "Jährling", "Welpe"],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie nennt man das Junge eines Rehs?",
+        "optionen": ["Fohlen", "Kitz", "Ferkel", "Lamm"],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißt das Junge eines Rothirschs?",
+        "optionen": ["Fohlen", "Frischling", "Kalb", "Zicklein"],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-917002",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "quelle": "NABU",
+    "thema": "Vögel im Garten",
+    "fragen": [
+      {
+        "frage": "Welcher Gartenvogel hat eine orangerote Kehle und Brust?",
+        "optionen": ["Buchfink", "Kohlmeise", "Zaunkönig", "Rotkehlchen"],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher Vogel ist als Männchen ganz schwarz und hat einen gelben Schnabel?",
+        "optionen": ["Amsel", "Star", "Dohle", "Rabenkrähe"],
+        "richtig": 0
+      },
+      {
+        "frage": "Welche Meise hat eine blaue Kappe und einen gelben Bauch?",
+        "optionen": ["Kohlmeise", "Blaumeise", "Sumpfmeise", "Haubenmeise"],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-917003",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "quelle": "Duden, Redewendungen",
+    "thema": "Tiere in Redewendungen",
+    "fragen": [
+      {
+        "frage": "Wer mit jemandem noch etwas zu klären hat, hat mit ihm noch ein … zu rupfen?",
+        "optionen": ["Gänschen", "Täubchen", "Hühnchen", "Entchen"],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie nennt man scherzhaft etwas, das alles auf einmal können soll?",
+        "optionen": [
+          "Eierlegende Milchziege",
+          "Wollgebende Federkuh",
+          "Milchgebende Wollhenne",
+          "Eierlegende Wollmilchsau"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wer einen dummen Fehler macht, hat einen … geschossen?",
+        "optionen": ["Bock", "Hasen", "Vogel", "Fuchs"],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-917004",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "quelle": "NABU",
+    "thema": "Frühblüher",
+    "fragen": [
+      {
+        "frage": "Welche weiße Blume blüht oft schon im Februar, manchmal mitten im Schnee?",
+        "optionen": ["Margerite", "Schneeglöckchen", "Gänseblümchen", "Maiglöckchen"],
+        "richtig": 1
+      },
+      {
+        "frage": "Welches Kraut riecht nach Knoblauch und wächst im Frühling in feuchten Laubwäldern?",
+        "optionen": ["Schnittlauch", "Petersilie", "Bärlauch", "Liebstöckel"],
+        "richtig": 2
+      },
+      {
+        "frage": "Mit welcher giftigen Pflanze wird Bärlauch beim Sammeln am häufigsten verwechselt?",
+        "optionen": ["Löwenzahn", "Brennnessel", "Sauerampfer", "Maiglöckchen"],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-917005",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "quelle": "Duden",
+    "thema": "Männchen und Weibchen",
+    "fragen": [
+      {
+        "frage": "Wie heißt die männliche Ente?",
+        "optionen": ["Erpel", "Ganter", "Kater", "Hahn"],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie heißt das Weibchen des Rehs?",
+        "optionen": ["Bache", "Ricke", "Fähe", "Zibbe"],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißt das Männchen der Gans?",
+        "optionen": ["Erpel", "Rammler", "Ganter", "Keiler"],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-917006",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "quelle": "Johann Wolfgang von Goethe, Reineke Fuchs",
+    "thema": "Tiere in Fabeln",
+    "fragen": [
+      {
+        "frage": "Wie heißt der schlaue Fuchs in der alten Tierdichtung, die Goethe neu erzählt hat?",
+        "optionen": ["Isegrim", "Braun", "Lampe", "Reineke"],
+        "richtig": 3
+      },
+      {
+        "frage": "Welchen Namen trägt der Wolf in Fabeln?",
+        "optionen": ["Isegrim", "Adebar", "Hinze", "Grimbart"],
+        "richtig": 0
+      },
+      {
+        "frage": "Welches Tier heißt in Fabeln „Meister Lampe“?",
+        "optionen": ["Der Dachs", "Der Hase", "Der Kater", "Der Rabe"],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-917007",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "quelle": "Deutsche Wildtier Stiftung",
+    "thema": "Hirsche und Geweihe",
+    "fragen": [
+      {
+        "frage": "Welche ist die größte Hirschart der Welt?",
+        "optionen": ["Rothirsch", "Wapiti", "Elch", "Rentier"],
+        "richtig": 2
+      },
+      {
+        "frage": "Bei welcher Hirschart tragen auch die Weibchen ein Geweih?",
+        "optionen": ["Damhirsch", "Sikahirsch", "Reh", "Rentier"],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie nennt man den lauten Ruf des Rothirschs in der Brunftzeit?",
+        "optionen": ["Röhren", "Blöken", "Schrecken", "Fiepen"],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-917008",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "quelle": "Deutsches Meeresmuseum",
+    "thema": "Robben und Seekühe",
+    "fragen": [
+      {
+        "frage": "Welches ist das größte frei lebende Raubtier Deutschlands?",
+        "optionen": ["Wolf", "Kegelrobbe", "Luchs", "Seehund"],
+        "richtig": 1
+      },
+      {
+        "frage": "Welche Seekuh lebt im Indischen Ozean und im westlichen Pazifik?",
+        "optionen": ["Karibik-Manati", "Stellersche Seekuh", "Dugong", "Amazonas-Manati"],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche Robbe der Antarktis jagt neben Fischen auch Pinguine?",
+        "optionen": ["Weddellrobbe", "Krabbenfresser", "Ross-Robbe", "Seeleopard"],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-917009",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "quelle": "Alfred-Wegener-Institut",
+    "thema": "Gletscher und Eis",
+    "fragen": [
+      {
+        "frage": "Wie heißt der Gesteinsschutt, den ein Gletscher vor sich herschiebt und an seinen Rändern ablagert?",
+        "optionen": ["Moräne", "Geröllhalde", "Kar", "Toteis"],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher ist der längste Gletscher der Alpen?",
+        "optionen": ["Pasterze", "Großer Aletschgletscher", "Mer de Glace", "Rhonegletscher"],
+        "richtig": 1
+      },
+      {
+        "frage": "Welcher Teil eines Eisbergs ragt ungefähr aus dem Wasser?",
+        "optionen": [
+          "Etwa die Hälfte",
+          "Etwa ein Drittel",
+          "Etwa ein Zehntel",
+          "Etwa ein Hundertstel"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-917010",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": ["paket:tiere"],
+    "version": 1,
+    "quelle": "Duden, Herkunftswörterbuch",
+    "thema": "Tiernamen aus Latein und Griechisch",
+    "fragen": [
+      {
+        "frage": "Was bedeutet das griechische Wort „Rhinozeros“ wörtlich?",
+        "optionen": ["Dickhaut", "Panzertier", "Grasfresser", "Nasenhorn"],
+        "richtig": 3
+      },
+      {
+        "frage": "Was bedeutet der Gattungsname „Tyrannosaurus“?",
+        "optionen": ["Tyrannenechse", "Schreckenszahn", "Königsdrache", "Riesenräuber"],
+        "richtig": 0
+      },
+      {
+        "frage": "Welches Tier heißt wissenschaftlich „Ursus arctos“?",
+        "optionen": ["Eisbär", "Braunbär", "Wolf", "Luchs"],
         "richtig": 1
       }
     ]
