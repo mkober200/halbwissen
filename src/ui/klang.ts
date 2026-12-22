@@ -1,7 +1,8 @@
 /**
- * Kurze Klänge (SPEC 15.1 „Sound“). Die Dateien erzeugt `npm run klaenge` rechnerisch. Einzige
- * Ausnahme ist `fanfare.mp3` (Siegerehrung), eine Aufnahme mit Lizenz CC0, die der Nutzer
- * ausgesucht hat (DECISIONS.md „Fanfare bei der Siegerehrung“). Mit „Sound“ aus in den Einstellungen bleibt alles still. Klänge und
+ * Kurze Klänge (SPEC 15.1 „Sound“). Die Dateien erzeugt `npm run klaenge` rechnerisch. Ausnahmen
+ * sind `fanfare.mp3` (Siegerehrung), eine Aufnahme mit Lizenz CC0, die der Nutzer ausgesucht hat
+ * (DECISIONS.md „Fanfare bei der Siegerehrung“), und `hammer1–3.wav`, eine eigene Aufnahme des Nutzers
+ * (docs/recht/pruefung.md). Mit „Sound“ aus in den Einstellungen bleibt alles still. Klänge und
  * Musik spielen auch, wenn das iPhone auf lautlos steht (DECISIONS.md „Ton auch bei
  * Stumm-Schalter“); andere Musik (z. B. Spotify) läuft weiter.
  */

@@ -6,7 +6,7 @@
  * assets/klaenge/trommel.wav – Trommelwirbel (3,6 s), gleich laut, mit kurzem Schlussschlag
  * assets/klaenge/tick.wav   – leises Klicken für jeden Schritt am Einsatz-Regler
  * assets/klaenge/musik.wav   – Hintergrundmusik „Casino-Lounge“, nahtlos wiederholbar (gut 85 s)
- * (assets/klaenge/fanfare.mp3 ist eine Aufnahme und wird hier nicht erzeugt.)
+ * (assets/klaenge/fanfare.mp3 und hammer1–3.wav sind Aufnahmen und werden hier nicht erzeugt.)
  * Aufruf: npm run klaenge
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -19,7 +19,6 @@ import {
   beckenSchlag,
   dumpf,
   holz,
-  holzSchlag,
   klack,
   marimba,
   RATE,
@@ -216,27 +215,6 @@ const trommel = new Float32Array(Math.floor((TROMMELWIRBEL_S + 1) * RATE));
   aufLautheit(trommel, -19, Math.floor(0.5 * RATE), Math.floor(wirbelS * RATE));
 }
 writeFileSync(join(ordner, 'trommel.wav'), alsWav(trommel, RATE, null));
-
-/**
- * Auktionshammer für die Wundertüte (Nutzer 22.12.: kräftiger auf Holz; Probe „neu A kräftig“):
- * hammer1/hammer2 bei „Zum Ersten/Zweiten“, hammer3 bei „Zum Dritten“ am härtesten mit
- * Nachprellen. Gemeinsamer Faktor, damit der dritte lauter bleibt.
- */
-{
-  const h1 = new Float32Array(Math.floor(0.5 * RATE));
-  const h2 = new Float32Array(Math.floor(0.5 * RATE));
-  const h3 = new Float32Array(Math.floor(0.7 * RATE));
-  holzSchlag(h1, 0, 0.8, 1);
-  holzSchlag(h2, 0, 0.85, 2);
-  holzSchlag(h3, 0, 1.2, 3, 0.9);
-  holzSchlag(h3, 0.11, 0.25, 4, 0.9);
-  let spitze = 0;
-  for (const p of [h1, h2, h3]) for (const x of p) spitze = Math.max(spitze, Math.abs(x));
-  [h1, h2, h3].forEach((p, k) => {
-    for (let i = 0; i < p.length; i += 1) p[i] = (p[i]! / spitze) * 0.9;
-    writeFileSync(join(ordner, `hammer${k + 1}.wav`), alsWav(p, RATE, null));
-  });
-}
 
 /**
  * Letzte 5 Sekunden des Timers (Wahl des Nutzers 22.12., Probe „Holz steigend“): je Sekunde ein
