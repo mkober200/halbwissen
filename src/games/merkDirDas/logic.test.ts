@@ -132,6 +132,8 @@ describe('Merk dir das (SPEC 6.21, DECISIONS.md)', () => {
       for (const l of listen) expect(l).toHaveLength(3);
       for (let i = 0; i < 3; i += 1) {
         expect(new Set(listen.map((l) => l[i]!.variante)).size).toBe(1);
+        // Seit 22.12.2026 nur noch „Fehlt“ (mit neuen Symbolen war es zu schwer).
+        expect(listen[0]![i]!.variante).toBe('fehlt');
         expect(new Set(listen.map((l) => l[i]!.vorher.join())).size).toBe(3);
       }
     }

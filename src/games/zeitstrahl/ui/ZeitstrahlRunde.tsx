@@ -81,12 +81,14 @@ export function ZeitstrahlRunde(props: Props) {
   if (z.schritt === 'legen' && am) {
     const schluessel = `${am}-${z.zug}`;
     return (
-      // Vor jedem Zug wird das Handy weitergegeben; der Timer beginnt mit jedem Zug neu.
+      // Jeder macht seine Züge am Stück: Weitergegeben wird nur, wenn der Nächste dran ist; der
+      // Timer beginnt mit jedem Zug neu.
       <Reihum
-        key={`zs-${schluessel}`}
+        key={`zs-${am}`}
         spieler={spielerMitId(spieler, am)}
         geheim
         timerMs={schritt.timerMs}
+        timerSchluessel={schluessel}
         pausiert={pausiert || rueckmeldung.aktiv}
         onZeitAbgelaufen={() =>
           rueckmeldung.tippe(schluessel, ZEIT_UM, () =>
@@ -95,6 +97,7 @@ export function ZeitstrahlRunde(props: Props) {
         }
       >
         <Zug
+          key={schluessel}
           {...props}
           wer={am}
           gewaehlt={rueckmeldung.fuer(schluessel)}

@@ -16,14 +16,12 @@ import {
   WeiterKnopf,
   Zeilen,
 } from '@/partie/ui/gemeinsam';
-import { RueckmeldungZeile, useRueckmeldung } from '@/partie/ui/Rueckmeldung';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { WettEinsatz } from '@/partie/ui/WettEinsatz';
 import { Auswahl } from '@/ui/Auswahl';
 import { Avatar } from '@/ui/Avatar';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
-import { useTheme } from '@/ui/theme';
 import { abstand } from '@/ui/tokens';
 import { kennstDuMich, type KennstDuMichAktion, type KennstDuMichZustand } from '../logic';
 
@@ -38,8 +36,6 @@ export function KennstDuMichRunde(props: Props) {
   const { t } = useTranslation();
   const runde = z.runden[z.index];
   const am = kennstDuMich.schritt(z).offen[0];
-  // Nach dem Tipp kurz die richtige Antwort grün, dann wird abgegeben (DECISIONS.md).
-  const rueckmeldung = useRueckmeldung();
   if (!runde) return null;
   const oben = t('kennstDuMich.rundeVon', { nummer: z.index + 1, anzahl: z.runden.length });
 
@@ -64,18 +60,15 @@ export function KennstDuMichRunde(props: Props) {
         spieler={spielerMitId(spieler, am)}
         geheim
         timerMs={TIMER_MS.wetten}
-        pausiert={pausiert || rueckmeldung.aktiv}
+        pausiert={pausiert}
         onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}
       >
+        {/* Kein Zwischenstand nach dem Tipp: Ob er stimmt, zeigt erst die Auflösung (Wunsch des
+            Nutzers 22.12.2026). */}
         <Tippen
           {...props}
           wer={am}
-          gewaehlt={rueckmeldung.fuer(`${z.index}-${am}`)}
-          onTipp={(wahl, einsatz) =>
-            rueckmeldung.tippe(`${z.index}-${am}`, wahl, () =>
-              senden({ typ: 'tipp', spieler: am, wahl, einsatz }),
-            )
-          }
+          onTipp={(wahl, einsatz) => senden({ typ: 'tipp', spieler: am, wahl, einsatz })}
         />
       </Reihum>
     );
@@ -121,16 +114,12 @@ function Tippen({
   zustand: z,
   spieler,
   wer,
-  gewaehlt: getippt,
   onTipp,
 }: Props & {
   wer: SpielerId;
-  /** Abgegebener Tipp, solange die Rückmeldung steht. */
-  gewaehlt: number | null;
   onTipp: (wahl: number, einsatz: number) => void;
 }) {
   const { t } = useTranslation();
-  const { farben } = useTheme();
   const [wahl, setWahl] = useState<number | null>(null);
   const [einsatz, setEinsatz] = useState(0);
   const runde = z.runden[z.index];
@@ -139,29 +128,6 @@ function Tippen({
   const chips = spielerMitId(spieler, wer).chips;
   const frageText = t('kennstDuMich.wasHat', { name: person.name });
   const gewaehlt = wahl === null ? '' : runde.frage.optionen[wahl];
-  if (getippt !== null && z.antwort !== null) {
-    // Rückmeldung: Was die Person wirklich gewählt hat, grün; ein falscher Tipp rot.
-    const richtig = getippt === z.antwort;
-    return (
-      <View style={styles.block} testID="kdm-rueckmeldung">
-        <Schrift gedaempft numberOfLines={3}>
-          {runde.frage.frage}
-        </Schrift>
-        <RueckmeldungZeile richtig={richtig} />
-        <Schrift art="ueberschrift" farbe={farben.richtig}>
-          {t('rueckmeldung.gewaehlt', {
-            name: person.name,
-            antwort: runde.frage.optionen[z.antwort] ?? '',
-          })}
-        </Schrift>
-        {richtig ? null : (
-          <Schrift farbe={farben.falsch}>
-            {`${t('rueckmeldung.deinTipp')}: ${runde.frage.optionen[getippt] ?? ''}`}
-          </Schrift>
-        )}
-      </View>
-    );
-  }
   return (
     <View style={styles.block}>
       <FrageKopf frage={runde.frage.frage} kompakt />

@@ -151,7 +151,11 @@ export const wundertuete: Minispiel<WundertueteZustand, WundertueteAktion> = {
         const grund = gebotSperre(z, aktion.spieler, kontext.chips[aktion.spieler] ?? 0);
         if (grund) return fehler(grund);
         const gebot: Gebot = { spieler: aktion.spieler, betrag: naechstesGebot(z) };
-        return erfolg({ zustand: { ...z, gebote: [...z.gebote, gebot] } });
+        const neu = { ...z, gebote: [...z.gebote, gebot] };
+        // Das Höchstgebot kann niemand überbieten: sofort Zuschlag, ohne „Zum Ersten …“
+        // (Wunsch des Nutzers 22.12.2026).
+        if (gebot.betrag >= WUNDERTUETE.gebotMax) return erfolg(aufloesen(neu));
+        return erfolg({ zustand: neu });
       }
       case 'rueckgaengig': {
         if (z.schritt !== 'versteigerung') return fehler('falscher-schritt');

@@ -250,8 +250,8 @@ describe('Schätz & Wette (SPEC 6.1 mit Siegerwette)', () => {
     expect(kannHierKlauen(z, 's2')).toBe(false);
     z = spiele(
       [
+        // Mit dem Klauen ist sein Zug fertig, er tippt nichts ein (Wunsch des Nutzers 22.12.2026).
         { typ: 'hierKlauen', spieler: 's1' } as SchaetzWetteAktion,
-        schaetze('s1', 1),
         ...zug('s2', 50),
         ...zug('s3', 0),
       ],
@@ -272,9 +272,29 @@ describe('Schätz & Wette (SPEC 6.1 mit Siegerwette)', () => {
       [...zug('s1', 5), ...zug('s2', 50), ...zug('s3', 0), { typ: 'weiter' }],
       ohne,
     ).zustand;
-    expect(kannHierKlauen(spiele([wette('s1', null, 0)], ohne).zustand, 's1')).toBe(false);
-    ohne = spiele([...zug('s1', 5), ...zug('s2', 10), ...zug('s3', 0)], ohne).zustand;
+    // Bei der letzten Frage ist er nach der Wette fertig, ohne Schätzung.
+    const nachWette = spiele([wette('s1', null, 0)], ohne).zustand;
+    expect(kannHierKlauen(nachWette, 's1')).toBe(false);
+    expect(schaetzWette.schritt(nachWette).offen).toEqual(['s2', 's3']);
+    expect(eigenes(nachWette, 's1').teil).toBeNull();
+    ohne = spiele([...zug('s2', 10), ...zug('s3', 0)], nachWette).zustand;
     expect(ohne.ergebnisse.map((e) => e.geklaut ?? null)).toEqual([null, null, { s1: 's2' }]);
+    expect(ohne.ergebnisse[2]?.schaetzungen['s1']).toBe(10);
+  });
+
+  it('Antwort klauen: läuft beim Dieb die Wett-Zeit ab, ist sein Zug trotzdem fertig; ohne Schätzung des Gegners hat er keine', () => {
+    const mitDieb = () =>
+      schaetzWette.start(
+        { spieler, modus: 'einHandy', klauen: { s1: 's2' } },
+        [frage('f1', 100)],
+        new Zufall(1),
+      );
+    const z = spiele([zeitUm('s1')], mitDieb()).zustand;
+    expect(schaetzWette.schritt(z).offen).toEqual(['s2', 's3']);
+    const fertig = spiele([wette('s2', null, 0), zeitUm('s2'), ...zug('s3', 7)], z).zustand;
+    expect(fertig.schritt).toBe('aufloesung');
+    expect(fertig.ergebnisse[0]?.schaetzungen['s1']).toBeNull();
+    expect(fertig.ergebnisse[0]?.geklaut).toBeUndefined();
   });
 
   it('hält Schätzungen und Wetten geheim bis zur Auflösung', () => {

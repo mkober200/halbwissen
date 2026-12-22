@@ -20,7 +20,7 @@ import {
   WeiterKnopf,
   Zeilen,
 } from '@/partie/ui/gemeinsam';
-import { AntwortOption, RueckmeldungZeile, useRueckmeldung } from '@/partie/ui/Rueckmeldung';
+import { AntwortOption } from '@/partie/ui/Rueckmeldung';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import {
   finale,
@@ -40,8 +40,6 @@ export function FinaleRunde(props: Props) {
   const { zustand: z, spieler, pausiert, senden } = props;
   const { t } = useTranslation();
   const am = finale.schritt(z).offen[0];
-  // Nach dem Tipp kurz die richtige Antwort grün, dann wird abgegeben (DECISIONS.md).
-  const rueckmeldung = useRueckmeldung();
 
   if (z.schritt === 'thema') {
     return (
@@ -62,20 +60,19 @@ export function FinaleRunde(props: Props) {
         geheim
         timerMs={teil === 'einsatz' ? TIMER_MS.finaleEinsatz : TIMER_MS.finaleAntwort}
         timerSchluessel={teil ?? undefined}
-        pausiert={pausiert || rueckmeldung.aktiv}
+        pausiert={pausiert}
         onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}
       >
         {teil === 'einsatz' ? (
           <Einsatz key="einsatz" {...props} wer={am} />
         ) : (
+          // Ob die Antwort stimmt, zeigt erst das Aufdecken: Das macht es spannender (Wunsch des
+          // Nutzers 22.12.2026). Der Tipp gibt sofort ab.
           <Antwort
             key="antwort"
             {...props}
             wer={am}
-            gewaehlt={rueckmeldung.fuer(am)}
-            onTipp={(option) =>
-              rueckmeldung.tippe(am, option, () => senden({ typ: 'antwort', spieler: am, option }))
-            }
+            onTipp={(option) => senden({ typ: 'antwort', spieler: am, option })}
           />
         )}
       </Reihum>
@@ -129,13 +126,11 @@ function Einsatz({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId 
 function Antwort({
   zustand: z,
   pausiert,
-  gewaehlt,
   onTipp,
-}: Props & { wer: SpielerId; gewaehlt: number | null; onTipp: (option: number) => void }) {
+}: Props & { wer: SpielerId; onTipp: (option: number) => void }) {
   const { t } = useTranslation();
   const frage = z.frage;
   if (!frage) return null;
-  const getippt = gewaehlt !== null;
   return (
     <View style={styles.block}>
       <FrageKopf oben={frage.thema} frage={frage.frage} />
@@ -144,20 +139,16 @@ function Antwort({
           key={i}
           buchstabe={BUCHSTABEN[i] ?? ''}
           text={option}
-          richtig={getippt && i === frage.richtig}
-          falsch={getippt && i === gewaehlt && i !== frage.richtig}
-          disabled={pausiert || getippt}
+          richtig={false}
+          falsch={false}
+          disabled={pausiert}
           onPress={() => onTipp(i)}
           testID={`option-${i}`}
         />
       ))}
-      {getippt ? (
-        <RueckmeldungZeile richtig={gewaehlt === frage.richtig} />
-      ) : (
-        <Schrift art="klein" gedaempft>
-          {t('finale.antwortHinweis')}
-        </Schrift>
-      )}
+      <Schrift art="klein" gedaempft>
+        {t('finale.antwortHinweis')}
+      </Schrift>
     </View>
   );
 }

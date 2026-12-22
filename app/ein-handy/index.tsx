@@ -7,7 +7,7 @@ import type { Altersstufe } from '@/content/ziehen';
 import { setzeEinstellung, useEinstellung } from '@/einstellungen/store';
 import type { Laenge } from '@/engine/typen';
 import { prognoseMinuten } from '@/engine/dauer';
-import { RUNDEN, SPIELER_MAX, SPIELER_MIN } from '@/engine/scoring';
+import { SPIELER_MAX, SPIELER_MIN } from '@/engine/scoring';
 import { TEMPI } from '@/engine/timer';
 import { SPIEL_IDS } from '@/games';
 import {
@@ -19,9 +19,10 @@ import {
 } from '@/partie/auswahl';
 import { richtePartieDiensteEin } from '@/partie/dienste';
 import { ICH, letzteRunde, type Mitspieler } from '@/partie/mitspieler';
-import { aktiveSpiele, moeglicheSpiele } from '@/partie/hausregeln';
+import { aktiveSpiele, moeglicheSpiele, passendeLaenge } from '@/partie/hausregeln';
 import { starteEinHandyPartie } from '@/partie/store';
 import { HausregelnZeile } from '@/partie/ui/HausregelnZeile';
+import { SpieleHinweis } from '@/partie/ui/SpieleHinweis';
 import { AltersWahl } from '@/partie/ui/AltersWahl';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { holeMitspieler, vergissMitspieler } from '@/partie/mitspielerLaden';
@@ -90,9 +91,16 @@ export default function EinHandy() {
   // Hausregeln (SPEC 15.2): nur Spiele, die nicht abgewählt sind.
   const aktiv = aktiveSpiele(SPIEL_IDS, abgewaehlt);
   const spielerzahl = Math.max(SPIELER_MIN, spieler.length);
-  // Mit wenigen möglichen Minispielen wird die Partie kürzer (SPEC 4.3 Punkt 6).
-  const spiele = Math.min(moeglicheSpiele(aktiv, spielerzahl), RUNDEN[laenge] - 1);
-  const kuerzer = spiele < RUNDEN[laenge] - 1;
+  const moeglich = moeglicheSpiele(aktiv, spielerzahl);
+  const alleAn = aktiv.length === SPIEL_IDS.length;
+  // Sind Spiele abgewählt, ist die Länge vorgewählt, bei der alle ausgewählten Spiele drankommen
+  // (Wunsch des Nutzers 22.12.2026). Ändert man danach die Länge selbst, bleibt sie so.
+  const auswahl = alleAn || moeglich === 0 ? null : moeglich;
+  const [letzteAuswahl, setLetzteAuswahl] = useState<number | null>(null);
+  if (auswahl !== letzteAuswahl) {
+    setLetzteAuswahl(auswahl);
+    if (auswahl !== null) setLaenge(passendeLaenge(auswahl));
+  }
 
   const starten = async () => {
     setStartet(true);
@@ -128,7 +136,7 @@ export default function EinHandy() {
           <Knopf
             titel={t('einHandy.starten')}
             symbol={symbol.spielen}
-            deaktiviert={!genug || startet || !vorbelegt}
+            deaktiviert={!genug || startet || !vorbelegt || moeglich === 0}
             onPress={() => void starten()}
             testID="ein-handy-starten"
           />
@@ -261,11 +269,13 @@ export default function EinHandy() {
           }))}
           testID="ein-handy-laenge"
         />
-        {kuerzer ? (
-          <Schrift gedaempft testID="ein-handy-kuerzer">
-            {t('einHandy.kuerzer', { anzahl: spiele })}
-          </Schrift>
-        ) : null}
+        <SpieleHinweis
+          aktiv={aktiv}
+          spielerzahl={spielerzahl}
+          laenge={laenge}
+          bereich="einHandy"
+          testID="ein-handy-kuerzer"
+        />
       </View>
 
       <HausregelnZeile alle={SPIEL_IDS} />

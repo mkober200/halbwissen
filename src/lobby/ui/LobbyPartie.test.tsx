@@ -257,11 +257,22 @@ describe('Schätz & Wette auf dem eigenen Handy', () => {
     expect(senden).toHaveBeenCalledWith({ typ: 'hierKlauen', spieler: sicht.ich });
     await waehlbar.unmount();
 
-    // Gewählt (oder letzte Frage): Der Knopf ist weg, es steht da, was gilt.
-    await zeige(mit({ opfer: opfer.id, kannHier: false, hier: true }), jest.fn());
+    // Letzte Frage ohne Wahl: Schon bei der Wette steht, dass er danach nichts eintippt.
+    const wette = await lage('wette');
+    const eigeneWette = wette.privat!.runde as SchaetzWetteEigenes;
+    await zeige(
+      {
+        ...wette,
+        privat: {
+          ...wette.privat!,
+          runde: { ...eigeneWette, klau: { opfer: opfer.id, kannHier: false, hier: true } },
+        },
+      },
+      jest.fn(),
+    );
     expect(screen.queryByTestId('hier-klauen')).toBeNull();
     expect(screen.getByTestId('klaut-hier')).toHaveTextContent(
-      `Bei dieser Frage zählt ${opfer.name}s Schätzung statt deiner.`,
+      `Bei dieser Frage zählt ${opfer.name}s Schätzung. Du setzt nur.`,
     );
   });
 

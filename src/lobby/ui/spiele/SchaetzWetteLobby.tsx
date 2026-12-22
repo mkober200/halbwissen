@@ -81,6 +81,11 @@ export function SchaetzWetteLobby({
     return (
       <MeinZug key={`wette-${ansicht.index}`} spieler={selbst} frist={frist}>
         <FrageKopf oben={oben} frage={frage.frage} kompakt unten={unten} />
+        {klau?.hier ? (
+          <Schrift art="klein" mittig testID="klaut-hier">
+            {t('schaetzWette.klautHierLobby', { name: klauName })}
+          </Schrift>
+        ) : null}
         <SiegerwetteEingabe
           spieler={ansicht.teilnehmer.map((id) => spielerMitId(spieler, id))}
           chips={selbst.chips}
@@ -108,10 +113,6 @@ export function SchaetzWetteLobby({
             onPress={() => senden({ typ: 'hierKlauen', spieler: ich })}
             testID="hier-klauen"
           />
-        ) : klau?.hier ? (
-          <Schrift art="klein" mittig testID="klaut-hier">
-            {t('schaetzWette.klautHier', { name: klauName })}
-          </Schrift>
         ) : null}
         <SchaetzEingabe
           einheit={frage.einheit}

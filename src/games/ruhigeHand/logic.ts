@@ -74,7 +74,7 @@ export const COUNTDOWN_MS = 3_000;
 
 /** Mittelpunkt des Ziels zur Zeit `ms`, als Anteil des Felds (0 bis 1). */
 export function zielBei(pfad: Pfad, ms: number): { x: number; y: number } {
-  const t = ms / 1000;
+  const t = (ms / 1000) * RUHIGE_HAND.zielTempo;
   const summe = (wellen: Welle[]) =>
     wellen.reduce((s, w) => s + w.weite * Math.sin(2 * Math.PI * w.f * t + w.phase), 0);
   return { x: 0.5 + summe(pfad.x), y: 0.5 + summe(pfad.y) };

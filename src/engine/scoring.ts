@@ -215,6 +215,8 @@ export const BUCHSTABENSALAT = {
 export const RUHIGE_HAND = {
   /** So lange ist jeder dran (ms). */
   dauerMs: 10_000,
+  /** So schnell wandert das Ziel (1 = ursprünglich; Lars 22.12.: 10 % langsamer). */
+  zielTempo: 0.9,
   /** Am längsten im Ziel. */
   besterBonus: 150,
 } as const;
@@ -414,8 +416,8 @@ export const ICH_TRAU = {
   /** Zeit pro Gebot und für die Wette. */
   bietenMs: 30_000,
   wetteMs: 30_000,
-  /** Zeit zum Liefern (Lars 21.12.: erst 60, dann 90 Sekunden). */
-  liefernMs: 90_000,
+  /** Zeit zum Liefern (Lars 21.12.: erst 60, dann 90 Sekunden; 22.12. wieder 60). */
+  liefernMs: 60_000,
   /** „Zählt das?“ pro Antwort. */
   pruefenMs: 20_000,
   maxZeichen: 40,

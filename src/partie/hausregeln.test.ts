@@ -1,7 +1,14 @@
 import { leseEinstellungen } from '../einstellungen/schema';
 import type { SpielId } from '../engine/typen';
 import { SPIEL_IDS } from '../games';
-import { aktiveSpiele, moeglicheSpiele, schalteSpiel, schalteSpiele } from './hausregeln';
+import {
+  aktiveSpiele,
+  moeglicheSpiele,
+  passendeLaenge,
+  schalteSpiel,
+  schalteSpiele,
+  zuWenigSpieler,
+} from './hausregeln';
 
 const DREI: SpielId[] = ['schaetzWette', 'werVonUns', 'innereUhr'];
 
@@ -53,5 +60,21 @@ describe('Hausregeln (SPEC 15.2)', () => {
     // „Wer von uns …?“ gibt es erst ab 4 Spielern (DECISIONS.md).
     expect(moeglicheSpiele(DREI, 3)).toBe(2);
     expect(moeglicheSpiele(DREI, 4)).toBe(3);
+  });
+
+  it('wählen die kürzeste Länge, bei der alle ausgewählten Spiele drankommen', () => {
+    // Kurz 5, Normal 9, Lang 14 Spiele (jeweils plus Finale), Rundenzahlen bleiben.
+    expect(passendeLaenge(1)).toBe('kurz');
+    expect(passendeLaenge(5)).toBe('kurz');
+    expect(passendeLaenge(6)).toBe('normal');
+    expect(passendeLaenge(9)).toBe('normal');
+    expect(passendeLaenge(10)).toBe('lang');
+    expect(passendeLaenge(12)).toBe('lang');
+    expect(passendeLaenge(26)).toBe('lang');
+  });
+
+  it('nennen die ausgewählten Spiele, die für zu wenige Spieler nicht gehen', () => {
+    expect(zuWenigSpieler(DREI, 3)).toEqual(['werVonUns']);
+    expect(zuWenigSpieler(DREI, 4)).toEqual([]);
   });
 });

@@ -97,6 +97,11 @@ function Setzen({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId }
         frage={z.thema?.thema ?? ''}
         testID="fachgebiet-thema"
       />
+      {z.klauen?.[wer] ? (
+        <Schrift art="klein" mittig testID="klaut-alles">
+          {t('fachgebiet.klautAlles', { name: nameVon(z.klauen[wer] ?? null) })}
+        </Schrift>
+      ) : null}
       <SiegerwetteEingabe
         spieler={teilnehmer}
         chips={spielerMitId(spieler, wer).chips}

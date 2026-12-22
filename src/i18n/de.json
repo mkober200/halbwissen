@@ -212,7 +212,7 @@
       "name": "Glaubst du mir?",
       "prinzip": "Einer kennt die Wahrheit. Sagt er sie auch?",
       "schritt1": "Der Sprecher sieht geheim, ob eine Behauptung stimmt.",
-      "schritt2": "Er liest einen fertigen Satz vor, der mit „stimmt“ oder „Unsinn“ endet, ehrlich oder gelogen.",
+      "schritt2": "Er liest einen Satz vor, der mit „Es stimmt“ oder „Es stimmt nicht“ beginnt, ehrlich oder gelogen.",
       "schritt3": "Alle anderen wetten: Glaubst du ihm?",
       "chips": "Wetten: richtig doppelt, falsch weg. Sprecher +100 pro Reingelegtem, höchstens 500."
     },
@@ -306,7 +306,7 @@
       "prinzip": "Leg Ereignisse an die richtige Stelle in der Zeit.",
       "schritt1": "Chips auf den setzen, der am Ende die meisten Ereignisse liegen hat.",
       "schritt2": "Du bekommst ein Ereignis ohne Jahr und tippst die Lücke, wo es hingehört.",
-      "schritt3": "Richtig bleibt liegen, falsch fliegt raus. Hat jemand 6, ist nach dieser Runde Schluss, sonst nach 5 Zügen pro Spieler (ab 7 Spielern 3).",
+      "schritt3": "Richtig bleibt liegen, falsch fliegt raus. Jeder macht seine 5 Züge am Stück (ab 7 Spielern 3), dann ist der Nächste dran.",
       "chips": "Die meisten richtig gelegten Ereignisse +300. Wetten: richtig doppelt, falsch weg.",
       "lobby": {
         "schritt2": "Alle bekommen dasselbe Ereignis ohne Jahr und tippen auf dem eigenen Handy die Lücke, wo es hingehört.",
@@ -318,7 +318,7 @@
       "prinzip": "Merk dir die Dinge und finde, was sich geändert hat.",
       "schritt1": "Chips auf den setzen, der am schnellsten ist.",
       "schritt2": "Symbole ansehen (erst 16, dann 20, dann 24), dann ändert sich das Bild.",
-      "schritt3": "Unten aus 4 tippen, was fehlt oder neu ist. 3-mal (am einen Handy ab 6 Spielern 2-mal), die Zeiten zählen zusammen.",
+      "schritt3": "Unten aus 4 tippen, was fehlt. 3-mal (am einen Handy ab 6 Spielern 2-mal), die Zeiten zählen zusammen.",
       "chips": "Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg."
     },
     "finale": {
@@ -425,7 +425,7 @@
     "ichTrauMirDasZu": {
       "name": "Ich trau mir das zu",
       "prinzip": "Biete, wie viele du schaffst, und dann liefere.",
-      "schritt1": "Ein Thema erscheint, zum Beispiel Automarken. Reihum bietet jeder, wie viele Antworten er in 90 Sekunden eintippt. Der Erste muss bieten, danach darf man aussteigen.",
+      "schritt1": "Ein Thema erscheint, zum Beispiel Automarken. Reihum bietet jeder, wie viele Antworten er in 60 Sekunden eintippt. Der Erste muss bieten, danach darf man aussteigen.",
       "schritt2": "Die anderen wetten, ob der Höchstbietende es schafft.",
       "schritt3": "Er tippt los. Kennt die App eine Antwort nicht, entscheidet ihr: Zählt das?",
       "chips": "Geschafft: +20 pro gebotener Antwort, höchstens +200. Verfehlt: −10 pro gebotener Antwort. Wetten: doppelt oder nichts.",
@@ -524,7 +524,10 @@
     "zuschauerAnzahl_other": "{{count}} Zuschauer",
     "einladen": "Einladen",
     "einladung": "Spiel mit bei HALBWISSEN! Code: {{code}}\n{{link}}",
-    "kuerzer": "Es stehen nur {{anzahl}} Minispiele zur Wahl (Hausregeln und Spielerzahl). Darum ist diese Partie kürzer: {{anzahl}} Spiele und das Finale.",
+    "kuerzer": "Mit euren Hausregeln spielt ihr {{anzahl}} Spiele und das Finale.",
+    "kuerzerEins": "Mit euren Hausregeln spielt ihr 1 Spiel und das Finale.",
+    "zuWenige": "{{namen}} erst ab {{anzahl}} Spielern.",
+    "keinSpiel": "Keins eurer ausgewählten Spiele geht mit {{spieler}} Spielern ({{namen}} erst ab {{anzahl}}). Wählt in den Hausregeln weitere Spiele aus oder holt mehr Leute dazu.",
     "einstellungen": "Einstellungen",
     "einstellungenText": "{{stufe}} · {{laenge}}",
     "tippFernseher": "Tipp: Spiegle dein Handy auf den Fernseher, dann sehen alle das Spielfeld.",
@@ -633,7 +636,7 @@
     },
     "sonderregeln": {
       "titel": "Besondere Regeln",
-      "p1": "Schätz & Wette: 3 Fragen, bei jeder setzt du neu. Mit dem Joker „Antwort klauen“ suchst du dir eine der 3 Fragen aus; ohne Wahl gilt die letzte.",
+      "p1": "Schätz & Wette: 3 Fragen, bei jeder setzt du neu. Mit dem Joker „Antwort klauen“ suchst du dir eine der 3 Fragen aus; ohne Wahl gilt die letzte. Bei dieser Frage setzt du nur und tippst nichts ein. In Fachgebiet tippst du mit diesem Joker gar keine Antworten ein.",
       "p2": "Summen: Der Summer sieht 2 bekannte Songs und darf bis zu 5-mal neue holen. Ist der gerufene Titel nur fast richtig, zum Beispiel „Break Free“ statt „I Want to Break Free“, bekommen Rater und Summer je 50 statt 100 Chips.",
       "p3": "Top-10-Liste und Exot: Tippfehler erkennt die App selbst, zum Beispiel „Duseldorff“ für Düsseldorf. Liegt es weiter daneben, entscheidet ihr mit „Zählt das?“.",
       "p4": "Hier kann man Chips verlieren: Fünf Hinweise (falsch geraten −20), Ich trau mir das zu (Gebot verfehlt: −10 pro gebotener Antwort), Wundertüte (mehr geboten, als drin ist) und Der Topf (viel gegeben, die anderen wenig). Bei Halbe-halbe geht leer aus, wer teilt, während ein anderer nimmt; nehmen mehrere, bekommt keiner etwas."
@@ -659,7 +662,7 @@
       "titel": "Merk dir das und Buchstabensalat",
       "p1": "Erst wettet jeder geheim, wer am schnellsten ist. Dann spielt jeder 3 Aufgaben am Stück (am einen Handy ab 6 Spielern 2). Die Zeiten werden zusammengezählt.",
       "p2": "Chips gibt es nach Gesamtzeit, siehe „Chips nach Platz“. Wer eine Aufgabe nicht schafft, landet hinter allen, die alles geschafft haben, und bekommt keine Chips.",
-      "p3": "Merk dir das: 8 Sekunden Symbole ansehen (erst 16, dann 20, dann 24). Dann fehlt eines oder eines ist neu: Tipp es unten aus 4 Symbolen an, du hast 15 Sekunden. Ein falscher Tipp kostet 5 Strafsekunden, beim zweiten ist die Aufgabe verloren. Verloren oder zu spät zählt 15 Sekunden.",
+      "p3": "Merk dir das: 8 Sekunden Symbole ansehen (erst 16, dann 20, dann 24). Dann fehlt eines: Tipp es unten aus 4 Symbolen an, du hast 15 Sekunden. Ein falscher Tipp kostet 5 Strafsekunden, beim zweiten ist die Aufgabe verloren. Verloren oder zu spät zählt 15 Sekunden.",
       "p4": "Buchstabensalat: 3 Wörter mit 4, 5 und 6 Buchstaben. Tipp die Buchstaben in der richtigen Reihenfolge an. Pro Wort hast du 30 Sekunden und beliebig viele Versuche. Jedes echte Wort aus allen Buchstaben zählt. Nicht geschafft zählt 30 Sekunden."
     },
     "erklaerungen": {
@@ -721,7 +724,10 @@
     "kurz": "Kurz",
     "normal": "Normal",
     "lang": "Lang",
-    "kuerzer": "Es stehen nur {{anzahl}} Minispiele zur Wahl (Hausregeln und Spielerzahl). Darum ist diese Partie kürzer: {{anzahl}} Spiele und das Finale.",
+    "kuerzer": "Mit euren Hausregeln spielt ihr {{anzahl}} Spiele und das Finale.",
+    "kuerzerEins": "Mit euren Hausregeln spielt ihr 1 Spiel und das Finale.",
+    "zuWenige": "{{namen}} erst ab {{anzahl}} Spielern.",
+    "keinSpiel": "Keins eurer ausgewählten Spiele geht mit {{spieler}} Spielern ({{namen}} erst ab {{anzahl}}). Wählt in den Hausregeln weitere Spiele aus oder holt mehr Leute dazu.",
     "mindestens": "Ihr braucht mindestens {{anzahl}} Spieler.",
     "starten": "Spiel starten",
     "hinzufuegen": "Hinzufügen",
@@ -838,7 +844,8 @@
     "wetteFrage": "Wer ist am nächsten dran?",
     "alleSchaetzungen": "Alle Schätzungen, die beste zuerst:",
     "hierKlauen": "Bei dieser Frage {{name}}s Antwort klauen",
-    "klautHier": "Bei dieser Frage zählt {{name}}s Schätzung statt deiner."
+    "klautHierOhneEingabe": "Bei dieser Frage zählt {{name}}s Schätzung. Du setzt nur und gibst dann das Handy weiter.",
+    "klautHierLobby": "Bei dieser Frage zählt {{name}}s Schätzung. Du setzt nur."
   },
   "werVonUns": {
     "stimme": "Deine Stimme: Wer passt am besten?",
@@ -923,8 +930,8 @@
     "nurDu": "Nur du siehst die Lösung. Ob du ehrlich bist, entscheidest du.",
     "wasSagst": "Was sagst du dazu? Danach bekommst du den Satz zum Vorlesen.",
     "liesVor": "Lies diesen Satz laut und überzeugend vor, nur du siehst ihn:",
-    "satzGanzStimmt": "„Hört mal her: {{behauptung}} Und das stimmt wirklich!“",
-    "satzGanzUnsinn": "„Hört mal her: {{behauptung}} Aber das ist kompletter Unsinn!“",
+    "satzGanzStimmt": "„Es stimmt: {{behauptung}}“",
+    "satzGanzUnsinn": "„Es stimmt nicht: {{behauptung}}“",
     "vorgelesen": "Vorgelesen, jetzt stimmen die anderen ab",
     "sagStimmt": "Ich sage: Stimmt",
     "sagUnsinn": "Ich sage: Unsinn",
@@ -958,6 +965,7 @@
     "abgeben": "Abgeben"
   },
   "fachgebiet": {
+    "klautAlles": "Du klaust die Antworten von {{name}}. Du setzt nur und gibst dann das Handy weiter.",
     "dasThema": "Das Thema",
     "wetteFrage": "Wer weiß hier am meisten?",
     "setzenMit": "{{betrag}} Chips auf {{name}}, Fragen zeigen",
@@ -1076,6 +1084,7 @@
     "richtig": "Richtig!",
     "keinWort": "Kein Wort. Noch mal!",
     "zeitUm": "Zeit um! Das wäre die Lösung gewesen.",
+    "loesungWar": "Zeit um! Die Lösung: {{wort}}",
     "wegnehmen": "Noch mal antippen nimmt einen Buchstaben wieder weg.",
     "schnellste": "Am schnellsten: {{namen}}",
     "keiner": "Niemand hat alle Wörter geschafft.",
@@ -1239,7 +1248,7 @@
       },
       "antwortKlauen": {
         "name": "Antwort klauen",
-        "wirkung": "Nach der Eingabe übernimmst du die Antwort eines Gegners. Nur bei Schätz & Wette und Fachgebiet.",
+        "wirkung": "Du übernimmst die Antwort eines Gegners und musst dort selbst nichts eintippen. Nur bei Schätz & Wette und Fachgebiet.",
         "ansage": "{{name}} klaut die Antwort von {{ziel}}!",
         "ansageOhneZiel": "{{name}} klaut eine Antwort!"
       },
@@ -1406,6 +1415,7 @@
     "lobbyNaechstes": "Nächstes Bild"
   },
   "topZehn": {
+    "zurAufloesung": "Zur Auflösung",
     "stand": "Stand {{jahr}}",
     "eingabe": "Dein Eintrag",
     "nennen": "Abgeben",
@@ -1479,6 +1489,9 @@
     "gewaehltVon": "gewählt von {{namen}}",
     "keiner": "von niemandem gewählt",
     "gefunden": "hat die wahre gefunden",
+    "aufErfindung": "auf {{name}}s Erfindung reingefallen",
+    "aufKoeder": "auf den Köder reingefallen",
+    "niemandReingelegt": "hat niemanden reingelegt",
     "reingelegt_one": "hat {{count}} Spieler reingelegt",
     "reingelegt_other": "hat {{count}} Spieler reingelegt",
     "niemand": "Diesmal bekommt niemand Chips.",
@@ -1543,7 +1556,7 @@
   },
   "ichTrauMirDasZu": {
     "oben": "Thema {{nummer}} von {{anzahl}}",
-    "bietenHinweis": "Wie viele schaffst du in 90 Sekunden? Höchstens {{hoechstes}}.",
+    "bietenHinweis": "Wie viele schaffst du in 60 Sekunden? Höchstens {{hoechstes}}.",
     "dran": "{{name}} ist dran",
     "hoechstesGebot": "Höchstes Gebot: {{zahl}} von {{name}}",
     "nochKeinGebot": "Noch kein Gebot. Wer anfängt, muss bieten.",

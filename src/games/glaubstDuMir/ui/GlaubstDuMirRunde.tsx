@@ -38,7 +38,8 @@ export function GlaubstDuMirRunde(props: Props) {
   const { t } = useTranslation();
   const runde = z.runden[z.index];
   const am = glaubstDuMir.schritt(z).offen[0];
-  // Was der Sprecher gewählt hat, solange er vorliest (pro Sprecher); der Timer steht dabei.
+  // Was der Sprecher gewählt hat, solange er vorliest (pro Sprecher). Zum Vorlesen startet der
+  // Timer neu mit voller Zeit (Wunsch des Nutzers); läuft er ab, gilt die gewählte Aussage.
   const [vorlesen, setVorlesen] = useState<{ index: number; stimmt: boolean } | null>(null);
   if (!runde) return null;
   const sprecher = spielerMitId(spieler, runde.sprecher);
@@ -51,8 +52,14 @@ export function GlaubstDuMirRunde(props: Props) {
         spieler={sprecher}
         geheim
         timerMs={TIMER_MS.sprecher}
-        pausiert={pausiert || vorlesen?.index === z.index}
-        onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}
+        timerSchluessel={vorlesen?.index === z.index ? 'vorlesen' : 'sprechen'}
+        pausiert={pausiert}
+        onZeitAbgelaufen={() => {
+          if (vorlesen?.index === z.index) {
+            setVorlesen(null);
+            senden({ typ: 'aussage', spieler: am, stimmt: vorlesen.stimmt });
+          } else senden({ typ: 'zeitAbgelaufen', spieler: am });
+        }}
       >
         {vorlesen?.index === z.index ? (
           <Vorlesen

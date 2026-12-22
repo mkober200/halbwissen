@@ -41,7 +41,7 @@ import {
   radius,
   TIPPFLAECHE_MIN,
 } from '@/ui/tokens';
-import { useHaptik } from '@/ui/zugang';
+import { useHaptik, useSchriftFaktor } from '@/ui/zugang';
 import {
   aktuelleAufgabe,
   buchstabensalat,
@@ -59,9 +59,9 @@ type Props = RundenProps<BuchstabensalatZustand, BuchstabensalatAktion>;
 /** So lange bleibt ein falsches Wort stehen, dann sind die Steine wieder frei. */
 const FALSCH_MS = 900;
 /** Auflösung nach Zeitablauf: Abstand zwischen zwei fliegenden Buchstaben, Flugdauer, Pause danach. */
-const FLUG_ABSTAND_MS = 260;
-const FLUG_MS = 480;
-const LOESUNG_STEHT_MS = 1600;
+const FLUG_ABSTAND_MS = 420;
+const FLUG_MS = 700;
+const LOESUNG_STEHT_MS = 3000;
 
 type Flieger = {
   weg: {
@@ -166,6 +166,13 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
   });
   const aufgabe = aktuelleAufgabe(z, wer);
   const nummer = wortNummer(z, wer);
+  // Großbuchstaben mit Punkten (Ä, Ö, Ü) ragen über die enge Titelzeile hinaus und wurden oben
+  // abgeschnitten (Meldung des Nutzers): Buchstaben bekommen eine höhere Zeile.
+  const faktor = useSchriftFaktor();
+  const zeileFuer = (groesse: number) => ({
+    lineHeight: Math.round(groesse * faktor * 1.5),
+    includeFontPadding: false,
+  });
 
   // Stoppuhr ab dem Start; Pausen zählen nicht mit.
   const beginn = useRef(0);
@@ -377,7 +384,7 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
               },
             ]}
           >
-            <Schrift art="ueberschrift" mittig style={styles.buchstabe}>
+            <Schrift art="ueberschrift" mittig style={[styles.buchstabe, zeileFuer(22)]}>
               {aufloesen
                 ? i < angekommen
                   ? (aufgabe.wort[i] ?? '')
@@ -396,7 +403,9 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
         testID="bs-rueckmeldung"
       >
         {aufloesen
-          ? t('buchstabensalat.zeitUm')
+          ? angekommen >= aufgabe.wort.length
+            ? t('buchstabensalat.loesungWar', { wort: aufgabe.wort })
+            : t('buchstabensalat.zeitUm')
           : ergebnis === 'richtig'
             ? t('buchstabensalat.richtig')
             : ergebnis === 'falsch'
@@ -430,7 +439,7 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
               ]}
               testID={`bs-stein-${i}`}
             >
-              <Schrift art="titel" mittig style={styles.buchstabe}>
+              <Schrift art="titel" mittig style={[styles.buchstabe, zeileFuer(34)]}>
                 {b}
               </Schrift>
             </Taste>
@@ -477,7 +486,7 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
                   },
                 ]}
               >
-                <Schrift art="titel" mittig style={styles.buchstabe}>
+                <Schrift art="titel" mittig style={[styles.buchstabe, zeileFuer(34)]}>
                   {aufgabe.wort[k]}
                 </Schrift>
               </Animated.View>

@@ -1,8 +1,8 @@
 /**
  * Ich trau mir das zu (DECISIONS.md „Ich trau mir das zu: Ablauf und Sonderfälle“): Ein Thema
  * mit vielen Antworten erscheint („Automarken“). Reihum bietet jeder, wie viele Antworten er in
- * 90 Sekunden eintippt, oder steigt aus. Die anderen wetten, ob der Höchstbietende es schafft.
- * Dann tippt er (90 Sekunden); die App prüft gegen die Liste, Unbekanntes entscheidet die Runde („Zählt das?“).
+ * 60 Sekunden eintippt, oder steigt aus. Die anderen wetten, ob der Höchstbietende es schafft.
+ * Dann tippt er (60 Sekunden); die App prüft gegen die Liste, Unbekanntes entscheidet die Runde („Zählt das?“).
  *
  * Geschafft: +20 pro gebotener Antwort, höchstens +200 pro Thema. Verfehlt: −10 pro gebotener
  * Antwort. Wetten: doppelt oder nichts.

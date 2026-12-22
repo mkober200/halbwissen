@@ -55,9 +55,9 @@
     "dauer": 34.84
   },
   "glaubstDuMir": {
-    "pruefsumme": "aa2f42e579893d7f",
-    "ab": [0, 4.52, 8.64, 17.52, 21.12],
-    "dauer": 33.88
+    "pruefsumme": "00e7f58d15fcb4ad",
+    "ab": [0, 4.72, 8.8, 21.44, 25.12],
+    "dauer": 38.12
   },
   "halbeHalbe": {
     "pruefsumme": "c1ef8cf33d2b0d2a",
@@ -75,9 +75,9 @@
     "dauer": 47.8
   },
   "ichTrauMirDasZu": {
-    "pruefsumme": "5b3a7d5ca5686d33",
-    "ab": [0, 5.2, 17.12, 22.8, 25.44],
-    "dauer": 37.08
+    "pruefsumme": "ad70a1729bd35754",
+    "ab": [0, 5.04, 16.68, 22.4, 24.88],
+    "dauer": 36.44
   },
   "innereUhr": {
     "pruefsumme": "e07d4db87da6d1fb",
@@ -90,9 +90,9 @@
     "dauer": 31.32
   },
   "merkDirDas": {
-    "pruefsumme": "796002e41f6bee64",
-    "ab": [0, 4.64, 16.16, 29.8],
-    "dauer": 51.32
+    "pruefsumme": "ece457af516981d7",
+    "ab": [0, 4.72, 13.28, 27.36],
+    "dauer": 49.64
   },
   "reaktion": {
     "pruefsumme": "6f8ce6926088c250",
@@ -125,13 +125,13 @@
     "dauer": 36.52
   },
   "wundertuete": {
-    "pruefsumme": "94788f492e030aa6",
-    "ab": [0, 6.96, 18.24, 20.08],
-    "dauer": 27.64
+    "pruefsumme": "119ca926dcc0221c",
+    "ab": [0, 7, 21.88, 23.92],
+    "dauer": 31.24
   },
   "zeitstrahl": {
-    "pruefsumme": "f70a68037cfc954a",
-    "ab": [0, 6.88, 15.08, 32.24],
-    "dauer": 42.92
+    "pruefsumme": "34179d9f79cd135a",
+    "ab": [0, 6.8, 15.08, 32.44],
+    "dauer": 43.08
   }
 }

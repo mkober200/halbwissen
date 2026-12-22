@@ -103,23 +103,22 @@ describe('Wundertüte (DECISIONS.md)', () => {
     });
   });
 
-  it('endet beim Höchstgebot 500, mehr kann nicht in der Tüte sein', () => {
+  it('endet beim Höchstgebot 500 sofort mit dem Zuschlag, ohne Countdown', () => {
     let z = start();
     // Zehn Gebote im Wechsel: 50, 100, … 500.
+    let letzte = null as ReturnType<typeof wundertuete.reduce> | null;
     for (let i = 0; i < 10; i += 1) {
       const wer = i % 2 === 0 ? 's1' : 's2';
-      z = ok(wundertuete.reduce(z, { typ: 'gebot', spieler: wer }, kontext(spieler))).zustand;
+      letzte = wundertuete.reduce(z, { typ: 'gebot', spieler: wer }, kontext(spieler));
+      z = ok(letzte).zustand;
+      if (i < 9) expect(z.schritt).toBe('versteigerung');
     }
-    expect(z.gebote[z.gebote.length - 1]?.betrag).toBe(500);
-    for (const id of ['s1', 's3', 's4']) {
-      expect(gebotSperre(z, id, 5000)).toBe('hoechstgebot-erreicht');
-    }
-    expect(wundertuete.reduce(z, { typ: 'gebot', spieler: 's3' }, kontext(spieler))).toEqual({
-      ok: false,
-      grund: 'hoechstgebot-erreicht',
-    });
-    const fertig = ok(wundertuete.reduce(z, zuschlag, kontext(spieler))).zustand;
-    expect(fertig.ergebnisse[0]).toMatchObject({ kaeufer: 's2', preis: 500, drin: 300 });
+    // Mehr als 500 kann nicht in der Tüte sein: Zuschlag gleich beim Gebot (Wunsch des Nutzers).
+    expect(z.schritt).toBe('aufloesung');
+    expect(z.ergebnisse[0]).toMatchObject({ kaeufer: 's2', preis: 500, drin: 300 });
+    expect(letzte && letzte.ok && letzte.wert.chips).toEqual({ s2: 300 - 500 });
+    expect(gebotSperre(z, 's3', 5000)).not.toBeNull();
+    expect(wundertuete.reduce(z, { typ: 'gebot', spieler: 's3' }, kontext(spieler)).ok).toBe(false);
   });
 
   it('nimmt ein vertipptes Gebot zurück', () => {

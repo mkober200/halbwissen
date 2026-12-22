@@ -2619,3 +2619,38 @@ Format pro Eintrag:
   - Wer die Walze überspringt, hört sofort nichts mehr. Dasselbe gilt in der Lobby, wenn der Host weiterschaltet.
   - Der Trommelwirbel vor dem Zwischenstand bleibt die ganzen 3,6 Sekunden gleich laut (vorher leiser Anfang und lautes Anschwellen am Ende). Er blendet kurz ein, und der Schlussschlag ist nicht lauter als der Wirbel. Länge und Ablauf bleiben gleich.
 - **Begründung:** Lars (22.12.): Der Walze-Sound war nicht durchgehend und lief nach dem Überspringen weiter (viele einzelne Klacks kurz hintereinander verschluckt das Handy). Der Trommelwirbel wurde ihm am Ende zu laut, er soll auf einem Level bleiben.
+
+## 2026-12-22 · Rückmeldungen aus der Testrunde am einen Handy
+
+- **Betrifft:** „Hausregeln: Joker an/aus und Spiele abwählen“, „Joker“ (Antwort klauen), „Schätz & Wette: wieder 3 Fragen, Antwort klauen bei einer Frage“, „Zeitstrahl: Ablauf und Sonderfälle“, „Top-10-Liste: Ablauf und Sonderfälle“, „Wundertüte: Niemand kennt den Inhalt“, „Merk dir das: Ablauf und Sonderfälle“, „Ruhige Hand: Ablauf und Sonderfälle“, Glaubst du mir?, Kennst du mich?, Finale, Erfundene Wahrheit, Buchstabensalat, Ich trau mir das zu; ändert „Richtige Antwort grün in allen Auswahl-Spielen“
+- **Entscheidung:**
+  - **Hausregeln, Länge:** Sind Spiele abgewählt, ist beim Einrichten (Ein Handy und Lobby-Host) die kürzeste Länge vorgewählt, bei der alle ausgewählten Spiele drankommen: bis 5 Spiele Kurz, 6 bis 9 Normal, ab 10 Lang. Beispiel: 12 Spiele → Lang mit 12 Spielen und dem Finale. Die Rundenzahlen 6/10/15 bleiben, die Länge lässt sich danach von Hand ändern. Unter der Länge steht „Mit euren Hausregeln spielt ihr 12 Spiele und das Finale.“ Gehen ausgewählte Spiele bei der Spielerzahl nicht, steht es dabei („Wer von uns …?, Hand aufs Herz erst ab 4 Spielern.“); das war der Grund, warum vorher eine kleinere Zahl stand. Geht keins der ausgewählten Spiele, sagt das ein Hinweis, und „Spiel starten“ ist gesperrt (vorher: „0 Minispiele“ und eine Partie nur mit dem Finale).
+  - **Antwort klauen:** Wer den Joker einsetzt, tippt dort, wo er klaut, selbst nichts ein. Schätz & Wette: Bei der gewählten Frage ist sein Zug mit „… Antwort klauen“ fertig; bei der letzten Frage ohne Wahl setzt er nur (ein Hinweis steht bei der Wette). Fachgebiet: Er setzt nur und beantwortet keine Frage. Hat der Gegner nichts eingegeben, hat auch der Dieb nichts. Das gilt für jedes künftige Spiel mit diesem Joker.
+  - **Glaubst du mir?:** Der Satz zum Vorlesen lautet „Es stimmt: …“ bzw. „Es stimmt nicht: …“ (statt „Hört mal her: … Und das stimmt wirklich!“). Mit Doppelpunkt statt „dass“, weil sonst über 200 Behauptungen umgestellt werden müssten (Verb ans Ende). Beim Vorlesen startet der Timer neu mit 30 Sekunden; läuft er ab, gilt die gewählte Aussage.
+  - **Ich trau mir das zu:** 60 Sekunden zum Liefern (vorher 90), auch in der Lobby.
+  - **Ruhige Hand:** Das Ziel wandert 10 % langsamer, auch in der Lobby.
+  - **Kennst du mich? und Finale (Ein Handy):** Nach dem Tipp kommt sofort der Nächste, ohne kurze Anzeige, ob er stimmt. Das zeigt erst die Auflösung. Fachgebiet behält die kurze Anzeige.
+  - **Merk dir das:** Es fehlt immer ein Symbol, die Variante „ein Symbol ist neu“ wird nicht mehr gelost (am einen Handy und in der Lobby).
+  - **Buchstabensalat:** Die Buchstaben haben eine höhere Zeile, damit die Punkte von Ä, Ö, Ü nicht abgeschnitten werden. Ist die Zeit um, fliegen die Buchstaben langsamer in die richtigen Felder, danach steht „Zeit um! Die Lösung: …“ 3 Sekunden lang.
+  - **Zeitstrahl (Ein Handy):** Jeder macht seine Züge am Stück (5, ab 7 Spielern 3; mit 6 liegenden Ereignissen ist er fertig), dann kommt der Nächste, wie bei Höher oder tiefer. Weitergegeben wird nur beim Spielerwechsel. Das Ende „nach der Zugrunde, in der jemand 6 hat“ entfällt; alle haben gleich viele Züge. Lobby unverändert.
+  - **Erfundene Wahrheit:** Die Auflösung zeigt alle Spieler, auch ohne Chips, mit dem, was sie gewählt haben („auf Mias Erfindung reingefallen“, „auf den Köder reingefallen“, „hat niemanden reingelegt“).
+  - **Top-10-Liste:** „Hatten wir schon“ gilt nur noch, wenn ein gefundener Eintrag genau so (oder als Alias) getippt wird. Ähnliche Schreibweisen werden nur mit noch freien Plätzen verglichen; vorher konnte ein Wort, das gar nicht auf der Liste stand, als „schon da“ gelten, weil es einem gefundenen ähnelte. Am einen Handy steht nach dem letzten Zug erst die Liste mit dem letzten Zug („Mia: „Wien“ ist nicht dabei. Raus.“) und dem Knopf „Zur Auflösung“, dann kommen die Chips. Wer als Letzter übrig ist, spielt weiter, bis er falsch liegt (war schon so, jetzt mit Test).
+  - **Wundertüte:** Bietet jemand 500, ist die Tüte sofort verkauft, ohne „Zum Ersten …“ (auch in der Lobby).
+  - Spielkarten, Anleitung und Erklärvideos sind angepasst.
+  - Spielkarte „Glaubst du mir?“:
+    - Prinzip: Einer kennt die Wahrheit. Sagt er sie auch?
+    - 1. Der Sprecher sieht geheim, ob eine Behauptung stimmt. 2. Er liest einen Satz vor, der mit „Es stimmt“ oder „Es stimmt nicht“ beginnt, ehrlich oder gelogen. 3. Alle anderen wetten: Glaubst du ihm?
+    - Chips: Wetten: richtig doppelt, falsch weg. Sprecher +100 pro Reingelegtem, höchstens 500.
+  - Spielkarte „Ich trau mir das zu“:
+    - Prinzip: Biete, wie viele du schaffst, und dann liefere.
+    - 1. Ein Thema erscheint, zum Beispiel Automarken. Reihum bietet jeder, wie viele Antworten er in 60 Sekunden eintippt. Der Erste muss bieten, danach darf man aussteigen. 2. Die anderen wetten, ob der Höchstbietende es schafft. 3. Er tippt los. Kennt die App eine Antwort nicht, entscheidet ihr: Zählt das?
+    - Chips: Geschafft: +20 pro gebotener Antwort, höchstens +200. Verfehlt: −10 pro gebotener Antwort. Wetten: doppelt oder nichts.
+  - Spielkarte „Merk dir das“:
+    - Prinzip: Merk dir die Dinge und finde, was sich geändert hat.
+    - 1. Chips auf den setzen, der am schnellsten ist. 2. Symbole ansehen (erst 16, dann 20, dann 24), dann ändert sich das Bild. 3. Unten aus 4 tippen, was fehlt. 3-mal (am einen Handy ab 6 Spielern 2-mal), die Zeiten zählen zusammen.
+    - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Zeitstrahl“:
+    - Prinzip: Leg Ereignisse an die richtige Stelle in der Zeit.
+    - 1. Chips auf den setzen, der am Ende die meisten Ereignisse liegen hat. 2. Du bekommst ein Ereignis ohne Jahr und tippst die Lücke, wo es hingehört. 3. Richtig bleibt liegen, falsch fliegt raus. Jeder macht seine 5 Züge am Stück (ab 7 Spielern 3), dann ist der Nächste dran.
+    - Chips: Die meisten richtig gelegten Ereignisse +300. Wetten: richtig doppelt, falsch weg.
+- **Begründung:** Rückmeldung des Nutzers nach seiner Testrunde am einen Handy (22.12.2026). Was nur den Ablauf am einen Handy betrifft, gilt nur dort; Zeiten und Regeln gelten in beiden Modi, damit eine Partie überall gleich funktioniert (selbst entschieden).

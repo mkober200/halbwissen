@@ -43,6 +43,7 @@ export function TopZehnRunde(props: Props) {
   const { zustand: z, spieler, pausiert, senden } = props;
   const schritt = topZehn.schritt(z);
   const am = schritt.offen[0];
+  const [schlussGesehen, setSchlussGesehen] = useState(false);
   if (z.schritt === 'nennen' && am) {
     return (
       <Reihum
@@ -59,6 +60,11 @@ export function TopZehnRunde(props: Props) {
   }
   if (z.schritt === 'pruefen') return <Pruefen key={schritt.name} {...props} />;
   if (z.schritt === 'aufloesung') {
+    // Am einen Handy erst in Ruhe lesen, was zuletzt passiert ist, dann die Chips (Wunsch des
+    // Nutzers 22.12.2026: sonst ging es zu schnell zur Verteilung).
+    if (z.modus === 'einHandy' && !schlussGesehen) {
+      return <Schluss {...props} onWeiter={() => setSchlussGesehen(true)} />;
+    }
     return (
       <Spannung key="tz-aufloesung">
         <Aufloesung {...props} />
@@ -66,6 +72,28 @@ export function TopZehnRunde(props: Props) {
     );
   }
   return null;
+}
+
+/** Ein Handy: Der letzte Zug und die Liste, wie sie am Ende steht, bevor die Chips kommen. */
+function Schluss(props: Props & { onWeiter: () => void }) {
+  const { zustand: z, spieler, onWeiter } = props;
+  const { t } = useTranslation();
+  const zug = z.zuege[z.zuege.length - 1];
+  return (
+    <View style={styles.block} testID="tz-schluss">
+      <Titel {...props} />
+      <Liste {...props} />
+      {zug ? (
+        <Schrift art="ueberschrift" mittig testID="tz-schluss-zug">
+          {t(`topZehn.ausgang.${zug.ausgang}`, {
+            name: spielerMitId(spieler, zug.spieler).name,
+            eingabe: zug.eingabe ?? '',
+          })}
+        </Schrift>
+      ) : null}
+      <Knopf titel={t('topZehn.zurAufloesung')} onPress={onWeiter} testID="tz-zur-aufloesung" />
+    </View>
+  );
 }
 
 function Liste({ zustand: z, spieler, alle }: Props & { alle?: boolean }) {

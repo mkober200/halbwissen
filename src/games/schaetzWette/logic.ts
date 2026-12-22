@@ -123,6 +123,22 @@ function klauenHier(z: SchaetzWetteZustand): Record<SpielerId, SpielerId> {
   );
 }
 
+/** Klaut dieser Spieler bei der aktuellen Frage? */
+export function klautHier(z: SchaetzWetteZustand, id: SpielerId): boolean {
+  return !!z.klauen?.[id] && klauFrageVon(z, id) === z.index;
+}
+
+/**
+ * Der Dieb gibt bei der Frage, bei der er klaut, keine eigene Schätzung ab: Es zählt die des
+ * Gegners. Hat der Gegner keine, hat auch der Dieb keine.
+ */
+function ohneEigeneSchaetzung(
+  z: SchaetzWetteZustand,
+  dieb: SpielerId,
+): Schrittergebnis<SchaetzWetteZustand> {
+  return nachEingabe({ ...z, schaetzungen: { ...z.schaetzungen, [dieb]: null } });
+}
+
 function nachEingabe(z: SchaetzWetteZustand): Schrittergebnis<SchaetzWetteZustand> {
   return offen(z).length > 0 ? { zustand: z } : aufloesen(z);
 }
@@ -283,22 +299,31 @@ export const schaetzWette: Minispiel<SchaetzWetteZustand, SchaetzWetteAktion, Sc
         const wette = { auf: aktion.auf, einsatz: aktion.einsatz };
         const grund = pruefeSiegerwette(wette, z.teilnehmer, kontext.chips[aktion.spieler] ?? 0);
         if (grund) return fehler(grund);
-        return erfolg({
-          zustand: { ...z, wetten: { ...z.wetten, [aktion.spieler]: normalisiere(wette) } },
-        });
+        const mitWette = { ...z, wetten: { ...z.wetten, [aktion.spieler]: normalisiere(wette) } };
+        // Klaut er bei dieser Frage, schätzt er nicht selbst (Wunsch des Nutzers 22.12.2026).
+        if (klautHier(z, aktion.spieler))
+          return erfolg(ohneEigeneSchaetzung(mitWette, aktion.spieler));
+        return erfolg({ zustand: mitWette });
       }
       case 'hierKlauen': {
         if (!kannHierKlauen(z, aktion.spieler)) return fehler('nicht-erlaubt');
-        return erfolg({
-          zustand: { ...z, klauFrage: { ...z.klauFrage, [aktion.spieler]: z.index } },
-        });
+        // Mit dem Klauen ist sein Zug fertig: Er muss nichts eintippen (Wunsch des Nutzers).
+        return erfolg(
+          ohneEigeneSchaetzung(
+            { ...z, klauFrage: { ...z.klauFrage, [aktion.spieler]: z.index } },
+            aktion.spieler,
+          ),
+        );
       }
       case 'zeitAbgelaufen': {
         if (z.schritt !== 'schaetzen' || !offen(z).includes(aktion.spieler))
           return fehler('nicht-offen');
         // Beim Wetten: Nur die Wette verfällt, die Schätzung kommt noch (DECISIONS.md).
         if (wettetGerade(z, aktion.spieler)) {
-          return erfolg({ zustand: { ...z, wetten: { ...z.wetten, [aktion.spieler]: null } } });
+          const ohneWette = { ...z, wetten: { ...z.wetten, [aktion.spieler]: null } };
+          if (klautHier(z, aktion.spieler))
+            return erfolg(ohneEigeneSchaetzung(ohneWette, aktion.spieler));
+          return erfolg({ zustand: ohneWette });
         }
         // Beim Schätzen: keine Eingabe (SPEC 4.7). Die Wette bleibt.
         return erfolg(

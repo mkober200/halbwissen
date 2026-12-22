@@ -395,8 +395,9 @@ describe('Antwort klauen', () => {
       { typ: 'wette' as const, spieler: s, auf: null, einsatz: 0 },
       { typ: 'schaetzung' as const, spieler: s, wert },
     ];
+    // Der Dieb setzt nur, eine eigene Schätzung gibt er nicht ab (Wunsch des Nutzers 22.12.2026).
     const { zustand, chips } = spieleRunde(schaetzWette, start, spieler, [
-      ...zug('s1', 5),
+      { typ: 'wette' as const, spieler: 's1', auf: null, einsatz: 0 },
       ...zug('s2', 99),
       ...zug('s3', 150),
     ]);
@@ -428,10 +429,14 @@ describe('Antwort klauen', () => {
       { typ: 'wette' as const, spieler: s, auf: null, einsatz: 0 },
       ...wahlen.map((wahl) => ({ typ: 'antwort' as const, spieler: s, wahl, zeitMs })),
     ];
-    const { zustand } = spieleRunde(fachgebiet, start, spieler, [
+    // Der Dieb setzt nur und beantwortet keine Frage (Wunsch des Nutzers 22.12.2026).
+    const nachWette = spieleRunde(fachgebiet, start, spieler, [
+      { typ: 'wette' as const, spieler: 's3', auf: null, einsatz: 0 },
+    ]).zustand;
+    expect(fachgebiet.schritt(nachWette).offen).toEqual(['s1', 's2']);
+    const { zustand } = spieleRunde(fachgebiet, nachWette, spieler, [
       ...zug('s1', [0, 1, 2], 1000),
       ...zug('s2', [0, 1, 3], 500),
-      ...zug('s3', [3, 3, 3], 100),
     ]);
     const e = zustand.ergebnis!;
     expect(e.treffer).toEqual({ s1: 3, s2: 2, s3: 3 });

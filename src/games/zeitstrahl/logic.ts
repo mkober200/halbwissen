@@ -4,9 +4,8 @@
  * einem Start-Ereignis (Jahr sichtbar). Pro Zug bekommt er ein neues Ereignis ohne Jahr und
  * tippt die Lücke, in die es gehört. Richtig: Es bleibt mit Jahr liegen. Falsch: Es fliegt raus.
  *
- * Ein Handy: reihum, jeder mit eigenen Ereignissen. Die Runde endet nach der Zugrunde, in der
- * jemand 6 Ereignisse erreicht (alle hatten gleich viele Züge), spätestens nach 5 Zügen pro
- * Spieler (bis 6 Spieler) bzw. 3 (ab 7). Lobby: alle gleichzeitig mit demselben Ereignis,
+ * Ein Handy: jeder mit eigenen Ereignissen, und jeder macht seine Züge am Stück (5 Züge bis 6 Spieler,
+ * 3 ab 7 Spielern; mit 6 liegenden Ereignissen ist er fertig), dann ist der Nächste dran. Lobby: alle gleichzeitig mit demselben Ereignis,
  * Ende sobald jemand 6 hat, spätestens nach 7 Ereignissen.
  *
  * Wertung: Wer die meisten Ereignisse liegen hat, bekommt +300 (Gleichstand teilt), Wetten
@@ -105,10 +104,21 @@ function einfuegen(leiste: readonly Ereignis[], e: Ereignis, luecke: number): Er
 /** Wie viele Züge dieser Spieler schon gemacht hat. */
 const gespielt = (z: ZeitstrahlZustand, id: SpielerId) => z.wuerfe[id]?.length ?? 0;
 
-/** Ein Handy: dran ist der Erste in der Reihenfolge mit den wenigsten Zügen. */
+/** Ein Handy: Kann dieser Spieler noch einen Zug machen? */
+function hatNochZuege(z: ZeitstrahlZustand, id: SpielerId): boolean {
+  return (
+    gespielt(z, id) < z.maxZuege &&
+    anzahl(z, id) < ZEITSTRAHL.ziel &&
+    !!z.stapel[id]?.[gespielt(z, id)]
+  );
+}
+
+/**
+ * Ein Handy: Jeder macht seine Züge am Stück, erst dann ist der Nächste dran (Wunsch des Nutzers
+ * 22.12.2026, wie bei Höher oder tiefer). Dran ist der Erste in der Reihenfolge, der noch Züge hat.
+ */
 function amZug(z: ZeitstrahlZustand): SpielerId | undefined {
-  const min = Math.min(...z.teilnehmer.map((id) => gespielt(z, id)));
-  return z.teilnehmer.find((id) => gespielt(z, id) === min);
+  return z.teilnehmer.find((id) => hatNochZuege(z, id));
 }
 
 /** Das Ereignis, das dieser Spieler gerade legen soll (mit Jahr; nur für die Logik). */
@@ -129,18 +139,14 @@ const anzahl = (z: ZeitstrahlZustand, id: SpielerId) => z.leisten[id]?.length ??
 const jemandAmZiel = (z: ZeitstrahlZustand) =>
   z.teilnehmer.some((id) => anzahl(z, id) >= ZEITSTRAHL.ziel);
 
-/** Ist die Runde vorbei? Ein Handy nur am Ende einer Zugrunde, damit alle gleich oft dran waren. */
+/** Ist die Runde vorbei? Ein Handy: wenn jeder seine Züge gemacht hat. */
 function vorbei(z: ZeitstrahlZustand): boolean {
   if (z.teilnehmer.length === 0) return true;
   if (z.modus === 'lobby') {
     return jemandAmZiel(z) || z.zug >= z.maxZuege || !z.stapel[GEMEINSAM]?.[z.zug];
   }
-  const zuege = z.teilnehmer.map((id) => gespielt(z, id));
-  const runde = Math.min(...zuege);
-  if (runde !== Math.max(...zuege)) return false;
-  if (jemandAmZiel(z) || runde >= z.maxZuege) return true;
-  // Ohne weitere Ereignisse (zu wenig Inhalt) endet die Runde ebenfalls.
-  return z.teilnehmer.some((id) => !z.stapel[id]?.[runde]);
+  // Vorbei, wenn niemand mehr Züge hat (alle Züge gemacht, Ziel erreicht oder kein Inhalt mehr).
+  return amZug(z) === undefined;
 }
 
 /** Wie viele Ereignisse dieser Spieler richtig gelegt hat (ohne das Start-Ereignis). */

@@ -158,6 +158,17 @@ function nachEingabe(z: FachgebietZustand): Schrittergebnis<FachgebietZustand> {
   return offen(z).length > 0 ? { zustand: z } : aufloesen(z);
 }
 
+/**
+ * Nach der Wette kommen die Fragen. Wer „Antwort klauen“ eingesetzt hat, beantwortet keine:
+ * Es zählen die Antworten des Gegners (Wunsch des Nutzers 22.12.2026). Seine eigenen bleiben
+ * leer; hat der Gegner keine einzige Antwort, hat er keinen Treffer.
+ */
+function nachWette(z: FachgebietZustand, id: SpielerId): Schrittergebnis<FachgebietZustand> {
+  if (!z.klauen?.[id]) return { zustand: z };
+  const leer: Antwort[] = Array.from({ length: z.anzahl }, () => ({ wahl: null, zeitMs: 0 }));
+  return nachEingabe({ ...z, antworten: { ...z.antworten, [id]: leer } });
+}
+
 function mitAntwort(z: FachgebietZustand, id: SpielerId, antwort: Antwort): FachgebietZustand {
   return { ...z, antworten: { ...z.antworten, [id]: [...(z.antworten[id] ?? []), antwort] } };
 }
@@ -218,9 +229,12 @@ export const fachgebiet: Minispiel<FachgebietZustand, FachgebietAktion, Fachgebi
         const wette = { auf: aktion.auf, einsatz: aktion.einsatz };
         const grund = pruefeSiegerwette(wette, z.teilnehmer, kontext.chips[aktion.spieler] ?? 0);
         if (grund) return fehler(grund);
-        return erfolg({
-          zustand: { ...z, wetten: { ...z.wetten, [aktion.spieler]: normalisiere(wette) } },
-        });
+        return erfolg(
+          nachWette(
+            { ...z, wetten: { ...z.wetten, [aktion.spieler]: normalisiere(wette) } },
+            aktion.spieler,
+          ),
+        );
       }
       case 'antwort': {
         if (z.schritt !== 'spielen') return fehler('falscher-schritt');
@@ -237,7 +251,9 @@ export const fachgebiet: Minispiel<FachgebietZustand, FachgebietAktion, Fachgebi
         if (!offen(z).includes(aktion.spieler)) return fehler('nicht-offen');
         // Beim Setzen: ohne Wette weiter zu den Fragen. Bei einer Frage: falsch, volle Zeit.
         if (wettetGerade(z, aktion.spieler)) {
-          return erfolg({ zustand: { ...z, wetten: { ...z.wetten, [aktion.spieler]: null } } });
+          return erfolg(
+            nachWette({ ...z, wetten: { ...z.wetten, [aktion.spieler]: null } }, aktion.spieler),
+          );
         }
         const antwort = { wahl: null, zeitMs: TIMER_MS.fachfrage };
         return erfolg(nachEingabe(mitAntwort(z, aktion.spieler, antwort)));

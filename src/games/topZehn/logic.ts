@@ -71,7 +71,11 @@ export function chipsFuerRang(rang: number): number {
  * Tippfehler-Toleranz, korrigiert die App selbst. Liegen zwei Plätze gleich nah, zählt nichts;
  * liegt die Eingabe noch weiter weg, aber nah genug, ist sie „unsicher“.
  */
-export function ordneZu(eingabe: string, liste: Liste): { rang: number; sicher: boolean } | null {
+export function ordneZu(
+  eingabe: string,
+  liste: Liste,
+  gefunden: Readonly<Record<number, unknown>> = {},
+): { rang: number; sicher: boolean } | null {
   const getippt = normalisiere(eingabe);
   if (getippt === '') return null;
   const formen = (p: Liste['eintraege'][number]) =>
@@ -79,9 +83,13 @@ export function ordneZu(eingabe: string, liste: Liste): { rang: number; sicher: 
   for (const p of liste.eintraege) {
     if (formen(p).includes(getippt)) return { rang: p.rang, sicher: true };
   }
+  // Ähnlich geschrieben zählt nur bei Plätzen, die noch frei sind. Sonst galt z. B. „Iran“ als
+  // „hatten wir schon“, nur weil „Irak“ gefunden war (Meldung des Nutzers 22.12.2026). „Schon
+  // genannt“ ist darum nur, wer einen gefundenen Eintrag genau so (oder als Alias) tippt.
   let bester: { rang: number; abstand: number; auto: number } | null = null;
   let gleichauf = false;
   for (const p of liste.eintraege) {
+    if (p.rang in gefunden) continue;
     for (const form of formen(p)) {
       const { auto, frage } = korrekturGrenzen(form.length);
       const abstand = levenshtein(getippt, form, frage);
@@ -272,7 +280,7 @@ export const topZehn: Minispiel<TopZehnZustand, TopZehnAktion, Liste> = {
         if (z.reihe[0] !== aktion.spieler) return fehler('nicht-offen');
         const text = aktion.text.trim().slice(0, 60);
         if (normalisiere(text) === '') return fehler('leer');
-        const zuordnung = ordneZu(text, z.liste);
+        const zuordnung = ordneZu(text, z.liste, z.gefunden);
         if (zuordnung && !zuordnung.sicher && !(zuordnung.rang in z.gefunden)) {
           const pruefen: TopZehnZustand = {
             ...z,

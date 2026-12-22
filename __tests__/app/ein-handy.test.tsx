@@ -116,7 +116,9 @@ describe('Ein Handy: Spieler wählen', () => {
     expect(screen.getByTestId('hausregeln-zeile')).toHaveTextContent(
       `4 von ${alle} Spielen, Joker aus, Tempo Gemütlich, 1.500 Chips, Wortfilter aus.`,
     );
-    expect(screen.getByTestId('ein-handy-kuerzer')).toHaveTextContent(/kürzer: 4 Spiele/);
+    expect(screen.getByTestId('ein-handy-kuerzer')).toHaveTextContent(
+      'Mit euren Hausregeln spielt ihr 4 Spiele und das Finale.',
+    );
     await fireEvent.press(screen.getByTestId('hausregeln-zeile-knopf'));
     expect(mockRouter.push).toHaveBeenCalledWith('/hausregeln');
     await fireEvent.press(screen.getByTestId('ein-handy-starten'));
@@ -132,6 +134,60 @@ describe('Ein Handy: Spieler wählen', () => {
         .map((p) => p.id)
         .sort(),
     ).toEqual([...nur].sort());
+    // Die passende Länge ist vorgewählt: Kurz reicht für 4 Spiele (Wunsch des Nutzers 22.12.2026).
+    expect(z.laenge).toBe('kurz');
+  });
+
+  it('wählt bei 12 ausgewählten Spielen Lang, damit alle drankommen, und nennt Spiele, die zu dritt nicht gehen', async () => {
+    await mitspieler.merke(
+      [
+        { id: 'm1', name: 'Ben', avatar: null },
+        { id: 'm2', name: 'Cem', avatar: null },
+      ],
+      10,
+    );
+    const nur = [...SPIEL_IDS.filter((id) => id !== 'werVonUns').slice(0, 11), 'werVonUns'];
+    useEinstellungsStore.setState((z) => ({
+      werte: { ...z.werte, abgewaehlteSpiele: SPIEL_IDS.filter((id) => !nur.includes(id)) },
+    }));
+    await render(<EinHandy />);
+    await geladen();
+    const moeglich = nur.filter(
+      (id) => id !== 'werVonUns' && id !== 'handAufsHerz' && id !== 'exot' && id !== 'einerMeinung',
+    ).length;
+    expect(screen.getByTestId('ein-handy-kuerzer')).toHaveTextContent(
+      new RegExp(`^Mit euren Hausregeln spielt ihr ${moeglich} Spiele und das Finale\\. `),
+    );
+    expect(screen.getByTestId('ein-handy-kuerzer')).toHaveTextContent(
+      /Wer von uns …\?.*erst ab 4 Spielern/,
+    );
+    await fireEvent.press(screen.getByTestId('ein-handy-starten'));
+    await geladen();
+    const z = usePartieStore.getState().zustand!;
+    expect(z.laenge).toBe(moeglich >= 10 ? 'lang' : 'normal');
+    expect(z.plan.filter((p) => p.id !== 'finale')).toHaveLength(moeglich);
+  });
+
+  it('sperrt den Start, wenn keins der ausgewählten Spiele zur Spielerzahl passt', async () => {
+    await mitspieler.merke(
+      [
+        { id: 'm1', name: 'Ben', avatar: null },
+        { id: 'm2', name: 'Cem', avatar: null },
+      ],
+      10,
+    );
+    useEinstellungsStore.setState((z) => ({
+      werte: {
+        ...z.werte,
+        abgewaehlteSpiele: SPIEL_IDS.filter((id) => id !== 'werVonUns' && id !== 'handAufsHerz'),
+      },
+    }));
+    await render(<EinHandy />);
+    await geladen();
+    expect(screen.getByTestId('ein-handy-kuerzer')).toHaveTextContent(
+      /Keins eurer ausgewählten Spiele geht mit 3 Spielern/,
+    );
+    expect(screen.getByTestId('ein-handy-starten')).toBeDisabled();
   });
 
   it('holt entfernte Mitspieler mit einem Tipp zurück', async () => {

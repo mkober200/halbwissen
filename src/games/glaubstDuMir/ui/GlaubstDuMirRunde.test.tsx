@@ -1,0 +1,60 @@
+import '@/i18n';
+
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
+
+import { spielerListe } from '@/engine/testhilfen';
+import { Zufall } from '@/engine/zufall';
+import type { Behauptung } from '../inhalt';
+import { glaubstDuMir, type GlaubstDuMirAktion } from '../logic';
+
+import { GlaubstDuMirRunde } from './GlaubstDuMirRunde';
+
+const behauptungen: Behauptung[] = [true, false, true].map((wahr, i) => ({
+  id: `b${i + 1}`,
+  behauptung: `Ein Oktopus hat ${i + 3} Herzen`,
+  wahr,
+  erklaerung: 'Darum.',
+})) as Behauptung[];
+const spieler = spielerListe(3).map((s, i) => ({ ...s, name: ['Ana', 'Ben', 'Cem'][i] ?? s.id }));
+
+async function warte(ms: number) {
+  await act(async () => {
+    jest.advanceTimersByTime(ms);
+  });
+}
+
+describe('Glaubst du mir?: Vorlesen (DECISIONS.md „Rückmeldungen aus der Testrunde“)', () => {
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(() => jest.useRealTimers());
+
+  it('zeigt „Es stimmt nicht: …“, startet den Timer neu und gibt bei Zeitende die gewählte Aussage ab', async () => {
+    const zustand = glaubstDuMir.start(
+      { spieler: spielerListe(3), modus: 'einHandy' },
+      behauptungen,
+      new Zufall(1),
+    );
+    const sprecher = zustand.runden[0]!.sprecher;
+    const gesendet: (GlaubstDuMirAktion | { typ: string })[] = [];
+    await render(
+      <GlaubstDuMirRunde
+        zustand={zustand}
+        spieler={spieler}
+        pausiert={false}
+        senden={(a) => gesendet.push(a)}
+      />,
+    );
+    await fireEvent(screen.getByTestId('halten-knopf'), 'pressIn');
+    await warte(700);
+    // 20 Sekunden überlegen, dann entscheiden.
+    await warte(20_000);
+    await fireEvent.press(screen.getByTestId('sage-unsinn'));
+    expect(screen.getByTestId('vorlesen-antwort')).toHaveTextContent(
+      '„Es stimmt nicht: Ein Oktopus hat 3 Herzen.“',
+    );
+    // Zum Vorlesen gibt es wieder volle 30 Sekunden.
+    await warte(25_000);
+    expect(gesendet).toEqual([]);
+    await warte(6_000);
+    expect(gesendet).toEqual([{ typ: 'aussage', spieler: sprecher, stimmt: false }]);
+  });
+});

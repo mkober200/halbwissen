@@ -90,7 +90,7 @@
         },
         {
           "bild": "3-vorlesen.jpg",
-          "text": "Er liest dann einen fertigen Satz vor, der mit „stimmt“ oder „Unsinn“ endet. Ob er dabei ehrlich ist oder lügt, entscheidet er ganz allein."
+          "text": "Er liest dann einen fertigen Satz vor, der mit „Es stimmt“ oder „Es stimmt nicht“ beginnt. Dafür hat er wieder dreißig Sekunden. Ob er dabei ehrlich ist oder lügt, entscheidet er ganz allein."
         },
         {
           "bild": "4-wette.jpg",
@@ -206,7 +206,7 @@
         },
         {
           "bild": "2-bieten.jpg",
-          "text": "Ihr versteigert sie: Jedes Gebot ist 50 Chips mehr, höchstens 500. Kommt kein neues Gebot, heißt es: zum Ersten, zum Zweiten, zum Dritten."
+          "text": "Ihr versteigert sie: Jedes Gebot ist 50 Chips mehr, höchstens 500. Kommt kein neues Gebot, heißt es: zum Ersten, zum Zweiten, zum Dritten. Bietet jemand 500, ist die Tüte sofort verkauft."
         },
         {
           "bild": "3-aufloesung.jpg",
@@ -310,7 +310,7 @@
         },
         {
           "bild": "3-liegen.jpg",
-          "text": "Liegt es richtig, bleibt es liegen, und dein Zeitstrahl wächst. Liegt es falsch, fliegt es raus. Hat jemand sechs Ereignisse, ist nach dieser Runde Schluss. Sonst endet das Spiel nach fünf Zügen pro Spieler, ab sieben Spielern nach drei, und in der Lobby nach sieben Ereignissen."
+          "text": "Liegt es richtig, bleibt es liegen, und dein Zeitstrahl wächst. Liegt es falsch, fliegt es raus. Am einen Handy machst du deine fünf Züge am Stück, ab sieben Spielern drei, dann ist der Nächste dran. In der Lobby legen alle gleichzeitig, höchstens sieben Ereignisse."
         },
         {
           "bild": "4-chips.jpg",
@@ -326,7 +326,7 @@
         },
         {
           "bild": "2-ansehen.jpg",
-          "text": "Du siehst acht Sekunden lang ein paar Symbole, erst 16, dann 20, dann 24. Danach ändert sich das Bild: Eines fehlt, oder eines ist neu dazugekommen."
+          "text": "Du siehst acht Sekunden lang ein paar Symbole, erst 16, dann 20, dann 24. Danach fehlt eines davon."
         },
         {
           "bild": "3-finden.jpg",
@@ -510,7 +510,7 @@
         },
         {
           "bild": "2-bieten.jpg",
-          "text": "Reihum bietet jeder, wie viele Antworten er in 90 Sekunden eintippen kann. Der Erste muss bieten, danach darf man aussteigen. Die anderen wetten dann, ob der Höchstbietende es schafft."
+          "text": "Reihum bietet jeder, wie viele Antworten er in sechzig Sekunden eintippen kann. Der Erste muss bieten, danach darf man aussteigen. Die anderen wetten dann, ob der Höchstbietende es schafft."
         },
         {
           "bild": "3-liefern.jpg",

@@ -100,6 +100,33 @@ describe('Top-10-Liste (SPEC 6.4)', () => {
     expect(z.zuege[1]?.ausgang).toBe('doppelt');
   });
 
+  it('„schon genannt“ nur bei genau demselben Eintrag, nicht bei einem ähnlich geschriebenen', () => {
+    // Gefunden ist Köln; „Kiel“ steht nicht auf der Liste und ist darum falsch, nicht „doppelt“
+    // (Meldung des Nutzers 22.12.2026).
+    const gefunden = { 4: 's1' };
+    expect(ordneZu('Köln', liste, gefunden)).toEqual({ rang: 4, sicher: true });
+    expect(ordneZu('Kolm', liste, gefunden)).toBeNull();
+    expect(ordneZu('Kolm', liste)).toEqual({ rang: 4, sicher: true });
+    let z = neu();
+    z = nenne(z, 'Köln').zustand;
+    z = nenne(z, 'Kolm').zustand;
+    expect(z.zuege[1]?.ausgang).toBe('falsch');
+  });
+
+  it('wenn zwei raus sind, spielt der Letzte weiter, bis er falsch liegt', () => {
+    let z = neu();
+    z = nenne(z, 'Paris').zustand;
+    z = nenne(z, 'Rom').zustand;
+    expect(z.reihe).toEqual(['s3']);
+    z = nenne(z, 'Berlin').zustand;
+    z = nenne(z, 'Hamburg').zustand;
+    expect(z.schritt).toBe('nennen');
+    expect(dran(z)).toBe('s3');
+    const ende = nenne(z, 'Wien');
+    expect(ende.zustand.schritt).toBe('aufloesung');
+    expect(ende.chips).toEqual({ s3: chipsFuerRang(1) + chipsFuerRang(2) });
+  });
+
   it('lässt die Runde bei unsicheren Eingaben entscheiden; ohne Entscheidung zählt es', () => {
     let z = neu();
     const a = dran(z);

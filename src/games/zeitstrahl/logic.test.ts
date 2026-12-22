@@ -92,35 +92,48 @@ describe('Zeitstrahl (SPEC 6.2, DECISIONS.md)', () => {
     expect(JSON.stringify(oeffentlich)).not.toContain(`"jahr":${e.jahr}`);
   });
 
-  it('richtig bleibt liegen, falsch und Zeit um fliegen raus; reihum', () => {
+  /** Ein Spieler macht seine Züge am Stück; `richtig(i)` sagt, ob Zug i richtig liegt. */
+  const serie = (z: ZeitstrahlZustand, id: string, richtig: (i: number) => boolean) => {
+    let i = 0;
+    while (z.schritt === 'legen' && zeitstrahl.schritt(z).offen[0] === id) {
+      z = lege(z, id, richtig(i));
+      i += 1;
+    }
+    return z;
+  };
+
+  it('richtig bleibt liegen, falsch und Zeit um fliegen raus; jeder macht seine Züge am Stück', () => {
     let z = gewettet();
     z = lege(z, 's1', true);
     expect(z.leisten['s1']).toHaveLength(2);
-    expect(zeitstrahl.schritt(z).offen).toEqual(['s2']);
-    z = lege(z, 's2', false);
-    expect(z.leisten['s2']).toHaveLength(1);
-    z = tu(z, { typ: 'zeitAbgelaufen', spieler: 's3' });
-    expect(z.leisten['s3']).toHaveLength(1);
-    expect(z.wuerfe['s3']![0]).toMatchObject({ luecke: null, richtig: false });
+    // s1 bleibt dran, bis seine Züge vorbei sind (Wunsch des Nutzers 22.12.2026).
     expect(zeitstrahl.schritt(z).offen).toEqual(['s1']);
+    z = lege(z, 's1', false);
+    expect(z.leisten['s1']).toHaveLength(2);
+    z = serie(z, 's1', () => true);
+    expect(z.wuerfe['s1']).toHaveLength(zuegeProSpieler(3));
+    expect(zeitstrahl.schritt(z).offen).toEqual(['s2']);
+    z = tu(z, { typ: 'zeitAbgelaufen', spieler: 's2' });
+    expect(z.leisten['s2']).toHaveLength(1);
+    expect(z.wuerfe['s2']![0]).toMatchObject({ luecke: null, richtig: false });
+    expect(zeitstrahl.schritt(z).offen).toEqual(['s2']);
     // Leiste bleibt nach Jahr sortiert.
     const jahre = z.leisten['s1']!.map((e) => e.jahr);
     expect([...jahre].sort((a, b) => a - b)).toEqual(jahre);
   });
 
-  it('endet nach der Zugrunde, in der jemand 6 hat; nur der Beste +300, Wetten doppelt', () => {
+  it('jeder spielt seine Serie; nur der Beste +300, Wetten doppelt', () => {
     let z = spieleRunde(zeitstrahl, neu(), spieler, [
       { typ: 'wette', spieler: 's1', auf: 's1', einsatz: 100 },
       { typ: 'wette', spieler: 's2', auf: 's3', einsatz: 50 },
       ohneWette('s3'),
     ]).zustand;
     // s1 legt immer richtig, s2 jedes zweite Mal, s3 nie.
-    for (let runde = 0; runde < 5; runde += 1) {
-      z = lege(z, 's1', true);
-      if (z.schritt !== 'legen') break;
-      z = lege(z, 's2', runde % 2 === 0);
-      z = lege(z, 's3', false);
-    }
+    z = serie(z, 's1', () => true);
+    expect(z.leisten['s1']).toHaveLength(6);
+    z = serie(z, 's2', (i) => i % 2 === 0);
+    expect(z.schritt).toBe('legen');
+    z = serie(z, 's3', () => false);
     expect(z.schritt).toBe('aufloesung');
     expect(z.ergebnis).toMatchObject({
       anzahl: { s1: 6, s2: 4, s3: 1 },
@@ -134,13 +147,11 @@ describe('Zeitstrahl (SPEC 6.2, DECISIONS.md)', () => {
     expect(zeitstrahl.fertig(tu(z, { typ: 'weiter' }))).toBe(true);
   });
 
-  it('endet spätestens nach den erlaubten Zügen; Gleichstand teilt den Bonus', () => {
+  it('endet, wenn alle ihre Züge gemacht haben; Gleichstand teilt den Bonus', () => {
     let z = gewettet();
-    for (let runde = 0; runde < zuegeProSpieler(3); runde += 1) {
-      z = lege(z, 's1', runde < 2);
-      z = lege(z, 's2', runde < 2);
-      z = lege(z, 's3', false);
-    }
+    z = serie(z, 's1', (i) => i < 2);
+    z = serie(z, 's2', (i) => i < 2);
+    z = serie(z, 's3', () => false);
     expect(z.schritt).toBe('aufloesung');
     expect(z.ergebnis).toMatchObject({ anzahl: { s1: 3, s2: 3, s3: 1 }, erste: ['s1', 's2'] });
     expect(z.ergebnis!.chips).toEqual({ s1: 150, s2: 150 });
@@ -152,9 +163,7 @@ describe('Zeitstrahl (SPEC 6.2, DECISIONS.md)', () => {
       ohneWette('s2'),
       ohneWette('s3'),
     ]).zustand;
-    for (let runde = 0; runde < zuegeProSpieler(3); runde += 1) {
-      for (const id of ['s1', 's2', 's3']) z = lege(z, id, false);
-    }
+    for (const id of ['s1', 's2', 's3']) z = serie(z, id, () => false);
     expect(z.schritt).toBe('aufloesung');
     expect(z.ergebnis).toMatchObject({ anzahl: { s1: 1, s2: 1, s3: 1 }, erste: [] });
     expect(z.ergebnis!.chips).toEqual({ s1: -100 });
@@ -163,11 +172,9 @@ describe('Zeitstrahl (SPEC 6.2, DECISIONS.md)', () => {
 
   it('nur wer etwas richtig gelegt hat, bekommt einen Platz', () => {
     let z = gewettet();
-    for (let runde = 0; runde < zuegeProSpieler(3); runde += 1) {
-      z = lege(z, 's1', runde === 0);
-      z = lege(z, 's2', false);
-      z = lege(z, 's3', false);
-    }
+    z = serie(z, 's1', (i) => i === 0);
+    z = serie(z, 's2', () => false);
+    z = serie(z, 's3', () => false);
     expect(z.ergebnis).toMatchObject({ erste: ['s1'] });
     expect(z.ergebnis!.chips).toEqual({ s1: 300 });
   });
@@ -196,11 +203,12 @@ describe('Zeitstrahl (SPEC 6.2, DECISIONS.md)', () => {
 
   it('lässt einen entfernten Spieler weg und macht weiter', () => {
     let z = gewettet();
-    z = lege(z, 's1', true);
+    z = serie(z, 's1', () => true);
+    expect(zeitstrahl.schritt(z).offen).toEqual(['s2']);
     const nach = zeitstrahl.spielerEntfernt(z, 's2', k);
     expect(zeitstrahl.schritt(nach.zustand).offen).toEqual(['s3']);
-    z = lege(nach.zustand, 's3', true);
-    expect(zeitstrahl.schritt(z).offen).toEqual(['s1']);
+    z = serie(nach.zustand, 's3', () => true);
+    expect(z.schritt).toBe('aufloesung');
   });
 
   it('läuft mit Zufallsaktionen von Bots immer bis zum Ende', () => {

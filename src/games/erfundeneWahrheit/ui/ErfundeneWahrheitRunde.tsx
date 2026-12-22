@@ -228,7 +228,28 @@ function Aufloesung(props: Props) {
       : art === 'erfunden'
         ? t('erfundeneWahrheit.herkunft.erfunden', { name: erfinder })
         : t('erfundeneWahrheit.herkunft.koeder');
-  const mitChips = z.teilnehmer.filter((id) => (chips[id] ?? 0) > 0);
+  // Alle Spieler stehen in der Auflösung, auch ohne Chips (Wunsch des Nutzers 22.12.2026).
+  const alle = [...z.teilnehmer].sort((a, b) => (chips[b] ?? 0) - (chips[a] ?? 0));
+  const wahlVon = (id: string) => {
+    const i = auf.wer.findIndex((ids) => (ids ?? []).includes(id));
+    return i < 0 ? null : (auf.arten[i] ?? 'koeder');
+  };
+  const zusatz = (id: string) => {
+    if (id === offen.erfinderId) {
+      const n = (chips[id] ?? 0) / EW.reingelegt;
+      return n > 0
+        ? t('erfundeneWahrheit.reingelegt', { count: n })
+        : t('erfundeneWahrheit.niemandReingelegt');
+    }
+    const art = wahlVon(id);
+    return art === 'wahr'
+      ? t('erfundeneWahrheit.gefunden')
+      : art === 'erfunden'
+        ? t('erfundeneWahrheit.aufErfindung', { name: erfinder })
+        : art === 'koeder'
+          ? t('erfundeneWahrheit.aufKoeder')
+          : t('partie.keineEingabe');
+  };
   return (
     <View style={styles.block} testID="aufloesung">
       <Kopf {...props} oben={t('erfundeneWahrheit.aufloesungOben')} />
@@ -260,31 +281,21 @@ function Aufloesung(props: Props) {
           {auf.erklaerung}
         </Schrift>
       ) : null}
-      {mitChips.length > 0 ? (
-        <Zeilen>
-          {mitChips.map((id) => {
-            const p = spielerMitId(spieler, id);
-            return (
-              <SpielerZeile
-                key={id}
-                name={p.name}
-                avatar={p.avatar}
-                zusatz={
-                  id === offen.erfinderId
-                    ? t('erfundeneWahrheit.reingelegt', { count: (chips[id] ?? 0) / EW.reingelegt })
-                    : t('erfundeneWahrheit.gefunden')
-                }
-                hinten={<ChipDelta betrag={chips[id] ?? 0} spieler={id} />}
-                hervorgehoben
-              />
-            );
-          })}
-        </Zeilen>
-      ) : (
-        <Schrift art="klein" gedaempft mittig>
-          {t('erfundeneWahrheit.niemand')}
-        </Schrift>
-      )}
+      <Zeilen>
+        {alle.map((id) => {
+          const p = spielerMitId(spieler, id);
+          return (
+            <SpielerZeile
+              key={id}
+              name={p.name}
+              avatar={p.avatar}
+              zusatz={zusatz(id)}
+              hinten={<ChipDelta betrag={chips[id] ?? 0} spieler={id} />}
+              hervorgehoben={(chips[id] ?? 0) > 0}
+            />
+          );
+        })}
+      </Zeilen>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
     </View>
   );

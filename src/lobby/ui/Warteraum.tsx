@@ -1,14 +1,15 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, Share, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { prognoseMinuten } from '@/engine/dauer';
-import { RUNDEN, SPIELER_MAX, SPIELER_MIN } from '@/engine/scoring';
+import { SPIELER_MAX, SPIELER_MIN } from '@/engine/scoring';
 import type { Laenge } from '@/engine/typen';
 import type { LobbySicht } from '@/net/sitzung';
 import { useEinstellung } from '@/einstellungen/store';
-import { aktiveSpiele, moeglicheSpiele } from '@/partie/hausregeln';
+import { aktiveSpiele, moeglicheSpiele, passendeLaenge } from '@/partie/hausregeln';
+import { SpieleHinweis } from '@/partie/ui/SpieleHinweis';
 import { AltersWahl } from '@/partie/ui/AltersWahl';
 import { HausregelnZeile } from '@/partie/ui/HausregelnZeile';
 import { Auswahl } from '@/ui/Auswahl';
@@ -66,16 +67,23 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
   // Hausregeln vom Handy des Hosts (SPEC 15.2); die anderen sehen sie nicht.
   const abgewaehlt = useEinstellung('abgewaehlteSpiele');
   const aktiv = istHost ? aktiveSpiele(LOBBY_SPIELE, abgewaehlt) : LOBBY_SPIELE;
-  // Mit wenigen möglichen Spielen ist die Partie kürzer (SPEC 4.3 Punkt 6).
-  const spiele = Math.min(
-    moeglicheSpiele(aktiv, Math.max(SPIELER_MIN, spieler.length)),
-    RUNDEN[laenge] - 1,
-  );
+  const spielerzahl = Math.max(SPIELER_MIN, spieler.length);
+  const moeglich = moeglicheSpiele(aktiv, spielerzahl);
+  const alleAn = aktiv.length === LOBBY_SPIELE.length;
+  // Sind Spiele abgewählt, stellt der Host die Länge ein, bei der alle ausgewählten Spiele
+  // drankommen (Wunsch des Nutzers 22.12.2026). Danach kann er sie selbst ändern.
+  useEffect(() => {
+    if (!istHost || alleAn || moeglich === 0) return;
+    const passend = passendeLaenge(moeglich);
+    if (passend !== raum.einstellungen.laenge) void stelleLobbyEin({ laenge: passend });
+    // Nur wenn sich die Auswahl oder die Spielerzahl ändert, nicht bei jeder Längenwahl.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [istHost, alleAn, moeglich]);
   // Graue Prognose der Dauer (DECISIONS.md „Lobby: kürzere Spiele“): für die Lobby gerechnet,
   // mit den Spielen, die dort laufen, und mindestens für 3 Spieler.
   const dauer = (l: Laenge) =>
     t('einHandy.dauer', {
-      minuten: prognoseMinuten(l, 'lobby', Math.max(SPIELER_MIN, spieler.length), aktiv),
+      minuten: prognoseMinuten(l, 'lobby', spielerzahl, aktiv),
     });
   const Zurueck = symbol.zurueck;
   const Schliessen = symbol.schliessen;
@@ -225,11 +233,13 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
                 ]}
                 testID="lobby-laenge"
               />
-              {spiele < RUNDEN[laenge] - 1 ? (
-                <Schrift gedaempft testID="lobby-kuerzer">
-                  {t('lobby.kuerzer', { anzahl: spiele })}
-                </Schrift>
-              ) : null}
+              <SpieleHinweis
+                aktiv={aktiv}
+                spielerzahl={spielerzahl}
+                laenge={laenge}
+                bereich="lobby"
+                testID="lobby-kuerzer"
+              />
             </View>
             <HausregelnZeile alle={LOBBY_SPIELE} lobby testID="lobby-hausregeln" />
           </>
@@ -268,7 +278,7 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
           <Knopf
             titel={t('einHandy.starten')}
             symbol={symbol.spielen}
-            deaktiviert={!genug || startet}
+            deaktiviert={!genug || startet || moeglich === 0}
             onPress={() => void starten()}
             testID="lobby-starten"
           />

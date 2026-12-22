@@ -2,7 +2,7 @@
  * Merk dir das (SPEC 6.21, DECISIONS.md „Merk dir das: Ablauf und Sonderfälle“ und „Merk dir das
  * und Buchstabensalat: 3 Aufgaben, Gesamtzeit“): Erst wettet jeder geheim, wer am schnellsten ist.
  * Dann spielt jeder 3 Aufgaben hintereinander: 16 Symbole 8 Sekunden ansehen, danach ändert sich
- * das Bild. Variante „Neu“: Ein Symbol wurde ausgetauscht. Variante „Fehlt“: Eines fehlt. Unten
+ * das Bild: Eines fehlt (die Variante „Neu“, ein Symbol ausgetauscht, wird seit 22.12.2026 nicht mehr gelost). Unten
  * stehen immer 4 Möglichkeiten, eine davon ist die Lösung. Ein falscher Tipp kostet 5 s Strafe, man tippt
  * weiter; beim 2. ist die Aufgabe verloren. Verloren oder zu
  * spät zählt genau 15 s. Chips nach Platz (Gesamtzeit), wer eine Aufgabe nicht
@@ -221,10 +221,11 @@ export const merkDirDas: Minispiel<MerkDirDasZustand, MerkDirDasAktion> = {
 
   start(kontext, _inhalte, zufall) {
     const teilnehmer = kontext.spieler.map((s) => s.id);
-    // Pro Aufgabe bekommen alle dieselbe Variante, damit es gleich schwer ist.
+    // Nur noch „Fehlt“: Mit neuen Symbolen war es zu schwer (Wunsch des Nutzers 22.12.2026).
+    // Die Variante „Neu“ bleibt in der Logik, damit gespeicherte Partien weiterlaufen.
     const varianten = Array.from(
       { length: zeitrennenAufgaben(teilnehmer.length, kontext.modus) },
-      (): Variante => (zufall.zahl() < 0.5 ? 'neu' : 'fehlt'),
+      (): Variante => 'fehlt',
     );
     const gemeinsam =
       kontext.modus === 'lobby'

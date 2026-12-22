@@ -161,11 +161,10 @@ async function schritt(): Promise<void> {
     case 'kennstDuMich':
       if (name === 'waehlen') return druecke('kdm-wahl-0');
       if (name === 'tippen') {
-        // Nach dem Tipp zeigt die App kurz, was wirklich gewählt wurde.
-        if (screen.queryByTestId('kdm-rueckmeldung')) return void (await warte(1300));
+        // Nach dem Tipp kommt sofort der Nächste, ob er stimmt, zeigt erst die Auflösung.
         await fireEvent.press(within(screen.getByTestId('kdm-tipp')).getAllByRole('radio')[0]!);
         await druecke('kdm-abgeben');
-        expect(screen.getByTestId('kdm-rueckmeldung')).toBeOnTheScreen();
+        expect(screen.queryByTestId('kdm-rueckmeldung')).toBeNull();
         return;
       }
       return druecke('partie-weiter');
@@ -251,6 +250,7 @@ async function schritt(): Promise<void> {
     case 'topZehn':
       if (name?.startsWith('nennen-')) return druecke('tz-passen');
       if (name?.startsWith('pruefen-')) return druecke('tz-zaehlt');
+      if (screen.queryByTestId('tz-zur-aufloesung')) return druecke('tz-zur-aufloesung');
       return druecke('partie-weiter');
     case 'summen':
       if (name?.startsWith('waehlen-')) return druecke('sm-vorschlag-0');
@@ -369,10 +369,9 @@ async function schritt(): Promise<void> {
           await druecke('einsatz-haelfte');
           return druecke('einsatz-setzen');
         }
-        // Nach dem Tipp steht die richtige Antwort kurz grün da.
-        if (screen.queryByTestId('rueckmeldung')) return void (await warte(1300));
+        // Ob die Antwort stimmt, zeigt erst das Aufdecken (Wunsch des Nutzers 22.12.2026).
         await druecke(`option-${am === 's0' ? f.frage!.richtig : 0}`);
-        expect(screen.getByTestId('rueckmeldung')).toBeOnTheScreen();
+        expect(screen.queryByTestId('rueckmeldung')).toBeNull();
         return;
       }
       if (screen.queryByTestId('finale-naechster')) return druecke('finale-naechster');

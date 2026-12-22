@@ -26,7 +26,7 @@ import {
   type SchaetzWetteAktion,
   type SchaetzWetteZustand,
   kannHierKlauen,
-  klauFrageVon,
+  klautHier,
   wettetGerade,
 } from '../logic';
 import { einheitHinweis, SchaetzEingabe } from './SchaetzEingabe';
@@ -74,12 +74,21 @@ export function SchaetzWetteRunde(props: Props) {
           }
         />
         {wetten ? (
-          <SiegerwetteEingabe
-            spieler={z.teilnehmer.map((id) => spielerMitId(spieler, id))}
-            chips={spielerMitId(spieler, am).chips}
-            frage={t('schaetzWette.wetteFrage')}
-            onAbgeben={(wette) => senden({ typ: 'wette', spieler: am, ...wette })}
-          />
+          <>
+            {klautHier(z, am) ? (
+              <Schrift art="klein" mittig testID="klaut-hier">
+                {t('schaetzWette.klautHierOhneEingabe', {
+                  name: spielerMitId(spieler, z.klauen?.[am] ?? '').name,
+                })}
+              </Schrift>
+            ) : null}
+            <SiegerwetteEingabe
+              spieler={z.teilnehmer.map((id) => spielerMitId(spieler, id))}
+              chips={spielerMitId(spieler, am).chips}
+              frage={t('schaetzWette.wetteFrage')}
+              onAbgeben={(wette) => senden({ typ: 'wette', spieler: am, ...wette })}
+            />
+          </>
         ) : (
           <>
             <KlauenHinweis {...props} am={am} />
@@ -112,7 +121,7 @@ function KlauenHinweis({ zustand: z, spieler, senden, am }: Props & { am: Spiele
   const opfer = z.klauen?.[am];
   if (!opfer) return null;
   const name = spielerMitId(spieler, opfer).name;
-  if (kannHierKlauen(z, am)) {
+  if (kannHierKlauen(z, am))
     return (
       <Knopf
         titel={t('schaetzWette.hierKlauen', { name })}
@@ -121,13 +130,8 @@ function KlauenHinweis({ zustand: z, spieler, senden, am }: Props & { am: Spiele
         testID="hier-klauen"
       />
     );
-  }
-  if (klauFrageVon(z, am) !== z.index) return null;
-  return (
-    <Schrift art="klein" mittig testID="klaut-hier">
-      {t('schaetzWette.klautHier', { name })}
-    </Schrift>
-  );
+  // Bei der Frage, bei der er klaut, gibt er keine Schätzung ab: Der Hinweis steht bei der Wette.
+  return null;
 }
 
 /** Richtige Zahl, Quelle, Zusatzfakt und wer was gewonnen hat (SPEC 6.1 Schritt 4). */
