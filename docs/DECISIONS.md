@@ -2883,7 +2883,7 @@ Format pro Eintrag:
   - **Zeit um nur, wenn man etwas verpasst:** Klang und großer Schriftzug „Zeit um!“ kommen nur noch, wenn man selbst eine Eingabe nicht rechtzeitig gemacht hat (Eingabe-Uhr am einen Handy und in der Lobby). Nicht mehr, wenn die Zeit nur einen Abschnitt beendet (nächster Hinweis, Aufdecken, Verhandeln, Summen, Ruhige Hand), und nicht in Spielen, die selbst „Zeit um“ mit der Lösung zeigen (Buchstabensalat, „Was fehlt?“, Zeitstrahl).
   - **Mehr Zeit nach der Testrunde (lieber zu viel als zu wenig):** Abstimmen 30 statt 20 s, Ja/Nein (Höher oder tiefer) 15 statt 10 s, Fachgebiet 25 statt 15 s, Zeitstrahl 30 statt 20 s, Summen Song wählen 30 statt 20 s, Emoji-Rätsel Lobby 30 statt 20 s, Umrisse & Flaggen am einen Handy 30 statt 20 s und in der Lobby 15 statt 10 s (Tempobonus über 15 s), Top-10-Liste Nennen und Prüfen 30 statt 20 s, Exot Schreiben 45 statt 30 s und Prüfen 30 statt 20 s, Einer Meinung Schreiben 45 statt 30 s, Fünf Hinweise ein Hinweis alle 15 statt 10 s, Ich trau mir das zu Prüfen 30 statt 20 s, Buchstabensalat 40 statt 30 s pro Wort (nicht geschafft zählt 40 s).
   - **Durchgang im Kopfschild:** Passt „Durchgang 1 von 3“ nicht ins Schild, wird die Zeile etwas kleiner statt mit „…“ abgeschnitten.
-  - **Texte:** Anleitungen und Spielkarten in korrektem Deutsch ohne Umgangssprache: Befehlsform mit „e“ („Tippe“, „Wähle“, „Schreibe“, „Setze“), keine Kurzformen wie „gibt’s“. Die Fachgebiet-Karte sagte fälschlich „Gleichstand teilt die Chips“; richtig ist: bei Gleichstand vorn kein Bonus.
+  - **Texte:** Anleitungen und Spielkarten in korrektem Deutsch ohne Umgangssprache: Befehlsform mit „e“ („Tippe“, „Wähle“, „Schreibe“, „Setze“), keine Kurzformen wie „gibt’s“. Die Fachgebiet-Karte sagt klarer: „Bei Gleichstand teilen sich die Besten den Bonus.“ (Regel unverändert, „Chips nach Platz: nach Spielerzahl“.)
   - Spielkarte „Schätz & Wette“:
     - Prinzip: Wette, wer am nächsten dran ist, und schätze dann selbst.
     - 1. 3 Fragen. Bei jeder Frage setzt du zuerst Chips auf den, der am nächsten dran sein wird. 2. Dann gibst du geheim deine eigene Schätzung ein. 3. Auflösung: Wer war am nächsten dran? Danach kommt die nächste Frage.
@@ -2898,7 +2898,7 @@ Format pro Eintrag:
     - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wette nur auf dich selbst: richtig doppelt, falsch weg.
   - Spielkarte „Fachgebiet“:
     - Prinzip: Wer kennt sich mit dem Thema am besten aus?
-    - 1. Thema lesen, Chips auf den setzen, der am meisten weiß. 2. Geheim 3 Fragen zum Thema beantworten (am einen Handy ab 6 Spielern 2), je 4 Antworten zur Wahl. 3. Wer am meisten richtig hat, liegt vorn. Bei Gleichstand vorn gibt es keinen Bonus.
+    - 1. Thema lesen, Chips auf den setzen, der am meisten weiß. 2. Geheim 3 Fragen zum Thema beantworten (am einen Handy ab 6 Spielern 2), je 4 Antworten zur Wahl. 3. Wer am meisten richtig hat, liegt vorn. Bei Gleichstand teilen sich die Besten den Bonus.
     - Chips: Pro richtiger Antwort +50, der Beste +100. Wetten: richtig doppelt, falsch weg.
   - Spielkarte „Ganz ehrlich“:
     - Prinzip: Wie viele von euch haben das schon einmal gemacht?
@@ -2994,7 +2994,7 @@ Format pro Eintrag:
     - Chips: Genau richtig +100. Ab 6 Spielern auch um eins daneben +50.
   - Spielkarte „Fachgebiet“:
     - Prinzip: Wer kennt sich mit dem Thema am besten aus?
-    - 1. Lies das Thema und setze Chips auf den, der am meisten weiß. 2. Beantworte geheim 3 Fragen zum Thema (am einen Handy ab 6 Spielern 2), je 4 Antworten zur Wahl. 3. Wer am meisten richtig hat, liegt vorn. Bei Gleichstand vorn gibt es keinen Bonus.
+    - 1. Lies das Thema und setze Chips auf den, der am meisten weiß. 2. Beantworte geheim 3 Fragen zum Thema (am einen Handy ab 6 Spielern 2), je 4 Antworten zur Wahl. 3. Wer am meisten richtig hat, liegt vorn. Bei Gleichstand teilen sich die Besten den Bonus.
     - Chips: Pro richtiger Antwort +50, der Beste +100. Wetten: richtig doppelt, falsch weg.
   - Spielkarte „Höher oder tiefer“:
     - Prinzip: Was ist größer? Wer falsch tippt, fliegt raus.
