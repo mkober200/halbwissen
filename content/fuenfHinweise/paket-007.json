@@ -1,0 +1,5378 @@
+[
+  {
+    "id": "fh-001301",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Theophanu“",
+    "art": "person",
+    "loesung": "Theophanu",
+    "aliase": [
+      "Kaiserin Theophanu"
+    ],
+    "hinweise": [
+      "Sie stammte aus Byzanz und war wohl eine Nichte des Kaisers Johannes Tzimiskes.",
+      "Ihre Heiratsurkunde von 972 ist eine prachtvolle, purpurgefärbte Pergamentrolle.",
+      "Nach dem Tod ihres Mannes regierte sie für ihren kleinen Sohn das Reich.",
+      "Sie ist in der Kirche St. Pantaleon in Köln begraben.",
+      "Sie war die Frau Kaiser Ottos II. und die Mutter Ottos III."
+    ]
+  },
+  {
+    "id": "fh-001302",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Emmy Noether“",
+    "art": "person",
+    "loesung": "Emmy Noether",
+    "aliase": [
+      "Noether"
+    ],
+    "hinweise": [
+      "In Erlangen durfte sie zunächst nur als Gasthörerin studieren.",
+      "In Göttingen hielt sie Vorlesungen jahrelang unter dem Namen David Hilberts.",
+      "Ihr Satz verbindet Symmetrien mit Erhaltungsgrößen der Physik.",
+      "1933 musste sie in die USA fliehen und lehrte am Bryn Mawr College.",
+      "Sie gilt als bedeutendste Mathematikerin der Geschichte."
+    ]
+  },
+  {
+    "id": "fh-001303",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Albrecht Altdorfer“",
+    "art": "person",
+    "loesung": "Albrecht Altdorfer",
+    "aliase": [
+      "Altdorfer"
+    ],
+    "hinweise": [
+      "Er war Stadtbaumeister und Ratsherr in Regensburg.",
+      "Er malte eines der ersten reinen Landschaftsbilder ohne Menschen.",
+      "Er gehört zu den Malern der „Donauschule“.",
+      "Herzog Wilhelm IV. von Bayern bestellte bei ihm ein Schlachtenbild.",
+      "Sein Hauptwerk ist „Die Alexanderschlacht“ in der Alten Pinakothek."
+    ]
+  },
+  {
+    "id": "fh-001304",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Dieterich Buxtehude“",
+    "art": "person",
+    "loesung": "Dieterich Buxtehude",
+    "aliase": [
+      "Buxtehude"
+    ],
+    "hinweise": [
+      "Er stammte vermutlich aus Helsingborg.",
+      "Er war fast 40 Jahre Organist an der Marienkirche in Lübeck.",
+      "Seine Nachfolger sollten eine seiner Töchter heiraten.",
+      "Der junge Bach lief 400 Kilometer zu Fuß, um ihn zu hören.",
+      "Sein Name klingt wie eine Stadt bei Hamburg."
+    ]
+  },
+  {
+    "id": "fh-001305",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Asta Nielsen“",
+    "art": "person",
+    "loesung": "Asta Nielsen",
+    "aliase": [
+      "Nielsen"
+    ],
+    "hinweise": [
+      "Sie stammte aus Kopenhagen.",
+      "Ihr erster Film „Abgründe“ von 1910 machte sie über Nacht berühmt.",
+      "Sie spielte Hamlet als Frau.",
+      "Man nannte sie „die Duse der Kinematographie“.",
+      "Sie war der erste große Stummfilmstar in Deutschland."
+    ]
+  },
+  {
+    "id": "fh-001306",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Gottfried von Cramm“",
+    "art": "person",
+    "loesung": "Gottfried von Cramm",
+    "aliase": [
+      "Cramm",
+      "von Cramm"
+    ],
+    "hinweise": [
+      "Er stammte aus einem Adelsgeschlecht in Niedersachsen.",
+      "Er gewann zweimal die French Open.",
+      "Er verlor dreimal in Folge das Finale von Wimbledon.",
+      "Im Davis Cup 1937 verlor er ein legendäres Match gegen Don Budge.",
+      "Er war später mit der Woolworth-Erbin Barbara Hutton verheiratet."
+    ]
+  },
+  {
+    "id": "fh-001307",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Gregor MacGregor“",
+    "art": "person",
+    "loesung": "Gregor MacGregor",
+    "aliase": [
+      "MacGregor"
+    ],
+    "hinweise": [
+      "Er war schottischer Soldat und kämpfte in Südamerika mit Bolívar.",
+      "Er nannte sich „Cazique“ eines Landes in Mittelamerika.",
+      "Er verkaufte in London Anleihen und Land eines Staates, den es nicht gab.",
+      "Hunderte Siedler segelten los und fanden nur Urwald.",
+      "Er erfand das Land Poyais."
+    ]
+  },
+  {
+    "id": "fh-001308",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Haithabu“",
+    "art": "ort",
+    "loesung": "Haithabu",
+    "aliase": [
+      "Hedeby",
+      "Haddeby"
+    ],
+    "hinweise": [
+      "Ein arabischer Reisender fand um 965 den Gesang ihrer Bewohner abscheulich, schlimmer als Hundegebell.",
+      "Ein Halbkreiswall umschloss die Siedlung.",
+      "Im Hafenbecken fand man ein Wikingerschiff.",
+      "Sie liegt an der Schlei bei Schleswig.",
+      "Sie war der größte Handelsplatz der Wikinger in Deutschland."
+    ]
+  },
+  {
+    "id": "fh-001309",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Welwitschia“",
+    "art": "ding",
+    "loesung": "Welwitschia",
+    "aliase": [
+      "Welwitschia mirabilis"
+    ],
+    "hinweise": [
+      "Ein österreichischer Arzt entdeckte sie 1859 in Angola.",
+      "Sie bildet ihr ganzes Leben lang nur zwei Blätter.",
+      "Diese wachsen immer weiter und zerfasern am Ende.",
+      "Manche Exemplare sind weit über tausend Jahre alt.",
+      "Die seltsame Pflanze wächst in der Namib und ist im Wappen Namibias."
+    ]
+  },
+  {
+    "id": "fh-001310",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Saumagen“",
+    "art": "ding",
+    "loesung": "Saumagen",
+    "aliase": [
+      "Pfälzer Saumagen"
+    ],
+    "hinweise": [
+      "Er wird mit Kartoffeln, Möhren und Brät gefüllt.",
+      "Man isst ihn gern mit Sauerkraut.",
+      "Er wird oft in Scheiben geschnitten und angebraten.",
+      "Helmut Kohl servierte ihn Staatsgästen.",
+      "Er ist die bekannteste Spezialität der Pfalz."
+    ]
+  },
+  {
+    "id": "fh-001311",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Glagolitisch“",
+    "art": "ding",
+    "loesung": "Glagolitisch",
+    "aliase": [
+      "Glagoliza",
+      "Glagolitische Schrift"
+    ],
+    "hinweise": [
+      "Ihr Buchstabe für „A“ hat die Form eines Kreuzes.",
+      "Auf der kroatischen Insel Krk fand man eine berühmte Steintafel in dieser Schrift.",
+      "Ein Mönch namens Konstantin entwarf sie im 9. Jahrhundert.",
+      "Er nannte sich später Kyrill.",
+      "Sie ist die älteste Schrift der Slawen, älter als die kyrillische."
+    ]
+  },
+  {
+    "id": "fh-001312",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Pfingstochse“",
+    "art": "ding",
+    "loesung": "Pfingstochse",
+    "aliase": [
+      "Pfingstochs"
+    ],
+    "hinweise": [
+      "Er wurde früher mit Blumen und Bändern geschmückt.",
+      "Dann zog er als erster auf die Sommerweide.",
+      "Er trug manchmal einen Kranz zwischen den Hörnern.",
+      "„Herausgeputzt wie ein …“ sagt man heute noch.",
+      "Er war das geschmückte Rind beim Viehauftrieb an einem Feiertag im Frühsommer."
+    ]
+  },
+  {
+    "id": "fh-001313",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Konradin“",
+    "art": "person",
+    "loesung": "Konradin",
+    "aliase": [
+      "Konrad V."
+    ],
+    "hinweise": [
+      "Er war erst 15, als er mit einem Heer nach Italien zog.",
+      "1268 unterlag er bei Tagliacozzo Karl von Anjou.",
+      "Er wurde auf dem Marktplatz von Neapel enthauptet.",
+      "Mit ihm starb das Herrschergeschlecht in männlicher Linie aus.",
+      "Er war der letzte Staufer, ein Enkel Kaiser Friedrichs II."
+    ]
+  },
+  {
+    "id": "fh-001314",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Caroline Herschel“",
+    "art": "person",
+    "loesung": "Caroline Herschel",
+    "aliase": [
+      "Herschel"
+    ],
+    "hinweise": [
+      "Sie kam aus Hannover und war zunächst Sängerin in England.",
+      "Sie entdeckte acht Kometen.",
+      "Sie bekam als erste Frau ein Gehalt für Forschung vom britischen König.",
+      "Sie half ihrem Bruder jahrelang beim Schleifen von Teleskopspiegeln.",
+      "Ihr Bruder Wilhelm entdeckte den Uranus."
+    ]
+  },
+  {
+    "id": "fh-001315",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Veit Stoß“",
+    "art": "person",
+    "loesung": "Veit Stoß",
+    "aliase": [
+      "Stoß",
+      "Veit Stoss",
+      "Stoss"
+    ],
+    "hinweise": [
+      "Nach einer Urkundenfälschung ließ man ihm beide Wangen durchbrennen.",
+      "Er arbeitete fast 20 Jahre in Krakau.",
+      "Dort schnitzte er den riesigen Hochaltar der Marienkirche.",
+      "In der Lorenzkirche in Nürnberg hängt sein „Englischer Gruß“.",
+      "Er war neben Riemenschneider der bedeutendste Bildschnitzer der Spätgotik."
+    ]
+  },
+  {
+    "id": "fh-001316",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Georg Philipp Telemann“",
+    "art": "person",
+    "loesung": "Georg Philipp Telemann",
+    "aliase": [
+      "Telemann"
+    ],
+    "hinweise": [
+      "Er brachte sich das Spielen vieler Instrumente selbst bei.",
+      "Er war Musikdirektor der fünf Hauptkirchen Hamburgs.",
+      "Er war Taufpate von Carl Philipp Emanuel Bach.",
+      "Er schrieb über 3.000 Werke, mehr als fast jeder andere Komponist.",
+      "Zu Lebzeiten war er berühmter als Bach und Händel."
+    ]
+  },
+  {
+    "id": "fh-001317",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Emil Jannings“",
+    "art": "person",
+    "loesung": "Emil Jannings",
+    "aliase": [
+      "Jannings"
+    ],
+    "hinweise": [
+      "Er wurde in der Schweiz geboren.",
+      "Er spielte in „Der letzte Mann“ einen Hotelportier.",
+      "Er bekam 1929 den allerersten Oscar als bester Hauptdarsteller.",
+      "Mit dem Tonfilm kehrte er wegen seines Akzents zurück.",
+      "In „Der blaue Engel“ spielte er Professor Unrat."
+    ]
+  },
+  {
+    "id": "fh-001318",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Luz Long“",
+    "art": "person",
+    "loesung": "Luz Long",
+    "aliase": [
+      "Long",
+      "Carl Ludwig Long"
+    ],
+    "hinweise": [
+      "Er stammte aus Leipzig und studierte Jura.",
+      "Er hielt den deutschen Rekord im Weitsprung.",
+      "Bei Olympia 1936 gab er seinem Gegner angeblich einen Tipp für den Absprung.",
+      "Er holte Silber hinter Jesse Owens und umarmte ihn im Stadion.",
+      "Er bekam nach seinem Tod die Pierre-de-Coubertin-Medaille für Fairness."
+    ]
+  },
+  {
+    "id": "fh-001319",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Harry Domela“",
+    "art": "person",
+    "loesung": "Harry Domela",
+    "aliase": [
+      "Domela"
+    ],
+    "hinweise": [
+      "Er stammte aus dem Baltikum und war arbeitslos.",
+      "1926 gab er sich in Heidelberg und Erfurt als Adliger aus.",
+      "Man hielt ihn für einen Enkel Kaiser Wilhelms II.",
+      "Im Gefängnis schrieb er ein Buch über seinen Schwindel.",
+      "Man nannte ihn den „falschen Prinzen“."
+    ]
+  },
+  {
+    "id": "fh-001320",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Sokotra“",
+    "art": "ort",
+    "loesung": "Sokotra",
+    "aliase": [
+      "Socotra"
+    ],
+    "hinweise": [
+      "Die Insel gehört zu einem Staat, von dessen Festland sie rund 380 Kilometer entfernt liegt.",
+      "Dort wachsen Bäume, die wie umgedrehte Regenschirme aussehen.",
+      "Ihr roter Harzsaft heißt „Drachenblut“.",
+      "Ein Drittel ihrer Pflanzen gibt es nirgends sonst.",
+      "Die Insel im Indischen Ozean gehört zum Jemen."
+    ]
+  },
+  {
+    "id": "fh-001321",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Wollemie“",
+    "art": "ding",
+    "loesung": "Wollemie",
+    "aliase": [
+      "Wollemi-Kiefer",
+      "Wollemia"
+    ],
+    "hinweise": [
+      "Man kannte sie zunächst nur aus Fossilien.",
+      "Ein Ranger entdeckte 1994 einige Bäume in einer Schlucht.",
+      "Der Fundort wird bis heute geheim gehalten.",
+      "Bei Buschbränden 2019 schützten Feuerwehrleute die letzten wilden Bäume.",
+      "Der „Dinosaurierbaum“ wächst nur in einem Nationalpark bei Sydney."
+    ]
+  },
+  {
+    "id": "fh-001322",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Leipziger Allerlei“",
+    "art": "ding",
+    "loesung": "Leipziger Allerlei",
+    "aliase": [
+      "Allerlei"
+    ],
+    "hinweise": [
+      "Ursprünglich gehörten Morcheln und Flusskrebse hinein.",
+      "Es entstand der Legende nach, um Steuereintreiber zu täuschen.",
+      "Heute kommt es meist aus der Dose.",
+      "Drin sind Erbsen, Möhren, Spargel und Blumenkohl.",
+      "Das Gemüsegericht ist nach einer sächsischen Stadt benannt."
+    ]
+  },
+  {
+    "id": "fh-001323",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Ogham“",
+    "art": "ding",
+    "loesung": "Ogham",
+    "aliase": [
+      "Ogam"
+    ],
+    "hinweise": [
+      "Sie besteht aus Strichen an einer Mittellinie.",
+      "Man findet sie meist an den Kanten von Grabsteinen.",
+      "Sie ist nach einem Gott der Redekunst benannt.",
+      "Die meisten Inschriften stehen in Irland.",
+      "Sie ist die älteste Schrift der irischen Sprache."
+    ]
+  },
+  {
+    "id": "fh-001324",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Biikebrennen“",
+    "art": "ding",
+    "loesung": "Biikebrennen",
+    "aliase": [
+      "Biike"
+    ],
+    "hinweise": [
+      "Es findet am 21. Februar statt.",
+      "Ursprünglich verabschiedete man damit die Walfänger.",
+      "Danach isst man Grünkohl.",
+      "Es ist ein Feuer an der Küste.",
+      "Es ist ein nordfriesischer Brauch auf Sylt und Föhr."
+    ]
+  },
+  {
+    "id": "fh-001325",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Jan van Leiden“",
+    "art": "person",
+    "loesung": "Jan van Leiden",
+    "aliase": [
+      "Johann von Leiden",
+      "Jan Bockelson",
+      "Bockelson"
+    ],
+    "hinweise": [
+      "Er war Schneider und Laienschauspieler aus Holland.",
+      "Er führte in seiner Stadt die Vielehe ein.",
+      "Er ließ sich zum König des „Neuen Jerusalem“ ausrufen.",
+      "Sein Leichnam hing in einem Eisenkäfig am Turm der Lambertikirche.",
+      "Er führte 1534/35 das Täuferreich von Münster an."
+    ]
+  },
+  {
+    "id": "fh-001326",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Ernst Abbe“",
+    "art": "person",
+    "loesung": "Ernst Abbe",
+    "aliase": [
+      "Abbe"
+    ],
+    "hinweise": [
+      "Er war Sohn eines Spinnmeisters aus Eisenach.",
+      "Er berechnete als Erster die Grenze der Auflösung im Mikroskop.",
+      "In seinem Betrieb führte er den Achtstundentag und Gewinnbeteiligung ein.",
+      "Er gründete eine Stiftung, der das Unternehmen bis heute gehört.",
+      "Er war der Partner von Carl Zeiss in Jena."
+    ]
+  },
+  {
+    "id": "fh-001327",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Stefan Lochner“",
+    "art": "person",
+    "loesung": "Stefan Lochner",
+    "aliase": [
+      "Lochner"
+    ],
+    "hinweise": [
+      "Er stammte vom Bodensee, wohl aus Meersburg.",
+      "Albrecht Dürer zahlte Geld, um sein Altarbild sehen zu dürfen.",
+      "Seine „Muttergottes in der Rosenlaube“ hängt im Wallraf-Richartz-Museum.",
+      "Sein „Altar der Stadtpatrone“ steht heute im Kölner Dom.",
+      "Er war der wichtigste Maler der Kölner Malerschule im 15. Jahrhundert."
+    ]
+  },
+  {
+    "id": "fh-001328",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Fanny Hensel“",
+    "art": "person",
+    "loesung": "Fanny Hensel",
+    "aliase": [
+      "Hensel",
+      "Fanny Mendelssohn"
+    ],
+    "hinweise": [
+      "Ihr Vater meinte, Musik könne für sie nur Zierde sein, nie Beruf.",
+      "Einige ihrer Lieder erschienen unter dem Namen ihres Bruders.",
+      "Queen Victoria sang ein Lied von ihr und hielt es für eines von ihm.",
+      "Ihr Klavierzyklus „Das Jahr“ hat zwölf Stücke für die Monate.",
+      "Sie war die ältere Schwester von Felix Mendelssohn Bartholdy."
+    ]
+  },
+  {
+    "id": "fh-001329",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Conrad Veidt“",
+    "art": "person",
+    "loesung": "Conrad Veidt",
+    "aliase": [
+      "Veidt"
+    ],
+    "hinweise": [
+      "Er spielte den Schlafwandler Cesare in „Das Cabinet des Dr. Caligari“.",
+      "Er ging mit seiner jüdischen Frau nach England.",
+      "In „Der Mann, der lacht“ trug er ein fratzenhaftes Grinsen.",
+      "Dieses Gesicht inspirierte die Figur des Jokers.",
+      "In „Casablanca“ spielte er Major Strasser."
+    ]
+  },
+  {
+    "id": "fh-001330",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Bernd Rosemeyer“",
+    "art": "person",
+    "loesung": "Bernd Rosemeyer",
+    "aliase": [
+      "Rosemeyer"
+    ],
+    "hinweise": [
+      "Er stammte aus Lingen im Emsland und fuhr zuerst Motorradrennen.",
+      "1936 wurde er Europameister der Grand-Prix-Fahrer.",
+      "Er war mit der Fliegerin Elly Beinhorn verheiratet.",
+      "1938 starb er bei einem Rekordversuch auf der Autobahn bei Frankfurt.",
+      "Er war der Star der Silberpfeile von Auto Union."
+    ]
+  },
+  {
+    "id": "fh-001331",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Anna Anderson“",
+    "art": "person",
+    "loesung": "Anna Anderson",
+    "aliase": [
+      "Anderson",
+      "Anna Tschaikowski"
+    ],
+    "hinweise": [
+      "1920 wurde sie in Berlin aus dem Landwehrkanal gerettet.",
+      "Sie lebte zuletzt in Charlottesville in den USA.",
+      "Sie kämpfte jahrzehntelang vor Gericht um ihre Herkunft.",
+      "Ein DNA-Test zeigte später, dass sie eine Polin namens Franziska Schanzkowska war.",
+      "Sie behauptete, die gerettete Zarentochter Anastasia zu sein."
+    ]
+  },
+  {
+    "id": "fh-001332",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Kerguelen“",
+    "art": "ort",
+    "loesung": "Kerguelen",
+    "aliase": [
+      "Kerguelen-Inseln"
+    ],
+    "hinweise": [
+      "James Cook gab ihnen einen Namen, der so viel wie „Trostlosigkeit“ bedeutet.",
+      "Auf ihnen wächst ein eigener Kohl, der Seefahrer vor Skorbut schützte.",
+      "Dort gibt es eine Forschungsstation, aber keine festen Einwohner.",
+      "Sie gehören zu den Französischen Süd- und Antarktisgebieten.",
+      "Die Inselgruppe im südlichen Indischen Ozean ist nach einem bretonischen Seefahrer benannt."
+    ]
+  },
+  {
+    "id": "fh-001333",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Urweltmammutbaum“",
+    "art": "ding",
+    "loesung": "Urweltmammutbaum",
+    "aliase": [
+      "Metasequoia",
+      "Chinesisches Rotholz"
+    ],
+    "hinweise": [
+      "Paläontologen beschrieben ihn zuerst als Fossil.",
+      "In den 1940er Jahren fand man lebende Bäume in einem Dorf in China.",
+      "Anders als seine Verwandten wirft er im Herbst die Nadeln ab.",
+      "Seine Nadeln färben sich vorher rostrot.",
+      "Er gilt als „lebendes Fossil“ unter den Nadelbäumen."
+    ]
+  },
+  {
+    "id": "fh-001334",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Grüne Soße“",
+    "art": "ding",
+    "loesung": "Grüne Soße",
+    "aliase": [
+      "Frankfurter Grüne Soße",
+      "Grie Soß"
+    ],
+    "hinweise": [
+      "Goethes Mutter soll sie schon gegessen haben.",
+      "Sie besteht aus sieben Kräutern.",
+      "Dazu gehören Borretsch, Kerbel und Pimpinelle.",
+      "Man isst sie mit Eiern und Kartoffeln.",
+      "Sie ist eine Spezialität aus Frankfurt am Main."
+    ]
+  },
+  {
+    "id": "fh-001335",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Quipu“",
+    "art": "ding",
+    "loesung": "Quipu",
+    "aliase": [
+      "Khipu",
+      "Knotenschnur"
+    ],
+    "hinweise": [
+      "Sie bestehen aus einer Hauptschnur mit vielen Nebenschnüren.",
+      "Farbe und Position der Knoten trugen Bedeutung.",
+      "Man nutzte sie im Zehnersystem.",
+      "Eigens ausgebildete Beamte konnten sie lesen.",
+      "Die Inka speicherten damit Zahlen in geknoteten Schnüren."
+    ]
+  },
+  {
+    "id": "fh-001336",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Perchtenlauf“",
+    "art": "ding",
+    "loesung": "Perchtenlauf",
+    "aliase": [
+      "Perchten",
+      "Perchtenläufe"
+    ],
+    "hinweise": [
+      "Die Gestalten tragen Masken aus Holz und Felle.",
+      "Es gibt „schöne“ und „schiache“ Gestalten.",
+      "Sie ziehen in den Raunächten durch die Orte.",
+      "Sie sollen den Winter und böse Geister vertreiben.",
+      "Der Brauch ist vor allem in Salzburg und Bayern verbreitet."
+    ]
+  },
+  {
+    "id": "fh-001337",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Wat Tyler“",
+    "art": "person",
+    "loesung": "Wat Tyler",
+    "aliase": [
+      "Tyler"
+    ],
+    "hinweise": [
+      "Über sein Leben vor dem Sommer 1381 weiß man fast nichts.",
+      "Auslöser seines Aufstands war eine verhasste Kopfsteuer.",
+      "Seine Leute stürmten den Tower und töteten den Erzbischof von Canterbury.",
+      "Bei Verhandlungen in Smithfield erstach ihn der Bürgermeister von London.",
+      "Er führte den großen englischen Bauernaufstand gegen Richard II. an."
+    ]
+  },
+  {
+    "id": "fh-001338",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Martin Waldseemüller“",
+    "art": "person",
+    "loesung": "Martin Waldseemüller",
+    "aliase": [
+      "Waldseemüller"
+    ],
+    "hinweise": [
+      "Er arbeitete in Saint-Dié in Lothringen.",
+      "1507 schuf er eine riesige Weltkarte aus zwölf Blättern.",
+      "Das einzige erhaltene Exemplar kaufte 2003 die US-Kongressbibliothek.",
+      "Auf dieser Karte steht ein Name, der dort zum ersten Mal auftaucht.",
+      "Er benannte die Neue Welt nach Amerigo Vespucci."
+    ]
+  },
+  {
+    "id": "fh-001339",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Angelika Kauffmann“",
+    "art": "person",
+    "loesung": "Angelika Kauffmann",
+    "aliase": [
+      "Kauffmann",
+      "Angelica Kauffman"
+    ],
+    "hinweise": [
+      "Sie wuchs in Graubünden und Vorarlberg auf.",
+      "Sie gehörte 1768 zu den Gründungsmitgliedern der Royal Academy in London.",
+      "In Rom war ihr Haus ein Treffpunkt für Künstler und Reisende.",
+      "Sie malte Goethe während seiner Italienreise.",
+      "Sie war die berühmteste Malerin des Klassizismus."
+    ]
+  },
+  {
+    "id": "fh-001340",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Albert Lortzing“",
+    "art": "person",
+    "loesung": "Albert Lortzing",
+    "aliase": [
+      "Lortzing"
+    ],
+    "hinweise": [
+      "Er stammte aus einer Berliner Schauspielerfamilie.",
+      "Er stand selbst als Sänger und Schauspieler auf der Bühne.",
+      "Seine Oper „Der Wildschütz“ ist eine Komödie.",
+      "Er starb verarmt 1851 in Berlin.",
+      "Er schrieb die Oper „Zar und Zimmermann“."
+    ]
+  },
+  {
+    "id": "fh-001341",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Lotte Reiniger“",
+    "art": "person",
+    "loesung": "Lotte Reiniger",
+    "aliase": [
+      "Reiniger"
+    ],
+    "hinweise": [
+      "Sie schnitt schon als Kind Figuren aus Papier.",
+      "Sie arbeitete mit Paul Wegener und schnitt Titel für seine Filme.",
+      "Ihr Film „Die Abenteuer des Prinzen Achmed“ entstand 1926.",
+      "Er gilt als ältester erhaltener abendfüllender Animationsfilm.",
+      "Sie war die Meisterin des Scherenschnittfilms."
+    ]
+  },
+  {
+    "id": "fh-001342",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Rudolf Caracciola“",
+    "art": "person",
+    "loesung": "Rudolf Caracciola",
+    "aliase": [
+      "Caracciola"
+    ],
+    "hinweise": [
+      "Er stammte aus Remagen am Rhein.",
+      "Er gewann 1926 den ersten Großen Preis von Deutschland im Regen.",
+      "Man nannte ihn „Regenmeister“.",
+      "Er wurde dreimal Europameister der Grand-Prix-Fahrer.",
+      "Er war der erfolgreichste Silberpfeil-Pilot von Mercedes."
+    ]
+  },
+  {
+    "id": "fh-001343",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Han van Meegeren“",
+    "art": "person",
+    "loesung": "Han van Meegeren",
+    "aliase": [
+      "van Meegeren",
+      "Meegeren"
+    ],
+    "hinweise": [
+      "Er war Maler aus Deventer und fühlte sich von Kritikern verkannt.",
+      "Er verkaufte ein Bild an Hermann Göring.",
+      "Nach dem Krieg wurde er als Kollaborateur verhaftet.",
+      "Um sich zu retten, malte er vor Zeugen ein weiteres Bild.",
+      "Er fälschte Bilder von Vermeer."
+    ]
+  },
+  {
+    "id": "fh-001344",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „St. Kilda“",
+    "art": "ort",
+    "loesung": "St. Kilda",
+    "aliase": [
+      "Saint Kilda",
+      "Hirta"
+    ],
+    "hinweise": [
+      "Ihre Bewohner fingen Seevögel an Klippen und lebten davon.",
+      "Jeden Morgen hielten die Männer eine Art Parlament ab.",
+      "1930 ließen sich die letzten 36 Bewohner aufs Festland bringen.",
+      "Dort lebt eine eigene, sehr alte Schafrasse.",
+      "Die abgelegene Inselgruppe liegt weit draußen westlich der Äußeren Hebriden."
+    ]
+  },
+  {
+    "id": "fh-001345",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Grannenkiefer“",
+    "art": "ding",
+    "loesung": "Grannenkiefer",
+    "aliase": [
+      "Langlebige Kiefer",
+      "Bristlecone-Kiefer"
+    ],
+    "hinweise": [
+      "Ein Doktorand fällte 1964 aus Versehen eines der ältesten Exemplare.",
+      "Ihre Nadeln bleiben bis zu 40 Jahre am Zweig.",
+      "Sie wächst in den White Mountains in Kalifornien.",
+      "Ein Exemplar namens „Methusalem“ ist über 4.800 Jahre alt.",
+      "Sie gehört zu den ältesten Bäumen der Welt."
+    ]
+  },
+  {
+    "id": "fh-001346",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Halve Hahn“",
+    "art": "ding",
+    "loesung": "Halve Hahn",
+    "aliase": [
+      "Halver Hahn",
+      "Halber Hahn"
+    ],
+    "hinweise": [
+      "Wer ihn bestellt, bekommt kein Geflügel.",
+      "Er besteht aus einem Roggenbrötchen.",
+      "Dazu gibt es mittelalten Gouda, Senf und Zwiebeln.",
+      "Der Name kommt angeblich von einem Scherz bei einer Feier.",
+      "Er ist ein Klassiker in Kölner Brauhäusern."
+    ]
+  },
+  {
+    "id": "fh-001347",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Rongorongo“",
+    "art": "ding",
+    "loesung": "Rongorongo",
+    "aliase": [],
+    "hinweise": [
+      "Es gibt nur etwa zwei Dutzend Holztafeln damit.",
+      "Jede zweite Zeile steht auf dem Kopf.",
+      "Man muss die Tafel beim Lesen also drehen.",
+      "Bis heute hat niemand sie entziffert.",
+      "Die Zeichen stammen von der Osterinsel."
+    ]
+  },
+  {
+    "id": "fh-001348",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Käthe-Kruse-Puppe“",
+    "art": "ding",
+    "loesung": "Käthe-Kruse-Puppe",
+    "aliase": [
+      "Käthe Kruse",
+      "Käthe-Kruse-Puppen"
+    ],
+    "hinweise": [
+      "Die erste entstand aus einem Handtuch mit einer Kartoffel als Kopf.",
+      "Die Erfinderin war mit einem Bildhauer verheiratet.",
+      "Ihre Werkstatt lag in Bad Kösen.",
+      "Die Puppen sind weich und sollten ein echtes Kind nachahmen.",
+      "Sie ist nach ihrer Erfinderin benannt und heute in Donauwörth zu Hause."
+    ]
+  },
+  {
+    "id": "fh-001349",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Johann Friedrich Struensee“",
+    "art": "person",
+    "loesung": "Johann Friedrich Struensee",
+    "aliase": [
+      "Struensee"
+    ],
+    "hinweise": [
+      "Er war Pfarrerssohn aus Halle und Stadtarzt in Altona.",
+      "Er wurde Leibarzt eines unberechenbaren jungen Königs.",
+      "In 16 Monaten erließ er über tausend Verordnungen, etwa zur Pressefreiheit.",
+      "Seine Affäre mit Königin Caroline Mathilde kostete ihn 1772 den Kopf.",
+      "Er regierte als deutscher Minister faktisch Dänemark."
+    ]
+  },
+  {
+    "id": "fh-001350",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Martin Behaim“",
+    "art": "person",
+    "loesung": "Martin Behaim",
+    "aliase": [
+      "Behaim"
+    ],
+    "hinweise": [
+      "Er war Tuchhändler aus Nürnberg und lebte auf den Azoren.",
+      "Er nahm angeblich an portugiesischen Fahrten nach Afrika teil.",
+      "Sein berühmtes Werk nannte man „Erdapfel“.",
+      "Darauf fehlt Amerika, weil es kurz zuvor entstand.",
+      "Er schuf 1492 den ältesten erhaltenen Globus."
+    ]
+  },
+  {
+    "id": "fh-001351",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Johann Heinrich Füssli“",
+    "art": "person",
+    "loesung": "Johann Heinrich Füssli",
+    "aliase": [
+      "Füssli",
+      "Henry Fuseli",
+      "Fuseli"
+    ],
+    "hinweise": [
+      "Er war ausgebildeter Pfarrer aus Zürich.",
+      "In London passte er seinen Namen der englischen Aussprache an.",
+      "Er schuf eine Galerie mit Bildern zu Milton.",
+      "Mary Wollstonecraft verliebte sich in ihn.",
+      "Sein Bild „Der Nachtmahr“ zeigt einen Dämon auf der Brust einer Schlafenden."
+    ]
+  },
+  {
+    "id": "fh-001352",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Hanns Eisler“",
+    "art": "person",
+    "loesung": "Hanns Eisler",
+    "aliase": [
+      "Eisler"
+    ],
+    "hinweise": [
+      "Er war Schüler von Arnold Schönberg.",
+      "Er schrieb viel Musik zu Stücken von Bertolt Brecht.",
+      "In Hollywood wurde er für Filmmusik für den Oscar nominiert.",
+      "Er wurde in der McCarthy-Zeit aus den USA ausgewiesen.",
+      "Er komponierte die Nationalhymne der DDR."
+    ]
+  },
+  {
+    "id": "fh-001353",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Erich von Stroheim“",
+    "art": "person",
+    "loesung": "Erich von Stroheim",
+    "aliase": [
+      "Stroheim"
+    ],
+    "hinweise": [
+      "Er war Sohn eines Hutmachers aus Wien und gab sich als Adliger aus.",
+      "Sein Film „Gier“ war ursprünglich über neun Stunden lang.",
+      "Man nannte ihn „den Mann, den man gerne hasst“.",
+      "In „Die große Illusion“ spielte er einen Lageroffizier mit Halskrause.",
+      "In „Boulevard der Dämmerung“ spielte er Butler Max."
+    ]
+  },
+  {
+    "id": "fh-001354",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Helmut Recknagel“",
+    "art": "person",
+    "loesung": "Helmut Recknagel",
+    "aliase": [
+      "Recknagel"
+    ],
+    "hinweise": [
+      "Er stammte aus Steinbach-Hallenberg in Thüringen.",
+      "Er war der erste Nicht-Skandinavier, der am Holmenkollen gewann.",
+      "Er sprang noch mit nach vorn gestreckten Armen.",
+      "1960 holte er in Squaw Valley Olympiagold.",
+      "Er gewann als erster Deutscher die Vierschanzentournee."
+    ]
+  },
+  {
+    "id": "fh-001355",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Cottingley-Feen“",
+    "art": "ding",
+    "loesung": "Cottingley-Feen",
+    "aliase": [
+      "Feen von Cottingley",
+      "Cottingley Fairies"
+    ],
+    "hinweise": [
+      "Zwei Cousinen machten die Bilder mit einer geliehenen Kamera.",
+      "Arthur Conan Doyle hielt die Bilder für echt.",
+      "Die Figuren waren aus einem Kinderbuch ausgeschnitten und mit Hutnadeln befestigt.",
+      "Erst 1983 gaben die Frauen den Schwindel zu.",
+      "Auf den Fotos von 1917 tanzen kleine Elfen um Mädchen in Yorkshire."
+    ]
+  },
+  {
+    "id": "fh-001356",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Skellig Michael“",
+    "art": "ort",
+    "loesung": "Skellig Michael",
+    "aliase": [
+      "Skellig",
+      "Sceilg Mhichíl"
+    ],
+    "hinweise": [
+      "Mönche bauten dort Hütten aus Stein, die wie Bienenkörbe aussehen.",
+      "Über 600 Stufen führen zum Kloster hinauf.",
+      "Wikinger überfielen das Kloster im 9. Jahrhundert.",
+      "Am Ende von „Star Wars: Das Erwachen der Macht“ lebt Luke Skywalker dort.",
+      "Die Felseninsel liegt vor der Südwestküste Irlands."
+    ]
+  },
+  {
+    "id": "fh-001357",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Hoatzin“",
+    "art": "ding",
+    "loesung": "Hoatzin",
+    "aliase": [
+      "Schopfhuhn"
+    ],
+    "hinweise": [
+      "Er verdaut Blätter wie eine Kuh mit Hilfe von Bakterien.",
+      "Deshalb riecht er nach Mist.",
+      "Seine Küken haben Krallen an den Flügeln.",
+      "Sie lassen sich bei Gefahr ins Wasser fallen und klettern zurück.",
+      "Der seltsame Vogel lebt am Amazonas und ist Nationalvogel von Guyana."
+    ]
+  },
+  {
+    "id": "fh-001358",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Handkäs mit Musik“",
+    "art": "ding",
+    "loesung": "Handkäs mit Musik",
+    "aliase": [
+      "Handkäse mit Musik",
+      "Handkäs"
+    ],
+    "hinweise": [
+      "Er ist ein Sauermilchkäse mit sehr wenig Fett.",
+      "Man formte ihn früher mit der Hand.",
+      "Er wird mit Zwiebeln, Essig und Öl angerichtet.",
+      "Die „Musik“ bezieht sich angeblich auf die Wirkung der Zwiebeln.",
+      "Er gehört zu Hessen wie Apfelwein."
+    ]
+  },
+  {
+    "id": "fh-001359",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Zimbrisch“",
+    "art": "ding",
+    "loesung": "Zimbrisch",
+    "aliase": [
+      "Zimbern"
+    ],
+    "hinweise": [
+      "Sprecher leben in Dörfern auf Hochebenen bei Vicenza.",
+      "Die Sprache entwickelte sich aus dem Bairischen des Mittelalters.",
+      "Bekannt ist das Dorf Lusern im Trentino.",
+      "Die Sprecher galten früher als Nachfahren eines germanischen Stammes, der gegen Rom kämpfte.",
+      "Sie ist eine alte deutsche Sprachinsel in Norditalien."
+    ]
+  },
+  {
+    "id": "fh-001360",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Harzer Roller“",
+    "art": "ding",
+    "loesung": "Harzer Roller",
+    "aliase": [
+      "Harzer Edelroller"
+    ],
+    "hinweise": [
+      "Bergleute nahmen solche Tiere mit unter Tage.",
+      "Sie warnten vor Grubengas.",
+      "Sie wurden in St. Andreasberg gezüchtet.",
+      "Man verschickte sie in Holzkäfigen bis nach Amerika.",
+      "Er ist ein besonders gut singender Kanarienvogel."
+    ]
+  },
+  {
+    "id": "fh-001361",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Skanderbeg“",
+    "art": "person",
+    "loesung": "Skanderbeg",
+    "aliase": [
+      "Gjergj Kastrioti",
+      "Georg Kastriota"
+    ],
+    "hinweise": [
+      "Als Kind kam er als Geisel an den Hof des Sultans.",
+      "Dort machte er als Offizier Karriere und bekam einen türkischen Ehrennamen.",
+      "1443 lief er über und kehrte in seine Heimat zurück.",
+      "Er verteidigte 25 Jahre lang die Festung Kruja gegen die Osmanen.",
+      "Er ist der Nationalheld Albaniens; sein Helm trägt einen Ziegenkopf."
+    ]
+  },
+  {
+    "id": "fh-001362",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Regiomontanus“",
+    "art": "person",
+    "loesung": "Regiomontanus",
+    "aliase": [
+      "Johannes Müller",
+      "Johannes Regiomontanus"
+    ],
+    "hinweise": [
+      "In Nürnberg druckte er astronomische Bücher in eigener Werkstatt.",
+      "Er benannte sich auf Latein nach seiner fränkischen Heimatstadt.",
+      "Kolumbus soll mit seinen Tabellen eine Mondfinsternis vorhergesagt haben.",
+      "Der Papst holte ihn zur Kalenderreform nach Rom, wo er starb.",
+      "Er war der bedeutendste deutsche Astronom des 15. Jahrhunderts."
+    ]
+  },
+  {
+    "id": "fh-001363",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Heinrich Zille“",
+    "art": "person",
+    "loesung": "Heinrich Zille",
+    "aliase": [
+      "Zille"
+    ],
+    "hinweise": [
+      "Er arbeitete 30 Jahre als Lithograf bei der Photographischen Gesellschaft.",
+      "Er fotografierte Hinterhöfe und Rummelplätze.",
+      "Man nannte ihn „Pinselheinrich“.",
+      "Er zeichnete das „Milljöh“ der armen Leute.",
+      "Er war der Zeichner des Berliner Hinterhoflebens um 1900."
+    ]
+  },
+  {
+    "id": "fh-001364",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Erich Wolfgang Korngold“",
+    "art": "person",
+    "loesung": "Erich Wolfgang Korngold",
+    "aliase": [
+      "Korngold"
+    ],
+    "hinweise": [
+      "Gustav Mahler nannte ihn als Kind ein Genie.",
+      "Seine Oper „Die tote Stadt“ war in den 1920ern ein Welterfolg.",
+      "Er floh aus Wien nach Hollywood.",
+      "Er bekam einen Oscar für „Robin Hood, König der Vagabunden“.",
+      "Er gilt als Vater der großen Hollywood-Filmmusik."
+    ]
+  },
+  {
+    "id": "fh-001365",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Yasujirō Ozu“",
+    "art": "person",
+    "loesung": "Yasujirō Ozu",
+    "aliase": [
+      "Ozu",
+      "Yasujiro Ozu"
+    ],
+    "hinweise": [
+      "Er filmte oft aus der Höhe eines Menschen, der auf einer Tatami sitzt.",
+      "Viele seiner Filme heißen nach Jahreszeiten, etwa „Später Frühling“.",
+      "Er lebte bis zu ihrem Tod mit seiner Mutter zusammen.",
+      "Wim Wenders drehte über ihn „Tokyo-Ga“.",
+      "Sein Film „Die Reise nach Tokio“ gilt als einer der besten aller Zeiten."
+    ]
+  },
+  {
+    "id": "fh-001366",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Roland Matthes“",
+    "art": "person",
+    "loesung": "Roland Matthes",
+    "aliase": [
+      "Matthes"
+    ],
+    "hinweise": [
+      "Er stammte aus Thüringen und schwamm für Erfurt.",
+      "Er blieb sieben Jahre lang in seiner Disziplin ungeschlagen.",
+      "Er gewann vier olympische Goldmedaillen.",
+      "Man nannte ihn den „Rolls-Royce des Schwimmsports“.",
+      "Er war mit der Schwimmerin Kornelia Ender verheiratet."
+    ]
+  },
+  {
+    "id": "fh-001367",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Cardiff-Riese“",
+    "art": "ding",
+    "loesung": "Cardiff-Riese",
+    "aliase": [
+      "Cardiff Giant"
+    ],
+    "hinweise": [
+      "Ein Zigarrenhändler ließ die Figur aus Gips meißeln.",
+      "Arbeiter „fanden“ sie 1869 beim Brunnengraben auf einer Farm.",
+      "Leute zahlten Eintritt, um sie zu sehen.",
+      "P. T. Barnum ließ eine Kopie anfertigen und zeigte die als echt.",
+      "Sie sollte ein versteinerter Mensch aus biblischer Zeit sein."
+    ]
+  },
+  {
+    "id": "fh-001368",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Skara Brae“",
+    "art": "ort",
+    "loesung": "Skara Brae",
+    "aliase": [],
+    "hinweise": [
+      "Ein Sturm legte 1850 die Siedlung frei.",
+      "Die Häuser haben Betten und Regale aus Steinplatten.",
+      "Sie ist älter als Stonehenge und die Pyramiden von Gizeh.",
+      "Sie liegt auf den Orkney-Inseln.",
+      "Sie ist das besterhaltene Steinzeitdorf Nordeuropas."
+    ]
+  },
+  {
+    "id": "fh-001369",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Schuhschnabel“",
+    "art": "ding",
+    "loesung": "Schuhschnabel",
+    "aliase": [
+      "Abu Markub"
+    ],
+    "hinweise": [
+      "Er kann stundenlang regungslos im Sumpf stehen.",
+      "Er klappert laut mit dem Schnabel.",
+      "Er frisst sogar kleine Krokodile und Lungenfische.",
+      "Er lebt in den Papyrussümpfen Ostafrikas.",
+      "Sein riesiger Schnabel sieht aus wie ein Holzschuh."
+    ]
+  },
+  {
+    "id": "fh-001370",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Linzer Torte“",
+    "art": "ding",
+    "loesung": "Linzer Torte",
+    "aliase": [
+      "Linzertorte"
+    ],
+    "hinweise": [
+      "Sie gilt als älteste Torte der Welt mit bekanntem Rezept.",
+      "Ein Rezept von 1653 liegt in einem Kloster in Admont.",
+      "Der Teig enthält Nüsse und Zimt.",
+      "Oben liegt ein Gitter aus Teig.",
+      "Darunter ist Johannisbeer- oder Himbeermarmelade, typisch für eine österreichische Stadt."
+    ]
+  },
+  {
+    "id": "fh-001371",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Saterfriesisch“",
+    "art": "ding",
+    "loesung": "Saterfriesisch",
+    "aliase": [
+      "Saterländisch",
+      "Seeltersk"
+    ],
+    "hinweise": [
+      "Sie wird vor allem in drei Dörfern gesprochen: Ramsloh, Strücklingen und Scharrel.",
+      "Die Gegend war früher von Mooren umgeben und schwer zu erreichen.",
+      "Sie hat nur noch etwa 2.000 Sprecher.",
+      "Sie liegt im Landkreis Cloppenburg.",
+      "Sie ist der letzte lebende Rest der alten friesischen Sprache Ostfrieslands."
+    ]
+  },
+  {
+    "id": "fh-001372",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Nzinga“",
+    "art": "person",
+    "loesung": "Nzinga",
+    "aliase": [
+      "Njinga",
+      "Königin Nzinga",
+      "Ana de Sousa"
+    ],
+    "hinweise": [
+      "Bei Verhandlungen bekam sie keinen Stuhl und setzte sich auf den Rücken einer Dienerin.",
+      "Sie ließ sich taufen und nahm einen portugiesischen Namen an.",
+      "Sie herrschte über die Reiche Ndongo und Matamba.",
+      "Sie kämpfte jahrzehntelang gegen die portugiesischen Kolonialherren.",
+      "Die Königin aus dem 17. Jahrhundert ist eine Nationalheldin Angolas."
+    ]
+  },
+  {
+    "id": "fh-001373",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Athanasius Kircher“",
+    "art": "person",
+    "loesung": "Athanasius Kircher",
+    "aliase": [
+      "Kircher"
+    ],
+    "hinweise": [
+      "Der Jesuit ließ sich in den Krater des Vesuvs abseilen.",
+      "Er beschrieb eine Orgel, die mit Katzen gespielt werden sollte.",
+      "Er versuchte vergeblich, die Hieroglyphen zu entschlüsseln.",
+      "In Rom baute er ein berühmtes Museum voller Kuriositäten auf.",
+      "Der Universalgelehrte des Barock stammte aus Geisa in der Rhön."
+    ]
+  },
+  {
+    "id": "fh-001374",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Gabriele Münter“",
+    "art": "person",
+    "loesung": "Gabriele Münter",
+    "aliase": [
+      "Münter"
+    ],
+    "hinweise": [
+      "Sie reiste mit ihrer Schwester zwei Jahre durch die USA.",
+      "In Murnau kaufte sie ein Haus, das man „Russenhaus“ nannte.",
+      "Sie war lange die Lebensgefährtin von Wassily Kandinsky.",
+      "Sie versteckte seine Bilder in der NS-Zeit in ihrem Keller.",
+      "Sie gehörte zum Kreis des „Blauen Reiters“."
+    ]
+  },
+  {
+    "id": "fh-001375",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Claire Waldoff“",
+    "art": "person",
+    "loesung": "Claire Waldoff",
+    "aliase": [
+      "Waldoff"
+    ],
+    "hinweise": [
+      "Sie stammte aus Gelsenkirchen.",
+      "Sie trug Krawatte und kurzes Haar.",
+      "Ihr Lied „Hermann heeßt er“ wurde ein Berliner Gassenhauer.",
+      "Ihr Lied „Wer schmeißt denn da mit Lehm?“ ist ein Klassiker.",
+      "Sie war der Star des Berliner Kabaretts der 1920er Jahre."
+    ]
+  },
+  {
+    "id": "fh-001376",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Andrei Tarkowski“",
+    "art": "person",
+    "loesung": "Andrei Tarkowski",
+    "aliase": [
+      "Tarkowski",
+      "Tarkovsky"
+    ],
+    "hinweise": [
+      "Sein Vater Arseni war ein bekannter Dichter.",
+      "Sein Film „Iwans Kindheit“ gewann in Venedig den Goldenen Löwen.",
+      "Er drehte „Andrej Rubljow“ über einen Ikonenmaler.",
+      "Sein Film „Stalker“ spielt in einer verbotenen Zone.",
+      "Er drehte „Solaris“ nach Stanisław Lem."
+    ]
+  },
+  {
+    "id": "fh-001377",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Sonja Henie“",
+    "art": "person",
+    "loesung": "Sonja Henie",
+    "aliase": [
+      "Henie"
+    ],
+    "hinweise": [
+      "Sie startete schon mit elf Jahren bei Olympia.",
+      "Sie trug als eine der Ersten kurze Röcke und weiße Schlittschuhe.",
+      "Sie gewann zehn Weltmeistertitel in Folge.",
+      "Sie wurde danach ein Filmstar in Hollywood.",
+      "Die Norwegerin holte dreimal Olympiagold im Eiskunstlauf."
+    ]
+  },
+  {
+    "id": "fh-001378",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Fidschi-Meerjungfrau“",
+    "art": "ding",
+    "loesung": "Fidschi-Meerjungfrau",
+    "aliase": [
+      "Feejee-Meerjungfrau",
+      "FeeJee Mermaid"
+    ],
+    "hinweise": [
+      "Japanische Fischer stellten solche Figuren her.",
+      "Sie bestand aus dem Oberkörper eines Affen und einem Fischschwanz.",
+      "P. T. Barnum stellte sie 1842 in New York aus.",
+      "Viele hielten sie für ein echtes Tier.",
+      "Sie sollte eine Meerjungfrau aus der Südsee sein."
+    ]
+  },
+  {
+    "id": "fh-001379",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Çatalhöyük“",
+    "art": "ort",
+    "loesung": "Çatalhöyük",
+    "aliase": [
+      "Catalhöyük",
+      "Catal Hüyük",
+      "Çatal Hüyük"
+    ],
+    "hinweise": [
+      "Die Häuser hatten keine Türen, man stieg durchs Dach hinein.",
+      "Die Toten wurden unter dem Fußboden begraben.",
+      "An einer Wand fand man ein Bild, das als ältester Stadtplan gilt.",
+      "Der Ort liegt in der Konya-Ebene.",
+      "Die Jungsteinzeit-Siedlung in Anatolien gilt als eine der ersten Städte."
+    ]
+  },
+  {
+    "id": "fh-001380",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Sekretär“",
+    "art": "ding",
+    "loesung": "Sekretär",
+    "aliase": [
+      "Sekretärvogel",
+      "Sekretärsvogel"
+    ],
+    "hinweise": [
+      "Er tötet Schlangen mit Fußtritten.",
+      "Er ist im Wappen des Sudan und Südafrikas abgebildet.",
+      "Er läuft am Tag bis zu 30 Kilometer zu Fuß.",
+      "Er hat sehr lange Beine wie ein Kranich, ist aber ein Greifvogel.",
+      "Seine Kopffedern sehen aus wie Federkiele hinter einem Ohr."
+    ]
+  },
+  {
+    "id": "fh-001381",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Mole poblano“",
+    "art": "ding",
+    "loesung": "Mole poblano",
+    "aliase": [
+      "Mole"
+    ],
+    "hinweise": [
+      "Sie hat oft über 20 Zutaten.",
+      "Dazu gehören mehrere Chilisorten und Nüsse.",
+      "Nonnen in Puebla sollen sie erfunden haben.",
+      "Eine wichtige Zutat ist bittere Schokolade.",
+      "Die dunkle Soße ist ein Nationalgericht Mexikos, oft mit Truthahn."
+    ]
+  },
+  {
+    "id": "fh-001382",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Pennsylvania Dutch“",
+    "art": "ding",
+    "loesung": "Pennsylvania Dutch",
+    "aliase": [
+      "Pennsylvanisch",
+      "Pennsilfaanisch",
+      "Pennsylvaniadeutsch"
+    ],
+    "hinweise": [
+      "Sie geht auf Dialekte aus der Pfalz zurück.",
+      "Viele Amische sprechen sie im Alltag.",
+      "Ihr englischer Name klingt nach Niederländisch, gemeint ist aber „Deutsch“.",
+      "Auch viele Mennoniten in Ohio und im Nordosten der USA sprechen sie.",
+      "Sie ist eine deutsche Mundart in den USA."
+    ]
+  },
+  {
+    "id": "fh-001383",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Menelik II.“",
+    "art": "person",
+    "loesung": "Menelik II.",
+    "aliase": [
+      "Menelik",
+      "Menelik der Zweite"
+    ],
+    "hinweise": [
+      "Er führte seine Herkunft auf König Salomo und die Königin von Saba zurück.",
+      "Er ließ massenhaft Eukalyptusbäume aus Australien pflanzen.",
+      "Seine Frau Taytu wählte den Ort seiner neuen Hauptstadt aus.",
+      "1896 schlugen seine Truppen ein italienisches Heer bei Adwa.",
+      "Der Kaiser von Äthiopien gründete Addis Abeba."
+    ]
+  },
+  {
+    "id": "fh-001384",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Évariste Galois“",
+    "art": "person",
+    "loesung": "Évariste Galois",
+    "aliase": [
+      "Galois",
+      "Evariste Galois"
+    ],
+    "hinweise": [
+      "Er fiel zweimal durch die Aufnahmeprüfung der École polytechnique.",
+      "Er saß als Republikaner im Gefängnis Sainte-Pélagie.",
+      "In der Nacht vor einem Duell schrieb er seine Ideen nieder.",
+      "Er starb mit 20 Jahren an den Folgen des Duells.",
+      "Nach ihm ist eine Theorie zur Lösbarkeit von Gleichungen benannt."
+    ]
+  },
+  {
+    "id": "fh-001385",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Lyonel Feininger“",
+    "art": "person",
+    "loesung": "Lyonel Feininger",
+    "aliase": [
+      "Feininger"
+    ],
+    "hinweise": [
+      "Er wurde in New York geboren und zeichnete Comics für die „Chicago Tribune“.",
+      "Er malte die Dorfkirche von Gelmeroda immer wieder.",
+      "Sein Holzschnitt einer Kathedrale war das Titelbild des Bauhaus-Manifests.",
+      "Er war der erste Meister, den Walter Gropius ans Bauhaus holte.",
+      "Er ist bekannt für kristallin zersplitterte Kirchen und Segelschiffe."
+    ]
+  },
+  {
+    "id": "fh-001386",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Django Reinhardt“",
+    "art": "person",
+    "loesung": "Django Reinhardt",
+    "aliase": [
+      "Reinhardt"
+    ],
+    "hinweise": [
+      "Bei einem Wohnwagenbrand verletzte er sich die linke Hand schwer.",
+      "Danach spielte er seine Soli fast nur mit zwei Fingern.",
+      "Mit dem Geiger Stéphane Grappelli gründete er das Quintette du Hot Club de France.",
+      "Sein bekanntestes Stück heißt „Nuages“.",
+      "Er war der berühmteste Jazzgitarrist Europas."
+    ]
+  },
+  {
+    "id": "fh-001387",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Vittorio De Sica“",
+    "art": "person",
+    "loesung": "Vittorio De Sica",
+    "aliase": [
+      "De Sica"
+    ],
+    "hinweise": [
+      "Er war zuerst ein beliebter Schlagersänger und Schauspieler.",
+      "Er drehte „Schuhputzer“ mit Straßenkindern.",
+      "Er spielte in Rossellinis „Der falsche General“.",
+      "Er drehte „Gestern, heute und morgen“ mit Sophia Loren.",
+      "Sein Film „Fahrraddiebe“ ist ein Klassiker des Neorealismus."
+    ]
+  },
+  {
+    "id": "fh-001388",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Ulrich Salchow“",
+    "art": "person",
+    "loesung": "Ulrich Salchow",
+    "aliase": [
+      "Salchow"
+    ],
+    "hinweise": [
+      "Er stammte aus Kopenhagen und startete für Schweden.",
+      "Er wurde zehnmal Weltmeister im Eiskunstlauf.",
+      "1908 gewann er in London das erste olympische Gold im Eiskunstlauf.",
+      "Er war später Präsident des Eislauf-Weltverbands.",
+      "Ein Sprung, bei dem man von der hinteren Innenkante abspringt, trägt seinen Namen."
+    ]
+  },
+  {
+    "id": "fh-001389",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Bagdad-Batterie“",
+    "art": "ding",
+    "loesung": "Bagdad-Batterie",
+    "aliase": [
+      "Batterie von Bagdad"
+    ],
+    "hinweise": [
+      "Sie besteht aus einem Tongefäß mit einem Kupferzylinder und einem Eisenstab.",
+      "Sie stammt wohl aus der Zeit der Parther.",
+      "Wilhelm König beschrieb sie 1938.",
+      "Manche glauben, man habe damit Gegenstände vergoldet.",
+      "Sie gilt manchen als antike Stromquelle aus dem Irak."
+    ]
+  },
+  {
+    "id": "fh-001390",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Hattuša“",
+    "art": "ort",
+    "loesung": "Hattuša",
+    "aliase": [
+      "Hattusa",
+      "Hattuscha"
+    ],
+    "hinweise": [
+      "Hier fand man den ältesten erhaltenen Friedensvertrag der Welt.",
+      "Archäologen fanden Tausende Tontafeln mit Keilschrift.",
+      "Das Löwentor bewacht die Stadtmauer.",
+      "Sie liegt in Zentralanatolien, östlich von Ankara.",
+      "Sie war die Hauptstadt der Hethiter."
+    ]
+  },
+  {
+    "id": "fh-001391",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Kea“",
+    "art": "ding",
+    "loesung": "Kea",
+    "aliase": [
+      "Bergpapagei"
+    ],
+    "hinweise": [
+      "Er lebt in den Bergen der Südinsel Neuseelands.",
+      "Er reißt gern Gummidichtungen an Autos ab.",
+      "Er gilt als einer der klügsten Vögel.",
+      "Er ist ein großer olivgrüner Vogel mit orangem Unterflügel.",
+      "Er ist der einzige Papagei, der im Hochgebirge mit Schnee lebt."
+    ]
+  },
+  {
+    "id": "fh-001392",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Natto“",
+    "art": "ding",
+    "loesung": "Natto",
+    "aliase": [
+      "Nattō"
+    ],
+    "hinweise": [
+      "Ein Bakterium aus Reisstroh lässt die Bohnen gären.",
+      "Wenn man umrührt, ziehen sie lange Fäden.",
+      "Viele Ausländer mögen den Geruch nicht.",
+      "Man isst es in Japan oft zum Frühstück mit Reis.",
+      "Es besteht aus fermentierten Sojabohnen."
+    ]
+  },
+  {
+    "id": "fh-001393",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Maltesisch“",
+    "art": "ding",
+    "loesung": "Maltesisch",
+    "aliase": [
+      "Malti"
+    ],
+    "hinweise": [
+      "Sie ist die einzige semitische Amtssprache der EU.",
+      "Sie wird mit lateinischen Buchstaben geschrieben.",
+      "Viele Wörter stammen aus dem Italienischen und Englischen.",
+      "„Grazzi“ heißt „danke“.",
+      "Sie wird auf einer Insel im Mittelmeer zwischen Sizilien und Afrika gesprochen."
+    ]
+  },
+  {
+    "id": "fh-001394",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Tokugawa Ieyasu“",
+    "art": "person",
+    "loesung": "Tokugawa Ieyasu",
+    "aliase": [
+      "Ieyasu",
+      "Tokugawa"
+    ],
+    "hinweise": [
+      "Als Kind lebte er jahrelang als Geisel bei fremden Fürsten.",
+      "Im Jahr 1600 siegte er in der Schlacht von Sekigahara.",
+      "Er machte das Fischerdorf Edo zu seinem Regierungssitz.",
+      "Seine Familie stellte danach über 250 Jahre lang die Shogune.",
+      "Er gilt mit Oda Nobunaga und Toyotomi Hideyoshi als Reichseiniger Japans."
+    ]
+  },
+  {
+    "id": "fh-001395",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Srinivasa Ramanujan“",
+    "art": "person",
+    "loesung": "Srinivasa Ramanujan",
+    "aliase": [
+      "Ramanujan"
+    ],
+    "hinweise": [
+      "Er arbeitete als Buchhalter in der Hafenverwaltung von Madras.",
+      "1913 schickte er einen Brief voller Formeln an G. H. Hardy.",
+      "Die Zahl 1729 trägt nach einer Taxi-Anekdote seinen Namen.",
+      "Er starb mit 32 Jahren in Indien.",
+      "Der Film „Die Poesie des Unendlichen“ erzählt sein Leben."
+    ]
+  },
+  {
+    "id": "fh-001396",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Oskar Schlemmer“",
+    "art": "person",
+    "loesung": "Oskar Schlemmer",
+    "aliase": [
+      "Schlemmer"
+    ],
+    "hinweise": [
+      "Er leitete am Bauhaus die Bühnenwerkstatt.",
+      "Sein „Triadisches Ballett“ zeigt Tänzer in Kostümen aus geometrischen Formen.",
+      "Sein Bild „Bauhaustreppe“ hängt im Museum of Modern Art.",
+      "Er stammte aus Stuttgart.",
+      "Er war Maler, Bildhauer und Choreograf am Bauhaus."
+    ]
+  },
+  {
+    "id": "fh-001397",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Astor Piazzolla“",
+    "art": "person",
+    "loesung": "Astor Piazzolla",
+    "aliase": [
+      "Piazzolla"
+    ],
+    "hinweise": [
+      "Er wuchs zum Teil in New York auf.",
+      "Er studierte in Paris bei Nadia Boulanger.",
+      "Sein Instrument war das Bandoneon.",
+      "Traditionalisten warfen ihm vor, eine Musik zu zerstören.",
+      "Er erfand den „Tango Nuevo“, etwa mit „Libertango“."
+    ]
+  },
+  {
+    "id": "fh-001398",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Carl Theodor Dreyer“",
+    "art": "person",
+    "loesung": "Carl Theodor Dreyer",
+    "aliase": [
+      "Dreyer"
+    ],
+    "hinweise": [
+      "Er wuchs als Adoptivkind in Kopenhagen auf.",
+      "Er arbeitete zuerst als Journalist und schrieb über Luftfahrt.",
+      "Sein Film „Vampyr“ entstand 1932 in Frankreich.",
+      "Seine Hauptdarstellerin Renée Falconetti spielte fast nur in Nahaufnahmen.",
+      "Er drehte „Die Passion der Jungfrau von Orléans“."
+    ]
+  },
+  {
+    "id": "fh-001399",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Werner Rittberger“",
+    "art": "person",
+    "loesung": "Werner Rittberger",
+    "aliase": [
+      "Rittberger"
+    ],
+    "hinweise": [
+      "Er stammte aus Berlin.",
+      "Er wurde dreimal Vizeweltmeister im Eiskunstlauf.",
+      "Er erfand um 1910 einen neuen Sprung.",
+      "Bei dem Sprung springt man ohne Hilfe des anderen Fußes von der Kante ab.",
+      "Im Englischen heißt sein Sprung „Loop“."
+    ]
+  },
+  {
+    "id": "fh-001400",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Kensington-Runenstein“",
+    "art": "ding",
+    "loesung": "Kensington-Runenstein",
+    "aliase": [
+      "Kensington Runestone"
+    ],
+    "hinweise": [
+      "Ein schwedischer Einwanderer will ihn 1898 unter einem Baum gefunden haben.",
+      "Darauf ist von „acht Göten und 22 Norwegern“ die Rede.",
+      "Er steht heute in einem Museum in Alexandria, Minnesota.",
+      "Die meisten Fachleute halten ihn für eine Fälschung.",
+      "Er soll beweisen, dass Wikinger 1362 in Minnesota waren."
+    ]
+  },
+  {
+    "id": "fh-001401",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Mohenjo-Daro“",
+    "art": "ort",
+    "loesung": "Mohenjo-Daro",
+    "aliase": [
+      "Mohendscho-Daro",
+      "Mohenjo Daro"
+    ],
+    "hinweise": [
+      "Ihr Name bedeutet wohl „Hügel der Toten“.",
+      "Ihre Straßen liegen wie ein Schachbrett.",
+      "Fast jedes Haus hatte einen Anschluss an eine Abwasserrinne.",
+      "Dort fand man ein „Großes Bad“ aus gebrannten Ziegeln.",
+      "Sie war eine der größten Städte der Indus-Kultur, heute in Pakistan."
+    ]
+  },
+  {
+    "id": "fh-001402",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Neuntöter“",
+    "art": "ding",
+    "loesung": "Neuntöter",
+    "aliase": [
+      "Rotrückenwürger"
+    ],
+    "hinweise": [
+      "Er gehört zu den Würgern.",
+      "Er sitzt gern auf Dornenhecken.",
+      "Er spießt Insekten und kleine Mäuse auf Dornen auf.",
+      "So legt er sich einen Vorrat an.",
+      "Der Volksglaube meinte, er töte neun Tiere, bevor er eines frisst."
+    ]
+  },
+  {
+    "id": "fh-001403",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Tempeh“",
+    "art": "ding",
+    "loesung": "Tempeh",
+    "aliase": [
+      "Tempe"
+    ],
+    "hinweise": [
+      "Es stammt von der Insel Java.",
+      "Ein Schimmelpilz verbindet die Bohnen zu einem festen Block.",
+      "Es schmeckt leicht nussig.",
+      "Viele Veganer nutzen es als Fleischersatz.",
+      "Es besteht aus fermentierten Sojabohnen und ist eine Art indonesischer Tofu-Verwandter."
+    ]
+  },
+  {
+    "id": "fh-001404",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Interrobang“",
+    "art": "ding",
+    "loesung": "Interrobang",
+    "aliase": [
+      "Interrobang-Zeichen"
+    ],
+    "hinweise": [
+      "Ein US-Werbefachmann erfand es 1962.",
+      "Es war auf manchen Schreibmaschinen als eigene Taste zu finden.",
+      "Sein Name verbindet ein lateinisches Wort für Frage mit englischem Druckerjargon.",
+      "Man setzt es nach Sätzen wie „Du hast was gemacht“.",
+      "Es ist ein Satzzeichen aus Frage- und Ausrufezeichen in einem."
+    ]
+  },
+  {
+    "id": "fh-001405",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Ashoka“",
+    "art": "person",
+    "loesung": "Ashoka",
+    "aliase": [
+      "Aschoka",
+      "Asoka"
+    ],
+    "hinweise": [
+      "Er war ein Enkel des Reichsgründers Chandragupta.",
+      "Nach der blutigen Eroberung von Kalinga bereute er den Krieg.",
+      "Seine Erlasse ließ er in Felsen und Säulen meißeln.",
+      "Sein Löwenkapitell ist heute das Staatswappen Indiens.",
+      "Der indische Kaiser förderte im 3. Jahrhundert v. Chr. den Buddhismus."
+    ]
+  },
+  {
+    "id": "fh-001406",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Hermann Oberth“",
+    "art": "person",
+    "loesung": "Hermann Oberth",
+    "aliase": [
+      "Oberth"
+    ],
+    "hinweise": [
+      "Er wuchs in Schäßburg in Siebenbürgen auf.",
+      "Seine Doktorarbeit über Raketen wurde in Heidelberg abgelehnt.",
+      "Er beriet Fritz Lang beim Film „Frau im Mond“.",
+      "Der junge Wernher von Braun half ihm bei Versuchen.",
+      "Er gilt als einer der Väter der Raumfahrt, ein Museum in Feucht trägt seinen Namen."
+    ]
+  },
+  {
+    "id": "fh-001407",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Hannah Höch“",
+    "art": "person",
+    "loesung": "Hannah Höch",
+    "aliase": [
+      "Höch",
+      "Hoech"
+    ],
+    "hinweise": [
+      "Sie arbeitete jahrelang für einen Verlag und entwarf Handarbeitsmuster.",
+      "Sie war die einzige Frau in der Berliner Dada-Gruppe.",
+      "Ihr Werk „Schnitt mit dem Küchenmesser“ ist eine große Collage.",
+      "Sie war mit Raoul Hausmann liiert.",
+      "Sie gilt als eine Erfinderin der Fotomontage."
+    ]
+  },
+  {
+    "id": "fh-001408",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Alexander Borodin“",
+    "art": "person",
+    "loesung": "Alexander Borodin",
+    "aliase": [
+      "Borodin"
+    ],
+    "hinweise": [
+      "Er war hauptberuflich Chemiker und forschte zu Aldehyden.",
+      "Er nannte sich selbst einen „Sonntagskomponisten“.",
+      "Er gehörte zum „Mächtigen Häuflein“ in Sankt Petersburg.",
+      "Seine Oper „Fürst Igor“ blieb unvollendet.",
+      "Darin stehen die berühmten „Polowetzer Tänze“."
+    ]
+  },
+  {
+    "id": "fh-001409",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Ray Harryhausen“",
+    "art": "person",
+    "loesung": "Ray Harryhausen",
+    "aliase": [
+      "Harryhausen"
+    ],
+    "hinweise": [
+      "Er wurde Fan, als er 1933 „King Kong“ sah.",
+      "Er arbeitete mit Willis O’Brien an „Panik um King Kong“.",
+      "Er drehte jedes Bild einzeln, Figur für Figur.",
+      "In „Jason und die Argonauten“ kämpfen Skelette mit Schwertern.",
+      "Er war der Meister der Stop-Motion-Trickeffekte."
+    ]
+  },
+  {
+    "id": "fh-001410",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Spyridon Louis“",
+    "art": "person",
+    "loesung": "Spyridon Louis",
+    "aliase": [
+      "Louis",
+      "Spiridon Louis"
+    ],
+    "hinweise": [
+      "Er war Wasserträger in einem Dorf bei Athen.",
+      "Er soll unterwegs in einem Gasthaus kurz Rast gemacht haben.",
+      "Er bekam vom König einen Wagen mit Pferd.",
+      "Er lief nie wieder einen Wettkampf.",
+      "Er gewann 1896 den ersten olympischen Marathon."
+    ]
+  },
+  {
+    "id": "fh-001411",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Schweinekrieg“",
+    "art": "ding",
+    "loesung": "Schweinekrieg",
+    "aliase": [
+      "Pig War",
+      "Schweine-Krieg"
+    ],
+    "hinweise": [
+      "Er spielte auf der Insel San Juan zwischen Kanada und den USA.",
+      "Ein Siedler erschoss 1859 ein Tier, das in seinen Kartoffeln wühlte.",
+      "Danach standen sich britische und amerikanische Soldaten gegenüber.",
+      "Kaiser Wilhelm I. entschied den Grenzstreit als Schiedsrichter.",
+      "Das einzige Opfer war ein Schwein."
+    ]
+  },
+  {
+    "id": "fh-001412",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Aksum“",
+    "art": "ort",
+    "loesung": "Aksum",
+    "aliase": [
+      "Axum"
+    ],
+    "hinweise": [
+      "Dort stehen riesige Stelen aus einem Stück Granit.",
+      "Italien brachte 1937 eine davon nach Rom und gab sie 2005 zurück.",
+      "Die Stadt prägte als eines der ersten Reiche eigene Goldmünzen in Afrika.",
+      "Dort soll die Bundeslade aufbewahrt werden.",
+      "Sie war die Hauptstadt eines alten Königreichs im Norden Äthiopiens."
+    ]
+  },
+  {
+    "id": "fh-001413",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Großtrappe“",
+    "art": "ding",
+    "loesung": "Großtrappe",
+    "aliase": [
+      "Trappe"
+    ],
+    "hinweise": [
+      "Sie ist einer der schwersten flugfähigen Vögel der Welt.",
+      "In Brandenburg gibt es nur noch wenige hundert.",
+      "Die Männchen plustern sich zur Balz wie weiße Federbälle auf.",
+      "Sie lebt auf weiten offenen Feldern.",
+      "Der große Steppenvogel ist in Deutschland stark gefährdet."
+    ]
+  },
+  {
+    "id": "fh-001414",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Pu-Erh“",
+    "art": "ding",
+    "loesung": "Pu-Erh",
+    "aliase": [
+      "Pu-Erh-Tee",
+      "Puer"
+    ],
+    "hinweise": [
+      "Er wird oft zu runden Fladen gepresst.",
+      "Er ist nach einer Stadt in der Provinz Yunnan benannt.",
+      "Manche Sorten reifen jahrzehntelang wie Wein.",
+      "Alte Fladen werden für viel Geld verkauft.",
+      "Der chinesische Tee ist nachträglich fermentiert und schmeckt erdig."
+    ]
+  },
+  {
+    "id": "fh-001415",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Pilcrow“",
+    "art": "ding",
+    "loesung": "Pilcrow",
+    "aliase": [
+      "Absatzzeichen",
+      "Alinea-Zeichen"
+    ],
+    "hinweise": [
+      "Es sieht aus wie ein gespiegeltes P.",
+      "Mönche malten es im Mittelalter rot in Handschriften.",
+      "In Textprogrammen zeigt es unsichtbare Zeichen an.",
+      "Es steht dort, wo man die Eingabetaste gedrückt hat.",
+      "Es ist das Zeichen für einen neuen Absatz."
+    ]
+  },
+  {
+    "id": "fh-001416",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Belisar“",
+    "art": "person",
+    "loesung": "Belisar",
+    "aliase": [
+      "Belisarius",
+      "Flavius Belisarius"
+    ],
+    "hinweise": [
+      "Er stammte aus der Gegend des heutigen Bulgarien.",
+      "Beim Nika-Aufstand ließ er Tausende im Hippodrom niedermachen.",
+      "Er eroberte das Vandalenreich in Nordafrika zurück.",
+      "Er nahm Rom und Ravenna den Ostgoten ab.",
+      "Er war der berühmteste Feldherr Kaiser Justinians."
+    ]
+  },
+  {
+    "id": "fh-001417",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Kurt Schwitters“",
+    "art": "person",
+    "loesung": "Kurt Schwitters",
+    "aliase": [
+      "Schwitters"
+    ],
+    "hinweise": [
+      "Er stammte aus Hannover.",
+      "Sein Gedicht „An Anna Blume“ machte ihn berühmt.",
+      "Er nannte seine Kunst „Merz“, nach einem Schnipsel aus „Commerzbank“.",
+      "Er baute in seinem Haus eine wuchernde Raumskulptur, den „Merzbau“.",
+      "Seine „Ursonate“ besteht nur aus Lauten."
+    ]
+  },
+  {
+    "id": "fh-001418",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Nadia Boulanger“",
+    "art": "person",
+    "loesung": "Nadia Boulanger",
+    "aliase": [
+      "Boulanger"
+    ],
+    "hinweise": [
+      "Ihre jüngere Schwester Lili gewann als erste Frau den Prix de Rome.",
+      "Sie leitete als erste Frau das Boston Symphony Orchestra.",
+      "Sie lehrte am Konservatorium in Fontainebleau.",
+      "Zu ihren Schülern gehörten Philip Glass und Quincy Jones.",
+      "Sie war die berühmteste Kompositionslehrerin des 20. Jahrhunderts."
+    ]
+  },
+  {
+    "id": "fh-001419",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Winsor McCay“",
+    "art": "person",
+    "loesung": "Winsor McCay",
+    "aliase": [
+      "McCay"
+    ],
+    "hinweise": [
+      "Er zeichnete in einem Kuriositätenmuseum Porträts für Besucher.",
+      "Sein Comic „Little Nemo in Slumberland“ erschien ab 1905.",
+      "Er trat im Varieté mit seinen Filmen auf.",
+      "Er zeichnete den Untergang der „Lusitania“ als Trickfilm.",
+      "Sein Film „Gertie der Dinosaurier“ war ein früher Zeichentrickhit."
+    ]
+  },
+  {
+    "id": "fh-001420",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Dorando Pietri“",
+    "art": "person",
+    "loesung": "Dorando Pietri",
+    "aliase": [
+      "Pietri"
+    ],
+    "hinweise": [
+      "Er war Konditorgehilfe aus Carpi in Italien.",
+      "Er war 1908 in London als Erster im Stadion.",
+      "Er brach mehrmals zusammen und wurde ins Ziel gestützt.",
+      "Deshalb wurde er disqualifiziert.",
+      "Königin Alexandra schenkte ihm einen vergoldeten Pokal."
+    ]
+  },
+  {
+    "id": "fh-001421",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Fußballkrieg“",
+    "art": "ding",
+    "loesung": "Fußballkrieg",
+    "aliase": [
+      "Fussballkrieg",
+      "100-Stunden-Krieg"
+    ],
+    "hinweise": [
+      "Er dauerte etwa 100 Stunden.",
+      "Er fand 1969 zwischen zwei Nachbarländern in Mittelamerika statt.",
+      "Der eigentliche Grund war Streit um Land und Siedler.",
+      "Ryszard Kapuściński schrieb eine berühmte Reportage darüber.",
+      "Auslöser waren Qualifikationsspiele zur WM zwischen Honduras und El Salvador."
+    ]
+  },
+  {
+    "id": "fh-001422",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Lalibela“",
+    "art": "ort",
+    "loesung": "Lalibela",
+    "aliase": [],
+    "hinweise": [
+      "Der Ort ist nach einem König aus dem 12. und 13. Jahrhundert benannt.",
+      "Er sollte ein „neues Jerusalem“ werden.",
+      "Ein kleiner Fluss dort heißt Jordan.",
+      "Die Kirche des heiligen Georg hat die Form eines Kreuzes.",
+      "Dort sind elf Kirchen aus dem Felsen gehauen, in Äthiopien."
+    ]
+  },
+  {
+    "id": "fh-001423",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Rohrdommel“",
+    "art": "ding",
+    "loesung": "Rohrdommel",
+    "aliase": [
+      "Große Rohrdommel"
+    ],
+    "hinweise": [
+      "Ihr Ruf klingt wie ein Nebelhorn oder ein Blasen in eine Flasche.",
+      "Man hört ihn kilometerweit.",
+      "Bei Gefahr streckt sie den Schnabel senkrecht nach oben.",
+      "So wiegt sie sich mit dem Schilf hin und her.",
+      "Der Reiher ist ein Meister der Tarnung im Röhricht."
+    ]
+  },
+  {
+    "id": "fh-001424",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Lipogramm“",
+    "art": "ding",
+    "loesung": "Lipogramm",
+    "aliase": [
+      "Lipogrammatischer Text"
+    ],
+    "hinweise": [
+      "Georges Perec schrieb einen ganzen Roman nach dieser Regel.",
+      "Dieser heißt auf Deutsch „Anton Voyls Fortgang“.",
+      "Darin fehlt der häufigste Buchstabe der französischen Sprache.",
+      "Der Übersetzer verzichtete ebenso auf das E.",
+      "Es ist ein Text, in dem ein bestimmter Buchstabe nicht vorkommt."
+    ]
+  },
+  {
+    "id": "fh-001425",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Geiserich“",
+    "art": "person",
+    "loesung": "Geiserich",
+    "aliase": [
+      "Genserich",
+      "Gaiserich"
+    ],
+    "hinweise": [
+      "Er hinkte seit einem Sturz vom Pferd.",
+      "429 setzte er mit seinem ganzen Volk von Spanien nach Afrika über.",
+      "Er machte Karthago zu seiner Hauptstadt.",
+      "455 plünderten seine Krieger 14 Tage lang Rom.",
+      "Er war der bedeutendste König der Vandalen."
+    ]
+  },
+  {
+    "id": "fh-001426",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Meret Oppenheim“",
+    "art": "person",
+    "loesung": "Meret Oppenheim",
+    "aliase": [
+      "Oppenheim"
+    ],
+    "hinweise": [
+      "Sie stammte aus einer Familie mit Wurzeln in Berlin und der Schweiz.",
+      "Man Ray fotografierte sie nackt an einer Druckerpresse.",
+      "Picasso und Dora Maar sahen in einem Pariser Café ihren Pelz-Armreif.",
+      "Ihr berühmtestes Werk steht im Museum of Modern Art.",
+      "Sie überzog Tasse, Untertasse und Löffel mit Pelz."
+    ]
+  },
+  {
+    "id": "fh-001427",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Nico“",
+    "art": "person",
+    "loesung": "Nico",
+    "aliase": [
+      "Christa Päffgen"
+    ],
+    "hinweise": [
+      "Sie stammte aus Köln und wuchs in Berlin auf.",
+      "Sie spielte in Fellinis „La Dolce Vita“ eine kleine Rolle.",
+      "Andy Warhol brachte sie mit einer Band zusammen.",
+      "Sie sang „All Tomorrow’s Parties“ auf einer Platte mit Bananencover.",
+      "Sie war Sängerin bei The Velvet Underground."
+    ]
+  },
+  {
+    "id": "fh-001428",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Jim Thorpe“",
+    "art": "person",
+    "loesung": "Jim Thorpe",
+    "aliase": [
+      "Thorpe"
+    ],
+    "hinweise": [
+      "Er gehörte zum Volk der Sac und Fox und spielte auch Profi-Baseball.",
+      "Der schwedische König nannte ihn den größten Athleten der Welt.",
+      "1912 gewann er Fünfkampf und Zehnkampf.",
+      "Seine Medaillen wurden ihm aberkannt, weil er Geld für Baseball bekommen hatte.",
+      "Erst 2022 erklärte ihn das IOC wieder zum alleinigen Sieger."
+    ]
+  },
+  {
+    "id": "fh-001429",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Krieg um Jenkins’ Ohr“",
+    "art": "ding",
+    "loesung": "Krieg um Jenkins’ Ohr",
+    "aliase": [
+      "Jenkins’ Ohr",
+      "Krieg um Jenkins Ohr",
+      "War of Jenkins’ Ear"
+    ],
+    "hinweise": [
+      "Er begann 1739 zwischen Großbritannien und Spanien.",
+      "Ein Kapitän behauptete, die spanische Küstenwache habe ihn verstümmelt.",
+      "Er zeigte dem Parlament angeblich ein Körperteil in einem Glas.",
+      "Der Name stammt erst von dem Historiker Thomas Carlyle.",
+      "Der Krieg ist nach dem abgeschnittenen Körperteil eines Seemanns benannt."
+    ]
+  },
+  {
+    "id": "fh-001430",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Meroë“",
+    "art": "ort",
+    "loesung": "Meroë",
+    "aliase": [
+      "Meroe"
+    ],
+    "hinweise": [
+      "Dort schmolz man so viel Eisen, dass man von einem „Birmingham Afrikas“ sprach.",
+      "Ein italienischer Schatzsucher sprengte 1834 die Spitzen ab.",
+      "Die Herrscher waren oft Königinnen, Kandaken genannt.",
+      "Dort stehen über 200 kleine, steile Pyramiden.",
+      "Die alte Hauptstadt des Reiches Kusch liegt im heutigen Sudan."
+    ]
+  },
+  {
+    "id": "fh-001431",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Etruskerspitzmaus“",
+    "art": "ding",
+    "loesung": "Etruskerspitzmaus",
+    "aliase": [
+      "Etrusker-Spitzmaus"
+    ],
+    "hinweise": [
+      "Ihr Herz schlägt über 1.000 Mal pro Minute.",
+      "Sie muss alle paar Stunden fressen.",
+      "Sie wiegt etwa zwei Gramm.",
+      "Sie lebt im Mittelmeerraum.",
+      "Sie gilt als kleinstes Säugetier der Welt nach Gewicht."
+    ]
+  },
+  {
+    "id": "fh-001432",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Zeugma“",
+    "art": "ding",
+    "loesung": "Zeugma",
+    "aliase": [],
+    "hinweise": [
+      "Das Wort kommt aus dem Griechischen und heißt „Joch“.",
+      "Ein Beispiel: „Er nahm seinen Hut und Abschied.“",
+      "Ein bekanntes Beispiel lautet: „Er schlug die Tür und den Weg zum Bahnhof ein.“",
+      "Ein Verb bezieht sich darin auf zwei Dinge, die nicht zusammenpassen.",
+      "Es ist eine Stilfigur mit komischer Wirkung."
+    ]
+  },
+  {
+    "id": "fh-001433",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Odoaker“",
+    "art": "person",
+    "loesung": "Odoaker",
+    "aliase": [
+      "Odoacer",
+      "Odowakar"
+    ],
+    "hinweise": [
+      "Er war ein germanischer Offizier im Dienst Roms.",
+      "Er schickte die kaiserlichen Abzeichen nach Konstantinopel.",
+      "Er regierte von Ravenna aus als König von Italien.",
+      "Theoderich der Große soll ihn bei einem Festmahl erschlagen haben.",
+      "476 setzte er Romulus Augustulus ab, den letzten weströmischen Kaiser."
+    ]
+  },
+  {
+    "id": "fh-001434",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Ernst Barlach“",
+    "art": "person",
+    "loesung": "Ernst Barlach",
+    "aliase": [
+      "Barlach"
+    ],
+    "hinweise": [
+      "Eine Reise nach Russland 1906 prägte seinen Stil.",
+      "Er lebte in Güstrow in Mecklenburg.",
+      "Sein „Schwebender“ im Dom von Güstrow trägt die Züge von Käthe Kollwitz.",
+      "Die Nationalsozialisten entfernten seine Werke aus Kirchen und Museen.",
+      "Er war Bildhauer, Grafiker und Dramatiker des Expressionismus."
+    ]
+  },
+  {
+    "id": "fh-001435",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Suzanne Lenglen“",
+    "art": "person",
+    "loesung": "Suzanne Lenglen",
+    "aliase": [
+      "Lenglen"
+    ],
+    "hinweise": [
+      "Ihr Vater trainierte sie, indem er Taschentücher auf den Platz legte.",
+      "Sie trug kurze Röcke und sprang auf dem Platz wie eine Tänzerin.",
+      "Sie gewann sechsmal Wimbledon.",
+      "Sie gehörte zu den ersten Tennisstars, die Profi wurden.",
+      "Ein Stadion in Roland Garros trägt den Namen der Französin."
+    ]
+  },
+  {
+    "id": "fh-001436",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Leptis Magna“",
+    "art": "ort",
+    "loesung": "Leptis Magna",
+    "aliase": [
+      "Lepcis Magna"
+    ],
+    "hinweise": [
+      "Ein Kaiser, der hier geboren wurde, ließ seine Heimatstadt prachtvoll ausbauen.",
+      "Säulen aus dieser Stadt stehen heute im Park von Virginia Water in England.",
+      "Sand bedeckte sie jahrhundertelang.",
+      "Sie liegt östlich von Tripolis am Mittelmeer.",
+      "Sie ist die berühmteste Ruinenstadt der Römer in Libyen."
+    ]
+  },
+  {
+    "id": "fh-001437",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Erdferkel“",
+    "art": "ding",
+    "loesung": "Erdferkel",
+    "aliase": [
+      "Aardvark"
+    ],
+    "hinweise": [
+      "Sein Name in Afrikaans bedeutet „Erdschwein“.",
+      "Es hat Ohren wie ein Hase und einen Schwanz wie ein Känguru.",
+      "Seine Zunge ist bis zu 30 Zentimeter lang.",
+      "Es gräbt in Minuten einen Bau.",
+      "Das nachtaktive Tier frisst Termiten in Afrika."
+    ]
+  },
+  {
+    "id": "fh-001438",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Litotes“",
+    "art": "ding",
+    "loesung": "Litotes",
+    "aliase": [
+      "Litotes (Stilmittel)"
+    ],
+    "hinweise": [
+      "Das Wort kommt aus dem Griechischen und heißt „Schlichtheit“.",
+      "„Nicht übel“ ist ein Beispiel.",
+      "„Er ist nicht der Schnellste“ ist ein anderes.",
+      "„Das war nicht ohne“ gehört auch dazu.",
+      "Es ist eine Untertreibung durch Verneinung des Gegenteils."
+    ]
+  },
+  {
+    "id": "fh-001439",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Widukind“",
+    "art": "person",
+    "loesung": "Widukind",
+    "aliase": [
+      "Wittekind"
+    ],
+    "hinweise": [
+      "Er floh mehrmals zum König der Dänen.",
+      "785 ließ er sich in der Pfalz Attigny taufen.",
+      "Karl der Große führte über 30 Jahre Krieg gegen sein Volk.",
+      "Nach einem Aufstand ließ Karl angeblich 4.500 Gefangene bei Verden töten.",
+      "Er war der Anführer der Sachsen gegen die Franken."
+    ]
+  },
+  {
+    "id": "fh-001440",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Gottfried Schadow“",
+    "art": "person",
+    "loesung": "Gottfried Schadow",
+    "aliase": [
+      "Schadow",
+      "Johann Gottfried Schadow"
+    ],
+    "hinweise": [
+      "Er war Direktor der Berliner Kunstakademie.",
+      "Er schuf ein Doppelstandbild der Prinzessinnen Luise und Friederike.",
+      "Er entwarf die Quadriga auf dem Brandenburger Tor.",
+      "Der Wagen wurde von Napoleon nach Paris entführt.",
+      "Er war der wichtigste Bildhauer des Klassizismus in Berlin."
+    ]
+  },
+  {
+    "id": "fh-001441",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „José Raúl Capablanca“",
+    "art": "person",
+    "loesung": "José Raúl Capablanca",
+    "aliase": [
+      "Capablanca"
+    ],
+    "hinweise": [
+      "Er lernte das Spiel mit vier Jahren durch Zuschauen.",
+      "Er arbeitete als Diplomat seines Landes.",
+      "Er verlor in acht Jahren nur eine Handvoll Partien.",
+      "1927 verlor er den Titel an Aljechin.",
+      "Der Kubaner war Schachweltmeister ab 1921."
+    ]
+  },
+  {
+    "id": "fh-001442",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Volubilis“",
+    "art": "ort",
+    "loesung": "Volubilis",
+    "aliase": [],
+    "hinweise": [
+      "Unter Juba II. war sie eine Hauptstadt.",
+      "Ein Erdbeben von 1755 zerstörte viele Gebäude.",
+      "Steine von hier verbaute man in den Palästen von Meknès.",
+      "Berühmt sind ihre Bodenmosaike, etwa mit Orpheus.",
+      "Sie ist die bekannteste Römerstadt in Marokko."
+    ]
+  },
+  {
+    "id": "fh-001443",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Saiga“",
+    "art": "ding",
+    "loesung": "Saiga",
+    "aliase": [
+      "Saiga-Antilope",
+      "Saigaantilope"
+    ],
+    "hinweise": [
+      "Ihre Nase hängt wie ein kleiner Rüssel herab.",
+      "Damit filtert sie Staub und wärmt die Luft.",
+      "2015 starben in Kasachstan innerhalb weniger Wochen über 200.000 Tiere.",
+      "Sie lebt in den Steppen Zentralasiens.",
+      "Die Antilope mit der Rüsselnase war fast ausgestorben."
+    ]
+  },
+  {
+    "id": "fh-001444",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Chiasmus“",
+    "art": "ding",
+    "loesung": "Chiasmus",
+    "aliase": [],
+    "hinweise": [
+      "Er ist nach einem griechischen Buchstaben benannt.",
+      "„Ich lebe, um zu essen, statt zu essen, um zu leben“ ist ein Beispiel.",
+      "„Die Kunst ist lang, und kurz ist unser Leben“ ist ein Beispiel bei Goethe.",
+      "Die Satzteile kehren sich spiegelbildlich um.",
+      "Er heißt nach der Kreuzform des Buchstabens X."
+    ]
+  },
+  {
+    "id": "fh-001445",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Heinrich der Seefahrer“",
+    "art": "person",
+    "loesung": "Heinrich der Seefahrer",
+    "aliase": [
+      "Henrique",
+      "Infante Dom Henrique",
+      "Heinrich von Portugal"
+    ],
+    "hinweise": [
+      "Seine Mutter war eine englische Prinzessin.",
+      "1415 kämpfte er bei der Eroberung von Ceuta.",
+      "Er selbst unternahm nie eine große Entdeckungsreise.",
+      "Er ließ Kapitäne immer weiter an der Westküste Afrikas entlangsegeln.",
+      "Der portugiesische Prinz gilt als Vater der Entdeckungsfahrten."
+    ]
+  },
+  {
+    "id": "fh-001446",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Matthäus Daniel Pöppelmann“",
+    "art": "person",
+    "loesung": "Matthäus Daniel Pöppelmann",
+    "aliase": [
+      "Pöppelmann"
+    ],
+    "hinweise": [
+      "Er stammte aus Herford in Westfalen.",
+      "Er baute für August den Starken das Japanische Palais um.",
+      "Er entwarf das Wasserpalais von Schloss Pillnitz.",
+      "Sein Kronentor ist eines der berühmtesten Barocktore.",
+      "Er baute den Dresdner Zwinger."
+    ]
+  },
+  {
+    "id": "fh-001447",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Paul Morphy“",
+    "art": "person",
+    "loesung": "Paul Morphy",
+    "aliase": [
+      "Morphy"
+    ],
+    "hinweise": [
+      "Er stammte aus New Orleans und war Jurist.",
+      "Er spielte in Paris eine berühmte Partie in der Oper.",
+      "Er besiegte Europas beste Spieler und hörte dann auf.",
+      "Er gilt als inoffizieller Weltmeister der 1850er.",
+      "Er war der erste große Schachstar der USA."
+    ]
+  },
+  {
+    "id": "fh-001448",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Djenné“",
+    "art": "ort",
+    "loesung": "Djenné",
+    "aliase": [
+      "Djenne"
+    ],
+    "hinweise": [
+      "Jedes Jahr bessern die Einwohner gemeinsam die Lehmwände aus.",
+      "Die Stadt liegt in der Regenzeit auf einer Insel.",
+      "Sie war ein Handelspartner Timbuktus.",
+      "Die Mauern bestehen aus Lehmziegeln, aus denen Holzbalken ragen.",
+      "Dort steht die größte Lehmmoschee der Welt, in Mali."
+    ]
+  },
+  {
+    "id": "fh-001449",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Tuatara“",
+    "art": "ding",
+    "loesung": "Tuatara",
+    "aliase": [
+      "Brückenechse"
+    ],
+    "hinweise": [
+      "Sie ist keine Echse, obwohl sie so aussieht.",
+      "Sie hat ein „drittes Auge“ auf dem Scheitel.",
+      "Sie lebt fast nur auf kleinen Inseln vor Neuseeland.",
+      "Ihre Verwandten lebten schon zur Zeit der Dinosaurier.",
+      "Sie ist das letzte Mitglied einer uralten Reptiliengruppe."
+    ]
+  },
+  {
+    "id": "fh-001450",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Retronym“",
+    "art": "ding",
+    "loesung": "Retronym",
+    "aliase": [],
+    "hinweise": [
+      "Das Wort entstand durch eine neue Erfindung, die einen alten Begriff zweideutig machte.",
+      "„Festnetztelefon“ ist ein Beispiel.",
+      "„Analoguhr“ ist ein anderes.",
+      "Auch „Stummfilm“ gehört dazu.",
+      "Es ist ein neuer Name für etwas Altes, der erst durch eine Neuerung nötig wurde."
+    ]
+  },
+  {
+    "id": "fh-001451",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „José de San Martín“",
+    "art": "person",
+    "loesung": "José de San Martín",
+    "aliase": [
+      "San Martín",
+      "San Martin",
+      "Jose de San Martin"
+    ],
+    "hinweise": [
+      "Er diente über 20 Jahre im spanischen Heer, auch gegen Napoleon.",
+      "1817 überquerte er mit einem Heer die Anden.",
+      "1821 rief er in Lima die Unabhängigkeit Perus aus.",
+      "Nach einem Treffen mit Bolívar in Guayaquil zog er sich zurück.",
+      "Er ist der Nationalheld Argentiniens."
+    ]
+  },
+  {
+    "id": "fh-001452",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „George Bähr“",
+    "art": "person",
+    "loesung": "George Bähr",
+    "aliase": [
+      "Bähr",
+      "Baehr"
+    ],
+    "hinweise": [
+      "Er war Zimmermann aus dem Erzgebirge.",
+      "Er wurde Ratszimmermeister in Dresden.",
+      "Seine Kuppel aus Sandstein nennt man „Steinerne Glocke“.",
+      "Er erlebte die Fertigstellung seines Hauptwerks nicht mehr.",
+      "Er baute die Dresdner Frauenkirche."
+    ]
+  },
+  {
+    "id": "fh-001453",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Judit Polgár“",
+    "art": "person",
+    "loesung": "Judit Polgár",
+    "aliase": [
+      "Polgár",
+      "Polgar"
+    ],
+    "hinweise": [
+      "Ihr Vater wollte beweisen, dass man Genies erziehen kann.",
+      "Ihre Schwestern Zsuzsa und Zsófia wurden ebenfalls Schachgroßmeisterinnen.",
+      "Mit 15 wurde sie jüngster Großmeister der Welt.",
+      "Sie besiegte Kasparow in einer Partie.",
+      "Sie gilt als stärkste Schachspielerin aller Zeiten."
+    ]
+  },
+  {
+    "id": "fh-001454",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Chan Chan“",
+    "art": "ort",
+    "loesung": "Chan Chan",
+    "aliase": [
+      "Chanchan"
+    ],
+    "hinweise": [
+      "Ihre Mauern sind mit Reliefs von Fischen und Vögeln geschmückt.",
+      "Sie bestand aus etwa zehn ummauerten Palastbezirken.",
+      "Das Reich, dessen Hauptstadt sie war, unterlag um 1470 den Inka.",
+      "Sie liegt bei Trujillo an der Küste Perus.",
+      "Sie war die Hauptstadt der Chimú und die größte Lehmziegelstadt Amerikas."
+    ]
+  },
+  {
+    "id": "fh-001455",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Fangschreckenkrebs“",
+    "art": "ding",
+    "loesung": "Fangschreckenkrebs",
+    "aliase": [
+      "Heuschreckenkrebs",
+      "Mantis-Garnele"
+    ],
+    "hinweise": [
+      "Seine Augen haben viel mehr Farbrezeptoren als unsere.",
+      "Er sieht polarisiertes Licht.",
+      "Sein Schlag ist so schnell, dass das Wasser kurz zu kochen scheint.",
+      "Er kann damit Aquarienglas zertrümmern.",
+      "Er ist nach einem räuberischen Insekt mit Fangarmen benannt."
+    ]
+  },
+  {
+    "id": "fh-001456",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Backronym“",
+    "art": "ding",
+    "loesung": "Backronym",
+    "aliase": [
+      "Rückwärtsakronym"
+    ],
+    "hinweise": [
+      "Ein Witz deutet „Adidas“ als „All Day I Dream About Sports“.",
+      "„Fehler in allen Teilen“ für eine Automarke ist ein weiteres Beispiel.",
+      "Man erfindet zu einem vorhandenen Wort nachträglich eine Langform.",
+      "Das Wort verbindet das englische „back“ mit einem Fachwort für Kurzwörter.",
+      "Es ist ein rückwärts gebildetes Akronym: erst das Wort, dann die Langform."
+    ]
+  },
+  {
+    "id": "fh-001457",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Liliʻuokalani“",
+    "art": "person",
+    "loesung": "Liliʻuokalani",
+    "aliase": [
+      "Liliuokalani",
+      "Lili‘uokalani"
+    ],
+    "hinweise": [
+      "Sie komponierte das Abschiedslied „Aloha ʻOe“.",
+      "1887 war sie Gast beim Thronjubiläum von Queen Victoria.",
+      "US-Geschäftsleute stürzten sie 1893 mit Hilfe von Marinesoldaten.",
+      "Später stand sie in ihrem eigenen Palast unter Hausarrest.",
+      "Sie war die letzte Königin von Hawaii."
+    ]
+  },
+  {
+    "id": "fh-001458",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Dominikus Zimmermann“",
+    "art": "person",
+    "loesung": "Dominikus Zimmermann",
+    "aliase": [
+      "Zimmermann"
+    ],
+    "hinweise": [
+      "Er war Stuckateur und Bürgermeister von Landsberg am Lech.",
+      "Sein Bruder Johann Baptist malte die Fresken in seinen Kirchen.",
+      "Er baute auch die Wallfahrtskirche in Steinhausen in Oberschwaben.",
+      "Neben seinem Hauptwerk baute er sich ein Haus und starb dort.",
+      "Er baute die Wieskirche bei Steingaden."
+    ]
+  },
+  {
+    "id": "fh-001459",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Gino Bartali“",
+    "art": "person",
+    "loesung": "Gino Bartali",
+    "aliase": [
+      "Bartali"
+    ],
+    "hinweise": [
+      "Er stammte aus der Nähe von Florenz.",
+      "Er gewann die Tour de France vor und nach dem Krieg.",
+      "Er schmuggelte im Rahmen seines Fahrrads gefälschte Pässe für Juden.",
+      "Yad Vashem ehrte ihn als „Gerechter unter den Völkern“.",
+      "Er war der große Rivale von Fausto Coppi."
+    ]
+  },
+  {
+    "id": "fh-001460",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Tiwanaku“",
+    "art": "ort",
+    "loesung": "Tiwanaku",
+    "aliase": [
+      "Tiahuanaco",
+      "Tiahuanacu"
+    ],
+    "hinweise": [
+      "Ein Tor aus einem einzigen Steinblock zeigt einen Gott mit Stäben.",
+      "Die Steinblöcke hielten zum Teil Klammern aus Metall zusammen.",
+      "Die Stadt liegt auf fast 3.900 Metern Höhe.",
+      "Sie liegt nahe dem Titicacasee.",
+      "Sie ist die wichtigste Ruinenstätte Boliviens mit dem „Sonnentor“."
+    ]
+  },
+  {
+    "id": "fh-001461",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Portugiesische Galeere“",
+    "art": "ding",
+    "loesung": "Portugiesische Galeere",
+    "aliase": [
+      "Seeblase"
+    ],
+    "hinweise": [
+      "Sie ist kein einzelnes Tier, sondern eine Kolonie.",
+      "Ihr Gasbeutel wirkt wie ein Segel.",
+      "Ihre Fäden können über zehn Meter lang sein.",
+      "Ihr Gift ist auch an Land gespült noch gefährlich.",
+      "Sie ist nach einem alten Kriegsschiff benannt."
+    ]
+  },
+  {
+    "id": "fh-001462",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Hapax legomenon“",
+    "art": "ding",
+    "loesung": "Hapax legomenon",
+    "aliase": [
+      "Hapax",
+      "Hapaxlegomenon"
+    ],
+    "hinweise": [
+      "Der Begriff kommt aus dem Griechischen.",
+      "Er ist für Übersetzer alter Texte ein Albtraum.",
+      "Im Alten Testament gibt es davon über tausend.",
+      "Man kann die Bedeutung oft nur raten.",
+      "Es ist ein Wort, das in einem Text nur ein einziges Mal belegt ist."
+    ]
+  },
+  {
+    "id": "fh-001463",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Ida Pfeiffer“",
+    "art": "person",
+    "loesung": "Ida Pfeiffer",
+    "aliase": [
+      "Pfeiffer"
+    ],
+    "hinweise": [
+      "Sie begann ihre großen Reisen erst mit Mitte 40, als ihre Söhne erwachsen waren.",
+      "Sie reiste als Frau allein zweimal um die Welt.",
+      "Auf Borneo besuchte sie die Dajak.",
+      "Ihre Reiseberichte wurden in viele Sprachen übersetzt.",
+      "Sie war die bekannteste Reiseschriftstellerin aus Wien im 19. Jahrhundert."
+    ]
+  },
+  {
+    "id": "fh-001464",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Elias Holl“",
+    "art": "person",
+    "loesung": "Elias Holl",
+    "aliase": [
+      "Holl"
+    ],
+    "hinweise": [
+      "Er lernte das Maurerhandwerk von seinem Vater.",
+      "Er reiste nach Venedig und lernte die Renaissance kennen.",
+      "Er war Stadtbaumeister seiner Heimatstadt.",
+      "Wegen seines protestantischen Glaubens verlor er das Amt.",
+      "Er baute das Augsburger Rathaus mit dem Goldenen Saal."
+    ]
+  },
+  {
+    "id": "fh-001465",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Täve Schur“",
+    "art": "person",
+    "loesung": "Täve Schur",
+    "aliase": [
+      "Schur",
+      "Gustav-Adolf Schur"
+    ],
+    "hinweise": [
+      "Er stammte aus Heyrothsberge bei Magdeburg.",
+      "Er gewann die Friedensfahrt zweimal.",
+      "Er wurde zweimal Amateur-Weltmeister im Straßenrennen.",
+      "Er wurde neunmal zum DDR-Sportler des Jahres gewählt.",
+      "Er war der populärste Radsportler der DDR."
+    ]
+  },
+  {
+    "id": "fh-001466",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Cahokia“",
+    "art": "ort",
+    "loesung": "Cahokia",
+    "aliase": [
+      "Cahokia Mounds"
+    ],
+    "hinweise": [
+      "Um 1100 lebten hier wohl etwa so viele Menschen wie damals in London.",
+      "Ein Kreis aus Holzpfählen diente als Kalender.",
+      "Der größte Erdhügel heißt „Monks Mound“.",
+      "Die Stätte liegt gegenüber von St. Louis.",
+      "Sie war die größte Stadt Nordamerikas vor Kolumbus, am Mississippi."
+    ]
+  },
+  {
+    "id": "fh-001467",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Periodische Zikade“",
+    "art": "ding",
+    "loesung": "Periodische Zikade",
+    "aliase": [
+      "Siebzehnjahr-Zikade",
+      "Magicicada"
+    ],
+    "hinweise": [
+      "Die Larven leben jahrelang unter der Erde und saugen an Wurzeln.",
+      "Dann kommen Milliarden auf einmal heraus.",
+      "Ihre Zyklen sind Primzahlen: 13 oder 17 Jahre.",
+      "Der Lärm der Männchen ist ohrenbetäubend.",
+      "Die Insekten tauchen alle 13 oder 17 Jahre im Osten der USA auf."
+    ]
+  },
+  {
+    "id": "fh-001468",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Schibboleth“",
+    "art": "ding",
+    "loesung": "Schibboleth",
+    "aliase": [
+      "Shibboleth"
+    ],
+    "hinweise": [
+      "Das Wort kommt aus dem Buch der Richter.",
+      "Die Gileaditer prüften damit Flüchtlinge an einer Furt.",
+      "Wer es falsch aussprach, wurde getötet.",
+      "In der IT ist es der Name eines Anmeldesystems.",
+      "Es ist ein Erkennungswort, an dessen Aussprache man Fremde erkennt."
+    ]
+  },
+  {
+    "id": "fh-001469",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Gertrude Bell“",
+    "art": "person",
+    "loesung": "Gertrude Bell",
+    "aliase": [
+      "Bell"
+    ],
+    "hinweise": [
+      "Sie schloss in Oxford als erste Frau mit Bestnote in Neuer Geschichte ab.",
+      "In den Berner Alpen ist ein Gipfel nach ihr benannt.",
+      "Sie gründete das Nationalmuseum in Bagdad.",
+      "Sie zog 1921 die Grenzen des neuen Irak mit.",
+      "Nicole Kidman spielte die britische Forscherin in „Königin der Wüste“."
+    ]
+  },
+  {
+    "id": "fh-001470",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Erich Mendelsohn“",
+    "art": "person",
+    "loesung": "Erich Mendelsohn",
+    "aliase": [
+      "Mendelsohn"
+    ],
+    "hinweise": [
+      "Er zeichnete im Ersten Weltkrieg an der Front Skizzen für Bauten.",
+      "Er baute Kaufhäuser für Schocken in Stuttgart und Chemnitz.",
+      "1933 emigrierte er nach England und später nach Palästina.",
+      "Sein berühmtester Bau ist ein Observatorium in Potsdam.",
+      "Er baute den Einsteinturm."
+    ]
+  },
+  {
+    "id": "fh-001471",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Bert Trautmann“",
+    "art": "person",
+    "loesung": "Bert Trautmann",
+    "aliase": [
+      "Trautmann"
+    ],
+    "hinweise": [
+      "Er stammte aus Bremen und kam als Kriegsgefangener nach England.",
+      "Er spielte bei St Helens Town, bevor ein großer Verein kam.",
+      "Im FA-Cup-Finale 1956 spielte er mit gebrochenem Genick weiter.",
+      "Er war Torwart von Manchester City.",
+      "Ein Film über den deutschen Torwart heißt „The Keeper“."
+    ]
+  },
+  {
+    "id": "fh-001472",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Mesa Verde“",
+    "art": "ort",
+    "loesung": "Mesa Verde",
+    "aliase": [],
+    "hinweise": [
+      "Zwei Cowboys entdeckten 1888 die größte Anlage bei der Suche nach Rindern.",
+      "Die Bewohner verließen die Orte um 1300.",
+      "Das „Cliff Palace“ hat rund 150 Räume.",
+      "Die Siedlungen kleben unter Felsüberhängen in Colorado.",
+      "Der Nationalpark bewahrt Felsenwohnungen der Ancestral Puebloans."
+    ]
+  },
+  {
+    "id": "fh-001473",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Bombardierkäfer“",
+    "art": "ding",
+    "loesung": "Bombardierkäfer",
+    "aliase": [],
+    "hinweise": [
+      "Er mischt in seinem Hinterleib zwei Stoffe zu einer heißen Ladung.",
+      "Die Flüssigkeit ist fast 100 Grad heiß.",
+      "Er kann damit gezielt in fast jede Richtung schießen.",
+      "Es knallt dabei hörbar.",
+      "Der Käfer verteidigt sich mit einer kleinen Explosion."
+    ]
+  },
+  {
+    "id": "fh-001474",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Florian Geyer“",
+    "art": "person",
+    "loesung": "Florian Geyer",
+    "aliase": [
+      "Geyer"
+    ],
+    "hinweise": [
+      "Er stammte aus fränkischem Adel.",
+      "1525 schloss er sich in Rothenburg ob der Tauber den Aufständischen an.",
+      "1525 wurde er bei Würzburg erstochen.",
+      "Ein bekanntes Lied besingt seinen „schwarzen Haufen“.",
+      "Gerhart Hauptmann schrieb ein Drama über den Ritter auf der Seite der Bauern."
+    ]
+  },
+  {
+    "id": "fh-001475",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Hans Scharoun“",
+    "art": "person",
+    "loesung": "Hans Scharoun",
+    "aliase": [
+      "Scharoun"
+    ],
+    "hinweise": [
+      "Er wuchs in Bremerhaven auf.",
+      "Er baute in der Weißenhofsiedlung in Stuttgart mit.",
+      "Er plante die Staatsbibliothek am Kulturforum.",
+      "Bei seinem Hauptwerk sitzt das Publikum in „Weinbergen“ rund um die Bühne.",
+      "Er baute die Berliner Philharmonie."
+    ]
+  },
+  {
+    "id": "fh-001476",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „James Naismith“",
+    "art": "person",
+    "loesung": "James Naismith",
+    "aliase": [
+      "Naismith"
+    ],
+    "hinweise": [
+      "Er war Kanadier und Sportlehrer am YMCA-College in Springfield.",
+      "Er sollte eine Hallensportart für den Winter erfinden.",
+      "Er stellte 13 Regeln auf.",
+      "Seine ersten Körbe waren Pfirsichkörbe.",
+      "Er erfand 1891 den Basketball."
+    ]
+  },
+  {
+    "id": "fh-001477",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Bagan“",
+    "art": "ort",
+    "loesung": "Bagan",
+    "aliase": [
+      "Pagan"
+    ],
+    "hinweise": [
+      "Ein Erdbeben beschädigte 2016 Hunderte Bauten.",
+      "Die Stadt war die Hauptstadt eines Reichs vom 11. bis 13. Jahrhundert.",
+      "Touristen bestaunen sie gern aus dem Heißluftballon.",
+      "Sie liegt am Irrawaddy.",
+      "Auf der Ebene stehen über 2.000 buddhistische Tempel, in Myanmar."
+    ]
+  },
+  {
+    "id": "fh-001478",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Totenkopfschwärmer“",
+    "art": "ding",
+    "loesung": "Totenkopfschwärmer",
+    "aliase": [
+      "Totenkopf-Schwärmer"
+    ],
+    "hinweise": [
+      "Er kann piepsende Laute von sich geben.",
+      "Er dringt in Bienenstöcke ein und stiehlt Honig.",
+      "Er fliegt aus Afrika bis nach Deutschland.",
+      "Er ist auf dem Plakat zu „Das Schweigen der Lämmer“ zu sehen.",
+      "Der Nachtfalter trägt eine Zeichnung wie einen Schädel auf dem Rücken."
+    ]
+  },
+  {
+    "id": "fh-001479",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Ulrich von Hutten“",
+    "art": "person",
+    "loesung": "Ulrich von Hutten",
+    "aliase": [
+      "Hutten"
+    ],
+    "hinweise": [
+      "1517 krönte ihn Kaiser Maximilian zum Dichter.",
+      "Sein Wahlspruch lautete „Ich hab’s gewagt“.",
+      "Er schrieb an den satirischen „Dunkelmännerbriefen“ mit.",
+      "Er starb auf der Insel Ufenau im Zürichsee.",
+      "Der fränkische Reichsritter kämpfte mit Franz von Sickingen für Luthers Sache."
+    ]
+  },
+  {
+    "id": "fh-001480",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Frei Otto“",
+    "art": "person",
+    "loesung": "Frei Otto",
+    "aliase": [
+      "Otto"
+    ],
+    "hinweise": [
+      "Er war im Zweiten Weltkrieg Pilot und in Kriegsgefangenschaft.",
+      "Er gründete in Stuttgart ein Institut für leichte Flächentragwerke.",
+      "Er baute den deutschen Pavillon der Expo 1967 in Montreal.",
+      "2015 bekam er den Pritzker-Preis, kurz nach seinem Tod.",
+      "Er entwarf das Zeltdach des Münchner Olympiastadions mit."
+    ]
+  },
+  {
+    "id": "fh-001481",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Walther Bensemann“",
+    "art": "person",
+    "loesung": "Walther Bensemann",
+    "aliase": [
+      "Bensemann"
+    ],
+    "hinweise": [
+      "Er stammte aus Berlin und gründete Vereine in der Schweiz und in Süddeutschland.",
+      "Er organisierte erste Spiele gegen englische Mannschaften.",
+      "Er gehörte zu den Gründern des DFB.",
+      "1920 gründete er in Konstanz eine Sportzeitschrift.",
+      "Er gründete den „kicker“."
+    ]
+  },
+  {
+    "id": "fh-001482",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Ayutthaya“",
+    "art": "ort",
+    "loesung": "Ayutthaya",
+    "aliase": [
+      "Ayuthaya"
+    ],
+    "hinweise": [
+      "Die Stadt liegt auf einer Insel zwischen drei Flüssen.",
+      "Europäische Händler verglichen sie mit Venedig.",
+      "1767 zerstörte ein Heer aus Birma die Stadt.",
+      "Berühmt ist ein Buddhakopf, umwachsen von Baumwurzeln.",
+      "Sie war 400 Jahre lang die Hauptstadt des alten Siam."
+    ]
+  },
+  {
+    "id": "fh-001483",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Taubenschwänzchen“",
+    "art": "ding",
+    "loesung": "Taubenschwänzchen",
+    "aliase": [
+      "Taubenschwanz"
+    ],
+    "hinweise": [
+      "Es schlägt seine Flügel etwa 80-mal in der Sekunde.",
+      "Es ist am Tag unterwegs, anders als die meisten Verwandten.",
+      "Es saugt mit einem langen Rüssel Nektar im Schwirrflug.",
+      "Viele halten es für einen Vogel.",
+      "Man nennt es auch „Kolibri-Falter“."
+    ]
+  },
+  {
+    "id": "fh-001484",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Joseph Paxton“",
+    "art": "person",
+    "loesung": "Joseph Paxton",
+    "aliase": [
+      "Paxton"
+    ],
+    "hinweise": [
+      "Er war Gärtner beim Herzog von Devonshire.",
+      "Er züchtete in seinem Gewächshaus die Bananensorte, von der die heutige Cavendish-Banane abstammt.",
+      "Er baute ein Gewächshaus für die Riesenseerose Victoria.",
+      "Er bekam für seinen Entwurf den Adelstitel.",
+      "Er baute den Kristallpalast für die Weltausstellung in London."
+    ]
+  },
+  {
+    "id": "fh-001485",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Babe Didrikson“",
+    "art": "person",
+    "loesung": "Babe Didrikson",
+    "aliase": [
+      "Didrikson",
+      "Babe Zaharias",
+      "Mildred Didrikson"
+    ],
+    "hinweise": [
+      "Sie war auch eine starke Basketballspielerin.",
+      "1932 holte sie Olympiagold im Speerwurf und im Hürdenlauf.",
+      "Im Hochsprung bekam sie Silber wegen eines Stils, der als regelwidrig galt.",
+      "Später wurde sie eine der erfolgreichsten Golferinnen.",
+      "Sie gilt als vielseitigste Sportlerin der USA im 20. Jahrhundert."
+    ]
+  },
+  {
+    "id": "fh-001486",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Hampi“",
+    "art": "ort",
+    "loesung": "Hampi",
+    "aliase": [],
+    "hinweise": [
+      "Ein portugiesischer Reisender verglich die Stadt mit Rom.",
+      "In einem Tempel steht ein steinerner Wagen.",
+      "Die Landschaft ist übersät mit runden Granitfelsen.",
+      "1565 plünderten Sultane der Nachbarreiche die Stadt.",
+      "Sie war die Hauptstadt des Reiches Vijayanagara in Indien."
+    ]
+  },
+  {
+    "id": "fh-001487",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Adolf Loos“",
+    "art": "person",
+    "loesung": "Adolf Loos",
+    "aliase": [
+      "Loos"
+    ],
+    "hinweise": [
+      "Er war in Brünn geboren und lebte drei Jahre in den USA.",
+      "Er entwarf die American Bar in Wien.",
+      "Kaiser Franz Joseph soll die Vorhänge geschlossen haben, um sein Haus am Michaelerplatz nicht zu sehen.",
+      "Er schrieb den Aufsatz „Ornament und Verbrechen“.",
+      "Er gilt als Wegbereiter der schmucklosen modernen Architektur in Wien."
+    ]
+  },
+  {
+    "id": "fh-001488",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Fatehpur Sikri“",
+    "art": "ort",
+    "loesung": "Fatehpur Sikri",
+    "aliase": [],
+    "hinweise": [
+      "Die Stadt wurde nach rund 15 Jahren wieder aufgegeben, wohl aus Wassermangel.",
+      "Das Siegestor Buland Darwaza ist über 50 Meter hoch.",
+      "Ein Hof hat ein Pflaster wie ein Spielbrett.",
+      "Sie liegt in der Nähe von Agra.",
+      "Großmogul Akbar baute sie als neue Hauptstadt aus rotem Sandstein."
+    ]
+  },
+  {
+    "id": "fh-001489",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Matthias Claudius“",
+    "art": "person",
+    "loesung": "Matthias Claudius",
+    "aliase": [
+      "Claudius"
+    ],
+    "hinweise": [
+      "Er gab in Wandsbek eine Zeitung namens „Der Bote“ heraus.",
+      "Seine Texte zeichnete er oft mit „Asmus“.",
+      "Schubert vertonte sein Gedicht „Der Tod und das Mädchen“.",
+      "Er starb 1815 in Hamburg im Haus seines Schwiegersohns.",
+      "Er schrieb das Abendlied „Der Mond ist aufgegangen“."
+    ]
+  },
+  {
+    "id": "fh-001490",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Chiwa“",
+    "art": "ort",
+    "loesung": "Chiwa",
+    "aliase": [
+      "Chiva",
+      "Khiva"
+    ],
+    "hinweise": [
+      "Ein unvollendetes Minarett ist mit grünen Kacheln verkleidet.",
+      "Die Altstadt heißt Itchan Kala.",
+      "Sie war ein berüchtigter Sklavenmarkt.",
+      "Sie liegt in der Region Choresmien.",
+      "Die Oasenstadt an der Seidenstraße liegt in Usbekistan."
+    ]
+  },
+  {
+    "id": "fh-001491",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Johann Peter Hebel“",
+    "art": "person",
+    "loesung": "Johann Peter Hebel",
+    "aliase": [
+      "Hebel"
+    ],
+    "hinweise": [
+      "Er war Prälat der evangelischen Landeskirche in Baden.",
+      "Er schrieb Gedichte im alemannischen Dialekt.",
+      "Er gab einen Volkskalender namens „Rheinländischer Hausfreund“ heraus.",
+      "Seine Geschichte „Unverhofftes Wiedersehen“ handelt von einem Bergmann in Falun.",
+      "Sein „Schatzkästlein“ ist eine Sammlung kurzer Kalendergeschichten."
+    ]
+  },
+  {
+    "id": "fh-001492",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Dunhuang“",
+    "art": "ort",
+    "loesung": "Dunhuang",
+    "aliase": [
+      "Dunhuang"
+    ],
+    "hinweise": [
+      "Ein Mönch fand um 1900 eine vermauerte Bibliothek.",
+      "Darin lag das älteste datierte gedruckte Buch der Welt.",
+      "Aurel Stein kaufte Tausende Schriftrollen und brachte sie nach London.",
+      "Die Mogao-Grotten haben fast 500 bemalte Höhlen.",
+      "Die Oasenstadt am Rand der Wüste Gobi war ein Tor Chinas zur Seidenstraße."
+    ]
+  },
+  {
+    "id": "fh-001493",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Novalis“",
+    "art": "person",
+    "loesung": "Novalis",
+    "aliase": [
+      "Friedrich von Hardenberg"
+    ],
+    "hinweise": [
+      "Er arbeitete als Salinenassessor in Weißenfels.",
+      "Seine Verlobte Sophie von Kühn starb mit 15 Jahren.",
+      "Er schrieb die „Hymnen an die Nacht“.",
+      "Er starb mit 28 Jahren; sein Künstlername bedeutet etwa „der Neuland Rodende“.",
+      "In seinem Roman sucht Heinrich von Ofterdingen die blaue Blume."
+    ]
+  },
+  {
+    "id": "fh-001494",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Mustang“",
+    "art": "ort",
+    "loesung": "Mustang",
+    "aliase": [
+      "Lo Manthang"
+    ],
+    "hinweise": [
+      "Seine alte Hauptstadt ist von einer Lehmmauer umgeben.",
+      "Bis 1992 durften Ausländer das Gebiet kaum betreten.",
+      "Dort gibt es Höhlen, die in Felswände gehauen sind.",
+      "Es liegt im Regenschatten des Himalaya.",
+      "Das ehemalige Königreich ist heute ein Teil Nepals an der Grenze zu Tibet."
+    ]
+  },
+  {
+    "id": "fh-001495",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Adelbert von Chamisso“",
+    "art": "person",
+    "loesung": "Adelbert von Chamisso",
+    "aliase": [
+      "Chamisso"
+    ],
+    "hinweise": [
+      "Er war als Kind mit seiner Familie vor der Französischen Revolution geflohen.",
+      "Er nahm als Naturforscher an einer russischen Weltumsegelung teil.",
+      "Er war Kustos am Botanischen Garten in Berlin.",
+      "Sein Gedicht „Frauen-Liebe und Leben“ vertonte Robert Schumann.",
+      "In seiner Novelle verkauft Peter Schlemihl seinen Schatten."
+    ]
+  },
+  {
+    "id": "fh-001496",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Danakil-Senke“",
+    "art": "ort",
+    "loesung": "Danakil-Senke",
+    "aliase": [
+      "Danakil",
+      "Afar-Senke",
+      "Danakil-Wüste",
+      "Danakil-Tiefland"
+    ],
+    "hinweise": [
+      "Dort bauen Arbeiter Salzplatten ab und tragen sie mit Kamelen weg.",
+      "Im Vulkan Erta Ale brodelt seit Jahrzehnten ein Lavasee.",
+      "Bei Dallol leuchten heiße Quellen gelb und grün.",
+      "Dort liegt einer der heißesten bewohnten Orte der Erde.",
+      "Das Wüstengebiet liegt im Nordosten Äthiopiens, teils über 100 Meter unter dem Meer."
+    ]
+  },
+  {
+    "id": "fh-001497",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Paul Heyse“",
+    "art": "person",
+    "loesung": "Paul Heyse",
+    "aliase": [
+      "Heyse"
+    ],
+    "hinweise": [
+      "Er gehörte in München zum Dichterkreis der „Krokodile“.",
+      "Er schrieb über 170 Novellen.",
+      "Nach ihm ist eine Theorie zur Novelle mit einem „Falken“ benannt.",
+      "1910 bekam er als erster deutscher Belletrist den Literaturnobelpreis.",
+      "In München ist eine Unterführung am Hauptbahnhof nach ihm benannt."
+    ]
+  },
+  {
+    "id": "fh-001498",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Tsingy de Bemaraha“",
+    "art": "ort",
+    "loesung": "Tsingy de Bemaraha",
+    "aliase": [
+      "Tsingy"
+    ],
+    "hinweise": [
+      "Der Name bedeutet etwa „wo man nicht barfuß gehen kann“.",
+      "Dort leben Lemuren zwischen scharfen Felsnadeln.",
+      "Das Gestein ist Kalk, den der Regen zu Spitzen geformt hat.",
+      "Besucher klettern über Hängebrücken.",
+      "Der Steinwald liegt auf Madagaskar."
+    ]
+  },
+  {
+    "id": "fh-001499",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Theodor Mommsen“",
+    "art": "person",
+    "loesung": "Theodor Mommsen",
+    "aliase": [
+      "Mommsen"
+    ],
+    "hinweise": [
+      "Er stammte aus Garding in Schleswig.",
+      "Er sammelte alle lateinischen Inschriften der Antike in einem großen Werk.",
+      "Er stritt mit Bismarck und wurde wegen Beleidigung angeklagt.",
+      "Ein Brand in seinem Haus vernichtete wertvolle Handschriften.",
+      "1902 bekam er für seine „Römische Geschichte“ den Literaturnobelpreis."
+    ]
+  },
+  {
+    "id": "fh-001500",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Wrangelinsel“",
+    "art": "ort",
+    "loesung": "Wrangelinsel",
+    "aliase": [
+      "Wrangel-Insel"
+    ],
+    "hinweise": [
+      "Ein Teil der Mannschaft der „Karluk“ strandete 1914 dort.",
+      "Dort lebten die letzten Mammuts, bis vor rund 4.000 Jahren.",
+      "Sie hat die meisten Eisbärenhöhlen der Welt.",
+      "Sie liegt zwischen Ostsibirischer See und Tschuktschensee.",
+      "Die russische Insel in der Arktis ist nach einem baltischen Admiral benannt."
+    ]
+  },
+  {
+    "id": "fh-001501",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Joseph Roth“",
+    "art": "person",
+    "loesung": "Joseph Roth",
+    "aliase": [
+      "Roth"
+    ],
+    "hinweise": [
+      "Er stammte aus Brody in Galizien.",
+      "Er war einer der bestbezahlten Reporter der „Frankfurter Zeitung“.",
+      "Er starb 1939 verarmt im Pariser Exil.",
+      "Sein „Hiob“ erzählt von einem frommen Lehrer, der nach Amerika auswandert.",
+      "Er schrieb den Roman „Radetzkymarsch“."
+    ]
+  },
+  {
+    "id": "fh-001502",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Franz-Josef-Land“",
+    "art": "ort",
+    "loesung": "Franz-Josef-Land",
+    "aliase": [
+      "Franz Josef Land"
+    ],
+    "hinweise": [
+      "Nansen überwinterte dort in einer Steinhütte.",
+      "Ein Schiff wurde vom Eis dorthin getragen, nachdem es vom Kurs abgekommen war.",
+      "Die Entdecker waren Weyprecht und Payer.",
+      "Der nördlichste Punkt Europas liegt dort.",
+      "Die Inselgruppe ist nach einem österreichischen Kaiser benannt."
+    ]
+  },
+  {
+    "id": "fh-001503",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Ödön von Horváth“",
+    "art": "person",
+    "loesung": "Ödön von Horváth",
+    "aliase": [
+      "Horváth",
+      "Horvath"
+    ],
+    "hinweise": [
+      "Er wuchs als Diplomatensohn in Belgrad, Budapest und München auf.",
+      "Er lebte lange in Murnau.",
+      "1938 erschlug ihn in Paris ein herabfallender Ast.",
+      "Er schrieb den Roman „Jugend ohne Gott“.",
+      "Sein Stück „Geschichten aus dem Wiener Wald“ ist ein Volksstück."
+    ]
+  },
+  {
+    "id": "fh-001504",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Jan Mayen“",
+    "art": "ort",
+    "loesung": "Jan Mayen",
+    "aliase": [],
+    "hinweise": [
+      "Auf der Insel steht der Vulkan Beerenberg.",
+      "Holländische Walfänger hatten hier im 17. Jahrhundert eine Station.",
+      "Dort leben nur Mitarbeiter einer Wetter- und Funkstation.",
+      "Sie liegt zwischen Island und Spitzbergen.",
+      "Die norwegische Insel ist nach einem niederländischen Kapitän benannt."
+    ]
+  },
+  {
+    "id": "fh-001505",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Else Lasker-Schüler“",
+    "art": "person",
+    "loesung": "Else Lasker-Schüler",
+    "aliase": [
+      "Lasker-Schüler"
+    ],
+    "hinweise": [
+      "Sie stammte aus Elberfeld.",
+      "Sie nannte sich „Prinz Jussuf von Theben“.",
+      "Sie war mit Herwarth Walden verheiratet, dem Gründer des „Sturm“.",
+      "Sie starb 1945 in Jerusalem.",
+      "Sie war die bekannteste Dichterin des deutschen Expressionismus."
+    ]
+  },
+  {
+    "id": "fh-001506",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Surtsey“",
+    "art": "ort",
+    "loesung": "Surtsey",
+    "aliase": [],
+    "hinweise": [
+      "Die Insel ist nach einem Feuerriesen aus der Edda benannt.",
+      "Nur Forscher dürfen sie betreten.",
+      "Dort keimte einmal eine Tomate, die ein Forscher aus Versehen hinterließ.",
+      "Sie entstand ab 1963 durch einen Vulkanausbruch im Meer.",
+      "Die junge Insel liegt südlich von Island."
+    ]
+  },
+  {
+    "id": "fh-001507",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Christian Morgenstern“",
+    "art": "person",
+    "loesung": "Christian Morgenstern",
+    "aliase": [
+      "Morgenstern"
+    ],
+    "hinweise": [
+      "Er übersetzte Werke von Ibsen und Strindberg.",
+      "Sein Gedicht „Fisches Nachtgesang“ besteht nur aus Zeichen.",
+      "Bei ihm gibt es ein „Nasobēm“, das auf seinen Nasen schreitet.",
+      "Seine Figur Palmström meint, dass nicht sein kann, was nicht sein darf.",
+      "Er schrieb die „Galgenlieder“."
+    ]
+  },
+  {
+    "id": "fh-001508",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Þingvellir“",
+    "art": "ort",
+    "loesung": "Þingvellir",
+    "aliase": [
+      "Thingvellir",
+      "Pingvellir"
+    ],
+    "hinweise": [
+      "Dort stimmte man im Jahr 1000 für die Annahme des Christentums.",
+      "Ein Gesetzessprecher trug dort jedes Jahr die Gesetze vor.",
+      "Taucher schwimmen dort in der Spalte Silfra.",
+      "Dort trifft die Nordamerikanische auf die Eurasische Platte.",
+      "Auf dieser Ebene tagte ab 930 das Parlament Islands, das Althing."
+    ]
+  },
+  {
+    "id": "fh-001509",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Irmgard Keun“",
+    "art": "person",
+    "loesung": "Irmgard Keun",
+    "aliase": [
+      "Keun"
+    ],
+    "hinweise": [
+      "Sie wollte erst Schauspielerin werden.",
+      "Ihre Bücher wurden 1933 verboten.",
+      "Im Exil war sie einige Zeit mit Joseph Roth zusammen.",
+      "Nach einer falschen Meldung über ihren Tod lebte sie unerkannt in Deutschland.",
+      "Sie schrieb „Das kunstseidene Mädchen“."
+    ]
+  },
+  {
+    "id": "fh-001510",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Kurische Nehrung“",
+    "art": "ort",
+    "loesung": "Kurische Nehrung",
+    "aliase": [
+      "Kurische Nehrung"
+    ],
+    "hinweise": [
+      "Wanderdünen begruben dort mehrere Dörfer.",
+      "Thomas Mann hatte in Nidden ein Sommerhaus.",
+      "In Rossitten gründete man die erste Vogelwarte der Welt.",
+      "Sie trennt ein Haff von der Ostsee.",
+      "Die schmale Landzunge gehört zu Litauen und Russland."
+    ]
+  },
+  {
+    "id": "fh-001511",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Vicki Baum“",
+    "art": "person",
+    "loesung": "Vicki Baum",
+    "aliase": [
+      "Baum"
+    ],
+    "hinweise": [
+      "Sie war ausgebildete Harfenistin.",
+      "Sie arbeitete als Redakteurin im Ullstein-Verlag.",
+      "1932 ging sie nach Hollywood.",
+      "Ein Film nach ihrem Roman gewann den Oscar als bester Film.",
+      "Sie schrieb „Menschen im Hotel“."
+    ]
+  },
+  {
+    "id": "fh-001512",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Laacher See“",
+    "art": "ort",
+    "loesung": "Laacher See",
+    "aliase": [
+      "Laacher Maar"
+    ],
+    "hinweise": [
+      "An seinem Ufer steigen Gasblasen aus dem Wasser.",
+      "Ein Ausbruch vor rund 13.000 Jahren verteilte Asche bis nach Schweden.",
+      "An seinem Ufer steht eine romanische Benediktinerabtei.",
+      "Er ist der größte See in Rheinland-Pfalz.",
+      "Der Vulkansee liegt in der Eifel."
+    ]
+  },
+  {
+    "id": "fh-001513",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Mascha Kaléko“",
+    "art": "person",
+    "loesung": "Mascha Kaléko",
+    "aliase": [
+      "Kaléko",
+      "Kaleko"
+    ],
+    "hinweise": [
+      "Sie stammte aus Galizien und kam als Kind nach Berlin.",
+      "Sie arbeitete als Bürokraft in einer jüdischen Gemeinde.",
+      "Ihr „Lyrisches Stenogrammheft“ wurde 1933 ein Erfolg.",
+      "Sie emigrierte nach New York und später nach Jerusalem.",
+      "Ihre Großstadtgedichte gehören zur Neuen Sachlichkeit."
+    ]
+  },
+  {
+    "id": "fh-001514",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Wasserkuppe“",
+    "art": "ort",
+    "loesung": "Wasserkuppe",
+    "aliase": [],
+    "hinweise": [
+      "Dort entstand die erste Segelflugschule der Welt.",
+      "Auf ihrem Gipfel stehen große Radarkuppeln.",
+      "Ab 1920 trafen sich dort jeden Sommer Segelflieger zu Wettbewerben.",
+      "Sie ist mit 950 Metern der höchste Berg Hessens.",
+      "Der „Berg der Flieger“ liegt in der Rhön."
+    ]
+  },
+  {
+    "id": "fh-001515",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Ernst Jandl“",
+    "art": "person",
+    "loesung": "Ernst Jandl",
+    "aliase": [
+      "Jandl"
+    ],
+    "hinweise": [
+      "Er war jahrzehntelang Gymnasiallehrer in Wien.",
+      "Er las 1965 in der Royal Albert Hall in London.",
+      "Bei ihm heißt es: „manche meinen lechts und rinks kann man nicht velwechsern“.",
+      "Sein Gedicht „ottos mops“ kommt fast nur mit dem Vokal o aus.",
+      "Er war ein Meister der konkreten Poesie."
+    ]
+  },
+  {
+    "id": "fh-001516",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Baarle“",
+    "art": "ort",
+    "loesung": "Baarle",
+    "aliase": [
+      "Baarle-Nassau",
+      "Baarle-Hertog"
+    ],
+    "hinweise": [
+      "Eine Grenze läuft dort mitten durch Häuser und Cafés.",
+      "Die Hausnummer zeigt durch eine Flagge, zu welchem Land man gehört.",
+      "Der Ort besteht aus über 20 belgischen Enklaven.",
+      "Einige davon haben selbst niederländische Enklaven.",
+      "Der Grenzort heißt halb „-Nassau“ und halb „-Hertog“."
+    ]
+  },
+  {
+    "id": "fh-001517",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Nikolai Gogol“",
+    "art": "person",
+    "loesung": "Nikolai Gogol",
+    "aliase": [
+      "Gogol"
+    ],
+    "hinweise": [
+      "Er stammte aus der Ukraine.",
+      "Den zweiten Teil seines Hauptwerks verbrannte er.",
+      "In seiner Erzählung macht sich eine Nase selbstständig.",
+      "Sein Theaterstück „Der Revisor“ verspottet Beamte.",
+      "In seinem Roman kauft Tschitschikow „tote Seelen“."
+    ]
+  },
+  {
+    "id": "fh-001518",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Llívia“",
+    "art": "ort",
+    "loesung": "Llívia",
+    "aliase": [
+      "Llivia"
+    ],
+    "hinweise": [
+      "Ein Vertrag von 1659 überließ Frankreich nur „Dörfer“, nicht diese Stadt.",
+      "Dort steht eine der ältesten Apotheken Europas.",
+      "Eine neutrale Straße verbindet sie mit dem Mutterland.",
+      "Sie liegt in den Pyrenäen in der Cerdanya.",
+      "Die spanische Stadt ist ganz von Frankreich umgeben."
+    ]
+  },
+  {
+    "id": "fh-001519",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Iwan Gontscharow“",
+    "art": "person",
+    "loesung": "Iwan Gontscharow",
+    "aliase": [
+      "Gontscharow",
+      "Goncharov"
+    ],
+    "hinweise": [
+      "Er arbeitete 30 Jahre als Beamter, auch als Zensor.",
+      "Er reiste mit einer Fregatte nach Japan.",
+      "Er warf Turgenjew vor, Ideen von ihm gestohlen zu haben.",
+      "Sein Held kommt im ganzen ersten Teil kaum aus dem Bett.",
+      "Er schrieb den Roman „Oblomow“."
+    ]
+  },
+  {
+    "id": "fh-001520",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Michail Bulgakow“",
+    "art": "person",
+    "loesung": "Michail Bulgakow",
+    "aliase": [
+      "Bulgakow",
+      "Bulgakov"
+    ],
+    "hinweise": [
+      "Er war ausgebildeter Arzt aus Kiew.",
+      "Stalin sah sein Stück „Die Tage der Turbins“ angeblich 15-mal.",
+      "Er schrieb auch „Hundeherz“.",
+      "Sein Hauptwerk erschien erst lange nach seinem Tod.",
+      "In seinem Roman besucht der Teufel Moskau: „Der Meister und Margarita“."
+    ]
+  },
+  {
+    "id": "fh-001521",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Jaroslav Hašek“",
+    "art": "person",
+    "loesung": "Jaroslav Hašek",
+    "aliase": [
+      "Hašek",
+      "Hasek"
+    ],
+    "hinweise": [
+      "Er gründete zum Spaß eine „Partei des gemäßigten Fortschritts im Rahmen der Gesetze“.",
+      "Er erfand für eine Tierzeitschrift Tiere, die es nicht gibt.",
+      "Er lief im Ersten Weltkrieg zu den Russen über.",
+      "Er starb 1923, bevor sein Hauptwerk fertig war.",
+      "Er schrieb die Abenteuer des braven Soldaten Schwejk."
+    ]
+  },
+  {
+    "id": "fh-001522",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Karel Čapek“",
+    "art": "person",
+    "loesung": "Karel Čapek",
+    "aliase": [
+      "Čapek",
+      "Capek"
+    ],
+    "hinweise": [
+      "Er schrieb ein Buch über das Jahr eines Gärtners.",
+      "Er führte lange Gespräche mit Präsident Masaryk.",
+      "In seinem Roman „Der Krieg mit den Molchen“ werden Tiere ausgebeutet.",
+      "Sein Bruder Josef erfand für ihn ein Wort.",
+      "Sein Stück „R.U.R.“ brachte das Wort „Roboter“ in die Welt."
+    ]
+  },
+  {
+    "id": "fh-001523",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Halldór Laxness“",
+    "art": "person",
+    "loesung": "Halldór Laxness",
+    "aliase": [
+      "Laxness"
+    ],
+    "hinweise": [
+      "Er lebte als junger Mann einige Zeit in einem Kloster in Luxemburg.",
+      "Er schrieb den Roman „Sein eigener Herr“ über einen Schafbauern.",
+      "Sein Haus Gljúfrasteinn ist heute ein Museum.",
+      "1955 bekam er den Literaturnobelpreis.",
+      "Er ist der bekannteste Schriftsteller Islands."
+    ]
+  },
+  {
+    "id": "fh-001524",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Tove Jansson“",
+    "art": "person",
+    "loesung": "Tove Jansson",
+    "aliase": [
+      "Jansson"
+    ],
+    "hinweise": [
+      "Sie war Malerin und zeichnete Karikaturen gegen Hitler.",
+      "Sie lebte jeden Sommer auf einer winzigen Schäreninsel.",
+      "Sie schrieb auf Schwedisch, obwohl sie Finnin war.",
+      "Ihr „Sommerbuch“ ist ein Roman für Erwachsene.",
+      "Sie erfand die Mumins."
+    ]
+  },
+  {
+    "id": "fh-001525",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Giuseppe Tomasi di Lampedusa“",
+    "art": "person",
+    "loesung": "Giuseppe Tomasi di Lampedusa",
+    "aliase": [
+      "Lampedusa",
+      "Tomasi di Lampedusa"
+    ],
+    "hinweise": [
+      "Er war Fürst und lebte in Palermo.",
+      "Er schrieb sein einziges Buch erst in seinen letzten Lebensjahren.",
+      "Zwei Verlage lehnten das Manuskript ab.",
+      "Darin sagt jemand: „Wenn alles bleiben soll, wie es ist, muss sich alles ändern.“",
+      "Er schrieb den Roman „Der Leopard“."
+    ]
+  },
+  {
+    "id": "fh-001526",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Fernando Pessoa“",
+    "art": "person",
+    "loesung": "Fernando Pessoa",
+    "aliase": [
+      "Pessoa"
+    ],
+    "hinweise": [
+      "Er wuchs in Durban in Südafrika auf.",
+      "Er arbeitete als Übersetzer von Geschäftsbriefen.",
+      "Er schrieb unter über 70 erfundenen Namen mit eigenen Lebensläufen.",
+      "Sein „Buch der Unruhe“ wurde erst nach seinem Tod gefunden, in einer Truhe.",
+      "Er ist der berühmteste Dichter Lissabons."
+    ]
+  },
+  {
+    "id": "fh-001527",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Luís de Camões“",
+    "art": "person",
+    "loesung": "Luís de Camões",
+    "aliase": [
+      "Camões",
+      "Camoes"
+    ],
+    "hinweise": [
+      "Bei einem Kampf in Ceuta verlor er ein Auge.",
+      "Er erlitt im Mekongdelta Schiffbruch und rettete angeblich schwimmend sein Manuskript.",
+      "Der Nationalfeiertag seines Landes ist sein Todestag.",
+      "Sein Epos feiert die Fahrt Vasco da Gamas.",
+      "Er schrieb „Die Lusiaden“."
+    ]
+  },
+  {
+    "id": "fh-001528",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Nagib Machfus“",
+    "art": "person",
+    "loesung": "Nagib Machfus",
+    "aliase": [
+      "Machfus",
+      "Naguib Mahfouz",
+      "Mahfouz"
+    ],
+    "hinweise": [
+      "Er arbeitete jahrzehntelang als Beamter im Ministerium.",
+      "1994 überlebte er schwer verletzt ein Messerattentat.",
+      "Seine „Kairoer Trilogie“ erzählt von einer Familie.",
+      "Sein Roman „Die Kinder unseres Viertels“ war lange verboten.",
+      "1988 bekam er als erster arabischer Schriftsteller den Literaturnobelpreis."
+    ]
+  },
+  {
+    "id": "fh-001529",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Murasaki Shikibu“",
+    "art": "person",
+    "loesung": "Murasaki Shikibu",
+    "aliase": [
+      "Murasaki"
+    ],
+    "hinweise": [
+      "Ihr echter Name ist nicht überliefert.",
+      "Sie war Hofdame der Kaiserin Shōshi.",
+      "Sie führte ein Tagebuch über das Leben am Hof in Heian-kyō.",
+      "Ihr Hauptwerk entstand um das Jahr 1000.",
+      "Sie schrieb die „Geschichte vom Prinzen Genji“."
+    ]
+  },
+  {
+    "id": "fh-001530",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Matsuo Bashō“",
+    "art": "person",
+    "loesung": "Matsuo Bashō",
+    "aliase": [
+      "Bashō",
+      "Basho",
+      "Matsuo Basho"
+    ],
+    "hinweise": [
+      "Er benannte sich nach einer Bananenstaude vor seiner Hütte.",
+      "Er war Sohn eines niederen Samurai.",
+      "Er wanderte zu Fuß in den Norden Japans und schrieb darüber.",
+      "Ein Gedicht von ihm handelt von einem Frosch, der in einen alten Teich springt.",
+      "Er ist der berühmteste Haiku-Dichter."
+    ]
+  },
+  {
+    "id": "fh-001531",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Hafis“",
+    "art": "person",
+    "loesung": "Hafis",
+    "aliase": [
+      "Hafez",
+      "Hafiz"
+    ],
+    "hinweise": [
+      "Sein Beiname bedeutet, dass er den Koran auswendig konnte.",
+      "Er lebte im 14. Jahrhundert in Schiras.",
+      "Sein Grab ist heute ein beliebter Ausflugsort.",
+      "Goethe schrieb nach ihm den „West-östlichen Divan“.",
+      "Er ist der berühmteste Dichter Persiens."
+    ]
+  }
+]

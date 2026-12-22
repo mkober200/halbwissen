@@ -1,0 +1,4270 @@
+[
+  {
+    "id": "fg-000701",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Grenzflüsse Europas",
+    "fragen": [
+      {
+        "frage": "Welcher Fluss bildet über weite Strecken die Grenze zwischen Rumänien und der Republik Moldau?",
+        "optionen": [
+          "Pruth",
+          "Dnister",
+          "Sereth",
+          "Theiß"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher Fluss bildet ganz im Norden Portugals bis zu seiner Mündung in den Atlantik die Grenze zu Spanien?",
+        "optionen": [
+          "Douro",
+          "Minho",
+          "Tejo",
+          "Guadiana"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welcher Fluss bildet über Hunderte Kilometer die Nordgrenze von Bosnien und Herzegowina zu Kroatien?",
+        "optionen": [
+          "Drau",
+          "Una",
+          "Save",
+          "Neretva"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000702",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus; CIA World Factbook",
+    "thema": "Inseln im Indischen Ozean",
+    "fragen": [
+      {
+        "frage": "Welcher Inselstaat hat Port Louis als Hauptstadt?",
+        "optionen": [
+          "Seychellen",
+          "Komoren",
+          "Malediven",
+          "Mauritius"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie heißt die Hauptstadt der Seychellen?",
+        "optionen": [
+          "Moroni",
+          "Victoria",
+          "Malé",
+          "Antananarivo"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Zu welchem Staat gehört die Insel Sokotra mit ihren Drachenblutbäumen?",
+        "optionen": [
+          "Jemen",
+          "Oman",
+          "Somalia",
+          "Eritrea"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000703",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus; Nationalpark Berchtesgaden; Isländisches Tourismusamt",
+    "thema": "Wasserfälle",
+    "fragen": [
+      {
+        "frage": "Wie heißt der höchste Wasserfall Deutschlands, im Nationalpark Berchtesgaden?",
+        "optionen": [
+          "Triberger Wasserfälle",
+          "Uracher Wasserfall",
+          "Röthbachfall",
+          "Todtnauer Wasserfall"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welcher Wasserfall in Island wird „Goldener Wasserfall“ genannt?",
+        "optionen": [
+          "Dettifoss",
+          "Skógafoss",
+          "Seljalandsfoss",
+          "Gullfoss"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher Fluss stürzt an den Victoriafällen in die Tiefe?",
+        "optionen": [
+          "Sambesi",
+          "Limpopo",
+          "Okavango",
+          "Kongo"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000704",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Hauptstädte der US-Bundesstaaten",
+    "fragen": [
+      {
+        "frage": "Wie heißt die Hauptstadt des US-Bundesstaats Florida?",
+        "optionen": [
+          "Miami",
+          "Orlando",
+          "Tampa",
+          "Tallahassee"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie heißt die Hauptstadt des US-Bundesstaats Pennsylvania?",
+        "optionen": [
+          "Philadelphia",
+          "Pittsburgh",
+          "Harrisburg",
+          "Scranton"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie heißt die Hauptstadt des US-Bundesstaats Washington?",
+        "optionen": [
+          "Seattle",
+          "Olympia",
+          "Spokane",
+          "Tacoma"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000705",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Hohe Gipfel",
+    "fragen": [
+      {
+        "frage": "In welchem Gebirge liegt der K2, der zweithöchste Berg der Erde?",
+        "optionen": [
+          "Himalaya",
+          "Hindukusch",
+          "Karakorum",
+          "Pamir"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie heißt der höchste Berg der Pyrenäen?",
+        "optionen": [
+          "Mont Perdu",
+          "Vignemale",
+          "Canigou",
+          "Aneto"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie heißt der höchste Berg der Türkei?",
+        "optionen": [
+          "Ararat",
+          "Erciyes",
+          "Uludağ",
+          "Kaçkar"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000706",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Europas Kleinstaaten",
+    "fragen": [
+      {
+        "frage": "Auf welchem Berg liegt die Altstadt von San Marino?",
+        "optionen": [
+          "Monte Cimone",
+          "Monte Titano",
+          "Monte Amiata",
+          "Monte Vettore"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wer ist neben dem französischen Präsidenten Staatsoberhaupt von Andorra?",
+        "optionen": [
+          "Der König von Spanien",
+          "Der Erzbischof von Toulouse",
+          "Der Bischof von Urgell",
+          "Der Präsident Kataloniens"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welcher Fluss bildet die Grenze zwischen Liechtenstein und der Schweiz?",
+        "optionen": [
+          "Rhein",
+          "Inn",
+          "Ill",
+          "Rhône"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000707",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Atlantische Inseln",
+    "fragen": [
+      {
+        "frage": "Wie heißt die Hauptstadt Madeiras?",
+        "optionen": [
+          "Ponta Delgada",
+          "Santa Cruz",
+          "Angra do Heroísmo",
+          "Funchal"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Auf welcher Azoreninsel liegt Ponta Delgada, die größte Stadt der Azoren?",
+        "optionen": [
+          "Terceira",
+          "São Miguel",
+          "Pico",
+          "Faial"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welche ist die westlichste der Kanarischen Inseln?",
+        "optionen": [
+          "La Palma",
+          "La Gomera",
+          "Fuerteventura",
+          "El Hierro"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000708",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Japans Inseln",
+    "fragen": [
+      {
+        "frage": "Auf welcher der vier japanischen Hauptinseln liegt Nagasaki?",
+        "optionen": [
+          "Shikoku",
+          "Kyushu",
+          "Honshu",
+          "Hokkaido"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welche ist die kleinste der vier japanischen Hauptinseln?",
+        "optionen": [
+          "Kyushu",
+          "Hokkaido",
+          "Shikoku",
+          "Honshu"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie heißt die Hauptstadt der Präfektur Okinawa?",
+        "optionen": [
+          "Naha",
+          "Kagoshima",
+          "Fukuoka",
+          "Nago"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000709",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus; INSEE",
+    "thema": "Regionen Frankreichs",
+    "fragen": [
+      {
+        "frage": "Welche Stadt ist die Hauptstadt der Bretagne?",
+        "optionen": [
+          "Nantes",
+          "Rennes",
+          "Brest",
+          "Quimper"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welcher Fluss vereinigt sich unterhalb von Bordeaux mit der Dordogne zur Gironde?",
+        "optionen": [
+          "Garonne",
+          "Loire",
+          "Charente",
+          "Lot"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "In welcher heutigen Region liegt die Festungsstadt Carcassonne?",
+        "optionen": [
+          "Provence-Alpes-Côte d’Azur",
+          "Nouvelle-Aquitaine",
+          "Okzitanien",
+          "Auvergne-Rhône-Alpes"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000710",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus; ISTAT",
+    "thema": "Regionen Italiens",
+    "fragen": [
+      {
+        "frage": "Welche Stadt ist die Hauptstadt Apuliens?",
+        "optionen": [
+          "Lecce",
+          "Tarent",
+          "Foggia",
+          "Bari"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welche Stadt ist die Hauptstadt Sardiniens?",
+        "optionen": [
+          "Sassari",
+          "Cagliari",
+          "Olbia",
+          "Alghero"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welche Stadt ist die Hauptstadt Umbriens?",
+        "optionen": [
+          "Assisi",
+          "Terni",
+          "Spoleto",
+          "Perugia"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000711",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Die Britischen Inseln",
+    "fragen": [
+      {
+        "frage": "Auf welcher Inselgruppe liegt die Stadt Kirkwall?",
+        "optionen": [
+          "Shetland",
+          "Äußere Hebriden",
+          "Orkney",
+          "Scilly-Inseln"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welcher Fluss fließt mitten durch Dublin?",
+        "optionen": [
+          "Liffey",
+          "Shannon",
+          "Boyne",
+          "Lee"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher ist der längste Fluss Großbritanniens?",
+        "optionen": [
+          "Themse",
+          "Severn",
+          "Trent",
+          "Tweed"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000712",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Berühmte Plätze",
+    "fragen": [
+      {
+        "frage": "Wie heißt der zentrale Hauptplatz von Mexiko-Stadt?",
+        "optionen": [
+          "Plaza Mayor",
+          "Alameda",
+          "Zócalo",
+          "Plaza de Armas"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "In welcher Stadt liegt der Gauklerplatz Djemaa el Fna?",
+        "optionen": [
+          "Fès",
+          "Tunis",
+          "Kairo",
+          "Marrakesch"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "In welcher Stadt liegt der Rynek Główny, einer der größten mittelalterlichen Marktplätze Europas?",
+        "optionen": [
+          "Krakau",
+          "Danzig",
+          "Breslau",
+          "Posen"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000713",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Haus der Bayerischen Geschichte; Brockhaus",
+    "thema": "Die Wittelsbacher",
+    "fragen": [
+      {
+        "frage": "Welcher bayerische König dankte im Revolutionsjahr 1848 ab?",
+        "optionen": [
+          "Maximilian II.",
+          "Ludwig II.",
+          "Otto",
+          "Ludwig I."
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher Wittelsbacher wurde 1832 erster König des modernen Griechenlands?",
+        "optionen": [
+          "Otto",
+          "Ludwig",
+          "Maximilian",
+          "Luitpold"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie hieß der letzte König von Bayern, der 1918 gestürzt wurde?",
+        "optionen": [
+          "Otto",
+          "Ludwig II.",
+          "Ludwig III.",
+          "Rupprecht"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000714",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Fuggersche Stiftungen Augsburg; Brockhaus",
+    "thema": "Die Fugger",
+    "fragen": [
+      {
+        "frage": "In welcher Stadt liegt die Fuggerei, die älteste bestehende Sozialsiedlung der Welt?",
+        "optionen": [
+          "Nürnberg",
+          "Augsburg",
+          "Ulm",
+          "Regensburg"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wessen Wahl zum römisch-deutschen König finanzierte Jakob Fugger 1519 maßgeblich?",
+        "optionen": [
+          "Karl V.",
+          "Maximilian I.",
+          "Ferdinand I.",
+          "Franz I."
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie hoch ist die Jahreskaltmiete einer Wohnung in der Fuggerei bis heute?",
+        "optionen": [
+          "8,80 Euro",
+          "88 Euro",
+          "0,88 Euro",
+          "1,88 Euro"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000715",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Brockhaus; Deutsches Historisches Museum (LeMO)",
+    "thema": "Der Deutsche Bauernkrieg",
+    "fragen": [
+      {
+        "frage": "Welcher Theologe führte 1525 die aufständischen Bauern in Thüringen an?",
+        "optionen": [
+          "Martin Luther",
+          "Thomas Müntzer",
+          "Ulrich Zwingli",
+          "Philipp Melanchthon"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Bei welchem Ort wurde das thüringische Bauernheer 1525 vernichtend geschlagen?",
+        "optionen": [
+          "Mühlberg",
+          "Lützen",
+          "Böblingen",
+          "Frankenhausen"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie heißt die Programmschrift der Bauern, die 1525 in Memmingen verfasst wurde?",
+        "optionen": [
+          "Die 95 Thesen",
+          "Die Zwölf Artikel",
+          "Die Confessio Augustana",
+          "Der Sachsenspiegel"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000716",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Die Normannen",
+    "fragen": [
+      {
+        "frage": "Welcher norwegische König fiel 1066 bei Stamford Bridge, kurz vor der Schlacht bei Hastings?",
+        "optionen": [
+          "Olav der Heilige",
+          "Knut der Große",
+          "Harald Hardrada",
+          "Magnus der Gute"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie heißt das Verzeichnis von Land und Besitz, das Wilhelm der Eroberer 1086 anlegen ließ?",
+        "optionen": [
+          "Domesday Book",
+          "Magna Carta",
+          "Book of Kells",
+          "Pipe Roll"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher Normanne eroberte im 11. Jahrhundert große Teile Süditaliens und wurde Herzog von Apulien?",
+        "optionen": [
+          "Rollo",
+          "Tankred",
+          "Bohemund",
+          "Robert Guiskard"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000717",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Indiens Geschichte",
+    "fragen": [
+      {
+        "frage": "In welchem heutigen Staat liegen die Ruinen von Mohenjo-Daro, einer Stadt der Indus-Kultur?",
+        "optionen": [
+          "Indien",
+          "Iran",
+          "Pakistan",
+          "Afghanistan"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welcher Herrscher des Maurya-Reichs ließ im 3. Jahrhundert v. Chr. Edikte in Felsen und Säulen meißeln?",
+        "optionen": [
+          "Chandragupta",
+          "Ashoka",
+          "Akbar",
+          "Kanishka"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welcher Mogulkaiser ließ das Taj Mahal errichten?",
+        "optionen": [
+          "Shah Jahan",
+          "Akbar",
+          "Babur",
+          "Aurangzeb"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000718",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Japans Geschichte",
+    "fragen": [
+      {
+        "frage": "Welcher US-Offizier erzwang 1853/54 mit seinen „Schwarzen Schiffen“ die Öffnung Japans?",
+        "optionen": [
+          "George Dewey",
+          "David Farragut",
+          "Chester Nimitz",
+          "Matthew Perry"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie hieß Tokio bis 1868?",
+        "optionen": [
+          "Edo",
+          "Kyoto",
+          "Nara",
+          "Kamakura"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welche Familie stellte von 1603 bis 1867 die Shogune Japans?",
+        "optionen": [
+          "Minamoto",
+          "Tokugawa",
+          "Ashikaga",
+          "Hōjō"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000719",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Die Ritterorden",
+    "fragen": [
+      {
+        "frage": "Wo hatte der Deutsche Orden ab 1309 seinen Hauptsitz?",
+        "optionen": [
+          "Königsberg",
+          "Thorn",
+          "Marienburg",
+          "Riga"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welcher Orden herrschte ab 1530 über Malta?",
+        "optionen": [
+          "Templer",
+          "Deutscher Orden",
+          "Lazarusorden",
+          "Johanniter"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher französische König ließ 1307 die Templer verhaften?",
+        "optionen": [
+          "Ludwig IX. der Heilige",
+          "Philipp IV. der Schöne",
+          "Philipp II. August",
+          "Karl V. der Weise"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000720",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Die Amerikanische Revolution",
+    "fragen": [
+      {
+        "frage": "In welchen Orten fielen 1775 die ersten Schüsse des Unabhängigkeitskriegs?",
+        "optionen": [
+          "Lexington und Concord",
+          "Boston und Salem",
+          "Trenton und Princeton",
+          "Philadelphia und Baltimore"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wo kapitulierte 1781 die britische Armee unter Lord Cornwallis?",
+        "optionen": [
+          "Saratoga",
+          "Trenton",
+          "Yorktown",
+          "Bunker Hill"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welcher preußische Offizier drillte im Winter 1777/78 die Kontinentalarmee in Valley Forge?",
+        "optionen": [
+          "Johann de Kalb",
+          "Gebhard Leberecht von Blücher",
+          "August von Gneisenau",
+          "Friedrich Wilhelm von Steuben"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000721",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Unabhängigkeit Lateinamerikas",
+    "fragen": [
+      {
+        "frage": "Welcher argentinische General führte 1817 seine Armee über die Anden, um Chile zu befreien?",
+        "optionen": [
+          "Simón Bolívar",
+          "Antonio José de Sucre",
+          "José de San Martín",
+          "Manuel Belgrano"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welches Land wurde 1822 als Kaiserreich unabhängig, mit einem portugiesischen Prinzen als Kaiser?",
+        "optionen": [
+          "Mexiko",
+          "Brasilien",
+          "Argentinien",
+          "Peru"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welcher Priester rief 1810 mit dem „Grito de Dolores“ zur Unabhängigkeit Mexikos auf?",
+        "optionen": [
+          "Miguel Hidalgo",
+          "Benito Juárez",
+          "José María Morelos",
+          "Agustín de Iturbide"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000722",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Alter Orient",
+    "fragen": [
+      {
+        "frage": "Wie hieß die Hauptstadt der Hethiter in Anatolien?",
+        "optionen": [
+          "Ninive",
+          "Ugarit",
+          "Troja",
+          "Hattuša"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Mit welchem Reich schlossen die Hethiter nach der Schlacht bei Kadesch einen der ältesten bekannten Friedensverträge?",
+        "optionen": [
+          "Assyrien",
+          "Ägypten",
+          "Babylonien",
+          "Persien"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welcher assyrische König legte in Ninive eine berühmte Bibliothek aus Tontafeln an?",
+        "optionen": [
+          "Sargon II.",
+          "Sanherib",
+          "Tiglat-Pileser III.",
+          "Assurbanipal"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000723",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Polens Geschichte",
+    "fragen": [
+      {
+        "frage": "Welche Dynastie regierte Polen und Litauen nach ihrer Verbindung 1386?",
+        "optionen": [
+          "Jagiellonen",
+          "Piasten",
+          "Wasa",
+          "Přemysliden"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher polnische König führte 1683 das Entsatzheer, das Wien von der osmanischen Belagerung befreite?",
+        "optionen": [
+          "Sigismund III. Wasa",
+          "Stephan Báthory",
+          "Johann III. Sobieski",
+          "August der Starke"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie hieß der letzte König Polens, der 1795 abdankte?",
+        "optionen": [
+          "Stanisław August Poniatowski",
+          "Jan II. Kazimierz",
+          "August III.",
+          "Michał Korybut Wiśniowiecki"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000724",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Ungarns Geschichte",
+    "fragen": [
+      {
+        "frage": "Wie hieß Ungarns erster König, gekrönt um das Jahr 1000?",
+        "optionen": [
+          "Árpád",
+          "Stephan I.",
+          "Béla IV.",
+          "Matthias Corvinus"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "In welcher Schlacht unterlag Ungarn 1526 den Osmanen?",
+        "optionen": [
+          "Varna",
+          "Nikopolis",
+          "Kosovo Polje",
+          "Mohács"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher Ministerpräsident stand 1956 an der Spitze des ungarischen Volksaufstands?",
+        "optionen": [
+          "János Kádár",
+          "Mátyás Rákosi",
+          "Imre Nagy",
+          "Miklós Horthy"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000725",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus; Rijksmuseum",
+    "thema": "Die Niederländische Republik",
+    "fragen": [
+      {
+        "frage": "Wie hieß die heutige indonesische Hauptstadt Jakarta als Sitz der Niederländischen Ostindien-Kompanie?",
+        "optionen": [
+          "Malakka",
+          "Formosa",
+          "Bantam",
+          "Batavia"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher niederländische Statthalter wurde 1689 auch König von England?",
+        "optionen": [
+          "Wilhelm III. von Oranien",
+          "Moritz von Oranien",
+          "Friedrich Heinrich von Oranien",
+          "Johan de Witt"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher niederländische Admiral griff 1667 die englische Flotte im Medway an?",
+        "optionen": [
+          "Maarten Tromp",
+          "Michiel de Ruyter",
+          "Piet Hein",
+          "Cornelis Evertsen"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000726",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Das Britische Empire",
+    "fragen": [
+      {
+        "frage": "Wie hieß das heutige Ghana als britische Kolonie?",
+        "optionen": [
+          "Elfenbeinküste",
+          "Sklavenküste",
+          "Goldküste",
+          "Pfefferküste"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche Stadt war bis 1911 Hauptstadt Britisch-Indiens?",
+        "optionen": [
+          "Bombay",
+          "Kalkutta",
+          "Madras",
+          "Delhi"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welcher heutige Staat hieß als britische Kolonie Südrhodesien?",
+        "optionen": [
+          "Sambia",
+          "Malawi",
+          "Botswana",
+          "Simbabwe"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000727",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "NABU; Guinness World Records (Pfuhlschnepfe 2022)",
+    "thema": "Vogelzug",
+    "fragen": [
+      {
+        "frage": "Welcher Vogel hält den Rekord für den längsten Nonstop-Flug, über 13.000 Kilometer von Alaska bis Tasmanien?",
+        "optionen": [
+          "Küstenseeschwalbe",
+          "Wanderalbatros",
+          "Pfuhlschnepfe",
+          "Mauersegler"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Über welche Meerenge fliegen die „Ostzieher“ unter den Weißstörchen auf dem Weg nach Afrika?",
+        "optionen": [
+          "Bosporus",
+          "Straße von Gibraltar",
+          "Straße von Messina",
+          "Straße von Otranto"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie nennt man Zugvögel, die in Deutschland überwintern, aber im Norden oder Osten brüten?",
+        "optionen": [
+          "Teilzieher",
+          "Standvögel",
+          "Strichvögel",
+          "Wintergäste"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000728",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Tiere Südamerikas",
+    "fragen": [
+      {
+        "frage": "Welches ist das größte heimische Landsäugetier Südamerikas?",
+        "optionen": [
+          "Brillenbär",
+          "Jaguar",
+          "Flachlandtapir",
+          "Guanako"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welches Tier gilt als wilde Stammform des Alpakas?",
+        "optionen": [
+          "Vikunja",
+          "Guanako",
+          "Lama",
+          "Huemul"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie heißt die kleinste Hirschart der Welt, die in den Anden lebt?",
+        "optionen": [
+          "Muntjak",
+          "Pudu",
+          "Huemul",
+          "Sambar"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000729",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Tiere Afrikas",
+    "fragen": [
+      {
+        "frage": "Welches Tier ist der nächste lebende Verwandte der Giraffe?",
+        "optionen": [
+          "Okapi",
+          "Kudu",
+          "Bongo",
+          "Elenantilope"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher ist der schwerste flugfähige Vogel, der in Afrikas Savannen lebt?",
+        "optionen": [
+          "Marabu",
+          "Kaffernadler",
+          "Riesentrappe",
+          "Sekretär"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche ist die größte Zebra-Art?",
+        "optionen": [
+          "Steppenzebra",
+          "Grevyzebra",
+          "Bergzebra",
+          "Burchell-Zebra"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000730",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "NABU; Bundesamt für Naturschutz",
+    "thema": "Seevögel",
+    "fragen": [
+      {
+        "frage": "Welcher Seevogel mit buntem Schnabel wird oft als „Clown der Meere“ bezeichnet?",
+        "optionen": [
+          "Silbermöwe",
+          "Tordalk",
+          "Papageitaucher",
+          "Kormoran"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Auf welcher Insel brütet der Basstölpel als einziger Stelle in Deutschland?",
+        "optionen": [
+          "Sylt",
+          "Helgoland",
+          "Amrum",
+          "Rügen"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welche Seevögel jagen anderen Vögeln im Flug die Beute ab, bis diese sie fallen lassen?",
+        "optionen": [
+          "Eissturmvögel",
+          "Trottellummen",
+          "Raubmöwen",
+          "Tordalke"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000731",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Bundesamt für Naturschutz; Deutscher Angelfischerverband",
+    "thema": "Heimische Fische",
+    "fragen": [
+      {
+        "frage": "Wie heißt der große Lachsfisch, der fast nur im Einzugsgebiet der Donau vorkommt?",
+        "optionen": [
+          "Huchen",
+          "Saibling",
+          "Äsche",
+          "Zander"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Bei welchem heimischen Fisch baut das Männchen ein Nest aus Pflanzenteilen und bewacht die Brut?",
+        "optionen": [
+          "Barsch",
+          "Karpfen",
+          "Rotauge",
+          "Stichling"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie heißt der einzige Dorschfisch, der im Süßwasser lebt?",
+        "optionen": [
+          "Schleie",
+          "Barbe",
+          "Quappe",
+          "Döbel"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000732",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Bundesamt für Naturschutz; Brockhaus",
+    "thema": "Pflanzen der Alpen",
+    "fragen": [
+      {
+        "frage": "Welche Alpenpflanze wird in Bayern und Österreich auch „Almrausch“ genannt?",
+        "optionen": [
+          "Enzian",
+          "Alpenrose",
+          "Edelweiß",
+          "Silberdistel"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welcher Nadelbaum bildet in den Zentralalpen oft die oberste Waldgrenze?",
+        "optionen": [
+          "Zirbelkiefer",
+          "Weißtanne",
+          "Douglasie",
+          "Eibe"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welche gelb blühende Bergpflanze ist ein altes Heilmittel gegen Prellungen?",
+        "optionen": [
+          "Johanniskraut",
+          "Huflattich",
+          "Schlüsselblume",
+          "Arnika"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000733",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Sinne der Tiere",
+    "fragen": [
+      {
+        "frage": "Welches Tier spürt mit seinem Schnabel die elektrischen Felder seiner Beute auf?",
+        "optionen": [
+          "Kiwi",
+          "Waldschnepfe",
+          "Schnabeltier",
+          "Löffler"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welcher Vogel findet sich in dunklen Höhlen per Echoortung zurecht?",
+        "optionen": [
+          "Waldkauz",
+          "Fettschwalm",
+          "Ziegenmelker",
+          "Mauersegler"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wo sitzen bei Laubheuschrecken die Hörorgane?",
+        "optionen": [
+          "An den Vorderbeinen",
+          "Am Hinterleib",
+          "An den Fühlern",
+          "Am Kopf"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000734",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Gesteine und Erze",
+    "fragen": [
+      {
+        "frage": "Granit besteht vor allem aus Feldspat, Quarz und …?",
+        "optionen": [
+          "Kalkspat",
+          "Gips",
+          "Talk",
+          "Glimmer"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welches Mineral ist das wichtigste Erz des Quecksilbers?",
+        "optionen": [
+          "Bleiglanz",
+          "Zinnober",
+          "Malachit",
+          "Magnetit"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Aus welchem Gestein wird der größte Teil des Aluminiums gewonnen?",
+        "optionen": [
+          "Hämatit",
+          "Dolomit",
+          "Bauxit",
+          "Basalt"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000735",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Berühmte Brücken",
+    "fragen": [
+      {
+        "frage": "Welcher aus Thüringen stammende Ingenieur entwarf die Brooklyn Bridge?",
+        "optionen": [
+          "John A. Roebling",
+          "Othmar Ammann",
+          "Joseph Strauss",
+          "Gustave Eiffel"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie heißt die rote Eisenbahnbrücke bei Edinburgh, die zum UNESCO-Welterbe gehört?",
+        "optionen": [
+          "Tay Bridge",
+          "Severn Bridge",
+          "Clifton Suspension Bridge",
+          "Forth Bridge"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie heißt die Hängebrücke über den Tejo in Lissabon, die an die Golden Gate Bridge erinnert?",
+        "optionen": [
+          "Ponte Vasco da Gama",
+          "Ponte 25 de Abril",
+          "Ponte Dom Luís I",
+          "Ponte de São João"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000736",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutsches Patent- und Markenamt; Fraunhofer IIS; Bayer AG",
+    "thema": "Erfindungen aus Deutschland",
+    "fragen": [
+      {
+        "frage": "Welcher Münchner meldete 1951 das erste Patent für einen Airbag im Auto an?",
+        "optionen": [
+          "Béla Barényi",
+          "Felix Wankel",
+          "Walter Linderer",
+          "Ferdinand Porsche"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche Forschungseinrichtung entwickelte das MP3-Format maßgeblich?",
+        "optionen": [
+          "Fraunhofer-Gesellschaft",
+          "Max-Planck-Gesellschaft",
+          "Siemens",
+          "Technische Universität München"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher Bayer-Chemiker stellte 1897 die Acetylsalicylsäure für Aspirin in reiner Form her?",
+        "optionen": [
+          "Fritz Haber",
+          "Paul Ehrlich",
+          "Emil Fischer",
+          "Felix Hoffmann"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000737",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus; Kollisionsverhütungsregeln (KVR)",
+    "thema": "Seefahrt",
+    "fragen": [
+      {
+        "frage": "Wie heißt die Markierung am Schiffsrumpf, die die erlaubte Eintauchtiefe anzeigt?",
+        "optionen": [
+          "Kiellinie",
+          "Wasserpass",
+          "Plimsoll-Marke",
+          "Lotmarke"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Was misst ein Log an Bord eines Schiffes?",
+        "optionen": [
+          "Die Wassertiefe",
+          "Die Geschwindigkeit",
+          "Die Windstärke",
+          "Den Kurs"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welche Farbe hat das Seitenlicht an Steuerbord?",
+        "optionen": [
+          "Rot",
+          "Weiß",
+          "Gelb",
+          "Grün"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000738",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Metalle und Legierungen",
+    "fragen": [
+      {
+        "frage": "Welches Metall ist in Neusilber nicht enthalten?",
+        "optionen": [
+          "Silber",
+          "Kupfer",
+          "Nickel",
+          "Zink"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Woraus besteht Messing hauptsächlich?",
+        "optionen": [
+          "Aus Kupfer und Zinn",
+          "Aus Kupfer und Zink",
+          "Aus Eisen und Nickel",
+          "Aus Kupfer und Aluminium"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welches Metall macht Edelstahl vor allem rostbeständig?",
+        "optionen": [
+          "Mangan",
+          "Kobalt",
+          "Chrom",
+          "Titan"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000739",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Python Software Foundation; Encyclopaedia Britannica",
+    "thema": "Programmiersprachen",
+    "fragen": [
+      {
+        "frage": "Wonach ist die Programmiersprache Python benannt?",
+        "optionen": [
+          "Nach der Komikertruppe Monty Python",
+          "Nach einer Würgeschlange",
+          "Nach einem griechischen Drachen",
+          "Nach einem Rechner der 1960er"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welche Programmiersprache entwickelten Dennis Ritchie und Kollegen Anfang der 1970er Jahre?",
+        "optionen": [
+          "Fortran",
+          "Pascal",
+          "Lisp",
+          "C"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welche Programmiersprache entwickelte der Schweizer Niklaus Wirth?",
+        "optionen": [
+          "COBOL",
+          "Pascal",
+          "BASIC",
+          "Fortran"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000740",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Schünke u. a., Prometheus Lernatlas der Anatomie; Brockhaus",
+    "thema": "Anatomie",
+    "fragen": [
+      {
+        "frage": "Welcher Knochen des Menschen hat kein Gelenk mit einem anderen Knochen?",
+        "optionen": [
+          "Zungenbein",
+          "Steißbein",
+          "Schlüsselbein",
+          "Brustbein"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie heißen die Sinneszellen der Netzhaut, mit denen wir Farben sehen?",
+        "optionen": [
+          "Stäbchen",
+          "Ganglien",
+          "Zapfen",
+          "Linsen"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie heißt der erste Halswirbel, der den Schädel trägt?",
+        "optionen": [
+          "Axis",
+          "Atlas",
+          "Kreuzbein",
+          "Sternum"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000741",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Erfindungen des Alltags",
+    "fragen": [
+      {
+        "frage": "Welcher Schweizer Ingenieur erfand den Klettverschluss?",
+        "optionen": [
+          "George de Mestral",
+          "Gideon Sundback",
+          "Whitcomb Judson",
+          "Elias Howe"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Was erfand der Ungar László Bíró in den 1930er Jahren?",
+        "optionen": [
+          "Den Füllfederhalter",
+          "Den Filzstift",
+          "Den Kugelschreiber",
+          "Den Druckbleistift"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche Firma brachte 1980 die Haftnotizzettel „Post-it“ auf den Markt?",
+        "optionen": [
+          "Tesa",
+          "Avery",
+          "Pelikan",
+          "3M"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000742",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "World Snooker Tour; Encyclopaedia Britannica",
+    "thema": "Snooker",
+    "fragen": [
+      {
+        "frage": "In welchem Theater in Sheffield wird seit 1977 die Snooker-Weltmeisterschaft ausgetragen?",
+        "optionen": [
+          "Alexandra Palace",
+          "Crucible Theatre",
+          "Royal Albert Hall",
+          "Lyceum Theatre"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie viele Punkte zählt beim Snooker die blaue Kugel?",
+        "optionen": [
+          "4",
+          "6",
+          "3",
+          "5"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wer spielte 1997 das schnellste Maximum Break in nur gut fünf Minuten?",
+        "optionen": [
+          "Stephen Hendry",
+          "Steve Davis",
+          "Ronnie O’Sullivan",
+          "Judd Trump"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000743",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus; America’s Cup",
+    "thema": "Segeln",
+    "fragen": [
+      {
+        "frage": "Wie heißt die älteste noch ausgespielte Trophäe des internationalen Sports?",
+        "optionen": [
+          "Davis Cup",
+          "America’s Cup",
+          "Stanley Cup",
+          "Ryder Cup"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welches Land gewann 1983 als erstes nicht-amerikanisches Team den America’s Cup?",
+        "optionen": [
+          "Australien",
+          "Neuseeland",
+          "Großbritannien",
+          "Schweiz"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie heißt das Manöver, bei dem ein Segelboot mit dem Heck durch den Wind dreht?",
+        "optionen": [
+          "Wende",
+          "Anluven",
+          "Halse",
+          "Beidrehen"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000744",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "World Athletics, Regelwerk Mehrkampf",
+    "thema": "Zehnkampf",
+    "fragen": [
+      {
+        "frage": "Mit welcher Disziplin endet der Zehnkampf?",
+        "optionen": [
+          "Speerwurf",
+          "400-Meter-Lauf",
+          "Stabhochsprung",
+          "1500-Meter-Lauf"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welche Disziplin beschließt den ersten Tag des Zehnkampfs?",
+        "optionen": [
+          "400-Meter-Lauf",
+          "Hochsprung",
+          "Weitsprung",
+          "100-Meter-Lauf"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welche Disziplin eröffnet den zweiten Tag des Zehnkampfs?",
+        "optionen": [
+          "Diskuswurf",
+          "110 Meter Hürden",
+          "Stabhochsprung",
+          "Speerwurf"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000745",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Internationale Biathlon-Union (IBU), Regelwerk",
+    "thema": "Biathlon",
+    "fragen": [
+      {
+        "frage": "Aus welcher Entfernung schießen Biathleten auf die Scheiben?",
+        "optionen": [
+          "25 Meter",
+          "75 Meter",
+          "50 Meter",
+          "100 Meter"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie lang ist eine Strafrunde im Biathlon?",
+        "optionen": [
+          "150 Meter",
+          "100 Meter",
+          "200 Meter",
+          "250 Meter"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Was bekommt man im Einzelrennen für jeden Fehlschuss statt einer Strafrunde?",
+        "optionen": [
+          "Zehn Strafsekunden",
+          "Dreißig Strafsekunden",
+          "Zwei Strafminuten",
+          "Eine Strafminute"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000746",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Motorsport abseits der Formel 1",
+    "fragen": [
+      {
+        "frage": "Auf welcher Insel wird seit 1907 das berühmte Motorradrennen „Tourist Trophy“ ausgetragen?",
+        "optionen": [
+          "Isle of Wight",
+          "Isle of Man",
+          "Jersey",
+          "Anglesey"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Bei welchem Autorennen trinkt der Sieger traditionell Milch?",
+        "optionen": [
+          "Daytona 500",
+          "24 Stunden von Le Mans",
+          "Großer Preis von Monaco",
+          "Indianapolis 500"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wer gewann in der Motorrad-Straßen-WM, alle Klassen zusammengezählt, die meisten Titel?",
+        "optionen": [
+          "Giacomo Agostini",
+          "Valentino Rossi",
+          "Mike Hailwood",
+          "Marc Márquez"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000747",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Badminton World Federation; ITTF; Encyclopaedia Britannica",
+    "thema": "Rückschlagspiele",
+    "fragen": [
+      {
+        "frage": "Woraus bestehen die Federn eines Turnier-Federballs?",
+        "optionen": [
+          "Aus Hühnerfedern",
+          "Aus Straußenfedern",
+          "Aus Kunststoff",
+          "Aus Gänsefedern"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wonach ist das Spiel Badminton benannt?",
+        "optionen": [
+          "Nach einer Stadt in Indien",
+          "Nach einem Landsitz in England",
+          "Nach seinem Erfinder",
+          "Nach einem Fluss in Wales"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welches Rückschlagspiel entstand im 19. Jahrhundert an der englischen Schule Harrow?",
+        "optionen": [
+          "Padel",
+          "Squash",
+          "Racquetball",
+          "Pickleball"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000748",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "DFB; UEFA; kicker",
+    "thema": "Fußball der 50er und 60er",
+    "fragen": [
+      {
+        "frage": "In welchem Stadion gewann Deutschland 1954 das WM-Finale, das „Wunder von Bern“?",
+        "optionen": [
+          "Letzigrund",
+          "Hardturm",
+          "Stade de Genève",
+          "Wankdorfstadion"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wer wurde 1964 erster Torschützenkönig der Bundesliga?",
+        "optionen": [
+          "Gerd Müller",
+          "Lothar Emmerich",
+          "Uwe Seeler",
+          "Helmut Rahn"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wer stand 1954 im Finale von Bern im deutschen Tor?",
+        "optionen": [
+          "Hans Tilkowski",
+          "Toni Turek",
+          "Fritz Herkenrath",
+          "Heinz Kwiatkowski"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000749",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "FIVB; Deutscher Volleyball-Verband",
+    "thema": "Volleyball",
+    "fragen": [
+      {
+        "frage": "In welchem Land wurde Volleyball erfunden?",
+        "optionen": [
+          "Japan",
+          "Brasilien",
+          "USA",
+          "Italien"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie hoch hängt das Volleyballnetz bei den Männern?",
+        "optionen": [
+          "2,43 Meter",
+          "2,24 Meter",
+          "2,55 Meter",
+          "2,35 Meter"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welches Duo gewann 2012 in London als erstes europäisches Männerteam Olympiagold im Beachvolleyball?",
+        "optionen": [
+          "Klemperer und Koreng",
+          "Brink und Reckermann",
+          "Thole und Wickler",
+          "Erdmann und Matysik"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000750",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus; Svenska Filminstitutet",
+    "thema": "Ingmar Bergman",
+    "fragen": [
+      {
+        "frage": "In welchem Film von Ingmar Bergman spielt ein Ritter Schach mit dem Tod?",
+        "optionen": [
+          "Wilde Erdbeeren",
+          "Persona",
+          "Fanny und Alexander",
+          "Das siebente Siegel"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Auf welcher schwedischen Insel lebte Ingmar Bergman bis zu seinem Tod?",
+        "optionen": [
+          "Fårö",
+          "Öland",
+          "Gotland",
+          "Orust"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie heißt Bergmans Film über einen alten Professor auf der Reise zu seiner Ehrung?",
+        "optionen": [
+          "Das Schweigen",
+          "Szenen einer Ehe",
+          "Herbstsonate",
+          "Wilde Erdbeeren"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000751",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus; IMDb",
+    "thema": "US-Serien der 90er",
+    "fragen": [
+      {
+        "frage": "In welcher Stadt spielt die Sitcom „Frasier“?",
+        "optionen": [
+          "Boston",
+          "Seattle",
+          "Chicago",
+          "San Francisco"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißt das Krankenhaus in Chicago, in dem die Serie „Emergency Room“ spielt?",
+        "optionen": [
+          "Seattle Grace",
+          "Sacred Heart",
+          "County General",
+          "St. Eligius"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "In welchem US-Bundesstaat lebt Tony Soprano mit seiner Familie?",
+        "optionen": [
+          "New York",
+          "New Jersey",
+          "Pennsylvania",
+          "Connecticut"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000752",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "ARD; Haus der Geschichte",
+    "thema": "Fernsehgeschichte in Deutschland",
+    "fragen": [
+      {
+        "frage": "Wer war ab 1959 fast 30 Jahre lang das Gesicht der „Tagesschau“?",
+        "optionen": [
+          "Wilhelm Wieben",
+          "Werner Veigel",
+          "Karl-Heinz Köpcke",
+          "Jo Brauner"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "In welcher Stadt spielte die Serie „Lindenstraße“?",
+        "optionen": [
+          "Köln",
+          "Hamburg",
+          "Frankfurt am Main",
+          "München"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wer startete 1967 auf der Funkausstellung per Knopfdruck das Farbfernsehen in Westdeutschland?",
+        "optionen": [
+          "Willy Brandt",
+          "Kurt Georg Kiesinger",
+          "Heinrich Lübke",
+          "Ludwig Erhard"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000753",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "American Film Institute; IMDb",
+    "thema": "Filmzitate",
+    "fragen": [
+      {
+        "frage": "Aus welchem Film stammt der Satz „Ich liebe den Geruch von Napalm am Morgen“?",
+        "optionen": [
+          "Platoon",
+          "Full Metal Jacket",
+          "Die durch die Hölle gehen",
+          "Apocalypse Now"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "In welchem Film flüstert ein sterbender Zeitungsmagnat das Wort „Rosebud“?",
+        "optionen": [
+          "Citizen Kane",
+          "Der große Gatsby",
+          "Sunset Boulevard",
+          "Der Clou"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Aus welchem Film mit Paul Newman stammt „Was wir hier haben, ist ein Kommunikationsproblem“?",
+        "optionen": [
+          "Die Haie der Großstadt",
+          "Zwei Banditen",
+          "Der Unbeugsame",
+          "Die Katze auf dem heißen Blechdach"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000754",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus; American Film Institute",
+    "thema": "Hollywood-Western",
+    "fragen": [
+      {
+        "frage": "Wer spielte den Sheriff in „Zwölf Uhr mittags“?",
+        "optionen": [
+          "John Wayne",
+          "Gary Cooper",
+          "James Stewart",
+          "Henry Fonda"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "In welchem Western ruft ein Junge dem davonreitenden Revolverhelden „Come back!“ nach?",
+        "optionen": [
+          "Rio Bravo",
+          "Der schwarze Falke",
+          "Ringo",
+          "Mein großer Freund Shane"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher Regisseur machte John Wayne 1939 mit „Ringo“ zum Star?",
+        "optionen": [
+          "Howard Hawks",
+          "John Ford",
+          "Raoul Walsh",
+          "Anthony Mann"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000755",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "IMDb; Academy of Motion Picture Arts and Sciences",
+    "thema": "Musiker im Kino",
+    "fragen": [
+      {
+        "frage": "Wer spielte Johnny Cash in „Walk the Line“?",
+        "optionen": [
+          "Christian Bale",
+          "Matthew McConaughey",
+          "Joaquin Phoenix",
+          "Ryan Gosling"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wer spielte Elton John in „Rocketman“?",
+        "optionen": [
+          "Taron Egerton",
+          "Rami Malek",
+          "Eddie Redmayne",
+          "James McAvoy"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wer spielte Mozart in Miloš Formans „Amadeus“?",
+        "optionen": [
+          "F. Murray Abraham",
+          "Kevin Bacon",
+          "Tom Hulce",
+          "Matthew Broderick"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000756",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Aardman Animations; BFI",
+    "thema": "Knetanimation",
+    "fragen": [
+      {
+        "frage": "In welchem britischen Studio entstehen „Wallace & Gromit“?",
+        "optionen": [
+          "Pinewood",
+          "Cosgrove Hall",
+          "Ealing",
+          "Aardman"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wer erfand die Figuren Wallace und Gromit?",
+        "optionen": [
+          "Peter Lord",
+          "Nick Park",
+          "Terry Gilliam",
+          "Peter Sallis"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welchen Käse liebt Wallace besonders?",
+        "optionen": [
+          "Wensleydale",
+          "Cheddar",
+          "Stilton",
+          "Red Leicester"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000757",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus; ARD-Archiv; BBC",
+    "thema": "Science-Fiction im Fernsehen",
+    "fragen": [
+      {
+        "frage": "Wie heißt der Kommandant des Raumkreuzers in „Raumpatrouille Orion“?",
+        "optionen": [
+          "Mario de Monti",
+          "Cliff Allister McLane",
+          "Atan Shubashi",
+          "Hasso Sigbjörnson"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißt die Zeitmaschine in der britischen Serie „Doctor Who“?",
+        "optionen": [
+          "DeLorean",
+          "Chronos",
+          "TARDIS",
+          "Stargate"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "In welcher Serie kämpfen Menschen gegen die Maschinenwesen namens Zylonen?",
+        "optionen": [
+          "Babylon 5",
+          "Stargate",
+          "Farscape",
+          "Battlestar Galactica"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000758",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus; Riemann Musiklexikon",
+    "thema": "Barockmusik",
+    "fragen": [
+      {
+        "frage": "Wer komponierte den berühmten „Kanon in D-Dur“?",
+        "optionen": [
+          "Johann Pachelbel",
+          "Georg Philipp Telemann",
+          "Dieterich Buxtehude",
+          "Arcangelo Corelli"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wer komponierte die Oper „Dido and Aeneas“?",
+        "optionen": [
+          "Georg Friedrich Händel",
+          "Jean-Baptiste Lully",
+          "Henry Purcell",
+          "Jean-Philippe Rameau"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wer schrieb 1607 „L’Orfeo“, eine der ersten Opern überhaupt?",
+        "optionen": [
+          "Claudio Monteverdi",
+          "Antonio Vivaldi",
+          "Alessandro Scarlatti",
+          "Giovanni Pergolesi"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000759",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus; Riemann Musiklexikon",
+    "thema": "Klavier",
+    "fragen": [
+      {
+        "frage": "Welcher kanadische Pianist wurde mit Bachs Goldberg-Variationen berühmt und summte beim Spielen mit?",
+        "optionen": [
+          "Oscar Peterson",
+          "Arthur Rubinstein",
+          "Vladimir Horowitz",
+          "Glenn Gould"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wer komponierte den „Minutenwalzer“?",
+        "optionen": [
+          "Franz Liszt",
+          "Frédéric Chopin",
+          "Robert Schumann",
+          "Johann Strauss"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wer schrieb die „Rhapsodie über ein Thema von Paganini“?",
+        "optionen": [
+          "Peter Tschaikowsky",
+          "Sergei Prokofjew",
+          "Sergei Rachmaninow",
+          "Johannes Brahms"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000760",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus; Riemann Musiklexikon",
+    "thema": "Operette",
+    "fragen": [
+      {
+        "frage": "Wer komponierte „Die lustige Witwe“?",
+        "optionen": [
+          "Franz Lehár",
+          "Johann Strauss",
+          "Carl Zeller",
+          "Emmerich Kálmán"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wer komponierte „Orpheus in der Unterwelt“ mit dem berühmten Cancan?",
+        "optionen": [
+          "Georges Bizet",
+          "Camille Saint-Saëns",
+          "Léo Delibes",
+          "Jacques Offenbach"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wer komponierte das Singspiel „Im weißen Rößl“?",
+        "optionen": [
+          "Paul Lincke",
+          "Ralph Benatzky",
+          "Robert Stolz",
+          "Leon Jessel"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000761",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutsches Volksliedarchiv (Zentrum für Populäre Kultur und Musik, Freiburg)",
+    "thema": "Volkslieder",
+    "fragen": [
+      {
+        "frage": "Wer schrieb den Text von „Der Mond ist aufgegangen“?",
+        "optionen": [
+          "Joseph von Eichendorff",
+          "Ludwig Uhland",
+          "Paul Gerhardt",
+          "Matthias Claudius"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wer dichtete „Alle Vögel sind schon da“?",
+        "optionen": [
+          "August Heinrich Hoffmann von Fallersleben",
+          "Wilhelm Müller",
+          "Clemens Brentano",
+          "Friedrich Rückert"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wer ist im Rätsellied „Ein Männlein steht im Walde“ gemeint?",
+        "optionen": [
+          "Der Fliegenpilz",
+          "Die Eichel",
+          "Die Hagebutte",
+          "Die Vogelbeere"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000762",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus; Rock and Roll Hall of Fame",
+    "thema": "Blues",
+    "fragen": [
+      {
+        "frage": "Wie nannte B. B. King seine Gitarren?",
+        "optionen": [
+          "Blackie",
+          "Lucille",
+          "Trigger",
+          "Frenchy"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Um welchen Bluesmusiker rankt sich die Legende, er habe seine Seele an einer Wegkreuzung verkauft?",
+        "optionen": [
+          "Muddy Waters",
+          "Lead Belly",
+          "John Lee Hooker",
+          "Robert Johnson"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "In welcher Stadt nahm das Plattenlabel Chess Records den elektrischen Blues auf?",
+        "optionen": [
+          "Chicago",
+          "Memphis",
+          "New Orleans",
+          "Detroit"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000763",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus; Official Charts Company",
+    "thema": "Reggae",
+    "fragen": [
+      {
+        "frage": "Wer sang und spielte die Hauptrolle in „The Harder They Come“?",
+        "optionen": [
+          "Peter Tosh",
+          "Toots Hibbert",
+          "Jimmy Cliff",
+          "Burning Spear"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welcher Song von Bob Marley wurde 1974 in der Fassung von Eric Clapton ein Nummer-eins-Hit in den USA?",
+        "optionen": [
+          "No Woman, No Cry",
+          "I Shot the Sheriff",
+          "Stir It Up",
+          "Get Up, Stand Up"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wer brachte 1969 mit „Israelites“ als erster Jamaikaner einen Reggae-Song an die Spitze der britischen Charts?",
+        "optionen": [
+          "Jimmy Cliff",
+          "Bob Marley",
+          "Desmond Dekker",
+          "Dave Barker"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000764",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Französisches Chanson",
+    "fragen": [
+      {
+        "frage": "Aus welchem Land stammte Jacques Brel?",
+        "optionen": [
+          "Belgien",
+          "Frankreich",
+          "Schweiz",
+          "Kanada"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wer schrieb und sang das Chanson „La Mer“?",
+        "optionen": [
+          "Yves Montand",
+          "Charles Trenet",
+          "Georges Brassens",
+          "Gilbert Bécaud"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wer sang 1965 das Chanson „La Bohème“?",
+        "optionen": [
+          "Serge Gainsbourg",
+          "Jacques Brel",
+          "Léo Ferré",
+          "Charles Aznavour"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000765",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus; Rock and Roll Hall of Fame",
+    "thema": "The Rolling Stones",
+    "fragen": [
+      {
+        "frage": "Welcher Gitarrist kam 1975 zu den Rolling Stones?",
+        "optionen": [
+          "Mick Taylor",
+          "Ronnie Wood",
+          "Bill Wyman",
+          "Ian Stewart"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welches Gründungsmitglied starb 1969 im eigenen Swimmingpool?",
+        "optionen": [
+          "Ian Stewart",
+          "Charlie Watts",
+          "Brian Jones",
+          "Bill Wyman"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Auf welchem Album der Rolling Stones erschien 1971 erstmals das Zungen-Logo?",
+        "optionen": [
+          "Sticky Fingers",
+          "Let It Bleed",
+          "Exile on Main St.",
+          "Some Girls"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000766",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Auguste Escoffier, Le Guide Culinaire; Larousse Gastronomique",
+    "thema": "Saucen der klassischen Küche",
+    "fragen": [
+      {
+        "frage": "Welche Grundsauce der französischen Küche wird aus heller Brühe und Mehlschwitze gemacht?",
+        "optionen": [
+          "Espagnole",
+          "Béchamel",
+          "Hollandaise",
+          "Velouté"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie heißt eine Sauce hollandaise, die mit Saft von Blutorangen verfeinert wird?",
+        "optionen": [
+          "Sauce mousseline",
+          "Sauce choron",
+          "Sauce maltaise",
+          "Sauce bordelaise"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Was macht aus einer Béchamel eine Sauce Mornay?",
+        "optionen": [
+          "Senf",
+          "Käse",
+          "Tomatenmark",
+          "Sardellen"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000767",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden; Larousse Gastronomique",
+    "thema": "Desserts",
+    "fragen": [
+      {
+        "frage": "Was bedeutet „Panna cotta“ wörtlich?",
+        "optionen": [
+          "Kalte Creme",
+          "Süße Milch",
+          "Gestürzter Pudding",
+          "Gekochte Sahne"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Was bedeutet „Tiramisu“ wörtlich?",
+        "optionen": [
+          "Zieh mich hoch",
+          "Süßer Traum",
+          "Kleines Glück",
+          "Nimm mich mit"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher Nachtisch aus Baiser, Sahne und Früchten ist nach einer russischen Ballerina benannt?",
+        "optionen": [
+          "Charlotte",
+          "Pavlova",
+          "Eton Mess",
+          "Savarin"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000768",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Accademia Italiana della Cucina; Duden",
+    "thema": "Pasta und ihre Namen",
+    "fragen": [
+      {
+        "frage": "Welche Nudeln heißen übersetzt „kleine Zungen“?",
+        "optionen": [
+          "Tagliatelle",
+          "Fettuccine",
+          "Linguine",
+          "Pappardelle"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Was bedeutet der Nudelname „Vermicelli“?",
+        "optionen": [
+          "Kleine Fäden",
+          "Kleine Haare",
+          "Kleine Schnüre",
+          "Kleine Würmer"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welche Nudeln aus Apulien heißen übersetzt „Öhrchen“?",
+        "optionen": [
+          "Orecchiette",
+          "Farfalle",
+          "Conchiglie",
+          "Cavatelli"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000769",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Bundeszentrum für Ernährung; Brockhaus",
+    "thema": "Gemüse für Kenner",
+    "fragen": [
+      {
+        "frage": "Welches Gemüse nennt man auch „Winterspargel“?",
+        "optionen": [
+          "Pastinake",
+          "Petersilienwurzel",
+          "Schwarzwurzel",
+          "Haferwurzel"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Zu welcher Pflanzengattung gehört der Topinambur?",
+        "optionen": [
+          "Kartoffeln",
+          "Sonnenblumen",
+          "Rüben",
+          "Disteln"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Zu welcher Pflanzenfamilie gehört der Rhabarber?",
+        "optionen": [
+          "Rosengewächse",
+          "Doldenblütler",
+          "Kreuzblütler",
+          "Knöterichgewächse"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000770",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Korea Tourism Organization; Encyclopaedia Britannica",
+    "thema": "Koreanische Küche",
+    "fragen": [
+      {
+        "frage": "Was ist Bibimbap?",
+        "optionen": [
+          "Reisschüssel mit Gemüse und Ei",
+          "Suppe aus Rinderknochen und Rettich",
+          "Gebratene Glasnudeln mit Gemüse",
+          "Gefüllte, gedämpfte Teigtaschen"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie heißt die scharfe, rote Paste aus Chili und fermentierten Sojabohnen?",
+        "optionen": [
+          "Doenjang",
+          "Gochujang",
+          "Sambal",
+          "Harissa"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Was ist Bulgogi?",
+        "optionen": [
+          "Mariniertes, gegrilltes Rindfleisch",
+          "Fermentierter Kohl",
+          "Ein Reiskuchen",
+          "Eine Fischsuppe"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000771",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus; Larousse Gastronomique",
+    "thema": "Lateinamerikanische Küche",
+    "fragen": [
+      {
+        "frage": "Wie heißen die in Maisblättern gedämpften Teigpäckchen aus Mexiko?",
+        "optionen": [
+          "Empanadas",
+          "Quesadillas",
+          "Tamales",
+          "Enchiladas"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie heißt Brasiliens Nationalgericht, ein Eintopf aus schwarzen Bohnen und Fleisch?",
+        "optionen": [
+          "Moqueca",
+          "Churrasco",
+          "Feijoada",
+          "Vatapá"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Was gehört in die mexikanische Sauce Mole poblano?",
+        "optionen": [
+          "Kokosmilch",
+          "Schokolade",
+          "Erdnussbutter",
+          "Ahornsirup"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000772",
+    "spiel": "fachgebiet",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden; Metzler Lexikon Sprache",
+    "thema": "Sprachspielereien",
+    "fragen": [
+      {
+        "frage": "Wie nennt man ein Wort mit zwei gegensätzlichen Bedeutungen, wie „Untiefe“?",
+        "optionen": [
+          "Synonym",
+          "Oxymoron",
+          "Januswort",
+          "Palindrom"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie heißt ein Text, in dem ein bestimmter Buchstabe absichtlich nie vorkommt?",
+        "optionen": [
+          "Tautogramm",
+          "Anagramm",
+          "Monogramm",
+          "Lipogramm"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie heißt ein Gedicht, bei dem die Anfangsbuchstaben der Zeilen ein Wort ergeben?",
+        "optionen": [
+          "Akrostichon",
+          "Epigramm",
+          "Distichon",
+          "Sonett"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000773",
+    "spiel": "fachgebiet",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden, Zitate und Aussprüche; Klaus Bartels, Veni vidi vici",
+    "thema": "Lateinische Sentenzen",
+    "fragen": [
+      {
+        "frage": "Was bedeutet „Si tacuisses, philosophus mansisses“?",
+        "optionen": [
+          "Wer schweigt, stimmt dem Philosophen zu",
+          "Hättest du geschwiegen, wärst du ein Philosoph geblieben",
+          "Schweigen ist die Kunst der Philosophen",
+          "Auch ein Philosoph muss manchmal schweigen"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Was bedeutet „Do ut des“?",
+        "optionen": [
+          "Ich gebe, damit du gibst",
+          "Gib, was du hast",
+          "Gott gibt, Gott nimmt",
+          "Ich gebe dir dein Recht"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Was bedeutet „Quod licet Iovi, non licet bovi“?",
+        "optionen": [
+          "Was Gott gefällt, ist dem Bauern recht",
+          "Wer viel hat, dem wird gegeben",
+          "Was Jupiter darf, darf der Ochse nicht",
+          "Jeder Ochse hat seinen Herrn"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000774",
+    "spiel": "fachgebiet",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus; Ethnologue",
+    "thema": "Kleine Sprachen Europas",
+    "fragen": [
+      {
+        "frage": "Welche Sprache im Nordwesten Spaniens ist eng mit dem Portugiesischen verwandt?",
+        "optionen": [
+          "Asturisch",
+          "Katalanisch",
+          "Baskisch",
+          "Galicisch"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welche Sprache ist dem Isländischen am engsten verwandt?",
+        "optionen": [
+          "Norwegisch",
+          "Färöisch",
+          "Dänisch",
+          "Schwedisch"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welche Sprache ist Amtssprache der Republik Moldau?",
+        "optionen": [
+          "Russisch",
+          "Ukrainisch",
+          "Gagausisch",
+          "Rumänisch"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000775",
+    "spiel": "fachgebiet",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden, Herkunftswörterbuch; Kluge, Etymologisches Wörterbuch",
+    "thema": "Wörter aus fernen Sprachen",
+    "fragen": [
+      {
+        "frage": "Aus welcher Sprache stammt das Wort „Matratze“?",
+        "optionen": [
+          "Arabisch",
+          "Persisch",
+          "Türkisch",
+          "Griechisch"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Aus welcher Sprache stammt das Wort „Tabu“?",
+        "optionen": [
+          "Hawaiisch",
+          "Maori",
+          "Tongaisch",
+          "Malaiisch"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Aus welcher Sprache stammt das Wort „Bungalow“?",
+        "optionen": [
+          "Hindi",
+          "Malaiisch",
+          "Portugiesisch",
+          "Persisch"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000776",
+    "spiel": "fachgebiet",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden, Das große Vornamenlexikon",
+    "thema": "Bedeutung von Vornamen",
+    "fragen": [
+      {
+        "frage": "Was bedeutet der Name „Philipp“?",
+        "optionen": [
+          "Gottesfreund",
+          "Menschenfreund",
+          "Freund des Lichts",
+          "Pferdefreund"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Was bedeutet der Name „Theodor“?",
+        "optionen": [
+          "Gottesfurcht",
+          "Gottesgeschenk",
+          "Göttlicher Herrscher",
+          "Gottesstreiter"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Was bedeutet der Name „Barbara“?",
+        "optionen": [
+          "Die Bärtige",
+          "Die Starke",
+          "Die Fremde",
+          "Die Fromme"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000777",
+    "spiel": "fachgebiet",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden, Geographische Namen in Deutschland; Encyclopaedia Britannica",
+    "thema": "Was Ortsnamen bedeuten",
+    "fragen": [
+      {
+        "frage": "Was bedeutet der Name „Berlin“ nach Ansicht der Sprachforschung wahrscheinlich?",
+        "optionen": [
+          "Stadt des Bären",
+          "Burg am Fluss",
+          "Freie Siedlung",
+          "Ort im Sumpf"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Was bedeutet der dänische Name „København“ (Kopenhagen)?",
+        "optionen": [
+          "Königshafen",
+          "Kaufmannshafen",
+          "Kupferhafen",
+          "Fischerhafen"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Was bedeutet der Name „Singapur“?",
+        "optionen": [
+          "Löwenstadt",
+          "Tigerinsel",
+          "Stadt am Meer",
+          "Gelbe Stadt"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000778",
+    "spiel": "fachgebiet",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden, Die deutsche Rechtschreibung",
+    "thema": "Sonderzeichen",
+    "fragen": [
+      {
+        "frage": "Wie heißen die zwei Punkte über dem e in „Citroën“?",
+        "optionen": [
+          "Akut",
+          "Zirkumflex",
+          "Trema",
+          "Cedille"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "In welchem Land wird das „ß“ in der Standardsprache nicht verwendet?",
+        "optionen": [
+          "In Österreich",
+          "In der Schweiz",
+          "In Ostbelgien",
+          "In Südtirol"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wofür stehen nach gängiger Deutung die zwei ineinander verschlungenen S im Paragrafenzeichen?",
+        "optionen": [
+          "Satz und Seite",
+          "Sub Sigillo",
+          "Signum sectionis",
+          "Sanctus Spiritus"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000779",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Statistisches Bundesamt; Brockhaus",
+    "thema": "Deutsche Inseln",
+    "fragen": [
+      {
+        "frage": "Welche ist die östlichste bewohnte Ostfriesische Insel?",
+        "optionen": [
+          "Spiekeroog",
+          "Langeoog",
+          "Baltrum",
+          "Wangerooge"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welche ist nach Rügen die zweitgrößte Insel Deutschlands?",
+        "optionen": [
+          "Usedom",
+          "Fehmarn",
+          "Sylt",
+          "Föhr"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welche ist die kleinste bewohnte Ostfriesische Insel?",
+        "optionen": [
+          "Juist",
+          "Spiekeroog",
+          "Wangerooge",
+          "Baltrum"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000780",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Bundesministerium für Verkehr; Die Autobahn GmbH des Bundes",
+    "thema": "Autobahnen",
+    "fragen": [
+      {
+        "frage": "Welche Autobahn verbindet München mit Salzburg?",
+        "optionen": [
+          "A9",
+          "A93",
+          "A96",
+          "A8"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welche Nummern tragen Autobahnen, die vor allem in Nord-Süd-Richtung verlaufen?",
+        "optionen": [
+          "Gerade Nummern",
+          "Ungerade Nummern",
+          "Dreistellige Nummern",
+          "Nummern unter 10"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Zwischen welchen Städten wurde 1932 die erste öffentliche, kreuzungsfreie Landstraße nur für Autos eröffnet?",
+        "optionen": [
+          "Frankfurt und Darmstadt",
+          "München und Salzburg",
+          "Köln und Bonn",
+          "Hamburg und Lübeck"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000781",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Webseiten der jeweiligen Behörden",
+    "thema": "Bundesbehörden",
+    "fragen": [
+      {
+        "frage": "In welcher Stadt hat das Bundeskriminalamt seinen Hauptsitz?",
+        "optionen": [
+          "Wiesbaden",
+          "Karlsruhe",
+          "Köln",
+          "Berlin"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "In welcher Stadt hat das Umweltbundesamt seinen Hauptsitz?",
+        "optionen": [
+          "Bonn",
+          "Dessau-Roßlau",
+          "Potsdam",
+          "Magdeburg"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "In welcher Stadt hat die Bundesagentur für Arbeit ihren Hauptsitz?",
+        "optionen": [
+          "Kassel",
+          "Frankfurt am Main",
+          "Düsseldorf",
+          "Nürnberg"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000782",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Fahrzeug-Zulassungsverordnung (FZV); Kraftfahrt-Bundesamt",
+    "thema": "Kfz-Kennzeichen",
+    "fragen": [
+      {
+        "frage": "Welcher Kennbuchstabe steht auf Fahrzeugen der Bundeswehr?",
+        "optionen": [
+          "BW",
+          "BD",
+          "Y",
+          "X"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wofür steht das Kennzeichen „BW“ auf Behördenfahrzeugen?",
+        "optionen": [
+          "Für die Bundeswehr",
+          "Für Baden-Württemberg",
+          "Für den Bundeswahlleiter",
+          "Für die Wasserstraßenverwaltung"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Was bedeutet ein grünes Nummernschild in Deutschland?",
+        "optionen": [
+          "Das Fahrzeug fährt elektrisch",
+          "Das Fahrzeug ist von der Kfz-Steuer befreit",
+          "Das Fahrzeug gehört der Polizei",
+          "Das Fahrzeug ist nur zur Probefahrt zugelassen"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000783",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "AUMA – Verband der deutschen Messewirtschaft",
+    "thema": "Messestädte",
+    "fragen": [
+      {
+        "frage": "In welcher Stadt findet die weltgrößte Publikumsmesse für Brettspiele „Spiel“ statt?",
+        "optionen": [
+          "Essen",
+          "Nürnberg",
+          "Leipzig",
+          "Köln"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "In welcher Stadt findet die Automesse IAA Mobility seit 2021 statt?",
+        "optionen": [
+          "Frankfurt am Main",
+          "Stuttgart",
+          "München",
+          "Hannover"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "In welcher Stadt findet die Wassersportmesse „boot“ statt?",
+        "optionen": [
+          "Düsseldorf",
+          "Hamburg",
+          "Kiel",
+          "Friedrichshafen"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000784",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Brockhaus; Landesämter für Denkmalpflege",
+    "thema": "Deutsche Denkmäler",
+    "fragen": [
+      {
+        "frage": "In der Nähe welcher Stadt steht das Hermannsdenkmal?",
+        "optionen": [
+          "Paderborn",
+          "Bielefeld",
+          "Osnabrück",
+          "Detmold"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Über welcher Weinstadt am Rhein steht das Niederwalddenkmal mit der Germania?",
+        "optionen": [
+          "Bingen",
+          "Rüdesheim",
+          "Boppard",
+          "Bacharach"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welchen mittelalterlichen Kaiser zeigt das Kyffhäuserdenkmal unter dem Reiterstandbild Wilhelms I.?",
+        "optionen": [
+          "Otto den Großen",
+          "Karl den Großen",
+          "Friedrich Barbarossa",
+          "Heinrich IV."
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000785",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Stiftung Bauhaus Dessau; Bauhaus-Archiv Berlin",
+    "thema": "Das Bauhaus",
+    "fragen": [
+      {
+        "frage": "Welcher Schweizer Maler leitete ab 1919 den Vorkurs am Bauhaus?",
+        "optionen": [
+          "László Moholy-Nagy",
+          "Johannes Itten",
+          "Oskar Schlemmer",
+          "Josef Albers"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "In welcher Stadt wurde das Bauhaus 1933 endgültig geschlossen?",
+        "optionen": [
+          "Dessau",
+          "Berlin",
+          "Weimar",
+          "Stuttgart"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welcher dieser Maler lehrte nicht am Bauhaus?",
+        "optionen": [
+          "Paul Klee",
+          "Wassily Kandinsky",
+          "Lyonel Feininger",
+          "Max Beckmann"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000786",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus; Kunsthistorisches Museum Wien",
+    "thema": "Flämische Malerei",
+    "fragen": [
+      {
+        "frage": "Wer malte „Die Jäger im Schnee“?",
+        "optionen": [
+          "Hieronymus Bosch",
+          "Jan van Eyck",
+          "Pieter Bruegel der Ältere",
+          "Peter Paul Rubens"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wer schuf zusammen mit seinem Bruder Hubert den Genter Altar?",
+        "optionen": [
+          "Rogier van der Weyden",
+          "Jan van Eyck",
+          "Hans Memling",
+          "Hugo van der Goes"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "In welcher Stadt betrieb Peter Paul Rubens seine große Werkstatt?",
+        "optionen": [
+          "Brügge",
+          "Gent",
+          "Antwerpen",
+          "Brüssel"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000787",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Antike Skulpturen",
+    "fragen": [
+      {
+        "frage": "Wo steht die berühmte Laokoon-Gruppe?",
+        "optionen": [
+          "Im Louvre",
+          "Im British Museum",
+          "Im Nationalmuseum Athen",
+          "In den Vatikanischen Museen"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "In welchem Museum steht die Nike von Samothrake?",
+        "optionen": [
+          "Im Louvre",
+          "Im Pergamonmuseum",
+          "In den Uffizien",
+          "Im British Museum"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher griechische Bildhauer schuf den „Diskuswerfer“?",
+        "optionen": [
+          "Phidias",
+          "Praxiteles",
+          "Myron",
+          "Polyklet"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000788",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus; UNESCO-Welterbeliste",
+    "thema": "Bibliotheken",
+    "fragen": [
+      {
+        "frage": "In welcher Stadt steht die Stiftsbibliothek, die zum UNESCO-Welterbe gehört und als eine der ältesten Bibliotheken Europas gilt?",
+        "optionen": [
+          "Einsiedeln",
+          "St. Gallen",
+          "Melk",
+          "Weimar"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "In welcher Stadt steht die Bodleian Library?",
+        "optionen": [
+          "Oxford",
+          "Cambridge",
+          "Edinburgh",
+          "Dublin"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "In welchem Land steht die Bibliothek des Stifts Admont, die größte Klosterbibliothek der Welt?",
+        "optionen": [
+          "Deutschland",
+          "Schweiz",
+          "Italien",
+          "Österreich"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000789",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Opernhäuser",
+    "fragen": [
+      {
+        "frage": "In welcher Stadt steht das Opernhaus La Fenice?",
+        "optionen": [
+          "Neapel",
+          "Venedig",
+          "Florenz",
+          "Turin"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "In welcher Stadt steht das Teatro Colón?",
+        "optionen": [
+          "Mexiko-Stadt",
+          "Santiago de Chile",
+          "Lima",
+          "Buenos Aires"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "In welcher Stadt steht das Palais Garnier?",
+        "optionen": [
+          "Paris",
+          "Monte-Carlo",
+          "Brüssel",
+          "Lyon"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000790",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Spanischsprachige Literatur",
+    "fragen": [
+      {
+        "frage": "Wer schrieb das Drama „Bluthochzeit“?",
+        "optionen": [
+          "Miguel de Unamuno",
+          "Antonio Machado",
+          "Federico García Lorca",
+          "Ramón del Valle-Inclán"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie heißt das fiktive Dorf in „Hundert Jahre Einsamkeit“?",
+        "optionen": [
+          "Comala",
+          "Santa María",
+          "Aracataca",
+          "Macondo"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher argentinische Autor schrieb „Fiktionen“ mit der Erzählung „Die Bibliothek von Babel“?",
+        "optionen": [
+          "Julio Cortázar",
+          "Ernesto Sabato",
+          "Jorge Luis Borges",
+          "Adolfo Bioy Casares"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000791",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus; Nobelprize.org",
+    "thema": "Nordische Literatur",
+    "fragen": [
+      {
+        "frage": "Welcher Norweger schrieb den Roman „Hunger“?",
+        "optionen": [
+          "Henrik Ibsen",
+          "Knut Hamsun",
+          "Sigrid Undset",
+          "Bjørnstjerne Bjørnson"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wer schrieb das Drama „Fräulein Julie“?",
+        "optionen": [
+          "August Strindberg",
+          "Henrik Ibsen",
+          "Hjalmar Söderberg",
+          "Selma Lagerlöf"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welche Autorin erfand die Mumins?",
+        "optionen": [
+          "Astrid Lindgren",
+          "Tove Jansson",
+          "Selma Lagerlöf",
+          "Karin Boye"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000792",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutsches Literaturarchiv Marbach; Perlentaucher",
+    "thema": "Deutschsprachige Gegenwartsromane",
+    "fragen": [
+      {
+        "frage": "Wer schrieb den Roman „Die letzte Welt“ über die Suche nach dem verbannten Dichter Ovid?",
+        "optionen": [
+          "Peter Handke",
+          "Patrick Süskind",
+          "Robert Menasse",
+          "Christoph Ransmayr"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wer schrieb den Roman „Unterleuten“ über ein Dorf in Brandenburg?",
+        "optionen": [
+          "Judith Hermann",
+          "Jenny Erpenbeck",
+          "Juli Zeh",
+          "Katja Lange-Müller"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wer schrieb den Roman „Austerlitz“?",
+        "optionen": [
+          "W. G. Sebald",
+          "Uwe Timm",
+          "Daniel Kehlmann",
+          "Ingo Schulze"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000793",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Die Aufklärung",
+    "fragen": [
+      {
+        "frage": "Wer gab zusammen mit d’Alembert die französische „Encyclopédie“ heraus?",
+        "optionen": [
+          "Voltaire",
+          "Jean-Jacques Rousseau",
+          "Montesquieu",
+          "Denis Diderot"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wer begründete in „Vom Geist der Gesetze“ die Lehre von der Gewaltenteilung?",
+        "optionen": [
+          "Montesquieu",
+          "John Locke",
+          "Thomas Hobbes",
+          "Jean-Jacques Rousseau"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher französische Philosoph lebte von 1750 bis 1753 am Hof Friedrichs des Großen?",
+        "optionen": [
+          "Denis Diderot",
+          "Voltaire",
+          "Jean-Jacques Rousseau",
+          "Pierre Bayle"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000794",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Architekten der Moderne",
+    "fragen": [
+      {
+        "frage": "Wer entwarf die Villa Savoye bei Paris?",
+        "optionen": [
+          "Ludwig Mies van der Rohe",
+          "Auguste Perret",
+          "Le Corbusier",
+          "Robert Mallet-Stevens"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wer entwarf das spiralförmige Guggenheim-Museum in New York?",
+        "optionen": [
+          "Frank Gehry",
+          "Philip Johnson",
+          "Louis Kahn",
+          "Frank Lloyd Wright"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher britische Architekt entwarf die Neue Staatsgalerie in Stuttgart?",
+        "optionen": [
+          "James Stirling",
+          "Norman Foster",
+          "Richard Rogers",
+          "David Chipperfield"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000795",
+    "spiel": "fachgebiet",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus; Deutsches Spielearchiv Nürnberg",
+    "thema": "Spiele aus aller Welt",
+    "fragen": [
+      {
+        "frage": "Wie heißt die Familie afrikanischer Brettspiele, bei denen man Bohnen oder Steine durch Mulden verteilt?",
+        "optionen": [
+          "Senet",
+          "Mancala",
+          "Mahjong",
+          "Patolli"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "In welchem Land wurde das Brettspiel Halma erfunden?",
+        "optionen": [
+          "England",
+          "Deutschland",
+          "USA",
+          "China"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie heißt die japanische Variante des Schachs?",
+        "optionen": [
+          "Shogi",
+          "Xiangqi",
+          "Janggi",
+          "Sittuyin"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000796",
+    "spiel": "fachgebiet",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brockhaus",
+    "thema": "Ungelöste Rätsel",
+    "fragen": [
+      {
+        "frage": "Wie hieß das Segelschiff, das 1872 verlassen auf dem Atlantik treibend gefunden wurde?",
+        "optionen": [
+          "Flying Dutchman",
+          "Mary Celeste",
+          "Marie Galante",
+          "Lady Lovibond"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welches Wort war in einen Pfosten geritzt, als die englische Kolonie Roanoke verlassen aufgefunden wurde?",
+        "optionen": [
+          "Mayflower",
+          "Virginia",
+          "Jamestown",
+          "Croatoan"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Unter welchem Namen wurde der Flugzeugentführer bekannt, der 1971 mit dem Lösegeld per Fallschirm absprang?",
+        "optionen": [
+          "Frank Abagnale",
+          "John Dillinger",
+          "D. B. Cooper",
+          "Willie Sutton"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000797",
+    "spiel": "fachgebiet",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Unternehmensangaben von Michelin, Alfa Romeo und Porsche",
+    "thema": "Markenzeichen",
+    "fragen": [
+      {
+        "frage": "Wie heißt das Michelin-Männchen aus Reifen?",
+        "optionen": [
+          "Bertie",
+          "Monsieur Pneu",
+          "Michel",
+          "Bibendum"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welches Tier zeigt das Wappen von Alfa Romeo neben dem roten Kreuz?",
+        "optionen": [
+          "Einen Löwen",
+          "Eine Schlange",
+          "Einen Adler",
+          "Einen Drachen"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Aus welchem Stadtwappen stammt das Pferd im Porsche-Wappen?",
+        "optionen": [
+          "Das von Stuttgart",
+          "Das von Esslingen",
+          "Das von Ludwigsburg",
+          "Das von Wolfsburg"
+        ],
+        "richtig": 0
+      }
+    ]
+  }
+]

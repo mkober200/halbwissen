@@ -1,0 +1,5971 @@
+[
+  {
+    "id": "itm-000401",
+    "spiel": "ichTrauMirDasZu",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Brockhaus; Schneidmüller/Weinfurter: Die deutschen Herrscher des Mittelalters",
+    "thema": "Kaiser des Heiligen Römischen Reiches (ab 962)",
+    "antworten": [
+      {
+        "antwort": "Otto I.",
+        "aliase": [
+          "Otto der Große"
+        ]
+      },
+      {
+        "antwort": "Otto II.",
+        "aliase": []
+      },
+      {
+        "antwort": "Otto III.",
+        "aliase": []
+      },
+      {
+        "antwort": "Heinrich II.",
+        "aliase": [
+          "Heinrich der Heilige"
+        ]
+      },
+      {
+        "antwort": "Konrad II.",
+        "aliase": []
+      },
+      {
+        "antwort": "Heinrich III.",
+        "aliase": []
+      },
+      {
+        "antwort": "Heinrich IV.",
+        "aliase": []
+      },
+      {
+        "antwort": "Heinrich V.",
+        "aliase": []
+      },
+      {
+        "antwort": "Lothar III.",
+        "aliase": [
+          "Lothar von Supplinburg"
+        ]
+      },
+      {
+        "antwort": "Friedrich I.",
+        "aliase": [
+          "Friedrich Barbarossa",
+          "Barbarossa"
+        ]
+      },
+      {
+        "antwort": "Heinrich VI.",
+        "aliase": []
+      },
+      {
+        "antwort": "Otto IV.",
+        "aliase": []
+      },
+      {
+        "antwort": "Friedrich II.",
+        "aliase": []
+      },
+      {
+        "antwort": "Heinrich VII.",
+        "aliase": []
+      },
+      {
+        "antwort": "Ludwig IV.",
+        "aliase": [
+          "Ludwig der Bayer"
+        ]
+      },
+      {
+        "antwort": "Karl IV.",
+        "aliase": []
+      },
+      {
+        "antwort": "Sigismund",
+        "aliase": []
+      },
+      {
+        "antwort": "Friedrich III.",
+        "aliase": []
+      },
+      {
+        "antwort": "Maximilian I.",
+        "aliase": []
+      },
+      {
+        "antwort": "Karl V.",
+        "aliase": []
+      },
+      {
+        "antwort": "Ferdinand I.",
+        "aliase": []
+      },
+      {
+        "antwort": "Maximilian II.",
+        "aliase": []
+      },
+      {
+        "antwort": "Rudolf II.",
+        "aliase": []
+      },
+      {
+        "antwort": "Matthias",
+        "aliase": []
+      },
+      {
+        "antwort": "Ferdinand II.",
+        "aliase": []
+      },
+      {
+        "antwort": "Ferdinand III.",
+        "aliase": []
+      },
+      {
+        "antwort": "Leopold I.",
+        "aliase": []
+      },
+      {
+        "antwort": "Joseph I.",
+        "aliase": []
+      },
+      {
+        "antwort": "Karl VI.",
+        "aliase": []
+      },
+      {
+        "antwort": "Karl VII.",
+        "aliase": [
+          "Karl Albrecht"
+        ]
+      },
+      {
+        "antwort": "Franz I.",
+        "aliase": [
+          "Franz Stephan",
+          "Franz I. Stephan"
+        ]
+      },
+      {
+        "antwort": "Joseph II.",
+        "aliase": []
+      },
+      {
+        "antwort": "Leopold II.",
+        "aliase": []
+      },
+      {
+        "antwort": "Franz II.",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "itm-000402",
+    "spiel": "ichTrauMirDasZu",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "IBGE; Brockhaus",
+    "stand": 2026,
+    "thema": "Bundesstaaten Brasiliens (mit Bundesdistrikt)",
+    "antworten": [
+      {
+        "antwort": "Acre",
+        "aliase": []
+      },
+      {
+        "antwort": "Alagoas",
+        "aliase": []
+      },
+      {
+        "antwort": "Amapá",
+        "aliase": [
+          "Amapa"
+        ]
+      },
+      {
+        "antwort": "Amazonas",
+        "aliase": []
+      },
+      {
+        "antwort": "Bahia",
+        "aliase": []
+      },
+      {
+        "antwort": "Ceará",
+        "aliase": [
+          "Ceara"
+        ]
+      },
+      {
+        "antwort": "Espírito Santo",
+        "aliase": [
+          "Espirito Santo"
+        ]
+      },
+      {
+        "antwort": "Goiás",
+        "aliase": [
+          "Goias"
+        ]
+      },
+      {
+        "antwort": "Maranhão",
+        "aliase": [
+          "Maranhao"
+        ]
+      },
+      {
+        "antwort": "Mato Grosso",
+        "aliase": []
+      },
+      {
+        "antwort": "Mato Grosso do Sul",
+        "aliase": []
+      },
+      {
+        "antwort": "Minas Gerais",
+        "aliase": []
+      },
+      {
+        "antwort": "Pará",
+        "aliase": [
+          "Para"
+        ]
+      },
+      {
+        "antwort": "Paraíba",
+        "aliase": [
+          "Paraiba"
+        ]
+      },
+      {
+        "antwort": "Paraná",
+        "aliase": [
+          "Parana"
+        ]
+      },
+      {
+        "antwort": "Pernambuco",
+        "aliase": []
+      },
+      {
+        "antwort": "Piauí",
+        "aliase": [
+          "Piaui"
+        ]
+      },
+      {
+        "antwort": "Rio de Janeiro",
+        "aliase": []
+      },
+      {
+        "antwort": "Rio Grande do Norte",
+        "aliase": []
+      },
+      {
+        "antwort": "Rio Grande do Sul",
+        "aliase": []
+      },
+      {
+        "antwort": "Rondônia",
+        "aliase": [
+          "Rondonia"
+        ]
+      },
+      {
+        "antwort": "Roraima",
+        "aliase": []
+      },
+      {
+        "antwort": "Santa Catarina",
+        "aliase": []
+      },
+      {
+        "antwort": "São Paulo",
+        "aliase": [
+          "Sao Paulo"
+        ]
+      },
+      {
+        "antwort": "Sergipe",
+        "aliase": []
+      },
+      {
+        "antwort": "Tocantins",
+        "aliase": []
+      },
+      {
+        "antwort": "Distrito Federal",
+        "aliase": [
+          "Bundesdistrikt",
+          "Brasília",
+          "Brasilia"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "itm-000403",
+    "spiel": "ichTrauMirDasZu",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "INEGI; Brockhaus",
+    "stand": 2026,
+    "thema": "Bundesstaaten Mexikos (mit Mexiko-Stadt)",
+    "antworten": [
+      {
+        "antwort": "Aguascalientes",
+        "aliase": []
+      },
+      {
+        "antwort": "Baja California",
+        "aliase": [
+          "Niederkalifornien"
+        ]
+      },
+      {
+        "antwort": "Baja California Sur",
+        "aliase": []
+      },
+      {
+        "antwort": "Campeche",
+        "aliase": []
+      },
+      {
+        "antwort": "Chiapas",
+        "aliase": []
+      },
+      {
+        "antwort": "Chihuahua",
+        "aliase": []
+      },
+      {
+        "antwort": "Coahuila",
+        "aliase": []
+      },
+      {
+        "antwort": "Colima",
+        "aliase": []
+      },
+      {
+        "antwort": "Durango",
+        "aliase": []
+      },
+      {
+        "antwort": "Guanajuato",
+        "aliase": []
+      },
+      {
+        "antwort": "Guerrero",
+        "aliase": []
+      },
+      {
+        "antwort": "Hidalgo",
+        "aliase": []
+      },
+      {
+        "antwort": "Jalisco",
+        "aliase": []
+      },
+      {
+        "antwort": "México",
+        "aliase": [
+          "Estado de México",
+          "Bundesstaat Mexiko",
+          "Mexico",
+          "Estado de Mexico"
+        ]
+      },
+      {
+        "antwort": "Michoacán",
+        "aliase": [
+          "Michoacan"
+        ]
+      },
+      {
+        "antwort": "Morelos",
+        "aliase": []
+      },
+      {
+        "antwort": "Nayarit",
+        "aliase": []
+      },
+      {
+        "antwort": "Nuevo León",
+        "aliase": [
+          "Nuevo Leon"
+        ]
+      },
+      {
+        "antwort": "Oaxaca",
+        "aliase": []
+      },
+      {
+        "antwort": "Puebla",
+        "aliase": []
+      },
+      {
+        "antwort": "Querétaro",
+        "aliase": [
+          "Queretaro"
+        ]
+      },
+      {
+        "antwort": "Quintana Roo",
+        "aliase": []
+      },
+      {
+        "antwort": "San Luis Potosí",
+        "aliase": [
+          "San Luis Potosi"
+        ]
+      },
+      {
+        "antwort": "Sinaloa",
+        "aliase": []
+      },
+      {
+        "antwort": "Sonora",
+        "aliase": []
+      },
+      {
+        "antwort": "Tabasco",
+        "aliase": []
+      },
+      {
+        "antwort": "Tamaulipas",
+        "aliase": []
+      },
+      {
+        "antwort": "Tlaxcala",
+        "aliase": []
+      },
+      {
+        "antwort": "Veracruz",
+        "aliase": []
+      },
+      {
+        "antwort": "Yucatán",
+        "aliase": [
+          "Yucatan"
+        ]
+      },
+      {
+        "antwort": "Zacatecas",
+        "aliase": []
+      },
+      {
+        "antwort": "Mexiko-Stadt",
+        "aliase": [
+          "Ciudad de México",
+          "Mexico City",
+          "Ciudad de Mexico"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "itm-000404",
+    "spiel": "ichTrauMirDasZu",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Lieutenancies Act 1997; Encyclopaedia Britannica",
+    "stand": 2026,
+    "thema": "Grafschaften Englands (auch historische)",
+    "antworten": [
+      {
+        "antwort": "Bedfordshire",
+        "aliase": []
+      },
+      {
+        "antwort": "Berkshire",
+        "aliase": []
+      },
+      {
+        "antwort": "Bristol",
+        "aliase": []
+      },
+      {
+        "antwort": "Buckinghamshire",
+        "aliase": []
+      },
+      {
+        "antwort": "Cambridgeshire",
+        "aliase": []
+      },
+      {
+        "antwort": "Cheshire",
+        "aliase": []
+      },
+      {
+        "antwort": "City of London",
+        "aliase": []
+      },
+      {
+        "antwort": "Cornwall",
+        "aliase": []
+      },
+      {
+        "antwort": "Cumbria",
+        "aliase": []
+      },
+      {
+        "antwort": "Derbyshire",
+        "aliase": []
+      },
+      {
+        "antwort": "Devon",
+        "aliase": []
+      },
+      {
+        "antwort": "Dorset",
+        "aliase": []
+      },
+      {
+        "antwort": "Durham",
+        "aliase": [
+          "County Durham"
+        ]
+      },
+      {
+        "antwort": "East Riding of Yorkshire",
+        "aliase": []
+      },
+      {
+        "antwort": "East Sussex",
+        "aliase": []
+      },
+      {
+        "antwort": "Essex",
+        "aliase": []
+      },
+      {
+        "antwort": "Gloucestershire",
+        "aliase": []
+      },
+      {
+        "antwort": "Greater London",
+        "aliase": []
+      },
+      {
+        "antwort": "Greater Manchester",
+        "aliase": []
+      },
+      {
+        "antwort": "Hampshire",
+        "aliase": []
+      },
+      {
+        "antwort": "Herefordshire",
+        "aliase": []
+      },
+      {
+        "antwort": "Hertfordshire",
+        "aliase": []
+      },
+      {
+        "antwort": "Isle of Wight",
+        "aliase": []
+      },
+      {
+        "antwort": "Kent",
+        "aliase": []
+      },
+      {
+        "antwort": "Lancashire",
+        "aliase": []
+      },
+      {
+        "antwort": "Leicestershire",
+        "aliase": []
+      },
+      {
+        "antwort": "Lincolnshire",
+        "aliase": []
+      },
+      {
+        "antwort": "Merseyside",
+        "aliase": []
+      },
+      {
+        "antwort": "Norfolk",
+        "aliase": []
+      },
+      {
+        "antwort": "North Yorkshire",
+        "aliase": []
+      },
+      {
+        "antwort": "Northamptonshire",
+        "aliase": []
+      },
+      {
+        "antwort": "Northumberland",
+        "aliase": []
+      },
+      {
+        "antwort": "Nottinghamshire",
+        "aliase": []
+      },
+      {
+        "antwort": "Oxfordshire",
+        "aliase": []
+      },
+      {
+        "antwort": "Rutland",
+        "aliase": []
+      },
+      {
+        "antwort": "Shropshire",
+        "aliase": [
+          "Salop"
+        ]
+      },
+      {
+        "antwort": "Somerset",
+        "aliase": []
+      },
+      {
+        "antwort": "South Yorkshire",
+        "aliase": []
+      },
+      {
+        "antwort": "Staffordshire",
+        "aliase": []
+      },
+      {
+        "antwort": "Suffolk",
+        "aliase": []
+      },
+      {
+        "antwort": "Surrey",
+        "aliase": []
+      },
+      {
+        "antwort": "Tyne and Wear",
+        "aliase": []
+      },
+      {
+        "antwort": "Warwickshire",
+        "aliase": []
+      },
+      {
+        "antwort": "West Midlands",
+        "aliase": []
+      },
+      {
+        "antwort": "West Sussex",
+        "aliase": []
+      },
+      {
+        "antwort": "West Yorkshire",
+        "aliase": []
+      },
+      {
+        "antwort": "Wiltshire",
+        "aliase": []
+      },
+      {
+        "antwort": "Worcestershire",
+        "aliase": []
+      },
+      {
+        "antwort": "Yorkshire",
+        "aliase": []
+      },
+      {
+        "antwort": "Sussex",
+        "aliase": []
+      },
+      {
+        "antwort": "Middlesex",
+        "aliase": []
+      },
+      {
+        "antwort": "Cumberland",
+        "aliase": []
+      },
+      {
+        "antwort": "Westmorland",
+        "aliase": []
+      },
+      {
+        "antwort": "Huntingdonshire",
+        "aliase": []
+      },
+      {
+        "antwort": "Avon",
+        "aliase": []
+      },
+      {
+        "antwort": "Cleveland",
+        "aliase": []
+      },
+      {
+        "antwort": "Humberside",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "itm-000405",
+    "spiel": "ichTrauMirDasZu",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Diercke Weltatlas; Encyclopaedia Britannica",
+    "thema": "Meerengen und Meeresstraßen",
+    "antworten": [
+      {
+        "antwort": "Straße von Gibraltar",
+        "aliase": [
+          "Gibraltar"
+        ]
+      },
+      {
+        "antwort": "Bosporus",
+        "aliase": []
+      },
+      {
+        "antwort": "Dardanellen",
+        "aliase": [
+          "Hellespont"
+        ]
+      },
+      {
+        "antwort": "Straße von Dover",
+        "aliase": [
+          "Pas de Calais"
+        ]
+      },
+      {
+        "antwort": "Ärmelkanal",
+        "aliase": [
+          "Englischer Kanal"
+        ]
+      },
+      {
+        "antwort": "Beringstraße",
+        "aliase": []
+      },
+      {
+        "antwort": "Magellanstraße",
+        "aliase": []
+      },
+      {
+        "antwort": "Straße von Hormus",
+        "aliase": [
+          "Hormus"
+        ]
+      },
+      {
+        "antwort": "Bab al-Mandab",
+        "aliase": [
+          "Bab el-Mandeb"
+        ]
+      },
+      {
+        "antwort": "Straße von Malakka",
+        "aliase": [
+          "Malakkastraße"
+        ]
+      },
+      {
+        "antwort": "Öresund",
+        "aliase": []
+      },
+      {
+        "antwort": "Großer Belt",
+        "aliase": []
+      },
+      {
+        "antwort": "Kleiner Belt",
+        "aliase": []
+      },
+      {
+        "antwort": "Fehmarnbelt",
+        "aliase": []
+      },
+      {
+        "antwort": "Skagerrak",
+        "aliase": []
+      },
+      {
+        "antwort": "Kattegat",
+        "aliase": []
+      },
+      {
+        "antwort": "Straße von Messina",
+        "aliase": []
+      },
+      {
+        "antwort": "Straße von Otranto",
+        "aliase": []
+      },
+      {
+        "antwort": "Straße von Bonifacio",
+        "aliase": []
+      },
+      {
+        "antwort": "Straße von Kertsch",
+        "aliase": []
+      },
+      {
+        "antwort": "Davisstraße",
+        "aliase": []
+      },
+      {
+        "antwort": "Hudsonstraße",
+        "aliase": []
+      },
+      {
+        "antwort": "Floridastraße",
+        "aliase": []
+      },
+      {
+        "antwort": "Drakestraße",
+        "aliase": [
+          "Drake-Passage"
+        ]
+      },
+      {
+        "antwort": "Bassstraße",
+        "aliase": [
+          "Bass-Straße"
+        ]
+      },
+      {
+        "antwort": "Cookstraße",
+        "aliase": []
+      },
+      {
+        "antwort": "Torres-Straße",
+        "aliase": []
+      },
+      {
+        "antwort": "Taiwanstraße",
+        "aliase": [
+          "Formosastraße"
+        ]
+      },
+      {
+        "antwort": "Koreastraße",
+        "aliase": []
+      },
+      {
+        "antwort": "La-Pérouse-Straße",
+        "aliase": [
+          "La-Perouse-Strasse"
+        ]
+      },
+      {
+        "antwort": "Tsugaru-Straße",
+        "aliase": []
+      },
+      {
+        "antwort": "Sundastraße",
+        "aliase": []
+      },
+      {
+        "antwort": "Lombokstraße",
+        "aliase": []
+      },
+      {
+        "antwort": "Makassarstraße",
+        "aliase": []
+      },
+      {
+        "antwort": "Palkstraße",
+        "aliase": []
+      },
+      {
+        "antwort": "Straße von Mosambik",
+        "aliase": [
+          "Kanal von Mosambik"
+        ]
+      },
+      {
+        "antwort": "Straße von Sizilien",
+        "aliase": []
+      },
+      {
+        "antwort": "Nordkanal",
+        "aliase": []
+      },
+      {
+        "antwort": "St.-Georgs-Kanal",
+        "aliase": []
+      },
+      {
+        "antwort": "Tatarensund",
+        "aliase": []
+      },
+      {
+        "antwort": "Dänemarkstraße",
+        "aliase": []
+      },
+      {
+        "antwort": "Juan-de-Fuca-Straße",
+        "aliase": []
+      },
+      {
+        "antwort": "Yucatánstraße",
+        "aliase": [
+          "Yucatanstrasse"
+        ]
+      },
+      {
+        "antwort": "Straße von Belle Isle",
+        "aliase": []
+      },
+      {
+        "antwort": "Menai Strait",
+        "aliase": []
+      },
+      {
+        "antwort": "Solent",
+        "aliase": []
+      },
+      {
+        "antwort": "Pentland Firth",
+        "aliase": []
+      },
+      {
+        "antwort": "Straße von Singapur",
+        "aliase": [
+          "Singapurstraße"
+        ]
+      },
+      {
+        "antwort": "Fehmarnsund",
+        "aliase": []
+      },
+      {
+        "antwort": "Strelasund",
+        "aliase": []
+      },
+      {
+        "antwort": "Naresstraße",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "itm-000406",
+    "spiel": "ichTrauMirDasZu",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Brockhaus; Encyclopaedia Britannica",
+    "thema": "Schifffahrtskanäle der Welt",
+    "antworten": [
+      {
+        "antwort": "Suezkanal",
+        "aliase": []
+      },
+      {
+        "antwort": "Panamakanal",
+        "aliase": []
+      },
+      {
+        "antwort": "Nord-Ostsee-Kanal",
+        "aliase": [
+          "Kiel-Kanal",
+          "Kaiser-Wilhelm-Kanal"
+        ]
+      },
+      {
+        "antwort": "Mittellandkanal",
+        "aliase": []
+      },
+      {
+        "antwort": "Main-Donau-Kanal",
+        "aliase": [
+          "Rhein-Main-Donau-Kanal"
+        ]
+      },
+      {
+        "antwort": "Dortmund-Ems-Kanal",
+        "aliase": []
+      },
+      {
+        "antwort": "Rhein-Herne-Kanal",
+        "aliase": []
+      },
+      {
+        "antwort": "Wesel-Datteln-Kanal",
+        "aliase": []
+      },
+      {
+        "antwort": "Datteln-Hamm-Kanal",
+        "aliase": []
+      },
+      {
+        "antwort": "Elbe-Lübeck-Kanal",
+        "aliase": []
+      },
+      {
+        "antwort": "Elbe-Seitenkanal",
+        "aliase": []
+      },
+      {
+        "antwort": "Elbe-Havel-Kanal",
+        "aliase": []
+      },
+      {
+        "antwort": "Küstenkanal",
+        "aliase": []
+      },
+      {
+        "antwort": "Oder-Havel-Kanal",
+        "aliase": []
+      },
+      {
+        "antwort": "Oder-Spree-Kanal",
+        "aliase": []
+      },
+      {
+        "antwort": "Teltowkanal",
+        "aliase": []
+      },
+      {
+        "antwort": "Ludwig-Donau-Main-Kanal",
+        "aliase": [
+          "Ludwigskanal"
+        ]
+      },
+      {
+        "antwort": "Canal du Midi",
+        "aliase": []
+      },
+      {
+        "antwort": "Kanal von Korinth",
+        "aliase": [
+          "Korinth-Kanal"
+        ]
+      },
+      {
+        "antwort": "Göta-Kanal",
+        "aliase": []
+      },
+      {
+        "antwort": "Kaledonischer Kanal",
+        "aliase": [
+          "Caledonian Canal"
+        ]
+      },
+      {
+        "antwort": "Manchester Ship Canal",
+        "aliase": []
+      },
+      {
+        "antwort": "Grand Union Canal",
+        "aliase": []
+      },
+      {
+        "antwort": "Eriekanal",
+        "aliase": [
+          "Erie-Kanal"
+        ]
+      },
+      {
+        "antwort": "Welland-Kanal",
+        "aliase": []
+      },
+      {
+        "antwort": "Rideau-Kanal",
+        "aliase": []
+      },
+      {
+        "antwort": "Sankt-Lorenz-Seeweg",
+        "aliase": []
+      },
+      {
+        "antwort": "Kaiserkanal",
+        "aliase": [
+          "Großer Kanal"
+        ]
+      },
+      {
+        "antwort": "Weißmeer-Ostsee-Kanal",
+        "aliase": []
+      },
+      {
+        "antwort": "Moskau-Kanal",
+        "aliase": []
+      },
+      {
+        "antwort": "Wolga-Don-Kanal",
+        "aliase": []
+      },
+      {
+        "antwort": "Wolga-Ostsee-Kanal",
+        "aliase": []
+      },
+      {
+        "antwort": "Rhein-Marne-Kanal",
+        "aliase": []
+      },
+      {
+        "antwort": "Rhein-Rhône-Kanal",
+        "aliase": [
+          "Rhein-Rhone-Kanal"
+        ]
+      },
+      {
+        "antwort": "Albertkanal",
+        "aliase": []
+      },
+      {
+        "antwort": "Amsterdam-Rhein-Kanal",
+        "aliase": []
+      },
+      {
+        "antwort": "Nordseekanal",
+        "aliase": []
+      },
+      {
+        "antwort": "Gent-Terneuzen-Kanal",
+        "aliase": []
+      },
+      {
+        "antwort": "Saimaa-Kanal",
+        "aliase": []
+      },
+      {
+        "antwort": "Karakum-Kanal",
+        "aliase": []
+      },
+      {
+        "antwort": "Finowkanal",
+        "aliase": []
+      },
+      {
+        "antwort": "Canal Saint-Martin",
+        "aliase": []
+      },
+      {
+        "antwort": "Nordholland-Kanal",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "itm-000407",
+    "spiel": "ichTrauMirDasZu",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Brockhaus; World Waterfall Database",
+    "thema": "Wasserfälle der Welt",
+    "antworten": [
+      {
+        "antwort": "Niagarafälle",
+        "aliase": [
+          "Niagara",
+          "Horseshoe Falls"
+        ]
+      },
+      {
+        "antwort": "Victoriafälle",
+        "aliase": [
+          "Viktoriafälle"
+        ]
+      },
+      {
+        "antwort": "Iguaçu-Fälle",
+        "aliase": [
+          "Iguazú-Fälle",
+          "Iguazu",
+          "Iguacu-Fälle",
+          "Iguazu-Fälle"
+        ]
+      },
+      {
+        "antwort": "Salto Ángel",
+        "aliase": [
+          "Angel Falls",
+          "Salto Angel"
+        ]
+      },
+      {
+        "antwort": "Rheinfall",
+        "aliase": [
+          "Rheinfall von Schaffhausen"
+        ]
+      },
+      {
+        "antwort": "Krimmler Wasserfälle",
+        "aliase": []
+      },
+      {
+        "antwort": "Triberger Wasserfälle",
+        "aliase": []
+      },
+      {
+        "antwort": "Gullfoss",
+        "aliase": []
+      },
+      {
+        "antwort": "Dettifoss",
+        "aliase": []
+      },
+      {
+        "antwort": "Skógafoss",
+        "aliase": [
+          "Skogafoss"
+        ]
+      },
+      {
+        "antwort": "Seljalandsfoss",
+        "aliase": []
+      },
+      {
+        "antwort": "Goðafoss",
+        "aliase": [
+          "Godafoss"
+        ]
+      },
+      {
+        "antwort": "Yosemite Falls",
+        "aliase": []
+      },
+      {
+        "antwort": "Kaieteur-Fälle",
+        "aliase": []
+      },
+      {
+        "antwort": "Tugela-Fälle",
+        "aliase": []
+      },
+      {
+        "antwort": "Sutherland Falls",
+        "aliase": []
+      },
+      {
+        "antwort": "Plitvicer Seen",
+        "aliase": []
+      },
+      {
+        "antwort": "Staubbachfall",
+        "aliase": []
+      },
+      {
+        "antwort": "Reichenbachfall",
+        "aliase": []
+      },
+      {
+        "antwort": "Giessbachfälle",
+        "aliase": []
+      },
+      {
+        "antwort": "Trümmelbachfälle",
+        "aliase": []
+      },
+      {
+        "antwort": "Murchison Falls",
+        "aliase": []
+      },
+      {
+        "antwort": "Kalambo-Fälle",
+        "aliase": []
+      },
+      {
+        "antwort": "Gocta",
+        "aliase": []
+      },
+      {
+        "antwort": "Ruacana-Fälle",
+        "aliase": []
+      },
+      {
+        "antwort": "Jog Falls",
+        "aliase": []
+      },
+      {
+        "antwort": "Detian-Wasserfall",
+        "aliase": [
+          "Ban-Gioc-Wasserfall"
+        ]
+      },
+      {
+        "antwort": "Huangguoshu-Wasserfall",
+        "aliase": []
+      },
+      {
+        "antwort": "Bridal Veil Falls",
+        "aliase": []
+      },
+      {
+        "antwort": "Multnomah Falls",
+        "aliase": []
+      },
+      {
+        "antwort": "Havasu Falls",
+        "aliase": []
+      },
+      {
+        "antwort": "Vøringsfossen",
+        "aliase": [
+          "Voringsfossen"
+        ]
+      },
+      {
+        "antwort": "Sieben Schwestern",
+        "aliase": [
+          "De syv søstrene"
+        ]
+      },
+      {
+        "antwort": "Kjosfossen",
+        "aliase": []
+      },
+      {
+        "antwort": "Stuibenfall",
+        "aliase": []
+      },
+      {
+        "antwort": "Gollinger Wasserfall",
+        "aliase": []
+      },
+      {
+        "antwort": "Todtnauer Wasserfall",
+        "aliase": []
+      },
+      {
+        "antwort": "Uracher Wasserfall",
+        "aliase": []
+      },
+      {
+        "antwort": "Kuang Si",
+        "aliase": []
+      },
+      {
+        "antwort": "Erawan-Wasserfall",
+        "aliase": []
+      },
+      {
+        "antwort": "Dudhsagar",
+        "aliase": []
+      },
+      {
+        "antwort": "Wallaman Falls",
+        "aliase": []
+      },
+      {
+        "antwort": "Blue Nile Falls",
+        "aliase": [
+          "Tis Issat",
+          "Blaue-Nil-Fälle"
+        ]
+      },
+      {
+        "antwort": "Khone-Fälle",
+        "aliase": []
+      },
+      {
+        "antwort": "Krka-Wasserfälle",
+        "aliase": []
+      },
+      {
+        "antwort": "Marmore-Fälle",
+        "aliase": []
+      },
+      {
+        "antwort": "Ouzoud-Wasserfälle",
+        "aliase": []
+      },
+      {
+        "antwort": "Augrabies-Fälle",
+        "aliase": []
+      },
+      {
+        "antwort": "Huka Falls",
+        "aliase": []
+      },
+      {
+        "antwort": "Svartifoss",
+        "aliase": []
+      },
+      {
+        "antwort": "Gavarnie-Wasserfall",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "itm-000408",
+    "spiel": "ichTrauMirDasZu",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "WMO International Cloud Atlas; Deutscher Wetterdienst",
+    "stand": 2026,
+    "thema": "Wolken: Gattungen, Arten, Unterarten, Sonderformen",
+    "antworten": [
+      {
+        "antwort": "Cirrus",
+        "aliase": [
+          "Zirrus",
+          "Federwolke"
+        ]
+      },
+      {
+        "antwort": "Cirrocumulus",
+        "aliase": [
+          "Zirrokumulus"
+        ]
+      },
+      {
+        "antwort": "Cirrostratus",
+        "aliase": [
+          "Zirrostratus"
+        ]
+      },
+      {
+        "antwort": "Altocumulus",
+        "aliase": [
+          "Schäfchenwolke"
+        ]
+      },
+      {
+        "antwort": "Altostratus",
+        "aliase": []
+      },
+      {
+        "antwort": "Nimbostratus",
+        "aliase": []
+      },
+      {
+        "antwort": "Stratocumulus",
+        "aliase": []
+      },
+      {
+        "antwort": "Stratus",
+        "aliase": [
+          "Hochnebel"
+        ]
+      },
+      {
+        "antwort": "Cumulus",
+        "aliase": [
+          "Kumulus",
+          "Haufenwolke"
+        ]
+      },
+      {
+        "antwort": "Cumulonimbus",
+        "aliase": [
+          "Kumulonimbus",
+          "Gewitterwolke"
+        ]
+      },
+      {
+        "antwort": "Fibratus",
+        "aliase": []
+      },
+      {
+        "antwort": "Uncinus",
+        "aliase": []
+      },
+      {
+        "antwort": "Spissatus",
+        "aliase": []
+      },
+      {
+        "antwort": "Castellanus",
+        "aliase": []
+      },
+      {
+        "antwort": "Floccus",
+        "aliase": []
+      },
+      {
+        "antwort": "Stratiformis",
+        "aliase": []
+      },
+      {
+        "antwort": "Nebulosus",
+        "aliase": []
+      },
+      {
+        "antwort": "Lenticularis",
+        "aliase": [
+          "Linsenwolke",
+          "Föhnwolke"
+        ]
+      },
+      {
+        "antwort": "Fractus",
+        "aliase": []
+      },
+      {
+        "antwort": "Humilis",
+        "aliase": []
+      },
+      {
+        "antwort": "Mediocris",
+        "aliase": []
+      },
+      {
+        "antwort": "Congestus",
+        "aliase": []
+      },
+      {
+        "antwort": "Calvus",
+        "aliase": []
+      },
+      {
+        "antwort": "Capillatus",
+        "aliase": []
+      },
+      {
+        "antwort": "Volutus",
+        "aliase": [
+          "Rollwolke"
+        ]
+      },
+      {
+        "antwort": "Mammatus",
+        "aliase": [
+          "Mamma"
+        ]
+      },
+      {
+        "antwort": "Pileus",
+        "aliase": []
+      },
+      {
+        "antwort": "Velum",
+        "aliase": []
+      },
+      {
+        "antwort": "Arcus",
+        "aliase": [
+          "Böenwalze"
+        ]
+      },
+      {
+        "antwort": "Incus",
+        "aliase": [
+          "Amboss"
+        ]
+      },
+      {
+        "antwort": "Virga",
+        "aliase": [
+          "Fallstreifen"
+        ]
+      },
+      {
+        "antwort": "Praecipitatio",
+        "aliase": []
+      },
+      {
+        "antwort": "Tuba",
+        "aliase": [
+          "Wolkenschlauch"
+        ]
+      },
+      {
+        "antwort": "Asperitas",
+        "aliase": []
+      },
+      {
+        "antwort": "Fluctus",
+        "aliase": [
+          "Kelvin-Helmholtz-Wolke"
+        ]
+      },
+      {
+        "antwort": "Cavum",
+        "aliase": [
+          "Fallstreak-Loch"
+        ]
+      },
+      {
+        "antwort": "Murus",
+        "aliase": [
+          "Wallwolke"
+        ]
+      },
+      {
+        "antwort": "Cauda",
+        "aliase": []
+      },
+      {
+        "antwort": "Kondensstreifen",
+        "aliase": [
+          "Homogenitus"
+        ]
+      },
+      {
+        "antwort": "Pyrocumulus",
+        "aliase": [
+          "Flammagenitus"
+        ]
+      },
+      {
+        "antwort": "Perlmuttwolke",
+        "aliase": [
+          "Polare Stratosphärenwolke"
+        ]
+      },
+      {
+        "antwort": "Leuchtende Nachtwolke",
+        "aliase": []
+      },
+      {
+        "antwort": "Intortus",
+        "aliase": []
+      },
+      {
+        "antwort": "Vertebratus",
+        "aliase": []
+      },
+      {
+        "antwort": "Undulatus",
+        "aliase": []
+      },
+      {
+        "antwort": "Radiatus",
+        "aliase": []
+      },
+      {
+        "antwort": "Lacunosus",
+        "aliase": []
+      },
+      {
+        "antwort": "Duplicatus",
+        "aliase": []
+      },
+      {
+        "antwort": "Translucidus",
+        "aliase": []
+      },
+      {
+        "antwort": "Perlucidus",
+        "aliase": []
+      },
+      {
+        "antwort": "Opacus",
+        "aliase": []
+      },
+      {
+        "antwort": "Pannus",
+        "aliase": []
+      },
+      {
+        "antwort": "Flumen",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "itm-000409",
+    "spiel": "ichTrauMirDasZu",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Ashley: Das Ashley-Buch der Knoten",
+    "thema": "Knoten und Steks",
+    "antworten": [
+      {
+        "antwort": "Palstek",
+        "aliase": [
+          "Bulin"
+        ]
+      },
+      {
+        "antwort": "Spanischer Palstek",
+        "aliase": []
+      },
+      {
+        "antwort": "Laufender Palstek",
+        "aliase": []
+      },
+      {
+        "antwort": "Kreuzknoten",
+        "aliase": [
+          "Weberknoten"
+        ]
+      },
+      {
+        "antwort": "Schotstek",
+        "aliase": []
+      },
+      {
+        "antwort": "Doppelter Schotstek",
+        "aliase": []
+      },
+      {
+        "antwort": "Webeleinstek",
+        "aliase": []
+      },
+      {
+        "antwort": "Achtknoten",
+        "aliase": [
+          "Achterknoten"
+        ]
+      },
+      {
+        "antwort": "Mastwurf",
+        "aliase": []
+      },
+      {
+        "antwort": "Halbmastwurf",
+        "aliase": [
+          "HMS"
+        ]
+      },
+      {
+        "antwort": "Stopperstek",
+        "aliase": []
+      },
+      {
+        "antwort": "Rundtörn mit zwei halben Schlägen",
+        "aliase": [
+          "Rundtörn"
+        ]
+      },
+      {
+        "antwort": "Halber Schlag",
+        "aliase": []
+      },
+      {
+        "antwort": "Slipstek",
+        "aliase": []
+      },
+      {
+        "antwort": "Trompetenstek",
+        "aliase": []
+      },
+      {
+        "antwort": "Fischerknoten",
+        "aliase": []
+      },
+      {
+        "antwort": "Prusikknoten",
+        "aliase": [
+          "Prusik"
+        ]
+      },
+      {
+        "antwort": "Sackstich",
+        "aliase": []
+      },
+      {
+        "antwort": "Überhandknoten",
+        "aliase": [
+          "Einfacher Knoten"
+        ]
+      },
+      {
+        "antwort": "Zimmermannsstek",
+        "aliase": []
+      },
+      {
+        "antwort": "Henkersknoten",
+        "aliase": []
+      },
+      {
+        "antwort": "Ankerstich",
+        "aliase": [
+          "Kuhstek"
+        ]
+      },
+      {
+        "antwort": "Ankerstek",
+        "aliase": []
+      },
+      {
+        "antwort": "Klampenschlag",
+        "aliase": []
+      },
+      {
+        "antwort": "Affenfaust",
+        "aliase": []
+      },
+      {
+        "antwort": "Würgeknoten",
+        "aliase": [
+          "Constrictor"
+        ]
+      },
+      {
+        "antwort": "Spierenstich",
+        "aliase": []
+      },
+      {
+        "antwort": "Diamantknoten",
+        "aliase": []
+      },
+      {
+        "antwort": "Schmetterlingsknoten",
+        "aliase": [
+          "Alpiner Schmetterling"
+        ]
+      },
+      {
+        "antwort": "Rollstek",
+        "aliase": []
+      },
+      {
+        "antwort": "Altweiberknoten",
+        "aliase": []
+      },
+      {
+        "antwort": "Neunerknoten",
+        "aliase": []
+      },
+      {
+        "antwort": "Trossenstek",
+        "aliase": []
+      },
+      {
+        "antwort": "Blutknoten",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "itm-000410",
+    "spiel": "ichTrauMirDasZu",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Brockhaus; Lexikon der Seefahrt",
+    "thema": "Segelschiffs- und Segelboottypen",
+    "antworten": [
+      {
+        "antwort": "Vollschiff",
+        "aliase": []
+      },
+      {
+        "antwort": "Bark",
+        "aliase": []
+      },
+      {
+        "antwort": "Barkentine",
+        "aliase": [
+          "Schonerbark"
+        ]
+      },
+      {
+        "antwort": "Brigg",
+        "aliase": []
+      },
+      {
+        "antwort": "Brigantine",
+        "aliase": [
+          "Schonerbrigg"
+        ]
+      },
+      {
+        "antwort": "Schoner",
+        "aliase": []
+      },
+      {
+        "antwort": "Fregatte",
+        "aliase": []
+      },
+      {
+        "antwort": "Korvette",
+        "aliase": []
+      },
+      {
+        "antwort": "Linienschiff",
+        "aliase": []
+      },
+      {
+        "antwort": "Galeone",
+        "aliase": []
+      },
+      {
+        "antwort": "Galeere",
+        "aliase": []
+      },
+      {
+        "antwort": "Galeasse",
+        "aliase": []
+      },
+      {
+        "antwort": "Kogge",
+        "aliase": []
+      },
+      {
+        "antwort": "Karavelle",
+        "aliase": []
+      },
+      {
+        "antwort": "Karacke",
+        "aliase": [
+          "Nao"
+        ]
+      },
+      {
+        "antwort": "Holk",
+        "aliase": []
+      },
+      {
+        "antwort": "Fleute",
+        "aliase": []
+      },
+      {
+        "antwort": "Pinasse",
+        "aliase": []
+      },
+      {
+        "antwort": "Schebecke",
+        "aliase": []
+      },
+      {
+        "antwort": "Klipper",
+        "aliase": [
+          "Teeklipper"
+        ]
+      },
+      {
+        "antwort": "Ketsch",
+        "aliase": []
+      },
+      {
+        "antwort": "Yawl",
+        "aliase": []
+      },
+      {
+        "antwort": "Slup",
+        "aliase": [
+          "Sloop"
+        ]
+      },
+      {
+        "antwort": "Kutter",
+        "aliase": []
+      },
+      {
+        "antwort": "Logger",
+        "aliase": []
+      },
+      {
+        "antwort": "Ewer",
+        "aliase": []
+      },
+      {
+        "antwort": "Tjalk",
+        "aliase": []
+      },
+      {
+        "antwort": "Zeesenboot",
+        "aliase": []
+      },
+      {
+        "antwort": "Knorr",
+        "aliase": []
+      },
+      {
+        "antwort": "Langschiff",
+        "aliase": [
+          "Drachenboot",
+          "Drakkar"
+        ]
+      },
+      {
+        "antwort": "Dschunke",
+        "aliase": []
+      },
+      {
+        "antwort": "Dau",
+        "aliase": [
+          "Dhau"
+        ]
+      },
+      {
+        "antwort": "Feluke",
+        "aliase": []
+      },
+      {
+        "antwort": "Katamaran",
+        "aliase": []
+      },
+      {
+        "antwort": "Trimaran",
+        "aliase": []
+      },
+      {
+        "antwort": "Jolle",
+        "aliase": []
+      },
+      {
+        "antwort": "Schaluppe",
+        "aliase": []
+      },
+      {
+        "antwort": "Jacht",
+        "aliase": [
+          "Yacht"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "itm-000411",
+    "spiel": "ichTrauMirDasZu",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Koch: Baustilkunde; Brockhaus",
+    "thema": "Bauteile einer gotischen Kathedrale",
+    "antworten": [
+      {
+        "antwort": "Apsis",
+        "aliase": []
+      },
+      {
+        "antwort": "Chor",
+        "aliase": []
+      },
+      {
+        "antwort": "Chorumgang",
+        "aliase": []
+      },
+      {
+        "antwort": "Kapellenkranz",
+        "aliase": []
+      },
+      {
+        "antwort": "Langhaus",
+        "aliase": []
+      },
+      {
+        "antwort": "Mittelschiff",
+        "aliase": []
+      },
+      {
+        "antwort": "Seitenschiff",
+        "aliase": []
+      },
+      {
+        "antwort": "Querhaus",
+        "aliase": [
+          "Querschiff"
+        ]
+      },
+      {
+        "antwort": "Vierung",
+        "aliase": []
+      },
+      {
+        "antwort": "Vierungsturm",
+        "aliase": []
+      },
+      {
+        "antwort": "Krypta",
+        "aliase": []
+      },
+      {
+        "antwort": "Triforium",
+        "aliase": []
+      },
+      {
+        "antwort": "Obergaden",
+        "aliase": []
+      },
+      {
+        "antwort": "Empore",
+        "aliase": []
+      },
+      {
+        "antwort": "Strebepfeiler",
+        "aliase": []
+      },
+      {
+        "antwort": "Strebebogen",
+        "aliase": []
+      },
+      {
+        "antwort": "Fiale",
+        "aliase": []
+      },
+      {
+        "antwort": "Wimperg",
+        "aliase": []
+      },
+      {
+        "antwort": "Kreuzblume",
+        "aliase": []
+      },
+      {
+        "antwort": "Krabbe",
+        "aliase": []
+      },
+      {
+        "antwort": "Maßwerk",
+        "aliase": []
+      },
+      {
+        "antwort": "Fensterrose",
+        "aliase": [
+          "Rosette",
+          "Rosenfenster"
+        ]
+      },
+      {
+        "antwort": "Portal",
+        "aliase": []
+      },
+      {
+        "antwort": "Tympanon",
+        "aliase": []
+      },
+      {
+        "antwort": "Archivolte",
+        "aliase": []
+      },
+      {
+        "antwort": "Gewände",
+        "aliase": []
+      },
+      {
+        "antwort": "Trumeau",
+        "aliase": [
+          "Mittelpfeiler"
+        ]
+      },
+      {
+        "antwort": "Wasserspeier",
+        "aliase": []
+      },
+      {
+        "antwort": "Kreuzrippengewölbe",
+        "aliase": [
+          "Rippengewölbe"
+        ]
+      },
+      {
+        "antwort": "Schlussstein",
+        "aliase": []
+      },
+      {
+        "antwort": "Dienst",
+        "aliase": []
+      },
+      {
+        "antwort": "Bündelpfeiler",
+        "aliase": []
+      },
+      {
+        "antwort": "Kapitell",
+        "aliase": []
+      },
+      {
+        "antwort": "Lettner",
+        "aliase": []
+      },
+      {
+        "antwort": "Sakristei",
+        "aliase": []
+      },
+      {
+        "antwort": "Kreuzgang",
+        "aliase": []
+      },
+      {
+        "antwort": "Kapitelsaal",
+        "aliase": []
+      },
+      {
+        "antwort": "Dachreiter",
+        "aliase": []
+      },
+      {
+        "antwort": "Turmhelm",
+        "aliase": []
+      },
+      {
+        "antwort": "Vorhalle",
+        "aliase": [
+          "Narthex"
+        ]
+      },
+      {
+        "antwort": "Doppelturmfassade",
+        "aliase": []
+      },
+      {
+        "antwort": "Spitzbogen",
+        "aliase": []
+      },
+      {
+        "antwort": "Pfeiler",
+        "aliase": []
+      },
+      {
+        "antwort": "Säule",
+        "aliase": []
+      },
+      {
+        "antwort": "Joch",
+        "aliase": []
+      },
+      {
+        "antwort": "Turm",
+        "aliase": [
+          "Westturm",
+          "Kirchturm"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "itm-000412",
+    "spiel": "ichTrauMirDasZu",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Koegler/Kieser: Langenscheidts Ballettlexikon",
+    "thema": "Fachbegriffe des klassischen Balletts",
+    "antworten": [
+      {
+        "antwort": "Plié",
+        "aliase": [
+          "Demi-plié",
+          "Plie",
+          "Demi-plie"
+        ]
+      },
+      {
+        "antwort": "Grand plié",
+        "aliase": [
+          "Grand plie"
+        ]
+      },
+      {
+        "antwort": "Relevé",
+        "aliase": [
+          "Releve"
+        ]
+      },
+      {
+        "antwort": "Tendu",
+        "aliase": [
+          "Battement tendu"
+        ]
+      },
+      {
+        "antwort": "Grand battement",
+        "aliase": []
+      },
+      {
+        "antwort": "Jeté",
+        "aliase": [
+          "Jete"
+        ]
+      },
+      {
+        "antwort": "Grand jeté",
+        "aliase": [
+          "Grand jete"
+        ]
+      },
+      {
+        "antwort": "Pirouette",
+        "aliase": []
+      },
+      {
+        "antwort": "Arabesque",
+        "aliase": []
+      },
+      {
+        "antwort": "Attitude",
+        "aliase": []
+      },
+      {
+        "antwort": "Fouetté",
+        "aliase": [
+          "Fouette"
+        ]
+      },
+      {
+        "antwort": "Pas de deux",
+        "aliase": []
+      },
+      {
+        "antwort": "Pas de trois",
+        "aliase": []
+      },
+      {
+        "antwort": "Pas de chat",
+        "aliase": []
+      },
+      {
+        "antwort": "Pas de bourrée",
+        "aliase": [
+          "Pas de bourree"
+        ]
+      },
+      {
+        "antwort": "Pas de basque",
+        "aliase": []
+      },
+      {
+        "antwort": "Glissade",
+        "aliase": []
+      },
+      {
+        "antwort": "Assemblé",
+        "aliase": [
+          "Assemble"
+        ]
+      },
+      {
+        "antwort": "Sissonne",
+        "aliase": []
+      },
+      {
+        "antwort": "Entrechat",
+        "aliase": []
+      },
+      {
+        "antwort": "Cabriole",
+        "aliase": []
+      },
+      {
+        "antwort": "Port de bras",
+        "aliase": []
+      },
+      {
+        "antwort": "Rond de jambe",
+        "aliase": []
+      },
+      {
+        "antwort": "Développé",
+        "aliase": [
+          "Developpe"
+        ]
+      },
+      {
+        "antwort": "Échappé",
+        "aliase": [
+          "Echappe"
+        ]
+      },
+      {
+        "antwort": "Chassé",
+        "aliase": [
+          "Chasse"
+        ]
+      },
+      {
+        "antwort": "Balancé",
+        "aliase": [
+          "Balance"
+        ]
+      },
+      {
+        "antwort": "Soubresaut",
+        "aliase": []
+      },
+      {
+        "antwort": "Changement",
+        "aliase": []
+      },
+      {
+        "antwort": "Sauté",
+        "aliase": [
+          "Saute"
+        ]
+      },
+      {
+        "antwort": "Penché",
+        "aliase": [
+          "Penche"
+        ]
+      },
+      {
+        "antwort": "Piqué",
+        "aliase": [
+          "Pique"
+        ]
+      },
+      {
+        "antwort": "Fondu",
+        "aliase": []
+      },
+      {
+        "antwort": "Frappé",
+        "aliase": [
+          "Frappe"
+        ]
+      },
+      {
+        "antwort": "Brisé",
+        "aliase": [
+          "Brise"
+        ]
+      },
+      {
+        "antwort": "Tour en l’air",
+        "aliase": []
+      },
+      {
+        "antwort": "Révérence",
+        "aliase": [
+          "Reverence"
+        ]
+      },
+      {
+        "antwort": "Cambré",
+        "aliase": [
+          "Cambre"
+        ]
+      },
+      {
+        "antwort": "Passé",
+        "aliase": [
+          "Retiré",
+          "Passe",
+          "Retire"
+        ]
+      },
+      {
+        "antwort": "Coupé",
+        "aliase": [
+          "Coupe"
+        ]
+      },
+      {
+        "antwort": "Temps levé",
+        "aliase": [
+          "Temps leve"
+        ]
+      },
+      {
+        "antwort": "En dehors",
+        "aliase": []
+      },
+      {
+        "antwort": "En dedans",
+        "aliase": []
+      },
+      {
+        "antwort": "Épaulement",
+        "aliase": [
+          "Epaulement"
+        ]
+      },
+      {
+        "antwort": "Croisé",
+        "aliase": [
+          "Croise"
+        ]
+      },
+      {
+        "antwort": "Effacé",
+        "aliase": [
+          "Efface"
+        ]
+      },
+      {
+        "antwort": "Écarté",
+        "aliase": [
+          "Ecarte"
+        ]
+      },
+      {
+        "antwort": "Spitzentanz",
+        "aliase": [
+          "Sur les pointes",
+          "En pointe"
+        ]
+      },
+      {
+        "antwort": "Adagio",
+        "aliase": []
+      },
+      {
+        "antwort": "Coda",
+        "aliase": []
+      },
+      {
+        "antwort": "Chaîné",
+        "aliase": [
+          "Chaînés",
+          "Chaine",
+          "Chaines"
+        ]
+      },
+      {
+        "antwort": "Pas de quatre",
+        "aliase": []
+      },
+      {
+        "antwort": "Manège",
+        "aliase": [
+          "Manege"
+        ]
+      },
+      {
+        "antwort": "Emboîté",
+        "aliase": [
+          "Emboite"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "itm-000413",
+    "spiel": "ichTrauMirDasZu",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutscher Golf Verband: Golfregeln; R&A",
+    "thema": "Fachbegriffe aus dem Golf",
+    "antworten": [
+      {
+        "antwort": "Par",
+        "aliase": []
+      },
+      {
+        "antwort": "Birdie",
+        "aliase": []
+      },
+      {
+        "antwort": "Eagle",
+        "aliase": []
+      },
+      {
+        "antwort": "Albatros",
+        "aliase": [
+          "Albatross",
+          "Double Eagle"
+        ]
+      },
+      {
+        "antwort": "Bogey",
+        "aliase": []
+      },
+      {
+        "antwort": "Doppelbogey",
+        "aliase": [
+          "Double Bogey"
+        ]
+      },
+      {
+        "antwort": "Hole-in-one",
+        "aliase": [
+          "Ass"
+        ]
+      },
+      {
+        "antwort": "Fairway",
+        "aliase": []
+      },
+      {
+        "antwort": "Green",
+        "aliase": [
+          "Grün"
+        ]
+      },
+      {
+        "antwort": "Vorgrün",
+        "aliase": [
+          "Fringe"
+        ]
+      },
+      {
+        "antwort": "Bunker",
+        "aliase": []
+      },
+      {
+        "antwort": "Rough",
+        "aliase": []
+      },
+      {
+        "antwort": "Semirough",
+        "aliase": []
+      },
+      {
+        "antwort": "Tee",
+        "aliase": []
+      },
+      {
+        "antwort": "Abschlag",
+        "aliase": []
+      },
+      {
+        "antwort": "Putt",
+        "aliase": []
+      },
+      {
+        "antwort": "Putter",
+        "aliase": []
+      },
+      {
+        "antwort": "Driver",
+        "aliase": []
+      },
+      {
+        "antwort": "Eisen",
+        "aliase": []
+      },
+      {
+        "antwort": "Holz",
+        "aliase": [
+          "Fairwayholz"
+        ]
+      },
+      {
+        "antwort": "Hybrid",
+        "aliase": []
+      },
+      {
+        "antwort": "Wedge",
+        "aliase": [
+          "Pitching Wedge",
+          "Sand Wedge"
+        ]
+      },
+      {
+        "antwort": "Caddie",
+        "aliase": []
+      },
+      {
+        "antwort": "Handicap",
+        "aliase": [
+          "Vorgabe"
+        ]
+      },
+      {
+        "antwort": "Chip",
+        "aliase": []
+      },
+      {
+        "antwort": "Pitch",
+        "aliase": []
+      },
+      {
+        "antwort": "Slice",
+        "aliase": []
+      },
+      {
+        "antwort": "Hook",
+        "aliase": []
+      },
+      {
+        "antwort": "Draw",
+        "aliase": []
+      },
+      {
+        "antwort": "Fade",
+        "aliase": []
+      },
+      {
+        "antwort": "Divot",
+        "aliase": []
+      },
+      {
+        "antwort": "Mulligan",
+        "aliase": []
+      },
+      {
+        "antwort": "Flight",
+        "aliase": []
+      },
+      {
+        "antwort": "Fore",
+        "aliase": []
+      },
+      {
+        "antwort": "Fahne",
+        "aliase": [
+          "Flagge",
+          "Pin"
+        ]
+      },
+      {
+        "antwort": "Loch",
+        "aliase": [
+          "Cup"
+        ]
+      },
+      {
+        "antwort": "Annäherung",
+        "aliase": [
+          "Approach"
+        ]
+      },
+      {
+        "antwort": "Dogleg",
+        "aliase": []
+      },
+      {
+        "antwort": "Lie",
+        "aliase": []
+      },
+      {
+        "antwort": "Links",
+        "aliase": [
+          "Linkskurs"
+        ]
+      },
+      {
+        "antwort": "Lochspiel",
+        "aliase": [
+          "Matchplay"
+        ]
+      },
+      {
+        "antwort": "Zählspiel",
+        "aliase": [
+          "Strokeplay"
+        ]
+      },
+      {
+        "antwort": "Stableford",
+        "aliase": []
+      },
+      {
+        "antwort": "Driving Range",
+        "aliase": []
+      },
+      {
+        "antwort": "Clubhaus",
+        "aliase": []
+      },
+      {
+        "antwort": "Platzreife",
+        "aliase": []
+      },
+      {
+        "antwort": "Vierer",
+        "aliase": [
+          "Foursome"
+        ]
+      },
+      {
+        "antwort": "Scramble",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwung",
+        "aliase": [
+          "Swing"
+        ]
+      },
+      {
+        "antwort": "Aus",
+        "aliase": [
+          "Out of Bounds"
+        ]
+      },
+      {
+        "antwort": "Penalty Area",
+        "aliase": [
+          "Wasserhindernis"
+        ]
+      },
+      {
+        "antwort": "Pitchgabel",
+        "aliase": []
+      },
+      {
+        "antwort": "Yips",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "itm-000414",
+    "spiel": "ichTrauMirDasZu",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Strasburger: Lehrbuch der Pflanzenwissenschaften; Angiosperm Phylogeny Group IV",
+    "thema": "Pflanzenfamilien (wie Rosengewächse)",
+    "antworten": [
+      {
+        "antwort": "Rosengewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Korbblütler",
+        "aliase": [
+          "Asterngewächse"
+        ]
+      },
+      {
+        "antwort": "Lippenblütler",
+        "aliase": []
+      },
+      {
+        "antwort": "Doldenblütler",
+        "aliase": [
+          "Doldengewächse"
+        ]
+      },
+      {
+        "antwort": "Kreuzblütler",
+        "aliase": [
+          "Kreuzblütengewächse"
+        ]
+      },
+      {
+        "antwort": "Hülsenfrüchtler",
+        "aliase": [
+          "Schmetterlingsblütler",
+          "Leguminosen"
+        ]
+      },
+      {
+        "antwort": "Süßgräser",
+        "aliase": [
+          "Gräser"
+        ]
+      },
+      {
+        "antwort": "Sauergrasgewächse",
+        "aliase": [
+          "Riedgräser"
+        ]
+      },
+      {
+        "antwort": "Nachtschattengewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Liliengewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Orchideen",
+        "aliase": [
+          "Orchideengewächse"
+        ]
+      },
+      {
+        "antwort": "Hahnenfußgewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Nelkengewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Buchengewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Birkengewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Kieferngewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Zypressengewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Eibengewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Weidengewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Seifenbaumgewächse",
+        "aliase": [
+          "Ahorngewächse"
+        ]
+      },
+      {
+        "antwort": "Malvengewächse",
+        "aliase": [
+          "Lindengewächse"
+        ]
+      },
+      {
+        "antwort": "Wolfsmilchgewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Kürbisgewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Rautengewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Lorbeergewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Palmengewächse",
+        "aliase": [
+          "Palmen"
+        ]
+      },
+      {
+        "antwort": "Kakteengewächse",
+        "aliase": [
+          "Kakteen"
+        ]
+      },
+      {
+        "antwort": "Heidekrautgewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Primelgewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Mohngewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Brennnesselgewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Ölbaumgewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Rötegewächse",
+        "aliase": [
+          "Krappgewächse"
+        ]
+      },
+      {
+        "antwort": "Raublattgewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Glockenblumengewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Veilchengewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Storchschnabelgewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Wegerichgewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Amaryllisgewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwertliliengewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Araliengewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Geißblattgewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Myrtengewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Bromeliengewächse",
+        "aliase": [
+          "Ananasgewächse"
+        ]
+      },
+      {
+        "antwort": "Aronstabgewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Seerosengewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Knöterichgewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Fuchsschwanzgewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Spargelgewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Ingwergewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Bananengewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Maulbeergewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Walnussgewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Ulmengewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Hartriegelgewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Hortensiengewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Stachelbeergewächse",
+        "aliase": [
+          "Johannisbeergewächse"
+        ]
+      },
+      {
+        "antwort": "Dickblattgewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Steinbrechgewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Enziangewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Weinrebengewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Braunwurzgewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Magnoliengewächse",
+        "aliase": []
+      },
+      {
+        "antwort": "Windengewächse",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "itm-000415",
+    "spiel": "ichTrauMirDasZu",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Schünke/Schulte/Schumacher: Prometheus – Kopf, Hals und Neuroanatomie",
+    "thema": "Teile und Regionen des Gehirns",
+    "antworten": [
+      {
+        "antwort": "Großhirn",
+        "aliase": [
+          "Cerebrum",
+          "Endhirn"
+        ]
+      },
+      {
+        "antwort": "Kleinhirn",
+        "aliase": [
+          "Cerebellum"
+        ]
+      },
+      {
+        "antwort": "Hirnstamm",
+        "aliase": []
+      },
+      {
+        "antwort": "Zwischenhirn",
+        "aliase": [
+          "Diencephalon"
+        ]
+      },
+      {
+        "antwort": "Mittelhirn",
+        "aliase": [
+          "Mesencephalon"
+        ]
+      },
+      {
+        "antwort": "Brücke",
+        "aliase": [
+          "Pons"
+        ]
+      },
+      {
+        "antwort": "Verlängertes Mark",
+        "aliase": [
+          "Medulla oblongata",
+          "Nachhirn"
+        ]
+      },
+      {
+        "antwort": "Thalamus",
+        "aliase": []
+      },
+      {
+        "antwort": "Hypothalamus",
+        "aliase": []
+      },
+      {
+        "antwort": "Hypophyse",
+        "aliase": [
+          "Hirnanhangdrüse"
+        ]
+      },
+      {
+        "antwort": "Zirbeldrüse",
+        "aliase": [
+          "Epiphyse"
+        ]
+      },
+      {
+        "antwort": "Hippocampus",
+        "aliase": [
+          "Ammonshorn"
+        ]
+      },
+      {
+        "antwort": "Amygdala",
+        "aliase": [
+          "Mandelkern"
+        ]
+      },
+      {
+        "antwort": "Balken",
+        "aliase": [
+          "Corpus callosum"
+        ]
+      },
+      {
+        "antwort": "Großhirnrinde",
+        "aliase": [
+          "Kortex",
+          "Cortex"
+        ]
+      },
+      {
+        "antwort": "Frontallappen",
+        "aliase": [
+          "Stirnlappen"
+        ]
+      },
+      {
+        "antwort": "Scheitellappen",
+        "aliase": [
+          "Parietallappen"
+        ]
+      },
+      {
+        "antwort": "Schläfenlappen",
+        "aliase": [
+          "Temporallappen"
+        ]
+      },
+      {
+        "antwort": "Hinterhauptslappen",
+        "aliase": [
+          "Okzipitallappen"
+        ]
+      },
+      {
+        "antwort": "Inselrinde",
+        "aliase": [
+          "Insula"
+        ]
+      },
+      {
+        "antwort": "Präfrontaler Kortex",
+        "aliase": []
+      },
+      {
+        "antwort": "Motorkortex",
+        "aliase": [
+          "Motorischer Kortex"
+        ]
+      },
+      {
+        "antwort": "Somatosensorischer Kortex",
+        "aliase": []
+      },
+      {
+        "antwort": "Sehrinde",
+        "aliase": [
+          "Visueller Kortex"
+        ]
+      },
+      {
+        "antwort": "Hörrinde",
+        "aliase": [
+          "Auditiver Kortex"
+        ]
+      },
+      {
+        "antwort": "Broca-Areal",
+        "aliase": [
+          "Broca-Zentrum"
+        ]
+      },
+      {
+        "antwort": "Wernicke-Areal",
+        "aliase": [
+          "Wernicke-Zentrum"
+        ]
+      },
+      {
+        "antwort": "Basalganglien",
+        "aliase": []
+      },
+      {
+        "antwort": "Striatum",
+        "aliase": []
+      },
+      {
+        "antwort": "Putamen",
+        "aliase": []
+      },
+      {
+        "antwort": "Nucleus caudatus",
+        "aliase": [
+          "Schweifkern"
+        ]
+      },
+      {
+        "antwort": "Pallidum",
+        "aliase": [
+          "Globus pallidus"
+        ]
+      },
+      {
+        "antwort": "Substantia nigra",
+        "aliase": [
+          "Schwarze Substanz"
+        ]
+      },
+      {
+        "antwort": "Nucleus accumbens",
+        "aliase": []
+      },
+      {
+        "antwort": "Claustrum",
+        "aliase": []
+      },
+      {
+        "antwort": "Limbisches System",
+        "aliase": []
+      },
+      {
+        "antwort": "Gyrus cinguli",
+        "aliase": [
+          "Cingulum"
+        ]
+      },
+      {
+        "antwort": "Fornix",
+        "aliase": []
+      },
+      {
+        "antwort": "Corpus mamillare",
+        "aliase": [
+          "Mamillarkörper"
+        ]
+      },
+      {
+        "antwort": "Riechkolben",
+        "aliase": [
+          "Bulbus olfactorius"
+        ]
+      },
+      {
+        "antwort": "Sehnervenkreuzung",
+        "aliase": [
+          "Chiasma opticum"
+        ]
+      },
+      {
+        "antwort": "Vierhügelplatte",
+        "aliase": [
+          "Tectum"
+        ]
+      },
+      {
+        "antwort": "Formatio reticularis",
+        "aliase": []
+      },
+      {
+        "antwort": "Locus caeruleus",
+        "aliase": []
+      },
+      {
+        "antwort": "Hirnventrikel",
+        "aliase": [
+          "Ventrikel"
+        ]
+      },
+      {
+        "antwort": "Hirnhaut",
+        "aliase": [
+          "Meningen"
+        ]
+      },
+      {
+        "antwort": "Dura mater",
+        "aliase": [
+          "Harte Hirnhaut"
+        ]
+      },
+      {
+        "antwort": "Arachnoidea",
+        "aliase": [
+          "Spinnengewebshaut"
+        ]
+      },
+      {
+        "antwort": "Pia mater",
+        "aliase": [
+          "Weiche Hirnhaut"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "itm-000416",
+    "spiel": "ichTrauMirDasZu",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Grundgesetz für die Bundesrepublik Deutschland (Art. 1–19, 20 Abs. 4, 33, 38, 101, 103, 104)",
+    "stand": 2026,
+    "thema": "Grundrechte und grundrechtsgleiche Rechte (GG)",
+    "antworten": [
+      {
+        "antwort": "Menschenwürde",
+        "aliase": []
+      },
+      {
+        "antwort": "Freie Entfaltung der Persönlichkeit",
+        "aliase": [
+          "Allgemeine Handlungsfreiheit"
+        ]
+      },
+      {
+        "antwort": "Allgemeines Persönlichkeitsrecht",
+        "aliase": []
+      },
+      {
+        "antwort": "Informationelle Selbstbestimmung",
+        "aliase": []
+      },
+      {
+        "antwort": "Recht auf Leben",
+        "aliase": []
+      },
+      {
+        "antwort": "Körperliche Unversehrtheit",
+        "aliase": []
+      },
+      {
+        "antwort": "Freiheit der Person",
+        "aliase": []
+      },
+      {
+        "antwort": "Gleichheit vor dem Gesetz",
+        "aliase": [
+          "Gleichheitssatz"
+        ]
+      },
+      {
+        "antwort": "Gleichberechtigung",
+        "aliase": [
+          "Gleichberechtigung von Mann und Frau"
+        ]
+      },
+      {
+        "antwort": "Diskriminierungsverbot",
+        "aliase": [
+          "Benachteiligungsverbot"
+        ]
+      },
+      {
+        "antwort": "Glaubensfreiheit",
+        "aliase": [
+          "Religionsfreiheit"
+        ]
+      },
+      {
+        "antwort": "Gewissensfreiheit",
+        "aliase": []
+      },
+      {
+        "antwort": "Bekenntnisfreiheit",
+        "aliase": []
+      },
+      {
+        "antwort": "Kriegsdienstverweigerung",
+        "aliase": []
+      },
+      {
+        "antwort": "Meinungsfreiheit",
+        "aliase": []
+      },
+      {
+        "antwort": "Pressefreiheit",
+        "aliase": []
+      },
+      {
+        "antwort": "Rundfunkfreiheit",
+        "aliase": []
+      },
+      {
+        "antwort": "Informationsfreiheit",
+        "aliase": []
+      },
+      {
+        "antwort": "Kunstfreiheit",
+        "aliase": []
+      },
+      {
+        "antwort": "Wissenschaftsfreiheit",
+        "aliase": [
+          "Freiheit von Forschung und Lehre"
+        ]
+      },
+      {
+        "antwort": "Schutz von Ehe und Familie",
+        "aliase": []
+      },
+      {
+        "antwort": "Elternrecht",
+        "aliase": []
+      },
+      {
+        "antwort": "Mutterschutz",
+        "aliase": [
+          "Schutz der Mutter"
+        ]
+      },
+      {
+        "antwort": "Gleichstellung nichtehelicher Kinder",
+        "aliase": []
+      },
+      {
+        "antwort": "Privatschulfreiheit",
+        "aliase": []
+      },
+      {
+        "antwort": "Versammlungsfreiheit",
+        "aliase": []
+      },
+      {
+        "antwort": "Vereinigungsfreiheit",
+        "aliase": []
+      },
+      {
+        "antwort": "Koalitionsfreiheit",
+        "aliase": []
+      },
+      {
+        "antwort": "Briefgeheimnis",
+        "aliase": []
+      },
+      {
+        "antwort": "Postgeheimnis",
+        "aliase": []
+      },
+      {
+        "antwort": "Fernmeldegeheimnis",
+        "aliase": []
+      },
+      {
+        "antwort": "Freizügigkeit",
+        "aliase": []
+      },
+      {
+        "antwort": "Berufsfreiheit",
+        "aliase": []
+      },
+      {
+        "antwort": "Verbot der Zwangsarbeit",
+        "aliase": []
+      },
+      {
+        "antwort": "Unverletzlichkeit der Wohnung",
+        "aliase": []
+      },
+      {
+        "antwort": "Eigentum",
+        "aliase": [
+          "Eigentumsgarantie"
+        ]
+      },
+      {
+        "antwort": "Erbrecht",
+        "aliase": []
+      },
+      {
+        "antwort": "Verbot der Ausbürgerung",
+        "aliase": []
+      },
+      {
+        "antwort": "Auslieferungsverbot",
+        "aliase": []
+      },
+      {
+        "antwort": "Asylrecht",
+        "aliase": []
+      },
+      {
+        "antwort": "Petitionsrecht",
+        "aliase": []
+      },
+      {
+        "antwort": "Rechtsweggarantie",
+        "aliase": []
+      },
+      {
+        "antwort": "Widerstandsrecht",
+        "aliase": []
+      },
+      {
+        "antwort": "Wahlrecht",
+        "aliase": []
+      },
+      {
+        "antwort": "Gleicher Zugang zu öffentlichen Ämtern",
+        "aliase": []
+      },
+      {
+        "antwort": "Gesetzlicher Richter",
+        "aliase": [
+          "Recht auf den gesetzlichen Richter"
+        ]
+      },
+      {
+        "antwort": "Rechtliches Gehör",
+        "aliase": []
+      },
+      {
+        "antwort": "Keine Strafe ohne Gesetz",
+        "aliase": [
+          "Nulla poena sine lege"
+        ]
+      },
+      {
+        "antwort": "Verbot der Doppelbestrafung",
+        "aliase": [
+          "Ne bis in idem"
+        ]
+      },
+      {
+        "antwort": "Abschaffung der Todesstrafe",
+        "aliase": [
+          "Verbot der Todesstrafe"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "itm-000417",
+    "spiel": "ichTrauMirDasZu",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Andersen: Sämtliche Märchen (Winkler); Brockhaus",
+    "thema": "Märchen von Hans Christian Andersen",
+    "antworten": [
+      {
+        "antwort": "Das hässliche Entlein",
+        "aliase": []
+      },
+      {
+        "antwort": "Die kleine Meerjungfrau",
+        "aliase": [
+          "Die kleine Seejungfrau"
+        ]
+      },
+      {
+        "antwort": "Des Kaisers neue Kleider",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Schneekönigin",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Prinzessin auf der Erbse",
+        "aliase": []
+      },
+      {
+        "antwort": "Das Feuerzeug",
+        "aliase": []
+      },
+      {
+        "antwort": "Der standhafte Zinnsoldat",
+        "aliase": []
+      },
+      {
+        "antwort": "Das Mädchen mit den Schwefelhölzern",
+        "aliase": [
+          "Die Schwefelhölzer"
+        ]
+      },
+      {
+        "antwort": "Däumelinchen",
+        "aliase": [
+          "Däumelieschen"
+        ]
+      },
+      {
+        "antwort": "Die wilden Schwäne",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Nachtigall",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Schweinehirt",
+        "aliase": []
+      },
+      {
+        "antwort": "Die roten Schuhe",
+        "aliase": []
+      },
+      {
+        "antwort": "Der fliegende Koffer",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Tannenbaum",
+        "aliase": []
+      },
+      {
+        "antwort": "Ole Lukøje",
+        "aliase": [
+          "Ole Luköie",
+          "Ole Lukoie",
+          "Der Sandmann"
+        ]
+      },
+      {
+        "antwort": "Der kleine Klaus und der große Klaus",
+        "aliase": [
+          "Klein Klaus und Groß Klaus"
+        ]
+      },
+      {
+        "antwort": "Die Hirtin und der Schornsteinfeger",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Reisekamerad",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Engel",
+        "aliase": []
+      },
+      {
+        "antwort": "Das Gänseblümchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Mistkäfer",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Glocke",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Flachs",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Galoschen des Glücks",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Schatten",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Schnecke und der Rosenstock",
+        "aliase": []
+      },
+      {
+        "antwort": "Das Liebespaar",
+        "aliase": [
+          "Der Kreisel und der Ball"
+        ]
+      },
+      {
+        "antwort": "Die Stopfnadel",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Teekanne",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Elfenhügel",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Störche",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Buchweizen",
+        "aliase": []
+      },
+      {
+        "antwort": "Was Vater tut, ist immer recht",
+        "aliase": []
+      },
+      {
+        "antwort": "Holger Danske",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Eisjungfrau",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Wassertropfen",
+        "aliase": []
+      },
+      {
+        "antwort": "Fünf aus einer Erbsenschote",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Geschichte von einer Mutter",
+        "aliase": []
+      },
+      {
+        "antwort": "Hans Tölpel",
+        "aliase": [
+          "Tölpel-Hans"
+        ]
+      },
+      {
+        "antwort": "Der Halskragen",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Springer",
+        "aliase": [
+          "Die Hüpfer"
+        ]
+      },
+      {
+        "antwort": "Der Rosenelf",
+        "aliase": []
+      },
+      {
+        "antwort": "Die alte Straßenlaterne",
+        "aliase": []
+      },
+      {
+        "antwort": "Fliedermütterchen",
+        "aliase": [
+          "Holundermütterchen"
+        ]
+      },
+      {
+        "antwort": "Das Unglaublichste",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Garten des Paradieses",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Tochter des Schlammkönigs",
+        "aliase": []
+      },
+      {
+        "antwort": "Das Metallschwein",
+        "aliase": [
+          "Das Bronzeschwein"
+        ]
+      },
+      {
+        "antwort": "Der Schmetterling",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Blumen der kleinen Ida",
+        "aliase": []
+      },
+      {
+        "antwort": "Der unartige Knabe",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Silberschilling",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "itm-000418",
+    "spiel": "ichTrauMirDasZu",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Echtermeyer: Deutsche Gedichte; Reclam: Deutsche Balladen",
+    "thema": "Deutschsprachige Balladen",
+    "antworten": [
+      {
+        "antwort": "Erlkönig",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Zauberlehrling",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Fischer",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Sänger",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Schatzgräber",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Gott und die Bajadere",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Braut von Korinth",
+        "aliase": []
+      },
+      {
+        "antwort": "Der getreue Eckart",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Totentanz",
+        "aliase": []
+      },
+      {
+        "antwort": "Die wandelnde Glocke",
+        "aliase": []
+      },
+      {
+        "antwort": "Der König in Thule",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Handschuh",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Bürgschaft",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Taucher",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Kraniche des Ibykus",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Ring des Polykrates",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Gang nach dem Eisenhammer",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Kampf mit dem Drachen",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Graf von Habsburg",
+        "aliase": []
+      },
+      {
+        "antwort": "Hero und Leander",
+        "aliase": []
+      },
+      {
+        "antwort": "John Maynard",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Brück’ am Tay",
+        "aliase": [
+          "Die Brücke am Tay"
+        ]
+      },
+      {
+        "antwort": "Herr von Ribbeck",
+        "aliase": [
+          "Ribbeck"
+        ]
+      },
+      {
+        "antwort": "Archibald Douglas",
+        "aliase": []
+      },
+      {
+        "antwort": "Gorm Grymme",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Knabe im Moor",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Vergeltung",
+        "aliase": []
+      },
+      {
+        "antwort": "Lenore",
+        "aliase": []
+      },
+      {
+        "antwort": "Belsazar",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Loreley",
+        "aliase": [
+          "Die Lorelei"
+        ]
+      },
+      {
+        "antwort": "Die Grenadiere",
+        "aliase": [
+          "Die beiden Grenadiere"
+        ]
+      },
+      {
+        "antwort": "Des Sängers Fluch",
+        "aliase": []
+      },
+      {
+        "antwort": "Das Glück von Edenhall",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwäbische Kunde",
+        "aliase": []
+      },
+      {
+        "antwort": "Nis Randers",
+        "aliase": []
+      },
+      {
+        "antwort": "Pidder Lüng",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Füße im Feuer",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Feuerreiter",
+        "aliase": []
+      },
+      {
+        "antwort": "Das Riesenspielzeug",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Heinzelmännchen zu Köln",
+        "aliase": [
+          "Die Heinzelmännchen"
+        ]
+      },
+      {
+        "antwort": "Barbarossa",
+        "aliase": [
+          "Kaiser Rotbart"
+        ]
+      },
+      {
+        "antwort": "Die Weiber von Weinsberg",
+        "aliase": []
+      },
+      {
+        "antwort": "Trutz, blanke Hans",
+        "aliase": []
+      },
+      {
+        "antwort": "Ritter Toggenburg",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Rattenfänger",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "itm-000419",
+    "spiel": "ichTrauMirDasZu",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wagner: Der Ring des Nibelungen (Textbuch); Reclams Opernführer",
+    "thema": "Figuren aus Wagners „Ring des Nibelungen“",
+    "antworten": [
+      {
+        "antwort": "Wotan",
+        "aliase": [
+          "Wanderer"
+        ]
+      },
+      {
+        "antwort": "Fricka",
+        "aliase": []
+      },
+      {
+        "antwort": "Freia",
+        "aliase": []
+      },
+      {
+        "antwort": "Froh",
+        "aliase": []
+      },
+      {
+        "antwort": "Donner",
+        "aliase": []
+      },
+      {
+        "antwort": "Loge",
+        "aliase": []
+      },
+      {
+        "antwort": "Erda",
+        "aliase": []
+      },
+      {
+        "antwort": "Alberich",
+        "aliase": []
+      },
+      {
+        "antwort": "Mime",
+        "aliase": []
+      },
+      {
+        "antwort": "Fasolt",
+        "aliase": []
+      },
+      {
+        "antwort": "Fafner",
+        "aliase": []
+      },
+      {
+        "antwort": "Woglinde",
+        "aliase": []
+      },
+      {
+        "antwort": "Wellgunde",
+        "aliase": []
+      },
+      {
+        "antwort": "Floßhilde",
+        "aliase": []
+      },
+      {
+        "antwort": "Siegmund",
+        "aliase": []
+      },
+      {
+        "antwort": "Sieglinde",
+        "aliase": []
+      },
+      {
+        "antwort": "Hunding",
+        "aliase": []
+      },
+      {
+        "antwort": "Brünnhilde",
+        "aliase": []
+      },
+      {
+        "antwort": "Waltraute",
+        "aliase": []
+      },
+      {
+        "antwort": "Gerhilde",
+        "aliase": []
+      },
+      {
+        "antwort": "Ortlinde",
+        "aliase": []
+      },
+      {
+        "antwort": "Helmwige",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwertleite",
+        "aliase": []
+      },
+      {
+        "antwort": "Siegrune",
+        "aliase": []
+      },
+      {
+        "antwort": "Grimgerde",
+        "aliase": []
+      },
+      {
+        "antwort": "Roßweiße",
+        "aliase": []
+      },
+      {
+        "antwort": "Siegfried",
+        "aliase": []
+      },
+      {
+        "antwort": "Waldvogel",
+        "aliase": []
+      },
+      {
+        "antwort": "Hagen",
+        "aliase": []
+      },
+      {
+        "antwort": "Gunther",
+        "aliase": []
+      },
+      {
+        "antwort": "Gutrune",
+        "aliase": []
+      },
+      {
+        "antwort": "Nornen",
+        "aliase": [
+          "Die drei Nornen"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "itm-000420",
+    "spiel": "ichTrauMirDasZu",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Michelin Grüner Reiseführer Schlösser der Loire; Brockhaus",
+    "thema": "Loire-Schlösser",
+    "antworten": [
+      {
+        "antwort": "Chambord",
+        "aliase": []
+      },
+      {
+        "antwort": "Chenonceau",
+        "aliase": [
+          "Chenonceaux"
+        ]
+      },
+      {
+        "antwort": "Amboise",
+        "aliase": []
+      },
+      {
+        "antwort": "Blois",
+        "aliase": []
+      },
+      {
+        "antwort": "Cheverny",
+        "aliase": []
+      },
+      {
+        "antwort": "Azay-le-Rideau",
+        "aliase": []
+      },
+      {
+        "antwort": "Villandry",
+        "aliase": []
+      },
+      {
+        "antwort": "Ussé",
+        "aliase": [
+          "Usse"
+        ]
+      },
+      {
+        "antwort": "Chinon",
+        "aliase": []
+      },
+      {
+        "antwort": "Langeais",
+        "aliase": []
+      },
+      {
+        "antwort": "Chaumont",
+        "aliase": [
+          "Chaumont-sur-Loire"
+        ]
+      },
+      {
+        "antwort": "Saumur",
+        "aliase": []
+      },
+      {
+        "antwort": "Angers",
+        "aliase": []
+      },
+      {
+        "antwort": "Valençay",
+        "aliase": [
+          "Valencay"
+        ]
+      },
+      {
+        "antwort": "Loches",
+        "aliase": []
+      },
+      {
+        "antwort": "Sully-sur-Loire",
+        "aliase": []
+      },
+      {
+        "antwort": "Brissac",
+        "aliase": []
+      },
+      {
+        "antwort": "Montsoreau",
+        "aliase": []
+      },
+      {
+        "antwort": "Clos Lucé",
+        "aliase": [
+          "Le Clos Lucé",
+          "Clos Luce",
+          "Le Clos Luce"
+        ]
+      },
+      {
+        "antwort": "Beauregard",
+        "aliase": []
+      },
+      {
+        "antwort": "Fougères-sur-Bièvre",
+        "aliase": [
+          "Fougeres-sur-Bievre"
+        ]
+      },
+      {
+        "antwort": "Talcy",
+        "aliase": []
+      },
+      {
+        "antwort": "Meung-sur-Loire",
+        "aliase": []
+      },
+      {
+        "antwort": "Gien",
+        "aliase": []
+      },
+      {
+        "antwort": "Chamerolles",
+        "aliase": []
+      },
+      {
+        "antwort": "Villesavin",
+        "aliase": []
+      },
+      {
+        "antwort": "Montreuil-Bellay",
+        "aliase": []
+      },
+      {
+        "antwort": "Plessis-Bourré",
+        "aliase": [
+          "Plessis-Bourre"
+        ]
+      },
+      {
+        "antwort": "Serrant",
+        "aliase": []
+      },
+      {
+        "antwort": "Le Rivau",
+        "aliase": []
+      },
+      {
+        "antwort": "Montpoupon",
+        "aliase": []
+      },
+      {
+        "antwort": "Saché",
+        "aliase": [
+          "Sache"
+        ]
+      },
+      {
+        "antwort": "Ménars",
+        "aliase": [
+          "Menars"
+        ]
+      },
+      {
+        "antwort": "Brézé",
+        "aliase": [
+          "Breze"
+        ]
+      },
+      {
+        "antwort": "Le Lude",
+        "aliase": []
+      },
+      {
+        "antwort": "Montrésor",
+        "aliase": [
+          "Montresor"
+        ]
+      },
+      {
+        "antwort": "Gizeux",
+        "aliase": []
+      },
+      {
+        "antwort": "Châteaudun",
+        "aliase": [
+          "Chateaudun"
+        ]
+      },
+      {
+        "antwort": "Montgeoffroy",
+        "aliase": []
+      },
+      {
+        "antwort": "Plessis-lès-Tours",
+        "aliase": [
+          "Plessis-les-Tours"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "itm-000421",
+    "spiel": "ichTrauMirDasZu",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Diercke Weltatlas; Brockhaus",
+    "thema": "Halbinseln der Welt",
+    "antworten": [
+      {
+        "antwort": "Iberische Halbinsel",
+        "aliase": [
+          "Pyrenäenhalbinsel",
+          "Iberien"
+        ]
+      },
+      {
+        "antwort": "Apenninhalbinsel",
+        "aliase": [
+          "Italienische Halbinsel"
+        ]
+      },
+      {
+        "antwort": "Balkanhalbinsel",
+        "aliase": [
+          "Balkan"
+        ]
+      },
+      {
+        "antwort": "Skandinavische Halbinsel",
+        "aliase": [
+          "Skandinavien"
+        ]
+      },
+      {
+        "antwort": "Krim",
+        "aliase": []
+      },
+      {
+        "antwort": "Kola",
+        "aliase": [
+          "Kola-Halbinsel"
+        ]
+      },
+      {
+        "antwort": "Jütland",
+        "aliase": []
+      },
+      {
+        "antwort": "Arabische Halbinsel",
+        "aliase": [
+          "Arabien"
+        ]
+      },
+      {
+        "antwort": "Sinai",
+        "aliase": []
+      },
+      {
+        "antwort": "Anatolien",
+        "aliase": [
+          "Kleinasien"
+        ]
+      },
+      {
+        "antwort": "Hinterindien",
+        "aliase": [
+          "Indochina"
+        ]
+      },
+      {
+        "antwort": "Vorderindien",
+        "aliase": [
+          "Indischer Subkontinent"
+        ]
+      },
+      {
+        "antwort": "Malaiische Halbinsel",
+        "aliase": [
+          "Malakka"
+        ]
+      },
+      {
+        "antwort": "Koreanische Halbinsel",
+        "aliase": [
+          "Korea"
+        ]
+      },
+      {
+        "antwort": "Kamtschatka",
+        "aliase": []
+      },
+      {
+        "antwort": "Taimyr",
+        "aliase": []
+      },
+      {
+        "antwort": "Jamal",
+        "aliase": []
+      },
+      {
+        "antwort": "Tschuktschen-Halbinsel",
+        "aliase": []
+      },
+      {
+        "antwort": "Kanin",
+        "aliase": []
+      },
+      {
+        "antwort": "Alaska-Halbinsel",
+        "aliase": [
+          "Alaska"
+        ]
+      },
+      {
+        "antwort": "Labrador",
+        "aliase": []
+      },
+      {
+        "antwort": "Florida",
+        "aliase": []
+      },
+      {
+        "antwort": "Yucatán",
+        "aliase": [
+          "Yucatan"
+        ]
+      },
+      {
+        "antwort": "Niederkalifornien",
+        "aliase": [
+          "Baja California"
+        ]
+      },
+      {
+        "antwort": "Antarktische Halbinsel",
+        "aliase": []
+      },
+      {
+        "antwort": "Kap-York-Halbinsel",
+        "aliase": [
+          "Kap York"
+        ]
+      },
+      {
+        "antwort": "Arnhemland",
+        "aliase": []
+      },
+      {
+        "antwort": "Peloponnes",
+        "aliase": []
+      },
+      {
+        "antwort": "Chalkidiki",
+        "aliase": []
+      },
+      {
+        "antwort": "Istrien",
+        "aliase": []
+      },
+      {
+        "antwort": "Bretagne",
+        "aliase": []
+      },
+      {
+        "antwort": "Cotentin",
+        "aliase": []
+      },
+      {
+        "antwort": "Cornwall",
+        "aliase": []
+      },
+      {
+        "antwort": "Kintyre",
+        "aliase": []
+      },
+      {
+        "antwort": "Gallipoli",
+        "aliase": []
+      },
+      {
+        "antwort": "Horn von Afrika",
+        "aliase": [
+          "Somali-Halbinsel"
+        ]
+      },
+      {
+        "antwort": "Fischland-Darß-Zingst",
+        "aliase": [
+          "Darß"
+        ]
+      },
+      {
+        "antwort": "Eiderstedt",
+        "aliase": []
+      },
+      {
+        "antwort": "Jasmund",
+        "aliase": []
+      },
+      {
+        "antwort": "Hel",
+        "aliase": [
+          "Hela"
+        ]
+      },
+      {
+        "antwort": "Gargano",
+        "aliase": []
+      },
+      {
+        "antwort": "Salento",
+        "aliase": []
+      },
+      {
+        "antwort": "Sorrentinische Halbinsel",
+        "aliase": [
+          "Sorrent"
+        ]
+      },
+      {
+        "antwort": "Valdés",
+        "aliase": [
+          "Península Valdés",
+          "Valdes",
+          "Peninsula Valdes"
+        ]
+      },
+      {
+        "antwort": "Dingle",
+        "aliase": []
+      },
+      {
+        "antwort": "Wirral",
+        "aliase": []
+      },
+      {
+        "antwort": "Shandong",
+        "aliase": []
+      },
+      {
+        "antwort": "Liaodong",
+        "aliase": []
+      },
+      {
+        "antwort": "Nova Scotia",
+        "aliase": [
+          "Neuschottland"
+        ]
+      },
+      {
+        "antwort": "Gaspé",
+        "aliase": [
+          "Gaspésie",
+          "Gaspe",
+          "Gaspesie"
+        ]
+      },
+      {
+        "antwort": "Kenai",
+        "aliase": []
+      },
+      {
+        "antwort": "Avalon",
+        "aliase": []
+      },
+      {
+        "antwort": "Delmarva",
+        "aliase": []
+      },
+      {
+        "antwort": "Mangyschlak",
+        "aliase": []
+      },
+      {
+        "antwort": "Absheron",
+        "aliase": [
+          "Apscheron"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "itm-000422",
+    "spiel": "ichTrauMirDasZu",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Fairbank/Goldman: China; Brockhaus",
+    "thema": "Chinesische Kaiserdynastien",
+    "antworten": [
+      {
+        "antwort": "Xia",
+        "aliase": []
+      },
+      {
+        "antwort": "Shang",
+        "aliase": []
+      },
+      {
+        "antwort": "Zhou",
+        "aliase": [
+          "Westliche Zhou",
+          "Östliche Zhou"
+        ]
+      },
+      {
+        "antwort": "Qin",
+        "aliase": []
+      },
+      {
+        "antwort": "Han",
+        "aliase": [
+          "Westliche Han",
+          "Östliche Han"
+        ]
+      },
+      {
+        "antwort": "Xin",
+        "aliase": []
+      },
+      {
+        "antwort": "Wei",
+        "aliase": []
+      },
+      {
+        "antwort": "Shu",
+        "aliase": [
+          "Shu Han"
+        ]
+      },
+      {
+        "antwort": "Wu",
+        "aliase": []
+      },
+      {
+        "antwort": "Jin",
+        "aliase": [
+          "Westliche Jin",
+          "Östliche Jin"
+        ]
+      },
+      {
+        "antwort": "Liu Song",
+        "aliase": []
+      },
+      {
+        "antwort": "Südliche Qi",
+        "aliase": []
+      },
+      {
+        "antwort": "Liang",
+        "aliase": []
+      },
+      {
+        "antwort": "Chen",
+        "aliase": []
+      },
+      {
+        "antwort": "Nördliche Wei",
+        "aliase": []
+      },
+      {
+        "antwort": "Östliche Wei",
+        "aliase": []
+      },
+      {
+        "antwort": "Westliche Wei",
+        "aliase": []
+      },
+      {
+        "antwort": "Nördliche Qi",
+        "aliase": []
+      },
+      {
+        "antwort": "Nördliche Zhou",
+        "aliase": []
+      },
+      {
+        "antwort": "Sui",
+        "aliase": []
+      },
+      {
+        "antwort": "Tang",
+        "aliase": []
+      },
+      {
+        "antwort": "Spätere Liang",
+        "aliase": []
+      },
+      {
+        "antwort": "Spätere Tang",
+        "aliase": []
+      },
+      {
+        "antwort": "Spätere Jin",
+        "aliase": []
+      },
+      {
+        "antwort": "Spätere Han",
+        "aliase": []
+      },
+      {
+        "antwort": "Spätere Zhou",
+        "aliase": []
+      },
+      {
+        "antwort": "Liao",
+        "aliase": []
+      },
+      {
+        "antwort": "Song",
+        "aliase": [
+          "Nördliche Song",
+          "Südliche Song"
+        ]
+      },
+      {
+        "antwort": "Westliche Xia",
+        "aliase": [
+          "Xixia"
+        ]
+      },
+      {
+        "antwort": "Jin der Jurchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Yuan",
+        "aliase": [
+          "Mongolen-Dynastie"
+        ]
+      },
+      {
+        "antwort": "Ming",
+        "aliase": []
+      },
+      {
+        "antwort": "Qing",
+        "aliase": [
+          "Mandschu-Dynastie"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "itm-000423",
+    "spiel": "ichTrauMirDasZu",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "INSEE: Code officiel géographique",
+    "stand": 2026,
+    "thema": "Départements Frankreichs",
+    "antworten": [
+      {
+        "antwort": "Ain",
+        "aliase": []
+      },
+      {
+        "antwort": "Aisne",
+        "aliase": []
+      },
+      {
+        "antwort": "Allier",
+        "aliase": []
+      },
+      {
+        "antwort": "Alpes-de-Haute-Provence",
+        "aliase": []
+      },
+      {
+        "antwort": "Hautes-Alpes",
+        "aliase": []
+      },
+      {
+        "antwort": "Alpes-Maritimes",
+        "aliase": []
+      },
+      {
+        "antwort": "Ardèche",
+        "aliase": [
+          "Ardeche"
+        ]
+      },
+      {
+        "antwort": "Ardennes",
+        "aliase": []
+      },
+      {
+        "antwort": "Ariège",
+        "aliase": [
+          "Ariege"
+        ]
+      },
+      {
+        "antwort": "Aube",
+        "aliase": []
+      },
+      {
+        "antwort": "Aude",
+        "aliase": []
+      },
+      {
+        "antwort": "Aveyron",
+        "aliase": []
+      },
+      {
+        "antwort": "Bouches-du-Rhône",
+        "aliase": [
+          "Bouches-du-Rhone"
+        ]
+      },
+      {
+        "antwort": "Calvados",
+        "aliase": []
+      },
+      {
+        "antwort": "Cantal",
+        "aliase": []
+      },
+      {
+        "antwort": "Charente",
+        "aliase": []
+      },
+      {
+        "antwort": "Charente-Maritime",
+        "aliase": []
+      },
+      {
+        "antwort": "Cher",
+        "aliase": []
+      },
+      {
+        "antwort": "Corrèze",
+        "aliase": [
+          "Correze"
+        ]
+      },
+      {
+        "antwort": "Corse-du-Sud",
+        "aliase": []
+      },
+      {
+        "antwort": "Haute-Corse",
+        "aliase": []
+      },
+      {
+        "antwort": "Côte-d’Or",
+        "aliase": [
+          "Cote-d’Or"
+        ]
+      },
+      {
+        "antwort": "Côtes-d’Armor",
+        "aliase": [
+          "Cotes-d’Armor"
+        ]
+      },
+      {
+        "antwort": "Creuse",
+        "aliase": []
+      },
+      {
+        "antwort": "Dordogne",
+        "aliase": []
+      },
+      {
+        "antwort": "Doubs",
+        "aliase": []
+      },
+      {
+        "antwort": "Drôme",
+        "aliase": [
+          "Drome"
+        ]
+      },
+      {
+        "antwort": "Eure",
+        "aliase": []
+      },
+      {
+        "antwort": "Eure-et-Loir",
+        "aliase": []
+      },
+      {
+        "antwort": "Finistère",
+        "aliase": [
+          "Finistere"
+        ]
+      },
+      {
+        "antwort": "Gard",
+        "aliase": []
+      },
+      {
+        "antwort": "Haute-Garonne",
+        "aliase": []
+      },
+      {
+        "antwort": "Gers",
+        "aliase": []
+      },
+      {
+        "antwort": "Gironde",
+        "aliase": []
+      },
+      {
+        "antwort": "Hérault",
+        "aliase": [
+          "Herault"
+        ]
+      },
+      {
+        "antwort": "Ille-et-Vilaine",
+        "aliase": []
+      },
+      {
+        "antwort": "Indre",
+        "aliase": []
+      },
+      {
+        "antwort": "Indre-et-Loire",
+        "aliase": []
+      },
+      {
+        "antwort": "Isère",
+        "aliase": [
+          "Isere"
+        ]
+      },
+      {
+        "antwort": "Jura",
+        "aliase": []
+      },
+      {
+        "antwort": "Landes",
+        "aliase": []
+      },
+      {
+        "antwort": "Loir-et-Cher",
+        "aliase": []
+      },
+      {
+        "antwort": "Loire",
+        "aliase": []
+      },
+      {
+        "antwort": "Haute-Loire",
+        "aliase": []
+      },
+      {
+        "antwort": "Loire-Atlantique",
+        "aliase": []
+      },
+      {
+        "antwort": "Loiret",
+        "aliase": []
+      },
+      {
+        "antwort": "Lot",
+        "aliase": []
+      },
+      {
+        "antwort": "Lot-et-Garonne",
+        "aliase": []
+      },
+      {
+        "antwort": "Lozère",
+        "aliase": [
+          "Lozere"
+        ]
+      },
+      {
+        "antwort": "Maine-et-Loire",
+        "aliase": []
+      },
+      {
+        "antwort": "Manche",
+        "aliase": []
+      },
+      {
+        "antwort": "Marne",
+        "aliase": []
+      },
+      {
+        "antwort": "Haute-Marne",
+        "aliase": []
+      },
+      {
+        "antwort": "Mayenne",
+        "aliase": []
+      },
+      {
+        "antwort": "Meurthe-et-Moselle",
+        "aliase": []
+      },
+      {
+        "antwort": "Meuse",
+        "aliase": []
+      },
+      {
+        "antwort": "Morbihan",
+        "aliase": []
+      },
+      {
+        "antwort": "Moselle",
+        "aliase": []
+      },
+      {
+        "antwort": "Nièvre",
+        "aliase": [
+          "Nievre"
+        ]
+      },
+      {
+        "antwort": "Nord",
+        "aliase": []
+      },
+      {
+        "antwort": "Oise",
+        "aliase": []
+      },
+      {
+        "antwort": "Orne",
+        "aliase": []
+      },
+      {
+        "antwort": "Pas-de-Calais",
+        "aliase": []
+      },
+      {
+        "antwort": "Puy-de-Dôme",
+        "aliase": [
+          "Puy-de-Dome"
+        ]
+      },
+      {
+        "antwort": "Pyrénées-Atlantiques",
+        "aliase": [
+          "Pyrenees-Atlantiques"
+        ]
+      },
+      {
+        "antwort": "Hautes-Pyrénées",
+        "aliase": [
+          "Hautes-Pyrenees"
+        ]
+      },
+      {
+        "antwort": "Pyrénées-Orientales",
+        "aliase": [
+          "Pyrenees-Orientales"
+        ]
+      },
+      {
+        "antwort": "Bas-Rhin",
+        "aliase": []
+      },
+      {
+        "antwort": "Haut-Rhin",
+        "aliase": []
+      },
+      {
+        "antwort": "Rhône",
+        "aliase": [
+          "Rhone"
+        ]
+      },
+      {
+        "antwort": "Haute-Saône",
+        "aliase": [
+          "Haute-Saone"
+        ]
+      },
+      {
+        "antwort": "Saône-et-Loire",
+        "aliase": [
+          "Saone-et-Loire"
+        ]
+      },
+      {
+        "antwort": "Sarthe",
+        "aliase": []
+      },
+      {
+        "antwort": "Savoie",
+        "aliase": []
+      },
+      {
+        "antwort": "Haute-Savoie",
+        "aliase": []
+      },
+      {
+        "antwort": "Paris",
+        "aliase": []
+      },
+      {
+        "antwort": "Seine-Maritime",
+        "aliase": []
+      },
+      {
+        "antwort": "Seine-et-Marne",
+        "aliase": []
+      },
+      {
+        "antwort": "Yvelines",
+        "aliase": []
+      },
+      {
+        "antwort": "Deux-Sèvres",
+        "aliase": [
+          "Deux-Sevres"
+        ]
+      },
+      {
+        "antwort": "Somme",
+        "aliase": []
+      },
+      {
+        "antwort": "Tarn",
+        "aliase": []
+      },
+      {
+        "antwort": "Tarn-et-Garonne",
+        "aliase": []
+      },
+      {
+        "antwort": "Var",
+        "aliase": []
+      },
+      {
+        "antwort": "Vaucluse",
+        "aliase": []
+      },
+      {
+        "antwort": "Vendée",
+        "aliase": [
+          "Vendee"
+        ]
+      },
+      {
+        "antwort": "Vienne",
+        "aliase": []
+      },
+      {
+        "antwort": "Haute-Vienne",
+        "aliase": []
+      },
+      {
+        "antwort": "Vosges",
+        "aliase": []
+      },
+      {
+        "antwort": "Yonne",
+        "aliase": []
+      },
+      {
+        "antwort": "Territoire de Belfort",
+        "aliase": [
+          "Belfort"
+        ]
+      },
+      {
+        "antwort": "Essonne",
+        "aliase": []
+      },
+      {
+        "antwort": "Hauts-de-Seine",
+        "aliase": []
+      },
+      {
+        "antwort": "Seine-Saint-Denis",
+        "aliase": []
+      },
+      {
+        "antwort": "Val-de-Marne",
+        "aliase": []
+      },
+      {
+        "antwort": "Val-d’Oise",
+        "aliase": []
+      },
+      {
+        "antwort": "Guadeloupe",
+        "aliase": []
+      },
+      {
+        "antwort": "Martinique",
+        "aliase": []
+      },
+      {
+        "antwort": "Französisch-Guayana",
+        "aliase": [
+          "Guyane"
+        ]
+      },
+      {
+        "antwort": "La Réunion",
+        "aliase": [
+          "Réunion",
+          "La Reunion",
+          "Reunion"
+        ]
+      },
+      {
+        "antwort": "Mayotte",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "itm-000424",
+    "spiel": "ichTrauMirDasZu",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Bundesministerium der Verteidigung: Dienstgrade der Bundeswehr; Soldatengesetz",
+    "stand": 2026,
+    "thema": "Dienstgrade der Bundeswehr",
+    "antworten": [
+      {
+        "antwort": "Schütze",
+        "aliase": []
+      },
+      {
+        "antwort": "Grenadier",
+        "aliase": []
+      },
+      {
+        "antwort": "Jäger",
+        "aliase": []
+      },
+      {
+        "antwort": "Kanonier",
+        "aliase": []
+      },
+      {
+        "antwort": "Pionier",
+        "aliase": []
+      },
+      {
+        "antwort": "Panzerschütze",
+        "aliase": []
+      },
+      {
+        "antwort": "Panzergrenadier",
+        "aliase": []
+      },
+      {
+        "antwort": "Flieger",
+        "aliase": []
+      },
+      {
+        "antwort": "Matrose",
+        "aliase": []
+      },
+      {
+        "antwort": "Gefreiter",
+        "aliase": []
+      },
+      {
+        "antwort": "Obergefreiter",
+        "aliase": []
+      },
+      {
+        "antwort": "Hauptgefreiter",
+        "aliase": []
+      },
+      {
+        "antwort": "Stabsgefreiter",
+        "aliase": []
+      },
+      {
+        "antwort": "Oberstabsgefreiter",
+        "aliase": []
+      },
+      {
+        "antwort": "Korporal",
+        "aliase": []
+      },
+      {
+        "antwort": "Stabskorporal",
+        "aliase": []
+      },
+      {
+        "antwort": "Unteroffizier",
+        "aliase": []
+      },
+      {
+        "antwort": "Maat",
+        "aliase": []
+      },
+      {
+        "antwort": "Fahnenjunker",
+        "aliase": []
+      },
+      {
+        "antwort": "Seekadett",
+        "aliase": []
+      },
+      {
+        "antwort": "Stabsunteroffizier",
+        "aliase": []
+      },
+      {
+        "antwort": "Obermaat",
+        "aliase": []
+      },
+      {
+        "antwort": "Feldwebel",
+        "aliase": []
+      },
+      {
+        "antwort": "Bootsmann",
+        "aliase": []
+      },
+      {
+        "antwort": "Fähnrich",
+        "aliase": []
+      },
+      {
+        "antwort": "Fähnrich zur See",
+        "aliase": []
+      },
+      {
+        "antwort": "Oberfeldwebel",
+        "aliase": []
+      },
+      {
+        "antwort": "Oberbootsmann",
+        "aliase": []
+      },
+      {
+        "antwort": "Oberfähnrich",
+        "aliase": []
+      },
+      {
+        "antwort": "Oberfähnrich zur See",
+        "aliase": []
+      },
+      {
+        "antwort": "Hauptfeldwebel",
+        "aliase": []
+      },
+      {
+        "antwort": "Hauptbootsmann",
+        "aliase": []
+      },
+      {
+        "antwort": "Stabsfeldwebel",
+        "aliase": []
+      },
+      {
+        "antwort": "Stabsbootsmann",
+        "aliase": []
+      },
+      {
+        "antwort": "Oberstabsfeldwebel",
+        "aliase": []
+      },
+      {
+        "antwort": "Oberstabsbootsmann",
+        "aliase": []
+      },
+      {
+        "antwort": "Leutnant",
+        "aliase": []
+      },
+      {
+        "antwort": "Leutnant zur See",
+        "aliase": []
+      },
+      {
+        "antwort": "Oberleutnant",
+        "aliase": []
+      },
+      {
+        "antwort": "Oberleutnant zur See",
+        "aliase": []
+      },
+      {
+        "antwort": "Hauptmann",
+        "aliase": []
+      },
+      {
+        "antwort": "Kapitänleutnant",
+        "aliase": []
+      },
+      {
+        "antwort": "Stabshauptmann",
+        "aliase": []
+      },
+      {
+        "antwort": "Stabskapitänleutnant",
+        "aliase": []
+      },
+      {
+        "antwort": "Major",
+        "aliase": []
+      },
+      {
+        "antwort": "Korvettenkapitän",
+        "aliase": []
+      },
+      {
+        "antwort": "Oberstleutnant",
+        "aliase": []
+      },
+      {
+        "antwort": "Fregattenkapitän",
+        "aliase": []
+      },
+      {
+        "antwort": "Oberst",
+        "aliase": []
+      },
+      {
+        "antwort": "Kapitän zur See",
+        "aliase": []
+      },
+      {
+        "antwort": "Brigadegeneral",
+        "aliase": []
+      },
+      {
+        "antwort": "Flottillenadmiral",
+        "aliase": []
+      },
+      {
+        "antwort": "Generalmajor",
+        "aliase": []
+      },
+      {
+        "antwort": "Konteradmiral",
+        "aliase": []
+      },
+      {
+        "antwort": "Generalleutnant",
+        "aliase": []
+      },
+      {
+        "antwort": "Vizeadmiral",
+        "aliase": []
+      },
+      {
+        "antwort": "General",
+        "aliase": []
+      },
+      {
+        "antwort": "Admiral",
+        "aliase": []
+      },
+      {
+        "antwort": "Stabsarzt",
+        "aliase": []
+      },
+      {
+        "antwort": "Oberstabsarzt",
+        "aliase": []
+      },
+      {
+        "antwort": "Oberfeldarzt",
+        "aliase": []
+      },
+      {
+        "antwort": "Flottillenarzt",
+        "aliase": []
+      },
+      {
+        "antwort": "Oberstarzt",
+        "aliase": []
+      },
+      {
+        "antwort": "Flottenarzt",
+        "aliase": []
+      },
+      {
+        "antwort": "Generalarzt",
+        "aliase": []
+      },
+      {
+        "antwort": "Admiralarzt",
+        "aliase": []
+      },
+      {
+        "antwort": "Generalstabsarzt",
+        "aliase": []
+      },
+      {
+        "antwort": "Admiralstabsarzt",
+        "aliase": []
+      },
+      {
+        "antwort": "Generaloberstabsarzt",
+        "aliase": []
+      },
+      {
+        "antwort": "Admiraloberstabsarzt",
+        "aliase": []
+      },
+      {
+        "antwort": "Funker",
+        "aliase": []
+      },
+      {
+        "antwort": "Panzerkanonier",
+        "aliase": []
+      },
+      {
+        "antwort": "Panzerpionier",
+        "aliase": []
+      },
+      {
+        "antwort": "Panzerfunker",
+        "aliase": []
+      },
+      {
+        "antwort": "Sanitätssoldat",
+        "aliase": []
+      },
+      {
+        "antwort": "Stabsapotheker",
+        "aliase": []
+      },
+      {
+        "antwort": "Stabsveterinär",
+        "aliase": []
+      },
+      {
+        "antwort": "Oberstabsapotheker",
+        "aliase": []
+      },
+      {
+        "antwort": "Oberstabsveterinär",
+        "aliase": []
+      },
+      {
+        "antwort": "Oberfeldapotheker",
+        "aliase": []
+      },
+      {
+        "antwort": "Oberfeldveterinär",
+        "aliase": []
+      },
+      {
+        "antwort": "Flottillenapotheker",
+        "aliase": []
+      },
+      {
+        "antwort": "Oberstapotheker",
+        "aliase": []
+      },
+      {
+        "antwort": "Oberstveterinär",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "itm-000425",
+    "spiel": "ichTrauMirDasZu",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Haarmann: Weltgeschichte der Sprachen; Glottolog",
+    "thema": "Sprachfamilien und Sprachzweige",
+    "antworten": [
+      {
+        "antwort": "Indogermanisch",
+        "aliase": [
+          "Indoeuropäisch"
+        ]
+      },
+      {
+        "antwort": "Germanisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Romanisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Slawisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Keltisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Baltisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Italisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Hellenisch",
+        "aliase": [
+          "Griechisch"
+        ]
+      },
+      {
+        "antwort": "Albanisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Armenisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Anatolisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Tocharisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Indoiranisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Indoarisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Iranisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Uralisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Finno-ugrisch",
+        "aliase": [
+          "Finnougrisch"
+        ]
+      },
+      {
+        "antwort": "Samojedisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Turksprachen",
+        "aliase": [
+          "Türkisch"
+        ]
+      },
+      {
+        "antwort": "Mongolisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Tungusisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Altaisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Sinotibetisch",
+        "aliase": [
+          "Sino-tibetisch"
+        ]
+      },
+      {
+        "antwort": "Tibetobirmanisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Afroasiatisch",
+        "aliase": [
+          "Hamitosemitisch"
+        ]
+      },
+      {
+        "antwort": "Semitisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Berberisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Kuschitisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Tschadisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Ägyptisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Niger-Kongo",
+        "aliase": []
+      },
+      {
+        "antwort": "Bantu",
+        "aliase": []
+      },
+      {
+        "antwort": "Nilosaharanisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Khoisan",
+        "aliase": []
+      },
+      {
+        "antwort": "Austronesisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Malayo-polynesisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Austroasiatisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Tai-Kadai",
+        "aliase": []
+      },
+      {
+        "antwort": "Hmong-Mien",
+        "aliase": []
+      },
+      {
+        "antwort": "Dravidisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Japonisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Koreanisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Kartwelisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Kaukasisch",
+        "aliase": [
+          "Nordkaukasisch"
+        ]
+      },
+      {
+        "antwort": "Baskisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Eskimo-Aleutisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Na-Dené",
+        "aliase": [
+          "Na-Dene"
+        ]
+      },
+      {
+        "antwort": "Uto-Aztekisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Algonkin",
+        "aliase": []
+      },
+      {
+        "antwort": "Irokesisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Maya",
+        "aliase": []
+      },
+      {
+        "antwort": "Quechua",
+        "aliase": []
+      },
+      {
+        "antwort": "Tupí-Guaraní",
+        "aliase": [
+          "Tupi-Guarani"
+        ]
+      },
+      {
+        "antwort": "Pama-Nyunga",
+        "aliase": []
+      },
+      {
+        "antwort": "Papua-Sprachen",
+        "aliase": [
+          "Papua"
+        ]
+      }
+    ]
+  }
+]

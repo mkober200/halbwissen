@@ -1,0 +1,6992 @@
+[
+  {
+    "id": "ex-000201",
+    "spiel": "exot",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Allgemeinwissen; Duden",
+    "thema": "Tier",
+    "buchstabe": "H",
+    "antworten": [
+      {
+        "antwort": "Hund",
+        "aliase": ["Hunde"]
+      },
+      {
+        "antwort": "Hase",
+        "aliase": ["Hasen"]
+      },
+      {
+        "antwort": "Huhn",
+        "aliase": ["Hühner", "Henne"]
+      },
+      {
+        "antwort": "Hai",
+        "aliase": ["Haie", "Haifisch"]
+      },
+      {
+        "antwort": "Hirsch",
+        "aliase": ["Hirsche"]
+      },
+      {
+        "antwort": "Hamster",
+        "aliase": []
+      },
+      {
+        "antwort": "Hummel",
+        "aliase": ["Hummeln"]
+      },
+      {
+        "antwort": "Hering",
+        "aliase": ["Heringe"]
+      },
+      {
+        "antwort": "Hyäne",
+        "aliase": ["Hyänen", "Hyane"]
+      },
+      {
+        "antwort": "Habicht",
+        "aliase": []
+      },
+      {
+        "antwort": "Hummer",
+        "aliase": []
+      },
+      {
+        "antwort": "Hahn",
+        "aliase": ["Hähne"]
+      },
+      {
+        "antwort": "Heuschrecke",
+        "aliase": ["Heuschrecken"]
+      },
+      {
+        "antwort": "Hornisse",
+        "aliase": ["Hornissen"]
+      },
+      {
+        "antwort": "Hermelin",
+        "aliase": []
+      },
+      {
+        "antwort": "Hecht",
+        "aliase": []
+      },
+      {
+        "antwort": "Haselmaus",
+        "aliase": []
+      },
+      {
+        "antwort": "Hammerhai",
+        "aliase": []
+      },
+      {
+        "antwort": "Heilbutt",
+        "aliase": []
+      },
+      {
+        "antwort": "Hausmaus",
+        "aliase": []
+      },
+      {
+        "antwort": "Haubentaucher",
+        "aliase": []
+      },
+      {
+        "antwort": "Hirschkäfer",
+        "aliase": []
+      },
+      {
+        "antwort": "Honigbiene",
+        "aliase": []
+      },
+      {
+        "antwort": "Harpyie",
+        "aliase": []
+      },
+      {
+        "antwort": "Hängebauchschwein",
+        "aliase": ["Hangebauchschwein"]
+      },
+      {
+        "antwort": "Hausschwein",
+        "aliase": []
+      },
+      {
+        "antwort": "Heidschnucke",
+        "aliase": []
+      },
+      {
+        "antwort": "Hornhecht",
+        "aliase": []
+      },
+      {
+        "antwort": "Hufeisennase",
+        "aliase": []
+      },
+      {
+        "antwort": "Haflinger",
+        "aliase": []
+      },
+      {
+        "antwort": "Huchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Hausrotschwanz",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000202",
+    "spiel": "exot",
+    "kategorie": "Geografie",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Statistisches Bundesamt: Gemeindeverzeichnis (Städte)",
+    "thema": "Stadt in Deutschland",
+    "buchstabe": "S",
+    "antworten": [
+      {
+        "antwort": "Stuttgart",
+        "aliase": []
+      },
+      {
+        "antwort": "Saarbrücken",
+        "aliase": ["Saarbrucken"]
+      },
+      {
+        "antwort": "Schwerin",
+        "aliase": []
+      },
+      {
+        "antwort": "Siegen",
+        "aliase": []
+      },
+      {
+        "antwort": "Solingen",
+        "aliase": []
+      },
+      {
+        "antwort": "Salzgitter",
+        "aliase": []
+      },
+      {
+        "antwort": "Schweinfurt",
+        "aliase": []
+      },
+      {
+        "antwort": "Stralsund",
+        "aliase": []
+      },
+      {
+        "antwort": "Speyer",
+        "aliase": []
+      },
+      {
+        "antwort": "Stade",
+        "aliase": []
+      },
+      {
+        "antwort": "Suhl",
+        "aliase": []
+      },
+      {
+        "antwort": "Singen",
+        "aliase": []
+      },
+      {
+        "antwort": "Sindelfingen",
+        "aliase": []
+      },
+      {
+        "antwort": "Straubing",
+        "aliase": []
+      },
+      {
+        "antwort": "Soest",
+        "aliase": []
+      },
+      {
+        "antwort": "Sonneberg",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwäbisch Hall",
+        "aliase": ["Schwabisch Hall"]
+      },
+      {
+        "antwort": "Schwäbisch Gmünd",
+        "aliase": ["Schwabisch Gmund"]
+      },
+      {
+        "antwort": "Sangerhausen",
+        "aliase": []
+      },
+      {
+        "antwort": "Stendal",
+        "aliase": []
+      },
+      {
+        "antwort": "Saarlouis",
+        "aliase": []
+      },
+      {
+        "antwort": "Seligenstadt",
+        "aliase": []
+      },
+      {
+        "antwort": "Schleswig",
+        "aliase": []
+      },
+      {
+        "antwort": "Spremberg",
+        "aliase": []
+      },
+      {
+        "antwort": "Sassnitz",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwedt",
+        "aliase": ["Schwedt/Oder"]
+      },
+      {
+        "antwort": "Starnberg",
+        "aliase": []
+      },
+      {
+        "antwort": "Selb",
+        "aliase": []
+      },
+      {
+        "antwort": "Sigmaringen",
+        "aliase": []
+      },
+      {
+        "antwort": "Sonthofen",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwetzingen",
+        "aliase": []
+      },
+      {
+        "antwort": "Senftenberg",
+        "aliase": []
+      },
+      {
+        "antwort": "Steinfurt",
+        "aliase": []
+      },
+      {
+        "antwort": "Sankt Augustin",
+        "aliase": ["St. Augustin"]
+      },
+      {
+        "antwort": "Sankt Ingbert",
+        "aliase": ["St. Ingbert"]
+      },
+      {
+        "antwort": "Schwabach",
+        "aliase": []
+      },
+      {
+        "antwort": "Schorndorf",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000203",
+    "spiel": "exot",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Bundesagentur für Arbeit: BERUFENET",
+    "thema": "Beruf",
+    "buchstabe": "T",
+    "antworten": [
+      {
+        "antwort": "Tischler",
+        "aliase": ["Tischlerin"]
+      },
+      {
+        "antwort": "Tierarzt",
+        "aliase": ["Tierärztin", "Tierarztin"]
+      },
+      {
+        "antwort": "Taxifahrer",
+        "aliase": ["Taxifahrerin"]
+      },
+      {
+        "antwort": "Trainer",
+        "aliase": ["Trainerin"]
+      },
+      {
+        "antwort": "Tänzer",
+        "aliase": ["Tänzerin", "Tanzer"]
+      },
+      {
+        "antwort": "Töpfer",
+        "aliase": ["Töpferin", "Topfer"]
+      },
+      {
+        "antwort": "Tankwart",
+        "aliase": ["Tankwartin"]
+      },
+      {
+        "antwort": "Tontechniker",
+        "aliase": ["Tontechnikerin", "Toningenieur"]
+      },
+      {
+        "antwort": "Tätowierer",
+        "aliase": ["Tätowiererin", "Tatowierer"]
+      },
+      {
+        "antwort": "Therapeut",
+        "aliase": ["Therapeutin"]
+      },
+      {
+        "antwort": "Tagesmutter",
+        "aliase": ["Tagesvater"]
+      },
+      {
+        "antwort": "Telefonist",
+        "aliase": ["Telefonistin"]
+      },
+      {
+        "antwort": "Textilreiniger",
+        "aliase": ["Textilreinigerin"]
+      },
+      {
+        "antwort": "Tierpfleger",
+        "aliase": ["Tierpflegerin"]
+      },
+      {
+        "antwort": "Tauchlehrer",
+        "aliase": ["Tauchlehrerin"]
+      },
+      {
+        "antwort": "Tennislehrer",
+        "aliase": ["Tennistrainer"]
+      },
+      {
+        "antwort": "Trompeter",
+        "aliase": ["Trompeterin"]
+      },
+      {
+        "antwort": "Tapezierer",
+        "aliase": ["Tapeziererin"]
+      },
+      {
+        "antwort": "Testpilot",
+        "aliase": ["Testpilotin"]
+      },
+      {
+        "antwort": "Technischer Zeichner",
+        "aliase": ["Technische Zeichnerin"]
+      },
+      {
+        "antwort": "Teamleiter",
+        "aliase": ["Teamleiterin"]
+      },
+      {
+        "antwort": "Tierfilmer",
+        "aliase": ["Tierfilmerin"]
+      },
+      {
+        "antwort": "Torwart",
+        "aliase": ["Torhüter", "Torwartin"]
+      },
+      {
+        "antwort": "Tourguide",
+        "aliase": ["Touristenführer", "Touristenführerin"]
+      },
+      {
+        "antwort": "Tiefbauer",
+        "aliase": ["Tiefbaufacharbeiter"]
+      },
+      {
+        "antwort": "Trockenbauer",
+        "aliase": ["Trockenbaumonteur"]
+      },
+      {
+        "antwort": "Textildesigner",
+        "aliase": ["Textildesignerin"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000204",
+    "spiel": "exot",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste von Komponisten klassischer Musik",
+    "thema": "Komponist oder Komponistin (Nachname)",
+    "buchstabe": "R",
+    "antworten": [
+      {
+        "antwort": "Rachmaninow",
+        "aliase": ["Sergei Rachmaninow", "Rachmaninoff", "Rachmaninov"]
+      },
+      {
+        "antwort": "Ravel",
+        "aliase": ["Maurice Ravel"]
+      },
+      {
+        "antwort": "Reger",
+        "aliase": ["Max Reger"]
+      },
+      {
+        "antwort": "Respighi",
+        "aliase": ["Ottorino Respighi"]
+      },
+      {
+        "antwort": "Rimski-Korsakow",
+        "aliase": ["Rimsky-Korsakov", "Nikolai Rimski-Korsakow"]
+      },
+      {
+        "antwort": "Rossini",
+        "aliase": ["Gioachino Rossini"]
+      },
+      {
+        "antwort": "Rameau",
+        "aliase": ["Jean-Philippe Rameau"]
+      },
+      {
+        "antwort": "Rubinstein",
+        "aliase": ["Anton Rubinstein"]
+      },
+      {
+        "antwort": "Rihm",
+        "aliase": ["Wolfgang Rihm"]
+      },
+      {
+        "antwort": "Reich",
+        "aliase": ["Steve Reich"]
+      },
+      {
+        "antwort": "Rutter",
+        "aliase": ["John Rutter"]
+      },
+      {
+        "antwort": "Rodrigo",
+        "aliase": ["Joaquín Rodrigo", "Joaquin Rodrigo"]
+      },
+      {
+        "antwort": "Rota",
+        "aliase": ["Nino Rota"]
+      },
+      {
+        "antwort": "Reinecke",
+        "aliase": ["Carl Reinecke"]
+      },
+      {
+        "antwort": "Rheinberger",
+        "aliase": ["Josef Rheinberger"]
+      },
+      {
+        "antwort": "Rautavaara",
+        "aliase": ["Einojuhani Rautavaara"]
+      },
+      {
+        "antwort": "Roussel",
+        "aliase": ["Albert Roussel"]
+      },
+      {
+        "antwort": "Ries",
+        "aliase": ["Ferdinand Ries"]
+      },
+      {
+        "antwort": "Reicha",
+        "aliase": ["Anton Reicha"]
+      },
+      {
+        "antwort": "Rosetti",
+        "aliase": ["Antonio Rosetti"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000205",
+    "spiel": "exot",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste der Städte in Italien",
+    "thema": "Stadt in Italien",
+    "buchstabe": "T",
+    "antworten": [
+      {
+        "antwort": "Turin",
+        "aliase": ["Torino"]
+      },
+      {
+        "antwort": "Triest",
+        "aliase": ["Trieste"]
+      },
+      {
+        "antwort": "Tarent",
+        "aliase": ["Taranto"]
+      },
+      {
+        "antwort": "Trient",
+        "aliase": ["Trento"]
+      },
+      {
+        "antwort": "Treviso",
+        "aliase": []
+      },
+      {
+        "antwort": "Terni",
+        "aliase": []
+      },
+      {
+        "antwort": "Trapani",
+        "aliase": []
+      },
+      {
+        "antwort": "Taormina",
+        "aliase": []
+      },
+      {
+        "antwort": "Teramo",
+        "aliase": []
+      },
+      {
+        "antwort": "Tivoli",
+        "aliase": []
+      },
+      {
+        "antwort": "Torre del Greco",
+        "aliase": []
+      },
+      {
+        "antwort": "Trani",
+        "aliase": []
+      },
+      {
+        "antwort": "Tropea",
+        "aliase": []
+      },
+      {
+        "antwort": "Todi",
+        "aliase": []
+      },
+      {
+        "antwort": "Tarquinia",
+        "aliase": []
+      },
+      {
+        "antwort": "Termoli",
+        "aliase": []
+      },
+      {
+        "antwort": "Terracina",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000206",
+    "spiel": "exot",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste von Philosophen",
+    "thema": "Philosoph oder Philosophin (Nachname)",
+    "buchstabe": "S",
+    "antworten": [
+      {
+        "antwort": "Sokrates",
+        "aliase": []
+      },
+      {
+        "antwort": "Seneca",
+        "aliase": []
+      },
+      {
+        "antwort": "Spinoza",
+        "aliase": ["Baruch de Spinoza"]
+      },
+      {
+        "antwort": "Schopenhauer",
+        "aliase": ["Arthur Schopenhauer"]
+      },
+      {
+        "antwort": "Sartre",
+        "aliase": ["Jean-Paul Sartre"]
+      },
+      {
+        "antwort": "Schelling",
+        "aliase": ["Friedrich Schelling"]
+      },
+      {
+        "antwort": "Schlegel",
+        "aliase": ["Friedrich Schlegel"]
+      },
+      {
+        "antwort": "Singer",
+        "aliase": ["Peter Singer"]
+      },
+      {
+        "antwort": "Smith",
+        "aliase": ["Adam Smith"]
+      },
+      {
+        "antwort": "Spencer",
+        "aliase": ["Herbert Spencer"]
+      },
+      {
+        "antwort": "Searle",
+        "aliase": ["John Searle"]
+      },
+      {
+        "antwort": "Stirner",
+        "aliase": ["Max Stirner"]
+      },
+      {
+        "antwort": "Scheler",
+        "aliase": ["Max Scheler"]
+      },
+      {
+        "antwort": "Schleiermacher",
+        "aliase": ["Friedrich Schleiermacher"]
+      },
+      {
+        "antwort": "Sloterdijk",
+        "aliase": ["Peter Sloterdijk"]
+      },
+      {
+        "antwort": "Simmel",
+        "aliase": ["Georg Simmel"]
+      },
+      {
+        "antwort": "Spengler",
+        "aliase": ["Oswald Spengler"]
+      },
+      {
+        "antwort": "Sextus Empiricus",
+        "aliase": ["Sextus"]
+      },
+      {
+        "antwort": "Suárez",
+        "aliase": ["Suarez", "Francisco Suárez"]
+      },
+      {
+        "antwort": "Stein",
+        "aliase": ["Edith Stein"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000207",
+    "spiel": "exot",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste der Dinosaurier",
+    "thema": "Dinosaurier oder Urzeittier",
+    "buchstabe": "T",
+    "antworten": [
+      {
+        "antwort": "Tyrannosaurus",
+        "aliase": ["T-Rex", "Tyrannosaurus rex"]
+      },
+      {
+        "antwort": "Triceratops",
+        "aliase": []
+      },
+      {
+        "antwort": "Troodon",
+        "aliase": []
+      },
+      {
+        "antwort": "Therizinosaurus",
+        "aliase": []
+      },
+      {
+        "antwort": "Titanosaurus",
+        "aliase": []
+      },
+      {
+        "antwort": "Torosaurus",
+        "aliase": []
+      },
+      {
+        "antwort": "Tarbosaurus",
+        "aliase": []
+      },
+      {
+        "antwort": "Tenontosaurus",
+        "aliase": []
+      },
+      {
+        "antwort": "Thescelosaurus",
+        "aliase": []
+      },
+      {
+        "antwort": "Tuojiangosaurus",
+        "aliase": []
+      },
+      {
+        "antwort": "Trilobit",
+        "aliase": ["Trilobiten"]
+      },
+      {
+        "antwort": "Tapejara",
+        "aliase": []
+      },
+      {
+        "antwort": "Tylosaurus",
+        "aliase": []
+      },
+      {
+        "antwort": "Tanystropheus",
+        "aliase": []
+      },
+      {
+        "antwort": "Temnodontosaurus",
+        "aliase": []
+      },
+      {
+        "antwort": "Tsintaosaurus",
+        "aliase": []
+      },
+      {
+        "antwort": "Torvosaurus",
+        "aliase": []
+      },
+      {
+        "antwort": "Tupandactylus",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000208",
+    "spiel": "exot",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste lateinischer Phrasen",
+    "thema": "Lateinische Redewendung",
+    "buchstabe": "C",
+    "antworten": [
+      {
+        "antwort": "Carpe diem",
+        "aliase": []
+      },
+      {
+        "antwort": "Cogito ergo sum",
+        "aliase": []
+      },
+      {
+        "antwort": "Cui bono",
+        "aliase": []
+      },
+      {
+        "antwort": "Conditio sine qua non",
+        "aliase": ["Condicio sine qua non"]
+      },
+      {
+        "antwort": "Curriculum vitae",
+        "aliase": []
+      },
+      {
+        "antwort": "Corpus delicti",
+        "aliase": []
+      },
+      {
+        "antwort": "Cum grano salis",
+        "aliase": []
+      },
+      {
+        "antwort": "Ceterum censeo",
+        "aliase": []
+      },
+      {
+        "antwort": "Captatio benevolentiae",
+        "aliase": []
+      },
+      {
+        "antwort": "Casus belli",
+        "aliase": []
+      },
+      {
+        "antwort": "Coram publico",
+        "aliase": []
+      },
+      {
+        "antwort": "Cave canem",
+        "aliase": []
+      },
+      {
+        "antwort": "Citius altius fortius",
+        "aliase": []
+      },
+      {
+        "antwort": "Contradictio in adiecto",
+        "aliase": []
+      },
+      {
+        "antwort": "Cum laude",
+        "aliase": []
+      },
+      {
+        "antwort": "Circulus vitiosus",
+        "aliase": []
+      },
+      {
+        "antwort": "Caveat emptor",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000209",
+    "spiel": "exot",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste der Nobelpreisträger und Artikel zu den einzelnen Personen",
+    "thema": "Forscher oder Erfinder (Nachname)",
+    "buchstabe": "K",
+    "antworten": [
+      {
+        "antwort": "Kepler",
+        "aliase": ["Johannes Kepler"]
+      },
+      {
+        "antwort": "Koch",
+        "aliase": ["Robert Koch"]
+      },
+      {
+        "antwort": "Kopernikus",
+        "aliase": ["Nikolaus Kopernikus"]
+      },
+      {
+        "antwort": "Kelvin",
+        "aliase": ["Lord Kelvin"]
+      },
+      {
+        "antwort": "Kirchhoff",
+        "aliase": ["Gustav Kirchhoff"]
+      },
+      {
+        "antwort": "Krebs",
+        "aliase": ["Hans Krebs"]
+      },
+      {
+        "antwort": "Kekulé",
+        "aliase": ["Kekule", "August Kekulé"]
+      },
+      {
+        "antwort": "Klaproth",
+        "aliase": ["Martin Heinrich Klaproth"]
+      },
+      {
+        "antwort": "Kandel",
+        "aliase": ["Eric Kandel"]
+      },
+      {
+        "antwort": "Kármán",
+        "aliase": ["Karman", "Theodore von Kármán"]
+      },
+      {
+        "antwort": "Kolmogorow",
+        "aliase": ["Andrei Kolmogorow", "Kolmogorov"]
+      },
+      {
+        "antwort": "Kowalewskaja",
+        "aliase": ["Sofja Kowalewskaja"]
+      },
+      {
+        "antwort": "Kapiza",
+        "aliase": ["Pjotr Kapiza", "Kapitza"]
+      },
+      {
+        "antwort": "Kilby",
+        "aliase": ["Jack Kilby"]
+      },
+      {
+        "antwort": "Kroto",
+        "aliase": ["Harold Kroto"]
+      },
+      {
+        "antwort": "Klitzing",
+        "aliase": ["Klaus von Klitzing"]
+      },
+      {
+        "antwort": "Ketterle",
+        "aliase": ["Wolfgang Ketterle"]
+      },
+      {
+        "antwort": "Kossel",
+        "aliase": ["Albrecht Kossel", "Walther Kossel"]
+      },
+      {
+        "antwort": "Kuhn",
+        "aliase": ["Richard Kuhn"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000210",
+    "spiel": "exot",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Artikel zu den einzelnen Regisseuren",
+    "thema": "Regisseur oder Regisseurin (Nachname)",
+    "buchstabe": "W",
+    "antworten": [
+      {
+        "antwort": "Wilder",
+        "aliase": ["Billy Wilder"]
+      },
+      {
+        "antwort": "Wenders",
+        "aliase": ["Wim Wenders"]
+      },
+      {
+        "antwort": "Welles",
+        "aliase": ["Orson Welles"]
+      },
+      {
+        "antwort": "Wyler",
+        "aliase": ["William Wyler"]
+      },
+      {
+        "antwort": "Wise",
+        "aliase": ["Robert Wise"]
+      },
+      {
+        "antwort": "Weir",
+        "aliase": ["Peter Weir"]
+      },
+      {
+        "antwort": "Wong Kar-wai",
+        "aliase": ["Wong"]
+      },
+      {
+        "antwort": "Waititi",
+        "aliase": ["Taika Waititi"]
+      },
+      {
+        "antwort": "Wiene",
+        "aliase": ["Robert Wiene"]
+      },
+      {
+        "antwort": "Walsh",
+        "aliase": ["Raoul Walsh"]
+      },
+      {
+        "antwort": "Wellman",
+        "aliase": ["William A. Wellman"]
+      },
+      {
+        "antwort": "Wachowski",
+        "aliase": ["Lana Wachowski", "Lilly Wachowski", "Wachowskis"]
+      },
+      {
+        "antwort": "Wortmann",
+        "aliase": ["Sönke Wortmann"]
+      },
+      {
+        "antwort": "Wright",
+        "aliase": ["Edgar Wright", "Joe Wright"]
+      },
+      {
+        "antwort": "Wajda",
+        "aliase": ["Andrzej Wajda"]
+      },
+      {
+        "antwort": "Wan",
+        "aliase": ["James Wan"]
+      },
+      {
+        "antwort": "Wicki",
+        "aliase": ["Bernhard Wicki"]
+      },
+      {
+        "antwort": "Waters",
+        "aliase": ["John Waters"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000211",
+    "spiel": "exot",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste von Schlachten",
+    "thema": "Schlacht (Ort)",
+    "buchstabe": "S",
+    "antworten": [
+      {
+        "antwort": "Stalingrad",
+        "aliase": []
+      },
+      {
+        "antwort": "Salamis",
+        "aliase": []
+      },
+      {
+        "antwort": "Sedan",
+        "aliase": []
+      },
+      {
+        "antwort": "Solferino",
+        "aliase": []
+      },
+      {
+        "antwort": "Somme",
+        "aliase": ["Schlacht an der Somme"]
+      },
+      {
+        "antwort": "Saratoga",
+        "aliase": []
+      },
+      {
+        "antwort": "Skagerrak",
+        "aliase": ["Skagerrakschlacht"]
+      },
+      {
+        "antwort": "Sempach",
+        "aliase": []
+      },
+      {
+        "antwort": "Stamford Bridge",
+        "aliase": []
+      },
+      {
+        "antwort": "Sekigahara",
+        "aliase": []
+      },
+      {
+        "antwort": "Smolensk",
+        "aliase": []
+      },
+      {
+        "antwort": "Shiloh",
+        "aliase": []
+      },
+      {
+        "antwort": "Saipan",
+        "aliase": []
+      },
+      {
+        "antwort": "Seelower Höhen",
+        "aliase": ["Seelow"]
+      },
+      {
+        "antwort": "Sluis",
+        "aliase": ["Sluys"]
+      },
+      {
+        "antwort": "Sadowa",
+        "aliase": ["Schlacht bei Königgrätz"]
+      },
+      {
+        "antwort": "Salamanca",
+        "aliase": []
+      },
+      {
+        "antwort": "Sarikamisch",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000212",
+    "spiel": "exot",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste der Nudelsorten",
+    "thema": "Nudelsorte",
+    "buchstabe": "C",
+    "antworten": [
+      {
+        "antwort": "Cannelloni",
+        "aliase": []
+      },
+      {
+        "antwort": "Capellini",
+        "aliase": []
+      },
+      {
+        "antwort": "Conchiglie",
+        "aliase": []
+      },
+      {
+        "antwort": "Cavatappi",
+        "aliase": []
+      },
+      {
+        "antwort": "Campanelle",
+        "aliase": []
+      },
+      {
+        "antwort": "Casarecce",
+        "aliase": ["Caserecce"]
+      },
+      {
+        "antwort": "Cappelletti",
+        "aliase": []
+      },
+      {
+        "antwort": "Cavatelli",
+        "aliase": []
+      },
+      {
+        "antwort": "Corzetti",
+        "aliase": []
+      },
+      {
+        "antwort": "Culurgiones",
+        "aliase": []
+      },
+      {
+        "antwort": "Calamarata",
+        "aliase": []
+      },
+      {
+        "antwort": "Cappellacci",
+        "aliase": []
+      },
+      {
+        "antwort": "Creste di gallo",
+        "aliase": []
+      },
+      {
+        "antwort": "Chifferi",
+        "aliase": []
+      },
+      {
+        "antwort": "Ciriole",
+        "aliase": []
+      },
+      {
+        "antwort": "Conchigliette",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000213",
+    "spiel": "exot",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste der Formel-1-Fahrer",
+    "thema": "Formel-1-Fahrer (Nachname)",
+    "buchstabe": "B",
+    "antworten": [
+      {
+        "antwort": "Button",
+        "aliase": ["Jenson Button"]
+      },
+      {
+        "antwort": "Barrichello",
+        "aliase": ["Rubens Barrichello"]
+      },
+      {
+        "antwort": "Bottas",
+        "aliase": ["Valtteri Bottas"]
+      },
+      {
+        "antwort": "Berger",
+        "aliase": ["Gerhard Berger"]
+      },
+      {
+        "antwort": "Brabham",
+        "aliase": ["Jack Brabham"]
+      },
+      {
+        "antwort": "Brundle",
+        "aliase": ["Martin Brundle"]
+      },
+      {
+        "antwort": "Boutsen",
+        "aliase": ["Thierry Boutsen"]
+      },
+      {
+        "antwort": "Bandini",
+        "aliase": ["Lorenzo Bandini"]
+      },
+      {
+        "antwort": "Beltoise",
+        "aliase": ["Jean-Pierre Beltoise"]
+      },
+      {
+        "antwort": "Brooks",
+        "aliase": ["Tony Brooks"]
+      },
+      {
+        "antwort": "Bonnier",
+        "aliase": ["Jo Bonnier"]
+      },
+      {
+        "antwort": "Bellof",
+        "aliase": ["Stefan Bellof"]
+      },
+      {
+        "antwort": "Bianchi",
+        "aliase": ["Jules Bianchi"]
+      },
+      {
+        "antwort": "Bourdais",
+        "aliase": ["Sébastien Bourdais"]
+      },
+      {
+        "antwort": "Buemi",
+        "aliase": ["Sébastien Buemi"]
+      },
+      {
+        "antwort": "Blundell",
+        "aliase": ["Mark Blundell"]
+      },
+      {
+        "antwort": "Bearman",
+        "aliase": ["Oliver Bearman"]
+      },
+      {
+        "antwort": "Bortoleto",
+        "aliase": ["Gabriel Bortoleto"]
+      },
+      {
+        "antwort": "Brambilla",
+        "aliase": ["Vittorio Brambilla"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000214",
+    "spiel": "exot",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste von Malern",
+    "thema": "Maler oder Malerin (Nachname)",
+    "buchstabe": "L",
+    "antworten": [
+      {
+        "antwort": "Liebermann",
+        "aliase": ["Max Liebermann"]
+      },
+      {
+        "antwort": "Lenbach",
+        "aliase": ["Franz von Lenbach"]
+      },
+      {
+        "antwort": "Léger",
+        "aliase": ["Leger", "Fernand Léger"]
+      },
+      {
+        "antwort": "Lichtenstein",
+        "aliase": ["Roy Lichtenstein"]
+      },
+      {
+        "antwort": "Lippi",
+        "aliase": ["Filippo Lippi", "Filippino Lippi"]
+      },
+      {
+        "antwort": "Lorrain",
+        "aliase": ["Claude Lorrain"]
+      },
+      {
+        "antwort": "Lotto",
+        "aliase": ["Lorenzo Lotto"]
+      },
+      {
+        "antwort": "Lochner",
+        "aliase": ["Stefan Lochner"]
+      },
+      {
+        "antwort": "Lempicka",
+        "aliase": ["Tamara de Lempicka"]
+      },
+      {
+        "antwort": "Leibl",
+        "aliase": ["Wilhelm Leibl"]
+      },
+      {
+        "antwort": "Leighton",
+        "aliase": ["Frederic Leighton"]
+      },
+      {
+        "antwort": "Lüpertz",
+        "aliase": ["Lupertz", "Markus Lüpertz"]
+      },
+      {
+        "antwort": "Lowry",
+        "aliase": ["L. S. Lowry"]
+      },
+      {
+        "antwort": "Lorenzetti",
+        "aliase": ["Ambrogio Lorenzetti", "Pietro Lorenzetti"]
+      },
+      {
+        "antwort": "Luini",
+        "aliase": ["Bernardino Luini"]
+      },
+      {
+        "antwort": "Lancret",
+        "aliase": ["Nicolas Lancret"]
+      },
+      {
+        "antwort": "Laurencin",
+        "aliase": ["Marie Laurencin"]
+      },
+      {
+        "antwort": "Leyster",
+        "aliase": ["Judith Leyster"]
+      },
+      {
+        "antwort": "Lissitzky",
+        "aliase": ["El Lissitzky"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000215",
+    "spiel": "exot",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste der Städte in Frankreich",
+    "thema": "Stadt in Frankreich",
+    "buchstabe": "C",
+    "antworten": [
+      {
+        "antwort": "Cannes",
+        "aliase": []
+      },
+      {
+        "antwort": "Calais",
+        "aliase": []
+      },
+      {
+        "antwort": "Chartres",
+        "aliase": []
+      },
+      {
+        "antwort": "Clermont-Ferrand",
+        "aliase": ["Clermont"]
+      },
+      {
+        "antwort": "Caen",
+        "aliase": []
+      },
+      {
+        "antwort": "Colmar",
+        "aliase": []
+      },
+      {
+        "antwort": "Carcassonne",
+        "aliase": []
+      },
+      {
+        "antwort": "Cherbourg",
+        "aliase": []
+      },
+      {
+        "antwort": "Chamonix",
+        "aliase": []
+      },
+      {
+        "antwort": "Cognac",
+        "aliase": []
+      },
+      {
+        "antwort": "Chambéry",
+        "aliase": ["Chambery"]
+      },
+      {
+        "antwort": "Cahors",
+        "aliase": []
+      },
+      {
+        "antwort": "Châlons-en-Champagne",
+        "aliase": ["Chalons"]
+      },
+      {
+        "antwort": "Compiègne",
+        "aliase": ["Compiegne"]
+      },
+      {
+        "antwort": "Créteil",
+        "aliase": ["Creteil"]
+      },
+      {
+        "antwort": "Cholet",
+        "aliase": []
+      },
+      {
+        "antwort": "Chantilly",
+        "aliase": []
+      },
+      {
+        "antwort": "Cassis",
+        "aliase": []
+      },
+      {
+        "antwort": "Charleville-Mézières",
+        "aliase": ["Charleville"]
+      },
+      {
+        "antwort": "Cambrai",
+        "aliase": []
+      },
+      {
+        "antwort": "Carnac",
+        "aliase": []
+      },
+      {
+        "antwort": "Carpentras",
+        "aliase": []
+      },
+      {
+        "antwort": "Castres",
+        "aliase": []
+      },
+      {
+        "antwort": "Chinon",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000216",
+    "spiel": "exot",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste der Währungen",
+    "thema": "Währung (auch ehemalige)",
+    "buchstabe": "R",
+    "antworten": [
+      {
+        "antwort": "Rubel",
+        "aliase": []
+      },
+      {
+        "antwort": "Rupie",
+        "aliase": []
+      },
+      {
+        "antwort": "Rand",
+        "aliase": []
+      },
+      {
+        "antwort": "Real",
+        "aliase": []
+      },
+      {
+        "antwort": "Renminbi",
+        "aliase": []
+      },
+      {
+        "antwort": "Riyal",
+        "aliase": []
+      },
+      {
+        "antwort": "Rial",
+        "aliase": []
+      },
+      {
+        "antwort": "Ringgit",
+        "aliase": []
+      },
+      {
+        "antwort": "Reichsmark",
+        "aliase": []
+      },
+      {
+        "antwort": "Rentenmark",
+        "aliase": []
+      },
+      {
+        "antwort": "Rupiah",
+        "aliase": []
+      },
+      {
+        "antwort": "Riel",
+        "aliase": []
+      },
+      {
+        "antwort": "Rufiyaa",
+        "aliase": []
+      },
+      {
+        "antwort": "Reichstaler",
+        "aliase": []
+      },
+      {
+        "antwort": "Rheinischer Gulden",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000217",
+    "spiel": "exot",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste von Opern",
+    "thema": "Oper (Titel)",
+    "buchstabe": "A",
+    "antworten": [
+      {
+        "antwort": "Aida",
+        "aliase": []
+      },
+      {
+        "antwort": "Arabella",
+        "aliase": []
+      },
+      {
+        "antwort": "Ariadne auf Naxos",
+        "aliase": ["Ariadne"]
+      },
+      {
+        "antwort": "Alcina",
+        "aliase": []
+      },
+      {
+        "antwort": "Andrea Chénier",
+        "aliase": ["Andrea Chenier"]
+      },
+      {
+        "antwort": "Agrippina",
+        "aliase": []
+      },
+      {
+        "antwort": "Attila",
+        "aliase": []
+      },
+      {
+        "antwort": "Armida",
+        "aliase": []
+      },
+      {
+        "antwort": "Anna Bolena",
+        "aliase": []
+      },
+      {
+        "antwort": "Akhnaten",
+        "aliase": []
+      },
+      {
+        "antwort": "Alceste",
+        "aliase": []
+      },
+      {
+        "antwort": "Abu Hassan",
+        "aliase": []
+      },
+      {
+        "antwort": "Ägyptische Helena",
+        "aliase": ["Agyptische Helena"]
+      },
+      {
+        "antwort": "Adriana Lecouvreur",
+        "aliase": []
+      },
+      {
+        "antwort": "Alzira",
+        "aliase": []
+      },
+      {
+        "antwort": "Ariodante",
+        "aliase": []
+      },
+      {
+        "antwort": "Antigonae",
+        "aliase": []
+      },
+      {
+        "antwort": "Ascanio in Alba",
+        "aliase": []
+      },
+      {
+        "antwort": "Admeto",
+        "aliase": []
+      },
+      {
+        "antwort": "Afrikanerin",
+        "aliase": ["Africaine"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000218",
+    "spiel": "exot",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste bedeutender Mathematiker",
+    "thema": "Mathematiker oder -in (Nachname)",
+    "buchstabe": "L",
+    "antworten": [
+      {
+        "antwort": "Leibniz",
+        "aliase": ["Gottfried Wilhelm Leibniz"]
+      },
+      {
+        "antwort": "Laplace",
+        "aliase": ["Pierre-Simon Laplace"]
+      },
+      {
+        "antwort": "Lagrange",
+        "aliase": ["Joseph-Louis Lagrange"]
+      },
+      {
+        "antwort": "Legendre",
+        "aliase": ["Adrien-Marie Legendre"]
+      },
+      {
+        "antwort": "Lebesgue",
+        "aliase": ["Henri Lebesgue"]
+      },
+      {
+        "antwort": "Lie",
+        "aliase": ["Sophus Lie"]
+      },
+      {
+        "antwort": "Lobatschewski",
+        "aliase": ["Nikolai Lobatschewski"]
+      },
+      {
+        "antwort": "Liouville",
+        "aliase": ["Joseph Liouville"]
+      },
+      {
+        "antwort": "Lambert",
+        "aliase": ["Johann Heinrich Lambert"]
+      },
+      {
+        "antwort": "Landau",
+        "aliase": ["Edmund Landau"]
+      },
+      {
+        "antwort": "L'Hôpital",
+        "aliase": ["L'Hospital"]
+      },
+      {
+        "antwort": "Lovelace",
+        "aliase": ["Ada Lovelace"]
+      },
+      {
+        "antwort": "Laurent",
+        "aliase": ["Pierre Alphonse Laurent"]
+      },
+      {
+        "antwort": "Lefschetz",
+        "aliase": ["Solomon Lefschetz"]
+      },
+      {
+        "antwort": "Lindemann",
+        "aliase": ["Ferdinand von Lindemann"]
+      },
+      {
+        "antwort": "Lipschitz",
+        "aliase": ["Rudolf Lipschitz"]
+      },
+      {
+        "antwort": "Littlewood",
+        "aliase": ["John Edensor Littlewood"]
+      },
+      {
+        "antwort": "Lorenz",
+        "aliase": ["Edward Lorenz"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000219",
+    "spiel": "exot",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Statistisches Bundesamt: Gemeindeverzeichnis (Städte)",
+    "thema": "Stadt in Deutschland",
+    "buchstabe": "Z",
+    "antworten": [
+      {
+        "antwort": "Zwickau",
+        "aliase": []
+      },
+      {
+        "antwort": "Zittau",
+        "aliase": []
+      },
+      {
+        "antwort": "Zeitz",
+        "aliase": []
+      },
+      {
+        "antwort": "Zweibrücken",
+        "aliase": ["Zweibrucken"]
+      },
+      {
+        "antwort": "Zerbst",
+        "aliase": ["Zerbst/Anhalt"]
+      },
+      {
+        "antwort": "Zossen",
+        "aliase": []
+      },
+      {
+        "antwort": "Zirndorf",
+        "aliase": []
+      },
+      {
+        "antwort": "Zülpich",
+        "aliase": ["Zulpich"]
+      },
+      {
+        "antwort": "Zehdenick",
+        "aliase": []
+      },
+      {
+        "antwort": "Zeven",
+        "aliase": []
+      },
+      {
+        "antwort": "Zeulenroda-Triebes",
+        "aliase": ["Zeulenroda"]
+      },
+      {
+        "antwort": "Zierenberg",
+        "aliase": []
+      },
+      {
+        "antwort": "Zarrentin am Schaalsee",
+        "aliase": ["Zarrentin"]
+      },
+      {
+        "antwort": "Zörbig",
+        "aliase": ["Zorbig"]
+      },
+      {
+        "antwort": "Zahna-Elster",
+        "aliase": []
+      },
+      {
+        "antwort": "Zella-Mehlis",
+        "aliase": []
+      },
+      {
+        "antwort": "Zwiesel",
+        "aliase": []
+      },
+      {
+        "antwort": "Zwenkau",
+        "aliase": []
+      },
+      {
+        "antwort": "Zeil am Main",
+        "aliase": ["Zeil"]
+      },
+      {
+        "antwort": "Zell (Mosel)",
+        "aliase": ["Zell"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000220",
+    "spiel": "exot",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste der Gestalten der griechischen Mythologie",
+    "thema": "Figur aus der griechischen Sage",
+    "buchstabe": "E",
+    "antworten": [
+      {
+        "antwort": "Eurydike",
+        "aliase": ["Eurydice"]
+      },
+      {
+        "antwort": "Echo",
+        "aliase": []
+      },
+      {
+        "antwort": "Elektra",
+        "aliase": []
+      },
+      {
+        "antwort": "Europa",
+        "aliase": []
+      },
+      {
+        "antwort": "Eros",
+        "aliase": []
+      },
+      {
+        "antwort": "Eos",
+        "aliase": []
+      },
+      {
+        "antwort": "Endymion",
+        "aliase": []
+      },
+      {
+        "antwort": "Eteokles",
+        "aliase": []
+      },
+      {
+        "antwort": "Epimetheus",
+        "aliase": []
+      },
+      {
+        "antwort": "Erinnyen",
+        "aliase": ["Erinyen", "Erinnye"]
+      },
+      {
+        "antwort": "Eurystheus",
+        "aliase": []
+      },
+      {
+        "antwort": "Eumaios",
+        "aliase": []
+      },
+      {
+        "antwort": "Eris",
+        "aliase": []
+      },
+      {
+        "antwort": "Erato",
+        "aliase": []
+      },
+      {
+        "antwort": "Enyo",
+        "aliase": []
+      },
+      {
+        "antwort": "Euterpe",
+        "aliase": []
+      },
+      {
+        "antwort": "Erechtheus",
+        "aliase": []
+      },
+      {
+        "antwort": "Erichthonios",
+        "aliase": []
+      },
+      {
+        "antwort": "Elpenor",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000221",
+    "spiel": "exot",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste der Sprachen der Welt",
+    "thema": "Sprache",
+    "buchstabe": "T",
+    "antworten": [
+      {
+        "antwort": "Türkisch",
+        "aliase": ["Turkisch"]
+      },
+      {
+        "antwort": "Tschechisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Tamil",
+        "aliase": []
+      },
+      {
+        "antwort": "Thai",
+        "aliase": ["Thailändisch"]
+      },
+      {
+        "antwort": "Tagalog",
+        "aliase": []
+      },
+      {
+        "antwort": "Tibetisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Tatarisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Tigrinya",
+        "aliase": ["Tigrinisch"]
+      },
+      {
+        "antwort": "Telugu",
+        "aliase": []
+      },
+      {
+        "antwort": "Tadschikisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Turkmenisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Tok Pisin",
+        "aliase": []
+      },
+      {
+        "antwort": "Tongaisch",
+        "aliase": ["Tongan"]
+      },
+      {
+        "antwort": "Tahitianisch",
+        "aliase": ["Tahitisch"]
+      },
+      {
+        "antwort": "Tswana",
+        "aliase": []
+      },
+      {
+        "antwort": "Tupi",
+        "aliase": []
+      },
+      {
+        "antwort": "Twi",
+        "aliase": []
+      },
+      {
+        "antwort": "Tocharisch",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000222",
+    "spiel": "exot",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste der Speisepilze und Liste der Giftpilze",
+    "thema": "Pilz",
+    "buchstabe": "S",
+    "antworten": [
+      {
+        "antwort": "Steinpilz",
+        "aliase": []
+      },
+      {
+        "antwort": "Shiitake",
+        "aliase": []
+      },
+      {
+        "antwort": "Schopftintling",
+        "aliase": []
+      },
+      {
+        "antwort": "Semmelstoppelpilz",
+        "aliase": []
+      },
+      {
+        "antwort": "Satansröhrling",
+        "aliase": ["Satanspilz"]
+      },
+      {
+        "antwort": "Schwefelporling",
+        "aliase": []
+      },
+      {
+        "antwort": "Stockschwamm",
+        "aliase": []
+      },
+      {
+        "antwort": "Safranschirmling",
+        "aliase": []
+      },
+      {
+        "antwort": "Sandröhrling",
+        "aliase": []
+      },
+      {
+        "antwort": "Schweinsohr",
+        "aliase": []
+      },
+      {
+        "antwort": "Spitzmorchel",
+        "aliase": []
+      },
+      {
+        "antwort": "Speitäubling",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwefelkopf",
+        "aliase": []
+      },
+      {
+        "antwort": "Samtfußrübling",
+        "aliase": ["Samtfussrubling"]
+      },
+      {
+        "antwort": "Sommertrüffel",
+        "aliase": ["Sommertruffel"]
+      },
+      {
+        "antwort": "Schafporling",
+        "aliase": []
+      },
+      {
+        "antwort": "Stinkmorchel",
+        "aliase": []
+      },
+      {
+        "antwort": "Schmetterlingstramete",
+        "aliase": []
+      },
+      {
+        "antwort": "Schleierling",
+        "aliase": []
+      },
+      {
+        "antwort": "Seitling",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000223",
+    "spiel": "exot",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste von Musicals",
+    "thema": "Musical",
+    "buchstabe": "C",
+    "antworten": [
+      {
+        "antwort": "Cats",
+        "aliase": []
+      },
+      {
+        "antwort": "Chicago",
+        "aliase": []
+      },
+      {
+        "antwort": "Cabaret",
+        "aliase": []
+      },
+      {
+        "antwort": "Chess",
+        "aliase": []
+      },
+      {
+        "antwort": "Company",
+        "aliase": []
+      },
+      {
+        "antwort": "Carousel",
+        "aliase": []
+      },
+      {
+        "antwort": "Camelot",
+        "aliase": []
+      },
+      {
+        "antwort": "Candide",
+        "aliase": []
+      },
+      {
+        "antwort": "Come From Away",
+        "aliase": []
+      },
+      {
+        "antwort": "Cinderella",
+        "aliase": []
+      },
+      {
+        "antwort": "Charlie und die Schokoladenfabrik",
+        "aliase": ["Charlie and the Chocolate Factory"]
+      },
+      {
+        "antwort": "Catch Me If You Can",
+        "aliase": []
+      },
+      {
+        "antwort": "City of Angels",
+        "aliase": []
+      },
+      {
+        "antwort": "Can-Can",
+        "aliase": []
+      },
+      {
+        "antwort": "Chorus Line",
+        "aliase": ["A Chorus Line"]
+      },
+      {
+        "antwort": "Crazy for You",
+        "aliase": []
+      },
+      {
+        "antwort": "Chitty Chitty Bang Bang",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000224",
+    "spiel": "exot",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste von Entdeckern",
+    "thema": "Entdecker oder Seefahrer (Nachname)",
+    "buchstabe": "C",
+    "antworten": [
+      {
+        "antwort": "Columbus",
+        "aliase": ["Christoph Columbus", "Christoph Kolumbus", "Colón", "Cristóbal Colón"]
+      },
+      {
+        "antwort": "Cook",
+        "aliase": ["James Cook"]
+      },
+      {
+        "antwort": "Cabot",
+        "aliase": ["John Cabot", "Caboto", "Giovanni Caboto"]
+      },
+      {
+        "antwort": "Cabral",
+        "aliase": ["Pedro Álvares Cabral"]
+      },
+      {
+        "antwort": "Cartier",
+        "aliase": ["Jacques Cartier"]
+      },
+      {
+        "antwort": "Cortés",
+        "aliase": ["Cortes", "Hernán Cortés"]
+      },
+      {
+        "antwort": "Cão",
+        "aliase": ["Cao", "Diogo Cão"]
+      },
+      {
+        "antwort": "Champlain",
+        "aliase": ["Samuel de Champlain"]
+      },
+      {
+        "antwort": "Clark",
+        "aliase": ["William Clark"]
+      },
+      {
+        "antwort": "Coronado",
+        "aliase": ["Francisco Vásquez de Coronado"]
+      },
+      {
+        "antwort": "Cabeza de Vaca",
+        "aliase": []
+      },
+      {
+        "antwort": "Cabrillo",
+        "aliase": ["Juan Rodríguez Cabrillo"]
+      },
+      {
+        "antwort": "Cavendish",
+        "aliase": ["Thomas Cavendish"]
+      },
+      {
+        "antwort": "Clapperton",
+        "aliase": ["Hugh Clapperton"]
+      },
+      {
+        "antwort": "Cousteau",
+        "aliase": ["Jacques-Yves Cousteau"]
+      },
+      {
+        "antwort": "Chancellor",
+        "aliase": ["Richard Chancellor"]
+      },
+      {
+        "antwort": "Cheng Ho",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000225",
+    "spiel": "exot",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste von Bildhauern",
+    "thema": "Bildhauer oder Bildhauerin (Nachname)",
+    "buchstabe": "B",
+    "antworten": [
+      {
+        "antwort": "Bernini",
+        "aliase": ["Gian Lorenzo Bernini"]
+      },
+      {
+        "antwort": "Barlach",
+        "aliase": ["Ernst Barlach"]
+      },
+      {
+        "antwort": "Brâncuși",
+        "aliase": ["Brancusi", "Constantin Brâncuși"]
+      },
+      {
+        "antwort": "Bourgeois",
+        "aliase": ["Louise Bourgeois"]
+      },
+      {
+        "antwort": "Botero",
+        "aliase": ["Fernando Botero"]
+      },
+      {
+        "antwort": "Boccioni",
+        "aliase": ["Umberto Boccioni"]
+      },
+      {
+        "antwort": "Bourdelle",
+        "aliase": ["Antoine Bourdelle"]
+      },
+      {
+        "antwort": "Begas",
+        "aliase": ["Reinhold Begas"]
+      },
+      {
+        "antwort": "Bartholdi",
+        "aliase": ["Frédéric-Auguste Bartholdi"]
+      },
+      {
+        "antwort": "Borglum",
+        "aliase": ["Gutzon Borglum"]
+      },
+      {
+        "antwort": "Balkenhol",
+        "aliase": ["Stephan Balkenhol"]
+      },
+      {
+        "antwort": "Beuys",
+        "aliase": ["Joseph Beuys"]
+      },
+      {
+        "antwort": "Bandinelli",
+        "aliase": ["Baccio Bandinelli"]
+      },
+      {
+        "antwort": "Barye",
+        "aliase": ["Antoine-Louis Barye"]
+      },
+      {
+        "antwort": "Bertoia",
+        "aliase": ["Harry Bertoia"]
+      },
+      {
+        "antwort": "Baselitz",
+        "aliase": ["Georg Baselitz"]
+      },
+      {
+        "antwort": "Bill",
+        "aliase": ["Max Bill"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000226",
+    "spiel": "exot",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Artikel zu den einzelnen Tennisspielern",
+    "thema": "Tennisspieler oder -spielerin (Nachname)",
+    "buchstabe": "K",
+    "antworten": [
+      {
+        "antwort": "Kerber",
+        "aliase": ["Angelique Kerber"]
+      },
+      {
+        "antwort": "Kuerten",
+        "aliase": ["Gustavo Kuerten"]
+      },
+      {
+        "antwort": "Kafelnikow",
+        "aliase": ["Jewgeni Kafelnikow", "Kafelnikov"]
+      },
+      {
+        "antwort": "Krajicek",
+        "aliase": ["Richard Krajicek"]
+      },
+      {
+        "antwort": "Kournikowa",
+        "aliase": ["Anna Kournikowa", "Kournikova"]
+      },
+      {
+        "antwort": "Kvitová",
+        "aliase": ["Kvitova", "Petra Kvitová"]
+      },
+      {
+        "antwort": "Kyrgios",
+        "aliase": ["Nick Kyrgios"]
+      },
+      {
+        "antwort": "Kohlschreiber",
+        "aliase": ["Philipp Kohlschreiber"]
+      },
+      {
+        "antwort": "Kusnezowa",
+        "aliase": ["Swetlana Kusnezowa", "Kuznetsova"]
+      },
+      {
+        "antwort": "King",
+        "aliase": ["Billie Jean King"]
+      },
+      {
+        "antwort": "Korda",
+        "aliase": ["Petr Korda", "Sebastian Korda"]
+      },
+      {
+        "antwort": "Kiefer",
+        "aliase": ["Nicolas Kiefer"]
+      },
+      {
+        "antwort": "Karlović",
+        "aliase": ["Karlovic", "Ivo Karlović"]
+      },
+      {
+        "antwort": "Keys",
+        "aliase": ["Madison Keys"]
+      },
+      {
+        "antwort": "Kasatkina",
+        "aliase": ["Darja Kasatkina"]
+      },
+      {
+        "antwort": "Kontaveit",
+        "aliase": ["Anett Kontaveit"]
+      },
+      {
+        "antwort": "Krickstein",
+        "aliase": ["Aaron Krickstein"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000227",
+    "spiel": "exot",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste der Wissenschaften",
+    "thema": "Wissenschaft (endet auf -logie)",
+    "buchstabe": "M",
+    "antworten": [
+      {
+        "antwort": "Meteorologie",
+        "aliase": []
+      },
+      {
+        "antwort": "Mineralogie",
+        "aliase": []
+      },
+      {
+        "antwort": "Mikrobiologie",
+        "aliase": []
+      },
+      {
+        "antwort": "Musikologie",
+        "aliase": []
+      },
+      {
+        "antwort": "Mykologie",
+        "aliase": []
+      },
+      {
+        "antwort": "Morphologie",
+        "aliase": []
+      },
+      {
+        "antwort": "Mythologie",
+        "aliase": []
+      },
+      {
+        "antwort": "Methodologie",
+        "aliase": []
+      },
+      {
+        "antwort": "Malakologie",
+        "aliase": []
+      },
+      {
+        "antwort": "Myrmekologie",
+        "aliase": []
+      },
+      {
+        "antwort": "Mammalogie",
+        "aliase": []
+      },
+      {
+        "antwort": "Metrologie",
+        "aliase": []
+      },
+      {
+        "antwort": "Molekularbiologie",
+        "aliase": []
+      },
+      {
+        "antwort": "Museologie",
+        "aliase": []
+      },
+      {
+        "antwort": "Meeresbiologie",
+        "aliase": ["Marinebiologie"]
+      },
+      {
+        "antwort": "Musikpsychologie",
+        "aliase": []
+      },
+      {
+        "antwort": "Myologie",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000228",
+    "spiel": "exot",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste der Städte in der Schweiz",
+    "thema": "Stadt in der Schweiz",
+    "buchstabe": "S",
+    "antworten": [
+      {
+        "antwort": "St. Gallen",
+        "aliase": ["Sankt Gallen"]
+      },
+      {
+        "antwort": "Schaffhausen",
+        "aliase": []
+      },
+      {
+        "antwort": "Solothurn",
+        "aliase": []
+      },
+      {
+        "antwort": "Sitten",
+        "aliase": ["Sion"]
+      },
+      {
+        "antwort": "Siders",
+        "aliase": ["Sierre"]
+      },
+      {
+        "antwort": "Spiez",
+        "aliase": []
+      },
+      {
+        "antwort": "Stans",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwyz",
+        "aliase": []
+      },
+      {
+        "antwort": "Sarnen",
+        "aliase": []
+      },
+      {
+        "antwort": "Sursee",
+        "aliase": []
+      },
+      {
+        "antwort": "Schlieren",
+        "aliase": []
+      },
+      {
+        "antwort": "Steffisburg",
+        "aliase": []
+      },
+      {
+        "antwort": "Stäfa",
+        "aliase": ["Stafa"]
+      },
+      {
+        "antwort": "Spreitenbach",
+        "aliase": []
+      },
+      {
+        "antwort": "Sempach",
+        "aliase": []
+      },
+      {
+        "antwort": "Sissach",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000229",
+    "spiel": "exot",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste deutschsprachiger Schriftsteller und Liste von Schriftstellern",
+    "thema": "Autor oder Autorin (Nachname)",
+    "buchstabe": "W",
+    "antworten": [
+      {
+        "antwort": "Wolf",
+        "aliase": ["Christa Wolf"]
+      },
+      {
+        "antwort": "Walser",
+        "aliase": ["Martin Walser", "Robert Walser"]
+      },
+      {
+        "antwort": "Wilde",
+        "aliase": ["Oscar Wilde"]
+      },
+      {
+        "antwort": "Woolf",
+        "aliase": ["Virginia Woolf"]
+      },
+      {
+        "antwort": "Wedekind",
+        "aliase": ["Frank Wedekind"]
+      },
+      {
+        "antwort": "Werfel",
+        "aliase": ["Franz Werfel"]
+      },
+      {
+        "antwort": "Wieland",
+        "aliase": ["Christoph Martin Wieland"]
+      },
+      {
+        "antwort": "Weiss",
+        "aliase": ["Peter Weiss"]
+      },
+      {
+        "antwort": "Whitman",
+        "aliase": ["Walt Whitman"]
+      },
+      {
+        "antwort": "Wells",
+        "aliase": ["H. G. Wells"]
+      },
+      {
+        "antwort": "Wallace",
+        "aliase": ["David Foster Wallace", "Edgar Wallace"]
+      },
+      {
+        "antwort": "Waugh",
+        "aliase": ["Evelyn Waugh"]
+      },
+      {
+        "antwort": "Wodehouse",
+        "aliase": ["P. G. Wodehouse"]
+      },
+      {
+        "antwort": "Williams",
+        "aliase": ["Tennessee Williams"]
+      },
+      {
+        "antwort": "Wassermann",
+        "aliase": ["Jakob Wassermann"]
+      },
+      {
+        "antwort": "Wilder",
+        "aliase": ["Thornton Wilder"]
+      },
+      {
+        "antwort": "Wolfe",
+        "aliase": ["Thomas Wolfe", "Tom Wolfe"]
+      },
+      {
+        "antwort": "Wondratschek",
+        "aliase": ["Wolf Wondratschek"]
+      },
+      {
+        "antwort": "Wallraff",
+        "aliase": ["Günter Wallraff"]
+      },
+      {
+        "antwort": "Wohmann",
+        "aliase": ["Gabriele Wohmann"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000230",
+    "spiel": "exot",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "FCI-Rasseliste (Fédération Cynologique Internationale); Wikipedia: Liste der Hunderassen",
+    "thema": "Hunderasse",
+    "buchstabe": "A",
+    "antworten": [
+      {
+        "antwort": "Akita",
+        "aliase": ["Akita Inu"]
+      },
+      {
+        "antwort": "Afghane",
+        "aliase": ["Afghanischer Windhund"]
+      },
+      {
+        "antwort": "Airedale Terrier",
+        "aliase": ["Airedale"]
+      },
+      {
+        "antwort": "Alaskan Malamute",
+        "aliase": []
+      },
+      {
+        "antwort": "Australian Shepherd",
+        "aliase": ["Aussie"]
+      },
+      {
+        "antwort": "Australian Cattle Dog",
+        "aliase": []
+      },
+      {
+        "antwort": "American Staffordshire Terrier",
+        "aliase": ["AmStaff"]
+      },
+      {
+        "antwort": "Appenzeller Sennenhund",
+        "aliase": ["Appenzeller"]
+      },
+      {
+        "antwort": "Azawakh",
+        "aliase": []
+      },
+      {
+        "antwort": "Affenpinscher",
+        "aliase": []
+      },
+      {
+        "antwort": "Anatolischer Hirtenhund",
+        "aliase": []
+      },
+      {
+        "antwort": "American Cocker Spaniel",
+        "aliase": []
+      },
+      {
+        "antwort": "Alpenländische Dachsbracke",
+        "aliase": []
+      },
+      {
+        "antwort": "Ariégeois",
+        "aliase": ["Ariegeois"]
+      },
+      {
+        "antwort": "American Bulldog",
+        "aliase": []
+      },
+      {
+        "antwort": "Australian Terrier",
+        "aliase": []
+      },
+      {
+        "antwort": "American Akita",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000231",
+    "spiel": "exot",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste von Komponisten klassischer Musik",
+    "thema": "Komponist oder Komponistin (Nachname)",
+    "buchstabe": "D",
+    "antworten": [
+      {
+        "antwort": "Debussy",
+        "aliase": ["Claude Debussy"]
+      },
+      {
+        "antwort": "Dvořák",
+        "aliase": ["Dvorak", "Antonín Dvořák", "Antonin Dvorak"]
+      },
+      {
+        "antwort": "Donizetti",
+        "aliase": ["Gaetano Donizetti"]
+      },
+      {
+        "antwort": "Delibes",
+        "aliase": ["Léo Delibes"]
+      },
+      {
+        "antwort": "Dukas",
+        "aliase": ["Paul Dukas"]
+      },
+      {
+        "antwort": "Duparc",
+        "aliase": ["Henri Duparc"]
+      },
+      {
+        "antwort": "Dowland",
+        "aliase": ["John Dowland"]
+      },
+      {
+        "antwort": "Delius",
+        "aliase": ["Frederick Delius"]
+      },
+      {
+        "antwort": "Dittersdorf",
+        "aliase": ["Carl Ditters von Dittersdorf"]
+      },
+      {
+        "antwort": "Dessau",
+        "aliase": ["Paul Dessau"]
+      },
+      {
+        "antwort": "Distler",
+        "aliase": ["Hugo Distler"]
+      },
+      {
+        "antwort": "Dallapiccola",
+        "aliase": ["Luigi Dallapiccola"]
+      },
+      {
+        "antwort": "Dutilleux",
+        "aliase": ["Henri Dutilleux"]
+      },
+      {
+        "antwort": "Diabelli",
+        "aliase": ["Anton Diabelli"]
+      },
+      {
+        "antwort": "Dussek",
+        "aliase": ["Jan Ladislav Dussek"]
+      },
+      {
+        "antwort": "Dufay",
+        "aliase": ["Guillaume Dufay", "Du Fay"]
+      },
+      {
+        "antwort": "Durante",
+        "aliase": ["Francesco Durante"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000232",
+    "spiel": "exot",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste antiker Stätten",
+    "thema": "Antike Stadt oder Stätte",
+    "buchstabe": "P",
+    "antworten": [
+      {
+        "antwort": "Pompeji",
+        "aliase": ["Pompeii"]
+      },
+      {
+        "antwort": "Persepolis",
+        "aliase": []
+      },
+      {
+        "antwort": "Petra",
+        "aliase": []
+      },
+      {
+        "antwort": "Palmyra",
+        "aliase": []
+      },
+      {
+        "antwort": "Pergamon",
+        "aliase": []
+      },
+      {
+        "antwort": "Paestum",
+        "aliase": ["Poseidonia"]
+      },
+      {
+        "antwort": "Priene",
+        "aliase": []
+      },
+      {
+        "antwort": "Phaistos",
+        "aliase": []
+      },
+      {
+        "antwort": "Pylos",
+        "aliase": []
+      },
+      {
+        "antwort": "Philippi",
+        "aliase": []
+      },
+      {
+        "antwort": "Pasargadae",
+        "aliase": []
+      },
+      {
+        "antwort": "Pella",
+        "aliase": []
+      },
+      {
+        "antwort": "Paphos",
+        "aliase": []
+      },
+      {
+        "antwort": "Perge",
+        "aliase": []
+      },
+      {
+        "antwort": "Ptolemais",
+        "aliase": []
+      },
+      {
+        "antwort": "Pantikapaion",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000233",
+    "spiel": "exot",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Internationale Astronomische Union (IAU): Liste der 88 Sternbilder; Wikipedia: Liste der Monde und Liste der hellsten Sterne",
+    "thema": "Sternbild oder Himmelskörper",
+    "buchstabe": "C",
+    "antworten": [
+      {
+        "antwort": "Cassiopeia",
+        "aliase": []
+      },
+      {
+        "antwort": "Ceres",
+        "aliase": []
+      },
+      {
+        "antwort": "Callisto",
+        "aliase": []
+      },
+      {
+        "antwort": "Charon",
+        "aliase": []
+      },
+      {
+        "antwort": "Canopus",
+        "aliase": []
+      },
+      {
+        "antwort": "Capella",
+        "aliase": []
+      },
+      {
+        "antwort": "Castor",
+        "aliase": []
+      },
+      {
+        "antwort": "Cepheus",
+        "aliase": []
+      },
+      {
+        "antwort": "Cetus",
+        "aliase": []
+      },
+      {
+        "antwort": "Chamaeleon",
+        "aliase": []
+      },
+      {
+        "antwort": "Columba",
+        "aliase": []
+      },
+      {
+        "antwort": "Corvus",
+        "aliase": []
+      },
+      {
+        "antwort": "Crater",
+        "aliase": []
+      },
+      {
+        "antwort": "Crux",
+        "aliase": []
+      },
+      {
+        "antwort": "Cygnus",
+        "aliase": []
+      },
+      {
+        "antwort": "Carina",
+        "aliase": []
+      },
+      {
+        "antwort": "Centaurus",
+        "aliase": []
+      },
+      {
+        "antwort": "Caelum",
+        "aliase": []
+      },
+      {
+        "antwort": "Circinus",
+        "aliase": []
+      },
+      {
+        "antwort": "Canis Major",
+        "aliase": []
+      },
+      {
+        "antwort": "Canis Minor",
+        "aliase": []
+      },
+      {
+        "antwort": "Cancer",
+        "aliase": []
+      },
+      {
+        "antwort": "Capricornus",
+        "aliase": []
+      },
+      {
+        "antwort": "Camelopardalis",
+        "aliase": []
+      },
+      {
+        "antwort": "Coma Berenices",
+        "aliase": []
+      },
+      {
+        "antwort": "Corona Borealis",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000234",
+    "spiel": "exot",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Artikel zu den einzelnen Regisseuren",
+    "thema": "Regisseur oder Regisseurin (Nachname)",
+    "buchstabe": "K",
+    "antworten": [
+      {
+        "antwort": "Kubrick",
+        "aliase": ["Stanley Kubrick"]
+      },
+      {
+        "antwort": "Kurosawa",
+        "aliase": ["Akira Kurosawa"]
+      },
+      {
+        "antwort": "Kieślowski",
+        "aliase": ["Kieslowski", "Krzysztof Kieślowski"]
+      },
+      {
+        "antwort": "Kaurismäki",
+        "aliase": ["Kaurismaki", "Aki Kaurismäki"]
+      },
+      {
+        "antwort": "Kazan",
+        "aliase": ["Elia Kazan"]
+      },
+      {
+        "antwort": "Kaufman",
+        "aliase": ["Charlie Kaufman", "Philip Kaufman"]
+      },
+      {
+        "antwort": "Keaton",
+        "aliase": ["Buster Keaton"]
+      },
+      {
+        "antwort": "Kiarostami",
+        "aliase": ["Abbas Kiarostami"]
+      },
+      {
+        "antwort": "Kusturica",
+        "aliase": ["Emir Kusturica"]
+      },
+      {
+        "antwort": "Käutner",
+        "aliase": ["Kautner", "Helmut Käutner"]
+      },
+      {
+        "antwort": "Kluge",
+        "aliase": ["Alexander Kluge"]
+      },
+      {
+        "antwort": "Kramer",
+        "aliase": ["Stanley Kramer"]
+      },
+      {
+        "antwort": "Kassovitz",
+        "aliase": ["Mathieu Kassovitz"]
+      },
+      {
+        "antwort": "Kitano",
+        "aliase": ["Takeshi Kitano"]
+      },
+      {
+        "antwort": "Kechiche",
+        "aliase": ["Abdellatif Kechiche"]
+      },
+      {
+        "antwort": "Kore-eda",
+        "aliase": ["Koreeda", "Hirokazu Kore-eda"]
+      },
+      {
+        "antwort": "Kasdan",
+        "aliase": ["Lawrence Kasdan"]
+      },
+      {
+        "antwort": "Kershner",
+        "aliase": ["Irvin Kershner"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000235",
+    "spiel": "exot",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Artikel zu den einzelnen Werken (Bücher, Filme, Sagen)",
+    "thema": "Fiktiver oder sagenhafter Ort",
+    "buchstabe": "A",
+    "antworten": [
+      {
+        "antwort": "Atlantis",
+        "aliase": []
+      },
+      {
+        "antwort": "Avalon",
+        "aliase": []
+      },
+      {
+        "antwort": "Askaban",
+        "aliase": ["Azkaban"]
+      },
+      {
+        "antwort": "Asgard",
+        "aliase": []
+      },
+      {
+        "antwort": "Arrakis",
+        "aliase": []
+      },
+      {
+        "antwort": "Alderaan",
+        "aliase": []
+      },
+      {
+        "antwort": "Agrabah",
+        "aliase": []
+      },
+      {
+        "antwort": "Arendelle",
+        "aliase": []
+      },
+      {
+        "antwort": "Arda",
+        "aliase": []
+      },
+      {
+        "antwort": "Aventurien",
+        "aliase": []
+      },
+      {
+        "antwort": "Ankh-Morpork",
+        "aliase": []
+      },
+      {
+        "antwort": "Absurdistan",
+        "aliase": []
+      },
+      {
+        "antwort": "Amity Island",
+        "aliase": ["Amity"]
+      },
+      {
+        "antwort": "Azeroth",
+        "aliase": []
+      },
+      {
+        "antwort": "Arkham",
+        "aliase": []
+      },
+      {
+        "antwort": "Auenland",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000236",
+    "spiel": "exot",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste bekannter Architekten",
+    "thema": "Architekt oder Architektin (Nachname)",
+    "buchstabe": "S",
+    "antworten": [
+      {
+        "antwort": "Schinkel",
+        "aliase": ["Karl Friedrich Schinkel"]
+      },
+      {
+        "antwort": "Semper",
+        "aliase": ["Gottfried Semper"]
+      },
+      {
+        "antwort": "Scharoun",
+        "aliase": ["Hans Scharoun"]
+      },
+      {
+        "antwort": "Sullivan",
+        "aliase": ["Louis Sullivan"]
+      },
+      {
+        "antwort": "Saarinen",
+        "aliase": ["Eero Saarinen", "Eliel Saarinen"]
+      },
+      {
+        "antwort": "Siza",
+        "aliase": ["Álvaro Siza", "Alvaro Siza"]
+      },
+      {
+        "antwort": "Schultes",
+        "aliase": ["Axel Schultes"]
+      },
+      {
+        "antwort": "Sauerbruch",
+        "aliase": ["Matthias Sauerbruch"]
+      },
+      {
+        "antwort": "Stirling",
+        "aliase": ["James Stirling"]
+      },
+      {
+        "antwort": "Scamozzi",
+        "aliase": ["Vincenzo Scamozzi"]
+      },
+      {
+        "antwort": "Sangallo",
+        "aliase": ["Antonio da Sangallo", "Giuliano da Sangallo"]
+      },
+      {
+        "antwort": "Sejima",
+        "aliase": ["Kazuyo Sejima"]
+      },
+      {
+        "antwort": "Sinan",
+        "aliase": ["Mimar Sinan"]
+      },
+      {
+        "antwort": "Soane",
+        "aliase": ["John Soane"]
+      },
+      {
+        "antwort": "Stüler",
+        "aliase": ["Stuler", "Friedrich August Stüler"]
+      },
+      {
+        "antwort": "Schwechten",
+        "aliase": ["Franz Schwechten"]
+      },
+      {
+        "antwort": "Smithson",
+        "aliase": ["Alison Smithson", "Peter Smithson"]
+      },
+      {
+        "antwort": "Steiner",
+        "aliase": ["Rudolf Steiner"]
+      },
+      {
+        "antwort": "Schumacher",
+        "aliase": ["Patrik Schumacher", "Fritz Schumacher"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000237",
+    "spiel": "exot",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste rhetorischer Stilmittel",
+    "thema": "Stilmittel oder rhetorische Figur",
+    "buchstabe": "A",
+    "antworten": [
+      {
+        "antwort": "Alliteration",
+        "aliase": []
+      },
+      {
+        "antwort": "Anapher",
+        "aliase": []
+      },
+      {
+        "antwort": "Antithese",
+        "aliase": []
+      },
+      {
+        "antwort": "Allegorie",
+        "aliase": []
+      },
+      {
+        "antwort": "Akkumulation",
+        "aliase": []
+      },
+      {
+        "antwort": "Apostrophe",
+        "aliase": []
+      },
+      {
+        "antwort": "Anakoluth",
+        "aliase": []
+      },
+      {
+        "antwort": "Assonanz",
+        "aliase": []
+      },
+      {
+        "antwort": "Asyndeton",
+        "aliase": []
+      },
+      {
+        "antwort": "Antiklimax",
+        "aliase": []
+      },
+      {
+        "antwort": "Archaismus",
+        "aliase": []
+      },
+      {
+        "antwort": "Aposiopese",
+        "aliase": []
+      },
+      {
+        "antwort": "Allusion",
+        "aliase": []
+      },
+      {
+        "antwort": "Antonomasie",
+        "aliase": []
+      },
+      {
+        "antwort": "Amplifikation",
+        "aliase": []
+      },
+      {
+        "antwort": "Anadiplose",
+        "aliase": []
+      },
+      {
+        "antwort": "Antiphrasis",
+        "aliase": ["Antiphrase"]
+      },
+      {
+        "antwort": "Apokope",
+        "aliase": []
+      },
+      {
+        "antwort": "Adynaton",
+        "aliase": []
+      },
+      {
+        "antwort": "Anastrophe",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000238",
+    "spiel": "exot",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Statistik Austria: Gemeindeverzeichnis; Wikipedia: Liste der Städte in Österreich",
+    "thema": "Stadt in Österreich",
+    "buchstabe": "B",
+    "antworten": [
+      {
+        "antwort": "Bregenz",
+        "aliase": []
+      },
+      {
+        "antwort": "Bludenz",
+        "aliase": []
+      },
+      {
+        "antwort": "Baden",
+        "aliase": ["Baden bei Wien"]
+      },
+      {
+        "antwort": "Braunau am Inn",
+        "aliase": ["Braunau"]
+      },
+      {
+        "antwort": "Bruck an der Mur",
+        "aliase": ["Bruck/Mur"]
+      },
+      {
+        "antwort": "Bad Ischl",
+        "aliase": []
+      },
+      {
+        "antwort": "Bad Vöslau",
+        "aliase": ["Bad Voslau"]
+      },
+      {
+        "antwort": "Bruck an der Leitha",
+        "aliase": []
+      },
+      {
+        "antwort": "Bischofshofen",
+        "aliase": []
+      },
+      {
+        "antwort": "Bad Aussee",
+        "aliase": []
+      },
+      {
+        "antwort": "Berndorf",
+        "aliase": []
+      },
+      {
+        "antwort": "Bleiburg",
+        "aliase": []
+      },
+      {
+        "antwort": "Bad Hall",
+        "aliase": []
+      },
+      {
+        "antwort": "Bärnbach",
+        "aliase": ["Barnbach"]
+      },
+      {
+        "antwort": "Bad Radkersburg",
+        "aliase": []
+      },
+      {
+        "antwort": "Bad Gastein",
+        "aliase": []
+      },
+      {
+        "antwort": "Bad Leonfelden",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000239",
+    "spiel": "exot",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste der Dinosaurier",
+    "thema": "Dinosaurier oder Urzeittier",
+    "buchstabe": "S",
+    "antworten": [
+      {
+        "antwort": "Stegosaurus",
+        "aliase": []
+      },
+      {
+        "antwort": "Spinosaurus",
+        "aliase": []
+      },
+      {
+        "antwort": "Saurolophus",
+        "aliase": []
+      },
+      {
+        "antwort": "Sauropelta",
+        "aliase": []
+      },
+      {
+        "antwort": "Scelidosaurus",
+        "aliase": []
+      },
+      {
+        "antwort": "Struthiomimus",
+        "aliase": []
+      },
+      {
+        "antwort": "Styracosaurus",
+        "aliase": []
+      },
+      {
+        "antwort": "Suchomimus",
+        "aliase": []
+      },
+      {
+        "antwort": "Sinosauropteryx",
+        "aliase": []
+      },
+      {
+        "antwort": "Shunosaurus",
+        "aliase": []
+      },
+      {
+        "antwort": "Saltasaurus",
+        "aliase": []
+      },
+      {
+        "antwort": "Sauroposeidon",
+        "aliase": []
+      },
+      {
+        "antwort": "Supersaurus",
+        "aliase": []
+      },
+      {
+        "antwort": "Seismosaurus",
+        "aliase": []
+      },
+      {
+        "antwort": "Shantungosaurus",
+        "aliase": []
+      },
+      {
+        "antwort": "Saichania",
+        "aliase": []
+      },
+      {
+        "antwort": "Scutellosaurus",
+        "aliase": []
+      },
+      {
+        "antwort": "Säbelzahnkatze",
+        "aliase": ["Säbelzahntiger", "Smilodon", "Sabelzahntiger"]
+      },
+      {
+        "antwort": "Stegodon",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000240",
+    "spiel": "exot",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste der Nobelpreisträger und Artikel zu den einzelnen Personen",
+    "thema": "Forscher oder Erfinder (Nachname)",
+    "buchstabe": "F",
+    "antworten": [
+      {
+        "antwort": "Faraday",
+        "aliase": ["Michael Faraday"]
+      },
+      {
+        "antwort": "Fermi",
+        "aliase": ["Enrico Fermi"]
+      },
+      {
+        "antwort": "Fleming",
+        "aliase": ["Alexander Fleming"]
+      },
+      {
+        "antwort": "Franklin",
+        "aliase": ["Benjamin Franklin", "Rosalind Franklin"]
+      },
+      {
+        "antwort": "Feynman",
+        "aliase": ["Richard Feynman"]
+      },
+      {
+        "antwort": "Fraunhofer",
+        "aliase": ["Joseph von Fraunhofer"]
+      },
+      {
+        "antwort": "Foucault",
+        "aliase": ["Léon Foucault"]
+      },
+      {
+        "antwort": "Fourier",
+        "aliase": ["Joseph Fourier"]
+      },
+      {
+        "antwort": "Fahrenheit",
+        "aliase": ["Daniel Gabriel Fahrenheit"]
+      },
+      {
+        "antwort": "Fischer",
+        "aliase": ["Emil Fischer", "Hans Fischer"]
+      },
+      {
+        "antwort": "Frisch",
+        "aliase": ["Karl von Frisch", "Otto Frisch"]
+      },
+      {
+        "antwort": "Franck",
+        "aliase": ["James Franck"]
+      },
+      {
+        "antwort": "Fresnel",
+        "aliase": ["Augustin Jean Fresnel"]
+      },
+      {
+        "antwort": "Fibonacci",
+        "aliase": ["Leonardo Fibonacci"]
+      },
+      {
+        "antwort": "Fermat",
+        "aliase": ["Pierre de Fermat"]
+      },
+      {
+        "antwort": "Freud",
+        "aliase": ["Sigmund Freud"]
+      },
+      {
+        "antwort": "Fossey",
+        "aliase": ["Dian Fossey"]
+      },
+      {
+        "antwort": "Fulton",
+        "aliase": ["Robert Fulton"]
+      },
+      {
+        "antwort": "Funk",
+        "aliase": ["Casimir Funk"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000241",
+    "spiel": "exot",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste von Malern",
+    "thema": "Maler oder Malerin (Nachname)",
+    "buchstabe": "C",
+    "antworten": [
+      {
+        "antwort": "Cézanne",
+        "aliase": ["Cezanne", "Paul Cézanne"]
+      },
+      {
+        "antwort": "Caravaggio",
+        "aliase": []
+      },
+      {
+        "antwort": "Canaletto",
+        "aliase": []
+      },
+      {
+        "antwort": "Chagall",
+        "aliase": ["Marc Chagall"]
+      },
+      {
+        "antwort": "Constable",
+        "aliase": ["John Constable"]
+      },
+      {
+        "antwort": "Corot",
+        "aliase": ["Camille Corot"]
+      },
+      {
+        "antwort": "Courbet",
+        "aliase": ["Gustave Courbet"]
+      },
+      {
+        "antwort": "Cranach",
+        "aliase": ["Lucas Cranach"]
+      },
+      {
+        "antwort": "Cimabue",
+        "aliase": []
+      },
+      {
+        "antwort": "Cassatt",
+        "aliase": ["Mary Cassatt"]
+      },
+      {
+        "antwort": "Corinth",
+        "aliase": ["Lovis Corinth"]
+      },
+      {
+        "antwort": "Correggio",
+        "aliase": []
+      },
+      {
+        "antwort": "Carpaccio",
+        "aliase": ["Vittore Carpaccio"]
+      },
+      {
+        "antwort": "Caillebotte",
+        "aliase": ["Gustave Caillebotte"]
+      },
+      {
+        "antwort": "Chardin",
+        "aliase": ["Jean Siméon Chardin"]
+      },
+      {
+        "antwort": "Carracci",
+        "aliase": ["Annibale Carracci"]
+      },
+      {
+        "antwort": "Cuyp",
+        "aliase": ["Aelbert Cuyp"]
+      },
+      {
+        "antwort": "Christus",
+        "aliase": ["Petrus Christus"]
+      },
+      {
+        "antwort": "Campin",
+        "aliase": ["Robert Campin"]
+      },
+      {
+        "antwort": "Carus",
+        "aliase": ["Carl Gustav Carus"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000242",
+    "spiel": "exot",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste ehemaliger Staaten",
+    "thema": "Untergegangener Staat oder Reich",
+    "buchstabe": "S",
+    "antworten": [
+      {
+        "antwort": "Sowjetunion",
+        "aliase": ["SU"]
+      },
+      {
+        "antwort": "Savoyen",
+        "aliase": []
+      },
+      {
+        "antwort": "Serbien und Montenegro",
+        "aliase": []
+      },
+      {
+        "antwort": "Sardinien-Piemont",
+        "aliase": ["Königreich Sardinien"]
+      },
+      {
+        "antwort": "Sumer",
+        "aliase": []
+      },
+      {
+        "antwort": "Seleukidenreich",
+        "aliase": ["Seleukiden"]
+      },
+      {
+        "antwort": "Songhai",
+        "aliase": ["Songhaireich"]
+      },
+      {
+        "antwort": "Sikkim",
+        "aliase": []
+      },
+      {
+        "antwort": "Südvietnam",
+        "aliase": ["Sudvietnam"]
+      },
+      {
+        "antwort": "Südjemen",
+        "aliase": ["Sudjemen"]
+      },
+      {
+        "antwort": "Sassanidenreich",
+        "aliase": ["Sassaniden", "Sasaniden"]
+      },
+      {
+        "antwort": "Sansibar",
+        "aliase": ["Sultanat Sansibar"]
+      },
+      {
+        "antwort": "Siebenbürgen",
+        "aliase": ["Fürstentum Siebenbürgen", "Siebenburgen"]
+      },
+      {
+        "antwort": "Sizilien",
+        "aliase": ["Königreich Sizilien"]
+      },
+      {
+        "antwort": "Sparta",
+        "aliase": []
+      },
+      {
+        "antwort": "Saarprotektorat",
+        "aliase": []
+      },
+      {
+        "antwort": "Sachsen-Coburg und Gotha",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000243",
+    "spiel": "exot",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste von Opern",
+    "thema": "Oper (Titel)",
+    "buchstabe": "T",
+    "antworten": [
+      {
+        "antwort": "Tosca",
+        "aliase": []
+      },
+      {
+        "antwort": "Tannhäuser",
+        "aliase": ["Tannhauser"]
+      },
+      {
+        "antwort": "Tristan und Isolde",
+        "aliase": ["Tristan"]
+      },
+      {
+        "antwort": "Turandot",
+        "aliase": []
+      },
+      {
+        "antwort": "Troubadour",
+        "aliase": ["Il trovatore", "Trovatore"]
+      },
+      {
+        "antwort": "Traviata",
+        "aliase": ["La traviata"]
+      },
+      {
+        "antwort": "Tiefland",
+        "aliase": []
+      },
+      {
+        "antwort": "Thaïs",
+        "aliase": ["Thais"]
+      },
+      {
+        "antwort": "Tancredi",
+        "aliase": []
+      },
+      {
+        "antwort": "Tamerlano",
+        "aliase": []
+      },
+      {
+        "antwort": "Teseo",
+        "aliase": []
+      },
+      {
+        "antwort": "Trojaner",
+        "aliase": ["Les Troyens", "Troyens"]
+      },
+      {
+        "antwort": "Tolomeo",
+        "aliase": []
+      },
+      {
+        "antwort": "Turn of the Screw",
+        "aliase": ["The Turn of the Screw"]
+      },
+      {
+        "antwort": "Tote Stadt",
+        "aliase": []
+      },
+      {
+        "antwort": "Tabarro",
+        "aliase": ["Il tabarro"]
+      },
+      {
+        "antwort": "Treemonisha",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000244",
+    "spiel": "exot",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste von Wintersportorten",
+    "thema": "Wintersportort in den Alpen",
+    "buchstabe": "S",
+    "antworten": [
+      {
+        "antwort": "St. Moritz",
+        "aliase": ["Sankt Moritz"]
+      },
+      {
+        "antwort": "Sölden",
+        "aliase": ["Solden"]
+      },
+      {
+        "antwort": "Saalbach",
+        "aliase": ["Saalbach-Hinterglemm"]
+      },
+      {
+        "antwort": "Schladming",
+        "aliase": []
+      },
+      {
+        "antwort": "St. Anton",
+        "aliase": ["Sankt Anton am Arlberg"]
+      },
+      {
+        "antwort": "Sestriere",
+        "aliase": []
+      },
+      {
+        "antwort": "Serfaus",
+        "aliase": []
+      },
+      {
+        "antwort": "Seefeld",
+        "aliase": ["Seefeld in Tirol"]
+      },
+      {
+        "antwort": "Saas-Fee",
+        "aliase": []
+      },
+      {
+        "antwort": "Samnaun",
+        "aliase": []
+      },
+      {
+        "antwort": "Sexten",
+        "aliase": ["Sesto"]
+      },
+      {
+        "antwort": "Splügen",
+        "aliase": ["Splugen"]
+      },
+      {
+        "antwort": "Savognin",
+        "aliase": []
+      },
+      {
+        "antwort": "Scuol",
+        "aliase": []
+      },
+      {
+        "antwort": "Sankt Johann in Tirol",
+        "aliase": ["St. Johann in Tirol"]
+      },
+      {
+        "antwort": "Sulden",
+        "aliase": ["Solda"]
+      },
+      {
+        "antwort": "Schruns",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000245",
+    "spiel": "exot",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste von Philosophen",
+    "thema": "Philosoph oder Philosophin (Nachname)",
+    "buchstabe": "P",
+    "antworten": [
+      {
+        "antwort": "Platon",
+        "aliase": ["Plato"]
+      },
+      {
+        "antwort": "Pythagoras",
+        "aliase": []
+      },
+      {
+        "antwort": "Parmenides",
+        "aliase": []
+      },
+      {
+        "antwort": "Popper",
+        "aliase": ["Karl Popper"]
+      },
+      {
+        "antwort": "Pascal",
+        "aliase": ["Blaise Pascal"]
+      },
+      {
+        "antwort": "Plotin",
+        "aliase": ["Plotinus"]
+      },
+      {
+        "antwort": "Protagoras",
+        "aliase": []
+      },
+      {
+        "antwort": "Peirce",
+        "aliase": ["Charles Sanders Peirce"]
+      },
+      {
+        "antwort": "Proklos",
+        "aliase": ["Proclus"]
+      },
+      {
+        "antwort": "Pico della Mirandola",
+        "aliase": ["Pico"]
+      },
+      {
+        "antwort": "Plessner",
+        "aliase": ["Helmuth Plessner"]
+      },
+      {
+        "antwort": "Precht",
+        "aliase": ["Richard David Precht"]
+      },
+      {
+        "antwort": "Putnam",
+        "aliase": ["Hilary Putnam"]
+      },
+      {
+        "antwort": "Paine",
+        "aliase": ["Thomas Paine"]
+      },
+      {
+        "antwort": "Proudhon",
+        "aliase": ["Pierre-Joseph Proudhon"]
+      },
+      {
+        "antwort": "Pufendorf",
+        "aliase": ["Samuel von Pufendorf"]
+      },
+      {
+        "antwort": "Porphyrios",
+        "aliase": ["Porphyrius"]
+      },
+      {
+        "antwort": "Plutarch",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000246",
+    "spiel": "exot",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste der Städte im Vereinigten Königreich",
+    "thema": "Stadt im Vereinigten Königreich",
+    "buchstabe": "B",
+    "antworten": [
+      {
+        "antwort": "Birmingham",
+        "aliase": []
+      },
+      {
+        "antwort": "Bristol",
+        "aliase": []
+      },
+      {
+        "antwort": "Brighton",
+        "aliase": []
+      },
+      {
+        "antwort": "Bath",
+        "aliase": []
+      },
+      {
+        "antwort": "Belfast",
+        "aliase": []
+      },
+      {
+        "antwort": "Bradford",
+        "aliase": []
+      },
+      {
+        "antwort": "Bournemouth",
+        "aliase": []
+      },
+      {
+        "antwort": "Blackpool",
+        "aliase": []
+      },
+      {
+        "antwort": "Bolton",
+        "aliase": []
+      },
+      {
+        "antwort": "Blackburn",
+        "aliase": []
+      },
+      {
+        "antwort": "Bangor",
+        "aliase": []
+      },
+      {
+        "antwort": "Barnsley",
+        "aliase": []
+      },
+      {
+        "antwort": "Bedford",
+        "aliase": []
+      },
+      {
+        "antwort": "Basingstoke",
+        "aliase": []
+      },
+      {
+        "antwort": "Burnley",
+        "aliase": []
+      },
+      {
+        "antwort": "Berwick-upon-Tweed",
+        "aliase": ["Berwick"]
+      },
+      {
+        "antwort": "Bury",
+        "aliase": []
+      },
+      {
+        "antwort": "Bootle",
+        "aliase": []
+      },
+      {
+        "antwort": "Bognor Regis",
+        "aliase": []
+      },
+      {
+        "antwort": "Bridlington",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000247",
+    "spiel": "exot",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Glossar Biologie",
+    "thema": "Fachbegriff aus der Biologie",
+    "buchstabe": "P",
+    "antworten": [
+      {
+        "antwort": "Photosynthese",
+        "aliase": []
+      },
+      {
+        "antwort": "Parasit",
+        "aliase": ["Parasiten"]
+      },
+      {
+        "antwort": "Pollen",
+        "aliase": []
+      },
+      {
+        "antwort": "Protein",
+        "aliase": ["Proteine"]
+      },
+      {
+        "antwort": "Plankton",
+        "aliase": []
+      },
+      {
+        "antwort": "Population",
+        "aliase": []
+      },
+      {
+        "antwort": "Pigment",
+        "aliase": ["Pigmente"]
+      },
+      {
+        "antwort": "Pheromon",
+        "aliase": ["Pheromone"]
+      },
+      {
+        "antwort": "Plazenta",
+        "aliase": []
+      },
+      {
+        "antwort": "Pathogen",
+        "aliase": ["Pathogene"]
+      },
+      {
+        "antwort": "Phänotyp",
+        "aliase": ["Phanotyp"]
+      },
+      {
+        "antwort": "Prokaryot",
+        "aliase": ["Prokaryoten"]
+      },
+      {
+        "antwort": "Primat",
+        "aliase": ["Primaten"]
+      },
+      {
+        "antwort": "Plastid",
+        "aliase": ["Plastiden"]
+      },
+      {
+        "antwort": "Phylogenese",
+        "aliase": []
+      },
+      {
+        "antwort": "Protozoen",
+        "aliase": ["Protozoon"]
+      },
+      {
+        "antwort": "Polymerase",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000248",
+    "spiel": "exot",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste von Schriftstellern",
+    "thema": "Autor oder Autorin (Nachname)",
+    "buchstabe": "T",
+    "antworten": [
+      {
+        "antwort": "Tolstoi",
+        "aliase": ["Leo Tolstoi", "Tolstoy", "Tolstoj"]
+      },
+      {
+        "antwort": "Tucholsky",
+        "aliase": ["Kurt Tucholsky"]
+      },
+      {
+        "antwort": "Twain",
+        "aliase": ["Mark Twain"]
+      },
+      {
+        "antwort": "Tolkien",
+        "aliase": ["J. R. R. Tolkien"]
+      },
+      {
+        "antwort": "Thackeray",
+        "aliase": ["William Makepeace Thackeray"]
+      },
+      {
+        "antwort": "Trakl",
+        "aliase": ["Georg Trakl"]
+      },
+      {
+        "antwort": "Tieck",
+        "aliase": ["Ludwig Tieck"]
+      },
+      {
+        "antwort": "Turgenjew",
+        "aliase": ["Iwan Turgenjew", "Turgenev"]
+      },
+      {
+        "antwort": "Toller",
+        "aliase": ["Ernst Toller"]
+      },
+      {
+        "antwort": "Tschechow",
+        "aliase": ["Anton Tschechow", "Tschechov"]
+      },
+      {
+        "antwort": "Tellkamp",
+        "aliase": ["Uwe Tellkamp"]
+      },
+      {
+        "antwort": "Timm",
+        "aliase": ["Uwe Timm"]
+      },
+      {
+        "antwort": "Tawada",
+        "aliase": ["Yoko Tawada"]
+      },
+      {
+        "antwort": "Tokarczuk",
+        "aliase": ["Olga Tokarczuk"]
+      },
+      {
+        "antwort": "Thoma",
+        "aliase": ["Ludwig Thoma"]
+      },
+      {
+        "antwort": "Tranströmer",
+        "aliase": ["Transtromer", "Tomas Tranströmer"]
+      },
+      {
+        "antwort": "Tagore",
+        "aliase": ["Rabindranath Tagore"]
+      },
+      {
+        "antwort": "Thoreau",
+        "aliase": ["Henry David Thoreau"]
+      },
+      {
+        "antwort": "Tasso",
+        "aliase": ["Torquato Tasso"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000249",
+    "spiel": "exot",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste von Jazzmusikern",
+    "thema": "Jazzmusiker oder -musikerin (Nachname)",
+    "buchstabe": "B",
+    "antworten": [
+      {
+        "antwort": "Basie",
+        "aliase": ["Count Basie"]
+      },
+      {
+        "antwort": "Bechet",
+        "aliase": ["Sidney Bechet"]
+      },
+      {
+        "antwort": "Beiderbecke",
+        "aliase": ["Bix Beiderbecke"]
+      },
+      {
+        "antwort": "Blakey",
+        "aliase": ["Art Blakey"]
+      },
+      {
+        "antwort": "Brubeck",
+        "aliase": ["Dave Brubeck"]
+      },
+      {
+        "antwort": "Burton",
+        "aliase": ["Gary Burton"]
+      },
+      {
+        "antwort": "Brecker",
+        "aliase": ["Michael Brecker", "Randy Brecker"]
+      },
+      {
+        "antwort": "Baker",
+        "aliase": ["Chet Baker"]
+      },
+      {
+        "antwort": "Benson",
+        "aliase": ["George Benson"]
+      },
+      {
+        "antwort": "Bley",
+        "aliase": ["Carla Bley", "Paul Bley"]
+      },
+      {
+        "antwort": "Blanchard",
+        "aliase": ["Terence Blanchard"]
+      },
+      {
+        "antwort": "Brötzmann",
+        "aliase": ["Brotzmann", "Peter Brötzmann"]
+      },
+      {
+        "antwort": "Brown",
+        "aliase": ["Clifford Brown", "Ray Brown"]
+      },
+      {
+        "antwort": "Byrd",
+        "aliase": ["Donald Byrd", "Charlie Byrd"]
+      },
+      {
+        "antwort": "Byas",
+        "aliase": ["Don Byas"]
+      },
+      {
+        "antwort": "Bigard",
+        "aliase": ["Barney Bigard"]
+      },
+      {
+        "antwort": "Bollani",
+        "aliase": ["Stefano Bollani"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000250",
+    "spiel": "exot",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste von Flüssen in Europa und Liste der längsten Flüsse der Erde",
+    "thema": "Fluss",
+    "buchstabe": "O",
+    "antworten": [
+      {
+        "antwort": "Oder",
+        "aliase": []
+      },
+      {
+        "antwort": "Oka",
+        "aliase": []
+      },
+      {
+        "antwort": "Ob",
+        "aliase": []
+      },
+      {
+        "antwort": "Orinoco",
+        "aliase": ["Orinoko"]
+      },
+      {
+        "antwort": "Ohio",
+        "aliase": []
+      },
+      {
+        "antwort": "Oise",
+        "aliase": []
+      },
+      {
+        "antwort": "Orne",
+        "aliase": []
+      },
+      {
+        "antwort": "Our",
+        "aliase": []
+      },
+      {
+        "antwort": "Oste",
+        "aliase": []
+      },
+      {
+        "antwort": "Ohre",
+        "aliase": []
+      },
+      {
+        "antwort": "Ogooué",
+        "aliase": ["Ogowe", "Ogooue"]
+      },
+      {
+        "antwort": "Oranje",
+        "aliase": ["Orange"]
+      },
+      {
+        "antwort": "Okavango",
+        "aliase": []
+      },
+      {
+        "antwort": "Olt",
+        "aliase": []
+      },
+      {
+        "antwort": "Orontes",
+        "aliase": []
+      },
+      {
+        "antwort": "Ourthe",
+        "aliase": []
+      },
+      {
+        "antwort": "Ottawa",
+        "aliase": ["Ottawa River"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000251",
+    "spiel": "exot",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden: Die Grammatik",
+    "thema": "Fachbegriff aus der Grammatik",
+    "buchstabe": "K",
+    "antworten": [
+      {
+        "antwort": "Konjunktiv",
+        "aliase": []
+      },
+      {
+        "antwort": "Komparativ",
+        "aliase": []
+      },
+      {
+        "antwort": "Konjunktion",
+        "aliase": []
+      },
+      {
+        "antwort": "Kasus",
+        "aliase": []
+      },
+      {
+        "antwort": "Konsonant",
+        "aliase": []
+      },
+      {
+        "antwort": "Kompositum",
+        "aliase": []
+      },
+      {
+        "antwort": "Kongruenz",
+        "aliase": []
+      },
+      {
+        "antwort": "Kausalsatz",
+        "aliase": []
+      },
+      {
+        "antwort": "Konditionalsatz",
+        "aliase": []
+      },
+      {
+        "antwort": "Konzessivsatz",
+        "aliase": []
+      },
+      {
+        "antwort": "Konsekutivsatz",
+        "aliase": []
+      },
+      {
+        "antwort": "Konjugation",
+        "aliase": []
+      },
+      {
+        "antwort": "Kopula",
+        "aliase": []
+      },
+      {
+        "antwort": "Kardinalzahl",
+        "aliase": []
+      },
+      {
+        "antwort": "Kollektivum",
+        "aliase": []
+      },
+      {
+        "antwort": "Kurzwort",
+        "aliase": []
+      },
+      {
+        "antwort": "Konnektor",
+        "aliase": []
+      },
+      {
+        "antwort": "Konditional",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000252",
+    "spiel": "exot",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste bedeutender Mathematiker",
+    "thema": "Mathematiker oder -in (Nachname)",
+    "buchstabe": "G",
+    "antworten": [
+      {
+        "antwort": "Gauß",
+        "aliase": ["Carl Friedrich Gauß"]
+      },
+      {
+        "antwort": "Gödel",
+        "aliase": ["Godel", "Kurt Gödel"]
+      },
+      {
+        "antwort": "Galois",
+        "aliase": ["Évariste Galois"]
+      },
+      {
+        "antwort": "Germain",
+        "aliase": ["Sophie Germain"]
+      },
+      {
+        "antwort": "Grothendieck",
+        "aliase": ["Alexander Grothendieck"]
+      },
+      {
+        "antwort": "Goldbach",
+        "aliase": ["Christian Goldbach"]
+      },
+      {
+        "antwort": "Green",
+        "aliase": ["George Green"]
+      },
+      {
+        "antwort": "Graßmann",
+        "aliase": ["Hermann Graßmann"]
+      },
+      {
+        "antwort": "Gentzen",
+        "aliase": ["Gerhard Gentzen"]
+      },
+      {
+        "antwort": "Gromow",
+        "aliase": ["Michail Gromow", "Gromov"]
+      },
+      {
+        "antwort": "Gosset",
+        "aliase": ["William Sealy Gosset"]
+      },
+      {
+        "antwort": "Gibbs",
+        "aliase": ["Josiah Willard Gibbs"]
+      },
+      {
+        "antwort": "Gelfand",
+        "aliase": ["Israel Gelfand"]
+      },
+      {
+        "antwort": "Gregory",
+        "aliase": ["James Gregory"]
+      },
+      {
+        "antwort": "Gunter",
+        "aliase": ["Edmund Gunter"]
+      },
+      {
+        "antwort": "Galilei",
+        "aliase": ["Galileo Galilei", "Galileo"]
+      },
+      {
+        "antwort": "Gordan",
+        "aliase": ["Paul Gordan"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000253",
+    "spiel": "exot",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste der Tänze",
+    "thema": "Tanz",
+    "buchstabe": "M",
+    "antworten": [
+      {
+        "antwort": "Menuett",
+        "aliase": ["Minuet"]
+      },
+      {
+        "antwort": "Mazurka",
+        "aliase": []
+      },
+      {
+        "antwort": "Merengue",
+        "aliase": []
+      },
+      {
+        "antwort": "Mambo",
+        "aliase": []
+      },
+      {
+        "antwort": "Macarena",
+        "aliase": []
+      },
+      {
+        "antwort": "Milonga",
+        "aliase": []
+      },
+      {
+        "antwort": "Musette",
+        "aliase": []
+      },
+      {
+        "antwort": "Malambo",
+        "aliase": []
+      },
+      {
+        "antwort": "Moresca",
+        "aliase": []
+      },
+      {
+        "antwort": "Morris Dance",
+        "aliase": []
+      },
+      {
+        "antwort": "Modern Dance",
+        "aliase": []
+      },
+      {
+        "antwort": "Maxixe",
+        "aliase": []
+      },
+      {
+        "antwort": "Madison",
+        "aliase": []
+      },
+      {
+        "antwort": "Mashed Potato",
+        "aliase": []
+      },
+      {
+        "antwort": "Mexican Hat Dance",
+        "aliase": []
+      },
+      {
+        "antwort": "Monferrina",
+        "aliase": []
+      },
+      {
+        "antwort": "Muiñeira",
+        "aliase": ["Muineira"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000254",
+    "spiel": "exot",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Artikel zu den einzelnen Personen",
+    "thema": "Persönlichkeit der Antike",
+    "buchstabe": "A",
+    "antworten": [
+      {
+        "antwort": "Alexander der Große",
+        "aliase": ["Alexander"]
+      },
+      {
+        "antwort": "Aristoteles",
+        "aliase": []
+      },
+      {
+        "antwort": "Archimedes",
+        "aliase": []
+      },
+      {
+        "antwort": "Augustus",
+        "aliase": []
+      },
+      {
+        "antwort": "Antonius",
+        "aliase": ["Marcus Antonius", "Marc Anton"]
+      },
+      {
+        "antwort": "Aischylos",
+        "aliase": ["Äschylus"]
+      },
+      {
+        "antwort": "Aristophanes",
+        "aliase": []
+      },
+      {
+        "antwort": "Agrippina",
+        "aliase": []
+      },
+      {
+        "antwort": "Attila",
+        "aliase": []
+      },
+      {
+        "antwort": "Anaximander",
+        "aliase": []
+      },
+      {
+        "antwort": "Aspasia",
+        "aliase": []
+      },
+      {
+        "antwort": "Alkibiades",
+        "aliase": []
+      },
+      {
+        "antwort": "Agrippa",
+        "aliase": []
+      },
+      {
+        "antwort": "Äsop",
+        "aliase": ["Aisopos", "Asop"]
+      },
+      {
+        "antwort": "Antiochos",
+        "aliase": []
+      },
+      {
+        "antwort": "Artaxerxes",
+        "aliase": []
+      },
+      {
+        "antwort": "Ashoka",
+        "aliase": ["Asoka"]
+      },
+      {
+        "antwort": "Augustinus",
+        "aliase": []
+      },
+      {
+        "antwort": "Aurelian",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000255",
+    "spiel": "exot",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Französische Küche",
+    "thema": "Französische Spezialität",
+    "buchstabe": "B",
+    "antworten": [
+      {
+        "antwort": "Bouillabaisse",
+        "aliase": []
+      },
+      {
+        "antwort": "Baguette",
+        "aliase": []
+      },
+      {
+        "antwort": "Brioche",
+        "aliase": []
+      },
+      {
+        "antwort": "Bœuf bourguignon",
+        "aliase": ["Boeuf bourguignon", "Bourguignon"]
+      },
+      {
+        "antwort": "Blanquette",
+        "aliase": ["Blanquette de veau"]
+      },
+      {
+        "antwort": "Beignet",
+        "aliase": ["Beignets"]
+      },
+      {
+        "antwort": "Brandade",
+        "aliase": []
+      },
+      {
+        "antwort": "Bisque",
+        "aliase": []
+      },
+      {
+        "antwort": "Béchamel",
+        "aliase": ["Bechamel", "Béchamelsoße"]
+      },
+      {
+        "antwort": "Béarnaise",
+        "aliase": ["Bearnaise", "Sauce béarnaise"]
+      },
+      {
+        "antwort": "Bûche de Noël",
+        "aliase": ["Buche de Noel"]
+      },
+      {
+        "antwort": "Bavaroise",
+        "aliase": []
+      },
+      {
+        "antwort": "Boudin",
+        "aliase": ["Boudin noir"]
+      },
+      {
+        "antwort": "Bouchée à la reine",
+        "aliase": ["Bouchee a la reine"]
+      },
+      {
+        "antwort": "Beurre blanc",
+        "aliase": []
+      },
+      {
+        "antwort": "Bourride",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000256",
+    "spiel": "exot",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste von Komponisten klassischer Musik",
+    "thema": "Komponist oder Komponistin (Nachname)",
+    "buchstabe": "G",
+    "antworten": [
+      {
+        "antwort": "Gershwin",
+        "aliase": ["George Gershwin"]
+      },
+      {
+        "antwort": "Grieg",
+        "aliase": ["Edvard Grieg"]
+      },
+      {
+        "antwort": "Gluck",
+        "aliase": ["Christoph Willibald Gluck"]
+      },
+      {
+        "antwort": "Glass",
+        "aliase": ["Philip Glass"]
+      },
+      {
+        "antwort": "Gounod",
+        "aliase": ["Charles Gounod"]
+      },
+      {
+        "antwort": "Glinka",
+        "aliase": ["Michail Glinka"]
+      },
+      {
+        "antwort": "Gabrieli",
+        "aliase": ["Giovanni Gabrieli", "Andrea Gabrieli"]
+      },
+      {
+        "antwort": "Gesualdo",
+        "aliase": ["Carlo Gesualdo"]
+      },
+      {
+        "antwort": "Glasunow",
+        "aliase": ["Alexander Glasunow", "Glazunov"]
+      },
+      {
+        "antwort": "Górecki",
+        "aliase": ["Gorecki", "Henryk Górecki"]
+      },
+      {
+        "antwort": "Gubaidulina",
+        "aliase": ["Sofia Gubaidulina"]
+      },
+      {
+        "antwort": "Granados",
+        "aliase": ["Enrique Granados"]
+      },
+      {
+        "antwort": "Giordano",
+        "aliase": ["Umberto Giordano"]
+      },
+      {
+        "antwort": "Gade",
+        "aliase": ["Niels Gade"]
+      },
+      {
+        "antwort": "Glière",
+        "aliase": ["Gliere", "Reinhold Glière"]
+      },
+      {
+        "antwort": "Gombert",
+        "aliase": ["Nicolas Gombert"]
+      },
+      {
+        "antwort": "Grofé",
+        "aliase": ["Grofe", "Ferde Grofé"]
+      },
+      {
+        "antwort": "Gottschalk",
+        "aliase": ["Louis Moreau Gottschalk"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000257",
+    "spiel": "exot",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Listen der Städte in Dänemark, Norwegen, Schweden und Finnland",
+    "thema": "Stadt in Skandinavien oder Finnland",
+    "buchstabe": "K",
+    "antworten": [
+      {
+        "antwort": "Kopenhagen",
+        "aliase": ["København", "Kobenhavn"]
+      },
+      {
+        "antwort": "Kiruna",
+        "aliase": []
+      },
+      {
+        "antwort": "Kristiansand",
+        "aliase": []
+      },
+      {
+        "antwort": "Karlstad",
+        "aliase": []
+      },
+      {
+        "antwort": "Kalmar",
+        "aliase": []
+      },
+      {
+        "antwort": "Kolding",
+        "aliase": []
+      },
+      {
+        "antwort": "Kuopio",
+        "aliase": []
+      },
+      {
+        "antwort": "Kotka",
+        "aliase": []
+      },
+      {
+        "antwort": "Kokkola",
+        "aliase": []
+      },
+      {
+        "antwort": "Kajaani",
+        "aliase": []
+      },
+      {
+        "antwort": "Karlskrona",
+        "aliase": []
+      },
+      {
+        "antwort": "Kristianstad",
+        "aliase": []
+      },
+      {
+        "antwort": "Køge",
+        "aliase": ["Koge"]
+      },
+      {
+        "antwort": "Kongsberg",
+        "aliase": []
+      },
+      {
+        "antwort": "Kristiansund",
+        "aliase": []
+      },
+      {
+        "antwort": "Kungsbacka",
+        "aliase": []
+      },
+      {
+        "antwort": "Kerava",
+        "aliase": []
+      },
+      {
+        "antwort": "Kemi",
+        "aliase": []
+      },
+      {
+        "antwort": "Kirkenes",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000258",
+    "spiel": "exot",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste der Gestalten der griechischen Mythologie",
+    "thema": "Figur aus der griechischen Sage",
+    "buchstabe": "D",
+    "antworten": [
+      {
+        "antwort": "Daidalos",
+        "aliase": ["Dädalus", "Dadalus"]
+      },
+      {
+        "antwort": "Danaë",
+        "aliase": ["Danae"]
+      },
+      {
+        "antwort": "Dionysos",
+        "aliase": ["Dionysus"]
+      },
+      {
+        "antwort": "Demeter",
+        "aliase": []
+      },
+      {
+        "antwort": "Daphne",
+        "aliase": []
+      },
+      {
+        "antwort": "Deukalion",
+        "aliase": []
+      },
+      {
+        "antwort": "Diomedes",
+        "aliase": []
+      },
+      {
+        "antwort": "Dike",
+        "aliase": []
+      },
+      {
+        "antwort": "Dryaden",
+        "aliase": ["Dryade"]
+      },
+      {
+        "antwort": "Danaos",
+        "aliase": []
+      },
+      {
+        "antwort": "Danaiden",
+        "aliase": ["Danaide"]
+      },
+      {
+        "antwort": "Deianeira",
+        "aliase": ["Deianira"]
+      },
+      {
+        "antwort": "Dioskuren",
+        "aliase": ["Dioskur"]
+      },
+      {
+        "antwort": "Dirke",
+        "aliase": []
+      },
+      {
+        "antwort": "Dolon",
+        "aliase": []
+      },
+      {
+        "antwort": "Demophon",
+        "aliase": []
+      },
+      {
+        "antwort": "Deidameia",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000259",
+    "spiel": "exot",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste der Minerale und Liste der Gesteine",
+    "thema": "Gestein oder Mineral",
+    "buchstabe": "A",
+    "antworten": [
+      {
+        "antwort": "Achat",
+        "aliase": []
+      },
+      {
+        "antwort": "Amethyst",
+        "aliase": []
+      },
+      {
+        "antwort": "Aquamarin",
+        "aliase": []
+      },
+      {
+        "antwort": "Alexandrit",
+        "aliase": []
+      },
+      {
+        "antwort": "Apatit",
+        "aliase": []
+      },
+      {
+        "antwort": "Azurit",
+        "aliase": []
+      },
+      {
+        "antwort": "Albit",
+        "aliase": []
+      },
+      {
+        "antwort": "Amazonit",
+        "aliase": []
+      },
+      {
+        "antwort": "Andalusit",
+        "aliase": []
+      },
+      {
+        "antwort": "Anhydrit",
+        "aliase": []
+      },
+      {
+        "antwort": "Aragonit",
+        "aliase": []
+      },
+      {
+        "antwort": "Augit",
+        "aliase": []
+      },
+      {
+        "antwort": "Amphibolit",
+        "aliase": []
+      },
+      {
+        "antwort": "Asbest",
+        "aliase": []
+      },
+      {
+        "antwort": "Aventurin",
+        "aliase": []
+      },
+      {
+        "antwort": "Almandin",
+        "aliase": []
+      },
+      {
+        "antwort": "Anatas",
+        "aliase": []
+      },
+      {
+        "antwort": "Axinit",
+        "aliase": []
+      },
+      {
+        "antwort": "Andesit",
+        "aliase": []
+      },
+      {
+        "antwort": "Arkose",
+        "aliase": []
+      },
+      {
+        "antwort": "Anorthosit",
+        "aliase": []
+      },
+      {
+        "antwort": "Alabaster",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000260",
+    "spiel": "exot",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Artikel zu den einzelnen Regisseuren",
+    "thema": "Regisseur oder Regisseurin (Nachname)",
+    "buchstabe": "F",
+    "antworten": [
+      {
+        "antwort": "Fellini",
+        "aliase": ["Federico Fellini"]
+      },
+      {
+        "antwort": "Ford",
+        "aliase": ["John Ford"]
+      },
+      {
+        "antwort": "Fassbinder",
+        "aliase": ["Rainer Werner Fassbinder"]
+      },
+      {
+        "antwort": "Fincher",
+        "aliase": ["David Fincher"]
+      },
+      {
+        "antwort": "Forman",
+        "aliase": ["Miloš Forman", "Milos Forman"]
+      },
+      {
+        "antwort": "Friedkin",
+        "aliase": ["William Friedkin"]
+      },
+      {
+        "antwort": "Fuller",
+        "aliase": ["Samuel Fuller"]
+      },
+      {
+        "antwort": "Fleming",
+        "aliase": ["Victor Fleming"]
+      },
+      {
+        "antwort": "Favreau",
+        "aliase": ["Jon Favreau"]
+      },
+      {
+        "antwort": "Ferrara",
+        "aliase": ["Abel Ferrara"]
+      },
+      {
+        "antwort": "Frears",
+        "aliase": ["Stephen Frears"]
+      },
+      {
+        "antwort": "Fukunaga",
+        "aliase": ["Cary Joji Fukunaga"]
+      },
+      {
+        "antwort": "Farhadi",
+        "aliase": ["Asghar Farhadi"]
+      },
+      {
+        "antwort": "Fosse",
+        "aliase": ["Bob Fosse"]
+      },
+      {
+        "antwort": "Fanck",
+        "aliase": ["Arnold Fanck"]
+      },
+      {
+        "antwort": "Feuillade",
+        "aliase": ["Louis Feuillade"]
+      },
+      {
+        "antwort": "Forster",
+        "aliase": ["Marc Forster"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000261",
+    "spiel": "exot",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden; Wikipedia: Liste seemännischer Fachwörter",
+    "thema": "Begriff aus der Seefahrt",
+    "buchstabe": "B",
+    "antworten": [
+      {
+        "antwort": "Backbord",
+        "aliase": []
+      },
+      {
+        "antwort": "Bug",
+        "aliase": []
+      },
+      {
+        "antwort": "Boje",
+        "aliase": []
+      },
+      {
+        "antwort": "Bullauge",
+        "aliase": []
+      },
+      {
+        "antwort": "Bö",
+        "aliase": ["Böe", "Bo"]
+      },
+      {
+        "antwort": "Brücke",
+        "aliase": ["Brucke"]
+      },
+      {
+        "antwort": "Bootsmann",
+        "aliase": []
+      },
+      {
+        "antwort": "Beiboot",
+        "aliase": []
+      },
+      {
+        "antwort": "Bark",
+        "aliase": []
+      },
+      {
+        "antwort": "Brigg",
+        "aliase": []
+      },
+      {
+        "antwort": "Ballast",
+        "aliase": []
+      },
+      {
+        "antwort": "Bilge",
+        "aliase": []
+      },
+      {
+        "antwort": "Bordwand",
+        "aliase": []
+      },
+      {
+        "antwort": "Beaufort",
+        "aliase": ["Beaufortskala", "Beaufort-Skala"]
+      },
+      {
+        "antwort": "Baum",
+        "aliase": []
+      },
+      {
+        "antwort": "Bake",
+        "aliase": []
+      },
+      {
+        "antwort": "Barkasse",
+        "aliase": []
+      },
+      {
+        "antwort": "Belegnagel",
+        "aliase": []
+      },
+      {
+        "antwort": "Bramsegel",
+        "aliase": []
+      },
+      {
+        "antwort": "Bugspriet",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000262",
+    "spiel": "exot",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste von Malern",
+    "thema": "Maler oder Malerin (Nachname)",
+    "buchstabe": "W",
+    "antworten": [
+      {
+        "antwort": "Warhol",
+        "aliase": ["Andy Warhol"]
+      },
+      {
+        "antwort": "Watteau",
+        "aliase": ["Antoine Watteau"]
+      },
+      {
+        "antwort": "Whistler",
+        "aliase": ["James McNeill Whistler"]
+      },
+      {
+        "antwort": "Wyeth",
+        "aliase": ["Andrew Wyeth"]
+      },
+      {
+        "antwort": "Wood",
+        "aliase": ["Grant Wood"]
+      },
+      {
+        "antwort": "Waterhouse",
+        "aliase": ["John William Waterhouse"]
+      },
+      {
+        "antwort": "Weyden",
+        "aliase": ["Rogier van der Weyden"]
+      },
+      {
+        "antwort": "Witz",
+        "aliase": ["Konrad Witz"]
+      },
+      {
+        "antwort": "Werefkin",
+        "aliase": ["Marianne von Werefkin"]
+      },
+      {
+        "antwort": "Wols",
+        "aliase": []
+      },
+      {
+        "antwort": "Wesselmann",
+        "aliase": ["Tom Wesselmann"]
+      },
+      {
+        "antwort": "Waldmüller",
+        "aliase": ["Waldmuller", "Ferdinand Georg Waldmüller"]
+      },
+      {
+        "antwort": "Winterhalter",
+        "aliase": ["Franz Xaver Winterhalter"]
+      },
+      {
+        "antwort": "Wouwerman",
+        "aliase": ["Philips Wouwerman"]
+      },
+      {
+        "antwort": "Wright",
+        "aliase": ["Joseph Wright of Derby"]
+      },
+      {
+        "antwort": "Wolgemut",
+        "aliase": ["Michael Wolgemut"]
+      },
+      {
+        "antwort": "Werner",
+        "aliase": ["Anton von Werner"]
+      },
+      {
+        "antwort": "Wunderlich",
+        "aliase": ["Paul Wunderlich"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000263",
+    "spiel": "exot",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Statistisches Bundesamt: Gemeindeverzeichnis (Städte)",
+    "thema": "Stadt in Deutschland",
+    "buchstabe": "U",
+    "antworten": [
+      {
+        "antwort": "Ulm",
+        "aliase": []
+      },
+      {
+        "antwort": "Uelzen",
+        "aliase": []
+      },
+      {
+        "antwort": "Unna",
+        "aliase": []
+      },
+      {
+        "antwort": "Überlingen",
+        "aliase": ["Uberlingen"]
+      },
+      {
+        "antwort": "Uslar",
+        "aliase": []
+      },
+      {
+        "antwort": "Uetersen",
+        "aliase": []
+      },
+      {
+        "antwort": "Usingen",
+        "aliase": []
+      },
+      {
+        "antwort": "Ueckermünde",
+        "aliase": ["Ueckermunde"]
+      },
+      {
+        "antwort": "Uhingen",
+        "aliase": []
+      },
+      {
+        "antwort": "Unterschleißheim",
+        "aliase": []
+      },
+      {
+        "antwort": "Ulmen",
+        "aliase": []
+      },
+      {
+        "antwort": "Ummerstadt",
+        "aliase": []
+      },
+      {
+        "antwort": "Uffenheim",
+        "aliase": []
+      },
+      {
+        "antwort": "Usedom",
+        "aliase": []
+      },
+      {
+        "antwort": "Übach-Palenberg",
+        "aliase": ["Ubach-Palenberg"]
+      },
+      {
+        "antwort": "Uebigau-Wahrenbrück",
+        "aliase": ["Uebigau"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000264",
+    "spiel": "exot",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Artikel zu den einzelnen Leichtathleten",
+    "thema": "Leichtathlet oder -athletin (Nachname)",
+    "buchstabe": "B",
+    "antworten": [
+      {
+        "antwort": "Bolt",
+        "aliase": ["Usain Bolt"]
+      },
+      {
+        "antwort": "Bikila",
+        "aliase": ["Abebe Bikila"]
+      },
+      {
+        "antwort": "Bubka",
+        "aliase": ["Sergei Bubka", "Serhij Bubka"]
+      },
+      {
+        "antwort": "Beamon",
+        "aliase": ["Bob Beamon"]
+      },
+      {
+        "antwort": "Baumann",
+        "aliase": ["Dieter Baumann"]
+      },
+      {
+        "antwort": "Bekele",
+        "aliase": ["Kenenisa Bekele"]
+      },
+      {
+        "antwort": "Bannister",
+        "aliase": ["Roger Bannister"]
+      },
+      {
+        "antwort": "Blankers-Koen",
+        "aliase": ["Fanny Blankers-Koen"]
+      },
+      {
+        "antwort": "Bailey",
+        "aliase": ["Donovan Bailey"]
+      },
+      {
+        "antwort": "Boldon",
+        "aliase": ["Ato Boldon"]
+      },
+      {
+        "antwort": "Busch",
+        "aliase": ["Sabine Busch"]
+      },
+      {
+        "antwort": "Barshim",
+        "aliase": ["Mutaz Essa Barshim"]
+      },
+      {
+        "antwort": "Braun",
+        "aliase": ["Sabine Braun"]
+      },
+      {
+        "antwort": "Borlée",
+        "aliase": ["Borlee", "Kevin Borlée", "Jonathan Borlée"]
+      },
+      {
+        "antwort": "Budd",
+        "aliase": ["Zola Budd"]
+      },
+      {
+        "antwort": "Beyer",
+        "aliase": ["Udo Beyer"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000265",
+    "spiel": "exot",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Artikel zu den einzelnen Werken (Bücher, Filme, Serien, Sagen)",
+    "thema": "Fiktiver oder sagenhafter Ort",
+    "buchstabe": "S",
+    "antworten": [
+      {
+        "antwort": "Schlaraffenland",
+        "aliase": []
+      },
+      {
+        "antwort": "Shangri-La",
+        "aliase": []
+      },
+      {
+        "antwort": "Springfield",
+        "aliase": []
+      },
+      {
+        "antwort": "Smallville",
+        "aliase": []
+      },
+      {
+        "antwort": "Schilda",
+        "aliase": []
+      },
+      {
+        "antwort": "Stars Hollow",
+        "aliase": []
+      },
+      {
+        "antwort": "Silent Hill",
+        "aliase": []
+      },
+      {
+        "antwort": "Sunnydale",
+        "aliase": []
+      },
+      {
+        "antwort": "Seldwyla",
+        "aliase": []
+      },
+      {
+        "antwort": "Sesamstraße",
+        "aliase": []
+      },
+      {
+        "antwort": "Schlumpfhausen",
+        "aliase": []
+      },
+      {
+        "antwort": "Sin City",
+        "aliase": []
+      },
+      {
+        "antwort": "South Park",
+        "aliase": []
+      },
+      {
+        "antwort": "Storybrooke",
+        "aliase": []
+      },
+      {
+        "antwort": "Skull Island",
+        "aliase": []
+      },
+      {
+        "antwort": "Summer Bay",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000266",
+    "spiel": "exot",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste von Fabelwesen",
+    "thema": "Fabelwesen",
+    "buchstabe": "G",
+    "antworten": [
+      {
+        "antwort": "Greif",
+        "aliase": ["Greife", "Griffin", "Gryphon"]
+      },
+      {
+        "antwort": "Gnom",
+        "aliase": ["Gnome"]
+      },
+      {
+        "antwort": "Ghul",
+        "aliase": ["Ghoul"]
+      },
+      {
+        "antwort": "Golem",
+        "aliase": []
+      },
+      {
+        "antwort": "Gorgo",
+        "aliase": ["Gorgone", "Gorgonen"]
+      },
+      {
+        "antwort": "Goblin",
+        "aliase": ["Goblins"]
+      },
+      {
+        "antwort": "Gespenst",
+        "aliase": ["Gespenster"]
+      },
+      {
+        "antwort": "Gargoyle",
+        "aliase": ["Gargoyles"]
+      },
+      {
+        "antwort": "Gremlin",
+        "aliase": ["Gremlins"]
+      },
+      {
+        "antwort": "Grendel",
+        "aliase": []
+      },
+      {
+        "antwort": "Garuda",
+        "aliase": []
+      },
+      {
+        "antwort": "Geist",
+        "aliase": ["Geister"]
+      },
+      {
+        "antwort": "Gigant",
+        "aliase": ["Giganten"]
+      },
+      {
+        "antwort": "Godzilla",
+        "aliase": []
+      },
+      {
+        "antwort": "Graien",
+        "aliase": ["Graie"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000267",
+    "spiel": "exot",
+    "kategorie": "Geografie",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste der Gebirge und Liste von Bergen",
+    "thema": "Gebirge oder Berg",
+    "buchstabe": "E",
+    "antworten": [
+      {
+        "antwort": "Erzgebirge",
+        "aliase": []
+      },
+      {
+        "antwort": "Eifel",
+        "aliase": []
+      },
+      {
+        "antwort": "Elbrus",
+        "aliase": []
+      },
+      {
+        "antwort": "Everest",
+        "aliase": ["Mount Everest"]
+      },
+      {
+        "antwort": "Eiger",
+        "aliase": []
+      },
+      {
+        "antwort": "Elbsandsteingebirge",
+        "aliase": []
+      },
+      {
+        "antwort": "Ebbegebirge",
+        "aliase": []
+      },
+      {
+        "antwort": "Elm",
+        "aliase": []
+      },
+      {
+        "antwort": "Eggegebirge",
+        "aliase": []
+      },
+      {
+        "antwort": "Elgon",
+        "aliase": ["Mount Elgon"]
+      },
+      {
+        "antwort": "Erebus",
+        "aliase": ["Mount Erebus"]
+      },
+      {
+        "antwort": "Estergebirge",
+        "aliase": []
+      },
+      {
+        "antwort": "Elburs",
+        "aliase": ["Elburs-Gebirge"]
+      },
+      {
+        "antwort": "Emi Koussi",
+        "aliase": []
+      },
+      {
+        "antwort": "Ennstaler Alpen",
+        "aliase": []
+      },
+      {
+        "antwort": "Ellmauer Halt",
+        "aliase": []
+      },
+      {
+        "antwort": "Esterel",
+        "aliase": ["Estérel"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000268",
+    "spiel": "exot",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste von Komponisten klassischer Musik",
+    "thema": "Komponist oder Komponistin (Nachname)",
+    "buchstabe": "P",
+    "antworten": [
+      {
+        "antwort": "Puccini",
+        "aliase": ["Giacomo Puccini"]
+      },
+      {
+        "antwort": "Prokofjew",
+        "aliase": ["Sergei Prokofjew", "Prokofiev", "Prokofieff"]
+      },
+      {
+        "antwort": "Purcell",
+        "aliase": ["Henry Purcell"]
+      },
+      {
+        "antwort": "Palestrina",
+        "aliase": ["Giovanni Pierluigi da Palestrina"]
+      },
+      {
+        "antwort": "Pergolesi",
+        "aliase": ["Giovanni Battista Pergolesi"]
+      },
+      {
+        "antwort": "Penderecki",
+        "aliase": ["Krzysztof Penderecki"]
+      },
+      {
+        "antwort": "Poulenc",
+        "aliase": ["Francis Poulenc"]
+      },
+      {
+        "antwort": "Pärt",
+        "aliase": ["Part", "Arvo Pärt"]
+      },
+      {
+        "antwort": "Paganini",
+        "aliase": ["Niccolò Paganini", "Niccolo Paganini"]
+      },
+      {
+        "antwort": "Pachelbel",
+        "aliase": ["Johann Pachelbel"]
+      },
+      {
+        "antwort": "Pfitzner",
+        "aliase": ["Hans Pfitzner"]
+      },
+      {
+        "antwort": "Ponchielli",
+        "aliase": ["Amilcare Ponchielli"]
+      },
+      {
+        "antwort": "Piazzolla",
+        "aliase": ["Astor Piazzolla"]
+      },
+      {
+        "antwort": "Praetorius",
+        "aliase": ["Michael Praetorius"]
+      },
+      {
+        "antwort": "Pleyel",
+        "aliase": ["Ignaz Pleyel"]
+      },
+      {
+        "antwort": "Pepusch",
+        "aliase": ["Johann Christoph Pepusch"]
+      },
+      {
+        "antwort": "Pérotin",
+        "aliase": ["Perotin"]
+      },
+      {
+        "antwort": "Pierné",
+        "aliase": ["Pierne", "Gabriel Pierné"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000269",
+    "spiel": "exot",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste der Nobelpreisträger und Artikel zu den einzelnen Personen",
+    "thema": "Forscher oder Erfinder (Nachname)",
+    "buchstabe": "P",
+    "antworten": [
+      {
+        "antwort": "Pasteur",
+        "aliase": ["Louis Pasteur"]
+      },
+      {
+        "antwort": "Planck",
+        "aliase": ["Max Planck"]
+      },
+      {
+        "antwort": "Pauli",
+        "aliase": ["Wolfgang Pauli"]
+      },
+      {
+        "antwort": "Poincaré",
+        "aliase": ["Poincare", "Henri Poincaré"]
+      },
+      {
+        "antwort": "Priestley",
+        "aliase": ["Joseph Priestley"]
+      },
+      {
+        "antwort": "Pawlow",
+        "aliase": ["Iwan Pawlow", "Pavlov"]
+      },
+      {
+        "antwort": "Penrose",
+        "aliase": ["Roger Penrose"]
+      },
+      {
+        "antwort": "Perrin",
+        "aliase": ["Jean Perrin"]
+      },
+      {
+        "antwort": "Poisson",
+        "aliase": ["Siméon Denis Poisson"]
+      },
+      {
+        "antwort": "Ptolemäus",
+        "aliase": ["Ptolemaios", "Claudius Ptolemäus", "Ptolemaus"]
+      },
+      {
+        "antwort": "Pauling",
+        "aliase": ["Linus Pauling"]
+      },
+      {
+        "antwort": "Purkinje",
+        "aliase": ["Purkyně", "Jan Evangelista Purkyně"]
+      },
+      {
+        "antwort": "Piccard",
+        "aliase": ["Auguste Piccard", "Jacques Piccard"]
+      },
+      {
+        "antwort": "Pettenkofer",
+        "aliase": ["Max von Pettenkofer"]
+      },
+      {
+        "antwort": "Plinius",
+        "aliase": ["Plinius der Ältere"]
+      },
+      {
+        "antwort": "Paracelsus",
+        "aliase": []
+      },
+      {
+        "antwort": "Popow",
+        "aliase": ["Alexander Popow"]
+      },
+      {
+        "antwort": "Porsche",
+        "aliase": ["Ferdinand Porsche"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000270",
+    "spiel": "exot",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste lateinischer Phrasen",
+    "thema": "Lateinische Redewendung",
+    "buchstabe": "A",
+    "antworten": [
+      {
+        "antwort": "Alea iacta est",
+        "aliase": ["Alea jacta est"]
+      },
+      {
+        "antwort": "Ad acta",
+        "aliase": []
+      },
+      {
+        "antwort": "Ad hoc",
+        "aliase": []
+      },
+      {
+        "antwort": "Ad absurdum",
+        "aliase": []
+      },
+      {
+        "antwort": "Ad infinitum",
+        "aliase": []
+      },
+      {
+        "antwort": "Ad libitum",
+        "aliase": []
+      },
+      {
+        "antwort": "Alma Mater",
+        "aliase": []
+      },
+      {
+        "antwort": "Alter Ego",
+        "aliase": []
+      },
+      {
+        "antwort": "A priori",
+        "aliase": []
+      },
+      {
+        "antwort": "A posteriori",
+        "aliase": []
+      },
+      {
+        "antwort": "Audiatur et altera pars",
+        "aliase": []
+      },
+      {
+        "antwort": "Ab ovo",
+        "aliase": []
+      },
+      {
+        "antwort": "Ad hominem",
+        "aliase": []
+      },
+      {
+        "antwort": "Ars longa, vita brevis",
+        "aliase": []
+      },
+      {
+        "antwort": "Ad astra",
+        "aliase": ["Per aspera ad astra"]
+      },
+      {
+        "antwort": "Amor vincit omnia",
+        "aliase": ["Omnia vincit amor"]
+      },
+      {
+        "antwort": "Ad personam",
+        "aliase": []
+      },
+      {
+        "antwort": "Ad multos annos",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000271",
+    "spiel": "exot",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste der Städte in Spanien und Liste der Städte in Portugal",
+    "thema": "Stadt in Spanien oder Portugal",
+    "buchstabe": "S",
+    "antworten": [
+      {
+        "antwort": "Sevilla",
+        "aliase": []
+      },
+      {
+        "antwort": "Santander",
+        "aliase": []
+      },
+      {
+        "antwort": "Salamanca",
+        "aliase": []
+      },
+      {
+        "antwort": "San Sebastián",
+        "aliase": ["San Sebastian"]
+      },
+      {
+        "antwort": "Saragossa",
+        "aliase": []
+      },
+      {
+        "antwort": "Santiago de Compostela",
+        "aliase": ["Santiago"]
+      },
+      {
+        "antwort": "Segovia",
+        "aliase": []
+      },
+      {
+        "antwort": "Sitges",
+        "aliase": []
+      },
+      {
+        "antwort": "Sabadell",
+        "aliase": []
+      },
+      {
+        "antwort": "Salou",
+        "aliase": []
+      },
+      {
+        "antwort": "Soria",
+        "aliase": []
+      },
+      {
+        "antwort": "Santa Cruz de Tenerife",
+        "aliase": ["Santa Cruz"]
+      },
+      {
+        "antwort": "Setúbal",
+        "aliase": ["Setubal"]
+      },
+      {
+        "antwort": "Sintra",
+        "aliase": []
+      },
+      {
+        "antwort": "Silves",
+        "aliase": []
+      },
+      {
+        "antwort": "Sagres",
+        "aliase": []
+      },
+      {
+        "antwort": "Sagunt",
+        "aliase": ["Sagunto"]
+      },
+      {
+        "antwort": "Sóller",
+        "aliase": ["Soller"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000272",
+    "spiel": "exot",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste von Philosophen",
+    "thema": "Philosoph oder Philosophin (Nachname)",
+    "buchstabe": "H",
+    "antworten": [
+      {
+        "antwort": "Hegel",
+        "aliase": ["Georg Wilhelm Friedrich Hegel"]
+      },
+      {
+        "antwort": "Heidegger",
+        "aliase": ["Martin Heidegger"]
+      },
+      {
+        "antwort": "Hume",
+        "aliase": ["David Hume"]
+      },
+      {
+        "antwort": "Hobbes",
+        "aliase": ["Thomas Hobbes"]
+      },
+      {
+        "antwort": "Herder",
+        "aliase": ["Johann Gottfried Herder"]
+      },
+      {
+        "antwort": "Habermas",
+        "aliase": ["Jürgen Habermas"]
+      },
+      {
+        "antwort": "Husserl",
+        "aliase": ["Edmund Husserl"]
+      },
+      {
+        "antwort": "Heraklit",
+        "aliase": ["Heraklit von Ephesos", "Heraclitus"]
+      },
+      {
+        "antwort": "Horkheimer",
+        "aliase": ["Max Horkheimer"]
+      },
+      {
+        "antwort": "Hamann",
+        "aliase": ["Johann Georg Hamann"]
+      },
+      {
+        "antwort": "Hypatia",
+        "aliase": []
+      },
+      {
+        "antwort": "Hartmann",
+        "aliase": ["Nicolai Hartmann", "Eduard von Hartmann"]
+      },
+      {
+        "antwort": "Hutcheson",
+        "aliase": ["Francis Hutcheson"]
+      },
+      {
+        "antwort": "Han",
+        "aliase": ["Byung-Chul Han"]
+      },
+      {
+        "antwort": "Honneth",
+        "aliase": ["Axel Honneth"]
+      },
+      {
+        "antwort": "Helvétius",
+        "aliase": ["Helvetius"]
+      },
+      {
+        "antwort": "Holbach",
+        "aliase": []
+      },
+      {
+        "antwort": "Herbart",
+        "aliase": ["Johann Friedrich Herbart"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000273",
+    "spiel": "exot",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Italienische Küche",
+    "thema": "Italienische Spezialität (ohne Pasta)",
+    "buchstabe": "P",
+    "antworten": [
+      {
+        "antwort": "Pizza",
+        "aliase": []
+      },
+      {
+        "antwort": "Panettone",
+        "aliase": []
+      },
+      {
+        "antwort": "Panna cotta",
+        "aliase": ["Pannacotta"]
+      },
+      {
+        "antwort": "Parmigiana",
+        "aliase": ["Parmigiana di melanzane"]
+      },
+      {
+        "antwort": "Pesto",
+        "aliase": []
+      },
+      {
+        "antwort": "Polenta",
+        "aliase": []
+      },
+      {
+        "antwort": "Prosciutto",
+        "aliase": []
+      },
+      {
+        "antwort": "Panzanella",
+        "aliase": []
+      },
+      {
+        "antwort": "Piadina",
+        "aliase": []
+      },
+      {
+        "antwort": "Porchetta",
+        "aliase": []
+      },
+      {
+        "antwort": "Panforte",
+        "aliase": []
+      },
+      {
+        "antwort": "Pandoro",
+        "aliase": []
+      },
+      {
+        "antwort": "Peperonata",
+        "aliase": []
+      },
+      {
+        "antwort": "Pecorino",
+        "aliase": []
+      },
+      {
+        "antwort": "Provolone",
+        "aliase": []
+      },
+      {
+        "antwort": "Pinsa",
+        "aliase": []
+      },
+      {
+        "antwort": "Panzerotti",
+        "aliase": ["Panzerotto"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000274",
+    "spiel": "exot",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste musikalischer Vortragsbezeichnungen; Duden",
+    "thema": "Fachbegriff aus der Musik",
+    "buchstabe": "C",
+    "antworten": [
+      {
+        "antwort": "Crescendo",
+        "aliase": []
+      },
+      {
+        "antwort": "Coda",
+        "aliase": []
+      },
+      {
+        "antwort": "Cantabile",
+        "aliase": []
+      },
+      {
+        "antwort": "Capriccio",
+        "aliase": []
+      },
+      {
+        "antwort": "Cantus firmus",
+        "aliase": []
+      },
+      {
+        "antwort": "Chromatik",
+        "aliase": ["chromatisch"]
+      },
+      {
+        "antwort": "Choral",
+        "aliase": []
+      },
+      {
+        "antwort": "Chaconne",
+        "aliase": ["Ciaccona"]
+      },
+      {
+        "antwort": "Cadenza",
+        "aliase": []
+      },
+      {
+        "antwort": "Col legno",
+        "aliase": []
+      },
+      {
+        "antwort": "Con brio",
+        "aliase": []
+      },
+      {
+        "antwort": "Con moto",
+        "aliase": []
+      },
+      {
+        "antwort": "Cluster",
+        "aliase": []
+      },
+      {
+        "antwort": "Concerto grosso",
+        "aliase": ["Concerto"]
+      },
+      {
+        "antwort": "Continuo",
+        "aliase": ["Basso continuo"]
+      },
+      {
+        "antwort": "Calando",
+        "aliase": []
+      },
+      {
+        "antwort": "Cantilena",
+        "aliase": []
+      },
+      {
+        "antwort": "Comodo",
+        "aliase": []
+      },
+      {
+        "antwort": "Chanson",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000275",
+    "spiel": "exot",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste bekannter Architekten",
+    "thema": "Architekt oder Architektin (Nachname)",
+    "buchstabe": "G",
+    "antworten": [
+      {
+        "antwort": "Gaudí",
+        "aliase": ["Gaudi", "Antoni Gaudí"]
+      },
+      {
+        "antwort": "Gehry",
+        "aliase": ["Frank Gehry"]
+      },
+      {
+        "antwort": "Gropius",
+        "aliase": ["Walter Gropius"]
+      },
+      {
+        "antwort": "Garnier",
+        "aliase": ["Charles Garnier", "Tony Garnier"]
+      },
+      {
+        "antwort": "Gilly",
+        "aliase": ["Friedrich Gilly"]
+      },
+      {
+        "antwort": "Gärtner",
+        "aliase": ["Gartner", "Friedrich von Gärtner"]
+      },
+      {
+        "antwort": "Graves",
+        "aliase": ["Michael Graves"]
+      },
+      {
+        "antwort": "Grimshaw",
+        "aliase": ["Nicholas Grimshaw"]
+      },
+      {
+        "antwort": "Gerkan",
+        "aliase": ["Meinhard von Gerkan"]
+      },
+      {
+        "antwort": "Gilbert",
+        "aliase": ["Cass Gilbert"]
+      },
+      {
+        "antwort": "Guimard",
+        "aliase": ["Hector Guimard"]
+      },
+      {
+        "antwort": "Gabriel",
+        "aliase": ["Ange-Jacques Gabriel"]
+      },
+      {
+        "antwort": "Gibbs",
+        "aliase": ["James Gibbs"]
+      },
+      {
+        "antwort": "Gray",
+        "aliase": ["Eileen Gray"]
+      },
+      {
+        "antwort": "Gigon",
+        "aliase": ["Annette Gigon"]
+      },
+      {
+        "antwort": "Gang",
+        "aliase": ["Jeanne Gang"]
+      },
+      {
+        "antwort": "Gwathmey",
+        "aliase": ["Charles Gwathmey"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000276",
+    "spiel": "exot",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste der Sprachen der Welt",
+    "thema": "Sprache",
+    "buchstabe": "K",
+    "antworten": [
+      {
+        "antwort": "Kroatisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Koreanisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Kurdisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Katalanisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Kasachisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Kantonesisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Kirgisisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Khmer",
+        "aliase": []
+      },
+      {
+        "antwort": "Kisuaheli",
+        "aliase": ["Kiswahili"]
+      },
+      {
+        "antwort": "Kornisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Kymrisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Kinyarwanda",
+        "aliase": []
+      },
+      {
+        "antwort": "Kannada",
+        "aliase": []
+      },
+      {
+        "antwort": "Kaschubisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Kikuyu",
+        "aliase": []
+      },
+      {
+        "antwort": "Koptisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Konkani",
+        "aliase": []
+      },
+      {
+        "antwort": "Karelisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Kalmückisch",
+        "aliase": ["Kalmuckisch"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000277",
+    "spiel": "exot",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste deutschsprachiger Schriftsteller und Liste von Schriftstellern",
+    "thema": "Autor oder Autorin (Nachname)",
+    "buchstabe": "F",
+    "antworten": [
+      {
+        "antwort": "Fontane",
+        "aliase": ["Theodor Fontane"]
+      },
+      {
+        "antwort": "Frisch",
+        "aliase": ["Max Frisch"]
+      },
+      {
+        "antwort": "Fallada",
+        "aliase": ["Hans Fallada"]
+      },
+      {
+        "antwort": "Faulkner",
+        "aliase": ["William Faulkner"]
+      },
+      {
+        "antwort": "Fitzgerald",
+        "aliase": ["F. Scott Fitzgerald"]
+      },
+      {
+        "antwort": "Flaubert",
+        "aliase": ["Gustave Flaubert"]
+      },
+      {
+        "antwort": "Fried",
+        "aliase": ["Erich Fried"]
+      },
+      {
+        "antwort": "Freytag",
+        "aliase": ["Gustav Freytag"]
+      },
+      {
+        "antwort": "Fouqué",
+        "aliase": ["Fouque"]
+      },
+      {
+        "antwort": "Feuchtwanger",
+        "aliase": ["Lion Feuchtwanger"]
+      },
+      {
+        "antwort": "Fleming",
+        "aliase": ["Ian Fleming"]
+      },
+      {
+        "antwort": "Follett",
+        "aliase": ["Ken Follett"]
+      },
+      {
+        "antwort": "Funke",
+        "aliase": ["Cornelia Funke"]
+      },
+      {
+        "antwort": "Fitzek",
+        "aliase": ["Sebastian Fitzek"]
+      },
+      {
+        "antwort": "Frank",
+        "aliase": ["Anne Frank"]
+      },
+      {
+        "antwort": "Franzen",
+        "aliase": ["Jonathan Franzen"]
+      },
+      {
+        "antwort": "Ferrante",
+        "aliase": ["Elena Ferrante"]
+      },
+      {
+        "antwort": "Fosse",
+        "aliase": ["Jon Fosse"]
+      },
+      {
+        "antwort": "Fo",
+        "aliase": ["Dario Fo"]
+      },
+      {
+        "antwort": "Fühmann",
+        "aliase": ["Fuhmann", "Franz Fühmann"]
+      },
+      {
+        "antwort": "Fleißer",
+        "aliase": ["Marieluise Fleißer"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000278",
+    "spiel": "exot",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Liste von Malern",
+    "thema": "Maler oder Malerin (Nachname)",
+    "buchstabe": "H",
+    "antworten": [
+      {
+        "antwort": "Hopper",
+        "aliase": ["Edward Hopper"]
+      },
+      {
+        "antwort": "Holbein",
+        "aliase": ["Hans Holbein"]
+      },
+      {
+        "antwort": "Hockney",
+        "aliase": ["David Hockney"]
+      },
+      {
+        "antwort": "Hals",
+        "aliase": ["Frans Hals"]
+      },
+      {
+        "antwort": "Hundertwasser",
+        "aliase": ["Friedensreich Hundertwasser"]
+      },
+      {
+        "antwort": "Hirst",
+        "aliase": ["Damien Hirst"]
+      },
+      {
+        "antwort": "Hodler",
+        "aliase": ["Ferdinand Hodler"]
+      },
+      {
+        "antwort": "Hogarth",
+        "aliase": ["William Hogarth"]
+      },
+      {
+        "antwort": "Heckel",
+        "aliase": ["Erich Heckel"]
+      },
+      {
+        "antwort": "Hartung",
+        "aliase": ["Hans Hartung"]
+      },
+      {
+        "antwort": "Höch",
+        "aliase": ["Hoch", "Hannah Höch"]
+      },
+      {
+        "antwort": "Hobbema",
+        "aliase": ["Meindert Hobbema"]
+      },
+      {
+        "antwort": "Hooch",
+        "aliase": ["Pieter de Hooch"]
+      },
+      {
+        "antwort": "Hassam",
+        "aliase": ["Childe Hassam"]
+      },
+      {
+        "antwort": "Hokusai",
+        "aliase": ["Katsushika Hokusai"]
+      },
+      {
+        "antwort": "Hiroshige",
+        "aliase": ["Utagawa Hiroshige"]
+      },
+      {
+        "antwort": "Hammershøi",
+        "aliase": ["Hammershoi", "Vilhelm Hammershøi"]
+      },
+      {
+        "antwort": "Hofer",
+        "aliase": ["Karl Hofer"]
+      },
+      {
+        "antwort": "Hausmann",
+        "aliase": ["Raoul Hausmann"]
+      }
+    ]
+  }
+]

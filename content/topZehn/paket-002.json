@@ -1,0 +1,1520 @@
+[
+  {
+    "id": "top-000101",
+    "spiel": "topZehn",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Fahrzeug-Zulassungsverordnung, Anlage 1 (Unterscheidungszeichen); Kraftfahrt-Bundesamt",
+    "stand": 2025,
+    "titel": "Die Städte hinter den einbuchstabigen Autokennzeichen von A bis K",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Augsburg",
+        "aliase": ["A"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Berlin",
+        "aliase": ["B"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Chemnitz",
+        "aliase": ["C"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Düsseldorf",
+        "aliase": ["D"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Essen",
+        "aliase": ["E"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Frankfurt am Main",
+        "aliase": ["Frankfurt", "F"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Gera",
+        "aliase": ["G"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Hannover",
+        "aliase": ["H", "Region Hannover"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Jena",
+        "aliase": ["J"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Köln",
+        "aliase": ["K"]
+      }
+    ]
+  },
+  {
+    "id": "top-000102",
+    "spiel": "topZehn",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Beutelspacher, Kryptologie (Buchstabenhäufigkeit im Deutschen); Wikipedia „Buchstabenhäufigkeit“",
+    "stand": 2025,
+    "titel": "Die 10 häufigsten Buchstaben in deutschen Texten",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "E",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "N",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "I",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "S",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "R",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "A",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "T",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "D",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "H",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "U",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000103",
+    "spiel": "topZehn",
+    "kategorie": "Sport",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "FIFA, Liste der Fußball-Weltmeisterschaften",
+    "stand": 2025,
+    "titel": "Die Gastgeber der 10 Fußball-Weltmeisterschaften von 1986 bis 2022",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Mexiko",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Italien",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "USA",
+        "aliase": ["Vereinigte Staaten", "Amerika"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Frankreich",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "Japan und Südkorea",
+        "aliase": ["Japan", "Südkorea", "Korea", "Japan/Südkorea"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Deutschland",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Südafrika",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "Brasilien",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "Russland",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "Katar",
+        "aliase": ["Qatar"]
+      }
+    ]
+  },
+  {
+    "id": "top-000104",
+    "spiel": "topZehn",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "CIA World Factbook, Area (Gesamtfläche); Wikipedia „Liste der Staaten Afrikas“",
+    "stand": 2025,
+    "titel": "Die 10 flächengrößten Länder Afrikas",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Algerien",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Demokratische Republik Kongo",
+        "aliase": ["Kongo", "DR Kongo", "Kongo-Kinshasa"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Sudan",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "Libyen",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "Tschad",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "Niger",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Angola",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "Mali",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "Südafrika",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "Äthiopien",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000105",
+    "spiel": "topZehn",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Statistics Canada, Bevölkerungsschätzung 2024",
+    "stand": 2024,
+    "titel": "Die 10 Provinzen Kanadas nach Einwohnerzahl",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Ontario",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Québec",
+        "aliase": ["Quebec"]
+      },
+      {
+        "rang": 3,
+        "antwort": "British Columbia",
+        "aliase": ["Britisch-Kolumbien"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Alberta",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "Manitoba",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "Saskatchewan",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Nova Scotia",
+        "aliase": ["Neuschottland"]
+      },
+      {
+        "rang": 8,
+        "antwort": "New Brunswick",
+        "aliase": ["Neubraunschweig"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Neufundland und Labrador",
+        "aliase": ["Neufundland", "Newfoundland", "Newfoundland and Labrador", "Labrador"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Prince Edward Island",
+        "aliase": ["Prinz-Edward-Insel"]
+      }
+    ]
+  },
+  {
+    "id": "top-000106",
+    "spiel": "topZehn",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "U.S. Census Bureau, State Area Measurements (Gesamtfläche inkl. Wasser)",
+    "stand": 2020,
+    "titel": "Die 10 flächengrößten Bundesstaaten der USA (Gesamtfläche)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Alaska",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Texas",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "Kalifornien",
+        "aliase": ["California"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Montana",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "New Mexico",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "Arizona",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Nevada",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "Colorado",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "Oregon",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "Wyoming",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000107",
+    "spiel": "topZehn",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "National Archives (USA), Ratifizierung der Verfassung durch die Staaten",
+    "stand": 2025,
+    "titel": "Die ersten 10 US-Bundesstaaten nach Ratifizierung der Verfassung (1787/88)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Delaware",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Pennsylvania",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "New Jersey",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "Georgia",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "Connecticut",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "Massachusetts",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Maryland",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "South Carolina",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "New Hampshire",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "Virginia",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000108",
+    "spiel": "topZehn",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "NASA, Apollo-Missionen 11 bis 16",
+    "stand": 2025,
+    "titel": "Die ersten 10 Menschen auf dem Mond in der Reihenfolge ihres Ausstiegs",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Neil Armstrong",
+        "aliase": ["Armstrong"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Buzz Aldrin",
+        "aliase": ["Aldrin", "Edwin Aldrin"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Pete Conrad",
+        "aliase": ["Conrad", "Charles Conrad"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Alan Bean",
+        "aliase": ["Bean"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Alan Shepard",
+        "aliase": ["Shepard"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Edgar Mitchell",
+        "aliase": ["Mitchell"]
+      },
+      {
+        "rang": 7,
+        "antwort": "David Scott",
+        "aliase": ["Scott"]
+      },
+      {
+        "rang": 8,
+        "antwort": "James Irwin",
+        "aliase": ["Irwin"]
+      },
+      {
+        "rang": 9,
+        "antwort": "John Young",
+        "aliase": ["Young"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Charles Duke",
+        "aliase": ["Duke"]
+      }
+    ]
+  },
+  {
+    "id": "top-000109",
+    "spiel": "topZehn",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Liste der hellsten Sterne“ (scheinbare Helligkeit; Beteigeuze ist veränderlich)",
+    "stand": 2025,
+    "titel": "Die 10 hellsten Sterne am Nachthimmel (ohne Sonne)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Sirius",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Canopus",
+        "aliase": ["Kanopus"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Alpha Centauri",
+        "aliase": ["Rigil Kentaurus", "Toliman"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Arktur",
+        "aliase": ["Arcturus", "Arkturus"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Wega",
+        "aliase": ["Vega"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Capella",
+        "aliase": ["Kapella"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Rigel",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "Prokyon",
+        "aliase": ["Procyon"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Achernar",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "Beteigeuze",
+        "aliase": ["Betelgeuse"]
+      }
+    ]
+  },
+  {
+    "id": "top-000110",
+    "spiel": "topZehn",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "CRC Handbook of Chemistry and Physics, Abundance of Elements in the Earth's Crust",
+    "stand": 2025,
+    "titel": "Die 10 häufigsten chemischen Elemente der Erdkruste nach Masse",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Sauerstoff",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Silicium",
+        "aliase": ["Silizium"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Aluminium",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "Eisen",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "Calcium",
+        "aliase": ["Kalzium"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Natrium",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Magnesium",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "Kalium",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "Titan",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "Wasserstoff",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000111",
+    "spiel": "topZehn",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "WMO, International Cloud Atlas (10 Gattungen)",
+    "stand": 2025,
+    "titel": "Die 10 Wolkengattungen in der Reihenfolge des Internationalen Wolkenatlas",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Cirrus",
+        "aliase": ["Zirrus"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Cirrocumulus",
+        "aliase": ["Zirrokumulus"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Cirrostratus",
+        "aliase": ["Zirrostratus"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Altocumulus",
+        "aliase": ["Altokumulus"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Altostratus",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "Nimbostratus",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Stratocumulus",
+        "aliase": ["Stratokumulus"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Stratus",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "Cumulus",
+        "aliase": ["Kumulus"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Cumulonimbus",
+        "aliase": ["Kumulonimbus"]
+      }
+    ]
+  },
+  {
+    "id": "top-000112",
+    "spiel": "topZehn",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "NABU und LBV, Vogel des Jahres",
+    "stand": 2025,
+    "titel": "Die Vögel des Jahres in Deutschland von 2016 bis 2025",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Stieglitz",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Waldkauz",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "Star",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "Feldlerche",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "Turteltaube",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "Rotkehlchen",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Wiedehopf",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "Braunkehlchen",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "Kiebitz",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "Hausrotschwanz",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000113",
+    "spiel": "topZehn",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "IOC, Olympische Winterspiele 1924 bis 1972",
+    "stand": 2025,
+    "titel": "Die ersten 10 Austragungsorte Olympischer Winterspiele (jeder Ort einmal)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Chamonix",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "St. Moritz",
+        "aliase": ["Sankt Moritz"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Lake Placid",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "Garmisch-Partenkirchen",
+        "aliase": ["Garmisch"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Oslo",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "Cortina d'Ampezzo",
+        "aliase": ["Cortina"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Squaw Valley",
+        "aliase": ["Palisades Tahoe"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Innsbruck",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "Grenoble",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "Sapporo",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000114",
+    "spiel": "topZehn",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "FIDE / Wikipedia „Schachweltmeisterschaft“",
+    "stand": 2025,
+    "titel": "Die ersten 10 Schachweltmeister ab Botwinnik (klassische Linie)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Michail Botwinnik",
+        "aliase": ["Botwinnik", "Botvinnik"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Wassili Smyslow",
+        "aliase": ["Smyslow", "Smyslov"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Michail Tal",
+        "aliase": ["Tal"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Tigran Petrosjan",
+        "aliase": ["Petrosjan", "Petrosian"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Boris Spasski",
+        "aliase": ["Spasski", "Spassky"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Bobby Fischer",
+        "aliase": ["Fischer"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Anatoli Karpow",
+        "aliase": ["Karpow", "Karpov"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Garri Kasparow",
+        "aliase": ["Kasparow", "Kasparov"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Wladimir Kramnik",
+        "aliase": ["Kramnik"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Viswanathan Anand",
+        "aliase": ["Anand"]
+      }
+    ]
+  },
+  {
+    "id": "top-000115",
+    "spiel": "topZehn",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Christopher Nolan“, Filmografie",
+    "stand": 2025,
+    "titel": "Die ersten 10 Spielfilme von Christopher Nolan in Erscheinungsreihenfolge",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Following",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Memento",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "Insomnia",
+        "aliase": ["Insomnia – Schlaflos"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Batman Begins",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "Prestige",
+        "aliase": ["The Prestige", "Prestige – Die Meister der Magie"]
+      },
+      {
+        "rang": 6,
+        "antwort": "The Dark Knight",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Inception",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "The Dark Knight Rises",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "Interstellar",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "Dunkirk",
+        "aliase": ["Dünkirchen"]
+      }
+    ]
+  },
+  {
+    "id": "top-000116",
+    "spiel": "topZehn",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "RTL, Deutschland sucht den Superstar (Staffeln 1 bis 10, 2003–2013)",
+    "stand": 2025,
+    "titel": "Die Sieger der ersten 10 Staffeln von „Deutschland sucht den Superstar“",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Alexander Klaws",
+        "aliase": ["Klaws"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Elli Erl",
+        "aliase": ["Erl"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Tobias Regner",
+        "aliase": ["Regner"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Mark Medlock",
+        "aliase": ["Medlock"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Thomas Godoj",
+        "aliase": ["Godoj"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Daniel Schuhmacher",
+        "aliase": ["Schuhmacher"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Mehrzad Marashi",
+        "aliase": ["Marashi"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Pietro Lombardi",
+        "aliase": ["Lombardi"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Luca Hänni",
+        "aliase": ["Hänni"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Beatrice Egli",
+        "aliase": ["Egli"]
+      }
+    ]
+  },
+  {
+    "id": "top-000117",
+    "spiel": "topZehn",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "EBU, eurovision.tv (2020 ausgefallen)",
+    "stand": 2025,
+    "titel": "Die Gewinner des Eurovision Song Contest von 2015 bis 2025 (Interpreten)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Måns Zelmerlöw",
+        "aliase": ["Mans Zelmerlöw", "Zelmerlöw"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Jamala",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "Salvador Sobral",
+        "aliase": ["Sobral"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Netta",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "Duncan Laurence",
+        "aliase": ["Laurence"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Måneskin",
+        "aliase": ["Maneskin"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Kalush Orchestra",
+        "aliase": ["Kalush"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Loreen",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "Nemo",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "JJ",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000118",
+    "spiel": "topZehn",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Bayreuther Festspiele, Werke im Festspielkanon",
+    "stand": 2025,
+    "titel": "Wagners 10 Opern vom Fliegenden Holländer bis Parsifal nach Uraufführung",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Der fliegende Holländer",
+        "aliase": ["Fliegende Holländer"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Tannhäuser",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "Lohengrin",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "Tristan und Isolde",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "Die Meistersinger von Nürnberg",
+        "aliase": ["Meistersinger"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Das Rheingold",
+        "aliase": ["Rheingold"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Die Walküre",
+        "aliase": ["Walküre"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Siegfried",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "Götterdämmerung",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "Parsifal",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000119",
+    "spiel": "topZehn",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "CTBUH Skyscraper Center, Tallest Buildings (Architekturhöhe)",
+    "stand": 2025,
+    "titel": "Die 10 höchsten Gebäude der Welt (bei gleicher Höhe das ältere zuerst)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Burj Khalifa",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Merdeka 118",
+        "aliase": ["Merdeka"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Shanghai Tower",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "Abraj al-Bait",
+        "aliase": ["Makkah Royal Clock Tower", "Mekka Royal Clock Tower"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Ping An Finance Center",
+        "aliase": ["Ping An"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Lotte World Tower",
+        "aliase": ["Lotte"]
+      },
+      {
+        "rang": 7,
+        "antwort": "One World Trade Center",
+        "aliase": ["One WTC", "Freedom Tower"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Guangzhou CTF Finance Centre",
+        "aliase": ["Guangzhou CTF"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Tianjin CTF Finance Centre",
+        "aliase": ["Tianjin CTF"]
+      },
+      {
+        "rang": 10,
+        "antwort": "CITIC Tower",
+        "aliase": ["China Zun"]
+      }
+    ]
+  },
+  {
+    "id": "top-000120",
+    "spiel": "topZehn",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Nobelstiftung, nobelprize.org",
+    "stand": 2024,
+    "titel": "Die Literaturnobelpreisträger der Jahre 2015 bis 2024",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Swetlana Alexijewitsch",
+        "aliase": ["Alexijewitsch", "Svetlana Alexievich"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Bob Dylan",
+        "aliase": ["Dylan"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Kazuo Ishiguro",
+        "aliase": ["Ishiguro"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Olga Tokarczuk",
+        "aliase": ["Tokarczuk"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Peter Handke",
+        "aliase": ["Handke"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Louise Glück",
+        "aliase": ["Glück"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Abdulrazak Gurnah",
+        "aliase": ["Gurnah"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Annie Ernaux",
+        "aliase": ["Ernaux"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Jon Fosse",
+        "aliase": ["Fosse"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Han Kang",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000121",
+    "spiel": "topZehn",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Gesellschaft für deutsche Sprache, Wort des Jahres",
+    "stand": 2014,
+    "titel": "Die Wörter des Jahres der GfdS von 2005 bis 2014",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Bundeskanzlerin",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Fanmeile",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "Klimakatastrophe",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "Finanzkrise",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "Abwrackprämie",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "Wutbürger",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Stresstest",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "Rettungsroutine",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "GroKo",
+        "aliase": ["Große Koalition"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Lichtgrenze",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000122",
+    "spiel": "topZehn",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Grundgesetz für die Bundesrepublik Deutschland, Art. 1–10",
+    "stand": 2025,
+    "titel": "Die Grundrechte der Artikel 1 bis 10 des Grundgesetzes",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Menschenwürde",
+        "aliase": ["Würde des Menschen", "Schutz der Menschenwürde"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Freie Entfaltung der Persönlichkeit",
+        "aliase": [
+          "Persönlichkeitsrecht",
+          "Recht auf Leben",
+          "Körperliche Unversehrtheit",
+          "Freiheit der Person",
+          "Handlungsfreiheit"
+        ]
+      },
+      {
+        "rang": 3,
+        "antwort": "Gleichheit vor dem Gesetz",
+        "aliase": [
+          "Gleichheit",
+          "Gleichberechtigung",
+          "Gleichheitsgrundsatz",
+          "Diskriminierungsverbot"
+        ]
+      },
+      {
+        "rang": 4,
+        "antwort": "Glaubensfreiheit",
+        "aliase": [
+          "Religionsfreiheit",
+          "Gewissensfreiheit",
+          "Bekenntnisfreiheit",
+          "Kriegsdienstverweigerung"
+        ]
+      },
+      {
+        "rang": 5,
+        "antwort": "Meinungsfreiheit",
+        "aliase": [
+          "Pressefreiheit",
+          "Kunstfreiheit",
+          "Wissenschaftsfreiheit",
+          "Informationsfreiheit",
+          "Rundfunkfreiheit",
+          "Zensurverbot"
+        ]
+      },
+      {
+        "rang": 6,
+        "antwort": "Ehe und Familie",
+        "aliase": ["Schutz von Ehe und Familie", "Ehe", "Familie", "Elternrecht"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Schulwesen",
+        "aliase": ["Schule", "Schulaufsicht", "Religionsunterricht", "Privatschulen"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Versammlungsfreiheit",
+        "aliase": ["Versammlungsrecht"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Vereinigungsfreiheit",
+        "aliase": ["Koalitionsfreiheit", "Vereinsfreiheit"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Briefgeheimnis",
+        "aliase": ["Postgeheimnis", "Fernmeldegeheimnis", "Brief-, Post- und Fernmeldegeheimnis"]
+      }
+    ]
+  },
+  {
+    "id": "top-000124",
+    "spiel": "topZehn",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Internationale Skatordnung (Deutscher Skatverband)",
+    "stand": 2025,
+    "titel": "Die ersten 10 Reizwerte beim Skat, vom kleinsten an",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "18",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "20",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "22",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "23",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "24",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "27",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "30",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "33",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "35",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "36",
+        "aliase": []
+      }
+    ]
+  }
+]

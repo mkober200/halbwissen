@@ -36,6 +36,51 @@ import ichTrauMirDasZu001 from '../../content/ichTrauMirDasZu/paket-001.json';
 import ichTrauMirDasZu002 from '../../content/ichTrauMirDasZu/paket-002.json';
 import erfundeneWahrheit001 from '../../content/erfundeneWahrheit/paket-001.json';
 import umrisseFlaggen001 from '../../content/umrisseFlaggen/paket-001.json';
+import fachgebiet003 from '../../content/fachgebiet/paket-003.json';
+import fachgebiet004 from '../../content/fachgebiet/paket-004.json';
+import fachgebiet005 from '../../content/fachgebiet/paket-005.json';
+import finale003 from '../../content/finale/paket-003.json';
+import fuenfHinweise003 from '../../content/fuenfHinweise/paket-003.json';
+import fuenfHinweise004 from '../../content/fuenfHinweise/paket-004.json';
+import glaubstDuMir003 from '../../content/glaubstDuMir/paket-003.json';
+import glaubstDuMir004 from '../../content/glaubstDuMir/paket-004.json';
+import schaetzWette003 from '../../content/schaetzWette/paket-003.json';
+import schaetzWette004 from '../../content/schaetzWette/paket-004.json';
+import emojiRaetsel002 from '../../content/emojiRaetsel/paket-002.json';
+import emojiRaetsel003 from '../../content/emojiRaetsel/paket-003.json';
+import erfundeneWahrheit002 from '../../content/erfundeneWahrheit/paket-002.json';
+import exot003 from '../../content/exot/paket-003.json';
+import ichTrauMirDasZu003 from '../../content/ichTrauMirDasZu/paket-003.json';
+import summen003 from '../../content/summen/paket-003.json';
+import summen004 from '../../content/summen/paket-004.json';
+import topZehn002 from '../../content/topZehn/paket-002.json';
+import zeitstrahl003 from '../../content/zeitstrahl/paket-003.json';
+import zeitstrahl004 from '../../content/zeitstrahl/paket-004.json';
+import emojiRaetsel004 from '../../content/emojiRaetsel/paket-004.json';
+import emojiRaetsel005 from '../../content/emojiRaetsel/paket-005.json';
+import erfundeneWahrheit003 from '../../content/erfundeneWahrheit/paket-003.json';
+import exot004 from '../../content/exot/paket-004.json';
+import exot005 from '../../content/exot/paket-005.json';
+import fachgebiet006 from '../../content/fachgebiet/paket-006.json';
+import fachgebiet007 from '../../content/fachgebiet/paket-007.json';
+import finale004 from '../../content/finale/paket-004.json';
+import finale005 from '../../content/finale/paket-005.json';
+import fuenfHinweise005 from '../../content/fuenfHinweise/paket-005.json';
+import fuenfHinweise006 from '../../content/fuenfHinweise/paket-006.json';
+import fuenfHinweise007 from '../../content/fuenfHinweise/paket-007.json';
+import glaubstDuMir005 from '../../content/glaubstDuMir/paket-005.json';
+import glaubstDuMir006 from '../../content/glaubstDuMir/paket-006.json';
+import ichTrauMirDasZu004 from '../../content/ichTrauMirDasZu/paket-004.json';
+import ichTrauMirDasZu005 from '../../content/ichTrauMirDasZu/paket-005.json';
+import schaetzWette005 from '../../content/schaetzWette/paket-005.json';
+import schaetzWette006 from '../../content/schaetzWette/paket-006.json';
+import summen005 from '../../content/summen/paket-005.json';
+import summen006 from '../../content/summen/paket-006.json';
+import summen007 from '../../content/summen/paket-007.json';
+import topZehn003 from '../../content/topZehn/paket-003.json';
+import topZehn004 from '../../content/topZehn/paket-004.json';
+import zeitstrahl005 from '../../content/zeitstrahl/paket-005.json';
+import zeitstrahl006 from '../../content/zeitstrahl/paket-006.json';
 import { type InhaltsSpiel, SPIEL_SCHEMAS } from './registry';
 import type { Pools } from './ziehen';
 
@@ -74,6 +119,51 @@ export const GEBUENDELTE_DATEIEN: Readonly<Record<string, unknown>> = {
   'fuenfHinweise/paket-002.json': fuenfHinweise002,
   'ichTrauMirDasZu/paket-001.json': ichTrauMirDasZu001,
   'ichTrauMirDasZu/paket-002.json': ichTrauMirDasZu002,
+  'fachgebiet/paket-003.json': fachgebiet003,
+  'fachgebiet/paket-004.json': fachgebiet004,
+  'fachgebiet/paket-005.json': fachgebiet005,
+  'finale/paket-003.json': finale003,
+  'fuenfHinweise/paket-003.json': fuenfHinweise003,
+  'fuenfHinweise/paket-004.json': fuenfHinweise004,
+  'glaubstDuMir/paket-003.json': glaubstDuMir003,
+  'glaubstDuMir/paket-004.json': glaubstDuMir004,
+  'schaetzWette/paket-003.json': schaetzWette003,
+  'schaetzWette/paket-004.json': schaetzWette004,
+  'emojiRaetsel/paket-002.json': emojiRaetsel002,
+  'emojiRaetsel/paket-003.json': emojiRaetsel003,
+  'erfundeneWahrheit/paket-002.json': erfundeneWahrheit002,
+  'exot/paket-003.json': exot003,
+  'ichTrauMirDasZu/paket-003.json': ichTrauMirDasZu003,
+  'summen/paket-003.json': summen003,
+  'summen/paket-004.json': summen004,
+  'topZehn/paket-002.json': topZehn002,
+  'zeitstrahl/paket-003.json': zeitstrahl003,
+  'zeitstrahl/paket-004.json': zeitstrahl004,
+  'emojiRaetsel/paket-004.json': emojiRaetsel004,
+  'emojiRaetsel/paket-005.json': emojiRaetsel005,
+  'erfundeneWahrheit/paket-003.json': erfundeneWahrheit003,
+  'exot/paket-004.json': exot004,
+  'exot/paket-005.json': exot005,
+  'fachgebiet/paket-006.json': fachgebiet006,
+  'fachgebiet/paket-007.json': fachgebiet007,
+  'finale/paket-004.json': finale004,
+  'finale/paket-005.json': finale005,
+  'fuenfHinweise/paket-005.json': fuenfHinweise005,
+  'fuenfHinweise/paket-006.json': fuenfHinweise006,
+  'fuenfHinweise/paket-007.json': fuenfHinweise007,
+  'glaubstDuMir/paket-005.json': glaubstDuMir005,
+  'glaubstDuMir/paket-006.json': glaubstDuMir006,
+  'ichTrauMirDasZu/paket-004.json': ichTrauMirDasZu004,
+  'ichTrauMirDasZu/paket-005.json': ichTrauMirDasZu005,
+  'schaetzWette/paket-005.json': schaetzWette005,
+  'schaetzWette/paket-006.json': schaetzWette006,
+  'summen/paket-005.json': summen005,
+  'summen/paket-006.json': summen006,
+  'summen/paket-007.json': summen007,
+  'topZehn/paket-003.json': topZehn003,
+  'topZehn/paket-004.json': topZehn004,
+  'zeitstrahl/paket-005.json': zeitstrahl005,
+  'zeitstrahl/paket-006.json': zeitstrahl006,
 };
 
 /**

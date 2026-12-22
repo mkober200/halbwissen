@@ -1,0 +1,522 @@
+[
+  {
+    "id": "top-000201",
+    "spiel": "topZehn",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Baum des Jahres – Dr. Silvius Wodarz Stiftung (baum-des-jahres.de)",
+    "stand": 2025,
+    "titel": "Baum des Jahres: die gekürten Arten 2016–2025, nach Jahr geordnet",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Winterlinde",
+        "aliase": ["Linde", "Winter-Linde"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Gemeine Fichte",
+        "aliase": ["Fichte"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Esskastanie",
+        "aliase": ["Edelkastanie", "Kastanie", "Marone"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Flatterulme",
+        "aliase": ["Flatter-Ulme", "Ulme"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Robinie",
+        "aliase": ["Scheinakazie"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Stechpalme",
+        "aliase": ["Ilex"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Rotbuche",
+        "aliase": ["Buche"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Moorbirke",
+        "aliase": ["Moor-Birke", "Birke"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Echte Mehlbeere",
+        "aliase": ["Mehlbeere"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Amerikanische Roteiche",
+        "aliase": ["Roteiche", "Eiche"]
+      }
+    ]
+  },
+  {
+    "id": "top-000202",
+    "spiel": "topZehn",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Nobelprize.org (Nobelpreise für Physik 1901–1907)",
+    "stand": 1907,
+    "titel": "Die ersten 10 Nobelpreisträger für Physik (1901 bis 1907)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Wilhelm Conrad Röntgen",
+        "aliase": ["Röntgen"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Hendrik Antoon Lorentz",
+        "aliase": ["Lorentz"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Pieter Zeeman",
+        "aliase": ["Zeeman"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Henri Becquerel",
+        "aliase": ["Becquerel"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Pierre Curie",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "Marie Curie",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Lord Rayleigh",
+        "aliase": ["Rayleigh", "John William Strutt"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Philipp Lenard",
+        "aliase": ["Lenard"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Joseph John Thomson",
+        "aliase": ["J. J. Thomson", "Thomson"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Albert A. Michelson",
+        "aliase": ["Michelson"]
+      }
+    ]
+  },
+  {
+    "id": "top-000203",
+    "spiel": "topZehn",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "NASA History Office; Encyclopaedia Britannica",
+    "stand": 1963,
+    "titel": "Die ersten 10 Menschen im Weltall in der Reihenfolge ihres Flugs",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Juri Gagarin",
+        "aliase": ["Gagarin", "Yuri Gagarin"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Alan Shepard",
+        "aliase": ["Shepard"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Gus Grissom",
+        "aliase": ["Grissom", "Virgil Grissom"]
+      },
+      {
+        "rang": 4,
+        "antwort": "German Titow",
+        "aliase": ["Titow", "Gherman Titov"]
+      },
+      {
+        "rang": 5,
+        "antwort": "John Glenn",
+        "aliase": ["Glenn"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Scott Carpenter",
+        "aliase": ["Carpenter"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Andrijan Nikolajew",
+        "aliase": ["Nikolajew"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Pawel Popowitsch",
+        "aliase": ["Popowitsch"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Wally Schirra",
+        "aliase": ["Schirra", "Walter Schirra"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Gordon Cooper",
+        "aliase": ["Cooper"]
+      }
+    ]
+  },
+  {
+    "id": "top-000204",
+    "spiel": "topZehn",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Bundesamt für Statistik (BFS), Arealstatistik der Kantone",
+    "stand": 2024,
+    "titel": "Die 10 flächengrößten Kantone der Schweiz",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Graubünden",
+        "aliase": ["Graubuenden"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Bern",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "Wallis",
+        "aliase": ["Valais"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Waadt",
+        "aliase": ["Vaud"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Tessin",
+        "aliase": ["Ticino"]
+      },
+      {
+        "rang": 6,
+        "antwort": "St. Gallen",
+        "aliase": ["Sankt Gallen"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Zürich",
+        "aliase": ["Zurich"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Freiburg",
+        "aliase": ["Fribourg"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Luzern",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "Aargau",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000205",
+    "spiel": "topZehn",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "kicker; DFL (Ewige Torjägerliste der Bundesliga)",
+    "stand": 2026,
+    "titel": "Die 10 erfolgreichsten Torschützen der Bundesliga-Geschichte",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Gerd Müller",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Robert Lewandowski",
+        "aliase": ["Lewandowski"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Klaus Fischer",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "Jupp Heynckes",
+        "aliase": ["Heynckes"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Manfred Burgsmüller",
+        "aliase": ["Burgsmüller"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Claudio Pizarro",
+        "aliase": ["Pizarro"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Ulf Kirsten",
+        "aliase": ["Kirsten"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Stefan Kuntz",
+        "aliase": ["Kuntz"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Klaus Allofs",
+        "aliase": ["Allofs"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Dieter Müller",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000206",
+    "spiel": "topZehn",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Queen Online (queenonline.com), Diskografie",
+    "stand": 1982,
+    "titel": "Die ersten 10 Studioalben von Queen in Erscheinungsreihenfolge",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Queen",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Queen II",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "Sheer Heart Attack",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "A Night at the Opera",
+        "aliase": ["Night at the Opera"]
+      },
+      {
+        "rang": 5,
+        "antwort": "A Day at the Races",
+        "aliase": ["Day at the Races"]
+      },
+      {
+        "rang": 6,
+        "antwort": "News of the World",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Jazz",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "The Game",
+        "aliase": ["Game"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Flash Gordon",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "Hot Space",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000207",
+    "spiel": "topZehn",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Europäische Kommission (Liste der früheren Präsidenten)",
+    "stand": 2004,
+    "titel": "Die ersten 10 Präsidenten der EWG- und EU-Kommission (ohne Übergangspräsident)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Walter Hallstein",
+        "aliase": ["Hallstein"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Jean Rey",
+        "aliase": ["Rey"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Franco Maria Malfatti",
+        "aliase": ["Malfatti"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Sicco Mansholt",
+        "aliase": ["Mansholt"]
+      },
+      {
+        "rang": 5,
+        "antwort": "François-Xavier Ortoli",
+        "aliase": ["Ortoli"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Roy Jenkins",
+        "aliase": ["Jenkins"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Gaston Thorn",
+        "aliase": ["Thorn"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Jacques Delors",
+        "aliase": ["Delors"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Jacques Santer",
+        "aliase": ["Santer"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Romano Prodi",
+        "aliase": ["Prodi"]
+      }
+    ]
+  },
+  {
+    "id": "top-000208",
+    "spiel": "topZehn",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Statistics Bureau of Japan, Volkszählung 2020",
+    "stand": 2020,
+    "titel": "Die 10 einwohnerstärksten Städte Japans (Tokio: 23 Bezirke)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Tokio",
+        "aliase": ["Tokyo", "Tōkyō"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Yokohama",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "Osaka",
+        "aliase": ["Ōsaka"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Nagoya",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "Sapporo",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "Fukuoka",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Kawasaki",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "Kobe",
+        "aliase": ["Kōbe"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Kyoto",
+        "aliase": ["Kyōto", "Kioto"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Saitama",
+        "aliase": []
+      }
+    ]
+  }
+]

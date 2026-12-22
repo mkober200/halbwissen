@@ -1,0 +1,2703 @@
+[
+  {
+    "id": "ex-000401",
+    "spiel": "exot",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "MacTutor History of Mathematics; Brockhaus",
+    "thema": "Mathematiker oder -in (Nachname)",
+    "buchstabe": "B",
+    "antworten": [
+      {
+        "antwort": "Bernoulli",
+        "aliase": ["Jakob Bernoulli", "Johann Bernoulli", "Daniel Bernoulli"]
+      },
+      {
+        "antwort": "Bolzano",
+        "aliase": ["Bernard Bolzano"]
+      },
+      {
+        "antwort": "Boole",
+        "aliase": ["George Boole"]
+      },
+      {
+        "antwort": "Banach",
+        "aliase": ["Stefan Banach"]
+      },
+      {
+        "antwort": "Bessel",
+        "aliase": ["Friedrich Wilhelm Bessel"]
+      },
+      {
+        "antwort": "Borel",
+        "aliase": ["Émile Borel"]
+      },
+      {
+        "antwort": "Brouwer",
+        "aliase": ["Luitzen Egbertus Jan Brouwer"]
+      },
+      {
+        "antwort": "Bombelli",
+        "aliase": ["Rafael Bombelli"]
+      },
+      {
+        "antwort": "Bolyai",
+        "aliase": ["János Bolyai", "Farkas Bolyai"]
+      },
+      {
+        "antwort": "Briggs",
+        "aliase": ["Henry Briggs"]
+      },
+      {
+        "antwort": "Birkhoff",
+        "aliase": ["George David Birkhoff"]
+      },
+      {
+        "antwort": "Bayes",
+        "aliase": ["Thomas Bayes"]
+      },
+      {
+        "antwort": "Bézout",
+        "aliase": ["Étienne Bézout", "Bezout"]
+      },
+      {
+        "antwort": "Brahmagupta",
+        "aliase": []
+      },
+      {
+        "antwort": "Bhaskara",
+        "aliase": ["Bhaskara II."]
+      },
+      {
+        "antwort": "Barrow",
+        "aliase": ["Isaac Barrow"]
+      },
+      {
+        "antwort": "Baire",
+        "aliase": ["René Baire"]
+      },
+      {
+        "antwort": "Burnside",
+        "aliase": ["William Burnside"]
+      },
+      {
+        "antwort": "Bürgi",
+        "aliase": ["Jost Bürgi"]
+      },
+      {
+        "antwort": "Bourbaki",
+        "aliase": ["Nicolas Bourbaki"]
+      },
+      {
+        "antwort": "Babbage",
+        "aliase": ["Charles Babbage"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000402",
+    "spiel": "exot",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "MacTutor History of Mathematics; Brockhaus",
+    "thema": "Mathematiker oder -in (Nachname)",
+    "buchstabe": "D",
+    "antworten": [
+      {
+        "antwort": "Descartes",
+        "aliase": ["René Descartes"]
+      },
+      {
+        "antwort": "Dedekind",
+        "aliase": ["Richard Dedekind"]
+      },
+      {
+        "antwort": "Dirichlet",
+        "aliase": ["Peter Gustav Lejeune Dirichlet"]
+      },
+      {
+        "antwort": "Diophant",
+        "aliase": ["Diophantos", "Diophantos von Alexandria"]
+      },
+      {
+        "antwort": "De Moivre",
+        "aliase": ["Abraham de Moivre"]
+      },
+      {
+        "antwort": "De Morgan",
+        "aliase": ["Augustus De Morgan"]
+      },
+      {
+        "antwort": "Desargues",
+        "aliase": ["Girard Desargues"]
+      },
+      {
+        "antwort": "Dieudonné",
+        "aliase": ["Jean Dieudonné", "Dieudonne"]
+      },
+      {
+        "antwort": "Darboux",
+        "aliase": ["Gaston Darboux"]
+      },
+      {
+        "antwort": "D’Alembert",
+        "aliase": ["Jean-Baptiste le Rond d’Alembert"]
+      },
+      {
+        "antwort": "Dehn",
+        "aliase": ["Max Dehn"]
+      },
+      {
+        "antwort": "Dyck",
+        "aliase": ["Walther von Dyck"]
+      },
+      {
+        "antwort": "Dynkin",
+        "aliase": ["Eugene Dynkin"]
+      },
+      {
+        "antwort": "Deligne",
+        "aliase": ["Pierre Deligne"]
+      },
+      {
+        "antwort": "Donaldson",
+        "aliase": ["Simon Donaldson"]
+      },
+      {
+        "antwort": "Drinfeld",
+        "aliase": ["Wladimir Drinfeld"]
+      },
+      {
+        "antwort": "Dandelin",
+        "aliase": ["Germinal Pierre Dandelin"]
+      },
+      {
+        "antwort": "Daubechies",
+        "aliase": ["Ingrid Daubechies"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000403",
+    "spiel": "exot",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "MacTutor History of Mathematics; Brockhaus",
+    "thema": "Mathematiker oder -in (Nachname)",
+    "buchstabe": "K",
+    "antworten": [
+      {
+        "antwort": "Klein",
+        "aliase": ["Felix Klein"]
+      },
+      {
+        "antwort": "Kronecker",
+        "aliase": ["Leopold Kronecker"]
+      },
+      {
+        "antwort": "Kummer",
+        "aliase": ["Ernst Eduard Kummer"]
+      },
+      {
+        "antwort": "Kolmogorow",
+        "aliase": ["Andrei Kolmogorow", "Kolmogorov"]
+      },
+      {
+        "antwort": "Kowalewskaja",
+        "aliase": ["Sofja Kowalewskaja", "Kovalevskaya"]
+      },
+      {
+        "antwort": "Kőnig",
+        "aliase": ["Dénes Kőnig", "König"]
+      },
+      {
+        "antwort": "Kuratowski",
+        "aliase": ["Kazimierz Kuratowski"]
+      },
+      {
+        "antwort": "Killing",
+        "aliase": ["Wilhelm Killing"]
+      },
+      {
+        "antwort": "Koch",
+        "aliase": ["Helge von Koch"]
+      },
+      {
+        "antwort": "Kneser",
+        "aliase": ["Hellmuth Kneser"]
+      },
+      {
+        "antwort": "Kontsevich",
+        "aliase": ["Maxim Kontsevich", "Konzewitsch"]
+      },
+      {
+        "antwort": "Kähler",
+        "aliase": ["Erich Kähler"]
+      },
+      {
+        "antwort": "Kodaira",
+        "aliase": ["Kunihiko Kodaira"]
+      },
+      {
+        "antwort": "Kepler",
+        "aliase": ["Johannes Kepler"]
+      },
+      {
+        "antwort": "Kantorowitsch",
+        "aliase": ["Leonid Kantorowitsch", "Kantorovich"]
+      },
+      {
+        "antwort": "Krull",
+        "aliase": ["Wolfgang Krull"]
+      },
+      {
+        "antwort": "Khayyam",
+        "aliase": ["Omar Khayyam"]
+      },
+      {
+        "antwort": "Kaplansky",
+        "aliase": ["Irving Kaplansky"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000404",
+    "spiel": "exot",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "MacTutor History of Mathematics; Brockhaus",
+    "thema": "Mathematiker oder -in (Nachname)",
+    "buchstabe": "A",
+    "antworten": [
+      {
+        "antwort": "Archimedes",
+        "aliase": []
+      },
+      {
+        "antwort": "Abel",
+        "aliase": ["Niels Henrik Abel"]
+      },
+      {
+        "antwort": "Al-Chwarizmi",
+        "aliase": ["Al-Khwarizmi", "Alchwarizmi"]
+      },
+      {
+        "antwort": "Apollonios",
+        "aliase": ["Apollonios von Perge"]
+      },
+      {
+        "antwort": "Artin",
+        "aliase": ["Emil Artin"]
+      },
+      {
+        "antwort": "Atiyah",
+        "aliase": ["Michael Atiyah"]
+      },
+      {
+        "antwort": "Agnesi",
+        "aliase": ["Maria Gaetana Agnesi"]
+      },
+      {
+        "antwort": "Ahlfors",
+        "aliase": ["Lars Ahlfors"]
+      },
+      {
+        "antwort": "Alexander",
+        "aliase": ["James Waddell Alexander"]
+      },
+      {
+        "antwort": "Arnold",
+        "aliase": ["Wladimir Arnold"]
+      },
+      {
+        "antwort": "Aryabhata",
+        "aliase": []
+      },
+      {
+        "antwort": "Archytas",
+        "aliase": ["Archytas von Tarent"]
+      },
+      {
+        "antwort": "Appell",
+        "aliase": ["Paul Appell"]
+      },
+      {
+        "antwort": "Ackermann",
+        "aliase": ["Wilhelm Ackermann"]
+      },
+      {
+        "antwort": "Adams",
+        "aliase": ["John Couch Adams"]
+      },
+      {
+        "antwort": "Aitken",
+        "aliase": ["Alexander Aitken"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000405",
+    "spiel": "exot",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Nobelprize.org; Brockhaus",
+    "thema": "Physiker oder Physikerin (Nachname)",
+    "buchstabe": "H",
+    "antworten": [
+      {
+        "antwort": "Heisenberg",
+        "aliase": ["Werner Heisenberg"]
+      },
+      {
+        "antwort": "Hertz",
+        "aliase": ["Heinrich Hertz", "Gustav Hertz"]
+      },
+      {
+        "antwort": "Hawking",
+        "aliase": ["Stephen Hawking"]
+      },
+      {
+        "antwort": "Higgs",
+        "aliase": ["Peter Higgs"]
+      },
+      {
+        "antwort": "Hooke",
+        "aliase": ["Robert Hooke"]
+      },
+      {
+        "antwort": "Huygens",
+        "aliase": ["Christiaan Huygens"]
+      },
+      {
+        "antwort": "Helmholtz",
+        "aliase": ["Hermann von Helmholtz"]
+      },
+      {
+        "antwort": "Hess",
+        "aliase": ["Victor Franz Hess"]
+      },
+      {
+        "antwort": "Hamilton",
+        "aliase": ["William Rowan Hamilton"]
+      },
+      {
+        "antwort": "Hall",
+        "aliase": ["Edwin Hall"]
+      },
+      {
+        "antwort": "Hittorf",
+        "aliase": ["Johann Wilhelm Hittorf"]
+      },
+      {
+        "antwort": "Heaviside",
+        "aliase": ["Oliver Heaviside"]
+      },
+      {
+        "antwort": "Hund",
+        "aliase": ["Friedrich Hund"]
+      },
+      {
+        "antwort": "Hänsch",
+        "aliase": ["Theodor Hänsch"]
+      },
+      {
+        "antwort": "Hulse",
+        "aliase": ["Russell Hulse"]
+      },
+      {
+        "antwort": "Hofstadter",
+        "aliase": ["Robert Hofstadter"]
+      },
+      {
+        "antwort": "Hasenöhrl",
+        "aliase": ["Friedrich Hasenöhrl"]
+      },
+      {
+        "antwort": "Henry",
+        "aliase": ["Joseph Henry"]
+      },
+      {
+        "antwort": "Hell",
+        "aliase": ["Stefan Hell"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000406",
+    "spiel": "exot",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Nobelprize.org; Brockhaus",
+    "thema": "Physiker oder Physikerin (Nachname)",
+    "buchstabe": "M",
+    "antworten": [
+      {
+        "antwort": "Maxwell",
+        "aliase": ["James Clerk Maxwell"]
+      },
+      {
+        "antwort": "Meitner",
+        "aliase": ["Lise Meitner"]
+      },
+      {
+        "antwort": "Mach",
+        "aliase": ["Ernst Mach"]
+      },
+      {
+        "antwort": "Millikan",
+        "aliase": ["Robert Millikan"]
+      },
+      {
+        "antwort": "Michelson",
+        "aliase": ["Albert A. Michelson"]
+      },
+      {
+        "antwort": "Mößbauer",
+        "aliase": ["Rudolf Mößbauer"]
+      },
+      {
+        "antwort": "Mayer",
+        "aliase": ["Julius Robert Mayer", "Maria Goeppert-Mayer"]
+      },
+      {
+        "antwort": "Marconi",
+        "aliase": ["Guglielmo Marconi"]
+      },
+      {
+        "antwort": "Mott",
+        "aliase": ["Nevill Mott"]
+      },
+      {
+        "antwort": "Morley",
+        "aliase": ["Edward Morley"]
+      },
+      {
+        "antwort": "Mie",
+        "aliase": ["Gustav Mie"]
+      },
+      {
+        "antwort": "Majorana",
+        "aliase": ["Ettore Majorana"]
+      },
+      {
+        "antwort": "Moseley",
+        "aliase": ["Henry Moseley"]
+      },
+      {
+        "antwort": "Musschenbroek",
+        "aliase": ["Pieter van Musschenbroek"]
+      },
+      {
+        "antwort": "Mandelstam",
+        "aliase": ["Leonid Mandelstam"]
+      },
+      {
+        "antwort": "Minkowski",
+        "aliase": ["Hermann Minkowski"]
+      },
+      {
+        "antwort": "Mariotte",
+        "aliase": ["Edme Mariotte"]
+      },
+      {
+        "antwort": "Mather",
+        "aliase": ["John C. Mather"]
+      },
+      {
+        "antwort": "Mourou",
+        "aliase": ["Gérard Mourou"]
+      },
+      {
+        "antwort": "Meißner",
+        "aliase": ["Walther Meißner"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000407",
+    "spiel": "exot",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Nobelprize.org; Brockhaus",
+    "thema": "Physiker oder Physikerin (Nachname)",
+    "buchstabe": "F",
+    "antworten": [
+      {
+        "antwort": "Faraday",
+        "aliase": ["Michael Faraday"]
+      },
+      {
+        "antwort": "Fermi",
+        "aliase": ["Enrico Fermi"]
+      },
+      {
+        "antwort": "Feynman",
+        "aliase": ["Richard Feynman"]
+      },
+      {
+        "antwort": "Fresnel",
+        "aliase": ["Augustin Jean Fresnel"]
+      },
+      {
+        "antwort": "Foucault",
+        "aliase": ["Léon Foucault"]
+      },
+      {
+        "antwort": "Fraunhofer",
+        "aliase": ["Joseph von Fraunhofer"]
+      },
+      {
+        "antwort": "Franck",
+        "aliase": ["James Franck"]
+      },
+      {
+        "antwort": "Fahrenheit",
+        "aliase": ["Daniel Gabriel Fahrenheit"]
+      },
+      {
+        "antwort": "Fizeau",
+        "aliase": ["Hippolyte Fizeau"]
+      },
+      {
+        "antwort": "Frisch",
+        "aliase": ["Otto Frisch"]
+      },
+      {
+        "antwort": "FitzGerald",
+        "aliase": ["George FitzGerald"]
+      },
+      {
+        "antwort": "Friedmann",
+        "aliase": ["Alexander Friedmann"]
+      },
+      {
+        "antwort": "Fourier",
+        "aliase": ["Joseph Fourier"]
+      },
+      {
+        "antwort": "Fowler",
+        "aliase": ["William Alfred Fowler"]
+      },
+      {
+        "antwort": "Fert",
+        "aliase": ["Albert Fert"]
+      },
+      {
+        "antwort": "Frank",
+        "aliase": ["Ilja Frank"]
+      },
+      {
+        "antwort": "Franklin",
+        "aliase": ["Benjamin Franklin"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000408",
+    "spiel": "exot",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Nobelprize.org; Brockhaus",
+    "thema": "Physiker oder Physikerin (Nachname)",
+    "buchstabe": "S",
+    "antworten": [
+      {
+        "antwort": "Schrödinger",
+        "aliase": ["Erwin Schrödinger"]
+      },
+      {
+        "antwort": "Sommerfeld",
+        "aliase": ["Arnold Sommerfeld"]
+      },
+      {
+        "antwort": "Stark",
+        "aliase": ["Johannes Stark"]
+      },
+      {
+        "antwort": "Stern",
+        "aliase": ["Otto Stern"]
+      },
+      {
+        "antwort": "Stefan",
+        "aliase": ["Josef Stefan"]
+      },
+      {
+        "antwort": "Snellius",
+        "aliase": ["Willebrord Snellius", "Snell"]
+      },
+      {
+        "antwort": "Steinberger",
+        "aliase": ["Jack Steinberger"]
+      },
+      {
+        "antwort": "Szilárd",
+        "aliase": ["Leó Szilárd", "Szilard"]
+      },
+      {
+        "antwort": "Sacharow",
+        "aliase": ["Andrei Sacharow", "Sakharov"]
+      },
+      {
+        "antwort": "Salam",
+        "aliase": ["Abdus Salam"]
+      },
+      {
+        "antwort": "Shockley",
+        "aliase": ["William Shockley"]
+      },
+      {
+        "antwort": "Siegbahn",
+        "aliase": ["Manne Siegbahn"]
+      },
+      {
+        "antwort": "Stokes",
+        "aliase": ["George Gabriel Stokes"]
+      },
+      {
+        "antwort": "Seebeck",
+        "aliase": ["Thomas Johann Seebeck"]
+      },
+      {
+        "antwort": "Schottky",
+        "aliase": ["Walter Schottky"]
+      },
+      {
+        "antwort": "Störmer",
+        "aliase": ["Horst Störmer"]
+      },
+      {
+        "antwort": "Segrè",
+        "aliase": ["Emilio Segrè", "Segre"]
+      },
+      {
+        "antwort": "Schwinger",
+        "aliase": ["Julian Schwinger"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000409",
+    "spiel": "exot",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Nobelprize.org; Brockhaus",
+    "thema": "Physiker oder Physikerin (Nachname)",
+    "buchstabe": "P",
+    "antworten": [
+      {
+        "antwort": "Planck",
+        "aliase": ["Max Planck"]
+      },
+      {
+        "antwort": "Pauli",
+        "aliase": ["Wolfgang Pauli"]
+      },
+      {
+        "antwort": "Pascal",
+        "aliase": ["Blaise Pascal"]
+      },
+      {
+        "antwort": "Penrose",
+        "aliase": ["Roger Penrose"]
+      },
+      {
+        "antwort": "Perrin",
+        "aliase": ["Jean Perrin"]
+      },
+      {
+        "antwort": "Peltier",
+        "aliase": ["Jean Peltier"]
+      },
+      {
+        "antwort": "Purcell",
+        "aliase": ["Edward Mills Purcell"]
+      },
+      {
+        "antwort": "Powell",
+        "aliase": ["Cecil Powell"]
+      },
+      {
+        "antwort": "Paul",
+        "aliase": ["Wolfgang Paul"]
+      },
+      {
+        "antwort": "Prandtl",
+        "aliase": ["Ludwig Prandtl"]
+      },
+      {
+        "antwort": "Pohl",
+        "aliase": ["Robert Wichard Pohl"]
+      },
+      {
+        "antwort": "Poynting",
+        "aliase": ["John Henry Poynting"]
+      },
+      {
+        "antwort": "Popow",
+        "aliase": ["Alexander Popow", "Popov"]
+      },
+      {
+        "antwort": "Prochorow",
+        "aliase": ["Alexander Prochorow", "Prokhorov"]
+      },
+      {
+        "antwort": "Pockels",
+        "aliase": ["Friedrich Pockels", "Agnes Pockels"]
+      },
+      {
+        "antwort": "Pontecorvo",
+        "aliase": ["Bruno Pontecorvo"]
+      },
+      {
+        "antwort": "Peierls",
+        "aliase": ["Rudolf Peierls"]
+      },
+      {
+        "antwort": "Poisson",
+        "aliase": ["Siméon Denis Poisson"]
+      },
+      {
+        "antwort": "Perlmutter",
+        "aliase": ["Saul Perlmutter"]
+      },
+      {
+        "antwort": "Peebles",
+        "aliase": ["James Peebles"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000410",
+    "spiel": "exot",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Nobelprize.org; Brockhaus",
+    "thema": "Chemiker oder Chemikerin (Nachname)",
+    "buchstabe": "B",
+    "antworten": [
+      {
+        "antwort": "Bunsen",
+        "aliase": ["Robert Bunsen"]
+      },
+      {
+        "antwort": "Berzelius",
+        "aliase": ["Jöns Jakob Berzelius"]
+      },
+      {
+        "antwort": "Boyle",
+        "aliase": ["Robert Boyle"]
+      },
+      {
+        "antwort": "Baeyer",
+        "aliase": ["Adolf von Baeyer"]
+      },
+      {
+        "antwort": "Bosch",
+        "aliase": ["Carl Bosch"]
+      },
+      {
+        "antwort": "Bergius",
+        "aliase": ["Friedrich Bergius"]
+      },
+      {
+        "antwort": "Butenandt",
+        "aliase": ["Adolf Butenandt"]
+      },
+      {
+        "antwort": "Berthollet",
+        "aliase": ["Claude-Louis Berthollet"]
+      },
+      {
+        "antwort": "Black",
+        "aliase": ["Joseph Black"]
+      },
+      {
+        "antwort": "Brønsted",
+        "aliase": ["Johannes Nicolaus Brønsted", "Bronsted"]
+      },
+      {
+        "antwort": "Buchner",
+        "aliase": ["Eduard Buchner"]
+      },
+      {
+        "antwort": "Bodenstein",
+        "aliase": ["Max Bodenstein"]
+      },
+      {
+        "antwort": "Berg",
+        "aliase": ["Paul Berg"]
+      },
+      {
+        "antwort": "Bertozzi",
+        "aliase": ["Carolyn Bertozzi"]
+      },
+      {
+        "antwort": "Berthelot",
+        "aliase": ["Marcellin Berthelot"]
+      },
+      {
+        "antwort": "Brand",
+        "aliase": ["Hennig Brand"]
+      },
+      {
+        "antwort": "Balard",
+        "aliase": ["Antoine-Jérôme Balard"]
+      },
+      {
+        "antwort": "Bartlett",
+        "aliase": ["Neil Bartlett"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000411",
+    "spiel": "exot",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Nobelprize.org; Brockhaus",
+    "thema": "Chemiker oder Chemikerin (Nachname)",
+    "buchstabe": "L",
+    "antworten": [
+      {
+        "antwort": "Lavoisier",
+        "aliase": ["Antoine Laurent de Lavoisier"]
+      },
+      {
+        "antwort": "Liebig",
+        "aliase": ["Justus von Liebig"]
+      },
+      {
+        "antwort": "Le Chatelier",
+        "aliase": ["Henry Le Chatelier"]
+      },
+      {
+        "antwort": "Lewis",
+        "aliase": ["Gilbert Newton Lewis"]
+      },
+      {
+        "antwort": "Langmuir",
+        "aliase": ["Irving Langmuir"]
+      },
+      {
+        "antwort": "Lehn",
+        "aliase": ["Jean-Marie Lehn"]
+      },
+      {
+        "antwort": "Libby",
+        "aliase": ["Willard Libby"]
+      },
+      {
+        "antwort": "Lomonossow",
+        "aliase": ["Michail Lomonossow", "Lomonosov"]
+      },
+      {
+        "antwort": "Leblanc",
+        "aliase": ["Nicolas Leblanc"]
+      },
+      {
+        "antwort": "Lipscomb",
+        "aliase": ["William Lipscomb"]
+      },
+      {
+        "antwort": "Lee",
+        "aliase": ["Yuan T. Lee"]
+      },
+      {
+        "antwort": "Loschmidt",
+        "aliase": ["Josef Loschmidt"]
+      },
+      {
+        "antwort": "Lonsdale",
+        "aliase": ["Kathleen Lonsdale"]
+      },
+      {
+        "antwort": "Le Bel",
+        "aliase": ["Joseph Achille Le Bel"]
+      },
+      {
+        "antwort": "Lowry",
+        "aliase": ["Thomas Martin Lowry"]
+      },
+      {
+        "antwort": "Leloir",
+        "aliase": ["Luis Federico Leloir"]
+      },
+      {
+        "antwort": "Lindlar",
+        "aliase": ["Herbert Lindlar"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000412",
+    "spiel": "exot",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Nobelprize.org; Brockhaus",
+    "thema": "Chemiker oder Chemikerin (Nachname)",
+    "buchstabe": "W",
+    "antworten": [
+      {
+        "antwort": "Wöhler",
+        "aliase": ["Friedrich Wöhler"]
+      },
+      {
+        "antwort": "Wieland",
+        "aliase": ["Heinrich Wieland"]
+      },
+      {
+        "antwort": "Windaus",
+        "aliase": ["Adolf Windaus"]
+      },
+      {
+        "antwort": "Wallach",
+        "aliase": ["Otto Wallach"]
+      },
+      {
+        "antwort": "Willstätter",
+        "aliase": ["Richard Willstätter"]
+      },
+      {
+        "antwort": "Werner",
+        "aliase": ["Alfred Werner"]
+      },
+      {
+        "antwort": "Wittig",
+        "aliase": ["Georg Wittig"]
+      },
+      {
+        "antwort": "Wilkinson",
+        "aliase": ["Geoffrey Wilkinson"]
+      },
+      {
+        "antwort": "Woodward",
+        "aliase": ["Robert Burns Woodward"]
+      },
+      {
+        "antwort": "Wurtz",
+        "aliase": ["Charles Adolphe Wurtz"]
+      },
+      {
+        "antwort": "Wollaston",
+        "aliase": ["William Hyde Wollaston"]
+      },
+      {
+        "antwort": "Walden",
+        "aliase": ["Paul Walden"]
+      },
+      {
+        "antwort": "Winkler",
+        "aliase": ["Clemens Winkler"]
+      },
+      {
+        "antwort": "Wüthrich",
+        "aliase": ["Kurt Wüthrich"]
+      },
+      {
+        "antwort": "Warburg",
+        "aliase": ["Otto Warburg"]
+      },
+      {
+        "antwort": "Walker",
+        "aliase": ["John E. Walker"]
+      },
+      {
+        "antwort": "Whittingham",
+        "aliase": ["M. Stanley Whittingham"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000413",
+    "spiel": "exot",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Brockhaus; Encyclopaedia Britannica",
+    "thema": "Astronom oder Astronomin (Nachname)",
+    "buchstabe": "S",
+    "antworten": [
+      {
+        "antwort": "Schiaparelli",
+        "aliase": ["Giovanni Schiaparelli"]
+      },
+      {
+        "antwort": "Shapley",
+        "aliase": ["Harlow Shapley"]
+      },
+      {
+        "antwort": "Sagan",
+        "aliase": ["Carl Sagan"]
+      },
+      {
+        "antwort": "Schwarzschild",
+        "aliase": ["Karl Schwarzschild"]
+      },
+      {
+        "antwort": "Schmidt",
+        "aliase": ["Bernhard Schmidt", "Maarten Schmidt"]
+      },
+      {
+        "antwort": "Secchi",
+        "aliase": ["Angelo Secchi"]
+      },
+      {
+        "antwort": "Struve",
+        "aliase": ["Friedrich Georg Wilhelm Struve"]
+      },
+      {
+        "antwort": "Slipher",
+        "aliase": ["Vesto Slipher"]
+      },
+      {
+        "antwort": "Shoemaker",
+        "aliase": ["Eugene Shoemaker", "Carolyn Shoemaker"]
+      },
+      {
+        "antwort": "Somerville",
+        "aliase": ["Mary Somerville"]
+      },
+      {
+        "antwort": "Schwabe",
+        "aliase": ["Samuel Heinrich Schwabe"]
+      },
+      {
+        "antwort": "Scheiner",
+        "aliase": ["Christoph Scheiner"]
+      },
+      {
+        "antwort": "Schröter",
+        "aliase": ["Johann Hieronymus Schröter"]
+      },
+      {
+        "antwort": "Sandage",
+        "aliase": ["Allan Sandage"]
+      },
+      {
+        "antwort": "Saha",
+        "aliase": ["Meghnad Saha"]
+      },
+      {
+        "antwort": "Sosigenes",
+        "aliase": ["Sosigenes von Alexandria"]
+      },
+      {
+        "antwort": "Seyfert",
+        "aliase": ["Carl Seyfert"]
+      },
+      {
+        "antwort": "Schönfeld",
+        "aliase": ["Eduard Schönfeld"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000414",
+    "spiel": "exot",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Brockhaus; Grove Art Online",
+    "thema": "Bildhauer oder Bildhauerin (Nachname)",
+    "buchstabe": "C",
+    "antworten": [
+      {
+        "antwort": "Canova",
+        "aliase": ["Antonio Canova"]
+      },
+      {
+        "antwort": "Calder",
+        "aliase": ["Alexander Calder"]
+      },
+      {
+        "antwort": "Cellini",
+        "aliase": ["Benvenuto Cellini"]
+      },
+      {
+        "antwort": "Carpeaux",
+        "aliase": ["Jean-Baptiste Carpeaux"]
+      },
+      {
+        "antwort": "Claudel",
+        "aliase": ["Camille Claudel"]
+      },
+      {
+        "antwort": "Chillida",
+        "aliase": ["Eduardo Chillida"]
+      },
+      {
+        "antwort": "Cragg",
+        "aliase": ["Tony Cragg"]
+      },
+      {
+        "antwort": "Caro",
+        "aliase": ["Anthony Caro"]
+      },
+      {
+        "antwort": "Chantrey",
+        "aliase": ["Francis Chantrey"]
+      },
+      {
+        "antwort": "Coysevox",
+        "aliase": ["Antoine Coysevox"]
+      },
+      {
+        "antwort": "Cattelan",
+        "aliase": ["Maurizio Cattelan"]
+      },
+      {
+        "antwort": "Chamberlain",
+        "aliase": ["John Chamberlain"]
+      },
+      {
+        "antwort": "César",
+        "aliase": ["César Baldaccini", "Cesar"]
+      },
+      {
+        "antwort": "Clodion",
+        "aliase": ["Claude Michel Clodion"]
+      },
+      {
+        "antwort": "Cano",
+        "aliase": ["Alonso Cano"]
+      },
+      {
+        "antwort": "Colin",
+        "aliase": ["Alexander Colin"]
+      },
+      {
+        "antwort": "Corradini",
+        "aliase": ["Antonio Corradini"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000415",
+    "spiel": "exot",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Brockhaus; Grove Art Online",
+    "thema": "Bildhauer oder Bildhauerin (Nachname)",
+    "buchstabe": "S",
+    "antworten": [
+      {
+        "antwort": "Schadow",
+        "aliase": ["Johann Gottfried Schadow"]
+      },
+      {
+        "antwort": "Serra",
+        "aliase": ["Richard Serra"]
+      },
+      {
+        "antwort": "Segal",
+        "aliase": ["George Segal"]
+      },
+      {
+        "antwort": "Schlüter",
+        "aliase": ["Andreas Schlüter"]
+      },
+      {
+        "antwort": "Sansovino",
+        "aliase": ["Jacopo Sansovino", "Andrea Sansovino"]
+      },
+      {
+        "antwort": "Smith",
+        "aliase": ["David Smith"]
+      },
+      {
+        "antwort": "Saint-Gaudens",
+        "aliase": ["Augustus Saint-Gaudens"]
+      },
+      {
+        "antwort": "Sintenis",
+        "aliase": ["Renée Sintenis"]
+      },
+      {
+        "antwort": "Stoß",
+        "aliase": ["Veit Stoß"]
+      },
+      {
+        "antwort": "Sluter",
+        "aliase": ["Claus Sluter"]
+      },
+      {
+        "antwort": "Sergel",
+        "aliase": ["Johan Tobias Sergel"]
+      },
+      {
+        "antwort": "Schütte",
+        "aliase": ["Thomas Schütte"]
+      },
+      {
+        "antwort": "Saint Phalle",
+        "aliase": ["Niki de Saint Phalle"]
+      },
+      {
+        "antwort": "Seitz",
+        "aliase": ["Gustav Seitz"]
+      },
+      {
+        "antwort": "Schwanthaler",
+        "aliase": ["Ludwig Schwanthaler"]
+      },
+      {
+        "antwort": "Scheibe",
+        "aliase": ["Richard Scheibe"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000416",
+    "spiel": "exot",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Brockhaus; Pevsner, Lexikon der Weltarchitektur",
+    "thema": "Architekt oder Architektin (Nachname)",
+    "buchstabe": "P",
+    "antworten": [
+      {
+        "antwort": "Palladio",
+        "aliase": ["Andrea Palladio"]
+      },
+      {
+        "antwort": "Piano",
+        "aliase": ["Renzo Piano"]
+      },
+      {
+        "antwort": "Pei",
+        "aliase": ["I. M. Pei", "Ieoh Ming Pei"]
+      },
+      {
+        "antwort": "Perrault",
+        "aliase": ["Claude Perrault", "Dominique Perrault"]
+      },
+      {
+        "antwort": "Pöppelmann",
+        "aliase": ["Matthäus Daniel Pöppelmann"]
+      },
+      {
+        "antwort": "Poelzig",
+        "aliase": ["Hans Poelzig"]
+      },
+      {
+        "antwort": "Paxton",
+        "aliase": ["Joseph Paxton"]
+      },
+      {
+        "antwort": "Perret",
+        "aliase": ["Auguste Perret"]
+      },
+      {
+        "antwort": "Ponti",
+        "aliase": ["Gio Ponti"]
+      },
+      {
+        "antwort": "Pugin",
+        "aliase": ["Augustus Welby Northmore Pugin"]
+      },
+      {
+        "antwort": "Pelli",
+        "aliase": ["César Pelli"]
+      },
+      {
+        "antwort": "Plečnik",
+        "aliase": ["Jože Plečnik", "Plecnik"]
+      },
+      {
+        "antwort": "Parler",
+        "aliase": ["Peter Parler"]
+      },
+      {
+        "antwort": "Pawson",
+        "aliase": ["John Pawson"]
+      },
+      {
+        "antwort": "Pope",
+        "aliase": ["John Russell Pope"]
+      },
+      {
+        "antwort": "Persius",
+        "aliase": ["Ludwig Persius"]
+      },
+      {
+        "antwort": "Peruzzi",
+        "aliase": ["Baldassare Peruzzi"]
+      },
+      {
+        "antwort": "Prandtauer",
+        "aliase": ["Jakob Prandtauer"]
+      },
+      {
+        "antwort": "Portzamparc",
+        "aliase": ["Christian de Portzamparc"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000417",
+    "spiel": "exot",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Brockhaus; Pevsner, Lexikon der Weltarchitektur",
+    "thema": "Architekt oder Architektin (Nachname)",
+    "buchstabe": "H",
+    "antworten": [
+      {
+        "antwort": "Hadid",
+        "aliase": ["Zaha Hadid"]
+      },
+      {
+        "antwort": "Herzog",
+        "aliase": ["Jacques Herzog", "Herzog & de Meuron"]
+      },
+      {
+        "antwort": "Hollein",
+        "aliase": ["Hans Hollein"]
+      },
+      {
+        "antwort": "Holl",
+        "aliase": ["Elias Holl", "Steven Holl"]
+      },
+      {
+        "antwort": "Hoffmann",
+        "aliase": ["Josef Hoffmann"]
+      },
+      {
+        "antwort": "Horta",
+        "aliase": ["Victor Horta"]
+      },
+      {
+        "antwort": "Hildebrandt",
+        "aliase": ["Johann Lucas von Hildebrandt"]
+      },
+      {
+        "antwort": "Hundertwasser",
+        "aliase": ["Friedensreich Hundertwasser"]
+      },
+      {
+        "antwort": "Haussmann",
+        "aliase": ["Georges-Eugène Haussmann"]
+      },
+      {
+        "antwort": "Häring",
+        "aliase": ["Hugo Häring"]
+      },
+      {
+        "antwort": "Höger",
+        "aliase": ["Fritz Höger"]
+      },
+      {
+        "antwort": "Hardouin-Mansart",
+        "aliase": ["Jules Hardouin-Mansart"]
+      },
+      {
+        "antwort": "Hawksmoor",
+        "aliase": ["Nicholas Hawksmoor"]
+      },
+      {
+        "antwort": "Hood",
+        "aliase": ["Raymond Hood"]
+      },
+      {
+        "antwort": "Hansen",
+        "aliase": ["Theophil Hansen"]
+      },
+      {
+        "antwort": "Hasenauer",
+        "aliase": ["Carl von Hasenauer"]
+      },
+      {
+        "antwort": "Hilberseimer",
+        "aliase": ["Ludwig Hilberseimer"]
+      },
+      {
+        "antwort": "Hopkins",
+        "aliase": ["Michael Hopkins"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000418",
+    "spiel": "exot",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Reclams Jazzlexikon; Grove Music Online",
+    "thema": "Jazzmusiker oder -musikerin (Nachname)",
+    "buchstabe": "C",
+    "antworten": [
+      {
+        "antwort": "Coltrane",
+        "aliase": ["John Coltrane", "Alice Coltrane"]
+      },
+      {
+        "antwort": "Coleman",
+        "aliase": ["Ornette Coleman"]
+      },
+      {
+        "antwort": "Corea",
+        "aliase": ["Chick Corea"]
+      },
+      {
+        "antwort": "Carter",
+        "aliase": ["Benny Carter", "Ron Carter", "Betty Carter"]
+      },
+      {
+        "antwort": "Christian",
+        "aliase": ["Charlie Christian"]
+      },
+      {
+        "antwort": "Cherry",
+        "aliase": ["Don Cherry"]
+      },
+      {
+        "antwort": "Cole",
+        "aliase": ["Nat King Cole"]
+      },
+      {
+        "antwort": "Clarke",
+        "aliase": ["Kenny Clarke", "Stanley Clarke"]
+      },
+      {
+        "antwort": "Cobham",
+        "aliase": ["Billy Cobham"]
+      },
+      {
+        "antwort": "Calloway",
+        "aliase": ["Cab Calloway"]
+      },
+      {
+        "antwort": "Carmichael",
+        "aliase": ["Hoagy Carmichael"]
+      },
+      {
+        "antwort": "Chambers",
+        "aliase": ["Paul Chambers"]
+      },
+      {
+        "antwort": "Cohn",
+        "aliase": ["Al Cohn"]
+      },
+      {
+        "antwort": "Connick",
+        "aliase": ["Harry Connick Jr."]
+      },
+      {
+        "antwort": "Cullum",
+        "aliase": ["Jamie Cullum"]
+      },
+      {
+        "antwort": "Clayton",
+        "aliase": ["Buck Clayton"]
+      },
+      {
+        "antwort": "Cohen",
+        "aliase": ["Avishai Cohen"]
+      },
+      {
+        "antwort": "Charles",
+        "aliase": ["Ray Charles"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000419",
+    "spiel": "exot",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Reclams Jazzlexikon; Grove Music Online",
+    "thema": "Jazzmusiker oder -musikerin (Nachname)",
+    "buchstabe": "G",
+    "antworten": [
+      {
+        "antwort": "Gillespie",
+        "aliase": ["Dizzy Gillespie"]
+      },
+      {
+        "antwort": "Getz",
+        "aliase": ["Stan Getz"]
+      },
+      {
+        "antwort": "Goodman",
+        "aliase": ["Benny Goodman"]
+      },
+      {
+        "antwort": "Garner",
+        "aliase": ["Erroll Garner"]
+      },
+      {
+        "antwort": "Garbarek",
+        "aliase": ["Jan Garbarek"]
+      },
+      {
+        "antwort": "Gordon",
+        "aliase": ["Dexter Gordon"]
+      },
+      {
+        "antwort": "Grappelli",
+        "aliase": ["Stéphane Grappelli"]
+      },
+      {
+        "antwort": "Garrett",
+        "aliase": ["Kenny Garrett"]
+      },
+      {
+        "antwort": "Green",
+        "aliase": ["Grant Green"]
+      },
+      {
+        "antwort": "Garland",
+        "aliase": ["Red Garland"]
+      },
+      {
+        "antwort": "Giuffre",
+        "aliase": ["Jimmy Giuffre"]
+      },
+      {
+        "antwort": "Gonsalves",
+        "aliase": ["Paul Gonsalves"]
+      },
+      {
+        "antwort": "Golson",
+        "aliase": ["Benny Golson"]
+      },
+      {
+        "antwort": "Gilberto",
+        "aliase": ["João Gilberto", "Astrud Gilberto"]
+      },
+      {
+        "antwort": "Gaillard",
+        "aliase": ["Slim Gaillard"]
+      },
+      {
+        "antwort": "Garrison",
+        "aliase": ["Jimmy Garrison"]
+      },
+      {
+        "antwort": "Gadd",
+        "aliase": ["Steve Gadd"]
+      },
+      {
+        "antwort": "Gismonti",
+        "aliase": ["Egberto Gismonti"]
+      },
+      {
+        "antwort": "Gray",
+        "aliase": ["Wardell Gray"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000420",
+    "spiel": "exot",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Reclams Jazzlexikon; Grove Music Online",
+    "thema": "Jazzmusiker oder -musikerin (Nachname)",
+    "buchstabe": "P",
+    "antworten": [
+      {
+        "antwort": "Parker",
+        "aliase": ["Charlie Parker"]
+      },
+      {
+        "antwort": "Peterson",
+        "aliase": ["Oscar Peterson"]
+      },
+      {
+        "antwort": "Powell",
+        "aliase": ["Bud Powell"]
+      },
+      {
+        "antwort": "Pepper",
+        "aliase": ["Art Pepper"]
+      },
+      {
+        "antwort": "Pastorius",
+        "aliase": ["Jaco Pastorius"]
+      },
+      {
+        "antwort": "Pass",
+        "aliase": ["Joe Pass"]
+      },
+      {
+        "antwort": "Ponty",
+        "aliase": ["Jean-Luc Ponty"]
+      },
+      {
+        "antwort": "Pettiford",
+        "aliase": ["Oscar Pettiford"]
+      },
+      {
+        "antwort": "Prima",
+        "aliase": ["Louis Prima"]
+      },
+      {
+        "antwort": "Petrucciani",
+        "aliase": ["Michel Petrucciani"]
+      },
+      {
+        "antwort": "Previn",
+        "aliase": ["André Previn"]
+      },
+      {
+        "antwort": "Puente",
+        "aliase": ["Tito Puente"]
+      },
+      {
+        "antwort": "Pullen",
+        "aliase": ["Don Pullen"]
+      },
+      {
+        "antwort": "Pine",
+        "aliase": ["Courtney Pine"]
+      },
+      {
+        "antwort": "Payne",
+        "aliase": ["Cecil Payne"]
+      },
+      {
+        "antwort": "Pizzarelli",
+        "aliase": ["Bucky Pizzarelli", "John Pizzarelli"]
+      },
+      {
+        "antwort": "Peacock",
+        "aliase": ["Gary Peacock"]
+      },
+      {
+        "antwort": "Potter",
+        "aliase": ["Chris Potter"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000421",
+    "spiel": "exot",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Grove Music Online; Brockhaus Musik",
+    "thema": "Komponist oder Komponistin (Nachname)",
+    "buchstabe": "A",
+    "antworten": [
+      {
+        "antwort": "Albinoni",
+        "aliase": ["Tomaso Albinoni"]
+      },
+      {
+        "antwort": "Albéniz",
+        "aliase": ["Isaac Albéniz", "Albeniz"]
+      },
+      {
+        "antwort": "Adam",
+        "aliase": ["Adolphe Adam"]
+      },
+      {
+        "antwort": "Arne",
+        "aliase": ["Thomas Arne"]
+      },
+      {
+        "antwort": "Arenski",
+        "aliase": ["Anton Arenski", "Arensky"]
+      },
+      {
+        "antwort": "Auber",
+        "aliase": ["Daniel-François-Esprit Auber"]
+      },
+      {
+        "antwort": "Arnold",
+        "aliase": ["Malcolm Arnold"]
+      },
+      {
+        "antwort": "Antheil",
+        "aliase": ["George Antheil"]
+      },
+      {
+        "antwort": "Adams",
+        "aliase": ["John Adams", "John Luther Adams"]
+      },
+      {
+        "antwort": "Alkan",
+        "aliase": ["Charles-Valentin Alkan"]
+      },
+      {
+        "antwort": "Allegri",
+        "aliase": ["Gregorio Allegri"]
+      },
+      {
+        "antwort": "Arcadelt",
+        "aliase": ["Jacques Arcadelt"]
+      },
+      {
+        "antwort": "Atterberg",
+        "aliase": ["Kurt Atterberg"]
+      },
+      {
+        "antwort": "Alfvén",
+        "aliase": ["Hugo Alfvén", "Alfven"]
+      },
+      {
+        "antwort": "Abel",
+        "aliase": ["Carl Friedrich Abel"]
+      },
+      {
+        "antwort": "Adès",
+        "aliase": ["Thomas Adès", "Ades"]
+      },
+      {
+        "antwort": "Arriaga",
+        "aliase": ["Juan Crisóstomo de Arriaga"]
+      },
+      {
+        "antwort": "Albrechtsberger",
+        "aliase": ["Johann Georg Albrechtsberger"]
+      },
+      {
+        "antwort": "Anderson",
+        "aliase": ["Leroy Anderson"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000422",
+    "spiel": "exot",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Grove Music Online; Brockhaus Musik",
+    "thema": "Komponist oder Komponistin (Nachname)",
+    "buchstabe": "F",
+    "antworten": [
+      {
+        "antwort": "Fauré",
+        "aliase": ["Gabriel Fauré", "Faure"]
+      },
+      {
+        "antwort": "Franck",
+        "aliase": ["César Franck"]
+      },
+      {
+        "antwort": "Falla",
+        "aliase": ["Manuel de Falla"]
+      },
+      {
+        "antwort": "Field",
+        "aliase": ["John Field"]
+      },
+      {
+        "antwort": "Flotow",
+        "aliase": ["Friedrich von Flotow"]
+      },
+      {
+        "antwort": "Frescobaldi",
+        "aliase": ["Girolamo Frescobaldi"]
+      },
+      {
+        "antwort": "Froberger",
+        "aliase": ["Johann Jakob Froberger"]
+      },
+      {
+        "antwort": "Fasch",
+        "aliase": ["Johann Friedrich Fasch"]
+      },
+      {
+        "antwort": "Fux",
+        "aliase": ["Johann Joseph Fux"]
+      },
+      {
+        "antwort": "Fibich",
+        "aliase": ["Zdeněk Fibich"]
+      },
+      {
+        "antwort": "Feldman",
+        "aliase": ["Morton Feldman"]
+      },
+      {
+        "antwort": "Françaix",
+        "aliase": ["Jean Françaix", "Francaix"]
+      },
+      {
+        "antwort": "Finzi",
+        "aliase": ["Gerald Finzi"]
+      },
+      {
+        "antwort": "Foster",
+        "aliase": ["Stephen Foster"]
+      },
+      {
+        "antwort": "Fučík",
+        "aliase": ["Julius Fučík", "Fucik"]
+      },
+      {
+        "antwort": "Furtwängler",
+        "aliase": ["Wilhelm Furtwängler"]
+      },
+      {
+        "antwort": "Ferneyhough",
+        "aliase": ["Brian Ferneyhough"]
+      },
+      {
+        "antwort": "Farnaby",
+        "aliase": ["Giles Farnaby"]
+      },
+      {
+        "antwort": "Fall",
+        "aliase": ["Leo Fall"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000423",
+    "spiel": "exot",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Grove Music Online; Brockhaus Musik",
+    "thema": "Komponist oder Komponistin (Nachname)",
+    "buchstabe": "E",
+    "antworten": [
+      {
+        "antwort": "Elgar",
+        "aliase": ["Edward Elgar"]
+      },
+      {
+        "antwort": "Eisler",
+        "aliase": ["Hanns Eisler"]
+      },
+      {
+        "antwort": "Enescu",
+        "aliase": ["George Enescu", "Enesco"]
+      },
+      {
+        "antwort": "Eötvös",
+        "aliase": ["Peter Eötvös", "Eotvos"]
+      },
+      {
+        "antwort": "Egk",
+        "aliase": ["Werner Egk"]
+      },
+      {
+        "antwort": "Einem",
+        "aliase": ["Gottfried von Einem"]
+      },
+      {
+        "antwort": "Einaudi",
+        "aliase": ["Ludovico Einaudi"]
+      },
+      {
+        "antwort": "Elfman",
+        "aliase": ["Danny Elfman"]
+      },
+      {
+        "antwort": "Eno",
+        "aliase": ["Brian Eno"]
+      },
+      {
+        "antwort": "Ellington",
+        "aliase": ["Duke Ellington"]
+      },
+      {
+        "antwort": "Eccles",
+        "aliase": ["John Eccles"]
+      },
+      {
+        "antwort": "Erkel",
+        "aliase": ["Ferenc Erkel"]
+      },
+      {
+        "antwort": "Eybler",
+        "aliase": ["Joseph Eybler"]
+      },
+      {
+        "antwort": "Eberl",
+        "aliase": ["Anton Eberl"]
+      },
+      {
+        "antwort": "Erlebach",
+        "aliase": ["Philipp Heinrich Erlebach"]
+      },
+      {
+        "antwort": "Eberlin",
+        "aliase": ["Johann Ernst Eberlin"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000424",
+    "spiel": "exot",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Reclams Opernführer; Grove Music Online",
+    "thema": "Oper (Titel)",
+    "buchstabe": "S",
+    "antworten": [
+      {
+        "antwort": "Salome",
+        "aliase": []
+      },
+      {
+        "antwort": "Samson et Dalila",
+        "aliase": ["Samson und Dalila", "Samson und Delila"]
+      },
+      {
+        "antwort": "Simon Boccanegra",
+        "aliase": []
+      },
+      {
+        "antwort": "Semiramide",
+        "aliase": []
+      },
+      {
+        "antwort": "Siegfried",
+        "aliase": []
+      },
+      {
+        "antwort": "Serse",
+        "aliase": []
+      },
+      {
+        "antwort": "Stiffelio",
+        "aliase": []
+      },
+      {
+        "antwort": "Suor Angelica",
+        "aliase": ["Schwester Angelica"]
+      },
+      {
+        "antwort": "Satyagraha",
+        "aliase": []
+      },
+      {
+        "antwort": "Sadko",
+        "aliase": []
+      },
+      {
+        "antwort": "Sancta Susanna",
+        "aliase": []
+      },
+      {
+        "antwort": "Savitri",
+        "aliase": []
+      },
+      {
+        "antwort": "Silla",
+        "aliase": []
+      },
+      {
+        "antwort": "Siroe",
+        "aliase": []
+      },
+      {
+        "antwort": "Sosarme",
+        "aliase": []
+      },
+      {
+        "antwort": "Sly",
+        "aliase": []
+      },
+      {
+        "antwort": "Saul und David",
+        "aliase": ["Saul og David"]
+      },
+      {
+        "antwort": "Schwanda, der Dudelsackpfeifer",
+        "aliase": ["Schwanda"]
+      },
+      {
+        "antwort": "Sonnambula",
+        "aliase": ["La sonnambula"]
+      },
+      {
+        "antwort": "Serva padrona",
+        "aliase": ["La serva padrona"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000425",
+    "spiel": "exot",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Grove Music Online; Brockhaus Musik",
+    "thema": "Dirigent oder Dirigentin (Nachname)",
+    "buchstabe": "B",
+    "antworten": [
+      {
+        "antwort": "Bernstein",
+        "aliase": ["Leonard Bernstein"]
+      },
+      {
+        "antwort": "Böhm",
+        "aliase": ["Karl Böhm"]
+      },
+      {
+        "antwort": "Barenboim",
+        "aliase": ["Daniel Barenboim"]
+      },
+      {
+        "antwort": "Boulez",
+        "aliase": ["Pierre Boulez"]
+      },
+      {
+        "antwort": "Beecham",
+        "aliase": ["Thomas Beecham"]
+      },
+      {
+        "antwort": "Bülow",
+        "aliase": ["Hans von Bülow"]
+      },
+      {
+        "antwort": "Blomstedt",
+        "aliase": ["Herbert Blomstedt"]
+      },
+      {
+        "antwort": "Barbirolli",
+        "aliase": ["John Barbirolli"]
+      },
+      {
+        "antwort": "Bytschkow",
+        "aliase": ["Semyon Bychkov", "Bychkov"]
+      },
+      {
+        "antwort": "Boult",
+        "aliase": ["Adrian Boult"]
+      },
+      {
+        "antwort": "Busch",
+        "aliase": ["Fritz Busch"]
+      },
+      {
+        "antwort": "Blech",
+        "aliase": ["Leo Blech"]
+      },
+      {
+        "antwort": "Brüggen",
+        "aliase": ["Frans Brüggen"]
+      },
+      {
+        "antwort": "Bolton",
+        "aliase": ["Ivor Bolton"]
+      },
+      {
+        "antwort": "Bertini",
+        "aliase": ["Gary Bertini"]
+      },
+      {
+        "antwort": "Barschai",
+        "aliase": ["Rudolf Barschai", "Barshai"]
+      },
+      {
+        "antwort": "Boulanger",
+        "aliase": ["Nadia Boulanger"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000426",
+    "spiel": "exot",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Grove Music Online; Brockhaus Musik",
+    "thema": "Dirigent oder Dirigentin (Nachname)",
+    "buchstabe": "M",
+    "antworten": [
+      {
+        "antwort": "Muti",
+        "aliase": ["Riccardo Muti"]
+      },
+      {
+        "antwort": "Mahler",
+        "aliase": ["Gustav Mahler"]
+      },
+      {
+        "antwort": "Mehta",
+        "aliase": ["Zubin Mehta"]
+      },
+      {
+        "antwort": "Maazel",
+        "aliase": ["Lorin Maazel"]
+      },
+      {
+        "antwort": "Masur",
+        "aliase": ["Kurt Masur"]
+      },
+      {
+        "antwort": "Mrawinski",
+        "aliase": ["Jewgeni Mrawinski", "Mravinsky"]
+      },
+      {
+        "antwort": "Mitropoulos",
+        "aliase": ["Dimitri Mitropoulos"]
+      },
+      {
+        "antwort": "Monteux",
+        "aliase": ["Pierre Monteux"]
+      },
+      {
+        "antwort": "Mengelberg",
+        "aliase": ["Willem Mengelberg"]
+      },
+      {
+        "antwort": "Markevitch",
+        "aliase": ["Igor Markevitch"]
+      },
+      {
+        "antwort": "Mackerras",
+        "aliase": ["Charles Mackerras"]
+      },
+      {
+        "antwort": "Marriner",
+        "aliase": ["Neville Marriner"]
+      },
+      {
+        "antwort": "Metzmacher",
+        "aliase": ["Ingo Metzmacher"]
+      },
+      {
+        "antwort": "Mälkki",
+        "aliase": ["Susanna Mälkki", "Malkki"]
+      },
+      {
+        "antwort": "Mäkelä",
+        "aliase": ["Klaus Mäkelä", "Makela"]
+      },
+      {
+        "antwort": "Minkowski",
+        "aliase": ["Marc Minkowski"]
+      },
+      {
+        "antwort": "Muck",
+        "aliase": ["Karl Muck"]
+      },
+      {
+        "antwort": "Munch",
+        "aliase": ["Charles Munch", "Münch"]
+      },
+      {
+        "antwort": "Mottl",
+        "aliase": ["Felix Mottl"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000427",
+    "spiel": "exot",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Kutsch/Riemens: Großes Sängerlexikon",
+    "thema": "Opernsänger oder -sängerin (Nachname)",
+    "buchstabe": "P",
+    "antworten": [
+      {
+        "antwort": "Pavarotti",
+        "aliase": ["Luciano Pavarotti"]
+      },
+      {
+        "antwort": "Price",
+        "aliase": ["Leontyne Price", "Margaret Price"]
+      },
+      {
+        "antwort": "Prey",
+        "aliase": ["Hermann Prey"]
+      },
+      {
+        "antwort": "Pape",
+        "aliase": ["René Pape"]
+      },
+      {
+        "antwort": "Popp",
+        "aliase": ["Lucia Popp"]
+      },
+      {
+        "antwort": "Ponselle",
+        "aliase": ["Rosa Ponselle"]
+      },
+      {
+        "antwort": "Patti",
+        "aliase": ["Adelina Patti"]
+      },
+      {
+        "antwort": "Pinza",
+        "aliase": ["Ezio Pinza"]
+      },
+      {
+        "antwort": "Pears",
+        "aliase": ["Peter Pears"]
+      },
+      {
+        "antwort": "Pons",
+        "aliase": ["Lily Pons"]
+      },
+      {
+        "antwort": "Pasta",
+        "aliase": ["Giuditta Pasta"]
+      },
+      {
+        "antwort": "Panerai",
+        "aliase": ["Rolando Panerai"]
+      },
+      {
+        "antwort": "Piccaver",
+        "aliase": ["Alfred Piccaver"]
+      },
+      {
+        "antwort": "Petersen",
+        "aliase": ["Marlis Petersen"]
+      },
+      {
+        "antwort": "Polaski",
+        "aliase": ["Deborah Polaski"]
+      },
+      {
+        "antwort": "Peerce",
+        "aliase": ["Jan Peerce"]
+      },
+      {
+        "antwort": "Pertile",
+        "aliase": ["Aureliano Pertile"]
+      },
+      {
+        "antwort": "Prohaska",
+        "aliase": ["Anna Prohaska"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000428",
+    "spiel": "exot",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Brockhaus; Encyclopaedia Britannica",
+    "thema": "Entdecker oder Seefahrer (Nachname)",
+    "buchstabe": "S",
+    "antworten": [
+      {
+        "antwort": "Scott",
+        "aliase": ["Robert Falcon Scott"]
+      },
+      {
+        "antwort": "Shackleton",
+        "aliase": ["Ernest Shackleton"]
+      },
+      {
+        "antwort": "Stanley",
+        "aliase": ["Henry Morton Stanley"]
+      },
+      {
+        "antwort": "Speke",
+        "aliase": ["John Hanning Speke"]
+      },
+      {
+        "antwort": "Stuart",
+        "aliase": ["John McDouall Stuart"]
+      },
+      {
+        "antwort": "Sturt",
+        "aliase": ["Charles Sturt"]
+      },
+      {
+        "antwort": "Schweinfurth",
+        "aliase": ["Georg Schweinfurth"]
+      },
+      {
+        "antwort": "Soto",
+        "aliase": ["Hernando de Soto"]
+      },
+      {
+        "antwort": "Schlagintweit",
+        "aliase": ["Hermann Schlagintweit"]
+      },
+      {
+        "antwort": "Sverdrup",
+        "aliase": ["Otto Sverdrup"]
+      },
+      {
+        "antwort": "Spix",
+        "aliase": ["Johann Baptist von Spix"]
+      },
+      {
+        "antwort": "Smith",
+        "aliase": ["John Smith"]
+      },
+      {
+        "antwort": "Shirase",
+        "aliase": ["Nobu Shirase"]
+      },
+      {
+        "antwort": "Stefánsson",
+        "aliase": ["Vilhjálmur Stefánsson", "Stefansson"]
+      },
+      {
+        "antwort": "Solís",
+        "aliase": ["Juan Díaz de Solís", "Solis"]
+      },
+      {
+        "antwort": "Schouten",
+        "aliase": ["Willem Cornelisz Schouten"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000429",
+    "spiel": "exot",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Brockhaus; Stanford Encyclopedia of Philosophy",
+    "thema": "Philosoph oder Philosophin (Nachname)",
+    "buchstabe": "L",
+    "antworten": [
+      {
+        "antwort": "Leibniz",
+        "aliase": ["Gottfried Wilhelm Leibniz"]
+      },
+      {
+        "antwort": "Locke",
+        "aliase": ["John Locke"]
+      },
+      {
+        "antwort": "Lukrez",
+        "aliase": ["Lucretius", "Titus Lucretius Carus"]
+      },
+      {
+        "antwort": "Lessing",
+        "aliase": ["Gotthold Ephraim Lessing"]
+      },
+      {
+        "antwort": "Lévinas",
+        "aliase": ["Emmanuel Lévinas", "Levinas"]
+      },
+      {
+        "antwort": "Lyotard",
+        "aliase": ["Jean-François Lyotard"]
+      },
+      {
+        "antwort": "Lukács",
+        "aliase": ["Georg Lukács", "Lukacs"]
+      },
+      {
+        "antwort": "Lacan",
+        "aliase": ["Jacques Lacan"]
+      },
+      {
+        "antwort": "Laozi",
+        "aliase": ["Lao-tse", "Laotse"]
+      },
+      {
+        "antwort": "Lotze",
+        "aliase": ["Hermann Lotze"]
+      },
+      {
+        "antwort": "Luhmann",
+        "aliase": ["Niklas Luhmann"]
+      },
+      {
+        "antwort": "La Mettrie",
+        "aliase": ["Julien Offray de La Mettrie"]
+      },
+      {
+        "antwort": "Lichtenberg",
+        "aliase": ["Georg Christoph Lichtenberg"]
+      },
+      {
+        "antwort": "Llull",
+        "aliase": ["Ramon Llull", "Lullus"]
+      },
+      {
+        "antwort": "Lange",
+        "aliase": ["Friedrich Albert Lange"]
+      },
+      {
+        "antwort": "Lewis",
+        "aliase": ["David Lewis"]
+      },
+      {
+        "antwort": "Lefebvre",
+        "aliase": ["Henri Lefebvre"]
+      },
+      {
+        "antwort": "Leukipp",
+        "aliase": ["Leukippos"]
+      },
+      {
+        "antwort": "Lombardus",
+        "aliase": ["Petrus Lombardus"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000430",
+    "spiel": "exot",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Nobelprize.org",
+    "thema": "Literaturnobelpreisträger(in) (Nachname)",
+    "buchstabe": "S",
+    "antworten": [
+      {
+        "antwort": "Steinbeck",
+        "aliase": ["John Steinbeck"]
+      },
+      {
+        "antwort": "Solschenizyn",
+        "aliase": ["Alexander Solschenizyn", "Solzhenitsyn"]
+      },
+      {
+        "antwort": "Singer",
+        "aliase": ["Isaac Bashevis Singer"]
+      },
+      {
+        "antwort": "Seferis",
+        "aliase": ["Giorgos Seferis"]
+      },
+      {
+        "antwort": "Saramago",
+        "aliase": ["José Saramago"]
+      },
+      {
+        "antwort": "Sienkiewicz",
+        "aliase": ["Henryk Sienkiewicz"]
+      },
+      {
+        "antwort": "Sachs",
+        "aliase": ["Nelly Sachs"]
+      },
+      {
+        "antwort": "Spitteler",
+        "aliase": ["Carl Spitteler"]
+      },
+      {
+        "antwort": "Shaw",
+        "aliase": ["George Bernard Shaw"]
+      },
+      {
+        "antwort": "Scholochow",
+        "aliase": ["Michail Scholochow", "Sholokhov"]
+      },
+      {
+        "antwort": "Seifert",
+        "aliase": ["Jaroslav Seifert"]
+      },
+      {
+        "antwort": "Soyinka",
+        "aliase": ["Wole Soyinka"]
+      },
+      {
+        "antwort": "Sully Prudhomme",
+        "aliase": []
+      },
+      {
+        "antwort": "Simon",
+        "aliase": ["Claude Simon"]
+      },
+      {
+        "antwort": "Szymborska",
+        "aliase": ["Wisława Szymborska"]
+      },
+      {
+        "antwort": "Sillanpää",
+        "aliase": ["Frans Eemil Sillanpää", "Sillanpaa"]
+      },
+      {
+        "antwort": "Sartre",
+        "aliase": ["Jean-Paul Sartre"]
+      },
+      {
+        "antwort": "Saint-John Perse",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000431",
+    "spiel": "exot",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "FCI-Nomenklatur der Hunderassen; VDH",
+    "thema": "Hunderasse",
+    "buchstabe": "W",
+    "antworten": [
+      {
+        "antwort": "Weimaraner",
+        "aliase": []
+      },
+      {
+        "antwort": "Whippet",
+        "aliase": []
+      },
+      {
+        "antwort": "West Highland White Terrier",
+        "aliase": ["Westie"]
+      },
+      {
+        "antwort": "Wolfsspitz",
+        "aliase": []
+      },
+      {
+        "antwort": "Welsh Corgi",
+        "aliase": ["Welsh Corgi Pembroke", "Welsh Corgi Cardigan"]
+      },
+      {
+        "antwort": "Welsh Terrier",
+        "aliase": []
+      },
+      {
+        "antwort": "Welsh Springer Spaniel",
+        "aliase": []
+      },
+      {
+        "antwort": "Wachtelhund",
+        "aliase": ["Deutscher Wachtelhund"]
+      },
+      {
+        "antwort": "Westfälische Dachsbracke",
+        "aliase": []
+      },
+      {
+        "antwort": "Wetterhoun",
+        "aliase": []
+      },
+      {
+        "antwort": "Weißer Schweizer Schäferhund",
+        "aliase": ["Weißer Schäferhund"]
+      },
+      {
+        "antwort": "Westsibirischer Laika",
+        "aliase": []
+      },
+      {
+        "antwort": "Windspiel",
+        "aliase": ["Italienisches Windspiel"]
+      },
+      {
+        "antwort": "Wolfshund",
+        "aliase": ["Irischer Wolfshund", "Tschechoslowakischer Wolfhund", "Saarloos-Wolfhund"]
+      },
+      {
+        "antwort": "Wäller",
+        "aliase": []
+      },
+      {
+        "antwort": "Welsh Sheepdog",
+        "aliase": []
+      }
+    ]
+  }
+]

@@ -1,0 +1,2956 @@
+[
+  {
+    "id": "fg-000401",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "BIPM, SI-Broschüre; Physikalisch-Technische Bundesanstalt",
+    "thema": "Das Internationale Einheitensystem",
+    "fragen": [
+      {
+        "frage": "Wie viele Basiseinheiten hat das Internationale Einheitensystem (SI)?",
+        "optionen": [
+          "5",
+          "6",
+          "7",
+          "9"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche SI-Basiseinheit gilt für die Lichtstärke?",
+        "optionen": [
+          "Lumen",
+          "Lux",
+          "Watt",
+          "Candela"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welche SI-Einheit hat die magnetische Flussdichte?",
+        "optionen": [
+          "Weber",
+          "Tesla",
+          "Henry",
+          "Siemens"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000402",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "CIA World Factbook; Gemeinde Büsingen",
+    "thema": "Exklaven und Enklaven",
+    "fragen": [
+      {
+        "frage": "Zwischen welchen beiden Staaten liegt die russische Exklave Kaliningrad?",
+        "optionen": [
+          "Polen und Litauen",
+          "Lettland und Litauen",
+          "Polen und Belarus",
+          "Estland und Lettland"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welche deutsche Gemeinde ist vollständig von der Schweiz umgeben?",
+        "optionen": [
+          "Jestetten",
+          "Büsingen am Hochrhein",
+          "Gailingen am Hochrhein",
+          "Lottstetten"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welches Land ist vollständig von Südafrika umschlossen?",
+        "optionen": [
+          "Eswatini",
+          "Botswana",
+          "Simbabwe",
+          "Lesotho"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000403",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica",
+    "thema": "Perikles und Alexander",
+    "fragen": [
+      {
+        "frage": "Welcher Staatsmann prägte im 5. Jahrhundert v. Chr. das „Goldene Zeitalter“ Athens?",
+        "optionen": [
+          "Solon",
+          "Kleisthenes",
+          "Perikles",
+          "Themistokles"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wer war der Lehrer Alexanders des Großen?",
+        "optionen": [
+          "Aristoteles",
+          "Platon",
+          "Sokrates",
+          "Diogenes"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "In welcher Stadt starb Alexander der Große?",
+        "optionen": [
+          "Persepolis",
+          "Alexandria",
+          "Susa",
+          "Babylon"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000404",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Natural History Museum London",
+    "thema": "Wegbereiter der Evolutionslehre",
+    "fragen": [
+      {
+        "frage": "Welcher Naturforscher kam fast zeitgleich mit Darwin unabhängig auf die Idee der natürlichen Auslese?",
+        "optionen": [
+          "Jean-Baptiste de Lamarck",
+          "Alfred Russel Wallace",
+          "Thomas Henry Huxley",
+          "Gregor Mendel"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welcher Franzose vertrat schon vor Darwin die Idee, dass Lebewesen im Leben erworbene Eigenschaften vererben?",
+        "optionen": [
+          "Jean-Baptiste de Lamarck",
+          "Georges Cuvier",
+          "Carl von Linné",
+          "Comte de Buffon"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie heißt das rund 3,2 Millionen Jahre alte Skelett eines Vormenschen, das 1974 in Äthiopien gefunden wurde?",
+        "optionen": [
+          "Selam",
+          "Ardi",
+          "Lucy",
+          "Toumaï"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000405",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Science History Institute",
+    "thema": "Geschichte der Chemie",
+    "fragen": [
+      {
+        "frage": "Wer stellte 1869 ein Periodensystem auf und sagte damit noch unbekannte Elemente voraus?",
+        "optionen": [
+          "John Dalton",
+          "Antoine Lavoisier",
+          "Dmitri Mendelejew",
+          "Robert Bunsen"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Nach welchen beiden Deutschen ist das Verfahren benannt, mit dem man Ammoniak für Kunstdünger herstellt?",
+        "optionen": [
+          "Ostwald und Nernst",
+          "Haber und Bosch",
+          "Bergius und Pier",
+          "Fischer und Tropsch"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welcher Franzose gilt als Vater der modernen Chemie und zeigte, dass bei Verbrennung Sauerstoff verbraucht wird?",
+        "optionen": [
+          "Louis Pasteur",
+          "Joseph Gay-Lussac",
+          "Pierre Curie",
+          "Antoine Lavoisier"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000406",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica",
+    "thema": "Wichtige Wasserstraßen",
+    "fragen": [
+      {
+        "frage": "Welche Meerenge verbindet das Rote Meer mit dem Golf von Aden?",
+        "optionen": [
+          "Bab al-Mandab",
+          "Straße von Hormus",
+          "Straße von Tiran",
+          "Golf von Sues"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Durch welche zwei Meerengen fahren Schiffe vom Schwarzen Meer ins Mittelmeer?",
+        "optionen": [
+          "Bosporus und Straße von Otranto",
+          "Bosporus und Dardanellen",
+          "Straße von Kertsch und Dardanellen",
+          "Straße von Messina und Bosporus"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welche Meerenge trennt Korsika von Sardinien?",
+        "optionen": [
+          "Straße von Messina",
+          "Straße von Otranto",
+          "Straße von Piombino",
+          "Straße von Bonifacio"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000407",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Deutsches Historisches Museum",
+    "thema": "Das Heilige Römische Reich",
+    "fragen": [
+      {
+        "frage": "Wie viele Kurfürsten durften laut Goldener Bulle von 1356 den König wählen?",
+        "optionen": [
+          "Fünf",
+          "Neun",
+          "Sieben",
+          "Zwölf"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "In welchem Jahr endete das Heilige Römische Reich?",
+        "optionen": [
+          "1806",
+          "1648",
+          "1815",
+          "1871"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "In welcher Stadt wurden ab 1562 die meisten römisch-deutschen Kaiser gekrönt?",
+        "optionen": [
+          "Aachen",
+          "Regensburg",
+          "Mainz",
+          "Frankfurt am Main"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000408",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "NOAA Ocean Exploration; Encyclopaedia Britannica",
+    "thema": "Leben in der Tiefsee",
+    "fragen": [
+      {
+        "frage": "Worauf beruht an heißen Quellen der Tiefsee der Anfang der Nahrungskette?",
+        "optionen": [
+          "Bakterien gewinnen Energie aus Schwefelverbindungen",
+          "Grünalgen nutzen schwaches Restlicht von oben",
+          "Pilze zersetzen das heiße vulkanische Gestein",
+          "Plankton sinkt von der Oberfläche herab"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie nennt man die schornsteinartigen heißen Quellen am Meeresboden, aus denen dunkles, mineralreiches Wasser strömt?",
+        "optionen": [
+          "Dunkle Schlote",
+          "Tiefe Kamine",
+          "Schwarze Raucher",
+          "Heiße Essen"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welcher Tiefseefisch lockt seine Beute mit einem leuchtenden Köder an einem Fortsatz auf dem Kopf an?",
+        "optionen": [
+          "Viperfisch",
+          "Anglerfisch",
+          "Beilfisch",
+          "Laternenfisch"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000409",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Nobelprize.org; Encyclopaedia Britannica",
+    "thema": "Quantenphysik",
+    "fragen": [
+      {
+        "frage": "Welcher Physiker legte 1900 mit seinem Wirkungsquantum den Grundstein der Quantentheorie?",
+        "optionen": [
+          "Werner Heisenberg",
+          "Max Born",
+          "Erwin Schrödinger",
+          "Max Planck"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie heißt das Prinzip, nach dem man Ort und Impuls eines Teilchens nie zugleich genau kennen kann?",
+        "optionen": [
+          "Ausschlussprinzip",
+          "Komplementarität",
+          "Unschärferelation",
+          "Superposition"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Nach welcher Stadt ist die bekannteste Deutung der Quantenmechanik benannt?",
+        "optionen": [
+          "Kopenhagen",
+          "Göttingen",
+          "München",
+          "Zürich"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000410",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica",
+    "thema": "Seen und Binnenmeere",
+    "fragen": [
+      {
+        "frage": "Welcher ist der flächenmäßig größte Süßwassersee der Welt?",
+        "optionen": [
+          "Victoriasee",
+          "Oberer See",
+          "Baikalsee",
+          "Huronsee"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Zwischen welchen beiden Ländern liegt der Titicacasee?",
+        "optionen": [
+          "Peru und Bolivien",
+          "Bolivien und Chile",
+          "Peru und Ecuador",
+          "Bolivien und Argentinien"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Aus welchem See fließt der Weiße Nil?",
+        "optionen": [
+          "Tanganjikasee",
+          "Malawisee",
+          "Tschadsee",
+          "Victoriasee"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000411",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Europäisches Hansemuseum Lübeck",
+    "thema": "Hansekontore und Hansetage",
+    "fragen": [
+      {
+        "frage": "Wie hieß das Kontor der Hanse in London?",
+        "optionen": [
+          "Peterhof",
+          "Stalhof",
+          "Deutsche Brücke",
+          "Fondaco dei Tedeschi"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "In welcher Stadt lag das Hansekontor Peterhof?",
+        "optionen": [
+          "Moskau",
+          "Riga",
+          "Nowgorod",
+          "Pskow"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie hieß die Versammlung der Hansestädte, die meist in Lübeck tagte?",
+        "optionen": [
+          "Reichstag",
+          "Städtetag",
+          "Bundestag",
+          "Hansetag"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000412",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Australian Museum",
+    "thema": "Giftige Tiere",
+    "fragen": [
+      {
+        "frage": "Welches Säugetier hat bei den Männchen einen Giftsporn an den Hinterbeinen?",
+        "optionen": [
+          "Erdferkel",
+          "Gürteltier",
+          "Schnabeltier",
+          "Faultier"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche Qualle vor Australien gilt als eines der giftigsten Tiere der Welt?",
+        "optionen": [
+          "Portugiesische Galeere",
+          "Seewespe",
+          "Feuerqualle",
+          "Kompassqualle"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welche Schlange hat im Labortest das stärkste Gift aller Landschlangen?",
+        "optionen": [
+          "Inlandtaipan",
+          "Schwarze Mamba",
+          "Königskobra",
+          "Östliche Braunschlange"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000413",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Nobelprize.org; Albert Einstein Archives Jerusalem",
+    "thema": "Albert Einstein",
+    "fragen": [
+      {
+        "frage": "Wofür bekam Albert Einstein den Nobelpreis für Physik?",
+        "optionen": [
+          "Für die spezielle Relativitätstheorie",
+          "Für die allgemeine Relativitätstheorie",
+          "Für die Formel E = mc²",
+          "Für die Erklärung des photoelektrischen Effekts"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "In welcher Stadt arbeitete Einstein 1905 im Patentamt, als er seine berühmtesten Aufsätze schrieb?",
+        "optionen": [
+          "Zürich",
+          "Basel",
+          "Bern",
+          "Ulm"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welches Instrument spielte Einstein sein Leben lang leidenschaftlich?",
+        "optionen": [
+          "Geige",
+          "Klavier",
+          "Cello",
+          "Querflöte"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000414",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "CIA World Factbook",
+    "thema": "Ozeanien",
+    "fragen": [
+      {
+        "frage": "Zu welchem Land gehört die Osterinsel?",
+        "optionen": [
+          "Peru",
+          "Chile",
+          "Frankreich",
+          "Neuseeland"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Mit welchem Land teilt sich Papua-Neuguinea die Insel Neuguinea?",
+        "optionen": [
+          "Australien",
+          "Malaysia",
+          "Philippinen",
+          "Indonesien"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher Inselstaat hat Suva als Hauptstadt?",
+        "optionen": [
+          "Samoa",
+          "Fidschi",
+          "Tonga",
+          "Vanuatu"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000415",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutsches Historisches Museum; Encyclopaedia Britannica",
+    "thema": "Der Dreißigjährige Krieg",
+    "fragen": [
+      {
+        "frage": "Welches Ereignis von 1618 gilt als Auslöser des Dreißigjährigen Krieges?",
+        "optionen": [
+          "Prager Fenstersturz",
+          "Augsburger Religionsfrieden",
+          "Schmalkaldischer Krieg",
+          "Schlacht am Weißen Berg"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "In welchen beiden Städten wurde der Westfälische Friede ausgehandelt?",
+        "optionen": [
+          "Münster und Paderborn",
+          "Osnabrück und Bielefeld",
+          "Münster und Osnabrück",
+          "Köln und Münster"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welcher König fiel 1632 in der Schlacht bei Lützen?",
+        "optionen": [
+          "Christian IV. von Dänemark",
+          "Karl XII. von Schweden",
+          "Gustav II. Adolf von Schweden",
+          "Friedrich V. von Böhmen"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000416",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "National Geographic; Encyclopaedia Britannica",
+    "thema": "Große Tierwanderungen",
+    "fragen": [
+      {
+        "frage": "Welcher Vogel legt jedes Jahr die längste bekannte Zugstrecke zurück, von der Arktis bis zur Antarktis und zurück?",
+        "optionen": [
+          "Küstenseeschwalbe",
+          "Wanderalbatros",
+          "Weißstorch",
+          "Mauersegler"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wo laichen Europäische Aale?",
+        "optionen": [
+          "Im Golf von Biskaya",
+          "In der Sargassosee",
+          "Im Nordpolarmeer",
+          "Im östlichen Mittelmeer"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wohin ziehen die Monarchfalter aus dem Osten Nordamerikas zum Überwintern?",
+        "optionen": [
+          "In die Sümpfe Floridas",
+          "Auf die Inseln der Karibik",
+          "In den Norden Südamerikas",
+          "In die Berge Zentralmexikos"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000417",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "ESA; NASA; Encyclopaedia Britannica",
+    "thema": "Am Sternenhimmel",
+    "fragen": [
+      {
+        "frage": "Wie heißt der Stern, der der Sonne am nächsten ist?",
+        "optionen": [
+          "Sirius",
+          "Proxima Centauri",
+          "Barnards Pfeilstern",
+          "Wega"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißt der rote Riesenstern im Orion, der eines Tages als Supernova explodieren wird?",
+        "optionen": [
+          "Rigel",
+          "Aldebaran",
+          "Beteigeuze",
+          "Antares"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Zu welchem Sternbild gehört der Polarstern?",
+        "optionen": [
+          "Kleiner Bär",
+          "Großer Bär",
+          "Kassiopeia",
+          "Drache"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000418",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "CIA World Factbook",
+    "thema": "Zentralasien",
+    "fragen": [
+      {
+        "frage": "Welches ist das größte Binnenland der Welt, also ohne Zugang zum offenen Meer?",
+        "optionen": [
+          "Mongolei",
+          "Tschad",
+          "Bolivien",
+          "Kasachstan"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher See ist durch die Bewässerung von Baumwollfeldern zum großen Teil ausgetrocknet?",
+        "optionen": [
+          "Balchaschsee",
+          "Issyk-Kul",
+          "Kaspisches Meer",
+          "Aralsee"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie heißt die Hauptstadt von Usbekistan?",
+        "optionen": [
+          "Bischkek",
+          "Taschkent",
+          "Duschanbe",
+          "Aschgabat"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000419",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Stiftung Preußische Schlösser und Gärten; Deutsches Historisches Museum",
+    "thema": "Preußische Könige",
+    "fragen": [
+      {
+        "frage": "In welcher Stadt krönte sich Friedrich I. 1701 zum ersten König in Preußen?",
+        "optionen": [
+          "Königsberg",
+          "Berlin",
+          "Potsdam",
+          "Danzig"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher preußische König hieß „der Soldatenkönig“?",
+        "optionen": [
+          "Friedrich I.",
+          "Friedrich II.",
+          "Friedrich Wilhelm I.",
+          "Friedrich Wilhelm II."
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche Feldfrucht ließ Friedrich der Große mit eigenen Befehlen im Land verbreiten?",
+        "optionen": [
+          "Kartoffel",
+          "Zuckerrübe",
+          "Mais",
+          "Tabak"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000420",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Botanischer Garten Berlin; Encyclopaedia Britannica",
+    "thema": "Fleischfressende Pflanzen",
+    "fragen": [
+      {
+        "frage": "Welche heimische Moorpflanze fängt Insekten mit klebrigen Tropfen an ihren Drüsenhaaren?",
+        "optionen": [
+          "Wasserschlauch",
+          "Sonnentau",
+          "Venusfliegenfalle",
+          "Kannenpflanze"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wo wächst die Venusfliegenfalle von Natur aus?",
+        "optionen": [
+          "In Brasilien",
+          "In Indonesien",
+          "Auf Madagaskar",
+          "In den USA"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Warum fangen fleischfressende Pflanzen Tiere?",
+        "optionen": [
+          "Sie können keine Fotosynthese betreiben",
+          "Sie brauchen das Wasser ihrer Beute",
+          "Sie wachsen auf stickstoffarmen Böden",
+          "Sie haben kaum eigene Wurzeln"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000421",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "NASA; ESA",
+    "thema": "Kometen und Asteroiden",
+    "fragen": [
+      {
+        "frage": "Wie heißt der größte Himmelskörper im Asteroidengürtel, heute als Zwergplanet eingestuft?",
+        "optionen": [
+          "Vesta",
+          "Pallas",
+          "Ceres",
+          "Eris"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie hieß die ESA-Sonde, die 2014 ein Landemodul auf einem Kometen absetzte?",
+        "optionen": [
+          "Rosetta",
+          "Giotto",
+          "Huygens",
+          "Mars Express"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie oft ungefähr kehrt der Halleysche Komet in Erdnähe zurück?",
+        "optionen": [
+          "Alle 33 bis 34 Jahre",
+          "Alle 50 bis 51 Jahre",
+          "Alle 120 bis 121 Jahre",
+          "Alle 75 bis 76 Jahre"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000422",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Statistics Canada; Encyclopaedia Britannica",
+    "stand": 2026,
+    "thema": "Kanada",
+    "fragen": [
+      {
+        "frage": "Welche kanadische Provinz hat als einzige nur Französisch als Amtssprache?",
+        "optionen": [
+          "New Brunswick",
+          "Québec",
+          "Ontario",
+          "Manitoba"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wo gibt es den größten Tidenhub der Welt, bis zu 16 Meter?",
+        "optionen": [
+          "Hudsonbai",
+          "Bucht von Mont-Saint-Michel",
+          "Fundybucht",
+          "Cook Inlet"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche ist die größte Stadt Kanadas?",
+        "optionen": [
+          "Montreal",
+          "Toronto",
+          "Vancouver",
+          "Ottawa"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000423",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica",
+    "thema": "Das Zeitalter Napoleons",
+    "fragen": [
+      {
+        "frage": "In welcher Schlacht besiegte Napoleon 1805 Österreich und Russland, der „Dreikaiserschlacht“?",
+        "optionen": [
+          "Austerlitz",
+          "Jena und Auerstedt",
+          "Wagram",
+          "Leipzig"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welches Gesetzbuch ließ Napoleon einführen, das in Frankreich bis heute gilt?",
+        "optionen": [
+          "Allgemeines Landrecht",
+          "Sachsenspiegel",
+          "Corpus Iuris Civilis",
+          "Code civil"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie hieß der Bund deutscher Staaten, den Napoleon 1806 gründete?",
+        "optionen": [
+          "Rheinbund",
+          "Deutscher Bund",
+          "Norddeutscher Bund",
+          "Fürstenbund"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000424",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Nobelprize.org; Encyclopaedia Britannica",
+    "thema": "Verhaltensforschung",
+    "fragen": [
+      {
+        "frage": "Mit welchen Tieren erforschte Konrad Lorenz vor allem die Prägung?",
+        "optionen": [
+          "Stockenten",
+          "Weißstörche",
+          "Kraniche",
+          "Graugänse"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher Forscher entschlüsselte die Tanzsprache der Bienen und bekam dafür 1973 den Nobelpreis?",
+        "optionen": [
+          "Bernhard Grzimek",
+          "Karl von Frisch",
+          "Irenäus Eibl-Eibesfeldt",
+          "Heinz Sielmann"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welche Art ist neben dem Schimpansen der nächste lebende Verwandte des Menschen?",
+        "optionen": [
+          "Gorilla",
+          "Orang-Utan",
+          "Bonobo",
+          "Gibbon"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000425",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "LEIFI Physik; Encyclopaedia Britannica",
+    "thema": "Licht und Optik",
+    "fragen": [
+      {
+        "frage": "Welche Farbe des sichtbaren Lichts hat die kürzeste Wellenlänge?",
+        "optionen": [
+          "Blau",
+          "Grün",
+          "Rot",
+          "Violett"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher Naturforscher zeigte mit einem Prisma, dass weißes Licht aus Spektralfarben besteht?",
+        "optionen": [
+          "Isaac Newton",
+          "Christiaan Huygens",
+          "Johannes Kepler",
+          "Johann Wolfgang von Goethe"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welches Phänomen sorgt dafür, dass Licht in Glasfaserkabeln nicht seitlich austritt?",
+        "optionen": [
+          "Lichtbrechung",
+          "Beugung",
+          "Totalreflexion",
+          "Interferenz"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000426",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "CIA World Factbook; Encyclopaedia Britannica",
+    "thema": "Nordeuropa",
+    "fragen": [
+      {
+        "frage": "Wie heißt der höchste Berg Skandinaviens?",
+        "optionen": [
+          "Kebnekaise",
+          "Galdhøpiggen",
+          "Snøhetta",
+          "Glittertind"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welche Inselgruppe zwischen Island und Norwegen gehört zum Königreich Dänemark?",
+        "optionen": [
+          "Shetlandinseln",
+          "Orkneyinseln",
+          "Färöer",
+          "Lofoten"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Zu welchem Land gehören die schwedischsprachigen Ålandinseln?",
+        "optionen": [
+          "Finnland",
+          "Schweden",
+          "Estland",
+          "Dänemark"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000427",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutsches Historisches Museum (LeMO)",
+    "thema": "Die Weimarer Republik",
+    "fragen": [
+      {
+        "frage": "Wer war der erste Reichspräsident der Weimarer Republik?",
+        "optionen": [
+          "Paul von Hindenburg",
+          "Gustav Stresemann",
+          "Philipp Scheidemann",
+          "Friedrich Ebert"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welche neue Währung beendete im November 1923 die Hyperinflation?",
+        "optionen": [
+          "Reichsmark",
+          "Rentenmark",
+          "Goldmark",
+          "Deutsche Mark"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welcher deutsche Außenminister bekam 1926 den Friedensnobelpreis?",
+        "optionen": [
+          "Walther Rathenau",
+          "Matthias Erzberger",
+          "Gustav Stresemann",
+          "Heinrich Brüning"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000428",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "IUCN Red List; Natural History Museum London",
+    "thema": "Ausgestorbene Tiere",
+    "fragen": [
+      {
+        "frage": "Welches Raubtier starb 1936 in einem Zoo in Hobart als letzter bekannter Vertreter seiner Art?",
+        "optionen": [
+          "Beutelteufel",
+          "Beutelwolf",
+          "Beutelmarder",
+          "Ameisenbeutler"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie hießen die riesigen flugunfähigen Vögel Neuseelands, die nach der Ankunft der Menschen ausstarben?",
+        "optionen": [
+          "Moas",
+          "Takahes",
+          "Elefantenvögel",
+          "Kakapos"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welches Wildrind, der Vorfahr unseres Hausrinds, starb 1627 in Polen aus?",
+        "optionen": [
+          "Wisent",
+          "Wasserbüffel",
+          "Gaur",
+          "Auerochse"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000429",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "LEIFI Physik; Encyclopaedia Britannica",
+    "thema": "Schall und Akustik",
+    "fragen": [
+      {
+        "frage": "Wie schnell breitet sich Schall in Luft bei 20 Grad ungefähr aus?",
+        "optionen": [
+          "Etwa 280 Meter pro Sekunde",
+          "Etwa 343 Meter pro Sekunde",
+          "Etwa 430 Meter pro Sekunde",
+          "Etwa 520 Meter pro Sekunde"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Ab welcher Frequenz spricht man von Ultraschall?",
+        "optionen": [
+          "Ab etwa 2.000 Hertz",
+          "Ab etwa 10.000 Hertz",
+          "Ab etwa 20.000 Hertz",
+          "Ab etwa 200.000 Hertz"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Nach wem ist die Änderung der Tonhöhe benannt, wenn ein Krankenwagen an dir vorbeifährt?",
+        "optionen": [
+          "Christian Doppler",
+          "Ernst Mach",
+          "Heinrich Hertz",
+          "Daniel Bernoulli"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000430",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Bundesamt für Statistik der Schweiz; swisstopo",
+    "thema": "Schweizer Geografie",
+    "fragen": [
+      {
+        "frage": "Welcher große Fluss entspringt in der Schweiz und mündet ins Mittelmeer?",
+        "optionen": [
+          "Rhein",
+          "Inn",
+          "Aare",
+          "Rhone"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher ist der größte See, der vollständig in der Schweiz liegt?",
+        "optionen": [
+          "Genfersee",
+          "Neuenburgersee",
+          "Vierwaldstättersee",
+          "Zürichsee"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißt der höchste Berg der Schweiz?",
+        "optionen": [
+          "Dufourspitze",
+          "Matterhorn",
+          "Dom",
+          "Jungfrau"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000431",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutsches Historisches Museum (LeMO)",
+    "thema": "Die Kaiser des Kaiserreichs",
+    "fragen": [
+      {
+        "frage": "Welcher deutsche Kaiser regierte 1888 nur 99 Tage?",
+        "optionen": [
+          "Wilhelm I.",
+          "Wilhelm II.",
+          "Friedrich Wilhelm IV.",
+          "Friedrich III."
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher Kaiser entließ 1890 Reichskanzler Otto von Bismarck?",
+        "optionen": [
+          "Wilhelm I.",
+          "Friedrich III.",
+          "Wilhelm II.",
+          "Ludwig II."
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche Wasserstraße wurde 1895 als „Kaiser-Wilhelm-Kanal“ eröffnet?",
+        "optionen": [
+          "Nord-Ostsee-Kanal",
+          "Mittellandkanal",
+          "Dortmund-Ems-Kanal",
+          "Elbe-Lübeck-Kanal"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000432",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; NABU",
+    "thema": "Spinnentiere",
+    "fragen": [
+      {
+        "frage": "Zu welcher Tiergruppe gehören Zecken?",
+        "optionen": [
+          "Insekten",
+          "Spinnentiere",
+          "Krebstiere",
+          "Tausendfüßer"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Woraus besteht Spinnenseide hauptsächlich?",
+        "optionen": [
+          "Aus Chitin",
+          "Aus Zellulose",
+          "Aus Kalk",
+          "Aus Eiweißen"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welche heimische Spinne lebt fast ihr ganzes Leben unter Wasser in einer selbst gebauten Luftglocke?",
+        "optionen": [
+          "Listspinne",
+          "Krabbenspinne",
+          "Wasserspinne",
+          "Gerandete Jagdspinne"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000433",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica",
+    "thema": "Pioniere der Elektrizität",
+    "fragen": [
+      {
+        "frage": "Wer baute um 1800 die erste brauchbare Batterie, eine Säule aus Metallscheiben?",
+        "optionen": [
+          "Luigi Galvani",
+          "André-Marie Ampère",
+          "Alessandro Volta",
+          "Benjamin Franklin"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wer entdeckte 1831 die elektromagnetische Induktion, die Grundlage jedes Generators?",
+        "optionen": [
+          "Michael Faraday",
+          "Georg Simon Ohm",
+          "James Clerk Maxwell",
+          "Hans Christian Ørsted"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wessen Patente für den Wechselstrommotor nutzte Westinghouse im „Stromkrieg“ gegen Edisons Gleichstrom?",
+        "optionen": [
+          "Werner von Siemens",
+          "Nikola Tesla",
+          "Alexander Graham Bell",
+          "Guglielmo Marconi"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000434",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "CIA World Factbook; Europäische Zentralbank",
+    "stand": 2026,
+    "thema": "Der Balkan",
+    "fragen": [
+      {
+        "frage": "Welches Balkanland nutzt den Euro als Zahlungsmittel, ist aber kein EU-Mitglied?",
+        "optionen": [
+          "Serbien",
+          "Albanien",
+          "Nordmazedonien",
+          "Montenegro"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie heißt die Hauptstadt von Nordmazedonien?",
+        "optionen": [
+          "Tirana",
+          "Skopje",
+          "Podgorica",
+          "Sarajevo"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "An welchem See liegt die Grenze zwischen Nordmazedonien und Albanien?",
+        "optionen": [
+          "Skutarisee",
+          "Plattensee",
+          "Ohridsee",
+          "Bleder See"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000435",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica",
+    "thema": "Osmanen und Byzanz",
+    "fragen": [
+      {
+        "frage": "Welcher Sultan eroberte 1453 Konstantinopel?",
+        "optionen": [
+          "Mehmed II.",
+          "Süleyman I.",
+          "Osman I.",
+          "Selim I."
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welche Stadt belagerten die Osmanen 1529 und 1683 vergeblich?",
+        "optionen": [
+          "Budapest",
+          "Belgrad",
+          "Prag",
+          "Wien"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welches Bauwerk in Istanbul war fast tausend Jahre lang die größte Kirche der Christenheit?",
+        "optionen": [
+          "Hagia Irene",
+          "Hagia Sophia",
+          "Chora-Kirche",
+          "Sergios-und-Bakchos-Kirche"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000436",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Bundesamt für Naturschutz; Wisent-Welt Wittgenstein",
+    "thema": "Seltene Wildtiere in Deutschland",
+    "fragen": [
+      {
+        "frage": "Welches große Wildtier wurde 2013 im Rothaargebirge ausgewildert, als erste frei lebende Herde in Westeuropa?",
+        "optionen": [
+          "Elch",
+          "Steinbock",
+          "Heckrind",
+          "Wisent"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie heißt der größte Käfer Europas, der auch in alten deutschen Eichenwäldern lebt?",
+        "optionen": [
+          "Nashornkäfer",
+          "Großer Eichenbock",
+          "Hirschkäfer",
+          "Maikäfer"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welcher Greifvogel mit fast 2,5 Metern Spannweite brütet vor allem an Seen und Küsten Norddeutschlands?",
+        "optionen": [
+          "Seeadler",
+          "Steinadler",
+          "Fischadler",
+          "Rotmilan"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000437",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Robert Koch-Institut",
+    "thema": "Medizingeschichte",
+    "fragen": [
+      {
+        "frage": "Welcher Arzt senkte in Wien die Todesfälle durch Kindbettfieber, indem er Händewaschen mit Chlorkalk einführte?",
+        "optionen": [
+          "Joseph Lister",
+          "Rudolf Virchow",
+          "Theodor Billroth",
+          "Ignaz Semmelweis"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wer entwickelte Ende des 18. Jahrhunderts die erste Impfung gegen Pocken?",
+        "optionen": [
+          "Edward Jenner",
+          "Louis Pasteur",
+          "Robert Koch",
+          "Emil von Behring"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher deutsche Forscher entwickelte das Syphilis-Mittel Salvarsan und sprach von „Zauberkugeln“?",
+        "optionen": [
+          "Emil von Behring",
+          "Paul Ehrlich",
+          "Robert Koch",
+          "Gerhard Domagk"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000438",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Bundesamt für Kartographie und Geodäsie",
+    "thema": "Deutsche Mittelgebirge",
+    "fragen": [
+      {
+        "frage": "Welcher ist der höchste Berg Deutschlands außerhalb der Alpen?",
+        "optionen": [
+          "Großer Arber",
+          "Fichtelberg",
+          "Feldberg",
+          "Brocken"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "In welchem Mittelgebirge liegt die Wasserkuppe, ein Zentrum des Segelflugs?",
+        "optionen": [
+          "Vogelsberg",
+          "Spessart",
+          "Taunus",
+          "Rhön"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welches Mittelgebirge bildet einen großen Teil der Grenze zwischen Sachsen und Tschechien?",
+        "optionen": [
+          "Fichtelgebirge",
+          "Erzgebirge",
+          "Riesengebirge",
+          "Bayerischer Wald"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000439",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica",
+    "thema": "Das Mongolenreich",
+    "fragen": [
+      {
+        "frage": "Wie hieß die Hauptstadt des Mongolenreichs im 13. Jahrhundert?",
+        "optionen": [
+          "Karakorum",
+          "Ulaanbaatar",
+          "Samarkand",
+          "Buchara"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher Enkel Dschingis Khans gründete in China die Yuan-Dynastie?",
+        "optionen": [
+          "Ögedei Khan",
+          "Batu Khan",
+          "Kublai Khan",
+          "Timur"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welcher Reisende aus Venedig diente nach eigenem Bericht am Hof Kublai Khans?",
+        "optionen": [
+          "Giovanni da Pian del Carpine",
+          "Wilhelm von Rubruk",
+          "Ibn Battuta",
+          "Marco Polo"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000440",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Guinness World Records",
+    "thema": "Rekordbäume",
+    "fragen": [
+      {
+        "frage": "Welche Baumart stellt die höchsten Bäume der Welt, mit über 115 Metern?",
+        "optionen": [
+          "Riesenmammutbaum",
+          "Rieseneukalyptus",
+          "Küstenmammutbaum",
+          "Douglasie"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Zu welcher Art gehört einer der ältesten bekannten Einzelbäume der Welt, fast 5.000 Jahre alt, in Kalifornien?",
+        "optionen": [
+          "Langlebige Kiefer",
+          "Riesenmammutbaum",
+          "Europäische Eibe",
+          "Libanon-Zeder"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher Baum aus China ist der einzige lebende Vertreter seiner Pflanzenklasse und hat fächerförmige Blätter?",
+        "optionen": [
+          "Araukarie",
+          "Ginkgo",
+          "Urweltmammutbaum",
+          "Palmfarn"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000441",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Bundesamt für die Sicherheit der nuklearen Entsorgung",
+    "thema": "Kernenergie",
+    "fragen": [
+      {
+        "frage": "Wer wies 1938 in Berlin die Spaltung von Urankernen im Experiment nach?",
+        "optionen": [
+          "Werner Heisenberg und Carl Friedrich von Weizsäcker",
+          "Otto Hahn und Fritz Straßmann",
+          "Enrico Fermi und Leó Szilárd",
+          "Max Born und James Franck"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "In welcher Stadt ging 1942 der erste Kernreaktor der Welt in Betrieb?",
+        "optionen": [
+          "Chicago",
+          "Los Alamos",
+          "Oak Ridge",
+          "New York"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welches Kernkraftwerk gehörte zu den letzten drei in Deutschland, die im April 2023 vom Netz gingen?",
+        "optionen": [
+          "Grohnde",
+          "Brokdorf",
+          "Neckarwestheim 2",
+          "Gundremmingen C"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000442",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Bundesamt für Seeschifffahrt und Hydrographie; HELCOM",
+    "thema": "Die Ostsee",
+    "fragen": [
+      {
+        "frage": "Warum ist die Ostsee viel weniger salzig als die Nordsee?",
+        "optionen": [
+          "Sie wird vor allem von Gletschern gespeist",
+          "Ihr Meeresboden bindet das Salz",
+          "Dort verdunstet besonders viel Wasser",
+          "Viel Flusswasser und kaum Austausch mit dem Ozean"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie heißt der nördlichste Teil der Ostsee zwischen Schweden und Finnland?",
+        "optionen": [
+          "Finnischer Meerbusen",
+          "Rigaer Meerbusen",
+          "Kattegat",
+          "Bottnischer Meerbusen"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "In welcher Stadt mündet der Nord-Ostsee-Kanal in die Ostsee?",
+        "optionen": [
+          "Kiel",
+          "Lübeck",
+          "Flensburg",
+          "Rostock"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000443",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Schloss Schönbrunn Kultur- und Betriebsges.m.b.H.",
+    "thema": "Die Habsburger",
+    "fragen": [
+      {
+        "frage": "Wie viele Kinder bekam Kaiserin Maria Theresia?",
+        "optionen": [
+          "8",
+          "16",
+          "12",
+          "21"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welche Tochter Maria Theresias wurde Königin von Frankreich?",
+        "optionen": [
+          "Maria Karolina",
+          "Maria Amalia",
+          "Marie Antoinette",
+          "Maria Christina"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welcher Habsburger wurde 1864 Kaiser von Mexiko?",
+        "optionen": [
+          "Franz Joseph",
+          "Maximilian",
+          "Rudolf",
+          "Ferdinand"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000444",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Computer History Museum; Encyclopaedia Britannica",
+    "stand": 2026,
+    "thema": "Chips und Transistoren",
+    "fragen": [
+      {
+        "frage": "Wie heißt die Faustregel, nach der sich die Zahl der Transistoren auf einem Chip etwa alle zwei Jahre verdoppelt?",
+        "optionen": [
+          "Metcalfesches Gesetz",
+          "Murphys Gesetz",
+          "Mooresches Gesetz",
+          "Ohmsches Gesetz"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "In welchem Land sitzt TSMC, der weltgrößte Auftragsfertiger von Computerchips?",
+        "optionen": [
+          "Taiwan",
+          "Südkorea",
+          "Japan",
+          "Singapur"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "In welchem Forschungslabor wurde 1947 der Transistor erfunden?",
+        "optionen": [
+          "IBM Research",
+          "Xerox PARC",
+          "Siemens-Forschungslabor",
+          "Bell Labs"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000445",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Royal Observatory Greenwich; timeanddate.com",
+    "thema": "Längengrade und Zeitzonen",
+    "fragen": [
+      {
+        "frage": "Welches Land hat mit seinen Überseegebieten die meisten Zeitzonen?",
+        "optionen": [
+          "Russland",
+          "USA",
+          "Frankreich",
+          "Großbritannien"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welcher Kontinent wird sowohl vom Äquator als auch vom Nullmeridian durchquert?",
+        "optionen": [
+          "Europa",
+          "Afrika",
+          "Südamerika",
+          "Asien"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie viele Zeitzonen nutzt China offiziell?",
+        "optionen": [
+          "Drei",
+          "Vier",
+          "Fünf",
+          "Eine"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000446",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Deutsches Historisches Museum",
+    "thema": "Zeitalter der Dampfmaschine",
+    "fragen": [
+      {
+        "frage": "Wer baute die Lokomotive „Rocket“, die 1829 das Rennen von Rainhill gewann?",
+        "optionen": [
+          "George Stephenson und sein Sohn Robert",
+          "James Watt und Matthew Boulton",
+          "Richard Trevithick und Andrew Vivian",
+          "Isambard Kingdom Brunel und sein Vater Marc"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher Aufstand von 1844 wurde später durch ein Drama von Gerhart Hauptmann bekannt?",
+        "optionen": [
+          "Schlesischer Weberaufstand",
+          "Sächsischer Bergarbeiteraufstand",
+          "Westfälischer Spinneraufstand",
+          "Badischer Bauernaufstand"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welche Familie baute in Essen ein Stahlimperium auf, das weltweit für seine Kanonen bekannt wurde?",
+        "optionen": [
+          "Thyssen",
+          "Borsig",
+          "Henschel",
+          "Krupp"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000447",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Bundesamt für Sicherheit in der Informationstechnik",
+    "thema": "Geheimschriften",
+    "fragen": [
+      {
+        "frage": "Wie heißt das Verschlüsselungsgerät der Spartaner, ein Stab, um den ein Lederstreifen gewickelt wurde?",
+        "optionen": [
+          "Atbasch",
+          "Polybios-Quadrat",
+          "Skytale",
+          "Caesar-Scheibe"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wofür stehen die Buchstaben des Verschlüsselungsverfahrens RSA?",
+        "optionen": [
+          "Random Secure Algorithm",
+          "Die Nachnamen seiner drei Erfinder",
+          "Reversible Schlüssel-Anordnung",
+          "Rechnerisch sicheres Ablaufverfahren"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Worauf beruht die Sicherheit von RSA?",
+        "optionen": [
+          "Große Primzahlen lassen sich kaum überhaupt finden",
+          "Wurzeln aus großen Zahlen lassen sich schwer ziehen",
+          "Große Zahlen lassen sich schwer in Primfaktoren zerlegen",
+          "Die Kreiszahl Pi lässt sich nie ganz berechnen"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000448",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica",
+    "thema": "Russlands Weiten",
+    "fragen": [
+      {
+        "frage": "Auf welcher Halbinsel im Osten Russlands liegen besonders viele aktive Vulkane?",
+        "optionen": [
+          "Tschukotka",
+          "Taimyr",
+          "Jamal",
+          "Kamtschatka"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "In welcher Stadt am Pazifik endet die Transsibirische Eisenbahn?",
+        "optionen": [
+          "Chabarowsk",
+          "Wladiwostok",
+          "Magadan",
+          "Irkutsk"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welcher Fluss fließt durch Sankt Petersburg?",
+        "optionen": [
+          "Newa",
+          "Wolga",
+          "Moskwa",
+          "Düna"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000449",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Staatliche Museen zu Berlin",
+    "thema": "Mesopotamien",
+    "fragen": [
+      {
+        "frage": "Welcher babylonische König ließ eine der ältesten Gesetzessammlungen auf eine Stele schreiben?",
+        "optionen": [
+          "Hammurabi",
+          "Nebukadnezar II.",
+          "Sargon von Akkad",
+          "Gilgamesch"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welches Volk entwickelte die Keilschrift?",
+        "optionen": [
+          "Assyrer",
+          "Sumerer",
+          "Phönizier",
+          "Hethiter"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wo steht heute das rekonstruierte Ischtar-Tor aus Babylon?",
+        "optionen": [
+          "Im British Museum in London",
+          "Im Louvre in Paris",
+          "Im Pergamonmuseum in Berlin",
+          "Im Nationalmuseum in Bagdad"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000450",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "NASA Jet Propulsion Laboratory",
+    "stand": 2026,
+    "thema": "Raumsonden",
+    "fragen": [
+      {
+        "frage": "Welche Raumsonde ist das am weitesten von der Erde entfernte von Menschen gebaute Objekt?",
+        "optionen": [
+          "Voyager 2",
+          "Pioneer 10",
+          "New Horizons",
+          "Voyager 1"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welche Sonde flog 2015 als erste am Pluto vorbei?",
+        "optionen": [
+          "New Horizons",
+          "Cassini",
+          "Juno",
+          "Dawn"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie hieß die Sonde, die 13 Jahre lang den Saturn erforschte und 2017 gezielt in ihn stürzte?",
+        "optionen": [
+          "Galileo",
+          "Cassini",
+          "Juno",
+          "Magellan"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000451",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "CIA World Factbook; UN World Population Prospects",
+    "stand": 2026,
+    "thema": "Afrika im Detail",
+    "fragen": [
+      {
+        "frage": "In welchem Land entspringt der Blaue Nil, am Tanasee?",
+        "optionen": [
+          "Sudan",
+          "Uganda",
+          "Äthiopien",
+          "Kenia"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welches ist das bevölkerungsreichste Land Afrikas?",
+        "optionen": [
+          "Äthiopien",
+          "Ägypten",
+          "DR Kongo",
+          "Nigeria"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welches afrikanische Land hat drei Hauptstädte?",
+        "optionen": [
+          "Südafrika",
+          "Nigeria",
+          "Tansania",
+          "Elfenbeinküste"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000452",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica",
+    "thema": "Karthago und Rom",
+    "fragen": [
+      {
+        "frage": "In welchem heutigen Land lag Karthago?",
+        "optionen": [
+          "Libyen",
+          "Algerien",
+          "Marokko",
+          "Tunesien"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "In welcher Schlacht vernichtete Hannibal 216 v. Chr. ein großes römisches Heer?",
+        "optionen": [
+          "Zama",
+          "Actium",
+          "Cannae",
+          "Pharsalos"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welcher römische Feldherr besiegte Hannibal bei Zama?",
+        "optionen": [
+          "Fabius Maximus",
+          "Scipio",
+          "Cato der Ältere",
+          "Gaius Marius"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000453",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "NASA; ESO",
+    "thema": "Teleskope",
+    "fragen": [
+      {
+        "frage": "Wo befindet sich das James-Webb-Weltraumteleskop?",
+        "optionen": [
+          "Am Lagrange-Punkt L2, rund 1,5 Millionen km entfernt",
+          "In einer Erdumlaufbahn in rund 540 km Höhe",
+          "In einer Umlaufbahn um den Mond",
+          "Im geostationären Orbit in rund 36.000 km Höhe"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "In welchem Land betreibt die Europäische Südsternwarte ESO ihre großen Teleskope?",
+        "optionen": [
+          "Spanien",
+          "Südafrika",
+          "Chile",
+          "Argentinien"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welcher Fehler zeigte sich am Hubble-Teleskop kurz nach dem Start 1990?",
+        "optionen": [
+          "Seine Solarflügel ließen sich nicht öffnen",
+          "Sein Hauptspiegel war falsch geschliffen",
+          "Seine Hauptkamera war beim Start zerbrochen",
+          "Seine Antenne zeigte in die falsche Richtung"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000454",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "CIA World Factbook; Encyclopaedia Britannica",
+    "thema": "Rekorde Südamerikas",
+    "fragen": [
+      {
+        "frage": "Welches Land in Südamerika hat außer Bolivien keinen Zugang zum Meer?",
+        "optionen": [
+          "Uruguay",
+          "Ecuador",
+          "Suriname",
+          "Paraguay"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie heißt der höchste Wasserfall der Welt?",
+        "optionen": [
+          "Iguazú-Fälle",
+          "Kaieteur-Fall",
+          "Gocta-Fälle",
+          "Salto Ángel"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welche Stadt ist der höchstgelegene Regierungssitz der Welt?",
+        "optionen": [
+          "Quito",
+          "Bogotá",
+          "La Paz",
+          "Sucre"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000455",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutsches Historisches Museum (LeMO); Stiftung Hambacher Schloss",
+    "thema": "Vormärz und 1848",
+    "fragen": [
+      {
+        "frage": "Wo tagte 1848 die erste frei gewählte deutsche Nationalversammlung?",
+        "optionen": [
+          "Im Reichstag in Berlin",
+          "In der Paulskirche in Frankfurt",
+          "Im Nationaltheater in Weimar",
+          "Im Kaisersaal in Aachen"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welcher König lehnte 1849 die Kaiserkrone der Nationalversammlung ab?",
+        "optionen": [
+          "Friedrich Wilhelm IV. von Preußen",
+          "Wilhelm I. von Preußen",
+          "Ludwig I. von Bayern",
+          "Franz Joseph I. von Österreich"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Auf welchem Schloss feierten 1832 Zehntausende ein Fest für Freiheit und Einheit?",
+        "optionen": [
+          "Wartburg",
+          "Hambacher Schloss",
+          "Heidelberger Schloss",
+          "Schloss Sanssouci"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000456",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; International Hydropower Association",
+    "stand": 2026,
+    "thema": "Rekordbauwerke der Technik",
+    "fragen": [
+      {
+        "frage": "Welche Brücke hat die größte Spannweite aller Hängebrücken der Welt?",
+        "optionen": [
+          "Çanakkale-Brücke über die Dardanellen",
+          "Akashi-Kaikyō-Brücke in Japan",
+          "Golden Gate Bridge in San Francisco",
+          "Großer-Belt-Brücke in Dänemark"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher Staudamm hat das leistungsstärkste Wasserkraftwerk der Welt?",
+        "optionen": [
+          "Itaipú-Damm",
+          "Hoover-Damm",
+          "Assuan-Staudamm",
+          "Drei-Schluchten-Damm"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welche Brücke verbindet Dänemark mit Schweden?",
+        "optionen": [
+          "Storebæltbrücke",
+          "Fehmarnsundbrücke",
+          "Øresundbrücke",
+          "Kleiner-Belt-Brücke"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000457",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Alfred-Wegener-Institut",
+    "thema": "Erdgeschichte und Kontinente",
+    "fragen": [
+      {
+        "frage": "Welcher deutsche Forscher stellte 1912 die Theorie der Kontinentalverschiebung auf?",
+        "optionen": [
+          "Alexander von Humboldt",
+          "Ferdinand von Richthofen",
+          "Carl Ritter",
+          "Alfred Wegener"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie hieß der Superkontinent, in dem vor rund 300 Millionen Jahren fast alles Land vereint war?",
+        "optionen": [
+          "Gondwana",
+          "Laurasia",
+          "Pangaea",
+          "Rodinia"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie alt ist die Erde ungefähr?",
+        "optionen": [
+          "Etwa 13,8 Milliarden Jahre",
+          "Etwa 4,6 Milliarden Jahre",
+          "Etwa 2,1 Milliarden Jahre",
+          "Etwa 460 Millionen Jahre"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000458",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica",
+    "thema": "Die Russische Revolution",
+    "fragen": [
+      {
+        "frage": "Warum heißt die Oktoberrevolution so, obwohl sie nach unserem Kalender im November war?",
+        "optionen": [
+          "Russland nutzte noch den julianischen Kalender",
+          "Sie war schon im Oktober angekündigt worden",
+          "Lenin hatte sie nach einem Lied benannt",
+          "Der Name stammt erst aus den 1930er-Jahren"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Von welchem Kreuzer soll der Signalschuss zum Sturm auf den Winterpalast gekommen sein?",
+        "optionen": [
+          "Potemkin",
+          "Aurora",
+          "Warjag",
+          "Kirow"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "In welchem Ort schloss Sowjetrussland 1918 Frieden mit Deutschland?",
+        "optionen": [
+          "Rapallo",
+          "Riga",
+          "Brest-Litowsk",
+          "Compiègne"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000459",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Spektrum Lexikon der Biologie",
+    "thema": "Zellbiologie",
+    "fragen": [
+      {
+        "frage": "Wer sah 1665 als Erster Zellen, in einem Stück Kork, und gab ihnen ihren Namen?",
+        "optionen": [
+          "Antoni van Leeuwenhoek",
+          "Rudolf Virchow",
+          "Matthias Schleiden",
+          "Robert Hooke"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welches Molekül bringt die Bauanleitung aus dem Zellkern zu den Ribosomen?",
+        "optionen": [
+          "Boten-RNA (mRNA)",
+          "Transfer-RNA (tRNA)",
+          "Adenosintriphosphat (ATP)",
+          "DNA-Polymerase"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Was fehlt Bakterien, was Pflanzen- und Tierzellen haben?",
+        "optionen": [
+          "Eine Zellmembran",
+          "Ein echter Zellkern",
+          "Ribosomen",
+          "Erbgut aus DNA"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000460",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Haus der Geschichte der Bundesrepublik Deutschland; Bundesarchiv",
+    "thema": "Die Bonner Republik",
+    "fragen": [
+      {
+        "frage": "Wer war der erste Bundespräsident der Bundesrepublik?",
+        "optionen": [
+          "Heinrich Lübke",
+          "Konrad Adenauer",
+          "Theodor Heuss",
+          "Walter Scheel"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche Affäre von 1962 gilt als Wendepunkt für die Pressefreiheit in der Bundesrepublik?",
+        "optionen": [
+          "Spiegel-Affäre",
+          "Flick-Affäre",
+          "Guillaume-Affäre",
+          "Starfighter-Affäre"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher Vertrag besiegelte 1963 die deutsch-französische Freundschaft?",
+        "optionen": [
+          "Pariser Verträge",
+          "Römische Verträge",
+          "Vertrag von Aachen",
+          "Élysée-Vertrag"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000461",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; DIN EN ISO 216",
+    "thema": "Besondere Zahlen",
+    "fragen": [
+      {
+        "frage": "Wie lauten die ersten fünf Nachkommastellen der Kreiszahl Pi?",
+        "optionen": [
+          "3,14169",
+          "3,14159",
+          "3,14195",
+          "3,14156"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welchen Wert hat die Eulersche Zahl e ungefähr?",
+        "optionen": [
+          "2,718",
+          "1,618",
+          "1,414",
+          "3,162"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "In welchem Verhältnis stehen die Seiten eines DIN-A4-Blattes?",
+        "optionen": [
+          "1 zu 1,5",
+          "1 zu Goldener Schnitt",
+          "3 zu 4",
+          "1 zu Wurzel aus 2"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000462",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Deutsches Historisches Museum",
+    "thema": "Kaiser des Mittelalters",
+    "fragen": [
+      {
+        "frage": "In welcher Schlacht besiegte Otto I. im Jahr 955 die Ungarn?",
+        "optionen": [
+          "Bei Riade",
+          "Im Teutoburger Wald",
+          "Auf dem Lechfeld",
+          "Auf dem Marchfeld"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welcher Kaiser zog 1077 im Büßergewand nach Canossa?",
+        "optionen": [
+          "Heinrich V.",
+          "Heinrich IV.",
+          "Otto III.",
+          "Friedrich II."
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wo kam Kaiser Friedrich Barbarossa 1190 ums Leben?",
+        "optionen": [
+          "Er fiel bei der Belagerung von Akkon",
+          "Er starb an Fieber in Jerusalem",
+          "Er wurde in Mailand ermordet",
+          "Er ertrank in einem Fluss in Kleinasien"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000463",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutscher Wetterdienst; NOAA Global Monitoring Laboratory",
+    "thema": "Atmosphäre und Klima",
+    "fragen": [
+      {
+        "frage": "In welcher Schicht der Atmosphäre liegt der größte Teil der Ozonschicht?",
+        "optionen": [
+          "Troposphäre",
+          "Mesosphäre",
+          "Stratosphäre",
+          "Thermosphäre"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welches Gas ist nach Stickstoff und Sauerstoff das dritthäufigste in trockener Luft?",
+        "optionen": [
+          "Argon",
+          "Kohlendioxid",
+          "Wasserstoff",
+          "Helium"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wo läuft seit 1958 die berühmteste Messreihe zum CO₂-Gehalt der Luft?",
+        "optionen": [
+          "Auf der Zugspitze in Bayern",
+          "Auf Spitzbergen in der Arktis",
+          "Am Südpol in der Antarktis",
+          "Am Mauna Loa auf Hawaii"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000464",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; UNESCO",
+    "thema": "Das alte China",
+    "fragen": [
+      {
+        "frage": "Welcher Kaiser ließ sich mit der Terrakotta-Armee begraben?",
+        "optionen": [
+          "Han Wudi",
+          "Kublai Khan",
+          "Qin Shihuangdi",
+          "Kangxi"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Unter welcher Dynastie entstand der größte Teil der heute sichtbaren Chinesischen Mauer?",
+        "optionen": [
+          "Ming",
+          "Qin",
+          "Han",
+          "Tang"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher Denker prägte mit seiner Lehre über 2.000 Jahre lang die chinesische Beamtenwelt?",
+        "optionen": [
+          "Laozi",
+          "Konfuzius",
+          "Menzius",
+          "Sunzi"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000465",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Nobelprize.org; Encyclopaedia Britannica",
+    "thema": "Frauen in der Wissenschaft",
+    "fragen": [
+      {
+        "frage": "In welchen beiden Fächern bekam Marie Curie einen Nobelpreis?",
+        "optionen": [
+          "Chemie und Medizin",
+          "Physik und Chemie",
+          "Physik und Medizin",
+          "Chemie und Frieden"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welche Physikerin erklärte 1939 die Kernspaltung, ging beim Nobelpreis aber leer aus?",
+        "optionen": [
+          "Emmy Noether",
+          "Irène Joliot-Curie",
+          "Hertha Sponer",
+          "Lise Meitner"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wessen Röntgenaufnahme „Foto 51“ half entscheidend, die Struktur der DNA zu entschlüsseln?",
+        "optionen": [
+          "Dorothy Hodgkin",
+          "Barbara McClintock",
+          "Rosalind Franklin",
+          "Gerty Cori"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000466",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; UNESCO",
+    "thema": "Die Inka",
+    "fragen": [
+      {
+        "frage": "Wie hieß die Hauptstadt des Inkareichs?",
+        "optionen": [
+          "Cusco",
+          "Lima",
+          "Quito",
+          "Machu Picchu"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Womit hielten die Inka Zahlen und Abgaben fest?",
+        "optionen": [
+          "Mit Kerben in Holzstäben",
+          "Mit Knotenschnüren",
+          "Mit bemalten Tontafeln",
+          "Mit Mustern in Webdecken"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welcher Spanier eroberte das Inkareich?",
+        "optionen": [
+          "Hernán Cortés",
+          "Pedro de Valdivia",
+          "Vasco Núñez de Balboa",
+          "Francisco Pizarro"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000467",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Royal Museums Greenwich",
+    "thema": "Geschichte der Astronomie",
+    "fragen": [
+      {
+        "frage": "Was entdeckte Galileo Galilei 1610 mit seinem Fernrohr?",
+        "optionen": [
+          "Vier Monde des Jupiter",
+          "Die Ringe des Saturn als Ringe",
+          "Zwei Monde des Mars",
+          "Den Planeten Uranus"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wer erkannte, dass sich die Planeten auf Ellipsen um die Sonne bewegen?",
+        "optionen": [
+          "Nikolaus Kopernikus",
+          "Tycho Brahe",
+          "Johannes Kepler",
+          "Galileo Galilei"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wer entdeckte 1781 den Planeten Uranus?",
+        "optionen": [
+          "Wilhelm Herschel",
+          "Johann Gottfried Galle",
+          "Edmond Halley",
+          "Clyde Tombaugh"
+        ],
+        "richtig": 0
+      }
+    ]
+  }
+]

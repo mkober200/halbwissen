@@ -1,0 +1,687 @@
+[
+  {
+    "id": "fh-001201",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Guy Fawkes“",
+    "art": "person",
+    "loesung": "Guy Fawkes",
+    "aliase": [
+      "Fawkes"
+    ],
+    "hinweise": [
+      "Er kämpfte jahrelang für Spanien in den Niederlanden und nannte sich dort Guido.",
+      "Er wurde in einem Keller unter dem Parlament in London gefasst.",
+      "Dort bewachte er 36 Fässer Schießpulver.",
+      "In England brennen jedes Jahr am 5. November Feuer und Puppen von ihm.",
+      "Eine Maske mit seinem Gesicht wurde durch „V wie Vendetta“ und Anonymous bekannt."
+    ]
+  },
+  {
+    "id": "fh-001202",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Faradayscher Käfig“",
+    "art": "ding",
+    "loesung": "Faradayscher Käfig",
+    "aliase": [
+      "Faraday-Käfig",
+      "Faradaykäfig"
+    ],
+    "hinweise": [
+      "Er schützt auch dann, wenn er nur aus einem Gitter besteht.",
+      "Deshalb hat man im Aufzug oft schlechten Handyempfang.",
+      "Er schirmt elektrische Felder nach außen ab.",
+      "Darum ist man bei Gewitter im Auto recht sicher.",
+      "Er ist nach dem englischen Entdecker der elektromagnetischen Induktion benannt."
+    ]
+  },
+  {
+    "id": "fh-001203",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Mayonnaise“",
+    "art": "ding",
+    "loesung": "Mayonnaise",
+    "aliase": [
+      "Majonäse",
+      "Mayo"
+    ],
+    "hinweise": [
+      "Sie ist eine Emulsion, bei der das Lecithin hilft.",
+      "Ihr Name erinnert vermutlich an die Hafenstadt Mahón auf Menorca.",
+      "Der Legende nach entstand sie 1756 nach einer französischen Eroberung der Insel.",
+      "Man rührt Öl tröpfchenweise in Eigelb.",
+      "Auf Pommes kommt sie gern zusammen mit Ketchup, „rot-weiß“."
+    ]
+  },
+  {
+    "id": "fh-001204",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Perpetuum mobile“",
+    "art": "ding",
+    "loesung": "Perpetuum mobile",
+    "aliase": [],
+    "hinweise": [
+      "Die Pariser Akademie nahm ab 1775 keine Entwürfe mehr dafür an.",
+      "Leonardo da Vinci zeichnete Entwürfe und hielt sie für unmöglich.",
+      "Um 1715 führte Johann Bessler ein angeblich ewig drehendes Rad vor.",
+      "Der Satz von der Erhaltung der Energie macht es unmöglich.",
+      "Die Maschine soll sich ohne Energiezufuhr ewig weiterbewegen."
+    ]
+  },
+  {
+    "id": "fh-001205",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Rohrpost“",
+    "art": "ding",
+    "loesung": "Rohrpost",
+    "aliase": [],
+    "hinweise": [
+      "Das Berliner Netz war einmal über 400 Kilometer lang.",
+      "In Paris lief sie für Briefe bis 1984.",
+      "Krankenhäuser nutzen sie noch heute für Laborproben.",
+      "Kapseln werden mit Druckluft oder Unterdruck befördert.",
+      "Früher sausten so Briefe in Röhren quer durch die Stadt."
+    ]
+  },
+  {
+    "id": "fh-001206",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Mainzelmännchen“",
+    "art": "ding",
+    "loesung": "Mainzelmännchen",
+    "aliase": [],
+    "hinweise": [
+      "Sie wurden 1963 vom Zeichner Wolf Gerlach erfunden.",
+      "Sie heißen Anton, Berti, Conni, Det, Edi und Fritzchen.",
+      "Sie trennen Werbespots voneinander.",
+      "Sie begrüßen die Zuschauer mit „Gu’n Aaabend!“.",
+      "Die Zeichentrick-Zwerge mit Zipfelmütze sind die Maskottchen des ZDF."
+    ]
+  },
+  {
+    "id": "fh-001207",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Brailleschrift“",
+    "art": "ding",
+    "loesung": "Brailleschrift",
+    "aliase": [
+      "Blindenschrift",
+      "Braille"
+    ],
+    "hinweise": [
+      "Sie geht auf eine „Nachtschrift“ für Soldaten zurück.",
+      "Jedes Zeichen besteht aus bis zu sechs Punkten.",
+      "Ihr Erfinder entwickelte sie mit 15 Jahren in Paris.",
+      "Man findet sie auf Medikamentenpackungen und an Aufzugknöpfen.",
+      "Man liest sie mit den Fingerkuppen."
+    ]
+  },
+  {
+    "id": "fh-001208",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Venus von Milo“",
+    "art": "ding",
+    "loesung": "Venus von Milo",
+    "aliase": [
+      "Aphrodite von Milos"
+    ],
+    "hinweise": [
+      "Sie wurde 1820 auf einer Kykladeninsel von einem Bauern gefunden.",
+      "Sie ist rund zwei Meter groß und aus Marmor.",
+      "Bis heute rätselt man, was sie in den Händen hielt.",
+      "Ihr fehlen beide Arme.",
+      "Die Statue der Liebesgöttin steht im Louvre."
+    ]
+  },
+  {
+    "id": "fh-001209",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Edith Piaf“",
+    "art": "person",
+    "loesung": "Edith Piaf",
+    "aliase": [
+      "Piaf"
+    ],
+    "hinweise": [
+      "Sie förderte Yves Montand und Charles Aznavour.",
+      "Ihr Grab auf dem Pariser Friedhof Père Lachaise wird viel besucht.",
+      "Ihr Künstlername bedeutet „Spatz“.",
+      "Sie sang „La vie en rose“.",
+      "Ihr „Non, je ne regrette rien“ ist weltberühmt."
+    ]
+  },
+  {
+    "id": "fh-001210",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Fata Morgana“",
+    "art": "ding",
+    "loesung": "Fata Morgana",
+    "aliase": [
+      "Luftspiegelung"
+    ],
+    "hinweise": [
+      "Sie ist nach einer Zauberin aus der Artussage benannt.",
+      "Sie entsteht durch Luftschichten mit unterschiedlicher Temperatur.",
+      "Auch über der Ostsee kann man sie sehen.",
+      "Schiffe scheinen dann über dem Horizont zu schweben.",
+      "Wüstenwanderer sehen einen See, wo keiner ist."
+    ]
+  },
+  {
+    "id": "fh-001211",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Sepp Herberger“",
+    "art": "person",
+    "loesung": "Sepp Herberger",
+    "aliase": [
+      "Herberger"
+    ],
+    "hinweise": [
+      "Er stammte aus Mannheim.",
+      "Schon vor dem Krieg war er Reichstrainer.",
+      "Fritz Walter war sein verlängerter Arm auf dem Platz.",
+      "Er prägte Sätze wie „Der Ball ist rund“.",
+      "Er führte Deutschland 1954 in Bern zum WM-Titel."
+    ]
+  },
+  {
+    "id": "fh-001212",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Maria Stuart“",
+    "art": "person",
+    "loesung": "Maria Stuart",
+    "aliase": [
+      "Mary Stuart"
+    ],
+    "hinweise": [
+      "Mit 16 Jahren wurde sie für kurze Zeit Königin von Frankreich.",
+      "Sie floh nach England und war dort fast 19 Jahre in Haft.",
+      "Schon als Säugling war sie Königin von Schottland.",
+      "1587 ließ ihre Cousine Elisabeth I. sie enthaupten.",
+      "Schiller schrieb über sie ein Drama mit ihrem Namen als Titel."
+    ]
+  },
+  {
+    "id": "fh-001213",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Schrödingers Katze“",
+    "art": "ding",
+    "loesung": "Schrödingers Katze",
+    "aliase": [
+      "Schrödinger-Katze",
+      "Schrödingers Kater"
+    ],
+    "hinweise": [
+      "Das Gedankenexperiment stammt von 1935.",
+      "Es sollte eine Deutung der Quantenmechanik ins Absurde führen.",
+      "In einer Kiste stecken ein radioaktives Atom, Gift und ein Tier.",
+      "Solange niemand nachsieht, ist das Tier zugleich tot und lebendig.",
+      "Ein österreichischer Physiker erdachte das berühmte Tier in der Kiste."
+    ]
+  },
+  {
+    "id": "fh-001214",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Carpaccio“",
+    "art": "ding",
+    "loesung": "Carpaccio",
+    "aliase": [],
+    "hinweise": [
+      "Es wurde in einer berühmten Bar in Venedig erfunden.",
+      "Der Wirt benannte es nach einem Renaissance-Maler, der gern kräftiges Rot verwendete.",
+      "Das Fleisch wird hauchdünn geschnitten.",
+      "Man serviert es mit Olivenöl, Zitrone, Rucola und Parmesan.",
+      "Die italienische Vorspeise besteht aus rohem Rindfleisch."
+    ]
+  },
+  {
+    "id": "fh-001215",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Paternoster“",
+    "art": "ding",
+    "loesung": "Paternoster",
+    "aliase": [
+      "Paternosteraufzug"
+    ],
+    "hinweise": [
+      "Benannt ist er nach einem Gebet, das man an einer Perlenkette zählt.",
+      "Seit 1974 dürfen in Deutschland keine neuen gebaut werden.",
+      "2015 sollten ihn nur noch eingewiesene Leute benutzen dürfen, nach Protesten kippte die Regel.",
+      "Seine Kabinen haben keine Türen und halten nie an.",
+      "In diesen Umlaufaufzug springt man während der Fahrt hinein."
+    ]
+  },
+  {
+    "id": "fh-001216",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Augsburger Puppenkiste“",
+    "art": "ding",
+    "loesung": "Augsburger Puppenkiste",
+    "aliase": [
+      "Puppenkiste"
+    ],
+    "hinweise": [
+      "Gegründet wurde sie 1948 von Walter Oehmichen.",
+      "Ab 1953 zeigte das Fernsehen ihre Stücke.",
+      "Sie spielte „Urmel aus dem Eis“ und „Jim Knopf“.",
+      "Bei ihr ist Lummerland eine kleine Insel mit zwei Bergen.",
+      "Das Marionettentheater sitzt in einer Stadt in Bayerisch-Schwaben."
+    ]
+  },
+  {
+    "id": "fh-001217",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Lautmalerei“",
+    "art": "ding",
+    "loesung": "Lautmalerei",
+    "aliase": [
+      "Onomatopoesie",
+      "Onomatopöie",
+      "Onomatopoetikum"
+    ],
+    "hinweise": [
+      "Das Fachwort kommt aus dem Griechischen und heißt etwa „Namen machen“.",
+      "Im Comic sind „Wumm“, „Peng“ und „Zisch“ typische Beispiele.",
+      "Auch Vogelnamen wie „Kuckuck“ und „Uhu“ sind so entstanden.",
+      "Kleine Kinder sagen „Wauwau“ statt Hund.",
+      "So nennt man Wörter, die ein Geräusch nachahmen."
+    ]
+  },
+  {
+    "id": "fh-001218",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Frida Kahlo“",
+    "art": "person",
+    "loesung": "Frida Kahlo",
+    "aliase": [
+      "Kahlo"
+    ],
+    "hinweise": [
+      "Ihr Geburtshaus in Coyoacán heißt „Casa Azul“, das Blaue Haus.",
+      "Ihr Vater stammte aus Pforzheim.",
+      "Sie war mit dem Maler Diego Rivera verheiratet.",
+      "Viele ihrer Bilder sind Selbstporträts.",
+      "Die mexikanische Malerin trug oft Tracht und Blumen im Haar."
+    ]
+  },
+  {
+    "id": "fh-001219",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Gottesanbeterin“",
+    "art": "ding",
+    "loesung": "Gottesanbeterin",
+    "aliase": [],
+    "hinweise": [
+      "Ihre Eier legt sie in ein schaumiges Paket.",
+      "In Deutschland breitet sie sich mit dem Klimawandel nach Norden aus.",
+      "Das Weibchen frisst manchmal das Männchen nach der Paarung.",
+      "Sie lauert reglos und schnappt dann blitzschnell zu.",
+      "Sie hält ihre Fangbeine, als würde sie beten."
+    ]
+  },
+  {
+    "id": "fh-001220",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sport",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Vierschanzentournee“",
+    "art": "ding",
+    "loesung": "Vierschanzentournee",
+    "aliase": [
+      "Vierschanzen-Tournee"
+    ],
+    "hinweise": [
+      "Sie wurde im Winter 1952/53 erstmals ausgetragen.",
+      "Sven Hannawald gewann 2002 als Erster alle vier Springen.",
+      "Sie beginnt in Oberstdorf und endet am Dreikönigstag.",
+      "In Garmisch-Partenkirchen wird an Neujahr gesprungen.",
+      "Die Skisprung-Serie führt über vier Schanzen in Deutschland und Österreich."
+    ]
+  },
+  {
+    "id": "fh-001221",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Klaus Störtebeker“",
+    "art": "person",
+    "loesung": "Klaus Störtebeker",
+    "aliase": [
+      "Störtebeker"
+    ],
+    "hinweise": [
+      "Er gehörte zu den Vitalienbrüdern, die das belagerte Stockholm versorgten.",
+      "Später kaperten sie Schiffe der Hanse in Nord- und Ostsee.",
+      "1401 wurde er in Hamburg auf dem Grasbrook enthauptet.",
+      "Der Legende nach lief er ohne Kopf an seinen Männern vorbei, um sie zu retten.",
+      "Er ist der berühmteste Pirat der deutschen Küste; Festspiele auf Rügen erzählen von ihm."
+    ]
+  },
+  {
+    "id": "fh-001222",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Muskatnuss“",
+    "art": "ding",
+    "loesung": "Muskatnuss",
+    "aliase": [
+      "Muskat"
+    ],
+    "hinweise": [
+      "Die Niederländer tauschten Manhattan gegen eine Insel, auf der sie wuchs.",
+      "Ihr Samenmantel ist ein eigenes Gewürz namens Macis.",
+      "Sie wuchs ursprünglich nur auf den Banda-Inseln.",
+      "Man reibt sie frisch über Kartoffelpüree und Blumenkohl.",
+      "Ohne das Gewürz schmeckt keine Béchamelsauce richtig."
+    ]
+  },
+  {
+    "id": "fh-001223",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Tempo-Taschentuch“",
+    "art": "ding",
+    "loesung": "Tempo-Taschentuch",
+    "aliase": [
+      "Tempo",
+      "Tempotaschentuch"
+    ],
+    "hinweise": [
+      "1929 meldete eine Nürnberger Papierfabrik es zum Patent an.",
+      "Der Name sollte modern und schnell klingen.",
+      "Es besteht aus mehreren Lagen Zellstoff.",
+      "Es löste das Stofftuch in der Hosentasche ab.",
+      "Sein Markenname steht heute für alle Papiertaschentücher."
+    ]
+  },
+  {
+    "id": "fh-001224",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Heinz Erhardt“",
+    "art": "person",
+    "loesung": "Heinz Erhardt",
+    "aliase": [
+      "Erhardt"
+    ],
+    "hinweise": [
+      "Er stammte aus Riga.",
+      "Er begann als Pianist und Kabarettist.",
+      "In den 1950ern wurde er zum Lieblingskomiker der Wirtschaftswunderzeit.",
+      "Seine Ankündigung „Noch’n Gedicht“ wurde zum Markenzeichen.",
+      "Der Komiker mit Hornbrille liebte Wortspiele und Gedichte wie „Die Made“."
+    ]
+  },
+  {
+    "id": "fh-001225",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Schachtelsatz“",
+    "art": "ding",
+    "loesung": "Schachtelsatz",
+    "aliase": [],
+    "hinweise": [
+      "Mark Twain spottete in „Die schreckliche deutsche Sprache“ darüber.",
+      "Heinrich von Kleist und Thomas Mann waren Meister darin.",
+      "Man verschachtelt dabei Nebensätze ineinander.",
+      "Das Verb steht oft erst ganz am Schluss.",
+      "So nennt man einen langen Satz mit vielen eingebetteten Nebensätzen."
+    ]
+  },
+  {
+    "id": "fh-001226",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Excalibur“",
+    "art": "ding",
+    "loesung": "Excalibur",
+    "aliase": [
+      "Exkalibur"
+    ],
+    "hinweise": [
+      "In manchen Fassungen bekommt der Held diese Waffe von der Herrin vom See.",
+      "Am Ende wird die Waffe in einen See zurückgeworfen.",
+      "Der Zauberer Merlin spielt in der Geschichte eine Rolle.",
+      "Nur der wahre König kann die Waffe aus dem Stein ziehen.",
+      "Gemeint ist das Schwert von König Artus."
+    ]
+  },
+  {
+    "id": "fh-001227",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Ludwig II.“",
+    "art": "person",
+    "loesung": "Ludwig II.",
+    "aliase": [
+      "König Ludwig II.",
+      "Märchenkönig"
+    ],
+    "hinweise": [
+      "Er war ein großer Förderer Richard Wagners.",
+      "Auf einer Insel im Chiemsee ließ er ein zweites Versailles bauen.",
+      "Er ließ auch Schloss Linderhof bauen.",
+      "1886 wurde er entmachtet und starb kurz darauf im Starnberger See.",
+      "Der bayerische König ließ Schloss Neuschwanstein bauen."
+    ]
+  },
+  {
+    "id": "fh-001228",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Märklin“",
+    "art": "ding",
+    "loesung": "Märklin",
+    "aliase": [],
+    "hinweise": [
+      "Die Firma begann 1859 in Göppingen mit Puppenküchen aus Blech.",
+      "Sie führte 1891 feste Spurweiten für Spielzeugbahnen ein.",
+      "Ihr Metallbaukasten konkurrierte mit Meccano.",
+      "Ihre Züge im Maßstab 1:87 fahren auf Gleisen mit Mittelleiter.",
+      "Die Marke ist der bekannteste deutsche Hersteller von Modelleisenbahnen."
+    ]
+  },
+  {
+    "id": "fh-001229",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Stein von Rosette“",
+    "art": "ding",
+    "loesung": "Stein von Rosette",
+    "aliase": [
+      "Rosettastein",
+      "Rosetta-Stein",
+      "Stein von Rosetta",
+      "Rosetta Stone"
+    ],
+    "hinweise": [
+      "Französische Soldaten fanden ihn 1799 beim Ausbau einer Festung.",
+      "Die Briten bekamen ihn 1801 als Kriegsbeute.",
+      "Er enthält denselben Erlass in drei Schriften.",
+      "Champollion entzifferte mit seiner Hilfe die Hieroglyphen.",
+      "Die Steinplatte steht im British Museum und ist nach einem Ort im Nildelta benannt."
+    ]
+  },
+  {
+    "id": "fh-001230",
+    "spiel": "fuenfHinweise",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Maibaum“",
+    "art": "ding",
+    "loesung": "Maibaum",
+    "aliase": [],
+    "hinweise": [
+      "In Bayern versuchen Nachbarorte, ihn vorher zu stehlen.",
+      "Er ist oft weiß-blau geringelt.",
+      "An ihm hängen Zunftzeichen der Handwerke im Ort.",
+      "Er wird am Vorabend oder am Morgen des 1. Mai aufgestellt.",
+      "Der geschmückte Baumstamm steht mitten auf dem Dorfplatz."
+    ]
+  }
+]

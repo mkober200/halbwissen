@@ -1,0 +1,3084 @@
+[
+  {
+    "id": "fg-000501",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Rijksmuseum Amsterdam; Encyclopaedia Britannica",
+    "thema": "Barockmalerei",
+    "fragen": [
+      {
+        "frage": "In welcher Stadt lebte und arbeitete Johannes Vermeer fast sein ganzes Leben?",
+        "optionen": [
+          "Delft",
+          "Haarlem",
+          "Leiden",
+          "Utrecht"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher italienische Maler, berühmt für sein extremes Hell-Dunkel, musste nach einem Totschlag aus Rom fliehen?",
+        "optionen": [
+          "Tintoretto",
+          "Caravaggio",
+          "Tizian",
+          "Guido Reni"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißt Rembrandts berühmtes Gruppenbild einer Amsterdamer Schützenkompanie von 1642?",
+        "optionen": [
+          "Die Anatomie des Dr. Tulp",
+          "Die Staalmeesters",
+          "Die Nachtwache",
+          "Das Gastmahl des Belsazar"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000502",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Musée d’Orsay; Art Institute of Chicago",
+    "thema": "Postimpressionismus",
+    "fragen": [
+      {
+        "frage": "Welcher Maler zog 1891 nach Tahiti und malte dort seine bekanntesten Bilder?",
+        "optionen": [
+          "Henri Rousseau",
+          "Paul Cézanne",
+          "Henri Matisse",
+          "Paul Gauguin"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wer malte „Ein Sonntagnachmittag auf der Insel La Grande Jatte“ ganz aus winzigen Farbpunkten?",
+        "optionen": [
+          "Georges Seurat",
+          "Paul Signac",
+          "Camille Pissarro",
+          "Henri-Edmond Cross"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welchen Berg in der Provence malte Paul Cézanne immer wieder?",
+        "optionen": [
+          "Mont Ventoux",
+          "Montagne Sainte-Victoire",
+          "Montagne Noire",
+          "Mont Aiguille"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000503",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Brücke-Museum Berlin; Nolde Stiftung Seebüll",
+    "thema": "Expressionismus",
+    "fragen": [
+      {
+        "frage": "In welcher Stadt gründeten Kirchner, Heckel und Schmidt-Rottluff 1905 die Künstlergruppe „Die Brücke“?",
+        "optionen": [
+          "München",
+          "Berlin",
+          "Dresden",
+          "Weimar"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welcher Maler der „Brücke“ malte Straßenszenen am Potsdamer Platz in Berlin?",
+        "optionen": [
+          "Emil Nolde",
+          "Max Pechstein",
+          "Otto Mueller",
+          "Ernst Ludwig Kirchner"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher Expressionist malte leuchtende Blumen- und Meerbilder und lebte in Seebüll an der dänischen Grenze?",
+        "optionen": [
+          "Emil Nolde",
+          "August Macke",
+          "Lyonel Feininger",
+          "Paula Modersohn-Becker"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000504",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Musée Rodin; Galleria dell’Accademia Florenz; Fondation Giacometti",
+    "thema": "Bildhauerei",
+    "fragen": [
+      {
+        "frage": "Welche Skulptur von Auguste Rodin entstand ursprünglich als Teil seines „Höllentors“?",
+        "optionen": [
+          "Die Bürger von Calais",
+          "Der Denker",
+          "Das Balzac-Denkmal",
+          "Der schreitende Mann"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wo steht Michelangelos originaler David heute?",
+        "optionen": [
+          "Auf der Piazza della Signoria",
+          "In den Uffizien",
+          "In der Galleria dell’Accademia",
+          "Im Museo del Bargello"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welcher Schweizer Bildhauer wurde für extrem dünne, langgestreckte Figuren berühmt?",
+        "optionen": [
+          "Jean Tinguely",
+          "Hans Arp",
+          "Constantin Brâncuși",
+          "Alberto Giacometti"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000505",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Museum of Modern Art New York; Centre Pompidou",
+    "thema": "Surrealismus",
+    "fragen": [
+      {
+        "frage": "Wie heißt Salvador Dalís berühmtes Bild mit den zerfließenden Uhren?",
+        "optionen": [
+          "Die Beständigkeit der Erinnerung",
+          "Die Versuchung des heiligen Antonius",
+          "Die brennende Giraffe",
+          "Der Schlaf"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher Maler schrieb „Ceci n’est pas une pipe“ unter das Bild einer Pfeife?",
+        "optionen": [
+          "Max Ernst",
+          "René Magritte",
+          "Paul Delvaux",
+          "Yves Tanguy"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wer verfasste 1924 das „Manifest des Surrealismus“?",
+        "optionen": [
+          "Tristan Tzara",
+          "Guillaume Apollinaire",
+          "André Breton",
+          "Jean Cocteau"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000506",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Hamburger Kunsthalle; Staatliche Kunstsammlungen Dresden; Neue Pinakothek München",
+    "thema": "Malerei der Romantik",
+    "fragen": [
+      {
+        "frage": "Wie heißt Caspar David Friedrichs Bild eines Schiffswracks zwischen aufgetürmten Eisschollen?",
+        "optionen": [
+          "Der Mönch am Meer",
+          "Das große Gehege",
+          "Abtei im Eichwald",
+          "Das Eismeer"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "In welcher Stadt lebte und malte Caspar David Friedrich den größten Teil seines Lebens?",
+        "optionen": [
+          "Dresden",
+          "Greifswald",
+          "Berlin",
+          "Kopenhagen"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher Maler schuf „Der arme Poet“ und „Der Bücherwurm“?",
+        "optionen": [
+          "Moritz von Schwind",
+          "Carl Spitzweg",
+          "Ludwig Richter",
+          "Wilhelm Leibl"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000507",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Berliner Ensemble; Literaturforum im Brecht-Haus",
+    "thema": "Bertolt Brecht",
+    "fragen": [
+      {
+        "frage": "Wer komponierte die Musik zu Brechts „Dreigroschenoper“?",
+        "optionen": [
+          "Hanns Eisler",
+          "Paul Dessau",
+          "Kurt Weill",
+          "Paul Hindemith"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie heißt das Theater, das Brecht 1949 mit Helene Weigel gründete?",
+        "optionen": [
+          "Deutsches Theater",
+          "Volksbühne",
+          "Schaubühne",
+          "Berliner Ensemble"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "In welchem Stück zieht eine Händlerin mit ihrem Planwagen durch den Dreißigjährigen Krieg?",
+        "optionen": [
+          "Mutter Courage und ihre Kinder",
+          "Der gute Mensch von Sezuan",
+          "Der kaukasische Kreidekreis",
+          "Leben des Galilei"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000508",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "nobelprize.org",
+    "thema": "Literaturnobelpreis",
+    "fragen": [
+      {
+        "frage": "Wer bekam 1902 als erster Deutscher den Literaturnobelpreis, und zwar für ein Geschichtswerk?",
+        "optionen": [
+          "Paul Heyse",
+          "Theodor Mommsen",
+          "Gerhart Hauptmann",
+          "Rudolf Eucken"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welche Österreicherin erhielt 2004 den Literaturnobelpreis?",
+        "optionen": [
+          "Ingeborg Bachmann",
+          "Christine Nöstlinger",
+          "Elfriede Jelinek",
+          "Marlen Haushofer"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welchen Roman nennt die Nobelpreis-Begründung für Thomas Mann von 1929 ausdrücklich?",
+        "optionen": [
+          "Der Zauberberg",
+          "Der Tod in Venedig",
+          "Doktor Faustus",
+          "Buddenbrooks"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000509",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutsches Literaturarchiv Marbach; Encyclopaedia Britannica",
+    "thema": "Franz Kafka",
+    "fragen": [
+      {
+        "frage": "Welchen Beruf übte Franz Kafka hauptberuflich aus?",
+        "optionen": [
+          "Versicherungsjurist",
+          "Bankangestellter",
+          "Gymnasiallehrer",
+          "Zeitungsredakteur"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie heißt die Hauptfigur in Kafkas Roman „Der Process“?",
+        "optionen": [
+          "Karl Roßmann",
+          "Josef K.",
+          "Georg Bendemann",
+          "Gregor Samsa"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wen bat Kafka, seine unveröffentlichten Schriften nach seinem Tod zu verbrennen?",
+        "optionen": [
+          "Franz Werfel",
+          "Felice Bauer",
+          "Max Brod",
+          "Milena Jesenská"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000510",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica",
+    "thema": "Russische Literatur",
+    "fragen": [
+      {
+        "frage": "Wie heißt der Student, der in Dostojewskis „Schuld und Sühne“ eine Pfandleiherin ermordet?",
+        "optionen": [
+          "Myschkin",
+          "Oblomow",
+          "Wronski",
+          "Raskolnikow"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wer schrieb den Roman „Der Meister und Margarita“?",
+        "optionen": [
+          "Michail Bulgakow",
+          "Boris Pasternak",
+          "Iwan Turgenjew",
+          "Maxim Gorki"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wer schrieb den Roman „Die toten Seelen“?",
+        "optionen": [
+          "Anton Tschechow",
+          "Nikolai Gogol",
+          "Alexander Puschkin",
+          "Michail Lermontow"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000511",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica",
+    "thema": "Englische Romane",
+    "fragen": [
+      {
+        "frage": "Wie heißt der stolze Gutsherr in Jane Austens „Stolz und Vorurteil“?",
+        "optionen": [
+          "Mr. Rochester",
+          "Mr. Knightley",
+          "Mr. Darcy",
+          "Mr. Bingley"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wer schrieb den Roman „Sturmhöhe“ (Wuthering Heights)?",
+        "optionen": [
+          "Charlotte Brontë",
+          "Anne Brontë",
+          "Mary Shelley",
+          "Emily Brontë"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher Roman von Charles Dickens beginnt mit „Es war die beste und die schlimmste aller Zeiten“?",
+        "optionen": [
+          "Eine Geschichte aus zwei Städten",
+          "Große Erwartungen",
+          "David Copperfield",
+          "Bleak House"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000512",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica",
+    "thema": "Dystopische Romane",
+    "fragen": [
+      {
+        "frage": "Wie heißt die verarmte Kunstsprache des Staates in George Orwells „1984“?",
+        "optionen": [
+          "Doppeldenk",
+          "Neusprech",
+          "Ingsoc",
+          "Altsprech"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wer schrieb den Roman „Schöne neue Welt“?",
+        "optionen": [
+          "H. G. Wells",
+          "Ray Bradbury",
+          "Aldous Huxley",
+          "Anthony Burgess"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wofür steht die Zahl im Titel „Fahrenheit 451“?",
+        "optionen": [
+          "Nummer der Feuerwache im Roman",
+          "Zahl der verbotenen Bücher",
+          "Jahr, in dem der Roman spielt",
+          "Temperatur, bei der Papier brennt"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000513",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Projekt Gutenberg-DE; Deutsches Literaturarchiv Marbach",
+    "thema": "Deutsche Gedichte",
+    "fragen": [
+      {
+        "frage": "Wer schrieb das Gedicht „Der Panther“?",
+        "optionen": [
+          "Rainer Maria Rilke",
+          "Stefan George",
+          "Hugo von Hofmannsthal",
+          "Georg Trakl"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wer dichtete „Ich weiß nicht, was soll es bedeuten, dass ich so traurig bin“?",
+        "optionen": [
+          "Clemens Brentano",
+          "Heinrich Heine",
+          "Joseph von Eichendorff",
+          "Eduard Mörike"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wer schrieb „Es war, als hätt’ der Himmel die Erde still geküsst“ (Mondnacht)?",
+        "optionen": [
+          "Novalis",
+          "Friedrich Hölderlin",
+          "Joseph von Eichendorff",
+          "Theodor Storm"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000514",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica",
+    "thema": "Epen der Antike",
+    "fragen": [
+      {
+        "frage": "Wie heißt der einäugige Riese, den Odysseus in seiner Höhle blendet?",
+        "optionen": [
+          "Argos",
+          "Antaios",
+          "Talos",
+          "Polyphem"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher römische Dichter schrieb die „Aeneis“?",
+        "optionen": [
+          "Vergil",
+          "Ovid",
+          "Horaz",
+          "Lukrez"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welches Werk von Ovid erzählt rund 250 Sagen von Verwandlungen?",
+        "optionen": [
+          "Ars amatoria",
+          "Metamorphosen",
+          "Fasti",
+          "Heroides"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000515",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica",
+    "thema": "Italienische Literatur",
+    "fragen": [
+      {
+        "frage": "Wer führt Dante in der „Göttlichen Komödie“ durch Hölle und Läuterungsberg?",
+        "optionen": [
+          "Homer",
+          "Beatrice",
+          "Vergil",
+          "Aristoteles"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie viele Novellen erzählen sich die zehn jungen Leute in Boccaccios „Decamerone“?",
+        "optionen": [
+          "70",
+          "40",
+          "120",
+          "100"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wo spielt Umberto Ecos Roman „Der Name der Rose“?",
+        "optionen": [
+          "In einer Abtei in Norditalien",
+          "In einer Burg in der Toskana",
+          "Im Vatikan in Rom",
+          "In der Universität von Bologna"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000516",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica",
+    "thema": "Französische Literatur",
+    "fragen": [
+      {
+        "frage": "Welches Gebäck löst in Prousts „Auf der Suche nach der verlorenen Zeit“ die berühmte Erinnerung aus?",
+        "optionen": [
+          "Ein Croissant",
+          "Eine Madeleine",
+          "Ein Macaron",
+          "Ein Éclair"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißt der entlassene Sträfling in Victor Hugos „Die Elenden“?",
+        "optionen": [
+          "Javert",
+          "Quasimodo",
+          "Jean Valjean",
+          "Edmond Dantès"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wer schrieb den Roman „Der Fremde“?",
+        "optionen": [
+          "Jean-Paul Sartre",
+          "André Gide",
+          "Boris Vian",
+          "Albert Camus"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000517",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Duden",
+    "thema": "Bühne und Theater",
+    "fragen": [
+      {
+        "frage": "Wie heißt die gedachte Wand zwischen Bühne und Zuschauerraum, die Schauspieler meist nicht durchbrechen?",
+        "optionen": [
+          "Vierte Wand",
+          "Rampe",
+          "Eiserner Vorhang",
+          "Proszenium"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Was ist ein „Deus ex machina“?",
+        "optionen": [
+          "Ein Monolog direkt ans Publikum",
+          "Eine plötzliche Lösung von außen",
+          "Ein Theaterstück im Theaterstück",
+          "Ein Chor, der die Handlung deutet"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welcher russische Regisseur entwickelte die berühmteste Methode des einfühlenden Schauspiels?",
+        "optionen": [
+          "Wsewolod Meyerhold",
+          "Anton Tschechow",
+          "Konstantin Stanislawski",
+          "Sergej Eisenstein"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000518",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Bayreuther Festspiele; Encyclopaedia Britannica",
+    "thema": "Richard Wagner",
+    "fragen": [
+      {
+        "frage": "Aus wie vielen Opern besteht „Der Ring des Nibelungen“?",
+        "optionen": [
+          "3",
+          "5",
+          "6",
+          "4"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie heißt die Anhöhe in Bayreuth, auf der das Festspielhaus steht?",
+        "optionen": [
+          "Grüner Hügel",
+          "Festspielberg",
+          "Wagnerhöhe",
+          "Siegfriedhügel"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Nach welcher Oper ist der berühmte Akkord benannt, der als Wendepunkt der Harmonik gilt?",
+        "optionen": [
+          "Lohengrin",
+          "Tristan und Isolde",
+          "Parsifal",
+          "Tannhäuser"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000519",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Bach-Archiv Leipzig; Stiftung Händel-Haus Halle",
+    "thema": "Bach und Händel",
+    "fragen": [
+      {
+        "frage": "In welcher Stadt war Johann Sebastian Bach ab 1723 Thomaskantor?",
+        "optionen": [
+          "Weimar",
+          "Köthen",
+          "Leipzig",
+          "Eisenach"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie viele „Brandenburgische Konzerte“ schrieb Bach?",
+        "optionen": [
+          "4",
+          "8",
+          "12",
+          "6"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "In welcher Stadt wurde Händels Oratorium „Messiah“ 1742 uraufgeführt?",
+        "optionen": [
+          "Dublin",
+          "London",
+          "Halle",
+          "Hamburg"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000520",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Brahms-Institut Lübeck",
+    "thema": "Komponisten der Romantik",
+    "fragen": [
+      {
+        "frage": "Wessen Gedichte vertonte Franz Schubert im Liederzyklus „Winterreise“?",
+        "optionen": [
+          "Heinrich Heine",
+          "Wilhelm Müller",
+          "Johann Wolfgang von Goethe",
+          "Ludwig Uhland"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "In welcher Stadt wurde Johannes Brahms geboren?",
+        "optionen": [
+          "Wien",
+          "Bonn",
+          "Hamburg",
+          "Leipzig"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie hieß die Pianistin Clara Schumann vor ihrer Heirat?",
+        "optionen": [
+          "Clara Hensel",
+          "Clara Weber",
+          "Clara Brentano",
+          "Clara Wieck"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000521",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Academy of Motion Picture Arts and Sciences; IMDb",
+    "thema": "Filmkomponisten",
+    "fragen": [
+      {
+        "frage": "Wer komponierte die Musik zu Hitchcocks „Psycho“ mit den kreischenden Geigen?",
+        "optionen": [
+          "Bernard Herrmann",
+          "Dimitri Tiomkin",
+          "Franz Waxman",
+          "Miklós Rózsa"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wer komponierte die Musik zu „Der Pate“ von 1972?",
+        "optionen": [
+          "John Barry",
+          "Nino Rota",
+          "Maurice Jarre",
+          "Elmer Bernstein"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wer schrieb die Musik zu den „Herr der Ringe“-Filmen von Peter Jackson?",
+        "optionen": [
+          "James Horner",
+          "Alan Silvestri",
+          "Howard Shore",
+          "James Newton Howard"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000522",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; pinkfloyd.com",
+    "thema": "Pink Floyd",
+    "fragen": [
+      {
+        "frage": "Welches Album von Pink Floyd zeigt ein Prisma auf dem Cover?",
+        "optionen": [
+          "Wish You Were Here",
+          "Meddle",
+          "Atom Heart Mother",
+          "The Dark Side of the Moon"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welches Gründungsmitglied verließ die Band 1968 und wurde durch David Gilmour ersetzt?",
+        "optionen": [
+          "Syd Barrett",
+          "Roger Waters",
+          "Nick Mason",
+          "Richard Wright"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welches Tier schwebt auf dem Cover von „Animals“ über einem Londoner Kraftwerk?",
+        "optionen": [
+          "Ein Schaf",
+          "Ein Schwein",
+          "Ein Hund",
+          "Ein Rabe"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000523",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Deutschlandfunk",
+    "thema": "Krautrock",
+    "fragen": [
+      {
+        "frage": "Wie hieß das eigene Studio der Band Kraftwerk in Düsseldorf?",
+        "optionen": [
+          "Hansa",
+          "Klangwerk",
+          "Kling Klang",
+          "Elektrohaus"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche Kölner Band um Holger Czukay und Irmin Schmidt gilt als Pionier des Krautrock?",
+        "optionen": [
+          "Neu!",
+          "Faust",
+          "Amon Düül",
+          "Can"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wer gründete 1967 in Berlin die Elektronik-Band Tangerine Dream?",
+        "optionen": [
+          "Edgar Froese",
+          "Manuel Göttsching",
+          "Conny Plank",
+          "Michael Rother"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000524",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutsches Historisches Museum (LeMO); Encyclopaedia Britannica",
+    "thema": "Liedermacher",
+    "fragen": [
+      {
+        "frage": "Wer sang „Über den Wolken muss die Freiheit wohl grenzenlos sein“?",
+        "optionen": [
+          "Hannes Wader",
+          "Reinhard Mey",
+          "Klaus Hoffmann",
+          "Franz Josef Degenhardt"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welcher Liedermacher wurde 1976 nach einem Konzert in Köln aus der DDR ausgebürgert?",
+        "optionen": [
+          "Bettina Wegner",
+          "Stephan Krawczyk",
+          "Wolf Biermann",
+          "Gerhard Gundermann"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wer sang die Lieder „Willy“ und „Genug ist nicht genug“?",
+        "optionen": [
+          "Reinhard Mey",
+          "Hannes Wader",
+          "Franz Josef Degenhardt",
+          "Konstantin Wecker"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000525",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Die Bundesregierung; Encyclopaedia Britannica",
+    "thema": "Nationalhymnen",
+    "fragen": [
+      {
+        "frage": "Wer komponierte die Melodie der deutschen Nationalhymne?",
+        "optionen": [
+          "Joseph Haydn",
+          "Wolfgang Amadeus Mozart",
+          "Ludwig van Beethoven",
+          "Johannes Brahms"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Auf welcher Insel schrieb Hoffmann von Fallersleben 1841 das „Lied der Deutschen“?",
+        "optionen": [
+          "Rügen",
+          "Helgoland",
+          "Sylt",
+          "Norderney"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "In welcher Stadt entstand 1792 die französische Nationalhymne, die Marseillaise?",
+        "optionen": [
+          "Marseille",
+          "Paris",
+          "Straßburg",
+          "Lyon"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000526",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Rock & Roll Hall of Fame; Encyclopaedia Britannica",
+    "thema": "Soul und Motown",
+    "fragen": [
+      {
+        "frage": "In welcher Stadt wurde das Plattenlabel Motown gegründet?",
+        "optionen": [
+          "Memphis",
+          "Chicago",
+          "Philadelphia",
+          "Detroit"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wer schrieb und sang „Respect“, bevor Aretha Franklin es berühmt machte?",
+        "optionen": [
+          "Otis Redding",
+          "Sam Cooke",
+          "Wilson Pickett",
+          "Ray Charles"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wer wurde „Godfather of Soul“ genannt?",
+        "optionen": [
+          "Marvin Gaye",
+          "James Brown",
+          "Ray Charles",
+          "Stevie Wonder"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000527",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutsche Kinemathek; Friedrich-Wilhelm-Murnau-Stiftung",
+    "thema": "Stummfilme der Weimarer Zeit",
+    "fragen": [
+      {
+        "frage": "Wer führte Regie bei „Metropolis“ von 1927?",
+        "optionen": [
+          "F. W. Murnau",
+          "G. W. Pabst",
+          "Fritz Lang",
+          "Ernst Lubitsch"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie heißt der Vampir in Murnaus „Nosferatu“?",
+        "optionen": [
+          "Graf Dracula",
+          "Graf Mabuse",
+          "Graf Zaroff",
+          "Graf Orlok"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher Film von 1920 mit schiefen, gemalten Kulissen gilt als Inbegriff des expressionistischen Films?",
+        "optionen": [
+          "Das Cabinet des Dr. Caligari",
+          "Der Golem, wie er in die Welt kam",
+          "Der müde Tod",
+          "Dr. Mabuse, der Spieler"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000528",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "La Biennale di Venezia; Internationale Filmfestspiele Berlin",
+    "thema": "Filmfestivals",
+    "fragen": [
+      {
+        "frage": "Wie heißt der Hauptpreis der Filmfestspiele von Venedig?",
+        "optionen": [
+          "Goldene Palme",
+          "Goldener Löwe",
+          "Goldener Bär",
+          "Goldene Muschel"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welches ist das älteste noch bestehende Filmfestival der Welt?",
+        "optionen": [
+          "Cannes",
+          "Berlin",
+          "Venedig",
+          "Karlsbad"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welcher deutsche Film gewann 2004 den Goldenen Bären der Berlinale?",
+        "optionen": [
+          "Good Bye, Lenin!",
+          "Das Leben der Anderen",
+          "Sophie Scholl – Die letzten Tage",
+          "Gegen die Wand"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000529",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Cinémathèque française; Academy of Motion Picture Arts and Sciences",
+    "thema": "Französisches Kino",
+    "fragen": [
+      {
+        "frage": "Wer drehte „Außer Atem“ mit Jean-Paul Belmondo?",
+        "optionen": [
+          "Jean-Luc Godard",
+          "François Truffaut",
+          "Claude Chabrol",
+          "Éric Rohmer"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wer drehte „Sie küssten und sie schlugen ihn“?",
+        "optionen": [
+          "Jean-Luc Godard",
+          "François Truffaut",
+          "Louis Malle",
+          "Jacques Demy"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welcher französische Stummfilm in Schwarzweiß gewann den Oscar als bester Film?",
+        "optionen": [
+          "Ziemlich beste Freunde",
+          "Amour",
+          "The Artist",
+          "Die Kinder des Monsieur Mathieu"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000530",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Festival de Cannes; Academy of Motion Picture Arts and Sciences",
+    "thema": "Filme von Quentin Tarantino",
+    "fragen": [
+      {
+        "frage": "Wie heißt Tarantinos erster Kinofilm von 1992 über einen missglückten Juwelenraub?",
+        "optionen": [
+          "Jackie Brown",
+          "True Romance",
+          "From Dusk Till Dawn",
+          "Reservoir Dogs"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "In welchem Tarantino-Film spielt Leonardo DiCaprio einen abgehalfterten Westernstar?",
+        "optionen": [
+          "Once Upon a Time in Hollywood",
+          "Django Unchained",
+          "The Hateful Eight",
+          "Jackie Brown"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Was ist in dem leuchtenden Koffer in „Pulp Fiction“?",
+        "optionen": [
+          "Gestohlene Diamanten",
+          "Das wird nie gezeigt",
+          "Ein Goldbarren",
+          "Gefälschte Dollarnoten"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000531",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Pschyrembel Klinisches Wörterbuch",
+    "thema": "Loriot",
+    "fragen": [
+      {
+        "frage": "Was bedeutet der Künstlername „Loriot“ auf Französisch?",
+        "optionen": [
+          "Rabe",
+          "Specht",
+          "Pirol",
+          "Eichelhäher"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welches erfundene Tier von Loriot steht als Scherzeintrag im medizinischen Wörterbuch Pschyrembel?",
+        "optionen": [
+          "Der Wolpertinger",
+          "Das Nasobem",
+          "Der Rasselbock",
+          "Die Steinlaus"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "In welchem Loriot-Film geht ein Einkaufsdirektor vorzeitig in Rente und bringt zu Hause alles durcheinander?",
+        "optionen": [
+          "Pappa ante portas",
+          "Ödipussi",
+          "Die Ente bleibt draußen",
+          "Szenen einer Ehe"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000532",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "British Film Institute; IMDb",
+    "thema": "Science-Fiction-Klassiker",
+    "fragen": [
+      {
+        "frage": "Auf welchem Roman von Philip K. Dick beruht „Blade Runner“?",
+        "optionen": [
+          "Der dunkle Schirm",
+          "Träumen Androiden von elektrischen Schafen?",
+          "Das Orakel vom Berge",
+          "Ubik"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißt im ersten „Alien“-Film von 1979 der Androide, der sich gegen die Crew wendet?",
+        "optionen": [
+          "Bishop",
+          "David",
+          "Ash",
+          "Data"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche Firma baut in „Blade Runner“ die Replikanten?",
+        "optionen": [
+          "Weyland-Yutani",
+          "Cyberdyne Systems",
+          "Omni Consumer Products",
+          "Tyrell Corporation"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000533",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Studio Ghibli; Internationale Filmfestspiele Berlin",
+    "thema": "Studio Ghibli",
+    "fragen": [
+      {
+        "frage": "Wie heißt der bekannteste Regisseur und Mitgründer von Studio Ghibli?",
+        "optionen": [
+          "Hayao Miyazaki",
+          "Katsuhiro Otomo",
+          "Satoshi Kon",
+          "Mamoru Hosoda"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher Ghibli-Film gewann als bisher einziger Animationsfilm den Goldenen Bären?",
+        "optionen": [
+          "Prinzessin Mononoke",
+          "Chihiros Reise ins Zauberland",
+          "Mein Nachbar Totoro",
+          "Das wandelnde Schloss"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißt das flauschige Waldwesen, das mit einem Katzenbus unterwegs ist?",
+        "optionen": [
+          "Kodama",
+          "No-Gesicht",
+          "Totoro",
+          "Ponyo"
+        ],
+        "richtig": 2
+      }
+    ],
+    "stand": 2026
+  },
+  {
+    "id": "fg-000534",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "British Film Institute; IMDb",
+    "thema": "David Lynch",
+    "fragen": [
+      {
+        "frage": "Wessen in Plastik gewickelte Leiche wird zu Beginn von „Twin Peaks“ gefunden?",
+        "optionen": [
+          "Audrey Horne",
+          "Donna Hayward",
+          "Shelly Johnson",
+          "Laura Palmer"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Was liebt FBI-Agent Dale Cooper in „Twin Peaks“ besonders?",
+        "optionen": [
+          "Kirschkuchen und schwarzen Kaffee",
+          "Donuts und kalte Milch",
+          "Pfannkuchen und grünen Tee",
+          "Apfelstrudel und heißen Kakao"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher Lynch-Film dreht sich um eine Frau, die nach einem Autounfall in Hollywood ihr Gedächtnis verliert?",
+        "optionen": [
+          "Lost Highway",
+          "Mulholland Drive",
+          "Blue Velvet",
+          "Inland Empire"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000535",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Academy of Motion Picture Arts and Sciences; Encyclopaedia Britannica",
+    "thema": "Billy Wilder",
+    "fragen": [
+      {
+        "frage": "Mit welchem Satz endet „Manche mögen’s heiß“?",
+        "optionen": [
+          "„Love is blind.“",
+          "„Why not, darling?“",
+          "„Nobody’s perfect.“",
+          "„Well, that’s life.“"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welcher Wilder-Film handelt von einer alternden Stummfilmdiva in Hollywood?",
+        "optionen": [
+          "Alles über Eva",
+          "Was geschah wirklich mit Baby Jane?",
+          "Das verflixte 7. Jahr",
+          "Boulevard der Dämmerung"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher dieser Filme von Billy Wilder gewann den Oscar als bester Film?",
+        "optionen": [
+          "Das Appartement",
+          "Manche mögen’s heiß",
+          "Das verflixte 7. Jahr",
+          "Eins, Zwei, Drei"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000536",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "filmportal.de (Deutsches Filminstitut); Academy of Motion Picture Arts and Sciences",
+    "thema": "Große deutsche Filme",
+    "fragen": [
+      {
+        "frage": "Wer drehte „Fitzcarraldo“, in dem ein Dampfschiff über einen Berg gezogen wird?",
+        "optionen": [
+          "Rainer Werner Fassbinder",
+          "Werner Herzog",
+          "Wim Wenders",
+          "Volker Schlöndorff"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welcher Film gewann 1980 als erster bundesdeutscher Film den Oscar für den besten fremdsprachigen Film?",
+        "optionen": [
+          "Das Boot",
+          "Der Himmel über Berlin",
+          "Die Blechtrommel",
+          "Die Ehe der Maria Braun"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wer führte Regie bei „Das Boot“?",
+        "optionen": [
+          "Volker Schlöndorff",
+          "Roland Emmerich",
+          "Wim Wenders",
+          "Wolfgang Petersen"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000537",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "fernsehserien.de; ARD und ZDF",
+    "thema": "Fernsehshows der alten Bundesrepublik",
+    "fragen": [
+      {
+        "frage": "Mit welchem Ausruf und Luftsprung lobte Hans Rosenthal in „Dalli Dalli“?",
+        "optionen": [
+          "„Das war Spitze!“",
+          "„Toll, toll, toll!“",
+          "„Einfach klasse!“",
+          "„Na, wer sagt’s denn!“"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher Moderator fragte in „Was bin ich?“: „Welches Schweinderl hätten S’ denn gern?“",
+        "optionen": [
+          "Peter Frankenfeld",
+          "Robert Lembke",
+          "Hans-Joachim Kulenkampff",
+          "Wim Thoelke"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie hieß die Show von Rudi Carrell, an deren Ende Preise auf einem Fließband vorbeizogen?",
+        "optionen": [
+          "Der große Preis",
+          "Einer wird gewinnen",
+          "Am laufenden Band",
+          "Rudis Tagesshow"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000538",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Amaury Sport Organisation (letour.fr)",
+    "thema": "Radsport",
+    "fragen": [
+      {
+        "frage": "Welches Trikot trägt bei der Tour de France der beste junge Fahrer?",
+        "optionen": [
+          "Hellblau",
+          "Orange",
+          "Rosa",
+          "Weiß"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher dieser Radprofis hat die Tour de France NICHT fünfmal gewonnen?",
+        "optionen": [
+          "Laurent Fignon",
+          "Eddy Merckx",
+          "Bernard Hinault",
+          "Miguel Induráin"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher Tour-Anstieg ist für seine 21 nummerierten Kehren berühmt?",
+        "optionen": [
+          "Mont Ventoux",
+          "Alpe d’Huez",
+          "Col du Tourmalet",
+          "Col du Galibier"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000539",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "IFAB Fußball-Regeln (DFB)",
+    "thema": "Maße im Fußball",
+    "fragen": [
+      {
+        "frage": "Wie hoch ist ein Fußballtor bis zur Unterkante der Latte?",
+        "optionen": [
+          "2,32 m",
+          "2,50 m",
+          "2,44 m",
+          "2,60 m"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie breit ist ein Fußballtor zwischen den Innenkanten der Pfosten?",
+        "optionen": [
+          "7,00 m",
+          "7,50 m",
+          "8,00 m",
+          "7,32 m"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie weit müssen Gegenspieler bei einem Freistoß mindestens vom Ball entfernt sein?",
+        "optionen": [
+          "9,15 m",
+          "9,00 m",
+          "10,00 m",
+          "11,00 m"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000540",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Internationales Olympisches Komitee (olympics.com)",
+    "thema": "Olympische Legenden",
+    "fragen": [
+      {
+        "frage": "Wie weit sprang Bob Beamon 1968 in Mexiko-Stadt im Weitsprung?",
+        "optionen": [
+          "8,95 m",
+          "8,90 m",
+          "8,79 m",
+          "9,02 m"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie viele Goldmedaillen gewann Jesse Owens 1936 in Berlin?",
+        "optionen": [
+          "3",
+          "5",
+          "4",
+          "6"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche Turnerin bekam 1976 als Erste bei Olympia die Traumnote 10,0?",
+        "optionen": [
+          "Olga Korbut",
+          "Věra Čáslavská",
+          "Ljudmila Turischtschewa",
+          "Nadia Comăneci"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000541",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "World Athletics; Internationales Olympisches Komitee",
+    "thema": "Marathon",
+    "fragen": [
+      {
+        "frage": "Wie heißt der Bote, der der Legende nach von Marathon nach Athen lief?",
+        "optionen": [
+          "Pheidippides",
+          "Leonidas",
+          "Miltiades",
+          "Perikles"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wer lief 2019 in Wien als erster Mensch einen Marathon unter zwei Stunden?",
+        "optionen": [
+          "Kenenisa Bekele",
+          "Eliud Kipchoge",
+          "Haile Gebrselassie",
+          "Kelvin Kiptum"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Warum ist ein Marathon genau 42,195 km lang?",
+        "optionen": [
+          "So weit ist es von Marathon nach Athen",
+          "So viel sind genau 100 Stadionrunden",
+          "So lang war die Strecke 1908 in London",
+          "So beschloss es Olympia 1896 in Athen"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000542",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "FIS; Internationales Olympisches Komitee",
+    "thema": "Ski alpin",
+    "fragen": [
+      {
+        "frage": "In welchem Ort liegt die berühmte Abfahrtspiste „Streif“?",
+        "optionen": [
+          "Wengen",
+          "Garmisch-Partenkirchen",
+          "Gröden",
+          "Kitzbühel"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Was bekommt der Gesamtsieger des alpinen Ski-Weltcups als Trophäe?",
+        "optionen": [
+          "Eine große Kristallkugel",
+          "Einen goldenen Ski",
+          "Eine goldene Glocke",
+          "Eine silberne Gämse"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welche Deutsche gewann 1976 in Innsbruck zweimal Gold und wurde „Gold-Rosi“ genannt?",
+        "optionen": [
+          "Maria Höfl-Riesch",
+          "Rosi Mittermaier",
+          "Katja Seizinger",
+          "Hilde Gerg"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000543",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "FIDE; Encyclopaedia Britannica",
+    "thema": "Schachweltmeister",
+    "fragen": [
+      {
+        "frage": "Gegen welchen Computer verlor Garri Kasparow 1997 einen Wettkampf?",
+        "optionen": [
+          "Deep Thought",
+          "AlphaZero",
+          "Deep Blue",
+          "Fritz"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "In welcher Stadt spielten Bobby Fischer und Boris Spasski 1972 um die WM?",
+        "optionen": [
+          "Helsinki",
+          "Wien",
+          "Moskau",
+          "Reykjavík"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wer wurde 1886 erster offizieller Schachweltmeister?",
+        "optionen": [
+          "Wilhelm Steinitz",
+          "Emanuel Lasker",
+          "José Raúl Capablanca",
+          "Paul Morphy"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000544",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "UEFA",
+    "thema": "Deutsche Klubs im Europapokal",
+    "fragen": [
+      {
+        "frage": "Welcher Verein gewann 1974 als erster deutscher Klub den Europapokal der Landesmeister?",
+        "optionen": [
+          "Borussia Mönchengladbach",
+          "FC Bayern München",
+          "Hamburger SV",
+          "1. FC Köln"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Gegen welchen Verein gewann Borussia Dortmund 1997 das Champions-League-Finale?",
+        "optionen": [
+          "AC Mailand",
+          "Ajax Amsterdam",
+          "Juventus Turin",
+          "Real Madrid"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welcher Verein holte 1966 als erster deutscher Klub überhaupt einen Europapokal?",
+        "optionen": [
+          "FC Bayern München",
+          "1. FC Köln",
+          "Werder Bremen",
+          "Borussia Dortmund"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000545",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Kodokan Judo Institute; Japan Sumo Association",
+    "thema": "Japanische Kampfkünste",
+    "fragen": [
+      {
+        "frage": "Wer gründete das Judo?",
+        "optionen": [
+          "Kanō Jigorō",
+          "Funakoshi Gichin",
+          "Ueshiba Morihei",
+          "Miyamoto Musashi"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Was bedeutet „Karate“ wörtlich?",
+        "optionen": [
+          "Sanfter Weg",
+          "Leere Hand",
+          "Weg des Schwertes",
+          "Harte Faust"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißt der höchste Rang im Sumo?",
+        "optionen": [
+          "Ōzeki",
+          "Sekiwake",
+          "Yokozuna",
+          "Komusubi"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000546",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Professional Darts Corporation; World Darts Federation",
+    "thema": "Darts",
+    "fragen": [
+      {
+        "frage": "Welche Zahl steht ganz oben auf der Dartscheibe?",
+        "optionen": [
+          "1",
+          "5",
+          "12",
+          "20"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie hoch ist das höchste Finish, das man mit drei Darts auf einem Doppel beenden kann?",
+        "optionen": [
+          "170",
+          "180",
+          "167",
+          "160"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie viele Punkte zählt das innere Bullseye?",
+        "optionen": [
+          "25",
+          "50",
+          "60",
+          "100"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000547",
+    "spiel": "fachgebiet",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden Herkunftswörterbuch; DWDS",
+    "thema": "Lehnwörter im Deutschen",
+    "fragen": [
+      {
+        "frage": "Aus welcher Sprache stammt das Wort „Tollpatsch“?",
+        "optionen": [
+          "Polnisch",
+          "Tschechisch",
+          "Ungarisch",
+          "Jiddisch"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Aus welcher Sprache stammt das Wort „Roboter“?",
+        "optionen": [
+          "Russisch",
+          "Englisch",
+          "Griechisch",
+          "Tschechisch"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Aus welcher Sprache stammt das Wort „Schlamassel“?",
+        "optionen": [
+          "Jiddisch",
+          "Italienisch",
+          "Ungarisch",
+          "Spanisch"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000548",
+    "spiel": "fachgebiet",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden",
+    "thema": "Rhetorische Stilmittel",
+    "fragen": [
+      {
+        "frage": "Wie heißt ein Stilmittel, das Gegensätze verbindet, etwa „bittersüß“?",
+        "optionen": [
+          "Paradoxon",
+          "Oxymoron",
+          "Hyperbel",
+          "Pleonasmus"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Was ist eine Litotes?",
+        "optionen": [
+          "Übertreibung zur Verdeutlichung",
+          "Wiederholung am Anfang jedes Satzes",
+          "Betonung durch Verneinung des Gegenteils",
+          "Doppelte Aussage desselben Sinns"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie heißt die Wiederholung desselben Wortes am Anfang aufeinanderfolgender Sätze?",
+        "optionen": [
+          "Epipher",
+          "Alliteration",
+          "Chiasmus",
+          "Anapher"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000549",
+    "spiel": "fachgebiet",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica",
+    "thema": "Schriften und Alphabete",
+    "fragen": [
+      {
+        "frage": "Nach wem ist die kyrillische Schrift benannt?",
+        "optionen": [
+          "Nach dem Slawenapostel Kyrill",
+          "Nach dem Zaren Kyrill I.",
+          "Nach dem Kiewer Fürsten Kyrill",
+          "Nach dem bulgarischen König Kyrill"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher König ließ im 15. Jahrhundert die koreanische Schrift Hangeul entwickeln?",
+        "optionen": [
+          "König Taejo",
+          "König Sejong",
+          "Kaiser Meiji",
+          "Kublai Khan"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißt das germanische Runenalphabet nach seinen ersten Zeichen?",
+        "optionen": [
+          "Ogham",
+          "Fraktur",
+          "Futhark",
+          "Alefbet"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000550",
+    "spiel": "fachgebiet",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Atlas zur deutschen Alltagssprache; Duden",
+    "thema": "Regionale Wörter",
+    "fragen": [
+      {
+        "frage": "Was ist in Norddeutschland ein „Feudel“?",
+        "optionen": [
+          "Ein Hausschuh",
+          "Ein Regenschirm",
+          "Ein Schöpflöffel",
+          "Ein Putzlappen"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie heißt die Tomate in Österreich traditionell?",
+        "optionen": [
+          "Paradeiser",
+          "Erdapfel",
+          "Fisole",
+          "Karfiol"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Was meint man in der Pfalz und im Saarland mit „Grumbeere“?",
+        "optionen": [
+          "Stachelbeeren",
+          "Kartoffeln",
+          "Brombeeren",
+          "Preiselbeeren"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000551",
+    "spiel": "fachgebiet",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden",
+    "thema": "Rätselhafte Abkürzungen",
+    "fragen": [
+      {
+        "frage": "Wofür steht „u. A. w. g.“ auf einer Einladung?",
+        "optionen": [
+          "Unter Angabe wichtiger Gründe",
+          "Und alle weiteren Gäste",
+          "Um Antwort wird gebeten",
+          "Uhrzeit, Anschrift, wann, gerne"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wofür steht „eG“ hinter einem Firmennamen?",
+        "optionen": [
+          "Eingetragene Gesellschaft",
+          "Europäische Gesellschaft",
+          "Eigentümergemeinschaft",
+          "Eingetragene Genossenschaft"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Was bedeutet „p. A.“ in einer Anschrift?",
+        "optionen": [
+          "Per Adresse, also bei",
+          "Persönlich abzugeben",
+          "Postlagernd am Amt",
+          "Privatanschrift"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000552",
+    "spiel": "fachgebiet",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden Redewendungen",
+    "thema": "Herkunft von Redewendungen",
+    "fragen": [
+      {
+        "frage": "Was war ursprünglich ein „Kerbholz“, auf dem man etwas haben kann?",
+        "optionen": [
+          "Ein Pranger auf dem Marktplatz",
+          "Ein Holzstab zum Notieren von Schulden",
+          "Ein Richterstab bei Gericht",
+          "Ein Brett für Strafarbeiten"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Woher kommt „jemandem nicht das Wasser reichen können“?",
+        "optionen": [
+          "Ritter tränkten ihre Pferde",
+          "Mönche verteilten Wasser an Arme",
+          "Diener reichten Wasser zum Händewaschen",
+          "Bader brachten Badewasser"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Worauf geht „für jemanden die Hand ins Feuer legen“ zurück?",
+        "optionen": [
+          "Auf einen Brauch der Schmiedezunft",
+          "Auf einen Treueschwur der Ritter",
+          "Auf eine Mutprobe der Römer",
+          "Auf die Feuerprobe im Mittelalter"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000553",
+    "spiel": "fachgebiet",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica",
+    "thema": "Kunstsprachen",
+    "fragen": [
+      {
+        "frage": "Wer erfand Esperanto?",
+        "optionen": [
+          "Ludwik Zamenhof",
+          "Otto Jespersen",
+          "Giuseppe Peano",
+          "Louis Couturat"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welche Kunstsprache schuf der Linguist Marc Okrand für eine Science-Fiction-Reihe?",
+        "optionen": [
+          "Na’vi",
+          "Klingonisch",
+          "Dothraki",
+          "Huttisch"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welche Kunstsprache erfand 1879 der badische Pfarrer Johann Martin Schleyer?",
+        "optionen": [
+          "Ido",
+          "Interlingua",
+          "Volapük",
+          "Novial"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000554",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Larousse Gastronomique",
+    "thema": "Französische Spezialitäten",
+    "fragen": [
+      {
+        "frage": "Aus welcher Stadt stammt die Fischsuppe Bouillabaisse?",
+        "optionen": [
+          "Nizza",
+          "Bordeaux",
+          "Brest",
+          "Marseille"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Was unterscheidet einen Croque Madame von einem Croque Monsieur?",
+        "optionen": [
+          "Ein Spiegelei obendrauf",
+          "Hähnchen statt Schinken",
+          "Ziegenkäse statt Gruyère",
+          "Konfitüre statt Senf"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Was ist das Besondere an einer Tarte Tatin?",
+        "optionen": [
+          "Sie wird ganz ohne Teig gebacken",
+          "Sie wird nach dem Backen gestürzt",
+          "Sie wird roh und gekühlt serviert",
+          "Sie wird zweimal hintereinander gebacken"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000555",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Slow Food Deutschland; Deutsches Kochbuchmuseum",
+    "thema": "Deutsche Regionalgerichte",
+    "fragen": [
+      {
+        "frage": "Was ist Labskaus?",
+        "optionen": [
+          "Grünkohl mit Pinkel und Speck",
+          "Hering mit Zwiebeln im Brötchen",
+          "Pökelfleisch mit Kartoffeln und Roter Bete",
+          "Mehlklöße mit Birnen und Speck"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Was gehört ins klassische Leipziger Allerlei, anders als in die Version aus der Dose?",
+        "optionen": [
+          "Weiße Bohnen und Speck",
+          "Hackbällchen und Kapern",
+          "Kalbsbries und Trüffel",
+          "Flusskrebse und Morcheln"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Was gehört bei „Himmel un Ääd“ zu Kartoffelpüree und Apfelmus?",
+        "optionen": [
+          "Gebratene Blutwurst",
+          "Leberkäse",
+          "Rostbratwurst",
+          "Frikadelle"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000556",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutsches Brotinstitut; Encyclopaedia Britannica",
+    "thema": "Brot und Gebäck aus aller Welt",
+    "fragen": [
+      {
+        "frage": "Was macht man mit einem Bagel, bevor er in den Ofen kommt?",
+        "optionen": [
+          "Man taucht ihn in Natronlauge",
+          "Man kocht ihn kurz in Wasser",
+          "Man frittiert ihn kurz in Öl",
+          "Man dämpft ihn über Nacht"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Aus welcher Stadt stammt der Hefekuchen Panettone?",
+        "optionen": [
+          "Verona",
+          "Turin",
+          "Mailand",
+          "Neapel"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Was gibt dem Sauerteig seinen sauren Geschmack?",
+        "optionen": [
+          "Zugesetzter Essig",
+          "Backhefe",
+          "Malzextrakt",
+          "Milchsäurebakterien"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000557",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Consejo Regulador Jamón de Guijuelo; Turismo de Portugal",
+    "thema": "Küche Spaniens und Portugals",
+    "fragen": [
+      {
+        "frage": "Wie heißt die knusprig angeröstete Reisschicht am Boden der Paellapfanne?",
+        "optionen": [
+          "Socarrat",
+          "Sofrito",
+          "Tostada",
+          "Churrasco"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Was fressen die Schweine für den besten Jamón ibérico in den letzten Monaten?",
+        "optionen": [
+          "Kastanien",
+          "Eicheln",
+          "Feigen",
+          "Oliven"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Aus welchem Lissabonner Stadtteil stammen die berühmten Pastéis de Nata?",
+        "optionen": [
+          "Alfama",
+          "Chiado",
+          "Belém",
+          "Baixa"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000558",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutscher Fleischer-Verband",
+    "thema": "Beim Metzger",
+    "fragen": [
+      {
+        "frage": "Aus welchem Teil des Rinds stammt der Tafelspitz?",
+        "optionen": [
+          "Aus der Schulter",
+          "Aus der Brust",
+          "Aus dem Nacken",
+          "Aus der Hüfte"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie heißt das dicke Steak aus der Mitte des Rinderfilets, meist für zwei Personen?",
+        "optionen": [
+          "Chateaubriand",
+          "Entrecôte",
+          "T-Bone-Steak",
+          "Rumpsteak"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Was ist Kasseler?",
+        "optionen": [
+          "Ein Rinderbraten nach Kasseler Art",
+          "Gepökeltes, geräuchertes Schweinefleisch",
+          "Eine Wurst aus reinem Kalbfleisch",
+          "Ein gefüllter Schweinebauch"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000559",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Japan National Tourism Organization; Encyclopaedia Britannica",
+    "thema": "Japanische Küche",
+    "fragen": [
+      {
+        "frage": "Aus welchen zwei Zutaten kocht man die klassische japanische Brühe Dashi?",
+        "optionen": [
+          "Shiitake und Tofu",
+          "Miso und Sojasauce",
+          "Kombu-Alge und Bonitoflocken",
+          "Reisessig und Ingwer"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Was ist Nigiri-Sushi?",
+        "optionen": [
+          "Eine Rolle im Algenblatt",
+          "Roher Fisch ganz ohne Reis",
+          "Eine Tüte aus Algenblatt",
+          "Ein Reisbällchen mit Auflage"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Was sind Edamame?",
+        "optionen": [
+          "Junge grüne Sojabohnen",
+          "Unreife Erbsenschoten",
+          "Gekeimte Mungbohnen",
+          "Grüne Saubohnen"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000560",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Larousse Gastronomique; Hotel Sacher Wien",
+    "thema": "Gerichte und ihre Namensgeber",
+    "fragen": [
+      {
+        "frage": "Für wen erfand Auguste Escoffier den Pfirsich Melba?",
+        "optionen": [
+          "Für eine Balletttänzerin",
+          "Für eine Opernsängerin",
+          "Für eine Prinzessin",
+          "Für eine Schauspielerin"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "In welchem Land soll Caesar Cardini den Caesar Salad erfunden haben?",
+        "optionen": [
+          "Italien",
+          "USA",
+          "Mexiko",
+          "Spanien"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wer erfand 1832 die Sachertorte?",
+        "optionen": [
+          "Ein Wiener Hofkonditor",
+          "Ein kaiserlicher Leibkoch",
+          "Ein Salzburger Bäcker",
+          "Ein 16-jähriger Kochlehrling"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000561",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Gallerie degli Uffizi; Museo Reina Sofía; Guggenheim Bilbao",
+    "thema": "Museen der Welt",
+    "fragen": [
+      {
+        "frage": "In welchem Museum hängt Botticellis „Die Geburt der Venus“?",
+        "optionen": [
+          "In den Uffizien in Florenz",
+          "In der Galleria Borghese in Rom",
+          "Im Louvre in Paris",
+          "In der Accademia in Venedig"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wo hängt Picassos „Guernica“ heute?",
+        "optionen": [
+          "Museo del Prado in Madrid",
+          "Museo Reina Sofía in Madrid",
+          "MoMA in New York",
+          "Centre Pompidou in Paris"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "In welcher Stadt steht das Guggenheim-Museum mit der Titanfassade von Frank Gehry?",
+        "optionen": [
+          "Barcelona",
+          "Valencia",
+          "Bilbao",
+          "Abu Dhabi"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000562",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Die Neue Sammlung München; Vitra Design Museum",
+    "thema": "Design-Klassiker",
+    "fragen": [
+      {
+        "frage": "Wer entwarf 1926 die „Frankfurter Küche“, Vorbild der modernen Einbauküche?",
+        "optionen": [
+          "Marianne Brandt",
+          "Lilly Reich",
+          "Gunta Stölzl",
+          "Margarete Schütte-Lihotzky"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher Designer prägte jahrzehntelang die Geräte der Firma Braun?",
+        "optionen": [
+          "Dieter Rams",
+          "Luigi Colani",
+          "Hartmut Esslinger",
+          "Richard Sapper"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Was ist ein „Freischwinger“?",
+        "optionen": [
+          "Eine schwenkbare Leselampe",
+          "Ein Stuhl ohne Hinterbeine",
+          "Ein Schaukelstuhl aus Holz",
+          "Ein Regal an Stahlseilen"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000563",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica",
+    "thema": "Ballett",
+    "fragen": [
+      {
+        "frage": "In welcher Stadt steht das Bolschoi-Theater?",
+        "optionen": [
+          "Sankt Petersburg",
+          "Kiew",
+          "Moskau",
+          "Minsk"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wer komponierte das Ballett „Le Sacre du printemps“, dessen Uraufführung 1913 zum Skandal wurde?",
+        "optionen": [
+          "Sergej Prokofjew",
+          "Maurice Ravel",
+          "Claude Debussy",
+          "Igor Strawinsky"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher Tänzer setzte sich 1961 in Paris in den Westen ab?",
+        "optionen": [
+          "Rudolf Nurejew",
+          "Michail Baryschnikow",
+          "Vaslav Nijinsky",
+          "George Balanchine"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000564",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Carlsen Verlag",
+    "thema": "Comic-Klassiker",
+    "fragen": [
+      {
+        "frage": "Wie heißt der kleine gelbe Vogel, der mit Snoopy befreundet ist?",
+        "optionen": [
+          "Tweety",
+          "Woodstock",
+          "Piepsi",
+          "Flitzer"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißt Struppi, der Hund von „Tim und Struppi“, im französischen Original?",
+        "optionen": [
+          "Rantanplan",
+          "Idéfix",
+          "Milou",
+          "Pif"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wer erfand die Figur Lucky Luke?",
+        "optionen": [
+          "René Goscinny",
+          "Albert Uderzo",
+          "André Franquin",
+          "Morris"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000565",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutsche Knigge-Gesellschaft",
+    "thema": "Knigge und Tischsitten",
+    "fragen": [
+      {
+        "frage": "Wie heißt das berühmte Buch von Adolph Freiherr Knigge aus dem Jahr 1788?",
+        "optionen": [
+          "Über den Umgang mit Menschen",
+          "Der gute Ton in allen Lebenslagen",
+          "Vom feinen Benehmen bei Tisch",
+          "Die Kunst des höflichen Lebens"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wo steht beim klassisch gedeckten Tisch der Brotteller?",
+        "optionen": [
+          "Rechts",
+          "Links",
+          "Oben rechts",
+          "Oben in der Mitte"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wer reicht nach klassischer Etikette zuerst die Hand?",
+        "optionen": [
+          "Die jüngere Person",
+          "Wer zuerst angekommen ist",
+          "Die ranghöhere Person",
+          "Wer den Raum betritt"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000566",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "DIN EN ISO 8601; Physikalisch-Technische Bundesanstalt",
+    "thema": "Kalender und Zeitrechnung",
+    "fragen": [
+      {
+        "frage": "Wie viele Tage hat ein Mondjahr aus zwölf Mondmonaten ungefähr?",
+        "optionen": [
+          "360",
+          "348",
+          "365",
+          "354"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "War das Jahr 1900 ein Schaltjahr?",
+        "optionen": [
+          "Nein, durch 100, aber nicht durch 400 teilbar",
+          "Ja, es ist durch 4 teilbar",
+          "Ja, es ist durch 100 teilbar",
+          "Nein, es fiel in eine Kalenderreform"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welche Woche ist nach ISO-Norm die erste Kalenderwoche eines Jahres?",
+        "optionen": [
+          "Die mit dem ersten Montag",
+          "Die mit dem ersten Donnerstag",
+          "Die mit dem 1. Januar",
+          "Die erste volle Woche ab Montag"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000567",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "DIN EN ISO 216; DIN e. V.",
+    "thema": "DIN-Papierformate",
+    "fragen": [
+      {
+        "frage": "Wie groß ist ein Blatt im Format DIN A0?",
+        "optionen": [
+          "Genau 0,5 Quadratmeter",
+          "Genau 2 Quadratmeter",
+          "Genau 1 Quadratmeter",
+          "Genau 1,5 Quadratmeter"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie breit ist ein DIN-A4-Blatt?",
+        "optionen": [
+          "200 mm",
+          "216 mm",
+          "220 mm",
+          "210 mm"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher Umschlag passt genau für ein einmal gefaltetes A4-Blatt?",
+        "optionen": [
+          "C5",
+          "DL",
+          "C4",
+          "B6"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000568",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Feiertagsgesetze der Länder",
+    "stand": 2026,
+    "thema": "Gesetzliche Feiertage",
+    "fragen": [
+      {
+        "frage": "In welchem Bundesland ist der Buß- und Bettag ein gesetzlicher Feiertag?",
+        "optionen": [
+          "Bayern",
+          "Sachsen",
+          "Thüringen",
+          "Sachsen-Anhalt"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "In welchem dieser Bundesländer ist der Internationale Frauentag am 8. März gesetzlicher Feiertag?",
+        "optionen": [
+          "Hamburg",
+          "Bremen",
+          "Berlin",
+          "Brandenburg"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "In welchem dieser Bundesländer ist der Reformationstag ein gesetzlicher Feiertag?",
+        "optionen": [
+          "Bayern",
+          "Hessen",
+          "Nordrhein-Westfalen",
+          "Niedersachsen"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000569",
+    "spiel": "fachgebiet",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Spielanleitung Kniffel (Hasbro)",
+    "thema": "Kniffel",
+    "fragen": [
+      {
+        "frage": "Wie viele Punkte gibt beim Kniffel eine große Straße?",
+        "optionen": [
+          "40",
+          "30",
+          "35",
+          "50"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie viele Bonuspunkte gibt es ab 63 Punkten im oberen Block?",
+        "optionen": [
+          "25",
+          "35",
+          "50",
+          "30"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie viele Punkte gibt ein Full House?",
+        "optionen": [
+          "20",
+          "30",
+          "25",
+          "35"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000570",
+    "spiel": "fachgebiet",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Spiel des Jahres e. V.",
+    "thema": "Spiel des Jahres",
+    "fragen": [
+      {
+        "frage": "Welches Spiel von Klaus Teuber wurde 1995 „Spiel des Jahres“?",
+        "optionen": [
+          "Carcassonne",
+          "Zug um Zug",
+          "Dominion",
+          "Die Siedler von Catan"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welches Spiel bekam 1979 als allererstes die Auszeichnung „Spiel des Jahres“?",
+        "optionen": [
+          "Hase und Igel",
+          "Scotland Yard",
+          "Sagaland",
+          "Rummikub"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welches Legespiel mit Städten, Straßen und Klöstern war 2001 „Spiel des Jahres“?",
+        "optionen": [
+          "Azul",
+          "Carcassonne",
+          "Kingdomino",
+          "Dominion"
+        ],
+        "richtig": 1
+      }
+    ]
+  }
+]

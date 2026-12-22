@@ -1,0 +1,280 @@
+[
+  {
+    "id": "top-000301",
+    "spiel": "topZehn",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Nobelprize.org (Literaturnobelpreise 1901–1909)",
+    "stand": 1909,
+    "titel": "Die Literaturnobelpreisträger von 1901 bis 1909 nach Jahr",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Sully Prudhomme",
+        "aliase": [
+          "Prudhomme",
+          "René Sully Prudhomme"
+        ]
+      },
+      {
+        "rang": 2,
+        "antwort": "Theodor Mommsen",
+        "aliase": [
+          "Mommsen"
+        ]
+      },
+      {
+        "rang": 3,
+        "antwort": "Bjørnstjerne Bjørnson",
+        "aliase": [
+          "Bjørnson",
+          "Björnson",
+          "Bjornson"
+        ]
+      },
+      {
+        "rang": 4,
+        "antwort": "Frédéric Mistral",
+        "aliase": [
+          "Mistral",
+          "Frederic Mistral"
+        ]
+      },
+      {
+        "rang": 5,
+        "antwort": "José Echegaray",
+        "aliase": [
+          "Echegaray",
+          "Jose Echegaray"
+        ]
+      },
+      {
+        "rang": 6,
+        "antwort": "Henryk Sienkiewicz",
+        "aliase": [
+          "Sienkiewicz"
+        ]
+      },
+      {
+        "rang": 7,
+        "antwort": "Giosuè Carducci",
+        "aliase": [
+          "Carducci",
+          "Giosue Carducci"
+        ]
+      },
+      {
+        "rang": 8,
+        "antwort": "Rudyard Kipling",
+        "aliase": [
+          "Kipling"
+        ]
+      },
+      {
+        "rang": 9,
+        "antwort": "Rudolf Eucken",
+        "aliase": [
+          "Eucken"
+        ]
+      },
+      {
+        "rang": 10,
+        "antwort": "Selma Lagerlöf",
+        "aliase": [
+          "Lagerlöf",
+          "Lagerlof",
+          "Selma Lagerlof"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "top-000302",
+    "spiel": "topZehn",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Börsenverein des Deutschen Buchhandels (deutscher-buchpreis.de)",
+    "stand": 2014,
+    "titel": "Die Gewinner des Deutschen Buchpreises von 2005 bis 2014",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Arno Geiger",
+        "aliase": [
+          "Geiger",
+          "Es geht uns gut"
+        ]
+      },
+      {
+        "rang": 2,
+        "antwort": "Katharina Hacker",
+        "aliase": [
+          "Hacker",
+          "Die Habenichtse"
+        ]
+      },
+      {
+        "rang": 3,
+        "antwort": "Julia Franck",
+        "aliase": [
+          "Franck",
+          "Die Mittagsfrau"
+        ]
+      },
+      {
+        "rang": 4,
+        "antwort": "Uwe Tellkamp",
+        "aliase": [
+          "Tellkamp",
+          "Der Turm"
+        ]
+      },
+      {
+        "rang": 5,
+        "antwort": "Kathrin Schmidt",
+        "aliase": [
+          "Schmidt",
+          "Du stirbst nicht"
+        ]
+      },
+      {
+        "rang": 6,
+        "antwort": "Melinda Nadj Abonji",
+        "aliase": [
+          "Nadj Abonji",
+          "Abonji",
+          "Tauben fliegen auf"
+        ]
+      },
+      {
+        "rang": 7,
+        "antwort": "Eugen Ruge",
+        "aliase": [
+          "Ruge",
+          "In Zeiten des abnehmenden Lichts"
+        ]
+      },
+      {
+        "rang": 8,
+        "antwort": "Ursula Krechel",
+        "aliase": [
+          "Krechel",
+          "Landgericht"
+        ]
+      },
+      {
+        "rang": 9,
+        "antwort": "Terézia Mora",
+        "aliase": [
+          "Mora",
+          "Terezia Mora",
+          "Das Ungeheuer"
+        ]
+      },
+      {
+        "rang": 10,
+        "antwort": "Lutz Seiler",
+        "aliase": [
+          "Seiler",
+          "Kruso"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "top-000303",
+    "spiel": "topZehn",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Festival de Cannes (festival-cannes.com), Palmarès",
+    "stand": 2025,
+    "titel": "Die Gewinnerfilme der Goldenen Palme in Cannes 2015 bis 2025 (2020 ausgefallen)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Dämonen und Wunder",
+        "aliase": [
+          "Dheepan",
+          "Dämonen und Wunder – Dheepan"
+        ]
+      },
+      {
+        "rang": 2,
+        "antwort": "Ich, Daniel Blake",
+        "aliase": [
+          "I, Daniel Blake",
+          "Daniel Blake"
+        ]
+      },
+      {
+        "rang": 3,
+        "antwort": "The Square",
+        "aliase": [
+          "Square"
+        ]
+      },
+      {
+        "rang": 4,
+        "antwort": "Shoplifters",
+        "aliase": [
+          "Shoplifters – Familienbande",
+          "Familienbande",
+          "Manbiki Kazoku"
+        ]
+      },
+      {
+        "rang": 5,
+        "antwort": "Parasite",
+        "aliase": [
+          "Gisaengchung",
+          "Parasit"
+        ]
+      },
+      {
+        "rang": 6,
+        "antwort": "Titane",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Triangle of Sadness",
+        "aliase": [
+          "Triangle"
+        ]
+      },
+      {
+        "rang": 8,
+        "antwort": "Anatomie eines Falls",
+        "aliase": [
+          "Anatomy of a Fall",
+          "Anatomie d’une chute"
+        ]
+      },
+      {
+        "rang": 9,
+        "antwort": "Anora",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "Ein einfacher Unfall",
+        "aliase": [
+          "It Was Just an Accident",
+          "Un simple accident"
+        ]
+      }
+    ]
+  }
+]

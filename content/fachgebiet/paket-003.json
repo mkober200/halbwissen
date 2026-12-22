@@ -1,0 +1,2383 @@
+[
+  {
+    "id": "fg-000301",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Øresundsbron",
+    "thema": "Skandinavien",
+    "fragen": [
+      {
+        "frage": "Über welche Meerenge führt die Brücke zwischen Kopenhagen und Malmö?",
+        "optionen": [
+          "Skagerrak",
+          "Öresund",
+          "Kattegat",
+          "Großer Belt"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Zu welchem Staat gehört Grönland?",
+        "optionen": [
+          "Dänemark",
+          "Kanada",
+          "Island",
+          "Norwegen"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie heißt das Volk, das im Norden Skandinaviens traditionell Rentiere hält?",
+        "optionen": [
+          "Kvenen",
+          "Inuit",
+          "Samen",
+          "Karelier"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000302",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica",
+    "thema": "Südamerika",
+    "fragen": [
+      {
+        "frage": "In welchem Land Südamerikas ist Englisch die Amtssprache?",
+        "optionen": [
+          "Belize",
+          "Französisch-Guayana",
+          "Suriname",
+          "Guyana"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie heißt der höchste Berg Südamerikas?",
+        "optionen": [
+          "Chimborazo",
+          "Aconcagua",
+          "Huascarán",
+          "Illimani"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welche Stadt war bis 1960 die Hauptstadt Brasiliens?",
+        "optionen": [
+          "Salvador",
+          "São Paulo",
+          "Rio de Janeiro",
+          "Belo Horizonte"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000303",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica",
+    "thema": "Meerengen und Kanäle",
+    "fragen": [
+      {
+        "frage": "Welche Meerenge trennt Europa von Afrika?",
+        "optionen": [
+          "Straße von Messina",
+          "Dardanellen",
+          "Bosporus",
+          "Straße von Gibraltar"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welche zwei Meere verbindet der Sueskanal?",
+        "optionen": [
+          "Mittelmeer und Rotes Meer",
+          "Mittelmeer und Arabisches Meer",
+          "Mittelmeer und Schwarzes Meer",
+          "Rotes Meer und Persischer Golf"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welche Meerenge trennt Asien von Nordamerika?",
+        "optionen": [
+          "Davisstraße",
+          "Magellanstraße",
+          "Hudsonstraße",
+          "Beringstraße"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000304",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Statistisches Bundesamt",
+    "thema": "Seen der Welt",
+    "fragen": [
+      {
+        "frage": "Welcher See ist der tiefste der Erde?",
+        "optionen": [
+          "Kaspisches Meer",
+          "Tanganjikasee",
+          "Baikalsee",
+          "Oberer See"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welches ist der größte See, der vollständig in Deutschland liegt?",
+        "optionen": [
+          "Müritz",
+          "Steinhuder Meer",
+          "Chiemsee",
+          "Starnberger See"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher der Großen Seen Nordamerikas liegt als einziger ganz in den USA?",
+        "optionen": [
+          "Ontariosee",
+          "Michigansee",
+          "Huronsee",
+          "Eriesee"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000305",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Schweizerische Eidgenossenschaft (admin.ch); SBB",
+    "thema": "Die Schweiz",
+    "fragen": [
+      {
+        "frage": "Welche Stadt ist Sitz der Schweizer Regierung?",
+        "optionen": [
+          "Bern",
+          "Genf",
+          "Basel",
+          "Zürich"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie viele Kantone hat die Schweiz?",
+        "optionen": [
+          "16",
+          "26",
+          "20",
+          "23"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißt der 2016 eröffnete längste Eisenbahntunnel der Welt?",
+        "optionen": [
+          "Albulatunnel",
+          "Lötschberg-Basistunnel",
+          "Gotthard-Basistunnel",
+          "Simplontunnel"
+        ],
+        "richtig": 2
+      }
+    ],
+    "stand": 2026
+  },
+  {
+    "id": "fg-000306",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutsches Historisches Museum (LeMO)",
+    "thema": "Die Reformation",
+    "fragen": [
+      {
+        "frage": "In welcher Stadt soll Martin Luther 1517 seine 95 Thesen veröffentlicht haben?",
+        "optionen": [
+          "Worms",
+          "Eisenach",
+          "Erfurt",
+          "Wittenberg"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Auf welcher Burg übersetzte Luther das Neue Testament ins Deutsche?",
+        "optionen": [
+          "Burg Hohenzollern",
+          "Wartburg",
+          "Marksburg",
+          "Veste Coburg"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welcher Reformator wirkte in Zürich?",
+        "optionen": [
+          "Johannes Calvin",
+          "Thomas Müntzer",
+          "Philipp Melanchthon",
+          "Huldrych Zwingli"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000307",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica",
+    "thema": "Napoleon",
+    "fragen": [
+      {
+        "frage": "Auf welcher Insel wurde Napoleon geboren?",
+        "optionen": [
+          "Elba",
+          "Sardinien",
+          "Korsika",
+          "Sizilien"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wo erlitt Napoleon 1815 seine endgültige Niederlage?",
+        "optionen": [
+          "Waterloo",
+          "Leipzig",
+          "Austerlitz",
+          "Jena"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Auf welcher Insel im Südatlantik starb Napoleon in der Verbannung?",
+        "optionen": [
+          "St. Helena",
+          "Ascension",
+          "Tristan da Cunha",
+          "Falklandinseln"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000308",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Europäisches Hansemuseum Lübeck; UNESCO",
+    "thema": "Die Hanse",
+    "fragen": [
+      {
+        "frage": "Welche Stadt galt als „Königin der Hanse“?",
+        "optionen": [
+          "Bremen",
+          "Hamburg",
+          "Danzig",
+          "Lübeck"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie hieß das typische Handelsschiff der Hanse?",
+        "optionen": [
+          "Galeere",
+          "Kogge",
+          "Galeone",
+          "Karavelle"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "In welcher norwegischen Stadt erinnert das Viertel Bryggen an die Hanse?",
+        "optionen": [
+          "Oslo",
+          "Stavanger",
+          "Bergen",
+          "Trondheim"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000309",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica",
+    "thema": "Antikes Griechenland",
+    "fragen": [
+      {
+        "frage": "Welcher Stadtstaat war für seine strenge militärische Erziehung bekannt?",
+        "optionen": [
+          "Theben",
+          "Korinth",
+          "Sparta",
+          "Athen"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Auf welchem Hügel in Athen steht der Parthenon?",
+        "optionen": [
+          "Areopag",
+          "Akropolis",
+          "Pnyx",
+          "Lykabettos"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Gegen wen kämpften die Athener in der Schlacht bei Marathon?",
+        "optionen": [
+          "Phönizier",
+          "Makedonen",
+          "Römer",
+          "Perser"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000310",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutsches Historisches Museum (LeMO); Deutsche Rentenversicherung",
+    "thema": "Bismarck und das Kaiserreich",
+    "fragen": [
+      {
+        "frage": "Wo wurde 1871 der preußische König zum Deutschen Kaiser ausgerufen?",
+        "optionen": [
+          "Schloss Versailles",
+          "Schloss Schönbrunn",
+          "Schloss Sanssouci",
+          "Schloss Charlottenburg"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welchen Beinamen trug Otto von Bismarck?",
+        "optionen": [
+          "Der Eiserne Kanzler",
+          "Der Alte Fritz",
+          "Der Große Kurfürst",
+          "Der Soldatenkönig"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welche Sozialversicherung führte Bismarck 1883 als erste ein?",
+        "optionen": [
+          "Rentenversicherung",
+          "Unfallversicherung",
+          "Krankenversicherung",
+          "Arbeitslosenversicherung"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000311",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutsches Historisches Museum (LeMO); DB Museum Nürnberg",
+    "thema": "Industrielle Revolution",
+    "fragen": [
+      {
+        "frage": "In welchem Land begann die Industrielle Revolution?",
+        "optionen": [
+          "Frankreich",
+          "Belgien",
+          "Deutschland",
+          "Großbritannien"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wer verbesserte die Dampfmaschine so, dass sie sich in Fabriken durchsetzte?",
+        "optionen": [
+          "George Stephenson",
+          "James Watt",
+          "Thomas Newcomen",
+          "Richard Trevithick"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Zwischen welchen Städten fuhr 1835 die erste deutsche Eisenbahn?",
+        "optionen": [
+          "Berlin und Potsdam",
+          "Leipzig und Dresden",
+          "München und Augsburg",
+          "Nürnberg und Fürth"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000312",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "WWF; Jane Goodall Institute",
+    "thema": "Menschenaffen",
+    "fragen": [
+      {
+        "frage": "Welcher Menschenaffe lebt auf Borneo und Sumatra?",
+        "optionen": [
+          "Gorilla",
+          "Orang-Utan",
+          "Schimpanse",
+          "Bonobo"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welche Forscherin beobachtete jahrzehntelang Schimpansen in Tansania?",
+        "optionen": [
+          "Jane Goodall",
+          "Birutė Galdikas",
+          "Rachel Carson",
+          "Dian Fossey"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie nennt man ausgewachsene Gorillamännchen?",
+        "optionen": [
+          "Weißnacken",
+          "Graurücken",
+          "Silberrücken",
+          "Eisenrücken"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000313",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Schutzgemeinschaft Deutscher Wald; NABU",
+    "thema": "Der heimische Wald",
+    "fragen": [
+      {
+        "frage": "Wie heißen die Früchte der Rotbuche?",
+        "optionen": [
+          "Bucheckern",
+          "Eicheln",
+          "Hagebutten",
+          "Kastanien"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher Baum hat Früchte mit Flügeln, die wie Propeller zu Boden trudeln?",
+        "optionen": [
+          "Eiche",
+          "Ahorn",
+          "Walnuss",
+          "Kastanie"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welcher Vogel versteckt Eicheln als Vorrat und pflanzt so neue Eichen?",
+        "optionen": [
+          "Waldkauz",
+          "Kleiber",
+          "Buntspecht",
+          "Eichelhäher"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000314",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "NABU; Encyclopaedia Britannica",
+    "thema": "Frösche, Kröten und Molche",
+    "fragen": [
+      {
+        "frage": "Welcher Schwanzlurch aus Mexiko bleibt oft sein Leben lang im Larvenstadium?",
+        "optionen": [
+          "Kammmolch",
+          "Feuersalamander",
+          "Axolotl",
+          "Bergmolch"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Worüber atmen Frösche zusätzlich zur Lunge zu einem großen Teil?",
+        "optionen": [
+          "Über die Zunge",
+          "Über Kiemen",
+          "Über die Haut",
+          "Über den Darm"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche Kröte wurde in Australien eingeschleppt und ist dort eine Plage?",
+        "optionen": [
+          "Wechselkröte",
+          "Erdkröte",
+          "Kreuzkröte",
+          "Agakröte"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000315",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Guinness World Records",
+    "thema": "Rekorde im Tierreich",
+    "fragen": [
+      {
+        "frage": "Welches Tier ist im Sturzflug das schnellste der Welt?",
+        "optionen": [
+          "Gepard",
+          "Wanderfalke",
+          "Steinadler",
+          "Mauersegler"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welches Landtier hat die längste Tragzeit?",
+        "optionen": [
+          "Elefant",
+          "Flusspferd",
+          "Giraffe",
+          "Nashorn"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher Vogel hat die größte Flügelspannweite?",
+        "optionen": [
+          "Wanderalbatros",
+          "Krauskopfpelikan",
+          "Marabu",
+          "Andenkondor"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000316",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "ESA; NASA",
+    "thema": "Sterne und Galaxien",
+    "fragen": [
+      {
+        "frage": "Welche große Spiralgalaxie kann man von der Erde aus mit bloßem Auge sehen?",
+        "optionen": [
+          "Sombrero",
+          "Feuerrad",
+          "Andromeda",
+          "Whirlpool"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welcher Stern ist der hellste am Nachthimmel?",
+        "optionen": [
+          "Polarstern",
+          "Wega",
+          "Beteigeuze",
+          "Sirius"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Was gibt ein Lichtjahr an?",
+        "optionen": [
+          "Eine Helligkeit",
+          "Eine Entfernung",
+          "Eine Zeitspanne",
+          "Eine Geschwindigkeit"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000317",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Leifiphysik; Encyclopaedia Britannica",
+    "thema": "Licht und Farben",
+    "fragen": [
+      {
+        "frage": "Welche Farbe liegt bei einem Regenbogen ganz außen?",
+        "optionen": [
+          "Violett",
+          "Blau",
+          "Rot",
+          "Gelb"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Warum ist der Himmel tagsüber blau?",
+        "optionen": [
+          "Das Meer spiegelt sich am Himmel",
+          "Wasserdampf schluckt das rote Licht",
+          "Ozon färbt das Sonnenlicht blau",
+          "Die Luft streut blaues Licht stärker"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie heißt es, wenn ein Stab im Wasser geknickt aussieht?",
+        "optionen": [
+          "Spiegelung",
+          "Brechung",
+          "Beugung",
+          "Streuung"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000318",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Physikalisch-Technische Bundesanstalt (PTB)",
+    "thema": "Maßeinheiten",
+    "fragen": [
+      {
+        "frage": "Nach wem ist die Einheit der Kraft benannt?",
+        "optionen": [
+          "Isaac Newton",
+          "André-Marie Ampère",
+          "Blaise Pascal",
+          "James Watt"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie lang ist eine Seemeile?",
+        "optionen": [
+          "2.000 Meter",
+          "1.500 Meter",
+          "1.852 Meter",
+          "1.609 Meter"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Was misst man in Hertz?",
+        "optionen": [
+          "Frequenz",
+          "Druck",
+          "Leistung",
+          "Lautstärke"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000319",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Umweltbundesamt; Statistics Norway (SSB)",
+    "stand": 2026,
+    "thema": "Energie und Strom",
+    "fragen": [
+      {
+        "frage": "Welches europäische Land erzeugt seinen Strom fast ganz aus Wasserkraft?",
+        "optionen": [
+          "Polen",
+          "Niederlande",
+          "Dänemark",
+          "Norwegen"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher Rohstoff wird in der Lausitz und im Rheinischen Revier abgebaut?",
+        "optionen": [
+          "Kupfer",
+          "Braunkohle",
+          "Steinkohle",
+          "Erdöl"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie nennt man die Nutzung von Wärme aus dem Erdinneren?",
+        "optionen": [
+          "Biomasse",
+          "Geothermie",
+          "Photovoltaik",
+          "Solarthermie"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000320",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Museum für Naturkunde Berlin",
+    "thema": "Evolution",
+    "fragen": [
+      {
+        "frage": "Auf welchen Inseln beobachtete Charles Darwin die berühmten Finken?",
+        "optionen": [
+          "Kanaren",
+          "Azoren",
+          "Galápagos",
+          "Seychellen"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie hieß das Schiff, mit dem Darwin um die Welt reiste?",
+        "optionen": [
+          "Bounty",
+          "Endeavour",
+          "Victoria",
+          "Beagle"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welches Fossil aus Bayern gilt als Bindeglied zwischen Dinosauriern und Vögeln?",
+        "optionen": [
+          "Archaeopteryx",
+          "Pterodactylus",
+          "Ichthyosaurus",
+          "Plateosaurus"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000321",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutsches Rotes Kreuz Blutspendedienst; Deutsche Herzstiftung",
+    "thema": "Blut und Kreislauf",
+    "fragen": [
+      {
+        "frage": "Welche Blutgruppe gilt als Universalspender?",
+        "optionen": [
+          "AB positiv",
+          "B positiv",
+          "0 negativ",
+          "A negativ"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche Blutgefäße führen das Blut vom Herzen weg?",
+        "optionen": [
+          "Arterien",
+          "Lymphgefäße",
+          "Kapillaren",
+          "Venen"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher eisenhaltige Stoff färbt das Blut rot?",
+        "optionen": [
+          "Myoglobin",
+          "Melanin",
+          "Karotin",
+          "Hämoglobin"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000322",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Amaury Sport Organisation (letour.fr)",
+    "thema": "Tour de France",
+    "fragen": [
+      {
+        "frage": "Welches Trikot trägt der beste Bergfahrer der Tour?",
+        "optionen": [
+          "Weiß",
+          "Weiß mit roten Punkten",
+          "Grün",
+          "Rosa"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "In welcher Stadt endet die Tour de France traditionell?",
+        "optionen": [
+          "Nizza",
+          "Paris",
+          "Lyon",
+          "Marseille"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welcher deutsche Radprofi gewann 1997 die Tour?",
+        "optionen": [
+          "Jan Ullrich",
+          "Andreas Klöden",
+          "Jens Voigt",
+          "Erik Zabel"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000323",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "IIHF; NHL",
+    "thema": "Eishockey",
+    "fragen": [
+      {
+        "frage": "Wie viele Spieler eines Teams stehen beim Eishockey gleichzeitig auf dem Eis?",
+        "optionen": [
+          "8",
+          "5",
+          "6",
+          "7"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie heißt die Trophäe für den Meister der NHL?",
+        "optionen": [
+          "Davis Cup",
+          "Grey Cup",
+          "Calder Cup",
+          "Stanley Cup"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie lange dauert beim Eishockey eine kleine Strafe?",
+        "optionen": [
+          "1 Minute",
+          "3 Minuten",
+          "5 Minuten",
+          "2 Minuten"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000324",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "NFL",
+    "stand": 2026,
+    "thema": "American Football",
+    "fragen": [
+      {
+        "frage": "Wie viele Punkte bringt ein Touchdown ohne Zusatzpunkt?",
+        "optionen": [
+          "6",
+          "7",
+          "3",
+          "5"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher Quarterback hat die meisten Super Bowls gewonnen?",
+        "optionen": [
+          "Patrick Mahomes",
+          "Tom Brady",
+          "Peyton Manning",
+          "Joe Montana"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie viele Versuche hat ein Team, um zehn Yards Raumgewinn zu schaffen?",
+        "optionen": [
+          "3",
+          "6",
+          "4",
+          "5"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000325",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutscher Judo-Bund; Encyclopaedia Britannica",
+    "thema": "Kampfsport",
+    "fragen": [
+      {
+        "frage": "Aus welchem Land stammt Taekwondo?",
+        "optionen": [
+          "Thailand",
+          "China",
+          "Japan",
+          "Korea"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher Kampfsport aus Thailand erlaubt auch Schläge mit Ellbogen und Knien?",
+        "optionen": [
+          "Muay Thai",
+          "Kendo",
+          "Aikido",
+          "Sumo"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welche Kampfkunst aus Brasilien wird mit Musik und tänzerischen Bewegungen ausgeübt?",
+        "optionen": [
+          "Krav Maga",
+          "Capoeira",
+          "Jiu-Jitsu",
+          "Kickboxen"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000326",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Academy of Motion Picture Arts and Sciences; IMDb",
+    "thema": "Quentin Tarantino",
+    "fragen": [
+      {
+        "frage": "Mit welchem Film wurde Tarantino 1994 weltberühmt?",
+        "optionen": [
+          "Reservoir Dogs",
+          "Jackie Brown",
+          "Pulp Fiction",
+          "Kill Bill"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welcher Schauspieler gewann für „Inglourious Basterds“ einen Oscar?",
+        "optionen": [
+          "August Diehl",
+          "Christoph Waltz",
+          "Daniel Brühl",
+          "Til Schweiger"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welche Farbe hat der Anzug der „Braut“ in „Kill Bill“?",
+        "optionen": [
+          "Schwarz",
+          "Weiß",
+          "Gelb",
+          "Rot"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000327",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "IMDb; Friedrich-Wilhelm-Murnau-Stiftung",
+    "thema": "Science-Fiction-Filme",
+    "fragen": [
+      {
+        "frage": "Wer führte beim ersten „Blade Runner“ Regie?",
+        "optionen": [
+          "James Cameron",
+          "George Lucas",
+          "Steven Spielberg",
+          "Ridley Scott"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher Stummfilm von Fritz Lang zeigt eine Stadt der Zukunft mit einem Maschinenmenschen?",
+        "optionen": [
+          "Metropolis",
+          "Der Golem",
+          "Nosferatu",
+          "Das Cabinet des Dr. Caligari"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie heißt das Raumschiff der Crew im ersten „Alien“-Film?",
+        "optionen": [
+          "Nostromo",
+          "Event Horizon",
+          "Discovery",
+          "Enterprise"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000328",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Academy of Motion Picture Arts and Sciences; filmportal.de",
+    "thema": "Deutsche Kinofilme",
+    "fragen": [
+      {
+        "frage": "Wer führte Regie bei „Lola rennt“?",
+        "optionen": [
+          "Fatih Akin",
+          "Wolfgang Becker",
+          "Tom Tykwer",
+          "Detlev Buck"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "In welchem Film spielt ein Sohn seiner Mutter vor, dass es die DDR noch gibt?",
+        "optionen": [
+          "Der Turm",
+          "Das Leben der Anderen",
+          "Sonnenallee",
+          "Good Bye, Lenin!"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher deutsche Film gewann 2023 vier Oscars?",
+        "optionen": [
+          "Der Untergang",
+          "Im Westen nichts Neues",
+          "Toni Erdmann",
+          "Das Lehrerzimmer"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000329",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "HBO; Netflix",
+    "thema": "Fantasy- und Mystery-Serien",
+    "fragen": [
+      {
+        "frage": "Auf welchem Kontinent steht in „Game of Thrones“ der Eiserne Thron?",
+        "optionen": [
+          "Mittelerde",
+          "Narnia",
+          "Westeros",
+          "Essos"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "In welcher Kleinstadt spielt die Serie „Stranger Things“?",
+        "optionen": [
+          "Twin Peaks",
+          "Sunnydale",
+          "Riverdale",
+          "Hawkins"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wer schrieb die Bücher, auf denen „The Witcher“ beruht?",
+        "optionen": [
+          "George R. R. Martin",
+          "Andrzej Sapkowski",
+          "Terry Pratchett",
+          "Robert Jordan"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000330",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Queen Online; Encyclopaedia Britannica",
+    "thema": "Queen",
+    "fragen": [
+      {
+        "frage": "Welches Queen-Lied ist fast sechs Minuten lang und hat einen Opernteil?",
+        "optionen": [
+          "Bohemian Rhapsody",
+          "The Show Must Go On",
+          "Somebody to Love",
+          "We Are the Champions"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welcher Queen-Musiker ist auch promovierter Astrophysiker?",
+        "optionen": [
+          "John Deacon",
+          "Roger Taylor",
+          "Brian May",
+          "Freddie Mercury"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Bei welchem Benefizkonzert 1985 hatte Queen einen legendären Auftritt?",
+        "optionen": [
+          "Live 8",
+          "Farm Aid",
+          "Concert for Bangladesh",
+          "Live Aid"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000331",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "European Broadcasting Union; ABBA Voyage",
+    "thema": "ABBA",
+    "fragen": [
+      {
+        "frage": "Mit welchem Lied gewann ABBA 1974 den Eurovision Song Contest?",
+        "optionen": [
+          "Waterloo",
+          "Mamma Mia",
+          "Fernando",
+          "Dancing Queen"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie heißt die Konzertshow mit digitalen Avataren, die 2022 in London startete?",
+        "optionen": [
+          "ABBA Gold",
+          "ABBA Voyage",
+          "ABBA Forever",
+          "ABBA Arrival"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Woher hat die Band ABBA ihren Namen?",
+        "optionen": [
+          "Von ihrer ersten Plattenfirma",
+          "Von einem schwedischen Wort für Echo",
+          "Vom Namen ihres ersten Managers",
+          "Von den Vornamen der vier Mitglieder"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000332",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Guinness World Records; Encyclopaedia Britannica",
+    "thema": "Michael Jackson",
+    "fragen": [
+      {
+        "frage": "Welches Album gilt als das meistverkaufte aller Zeiten?",
+        "optionen": [
+          "Dangerous",
+          "Thriller",
+          "Off the Wall",
+          "Bad"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie hieß Michael Jacksons Anwesen in Kalifornien?",
+        "optionen": [
+          "Graceland",
+          "Paisley Park",
+          "Neverland",
+          "Xanadu"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welcher Produzent arbeitete mit Michael Jackson an „Thriller“?",
+        "optionen": [
+          "Quincy Jones",
+          "Rick Rubin",
+          "Phil Spector",
+          "Nile Rodgers"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000333",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Academy of Motion Picture Arts and Sciences",
+    "thema": "Filmmusik",
+    "fragen": [
+      {
+        "frage": "Wer komponierte die Musik zu „Star Wars“?",
+        "optionen": [
+          "Howard Shore",
+          "John Williams",
+          "James Horner",
+          "Hans Zimmer"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welcher deutsche Komponist schrieb die Musik zu „Der König der Löwen“ und „Gladiator“?",
+        "optionen": [
+          "Hans Zimmer",
+          "Harold Faltermeyer",
+          "Klaus Badelt",
+          "Ramin Djawadi"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Für welche Filme ist Ennio Morricone besonders berühmt?",
+        "optionen": [
+          "Horrorfilme",
+          "Zeichentrickfilme",
+          "Musicals",
+          "Italowestern"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000334",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Deutschlandfunk",
+    "thema": "Elektronische Musik",
+    "fragen": [
+      {
+        "frage": "Welche Düsseldorfer Band hatte mit „Autobahn“ und „Die Roboter“ Erfolg?",
+        "optionen": [
+          "Can",
+          "Alphaville",
+          "Kraftwerk",
+          "Tangerine Dream"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie hieß die große Techno-Parade, die ab 1989 durch Berlin zog?",
+        "optionen": [
+          "Nature One",
+          "Mayday",
+          "Love Parade",
+          "Street Parade"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wofür steht die Abkürzung BPM in der Musik?",
+        "optionen": [
+          "Beats per Minute",
+          "Bass per Measure",
+          "Beats per Measure",
+          "Bars per Minute"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000335",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Larousse Gastronomique",
+    "thema": "Französische Küche",
+    "fragen": [
+      {
+        "frage": "Was ist ein „Coq au Vin“?",
+        "optionen": [
+          "Ente mit Orangensoße",
+          "Rind in Burgundersoße",
+          "Kaninchen in Senfsoße",
+          "In Wein geschmortes Huhn"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welche warme Soße wird aus Eigelb, Butter und Zitronensaft aufgeschlagen?",
+        "optionen": [
+          "Sauce velouté",
+          "Sauce hollandaise",
+          "Sauce Mornay",
+          "Sauce béchamel"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißt das Gemüsegericht aus der Provence mit Zucchini, Aubergine und Paprika?",
+        "optionen": [
+          "Bouillabaisse",
+          "Pot-au-feu",
+          "Ratatouille",
+          "Cassoulet"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000336",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutsches Brotinstitut",
+    "thema": "Brot und Brötchen",
+    "fragen": [
+      {
+        "frage": "Was gibt Laugenbrezeln ihre braune Kruste?",
+        "optionen": [
+          "Natronlauge",
+          "Eigelb",
+          "Backpulver",
+          "Zuckersirup"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie heißt das dunkle westfälische Roggenbrot, das sehr lange gebacken wird?",
+        "optionen": [
+          "Vinschgauer",
+          "Pumpernickel",
+          "Paderborner",
+          "Kommissbrot"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welches italienische Brot heißt übersetzt „Pantoffel“?",
+        "optionen": [
+          "Grissini",
+          "Panettone",
+          "Focaccia",
+          "Ciabatta"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000337",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Stadt Frankfurt am Main (Frankfurter Grüne Soße, g. g. A.); Bundeszentrum für Ernährung",
+    "thema": "Küchenkräuter",
+    "fragen": [
+      {
+        "frage": "Welches Kraut gehört nicht zu den sieben Kräutern der Frankfurter Grünen Soße?",
+        "optionen": [
+          "Sauerampfer",
+          "Borretsch",
+          "Basilikum",
+          "Kerbel"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welches Kraut mit leichtem Anisgeschmack gehört in die Sauce béarnaise?",
+        "optionen": [
+          "Salbei",
+          "Rosmarin",
+          "Thymian",
+          "Estragon"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welches Kraut wird auch „Wurstkraut“ genannt?",
+        "optionen": [
+          "Bohnenkraut",
+          "Majoran",
+          "Liebstöckel",
+          "Thymian"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000338",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Spain.info (Turespaña)",
+    "thema": "Spanische Küche",
+    "fragen": [
+      {
+        "frage": "Was ist Gazpacho?",
+        "optionen": [
+          "Eine kalte Gemüsesuppe",
+          "Ein Reisgericht mit Fisch",
+          "Ein Gebäck aus Mandeln",
+          "Eine scharfe Paprikawurst"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Aus welcher Region stammt die Paella ursprünglich?",
+        "optionen": [
+          "Galicien",
+          "Valencia",
+          "Katalonien",
+          "Andalusien"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißt das frittierte Spritzgebäck, das man in heiße Schokolade tunkt?",
+        "optionen": [
+          "Churros",
+          "Croquetas",
+          "Torrijas",
+          "Empanadas"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000339",
+    "spiel": "fachgebiet",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden; Kluge, Etymologisches Wörterbuch",
+    "thema": "Woher kommt das Wort?",
+    "fragen": [
+      {
+        "frage": "Aus welcher Sprache stammt das Wort „Algebra“?",
+        "optionen": [
+          "Persisch",
+          "Latein",
+          "Arabisch",
+          "Griechisch"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Aus welcher Sprache stammt das Wort „Tsunami“?",
+        "optionen": [
+          "Indonesisch",
+          "Chinesisch",
+          "Hawaiisch",
+          "Japanisch"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welches dieser Wörter hat das Englische aus dem Deutschen übernommen?",
+        "optionen": [
+          "Karaoke",
+          "Fiesta",
+          "Rendezvous",
+          "Zeitgeist"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000340",
+    "spiel": "fachgebiet",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden; DIN; TÜV-Verband",
+    "thema": "Abkürzungen",
+    "fragen": [
+      {
+        "frage": "Was bedeutet „i. A.“ vor einer Unterschrift?",
+        "optionen": [
+          "im Anschluss",
+          "in Absprache",
+          "im Auftrag",
+          "in Abwesenheit"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wofür steht die Abkürzung DIN heute?",
+        "optionen": [
+          "Deutsche Ingenieurs-Normen",
+          "Deutsches Institut für Normung",
+          "Deutsche Internationale Norm",
+          "Deutsches Industrie-Netzwerk"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wofür steht die Abkürzung TÜV?",
+        "optionen": [
+          "Technischer Überwachungsverein",
+          "Technische Überprüfungsvereinigung",
+          "Transport- und Verkehrsüberwachung",
+          "Technischer Untersuchungsverband"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000341",
+    "spiel": "fachgebiet",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden, Die Grammatik",
+    "thema": "Deutsche Grammatik",
+    "fragen": [
+      {
+        "frage": "Wie heißt der vierte Fall im Deutschen?",
+        "optionen": [
+          "Dativ",
+          "Nominativ",
+          "Akkusativ",
+          "Genitiv"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche Zeitform ist „ich war gegangen“?",
+        "optionen": [
+          "Perfekt",
+          "Futur II",
+          "Präteritum",
+          "Plusquamperfekt"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wie nennt man Wörter mit gleicher Schreibung, aber verschiedener Bedeutung wie „Bank“?",
+        "optionen": [
+          "Homonyme",
+          "Synonyme",
+          "Antonyme",
+          "Akronyme"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000342",
+    "spiel": "fachgebiet",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden; Bayerisches Wörterbuch; Schwäbisches Handwörterbuch",
+    "thema": "Dialekte",
+    "fragen": [
+      {
+        "frage": "Was ist in Bayern ein „Grantler“?",
+        "optionen": [
+          "Ein Gastwirt",
+          "Ein mürrischer Mensch",
+          "Ein Spaßvogel",
+          "Ein Bergbauer"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Was meint man in Schwaben mit „Gsälz“?",
+        "optionen": [
+          "Schmalz",
+          "Marmelade",
+          "Sauerkraut",
+          "Bratensoße"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Was bestellt man in Berlin, wenn man „eine Schrippe“ möchte?",
+        "optionen": [
+          "Ein Bier",
+          "Eine Brezel",
+          "Eine Bratwurst",
+          "Ein Brötchen"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000343",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Straßenverkehrs-Ordnung (StVO); Kraftfahrt-Bundesamt",
+    "stand": 2026,
+    "thema": "Straßenverkehr",
+    "fragen": [
+      {
+        "frage": "Welche Form hat das Schild „Vorfahrt gewähren“?",
+        "optionen": [
+          "Ein Kreis mit rotem Rand",
+          "Eine gelbe Raute mit weißem Rand",
+          "Ein Dreieck mit der Spitze nach unten",
+          "Ein Achteck mit weißer Schrift"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Ab wie vielen Punkten in Flensburg ist der Führerschein weg?",
+        "optionen": [
+          "8",
+          "10",
+          "18",
+          "6"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welchen Abstand soll man außerorts nach der Faustregel zum Vordermann halten?",
+        "optionen": [
+          "Ganzer Tachowert in Metern",
+          "Doppelter Tachowert in Metern",
+          "Ein Viertel des Tachowerts",
+          "Halber Tachowert in Metern"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000344",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Bundesministerium des Innern; Thüringer Feiertagsgesetz",
+    "thema": "Feiertage und Bräuche",
+    "fragen": [
+      {
+        "frage": "Welches Fest feiert man sieben Wochen nach Ostern?",
+        "optionen": [
+          "Erntedank",
+          "Pfingsten",
+          "Fronleichnam",
+          "Christi Himmelfahrt"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "In welchem Bundesland ist der Weltkindertag ein gesetzlicher Feiertag?",
+        "optionen": [
+          "Thüringen",
+          "Sachsen",
+          "Berlin",
+          "Brandenburg"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie heißt der Donnerstag, an dem im Rheinland die Frauen den Straßenkarneval eröffnen?",
+        "optionen": [
+          "Rosenmontag",
+          "Veilchendienstag",
+          "Weiberfastnacht",
+          "Aschermittwoch"
+        ],
+        "richtig": 2
+      }
+    ],
+    "stand": 2026
+  },
+  {
+    "id": "fg-000345",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Grundgesetz; Bundesverfassungsgericht",
+    "thema": "Staat und Verfassung",
+    "fragen": [
+      {
+        "frage": "Wer wählt den Bundespräsidenten?",
+        "optionen": [
+          "Der Bundesrat",
+          "Der Bundestag",
+          "Die Bundesversammlung",
+          "Das Volk direkt"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "In welcher Stadt hat das Bundesverfassungsgericht seinen Sitz?",
+        "optionen": [
+          "Leipzig",
+          "Karlsruhe",
+          "Bonn",
+          "Berlin"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Für wie viele Jahre wird der Bundespräsident gewählt?",
+        "optionen": [
+          "6",
+          "7",
+          "4",
+          "5"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000346",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "BMW Group; adidas; SAP",
+    "thema": "Deutsche Firmen",
+    "fragen": [
+      {
+        "frage": "Wofür steht die Abkürzung BMW?",
+        "optionen": [
+          "Bayerische Motoren Werke",
+          "Berliner Motorenwerke",
+          "Bayerische Maschinenwerke",
+          "Badische Motorwagen"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "In welcher fränkischen Kleinstadt haben Adidas und Puma ihren Sitz?",
+        "optionen": [
+          "Schwabach",
+          "Erlangen",
+          "Fürth",
+          "Herzogenaurach"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welches Unternehmen gründeten 1972 fünf ehemalige IBM-Mitarbeiter?",
+        "optionen": [
+          "Nixdorf",
+          "SAP",
+          "Siemens",
+          "Software AG"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000347",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Galleria dell'Accademia Florenz",
+    "thema": "Renaissance",
+    "fragen": [
+      {
+        "frage": "In welcher Stadt nahm die Renaissance ihren Anfang?",
+        "optionen": [
+          "Venedig",
+          "Mailand",
+          "Florenz",
+          "Rom"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wer schuf die berühmte Marmorstatue des David in Florenz?",
+        "optionen": [
+          "Michelangelo",
+          "Raffael",
+          "Tizian",
+          "Leonardo da Vinci"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Welche Bankiersfamilie förderte die Künstler in Florenz?",
+        "optionen": [
+          "Borgia",
+          "Sforza",
+          "Medici",
+          "Fugger"
+        ],
+        "richtig": 2
+      }
+    ]
+  },
+  {
+    "id": "fg-000348",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Musée Marmottan Monet; Musée d'Orsay",
+    "thema": "Impressionismus",
+    "fragen": [
+      {
+        "frage": "Wer malte das Bild, das dem Impressionismus seinen Namen gab?",
+        "optionen": [
+          "Édouard Manet",
+          "Camille Pissarro",
+          "Pierre-Auguste Renoir",
+          "Claude Monet"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Was malte Monet in seinem Garten in Giverny immer wieder?",
+        "optionen": [
+          "Zypressen",
+          "Seerosen",
+          "Sonnenblumen",
+          "Äpfel"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welcher Impressionist ist für seine Bilder von Balletttänzerinnen bekannt?",
+        "optionen": [
+          "Edgar Degas",
+          "Berthe Morisot",
+          "Paul Cézanne",
+          "Alfred Sisley"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000349",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Encyclopaedia Britannica; Deutscher Bühnenverein",
+    "thema": "Theater",
+    "fragen": [
+      {
+        "frage": "Wer schrieb „Die Dreigroschenoper“?",
+        "optionen": [
+          "Friedrich Dürrenmatt",
+          "Gerhart Hauptmann",
+          "Carl Zuckmayer",
+          "Bertolt Brecht"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Wer schrieb das Stück „Warten auf Godot“?",
+        "optionen": [
+          "Jean-Paul Sartre",
+          "Harold Pinter",
+          "Samuel Beckett",
+          "Eugène Ionesco"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Wie heißt die Person, die Schauspielern leise den Text vorsagt?",
+        "optionen": [
+          "Souffleur",
+          "Inspizient",
+          "Dramaturg",
+          "Requisiteur"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000350",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Johann Wolfgang von Goethe, Faust. Der Tragödie erster Teil",
+    "thema": "Goethes Faust",
+    "fragen": [
+      {
+        "frage": "Mit wem schließt Faust einen Pakt?",
+        "optionen": [
+          "Luzifer",
+          "Mephisto",
+          "Beelzebub",
+          "Asmodi"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Wie heißt die junge Frau, in die sich Faust verliebt?",
+        "optionen": [
+          "Käthchen",
+          "Luise",
+          "Gretchen",
+          "Minna"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "In welchem Leipziger Keller spielt eine berühmte Szene des Stücks?",
+        "optionen": [
+          "Ratskeller",
+          "Moritzbastei",
+          "Thüringer Hof",
+          "Auerbachs Keller"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000351",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Egmont Ehapa; Fondation Hergé; Peanuts Worldwide",
+    "thema": "Comics",
+    "fragen": [
+      {
+        "frage": "Wie heißt Donald Ducks Heimatstadt in den deutschen Comics?",
+        "optionen": [
+          "Erpelstadt",
+          "Entenhausen",
+          "Quakenstein",
+          "Gänsehausen"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welcher Belgier erfand „Tim und Struppi“?",
+        "optionen": [
+          "Hergé",
+          "Morris",
+          "Franquin",
+          "Peyo"
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Wie heißt Snoopys Herrchen in den „Peanuts“?",
+        "optionen": [
+          "Charlie Brown",
+          "Linus",
+          "Schroeder",
+          "Calvin"
+        ],
+        "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000352",
+    "spiel": "fachgebiet",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutsches Volksliedarchiv; Encyclopaedia Britannica",
+    "thema": "Aberglaube",
+    "fragen": [
+      {
+        "frage": "Welche Zahl gilt in China und Japan als Unglückszahl, weil sie wie „Tod“ klingt?",
+        "optionen": [
+          "7",
+          "13",
+          "4",
+          "8"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Was soll laut Aberglaube sieben Jahre Pech bringen?",
+        "optionen": [
+          "Salz verschütten",
+          "Unter einer Leiter durchgehen",
+          "Einen Regenschirm im Haus öffnen",
+          "Einen Spiegel zerbrechen"
+        ],
+        "richtig": 3
+      },
+      {
+        "frage": "Welcher Tag gilt in Spanien und Griechenland statt Freitag als Unglückstag, wenn er auf den 13. fällt?",
+        "optionen": [
+          "Donnerstag",
+          "Dienstag",
+          "Mittwoch",
+          "Montag"
+        ],
+        "richtig": 1
+      }
+    ]
+  },
+  {
+    "id": "fg-000353",
+    "spiel": "fachgebiet",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Physikalisch-Technische Bundesanstalt; Encyclopaedia Britannica",
+    "thema": "Kalender",
+    "fragen": [
+      {
+        "frage": "Welcher Monat war im altrömischen Kalender der zehnte?",
+        "optionen": [
+          "November",
+          "Dezember",
+          "September",
+          "Oktober"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welcher Papst führte 1582 den heute üblichen Kalender ein?",
+        "optionen": [
+          "Gregor XIII.",
+          "Leo X.",
+          "Pius IX.",
+          "Julius II."
+        ],
+        "richtig": 0
+      },
+      {
+        "frage": "Warum gibt es Schaltjahre?",
+        "optionen": [
+          "Der Mondmonat dauert 29½ Tage",
+          "Die Erdachse schwankt alle vier Jahre",
+          "Die Erde dreht sich immer langsamer",
+          "Ein Erdumlauf dauert etwa 365¼ Tage"
+        ],
+        "richtig": 3
+      }
+    ]
+  },
+  {
+    "id": "fg-000354",
+    "spiel": "fachgebiet",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Rubik's Brand; Mattel; Geobra Brandstätter",
+    "thema": "Spielzeugklassiker",
+    "fragen": [
+      {
+        "frage": "Aus welchem Land stammt der Erfinder des Zauberwürfels?",
+        "optionen": [
+          "Österreich",
+          "Polen",
+          "Ungarn",
+          "Tschechien"
+        ],
+        "richtig": 2
+      },
+      {
+        "frage": "Welche Firma stellt die Barbie-Puppe her?",
+        "optionen": [
+          "Simba",
+          "Mattel",
+          "Ravensburger",
+          "Hasbro"
+        ],
+        "richtig": 1
+      },
+      {
+        "frage": "Welche Spielfiguren stammen aus Zirndorf bei Nürnberg?",
+        "optionen": [
+          "Playmobil",
+          "Steiff",
+          "Schleich",
+          "Carrera"
+        ],
+        "richtig": 0
+      }
+    ]
+  }
+]
