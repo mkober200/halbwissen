@@ -1,9 +1,21 @@
 # Rechtsprüfung HALBWISSEN
 
-Stand: 22.12.2026, Code-Stand `main` 2963ef7. Geprüft von Claude (kein Anwalt). Wiederholen mit dem Helfer `rechtspruefung` (`.claude/agents/rechtspruefung.md`).
+Stand: 22.12.2026 (Nachprüfung durch den Helfer `pruefer`, Code-Stand `main` 13d80f1; erste Prüfung bei 2963ef7). Geprüft von Claude (kein Anwalt). Wiederholen mit dem Helfer `pruefer` (`.claude/agents/pruefer.md`), nur Recht mit `rechtspruefung`.
 
 **Einstufung:** `belegt` = mit Quelle nachgeschlagen · `Einschätzung` = begründete Meinung, nicht belegt · `Anwalt` = sollte ein Anwalt (IT-/Medienrecht) oder Steuerberater ansehen.
 **Dringlichkeit:** `vor Release` · `bald` · `später`.
+
+## Nachprüfung 22.12.2026 (Helfer `pruefer`)
+
+Seit 2963ef7 geändert: neue Klänge (selbst errechnet), Erklärvideos mit neuen Tonaufnahmen (ElevenLabs, gleiche Stimme), Spielregeln aus Lars' Testrunden. Keine neuen Pakete, Dienste, Berechtigungen oder Firebase-Pfade.
+
+- **EU AI Act:** Die App enthält keine KI. Beim Bau wurde KI benutzt (Liste in `ki-nutzung.md`). Art. 50 gilt seit 02.08.2026 unverändert, der Digital Omnibus hat ihn nicht verschoben. Pflicht-Hinweise: keine (Einschätzung). Freiwilliger Hinweis jetzt unter Lizenzen („Einsatz von KI“, „Stimme der Erklärungen“) und im Datenschutz („keine KI in der App“).
+- **Datenschutz:** Der Text nannte die Tabelle `gespielt` (wie oft jemand ein Spiel kennt, für das kurze Banner) nicht; ergänzt. Sonst stimmt er mit dem Code. Neu: Expo empfiehlt in den Store-Angaben für die Installationskennung die Zwecke „App-Funktion“ **und „Analysen“**; der Satz „keine Analyse-Dienste“ bleibt richtig (kein Analyse-Paket), sollte aber mit dem Anwalt abgestimmt werden, falls Expo die Daten für Statistiken nutzt. Einschätzung · bald.
+- **Store-Text** „In der Lobby werden sie nur für die Dauer des Raums gespeichert“ stimmt erst nach dem Aufräum-Auftrag (Fund 3.2). belegt (Code) · vor Release.
+- **Web-App** `halbwissen.expo.app` antwortet weiter (HTTP 200), ohne Impressum und Datenschutz (Fund 3.7). belegt · vor Release (abschalten oder mit Rechtsseiten neu hochladen).
+- **Urheberrecht an KI-Inhalten:** Rein KI-erzeugte Fragen, Texte und Grafiken sind in Deutschland meist nicht geschützt. Der Satz in den Nutzungsbedingungen „… sind geschützt“ ist deshalb zu weit. Vorschlag: „Die App ist geschützt, soweit Rechte bestehen“ oder Absatz vom Anwalt fassen lassen. Anwalt · bald.
+- **Zweiter Kontaktweg** (EuGH C-298/07, § 5 DDG) fehlt weiter (`[[ZWEITER_KONTAKTWEG]]`). Möglichkeiten siehe Bericht des Prüfers; ein Formular baut Claude nur nach Lars' Ja. vor Release.
+- **Lizenzen:** `data/LICENSES.md` nennt jetzt auch Klänge, Musik, Fanfare (CC0) und die Stimme. Lizenzliste der Software aktuell, kein Copyleft in der App (`node-forge` nur im Werkzeug, wahlweise BSD). ElevenLabs bezahlter Tarif: kommerziell erlaubt, keine Namensnennung; Anthropic überträgt Rechte an Ausgaben. belegt.
 
 ## Ergebnis in Kürze
 

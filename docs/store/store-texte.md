@@ -4,7 +4,12 @@ Stand: 22.12.2026. Entwurf für App Store (Apple) und Google Play. Noch nicht fr
 Grenzen in Klammern: Zeichen laut Apple bzw. Google. Die Texte für Apple stehen zusätzlich in
 `store.config.json` (EAS Metadata), damit sie später mit `eas metadata:push` hochgeladen werden können.
 
+Wie die Texte in die Konsolen kommen (Feld für Feld): `docs/store/store-eintraege.md`.
+
 Offen, bevor die Texte hochgeladen werden:
+
+- Der Satz „In der Lobby werden sie nur für die Dauer des Raums gespeichert.“ stimmt erst, wenn verwaiste Räume
+  automatisch gelöscht werden (`docs/recht/pruefung.md`, Datenschutz Fund 2). Bis dahin nicht hochladen.
 
 - Links zu Datenschutz und Support (Seiten plant der Rechts-Thread unter `https://halbwissen.expo.app/datenschutz`
   und `/impressum`).
@@ -56,6 +61,15 @@ OHNE KONTO, OHNE TRACKING
 Ihr braucht kein Konto und keine E-Mail-Adresse. Namen und Figuren bleiben auf dem Handy. In der Lobby werden sie nur für die Dauer des Raums gespeichert.
 
 Viel Spaß beim Spieleabend!
+
+## Hinweis auf KI (freiwillig, Vorschlag des Prüfers)
+
+Nach EU AI Act und Store-Regeln keine Pflicht (siehe `docs/recht/ki-nutzung.md`). Wer offen sein will, hängt
+an die Beschreibung (beide Stores) vor „Viel Spaß beim Spieleabend!“ an:
+
+> Fragen und Texte sind mit Hilfe von KI entstanden und geprüft; die Stimme der Erklärvideos ist künstlich erzeugt.
+
+Entscheidung Lars. Noch nicht in `store.config.json`.
 
 ## Stichwörter (nur Apple, 100, durch Kommas getrennt, ohne Leerzeichen)
 
