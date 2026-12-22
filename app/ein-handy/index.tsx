@@ -19,7 +19,7 @@ import {
 } from '@/partie/auswahl';
 import { richtePartieDiensteEin } from '@/partie/dienste';
 import { ICH, letzteRunde, type Mitspieler } from '@/partie/mitspieler';
-import { aktiveSpiele, moeglicheSpiele, passendeLaenge } from '@/partie/hausregeln';
+import { aktiveSpiele, eigeneRunden, moeglicheSpiele, passendeLaenge } from '@/partie/hausregeln';
 import { starteEinHandyPartie } from '@/partie/store';
 import { HausregelnZeile } from '@/partie/ui/HausregelnZeile';
 import { SpieleHinweis } from '@/partie/ui/SpieleHinweis';
@@ -90,7 +90,11 @@ export default function EinHandy() {
   const startchips = useEinstellung('startchips');
   const wortfilter = useEinstellung('wortfilter');
   // Hausregeln (SPEC 15.2): nur Spiele, die nicht abgewählt sind.
-  const aktiv = aktiveSpiele(SPIEL_IDS, abgewaehlt);
+  const vollversion = useEinstellung('vollversion');
+  const rundenzahl = useEinstellung('rundenzahl');
+  // Eigene Rundenzahl aus den Hausregeln (nur Vollversion) ersetzt die Länge.
+  const runden = eigeneRunden({ vollversion, rundenzahl });
+  const aktiv = aktiveSpiele(SPIEL_IDS, abgewaehlt, vollversion);
   const spielerzahl = Math.max(SPIELER_MIN, spieler.length);
   const moeglich = moeglicheSpiele(aktiv, spielerzahl);
   const alleAn = aktiv.length === SPIEL_IDS.length;
@@ -109,6 +113,7 @@ export default function EinHandy() {
     const ergebnis = await starteEinHandyPartie({
       spieler,
       laenge,
+      ...(runden === null ? {} : { runden }),
       stufe,
       joker: jokerAn,
       // Nur mitgeben, wenn etwas abgewählt ist: Dann bleibt eine Revanche nach einem Update offen
@@ -255,25 +260,36 @@ export default function EinHandy() {
         <Schrift art="ueberschrift" accessibilityRole="header">
           {t('einHandy.laenge')}
         </Schrift>
-        <Auswahl<Laenge>
-          beschriftung={t('einHandy.laenge')}
-          wert={laenge}
-          onWahl={setLaenge}
-          optionen={LAENGEN.map((l) => ({
-            wert: l,
-            titel: t(`einHandy.${l}`),
-            // Graue Prognose der Dauer für diese Spielerzahl (DECISIONS.md „Ein Handy: kürzere
-            // Spiele“), mindestens für 3 Spieler gerechnet.
-            zusatz: t('einHandy.dauer', {
-              minuten: prognoseMinuten(l, 'einHandy', spielerzahl, aktiv),
-            }),
-          }))}
-          testID="ein-handy-laenge"
-        />
+        {runden === null ? (
+          <Auswahl<Laenge>
+            beschriftung={t('einHandy.laenge')}
+            wert={laenge}
+            onWahl={setLaenge}
+            optionen={LAENGEN.map((l) => ({
+              wert: l,
+              titel: t(`einHandy.${l}`),
+              // Graue Prognose der Dauer für diese Spielerzahl (DECISIONS.md „Ein Handy: kürzere
+              // Spiele“), mindestens für 3 Spieler gerechnet.
+              zusatz: t('einHandy.dauer', {
+                minuten: prognoseMinuten(l, 'einHandy', spielerzahl, aktiv),
+              }),
+            }))}
+            testID="ein-handy-laenge"
+          />
+        ) : (
+          <Schrift testID="ein-handy-eigene-runden">
+            {t('einHandy.eigeneRunden', {
+              anzahl: runden,
+              dauer: t('einHandy.dauer', {
+                minuten: prognoseMinuten(runden, 'einHandy', spielerzahl, aktiv),
+              }),
+            })}
+          </Schrift>
+        )}
         <SpieleHinweis
           aktiv={aktiv}
           spielerzahl={spielerzahl}
-          laenge={laenge}
+          laenge={runden ?? laenge}
           bereich="einHandy"
           testID="ein-handy-kuerzer"
         />

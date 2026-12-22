@@ -44,6 +44,7 @@ describe('Schema der Einstellungen (SPEC 15.1)', () => {
       tempo: 'normal',
       vollversion: false,
       eigeneFragen: [],
+      rundenzahl: null,
       startchips: 1000,
       wortfilter: false,
     });

@@ -5,12 +5,20 @@ import { StyleSheet, View } from 'react-native';
 
 import { setzeEinstellung, useEinstellung } from '@/einstellungen/store';
 import { SAEULEN } from '@/engine/saeulen';
-import { type Startchips, SPIELER_MIN, STARTCHIPS_WAHL } from '@/engine/scoring';
+import { RUNDEN_FREI, type Startchips, SPIELER_MIN, STARTCHIPS_WAHL } from '@/engine/scoring';
 import { TEMPI, type TempoName } from '@/engine/timer';
 import type { SpielId } from '@/engine/typen';
 import { MINISPIELE, SPIEL_IDS } from '@/games';
 import { LOBBY_SPIELE } from '@/lobby/spiele';
-import { aktiveSpiele, schalteSpiel, schalteSpiele } from '@/partie/hausregeln';
+import {
+  ABWAHL_KOSTENLOS,
+  type AbwahlGrenze,
+  aktiveSpiele,
+  schalteSpiel,
+  schalteSpiele,
+} from '@/partie/hausregeln';
+import { Taste } from '@/ui/Taste';
+import { useTheme } from '@/ui/theme';
 import { Auswahl } from '@/ui/Auswahl';
 import { Bildschirm } from '@/ui/Bildschirm';
 import { Karte } from '@/ui/Karte';
@@ -18,7 +26,14 @@ import { Knopf } from '@/ui/Knopf';
 import { Schalter } from '@/ui/Schalter';
 import { Schrift } from '@/ui/Schrift';
 import { SYMBOL_GEWICHT, saeulenSymbol } from '@/ui/symbole';
-import { abstand, saeulenFlaeche, textAufFlaeche } from '@/ui/tokens';
+import {
+  abstand,
+  kante,
+  radius,
+  saeulenFlaeche,
+  textAufFlaeche,
+  TIPPFLAECHE_MIN,
+} from '@/ui/tokens';
 
 /**
  * Hausregeln (SPEC 15.2, DECISIONS.md „Hausregeln: Joker an/aus und Spiele abwählen“): Joker an
@@ -34,12 +49,18 @@ export default function Hausregeln() {
   const wortfilter = useEinstellung('wortfilter');
   const tempo = useEinstellung('tempo');
   const startchips = useEinstellung('startchips');
-  const [letztesSpiel, setLetztesSpiel] = useState(false);
-  const aktiv = aktiveSpiele(alle, abgewaehlt);
+  const vollversion = useEinstellung('vollversion');
+  const rundenzahl = useEinstellung('rundenzahl');
+  const [grenze, setGrenze] = useState<AbwahlGrenze | null>(null);
+  const aktiv = aktiveSpiele(alle, abgewaehlt, vollversion);
 
-  const speichere = (neu: string[] | null) => {
-    setLetztesSpiel(neu === null);
-    if (neu) void setzeEinstellung('abgewaehlteSpiele', neu);
+  const speichere = (neu: string[] | AbwahlGrenze) => {
+    if (typeof neu === 'string') {
+      setGrenze(neu);
+      return;
+    }
+    setGrenze(null);
+    void setzeEinstellung('abgewaehlteSpiele', neu);
   };
 
   return (
@@ -103,15 +124,54 @@ export default function Hausregeln() {
         />
       </Karte>
 
+      <Karte style={styles.gruppe}>
+        <Schalter
+          titel={t('hausregeln.eigeneRunden')}
+          beschreibung={t(
+            vollversion ? 'hausregeln.eigeneRundenBeschreibung' : 'hausregeln.nurVollversion',
+          )}
+          wert={vollversion && rundenzahl !== null}
+          onAendern={(an) => {
+            if (!vollversion) {
+              router.push('/vollversion');
+              return;
+            }
+            void setzeEinstellung('rundenzahl', an ? RUNDEN_FREI.standard : null);
+          }}
+          testID="hausregeln-eigene-runden"
+        />
+        {vollversion && rundenzahl !== null ? (
+          <RundenRegler
+            wert={rundenzahl}
+            onAendern={(neu) => void setzeEinstellung('rundenzahl', neu)}
+          />
+        ) : null}
+      </Karte>
+
       <View style={styles.kopfzeile}>
         <Schrift art="ueberschrift" accessibilityRole="header" style={styles.flex}>
           {t('hausregeln.spiele', { anzahl: aktiv.length, von: alle.length })}
         </Schrift>
       </View>
-      {letztesSpiel ? (
-        <Schrift art="textFett" testID="hausregeln-letztes">
-          {t('hausregeln.letztesSpiel')}
+      {vollversion ? null : (
+        <Schrift art="klein" gedaempft testID="hausregeln-abwahl-hinweis">
+          {t('hausregeln.abwahlKostenlos', { anzahl: ABWAHL_KOSTENLOS })}
         </Schrift>
+      )}
+      {grenze ? (
+        <Schrift art="textFett" testID="hausregeln-letztes">
+          {grenze === 'kostenlos'
+            ? t('hausregeln.abwahlGrenze', { anzahl: ABWAHL_KOSTENLOS })
+            : t(vollversion ? 'hausregeln.letztesSpielVollversion' : 'hausregeln.letztesSpiel')}
+        </Schrift>
+      ) : null}
+      {grenze === 'kostenlos' ? (
+        <Knopf
+          art="zweit"
+          titel={t('vollversion.titel')}
+          onPress={() => router.push('/vollversion')}
+          testID="hausregeln-zur-vollversion"
+        />
       ) : null}
 
       {SAEULEN.map((saeule) => {
@@ -139,7 +199,9 @@ export default function Hausregeln() {
               <Knopf
                 art="text"
                 titel={t(alleAn ? 'hausregeln.alleAus' : 'hausregeln.alleAn')}
-                onPress={() => speichere(schalteSpiele(alle, abgewaehlt, ids, !alleAn))}
+                onPress={() =>
+                  speichere(schalteSpiele(alle, abgewaehlt, ids, !alleAn, vollversion))
+                }
                 testID={`hausregeln-saeule-${saeule}`}
               />
             </View>
@@ -156,7 +218,7 @@ export default function Hausregeln() {
                       : prinzip
                   }
                   wert={aktiv.includes(id)}
-                  onAendern={(an) => speichere(schalteSpiel(alle, abgewaehlt, id, an))}
+                  onAendern={(an) => speichere(schalteSpiel(alle, abgewaehlt, id, an, vollversion))}
                   testID={`hausregeln-spiel-${id}`}
                 />
               );
@@ -165,6 +227,56 @@ export default function Hausregeln() {
         );
       })}
     </Bildschirm>
+  );
+}
+
+/** Eigene Rundenzahl mit „−“ und „+“ (Runden mit Finale). */
+function RundenRegler({ wert, onAendern }: { wert: number; onAendern: (neu: number) => void }) {
+  const { t } = useTranslation();
+  const { farben } = useTheme();
+  const knopf = (zeichen: string, neu: number, aus: boolean, testID: string, label: string) => (
+    <Taste
+      onPress={() => onAendern(neu)}
+      disabled={aus}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled: aus }}
+      testID={testID}
+      style={[
+        styles.regelKnopf,
+        { borderColor: farben.linien, backgroundColor: farben.flaeche, opacity: aus ? 0.4 : 1 },
+      ]}
+    >
+      <Schrift art="titel" mittig>
+        {zeichen}
+      </Schrift>
+    </Taste>
+  );
+  return (
+    <View style={styles.regler}>
+      {knopf(
+        '−',
+        wert - 1,
+        wert <= RUNDEN_FREI.min,
+        'hausregeln-runden-minus',
+        t('hausregeln.wenigerRunden'),
+      )}
+      <View style={styles.flex}>
+        <Schrift art="zahl" mittig accessibilityLiveRegion="polite" testID="hausregeln-runden">
+          {wert}
+        </Schrift>
+        <Schrift art="klein" gedaempft mittig>
+          {t('hausregeln.rundenMitFinale', { anzahl: wert - 1 })}
+        </Schrift>
+      </View>
+      {knopf(
+        '+',
+        wert + 1,
+        wert >= RUNDEN_FREI.max,
+        'hausregeln-runden-plus',
+        t('hausregeln.mehrRunden'),
+      )}
+    </View>
   );
 }
 
@@ -179,6 +291,16 @@ const styles = StyleSheet.create({
   gruppe: { padding: abstand.m, gap: abstand.s },
   kopfzeile: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
   flex: { flex: 1 },
+  regler: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
+  regelKnopf: {
+    width: TIPPFLAECHE_MIN + abstand.s,
+    height: TIPPFLAECHE_MIN + abstand.s,
+    borderWidth: 2.5,
+    borderBottomWidth: kante.kachel + 1,
+    borderRadius: radius.karte,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   /** Farbfeld der Säule wie in der Anleitung. */
   feld: {
     width: 40,

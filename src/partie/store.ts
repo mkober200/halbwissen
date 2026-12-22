@@ -297,6 +297,7 @@ export async function starteEinHandyPartie(
   const ergebnis = neuePartie({
     modus: 'einHandy',
     laenge: einrichtung.laenge,
+    runden: einrichtung.runden,
     spieler: einrichtung.spieler,
     seed: dienste.seed(),
     verlauf,

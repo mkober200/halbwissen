@@ -2823,3 +2823,14 @@ Format pro Eintrag:
   - Bei eigenen Behauptungen steht in der Auflösung „Eine eigene Behauptung aus eurer Runde.“ Wer die Behauptung geschrieben hat, kennt die Antwort; das nimmt die Runde in Kauf.
   - Eigene Fragen prüft kein Faktencheck und kein Wortfilter; die Runde ist selbst verantwortlich.
 - **Begründung:** Lars hat das Insider-Paket ausgewählt (22.12.) und auf der Karte „Auch für Glaubst du mir?“ gewählt.
+
+## 2026-12-22 · Partielänge: 6, 8 oder 10 Runden, frei mit Vollversion
+
+- **Betrifft:** Länge der Partie (SPEC 4.1, 4.2), Hausregeln (SPEC 15.2), Vollversion. Ersetzt die Regel, Kurz/Normal/Lang (6/10/15) nie zu ändern.
+- **Entscheidung:**
+  - Kurz 6, Normal 8, Lang 10 Runden, das Finale jeweils eingeschlossen (5, 7 oder 9 Spiele und das Finale).
+  - Mit der Vollversion gibt es in den Hausregeln „Eigene Rundenzahl“: 2 bis 25 Runden mit Finale, Start bei 12. Ist sie an, ersetzt sie die Wahl Kurz/Normal/Lang. Gibt es weniger ausgewählte Spiele als Runden, wird die Partie wie bisher kürzer; kein Spiel kommt doppelt.
+  - Ohne Vollversion kann man bis zu 5 Spiele abwählen (und es bleiben mindestens 4 Spiele an, die schon zu dritt gehen). Mit Vollversion beliebig viele, bis nur noch ein Spiel übrig ist, das zu dritt geht. Endet die Vollversion (z. B. Probe-Kauf zurückgenommen), zählen wieder nur die ersten 5 Abwahlen.
+  - Lobby: Es gelten die Hausregeln und die Vollversion des Hosts. Die eigene Rundenzahl liegt nur auf seinem Handy (nicht in Firebase); die Mitspieler sehen im Warteraum weiter die Länge, die im Raum steht.
+  - Joker: unverändert. Veto bekommt mit kürzeren Partien eher mehr Reserve.
+- **Begründung:** Wunsch von Lars (22.12.): „kurze Runde soll 6 Runden sein, mittel 8 und lang 10, wenn man frei wählen [will], wie viele Runden: Vollversion, und wenn man einzelne Spiele spielen will auch Vollversion; man darf kostenlos trotzdem bis zu 5 ausschließen“.

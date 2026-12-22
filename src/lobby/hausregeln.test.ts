@@ -30,7 +30,7 @@ describe('Lobby: Hausregeln vom Handy des Hosts (SPEC 15.2)', () => {
     const an = ['schaetzWette', 'chipturm', 'innereUhr', 'fachgebiet'];
     const aus = LOBBY_SPIELE.filter((id) => !an.includes(id));
     useEinstellungsStore.setState({
-      werte: { ...STANDARD_EINSTELLUNGEN, joker: false, abgewaehlteSpiele: aus },
+      werte: { ...STANDARD_EINSTELLUNGEN, joker: false, vollversion: true, abgewaehlteSpiele: aus },
     });
     const e = await legePartieAn({
       spieler,

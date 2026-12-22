@@ -5,6 +5,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { FluechtigerGesehenSpeicher } from '@/content/gesehen';
 import { useEinstellungsStore } from '@/einstellungen/store';
 import { SPIEL_IDS } from '@/games';
+import { passendeLaenge } from '@/partie/hausregeln';
 import { useSpielerAuswahl } from '@/partie/auswahl';
 import { FluechtigerMitspielerSpeicher, ICH } from '@/partie/mitspieler';
 import { setzeDienste, usePartieStore, verlassePartie } from '@/partie/store';
@@ -108,6 +109,8 @@ describe('Ein Handy: Spieler wählen', () => {
         joker: false,
         startchips: 1500,
         tempo: 'gemuetlich',
+        // Mehr als 5 abwählen geht nur mit Vollversion (Lars 22.12.2026).
+        vollversion: true,
         abgewaehlteSpiele: SPIEL_IDS.filter((id) => !nur.includes(id)),
       },
     }));
@@ -138,7 +141,7 @@ describe('Ein Handy: Spieler wählen', () => {
     expect(z.laenge).toBe('kurz');
   });
 
-  it('wählt bei 12 ausgewählten Spielen Lang, damit alle drankommen, und nennt Spiele, die zu dritt nicht gehen', async () => {
+  it('wählt bei 7 ausgewählten Spielen Normal, damit alle drankommen, und nennt Spiele, die zu dritt nicht gehen', async () => {
     await mitspieler.merke(
       [
         { id: 'm1', name: 'Ben', avatar: null },
@@ -146,9 +149,21 @@ describe('Ein Handy: Spieler wählen', () => {
       ],
       10,
     );
-    const nur = [...SPIEL_IDS.filter((id) => id !== 'werVonUns').slice(0, 11), 'werVonUns'];
+    const nur = [
+      'schaetzWette',
+      'fachgebiet',
+      'innereUhr',
+      'chipturm',
+      'glaubstDuMir',
+      'zeitstrahl',
+      'werVonUns',
+    ];
     useEinstellungsStore.setState((z) => ({
-      werte: { ...z.werte, abgewaehlteSpiele: SPIEL_IDS.filter((id) => !nur.includes(id)) },
+      werte: {
+        ...z.werte,
+        vollversion: true,
+        abgewaehlteSpiele: SPIEL_IDS.filter((id) => !nur.includes(id)),
+      },
     }));
     await render(<EinHandy />);
     await geladen();
@@ -164,11 +179,12 @@ describe('Ein Handy: Spieler wählen', () => {
     await fireEvent.press(screen.getByTestId('ein-handy-starten'));
     await geladen();
     const z = usePartieStore.getState().zustand!;
-    expect(z.laenge).toBe(moeglich >= 10 ? 'lang' : 'normal');
-    expect(z.plan.filter((p) => p.id !== 'finale')).toHaveLength(moeglich);
+    expect(z.laenge).toBe(passendeLaenge(moeglich));
+    // Lang hat 10 Runden: höchstens 9 Spiele und das Finale.
+    expect(z.plan.filter((p) => p.id !== 'finale')).toHaveLength(Math.min(moeglich, 9));
   });
 
-  it('hält immer 4 Spiele plus Finale spielbar, auch wenn (aus einer älteren Version) fast alles abgewählt ist', async () => {
+  it('hält mit Vollversion immer ein Spiel plus Finale spielbar, auch wenn fast alles abgewählt ist', async () => {
     await mitspieler.merke(
       [
         { id: 'm1', name: 'Ben', avatar: null },
@@ -179,14 +195,15 @@ describe('Ein Handy: Spieler wählen', () => {
     useEinstellungsStore.setState((z) => ({
       werte: {
         ...z.werte,
+        vollversion: true,
         abgewaehlteSpiele: SPIEL_IDS.filter((id) => id !== 'werVonUns' && id !== 'handAufsHerz'),
       },
     }));
     await render(<EinHandy />);
     await geladen();
-    // Nur zwei Spiele ab 4 Spielern wären an: Vier Spiele, die zu dritt gehen, kommen dazu.
+    // Nur zwei Spiele ab 4 Spielern wären an: Ein Spiel, das zu dritt geht, kommt dazu.
     expect(screen.getByTestId('ein-handy-kuerzer')).toHaveTextContent(
-      /spielt ihr 4 Spiele und das Finale/,
+      /spielt ihr 1 Spiel und das Finale/,
     );
     expect(screen.getByTestId('ein-handy-starten')).not.toBeDisabled();
   });

@@ -709,10 +709,10 @@
     },
     "ablauf": {
       "titel": "Ablauf einer Partie",
-      "p1": "Wählt die Schwierigkeit: Leicht, Mittel oder Schwer. Sie gilt für alle Wissensspiele, bei Merk dir das (mehr Symbole) und Buchstabensalat (längere Wörter). Der Schalter 18+ bringt spicy Fragen bei „Wer von uns …?“ und „Ganz ehrlich“, dazu ein paar Fragen rund um Party und Alkohol; das muss jede Partie neu bestätigen. Dann wählt die Länge: Kurz (6 Runden), Normal (10 Runden) oder Lang (15 Runden). Darunter steht, wie lange es mit eurer Spielerzahl ungefähr dauert.",
+      "p1": "Wählt die Schwierigkeit: Leicht, Mittel oder Schwer. Sie gilt für alle Wissensspiele, bei Merk dir das (mehr Symbole) und Buchstabensalat (längere Wörter). Der Schalter 18+ bringt spicy Fragen bei „Wer von uns …?“ und „Ganz ehrlich“, dazu ein paar Fragen rund um Party und Alkohol; das muss jede Partie neu bestätigen. Dann wählt die Länge: Kurz (6 Runden), Normal (8 Runden) oder Lang (10 Runden). Das Finale zählt jeweils mit. Darunter steht, wie lange es mit eurer Spielerzahl ungefähr dauert. Mit der Vollversion könnt ihr in den Hausregeln auch eine eigene Rundenzahl einstellen.",
       "p2": "Jede Runde ist ein Minispiel. Eine Walze lost es aus (Tippen überspringt), danach erklärt eine Spielkarte, wie es geht. Kennen alle das Spiel schon, kommt nur ein kurzes Banner. Das „?“ zeigt die Anleitung jederzeit.",
       "p3": "Nach jeder Runde seht ihr, wer Chips gewonnen oder verloren hat, und den Zwischenstand.",
-      "p4": "Hausregeln: Beim Einrichten auf „Hausregeln ändern“ tippen. Dort könnt ihr die Joker ausschalten, Spiele oder ganze Säulen abwählen, das Tempo ändern (0,75×, normal oder 1,5× Zeit; wo die Zeit selbst die Aufgabe ist, bleibt sie gleich), die Startchips wählen (500, 1.000, 1.500 oder 2.000) und einen Wortfilter für Schimpfwörter einschalten. Abgewählte Spiele kommen nie, auch nicht per Veto. Mindestens 4 Spiele, die schon zu dritt gehen, bleiben immer an. Bleiben weniger Spiele als Runden, wird die Partie kürzer. Das Handy merkt sich die Hausregeln. In der Lobby stellt sie der Host ein.",
+      "p4": "Hausregeln: Beim Einrichten auf „Hausregeln ändern“ tippen. Dort könnt ihr die Joker ausschalten, Spiele oder ganze Säulen abwählen, das Tempo ändern (0,75×, normal oder 1,5× Zeit; wo die Zeit selbst die Aufgabe ist, bleibt sie gleich), die Startchips wählen (500, 1.000, 1.500 oder 2.000) und einen Wortfilter für Schimpfwörter einschalten. Abgewählte Spiele kommen nie, auch nicht per Veto. Ohne Vollversion könnt ihr bis zu 5 Spiele abwählen, mit Vollversion so viele ihr wollt, auch bis auf ein einziges Spiel. Bleiben weniger Spiele als Runden, wird die Partie kürzer. Das Handy merkt sich die Hausregeln. In der Lobby stellt sie der Host ein.",
       "p5": "Timer: In den letzten 5 Sekunden vibriert das Handy jede Sekunde (abschaltbar in den Einstellungen). Läuft die Zeit beim Wetten ab, setzt du nichts, darfst aber noch antworten."
     },
     "chips": {
@@ -826,6 +826,7 @@
     "kurz": "Kurz",
     "normal": "Normal",
     "lang": "Lang",
+    "eigeneRunden": "{{anzahl}} Runden mit Finale, eigene Rundenzahl aus den Hausregeln ({{dauer}}).",
     "kuerzer": "Mit euren Hausregeln spielt ihr {{anzahl}} Spiele und das Finale.",
     "kuerzerEins": "Mit euren Hausregeln spielt ihr 1 Spiel und das Finale.",
     "zuWenige": "{{namen}} erst ab {{anzahl}} Spielern.",
@@ -1787,7 +1788,17 @@
     "tempoBeschreibung": "Gilt für die Zeit zum Wetten, Antworten und Abstimmen. Wo die Zeit selbst die Aufgabe ist (z. B. Buchstabensalat, Reaktion, Fragen bei Fachgebiet), bleibt sie gleich.",
     "tempoKurz": "Tempo {{tempo}}",
     "startchips": "Startchips",
-    "chipsKurz": "{{chips}} Chips"
+    "chipsKurz": "{{chips}} Chips",
+    "eigeneRunden": "Eigene Rundenzahl",
+    "eigeneRundenBeschreibung": "An: Ihr legt selbst fest, wie viele Runden es gibt, statt Kurz, Normal oder Lang zu wählen.",
+    "nurVollversion": "Nur mit der Vollversion.",
+    "rundenMitFinale": "Runden: {{anzahl}} Spiele und das Finale",
+    "wenigerRunden": "Eine Runde weniger",
+    "mehrRunden": "Eine Runde mehr",
+    "rundenKurz": "{{anzahl}} Runden",
+    "abwahlKostenlos": "Ohne Vollversion könnt ihr bis zu {{anzahl}} Spiele abwählen. Mit Vollversion so viele ihr wollt, auch bis auf ein einziges Spiel.",
+    "abwahlGrenze": "Ohne Vollversion gehen höchstens {{anzahl}} Spiele aus. Mit der Vollversion könnt ihr beliebig viele abwählen.",
+    "letztesSpielVollversion": "Mindestens ein Spiel, das schon zu dritt geht, bleibt an."
   },
   "erklaerung": {
     "ansehen": "Erklärung ansehen",

@@ -9,6 +9,7 @@ import {
   type PartieZustand,
   reducePartie,
   veraenderung,
+  rundenzahl,
 } from './partie';
 import { NACHRUECKEN_MINDESTENS, RETTUNGSRING, RUNDEN, STARTCHIPS } from './scoring';
 import { pruefeRegeln, testInhalte } from './simulation';
@@ -100,6 +101,35 @@ describe('Partie anlegen (SPEC 4.1–4.3)', () => {
     // Gibt es weniger Minispiele als Runden, wird die Partie kürzer (SPEC 4.3 Punkt 6).
     expect(z.plan).toHaveLength(Math.min(Object.keys(MINISPIELE).length, RUNDEN.normal - 1) + 1);
     expect(z.phase).toBe('spielkarte');
+  });
+
+  it('hat Kurz 6, Normal 8, Lang 10 Runden mit Finale (Lars 22.12.2026)', () => {
+    expect(RUNDEN).toEqual({ kurz: 6, normal: 8, lang: 10 });
+  });
+
+  it('nimmt die eigene Rundenzahl der Vollversion statt der Länge, begrenzt auf 2 bis 25', () => {
+    const anlegen = (runden: number) =>
+      ok(
+        neuePartie({
+          modus: 'einHandy',
+          laenge: 'kurz',
+          runden,
+          spieler: neu(4),
+          seed: 1,
+          inhalte: testInhalte(),
+        }),
+      );
+    const zwoelf = anlegen(12);
+    expect(zwoelf.geplanteRunden).toBe(12);
+    expect(zwoelf.plan).toHaveLength(12);
+    expect(
+      anlegen(2)
+        .plan.map((p) => p.id)
+        .at(-1),
+    ).toBe('finale');
+    expect(anlegen(2).plan).toHaveLength(2);
+    expect(anlegen(99).geplanteRunden).toBe(25);
+    expect(rundenzahl({ laenge: 'lang' })).toBe(10);
   });
 
   it('ergibt mit gleichem Seed dieselbe Partie', () => {

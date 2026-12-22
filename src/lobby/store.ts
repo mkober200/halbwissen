@@ -16,7 +16,7 @@ import { HostSitzung } from '../net/HostSitzung';
 import { LobbyVerbindung } from '../net/LobbyVerbindung';
 import type { LobbySicht, PartieAnleger, SitzungsEnde } from '../net/sitzung';
 import { echteUhr } from '../net/uhr';
-import { aktiveSpiele } from '../partie/hausregeln';
+import { aktiveSpiele, eigeneRunden } from '../partie/hausregeln';
 import { holeDienste, usePartieStore } from '../partie/store';
 import type { Profil, RaumEinstellungen } from './raum';
 import { LOBBY_SPIELE } from './spiele';
@@ -80,6 +80,8 @@ export const legePartieAn: PartieAnleger = async ({ spieler, einstellungen }) =>
   return neuePartie({
     modus: 'lobby',
     laenge: einstellungen.laenge,
+    // Eigene Rundenzahl vom Handy des Hosts (Hausregel der Vollversion).
+    runden: eigeneRunden(hausregeln) ?? undefined,
     spieler,
     seed: d.seed(),
     verlauf: usePartieStore.getState().verlauf,
@@ -91,7 +93,7 @@ export const legePartieAn: PartieAnleger = async ({ spieler, einstellungen }) =>
     // Hausregeln vom Handy des Hosts (SPEC 15.2): nur Spiele, die es in der Lobby gibt und die
     // nicht abgewählt sind.
     joker: hausregeln.joker,
-    nurSpiele: aktiveSpiele(LOBBY_SPIELE, hausregeln.abgewaehlteSpiele),
+    nurSpiele: aktiveSpiele(LOBBY_SPIELE, hausregeln.abgewaehlteSpiele, hausregeln.vollversion),
     tempo: TEMPI[hausregeln.tempo],
     startchips: hausregeln.startchips,
     wortfilter: hausregeln.wortfilter,

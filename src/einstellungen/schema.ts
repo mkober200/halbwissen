@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 import { eigeneFragenSchema } from '../content/eigene';
 import { type AvatarWahl, leseAvatar } from '../engine/avatar';
-import { type Startchips, STARTCHIPS_WAHL } from '../engine/scoring';
+import { RUNDEN_FREI, type Startchips, STARTCHIPS_WAHL } from '../engine/scoring';
 import { TEMPI, type TempoName } from '../engine/timer';
 
 /** Die Namen der Tempo-Stufen, für das Schema. */
@@ -70,6 +70,11 @@ export const einstellungenSchema = z.object({
     .number()
     .refine((n): n is Startchips => (STARTCHIPS_WAHL as readonly number[]).includes(n))
     .catch(1000),
+  /**
+   * Hausregel „Eigene Rundenzahl“ mit Finale (nur Vollversion); null = Länge Kurz/Normal/Lang
+   * (DECISIONS.md „Partielänge: 6, 8 oder 10 Runden, frei mit Vollversion“).
+   */
+  rundenzahl: z.number().int().min(RUNDEN_FREI.min).max(RUNDEN_FREI.max).nullable().catch(null),
   /** Hausregel „Wortfilter“ (SPEC 15.4); überall erst aus, auch bei Familie (Wunsch des Nutzers). */
   wortfilter: z.boolean().catch(false),
 });

@@ -69,8 +69,9 @@ describe('Gebündelte Inhalte (SPEC 17.8)', () => {
       'zeitstrahl',
     ];
     const plan = partie.wert.plan.map((p) => p.id);
-    expect(plan).toHaveLength(15);
-    expect(new Set(plan).size).toBe(15);
+    // Lang: 10 Runden mit Finale (Lars 22.12.2026).
+    expect(plan).toHaveLength(10);
+    expect(new Set(plan).size).toBe(10);
     expect(plan).toContain('finale');
     for (const id of plan) expect(moeglich).toContain(id);
     expect(partie.wert.stechenFragen).toHaveLength(3);

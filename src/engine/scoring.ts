@@ -123,8 +123,14 @@ export function werteWetten(eintraege: readonly WettEintrag[]): Record<string, n
   return chips;
 }
 
-/** Rundenzahl je Länge, das Finale eingeschlossen (SPEC 4.1, 4.2). */
-export const RUNDEN = { kurz: 6, normal: 10, lang: 15 } as const;
+/**
+ * Rundenzahl je Länge, das Finale eingeschlossen (SPEC 4.1, 4.2; Lars 22.12.2026: Kurz 6,
+ * Normal 8, Lang 10, DECISIONS.md „Partielänge: 6, 8 oder 10 Runden, frei mit Vollversion“).
+ */
+export const RUNDEN = { kurz: 6, normal: 8, lang: 10 } as const;
+
+/** Eigene Rundenzahl (Hausregel, nur Vollversion), das Finale eingeschlossen. */
+export const RUNDEN_FREI = { min: 2, max: 25, standard: 12 } as const;
 
 /** Gewichte der Rundenauswahl (SPEC 4.3). */
 export const AUSWAHL_GEWICHT = {

@@ -147,12 +147,12 @@ const finaleSekunden = (n: number, modus: Modus) =>
   (modus === 'einHandy' ? n * (WEITERGEBEN + 20) : 45) + AUFLOESUNG;
 
 /**
- * Prognose für eine ganze Partie in Minuten, auf 5 gerundet (mindestens 5): Mittel der
+ * Prognose für eine ganze Partie in Minuten (Länge oder eigene Rundenzahl), auf 5 gerundet (mindestens 5): Mittel der
  * möglichen Spiele, gewichtet so, wie sie ausgelost werden. `spiele` sind die Spiele, die in
  * diesem Modus vorkommen können (Lobby: nur die mit Einzel-Ansicht).
  */
 export function prognoseMinuten(
-  laenge: Laenge,
+  laenge: Laenge | number,
   modus: Modus,
   spielerzahl: number,
   spiele: readonly SpielId[] = SPIEL_IDS,
@@ -167,7 +167,9 @@ export function prognoseMinuten(
     gewichte += g;
   }
   const mittel = gewichte > 0 ? summe / gewichte : 0;
-  const spieleAnzahl = Math.min(moeglich.length, RUNDEN[laenge] - 1);
+  // Eine Zahl ist eine eigene Rundenzahl mit Finale (Hausregel der Vollversion).
+  const runden = typeof laenge === 'number' ? laenge : RUNDEN[laenge];
+  const spieleAnzahl = Math.min(moeglich.length, runden - 1);
   const sekunden =
     RAHMEN + spieleAnzahl * (mittel + PRO_RUNDE) + finaleSekunden(spielerzahl, modus) + PRO_RUNDE;
   return Math.max(5, Math.round(sekunden / 60 / 5) * 5);

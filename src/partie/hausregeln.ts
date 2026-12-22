@@ -12,25 +12,55 @@ import { MINISPIELE } from '../games';
  */
 export const MINDEST_SPIELE = 4;
 
+/**
+ * Ohne Vollversion darf man höchstens so viele Spiele abwählen; mit Vollversion beliebig viele,
+ * bis nur noch ein Spiel übrig ist (Lars 22.12.2026, DECISIONS.md „Partielänge: 6, 8 oder 10
+ * Runden, frei mit Vollversion“).
+ */
+export const ABWAHL_KOSTENLOS = 5;
+
+/** Mit Vollversion muss nur ein Spiel an bleiben, das schon zu dritt geht. */
+export const MINDEST_SPIELE_VOLLVERSION = 1;
+
+/** Warum sich ein Spiel nicht abwählen lässt. */
+export type AbwahlGrenze = 'mindestens' | 'kostenlos';
+
 /** Spiele, die schon mit der kleinsten Runde gehen: Nur sie sichern die Mindestzahl. */
 function immerSpielbar(ids: readonly SpielId[]): SpielId[] {
   return ids.filter((id) => MINISPIELE[id].minSpieler <= SPIELER_MIN);
 }
 
 /** Wie viele immer spielbare Spiele mindestens an sein müssen (höchstens so viele, wie es gibt). */
-function mindestens(alle: readonly SpielId[]): number {
-  return Math.min(MINDEST_SPIELE, immerSpielbar(alle).length);
+function mindestens(alle: readonly SpielId[], vollversion: boolean): number {
+  return Math.min(
+    vollversion ? MINDEST_SPIELE_VOLLVERSION : MINDEST_SPIELE,
+    immerSpielbar(alle).length,
+  );
+}
+
+/** Die abgewählten Spiele aus `alle`, die gelten: ohne Vollversion nur die ersten fünf. */
+function geltendAus(
+  alle: readonly SpielId[],
+  abgewaehlt: readonly string[],
+  vollversion: boolean,
+): Set<string> {
+  const inAlle = abgewaehlt.filter((x) => (alle as readonly string[]).includes(x));
+  return new Set(vollversion ? inAlle : inAlle.slice(0, ABWAHL_KOSTENLOS));
 }
 
 /**
- * Die Spiele aus `alle`, die nicht abgewählt sind, in der Reihenfolge von `alle`. Sind (aus einer
- * älteren Version) zu viele abgewählt, kommen die ersten immer spielbaren Spiele wieder dazu, bis
- * `MINDEST_SPIELE` erreicht sind.
+ * Die Spiele aus `alle`, die nicht abgewählt sind, in der Reihenfolge von `alle`. Ohne
+ * Vollversion zählen höchstens fünf Abwahlen (die zuerst gespeicherten). Sind zu viele abgewählt,
+ * kommen die ersten immer spielbaren Spiele wieder dazu, bis die Mindestzahl erreicht ist.
  */
-export function aktiveSpiele(alle: readonly SpielId[], abgewaehlt: readonly string[]): SpielId[] {
-  const aus = new Set(abgewaehlt);
+export function aktiveSpiele(
+  alle: readonly SpielId[],
+  abgewaehlt: readonly string[],
+  vollversion: boolean,
+): SpielId[] {
+  const aus = geltendAus(alle, abgewaehlt, vollversion);
   const an = new Set(alle.filter((id) => !aus.has(id)));
-  let fehlen = mindestens(alle) - immerSpielbar([...an]).length;
+  let fehlen = mindestens(alle, vollversion) - immerSpielbar([...an]).length;
   for (const id of immerSpielbar(alle)) {
     if (fehlen <= 0) break;
     if (an.has(id)) continue;
@@ -48,15 +78,19 @@ export function moeglicheSpiele(aktiv: readonly SpielId[], spielerzahl: number):
   return aktiv.filter((id) => MINISPIELE[id].minSpieler <= spielerzahl).length;
 }
 
-/** Die neue Liste der abgewählten Spiele; null, wenn danach zu wenige immer spielbare an wären. */
+/**
+ * Die neue Liste der abgewählten Spiele, oder der Grund, warum es nicht geht: zu wenige immer
+ * spielbare Spiele übrig („mindestens“) oder ohne Vollversion mehr als fünf abgewählt („kostenlos“).
+ */
 function schalte(
   alle: readonly SpielId[],
   abgewaehlt: readonly string[],
   ids: readonly SpielId[],
   an: boolean,
-): string[] | null {
+  vollversion: boolean,
+): string[] | AbwahlGrenze {
   // Was gerade wirklich aus ist (samt Spielen, die es in `alle` nicht gibt, z. B. nur am einen Handy).
-  const aktiv = aktiveSpiele(alle, abgewaehlt);
+  const aktiv = aktiveSpiele(alle, abgewaehlt, vollversion);
   const jetztAus = abgewaehlt.filter(
     (x) => !(alle as readonly string[]).includes(x) || !aktiv.includes(x as SpielId),
   );
@@ -64,41 +98,55 @@ function schalte(
   if (an) return ohne;
   const neu = [...ohne, ...ids];
   const bleiben = immerSpielbar(alle).filter((id) => !neu.includes(id)).length;
-  return bleiben < mindestens(alle) ? null : neu;
+  if (bleiben < mindestens(alle, vollversion)) return 'mindestens';
+  const ausInAlle = neu.filter((x) => (alle as readonly string[]).includes(x)).length;
+  if (!vollversion && ausInAlle > ABWAHL_KOSTENLOS) return 'kostenlos';
+  return neu;
 }
 
-/**
- * Schaltet ein Spiel an oder aus und liefert die neue Liste der abgewählten Spiele. Es bleiben
- * immer mindestens `MINDEST_SPIELE` Spiele an, die schon zu dritt gehen: sonst null.
- */
+/** Schaltet ein Spiel an oder aus: neue Liste der abgewählten Spiele oder der Grund dagegen. */
 export function schalteSpiel(
   alle: readonly SpielId[],
   abgewaehlt: readonly string[],
   id: SpielId,
   an: boolean,
-): string[] | null {
-  return schalte(alle, abgewaehlt, [id], an);
+  vollversion: boolean,
+): string[] | AbwahlGrenze {
+  return schalte(alle, abgewaehlt, [id], an, vollversion);
 }
 
-/** Schaltet mehrere Spiele (z. B. eine ganze Säule) gemeinsam; null wie bei `schalteSpiel`. */
+/** Schaltet mehrere Spiele (z. B. eine ganze Säule) gemeinsam, sonst wie `schalteSpiel`. */
 export function schalteSpiele(
   alle: readonly SpielId[],
   abgewaehlt: readonly string[],
   ids: readonly SpielId[],
   an: boolean,
-): string[] | null {
-  return schalte(alle, abgewaehlt, ids, an);
+  vollversion: boolean,
+): string[] | AbwahlGrenze {
+  return schalte(alle, abgewaehlt, ids, an, vollversion);
 }
 
 /**
  * Die Länge, die zur Zahl der möglichen Spiele passt (Wunsch des Nutzers 22.12.2026): die
  * kürzeste, bei der alle ausgewählten Spiele drankommen. Die Rundenzahlen der Längen bleiben.
- * Beispiel: 12 mögliche Spiele → Lang (12 Spiele und das Finale statt 14).
+ * Beispiel: 6 mögliche Spiele → Normal (6 Spiele und das Finale statt 7).
  */
 export function passendeLaenge(moeglich: number): Laenge {
+  // Kurz 6, Normal 8, Lang 10 Runden mit Finale (Lars 22.12.2026).
   if (moeglich <= RUNDEN.kurz - 1) return 'kurz';
   if (moeglich <= RUNDEN.normal - 1) return 'normal';
   return 'lang';
+}
+
+/**
+ * Die eigene Rundenzahl mit Finale, wenn sie gilt: nur mit Vollversion und wenn sie in den
+ * Hausregeln eingeschaltet ist. Sonst null (dann gilt die Länge).
+ */
+export function eigeneRunden(werte: {
+  vollversion: boolean;
+  rundenzahl: number | null;
+}): number | null {
+  return werte.vollversion ? werte.rundenzahl : null;
 }
 
 /** Aktive Spiele, die bei dieser Spielerzahl nicht gehen (zu wenige Spieler). */

@@ -72,7 +72,31 @@ describe('Hausregeln', () => {
     );
   });
 
-  it('schaltet ganze Säulen, lässt aber immer 4 Spiele an', async () => {
+  it('lässt ohne Vollversion höchstens 5 Spiele abwählen und zeigt den Weg zur Vollversion', async () => {
+    await render(<Hausregeln />);
+    expect(screen.getByTestId('hausregeln-abwahl-hinweis')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByTestId('hausregeln-saeule-wissen'));
+    expect(screen.getByTestId('hausregeln-letztes')).toHaveTextContent(
+      /Ohne Vollversion gehen höchstens 5 Spiele aus\./,
+    );
+    expect(werte().abgewaehlteSpiele).toEqual([]);
+    expect(screen.getByTestId('hausregeln-zur-vollversion')).toBeOnTheScreen();
+  });
+
+  it('stellt die eigene Rundenzahl nur mit Vollversion ein', async () => {
+    useEinstellungsStore.setState({ werte: { ...STANDARD_EINSTELLUNGEN, vollversion: true } });
+    await render(<Hausregeln />);
+    await fireEvent.press(screen.getByTestId('hausregeln-eigene-runden'));
+    expect(werte().rundenzahl).toBe(12);
+    await fireEvent.press(screen.getByTestId('hausregeln-runden-plus'));
+    expect(werte().rundenzahl).toBe(13);
+    await fireEvent.press(screen.getByTestId('hausregeln-runden-minus'));
+    await fireEvent.press(screen.getByTestId('hausregeln-runden-minus'));
+    expect(werte().rundenzahl).toBe(11);
+  });
+
+  it('schaltet mit Vollversion ganze Säulen, lässt aber immer ein Spiel an', async () => {
+    useEinstellungsStore.setState({ werte: { ...STANDARD_EINSTELLUNGEN, vollversion: true } });
     await render(<Hausregeln />);
     for (const saeule of ['wissen', 'bluff', 'soziales']) {
       await fireEvent.press(screen.getByTestId(`hausregeln-saeule-${saeule}`));
@@ -80,7 +104,7 @@ describe('Hausregeln', () => {
     expect(screen.queryByTestId('hausregeln-letztes')).toBeNull();
     await fireEvent.press(screen.getByTestId('hausregeln-saeule-skill'));
     expect(screen.getByTestId('hausregeln-letztes')).toHaveTextContent(
-      /Mindestens 4 Spiele, die schon zu dritt gehen, bleiben an\./,
+      /Mindestens ein Spiel, das schon zu dritt geht, bleibt an\./,
     );
     expect(werte().abgewaehlteSpiele.length).toBeLessThan(SPIEL_IDS.length);
     // „Alle an“ holt eine Säule zurück.

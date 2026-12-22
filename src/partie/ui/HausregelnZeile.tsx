@@ -9,7 +9,7 @@ import { Schrift } from '@/ui/Schrift';
 import { symbol } from '@/ui/symbole';
 import { abstand } from '@/ui/tokens';
 
-import { aktiveSpiele } from '../hausregeln';
+import { aktiveSpiele, eigeneRunden } from '../hausregeln';
 
 type Props = {
   /** Alle Spiele, die es in diesem Modus gibt. */
@@ -30,7 +30,10 @@ export function HausregelnZeile({ alle, lobby, testID = 'hausregeln-zeile' }: Pr
   const tempo = useEinstellung('tempo');
   const startchips = useEinstellung('startchips');
   const wortfilter = useEinstellung('wortfilter');
-  const aktiv = aktiveSpiele(alle, abgewaehlt).length;
+  const vollversion = useEinstellung('vollversion');
+  const rundenzahl = useEinstellung('rundenzahl');
+  const runden = eigeneRunden({ vollversion, rundenzahl });
+  const aktiv = aktiveSpiele(alle, abgewaehlt, vollversion).length;
   const spiele =
     aktiv === alle.length
       ? t('hausregeln.alleSpiele', { anzahl: alle.length })
@@ -43,6 +46,7 @@ export function HausregelnZeile({ alle, lobby, testID = 'hausregeln-zeile' }: Pr
       <Schrift gedaempft testID={testID}>
         {[
           spiele,
+          ...(runden === null ? [] : [t('hausregeln.rundenKurz', { anzahl: runden })]),
           t(joker ? 'hausregeln.jokerAn' : 'hausregeln.jokerAus'),
           t('hausregeln.tempoKurz', { tempo: t(`hausregeln.tempoStufe.${tempo}`) }),
           t('hausregeln.chipsKurz', { chips: startchips.toLocaleString('de-DE') }),

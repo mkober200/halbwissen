@@ -11,7 +11,8 @@ type Props = {
   /** Die Spiele, die nach den Hausregeln an sind. */
   aktiv: readonly SpielId[];
   spielerzahl: number;
-  laenge: Laenge;
+  /** Länge oder eigene Rundenzahl mit Finale (Hausregel der Vollversion). */
+  laenge: Laenge | number;
   /** i18n-Bereich: `einHandy` oder `lobby`. */
   bereich: 'einHandy' | 'lobby';
   testID?: string;
@@ -25,7 +26,8 @@ type Props = {
 export function SpieleHinweis({ aktiv, spielerzahl, laenge, bereich, testID }: Props) {
   const { t } = useTranslation();
   const moeglich = moeglicheSpiele(aktiv, spielerzahl);
-  const spiele = Math.min(moeglich, RUNDEN[laenge] - 1);
+  const runden = typeof laenge === 'number' ? laenge : RUNDEN[laenge];
+  const spiele = Math.min(moeglich, runden - 1);
   const fehlen = zuWenigSpieler(aktiv, spielerzahl);
   const namen = fehlen.map((id) => t(`spiele.${id}.name`)).join(', ');
   const ab = Math.max(0, ...fehlen.map((id) => MINISPIELE[id].minSpieler));
@@ -36,7 +38,7 @@ export function SpieleHinweis({ aktiv, spielerzahl, laenge, bereich, testID }: P
       </Schrift>
     );
   }
-  if (spiele >= RUNDEN[laenge] - 1) return null;
+  if (spiele >= runden - 1) return null;
   const satz =
     spiele === 1 ? t(`${bereich}.kuerzerEins`) : t(`${bereich}.kuerzer`, { anzahl: spiele });
   return (

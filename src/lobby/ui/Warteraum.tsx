@@ -8,7 +8,7 @@ import { SPIELER_MAX, SPIELER_MIN } from '@/engine/scoring';
 import type { Laenge } from '@/engine/typen';
 import type { LobbySicht } from '@/net/sitzung';
 import { useEinstellung } from '@/einstellungen/store';
-import { aktiveSpiele, moeglicheSpiele, passendeLaenge } from '@/partie/hausregeln';
+import { aktiveSpiele, eigeneRunden, moeglicheSpiele, passendeLaenge } from '@/partie/hausregeln';
 import { SpieleHinweis } from '@/partie/ui/SpieleHinweis';
 import { STUFEN_NAMEN, StufenWahl } from '@/partie/ui/StufenWahl';
 import { HausregelnZeile } from '@/partie/ui/HausregelnZeile';
@@ -75,7 +75,10 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
   const stufenName = t(`alter.${STUFEN_NAMEN[schwierigkeit]}.titel`);
   // Hausregeln vom Handy des Hosts (SPEC 15.2); die anderen sehen sie nicht.
   const abgewaehlt = useEinstellung('abgewaehlteSpiele');
-  const aktiv = istHost ? aktiveSpiele(LOBBY_SPIELE, abgewaehlt) : LOBBY_SPIELE;
+  const vollversion = useEinstellung('vollversion');
+  const rundenzahl = useEinstellung('rundenzahl');
+  const runden = istHost ? eigeneRunden({ vollversion, rundenzahl }) : null;
+  const aktiv = istHost ? aktiveSpiele(LOBBY_SPIELE, abgewaehlt, vollversion) : LOBBY_SPIELE;
   const spielerzahl = Math.max(SPIELER_MIN, spieler.length);
   const moeglich = moeglicheSpiele(aktiv, spielerzahl);
   const alleAn = aktiv.length === LOBBY_SPIELE.length;
@@ -90,7 +93,7 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
   }, [istHost, alleAn, moeglich]);
   // Graue Prognose der Dauer (DECISIONS.md „Lobby: kürzere Spiele“): für die Lobby gerechnet,
   // mit den Spielen, die dort laufen, und mindestens für 3 Spieler.
-  const dauer = (l: Laenge) =>
+  const dauer = (l: Laenge | number) =>
     t('einHandy.dauer', {
       minuten: prognoseMinuten(l, 'lobby', spielerzahl, aktiv),
     });
@@ -231,21 +234,27 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
               <Schrift art="ueberschrift" accessibilityRole="header">
                 {t('einHandy.laenge')}
               </Schrift>
-              <Auswahl<Laenge>
-                beschriftung={t('einHandy.laenge')}
-                wert={laenge}
-                onWahl={(neu) => void stelleLobbyEin({ laenge: neu })}
-                optionen={[
-                  { wert: 'kurz', titel: t('einHandy.kurz'), zusatz: dauer('kurz') },
-                  { wert: 'normal', titel: t('einHandy.normal'), zusatz: dauer('normal') },
-                  { wert: 'lang', titel: t('einHandy.lang'), zusatz: dauer('lang') },
-                ]}
-                testID="lobby-laenge"
-              />
+              {runden === null ? (
+                <Auswahl<Laenge>
+                  beschriftung={t('einHandy.laenge')}
+                  wert={laenge}
+                  onWahl={(neu) => void stelleLobbyEin({ laenge: neu })}
+                  optionen={[
+                    { wert: 'kurz', titel: t('einHandy.kurz'), zusatz: dauer('kurz') },
+                    { wert: 'normal', titel: t('einHandy.normal'), zusatz: dauer('normal') },
+                    { wert: 'lang', titel: t('einHandy.lang'), zusatz: dauer('lang') },
+                  ]}
+                  testID="lobby-laenge"
+                />
+              ) : (
+                <Schrift testID="lobby-eigene-runden">
+                  {t('einHandy.eigeneRunden', { anzahl: runden, dauer: dauer(runden) })}
+                </Schrift>
+              )}
               <SpieleHinweis
                 aktiv={aktiv}
                 spielerzahl={spielerzahl}
-                laenge={laenge}
+                laenge={runden ?? laenge}
                 bereich="lobby"
                 testID="lobby-kuerzer"
               />

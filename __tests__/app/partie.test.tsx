@@ -402,7 +402,7 @@ describe('Partie im Ein-Handy-Modus', () => {
   it('spielt eine ganze Partie mit 3 Spielern durch die Oberfläche bis zum Endstand', async () => {
     await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
     await render(<Partie />);
-    expect(screen.getByTestId('partie-runde')).toHaveTextContent('Runde 1 von 10');
+    expect(screen.getByTestId('partie-runde')).toHaveTextContent('Runde 1 von 8');
     const gesehen = new Set<string>();
     const durchgaenge = new Set<string>();
     for (let i = 0; i < 1500 && usePartieStore.getState().zustand?.phase !== 'endstand'; i += 1) {
@@ -482,7 +482,7 @@ describe('Partie im Ein-Handy-Modus', () => {
       'derTopf',
       'finale',
     ]);
-    expect(gespielt.size).toBe(15);
+    expect(gespielt.size).toBe(10);
     expect(gespielt.has('finale')).toBe(true);
     for (const id of gespielt) expect(alle).toContain(id);
   }, 30_000); // Spielt eine ganze Partie mit allen Spielen durch, das dauert unter Last länger.

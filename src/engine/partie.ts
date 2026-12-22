@@ -35,6 +35,7 @@ import {
   NACHRUECKEN_MINDESTENS,
   RETTUNGSRING,
   RUNDEN,
+  RUNDEN_FREI,
   SPIELER_MAX,
   SPIELER_MIN,
   STARTCHIPS,
@@ -183,9 +184,20 @@ export type InhaltsQuelle = (
   zufall: Zufall,
 ) => MitId[];
 
+/** Geplante Runden mit Finale: eigene Rundenzahl (begrenzt) oder die der Länge. */
+export function rundenzahl(e: Pick<PartieEinrichtung, 'laenge' | 'runden'>): number {
+  if (e.runden === undefined) return RUNDEN[e.laenge];
+  return Math.min(RUNDEN_FREI.max, Math.max(RUNDEN_FREI.min, Math.round(e.runden)));
+}
+
 export type PartieEinrichtung = {
   modus: Modus;
   laenge: Laenge;
+  /**
+   * Eigene Rundenzahl mit Finale (Hausregel, nur Vollversion); ersetzt die Rundenzahl der Länge
+   * (DECISIONS.md „Partielänge: 6, 8 oder 10 Runden, frei mit Vollversion“).
+   */
+  runden?: number;
   spieler: readonly NeuerSpieler[];
   seed: number;
   verlauf?: Verlauf;
@@ -256,7 +268,7 @@ export function neuePartie(e: PartieEinrichtung): Ergebnis<PartieZustand> {
     if (inhalte.length > 0) inhalteFuer.set(id, inhalte);
   }
 
-  const geplanteRunden = RUNDEN[e.laenge];
+  const geplanteRunden = rundenzahl(e);
   const spiele = waehleSpiele(
     {
       // Lange Spiele seltener (DECISIONS.md „Ein Handy: kürzere Spiele“).
