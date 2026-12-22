@@ -1,29 +1,56 @@
+import type { Icon } from 'phosphor-react-native';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { ZUSATZPAKETE } from '@/entitlements';
+import { ZUSATZPAKETE, type Zusatzpaket } from '@/entitlements';
+import { beispielFrage } from '@/entitlements/beispiele';
 import { kaufDienst, nimmProbeKaufZurueck, type KaufErgebnis, useVollversion } from '@/kauf';
 import { Bildschirm } from '@/ui/Bildschirm';
 import { Karte } from '@/ui/Karte';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
-import { abstand } from '@/ui/tokens';
+import { paketSymbol, SYMBOL_GEWICHT, vollversionSymbol } from '@/ui/symbole';
+import { useTheme } from '@/ui/theme';
+import {
+  abstand,
+  akzentFlaeche,
+  type Flaechenfarbe,
+  goldFlaeche,
+  kraeftigerRand,
+  neutralFlaeche,
+  radius,
+  saeulenFlaeche,
+  textAufFlaeche,
+  textAufGold,
+} from '@/ui/tokens';
 
 /** „Nach Mitternacht“ gibt es nur mit 18+, darum steht es am Ende der Liste. */
 const PAKETE_SICHTBAR = [...ZUSATZPAKETE].sort(
   (a, b) => Number(a === 'mitternacht') - Number(b === 'mitternacht'),
 );
 
+/** Kachelfarben reihum aus den Säulenfarben, „Nach Mitternacht“ dunkel. */
+const KACHEL_FARBEN: readonly Flaechenfarbe[] = [
+  saeulenFlaeche.wissen,
+  saeulenFlaeche.soziales,
+  saeulenFlaeche.skill,
+  saeulenFlaeche.bluff,
+  akzentFlaeche,
+];
+
 type Meldung =
   Exclude<KaufErgebnis, 'gekauft' | 'abgebrochen'> | 'wiederhergestellt' | 'nichtsGefunden';
 
+type Vorteil = { symbol: Icon; titel: string; text: string; farbe: Flaechenfarbe };
+
 /**
- * Vollversion kaufen (DECISIONS.md „Werbung und Vollversion zum Start“): ein einmaliger Kauf,
- * der die Werbung nach der Partie wegnimmt und die Zusatzpakete freischaltet
- * (DECISIONS.md „Zusatzpakete der Vollversion“). Alle Spiele sind auch ohne Kauf dabei. Chips kann
- * man nie kaufen.
+ * Vollversion (DECISIONS.md „Werbung und Vollversion zum Start“, „Zusatzpakete der Vollversion“,
+ * „Insider-Paket: eigene Fragen der Runde“, „Partielänge: 6, 8 oder 10 Runden, frei mit
+ * Vollversion“, „Vorschau der Vollversion“): eine anschauliche Vorschau mit allem, was der
+ * einmalige Kauf bringt, und dem Kaufen-Knopf. Alle Spiele sind auch ohne Kauf dabei. Chips
+ * kann man nie kaufen.
  */
 export default function Vollversion() {
   const { t } = useTranslation();
@@ -61,11 +88,43 @@ export default function Vollversion() {
     setMeldung(hat === null ? 'fehler' : hat ? 'wiederhergestellt' : 'nichtsGefunden');
   };
 
+  const vorteile: Vorteil[] = [
+    {
+      symbol: vollversionSymbol.werbung,
+      titel: t('vollversion.werbungTitel'),
+      text: t('vollversion.werbungText'),
+      farbe: akzentFlaeche,
+    },
+    {
+      symbol: vollversionSymbol.pakete,
+      titel: t('vollversion.paketeVorteilTitel', { anzahl: ZUSATZPAKETE.length }),
+      text: t('vollversion.paketeVorteilText'),
+      farbe: saeulenFlaeche.wissen,
+    },
+    {
+      symbol: vollversionSymbol.eigeneFragen,
+      titel: t('vollversion.eigeneTitel'),
+      text: t('vollversion.eigeneText'),
+      farbe: saeulenFlaeche.soziales,
+    },
+    {
+      symbol: vollversionSymbol.runden,
+      titel: t('vollversion.rundenTitel'),
+      text: t('vollversion.rundenText'),
+      farbe: saeulenFlaeche.skill,
+    },
+    {
+      symbol: vollversionSymbol.spiele,
+      titel: t('vollversion.spieleTitel'),
+      text: t('vollversion.spieleText'),
+      farbe: saeulenFlaeche.bluff,
+    },
+  ];
+
   return (
     <Bildschirm
       titel={t('vollversion.titel')}
       onZurueck={() => router.back()}
-      mittig
       testID="vollversion"
       unten={
         vollversion ? null : (
@@ -84,32 +143,44 @@ export default function Vollversion() {
         )
       }
     >
-      <Karte style={styles.karte}>
-        <Schrift art="titel" mittig accessibilityRole="header">
-          {vollversion ? t('vollversion.gekauft') : t('vollversion.ueberschrift')}
-        </Schrift>
-        <View style={styles.liste}>
-          <Schrift>{t('vollversion.vorteilWerbung')}</Schrift>
-          <Schrift>{t('vollversion.vorteilPakete', { anzahl: ZUSATZPAKETE.length })}</Schrift>
-          <Schrift>{t('vollversion.vorteilEigene')}</Schrift>
-          <Schrift>{t('vollversion.vorteilEinmal')}</Schrift>
-          <Schrift gedaempft>{t('vollversion.vorteilSpiele')}</Schrift>
-        </View>
-        <View style={styles.liste} testID="vollversion-pakete">
-          <Schrift art="etikett" accessibilityRole="header">
-            {t('vollversion.paketeTitel')}
-          </Schrift>
-          <Schrift art="klein">
-            {PAKETE_SICHTBAR.map((paket) => t(`vollversion.pakete.${paket}`)).join(' · ')}
-          </Schrift>
-        </View>
-      </Karte>
+      <Kopf vollversion={vollversion} preis={preis} />
 
       {meldung ? (
         <Schrift mittig accessibilityLiveRegion="polite" testID="vollversion-meldung">
           {t(`vollversion.${meldung}`)}
         </Schrift>
       ) : null}
+
+      <View style={styles.liste}>
+        {vorteile.map((v) => (
+          <VorteilZeile key={v.titel} {...v} />
+        ))}
+      </View>
+
+      <EigeneFrageBeispiel />
+
+      <Schrift art="ueberschrift" accessibilityRole="header">
+        {t('vollversion.paketeTitel')}
+      </Schrift>
+      <View style={styles.raster} testID="vollversion-pakete">
+        {PAKETE_SICHTBAR.map((paket, i) => (
+          <PaketKachel
+            key={paket}
+            paket={paket}
+            farbe={
+              paket === 'mitternacht'
+                ? neutralFlaeche
+                : (KACHEL_FARBEN[i % KACHEL_FARBEN.length] as Flaechenfarbe)
+            }
+          />
+        ))}
+      </View>
+
+      <Karte style={styles.karte}>
+        <Schrift>{t('vollversion.vorteilEinmal')}</Schrift>
+        <Schrift gedaempft>{t('vollversion.lobbyHinweis')}</Schrift>
+        <Schrift gedaempft>{t('vollversion.vorteilSpiele')}</Schrift>
+      </Karte>
 
       {probe ? (
         <Schrift art="klein" gedaempft mittig>
@@ -136,7 +207,132 @@ export default function Vollversion() {
   );
 }
 
+/** Große rote Karte oben: was es ist und was es kostet. */
+function Kopf({ vollversion, preis }: { vollversion: boolean; preis: string | null }) {
+  const { t } = useTranslation();
+  return (
+    <View
+      style={[
+        styles.kopf,
+        { backgroundColor: akzentFlaeche.basis, borderBottomColor: akzentFlaeche.kante },
+      ]}
+    >
+      <View style={[styles.schild, { backgroundColor: goldFlaeche.basis }]}>
+        <Schrift art="etikett" farbe={textAufGold}>
+          {vollversion ? t('vollversion.schildGekauft') : t('vollversion.schild')}
+        </Schrift>
+      </View>
+      <Schrift art="titel" farbe={textAufFlaeche} mittig accessibilityRole="header">
+        {vollversion ? t('vollversion.gekauft') : t('vollversion.ueberschrift')}
+      </Schrift>
+      <Schrift farbe={textAufFlaeche} mittig>
+        {vollversion
+          ? t('vollversion.gekauftText')
+          : preis
+            ? t('vollversion.untertitel', { preis })
+            : t('vollversion.untertitelOhnePreis')}
+      </Schrift>
+    </View>
+  );
+}
+
+function VorteilZeile({ symbol: Symbol, titel, text, farbe }: Vorteil) {
+  return (
+    <Karte style={styles.vorteil}>
+      <View style={[styles.feld, { backgroundColor: farbe.basis, borderBottomColor: farbe.kante }]}>
+        <Symbol size={26} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
+      </View>
+      <View style={styles.vorteilText}>
+        <Schrift art="textFett">{titel}</Schrift>
+        <Schrift gedaempft>{text}</Schrift>
+      </View>
+    </Karte>
+  );
+}
+
+/** So sieht eine eigene Frage in der Partie aus: eine kleine Fragekarte mit Schild. */
+function EigeneFrageBeispiel() {
+  const { t } = useTranslation();
+  const { modus } = useTheme();
+  return (
+    <View style={styles.beispiel}>
+      <Schrift art="etikett" gedaempft>
+        {t('vollversion.beispielTitel')}
+      </Schrift>
+      <Karte style={[styles.beispielKarte, { borderColor: kraeftigerRand[modus] }]}>
+        <View
+          style={[
+            styles.schild,
+            styles.schildLinks,
+            { backgroundColor: saeulenFlaeche.soziales.basis },
+          ]}
+        >
+          <Schrift art="etikett" farbe={textAufFlaeche}>
+            {t('vollversion.beispielEtikett')}
+          </Schrift>
+        </View>
+        <Schrift art="ueberschrift">{t('eigeneFragen.beispiel_werVonUns')}</Schrift>
+      </Karte>
+    </View>
+  );
+}
+
+function PaketKachel({ paket, farbe }: { paket: Zusatzpaket; farbe: Flaechenfarbe }) {
+  const { t } = useTranslation();
+  const Symbol = paketSymbol[paket];
+  const frage = beispielFrage(paket);
+  return (
+    <View
+      style={[styles.kachel, { backgroundColor: farbe.basis, borderBottomColor: farbe.kante }]}
+      testID={`vollversion-paket-${paket}`}
+    >
+      <Symbol size={28} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
+      <Schrift art="textFett" farbe={textAufFlaeche}>
+        {t(`vollversion.pakete.${paket}`)}
+      </Schrift>
+      <Schrift art="klein" farbe={textAufFlaeche}>
+        {frage ?? t('vollversion.nurAb18')}
+      </Schrift>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
-  karte: { padding: abstand.l, gap: abstand.m },
+  kopf: {
+    borderRadius: radius.gross,
+    borderBottomWidth: 6,
+    padding: abstand.l,
+    gap: abstand.s,
+    alignItems: 'center',
+  },
+  schild: {
+    borderRadius: radius.klein,
+    paddingHorizontal: abstand.s,
+    paddingVertical: abstand.xs,
+    alignSelf: 'center',
+  },
+  schildLinks: { alignSelf: 'flex-start' },
   liste: { gap: abstand.s },
+  vorteil: { flexDirection: 'row', alignItems: 'center', gap: abstand.m, padding: abstand.m },
+  vorteilText: { flex: 1, gap: abstand.xs },
+  feld: {
+    width: 48,
+    height: 48,
+    borderRadius: 14,
+    borderBottomWidth: 4,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  beispiel: { gap: abstand.s },
+  beispielKarte: { padding: abstand.m, gap: abstand.s, borderWidth: 2.5 },
+  raster: { flexDirection: 'row', flexWrap: 'wrap', gap: abstand.s },
+  kachel: {
+    width: '48.5%',
+    minHeight: 150,
+    borderRadius: radius.kachel,
+    borderBottomWidth: 4,
+    padding: abstand.m,
+    gap: abstand.xs,
+  },
+  karte: { padding: abstand.m, gap: abstand.s },
 });

@@ -125,9 +125,6 @@
   "vollversion": {
     "titel": "Vollversion",
     "ueberschrift": "Keine Werbung, mehr Fragen",
-    "vorteilWerbung": "Nach der Partie kommt keine Werbung mehr.",
-    "vorteilPakete": "{{anzahl}} Zusatzpakete mit rund 1.000 neuen Fragen. Sie mischen sich unter die Fragen von Schätz & Wette, Glaubst du mir?, Fachgebiet, Wer von uns …? und Ganz ehrlich. In der Lobby zählt die Vollversion des Hosts.",
-    "vorteilEigene": "Insider-Paket: Schreibt eigene Fragen über euch (Einstellungen > Eigene Fragen). Sie kommen vor allen anderen dran.",
     "paketeTitel": "Die Zusatzpakete",
     "pakete": {
       "sport": "Sport",
@@ -140,7 +137,7 @@
       "unnuetz": "Unnützes Wissen",
       "technik": "Technik & Internet",
       "liebe": "Liebe & Beziehung",
-      "mitternacht": "Nach Mitternacht (nur 18+)"
+      "mitternacht": "Nach Mitternacht"
     },
     "vorteilEinmal": "Einmal zahlen, kein Abo. Der Kauf gilt auf allen Geräten mit deinem Apple- oder Google-Konto.",
     "vorteilSpiele": "Alle Spiele sind auch ohne Kauf dabei.",
@@ -155,7 +152,26 @@
     "fehler": "Das hat nicht geklappt. Prüf die Internetverbindung und versuch es noch einmal.",
     "ausstehend": "Der Kauf wartet noch auf die Zahlung. Sobald sie durch ist, ist alles freigeschaltet.",
     "probeHinweis": "Testversion: Das ist nur ein Probe-Kauf. Er kostet nichts und gilt nur auf diesem Handy.",
-    "probeZuruecknehmen": "Probe-Kauf zurücknehmen"
+    "probeZuruecknehmen": "Probe-Kauf zurücknehmen",
+    "schild": "Einmal kaufen, für immer",
+    "schildGekauft": "Freigeschaltet",
+    "untertitel": "Alles freischalten für einmal {{preis}}. Kein Abo.",
+    "untertitelOhnePreis": "Alles freischalten mit einem einzigen Kauf. Kein Abo.",
+    "gekauftText": "Alles unten ist für euch freigeschaltet. Viel Spaß beim Spieleabend!",
+    "werbungTitel": "Keine Werbung",
+    "werbungText": "Nach der Siegerehrung geht es sofort mit der Revanche weiter.",
+    "paketeVorteilTitel": "{{anzahl}} Zusatzpakete",
+    "paketeVorteilText": "Rund 1.000 neue Fragen für Schätz & Wette, Glaubst du mir?, Fachgebiet, Wer von uns …? und Ganz ehrlich.",
+    "eigeneTitel": "Eigene Fragen über euch",
+    "eigeneText": "Schreibt Fragen über eure Runde. Sie kommen in der Partie vor allen anderen dran.",
+    "rundenTitel": "Eigene Rundenzahl",
+    "rundenText": "Von 2 bis 25 Runden, genau so lang, wie euer Abend dauern soll.",
+    "spieleTitel": "Nur eure Lieblingsspiele",
+    "spieleText": "Wählt so viele Spiele ab, wie ihr wollt, auch bis auf ein einziges. Ohne Vollversion gehen 5.",
+    "beispielTitel": "So sieht eine eigene Frage aus",
+    "beispielEtikett": "Eigene Frage · Wer von uns …?",
+    "nurAb18": "Freche Fragen für späte Runden. Nur mit 18+.",
+    "lobbyHinweis": "In der Lobby reicht es, wenn der Host die Vollversion hat. Dann spielen alle mit seinen Paketen und Fragen."
   },
   "eigeneFragen": {
     "titel": "Eigene Fragen",
@@ -164,8 +180,6 @@
     "hinweis": "Schreibt Fragen über euch selbst. Sie kommen in der nächsten Partie vor allen anderen dran und bleiben nur auf diesem Handy. In der Lobby spielt der Host seine eigenen Fragen.",
     "nurVollversion": "Eigene Fragen gehören zur Vollversion.",
     "zurVollversion": "Zur Vollversion",
-    "neu": "Neue Frage",
-    "spiel": "Für welches Spiel?",
     "text": "Deine Frage",
     "textBehauptung": "Deine Behauptung",
     "beispiel_werVonUns": "Wer von uns würde am ehesten beim Karaoke als Erster ans Mikro gehen?",
@@ -191,7 +205,24 @@
     "antwortUnsinn": "Unsinn",
     "erklaerung": "Eine eigene Behauptung aus eurer Runde.",
     "quelle": "Eigene Frage",
-    "fertig": "Fertig"
+    "kopfTitel": "Eure Insider-Fragen",
+    "anzahl_one": "{{count}} eigene Frage",
+    "anzahl_other": "{{count}} eigene Fragen",
+    "schritt1": "1. Für welches Spiel?",
+    "schritt2": "2. Frage schreiben oder mit einer Idee anfangen",
+    "ideeBeschriftung": "Mit „{{text}}“ anfangen",
+    "idee_werVonUns_1": "Wer von uns würde am ehesten ",
+    "idee_werVonUns_2": "Wer von uns hat als Kind am meisten ",
+    "idee_werVonUns_3": "Wer von uns wäre der beste ",
+    "idee_handAufsHerz_1": "Hast du schon mal ",
+    "idee_handAufsHerz_2": "Würdest du ",
+    "idee_handAufsHerz_3": "Hast du heimlich ",
+    "idee_glaubstDuMir_1": "Einer von uns hat schon mal ",
+    "idee_glaubstDuMir_2": "Als Kind wollte einer von uns ",
+    "idee_glaubstDuMir_3": "Bei unserem letzten Treffen hat ",
+    "vorschau": "3. So sieht sie in der Partie aus",
+    "etikett": "Eigene Frage",
+    "gruppe": "{{name}} ({{anzahl}})"
   },
   "werbung": {
     "probeTitel": "Hier kommt Werbung",
@@ -582,7 +613,9 @@
     "lobbyBeitreten": "Lobby beitreten",
     "lobbyBeitretenText": "Mit dem 4-stelligen Code, einem QR-Code oder einem Einladungslink.",
     "bald": "Bald",
-    "baldBeschriftung": "{{name}}. Noch nicht verfügbar."
+    "baldBeschriftung": "{{name}}. Noch nicht verfügbar.",
+    "vollversion": "Vollversion",
+    "vollversionText": "Keine Werbung, 11 Zusatzpakete, eigene Fragen und mehr. Schau dir an, was drin ist."
   },
   "lobby": {
     "code": "Code",

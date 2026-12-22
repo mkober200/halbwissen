@@ -1,5 +1,6 @@
 import type { Icon } from 'phosphor-react-native';
 
+import type { Zusatzpaket } from '../entitlements';
 import type { AwardTyp } from '../engine/awards';
 import type { JokerTyp } from '../engine/joker';
 import type { Saeule } from '../engine/saeulen';
@@ -90,6 +91,44 @@ const { GearSixIcon } = require('phosphor-react-native/src/icons/GearSix') as {
 };
 const { SunIcon } = require('phosphor-react-native/src/icons/Sun') as { SunIcon: Icon };
 const { MoonIcon } = require('phosphor-react-native/src/icons/Moon') as { MoonIcon: Icon };
+const { HeartIcon } = require('phosphor-react-native/src/icons/Heart') as { HeartIcon: Icon };
+const { SoccerBallIcon } = require('phosphor-react-native/src/icons/SoccerBall') as {
+  SoccerBallIcon: Icon;
+};
+const { CassetteTapeIcon } = require('phosphor-react-native/src/icons/CassetteTape') as {
+  CassetteTapeIcon: Icon;
+};
+const { ForkKnifeIcon } = require('phosphor-react-native/src/icons/ForkKnife') as {
+  ForkKnifeIcon: Icon;
+};
+const { AirplaneTiltIcon } = require('phosphor-react-native/src/icons/AirplaneTilt') as {
+  AirplaneTiltIcon: Icon;
+};
+const { FilmSlateIcon } = require('phosphor-react-native/src/icons/FilmSlate') as {
+  FilmSlateIcon: Icon;
+};
+const { VinylRecordIcon } = require('phosphor-react-native/src/icons/VinylRecord') as {
+  VinylRecordIcon: Icon;
+};
+const { PawPrintIcon } = require('phosphor-react-native/src/icons/PawPrint') as {
+  PawPrintIcon: Icon;
+};
+const { CpuIcon } = require('phosphor-react-native/src/icons/Cpu') as { CpuIcon: Icon };
+const { MoonStarsIcon } = require('phosphor-react-native/src/icons/MoonStars') as {
+  MoonStarsIcon: Icon;
+};
+const { PencilLineIcon } = require('phosphor-react-native/src/icons/PencilLine') as {
+  PencilLineIcon: Icon;
+};
+const { SlidersHorizontalIcon } = require('phosphor-react-native/src/icons/SlidersHorizontal') as {
+  SlidersHorizontalIcon: Icon;
+};
+const { ListChecksIcon } = require('phosphor-react-native/src/icons/ListChecks') as {
+  ListChecksIcon: Icon;
+};
+const { LockOpenIcon } = require('phosphor-react-native/src/icons/LockOpen') as {
+  LockOpenIcon: Icon;
+};
 const { CaretLeftIcon } = require('phosphor-react-native/src/icons/CaretLeft') as {
   CaretLeftIcon: Icon;
 };
@@ -265,6 +304,30 @@ export const AWARD_SYMBOL: Record<AwardTyp, Icon> = {
   abraeumer: HandCoinsIcon,
   menschenkenner: BinocularsIcon,
 };
+
+/** Ein Symbol pro Zusatzpaket der Vollversion (DECISIONS.md „Zusatzpakete der Vollversion“). */
+export const paketSymbol: Record<Zusatzpaket, Icon> = {
+  sport: SoccerBallIcon,
+  neunziger: CassetteTapeIcon,
+  essen: ForkKnifeIcon,
+  reisen: AirplaneTiltIcon,
+  film: FilmSlateIcon,
+  musik: VinylRecordIcon,
+  tiere: PawPrintIcon,
+  unnuetz: LightbulbIcon,
+  technik: CpuIcon,
+  liebe: HeartIcon,
+  mitternacht: MoonStarsIcon,
+};
+
+/** Die Vorteile der Vollversion auf ihrer Vorschau. */
+export const vollversionSymbol = {
+  werbung: ProhibitIcon,
+  pakete: LockOpenIcon,
+  eigeneFragen: PencilLineIcon,
+  runden: SlidersHorizontalIcon,
+  spiele: ListChecksIcon,
+} as const satisfies Record<string, Icon>;
 
 /** Bedien-Symbole, ein einziges Set (SPEC 16.4). */
 export const symbol = {

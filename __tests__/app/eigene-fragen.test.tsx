@@ -72,4 +72,18 @@ describe('Eigene Fragen (DECISIONS „Insider-Paket: eigene Fragen der Runde“)
       wahr: false,
     });
   });
+
+  it('füllt einen Satzanfang ein und zeigt die Frage live als Karte', async () => {
+    mitVollversion();
+    await render(<EigeneFragen />);
+    await fireEvent.press(screen.getByTestId('eigene-fragen-idee-1'));
+    expect(screen.getByTestId('eigene-fragen-text').props.value).toBe(
+      'Wer von uns würde am ehesten ',
+    );
+    await fireEvent.changeText(screen.getByTestId('eigene-fragen-text'), 'Wer von uns tanzt?');
+    expect(screen.getByTestId('eigene-fragen-vorschau')).toHaveTextContent(
+      /Eigene Frage · Wer von uns …\?.*Wer von uns tanzt\?/,
+    );
+    expect(screen.getByTestId('eigene-fragen-anzahl')).toHaveTextContent('0 eigene Fragen');
+  });
 });

@@ -9,6 +9,7 @@ import { useTheme } from '@/ui/theme';
 import {
   abstand,
   akzentFlaeche,
+  type Flaechenfarbe,
   kraeftigerRand,
   neutralFlaeche,
   textAufFlaeche,
@@ -22,16 +23,27 @@ type Props = {
   symbol: Icon;
   /** Ohne onPress ist der Modus noch nicht gebaut und trägt das Schild „Bald“. */
   onPress?: () => void;
+  /** Eigene Farbe des Symbolfelds (z. B. Gold für die Vollversion); sonst Rot. */
+  feld?: Flaechenfarbe;
+  symbolFarbe?: string;
   testID?: string;
 };
 
 /** Eine wählbare Karte auf „Modus wählen“ (SPEC 4.1, 16.8). */
-export function ModusKarte({ titel, text, symbol: Symbol, onPress, testID }: Props) {
+export function ModusKarte({
+  titel,
+  text,
+  symbol: Symbol,
+  onPress,
+  feld: eigenesFeld,
+  symbolFarbe = textAufFlaeche,
+  testID,
+}: Props) {
   const { t } = useTranslation();
   const { farben, modus } = useTheme();
   const verfuegbar = onPress !== undefined;
   const Weiter = symbole.weiter;
-  const feld = verfuegbar ? akzentFlaeche : neutralFlaeche;
+  const feld = verfuegbar ? (eigenesFeld ?? akzentFlaeche) : neutralFlaeche;
 
   return (
     <Taste
@@ -52,7 +64,7 @@ export function ModusKarte({ titel, text, symbol: Symbol, onPress, testID }: Pro
             !verfuegbar && styles.blass,
           ]}
         >
-          <Symbol size={28} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
+          <Symbol size={28} color={symbolFarbe} weight={SYMBOL_GEWICHT} />
         </View>
         <View style={styles.texte}>
           <View style={styles.kopf}>

@@ -7,6 +7,7 @@ import { useEinstellungsStore } from '@/einstellungen/store';
 import { kaufDienst } from '@/kauf';
 
 import Einstellungen from '../../app/einstellungen';
+import Spielen from '../../app/spielen';
 import Vollversion from '../../app/vollversion';
 
 jest.mock('expo-router', () => ({
@@ -66,5 +67,31 @@ describe('Vollversion (DECISIONS „Werbung und Vollversion zum Start“)', () =
     await render(<Vollversion />);
     expect(screen.getByText('Du hast die Vollversion. Danke!')).toBeTruthy();
     expect(screen.queryByTestId('vollversion-kaufen')).toBeNull();
+  });
+});
+
+describe('Vorschau der Vollversion auf „Spiel starten“ (DECISIONS „Vorschau der Vollversion“)', () => {
+  it('zeigt unter „Lobby beitreten“ die Karte zur Vollversion', async () => {
+    await render(<Spielen />);
+    await fireEvent.press(screen.getByTestId('modus-vollversion'));
+    expect(mockRouter.push).toHaveBeenLastCalledWith('/vollversion');
+  });
+
+  it('blendet die Karte aus, wenn die Vollversion gekauft ist', async () => {
+    useEinstellungsStore.setState({
+      werte: { ...STANDARD_EINSTELLUNGEN, vollversion: true },
+      geladen: true,
+    });
+    await render(<Spielen />);
+    expect(screen.queryByTestId('modus-vollversion')).toBeNull();
+  });
+
+  it('zeigt alle Vorteile und je Paket eine Kachel mit Beispielfrage', async () => {
+    await render(<Vollversion />);
+    expect(screen.getByText('Keine Werbung')).toBeTruthy();
+    expect(screen.getByText('Eigene Fragen über euch')).toBeTruthy();
+    expect(screen.getByText('Eigene Rundenzahl')).toBeTruthy();
+    expect(screen.getByTestId('vollversion-paket-neunziger')).toHaveTextContent(/Nokia 3310/);
+    expect(screen.getByTestId('vollversion-paket-mitternacht')).toHaveTextContent(/Nur mit 18\+/);
   });
 });

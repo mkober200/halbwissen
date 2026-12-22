@@ -3,19 +3,22 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { ModusKarte } from '@/bildschirme/ModusKarte';
+import { useVollversion } from '@/kauf';
 import { useLobbyStore } from '@/lobby/store';
 import { Bildschirm } from '@/ui/Bildschirm';
 import { symbol } from '@/ui/symbole';
-import { abstand } from '@/ui/tokens';
+import { abstand, goldFlaeche, textAufGold } from '@/ui/tokens';
 
 /**
- * Modus wählen (SPEC 4.1, 16.8): Ein Handy, Lobby erstellen oder Lobby beitreten.
+ * Modus wählen (SPEC 4.1, 16.8): Ein Handy, Lobby erstellen oder Lobby beitreten, darunter ohne
+ * Vollversion die Karte zur Vorschau der Vollversion (DECISIONS.md „Vorschau der Vollversion“).
  * Die Lobby lässt sich antippen, sobald ein Dienst dahintersteht; sonst trägt sie das Schild
  * „Bald“ (DECISIONS.md).
  */
 export default function Spielen() {
   const { t } = useTranslation();
   const lobby = useLobbyStore((s) => s.verfuegbar);
+  const vollversion = useVollversion();
   return (
     <Bildschirm titel={t('modus.titel')} onZurueck={() => router.back()} testID="modus">
       <View style={styles.liste}>
@@ -40,6 +43,18 @@ export default function Spielen() {
           onPress={lobby ? () => router.push('/lobby/beitreten') : undefined}
           testID="modus-lobby-beitreten"
         />
+        {/* Vorschau der Vollversion (Lars 22.12.2026); wer sie hat, sieht die Karte nicht mehr. */}
+        {vollversion ? null : (
+          <ModusKarte
+            titel={t('modus.vollversion')}
+            text={t('modus.vollversionText')}
+            symbol={symbol.krone}
+            feld={goldFlaeche}
+            symbolFarbe={textAufGold}
+            onPress={() => router.push('/vollversion')}
+            testID="modus-vollversion"
+          />
+        )}
       </View>
     </Bildschirm>
   );
