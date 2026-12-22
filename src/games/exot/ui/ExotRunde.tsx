@@ -64,11 +64,11 @@ export function ExotRunde(props: Props) {
 }
 
 /** Thema und Buchstabe, groß. */
-export function Aufgabe({ zustand: z, luft = false }: Pick<Props, 'zustand'> & { luft?: boolean }) {
+export function Aufgabe({ zustand: z }: Pick<Props, 'zustand'>) {
   const { t } = useTranslation();
   const offen = ansicht(z);
   return (
-    <BandBlock luft={luft}>
+    <BandBlock>
       <View style={styles.kopf}>
         <View style={styles.flex}>
           <Schrift art="ueberschrift" testID="ex-thema">
@@ -104,7 +104,7 @@ function Schreiben(props: Props & { wer: SpielerId }) {
   useAbgabeBeiZeitende(abgeben);
   return (
     <View style={styles.block}>
-      <Aufgabe {...props} luft />
+      <Aufgabe {...props} />
       <Schrift art="klein" gedaempft mittig>
         {t('exot.hinweis', { buchstabe })}
       </Schrift>
@@ -172,7 +172,7 @@ function Pruefen(props: Props) {
   if (!p) return null;
   return (
     <View style={styles.block} testID="ex-pruefen">
-      <BandBlock luft>
+      <BandBlock>
         <View style={styles.kopf}>
           <View style={styles.flex}>
             <Schrift art="etikett">

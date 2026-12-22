@@ -92,7 +92,7 @@ export function HinweisListe({
   const band = useBandFarbe();
   return (
     <>
-      <BandBlock luft>
+      <BandBlock>
         <View style={styles.kopf}>
           <View style={styles.flex}>
             <Schrift art="etikett">{t('fuenfHinweise.oben')}</Schrift>

@@ -8,7 +8,7 @@ import { jokerTimer, jokerZusatz } from '@/engine/joker';
 import { type BasisAktion, LOBBY_BEREIT_MS } from '@/engine/minispiel';
 import type { Spieler, SpielerId } from '@/engine/typen';
 import { Avatar } from '@/ui/Avatar';
-import { BandFuss, useBandFarbe, useBandMasse } from '@/ui/Kopfband';
+import { BandFuss, useBandFarbe } from '@/ui/Kopfband';
 import { useKlang } from '@/ui/klang';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
@@ -121,7 +121,7 @@ export function Reihum({
   return (
     <View style={[styles.reihum, kurz && styles.reihumKurz]} testID={`eingabe-${spieler.id}`}>
       {/* Das Kopfband geht weiter: Wer dran ist, steht groß auf der Farbfläche, mit nachdenklichem Gesicht. */}
-      <View style={kurz ? styles.bandKurz : styles.band}>
+      <View>
         <BandFuss>
           <View style={styles.dran}>
             <Avatar wahl={spieler.avatar} groesse={kurz ? 40 : 52} stimmung="dran" />
@@ -287,7 +287,7 @@ export function ErgebnisKopf({
 }) {
   const kurz = useKurzerBildschirm();
   return (
-    <View style={kurz ? styles.bandKurz : styles.band}>
+    <View>
       <BandFuss>
         <View style={styles.ergebnis}>
           {Symbol ? (
@@ -326,22 +326,17 @@ export function ErgebnisKopf({
 export function BandBlock({
   children,
   einzug,
-  luft = false,
   testID,
 }: {
   children: ReactNode;
   /** Seitenrand des Bildschirms, auf dem der Block steht, damit die Farbe bis an den Rand reicht. */
   einzug?: number;
-  /**
-   * Unter dem Block folgt Fließtext statt einer Karte: Er wird nicht an den Bogen herangezogen,
-   * sondern bekommt den normalen Abstand (DECISIONS.md „Nichts bleibt oben abgeschnitten“).
-   */
-  luft?: boolean;
   testID?: string;
 }) {
-  const kurz = useKurzerBildschirm();
+  // Was folgt, beginnt mit normalem Abstand unter dem Bogen und ragt nie in die Farbe hinein
+  // (DECISIONS.md „Karten liegen nie über der Farbfläche“).
   return (
-    <View style={luft ? null : kurz ? styles.bandKurz : styles.band} testID={testID}>
+    <View testID={testID}>
       <BandFuss einzug={einzug}>{children}</BandFuss>
     </View>
   );
@@ -390,7 +385,7 @@ export function Bereit({
   const lobby = useLobbyZug();
   return (
     <View style={[styles.reihum, kurz && styles.reihumKurz]} testID={testID}>
-      <View style={kurz ? styles.bandKurz : styles.band}>
+      <View>
         <BandFuss>
           <View style={styles.dran}>
             <Avatar wahl={spieler.avatar} groesse={kurz ? 48 : 64} stimmung="dran" />
@@ -528,13 +523,12 @@ export function WeiterKnopf({ onPress, titel }: { onPress: () => void; titel?: s
 /** Ab so vielen Zeichen steht die Frage in der kleineren Überschrift-Schrift. */
 const FRAGE_LANG = 70;
 
-/** Die Frage groß auf einer Karte mit kräftigem Rand, kleine Zeile darüber („Frage 1 von 2“). */
+/** Die Frage groß auf einer Karte mit kräftigem Rand, ganz unter der Farbfläche des Kopfbands. */
 export function FrageKopf({
   oben,
   frage,
   unten,
   kompakt = false,
-  frei = false,
   testID,
 }: {
   /** Kennung des Textes für Tests. */
@@ -542,8 +536,6 @@ export function FrageKopf({
   oben?: string;
   frage: string;
   unten?: string;
-  /** Die Karte steht nicht direkt unter dem Kopfband und ragt deshalb nicht hinein. */
-  frei?: boolean;
   /** Kleinere Frage, damit darunter noch die Wette auf den Bildschirm passt. */
   kompakt?: boolean;
 }) {
@@ -551,7 +543,6 @@ export function FrageKopf({
   const kurz = useKurzerBildschirm();
   const { farben, modus } = useTheme();
   const band = useBandFarbe();
-  const { bogen } = useBandMasse();
   const faktor = useSchriftFaktor();
   if (kurz) {
     return (
@@ -563,11 +554,12 @@ export function FrageKopf({
   // Lange Fragen etwas kleiner, damit die Karte nicht den halben Bildschirm füllt.
   const klein = kompakt || frage.length > FRAGE_LANG;
   return (
+    // Die Karte steht ganz unter dem Bogen des Kopfbands und ragt nie in die Farbe hinein
+    // (DECISIONS.md „Karten liegen nie über der Farbfläche“).
     <View
+      testID="frage-karte"
       style={[
         styles.frage,
-        // Die Karte ragt ein Stück in den Bogen des Kopfbands, wie eine aufgelegte Spielkarte.
-        frei ? null : { marginTop: -bogen / 2 },
         { backgroundColor: farben.flaeche, borderColor: kraeftigerRand[modus] },
       ]}
     >
@@ -722,9 +714,6 @@ export function SpielerWahl({
 const styles = StyleSheet.create({
   reihum: { gap: abstand.m },
   reihumKurz: { gap: abstand.s },
-  // Der Inhalt rückt näher an den Bogen heran.
-  band: { marginBottom: -abstand.s - abstand.xs },
-  bandKurz: { marginBottom: -abstand.xs },
   dran: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
   einsatzKopf: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', gap: abstand.s },
   flex: { flex: 1 },

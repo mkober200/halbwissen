@@ -152,7 +152,7 @@ function Verhandeln(props: Props & { warten?: boolean }) {
   const ich = lobby?.ich ?? null;
   return (
     <View style={styles.block}>
-      <BandBlock luft>
+      <BandBlock>
         <View style={styles.kopf}>
           <View style={styles.flex}>
             <Schrift art="ueberschrift">

@@ -122,7 +122,7 @@ function Warten({ zustand: z }: Props) {
   const offen = ansicht(z);
   return (
     <View style={styles.block}>
-      <BandBlock luft>
+      <BandBlock>
         <Schrift art="etikett">{rundenText(t, offen)}</Schrift>
         <Schrift art="ueberschrift">{t('derTopf.warten')}</Schrift>
       </BandBlock>

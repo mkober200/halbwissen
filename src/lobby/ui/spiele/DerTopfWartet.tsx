@@ -26,7 +26,7 @@ export function DerTopfWartet({ ansicht, zustand, ich }: WartetProps) {
   const eigener = (zustand as DerTopfZustand | null)?.einzahlungen?.[a.runde - 1]?.[ich];
   return (
     <View style={styles.block} testID="topf-wartet">
-      <BandBlock luft>
+      <BandBlock>
         <View style={styles.kopf}>
           <View style={styles.flex}>
             <Schrift art="etikett">{rundenText(t, a)}</Schrift>

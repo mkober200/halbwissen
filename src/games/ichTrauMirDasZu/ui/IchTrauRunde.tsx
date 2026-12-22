@@ -129,7 +129,7 @@ export function ThemaBand({
   uhr: ReactNode;
 }) {
   return (
-    <BandBlock luft>
+    <BandBlock>
       <View style={styles.kopf}>
         <View style={styles.flex}>
           {oben ? <Schrift art="etikett">{oben}</Schrift> : null}

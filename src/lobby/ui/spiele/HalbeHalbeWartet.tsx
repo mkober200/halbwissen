@@ -26,7 +26,7 @@ export function HalbeHalbeWartet({ ansicht, zustand, ich, spieler }: WartetProps
   const eigene = (zustand as HalbeHalbeZustand | null)?.wahlen?.[ich];
   return (
     <View style={styles.block} testID="hh-wartet">
-      <BandBlock luft>
+      <BandBlock>
         <View style={styles.kopf}>
           <View style={styles.flex}>
             <Schrift art="ueberschrift">{t('halbeHalbe.warten')}</Schrift>

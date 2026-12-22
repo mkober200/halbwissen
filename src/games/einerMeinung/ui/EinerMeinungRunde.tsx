@@ -86,12 +86,11 @@ export function EinerMeinungRunde(props: Props) {
 export function FrageKopf({
   zustand: z,
   oben,
-  luft = false,
   rechts,
-}: Pick<Props, 'zustand'> & { oben?: string; luft?: boolean; rechts?: React.ReactNode }) {
+}: Pick<Props, 'zustand'> & { oben?: string; rechts?: React.ReactNode }) {
   const offen = ansicht(z);
   return (
-    <BandBlock luft={luft}>
+    <BandBlock>
       <View style={styles.kopf}>
         <View style={styles.flex}>
           {oben ? <Schrift art="etikett">{oben}</Schrift> : null}
@@ -120,7 +119,7 @@ function Schreiben(props: Props & { wer: SpielerId }) {
   useAbgabeBeiZeitende(abgeben);
   return (
     <View style={styles.block}>
-      <FrageKopf {...props} luft />
+      <FrageKopf {...props} />
       <Schrift art="klein" gedaempft mittig>
         {t('einerMeinung.hinweis')}
       </Schrift>
@@ -224,7 +223,7 @@ function Zusammenlegen(props: Props) {
     ) : null;
   return (
     <View style={styles.block} testID="eim-zusammenlegen">
-      <FrageKopf {...props} oben={t('einerMeinung.zusammenlegenOben')} luft rechts={uhr} />
+      <FrageKopf {...props} oben={t('einerMeinung.zusammenlegenOben')} rechts={uhr} />
       <Schrift art="klein" gedaempft mittig>
         {!darf
           ? t('einerMeinung.lobbyHostLegt', { name: host ?? '' })

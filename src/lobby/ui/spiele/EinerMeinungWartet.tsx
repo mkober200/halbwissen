@@ -20,7 +20,7 @@ export function EinerMeinungWartet({ ansicht, zustand, ich }: WartetProps) {
   if (!a.frage) return null;
   return (
     <View style={styles.block} testID="eim-wartet">
-      <BandBlock luft>
+      <BandBlock>
         <Schrift art="ueberschrift" testID="eim-frage">
           {a.frage}
         </Schrift>
