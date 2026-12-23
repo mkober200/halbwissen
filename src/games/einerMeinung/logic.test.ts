@@ -237,10 +237,13 @@ describe('Einer Meinung (SPEC 6.13)', () => {
     expect(z.schritt).toBe('fertig');
   });
 
-  it('hat am einen Handy ab 6 Spielern nur 2 Fragen, in der Lobby immer 3', () => {
+  it('hat ab 6 Spielern nur 2 Fragen, am einen Handy und in der Lobby', () => {
     expect(fragenAnzahl(5, 'einHandy')).toBe(3);
     expect(fragenAnzahl(6, 'einHandy')).toBe(2);
-    expect(fragenAnzahl(12, 'lobby')).toBe(3);
+    expect(fragenAnzahl(5, 'lobby')).toBe(3);
+    expect(fragenAnzahl(6, 'lobby')).toBe(2);
+    expect(fragenAnzahl(12, 'lobby')).toBe(2);
+    expect(einerMeinung.inhaltsbedarf(8, 'lobby')).toBe(2);
     expect(einerMeinung.inhaltsbedarf(8, 'einHandy')).toBe(2);
   });
 

@@ -391,7 +391,7 @@ export const EINER_MEINUNG = {
   /** Pro anderem Spieler mit derselben Antwort (DECISIONS.md „Chip-Balance: gute Runde etwa 150“: 50, vorher 30). */
   proGleichem: 50,
   // Keine Obergrenze mehr (DECISIONS.md „Einer Meinung: keine Obergrenze“).
-  /** Fragen pro Auftritt; im Ein-Handy-Modus ab 6 Spielern weniger. */
+  /** Fragen pro Auftritt; ab 6 Spielern weniger (am einen Handy und in der Lobby). */
   fragen: 3,
   fragenViele: 2,
   /** Zeit zum Schreiben (SPEC 4.8: 20 s; DECISIONS.md „Timer: genug Zeit und Eingetipptes zählt“: 30 s). */

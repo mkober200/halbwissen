@@ -50,11 +50,12 @@ export type EinerMeinungAktion =
   /** Zusammenlegen beenden, auflösen. */
   | { typ: 'festlegen' };
 
-/** Fragen pro Auftritt. */
-export function fragenAnzahl(spielerzahl: number, modus: Modus): number {
-  return modus === 'einHandy' && spielerzahl >= 6
-    ? EINER_MEINUNG.fragenViele
-    : EINER_MEINUNG.fragen;
+/**
+ * Fragen pro Auftritt: ab 6 Spielern 2, sonst 3. Gilt am einen Handy und in der Lobby
+ * (DECISIONS.md „Einer Meinung: Lobby ab 6 Spielern 2 Fragen“).
+ */
+export function fragenAnzahl(spielerzahl: number, _modus?: Modus): number {
+  return spielerzahl >= 6 ? EINER_MEINUNG.fragenViele : EINER_MEINUNG.fragen;
 }
 
 /** Normalisieren wie SPEC 17.6. */

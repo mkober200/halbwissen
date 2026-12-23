@@ -65,7 +65,11 @@ describe('Lobby: kürzere Spiele', () => {
       }
       // Nur wo einer nach dem anderen dran ist, zählt die Spielerzahl.
       const reihum = ['topZehn', 'knappDaneben', 'reaktion', 'ichTrauMirDasZu'];
-      if (!reihum.includes(id)) {
+      // Einer Meinung hat ab 6 Spielern nur 2 Fragen (DECISIONS.md „Einer Meinung: Lobby ab 6
+      // Spielern 2 Fragen“), wird mit mehr Spielern also kürzer.
+      if (id === 'einerMeinung') {
+        expect(dauerSekunden(id, 'lobby', 12)).toBeLessThan(dauerSekunden(id, 'lobby', 4));
+      } else if (!reihum.includes(id)) {
         expect([id, dauerSekunden(id, 'lobby', 12)]).toEqual([id, dauerSekunden(id, 'lobby', 4)]);
       }
     }

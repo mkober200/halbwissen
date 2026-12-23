@@ -3449,3 +3449,9 @@ Format pro Eintrag:
 - **Betrifft:** Lobby, `src/games/umrisseFlaggen/logic.ts` und `src/games/ichTrauMirDasZu/logic.ts` (`lokal`, `oeffentlich`), neuer Test `src/net/standGroesse.test.ts`
 - **Entscheidung:** Der Stand, den der Host an alle Handys schickt, enthält bei Umrisse & Flaggen nur noch die Zeichnung des laufenden Bildes, bei „Ich trau mir das zu“ nur die Antworten des laufenden Themas. Frühere und spätere Bilder und Themen gehen ohne Umriss, Flagge und Antwortliste mit (kein Handy zeigt sie an). Am Spiel und an den Chips ändert sich nichts.
 - **Begründung:** Gesamtprüfung 23.12.2026 mit echten Inhalten: Mit eigener Rundenzahl und nur diesem Spiel am Stück wurde der Stand bei Umrisse & Flaggen bis zu 12 MB groß (12 Spieler, 25 Runden; schon ab 3 Runden über 400 KB), bei „Ich trau mir das zu“ bis 470 KB. Die Datenbank nimmt höchstens 400 KB an; darüber wären die Handys der Mitspieler stehen geblieben. Jetzt höchstens etwa 230 KB bzw. 30 KB. Die Hänger-Jagd sah das nicht, weil sie mit kleinen Test-Inhalten spielt.
+
+## 2026-12-23 · Einer Meinung: Lobby ab 6 Spielern 2 Fragen
+
+- **Betrifft:** DECISIONS „Einer Meinung: keine Obergrenze“ und „Einer Meinung in der Lobby“, `fragenAnzahl` in `src/games/einerMeinung/logic.ts`
+- **Entscheidung:** Einer Meinung hat ab 6 Spielern auch in der Lobby 2 statt 3 Fragen, wie schon am einen Handy. Bis 5 Spieler bleiben es 3. +50 pro Gleichem und keine Obergrenze bleiben. Die Spielkarte nennt die Zahl der Fragen schon je nach Spielerzahl; Anleitung und Erklärvideo nennen keine Zahl und bleiben gleich.
+- **Begründung:** Nachrechnung aller 27 Spiele am 23.12.2026: Einer Meinung war in großen Lobbys der einzige deutliche Ausreißer (geschätzt mit echten Antworten im Schnitt etwa 190 Chips pro Spieler bei 8 und 300 bei 12, mehr als doppelt so viel wie jedes andere Spiel). Mit 2 Fragen sind es etwa 130 und 200. Lars wählte per Karte „Ja, ab 6 Spielern 2 Fragen“.
