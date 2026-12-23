@@ -98,7 +98,7 @@ const CHIPS = 10;
 
 /** Werte für die Texte einer Regel, z. B. „+200“ beim Jackpot. */
 export function chaosWerte() {
-  return { jackpot: CHAOS.jackpot, hoechstens: CHAOS.aufholjagdHoechstens };
+  return { jackpot: CHAOS.jackpot };
 }
 
 /**

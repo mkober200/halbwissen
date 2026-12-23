@@ -109,12 +109,11 @@ export const TASCHENDIEB = { anteil: 0.5, hoechstens: 300 } as const;
 
 /**
  * Chaos-Runde (DECISIONS.md „Chaos-Runde“): frühestens in dieser Runde (ab der dritten), Jackpot für
- * den Rundenbesten, Aufholjagd höchstens so viel.
+ * den Rundenbesten.
  */
 export const CHAOS = {
   abRunde: 3,
   jackpot: 200,
-  aufholjagdHoechstens: 300,
   /** Hausregel „Chaos-Runden“ automatisch: eine je volle 4 Runden, mindestens eine. */
   rundenProChaos: 4,
 } as const;

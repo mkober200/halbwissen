@@ -114,13 +114,14 @@ export function chaosWirkung(
       for (const id of ids) if ((gewinn[id] ?? 0) < 0) wirkung[id] = -gewinn[id]!;
       break;
     case 'aufholjagd': {
+      // Hintere Hälfte: Mindestens die Hälfte der Spieler hatte vor der Runde mehr Chips. Wer
+      // dort liegt, bekommt seinen eigenen Gewinn der Runde noch einmal; Verluste bleiben.
       const mitStand = ids.filter((id) => vorher[id] !== undefined);
-      if (mitStand.length === 0) break;
-      const letzter = Math.min(...mitStand.map((id) => vorher[id]!));
-      const bester = Math.max(0, ...ids.map((id) => gewinn[id] ?? 0));
-      const plus = Math.min(bester, CHAOS.aufholjagdHoechstens);
-      if (plus <= 0) break;
-      for (const id of mitStand) if (vorher[id] === letzter) wirkung[id] = plus;
+      const haelfte = Math.ceil(mitStand.length / 2);
+      for (const id of mitStand) {
+        const davor = mitStand.filter((x) => vorher[x]! > vorher[id]!).length;
+        if (davor >= haelfte && (gewinn[id] ?? 0) > 0) wirkung[id] = gewinn[id]!;
+      }
       break;
     }
     case 'jackpot': {

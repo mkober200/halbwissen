@@ -143,16 +143,25 @@ describe('Chaos-Regeln (Wirkung auf den Rundengewinn)', () => {
     expect(chaosWirkung('sicherheitsnetz', gewinn, vorher)).toEqual({ b: 60 });
   });
 
-  it('Aufholjagd: der Letzte vor der Runde bekommt den Gewinn des Besten, höchstens 300', () => {
-    expect(chaosWirkung('aufholjagd', gewinn, vorher)).toEqual({ c: 200 });
-    expect(chaosWirkung('aufholjagd', { a: 900, c: 0 }, { a: 1000, c: 700 })).toEqual({ c: 300 });
-    // Gleichstand ganz hinten: beide bekommen es.
-    expect(chaosWirkung('aufholjagd', { a: 100, b: 0, c: 0 }, { a: 1, b: 0, c: 0 })).toEqual({
-      b: 100,
-      c: 100,
+  it('Aufholjagd: die hintere Hälfte bekommt ihre eigenen Gewinne doppelt', () => {
+    // Hinten liegen c (700) und b (900); b verliert, c gewinnt nichts: nichts dazu.
+    expect(chaosWirkung('aufholjagd', gewinn, vorher)).toEqual({});
+    expect(chaosWirkung('aufholjagd', { a: 200, b: 80, c: 50, d: 120 }, vorher)).toEqual({
+      b: 80,
+      c: 50,
     });
-    // Niemand gewinnt: nichts zu holen.
-    expect(chaosWirkung('aufholjagd', { a: -10, b: 0 }, { a: 5, b: 1 })).toEqual({});
+    // Zu dritt nur der Letzte; zu fünft die hinteren zwei.
+    expect(chaosWirkung('aufholjagd', { a: 10, b: 20, c: 30 }, { a: 3, b: 2, c: 1 })).toEqual({
+      c: 30,
+    });
+    const fuenf = { a: 10, b: 10, c: 10, d: 10, e: 10 };
+    expect(chaosWirkung('aufholjagd', fuenf, { a: 5, b: 4, c: 3, d: 2, e: 1 })).toEqual({
+      d: 10,
+      e: 10,
+    });
+    // Gleichstand an der Grenze zählt nicht zur hinteren Hälfte; alle gleich: niemand.
+    expect(chaosWirkung('aufholjagd', fuenf, { a: 3, b: 2, c: 2, d: 2, e: 1 })).toEqual({ e: 10 });
+    expect(chaosWirkung('aufholjagd', { a: 50, b: 50 }, { a: 1, b: 1 })).toEqual({});
   });
 
   it('Jackpot: +200 für den Rundenbesten, Gleiche teilen abgerundet auf 10', () => {
@@ -186,11 +195,13 @@ describe('Chaos-Runde in der Partie', () => {
     expect(deltas(z)).toEqual({ s1: 0, s2: 510, s3: 150, s4: 0 });
   });
 
-  it('Aufholjagd: der Letzte bekommt den Gewinn des Besten, höchstens 300', () => {
+  it('Aufholjagd: wer hinten liegt, gewinnt doppelt, wer nichts gewinnt, bekommt nichts', () => {
     let z = mitChaosJetzt(partie(), 'aufholjagd');
-    z = { ...z, spieler: z.spieler.map((s) => (s.id === 's4' ? { ...s, chips: 400 } : s)) };
+    const vorne: Record<string, number> = { s1: 400, s2: 1200, s3: 500, s4: 1000 };
+    z = { ...z, spieler: z.spieler.map((s) => ({ ...s, chips: vorne[s.id]! })) };
     z = spieleSchaetzWette(tu(z, { typ: 'losGehts' }));
-    expect(deltas(z)).toEqual({ s1: -90, s2: 510, s3: 150, s4: 300 });
+    // Hinten: s1 (−90, bleibt) und s3 (+150 → +300).
+    expect(deltas(z)).toEqual({ s1: -90, s2: 510, s3: 300, s4: 0 });
   });
 
   it('Jackpot: +200 für den Rundenbesten', () => {
