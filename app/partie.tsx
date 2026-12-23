@@ -16,7 +16,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { doppelterEinsatz, halbierteZeit } from '@/engine/joker';
 import {
   aktuellerPlan,
+  chaosAnkuendigen,
   durchgangDerRunde,
+  istChaosRunde,
   type PartieAktion,
   type PartieZustand,
 } from '@/engine/partie';
@@ -88,6 +90,7 @@ import { TempoKontext } from '@/ui/tempo';
 import { MitPosten } from '@/partie/ui/PostenKontext';
 import { MusikKnopf } from '@/partie/ui/MusikKnopf';
 import { SpielkartenAnsicht } from '@/partie/ui/SpielkartenAnsicht';
+import { ChaosVorZwischenstand } from '@/partie/ui/ChaosRunde';
 import { RundenStart } from '@/partie/ui/RundenStart';
 import { useHintergrundmusik } from '@/ui/musik';
 import { StechenAnsicht } from '@/partie/ui/StechenAnsicht';
@@ -243,9 +246,14 @@ function Inhalt({ zustand: z, weiter }: { zustand: PartieZustand; weiter: () => 
     case 'zwischenstand':
       // Erst ein kurzer Trommelwirbel, dann der Zwischenstand (Wunsch des Nutzers).
       return (
-        <Spannung key={`zwischenstand-${z.rundeIndex}`} trommel>
-          <Zwischenstand zustand={z} onWeiter={weiter} />
-        </Spannung>
+        <ChaosVorZwischenstand
+          key={`zwischenstand-${z.rundeIndex}`}
+          chaos={chaosAnkuendigen(z) ? z.chaos : null}
+        >
+          <Spannung trommel>
+            <Zwischenstand zustand={z} onWeiter={weiter} />
+          </Spannung>
+        </ChaosVorZwischenstand>
       );
     case 'stechen':
       return z.stechen ? (
@@ -384,7 +392,9 @@ function Rahmen({
         ? t('partie.endstand')
         : plan?.id === 'finale'
           ? t('partie.finale')
-          : t('partie.rundeVon', { nummer: z.rundeIndex + 1, anzahl: z.plan.length });
+          : t('partie.rundeVon', { nummer: z.rundeIndex + 1, anzahl: z.plan.length }) +
+            // Während der Chaos-Runde steht sie oben dabei (DECISIONS.md „Chaos-Runde“).
+            (z.phase === 'spiel' && istChaosRunde(z) ? ` · ${t('chaos.imKopf')}` : '');
   const spielkarte = z.phase === 'spielkarte' && plan;
   // Erst im Spiel: Auf der Spielkarte würde das Symbol oben das Ergebnis der Auslosung verraten.
   const SpielSymbol = plan && z.phase === 'spiel' ? spielSymbol[plan.id] : null;

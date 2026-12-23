@@ -87,6 +87,8 @@ export const einstellungenSchema = z.object({
   finale: z.boolean().catch(true),
   /** Hausregel „Wortfilter“ (SPEC 15.4); überall erst aus, auch bei Familie (Wunsch des Nutzers). */
   wortfilter: z.boolean().catch(false),
+  /** Hausregel „Chaos-Runde“ (DECISIONS.md „Chaos-Runde“); erst an. */
+  chaos: z.boolean().catch(true),
   /**
    * Lobby: Code des Raums, in dem dieses Handy zuletzt war, solange es ihn nicht selbst verlassen
    * hat. Nach einem Neustart der App führt „Zurück in den Raum“ dorthin (DECISIONS.md „Lobby:

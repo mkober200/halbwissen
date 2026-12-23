@@ -49,6 +49,7 @@ describe('Schema der Einstellungen (SPEC 15.1)', () => {
       finale: true,
       startchips: 1000,
       wortfilter: false,
+      chaos: true,
       letzterRaum: '',
       partienOhneWerbung: 0,
     });

@@ -48,6 +48,7 @@ export default function Hausregeln() {
   const joker = useEinstellung('joker');
   const abgewaehlt = useEinstellung('abgewaehlteSpiele');
   const wortfilter = useEinstellung('wortfilter');
+  const chaos = useEinstellung('chaos');
   const tempo = useEinstellung('tempo');
   const startchips = useEinstellung('startchips');
   const vollversion = useEinstellung('vollversion');
@@ -88,6 +89,13 @@ export default function Hausregeln() {
           wert={joker}
           onAendern={(wert) => void setzeEinstellung('joker', wert)}
           testID="hausregeln-joker"
+        />
+        <Schalter
+          titel={t('hausregeln.chaos')}
+          beschreibung={t('hausregeln.chaosBeschreibung')}
+          wert={chaos}
+          onAendern={(wert) => void setzeEinstellung('chaos', wert)}
+          testID="hausregeln-chaos"
         />
         <Schalter
           titel={t('hausregeln.wortfilter')}

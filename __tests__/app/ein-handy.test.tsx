@@ -117,7 +117,7 @@ describe('Ein Handy: Spieler wählen', () => {
     await render(<EinHandy />);
     await geladen();
     expect(screen.getByTestId('hausregeln-zeile')).toHaveTextContent(
-      `4 von ${alle} Spielen, Joker aus, Tempo Gemütlich, 1.500 Chips, Wortfilter aus.`,
+      `4 von ${alle} Spielen, Joker aus, Chaos-Runde an, Tempo Gemütlich, 1.500 Chips, Wortfilter aus.`,
     );
     expect(screen.getByTestId('ein-handy-kuerzer')).toHaveTextContent(
       'Mit euren Hausregeln spielt ihr 4 Spiele und das Finale.',

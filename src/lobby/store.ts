@@ -103,6 +103,7 @@ export const legePartieAn: PartieAnleger = async ({
     tempo: TEMPI[hausregeln.tempo],
     startchips: hausregeln.startchips,
     wortfilter: hausregeln.wortfilter,
+    chaos: hausregeln.chaos,
   });
 };
 

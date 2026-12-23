@@ -323,6 +323,7 @@ export async function starteEinHandyPartie(
     tempo: einrichtung.tempo,
     startchips: einrichtung.startchips,
     wortfilter: einrichtung.wortfilter,
+    chaos: einrichtung.chaos,
   });
   if (!ergebnis.ok) return ergebnis;
 

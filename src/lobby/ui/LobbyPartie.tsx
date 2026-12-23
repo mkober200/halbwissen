@@ -30,6 +30,7 @@ import { LobbyMenue } from './LobbyMenue';
 import { MeldenKarte } from './Melden';
 import { SpielkartenAnsicht } from '@/partie/ui/SpielkartenAnsicht';
 import { WeiterKontext } from '@/partie/ui/WeiterKontext';
+import { ChaosAnkuendigung, ChaosHinweis, ChaosVorZwischenstand } from '@/partie/ui/ChaosRunde';
 import { Zwischenstand } from '@/partie/ui/Zwischenstand';
 import { Banner } from '@/ui/Banner';
 import { ChipAnzeige } from '@/ui/ChipAnzeige';
@@ -517,6 +518,7 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
     if (walzeHier !== null) setWalzeLaeuft(walzeHier);
   }
   const nachlauf = vorspann === 'karte' && walzeLaeuft === partie.rundeIndex;
+  const [chaosGezeigt, setChaosGezeigt] = useState(false);
 
   // Sobald die Spielkarte da ist, zeigt das Band die Farbe der Säule.
   useEffect(() => {
@@ -641,9 +643,16 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
     );
   }
 
+  // Chaos-Runde (DECISIONS.md „Chaos-Runde“): nach der Walze auf jedem Handy die Ankündigung,
+  // danach steht die Regel über den Jokern. Nach einem Veto nicht noch einmal.
+  const chaos = partie.chaos && partie.chaos.runde === partie.rundeIndex ? partie.chaos : undefined;
+  if (chaos && !chaosGezeigt && partie.joker.runde.length === 0) {
+    return <ChaosAnkuendigung regel={chaos.regel} onWeiter={() => setChaosGezeigt(true)} />;
+  }
   const offen = partie.jokerOffen.map((id) => spielerMitId(partie.spieler, id).name);
   const leiste = (
     <View style={styles.leiste}>
+      {chaos ? <ChaosHinweis regel={chaos.regel} /> : null}
       <LobbyJokerLeiste
         zustand={z}
         privat={privat}
@@ -824,16 +833,23 @@ function Inhalt({
   switch (partie.phase) {
     case 'zwischenstand':
       return (
-        <Spannung key={`zwischenstand-${partie.rundeIndex}`} trommel>
-          {/* Beim Host geht es nach 5 Sekunden von selbst weiter; seine Sitzung zählt mit. */}
-          <Zwischenstand
-            zustand={z}
-            ich={zuschauer ? undefined : ich}
-            onWeiter={() => {
-              if (istHost) sendeLobby({ typ: 'weiter' });
-            }}
-          />
-        </Spannung>
+        // Am Stück: erst die Ankündigung der Chaos-Runde, jedes Handy für sich (DECISIONS.md
+        // „Chaos-Runde“).
+        <ChaosVorZwischenstand
+          key={`zwischenstand-${partie.rundeIndex}`}
+          chaos={partie.chaosAnkuendigen ? partie.chaos : null}
+        >
+          <Spannung trommel>
+            {/* Beim Host geht es nach 5 Sekunden von selbst weiter; seine Sitzung zählt mit. */}
+            <Zwischenstand
+              zustand={z}
+              ich={zuschauer ? undefined : ich}
+              onWeiter={() => {
+                if (istHost) sendeLobby({ typ: 'weiter' });
+              }}
+            />
+          </Spannung>
+        </ChaosVorZwischenstand>
       );
     case 'stechen':
       return (

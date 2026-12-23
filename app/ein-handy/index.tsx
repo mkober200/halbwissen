@@ -96,6 +96,7 @@ export default function EinHandy() {
   const tempo = useEinstellung('tempo');
   const startchips = useEinstellung('startchips');
   const wortfilter = useEinstellung('wortfilter');
+  const chaos = useEinstellung('chaos');
   // Hausregeln (SPEC 15.2): nur Spiele, die nicht abgewählt sind.
   const vollversion = useEinstellung('vollversion');
   const rundenzahl = useEinstellung('rundenzahl');
@@ -132,6 +133,7 @@ export default function EinHandy() {
       tempo: TEMPI[tempo],
       startchips,
       wortfilter,
+      chaos,
     });
     setStartet(false);
     if (ergebnis.ok) router.replace('/partie');

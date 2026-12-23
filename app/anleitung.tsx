@@ -43,6 +43,7 @@ const ABSCHNITTE = [
   },
   { id: 'plaetze', absaetze: ['anleitung.plaetze.p1'] },
   { id: 'joker', absaetze: ['anleitung.joker.p1', 'anleitung.joker.p2', 'anleitung.joker.p3'] },
+  { id: 'chaos', absaetze: ['anleitung.chaos.p1', 'anleitung.chaos.p2', 'anleitung.chaos.p3'] },
   {
     id: 'zeitrennen',
     absaetze: [

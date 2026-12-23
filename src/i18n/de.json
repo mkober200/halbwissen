@@ -813,6 +813,12 @@
       "p2": "Einsetzen: vor einer Runde auf der Spielkarte oder im Banner „Joker einsetzen“ tippen. Einmal pro Partie, nie im Finale.",
       "p3": "Ohne Joker spielen: in den Hausregeln ausschalten."
     },
+    "chaos": {
+      "titel": "Chaos-Runde",
+      "p1": "Einmal pro Partie wird überraschend eine Runde zur Chaos-Runde, nie das Finale. Gleich nach der Auslosung erfahrt ihr die Sonderregel, noch bevor ihr Joker einsetzt.",
+      "p2": "Alles doppelt: Jedes Plus und jedes Minus der Runde zählt doppelt. Sicherheitsnetz: Niemand verliert Chips. Aufholjagd: Wer vor der Runde Letzter ist, bekommt so viel dazu, wie der Beste der Runde gewonnen hat, höchstens 300. Jackpot: Wer in der Runde am meisten gewinnt, bekommt 200 obendrauf; bei Gleichstand wird geteilt.",
+      "p3": "Mit „Doppelter Einsatz“ zählen deine Gewinne bei „Alles doppelt“ vierfach. Der Taschendieb rechnet zuletzt, also mit allem, was die Chaos-Runde gebracht hat. Ohne Chaos-Runde spielen: in den Hausregeln ausschalten."
+    },
     "sonderregeln": {
       "titel": "Besondere Regeln",
       "p1": "Schätz & Wette: 3 Fragen, bei jeder setzt du neu.",
@@ -1500,6 +1506,34 @@
     "aufgedeckt": "Aufgedeckt: Joker dieser Runde",
     "geklautVon": "geklaut von {{name}}"
   },
+  "chaos": {
+    "titel": "Chaos-Runde!",
+    "kurz": "Chaos-Runde: {{name}}",
+    "naechste": "Die nächste Runde ist eine Chaos-Runde!",
+    "regel": {
+      "allesDoppelt": {
+        "name": "Alles doppelt",
+        "text": "Jedes Plus und jedes Minus dieser Runde zählt doppelt."
+      },
+      "sicherheitsnetz": {
+        "name": "Sicherheitsnetz",
+        "text": "In dieser Runde verliert niemand Chips. Wer im Minus landet, bekommt alles zurück."
+      },
+      "aufholjagd": {
+        "name": "Aufholjagd",
+        "text": "Wer vor der Runde Letzter ist, bekommt am Ende so viele Chips dazu, wie der Beste der Runde gewonnen hat, höchstens {{hoechstens}}."
+      },
+      "jackpot": {
+        "name": "Jackpot",
+        "text": "Wer in dieser Runde am meisten gewinnt, bekommt {{jackpot}} Chips obendrauf. Bei Gleichstand wird geteilt."
+      }
+    },
+    "wirkungTitel": "Chaos-Runde: {{name}}",
+    "wirkungPlus": "{{name}} bekommt {{betrag}} Chips dazu.",
+    "wirkungMinus": "{{name}} verliert noch einmal {{betrag}} Chips.",
+    "nichts": "Diesmal hat sie nichts verändert.",
+    "imKopf": "Chaos"
+  },
   "ergebnisBild": {
     "knopf": "Ergebnis als Bild teilen",
     "teilen": "Teilen",
@@ -1881,6 +1915,10 @@
     "einigeSpiele": "{{anzahl}} von {{von}} Spielen",
     "jokerAn": "Joker an",
     "jokerAus": "Joker aus",
+    "chaos": "Chaos-Runde",
+    "chaosBeschreibung": "An: Einmal pro Partie gilt in einer zufälligen Runde überraschend eine Sonderregel, z. B. „Alles doppelt“ oder „Jackpot“. Aus: Alle Runden laufen normal.",
+    "chaosAn": "Chaos-Runde an",
+    "chaosAus": "Chaos-Runde aus",
     "wortfilter": "Wortfilter",
     "wortfilterBeschreibung": "An: Schimpfwörter in eingetippten Antworten (z. B. Exot, Einer Meinung, Erfundene Wahrheit) werden als *** gezeigt und zählen nicht. Aus: Alles wird so gezeigt, wie es eingetippt wurde.",
     "wortfilterAn": "Wortfilter an",

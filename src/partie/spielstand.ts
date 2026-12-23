@@ -35,6 +35,8 @@ export type Einrichtung = {
   tempo?: Tempo;
   startchips?: Startchips;
   wortfilter?: boolean;
+  /** Hausregel „Chaos-Runde“; ohne Angabe aus (ältere Stände). */
+  chaos?: boolean;
 };
 
 export type Spielstand = {

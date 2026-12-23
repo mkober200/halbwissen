@@ -64,6 +64,7 @@ import {
   type SpielerId,
 } from './typen';
 import type { Tempo } from './timer';
+import { chaosWirkung, type ChaosZustand, loseChaos } from './chaos';
 import { filtereText } from './wortfilter';
 import { Zufall } from './zufall';
 
@@ -152,6 +153,11 @@ export type PartieZustand = {
    * Auslosungs-Walze, dann die Spielkarte. Der Host schaltet weiter. Fehlt = Spielkarte.
    */
   vorspann?: Vorspann;
+  /**
+   * Hausregel „Chaos-Runde“ (DECISIONS.md „Chaos-Runde“): In dieser einen Runde gilt eine
+   * Sonderregel. Fehlt = keine Chaos-Runde (aus oder ältere Partie).
+   */
+  chaos?: ChaosZustand;
 };
 
 export type Vorspann = 'joker' | 'walze' | 'karte';
@@ -237,6 +243,8 @@ export type PartieEinrichtung = {
   startchips?: Startchips;
   /** Hausregel „Wortfilter“ (SPEC 15.2, 15.4); ohne Angabe aus (Wunsch des Nutzers). */
   wortfilter?: boolean;
+  /** Hausregel „Chaos-Runde“ (DECISIONS.md „Chaos-Runde“); ohne Angabe aus. */
+  chaos?: boolean;
   /** Schwierigkeit für Spiele ohne Inhaltspool, z. B. Merk dir das (DECISIONS.md); ohne Angabe Mittel. */
   schwierigkeit?: Schwierigkeit;
 };
@@ -384,6 +392,8 @@ export function neuePartie(e: PartieEinrichtung): Ergebnis<PartieZustand> {
     wortfilter: e.wortfilter ?? false,
     schwierigkeit: e.schwierigkeit ?? 2,
   };
+  const chaos = e.chaos ? loseChaos(plan, e.seed) : null;
+  if (chaos) start.chaos = chaos;
   return erfolg({ ...start, vorspann: vorspannFuer(start) });
 }
 
@@ -497,7 +507,7 @@ function zumEndstand(zuvor: PartieZustand, sieger: SpielerId | null): PartieZust
 
 function rundeBeendet(zuvor: PartieZustand): PartieZustand {
   if (!zuvor.runde) return zuvor;
-  const z = zuvor.runde.id === 'finale' ? zuvor : mitTaschendieb(zuvor);
+  const z = zuvor.runde.id === 'finale' ? zuvor : mitTaschendieb(mitChaos(zuvor));
   const runde = zuvor.runde;
   const logik = rundenlogik(runde.id);
   const statistik = merkeVerlust(
@@ -513,7 +523,29 @@ function rundeBeendet(zuvor: PartieZustand): PartieZustand {
       ? [...z.plan.slice(0, z.rundeIndex + 1), ...z.plan.slice(ende)]
       : z.plan;
   // Wer offline war und wieder da ist, steht ab jetzt wieder im Zwischenstand.
-  return { ...mitRueckkehrern({ ...z, plan }), statistik, phase: 'zwischenstand' };
+  return {
+    ...mitRueckkehrern({ ...z, plan, ...chaosNachKuerzung(z, plan, ende) }),
+    statistik,
+    phase: 'zwischenstand',
+  };
+}
+
+/**
+ * Fallen Fortsetzungen weg (bis `ende`), rückt die Chaos-Runde mit. Lag sie in den weggefallenen
+ * Runden, kommt sie in der nächsten Runde, außer das ist das Finale; dann entfällt sie.
+ */
+function chaosNachKuerzung(
+  z: PartieZustand,
+  plan: readonly RundenPlan[],
+  ende: number,
+): Pick<PartieZustand, 'chaos'> {
+  const weg = ende - (z.rundeIndex + 1);
+  if (!z.chaos || weg <= 0 || z.chaos.runde <= z.rundeIndex)
+    return z.chaos ? { chaos: z.chaos } : {};
+  if (z.chaos.runde >= ende) return { chaos: { ...z.chaos, runde: z.chaos.runde - weg } };
+  const naechste = z.rundeIndex + 1;
+  const eintrag = plan[naechste];
+  return eintrag && eintrag.id !== 'finale' ? { chaos: { ...z.chaos, runde: naechste } } : {};
 }
 
 /**
@@ -580,7 +612,7 @@ function blockZuEnde(vorher: PartieZustand, nachher: PartieZustand): boolean {
  * weiter. Wer wartet oder zurückkommt, steigt erst nach dem ganzen Spiel ein.
  */
 function zumBlockZwischenstand(zuvor: PartieZustand): PartieZustand {
-  const z = mitTaschendieb(zuvor);
+  const z = mitTaschendieb(mitChaos(zuvor));
   return { ...z, statistik: merkeVerlust(z.statistik, z), phase: 'zwischenstand' };
 }
 
@@ -593,13 +625,7 @@ function zumBlockZwischenstand(zuvor: PartieZustand): PartieZustand {
 function mitTaschendieb(z: PartieZustand): PartieZustand {
   const paare = diebPaare(z.joker);
   if (Object.keys(paare).length === 0) return z;
-  const ring = new Set(z.rettungsring);
-  const gewinn = Object.fromEntries(
-    z.spieler.map((s) => [
-      s.id,
-      s.chips - (ring.has(s.id) ? RETTUNGSRING : (z.chipsVorRunde[s.id] ?? s.chips)),
-    ]),
-  );
+  const gewinn = rundengewinn(z);
   // Wer die Partie verlassen hat, kann weder stehlen noch bestohlen werden.
   const da = new Set(z.spieler.map((s) => s.id));
   const gueltig = Object.fromEntries(
@@ -621,6 +647,65 @@ function mitTaschendieb(z: PartieZustand): PartieZustand {
   };
 }
 
+/** Was jeder in der laufenden Runde gewonnen hat: Chips jetzt minus zu Beginn, ohne Rettungsring. */
+function rundengewinn(z: PartieZustand): Record<SpielerId, number> {
+  const ring = new Set(z.rettungsring);
+  return Object.fromEntries(
+    z.spieler.map((s) => [
+      s.id,
+      s.chips - (ring.has(s.id) ? RETTUNGSRING : (z.chipsVorRunde[s.id] ?? s.chips)),
+    ]),
+  );
+}
+
+/** Ist die laufende Runde die Chaos-Runde? */
+export function istChaosRunde(z: Pick<PartieZustand, 'chaos' | 'rundeIndex'>): boolean {
+  return !!z.chaos && z.chaos.runde === z.rundeIndex;
+}
+
+/**
+ * Jetzt wird die Chaos-Runde angekündigt (mit Animation): auf ihrer Spielkarte oder, wenn in ihr
+ * ein Spiel am Stück weiterläuft, im Zwischenstand davor (DECISIONS.md „Chaos-Runde“).
+ */
+export function chaosAnkuendigen(z: PartieZustand): boolean {
+  if (!z.chaos || z.chaos.wirkung) return false;
+  if (z.phase === 'spielkarte') return istChaosRunde(z);
+  return laeuftWeiter(z) && z.chaos.runde === z.rundeIndex + 1;
+}
+
+/** Die Chaos-Runde ist bekannt: angekündigt, laufend oder vorbei. */
+export function chaosBekannt(z: PartieZustand): boolean {
+  return !!z.chaos && (z.rundeIndex >= z.chaos.runde || chaosAnkuendigen(z));
+}
+
+/**
+ * Chaos-Runde am Ende der Runde (DECISIONS.md „Chaos-Runde“): Die Sonderregel wirkt auf den
+ * Rundengewinn jedes Spielers. Danach steht beim Chaos, was sie jedem gebracht hat.
+ */
+function mitChaos(z: PartieZustand): PartieZustand {
+  if (!z.chaos || !istChaosRunde(z) || z.chaos.wirkung) return z;
+  const vorher = Object.fromEntries(
+    z.spieler.flatMap((s) =>
+      z.chipsVorRunde[s.id] === undefined ? [] : [[s.id, z.chipsVorRunde[s.id]!]],
+    ),
+  );
+  const spieler = wendeChipsAn(z.spieler, chaosWirkung(z.chaos.regel, rundengewinn(z), vorher));
+  // Was wirklich ankam (der Chipstand fällt nie unter 0).
+  const wirkung: Record<SpielerId, number> = {};
+  for (const [i, s] of spieler.entries()) {
+    const delta = s.chips - z.spieler[i]!.chips;
+    if (delta !== 0) wirkung[s.id] = delta;
+  }
+  const extra: Record<SpielerId, Record<string, number>> = {};
+  for (const [id, d] of Object.entries(wirkung)) if (d > 0) extra[id] = { chaosGewinn: d };
+  return {
+    ...z,
+    spieler,
+    statistik: fuegeStatistikHinzu(z.statistik, extra),
+    chaos: { ...z.chaos, wirkung },
+  };
+}
+
 /** Zwischenstand mitten in einem Spiel am Stück: Danach läuft dasselbe Spiel weiter. */
 export function laeuftWeiter(z: PartieZustand): boolean {
   return z.phase === 'zwischenstand' && !!z.runde && !!z.plan[z.rundeIndex + 1]?.fortsetzung;
@@ -637,6 +722,8 @@ export function direktWeiter(z: PartieZustand): boolean {
   const jetzt = z.plan[z.rundeIndex];
   const davor = z.plan[z.rundeIndex - 1];
   if (!jetzt || !davor || jetzt.id === 'finale' || jetzt.id !== davor.id) return false;
+  // Die Chaos-Runde wird immer mit der Spielkarte angekündigt.
+  if (istChaosRunde(z)) return false;
   return (
     nochZiehen(
       z.joker,
@@ -1180,9 +1267,22 @@ export function jokerVerdeckt(z: PartieZustand, e: JokerEinsatz): boolean {
 
 export function oeffentlicherZustand(z: PartieZustand) {
   // Stechen-Fragen samt Antworten bleiben verborgen.
-  const { runde, plan, stechen, stechenFragen: _verborgen, reserve: _reserve, joker, ...rest } = z;
+  const {
+    runde,
+    plan,
+    stechen,
+    stechenFragen: _verborgen,
+    reserve: _reserve,
+    joker,
+    chaos,
+    ...rest
+  } = z;
   return {
     ...rest,
+    // Die Chaos-Runde bleibt eine Überraschung, bis sie dran ist (DECISIONS.md „Chaos-Runde“).
+    ...(chaos && chaosBekannt(z) ? { chaos } : {}),
+    /** Lobby: Jetzt kommt die Ankündigung der Chaos-Runde vor dem Zwischenstand (am Stück). */
+    chaosAnkuendigen: z.phase === 'zwischenstand' && chaosAnkuendigen(z),
     // Lobby: Joker liegen verdeckt auf dem eigenen Handy, bis sie eingesetzt sind (SPEC 8).
     joker:
       z.modus === 'lobby'

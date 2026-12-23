@@ -1,0 +1,106 @@
+import '@/i18n';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { Text } from 'react-native';
+
+import { neuePartie, type PartieZustand } from '@/engine/partie';
+import { testInhalte } from '@/engine/simulation';
+import { ok } from '@/engine/testhilfen';
+import {
+  CHAOS_ABLAUF,
+  ChaosAnkuendigung,
+  ChaosHinweis,
+  ChaosVorZwischenstand,
+  ChaosWirkung,
+} from './ChaosRunde';
+import { RundenStart } from './RundenStart';
+
+const mockKlang = jest.fn();
+jest.mock('@/ui/klang', () => ({ useKlang: () => mockKlang, stoppeKlang: jest.fn() }));
+
+function partie(): PartieZustand {
+  return ok(
+    neuePartie({
+      modus: 'einHandy',
+      laenge: 'normal',
+      spieler: ['Ada', 'Ben', 'Cem', 'Dia'].map((name, i) => ({
+        id: `s${i + 1}`,
+        name,
+        avatar: null,
+      })),
+      seed: 4,
+      inhalte: testInhalte(),
+      chaos: true,
+    }),
+  );
+}
+
+describe('Chaos-Runde in der Oberfläche (DECISIONS.md „Chaos-Runde“)', () => {
+  beforeEach(() => {
+    mockKlang.mockClear();
+    jest.useFakeTimers();
+  });
+  afterEach(() => jest.useRealTimers());
+
+  it('kündigt mit Stempel, Hammer, Chips und Regelkarte an', async () => {
+    const weiter = jest.fn();
+    await render(<ChaosAnkuendigung regel="jackpot" onWeiter={weiter} />);
+    expect(screen.getByText('Chaos-Runde!')).toBeOnTheScreen();
+    expect(screen.getByTestId('chaos-regel')).toHaveTextContent(
+      'JackpotWer in dieser Runde am meisten gewinnt, bekommt 200 Chips obendrauf. Bei Gleichstand wird geteilt.',
+    );
+    await act(async () => {
+      jest.advanceTimersByTime(CHAOS_ABLAUF.karte + 10);
+    });
+    expect(mockKlang.mock.calls.map((c) => c[0])).toEqual(['hammer3', 'chipsPlus', 'karte']);
+    await fireEvent.press(screen.getByTestId('chaos-weiter'));
+    expect(weiter).toHaveBeenCalled();
+  });
+
+  it('nennt die Grenze der Aufholjagd', async () => {
+    await render(<ChaosHinweis regel="aufholjagd" />);
+    expect(screen.getByTestId('chaos-hinweis')).toHaveTextContent(
+      /Chaos-Runde: Aufholjagd.*höchstens 300/,
+    );
+  });
+
+  it('zeigt vor dem Zwischenstand erst die Ankündigung, dann den Zwischenstand', async () => {
+    await render(
+      <ChaosVorZwischenstand chaos={{ runde: 2, regel: 'allesDoppelt' }}>
+        <Text>Stand</Text>
+      </ChaosVorZwischenstand>,
+    );
+    expect(screen.queryByText('Stand')).toBeNull();
+    expect(screen.getByText('Die nächste Runde ist eine Chaos-Runde!')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByTestId('chaos-weiter'));
+    expect(screen.getByText('Stand')).toBeOnTheScreen();
+  });
+
+  it('nennt im Zwischenstand, was die Regel jedem gebracht hat', async () => {
+    const z = partie();
+    const fertig = {
+      ...z,
+      rundeIndex: z.chaos!.runde,
+      chaos: { ...z.chaos!, regel: 'allesDoppelt' as const, wirkung: { s1: 120, s2: -40 } },
+    };
+    await render(<ChaosWirkung zustand={fertig} />);
+    expect(screen.getByTestId('chaos-wirkung')).toHaveTextContent(
+      'Chaos-Runde: Alles doppeltAda bekommt 120 Chips dazu.Ben verliert noch einmal 40 Chips.',
+    );
+    await render(<ChaosWirkung zustand={{ ...fertig, chaos: { ...fertig.chaos, wirkung: {} } }} />);
+    expect(screen.getByTestId('chaos-wirkung')).toHaveTextContent(/nichts verändert/);
+  });
+
+  it('Spielkarte der Chaos-Runde: nach der Ankündigung die ganze Karte mit der Regel', async () => {
+    const z = partie();
+    const dran: PartieZustand = { ...z, rundeIndex: z.chaos!.runde, phase: 'spielkarte' };
+    await render(<RundenStart zustand={dran} senden={jest.fn()} />);
+    // Erst die Walze.
+    await act(async () => {
+      jest.advanceTimersByTime(20_000);
+    });
+    expect(screen.getByTestId(`chaos-ankuendigung-${z.chaos!.regel}`)).toBeOnTheScreen();
+    await fireEvent.press(screen.getByTestId('chaos-weiter'));
+    expect(screen.getByTestId('chaos-hinweis')).toBeOnTheScreen();
+    expect(screen.getByTestId(`spielkarte-${z.plan[z.chaos!.runde]!.id}`)).toBeOnTheScreen();
+  });
+});

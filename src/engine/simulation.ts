@@ -379,6 +379,8 @@ export function spielePartie(
     inhalte: testInhalte(),
     // Alle drei Schwierigkeiten abwechselnd (Merk dir das, Buchstabensalat).
     schwierigkeit: ((seed % 3) + 1) as 1 | 2 | 3,
+    // Jede zweite Partie mit Chaos-Runde (DECISIONS.md „Chaos-Runde“).
+    chaos: seed % 2 === 0,
   });
   if (!start.ok)
     return { zustand: null, schritte: 0, abgelehnt: 0, fehler: [`Start: ${start.grund}`] };
@@ -412,6 +414,10 @@ export function spielePartie(
   }
   if (z.phase === 'endstand' && (!z.endstand || z.endstand.length !== z.spieler.length))
     fehler.push('Endstand unvollständig');
+  // Die Chaos-Runde hat gewirkt (DECISIONS.md „Chaos-Runde“), es sei denn, die Partie endete vorher.
+  if (z.phase === 'endstand' && z.chaos && !z.chaos.wirkung && z.rundeIndex > z.chaos.runde)
+    fehler.push('Chaos-Runde ohne Wirkung');
+  if (z.chaos && z.plan[z.chaos.runde]?.id === 'finale') fehler.push('Chaos-Runde im Finale');
   return { zustand: z, schritte, abgelehnt, fehler };
 }
 
