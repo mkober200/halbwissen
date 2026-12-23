@@ -25,6 +25,8 @@ type Props = {
   unten?: ReactNode;
   /** Inhalt senkrecht mittig, wenn er kürzer ist als der Bildschirm. */
   mittig?: boolean;
+  /** Titel im Kopfband etwas tiefer, mit mehr Luft nach oben (Lars 23.12.2026, „Modus wählen“). */
+  kopfTiefer?: boolean;
   testID?: string;
 };
 
@@ -41,6 +43,7 @@ export function Bildschirm({
   rechts,
   unten,
   mittig,
+  kopfTiefer,
   testID,
 }: Props) {
   const { t } = useTranslation();
@@ -58,7 +61,7 @@ export function Bildschirm({
         <View style={{ backgroundColor: mitKopf ? band.basis : undefined, paddingTop: rand.top }}>
           {mitKopf ? (
             <SchriftFarbeProvider value={textAufFlaeche}>
-              <View style={styles.kopf}>
+              <View style={[styles.kopf, kopfTiefer && styles.kopfTiefer]}>
                 {onZurueck ? (
                   <Taste
                     accessibilityRole="button"
@@ -131,6 +134,7 @@ const styles = StyleSheet.create({
     maxWidth: INHALT_MAX,
     alignSelf: 'center',
   },
+  kopfTiefer: { paddingTop: abstand.xl },
   zurueck: {
     width: TIPPFLAECHE_MIN,
     height: TIPPFLAECHE_MIN,
