@@ -1,6 +1,6 @@
 # Store-Texte (Entwurf)
 
-Stand: 22.12.2026. Entwurf für App Store (Apple) und Google Play. Noch nicht freigegeben.
+Stand: 23.12.2026. Entwurf für App Store (Apple) und Google Play. Noch nicht freigegeben.
 Grenzen in Klammern: Zeichen laut Apple bzw. Google. Die Texte für Apple stehen zusätzlich in
 `store.config.json` (EAS Metadata), damit sie später mit `eas metadata:push` hochgeladen werden können.
 
@@ -52,6 +52,8 @@ FÜR JEDE RUNDE DIE PASSENDEN FRAGEN
 • Über 8.000 Fragen, Begriffe und Aufgaben, alle auf Deutsch.
 • Leicht, Mittel oder Schwer: Ihr wählt vor jeder Partie, wie anspruchsvoll es wird. Mit dem Schalter 18+ kommen spicy Fragen dazu.
 • Joker und Hausregeln: Ihr bestimmt, wie ihr spielt.
+• Chaos-Runden: Überraschend gilt eine Sonderregel, zum Beispiel Alles doppelt oder Jackpot.
+• Nach der Siegerehrung teilt ihr das Ergebnis als Bild.
 • Jedes Spiel erklärt sich in einem kurzen Video, bevor es losgeht.
 
 KOSTENLOS ODER VOLLVERSION

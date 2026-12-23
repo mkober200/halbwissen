@@ -3423,3 +3423,9 @@ Format pro Eintrag:
   - Sprachregeln: „Spiele ganz normal mit“ statt „Spiel …“, „beim Geräuschemacher 2 statt 3 Geräuschemacher“. Die Spielkarte des Geräuschemachers („wählt eins“) bleibt vorerst, weil Spielkarte, Erklärbild und Sprechtext gleich lauten sollen; das neu zu vertonen ist Lars' Entscheidung.
   - Store-Fotos 1 (Start) und 2 (Einrichten) zeigten noch „26 Minispiele“ und „Alle 26 Spiele“; neu aufgenommen (alte in `alt/vor-23-12-27spiele/`).
 - **Begründung:** Lars am 23.12.2026: alles noch einmal zusammen prüfen, auch Lobby, Texte und Anleitung. Eindeutige Abweichungen zwischen Text und gebauter Regel werden behoben, Regeländerungen bleiben Lars' Entscheidung.
+
+## 2026-12-23 · Store-Text: Chaos-Runden und Ergebnis-Bild
+
+- **Betrifft:** `docs/store/store-texte.md`, `store.config.json` (Beschreibung, Abschnitt „Für jede Runde die passenden Fragen“)
+- **Entscheidung:** Zwei neue Punkte nach „Joker und Hausregeln“: „Chaos-Runden: Überraschend gilt eine Sonderregel, zum Beispiel Alles doppelt oder Jackpot.“ und „Nach der Siegerehrung teilt ihr das Ergebnis als Bild.“ Die Beschreibung hat damit 2.829 von 4.000 Zeichen. Die übrigen Vorschläge aus der Gesamtprüfung (Geräuschemacher „eines“ neu vertonen, drei Knapp-daneben-Listen ersetzen) werden nicht umgesetzt.
+- **Begründung:** Lars am 23.12.2026 auf die Vorschläge aus der Gesamtprüfung: „mach nur 3“.
