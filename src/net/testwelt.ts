@@ -50,6 +50,11 @@ export type WeltOptionen = {
   erstesSpiel?: SpielId;
   /** Ohne Joker geht es von der Spielkarte direkt ins Spiel. */
   joker?: boolean;
+  /**
+   * Nur `erstesSpiel`, so viele Runden ohne Finale: Das Spiel läuft am Stück (DECISIONS.md „Ein
+   * Spiel am Stück über mehrere Runden“).
+   */
+  amStueck?: number;
   /** Sieht, womit der Host die Partie anlegt (z. B. ob jemand die Vollversion hat). */
   beimAnlegen?: (einrichtung: Parameters<PartieAnleger>[0]) => void;
 };
@@ -66,8 +71,12 @@ export function testAnleger(zufall: Zufall, optionen: WeltOptionen = {}): Partie
       seed: zufall.ganz(2 ** 31),
       inhalte: testInhalte(),
       joker: optionen.joker ?? true,
+      ...(optionen.amStueck && optionen.erstesSpiel
+        ? { runden: optionen.amStueck, finale: false, nurSpiele: [optionen.erstesSpiel] }
+        : {}),
     });
-    if (!ergebnis.ok || !optionen.erstesSpiel) return Promise.resolve(ergebnis);
+    if (!ergebnis.ok || !optionen.erstesSpiel || optionen.amStueck)
+      return Promise.resolve(ergebnis);
     return Promise.resolve({
       ok: true as const,
       wert: mitErstemSpiel(ergebnis.wert, optionen.erstesSpiel),

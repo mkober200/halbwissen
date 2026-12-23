@@ -14,6 +14,8 @@ const proSpiel = Number(process.argv[2] ?? 20);
 const ersterSeed = Number(process.argv[3] ?? 1);
 const nur = process.env.SPIEL as SpielId | undefined;
 const rate = process.env.RATE ? Number(process.env.RATE) : undefined;
+/** AM_STUECK=3: jedes Spiel allein über 3 Runden am Stück (DECISIONS.md). */
+const amStueck = process.env.AM_STUECK ? Number(process.env.AM_STUECK) : undefined;
 
 async function main(): Promise<void> {
   const start = Date.now();
@@ -29,7 +31,7 @@ async function main(): Promise<void> {
     for (let i = 0; i < proSpiel; i += 1) {
       const seed = ersterSeed + partien;
       partien += 1;
-      const welt = jagdWelt(seed, { erstesSpiel: spiel });
+      const welt = jagdWelt(seed, { erstesSpiel: spiel, ...(amStueck ? { amStueck } : {}) });
       let lauf;
       try {
         lauf = await jageHaenger(seed, welt, {
