@@ -434,6 +434,10 @@ function Rahmen({
                   symbol={Hilfe}
                   beschriftung={t('partie.hilfe')}
                   onPress={onHilfe}
+                  // Während Joker-Ziehen und Walze würde die Spielkarte das Spiel verraten.
+                  gesperrt={
+                    z.phase === 'spielkarte' && plan?.id !== 'finale' && gelost !== rundenSchluessel
+                  }
                   testID="partie-hilfe"
                 />
               ) : null}
@@ -499,11 +503,13 @@ function KopfKnopf({
   symbol: Symbol,
   beschriftung,
   onPress,
+  gesperrt = false,
   testID,
 }: {
   symbol: Icon;
   beschriftung: string;
   onPress: () => void;
+  gesperrt?: boolean;
   testID: string;
 }) {
   const band = useBandFarbe();
@@ -511,8 +517,10 @@ function KopfKnopf({
     <Taste
       accessibilityRole="button"
       accessibilityLabel={beschriftung}
+      accessibilityState={{ disabled: gesperrt }}
+      disabled={gesperrt}
       onPress={onPress}
-      style={styles.symbolKnopf}
+      style={[styles.symbolKnopf, gesperrt && styles.gesperrt]}
       testID={testID}
     >
       <View style={[styles.kreis, { backgroundColor: band.kante }]}>
@@ -573,6 +581,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginRight: -abstand.xs,
   },
+  gesperrt: { opacity: 0.4 },
   kreis: {
     width: 40,
     height: 40,

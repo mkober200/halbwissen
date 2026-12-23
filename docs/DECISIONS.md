@@ -3210,3 +3210,18 @@ Format pro Eintrag:
 - **Betrifft:** DECISIONS „Fanfare bei der Siegerehrung“, `Podium`, `Endstand`
 - **Entscheidung:** Tippt man „Zum Start“ oder „Revanche“ oder verschwindet die Siegerehrung auf andere Weise, hört die Fanfare sofort auf, auch wenn sie noch nicht zu Ende ist (auch vor einer Werbung).
 - **Begründung:** Lars am 23.12.2026: „Der Sound von der Siegerehrung sollte direkt aufhören wenn man zurück zum Menü geht auch wenn es da noch nicht beendet ist.“
+
+## 2026-12-23 · Dasselbe Spiel mehrmals: ohne Walze weiter
+
+- **Betrifft:** Eigene Rundenzahl mit nur einem Spiel, „Ein Spiel am Stück über mehrere Runden“, Ein Handy und Lobby (`direktWeiter` in `src/engine/partie.ts`)
+- **Entscheidung:** Kommt dasselbe Spiel in der nächsten Runde direkt noch einmal, gibt es weder Walze noch Spielkarte oder Banner: Nach dem Zwischenstand startet die nächste Runde sofort. Das gilt jetzt auch für die Spiele, die nicht am Stück laufen (Summen und die Spiele ohne Durchgänge, z. B. Chipturm, Fachgebiet, Top 10); bei ihnen gibt es wie bisher nach jeder Runde einen Zwischenstand. Vor dem Finale kommt die Spielkarte wie sonst. Muss noch jemand einen Joker ziehen (neuer Spieler), kommt die Spielkarte ebenfalls.
+- **Begründung:** Lars am 23.12.2026: „Wenn man ein Spiel mehrmals spielt, ist noch falsch, es kommt wieder die Walze und alles von vorne. Wie gesagt, das muss weg, und man soll direkt das nächste Mal spielen können.“
+
+## 2026-12-23 · Walze: „?“ gesperrt, Ergebnis bleibt stehen, Spielkarte ohne Springen
+
+- **Betrifft:** „Auslosung als Walze“, Kopfband im Spiel (Ein Handy und Lobby), Spielkarte (`useKnappheit`)
+- **Entscheidung:**
+  - Während des Joker-Ziehens und der Walze ist der „?“-Knopf oben ausgegraut und lässt sich nicht drücken. Danach geht er wie bisher.
+  - Tippen auf die Walze springt sofort auf das geloste Spiel; es bleibt 1,1 s stehen wie am Ende eines normalen Laufs. Ein zweites Tippen geht gleich weiter. In der Lobby sehen die Mitspieler das Ergebnis ebenfalls noch 1,1 s, auch wenn der Host schon weitergeschaltet hat.
+  - Die Spielkarte erscheint erst, wenn feststeht, wie knapp sie gesetzt werden muss, und blendet dann kurz ein (0,15 s). Vorher sah man sie auf kleineren Handys in mehreren Stufen schrumpfen. Spätestens nach 0,9 s ist sie in jedem Fall zu sehen.
+- **Begründung:** Lars am 23.12.2026: „Man sollte während der Spielauslosung auch nicht auf den Fragezeichen-Knopf drücken können, weil man dann schon das Spiel sieht.“ „Immer wenn ein Spiel ausgewählt wird, springt die nächste Seite etwas, bis es passt. Kannst du das verbessern, dass es geschmeidig ist?“ „Mach, wenn eine Sache mit der Walze kam, dass sie dann eine Sekunde dasteht, bevor man auf die nächste Seite geht.“

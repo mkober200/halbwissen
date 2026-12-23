@@ -68,10 +68,15 @@ async function zurSpielkarte() {
   await ueberspringeAuslosung();
 }
 
-/** Die Auslosung (Walze) vor der Spielkarte per Tippen überspringen. */
+/**
+ * Die Auslosung (Walze) vor der Spielkarte per Tippen überspringen: Das erste Tippen zeigt das
+ * Ergebnis, das zweite geht weiter.
+ */
 async function ueberspringeAuslosung() {
-  const walze = screen.queryByTestId('auslosung');
-  if (walze) await fireEvent.press(walze);
+  for (let i = 0; i < 2; i += 1) {
+    const walze = screen.queryByTestId('auslosung');
+    if (walze) await fireEvent.press(walze);
+  }
 }
 
 /** Ein Schritt durch die Oberfläche: macht, was gerade zu tun ist. */

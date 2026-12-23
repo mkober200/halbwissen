@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import Animated, {
+  cancelAnimation,
   Easing,
   useAnimatedStyle,
   useSharedValue,
@@ -87,7 +88,8 @@ export function walzenKacheln(
  * Minispielen läuft durch, wird immer langsamer und bleibt unter der Markierung auf dem
  * gelosten Spiel stehen. Bei jeder Kachel, die die Mitte passiert, klackt ein Chip (eine
  * durchgehende Datei, walze.wav, damit kein Klack verloren geht). Tippen überspringt und
- * schaltet den Klang sofort ab. Mit „Bewegung reduzieren“ steht das Spiel sofort da.
+ * schaltet den Klang sofort ab: Das geloste Spiel steht dann sofort da und bleibt kurz stehen,
+ * ein zweites Tippen geht gleich weiter. Mit „Bewegung reduzieren“ steht das Spiel sofort da.
  */
 export function Auslosung({
   ziel,
@@ -95,6 +97,7 @@ export function Auslosung({
   aus,
   fest = false,
   hinweis,
+  anhalten = false,
   onFertig,
 }: {
   ziel: SpielId;
@@ -108,6 +111,8 @@ export function Auslosung({
   fest?: boolean;
   /** Text unter der Walze statt „Tippen überspringt“ (Lobby, Host). */
   hinweis?: string;
+  /** Lobby, Mitspieler: Der Host ist weiter; das Ergebnis noch kurz zeigen, dann `onFertig`. */
+  anhalten?: boolean;
   onFertig: () => void;
 }) {
   const { t } = useTranslation();
@@ -127,32 +132,57 @@ export function Auslosung({
   const startX = -KACHEL_BREITE / 2;
   const zielX = startX - zielIndex * SCHRITT;
   const x = useSharedValue(reduziert ? zielX : startX);
+  const timer = useRef<ReturnType<typeof setTimeout>[]>([]);
+  // Das geloste Spiel steht schon (am Ende des Laufs, nach Antippen oder weil der Host weiter ist).
+  const gehalten = useRef(reduziert);
+
+  /**
+   * Springt auf das geloste Spiel und lässt es kurz stehen, bevor es weitergeht (Lars 23.12.2026:
+   * „dass sie dann eine Sekunde da steht, bevor man auf die nächste Seite geht“).
+   */
+  const stehenLassen = (sofortFertig = false) => {
+    timer.current.forEach(clearTimeout);
+    timer.current = [];
+    if (sofortFertig) {
+      fertigRef.current();
+      return;
+    }
+    stoppeKlang('walze');
+    cancelAnimation(x);
+    x.value = zielX;
+    if (!gehalten.current) {
+      gehalten.current = true;
+      setSteht(true);
+      haptik('erfolg');
+    }
+    timer.current.push(setTimeout(() => fertigRef.current(), WALZE_HALTEN_MS));
+  };
 
   useEffect(() => {
-    const timer: ReturnType<typeof setTimeout>[] = [];
     if (reduziert) {
-      timer.push(setTimeout(() => fertigRef.current(), WALZE_REDUZIERT_MS));
-      return () => timer.forEach(clearTimeout);
+      timer.current.push(setTimeout(() => fertigRef.current(), WALZE_REDUZIERT_MS));
+      return () => timer.current.forEach(clearTimeout);
     }
     x.value = withTiming(zielX, { duration: WALZE_MS, easing: Easing.out(Easing.quad) });
     // Ein Klack für jede Kachel, die die Markierung passiert, erst schnell, dann immer seltener:
     // alles in einer Datei, im selben Takt wie die Bewegung (walzeTakt.ts).
     klang('walze');
-    timer.push(
-      setTimeout(() => {
-        setSteht(true);
-        haptik('erfolg');
-      }, WALZE_MS),
-    );
-    timer.push(setTimeout(() => fertigRef.current(), WALZE_MS + WALZE_HALTEN_MS));
+    timer.current.push(setTimeout(() => stehenLassen(), WALZE_MS));
     return () => {
-      timer.forEach(clearTimeout);
+      timer.current.forEach(clearTimeout);
       // Übersprungen oder weitergeschaltet (Lobby): kein Klack mehr danach.
       stoppeKlang('walze');
     };
     // Nur einmal pro Auslosung starten.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Lobby: Der Host ist schon weiter. Wer die Walze noch laufen sieht, bekommt das Ergebnis
+  // trotzdem kurz zu sehen.
+  useEffect(() => {
+    if (anhalten && !gehalten.current) stehenLassen();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [anhalten]);
 
   const laufStil = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));
   const karte = KARTEN[ziel];
@@ -162,8 +192,8 @@ export function Auslosung({
       style={styles.wurzel}
       onPress={() => {
         if (fest) return;
-        stoppeKlang('walze');
-        fertigRef.current();
+        // Erstes Tippen zeigt sofort das Ergebnis, ein zweites geht gleich weiter.
+        stehenLassen(gehalten.current);
       }}
       accessibilityRole={fest ? 'text' : 'button'}
       accessibilityLabel={
