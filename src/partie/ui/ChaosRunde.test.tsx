@@ -34,7 +34,7 @@ function partie(): PartieZustand {
       })),
       seed: 4,
       inhalte: testInhalte(),
-      chaos: true,
+      chaos: 1,
     }),
   );
 }
@@ -101,26 +101,28 @@ describe('Chaos-Runde in der Oberfläche (DECISIONS.md „Chaos-Runde“)', () =
 
   it('nennt im Zwischenstand, was die Regel jedem gebracht hat', async () => {
     const z = partie();
+    const c = z.chaosRunden![0]!;
     const fertig = {
       ...z,
-      rundeIndex: z.chaos!.runde,
-      chaos: { ...z.chaos!, regel: 'allesDoppelt' as const, wirkung: { s1: 120, s2: -40 } },
+      rundeIndex: c.runde,
+      chaosRunden: [{ ...c, regel: 'allesDoppelt' as const, wirkung: { s1: 120, s2: -40 } }],
     };
     await render(<ChaosWirkung zustand={fertig} />);
     expect(screen.getByTestId('chaos-wirkung')).toHaveTextContent(
       'Chaos-Runde: Alles doppeltAda bekommt 120 Chips dazu.Ben verliert noch einmal 40 Chips.',
     );
-    await render(<ChaosWirkung zustand={{ ...fertig, chaos: { ...fertig.chaos, wirkung: {} } }} />);
+    await render(<ChaosWirkung zustand={{ ...fertig, chaosRunden: [{ ...c, wirkung: {} }] }} />);
     expect(screen.getByTestId('chaos-wirkung')).toHaveTextContent(/nichts verändert/);
   });
 
   it('steht im Zwischenstand der Chaos-Runde', async () => {
     const z = partie();
+    const c = z.chaosRunden![0]!;
     const fertig: PartieZustand = {
       ...z,
       phase: 'zwischenstand',
-      rundeIndex: z.chaos!.runde,
-      chaos: { ...z.chaos!, regel: 'jackpot', wirkung: { s3: 200 } },
+      rundeIndex: c.runde,
+      chaosRunden: [{ ...c, regel: 'jackpot', wirkung: { s3: 200 } }],
     };
     await render(<Zwischenstand zustand={fertig} onWeiter={jest.fn()} />);
     expect(screen.getByTestId('chaos-wirkung')).toHaveTextContent(
@@ -130,15 +132,16 @@ describe('Chaos-Runde in der Oberfläche (DECISIONS.md „Chaos-Runde“)', () =
 
   it('Spielkarte der Chaos-Runde: nach der Ankündigung die ganze Karte mit der Regel', async () => {
     const z = partie();
-    const dran: PartieZustand = { ...z, rundeIndex: z.chaos!.runde, phase: 'spielkarte' };
+    const c = z.chaosRunden![0]!;
+    const dran: PartieZustand = { ...z, rundeIndex: c.runde, phase: 'spielkarte' };
     await render(<RundenStart zustand={dran} senden={jest.fn()} />);
     // Erst die Walze.
     await act(async () => {
       jest.advanceTimersByTime(20_000);
     });
-    expect(screen.getByTestId(`chaos-ankuendigung-${z.chaos!.regel}`)).toBeOnTheScreen();
+    expect(screen.getByTestId(`chaos-ankuendigung-${c.regel}`)).toBeOnTheScreen();
     await fireEvent.press(screen.getByTestId('chaos-weiter'));
     expect(screen.getByTestId('chaos-hinweis')).toBeOnTheScreen();
-    expect(screen.getByTestId(`spielkarte-${z.plan[z.chaos!.runde]!.id}`)).toBeOnTheScreen();
+    expect(screen.getByTestId(`spielkarte-${z.plan[c.runde]!.id}`)).toBeOnTheScreen();
   });
 });

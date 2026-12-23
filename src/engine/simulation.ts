@@ -4,6 +4,7 @@
  * Host-Menü. Geprüft wird nach jedem Schritt, dass nichts hängt und alle Regeln halten.
  */
 import { MINISPIELE, SPIEL_IDS } from '../games';
+import { CHAOS_WAHL } from './chaos';
 import { nochZiehen } from './joker';
 import { postenAbweichung } from './posten';
 import { stechenZufallsAktion } from './stechen';
@@ -379,8 +380,8 @@ export function spielePartie(
     inhalte: testInhalte(),
     // Alle drei Schwierigkeiten abwechselnd (Merk dir das, Buchstabensalat).
     schwierigkeit: ((seed % 3) + 1) as 1 | 2 | 3,
-    // Jede zweite Partie mit Chaos-Runde (DECISIONS.md „Chaos-Runde“).
-    chaos: seed % 2 === 0,
+    // Chaos-Runden aus, automatisch oder 1 bis 3 im Wechsel (DECISIONS.md „Chaos-Runde“).
+    chaos: CHAOS_WAHL[seed % CHAOS_WAHL.length],
   });
   if (!start.ok)
     return { zustand: null, schritte: 0, abgelehnt: 0, fehler: [`Start: ${start.grund}`] };
@@ -414,10 +415,14 @@ export function spielePartie(
   }
   if (z.phase === 'endstand' && (!z.endstand || z.endstand.length !== z.spieler.length))
     fehler.push('Endstand unvollständig');
-  // Die Chaos-Runde hat gewirkt (DECISIONS.md „Chaos-Runde“), es sei denn, die Partie endete vorher.
-  if (z.phase === 'endstand' && z.chaos && !z.chaos.wirkung && z.rundeIndex > z.chaos.runde)
-    fehler.push('Chaos-Runde ohne Wirkung');
-  if (z.chaos && z.plan[z.chaos.runde]?.id === 'finale') fehler.push('Chaos-Runde im Finale');
+  // Jede Chaos-Runde hat gewirkt (DECISIONS.md „Chaos-Runde“), es sei denn, die Partie endete vorher.
+  for (const c of z.chaosRunden ?? []) {
+    if (z.phase === 'endstand' && !c.wirkung && z.rundeIndex > c.runde)
+      fehler.push('Chaos-Runde ohne Wirkung');
+    if (z.plan[c.runde]?.id === 'finale') fehler.push('Chaos-Runde im Finale');
+  }
+  const runden = (z.chaosRunden ?? []).map((c) => c.runde);
+  if (new Set(runden).size !== runden.length) fehler.push('Zwei Chaos-Regeln in einer Runde');
   return { zustand: z, schritte, abgelehnt, fehler };
 }
 

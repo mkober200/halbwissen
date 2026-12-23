@@ -55,7 +55,11 @@ export function HausregelnZeile({ alle, lobby, testID = 'hausregeln-zeile' }: Pr
                   (finaleAn ? '' : ` ${t('hausregeln.ohneFinaleKurz')}`),
               ]),
           t(joker ? 'hausregeln.jokerAn' : 'hausregeln.jokerAus'),
-          t(chaos ? 'hausregeln.chaosAn' : 'hausregeln.chaosAus'),
+          chaos === 'aus'
+            ? t('hausregeln.chaosAus')
+            : chaos === 'auto'
+              ? t('hausregeln.chaosAuto')
+              : t('hausregeln.chaosAnzahl', { count: chaos }),
           t('hausregeln.tempoKurz', { tempo: t(`hausregeln.tempoStufe.${tempo}`) }),
           t('hausregeln.chipsKurz', { chips: startchips.toLocaleString('de-DE') }),
           t(wortfilter ? 'hausregeln.wortfilterAn' : 'hausregeln.wortfilterAus'),

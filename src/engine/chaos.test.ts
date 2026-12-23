@@ -1,9 +1,17 @@
 import type { SchaetzWetteZustand } from '../games/schaetzWette/logic';
 import { schaetzWette } from '../games/schaetzWette/logic';
-import { CHAOS_REGELN, type ChaosRegel, chaosWirkung, loseChaos } from './chaos';
+import {
+  CHAOS_REGELN,
+  chaosAnzahl,
+  type ChaosEinstellung,
+  type ChaosRegel,
+  chaosWirkung,
+  loseChaos,
+} from './chaos';
 import type { JokerTyp } from './joker';
 import {
   chaosAnkuendigen,
+  chaosDerRunde,
   direktWeiter,
   istChaosRunde,
   neuePartie,
@@ -20,7 +28,7 @@ import type { NeuerSpieler, SpielId } from './typen';
 const neu = (anzahl: number): NeuerSpieler[] =>
   Array.from({ length: anzahl }, (_, i) => ({ id: `s${i + 1}`, name: `S${i + 1}`, avatar: null }));
 
-function partie(chaos = true, seed = 1, anzahl = 4): PartieZustand {
+function partie(chaos: ChaosEinstellung = 1, seed = 1, anzahl = 4): PartieZustand {
   return ok(
     neuePartie({
       modus: 'einHandy',
@@ -33,6 +41,9 @@ function partie(chaos = true, seed = 1, anzahl = 4): PartieZustand {
   );
 }
 
+/** Die erste Chaos-Runde der Partie. */
+const erstes = (z: Pick<PartieZustand, 'chaosRunden'>) => z.chaosRunden![0]!;
+
 const tu = (z: PartieZustand, ...aktionen: PartieAktion[]) =>
   aktionen.reduce((stand, aktion) => ok(reducePartie(stand, aktion)), z);
 
@@ -41,12 +52,12 @@ function mitChaosJetzt(z: PartieZustand, regel: ChaosRegel | null, id: SpielId =
   const alle = [...z.plan, ...z.reserve];
   const eintrag = alle.find((p) => p.id === id)!;
   const alt = z.plan[0]!;
-  const { chaos: _weg, ...ohne } = z;
+  const { chaosRunden: _weg, ...ohne } = z;
   return {
     ...ohne,
     plan: z.plan.map((p, i) => (i === 0 ? eintrag : p.id === id ? alt : p)),
     reserve: z.reserve.map((r) => (r.id === id ? alt : r)),
-    ...(regel ? { chaos: { runde: 0, regel } } : {}),
+    ...(regel ? { chaosRunden: [{ runde: 0, regel }] } : {}),
   };
 }
 
@@ -92,30 +103,31 @@ const deltas = (z: PartieZustand) =>
 describe('Chaos-Runde auslosen', () => {
   it('lost eine Runde ab der dritten, nie das Finale, und gleich bei gleichem Seed', () => {
     for (let seed = 1; seed <= 200; seed += 1) {
-      const z = partie(true, seed);
-      expect(z.chaos).toBeDefined();
-      expect(z.chaos!.runde).toBeGreaterThanOrEqual(CHAOS.abRunde - 1);
-      expect(z.plan[z.chaos!.runde]!.id).not.toBe('finale');
-      expect(partie(true, seed).chaos).toEqual(z.chaos);
+      const z = partie(1, seed);
+      expect(z.chaosRunden).toHaveLength(1);
+      expect(erstes(z).runde).toBeGreaterThanOrEqual(CHAOS.abRunde - 1);
+      expect(z.plan[erstes(z).runde]!.id).not.toBe('finale');
+      expect(partie(1, seed).chaosRunden).toEqual(z.chaosRunden);
     }
   });
 
   it('kommt jede Regel vor', () => {
-    const regeln = new Set(Array.from({ length: 200 }, (_, i) => partie(true, i + 1).chaos!.regel));
+    const regeln = new Set(Array.from({ length: 200 }, (_, i) => erstes(partie(1, i + 1)).regel));
     expect([...regeln].sort()).toEqual([...CHAOS_REGELN].sort());
   });
 
   it('ist ohne Hausregel aus und ändert sonst nichts an der Partie', () => {
-    const ohne = partie(false, 5);
-    const mit = partie(true, 5);
-    expect(ohne.chaos).toBeUndefined();
-    const { chaos: _c, ...rest } = mit;
-    expect(rest).toEqual(ohne);
+    const ohne = partie('aus', 5);
+    expect(ohne.chaosRunden).toBeUndefined();
+    for (const wahl of ['auto', 1, 2, 3] as const) {
+      const { chaosRunden: _c, ...rest } = partie(wahl, 5);
+      expect(rest).toEqual(ohne);
+    }
   });
 
   it('nimmt bei kurzen Partien die zweite Runde, bei nur einer Runde keine', () => {
-    expect(loseChaos([{ id: 'a' }, { id: 'b' }, { id: 'finale' }], 1)?.runde).toBe(1);
-    expect(loseChaos([{ id: 'a' }, { id: 'finale' }], 1)).toBeNull();
+    expect(loseChaos([{ id: 'a' }, { id: 'b' }, { id: 'finale' }], 1)[0]?.runde).toBe(1);
+    expect(loseChaos([{ id: 'a' }, { id: 'finale' }], 1)).toEqual([]);
   });
 });
 
@@ -163,7 +175,7 @@ describe('Chaos-Runde in der Partie', () => {
   it('Alles doppelt verdoppelt Gewinn und Verlust und merkt sich die Wirkung', () => {
     const z = spieleSchaetzWette(tu(mitChaosJetzt(partie(), 'allesDoppelt'), { typ: 'losGehts' }));
     expect(deltas(z)).toEqual({ s1: -180, s2: 1020, s3: 300, s4: 0 });
-    expect(z.chaos!.wirkung).toEqual({ s1: -90, s2: 510, s3: 150 });
+    expect(erstes(z).wirkung).toEqual({ s1: -90, s2: 510, s3: 150 });
     expect(z.statistik['s2']?.['chaosGewinn']).toBe(510);
   });
 
@@ -207,11 +219,11 @@ describe('Chaos-Runde in der Partie', () => {
   });
 
   it('bleibt im öffentlichen Zustand verborgen, bis sie dran ist', () => {
-    const z = partie(true, 3);
-    expect(z.chaos!.runde).toBeGreaterThan(0);
-    expect('chaos' in oeffentlicherZustand(z)).toBe(false);
-    const dran = { ...z, rundeIndex: z.chaos!.runde };
-    expect(oeffentlicherZustand(dran).chaos).toEqual(z.chaos);
+    const z = partie(1, 3);
+    expect(erstes(z).runde).toBeGreaterThan(0);
+    expect('chaosRunden' in oeffentlicherZustand(z)).toBe(false);
+    const dran = { ...z, rundeIndex: erstes(z).runde };
+    expect(oeffentlicherZustand(dran).chaosRunden).toEqual(z.chaosRunden);
   });
 
   it('wird bei einem wiederholten Spiel immer mit der Spielkarte angekündigt', () => {
@@ -225,22 +237,22 @@ describe('Chaos-Runde in der Partie', () => {
         spieler: neu(4),
         seed: 2,
         inhalte: testInhalte(),
-        chaos: true,
+        chaos: 1,
         joker: false,
       }),
     );
     expect(z.plan.every((p) => p.id === 'fachgebiet' && !p.fortsetzung)).toBe(true);
-    const dran = { ...z, rundeIndex: z.chaos!.runde, phase: 'spielkarte' as const };
+    const dran = { ...z, rundeIndex: erstes(z).runde, phase: 'spielkarte' as const };
     expect(direktWeiter(dran)).toBe(false);
     expect(chaosAnkuendigen(dran)).toBe(true);
-    expect(direktWeiter({ ...dran, chaos: { ...z.chaos!, runde: 99 } })).toBe(true);
+    expect(direktWeiter({ ...dran, chaosRunden: [{ ...erstes(z), runde: 99 }] })).toBe(true);
   });
 
   it('fällt weg, wenn ein Spiel am Stück früher endet und danach das Finale kommt', () => {
     const l = spielePartie(480);
     expect(l.fehler).toEqual([]);
     const z = l.zustand!;
-    if (z.chaos) expect(z.plan[z.chaos.runde]!.id).not.toBe('finale');
+    for (const c of z.chaosRunden ?? []) expect(z.plan[c.runde]!.id).not.toBe('finale');
   });
 
   it('am Stück: angekündigt im Zwischenstand davor, wirkt nur in ihrer Runde', () => {
@@ -254,11 +266,11 @@ describe('Chaos-Runde in der Partie', () => {
         spieler: neu(4),
         seed: 2,
         inhalte: testInhalte(),
-        chaos: true,
+        chaos: 1,
       }),
     );
     expect(z.plan.slice(1).every((p) => p.fortsetzung)).toBe(true);
-    z = { ...z, chaos: { runde: 2, regel: 'jackpot' } };
+    z = { ...z, chaosRunden: [{ runde: 2, regel: 'jackpot' }] };
     z = tu(z, { typ: 'losGehts' });
     const gesehen: boolean[] = [];
     for (let i = 0; i < 2000 && z.phase !== 'endstand'; i += 1) {
@@ -279,6 +291,84 @@ describe('Chaos-Runde in der Partie', () => {
     }
     // Zwischenstand nach Runde 1 (Index 0): nein, nach Runde 2 (Index 1): ja, danach nein.
     expect(gesehen.slice(0, 3)).toEqual([false, true, false]);
-    expect(z.chaos!.wirkung).toEqual({ s2: CHAOS.jackpot });
+    expect(erstes(z).wirkung).toEqual({ s2: CHAOS.jackpot });
+  });
+});
+
+describe('Mehr Chaos-Runden bei mehr Runden', () => {
+  it('Auto: eine je 5 Runden, mindestens eine; fest 1 bis 3; aus keine', () => {
+    expect([3, 6, 8, 10, 12, 15, 20].map((n) => chaosAnzahl('auto', n))).toEqual([
+      1, 1, 1, 2, 2, 3, 4,
+    ]);
+    expect(chaosAnzahl('aus', 20)).toBe(0);
+    expect(chaosAnzahl(2, 6)).toBe(2);
+  });
+
+  it('Auto bei Kurz, Normal, Lang: 1, 1 und 2 Chaos-Runden', () => {
+    for (const [laenge, erwartet] of [
+      ['kurz', 1],
+      ['normal', 1],
+      ['lang', 2],
+    ] as const) {
+      for (let seed = 1; seed <= 50; seed += 1) {
+        const z = ok(
+          neuePartie({
+            modus: 'einHandy',
+            laenge,
+            spieler: neu(4),
+            seed,
+            inhalte: testInhalte(),
+            chaos: 'auto',
+          }),
+        );
+        expect(z.chaosRunden).toHaveLength(erwartet);
+      }
+    }
+  });
+
+  it('mehrere: verschiedene Runden, nicht hintereinander, nie Finale, Regeln verschieden', () => {
+    for (let seed = 1; seed <= 200; seed += 1) {
+      const z = partie(3, seed);
+      const runden = z.chaosRunden!.map((c) => c.runde);
+      expect(runden).toHaveLength(3);
+      expect([...runden].sort((a, b) => a - b)).toEqual(runden);
+      for (const [i, r] of runden.entries()) {
+        expect(r).toBeGreaterThanOrEqual(CHAOS.abRunde - 1);
+        expect(z.plan[r]!.id).not.toBe('finale');
+        if (i > 0) expect(r - runden[i - 1]!).toBeGreaterThan(1);
+      }
+      expect(new Set(z.chaosRunden!.map((c) => c.regel)).size).toBe(3);
+    }
+  });
+
+  it('passen nicht genug auseinander, liegen sie auch nebeneinander; sonst weniger', () => {
+    const plan = [
+      { id: 'a' },
+      { id: 'b' },
+      { id: 'c' },
+      { id: 'd' },
+      { id: 'e' },
+      { id: 'finale' },
+    ];
+    expect(loseChaos(plan, 7, 3).map((c) => c.runde)).toEqual([2, 3, 4]);
+    expect(loseChaos(plan, 7, 5)).toHaveLength(3);
+  });
+
+  it('jede wirkt in ihrer Runde; die nächste bleibt verborgen, bis sie dran ist', () => {
+    const start = mitChaosJetzt(partie('aus'), 'jackpot');
+    let z: PartieZustand = {
+      ...start,
+      chaosRunden: [
+        { runde: 0, regel: 'jackpot' },
+        { runde: 2, regel: 'sicherheitsnetz' },
+      ],
+    };
+    z = spieleSchaetzWette(tu(z, { typ: 'losGehts' }));
+    expect(chaosDerRunde(z)!.wirkung).toEqual({ s2: CHAOS.jackpot });
+    expect(chaosDerRunde(z, 2)!.wirkung).toBeUndefined();
+    expect(oeffentlicherZustand(z).chaosRunden).toEqual([z.chaosRunden![0]]);
+    const spaeter = { ...z, rundeIndex: 2, phase: 'spielkarte' as const };
+    expect(chaosAnkuendigen(spaeter)).toBe(true);
+    expect(oeffentlicherZustand(spaeter).chaosRunden).toEqual(z.chaosRunden);
   });
 });

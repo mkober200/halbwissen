@@ -5,7 +5,7 @@ import { BackHandler, KeyboardAvoidingView, Modal, Platform, StyleSheet, View } 
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { doppelterEinsatz, halbierteZeit, JOKER_TYPEN } from '@/engine/joker';
-import { nochNichtBereit } from '@/engine/partie';
+import { chaosDerRunde, nochNichtBereit } from '@/engine/partie';
 import type { PartieAktion, PartieZustand } from '@/engine/partie';
 import type { OeffentlichePartie } from '@/engine/sicht';
 import type { FinaleAnsicht, FinaleEigenes } from '@/games/finale/logic';
@@ -645,7 +645,7 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
 
   // Chaos-Runde (DECISIONS.md „Chaos-Runde“): nach der Walze auf jedem Handy die Ankündigung,
   // danach steht die Regel über den Jokern. Nach einem Veto nicht noch einmal.
-  const chaos = partie.chaos && partie.chaos.runde === partie.rundeIndex ? partie.chaos : undefined;
+  const chaos = chaosDerRunde(partie);
   if (chaos && !chaosGezeigt && partie.joker.runde.length === 0) {
     return <ChaosAnkuendigung regel={chaos.regel} onWeiter={() => setChaosGezeigt(true)} />;
   }
@@ -837,7 +837,7 @@ function Inhalt({
         // „Chaos-Runde“).
         <ChaosVorZwischenstand
           key={`zwischenstand-${partie.rundeIndex}`}
-          chaos={partie.chaosAnkuendigen ? partie.chaos : null}
+          chaos={partie.chaosAnkuendigen ? chaosDerRunde(partie, partie.rundeIndex + 1) : null}
         >
           <Spannung trommel>
             {/* Beim Host geht es nach 5 Sekunden von selbst weiter; seine Sitzung zählt mit. */}

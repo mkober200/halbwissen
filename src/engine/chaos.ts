@@ -1,6 +1,6 @@
 /**
- * Chaos-Runde (DECISIONS.md „Chaos-Runde“): Einmal pro Partie gilt in einer zufälligen Runde eine
- * Sonderregel. Sie wirkt auf das, was jeder in der Runde gewonnen oder verloren hat, und darum in
+ * Chaos-Runde (DECISIONS.md „Chaos-Runde“, „Mehr Chaos-Runden bei mehr Runden“): In einer oder
+ * mehreren zufälligen Runden der Partie gilt eine Sonderregel. Sie wirkt auf das, was jeder in der Runde gewonnen oder verloren hat, und darum in
  * jedem Spiel gleich. Reines TypeScript; die Partie (`partie.ts`) ruft diese Hilfen am Ende der
  * Runde auf, vor dem Taschendieb.
  */
@@ -19,24 +19,80 @@ export type ChaosZustand = {
   wirkung?: Record<SpielerId, number>;
 };
 
+/**
+ * Hausregel „Chaos-Runden“: aus, automatisch (nach Rundenzahl) oder eine feste Anzahl
+ * (DECISIONS.md „Mehr Chaos-Runden bei mehr Runden“).
+ */
+export const CHAOS_WAHL = ['aus', 'auto', 1, 2, 3] as const;
+export type ChaosEinstellung = (typeof CHAOS_WAHL)[number];
+
 type Planeintrag = { id: string };
 
 /**
- * Lost die Chaos-Runde aus: eine Runde ab der dritten, nie das Finale. Gibt es keine solche Runde,
- * ab der zweiten; sonst keine Chaos-Runde. Auch eine Runde, in der ein Spiel am Stück weiterläuft,
- * kann es sein; dann kündigt der Zwischenstand davor sie an. Der Zufall hängt nur am Seed der
- * Partie, damit das Auslosen alles andere unverändert lässt.
+ * Wie viele Chaos-Runden die Partie haben soll. Automatisch: eine je volle `CHAOS.rundenProChaos`
+ * Runden (Finale mitgezählt), mindestens eine; bei 6, 8 und 10 Runden
+ * also 1, 1 und 2.
  */
-export function loseChaos(plan: readonly Planeintrag[], seed: number): ChaosZustand | null {
+export function chaosAnzahl(einstellung: ChaosEinstellung, runden: number): number {
+  if (einstellung === 'aus') return 0;
+  if (einstellung === 'auto') return Math.max(1, Math.floor(runden / CHAOS.rundenProChaos));
+  return einstellung;
+}
+
+/**
+ * Lost die Chaos-Runden aus: Runden ab der dritten, nie das Finale. Gibt es keine solche Runde,
+ * ab der zweiten; sonst keine Chaos-Runde. Auch eine Runde, in der ein Spiel am Stück weiterläuft,
+ * kann es sein; dann kündigt der Zwischenstand davor sie an. Mehrere Chaos-Runden liegen möglichst
+ * nicht direkt hintereinander, und ihre Regeln wiederholen sich erst, wenn alle vier dran waren.
+ * Passen nicht so viele in die Partie, gibt es weniger. Der Zufall hängt nur am Seed der Partie,
+ * damit das Auslosen alles andere unverändert lässt. Sortiert nach Runde.
+ */
+export function loseChaos(plan: readonly Planeintrag[], seed: number, anzahl = 1): ChaosZustand[] {
   const moeglich = (ab: number) =>
     plan.flatMap((p, i) => (i >= ab && p.id !== 'finale' ? [i] : []));
   const kandidaten = moeglich(CHAOS.abRunde - 1);
   const liste = kandidaten.length > 0 ? kandidaten : moeglich(1);
-  if (liste.length === 0) return null;
+  if (liste.length === 0 || anzahl <= 0) return [];
   const zufall = new Zufall((seed ^ 0x6368616f) >>> 0);
-  const runde = zufall.waehle(liste);
-  const regel = zufall.waehle(CHAOS_REGELN);
-  return { runde, regel };
+  const gewaehlt: ChaosZustand[] = [];
+  let regeln: ChaosRegel[] = [...CHAOS_REGELN];
+  while (gewaehlt.length < anzahl) {
+    const belegt = gewaehlt.map((c) => c.runde);
+    const frei = liste.filter((i) => !belegt.includes(i));
+    const abseits = frei.filter((i) => !belegt.some((r) => Math.abs(r - i) === 1));
+    // Nur Runden, nach denen der Rest noch abseits Platz hat.
+    const fern = abseits.filter(
+      (i) => platzAbseits(liste, [...belegt, i]) >= anzahl - gewaehlt.length - 1,
+    );
+    const auswahl = fern.length > 0 ? fern : abseits.length > 0 ? abseits : frei;
+    if (auswahl.length === 0) break;
+    const runde = zufall.waehle(auswahl);
+    const regel = zufall.waehle(regeln);
+    regeln = regeln.filter((r) => r !== regel);
+    if (regeln.length === 0) regeln = [...CHAOS_REGELN];
+    gewaehlt.push({ runde, regel });
+  }
+  return gewaehlt.sort((a, b) => a.runde - b.runde);
+}
+
+/**
+ * Wie viele Runden aus `liste` (aufsteigend) noch dazukommen können, ohne neben einer belegten oder
+ * einer anderen neuen zu liegen: je Lücke aus `n` aufeinanderfolgenden Runden höchstens ⌈n/2⌉.
+ */
+function platzAbseits(liste: readonly number[], belegt: readonly number[]): number {
+  let platz = 0;
+  let lauf = 0;
+  let zuvor = Number.NaN;
+  for (const i of liste) {
+    const gesperrt = belegt.some((r) => Math.abs(r - i) <= 1);
+    if (gesperrt || i !== zuvor + 1) {
+      platz += Math.ceil(lauf / 2);
+      lauf = 0;
+    }
+    if (!gesperrt) lauf += 1;
+    zuvor = i;
+  }
+  return platz + Math.ceil(lauf / 2);
 }
 
 /**

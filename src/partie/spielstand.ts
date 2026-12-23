@@ -5,6 +5,7 @@
  */
 import type { Spielstufe } from '../content/ziehen';
 import type { Verlauf } from '../engine/auswahl';
+import type { ChaosEinstellung } from '../engine/chaos';
 import type { PartieZustand } from '../engine/partie';
 import type { Startchips } from '../engine/scoring';
 import type { Tempo } from '../engine/timer';
@@ -35,8 +36,8 @@ export type Einrichtung = {
   tempo?: Tempo;
   startchips?: Startchips;
   wortfilter?: boolean;
-  /** Hausregel „Chaos-Runde“; ohne Angabe aus (ältere Stände). */
-  chaos?: boolean;
+  /** Hausregel „Chaos-Runden“; ohne Angabe aus (ältere Stände). */
+  chaos?: ChaosEinstellung;
 };
 
 export type Spielstand = {

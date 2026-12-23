@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { setzeEinstellung, useEinstellung } from '@/einstellungen/store';
 import { ZUSATZPAKETE } from '@/entitlements';
+import { CHAOS_WAHL } from '@/engine/chaos';
 import { SAEULEN } from '@/engine/saeulen';
 import { RUNDEN_FREI, type Startchips, SPIELER_MIN, STARTCHIPS_WAHL } from '@/engine/scoring';
 import { TEMPI, type TempoName } from '@/engine/timer';
@@ -91,19 +92,32 @@ export default function Hausregeln() {
           testID="hausregeln-joker"
         />
         <Schalter
-          titel={t('hausregeln.chaos')}
-          beschreibung={t('hausregeln.chaosBeschreibung')}
-          wert={chaos}
-          onAendern={(wert) => void setzeEinstellung('chaos', wert)}
-          testID="hausregeln-chaos"
-        />
-        <Schalter
           titel={t('hausregeln.wortfilter')}
           beschreibung={t('hausregeln.wortfilterBeschreibung')}
           wert={wortfilter}
           onAendern={(wert) => void setzeEinstellung('wortfilter', wert)}
           testID="hausregeln-wortfilter"
         />
+      </Karte>
+
+      <Karte style={styles.gruppe}>
+        <Schrift art="textFett">{t('hausregeln.chaos')}</Schrift>
+        <Auswahl<string>
+          beschriftung={t('hausregeln.chaos')}
+          wert={String(chaos)}
+          onWahl={(wert) =>
+            void setzeEinstellung('chaos', CHAOS_WAHL.find((w) => String(w) === wert) ?? 'auto')
+          }
+          kompakt
+          optionen={CHAOS_WAHL.map((w) => ({
+            wert: String(w),
+            titel: typeof w === 'number' ? String(w) : t(`hausregeln.chaosWahl.${w}`),
+          }))}
+          testID="hausregeln-chaos"
+        />
+        <Schrift art="klein" gedaempft>
+          {t('hausregeln.chaosBeschreibung')}
+        </Schrift>
       </Karte>
 
       <Karte style={styles.gruppe}>

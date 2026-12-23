@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { istChaosRunde, type PartieAktion, type PartieZustand } from '@/engine/partie';
+import { chaosDerRunde, type PartieAktion, type PartieZustand } from '@/engine/partie';
 import { MINISPIELE } from '@/games';
 import { KARTEN, prinzipText } from '@/games/karten';
 import { rundeBekannt, usePartieStore } from '@/partie/store';
@@ -42,7 +42,7 @@ export function RundenStart({
   const [gelost, setGelost] = useState(plan?.id === 'finale');
   // Chaos-Runde (DECISIONS.md „Chaos-Runde“): nach der Walze die Ankündigung, danach immer die
   // ganze Spielkarte mit der Regel. Nach einem Veto nicht noch einmal.
-  const chaos = istChaosRunde(z) ? z.chaos : undefined;
+  const chaos = chaosDerRunde(z);
   const [chaosGezeigt, setChaosGezeigt] = useState(() => z.joker.runde.length > 0);
   if (!plan) return null;
   if (!gelost && plan.id !== 'finale') {

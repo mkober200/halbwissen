@@ -814,10 +814,10 @@
       "p3": "Ohne Joker spielen: in den Hausregeln ausschalten."
     },
     "chaos": {
-      "titel": "Chaos-Runde",
-      "p1": "Einmal pro Partie wird überraschend eine Runde zur Chaos-Runde, nie das Finale. Gleich nach der Auslosung erfahrt ihr die Sonderregel, noch bevor ihr Joker einsetzt.",
+      "titel": "Chaos-Runden",
+      "p1": "In einer oder mehreren Runden gilt überraschend eine Sonderregel, nie im Finale. Wie viele es sind, stellt ihr in den Hausregeln ein: Auto heißt eine Chaos-Runde pro 5 Runden, bei 6 und 8 Runden also eine, bei 10 Runden zwei. Gleich nach der Auslosung erfahrt ihr die Regel, noch bevor ihr Joker einsetzt.",
       "p2": "Alles doppelt: Jedes Plus und jedes Minus der Runde zählt doppelt. Sicherheitsnetz: Niemand verliert Chips. Aufholjagd: Wer vor der Runde Letzter ist, bekommt so viel dazu, wie der Beste der Runde gewonnen hat, höchstens 300. Jackpot: Wer in der Runde am meisten gewinnt, bekommt 200 obendrauf; bei Gleichstand wird geteilt.",
-      "p3": "Mit „Doppelter Einsatz“ zählen deine Gewinne bei „Alles doppelt“ vierfach. Der Taschendieb rechnet zuletzt, also mit allem, was die Chaos-Runde gebracht hat. Ohne Chaos-Runde spielen: in den Hausregeln ausschalten."
+      "p3": "Mit „Doppelter Einsatz“ zählen deine Gewinne bei „Alles doppelt“ vierfach. Der Taschendieb rechnet zuletzt, also mit allem, was die Chaos-Runde gebracht hat. Ohne Chaos-Runden spielen: in den Hausregeln auf „Aus“ stellen."
     },
     "sonderregeln": {
       "titel": "Besondere Regeln",
@@ -1916,10 +1916,16 @@
     "einigeSpiele": "{{anzahl}} von {{von}} Spielen",
     "jokerAn": "Joker an",
     "jokerAus": "Joker aus",
-    "chaos": "Chaos-Runde",
-    "chaosBeschreibung": "An: Einmal pro Partie gilt in einer zufälligen Runde überraschend eine Sonderregel, z. B. „Alles doppelt“ oder „Jackpot“. Aus: Alle Runden laufen normal.",
-    "chaosAn": "Chaos-Runde an",
-    "chaosAus": "Chaos-Runde aus",
+    "chaos": "Chaos-Runden",
+    "chaosBeschreibung": "In zufälligen Runden gilt überraschend eine Sonderregel, z. B. „Alles doppelt“ oder „Jackpot“. Auto: eine Chaos-Runde pro 5 Runden, bei 6 und 8 Runden also eine, bei 10 Runden zwei. Nie im Finale.",
+    "chaosWahl": {
+      "aus": "Aus",
+      "auto": "Auto"
+    },
+    "chaosAuto": "Chaos-Runden automatisch",
+    "chaosAnzahl_one": "{{count}} Chaos-Runde",
+    "chaosAnzahl_other": "{{count}} Chaos-Runden",
+    "chaosAus": "Chaos-Runden aus",
     "wortfilter": "Wortfilter",
     "wortfilterBeschreibung": "An: Schimpfwörter in eingetippten Antworten (z. B. Exot, Einer Meinung, Erfundene Wahrheit) werden als *** gezeigt und zählen nicht. Aus: Alles wird so gezeigt, wie es eingetippt wurde.",
     "wortfilterAn": "Wortfilter an",

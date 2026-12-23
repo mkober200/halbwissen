@@ -16,7 +16,7 @@ import Animated, {
 
 import { CHAOS_REGELN, type ChaosRegel, type ChaosZustand } from '@/engine/chaos';
 import { zeitFuer } from '@/partie/walzeTakt';
-import type { PartieZustand } from '@/engine/partie';
+import { chaosDerRunde, type PartieZustand } from '@/engine/partie';
 import { CHAOS } from '@/engine/scoring';
 import { Knopf } from '@/ui/Knopf';
 import { useKlang } from '@/ui/klang';
@@ -488,8 +488,8 @@ export function ChaosVorZwischenstand({
 /** Im Zwischenstand der Chaos-Runde: was die Regel jedem gebracht hat. */
 export function ChaosWirkung({ zustand: z }: { zustand: PartieZustand }) {
   const { t } = useTranslation();
-  const chaos = z.chaos;
-  if (!chaos?.wirkung || chaos.runde !== z.rundeIndex) return null;
+  const chaos = chaosDerRunde(z);
+  if (!chaos?.wirkung) return null;
   const name = (id: string) => z.spieler.find((s) => s.id === id)?.name ?? '';
   const eintraege = Object.entries(chaos.wirkung).filter(([id, d]) => d !== 0 && name(id));
   return (

@@ -111,7 +111,13 @@ export const TASCHENDIEB = { anteil: 0.5, hoechstens: 300 } as const;
  * Chaos-Runde (DECISIONS.md „Chaos-Runde“): frühestens in dieser Runde (ab der dritten), Jackpot für
  * den Rundenbesten, Aufholjagd höchstens so viel.
  */
-export const CHAOS = { abRunde: 3, jackpot: 200, aufholjagdHoechstens: 300 } as const;
+export const CHAOS = {
+  abRunde: 3,
+  jackpot: 200,
+  aufholjagdHoechstens: 300,
+  /** Hausregel „Chaos-Runden“ automatisch: eine je volle 5 Runden, mindestens eine. */
+  rundenProChaos: 5,
+} as const;
 
 /**
  * Glaubst du mir?: Höchstbonus für den Sprecher pro Auftritt (Wunsch des Nutzers vom 21.12.2026,

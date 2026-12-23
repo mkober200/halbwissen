@@ -18,6 +18,7 @@ import {
   aktuellerPlan,
   chaosAnkuendigen,
   durchgangDerRunde,
+  chaosDerRunde,
   istChaosRunde,
   type PartieAktion,
   type PartieZustand,
@@ -248,7 +249,7 @@ function Inhalt({ zustand: z, weiter }: { zustand: PartieZustand; weiter: () => 
       return (
         <ChaosVorZwischenstand
           key={`zwischenstand-${z.rundeIndex}`}
-          chaos={chaosAnkuendigen(z) ? z.chaos : null}
+          chaos={chaosAnkuendigen(z) ? chaosDerRunde(z, z.rundeIndex + 1) : null}
         >
           <Spannung trommel>
             <Zwischenstand zustand={z} onWeiter={weiter} />

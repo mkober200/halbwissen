@@ -1,6 +1,6 @@
 import '@/i18n';
 
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen, within } from '@testing-library/react-native';
 
 import { STANDARD_EINSTELLUNGEN } from '@/einstellungen/schema';
 import { useEinstellungsStore } from '@/einstellungen/store';
@@ -31,6 +31,18 @@ describe('Hausregeln', () => {
     expect(screen.getByText('1,5× Zeit')).toBeOnTheScreen();
     await fireEvent.press(screen.getByText('1.500'));
     expect(werte().startchips).toBe(1500);
+  });
+
+  it('stellt die Zahl der Chaos-Runden ein oder schaltet sie aus (erst Auto)', async () => {
+    await render(<Hausregeln />);
+    expect(werte().chaos).toBe('auto');
+    const chaos = within(screen.getByTestId('hausregeln-chaos'));
+    await fireEvent.press(chaos.getByText('Aus'));
+    expect(werte().chaos).toBe('aus');
+    await fireEvent.press(chaos.getByText('2'));
+    expect(werte().chaos).toBe(2);
+    await fireEvent.press(chaos.getByText('Auto'));
+    expect(werte().chaos).toBe('auto');
   });
 
   it('Timer rechnen mit dem Tempo, feste Zeiten nicht', async () => {
