@@ -20,10 +20,10 @@ export type ChaosZustand = {
 };
 
 /**
- * Hausregel „Chaos-Runden“: aus, automatisch (nach Rundenzahl) oder eine feste Anzahl
+ * Hausregel „Chaos-Runden“: aus, automatisch (nach Rundenzahl) oder eine feste Anzahl 1 bis 5
  * (DECISIONS.md „Mehr Chaos-Runden bei mehr Runden“).
  */
-export const CHAOS_WAHL = ['aus', 'auto', 1, 2, 3] as const;
+export const CHAOS_WAHL = ['aus', 'auto', 1, 2, 3, 4, 5] as const;
 export type ChaosEinstellung = (typeof CHAOS_WAHL)[number];
 
 type Planeintrag = { id: string };

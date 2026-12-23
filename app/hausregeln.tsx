@@ -59,6 +59,9 @@ export default function Hausregeln() {
   const [grenze, setGrenze] = useState<AbwahlGrenze | null>(null);
   const aktiv = aktiveSpiele(alle, abgewaehlt, vollversion);
 
+  const waehleChaos = (wert: string) =>
+    void setzeEinstellung('chaos', CHAOS_WAHL.find((w) => String(w) === wert) ?? 'auto');
+
   const speichere = (neu: string[] | AbwahlGrenze) => {
     if (typeof neu === 'string') {
       setGrenze(neu);
@@ -102,18 +105,27 @@ export default function Hausregeln() {
 
       <Karte style={styles.gruppe}>
         <Schrift art="textFett">{t('hausregeln.chaos')}</Schrift>
+        {/* Oben Aus und Auto, darunter die feste Zahl 1 bis 5 (jede Taste breit genug). */}
         <Auswahl<string>
           beschriftung={t('hausregeln.chaos')}
           wert={String(chaos)}
-          onWahl={(wert) =>
-            void setzeEinstellung('chaos', CHAOS_WAHL.find((w) => String(w) === wert) ?? 'auto')
-          }
-          kompakt
-          optionen={CHAOS_WAHL.map((w) => ({
-            wert: String(w),
-            titel: typeof w === 'number' ? String(w) : t(`hausregeln.chaosWahl.${w}`),
+          onWahl={waehleChaos}
+          optionen={CHAOS_WAHL.filter((w) => typeof w === 'string').map((w) => ({
+            wert: w,
+            titel: t(`hausregeln.chaosWahl.${w}`),
           }))}
           testID="hausregeln-chaos"
+        />
+        <Auswahl<string>
+          beschriftung={t('hausregeln.chaosFest')}
+          wert={String(chaos)}
+          onWahl={waehleChaos}
+          kompakt
+          optionen={CHAOS_WAHL.filter((w) => typeof w === 'number').map((w) => ({
+            wert: String(w),
+            titel: String(w),
+          }))}
+          testID="hausregeln-chaos-anzahl"
         />
         <Schrift art="klein" gedaempft>
           {t('hausregeln.chaosBeschreibung')}

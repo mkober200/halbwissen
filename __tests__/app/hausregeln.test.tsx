@@ -39,8 +39,9 @@ describe('Hausregeln', () => {
     const chaos = within(screen.getByTestId('hausregeln-chaos'));
     await fireEvent.press(chaos.getByText('Aus'));
     expect(werte().chaos).toBe('aus');
-    await fireEvent.press(chaos.getByText('2'));
-    expect(werte().chaos).toBe(2);
+    const anzahl = within(screen.getByTestId('hausregeln-chaos-anzahl'));
+    await fireEvent.press(anzahl.getByText('5'));
+    expect(werte().chaos).toBe(5);
     await fireEvent.press(chaos.getByText('Auto'));
     expect(werte().chaos).toBe('auto');
   });

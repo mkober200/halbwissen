@@ -70,10 +70,11 @@ describe('Schema der Einstellungen (SPEC 15.1)', () => {
     expect(gelesen.schwierigkeit).toBe(3);
   });
 
-  it('Chaos-Runden: früher an/aus wird automatisch/aus, sonst Aus, Auto oder 1 bis 3', () => {
+  it('Chaos-Runden: früher an/aus wird automatisch/aus, sonst Aus, Auto oder 1 bis 5', () => {
     expect(leseEinstellungen({ chaos: true }).chaos).toBe('auto');
     expect(leseEinstellungen({ chaos: false }).chaos).toBe('aus');
     expect(leseEinstellungen({ chaos: 2 }).chaos).toBe(2);
+    expect(leseEinstellungen({ chaos: 5 }).chaos).toBe(5);
     expect(leseEinstellungen({ chaos: 7 }).chaos).toBe('auto');
   });
 

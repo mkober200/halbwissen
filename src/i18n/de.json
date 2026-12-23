@@ -1922,6 +1922,7 @@
       "aus": "Aus",
       "auto": "Auto"
     },
+    "chaosFest": "Feste Zahl an Chaos-Runden",
     "chaosAuto": "Chaos-Runden automatisch",
     "chaosAnzahl_one": "{{count}} Chaos-Runde",
     "chaosAnzahl_other": "{{count}} Chaos-Runden",

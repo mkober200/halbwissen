@@ -89,12 +89,20 @@ export const einstellungenSchema = z.object({
   wortfilter: z.boolean().catch(false),
   /**
    * Hausregel „Chaos-Runden“ (DECISIONS.md „Mehr Chaos-Runden bei mehr Runden“): aus, automatisch
-   * nach Rundenzahl oder 1 bis 3; erst automatisch. Früher an/aus: an = automatisch.
+   * nach Rundenzahl oder 1 bis 5; erst automatisch. Früher an/aus: an = automatisch.
    */
   chaos: z
     .preprocess(
       (wert) => (wert === true ? 'auto' : wert === false ? 'aus' : wert),
-      z.union([z.literal('aus'), z.literal('auto'), z.literal(1), z.literal(2), z.literal(3)]),
+      z.union([
+        z.literal('aus'),
+        z.literal('auto'),
+        z.literal(1),
+        z.literal(2),
+        z.literal(3),
+        z.literal(4),
+        z.literal(5),
+      ]),
     )
     .catch('auto'),
   /**
