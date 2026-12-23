@@ -296,18 +296,18 @@ describe('Chaos-Runde in der Partie', () => {
 });
 
 describe('Mehr Chaos-Runden bei mehr Runden', () => {
-  it('Auto: eine je 5 Runden, mindestens eine; fest 1 bis 3; aus keine', () => {
+  it('Auto: eine je 4 Runden, mindestens eine; fest 1 bis 3; aus keine', () => {
     expect([3, 6, 8, 10, 12, 15, 20].map((n) => chaosAnzahl('auto', n))).toEqual([
-      1, 1, 1, 2, 2, 3, 4,
+      1, 1, 2, 2, 3, 3, 5,
     ]);
     expect(chaosAnzahl('aus', 20)).toBe(0);
     expect(chaosAnzahl(2, 6)).toBe(2);
   });
 
-  it('Auto bei Kurz, Normal, Lang: 1, 1 und 2 Chaos-Runden', () => {
+  it('Auto bei Kurz, Normal, Lang: 1, 2 und 2 Chaos-Runden', () => {
     for (const [laenge, erwartet] of [
       ['kurz', 1],
-      ['normal', 1],
+      ['normal', 2],
       ['lang', 2],
     ] as const) {
       for (let seed = 1; seed <= 50; seed += 1) {

@@ -115,8 +115,8 @@ export const CHAOS = {
   abRunde: 3,
   jackpot: 200,
   aufholjagdHoechstens: 300,
-  /** Hausregel „Chaos-Runden“ automatisch: eine je volle 5 Runden, mindestens eine. */
-  rundenProChaos: 5,
+  /** Hausregel „Chaos-Runden“ automatisch: eine je volle 4 Runden, mindestens eine. */
+  rundenProChaos: 4,
 } as const;
 
 /**

@@ -3383,7 +3383,7 @@ Format pro Eintrag:
 - **Entscheidung:**
   - Lars' Wunsch: Je mehr Runden eine Partie hat, desto mehr Chaos-Runden; in den Hausregeln lässt sich die Zahl ändern oder ganz ausschalten. Bei 6, 8 und 10 Runden nur 1 bis 2.
   - **Hausregel „Chaos-Runden“** statt an/aus: Aus, Auto, 1, 2 oder 3. Erst Auto. Wer vorher „an“ hatte, hat Auto, wer „aus“ hatte, Aus.
-  - **Auto:** eine Chaos-Runde je volle 5 Runden (Finale mitgezählt), mindestens eine. Kurz (6) und Normal (8) also eine, Lang (10) zwei, 15 Runden drei, 20 Runden vier.
+  - **Auto:** eine Chaos-Runde je volle 4 Runden (Finale mitgezählt), mindestens eine. Kurz (6) also eine, Normal (8) und Lang (10) zwei, 12 Runden drei, 20 Runden fünf. (Erst eine je 5 Runden, also 1, 1 und 2; Lars wählte danach per Karte „1 / 2 / 2“, Claudes Empfehlung, weil Normal die häufigste Länge ist.)
   - **Auslosen:** wie bisher nur Runden ab der dritten, nie das Finale. Mehrere Chaos-Runden liegen möglichst nicht direkt hintereinander; geht es nicht anders (kurze Partie, feste Zahl), auch nebeneinander. Passen nicht so viele in die Partie, gibt es weniger. Die Regeln wiederholen sich erst, wenn alle vier dran waren. Bei einer Chaos-Runde lost die Partie genau wie bisher.
   - Jede Chaos-Runde wird für sich angekündigt (Stempel und Regel-Walze) und wirkt nur in ihrer Runde. Die späteren bleiben bis dahin eine Überraschung, auch in der Lobby.
-- **Begründung:** Lars' Wunsch (23.12.). „Eine je 5 Runden“ trifft seine Vorgabe 1 bis 2 bei 6, 8 und 10 Runden und wächst mit einer selbst eingestellten Rundenzahl mit.
+- **Begründung:** Lars' Wunsch (23.12.). „Eine je 4 Runden“ trifft seine Vorgabe 1 bis 2 bei 6, 8 und 10 Runden und wächst mit einer selbst eingestellten Rundenzahl mit.

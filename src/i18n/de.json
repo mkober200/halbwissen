@@ -815,7 +815,7 @@
     },
     "chaos": {
       "titel": "Chaos-Runden",
-      "p1": "In einer oder mehreren Runden gilt überraschend eine Sonderregel, nie im Finale. Wie viele es sind, stellt ihr in den Hausregeln ein: Auto heißt eine Chaos-Runde pro 5 Runden, bei 6 und 8 Runden also eine, bei 10 Runden zwei. Gleich nach der Auslosung erfahrt ihr die Regel, noch bevor ihr Joker einsetzt.",
+      "p1": "In einer oder mehreren Runden gilt überraschend eine Sonderregel, nie im Finale. Wie viele es sind, stellt ihr in den Hausregeln ein: Auto heißt eine Chaos-Runde pro 4 Runden, bei 6 Runden also eine, bei 8 und 10 Runden zwei. Gleich nach der Auslosung erfahrt ihr die Regel, noch bevor ihr Joker einsetzt.",
       "p2": "Alles doppelt: Jedes Plus und jedes Minus der Runde zählt doppelt. Sicherheitsnetz: Niemand verliert Chips. Aufholjagd: Wer vor der Runde Letzter ist, bekommt so viel dazu, wie der Beste der Runde gewonnen hat, höchstens 300. Jackpot: Wer in der Runde am meisten gewinnt, bekommt 200 obendrauf; bei Gleichstand wird geteilt.",
       "p3": "Mit „Doppelter Einsatz“ zählen deine Gewinne bei „Alles doppelt“ vierfach. Der Taschendieb rechnet zuletzt, also mit allem, was die Chaos-Runde gebracht hat. Ohne Chaos-Runden spielen: in den Hausregeln auf „Aus“ stellen."
     },
@@ -1917,7 +1917,7 @@
     "jokerAn": "Joker an",
     "jokerAus": "Joker aus",
     "chaos": "Chaos-Runden",
-    "chaosBeschreibung": "In zufälligen Runden gilt überraschend eine Sonderregel, z. B. „Alles doppelt“ oder „Jackpot“. Auto: eine Chaos-Runde pro 5 Runden, bei 6 und 8 Runden also eine, bei 10 Runden zwei. Nie im Finale.",
+    "chaosBeschreibung": "In zufälligen Runden gilt überraschend eine Sonderregel, z. B. „Alles doppelt“ oder „Jackpot“. Auto: eine Chaos-Runde pro 4 Runden, bei 6 Runden also eine, bei 8 und 10 Runden zwei. Nie im Finale.",
     "chaosWahl": {
       "aus": "Aus",
       "auto": "Auto"

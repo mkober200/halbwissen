@@ -31,7 +31,7 @@ type Planeintrag = { id: string };
 /**
  * Wie viele Chaos-Runden die Partie haben soll. Automatisch: eine je volle `CHAOS.rundenProChaos`
  * Runden (Finale mitgezählt), mindestens eine; bei 6, 8 und 10 Runden
- * also 1, 1 und 2.
+ * also 1, 2 und 2.
  */
 export function chaosAnzahl(einstellung: ChaosEinstellung, runden: number): number {
   if (einstellung === 'aus') return 0;
