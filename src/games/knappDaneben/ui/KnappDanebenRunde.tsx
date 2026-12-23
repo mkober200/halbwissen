@@ -41,7 +41,8 @@ import {
 } from '../logic';
 
 type Props = RundenProps<KnappDanebenZustand, KnappDanebenAktion>;
-type Kacheln = ReturnType<typeof ansicht>['kacheln'];
+type Ansicht = ReturnType<typeof ansicht>;
+type Kacheln = Ansicht['kacheln'];
 
 /**
  * Knapp daneben (DECISIONS.md „Knapp daneben: Ablauf und Sonderfälle“): Das Handy geht offen
@@ -84,34 +85,54 @@ export function KnappDanebenRunde(props: Props) {
 /** Lobby: So lange steht der letzte Zug da, bevor die Chips von selbst kommen. */
 export const SCHLUSS_LOBBY_MS = 5_000;
 
+/**
+ * Alle Kacheln offen, dazu der letzte Zug. Bei zwei Listen erst die andere Liste, zuletzt die mit
+ * dem letzten Zug; dann die Chips.
+ */
 function Schluss(props: Props & { onWeiter: () => void }) {
   const { zustand: z, spieler, onWeiter } = props;
   const { t } = useTranslation();
   const lobby = z.modus === 'lobby';
+  const letzter = ansicht(z).tisch;
+  const reihenfolge = [...z.tische.keys()].filter((i) => i !== letzter).concat(letzter);
+  const [seite, setSeite] = useState(0);
+  const amEnde = seite >= reihenfolge.length - 1;
+  const weiter = useCallback(
+    () => (amEnde ? onWeiter() : setSeite((s) => s + 1)),
+    [amEnde, onWeiter],
+  );
   useEffect(() => {
     if (!lobby) return;
-    const warte = setTimeout(onWeiter, SCHLUSS_LOBBY_MS);
+    const warte = setTimeout(weiter, SCHLUSS_LOBBY_MS);
     return () => clearTimeout(warte);
-  }, [lobby, onWeiter]);
-  const a = ansicht(z);
+  }, [lobby, weiter, seite]);
+  const a = ansicht(z, reihenfolge[seite]);
   return (
     <Block eng testID="kd-schluss">
-      <Titel titel={a.titel} />
+      <Titel ansicht={a} />
       <KachelFeld kacheln={a.kacheln} spieler={spieler} />
-      <LetzterZug zug={z.zuege[z.zuege.length - 1]} spieler={spieler} gross />
+      <LetzterZug zug={a.letzterZug} spieler={spieler} gross />
       <Knopf
-        titel={t('knappDaneben.zurAufloesung')}
-        onPress={onWeiter}
-        testID="kd-zur-aufloesung"
+        titel={
+          amEnde
+            ? t('knappDaneben.zurAufloesung')
+            : t('knappDaneben.zurListe', { nr: (reihenfolge[seite + 1] ?? 0) + 1 })
+        }
+        onPress={weiter}
+        testID={amEnde ? 'kd-zur-aufloesung' : 'kd-zur-liste'}
       />
     </Block>
   );
 }
 
-export function Titel({ titel }: { titel: string | null }) {
+/** Die Frage der Liste; bei zwei Listen mit „Liste 1:“ davor, damit jeder seinen Tisch erkennt. */
+export function Titel({ ansicht: a }: { ansicht: Ansicht }) {
+  const { t } = useTranslation();
   return (
     <Schrift art="textFett" mittig testID="kd-titel">
-      {titel}
+      {a.tischAnzahl > 1
+        ? t('knappDaneben.titelListe', { nr: a.tisch + 1, titel: a.titel })
+        : a.titel}
     </Schrift>
   );
 }
@@ -259,7 +280,7 @@ function Tippen(props: Props & { wer: SpielerId }) {
   const beutel = a.beutel[wer] ?? 0;
   return (
     <Block eng>
-      <Titel titel={a.titel} />
+      <Titel ansicht={a} />
       <Lage kacheln={a.kacheln} naechster={a.naechsterWert} />
       <KachelFeld
         kacheln={a.kacheln}
@@ -267,7 +288,7 @@ function Tippen(props: Props & { wer: SpielerId }) {
         deaktiviert={pausiert}
         onTippen={(kachel) => senden({ typ: 'tippen', spieler: wer, kachel })}
       />
-      <LetzterZug zug={z.zuege[z.zuege.length - 1]} spieler={spieler} />
+      <LetzterZug zug={a.letzterZug} spieler={spieler} />
       <Knopf
         titel={
           beutel > 0 ? t('knappDaneben.aussteigenMit', { beutel }) : t('knappDaneben.aussteigen')
@@ -291,7 +312,10 @@ function Aufloesung(props: Props) {
   const reihe = [...z.teilnehmer].sort((x, y) => (chips[y] ?? 0) - (chips[x] ?? 0));
   return (
     <Block eng testID="aufloesung">
-      <ErgebnisKopf wert={t('knappDaneben.ende', { anzahl: a.gefunden })} klein />
+      <ErgebnisKopf
+        wert={t('knappDaneben.ende', { anzahl: a.gefunden, moeglich: a.moeglich })}
+        klein
+      />
       <Zeilen>
         {reihe.map((id) => {
           const p = spielerMitId(spieler, id);

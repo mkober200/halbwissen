@@ -422,7 +422,7 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Knapp daneben. Ihr seht eine Top-10-Liste mit dreizehn Kacheln. Zehn gehören dazu, drei sind Platz 11 bis 13, also knapp daneben."
+          "text": "Knapp daneben. Ihr seht eine Top-10-Liste mit dreizehn Kacheln. Zehn gehören dazu, drei sind Platz 11 bis 13, also knapp daneben. Ab sieben Spielern gibt es zwei Listen, an denen abwechselnd gespielt wird."
         },
         {
           "bild": "2-tippen.jpg",
@@ -430,11 +430,11 @@
         },
         {
           "bild": "3-niete.jpg",
-          "text": "Erwischst du eine Niete, ist dein Beutel leer und du bist raus. Wer rechtzeitig aussteigt, behält alles."
+          "text": "Erwischst du eine Niete, ist dein Beutel leer und du bist raus. Wer rechtzeitig aussteigt, behält alles. Sind alle drei Nieten aufgedeckt, ist die Liste sofort vorbei."
         },
         {
           "bild": "4-chips.jpg",
-          "text": "Der erste Treffer bringt 25 Chips, jeder weitere 5 mehr, bis 70. Je weniger Kacheln übrig sind, desto mehr lohnt sich der Mut."
+          "text": "Der erste Treffer bringt 25 Chips, jeder weitere 5 mehr. Wer am Ende am meisten behält, bekommt noch 100 dazu. Je weniger Kacheln übrig sind, desto mehr lohnt sich der Mut."
         }
       ]
     },

@@ -488,6 +488,13 @@ export const DER_TOPF = {
 export const KNAPP_DANEBEN = {
   grund: 20,
   plusProTreffer: 5,
+  /**
+   * Am Ende einmal für den, der an seiner Liste am meisten behält (Gleiche teilen, wer nichts
+   * behält, bekommt nichts). DECISIONS.md „Knapp daneben: zwei Listen ab 7 Spielern“.
+   */
+  besterBonus: 100,
+  /** Ab so vielen Spielern zwei Tische mit je eigener Liste, die abwechselnd dran sind. */
+  zweiListenAb: 7,
   /** Zeit pro Zug (Kachel antippen oder aussteigen). Läuft sie ab, steigt der Spieler aus. */
   zugMs: 30_000,
 } as const;

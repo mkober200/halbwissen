@@ -3429,3 +3429,17 @@ Format pro Eintrag:
 - **Betrifft:** `docs/store/store-texte.md`, `store.config.json` (Beschreibung, Abschnitt „Für jede Runde die passenden Fragen“)
 - **Entscheidung:** Zwei neue Punkte nach „Joker und Hausregeln“: „Chaos-Runden: Überraschend gilt eine Sonderregel, zum Beispiel Alles doppelt oder Jackpot.“ und „Nach der Siegerehrung teilt ihr das Ergebnis als Bild.“ Die Beschreibung hat damit 2.829 von 4.000 Zeichen. Die übrigen Vorschläge aus der Gesamtprüfung (Geräuschemacher „eines“ neu vertonen, drei Knapp-daneben-Listen ersetzen) werden nicht umgesetzt.
 - **Begründung:** Lars am 23.12.2026 auf die Vorschläge aus der Gesamtprüfung: „mach nur 3“.
+
+## 2026-12-23 · Knapp daneben: zwei Listen ab 7 Spielern, +100 für den Besten
+
+- **Betrifft:** DECISIONS „Knapp daneben: Ablauf und Sonderfälle“ (Chips, Ablauf bei vielen Spielern), Spielkarte, Erklärvideo
+- **Entscheidung:**
+  - Ab 7 Spielern gibt es zwei Listen („Tische“). Die Spieler werden abwechselnd verteilt (1., 3., 5. … an Liste 1, 2., 4., 6. … an Liste 2), die beiden Listen sind abwechselnd dran. Jede Liste zählt für sich: eigene Reihe, eigene Treffer, der Wert steigt je Liste von +25 an. Ist eine Liste fertig, spielt die andere allein weiter. Über den Kacheln steht dann „Liste 1: …“, und „Was zuletzt passiert ist“ zeigt den letzten Zug an dieser Liste. Am Ende werden beide Listen nacheinander ganz aufgedeckt (erst die andere, zuletzt die mit dem letzten Zug), die Kopfzeile der Auflösung zählt „x von 20 Treffern“.
+  - Sind alle drei Nieten einer Liste aufgedeckt, endet diese Liste sofort, auch wenn noch Treffer verdeckt sind (sonst wäre der Rest ohne Risiko). Wer dann noch drin ist, behält seinen Beutel; die übrigen Treffer gibt es nicht mehr.
+  - Wer an seiner Liste am meisten behält, bekommt +100 dazu (Gleiche teilen, wer nichts behält, bekommt nichts). Posten „Platz 1“.
+  - Bots im Modell (Ein Handy): Ø pro Spieler etwa 135 / 95 / 150 / 135 / 110 / 95 bei 4 / 6 / 7 / 8 / 10 / 12 Spielern, der Beste etwa 230 bis 310. Vorher bei 12 Spielern kam der Letzte in der Reihe in 87 von 100 Spielen gar nicht dran.
+  - Spielkarte „Knapp daneben“:
+    - Prinzip: Tippe Treffer an, aber nicht die drei Nieten.
+    - 1. Eine Top-10-Liste erscheint mit 13 Kacheln. Drei davon sind Platz 11 bis 13, also Nieten. Ab 7 Spielern gibt es zwei Listen. 2. Wer dran ist, tippt eine Kachel an oder steigt aus (30 Sekunden). Das Handy geht offen reihum. 3. Treffer kommen in deinen Beutel. Eine Niete leert ihn und du bist raus. Wer aussteigt, behält ihn.
+    - Chips: Der erste Treffer bringt +25, jeder weitere 5 mehr. Wer am meisten behält: +100. Niete: Beutel weg.
+- **Begründung:** Lars fragte, ob das Spiel nicht zu wenig Chips bringt, und merkte an, dass bei 12 Spielern der Letzte kaum etwas bekommt. Er wählte per Karte „Ab 7 zwei Listen, Bester +100“ und bestätigte danach „okay dann bleibt es so“. Am Ende werden alle Kacheln aufgedeckt, und wer raus ist, sieht weiter zu (Lars' Wunsch, war schon so). Dass die Liste nach der dritten Niete endet, wünschte Lars danach („wenn die 11,12,13 aufgedeckt wurden endet das spiel automatisch“); die Chips ändern sich dadurch im Modell kaum.

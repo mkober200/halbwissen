@@ -18,10 +18,10 @@ export function KnappDanebenWartet({ ansicht, spieler }: WartetProps) {
   const dran = a.offen[0];
   return (
     <Block eng testID="knappdaneben-wartet">
-      <Titel titel={a.titel} />
+      <Titel ansicht={a} />
       <Lage kacheln={a.kacheln} naechster={a.naechsterWert} />
       <KachelFeld kacheln={a.kacheln} spieler={spieler} />
-      <LetzterZug zug={a.zuege[a.zuege.length - 1]} spieler={spieler} />
+      <LetzterZug zug={a.letzterZug} spieler={spieler} />
       {dran ? (
         <Schrift mittig>
           {t('knappDaneben.lobbyDran', {
