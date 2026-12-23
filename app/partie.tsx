@@ -46,8 +46,6 @@ import type { BuchstabensalatZustand } from '@/games/buchstabensalat/logic';
 import { BuchstabensalatRunde } from '@/games/buchstabensalat/ui/BuchstabensalatRunde';
 import type { RuhigeHandZustand } from '@/games/ruhigeHand/logic';
 import { RuhigeHandRunde } from '@/games/ruhigeHand/ui/RuhigeHandRunde';
-import type { EmojiRaetselZustand } from '@/games/emojiRaetsel/logic';
-import { EmojiRaetselRunde } from '@/games/emojiRaetsel/ui/EmojiRaetselRunde';
 import type { TopZehnZustand } from '@/games/topZehn/logic';
 import { TopZehnRunde } from '@/games/topZehn/ui/TopZehnRunde';
 import type { ExotZustand } from '@/games/exot/logic';
@@ -304,8 +302,6 @@ function Inhalt({ zustand: z, weiter }: { zustand: PartieZustand; weiter: () => 
           return <ZeitstrahlRunde {...basis} zustand={runde.zustand as ZeitstrahlZustand} />;
         case 'summen':
           return <SummenRunde {...basis} zustand={runde.zustand as SummenZustand} />;
-        case 'emojiRaetsel':
-          return <EmojiRaetselRunde {...basis} zustand={runde.zustand as EmojiRaetselZustand} />;
         case 'umrisseFlaggen':
           return (
             <UmrisseFlaggenRunde {...basis} zustand={runde.zustand as UmrisseFlaggenZustand} />

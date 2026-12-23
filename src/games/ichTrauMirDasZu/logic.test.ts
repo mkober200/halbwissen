@@ -170,7 +170,7 @@ describe('Ich trau mir das zu: Wetten und Liefern', () => {
     expect(postenAbweichung(r.chips, spiel.posten!(r.zustand))).toBeNull();
   });
 
-  it('nicht geschafft: nichts für den Bieter; Unbekanntes, das nichts mehr ändert, wird nicht geprüft', () => {
+  it('nicht geschafft: nichts für den Bieter; jedes Unbekannte wird trotzdem geprüft', () => {
     let z = wetten(bieteUndRaus(5), [
       [true, 100],
       [false, 50],
@@ -178,7 +178,16 @@ describe('Ich trau mir das zu: Wetten und Liefern', () => {
     ]);
     z = tu(z, { typ: 'antwort', spieler: a, text: 'Audi' }).zustand;
     z = tu(z, { typ: 'antwort', spieler: a, text: 'Trabant' }).zustand;
-    const r = tu(z, { typ: 'zeitAbgelaufen', spieler: a });
+    z = tu(z, { typ: 'antwort', spieler: a, text: 'Wartburg' }).zustand;
+    z = tu(z, { typ: 'zeitAbgelaufen', spieler: a }).zustand;
+    // Auch wenn 5 nicht mehr zu schaffen sind, kommen alle unbekannten Antworten dran
+    // (Wunsch des Nutzers 23.12.2026), auch nach einem „Zählt nicht“.
+    expect(z.schritt).toBe('pruefen');
+    expect(z.pruefen).toBe(1);
+    z = tu(z, { typ: 'urteil', zaehlt: false }).zustand;
+    expect(z.schritt).toBe('pruefen');
+    expect(z.pruefen).toBe(2);
+    const r = tu(z, { typ: 'urteil', zaehlt: true });
     expect(r.zustand.schritt).toBe('aufloesung');
     expect(r.chips).toEqual({ [a]: 0, [b]: -100, [c]: 50 });
     expect(postenAbweichung(r.chips, spiel.posten!(r.zustand))).toBeNull();

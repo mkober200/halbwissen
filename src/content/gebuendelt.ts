@@ -24,7 +24,6 @@ import zeitstrahl001 from '../../content/zeitstrahl/paket-001.json';
 import zeitstrahl002 from '../../content/zeitstrahl/paket-002.json';
 import summen001 from '../../content/summen/paket-001.json';
 import summen002 from '../../content/summen/paket-002.json';
-import emojiRaetsel001 from '../../content/emojiRaetsel/paket-001.json';
 import topZehn001 from '../../content/topZehn/paket-001.json';
 import exot001 from '../../content/exot/paket-001.json';
 import exot002 from '../../content/exot/paket-002.json';
@@ -46,8 +45,6 @@ import glaubstDuMir003 from '../../content/glaubstDuMir/paket-003.json';
 import glaubstDuMir004 from '../../content/glaubstDuMir/paket-004.json';
 import schaetzWette003 from '../../content/schaetzWette/paket-003.json';
 import schaetzWette004 from '../../content/schaetzWette/paket-004.json';
-import emojiRaetsel002 from '../../content/emojiRaetsel/paket-002.json';
-import emojiRaetsel003 from '../../content/emojiRaetsel/paket-003.json';
 import erfundeneWahrheit002 from '../../content/erfundeneWahrheit/paket-002.json';
 import exot003 from '../../content/exot/paket-003.json';
 import ichTrauMirDasZu003 from '../../content/ichTrauMirDasZu/paket-003.json';
@@ -56,8 +53,6 @@ import summen004 from '../../content/summen/paket-004.json';
 import topZehn002 from '../../content/topZehn/paket-002.json';
 import zeitstrahl003 from '../../content/zeitstrahl/paket-003.json';
 import zeitstrahl004 from '../../content/zeitstrahl/paket-004.json';
-import emojiRaetsel004 from '../../content/emojiRaetsel/paket-004.json';
-import emojiRaetsel005 from '../../content/emojiRaetsel/paket-005.json';
 import erfundeneWahrheit003 from '../../content/erfundeneWahrheit/paket-003.json';
 import exot004 from '../../content/exot/paket-004.json';
 import exot005 from '../../content/exot/paket-005.json';
@@ -160,7 +155,6 @@ export const GEBUENDELTE_DATEIEN: Readonly<Record<string, unknown>> = {
   'zeitstrahl/paket-002.json': zeitstrahl002,
   'summen/paket-001.json': summen001,
   'summen/paket-002.json': summen002,
-  'emojiRaetsel/paket-001.json': emojiRaetsel001,
   'umrisseFlaggen/paket-001.json': umrisseFlaggen001,
   'topZehn/paket-001.json': topZehn001,
   'exot/paket-001.json': exot001,
@@ -182,8 +176,6 @@ export const GEBUENDELTE_DATEIEN: Readonly<Record<string, unknown>> = {
   'glaubstDuMir/paket-004.json': glaubstDuMir004,
   'schaetzWette/paket-003.json': schaetzWette003,
   'schaetzWette/paket-004.json': schaetzWette004,
-  'emojiRaetsel/paket-002.json': emojiRaetsel002,
-  'emojiRaetsel/paket-003.json': emojiRaetsel003,
   'erfundeneWahrheit/paket-002.json': erfundeneWahrheit002,
   'exot/paket-003.json': exot003,
   'ichTrauMirDasZu/paket-003.json': ichTrauMirDasZu003,
@@ -192,8 +184,6 @@ export const GEBUENDELTE_DATEIEN: Readonly<Record<string, unknown>> = {
   'topZehn/paket-002.json': topZehn002,
   'zeitstrahl/paket-003.json': zeitstrahl003,
   'zeitstrahl/paket-004.json': zeitstrahl004,
-  'emojiRaetsel/paket-004.json': emojiRaetsel004,
-  'emojiRaetsel/paket-005.json': emojiRaetsel005,
   'erfundeneWahrheit/paket-003.json': erfundeneWahrheit003,
   'exot/paket-004.json': exot004,
   'exot/paket-005.json': exot005,

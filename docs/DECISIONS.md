@@ -3225,3 +3225,36 @@ Format pro Eintrag:
   - Tippen auf die Walze springt sofort auf das geloste Spiel; es bleibt 1,1 s stehen wie am Ende eines normalen Laufs. Ein zweites Tippen geht gleich weiter. In der Lobby sehen die Mitspieler das Ergebnis ebenfalls noch 1,1 s, auch wenn der Host schon weitergeschaltet hat.
   - Die Spielkarte erscheint erst, wenn feststeht, wie knapp sie gesetzt werden muss, und blendet dann kurz ein (0,15 s). Vorher sah man sie auf kleineren Handys in mehreren Stufen schrumpfen. Spätestens nach 0,9 s ist sie in jedem Fall zu sehen.
 - **Begründung:** Lars am 23.12.2026: „Man sollte während der Spielauslosung auch nicht auf den Fragezeichen-Knopf drücken können, weil man dann schon das Spiel sieht.“ „Immer wenn ein Spiel ausgewählt wird, springt die nächste Seite etwas, bis es passt. Kannst du das verbessern, dass es geschmeidig ist?“ „Mach, wenn eine Sache mit der Walze kam, dass sie dann eine Sekunde dasteht, bevor man auf die nächste Seite geht.“
+
+## 2026-12-23 · Einzelne Spiele nach der Nachtrunde
+
+- **Betrifft:** Halbe-halbe, Was fehlt?, Wundertüte, Umrisse & Flaggen, Buchstabensalat, Top-10-Liste, Emoji-Rätsel (SPEC 6.17), Erfundene Wahrheit, Ich trau mir das zu, Exot, Antwortvergleich (`src/content/antwort.ts`), Anleitung, Store-Texte, Erklärvideos
+- **Entscheidung:**
+  - Halbe-halbe: Das Antippen einer Karte (Teilen oder Nehmen) und „Karte ablegen“ geben einen kurzen Stoß (Haptik).
+  - Was fehlt?: Jede Aufgabe hat gleich viele Symbole, ohne Steigerung: Leicht 12, Mittel 16, Schwer 20 (vorher z. B. Mittel 12, 16, 20). Leicht bleibt bei 12, weil Lars das Spiel insgesamt zu schwer fand (gedeutet: „bei 16 bleiben“ gilt für Mittel). Der Text vor der Aufgabe ist kürzer: „16 Symbole. Tippe oben an, was unten fehlt.“, beim ersten Mal dazu „Die Zeiten zählen zusammen. Falsch kostet 5 Sekunden, beim zweiten Mal ist die Aufgabe verloren.“
+  - Wundertüte: Nach „Zum Dritten …“ steht 1,5 s „Verkauft!“, mit noch einem Hammerschlag und Stoß; danach bietet niemand mehr. In der Lobby wartet der Host dafür 1,5 s länger. Am einen Handy hält bei jeder Tüte ein anderer das Handy (der Reihe nach) und tippt die laut gerufenen Gebote ein, auch seine eigenen. Vor jeder Tüte steht „Gib das Handy Mia.“ mit „Los geht’s“, danach bleiben 15 s bis zum ersten Gebot (Lobby weiter 20 s), nach jedem Gebot weiter 6 s „Zum Ersten, zum Zweiten, zum Dritten“ (Lars' Wahl per Karte).
+  - Umrisse & Flaggen: Am einen Handy kommen nur noch Flaggen (142 Einträge), weil Umrisse ohne Antworten zur Wahl zu schwer waren. In der Lobby bleiben Umrisse dabei.
+  - Buchstabensalat: Bei Zeitende fliegen alle Buchstaben der Lösung nacheinander in die Felder. Vorher flogen nur die ersten beiden: Das Ende des ersten Flugs hielt alle anderen an (`Animated.stagger`), jetzt fliegt jeder Buchstabe für sich. Der Text vor dem ersten Wort ist kürzer.
+  - Top-10-Liste: Am einen Handy kommt vor jedem Zug eines anderen Spielers die übliche Weitergabe („Gib das Handy …“), auch nach einer falschen Antwort. Ist nur noch einer drin, spielt er ohne Weitergabe weiter.
+  - Emoji-Rätsel ist aus dem Spiel genommen, am einen Handy und in der Lobby (Lars: zu schwer). Es bleiben 25 Minispiele; Anleitung, Spielzahl und Store-Texte nennen es nicht mehr. Die Twemoji-Lizenz und das Paket `@twemoji/svg` bleiben für ein späteres Spiel.
+  - Spielkarte „Wundertüte“:
+    - Prinzip: Was ist in der Tüte? Keiner weiß es.
+    - 1. In der Tüte sind 0 bis 500 Chips. 2. Versteigert die Tüte laut, bis höchstens 500 Chips. Wer das Handy hat, tippt an, wer bietet. 3. Wer am meisten bietet, zahlt und bekommt den Inhalt.
+    - Chips: Inhalt minus Gebot. Wer zu viel bietet, macht Minus.
+  - Spielkarte „Was fehlt?“:
+    - Prinzip: Vergleiche zwei Gruppen und finde, was fehlt.
+    - 1. Setze Chips auf den, der am schnellsten ist. 2. Oben stehen Symbole (Leicht 12, Mittel 16, Schwer 20), unten dieselben ohne eines. Merken musst du dir nichts. 3. Tippe oben an, was unten fehlt. 3-mal (am einen Handy ab 6 Spielern 2-mal), die Zeiten zählen zusammen.
+    - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Umrisse & Flaggen“:
+    - Prinzip: Erkenne das Land am Umriss oder an der Flagge.
+    - 1. Das Handy liegt in der Mitte. Eine Flagge erscheint. 2. Wer es weiß, ruft das Land laut. Jeder darf pro Bild einmal rufen. 3. Tippt auf „Auflösen“ und dann auf den, der zuerst richtig gerufen hat. 8 Bilder, es wird immer schwerer.
+    - Chips: +75 pro Treffer. Wer am Ende die meisten hat, bekommt noch +50.
+  - Erfundene Wahrheit: Am einen Handy steht die Uhr beim Erfinden jetzt neben dem Textfeld, wie in der Lobby. Oben im Band fehlt sie dort, weil die Tastatur das Band verdeckt.
+  - Ich trau mir das zu: Auf der Spielkarte steht vorn nicht mehr „2 Themen.“. Beim Bieten steht die Zahl zu Beginn auf dem kleinsten möglichen Gebot (3, danach eins über dem höchsten), nicht mehr auf 5. Bei „Zählt das?“ kommt jede unbekannte Antwort dran, auch wenn das Gebot nach einem „Zählt nicht“ schon verfehlt ist; vorher endete die Prüfung dann sofort.
+  - Exot: Am einen Handy ab 6 Spielern (2 Aufgaben) bringt eine einzigartige richtige Antwort +100 statt +105 (die 105 kamen aus „anderthalbfach von 70“, DECISIONS „Chip-Balance: gute Runde etwa 150“). Doppelt bleibt +30.
+  - Antworten verbessern: Die App verbessert eine Eingabe nur noch selbst, wenn sie mit demselben Buchstaben beginnt wie die Antwort. Vorher wurde bei Exot „Berg mit A“ aus „Zugspitze“ die „Alpspitze“; jetzt zählt „Zugspitze“ dort als falscher Buchstabe. Gilt auch für Top-10-Liste (dort entscheidet dann die Runde mit „Zählt das?“) und für die Spiele mit großzügigem Vergleich (Fünf Hinweise und Ich trau mir das zu, `meintDasselbe`).
+  - Spielkarte „Exot“:
+    - Prinzip: Finde eine richtige Antwort, die sonst keiner hat.
+    - 1. Thema und Anfangsbuchstabe erscheinen, z. B. „Tier mit K“. 2. Schreibe geheim eine Antwort (45 Sekunden). Das Handy geht verdeckt reihum. 3. Alle Antworten werden aufgedeckt. Was nicht in der Liste steht, entscheidet ihr zusammen.
+    - Chips: Richtig und einzigartig +70, richtig, aber doppelt +20. Am einen Handy ab 6 Spielern (nur 2 Aufgaben) +100 und +30. Falsch: 0.
+- **Begründung:** Lars' Nachtrunde am 23.12.2026 („Alles verbessern und alles beachten“): Haptik bei Halbe-halbe, Was fehlt? „zu schwer, eher bei 16 bleiben und bei schwer dann 20 und nicht gesteigert“, Wundertüte „Verkauft“ mit Sound und „der, der das Handy hat, tippt“, Flaggen statt Umrisse am einen Handy, Buchstabensalat „ersten beiden Buchstaben fliegen rein, der Rest ohne Animation“, Top 10 ohne Weitergabe-Animation, Emoji-Rätsel „zu schwer, bitte entfernen“, Erfundene Wahrheit „man sieht keinen Timer“, Ich trau mir das zu „das 2 Themen weg, bei 3 starten“ und „wenn man Nein tippt, werden die anderen übersprungen“, Exot „aus 105 Coins 100“ und „aus Zugspitze wurde Alpspitze“.

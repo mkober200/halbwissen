@@ -84,8 +84,6 @@ export function testInhalte(): InhaltsQuelle {
           a: { name: 'Links', wert: a },
           b: { name: 'Rechts', wert: a + 1 + zufall.ganz(10) },
         } as MitId);
-      } else if (wofuer === 'emojiRaetsel') {
-        liste.push({ id, emojis: '🦁👑', loesung: 'Ein Testrätsel', art: 'film' } as MitId);
       } else if (wofuer === 'fuenfHinweise') {
         liste.push({
           id,

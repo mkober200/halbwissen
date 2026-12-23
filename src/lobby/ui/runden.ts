@@ -9,7 +9,6 @@ import { ChipturmRunde } from '@/games/chipturm/ui/ChipturmRunde';
 import { DerTopfRunde } from '@/games/derTopf/ui/DerTopfRunde';
 import { EinerMeinungRunde } from '@/games/einerMeinung/ui/EinerMeinungRunde';
 import { FuenfHinweiseRunde } from '@/games/fuenfHinweise/ui/FuenfHinweiseRunde';
-import { EmojiRaetselRunde } from '@/games/emojiRaetsel/ui/EmojiRaetselRunde';
 import { ErfundeneWahrheitRunde } from '@/games/erfundeneWahrheit/ui/ErfundeneWahrheitRunde';
 import { ExotRunde } from '@/games/exot/ui/ExotRunde';
 import { FachgebietRunde } from '@/games/fachgebiet/ui/FachgebietRunde';
@@ -32,7 +31,6 @@ import type { LobbyEintrag } from './LobbySpiel';
 import type { Taetigkeit } from './zug';
 import { DerTopfWartet } from './spiele/DerTopfWartet';
 import { EinerMeinungWartet } from './spiele/EinerMeinungWartet';
-import { EmojiWartet } from './spiele/EmojiWartet';
 import { FuenfHinweiseWartet } from './spiele/FuenfHinweiseWartet';
 import { HoeherOderTieferWartet } from './spiele/HoeherOderTieferWartet';
 import { HalbeHalbeWartet } from './spiele/HalbeHalbeWartet';
@@ -92,7 +90,6 @@ export const LOBBY_RUNDEN: Partial<Record<SpielId, LobbyEintrag>> = {
   ruhigeHand: eintrag(RuhigeHandRunde, {
     taetigkeit: jeSchritt({ wetten: 'entscheidet', spielen: 'spielt' }),
   }),
-  emojiRaetsel: eintrag(EmojiRaetselRunde, { Wartet: EmojiWartet, taetigkeit: immer('raet') }),
   umrisseFlaggen: eintrag(UmrisseFlaggenRunde, {
     Wartet: UmrisseWartet,
     taetigkeit: immer('raet'),

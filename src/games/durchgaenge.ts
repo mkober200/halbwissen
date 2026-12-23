@@ -5,7 +5,7 @@
  */
 import type { DurchgangArt } from '../engine/minispiel';
 import type { RundenId } from '../engine/partie';
-import { FUENF_HINWEISE, ICH_TRAU, REAKTION, WUNDERTUETE } from '../engine/scoring';
+import { FUENF_HINWEISE, REAKTION, WUNDERTUETE } from '../engine/scoring';
 import type { Modus } from '../engine/typen';
 import { fragenAnzahl as einerMeinungFragen } from './einerMeinung/logic';
 import { begriffeAnzahl } from './erfundeneWahrheit/logic';
@@ -30,7 +30,6 @@ const ZAEHLER: Partial<Record<RundenId, Zaehler>> = {
   exot: { art: 'aufgaben', anzahl: aufgabenAnzahl },
   erfundeneWahrheit: { art: 'begriffe', anzahl: begriffeAnzahl },
   fuenfHinweise: { art: 'raetsel', anzahl: () => FUENF_HINWEISE.raetsel },
-  ichTrauMirDasZu: { art: 'themen', anzahl: () => ICH_TRAU.themen },
 };
 
 /** Die Durchgänge dieses Spiels bei so vielen Spielern; null, wenn die Karte nichts dazu sagt. */

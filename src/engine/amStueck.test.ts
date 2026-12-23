@@ -83,7 +83,7 @@ const EINZELN = SPIEL_IDS.filter((id) => !MINISPIELE[id].amStueck);
 describe('Ein Spiel am Stück über mehrere Runden', () => {
   it('gilt für alle Spiele mit Durchgängen außer Summen', () => {
     expect(AM_STUECK).not.toContain('summen');
-    expect(AM_STUECK.length).toBeGreaterThanOrEqual(16);
+    expect(AM_STUECK.length).toBeGreaterThanOrEqual(15);
   });
 
   it.each(AM_STUECK)(

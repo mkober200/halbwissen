@@ -63,7 +63,6 @@ describe('Durchgänge im Spiel (DECISIONS.md „Durchgänge im Spiel“)', () =>
     expect([...MIT_DURCHGANG].sort()).toEqual(
       [
         'einerMeinung',
-        'emojiRaetsel',
         'erfundeneWahrheit',
         'exot',
         'fuenfHinweise',
@@ -153,13 +152,7 @@ describe('Durchgänge auf der Spielkarte (DECISIONS.md „Zweite Testrunde“)',
   });
 
   it('sagt nichts, wo die Karte die Zahl schon nennt oder es nur einen Durchgang gibt', () => {
-    for (const id of [
-      'schaetzWette',
-      'emojiRaetsel',
-      'halbeHalbe',
-      'chipturm',
-      'finale',
-    ] as const) {
+    for (const id of ['schaetzWette', 'halbeHalbe', 'chipturm', 'finale'] as const) {
       expect(durchgaengeFuer(id, 4, 'einHandy')).toBeNull();
     }
   });

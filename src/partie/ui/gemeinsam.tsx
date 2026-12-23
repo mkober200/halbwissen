@@ -104,8 +104,8 @@ type ReihumProps = {
   /** Die Hausregel „Tempo“ ändert diese Zeit nicht (Zeit ist Teil der Aufgabe). */
   festeZeit?: boolean;
   /**
-   * Lobby: Die Uhr steht in der Eingabe selbst (z. B. neben dem Textfeld), weil die Tastatur den
-   * Kopf verdeckt. Dann steht oben keine zweite.
+   * Die Uhr steht in der Eingabe selbst (z. B. neben dem Textfeld), weil die Tastatur den Kopf
+   * verdeckt. Dann steht oben keine zweite (Lobby und Ein Handy).
    */
   uhrImInhalt?: boolean;
   /** Das Spiel zeigt bei Zeitende selbst „Zeit um“ mit der Lösung: kein großer Schriftzug darüber. */
@@ -181,7 +181,7 @@ export function Reihum({
                   testID="eingabe-timer"
                 />
               ) : null
-            ) : dauerMs !== null ? (
+            ) : dauerMs !== null && !uhrImInhalt ? (
               <Timer
                 key={timerSchluessel}
                 dauerMs={dauerMs}

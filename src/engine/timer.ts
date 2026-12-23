@@ -20,8 +20,12 @@ export const TIMER_MS = {
   jaNein: 15_000,
   /** Wundertüte: so lange bis zum ersten Gebot, sonst bleibt die Tüte zu (DECISIONS.md). */
   ersteGebot: 20_000,
+  /** Am einen Handy kürzer: Einer hält das Handy und tippt (Wahl des Nutzers 23.12.2026). */
+  ersteGebotEinHandy: 15_000,
   /** Wundertüte: Countdown nach jedem Gebot, „Zum Ersten, zum Zweiten, zum Dritten“ (DECISIONS.md). */
   zuschlag: 6_000,
+  /** Wundertüte: So lange steht „Verkauft!“ nach dem Zuschlag (Wunsch des Nutzers 23.12.2026). */
+  verkauft: 1_500,
 } as const;
 
 /** Der Zwischenstand geht nach so vielen Millisekunden von selbst weiter (SPEC 4.4). */

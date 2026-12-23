@@ -29,7 +29,7 @@ import { Taste } from '@/ui/Taste';
 import { useTheme } from '@/ui/theme';
 import { Timer } from '@/ui/Timer';
 import { abstand, kraeftigerRand, radius } from '@/ui/tokens';
-import { useBewegungReduziert } from '@/ui/zugang';
+import { useBewegungReduziert, useHaptik } from '@/ui/zugang';
 import { formatiereZahl } from '@/ui/zahlen';
 import {
   ansicht,
@@ -332,6 +332,7 @@ function Waehlen(props: Props & { wer: SpielerId }) {
   const gruppe = offen.gruppen.find((g) => g.spieler.includes(wer));
   const ganzerTopf = gruppe ? topf(gruppe.spieler) : HALBE_HALBE.proKopf * 2;
   const [wahl, setWahl] = useState<Wahl | null>(null);
+  const haptik = useHaptik();
   const andere = (gruppe?.spieler ?? [])
     .filter((id) => id !== wer)
     .map((id) => spielerMitId(spieler, id).name)
@@ -362,7 +363,10 @@ function Waehlen(props: Props & { wer: SpielerId }) {
               accessibilityLabel={`${t(`halbeHalbe.${w}`)}. ${texte[w]}`}
               accessibilityState={{ selected: gewaehlt, disabled: pausiert }}
               disabled={pausiert}
-              onPress={() => setWahl(w)}
+              onPress={() => {
+                haptik('tipp');
+                setWahl(w);
+              }}
               testID={`hh-${w}`}
               style={[
                 styles.wahl,
@@ -388,7 +392,9 @@ function Waehlen(props: Props & { wer: SpielerId }) {
         titel={t(wahl === null ? 'halbeHalbe.waehleKarte' : 'halbeHalbe.ablegen')}
         deaktiviert={pausiert || wahl === null}
         onPress={() => {
-          if (wahl !== null) senden({ typ: 'waehlen', spieler: wer, wahl });
+          if (wahl === null) return;
+          haptik('tipp');
+          senden({ typ: 'waehlen', spieler: wer, wahl });
         }}
         testID="hh-ablegen"
       />

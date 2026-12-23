@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { TIMER_MS } from '@/engine/timer';
 import {
   BandBlock,
+  Bereit,
   ChipDelta,
   ErgebnisKopf,
   Merkzettel,
@@ -28,6 +29,7 @@ import { WUNDERTUETE } from '@/engine/scoring';
 import { formatiereZahl } from '@/ui/zahlen';
 import {
   gebotSperre,
+  handyHalter,
   hoechstesGebot,
   naechstesGebot,
   type WundertueteAktion,
@@ -62,10 +64,13 @@ function Ansage({
   dauer,
   laeuft,
   vorGebot,
+  onVerkauft,
 }: {
   dauer: number;
   laeuft: boolean;
   vorGebot?: string;
+  /** Nach „Zum Dritten“: „Verkauft!“ steht da, mit noch einem Hammerschlag. */
+  onVerkauft?: () => void;
 }) {
   const { t } = useTranslation();
   const [ms, setMs] = useState(0);
@@ -80,22 +85,26 @@ function Ansage({
     return () => clearInterval(takt);
   }, [laeuft]);
   const drittel = dauer / 3;
-  const stufe = vorGebot !== undefined ? 0 : ms < drittel ? 1 : ms < 2 * drittel ? 2 : 3;
+  const stufe =
+    vorGebot !== undefined ? 0 : ms < drittel ? 1 : ms < 2 * drittel ? 2 : ms < dauer ? 3 : 4;
   const text =
     vorGebot ??
     (stufe === 1
       ? t('wundertuete.zumErsten')
       : stufe === 2
         ? t('wundertuete.zumZweiten')
-        : t('wundertuete.zumDritten'));
-  // Auktionshammer bei „Zum Ersten“, „Zum Zweiten“ und „Zum Dritten“ (am kräftigsten), jeder
-  // Schlag auch als kräftiger Stoß zu spüren (Wunsch des Nutzers 22.12.).
+        : stufe === 3
+          ? t('wundertuete.zumDritten')
+          : t('wundertuete.verkauft'));
+  // Auktionshammer bei „Zum Ersten“, „Zum Zweiten“, „Zum Dritten“ und „Verkauft!“ (die letzten
+  // beiden am kräftigsten), jeder Schlag auch als kräftiger Stoß zu spüren (Wunsch des Nutzers).
   const klang = useKlang();
   const haptik = useHaptik();
   useEffect(() => {
     if (!laeuft || stufe === 0) return;
-    klang(`hammer${stufe as 1 | 2 | 3}`);
+    klang(`hammer${Math.min(stufe, 3) as 1 | 2 | 3}`);
     haptik('schlag');
+    if (stufe === 4) onVerkauft?.();
     // Nur beim Wechsel der Stufe.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stufe]);
@@ -113,11 +122,53 @@ function Versteigerung({ zustand: z, spieler, pausiert, senden }: Props) {
   const lobby = useLobbyZug();
   const gebot = hoechstesGebot(z);
   const naechstes = naechstesGebot(z);
-  const dauer = gebot ? TIMER_MS.zuschlag : TIMER_MS.ersteGebot;
+  const dauer = gebot
+    ? TIMER_MS.zuschlag
+    : lobby
+      ? TIMER_MS.ersteGebot
+      : TIMER_MS.ersteGebotEinHandy;
+  // Am einen Handy: Erst bekommt der Halter dieser Tüte das Handy, dann läuft die Zeit.
+  const halterId = handyHalter(z);
+  const halter = halterId ? spielerMitId(spieler, halterId) : null;
+  const [bereit, setBereit] = useState(lobby !== null || z.gebote.length > 0);
   const teilnehmer = z.teilnehmer.map((id) => spielerMitId(spieler, id));
+  // Nach „Zum Dritten“ steht „Verkauft!“ da; dann bietet niemand mehr (Zahl der Gebote dabei).
+  const [verkauftBei, setVerkauftBei] = useState<number | null>(null);
+  const verkauft = verkauftBei === z.gebote.length;
+  const pausiertRef = useRef(pausiert);
+  pausiertRef.current = pausiert;
+  const sendenRef = useRef(senden);
+  sendenRef.current = senden;
+  useEffect(() => {
+    if (!verkauft || lobby) return;
+    // Am einen Handy geht es nach „Verkauft!“ von selbst weiter; in der Lobby macht das der Host.
+    const zeit = setTimeout(function weiter() {
+      if (pausiertRef.current) {
+        setTimeout(weiter, 300);
+        return;
+      }
+      sendenRef.current({ typ: 'weiter' });
+    }, TIMER_MS.verkauft);
+    return () => clearTimeout(zeit);
+  }, [verkauft, lobby]);
   const gesperrt = new Set(
-    teilnehmer.filter((s) => gebotSperre(z, s.id, s.chips) !== null).map((s) => s.id),
+    teilnehmer.filter((s) => verkauft || gebotSperre(z, s.id, s.chips) !== null).map((s) => s.id),
   );
+  if (!bereit && halter) {
+    return (
+      <Bereit
+        spieler={halter}
+        titel={t('wundertuete.bereit', { name: halter.name })}
+        oben={t('wundertuete.tueteVon', { nummer: z.index + 1, anzahl: z.tueten.length })}
+        text={t('wundertuete.bereitText', { name: halter.name })}
+        knopf={t('wundertuete.los')}
+        onLos={() => setBereit(true)}
+        deaktiviert={pausiert}
+        testID="wt-bereit"
+        knopfTestID="wt-los"
+      />
+    );
+  }
   return (
     <Block testID="wt-versteigerung">
       {/* Gebot und Countdown groß auf der Farbfläche, wie beim Auktionator. */}
@@ -139,6 +190,7 @@ function Versteigerung({ zustand: z, spieler, pausiert, senden }: Props) {
               key={z.gebote.length}
               dauer={dauer}
               laeuft={!pausiert}
+              onVerkauft={() => setVerkauftBei(z.gebote.length)}
               vorGebot={
                 gebot
                   ? undefined
@@ -150,7 +202,10 @@ function Versteigerung({ zustand: z, spieler, pausiert, senden }: Props) {
             key={z.gebote.length}
             dauerMs={dauer}
             laeuft={!pausiert}
-            onAbgelaufen={lobby ? undefined : () => senden({ typ: 'weiter' })}
+            onAbgelaufen={
+              // Mit Gebot geht es erst nach „Verkauft!“ weiter (siehe oben).
+              lobby || gebot ? undefined : () => senden({ typ: 'weiter' })
+            }
             groesse={64}
             gefuellt
             testID="wt-countdown"
@@ -159,7 +214,13 @@ function Versteigerung({ zustand: z, spieler, pausiert, senden }: Props) {
       </BandBlock>
       {lobby ? (
         <>
-          <EigenesGebot zustand={z} spieler={spieler} ich={lobby.ich} senden={senden} />
+          <EigenesGebot
+            zustand={z}
+            spieler={spieler}
+            ich={lobby.ich}
+            senden={senden}
+            verkauft={verkauft}
+          />
           <Schrift art="klein" gedaempft>
             {t('wundertuete.lobbyAnleitung')}
           </Schrift>
@@ -167,7 +228,7 @@ function Versteigerung({ zustand: z, spieler, pausiert, senden }: Props) {
       ) : (
         <>
           <Schrift art="klein" gedaempft>
-            {t('wundertuete.anleitung')}
+            {t('wundertuete.anleitung', { name: halter?.name ?? '' })}
           </Schrift>
           <SpielerWahl
             spieler={teilnehmer}
@@ -191,7 +252,7 @@ function Versteigerung({ zustand: z, spieler, pausiert, senden }: Props) {
             raster
             testID="wt-bieter"
           />
-          {gebot ? (
+          {gebot && !verkauft ? (
             <Knopf
               art="text"
               titel={t('wundertuete.rueckgaengig')}
@@ -211,7 +272,8 @@ function EigenesGebot({
   spieler,
   ich,
   senden,
-}: Pick<Props, 'zustand' | 'spieler' | 'senden'> & { ich: string | null }) {
+  verkauft,
+}: Pick<Props, 'zustand' | 'spieler' | 'senden'> & { ich: string | null; verkauft: boolean }) {
   const { t } = useTranslation();
   const selbst = spieler.find((s) => s.id === ich);
   if (!selbst || !z.teilnehmer.includes(selbst.id)) return null;
@@ -229,7 +291,7 @@ function EigenesGebot({
     <Knopf
       titel={titel}
       onPress={() => senden({ typ: 'gebot', spieler: selbst.id })}
-      deaktiviert={sperre !== null}
+      deaktiviert={verkauft || sperre !== null}
       testID="wt-bieten"
     />
   );

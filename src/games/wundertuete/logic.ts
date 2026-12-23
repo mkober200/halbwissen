@@ -54,6 +54,14 @@ export const INHALTE: readonly number[] = Array.from(
   (_, i) => i * WUNDERTUETE.inhaltSchritt,
 );
 
+/**
+ * Am einen Handy hält bei jeder Tüte ein anderer das Handy und tippt die laut gerufenen Gebote
+ * ein, auch seine eigenen (Wahl des Nutzers 23.12.2026).
+ */
+export function handyHalter(z: WundertueteZustand): SpielerId | null {
+  return z.teilnehmer.length > 0 ? (z.teilnehmer[z.index % z.teilnehmer.length] ?? null) : null;
+}
+
 export function hoechstesGebot(z: WundertueteZustand): Gebot | null {
   return z.gebote[z.gebote.length - 1] ?? null;
 }
@@ -216,13 +224,14 @@ export const wundertuete: Minispiel<WundertueteZustand, WundertueteAktion> = {
 
   /**
    * Lobby: Der Countdown läuft beim Host. 20 s bis zum ersten Gebot, nach jedem Gebot 6 s „Zum
-   * Ersten, zum Zweiten, zum Dritten“; danach erteilt der Host von selbst den Zuschlag.
+   * Ersten, zum Zweiten, zum Dritten“ und 1,5 s „Verkauft!“; danach erteilt der Host von selbst den Zuschlag.
    */
   ablauf(z) {
     if (z.schritt !== 'versteigerung') return null;
     return {
       name: `tuete-${z.index}-${z.gebote.length}`,
-      timerMs: z.gebote.length > 0 ? TIMER_MS.zuschlag : TIMER_MS.ersteGebot,
+      // Nach dem letzten „Zum Dritten“ steht noch kurz „Verkauft!“ da.
+      timerMs: z.gebote.length > 0 ? TIMER_MS.zuschlag + TIMER_MS.verkauft : TIMER_MS.ersteGebot,
     };
   },
 

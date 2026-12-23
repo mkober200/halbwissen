@@ -102,7 +102,7 @@ function Kopf({ zustand: z, oben }: Props & { oben: string }) {
 }
 
 function Erfinden(props: Props & { wer: SpielerId }) {
-  const { zustand: z, senden, wer } = props;
+  const { zustand: z, senden, wer, pausiert } = props;
   const { t } = useTranslation();
   const { farben, modus } = useTheme();
   const faktor = useSchriftFaktor();
@@ -167,9 +167,21 @@ function Erfinden(props: Props & { wer: SpielerId }) {
             },
           ]}
         />
-        {/* Lobby: Der Erfinder sieht seine Zeit auch, wenn die Tastatur offen ist (Wunsch des
-          Nutzers 22.12.2026). */}
-        {lobby?.frist ? (
+        {/* Der Erfinder sieht seine Zeit auch, wenn die Tastatur offen ist (Wunsch des Nutzers
+          22.12.2026 für die Lobby, 23.12.2026 auch am einen Handy). */}
+        {lobby === null ? (
+          <Timer
+            dauerMs={EW.erfindenMs}
+            zeitUm
+            laeuft={!pausiert}
+            onAbgelaufen={() => {
+              if (!abgeben()) senden({ typ: 'zeitAbgelaufen', spieler: wer });
+            }}
+            groesse={48}
+            gefuellt
+            testID="eingabe-timer"
+          />
+        ) : lobby.frist ? (
           <Timer
             key={lobby.frist.name}
             dauerMs={lobby.frist.dauerMs}

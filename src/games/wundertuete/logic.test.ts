@@ -3,6 +3,7 @@ import { kontext, ok, spielerListe, spieleRunde } from '../../engine/testhilfen'
 import { Zufall } from '../../engine/zufall';
 import {
   gebotSperre,
+  handyHalter,
   INHALTE,
   naechstesGebot,
   wundertuete,
@@ -38,6 +39,20 @@ describe('Wundertüte (DECISIONS.md)', () => {
     expect([...gesehen].sort((a, b) => a - b)).toEqual([...INHALTE]);
     expect(INHALTE[0]).toBe(0);
     expect(INHALTE[INHALTE.length - 1]).toBe(500);
+  });
+
+  it('gibt am einen Handy jede Tüte einem anderen zum Eintippen', () => {
+    const z = start();
+    expect(handyHalter(z)).toBe('s1');
+    expect(handyHalter({ ...z, index: 1 })).toBe('s2');
+    expect(handyHalter({ ...z, index: 5 })).toBe('s2');
+  });
+
+  it('lässt in der Lobby nach dem letzten Gebot noch Zeit für „Verkauft!“', () => {
+    const z = start();
+    expect(wundertuete.ablauf?.(z)?.timerMs).toBe(20_000);
+    const mitGebot = { ...z, gebote: [{ spieler: 's1', betrag: 50 }] };
+    expect(wundertuete.ablauf?.(mitGebot)?.timerMs).toBe(6_000 + 1_500);
   });
 
   it('beginnt gleich mit der Versteigerung, niemand kennt den Inhalt', () => {

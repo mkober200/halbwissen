@@ -38,7 +38,6 @@ export type SpielId =
   | 'ruhigeHand'
   | 'zeitstrahl'
   | 'summen'
-  | 'emojiRaetsel'
   | 'umrisseFlaggen'
   | 'topZehn'
   | 'exot'

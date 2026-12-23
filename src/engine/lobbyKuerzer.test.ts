@@ -14,7 +14,7 @@ import de from '../i18n/de.json';
 import { LOBBY_SPIELE } from '../lobby/spiele';
 import { dauerSekunden, prognoseMinuten } from './dauer';
 import { neuePartie } from './partie';
-import { EMOJI_RAETSEL, RUNDEN, UMRISSE_FLAGGEN, ZEITSTRAHL } from './scoring';
+import { RUNDEN, UMRISSE_FLAGGEN, ZEITSTRAHL } from './scoring';
 import { testInhalte } from './simulation';
 import { spielerListe } from './testhilfen';
 import { Zufall } from './zufall';
@@ -34,7 +34,7 @@ describe('Lobby: kürzere Spiele', () => {
     expect([sprecherAnzahl('lobby'), sprecherAnzahl('einHandy')]).toEqual([2, 3]);
     expect([summerAnzahl(8, 'einHandy'), summerAnzahl(2, 'einHandy')]).toEqual([3, 2]);
     expect(ZEITSTRAHL.zuegeLobby).toBe(7);
-    expect([EMOJI_RAETSEL.lobbyRaetsel, UMRISSE_FLAGGEN.lobbyBilder]).toEqual([4, 6]);
+    expect(UMRISSE_FLAGGEN.lobbyBilder).toBe(6);
   });
 
   it('hat in der Lobby 2 Sprecher und 2 Summer', () => {

@@ -202,9 +202,6 @@ const { CalendarDotsIcon } = require('phosphor-react-native/src/icons/CalendarDo
 const { MicrophoneStageIcon } = require('phosphor-react-native/src/icons/MicrophoneStage') as {
   MicrophoneStageIcon: Icon;
 };
-const { SmileyWinkIcon } = require('phosphor-react-native/src/icons/SmileyWink') as {
-  SmileyWinkIcon: Icon;
-};
 const { HandshakeIcon } = require('phosphor-react-native/src/icons/Handshake') as {
   HandshakeIcon: Icon;
 };
@@ -270,7 +267,6 @@ export const spielSymbol: Record<SpielId | 'finale', Icon> = {
   ruhigeHand: HandPalmIcon,
   zeitstrahl: CalendarDotsIcon,
   summen: MicrophoneStageIcon,
-  emojiRaetsel: SmileyWinkIcon,
   umrisseFlaggen: GlobeHemisphereWestIcon,
   topZehn: ListNumbersIcon,
   exot: FingerprintIcon,

@@ -20,7 +20,6 @@ import { fragenAnzahl as schaetzFragen } from '../games/schaetzWette/logic';
 import { summerAnzahl } from '../games/summen/logic';
 import { fragenAnzahl as werVonUnsFragen } from '../games/werVonUns/logic';
 import {
-  EMOJI_RAETSEL,
   FUENF_HINWEISE,
   HALBE_HALBE,
   DER_TOPF,
@@ -88,12 +87,6 @@ const SCHAETZUNG: Record<SpielId, Schaetzung> = {
   zeitstrahl: (n, m) =>
     (m === 'einHandy' ? n * 7 * 10 : (ZEITSTRAHL.zuegeLobby - 1) * 14) + AUFLOESUNG,
   summen: (n, m) => summerAnzahl(n, m) * (15 + SUMMEN.summenMs / 1000 + 10) + AUFLOESUNG,
-  // Lobby: Eintippen mit 20 s, danach steht die Lösung; nicht jedes Rätsel läuft bis zum Ende.
-  emojiRaetsel: (_n, m) =>
-    m === 'einHandy'
-      ? EMOJI_RAETSEL.raetsel * 23 + AUFLOESUNG
-      : EMOJI_RAETSEL.lobbyRaetsel *
-        ((EMOJI_RAETSEL.lobbyMs * 0.8 + EMOJI_RAETSEL.lobbyLoesungMs) / 1000),
   // Lobby: vier Antworten, 10 s, danach kurz die Lösung.
   umrisseFlaggen: (_n, m) =>
     m === 'einHandy'

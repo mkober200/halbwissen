@@ -36,7 +36,6 @@ export const KARTEN = {
   ruhigeHand: schluesselFuer('ruhigeHand'),
   zeitstrahl: schluesselFuer('zeitstrahl'),
   summen: schluesselFuer('summen'),
-  emojiRaetsel: schluesselFuer('emojiRaetsel'),
   umrisseFlaggen: schluesselFuer('umrisseFlaggen'),
   topZehn: schluesselFuer('topZehn'),
   exot: schluesselFuer('exot'),

@@ -36,7 +36,7 @@ export type PostenArt =
   | 'gebot'
   /** Reaktion: Duell gewonnen. */
   | 'duell'
-  /** Emoji-Rätsel, Umrisse & Flaggen, Summen: `anzahl` Treffer. */
+  /** Umrisse & Flaggen, Summen: `anzahl` Treffer. */
   | 'treffer'
   /** Umrisse & Flaggen in der Lobby: Tempobonus für eine schnelle richtige Antwort. */
   | 'tempo'

@@ -24,20 +24,15 @@
     "ab": [0, 6.56, 12.72, 19.68],
     "dauer": 25.96
   },
-  "emojiRaetsel": {
-    "pruefsumme": "135c7a0a366b4b81",
-    "ab": [0, 5.92, 18.76, 27.92],
-    "dauer": 38.12
-  },
   "erfundeneWahrheit": {
     "pruefsumme": "c4cc946e5a6f4b0d",
     "ab": [0, 7.76, 17.84, 25.04, 27.84],
     "dauer": 37.48
   },
   "exot": {
-    "pruefsumme": "898b800cbf8ac1e1",
-    "ab": [0, 8.96, 18.32, 24.48],
-    "dauer": 41.48
+    "pruefsumme": "7a13bf333dc3d93f",
+    "ab": [0, 9.36, 18.88, 25.2],
+    "dauer": 41.96
   },
   "fachgebiet": {
     "pruefsumme": "241edd19505c2ea6",
@@ -90,9 +85,9 @@
     "dauer": 31.32
   },
   "merkDirDas": {
-    "pruefsumme": "13c9a3e1d86e5438",
-    "ab": [0, 4.92, 17.64, 34.44],
-    "dauer": 56.84
+    "pruefsumme": "4bbe54a4401ad23c",
+    "ab": [0, 4.96, 17.32, 34.48],
+    "dauer": 56.6
   },
   "reaktion": {
     "pruefsumme": "6f8ce6926088c250",
@@ -115,9 +110,9 @@
     "dauer": 34.84
   },
   "umrisseFlaggen": {
-    "pruefsumme": "0b2208d0806083a2",
-    "ab": [0, 7.12, 21.6, 30.08],
-    "dauer": 43.72
+    "pruefsumme": "70ffaa8e0c3808b3",
+    "ab": [0, 7.2, 22.56, 32.56],
+    "dauer": 46.12
   },
   "werVonUns": {
     "pruefsumme": "8c7bc4ebcfe7b3ed",
@@ -125,9 +120,9 @@
     "dauer": 36.76
   },
   "wundertuete": {
-    "pruefsumme": "119ca926dcc0221c",
-    "ab": [0, 7, 21.88, 23.92],
-    "dauer": 31.24
+    "pruefsumme": "b98da6aab77c0107",
+    "ab": [0, 7.08, 28.44, 30.48],
+    "dauer": 37.88
   },
   "zeitstrahl": {
     "pruefsumme": "34179d9f79cd135a",

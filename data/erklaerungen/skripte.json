@@ -206,7 +206,7 @@
         },
         {
           "bild": "2-bieten.jpg",
-          "text": "Ihr versteigert sie: Jedes Gebot ist 50 Chips mehr, höchstens 500. Kommt kein neues Gebot, heißt es: zum Ersten, zum Zweiten, zum Dritten. Bietet jemand 500, ist die Tüte sofort verkauft."
+          "text": "Ihr versteigert sie laut: Jedes Gebot ist 50 Chips mehr, höchstens 500. Am einen Handy hält bei jeder Tüte ein anderer das Handy und tippt an, wer bietet. Kommt kein neues Gebot, heißt es: zum Ersten, zum Zweiten, zum Dritten, verkauft! Bietet jemand 500, ist die Tüte sofort verkauft."
         },
         {
           "bild": "3-aufloesung.jpg",
@@ -326,7 +326,7 @@
         },
         {
           "bild": "2-ansehen.jpg",
-          "text": "Merken musst du dir nichts. Oben siehst du ein paar Symbole, unten dieselben noch einmal, nur fehlt eines davon. Bei Leicht sind es weniger, bei Schwer mehr, und mit jeder Aufgabe werden es mehr."
+          "text": "Merken musst du dir nichts. Oben siehst du ein paar Symbole, unten dieselben noch einmal, nur fehlt eines davon. Bei Leicht sind es zwölf, bei Mittel sechzehn und bei Schwer zwanzig."
         },
         {
           "bild": "3-finden.jpg",
@@ -358,39 +358,19 @@
         }
       ]
     },
-    "emojiRaetsel": {
-      "szenen": [
-        {
-          "bild": "1-karte.jpg",
-          "text": "Emoji-Rätsel. Ein paar Emojis stehen für etwas, und ihr ratet, wofür."
-        },
-        {
-          "bild": "2-raten.jpg",
-          "text": "Am einen Handy liegt das Handy in der Mitte. Wer es weiß, ruft die Lösung laut, jeder einmal pro Rätsel. Dann tippt ihr auf Auflösen und wählt, wer zuerst richtig war. Es gibt fünf Rätsel."
-        },
-        {
-          "bild": "3-aufloesung.jpg",
-          "text": "In der Lobby tippt dagegen jeder die Lösung selbst ein, mit 30 Sekunden Zeit und so vielen Versuchen, wie du willst. Dort gibt es vier Rätsel."
-        },
-        {
-          "bild": "4-chips.jpg",
-          "text": "Am einen Handy bringt jeder Treffer 80 Chips. In der Lobby bekommt der Schnellste 80 Chips, und die nächsten bekommen je nach Spielerzahl etwas weniger."
-        }
-      ]
-    },
     "umrisseFlaggen": {
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Umrisse und Flaggen. Ein Umriss oder eine Flagge erscheint, und ihr ratet, welches Land das ist."
+          "text": "Umrisse und Flaggen. Eine Flagge oder ein Umriss erscheint, und ihr ratet, welches Land das ist."
         },
         {
           "bild": "2-raten.jpg",
-          "text": "Am einen Handy liegt das Handy in der Mitte. Wer es weiß, ruft das Land, jeder einmal pro Bild. Dann tippt ihr auf Auflösen und wählt, wer zuerst richtig war. Es gibt acht Bilder, und es wird immer schwerer."
+          "text": "Am einen Handy kommen nur Flaggen, und das Handy liegt in der Mitte. Wer es weiß, ruft das Land, jeder einmal pro Bild. Dann tippt ihr auf Auflösen und wählt, wer zuerst richtig war. Es gibt acht Bilder, und es wird immer schwerer."
         },
         {
           "bild": "3-aufloesung.jpg",
-          "text": "In der Lobby wählt jeder selbst aus vier Antworten, mit fünfzehn Sekunden Zeit und nur einem Versuch. Dort gibt es sechs Bilder."
+          "text": "In der Lobby kommen auch Umrisse, und jeder wählt selbst aus vier Antworten, mit fünfzehn Sekunden Zeit und nur einem Versuch. Dort gibt es sechs Bilder."
         },
         {
           "bild": "4-chips.jpg",
@@ -434,7 +414,7 @@
         },
         {
           "bild": "4-chips.jpg",
-          "text": "Eine richtige Antwort, die sonst keiner hat, bringt 70 Chips. Ist sie richtig, hat sie aber noch jemand, gibt es 20. Am einen Handy gibt es ab sechs Spielern nur zwei Aufgaben, dafür dann 105 und 30 Chips. Falsche Antworten bringen nichts."
+          "text": "Eine richtige Antwort, die sonst keiner hat, bringt 70 Chips. Ist sie richtig, hat sie aber noch jemand, gibt es 20. Am einen Handy gibt es ab sechs Spielern nur zwei Aufgaben, dafür dann 100 und 30 Chips. Falsche Antworten bringen nichts."
         }
       ]
     },

@@ -14,7 +14,6 @@ export const TRENNSTELLEN: Readonly<Record<string, string>> = {
   'Halbe-halbe': 'Halbe-|halbe',
   Reaktion: 'Reak|tion',
   Zeitstrahl: 'Zeit|strahl',
-  'Emoji-Rätsel': 'Emoji-|Rätsel',
   'Top-10-Liste': 'Top-10-|Liste',
 };
 
