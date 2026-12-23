@@ -304,6 +304,7 @@ export default function EinHandy() {
           aktiv={aktiv}
           spielerzahl={spielerzahl}
           laenge={runden ?? laenge}
+          finale={finale}
           bereich="einHandy"
           testID="ein-handy-kuerzer"
         />

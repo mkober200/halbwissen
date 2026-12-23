@@ -3174,3 +3174,9 @@ Format pro Eintrag:
 - **Betrifft:** Bildschirm „Modus wählen“ (Spiel starten), `ModusKarte`
 - **Entscheidung:** Die Karten (Ein Handy, Lobby erstellen, Lobby beitreten, Vollversion bzw. Eigene Fragen) öffnen erst beim Loslassen und nur, wenn der Finger auf der Karte geblieben ist, wie bei einer Auswahl. Wer über sie wischt, öffnet nichts. Die Karten stehen senkrecht mittig mit etwas mehr Abstand unter dem Banner.
 - **Begründung:** Lars am 23.12.2026: „ändere, dass sich die Modi erst öffnen, wenn man wirklich drauf tippt, nicht wenn man nur zur Seite wischen will. Und verschieb die Buttons etwas nach unten, dass der Modus-wählen-Banner nicht so weit oben ist.“
+
+## 2026-12-23 · Eigene Rundenzahl: Hinweis, wenn Spiele wegfallen
+
+- **Betrifft:** Ein Handy und Lobby, Hinweis unter der Länge (`SpieleHinweis`), DECISIONS „Eigene Rundenzahl: Finale an oder aus, Spiele wiederholen“
+- **Entscheidung:** Mit eigener Rundenzahl steht ein fetter Hinweis unter der Länge, sobald ausgewählte Spiele bei dieser Spielerzahl nicht gehen, z. B. „Mit 3 Spielern fallen Wer von uns …?, Ganz ehrlich, Exot, Einer Meinung weg (erst ab 4 Spielern).“ Reichen die übrigen Spiele nicht für alle Runden, folgt „Es bleiben 22 Spiele, darum kommen manche mehrmals dran.“ Bleibt nur ein Spiel, heißt es „Es bleibt nur Schätz & Wette, das läuft jetzt am Stück.“ (bei Spielen, die nicht am Stück laufen: „das kommt jetzt jede Runde dran“). Der Hinweis erscheint sofort, z. B. wenn jemand aus der Runde entfernt wird.
+- **Begründung:** Lars am 23.12.2026: Wer mit 4 Spielern 25 Runden wählt und dann einen Spieler entfernt, soll eine kurze Info bekommen, welche Spiele nur ab 4 Personen gehen und dass sich dann ggf. Spiele wiederholen.
