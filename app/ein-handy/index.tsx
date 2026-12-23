@@ -1,3 +1,4 @@
+import { gibZeitZumZeichnen } from '@/ui/zeichnen';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -120,6 +121,8 @@ export default function EinHandy() {
   const mitOnlineGrenze = useMitOnlineGrenze();
   const starten = async () => {
     setStartet(true);
+    // Erst den Drehkreis zeigen, dann rechnen: Das Zusammenstellen blockiert kurz.
+    await gibZeitZumZeichnen();
     richtePartieDiensteEin();
     const ergebnis = await starteEinHandyPartie({
       spieler,
@@ -154,7 +157,8 @@ export default function EinHandy() {
           <Knopf
             titel={t('einHandy.starten')}
             symbol={symbol.spielen}
-            deaktiviert={!genug || startet || !vorbelegt || moeglich === 0}
+            deaktiviert={!genug || !vorbelegt || moeglich === 0}
+            laedt={startet}
             onPress={() => mitOnlineGrenze(() => void starten())}
             testID="ein-handy-starten"
           />

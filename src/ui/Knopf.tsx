@@ -1,6 +1,6 @@
 import type { Icon } from 'phosphor-react-native';
 import { useEffect } from 'react';
-import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { ActivityIndicator, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 
 import { Schrift } from './Schrift';
@@ -36,6 +36,8 @@ type Props = {
   style?: StyleProp<ViewStyle>;
   /** `false`: erst beim Loslassen auslösen (siehe `Taste`). */
   sofort?: boolean;
+  /** Etwas läuft: Drehkreis statt Symbol, Knopf gesperrt. */
+  laedt?: boolean;
 };
 
 /**
@@ -47,13 +49,15 @@ export function Knopf({
   onPress,
   art = 'haupt',
   symbol: Symbol,
-  deaktiviert = false,
+  deaktiviert: gesperrt = false,
   beschriftung,
   testID,
   kompakt = false,
   style,
   sofort,
+  laedt = false,
 }: Props) {
+  const deaktiviert = gesperrt || laedt;
   const { farben, modus } = useTheme();
   const reduziert = useBewegungReduziert();
   const gedrueckt = useSharedValue(0);
@@ -116,11 +120,13 @@ export function Knopf({
           bewegung,
         ]}
       >
-        {Symbol && (
+        {laedt ? (
+          <ActivityIndicator color={textFarbe} testID={testID ? `${testID}-laedt` : undefined} />
+        ) : Symbol ? (
           <View>
             <Symbol size={24} color={textFarbe} weight={SYMBOL_GEWICHT} />
           </View>
-        )}
+        ) : null}
         <Schrift
           art="knopf"
           farbe={textFarbe}

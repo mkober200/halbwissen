@@ -26,11 +26,14 @@ const UNTER_DEM_PODIUM = 2;
 export function Endstand({
   zustand: z,
   onRevanche,
+  revancheLaedt = false,
   onZumStart,
 }: {
   zustand: PartieZustand;
   /** Ohne Angabe gibt es den Knopf nicht: In der Lobby startet nur der Host die Revanche. */
   onRevanche?: () => void;
+  /** Die Revanche wird gerade zusammengestellt: Drehkreis auf dem Knopf. */
+  revancheLaedt?: boolean;
   onZumStart: () => void;
 }) {
   const { t } = useTranslation();
@@ -86,6 +89,7 @@ export function Endstand({
               stoppeKlang('fanfare');
               onRevanche();
             }}
+            laedt={revancheLaedt}
             kompakt={fertig}
             style={fertig ? styles.flex : undefined}
             testID="revanche"

@@ -2,7 +2,7 @@
  * Beispielfragen für die Vorschau der Vollversion: je Zusatzpaket eine Schätzfrage aus /content,
  * hier nur per stabiler ID genannt. „Nach Mitternacht“ zeigt keine Frage (nur 18+).
  */
-import { ladeGebuendeltePools } from '../content/gebuendelt';
+import { GEBUENDELTE_DATEIEN } from '../content/gebuendelt';
 import type { Zusatzpaket } from './index';
 
 const BEISPIEL_ID: Record<Zusatzpaket, string | null> = {
@@ -26,12 +26,14 @@ export function beispielFrage(paket: Zusatzpaket): string | null {
   const id = BEISPIEL_ID[paket];
   if (!id) return null;
   if (!gelesen) {
-    gelesen = new Map(
-      (ladeGebuendeltePools({ vollversion: true }).schaetzWette as readonly unknown[]).map((e) => {
-        const eintrag = e as { id: string; frage: string };
-        return [eintrag.id, eintrag.frage];
-      }),
-    );
+    // Direkt aus den Dateien lesen, ohne alle Einträge zu prüfen (das dauert auf dem Handy).
+    gelesen = new Map();
+    for (const [pfad, daten] of Object.entries(GEBUENDELTE_DATEIEN)) {
+      if (!pfad.startsWith('schaetzWette/') || !Array.isArray(daten)) continue;
+      for (const e of daten as { id?: unknown; frage?: unknown }[]) {
+        if (typeof e.id === 'string' && typeof e.frage === 'string') gelesen.set(e.id, e.frage);
+      }
+    }
   }
   return gelesen.get(id) ?? null;
 }

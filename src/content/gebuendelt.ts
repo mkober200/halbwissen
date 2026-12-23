@@ -283,19 +283,71 @@ export function ladeGebuendeltePools(
   stand: Freischaltung = OHNE_KAUF,
   ohnePakete: readonly string[] = [],
 ): Pools {
+  const gueltig = gepruefteEintraege();
   const pools = Object.fromEntries(
     Object.keys(SPIEL_SCHEMAS).map((spiel) => [spiel, [] as unknown[]]),
   ) as Record<InhaltsSpiel, unknown[]>;
-  for (const [pfad, daten] of Object.entries(GEBUENDELTE_DATEIEN)) {
-    const spiel = pfad.split('/')[0] as InhaltsSpiel;
-    const schema = SPIEL_SCHEMAS[spiel];
-    if (!schema || !Array.isArray(daten)) continue;
-    for (const eintrag of daten) {
-      const ergebnis = schema.safeParse(eintrag);
-      if (ergebnis.success && eintragFreigeschaltet(ergebnis.data.tags, stand, ohnePakete)) {
-        pools[spiel].push(ergebnis.data);
-      }
+  for (const [spiel, eintraege] of Object.entries(gueltig) as [InhaltsSpiel, Geprueft[]][]) {
+    for (const eintrag of eintraege) {
+      if (eintragFreigeschaltet(eintrag.tags, stand, ohnePakete)) pools[spiel].push(eintrag);
     }
   }
   return pools as unknown as Pools;
+}
+
+type Geprueft = { tags: readonly string[] };
+let geprueft: Record<InhaltsSpiel, Geprueft[]> | null = null;
+/** Zwischenstand des Vorab-Prüfens: Ergebnis so weit und welche Dateien schon geprüft sind. */
+let teilweise: { ergebnis: Record<InhaltsSpiel, Geprueft[]>; fertig: Set<string> } | null = null;
+
+function leeresErgebnis(): Record<InhaltsSpiel, Geprueft[]> {
+  return Object.fromEntries(
+    Object.keys(SPIEL_SCHEMAS).map((spiel) => [spiel, [] as Geprueft[]]),
+  ) as Record<InhaltsSpiel, Geprueft[]>;
+}
+
+function pruefeDatei(ergebnis: Record<InhaltsSpiel, Geprueft[]>, pfad: string, daten: unknown) {
+  const spiel = pfad.split('/')[0] as InhaltsSpiel;
+  const schema = SPIEL_SCHEMAS[spiel];
+  if (!schema || !Array.isArray(daten)) return;
+  for (const eintrag of daten) {
+    const pruefung = schema.safeParse(eintrag);
+    if (pruefung.success) ergebnis[spiel].push(pruefung.data as Geprueft);
+  }
+}
+
+/**
+ * Prüft alle gebündelten Einträge einmal pro App-Start gegen ihre Schemas und merkt sich das
+ * Ergebnis. Das Prüfen von rund 13.000 Einträgen dauert auf einem Handy mehrere Sekunden
+ * und lief früher bei jedem „Spiel starten“ und beim Öffnen der Vollversion neu.
+ */
+function gepruefteEintraege(): Record<InhaltsSpiel, Geprueft[]> {
+  if (geprueft) return geprueft;
+  teilweise ??= { ergebnis: leeresErgebnis(), fertig: new Set() };
+  const { ergebnis, fertig } = teilweise;
+  for (const [pfad, daten] of Object.entries(GEBUENDELTE_DATEIEN)) {
+    if (fertig.has(pfad)) continue;
+    pruefeDatei(ergebnis, pfad, daten);
+    fertig.add(pfad);
+  }
+  geprueft = ergebnis;
+  teilweise = null;
+  return ergebnis;
+}
+
+/**
+ * Prüft die Einträge vorab, Datei für Datei mit Pausen dazwischen, damit die App dabei
+ * bedienbar bleibt. Läuft kurz nach dem App-Start; „Spiel starten“ muss danach nicht warten.
+ */
+export async function pruefeInhalteVorab(): Promise<void> {
+  for (const [pfad, daten] of Object.entries(GEBUENDELTE_DATEIEN)) {
+    if (geprueft) return;
+    teilweise ??= { ergebnis: leeresErgebnis(), fertig: new Set() };
+    if (!teilweise.fertig.has(pfad)) {
+      pruefeDatei(teilweise.ergebnis, pfad, daten);
+      teilweise.fertig.add(pfad);
+    }
+    await new Promise<void>((weiter) => setTimeout(weiter, 0));
+  }
+  gepruefteEintraege();
 }

@@ -15,6 +15,7 @@ import type { ErrorBoundaryProps } from 'expo-router';
 
 import { ladeGespeicherteEinstellungen } from '@/einstellungen/laden';
 import { useEinstellungsStore } from '@/einstellungen/store';
+import { pruefeInhalteVorab } from '@/content/gebuendelt';
 import { richteKaufEin } from '@/kauf';
 import { richteLobbyEin } from '@/lobby/einrichten';
 import { sperreHochformat } from '@/lobby/ui/querformat';
@@ -105,6 +106,10 @@ export default function RootLayout() {
     // Erst nach dem Splash aufs Hochformat sperren: Ein Drehwunsch, solange der Splash steht,
     // kann ihn auf Android festhalten.
     sperreHochformat();
+    // Fragen vorab prüfen, Datei für Datei, damit „Spiel starten“ später nicht warten muss.
+    // Etwas später, damit das Intro ruhig läuft.
+    const vorab = setTimeout(() => void pruefeInhalteVorab(), 2500);
+    return () => clearTimeout(vorab);
   }, [bereit]);
 
   // Kauf und Werbung erst nach den Einstellungen, sonst überschriebe das Laden den Abgleich

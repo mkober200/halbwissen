@@ -65,6 +65,8 @@ export default function Vollversion() {
   const [preis, setPreis] = useState<string | null>(null);
   const [laeuft, setLaeuft] = useState(false);
   const [meldung, setMeldung] = useState<Meldung | null>(null);
+  // Die Meldung steht beim Knopf, der sie ausgelöst hat (sonst sieht man sie nicht).
+  const [meldungBei, setMeldungBei] = useState<'kauf' | 'wiederherstellen'>('kauf');
   const probe = kaufDienst().art === 'probe';
 
   useEffect(() => {
@@ -82,6 +84,7 @@ export default function Vollversion() {
   const kaufen = async () => {
     setLaeuft(true);
     setMeldung(null);
+    setMeldungBei('kauf');
     const ergebnis = await kaufeMitFrist(kaufDienst());
     setLaeuft(false);
     if (ergebnis === 'fehler' || ergebnis === 'ausstehend') setMeldung(ergebnis);
@@ -90,6 +93,7 @@ export default function Vollversion() {
   const wiederherstellen = async () => {
     setLaeuft(true);
     setMeldung(null);
+    setMeldungBei('wiederherstellen');
     const hat = await stelleWiederHerMitFrist(kaufDienst());
     setLaeuft(false);
     setMeldung(hat === null ? 'fehler' : hat ? 'wiederhergestellt' : 'nichtsGefunden');
@@ -134,6 +138,12 @@ export default function Vollversion() {
     },
   ];
 
+  const meldungText = meldung ? (
+    <Schrift mittig accessibilityLiveRegion="polite" testID="vollversion-meldung">
+      {t(`vollversion.${meldung}`)}
+    </Schrift>
+  ) : null;
+
   return (
     <Bildschirm
       titel={t('vollversion.titel')}
@@ -141,28 +151,25 @@ export default function Vollversion() {
       testID="vollversion"
       unten={
         vollversion ? null : (
-          <Knopf
-            titel={
-              laeuft
-                ? t('vollversion.laedt')
-                : preis
-                  ? t('vollversion.kaufen', { preis })
-                  : t('vollversion.kaufenOhnePreis')
-            }
-            deaktiviert={laeuft}
-            onPress={() => void kaufen()}
-            testID="vollversion-kaufen"
-          />
+          <View style={styles.unten}>
+            {meldung && meldungBei === 'kauf' ? meldungText : null}
+            <Knopf
+              titel={
+                laeuft
+                  ? t('vollversion.laedt')
+                  : preis
+                    ? t('vollversion.kaufen', { preis })
+                    : t('vollversion.kaufenOhnePreis')
+              }
+              deaktiviert={laeuft}
+              onPress={() => void kaufen()}
+              testID="vollversion-kaufen"
+            />
+          </View>
         )
       }
     >
       <Kopf vollversion={vollversion} preis={preis} />
-
-      {meldung ? (
-        <Schrift mittig accessibilityLiveRegion="polite" testID="vollversion-meldung">
-          {t(`vollversion.${meldung}`)}
-        </Schrift>
-      ) : null}
 
       <View style={styles.liste}>
         {vorteile.map((v) => (
@@ -208,6 +215,7 @@ export default function Vollversion() {
         onPress={() => void wiederherstellen()}
         testID="vollversion-wiederherstellen"
       />
+      {meldung && meldungBei === 'wiederherstellen' ? meldungText : null}
       {probe && vollversion && nimmProbeKaufZurueck ? (
         <Knopf
           art="text"
@@ -311,6 +319,7 @@ function PaketKachel({ paket, farbe }: { paket: Zusatzpaket; farbe: Flaechenfarb
 }
 
 const styles = StyleSheet.create({
+  unten: { gap: abstand.s },
   kopf: {
     borderRadius: radius.gross,
     borderBottomWidth: 6,

@@ -1,3 +1,4 @@
+import { gibZeitZumZeichnen } from '@/ui/zeichnen';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -231,6 +232,14 @@ function Inhalt({ zustand: z, weiter }: { zustand: PartieZustand; weiter: () => 
   // Ohne Internet darf die nächste Partie erst nach zwei Partien nicht starten (DECISIONS.md
   // „Werbung ohne Internet: eigene Werbung und Grenze“); laufende Partien sind nie betroffen.
   const mitOnlineGrenze = useMitOnlineGrenze();
+  const [revancheLaedt, setRevancheLaedt] = useState(false);
+  const starteRevanche = () => {
+    setRevancheLaedt(true);
+    // Erst den Drehkreis zeigen, dann die neue Partie zusammenstellen.
+    void gibZeitZumZeichnen()
+      .then(revanche)
+      .finally(() => setRevancheLaedt(false));
+  };
   // Je Siegerehrung nur einmal Werbung, auch wenn man nach „Zurück“ noch einmal tippt.
   const schonWerbung = useRef(false);
   useEffect(() => {
@@ -271,7 +280,8 @@ function Inhalt({ zustand: z, weiter }: { zustand: PartieZustand; weiter: () => 
       return (
         <Endstand
           zustand={z}
-          onRevanche={() => nachWerbung(() => mitOnlineGrenze(() => void revanche()))}
+          onRevanche={() => nachWerbung(() => mitOnlineGrenze(starteRevanche))}
+          revancheLaedt={revancheLaedt}
           onZumStart={() => nachWerbung(() => verlassePartie())}
         />
       );
