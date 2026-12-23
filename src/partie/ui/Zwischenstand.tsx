@@ -14,6 +14,7 @@ import { Schrift } from '@/ui/Schrift';
 import { useBandFarbe } from '@/ui/Kopfband';
 import { abstand } from '@/ui/tokens';
 import { BandBlock, Block, WeiterKnopf } from './gemeinsam';
+import { ChaosWirkung } from './ChaosRunde';
 import { jokerAnsage } from './Joker';
 import { plaetzeNachChips, Rangliste } from './Rangliste';
 import { TaschendiebSzene } from './Taschendieb';
@@ -145,6 +146,8 @@ export function Zwischenstand({
           />
         ) : null}
       </View>
+      {/* Chaos-Runde: was die Sonderregel jedem gebracht hat (DECISIONS.md „Chaos-Runde“). */}
+      <ChaosWirkung zustand={z} />
       {aufgedeckt.length > 0 ? (
         <View style={styles.joker} testID="joker-aufgedeckt">
           <Schrift art="textFett">{t('joker.aufgedeckt')}</Schrift>

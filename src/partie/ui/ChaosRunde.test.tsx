@@ -13,6 +13,7 @@ import {
   ChaosWirkung,
 } from './ChaosRunde';
 import { RundenStart } from './RundenStart';
+import { Zwischenstand } from './Zwischenstand';
 
 const mockKlang = jest.fn();
 jest.mock('@/ui/klang', () => ({ useKlang: () => mockKlang, stoppeKlang: jest.fn() }));
@@ -88,6 +89,20 @@ describe('Chaos-Runde in der Oberfläche (DECISIONS.md „Chaos-Runde“)', () =
     );
     await render(<ChaosWirkung zustand={{ ...fertig, chaos: { ...fertig.chaos, wirkung: {} } }} />);
     expect(screen.getByTestId('chaos-wirkung')).toHaveTextContent(/nichts verändert/);
+  });
+
+  it('steht im Zwischenstand der Chaos-Runde', async () => {
+    const z = partie();
+    const fertig: PartieZustand = {
+      ...z,
+      phase: 'zwischenstand',
+      rundeIndex: z.chaos!.runde,
+      chaos: { ...z.chaos!, regel: 'jackpot', wirkung: { s3: 200 } },
+    };
+    await render(<Zwischenstand zustand={fertig} onWeiter={jest.fn()} />);
+    expect(screen.getByTestId('chaos-wirkung')).toHaveTextContent(
+      'Chaos-Runde: JackpotCem bekommt 200 Chips dazu.',
+    );
   });
 
   it('Spielkarte der Chaos-Runde: nach der Ankündigung die ganze Karte mit der Regel', async () => {

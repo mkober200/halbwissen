@@ -523,8 +523,9 @@ function rundeBeendet(zuvor: PartieZustand): PartieZustand {
       ? [...z.plan.slice(0, z.rundeIndex + 1), ...z.plan.slice(ende)]
       : z.plan;
   // Wer offline war und wieder da ist, steht ab jetzt wieder im Zwischenstand.
+  const { chaos: _alt, ...ohneChaos } = z;
   return {
-    ...mitRueckkehrern({ ...z, plan, ...chaosNachKuerzung(z, plan, ende) }),
+    ...mitRueckkehrern({ ...ohneChaos, plan, ...chaosNachKuerzung(z, plan, ende) }),
     statistik,
     phase: 'zwischenstand',
   };

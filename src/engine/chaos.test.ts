@@ -13,7 +13,7 @@ import {
   reducePartie,
 } from './partie';
 import { CHAOS } from './scoring';
-import { testInhalte } from './simulation';
+import { spielePartie, testInhalte } from './simulation';
 import { ok } from './testhilfen';
 import type { NeuerSpieler, SpielId } from './typen';
 
@@ -234,6 +234,13 @@ describe('Chaos-Runde in der Partie', () => {
     expect(direktWeiter(dran)).toBe(false);
     expect(chaosAnkuendigen(dran)).toBe(true);
     expect(direktWeiter({ ...dran, chaos: { ...z.chaos!, runde: 99 } })).toBe(true);
+  });
+
+  it('fällt weg, wenn ein Spiel am Stück früher endet und danach das Finale kommt', () => {
+    const l = spielePartie(480);
+    expect(l.fehler).toEqual([]);
+    const z = l.zustand!;
+    if (z.chaos) expect(z.plan[z.chaos.runde]!.id).not.toBe('finale');
   });
 
   it('am Stück: angekündigt im Zwischenstand davor, wirkt nur in ihrer Runde', () => {
