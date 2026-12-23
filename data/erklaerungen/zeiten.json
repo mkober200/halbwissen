@@ -20,9 +20,9 @@
     "dauer": 30.84
   },
   "einerMeinung": {
-    "pruefsumme": "b2ede5e5fe3c018a",
-    "ab": [0, 6.56, 12.72, 19.68],
-    "dauer": 25.96
+    "pruefsumme": "6865a52b21fb6cb2",
+    "ab": [0, 6.64, 12.96, 19.84],
+    "dauer": 26.6
   },
   "erfundeneWahrheit": {
     "pruefsumme": "c4cc946e5a6f4b0d",
@@ -125,9 +125,9 @@
     "dauer": 37.88
   },
   "zeitstrahl": {
-    "pruefsumme": "34179d9f79cd135a",
-    "ab": [0, 6.8, 15.08, 32.44],
-    "dauer": 43.08
+    "pruefsumme": "1430d0e0e568b319",
+    "ab": [0, 6.56, 14.96, 31.92],
+    "dauer": 45
   },
   "geraeuschemacher": {
     "pruefsumme": "f601e4aceb0b3f87",

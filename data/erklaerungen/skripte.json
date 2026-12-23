@@ -314,7 +314,7 @@
         },
         {
           "bild": "4-chips.jpg",
-          "text": "Wer die meisten Ereignisse richtig gelegt hat, bekommt 300 Chips. Hat niemand eins richtig gelegt, bekommt keiner etwas. Deine Wette gilt doppelt oder nichts."
+          "text": "Wer die meisten Ereignisse richtig gelegt hat, bekommt 300 Chips. Die Nächsten bekommen je nach Spielerzahl weniger. Wer keins richtig gelegt hat, bekommt nichts. Deine Wette gilt doppelt oder nichts."
         }
       ]
     },
@@ -498,7 +498,7 @@
         },
         {
           "bild": "4-chips.jpg",
-          "text": "Du bekommst 50 Chips für jeden, der dieselbe Antwort hat wie du, und das bei jeder Frage."
+          "text": "Du bekommst 50 Chips für jeden, der dieselbe Antwort hat wie du, höchstens 200 pro Frage."
         }
       ]
     },
