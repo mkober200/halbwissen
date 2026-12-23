@@ -2173,6 +2173,12 @@
       "urheber": "Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)"
     },
     {
+      "name": "expo-sharing",
+      "version": "58.0.25",
+      "lizenz": "MIT",
+      "urheber": "Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)"
+    },
+    {
       "name": "expo-splash-screen",
       "version": "58.0.16",
       "lizenz": "MIT",
@@ -3233,6 +3239,12 @@
       "version": "15.16.0",
       "lizenz": "MIT",
       "urheber": "Copyright (c) [2015-2016] [Horcrux]"
+    },
+    {
+      "name": "react-native-view-shot",
+      "version": "6.1.1",
+      "lizenz": "MIT",
+      "urheber": "Copyright (c) 2016 Gaëtan Renaudeau"
     },
     {
       "name": "react-native-web",

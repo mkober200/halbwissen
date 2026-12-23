@@ -10,6 +10,7 @@ import { Schrift } from '@/ui/Schrift';
 import { symbol } from '@/ui/symbole';
 import { abstand } from '@/ui/tokens';
 import { Ehrungen } from './Ehrungen';
+import { ErgebnisTeilen } from './ErgebnisTeilen';
 import { spielerMitId } from './gemeinsam';
 import { Podium, PODIUM_ABLAUF } from './Podium';
 import { Rangliste } from './Rangliste';
@@ -71,6 +72,8 @@ export function Endstand({
       ) : null}
       {/* Die Rollen erscheinen gleich mit dem Podium, darunter (DECISIONS.md „Rollen mit dem Podium, etwa fünf“). */}
       {fertig ? <Ehrungen awards={awards} spieler={z.spieler} /> : null}
+      {/* Das Ergebnis als Bild, z. B. für die WhatsApp-Gruppe (DECISIONS.md „Ergebnis-Bild zum Teilen“). */}
+      {fertig ? <ErgebnisTeilen plaetze={plaetze} awards={awards} spieler={z.spieler} /> : null}
       {/* Nach dem Podium stehen Revanche und Zum Start nebeneinander. */}
       <View style={fertig ? styles.zeile : styles.knoepfe}>
         {/* In der Lobby startet nur der Host die Revanche. */}

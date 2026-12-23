@@ -1498,6 +1498,15 @@
     "aufgedeckt": "Aufgedeckt: Joker dieser Runde",
     "geklautVon": "geklaut von {{name}}"
   },
+  "ergebnisBild": {
+    "knopf": "Ergebnis als Bild teilen",
+    "teilen": "Teilen",
+    "schliessen": "Zurück",
+    "teilenTitel": "Ergebnis teilen",
+    "fehler": "Das Bild ließ sich nicht erstellen. Versuche es noch einmal.",
+    "datum": "Spieleabend am {{datum}}",
+    "fuss": "Gespielt mit HALBWISSEN, dem Partyspiel"
+  },
   "ehrungen": {
     "titel": "Ehrungen des Abends",
     "keine": "Diesmal hat niemand eine Ehrung verdient.",

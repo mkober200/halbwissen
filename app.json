@@ -17,7 +17,8 @@
       },
       "infoPlist": {
         "CFBundleDevelopmentRegion": "de",
-        "CFBundleAllowMixedLocalizations": true
+        "CFBundleAllowMixedLocalizations": true,
+        "NSPhotoLibraryAddUsageDescription": "HALBWISSEN legt das Ergebnis-Bild nur in deine Fotos, wenn du beim Teilen „Bild sichern“ wählst."
       }
     },
     "android": {

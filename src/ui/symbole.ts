@@ -166,6 +166,7 @@ const { ArrowCounterClockwiseIcon } =
   };
 const { HouseIcon } = require('phosphor-react-native/src/icons/House') as { HouseIcon: Icon };
 const { CrownIcon } = require('phosphor-react-native/src/icons/Crown') as { CrownIcon: Icon };
+const { ExportIcon } = require('phosphor-react-native/src/icons/Export') as { ExportIcon: Icon };
 const { XIcon } = require('phosphor-react-native/src/icons/X') as { XIcon: Icon };
 const { HandPointingIcon } = require('phosphor-react-native/src/icons/HandPointing') as {
   HandPointingIcon: Icon;
@@ -372,6 +373,7 @@ export const symbol = {
   papierkorb: TrashIcon,
   joker: CardsIcon,
   ehrungen: MedalIcon,
+  teilen: ExportIcon,
 } as const satisfies Record<string, Icon>;
 
 /** Einheitliche Strichstärke aller Bedien-Symbole (SPEC 16.4). */

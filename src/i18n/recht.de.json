@@ -17,7 +17,7 @@
         "titel": "Kurz gesagt",
         "absaetze": [
           "HALBWISSEN braucht kein Konto, keine E-Mail-Adresse und keine Telefonnummer. Wir nutzen keine Analyse-Dienste. Ohne Vollversion zeigt die App nach jeder Partie eine Werbung von Google. Personalisierte Werbung gibt es nur auf Android und nur, wenn du im Einwilligungsfenster zustimmst; auf dem iPhone nie. Die App enthält keine künstliche Intelligenz und gibt keine Daten an KI-Dienste weiter.",
-          "Im Spiel an einem Handy bleibt alles auf deinem Gerät. Daten verlassen dein Gerät nur, wenn du eine Lobby öffnest oder einer beitrittst, wenn du uns über das Kontaktformular schreibst oder in der Lobby etwas meldest, wenn die App nach Aktualisierungen sucht, für die Werbung (ohne Vollversion) und wenn du die Vollversion kaufst oder deine Käufe abfragst."
+          "Im Spiel an einem Handy bleibt alles auf deinem Gerät. Daten verlassen dein Gerät nur, wenn du eine Lobby öffnest oder einer beitrittst, wenn du uns über das Kontaktformular schreibst oder in der Lobby etwas meldest, wenn die App nach Aktualisierungen sucht, für die Werbung (ohne Vollversion), wenn du die Vollversion kaufst oder deine Käufe abfragst und wenn du selbst ein Ergebnis-Bild teilst."
         ]
       },
       {
@@ -31,7 +31,8 @@
         "titel": "Was nur auf deinem Gerät bleibt",
         "absaetze": [
           "Dein Name und deine Figur, deine Einstellungen (zum Beispiel Sound, Musik, Hausregeln), die Namen deiner Mitspieler, welche Fragen schon gespielt wurden, wie oft jemand ein Spiel schon kennt (für die kurze Einblendung statt der ganzen Spielkarte), eine laufende Partie (für „Partie fortsetzen?“), eure eigenen Fragen (Einstellungen > Eigene Fragen), welche Zusatzpakete ausgeschaltet sind, wie viele Partien hintereinander ohne Werbung gespielt wurden (für die Grenze ohne Internet) und ob du die Vollversion gekauft hast speichert die App nur auf deinem Gerät. Wir bekommen diese Daten nicht.",
-          "Das Speichern ist nötig, damit die App so funktioniert, wie du es willst (§ 25 Abs. 2 Nr. 2 TDDDG). Du löschst alles, indem du die App löschst."
+          "Das Speichern ist nötig, damit die App so funktioniert, wie du es willst (§ 25 Abs. 2 Nr. 2 TDDDG). Du löschst alles, indem du die App löschst.",
+          "Ergebnis-Bild: Nach der Siegerehrung kann die App ein Bild mit Platzierungen, Namen, Figuren, Chips und Ehrungen erstellen. Es entsteht nur auf deinem Gerät, wir bekommen es nicht. Erst wenn du „Teilen“ tippst und eine App oder einen Kontakt auswählst, geht das Bild dorthin. Für die Weitergabe ist dann der Dienst verantwortlich, den du wählst (zum Beispiel ein Messenger). Bitte frag deine Mitspieler vorher, ob ihre Namen auf dem Bild stehen dürfen."
         ]
       },
       {
@@ -88,7 +89,7 @@
       {
         "titel": "Berechtigungen",
         "absaetze": [
-          "Für „Ruhige Hand“ liest die App den Bewegungssensor deines Handys. Die Werte bleiben auf dem Gerät und werden nicht gespeichert. Ohne Vollversion fragt die App nach einer Partie das Betriebssystem deines Handys, ob es mit dem Internet verbunden ist. Dabei geht nichts an uns oder an andere. Die App nutzt weder Kamera noch Mikrofon noch deinen Standort."
+          "Für „Ruhige Hand“ liest die App den Bewegungssensor deines Handys. Die Werte bleiben auf dem Gerät und werden nicht gespeichert. Ohne Vollversion fragt die App nach einer Partie das Betriebssystem deines Handys, ob es mit dem Internet verbunden ist. Dabei geht nichts an uns oder an andere. Die App nutzt weder Kamera noch Mikrofon noch deinen Standort. Wählst du beim Teilen des Ergebnis-Bilds auf dem iPhone „Bild sichern“, fragt das iPhone einmal, ob die App Bilder zu deinen Fotos hinzufügen darf. Die App liest deine Fotos nicht."
         ]
       },
       {
