@@ -1,7 +1,7 @@
 import { staffelSatz } from '@/partie/staffelText';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, type ViewStyle } from 'react-native';
 
 import { MERK_DIR_DAS, ZEITRENNEN } from '@/engine/scoring';
 import type { SpielerId } from '@/engine/typen';
@@ -15,6 +15,7 @@ import {
   Spannung,
   spielerMitId,
   useKurzerBildschirm,
+  useSehrEng,
   WeiterKnopf,
   Zeilen,
   Block,
@@ -341,8 +342,22 @@ function Raster({
   testID?: string;
 }) {
   const kurz = useKurzerBildschirm();
+  const sehrEng = useSehrEng();
   const spalten = Math.max(4, Math.ceil(ids.length / 4));
   const groesse = Math.round(((klein || kurz ? 30 : 40) * 4) / spalten);
+  // Passt es nicht (z. B. 16 Symbole auf einem normalen iPhone), werden die Kacheln flacher
+  // statt schmaler; antippbare bleiben mindestens 48 pt hoch (DECISIONS.md „Kein Scrollen“).
+  const form = klein
+    ? sehrEng
+      ? styles.flachKleinSehr
+      : kurz
+        ? styles.flachKlein
+        : null
+    : sehrEng
+      ? styles.flachSehr
+      : kurz
+        ? styles.flach
+        : null;
   return (
     <View style={styles.raster} testID={testID}>
       {ids.map((id) => (
@@ -355,6 +370,7 @@ function Raster({
               id === richtig ? 'richtig' : id === getippt || gesperrt.includes(id) ? 'falsch' : null
             }
             klein={klein}
+            form={form}
           />
         </View>
       ))}
@@ -368,12 +384,15 @@ function SymbolKachel({
   onTippen,
   zustand,
   klein = false,
+  form = null,
 }: {
   id: string;
   groesse: number;
   onTippen?: (id: string) => void;
   zustand: 'richtig' | 'falsch' | null;
   klein?: boolean;
+  /** Flachere Form, wenn der Bildschirm knapp ist. */
+  form?: ViewStyle | null;
 }) {
   const { farben } = useTheme();
   const eintrag = NACH_ID.get(id);
@@ -385,6 +404,7 @@ function SymbolKachel({
       style={[
         styles.kachel,
         klein && styles.kachelKlein,
+        form,
         { backgroundColor: farben.flaeche, borderColor: rand },
         zustand && styles.kachelMarkiert,
       ]}
@@ -516,6 +536,10 @@ const styles = StyleSheet.create({
   // Die Gruppe zum Vergleichen ist nicht antippbar und darf flacher sein.
   kachelKlein: { aspectRatio: 1.35, minHeight: 0, borderBottomWidth: 2 },
   kachelMarkiert: { borderWidth: 4, borderBottomWidth: kante.kachel + 2 },
+  flach: { aspectRatio: 1.3 },
+  flachSehr: { aspectRatio: 1.6 },
+  flachKlein: { aspectRatio: 2 },
+  flachKleinSehr: { aspectRatio: 2.6 },
   optionen: { flexDirection: 'row', marginHorizontal: -abstand.xs },
   option: { flex: 1, padding: abstand.xs },
 });
