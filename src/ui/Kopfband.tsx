@@ -174,6 +174,14 @@ type FussProps = {
 };
 
 /**
+ * Für Inhalt unter einer Farbfläche, die schon bis ans Kopfband reicht (z. B. „Lars ist dran“ in
+ * `Reihum`): Eine weitere Farbfläche darin wächst nicht nach oben, sonst verdeckt sie die erste.
+ */
+export function OhneBandHoch({ children }: { children: ReactNode }) {
+  return <BandMitteKontext.Provider value={false}>{children}</BandMitteKontext.Provider>;
+}
+
+/**
  * Setzt das Kopfband im Inhalt fort und schließt es mit dem Bogen ab: für „Lars ist dran“,
  * die richtige Antwort oder den Namen auf dem Weitergabe-Screen. Reicht über die volle Breite.
  */

@@ -3319,3 +3319,10 @@ Format pro Eintrag:
     - 1. Der Geräuschemacher sieht geheim 2 Geräusche und wählt eins. Bis zu 3-mal neue Vorschläge. 2. Er macht es 30 Sekunden lang nach: Stimme und Hände sind erlaubt, Wörter nicht. 3. Alle raten laut, er tippt an, wer es zuerst errät. Bis zu 3 Geräuschemacher.
     - Chips: Erster richtiger Rater +100, Geräuschemacher +100, wenn erraten.
 - **Begründung:** Lars gefiel auch die Emoji-Botschaft nicht und er wählte am 23.12.2026 per Karte den Geräuschemacher als neues Spiel („Du machst ein geheimes Geräusch nach, zum Beispiel Kaffeemaschine oder Möwe. Die anderen raten. Chips gibt es für dich und den Schnellsten.“). Ablauf, Zeiten und Chips sind an Summen angelehnt, damit das Spiel sofort verständlich ist. Hände sind erlaubt (Lars 23.12.2026 13:22 MEZ: „mach vielleicht das man seine Hände auch benutzen darf“), nur Wörter nicht.
+
+## 2026-12-23 · Erfundene Wahrheit: Uhr beim Erfinden oben rechts
+
+- **Betrifft:** DECISIONS „Einzelne Spiele nach der Nachtrunde“ (Punkt Erfundene Wahrheit), `src/games/erfundeneWahrheit/ui/ErfundeneWahrheitRunde.tsx`
+- **Entscheidung:** Am einen Handy steht die Uhr beim Erfinden wieder oben rechts im Band, wie in jedem anderen Spiel, und nicht mehr neben dem Textfeld. In der Lobby bleibt sie neben dem Textfeld (DECISIONS vom 22.12., dort geht die Tastatur sofort auf).
+  - **Fehler dabei gefunden:** Seit alles senkrecht mittig sitzt, wuchs eine zweite Farbfläche im Inhalt (z. B. der Begriff bei Erfundene Wahrheit oder „Tier mit K“ bei Exot) bis ans Kopfband und verdeckte die Zeile „Lars ist dran“ samt Uhr. Das betraf alle Spiele, deren Eingabe mit einer eigenen Farbfläche beginnt. Jetzt wächst nur noch die erste Fläche nach oben; „Lars ist dran“ und die Uhr oben rechts sind wieder zu sehen.
+- **Begründung:** Lars am 23.12.2026 zum Bild in der Änderungs-PDF: „mach die doch wie bei den anderen eher rechts oben“.

@@ -61,6 +61,16 @@ describe('Erfundene Wahrheit: Zeit läuft beim Erfinden ab', () => {
     });
   });
 
+  it('zeigt die Uhr am einen Handy nur einmal, oben rechts im Band', async () => {
+    const z = neu();
+    await render(
+      <ErfundeneWahrheitRunde zustand={z} spieler={SPIELER} pausiert={false} senden={jest.fn()} />,
+    );
+    await fireEvent(screen.getByTestId('halten-knopf'), 'pressIn');
+    await vor(700);
+    expect(screen.getAllByTestId('eingabe-timer')).toHaveLength(1);
+  });
+
   it('wertet ein leeres Feld wie bisher als keine Eingabe', async () => {
     const z = neu();
     const wer = erfundeneWahrheit.schritt(z).offen[0]!;

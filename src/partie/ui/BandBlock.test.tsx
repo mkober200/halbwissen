@@ -2,9 +2,9 @@ import { render, screen } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
 
 import { FensterProvider } from '@/ui/fenster';
-import { useBandMasse } from '@/ui/Kopfband';
+import { BandMitte, useBandMasse } from '@/ui/Kopfband';
 import { Schrift } from '@/ui/Schrift';
-import { BandBlock, FrageKopf } from './gemeinsam';
+import { BandBlock, FrageKopf, Reihum } from './gemeinsam';
 
 /** Kein Abstand darf negativ sein: Sonst rutscht ein Block über den Bogen der Farbfläche. */
 function abstaende(testID: string): number[] {
@@ -51,5 +51,30 @@ describe('Bogen der Farbfläche je Handyhöhe', () => {
       </FensterProvider>,
     );
     expect(screen.getByTestId('masse')).toHaveTextContent(erwartet);
+  });
+});
+
+// „Lars ist dran“ samt Uhr blieb sonst unter der zweiten Farbfläche verborgen (Lars 23.12.2026:
+// Uhr beim Erfinden „wie bei den anderen eher rechts oben“).
+describe('Farbfläche im Inhalt von Reihum', () => {
+  it('wächst nicht nach oben über „Lars ist dran“ und die Uhr', async () => {
+    await render(
+      <BandMitte>
+        <Reihum
+          spieler={{ id: 'a', name: 'Lars', avatar: null, chips: 1000 }}
+          geheim={false}
+          timerMs={30_000}
+          pausiert
+          onZeitAbgelaufen={() => undefined}
+        >
+          <BandBlock>
+            <Schrift>Defenestration</Schrift>
+          </BandBlock>
+        </Reihum>
+      </BandMitte>,
+    );
+    // Nur die Fläche von „Lars ist dran“ reicht bis ans Kopfband, nicht die des Begriffs.
+    expect(screen.getAllByTestId('band-hoch')).toHaveLength(1);
+    expect(screen.getByTestId('eingabe-timer')).toBeTruthy();
   });
 });

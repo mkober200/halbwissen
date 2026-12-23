@@ -58,6 +58,7 @@ export function ErfundeneWahrheitRunde(props: Props) {
   const { zustand: z, spieler, pausiert, senden } = props;
   const schritt = erfundeneWahrheit.schritt(z);
   const am = schritt.offen[0];
+  const lobby = useLobbyZug();
   if ((z.schritt === 'erfinden' || z.schritt === 'waehlen') && am) {
     return (
       <Reihum
@@ -67,8 +68,9 @@ export function ErfundeneWahrheitRunde(props: Props) {
         timerMs={schritt.timerMs}
         pausiert={pausiert}
         onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}
-        // Lobby: Beim Schreiben verdeckt die Tastatur den Kopf, die Uhr steht am Textfeld.
-        uhrImInhalt={z.schritt === 'erfinden'}
+        // Lobby: Beim Schreiben verdeckt die Tastatur den Kopf, die Uhr steht am Textfeld. Am
+        // einen Handy steht sie oben rechts wie in jedem Spiel (Wunsch des Nutzers 23.12.2026).
+        uhrImInhalt={z.schritt === 'erfinden' && lobby !== null}
       >
         {z.schritt === 'erfinden' ? (
           <Erfinden {...props} wer={am} />
@@ -102,7 +104,7 @@ function Kopf({ zustand: z, oben }: Props & { oben: string }) {
 }
 
 function Erfinden(props: Props & { wer: SpielerId }) {
-  const { zustand: z, senden, wer, pausiert } = props;
+  const { zustand: z, senden, wer } = props;
   const { t } = useTranslation();
   const { farben, modus } = useTheme();
   const faktor = useSchriftFaktor();
@@ -167,21 +169,9 @@ function Erfinden(props: Props & { wer: SpielerId }) {
             },
           ]}
         />
-        {/* Der Erfinder sieht seine Zeit auch, wenn die Tastatur offen ist (Wunsch des Nutzers
-          22.12.2026 für die Lobby, 23.12.2026 auch am einen Handy). */}
-        {lobby === null ? (
-          <Timer
-            dauerMs={EW.erfindenMs}
-            zeitUm
-            laeuft={!pausiert}
-            onAbgelaufen={() => {
-              if (!abgeben()) senden({ typ: 'zeitAbgelaufen', spieler: wer });
-            }}
-            groesse={48}
-            gefuellt
-            testID="eingabe-timer"
-          />
-        ) : lobby.frist ? (
+        {/* Lobby: Der Erfinder sieht seine Zeit auch, wenn die Tastatur offen ist (Wunsch des
+          Nutzers 22.12.2026). Am einen Handy steht die Uhr oben rechts im Band. */}
+        {lobby?.frist ? (
           <Timer
             key={lobby.frist.name}
             dauerMs={lobby.frist.dauerMs}

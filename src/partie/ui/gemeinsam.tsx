@@ -17,7 +17,7 @@ import { jokerTimer, jokerZusatz } from '@/engine/joker';
 import { type BasisAktion, LOBBY_BEREIT_MS } from '@/engine/minispiel';
 import type { Spieler, SpielerId } from '@/engine/typen';
 import { Avatar } from '@/ui/Avatar';
-import { BandFuss, useBandFarbe, useBandVoll } from '@/ui/Kopfband';
+import { BandFuss, OhneBandHoch, useBandFarbe, useBandVoll } from '@/ui/Kopfband';
 import { SpielChip } from '@/ui/SpielChip';
 import { useKlang } from '@/ui/klang';
 import { Knopf } from '@/ui/Knopf';
@@ -115,8 +115,8 @@ type ReihumProps = {
   /** Die Hausregel „Tempo“ ändert diese Zeit nicht (Zeit ist Teil der Aufgabe). */
   festeZeit?: boolean;
   /**
-   * Die Uhr steht in der Eingabe selbst (z. B. neben dem Textfeld), weil die Tastatur den Kopf
-   * verdeckt. Dann steht oben keine zweite (Lobby und Ein Handy).
+   * Lobby: Die Uhr steht in der Eingabe selbst (z. B. neben dem Textfeld), weil die Tastatur den
+   * Kopf verdeckt. Dann steht oben keine zweite.
    */
   uhrImInhalt?: boolean;
   /** Das Spiel zeigt bei Zeitende selbst „Zeit um“ mit der Lösung: kein großer Schriftzug darüber. */
@@ -208,7 +208,11 @@ export function Reihum({
           </View>
         </BandFuss>
       </View>
-      <ZeitendeKontext.Provider value={zeitende.kontext}>{children}</ZeitendeKontext.Provider>
+      {/* Beginnt der Inhalt mit einer eigenen Farbfläche (z. B. dem Begriff), schließt sie an
+        „Lars ist dran“ an, statt bis ans Kopfband zu wachsen und die Zeile samt Uhr zu verdecken. */}
+      <OhneBandHoch>
+        <ZeitendeKontext.Provider value={zeitende.kontext}>{children}</ZeitendeKontext.Provider>
+      </OhneBandHoch>
     </View>
   );
 }
