@@ -22,11 +22,7 @@ const wort = (n: number): Begriff => ({
 });
 const inhalte = Array.from({ length: 40 }, (_, i) => wort(i + 1));
 const neu = (anzahl = 4, begriffe = inhalte, modus: 'einHandy' | 'lobby' = 'einHandy', serie = 1) =>
-  emojiBotschaft.start(
-    { spieler: spielerListe(anzahl), modus, serie },
-    begriffe,
-    new Zufall(1),
-  );
+  emojiBotschaft.start({ spieler: spielerListe(anzahl), modus, serie }, begriffe, new Zufall(1));
 const k = kontext(spielerListe(4));
 const versuch = (z: EmojiBotschaftZustand, a: Aktion) => emojiBotschaft.reduce(z, a, k);
 const tu = (z: EmojiBotschaftZustand, a: Aktion) => ok(versuch(z, a));
@@ -217,7 +213,9 @@ describe('Emoji-Botschaft', () => {
       timerMs: EMOJI_BOTSCHAFT.werMs,
     });
     z = tu(z, { typ: 'zeitAbgelaufen', spieler: wer }).zustand;
-    expect(z.botschaften).toEqual([{ botschafter: wer, begriff: erster, emojis: ['🎢'], rater: null }]);
+    expect(z.botschaften).toEqual([
+      { botschafter: wer, begriff: erster, emojis: ['🎢'], rater: null },
+    ]);
   });
 
   it('zählt eine Botschaft ohne Emojis beim Zeitende als nicht erraten', () => {
@@ -249,7 +247,8 @@ describe('Emoji-Botschaft', () => {
     const offen = emojiBotschaft.oeffentlich(z) as { emojis: string[] };
     expect(offen.emojis).toEqual(['🎢', '😱']);
     expect(JSON.stringify(offen)).not.toContain('Wort');
-    for (const s of emojiBotschaft.geheimeSchluessel) expect(JSON.stringify(offen)).not.toContain(`"${s}"`);
+    for (const s of emojiBotschaft.geheimeSchluessel)
+      expect(JSON.stringify(offen)).not.toContain(`"${s}"`);
     expect(emojiBotschaft.privat(z, wer)).toEqual(
       expect.objectContaining({ gewaehlt: z.gewaehlt }),
     );
@@ -300,7 +299,11 @@ describe('Emoji-Botschaft', () => {
   it('läuft mit Zufallsaktionen immer zu Ende', () => {
     for (let seed = 1; seed <= 30; seed += 1) {
       const zufall = new Zufall(seed);
-      let z = emojiBotschaft.start({ spieler: spielerListe(5), modus: 'einHandy' }, inhalte, zufall);
+      let z = emojiBotschaft.start(
+        { spieler: spielerListe(5), modus: 'einHandy' },
+        inhalte,
+        zufall,
+      );
       for (let n = 0; n < 200 && !emojiBotschaft.fertig(z); n += 1) {
         const r = versuch(z, emojiBotschaft.zufallsAktion(z, k, zufall));
         if (r.ok) z = r.wert.zustand;

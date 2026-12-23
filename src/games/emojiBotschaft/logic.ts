@@ -63,7 +63,10 @@ export function vorschlaege(z: EmojiBotschaftZustand): Begriff[] {
   if (!wer) return [];
   const start = z.neu * EMOJI_BOTSCHAFT.vorschlaege;
   // Kommt derselbe Spieler am Stück mehrmals dran, liegen seine Begriffe nach Durchgang getrennt.
-  return (z.begriffe[schluessel(z, z.index)] ?? []).slice(start, start + EMOJI_BOTSCHAFT.vorschlaege);
+  return (z.begriffe[schluessel(z, z.index)] ?? []).slice(
+    start,
+    start + EMOJI_BOTSCHAFT.vorschlaege,
+  );
 }
 
 /** Schlüssel der Begriffe eines Durchgangs: der Spieler, ab dem zweiten Auftritt mit Nummer. */
