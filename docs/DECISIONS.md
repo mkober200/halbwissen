@@ -3394,8 +3394,6 @@ Format pro Eintrag:
 - **Entscheidung:** Bei der Aufholjagd bekommt, wer vor der Runde in der hinteren Hälfte liegt, alles doppelt, was er in dieser Runde gewinnt. Verluste zählen normal, wer nichts gewinnt, bekommt nichts dazu. Hintere Hälfte heißt: Mindestens die Hälfte der Spieler (aufgerundet) hatte vor der Runde mehr Chips. Zu dritt und zu viert also die hinteren ein bis zwei, zu fünft die hinteren zwei, zu sechst die hinteren drei. Gleichstand an der Grenze zählt nicht dazu; haben alle gleich viele Chips, gibt es keine hintere Hälfte. Keine Obergrenze (wie bei „Alles doppelt“). Der Taschendieb rechnet weiter danach.
 - **Begründung:** Lars am 23.12.2026: „ist es nicht etwas blöd wenn der letzte des zwischenstand automatisch die meisten punkte bekommt weil dann muss er sich ja nicht anstrengen“. Bisher bekam der Letzte bis zu 300 Chips, egal wie er spielte. Claude schlug vor, dass nur eigene Gewinne doppelt zählen; Lars wählte per Karte „Hintere Hälfte gewinnt doppelt“.
 
-- **Begründung:** Lars' Wunsch (23.12.). „Eine je 5 Runden“ trifft seine Vorgabe 1 bis 2 bei 6, 8 und 10 Runden und wächst mit einer selbst eingestellten Rundenzahl mit.
-
 ## 2026-12-23 · Knapp daneben: Ablauf und Sonderfälle
 
 - **Betrifft:** SPEC 6 (neues Minispiel, Säule Wissen, jetzt 27 Minispiele), SPEC 4.8 (Timer), SPEC 17 (Inhalte), Anleitung, Store-Texte, Lobby, Erklärvideo
