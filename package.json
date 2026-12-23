@@ -4,7 +4,6 @@
   "private": true,
   "main": "expo-router/entry",
   "scripts": {
-    "emoji:botschaft": "tsx scripts/emoji-botschaft.ts",
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
@@ -73,7 +72,6 @@
   },
   "devDependencies": {
     "@testing-library/react-native": "^14.1.1",
-    "@twemoji/svg": "^15.0.0",
     "@types/d3-geo": "^3.1.1",
     "@types/geojson": "^7946.0.16",
     "@types/jest": "^30.0.0",

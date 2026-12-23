@@ -42,8 +42,8 @@ export type PostenArt =
   | 'tempo'
   /** Summen: `anzahl` Mitspieler haben den eigenen Song erkannt. */
   | 'erraten'
-  /** Emoji-Botschaft: `anzahl` eigene Botschaften wurden erraten. */
-  | 'botschaftErraten'
+  /** Geräuschemacher: `anzahl` eigene Geräusche wurden erraten. */
+  | 'geraeuschErraten'
   /** Top-10-Liste: `anzahl` gefundene Antworten. */
   | 'gefunden'
   /** Exot: Antwort, die sonst niemand hatte. */

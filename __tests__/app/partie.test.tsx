@@ -259,15 +259,11 @@ async function schritt(): Promise<void> {
         return druecke('sm-erraten');
       }
       return druecke('partie-weiter');
-    case 'emojiBotschaft':
-      if (name?.startsWith('waehlen-')) return druecke('eb-vorschlag-0');
-      if (name?.startsWith('legen-')) {
-        await druecke('eb-emoji-🎢');
-        return druecke('eb-zeigen');
-      }
+    case 'geraeuschemacher':
+      if (name?.startsWith('waehlen-')) return druecke('gm-vorschlag-0');
       if (name?.startsWith('raten-') || name?.startsWith('wer-')) {
-        await fireEvent.press(within(screen.getByTestId('eb-rater')).getAllByRole('radio')[0]!);
-        return druecke('eb-erraten');
+        await fireEvent.press(within(screen.getByTestId('gm-rater')).getAllByRole('radio')[0]!);
+        return druecke('gm-erraten');
       }
       return druecke('partie-weiter');
     case 'chipturm':
@@ -480,7 +476,7 @@ describe('Partie im Ein-Handy-Modus', () => {
       'ruhigeHand',
       'zeitstrahl',
       'summen',
-      'emojiBotschaft',
+      'geraeuschemacher',
       'umrisseFlaggen',
       'topZehn',
       'exot',

@@ -321,8 +321,8 @@
       "summer_other": "{{count}} Summer.",
       "bilder_one": "{{count}} Bild.",
       "bilder_other": "{{count}} Bilder.",
-      "botschaften_one": "{{count}} Botschaft.",
-      "botschaften_other": "{{count}} Botschaften."
+      "geraeusche_one": "{{count}} Geräusch.",
+      "geraeusche_other": "{{count}} Geräusche."
     }
   },
   "auslosung": {
@@ -488,15 +488,15 @@
         "schritt3": "Wer den Titel errät, ruft ihn. Fast richtig (z. B. „Break Free“) zählt halb. Bis zu 2 Summer."
       }
     },
-    "emojiBotschaft": {
-      "name": "Emoji-Botschaft",
-      "prinzip": "Du beschreibst einen Begriff mit Emojis, die anderen raten.",
-      "schritt1": "Der Botschafter sieht geheim 2 Begriffe und wählt einen. Bis zu 3-mal neue Vorschläge.",
-      "schritt2": "Er legt höchstens 3 Emojis aus der Auswahl dazu und zeigt sie allen.",
-      "schritt3": "Alle raten 30 Sekunden laut, der Botschafter schweigt und tippt an, wer es zuerst errät. Bis zu 3 Botschafter.",
-      "chips": "Erster richtiger Rater +100, Botschafter +100, wenn erraten.",
+    "geraeuschemacher": {
+      "name": "Geräuschemacher",
+      "prinzip": "Du machst ein Geräusch nach, die anderen raten.",
+      "schritt1": "Der Geräuschemacher sieht geheim 2 Geräusche und wählt eins. Bis zu 3-mal neue Vorschläge.",
+      "schritt2": "Er macht es 30 Sekunden lang nach, nur mit Geräuschen: keine Wörter, kein Zeigen.",
+      "schritt3": "Alle raten laut, er tippt an, wer es zuerst errät. Bis zu 3 Geräuschemacher.",
+      "chips": "Erster richtiger Rater +100, Geräuschemacher +100, wenn erraten.",
       "lobby": {
-        "schritt3": "Alle raten 30 Sekunden laut, der Botschafter schweigt und tippt an, wer es zuerst errät. Bis zu 2 Botschafter."
+        "schritt3": "Alle raten laut, er tippt an, wer es zuerst errät. Bis zu 2 Geräuschemacher."
       }
     },
     "umrisseFlaggen": {
@@ -776,7 +776,7 @@
       "soziales": "Soziales · 5 Spiele",
       "sozialesSpiele": "Wer von uns …?, Kennst du mich?, Einer Meinung, Ganz ehrlich, Der Topf",
       "skill": "Skill · 8 Spiele",
-      "skillSpiele": "Reaktion, Innere Uhr, Summen, Emoji-Botschaft, Ruhige Hand, Chipturm, Was fehlt?, Buchstabensalat"
+      "skillSpiele": "Reaktion, Innere Uhr, Summen, Geräuschemacher, Ruhige Hand, Chipturm, Was fehlt?, Buchstabensalat"
     },
     "modi": {
       "titel": "So spielt ihr",
@@ -822,7 +822,7 @@
     },
     "lobby": {
       "titel": "In der Lobby",
-      "p1": "Alle spielen gleichzeitig am eigenen Handy, darum geht es schneller. Einige Spiele sind dort kürzer: je 2 Fragen bei „Wer von uns …?“, „Ganz ehrlich“ und „Kennst du mich?“, 2 Sprecher bei „Glaubst du mir?“, 2 Summer bei Summen, 2 Botschafter bei der Emoji-Botschaft, 2 Begriffe bei Erfundene Wahrheit. Beim Zeitstrahl bekommen alle dieselben Ereignisse, höchstens 7. Bei Höher oder tiefer spielt jeder seine Serie im eigenen Tempo; wer am weitesten kam, seht ihr am Ende.",
+      "p1": "Alle spielen gleichzeitig am eigenen Handy, darum geht es schneller. Einige Spiele sind dort kürzer: je 2 Fragen bei „Wer von uns …?“, „Ganz ehrlich“ und „Kennst du mich?“, 2 Sprecher bei „Glaubst du mir?“, 2 Summer bei Summen, 2 Geräuschemacher beim Geräuschemacher, 2 Begriffe bei Erfundene Wahrheit. Beim Zeitstrahl bekommen alle dieselben Ereignisse, höchstens 7. Bei Höher oder tiefer spielt jeder seine Serie im eigenen Tempo; wer am weitesten kam, seht ihr am Ende.",
       "p2": "Der Host führt durch die Partie: Er tippt auf „Weiter“, und alle Handys gehen mit. Vor jedem Spiel liest jeder die Spielkarte und tippt auf „Ich bin bereit“. Sind alle bereit, geht es los. Nach 30 Sekunden kann der Host auf „Trotzdem starten“ tippen. Joker: Der Host tippt auf „Joker ziehen“, dann zieht jeder am eigenen Handy.",
       "p2b": "Offline: Ist ein Handy 10 Sekunden nicht verbunden, setzt sein Spieler aus, und niemand wartet auf ihn. Ist es wieder da, spielt er ab dem nächsten Spiel mit seinen Chips weiter. Nur wenn sonst weniger als 3 Spieler übrig wären, bleibt er dabei. Der Bildschirm bleibt in der Lobby an.",
       "p4": "Umrisse & Flaggen: Tippe eine von vier Antworten an. 15 Sekunden, ein Versuch. Richtig +20, dazu bis +20 für Tempo. 6 Bilder; wer am Ende die meisten Chips hat, bekommt noch +50.",
@@ -935,7 +935,7 @@
       "themen": "Thema {{nummer}} von {{anzahl}}",
       "summer": "Summer {{nummer}} von {{anzahl}}",
       "bilder": "Bild {{nummer}} von {{anzahl}}",
-      "botschaften": "Botschaft {{nummer}} von {{anzahl}}"
+      "geraeusche": "Geräusch {{nummer}} von {{anzahl}}"
     },
     "finale": "Finale",
     "endstand": "Endstand",
@@ -979,8 +979,8 @@
         "tempo": "Schnell geantwortet",
         "erraten_one": "Gesummter Song wurde erraten",
         "erraten_other": "{{count}} gesummte Songs wurden erraten",
-        "botschaftErraten_one": "Deine Botschaft wurde erraten",
-        "botschaftErraten_other": "{{count}} Botschaften von dir wurden erraten",
+        "geraeuschErraten_one": "Dein Geräusch wurde erraten",
+        "geraeuschErraten_other": "{{count}} Geräusche von dir wurden erraten",
         "gefunden_one": "1 Antwort gefunden",
         "gefunden_other": "{{count}} Antworten gefunden",
         "einzigartig": "Antwort, die sonst niemand hatte",
@@ -1569,39 +1569,24 @@
     "halbErraten": "fast erraten von {{name}} (halbe Chips)",
     "halbGeraten": "hat „{{titel}}“ fast erraten (halbe Chips)"
   },
-  "emojiBotschaft": {
-    "waehlen": "Suche dir einen Begriff aus.",
-    "waehlenText": "Die anderen dürfen nicht hinschauen. Danach legst du höchstens 3 Emojis dazu.",
+  "geraeuschemacher": {
+    "waehlen": "Suche dir ein Geräusch aus.",
+    "waehlenText": "Die anderen dürfen nicht hinschauen. Danach machst du es 30 Sekunden lang nach.",
     "neue": "Neue Vorschläge (noch {{anzahl}})",
-    "deinBegriff": "Dein Begriff",
-    "leer": "Leerer Platz",
-    "wegnehmenA11y": "{{emoji}} wieder wegnehmen",
-    "waehleEmojis": "Tippe bis zu 3 Emojis an",
-    "zeigen": "Emojis zeigen",
-    "gruppe": {
-      "menschen": "Menschen",
-      "natur": "Natur",
-      "essen": "Essen",
-      "dinge": "Dinge",
-      "orte": "Orte",
-      "zeichen": "Zeichen"
-    },
-    "botschaftA11y": "Botschaft: {{emojis}}",
-    "raten": "Leg das Handy in die Mitte. Alle raten laut, {{name}} sagt nichts.",
-    "ratenLobby": "Alle raten laut. Du sagst nichts.",
-    "zeitUm": "Zeit um! Hat es jemand erraten?",
+    "deinGeraeusch": "Dein Geräusch",
+    "mach": "Jetzt nachmachen! Keine Wörter, kein Zeigen.",
     "werFrage": "Wer hat es zuerst erraten?",
+    "zeitUm": "Zeit um! Hat es jemand erraten?",
     "erratenVon": "{{name}} hat es erraten",
     "waehleRater": "Tippe an, wer es erraten hat",
     "keiner": "Keiner hat es erraten",
     "ende": "Erraten: {{anzahl}} von {{gesamt}}",
-    "beschrieb": "beschrieb „{{begriff}}“",
+    "machte": "machte „{{begriff}}“",
     "erraten": "erraten von {{name}}",
     "nichtErraten": "nicht erraten",
-    "keineEmojis": "keine Emojis gelegt",
     "geraten": "hat „{{begriff}}“ erraten",
-    "lobbySucht": "{{name}} sucht Emojis aus.",
-    "lobbyRatet": "Was meint {{name}}? Ratet laut!",
+    "lobbyWaehlt": "{{name}} sucht ein Geräusch aus.",
+    "lobbyRatet": "{{name}} macht ein Geräusch. Ratet laut!",
     "lobbyWer": "Zeit um! {{name}} tippt an, wer es erraten hat."
   },
   "umrisseFlaggen": {

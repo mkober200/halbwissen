@@ -38,13 +38,13 @@ Budget-Warnung, Platzhalter im Impressum. (Alle vier am 22.12.2026 erledigt.)
 
 ### 1.2 App-Informationen (linke Spalte „Allgemein“ > App-Informationen)
 
-| Feld                       | Eintrag                                                                                                                                 |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Untertitel                 | `Quiz, Bluff und Chips setzen`                                                                                                          |
-| Kategorie                  | Primär: Spiele; Unterkategorien: Quiz, Brettspiele                                                                                      |
-| Inhaltsrechte              | „Enthält Inhalte Dritter?“ → **Ja**, „und ich habe die Rechte“ (Schriften OFL, Twemoji CC BY, Flaggen MIT, Fanfare CC0; siehe Lizenzen) |
-| Altersfreigabe             | Fragebogen ausfüllen, siehe 1.3                                                                                                         |
-| Datenschutzrichtlinien-URL | `https://halbwissen.expo.app/datenschutz` (online seit 22.12.2026)                                                                      |
+| Feld                       | Eintrag                                                                                                                  |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Untertitel                 | `Quiz, Bluff und Chips setzen`                                                                                           |
+| Kategorie                  | Primär: Spiele; Unterkategorien: Quiz, Brettspiele                                                                       |
+| Inhaltsrechte              | „Enthält Inhalte Dritter?“ → **Ja**, „und ich habe die Rechte“ (Schriften OFL, Flaggen MIT, Fanfare CC0; siehe Lizenzen) |
+| Altersfreigabe             | Fragebogen ausfüllen, siehe 1.3                                                                                          |
+| Datenschutzrichtlinien-URL | `https://halbwissen.expo.app/datenschutz` (online seit 22.12.2026)                                                       |
 
 ### 1.3 Altersfreigabe (App-Informationen > Altersfreigabe > Bearbeiten)
 

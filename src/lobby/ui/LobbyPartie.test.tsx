@@ -165,8 +165,8 @@ describe('Partie auf dem eigenen Handy', () => {
           }
         });
         // Wundertüte kennt keinen eigenen Zug: Dort bieten alle jederzeit. Beim Summen und bei der
-        // Emoji-Botschaft sind nur die Ausgelosten dran, das muss nicht der Mensch sein.
-        if (rolle === 'gast' && !['wundertuete', 'summen', 'emojiBotschaft'].includes(id)) {
+        // Geräuschemacher sind nur die Ausgelosten dran, das muss nicht der Mensch sein.
+        if (rolle === 'gast' && !['wundertuete', 'summen', 'geraeuschemacher'].includes(id)) {
           expect(eingaben).toBeGreaterThan(0);
         }
       }

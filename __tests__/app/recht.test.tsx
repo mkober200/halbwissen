@@ -42,9 +42,8 @@ describe('Rechtliches', () => {
     expect(screen.getByText('Chips haben keinen Geldwert')).toBeTruthy();
   });
 
-  it('nennt Twemoji (CC BY 4.0) und die Schriften im Lizenz-Bildschirm', async () => {
+  it('nennt die Schriften im Lizenz-Bildschirm', async () => {
     await render(<Lizenzen />);
-    expect(screen.getByText(/Twemoji/)).toBeTruthy();
     expect(screen.getByText('Schrift Bricolage Grotesque')).toBeTruthy();
     expect(screen.getByText(/^OFL-1.1/)).toBeTruthy();
   });

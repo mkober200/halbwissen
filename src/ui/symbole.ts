@@ -199,8 +199,8 @@ const { HandPalmIcon } = require('phosphor-react-native/src/icons/HandPalm') as 
 const { CalendarDotsIcon } = require('phosphor-react-native/src/icons/CalendarDots') as {
   CalendarDotsIcon: Icon;
 };
-const { ChatTeardropDotsIcon } = require('phosphor-react-native/src/icons/ChatTeardropDots') as {
-  ChatTeardropDotsIcon: Icon;
+const { SpeakerHighIcon } = require('phosphor-react-native/src/icons/SpeakerHigh') as {
+  SpeakerHighIcon: Icon;
 };
 const { MicrophoneStageIcon } = require('phosphor-react-native/src/icons/MicrophoneStage') as {
   MicrophoneStageIcon: Icon;
@@ -270,7 +270,7 @@ export const spielSymbol: Record<SpielId | 'finale', Icon> = {
   ruhigeHand: HandPalmIcon,
   zeitstrahl: CalendarDotsIcon,
   summen: MicrophoneStageIcon,
-  emojiBotschaft: ChatTeardropDotsIcon,
+  geraeuschemacher: SpeakerHighIcon,
   umrisseFlaggen: GlobeHemisphereWestIcon,
   topZehn: ListNumbersIcon,
   exot: FingerprintIcon,

@@ -22,7 +22,7 @@ import { MerkDirDasRunde } from '@/games/merkDirDas/ui/MerkDirDasRunde';
 import { ReaktionRunde } from '@/games/reaktion/ui/ReaktionRunde';
 import { RuhigeHandRunde } from '@/games/ruhigeHand/ui/RuhigeHandRunde';
 import { SummenRunde } from '@/games/summen/ui/SummenRunde';
-import { EmojiBotschaftRunde } from '@/games/emojiBotschaft/ui/EmojiBotschaftRunde';
+import { GeraeuschemacherRunde } from '@/games/geraeuschemacher/ui/GeraeuschemacherRunde';
 import { TopZehnRunde } from '@/games/topZehn/ui/TopZehnRunde';
 import { UmrisseFlaggenRunde } from '@/games/umrisseFlaggen/ui/UmrisseFlaggenRunde';
 import { WundertueteRunde } from '@/games/wundertuete/ui/WundertueteRunde';
@@ -40,7 +40,7 @@ import { ErfundenWartet } from './spiele/ErfundenWartet';
 import { ExotWartet } from './spiele/ExotWartet';
 import { ReaktionWartet } from './spiele/ReaktionWartet';
 import { SummenWartet } from './spiele/SummenWartet';
-import { EmojiBotschaftWartet } from './spiele/EmojiBotschaftWartet';
+import { GeraeuschemacherWartet } from './spiele/GeraeuschemacherWartet';
 import { TopZehnWartet } from './spiele/TopZehnWartet';
 import { UmrisseWartet } from './spiele/UmrisseWartet';
 
@@ -81,10 +81,10 @@ export const LOBBY_RUNDEN: Partial<Record<SpielId, LobbyEintrag>> = {
   }),
   zeitstrahl: eintrag(ZeitstrahlRunde, { taetigkeit: immer('spielt') }),
   summen: eintrag(SummenRunde, { Wartet: SummenWartet, amZug: alleinIn('summen') }),
-  // Der Botschafter ist allein dran, auch während die anderen laut raten.
-  emojiBotschaft: eintrag(EmojiBotschaftRunde, {
-    Wartet: EmojiBotschaftWartet,
-    amZug: alleinIn('waehlen', 'legen', 'raten', 'wer'),
+  // Der Geräuschemacher ist allein dran, auch während die anderen laut raten.
+  geraeuschemacher: eintrag(GeraeuschemacherRunde, {
+    Wartet: GeraeuschemacherWartet,
+    amZug: alleinIn('waehlen', 'raten', 'wer'),
   }),
   wundertuete: eintrag(WundertueteRunde),
   // Chips fallen schnell nacheinander: Das Handy wartet dazwischen nicht auf den Host.

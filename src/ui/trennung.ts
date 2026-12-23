@@ -15,7 +15,7 @@ export const TRENNSTELLEN: Readonly<Record<string, string>> = {
   Reaktion: 'Reak|tion',
   Zeitstrahl: 'Zeit|strahl',
   'Top-10-Liste': 'Top-10-|Liste',
-  'Emoji-Botschaft': 'Emoji-|Botschaft',
+  Geräuschemacher: 'Geräusche|macher',
 };
 
 /** Bis zu dieser Länge passt ein Wort überall in eine Zeile und braucht keine Trennstelle. */

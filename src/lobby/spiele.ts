@@ -16,7 +16,7 @@ export const LOBBY_SPIELE: readonly SpielId[] = [
   'hoeherOderTiefer',
   'zeitstrahl',
   'summen',
-  'emojiBotschaft',
+  'geraeuschemacher',
   'wundertuete',
   'chipturm',
   'reaktion',

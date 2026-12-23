@@ -106,7 +106,7 @@ export type DurchgangArt =
   | 'themen'
   | 'summer'
   | 'bilder'
-  | 'botschaften';
+  | 'geraeusche';
 
 /** Der laufende Durchgang eines Spiels, z. B. „Frage 2 von 3“ (`nummer` zählt ab 1). */
 export type Durchgang = { art: DurchgangArt; nummer: number; anzahl: number };

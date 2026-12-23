@@ -39,16 +39,6 @@ export const ERKLAER_DATEIEN: Record<string, { ton: number; bilder: number[] }> 
       require('../../assets/erklaerungen/einerMeinung/4-chips.jpg'),
     ],
   },
-  emojiBotschaft: {
-    ton: require('../../assets/erklaerungen/emojiBotschaft/ton.mp3'),
-    bilder: [
-      require('../../assets/erklaerungen/emojiBotschaft/1-karte.jpg'),
-      require('../../assets/erklaerungen/emojiBotschaft/2-waehlen.jpg'),
-      require('../../assets/erklaerungen/emojiBotschaft/3-legen.jpg'),
-      require('../../assets/erklaerungen/emojiBotschaft/4-raten.jpg'),
-      require('../../assets/erklaerungen/emojiBotschaft/5-chips.jpg'),
-    ],
-  },
   erfundeneWahrheit: {
     ton: require('../../assets/erklaerungen/erfundeneWahrheit/ton.mp3'),
     bilder: [
@@ -96,6 +86,15 @@ export const ERKLAER_DATEIEN: Record<string, { ton: number; bilder: number[] }> 
       require('../../assets/erklaerungen/fuenfHinweise/2-raten.jpg'),
       require('../../assets/erklaerungen/fuenfHinweise/3-aufloesung.jpg'),
       require('../../assets/erklaerungen/fuenfHinweise/4-chips.jpg'),
+    ],
+  },
+  geraeuschemacher: {
+    ton: require('../../assets/erklaerungen/geraeuschemacher/ton.mp3'),
+    bilder: [
+      require('../../assets/erklaerungen/geraeuschemacher/1-karte.jpg'),
+      require('../../assets/erklaerungen/geraeuschemacher/2-waehlen.jpg'),
+      require('../../assets/erklaerungen/geraeuschemacher/3-raten.jpg'),
+      require('../../assets/erklaerungen/geraeuschemacher/4-chips.jpg'),
     ],
   },
   glaubstDuMir: {

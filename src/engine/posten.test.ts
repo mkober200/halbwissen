@@ -152,7 +152,7 @@ describe('Posten in echten Partien', () => {
       'ruhigeHand',
       'zeitstrahl',
       'summen',
-      'emojiBotschaft',
+      'geraeuschemacher',
       'umrisseFlaggen',
       'topZehn',
       'exot',

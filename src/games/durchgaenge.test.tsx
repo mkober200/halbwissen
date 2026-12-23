@@ -63,7 +63,7 @@ describe('Durchgänge im Spiel (DECISIONS.md „Durchgänge im Spiel“)', () =>
     expect([...MIT_DURCHGANG].sort()).toEqual(
       [
         'einerMeinung',
-        'emojiBotschaft',
+        'geraeuschemacher',
         'erfundeneWahrheit',
         'exot',
         'fuenfHinweise',
