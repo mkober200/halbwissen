@@ -1081,7 +1081,8 @@
     "niemandRichtig": "Niemand hat richtig getippt.",
     "alleGleich": "Alle haben gleich viele Stimmen. Jeder bekommt seinen Einsatz zurück, einen Bonus gibt es nicht.",
     "einsatzGesetzt": "{{betrag}} Chips gesetzt",
-    "einsatzZurueck": "{{betrag}} Chips gesetzt: Gleichstand, Einsatz zurück",
+    "einsatzZurueck": "{{betrag}} Chips zurück (Gleichstand)",
+    "ohneStimme": "Ohne Stimme: {{namen}}",
     "einsatzFrage": "Wie viel setzt du auf deine Wahl?",
     "abgebenMit": "Stimme für {{name}}, {{betrag}} Chips",
     "abgebenOhne": "Stimme für {{name}}, ohne Einsatz"
@@ -1114,6 +1115,7 @@
     "antwortHinweis": "Tippe eine Antwort an und gib dann das Handy weiter.",
     "richtig": "Richtig ist",
     "aufgedeckt": "{{betrag}} Chips auf {{antwort}}",
+    "aufgedecktOhne": "{{betrag}} Chips gesetzt, aber keine Antwort",
     "naechster": "Aufdecken: {{name}}"
   },
   "stechen": {
@@ -1971,7 +1973,7 @@
     "chaosAnzahl_other": "{{count}} Chaos-Runden",
     "chaosAus": "Chaos-Runden aus",
     "wortfilter": "Wortfilter",
-    "wortfilterBeschreibung": "An: Schimpfwörter in eingetippten Antworten (z. B. Exot, Einer Meinung, Erfundene Wahrheit) werden als *** gezeigt und zählen nicht. Aus: Alles wird so gezeigt, wie es eingetippt wurde.",
+    "wortfilterBeschreibung": "An: Schimpfwörter in eingetippten Antworten (z. B. Exot, Einer Meinung, Erfundene Wahrheit) werden als *** gezeigt. Besteht eine Antwort nur daraus, zählt sie nicht. Aus: Alles wird so gezeigt, wie es eingetippt wurde.",
     "wortfilterAn": "Wortfilter an",
     "wortfilterAus": "Wortfilter aus",
     "tempo": "Tempo",

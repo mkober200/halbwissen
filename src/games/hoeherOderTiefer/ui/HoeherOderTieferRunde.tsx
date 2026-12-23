@@ -21,6 +21,7 @@ import { useErgebnisKlang } from '@/ui/ergebnisKlang';
 import { useBandFarbe } from '@/ui/Kopfband';
 import { Schrift } from '@/ui/Schrift';
 import { useTheme } from '@/ui/theme';
+import { useFaktorFuerLaengstesWort } from '@/ui/trennung';
 import {
   abstand,
   kante,
@@ -29,6 +30,7 @@ import {
   plusFlaeche,
   radius,
   schriftfamilie,
+  schriftgroesse,
   textAufFlaeche,
   TIPPFLAECHE_MIN,
 } from '@/ui/tokens';
@@ -203,6 +205,8 @@ function SeitenKnopf({
   testID: string;
 }) {
   const { farben, modus } = useTheme();
+  // Ränder von Bildschirm, Block und Knopf: Das längste Wort passt immer in eine Zeile.
+  const verkleinern = useFaktorFuerLaengstesWort(name, schriftgroesse.ueberschrift, KNOPF_RAND);
   return (
     <Taste
       auswahl
@@ -220,10 +224,24 @@ function SeitenKnopf({
         pressed && styles.seiteGedrueckt,
       ]}
     >
-      <Schrift art="ueberschrift" mittig>
+      <Schrift art="ueberschrift" mittig verkleinern={verkleinern}>
         {name}
       </Schrift>
     </Taste>
+  );
+}
+
+/** Ränder links und rechts: Bildschirm, Block, Knopf mit Rahmen. */
+const KNOPF_RAND = 2 * abstand.l + 2 * abstand.m + 2 * abstand.m + 6;
+/** Ränder bei den zwei Wert-Kacheln nebeneinander (je Kachel Innenabstand und Rahmen). */
+const WERT_RAND = 2 * abstand.l + 2 * abstand.m + abstand.s + 2 * (2 * (abstand.m - 2) + 6);
+
+function WertName({ name }: { name: string }) {
+  const verkleinern = useFaktorFuerLaengstesWort(name, schriftgroesse.text, WERT_RAND, 2);
+  return (
+    <Schrift art="textFett" verkleinern={verkleinern}>
+      {name}
+    </Schrift>
   );
 }
 
@@ -260,7 +278,7 @@ export function Werte({
             ]}
             testID={`hot-wert-${seite}`}
           >
-            <Schrift art="textFett">{v[seite].name}</Schrift>
+            <WertName name={v[seite].name} />
             <Schrift art="ueberschrift">{mitEinheit(v[seite].wert, v.einheit)}</Schrift>
             {richtig || gewaehlt === seite ? (
               <View

@@ -111,6 +111,7 @@ function Balken({ zustand: z, spieler, senden }: Props) {
   const richtig = ergebnis.richtigGetippt.map((id) => spielerMitId(spieler, id).name);
   const gleichstand = istGleichstand(ergebnis.spitze);
   const alleGleich = alleGleichViele(ergebnis.stimmenProPerson);
+  const ohneStimme = (ergebnis.ohneStimme ?? []).map((id) => spielerMitId(spieler, id).name);
   // Auf kleinen Handys reicht der Platz sonst schon ab fünf Spielern nicht.
   const zweiSpalten =
     reihenfolge.length >= ZWEI_SPALTEN_AB ||
@@ -241,6 +242,11 @@ function Balken({ zustand: z, spieler, senden }: Props) {
             );
           })}
       </Zeilen>
+      {ohneStimme.length > 0 ? (
+        <Schrift art="klein" gedaempft numberOfLines={2} testID="ohne-stimme">
+          {t('werVonUns.ohneStimme', { namen: ohneStimme.join(', ') })}
+        </Schrift>
+      ) : null}
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
     </View>
   );

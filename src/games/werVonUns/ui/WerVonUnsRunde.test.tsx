@@ -47,7 +47,7 @@ describe('WerVonUnsRunde, Auflösung', () => {
     expect(screen.getByTestId('gleichstand')).toHaveTextContent(
       /Alle haben gleich viele Stimmen\. Jeder bekommt seinen Einsatz zurück/,
     );
-    expect(screen.getAllByText('100 Chips gesetzt: Gleichstand, Einsatz zurück')).toHaveLength(4);
+    expect(screen.getAllByText('100 Chips zurück (Gleichstand)')).toHaveLength(4);
   });
 
   it('nennt bei einem Gleichstand nur an der Spitze die Gleichen', async () => {

@@ -1,6 +1,12 @@
 import de from '@/i18n/de.json';
 
-import { OHNE_TRENNSTELLE, TRENNSTELLEN, trenneName, zeichenProZeile } from './trennung';
+import {
+  faktorFuerLaengstesWort,
+  OHNE_TRENNSTELLE,
+  TRENNSTELLEN,
+  trenneName,
+  zeichenProZeile,
+} from './trennung';
 
 describe('Spielnamen trennen', () => {
   it('trennt ein zu langes Wort mit Bindestrich an der sinnvollen Stelle', () => {
@@ -53,5 +59,19 @@ describe('Spielnamen trennen', () => {
     expect(zeichenProZeile(320, 34)).toBe(15);
     expect(zeichenProZeile(248, 34)).toBe(11);
     expect(zeichenProZeile(0, 34)).toBe(1);
+  });
+});
+
+describe('faktorFuerLaengstesWort', () => {
+  it('lässt kurze Namen unverändert', () => {
+    expect(faktorFuerLaengstesWort('Elbphilharmonie', 300, 22)).toBe(1);
+  });
+  it('verkleinert, bis das längste Teilwort nach dem Bindestrich passt', () => {
+    // 300 pt bei 22 pt passen 21 Zeichen; „Riesenschildkröte“ hat 17 → passt.
+    expect(faktorFuerLaengstesWort('Galápagos-Riesenschildkröte', 300, 22)).toBe(1);
+    // 200 pt: 14 Zeichen passen, 17 nötig.
+    const f = faktorFuerLaengstesWort('Galápagos-Riesenschildkröte', 200, 22);
+    expect(f).toBeCloseTo(14 / 17);
+    expect(zeichenProZeile(200, 22 * f)).toBeGreaterThanOrEqual(17);
   });
 });

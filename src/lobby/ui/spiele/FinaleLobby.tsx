@@ -1,3 +1,4 @@
+import { formatiereZahl } from '@/ui/zahlen';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -115,7 +116,7 @@ export function FinaleLobby({ ansicht, eigenes, ich, spieler, pausiert, frist, s
         !eigenes
           ? undefined
           : typeof einsatz === 'number'
-            ? t('finale.setzen', { betrag: einsatz })
+            ? t('finale.setzen', { betrag: formatiereZahl(einsatz) })
             : null
       }
       offen={ansicht.offen}
@@ -133,7 +134,7 @@ function Einsatz({ chips, onSetzen }: { chips: number; onSetzen: (betrag: number
   const [betrag, setBetrag] = useState(0);
   return (
     <Block>
-      <Schrift>{t('finale.einsatzText', { betrag: chips })}</Schrift>
+      <Schrift>{t('finale.einsatzText', { betrag: formatiereZahl(chips) })}</Schrift>
       <View style={styles.betrag}>
         <ChipAnzeige betrag={betrag} groesse="gross" testID="einsatz-betrag" />
       </View>
@@ -152,7 +153,7 @@ function Einsatz({ chips, onSetzen }: { chips: number; onSetzen: (betrag: number
         ))}
       </View>
       <Knopf
-        titel={t('finale.setzen', { betrag })}
+        titel={t('finale.setzen', { betrag: formatiereZahl(betrag) })}
         onPress={() => onSetzen(betrag)}
         testID="einsatz-setzen"
       />

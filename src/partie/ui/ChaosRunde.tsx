@@ -265,6 +265,9 @@ export function ChaosAnkuendigung({
                         art="titel"
                         farbe={textAufGold}
                         allowFontScaling={false}
+                        numberOfLines={1}
+                        adjustsFontSizeToFit
+                        minimumFontScale={0.6}
                         style={styles.kachelText}
                       >
                         {t(`chaos.regel.${r}.name`)}
@@ -418,7 +421,7 @@ const styles = StyleSheet.create({
     gap: abstand.s,
     paddingHorizontal: abstand.s,
   },
-  kachelText: { fontSize: 28, lineHeight: 34 },
+  kachelText: { fontSize: 28, lineHeight: 34, flexShrink: 1 },
   symbol: {
     width: 48,
     height: 48,

@@ -254,7 +254,16 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
         >
           {t('merkDirDas.strafe')}
         </Schrift>
-      ) : null}
+      ) : (
+        // Platzhalter in Zeilenhöhe: Kommt „Falsch!“ dazu, rutscht das Raster nicht nach unten.
+        <Schrift
+          art="textFett"
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+        >
+          {'\u00a0'}
+        </Schrift>
+      )}
       {aufgabe.variante === 'neu' ? (
         <>
           <Raster ids={aufgabe.nachher} klein />

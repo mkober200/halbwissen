@@ -1,6 +1,6 @@
 /** Bausteine, die alle Runden der Partie nutzen. */
 import type { Icon } from 'phosphor-react-native';
-import { Children, type ReactNode, useEffect, useState } from 'react';
+import { Children, type ReactNode, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View, type ViewProps } from 'react-native';
 import Animated, {
@@ -17,6 +17,7 @@ import { jokerTimer, jokerZusatz } from '@/engine/joker';
 import { type BasisAktion, LOBBY_BEREIT_MS } from '@/engine/minispiel';
 import type { Spieler, SpielerId } from '@/engine/typen';
 import { Avatar } from '@/ui/Avatar';
+import { WEITER_SPERRE_MS } from '@/ui/zeichnen';
 import { BandFuss, OhneBandHoch, useBandFarbe, useBandVoll } from '@/ui/Kopfband';
 import { SpielChip } from '@/ui/SpielChip';
 import { useKlang } from '@/ui/klang';
@@ -648,6 +649,16 @@ export function Zeilen({ children }: { children: ReactNode }) {
 /** Weiter-Knopf am Ende einer Anzeige. */
 export function WeiterKnopf({ onPress, titel }: { onPress: () => void; titel?: string }) {
   const { t } = useTranslation();
+  // Kurz nach dem Erscheinen zählt kein Tipp: Ein Doppeltipp auf das vorige „Weiter“ soll
+  // nicht gleich diesen Bildschirm überspringen.
+  const seit = useRef(0);
+  useEffect(() => {
+    seit.current = Date.now();
+  }, []);
+  const druecke = () => {
+    if (Date.now() - seit.current < WEITER_SPERRE_MS) return;
+    onPress();
+  };
   // Lobby: Weiter tippt nur der Host; alle anderen sehen, auf wen sie warten.
   const wartenAuf = useWartenAuf();
   // In der ersten Auflösung der Partie erklärt ein Satz, wofür das „!“ neben den Chips ist.
@@ -670,7 +681,7 @@ export function WeiterKnopf({ onPress, titel }: { onPress: () => void; titel?: s
   return (
     <View style={styles.weiter}>
       {erklaerung}
-      <Knopf titel={titel ?? t('partie.weiter')} onPress={onPress} testID="partie-weiter" />
+      <Knopf titel={titel ?? t('partie.weiter')} onPress={druecke} testID="partie-weiter" />
     </View>
   );
 }

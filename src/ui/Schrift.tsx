@@ -77,18 +77,28 @@ type Props = TextProps & {
   farbe?: string;
   gedaempft?: boolean;
   mittig?: boolean;
+  /** Macht die Schrift um diesen Faktor kleiner (z. B. damit ein langes Wort in die Zeile passt). */
+  verkleinern?: number;
 };
 
 /**
  * Text im Design der App. Skaliert mit der Systemschriftgröße und zusätzlich
  * mit der Einstellung „Groß“ (SPEC 15.1, 16.3).
  */
-export function Schrift({ art = 'text', farbe, gedaempft, mittig, style, ...rest }: Props) {
+export function Schrift({
+  art = 'text',
+  farbe,
+  gedaempft,
+  mittig,
+  verkleinern = 1,
+  style,
+  ...rest
+}: Props) {
   const { farben } = useTheme();
   const faktor = useSchriftFaktor();
   const aufFlaeche = useContext(SchriftFarbe);
   const { familie, groesse, zeile, extra } = ARTEN[art];
-  const skaliert = groesse * faktor;
+  const skaliert = groesse * faktor * verkleinern;
 
   return (
     <Text

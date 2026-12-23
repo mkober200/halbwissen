@@ -133,6 +133,16 @@ describe('Wer von uns …? (SPEC 6.11)', () => {
     expect(chips).toEqual({});
   });
 
+  it('merkt sich, wer keine Stimme abgegeben hat (steht in der Auflösung)', () => {
+    const { zustand } = spieleRunde(werVonUns, start(), spieler, [
+      abgabe('s1', 's2'),
+      abgabe('s2', 's2'),
+      { typ: 'zeitAbgelaufen' as const, spieler: 's3' },
+      abgabe('s4', 's2'),
+    ]);
+    expect(zustand.ergebnisse[0]?.ohneStimme).toEqual(['s3']);
+  });
+
   it('lässt Stimmen für einen entfernten Spieler wegfallen', () => {
     const z = spieleRunde(werVonUns, start(), spieler, [
       abgabe('s1', 's4'),

@@ -1,3 +1,4 @@
+import { formatiereZahl } from '@/ui/zahlen';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -98,7 +99,7 @@ function Einsatz({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId 
   return (
     <Block>
       <FrageKopf unten={t('finale.themaTitel')} frage={z.frage?.thema ?? ''} />
-      <Schrift>{t('finale.einsatzText', { betrag: chips })}</Schrift>
+      <Schrift>{t('finale.einsatzText', { betrag: formatiereZahl(chips) })}</Schrift>
       <View style={styles.betrag}>
         <ChipAnzeige betrag={betrag} groesse="gross" testID="einsatz-betrag" />
       </View>
@@ -117,7 +118,7 @@ function Einsatz({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId 
         ))}
       </View>
       <Knopf
-        titel={t('finale.setzen', { betrag })}
+        titel={t('finale.setzen', { betrag: formatiereZahl(betrag) })}
         onPress={() => senden({ typ: 'einsatz', spieler: wer, betrag })}
         testID="einsatz-setzen"
       />
@@ -188,7 +189,11 @@ function Aufdecken({ zustand: z, spieler, senden }: Props) {
               key={a.spieler}
               name={s.name}
               avatar={s.avatar}
-              zusatz={t('finale.aufgedeckt', { betrag: a.einsatz, antwort: gewaehlt })}
+              zusatz={
+                a.option === null
+                  ? t('finale.aufgedecktOhne', { betrag: formatiereZahl(a.einsatz) })
+                  : t('finale.aufgedeckt', { betrag: formatiereZahl(a.einsatz), antwort: gewaehlt })
+              }
               hervorgehoben={a.richtig && a.einsatz > 0}
               hinten={<ChipDelta betrag={a.aenderung} spieler={a.spieler} />}
             />

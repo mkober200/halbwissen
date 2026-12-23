@@ -60,6 +60,9 @@ describe('Buchstabensalat (SPEC 6.22, DECISIONS.md)', () => {
     expect(istLoesung('LAMPE', 'AMPEL')).toBe(true);
     expect(istLoesung('PALME', 'AMPEL')).toBe(true);
     expect(istLoesung('AMPEL', 'AMPEL')).toBe(true);
+    // Andere echte Wörter aus denselben Buchstaben (Android-Test 23.12.: PROST bei SPORT).
+    expect(istLoesung('PROST', 'SPORT')).toBe(true);
+    expect(istLoesung('ARMUT', 'TRAUM')).toBe(true);
     expect(istLoesung('PLAME', 'AMPEL')).toBe(false);
     expect(istLoesung('LAMPEN', 'AMPEL')).toBe(false);
   });

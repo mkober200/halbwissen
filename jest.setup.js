@@ -52,4 +52,7 @@ jest.mock('expo-sharing', () => ({
 }));
 
 // Drehkreis-Pause vor längeren Rechnungen: in Tests sofort weiter (src/ui/zeichnen.ts).
-jest.mock('./src/ui/zeichnen', () => ({ gibZeitZumZeichnen: () => Promise.resolve() }));
+jest.mock('./src/ui/zeichnen', () => ({
+  gibZeitZumZeichnen: () => Promise.resolve(),
+  WEITER_SPERRE_MS: 0,
+}));

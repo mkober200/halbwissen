@@ -5,3 +5,9 @@
 export function gibZeitZumZeichnen(): Promise<void> {
   return new Promise((weiter) => setTimeout(weiter, 50));
 }
+
+/**
+ * So lange nimmt ein neuer „Weiter“-Knopf keinen Tipp an: Wer schnell mehrmals tippt, springt
+ * sonst über den nächsten Bildschirm (z. B. den Zwischenstand) hinweg. In Tests 0.
+ */
+export const WEITER_SPERRE_MS = 600;

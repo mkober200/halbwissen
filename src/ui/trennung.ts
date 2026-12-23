@@ -60,3 +60,35 @@ export function useGetrennterName(name: string, schriftPt: number, randPt: numbe
   const faktor = useSchriftFaktor();
   return trenneName(name, zeichenProZeile(width - randPt, schriftPt * faktor));
 }
+
+/**
+ * Faktor (höchstens 1), um den eine Schrift kleiner werden muss, damit das längste Wort in eine
+ * Zeile passt. Nach einem Bindestrich darf umbrochen werden („Galápagos-“ und
+ * „Riesenschildkröte“ zählen einzeln). So bricht kein Wort mitten drin ohne Strich um.
+ */
+export function faktorFuerLaengstesWort(text: string, breitePt: number, schriftPt: number): number {
+  const laengstes = Math.max(
+    1,
+    ...text.split(/\s+/).flatMap((wort) => {
+      const teile = wort.split('-');
+      // Der Bindestrich bleibt am Teil davor stehen und zählt dort mit.
+      return teile.map((teil, i) => teil.length + (i < teile.length - 1 ? 1 : 0));
+    }),
+  );
+  return Math.min(1, zeichenProZeile(breitePt, schriftPt) / laengstes);
+}
+
+/**
+ * Wie `faktorFuerLaengstesWort` für die aktuelle Fensterbreite. `randPt` ist alles, was von der
+ * Breite abgeht, `spalten` teilt den Rest (zwei Kacheln nebeneinander).
+ */
+export function useFaktorFuerLaengstesWort(
+  text: string,
+  schriftPt: number,
+  randPt: number,
+  spalten = 1,
+): number {
+  const { width } = useFenster();
+  const faktor = useSchriftFaktor();
+  return faktorFuerLaengstesWort(text, (width - randPt) / spalten, schriftPt * faktor);
+}

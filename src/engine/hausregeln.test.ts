@@ -112,6 +112,10 @@ describe('Hausregel Wortfilter (SPEC 15.4)', () => {
       'Schuhregal, Spaß, Mongolei, Hurrikan',
     );
     expect(istGefiltert('DRECKSAU')).toBe(true);
+    // „Scheiß“ und „Scheiss“ gleich (ß wie ss), auch zusammengesetzt.
+    expect(istGefiltert('Scheiss')).toBe(true);
+    expect(istGefiltert('Scheißkerl')).toBe(true);
+    expect(istGefiltert('Scheibe')).toBe(false);
   });
 
   it('filtert nur das Textfeld einer Spielaktion', () => {

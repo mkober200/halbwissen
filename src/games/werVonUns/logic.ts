@@ -42,6 +42,8 @@ export type WerVonUnsErgebnis = {
   /** Einsätze auf die Tipps, für die Awards (Zocker des Abends). */
   einsaetze: Record<SpielerId, number>;
   chips: ChipAenderung;
+  /** Wer keine Stimme abgegeben hat (fehlt in Ständen von vor dem 23.12.2026). */
+  ohneStimme?: SpielerId[];
   /** Woraus sich `chips` zusammensetzt (fehlt in Ständen von vor dem 21.12.2026). */
   posten?: PostenListe;
 };
@@ -131,6 +133,7 @@ function aufloesen(z: WerVonUnsZustand): Schrittergebnis<WerVonUnsZustand> {
     richtigGetippt,
     einsaetze,
     chips,
+    ohneStimme: z.teilnehmer.filter((id) => !z.abgaben[id]),
     posten: fuegePostenZusammen(bonusPosten(bonus, 'richtigerTipp'), wettPostenOhneZiel),
   };
   return {
@@ -163,6 +166,7 @@ function ansicht(z: WerVonUnsZustand) {
             // Die Einsätze stehen in der Auflösung neben den Chips; die Stimmen nie.
             gesetzt: letztes.einsaetze,
             chips: letztes.chips,
+            ...(letztes.ohneStimme?.length ? { ohneStimme: letztes.ohneStimme } : {}),
             ...(letztes.posten ? { posten: letztes.posten } : {}),
           }
         : undefined,

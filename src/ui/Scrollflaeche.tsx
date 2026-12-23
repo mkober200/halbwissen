@@ -92,6 +92,9 @@ export function Scrollflaeche({
     const abos = [
       Keyboard.addListener('keyboardDidShow', () => {
         tastaturOffen.current = true;
+        // Unter dem Eingabefeld stehen die Knöpfe (z. B. „Raten“, „Doch nicht“, „Passen“): ganz
+        // nach unten, damit sie über der Tastatur zu sehen sind (Android-Test 23.12.).
+        setTimeout(() => flaeche.current?.scrollToEnd({ animated: true }), 50);
       }),
       Keyboard.addListener('keyboardDidHide', zu),
     ];
