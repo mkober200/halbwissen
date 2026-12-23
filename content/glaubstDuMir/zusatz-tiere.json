@@ -202,10 +202,10 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:tiere"],
-    "version": 1,
+    "version": 2,
     "quelle": "Cornell Lab of Ornithology",
-    "behauptung": "Eulen können ihren Kopf aus der Blickrichtung nach vorn in eine Richtung einmal komplett herumdrehen.",
-    "dass": "Eulen ihren Kopf aus der Blickrichtung nach vorn in eine Richtung einmal komplett herumdrehen können",
+    "behauptung": "Eulen können ihren Kopf in eine Richtung einmal komplett im Kreis drehen.",
+    "dass": "Eulen ihren Kopf in eine Richtung einmal komplett im Kreis drehen können",
     "wahr": false,
     "erklaerung": "Sie schaffen rund 270 Grad in jede Richtung. Dafür haben sie 14 Halswirbel, doppelt so viele wie wir."
   },

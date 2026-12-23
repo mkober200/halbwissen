@@ -407,12 +407,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:reisen"],
-    "version": 1,
+    "version": 2,
     "quelle": "Deutsche Bahn / Landesbetrieb Straßenbau und Verkehr Schleswig-Holstein",
     "frage": "Wie viele Meter lang ist die Fehmarnsundbrücke, über die man auf die Ostseeinsel Fehmarn fährt?",
     "antwort": 963,
     "einheit": "Meter",
-    "zusatzfakt": "Wegen ihrer Form nennen sie viele „Kleiderbügel“; auf ihr teilen sich Autos und Züge die Brücke."
+    "zusatzfakt": "Wegen ihrer Form nennen sie viele „Kleiderbügel“. Gebaut wurde sie für Straße und Bahn zugleich."
   },
   {
     "id": "sw-913004",
@@ -437,12 +437,13 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:reisen"],
-    "version": 1,
-    "quelle": "Vegagerðin (Isländische Straßenverwaltung)",
+    "version": 2,
+    "quelle": "Vegagerðin (Isländische Straßenverwaltung); isländische Regierung, 24.06.2026",
     "frage": "Wie viele Kilometer lang ist die Ringstraße, die einmal rund um Island führt?",
-    "antwort": 1322,
+    "antwort": 1310,
     "einheit": "Kilometer",
-    "zusatzfakt": "Erst seit 1974 ist der Ring geschlossen, als die letzte Brücke im Süden fertig wurde."
+    "zusatzfakt": "Geschlossen ist der Ring erst seit 1974. 2026 wurde er durch einen neuen Abschnitt im Südosten um 12 Kilometer kürzer.",
+    "stand": 2026
   },
   {
     "id": "sw-913006",

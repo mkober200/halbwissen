@@ -917,9 +917,9 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:liebe"],
-    "version": 1,
+    "version": 2,
     "quelle": "Bundeszentrum für Ernährung (BZfE), Erdbeeren",
-    "frage": "Wie viele kleine Nüsschen sitzen ungefähr auf einer Erdbeere, der Frucht in Herzform?",
+    "frage": "Wie viele kleine Nüsschen sitzen ungefähr auf einer Erdbeere?",
     "antwort": 200,
     "einheit": "Nüsschen",
     "zusatzfakt": "Die Nüsschen sind die eigentlichen Früchte. Botanisch ist die Erdbeere eine Sammelnussfrucht."

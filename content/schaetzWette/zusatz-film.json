@@ -218,11 +218,11 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:film"],
-    "version": 1,
+    "version": 2,
     "quelle": "Alexandre O. Philippe, 78/52 (Dokumentarfilm, 2017)",
-    "frage": "Wie viele Kameraeinstellungen nutzte Hitchcock für die berühmte Duschszene in „Psycho“?",
+    "frage": "Wie viele Kamerapositionen nutzte Hitchcock für die berühmte Duschszene in „Psycho“?",
     "antwort": 78,
-    "einheit": "Einstellungen",
+    "einheit": "Kamerapositionen",
     "zusatzfakt": "Daraus wurden 52 Schnitte. Ein Dokumentarfilm über die Szene heißt deshalb „78/52“."
   },
   {

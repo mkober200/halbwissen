@@ -967,12 +967,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:film"],
-    "version": 1,
+    "version": 2,
     "quelle": "Warner Bros.; Simon Whiteley, Interviews",
-    "behauptung": "Der grüne Zeichenregen in „Matrix“ besteht aus eingescannten Zeichen aus japanischen Sushi-Kochbüchern.",
-    "dass": "der grüne Zeichenregen in „Matrix“ aus eingescannten Zeichen aus japanischen Sushi-Kochbüchern besteht",
+    "behauptung": "Für den grünen Zeichenregen in „Matrix“ dienten unter anderem japanische Kochbücher als Vorlage.",
+    "dass": "für den grünen Zeichenregen in „Matrix“ unter anderem japanische Kochbücher als Vorlage dienten",
     "wahr": true,
-    "erklaerung": "Der Designer Simon Whiteley nahm dafür die Kochbücher seiner Frau."
+    "erklaerung": "Der Designer Simon Whiteley zeichnete die Zeichen von Hand. Als Vorlage nahm er Schrifttafeln und die Kochbücher seiner japanischen Frau."
   },
   {
     "id": "wou-915046",
