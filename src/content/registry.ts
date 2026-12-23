@@ -15,6 +15,7 @@ import { fuenfHinweiseEintragSchema } from '../games/fuenfHinweise/inhalt';
 import { ichTrauMirDasZuEintragSchema } from '../games/ichTrauMirDasZu/inhalt';
 import { erfundeneWahrheitEintragSchema } from '../games/erfundeneWahrheit/inhalt';
 import { topZehnEintragSchema } from '../games/topZehn/inhalt';
+import { knappDanebenEintragSchema } from '../games/knappDaneben/inhalt';
 import { umrisseFlaggenEintragSchema } from '../games/umrisseFlaggen/inhalt';
 import { summenEintragSchema } from '../games/summen/inhalt';
 import { zeitstrahlEintragSchema } from '../games/zeitstrahl/inhalt';
@@ -33,6 +34,7 @@ export const SPIEL_SCHEMAS = {
   summen: summenEintragSchema,
   umrisseFlaggen: umrisseFlaggenEintragSchema,
   topZehn: topZehnEintragSchema,
+  knappDaneben: knappDanebenEintragSchema,
   exot: exotEintragSchema,
   erfundeneWahrheit: erfundeneWahrheitEintragSchema,
   einerMeinung: einerMeinungEintragSchema,

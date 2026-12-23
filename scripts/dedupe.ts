@@ -21,6 +21,7 @@ type Roh = {
   loesung?: unknown;
   begriff?: unknown;
   fragen?: unknown;
+  eintraege?: unknown;
 };
 
 /** Der Text, den die Spieler sehen. */
@@ -29,6 +30,12 @@ function textVon(eintrag: Roh): string {
   const fragen = Array.isArray(eintrag.fragen)
     ? eintrag.fragen.map((f: { frage?: unknown }) => f?.frage)
     : [];
+  // Knapp daneben: Viele Titel folgen demselben Muster („Die ersten 10 Studioalben von …“); erst
+  // die Kacheln zeigen, ob es wirklich dieselbe Liste ist.
+  const kacheln =
+    eintrag.spiel === 'knappDaneben' && Array.isArray(eintrag.eintraege)
+      ? eintrag.eintraege.map((p: { antwort?: unknown }) => p?.antwort)
+      : [];
   return [
     eintrag.thema,
     eintrag.frage,
@@ -39,6 +46,7 @@ function textVon(eintrag: Roh): string {
     // Erfundene Wahrheit: der gezeigte Begriff.
     eintrag.begriff,
     ...fragen,
+    ...kacheln,
   ]
     .filter((t) => typeof t === 'string')
     .join(' ');

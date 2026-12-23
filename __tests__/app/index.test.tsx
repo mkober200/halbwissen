@@ -118,7 +118,7 @@ describe('Startbildschirm', () => {
     expect(
       screen.getByText('Das Partyspiel für alle, die von allem ein bisschen Ahnung haben.'),
     ).toBeOnTheScreen();
-    expect(screen.getByText('26 Minispiele in vier Säulen')).toBeOnTheScreen();
+    expect(screen.getByText('27 Minispiele in vier Säulen')).toBeOnTheScreen();
     await fireEvent(screen.getByTestId('kartenfaecher'), 'layout', {
       nativeEvent: { layout: { x: 0, y: 0, width: 342, height: 200 } },
     });

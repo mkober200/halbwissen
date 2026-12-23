@@ -147,6 +147,16 @@ export function testInhalte(): InhaltsQuelle {
             aliase: [],
           })),
         } as MitId);
+      } else if (wofuer === 'knappDaneben') {
+        liste.push({
+          id,
+          titel: 'Die 10 größten Testdinge',
+          stand: 2025,
+          eintraege: Array.from({ length: 13 }, (_, i) => ({
+            rang: i + 1,
+            antwort: `Ding ${'ABCDEFGHIJKLM'[i]}`,
+          })),
+        } as MitId);
       } else if (wofuer === 'umrisseFlaggen') {
         liste.push({
           id,

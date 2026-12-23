@@ -133,5 +133,10 @@
     "pruefsumme": "f601e4aceb0b3f87",
     "ab": [0, 4.96, 12.12, 29.28],
     "dauer": 37
+  },
+  "knappDaneben": {
+    "pruefsumme": "c3ad93d1b4f5896d",
+    "ab": [0, 10.64, 18.32, 25.12],
+    "dauer": 34.92
   }
 }

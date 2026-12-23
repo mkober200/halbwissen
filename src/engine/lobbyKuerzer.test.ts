@@ -64,7 +64,8 @@ describe('Lobby: kürzere Spiele', () => {
         expect([id, dauerSekunden(id, 'lobby', n) <= hoechstens]).toEqual([id, true]);
       }
       // Nur wo einer nach dem anderen dran ist, zählt die Spielerzahl.
-      if (id !== 'topZehn' && id !== 'reaktion' && id !== 'ichTrauMirDasZu') {
+      const reihum = ['topZehn', 'knappDaneben', 'reaktion', 'ichTrauMirDasZu'];
+      if (!reihum.includes(id)) {
         expect([id, dauerSekunden(id, 'lobby', 12)]).toEqual([id, dauerSekunden(id, 'lobby', 4)]);
       }
     }

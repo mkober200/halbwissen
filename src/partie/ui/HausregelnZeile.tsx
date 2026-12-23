@@ -21,7 +21,7 @@ type Props = {
 
 /**
  * Abschnitt „Hausregeln“ beim Einrichten (SPEC 4.1 Punkt 5): eine Zeile, was gerade gilt
- * („Alle 26 Spiele, Joker an“), und der Knopf zum Ändern.
+ * („Alle 27 Spiele, Joker an“), und der Knopf zum Ändern.
  */
 export function HausregelnZeile({ alle, lobby, testID = 'hausregeln-zeile' }: Props) {
   const { t } = useTranslation();

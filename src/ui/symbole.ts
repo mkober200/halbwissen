@@ -234,6 +234,9 @@ const { GlobeHemisphereWestIcon } =
   require('phosphor-react-native/src/icons/GlobeHemisphereWest') as {
     GlobeHemisphereWestIcon: Icon;
   };
+const { SquaresFourIcon } = require('phosphor-react-native/src/icons/SquaresFour') as {
+  SquaresFourIcon: Icon;
+};
 const { TargetIcon } = require('phosphor-react-native/src/icons/Target') as { TargetIcon: Icon };
 const { StackSimpleIcon } = require('phosphor-react-native/src/icons/StackSimple') as {
   StackSimpleIcon: Icon;
@@ -274,6 +277,7 @@ export const spielSymbol: Record<SpielId | 'finale', Icon> = {
   geraeuschemacher: SpeakerHighIcon,
   umrisseFlaggen: GlobeHemisphereWestIcon,
   topZehn: ListNumbersIcon,
+  knappDaneben: SquaresFourIcon,
   exot: FingerprintIcon,
   erfundeneWahrheit: PenNibIcon,
   einerMeinung: HandshakeIcon,

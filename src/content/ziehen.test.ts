@@ -137,6 +137,7 @@ describe('Inhalte ziehen (SPEC 17.7)', () => {
         geraeuschemacher: [],
         umrisseFlaggen: [],
         topZehn: [],
+        knappDaneben: [],
         exot: [],
         erfundeneWahrheit: [],
         einerMeinung: [],

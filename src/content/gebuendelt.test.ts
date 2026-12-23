@@ -54,6 +54,7 @@ describe('Gebündelte Inhalte (SPEC 17.8)', () => {
       'ruhigeHand',
       'schaetzWette',
       'topZehn',
+      'knappDaneben',
       'exot',
       'erfundeneWahrheit',
       'einerMeinung',

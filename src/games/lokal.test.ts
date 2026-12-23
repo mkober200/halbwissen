@@ -68,6 +68,12 @@ function andereLoesung(wofuer: string, eintrag: MitId, seed: number): MitId {
           aliase: [],
         })),
       } as unknown as MitId;
+    case 'knappDaneben':
+      // Gleiche Kacheln, andere Plätze: Treffer werden zu Nieten und umgekehrt.
+      return {
+        ...e,
+        eintraege: (e.eintraege as { rang: number }[]).map((p) => ({ ...p, rang: 14 - p.rang })),
+      } as unknown as MitId;
     case 'fuenfHinweise':
       // Nur die Lösung: Die Hinweise sind nach und nach ohnehin öffentlich.
       return { ...e, loesung: `${e.loesung as string} Anders`, aliase: [] } as unknown as MitId;
@@ -279,6 +285,7 @@ const MIT_LOESUNG = (
     'summen',
     'geraeuschemacher',
     'topZehn',
+    'knappDaneben',
     'exot',
     'erfundeneWahrheit',
     'fuenfHinweise',

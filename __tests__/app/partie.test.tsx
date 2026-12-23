@@ -246,6 +246,10 @@ async function schritt(): Promise<void> {
       if (name?.startsWith('schreiben-')) return druecke('ex-nichts');
       if (name?.startsWith('pruefen-')) return druecke('ex-zaehlt');
       return druecke('partie-weiter');
+    case 'knappDaneben':
+      if (name?.startsWith('tippen-')) return druecke('kd-aussteigen');
+      if (screen.queryByTestId('kd-zur-aufloesung')) return druecke('kd-zur-aufloesung');
+      return druecke('partie-weiter');
     case 'topZehn':
       if (name?.startsWith('nennen-')) return druecke('tz-passen');
       if (name?.startsWith('pruefen-')) return druecke('tz-zaehlt');
@@ -479,6 +483,7 @@ describe('Partie im Ein-Handy-Modus', () => {
       'geraeuschemacher',
       'umrisseFlaggen',
       'topZehn',
+      'knappDaneben',
       'exot',
       'erfundeneWahrheit',
       'einerMeinung',

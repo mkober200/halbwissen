@@ -40,6 +40,7 @@ export const KARTEN = {
   summen: schluesselFuer('summen'),
   umrisseFlaggen: schluesselFuer('umrisseFlaggen'),
   topZehn: schluesselFuer('topZehn'),
+  knappDaneben: schluesselFuer('knappDaneben'),
   exot: schluesselFuer('exot'),
   erfundeneWahrheit: schluesselFuer('erfundeneWahrheit'),
   einerMeinung: schluesselFuer('einerMeinung'),

@@ -62,6 +62,7 @@ const ABSCHNITTE = {
   summen: '### 6.18 Summen',
   umrisseFlaggen: '### 6.7 Umrisse & Flaggen',
   topZehn: '### 6.4 Top-10-Liste',
+  knappDaneben: '',
   exot: '### 6.5 Exot',
   erfundeneWahrheit: '### 6.8 Erfundene Wahrheit',
   einerMeinung: '### 6.13 Einer Meinung',

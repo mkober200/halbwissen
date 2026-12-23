@@ -167,6 +167,15 @@ export const ERKLAER_DATEIEN: Record<string, { ton: number; bilder: number[] }> 
       require('../../assets/erklaerungen/kennstDuMich/5-chips.jpg'),
     ],
   },
+  knappDaneben: {
+    ton: require('../../assets/erklaerungen/knappDaneben/ton.mp3'),
+    bilder: [
+      require('../../assets/erklaerungen/knappDaneben/1-karte.jpg'),
+      require('../../assets/erklaerungen/knappDaneben/2-tippen.jpg'),
+      require('../../assets/erklaerungen/knappDaneben/3-niete.jpg'),
+      require('../../assets/erklaerungen/knappDaneben/4-chips.jpg'),
+    ],
+  },
   merkDirDas: {
     ton: require('../../assets/erklaerungen/merkDirDas/ton.mp3'),
     bilder: [

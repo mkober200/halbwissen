@@ -418,6 +418,26 @@
         }
       ]
     },
+    "knappDaneben": {
+      "szenen": [
+        {
+          "bild": "1-karte.jpg",
+          "text": "Knapp daneben. Ihr seht eine Top-10-Liste mit dreizehn Kacheln. Zehn gehören dazu, drei sind Platz 11 bis 13, also knapp daneben."
+        },
+        {
+          "bild": "2-tippen.jpg",
+          "text": "Wer dran ist, tippt eine Kachel an oder steigt aus. Jeder Treffer kommt in deinen Beutel, und du bist später wieder dran."
+        },
+        {
+          "bild": "3-niete.jpg",
+          "text": "Erwischst du eine Niete, ist dein Beutel leer und du bist raus. Wer rechtzeitig aussteigt, behält alles."
+        },
+        {
+          "bild": "4-chips.jpg",
+          "text": "Der erste Treffer bringt 25 Chips, jeder weitere 5 mehr, bis 70. Je weniger Kacheln übrig sind, desto mehr lohnt sich der Mut."
+        }
+      ]
+    },
     "exot": {
       "szenen": [
         {

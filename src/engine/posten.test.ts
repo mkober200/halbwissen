@@ -155,6 +155,7 @@ describe('Posten in echten Partien', () => {
       'geraeuschemacher',
       'umrisseFlaggen',
       'topZehn',
+      'knappDaneben',
       'exot',
       'erfundeneWahrheit',
       'einerMeinung',

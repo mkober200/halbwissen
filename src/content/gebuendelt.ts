@@ -77,6 +77,9 @@ import geraeuschemacher002 from '../../content/geraeuschemacher/paket-002.json';
 import geraeuschemacher003 from '../../content/geraeuschemacher/paket-003.json';
 import topZehn003 from '../../content/topZehn/paket-003.json';
 import topZehn004 from '../../content/topZehn/paket-004.json';
+import knappDaneben001 from '../../content/knappDaneben/paket-001.json';
+import knappDaneben002 from '../../content/knappDaneben/paket-002.json';
+import knappDaneben003 from '../../content/knappDaneben/paket-003.json';
 import zeitstrahl005 from '../../content/zeitstrahl/paket-005.json';
 import zeitstrahl006 from '../../content/zeitstrahl/paket-006.json';
 import fachgebietZusatzEssen from '../../content/fachgebiet/zusatz-essen.json';
@@ -211,6 +214,9 @@ export const GEBUENDELTE_DATEIEN: Readonly<Record<string, unknown>> = {
   'geraeuschemacher/paket-003.json': geraeuschemacher003,
   'topZehn/paket-003.json': topZehn003,
   'topZehn/paket-004.json': topZehn004,
+  'knappDaneben/paket-001.json': knappDaneben001,
+  'knappDaneben/paket-002.json': knappDaneben002,
+  'knappDaneben/paket-003.json': knappDaneben003,
   'zeitstrahl/paket-005.json': zeitstrahl005,
   'zeitstrahl/paket-006.json': zeitstrahl006,
   'fachgebiet/zusatz-essen.json': fachgebietZusatzEssen,

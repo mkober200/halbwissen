@@ -1,0 +1,339 @@
+import { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { StyleSheet, View } from 'react-native';
+
+import type { SpielerId } from '@/engine/typen';
+import {
+  Block,
+  ChipDelta,
+  ErgebnisKopf,
+  Reihum,
+  type RundenProps,
+  Spannung,
+  spielerMitId,
+  useSehrEng,
+  WeiterKnopf,
+  Zeilen,
+} from '@/partie/ui/gemeinsam';
+import { SpielerZeile } from '@/partie/ui/SpielerZeile';
+import { Knopf } from '@/ui/Knopf';
+import { Schrift } from '@/ui/Schrift';
+import { Taste } from '@/ui/Taste';
+import { useTheme } from '@/ui/theme';
+import {
+  abstand,
+  gewaehltFlaeche,
+  kraeftigerRand,
+  minusFlaeche,
+  plusFlaeche,
+  radius,
+  schriftfamilie,
+  textAufFlaeche,
+  TIPPFLAECHE_MIN,
+} from '@/ui/tokens';
+import { NIETEN } from '../inhalt';
+import {
+  ansicht,
+  knappDaneben,
+  type KdZug,
+  type KnappDanebenAktion,
+  type KnappDanebenZustand,
+} from '../logic';
+
+type Props = RundenProps<KnappDanebenZustand, KnappDanebenAktion>;
+type Kacheln = ReturnType<typeof ansicht>['kacheln'];
+
+/**
+ * Knapp daneben (DECISIONS.md „Knapp daneben: Ablauf und Sonderfälle“): Das Handy geht offen
+ * reihum. Oben die Liste, darunter 13 Kacheln; wer dran ist, tippt eine an oder steigt aus.
+ */
+export function KnappDanebenRunde(props: Props) {
+  const { zustand: z, spieler, pausiert, senden } = props;
+  const schritt = knappDaneben.schritt(z);
+  const am = schritt.offen[0];
+  const [schlussGesehen, setSchlussGesehen] = useState(false);
+  const zurAufloesung = useCallback(() => setSchlussGesehen(true), []);
+  if (z.schritt === 'tippen' && am) {
+    // Wie bei Top-10: Kommt ein anderer dran, gibt es die Weitergabe an ihn.
+    const vorher = z.zuege[z.zuege.length - 1]?.spieler;
+    return (
+      <Reihum
+        key={schritt.name}
+        spieler={spielerMitId(spieler, am)}
+        geheim={vorher !== undefined && vorher !== am}
+        timerMs={schritt.timerMs}
+        pausiert={pausiert}
+        onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}
+      >
+        <Tippen {...props} wer={am} />
+      </Reihum>
+    );
+  }
+  if (z.schritt === 'aufloesung') {
+    // Erst in Ruhe sehen, was zuletzt passiert ist, dann die Chips (wie bei Top-10).
+    if (!schlussGesehen) return <Schluss {...props} onWeiter={zurAufloesung} />;
+    return (
+      <Spannung key="kd-aufloesung">
+        <Aufloesung {...props} />
+      </Spannung>
+    );
+  }
+  return null;
+}
+
+/** Lobby: So lange steht der letzte Zug da, bevor die Chips von selbst kommen. */
+export const SCHLUSS_LOBBY_MS = 5_000;
+
+function Schluss(props: Props & { onWeiter: () => void }) {
+  const { zustand: z, spieler, onWeiter } = props;
+  const { t } = useTranslation();
+  const lobby = z.modus === 'lobby';
+  useEffect(() => {
+    if (!lobby) return;
+    const warte = setTimeout(onWeiter, SCHLUSS_LOBBY_MS);
+    return () => clearTimeout(warte);
+  }, [lobby, onWeiter]);
+  const a = ansicht(z);
+  return (
+    <Block eng testID="kd-schluss">
+      <Titel titel={a.titel} />
+      <KachelFeld kacheln={a.kacheln} spieler={spieler} />
+      <LetzterZug zug={z.zuege[z.zuege.length - 1]} spieler={spieler} gross />
+      <Knopf
+        titel={t('knappDaneben.zurAufloesung')}
+        onPress={onWeiter}
+        testID="kd-zur-aufloesung"
+      />
+    </Block>
+  );
+}
+
+export function Titel({ titel }: { titel: string | null }) {
+  return (
+    <Schrift art="textFett" mittig testID="kd-titel">
+      {titel}
+    </Schrift>
+  );
+}
+
+/**
+ * Stand der Runde: wie viele Nieten unter wie vielen Kacheln noch liegen und was der nächste
+ * Treffer bringt.
+ */
+export function Lage({ kacheln, naechster }: { kacheln: Kacheln; naechster: number }) {
+  const { t } = useTranslation();
+  const verdeckt = kacheln.filter((k) => k.art === null).length;
+  const nieten = NIETEN - kacheln.filter((k) => k.art === 'niete').length;
+  return (
+    <Schrift art="klein" gedaempft mittig testID="kd-lage">
+      {t('knappDaneben.lage', { count: nieten, kacheln: verdeckt, naechster })}
+    </Schrift>
+  );
+}
+
+/**
+ * Die 13 Kacheln in zwei Spalten. Verdeckte sind antippbar, solange `onTippen` gesetzt ist;
+ * aufgedeckte zeigen Platz und Finder, Nieten in Rot.
+ */
+export function KachelFeld({
+  kacheln,
+  spieler,
+  onTippen,
+  deaktiviert,
+}: Pick<Props, 'spieler'> & {
+  kacheln: Kacheln;
+  onTippen?: (index: number) => void;
+  deaktiviert?: boolean;
+}) {
+  const { t } = useTranslation();
+  const { farben, modus } = useTheme();
+  // Sehr knapp (kleines Handy, Enge 3): drei Spalten, so passen alle 13 Kacheln in fünf Reihen.
+  const eng = useSehrEng();
+  return (
+    <View style={styles.feld} testID="kd-kacheln">
+      {kacheln.map((k, i) => {
+        const offen = k.art !== null;
+        const flaeche =
+          k.art === 'treffer' ? plusFlaeche : k.art === 'niete' ? minusFlaeche : farben.flaeche;
+        const schrift = offen ? textAufFlaeche : farben.text;
+        const label = offen
+          ? t(k.art === 'treffer' ? 'knappDaneben.trefferA11y' : 'knappDaneben.nieteA11y', {
+              text: k.text,
+              rang: k.rang,
+            })
+          : k.text;
+        const inhalt = (
+          <>
+            <Schrift
+              art={eng ? 'klein' : 'textFett'}
+              mittig
+              numberOfLines={eng ? 3 : 2}
+              style={[styles.kachelText, eng && styles.kachelTextEng, { color: schrift }]}
+            >
+              {k.text}
+            </Schrift>
+            {offen ? (
+              <Schrift art="klein" mittig numberOfLines={1} style={{ color: schrift }}>
+                {k.art === 'treffer'
+                  ? t('knappDaneben.platz', { rang: k.rang })
+                  : t('knappDaneben.niete', { rang: k.rang })}
+                {k.von ? ` · ${spielerMitId(spieler, k.von).name}` : ''}
+              </Schrift>
+            ) : null}
+          </>
+        );
+        const stil = [
+          styles.kachel,
+          eng && styles.kachelEng,
+          {
+            backgroundColor: flaeche,
+            borderColor: offen ? flaeche : kraeftigerRand[modus],
+          },
+        ];
+        if (!offen && onTippen) {
+          return (
+            <Taste
+              key={i}
+              auswahl
+              accessibilityRole="button"
+              accessibilityLabel={label}
+              disabled={deaktiviert}
+              onPress={() => onTippen(i)}
+              testID={`kd-kachel-${i}`}
+              style={({ pressed }) => [
+                ...stil,
+                pressed && { backgroundColor: gewaehltFlaeche[modus] },
+              ]}
+            >
+              {inhalt}
+            </Taste>
+          );
+        }
+        return (
+          <View
+            key={i}
+            accessible
+            accessibilityLabel={label}
+            testID={`kd-kachel-${i}`}
+            style={stil}
+          >
+            {inhalt}
+          </View>
+        );
+      })}
+    </View>
+  );
+}
+
+/** Was beim letzten Zug passiert ist, z. B. „Mia: Treffer! +30“. */
+export function LetzterZug({
+  zug,
+  spieler,
+  gross,
+}: { zug: KdZug | undefined; gross?: boolean } & Pick<Props, 'spieler'>) {
+  const { t } = useTranslation();
+  if (!zug) return null;
+  const name = spielerMitId(spieler, zug.spieler).name;
+  return (
+    <Schrift
+      art={gross ? 'ueberschrift' : 'klein'}
+      gedaempft={!gross && zug.ausgang !== 'treffer'}
+      mittig
+      accessibilityLiveRegion="polite"
+      testID="kd-letzter"
+    >
+      {t(
+        zug.ausgang !== 'treffer' && zug.betrag === 0
+          ? `knappDaneben.ausgangLeer.${zug.ausgang}`
+          : `knappDaneben.ausgang.${zug.ausgang}`,
+        { name, betrag: zug.betrag },
+      )}
+    </Schrift>
+  );
+}
+
+function Tippen(props: Props & { wer: SpielerId }) {
+  const { zustand: z, spieler, senden, pausiert, wer } = props;
+  const { t } = useTranslation();
+  const a = ansicht(z);
+  const beutel = a.beutel[wer] ?? 0;
+  return (
+    <Block eng>
+      <Titel titel={a.titel} />
+      <Lage kacheln={a.kacheln} naechster={a.naechsterWert} />
+      <KachelFeld
+        kacheln={a.kacheln}
+        spieler={spieler}
+        deaktiviert={pausiert}
+        onTippen={(kachel) => senden({ typ: 'tippen', spieler: wer, kachel })}
+      />
+      <LetzterZug zug={z.zuege[z.zuege.length - 1]} spieler={spieler} />
+      <Knopf
+        titel={
+          beutel > 0 ? t('knappDaneben.aussteigenMit', { beutel }) : t('knappDaneben.aussteigen')
+        }
+        art="zweit"
+        deaktiviert={pausiert}
+        onPress={() => senden({ typ: 'aussteigen', spieler: wer })}
+        testID="kd-aussteigen"
+      />
+    </Block>
+  );
+}
+
+function Aufloesung(props: Props) {
+  const { zustand: z, spieler, senden } = props;
+  const { t } = useTranslation();
+  const a = ansicht(z);
+  const chips = z.ergebnis?.chips ?? {};
+  const treffer = (id: SpielerId) =>
+    z.zuege.filter((zug) => zug.spieler === id && zug.ausgang === 'treffer').length;
+  const reihe = [...z.teilnehmer].sort((x, y) => (chips[y] ?? 0) - (chips[x] ?? 0));
+  return (
+    <Block eng testID="aufloesung">
+      <ErgebnisKopf wert={t('knappDaneben.ende', { anzahl: a.gefunden })} klein />
+      <Zeilen>
+        {reihe.map((id) => {
+          const p = spielerMitId(spieler, id);
+          const n = treffer(id);
+          const status = z.status[id];
+          return (
+            <SpielerZeile
+              key={id}
+              name={p.name}
+              avatar={p.avatar}
+              zusatz={
+                status === 'niete'
+                  ? n > 0
+                    ? t('knappDaneben.zusatzNiete', { count: n })
+                    : t('knappDaneben.zusatzNieteLeer')
+                  : n > 0
+                    ? t('knappDaneben.zusatz', { count: n })
+                    : t('knappDaneben.keinTreffer')
+              }
+              hinten={<ChipDelta betrag={chips[id] ?? 0} spieler={id} />}
+              hervorgehoben={(chips[id] ?? 0) > 0}
+            />
+          );
+        })}
+      </Zeilen>
+      <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
+    </Block>
+  );
+}
+
+const styles = StyleSheet.create({
+  feld: { flexDirection: 'row', flexWrap: 'wrap', gap: abstand.xs, justifyContent: 'center' },
+  kachel: {
+    flexBasis: '48%',
+    minHeight: TIPPFLAECHE_MIN,
+    justifyContent: 'center',
+    paddingHorizontal: abstand.xs,
+    paddingVertical: 2,
+    borderWidth: 2,
+    borderRadius: radius.kachel - 6,
+  },
+  kachelEng: { flexBasis: '31.5%' },
+  kachelText: { lineHeight: 18 },
+  kachelTextEng: { fontFamily: schriftfamilie.textFett, lineHeight: 16 },
+});

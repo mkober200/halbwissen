@@ -16,6 +16,7 @@ import { werVonUns } from './werVonUns/logic';
 import { wundertuete } from './wundertuete/logic';
 import { ruhigeHand } from './ruhigeHand/logic';
 import { topZehn } from './topZehn/logic';
+import { knappDaneben } from './knappDaneben/logic';
 import { exot } from './exot/logic';
 import { einerMeinung } from './einerMeinung/logic';
 import { erfundeneWahrheit } from './erfundeneWahrheit/logic';
@@ -50,6 +51,7 @@ export const MINISPIELE: Readonly<Record<SpielId, BeliebigesMinispiel>> = {
   summen,
   umrisseFlaggen,
   topZehn,
+  knappDaneben,
   exot,
   erfundeneWahrheit,
   einerMeinung,

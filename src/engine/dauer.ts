@@ -100,6 +100,8 @@ const SCHAETZUNG: Record<SpielId, Schaetzung> = {
         ((UMRISSE_FLAGGEN.lobbyMs * 0.8 + UMRISSE_FLAGGEN.lobbyLoesungMs) / 1000),
   // Reihum, bis alle raus sind: grob 6 Treffer und jeder einmal raus, je 12 s.
   topZehn: (n) => (6 + n) * 12 + AUFLOESUNG,
+  // Reihum antippen: grob 8 Kacheln aufgedeckt und jeder einmal ausgestiegen, je 8 s.
+  knappDaneben: (n) => (8 + n) * 8 + AUFLOESUNG,
   // Pro Aufgabe: alle schreiben (am einen Handy reihum), dann aufdecken und ggf. prüfen.
   // Pro Begriff: einer erfindet (~30 s), die anderen wählen (am einen Handy reihum), Auflösung.
   erfundeneWahrheit: (n, m) =>

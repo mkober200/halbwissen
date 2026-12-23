@@ -50,6 +50,8 @@ import { BuchstabensalatRunde } from '@/games/buchstabensalat/ui/Buchstabensalat
 import type { RuhigeHandZustand } from '@/games/ruhigeHand/logic';
 import { RuhigeHandRunde } from '@/games/ruhigeHand/ui/RuhigeHandRunde';
 import type { TopZehnZustand } from '@/games/topZehn/logic';
+import type { KnappDanebenZustand } from '@/games/knappDaneben/logic';
+import { KnappDanebenRunde } from '@/games/knappDaneben/ui/KnappDanebenRunde';
 import { TopZehnRunde } from '@/games/topZehn/ui/TopZehnRunde';
 import type { ExotZustand } from '@/games/exot/logic';
 import type { EinerMeinungZustand } from '@/games/einerMeinung/logic';
@@ -323,6 +325,8 @@ function Inhalt({ zustand: z, weiter }: { zustand: PartieZustand; weiter: () => 
           );
         case 'topZehn':
           return <TopZehnRunde {...basis} zustand={runde.zustand as TopZehnZustand} />;
+        case 'knappDaneben':
+          return <KnappDanebenRunde {...basis} zustand={runde.zustand as KnappDanebenZustand} />;
         case 'erfundeneWahrheit':
           return (
             <ErfundeneWahrheitRunde

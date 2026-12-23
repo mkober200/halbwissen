@@ -1,0 +1,1342 @@
+[
+  {
+    "id": "kd-000101",
+    "spiel": "knappDaneben",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "ADV-Monatsstatistik 12/2024, Passagiere Januar bis Dezember 2024",
+    "stand": 2024,
+    "titel": "Die 10 größten deutschen Flughäfen nach Passagieren (2024)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Frankfurt"
+      },
+      {
+        "rang": 2,
+        "antwort": "München"
+      },
+      {
+        "rang": 3,
+        "antwort": "Berlin (BER)"
+      },
+      {
+        "rang": 4,
+        "antwort": "Düsseldorf"
+      },
+      {
+        "rang": 5,
+        "antwort": "Hamburg"
+      },
+      {
+        "rang": 6,
+        "antwort": "Köln/Bonn"
+      },
+      {
+        "rang": 7,
+        "antwort": "Stuttgart"
+      },
+      {
+        "rang": 8,
+        "antwort": "Hannover"
+      },
+      {
+        "rang": 9,
+        "antwort": "Nürnberg"
+      },
+      {
+        "rang": 10,
+        "antwort": "Memmingen"
+      },
+      {
+        "rang": 11,
+        "antwort": "Dortmund"
+      },
+      {
+        "rang": 12,
+        "antwort": "Leipzig/Halle"
+      },
+      {
+        "rang": 13,
+        "antwort": "Weeze"
+      }
+    ]
+  },
+  {
+    "id": "kd-000102",
+    "spiel": "knappDaneben",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Griechisches Alphabet, klassische Reihenfolge der 24 Buchstaben",
+    "stand": 2026,
+    "titel": "Die ersten 10 Buchstaben des griechischen Alphabets",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Alpha"
+      },
+      {
+        "rang": 2,
+        "antwort": "Beta"
+      },
+      {
+        "rang": 3,
+        "antwort": "Gamma"
+      },
+      {
+        "rang": 4,
+        "antwort": "Delta"
+      },
+      {
+        "rang": 5,
+        "antwort": "Epsilon"
+      },
+      {
+        "rang": 6,
+        "antwort": "Zeta"
+      },
+      {
+        "rang": 7,
+        "antwort": "Eta"
+      },
+      {
+        "rang": 8,
+        "antwort": "Theta"
+      },
+      {
+        "rang": 9,
+        "antwort": "Iota"
+      },
+      {
+        "rang": 10,
+        "antwort": "Kappa"
+      },
+      {
+        "rang": 11,
+        "antwort": "Lambda"
+      },
+      {
+        "rang": 12,
+        "antwort": "My"
+      },
+      {
+        "rang": 13,
+        "antwort": "Ny"
+      }
+    ]
+  },
+  {
+    "id": "kd-000103",
+    "spiel": "knappDaneben",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Annuario Pontificio, Liste der Päpste (Leo XIV. gewählt am 8. Mai 2025), Stand 2026",
+    "stand": 2026,
+    "titel": "Die 10 letzten Päpste, vom amtierenden an rückwärts (Stand 2026)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Leo XIV."
+      },
+      {
+        "rang": 2,
+        "antwort": "Franziskus"
+      },
+      {
+        "rang": 3,
+        "antwort": "Benedikt XVI."
+      },
+      {
+        "rang": 4,
+        "antwort": "Johannes Paul II."
+      },
+      {
+        "rang": 5,
+        "antwort": "Johannes Paul I."
+      },
+      {
+        "rang": 6,
+        "antwort": "Paul VI."
+      },
+      {
+        "rang": 7,
+        "antwort": "Johannes XXIII."
+      },
+      {
+        "rang": 8,
+        "antwort": "Pius XII."
+      },
+      {
+        "rang": 9,
+        "antwort": "Pius XI."
+      },
+      {
+        "rang": 10,
+        "antwort": "Benedikt XV."
+      },
+      {
+        "rang": 11,
+        "antwort": "Pius X."
+      },
+      {
+        "rang": 12,
+        "antwort": "Leo XIII."
+      },
+      {
+        "rang": 13,
+        "antwort": "Pius IX."
+      }
+    ]
+  },
+  {
+    "id": "kd-000104",
+    "spiel": "knappDaneben",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Fisch-Informationszentrum, Daten und Fakten 2024, Tabelle 1.6 (Marktanteile 2023, vorläufig)",
+    "stand": 2023,
+    "titel": "Die 10 meistgekauften Fische und Meeresfrüchte in Deutschland nach Marktanteil (2023)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Lachs"
+      },
+      {
+        "rang": 2,
+        "antwort": "Alaska-Seelachs"
+      },
+      {
+        "rang": 3,
+        "antwort": "Thunfisch"
+      },
+      {
+        "rang": 4,
+        "antwort": "Hering"
+      },
+      {
+        "rang": 5,
+        "antwort": "Garnelen"
+      },
+      {
+        "rang": 6,
+        "antwort": "Forelle"
+      },
+      {
+        "rang": 7,
+        "antwort": "Kabeljau"
+      },
+      {
+        "rang": 8,
+        "antwort": "Tintenfisch"
+      },
+      {
+        "rang": 9,
+        "antwort": "Muscheln"
+      },
+      {
+        "rang": 10,
+        "antwort": "Pangasius"
+      },
+      {
+        "rang": 11,
+        "antwort": "Seelachs (Köhler)"
+      },
+      {
+        "rang": 12,
+        "antwort": "Seehecht"
+      },
+      {
+        "rang": 13,
+        "antwort": "Zander"
+      }
+    ]
+  },
+  {
+    "id": "kd-000105",
+    "spiel": "knappDaneben",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Kniffel-Spielblock von Schmidt Spiele (oberer und unterer Teil)",
+    "stand": 2026,
+    "titel": "Die ersten 10 Wertungsfelder auf dem Kniffel-Block von oben (ohne Summen und Bonus)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Einer"
+      },
+      {
+        "rang": 2,
+        "antwort": "Zweier"
+      },
+      {
+        "rang": 3,
+        "antwort": "Dreier"
+      },
+      {
+        "rang": 4,
+        "antwort": "Vierer"
+      },
+      {
+        "rang": 5,
+        "antwort": "Fünfer"
+      },
+      {
+        "rang": 6,
+        "antwort": "Sechser"
+      },
+      {
+        "rang": 7,
+        "antwort": "Dreierpasch"
+      },
+      {
+        "rang": 8,
+        "antwort": "Viererpasch"
+      },
+      {
+        "rang": 9,
+        "antwort": "Full House"
+      },
+      {
+        "rang": 10,
+        "antwort": "Kleine Straße"
+      },
+      {
+        "rang": 11,
+        "antwort": "Große Straße"
+      },
+      {
+        "rang": 12,
+        "antwort": "Kniffel"
+      },
+      {
+        "rang": 13,
+        "antwort": "Chance"
+      }
+    ]
+  },
+  {
+    "id": "kd-000108",
+    "spiel": "knappDaneben",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Kraftfahrt-Bundesamt, Bestand an Personenkraftwagen nach Marken, Stand 1.1.2025",
+    "stand": 2025,
+    "titel": "Die 10 häufigsten Automarken im deutschen Pkw-Bestand (1. Januar 2025)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "VW"
+      },
+      {
+        "rang": 2,
+        "antwort": "Mercedes-Benz"
+      },
+      {
+        "rang": 3,
+        "antwort": "Opel"
+      },
+      {
+        "rang": 4,
+        "antwort": "BMW"
+      },
+      {
+        "rang": 5,
+        "antwort": "Ford"
+      },
+      {
+        "rang": 6,
+        "antwort": "Audi"
+      },
+      {
+        "rang": 7,
+        "antwort": "Skoda"
+      },
+      {
+        "rang": 8,
+        "antwort": "Renault"
+      },
+      {
+        "rang": 9,
+        "antwort": "Seat"
+      },
+      {
+        "rang": 10,
+        "antwort": "Hyundai"
+      },
+      {
+        "rang": 11,
+        "antwort": "Toyota"
+      },
+      {
+        "rang": 12,
+        "antwort": "Fiat"
+      },
+      {
+        "rang": 13,
+        "antwort": "Peugeot"
+      }
+    ]
+  },
+  {
+    "id": "kd-000109",
+    "spiel": "knappDaneben",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutsches Weininstitut, Deutscher Wein Statistik 2025, Tabelle 4 (bestockte Rebfläche 2024)",
+    "stand": 2024,
+    "titel": "Die 10 Rebsorten mit der größten Rebfläche in Deutschland (2024)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Riesling"
+      },
+      {
+        "rang": 2,
+        "antwort": "Spätburgunder"
+      },
+      {
+        "rang": 3,
+        "antwort": "Müller-Thurgau"
+      },
+      {
+        "rang": 4,
+        "antwort": "Grauburgunder"
+      },
+      {
+        "rang": 5,
+        "antwort": "Dornfelder"
+      },
+      {
+        "rang": 6,
+        "antwort": "Weißburgunder"
+      },
+      {
+        "rang": 7,
+        "antwort": "Silvaner"
+      },
+      {
+        "rang": 8,
+        "antwort": "Chardonnay"
+      },
+      {
+        "rang": 9,
+        "antwort": "Portugieser"
+      },
+      {
+        "rang": 10,
+        "antwort": "Sauvignon Blanc"
+      },
+      {
+        "rang": 11,
+        "antwort": "Lemberger"
+      },
+      {
+        "rang": 12,
+        "antwort": "Kerner"
+      },
+      {
+        "rang": 13,
+        "antwort": "Trollinger"
+      }
+    ]
+  },
+  {
+    "id": "kd-000111",
+    "spiel": "knappDaneben",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Royal Household (royal.uk), Liste der Monarchen seit 1702, Stand 2026",
+    "stand": 2026,
+    "titel": "Die 10 letzten britischen Monarchen, vom heutigen an rückwärts (Stand 2026)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Charles III."
+      },
+      {
+        "rang": 2,
+        "antwort": "Elisabeth II."
+      },
+      {
+        "rang": 3,
+        "antwort": "Georg VI."
+      },
+      {
+        "rang": 4,
+        "antwort": "Eduard VIII."
+      },
+      {
+        "rang": 5,
+        "antwort": "Georg V."
+      },
+      {
+        "rang": 6,
+        "antwort": "Eduard VII."
+      },
+      {
+        "rang": 7,
+        "antwort": "Victoria"
+      },
+      {
+        "rang": 8,
+        "antwort": "Wilhelm IV."
+      },
+      {
+        "rang": 9,
+        "antwort": "Georg IV."
+      },
+      {
+        "rang": 10,
+        "antwort": "Georg III."
+      },
+      {
+        "rang": 11,
+        "antwort": "Georg II."
+      },
+      {
+        "rang": 12,
+        "antwort": "Georg I."
+      },
+      {
+        "rang": 13,
+        "antwort": "Anna"
+      }
+    ]
+  },
+  {
+    "id": "kd-000112",
+    "spiel": "knappDaneben",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "BIBB, Erhebung zum 30.09.2024, Tabelle 67: Rangliste der Neuabschlüsse, Deutschland",
+    "stand": 2024,
+    "titel": "Die 10 Ausbildungsberufe mit den meisten neuen Lehrverträgen (2024)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Kfz-Mechatroniker/-in"
+      },
+      {
+        "rang": 2,
+        "antwort": "Kaufleute Büromanagement"
+      },
+      {
+        "rang": 3,
+        "antwort": "Verkäufer/-in"
+      },
+      {
+        "rang": 4,
+        "antwort": "Fachinformatiker/-in"
+      },
+      {
+        "rang": 5,
+        "antwort": "Zahnmed. Fachangestellte"
+      },
+      {
+        "rang": 6,
+        "antwort": "Med. Fachangestellte"
+      },
+      {
+        "rang": 7,
+        "antwort": "Einzelhandelskaufleute"
+      },
+      {
+        "rang": 8,
+        "antwort": "Industriekaufleute"
+      },
+      {
+        "rang": 9,
+        "antwort": "Elektroniker/-in"
+      },
+      {
+        "rang": 10,
+        "antwort": "Anlagenmechaniker SHK"
+      },
+      {
+        "rang": 11,
+        "antwort": "Industriemechaniker/-in"
+      },
+      {
+        "rang": 12,
+        "antwort": "Kaufl. Groß-/Außenhandel"
+      },
+      {
+        "rang": 13,
+        "antwort": "Bankkaufleute"
+      }
+    ]
+  },
+  {
+    "id": "kd-000114",
+    "spiel": "knappDaneben",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Europäische Zentralbank, Beitrittsdaten zum Euroraum (zuletzt Bulgarien am 1.1.2026)",
+    "stand": 2026,
+    "titel": "Die 10 Länder, die zuletzt den Euro eingeführt haben (Stand 2026)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Bulgarien"
+      },
+      {
+        "rang": 2,
+        "antwort": "Kroatien"
+      },
+      {
+        "rang": 3,
+        "antwort": "Litauen"
+      },
+      {
+        "rang": 4,
+        "antwort": "Lettland"
+      },
+      {
+        "rang": 5,
+        "antwort": "Estland"
+      },
+      {
+        "rang": 6,
+        "antwort": "Slowakei"
+      },
+      {
+        "rang": 7,
+        "antwort": "Malta"
+      },
+      {
+        "rang": 8,
+        "antwort": "Zypern"
+      },
+      {
+        "rang": 9,
+        "antwort": "Slowenien"
+      },
+      {
+        "rang": 10,
+        "antwort": "Griechenland"
+      },
+      {
+        "rang": 11,
+        "antwort": "Finnland"
+      },
+      {
+        "rang": 12,
+        "antwort": "Irland"
+      },
+      {
+        "rang": 13,
+        "antwort": "Österreich"
+      }
+    ]
+  },
+  {
+    "id": "kd-000115",
+    "spiel": "knappDaneben",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Mäxchen/Meiern, verbreitete Grundregel: 21 vor den Paschen, dann absteigende Zahlen",
+    "stand": 2026,
+    "titel": "Die 10 höchsten Würfe beim Würfelspiel Mäxchen (Meiern)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "21 (Mäxchen)"
+      },
+      {
+        "rang": 2,
+        "antwort": "Sechserpasch"
+      },
+      {
+        "rang": 3,
+        "antwort": "Fünferpasch"
+      },
+      {
+        "rang": 4,
+        "antwort": "Viererpasch"
+      },
+      {
+        "rang": 5,
+        "antwort": "Dreierpasch"
+      },
+      {
+        "rang": 6,
+        "antwort": "Zweierpasch"
+      },
+      {
+        "rang": 7,
+        "antwort": "Einerpasch"
+      },
+      {
+        "rang": 8,
+        "antwort": "65"
+      },
+      {
+        "rang": 9,
+        "antwort": "64"
+      },
+      {
+        "rang": 10,
+        "antwort": "63"
+      },
+      {
+        "rang": 11,
+        "antwort": "62"
+      },
+      {
+        "rang": 12,
+        "antwort": "61"
+      },
+      {
+        "rang": 13,
+        "antwort": "54"
+      }
+    ]
+  },
+  {
+    "id": "kd-000116",
+    "spiel": "knappDaneben",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "OIV, State of the World Vine and Wine Sector in 2024 (April 2025), Weinproduktion",
+    "stand": 2024,
+    "titel": "Die 10 größten Weinerzeugerländer der Welt (2024)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Italien"
+      },
+      {
+        "rang": 2,
+        "antwort": "Frankreich"
+      },
+      {
+        "rang": 3,
+        "antwort": "Spanien"
+      },
+      {
+        "rang": 4,
+        "antwort": "USA"
+      },
+      {
+        "rang": 5,
+        "antwort": "Argentinien"
+      },
+      {
+        "rang": 6,
+        "antwort": "Australien"
+      },
+      {
+        "rang": 7,
+        "antwort": "Chile"
+      },
+      {
+        "rang": 8,
+        "antwort": "Südafrika"
+      },
+      {
+        "rang": 9,
+        "antwort": "Deutschland"
+      },
+      {
+        "rang": 10,
+        "antwort": "Portugal"
+      },
+      {
+        "rang": 11,
+        "antwort": "Russland"
+      },
+      {
+        "rang": 12,
+        "antwort": "Rumänien"
+      },
+      {
+        "rang": 13,
+        "antwort": "Neuseeland"
+      }
+    ]
+  },
+  {
+    "id": "kd-000117",
+    "spiel": "knappDaneben",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Bundeswehr, Dienstgrade und Dienstgradgruppen (Anordnung des Bundespräsidenten über die Dienstgradbezeichnungen)",
+    "stand": 2026,
+    "titel": "Die 10 höchsten Dienstgrade im Heer der Bundeswehr",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "General"
+      },
+      {
+        "rang": 2,
+        "antwort": "Generalleutnant"
+      },
+      {
+        "rang": 3,
+        "antwort": "Generalmajor"
+      },
+      {
+        "rang": 4,
+        "antwort": "Brigadegeneral"
+      },
+      {
+        "rang": 5,
+        "antwort": "Oberst"
+      },
+      {
+        "rang": 6,
+        "antwort": "Oberstleutnant"
+      },
+      {
+        "rang": 7,
+        "antwort": "Major"
+      },
+      {
+        "rang": 8,
+        "antwort": "Stabshauptmann"
+      },
+      {
+        "rang": 9,
+        "antwort": "Hauptmann"
+      },
+      {
+        "rang": 10,
+        "antwort": "Oberleutnant"
+      },
+      {
+        "rang": 11,
+        "antwort": "Leutnant"
+      },
+      {
+        "rang": 12,
+        "antwort": "Oberstabsfeldwebel"
+      },
+      {
+        "rang": 13,
+        "antwort": "Stabsfeldwebel"
+      }
+    ]
+  },
+  {
+    "id": "kd-000118",
+    "spiel": "knappDaneben",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Liste der römisch-deutschen Kaiser, Kaiserkrönungen 962 bis 1220",
+    "stand": 2026,
+    "titel": "Die ersten 10 römisch-deutschen Kaiser ab Otto dem Großen (nach Kaiserkrönung)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Otto I."
+      },
+      {
+        "rang": 2,
+        "antwort": "Otto II."
+      },
+      {
+        "rang": 3,
+        "antwort": "Otto III."
+      },
+      {
+        "rang": 4,
+        "antwort": "Heinrich II."
+      },
+      {
+        "rang": 5,
+        "antwort": "Konrad II."
+      },
+      {
+        "rang": 6,
+        "antwort": "Heinrich III."
+      },
+      {
+        "rang": 7,
+        "antwort": "Heinrich IV."
+      },
+      {
+        "rang": 8,
+        "antwort": "Heinrich V."
+      },
+      {
+        "rang": 9,
+        "antwort": "Lothar III."
+      },
+      {
+        "rang": 10,
+        "antwort": "Friedrich Barbarossa"
+      },
+      {
+        "rang": 11,
+        "antwort": "Heinrich VI."
+      },
+      {
+        "rang": 12,
+        "antwort": "Otto IV."
+      },
+      {
+        "rang": 13,
+        "antwort": "Friedrich II."
+      }
+    ]
+  },
+  {
+    "id": "kd-000121",
+    "spiel": "knappDaneben",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Kraftfahrt-Bundesamt, Neuzulassungen nach Modellreihen 2024 (FZ 10)",
+    "stand": 2024,
+    "titel": "Die 10 meistzugelassenen Pkw-Modelle in Deutschland (2024)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "VW Golf"
+      },
+      {
+        "rang": 2,
+        "antwort": "VW T-Roc"
+      },
+      {
+        "rang": 3,
+        "antwort": "VW Tiguan"
+      },
+      {
+        "rang": 4,
+        "antwort": "Skoda Octavia"
+      },
+      {
+        "rang": 5,
+        "antwort": "VW Passat"
+      },
+      {
+        "rang": 6,
+        "antwort": "Opel Astra"
+      },
+      {
+        "rang": 7,
+        "antwort": "Opel Corsa"
+      },
+      {
+        "rang": 8,
+        "antwort": "BMW X1"
+      },
+      {
+        "rang": 9,
+        "antwort": "Seat Leon"
+      },
+      {
+        "rang": 10,
+        "antwort": "VW Polo"
+      },
+      {
+        "rang": 11,
+        "antwort": "BMW 3er"
+      },
+      {
+        "rang": 12,
+        "antwort": "Mercedes E-Klasse"
+      },
+      {
+        "rang": 13,
+        "antwort": "Toyota Yaris"
+      }
+    ]
+  },
+  {
+    "id": "kd-000122",
+    "spiel": "knappDaneben",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Europäische Union, Gründungs- und Beitrittsdaten (1958, 1973, 1981, 1986, 1995)",
+    "stand": 2026,
+    "titel": "Die ersten 10 Mitgliedstaaten der EG/EU nach Beitrittsdatum",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Belgien"
+      },
+      {
+        "rang": 2,
+        "antwort": "Deutschland"
+      },
+      {
+        "rang": 3,
+        "antwort": "Frankreich"
+      },
+      {
+        "rang": 4,
+        "antwort": "Italien"
+      },
+      {
+        "rang": 5,
+        "antwort": "Luxemburg"
+      },
+      {
+        "rang": 6,
+        "antwort": "Niederlande"
+      },
+      {
+        "rang": 7,
+        "antwort": "Dänemark"
+      },
+      {
+        "rang": 8,
+        "antwort": "Irland"
+      },
+      {
+        "rang": 9,
+        "antwort": "Großbritannien"
+      },
+      {
+        "rang": 10,
+        "antwort": "Griechenland"
+      },
+      {
+        "rang": 11,
+        "antwort": "Spanien"
+      },
+      {
+        "rang": 12,
+        "antwort": "Portugal"
+      },
+      {
+        "rang": 13,
+        "antwort": "Österreich"
+      }
+    ]
+  },
+  {
+    "id": "kd-000123",
+    "spiel": "knappDaneben",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutscher Doppelkopf-Verband, Turnierspielregeln 2.3.4 (Trumpfreihenfolge im Normalspiel, mit Neunen)",
+    "stand": 2026,
+    "titel": "Die 10 höchsten Trümpfe beim Doppelkopf (Normalspiel, mit Neunen)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Herz-Zehn (Dulle)"
+      },
+      {
+        "rang": 2,
+        "antwort": "Kreuz-Dame"
+      },
+      {
+        "rang": 3,
+        "antwort": "Pik-Dame"
+      },
+      {
+        "rang": 4,
+        "antwort": "Herz-Dame"
+      },
+      {
+        "rang": 5,
+        "antwort": "Karo-Dame"
+      },
+      {
+        "rang": 6,
+        "antwort": "Kreuz-Bube"
+      },
+      {
+        "rang": 7,
+        "antwort": "Pik-Bube"
+      },
+      {
+        "rang": 8,
+        "antwort": "Herz-Bube"
+      },
+      {
+        "rang": 9,
+        "antwort": "Karo-Bube"
+      },
+      {
+        "rang": 10,
+        "antwort": "Karo-Ass"
+      },
+      {
+        "rang": 11,
+        "antwort": "Karo-Zehn"
+      },
+      {
+        "rang": 12,
+        "antwort": "Karo-König"
+      },
+      {
+        "rang": 13,
+        "antwort": "Karo-Neun"
+      }
+    ]
+  },
+  {
+    "id": "kd-000124",
+    "spiel": "knappDaneben",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "OIV, State of the World Vine and Wine Sector in 2024 (April 2025), Rebfläche",
+    "stand": 2024,
+    "titel": "Die 10 Länder mit der größten Rebfläche (auch Tafeltrauben und Rosinen, 2024)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Spanien"
+      },
+      {
+        "rang": 2,
+        "antwort": "Frankreich"
+      },
+      {
+        "rang": 3,
+        "antwort": "China"
+      },
+      {
+        "rang": 4,
+        "antwort": "Italien"
+      },
+      {
+        "rang": 5,
+        "antwort": "Türkei"
+      },
+      {
+        "rang": 6,
+        "antwort": "USA"
+      },
+      {
+        "rang": 7,
+        "antwort": "Argentinien"
+      },
+      {
+        "rang": 8,
+        "antwort": "Rumänien"
+      },
+      {
+        "rang": 9,
+        "antwort": "Indien"
+      },
+      {
+        "rang": 10,
+        "antwort": "Portugal"
+      },
+      {
+        "rang": 11,
+        "antwort": "Chile"
+      },
+      {
+        "rang": 12,
+        "antwort": "Australien"
+      },
+      {
+        "rang": 13,
+        "antwort": "Iran"
+      }
+    ]
+  },
+  {
+    "id": "kd-000126",
+    "spiel": "knappDaneben",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Fernstraßen-Bundesamt, Längenstatistik der Bundesfernstraßen, Stand 1.1.2025",
+    "stand": 2025,
+    "titel": "Die 10 Bundesländer mit dem längsten Autobahnnetz (1. Januar 2025)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Bayern"
+      },
+      {
+        "rang": 2,
+        "antwort": "Nordrhein-Westfalen"
+      },
+      {
+        "rang": 3,
+        "antwort": "Niedersachsen"
+      },
+      {
+        "rang": 4,
+        "antwort": "Baden-Württemberg"
+      },
+      {
+        "rang": 5,
+        "antwort": "Hessen"
+      },
+      {
+        "rang": 6,
+        "antwort": "Rheinland-Pfalz"
+      },
+      {
+        "rang": 7,
+        "antwort": "Brandenburg"
+      },
+      {
+        "rang": 8,
+        "antwort": "Sachsen"
+      },
+      {
+        "rang": 9,
+        "antwort": "Mecklenburg-Vorpommern"
+      },
+      {
+        "rang": 10,
+        "antwort": "Schleswig-Holstein"
+      },
+      {
+        "rang": 11,
+        "antwort": "Sachsen-Anhalt"
+      },
+      {
+        "rang": 12,
+        "antwort": "Thüringen"
+      },
+      {
+        "rang": 13,
+        "antwort": "Saarland"
+      }
+    ]
+  },
+  {
+    "id": "kd-000129",
+    "spiel": "knappDaneben",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Herrscherliste des Russischen Kaiserreichs (Haus Romanow), 1682 bis 1825",
+    "stand": 2026,
+    "titel": "Die ersten 10 Herrscher Russlands ab Peter dem Großen, nach Regierungsantritt",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Peter der Große"
+      },
+      {
+        "rang": 2,
+        "antwort": "Katharina I."
+      },
+      {
+        "rang": 3,
+        "antwort": "Peter II."
+      },
+      {
+        "rang": 4,
+        "antwort": "Anna"
+      },
+      {
+        "rang": 5,
+        "antwort": "Iwan VI."
+      },
+      {
+        "rang": 6,
+        "antwort": "Elisabeth"
+      },
+      {
+        "rang": 7,
+        "antwort": "Peter III."
+      },
+      {
+        "rang": 8,
+        "antwort": "Katharina die Große"
+      },
+      {
+        "rang": 9,
+        "antwort": "Paul I."
+      },
+      {
+        "rang": 10,
+        "antwort": "Alexander I."
+      },
+      {
+        "rang": 11,
+        "antwort": "Nikolaus I."
+      },
+      {
+        "rang": 12,
+        "antwort": "Alexander II."
+      },
+      {
+        "rang": 13,
+        "antwort": "Alexander III."
+      }
+    ]
+  }
+]

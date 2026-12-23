@@ -15,7 +15,7 @@
     "hinweis": "Tippen überspringt das Intro."
   },
   "start": {
-    "saeulenTitel": "26 Minispiele in vier Säulen",
+    "saeulenTitel": "27 Minispiele in vier Säulen",
     "saeuleLabel": "Säule {{name}}",
     "einstellungen": "Einstellungen",
     "spielStarten": "Spiel starten",
@@ -527,6 +527,17 @@
         "schritt1": "Die Liste wird angesagt. Alle sehen sie auf dem eigenen Handy."
       }
     },
+    "knappDaneben": {
+      "name": "Knapp daneben",
+      "prinzip": "Tippe Treffer an, aber nicht die drei Nieten.",
+      "schritt1": "Eine Top-10-Liste erscheint mit 13 Kacheln. Drei davon sind Platz 11 bis 13, also Nieten.",
+      "schritt2": "Wer dran ist, tippt eine Kachel an oder steigt aus (30 Sekunden). Das Handy geht offen reihum.",
+      "schritt3": "Treffer kommen in deinen Beutel. Eine Niete leert ihn und du bist raus. Wer aussteigt, behält ihn.",
+      "chips": "Der erste Treffer bringt +25, jeder weitere 5 mehr (bis +70). Niete: Beutel weg.",
+      "lobby": {
+        "schritt2": "Wer dran ist, tippt auf dem eigenen Handy eine Kachel an oder steigt aus (30 Sekunden). Alle sehen die Kacheln live."
+      }
+    },
     "exot": {
       "name": "Exot",
       "prinzip": "Finde eine richtige Antwort, die sonst keiner hat.",
@@ -768,9 +779,9 @@
       "p2": "Wer wenig weiß, kann trotzdem gewinnen. Am Ende gewinnt, wer die meisten Chips hat."
     },
     "saeulen": {
-      "titel": "26 Minispiele in vier Säulen",
-      "wissen": "Wissen & Wetten · 9 Spiele",
-      "wissenSpiele": "Schätz & Wette, Zeitstrahl, Höher oder tiefer, Top-10-Liste, Exot, Fachgebiet, Umrisse & Flaggen, Fünf Hinweise, Ich trau mir das zu",
+      "titel": "27 Minispiele in vier Säulen",
+      "wissen": "Wissen & Wetten · 10 Spiele",
+      "wissenSpiele": "Schätz & Wette, Zeitstrahl, Höher oder tiefer, Top-10-Liste, Knapp daneben, Exot, Fachgebiet, Umrisse & Flaggen, Fünf Hinweise, Ich trau mir das zu",
       "bluff": "Bluff · 4 Spiele",
       "bluffSpiele": "Erfundene Wahrheit, Wundertüte, Glaubst du mir?, Halbe-halbe",
       "soziales": "Soziales · 5 Spiele",
@@ -780,7 +791,7 @@
     },
     "modi": {
       "titel": "So spielt ihr",
-      "p1": "Ihr seid 3 bis 12 Spieler im selben Raum. Vier Spiele kommen erst ab 4 Spielern: „Wer von uns …?“, „Ganz ehrlich“, Exot und Einer Meinung. Zu dritt bleiben 22 Spiele.",
+      "p1": "Ihr seid 3 bis 12 Spieler im selben Raum. Vier Spiele kommen erst ab 4 Spielern: „Wer von uns …?“, „Ganz ehrlich“, Exot und Einer Meinung. Zu dritt bleiben 23 Spiele.",
       "p2": "Ein Handy: Es wird herumgereicht oder liegt in der Mitte. Geheimes siehst du erst, wenn du das Handy gedrückt hältst. Kein Internet nötig; ohne Vollversion muss das Handy nach zwei Partien ohne Internet einmal kurz online sein.",
       "p3": "Lobby: Jeder spielt am eigenen Handy. Ihr tretet mit Code, QR-Code oder Link bei. Bis zu 100 Leute können zuschauen."
     },
@@ -1693,6 +1704,36 @@
     "treffer_one": "{{count}} Treffer",
     "treffer_other": "{{count}} Treffer",
     "keinTreffer": "kein Treffer"
+  },
+  "knappDaneben": {
+    "zurAufloesung": "Zur Auflösung",
+    "lage_one": "Noch 1 Niete unter {{kacheln}} Kacheln · nächster Treffer +{{naechster}}",
+    "lage_other": "Noch {{count}} Nieten unter {{kacheln}} Kacheln · nächster Treffer +{{naechster}}",
+    "aussteigen": "Aussteigen",
+    "aussteigenMit": "Aussteigen, {{beutel}} Chips behalten",
+    "platz": "Platz {{rang}}",
+    "niete": "Niete, Platz {{rang}}",
+    "trefferA11y": "{{text}}: Treffer, Platz {{rang}}",
+    "nieteA11y": "{{text}}: Niete, Platz {{rang}}",
+    "ausgang": {
+      "treffer": "{{name}}: Treffer! +{{betrag}}",
+      "niete": "{{name}}: Niete! {{betrag}} Chips sind weg.",
+      "aussteigen": "{{name}} steigt aus und behält {{betrag}} Chips.",
+      "zeit": "{{name}}: Zeit um, behält {{betrag}} Chips."
+    },
+    "ausgangLeer": {
+      "niete": "{{name}}: Niete! Raus.",
+      "aussteigen": "{{name}} steigt aus.",
+      "zeit": "{{name}}: Zeit um, steigt aus."
+    },
+    "ende": "{{anzahl}} von 10 Treffern gefunden",
+    "zusatz_one": "1 Treffer",
+    "zusatz_other": "{{count}} Treffer",
+    "zusatzNiete_one": "Niete nach 1 Treffer",
+    "zusatzNiete_other": "Niete nach {{count}} Treffern",
+    "lobbyDran": "{{name}} ist dran (Beutel: {{beutel}}).",
+    "zusatzNieteLeer": "Niete",
+    "keinTreffer": "Kein Treffer"
   },
   "exot": {
     "buchstabeA11y": "Anfangsbuchstabe {{buchstabe}}",

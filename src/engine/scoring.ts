@@ -480,6 +480,18 @@ export const DER_TOPF = {
   einzahlenMs: 30_000,
 } as const;
 
+/**
+ * Knapp daneben (DECISIONS.md „Knapp daneben: Ablauf und Sonderfälle“). Der n-te gefundene
+ * Treffer der Runde bringt `grund + n × plusProTreffer` (25, 30, … 70). Werte nach Bot-Rechnung so
+ * gewählt, dass im Schnitt etwa so viel herauskommt wie bei Geräuschemacher und Summen.
+ */
+export const KNAPP_DANEBEN = {
+  grund: 20,
+  plusProTreffer: 5,
+  /** Zeit pro Zug (Kachel antippen oder aussteigen). Läuft sie ab, steigt der Spieler aus. */
+  zugMs: 30_000,
+} as const;
+
 /** Geräuschemacher (DECISIONS.md „Geräuschemacher: Ablauf und Sonderfälle“). */
 export const GERAEUSCHEMACHER = {
   /** Wer das Geräusch zuerst errät. */

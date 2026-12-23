@@ -1,0 +1,2883 @@
+[
+  {
+    "id": "kd-000001",
+    "spiel": "knappDaneben",
+    "kategorie": "Geografie",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Statistisches Bundesamt, Bevölkerungsstand 31.12.2023 auf Basis Zensus 2022",
+    "stand": 2023,
+    "titel": "Die 10 bevölkerungsreichsten Bundesländer (Ende 2023)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Nordrhein-Westfalen"
+      },
+      {
+        "rang": 2,
+        "antwort": "Bayern"
+      },
+      {
+        "rang": 3,
+        "antwort": "Baden-Württemberg"
+      },
+      {
+        "rang": 4,
+        "antwort": "Niedersachsen"
+      },
+      {
+        "rang": 5,
+        "antwort": "Hessen"
+      },
+      {
+        "rang": 6,
+        "antwort": "Rheinland-Pfalz"
+      },
+      {
+        "rang": 7,
+        "antwort": "Sachsen"
+      },
+      {
+        "rang": 8,
+        "antwort": "Berlin"
+      },
+      {
+        "rang": 9,
+        "antwort": "Schleswig-Holstein"
+      },
+      {
+        "rang": 10,
+        "antwort": "Brandenburg"
+      },
+      {
+        "rang": 11,
+        "antwort": "Sachsen-Anhalt"
+      },
+      {
+        "rang": 12,
+        "antwort": "Thüringen"
+      },
+      {
+        "rang": 13,
+        "antwort": "Hamburg"
+      }
+    ]
+  },
+  {
+    "id": "kd-000002",
+    "spiel": "knappDaneben",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "IAU (anerkannte Planeten und Zwergplaneten); NASA JPL Solar System Dynamics, große Halbachsen",
+    "stand": 2024,
+    "titel": "Die 10 sonnennächsten Planeten und Zwergplaneten (laut IAU), nach mittlerem Abstand",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Merkur"
+      },
+      {
+        "rang": 2,
+        "antwort": "Venus"
+      },
+      {
+        "rang": 3,
+        "antwort": "Erde"
+      },
+      {
+        "rang": 4,
+        "antwort": "Mars"
+      },
+      {
+        "rang": 5,
+        "antwort": "Ceres"
+      },
+      {
+        "rang": 6,
+        "antwort": "Jupiter"
+      },
+      {
+        "rang": 7,
+        "antwort": "Saturn"
+      },
+      {
+        "rang": 8,
+        "antwort": "Uranus"
+      },
+      {
+        "rang": 9,
+        "antwort": "Neptun"
+      },
+      {
+        "rang": 10,
+        "antwort": "Pluto"
+      },
+      {
+        "rang": 11,
+        "antwort": "Haumea"
+      },
+      {
+        "rang": 12,
+        "antwort": "Makemake"
+      },
+      {
+        "rang": 13,
+        "antwort": "Eris"
+      }
+    ]
+  },
+  {
+    "id": "kd-000003",
+    "spiel": "knappDaneben",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "FAO Global Forest Resources Assessment 2025, Waldfläche 2025",
+    "stand": 2025,
+    "titel": "Die 10 Länder mit der größten Waldfläche (FAO, Stand 2025)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Russland"
+      },
+      {
+        "rang": 2,
+        "antwort": "Brasilien"
+      },
+      {
+        "rang": 3,
+        "antwort": "Kanada"
+      },
+      {
+        "rang": 4,
+        "antwort": "USA"
+      },
+      {
+        "rang": 5,
+        "antwort": "China"
+      },
+      {
+        "rang": 6,
+        "antwort": "Australien"
+      },
+      {
+        "rang": 7,
+        "antwort": "DR Kongo"
+      },
+      {
+        "rang": 8,
+        "antwort": "Indonesien"
+      },
+      {
+        "rang": 9,
+        "antwort": "Peru"
+      },
+      {
+        "rang": 10,
+        "antwort": "Indien"
+      },
+      {
+        "rang": 11,
+        "antwort": "Mexiko"
+      },
+      {
+        "rang": 12,
+        "antwort": "Angola"
+      },
+      {
+        "rang": 13,
+        "antwort": "Kolumbien"
+      }
+    ]
+  },
+  {
+    "id": "kd-000004",
+    "spiel": "knappDaneben",
+    "kategorie": "Geografie",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "ISTAT, Bevölkerung der Gemeinden am 1.1.2024",
+    "stand": 2024,
+    "titel": "Die 10 größten Städte Italiens nach Einwohnern (Anfang 2024)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Rom"
+      },
+      {
+        "rang": 2,
+        "antwort": "Mailand"
+      },
+      {
+        "rang": 3,
+        "antwort": "Neapel"
+      },
+      {
+        "rang": 4,
+        "antwort": "Turin"
+      },
+      {
+        "rang": 5,
+        "antwort": "Palermo"
+      },
+      {
+        "rang": 6,
+        "antwort": "Genua"
+      },
+      {
+        "rang": 7,
+        "antwort": "Bologna"
+      },
+      {
+        "rang": 8,
+        "antwort": "Florenz"
+      },
+      {
+        "rang": 9,
+        "antwort": "Bari"
+      },
+      {
+        "rang": 10,
+        "antwort": "Catania"
+      },
+      {
+        "rang": 11,
+        "antwort": "Verona"
+      },
+      {
+        "rang": 12,
+        "antwort": "Venedig"
+      },
+      {
+        "rang": 13,
+        "antwort": "Messina"
+      }
+    ]
+  },
+  {
+    "id": "kd-000005",
+    "spiel": "knappDaneben",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Nobelstiftung, Liste der Chemie-Nobelpreise (nobelprize.org)",
+    "stand": 1912,
+    "titel": "Die ersten 10 Nobelpreisträger für Chemie, in zeitlicher Reihenfolge",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Jacobus van 't Hoff"
+      },
+      {
+        "rang": 2,
+        "antwort": "Emil Fischer"
+      },
+      {
+        "rang": 3,
+        "antwort": "Svante Arrhenius"
+      },
+      {
+        "rang": 4,
+        "antwort": "William Ramsay"
+      },
+      {
+        "rang": 5,
+        "antwort": "Adolf von Baeyer"
+      },
+      {
+        "rang": 6,
+        "antwort": "Henri Moissan"
+      },
+      {
+        "rang": 7,
+        "antwort": "Eduard Buchner"
+      },
+      {
+        "rang": 8,
+        "antwort": "Ernest Rutherford"
+      },
+      {
+        "rang": 9,
+        "antwort": "Wilhelm Ostwald"
+      },
+      {
+        "rang": 10,
+        "antwort": "Otto Wallach"
+      },
+      {
+        "rang": 11,
+        "antwort": "Marie Curie"
+      },
+      {
+        "rang": 12,
+        "antwort": "Victor Grignard"
+      },
+      {
+        "rang": 13,
+        "antwort": "Paul Sabatier"
+      }
+    ]
+  },
+  {
+    "id": "kd-000006",
+    "spiel": "knappDaneben",
+    "kategorie": "Geografie",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Geografische Koordinaten der Stadtzentren (GeoNames); Breitengrade verglichen",
+    "stand": 2024,
+    "titel": "Die 10 nördlichsten Hauptstädte der Welt (nur souveräne Staaten)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Reykjavík"
+      },
+      {
+        "rang": 2,
+        "antwort": "Helsinki"
+      },
+      {
+        "rang": 3,
+        "antwort": "Oslo"
+      },
+      {
+        "rang": 4,
+        "antwort": "Tallinn"
+      },
+      {
+        "rang": 5,
+        "antwort": "Stockholm"
+      },
+      {
+        "rang": 6,
+        "antwort": "Riga"
+      },
+      {
+        "rang": 7,
+        "antwort": "Moskau"
+      },
+      {
+        "rang": 8,
+        "antwort": "Kopenhagen"
+      },
+      {
+        "rang": 9,
+        "antwort": "Vilnius"
+      },
+      {
+        "rang": 10,
+        "antwort": "Minsk"
+      },
+      {
+        "rang": 11,
+        "antwort": "Dublin"
+      },
+      {
+        "rang": 12,
+        "antwort": "Berlin"
+      },
+      {
+        "rang": 13,
+        "antwort": "Amsterdam"
+      }
+    ]
+  },
+  {
+    "id": "kd-000007",
+    "spiel": "knappDaneben",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "NOAA Global Monitoring Laboratory (CO2, CH4, N2O, Jahresmittel 2024); Zusammensetzung trockener Luft nach CRC Handbook of Chemistry and Physics",
+    "stand": 2024,
+    "titel": "Die 10 häufigsten Gase in trockener Luft am Boden, nach Volumenanteil",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Stickstoff"
+      },
+      {
+        "rang": 2,
+        "antwort": "Sauerstoff"
+      },
+      {
+        "rang": 3,
+        "antwort": "Argon"
+      },
+      {
+        "rang": 4,
+        "antwort": "Kohlendioxid"
+      },
+      {
+        "rang": 5,
+        "antwort": "Neon"
+      },
+      {
+        "rang": 6,
+        "antwort": "Helium"
+      },
+      {
+        "rang": 7,
+        "antwort": "Methan"
+      },
+      {
+        "rang": 8,
+        "antwort": "Krypton"
+      },
+      {
+        "rang": 9,
+        "antwort": "Wasserstoff"
+      },
+      {
+        "rang": 10,
+        "antwort": "Lachgas"
+      },
+      {
+        "rang": 11,
+        "antwort": "Kohlenmonoxid"
+      },
+      {
+        "rang": 12,
+        "antwort": "Xenon"
+      },
+      {
+        "rang": 13,
+        "antwort": "Ozon"
+      }
+    ]
+  },
+  {
+    "id": "kd-000008",
+    "spiel": "knappDaneben",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "DLR und ESA, Übersicht deutscher Raumfahrer; Fram2-Mission (SpaceX, 2025)",
+    "stand": 2025,
+    "titel": "Die ersten 10 Deutschen im Weltall, nach ihrem ersten Raumflug",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Sigmund Jähn"
+      },
+      {
+        "rang": 2,
+        "antwort": "Ulf Merbold"
+      },
+      {
+        "rang": 3,
+        "antwort": "Reinhard Furrer"
+      },
+      {
+        "rang": 4,
+        "antwort": "Ernst Messerschmid"
+      },
+      {
+        "rang": 5,
+        "antwort": "Klaus-Dietrich Flade"
+      },
+      {
+        "rang": 6,
+        "antwort": "Hans Schlegel"
+      },
+      {
+        "rang": 7,
+        "antwort": "Ulrich Walter"
+      },
+      {
+        "rang": 8,
+        "antwort": "Thomas Reiter"
+      },
+      {
+        "rang": 9,
+        "antwort": "Reinhold Ewald"
+      },
+      {
+        "rang": 10,
+        "antwort": "Gerhard Thiele"
+      },
+      {
+        "rang": 11,
+        "antwort": "Alexander Gerst"
+      },
+      {
+        "rang": 12,
+        "antwort": "Matthias Maurer"
+      },
+      {
+        "rang": 13,
+        "antwort": "Rabea Rogge"
+      }
+    ]
+  },
+  {
+    "id": "kd-000009",
+    "spiel": "knappDaneben",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Amtliche Flächenangaben der Anrainerstaaten (ISTAT, ELSTAT, INE, INSEE, Statistisches Amt Zypern)",
+    "stand": 2024,
+    "titel": "Die 10 größten Inseln im Mittelmeer nach Fläche",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Sizilien"
+      },
+      {
+        "rang": 2,
+        "antwort": "Sardinien"
+      },
+      {
+        "rang": 3,
+        "antwort": "Zypern"
+      },
+      {
+        "rang": 4,
+        "antwort": "Korsika"
+      },
+      {
+        "rang": 5,
+        "antwort": "Kreta"
+      },
+      {
+        "rang": 6,
+        "antwort": "Euböa"
+      },
+      {
+        "rang": 7,
+        "antwort": "Mallorca"
+      },
+      {
+        "rang": 8,
+        "antwort": "Lesbos"
+      },
+      {
+        "rang": 9,
+        "antwort": "Rhodos"
+      },
+      {
+        "rang": 10,
+        "antwort": "Chios"
+      },
+      {
+        "rang": 11,
+        "antwort": "Kefalonia"
+      },
+      {
+        "rang": 12,
+        "antwort": "Menorca"
+      },
+      {
+        "rang": 13,
+        "antwort": "Korfu"
+      }
+    ]
+  },
+  {
+    "id": "kd-000010",
+    "spiel": "knappDaneben",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Internationale Astronomische Union (IAU), Sternbildgrenzen nach Delporte; Flächen in Quadratgrad",
+    "stand": 2024,
+    "titel": "Die 10 größten Sternbilder am Himmel nach Fläche",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Wasserschlange"
+      },
+      {
+        "rang": 2,
+        "antwort": "Jungfrau"
+      },
+      {
+        "rang": 3,
+        "antwort": "Großer Bär"
+      },
+      {
+        "rang": 4,
+        "antwort": "Walfisch"
+      },
+      {
+        "rang": 5,
+        "antwort": "Herkules"
+      },
+      {
+        "rang": 6,
+        "antwort": "Eridanus"
+      },
+      {
+        "rang": 7,
+        "antwort": "Pegasus"
+      },
+      {
+        "rang": 8,
+        "antwort": "Drache"
+      },
+      {
+        "rang": 9,
+        "antwort": "Zentaur"
+      },
+      {
+        "rang": 10,
+        "antwort": "Wassermann"
+      },
+      {
+        "rang": 11,
+        "antwort": "Schlangenträger"
+      },
+      {
+        "rang": 12,
+        "antwort": "Löwe"
+      },
+      {
+        "rang": 13,
+        "antwort": "Bärenhüter"
+      }
+    ]
+  },
+  {
+    "id": "kd-000012",
+    "spiel": "knappDaneben",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "US National Park Service, Land Resource Division, Flächenstatistik 2024",
+    "stand": 2024,
+    "titel": "Die 10 flächengrößten Nationalparks der USA",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Wrangell-St. Elias"
+      },
+      {
+        "rang": 2,
+        "antwort": "Gates of the Arctic"
+      },
+      {
+        "rang": 3,
+        "antwort": "Denali"
+      },
+      {
+        "rang": 4,
+        "antwort": "Katmai"
+      },
+      {
+        "rang": 5,
+        "antwort": "Death Valley"
+      },
+      {
+        "rang": 6,
+        "antwort": "Glacier Bay"
+      },
+      {
+        "rang": 7,
+        "antwort": "Lake Clark"
+      },
+      {
+        "rang": 8,
+        "antwort": "Yellowstone"
+      },
+      {
+        "rang": 9,
+        "antwort": "Kobuk Valley"
+      },
+      {
+        "rang": 10,
+        "antwort": "Everglades"
+      },
+      {
+        "rang": 11,
+        "antwort": "Grand Canyon"
+      },
+      {
+        "rang": 12,
+        "antwort": "Glacier"
+      },
+      {
+        "rang": 13,
+        "antwort": "Olympic"
+      }
+    ]
+  },
+  {
+    "id": "kd-000013",
+    "spiel": "knappDaneben",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "IUPAC, Periodensystem der Elemente",
+    "stand": 2024,
+    "titel": "Die ersten 10 Elemente mit einbuchstabigem Symbol, nach Ordnungszahl",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Wasserstoff"
+      },
+      {
+        "rang": 2,
+        "antwort": "Bor"
+      },
+      {
+        "rang": 3,
+        "antwort": "Kohlenstoff"
+      },
+      {
+        "rang": 4,
+        "antwort": "Stickstoff"
+      },
+      {
+        "rang": 5,
+        "antwort": "Sauerstoff"
+      },
+      {
+        "rang": 6,
+        "antwort": "Fluor"
+      },
+      {
+        "rang": 7,
+        "antwort": "Phosphor"
+      },
+      {
+        "rang": 8,
+        "antwort": "Schwefel"
+      },
+      {
+        "rang": 9,
+        "antwort": "Kalium"
+      },
+      {
+        "rang": 10,
+        "antwort": "Vanadium"
+      },
+      {
+        "rang": 11,
+        "antwort": "Yttrium"
+      },
+      {
+        "rang": 12,
+        "antwort": "Iod"
+      },
+      {
+        "rang": 13,
+        "antwort": "Wolfram"
+      }
+    ]
+  },
+  {
+    "id": "kd-000014",
+    "spiel": "knappDaneben",
+    "kategorie": "Geografie",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "CIA World Factbook, Gesamtfläche (Ausgabe 2024)",
+    "stand": 2024,
+    "titel": "Die 10 flächengrößten Länder und Gebiete Südamerikas",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Brasilien"
+      },
+      {
+        "rang": 2,
+        "antwort": "Argentinien"
+      },
+      {
+        "rang": 3,
+        "antwort": "Peru"
+      },
+      {
+        "rang": 4,
+        "antwort": "Kolumbien"
+      },
+      {
+        "rang": 5,
+        "antwort": "Bolivien"
+      },
+      {
+        "rang": 6,
+        "antwort": "Venezuela"
+      },
+      {
+        "rang": 7,
+        "antwort": "Chile"
+      },
+      {
+        "rang": 8,
+        "antwort": "Paraguay"
+      },
+      {
+        "rang": 9,
+        "antwort": "Ecuador"
+      },
+      {
+        "rang": 10,
+        "antwort": "Guyana"
+      },
+      {
+        "rang": 11,
+        "antwort": "Uruguay"
+      },
+      {
+        "rang": 12,
+        "antwort": "Suriname"
+      },
+      {
+        "rang": 13,
+        "antwort": "Französisch-Guayana"
+      }
+    ]
+  },
+  {
+    "id": "kd-000015",
+    "spiel": "knappDaneben",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Google, Android-Versionsgeschichte (android.com)",
+    "stand": 2017,
+    "titel": "Die ersten 10 Android-Versionen mit Süßigkeiten-Namen, nach Erscheinen",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Cupcake"
+      },
+      {
+        "rang": 2,
+        "antwort": "Donut"
+      },
+      {
+        "rang": 3,
+        "antwort": "Eclair"
+      },
+      {
+        "rang": 4,
+        "antwort": "Froyo"
+      },
+      {
+        "rang": 5,
+        "antwort": "Gingerbread"
+      },
+      {
+        "rang": 6,
+        "antwort": "Honeycomb"
+      },
+      {
+        "rang": 7,
+        "antwort": "Ice Cream Sandwich"
+      },
+      {
+        "rang": 8,
+        "antwort": "Jelly Bean"
+      },
+      {
+        "rang": 9,
+        "antwort": "KitKat"
+      },
+      {
+        "rang": 10,
+        "antwort": "Lollipop"
+      },
+      {
+        "rang": 11,
+        "antwort": "Marshmallow"
+      },
+      {
+        "rang": 12,
+        "antwort": "Nougat"
+      },
+      {
+        "rang": 13,
+        "antwort": "Oreo"
+      }
+    ]
+  },
+  {
+    "id": "kd-000016",
+    "spiel": "knappDaneben",
+    "kategorie": "Geografie",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "CIA World Factbook, Gesamtfläche (Ausgabe 2024)",
+    "stand": 2024,
+    "titel": "Die 10 flächenkleinsten Staaten der Welt (UN-Mitglieder und Vatikan)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Vatikanstadt"
+      },
+      {
+        "rang": 2,
+        "antwort": "Monaco"
+      },
+      {
+        "rang": 3,
+        "antwort": "Nauru"
+      },
+      {
+        "rang": 4,
+        "antwort": "Tuvalu"
+      },
+      {
+        "rang": 5,
+        "antwort": "San Marino"
+      },
+      {
+        "rang": 6,
+        "antwort": "Liechtenstein"
+      },
+      {
+        "rang": 7,
+        "antwort": "Marshallinseln"
+      },
+      {
+        "rang": 8,
+        "antwort": "St. Kitts und Nevis"
+      },
+      {
+        "rang": 9,
+        "antwort": "Malediven"
+      },
+      {
+        "rang": 10,
+        "antwort": "Malta"
+      },
+      {
+        "rang": 11,
+        "antwort": "Grenada"
+      },
+      {
+        "rang": 12,
+        "antwort": "St. Vincent/Grenadinen"
+      },
+      {
+        "rang": 13,
+        "antwort": "Barbados"
+      }
+    ]
+  },
+  {
+    "id": "kd-000017",
+    "spiel": "knappDaneben",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "NASA und Roskosmos, Missionschroniken; Interkosmos-Programm 1978–1981",
+    "stand": 1983,
+    "titel": "Die ersten 10 Staaten mit eigenem Raumfahrer, nach Datum des ersten Flugs",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Sowjetunion"
+      },
+      {
+        "rang": 2,
+        "antwort": "USA"
+      },
+      {
+        "rang": 3,
+        "antwort": "Tschechoslowakei"
+      },
+      {
+        "rang": 4,
+        "antwort": "Polen"
+      },
+      {
+        "rang": 5,
+        "antwort": "DDR"
+      },
+      {
+        "rang": 6,
+        "antwort": "Bulgarien"
+      },
+      {
+        "rang": 7,
+        "antwort": "Ungarn"
+      },
+      {
+        "rang": 8,
+        "antwort": "Vietnam"
+      },
+      {
+        "rang": 9,
+        "antwort": "Kuba"
+      },
+      {
+        "rang": 10,
+        "antwort": "Mongolei"
+      },
+      {
+        "rang": 11,
+        "antwort": "Rumänien"
+      },
+      {
+        "rang": 12,
+        "antwort": "Frankreich"
+      },
+      {
+        "rang": 13,
+        "antwort": "BR Deutschland"
+      }
+    ]
+  },
+  {
+    "id": "kd-000018",
+    "spiel": "knappDaneben",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Vereinte Nationen, World Population Prospects 2024, Bevölkerung Mitte 2024",
+    "stand": 2024,
+    "titel": "Die 10 bevölkerungsreichsten Länder Afrikas (UN-Schätzung 2024)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Nigeria"
+      },
+      {
+        "rang": 2,
+        "antwort": "Äthiopien"
+      },
+      {
+        "rang": 3,
+        "antwort": "Ägypten"
+      },
+      {
+        "rang": 4,
+        "antwort": "DR Kongo"
+      },
+      {
+        "rang": 5,
+        "antwort": "Tansania"
+      },
+      {
+        "rang": 6,
+        "antwort": "Südafrika"
+      },
+      {
+        "rang": 7,
+        "antwort": "Kenia"
+      },
+      {
+        "rang": 8,
+        "antwort": "Sudan"
+      },
+      {
+        "rang": 9,
+        "antwort": "Uganda"
+      },
+      {
+        "rang": 10,
+        "antwort": "Algerien"
+      },
+      {
+        "rang": 11,
+        "antwort": "Marokko"
+      },
+      {
+        "rang": 12,
+        "antwort": "Angola"
+      },
+      {
+        "rang": 13,
+        "antwort": "Mosambik"
+      }
+    ]
+  },
+  {
+    "id": "kd-000019",
+    "spiel": "knappDaneben",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "CRC Handbook of Chemistry and Physics, 104. Auflage (2023), Schmelzpunkte bei Normaldruck",
+    "stand": 2023,
+    "titel": "Die 10 Elemente mit dem niedrigsten Schmelzpunkt (ohne Helium)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Wasserstoff"
+      },
+      {
+        "rang": 2,
+        "antwort": "Neon"
+      },
+      {
+        "rang": 3,
+        "antwort": "Fluor"
+      },
+      {
+        "rang": 4,
+        "antwort": "Sauerstoff"
+      },
+      {
+        "rang": 5,
+        "antwort": "Stickstoff"
+      },
+      {
+        "rang": 6,
+        "antwort": "Argon"
+      },
+      {
+        "rang": 7,
+        "antwort": "Krypton"
+      },
+      {
+        "rang": 8,
+        "antwort": "Xenon"
+      },
+      {
+        "rang": 9,
+        "antwort": "Chlor"
+      },
+      {
+        "rang": 10,
+        "antwort": "Radon"
+      },
+      {
+        "rang": 11,
+        "antwort": "Quecksilber"
+      },
+      {
+        "rang": 12,
+        "antwort": "Brom"
+      },
+      {
+        "rang": 13,
+        "antwort": "Caesium"
+      }
+    ]
+  },
+  {
+    "id": "kd-000020",
+    "spiel": "knappDaneben",
+    "kategorie": "Geografie",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Bundesamt für Kartographie und Geodäsie; Landesvermessungsämter, höchste Erhebungen der Länder",
+    "stand": 2024,
+    "titel": "Die 10 Bundesländer mit den höchsten Gipfeln",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Bayern"
+      },
+      {
+        "rang": 2,
+        "antwort": "Baden-Württemberg"
+      },
+      {
+        "rang": 3,
+        "antwort": "Sachsen"
+      },
+      {
+        "rang": 4,
+        "antwort": "Sachsen-Anhalt"
+      },
+      {
+        "rang": 5,
+        "antwort": "Thüringen"
+      },
+      {
+        "rang": 6,
+        "antwort": "Niedersachsen"
+      },
+      {
+        "rang": 7,
+        "antwort": "Hessen"
+      },
+      {
+        "rang": 8,
+        "antwort": "Nordrhein-Westfalen"
+      },
+      {
+        "rang": 9,
+        "antwort": "Rheinland-Pfalz"
+      },
+      {
+        "rang": 10,
+        "antwort": "Saarland"
+      },
+      {
+        "rang": 11,
+        "antwort": "Brandenburg"
+      },
+      {
+        "rang": 12,
+        "antwort": "Mecklenburg-Vorpommern"
+      },
+      {
+        "rang": 13,
+        "antwort": "Schleswig-Holstein"
+      }
+    ]
+  },
+  {
+    "id": "kd-000021",
+    "spiel": "knappDaneben",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "CIA World Factbook, Gesamtfläche (Ausgabe 2024)",
+    "stand": 2024,
+    "titel": "Die 10 flächengrößten Inselstaaten der Welt (UN-Mitglieder, ohne Australien)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Indonesien"
+      },
+      {
+        "rang": 2,
+        "antwort": "Madagaskar"
+      },
+      {
+        "rang": 3,
+        "antwort": "Papua-Neuguinea"
+      },
+      {
+        "rang": 4,
+        "antwort": "Japan"
+      },
+      {
+        "rang": 5,
+        "antwort": "Philippinen"
+      },
+      {
+        "rang": 6,
+        "antwort": "Neuseeland"
+      },
+      {
+        "rang": 7,
+        "antwort": "Vereinigtes Königreich"
+      },
+      {
+        "rang": 8,
+        "antwort": "Kuba"
+      },
+      {
+        "rang": 9,
+        "antwort": "Island"
+      },
+      {
+        "rang": 10,
+        "antwort": "Irland"
+      },
+      {
+        "rang": 11,
+        "antwort": "Sri Lanka"
+      },
+      {
+        "rang": 12,
+        "antwort": "Dominikanische Rep."
+      },
+      {
+        "rang": 13,
+        "antwort": "Salomonen"
+      }
+    ]
+  },
+  {
+    "id": "kd-000022",
+    "spiel": "knappDaneben",
+    "kategorie": "Geografie",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Großkreisentfernung zwischen den Stadtzentren, berechnet aus GeoNames-Koordinaten",
+    "stand": 2024,
+    "titel": "Die 10 Hauptstädte Europas, die Berlin am nächsten liegen (Luftlinie)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Prag"
+      },
+      {
+        "rang": 2,
+        "antwort": "Kopenhagen"
+      },
+      {
+        "rang": 3,
+        "antwort": "Warschau"
+      },
+      {
+        "rang": 4,
+        "antwort": "Wien"
+      },
+      {
+        "rang": 5,
+        "antwort": "Bratislava"
+      },
+      {
+        "rang": 6,
+        "antwort": "Amsterdam"
+      },
+      {
+        "rang": 7,
+        "antwort": "Luxemburg"
+      },
+      {
+        "rang": 8,
+        "antwort": "Brüssel"
+      },
+      {
+        "rang": 9,
+        "antwort": "Vaduz"
+      },
+      {
+        "rang": 10,
+        "antwort": "Budapest"
+      },
+      {
+        "rang": 11,
+        "antwort": "Ljubljana"
+      },
+      {
+        "rang": 12,
+        "antwort": "Bern"
+      },
+      {
+        "rang": 13,
+        "antwort": "Zagreb"
+      }
+    ]
+  },
+  {
+    "id": "kd-000023",
+    "spiel": "knappDaneben",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "John Emsley, Nature’s Building Blocks (Oxford University Press, 2. Aufl. 2011), Körper eines 70-kg-Menschen",
+    "stand": 2011,
+    "titel": "Die 10 häufigsten Elemente im menschlichen Körper, nach Masse",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Sauerstoff"
+      },
+      {
+        "rang": 2,
+        "antwort": "Kohlenstoff"
+      },
+      {
+        "rang": 3,
+        "antwort": "Wasserstoff"
+      },
+      {
+        "rang": 4,
+        "antwort": "Stickstoff"
+      },
+      {
+        "rang": 5,
+        "antwort": "Calcium"
+      },
+      {
+        "rang": 6,
+        "antwort": "Phosphor"
+      },
+      {
+        "rang": 7,
+        "antwort": "Kalium"
+      },
+      {
+        "rang": 8,
+        "antwort": "Schwefel"
+      },
+      {
+        "rang": 9,
+        "antwort": "Natrium"
+      },
+      {
+        "rang": 10,
+        "antwort": "Chlor"
+      },
+      {
+        "rang": 11,
+        "antwort": "Magnesium"
+      },
+      {
+        "rang": 12,
+        "antwort": "Eisen"
+      },
+      {
+        "rang": 13,
+        "antwort": "Fluor"
+      }
+    ]
+  },
+  {
+    "id": "kd-000024",
+    "spiel": "knappDaneben",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "U.S. Census Bureau, 2020 Census Apportionment Results",
+    "stand": 2020,
+    "titel": "Die 10 bevölkerungsreichsten US-Bundesstaaten (Volkszählung 2020)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Kalifornien"
+      },
+      {
+        "rang": 2,
+        "antwort": "Texas"
+      },
+      {
+        "rang": 3,
+        "antwort": "Florida"
+      },
+      {
+        "rang": 4,
+        "antwort": "New York"
+      },
+      {
+        "rang": 5,
+        "antwort": "Pennsylvania"
+      },
+      {
+        "rang": 6,
+        "antwort": "Illinois"
+      },
+      {
+        "rang": 7,
+        "antwort": "Ohio"
+      },
+      {
+        "rang": 8,
+        "antwort": "Georgia"
+      },
+      {
+        "rang": 9,
+        "antwort": "North Carolina"
+      },
+      {
+        "rang": 10,
+        "antwort": "Michigan"
+      },
+      {
+        "rang": 11,
+        "antwort": "New Jersey"
+      },
+      {
+        "rang": 12,
+        "antwort": "Virginia"
+      },
+      {
+        "rang": 13,
+        "antwort": "Washington"
+      }
+    ]
+  },
+  {
+    "id": "kd-000025",
+    "spiel": "knappDaneben",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "IUPAC, Periodensystem der Elemente (Halbmetalle wie Bor nicht mitgezählt)",
+    "stand": 2024,
+    "titel": "Die ersten 10 Metalle im Periodensystem, nach Ordnungszahl",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Lithium"
+      },
+      {
+        "rang": 2,
+        "antwort": "Beryllium"
+      },
+      {
+        "rang": 3,
+        "antwort": "Natrium"
+      },
+      {
+        "rang": 4,
+        "antwort": "Magnesium"
+      },
+      {
+        "rang": 5,
+        "antwort": "Aluminium"
+      },
+      {
+        "rang": 6,
+        "antwort": "Kalium"
+      },
+      {
+        "rang": 7,
+        "antwort": "Calcium"
+      },
+      {
+        "rang": 8,
+        "antwort": "Scandium"
+      },
+      {
+        "rang": 9,
+        "antwort": "Titan"
+      },
+      {
+        "rang": 10,
+        "antwort": "Vanadium"
+      },
+      {
+        "rang": 11,
+        "antwort": "Chrom"
+      },
+      {
+        "rang": 12,
+        "antwort": "Mangan"
+      },
+      {
+        "rang": 13,
+        "antwort": "Eisen"
+      }
+    ]
+  },
+  {
+    "id": "kd-000026",
+    "spiel": "knappDaneben",
+    "kategorie": "Geografie",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Geografische Koordinaten der Stadtzentren (GeoNames); Breitengrade verglichen",
+    "stand": 2024,
+    "titel": "Die 10 nördlichsten Landeshauptstädte Deutschlands (mit Stadtstaaten)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Kiel"
+      },
+      {
+        "rang": 2,
+        "antwort": "Schwerin"
+      },
+      {
+        "rang": 3,
+        "antwort": "Hamburg"
+      },
+      {
+        "rang": 4,
+        "antwort": "Bremen"
+      },
+      {
+        "rang": 5,
+        "antwort": "Berlin"
+      },
+      {
+        "rang": 6,
+        "antwort": "Potsdam"
+      },
+      {
+        "rang": 7,
+        "antwort": "Hannover"
+      },
+      {
+        "rang": 8,
+        "antwort": "Magdeburg"
+      },
+      {
+        "rang": 9,
+        "antwort": "Düsseldorf"
+      },
+      {
+        "rang": 10,
+        "antwort": "Dresden"
+      },
+      {
+        "rang": 11,
+        "antwort": "Erfurt"
+      },
+      {
+        "rang": 12,
+        "antwort": "Wiesbaden"
+      },
+      {
+        "rang": 13,
+        "antwort": "Mainz"
+      }
+    ]
+  },
+  {
+    "id": "kd-000027",
+    "spiel": "knappDaneben",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Vereinte Nationen, World Population Prospects 2024 (UN-Regionengliederung: Russland zählt zu Europa)",
+    "stand": 2024,
+    "titel": "Die 10 bevölkerungsreichsten Länder Asiens (UN-Gliederung, Schätzung 2024)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Indien"
+      },
+      {
+        "rang": 2,
+        "antwort": "China"
+      },
+      {
+        "rang": 3,
+        "antwort": "Indonesien"
+      },
+      {
+        "rang": 4,
+        "antwort": "Pakistan"
+      },
+      {
+        "rang": 5,
+        "antwort": "Bangladesch"
+      },
+      {
+        "rang": 6,
+        "antwort": "Japan"
+      },
+      {
+        "rang": 7,
+        "antwort": "Philippinen"
+      },
+      {
+        "rang": 8,
+        "antwort": "Vietnam"
+      },
+      {
+        "rang": 9,
+        "antwort": "Iran"
+      },
+      {
+        "rang": 10,
+        "antwort": "Türkei"
+      },
+      {
+        "rang": 11,
+        "antwort": "Thailand"
+      },
+      {
+        "rang": 12,
+        "antwort": "Myanmar"
+      },
+      {
+        "rang": 13,
+        "antwort": "Südkorea"
+      }
+    ]
+  },
+  {
+    "id": "kd-000028",
+    "spiel": "knappDaneben",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Bundesamt für Statistik (BFS), Arealstatistik: Seen der Schweiz",
+    "stand": 2024,
+    "titel": "Die 10 größten Seen der Schweiz nach Fläche (einschließlich Grenzseen)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Genfersee"
+      },
+      {
+        "rang": 2,
+        "antwort": "Bodensee"
+      },
+      {
+        "rang": 3,
+        "antwort": "Neuenburgersee"
+      },
+      {
+        "rang": 4,
+        "antwort": "Lago Maggiore"
+      },
+      {
+        "rang": 5,
+        "antwort": "Vierwaldstättersee"
+      },
+      {
+        "rang": 6,
+        "antwort": "Zürichsee"
+      },
+      {
+        "rang": 7,
+        "antwort": "Luganersee"
+      },
+      {
+        "rang": 8,
+        "antwort": "Thunersee"
+      },
+      {
+        "rang": 9,
+        "antwort": "Bielersee"
+      },
+      {
+        "rang": 10,
+        "antwort": "Zugersee"
+      },
+      {
+        "rang": 11,
+        "antwort": "Brienzersee"
+      },
+      {
+        "rang": 12,
+        "antwort": "Walensee"
+      },
+      {
+        "rang": 13,
+        "antwort": "Murtensee"
+      }
+    ]
+  },
+  {
+    "id": "kd-000029",
+    "spiel": "knappDaneben",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Internationale Astronomische Union (IAU), Sternbildgrenzen; Flächen in Quadratgrad (13 Sternbilder auf der Ekliptik)",
+    "stand": 2024,
+    "titel": "Die 10 größten Tierkreis-Sternbilder am Himmel (mit Schlangenträger)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Jungfrau"
+      },
+      {
+        "rang": 2,
+        "antwort": "Wassermann"
+      },
+      {
+        "rang": 3,
+        "antwort": "Schlangenträger"
+      },
+      {
+        "rang": 4,
+        "antwort": "Löwe"
+      },
+      {
+        "rang": 5,
+        "antwort": "Fische"
+      },
+      {
+        "rang": 6,
+        "antwort": "Schütze"
+      },
+      {
+        "rang": 7,
+        "antwort": "Stier"
+      },
+      {
+        "rang": 8,
+        "antwort": "Waage"
+      },
+      {
+        "rang": 9,
+        "antwort": "Zwillinge"
+      },
+      {
+        "rang": 10,
+        "antwort": "Krebs"
+      },
+      {
+        "rang": 11,
+        "antwort": "Skorpion"
+      },
+      {
+        "rang": 12,
+        "antwort": "Widder"
+      },
+      {
+        "rang": 13,
+        "antwort": "Steinbock"
+      }
+    ]
+  },
+  {
+    "id": "kd-000030",
+    "spiel": "knappDaneben",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Eurostat, Bevölkerung am 1. Januar 2024 (demo_gind)",
+    "stand": 2024,
+    "titel": "Die 10 einwohnerärmsten EU-Staaten (Anfang 2024)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Malta"
+      },
+      {
+        "rang": 2,
+        "antwort": "Luxemburg"
+      },
+      {
+        "rang": 3,
+        "antwort": "Zypern"
+      },
+      {
+        "rang": 4,
+        "antwort": "Estland"
+      },
+      {
+        "rang": 5,
+        "antwort": "Lettland"
+      },
+      {
+        "rang": 6,
+        "antwort": "Slowenien"
+      },
+      {
+        "rang": 7,
+        "antwort": "Litauen"
+      },
+      {
+        "rang": 8,
+        "antwort": "Kroatien"
+      },
+      {
+        "rang": 9,
+        "antwort": "Irland"
+      },
+      {
+        "rang": 10,
+        "antwort": "Slowakei"
+      },
+      {
+        "rang": 11,
+        "antwort": "Finnland"
+      },
+      {
+        "rang": 12,
+        "antwort": "Dänemark"
+      },
+      {
+        "rang": 13,
+        "antwort": "Bulgarien"
+      }
+    ]
+  },
+  {
+    "id": "kd-000031",
+    "spiel": "knappDaneben",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "IBGE, Censo Demográfico 2022, Einwohner der Gemeinden",
+    "stand": 2022,
+    "titel": "Die 10 größten Städte Brasiliens nach Einwohnern (Volkszählung 2022)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "São Paulo"
+      },
+      {
+        "rang": 2,
+        "antwort": "Rio de Janeiro"
+      },
+      {
+        "rang": 3,
+        "antwort": "Brasília"
+      },
+      {
+        "rang": 4,
+        "antwort": "Fortaleza"
+      },
+      {
+        "rang": 5,
+        "antwort": "Salvador"
+      },
+      {
+        "rang": 6,
+        "antwort": "Belo Horizonte"
+      },
+      {
+        "rang": 7,
+        "antwort": "Manaus"
+      },
+      {
+        "rang": 8,
+        "antwort": "Curitiba"
+      },
+      {
+        "rang": 9,
+        "antwort": "Recife"
+      },
+      {
+        "rang": 10,
+        "antwort": "Goiânia"
+      },
+      {
+        "rang": 11,
+        "antwort": "Porto Alegre"
+      },
+      {
+        "rang": 12,
+        "antwort": "Belém"
+      },
+      {
+        "rang": 13,
+        "antwort": "Guarulhos"
+      }
+    ]
+  },
+  {
+    "id": "kd-000032",
+    "spiel": "knappDaneben",
+    "kategorie": "Geografie",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Autobahn GmbH des Bundes; Liste der Bundesautobahnen (Streckenlängen, Stand 2025)",
+    "stand": 2025,
+    "titel": "Die 10 längsten Autobahnen Deutschlands (Stand 2025)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "A7"
+      },
+      {
+        "rang": 2,
+        "antwort": "A3"
+      },
+      {
+        "rang": 3,
+        "antwort": "A1"
+      },
+      {
+        "rang": 4,
+        "antwort": "A4"
+      },
+      {
+        "rang": 5,
+        "antwort": "A9"
+      },
+      {
+        "rang": 6,
+        "antwort": "A8"
+      },
+      {
+        "rang": 7,
+        "antwort": "A6"
+      },
+      {
+        "rang": 8,
+        "antwort": "A2"
+      },
+      {
+        "rang": 9,
+        "antwort": "A5"
+      },
+      {
+        "rang": 10,
+        "antwort": "A20"
+      },
+      {
+        "rang": 11,
+        "antwort": "A14"
+      },
+      {
+        "rang": 12,
+        "antwort": "A61"
+      },
+      {
+        "rang": 13,
+        "antwort": "A44"
+      }
+    ]
+  },
+  {
+    "id": "kd-000033",
+    "spiel": "knappDaneben",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "INE (Instituto Nacional de Estadística), Bevölkerung der Autonomen Gemeinschaften am 1.1.2024",
+    "stand": 2024,
+    "titel": "Die 10 bevölkerungsreichsten Regionen Spaniens (Anfang 2024)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Andalusien"
+      },
+      {
+        "rang": 2,
+        "antwort": "Katalonien"
+      },
+      {
+        "rang": 3,
+        "antwort": "Madrid"
+      },
+      {
+        "rang": 4,
+        "antwort": "Valencia"
+      },
+      {
+        "rang": 5,
+        "antwort": "Galicien"
+      },
+      {
+        "rang": 6,
+        "antwort": "Kastilien und León"
+      },
+      {
+        "rang": 7,
+        "antwort": "Kanaren"
+      },
+      {
+        "rang": 8,
+        "antwort": "Baskenland"
+      },
+      {
+        "rang": 9,
+        "antwort": "Kastilien-La Mancha"
+      },
+      {
+        "rang": 10,
+        "antwort": "Murcia"
+      },
+      {
+        "rang": 11,
+        "antwort": "Aragonien"
+      },
+      {
+        "rang": 12,
+        "antwort": "Balearen"
+      },
+      {
+        "rang": 13,
+        "antwort": "Extremadura"
+      }
+    ]
+  },
+  {
+    "id": "kd-000034",
+    "spiel": "knappDaneben",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Geografische Koordinaten der Stadtzentren (GeoNames); Längengrade verglichen",
+    "stand": 2024,
+    "titel": "Die 10 westlichsten Hauptstädte Europas (nur souveräne Staaten)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Reykjavík"
+      },
+      {
+        "rang": 2,
+        "antwort": "Lissabon"
+      },
+      {
+        "rang": 3,
+        "antwort": "Dublin"
+      },
+      {
+        "rang": 4,
+        "antwort": "Madrid"
+      },
+      {
+        "rang": 5,
+        "antwort": "London"
+      },
+      {
+        "rang": 6,
+        "antwort": "Andorra la Vella"
+      },
+      {
+        "rang": 7,
+        "antwort": "Paris"
+      },
+      {
+        "rang": 8,
+        "antwort": "Brüssel"
+      },
+      {
+        "rang": 9,
+        "antwort": "Amsterdam"
+      },
+      {
+        "rang": 10,
+        "antwort": "Luxemburg"
+      },
+      {
+        "rang": 11,
+        "antwort": "Monaco"
+      },
+      {
+        "rang": 12,
+        "antwort": "Bern"
+      },
+      {
+        "rang": 13,
+        "antwort": "Vaduz"
+      }
+    ]
+  },
+  {
+    "id": "kd-000035",
+    "spiel": "knappDaneben",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "ITU, Liste der internationalen Ländervorwahlen (ITU-T E.164, Zonen 3 und 4)",
+    "stand": 2024,
+    "titel": "Die 10 europäischen Länder mit den kleinsten zweistelligen Telefonvorwahlen",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Griechenland"
+      },
+      {
+        "rang": 2,
+        "antwort": "Niederlande"
+      },
+      {
+        "rang": 3,
+        "antwort": "Belgien"
+      },
+      {
+        "rang": 4,
+        "antwort": "Frankreich"
+      },
+      {
+        "rang": 5,
+        "antwort": "Spanien"
+      },
+      {
+        "rang": 6,
+        "antwort": "Ungarn"
+      },
+      {
+        "rang": 7,
+        "antwort": "Italien"
+      },
+      {
+        "rang": 8,
+        "antwort": "Rumänien"
+      },
+      {
+        "rang": 9,
+        "antwort": "Schweiz"
+      },
+      {
+        "rang": 10,
+        "antwort": "Österreich"
+      },
+      {
+        "rang": 11,
+        "antwort": "Großbritannien"
+      },
+      {
+        "rang": 12,
+        "antwort": "Dänemark"
+      },
+      {
+        "rang": 13,
+        "antwort": "Schweden"
+      }
+    ]
+  },
+  {
+    "id": "kd-000036",
+    "spiel": "knappDaneben",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Eurostat, Gesamtfläche der Mitgliedstaaten (reg_area3), 2024",
+    "stand": 2024,
+    "titel": "Die 10 flächenkleinsten EU-Staaten",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Malta"
+      },
+      {
+        "rang": 2,
+        "antwort": "Luxemburg"
+      },
+      {
+        "rang": 3,
+        "antwort": "Zypern"
+      },
+      {
+        "rang": 4,
+        "antwort": "Slowenien"
+      },
+      {
+        "rang": 5,
+        "antwort": "Belgien"
+      },
+      {
+        "rang": 6,
+        "antwort": "Niederlande"
+      },
+      {
+        "rang": 7,
+        "antwort": "Dänemark"
+      },
+      {
+        "rang": 8,
+        "antwort": "Estland"
+      },
+      {
+        "rang": 9,
+        "antwort": "Slowakei"
+      },
+      {
+        "rang": 10,
+        "antwort": "Kroatien"
+      },
+      {
+        "rang": 11,
+        "antwort": "Lettland"
+      },
+      {
+        "rang": 12,
+        "antwort": "Litauen"
+      },
+      {
+        "rang": 13,
+        "antwort": "Irland"
+      }
+    ]
+  },
+  {
+    "id": "kd-000037",
+    "spiel": "knappDaneben",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "GUS (Główny Urząd Statystyczny), Bevölkerung der Gemeinden am 31.12.2023",
+    "stand": 2023,
+    "titel": "Die 10 größten Städte Polens nach Einwohnern (Ende 2023)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Warschau"
+      },
+      {
+        "rang": 2,
+        "antwort": "Krakau"
+      },
+      {
+        "rang": 3,
+        "antwort": "Breslau"
+      },
+      {
+        "rang": 4,
+        "antwort": "Lodz"
+      },
+      {
+        "rang": 5,
+        "antwort": "Posen"
+      },
+      {
+        "rang": 6,
+        "antwort": "Danzig"
+      },
+      {
+        "rang": 7,
+        "antwort": "Stettin"
+      },
+      {
+        "rang": 8,
+        "antwort": "Lublin"
+      },
+      {
+        "rang": 9,
+        "antwort": "Bromberg"
+      },
+      {
+        "rang": 10,
+        "antwort": "Białystok"
+      },
+      {
+        "rang": 11,
+        "antwort": "Kattowitz"
+      },
+      {
+        "rang": 12,
+        "antwort": "Gdingen"
+      },
+      {
+        "rang": 13,
+        "antwort": "Tschenstochau"
+      }
+    ]
+  },
+  {
+    "id": "kd-000038",
+    "spiel": "knappDaneben",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "ISTAT, Bevölkerung der Regionen am 1.1.2024",
+    "stand": 2024,
+    "titel": "Die 10 bevölkerungsreichsten Regionen Italiens (Anfang 2024)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Lombardei"
+      },
+      {
+        "rang": 2,
+        "antwort": "Latium"
+      },
+      {
+        "rang": 3,
+        "antwort": "Kampanien"
+      },
+      {
+        "rang": 4,
+        "antwort": "Venetien"
+      },
+      {
+        "rang": 5,
+        "antwort": "Sizilien"
+      },
+      {
+        "rang": 6,
+        "antwort": "Emilia-Romagna"
+      },
+      {
+        "rang": 7,
+        "antwort": "Piemont"
+      },
+      {
+        "rang": 8,
+        "antwort": "Apulien"
+      },
+      {
+        "rang": 9,
+        "antwort": "Toskana"
+      },
+      {
+        "rang": 10,
+        "antwort": "Kalabrien"
+      },
+      {
+        "rang": 11,
+        "antwort": "Sardinien"
+      },
+      {
+        "rang": 12,
+        "antwort": "Ligurien"
+      },
+      {
+        "rang": 13,
+        "antwort": "Marken"
+      }
+    ]
+  },
+  {
+    "id": "kd-000039",
+    "spiel": "knappDaneben",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Geografische Koordinaten der Stadtzentren (GeoNames); Breitengrade verglichen",
+    "stand": 2024,
+    "titel": "Die 10 südlichsten Hauptstädte der EU",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Nikosia"
+      },
+      {
+        "rang": 2,
+        "antwort": "Valletta"
+      },
+      {
+        "rang": 3,
+        "antwort": "Athen"
+      },
+      {
+        "rang": 4,
+        "antwort": "Lissabon"
+      },
+      {
+        "rang": 5,
+        "antwort": "Madrid"
+      },
+      {
+        "rang": 6,
+        "antwort": "Rom"
+      },
+      {
+        "rang": 7,
+        "antwort": "Sofia"
+      },
+      {
+        "rang": 8,
+        "antwort": "Bukarest"
+      },
+      {
+        "rang": 9,
+        "antwort": "Zagreb"
+      },
+      {
+        "rang": 10,
+        "antwort": "Ljubljana"
+      },
+      {
+        "rang": 11,
+        "antwort": "Budapest"
+      },
+      {
+        "rang": 12,
+        "antwort": "Bratislava"
+      },
+      {
+        "rang": 13,
+        "antwort": "Wien"
+      }
+    ]
+  },
+  {
+    "id": "kd-000040",
+    "spiel": "knappDaneben",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "CIA World Factbook, Gesamtfläche (Ausgabe 2024); UN-Regionengliederung (M49)",
+    "stand": 2024,
+    "titel": "Die 10 flächengrößten Länder Asiens (UN-Gliederung, ohne Russland)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "China"
+      },
+      {
+        "rang": 2,
+        "antwort": "Indien"
+      },
+      {
+        "rang": 3,
+        "antwort": "Kasachstan"
+      },
+      {
+        "rang": 4,
+        "antwort": "Saudi-Arabien"
+      },
+      {
+        "rang": 5,
+        "antwort": "Indonesien"
+      },
+      {
+        "rang": 6,
+        "antwort": "Iran"
+      },
+      {
+        "rang": 7,
+        "antwort": "Mongolei"
+      },
+      {
+        "rang": 8,
+        "antwort": "Pakistan"
+      },
+      {
+        "rang": 9,
+        "antwort": "Türkei"
+      },
+      {
+        "rang": 10,
+        "antwort": "Myanmar"
+      },
+      {
+        "rang": 11,
+        "antwort": "Afghanistan"
+      },
+      {
+        "rang": 12,
+        "antwort": "Jemen"
+      },
+      {
+        "rang": 13,
+        "antwort": "Thailand"
+      }
+    ]
+  },
+  {
+    "id": "kd-000041",
+    "spiel": "knappDaneben",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "CIA World Factbook, Elevation extremes (Ausgabe 2024); Dänemark ohne Grönland und Färöer",
+    "stand": 2024,
+    "titel": "Die 10 Staaten, deren höchster Punkt am niedrigsten liegt",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Tuvalu"
+      },
+      {
+        "rang": 2,
+        "antwort": "Malediven"
+      },
+      {
+        "rang": 3,
+        "antwort": "Marshallinseln"
+      },
+      {
+        "rang": 4,
+        "antwort": "Gambia"
+      },
+      {
+        "rang": 5,
+        "antwort": "Bahamas"
+      },
+      {
+        "rang": 6,
+        "antwort": "Nauru"
+      },
+      {
+        "rang": 7,
+        "antwort": "Vatikanstadt"
+      },
+      {
+        "rang": 8,
+        "antwort": "Kiribati"
+      },
+      {
+        "rang": 9,
+        "antwort": "Katar"
+      },
+      {
+        "rang": 10,
+        "antwort": "Bahrain"
+      },
+      {
+        "rang": 11,
+        "antwort": "Monaco"
+      },
+      {
+        "rang": 12,
+        "antwort": "Singapur"
+      },
+      {
+        "rang": 13,
+        "antwort": "Dänemark"
+      }
+    ]
+  },
+  {
+    "id": "kd-000042",
+    "spiel": "knappDaneben",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "CIA World Factbook, Gesamtfläche (Ausgabe 2024)",
+    "stand": 2024,
+    "titel": "Die 10 flächengrößten Staaten Nord- und Mittelamerikas (mit Karibik)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Kanada"
+      },
+      {
+        "rang": 2,
+        "antwort": "USA"
+      },
+      {
+        "rang": 3,
+        "antwort": "Mexiko"
+      },
+      {
+        "rang": 4,
+        "antwort": "Nicaragua"
+      },
+      {
+        "rang": 5,
+        "antwort": "Honduras"
+      },
+      {
+        "rang": 6,
+        "antwort": "Kuba"
+      },
+      {
+        "rang": 7,
+        "antwort": "Guatemala"
+      },
+      {
+        "rang": 8,
+        "antwort": "Panama"
+      },
+      {
+        "rang": 9,
+        "antwort": "Costa Rica"
+      },
+      {
+        "rang": 10,
+        "antwort": "Dominikanische Rep."
+      },
+      {
+        "rang": 11,
+        "antwort": "Haiti"
+      },
+      {
+        "rang": 12,
+        "antwort": "Belize"
+      },
+      {
+        "rang": 13,
+        "antwort": "El Salvador"
+      }
+    ]
+  },
+  {
+    "id": "kd-000043",
+    "spiel": "knappDaneben",
+    "kategorie": "Geografie",
+    "schwierigkeit": 1,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "IT.NRW, Bevölkerung der Gemeinden am 31.12.2023 (Zensus-Basis); Gebiet des Regionalverbands Ruhr",
+    "stand": 2023,
+    "titel": "Die 10 größten Städte des Ruhrgebiets nach Einwohnern (Ende 2023)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Dortmund"
+      },
+      {
+        "rang": 2,
+        "antwort": "Essen"
+      },
+      {
+        "rang": 3,
+        "antwort": "Duisburg"
+      },
+      {
+        "rang": 4,
+        "antwort": "Bochum"
+      },
+      {
+        "rang": 5,
+        "antwort": "Gelsenkirchen"
+      },
+      {
+        "rang": 6,
+        "antwort": "Oberhausen"
+      },
+      {
+        "rang": 7,
+        "antwort": "Hagen"
+      },
+      {
+        "rang": 8,
+        "antwort": "Hamm"
+      },
+      {
+        "rang": 9,
+        "antwort": "Mülheim an der Ruhr"
+      },
+      {
+        "rang": 10,
+        "antwort": "Herne"
+      },
+      {
+        "rang": 11,
+        "antwort": "Bottrop"
+      },
+      {
+        "rang": 12,
+        "antwort": "Recklinghausen"
+      },
+      {
+        "rang": 13,
+        "antwort": "Moers"
+      }
+    ]
+  },
+  {
+    "id": "kd-000044",
+    "spiel": "knappDaneben",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "U.S. Census Bureau, State Area Measurements (2010), Gesamtfläche inkl. Wasser",
+    "stand": 2010,
+    "titel": "Die 10 flächenkleinsten US-Bundesstaaten (Gesamtfläche)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Rhode Island"
+      },
+      {
+        "rang": 2,
+        "antwort": "Delaware"
+      },
+      {
+        "rang": 3,
+        "antwort": "Connecticut"
+      },
+      {
+        "rang": 4,
+        "antwort": "New Jersey"
+      },
+      {
+        "rang": 5,
+        "antwort": "New Hampshire"
+      },
+      {
+        "rang": 6,
+        "antwort": "Vermont"
+      },
+      {
+        "rang": 7,
+        "antwort": "Massachusetts"
+      },
+      {
+        "rang": 8,
+        "antwort": "Hawaii"
+      },
+      {
+        "rang": 9,
+        "antwort": "Maryland"
+      },
+      {
+        "rang": 10,
+        "antwort": "West Virginia"
+      },
+      {
+        "rang": 11,
+        "antwort": "South Carolina"
+      },
+      {
+        "rang": 12,
+        "antwort": "Maine"
+      },
+      {
+        "rang": 13,
+        "antwort": "Indiana"
+      }
+    ]
+  }
+]

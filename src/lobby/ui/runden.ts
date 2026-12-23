@@ -24,6 +24,7 @@ import { RuhigeHandRunde } from '@/games/ruhigeHand/ui/RuhigeHandRunde';
 import { SummenRunde } from '@/games/summen/ui/SummenRunde';
 import { GeraeuschemacherRunde } from '@/games/geraeuschemacher/ui/GeraeuschemacherRunde';
 import { TopZehnRunde } from '@/games/topZehn/ui/TopZehnRunde';
+import { KnappDanebenRunde } from '@/games/knappDaneben/ui/KnappDanebenRunde';
 import { UmrisseFlaggenRunde } from '@/games/umrisseFlaggen/ui/UmrisseFlaggenRunde';
 import { WundertueteRunde } from '@/games/wundertuete/ui/WundertueteRunde';
 import { ZeitstrahlRunde } from '@/games/zeitstrahl/ui/ZeitstrahlRunde';
@@ -42,6 +43,7 @@ import { ReaktionWartet } from './spiele/ReaktionWartet';
 import { SummenWartet } from './spiele/SummenWartet';
 import { GeraeuschemacherWartet } from './spiele/GeraeuschemacherWartet';
 import { TopZehnWartet } from './spiele/TopZehnWartet';
+import { KnappDanebenWartet } from './spiele/KnappDanebenWartet';
 import { UmrisseWartet } from './spiele/UmrisseWartet';
 
 const eintrag = (Runde: unknown, mehr: Omit<LobbyEintrag, 'Runde'> = {}): LobbyEintrag => ({
@@ -109,6 +111,11 @@ export const LOBBY_RUNDEN: Partial<Record<SpielId, LobbyEintrag>> = {
     Wartet: TopZehnWartet,
     amZug: alleinIn('nennen'),
     taetigkeit: jeSchritt({ pruefen: 'stimmtAb' }),
+  }),
+  knappDaneben: eintrag(KnappDanebenRunde, {
+    Wartet: KnappDanebenWartet,
+    amZug: alleinIn('tippen'),
+    taetigkeit: immer('entscheidet'),
   }),
   exot: eintrag(ExotRunde, {
     Wartet: ExotWartet,

@@ -229,7 +229,7 @@ describe('Ein Handy: Spieler wählen', () => {
     expect(hinweis).toHaveTextContent(
       /^Mit 3 Spielern fallen .*Wer von uns …\?.* weg \(erst ab 4 Spielern\)\./,
     );
-    expect(hinweis).toHaveTextContent(/Es bleiben 22 Spiele, darum kommen manche mehrmals dran\.$/);
+    expect(hinweis).toHaveTextContent(/Es bleiben 23 Spiele, darum kommen manche mehrmals dran\.$/);
   });
 
   it('sagt bei eigener Rundenzahl, wenn nur ein Spiel übrig bleibt', async () => {

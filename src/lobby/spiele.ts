@@ -25,6 +25,7 @@ export const LOBBY_SPIELE: readonly SpielId[] = [
   'ruhigeHand',
   'umrisseFlaggen',
   'topZehn',
+  'knappDaneben',
   'exot',
   'erfundeneWahrheit',
   'einerMeinung',
