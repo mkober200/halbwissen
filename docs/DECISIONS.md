@@ -3196,7 +3196,7 @@ Format pro Eintrag:
 ## 2026-12-23 · Erklärvideos ohne Untertitel, Balken bleibt beim Verlassen stehen
 
 - **Betrifft:** DECISIONS „Erklärvideos zu den Spielen“, `src/erklaerung/ErklaerVideo.tsx`
-- **Entscheidung:** Die Erklärvideos zeigen keinen Text mehr unter dem Bild, nur Bild und Stimme; das Bild wird dadurch größer. Für Bildschirmleser steht der Satz weiter am Bild. Verlässt man die App während eines Videos, hält es an genau der Stelle an (Knopf „Weiter“), Ton, Bild und Balken passen zusammen. Bleibt der Ton mittendrin stehen (z. B. Anruf), gilt das als Pause, nicht als Ende.
+- **Entscheidung:** Die Erklärvideos zeigen keinen Text mehr unter dem Bild, nur Bild und Stimme; das Bild wird dadurch größer. Für Bildschirmleser steht der Satz weiter am Bild. Verlässt man die App während eines Videos, hält es an genau der Stelle an (Knopf „Weiter“), Ton, Bild und Balken passen zusammen. Bleibt der Ton mittendrin stehen (z. B. Anruf), gilt das als Pause, nicht als Ende. Nachtrag: Auch wer das Video schließt und später wieder öffnet, findet es an derselben Stelle auf „Weiter“ (solange die App läuft); wer es bis zum Ende gesehen hat, beginnt wieder von vorn.
 - **Begründung:** Lars am 23.12.2026: „Ich würde außerdem die Texte bei den Videos entfernen das ist zu viel zum lesen.“ und: Der rote Balken war nach dem Verlassen und Zurückkommen durchgelaufen, obwohl das Video noch am Anfang stand.
 
 ## 2026-12-23 · „!“ öffnet nur beim Tipp auf das Zeichen

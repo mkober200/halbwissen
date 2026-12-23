@@ -28,6 +28,13 @@ const TAKT_MS = 150;
 
 type Zustand = 'laeuft' | 'pause' | 'fertig';
 
+/**
+ * Wo jedes Video zuletzt stand (Sekunden, je Tondatei), solange die App läuft. Schließt man ein
+ * Video mittendrin und öffnet es wieder, steht es an derselben Stelle auf „Weiter“ (Wunsch des
+ * Nutzers 23.12.). Wer es bis zum Ende gesehen hat, beginnt wieder von vorn.
+ */
+const letzteStelle = new Map<number, number>();
+
 type Props = {
   video: Erklaervideo;
   titel: string;
@@ -55,8 +62,14 @@ function Abspieler({ video, titel, onSchliessen }: Omit<Props, 'sichtbar'>) {
   const rand = useSafeAreaInsets();
   const reduziert = useBewegungReduziert();
   const spieler = useRef<AudioPlayer | null>(null);
-  const [zeit, setZeit] = useState(0);
-  const [zustand, setZustand] = useState<Zustand>('laeuft');
+  const [start] = useState(() => letzteStelle.get(video.ton) ?? 0);
+  const [zeit, setZeit] = useState(start);
+  const [zustand, setZustand] = useState<Zustand>(start > 0 ? 'pause' : 'laeuft');
+  const zeitRef = useRef(start);
+  const zustandRef = useRef(zustand);
+  useEffect(() => {
+    zustandRef.current = zustand;
+  }, [zustand]);
 
   // Ton anlegen und sofort spielen; beim Schließen anhalten und freigeben.
   useEffect(() => {
@@ -65,12 +78,15 @@ function Abspieler({ video, titel, onSchliessen }: Omit<Props, 'sichtbar'>) {
     let p: AudioPlayer | null = null;
     try {
       p = createAudioPlayer(video.ton);
-      p.play();
+      if (start > 0) void Promise.resolve(p.seekTo(start)).catch(() => undefined);
+      else p.play();
     } catch {
       // Ohne Ton laufen die Bilder trotzdem (Takt unten zählt dann selbst weiter).
     }
     spieler.current = p;
     return () => {
+      if (zustandRef.current === 'fertig') letzteStelle.delete(video.ton);
+      else letzteStelle.set(video.ton, zeitRef.current);
       try {
         p?.pause();
         p?.remove();
@@ -80,12 +96,13 @@ function Abspieler({ video, titel, onSchliessen }: Omit<Props, 'sichtbar'>) {
       spieler.current = null;
       setzeMusikStumm(false);
     };
+    // Nur beim Öffnen; `start` ändert sich danach nicht mehr.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [video.ton]);
 
   const dauer = video.dauer;
 
   // Takt: Zeit vom Spieler lesen. Ohne Spieler (Test, kein Ton) läuft eine eigene Uhr.
-  const zeitRef = useRef(0);
   useEffect(() => {
     if (zustand !== 'laeuft') return;
     const id = setInterval(() => {
@@ -132,7 +149,7 @@ function Abspieler({ video, titel, onSchliessen }: Omit<Props, 'sichtbar'>) {
       }
       setZustand((z) => (z === 'laeuft' ? 'pause' : z));
     });
-    return () => abo.remove();
+    return () => abo?.remove();
   }, []);
 
   const umschalten = useCallback(() => {
