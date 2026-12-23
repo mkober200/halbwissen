@@ -288,7 +288,7 @@ export const wahlSymbol: Record<'teilen' | 'nehmen', Icon> = {
 /** Jeder Joker hat ein Symbol (SPEC 8): Sanduhr, greifende Hand, Münzen, Verbotsschild. */
 export const jokerSymbol: Record<JokerTyp, Icon> = {
   zeitHalbieren: HourglassHighIcon,
-  antwortKlauen: HandGrabbingIcon,
+  ergebnisKlauen: HandGrabbingIcon,
   doppelterEinsatz: CoinsIcon,
   veto: ProhibitIcon,
 };

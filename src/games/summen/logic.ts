@@ -153,6 +153,8 @@ export const summen: Minispiel<SummenZustand, SummenAktion, Song> = {
   id: 'summen',
   saeule: 'skill',
   minSpieler: 3,
+  // Joker „Ergebnis klauen“ (DECISIONS.md „Joker: Ergebnis klauen statt Antwort klauen“).
+  ergebnisKlauen: true,
   langsam: false,
   einstieg: false,
   geheimeSchluessel: ['songs', 'gewaehlt', 'gezeigt'],

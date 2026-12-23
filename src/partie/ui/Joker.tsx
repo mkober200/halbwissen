@@ -268,7 +268,11 @@ function JokerWahl({
             ? t('joker.keinErsatz')
             : sperre === 'schon-veto'
               ? t('joker.schonVeto')
-              : null;
+              : sperre === 'zu-wenige'
+                ? t('joker.zuWenige')
+                : sperre === 'wird-beklaut'
+                  ? t('joker.wirdBeklaut')
+                  : null;
     return grund ? `${name} · ${grund}` : name;
   };
 

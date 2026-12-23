@@ -16,6 +16,7 @@ import {
   type JokerEinsatz,
   type JokerZustand,
   klauPaare,
+  mitGeklautemErgebnis,
   neueKarte,
   neuerJokerZustand,
   nochZiehen,
@@ -542,9 +543,12 @@ function nachRundenschritt(
   // Doppelter Einsatz: jeder Gewinn zählt doppelt, Verluste einfach (SPEC 8, DECISIONS.md
   // „Doppelter Einsatz: jeder Gewinn doppelt“). Was ein Gewinn ist, sagen die Posten der Auflösung.
   const doppelt = doppelterEinsatz(z.joker);
+  // Ergebnis klauen: Der Dieb bekommt die Spielchips seines Gegners, ohne dessen Wetten.
+  const paare = runde.id === 'finale' ? {} : klauPaare(z.joker);
+  const brauchtPosten = doppelt.size > 0 || Object.keys(paare).length > 0;
   const posten =
-    roh && doppelt.size > 0 ? (rundenlogik(runde.id).posten?.(runde.zustand) ?? null) : null;
-  const chips = verdopple(roh, doppelt, posten);
+    roh && brauchtPosten ? (rundenlogik(runde.id).posten?.(runde.zustand) ?? null) : null;
+  const chips = verdopple(mitGeklautemErgebnis(roh, paare, posten), doppelt, posten);
   let statistik = z.statistik;
   if (roh && chips && doppelt.size > 0) {
     const extra: Record<SpielerId, Record<string, number>> = {};
@@ -646,15 +650,14 @@ function starteRunde(z: PartieZustand): PartieZustand {
           MINISPIELE[plan.id].inhaltsbedarf(spieler.length, z.modus) * (plan.bloecke ?? 1),
         );
   const serie = plan.id !== 'finale' && MINISPIELE[plan.id].amStueck ? (plan.bloecke ?? 1) : 1;
-  // Antwort klauen nur, wo das Spiel es erlaubt (SPEC 8).
-  const klauen =
-    plan.id !== 'finale' && MINISPIELE[plan.id].antwortKlauen ? klauPaare(z.joker) : {};
+  // Ergebnis klauen: Wer klaut, spielt nicht mit und schaut nur zu (DECISIONS.md „Joker:
+  // Ergebnis klauen statt Antwort klauen“). Am Ende bekommt er die Spielchips seines Gegners.
+  const diebe = new Set(Object.keys(plan.id === 'finale' ? {} : klauPaare(z.joker)));
   const zustand = logik.start(
     {
-      spieler,
+      spieler: diebe.size > 0 ? spieler.filter((s) => !diebe.has(s.id)) : spieler,
       modus: z.modus,
       schwierigkeit: z.schwierigkeit ?? 2,
-      ...(Object.keys(klauen).length > 0 ? { klauen } : {}),
       ...(serie > 1 ? { serie } : {}),
     },
     inhalte,
@@ -714,8 +717,13 @@ export function jokerSperre(z: PartieZustand, spieler: SpielerId): string | null
     return 'noch-nicht-alle';
   const plan = aktuellerPlan(z)!;
   switch (karte.typ) {
-    case 'antwortKlauen':
-      return plan.id !== 'finale' && MINISPIELE[plan.id].antwortKlauen ? null : 'joker-nicht-hier';
+    case 'ergebnisKlauen': {
+      if (plan.id === 'finale' || !MINISPIELE[plan.id].ergebnisKlauen) return 'joker-nicht-hier';
+      // Wer schon beklaut wird, spielt mit; wer zuschaut, darf nicht unter die Mindestzahl fallen.
+      if (Object.values(klauPaare(z.joker)).includes(spieler)) return 'wird-beklaut';
+      if (spielendeOhneDiebe(z) - 1 < MINISPIELE[plan.id].minSpieler) return 'zu-wenige';
+      return jokerZiele(z, spieler).length > 0 ? null : 'kein-ziel';
+    }
     case 'veto':
       if (z.joker.runde.some((e) => e.typ === 'veto')) return 'schon-veto';
       return vetoKandidaten(z).length > 0 ? null : 'kein-ersatz';
@@ -735,9 +743,19 @@ export function jokerZiele(z: PartieZustand, spieler: SpielerId): SpielerId[] {
   const halbiert = new Set(
     z.joker.runde.filter((e) => e.typ === 'zeitHalbieren').map((e) => e.ziel),
   );
+  // Wer selbst klaut, spielt nicht mit: Ihn kann man weder beklauen noch bremsen.
+  const diebe = new Set(Object.keys(klauPaare(z.joker)));
   return z.spieler
     .map((s) => s.id)
-    .filter((id) => id !== spieler && !(karte.typ === 'zeitHalbieren' && halbiert.has(id)));
+    .filter(
+      (id) =>
+        id !== spieler && !diebe.has(id) && !(karte.typ === 'zeitHalbieren' && halbiert.has(id)),
+    );
+}
+
+/** So viele spielen die anstehende Runde mit, wenn alle Diebe zuschauen. */
+function spielendeOhneDiebe(z: PartieZustand): number {
+  return z.spieler.length - Object.keys(klauPaare(z.joker)).length;
 }
 
 /**
@@ -812,8 +830,11 @@ function setzeJoker(
   const plan = z.plan.map((p, i) => (i === z.rundeIndex ? neu : p));
   const reserve = [...z.reserve.filter((_, i) => i !== stelle), alt];
   // Joker, die im neuen Spiel nicht erlaubt sind, gehen an ihre Besitzer zurück (DECISIONS.md).
+  const diebe = z.joker.runde.filter((e) => e.typ === 'ergebnisKlauen').length;
   const passt = (e: JokerEinsatz) =>
-    (e.typ !== 'antwortKlauen' || !!MINISPIELE[neuId].antwortKlauen) &&
+    (e.typ !== 'ergebnisKlauen' ||
+      (!!MINISPIELE[neuId].ergebnisKlauen &&
+        z.spieler.length - diebe >= MINISPIELE[neuId].minSpieler)) &&
     (e.typ !== 'zeitHalbieren' || MINISPIELE[neuId].zeitHalbieren === true);
   for (const e of z.joker.runde) {
     if (!passt(e)) karten[e.spieler] = { typ: e.typ, benutzt: false };

@@ -1046,7 +1046,14 @@ describe('Fünf Hinweise auf dem eigenen Handy (DECISIONS.md „Fünf Hinweise i
         ansicht={hinweisAnsicht(z)}
         anzeige={undefined}
         privat={{
-          joker: { karte: null, ziehen: false, hand: null, sperre: null, ziele: [] },
+          joker: {
+            karte: null,
+            ziehen: false,
+            hand: null,
+            sperre: null,
+            ziele: [],
+            klautVon: null,
+          },
           zug: null,
           runde: {},
           lokal: fuenfHinweise.lokal!(z, 'b'),

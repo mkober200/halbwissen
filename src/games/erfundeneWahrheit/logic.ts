@@ -231,6 +231,8 @@ export const erfundeneWahrheit: Minispiel<
   id: 'erfundeneWahrheit',
   saeule: 'bluff',
   minSpieler: 3,
+  // Joker „Ergebnis klauen“ (DECISIONS.md „Joker: Ergebnis klauen statt Antwort klauen“).
+  ergebnisKlauen: true,
   langsam: true,
   amStueck: true,
   einstieg: false,

@@ -39,6 +39,11 @@ export type LobbyEintrag = {
    */
   fliessend?: boolean;
   /**
+   * Das Spielfeld füllt den Bildschirm wie am einen Handy (z. B. der Spieltisch beim Chipturm,
+   * Wunsch des Nutzers 23.12.2026: „soll so aussehen wie in der Handy-Version“).
+   */
+  vollflaeche?: boolean;
+  /**
    * Ist gerade einer allein dran (z. B. der Sprecher bei „Glaubst du mir?“)? Dann sehen die
    * anderen „Lars ist am Zug“ statt „Noch 1 überlegt“.
    */
@@ -101,7 +106,11 @@ export function LobbySpiel(props: Props) {
     return (
       <LobbyZugKontext.Provider value={zugKontext}>
         <View
-          style={[styles.zug, wartetAufHost && styles.gesendet]}
+          style={[
+            styles.zug,
+            eintrag.vollflaeche && styles.vollflaeche,
+            wartetAufHost && styles.gesendet,
+          ]}
           pointerEvents={wartetAufHost ? 'none' : 'auto'}
           testID="mein-zug"
         >
@@ -141,5 +150,6 @@ export function LobbySpiel(props: Props) {
 
 const styles = StyleSheet.create({
   zug: { gap: abstand.m },
+  vollflaeche: { flexGrow: 1, alignSelf: 'stretch' },
   gesendet: { opacity: 0.55 },
 });

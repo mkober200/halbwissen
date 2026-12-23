@@ -239,12 +239,13 @@ export const schaetzWette: Minispiel<SchaetzWetteZustand, SchaetzWetteAktion, Sc
   id: 'schaetzWette',
   saeule: 'wissen',
   minSpieler: 3,
+  // Joker „Ergebnis klauen“ (DECISIONS.md „Joker: Ergebnis klauen statt Antwort klauen“).
+  ergebnisKlauen: true,
   langsam: true,
   amStueck: true,
   // Man muss unter Zeitdruck eine Antwort treffen: Zeit halbieren ist erlaubt.
   zeitHalbieren: true,
   einstieg: true,
-  antwortKlauen: true,
   geheimeSchluessel: ['schaetzungen', 'wetten'],
 
   posten(z) {

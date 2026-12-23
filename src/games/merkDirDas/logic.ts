@@ -210,6 +210,8 @@ export const merkDirDas: Minispiel<MerkDirDasZustand, MerkDirDasAktion> = {
   id: 'merkDirDas',
   saeule: 'skill',
   minSpieler: 3,
+  // Joker „Ergebnis klauen“ (DECISIONS.md „Joker: Ergebnis klauen statt Antwort klauen“).
+  ergebnisKlauen: true,
   langsam: false,
   einstieg: false,
   geheimeSchluessel: ['loesung', 'wetten'],

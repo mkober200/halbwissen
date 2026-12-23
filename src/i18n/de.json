@@ -793,13 +793,13 @@
     },
     "joker": {
       "titel": "Joker",
-      "p1": "Jeder zieht zu Beginn eine Joker-Karte. Zeit halbieren: Ein Gegner hat nur die halbe Zeit (nur Schätz & Wette, Fachgebiet und Höher oder tiefer). Antwort klauen: Du übernimmst die Antwort eines Gegners (nur Schätz & Wette und Fachgebiet). Doppelter Einsatz: Deine Gewinne der Runde zählen doppelt, Verluste einfach. Veto: Das angesagte Spiel wird gegen ein anderes getauscht.",
+      "p1": "Jeder zieht zu Beginn eine Joker-Karte. Zeit halbieren: Ein Gegner hat nur die halbe Zeit (nur Schätz & Wette, Fachgebiet und Höher oder tiefer). Ergebnis klauen: Du schaust bei einem Spiel zu und bekommst danach die Spielchips eines Gegners, ohne seine Wetten (nicht beim Bieten, Verhandeln und Abstimmen). Doppelter Einsatz: Deine Gewinne der Runde zählen doppelt, Verluste einfach. Veto: Das angesagte Spiel wird gegen ein anderes getauscht.",
       "p2": "Einsetzen: vor einer Runde auf der Spielkarte oder im Banner „Joker einsetzen“ tippen. Einmal pro Partie, nie im Finale.",
       "p3": "Ohne Joker spielen: in den Hausregeln ausschalten."
     },
     "sonderregeln": {
       "titel": "Besondere Regeln",
-      "p1": "Schätz & Wette: 3 Fragen, bei jeder setzt du neu. Mit dem Joker „Antwort klauen“ suchst du dir eine der 3 Fragen aus; ohne Wahl gilt die letzte. Bei dieser Frage setzt du nur und tippst nichts ein. In Fachgebiet siehst du mit diesem Joker die Fragen nur an und antwortest nicht.",
+      "p1": "Schätz & Wette: 3 Fragen, bei jeder setzt du neu.",
       "p2": "Summen: Der Summer sieht 2 bekannte Songs und darf bis zu 5-mal neue holen. Ist der gerufene Titel nur fast richtig, zum Beispiel „Break Free“ statt „I Want to Break Free“, bekommen Rater und Summer je 50 statt 100 Chips.",
       "p3": "Top-10-Liste und Exot: Tippfehler erkennt die App selbst, zum Beispiel „Duseldorff“ für Düsseldorf. Liegt es weiter daneben, entscheidet ihr mit „Zählt das?“.",
       "p4": "Hier kann man Chips verlieren: Wundertüte (mehr geboten, als drin ist) und Der Topf (viel gegeben, die anderen wenig). Bei Halbe-halbe geht leer aus, wer teilt, während ein anderer nimmt; nehmen mehrere, bekommt keiner etwas."
@@ -1436,6 +1436,9 @@
     "keinErsatz": "kein Spiel mehr übrig",
     "nochNichtAlle": "geht, sobald alle gezogen haben",
     "schonVeto": "schon ein Veto",
+    "zuWenige": "sonst zu wenige Spieler",
+    "wirdBeklaut": "du wirst beklaut",
+    "klautZu": "Du schaust bei diesem Spiel zu. Danach bekommst du die Spielchips von {{name}}.",
     "doppelt": "{{betrag}} (doppelt)",
     "typ": {
       "zeitHalbieren": {
@@ -1444,11 +1447,11 @@
         "ansage": "{{name}} halbiert die Zeit von {{ziel}}!",
         "ansageOhneZiel": "{{name}} halbiert jemandem die Zeit!"
       },
-      "antwortKlauen": {
-        "name": "Antwort klauen",
-        "wirkung": "Du übernimmst die Antwort eines Gegners und musst selbst nichts eintippen. Nur bei Schätz & Wette und Fachgebiet.",
-        "ansage": "{{name}} klaut die Antwort von {{ziel}}!",
-        "ansageOhneZiel": "{{name}} klaut eine Antwort!"
+      "ergebnisKlauen": {
+        "name": "Ergebnis klauen",
+        "wirkung": "Wähle einen Gegner. Du schaust bei diesem Spiel nur zu und bekommst danach genau seine Spielchips, seine Wetten nicht. Ihm nimmst du nichts weg. Nicht beim Bieten, Verhandeln und Abstimmen.",
+        "ansage": "{{name}} klaut das Ergebnis von {{ziel}}!",
+        "ansageOhneZiel": "{{name}} klaut ein Ergebnis und schaut zu!"
       },
       "doppelterEinsatz": {
         "name": "Doppelter Einsatz",
@@ -1463,7 +1466,6 @@
         "ansageOhneZiel": "{{name}} legt ein Veto ein: {{neu}} statt {{alt}}!"
       }
     },
-    "geklautVon": "geklaut von {{name}}",
     "karte": "Joker",
     "ziehenTitel": "{{name}}, ziehe deinen Joker!",
     "ziehenHinweis": "Tippe auf eine der vier Karten.",
@@ -1471,7 +1473,8 @@
     "karteNummer": "Verdeckte Karte {{nummer}}",
     "weiterZu": "Weiter zu {{name}}",
     "zurRunde": "Zur ersten Runde",
-    "aufgedeckt": "Aufgedeckt: Joker dieser Runde"
+    "aufgedeckt": "Aufgedeckt: Joker dieser Runde",
+    "geklautVon": "geklaut von {{name}}"
   },
   "ehrungen": {
     "titel": "Ehrungen des Abends",

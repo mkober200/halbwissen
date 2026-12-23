@@ -43,7 +43,6 @@ describe('Gebündelte Inhalte (SPEC 17.8)', () => {
     const moeglich = [
       'buchstabensalat',
       'chipturm',
-      'emojiRaetsel',
       'fachgebiet',
       'finale',
       'glaubstDuMir',

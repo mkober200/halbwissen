@@ -69,7 +69,7 @@ export type Schwierigkeit = 1 | 2 | 3;
 export type StartKontext = {
   spieler: readonly Spieler[];
   modus: Modus;
-  /** Joker „Antwort klauen“ (SPEC 8): Dieb → Gegner. Nur bei Spielen mit `antwortKlauen`. */
+  /** Früher Joker „Antwort klauen“ (Dieb → Gegner); seit „Ergebnis klauen“ setzt die Partie das nicht mehr. */
   klauen?: Readonly<Record<SpielerId, SpielerId>>;
   /** Gewählte Schwierigkeit der Partie (1 Leicht, 2 Mittel, 3 Schwer); fehlt = Mittel. */
   schwierigkeit?: Schwierigkeit;
@@ -186,8 +186,11 @@ export interface Minispiel<Z, A extends { typ: string }, I = never> extends Rund
   langsam: boolean;
   /** Einstiegsspiel, gern in Runde 1 (SPEC 4.3). */
   einstieg: boolean;
-  /** Joker „Antwort klauen“ ist erlaubt (SPEC 8, DECISIONS.md „Joker“). */
-  antwortKlauen?: boolean;
+  /**
+   * Joker „Ergebnis klauen“ ist erlaubt (DECISIONS.md „Joker: Ergebnis klauen statt Antwort
+   * klauen“): nicht beim Bieten, Verhandeln und Abstimmen.
+   */
+  ergebnisKlauen?: boolean;
   /**
    * Joker „Zeit halbieren“ ist erlaubt. Nur bei Spielen, in denen man unter Zeitdruck eine
    * Antwort treffen muss (DECISIONS.md „Zeit halbieren nur, wo man eine Antwort treffen muss“);

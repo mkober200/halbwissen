@@ -81,7 +81,11 @@ export const LOBBY_RUNDEN: Partial<Record<SpielId, LobbyEintrag>> = {
   summen: eintrag(SummenRunde, { Wartet: SummenWartet, amZug: alleinIn('summen') }),
   wundertuete: eintrag(WundertueteRunde),
   // Chips fallen schnell nacheinander: Das Handy wartet dazwischen nicht auf den Host.
-  chipturm: eintrag(ChipturmRunde, { fliessend: true, taetigkeit: immer('baut') }),
+  chipturm: eintrag(ChipturmRunde, {
+    fliessend: true,
+    vollflaeche: true,
+    taetigkeit: immer('baut'),
+  }),
   reaktion: eintrag(ReaktionRunde, { Wartet: ReaktionWartet, taetigkeit: immer('spielt') }),
   merkDirDas: eintrag(MerkDirDasRunde, { taetigkeit: immer('spielt') }),
   buchstabensalat: eintrag(BuchstabensalatRunde, {

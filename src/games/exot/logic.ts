@@ -289,6 +289,8 @@ export const exot: Minispiel<ExotZustand, ExotAktion, Aufgabe> = {
   saeule: 'wissen',
   // Zu dritt wenig Sinn (DECISIONS.md „Exot und Einer Meinung erst ab 4 Spielern“).
   minSpieler: 4,
+  // Joker „Ergebnis klauen“ (DECISIONS.md „Joker: Ergebnis klauen statt Antwort klauen“).
+  ergebnisKlauen: true,
   langsam: true,
   amStueck: true,
   einstieg: false,

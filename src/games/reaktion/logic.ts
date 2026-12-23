@@ -249,6 +249,8 @@ export const reaktion: Minispiel<ReaktionZustand, ReaktionAktion> = {
   id: 'reaktion',
   saeule: 'skill',
   minSpieler: 3,
+  // Joker „Ergebnis klauen“ (DECISIONS.md „Joker: Ergebnis klauen statt Antwort klauen“).
+  ergebnisKlauen: true,
   langsam: false,
   amStueck: true,
   einstieg: false,

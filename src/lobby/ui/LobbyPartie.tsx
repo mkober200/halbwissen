@@ -179,6 +179,7 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
     : [...partie.wartend, ...(partie.abwesend ?? [])].find(
         (s) => s.id === ich && s.chips !== undefined,
       );
+  const klautVon = partie.spieler.find((s) => s.id === sicht.privat?.joker.klautVon);
   const letztesSpielLaeuft =
     partie.phase === 'stechen' ||
     (partie.phase === 'spiel' && partie.rundeIndex >= partie.plan.length - 1);
@@ -345,6 +346,17 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
                         : 'lobby.wiederDaGleich',
                   )}
                   testID="lobby-setzt-aus"
+                />
+              </View>
+            ) : null}
+            {/* Joker „Ergebnis klauen“: Der Dieb schaut zu (DECISIONS.md „Joker: Ergebnis klauen
+                statt Antwort klauen“). Nur sein Handy kennt das Ziel. */}
+            {partie.phase === 'spiel' && klautVon ? (
+              <View style={styles.hinweis}>
+                <Banner
+                  art="info"
+                  text={t('joker.klautZu', { name: klautVon.name })}
+                  testID="lobby-klaut-zu"
                 />
               </View>
             ) : null}

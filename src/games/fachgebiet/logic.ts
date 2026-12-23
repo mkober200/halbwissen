@@ -178,11 +178,12 @@ export const fachgebiet: Minispiel<FachgebietZustand, FachgebietAktion, Fachgebi
   id: 'fachgebiet',
   saeule: 'wissen',
   minSpieler: 3,
+  // Joker „Ergebnis klauen“ (DECISIONS.md „Joker: Ergebnis klauen statt Antwort klauen“).
+  ergebnisKlauen: true,
   langsam: true,
   // Man muss unter Zeitdruck eine Antwort treffen: Zeit halbieren ist erlaubt.
   zeitHalbieren: true,
   einstieg: false,
-  antwortKlauen: true,
   geheimeSchluessel: ['wetten', 'antworten', 'fragen', 'richtig'],
 
   posten(z) {

@@ -7,11 +7,11 @@ import { type Posten, type PostenListe, postenSumme } from './posten';
 import type { ChipAenderung, SpielerId } from './typen';
 import { Zufall } from './zufall';
 
-export const JOKER_TYPEN = ['zeitHalbieren', 'antwortKlauen', 'doppelterEinsatz', 'veto'] as const;
+export const JOKER_TYPEN = ['zeitHalbieren', 'ergebnisKlauen', 'doppelterEinsatz', 'veto'] as const;
 export type JokerTyp = (typeof JOKER_TYPEN)[number];
 
 /** Joker, bei denen man einen Gegner wählt. */
-export const JOKER_MIT_ZIEL: ReadonlySet<JokerTyp> = new Set(['zeitHalbieren', 'antwortKlauen']);
+export const JOKER_MIT_ZIEL: ReadonlySet<JokerTyp> = new Set(['zeitHalbieren', 'ergebnisKlauen']);
 
 export type JokerKarte = { typ: JokerTyp; benutzt: boolean };
 
@@ -19,7 +19,7 @@ export type JokerKarte = { typ: JokerTyp; benutzt: boolean };
 export type JokerEinsatz = {
   typ: JokerTyp;
   spieler: SpielerId;
-  /** Gewählter Gegner bei „Zeit halbieren“ und „Antwort klauen“. */
+  /** Gewählter Gegner bei „Zeit halbieren“ und „Ergebnis klauen“. */
   ziel?: SpielerId;
   /** Bei „Veto“: welches Spiel ersetzt wurde und durch welches. */
   vorher?: string;
@@ -106,13 +106,54 @@ export function doppelterEinsatz(
   );
 }
 
-/** Wer wessen Antwort klaut: Dieb → Gegner. */
-export function klauPaare(joker: JokerZustand | undefined): Record<SpielerId, SpielerId> {
+/**
+ * Ergebnis klauen (DECISIONS.md „Joker: Ergebnis klauen statt Antwort klauen“): Wer wessen
+ * Ergebnis klaut, Dieb → Gegner. Der Dieb spielt die Runde nicht mit und schaut nur zu.
+ */
+export function klauPaare(
+  joker: Pick<JokerZustand, 'runde'> | undefined,
+): Record<SpielerId, SpielerId> {
   return Object.fromEntries(
     (joker?.runde ?? [])
-      .filter((e) => e.typ === 'antwortKlauen' && e.ziel)
+      .filter((e) => e.typ === 'ergebnisKlauen' && e.ziel)
       .map((e) => [e.spieler, e.ziel!]),
   );
+}
+
+/** Wetten bleiben bei jedem selbst: Diese Posten zählen beim Ergebnis klauen nicht mit. */
+const WETT_POSTEN: ReadonlySet<string> = new Set([
+  'wetteGewonnen',
+  'wetteVerloren',
+  'wetteZurueck',
+]);
+
+/**
+ * Die Spielchips eines Spielers in einem Schritt, ohne seine Wetten. Ohne passende Posten zählt
+ * die ganze Änderung.
+ */
+export function spielChipsOhneWetten(roh: number, posten?: readonly Posten[] | null): number {
+  if (!posten || posten.length === 0 || postenSumme(posten) !== roh) return roh;
+  return posten.reduce((summe, p) => summe + (WETT_POSTEN.has(p.art) ? 0 : p.betrag), 0);
+}
+
+/**
+ * Ergebnis klauen: Jeder Dieb bekommt in jedem Schritt genau die Spielchips seines Gegners dazu,
+ * ohne dessen Wetten. Dem Gegner und allen anderen nimmt das nichts weg.
+ */
+export function mitGeklautemErgebnis(
+  chips: ChipAenderung | undefined,
+  paare: Readonly<Record<SpielerId, SpielerId>>,
+  posten?: PostenListe | null,
+): ChipAenderung | undefined {
+  if (!chips || Object.keys(paare).length === 0) return chips;
+  const neu: Record<SpielerId, number> = { ...chips };
+  for (const [dieb, ziel] of Object.entries(paare)) {
+    const roh = chips[ziel];
+    if (!roh) continue;
+    const beute = spielChipsOhneWetten(roh, posten?.[ziel]);
+    if (beute !== 0) neu[dieb] = (neu[dieb] ?? 0) + beute;
+  }
+  return neu;
 }
 
 /** Timer eines Spielers mit „Zeit halbieren“: halbe Zeit, auf ganze Sekunden aufgerundet. */

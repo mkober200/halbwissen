@@ -57,8 +57,6 @@ function andereLoesung(wofuer: string, eintrag: MitId, seed: number): MitId {
       return { ...e, jahr: 500 - (e.jahr as number) } as unknown as MitId;
     case 'summen':
       return { ...e, titel: 'Ein anderes Lied' } as unknown as MitId;
-    case 'emojiRaetsel':
-      return { ...e, loesung: 'Ein anderes Rätsel' } as unknown as MitId;
     case 'topZehn':
       return {
         ...e,
@@ -275,7 +273,6 @@ const MIT_LOESUNG = (
     'hoeherOderTiefer',
     'zeitstrahl',
     'summen',
-    'emojiRaetsel',
     'topZehn',
     'exot',
     'erfundeneWahrheit',

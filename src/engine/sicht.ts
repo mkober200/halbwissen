@@ -4,7 +4,14 @@
  * Zustand verlässt das Host-Handy nie (außer als Snapshot für den Host-Wechsel).
  */
 import { mitTempo } from './timer';
-import { halbierteZeit, type JokerKarte, jokerTimer, type JokerTyp, nochZiehen } from './joker';
+import {
+  halbierteZeit,
+  type JokerKarte,
+  jokerTimer,
+  type JokerTyp,
+  klauPaare,
+  nochZiehen,
+} from './joker';
 import type { Ablauf, Zug } from './minispiel';
 import {
   jokerSperre,
@@ -139,6 +146,11 @@ export type PrivateSicht = {
     sperre: string | null;
     /** Gegner, die er mit seinem Joker wählen kann. */
     ziele: SpielerId[];
+    /**
+     * „Ergebnis klauen“ in dieser Runde: wessen Spielchips er bekommt. Dann schaut er nur zu
+     * (DECISIONS.md „Joker: Ergebnis klauen statt Antwort klauen“). Nur er selbst erfährt es.
+     */
+    klautVon: SpielerId | null;
   };
   zug: Zug | null;
   /** Private Sicht des laufenden Spiels (`privat` der Rundenlogik). */
@@ -161,6 +173,7 @@ export function privateSicht(z: PartieZustand, spieler: SpielerId): PrivateSicht
       hand: karte ? (z.joker.haende[spieler] ?? null) : null,
       sperre: jokerSperre(z, spieler),
       ziele: jokerZiele(z, spieler),
+      klautVon: klauPaare(z.joker)[spieler] ?? null,
     },
     zug: zugVon(z, spieler),
     runde:
