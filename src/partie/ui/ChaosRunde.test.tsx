@@ -59,9 +59,8 @@ describe('Chaos-Runde in der Oberfläche (DECISIONS.md „Chaos-Runde“)', () =
 
   it('nennt die Grenze der Aufholjagd', async () => {
     await render(<ChaosHinweis regel="aufholjagd" />);
-    expect(screen.getByTestId('chaos-hinweis')).toHaveTextContent(
-      /Chaos-Runde: Aufholjagd.*höchstens 300/,
-    );
+    expect(screen.getByTestId('chaos-hinweis')).toHaveTextContent('Chaos-Runde: Aufholjagd');
+    expect(screen.getByLabelText(/Chaos-Runde! Aufholjagd: .*höchstens 300/)).toBeOnTheScreen();
   });
 
   it('zeigt vor dem Zwischenstand erst die Ankündigung, dann den Zwischenstand', async () => {

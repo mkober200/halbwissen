@@ -252,12 +252,10 @@ export function ChaosHinweis({ regel }: { regel: ChaosRegel }) {
       <View style={styles.hinweisSymbol}>
         <Symbol size={22} color={textAufGold} weight="bold" />
       </View>
-      <View style={styles.hinweisText}>
-        <Schrift art="textFett">
-          {t('chaos.kurz', { name: t(`chaos.regel.${regel}.name`) })}
-        </Schrift>
-        <Schrift art="klein">{t(`chaos.regel.${regel}.text`, chaosWerte())}</Schrift>
-      </View>
+      {/* Knapp, damit die Spielkarte auch auf kleinen Handys passt; die Regel stand eben groß da. */}
+      <Schrift art="textFett" style={styles.hinweisText}>
+        {t('chaos.kurz', { name: t(`chaos.regel.${regel}.name`) })}
+      </Schrift>
     </View>
   );
 }
@@ -286,7 +284,8 @@ const styles = StyleSheet.create({
     backgroundColor: akzentFlaeche.basis,
     borderBottomColor: akzentFlaeche.kante,
   },
-  stempelText: { fontSize: 38, lineHeight: 44 },
+  // Immer eine Zeile, nie „Chaos-“ und „Runde!“ untereinander.
+  stempelText: { flexShrink: 0, fontSize: 32, lineHeight: 38 },
   karte: {
     alignSelf: 'stretch',
     marginHorizontal: abstand.m,
@@ -311,14 +310,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: abstand.s,
-    padding: abstand.s,
+    paddingVertical: abstand.xs,
+    paddingHorizontal: abstand.s,
     borderRadius: radius.kachel,
     borderWidth: 2,
   },
   hinweisSymbol: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    width: 32,
+    height: 32,
+    borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: goldFlaeche.basis,
