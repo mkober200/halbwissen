@@ -152,7 +152,7 @@ function Bieten(props: Props) {
   const offen = ansicht(z);
   const dran = offen.dran;
   const mindestens = Math.max(ICH_TRAU.minGebot, (offen.gebot?.zahl ?? 0) + 1);
-  const [zahl, setZahl] = useState(Math.min(offen.hoechstes, Math.max(mindestens, 5)));
+  const [zahl, setZahl] = useState(Math.min(offen.hoechstes, mindestens));
   const ich = !lobby || lobby.ich === dran;
   const hoechster = offen.gebot ? spielerMitId(spieler, offen.gebot.von) : null;
   return (

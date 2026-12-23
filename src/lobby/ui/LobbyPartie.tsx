@@ -194,6 +194,10 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
       .map((m) => ({ id: m.id, name: m.name })),
   };
   const Hilfe = symbol.hilfe;
+  const hilfeGesperrt =
+    partie.phase === 'spielkarte' &&
+    plan?.id !== 'finale' &&
+    (partie.vorspann === 'joker' || partie.vorspann === 'walze');
   const Menue = symbol.menue;
   const Verlassen = symbol.verlassen;
   const titel =
@@ -281,8 +285,11 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
                 <Taste
                   accessibilityRole="button"
                   accessibilityLabel={t('partie.hilfe')}
+                  // Während Joker-Ziehen und Walze würde die Spielkarte das Spiel verraten.
+                  accessibilityState={{ disabled: hilfeGesperrt }}
+                  disabled={hilfeGesperrt}
                   onPress={() => setAnleitung(true)}
-                  style={styles.symbolKnopf}
+                  style={[styles.symbolKnopf, hilfeGesperrt && styles.gesperrt]}
                   testID="partie-hilfe"
                 >
                   <View style={[styles.kreis, { backgroundColor: band.kante }]}>
@@ -487,12 +494,22 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
   const plan = partie.plan[partie.rundeIndex]!;
   const selbst = spielerMitId(partie.spieler, ich);
   const vorspann = partie.vorspann ?? 'karte';
+  // Für welche Runde hier die Walze läuft und ihr Ergebnis noch nicht lange genug stand. Ist der
+  // Host schon weiter, steht das geloste Spiel trotzdem noch kurz da (Lars 23.12.2026).
+  const walzeHier = vorspann === 'walze' ? partie.rundeIndex : null;
+  const [walzeLaeuft, setWalzeLaeuft] = useState<number | null>(walzeHier);
+  const [zuletztWalze, setZuletztWalze] = useState(walzeHier);
+  if (walzeHier !== zuletztWalze) {
+    setZuletztWalze(walzeHier);
+    if (walzeHier !== null) setWalzeLaeuft(walzeHier);
+  }
+  const nachlauf = vorspann === 'karte' && walzeLaeuft === partie.rundeIndex;
 
   // Sobald die Spielkarte da ist, zeigt das Band die Farbe der Säule.
   useEffect(() => {
-    if (vorspann === 'karte') onGelost();
+    if (vorspann === 'karte' && !nachlauf) onGelost();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [vorspann]);
+  }, [vorspann, nachlauf]);
 
   // Erst tippt jeder, der ziehen muss, an der Erklärung „Ich bin bereit“ (DECISIONS.md „Lobby:
   // Alle tippen „Bereit“, bevor die Joker gezogen werden“). Sind alle bereit, geht es bei allen
@@ -592,7 +609,7 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
     );
   }
 
-  if (vorspann === 'walze' && plan.id !== 'finale') {
+  if ((vorspann === 'walze' || nachlauf) && plan.id !== 'finale') {
     return (
       <Auslosung
         key={partie.rundeIndex}
@@ -601,8 +618,10 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
         aus={LOBBY_SPIELE}
         fest={!istHost}
         hinweis={istHost ? t('lobby.walzeHost') : undefined}
+        anhalten={nachlauf}
         onFertig={() => {
-          if (istHost) sendeLobby({ typ: 'gelost' });
+          setWalzeLaeuft(null);
+          if (istHost && vorspann === 'walze') sendeLobby({ typ: 'gelost' });
         }}
       />
     );
@@ -945,6 +964,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginRight: -abstand.xs,
   },
+  gesperrt: { opacity: 0.4 },
   kreis: {
     width: 40,
     height: 40,

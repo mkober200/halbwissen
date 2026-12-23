@@ -15,7 +15,6 @@ import { schaetzWette } from './schaetzWette/logic';
 import { werVonUns } from './werVonUns/logic';
 import { wundertuete } from './wundertuete/logic';
 import { ruhigeHand } from './ruhigeHand/logic';
-import { emojiRaetsel } from './emojiRaetsel/logic';
 import { topZehn } from './topZehn/logic';
 import { exot } from './exot/logic';
 import { einerMeinung } from './einerMeinung/logic';
@@ -48,7 +47,6 @@ export const MINISPIELE: Readonly<Record<SpielId, BeliebigesMinispiel>> = {
   ruhigeHand,
   zeitstrahl,
   summen,
-  emojiRaetsel,
   umrisseFlaggen,
   topZehn,
   exot,

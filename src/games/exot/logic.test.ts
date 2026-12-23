@@ -90,6 +90,17 @@ describe('Exot (SPEC 6.5)', () => {
     expect(findeInListe('Beatles', band)).toBe(0);
   });
 
+  it('verbessert nichts, das mit einem anderen Buchstaben beginnt (Zugspitze ist nicht Alpspitze)', () => {
+    const berg: Aufgabe = {
+      ...tier,
+      buchstabe: 'A',
+      antworten: [{ antwort: 'Alpspitze', aliase: [] }],
+    };
+    expect(findeInListe('Alpspize', berg)).toBe(0);
+    expect(findeInListe('Zugspitze', berg)).toBeNull();
+    expect(passtBuchstabe('Zugspitze', 'A')).toBe(false);
+  });
+
   it('bevorzugt den genauen Treffer vor einer ähnlichen Antwort (Krähe/Kröte)', () => {
     expect(findeInListe('Kröte', tier)).toBe(9);
     expect(findeInListe('Krähe', tier)).toBe(8);
@@ -132,14 +143,14 @@ describe('Exot (SPEC 6.5)', () => {
     expect(EXOT.doppelt).toBe(20);
   });
 
-  it('zählt bei nur 2 Aufgaben jede anderthalbfach (+105 / +30), Höchstwert bleibt 210', () => {
+  it('zählt bei nur 2 Aufgaben jede mehr (+100 / +30)', () => {
     const gruppen: Gruppe[] = [
       { anzeige: 'Katze', spieler: ['s1', 's2'], quelle: 'liste', zaehlt: true },
       { anzeige: 'Koala', spieler: ['s3'], quelle: 'liste', zaehlt: true },
     ];
-    expect(chipsFuer(gruppen, 2)).toEqual({ s1: 30, s2: 30, s3: 105 });
+    expect(chipsFuer(gruppen, 2)).toEqual({ s1: 30, s2: 30, s3: 100 });
     expect(chipsFuer(gruppen, 3)).toEqual({ s1: 20, s2: 20, s3: 70 });
-    expect(exotWerte(2).einzigartig * 2).toBe(exotWerte(3).einzigartig * 3);
+    expect(exotWerte(2).einzigartig).toBe(100);
     // Am einen Handy ab 6 Spielern: 2 Aufgaben, also die höheren Werte im Ablauf.
     const sechs = spielerListe(6);
     const k6 = kontext(sechs);
@@ -152,7 +163,7 @@ describe('Exot (SPEC 6.5)', () => {
         text === null ? { typ: 'zeitAbgelaufen', spieler } : { typ: 'schreiben', spieler, text };
       r = ok(exot.reduce(r.zustand, aktion, k6));
     });
-    expect(r.chips).toEqual({ [sechs[0]!.id]: 105, [sechs[1]!.id]: 30, [sechs[2]!.id]: 30 });
+    expect(r.chips).toEqual({ [sechs[0]!.id]: 100, [sechs[1]!.id]: 30, [sechs[2]!.id]: 30 });
   });
 
   it('zeigt im Info-Fenster, ob eine Antwort einzigartig oder doppelt war', () => {
@@ -162,7 +173,7 @@ describe('Exot (SPEC 6.5)', () => {
       s2: [{ art: 'richtigDoppelt', betrag: 20 }],
       s3: [{ art: 'einzigartig', betrag: 70 }],
     });
-    expect(istEinzigartig(105)).toBe(true);
+    expect(istEinzigartig(100)).toBe(true);
     expect(istEinzigartig(30)).toBe(false);
   });
 

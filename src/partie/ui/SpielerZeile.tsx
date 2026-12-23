@@ -90,10 +90,20 @@ export function SpielerZeile({
   const { doppelt } = useJokerWirkung();
   // Das „!“ steht direkt neben dem Ergebnis (Wunsch des Nutzers, DECISIONS.md „Info-Knopf neben
   // dem Ergebnis“). In der Zeile steht nur das Wichtigste, alles andere im Fenster dahinter.
+  // Nur das „!“ selbst öffnet das Fenster, nicht die ganze Zeile (Wunsch des Nutzers 23.12.).
+  // Die Tippfläche reicht unsichtbar über das kleine Zeichen hinaus, damit sie 48 pt hat.
   const rechts = mitChips ? (
     <View style={styles.rechts}>
       {hinten}
-      <ChipInfoMarke gross={!schmal} aufGold={hervorgehoben} />
+      <Taste
+        accessibilityRole="button"
+        accessibilityLabel={t('partie.chipInfo.oeffnen', { name })}
+        onPress={() => setInfo(true)}
+        hitSlop={MARKEN_TREFFER}
+        testID={testID ? `${testID}-info` : 'chip-info-oeffnen'}
+      >
+        <ChipInfoMarke gross={!schmal} aufGold={hervorgehoben} />
+      </Taste>
     </View>
   ) : (
     hinten
@@ -184,14 +194,7 @@ export function SpielerZeile({
   if (!mitChips) return farbig;
   return (
     <>
-      <Taste
-        accessibilityRole="button"
-        accessibilityLabel={t('partie.chipInfo.oeffnen', { name })}
-        onPress={() => setInfo(true)}
-        testID={testID ? `${testID}-info` : 'chip-info-oeffnen'}
-      >
-        {farbig}
-      </Taste>
+      {farbig}
       {info ? (
         <ChipInfoFenster
           sichtbar
@@ -215,6 +218,9 @@ export function SpielerZeile({
     </>
   );
 }
+
+/** Das „!“ ist 18–22 pt groß: So weit nimmt es Tipps rundherum an (mind. 48 pt). */
+const MARKEN_TREFFER = { top: 14, bottom: 14, left: 10, right: 14 } as const;
 
 const styles = StyleSheet.create({
   zeile: {

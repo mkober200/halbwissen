@@ -192,6 +192,14 @@ function alleTreffer(liste: Record<SpielerId, Posten[]>): Record<SpielerId, Post
 /** Ein Bild ohne Lösung, für die Handys in der Lobby. */
 const ohneLoesung = (b: Bild): Bild => ({ ...b, loesung: '', falsch: [] });
 
+/**
+ * Am einen Handy kommen nur Flaggen: Umrisse ohne Antworten zum Antippen waren zu schwer (Wunsch
+ * des Nutzers 23.12.2026). In der Lobby bleiben Umrisse dabei, dort gibt es Antworten zur Wahl.
+ */
+export function nurFlaggen<T>(pool: readonly T[]): T[] {
+  return pool.filter((e) => (e as { motiv?: string }).motiv === 'flagge');
+}
+
 export const umrisseFlaggen: Minispiel<UmrisseFlaggenZustand, UmrisseFlaggenAktion, Bild> = {
   id: 'umrisseFlaggen',
   saeule: 'wissen',

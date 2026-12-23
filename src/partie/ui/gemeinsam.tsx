@@ -104,8 +104,8 @@ type ReihumProps = {
   /** Die Hausregel „Tempo“ ändert diese Zeit nicht (Zeit ist Teil der Aufgabe). */
   festeZeit?: boolean;
   /**
-   * Lobby: Die Uhr steht in der Eingabe selbst (z. B. neben dem Textfeld), weil die Tastatur den
-   * Kopf verdeckt. Dann steht oben keine zweite.
+   * Die Uhr steht in der Eingabe selbst (z. B. neben dem Textfeld), weil die Tastatur den Kopf
+   * verdeckt. Dann steht oben keine zweite (Lobby und Ein Handy).
    */
   uhrImInhalt?: boolean;
   /** Das Spiel zeigt bei Zeitende selbst „Zeit um“ mit der Lösung: kein großer Schriftzug darüber. */
@@ -181,7 +181,7 @@ export function Reihum({
                   testID="eingabe-timer"
                 />
               ) : null
-            ) : dauerMs !== null ? (
+            ) : dauerMs !== null && !uhrImInhalt ? (
               <Timer
                 key={timerSchluessel}
                 dauerMs={dauerMs}
@@ -204,7 +204,8 @@ export function Reihum({
 
 /**
  * Kurze Spannungspause (SPEC 4.4: Trommelwirbel, 1–2 Sekunden). Mit `trommel` ist der
- * Trommelwirbel auch zu hören und die Pause dauert 3,6 s, z. B. vor dem Zwischenstand (DECISIONS.md).
+ * Trommelwirbel auch zu hören und die Pause dauert 2 s, z. B. vor dem Zwischenstand. Ohne `trommel` klingt ein kurzer
+ * Spannungs-Klang (DECISIONS.md „Kürzerer Trommelwirbel und Klang beim kurzen „Und …““).
  */
 export function Spannung({
   children,
@@ -217,7 +218,7 @@ export function Spannung({
   const klang = useKlang();
   const [fertig, setFertig] = useState(false);
   useEffect(() => {
-    if (trommel) klang('trommel');
+    klang(trommel ? 'trommel' : 'spannung');
     const zeit = setTimeout(
       () => setFertig(true),
       trommel ? bewegung.trommelwirbel : bewegung.spannungspause,

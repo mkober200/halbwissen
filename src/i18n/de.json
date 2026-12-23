@@ -15,7 +15,7 @@
     "hinweis": "Tippen überspringt das Intro."
   },
   "start": {
-    "saeulenTitel": "26 Minispiele in vier Säulen",
+    "saeulenTitel": "25 Minispiele in vier Säulen",
     "saeuleLabel": "Säule {{name}}",
     "einstellungen": "Einstellungen",
     "spielStarten": "Spiel starten",
@@ -102,9 +102,9 @@
     "titel": "Einstellungen",
     "profil": "Name und Figur",
     "profilLeer": "Noch nicht gewählt",
-    "sound": "Sound",
-    "soundBeschreibung": "Klack, wenn Chips landen, Klicken am Einsatz-Regler und Trommelwirbel. Klingt auch, wenn das Handy auf lautlos steht.",
-    "soundBeschreibungWeb": "Klack, wenn Chips landen, Klicken am Einsatz-Regler und Trommelwirbel. Im Browser kommt der Ton erst nach dem ersten Antippen, und auf dem iPhone nicht, wenn es auf lautlos steht.",
+    "sound": "Klänge",
+    "soundBeschreibung": "Alle Klänge im Spiel: Trommelwirbel, Walze, Chips, Timer und Fanfare. Die Musik schaltest du darunter getrennt. Klingt auch, wenn das Handy auf lautlos steht.",
+    "soundBeschreibungWeb": "Alle Klänge im Spiel: Trommelwirbel, Walze, Chips, Timer und Fanfare. Die Musik schaltest du darunter getrennt. Im Browser kommt der Ton erst nach dem ersten Antippen, und auf dem iPhone nicht, wenn es auf lautlos steht.",
     "musik": "Musik",
     "musikBeschreibung": "Leise Hintergrundmusik während der Partie. Im Spiel auch über den Notenknopf neben dem „?“.",
     "haptik": "Haptik",
@@ -402,7 +402,7 @@
       "name": "Wundertüte",
       "prinzip": "Was ist in der Tüte? Keiner weiß es.",
       "schritt1": "In der Tüte sind 0 bis 500 Chips.",
-      "schritt2": "Versteigert die Tüte laut, bis höchstens 500 Chips.",
+      "schritt2": "Versteigert die Tüte laut, bis höchstens 500 Chips. Wer das Handy hat, tippt an, wer bietet.",
       "schritt3": "Wer am meisten bietet, zahlt und bekommt den Inhalt.",
       "chips": "Inhalt minus Gebot. Wer zu viel bietet, macht Minus.",
       "lobby": {
@@ -463,7 +463,7 @@
       "name": "Was fehlt?",
       "prinzip": "Vergleiche zwei Gruppen und finde, was fehlt.",
       "schritt1": "Setze Chips auf den, der am schnellsten ist.",
-      "schritt2": "Oben stehen Symbole (Mittel: erst 12, dann 16, dann 20; Leicht weniger, Schwer mehr), unten dieselben ohne eines. Merken musst du dir nichts.",
+      "schritt2": "Oben stehen Symbole (Leicht 12, Mittel 16, Schwer 20), unten dieselben ohne eines. Merken musst du dir nichts.",
       "schritt3": "Tippe oben an, was unten fehlt. 3-mal (am einen Handy ab 6 Spielern 2-mal), die Zeiten zählen zusammen.",
       "chips": "Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg."
     },
@@ -486,24 +486,10 @@
         "schritt3": "Wer den Titel errät, ruft ihn. Fast richtig (z. B. „Break Free“) zählt halb. Bis zu 2 Summer."
       }
     },
-    "emojiRaetsel": {
-      "name": "Emoji-Rätsel",
-      "prinzip": "Errate, was die Emojis bedeuten.",
-      "schritt1": "Das Handy liegt in der Mitte. Seht euch die Emojis an und lest, was gesucht ist.",
-      "schritt2": "Wer es weiß, ruft die Lösung laut. Jeder darf pro Rätsel einmal rufen.",
-      "schritt3": "Tippt auf „Auflösen“ und dann auf den, der zuerst richtig gerufen hat. 5 Rätsel.",
-      "chips": "+80 pro Treffer.",
-      "lobby": {
-        "schritt1": "Sieh dir die Emojis an und lies, was gesucht ist.",
-        "schritt2": "Tippe die Lösung ein: 30 Sekunden, beliebig viele Versuche. Die Rechtschreibung ist egal.",
-        "schritt3": "4 Rätsel. Nach jedem seht ihr die Lösung.",
-        "chips": "Je schneller, desto mehr. {{staffel}}"
-      }
-    },
     "umrisseFlaggen": {
       "name": "Umrisse & Flaggen",
       "prinzip": "Erkenne das Land am Umriss oder an der Flagge.",
-      "schritt1": "Das Handy liegt in der Mitte. Ein Umriss oder eine Flagge erscheint.",
+      "schritt1": "Das Handy liegt in der Mitte. Eine Flagge erscheint.",
       "schritt2": "Wer es weiß, ruft das Land laut. Jeder darf pro Bild einmal rufen.",
       "schritt3": "Tippt auf „Auflösen“ und dann auf den, der zuerst richtig gerufen hat. 8 Bilder, es wird immer schwerer.",
       "chips": "+75 pro Treffer. Wer am Ende die meisten hat, bekommt noch +50.",
@@ -531,7 +517,7 @@
       "schritt1": "Thema und Anfangsbuchstabe erscheinen, z. B. „Tier mit K“.",
       "schritt2": "Schreibe geheim eine Antwort (45 Sekunden). Das Handy geht verdeckt reihum.",
       "schritt3": "Alle Antworten werden aufgedeckt. Was nicht in der Liste steht, entscheidet ihr zusammen.",
-      "chips": "Richtig und einzigartig +70, richtig, aber doppelt +20. Am einen Handy ab 6 Spielern (nur 2 Aufgaben) +105 und +30. Falsch: 0.",
+      "chips": "Richtig und einzigartig +70, richtig, aber doppelt +20. Am einen Handy ab 6 Spielern (nur 2 Aufgaben) +100 und +30. Falsch: 0.",
       "lobby": {
         "schritt2": "Schreibe geheim eine Antwort auf deinem Handy (45 Sekunden).",
         "schritt3": "Alles wird aufgedeckt. Steht etwas nicht in der Liste, stimmen die anderen ab."
@@ -766,19 +752,19 @@
       "p2": "Wer wenig weiß, kann trotzdem gewinnen. Am Ende gewinnt, wer die meisten Chips hat."
     },
     "saeulen": {
-      "titel": "26 Minispiele in vier Säulen",
+      "titel": "25 Minispiele in vier Säulen",
       "wissen": "Wissen & Wetten · 9 Spiele",
       "wissenSpiele": "Schätz & Wette, Zeitstrahl, Höher oder tiefer, Top-10-Liste, Exot, Fachgebiet, Umrisse & Flaggen, Fünf Hinweise, Ich trau mir das zu",
       "bluff": "Bluff · 4 Spiele",
       "bluffSpiele": "Erfundene Wahrheit, Wundertüte, Glaubst du mir?, Halbe-halbe",
       "soziales": "Soziales · 5 Spiele",
       "sozialesSpiele": "Wer von uns …?, Kennst du mich?, Einer Meinung, Ganz ehrlich, Der Topf",
-      "skill": "Skill · 8 Spiele",
-      "skillSpiele": "Reaktion, Innere Uhr, Emoji-Rätsel, Summen, Ruhige Hand, Chipturm, Was fehlt?, Buchstabensalat"
+      "skill": "Skill · 7 Spiele",
+      "skillSpiele": "Reaktion, Innere Uhr, Summen, Ruhige Hand, Chipturm, Was fehlt?, Buchstabensalat"
     },
     "modi": {
       "titel": "So spielt ihr",
-      "p1": "Ihr seid 3 bis 12 Spieler im selben Raum. Vier Spiele kommen erst ab 4 Spielern: „Wer von uns …?“, „Ganz ehrlich“, Exot und Einer Meinung. Zu dritt bleiben 22 Spiele.",
+      "p1": "Ihr seid 3 bis 12 Spieler im selben Raum. Vier Spiele kommen erst ab 4 Spielern: „Wer von uns …?“, „Ganz ehrlich“, Exot und Einer Meinung. Zu dritt bleiben 21 Spiele.",
       "p2": "Ein Handy: Es wird herumgereicht oder liegt in der Mitte. Geheimes siehst du erst, wenn du das Handy gedrückt hältst. Kein Internet nötig; ohne Vollversion muss das Handy nach zwei Partien ohne Internet einmal kurz online sein.",
       "p3": "Lobby: Jeder spielt am eigenen Handy. Ihr tretet mit Code, QR-Code oder Link bei. Bis zu 100 Leute können zuschauen."
     },
@@ -823,7 +809,6 @@
       "p1": "Alle spielen gleichzeitig am eigenen Handy, darum geht es schneller. Einige Spiele sind dort kürzer: je 2 Fragen bei „Wer von uns …?“, „Ganz ehrlich“ und „Kennst du mich?“, 2 Sprecher bei „Glaubst du mir?“, 2 Summer bei Summen, 2 Begriffe bei Erfundene Wahrheit. Beim Zeitstrahl bekommen alle dieselben Ereignisse, höchstens 7. Bei Höher oder tiefer spielt jeder seine Serie im eigenen Tempo; wer am weitesten kam, seht ihr am Ende.",
       "p2": "Der Host führt durch die Partie: Er tippt auf „Weiter“, und alle Handys gehen mit. Vor jedem Spiel liest jeder die Spielkarte und tippt auf „Ich bin bereit“. Sind alle bereit, geht es los. Nach 30 Sekunden kann der Host auf „Trotzdem starten“ tippen. Joker: Der Host tippt auf „Joker ziehen“, dann zieht jeder am eigenen Handy.",
       "p2b": "Offline: Ist ein Handy 10 Sekunden nicht verbunden, setzt sein Spieler aus, und niemand wartet auf ihn. Ist es wieder da, spielt er ab dem nächsten Spiel mit seinen Chips weiter. Nur wenn sonst weniger als 3 Spieler übrig wären, bleibt er dabei. Der Bildschirm bleibt in der Lobby an.",
-      "p3": "Emoji-Rätsel: Jeder tippt die Lösung ein. 30 Sekunden, beliebig viele Versuche, Rechtschreibung egal. Der Schnellste bekommt +80, die Nächsten weniger. 4 Rätsel.",
       "p4": "Umrisse & Flaggen: Tippe eine von vier Antworten an. 15 Sekunden, ein Versuch. Richtig +20, dazu bis +20 für Tempo. 6 Bilder; wer am Ende die meisten Chips hat, bekommt noch +50.",
       "p5": "Top-10-Liste und Exot: Ist eine Antwort nur fast richtig oder steht nicht in der Liste, stimmen die anderen ab. Die Mehrheit entscheidet, bei Gleichstand zählt es.",
       "p6": "Großer Bildschirm: Ein übriges Handy oder Tablet tritt mit „Nur zuschauen“ und „Großer Bildschirm“ bei und wird auf den Fernseher gespiegelt (AirPlay, Chromecast oder Kabel); der Knopf „Auf Fernseher zeigen“ erklärt, wie. Dort sehen alle den Raum-Code, die Aufgabe, wer schon fertig ist, und die Auflösung, aber nie Tipps, Wetten oder Antworten vor der Auflösung. Zuschauer gehen oben rechts mit dem Ausgang-Symbol. Nach der Partie kommen sie nach 45 Sekunden von selbst zum Start, außer sie tippen „Weiter zuschauen“.",
@@ -1264,7 +1249,12 @@
     "zumErsten": "Zum Ersten …",
     "zumZweiten": "Zum Zweiten …",
     "zumDritten": "Zum Dritten …",
-    "anleitung": "Ruft eure Gebote laut. Tippt auf den Namen, wer bietet. Jedes Gebot ist 50 mehr, höchstens 500.",
+    "verkauft": "Verkauft!",
+    "anleitung": "Ruft eure Gebote laut. {{name}} tippt an, wer bietet. Jedes Gebot ist 50 mehr, höchstens 500.",
+    "bereit": "Gib das Handy {{name}}.",
+    "tueteVon": "Tüte {{nummer}} von {{anzahl}}",
+    "bereitText": "Alle rufen ihre Gebote laut, {{name}} tippt an, wer bietet, auch sich selbst. Bis zum ersten Gebot habt ihr 15 Sekunden.",
+    "los": "Los geht’s",
     "bietetGerade": "liegt vorn",
     "zuWenig": "zu wenig Chips",
     "chipsStand": "{{betrag}} Chips",
@@ -1286,7 +1276,7 @@
     "bereit": "Gib das Handy {{name}}.",
     "naechstesWort": "Nächstes Wort",
     "wortNummer": "Wort {{nummer}} von {{anzahl}} · {{laenge}} Buchstaben",
-    "bereitText": "Du legst 3 Wörter hintereinander. Die Buchstaben erscheinen gemischt, tippe sie in der richtigen Reihenfolge an. Tippst du einen Buchstaben noch einmal an, ist er wieder weg. Pro Wort hast du 40 Sekunden und darfst so oft neu legen, wie du willst. Deine Zeiten werden zusammengezählt. Ein nicht geschafftes Wort zählt 40 Sekunden.",
+    "bereitText": "Tippe die Buchstaben in der richtigen Reihenfolge an. Noch einmal antippen nimmt einen weg. 40 Sekunden pro Wort, die Zeiten zählen zusammen.",
     "los": "Los, {{name}}!",
     "frage": "Welches Wort ist das?",
     "gelegt": "Gelegt: {{wort}}",
@@ -1351,9 +1341,9 @@
     "setzenMit": "{{betrag}} Chips auf {{name}}",
     "setzenOhne": "Ohne Wette weiter",
     "bereitNeu": "Du siehst {{anzahl}} Symbole. Danach ist eines ausgetauscht. Tippe unten auf das neue.",
-    "bereitFehlt": "Oben stehen {{anzahl}} Symbole, unten dieselben ohne eines. Tippe oben das Symbol an, das unten fehlt.",
+    "bereitFehlt": "{{anzahl}} Symbole. Tippe oben an, was unten fehlt.",
     "aufgabe": "Aufgabe {{nummer}} von {{anzahl}}",
-    "gesamt": "3 Aufgaben hintereinander, die Zeiten werden zusammengezählt. Ein falscher Tipp kostet 5 Strafsekunden, dann tippst du weiter. Beim zweiten falschen ist die Aufgabe verloren. Verloren oder zu spät zählt genau 30 Sekunden.",
+    "gesamt": "Die Zeiten zählen zusammen. Falsch kostet 5 Sekunden, beim zweiten Mal ist die Aufgabe verloren.",
     "los": "Los, {{name}}!",
     "frageNeu": "Welches Symbol ist neu?",
     "frageFehlt": "Was fehlt unten?",
@@ -1553,41 +1543,6 @@
     "fastRichtig": "Nur fast richtig: halbe Chips",
     "halbErraten": "fast erraten von {{name}} (halbe Chips)",
     "halbGeraten": "hat „{{titel}}“ fast erraten (halbe Chips)"
-  },
-  "emojiRaetsel": {
-    "gesucht": "Gesucht: {{art}}",
-    "art": {
-      "film": "ein Film",
-      "serie": "eine Serie",
-      "sprichwort": "ein Sprichwort",
-      "ort": "ein Ort",
-      "beruf": "ein Beruf",
-      "lied": "ein Lied",
-      "maerchen": "ein Märchen"
-    },
-    "rufen": "Handy in die Mitte. Wer es weiß, ruft laut!",
-    "aufdecken": "Auflösen",
-    "loesung": "Die Lösung",
-    "werFrage": "Wer hat zuerst richtig gerufen?",
-    "trefferVon": "{{name}} war zuerst richtig",
-    "waehleRater": "Tippe an, wer zuerst richtig war",
-    "keiner": "Keiner hatte es",
-    "emojisA11y": "Emojis: {{emojis}}",
-    "ende": "Gelöst: {{anzahl}} von {{gesamt}}",
-    "treffer_one": "{{count}} Treffer",
-    "treffer_other": "{{count}} Treffer",
-    "keinTreffer": "kein Treffer",
-    "lobbyEingabe": "Deine Antwort",
-    "lobbySenden": "Senden",
-    "lobbyHinweis": "Tippe die Lösung ein. Auf die Rechtschreibung kommt es nicht an.",
-    "lobbyDaneben": "„{{text}}“ passt nicht. Versuche es noch einmal!",
-    "lobbyRichtig": "Richtig in {{sekunden}} Sekunden!",
-    "lobbyZeitUm": "Zeit um!",
-    "lobbyWarten": "Die anderen tippen noch.",
-    "lobbyZeit": "richtig in {{sekunden}} s",
-    "lobbyGetippt": "tippte „{{text}}“",
-    "lobbyKeineAntwort": "keine Antwort",
-    "lobbyNaechstes": "Nächstes Rätsel"
   },
   "umrisseFlaggen": {
     "frage": {

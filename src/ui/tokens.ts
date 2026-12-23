@@ -200,7 +200,7 @@ export const bewegung = {
   /** „Und …“ vor jeder Auflösung (DECISIONS.md „Kürzere Spannungspause vor der Auflösung“). */
   spannungspause: 800,
   /** Spannungspause mit hörbarem Trommelwirbel vor dem Zwischenstand (Länge von trommel.wav bis zum Schlussschlag). */
-  trommelwirbel: 3600,
+  trommelwirbel: 2000,
   /** Abstand zwischen zwei ausgeteilten Karten. */
   austeilen: 120,
   /** So lange hält man auf dem Weitergabe-Screen gedrückt, bis aufgedeckt wird. */

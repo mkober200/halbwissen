@@ -196,13 +196,13 @@ export const ZEITRENNEN = {
 /** Merk dir das (SPEC 6.21, DECISIONS.md „Merk dir das: Ablauf und Sonderfälle“). Zeiten in ms. */
 export const MERK_DIR_DAS = {
   /**
-   * Symbole pro Aufgabe je Schwierigkeit (1 Leicht, 2 Mittel, 3 Schwer), jede Aufgabe mehr. Seit
-   * „Was fehlt?“ stehen beide Gruppen zugleich da (DECISIONS.md „Was fehlt? statt Merk dir das“).
+   * Symbole pro Aufgabe je Schwierigkeit (1 Leicht, 2 Mittel, 3 Schwer), bei jeder Aufgabe gleich
+   * viele (DECISIONS.md „Einzelne Spiele nach der Nachtrunde“: vorher stieg es, war zu schwer).
    */
   symbole: {
-    1: [9, 12, 15],
-    2: [12, 16, 20],
-    3: [16, 20, 24],
+    1: [12, 12, 12],
+    2: [16, 16, 16],
+    3: [20, 20, 20],
   } as Readonly<Record<1 | 2 | 3, readonly number[]>>,
   /** Möglichkeiten unten in der alten Variante „Neu“ (nur noch für gespeicherte Partien). */
   optionen: 4,
@@ -276,24 +276,6 @@ export const SUMMEN = {
   werMs: 30_000,
 } as const;
 
-/** Emoji-Rätsel (SPEC 6.17, DECISIONS.md „Emoji-Rätsel: Ablauf und Sonderfälle“). */
-export const EMOJI_RAETSEL = {
-  /** Der erste richtige Treffer pro Rätsel. */
-  treffer: 80,
-  /** Rätsel pro Auftritt. */
-  raetsel: 5,
-  /** So lange darf geraten werden, dann deckt die App von selbst auf. */
-  ratenMs: 30_000,
-  /** Danach so lange Zeit, um anzutippen, wer zuerst richtig gerufen hat. */
-  werMs: 30_000,
-  /** Lobby: Rätsel pro Auftritt (DECISIONS.md „Emoji-Rätsel in der Lobby: eintippen“). */
-  lobbyRaetsel: 4,
-  /** Lobby: So lange hat jeder Zeit zum Eintippen, immer (Wunsch des Nutzers). */
-  lobbyMs: 30_000, // Mehr Zeit nach der Testrunde (vorher 20_000)
-  /** Lobby: So lange steht die Lösung, bevor das nächste Rätsel von selbst kommt. */
-  lobbyLoesungMs: 10_000,
-} as const;
-
 /** Umrisse & Flaggen (SPEC 6.7, DECISIONS.md „Umrisse & Flaggen: Ablauf und Sonderfälle“). */
 export const UMRISSE_FLAGGEN = {
   /** Ein Handy: wer zuerst richtig gerufen hat. */
@@ -352,10 +334,10 @@ export const EXOT = {
   /** Richtige Antwort, die auch andere haben (DECISIONS.md „Chip-Balance: gute Runde etwa 150“). */
   doppelt: 20,
   /**
-   * Bei nur 2 Aufgaben (Ein Handy ab 6 Spielern) zählt jede anderthalbfach, damit pro Auftritt
-   * gleich viel drin ist: einzigartig +105, doppelt +30 (Höchstwert bleibt 210).
+   * Bei nur 2 Aufgaben (Ein Handy ab 6 Spielern) zählt jede mehr, damit pro Auftritt etwa gleich
+   * viel drin ist: einzigartig +100 (Wunsch des Nutzers 23.12.2026, vorher 105), doppelt +30.
    */
-  einzigartigBeiZwei: 105,
+  einzigartigBeiZwei: 100,
   doppeltBeiZwei: 30,
   /** Aufgaben pro Auftritt; im Ein-Handy-Modus ab 6 Spielern weniger (DECISIONS „Ein Handy: kürzere Spiele“). */
   aufgaben: 3,

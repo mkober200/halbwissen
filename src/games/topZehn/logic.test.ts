@@ -56,6 +56,8 @@ describe('Top-10-Liste (SPEC 6.4)', () => {
     expect(ordneZu('Duselldorrf', liste)).toEqual({ rang: 6, sicher: false });
     expect(ordneZu('Paris', liste)).toBeNull();
     expect(ordneZu('  ', liste)).toBeNull();
+    // Anderer Anfangsbuchstabe: Die App verbessert nicht selbst, die Runde entscheidet.
+    expect(ordneZu('Tüsseldorf', liste)).toEqual({ rang: 6, sicher: false });
   });
 
   it('bevorzugt den genauen Treffer vor einem ähnlichen Platz', () => {

@@ -5,7 +5,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { Podium, PODIUM_ABLAUF, type PodiumEintrag } from './Podium';
 
 const mockKlang = jest.fn();
-jest.mock('@/ui/klang', () => ({ useKlang: () => mockKlang }));
+jest.mock('@/ui/klang', () => ({ useKlang: () => mockKlang, stoppeKlang: jest.fn() }));
 
 const eintrag = (id: string, name: string, chips: number, platz: number): PodiumEintrag => ({
   spieler: { id, name, avatar: null, chips },

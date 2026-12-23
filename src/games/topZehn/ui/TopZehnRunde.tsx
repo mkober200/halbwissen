@@ -47,11 +47,14 @@ export function TopZehnRunde(props: Props) {
   const [schlussGesehen, setSchlussGesehen] = useState(false);
   const zurAufloesung = useCallback(() => setSchlussGesehen(true), []);
   if (z.schritt === 'nennen' && am) {
+    // Kommt ein anderer dran, gibt es wie überall die Weitergabe an ihn (Wunsch des Nutzers
+    // 23.12.2026). Ist nur noch einer drin, spielt er ohne Weitergabe weiter.
+    const vorher = z.zuege[z.zuege.length - 1]?.spieler;
     return (
       <Reihum
         key={schritt.name}
         spieler={spielerMitId(spieler, am)}
-        geheim={false}
+        geheim={vorher !== undefined && vorher !== am}
         timerMs={schritt.timerMs}
         pausiert={pausiert}
         onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}

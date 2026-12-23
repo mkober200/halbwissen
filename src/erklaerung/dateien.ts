@@ -39,15 +39,6 @@ export const ERKLAER_DATEIEN: Record<string, { ton: number; bilder: number[] }> 
       require('../../assets/erklaerungen/einerMeinung/4-chips.jpg'),
     ],
   },
-  emojiRaetsel: {
-    ton: require('../../assets/erklaerungen/emojiRaetsel/ton.mp3'),
-    bilder: [
-      require('../../assets/erklaerungen/emojiRaetsel/1-karte.jpg'),
-      require('../../assets/erklaerungen/emojiRaetsel/2-raten.jpg'),
-      require('../../assets/erklaerungen/emojiRaetsel/3-aufloesung.jpg'),
-      require('../../assets/erklaerungen/emojiRaetsel/4-chips.jpg'),
-    ],
-  },
   erfundeneWahrheit: {
     ton: require('../../assets/erklaerungen/erfundeneWahrheit/ton.mp3'),
     bilder: [

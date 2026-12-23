@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { vergebeAwards } from '@/engine/awards';
 import type { PartieZustand } from '@/engine/partie';
+import { stoppeKlang } from '@/ui/klang';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { symbol } from '@/ui/symbole';
@@ -78,7 +79,10 @@ export function Endstand({
             art={fertig ? 'zweit' : undefined}
             titel={t('partie.revanche')}
             symbol={symbol.revanche}
-            onPress={onRevanche}
+            onPress={() => {
+              stoppeKlang('fanfare');
+              onRevanche();
+            }}
             kompakt={fertig}
             style={fertig ? styles.flex : undefined}
             testID="revanche"
@@ -88,7 +92,11 @@ export function Endstand({
           art="zweit"
           titel={t('partie.zumStart')}
           symbol={symbol.zumStart}
-          onPress={onZumStart}
+          onPress={() => {
+            // Die Fanfare hört sofort auf, auch vor einer Werbung (Wunsch des Nutzers 23.12.).
+            stoppeKlang('fanfare');
+            onZumStart();
+          }}
           kompakt={fertig}
           style={fertig ? styles.flex : undefined}
           testID="zum-start"

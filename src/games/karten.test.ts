@@ -60,7 +60,6 @@ const ABSCHNITTE = {
   ruhigeHand: '',
   zeitstrahl: '### 6.2 Zeitstrahl',
   summen: '### 6.18 Summen',
-  emojiRaetsel: '### 6.17 Emoji-Rätsel',
   umrisseFlaggen: '### 6.7 Umrisse & Flaggen',
   topZehn: '### 6.4 Top-10-Liste',
   exot: '### 6.5 Exot',

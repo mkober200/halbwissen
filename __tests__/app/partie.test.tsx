@@ -68,10 +68,15 @@ async function zurSpielkarte() {
   await ueberspringeAuslosung();
 }
 
-/** Die Auslosung (Walze) vor der Spielkarte per Tippen überspringen. */
+/**
+ * Die Auslosung (Walze) vor der Spielkarte per Tippen überspringen: Das erste Tippen zeigt das
+ * Ergebnis, das zweite geht weiter.
+ */
 async function ueberspringeAuslosung() {
-  const walze = screen.queryByTestId('auslosung');
-  if (walze) await fireEvent.press(walze);
+  for (let i = 0; i < 2; i += 1) {
+    const walze = screen.queryByTestId('auslosung');
+    if (walze) await fireEvent.press(walze);
+  }
 }
 
 /** Ein Schritt durch die Oberfläche: macht, was gerade zu tun ist. */
@@ -137,7 +142,7 @@ async function schritt(): Promise<void> {
         const g = runde.zustand as GlaubstDuMirZustand;
         const satz = g.runden[g.index]!.behauptung.behauptung;
         expect(screen.queryByText(satz, { exact: false })).toBeNull();
-        await fireEvent.press(screen.getByLabelText('Glaub ich'));
+        await fireEvent.press(screen.getByLabelText('Ich glaube es'));
         return druecke('glaube-abgeben');
       }
       return druecke('partie-weiter');
@@ -200,13 +205,6 @@ async function schritt(): Promise<void> {
         // Nach dem Tipp steht kurz das Jahr da, dann geht es weiter.
         if (screen.queryByTestId('zs-rueckmeldung')) return void (await warte(1300));
         return druecke('zs-luecke-0');
-      }
-      return druecke('partie-weiter');
-    case 'emojiRaetsel':
-      if (name?.startsWith('raten-')) return druecke('em-aufdecken');
-      if (name?.startsWith('wer-')) {
-        await fireEvent.press(within(screen.getByTestId('em-rater')).getAllByRole('radio')[0]!);
-        return druecke('em-treffer');
       }
       return druecke('partie-weiter');
     case 'umrisseFlaggen':
@@ -343,8 +341,11 @@ async function schritt(): Promise<void> {
       // Ana bietet einmal, dann läuft der Countdown ab.
       if (name === 'versteigerung') {
         const w = runde.zustand as WundertueteZustand;
+        // Erst bekommt der Halter dieser Tüte das Handy.
+        if (screen.queryByTestId('wt-los')) return druecke('wt-los');
         if (w.gebote.length === 0) return druecke('wt-bieter-s0');
-        await warte(TIMER_MS.zuschlag + 500);
+        // Nach „Zum Dritten“ steht noch kurz „Verkauft!“ da.
+        await warte(TIMER_MS.zuschlag + TIMER_MS.verkauft + 700);
         return;
       }
       return druecke('partie-weiter');
@@ -468,7 +469,6 @@ describe('Partie im Ein-Handy-Modus', () => {
       'ruhigeHand',
       'zeitstrahl',
       'summen',
-      'emojiRaetsel',
       'umrisseFlaggen',
       'topZehn',
       'exot',

@@ -64,14 +64,48 @@ describe('Auslosung als Walze (DECISIONS.md)', () => {
     jest.useRealTimers();
   });
 
-  it('lässt sich per Tippen überspringen, der Klang hört sofort auf', async () => {
+  it('Tippen zeigt sofort das Spiel, lässt es kurz stehen, der Klang hört sofort auf', async () => {
+    jest.useFakeTimers();
     const audio = jest.requireMock('expo-audio') as { __player: { pause: jest.Mock } };
     audio.__player.pause.mockClear();
     const fertig = jest.fn();
     await render(<Auslosung ziel="fachgebiet" runde={0} onFertig={fertig} />);
     await fireEvent.press(screen.getByTestId('auslosung'));
-    expect(fertig).toHaveBeenCalledTimes(1);
     expect(audio.__player.pause).toHaveBeenCalled();
+    expect(screen.getByTestId('auslosung-ziel-fachgebiet')).toBeOnTheScreen();
+    expect(fertig).not.toHaveBeenCalled();
+    await act(async () => {
+      jest.advanceTimersByTime(WALZE_HALTEN_MS);
+    });
+    expect(fertig).toHaveBeenCalledTimes(1);
+    jest.useRealTimers();
+  });
+
+  it('ein zweites Tippen geht gleich weiter', async () => {
+    const fertig = jest.fn();
+    await render(<Auslosung ziel="fachgebiet" runde={0} onFertig={fertig} />);
+    await fireEvent.press(screen.getByTestId('auslosung'));
+    await fireEvent.press(screen.getByTestId('auslosung'));
+    expect(fertig).toHaveBeenCalledTimes(1);
+  });
+
+  it('Lobby: Ist der Host weiter, steht das Spiel noch kurz da', async () => {
+    jest.useFakeTimers();
+    const fertig = jest.fn();
+    const ansicht = await render(<Auslosung ziel="fachgebiet" runde={0} fest onFertig={fertig} />);
+    await act(async () => {
+      jest.advanceTimersByTime(500);
+    });
+    await ansicht.rerender(
+      <Auslosung ziel="fachgebiet" runde={0} fest anhalten onFertig={fertig} />,
+    );
+    expect(screen.getByTestId('auslosung-ziel-fachgebiet')).toBeOnTheScreen();
+    expect(fertig).not.toHaveBeenCalled();
+    await act(async () => {
+      jest.advanceTimersByTime(WALZE_HALTEN_MS);
+    });
+    expect(fertig).toHaveBeenCalledTimes(1);
+    jest.useRealTimers();
   });
 
   it('hält den Klang an, wenn die Walze verschwindet (Lobby: Host schaltet weiter)', async () => {

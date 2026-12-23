@@ -214,17 +214,18 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
     klang('buchstaben');
     const neu = plan.map((_, k) => ({ weg: weg(k), wert: new Animated.Value(0) }));
     setFlieger(neu);
-    Animated.stagger(
-      FLUG_ABSTAND_MS,
-      neu.map(({ wert }) =>
-        Animated.timing(wert, {
-          toValue: 1,
-          duration: FLUG_MS,
-          easing: Easing.out(Easing.back(1.2)),
-          useNativeDriver: true,
-        }),
-      ),
-    ).start();
+    // Jeder Buchstabe fliegt für sich. Mit `Animated.stagger` hielt das Ende des ersten Flugs
+    // (sein Stein verschwindet) alle übrigen an, und nur die ersten beiden flogen (Meldung des
+    // Nutzers 23.12.2026).
+    neu.forEach(({ wert }, k) => {
+      Animated.timing(wert, {
+        toValue: 1,
+        duration: FLUG_MS,
+        delay: k * FLUG_ABSTAND_MS,
+        easing: Easing.out(Easing.back(1.2)),
+        useNativeDriver: true,
+      }).start();
+    });
     plan.forEach((_, k) => {
       setTimeout(() => setAngekommen((n) => Math.max(n, k + 1)), k * FLUG_ABSTAND_MS + FLUG_MS);
     });

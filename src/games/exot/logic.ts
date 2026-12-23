@@ -13,7 +13,13 @@ import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel
 import { bisHier, durchgangAus, ichZuerst, nurEigene, offeneSpieler } from '../../engine/minispiel';
 import type { Posten } from '../../engine/posten';
 import { EXOT } from '../../engine/scoring';
-import { korrekturGrenzen, levenshtein, normalisiere, toleranz } from '../../content/antwort';
+import {
+  gleicherAnfang,
+  korrekturGrenzen,
+  levenshtein,
+  normalisiere,
+  toleranz,
+} from '../../content/antwort';
 import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
 import { type Aufgabe, anfangsbuchstabe } from './inhalt';
 
@@ -83,6 +89,9 @@ export function findeInListe(eingabe: string, aufgabe: Aufgabe): number | null {
   let gleichauf = false;
   formen.forEach((liste, index) => {
     for (const ziel of liste) {
+      // Mit anderem Anfangsbuchstaben wird nichts verbessert: „Zugspitze“ wurde sonst bei
+      // „Berg mit A“ zu „Alpspitze“ (Meldung des Nutzers 23.12.2026).
+      if (!gleicherAnfang(getippt, ziel)) continue;
       const grenze = korrekturGrenzen(ziel.length).auto;
       const abstand = levenshtein(getippt, ziel, grenze);
       if (abstand > grenze) continue;
@@ -163,7 +172,7 @@ export function istEinzigartig(betrag: number): boolean {
 
 /**
  * Chips: richtig und nur von einem Spieler genannt +70, richtig, aber auch von anderen genannt
- * +20 (bei 2 Aufgaben +105 / +30).
+ * +20 (bei 2 Aufgaben +100 / +30).
  */
 export function chipsFuer(
   gruppen: readonly Gruppe[],
@@ -288,7 +297,7 @@ export const exot: Minispiel<ExotZustand, ExotAktion, Aufgabe> = {
   // Posten: „Antwort, die sonst niemand hatte“ oder „Richtig, aber nicht allein“.
   posten(z) {
     if (z.schritt !== 'aufdecken') return null;
-    // Am Betrag erkennbar (einzigartig 70/105, doppelt 20/30); in der Lobby fehlen die Aufgaben.
+    // Am Betrag erkennbar (einzigartig 70/100, doppelt 20/30); in der Lobby fehlen die Aufgaben.
     const chips = z.verlauf[z.verlauf.length - 1] ?? {};
     const ergebnis: Record<SpielerId, Posten[]> = {};
     for (const [id, betrag] of Object.entries(chips)) {

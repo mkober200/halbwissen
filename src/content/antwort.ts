@@ -71,6 +71,15 @@ export function toleranz(laenge: number): number {
 }
 
 /**
+ * Beginnen beide (schon normalisierten) Formen mit demselben Buchstaben? Nur dann darf die App
+ * eine Eingabe selbst verbessern: Mit anderem Anfang ist es meist ein anderes Wort, das für sich
+ * passt, z. B. „Zugspitze“ statt „Alpspitze“ (Wunsch des Nutzers 23.12.2026).
+ */
+export function gleicherAnfang(a: string, b: string): boolean {
+  return a !== '' && b !== '' && a[0] === b[0];
+}
+
+/**
  * Grenzen für Listen-Spiele (Top-10-Liste, Exot). `auto` wird ohne Rückfrage angenommen:
  * Tippfehler-Toleranz plus ein Buchstabe ab 5 Zeichen (Lars 21.12.: „wenn es so knapp ist und an
  * einem Buchstaben liegt“). Bis `frage` darf die Runde entscheiden („Zählt das?“).
@@ -117,7 +126,7 @@ export function naehe(eingabe: string, ziele: readonly string[], nachname = true
   if (getippt === '') return Infinity;
   const abstand = (ziel: string, grenze: number) => {
     if (getippt === ziel) return 0;
-    if (grenze <= 0) return Infinity;
+    if (grenze <= 0 || !gleicherAnfang(getippt, ziel)) return Infinity;
     const wert = levenshtein(getippt, ziel, grenze);
     return wert <= grenze ? wert : Infinity;
   };

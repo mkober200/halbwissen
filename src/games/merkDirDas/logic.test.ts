@@ -100,10 +100,10 @@ describe('Merk dir das (SPEC 6.21, DECISIONS.md)', () => {
     }
   });
 
-  it('jede Aufgabe hat mehr Symbole: 12, 16, 20 (Mittel)', () => {
+  it('jede Aufgabe hat gleich viele Symbole: 16 (Mittel)', () => {
     const z = mitWetten();
     for (const aufgaben of Object.values(z.aufgaben)) {
-      expect(aufgaben.map((a) => a.vorher.length)).toEqual([12, 16, 20]);
+      expect(aufgaben.map((a) => a.vorher.length)).toEqual([16, 16, 16]);
       for (const a of aufgaben) expect(a.nachher).toHaveLength(a.vorher.length - 1);
     }
   });
@@ -369,7 +369,7 @@ describe('Merk dir das (SPEC 6.21, DECISIONS.md)', () => {
     const sechs = spielerListe(6);
     const z = merkDirDas.start({ spieler: sechs, modus: 'einHandy' }, [], new Zufall(1));
     expect(anzahlAufgaben(z)).toBe(2);
-    expect(z.aufgaben['s1']!.map((a) => a.vorher.length)).toEqual([12, 16]);
+    expect(z.aufgaben['s1']!.map((a) => a.vorher.length)).toEqual([16, 16]);
     const fuenf = merkDirDas.start(
       { spieler: spielerListe(5), modus: 'einHandy' },
       [],
@@ -391,9 +391,9 @@ describe('Merk dir das: Schwierigkeit (DECISIONS.md „Schwierigkeit: Spielstart
       );
       return z.aufgaben[spieler[0]!.id]!.map((a) => a.vorher.length);
     };
-    expect(anzahl(1)).toEqual([9, 12, 15]);
-    expect(anzahl(2)).toEqual([12, 16, 20]);
-    expect(anzahl(3)).toEqual([16, 20, 24]);
-    expect(anzahl()).toEqual([12, 16, 20]);
+    expect(anzahl(1)).toEqual([12, 12, 12]);
+    expect(anzahl(2)).toEqual([16, 16, 16]);
+    expect(anzahl(3)).toEqual([20, 20, 20]);
+    expect(anzahl()).toEqual([16, 16, 16]);
   });
 });

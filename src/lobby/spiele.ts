@@ -22,7 +22,6 @@ export const LOBBY_SPIELE: readonly SpielId[] = [
   'merkDirDas',
   'buchstabensalat',
   'ruhigeHand',
-  'emojiRaetsel',
   'umrisseFlaggen',
   'topZehn',
   'exot',

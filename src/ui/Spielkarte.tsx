@@ -9,6 +9,7 @@ import {
   useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { ScrollView, type ScrollViewInstance, StyleSheet, View } from 'react-native';
 
 import type { Saeule } from '../engine/saeulen';
@@ -113,6 +114,12 @@ export function Spielkarte({
   // Stufe um Stufe knapper, bis „So gibt’s Chips“ ganz zu sehen ist
   // (DECISIONS.md „Spielkarte passt auf einen Bildschirm“).
   const stufe = useKnappheit(useFenster().height < 900 ? 1 : 0);
+  // Erst zeigen, wenn die Stufe feststeht, dann kurz einblenden.
+  const sichtbar = useSharedValue(0);
+  useEffect(() => {
+    if (stufe.bereit) sichtbar.value = withTiming(1, { duration: bewegung.kurz });
+  }, [stufe.bereit, sichtbar]);
+  const einblenden = useAnimatedStyle(() => ({ opacity: sichtbar.value }));
   const eng = stufe.wert >= 1;
   // Symbol neben statt über dem Namen: spart die meiste Höhe, ohne dass Text kleiner wird.
   const reihe = stufe.wert >= 2;
@@ -181,7 +188,7 @@ export function Spielkarte({
   );
 
   return (
-    <View style={[styles.ganz, knapp && styles.ganzKnapp]} testID={testID}>
+    <Animated.View style={[styles.ganz, knapp && styles.ganzKnapp, einblenden]} testID={testID}>
       {anBand ? (
         <BandFuss farbe={flaeche} einzug={abstand.l}>
           {kopf}
@@ -279,7 +286,7 @@ export function Spielkarte({
         </>
       )}
       {unterDemKnopf}
-    </View>
+    </Animated.View>
   );
 }
 
@@ -366,6 +373,9 @@ export function useNebenDemLos(): boolean {
  */
 export const KNAPPHEIT_PAUSE_MS = 120;
 
+/** Spätestens dann ist die Spielkarte zu sehen, auch wenn noch gemessen wird. */
+export const KNAPPHEIT_SPAETESTENS_MS = 900;
+
 /**
  * Wie knapp die Spielkarte gesetzt wird: 0 normal, 1 eng, 2 Symbol neben dem Namen, 3 dazu
  * kleinere Schrift, 4 auch der Chips-Satz klein, 5 Joker-Knopf neben „Los geht’s“. Ragt der Inhalt über den sichtbaren Bereich
@@ -376,6 +386,13 @@ export const KNAPPHEIT_PAUSE_MS = 120;
 export function useKnappheit(start: number) {
   const [wert, setWert] = useState(Math.min(start, STUFE_MAX));
   const [ueberlauf, setUeberlauf] = useState(false);
+  // Die passende Stufe steht fest: Erst dann wird die Karte gezeigt, damit man das Schrumpfen
+  // nicht sieht (Lars 23.12.2026: „die nächste Seite springt etwas, bis es passt“).
+  const [bereit, setBereit] = useState(false);
+  const stand = useRef(wert);
+  useEffect(() => {
+    stand.current = wert;
+  }, [wert]);
   const fenster = useRef(0);
   const inhalt = useRef(0);
   const wartet = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -385,6 +402,12 @@ export function useKnappheit(start: number) {
     const zuLang = inhalt.current > fenster.current + 1;
     setWert((w) => (zuLang ? Math.min(w + 1, STUFE_MAX) : w));
     setUeberlauf(zuLang);
+    if (!zuLang || stand.current >= STUFE_MAX) setBereit(true);
+  }, []);
+  // Sicherheitsnetz: Meldet sich keine Höhe (z. B. in Tests), steht die Karte trotzdem da.
+  useEffect(() => {
+    const notfall = setTimeout(() => setBereit(true), KNAPPHEIT_SPAETESTENS_MS);
+    return () => clearTimeout(notfall);
   }, []);
   const plane = useCallback(() => {
     if (wartet.current) clearTimeout(wartet.current);
@@ -412,7 +435,7 @@ export function useKnappheit(start: number) {
     },
     [plane],
   );
-  return { wert, ueberlauf: ueberlauf && wert === STUFE_MAX, messeFenster, messeInhalt };
+  return { wert, ueberlauf: ueberlauf && wert === STUFE_MAX, bereit, messeFenster, messeInhalt };
 }
 
 const styles = StyleSheet.create({

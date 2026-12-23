@@ -9,7 +9,6 @@ import { hoeherOderTieferEintragSchema } from '../games/hoeherOderTiefer/inhalt'
 import { kennstDuMichEintragSchema } from '../games/kennstDuMich/inhalt';
 import { schaetzEintragSchema } from '../games/schaetzWette/inhalt';
 import { werVonUnsEintragSchema } from '../games/werVonUns/inhalt';
-import { emojiRaetselEintragSchema } from '../games/emojiRaetsel/inhalt';
 import { exotEintragSchema } from '../games/exot/inhalt';
 import { einerMeinungEintragSchema } from '../games/einerMeinung/inhalt';
 import { fuenfHinweiseEintragSchema } from '../games/fuenfHinweise/inhalt';
@@ -31,7 +30,6 @@ export const SPIEL_SCHEMAS = {
   finale: finaleEintragSchema,
   zeitstrahl: zeitstrahlEintragSchema,
   summen: summenEintragSchema,
-  emojiRaetsel: emojiRaetselEintragSchema,
   umrisseFlaggen: umrisseFlaggenEintragSchema,
   topZehn: topZehnEintragSchema,
   exot: exotEintragSchema,

@@ -186,6 +186,9 @@ describe('Lobby: Alle tippen „Bereit“, bevor die Joker gezogen werden', () =
     expect(Object.keys(p.zustand().joker.karten)).toHaveLength(p.zustand().spieler.length);
     await p.neuerStand();
     expect(screen.getByTestId('auslosung')).toBeOnTheScreen();
+    // Erstes Tippen zeigt das Ergebnis, das zweite geht weiter.
+    await fireEvent.press(screen.getByTestId('auslosung'));
+    expect(senden).not.toHaveBeenCalledWith({ typ: 'gelost' });
     await fireEvent.press(screen.getByTestId('auslosung'));
     expect(senden).toHaveBeenCalledWith({ typ: 'gelost' });
     expect(p.zustand().vorspann).toBe('karte');

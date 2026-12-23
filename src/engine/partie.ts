@@ -585,6 +585,25 @@ export function laeuftWeiter(z: PartieZustand): boolean {
   return z.phase === 'zwischenstand' && !!z.runde && !!z.plan[z.rundeIndex + 1]?.fortsetzung;
 }
 
+/**
+ * Neue Runde mit demselben Spiel wie die Runde davor (eigene Rundenzahl mit nur einem Spiel):
+ * Es gibt nichts auszulosen und nichts zu erklären, die Runde startet ohne Walze und Spielkarte
+ * (DECISIONS.md „Dasselbe Spiel mehrmals: ohne Walze weiter“). Muss noch jemand einen Joker
+ * ziehen, kommt die Spielkarte wie sonst.
+ */
+export function direktWeiter(z: PartieZustand): boolean {
+  if (z.phase !== 'spielkarte' || z.rundeIndex === 0) return false;
+  const jetzt = z.plan[z.rundeIndex];
+  const davor = z.plan[z.rundeIndex - 1];
+  if (!jetzt || !davor || jetzt.id === 'finale' || jetzt.id !== davor.id) return false;
+  return (
+    nochZiehen(
+      z.joker,
+      z.spieler.map((s) => s.id),
+    ).length === 0
+  );
+}
+
 /** Nach dem Zwischenstand eines Blocks: dasselbe Spiel läuft in der nächsten Runde weiter. */
 function setzeFort(z: PartieZustand): PartieZustand {
   // Rettungsring zu Beginn jeder Runde (SPEC 5).
@@ -1010,6 +1029,8 @@ export function reducePartie(z: PartieZustand, aktion: PartieAktion): Ergebnis<P
       };
       if (naechste >= z.plan.length) return erfolg(endeNachFinale(neu));
       const karte: PartieZustand = { ...neu, phase: 'spielkarte', bereit: [] };
+      // Dasselbe Spiel direkt noch einmal: ohne Walze und Spielkarte gleich weiter.
+      if (direktWeiter(karte)) return erfolg(losGehts({ ...karte, vorspann: undefined }));
       return erfolg({ ...karte, vorspann: vorspannFuer(karte) });
     }
 

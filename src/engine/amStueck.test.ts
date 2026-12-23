@@ -7,6 +7,7 @@ import {
   aktuellerSchritt,
   chipsVon,
   rundenlogik,
+  direktWeiter,
   durchgangDerRunde,
   neuePartie,
   type PartieAktion,
@@ -77,11 +78,12 @@ function einzeln(id: SpielId, runden: number, modus: 'einHandy' | 'lobby' = 'ein
 }
 
 const AM_STUECK = SPIEL_IDS.filter((id) => MINISPIELE[id].amStueck);
+const EINZELN = SPIEL_IDS.filter((id) => !MINISPIELE[id].amStueck);
 
 describe('Ein Spiel am Stück über mehrere Runden', () => {
   it('gilt für alle Spiele mit Durchgängen außer Summen', () => {
     expect(AM_STUECK).not.toContain('summen');
-    expect(AM_STUECK.length).toBeGreaterThanOrEqual(16);
+    expect(AM_STUECK.length).toBeGreaterThanOrEqual(15);
   });
 
   it.each(AM_STUECK)(
@@ -137,11 +139,61 @@ describe('Ein Spiel am Stück über mehrere Runden', () => {
     expect(vetoKandidaten(einzeln('schaetzWette', 3))).toEqual([]);
   });
 
-  it('Spiele ohne Durchgänge und Summen kommen weiter einzeln, jedes Mal mit Spielkarte', () => {
+  it('Spiele ohne Durchgänge und Summen kommen weiter einzeln', () => {
     for (const id of ['summen', 'fachgebiet', 'chipturm'] as SpielId[]) {
       const z = einzeln(id, 2);
       expect(z.plan.some((p) => p.fortsetzung)).toBe(false);
     }
+  });
+
+  // DECISIONS.md „Dasselbe Spiel mehrmals: ohne Walze weiter“.
+  it.each(EINZELN)(
+    '%s: mehrmals hintereinander ohne neue Walze und Spielkarte, Zwischenstand nach jeder Runde',
+    (id) => {
+      const z = einzeln(id, 3);
+      const { ende, phasen } = spieleDurch(z);
+      expect(['endstand', 'stechen']).toContain(ende.phase);
+      expect(phasen.filter((p) => p === 'spielkarte')).toHaveLength(1);
+      expect(phasen.filter((p) => p === 'zwischenstand')).toHaveLength(3);
+    },
+  );
+
+  it.each(EINZELN)('%s: auch in der Lobby ohne neue Walze', (id) => {
+    const z = einzeln(id, 2, 'lobby');
+    const { ende, phasen } = spieleDurch(z, new Zufall(3));
+    expect(['endstand', 'stechen']).toContain(ende.phase);
+    expect(phasen.filter((p) => p === 'spielkarte')).toHaveLength(1);
+  });
+
+  it('vor dem Finale kommt die Spielkarte wie sonst', () => {
+    const z = ok(
+      neuePartie({
+        modus: 'einHandy',
+        laenge: 'kurz',
+        runden: 3,
+        nurSpiele: ['chipturm'],
+        spieler: neu(4),
+        seed: 7,
+        inhalte: testInhalte(),
+      }),
+    );
+    expect(z.plan.map((p) => p.id)).toEqual(['chipturm', 'chipturm', 'finale']);
+    const { phasen } = spieleDurch(z);
+    expect(phasen.filter((p) => p === 'spielkarte')).toHaveLength(2);
+  });
+
+  it('muss noch jemand einen Joker ziehen, kommt die Spielkarte', () => {
+    let stand = tu(einzeln('chipturm', 2, 'lobby'), { typ: 'losGehts' });
+    while (stand.phase === 'spiel') stand = schrittOhneEingabe(stand, new Zufall(5));
+    expect(stand.phase).toBe('zwischenstand');
+    expect(direktWeiter({ ...stand, phase: 'spielkarte', rundeIndex: 1 })).toBe(true);
+    const ohneJoker = {
+      ...stand,
+      joker: { ...stand.joker, karten: {} },
+    };
+    const weiter = tu(ohneJoker, { typ: 'weiter' });
+    expect(weiter.phase).toBe('spielkarte');
+    expect(weiter.vorspann).toBe('joker');
   });
 
   it('mit zwei Spielen wechseln sie sich ab, nichts läuft am Stück', () => {

@@ -21,6 +21,7 @@ const DATEIEN = {
   stapel: require('../../assets/klaenge/stapel.wav') as number,
   tick: require('../../assets/klaenge/tick.wav') as number,
   trommel: require('../../assets/klaenge/trommel.wav') as number,
+  spannung: require('../../assets/klaenge/spannung.wav') as number,
   walze: require('../../assets/klaenge/walze.wav') as number,
   richtig: require('../../assets/klaenge/richtig.wav') as number,
   falsch: require('../../assets/klaenge/falsch.wav') as number,
@@ -148,4 +149,9 @@ export function stoppeKlang(klang: Klang): void {
       // Ein fehlender Klang darf nie das Spiel stören.
     }
   }
+}
+
+/** Hält alle laufenden Klänge an (nicht die Musik), z. B. wenn jemand „Klänge“ ausschaltet. */
+export function stoppeAlleKlaenge(): void {
+  for (const klang of Object.keys(DATEIEN) as Klang[]) stoppeKlang(klang);
 }

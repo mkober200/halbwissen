@@ -172,10 +172,10 @@ function nachLiefern(z: IchTrauZustand): Schrittergebnis<IchTrauZustand> {
   const ziel = z.gebot?.zahl ?? 0;
   const treffer = zaehlTreffer(z.eingaben);
   if (treffer >= ziel) return aufloesen(z, true);
+  // Jede unbekannte Antwort kommt dran, auch wenn das Gebot nach einem „Zählt nicht“ schon
+  // verfehlt ist (Wunsch des Nutzers 23.12.2026: sonst wurden die übrigen übersprungen).
   const offen = z.eingaben.findIndex((e) => e.status === 'fraglich' && e.zaehlt === undefined);
-  const nochMoeglich =
-    treffer + z.eingaben.filter((e) => e.status === 'fraglich' && e.zaehlt === undefined).length;
-  if (offen < 0 || nochMoeglich < ziel) return aufloesen(z, false);
+  if (offen < 0) return aufloesen(z, false);
   return { zustand: { ...z, schritt: 'pruefen', pruefen: offen } };
 }
 

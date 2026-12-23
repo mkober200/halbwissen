@@ -3,7 +3,8 @@
  * assets/klaenge/chip.wav   – ein Chip landet auf einem anderen („klack“)
  * assets/klaenge/walze.wav  – Klacks der Auslosungs-Walze, im Takt der Bewegung (3 s)
  * assets/klaenge/stapel.wav – mehrere Chips fallen schnell hintereinander auf einen Stapel
- * assets/klaenge/trommel.wav – Trommelwirbel (3,6 s), gleich laut, mit kurzem Schlussschlag
+ * assets/klaenge/trommel.wav – Trommelwirbel (2 s), gleich laut, mit kurzem Schlussschlag
+ * assets/klaenge/spannung.wav – kurzer Spannungs-Klang zum „Und …“ vor einer Auflösung (0,8 s)
  * assets/klaenge/tick.wav   – leises Klicken für jeden Schritt am Einsatz-Regler
  * assets/klaenge/musik.m4a   – Hintergrundmusik „Casino-Lounge“, nahtlos wiederholbar (gut 85 s)
  * (assets/klaenge/fanfare.mp3 und hammer1–3.wav sind Aufnahmen und werden hier nicht erzeugt.)
@@ -197,7 +198,8 @@ writeFileSync(join(ordner, 'stapel.wav'), alsWav(stapel));
  * am Ende zu laut). Schluss: Pauke, Trommel und Becken. Der Schlussschlag fällt auf
  * TROMMELWIRBEL_S (= bewegung.trommelwirbel), dann erscheint der Stand.
  */
-const TROMMELWIRBEL_S = 3.6;
+// Seit 23.12. 2 s statt 3,6 s (Wunsch des Nutzers: „Und …“ vor dem Zwischenstand kürzer).
+const TROMMELWIRBEL_S = 2.0;
 const trommel = new Float32Array(Math.floor((TROMMELWIRBEL_S + 1) * RATE));
 {
   const wirbelS = TROMMELWIRBEL_S - 0.05;
@@ -217,6 +219,26 @@ const trommel = new Float32Array(Math.floor((TROMMELWIRBEL_S + 1) * RATE));
   aufLautheit(trommel, -19, Math.floor(0.5 * RATE), Math.floor(wirbelS * RATE));
 }
 writeFileSync(join(ordner, 'trommel.wav'), alsWav(trommel, RATE, null));
+
+/**
+ * Kurzer Spannungs-Klang zum „Und …“ vor jeder Auflösung (Wunsch des Nutzers 23.12.): ein kurzer,
+ * leiser Wirbel auf der kleinen Trommel, der anschwillt und auf SPANNUNG_S (= bewegung.spannungspause)
+ * mit einem weichen Schlag endet. Ohne Becken, damit er nicht wie der große Wirbel klingt.
+ */
+const SPANNUNG_S = 0.8;
+const spannung = new Float32Array(Math.floor((SPANNUNG_S + 0.45) * RATE));
+{
+  const rs = zufall(41);
+  let schlag = 0;
+  for (let t0 = 0.02; t0 < SPANNUNG_S - 0.06; t0 += 1 / 26, schlag += 1) {
+    const laut = (0.35 + 0.65 * (t0 / SPANNUNG_S)) * (schlag % 2 ? 0.85 : 1) * (0.92 + 0.16 * rs());
+    snare(spannung, t0, laut * 0.7, 3000 + schlag, 0.03);
+  }
+  dumpf(spannung, SPANNUNG_S, 80, 0.8, 0.25);
+  snare(spannung, SPANNUNG_S, 0.7, 3999, 0.08);
+  aufLautheit(spannung, -26, 0, Math.floor(SPANNUNG_S * RATE));
+}
+writeFileSync(join(ordner, 'spannung.wav'), alsWav(spannung, RATE, null));
 
 /**
  * Letzte 5 Sekunden des Timers (Wahl des Nutzers 22.12., Probe „Holz steigend“): je Sekunde ein

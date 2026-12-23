@@ -67,7 +67,6 @@ const ABSCHNITTE = [
       'anleitung.lobby.p1',
       'anleitung.lobby.p2',
       'anleitung.lobby.p2b',
-      'anleitung.lobby.p3',
       'anleitung.lobby.p4',
       'anleitung.lobby.p5',
       'anleitung.lobby.p7',

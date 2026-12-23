@@ -3180,3 +3180,81 @@ Format pro Eintrag:
 - **Betrifft:** Ein Handy und Lobby, Hinweis unter der Länge (`SpieleHinweis`), DECISIONS „Eigene Rundenzahl: Finale an oder aus, Spiele wiederholen“
 - **Entscheidung:** Mit eigener Rundenzahl steht ein fetter Hinweis unter der Länge, sobald ausgewählte Spiele bei dieser Spielerzahl nicht gehen, z. B. „Mit 3 Spielern fallen Wer von uns …?, Ganz ehrlich, Exot, Einer Meinung weg (erst ab 4 Spielern).“ Reichen die übrigen Spiele nicht für alle Runden, folgt „Es bleiben 22 Spiele, darum kommen manche mehrmals dran.“ Bleibt nur ein Spiel, heißt es „Es bleibt nur Schätz & Wette, das läuft jetzt am Stück.“ (bei Spielen, die nicht am Stück laufen: „das kommt jetzt jede Runde dran“). Der Hinweis erscheint sofort, z. B. wenn jemand aus der Runde entfernt wird.
 - **Begründung:** Lars am 23.12.2026: Wer mit 4 Spielern 25 Runden wählt und dann einen Spieler entfernt, soll eine kurze Info bekommen, welche Spiele nur ab 4 Personen gehen und dass sich dann ggf. Spiele wiederholen.
+
+## 2026-12-23 · Kürzerer Trommelwirbel und Klang beim kurzen „Und …“
+
+- **Betrifft:** DECISIONS „Trommelwirbel vor dem Zwischenstand nach Lars' Vorbild“, „Neue Klänge“, SPEC 4.4 (Spannungspause), `bewegung.trommelwirbel`, Lobby `TROMMELWIRBEL_MS`
+- **Entscheidung:** Das „Und …“ mit Trommelwirbel vor dem Zwischenstand dauert 2 s statt 3,6 s (gleicher Wirbel, gleich laut, nur kürzer; Schlussschlag bei 2 s, Lobby genauso). Das kurze „Und …“ (0,8 s) vor jeder Auflösung bekommt einen eigenen kurzen Klang `spannung.wav`: leiser, anschwellender Wirbel auf der kleinen Trommel mit weichem Schlag, ohne Becken, leiser als der große Wirbel.
+- **Begründung:** Lars am 23.12.2026: „Generell sollte das und… zu dem Zwischenstand gekürzt werden und bei dem anderen und sollte auch ein kurzer Sound kommen.“
+
+## 2026-12-23 · Klänge getrennt von der Musik ausschalten, auch in der Partie
+
+- **Betrifft:** Einstellungen (Schalter „Sound“ heißt jetzt „Klänge“), Partie-Menü (Ein Handy und Host), Lobby-Menü der Mitspieler
+- **Entscheidung:** Der Schalter „Klänge“ schaltet alle Klänge (Trommelwirbel, Walze, Chips, Timer, Fanfare usw.), die Musik hat ihren eigenen Schalter. Beide stehen jetzt auch im Menü der Partie. Wer „Klänge“ ausschaltet, hört sofort nichts mehr, auch ein Klang, der gerade läuft, hört auf. Die Stimme der Erklärvideos zählt nicht dazu.
+- **Begründung:** Lars am 23.12.2026: „außerdem sollte man einstellen können das man generell außer Musik auch alle Sounds ausstellen kann.“
+
+## 2026-12-23 · Erklärvideos ohne Untertitel, Balken bleibt beim Verlassen stehen
+
+- **Betrifft:** DECISIONS „Erklärvideos zu den Spielen“, `src/erklaerung/ErklaerVideo.tsx`
+- **Entscheidung:** Die Erklärvideos zeigen keinen Text mehr unter dem Bild, nur Bild und Stimme; das Bild wird dadurch größer. Für Bildschirmleser steht der Satz weiter am Bild. Verlässt man die App während eines Videos, hält es an genau der Stelle an (Knopf „Weiter“), Ton, Bild und Balken passen zusammen. Bleibt der Ton mittendrin stehen (z. B. Anruf), gilt das als Pause, nicht als Ende.
+- **Begründung:** Lars am 23.12.2026: „Ich würde außerdem die Texte bei den Videos entfernen das ist zu viel zum lesen.“ und: Der rote Balken war nach dem Verlassen und Zurückkommen durchgelaufen, obwohl das Video noch am Anfang stand.
+
+## 2026-12-23 · „!“ öffnet nur beim Tipp auf das Zeichen
+
+- **Betrifft:** DECISIONS „Info-Knopf in der Auflösung“, „Info-Knopf neben dem Ergebnis“, `SpielerZeile`
+- **Entscheidung:** Das Fenster mit der Chip-Erklärung öffnet nur noch, wenn man das „!“ antippt (Tippfläche um das Zeichen mindestens 48 pt), nicht mehr beim Tipp irgendwo auf die Zeile.
+- **Begründung:** Lars am 23.12.2026: „Das ! Sollte nur das zeigen wenn es angetippt wird nicht beim ganzen feld.“
+
+## 2026-12-23 · Fanfare stoppt beim Verlassen der Siegerehrung
+
+- **Betrifft:** DECISIONS „Fanfare bei der Siegerehrung“, `Podium`, `Endstand`
+- **Entscheidung:** Tippt man „Zum Start“ oder „Revanche“ oder verschwindet die Siegerehrung auf andere Weise, hört die Fanfare sofort auf, auch wenn sie noch nicht zu Ende ist (auch vor einer Werbung).
+- **Begründung:** Lars am 23.12.2026: „Der Sound von der Siegerehrung sollte direkt aufhören wenn man zurück zum Menü geht auch wenn es da noch nicht beendet ist.“
+
+## 2026-12-23 · Dasselbe Spiel mehrmals: ohne Walze weiter
+
+- **Betrifft:** Eigene Rundenzahl mit nur einem Spiel, „Ein Spiel am Stück über mehrere Runden“, Ein Handy und Lobby (`direktWeiter` in `src/engine/partie.ts`)
+- **Entscheidung:** Kommt dasselbe Spiel in der nächsten Runde direkt noch einmal, gibt es weder Walze noch Spielkarte oder Banner: Nach dem Zwischenstand startet die nächste Runde sofort. Das gilt jetzt auch für die Spiele, die nicht am Stück laufen (Summen und die Spiele ohne Durchgänge, z. B. Chipturm, Fachgebiet, Top 10); bei ihnen gibt es wie bisher nach jeder Runde einen Zwischenstand. Vor dem Finale kommt die Spielkarte wie sonst. Muss noch jemand einen Joker ziehen (neuer Spieler), kommt die Spielkarte ebenfalls.
+- **Begründung:** Lars am 23.12.2026: „Wenn man ein Spiel mehrmals spielt, ist noch falsch, es kommt wieder die Walze und alles von vorne. Wie gesagt, das muss weg, und man soll direkt das nächste Mal spielen können.“
+
+## 2026-12-23 · Walze: „?“ gesperrt, Ergebnis bleibt stehen, Spielkarte ohne Springen
+
+- **Betrifft:** „Auslosung als Walze“, Kopfband im Spiel (Ein Handy und Lobby), Spielkarte (`useKnappheit`)
+- **Entscheidung:**
+  - Während des Joker-Ziehens und der Walze ist der „?“-Knopf oben ausgegraut und lässt sich nicht drücken. Danach geht er wie bisher.
+  - Tippen auf die Walze springt sofort auf das geloste Spiel; es bleibt 1,1 s stehen wie am Ende eines normalen Laufs. Ein zweites Tippen geht gleich weiter. In der Lobby sehen die Mitspieler das Ergebnis ebenfalls noch 1,1 s, auch wenn der Host schon weitergeschaltet hat.
+  - Die Spielkarte erscheint erst, wenn feststeht, wie knapp sie gesetzt werden muss, und blendet dann kurz ein (0,15 s). Vorher sah man sie auf kleineren Handys in mehreren Stufen schrumpfen. Spätestens nach 0,9 s ist sie in jedem Fall zu sehen.
+- **Begründung:** Lars am 23.12.2026: „Man sollte während der Spielauslosung auch nicht auf den Fragezeichen-Knopf drücken können, weil man dann schon das Spiel sieht.“ „Immer wenn ein Spiel ausgewählt wird, springt die nächste Seite etwas, bis es passt. Kannst du das verbessern, dass es geschmeidig ist?“ „Mach, wenn eine Sache mit der Walze kam, dass sie dann eine Sekunde dasteht, bevor man auf die nächste Seite geht.“
+
+## 2026-12-23 · Einzelne Spiele nach der Nachtrunde
+
+- **Betrifft:** Halbe-halbe, Was fehlt?, Wundertüte, Umrisse & Flaggen, Buchstabensalat, Top-10-Liste, Emoji-Rätsel (SPEC 6.17), Erfundene Wahrheit, Ich trau mir das zu, Exot, Antwortvergleich (`src/content/antwort.ts`), Anleitung, Store-Texte, Erklärvideos
+- **Entscheidung:**
+  - Halbe-halbe: Das Antippen einer Karte (Teilen oder Nehmen) und „Karte ablegen“ geben einen kurzen Stoß (Haptik).
+  - Was fehlt?: Jede Aufgabe hat gleich viele Symbole, ohne Steigerung: Leicht 12, Mittel 16, Schwer 20 (vorher z. B. Mittel 12, 16, 20). Leicht bleibt bei 12, weil Lars das Spiel insgesamt zu schwer fand (gedeutet: „bei 16 bleiben“ gilt für Mittel). Der Text vor der Aufgabe ist kürzer: „16 Symbole. Tippe oben an, was unten fehlt.“, beim ersten Mal dazu „Die Zeiten zählen zusammen. Falsch kostet 5 Sekunden, beim zweiten Mal ist die Aufgabe verloren.“
+  - Wundertüte: Nach „Zum Dritten …“ steht 1,5 s „Verkauft!“, mit noch einem Hammerschlag und Stoß; danach bietet niemand mehr. In der Lobby wartet der Host dafür 1,5 s länger. Am einen Handy hält bei jeder Tüte ein anderer das Handy (der Reihe nach) und tippt die laut gerufenen Gebote ein, auch seine eigenen. Vor jeder Tüte steht „Gib das Handy Mia.“ mit „Los geht’s“, danach bleiben 15 s bis zum ersten Gebot (Lobby weiter 20 s), nach jedem Gebot weiter 6 s „Zum Ersten, zum Zweiten, zum Dritten“ (Lars' Wahl per Karte).
+  - Umrisse & Flaggen: Am einen Handy kommen nur noch Flaggen (142 Einträge), weil Umrisse ohne Antworten zur Wahl zu schwer waren. In der Lobby bleiben Umrisse dabei.
+  - Buchstabensalat: Bei Zeitende fliegen alle Buchstaben der Lösung nacheinander in die Felder. Vorher flogen nur die ersten beiden: Das Ende des ersten Flugs hielt alle anderen an (`Animated.stagger`), jetzt fliegt jeder Buchstabe für sich. Der Text vor dem ersten Wort ist kürzer.
+  - Top-10-Liste: Am einen Handy kommt vor jedem Zug eines anderen Spielers die übliche Weitergabe („Gib das Handy …“), auch nach einer falschen Antwort. Ist nur noch einer drin, spielt er ohne Weitergabe weiter.
+  - Emoji-Rätsel ist aus dem Spiel genommen, am einen Handy und in der Lobby (Lars: zu schwer). Es bleiben 25 Minispiele; Anleitung, Spielzahl und Store-Texte nennen es nicht mehr. Die Twemoji-Lizenz und das Paket `@twemoji/svg` bleiben für ein späteres Spiel.
+  - Spielkarte „Wundertüte“:
+    - Prinzip: Was ist in der Tüte? Keiner weiß es.
+    - 1. In der Tüte sind 0 bis 500 Chips. 2. Versteigert die Tüte laut, bis höchstens 500 Chips. Wer das Handy hat, tippt an, wer bietet. 3. Wer am meisten bietet, zahlt und bekommt den Inhalt.
+    - Chips: Inhalt minus Gebot. Wer zu viel bietet, macht Minus.
+  - Spielkarte „Was fehlt?“:
+    - Prinzip: Vergleiche zwei Gruppen und finde, was fehlt.
+    - 1. Setze Chips auf den, der am schnellsten ist. 2. Oben stehen Symbole (Leicht 12, Mittel 16, Schwer 20), unten dieselben ohne eines. Merken musst du dir nichts. 3. Tippe oben an, was unten fehlt. 3-mal (am einen Handy ab 6 Spielern 2-mal), die Zeiten zählen zusammen.
+    - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Umrisse & Flaggen“:
+    - Prinzip: Erkenne das Land am Umriss oder an der Flagge.
+    - 1. Das Handy liegt in der Mitte. Eine Flagge erscheint. 2. Wer es weiß, ruft das Land laut. Jeder darf pro Bild einmal rufen. 3. Tippt auf „Auflösen“ und dann auf den, der zuerst richtig gerufen hat. 8 Bilder, es wird immer schwerer.
+    - Chips: +75 pro Treffer. Wer am Ende die meisten hat, bekommt noch +50.
+  - Erfundene Wahrheit: Am einen Handy steht die Uhr beim Erfinden jetzt neben dem Textfeld, wie in der Lobby. Oben im Band fehlt sie dort, weil die Tastatur das Band verdeckt.
+  - Ich trau mir das zu: Auf der Spielkarte steht vorn nicht mehr „2 Themen.“. Beim Bieten steht die Zahl zu Beginn auf dem kleinsten möglichen Gebot (3, danach eins über dem höchsten), nicht mehr auf 5. Bei „Zählt das?“ kommt jede unbekannte Antwort dran, auch wenn das Gebot nach einem „Zählt nicht“ schon verfehlt ist; vorher endete die Prüfung dann sofort.
+  - Exot: Am einen Handy ab 6 Spielern (2 Aufgaben) bringt eine einzigartige richtige Antwort +100 statt +105 (die 105 kamen aus „anderthalbfach von 70“, DECISIONS „Chip-Balance: gute Runde etwa 150“). Doppelt bleibt +30.
+  - Antworten verbessern: Die App verbessert eine Eingabe nur noch selbst, wenn sie mit demselben Buchstaben beginnt wie die Antwort. Vorher wurde bei Exot „Berg mit A“ aus „Zugspitze“ die „Alpspitze“; jetzt zählt „Zugspitze“ dort als falscher Buchstabe. Gilt auch für Top-10-Liste (dort entscheidet dann die Runde mit „Zählt das?“) und für die Spiele mit großzügigem Vergleich (Fünf Hinweise und Ich trau mir das zu, `meintDasselbe`).
+  - Spielkarte „Exot“:
+    - Prinzip: Finde eine richtige Antwort, die sonst keiner hat.
+    - 1. Thema und Anfangsbuchstabe erscheinen, z. B. „Tier mit K“. 2. Schreibe geheim eine Antwort (45 Sekunden). Das Handy geht verdeckt reihum. 3. Alle Antworten werden aufgedeckt. Was nicht in der Liste steht, entscheidet ihr zusammen.
+    - Chips: Richtig und einzigartig +70, richtig, aber doppelt +20. Am einen Handy ab 6 Spielern (nur 2 Aufgaben) +100 und +30. Falsch: 0.
+- **Begründung:** Lars' Nachtrunde am 23.12.2026 („Alles verbessern und alles beachten“): Haptik bei Halbe-halbe, Was fehlt? „zu schwer, eher bei 16 bleiben und bei schwer dann 20 und nicht gesteigert“, Wundertüte „Verkauft“ mit Sound und „der, der das Handy hat, tippt“, Flaggen statt Umrisse am einen Handy, Buchstabensalat „ersten beiden Buchstaben fliegen rein, der Rest ohne Animation“, Top 10 ohne Weitergabe-Animation, Emoji-Rätsel „zu schwer, bitte entfernen“, Erfundene Wahrheit „man sieht keinen Timer“, Ich trau mir das zu „das 2 Themen weg, bei 3 starten“ und „wenn man Nein tippt, werden die anderen übersprungen“, Exot „aus 105 Coins 100“ und „aus Zugspitze wurde Alpspitze“.

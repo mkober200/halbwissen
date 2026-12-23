@@ -31,7 +31,7 @@ describe('Spielnamen trennen', () => {
   });
 
   it('setzt bei Namen mit Bindestrich keinen zweiten', () => {
-    expect(trenneName('Emoji-Rätsel', 9)).toBe('Emoji-\nRätsel');
+    expect(trenneName('Top-10-Liste', 7)).toBe('Top-10-\nListe');
   });
 
   it('hat für jedes lange Wort in einem Spielnamen eine Trennstelle', () => {

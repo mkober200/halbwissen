@@ -20,6 +20,7 @@ import {
 } from '../engine/partie';
 import type { Ergebnis, SpielId } from '../engine/typen';
 import { fehler } from '../engine/typen';
+import { nurFlaggen } from '../games/umrisseFlaggen/logic';
 import { LocalTransport } from '../net/LocalTransport';
 import {
   FluechtigerGespieltSpeicher,
@@ -36,6 +37,11 @@ import {
   type Spielstand,
   type SpielstandSpeicher,
 } from './spielstand';
+
+/** Am einen Handy kommen bei Umrisse & Flaggen nur Flaggen (DECISIONS.md, 23.12.2026). */
+export function einHandyPools(pools: Pools): Pools {
+  return { ...pools, umrisseFlaggen: nurFlaggen(pools.umrisseFlaggen) };
+}
 
 /** Schwierigkeit und 18+ werden beim Start der Partie gewählt (DECISIONS.md); ohne Angabe gilt die gespeicherte Stufe ohne 18+. */
 export type { Einrichtung };
@@ -309,7 +315,7 @@ export async function starteEinHandyPartie(
     spieler: einrichtung.spieler,
     seed: dienste.seed(),
     verlauf,
-    inhalte: inhaltsQuelle(dienste.pools(), gesehen, stufe),
+    inhalte: inhaltsQuelle(einHandyPools(dienste.pools()), gesehen, stufe),
     schwierigkeit: stufe.schwierigkeit,
     // Hausregeln (SPEC 15.2); eine Revanche übernimmt sie mit der Einrichtung.
     joker: einrichtung.joker,

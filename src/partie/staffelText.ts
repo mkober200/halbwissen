@@ -6,7 +6,7 @@
 import type { TFunction } from 'i18next';
 
 import type { RundenId } from '../engine/partie';
-import { BONUS, EMOJI_RAETSEL, RUHIGE_HAND, ZEITRENNEN } from '../engine/scoring';
+import { BONUS, RUHIGE_HAND, ZEITRENNEN } from '../engine/scoring';
 import { boniProPlatz } from '../engine/staffel';
 import { KARTEN } from '../games/karten';
 
@@ -74,9 +74,7 @@ export function kartenChips(t: TFunction, id: RundenId, spielerzahl?: number): s
 }
 
 /** Lobby: Spiele, die nur dort Chips nach Platz vergeben, und ihr Bonus für Platz 1. */
-const LOBBY_STAFFEL_SIEGER: Partial<Record<RundenId, number>> = {
-  emojiRaetsel: EMOJI_RAETSEL.treffer,
-};
+const LOBBY_STAFFEL_SIEGER: Partial<Record<RundenId, number>> = {};
 
 /**
  * Der Chips-Text der Spielkarte in der Lobby, wo er dort anders lautet (`spiele.<id>.lobby.chips`).
@@ -84,7 +82,7 @@ const LOBBY_STAFFEL_SIEGER: Partial<Record<RundenId, number>> = {
  */
 export function lobbyKartenChips(t: TFunction, id: RundenId, spielerzahl?: number): string {
   const sieger = LOBBY_STAFFEL_SIEGER[id];
-  return t(`spiele.${id}.lobby.chips` as 'spiele.emojiRaetsel.lobby.chips', {
+  return t(`spiele.${id}.lobby.chips` as 'spiele.umrisseFlaggen.lobby.chips', {
     staffel: sieger === undefined ? '' : staffelSatz(t, sieger, spielerzahl),
   });
 }

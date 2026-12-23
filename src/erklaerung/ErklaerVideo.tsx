@@ -1,12 +1,13 @@
 /**
  * Abspieler für ein Erklärvideo (DECISIONS.md „Erklärvideos zu den Spielen“): Bilder aus den
- * echten Spielbildschirmen, dazu Elas Stimme und der gesprochene Satz als Untertitel. Kein
- * echtes Video, damit die App klein bleibt: Die Bilder wechseln passend zur Stimme.
+ * echten Spielbildschirmen, dazu Elas Stimme. Kein echtes Video, damit die App klein bleibt: Die
+ * Bilder wechseln passend zur Stimme. Ohne Untertitel (Wunsch des Nutzers 23.12.: zu viel zum
+ * Lesen); der gesprochene Satz steht nur für Bildschirmleser am Bild.
  */
 import { type AudioPlayer, createAudioPlayer } from 'expo-audio';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Image, Modal, StyleSheet, View } from 'react-native';
+import { AppState, Image, Modal, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -93,8 +94,15 @@ function Abspieler({ video, titel, onSchliessen }: Omit<Props, 'sichtbar'>) {
       const jetzt = vomSpieler ? p.currentTime : zeitRef.current + TAKT_MS / 1000;
       const ende = p && p.duration > 0 ? Math.min(p.duration, dauer) : dauer;
       // Am Ende bleibt der Spieler stehen: dann ist das Video vorbei, auch wenn die Zeit knapp
-      // unter der erwarteten Länge liegt.
+      // unter der erwarteten Länge liegt. Steht er mittendrin (Anruf, App im Hintergrund), ist
+      // das eine Pause: Balken und Bild bleiben, wo der Ton steht.
       const steht = vomSpieler && p.playing === false && jetzt > 1;
+      if (steht && jetzt < ende - 1) {
+        zeitRef.current = jetzt;
+        setZeit(jetzt);
+        setZustand('pause');
+        return;
+      }
       if (jetzt >= ende - 0.05 || steht) {
         zeitRef.current = dauer;
         setZeit(dauer);
@@ -106,6 +114,26 @@ function Abspieler({ video, titel, onSchliessen }: Omit<Props, 'sichtbar'>) {
     }, TAKT_MS);
     return () => clearInterval(id);
   }, [zustand, dauer]);
+
+  // Verlässt man die App, hält das Video an der Stelle an und läuft erst mit „Weiter“ weiter
+  // (Wunsch des Nutzers 23.12.: vorher stand der Balken danach am Ende).
+  useEffect(() => {
+    const abo = AppState.addEventListener('change', (stand) => {
+      if (stand === 'active') return;
+      const p = spieler.current;
+      try {
+        p?.pause();
+      } catch {
+        // Ton darf nie hängen bleiben.
+      }
+      if (p && typeof p.currentTime === 'number' && p.currentTime > 0) {
+        zeitRef.current = p.currentTime;
+        setZeit(p.currentTime);
+      }
+      setZustand((z) => (z === 'laeuft' ? 'pause' : z));
+    });
+    return () => abo.remove();
+  }, []);
 
   const umschalten = useCallback(() => {
     const p = spieler.current;
@@ -186,21 +214,18 @@ function Abspieler({ video, titel, onSchliessen }: Omit<Props, 'sichtbar'>) {
             source={szene.bild}
             style={styles.bild}
             resizeMode="contain"
+            accessible
+            accessibilityLabel={szene.text}
             accessibilityIgnoresInvertColors
             testID={`erklaervideo-bild-${index}`}
           />
         </Animated.View>
       </View>
 
-      <View style={styles.untertitel} accessibilityLiveRegion="polite">
-        <Schrift art="textFett" mittig testID="erklaervideo-text">
-          {szene.text}
-        </Schrift>
-      </View>
-
       <View
         style={[styles.leiste, { backgroundColor: farben.linien }]}
         accessibilityRole="progressbar"
+        testID="erklaervideo-balken"
         accessibilityValue={{ min: 0, max: 100, now: Math.round(anteil * 100) }}
       >
         <View
@@ -233,7 +258,6 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   bild: { width: '100%', height: '100%' },
-  untertitel: { minHeight: 96, justifyContent: 'center' },
   leiste: { height: 6, borderRadius: 3, overflow: 'hidden' },
   fuellung: { height: '100%' },
 });
