@@ -62,17 +62,17 @@ export function InnereUhrRunde(props: Props) {
             <FrageKopf
               frage={t('innereUhr.zielKurz', { count: ziel, zahl: formatiereZiel(ziel) })}
             />
-            {/* Nur auf sich selbst (DECISIONS.md): kein Name zu wählen, nur der Einsatz. */}
+            {/* Siegerwette auf jeden, auch auf sich selbst (DECISIONS.md „Innere Uhr: Wette auf jeden“). */}
             <SiegerwetteEingabe
-              spieler={[spielerMitId(spieler, am)]}
+              spieler={z.teilnehmer.map((id) => spielerMitId(spieler, id))}
               chips={spielerMitId(spieler, am).chips}
               frage={t('innereUhr.wetteFrage')}
-              einsatzFrage={t('innereUhr.wetteFrage')}
-              nurEinsatz
-              vorgewaehlt={am}
               knopf={(wette) =>
-                wette.einsatz > 0
-                  ? t('innereUhr.aufMich', { betrag: wette.einsatz })
+                wette.einsatz > 0 && wette.auf
+                  ? t('innereUhr.setzenMit', {
+                      betrag: wette.einsatz,
+                      name: spielerMitId(spieler, wette.auf).name,
+                    })
                   : t('siegerwette.ohne')
               }
               onAbgeben={(wette) => senden({ typ: 'wette', spieler: am, ...wette })}

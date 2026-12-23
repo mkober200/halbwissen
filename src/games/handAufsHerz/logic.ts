@@ -14,6 +14,7 @@ import {
   type Schritt,
   type Schrittergebnis,
   durchgangAus,
+  serieVon,
 } from '../../engine/minispiel';
 import { bonusPosten, type PostenListe } from '../../engine/posten';
 import { BONUS } from '../../engine/scoring';
@@ -112,6 +113,7 @@ export const handAufsHerz: Minispiel<HandAufsHerzZustand, HandAufsHerzAktion, Ha
   saeule: 'soziales',
   minSpieler: 4,
   langsam: true,
+  amStueck: true,
   einstieg: false,
   geheimeSchluessel: ['abgaben', 'ja'],
 
@@ -124,7 +126,10 @@ export const handAufsHerz: Minispiel<HandAufsHerzZustand, HandAufsHerzAktion, Ha
   inhaltsbedarf: fragenAnzahl,
 
   start(kontext, inhalte) {
-    const anzahl = Math.min(inhalte.length, fragenAnzahl(kontext.spieler.length, kontext.modus));
+    const anzahl = Math.min(
+      inhalte.length,
+      fragenAnzahl(kontext.spieler.length, kontext.modus) * serieVon(kontext),
+    );
     return {
       teilnehmer: kontext.spieler.map((s) => s.id),
       fragen: inhalte.slice(0, anzahl),

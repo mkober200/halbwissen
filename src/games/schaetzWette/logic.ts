@@ -9,6 +9,7 @@ import {
   type Schritt,
   type Schrittergebnis,
   durchgangAus,
+  serieVon,
 } from '../../engine/minispiel';
 import { mitGeklautem } from '../../engine/joker';
 import {
@@ -239,6 +240,7 @@ export const schaetzWette: Minispiel<SchaetzWetteZustand, SchaetzWetteAktion, Sc
   saeule: 'wissen',
   minSpieler: 3,
   langsam: true,
+  amStueck: true,
   // Man muss unter Zeitdruck eine Antwort treffen: Zeit halbieren ist erlaubt.
   zeitHalbieren: true,
   einstieg: true,
@@ -253,7 +255,10 @@ export const schaetzWette: Minispiel<SchaetzWetteZustand, SchaetzWetteAktion, Sc
   inhaltsbedarf: fragenAnzahl,
 
   start(kontext, inhalte) {
-    const anzahl = Math.min(inhalte.length, fragenAnzahl(kontext.spieler.length, kontext.modus));
+    const anzahl = Math.min(
+      inhalte.length,
+      fragenAnzahl(kontext.spieler.length, kontext.modus) * serieVon(kontext),
+    );
     return {
       teilnehmer: kontext.spieler.map((s) => s.id),
       fragen: inhalte.slice(0, anzahl),

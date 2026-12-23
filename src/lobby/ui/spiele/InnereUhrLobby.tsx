@@ -46,6 +46,7 @@ export function InnereUhrLobby({ ansicht, eigenes, ich, spieler, pausiert, frist
   if (ansicht.schritt !== 'messen') return null;
   const ziel = ansicht.zielSekunden ?? 10;
   const selbst = spielerMitId(spieler, ich);
+  const teilnehmer = ansicht.teilnehmer.map((id) => spielerMitId(spieler, id));
 
   if (eigenes?.teil === 'wette') {
     return (
@@ -53,17 +54,17 @@ export function InnereUhrLobby({ ansicht, eigenes, ich, spieler, pausiert, frist
         <Schrift art="ueberschrift">
           {t('innereUhr.zielKurz', { count: ziel, zahl: formatiereZiel(ziel) })}
         </Schrift>
-        {/* Nur auf sich selbst (DECISIONS.md): kein Name zu wählen, nur der Einsatz. */}
+        {/* Siegerwette auf jeden, auch auf sich selbst (DECISIONS.md „Innere Uhr: Wette auf jeden“). */}
         <SiegerwetteEingabe
-          spieler={[selbst]}
+          spieler={teilnehmer}
           chips={selbst.chips}
           frage={t('innereUhr.wetteFrage')}
-          einsatzFrage={t('innereUhr.wetteFrage')}
-          nurEinsatz
-          vorgewaehlt={ich}
           knopf={(wette) =>
-            wette.einsatz > 0
-              ? t('innereUhr.aufMich', { betrag: wette.einsatz })
+            wette.einsatz > 0 && wette.auf
+              ? t('innereUhr.setzenMit', {
+                  betrag: wette.einsatz,
+                  name: spielerMitId(spieler, wette.auf).name,
+                })
               : t('siegerwette.ohne')
           }
           onAbgeben={(wette) => senden({ typ: 'wette', spieler: ich, ...wette })}
@@ -90,8 +91,11 @@ export function InnereUhrLobby({ ansicht, eigenes, ich, spieler, pausiert, frist
   const wette = eigenes?.eigeneWette;
   const abgegeben = !eigenes
     ? undefined
-    : wette && wette.einsatz > 0
-      ? t('innereUhr.aufMich', { betrag: wette.einsatz })
+    : wette && wette.einsatz > 0 && wette.auf
+      ? t('innereUhr.setzenMit', {
+          betrag: wette.einsatz,
+          name: spielerMitId(spieler, wette.auf).name,
+        })
       : null;
   return (
     <Warten

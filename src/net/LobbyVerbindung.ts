@@ -12,6 +12,10 @@ import { HostSitzung } from './HostSitzung';
 import type { LobbySicht, PartieAnleger, Sitzung } from './sitzung';
 import type { Uhr } from './uhr';
 
+/** So oft und in diesem Abstand versucht ein neuer Host, den gesicherten Stand zu laden. */
+export const SNAPSHOT_VERSUCHE = 6;
+export const SNAPSHOT_NOCHMAL_MS = 1_000;
+
 export type VerbindungsOptionen = {
   dienst: LobbyDienst;
   zugang: RaumZugang;
@@ -28,10 +32,19 @@ export class LobbyVerbindung implements Sitzung {
 
   constructor(o: VerbindungsOptionen) {
     this.o = o;
-    this.sitzung =
-      o.zugang.raum.hostId === o.zugang.ich
-        ? this.alsHost(o.zugang.raum)
-        : this.alsGast(o.zugang.raum);
+    const { raum, ich } = o.zugang;
+    if (raum.hostId === ich && raum.status === 'partie') {
+      // Die App des Hosts wurde mitten in der Partie neu gestartet: Erst den gesicherten Stand
+      // holen, dann als Host weiterspielen. Sonst begänne der Raum wieder im Warteraum und die
+      // Partie wäre für alle weg (DECISIONS.md „Lobby: Hänger-Jagd“). Bis dahin zeigt dieses
+      // Handy nur den Raum.
+      const platzhalter = this.alsGast(raum);
+      platzhalter.schliesse();
+      this.sitzung = platzhalter;
+      void this.werdeHost(raum);
+    } else {
+      this.sitzung = raum.hostId === ich ? this.alsHost(raum) : this.alsGast(raum);
+    }
     this.haengeAn();
   }
 
@@ -71,10 +84,16 @@ export class LobbyVerbindung implements Sitzung {
 
   /** `claim_host` hat geklappt: letzten Snapshot laden und als Host weiterspielen (SPEC 18.4). */
   private async werdeHost(raum: Raum): Promise<void> {
-    const snapshot = await this.o.dienst.ladeSnapshot(raum.code);
+    // Klappt das Laden gerade nicht (kurz kein Netz), noch einmal versuchen: Ein neuer Host ohne
+    // Stand würde die Partie für alle beenden.
+    let snapshot = await this.o.dienst.ladeSnapshot(raum.code);
+    for (let versuch = 1; !snapshot.ok && versuch < SNAPSHOT_VERSUCHE; versuch += 1) {
+      await new Promise<void>((weiter) => this.o.uhr.nach(SNAPSHOT_NOCHMAL_MS, weiter));
+      if (this.geschlossen) return;
+      snapshot = await this.o.dienst.ladeSnapshot(raum.code);
+    }
     if (this.geschlossen) return;
-    // Was der alte Host zuletzt gesendet hat, ist nicht verloren, wenn der Snapshot fehlt:
-    // Dann beginnt der Raum wieder im Warteraum.
+    // Gibt es keinen Snapshot, beginnt der Raum wieder im Warteraum.
     this.sitzung = this.alsHost(raum, snapshot.ok ? snapshot.wert : null);
     this.haengeAn();
     this.melde();

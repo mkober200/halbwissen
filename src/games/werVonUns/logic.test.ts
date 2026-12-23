@@ -17,7 +17,7 @@ const abgabe = (s: string, stimme: string, einsatz = 0): WerVonUnsAktion => ({
 });
 
 describe('Wer von uns …? (SPEC 6.11)', () => {
-  it('gibt +50, wenn die eigene Stimme an die Spitze ging (Stimme = Tipp)', () => {
+  it('gibt +100, wenn die eigene Stimme an die Spitze ging (Stimme = Tipp)', () => {
     const { zustand, chips } = spieleRunde(werVonUns, start(), spieler, [
       abgabe('s1', 's2'),
       abgabe('s2', 's2'),
@@ -28,10 +28,10 @@ describe('Wer von uns …? (SPEC 6.11)', () => {
       stimmenProPerson: { s1: 1, s2: 3, s3: 0, s4: 0 },
       spitze: ['s2'],
     });
-    expect(chips).toEqual({ s1: 50, s2: 50, s4: 50 });
+    expect(chips).toEqual({ s1: 100, s2: 100, s4: 100 });
   });
 
-  it('zahlt richtige Tipps doppelt, zusätzlich zu den +50', () => {
+  it('zahlt richtige Tipps doppelt, zusätzlich zu den +100', () => {
     const { chips, zustand } = spieleRunde(werVonUns, start(), spieler, [
       abgabe('s1', 's2', 200),
       abgabe('s2', 's2', 150),
@@ -39,7 +39,7 @@ describe('Wer von uns …? (SPEC 6.11)', () => {
       abgabe('s4', 's2', 0),
     ]);
     // s1 und s2 lagen richtig: +200 und +150. s3 verliert 100.
-    expect(chips).toEqual({ s1: 50 + 200, s2: 50 + 150, s3: -100, s4: 50 });
+    expect(chips).toEqual({ s1: 100 + 200, s2: 100 + 150, s3: -100, s4: 100 });
     expect(werVonUns.statistik(zustand)).toMatchObject({
       s1: { richtigerTipp: 1, einsatzSumme: 200 },
       s3: { einsatzSumme: 100 },
@@ -142,7 +142,7 @@ describe('Wer von uns …? (SPEC 6.11)', () => {
     const ohne = werVonUns.spielerEntfernt(z, 's4', { spieler: spieler.slice(0, 3), chips: {} });
     expect(ohne.zustand.schritt).toBe('aufloesung');
     expect(ohne.zustand.ergebnisse[0]?.stimmenProPerson).toEqual({ s1: 2, s2: 0, s3: 0 });
-    expect(ohne.chips).toEqual({ s2: 50, s3: 50 });
+    expect(ohne.chips).toEqual({ s2: 100, s3: 100 });
   });
 
   it('Ein Handy kürzer: 3 Fragen, 5–8 Spieler 2, ab 9 Spielern 1', () => {

@@ -16,6 +16,7 @@ import {
   type Schritt,
   type Schrittergebnis,
   durchgangAus,
+  serieVon,
 } from '../../engine/minispiel';
 import { REAKTION } from '../../engine/scoring';
 import {
@@ -149,10 +150,11 @@ export function duellSieger(duell: Duell): SpielerId | null | undefined {
 export function loseDuelle(
   teilnehmer: readonly SpielerId[],
   zufall: Zufall,
+  bloecke = 1,
 ): [SpielerId, SpielerId][] {
   const duelle: [SpielerId, SpielerId][] = [];
   const anzahl: Record<SpielerId, number> = Object.fromEntries(teilnehmer.map((id) => [id, 0]));
-  for (let i = 0; i < REAKTION.duelleMax && teilnehmer.length >= 2; i += 1) {
+  for (let i = 0; i < REAKTION.duelleMax * bloecke && teilnehmer.length >= 2; i += 1) {
     // Gemischt, dann stabil nach Zahl der Duelle sortiert: Wer noch keins hatte, ist vorn.
     const reihe = zufall.mischen(teilnehmer).sort((x, y) => (anzahl[x] ?? 0) - (anzahl[y] ?? 0));
     const [a, b] = reihe as [SpielerId, SpielerId];
@@ -248,6 +250,7 @@ export const reaktion: Minispiel<ReaktionZustand, ReaktionAktion> = {
   saeule: 'skill',
   minSpieler: 3,
   langsam: false,
+  amStueck: true,
   einstieg: false,
   geheimeSchluessel: ['wetten', 'wartezeiten'],
 
@@ -260,7 +263,7 @@ export const reaktion: Minispiel<ReaktionZustand, ReaktionAktion> = {
 
   start(kontext, _inhalte, zufall) {
     const teilnehmer = kontext.spieler.map((s) => s.id);
-    const duelle = loseDuelle(teilnehmer, zufall).map(([a, b]) =>
+    const duelle = loseDuelle(teilnehmer, zufall, serieVon(kontext)).map(([a, b]) =>
       neuesDuell(a, b, teilnehmer, zufall),
     );
     return weiterImDuell({ teilnehmer, duelle, aktuell: 0, schritt: 'wetten' });

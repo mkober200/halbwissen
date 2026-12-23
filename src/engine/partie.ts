@@ -68,9 +68,24 @@ import { Zufall } from './zufall';
 
 export type RundenId = SpielId | 'finale';
 
-export type RundenPlan = { id: RundenId; inhalte: readonly MitId[] };
+export type RundenPlan = {
+  id: RundenId;
+  inhalte: readonly MitId[];
+  /**
+   * Eigene Rundenzahl: So viele Runden spielt dieses Spiel am Stück (DECISIONS.md „Ein Spiel am
+   * Stück über mehrere Runden“). Die Inhalte reichen für alle. Fehlt = 1.
+   */
+  bloecke?: number;
+  /** Diese Runde setzt das Spiel davor fort: keine Spielkarte, es geht nach dem Zwischenstand weiter. */
+  fortsetzung?: true;
+};
 
-export type LaufendeRunde = { id: RundenId; zustand: unknown };
+export type LaufendeRunde = {
+  id: RundenId;
+  zustand: unknown;
+  /** Am Stück: so viele Durchgänge je Runde; danach kommt ein Zwischenstand. Fehlt = keine Pause. */
+  block?: number;
+};
 
 export type PartiePhase = 'spielkarte' | 'spiel' | 'zwischenstand' | 'stechen' | 'endstand';
 
@@ -301,7 +316,13 @@ export function neuePartie(e: PartieEinrichtung): Ergebnis<PartieZustand> {
       const inhalte = bedarf === 0 ? [] : e.inhalte(id, bedarf, benutzt, zufall);
       if (bedarf > 0 && inhalte.length < bedarf) break;
       for (const eintrag of inhalte) benutzt.add(eintrag.id);
-      plan.push({ id, inhalte });
+      // Dasselbe Spiel direkt noch einmal: Es läuft am Stück weiter, statt neu anzufangen.
+      const kopf = serienKopf(plan, plan.length - 1);
+      if (MINISPIELE[id].amStueck && kopf !== null && plan[kopf]!.id === id) {
+        const k = plan[kopf]!;
+        plan[kopf] = { ...k, inhalte: [...k.inhalte, ...inhalte], bloecke: (k.bloecke ?? 1) + 1 };
+        plan.push({ id, inhalte: [], fortsetzung: true });
+      } else plan.push({ id, inhalte });
     }
   }
   const spiele = [...new Set(gewaehlt)];
@@ -363,6 +384,13 @@ export function neuePartie(e: PartieEinrichtung): Ergebnis<PartieZustand> {
     schwierigkeit: e.schwierigkeit ?? 2,
   };
   return erfolg({ ...start, vorspann: vorspannFuer(start) });
+}
+
+/** Die erste Runde der Serie, zu der die Runde an `index` gehört; null ohne Runde. */
+function serienKopf(plan: readonly RundenPlan[], index: number): number | null {
+  let i = index;
+  while (i > 0 && plan[i]?.fortsetzung) i -= 1;
+  return plan[i] ? i : null;
 }
 
 /** Der größte Inhaltsbedarf eines Spiels über alle erlaubten Spielerzahlen. */
@@ -474,8 +502,15 @@ function rundeBeendet(z: PartieZustand): PartieZustand {
     z,
   );
   if (z.runde.id === 'finale') return endeNachFinale({ ...z, statistik });
+  // Am Stück, aber früher fertig (zu wenig Inhalt): Die übrigen Fortsetzungen fallen weg.
+  let ende = z.rundeIndex + 1;
+  while (z.plan[ende]?.fortsetzung) ende += 1;
+  const plan =
+    ende > z.rundeIndex + 1
+      ? [...z.plan.slice(0, z.rundeIndex + 1), ...z.plan.slice(ende)]
+      : z.plan;
   // Wer offline war und wieder da ist, steht ab jetzt wieder im Zwischenstand.
-  return { ...mitRueckkehrern(z), statistik, phase: 'zwischenstand' };
+  return { ...mitRueckkehrern({ ...z, plan }), statistik, phase: 'zwischenstand' };
 }
 
 /**
@@ -520,7 +555,50 @@ function nachRundenschritt(
     statistik = fuegeStatistikHinzu(statistik, extra);
   }
   const neu = { ...z, runde, statistik, spieler: wendeChipsAn(z.spieler, chips) };
-  return rundenlogik(runde.id).fertig(runde.zustand) ? rundeBeendet(neu) : neu;
+  if (rundenlogik(runde.id).fertig(runde.zustand)) return rundeBeendet(neu);
+  return blockZuEnde(z, neu) ? zumBlockZwischenstand(neu) : neu;
+}
+
+/**
+ * Am Stück (DECISIONS.md „Ein Spiel am Stück über mehrere Runden“): Ist gerade ein Block von
+ * Durchgängen zu Ende gegangen und kommt eine Fortsetzung, gibt es einen Zwischenstand.
+ */
+function blockZuEnde(vorher: PartieZustand, nachher: PartieZustand): boolean {
+  const block = nachher.runde?.block;
+  if (!block || !vorher.runde || !nachher.plan[nachher.rundeIndex + 1]?.fortsetzung) return false;
+  const alt = durchgangDerRunde(vorher);
+  const neu = durchgangDerRunde(nachher);
+  if (!alt || !neu || neu.nummer <= alt.nummer) return false;
+  return alt.nummer % block === 0;
+}
+
+/**
+ * Zwischenstand mitten im Spiel: Das Spiel bleibt stehen und läuft nach „Weiter“ ohne Spielkarte
+ * weiter. Wer wartet oder zurückkommt, steigt erst nach dem ganzen Spiel ein.
+ */
+function zumBlockZwischenstand(z: PartieZustand): PartieZustand {
+  return { ...z, statistik: merkeVerlust(z.statistik, z), phase: 'zwischenstand' };
+}
+
+/** Zwischenstand mitten in einem Spiel am Stück: Danach läuft dasselbe Spiel weiter. */
+export function laeuftWeiter(z: PartieZustand): boolean {
+  return z.phase === 'zwischenstand' && !!z.runde && !!z.plan[z.rundeIndex + 1]?.fortsetzung;
+}
+
+/** Nach dem Zwischenstand eines Blocks: dasselbe Spiel läuft in der nächsten Runde weiter. */
+function setzeFort(z: PartieZustand): PartieZustand {
+  // Rettungsring zu Beginn jeder Runde (SPEC 5).
+  const rettungsring = z.spieler.filter((s) => s.chips === 0).map((s) => s.id);
+  const spieler = z.spieler.map((s) => (s.chips === 0 ? { ...s, chips: RETTUNGSRING } : s));
+  return {
+    ...z,
+    rundeIndex: z.rundeIndex + 1,
+    spieler,
+    rettungsring,
+    chipsVorRunde: chipsVon(z.spieler),
+    phase: 'spiel',
+    bereit: [],
+  };
 }
 
 function starteRunde(z: PartieZustand): PartieZustand {
@@ -544,7 +622,11 @@ function starteRunde(z: PartieZustand): PartieZustand {
   const inhalte =
     plan.id === 'finale'
       ? plan.inhalte
-      : plan.inhalte.slice(0, MINISPIELE[plan.id].inhaltsbedarf(spieler.length, z.modus));
+      : plan.inhalte.slice(
+          0,
+          MINISPIELE[plan.id].inhaltsbedarf(spieler.length, z.modus) * (plan.bloecke ?? 1),
+        );
+  const serie = plan.id !== 'finale' && MINISPIELE[plan.id].amStueck ? (plan.bloecke ?? 1) : 1;
   // Antwort klauen nur, wo das Spiel es erlaubt (SPEC 8).
   const klauen =
     plan.id !== 'finale' && MINISPIELE[plan.id].antwortKlauen ? klauPaare(z.joker) : {};
@@ -554,6 +636,7 @@ function starteRunde(z: PartieZustand): PartieZustand {
       modus: z.modus,
       schwierigkeit: z.schwierigkeit ?? 2,
       ...(Object.keys(klauen).length > 0 ? { klauen } : {}),
+      ...(serie > 1 ? { serie } : {}),
     },
     inhalte,
     zufall,
@@ -562,7 +645,10 @@ function starteRunde(z: PartieZustand): PartieZustand {
   const karten = { ...z.joker.karten };
   // Wer zurückkommt, behält seine Karte, auch eine schon benutzte.
   if (z.joker.an) for (const s of nachruecker) karten[s.id] ??= neueKarte(z.zufall, s.id);
-  const runde: LaufendeRunde = { id: plan.id, zustand };
+  // Am Stück: so viele Durchgänge je Runde, danach ein Zwischenstand.
+  const alle = serie > 1 ? (logik.durchgang?.(zustand)?.anzahl ?? 0) : 0;
+  const block = alle > 0 ? Math.ceil(alle / serie) : 0;
+  const runde: LaufendeRunde = { id: plan.id, zustand, ...(block > 0 ? { block } : {}) };
   const neu: PartieZustand = {
     ...z,
     plan: z.plan.map((p, i) => (i === z.rundeIndex ? { ...p, inhalte } : p)),
@@ -655,6 +741,8 @@ export function vetoUebrig(z: PartieZustand): SpielId[] {
 export function vetoKandidaten(z: PartieZustand): SpielId[] {
   const moeglich = vetoUebrig(z);
   if (moeglich.length === 0) return [];
+  // Ein Spiel am Stück lässt sich nicht als Ganzes tauschen.
+  if ((z.plan[z.rundeIndex]?.bloecke ?? 1) > 1) return [];
   const saeuleVon = (p: RundenPlan | undefined) =>
     p && p.id !== 'finale' ? MINISPIELE[p.id].saeule : null;
   const davor = saeuleVon(z.plan[z.rundeIndex - 1]);
@@ -801,10 +889,10 @@ function nimmHeraus(z: PartieZustand, id: SpielerId): Ergebnis<PartieZustand> {
   if (!z.spieler.some((s) => s.id === id)) return fehler('unbekannter-spieler');
   if (z.spieler.length - 1 < SPIELER_MIN) return fehler('zu-wenige-spieler');
   let neu: PartieZustand = { ...z, spieler: z.spieler.filter((s) => s.id !== id) };
-  if (z.phase === 'spiel' && z.runde) {
+  if ((z.phase === 'spiel' || laeuftWeiter(z)) && z.runde) {
     const logik = rundenlogik(z.runde.id);
     const { zustand, chips } = logik.spielerEntfernt(z.runde.zustand, id, kontextVon(neu));
-    neu = nachRundenschritt(neu, { id: z.runde.id, zustand }, chips);
+    neu = nachRundenschritt(neu, { ...z.runde, zustand }, chips);
   }
   if (neu.phase === 'spielkarte') {
     neu = startWennAlleBereit({
@@ -904,12 +992,14 @@ export function reducePartie(z: PartieZustand, aktion: PartieAktion): Ergebnis<P
       const ergebnis = logik.reduce(z.runde.zustand, eingabe, kontextVon(z));
       if (!ergebnis.ok) return ergebnis;
       const { zustand, chips } = ergebnis.wert;
-      return erfolg(nachRundenschritt(z, { id: z.runde.id, zustand }, chips));
+      return erfolg(nachRundenschritt(z, { ...z.runde, zustand }, chips));
     }
 
     case 'weiter': {
       if (z.phase !== 'zwischenstand') return fehler('falsche-phase');
       if (z.pausiert) return fehler('pausiert');
+      // Am Stück: Das Spiel läuft ohne Spielkarte weiter.
+      if (laeuftWeiter(z)) return erfolg(setzeFort(z));
       const naechste = z.rundeIndex + 1;
       const neu: PartieZustand = {
         ...z,
@@ -973,7 +1063,9 @@ export function reducePartie(z: PartieZustand, aktion: PartieAktion): Ergebnis<P
       // der Spielkarte (das Spiel hat noch nicht begonnen) ist er sofort wieder dabei
       // (DECISIONS.md „Lobby: Hängenbleiben und Wiedereinstieg“).
       return erfolg(
-        z.phase === 'zwischenstand' || z.phase === 'spielkarte' ? mitRueckkehrern(neu) : neu,
+        (z.phase === 'zwischenstand' && !laeuftWeiter(z)) || z.phase === 'spielkarte'
+          ? mitRueckkehrern(neu)
+          : neu,
       );
     }
 

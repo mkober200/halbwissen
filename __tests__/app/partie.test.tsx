@@ -355,8 +355,7 @@ async function schritt(): Promise<void> {
         return druecke('uhr-stopp');
       }
       if (name === 'wetten') {
-        // Nur auf sich selbst: kein Name, nur der Einsatz (hier 0).
-        expect(screen.queryByTestId('wette-ziel-s2')).toBeNull();
+        // Siegerwette auf jeden: die Namen stehen zur Wahl (hier ohne Einsatz).
         return druecke('wette-abgeben');
       }
       return druecke('partie-weiter');

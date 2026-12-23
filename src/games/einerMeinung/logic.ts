@@ -248,6 +248,7 @@ export const einerMeinung: Minispiel<EinerMeinungZustand, EinerMeinungAktion, Fr
   // Zu dritt wenig Sinn (DECISIONS.md „Exot und Einer Meinung erst ab 4 Spielern“).
   minSpieler: 4,
   langsam: true,
+  amStueck: true,
   einstieg: false,
   geheimeSchluessel: ['eingaben'],
 

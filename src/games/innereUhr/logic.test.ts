@@ -114,6 +114,16 @@ describe('Innere Uhr (SPEC 6.16 mit Siegerwette)', () => {
     });
   });
 
+  it('zahlt auch eine Wette auf einen anderen doppelt (Siegerwette)', () => {
+    const { chips } = spieleRunde(innereUhr, start(), spieler, [
+      ...zug('s1', 12_000, 's2', 100),
+      ...zug('s2', 10_040, 's1', 50),
+      ...zug('s3', 9_000, 's2', 30),
+    ]);
+    // s2 am genauesten +150, s3 Zweiter +75. s1 und s3 setzten richtig auf s2, s2 falsch auf s1.
+    expect(chips).toEqual({ s1: 100, s2: 150 - 50, s3: 75 + 30 });
+  });
+
   it('wettet geheim vor der eigenen Messung, im selben Zug', () => {
     const k = { spieler, chips: { s1: 1000, s2: 1000, s3: 1000 } };
     expect(innereUhr.schritt(start())).toMatchObject({ name: 'wetten', geheim: true });
@@ -131,12 +141,10 @@ describe('Innere Uhr (SPEC 6.16 mit Siegerwette)', () => {
     });
   });
 
-  it('erlaubt die Wette nur auf sich selbst, damit niemand absichtlich schlecht stoppt', () => {
+  it('erlaubt die Wette auf jeden Teilnehmer, auch auf sich selbst', () => {
     const k = { spieler, chips: { s1: 1000, s2: 1000, s3: 1000 } };
-    expect(innereUhr.reduce(start(), wette('s1', 's2', 100), k)).toEqual({
-      ok: false,
-      grund: 'nur-auf-sich-selbst',
-    });
+    expect(innereUhr.reduce(start(), wette('s1', 's2', 100), k).ok).toBe(true);
+    expect(innereUhr.reduce(start(), wette('s1', 'fremd', 100), k).ok).toBe(false);
     expect(innereUhr.reduce(start(), wette('s1', 's1', 100), k).ok).toBe(true);
     expect(innereUhr.reduce(start(), wette('s1', null, 0), k).ok).toBe(true);
   });

@@ -13,6 +13,8 @@ import {
   type Schritt,
   type Schrittergebnis,
   durchgangAus,
+  serieVon,
+  spielerInBloecken,
 } from '../../engine/minispiel';
 import {
   BONUS,
@@ -165,6 +167,7 @@ export const glaubstDuMir: Minispiel<GlaubstDuMirZustand, GlaubstDuMirAktion, Be
   saeule: 'bluff',
   minSpieler: 3,
   langsam: false,
+  amStueck: true,
   einstieg: false,
   geheimeSchluessel: ['runden', 'wahr', 'erklaerung'],
 
@@ -177,7 +180,12 @@ export const glaubstDuMir: Minispiel<GlaubstDuMirZustand, GlaubstDuMirAktion, Be
 
   start(kontext, inhalte, zufall) {
     const teilnehmer = kontext.spieler.map((s) => s.id);
-    const sprecher = zufall.mischen(teilnehmer).slice(0, sprecherAnzahl(kontext.modus));
+    const sprecher = spielerInBloecken(
+      teilnehmer,
+      sprecherAnzahl(kontext.modus),
+      serieVon(kontext),
+      zufall,
+    );
     const runden = sprecher
       .slice(0, inhalte.length)
       .map((id, i) => ({ sprecher: id, behauptung: inhalte[i] as Behauptung }));

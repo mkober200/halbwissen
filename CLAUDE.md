@@ -57,6 +57,7 @@ Lies vor jeder Aufgabe die betroffenen Abschnitte. Offene Entscheidungen stehen 
 - npm run icons – Logo-Schriftzug, App-Icon und Splash-Bilder neu erzeugen
 - npm run contrast:check – alle benutzten Farbpaare gegen WCAG AA prüfen (hell und dunkel)
 - npm run sim [anzahl] – Bot-Simulation, Standard 1.000 Partien; Exit-Code 1 bei Hänger oder Regelverstoß
+- npm run lobby:haenger [partienProSpiel] – Hänger-Jagd in der Lobby: jedes Spiel mit simulierten Handys, die ausfallen und wiederkommen (Standard 20 je Spiel, etwa 1 Minute; nach Änderungen an `src/net` oder der Lobby laufen lassen; Exit-Code 1, wenn ein Handy stehen bleibt)
 - npm run test:firebase – Lobby gegen den lokalen Firebase-Emulator prüfen (echte Bibliothek, echte Regeln; braucht Java, läuft etwa 1 Minute, nicht Teil von `npm run check`)
 - npm run test:firebase:echt – dasselbe gegen das echte Firebase-Projekt (nur wenn die drei EXPO_PUBLIC_FIREBASE_*-Werte in der Umgebung stehen; Test-Räume werden wieder gelöscht)
 - npm run erklaerungen – Erklärvideos prüfen; mit `-- --vertonen [spiel]` geänderte Sprechtexte mit ElevenLabs vertonen (kostet Zeichen, nur mit Ja des Nutzers; in Claude-Projekten mit `NODE_USE_ENV_PROXY=1` davor)

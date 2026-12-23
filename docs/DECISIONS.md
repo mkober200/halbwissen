@@ -3121,3 +3121,44 @@ Format pro Eintrag:
 - **Betrifft:** DECISIONS „Partielänge: 6, 8 oder 10 Runden, frei mit Vollversion“, Hausregeln (SPEC 15.2), SPEC 4.3
 - **Entscheidung:** Zur eigenen Rundenzahl (nur Vollversion) gibt es den Schalter „Finale am Ende“, erst an. Aus: Jede eingestellte Runde ist ein Spiel, nach der letzten geht es direkt zur Siegerehrung (bei Gleichstand an der Spitze wie bisher ins Stechen). Sind weniger Spiele an als Runden, kommen die ausgelosten Spiele reihum noch einmal dran, jedes Mal mit neuen Inhalten; so geht auch ein einzelnes Spiel über mehrere Runden. Vorher war die Partie dann einfach kürzer. Ohne eigene Rundenzahl (Kurz, Normal, Lang) bleibt alles wie bisher: kein Spiel doppelt, immer mit Finale. In der Lobby gilt das Handy des Hosts. Die Dauer-Prognose rechnet beides mit.
 - **Begründung:** Lars am 22.12.2026: „man kann in der Vollversion, wenn man ein einzelnes Spiel oder mehrere auswählt, auch sagen, wie viele Runden man spielen möchte und mit oder ohne Finale am Ende“.
+
+## 2026-12-22 · Lobby: Hänger-Jagd
+
+- **Betrifft:** Lobby (`src/net/LobbyVerbindung.ts`, `src/net/HostSitzung.ts`, `src/net/GastSitzung.ts`), neue Prüfung `npm run lobby:haenger` (`src/net/haengerjagd.ts`, `scripts/lobby-haenger.ts`), `npm run test:firebase`.
+- **Entscheidung:** Eine neue Prüfung spielt für jedes Spiel ganze Partien mit 4 bis 8 simulierten Handys über die Firebase-Anbindung der App, zwei Partien nacheinander im selben Raum. Dabei fallen ständig Handys aus und kommen wieder: kurzes und langes Funkloch, App geschlossen und neu geöffnet, Raum verlassen und mit dem Code zurück, alles auch beim Host. Nach jedem Schritt muss jedes verbundene Handy spätestens nach 6 Sekunden den Stand des Hosts zeigen, seine eigene Sicht haben und darf keinen leeren Bildschirm zeigen. Drei Fehler hat sie gefunden, alle sind behoben:
+  1. Startete die App des Hosts mitten in der Partie neu (vom Handy beendet, abgestürzt, weggewischt) und kam er vor dem Host-Wechsel zurück, begann der Raum wieder im Warteraum: Die Partie war für alle weg. Jetzt lädt sein Handy zuerst den gesicherten Stand und spielt als Host weiter. Klappt das Laden gerade nicht, versucht es das bis zu sechsmal im Abstand von einer Sekunde; das gilt auch beim Host-Wechsel.
+  2. Nach einem Neustart der App des Hosts zählte seine neue Sitzung die Stände wieder von vorn (oder ab dem letzten gesicherten Stand). Die Handys der anderen hielten sie für veraltet und blieben stehen, bis die Zählung aufgeholt hatte; nach einer beendeten Partie erschien die nächste Partie bei niemandem. Jetzt zählt jede Host-Sitzung ab der Uhrzeit weiter und liegt damit immer über allem, was dieses Handy früher gesendet hat.
+  3. Wer aussetzte oder auf das nächste Spiel wartete und seine App neu startete, bekam seine letzte eigene Sicht von vorher noch einmal und sah einen alten Zug, bis sich der Stand das nächste Mal änderte. Jetzt gilt eine eigene Sicht nur, wenn man mitspielt oder sie neuer ist als der Stand. Auch das Host-Handy zeigt nichts Eigenes, solange sein Spieler nicht mitspielt.
+- **Begründung:** Lars' Testrunde am 22.12.: Zweimal blieb ein einzelnes Handy stehen. Er will solche Hänger finden, bevor sie beim Spielen stören (Projekt-Chat 22.12. 23:25 MEZ: „ja mach 1 und 2“). Die Prüfung läuft nicht in `npm run check` (40 Partien je Spiel dauern gut zwei Minuten); ein kurzer Lauf mit 12 Partien ist Teil der Tests. Nicht abgedeckt sind die Bildschirme selbst (die Bots tippen nicht auf Knöpfe) und echte Handys.
+
+## 2026-12-23 · Wer von uns …?: richtiger Tipp +100
+
+- **Betrifft:** SPEC 6.11, DECISIONS „Chips im Gleichgewicht“, src/engine/scoring.ts (`BONUS.richtigerTipp`)
+- **Entscheidung:** Wer auf den Spieler mit den meisten Stimmen getippt hat, bekommt +100 statt +50. Alles andere bleibt: kein Bonus bei Gleichstand an der Spitze, Wette doppelt oder nichts, bei lauter gleichen Stimmen Einsatz zurück, gleiche Zahl an Fragen. Andere Spiele ändern sich nicht (der Wert wird nur hier benutzt).
+  - Spielkarte „Wer von uns …?“:
+    - Prinzip: Wer aus der Runde passt am besten?
+    - 1. Lies die Frage. 2. Stimme geheim für jemanden und setze Chips darauf, dass er die meisten Stimmen bekommt. 3. Wer die meisten Stimmen hat, wird aufgedeckt. Wer für wen gestimmt hat, bleibt geheim.
+    - Chips: Auf den mit den meisten Stimmen getippt +100, bei Gleichstand nicht. Wetten: richtig doppelt, falsch weg. Haben alle gleich viele Stimmen, bekommt jeder seinen Einsatz zurück.
+- **Begründung:** Nachrechnung der Chips am 22.12.2026: Wer von uns brachte im Schnitt nur etwa 60 (4 Spieler) bzw. 30 Chips (6 und 8 Spieler) und lag damit klar hinten. Lars wählte per Karte „Ja, +100“. Damit im Schnitt etwa 115 / 60 / 65 (Lobby) und im Mittelfeld. Spielkarte und Erklärung (Text, Chips-Bild, Stimme) angepasst.
+
+## 2026-12-23 · Innere Uhr: Wette auf jeden
+
+- **Betrifft:** DECISIONS „Innere Uhr: Wette nur auf sich selbst“ (überholt), Spielkarte „Innere Uhr“, Erklärung
+- **Entscheidung:** Bei Innere Uhr setzt man wie bei Chipturm, Ruhige Hand, Was fehlt?, Buchstabensalat und Höher oder tiefer darauf, wer am genauesten stoppt, auch auf sich selbst (Siegerwette). Gewettet wird weiter geheim im eigenen Zug vor der eigenen Messung, am einen Handy und in der Lobby. Gewinnziel und Gleichstand wie bei allen Siegerwetten: richtig doppelt, falsch weg; bei Gleichstand vorn bekommt zurück, wer auf einen der Gleichen gesetzt hat.
+  - Spielkarte „Innere Uhr“:
+    - Prinzip: Stoppe genau nach der genannten Zeit, ohne Uhr.
+    - 1. Lies die Zielzeit und setze Chips auf den, der am genauesten stoppt. 2. Tippe auf Start, dann verschwindet die Uhr. 3. Tippe auf Stopp, wenn die Zeit um ist.
+    - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg.
+- **Begründung:** Lars am 22.12.2026 auf die Frage, ob man in den Geschicklichkeitsspielen auf alle setzen können soll: „ne mach das bei innere uhr auch noch“. Damit fällt die frühere Sorge (jemand könnte absichtlich schlecht stoppen) bewusst weg.
+
+## 2026-12-23 · Ein Spiel am Stück über mehrere Runden
+
+- **Betrifft:** DECISIONS „Eigene Rundenzahl: Finale an oder aus, Spiele wiederholen“, Engine (Rundenplan, Zwischenstand), 16 Spiele, Hausregeln, Anleitung, Vollversion, Store-Texte
+- **Entscheidung:** Ist bei eigener Rundenzahl nur ein Spiel an, kommt es nicht mehr jede Runde neu, sondern läuft am Stück:
+  - Eine Spielkarte (und Walze) nur am Anfang. Das Banner zählt durch, zum Beispiel bei 3 Runden Schätz & Wette „Frage 4 von 9“.
+  - Nach jeder Runde (Block von Durchgängen) kommt der normale Zwischenstand mit den Chips dieser Runde, dann geht dasselbe Spiel ohne Spielkarte weiter. Der Rettungsring gilt wie zu Beginn jeder Runde.
+  - Chips pro Durchgang wie gewohnt. Ein Bonus für den Besten des ganzen Spiels (z. B. Emoji-Rätsel, Umrisse & Flaggen) kommt einmal am Ende, über alle Runden.
+  - Gilt für alle Spiele mit Durchgängen: Schätz & Wette, Wer von uns …?, Ganz ehrlich, Einer Meinung, Erfundene Wahrheit, Fünf Hinweise, Emoji-Rätsel, Umrisse & Flaggen, Ich trau mir das zu, Exot, Innere Uhr, Wundertüte, Reaktion, Halbe-halbe, Glaubst du mir?, Kennst du mich?. Bei Glaubst du mir? und Kennst du mich? kommt jeder Spieler einmal je Runde dran, nie zweimal direkt hintereinander. Umrisse & Flaggen wird über das ganze Spiel schwerer.
+  - Nicht am Stück: Summen (jeder summt eigene Songs) und Spiele, die ohnehin ein einziger Durchgang sind (Fachgebiet, Top 10, Zeitstrahl, Höher oder tiefer, Chipturm, Der Topf, Was fehlt?, Ruhige Hand, Buchstabensalat). Sie kommen weiter jede Runde als neues Spiel.
+  - Veto geht bei einem Spiel am Stück nicht. Joker der ersten Runde gelten für das ganze Spiel. Wer neu dazukommt oder in der Lobby zurückkommt, steigt erst nach dem ganzen Spiel ein; wer im Zwischenstand gehen muss, fehlt auch im weiterlaufenden Spiel.
+- **Begründung:** Lars am 23.12.2026: „kann man jetzt ein spiel was normalerweise 3 durchgänge hätte mit 9 spielen ohne dass man immer nach 3 neu anfangen muss? und werden oben die banner mit durchgängen auch angepasst“, dann „wie A aber bonus am ende zwischenstände ganz normal“ und auf die Empfehlung, nach jedem 3er-Block den Zwischenstand zu zeigen: „okay dann mach das so“. Dazu: „schau auch ob das alles bei jedem spiel sinn ergibt“.

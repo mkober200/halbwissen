@@ -166,7 +166,7 @@
     "eigeneTitel": "Eure eigenen Fragen",
     "eigeneText": "Schreibt Fragen über eure Runde. Insider garantiert.",
     "rundenTitel": "Eure Rundenzahl",
-    "rundenText": "2 bis 25 Runden, mit oder ohne Finale. Auch nur euer Lieblingsspiel, Runde für Runde.",
+    "rundenText": "2 bis 25 Runden, mit oder ohne Finale. Auch nur euer Lieblingsspiel, am Stück.",
     "spieleTitel": "Nur eure Lieblingsspiele",
     "spieleText": "Wählt so viele Spiele ab, wie ihr wollt. Kostenlos gehen 5.",
     "beispielTitel": "So sieht eure Frage aus",
@@ -232,7 +232,7 @@
     "schliessen": "Weiter",
     "datenschutz": "Werbung: Datenschutz-Auswahl",
     "eigeneTitel": "Lust auf mehr?",
-    "eigeneText": "Mit der Vollversion gibt es keine Werbung, dafür {{anzahl}} Zusatzpakete mit über 3.000 neuen Fragen und eure eigenen Fragen. Ohne Internet spielt ihr so lange, wie ihr wollt.",
+    "eigeneText": "Mit der Vollversion gibt es keine Werbung, dafür {{anzahl}} Zusatzpakete mit über 3.000 neuen Fragen, dazu eure eigenen Fragen. Ohne Internet spielt ihr so lange, wie ihr wollt.",
     "zurVollversion": "Vollversion ansehen",
     "grenzeTitel": "Kurz online gehen",
     "grenzeText": "Ohne Internet gehen zwei Partien am Stück. Verbinde dein Handy einmal kurz mit WLAN oder mobilen Daten, dann geht es weiter. Mit der Vollversion spielt ihr offline ohne Grenze.",
@@ -344,15 +344,15 @@
       "schritt1": "Lies die Frage.",
       "schritt2": "Stimme geheim für jemanden und setze Chips darauf, dass er die meisten Stimmen bekommt.",
       "schritt3": "Wer die meisten Stimmen hat, wird aufgedeckt. Wer für wen gestimmt hat, bleibt geheim.",
-      "chips": "Auf den mit den meisten Stimmen getippt +50, bei Gleichstand nicht. Wetten: richtig doppelt, falsch weg. Haben alle gleich viele Stimmen, bekommt jeder seinen Einsatz zurück."
+      "chips": "Auf den mit den meisten Stimmen getippt +100, bei Gleichstand nicht. Wetten: richtig doppelt, falsch weg. Haben alle gleich viele Stimmen, bekommt jeder seinen Einsatz zurück."
     },
     "innereUhr": {
       "name": "Innere Uhr",
       "prinzip": "Stoppe genau nach der genannten Zeit, ohne Uhr.",
-      "schritt1": "Lies die Zielzeit und setze Chips darauf, dass du am genauesten stoppst.",
+      "schritt1": "Lies die Zielzeit und setze Chips auf den, der am genauesten stoppt.",
       "schritt2": "Tippe auf Start, dann verschwindet die Uhr.",
       "schritt3": "Tippe auf Stopp, wenn die Zeit um ist.",
-      "chips": "Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wette nur auf dich selbst: richtig doppelt, falsch weg."
+      "chips": "Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg."
     },
     "glaubstDuMir": {
       "name": "Glaubst du mir?",
@@ -778,7 +778,7 @@
     },
     "ablauf": {
       "titel": "Ablauf einer Partie",
-      "p1": "Wählt die Schwierigkeit: Leicht, Mittel oder Schwer. Sie gilt für alle Wissensspiele, bei „Was fehlt?“ (mehr Symbole) und Buchstabensalat (längere Wörter). Der Schalter 18+ bringt spicy Fragen bei „Wer von uns …?“ und „Ganz ehrlich“, dazu ein paar Fragen rund um Party und Alkohol; das müsst ihr in jeder Partie neu bestätigen. Dann wählt die Länge: Kurz (6 Runden), Normal (8 Runden) oder Lang (10 Runden). Das Finale zählt jeweils mit. Darunter steht, wie lange es mit eurer Spielerzahl ungefähr dauert. Mit der Vollversion könnt ihr in den Hausregeln auch eine eigene Rundenzahl einstellen, mit oder ohne Finale; sind weniger Spiele an als Runden, kommen sie mit neuen Fragen noch einmal dran.",
+      "p1": "Wählt die Schwierigkeit: Leicht, Mittel oder Schwer. Sie gilt für alle Wissensspiele, bei „Was fehlt?“ (mehr Symbole) und Buchstabensalat (längere Wörter). Der Schalter 18+ bringt spicy Fragen bei „Wer von uns …?“ und „Ganz ehrlich“, dazu ein paar Fragen rund um Party und Alkohol; das müsst ihr in jeder Partie neu bestätigen. Dann wählt die Länge: Kurz (6 Runden), Normal (8 Runden) oder Lang (10 Runden). Das Finale zählt jeweils mit. Darunter steht, wie lange es mit eurer Spielerzahl ungefähr dauert. Mit der Vollversion könnt ihr in den Hausregeln auch eine eigene Rundenzahl einstellen, mit oder ohne Finale; sind weniger Spiele an als Runden, kommen sie mit neuen Fragen noch einmal dran. Ist nur ein Spiel an, läuft es am Stück: Das Banner zählt weiter (zum Beispiel „Frage 4 von 9“), nach jeder Runde kommt der Zwischenstand, und der Bonus für den Besten des ganzen Spiels kommt einmal am Ende.",
       "p2": "Jede Runde ist ein Minispiel. Eine Walze lost es aus (Tippen überspringt), danach erklärt eine Spielkarte, wie es geht. Kennen alle das Spiel schon, kommt nur ein kurzes Banner. Das „?“ zeigt die Anleitung jederzeit.",
       "p3": "Nach jeder Runde seht ihr, wer Chips gewonnen oder verloren hat, und den Zwischenstand.",
       "p4": "Hausregeln: Tippt beim Einrichten auf „Hausregeln ändern“. Dort könnt ihr die Joker ausschalten, Spiele oder ganze Säulen abwählen, das Tempo ändern (0,75×, normal oder 1,5× Zeit; wo die Zeit selbst die Aufgabe ist, bleibt sie gleich), die Startchips wählen (500, 1.000, 1.500 oder 2.000) und einen Wortfilter für Schimpfwörter einschalten. Abgewählte Spiele kommen nie, auch nicht per Veto. Ohne Vollversion könnt ihr bis zu 5 Spiele abwählen, mit Vollversion so viele, wie ihr wollt, auch bis auf ein einziges Spiel. Bleiben weniger Spiele als Runden, wird die Partie kürzer. Das Handy merkt sich die Hausregeln. In der Lobby stellt sie der Host ein.",
@@ -1061,8 +1061,8 @@
     "ergebnisTitel_one": "Ziel: {{zahl}} Sekunde",
     "ergebnisTitel_other": "Ziel: {{zahl}} Sekunden",
     "daneben": "{{sekunden}} s daneben!",
-    "wetteFrage": "Wie viel setzt du darauf, dass du am genauesten stoppst?",
-    "aufMich": "{{betrag}} Chips auf mich",
+    "wetteFrage": "Wer stoppt am genauesten?",
+    "setzenMit": "{{betrag}} Chips auf {{name}}",
     "zielKurz_one": "Diesmal: {{zahl}} Sekunde",
     "zielKurz_other": "Diesmal: {{zahl}} Sekunden"
   },
@@ -1875,7 +1875,7 @@
     "startchips": "Startchips",
     "chipsKurz": "{{chips}} Chips",
     "eigeneRunden": "Eigene Rundenzahl",
-    "eigeneRundenBeschreibung": "An: Ihr legt die Rundenzahl selbst fest, statt Kurz, Normal oder Lang zu wählen. Sind weniger Spiele an als Runden, kommen sie mit neuen Fragen noch einmal dran. So geht auch ein einzelnes Spiel über mehrere Runden.",
+    "eigeneRundenBeschreibung": "An: Ihr legt die Rundenzahl selbst fest, statt Kurz, Normal oder Lang zu wählen. Sind weniger Spiele an als Runden, kommen sie mit neuen Fragen noch einmal dran. Ist nur ein Spiel an, läuft es am Stück: Nach jeder Runde kommt der Zwischenstand, dann geht es direkt weiter.",
     "finale": "Finale am Ende",
     "finaleBeschreibung": "An: Die letzte Runde ist das Finale. Aus: Jede Runde ist ein Spiel, danach kommt direkt die Siegerehrung.",
     "rundenOhneFinale": "Runden: {{anzahl}} Spiele, kein Finale",
