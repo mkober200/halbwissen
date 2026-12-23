@@ -43,11 +43,31 @@ export function erstelleStoreDienst(): KaufDienst {
     return verbindung;
   }
 
+  /**
+   * Google Play meldet einen Kauf nur einmal über den Listener. Brach die App davor oder beim
+   * Abschließen ab (oder wurde eine Barzahlung erst später fertig), steht er beim nächsten Start
+   * als „nicht bestätigt“ in der Liste. Unbestätigte Käufe erstattet Google nach drei Tagen
+   * zurück, darum werden sie hier nachgeholt. Schlägt das fehl, kommt der nächste Start dran.
+   */
+  function holeAbschlussNach(kaeufe: Awaited<ReturnType<Iap['getAvailablePurchases']>>) {
+    for (const kauf of kaeufe) {
+      if (
+        kauf.productId === PRODUKT_VOLLVERSION &&
+        kauf.purchaseState === 'purchased' &&
+        'isAcknowledgedAndroid' in kauf &&
+        kauf.isAcknowledgedAndroid === false
+      ) {
+        void iap.finishTransaction({ purchase: kauf, isConsumable: false }).catch(() => undefined);
+      }
+    }
+  }
+
   /** Fragt den Store nach allen Käufen. null, wenn er nicht antwortet. */
   async function besitzt(): Promise<boolean | null> {
     if (!(await verbinde())) return null;
     try {
       const kaeufe = await iap.getAvailablePurchases();
+      holeAbschlussNach(kaeufe);
       return hatVollversion(kaeufe.map(alsKauf));
     } catch {
       return null;

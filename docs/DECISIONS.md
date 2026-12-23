@@ -3326,3 +3326,11 @@ Format pro Eintrag:
 - **Entscheidung:** Am einen Handy steht die Uhr beim Erfinden wieder oben rechts im Band, wie in jedem anderen Spiel, und nicht mehr neben dem Textfeld. In der Lobby bleibt sie neben dem Textfeld (DECISIONS vom 22.12., dort geht die Tastatur sofort auf).
   - **Fehler dabei gefunden:** Seit alles senkrecht mittig sitzt, wuchs eine zweite Farbfläche im Inhalt (z. B. der Begriff bei Erfundene Wahrheit oder „Tier mit K“ bei Exot) bis ans Kopfband und verdeckte die Zeile „Lars ist dran“ samt Uhr. Das betraf alle Spiele, deren Eingabe mit einer eigenen Farbfläche beginnt. Jetzt wächst nur noch die erste Fläche nach oben; „Lars ist dran“ und die Uhr oben rechts sind wieder zu sehen.
 - **Begründung:** Lars am 23.12.2026 zum Bild in der Änderungs-PDF: „mach die doch wie bei den anderen eher rechts oben“.
+
+## 2026-12-23 · Käufe nachholen und App-Bausteine auf passendem Stand
+
+- **Betrifft:** DECISIONS „Werbung und Vollversion zum Start“, `src/kauf/store.ts`, `package.json`
+- **Entscheidung:**
+  - Beim Start (und bei „Käufe wiederherstellen“) schließt die App jeden Kauf der Vollversion ab, den Google Play als bezahlt, aber noch nicht bestätigt meldet. Das betrifft Käufe, bei denen die App vor oder während des Abschließens abbrach, und Barzahlungen, die erst später fertig wurden. Die Vollversion wird dabei sofort freigeschaltet; klappt das Abschließen nicht (z. B. ohne Netz), versucht es der nächste Start wieder. Ohne das erstattet Google solche Käufe nach drei Tagen, und die Vollversion wäre wieder weg. Auf dem iPhone meldet der App Store offene Käufe beim Start ohnehin erneut; das war schon abgedeckt.
+  - Alle Expo-Pakete stehen auf dem Stand, den Expo SDK 58 erwartet (`npx expo install --fix`, nur kleine Updates, keine neue Hauptversion).
+- **Begründung:** Lars am 23.12.2026: Ja zu „Käufe auf Android absichern“ und „App-Bausteine auffrischen“ (Vorschläge aus der Gesamtprüfung vom 23.12.).

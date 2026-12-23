@@ -102,6 +102,38 @@ describe('Kauf über den Store (DECISIONS „Werbung und Vollversion zum Start�
     expect(await kauf).toBe('fehler');
   });
 
+  it('holt beim Start den Abschluss eines unbestätigten Android-Kaufs nach', async () => {
+    const unbestaetigt = { ...gekauft, isAcknowledgedAndroid: false, purchaseToken: 't1' };
+    mockIap.getAvailablePurchases.mockResolvedValue([unbestaetigt]);
+    const meldungen: boolean[] = [];
+    await erstelleStoreDienst().start((hat) => meldungen.push(hat));
+    expect(meldungen).toEqual([true]);
+    expect(mockIap.finishTransaction).toHaveBeenCalledWith({
+      purchase: unbestaetigt,
+      isConsumable: false,
+    });
+  });
+
+  it('schließt bestätigte, ausstehende und fremde Käufe beim Start nicht erneut ab', async () => {
+    mockIap.getAvailablePurchases.mockResolvedValue([
+      { ...gekauft, isAcknowledgedAndroid: true },
+      { ...gekauft, purchaseState: 'pending', isAcknowledgedAndroid: false },
+      { productId: 'anderes', purchaseState: 'purchased', isAcknowledgedAndroid: false },
+      gekauft,
+    ]);
+    await erstelleStoreDienst().start(() => undefined);
+    expect(mockIap.finishTransaction).not.toHaveBeenCalled();
+  });
+
+  it('schaltet frei, auch wenn das Nachholen scheitert (nächster Start versucht es erneut)', async () => {
+    mockIap.getAvailablePurchases.mockResolvedValue([{ ...gekauft, isAcknowledgedAndroid: false }]);
+    mockIap.finishTransaction.mockRejectedValueOnce(new Error('offline'));
+    const meldungen: boolean[] = [];
+    await erstelleStoreDienst().start((hat) => meldungen.push(hat));
+    await Promise.resolve();
+    expect(meldungen).toEqual([true]);
+  });
+
   it('stellt Käufe wieder her', async () => {
     const meldungen: boolean[] = [];
     const dienst = erstelleStoreDienst();
