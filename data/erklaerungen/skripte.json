@@ -358,6 +358,30 @@
         }
       ]
     },
+    "emojiBotschaft": {
+      "szenen": [
+        {
+          "bild": "1-karte.jpg",
+          "text": "Emoji-Botschaft. Einer beschreibt einen Begriff nur mit Emojis, und die anderen raten."
+        },
+        {
+          "bild": "2-waehlen.jpg",
+          "text": "Wer dran ist, sieht geheim zwei Begriffe und sucht sich einen aus. Bis zu dreimal darf er sich neue holen."
+        },
+        {
+          "bild": "3-legen.jpg",
+          "text": "Dann tippt er höchstens drei Emojis aus der Auswahl an. Darunter wechselt er zwischen Menschen, Natur, Essen, Dingen, Orten und Zeichen. Wer oben auf ein Emoji tippt, nimmt es wieder weg."
+        },
+        {
+          "bild": "4-raten.jpg",
+          "text": "Jetzt sehen alle die Emojis. Ihr habt 30 Sekunden und ruft laut, was gemeint ist. Der Botschafter sagt nichts und tippt an, wer es zuerst erraten hat. Pro Runde sind bis zu drei von euch dran, in der Lobby bis zu zwei."
+        },
+        {
+          "bild": "5-chips.jpg",
+          "text": "Wer zuerst richtig rät, bekommt 100 Chips, und der Botschafter ebenfalls 100, wenn seine Botschaft erraten wird."
+        }
+      ]
+    },
     "umrisseFlaggen": {
       "szenen": [
         {

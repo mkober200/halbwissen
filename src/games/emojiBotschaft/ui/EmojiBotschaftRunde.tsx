@@ -235,7 +235,7 @@ function Legen({ zustand: z, senden, wer }: Props & { wer: SpielerId }) {
                   width: platz,
                   height: platz,
                   backgroundColor: farben.flaeche,
-                  borderColor: emoji ? kraeftigerRand[modus] : farben.linien,
+                  borderColor: emoji ? kraeftigerRand[modus] : farben.textGedaempft,
                   borderStyle: emoji ? 'solid' : 'dashed',
                 },
               ]}
