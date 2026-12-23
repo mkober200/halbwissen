@@ -2,6 +2,8 @@
  * Spielkarten (SPEC 10.1): Die Texte stehen exakt wie in SPEC 6 und 7 in `src/i18n/de.json`
  * unter `spiele.<id>`. Hier stehen nur die Schlüssel, damit die Typprüfung sie kennt.
  */
+import type { TFunction } from 'i18next';
+
 import type { RundenId } from '../engine/partie';
 
 type Schluessel = 'name' | 'prinzip' | 'schritt1' | 'schritt2' | 'schritt3' | 'chips';
@@ -48,3 +50,20 @@ export const KARTEN = {
   emojiBotschaft: schluesselFuer('emojiBotschaft'),
   finale: schluesselFuer('finale'),
 } as const satisfies Record<RundenId, KartenSchluessel>;
+
+/**
+ * Der Satz oben auf der Karte. Läuft ein Spiel am einen Handy anders, steht dafür ein eigener
+ * unter `spiele.<id>.einHandy.prinzip` (DECISIONS.md „Einzelne Spiele nach der Nachtrunde“:
+ * Umrisse & Flaggen zeigt dort nur Flaggen). Ohne Modus (z. B. Hausregeln) gilt der allgemeine.
+ */
+export function prinzipText(
+  t: TFunction,
+  vorhanden: (schluessel: string) => boolean,
+  id: RundenId,
+  lobby: boolean,
+): string {
+  const eigener = `spiele.${id}.einHandy.prinzip`;
+  return !lobby && vorhanden(eigener)
+    ? t(eigener as typeof KARTEN.finale.prinzip)
+    : t(KARTEN[id].prinzip);
+}

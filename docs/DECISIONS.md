@@ -3037,7 +3037,7 @@ Format pro Eintrag:
     - 1. Das Handy liegt in der Mitte. Seht euch die Emojis an und lest, was gesucht ist. 2. Wer es weiß, ruft die Lösung laut. Jeder darf pro Rätsel einmal rufen. 3. Tippt auf „Auflösen“ und dann auf den, der zuerst richtig gerufen hat. 5 Rätsel.
     - Chips: +80 pro Treffer.
   - Spielkarte „Umrisse & Flaggen“:
-    - Prinzip: Erkenne das Land am Umriss oder an der Flagge.
+    - Prinzip: Erkenne das Land am Umriss oder an der Flagge. Am einen Handy (Spielkarte, Banner, Walze) steht stattdessen „Erkenne das Land an der Flagge.“ (`spiele.umrisseFlaggen.einHandy.prinzip`), weil dort nur Flaggen kommen. Der allgemeine Satz bleibt in der Lobby und in den Hausregeln.
     - 1. Das Handy liegt in der Mitte. Ein Umriss oder eine Flagge erscheint. 2. Wer es weiß, ruft das Land laut. Jeder darf pro Bild einmal rufen. 3. Tippt auf „Auflösen“ und dann auf den, der zuerst richtig gerufen hat. 8 Bilder, es wird immer schwerer.
     - Chips: +75 pro Treffer. Wer am Ende die meisten hat, bekommt noch +50.
   - Spielkarte „Einer Meinung“:

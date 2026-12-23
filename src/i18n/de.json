@@ -506,6 +506,9 @@
       "schritt2": "Wer es weiß, ruft das Land laut. Jeder darf pro Bild einmal rufen.",
       "schritt3": "Tippt auf „Auflösen“ und dann auf den, der zuerst richtig gerufen hat. 8 Bilder, es wird immer schwerer.",
       "chips": "+75 pro Treffer. Wer am Ende die meisten hat, bekommt noch +50.",
+      "einHandy": {
+        "prinzip": "Erkenne das Land an der Flagge."
+      },
       "lobby": {
         "schritt1": "Ein Umriss oder eine Flagge erscheint, dazu vier Antworten.",
         "schritt2": "Tippe die richtige an. Du hast 15 Sekunden und nur einen Versuch.",

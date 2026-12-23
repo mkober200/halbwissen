@@ -11,7 +11,7 @@ import Animated, {
 
 import type { SpielId } from '@/engine/typen';
 import { MINISPIELE, SPIEL_IDS } from '@/games';
-import { KARTEN } from '@/games/karten';
+import { KARTEN, prinzipText } from '@/games/karten';
 import { WALZE_KLACKS, WALZE_MS } from '@/partie/walzeTakt';
 import { stoppeKlang, useKlang } from '@/ui/klang';
 import { Schrift } from '@/ui/Schrift';
@@ -98,6 +98,7 @@ export function Auslosung({
   fest = false,
   hinweis,
   anhalten = false,
+  lobby = false,
   onFertig,
 }: {
   ziel: SpielId;
@@ -113,9 +114,11 @@ export function Auslosung({
   hinweis?: string;
   /** Lobby, Mitspieler: Der Host ist weiter; das Ergebnis noch kurz zeigen, dann `onFertig`. */
   anhalten?: boolean;
+  /** In der Lobby gilt der allgemeine Satz der Spielkarte, am einen Handy ggf. ein eigener. */
+  lobby?: boolean;
   onFertig: () => void;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { farben, modus } = useTheme();
   const reduziert = useBewegungReduziert();
   const klang = useKlang();
@@ -227,7 +230,11 @@ export function Auslosung({
         </View>
       </View>
       <Schrift art="klein" gedaempft style={styles.mittig}>
-        {steht ? t(karte.prinzip) : fest ? ' ' : (hinweis ?? t('auslosung.ueberspringen'))}
+        {steht
+          ? prinzipText(t, (s) => i18n.exists(s), ziel, lobby)
+          : fest
+            ? ' '
+            : (hinweis ?? t('auslosung.ueberspringen'))}
       </Schrift>
     </Taste>
   );

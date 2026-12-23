@@ -632,6 +632,7 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
         fest={!istHost}
         hinweis={istHost ? t('lobby.walzeHost') : undefined}
         anhalten={nachlauf}
+        lobby
         onFertig={() => {
           setWalzeLaeuft(null);
           if (istHost && vorspann === 'walze') sendeLobby({ typ: 'gelost' });

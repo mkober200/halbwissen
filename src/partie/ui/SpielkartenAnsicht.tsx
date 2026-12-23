@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { RundenId } from '@/engine/partie';
 import { durchgaengeFuer } from '@/games/durchgaenge';
-import { KARTEN } from '@/games/karten';
+import { KARTEN, prinzipText } from '@/games/karten';
 import { ErklaerKnopf } from '@/erklaerung/ErklaerKnopf';
 import { MINISPIELE } from '@/games';
 import { kartenChips, lobbyKartenChips } from '@/partie/staffelText';
@@ -55,7 +55,7 @@ export function SpielkartenAnsicht({
       saeule={id === 'finale' ? undefined : MINISPIELE[id].saeule}
       spielSymbol={spielSymbol[id]}
       name={t(k.name)}
-      prinzip={t(k.prinzip)}
+      prinzip={prinzipText(t, (s) => i18n.exists(s), id, lobby)}
       schritte={[`${vorn}${text('schritt1')}`, text('schritt2'), text('schritt3')]}
       chips={
         lobby && i18n.exists(`spiele.${id}.lobby.chips`)

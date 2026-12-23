@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import type { PartieAktion, PartieZustand } from '@/engine/partie';
 import { MINISPIELE } from '@/games';
-import { KARTEN } from '@/games/karten';
+import { KARTEN, prinzipText } from '@/games/karten';
 import { rundeBekannt, usePartieStore } from '@/partie/store';
 import { Knopf } from '@/ui/Knopf';
 import { SpielBanner } from '@/ui/Spielkarte';
@@ -33,7 +33,7 @@ export function RundenStart({
   /** Die Walze steht: Ab jetzt darf der Rahmen die Farbe der Säule zeigen. */
   onGelost?: () => void;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   // Einmal beim Zeigen festlegen: Das Zählen beim Start darf das Bild nicht mehr ändern.
   const [bekannt] = useState(() => rundeBekannt(z));
   const [angehalten, setAngehalten] = useState(false);
@@ -74,7 +74,7 @@ export function RundenStart({
           saeule={plan.id === 'finale' ? undefined : MINISPIELE[plan.id].saeule}
           spielSymbol={spielSymbol[plan.id]}
           name={t(k.name)}
-          prinzip={t(k.prinzip)}
+          prinzip={prinzipText(t, (s) => i18n.exists(s), plan.id, false)}
           angehalten={angehalten || z.pausiert}
           onFertig={() => {
             // Während der Pause (z. B. „?“ offen) startet nichts von selbst.
