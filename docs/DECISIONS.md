@@ -3180,3 +3180,33 @@ Format pro Eintrag:
 - **Betrifft:** Ein Handy und Lobby, Hinweis unter der Länge (`SpieleHinweis`), DECISIONS „Eigene Rundenzahl: Finale an oder aus, Spiele wiederholen“
 - **Entscheidung:** Mit eigener Rundenzahl steht ein fetter Hinweis unter der Länge, sobald ausgewählte Spiele bei dieser Spielerzahl nicht gehen, z. B. „Mit 3 Spielern fallen Wer von uns …?, Ganz ehrlich, Exot, Einer Meinung weg (erst ab 4 Spielern).“ Reichen die übrigen Spiele nicht für alle Runden, folgt „Es bleiben 22 Spiele, darum kommen manche mehrmals dran.“ Bleibt nur ein Spiel, heißt es „Es bleibt nur Schätz & Wette, das läuft jetzt am Stück.“ (bei Spielen, die nicht am Stück laufen: „das kommt jetzt jede Runde dran“). Der Hinweis erscheint sofort, z. B. wenn jemand aus der Runde entfernt wird.
 - **Begründung:** Lars am 23.12.2026: Wer mit 4 Spielern 25 Runden wählt und dann einen Spieler entfernt, soll eine kurze Info bekommen, welche Spiele nur ab 4 Personen gehen und dass sich dann ggf. Spiele wiederholen.
+
+## 2026-12-23 · Kürzerer Trommelwirbel und Klang beim kurzen „Und …“
+
+- **Betrifft:** DECISIONS „Trommelwirbel vor dem Zwischenstand nach Lars' Vorbild“, „Neue Klänge“, SPEC 4.4 (Spannungspause), `bewegung.trommelwirbel`, Lobby `TROMMELWIRBEL_MS`
+- **Entscheidung:** Das „Und …“ mit Trommelwirbel vor dem Zwischenstand dauert 2 s statt 3,6 s (gleicher Wirbel, gleich laut, nur kürzer; Schlussschlag bei 2 s, Lobby genauso). Das kurze „Und …“ (0,8 s) vor jeder Auflösung bekommt einen eigenen kurzen Klang `spannung.wav`: leiser, anschwellender Wirbel auf der kleinen Trommel mit weichem Schlag, ohne Becken, leiser als der große Wirbel.
+- **Begründung:** Lars am 23.12.2026: „Generell sollte das und… zu dem Zwischenstand gekürzt werden und bei dem anderen und sollte auch ein kurzer Sound kommen.“
+
+## 2026-12-23 · Klänge getrennt von der Musik ausschalten, auch in der Partie
+
+- **Betrifft:** Einstellungen (Schalter „Sound“ heißt jetzt „Klänge“), Partie-Menü (Ein Handy und Host), Lobby-Menü der Mitspieler
+- **Entscheidung:** Der Schalter „Klänge“ schaltet alle Klänge (Trommelwirbel, Walze, Chips, Timer, Fanfare usw.), die Musik hat ihren eigenen Schalter. Beide stehen jetzt auch im Menü der Partie. Wer „Klänge“ ausschaltet, hört sofort nichts mehr, auch ein Klang, der gerade läuft, hört auf. Die Stimme der Erklärvideos zählt nicht dazu.
+- **Begründung:** Lars am 23.12.2026: „außerdem sollte man einstellen können das man generell außer Musik auch alle Sounds ausstellen kann.“
+
+## 2026-12-23 · Erklärvideos ohne Untertitel, Balken bleibt beim Verlassen stehen
+
+- **Betrifft:** DECISIONS „Erklärvideos zu den Spielen“, `src/erklaerung/ErklaerVideo.tsx`
+- **Entscheidung:** Die Erklärvideos zeigen keinen Text mehr unter dem Bild, nur Bild und Stimme; das Bild wird dadurch größer. Für Bildschirmleser steht der Satz weiter am Bild. Verlässt man die App während eines Videos, hält es an genau der Stelle an (Knopf „Weiter“), Ton, Bild und Balken passen zusammen. Bleibt der Ton mittendrin stehen (z. B. Anruf), gilt das als Pause, nicht als Ende.
+- **Begründung:** Lars am 23.12.2026: „Ich würde außerdem die Texte bei den Videos entfernen das ist zu viel zum lesen.“ und: Der rote Balken war nach dem Verlassen und Zurückkommen durchgelaufen, obwohl das Video noch am Anfang stand.
+
+## 2026-12-23 · „!“ öffnet nur beim Tipp auf das Zeichen
+
+- **Betrifft:** DECISIONS „Info-Knopf in der Auflösung“, „Info-Knopf neben dem Ergebnis“, `SpielerZeile`
+- **Entscheidung:** Das Fenster mit der Chip-Erklärung öffnet nur noch, wenn man das „!“ antippt (Tippfläche um das Zeichen mindestens 48 pt), nicht mehr beim Tipp irgendwo auf die Zeile.
+- **Begründung:** Lars am 23.12.2026: „Das ! Sollte nur das zeigen wenn es angetippt wird nicht beim ganzen feld.“
+
+## 2026-12-23 · Fanfare stoppt beim Verlassen der Siegerehrung
+
+- **Betrifft:** DECISIONS „Fanfare bei der Siegerehrung“, `Podium`, `Endstand`
+- **Entscheidung:** Tippt man „Zum Start“ oder „Revanche“ oder verschwindet die Siegerehrung auf andere Weise, hört die Fanfare sofort auf, auch wenn sie noch nicht zu Ende ist (auch vor einer Werbung).
+- **Begründung:** Lars am 23.12.2026: „Der Sound von der Siegerehrung sollte direkt aufhören wenn man zurück zum Menü geht auch wenn es da noch nicht beendet ist.“
