@@ -36,6 +36,26 @@ export async function ladeEinstellungen(neuerSpeicher: EinstellungsSpeicher): Pr
   useEinstellungsStore.setState({ werte, geladen: true });
 }
 
+/**
+ * Die Datenbank war beim Start zu langsam, und die App lief mit `zwischendurch` (nur im
+ * Arbeitsspeicher). Jetzt ist sie da: gespeicherte Werte übernehmen; was seitdem geändert wurde,
+ * hat Vorrang und wird nachgespeichert.
+ */
+export async function uebernimmSpaetenSpeicher(
+  neu: EinstellungsSpeicher,
+  zwischendurch: EinstellungsSpeicher,
+): Promise<void> {
+  if (speicher !== zwischendurch) return;
+  speicher = neu;
+  const gespeichert = await neu.lade();
+  const geaendert = await zwischendurch.lade();
+  if (Object.keys(geaendert).length > 0) await neu.speichere(geaendert as Partial<Einstellungen>);
+  useEinstellungsStore.setState({
+    werte: leseEinstellungen({ ...gespeichert, ...geaendert }),
+    geladen: true,
+  });
+}
+
 /** Ändert eine Einstellung sofort in der App und speichert sie dauerhaft. */
 export async function setzeEinstellung<S extends EinstellungsSchluessel>(
   schluessel: S,
