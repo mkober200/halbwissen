@@ -782,7 +782,7 @@ describe('Erfundene Wahrheit auf dem eigenen Handy', () => {
     await vor(2_000);
     expect(screen.getByTestId('aufloesung')).toBeOnTheScreen();
     expect(screen.getByTestId('ew-erklaerung')).toHaveTextContent(BEGRIFF.erklaerung);
-    expect(screen.getAllByText(/hat die wahre gefunden/)).toHaveLength(3);
+    expect(screen.getAllByText(/hat die wahre Bedeutung gefunden/)).toHaveLength(3);
   });
 });
 
@@ -912,7 +912,7 @@ describe('Einer Meinung auf dem eigenen Handy (DECISIONS.md „Einer Meinung in 
     let z = runde(start());
     expect(z.verlauf[0]).toEqual({ a: 100, b: 100, c: 100 });
     await aufloesung(z);
-    expect(screen.getAllByText(/mit 2 anderen$/)).toHaveLength(3);
+    expect(screen.getAllByText(/mit 2 weiteren$/)).toHaveLength(3);
     expect(screen.queryByText(/Obergrenze/)).toBeNull();
     await screen.unmount();
 
@@ -922,7 +922,7 @@ describe('Einer Meinung auf dem eigenen Handy (DECISIONS.md „Einer Meinung in 
       expect(z.verlauf[i]).toEqual({ a: 100, b: 100, c: 100 });
     }
     await aufloesung(z);
-    expect(screen.getAllByText(/mit 2 anderen$/)).toHaveLength(3);
+    expect(screen.getAllByText(/mit 2 weiteren$/)).toHaveLength(3);
     expect(screen.queryByText(/Obergrenze/)).toBeNull();
   });
 
@@ -961,7 +961,7 @@ describe('Einer Meinung auf dem eigenen Handy (DECISIONS.md „Einer Meinung in 
     await zeige(EinerMeinungRunde, einerMeinung.lokal!(z, null), 'b');
     await vor(2_000);
     expect(screen.getByTestId('aufloesung')).toBeOnTheScreen();
-    expect(screen.getAllByText(/mit 1 anderen/)).toHaveLength(4);
+    expect(screen.getAllByText(/mit 1 weiteren Person/)).toHaveLength(4);
   });
 });
 

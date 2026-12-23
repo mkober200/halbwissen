@@ -81,8 +81,8 @@ describe('Einer Meinung am einen Handy (DECISIONS.md „Zweite Testrunde“)', (
     );
     await warte(5000);
     const text = screen.getByTestId('aufloesung');
-    expect(text).toHaveTextContent(/„Spider-Man“ – mit 2 anderen/);
-    expect(text).toHaveTextContent(/„spinnenmann“ – mit 2 anderen/);
-    expect(text).toHaveTextContent(/„Superman“ – mit 2 anderen/);
+    expect(text).toHaveTextContent(/„Spider-Man“ – mit 2 weiteren/);
+    expect(text).toHaveTextContent(/„spinnenmann“ – mit 2 weiteren/);
+    expect(text).toHaveTextContent(/„Superman“ – mit 2 weiteren/);
   });
 });

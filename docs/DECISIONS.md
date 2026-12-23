@@ -3512,3 +3512,78 @@ Format pro Eintrag:
     - 1. Setze Chips auf den, der am Ende die meisten Ereignisse richtig liegen hat. 2. Du bekommst ein Ereignis ohne Jahr und tippst die Lücke an, in die es gehört. 3. Richtig bleibt liegen, falsch fliegt raus. Jeder macht seine 5 Züge am Stück (ab 7 Spielern 3), dann ist der Nächste dran.
     - Chips: Platz 1 +300, dahinter je nach Spielerzahl weitere Plätze. Es zählen nur richtig gelegte Ereignisse. Wetten: richtig doppelt, falsch weg.
 - **Begründung:** Vorschlag D aus dem Android-Test: Zwei Spieler mit je 2 richtigen Ereignissen gingen leer aus. Rechnung: im Schnitt pro Spieler 51 statt 31 (6 Spieler), 36 statt 17 (8 Spieler), damit im Mittelfeld der Spiele. Lars: „a,c,d,e“.
+
+## 2026-12-23 · Grammatikprüfung aller Texte: Korrekturen
+
+- **Betrifft:** `src/i18n/de.json` (Spielkarten, Anleitung, Chaos-Karte Jackpot, Texte in den Spielen), 44 Fragen in `content/` (Wer von uns …?, Kennst du mich?, Ganz ehrlich, Finale), Dauerregel „richtiges Deutsch, Du-Form, keine Umgangssprache“
+- **Entscheidung:** Alle Texte wurden auf Grammatik, Rechtschreibung und Verständlichkeit geprüft (Funde in `/mnt/project-files/grammatik/`). Korrigiert, ohne an Regeln oder Chips etwas zu ändern:
+  - **Echte Fehler:** zum Beispiel „siehe nächsten Abschnitt“, „In den Spielen Innere Uhr, …“, „wird in jeder Partie neu ausgelost“, „mit 1 weiteren Person“, „1 Person hat … richtig eingeschätzt“, „und 3 weiteren Personen“, „Der neue Spieler steigt ab der nächsten Runde ein“, Kennst du mich? „wählt geheim zwischen zwei Dingen“, Wer von uns …? „Richtig getippt, wer die meisten Stimmen bekommt: +100“.
+  - **Umgangssprache ersetzt:** „reingelegt/reingefallen“ → „hereingelegt/hereingefallen“, „obendrauf“ → „zusätzlich“, „macht Minus“ → „verliert Chips“, „liefern“ → „beweisen/schaffen“, „näher dran“ → „näher an der Lösung“, „drin bleibt“ → „im Ziel bleibt“, „Kostenlos gehen 5“ → „Kostenlos könnt ihr bis zu 5 abwählen“, „Prüf … versuch“ → „Prüfe … versuche“; in Fragen „Klo“, „gucken“, „rein-/rausgehen“, „früh raus“.
+  - **Satzbau:** lange Kommaketten in Spielkarten geteilt, „Die Zeiten werden zusammengezählt“, „zählt als 30 Sekunden“, „auf volle 5 abgerundet“, „Keiner/Niemand“ einheitlicher; 31 Fragen „Wer von uns würde am ehesten sich …“ → „würde sich am ehesten …“.
+  - **Bleibt (Lars):** „Host“ neben „Spielleitung“ und „Hast du schon mal …?“. Geräuschemacher „wählt eins“ bleibt (Erklärvideo, Lars wollte keine Neuvertonung).
+  - Die geänderten Spielkarten:
+  - Spielkarte „Kennst du mich?“:
+    - Prinzip: Wie gut kennt ihr euch wirklich?
+    - 1. Einer wählt geheim zwischen zwei Dingen, zum Beispiel Strand oder Berge. 2. Alle anderen tippen geheim, was gewählt wurde, und setzen Chips. 3. Auflösung: Wer lag richtig?
+    - Chips: Tipps: richtig doppelt, falsch weg. Wer gewählt hat: +50 pro richtigem Tipp, höchstens 300.
+  - Spielkarte „Zeitstrahl“:
+    - Prinzip: Lege Ereignisse an die richtige Stelle in der Zeit.
+    - 1. Setze Chips auf den, der am Ende die meisten Ereignisse richtig gelegt hat. 2. Du bekommst ein Ereignis ohne Jahr und tippst die Lücke an, in die es gehört. 3. Richtig bleibt liegen, falsch fliegt raus. Jeder macht seine 5 Züge am Stück (ab 7 Spielern 3), dann ist der Nächste dran.
+    - Chips: Platz 1 +300, dahinter je nach Spielerzahl weitere Plätze. Es zählen nur richtig gelegte Ereignisse. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Wer von uns …?“:
+    - Prinzip: Wer aus der Runde passt am besten?
+    - 1. Lies die Frage. 2. Stimme geheim für jemanden und setze Chips darauf, dass er die meisten Stimmen bekommt. 3. Wer die meisten Stimmen hat, wird aufgedeckt. Wer für wen gestimmt hat, bleibt geheim.
+    - Chips: Richtig getippt, wer die meisten Stimmen bekommt: +100 (nicht bei Gleichstand). Wetten: richtig doppelt, falsch weg. Haben alle gleich viele Stimmen, bekommt jeder seinen Einsatz zurück.
+  - Spielkarte „Glaubst du mir?“:
+    - Prinzip: Einer kennt die Wahrheit. Sagt er sie auch?
+    - 1. Der Sprecher sieht geheim, ob eine Behauptung stimmt. 2. Er liest einen Satz vor, der mit „Es stimmt“ oder „Es stimmt nicht“ beginnt, ehrlich oder gelogen. 3. Alle anderen wetten: Glaubst du ihm?
+    - Chips: Wetten: richtig doppelt, falsch weg. Sprecher +100 pro hereingelegtem Spieler, höchstens 500.
+  - Spielkarte „Erfundene Wahrheit“:
+    - Prinzip: Erfinde eine falsche Bedeutung, die echt klingt, und finde die wahre.
+    - 1. Ein seltener, echter Begriff erscheint. Reihum ist einer der Erfinder und sieht als Einziger die wahre Bedeutung. 2. Der Erfinder schreibt geheim eine falsche Bedeutung (90 Sekunden). 3. Die anderen wählen geheim aus drei Bedeutungen: der wahren, der erfundenen und einem Köder der App.
+    - Chips: Wahre Bedeutung gefunden +75. Erfinder +50 pro hereingelegtem Spieler. Köder bringt niemandem etwas.
+  - Spielkarte „Wundertüte“:
+    - Prinzip: Was ist in der Tüte? Keiner weiß es.
+    - 1. In der Tüte sind 0 bis 500 Chips. 2. Versteigert die Tüte laut, bis höchstens 500 Chips. Wer das Handy hat, tippt an, wer bietet. 3. Wer am meisten bietet, zahlt und bekommt den Inhalt.
+    - Chips: Inhalt minus Gebot. Wer zu viel bietet, verliert Chips.
+  - Spielkarte „Ich trau mir das zu“:
+    - Prinzip: Biete, wie viele du schaffst, und dann beweise es.
+    - 1. Ein Thema erscheint, zum Beispiel Automarken. Reihum bietet jeder, wie viele Antworten er in 60 Sekunden eintippen kann. Der Erste muss bieten, danach darf man aussteigen. 2. Die anderen wetten, ob der Höchstbietende es schafft. 3. Er tippt los. Kennt die App eine Antwort nicht, entscheidet ihr: Zählt das?
+    - Chips: Geschafft: +15 pro gebotener Antwort und +150 dazu. Verfehlt: nichts. Wetten: doppelt oder nichts.
+  - Spielkarte „Ruhige Hand“:
+    - Prinzip: Halte den Chip im Ziel, nur durch Neigen.
+    - 1. Setze Chips auf den, der am längsten im Ziel bleibt. 2. Halte das Handy flach und den Chip durch Neigen im wandernden Ziel. 3. Jeder hat 10 Sekunden. Wer am längsten im Ziel bleibt, gewinnt.
+    - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Höher oder tiefer“:
+    - Prinzip: Was ist größer? Wer falsch tippt, fliegt raus.
+    - 1. Setze Chips auf den, der die längste Serie schafft. 2. Einer nach dem anderen: Tippe an, welches von zwei Dingen den höheren Wert hat. 3. Jeder Vergleich wird schwerer. Ein falscher Tipp beendet deine Serie.
+    - Chips: Platz 1 +300, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Chipturm“:
+    - Prinzip: Staple die Chips so hoch wie möglich.
+    - 1. Setze Chips auf den, der am höchsten baut. 2. Ein Chip gleitet hin und her. Tippe, um ihn auf deinen Turm fallen zu lassen. 3. Was übersteht, fällt ab. Dreimal perfekt macht den Chip breiter. Je höher, desto schneller. 45 Sekunden ohne Tipp beenden den Zug.
+    - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Geräuschemacher“:
+    - Prinzip: Du machst ein Geräusch nach, die anderen raten.
+    - 1. Der Geräuschemacher sieht geheim 2 Geräusche und wählt eins. Bis zu 3-mal neue Vorschläge. 2. Er macht es 30 Sekunden lang nach: Stimme und Hände sind erlaubt, Wörter nicht. 3. Alle raten laut. Er tippt an, wer es zuerst errät. Bis zu 3 Geräuschemacher.
+    - Chips: Erster richtiger Rater +100, Geräuschemacher +100, wenn erraten.
+  - Spielkarte „Buchstabensalat“:
+    - Prinzip: Ordne die Buchstaben zum richtigen Wort.
+    - 1. Setze Chips auf den, der am schnellsten ist. 2. Tippe die gemischten Buchstaben in der richtigen Reihenfolge an. Tippst du einen noch einmal an, ist er wieder weg. 3. 3 Wörter hintereinander (am einen Handy ab 6 Spielern 2). Je schwerer die Stufe, desto länger die Wörter. Die Zeiten werden zusammengezählt.
+    - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Was fehlt?“:
+    - Prinzip: Vergleiche zwei Gruppen und finde, was fehlt.
+    - 1. Setze Chips auf den, der am schnellsten ist. 2. Oben stehen Symbole (Leicht 12, Mittel 16, Schwer 20), unten dieselben ohne eines. Merken musst du dir nichts. 3. Tippe oben an, was unten fehlt. 3-mal (am einen Handy ab 6 Spielern 2-mal). Die Zeiten werden zusammengezählt.
+    - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Reaktion“:
+    - Prinzip: Tippe, sobald die Farbe wechselt, nicht früher.
+    - 1. Lege den Daumen auf deine Hälfte. 2. Warte auf das Signal. 3. Wer zuerst tippt, gewinnt. Wer zu früh tippt, verliert.
+    - Chips: Duellsieger +150. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Halbe-halbe“:
+    - Prinzip: Teilt ihr, oder nimmt einer alles?
+    - 1. Die App teilt euch in Paare, bei ungerader Spielerzahl gibt es eine Dreiergruppe. Jede Gruppe hat einen Topf: 200 Chips für ein Paar, 300 für eine Dreiergruppe. 2. Verhandelt 45 Sekunden laut, wer wie viel bekommt, zum Beispiel 90 und 110 Chips. Stellt die Aufteilung ein. Dann legt jeder verdeckt eine Karte ab: Teilen oder Nehmen. 3. Die Karten werden umgedreht. Zwei Runden mit neuen Gruppen.
+    - Chips: Alle teilen: Jeder bekommt seinen ausgehandelten Teil. Nimmt genau einer: Er bekommt den ganzen Topf, die anderen nichts. Nehmen mehrere: Keiner bekommt etwas.
+  - Spielkarte „Der Topf“:
+    - Prinzip: Gebt in den Topf, und er verdoppelt sich für alle.
+    - 1. Jeder zahlt verdeckt 0 bis 300 Chips in einen gemeinsamen Topf. 2. Der Topf wird verdoppelt und gleich an alle verteilt, auch an die, die nichts gegeben haben. Ihr seht nur die Summe. 3. Nur eine Runde. Erst danach zeigt die App, wer wie viel gegeben hat.
+    - Chips: Dein Anteil am Topf minus das, was du gegeben hast. Der Anteil wird auf volle 5 abgerundet.
+- **Begründung:** Lars am 23.12.2026: „hattest du auch auf grammatik getestet“ (Anleitungskarten und in den Spielen), nach den Funden „okay mach das lass aber host und schon mal“. Erklärvideos sprechen eigene Texte und brauchen keine neue Sprachausgabe.

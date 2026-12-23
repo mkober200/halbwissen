@@ -803,10 +803,10 @@
     "sprache": "de",
     "tags": [],
     "version": 1,
-    "frage": "Lieber Sonntag ausschlafen oder früh raus und was erleben?",
+    "frage": "Lieber Sonntag ausschlafen oder früh aufstehen und etwas erleben?",
     "optionen": [
       "Ausschlafen",
-      "Früh raus"
+      "Früh aufstehen"
     ]
   },
   {
@@ -1598,7 +1598,7 @@
     "sprache": "de",
     "tags": [],
     "version": 1,
-    "frage": "Lieber zusammen wohnen nach drei Monaten oder erst nach drei Jahren?",
+    "frage": "Lieber nach drei Monaten zusammenziehen oder erst nach drei Jahren?",
     "optionen": [
       "Nach drei Monaten",
       "Nach drei Jahren"

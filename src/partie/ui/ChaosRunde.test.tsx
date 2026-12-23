@@ -51,7 +51,7 @@ describe('Chaos-Runde in der Oberfläche (DECISIONS.md „Chaos-Runde“)', () =
     await render(<ChaosAnkuendigung regel="jackpot" onWeiter={weiter} />);
     expect(screen.getByText('Chaos-Runde!')).toBeOnTheScreen();
     expect(screen.getByTestId('chaos-regel-text')).toHaveTextContent(
-      'Wer in dieser Runde am meisten gewinnt, bekommt 200 Chips obendrauf. Bei Gleichstand wird geteilt.',
+      'Wer in dieser Runde am meisten gewinnt, bekommt zusätzlich 200 Chips. Bei Gleichstand wird geteilt.',
     );
     await act(async () => {
       jest.advanceTimersByTime(CHAOS_ABLAUF.text + 10);

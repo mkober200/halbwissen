@@ -252,7 +252,7 @@ describe('Ein Handy: Spieler wählen', () => {
     await render(<EinHandy />);
     await geladen();
     expect(screen.getByTestId('ein-handy-kuerzer')).toHaveTextContent(
-      'Mit 3 Spielern fällt Wer von uns …? weg (erst ab 4 Spielern). Es bleibt nur Schätz & Wette, das läuft jetzt am Stück.',
+      'Mit 3 Spielern fällt Wer von uns …? weg (erst ab 4 Spielern). Es bleibt nur Schätz & Wette. Es läuft jetzt am Stück.',
     );
   });
 

@@ -164,7 +164,7 @@ describe('Partie fortsetzen? (SPEC 18)', () => {
     expect(await screen.findByText('Partie fortsetzen?')).toBeOnTheScreen();
     expect(
       screen.getByText(
-        'Die Partie mit Ana, Ben, Cem und 2 weiteren ist noch nicht fertig. Sie stand bei Runde 1 von 8.',
+        'Die Partie mit Ana, Ben, Cem und 2 weiteren Personen ist noch nicht fertig. Sie stand bei Runde 1 von 8.',
       ),
     ).toBeOnTheScreen();
     await fireEvent.press(screen.getByText('Fortsetzen'));

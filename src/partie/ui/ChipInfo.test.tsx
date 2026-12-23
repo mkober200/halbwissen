@@ -125,7 +125,7 @@ describe('Info-Knopf in der Auflösung', () => {
       'Wette auf Mia: Gleichstand, Einsatz zurück',
     );
     expect(postenText(t, { art: 'reingelegt', betrag: 300, anzahl: 3 })).toBe(
-      '3 Spieler reingelegt',
+      '3 Spieler hereingelegt',
     );
     expect(postenText(t, { art: 'richtigeAntworten', betrag: 50, anzahl: 1 })).toBe(
       '1 richtige Antwort',
