@@ -102,9 +102,9 @@
     "titel": "Einstellungen",
     "profil": "Name und Figur",
     "profilLeer": "Noch nicht gewählt",
-    "sound": "Klänge",
-    "soundBeschreibung": "Alle Klänge im Spiel: Trommelwirbel, Walze, Chips, Timer und Fanfare. Die Musik schaltest du darunter getrennt. Klingt auch, wenn das Handy auf lautlos steht.",
-    "soundBeschreibungWeb": "Alle Klänge im Spiel: Trommelwirbel, Walze, Chips, Timer und Fanfare. Die Musik schaltest du darunter getrennt. Im Browser kommt der Ton erst nach dem ersten Antippen, und auf dem iPhone nicht, wenn es auf lautlos steht.",
+    "sound": "Spielgeräusche",
+    "soundBeschreibung": "Alle Geräusche im Spiel: Trommelwirbel, Walze, Chips, Timer und Fanfare. Die Musik schaltest du darunter getrennt. Klingt auch, wenn das Handy auf lautlos steht.",
+    "soundBeschreibungWeb": "Alle Geräusche im Spiel: Trommelwirbel, Walze, Chips, Timer und Fanfare. Die Musik schaltest du darunter getrennt. Im Browser kommt der Ton erst nach dem ersten Antippen, und auf dem iPhone nicht, wenn es auf lautlos steht.",
     "musik": "Musik",
     "musikBeschreibung": "Leise Hintergrundmusik während der Partie. Im Spiel auch über den Notenknopf neben dem „?“.",
     "haptik": "Haptik",
@@ -1036,8 +1036,12 @@
     "abbrechen": "Abbrechen",
     "schliessen": "Schließen",
     "pikant": "🌶️",
-    "musikAn": "Musik an, zum Ausschalten tippen",
-    "musikAus": "Musik aus, zum Einschalten tippen"
+    "ton": {
+      "knopf": "Ton einstellen. Musik {{musik}}, Spielgeräusche {{klaenge}}",
+      "titel": "Ton",
+      "musik": "Die Hintergrundmusik",
+      "klaenge": "Alle anderen Geräusche: Trommelwirbel, Walze, Chips, Timer, Fanfare"
+    }
   },
   "schaetzWette": {
     "einheit": "Antwort in {{einheit}}",

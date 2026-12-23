@@ -3290,3 +3290,9 @@ Format pro Eintrag:
     - 1. Der Botschafter sieht geheim 2 Begriffe und wählt einen. Bis zu 3-mal neue Vorschläge. 2. Er legt höchstens 3 Emojis aus der Auswahl dazu und zeigt sie allen. 3. Alle raten 30 Sekunden laut, der Botschafter schweigt und tippt an, wer es zuerst errät. Bis zu 3 Botschafter.
     - Chips: Erster richtiger Rater +100, Botschafter +100, wenn erraten.
 - **Begründung:** Lars fand das Emoji-Rätsel zu schwer. Er stimmte am 23.12.2026 der Emoji-Botschaft zu („Emoji Botschaft ist gut“). Ablauf, Zeiten und Chips sind an Summen angelehnt, damit das Spiel leicht zu verstehen ist: Jemand aus der Runde sucht die Emojis aus, und Missverständnisse machen den Spaß aus.
+
+## 2026-12-23 · Noten-Knopf: Musik und Spielgeräusche getrennt
+
+- **Betrifft:** DECISIONS „Klänge getrennt von der Musik ausschalten, auch in der Partie“, Noten-Knopf im Kopfband (Ein Handy, Lobby, großer Bildschirm), Partie- und Lobby-Menü, Einstellungen
+- **Entscheidung:** Ein Tipp auf den Noten-Knopf schaltet nicht mehr direkt, sondern öffnet ein kleines Fenster „Ton“ mit zwei Schaltern: „Musik“ (Hintergrundmusik) und „Spielgeräusche“ (alle anderen Töne). Damit stehen die Schalter nicht mehr zusätzlich im Menü der Partie. Der Schalter heißt überall „Spielgeräusche“ statt „Klänge“ bzw. „Sound“. Die Note ist weiter blass und durchgestrichen, wenn die Musik aus ist.
+- **Begründung:** Lars am 23.12.2026: „mach das am besten so das man wenn man auf das musik zeichen tippt auswählen kann ob nur hintergrund musik oder alle sounds aus sollen“ und „mach auch aus klänge spiel geräusche“.

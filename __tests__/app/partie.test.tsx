@@ -529,7 +529,7 @@ describe('Partie im Ein-Handy-Modus', () => {
     expect(usePartieStore.getState().zustand?.pausiert).toBe(false);
   });
 
-  it('schaltet die Musik mit dem Noten-Knopf neben dem „?“ aus und wieder an', async () => {
+  it('schaltet die Musik über das Fenster am Noten-Knopf aus und wieder an', async () => {
     useEinstellungsStore.setState({
       werte: { ...STANDARD_EINSTELLUNGEN, musik: true },
       geladen: true,
@@ -538,10 +538,13 @@ describe('Partie im Ein-Handy-Modus', () => {
     await render(<Partie />);
     const audio = jest.requireMock('expo-audio') as { __player: { play: jest.Mock } };
     expect(audio.__player.play).toHaveBeenCalled();
+    // Der Noten-Knopf öffnet „Ton“ mit Musik und Spielgeräuschen (DECISIONS.md).
     await druecke('partie-musik');
+    await druecke('ton-musik');
     expect(useEinstellungsStore.getState().werte.musik).toBe(false);
-    await druecke('partie-musik');
+    await druecke('ton-musik');
     expect(useEinstellungsStore.getState().werte.musik).toBe(true);
+    await druecke('partie-musik-zu');
   });
 
   it('„Siegerehrung jetzt“ im Host-Menü führt direkt zum Endstand, ohne Stechen', async () => {

@@ -12,8 +12,8 @@ export function setzeKlaenge(an: boolean): void {
 }
 
 /**
- * Klänge und Musik getrennt an- und ausschalten, auch mitten in der Partie (Wunsch des Nutzers
- * 23.12.: „außer Musik auch alle Sounds ausstellen“). Gilt nur für dieses Handy.
+ * Musik und Klänge getrennt an- und ausschalten, auch mitten in der Partie: im Fenster hinter dem
+ * Noten-Knopf (Wunsch des Nutzers 23.12.). Gilt nur für dieses Handy.
  */
 export function TonSchalter() {
   const { t } = useTranslation();
@@ -22,16 +22,18 @@ export function TonSchalter() {
   return (
     <View testID="ton-schalter">
       <Schalter
-        titel={t('einstellungen.sound')}
-        wert={sound}
-        onAendern={setzeKlaenge}
-        testID="menue-sound"
-      />
-      <Schalter
         titel={t('einstellungen.musik')}
+        beschreibung={t('partie.ton.musik')}
         wert={musik}
         onAendern={(wert) => void setzeEinstellung('musik', wert)}
-        testID="menue-musik"
+        testID="ton-musik"
+      />
+      <Schalter
+        titel={t('einstellungen.sound')}
+        beschreibung={t('partie.ton.klaenge')}
+        wert={sound}
+        onAendern={setzeKlaenge}
+        testID="ton-klaenge"
       />
     </View>
   );

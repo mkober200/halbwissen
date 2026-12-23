@@ -9,7 +9,6 @@ import { Schrift } from '@/ui/Schrift';
 import { symbol } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
 import { abstand, kante, kraeftigerRand, radius } from '@/ui/tokens';
-import { TonSchalter } from '@/partie/ui/TonSchalter';
 import { MeldenKarte, type MeldenProps } from './Melden';
 
 type Props = {
@@ -80,7 +79,6 @@ export function LobbyMenue({ sichtbar, onSchliessen, onVerlassen, melden }: Prop
                 onPress={() => setAnsicht('verlassen')}
                 testID="lobby-menue-verlassen"
               />
-              <TonSchalter />
               <Knopf
                 titel={t('partie.schliessen')}
                 onPress={schliessen}

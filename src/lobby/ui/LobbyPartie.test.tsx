@@ -186,13 +186,19 @@ describe('Musik auf dem eigenen Handy', () => {
     await render(<LobbyPartie sicht={sicht} onVerlassen={() => {}} />);
     const audio = jest.requireMock('expo-audio') as { __player: { play: jest.Mock } };
     expect(audio.__player.play).toHaveBeenCalled();
-    const knopf = screen.getByTestId('lobby-musik');
-    expect(knopf.props.accessibilityState).toEqual({ checked: true });
-    await fireEvent.press(knopf);
-    expect(useEinstellungsStore.getState().werte.musik).toBe(false);
-    expect(screen.getByTestId('lobby-musik').props.accessibilityState).toEqual({ checked: false });
+    // Der Noten-Knopf öffnet ein Fenster mit „Musik“ und „Spielgeräusche“, getrennt schaltbar.
     await fireEvent.press(screen.getByTestId('lobby-musik'));
+    expect(screen.getByTestId('lobby-musik-fenster')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByTestId('ton-musik'));
+    expect(useEinstellungsStore.getState().werte.musik).toBe(false);
+    expect(useEinstellungsStore.getState().werte.sound).toBe(true);
+    await fireEvent.press(screen.getByTestId('ton-klaenge'));
+    expect(useEinstellungsStore.getState().werte.sound).toBe(false);
+    expect(useEinstellungsStore.getState().werte.musik).toBe(false);
+    await fireEvent.press(screen.getByTestId('ton-musik'));
     expect(useEinstellungsStore.getState().werte.musik).toBe(true);
+    await fireEvent.press(screen.getByTestId('lobby-musik-zu'));
+    expect(screen.queryByTestId('lobby-musik-fenster')).toBeNull();
   });
 });
 
