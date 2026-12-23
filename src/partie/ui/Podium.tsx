@@ -14,7 +14,7 @@ import type { Spieler } from '@/engine/typen';
 import { Avatar } from '@/ui/Avatar';
 import { ChipAnzeige } from '@/ui/ChipAnzeige';
 import { CHIP_FARBEN, ChipSeite } from '@/ui/ChipSeite';
-import { useKlang } from '@/ui/klang';
+import { stoppeKlang, useKlang } from '@/ui/klang';
 import { Schrift } from '@/ui/Schrift';
 import { SpielChip } from '@/ui/SpielChip';
 import { SYMBOL_GEWICHT, symbol } from '@/ui/symbole';
@@ -81,6 +81,9 @@ export function Podium({
   const klang = useKlang();
   useEffect(() => {
     klang('fanfare');
+    // Verschwindet die Siegerehrung (zurück zum Start, Partie verlassen), schweigt die Fanfare
+    // sofort, auch wenn sie noch nicht zu Ende ist (Wunsch des Nutzers 23.12.).
+    return () => stoppeKlang('fanfare');
     // Nur einmal beim Erscheinen.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

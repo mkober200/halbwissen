@@ -19,6 +19,7 @@ import { abstand, kraeftigerRand, TIPPFLAECHE_MIN } from '@/ui/tokens';
 import { KANN_VIBRIEREN } from '@/ui/zugang';
 import { Taste } from '@/ui/Taste';
 import { werbeDienst } from '@/werbung';
+import { setzeKlaenge } from '@/partie/ui/TonSchalter';
 
 /**
  * Einstellungen (SPEC 15.1). Nur Einstellungen, die schon wirken (DECISIONS.md):
@@ -92,7 +93,7 @@ export default function Einstellungen() {
               : 'einstellungen.soundBeschreibung',
           )}
           wert={sound}
-          onAendern={(wert) => void setzeEinstellung('sound', wert)}
+          onAendern={setzeKlaenge}
           testID="einstellungen-sound"
         />
         <Schalter

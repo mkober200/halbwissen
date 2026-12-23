@@ -6,7 +6,7 @@ import { Timer } from './Timer';
 import { ZEIT_UM_MS, ZeitUmEinblendung } from './ZeitUmEinblendung';
 
 const mockKlang = jest.fn();
-jest.mock('@/ui/klang', () => ({ useKlang: () => mockKlang }));
+jest.mock('@/ui/klang', () => ({ useKlang: () => mockKlang, stoppeKlang: jest.fn() }));
 
 const gespielt = (name: string) => mockKlang.mock.calls.filter(([k]) => k === name).length;
 

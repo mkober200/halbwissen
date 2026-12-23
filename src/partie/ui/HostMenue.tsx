@@ -13,6 +13,7 @@ import { symbol } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
 import { abstand, kante, kraeftigerRand, radius } from '@/ui/tokens';
 import { SpielerZeile } from './SpielerZeile';
+import { TonSchalter } from './TonSchalter';
 
 type Props = {
   sichtbar: boolean;
@@ -211,6 +212,7 @@ export function HostMenue({
                         testID="menue-beenden"
                       />
                     ) : null}
+                    <TonSchalter />
                     <Knopf
                       titel={t('partie.schliessen')}
                       onPress={schliessen}

@@ -204,7 +204,8 @@ export function Reihum({
 
 /**
  * Kurze Spannungspause (SPEC 4.4: Trommelwirbel, 1–2 Sekunden). Mit `trommel` ist der
- * Trommelwirbel auch zu hören und die Pause dauert 3,6 s, z. B. vor dem Zwischenstand (DECISIONS.md).
+ * Trommelwirbel auch zu hören und die Pause dauert 2 s, z. B. vor dem Zwischenstand. Ohne `trommel` klingt ein kurzer
+ * Spannungs-Klang (DECISIONS.md „Kürzerer Trommelwirbel und Klang beim kurzen „Und …““).
  */
 export function Spannung({
   children,
@@ -217,7 +218,7 @@ export function Spannung({
   const klang = useKlang();
   const [fertig, setFertig] = useState(false);
   useEffect(() => {
-    if (trommel) klang('trommel');
+    klang(trommel ? 'trommel' : 'spannung');
     const zeit = setTimeout(
       () => setFertig(true),
       trommel ? bewegung.trommelwirbel : bewegung.spannungspause,
