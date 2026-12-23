@@ -3411,3 +3411,15 @@ Format pro Eintrag:
     - 1. Eine Top-10-Liste erscheint mit 13 Kacheln. Drei davon sind Platz 11 bis 13, also Nieten. 2. Wer dran ist, tippt eine Kachel an oder steigt aus (30 Sekunden). Das Handy geht offen reihum. 3. Treffer kommen in deinen Beutel. Eine Niete leert ihn und du bist raus. Wer aussteigt, behält ihn.
     - Chips: Der erste Treffer bringt +25, jeder weitere 5 mehr (bis +70). Niete: Beutel weg.
 - **Begründung:** Lars wählte am 23.12.2026 „Knapp daneben“ aus den neuen Spielideen („ja bau das aber nehme noch mehr top 10 listen dazu nicht das man gespoilert wird“), wollte, dass überall mit 27 statt 26 Spielen gerechnet wird, und dass die Chips „von Anfang an fair wie die anderen Spiele“ verteilt sind. Statt der vorgeschlagenen festen +30 pro Treffer steigt der Wert, weil feste +30 bei vielen Spielern zu wenig brachten (Ø 37 bei 8 Spielern) und spätere, riskantere Treffer mehr wert sein sollen.
+
+## 2026-12-23 · Gesamtprüfung nach den Neuerungen vom 23.12.: Texte angeglichen
+
+- **Betrifft:** Anleitung (`anleitung.zeitrennen.p3`, `anleitung.lobby.p1`, `anleitung.ablauf.p2`, `anleitung.ablauf.p4`, `anleitung.ende.p2`), Joker-Texte zum Taschendieb, Spielkarte Geräuschemacher, Einstellung „Spielgeräusche“, Store-Fotos 1 und 2
+- **Entscheidung:** Keine Regel und kein Chip-Wert ändert sich. Die Texte sagen jetzt, was schon gilt:
+  - „Was fehlt?“: feste Zahl der Symbole je Stufe (Leicht 12, Mittel 16, Schwer 20), nicht mehr „erst 12, dann 16, dann 20“.
+  - Hausregeln in der Anleitung nennen die Chaos-Runden (Aus, Auto oder 1 bis 5). „Bleiben weniger Spiele als Runden, wird die Partie kürzer“ gilt nur ohne eigene Rundenzahl.
+  - In einer Chaos-Runde kommt immer die ganze Spielkarte, auch wenn alle das Spiel kennen.
+  - Die Anleitung nennt das Ergebnis-Bild nach der Siegerehrung, die Einstellung „Spielgeräusche“ den Notenknopf.
+  - Sprachregeln: „Spiele ganz normal mit“ statt „Spiel …“, „beim Geräuschemacher 2 statt 3 Geräuschemacher“. Die Spielkarte des Geräuschemachers („wählt eins“) bleibt vorerst, weil Spielkarte, Erklärbild und Sprechtext gleich lauten sollen; das neu zu vertonen ist Lars' Entscheidung.
+  - Store-Fotos 1 (Start) und 2 (Einrichten) zeigten noch „26 Minispiele“ und „Alle 26 Spiele“; neu aufgenommen (alte in `alt/vor-23-12-27spiele/`).
+- **Begründung:** Lars am 23.12.2026: alles noch einmal zusammen prüfen, auch Lobby, Texte und Anleitung. Eindeutige Abweichungen zwischen Text und gebauter Regel werden behoben, Regeländerungen bleiben Lars' Entscheidung.

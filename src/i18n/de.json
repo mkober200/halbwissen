@@ -103,7 +103,7 @@
     "profil": "Name und Figur",
     "profilLeer": "Noch nicht gewählt",
     "sound": "Spielgeräusche",
-    "soundBeschreibung": "Alle Geräusche im Spiel: Trommelwirbel, Walze, Chips, Timer und Fanfare. Die Musik schaltest du darunter getrennt. Klingt auch, wenn das Handy auf lautlos steht.",
+    "soundBeschreibung": "Alle Geräusche im Spiel: Trommelwirbel, Walze, Chips, Timer und Fanfare. Die Musik schaltest du darunter getrennt. Klingt auch, wenn das Handy auf lautlos steht. Im Spiel auch über den Notenknopf neben dem „?“.",
     "soundBeschreibungWeb": "Alle Geräusche im Spiel: Trommelwirbel, Walze, Chips, Timer und Fanfare. Die Musik schaltest du darunter getrennt. Im Browser kommt der Ton erst nach dem ersten Antippen, und auf dem iPhone nicht, wenn es auf lautlos steht.",
     "musik": "Musik",
     "musikBeschreibung": "Leise Hintergrundmusik während der Partie. Im Spiel auch über den Notenknopf neben dem „?“.",
@@ -798,9 +798,9 @@
     "ablauf": {
       "titel": "Ablauf einer Partie",
       "p1": "Wählt die Schwierigkeit: Leicht, Mittel oder Schwer. Sie gilt für alle Wissensspiele, bei „Was fehlt?“ (mehr Symbole) und Buchstabensalat (längere Wörter). Der Schalter 18+ bringt spicy Fragen bei „Wer von uns …?“ und „Ganz ehrlich“, dazu ein paar Fragen rund um Party und Alkohol; das müsst ihr in jeder Partie neu bestätigen. Dann wählt die Länge: Kurz (6 Runden), Normal (8 Runden) oder Lang (10 Runden). Das Finale zählt jeweils mit. Darunter steht, wie lange es mit eurer Spielerzahl ungefähr dauert. Mit der Vollversion könnt ihr in den Hausregeln auch eine eigene Rundenzahl einstellen, mit oder ohne Finale; sind weniger Spiele an als Runden, kommen sie mit neuen Fragen noch einmal dran. Ist nur ein Spiel an, läuft es am Stück: Das Banner zählt weiter (zum Beispiel „Frage 4 von 9“), nach jeder Runde kommt der Zwischenstand, und der Bonus für den Besten des ganzen Spiels kommt einmal am Ende.",
-      "p2": "Jede Runde ist ein Minispiel. Eine Walze lost es aus (Tippen überspringt), danach erklärt eine Spielkarte, wie es geht. Kennen alle das Spiel schon, kommt nur ein kurzes Banner. Das „?“ zeigt die Anleitung jederzeit.",
+      "p2": "Jede Runde ist ein Minispiel. Eine Walze lost es aus (Tippen überspringt), danach erklärt eine Spielkarte, wie es geht. Kennen alle das Spiel schon, kommt nur ein kurzes Banner, außer in einer Chaos-Runde. Das „?“ zeigt die Anleitung jederzeit.",
       "p3": "Nach jeder Runde seht ihr, wer Chips gewonnen oder verloren hat, und den Zwischenstand.",
-      "p4": "Hausregeln: Tippt beim Einrichten auf „Hausregeln ändern“. Dort könnt ihr die Joker ausschalten, Spiele oder ganze Säulen abwählen, das Tempo ändern (0,75×, normal oder 1,5× Zeit; wo die Zeit selbst die Aufgabe ist, bleibt sie gleich), die Startchips wählen (500, 1.000, 1.500 oder 2.000) und einen Wortfilter für Schimpfwörter einschalten. Abgewählte Spiele kommen nie, auch nicht per Veto. Ohne Vollversion könnt ihr bis zu 5 Spiele abwählen, mit Vollversion so viele, wie ihr wollt, auch bis auf ein einziges Spiel. Bleiben weniger Spiele als Runden, wird die Partie kürzer. Das Handy merkt sich die Hausregeln. In der Lobby stellt sie der Host ein.",
+      "p4": "Hausregeln: Tippt beim Einrichten auf „Hausregeln ändern“. Dort könnt ihr die Joker ausschalten, Spiele oder ganze Säulen abwählen, das Tempo ändern (0,75×, normal oder 1,5× Zeit; wo die Zeit selbst die Aufgabe ist, bleibt sie gleich), die Startchips wählen (500, 1.000, 1.500 oder 2.000), die Chaos-Runden einstellen (Aus, Auto oder 1 bis 5) und einen Wortfilter für Schimpfwörter einschalten. Abgewählte Spiele kommen nie, auch nicht per Veto. Ohne Vollversion könnt ihr bis zu 5 Spiele abwählen, mit Vollversion so viele, wie ihr wollt, auch bis auf ein einziges Spiel. Ohne eigene Rundenzahl wird die Partie kürzer, wenn weniger Spiele an sind als Runden. Das Handy merkt sich die Hausregeln. In der Lobby stellt sie der Host ein.",
       "p5": "Timer: In den letzten 5 Sekunden vibriert das Handy jede Sekunde (abschaltbar in den Einstellungen). Läuft die Zeit beim Wetten ab, setzt du nichts, darfst aber noch antworten."
     },
     "chips": {
@@ -839,7 +839,7 @@
     },
     "lobby": {
       "titel": "In der Lobby",
-      "p1": "Alle spielen gleichzeitig am eigenen Handy, darum geht es schneller. Einige Spiele sind dort kürzer: je 2 Fragen bei „Wer von uns …?“, „Ganz ehrlich“ und „Kennst du mich?“, 2 Sprecher bei „Glaubst du mir?“, 2 Summer bei Summen, 2 Geräuschemacher beim Geräuschemacher, 2 Begriffe bei Erfundene Wahrheit. Beim Zeitstrahl bekommen alle dieselben Ereignisse, höchstens 7. Bei Höher oder tiefer spielt jeder seine Serie im eigenen Tempo; wer am weitesten kam, seht ihr am Ende.",
+      "p1": "Alle spielen gleichzeitig am eigenen Handy, darum geht es schneller. Einige Spiele sind dort kürzer: je 2 Fragen bei „Wer von uns …?“, „Ganz ehrlich“ und „Kennst du mich?“, 2 Sprecher bei „Glaubst du mir?“, 2 Summer bei Summen, beim Geräuschemacher 2 statt 3 Geräuschemacher, 2 Begriffe bei Erfundene Wahrheit. Beim Zeitstrahl bekommen alle dieselben Ereignisse, höchstens 7. Bei Höher oder tiefer spielt jeder seine Serie im eigenen Tempo; wer am weitesten kam, seht ihr am Ende.",
       "p2": "Der Host führt durch die Partie: Er tippt auf „Weiter“, und alle Handys gehen mit. Vor jedem Spiel liest jeder die Spielkarte und tippt auf „Ich bin bereit“. Sind alle bereit, geht es los. Nach 30 Sekunden kann der Host auf „Trotzdem starten“ tippen. Joker: Der Host tippt auf „Joker ziehen“, dann zieht jeder am eigenen Handy.",
       "p2b": "Offline: Ist ein Handy 10 Sekunden nicht verbunden, setzt sein Spieler aus, und niemand wartet auf ihn. Ist es wieder da, spielt er ab dem nächsten Spiel mit seinen Chips weiter. Nur wenn sonst weniger als 3 Spieler übrig wären, bleibt er dabei. Der Bildschirm bleibt in der Lobby an.",
       "p4": "Umrisse & Flaggen: Tippe eine von vier Antworten an. 15 Sekunden, ein Versuch. Richtig +20, dazu bis +20 für Tempo. 6 Bilder; wer am Ende die meisten Chips hat, bekommt noch +50.",
@@ -857,7 +857,7 @@
       "titel": "Was fehlt? und Buchstabensalat",
       "p1": "Erst wettet jeder geheim, wer am schnellsten ist. Dann spielt jeder 3 Aufgaben am Stück (am einen Handy ab 6 Spielern 2). Die Zeiten werden zusammengezählt.",
       "p2": "Chips gibt es nach Gesamtzeit, siehe „Chips nach Platz“. Wer eine Aufgabe nicht schafft, landet hinter allen, die alles geschafft haben, und bekommt keine Chips.",
-      "p3": "Was fehlt?: Oben stehen Symbole (bei Mittel erst 12, dann 16, dann 20; bei Leicht weniger, bei Schwer mehr), unten dieselben ohne eines. Tippe oben das Symbol an, das unten fehlt. Du hast 30 Sekunden. Ein falscher Tipp kostet 5 Strafsekunden, beim zweiten ist die Aufgabe verloren. Verloren oder zu spät zählt 30 Sekunden.",
+      "p3": "Was fehlt?: Oben stehen Symbole (Leicht 12, Mittel 16, Schwer 20), unten dieselben ohne eines. Tippe oben das Symbol an, das unten fehlt. Du hast 30 Sekunden. Ein falscher Tipp kostet 5 Strafsekunden, beim zweiten ist die Aufgabe verloren. Verloren oder zu spät zählt 30 Sekunden.",
       "p4": "Buchstabensalat: 3 Wörter, bei Leicht mit 4, 4 und 5 Buchstaben, bei Mittel 4, 5 und 6, bei Schwer 5, 6 und 7. Tippe die Buchstaben in der richtigen Reihenfolge an. Pro Wort hast du 40 Sekunden und beliebig viele Versuche. Jedes echte Wort aus allen Buchstaben zählt. Nicht geschafft zählt 40 Sekunden."
     },
     "erklaerungen": {
@@ -867,7 +867,7 @@
     "ende": {
       "titel": "Sieg und Siegerehrung",
       "p1": "Gleichstand auf Platz 1? Dann entscheidet ein Stechen mit einer Schätzfrage.",
-      "p2": "Danach kommt das Podium, darunter bis zu 5 Ehrungen des Abends, zum Beispiel Lügenbaron, Wandelndes Lexikon, Zocker des Abends oder Pechvogel.",
+      "p2": "Danach kommt das Podium, darunter bis zu 5 Ehrungen des Abends, zum Beispiel Lügenbaron, Wandelndes Lexikon, Zocker des Abends oder Pechvogel. Zum Schluss könnt ihr das Ergebnis als Bild teilen.",
       "p3": "Früher aufhören? Im Menü der Partie beendet „Siegerehrung jetzt“ die Partie mit Podium. „Partie beenden“ führt ohne Siegerehrung zurück zum Start."
     }
   },
@@ -1476,7 +1476,7 @@
     "keinErsatz": "kein Spiel mehr übrig",
     "nochNichtAlle": "geht, sobald alle gezogen haben",
     "schonVeto": "schon ein Veto",
-    "bestiehlt": "Du bist Taschendieb bei {{name}}. Spiel ganz normal mit.",
+    "bestiehlt": "Du bist Taschendieb bei {{name}}. Spiele ganz normal mit.",
     "diebPlus": "+{{beute}}",
     "nichtsZuHolen": "Nichts zu holen!",
     "doppelt": "{{betrag}} (doppelt)",
@@ -1489,7 +1489,7 @@
       },
       "taschendieb": {
         "name": "Taschendieb",
-        "wirkung": "Wähle einen Gegner und spiel ganz normal mit. Gewinnt er in dieser Runde Chips, nimmst du ihm die Hälfte davon weg, höchstens 300. Verliert er, passiert nichts.",
+        "wirkung": "Wähle einen Gegner und spiele ganz normal mit. Gewinnt er in dieser Runde Chips, nimmst du ihm die Hälfte davon weg, höchstens 300. Verliert er, passiert nichts.",
         "ansage": "{{name}} hat {{ziel}} {{beute}} Chips aus der Tasche gezogen!",
         "ansageLeer": "{{name}} wollte {{ziel}} bestehlen, aber da war nichts zu holen.",
         "ansageOhneZiel": "{{name}} ist als Taschendieb unterwegs!"
