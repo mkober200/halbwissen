@@ -65,10 +65,10 @@ describe('Zeitstrahl (SPEC 6.2, DECISIONS.md)', () => {
     const z = neu();
     const starts = spieler.map((s) => z.leisten[s.id]![0]!.id);
     expect(new Set(starts).size).toBe(3);
-    expect(zuegeProSpieler(6)).toBe(6);
+    expect(zuegeProSpieler(6)).toBe(5);
     expect(zuegeProSpieler(7)).toBe(5);
     expect(zuegeProSpieler(12)).toBe(5);
-    expect(zeitstrahl.inhaltsbedarf(3, 'einHandy')).toBe(21);
+    expect(zeitstrahl.inhaltsbedarf(3, 'einHandy')).toBe(18);
     expect(zeitstrahl.inhaltsbedarf(8, 'einHandy')).toBe(48);
     expect(zeitstrahl.inhaltsbedarf(12, 'einHandy')).toBe(72);
     // Lobby: ein Start-Ereignis und höchstens 7 gemeinsame.
@@ -132,19 +132,19 @@ describe('Zeitstrahl (SPEC 6.2, DECISIONS.md)', () => {
     ]).zustand;
     // s1 legt immer richtig, s2 jedes zweite Mal, s3 nie.
     z = serie(z, 's1', () => true);
-    expect(z.leisten['s1']).toHaveLength(7); // alle 6 Züge, auch wenn alles richtig ist
+    expect(z.leisten['s1']).toHaveLength(6); // Start-Ereignis und 5 richtige
     z = serie(z, 's2', (i) => i % 2 === 0);
     expect(z.schritt).toBe('legen');
     z = serie(z, 's3', () => false);
     expect(z.schritt).toBe('aufloesung');
     expect(z.ergebnis).toMatchObject({
-      anzahl: { s1: 7, s2: 4, s3: 1 },
+      anzahl: { s1: 6, s2: 4, s3: 1 },
       erste: ['s1'],
       // s2 ist Zweiter: +150, Wette auf s3 (50) verloren. s3 hat nichts richtig: kein Platz.
       chips: { s1: 300 + 100, s2: 150 - 50 },
     });
     expect(zeitstrahl.statistik(z)).toEqual({
-      s1: { richtigWissen: 6, einsatzSumme: 100 },
+      s1: { richtigWissen: 5, einsatzSumme: 100 },
       s2: { richtigWissen: 3, einsatzSumme: 50 },
     });
     expect(zeitstrahl.fertig(tu(z, { typ: 'weiter' }))).toBe(true);

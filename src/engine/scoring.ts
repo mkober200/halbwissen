@@ -261,13 +261,12 @@ export const RUHIGE_HAND = {
 export const ZEITSTRAHL = {
   /** Platz 1 (meiste richtig gelegte Ereignisse), die anderen Plätze nach `STAFFEL`. */
   siegerBonus: 300,
-  /** Lobby: Die Runde endet, sobald jemand so viele Ereignisse liegen hat (Start-Ereignis zählt mit). */
+  /** Die Runde (Lobby) bzw. der eigene Zug (Ein Handy) endet, sobald jemand so viele Ereignisse liegen hat (Start-Ereignis zählt mit). */
   ziel: 6,
   /** Zeit pro Ereignis. */
   zugMs: 30_000, // Mehr Zeit nach der Testrunde (vorher 20_000)
-  /** Ein Handy: so viele Züge pro Spieler, bis 6 Spieler bzw. ab 7 Spielern (Lars 24.12.). */
-  zuegeBisSechs: 6,
-  zuegeAbSieben: 5,
+  /** Ein Handy: so viele Züge pro Spieler, bei jeder Spielerzahl (Lars 24.12.: „jeder mit 5“). */
+  zuegeProSpieler: 5,
   /** Lobby: höchstens so viele gemeinsame Ereignisse (gut 2 Minuten bei 20 s). */
   zuegeLobby: 7,
 } as const;

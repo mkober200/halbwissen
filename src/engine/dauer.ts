@@ -85,7 +85,7 @@ const SCHAETZUNG: Record<SpielId, Schaetzung> = {
     (m === 'einHandy' ? n : 1) * zeitrennenAufgaben(n, m) * 18 +
     AUFLOESUNG,
   ruhigeHand: (n, m) => (m === 'einHandy' ? n * (WEITERGEBEN + 8 + 20) : 40) + AUFLOESUNG,
-  // Ein Handy: jeder 6 bzw. ab 7 Spielern 5 Züge am Stück (etwa 12 s pro Zug), dazu Weitergeben.
+  // Ein Handy: jeder 5 Züge am Stück (etwa 12 s pro Zug), dazu Weitergeben.
   // Lobby: gemeinsame Ereignisse, meist ist nach 6 von höchstens 7 Schluss.
   zeitstrahl: (n, m) =>
     (m === 'einHandy'
