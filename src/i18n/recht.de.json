@@ -11,7 +11,7 @@
   },
   "datenschutz": {
     "titel": "Datenschutz",
-    "stand": "22. Dezember 2026",
+    "stand": "23. Dezember 2026",
     "abschnitte": [
       {
         "titel": "Kurz gesagt",
@@ -30,7 +30,7 @@
       {
         "titel": "Was nur auf deinem Gerät bleibt",
         "absaetze": [
-          "Dein Name und deine Figur, deine Einstellungen (zum Beispiel Sound, Musik, Hausregeln), die Namen deiner Mitspieler, welche Fragen schon gespielt wurden, wie oft jemand ein Spiel schon kennt (für die kurze Einblendung statt der ganzen Spielkarte) eine laufende Partie (für „Partie fortsetzen?“), eure eigenen Fragen (Einstellungen > Eigene Fragen) und ob du die Vollversion gekauft hast speichert die App nur auf deinem Gerät. Wir bekommen diese Daten nicht.",
+          "Dein Name und deine Figur, deine Einstellungen (zum Beispiel Sound, Musik, Hausregeln), die Namen deiner Mitspieler, welche Fragen schon gespielt wurden, wie oft jemand ein Spiel schon kennt (für die kurze Einblendung statt der ganzen Spielkarte), eine laufende Partie (für „Partie fortsetzen?“), eure eigenen Fragen (Einstellungen > Eigene Fragen), welche Zusatzpakete ausgeschaltet sind, wie viele Partien hintereinander ohne Werbung gespielt wurden (für die Grenze ohne Internet) und ob du die Vollversion gekauft hast speichert die App nur auf deinem Gerät. Wir bekommen diese Daten nicht.",
           "Das Speichern ist nötig, damit die App so funktioniert, wie du es willst (§ 25 Abs. 2 Nr. 2 TDDDG). Du löschst alles, indem du die App löschst."
         ]
       },
@@ -88,7 +88,7 @@
       {
         "titel": "Berechtigungen",
         "absaetze": [
-          "Für „Ruhige Hand“ liest die App den Bewegungssensor deines Handys. Die Werte bleiben auf dem Gerät und werden nicht gespeichert. Die App nutzt weder Kamera noch Mikrofon noch deinen Standort."
+          "Für „Ruhige Hand“ liest die App den Bewegungssensor deines Handys. Die Werte bleiben auf dem Gerät und werden nicht gespeichert. Ohne Vollversion fragt die App nach einer Partie das Betriebssystem deines Handys, ob es mit dem Internet verbunden ist. Dabei geht nichts an uns oder an andere. Die App nutzt weder Kamera noch Mikrofon noch deinen Standort."
         ]
       },
       {
@@ -108,7 +108,7 @@
       {
         "titel": "Änderungen",
         "absaetze": [
-          "Ändert sich die App so, dass andere Daten verarbeitet werden, passen wir diese Erklärung an. Die aktuelle Fassung steht immer in der App unter Einstellungen > Datenschutz."
+          "Ändert sich die App so, dass andere Daten verarbeitet werden, passen wir diese Erklärung an. Die aktuelle Fassung steht immer in der App unter Einstellungen > Rechtliches > Datenschutz."
         ]
       }
     ]
@@ -163,7 +163,7 @@
   },
   "nutzungsbedingungen": {
     "titel": "Nutzungsbedingungen",
-    "stand": "22. Dezember 2026",
+    "stand": "23. Dezember 2026",
     "abschnitte": [
       {
         "titel": "Worum es geht",
@@ -187,7 +187,7 @@
       {
         "titel": "Schalter 18+",
         "absaetze": [
-          "Der Schalter „18+“ bringt frechere Fragen und Bezüge zu Alkohol und Partys. Sie ist nur für Runden gedacht, in denen alle mindestens 18 Jahre alt sind. Wer „Alle hier sind mindestens 18“ bestätigt, ist dafür verantwortlich, dass das stimmt.",
+          "Der Schalter „18+“ bringt frechere Fragen und Bezüge zu Alkohol und Partys. Er ist nur für Runden gedacht, in denen alle mindestens 18 Jahre alt sind. Wer „Alle hier sind mindestens 18“ bestätigt, ist dafür verantwortlich, dass das stimmt.",
           "Die App fordert nicht zum Trinken auf. Wenn ihr dabei trinkt: Bitte in Maßen, und nie, wenn jemand noch fährt."
         ]
       },
@@ -195,7 +195,7 @@
         "titel": "Fair bleiben in der Lobby",
         "absaetze": [
           "Namen und eingetippte Antworten sehen alle im Raum. Bitte keine Beleidigungen, keine Inhalte, die andere herabsetzen, und keine persönlichen Daten anderer. Der Host kann Spieler aus dem Raum entfernen; sie kommen dann nicht mehr hinein. Im Ein-Handy-Modus und in der Lobby kann der Wortfilter unter Hausregeln eingeschaltet werden.",
-          "Unangemessene Inhalte, Fehler in Fragen oder Mitspieler, die andere beleidigen, kannst du in der Lobby über das Menü (Melden) oder an info-halbwissen@web.de melden. Wir sehen uns Meldungen zeitnah an."
+          "Unangemessene Inhalte, Fehler in Fragen oder Mitspieler, die andere beleidigen, kannst du in der Lobby über das Menü (Melden) oder an info-halbwissen@web.de melden. Wir sehen uns Meldungen zeitnah an. Unpassende Werbung kannst du uns ebenso über das Kontaktformular (Einstellungen > Rechtliches > Kontakt) melden."
         ]
       },
       {
