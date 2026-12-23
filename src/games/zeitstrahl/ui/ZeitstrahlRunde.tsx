@@ -3,7 +3,6 @@ import { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { ZEITSTRAHL } from '@/engine/scoring';
 import type { SpielerId } from '@/engine/typen';
 import {
   ChipDelta,
@@ -173,7 +172,7 @@ function Zug({
   const jahr = jahrText(t, e.jahr);
   const oben = [
     t('zeitstrahl.zugVon', { nummer, anzahl: z.maxZuege }),
-    t('zeitstrahl.liegen', { anzahl: leiste.length, ziel: ZEITSTRAHL.ziel }),
+    t('zeitstrahl.liegen', { anzahl: leiste.length, ziel: z.maxZuege + 1 }),
   ].join(' · ');
 
   return (

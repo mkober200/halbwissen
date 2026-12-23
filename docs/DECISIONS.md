@@ -3587,3 +3587,13 @@ Format pro Eintrag:
     - 1. Jeder zahlt verdeckt 0 bis 300 Chips in einen gemeinsamen Topf. 2. Der Topf wird verdoppelt und gleich an alle verteilt, auch an die, die nichts gegeben haben. Ihr seht nur die Summe. 3. Nur eine Runde. Erst danach zeigt die App, wer wie viel gegeben hat.
     - Chips: Dein Anteil am Topf minus das, was du gegeben hast. Der Anteil wird auf volle 5 abgerundet.
 - **Begründung:** Lars am 23.12.2026: „hattest du auch auf grammatik getestet“ (Anleitungskarten und in den Spielen), nach den Funden „okay mach das lass aber host und schon mal“. Erklärvideos sprechen eigene Texte und brauchen keine neue Sprachausgabe.
+
+## 2026-12-24 · Zeitstrahl: am einen Handy 6 Ereignisse, ab 7 Spielern 5
+
+- **Betrifft:** SPEC 6.2 „Zeitstrahl“ (Ein Handy: 5 Züge bis 6 Spieler, 3 ab 7 Spielern; Ende, sobald jemand 6 liegen hat), „Zeitstrahl: Ablauf und Sonderfälle“, `ZEITSTRAHL` in `src/engine/scoring.ts`, geschätzte Dauer in `src/engine/dauer.ts`
+- **Entscheidung:** Am einen Handy macht jeder bis 6 Spieler 6 Züge am Stück, ab 7 Spielern 5 (vorher 5 bzw. 3). Jeder macht immer alle seine Züge: Das Ziel „6 liegen“ beendet am einen Handy nichts mehr vorzeitig, wer alles richtig hat, hat am Ende 7 (mit Start-Ereignis) bzw. 6 auf der Leiste. Die Anzeige im Zug zählt darum „x von 7 liegen“ bzw. „x von 6“. Geschätzte Dauer am einen Handy: etwa 12 Sekunden pro Zug plus Weitergeben, zu sechst rund 8, zu acht rund 9 und zu zwölft rund 13 Minuten. Lange Spiele werden beim Auslosen seltener gezogen, Zeitstrahl darum etwas seltener als vorher. Lobby unverändert: Alle legen gleichzeitig dieselben Ereignisse, Schluss ist erst, wenn jemand 6 liegen hat (das sind 5 richtige) oder nach 7 Ereignissen. Jeder legt dort also mindestens 5.
+  - Spielkarte „Zeitstrahl“:
+    - Prinzip: Lege Ereignisse an die richtige Stelle in der Zeit.
+    - 1. Setze Chips auf den, der am Ende die meisten Ereignisse richtig gelegt hat. 2. Du bekommst ein Ereignis ohne Jahr und tippst die Lücke an, in die es gehört. 3. Richtig bleibt liegen, falsch fliegt raus. Jeder macht seine 6 Züge am Stück (ab 7 Spielern 5), dann ist der Nächste dran.
+    - Chips: Platz 1 +300, dahinter je nach Spielerzahl weitere Plätze. Es zählen nur richtig gelegte Ereignisse. Wetten: richtig doppelt, falsch weg.
+- **Begründung:** Lars am 23.12.2026: „wieso legt man ab bestimmter zahl nur 3 ereignisse bei zeitstrahl dann liegen doch viel zu wenig“, zuerst „ne immer mindestens 5“, dann „ne bis 6 sind es 6 dann bis 12 5“. Mit mehr Zügen gibt es außerdem seltener Gleichstand an der Spitze (Modell zu acht: 53 % statt 69 %).

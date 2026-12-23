@@ -16,6 +16,7 @@ import { aufgabenAnzahl } from '../games/exot/logic';
 import { zeitrennenAufgaben } from './zeitrennen';
 import { begriffeAnzahl } from '../games/erfundeneWahrheit/logic';
 import { fragenAnzahl as meinungFragen } from '../games/einerMeinung/logic';
+import { zuegeProSpieler as zeitstrahlZuege } from '../games/zeitstrahl/logic';
 import { fragenAnzahl as schaetzFragen } from '../games/schaetzWette/logic';
 import { summerAnzahl } from '../games/summen/logic';
 import { macherAnzahl } from '../games/geraeuschemacher/logic';
@@ -84,10 +85,12 @@ const SCHAETZUNG: Record<SpielId, Schaetzung> = {
     (m === 'einHandy' ? n : 1) * zeitrennenAufgaben(n, m) * 18 +
     AUFLOESUNG,
   ruhigeHand: (n, m) => (m === 'einHandy' ? n * (WEITERGEBEN + 8 + 20) : 40) + AUFLOESUNG,
-  // Wer zuerst 6 Karten hat: grob 7 Züge pro Spieler.
+  // Ein Handy: jeder 6 bzw. ab 7 Spielern 5 Züge am Stück (etwa 12 s pro Zug), dazu Weitergeben.
   // Lobby: gemeinsame Ereignisse, meist ist nach 6 von höchstens 7 Schluss.
   zeitstrahl: (n, m) =>
-    (m === 'einHandy' ? n * 7 * 10 : (ZEITSTRAHL.zuegeLobby - 1) * 14) + AUFLOESUNG,
+    (m === 'einHandy'
+      ? n * (WEITERGEBEN + zeitstrahlZuege(n) * 12)
+      : (ZEITSTRAHL.zuegeLobby - 1) * 14) + AUFLOESUNG,
   summen: (n, m) => summerAnzahl(n, m) * (15 + SUMMEN.summenMs / 1000 + 10) + AUFLOESUNG,
   // Wählen etwa 10 s, Raten meist kürzer als die 30 s.
   geraeuschemacher: (n, m) =>

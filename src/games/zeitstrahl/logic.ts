@@ -4,8 +4,8 @@
  * einem Start-Ereignis (Jahr sichtbar). Pro Zug bekommt er ein neues Ereignis ohne Jahr und
  * tippt die Lücke, in die es gehört. Richtig: Es bleibt mit Jahr liegen. Falsch: Es fliegt raus.
  *
- * Ein Handy: jeder mit eigenen Ereignissen, und jeder macht seine Züge am Stück (5 Züge bis 6 Spieler,
- * 3 ab 7 Spielern; mit 6 liegenden Ereignissen ist er fertig), dann ist der Nächste dran. Lobby: alle gleichzeitig mit demselben Ereignis,
+ * Ein Handy: jeder mit eigenen Ereignissen, und jeder macht seine Züge am Stück (6 Züge bis 6 Spieler,
+ * 5 ab 7 Spielern, immer alle), dann ist der Nächste dran. Lobby: alle gleichzeitig mit demselben Ereignis,
  * Ende sobald jemand 6 hat, spätestens nach 7 Ereignissen.
  *
  * Wertung: Wer die meisten Ereignisse liegen hat, bekommt +300 (Gleichstand teilt), Wetten
@@ -104,13 +104,12 @@ function einfuegen(leiste: readonly Ereignis[], e: Ereignis, luecke: number): Er
 /** Wie viele Züge dieser Spieler schon gemacht hat. */
 const gespielt = (z: ZeitstrahlZustand, id: SpielerId) => z.wuerfe[id]?.length ?? 0;
 
-/** Ein Handy: Kann dieser Spieler noch einen Zug machen? */
+/**
+ * Ein Handy: Kann dieser Spieler noch einen Zug machen? Jeder macht alle seine Züge, auch wer
+ * alles richtig hat (Lars 24.12.2026); das Ziel von 6 liegenden gilt nur in der Lobby.
+ */
 function hatNochZuege(z: ZeitstrahlZustand, id: SpielerId): boolean {
-  return (
-    gespielt(z, id) < z.maxZuege &&
-    anzahl(z, id) < ZEITSTRAHL.ziel &&
-    !!z.stapel[id]?.[gespielt(z, id)]
-  );
+  return gespielt(z, id) < z.maxZuege && !!z.stapel[id]?.[gespielt(z, id)];
 }
 
 /**
