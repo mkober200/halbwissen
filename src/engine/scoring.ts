@@ -479,3 +479,29 @@ export const DER_TOPF = {
   /** Geheim einzahlen. */
   einzahlenMs: 30_000,
 } as const;
+
+/** Emoji-Botschaft (DECISIONS.md „Emoji-Botschaft: Ablauf und Sonderfälle“). */
+export const EMOJI_BOTSCHAFT = {
+  /** Wer die Botschaft zuerst errät. */
+  rater: 100,
+  /** Der Botschafter, wenn seine Botschaft erraten wurde. */
+  botschafter: 100,
+  /** Höchstens so viele Botschafter pro Auftritt. */
+  botschafterMax: 3,
+  /** Lobby: ein Botschafter weniger, wie bei Summen. */
+  botschafterLobby: 2,
+  /** Begriffe zur Wahl. */
+  vorschlaege: 2,
+  /** So oft darf jeder Botschafter „Neue Vorschläge“ holen. */
+  neueMax: 3,
+  /** Höchstens so viele Emojis pro Botschaft. */
+  emojisMax: 3,
+  /** Zeit zum Wählen des Begriffs. */
+  waehlenMs: 30_000,
+  /** Zeit zum Aussuchen der Emojis. */
+  legenMs: 60_000,
+  /** Zeit zum Raten. */
+  ratenMs: 30_000,
+  /** Danach so lange Zeit, um anzutippen, wer es erraten hat. */
+  werMs: 30_000,
+} as const;

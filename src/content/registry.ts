@@ -19,6 +19,7 @@ import { topZehnEintragSchema } from '../games/topZehn/inhalt';
 import { umrisseFlaggenEintragSchema } from '../games/umrisseFlaggen/inhalt';
 import { summenEintragSchema } from '../games/summen/inhalt';
 import { zeitstrahlEintragSchema } from '../games/zeitstrahl/inhalt';
+import { emojiBotschaftEintragSchema } from '../games/emojiBotschaft/inhalt';
 
 export const SPIEL_SCHEMAS = {
   schaetzWette: schaetzEintragSchema,
@@ -39,6 +40,7 @@ export const SPIEL_SCHEMAS = {
   einerMeinung: einerMeinungEintragSchema,
   fuenfHinweise: fuenfHinweiseEintragSchema,
   ichTrauMirDasZu: ichTrauMirDasZuEintragSchema,
+  emojiBotschaft: emojiBotschaftEintragSchema,
 } as const satisfies Record<string, z.ZodType>;
 
 export type InhaltsSpiel = keyof typeof SPIEL_SCHEMAS;
