@@ -3162,3 +3162,21 @@ Format pro Eintrag:
   - Nicht am Stück: Summen (jeder summt eigene Songs) und Spiele, die ohnehin ein einziger Durchgang sind (Fachgebiet, Top 10, Zeitstrahl, Höher oder tiefer, Chipturm, Der Topf, Was fehlt?, Ruhige Hand, Buchstabensalat). Sie kommen weiter jede Runde als neues Spiel.
   - Veto geht bei einem Spiel am Stück nicht. Joker der ersten Runde gelten für das ganze Spiel. Wer neu dazukommt oder in der Lobby zurückkommt, steigt erst nach dem ganzen Spiel ein; wer im Zwischenstand gehen muss, fehlt auch im weiterlaufenden Spiel.
 - **Begründung:** Lars am 23.12.2026: „kann man jetzt ein spiel was normalerweise 3 durchgänge hätte mit 9 spielen ohne dass man immer nach 3 neu anfangen muss? und werden oben die banner mit durchgängen auch angepasst“, dann „wie A aber bonus am ende zwischenstände ganz normal“ und auf die Empfehlung, nach jedem 3er-Block den Zwischenstand zu zeigen: „okay dann mach das so“. Dazu: „schau auch ob das alles bei jedem spiel sinn ergibt“.
+
+## 2026-12-23 · Nach dem Kauf: Karte „Eigene Fragen“
+
+- **Betrifft:** DECISIONS „Vorschau der Vollversion und anschaulichere eigene Fragen“, Bildschirm „Spiel starten“
+- **Entscheidung:** Wer die Vollversion hat, sieht an der Stelle der goldenen Karte „Vollversion“ eine goldene Karte „Eigene Fragen“ (mit Anzahl, sobald es welche gibt, z. B. „Eigene Fragen (3)“). Sie führt direkt zum Schreiben der eigenen Fragen. Ohne Vollversion bleibt die Karte „Vollversion“ mit der Vorschau.
+- **Begründung:** Lars am 23.12.2026: „ändere noch das wenn man gekauft hat das sich der button von vollversion auf eigene fragen ändert und man die auch da verfassen kann“.
+
+## 2026-12-23 · „Modus wählen“: Karten erst beim echten Tipp, etwas tiefer
+
+- **Betrifft:** Bildschirm „Modus wählen“ (Spiel starten), `ModusKarte`
+- **Entscheidung:** Die Karten (Ein Handy, Lobby erstellen, Lobby beitreten, Vollversion bzw. Eigene Fragen) öffnen erst beim Loslassen und nur, wenn der Finger auf der Karte geblieben ist, wie bei einer Auswahl. Wer über sie wischt, öffnet nichts. Die Karten stehen senkrecht mittig mit etwas mehr Abstand unter dem Banner.
+- **Begründung:** Lars am 23.12.2026: „ändere, dass sich die Modi erst öffnen, wenn man wirklich drauf tippt, nicht wenn man nur zur Seite wischen will. Und verschieb die Buttons etwas nach unten, dass der Modus-wählen-Banner nicht so weit oben ist.“
+
+## 2026-12-23 · Eigene Rundenzahl: Hinweis, wenn Spiele wegfallen
+
+- **Betrifft:** Ein Handy und Lobby, Hinweis unter der Länge (`SpieleHinweis`), DECISIONS „Eigene Rundenzahl: Finale an oder aus, Spiele wiederholen“
+- **Entscheidung:** Mit eigener Rundenzahl steht ein fetter Hinweis unter der Länge, sobald ausgewählte Spiele bei dieser Spielerzahl nicht gehen, z. B. „Mit 3 Spielern fallen Wer von uns …?, Ganz ehrlich, Exot, Einer Meinung weg (erst ab 4 Spielern).“ Reichen die übrigen Spiele nicht für alle Runden, folgt „Es bleiben 22 Spiele, darum kommen manche mehrmals dran.“ Bleibt nur ein Spiel, heißt es „Es bleibt nur Schätz & Wette, das läuft jetzt am Stück.“ (bei Spielen, die nicht am Stück laufen: „das kommt jetzt jede Runde dran“). Der Hinweis erscheint sofort, z. B. wenn jemand aus der Runde entfernt wird.
+- **Begründung:** Lars am 23.12.2026: Wer mit 4 Spielern 25 Runden wählt und dann einen Spieler entfernt, soll eine kurze Info bekommen, welche Spiele nur ab 4 Personen gehen und dass sich dann ggf. Spiele wiederholen.

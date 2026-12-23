@@ -1,6 +1,6 @@
 # Store-Einträge anlegen: Schritt für Schritt
 
-Stand: 22.12.2026. Vorbereitet vom Helfer `pruefer`. Diese Anleitung sagt für App Store Connect (Apple) und die
+Stand: 23.12.2026 (Nachprüfung bei 8d14675). Vorbereitet vom Helfer `pruefer`. Diese Anleitung sagt für App Store Connect (Apple) und die
 Google Play Console, welches Feld wo steht und was hinein kommt. Texte zum Kopieren stehen in
 `docs/store/store-texte.md` (Apple zusätzlich in `store.config.json`), Hintergründe in
 `docs/store/veroeffentlichung.md` und `docs/recht/pruefung.md`.
@@ -138,6 +138,30 @@ Anmerkungen für die Prüfung (zum Kopieren):
 > sold or cashed out (simulated gambling, rated 18+). The motion sensor is used only in the mini game "Ruhige
 > Hand". The app contains no AI features; the voice in the explanation videos was pre-recorded with a
 > text-to-speech service.
+> Monetization: one non-consumable in-app purchase "vollversion" (removes ads, unlocks 11 extra question
+> packs, own questions, custom round count). "Restore Purchases" is under Einstellungen > Vollversion. Ads: one
+> Google AdMob interstitial after the award screen, never during a game; on iPhone only non-personalized ads,
+> no App Tracking Transparency prompt. In a lobby, if one player in the room owns the full version, the host
+> draws questions from the extra packs for that room session only; nothing is unlocked permanently on other
+> devices. Inappropriate ads can be reported via Einstellungen > Rechtliches > Kontakt.
+
+### 1.6a In-App-Kauf anlegen (linke Spalte „Monetarisierung“ > In-App-Käufe > „+“)
+
+Vorher: Geschäftliches > Verträge: Vertrag „Paid Apps“ annehmen, Bankkonto und Steuerformulare ausfüllen (sonst
+lässt sich kein Kauf testen oder verkaufen).
+
+| Feld                  | Eintrag                                                                                                    |
+| --------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Typ                   | Nicht-Verbrauchsartikel (Non-Consumable)                                                                   |
+| Referenzname          | `Vollversion` (nur intern)                                                                                 |
+| Produkt-ID            | `vollversion` (genau so, die App fragt diese Kennung ab; nicht mehr änderbar)                              |
+| Preis                 | Preisstufe 4,99 € (Basisland Deutschland)                                                                  |
+| Lokalisierung Deutsch | Anzeigename `Vollversion`, Beschreibung `Keine Werbung, 11 Zusatzpakete, eigene Fragen.` (max. 55 Zeichen) |
+| Prüfungsinformationen | Bildschirmfoto des Bildschirms „Vollversion“ (Einstellungen > Vollversion), Hinweis wie oben               |
+| Familienfreigabe      | Entscheidung Lars (an = Familienmitglieder bekommen den Kauf mit; später nicht mehr abschaltbar)           |
+
+Den ersten In-App-Kauf reicht Apple zusammen mit der ersten App-Version ein: auf der Versionsseite unter
+„In-App-Käufe und Abonnements“ auswählen.
 
 ### 1.7 Exportkonformität (Verschlüsselung)
 
@@ -176,7 +200,7 @@ Interne Tester (bis 100, ohne Prüfung) oder externe Tester (Prüfung durch Appl
 | Finanzfunktionen              | Keine                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | Gesundheit                    | Keine Gesundheitsfunktionen                                                                                                                                                                                                                                                                                                                                                                                                               |
 | Nachrichten-Apps              | Nein                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| Berechtigungen                | keine Erklärung nötig (nur INTERNET, VIBRATE, MODIFY_AUDIO_SETTINGS)                                                                                                                                                                                                                                                                                                                                                                      |
+| Berechtigungen                | keine Erklärung nötig (INTERNET, VIBRATE, MODIFY_AUDIO_SETTINGS, ACCESS_NETWORK_STATE, ACCESS_WIFI_STATE, WAKE_LOCK, BILLING, AD_ID; keine davon fragt den Nutzer)                                                                                                                                                                                                                                                                        |
 
 ### 2.3 Datensicherheit (Richtlinien und Programme > App-Inhalte > Datensicherheit)
 
@@ -224,6 +248,24 @@ Store-Einstellungen (Wachstum > Store-Präsenz > Store-Einstellungen): Kategorie
 „Partyspiel“, „Quiz“, „Trivia“; Kontakt-E-Mail `[[EMAIL]]` (öffentlich), Website `https://halbwissen.expo.app`, Telefon
 **Pflicht** (Händler).
 
+Händler-Angaben (Einstellungen > Entwicklerkonto bzw. beim Anlegen des Kontos): Google verlangt von Händlern pro App einen
+Link zu den Nutzungsbedingungen: `https://halbwissen.expo.app/nutzungsbedingungen`. Ab 01.03.2027 zeigt Google im EWR den
+Händler statt Google als Anbieter („Angeboten von“), dazu Telefon und Anschrift. Händlerstatus muss bis 01.02.2027
+angegeben sein.
+
+### 2.4a In-App-Produkt anlegen (Monetarisierung > Produkte > In-App-Produkte)
+
+Vorher: Zahlungsprofil (Einstellungen > Zahlungsprofil) mit Bankkonto. Die Seite erscheint erst, wenn eine
+App-Datei mit der Berechtigung BILLING hochgeladen ist (kommt mit `expo-iap` von selbst).
+
+| Feld         | Eintrag                                                                |
+| ------------ | ---------------------------------------------------------------------- |
+| Produkt-ID   | `vollversion` (nicht mehr änderbar)                                    |
+| Name         | `Vollversion`                                                          |
+| Beschreibung | `Keine Werbung, 11 Zusatzpakete, eigene Fragen und eigene Rundenzahl.` |
+| Preis        | 4,99 € (Standardpreis), Länder DE, AT, CH                              |
+| Status       | Aktiv                                                                  |
+
 ### 2.5 Länder und Test
 
 1. **Test > Geschlossener Test:** Track anlegen, Länder DE/AT/CH, Testerliste mit mindestens **12 Personen**
@@ -234,6 +276,12 @@ Store-Einstellungen (Wachstum > Store-Präsenz > Store-Einstellungen): Kategorie
 4. Produktion > Länder: Deutschland, Österreich, Schweiz.
 
 ## 3. Was nach dem Anlegen noch offen bleibt
+
+- **AdMob-Kennungen:** In `app.json` stehen noch Googles Test-Kennungen, die Werbeeinheiten fehlen
+  (`npm run recht:pruefen` meldet es). Ohne echte Kennungen zeigt die Store-App nur Test-Werbung und verdient nichts.
+- **`app-ads.txt`:** Nach dem Anlegen des AdMob-Kontos die Zeile von AdMob unter `https://halbwissen.expo.app/app-ads.txt`
+  veröffentlichen (kommt in `npm run recht:seiten`) und in beiden Stores die Website `https://halbwissen.expo.app` eintragen.
+- **Bildschirmfotos (Apple 2.3.8):** Fotos müssen auch für 4+ passen. Keine Fragen aus 18+ oder „Nach Mitternacht“ zeigen.
 
 - Platzhalter `[[ANBIETER_NAME]]`, `[[EMAIL]]`, `[[TELEFON]]` füllen (Werte stehen im Impressum der App)
   (Lars' Ja).

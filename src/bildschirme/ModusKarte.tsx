@@ -48,6 +48,9 @@ export function ModusKarte({
   return (
     <Taste
       onPress={onPress}
+      // Erst beim Loslassen und nur mit echtem Tipp: Wer über die Karten wischt, öffnet nichts
+      // (Lars 23.12.2026, DECISIONS.md „Auswahl nur mit echtem Tipp“).
+      auswahl
       disabled={!verfuegbar}
       accessibilityRole="button"
       accessibilityState={{ disabled: !verfuegbar }}

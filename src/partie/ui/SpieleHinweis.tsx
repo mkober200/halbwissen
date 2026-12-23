@@ -13,6 +13,8 @@ type Props = {
   spielerzahl: number;
   /** Länge oder eigene Rundenzahl mit Finale (Hausregel der Vollversion). */
   laenge: Laenge | number;
+  /** Eigene Rundenzahl: mit Finale am Ende (sonst ist jede Runde ein Spiel). */
+  finale?: boolean;
   /** i18n-Bereich: `einHandy` oder `lobby`. */
   bereich: 'einHandy' | 'lobby';
   testID?: string;
@@ -23,7 +25,14 @@ type Props = {
  * spielen“): Wie viele Spiele die Partie wirklich hat und welche ausgewählten Spiele bei dieser
  * Spielerzahl nicht gehen. Nichts, wenn die Partie so lang ist wie die Länge sagt.
  */
-export function SpieleHinweis({ aktiv, spielerzahl, laenge, bereich, testID }: Props) {
+export function SpieleHinweis({
+  aktiv,
+  spielerzahl,
+  laenge,
+  finale = true,
+  bereich,
+  testID,
+}: Props) {
   const { t } = useTranslation();
   const moeglich = moeglicheSpiele(aktiv, spielerzahl);
   const runden = typeof laenge === 'number' ? laenge : RUNDEN[laenge];
@@ -38,9 +47,37 @@ export function SpieleHinweis({ aktiv, spielerzahl, laenge, bereich, testID }: P
       </Schrift>
     );
   }
+  // Eigene Rundenzahl: Die Spiele wiederholen sich reihum, es wird also nicht kürzer. Fallen
+  // Spiele wegen der Spielerzahl weg, sagt ein kurzer Satz welche und ob sich darum Spiele
+  // wiederholen (Lars 23.12.2026, DECISIONS.md „Eigene Rundenzahl: Hinweis, wenn Spiele wegfallen“).
+  if (typeof laenge === 'number') {
+    if (fehlen.length === 0) return null;
+    const spielRunden = finale ? laenge - 1 : laenge;
+    const weg = t(`${bereich}.wegfall`, {
+      count: fehlen.length,
+      spieler: spielerzahl,
+      namen,
+      anzahl: ab,
+    });
+    const uebrig = aktiv.filter((id) => !fehlen.includes(id));
+    const danach =
+      moeglich >= spielRunden
+        ? ''
+        : moeglich === 1
+          ? ` ${t(
+              MINISPIELE[uebrig[0]!].amStueck
+                ? `${bereich}.wiederholtAmStueck`
+                : `${bereich}.wiederholtEins`,
+              { name: t(`spiele.${uebrig[0]}.name`) },
+            )}`
+          : ` ${t(`${bereich}.wiederholt`, { anzahl: moeglich })}`;
+    return (
+      <Schrift art="textFett" testID={testID}>
+        {weg + danach}
+      </Schrift>
+    );
+  }
   if (spiele >= runden - 1) return null;
-  // Eigene Rundenzahl: Die Spiele wiederholen sich reihum, es wird also nicht kürzer.
-  if (typeof laenge === 'number' && moeglich > 0) return null;
   const satz =
     spiele === 1 ? t(`${bereich}.kuerzerEins`) : t(`${bereich}.kuerzer`, { anzahl: spiele });
   return (

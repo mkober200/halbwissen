@@ -276,6 +276,7 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
                 aktiv={aktiv}
                 spielerzahl={spielerzahl}
                 laenge={runden ?? laenge}
+                finale={finale}
                 bereich="lobby"
                 testID="lobby-kuerzer"
               />

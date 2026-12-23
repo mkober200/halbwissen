@@ -77,13 +77,31 @@ describe('Vorschau der Vollversion auf „Spiel starten“ (DECISIONS „Vorscha
     expect(mockRouter.push).toHaveBeenLastCalledWith('/vollversion');
   });
 
-  it('blendet die Karte aus, wenn die Vollversion gekauft ist', async () => {
+  it('zeigt nach dem Kauf an derselben Stelle „Eigene Fragen“ und führt zum Schreiben', async () => {
     useEinstellungsStore.setState({
       werte: { ...STANDARD_EINSTELLUNGEN, vollversion: true },
       geladen: true,
     });
     await render(<Spielen />);
     expect(screen.queryByTestId('modus-vollversion')).toBeNull();
+    expect(screen.getByTestId('modus-eigene-fragen')).toHaveTextContent(/Eigene Fragen/);
+    await fireEvent.press(screen.getByTestId('modus-eigene-fragen'));
+    expect(mockRouter.push).toHaveBeenLastCalledWith('/eigene-fragen');
+  });
+
+  it('zählt auf der Karte die schon geschriebenen eigenen Fragen', async () => {
+    useEinstellungsStore.setState({
+      werte: {
+        ...STANDARD_EINSTELLUNGEN,
+        vollversion: true,
+        eigeneFragen: [
+          { nr: 1, spiel: 'werVonUns', text: 'Wer von uns tanzt am liebsten?', ab18: false },
+        ],
+      },
+      geladen: true,
+    });
+    await render(<Spielen />);
+    expect(screen.getByTestId('modus-eigene-fragen')).toHaveTextContent(/Eigene Fragen \(1\)/);
   });
 
   it('zeigt alle Vorteile und je Paket eine Kachel mit Beispielfrage', async () => {

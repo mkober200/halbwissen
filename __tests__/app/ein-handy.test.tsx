@@ -208,6 +208,54 @@ describe('Ein Handy: Spieler wählen', () => {
     expect(screen.getByTestId('ein-handy-starten')).not.toBeDisabled();
   });
 
+  it('sagt bei eigener Rundenzahl, welche Spiele mit zu wenigen Spielern wegfallen und dass sich Spiele wiederholen', async () => {
+    await mitspieler.merke(
+      [
+        { id: 'm1', name: 'Ben', avatar: null },
+        { id: 'm2', name: 'Cem', avatar: null },
+        { id: 'm3', name: 'Dora', avatar: null },
+      ],
+      10,
+    );
+    useEinstellungsStore.setState((z) => ({
+      werte: { ...z.werte, vollversion: true, rundenzahl: 25, finale: true },
+    }));
+    await render(<EinHandy />);
+    await geladen();
+    // Zu viert geht alles: kein Hinweis.
+    expect(screen.queryByTestId('ein-handy-kuerzer')).toBeNull();
+    await fireEvent.press(screen.getByLabelText(/Dora entfernen/));
+    const hinweis = screen.getByTestId('ein-handy-kuerzer');
+    expect(hinweis).toHaveTextContent(
+      /^Mit 3 Spielern fallen .*Wer von uns …\?.* weg \(erst ab 4 Spielern\)\./,
+    );
+    expect(hinweis).toHaveTextContent(/Es bleiben 22 Spiele, darum kommen manche mehrmals dran\.$/);
+  });
+
+  it('sagt bei eigener Rundenzahl, wenn nur ein Spiel übrig bleibt', async () => {
+    await mitspieler.merke(
+      [
+        { id: 'm1', name: 'Ben', avatar: null },
+        { id: 'm2', name: 'Cem', avatar: null },
+      ],
+      10,
+    );
+    useEinstellungsStore.setState((z) => ({
+      werte: {
+        ...z.werte,
+        vollversion: true,
+        rundenzahl: 6,
+        finale: false,
+        abgewaehlteSpiele: SPIEL_IDS.filter((id) => id !== 'werVonUns' && id !== 'schaetzWette'),
+      },
+    }));
+    await render(<EinHandy />);
+    await geladen();
+    expect(screen.getByTestId('ein-handy-kuerzer')).toHaveTextContent(
+      'Mit 3 Spielern fällt Wer von uns …? weg (erst ab 4 Spielern). Es bleibt nur Schätz & Wette, das läuft jetzt am Stück.',
+    );
+  });
+
   it('holt entfernte Mitspieler mit einem Tipp zurück', async () => {
     await mitspieler.merke([{ id: 'm1', name: 'Ben', avatar: null }], 10);
     await render(<EinHandy />);
