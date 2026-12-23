@@ -929,7 +929,10 @@ export function vetoKandidaten(z: PartieZustand): SpielId[] {
   const kommt = new Set(z.plan.slice(z.rundeIndex + 1).map((p) => p.id));
   const verstoesse = (id: SpielId) => {
     const spiel = MINISPIELE[id];
-    let f = kommt.has(id) ? 20 : gespielt.has(id) ? 10 : 0;
+    // Ein noch kommendes Spiel tauscht seinen Platz mit dem abgelehnten, dann ist es nicht
+    // doppelt (DECISIONS.md „Veto: Ersatzspiel nicht doppelt in der Partie“). Ein schon
+    // gespieltes käme ein zweites Mal.
+    let f = kommt.has(id) ? (spaeterTauschbar(z, id) === -1 ? 20 : 5) : gespielt.has(id) ? 10 : 0;
     // Nie dasselbe Spiel direkt vor oder nach dem neuen.
     if (id === z.plan[z.rundeIndex - 1]?.id || id === z.plan[z.rundeIndex + 1]?.id) f += 100;
     if (spiel.saeule === davor) f += 1;
@@ -939,6 +942,16 @@ export function vetoKandidaten(z: PartieZustand): SpielId[] {
   };
   const wenigste = Math.min(...moeglich.map(verstoesse));
   return moeglich.filter((id) => verstoesse(id) === wenigste);
+}
+
+/**
+ * Wo das Spiel `id` später in der Partie noch einmal kommt und mit dem abgelehnten Spiel
+ * tauschen kann (nicht als Teil eines Spiels am Stück); sonst -1.
+ */
+function spaeterTauschbar(z: PartieZustand, id: SpielId): number {
+  return z.plan.findIndex(
+    (p, i) => i > z.rundeIndex && p.id === id && !p.fortsetzung && (p.bloecke ?? 1) === 1,
+  );
 }
 
 function setzeJoker(
@@ -968,8 +981,14 @@ function setzeJoker(
   // gleich lang (DECISIONS.md „Joker: Veto nur mit neuem Spiel, verdeckte Ansage“).
   const stelle = z.reserve.findIndex((r) => r.id === neuId);
   const neu = z.reserve[stelle]!;
-  const plan = z.plan.map((p, i) => (i === z.rundeIndex ? neu : p));
-  const reserve = [...z.reserve.filter((_, i) => i !== stelle), alt];
+  // Kommt das neue Spiel später noch einmal, rückt das abgelehnte an seine Stelle: So ist
+  // kein Spiel doppelt (DECISIONS.md „Veto: Ersatzspiel nicht doppelt in der Partie“).
+  const spaeter = spaeterTauschbar(z, neuId);
+  const plan = z.plan.map((p, i) => (i === z.rundeIndex ? neu : i === spaeter ? alt : p));
+  const reserve = [
+    ...z.reserve.filter((_, i) => i !== stelle),
+    spaeter === -1 ? alt : z.plan[spaeter]!,
+  ];
   // Joker, die im neuen Spiel nicht erlaubt sind, gehen an ihre Besitzer zurück (DECISIONS.md).
   const passt = (e: JokerEinsatz) =>
     e.typ !== 'zeitHalbieren' || MINISPIELE[neuId].zeitHalbieren === true;

@@ -578,6 +578,32 @@ describe('Veto', () => {
     expect(vetoKandidaten(z).every((id) => !geplant.has(id))).toBe(true);
   });
 
+  it('tauscht mit einem später kommenden Spiel, statt es doppelt zu bringen', () => {
+    let z = mitKarte(partie(6, 'kurz', 4), 'veto');
+    const alt = z.plan[0]!.id;
+    // Nur noch ein Spiel aus dem Plan liegt in der Reserve (z. B. viele Spiele abgewählt).
+    const spaeter = z.plan.findIndex(
+      (p, i) => i >= 2 && p.id !== 'finale' && MINISPIELE[p.id].minSpieler <= 6,
+    );
+    const ersatz = z.plan[spaeter]!.id;
+    z = { ...z, reserve: z.reserve.filter((r) => r.id === ersatz) };
+    z = tu(z, { typ: 'joker', spieler: 's1' });
+    expect(z.plan[0]!.id).toBe(ersatz);
+    // Das abgelehnte Spiel rückt an die spätere Stelle, keins kommt doppelt.
+    expect(z.plan[spaeter]!.id).toBe(alt);
+    const ids = z.plan.map((p) => p.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(z.reserve.map((r) => r.id)).toEqual([ersatz]);
+  });
+
+  it('bringt lieber ein kommendes Spiel (Tausch) als ein schon gespieltes', () => {
+    const z = mitKarte(partie(6, 'kurz', 4), 'veto');
+    const gespielt = z.plan[0]!;
+    const spaeter = z.plan.find((p, i) => i >= 3 && p.id !== 'finale')!;
+    const weiter = { ...z, rundeIndex: 1, reserve: [gespielt, spaeter] };
+    expect(vetoKandidaten(weiter)).toEqual([spaeter.id]);
+  });
+
   it('behält den Taschendieb, wenn ein Veto das Spiel tauscht', () => {
     let z = mitKarte(mitKarte(partie(6, 'kurz', 4), 'taschendieb'), 'veto', 's2');
     z = mitSpiel(z, 'schaetzWette');

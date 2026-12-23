@@ -2,7 +2,7 @@ import '@/i18n';
 
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
-import { spielerListe } from '@/engine/testhilfen';
+import { ok, spielerListe } from '@/engine/testhilfen';
 import { Zufall } from '@/engine/zufall';
 import type { Behauptung } from '../inhalt';
 import { glaubstDuMir, type GlaubstDuMirAktion } from '../logic';
@@ -75,5 +75,40 @@ describe('Glaubst du mir?: Vorlesen (DECISIONS.md „Rückmeldungen aus der Test
     expect(screen.getByTestId('vorlesen-antwort')).toHaveTextContent(
       '„Es stimmt: Ein Oktopus hat 3 Herzen.“',
     );
+  });
+});
+
+describe('Glaubst du mir?: Übergabe beim Abstimmen (Android-Test 23.12.)', () => {
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(() => jest.useRealTimers());
+
+  it('zeigt vor jedem Abstimmenden die Weitergabe, die Uhr läuft erst danach', async () => {
+    const start = glaubstDuMir.start(
+      { spieler: spielerListe(3), modus: 'einHandy' },
+      behauptungen,
+      new Zufall(1),
+    );
+    const sprecher = start.runden[0]!.sprecher;
+    const { zustand } = ok(
+      glaubstDuMir.reduce(start, { typ: 'aussage', spieler: sprecher, stimmt: true }, {
+        spieler: spielerListe(3),
+        modus: 'einHandy',
+        chips: {},
+      } as never),
+    );
+    expect(zustand.schritt).toBe('wetten');
+    const gesendet: { typ: string }[] = [];
+    await render(
+      <GlaubstDuMirRunde
+        zustand={zustand}
+        spieler={spieler}
+        pausiert={false}
+        senden={(a) => gesendet.push(a)}
+      />,
+    );
+    expect(screen.getByTestId('weitergabe')).toBeTruthy();
+    // Ohne Aufdecken läuft keine Uhr ab.
+    await warte(60_000);
+    expect(gesendet).toEqual([]);
   });
 });

@@ -4,6 +4,8 @@
  * höchstens fünf. Zuerst bekommt jeder höchstens eine Rolle; fehlen danach noch Rollen (wenige
  * Spieler oder ein Spiel kam nicht vor), gehen sie an die Besten mit nur einer Rolle, und so fort. Eine Rolle wird nur
  * vergeben, wenn der Wert über 0 liegt. Gleichstand: höherer Chipstand, dann besserer Platz.
+ * „Zocker des Abends“ geht immer an den, der am meisten gesetzt hat, und zählt bei der
+ * Verteilung nicht mit (DECISIONS.md „Zocker des Abends immer an den höchsten Einsatz“).
  */
 import type { Platz } from './rangliste';
 import type { SpielerId } from './typen';
@@ -65,6 +67,10 @@ export function vergebeAwards(
 ): Award[] {
   const anzahl = new Map<SpielerId, number>();
   const awards = new Map<AwardTyp, Award>();
+  // Der Zocker steht vorab fest: Sonst bekäme ihn wegen der Verteilung jemand, der weniger
+  // gesetzt hat (Android-Test 23.12.). Er zählt nicht als Rolle des Spielers.
+  const zocker = bester('zocker', statistik, endstand, new Set());
+  if (zocker) awards.set('zocker', zocker);
   // Erst bekommt jeder höchstens eine Rolle. Fehlen dann noch Rollen, gehen sie an den Besten
   // unter denen mit nur einer Rolle, danach mit zwei, und so weiter.
   for (let erlaubt = 1; erlaubt <= AWARD_ZIEL && awards.size < AWARD_ZIEL; erlaubt += 1) {

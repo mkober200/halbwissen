@@ -48,7 +48,8 @@ export function Endstand({
   const plaetze = [...(z.endstand ?? [])]
     .sort((a, b) => a.platz - b.platz)
     .map((p) => ({ spieler: spielerMitId(z.spieler, p.spieler), platz: p.platz }));
-  // Jeder Platz ist genau einmal vergeben (DECISIONS.md „Keine geteilten Plätze“).
+  // Platz 1 gibt es genau einmal; ab Platz 2 teilen sich gleich viele Chips den Platz
+  // (DECISIONS.md „Gleich viele Chips, gleicher Platz in der Siegerehrung“).
   const sieger = plaetze[0]?.spieler;
   const podium = plaetze.slice(0, 3);
   const rest = plaetze.slice(3);

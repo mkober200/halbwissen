@@ -55,4 +55,5 @@ jest.mock('expo-sharing', () => ({
 jest.mock('./src/ui/zeichnen', () => ({
   gibZeitZumZeichnen: () => Promise.resolve(),
   WEITER_SPERRE_MS: 0,
+  ERGEBNIS_ZEIGEN_MS: 0,
 }));

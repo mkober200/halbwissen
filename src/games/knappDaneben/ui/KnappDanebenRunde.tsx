@@ -20,6 +20,7 @@ import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { Taste } from '@/ui/Taste';
 import { useTheme } from '@/ui/theme';
+import { ERGEBNIS_ZEIGEN_MS } from '@/ui/zeichnen';
 import {
   abstand,
   gewaehltFlaeche,
@@ -54,14 +55,35 @@ export function KnappDanebenRunde(props: Props) {
   const am = schritt.offen[0];
   const [schlussGesehen, setSchlussGesehen] = useState(false);
   const zurAufloesung = useCallback(() => setSchlussGesehen(true), []);
+  // Am einen Handy sieht erst der, der getippt hat, kurz „Treffer!“ oder „Daneben“, bevor das
+  // Handy weitergeht (Wunsch des Nutzers nach dem Android-Test).
+  const zugZahl = z.zuege.length;
+  const vorher = z.zuege[zugZahl - 1];
+  const [gezeigt, setGezeigt] = useState(zugZahl);
+  const ergebnisZeigen =
+    ERGEBNIS_ZEIGEN_MS > 0 &&
+    z.modus === 'einHandy' &&
+    z.schritt === 'tippen' &&
+    am !== undefined &&
+    vorher !== undefined &&
+    vorher.spieler !== am &&
+    zugZahl > gezeigt;
+  if (!ergebnisZeigen && gezeigt !== zugZahl) setGezeigt(zugZahl);
+  useEffect(() => {
+    if (!ergebnisZeigen) return;
+    const warte = setTimeout(() => setGezeigt(zugZahl), ERGEBNIS_ZEIGEN_MS);
+    return () => clearTimeout(warte);
+  }, [ergebnisZeigen, zugZahl]);
+  if (ergebnisZeigen && vorher) {
+    return <ZugGezeigt {...props} zug={vorher} />;
+  }
   if (z.schritt === 'tippen' && am) {
     // Wie bei Top-10: Kommt ein anderer dran, gibt es die Weitergabe an ihn.
-    const vorher = z.zuege[z.zuege.length - 1]?.spieler;
     return (
       <Reihum
         key={schritt.name}
         spieler={spielerMitId(spieler, am)}
-        geheim={vorher !== undefined && vorher !== am}
+        geheim={vorher !== undefined && vorher.spieler !== am}
         timerMs={schritt.timerMs}
         pausiert={pausiert}
         onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}
@@ -80,6 +102,18 @@ export function KnappDanebenRunde(props: Props) {
     );
   }
   return null;
+}
+
+/** Kurz nach dem Tipp: die Liste mit der eben aufgedeckten Kachel und groß, was passiert ist. */
+function ZugGezeigt({ zustand: z, spieler, zug }: Props & { zug: KdZug }) {
+  const a = ansicht(z, zug.tisch);
+  return (
+    <Block eng testID="kd-zug-gezeigt">
+      <Titel ansicht={a} />
+      <KachelFeld kacheln={a.kacheln} spieler={spieler} />
+      <LetzterZug zug={zug} spieler={spieler} gross />
+    </Block>
+  );
 }
 
 /** Lobby: So lange steht der letzte Zug da, bevor die Chips von selbst kommen. */

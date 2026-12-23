@@ -85,6 +85,15 @@ export type ChipturmAktion =
  */
 export const LOBBY_BAUEN_MS = 120_000;
 
+/**
+ * Am einen Handy: Tippt 45 Sekunden lang niemand (auch nicht auf „Los“), endet der Zug von selbst und der
+ * Turm zählt, wie er steht. Jeder Tipp fängt die Zeit neu an. Die Uhr erscheint erst in den
+ * letzten `UHR_AB_MS`. Die Hausregel „Tempo“ ändert daran nichts (DECISIONS.md „Chipturm: Zug
+ * endet nach 45 Sekunden ohne Tipp“).
+ */
+export const UNTAETIG_MS = 45_000;
+export const UHR_AB_MS = 15_000;
+
 export function neuerTurm(): Turm {
   return { hoehe: 0, breite: CHIPTURM.startBreite, mitte: 0, stapel: [], fertig: false, serie: 0 };
 }

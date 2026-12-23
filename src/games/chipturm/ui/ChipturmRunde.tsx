@@ -30,6 +30,7 @@ import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { Avatar } from '@/ui/Avatar';
 import { CHIP_FARBEN, ChipSeite } from '@/ui/ChipSeite';
 import { useKlang } from '@/ui/klang';
+import { useTheme } from '@/ui/theme';
 import { Schrift } from '@/ui/Schrift';
 import { abstand, harteKante, radius, spieltisch } from '@/ui/tokens';
 import { useBewegungReduziert, useHaptik } from '@/ui/zugang';
@@ -40,6 +41,8 @@ import {
   type ChipturmZustand,
   istGewachsen,
   type Turm,
+  UHR_AB_MS,
+  UNTAETIG_MS,
 } from '../logic';
 import { Taste } from '@/ui/Taste';
 
@@ -123,19 +126,29 @@ function Zug(props: Props & { wer: SpielerId }) {
   const lobby = useLobbyZug();
   const [eigener, setEigener] = useState<Turm | undefined>(z.tuerme[wer]);
   const turm = lobby ? eigener : z.tuerme[wer];
+  // Am einen Handy: 45 Sekunden ohne Tipp beenden den Zug, der Turm zählt (DECISIONS.md).
+  const rest = useUntaetigkeit(
+    !lobby && !pausiert && turm !== undefined && !turm.fertig,
+    `${gestartet}-${turm?.hoehe ?? 0}`,
+    () => senden({ typ: 'zeitAbgelaufen', spieler: wer }),
+  );
   if (!turm) return null;
+  const uhr = rest <= UHR_AB_MS ? <Restzeit ms={rest} /> : null;
 
   if (!gestartet) {
     return (
-      <Bereit
-        spieler={s}
-        titel={t('chipturm.bereit', { name: s.name })}
-        text={t('chipturm.bereitText')}
-        knopf={t('chipturm.los', { name: s.name })}
-        onLos={() => setGestartet(true)}
-        testID="ct-bereit"
-        knopfTestID="ct-start"
-      />
+      <View style={styles.zug}>
+        {uhr}
+        <Bereit
+          spieler={s}
+          titel={t('chipturm.bereit', { name: s.name })}
+          text={t('chipturm.bereitText')}
+          knopf={t('chipturm.los', { name: s.name })}
+          onLos={() => setGestartet(true)}
+          testID="ct-bereit"
+          knopfTestID="ct-start"
+        />
+      </View>
     );
   }
 
@@ -152,6 +165,7 @@ function Zug(props: Props & { wer: SpielerId }) {
           </Schrift>
         </View>
       </BandBlock>
+      {uhr}
       <Spielfeld
         turm={turm}
         laeuft={!pausiert && !turm.fertig}
@@ -161,6 +175,52 @@ function Zug(props: Props & { wer: SpielerId }) {
         }}
       />
     </View>
+  );
+}
+
+/**
+ * Zählt die Zeit seit dem letzten Tipp. Ändert sich `schluessel` (neuer Chip, „Los“ getippt),
+ * beginnt sie neu. Läuft sie ab, kommt `onAbgelaufen`. Gibt die Restzeit in ms zurück.
+ */
+function useUntaetigkeit(laeuft: boolean, schluessel: string, onAbgelaufen: () => void): number {
+  const [stand, setStand] = useState({ schluessel, rest: UNTAETIG_MS });
+  if (stand.schluessel !== schluessel) setStand({ schluessel, rest: UNTAETIG_MS });
+  const ablauf = useRef(onAbgelaufen);
+  useEffect(() => {
+    ablauf.current = onAbgelaufen;
+  });
+  useEffect(() => {
+    if (!laeuft) return;
+    let letzter = Date.now();
+    const uhr = setInterval(() => {
+      const jetzt = Date.now();
+      const vergangen = jetzt - letzter;
+      letzter = jetzt;
+      setStand((s) => (s.schluessel === schluessel ? { ...s, rest: s.rest - vergangen } : s));
+    }, 250);
+    return () => clearInterval(uhr);
+  }, [laeuft, schluessel]);
+  const abgelaufen = laeuft && stand.schluessel === schluessel && stand.rest <= 0;
+  useEffect(() => {
+    if (abgelaufen) ablauf.current();
+  }, [abgelaufen]);
+  return stand.schluessel === schluessel ? Math.max(0, stand.rest) : UNTAETIG_MS;
+}
+
+/** Die Uhr in den letzten Sekunden: „Noch 12 s – tippe, sonst ist dein Zug vorbei“. */
+function Restzeit({ ms }: { ms: number }) {
+  const { t } = useTranslation();
+  const { farben } = useTheme();
+  return (
+    <Schrift
+      art="textFett"
+      mittig
+      farbe={farben.falsch}
+      accessibilityLiveRegion="polite"
+      testID="ct-restzeit"
+    >
+      {t('chipturm.restzeit', { sekunden: Math.ceil(ms / 1000) })}
+    </Schrift>
   );
 }
 

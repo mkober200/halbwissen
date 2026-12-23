@@ -416,7 +416,7 @@
       "prinzip": "Staple die Chips so hoch wie möglich.",
       "schritt1": "Setze Chips auf den, der am höchsten baut.",
       "schritt2": "Ein Chip gleitet hin und her. Tippe, um ihn auf deinen Turm fallen zu lassen.",
-      "schritt3": "Was übersteht, fällt ab. 3× perfekt macht ihn breiter, je höher, desto schneller.",
+      "schritt3": "Was übersteht, fällt ab. 3× perfekt macht ihn breiter, je höher, desto schneller. 45 Sekunden ohne Tipp beenden den Zug.",
       "chips": "Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg.",
       "lobby": {
         "schritt2": "Alle bauen gleichzeitig, jeder auf dem eigenen Handy. Ein Chip gleitet hin und her: Tippe, um ihn fallen zu lassen."
@@ -801,7 +801,7 @@
       "p2": "Jede Runde ist ein Minispiel. Eine Walze lost es aus (Tippen überspringt), danach erklärt eine Spielkarte, wie es geht. Kennen alle das Spiel schon, kommt nur ein kurzes Banner, außer in einer Chaos-Runde. Das „?“ zeigt die Anleitung jederzeit.",
       "p3": "Nach jeder Runde seht ihr, wer Chips gewonnen oder verloren hat, und den Zwischenstand.",
       "p4": "Hausregeln: Tippt beim Einrichten auf „Hausregeln ändern“. Dort könnt ihr die Joker ausschalten, Spiele oder ganze Säulen abwählen, das Tempo ändern (0,75×, normal oder 1,5× Zeit; wo die Zeit selbst die Aufgabe ist, bleibt sie gleich), die Startchips wählen (500, 1.000, 1.500 oder 2.000), die Chaos-Runden einstellen (Aus, Auto oder 1 bis 5) und einen Wortfilter für Schimpfwörter einschalten. Abgewählte Spiele kommen nie, auch nicht per Veto. Ohne Vollversion könnt ihr bis zu 5 Spiele abwählen, mit Vollversion so viele, wie ihr wollt, auch bis auf ein einziges Spiel. Ohne eigene Rundenzahl wird die Partie kürzer, wenn weniger Spiele an sind als Runden. Das Handy merkt sich die Hausregeln. In der Lobby stellt sie der Host ein.",
-      "p5": "Timer: In den letzten 5 Sekunden vibriert das Handy jede Sekunde (abschaltbar in den Einstellungen). Läuft die Zeit beim Wetten ab, setzt du nichts, darfst aber noch antworten."
+      "p5": "Timer: In den letzten 5 Sekunden vibriert das Handy jede Sekunde (abschaltbar in den Einstellungen). Läuft die Zeit beim Wetten ab, setzt du nichts, darfst aber noch antworten. Beim Chipturm gibt es keine feste Zeit: Tippt 45 Sekunden lang niemand, ist der Zug vorbei und der Turm zählt, wie er steht. Jeder Tipp fängt die 45 Sekunden neu an, die Uhr erscheint erst in den letzten 15 Sekunden."
     },
     "chips": {
       "titel": "Chips und Einsätze",
@@ -866,7 +866,7 @@
     },
     "ende": {
       "titel": "Sieg und Siegerehrung",
-      "p1": "Gleichstand auf Platz 1? Dann entscheidet ein Stechen mit einer Schätzfrage.",
+      "p1": "Gleichstand auf Platz 1? Dann entscheidet ein Stechen mit einer Schätzfrage. Wer dahinter gleich viele Chips hat, teilt sich den Platz.",
       "p2": "Danach kommt das Podium, darunter bis zu 5 Ehrungen des Abends, zum Beispiel Lügenbaron, Wandelndes Lexikon, Zocker des Abends oder Pechvogel. Zum Schluss könnt ihr das Ergebnis als Bild teilen.",
       "p3": "Früher aufhören? Im Menü der Partie beendet „Siegerehrung jetzt“ die Partie mit Podium. „Partie beenden“ führt ohne Siegerehrung zurück zum Start."
     }
@@ -1303,7 +1303,7 @@
     "rueckgaengig": "Letztes Gebot zurücknehmen",
     "warenDrin": "In der Tüte waren {{betrag}} Chips!",
     "gekauft": "{{name}} kauft für {{preis}} Chips.",
-    "keinerGeboten": "Keiner hat geboten. Die Tüte bleibt zu.",
+    "keinerGeboten": "Keiner hat geboten. Die Chips aus der Tüte bekommt niemand.",
     "naechsteTuete": "Nächste Tüte",
     "maxErreicht": "Höchstgebot 500 erreicht",
     "lobbyBieten": "Ich biete {{betrag}}",
@@ -1450,8 +1450,9 @@
     "setzenMit": "{{betrag}} Chips auf {{name}}",
     "setzenOhne": "Ohne Wette weiter",
     "bereit": "Gib das Handy {{name}}.",
-    "bereitText": "Tippe irgendwohin, um den Chip fallen zu lassen. Je höher dein Turm, desto schneller wird der Chip. Dreimal hintereinander perfekt, und er wird wieder breiter. Fällt einer daneben, ist dein Zug vorbei.",
+    "bereitText": "Tippe irgendwohin, um den Chip fallen zu lassen. Je höher dein Turm, desto schneller wird der Chip. Dreimal hintereinander perfekt, und er wird wieder breiter. Fällt einer daneben oder tippst du 45 Sekunden lang nicht, ist dein Zug vorbei.",
     "los": "Los, {{name}}!",
+    "restzeit": "Noch {{sekunden}} s: Tippe, sonst ist dein Zug vorbei.",
     "tippen": "Tippen zum Fallenlassen",
     "feld": "Spielfeld. Tippen lässt den Chip fallen.",
     "hoehe_one": "{{count}} Chip",
@@ -1921,6 +1922,9 @@
     "aufteilenFrage": "Wie teilt ihr auf?",
     "aufteilenHinweis": "Stellt ein, was jeder von den {{betrag}} bekommt, wenn alle teilen. Ohne Einstellung wird gleich geteilt.",
     "anteilVon": "Anteil von {{name}}",
+    "bekommt": "{{name}} bekommt",
+    "bekommtRest": "{{name}} bekommt den Rest",
+    "reglerRest": "Höchstens {{rest}}: So viel bleibt nach dem Anteil von {{namen}}.",
     "festlegen": "Aufteilung festlegen",
     "aufteilenWarten": "Die anderen Gruppen teilen noch auf"
   },

@@ -82,7 +82,8 @@ export function GlaubstDuMirRunde(props: Props) {
       <Reihum
         key={`wetten-${z.index}-${am}`}
         spieler={spielerMitId(spieler, am)}
-        geheim={false}
+        // Erst die Weitergabe: Die Uhr läuft erst, wenn der Nächste das Handy hat (Android-Test).
+        geheim
         timerMs={TIMER_MS.wetten}
         pausiert={pausiert}
         onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}

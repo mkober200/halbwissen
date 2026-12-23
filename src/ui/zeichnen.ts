@@ -11,3 +11,9 @@ export function gibZeitZumZeichnen(): Promise<void> {
  * sonst über den nächsten Bildschirm (z. B. den Zwischenstand) hinweg. In Tests 0.
  */
 export const WEITER_SPERRE_MS = 600;
+
+/**
+ * So lange bleibt ein Ergebnis (z. B. „Treffer!“ bei Knapp daneben) stehen, bevor das Handy an
+ * den Nächsten weitergeht. In Tests 0 (dann ohne Zwischenbild).
+ */
+export const ERGEBNIS_ZEIGEN_MS = 1_500;

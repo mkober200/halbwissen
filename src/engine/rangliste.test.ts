@@ -18,7 +18,7 @@ describe('Rangliste und Stechen-Bedarf (DECISIONS.md)', () => {
     ]);
   });
 
-  it('entscheidet Gleichstand auf Platz 2–5 nach den Chips vor dem Finale', () => {
+  it('ordnet Gleichstand ab Platz 2 nach den Chips vor dem Finale, der Platz ist geteilt', () => {
     const plaetze = rangliste(
       [s('a', 1000), s('b', 500), s('c', 500), s('d', 100)],
       { a: 800, b: 300, c: 700, d: 100 },
@@ -27,12 +27,12 @@ describe('Rangliste und Stechen-Bedarf (DECISIONS.md)', () => {
     expect(plaetze.map((p) => [p.spieler, p.platz])).toEqual([
       ['a', 1],
       ['c', 2],
-      ['b', 3],
+      ['b', 2],
       ['d', 4],
     ]);
   });
 
-  it('vergibt jeden Platz genau einmal: zuletzt entscheidet das Los', () => {
+  it('ordnet zuletzt nach dem Los, Platz 1 gibt es nur einmal', () => {
     const plaetze = rangliste(
       [s('a', 1000), s('b', 500), s('c', 500)],
       { a: 1, b: 2, c: 2 },
@@ -42,15 +42,18 @@ describe('Rangliste und Stechen-Bedarf (DECISIONS.md)', () => {
     expect(plaetze.map((p) => [p.spieler, p.platz])).toEqual([
       ['a', 1],
       ['c', 2],
-      ['b', 3],
+      ['b', 2],
     ]);
-    // Auch Platz 1 wird nie geteilt, etwa nach „Partie beenden“ ohne Stechen.
-    expect(rangliste([s('a', 5), s('b', 5)], null, null, ['b', 'a']).map((p) => p.spieler)).toEqual(
-      ['b', 'a'],
-    );
+    // Platz 1 wird nie geteilt, etwa nach „Partie beenden“ ohne Stechen.
+    expect(
+      rangliste([s('a', 5), s('b', 5)], null, null, ['b', 'a']).map((p) => [p.spieler, p.platz]),
+    ).toEqual([
+      ['b', 1],
+      ['a', 2],
+    ]);
   });
 
-  it('vergibt auch ab Platz 6 eigene Plätze', () => {
+  it('teilt auch ab Platz 6 den Platz bei gleichen Chips', () => {
     const liste = [70, 60, 50, 40, 30, 20, 20].map((c, i) => s(`p${i}`, c));
     const vorFinale = { p5: 1, p6: 99 };
     expect(
@@ -59,8 +62,13 @@ describe('Rangliste und Stechen-Bedarf (DECISIONS.md)', () => {
         .slice(5),
     ).toEqual([
       ['p6', 6],
-      ['p5', 7],
+      ['p5', 6],
     ]);
+  });
+
+  it('zählt nach einem geteilten Platz die Plätze weiter wie im Zwischenstand', () => {
+    const plaetze = rangliste([s('a', 9), s('b', 5), s('c', 5), s('d', 5), s('e', 1)], null, null);
+    expect(plaetze.map((p) => p.platz)).toEqual([1, 2, 2, 2, 5]);
   });
 
   it('setzt nach einem Stechen ohne Sieger keinen Ausgeschiedenen auf Platz 1', () => {

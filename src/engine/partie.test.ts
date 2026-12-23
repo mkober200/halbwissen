@@ -319,8 +319,8 @@ describe('Host-Menü (SPEC 4.6)', () => {
     const sofort = tu(partie(3), { typ: 'beenden' });
     expect(sofort.phase).toBe('endstand');
     expect(sofort.runde).toBeNull();
-    // Keine geteilten Plätze: bei gleichen Chips entscheidet das Los.
-    expect(sofort.endstand?.map((p) => p.platz)).toEqual([1, 2, 3]);
+    // Platz 1 gibt es nur einmal (das Los entscheidet), gleiche Chips teilen sich Platz 2.
+    expect(sofort.endstand?.map((p) => p.platz)).toEqual([1, 2, 2]);
   });
 
   it('beendet auch ein laufendes Stechen sofort, das Los vergibt die Plätze', () => {
@@ -329,7 +329,7 @@ describe('Host-Menü (SPEC 4.6)', () => {
     expect(stechen.stechen?.beteiligte).toEqual(['s1', 's2', 's3']);
     const ende = tu(stechen, { typ: 'beenden' });
     expect(ende.phase).toBe('endstand');
-    expect(ende.endstand?.map((p) => p.platz)).toEqual([1, 2, 3]);
+    expect(ende.endstand?.map((p) => p.platz)).toEqual([1, 2, 2]);
     expect(reducePartie(ende, { typ: 'beenden' }).ok).toBe(false);
   });
 

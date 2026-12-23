@@ -275,12 +275,21 @@ function Aufteilen(props: Props & { wer: SpielerId }) {
           <View key={id} style={styles.regler}>
             <View style={styles.zeile}>
               <Schrift art="textFett" style={styles.flex}>
-                {name(id)}
+                {t('halbeHalbe.bekommt', { name: name(id) })}
               </Schrift>
               <Schrift art="textFett" testID={`hh-anteil-${id}`}>
                 {formatiereZahl(wert)}
               </Schrift>
             </View>
+            {/* Zu dritt: Der zweite Regler geht nur bis zu dem, was nach dem ersten übrig ist. */}
+            {i > 0 ? (
+              <Schrift art="klein" gedaempft testID={`hh-rest-${i}`}>
+                {t('halbeHalbe.reglerRest', {
+                  rest: formatiereZahl(max),
+                  namen: ids.slice(0, i).map(name).join(' und '),
+                })}
+              </Schrift>
+            ) : null}
             <EinsatzRegler
               wert={wert}
               max={max}
@@ -306,7 +315,7 @@ function Aufteilen(props: Props & { wer: SpielerId }) {
       })}
       <View style={styles.zeile}>
         <Schrift art="textFett" style={styles.flex}>
-          {name(ids[ids.length - 1]!)}
+          {t('halbeHalbe.bekommtRest', { name: name(ids[ids.length - 1]!) })}
         </Schrift>
         <Schrift art="textFett" testID={`hh-anteil-${ids[ids.length - 1]}`}>
           {formatiereZahl(anteile[ids[ids.length - 1]!] ?? 0)}

@@ -114,7 +114,7 @@ export function ErgebnisBild({
             <View key={r} style={styles.tuerme}>
               {reihe.map((p) => {
                 const erster = p.platz === 1;
-                const letzter = p.platz === plaetze.length && plaetze.length > 1;
+                const letzter = p.platz === plaetze[plaetze.length - 1]?.platz && p.platz > 1;
                 const turmBreite = erster ? Math.min(SIEGER_BREITE, breite + 8) : breite;
                 return (
                   <View

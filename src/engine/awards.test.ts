@@ -19,10 +19,27 @@ describe('Ehrungen (DECISIONS.md „Rollen mit dem Podium, etwa fünf“)', () =
       { typ: 'luegenbaron', spieler: 'a', wert: 3 },
       { typ: 'lexikon', spieler: 'b', wert: 6 },
       { typ: 'daumen', spieler: 'c', wert: 2 },
-      { typ: 'zocker', spieler: 'd', wert: 400 },
-      // Jeder hat schon eine: Die fünfte Rolle geht an den Besten, auch mit zweiter Rolle.
-      { typ: 'pechvogel', spieler: 'b', wert: 300 },
+      // Der Zocker geht immer an den höchsten Einsatz und zählt bei der Verteilung nicht mit.
+      { typ: 'zocker', spieler: 'a', wert: 900 },
+      { typ: 'pechvogel', spieler: 'd', wert: 250 },
     ]);
+  });
+
+  it('gibt den Zocker dem höchsten Einsatz, auch wenn er schon zwei Rollen hat', () => {
+    const zwei = [platz('a', 1, 1500), platz('b', 2, 1200), platz('c', 3, 900)];
+    const awards = vergebeAwards(
+      {
+        a: { reingelegt: 3, treffer: 9, skillSiege: 4, einsatzSumme: 900, groessterVerlust: 50 },
+        b: { reingelegt: 1, einsatzSumme: 300 },
+        c: { treffer: 1, einsatzSumme: 200 },
+      },
+      zwei,
+    );
+    expect(awards.find((a) => a.typ === 'zocker')).toEqual({
+      typ: 'zocker',
+      spieler: 'a',
+      wert: 900,
+    });
   });
 
   it('nimmt Abräumer und Menschenkenner, wenn sonst weniger als fünf Rollen da wären', () => {
@@ -80,13 +97,13 @@ describe('Ehrungen (DECISIONS.md „Rollen mit dem Podium, etwa fünf“)', () =
       },
       drei,
     );
-    // Zocker an a (alle haben eine), Pechvogel dann an b statt an a mit schon zwei Rollen.
+    // Zocker an a (zählt nicht mit); jeder hat eine Rolle, Pechvogel geht an den Besten: a.
     expect(awards.map((x) => [x.typ, x.spieler])).toEqual([
       ['luegenbaron', 'b'],
       ['lexikon', 'a'],
       ['daumen', 'c'],
       ['zocker', 'a'],
-      ['pechvogel', 'b'],
+      ['pechvogel', 'a'],
     ]);
   });
 

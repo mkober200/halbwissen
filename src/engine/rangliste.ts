@@ -1,8 +1,10 @@
 /**
- * Rangliste am Ende (SPEC 4.5, DECISIONS.md „Keine geteilten Plätze“): Jeder Platz ist
- * genau einmal vergeben. Bei gleichen Chips entscheidet zuerst das Stechen (nur Platz 1; wer
- * dort bis zuletzt um Platz 1 gespielt hat, liegt vor denen, die schon ausgeschieden waren),
- * dann wer vor dem Finale mehr Chips hatte, zuletzt das Los.
+ * Rangliste am Ende (SPEC 4.5, DECISIONS.md „Keine geteilten Plätze“ und „Gleich viele Chips,
+ * gleicher Platz in der Siegerehrung“): Platz 1 gibt es genau einmal. Bei gleichen Chips an der
+ * Spitze entscheidet zuerst das Stechen (wer dort bis zuletzt um Platz 1 gespielt hat, liegt vor
+ * denen, die schon ausgeschieden waren), dann wer vor dem Finale mehr Chips hatte, zuletzt das
+ * Los. Ab Platz 2 teilen sich Spieler mit gleich vielen Chips den Platz (wie im Zwischenstand);
+ * die Reihenfolge innerhalb bleibt nach denselben Regeln.
  */
 import type { Spieler, SpielerId } from './typen';
 
@@ -38,5 +40,12 @@ export function rangliste(
       vorFinale(b.id) - vorFinale(a.id) ||
       losPlatz(a.id) - losPlatz(b.id),
   );
-  return sortiert.map((s, i) => ({ spieler: s.id, platz: i + 1, chips: s.chips }));
+  const plaetze: Platz[] = [];
+  sortiert.forEach((s, i) => {
+    const davor = plaetze[i - 1];
+    // Gleiche Chips wie der Vordermann: gleicher Platz, aber nie ein zweiter Platz 1.
+    const geteilt = davor !== undefined && davor.chips === s.chips && davor.platz > 1;
+    plaetze.push({ spieler: s.id, platz: geteilt ? davor.platz : i + 1, chips: s.chips });
+  });
+  return plaetze;
 }
