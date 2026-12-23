@@ -3168,3 +3168,9 @@ Format pro Eintrag:
 - **Betrifft:** DECISIONS „Vorschau der Vollversion und anschaulichere eigene Fragen“, Bildschirm „Spiel starten“
 - **Entscheidung:** Wer die Vollversion hat, sieht an der Stelle der goldenen Karte „Vollversion“ eine goldene Karte „Eigene Fragen“ (mit Anzahl, sobald es welche gibt, z. B. „Eigene Fragen (3)“). Sie führt direkt zum Schreiben der eigenen Fragen. Ohne Vollversion bleibt die Karte „Vollversion“ mit der Vorschau.
 - **Begründung:** Lars am 23.12.2026: „ändere noch das wenn man gekauft hat das sich der button von vollversion auf eigene fragen ändert und man die auch da verfassen kann“.
+
+## 2026-12-23 · „Modus wählen“: Karten erst beim echten Tipp, etwas tiefer
+
+- **Betrifft:** Bildschirm „Modus wählen“ (Spiel starten), `ModusKarte`
+- **Entscheidung:** Die Karten (Ein Handy, Lobby erstellen, Lobby beitreten, Vollversion bzw. Eigene Fragen) öffnen erst beim Loslassen und nur, wenn der Finger auf der Karte geblieben ist, wie bei einer Auswahl. Wer über sie wischt, öffnet nichts. Die Karten stehen senkrecht mittig mit etwas mehr Abstand unter dem Banner.
+- **Begründung:** Lars am 23.12.2026: „ändere, dass sich die Modi erst öffnen, wenn man wirklich drauf tippt, nicht wenn man nur zur Seite wischen will. Und verschieb die Buttons etwas nach unten, dass der Modus-wählen-Banner nicht so weit oben ist.“

@@ -25,7 +25,7 @@ export default function Spielen() {
   const letzterRaum = useEinstellung('letzterRaum');
   const eigeneFragen = useEinstellung('eigeneFragen');
   return (
-    <Bildschirm titel={t('modus.titel')} onZurueck={() => router.back()} testID="modus">
+    <Bildschirm titel={t('modus.titel')} onZurueck={() => router.back()} mittig testID="modus">
       <View style={styles.liste}>
         {/* Nach einem Neustart der App zurück auf den eigenen Platz (DECISIONS.md „Lobby:
             Hängenbleiben und Wiedereinstieg“). */}
@@ -96,5 +96,6 @@ export default function Spielen() {
 }
 
 const styles = StyleSheet.create({
-  liste: { gap: abstand.m },
+  // Etwas Luft unter dem Banner „Modus wählen“ (Lars 23.12.2026).
+  liste: { gap: abstand.m, paddingTop: abstand.l },
 });
