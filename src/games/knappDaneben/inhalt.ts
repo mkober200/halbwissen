@@ -14,7 +14,7 @@ export const kachelPlatzSchema = z.object({
     .min(1)
     .max(TREFFER + NIETEN),
   /** Kurz, weil er auf einer Kachel steht. */
-  antwort: z.string().min(1).max(24),
+  antwort: z.string().min(1).max(40),
 });
 
 /**
