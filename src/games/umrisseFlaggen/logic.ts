@@ -193,6 +193,13 @@ function alleTreffer(liste: Record<SpielerId, Posten[]>): Record<SpielerId, Post
 const ohneLoesung = (b: Bild): Bild => ({ ...b, loesung: '', falsch: [] });
 
 /**
+ * Ein Bild ohne Umriss und Flagge (`pfad`, `svg`): Andere Bilder als das laufende braucht kein
+ * Handy zu zeichnen. Sonst wächst der Stand der Lobby mit jedem Bild um bis zu 40 KB und
+ * übersteigt bei einem Spiel am Stück die Grenze der Datenbank (400 KB).
+ */
+const ohneZeichnung = ({ pfad: _pfad, svg: _svg, ...rest }: Bild): Bild => rest;
+
+/**
  * Am einen Handy kommen nur Flaggen: Umrisse ohne Antworten zum Antippen waren zu schwer (Wunsch
  * des Nutzers 23.12.2026). In der Lobby bleiben Umrisse dabei, dort gibt es Antworten zur Wahl.
  */
@@ -397,7 +404,7 @@ export const umrisseFlaggen: Minispiel<UmrisseFlaggenZustand, UmrisseFlaggenAkti
       runden: z.runden,
       ergebnis:
         z.schritt === 'aufloesung' || z.schritt === 'fertig'
-          ? { ...z.ergebnis, alle: z.bilder }
+          ? { ...z.ergebnis, alle: z.bilder.map(ohneZeichnung) }
           : undefined,
     };
   },
@@ -429,7 +436,11 @@ export const umrisseFlaggen: Minispiel<UmrisseFlaggenZustand, UmrisseFlaggenAkti
         z.bilder,
         z.index,
         aktuell && !geloest ? ohneLoesung(aktuell) : undefined,
-      ).map((b, i) => (i > z.index ? ohneLoesung(b) : { ...b, falsch: [] })),
+      ).map((b, i) =>
+        i === z.index
+          ? { ...b, falsch: [] }
+          : ohneZeichnung({ ...(i > z.index ? ohneLoesung(b) : b), falsch: [] }),
+      ),
       optionen: z.optionen.map((o, i) => (i <= z.index ? o : [])),
       tipps: geloest ? z.tipps : nurEigene(z.tipps, spieler),
     };

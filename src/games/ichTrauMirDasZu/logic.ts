@@ -562,7 +562,11 @@ export const ichTrauMirDasZu: Minispiel<IchTrauZustand, IchTrauAktion, Thema> = 
     return {
       ...z,
       teilnehmer: spieler ? ichZuerst(z.teilnehmer, spieler) : z.teilnehmer,
-      themen: bisHier(z.themen, z.index, sichtbar),
+      // Nur das laufende Thema mit seinen Antworten: Die Listen sind lang, und mit allen Themen
+      // eines Spiels am Stück würde der Stand der Lobby zu groß für die Datenbank (400 KB).
+      themen: bisHier(z.themen, z.index, sichtbar).map((x, i) =>
+        i === z.index ? x : { ...x, antworten: [] },
+      ),
       wetten,
     };
   },
