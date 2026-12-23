@@ -1,0 +1,54 @@
+{
+  "_hinweis": "Entwurf: kommt beim Einbinden nach src/i18n/de.json und wird dann gelöscht.",
+  "emojiBotschaft": {
+    "waehlen": "Suche dir einen Begriff aus.",
+    "waehlenText": "Die anderen dürfen nicht hinschauen. Danach legst du höchstens 3 Emojis dazu.",
+    "neue": "Neue Vorschläge (noch {{anzahl}})",
+    "deinBegriff": "Dein Begriff",
+    "leer": "Leerer Platz",
+    "wegnehmenA11y": "{{emoji}} wieder wegnehmen",
+    "waehleEmojis": "Tippe bis zu 3 Emojis an",
+    "zeigen": "Emojis zeigen",
+    "gruppe": {
+      "menschen": "Menschen",
+      "natur": "Natur",
+      "essen": "Essen",
+      "dinge": "Dinge",
+      "orte": "Orte",
+      "zeichen": "Zeichen"
+    },
+    "botschaftA11y": "Botschaft: {{emojis}}",
+    "raten": "Leg das Handy in die Mitte. Alle raten laut, {{name}} sagt nichts.",
+    "ratenLobby": "Alle raten laut. Du sagst nichts.",
+    "zeitUm": "Zeit um! Hat es jemand erraten?",
+    "werFrage": "Wer hat es zuerst erraten?",
+    "erratenVon": "{{name}} hat es erraten",
+    "waehleRater": "Tippe an, wer es erraten hat",
+    "keiner": "Keiner hat es erraten",
+    "ende": "Erraten: {{anzahl}} von {{gesamt}}",
+    "beschrieb": "beschrieb „{{begriff}}“",
+    "erraten": "erraten von {{name}}",
+    "nichtErraten": "nicht erraten",
+    "keineEmojis": "keine Emojis gelegt",
+    "geraten": "hat „{{begriff}}“ erraten",
+    "lobbySucht": "{{name}} sucht Emojis aus.",
+    "lobbyRatet": "Was meint {{name}}? Ratet laut!",
+    "lobbyWer": "Zeit um! {{name}} tippt an, wer es erraten hat."
+  },
+  "spiele": {
+    "emojiBotschaft": {
+      "name": "Emoji-Botschaft",
+      "prinzip": "Du beschreibst einen Begriff mit Emojis, die anderen raten.",
+      "schritt1": "Der Botschafter sieht geheim 2 Begriffe und wählt einen. Bis zu 3-mal neue Vorschläge.",
+      "schritt2": "Er legt höchstens 3 Emojis aus der Auswahl dazu und zeigt sie allen.",
+      "schritt3": "Alle raten 30 Sekunden laut, der Botschafter schweigt und tippt an, wer es zuerst errät. Bis zu 3 Botschafter.",
+      "chips": "Erster richtiger Rater +100, Botschafter +100, wenn erraten.",
+      "lobby": {
+        "schritt3": "Alle raten 30 Sekunden laut, der Botschafter schweigt und tippt an, wer es zuerst errät. Bis zu 2 Botschafter."
+      }
+    }
+  },
+  "partie.durchgang.botschaften": "Botschaft {{nummer}} von {{anzahl}}",
+  "partie.chipInfo.posten.botschaftErraten_one": "Deine Botschaft wurde erraten",
+  "partie.chipInfo.posten.botschaftErraten_other": "{{count}} Botschaften von dir wurden erraten"
+}
