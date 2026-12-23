@@ -9,7 +9,7 @@ import { ZWISCHENSTAND_MS } from '@/engine/timer';
 import { useKlang } from '@/ui/klang';
 import { Fortschritt } from '@/ui/Banner';
 import { Schrift } from '@/ui/Schrift';
-import { useTheme } from '@/ui/theme';
+import { useBandFarbe } from '@/ui/Kopfband';
 import { abstand } from '@/ui/tokens';
 import { BandBlock, Block, WeiterKnopf } from './gemeinsam';
 import { jokerAnsage } from './Joker';
@@ -30,7 +30,7 @@ export function Zwischenstand({
   ich?: SpielerId;
 }) {
   const { t } = useTranslation();
-  const { farben } = useTheme();
+  const band = useBandFarbe();
   const delta = veraenderung(z);
   const klang = useKlang();
 
@@ -46,6 +46,11 @@ export function Zwischenstand({
   const ring = new Set(z.rettungsring);
   // Joker, die vor der Runde verdeckt waren, werden jetzt aufgedeckt (DECISIONS.md).
   const aufgedeckt = z.joker.runde.filter((e) => e.ziel !== undefined);
+  // Wer vorn liegt, steht in Chip-Gold (wie die Siegerzeile), damit der Stand nicht grau wirkt.
+  const plaetze = plaetzeNachChips(z.spieler);
+  // Liegen alle gleichauf, ist niemand vorn: dann bleibt alles hell.
+  const vorn = plaetze.filter((p) => p.platz === 1);
+  const fuehrende = new Set(vorn.length < plaetze.length ? vorn.map((p) => p.spieler.id) : []);
   const finaleNaechstes = z.plan[z.rundeIndex + 1]?.id === 'finale';
 
   useEffect(() => {
@@ -62,7 +67,8 @@ export function Zwischenstand({
         </Schrift>
       </BandBlock>
       <Rangliste
-        eintraege={plaetzeNachChips(z.spieler).map(({ spieler, platz }) => ({
+        hervorheben={fuehrende}
+        eintraege={plaetze.map(({ spieler, platz }) => ({
           spieler,
           platz,
           delta: delta[spieler.id],
@@ -80,7 +86,7 @@ export function Zwischenstand({
         </View>
       ) : null}
       {!z.pausiert ? (
-        <Fortschritt key={z.rundeIndex} dauerMs={ZWISCHENSTAND_MS} farbe={farben.text} />
+        <Fortschritt key={z.rundeIndex} dauerMs={ZWISCHENSTAND_MS} farbe={band.basis} />
       ) : null}
       <WeiterKnopf
         titel={finaleNaechstes ? t('partie.zumFinale') : t('partie.weiter')}

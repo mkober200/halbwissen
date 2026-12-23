@@ -340,7 +340,10 @@ function Inhalt({ zustand: z, weiter }: { zustand: PartieZustand; weiter: () => 
 /** Farbe des Kopfbands: Säulenfarbe, sobald das Spiel feststeht, Signalrot im Finale, sonst dunkel. */
 function bandFarbe(z: PartieZustand, gelost: boolean): Flaechenfarbe {
   const plan = aktuellerPlan(z);
-  const imSpiel = z.phase === 'spiel' || (z.phase === 'spielkarte' && gelost);
+  // Auch der Zwischenstand bleibt in der Farbe des Spiels, das gerade lief (Wunsch des Nutzers
+  // 23.12.: grau wirkte trostlos).
+  const imSpiel =
+    z.phase === 'spiel' || z.phase === 'zwischenstand' || (z.phase === 'spielkarte' && gelost);
   if (!plan || !imSpiel) return neutralFlaeche;
   return plan.id === 'finale' ? akzentFlaeche : saeulenFlaeche[MINISPIELE[plan.id].saeule];
 }

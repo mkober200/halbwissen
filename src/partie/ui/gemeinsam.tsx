@@ -2,13 +2,23 @@
 import type { Icon } from 'phosphor-react-native';
 import { Children, type ReactNode, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View, type ViewProps } from 'react-native';
+import { StyleSheet, Text, View, type ViewProps } from 'react-native';
+import Animated, {
+  Easing,
+  useAnimatedStyle,
+  useSharedValue,
+  withDelay,
+  withRepeat,
+  withSequence,
+  withTiming,
+} from 'react-native-reanimated';
 
 import { jokerTimer, jokerZusatz } from '@/engine/joker';
 import { type BasisAktion, LOBBY_BEREIT_MS } from '@/engine/minispiel';
 import type { Spieler, SpielerId } from '@/engine/typen';
 import { Avatar } from '@/ui/Avatar';
-import { BandFuss, useBandFarbe } from '@/ui/Kopfband';
+import { BandFuss, useBandFarbe, useBandVoll } from '@/ui/Kopfband';
+import { SpielChip } from '@/ui/SpielChip';
 import { useKlang } from '@/ui/klang';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
@@ -19,6 +29,7 @@ import {
   abstand,
   bewegung,
   gewaehltFlaeche,
+  harteKante,
   kante,
   kraeftigerRand,
   minusFlaeche,
@@ -30,7 +41,7 @@ import {
 } from '@/ui/tokens';
 import { Weitergabe } from '@/ui/Weitergabe';
 import { formatiereZahl } from '@/ui/zahlen';
-import { useSchriftFaktor } from '@/ui/zugang';
+import { useBewegungReduziert, useSchriftFaktor } from '@/ui/zugang';
 import { useJokerWirkung } from './JokerKontext';
 import { usePosten } from './PostenKontext';
 import { useLobbyZug } from './LobbyZugKontext';
@@ -228,12 +239,75 @@ export function Spannung({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   if (fertig) return <>{children}</>;
+  return <SpannungsBild text={t('partie.trommelwirbel')} />;
+}
+
+/** So viele Chips hüpfen unter dem „Und …“. */
+const HUEPF_CHIPS = 3;
+
+/**
+ * Das „Und …“ als ganze Farbfläche in der Farbe des Spiels (Wunsch des Nutzers 23.12.: vorher grau
+ * und trostlos): riesige Schrift mit harter Schattenkante wie beim Weitergeben, darunter drei
+ * goldene Chips, die nacheinander hüpfen. Mit „Bewegung reduzieren“ stehen sie still.
+ */
+function SpannungsBild({ text }: { text: string }) {
+  const band = useBandFarbe();
+  useBandVoll();
+  const groesse = 64;
+  const schatten = 5;
+  const stil = {
+    fontFamily: schriftfamilie.titelExtra,
+    fontSize: groesse,
+    lineHeight: Math.round(groesse * 1.15),
+  };
   return (
-    <View style={styles.spannung} accessibilityLiveRegion="polite" testID="spannung">
-      <Schrift art="titel" mittig>
-        {t('partie.trommelwirbel')}
-      </Schrift>
+    <View
+      style={[styles.spannung, { backgroundColor: band.basis }]}
+      accessibilityLiveRegion="polite"
+      testID="spannung"
+    >
+      <View style={{ paddingBottom: schatten }} accessible accessibilityLabel={text}>
+        <Text
+          style={[stil, styles.spannungSchatten, { color: harteKante.hell, top: schatten }]}
+          importantForAccessibility="no"
+        >
+          {text}
+        </Text>
+        <Text style={[stil, styles.spannungText]} testID="spannung-text">
+          {text}
+        </Text>
+      </View>
+      <View style={styles.huepfReihe} importantForAccessibility="no-hide-descendants">
+        {Array.from({ length: HUEPF_CHIPS }, (_, i) => (
+          <HuepfChip key={i} index={i} />
+        ))}
+      </View>
     </View>
+  );
+}
+
+function HuepfChip({ index }: { index: number }) {
+  const reduziert = useBewegungReduziert();
+  const hoehe = useSharedValue(0);
+  useEffect(() => {
+    if (reduziert) return;
+    const auf = { duration: 160, easing: Easing.out(Easing.quad) };
+    const ab = { duration: 160, easing: Easing.in(Easing.quad) };
+    hoehe.set(
+      withDelay(
+        index * 130,
+        withRepeat(
+          withSequence(withTiming(-18, auf), withTiming(0, ab), withTiming(0, { duration: 70 })),
+          -1,
+        ),
+      ),
+    );
+  }, [reduziert, index, hoehe]);
+  const stil = useAnimatedStyle(() => ({ transform: [{ translateY: hoehe.value }] }));
+  return (
+    <Animated.View style={stil}>
+      <SpielChip groesse={40} />
+    </Animated.View>
   );
 }
 
@@ -800,7 +874,16 @@ const styles = StyleSheet.create({
   dran: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
   einsatzKopf: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', gap: abstand.s },
   flex: { flex: 1 },
-  spannung: { flexGrow: 1, minHeight: 240, alignItems: 'center', justifyContent: 'center' },
+  spannung: {
+    flexGrow: 1,
+    minHeight: 240,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: abstand.l,
+  },
+  spannungSchatten: { position: 'absolute', left: 0, right: 0, textAlign: 'center' },
+  spannungText: { color: textAufFlaeche, textAlign: 'center' },
+  huepfReihe: { flexDirection: 'row', gap: abstand.m, height: 64, alignItems: 'flex-end' },
   weiter: { marginTop: abstand.s, gap: abstand.xs },
   ergebnis: { alignItems: 'center', gap: 2, paddingTop: abstand.xs },
   zeilen: { gap: 6 },

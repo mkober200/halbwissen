@@ -214,6 +214,7 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
   const rundenSchluessel = `${partie.rundeIndex}-${plan?.id ?? ''}`;
   const imSpiel =
     partie.phase === 'spiel' ||
+    partie.phase === 'zwischenstand' ||
     (partie.phase === 'spielkarte' && (plan?.id === 'finale' || gelost === rundenSchluessel));
   const band =
     !plan || !imSpiel
