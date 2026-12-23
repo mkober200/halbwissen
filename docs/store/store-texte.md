@@ -65,7 +65,7 @@ Die Vollversion ist ein einmaliger Kauf, kein Abo. Sie bringt:
 • so viele Spiele abwählen, wie ihr wollt.
 In der Lobby reicht eine Vollversion im Raum, dann spielen alle mit den Zusatzpaketen.
 
-OHNE KONTO, OHNE TRACKING
+OHNE KONTO
 Ihr braucht kein Konto und keine E-Mail-Adresse. Namen und Figuren bleiben auf dem Handy. In der Lobby werden sie nur für die Dauer des Raums gespeichert und danach automatisch gelöscht.
 
 Viel Spaß beim Spieleabend!

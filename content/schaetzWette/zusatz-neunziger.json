@@ -881,11 +881,11 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:neunziger"],
-    "version": 1,
+    "version": 2,
     "quelle": "FC Bayern München (Allianz Arena)",
-    "stand": 2024,
+    "stand": 2026,
     "frage": "Wie viele Zuschauer passen bei Bundesligaspielen in die Allianz Arena in München, eröffnet 2005?",
-    "antwort": 75024,
+    "antwort": 75000,
     "einheit": "Zuschauer",
     "zusatzfakt": "Die Außenhaut aus Kunststoffkissen kann in Rot, Blau oder Weiß leuchten."
   },
@@ -972,12 +972,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:neunziger"],
-    "version": 1,
+    "version": 2,
     "quelle": "20th Century Fox Television",
     "frage": "Wie viele Folgen hat „Akte X“ in den ersten neun Staffeln bis 2002?",
     "antwort": 202,
     "einheit": "Folgen",
-    "zusatzfakt": "Später kamen noch zwei Kinofilme und zwei spätere Staffeln dazu."
+    "zusatzfakt": "Dazu kommen zwei Kinofilme und zwei spätere Staffeln."
   },
   {
     "id": "sw-911041",

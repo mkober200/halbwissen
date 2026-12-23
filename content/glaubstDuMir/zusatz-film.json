@@ -517,10 +517,10 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:film"],
-    "version": 1,
+    "version": 2,
     "quelle": "Marvel Studios",
-    "behauptung": "Marvel-Erfinder Stan Lee hatte kleine Gastauftritte in vielen Marvel-Filmen.",
-    "dass": "Marvel-Erfinder Stan Lee kleine Gastauftritte in vielen Marvel-Filmen hatte",
+    "behauptung": "Der Comicautor Stan Lee hatte kleine Gastauftritte in vielen Marvel-Filmen.",
+    "dass": "der Comicautor Stan Lee kleine Gastauftritte in vielen Marvel-Filmen hatte",
     "wahr": true,
     "erklaerung": "Mal war er Busfahrer, mal Postbote. Die Fans suchten ihn in jedem Film."
   },
@@ -892,12 +892,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:film"],
-    "version": 1,
+    "version": 2,
     "quelle": "Eon Productions; Monty Norman",
     "behauptung": "Das berühmte „James Bond“-Thema stammt von John Williams.",
     "dass": "das berühmte „James Bond“-Thema von John Williams stammt",
     "wahr": false,
-    "erklaerung": "Als Komponist gilt Monty Norman, arrangiert hat es John Barry. John Williams schrieb dafür „Star Wars“ und „Der weiße Hai“."
+    "erklaerung": "Als Komponist gilt Monty Norman, arrangiert hat es John Barry. John Williams ist dagegen für Musik wie die zu „Star Wars“ und „Der weiße Hai“ berühmt."
   },
   {
     "id": "wou-915041",
@@ -967,12 +967,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:film"],
-    "version": 1,
+    "version": 2,
     "quelle": "Warner Bros.; Simon Whiteley, Interviews",
-    "behauptung": "Der grüne Zeichenregen in „Matrix“ besteht aus eingescannten Zeichen aus japanischen Sushi-Kochbüchern.",
-    "dass": "der grüne Zeichenregen in „Matrix“ aus eingescannten Zeichen aus japanischen Sushi-Kochbüchern besteht",
+    "behauptung": "Für den grünen Zeichenregen in „Matrix“ dienten unter anderem japanische Kochbücher als Vorlage.",
+    "dass": "für den grünen Zeichenregen in „Matrix“ unter anderem japanische Kochbücher als Vorlage dienten",
     "wahr": true,
-    "erklaerung": "Der Designer Simon Whiteley nahm dafür die Kochbücher seiner Frau."
+    "erklaerung": "Der Designer Simon Whiteley zeichnete die Zeichen von Hand. Als Vorlage nahm er Schrifttafeln und die Kochbücher seiner japanischen Frau."
   },
   {
     "id": "wou-915046",

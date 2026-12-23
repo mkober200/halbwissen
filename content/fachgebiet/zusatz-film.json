@@ -7,13 +7,13 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:film"],
-    "version": 1,
-    "quelle": "Thomas Harris; Disney; J. K. Rowling",
+    "version": 2,
+    "quelle": "Disney; J. K. Rowling",
     "thema": "Filmbösewichte",
     "fragen": [
       {
-        "frage": "Welcher Bösewicht aus „Das Schweigen der Lämmer“ ist Psychiater?",
-        "optionen": ["Hannibal Lecter", "Norman Bates", "Jack Torrance", "Hans Gruber"],
+        "frage": "Wie heißt der böse Löwe, der in „Der König der Löwen“ seinen Bruder Mufasa vom Thron stürzt?",
+        "optionen": ["Scar", "Shir Khan", "Aslan", "Simba"],
         "richtig": 0
       },
       {
@@ -217,10 +217,10 @@
     "spiel": "fachgebiet",
     "kategorie": "Film & Fernsehen",
     "schwierigkeit": 1,
-    "altersstufe": "familie",
+    "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:film"],
-    "version": 1,
+    "version": 2,
     "quelle": "Hollywood Pictures, The Sixth Sense (1999); Warner Bros., Shining (1980); Stephen King",
     "thema": "Horrorfilme",
     "fragen": [

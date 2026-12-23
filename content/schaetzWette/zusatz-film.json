@@ -218,11 +218,11 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:film"],
-    "version": 1,
+    "version": 2,
     "quelle": "Alexandre O. Philippe, 78/52 (Dokumentarfilm, 2017)",
-    "frage": "Wie viele Kameraeinstellungen nutzte Hitchcock für die berühmte Duschszene in „Psycho“?",
+    "frage": "Wie viele Kamerapositionen nutzte Hitchcock für die berühmte Duschszene in „Psycho“?",
     "antwort": 78,
-    "einheit": "Einstellungen",
+    "einheit": "Kamerapositionen",
     "zusatzfakt": "Daraus wurden 52 Schnitte. Ein Dokumentarfilm über die Szene heißt deshalb „78/52“."
   },
   {
@@ -369,13 +369,13 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:film"],
-    "version": 1,
+    "version": 2,
     "quelle": "Netflix",
     "stand": 2025,
     "frage": "In wie vielen Ländern ist der Streamingdienst Netflix verfügbar?",
     "antwort": 190,
     "einheit": "Länder",
-    "zusatzfakt": "Gestreamt wird dort erst seit 2007."
+    "zusatzfakt": "Netflix streamt erst seit 2007, vorher verschickte die Firma vor allem DVDs per Post."
   },
   {
     "id": "sw-915001",
@@ -491,12 +491,12 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:film"],
-    "version": 1,
+    "version": 2,
     "quelle": "Motion Picture Association; National Association of Theatre Owners",
-    "frage": "Wie viele Sekunden darf ein Kinotrailer in den USA nach der Regel des Filmverbands MPA höchstens dauern?",
+    "frage": "Wie viele Sekunden galten in den USA lange als Höchstlänge für einen Kinotrailer?",
     "antwort": 150,
     "einheit": "Sekunden",
-    "zusatzfakt": "Also zweieinhalb Minuten. Jedes Studio darf die Regel einmal im Jahr brechen."
+    "zusatzfakt": "Also zweieinhalb Minuten. Die US-Kinobetreiber wünschten sich 2014 sogar nur zwei Minuten."
   },
   {
     "id": "sw-915009",

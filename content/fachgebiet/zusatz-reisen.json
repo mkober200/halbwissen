@@ -7,7 +7,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:reisen"],
-    "version": 1,
+    "version": 2,
     "quelle": "IATA / Europäische Kommission (Luftsicherheit)",
     "thema": "Am Flughafen",
     "fragen": [
@@ -17,7 +17,7 @@
         "richtig": 0
       },
       {
-        "frage": "Wie viel darf ein einzelner Behälter mit Flüssigkeit im Handgepäck in der EU in der Regel höchstens fassen?",
+        "frage": "Wie groß darf ein Behälter mit Flüssigkeit im Handgepäck nach der bekannten Standardregel an EU-Flughäfen höchstens sein?",
         "optionen": ["50 Milliliter", "100 Milliliter", "200 Milliliter", "250 Milliliter"],
         "richtig": 1
       },

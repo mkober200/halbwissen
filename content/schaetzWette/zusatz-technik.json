@@ -97,12 +97,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:technik"],
-    "version": 1,
+    "version": 2,
     "quelle": "Luftfahrt-Bundesamt; EU-Durchführungsverordnung 2019/947",
     "frage": "Unter wie vielen Gramm muss eine Drohne in der EU bleiben, damit man ohne Drohnenführerschein fliegen darf?",
     "antwort": 250,
     "einheit": "Gramm",
-    "zusatzfakt": "Registrieren muss man sich trotzdem, sobald die Drohne eine Kamera hat."
+    "zusatzfakt": "Registrieren muss man sich meist trotzdem, sobald die Drohne eine Kamera hat und kein Spielzeug ist."
   },
   {
     "id": "sw-901008",
@@ -487,12 +487,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:technik"],
-    "version": 1,
+    "version": 2,
     "quelle": "GSMA, IMEI Allocation and Approval Process",
     "frage": "Aus wie vielen Ziffern besteht die IMEI, die Seriennummer jedes Handys?",
     "antwort": 15,
     "einheit": "Ziffern",
-    "zusatzfakt": "Man kann sie mit dem Code *#06# anzeigen lassen. Bei Diebstahl lässt sich das Handy damit sperren."
+    "zusatzfakt": "Man kann sie mit dem Code *#06# anzeigen lassen. Bei Diebstahl sollte man sie der Polizei nennen können."
   },
   {
     "id": "sw-919009",

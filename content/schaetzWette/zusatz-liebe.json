@@ -84,11 +84,11 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:liebe"],
-    "version": 1,
+    "version": 2,
     "quelle": "Clark County Clerk, Nevada",
-    "stand": 2023,
-    "frage": "Wie viele Heiratslizenzen stellt das County rund um Las Vegas ungefähr in einem Jahr aus?",
-    "antwort": 80000,
+    "stand": 2025,
+    "frage": "Wie viele Heiratslizenzen stellte das County rund um Las Vegas im Jahr 2025 ungefähr aus?",
+    "antwort": 70600,
     "einheit": "Heiratslizenzen",
     "zusatzfakt": "Damit gilt Las Vegas als eine der Hochzeitshauptstädte der Welt."
   },
@@ -492,12 +492,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:liebe"],
-    "version": 1,
+    "version": 2,
     "quelle": "Aron, A. et al.: The Experimental Generation of Interpersonal Closeness. Personality and Social Psychology Bulletin 23 (1997)",
     "frage": "Wie viele Fragen umfasst der berühmte Fragenkatalog des Psychologen Arthur Aron, mit dem sich zwei Fremde näherkommen sollen?",
     "antwort": 36,
     "einheit": "Fragen",
-    "zusatzfakt": "Die berühmten vier Minuten Blickkontakt am Ende stammen nicht aus Arons Studie, sondern aus einem Essay in der New York Times von 2015."
+    "zusatzfakt": "Die berühmten vier Minuten Blickkontakt gehören nicht zu den 36 Fragen der Studie von 1997. Weltweit bekannt wurde beides 2015 durch einen Essay in der New York Times."
   },
   {
     "id": "sw-920014",
@@ -917,9 +917,9 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:liebe"],
-    "version": 1,
+    "version": 2,
     "quelle": "Bundeszentrum für Ernährung (BZfE), Erdbeeren",
-    "frage": "Wie viele kleine Nüsschen sitzen ungefähr auf einer Erdbeere, der Frucht in Herzform?",
+    "frage": "Wie viele kleine Nüsschen sitzen ungefähr auf einer Erdbeere?",
     "antwort": 200,
     "einheit": "Nüsschen",
     "zusatzfakt": "Die Nüsschen sind die eigentlichen Früchte. Botanisch ist die Erdbeere eine Sammelnussfrucht."

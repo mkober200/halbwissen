@@ -3172,8 +3172,8 @@ Format pro Eintrag:
 ## 2026-12-23 · „Modus wählen“: Karten erst beim echten Tipp, etwas tiefer
 
 - **Betrifft:** Bildschirm „Modus wählen“ (Spiel starten), `ModusKarte`
-- **Entscheidung:** Die Karten (Ein Handy, Lobby erstellen, Lobby beitreten, Vollversion bzw. Eigene Fragen) öffnen erst beim Loslassen und nur, wenn der Finger auf der Karte geblieben ist, wie bei einer Auswahl. Wer über sie wischt, öffnet nichts. Die Karten stehen senkrecht mittig mit etwas mehr Abstand unter dem Banner.
-- **Begründung:** Lars am 23.12.2026: „ändere, dass sich die Modi erst öffnen, wenn man wirklich drauf tippt, nicht wenn man nur zur Seite wischen will. Und verschieb die Buttons etwas nach unten, dass der Modus-wählen-Banner nicht so weit oben ist.“
+- **Entscheidung:** Die Karten (Ein Handy, Lobby erstellen, Lobby beitreten, Vollversion bzw. Eigene Fragen) öffnen erst beim Loslassen und nur, wenn der Finger auf der Karte geblieben ist, wie bei einer Auswahl. Wer über sie wischt, öffnet nichts. Die Karten stehen senkrecht mittig mit etwas mehr Abstand unter dem Banner. Nachtrag: Auch der Titel „Modus wählen“ sitzt tiefer im roten Band (32 pt mehr Luft nach oben, Prop `kopfTiefer` an `Bildschirm`, nur auf diesem Bildschirm).
+- **Begründung:** Lars am 23.12.2026: „ändere, dass sich die Modi erst öffnen, wenn man wirklich drauf tippt, nicht wenn man nur zur Seite wischen will. Und verschieb die Buttons etwas nach unten, dass der Modus-wählen-Banner nicht so weit oben ist.“ Danach: „Das Modus wählen ist mir immer noch etwas zu hoch.“
 
 ## 2026-12-23 · Eigene Rundenzahl: Hinweis, wenn Spiele wegfallen
 

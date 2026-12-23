@@ -847,10 +847,10 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:liebe"],
-    "version": 1,
+    "version": 2,
     "quelle": "Bartels, A. & Zeki, S.: The neural correlates of maternal and romantic love. NeuroImage 21 (2004)",
-    "behauptung": "Bei frisch Verliebten sind Hirnbereiche weniger aktiv, die für kritisches Urteilen über andere zuständig sind.",
-    "dass": "bei frisch Verliebten Hirnbereiche weniger aktiv sind, die für kritisches Urteilen über andere zuständig sind",
+    "behauptung": "Bei heftig Verliebten sind Hirnbereiche weniger aktiv, die für kritisches Urteilen über andere zuständig sind.",
+    "dass": "bei heftig Verliebten Hirnbereiche weniger aktiv sind, die für kritisches Urteilen über andere zuständig sind",
     "wahr": true,
     "erklaerung": "Im Hirnscanner zeigte sich: Beim Anblick des geliebten Menschen fahren Bereiche für kritisches Bewerten herunter. „Liebe macht blind“ hat also einen wahren Kern."
   },
