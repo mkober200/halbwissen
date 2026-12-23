@@ -6,7 +6,14 @@ import { StyleSheet, View } from 'react-native';
 
 import { ZUSATZPAKETE, type Zusatzpaket } from '@/entitlements';
 import { beispielFrage } from '@/entitlements/beispiele';
-import { kaufDienst, nimmProbeKaufZurueck, type KaufErgebnis, useVollversion } from '@/kauf';
+import {
+  kaufDienst,
+  kaufeMitFrist,
+  nimmProbeKaufZurueck,
+  stelleWiederHerMitFrist,
+  type KaufErgebnis,
+  useVollversion,
+} from '@/kauf';
 import { Bildschirm } from '@/ui/Bildschirm';
 import { Karte } from '@/ui/Karte';
 import { Knopf } from '@/ui/Knopf';
@@ -75,7 +82,7 @@ export default function Vollversion() {
   const kaufen = async () => {
     setLaeuft(true);
     setMeldung(null);
-    const ergebnis = await kaufDienst().kaufe();
+    const ergebnis = await kaufeMitFrist(kaufDienst());
     setLaeuft(false);
     if (ergebnis === 'fehler' || ergebnis === 'ausstehend') setMeldung(ergebnis);
   };
@@ -83,7 +90,7 @@ export default function Vollversion() {
   const wiederherstellen = async () => {
     setLaeuft(true);
     setMeldung(null);
-    const hat = await kaufDienst().wiederherstellen();
+    const hat = await stelleWiederHerMitFrist(kaufDienst());
     setLaeuft(false);
     setMeldung(hat === null ? 'fehler' : hat ? 'wiederhergestellt' : 'nichtsGefunden');
   };

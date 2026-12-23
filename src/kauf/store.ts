@@ -23,6 +23,9 @@ function alsKauf(k: StoreKauf): Kauf {
 export function erstelleStoreDienst(): KaufDienst {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const iap = require('expo-iap') as Iap;
+  // In der Testversion für Expo Go ist expo-iap ein leerer Ersatz (metro.config.js). Dann lieber
+  // gleich scheitern: kaufDienst() nimmt dafür den Dienst ohne Store, dessen Kauf „fehler“ meldet.
+  if (typeof iap.initConnection !== 'function') throw new Error('expo-iap fehlt in diesem Bündel.');
   let melde: (hat: boolean) => void = () => undefined;
   let verbindung: Promise<boolean> | null = null;
   let wartend: ((ergebnis: KaufErgebnis) => void) | null = null;

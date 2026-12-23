@@ -1,4 +1,5 @@
 import Constants, { ExecutionEnvironment } from 'expo-constants';
+import * as Updates from 'expo-updates';
 import { Platform } from 'react-native';
 
 import { setzeEinstellung, useEinstellung } from '../einstellungen/store';
@@ -7,13 +8,19 @@ import { erstelleStoreDienst } from './store';
 import type { KaufDienst } from './typen';
 
 export type { KaufDienst, KaufErgebnis } from './typen';
+export { kaufeMitFrist, stelleWiederHerMitFrist } from './sicher';
 
 /**
  * Ohne eigene App gibt es keinen Store: in Expo Go (Testversion per QR-Code) und im Browser.
  * Dort laufen Probe-Kauf und Probe-Werbung (DECISIONS.md „Werbung und Vollversion zum Start“).
+ * Das Bündel der Testversion (EXPO_PUBLIC_EXPO_GO=1) enthält gar keinen Store; es nutzt den
+ * Probe-Kauf auch dann, wenn Expo Go sich nicht als solches meldet. Auf dem Kanal der echten
+ * Store-App („production“) nie, damit dort nichts ohne Bezahlung freigeschaltet wird.
  */
 export const NUR_PROBE =
-  Platform.OS === 'web' || Constants.executionEnvironment === ExecutionEnvironment.StoreClient;
+  Platform.OS === 'web' ||
+  Constants.executionEnvironment === ExecutionEnvironment.StoreClient ||
+  (process.env.EXPO_PUBLIC_EXPO_GO === '1' && Updates.channel !== 'production');
 
 /** Preis, den der Probe-Kauf anzeigt. Im Store legt Lars den echten Preis fest. */
 export const PROBE_PREIS = '4,99 €';
