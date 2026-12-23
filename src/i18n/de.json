@@ -1460,6 +1460,8 @@
     "nochNichtAlle": "geht, sobald alle gezogen haben",
     "schonVeto": "schon ein Veto",
     "bestiehlt": "Du bist Taschendieb bei {{name}}. Spiel ganz normal mit.",
+    "diebPlus": "+{{beute}}",
+    "nichtsZuHolen": "Nichts zu holen!",
     "doppelt": "{{betrag}} (doppelt)",
     "typ": {
       "zeitHalbieren": {

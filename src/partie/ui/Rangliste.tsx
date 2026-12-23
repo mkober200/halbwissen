@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { type LayoutRectangle, StyleSheet, View } from 'react-native';
 
 import type { Spieler, SpielerId } from '@/engine/typen';
 import { ChipAnzeige } from '@/ui/ChipAnzeige';
@@ -31,9 +31,12 @@ export function plaetzeNachChips(
 export function Rangliste({
   eintraege,
   hervorheben,
+  onZeileLayout,
 }: {
   eintraege: readonly RanglistenEintrag[];
   hervorheben?: ReadonlySet<SpielerId>;
+  /** Meldet, wo jede Zeile steht, z. B. für die Taschendieb-Szene im Zwischenstand. */
+  onZeileLayout?: (id: SpielerId, lage: LayoutRectangle) => void;
 }) {
   const { t } = useTranslation();
   // Ab sieben Zeilen stehen Chips und Veränderung nebeneinander, damit die Liste auf den Bildschirm passt.
@@ -47,33 +50,46 @@ export function Rangliste({
       style={[styles.liste, dicht && styles.listeDicht, winzig && styles.listeWinzig]}
       accessibilityRole="list"
     >
-      {eintraege.map((e) => (
-        <SpielerZeile
-          key={e.spieler.id}
-          name={e.spieler.name}
-          avatar={e.spieler.avatar}
-          zusatz={e.zusatz}
-          hervorgehoben={hervorheben?.has(e.spieler.id)}
-          stimmung={stimmungFuer(e.delta)}
-          testID={`rang-${e.spieler.id}`}
-          winzig={winzig}
-          vorne={
-            <Schrift
-              art={sehrEng ? 'textFett' : 'ueberschrift'}
-              style={sehrEng ? styles.platzEng : styles.platz}
-              accessibilityLabel={t('partie.platz', { platz: e.platz })}
-            >
-              {e.platz}.
-            </Schrift>
-          }
-          hinten={
-            <View style={dicht ? styles.chipsDicht : styles.chips}>
-              <ChipAnzeige betrag={e.spieler.chips} />
-              {e.delta !== undefined ? <ChipDelta betrag={e.delta} /> : null}
-            </View>
-          }
-        />
-      ))}
+      {eintraege.map((e) => {
+        const zeile = (
+          <SpielerZeile
+            key={e.spieler.id}
+            name={e.spieler.name}
+            avatar={e.spieler.avatar}
+            zusatz={e.zusatz}
+            hervorgehoben={hervorheben?.has(e.spieler.id)}
+            stimmung={stimmungFuer(e.delta)}
+            testID={`rang-${e.spieler.id}`}
+            winzig={winzig}
+            vorne={
+              <Schrift
+                art={sehrEng ? 'textFett' : 'ueberschrift'}
+                style={sehrEng ? styles.platzEng : styles.platz}
+                accessibilityLabel={t('partie.platz', { platz: e.platz })}
+              >
+                {e.platz}.
+              </Schrift>
+            }
+            hinten={
+              <View style={dicht ? styles.chipsDicht : styles.chips}>
+                <ChipAnzeige betrag={e.spieler.chips} />
+                {e.delta !== undefined ? <ChipDelta betrag={e.delta} /> : null}
+              </View>
+            }
+          />
+        );
+        return onZeileLayout ? (
+          <View
+            key={e.spieler.id}
+            testID={`rang-lage-${e.spieler.id}`}
+            onLayout={(ereignis) => onZeileLayout(e.spieler.id, ereignis.nativeEvent.layout)}
+          >
+            {zeile}
+          </View>
+        ) : (
+          zeile
+        );
+      })}
     </View>
   );
 }

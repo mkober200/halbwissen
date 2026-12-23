@@ -157,6 +157,37 @@ export function taschendiebBeute(
   return { chips, beute };
 }
 
+/** Ein Diebstahl der Runde, wie ihn der Zwischenstand zeigt. */
+export type Diebstahl = { dieb: SpielerId; ziel: SpielerId; beute: number };
+
+/** Die Diebstähle der Runde in der Reihenfolge, in der die Joker eingesetzt wurden. */
+export function diebstaehle(runde: readonly JokerEinsatz[]): Diebstahl[] {
+  return runde
+    .filter((e) => e.typ === 'taschendieb' && e.ziel !== undefined)
+    .map((e) => ({ dieb: e.spieler, ziel: e.ziel!, beute: e.beute ?? 0 }));
+}
+
+/**
+ * Chipstände für die Taschendieb-Szene im Zwischenstand: `chips` sind die Stände nach allen
+ * Diebstählen. Jeder Diebstahl hat zwei Schritte: Erst verliert das Ziel die Beute, dann bekommt
+ * der Dieb sie. Mit `schritte` erledigten Schritten wird der Rest zurückgerechnet; 0 zeigt die
+ * Stände direkt nach dem Spiel.
+ */
+export function chipsWaehrendDiebstahl(
+  chips: Readonly<Record<SpielerId, number>>,
+  liste: readonly Diebstahl[],
+  schritte: number,
+): Record<SpielerId, number> {
+  const ergebnis = { ...chips };
+  liste.forEach((d, i) => {
+    if (schritte < 2 * i + 1 && d.ziel in ergebnis)
+      ergebnis[d.ziel] = (ergebnis[d.ziel] ?? 0) + d.beute;
+    if (schritte < 2 * i + 2 && d.dieb in ergebnis)
+      ergebnis[d.dieb] = (ergebnis[d.dieb] ?? 0) - d.beute;
+  });
+  return ergebnis;
+}
+
 /** Timer eines Spielers mit „Zeit halbieren“: halbe Zeit, auf ganze Sekunden aufgerundet. */
 export function jokerTimer(
   timerMs: number | null,
