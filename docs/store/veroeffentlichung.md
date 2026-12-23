@@ -39,7 +39,10 @@ Siehe DECISIONS „Eigenständige App: Einstellungen für die Stores“.
   Handy eine der gleichzeitigen Verbindungen, auch beim Spiel am einen Handy.
 
 Geprüft mit `npx expo config --type introspect`: Android verlangt nur noch INTERNET, VIBRATE und
-MODIFY_AUDIO_SETTINGS (keine Abfrage beim Nutzer). iOS hat keinen Mikrofon-Text und keinen Hintergrund-Modus mehr.
+MODIFY_AUDIO_SETTINGS (keine Abfrage beim Nutzer). Nachtrag 23.12.2026 (Helfer `pruefer`): `introspect` zeigt nicht,
+was Bibliotheken beim Bauen dazumischen. Dazu kommen ACCESS_NETWORK_STATE und ACCESS_WIFI_STATE (expo-network,
+AdMob), WAKE_LOCK und AD_ID (AdMob) und BILLING (expo-iap), alle ohne Abfrage. ACTIVITY_RECOGNITION (Schrittzähler
+aus expo-sensors, von der App nie genutzt) ist jetzt in `blockedPermissions` gesperrt. iOS hat keinen Mikrofon-Text und keinen Hintergrund-Modus mehr.
 
 Nicht geprüft: Ein echter Build mit EAS Build ist noch nie gelaufen. Dafür braucht es die Entwicklerkonten.
 
@@ -78,7 +81,7 @@ Kennzeichen nach JuSchG anerkannt).
   warum ab 18. Sie nennt die Stufe „Familie“ nicht.
 - **Stufe „Familie“:** seit 22.12.2026 „Leicht“ („Leichtere Fragen für entspannte Runden.“), „für Kinder“ und
   „für Jugendliche“ gestrichen (DECISIONS „Altersstufe „Leicht“ statt „Familie““). Die Store-Fotos
-  `apple-2-einrichten`/`google-2-einrichten` zeigen noch den alten Text und müssen vor dem Hochladen neu entstehen.
+  `apple-2-einrichten`/`google-2-einrichten` sind am 22.12.2026 abends neu entstanden (Leicht, Mittel, Schwer).
 - **Werbung:** Keine Familienrichtlinien, normale Werbung erlaubt. In AdMob die Kategorie
   „Glücksspiel und Wetten“ sperren (Google verbietet Glücksspielwerbung in Apps mit simuliertem Glücksspiel)
   und die höchste Anzeigen-Einstufung bewusst wählen.
