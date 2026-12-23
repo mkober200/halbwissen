@@ -49,9 +49,11 @@ describe('Endstand mit Podium', () => {
         jest.advanceTimersByTime(1000);
       });
     }
-    expect(screen.getByTestId('ehrung-luegenbaron')).toHaveTextContent(/Lügenbaron.*Cem/);
+    expect(screen.getByTestId('ehrung-luegenbaron')).toHaveTextContent(
+      /Cem.*Lügenbaron.*4 Mitspieler/,
+    );
     expect(screen.getByTestId('ehrung-lexikon')).toHaveTextContent(/Ana/);
-    expect(screen.getByTestId('ehrung-pechvogel')).toHaveTextContent(/Fiona.*250 Chips/);
+    expect(screen.getByTestId('ehrung-pechvogel')).toHaveTextContent(/Fiona.*Pechvogel.*250 Chips/);
     expect(screen.queryByTestId('ehrung-zocker')).toBeNull();
     expect(screen.getByTestId('revanche')).toBeOnTheScreen();
     jest.useRealTimers();

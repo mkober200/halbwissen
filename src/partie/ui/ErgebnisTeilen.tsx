@@ -98,7 +98,7 @@ export function ErgebnisTeilen({
           testID="ergebnis-vorschau"
         >
           <ScrollView contentContainerStyle={styles.inhalt}>
-            <View style={[styles.rahmen, { borderColor: farben.linien }]}>
+            <View style={styles.rahmen}>
               <ErgebnisBild
                 ref={bild}
                 plaetze={plaetze}
@@ -135,7 +135,7 @@ export function ErgebnisTeilen({
 
 const styles = StyleSheet.create({
   fenster: { flex: 1 },
-  inhalt: { padding: abstand.m },
-  rahmen: { borderWidth: 1, alignSelf: 'center', width: '100%', maxWidth: 422 },
+  inhalt: { padding: abstand.s },
+  rahmen: { alignSelf: 'center', width: '100%', maxWidth: 360 },
   knoepfe: { gap: abstand.s, paddingHorizontal: abstand.m, paddingTop: abstand.s },
 });

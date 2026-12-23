@@ -1,17 +1,19 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+  withTiming,
+} from 'react-native-reanimated';
 
 import type { Award } from '@/engine/awards';
 import type { Spieler } from '@/engine/typen';
-import { Avatar } from '@/ui/Avatar';
 import { Schrift } from '@/ui/Schrift';
-import { AWARD_SYMBOL, SYMBOL_GEWICHT } from '@/ui/symbole';
-import { useTheme } from '@/ui/theme';
-import { abstand, radius } from '@/ui/tokens';
-import { formatiereZahl } from '@/ui/zahlen';
+import { abstand } from '@/ui/tokens';
 import { useBewegungReduziert } from '@/ui/zugang';
+import { EhrungsKarte } from './EhrungsKarte';
 
 /** Abstand, in dem die Ehrungen nacheinander erscheinen. */
 export const EHRUNG_ABSTAND_MS = 900;
@@ -20,7 +22,8 @@ export const EHRUNG_START_MS = 1000;
 
 /**
  * Ehrungen unter dem Podium (DECISIONS.md „Rollen mit dem Podium, etwa fünf“): Die Rollen
- * erscheinen nacheinander als Karten mit Erklärung. Die Fläche scrollt nicht von selbst, damit
+ * werden nacheinander als Spielkarten mit Erklärung ausgeteilt (DECISIONS.md „Ergebnis-Bild als
+ * Spieltisch, Ehrungen als Spielkarten“). Die Fläche scrollt nicht von selbst, damit
  * Podium und Chip-Regen oben sichtbar bleiben. Mit „Bewegung reduzieren“ stehen alle sofort da.
  */
 export function Ehrungen({
@@ -53,81 +56,74 @@ export function Ehrungen({
           {t('ehrungen.keine')}
         </Schrift>
       ) : null}
-      {awards.slice(0, sichtbar).map((a) => {
-        const s = spieler.find((x) => x.id === a.spieler);
-        return (
+      <View style={styles.karten}>
+        {awards.slice(0, sichtbar).map((a, i) => (
           <AwardKarte
             key={a.typ}
             award={a}
-            name={s?.name ?? '?'}
-            avatar={s?.avatar ?? null}
+            spieler={spieler.find((x) => x.id === a.spieler)}
+            index={i}
+            anzahl={awards.length}
             reduziert={reduziert}
           />
-        );
-      })}
+        ))}
+      </View>
     </View>
   );
 }
 
 function AwardKarte({
   award,
-  name,
-  avatar,
+  spieler,
+  index,
+  anzahl,
   reduziert,
 }: {
   award: Award;
-  name: string;
-  avatar: Spieler['avatar'];
+  spieler: Spieler | undefined;
+  index: number;
+  anzahl: number;
   reduziert: boolean;
 }) {
-  const { t } = useTranslation();
-  const { farben } = useTheme();
   const da = useSharedValue(reduziert ? 1 : 0);
   useEffect(() => {
-    da.set(withTiming(1, { duration: reduziert ? 0 : 400 }));
+    da.set(
+      reduziert
+        ? withTiming(1, { duration: 0 })
+        : withSpring(1, { damping: 13, stiffness: 140, mass: 0.9 }),
+    );
   }, [da, reduziert]);
+  // Wie hingeworfen: jede Karte liegt leicht schräg, abwechselnd nach links und rechts.
+  const neigung = index % 2 === 0 ? -NEIGUNG : NEIGUNG;
   const stil = useAnimatedStyle(() => ({
-    opacity: da.get(),
-    transform: [{ translateY: (1 - da.get()) * 24 }, { scale: 0.92 + 0.08 * da.get() }],
+    opacity: Math.min(1, da.get() * 1.5),
+    transform: [
+      { translateY: (1 - da.get()) * 120 },
+      { rotate: `${neigung + (1 - da.get()) * (index % 2 === 0 ? -25 : 25)}deg` },
+      { scale: 0.7 + 0.3 * da.get() },
+    ],
   }));
-  const Symbol = AWARD_SYMBOL[award.typ];
   return (
     <Animated.View
-      style={[styles.karte, { backgroundColor: farben.flaeche, borderColor: farben.linien }, stil]}
+      style={[styles.platz, anzahl === 1 && styles.platzAllein, stil]}
       testID={`ehrung-${award.typ}`}
-      accessible
-      accessibilityLabel={`${t(`ehrungen.${award.typ}.name`)}: ${name}`}
     >
-      <Symbol size={28} weight={SYMBOL_GEWICHT} color={farben.akzent} />
-      <View style={styles.flex}>
-        <Schrift art="ueberschrift" numberOfLines={1}>
-          {t(`ehrungen.${award.typ}.name`)}
-        </Schrift>
-        <Schrift art="klein" gedaempft>
-          {t('ehrungen.wer', {
-            name,
-            text: t(`ehrungen.${award.typ}.text`, {
-              count: award.wert,
-              anzahl: formatiereZahl(award.wert),
-            }),
-          })}
-        </Schrift>
-      </View>
-      <Avatar wahl={avatar} groesse={40} />
+      <EhrungsKarte award={award} spieler={spieler} />
     </Animated.View>
   );
 }
 
+/** So schräg liegt eine Karte (Grad). */
+const NEIGUNG = 1.5;
+
 const styles = StyleSheet.create({
   block: { gap: abstand.s },
-  flex: { flex: 1 },
-  karte: {
+  karten: {
     flexDirection: 'row',
-    alignItems: 'center',
-    gap: abstand.m,
-    paddingVertical: abstand.s,
-    paddingHorizontal: abstand.m,
-    borderWidth: 1,
-    borderRadius: radius.klein,
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    gap: abstand.s,
   },
+  platz: { width: '48%' },
+  platzAllein: { width: '60%' },
 });
