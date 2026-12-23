@@ -1532,7 +1532,8 @@
     "wirkungPlus": "{{name}} bekommt {{betrag}} Chips dazu.",
     "wirkungMinus": "{{name}} verliert noch einmal {{betrag}} Chips.",
     "nichts": "Diesmal hat sie nichts verändert.",
-    "imKopf": "Chaos"
+    "imKopf": "Chaos",
+    "welche": "Welche Regel gilt diesmal?"
   },
   "ergebnisBild": {
     "knopf": "Ergebnis als Bild teilen",

@@ -5,8 +5,12 @@ import { Text } from 'react-native';
 import { neuePartie, type PartieZustand } from '@/engine/partie';
 import { testInhalte } from '@/engine/simulation';
 import { ok } from '@/engine/testhilfen';
+import { CHAOS_REGELN } from '@/engine/chaos';
 import {
   CHAOS_ABLAUF,
+  CHAOS_WALZE_LAUF,
+  chaosWalze,
+  chaosWalzeKlicks,
   ChaosAnkuendigung,
   ChaosHinweis,
   ChaosVorZwischenstand,
@@ -42,19 +46,39 @@ describe('Chaos-Runde in der Oberfläche (DECISIONS.md „Chaos-Runde“)', () =
   });
   afterEach(() => jest.useRealTimers());
 
-  it('kündigt mit Stempel, Hammer, Chips und Regelkarte an', async () => {
+  it('kündigt mit Stempel, Hammer, Chips und Regel-Walze an', async () => {
     const weiter = jest.fn();
     await render(<ChaosAnkuendigung regel="jackpot" onWeiter={weiter} />);
     expect(screen.getByText('Chaos-Runde!')).toBeOnTheScreen();
-    expect(screen.getByTestId('chaos-regel')).toHaveTextContent(
-      'JackpotWer in dieser Runde am meisten gewinnt, bekommt 200 Chips obendrauf. Bei Gleichstand wird geteilt.',
+    expect(screen.getByTestId('chaos-regel-text')).toHaveTextContent(
+      'Wer in dieser Runde am meisten gewinnt, bekommt 200 Chips obendrauf. Bei Gleichstand wird geteilt.',
     );
     await act(async () => {
-      jest.advanceTimersByTime(CHAOS_ABLAUF.karte + 10);
+      jest.advanceTimersByTime(CHAOS_ABLAUF.text + 10);
     });
-    expect(mockKlang.mock.calls.map((c) => c[0])).toEqual(['hammer3', 'chipsPlus', 'karte']);
+    const klaenge = mockKlang.mock.calls.map((c) => c[0]);
+    expect(klaenge).toEqual([
+      'hammer3',
+      'chipsPlus',
+      ...Array(CHAOS_WALZE_LAUF - 1).fill('tick'),
+      'karte',
+    ]);
     await fireEvent.press(screen.getByTestId('chaos-weiter'));
     expect(weiter).toHaveBeenCalled();
+  });
+
+  it('die Walze endet immer auf der gelosten Regel und läuft durch alle', () => {
+    for (const regel of CHAOS_REGELN) {
+      const walze = chaosWalze(regel);
+      expect(walze).toHaveLength(CHAOS_WALZE_LAUF);
+      expect(walze.at(-1)).toBe(regel);
+      expect(new Set(walze).size).toBe(CHAOS_REGELN.length);
+      for (let i = 1; i < walze.length; i += 1) expect(walze[i]).not.toBe(walze[i - 1]);
+    }
+    const klicks = chaosWalzeKlicks();
+    expect(klicks[0]).toBeGreaterThan(CHAOS_ABLAUF.walze);
+    expect(klicks.at(-1)).toBeLessThan(CHAOS_ABLAUF.walze + CHAOS_ABLAUF.walzeMs);
+    expect(CHAOS_ABLAUF.text).toBeGreaterThanOrEqual(CHAOS_ABLAUF.walze + CHAOS_ABLAUF.walzeMs);
   });
 
   it('nennt die Grenze der Aufholjagd', async () => {

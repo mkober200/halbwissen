@@ -14,7 +14,8 @@ import Animated, {
   type SharedValue,
 } from 'react-native-reanimated';
 
-import type { ChaosRegel, ChaosZustand } from '@/engine/chaos';
+import { CHAOS_REGELN, type ChaosRegel, type ChaosZustand } from '@/engine/chaos';
+import { zeitFuer } from '@/partie/walzeTakt';
 import type { PartieZustand } from '@/engine/partie';
 import { CHAOS } from '@/engine/scoring';
 import { Knopf } from '@/ui/Knopf';
@@ -57,8 +58,40 @@ export const chaosSymbol: Record<ChaosRegel, Icon> = {
   jackpot: CoinsIcon,
 };
 
-/** Zeitplan der Ankündigung in ms (Stempel, Chips, Karte). */
-export const CHAOS_ABLAUF = { stempel: 120, landet: 420, chips: 440, karte: 1250 } as const;
+/**
+ * Zeitplan der Ankündigung in ms: Stempel fällt und landet, Chips fliegen, die Karte mit der
+ * Regel-Walze erscheint, die Walze dreht und steht, dann kommt der Text der Regel.
+ */
+export const CHAOS_ABLAUF = {
+  stempel: 120,
+  landet: 420,
+  chips: 440,
+  karte: 750,
+  walze: 900,
+  walzeMs: 2300,
+  text: 3300,
+} as const;
+
+/** So viele Regeln laufen durch die Walze, die geloste zuletzt (knapp vier Runden durch alle). */
+export const CHAOS_WALZE_LAUF = 15;
+const KACHEL_HOEHE = 76;
+
+/** Die Regeln in der Walze: der Reihe nach, so begonnen, dass die geloste am Ende steht. */
+export function chaosWalze(regel: ChaosRegel): ChaosRegel[] {
+  const n = CHAOS_REGELN.length;
+  const ziel = CHAOS_REGELN.indexOf(regel);
+  const start = (((ziel - (CHAOS_WALZE_LAUF - 1)) % n) + n) % n;
+  return Array.from({ length: CHAOS_WALZE_LAUF }, (_, i) => CHAOS_REGELN[(start + i) % n]!);
+}
+
+/** Ein Klick, wenn eine Regel die Markierung passiert (wie bei der Auslosung). */
+export function chaosWalzeKlicks(): number[] {
+  const schritte = CHAOS_WALZE_LAUF - 1;
+  return Array.from(
+    { length: schritte },
+    (_, i) => CHAOS_ABLAUF.walze + zeitFuer((i + 0.5) / schritte) * CHAOS_ABLAUF.walzeMs,
+  );
+}
 
 /** So viele Chips fliegen auseinander, wenn der Stempel landet. */
 const CHIPS = 10;
@@ -99,6 +132,9 @@ export function ChaosAnkuendigung({
   const stempel = useSharedValue(ruhig ? 1 : 0);
   const karte = useSharedValue(ruhig ? 1 : 0);
   const chips = useSharedValue(0);
+  const walzeY = useSharedValue(ruhig ? 1 : 0);
+  const text = useSharedValue(ruhig ? 1 : 0);
+  const kacheln = chaosWalze(regel);
 
   useEffect(() => {
     const zeiten: ReturnType<typeof setTimeout>[] = [];
@@ -131,12 +167,26 @@ export function ChaosAnkuendigung({
       withTiming(1, { duration: 1100, easing: Easing.out(Easing.quad) }),
     );
     karte.value = withDelay(CHAOS_ABLAUF.karte, withSpring(1, { damping: 16, stiffness: 140 }));
+    // Die Regel-Walze: schnell los, immer langsamer, wie die Auslosung der Spiele.
+    walzeY.value = withDelay(
+      CHAOS_ABLAUF.walze,
+      withTiming(1, { duration: CHAOS_ABLAUF.walzeMs, easing: Easing.out(Easing.quad) }),
+    );
+    text.value = withDelay(CHAOS_ABLAUF.text, withTiming(1, { duration: 300 }));
     spaeter(CHAOS_ABLAUF.landet, () => {
       klang('hammer3');
       haptik('schlag');
     });
     spaeter(CHAOS_ABLAUF.chips + 60, () => klang('chipsPlus'));
-    spaeter(CHAOS_ABLAUF.karte, () => klang('karte'));
+    for (const ms of chaosWalzeKlicks())
+      spaeter(ms, () => {
+        klang('tick');
+        haptik('auswahl');
+      });
+    spaeter(CHAOS_ABLAUF.text, () => {
+      klang('karte');
+      haptik('erfolg');
+    });
     return () => zeiten.forEach(clearTimeout);
     // Nur einmal beim Erscheinen.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -148,15 +198,15 @@ export function ChaosAnkuendigung({
     transform: [{ scale: 3 - 2 * stempel.value }, { rotate: `${-14 + 8 * stempel.value}deg` }],
   }));
   const karteStil = useAnimatedStyle(() => ({
-    opacity: karte.value > 0.02 ? 1 : 0,
-    transform: [
-      { perspective: 900 },
-      { rotateY: `${(1 - karte.value) * 90}deg` },
-      { scale: 0.85 + 0.15 * karte.value },
-    ],
+    opacity: Math.min(1, karte.value * 2),
+    transform: [{ scale: 0.6 + 0.4 * karte.value }],
   }));
+  const walzeStil = useAnimatedStyle(() => ({
+    transform: [{ translateY: -walzeY.value * (CHAOS_WALZE_LAUF - 1) * KACHEL_HOEHE }],
+  }));
+  const textStil = useAnimatedStyle(() => ({ opacity: text.value }));
+  const frageStil = useAnimatedStyle(() => ({ opacity: 1 - text.value }));
 
-  const Symbol = chaosSymbol[regel];
   const werte = chaosWerte();
   return (
     <View style={styles.wurzel} testID={`chaos-ankuendigung-${regel}`}>
@@ -190,15 +240,60 @@ export function ChaosAnkuendigung({
           </Schrift>
         </Animated.View>
         <Animated.View style={[styles.karte, karteStil]} testID="chaos-regel">
-          <View style={styles.symbol}>
-            <Symbol size={40} color={textAufGold} weight="bold" />
+          {/* Fenster der Walze: Die Regeln laufen von unten nach oben durch, die geloste bleibt
+              stehen. Links und rechts zeigen Pfeile auf die Mitte. */}
+          <View style={styles.fensterZeile}>
+            <View style={[styles.pfeil, styles.pfeilLinks]} />
+            <View
+              style={styles.fenster}
+              accessible
+              accessibilityLabel={t(`chaos.regel.${regel}.name`)}
+            >
+              <Animated.View style={walzeStil}>
+                {kacheln.map((r, i) => {
+                  const Symbol = chaosSymbol[r];
+                  return (
+                    <View
+                      key={i}
+                      style={styles.kachel}
+                      importantForAccessibility="no-hide-descendants"
+                    >
+                      <View style={styles.symbol}>
+                        <Symbol size={30} color={textAufGold} weight="bold" />
+                      </View>
+                      <Schrift
+                        art="titel"
+                        farbe={textAufGold}
+                        allowFontScaling={false}
+                        style={styles.kachelText}
+                      >
+                        {t(`chaos.regel.${r}.name`)}
+                      </Schrift>
+                    </View>
+                  );
+                })}
+              </Animated.View>
+            </View>
+            <View style={[styles.pfeil, styles.pfeilRechts]} />
           </View>
-          <Schrift art="titel" mittig farbe={textAufGold}>
-            {t(`chaos.regel.${regel}.name`)}
-          </Schrift>
-          <Schrift mittig farbe={textAufGold} accessibilityLiveRegion="polite">
-            {t(`chaos.regel.${regel}.text`, werte)}
-          </Schrift>
+          <View>
+            {/* Solange die Walze dreht, steht hier die Frage; dann die Regel an ihrer Stelle. */}
+            <Animated.View style={[styles.frage, frageStil]} pointerEvents="none">
+              <Schrift art="textFett" mittig farbe={textAufGold}>
+                {t('chaos.welche')}
+              </Schrift>
+            </Animated.View>
+            <Animated.View style={textStil}>
+              <Schrift
+                mittig
+                farbe={textAufGold}
+                accessibilityLiveRegion="polite"
+                testID="chaos-regel-text"
+              >
+                {t(`chaos.regel.${regel}.text`, werte)}
+              </Schrift>
+            </Animated.View>
+          </View>
         </Animated.View>
       </Animated.View>
       {wartetText ? (
@@ -297,15 +392,53 @@ const styles = StyleSheet.create({
     backgroundColor: goldFlaeche.basis,
     borderBottomColor: goldFlaeche.kante,
   },
+  frage: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  fensterZeile: { flexDirection: 'row', alignItems: 'center', alignSelf: 'stretch' },
+  fenster: {
+    flex: 1,
+    height: KACHEL_HOEHE,
+    overflow: 'hidden',
+    borderRadius: radius.kachel,
+    borderWidth: 3,
+    borderColor: textAufGold,
+  },
+  kachel: {
+    height: KACHEL_HOEHE,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: abstand.s,
+    paddingHorizontal: abstand.s,
+  },
+  kachelText: { fontSize: 28, lineHeight: 34 },
   symbol: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
+    width: 48,
+    height: 48,
+    borderRadius: 24,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 3,
     borderColor: textAufGold,
   },
+  // Zwei kleine Dreiecke wie die Zunge der Auslosung.
+  pfeil: {
+    width: 0,
+    height: 0,
+    borderTopWidth: 10,
+    borderBottomWidth: 10,
+    borderTopColor: 'transparent',
+    borderBottomColor: 'transparent',
+  },
+  pfeilLinks: { borderLeftWidth: 12, borderLeftColor: textAufGold, marginRight: abstand.xs },
+  pfeilRechts: { borderRightWidth: 12, borderRightColor: textAufGold, marginLeft: abstand.xs },
   hinweis: {
     flexDirection: 'row',
     alignItems: 'center',
