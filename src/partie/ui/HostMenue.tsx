@@ -30,11 +30,17 @@ type Props = {
    * im selben Fenster steht; ohne Angabe gibt es den Knopf nicht (Ein Handy).
    */
   meldenKarte?: (zurueck: () => void, schliessen: () => void) => ReactNode;
+  /**
+   * Lobby: „Raum verlassen“ wie bei den Mitspielern; ein anderer Spieler übernimmt die
+   * Spielleitung (SPEC 18.4, DECISIONS.md „Lobby: Host kann den Raum im Menü verlassen“).
+   */
+  onRaumVerlassen?: () => void;
 };
 
 type Rueckfrage =
   | { art: 'beenden' }
   | { art: 'siegerehrung' }
+  | { art: 'raumVerlassen' }
   | { art: 'entfernen'; id: string; name: string }
   | null;
 
@@ -44,6 +50,11 @@ const FRAGE = {
     titel: 'partie.siegerehrungFrage',
     text: 'partie.siegerehrungText',
     ja: 'partie.siegerehrung',
+  },
+  raumVerlassen: {
+    titel: 'lobby.verlassenFrage',
+    text: 'lobby.verlassenHostText',
+    ja: 'lobby.verlassen',
   },
 } as const;
 
@@ -56,6 +67,7 @@ export function HostMenue({
   onSchliessen,
   onVerlassen,
   meldenKarte,
+  onRaumVerlassen,
 }: Props) {
   const { t } = useTranslation();
   const { modus } = useTheme();
@@ -110,6 +122,7 @@ export function HostMenue({
                 setRueckfrage(null);
                 schliessen();
                 if (rueckfrage.art === 'beenden') onVerlassen?.();
+                if (rueckfrage.art === 'raumVerlassen') onRaumVerlassen?.();
               },
             }}
             zweit={{ titel: t('partie.abbrechen'), onPress: () => setRueckfrage(null) }}
@@ -209,6 +222,15 @@ export function HostMenue({
                         titel={t('partie.beenden')}
                         onPress={() => setRueckfrage({ art: 'beenden' })}
                         testID="menue-beenden"
+                      />
+                    ) : null}
+                    {onRaumVerlassen ? (
+                      <Knopf
+                        art="zweit"
+                        symbol={symbol.verlassen}
+                        titel={t('lobby.verlassen')}
+                        onPress={() => setRueckfrage({ art: 'raumVerlassen' })}
+                        testID="menue-raum-verlassen"
                       />
                     ) : null}
                     <Knopf

@@ -16,10 +16,9 @@ import { HostSitzung } from '../net/HostSitzung';
 import { LobbyVerbindung } from '../net/LobbyVerbindung';
 import type { LobbySicht, PartieAnleger, SitzungsEnde } from '../net/sitzung';
 import { echteUhr } from '../net/uhr';
-import { aktiveSpiele, eigeneRunden, mitFinale } from '../partie/hausregeln';
 import { holeDienste, usePartieStore } from '../partie/store';
 import type { Profil, RaumEinstellungen } from './raum';
-import { LOBBY_SPIELE } from './spiele';
+import { gleicheRegeln, type LobbyRegeln, regelnAus, spieleNach } from './regeln';
 
 type LobbyStore = {
   /** Null, solange dieses Handy in keinem Raum ist. */
@@ -57,6 +56,12 @@ let abmelden: (() => void) | null = null;
 let gesehenBis = -1;
 /** IDs, die der Host in dieser Runde schon gemerkt hat. */
 let gemerkt = new Set<string>();
+let regelnAbmelden: (() => void) | null = null;
+
+/** Die Hausregeln dieses Handys, wie sie in der Lobby gelten. */
+function eigeneRegeln(): LobbyRegeln {
+  return regelnAus(useEinstellungsStore.getState().werte);
+}
 
 /** Legt fest, worüber die Lobby läuft; null schaltet sie ab („Bald“). */
 export function setzeLobbyDienst(neu: LobbyDienst | null, probe = false): void {
@@ -72,9 +77,11 @@ export const legePartieAn: PartieAnleger = async ({
   spieler,
   einstellungen,
   vollversionImRaum,
+  regeln,
 }) => {
   const d = holeDienste();
-  const hausregeln = useEinstellungsStore.getState().werte;
+  // Die Hausregeln des Raums: vom Handy des Hosts oder, nach einem Host-Wechsel, vom alten Host.
+  const hausregeln = regeln ?? eigeneRegeln();
   let gesehen = {};
   try {
     gesehen = await (await d.gesehen()).lade();
@@ -84,9 +91,9 @@ export const legePartieAn: PartieAnleger = async ({
   return neuePartie({
     modus: 'lobby',
     laenge: einstellungen.laenge,
-    // Eigene Rundenzahl vom Handy des Hosts (Hausregel der Vollversion).
-    runden: eigeneRunden(hausregeln) ?? undefined,
-    finale: mitFinale(hausregeln),
+    // Eigene Rundenzahl (Hausregel der Vollversion).
+    runden: hausregeln.runden ?? undefined,
+    finale: hausregeln.finale,
     spieler,
     seed: d.seed(),
     verlauf: usePartieStore.getState().verlauf,
@@ -96,10 +103,9 @@ export const legePartieAn: PartieAnleger = async ({
       ab18: einstellungen.ab18,
     }),
     schwierigkeit: einstellungen.schwierigkeit,
-    // Hausregeln vom Handy des Hosts (SPEC 15.2): nur Spiele, die es in der Lobby gibt und die
-    // nicht abgewählt sind.
+    // Hausregeln (SPEC 15.2): nur Spiele, die es in der Lobby gibt und die nicht abgewählt sind.
     joker: hausregeln.joker,
-    nurSpiele: aktiveSpiele(LOBBY_SPIELE, hausregeln.abgewaehlteSpiele, hausregeln.vollversion),
+    nurSpiele: spieleNach(hausregeln),
     tempo: TEMPI[hausregeln.tempo],
     startchips: hausregeln.startchips,
     wortfilter: hausregeln.wortfilter,
@@ -137,6 +143,8 @@ function vergissRaum(): void {
 function trenne(): void {
   abmelden?.();
   abmelden = null;
+  regelnAbmelden?.();
+  regelnAbmelden = null;
   verbindung?.schliesse();
   verbindung = null;
   gesehenBis = -1;
@@ -144,7 +152,13 @@ function trenne(): void {
 
 function verbinde(d: LobbyDienst, zugang: RaumZugang): void {
   trenne();
-  const neu = new LobbyVerbindung({ dienst: d, zugang, uhr: echteUhr, anlegen: legePartieAn });
+  const neu = new LobbyVerbindung({
+    dienst: d,
+    zugang,
+    uhr: echteUhr,
+    anlegen: legePartieAn,
+    eigeneRegeln,
+  });
   verbindung = neu;
   const uebernimm = () => {
     if (verbindung !== neu) return;
@@ -162,6 +176,12 @@ function verbinde(d: LobbyDienst, zugang: RaumZugang): void {
     useLobbyStore.setState({ sicht, zuschauer: rolle === 'zuschauer' });
   };
   abmelden = neu.abonnieren(uebernimm);
+  // Ändert der Host seine Hausregeln, gelten ab jetzt seine eigenen, und alle sehen sie.
+  regelnAbmelden = useEinstellungsStore.subscribe((jetzt, vorher) => {
+    if (verbindung !== neu) return;
+    if (gleicheRegeln(regelnAus(jetzt.werte), regelnAus(vorher.werte))) return;
+    neu.regelnGeaendert();
+  });
   useLobbyStore.setState({ ende: null });
   // Nach einem Neustart der App geht es mit diesem Code zurück auf den eigenen Platz.
   if (useEinstellungsStore.getState().werte.letzterRaum !== zugang.raum.code)

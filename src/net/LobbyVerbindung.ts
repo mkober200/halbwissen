@@ -6,6 +6,7 @@
 import type { PartieAktion } from '../engine/partie';
 import { type Ergebnis, fehler } from '../engine/typen';
 import type { Raum, RaumEinstellungen } from '../lobby/raum';
+import type { LobbyRegeln } from '../lobby/regeln';
 import type { LobbyDienst, RaumZugang } from './dienst';
 import { GastSitzung } from './GastSitzung';
 import { HostSitzung } from './HostSitzung';
@@ -21,6 +22,8 @@ export type VerbindungsOptionen = {
   zugang: RaumZugang;
   uhr: Uhr;
   anlegen: PartieAnleger;
+  /** Die Hausregeln dieses Handys (DECISIONS.md „Lobby: Hausregeln gelten für den ganzen Raum“). */
+  eigeneRegeln?: () => LobbyRegeln;
 };
 
 export class LobbyVerbindung implements Sitzung {
@@ -29,6 +32,11 @@ export class LobbyVerbindung implements Sitzung {
   private sitzung: HostSitzung | GastSitzung;
   private abo: () => void = () => {};
   private geschlossen = false;
+  /**
+   * Die Hausregeln des letzten Hosts, solange dieses Handy Mitspieler war. Wird es Host, spielt
+   * der Raum damit weiter, bis hier jemand die eigenen Hausregeln ändert.
+   */
+  private geerbt: LobbyRegeln | null = null;
 
   constructor(o: VerbindungsOptionen) {
     this.o = o;
@@ -60,6 +68,7 @@ export class LobbyVerbindung implements Sitzung {
       anlegen: this.o.anlegen,
       snapshot,
       beiAbgeloest: () => this.werdeGast(),
+      regeln: () => this.regeln(),
     });
   }
 
@@ -78,7 +87,16 @@ export class LobbyVerbindung implements Sitzung {
     this.abo = this.sitzung.abonnieren(() => this.melde());
   }
 
+  /** Die Hausregeln, mit denen dieses Handy als Host den Raum führt. */
+  private regeln(): LobbyRegeln | null {
+    return this.geerbt ?? this.o.eigeneRegeln?.() ?? null;
+  }
+
   private melde(): void {
+    if (this.sitzung instanceof GastSitzung) {
+      const { regeln } = this.sitzung.sicht();
+      if (regeln) this.geerbt = regeln;
+    }
     for (const zuhoerer of [...this.zuhoerer]) zuhoerer();
   }
 
@@ -135,6 +153,16 @@ export class LobbyVerbindung implements Sitzung {
     return this.sitzung instanceof HostSitzung
       ? this.sitzung.starte()
       : Promise.resolve(fehler('nur-host'));
+  }
+
+  /**
+   * Die Hausregeln dieses Handys haben sich geändert. Ist es Host, gelten ab jetzt seine eigenen
+   * statt der geerbten, und alle sehen sie.
+   */
+  regelnGeaendert(): void {
+    if (!(this.sitzung instanceof HostSitzung)) return;
+    this.geerbt = null;
+    this.sitzung.regelnGeaendert();
   }
 
   entferne(id: string): Promise<Ergebnis<null>> {

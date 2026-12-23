@@ -61,6 +61,13 @@ function bester(
   return k ? { typ, spieler: k.spieler, wert: k.wert } : null;
 }
 
+/**
+ * Rekord-Rollen gehen immer an den, der den Rekord hält, und zählen bei der Verteilung nicht mit:
+ * Sonst bekäme sie wegen der Verteilung jemand mit viel weniger, und der Satz unter der Rolle
+ * („100 Chips in einer Runde gewonnen“) stimmte nicht (Android-Test und Lobby-Test 23.12.).
+ */
+const IMMER_DER_BESTE: ReadonlySet<AwardTyp> = new Set(['zocker', 'abraeumer']);
+
 export function vergebeAwards(
   statistik: Record<SpielerId, Record<string, number>>,
   endstand: readonly Platz[],
@@ -78,9 +85,12 @@ export function vergebeAwards(
       if (awards.size >= AWARD_ZIEL) break;
       if (awards.has(typ)) continue;
       const voll = new Set([...anzahl].filter(([, n]) => n >= erlaubt).map(([id]) => id));
-      const award = bester(typ, statistik, endstand, voll);
-      if (!award) continue;
-      anzahl.set(award.spieler, (anzahl.get(award.spieler) ?? 0) + 1);
+      // Wann eine Rolle drankommt, bleibt gleich; nur eine Rekord-Rolle geht an den Rekordhalter.
+      const frei = bester(typ, statistik, endstand, voll);
+      if (!frei) continue;
+      const rekord = IMMER_DER_BESTE.has(typ);
+      const award = rekord ? (bester(typ, statistik, endstand, new Set()) ?? frei) : frei;
+      if (!rekord) anzahl.set(award.spieler, (anzahl.get(award.spieler) ?? 0) + 1);
       awards.set(typ, award);
     }
   }

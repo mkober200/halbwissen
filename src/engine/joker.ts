@@ -171,6 +171,18 @@ export function diebstaehle(runde: readonly JokerEinsatz[]): Diebstahl[] {
 }
 
 /**
+ * Die Diebstähle, die der Zwischenstand als Szene zeigt: nur unter Spielern, die noch mitspielen.
+ * Der Host der Lobby wartet so lange, bevor der Zwischenstand weitergeht.
+ */
+export function diebeImZwischenstand(z: {
+  spieler: readonly { id: SpielerId }[];
+  joker: { runde: readonly JokerEinsatz[] };
+}): Diebstahl[] {
+  const anwesend = new Set(z.spieler.map((s) => s.id));
+  return diebstaehle(z.joker.runde).filter((d) => anwesend.has(d.dieb) && anwesend.has(d.ziel));
+}
+
+/**
  * Chipstände für die Taschendieb-Szene im Zwischenstand: `chips` sind die Stände nach allen
  * Diebstählen. Jeder Diebstahl hat zwei Schritte: Erst verliert das Ziel die Beute, dann bekommt
  * der Dieb sie. Mit `schritte` erledigten Schritten wird der Rest zurückgerechnet; 0 zeigt die

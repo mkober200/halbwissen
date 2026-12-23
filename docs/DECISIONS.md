@@ -3597,3 +3597,23 @@ Format pro Eintrag:
     - 1. Setze Chips auf den, der am Ende die meisten Ereignisse richtig gelegt hat. 2. Du bekommst ein Ereignis ohne Jahr und tippst die Lücke an, in die es gehört. 3. Richtig bleibt liegen, falsch fliegt raus. Jeder macht seine 6 Züge am Stück (ab 7 Spielern 5), dann ist der Nächste dran.
     - Chips: Platz 1 +300, dahinter je nach Spielerzahl weitere Plätze. Es zählen nur richtig gelegte Ereignisse. Wetten: richtig doppelt, falsch weg.
 - **Begründung:** Lars am 23.12.2026: „wieso legt man ab bestimmter zahl nur 3 ereignisse bei zeitstrahl dann liegen doch viel zu wenig“, zuerst „ne immer mindestens 5“, dann „ne bis 6 sind es 6 dann bis 12 5“. Mit mehr Zügen gibt es außerdem seltener Gleichstand an der Spitze (Modell zu acht: 53 % statt 69 %).
+
+## 2026-12-24 · Lobby: Hausregeln gelten für den ganzen Raum
+
+- **Betrifft:** „Hausregeln: Joker an/aus und Spiele abwählen“ (Lobby: vom Host-Handy), „Hausregeln: Tempo, Startchips und Wortfilter“, „Eigene Rundenzahl: Finale an oder aus“, SPEC 18.4 (Host-Wechsel)
+- **Entscheidung:**
+  - Der Host schickt seine Hausregeln (eigene Rundenzahl, Finale, Joker, abgewählte Spiele, Tempo, Startchips, Wortfilter, Chaos-Runden) mit jedem Stand an alle Handys, auch im Warteraum. Ändert er sie, sehen alle sofort die neuen. In Firebase ändert sich nichts: Die Regeln stehen im Stand, der schon heute an alle geht; keine neue Sicherheitsregel.
+  - **Warteraum:** Mitspieler sehen bei eigener Rundenzahl „4 Runden mit Finale, eigene Rundenzahl aus den Hausregeln (ca. … Min.)“ statt „Normal (8 Runden)“, darunter die Zeile „Hausregeln“ wie beim Host, ohne den Knopf zum Ändern.
+  - **Host-Wechsel:** Übernimmt ein anderer die Spielleitung, spielt der Raum mit den Hausregeln des alten Hosts weiter, auch in der Revanche. Die Hausregeln auf dem Handy des neuen Hosts zählen erst, sobald er dort etwas ändert; dann gelten alle seine eigenen.
+  - Hosts mit einer älteren App schicken keine Regeln: Dann sehen die Mitspieler wie bisher nur die Länge.
+- **Begründung:** Lobby-Test mit Testversion 9r am 23.12.2026: Mitspieler sahen „Normal (8 Runden)“, obwohl der Host 4 Runden eingestellt hatte, und nach einem Wechsel der Spielleitung startete die Revanche mit 8 statt 4 Runden. Die übrigen Hausregeln gingen beim Wechsel genauso verloren.
+
+## 2026-12-24 · Weitere Funde aus dem Lobby-Test (9r)
+
+- **Betrifft:** „Rollen mit dem Podium, etwa fünf“, „Nachbesserungen aus dem Android-Test (Punkte 6, 8, …)“ (Zocker steht vorab fest), „Partie beenden führt zum Start“, „Taschendieb: Szene im Zwischenstand“, „Der Topf in der Lobby“
+- **Entscheidung:**
+  - **Abräumer:** Geht wie der Zocker immer an den, der in einer Runde am meisten gewonnen hat, auch wenn er schon eine Rolle hat, und zählt bei der Verteilung nicht mit. Wann die Rolle drankommt (höchstens fünf Rollen), bleibt wie bisher. Vorher bekam sie wegen der Verteilung jemand mit viel weniger („Cleo, 100 Chips“, obwohl Anna 600 in einer Runde gewonnen hatte).
+  - **Host-Menü in der Lobby:** hat jetzt „Raum verlassen“ mit der Rückfrage „Du leitest das Spiel. Wenn du gehst, übernimmt ein anderer Spieler.“ Vorher konnte der Host den Raum während der Partie nur durch Schließen der App verlassen, obwohl „jeder kann die Lobby selbst verlassen“ galt.
+  - **Zwischenstand in der Lobby:** Der Host wartet die Szene des Taschendiebs ab (2,9 Sekunden je Diebstahl), bevor die 5 Sekunden laufen. Vorher ging es mitten in der Szene weiter.
+  - **Der Topf in der Lobby:** Beim Einzahlen steht wie in den anderen Spielen „Du bist dran“ mit der Uhr des Hosts. Wer schon eingezahlt hat, sieht die Uhr des Hosts bei „noch dran“; die zweite, eigene Uhr dort (immer 30 Sekunden, ohne Tempo) ist weg.
+- **Begründung:** Lobby-Test mit Testversion 9r am 23.12.2026.

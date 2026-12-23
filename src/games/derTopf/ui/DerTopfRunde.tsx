@@ -41,8 +41,20 @@ export function DerTopfRunde(props: Props) {
   const schritt = derTopf.schritt(z);
   if (z.schritt === 'einzahlen') {
     if (lobby) {
-      return lobby.ich && schritt.offen.includes(lobby.ich) ? (
-        <Einzahlen key={schritt.name} {...props} wer={lobby.ich} />
+      const ich = lobby.ich;
+      // Wie in den anderen Spielen „Du bist dran“ mit der Uhr des Hosts (Lobby-Test 23.12.:
+      // vorher lief die Zeit ab, ohne dass eine Uhr zu sehen war).
+      return ich && schritt.offen.includes(ich) ? (
+        <Reihum
+          key={schritt.name}
+          spieler={spielerMitId(spieler, ich)}
+          geheim
+          timerMs={schritt.timerMs}
+          pausiert={pausiert}
+          onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: ich })}
+        >
+          <Einzahlen {...props} wer={ich} />
+        </Reihum>
       ) : (
         <Warten {...props} />
       );

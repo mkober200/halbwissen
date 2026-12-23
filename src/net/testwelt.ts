@@ -7,6 +7,7 @@ import { testInhalte } from '../engine/simulation';
 import type { SpielId } from '../engine/typen';
 import { Zufall } from '../engine/zufall';
 import type { RaumEinstellungen } from '../lobby/raum';
+import type { LobbyRegeln } from '../lobby/regeln';
 import { type SpeicherDienst, SpeicherServer } from './dienst';
 import type { HostSitzung } from './HostSitzung';
 import { LobbyVerbindung } from './LobbyVerbindung';
@@ -57,6 +58,8 @@ export type WeltOptionen = {
   amStueck?: number;
   /** Sieht, womit der Host die Partie anlegt (z. B. ob jemand die Vollversion hat). */
   beimAnlegen?: (einrichtung: Parameters<PartieAnleger>[0]) => void;
+  /** Die Hausregeln auf dem Handy mit diesem Namen (`VerbindungsOptionen.eigeneRegeln`). */
+  eigeneRegeln?: (name: string) => LobbyRegeln;
 };
 
 /** Legt Partien mit Testinhalten an, wie es in der App das Host-Handy tut. */
@@ -92,6 +95,10 @@ export function testwelt(seed = 1, optionen: WeltOptionen = {}) {
     () => zufall.zahl(),
   );
   const anlegen = testAnleger(zufall, optionen);
+  const regelnFuer = (name: string) => {
+    const regeln = optionen.eigeneRegeln;
+    return regeln ? { eigeneRegeln: () => regeln(name) } : {};
+  };
 
   /** Stellt alle Nachrichten zu und wartet, bis alle Aufrufe an den Server durch sind. */
   const setze = async () => {
@@ -123,7 +130,13 @@ export function testwelt(seed = 1, optionen: WeltOptionen = {}) {
     const dienst = server.handy();
     const zugang = await dienst.erstelleRaum({ name, avatar: null }, TEST_EINSTELLUNGEN);
     if (!zugang.ok) throw new Error(`Raum nicht erstellt: ${zugang.grund}`);
-    const verbindung = new LobbyVerbindung({ dienst, zugang: zugang.wert, uhr, anlegen });
+    const verbindung = new LobbyVerbindung({
+      dienst,
+      zugang: zugang.wert,
+      uhr,
+      anlegen,
+      ...regelnFuer(name),
+    });
     await setze();
     return { dienst, verbindung, ich: zugang.wert.ich };
   };
@@ -137,7 +150,13 @@ export function testwelt(seed = 1, optionen: WeltOptionen = {}) {
     const dienst = server.handy();
     const zugang = await dienst.tritBei(code, { name, avatar: null, vollversion }, zuschauen);
     if (!zugang.ok) throw new Error(`Beitritt abgelehnt: ${zugang.grund}`);
-    const verbindung = new LobbyVerbindung({ dienst, zugang: zugang.wert, uhr, anlegen });
+    const verbindung = new LobbyVerbindung({
+      dienst,
+      zugang: zugang.wert,
+      uhr,
+      anlegen,
+      ...regelnFuer(name),
+    });
     await setze();
     return { dienst, verbindung, ich: zugang.wert.ich };
   };

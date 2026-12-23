@@ -6,6 +6,7 @@ import type { PartieAktion, PartieZustand } from '../engine/partie';
 import type { OeffentlichePartie, PrivateSicht } from '../engine/sicht';
 import type { Ergebnis, NeuerSpieler } from '../engine/typen';
 import type { Raum, RaumEinstellungen } from '../lobby/raum';
+import type { LobbyRegeln } from '../lobby/regeln';
 
 /** Die eigene Frist, mit der Uhr dieses Handys gerechnet. */
 export type Frist = {
@@ -34,6 +35,11 @@ export type LobbySicht = {
    * anderen noch, die längste laufende Frist (DECISIONS.md „Timer: genug Zeit und Eingetipptes zählt“).
    */
   uhr: Frist | null;
+  /**
+   * Die Hausregeln, mit denen der Raum spielt; null, solange der Host keine geschickt hat (ältere
+   * App). DECISIONS.md „Lobby: Hausregeln gelten für den ganzen Raum“.
+   */
+  regeln: LobbyRegeln | null;
   /** Ob dieses Handy gerade verbunden ist (SPEC 18.8: Banner bei Verbindungsverlust). */
   verbunden: boolean;
   /** Der Host ist gerade nicht erreichbar; nach 15 Sekunden übernimmt ein anderer (SPEC 18.4). */
@@ -61,6 +67,8 @@ export type PartieAnleger = (einrichtung: {
   einstellungen: RaumEinstellungen;
   /** Ein Spieler im Raum hat die Vollversion (DECISIONS „Lobby: Eine Vollversion im Raum reicht“). */
   vollversionImRaum?: boolean;
+  /** Die Hausregeln des Raums; ohne sie die des eigenen Handys. */
+  regeln?: LobbyRegeln | null;
 }) => Promise<Ergebnis<PartieZustand>>;
 
 /** So viel länger wartet der Host nach Ablauf einer Frist, damit knappe Eingaben noch zählen. */

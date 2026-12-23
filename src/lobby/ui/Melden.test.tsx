@@ -77,3 +77,19 @@ describe('Melden in der Lobby', () => {
     expect(screen.getByTestId('melden-senden')).toBeOnTheScreen();
   });
 });
+
+describe('Host-Menü in der Lobby: Raum verlassen (DECISIONS)', () => {
+  it('der Host kann den Raum nach einer Rückfrage verlassen', async () => {
+    const sicht = (await sammleSichten('host', 3)).find((s) => s.partie?.phase === 'spiel')!;
+    const verlassen = jest.fn();
+    await render(<LobbyPartie sicht={sicht} onVerlassen={verlassen} />);
+    await fireEvent.press(screen.getByTestId('partie-menue'));
+    await fireEvent.press(screen.getByTestId('menue-raum-verlassen'));
+    expect(
+      screen.getByText('Du leitest das Spiel. Wenn du gehst, übernimmt ein anderer Spieler.'),
+    ).toBeOnTheScreen();
+    expect(verlassen).not.toHaveBeenCalled();
+    await fireEvent.press(screen.getByText('Raum verlassen'));
+    expect(verlassen).toHaveBeenCalledTimes(1);
+  });
+});

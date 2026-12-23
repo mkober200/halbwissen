@@ -42,6 +42,7 @@ import {
 
 import { einladungsLink } from '../code';
 import { type Mitglied, spielerIm, zuschauerIm } from '../raum';
+import { spieleNach } from '../regeln';
 import { LOBBY_SPIELE } from '../spiele';
 import { entferneAusLobby, starteLobbyPartie, stelleLobbyEin } from '../store';
 import { lobbyFehler } from './gemeinsam';
@@ -79,14 +80,24 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
   const host = raum.mitglieder.find((m) => m.id === raum.hostId);
   const { laenge, schwierigkeit, ab18 } = raum.einstellungen;
   const stufenName = t(`alter.${STUFEN_NAMEN[schwierigkeit]}.titel`);
-  // Hausregeln vom Handy des Hosts (SPEC 15.2); die anderen sehen sie nicht.
+  // Hausregeln des Raums (SPEC 15.2): vom Host, mit dem Stand an alle (DECISIONS.md „Lobby:
+  // Hausregeln gelten für den ganzen Raum“). Ohne sie (Host mit älterer App) die eigenen des Hosts.
+  const { regeln } = sicht;
   const abgewaehlt = useEinstellung('abgewaehlteSpiele');
   const vollversion = useEinstellung('vollversion');
   const rundenzahl = useEinstellung('rundenzahl');
   const finaleAn = useEinstellung('finale');
-  const runden = istHost ? eigeneRunden({ vollversion, rundenzahl }) : null;
-  const finale = mitFinale({ vollversion, rundenzahl, finale: finaleAn });
-  const aktiv = istHost ? aktiveSpiele(LOBBY_SPIELE, abgewaehlt, vollversion) : LOBBY_SPIELE;
+  const runden = regeln
+    ? regeln.runden
+    : istHost
+      ? eigeneRunden({ vollversion, rundenzahl })
+      : null;
+  const finale = regeln ? regeln.finale : mitFinale({ vollversion, rundenzahl, finale: finaleAn });
+  const aktiv = regeln
+    ? spieleNach(regeln)
+    : istHost
+      ? aktiveSpiele(LOBBY_SPIELE, abgewaehlt, vollversion)
+      : LOBBY_SPIELE;
   const spielerzahl = Math.max(SPIELER_MIN, spieler.length);
   const moeglich = moeglicheSpiele(aktiv, spielerzahl);
   const alleAn = aktiv.length === LOBBY_SPIELE.length;
@@ -281,20 +292,37 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
                 testID="lobby-kuerzer"
               />
             </View>
-            <HausregelnZeile alle={LOBBY_SPIELE} lobby testID="lobby-hausregeln" />
+            <HausregelnZeile alle={LOBBY_SPIELE} lobby regeln={regeln} testID="lobby-hausregeln" />
           </>
         ) : (
-          <View style={styles.abschnitt}>
-            <Schrift art="ueberschrift" accessibilityRole="header">
-              {t('lobby.einstellungen')}
-            </Schrift>
-            <Schrift testID="lobby-einstellungen">
-              {t('lobby.einstellungenText', {
-                stufe: ab18 ? `${stufenName} · ${t('alter.ab18.titel')}` : stufenName,
-                laenge: `${t(`einHandy.${laenge}`)} (${mitRunden(laenge)})`,
-              })}
-            </Schrift>
-          </View>
+          <>
+            <View style={styles.abschnitt}>
+              <Schrift art="ueberschrift" accessibilityRole="header">
+                {t('lobby.einstellungen')}
+              </Schrift>
+              <Schrift testID="lobby-einstellungen">
+                {t('lobby.einstellungenText', {
+                  stufe: ab18 ? `${stufenName} · ${t('alter.ab18.titel')}` : stufenName,
+                  // Mit eigener Rundenzahl des Hosts zählt die, nicht Kurz/Normal/Lang.
+                  laenge:
+                    runden === null
+                      ? `${t(`einHandy.${laenge}`)} (${mitRunden(laenge)})`
+                      : t(finale ? 'einHandy.eigeneRunden' : 'einHandy.eigeneRundenOhneFinale', {
+                          anzahl: runden,
+                          dauer: dauer(runden),
+                        }),
+                })}
+              </Schrift>
+            </View>
+            {regeln ? (
+              <HausregelnZeile
+                alle={LOBBY_SPIELE}
+                regeln={regeln}
+                nurAnzeigen
+                testID="lobby-hausregeln"
+              />
+            ) : null}
+          </>
         )}
 
         {binZuschauer ? (

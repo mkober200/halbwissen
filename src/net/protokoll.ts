@@ -8,6 +8,7 @@ import { z } from 'zod';
 import type { PartieAktion } from '../engine/partie';
 import type { OeffentlichePartie, PrivateSicht } from '../engine/sicht';
 import type { Raum } from '../lobby/raum';
+import { type LobbyRegeln, lobbyRegelnSchema } from '../lobby/regeln';
 
 /**
  * Wie lange ein Spieler für seinen Zug noch hat. Jedes Handy rechnet ab dem Empfang mit der
@@ -42,6 +43,8 @@ export type AnAlle =
       partie: OeffentlichePartie | null;
       /** Die Uhr für alle, die gerade warten: die längste laufende Frist (DECISIONS.md „Timer“). */
       uhr?: FristNachricht | null;
+      /** Die Hausregeln des Raums (DECISIONS.md „Lobby: Hausregeln gelten für den ganzen Raum“). */
+      regeln?: LobbyRegeln | null;
     }
   /** Der Host verlässt den Raum: Ein anderer Spieler übernimmt sofort (SPEC 18.4). */
   | { t: 'hostGeht' };
@@ -102,6 +105,8 @@ const vomHostSchema = z.discriminatedUnion('t', [
     version: z.number().int(),
     partie: z.looseObject({}).nullable(),
     uhr: fristSchema.nullable().optional(),
+    // Fehlt bei älteren Apps; Kaputtes kostet nur die Regeln, nicht den ganzen Stand.
+    regeln: lobbyRegelnSchema.nullable().optional().catch(undefined),
   }),
   z.object({ t: z.literal('hostGeht') }),
   z.object({

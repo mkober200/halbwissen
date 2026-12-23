@@ -31,6 +31,21 @@ export const TIMER_MS = {
 /** Der Zwischenstand geht nach so vielen Millisekunden von selbst weiter (SPEC 4.4). */
 export const ZWISCHENSTAND_MS = 5_000;
 
+/**
+ * Ablauf eines Diebstahls im Zwischenstand (DECISIONS.md „Taschendieb: Szene im Zwischenstand“):
+ * Die Figur des Diebs schleicht zur Zeile des Ziels, die Chips fliegen von dort zu ihr, sie geht
+ * mit der Beute zurück, kurze Pause. Gibt es nichts zu holen, schüttelt sie den Kopf.
+ */
+export const DIEB_PHASEN_MS = { hin: 900, nehmen: 800, zurueck: 800, pause: 400 } as const;
+
+const PHASE_SUMME =
+  DIEB_PHASEN_MS.hin + DIEB_PHASEN_MS.nehmen + DIEB_PHASEN_MS.zurueck + DIEB_PHASEN_MS.pause;
+
+/** So lange dauert die ganze Szene; danach läuft die Uhr des Zwischenstands. */
+export function diebSzeneMs(anzahl: number): number {
+  return anzahl * PHASE_SUMME;
+}
+
 /** Hausregel „Tempo“ (SPEC 4.8, 15.2): schnell, normal, gemütlich. */
 export const TEMPI = { schnell: 0.75, normal: 1, gemuetlich: 1.5 } as const;
 export type TempoName = keyof typeof TEMPI;

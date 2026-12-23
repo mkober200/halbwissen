@@ -11,7 +11,8 @@ import {
   reducePartie,
 } from '../engine/partie';
 import { ablaufVon, darfSenden, oeffentlicheSicht, privateSicht, zugVon } from '../engine/sicht';
-import { ZWISCHENSTAND_MS } from '../engine/timer';
+import { diebSzeneMs, ZWISCHENSTAND_MS } from '../engine/timer';
+import { diebeImZwischenstand } from '../engine/joker';
 import { type Ergebnis, erfolg, fehler, type SpielerId } from '../engine/typen';
 import {
   HERZSCHLAG_MS,
@@ -25,6 +26,7 @@ import {
   vollversionImRaum,
   startSperre,
 } from '../lobby/raum';
+import type { LobbyRegeln } from '../lobby/regeln';
 import type { LobbyDienst, Snapshot } from './dienst';
 import type { Leitung } from './leitung';
 import type { AnHost, FristNachricht } from './protokoll';
@@ -54,6 +56,11 @@ export type HostOptionen = {
   snapshot?: Snapshot | null;
   /** Ein anderer ist inzwischen Host: Dieses Handy wird wieder Mitspieler. */
   beiAbgeloest?: () => void;
+  /**
+   * Die Hausregeln, mit denen der Raum spielt (DECISIONS.md „Lobby: Hausregeln gelten für den
+   * ganzen Raum“). Sie gehen mit jedem Stand an alle; ändern sie sich, `regelnGeaendert` rufen.
+   */
+  regeln?: () => LobbyRegeln | null;
 };
 
 export class HostSitzung implements Sitzung {
@@ -62,6 +69,7 @@ export class HostSitzung implements Sitzung {
   private readonly uhr: Uhr;
   private readonly anlegen: PartieAnleger;
   private readonly beiAbgeloest: () => void;
+  private readonly regeln: () => LobbyRegeln | null;
   private readonly leitung: Leitung;
   private readonly zuhoerer = new Set<() => void>();
   private readonly abmelden: (() => void)[] = [];
@@ -99,6 +107,7 @@ export class HostSitzung implements Sitzung {
     this.uhr = o.uhr;
     this.anlegen = o.anlegen;
     this.beiAbgeloest = o.beiAbgeloest ?? (() => {});
+    this.regeln = o.regeln ?? (() => null);
     this.raum = o.raum;
     this.zustand = o.snapshot?.zustand ?? null;
     // Jede Host-Sitzung zählt ab der Uhrzeit weiter, also über allem, was dieses Handy früher
@@ -147,6 +156,7 @@ export class HostSitzung implements Sitzung {
         ? { name: frist.name, dauerMs: frist.dauerMs, endet: frist.endet, restMs: frist.restMs }
         : null,
       uhr: this.wartenUhr(),
+      regeln: this.regeln(),
       verbunden: this.verbunden,
       hostFehlt: false,
       ende: this.ende,
@@ -193,7 +203,15 @@ export class HostSitzung implements Sitzung {
             laeuft: uhr.endet !== null,
           }
         : null,
+      regeln: this.regeln(),
     };
+  }
+
+  /** Die Hausregeln auf diesem Handy haben sich geändert: Alle sehen die neuen. */
+  regelnGeaendert(): void {
+    if (this.geschlossen) return;
+    this.sendeStand();
+    this.melde();
   }
 
   /** Die längste laufende Frist: So lange müssen die Wartenden höchstens noch warten. */
@@ -643,7 +661,10 @@ export class HostSitzung implements Sitzung {
       : z.phase === 'zwischenstand'
         ? {
             schluessel: `zwischenstand:${z.rundeIndex}`,
-            dauerMs: TROMMELWIRBEL_MS + ZWISCHENSTAND_MS,
+            // Die Szene des Taschendiebs läuft vor den 5 Sekunden (DECISIONS.md „Taschendieb:
+            // Szene im Zwischenstand“); sonst ginge es mitten in ihr weiter.
+            dauerMs:
+              TROMMELWIRBEL_MS + diebSzeneMs(diebeImZwischenstand(z).length) + ZWISCHENSTAND_MS,
             aktion: { typ: 'weiter' },
           }
         : ablauf
@@ -705,6 +726,7 @@ export class HostSitzung implements Sitzung {
       spieler,
       einstellungen: this.raum.einstellungen,
       vollversionImRaum: vollversionImRaum(this.raum),
+      regeln: this.regeln(),
     });
     if (this.geschlossen) return fehler('geschlossen');
     if (!ergebnis.ok) return ergebnis;

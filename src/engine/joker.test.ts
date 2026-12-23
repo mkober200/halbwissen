@@ -4,7 +4,9 @@ import type { FachgebietThema } from '../games/fachgebiet/inhalt';
 import { schaetzWette } from '../games/schaetzWette/logic';
 import type { SchaetzFrage } from '../games/schaetzWette/inhalt';
 import type { SchaetzWetteZustand } from '../games/schaetzWette/logic';
+import { diebSzeneMs } from './timer';
 import {
+  diebeImZwischenstand,
   doppelterEinsatz,
   halbierteZeit,
   JOKER_TYPEN,
@@ -665,5 +667,26 @@ describe('Sichtbarkeit (SPEC 8)', () => {
     const nachher = oeffentlicherZustand({ ...z, phase: 'zwischenstand' }).joker;
     expect(nachher.runde).toEqual([{ typ: 'zeitHalbieren', spieler: 's1', ziel: 's2' }]);
     expect(nachher.karten['s1']).toEqual({ typ: 'zeitHalbieren', benutzt: true });
+  });
+});
+
+describe('Taschendieb: Szene im Zwischenstand (DECISIONS)', () => {
+  it('zeigt nur Diebstähle unter Spielern, die noch mitspielen', () => {
+    const z = {
+      spieler: [{ id: 'a' }, { id: 'b' }, { id: 'c' }],
+      joker: {
+        runde: [
+          { typ: 'taschendieb' as const, spieler: 'a', ziel: 'b', beute: 75 },
+          { typ: 'veto' as const, spieler: 'b' },
+          { typ: 'taschendieb' as const, spieler: 'c', ziel: 'x', beute: 50 },
+        ],
+      },
+    };
+    expect(diebeImZwischenstand(z)).toEqual([{ dieb: 'a', ziel: 'b', beute: 75 }]);
+  });
+
+  it('der Host der Lobby wartet die Szene ab: 2,9 Sekunden je Diebstahl', () => {
+    expect(diebSzeneMs(0)).toBe(0);
+    expect(diebSzeneMs(2)).toBe(5_800);
   });
 });

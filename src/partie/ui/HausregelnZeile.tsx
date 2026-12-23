@@ -9,6 +9,8 @@ import { Schrift } from '@/ui/Schrift';
 import { symbol } from '@/ui/symbole';
 import { abstand } from '@/ui/tokens';
 
+import type { LobbyRegeln } from '@/lobby/regeln';
+
 import { aktiveSpiele, eigeneRunden } from '../hausregeln';
 
 type Props = {
@@ -16,6 +18,13 @@ type Props = {
   alle: readonly SpielId[];
   /** In der Lobby öffnet der Knopf die Hausregeln nur mit Lobby-Spielen. */
   lobby?: boolean;
+  /**
+   * Lobby: die Hausregeln, mit denen der Raum spielt (vom Host, nach einem Wechsel vom alten
+   * Host). Ohne sie zeigt die Zeile die dieses Handys.
+   */
+  regeln?: LobbyRegeln | null;
+  /** Mitspieler in der Lobby sehen die Regeln nur, ändern kann sie der Host. */
+  nurAnzeigen?: boolean;
   testID?: string;
 };
 
@@ -23,19 +32,31 @@ type Props = {
  * Abschnitt „Hausregeln“ beim Einrichten (SPEC 4.1 Punkt 5): eine Zeile, was gerade gilt
  * („Alle 27 Spiele, Joker an“), und der Knopf zum Ändern.
  */
-export function HausregelnZeile({ alle, lobby, testID = 'hausregeln-zeile' }: Props) {
+export function HausregelnZeile({
+  alle,
+  lobby,
+  regeln,
+  nurAnzeigen,
+  testID = 'hausregeln-zeile',
+}: Props) {
   const { t } = useTranslation();
-  const joker = useEinstellung('joker');
-  const abgewaehlt = useEinstellung('abgewaehlteSpiele');
-  const tempo = useEinstellung('tempo');
-  const startchips = useEinstellung('startchips');
-  const wortfilter = useEinstellung('wortfilter');
-  const chaos = useEinstellung('chaos');
-  const vollversion = useEinstellung('vollversion');
-  const rundenzahl = useEinstellung('rundenzahl');
-  const finaleAn = useEinstellung('finale');
-  const runden = eigeneRunden({ vollversion, rundenzahl });
-  const aktiv = aktiveSpiele(alle, abgewaehlt, vollversion).length;
+  const eigene = {
+    joker: useEinstellung('joker'),
+    abgewaehlt: useEinstellung('abgewaehlteSpiele'),
+    tempo: useEinstellung('tempo'),
+    startchips: useEinstellung('startchips'),
+    wortfilter: useEinstellung('wortfilter'),
+    chaos: useEinstellung('chaos'),
+    vollversion: useEinstellung('vollversion'),
+    rundenzahl: useEinstellung('rundenzahl'),
+    finale: useEinstellung('finale'),
+  };
+  const { joker, tempo, startchips, wortfilter, chaos } = regeln ?? eigene;
+  const runden = regeln ? regeln.runden : eigeneRunden(eigene);
+  const finaleAn = regeln ? regeln.finale : eigene.finale;
+  const aktiv = regeln
+    ? alle.filter((id) => !regeln.aus.includes(id)).length
+    : aktiveSpiele(alle, eigene.abgewaehlt, eigene.vollversion).length;
   const spiele =
     aktiv === alle.length
       ? t('hausregeln.alleSpiele', { anzahl: alle.length })
@@ -65,13 +86,15 @@ export function HausregelnZeile({ alle, lobby, testID = 'hausregeln-zeile' }: Pr
           t(wortfilter ? 'hausregeln.wortfilterAn' : 'hausregeln.wortfilterAus'),
         ].join(', ') + '.'}
       </Schrift>
-      <Knopf
-        art="zweit"
-        titel={t('hausregeln.aendern')}
-        symbol={symbol.einstellungen}
-        onPress={() => router.push(lobby ? '/hausregeln?lobby=1' : '/hausregeln')}
-        testID={`${testID}-knopf`}
-      />
+      {nurAnzeigen ? null : (
+        <Knopf
+          art="zweit"
+          titel={t('hausregeln.aendern')}
+          symbol={symbol.einstellungen}
+          onPress={() => router.push(lobby ? '/hausregeln?lobby=1' : '/hausregeln')}
+          testID={`${testID}-knopf`}
+        />
+      )}
     </View>
   );
 }

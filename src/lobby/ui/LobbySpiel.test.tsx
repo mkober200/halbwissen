@@ -1359,11 +1359,33 @@ describe('Der Topf auf dem eigenen Handy (DECISIONS.md „Der Topf in der Lobby�
     await wartet('b', true);
     expect(screen.getByTestId('topf-eigener')).toHaveTextContent('Du gibst 120 in den Topf.');
     expect(screen.queryByText(/270/)).toBeNull();
-    expect(screen.getByTestId('topf-timer')).toBeOnTheScreen();
+    // Die Uhr steht bei „noch dran“ (Warten), synchron mit dem Host: keine zweite eigene.
+    expect(screen.queryByTestId('topf-timer')).toBeNull();
     await screen.unmount();
     // Zuschauer sehen keinen Beitrag.
     await wartet('x', false);
     expect(screen.queryByTestId('topf-eigener')).toBeNull();
+  });
+
+  it('zeigt beim Einzahlen „Du bist dran“ mit der Uhr des Hosts (Lobby-Test 23.12.)', async () => {
+    const frist = {
+      name: 'einzahlen-1',
+      dauerMs: 45_000,
+      endet: Date.now() + 45_000,
+      restMs: 45_000,
+    };
+    await render(
+      <LobbyZugKontext.Provider value={{ ich: 'b', frist, istHost: false, pausiert: false }}>
+        <DerTopfRunde
+          zustand={derTopf.lokal!(start(), 'b')}
+          spieler={SPIELER}
+          pausiert={false}
+          senden={jest.fn()}
+        />
+      </LobbyZugKontext.Provider>,
+    );
+    expect(screen.getByTestId('eingabe-timer')).toBeOnTheScreen();
+    expect(screen.getByTestId('topf-geben')).toBeOnTheScreen();
   });
 
   it('nach der Runde sehen alle nur die Summe; weiter geht es vom Host', async () => {

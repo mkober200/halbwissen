@@ -55,12 +55,38 @@ describe('Ehrungen (DECISIONS.md „Rollen mit dem Podium, etwa fünf“)', () =
       fuenf,
     );
     // Lügenbaron und Daumen fehlen (Spiele kamen nicht vor): Abräumer und Menschenkenner rücken nach.
+    // Den Abräumer bekommt a mit dem größten Gewinn, obwohl a schon Lexikon ist.
     expect(awards).toEqual([
       { typ: 'lexikon', spieler: 'a', wert: 5 },
       { typ: 'zocker', spieler: 'b', wert: 600 },
       { typ: 'pechvogel', spieler: 'c', wert: 400 },
-      { typ: 'abraeumer', spieler: 'd', wert: 300 },
+      { typ: 'abraeumer', spieler: 'a', wert: 900 },
       { typ: 'menschenkenner', spieler: 'e', wert: 2 },
+    ]);
+  });
+
+  it('gibt den Abräumer dem größten Rundengewinn, auch wenn der schon eine Rolle hat (Lobby-Test 23.12.)', () => {
+    // Wie im Lobby-Test: Anna +600 in einer Runde und schnellster Daumen, Cleo höchstens +100.
+    const drei = [platz('anna', 1, 1800), platz('cleo', 2, 1175), platz('ben', 3, 1100)];
+    const awards = vergebeAwards(
+      {
+        anna: { skillSiege: 1, groessterGewinn: 600, einsatzSumme: 100 },
+        cleo: { groessterGewinn: 100, einsatzSumme: 50 },
+        ben: { groessterGewinn: 100, groessterVerlust: 50, einsatzSumme: 300 },
+      },
+      drei,
+    );
+    expect(awards.find((a) => a.typ === 'abraeumer')).toEqual({
+      typ: 'abraeumer',
+      spieler: 'anna',
+      wert: 600,
+    });
+    // Der Abräumer zählt nicht mit: Cleo bleibt ohne Rolle, niemand rückt für Anna nach.
+    expect(awards.map((a) => [a.typ, a.spieler])).toEqual([
+      ['daumen', 'anna'],
+      ['zocker', 'ben'],
+      ['pechvogel', 'ben'],
+      ['abraeumer', 'anna'],
     ]);
   });
 

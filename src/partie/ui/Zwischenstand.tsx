@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { type LayoutRectangle, StyleSheet, View } from 'react-native';
 
-import { chipsWaehrendDiebstahl, diebstaehle } from '@/engine/joker';
+import { chipsWaehrendDiebstahl, diebeImZwischenstand } from '@/engine/joker';
 import { type PartieZustand, veraenderung } from '@/engine/partie';
 import type { SpielerId } from '@/engine/typen';
 import { RETTUNGSRING } from '@/engine/scoring';
@@ -39,10 +39,7 @@ export function Zwischenstand({
   // Taschendieb (DECISIONS.md „Taschendieb: Szene im Zwischenstand“): Erst stehen die Chips aus dem
   // Spiel da, dann holt sich jeder Dieb seine Beute. Mit „Bewegung reduzieren“ gleich das Ende.
   const reduziert = useBewegungReduziert();
-  const anwesend = new Set(z.spieler.map((s) => s.id));
-  const diebe = diebstaehle(z.joker.runde).filter(
-    (d) => anwesend.has(d.dieb) && anwesend.has(d.ziel),
-  );
+  const diebe = diebeImZwischenstand(z);
   const alleSchritte = diebe.length * 2;
   const [schritte, setSchritte] = useState(reduziert ? alleSchritte : 0);
   // Die Szene endet erst, wenn auch die letzte Figur verschwunden ist.

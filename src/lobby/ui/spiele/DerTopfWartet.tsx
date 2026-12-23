@@ -1,46 +1,28 @@
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
 
-import { DER_TOPF } from '@/engine/scoring';
 import type { ansicht as topfAnsicht, DerTopfZustand } from '@/games/derTopf/logic';
 import { rundenText } from '@/games/derTopf/ui/DerTopfRunde';
 import { BandBlock, Block } from '@/partie/ui/gemeinsam';
-import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { Schrift } from '@/ui/Schrift';
-import { Timer } from '@/ui/Timer';
-import { abstand } from '@/ui/tokens';
 import { formatiereZahl } from '@/ui/zahlen';
 
 import type { WartetProps } from '../LobbySpiel';
 
 /**
  * Der Topf, wenn man schon eingezahlt hat oder zuschaut (DECISIONS.md „Der Topf in der Lobby“):
- * Runde, Uhr und der eigene Beitrag. Fremde Beiträge stehen hier nie, nur wer noch einzahlt
- * (darunter).
+ * Runde und der eigene Beitrag. Die Uhr des Hosts steht darunter bei „noch dran“ (`Warten`), wie
+ * in den anderen Spielen. Fremde Beiträge stehen hier nie, nur wer noch einzahlt (darunter).
  */
 export function DerTopfWartet({ ansicht, zustand, ich }: WartetProps) {
   const { t } = useTranslation();
-  const lobby = useLobbyZug();
   const a = ansicht as ReturnType<typeof topfAnsicht>;
   if (a.schritt !== 'einzahlen') return null;
   const eigener = (zustand as DerTopfZustand | null)?.einzahlungen?.[a.runde - 1]?.[ich];
   return (
     <Block eng testID="topf-wartet">
       <BandBlock>
-        <View style={styles.kopf}>
-          <View style={styles.flex}>
-            <Schrift art="etikett">{rundenText(t, a)}</Schrift>
-            <Schrift art="ueberschrift">{t('derTopf.warten')}</Schrift>
-          </View>
-          <Timer
-            key={`einzahlen-${a.runde}`}
-            dauerMs={DER_TOPF.einzahlenMs}
-            laeuft={!(lobby?.pausiert ?? false)}
-            groesse={56}
-            gefuellt
-            testID="topf-timer"
-          />
-        </View>
+        <Schrift art="etikett">{rundenText(t, a)}</Schrift>
+        <Schrift art="ueberschrift">{t('derTopf.warten')}</Schrift>
       </BandBlock>
       {eigener !== undefined ? (
         <Schrift art="textFett" mittig testID="topf-eigener">
@@ -55,8 +37,3 @@ export function DerTopfWartet({ ansicht, zustand, ich }: WartetProps) {
     </Block>
   );
 }
-
-const styles = StyleSheet.create({
-  flex: { flex: 1 },
-  kopf: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
-});

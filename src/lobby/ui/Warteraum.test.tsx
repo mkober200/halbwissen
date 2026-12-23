@@ -40,6 +40,7 @@ function sicht(anzahl: number, istHost: boolean): LobbySicht {
     frist: null,
     uhr: null,
     verbunden: true,
+    regeln: null,
     hostFehlt: false,
     ende: null,
     abgelehnt: null,
@@ -62,6 +63,28 @@ describe('Warteraum: Prognose der Dauer (DECISIONS.md „Lobby: kürzere Spiele�
       /Normal \(8 Runden · ca\. 20 Min\.\)/,
     );
     expect(screen.queryByTestId('lobby-laenge')).toBeNull();
+  });
+
+  it('zeigt Mitspielern die eigene Rundenzahl und die Hausregeln des Hosts (DECISIONS)', async () => {
+    const regeln: LobbySicht['regeln'] = {
+      runden: 4,
+      finale: true,
+      joker: false,
+      aus: [],
+      tempo: 'gemuetlich',
+      startchips: 1500,
+      wortfilter: false,
+      chaos: 'aus',
+    };
+    await render(
+      <Warteraum sicht={{ ...sicht(4, false), regeln }} probe={false} onVerlassen={jest.fn()} />,
+    );
+    expect(screen.getByTestId('lobby-einstellungen')).toHaveTextContent(/4 Runden mit Finale/);
+    expect(screen.getByTestId('lobby-einstellungen')).not.toHaveTextContent(/Normal/);
+    expect(screen.getByTestId('lobby-hausregeln')).toHaveTextContent(/Joker aus/);
+    expect(screen.getByTestId('lobby-hausregeln')).toHaveTextContent(/1\.500/);
+    // Ändern kann sie nur der Host.
+    expect(screen.queryByTestId('lobby-hausregeln-knopf')).toBeNull();
   });
 });
 

@@ -8,6 +8,7 @@ import { HostSitzung } from './HostSitzung';
 import { spieleUeberNetz } from './netzsimulation';
 import type { Leitung } from './leitung';
 import type { AnEinen } from './protokoll';
+import type { LobbyRegeln } from '../lobby/regeln';
 import {
   ABLAUF_KULANZ_MS,
   KULANZ_MS,
@@ -658,6 +659,81 @@ describe('Host-Wechsel (SPEC 18.4)', () => {
     expect(zuschauer.verbindung.sicht().istHost).toBe(false);
     expect(spieler.verbindung.sicht().istHost).toBe(true);
     expect(zuschauer.verbindung.sicht().raum.hostId).toBe(spieler.ich);
+  });
+});
+
+describe('Lobby: Hausregeln gelten für den ganzen Raum (DECISIONS)', () => {
+  const HOST_REGELN: LobbyRegeln = {
+    runden: 4,
+    finale: false,
+    joker: false,
+    aus: ['chipturm'],
+    tempo: 'gemuetlich',
+    startchips: 1500,
+    wortfilter: true,
+    chaos: 2,
+  };
+  const STANDARD: LobbyRegeln = {
+    runden: null,
+    finale: true,
+    joker: true,
+    aus: [],
+    tempo: 'normal',
+    startchips: 1000,
+    wortfilter: false,
+    chaos: 'auto',
+  };
+
+  it('zeigt allen die Hausregeln des Hosts, auch nach einer Änderung', async () => {
+    const eigene: Record<string, LobbyRegeln> = { Host: HOST_REGELN };
+    const w = testwelt(3, { eigeneRegeln: (name) => eigene[name] ?? STANDARD });
+    const { host, gaeste } = await w.raumMit(3);
+    for (const handy of [host, ...gaeste])
+      expect(handy.verbindung.sicht().regeln).toEqual(HOST_REGELN);
+
+    eigene.Host = { ...HOST_REGELN, runden: 6 };
+    host.verbindung.regelnGeaendert();
+    await w.setze();
+    for (const handy of gaeste) expect(handy.verbindung.sicht().regeln?.runden).toBe(6);
+    // Ein Mitspieler kann die Regeln des Raums nicht ändern.
+    gaeste[0]!.verbindung.regelnGeaendert();
+    await w.setze();
+    expect(gaeste[1]!.verbindung.sicht().regeln?.runden).toBe(6);
+  });
+
+  it('spielt nach einem Host-Wechsel mit den Regeln des alten Hosts weiter, auch in der Revanche', async () => {
+    const eigene: Record<string, LobbyRegeln> = { Host: HOST_REGELN };
+    const angelegt: (LobbyRegeln | null | undefined)[] = [];
+    const w = testwelt(3, {
+      joker: false,
+      eigeneRegeln: (name) => eigene[name] ?? STANDARD,
+      beimAnlegen: (e) => angelegt.push(e.regeln),
+    });
+    const { host, gaeste } = await w.raumMit(4);
+    ok(await host.verbindung.starte());
+    await w.setze();
+    expect(angelegt).toEqual([HOST_REGELN]);
+
+    await host.verbindung.verlasse();
+    await w.vor(0);
+    const [a, b, c] = gaeste as [Handy, Handy, Handy];
+    expect(a.verbindung.sicht().istHost).toBe(true);
+    // Der neue Host schickt die geerbten Regeln weiter, nicht die seines Handys.
+    for (const handy of [a, b, c]) expect(handy.verbindung.sicht().regeln).toEqual(HOST_REGELN);
+
+    // Revanche (SPEC 4.5): Der neue Host legt sie mit denselben Hausregeln an.
+    a.verbindung.sende({ typ: 'beenden' });
+    await w.setze();
+    expect(b.verbindung.sicht().partie?.phase).toBe('endstand');
+    ok(await a.verbindung.starte());
+    await w.setze();
+    expect(angelegt).toEqual([HOST_REGELN, HOST_REGELN]);
+
+    // Ändert der neue Host seine Hausregeln, gelten ab dann seine eigenen.
+    eigene['Gast 1'] = { ...STANDARD, runden: 10 };
+    a.verbindung.regelnGeaendert();
+    await w.setze();
+    for (const handy of [a, b, c]) expect(handy.verbindung.sicht().regeln?.runden).toBe(10);
   });
 });
 

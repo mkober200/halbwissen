@@ -13,6 +13,7 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import type { Diebstahl } from '@/engine/joker';
+import { DIEB_PHASEN_MS, diebSzeneMs } from '@/engine/timer';
 import type { Spieler, SpielerId } from '@/engine/typen';
 import { Avatar } from '@/ui/Avatar';
 import { useKlang } from '@/ui/klang';
@@ -21,20 +22,8 @@ import { SpielChip } from '@/ui/SpielChip';
 import { useTheme } from '@/ui/theme';
 import { abstand, goldFlaeche, harteKante, radius, textAufGold } from '@/ui/tokens';
 
-/**
- * Ablauf eines Diebstahls im Zwischenstand (DECISIONS.md „Taschendieb: Szene im Zwischenstand“):
- * Die Figur des Diebs schleicht zur Zeile des Ziels, die Chips fliegen von dort zu ihr, sie geht
- * mit der Beute zurück, kurze Pause. Gibt es nichts zu holen, schüttelt sie den Kopf.
- */
-export const DIEB_PHASEN_MS = { hin: 900, nehmen: 800, zurueck: 800, pause: 400 } as const;
-
-const PHASE_SUMME =
-  DIEB_PHASEN_MS.hin + DIEB_PHASEN_MS.nehmen + DIEB_PHASEN_MS.zurueck + DIEB_PHASEN_MS.pause;
-
-/** So lange dauert die ganze Szene; danach läuft die Uhr des Zwischenstands. */
-export function diebSzeneMs(anzahl: number): number {
-  return anzahl * PHASE_SUMME;
-}
+// Ablauf und Länge der Szene stehen bei den Zeiten der Engine: Der Host der Lobby wartet sie ab.
+export { DIEB_PHASEN_MS, diebSzeneMs } from '@/engine/timer';
 
 /** So viele Chips fliegen höchstens; je 60 Beute einer, mindestens einer. */
 const CHIPS_MAX = 5;
@@ -103,7 +92,7 @@ export function TaschendiebSzene({
       setTimeout(() => {
         setPhase('hin');
         setIndex((i) => i + 1);
-      }, PHASE_SUMME),
+      }, diebSzeneMs(1)),
     ];
     return () => zeiten.forEach(clearTimeout);
     // Ein Ablauf je Diebstahl; die Rückrufe ändern sich nicht.

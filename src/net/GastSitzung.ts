@@ -13,6 +13,7 @@ import {
   setzeAnwesende,
   spielerIm,
 } from '../lobby/raum';
+import type { LobbyRegeln } from '../lobby/regeln';
 import type { LobbyDienst } from './dienst';
 import type { Leitung } from './leitung';
 import type { AnEinen, FristNachricht } from './protokoll';
@@ -65,6 +66,8 @@ export class GastSitzung implements Sitzung {
     frist: null,
     uhr: null,
   };
+  /** Die Hausregeln des Raums aus dem letzten Stand des Hosts. */
+  private regeln: LobbyRegeln | null = null;
   private nachzueglerAus: (() => void) | null = null;
   private anwesend: ReadonlySet<string>;
   private verbunden = true;
@@ -119,6 +122,7 @@ export class GastSitzung implements Sitzung {
       istHost: false,
       raum: this.raum,
       ...this.gezeigt,
+      regeln: this.regeln,
       verbunden: this.verbunden,
       hostFehlt: this.fehltHost(),
       ende: this.ende,
@@ -218,6 +222,8 @@ export class GastSitzung implements Sitzung {
         if (nachricht.version < this.version) return;
         this.version = nachricht.version;
         this.partie = nachricht.partie;
+        // Ältere Apps schicken keine Regeln: Dann gelten die zuletzt bekannten weiter.
+        if (nachricht.regeln) this.regeln = nachricht.regeln;
         this.uhrFuerAlle = nachricht.uhr ? alsFrist(nachricht.uhr, this.uhr.jetzt()) : null;
         // Ohne Partie, oder wer (z. B. nach einer Zeit offline) gerade nicht mitspielt, hat
         // nichts Eigenes: Sonst bliebe sein letzter Zug stehen.

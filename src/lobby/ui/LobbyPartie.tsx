@@ -443,6 +443,7 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
             senden={hostSenden}
             onSpielerHinzufuegen={() => setNeue(true)}
             onSchliessen={() => setMenue(false)}
+            onRaumVerlassen={onVerlassen}
             meldenKarte={(zurueck, schliessen) => (
               <MeldenKarte {...melden} onZurueck={zurueck} onFertig={schliessen} />
             )}
