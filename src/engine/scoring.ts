@@ -101,6 +101,13 @@ export const WUNDERTUETE = {
 export const BONUS_PRO_AUFTRITT_MAX = 300;
 
 /**
+ * Joker „Taschendieb“ (DECISIONS.md „Joker: Taschendieb statt Ergebnis klauen“): Von dem, was das
+ * Ziel in einer Runde gewinnt, geht dieser Teil an den Dieb, höchstens so viel. Mehrere Diebe beim
+ * selben Ziel teilen sich diese eine Beute.
+ */
+export const TASCHENDIEB = { anteil: 0.5, hoechstens: 300 } as const;
+
+/**
  * Glaubst du mir?: Höchstbonus für den Sprecher pro Auftritt (Wunsch des Nutzers vom 21.12.2026,
  * DECISIONS.md „Glaubst du mir?: Sprecher bis 500“). Gutes Bluffen soll sich in großen Runden lohnen.
  */

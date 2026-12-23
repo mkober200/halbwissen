@@ -1052,7 +1052,7 @@ describe('Fünf Hinweise auf dem eigenen Handy (DECISIONS.md „Fünf Hinweise i
             hand: null,
             sperre: null,
             ziele: [],
-            klautVon: null,
+            bestiehlt: null,
           },
           zug: null,
           runde: {},

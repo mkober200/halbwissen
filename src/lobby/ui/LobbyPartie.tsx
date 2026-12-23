@@ -179,7 +179,7 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
     : [...partie.wartend, ...(partie.abwesend ?? [])].find(
         (s) => s.id === ich && s.chips !== undefined,
       );
-  const klautVon = partie.spieler.find((s) => s.id === sicht.privat?.joker.klautVon);
+  const bestiehlt = partie.spieler.find((s) => s.id === sicht.privat?.joker.bestiehlt);
   const letztesSpielLaeuft =
     partie.phase === 'stechen' ||
     (partie.phase === 'spiel' && partie.rundeIndex >= partie.plan.length - 1);
@@ -349,14 +349,14 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
                 />
               </View>
             ) : null}
-            {/* Joker „Ergebnis klauen“: Der Dieb schaut zu (DECISIONS.md „Joker: Ergebnis klauen
-                statt Antwort klauen“). Nur sein Handy kennt das Ziel. */}
-            {partie.phase === 'spiel' && klautVon ? (
+            {/* Joker „Taschendieb“: Nur das Handy des Diebs kennt das Ziel (DECISIONS.md „Joker:
+                Taschendieb statt Ergebnis klauen“). */}
+            {partie.phase === 'spiel' && bestiehlt ? (
               <View style={styles.hinweis}>
                 <Banner
                   art="info"
-                  text={t('joker.klautZu', { name: klautVon.name })}
-                  testID="lobby-klaut-zu"
+                  text={t('joker.bestiehlt', { name: bestiehlt.name })}
+                  testID="lobby-bestiehlt"
                 />
               </View>
             ) : null}

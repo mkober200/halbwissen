@@ -9,7 +9,7 @@ import {
   type JokerKarte,
   jokerTimer,
   type JokerTyp,
-  klauPaare,
+  diebPaare,
   nochZiehen,
 } from './joker';
 import type { Ablauf, Zug } from './minispiel';
@@ -147,10 +147,10 @@ export type PrivateSicht = {
     /** Gegner, die er mit seinem Joker wählen kann. */
     ziele: SpielerId[];
     /**
-     * „Ergebnis klauen“ in dieser Runde: wessen Spielchips er bekommt. Dann schaut er nur zu
-     * (DECISIONS.md „Joker: Ergebnis klauen statt Antwort klauen“). Nur er selbst erfährt es.
+     * „Taschendieb“ in dieser Runde: wen er bestiehlt (DECISIONS.md „Joker: Taschendieb statt
+     * Ergebnis klauen“). Nur er selbst erfährt es vor dem Zwischenstand.
      */
-    klautVon: SpielerId | null;
+    bestiehlt: SpielerId | null;
   };
   zug: Zug | null;
   /** Private Sicht des laufenden Spiels (`privat` der Rundenlogik). */
@@ -173,7 +173,7 @@ export function privateSicht(z: PartieZustand, spieler: SpielerId): PrivateSicht
       hand: karte ? (z.joker.haende[spieler] ?? null) : null,
       sperre: jokerSperre(z, spieler),
       ziele: jokerZiele(z, spieler),
-      klautVon: klauPaare(z.joker)[spieler] ?? null,
+      bestiehlt: diebPaare(z.joker)[spieler] ?? null,
     },
     zug: zugVon(z, spieler),
     runde:

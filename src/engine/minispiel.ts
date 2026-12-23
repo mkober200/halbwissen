@@ -188,11 +188,6 @@ export interface Minispiel<Z, A extends { typ: string }, I = never> extends Rund
   /** Einstiegsspiel, gern in Runde 1 (SPEC 4.3). */
   einstieg: boolean;
   /**
-   * Joker „Ergebnis klauen“ ist erlaubt (DECISIONS.md „Joker: Ergebnis klauen statt Antwort
-   * klauen“): nicht beim Bieten, Verhandeln und Abstimmen.
-   */
-  ergebnisKlauen?: boolean;
-  /**
    * Joker „Zeit halbieren“ ist erlaubt. Nur bei Spielen, in denen man unter Zeitdruck eine
    * Antwort treffen muss (DECISIONS.md „Zeit halbieren nur, wo man eine Antwort treffen muss“);
    * ohne Angabe nicht erlaubt.

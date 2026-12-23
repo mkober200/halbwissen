@@ -179,7 +179,6 @@ export const emojiBotschaft: Minispiel<EmojiBotschaftZustand, EmojiBotschaftAkti
   saeule: 'skill',
   minSpieler: 3,
   // Joker „Ergebnis klauen“ wie bei Summen (DECISIONS.md „Joker: Ergebnis klauen statt Antwort klauen“).
-  ergebnisKlauen: true,
   langsam: false,
   amStueck: true,
   einstieg: false,

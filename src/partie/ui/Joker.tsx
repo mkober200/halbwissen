@@ -146,7 +146,7 @@ export function JokerErklaerung({
 
 /**
  * Ansage eines eingesetzten Jokers für alle („Tim halbiert die Zeit von Lea!“). Vor und während
- * der Runde ohne den Gegner: „Mia klaut eine Antwort!“ (DECISIONS.md).
+ * der Runde ohne den Gegner: „Mia geht auf Diebestour!“ (DECISIONS.md).
  */
 export function jokerAnsage(t: TFunction, z: PartieZustand, e: JokerEinsatz): string {
   const name = spielerMitId(z.spieler, e.spieler).name;
@@ -154,9 +154,15 @@ export function jokerAnsage(t: TFunction, z: PartieZustand, e: JokerEinsatz): st
   const ziel = e.ziel ? spielerMitId(z.spieler, e.ziel).name : '';
   const spielName = (id: string | undefined) =>
     id && id in KARTEN ? t(KARTEN[id as keyof typeof KARTEN].name) : '';
-  return t(`joker.typ.${e.typ}.ansage`, {
+  // Taschendieb im Zwischenstand: mit Beute, oder dass nichts zu holen war.
+  const schluessel =
+    e.typ === 'taschendieb' && !e.beute
+      ? 'joker.typ.taschendieb.ansageLeer'
+      : (`joker.typ.${e.typ}.ansage` as const);
+  return t(schluessel, {
     name,
     ziel,
+    beute: e.beute ?? 0,
     alt: spielName(e.vorher),
     neu: spielName(e.nachher),
   });
@@ -268,11 +274,7 @@ function JokerWahl({
             ? t('joker.keinErsatz')
             : sperre === 'schon-veto'
               ? t('joker.schonVeto')
-              : sperre === 'zu-wenige'
-                ? t('joker.zuWenige')
-                : sperre === 'wird-beklaut'
-                  ? t('joker.wirdBeklaut')
-                  : null;
+              : null;
     return grund ? `${name} · ${grund}` : name;
   };
 

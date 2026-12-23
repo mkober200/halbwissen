@@ -15,8 +15,8 @@ import {
   JOKER_MIT_ZIEL,
   type JokerEinsatz,
   type JokerZustand,
-  klauPaare,
-  mitGeklautemErgebnis,
+  diebPaare,
+  taschendiebBeute,
   neueKarte,
   neuerJokerZustand,
   nochZiehen,
@@ -495,14 +495,16 @@ function zumEndstand(zuvor: PartieZustand, sieger: SpielerId | null): PartieZust
   };
 }
 
-function rundeBeendet(z: PartieZustand): PartieZustand {
-  if (!z.runde) return z;
-  const logik = rundenlogik(z.runde.id);
+function rundeBeendet(zuvor: PartieZustand): PartieZustand {
+  if (!zuvor.runde) return zuvor;
+  const z = zuvor.runde.id === 'finale' ? zuvor : mitTaschendieb(zuvor);
+  const runde = zuvor.runde;
+  const logik = rundenlogik(runde.id);
   const statistik = merkeVerlust(
-    fuegeStatistikHinzu(z.statistik, logik.statistik(z.runde.zustand)),
+    fuegeStatistikHinzu(z.statistik, logik.statistik(runde.zustand)),
     z,
   );
-  if (z.runde.id === 'finale') return endeNachFinale({ ...z, statistik });
+  if (runde.id === 'finale') return endeNachFinale({ ...z, statistik });
   // Am Stück, aber früher fertig (zu wenig Inhalt): Die übrigen Fortsetzungen fallen weg.
   let ende = z.rundeIndex + 1;
   while (z.plan[ende]?.fortsetzung) ende += 1;
@@ -543,12 +545,9 @@ function nachRundenschritt(
   // Doppelter Einsatz: jeder Gewinn zählt doppelt, Verluste einfach (SPEC 8, DECISIONS.md
   // „Doppelter Einsatz: jeder Gewinn doppelt“). Was ein Gewinn ist, sagen die Posten der Auflösung.
   const doppelt = doppelterEinsatz(z.joker);
-  // Ergebnis klauen: Der Dieb bekommt die Spielchips seines Gegners, ohne dessen Wetten.
-  const paare = runde.id === 'finale' ? {} : klauPaare(z.joker);
-  const brauchtPosten = doppelt.size > 0 || Object.keys(paare).length > 0;
   const posten =
-    roh && brauchtPosten ? (rundenlogik(runde.id).posten?.(runde.zustand) ?? null) : null;
-  const chips = verdopple(mitGeklautemErgebnis(roh, paare, posten), doppelt, posten);
+    roh && doppelt.size > 0 ? (rundenlogik(runde.id).posten?.(runde.zustand) ?? null) : null;
+  const chips = verdopple(roh, doppelt, posten);
   let statistik = z.statistik;
   if (roh && chips && doppelt.size > 0) {
     const extra: Record<SpielerId, Record<string, number>> = {};
@@ -580,8 +579,46 @@ function blockZuEnde(vorher: PartieZustand, nachher: PartieZustand): boolean {
  * Zwischenstand mitten im Spiel: Das Spiel bleibt stehen und läuft nach „Weiter“ ohne Spielkarte
  * weiter. Wer wartet oder zurückkommt, steigt erst nach dem ganzen Spiel ein.
  */
-function zumBlockZwischenstand(z: PartieZustand): PartieZustand {
+function zumBlockZwischenstand(zuvor: PartieZustand): PartieZustand {
+  const z = mitTaschendieb(zuvor);
   return { ...z, statistik: merkeVerlust(z.statistik, z), phase: 'zwischenstand' };
+}
+
+/**
+ * Taschendieb am Ende der Runde (DECISIONS.md „Joker: Taschendieb statt Ergebnis klauen“): Jeder
+ * Dieb nimmt seinem Ziel die Hälfte dessen weg, was es in der Runde gewonnen hat, höchstens 300.
+ * Gewinn heißt: Chips jetzt minus Chips zu Beginn der Runde, ohne den Rettungsring. Die Beute steht
+ * danach beim Joker, damit der Zwischenstand sie nennen kann.
+ */
+function mitTaschendieb(z: PartieZustand): PartieZustand {
+  const paare = diebPaare(z.joker);
+  if (Object.keys(paare).length === 0) return z;
+  const ring = new Set(z.rettungsring);
+  const gewinn = Object.fromEntries(
+    z.spieler.map((s) => [
+      s.id,
+      s.chips - (ring.has(s.id) ? RETTUNGSRING : (z.chipsVorRunde[s.id] ?? s.chips)),
+    ]),
+  );
+  // Wer die Partie verlassen hat, kann weder stehlen noch bestohlen werden.
+  const da = new Set(z.spieler.map((s) => s.id));
+  const gueltig = Object.fromEntries(
+    Object.entries(paare).filter(([dieb, ziel]) => da.has(dieb) && da.has(ziel)),
+  );
+  const { chips, beute } = taschendiebBeute(gewinn, gueltig);
+  const extra: Record<SpielerId, Record<string, number>> = {};
+  for (const [dieb, b] of Object.entries(beute)) if (b > 0) extra[dieb] = { jokerGewinn: b };
+  return {
+    ...z,
+    spieler: wendeChipsAn(z.spieler, chips),
+    statistik: fuegeStatistikHinzu(z.statistik, extra),
+    joker: {
+      ...z.joker,
+      runde: z.joker.runde.map((e) =>
+        e.typ === 'taschendieb' ? { ...e, beute: beute[e.spieler] ?? 0 } : e,
+      ),
+    },
+  };
 }
 
 /** Zwischenstand mitten in einem Spiel am Stück: Danach läuft dasselbe Spiel weiter. */
@@ -650,12 +687,9 @@ function starteRunde(z: PartieZustand): PartieZustand {
           MINISPIELE[plan.id].inhaltsbedarf(spieler.length, z.modus) * (plan.bloecke ?? 1),
         );
   const serie = plan.id !== 'finale' && MINISPIELE[plan.id].amStueck ? (plan.bloecke ?? 1) : 1;
-  // Ergebnis klauen: Wer klaut, spielt nicht mit und schaut nur zu (DECISIONS.md „Joker:
-  // Ergebnis klauen statt Antwort klauen“). Am Ende bekommt er die Spielchips seines Gegners.
-  const diebe = new Set(Object.keys(plan.id === 'finale' ? {} : klauPaare(z.joker)));
   const zustand = logik.start(
     {
-      spieler: diebe.size > 0 ? spieler.filter((s) => !diebe.has(s.id)) : spieler,
+      spieler,
       modus: z.modus,
       schwierigkeit: z.schwierigkeit ?? 2,
       ...(serie > 1 ? { serie } : {}),
@@ -717,13 +751,9 @@ export function jokerSperre(z: PartieZustand, spieler: SpielerId): string | null
     return 'noch-nicht-alle';
   const plan = aktuellerPlan(z)!;
   switch (karte.typ) {
-    case 'ergebnisKlauen': {
-      if (plan.id === 'finale' || !MINISPIELE[plan.id].ergebnisKlauen) return 'joker-nicht-hier';
-      // Wer schon beklaut wird, spielt mit; wer zuschaut, darf nicht unter die Mindestzahl fallen.
-      if (Object.values(klauPaare(z.joker)).includes(spieler)) return 'wird-beklaut';
-      if (spielendeOhneDiebe(z) - 1 < MINISPIELE[plan.id].minSpieler) return 'zu-wenige';
+    case 'taschendieb':
+      // In jedem Spiel erlaubt, nur nicht im Finale (dort gibt es ohnehin kein Joker-Fenster).
       return jokerZiele(z, spieler).length > 0 ? null : 'kein-ziel';
-    }
     case 'veto':
       if (z.joker.runde.some((e) => e.typ === 'veto')) return 'schon-veto';
       return vetoKandidaten(z).length > 0 ? null : 'kein-ersatz';
@@ -743,19 +773,9 @@ export function jokerZiele(z: PartieZustand, spieler: SpielerId): SpielerId[] {
   const halbiert = new Set(
     z.joker.runde.filter((e) => e.typ === 'zeitHalbieren').map((e) => e.ziel),
   );
-  // Wer selbst klaut, spielt nicht mit: Ihn kann man weder beklauen noch bremsen.
-  const diebe = new Set(Object.keys(klauPaare(z.joker)));
   return z.spieler
     .map((s) => s.id)
-    .filter(
-      (id) =>
-        id !== spieler && !diebe.has(id) && !(karte.typ === 'zeitHalbieren' && halbiert.has(id)),
-    );
-}
-
-/** So viele spielen die anstehende Runde mit, wenn alle Diebe zuschauen. */
-function spielendeOhneDiebe(z: PartieZustand): number {
-  return z.spieler.length - Object.keys(klauPaare(z.joker)).length;
+    .filter((id) => id !== spieler && !(karte.typ === 'zeitHalbieren' && halbiert.has(id)));
 }
 
 /**
@@ -830,12 +850,8 @@ function setzeJoker(
   const plan = z.plan.map((p, i) => (i === z.rundeIndex ? neu : p));
   const reserve = [...z.reserve.filter((_, i) => i !== stelle), alt];
   // Joker, die im neuen Spiel nicht erlaubt sind, gehen an ihre Besitzer zurück (DECISIONS.md).
-  const diebe = z.joker.runde.filter((e) => e.typ === 'ergebnisKlauen').length;
   const passt = (e: JokerEinsatz) =>
-    (e.typ !== 'ergebnisKlauen' ||
-      (!!MINISPIELE[neuId].ergebnisKlauen &&
-        z.spieler.length - diebe >= MINISPIELE[neuId].minSpieler)) &&
-    (e.typ !== 'zeitHalbieren' || MINISPIELE[neuId].zeitHalbieren === true);
+    e.typ !== 'zeitHalbieren' || MINISPIELE[neuId].zeitHalbieren === true;
   for (const e of z.joker.runde) {
     if (!passt(e)) karten[e.spieler] = { typ: e.typ, benutzt: false };
   }

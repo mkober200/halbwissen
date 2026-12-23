@@ -10,9 +10,8 @@ import {
   JOKER_TYPEN,
   jokerTimer,
   type JokerTyp,
-  klauPaare,
-  mitGeklautemErgebnis,
-  spielChipsOhneWetten,
+  diebPaare,
+  taschendiebBeute,
   nochZiehen,
   teileHaendeAus,
   jokerZusatz,
@@ -231,7 +230,7 @@ describe('Joker-Fenster (SPEC 4.4, 8)', () => {
     expect(z.joker.karten['s1']?.benutzt).toBe(true);
   });
 
-  it('verlangt bei Zeit halbieren und Antwort klauen einen Gegner, sonst keinen', () => {
+  it('verlangt bei Zeit halbieren und Taschendieb einen Gegner, sonst keinen', () => {
     const z = mitSpiel(mitKarte(partie(), 'zeitHalbieren'), 'schaetzWette');
     expect(reducePartie(z, { typ: 'joker', spieler: 's1' }).ok).toBe(false);
     expect(reducePartie(z, { typ: 'joker', spieler: 's1', ziel: 's1' }).ok).toBe(false);
@@ -348,78 +347,63 @@ describe('Doppelter Einsatz', () => {
   });
 });
 
-describe('Ergebnis klauen (DECISIONS.md „Joker: Ergebnis klauen statt Antwort klauen“)', () => {
-  it('ist überall erlaubt außer beim Bieten, Verhandeln und Abstimmen', () => {
-    const ohne = Object.values(MINISPIELE)
-      .filter((s) => !s.ergebnisKlauen)
-      .map((s) => s.id)
-      .sort();
-    expect(ohne).toEqual(
-      [
-        'derTopf',
-        'einerMeinung',
-        'glaubstDuMir',
-        'halbeHalbe',
-        'handAufsHerz',
-        'ichTrauMirDasZu',
-        'kennstDuMich',
-        'werVonUns',
-        'wundertuete',
-      ].sort(),
-    );
-    const z = mitKarte(partie(), 'ergebnisKlauen');
-    expect(jokerSperre(mitSpiel(z, 'schaetzWette'), 's1')).toBeNull();
-    expect(jokerSperre(mitSpiel(z, 'chipturm'), 's1')).toBeNull();
-    expect(jokerSperre(mitSpiel(z, 'wundertuete'), 's1')).toBe('joker-nicht-hier');
-    expect(jokerSperre(mitSpiel(z, 'werVonUns'), 's1')).toBe('joker-nicht-hier');
+describe('Taschendieb (DECISIONS.md „Joker: Taschendieb statt Ergebnis klauen“)', () => {
+  it('ist in jedem Spiel erlaubt, auch zu dritt und beim Bieten, Verhandeln und Abstimmen', () => {
+    const drei = mitKarte(partie(3), 'taschendieb');
+    for (const id of SPIEL_IDS) {
+      if (MINISPIELE[id].minSpieler > 3) continue;
+      expect([id, jokerSperre(mitSpiel(drei, id), 's1')]).toEqual([id, null]);
+    }
   });
 
-  it('geht nicht, wenn sonst zu wenige mitspielen', () => {
-    // Zu dritt blieben nur 2 Spieler übrig.
-    const drei = mitKarte(partie(3), 'ergebnisKlauen');
-    expect(jokerSperre(mitSpiel(drei, 'schaetzWette'), 's1')).toBe('zu-wenige');
-    // Zu viert geht es, aber nicht bei Exot (erst ab 4) und nicht für einen zweiten Dieb.
-    const vier = mitKarte(mitKarte(partie(4), 'ergebnisKlauen'), 'ergebnisKlauen', 's2');
-    expect(jokerSperre(mitSpiel(vier, 'exot'), 's1')).toBe('zu-wenige');
-    let z = mitSpiel(vier, 'schaetzWette');
-    z = tu(z, { typ: 'joker', spieler: 's1', ziel: 's3' });
-    expect(jokerSperre(z, 's2')).toBe('zu-wenige');
+  it('nimmt dem Ziel die Hälfte seines Gewinns, höchstens 300', () => {
+    const paare = { s1: 's2' };
+    expect(taschendiebBeute({ s1: 50, s2: 150 }, paare)).toEqual({
+      chips: { s1: 75, s2: -75 },
+      beute: { s1: 75 },
+    });
+    // Ungerade: abgerundet, der Rest bleibt beim Ziel.
+    expect(taschendiebBeute({ s2: 15 }, paare).chips).toEqual({ s1: 7, s2: -7 });
+    expect(taschendiebBeute({ s2: 900 }, paare).chips).toEqual({ s1: 300, s2: -300 });
   });
 
-  it('lässt den Dieb nur zusehen, und wer beklaut wird, spielt mit', () => {
-    const fuenf = mitKarte(mitKarte(partie(5), 'ergebnisKlauen'), 'ergebnisKlauen', 's2');
+  it('nimmt nichts, wenn das Ziel nichts gewinnt oder verliert', () => {
+    expect(taschendiebBeute({ s2: 0 }, { s1: 's2' })).toEqual({ chips: {}, beute: { s1: 0 } });
+    expect(taschendiebBeute({ s2: -100 }, { s1: 's2' })).toEqual({
+      chips: {},
+      beute: { s1: 0 },
+    });
+  });
+
+  it('lässt mehrere Diebe beim selben Ziel die eine Hälfte teilen', () => {
+    const { chips, beute } = taschendiebBeute({ s3: 300 }, { s1: 's3', s2: 's3' });
+    expect(chips).toEqual({ s1: 75, s2: 75, s3: -150 });
+    expect(beute).toEqual({ s1: 75, s2: 75 });
+    // Höchstens 300 zusammen, nicht pro Dieb.
+    expect(taschendiebBeute({ s3: 1000 }, { s1: 's3', s2: 's3' }).chips.s3).toBe(-300);
+  });
+
+  it('rechnet gegenseitiges Bestehlen mit dem Spielgewinn, nicht mit der Beute', () => {
+    expect(taschendiebBeute({ s1: 100, s2: 200 }, { s1: 's2', s2: 's1' }).chips).toEqual({
+      s1: 100 - 50,
+      s2: -100 + 50,
+    });
+  });
+
+  it('erlaubt, einen Dieb zu bestehlen, und alle spielen mit', () => {
+    const fuenf = mitKarte(mitKarte(partie(5), 'taschendieb'), 'taschendieb', 's2');
     let z = mitSpiel(fuenf, 'schaetzWette');
     z = tu(z, { typ: 'joker', spieler: 's1', ziel: 's2' });
-    expect(jokerSperre(z, 's2')).toBe('wird-beklaut');
-    // Wer zuschaut, kann man nicht bremsen.
-    expect(jokerZiele(mitKarte(z, 'zeitHalbieren', 's3'), 's3')).not.toContain('s1');
-    z = tu(z, { typ: 'losGehts' });
-    expect(klauPaare(z.joker)).toEqual({ s1: 's2' });
+    expect(jokerSperre(z, 's2')).toBeNull();
+    expect(jokerZiele(z, 's2')).toContain('s1');
+    z = tu(z, { typ: 'joker', spieler: 's2', ziel: 's1' }, { typ: 'losGehts' });
+    expect(diebPaare(z.joker)).toEqual({ s1: 's2', s2: 's1' });
     const teilnehmer = (z.runde!.zustand as { teilnehmer: string[] }).teilnehmer;
-    expect(teilnehmer).not.toContain('s1');
-    expect(teilnehmer).toContain('s2');
+    expect(teilnehmer).toEqual(expect.arrayContaining(['s1', 's2', 's3', 's4', 's5']));
   });
 
-  it('gibt dem Dieb die Spielchips des Gegners, ohne dessen Wetten', () => {
-    const posten = {
-      s2: [
-        { art: 'platz', betrag: 150, anzahl: 1 },
-        { art: 'wetteVerloren', betrag: -50, ziel: 's3' },
-      ] as Posten[],
-    };
-    expect(spielChipsOhneWetten(100, posten.s2)).toBe(150);
-    // Ohne passende Posten zählt die ganze Änderung.
-    expect(spielChipsOhneWetten(80, null)).toBe(80);
-    expect(mitGeklautemErgebnis({ s2: 100, s3: 50 }, { s1: 's2' }, posten)).toEqual({
-      s1: 150,
-      s2: 100,
-      s3: 50,
-    });
-    expect(mitGeklautemErgebnis({ s3: 50 }, { s1: 's2' }, posten)).toEqual({ s3: 50 });
-  });
-
-  it('Schätz & Wette in der Partie: Der Dieb bekommt die +150 des Besten, Wetten nicht', () => {
-    let z = mitSpiel(mitKarte(partie(4), 'ergebnisKlauen'), 'schaetzWette');
+  it('Schätz & Wette in der Partie: Hälfte der +150 und der gewonnenen Wette', () => {
+    let z = mitSpiel(mitKarte(partie(4), 'taschendieb'), 'schaetzWette');
     z = tu(z, { typ: 'joker', spieler: 's1', ziel: 's2' }, { typ: 'losGehts' });
     const vorher = Object.fromEntries(z.spieler.map((s) => [s.id, s.chips]));
     for (let i = 0; i < 200 && z.phase === 'spiel'; i += 1) {
@@ -430,24 +414,30 @@ describe('Ergebnis klauen (DECISIONS.md „Joker: Ergebnis klauen statt Antwort 
       let aktion: { typ: string; [k: string]: unknown } = { typ: 'weiter' };
       if (sw.schritt === 'schaetzen' && wer) {
         aktion = !sw.wetten[wer]
-          ? // s3 setzt 50 auf s2 und gewinnt; das bleibt bei s3.
+          ? // s2 setzt 20 auf sich und gewinnt; s3 setzt 50 auf s2 und gewinnt.
             {
               typ: 'wette',
               spieler: wer,
-              auf: wer === 's3' ? 's2' : null,
-              einsatz: wer === 's3' ? 50 : 0,
+              auf: wer === 's3' || wer === 's2' ? 's2' : null,
+              einsatz: wer === 's3' ? 50 : wer === 's2' ? 20 : 0,
             }
           : { typ: 'schaetzung', spieler: wer, wert: wer === 's2' ? antwort : antwort * 3 + 7 };
       }
       z = tu(z, { typ: 'runde', aktion });
     }
+    expect(z.phase).toBe('zwischenstand');
     const delta = (id: string) => z.spieler.find((s) => s.id === id)!.chips - vorher[id]!;
-    expect(delta('s2')).toBe(3 * 150);
-    expect(delta('s1')).toBe(3 * 150);
+    // s2 gewinnt 3 × (150 + 20) = 510, die Hälfte (255) geht an s1.
+    expect(delta('s2')).toBe(510 - 255);
+    expect(delta('s1')).toBe(255);
     expect(delta('s3')).toBe(3 * 50);
     expect(delta('s4')).toBe(0);
+    expect(z.joker.runde[0]?.beute).toBe(255);
+    expect(z.statistik['s1']?.['jokerGewinn']).toBe(255);
   });
+});
 
+describe('Antwort klauen in der Spiellogik (alter Joker, nur noch in den Spielen)', () => {
   it('Schätz & Wette: der Dieb wertet mit der Schätzung des Gegners', () => {
     const frage = {
       id: 'sw-1',
@@ -588,15 +578,11 @@ describe('Veto', () => {
     expect(vetoKandidaten(z).every((id) => !geplant.has(id))).toBe(true);
   });
 
-  it('gibt „Ergebnis klauen“ zurück, wenn das neue Spiel es nicht erlaubt', () => {
-    let z = mitKarte(mitKarte(partie(6, 'kurz', 4), 'ergebnisKlauen'), 'veto', 's2');
+  it('behält den Taschendieb, wenn ein Veto das Spiel tauscht', () => {
+    let z = mitKarte(mitKarte(partie(6, 'kurz', 4), 'taschendieb'), 'veto', 's2');
     z = mitSpiel(z, 'schaetzWette');
-    // Nur Spiele ohne Klauen in der Reserve lassen.
-    const ohneKlauen = (id: string) => id === 'finale' || !MINISPIELE[id as SpielId].ergebnisKlauen;
-    z = { ...z, reserve: z.reserve.filter((r) => ohneKlauen(r.id)) };
     z = tu(z, { typ: 'joker', spieler: 's1', ziel: 's3' }, { typ: 'joker', spieler: 's2' });
-    expect(z.joker.karten['s1']).toEqual({ typ: 'ergebnisKlauen', benutzt: false });
-    expect(z.joker.runde.map((e) => e.typ)).toEqual(['veto']);
+    expect(z.joker.runde.map((e) => e.typ)).toEqual(['taschendieb', 'veto']);
   });
 });
 

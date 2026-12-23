@@ -195,7 +195,6 @@ export const buchstabensalat: Minispiel<BuchstabensalatZustand, BuchstabensalatA
   saeule: 'skill',
   minSpieler: 3,
   // Joker „Ergebnis klauen“ (DECISIONS.md „Joker: Ergebnis klauen statt Antwort klauen“).
-  ergebnisKlauen: true,
   langsam: false,
   einstieg: false,
   geheimeSchluessel: ['wort', 'wetten'],

@@ -809,7 +809,7 @@
     },
     "joker": {
       "titel": "Joker",
-      "p1": "Jeder zieht zu Beginn eine Joker-Karte. Zeit halbieren: Ein Gegner hat nur die halbe Zeit (nur Schätz & Wette, Fachgebiet und Höher oder tiefer). Ergebnis klauen: Du schaust bei einem Spiel zu und bekommst danach die Spielchips eines Gegners, ohne seine Wetten (nicht beim Bieten, Verhandeln und Abstimmen). Doppelter Einsatz: Deine Gewinne der Runde zählen doppelt, Verluste einfach. Veto: Das angesagte Spiel wird gegen ein anderes getauscht.",
+      "p1": "Jeder zieht zu Beginn eine Joker-Karte. Zeit halbieren: Ein Gegner hat nur die halbe Zeit (nur Schätz & Wette, Fachgebiet und Höher oder tiefer). Taschendieb: Du spielst normal mit und nimmst einem Gegner die Hälfte von dem weg, was er in der Runde gewinnt, höchstens 300. Doppelter Einsatz: Deine Gewinne der Runde zählen doppelt, Verluste einfach. Veto: Das angesagte Spiel wird gegen ein anderes getauscht.",
       "p2": "Einsetzen: vor einer Runde auf der Spielkarte oder im Banner „Joker einsetzen“ tippen. Einmal pro Partie, nie im Finale.",
       "p3": "Ohne Joker spielen: in den Hausregeln ausschalten."
     },
@@ -1459,9 +1459,7 @@
     "keinErsatz": "kein Spiel mehr übrig",
     "nochNichtAlle": "geht, sobald alle gezogen haben",
     "schonVeto": "schon ein Veto",
-    "zuWenige": "sonst zu wenige Spieler",
-    "wirdBeklaut": "du wirst beklaut",
-    "klautZu": "Du schaust bei diesem Spiel zu. Danach bekommst du die Spielchips von {{name}}.",
+    "bestiehlt": "Du bist Taschendieb bei {{name}}. Spiel ganz normal mit.",
     "doppelt": "{{betrag}} (doppelt)",
     "typ": {
       "zeitHalbieren": {
@@ -1470,11 +1468,12 @@
         "ansage": "{{name}} halbiert die Zeit von {{ziel}}!",
         "ansageOhneZiel": "{{name}} halbiert jemandem die Zeit!"
       },
-      "ergebnisKlauen": {
-        "name": "Ergebnis klauen",
-        "wirkung": "Wähle einen Gegner. Du schaust bei diesem Spiel nur zu und bekommst danach genau seine Spielchips, seine Wetten nicht. Ihm nimmst du nichts weg. Nicht beim Bieten, Verhandeln und Abstimmen.",
-        "ansage": "{{name}} klaut das Ergebnis von {{ziel}}!",
-        "ansageOhneZiel": "{{name}} klaut ein Ergebnis und schaut zu!"
+      "taschendieb": {
+        "name": "Taschendieb",
+        "wirkung": "Wähle einen Gegner und spiel ganz normal mit. Gewinnt er in dieser Runde Chips, nimmst du ihm die Hälfte davon weg, höchstens 300. Verliert er, passiert nichts.",
+        "ansage": "{{name}} hat {{ziel}} {{beute}} Chips aus der Tasche gezogen!",
+        "ansageLeer": "{{name}} wollte {{ziel}} bestehlen, aber da war nichts zu holen.",
+        "ansageOhneZiel": "{{name}} ist als Taschendieb unterwegs!"
       },
       "doppelterEinsatz": {
         "name": "Doppelter Einsatz",

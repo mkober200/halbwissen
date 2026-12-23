@@ -218,7 +218,6 @@ export const topZehn: Minispiel<TopZehnZustand, TopZehnAktion, Liste> = {
   saeule: 'wissen',
   minSpieler: 3,
   // Joker „Ergebnis klauen“ (DECISIONS.md „Joker: Ergebnis klauen statt Antwort klauen“).
-  ergebnisKlauen: true,
   langsam: false,
   einstieg: false,
   geheimeSchluessel: ['liste', 'daumen'],
