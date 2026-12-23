@@ -3162,3 +3162,9 @@ Format pro Eintrag:
   - Nicht am Stück: Summen (jeder summt eigene Songs) und Spiele, die ohnehin ein einziger Durchgang sind (Fachgebiet, Top 10, Zeitstrahl, Höher oder tiefer, Chipturm, Der Topf, Was fehlt?, Ruhige Hand, Buchstabensalat). Sie kommen weiter jede Runde als neues Spiel.
   - Veto geht bei einem Spiel am Stück nicht. Joker der ersten Runde gelten für das ganze Spiel. Wer neu dazukommt oder in der Lobby zurückkommt, steigt erst nach dem ganzen Spiel ein; wer im Zwischenstand gehen muss, fehlt auch im weiterlaufenden Spiel.
 - **Begründung:** Lars am 23.12.2026: „kann man jetzt ein spiel was normalerweise 3 durchgänge hätte mit 9 spielen ohne dass man immer nach 3 neu anfangen muss? und werden oben die banner mit durchgängen auch angepasst“, dann „wie A aber bonus am ende zwischenstände ganz normal“ und auf die Empfehlung, nach jedem 3er-Block den Zwischenstand zu zeigen: „okay dann mach das so“. Dazu: „schau auch ob das alles bei jedem spiel sinn ergibt“.
+
+## 2026-12-23 · Nach dem Kauf: Karte „Eigene Fragen“
+
+- **Betrifft:** DECISIONS „Vorschau der Vollversion und anschaulichere eigene Fragen“, Bildschirm „Spiel starten“
+- **Entscheidung:** Wer die Vollversion hat, sieht an der Stelle der goldenen Karte „Vollversion“ eine goldene Karte „Eigene Fragen“ (mit Anzahl, sobald es welche gibt, z. B. „Eigene Fragen (3)“). Sie führt direkt zum Schreiben der eigenen Fragen. Ohne Vollversion bleibt die Karte „Vollversion“ mit der Vorschau.
+- **Begründung:** Lars am 23.12.2026: „ändere noch das wenn man gekauft hat das sich der button von vollversion auf eigene fragen ändert und man die auch da verfassen kann“.

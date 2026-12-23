@@ -627,7 +627,8 @@
     "bald": "Bald",
     "baldBeschriftung": "{{name}}. Noch nicht verfügbar.",
     "vollversion": "Vollversion",
-    "vollversionText": "Keine Werbung, 11 Zusatzpakete und eure eigenen Fragen. Einmal zahlen, kein Abo."
+    "vollversionText": "Keine Werbung, 11 Zusatzpakete und eure eigenen Fragen. Einmal zahlen, kein Abo.",
+    "eigeneFragenText": "Schreibt Fragen über eure Runde. Sie kommen in der nächsten Partie zuerst dran."
   },
   "lobby": {
     "code": "Code",
