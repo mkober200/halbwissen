@@ -492,7 +492,7 @@
       "name": "Geräuschemacher",
       "prinzip": "Du machst ein Geräusch nach, die anderen raten.",
       "schritt1": "Der Geräuschemacher sieht geheim 2 Geräusche und wählt eins. Bis zu 3-mal neue Vorschläge.",
-      "schritt2": "Er macht es 30 Sekunden lang nach, nur mit Geräuschen: keine Wörter, kein Zeigen.",
+      "schritt2": "Er macht es 30 Sekunden lang nach: Stimme und Hände sind erlaubt, Wörter nicht.",
       "schritt3": "Alle raten laut, er tippt an, wer es zuerst errät. Bis zu 3 Geräuschemacher.",
       "chips": "Erster richtiger Rater +100, Geräuschemacher +100, wenn erraten.",
       "lobby": {
@@ -1574,7 +1574,7 @@
     "waehlenText": "Die anderen dürfen nicht hinschauen. Danach machst du es 30 Sekunden lang nach.",
     "neue": "Neue Vorschläge (noch {{anzahl}})",
     "deinGeraeusch": "Dein Geräusch",
-    "mach": "Jetzt nachmachen! Keine Wörter, kein Zeigen.",
+    "mach": "Jetzt nachmachen! Stimme und Hände ja, Wörter nein.",
     "werFrage": "Wer hat es zuerst erraten?",
     "zeitUm": "Zeit um! Hat es jemand erraten?",
     "erratenVon": "{{name}} hat es erraten",
