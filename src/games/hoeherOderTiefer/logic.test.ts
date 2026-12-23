@@ -163,8 +163,9 @@ describe('Höher oder tiefer (SPEC 6.3)', () => {
     ]);
     expect(zustand.schritt).toBe('aufloesung');
     expect(zustand.ergebnis).toMatchObject({ gewinner: ['s1', 's3'], zweite: [] });
-    // Gleichstand an der Spitze: die beiden teilen sich +300 (DECISIONS.md „Chips nach Platz“).
-    expect(chips).toEqual({ s1: 150, s3: 150 });
+    // Gleichstand an der Spitze: Platz 1 und 2 zusammen, (300 + 150) : 2 = 225 (DECISIONS.md
+    // „Chips: Gleichstand teilt die belegten Plätze“).
+    expect(chips).toEqual({ s1: 225, s3: 225 });
     expect(zustand.zuege).toHaveLength(2 * SERIE_MAX + 1);
   });
 
@@ -276,7 +277,7 @@ describe('Höher oder tiefer (SPEC 6.3)', () => {
     expect(zustand.schritt).toBe('aufloesung');
     expect(zustand.serien).toEqual({ s1: 10, s2: 10, s3: 0 });
     // Gleich weit vorn: Sie teilen sich die +300 (wie bisher).
-    expect(chips).toEqual({ s1: 150, s2: 150 });
+    expect(chips).toEqual({ s1: 225, s2: 225 });
   });
 
   it('Lobby: keine Antwort in der Zeit beendet nur die eigene Serie', () => {

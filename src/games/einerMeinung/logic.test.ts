@@ -12,8 +12,10 @@ import {
   type EinerMeinungZustand,
   fragenAnzahl,
   gleicheAntwort,
+  type Gruppe,
   gruppiere,
   legeZusammen,
+  postenFuer,
   schreibweisen,
 } from './logic';
 
@@ -84,6 +86,19 @@ describe('Einer Meinung (SPEC 6.13)', () => {
       { anzeige: 'B', spieler: ['s4'], texte: [] },
     ];
     expect(chipsFuer(gruppen)).toEqual({ s1: 100, s2: 100, s3: 100 });
+    // Ab 5 anderen mit derselben Antwort greift der Deckel: 5 × 50 = 250 → 200.
+    const sechs: Gruppe[] = [
+      {
+        anzeige: 'Bier',
+        spieler: ['a', 'b', 'c', 'd', 'e', 'f'],
+        texte: ['Bier', 'Bier', 'Bier', 'Bier', 'Bier', 'Bier'],
+      },
+    ];
+    expect(chipsFuer(sechs).a).toBe(200);
+    expect(postenFuer(sechs).a).toEqual([
+      { art: 'gleicheAntwort', betrag: 250, anzahl: 5 },
+      { art: 'hoechstens', betrag: -50, anzahl: 200 },
+    ]);
   });
 
   it('legt Karten zusammen; die Zielkarte behält ihren Namen', () => {
@@ -216,7 +231,7 @@ describe('Einer Meinung (SPEC 6.13)', () => {
     expect(versuch(zl, { typ: 'zusammenlegen', von: 0, nach: 5 })).toMatchObject({ ok: false });
   });
 
-  it('gibt bei jeder Frage wieder Chips, ohne Obergrenze', () => {
+  it('gibt bei jeder Frage wieder Chips, höchstens +200 pro Frage', () => {
     const viele = spielerListe(12);
     let z = einerMeinung.start(
       { spieler: viele, modus: 'lobby' },
@@ -232,8 +247,8 @@ describe('Einer Meinung (SPEC 6.13)', () => {
       summe += r.chips?.[viele[0]!.id] ?? 0;
       z = tu(r.zustand, { typ: 'weiter' }).zustand;
     }
-    // 12 gleiche Antworten: +550 pro Frage, dreimal.
-    expect(summe).toBe(3 * 11 * EINER_MEINUNG.proGleichem);
+    // 12 gleiche Antworten: 11 × 50 = 550, gedeckelt auf +200 pro Frage, dreimal.
+    expect(summe).toBe(3 * EINER_MEINUNG.hoechstensProFrage);
     expect(z.schritt).toBe('fertig');
   });
 

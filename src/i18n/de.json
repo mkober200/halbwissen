@@ -455,7 +455,7 @@
       "schritt1": "Setze Chips auf den, der am Ende die meisten Ereignisse richtig liegen hat.",
       "schritt2": "Du bekommst ein Ereignis ohne Jahr und tippst die Lücke an, in die es gehört.",
       "schritt3": "Richtig bleibt liegen, falsch fliegt raus. Jeder macht seine 5 Züge am Stück (ab 7 Spielern 3), dann ist der Nächste dran.",
-      "chips": "Die meisten richtig gelegten Ereignisse +300. Wetten: richtig doppelt, falsch weg.",
+      "chips": "Platz 1 +300, dahinter je nach Spielerzahl weitere Plätze. Es zählen nur richtig gelegte Ereignisse. Wetten: richtig doppelt, falsch weg.",
       "lobby": {
         "schritt2": "Alle bekommen dasselbe Ereignis ohne Jahr und tippen auf dem eigenen Handy die Lücke an, in die es gehört.",
         "schritt3": "Richtig bleibt liegen, falsch fliegt raus. Hat jemand 6 oder sind 7 Ereignisse gespielt, ist Schluss."
@@ -564,7 +564,7 @@
       "schritt1": "Lies die Frage.",
       "schritt2": "Schreibe geheim eine kurze Antwort (45 Sekunden). Das Handy geht verdeckt reihum.",
       "schritt3": "Gleiche Antworten werden gezählt. Was dasselbe meint, legt ihr zusammen.",
-      "chips": "+50 pro Spieler mit derselben Antwort.",
+      "chips": "+50 pro Spieler mit derselben Antwort, höchstens +200 pro Frage.",
       "lobby": {
         "schritt2": "Schreibe geheim eine kurze Antwort auf deinem Handy (45 Sekunden).",
         "schritt3": "Gleiche Antworten werden gezählt. Was dasselbe meint, legt der Host zusammen: Ruft es ihm zu."
@@ -609,7 +609,7 @@
       "schritt1": "Jeder zahlt verdeckt 0 bis 300 Chips in einen gemeinsamen Topf.",
       "schritt2": "Der Topf wird verdoppelt und gleich an alle verteilt, auch an die, die nichts gegeben haben. Ihr seht nur die Summe.",
       "schritt3": "Nur eine Runde. Erst danach zeigt die App, wer wie viel gegeben hat.",
-      "chips": "Dein Anteil am Topf minus das, was du gegeben hast. Geht der Anteil nicht auf, wird er auf die nächste Zehnerzahl aufgerundet.",
+      "chips": "Dein Anteil am Topf minus das, was du gegeben hast. Geht der Anteil nicht auf, wird er auf 5 abgerundet.",
       "lobby": {
         "schritt1": "Jeder zahlt auf seinem Handy verdeckt 0 bis 300 Chips in einen gemeinsamen Topf."
       }
@@ -808,19 +808,19 @@
       "p1": "Pro Wette setzt du 0 bis 300 Chips, nie mehr, als du hast. Dein Chipstand fällt nie unter 0. Nur im Finale darfst du alles setzen.",
       "p2": "Doppelt oder nichts: Liegst du richtig, gewinnst du deinen Einsatz dazu (250 gesetzt, 250 mehr). Liegst du falsch, ist der Einsatz weg.",
       "p3": "Rettungsring: Wer zu Beginn einer Runde 0 Chips hat, bekommt 50 Chips.",
-      "p4": "In den meisten Spielen bekommt nur der Beste den Bonus. In sechs Spielen gibt es Chips nach Platz (siehe nächster Abschnitt).",
+      "p4": "In den meisten Spielen bekommt nur der Beste den Bonus. In sieben Spielen gibt es Chips nach Platz (siehe nächster Abschnitt).",
       "p5": "Gleichstand an der Spitze: Wer auf einen der Gleichen gesetzt hat, bekommt seinen Einsatz zurück. Alle anderen Einsätze sind weg. Bei „Wer von uns …?“ gibt es dann keinen Bonus für Tipps.",
       "p6": "Nachvollziehen: In jeder Auflösung steht neben den Chips jedes Spielers ein kleines Ausrufezeichen. Tippe darauf, dann siehst du, was er gesetzt hat und woraus sich seine Chips zusammensetzen, zum Beispiel „Platz 1 +150“."
     },
     "plaetze": {
       "titel": "Chips nach Platz",
-      "p1": "In Innere Uhr, Höher oder tiefer, Chipturm, Ruhige Hand, „Was fehlt?“ und Buchstabensalat bekommen mehrere Plätze Chips. Wie viele, hängt davon ab, wie viele ihr seid.",
+      "p1": "In Innere Uhr, Höher oder tiefer, Zeitstrahl, Chipturm, Ruhige Hand, „Was fehlt?“ und Buchstabensalat bekommen mehrere Plätze Chips. Wie viele, hängt davon ab, wie viele ihr seid.",
       "wahl": "So viele Spieler seid ihr",
-      "p2": "Wer falsch liegt oder nichts schafft, bekommt nichts. Liegen mehrere gleichauf, teilen sie sich die Chips ihres Platzes. Im Spiel zeigt die Spielkarte immer die Chips für eure Spielerzahl."
+      "p2": "Wer falsch liegt oder nichts schafft, bekommt nichts. Liegen mehrere gleichauf, legen sie die Chips der Plätze zusammen, die sie belegen, und teilen sie: Zwei Erste bei 8 Spielern bekommen (150 + 110) : 2 = 130. Was geteilt oder anteilig berechnet wird, ist immer auf 5 abgerundet. Im Spiel zeigt die Spielkarte immer die Chips für eure Spielerzahl."
     },
     "joker": {
       "titel": "Joker",
-      "p1": "Jeder zieht zu Beginn eine Joker-Karte. Zeit halbieren: Ein Gegner hat nur die halbe Zeit (nur Schätz & Wette, Fachgebiet und Höher oder tiefer). Taschendieb: Du spielst normal mit und nimmst einem Gegner die Hälfte von dem weg, was er in der Runde gewinnt, höchstens 300. Doppelter Einsatz: Deine Gewinne der Runde zählen doppelt, Verluste einfach. Veto: Das angesagte Spiel wird gegen ein anderes getauscht.",
+      "p1": "Jeder zieht zu Beginn eine Joker-Karte. Zeit halbieren: Ein Gegner hat nur die halbe Zeit (nur Schätz & Wette, Fachgebiet und Höher oder tiefer). Taschendieb: Du spielst normal mit und nimmst einem Gegner die Hälfte von dem weg, was er in der Runde gewinnt, höchstens 300. Doppelter Einsatz: Deine Gewinne der Runde zählen doppelt, Verluste einfach; in der Chaos-Runde „Alles doppelt“ zählen deine Gewinne dreifach. Veto: Das angesagte Spiel wird gegen ein anderes getauscht.",
       "p2": "Einsetzen: vor einer Runde auf der Spielkarte oder im Banner „Joker einsetzen“ tippen. Einmal pro Partie, nie im Finale.",
       "p3": "Ohne Joker spielen: in den Hausregeln ausschalten."
     },
@@ -1358,7 +1358,7 @@
     "setzenOhne": "Ohne Wette weiter",
     "bereit": "Gib das Handy {{name}}.",
     "bereitText": "Du bekommst ein Ereignis ohne Jahr. Tippe die Lücke in deinem Zeitstrahl an, in die es gehört. Richtig: Es bleibt mit Jahr liegen. Falsch: Es fliegt raus. Du hast 30 Sekunden.",
-    "chips": "Die meisten Ereignisse +300.",
+    "chips": "Platz 1 +300, dahinter je nach Spielerzahl weitere Plätze.",
     "los": "Los, {{name}}!",
     "zugVon": "Zug {{nummer}} von {{anzahl}}",
     "frage": "Wo gehört das hin?",

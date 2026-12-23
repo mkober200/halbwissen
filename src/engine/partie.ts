@@ -125,6 +125,11 @@ export type PartieZustand = {
   runde: LaufendeRunde | null;
   /** Chipstände vor der laufenden Runde, für „Veränderung“ im Zwischenstand (SPEC 4.4). */
   chipsVorRunde: Record<SpielerId, number>;
+  /**
+   * Was „Doppelter Einsatz“ seit Beginn der laufenden Runde dazugegeben hat; die Chaos-Runde
+   * verdoppelt nur den Rest (DECISIONS.md „Doppelter Einsatz in der Chaos-Runde: dreifach“).
+   */
+  doppeltZusatz?: Record<SpielerId, number>;
   /** Für den Entscheid bei Gleichstand auf den Plätzen 2–5. */
   chipsVorFinale: Record<SpielerId, number> | null;
   /** Wer zu Beginn der laufenden Runde den Rettungsring bekam (SPEC 5). */
@@ -596,15 +601,26 @@ function nachRundenschritt(
     roh && doppelt.size > 0 ? (rundenlogik(runde.id).posten?.(runde.zustand) ?? null) : null;
   const chips = verdopple(roh, doppelt, posten);
   let statistik = z.statistik;
+  let doppeltZusatz = z.doppeltZusatz;
   if (roh && chips && doppelt.size > 0) {
     const extra: Record<SpielerId, Record<string, number>> = {};
+    doppeltZusatz = { ...(doppeltZusatz ?? {}) };
     for (const id of doppelt) {
       const zusatz = (chips[id] ?? 0) - (roh[id] ?? 0);
-      if (roh[id] && zusatz !== 0) extra[id] = { jokerGewinn: zusatz };
+      if (roh[id] && zusatz !== 0) {
+        extra[id] = { jokerGewinn: zusatz };
+        doppeltZusatz[id] = (doppeltZusatz[id] ?? 0) + zusatz;
+      }
     }
     statistik = fuegeStatistikHinzu(statistik, extra);
   }
-  const neu = { ...z, runde, statistik, spieler: wendeChipsAn(z.spieler, chips) };
+  const neu = {
+    ...z,
+    runde,
+    statistik,
+    ...(doppeltZusatz ? { doppeltZusatz } : {}),
+    spieler: wendeChipsAn(z.spieler, chips),
+  };
   if (rundenlogik(runde.id).fertig(runde.zustand)) return rundeBeendet(neu);
   return blockZuEnde(z, neu) ? zumBlockZwischenstand(neu) : neu;
 }
@@ -723,7 +739,10 @@ function mitChaos(z: PartieZustand): PartieZustand {
       z.chipsVorRunde[s.id] === undefined ? [] : [[s.id, z.chipsVorRunde[s.id]!]],
     ),
   );
-  const spieler = wendeChipsAn(z.spieler, chaosWirkung(chaos.regel, rundengewinn(z), vorher));
+  const spieler = wendeChipsAn(
+    z.spieler,
+    chaosWirkung(chaos.regel, rundengewinn(z), vorher, z.doppeltZusatz ?? {}),
+  );
   // Was wirklich ankam (der Chipstand fällt nie unter 0).
   const wirkung: Record<SpielerId, number> = {};
   for (const [i, s] of spieler.entries()) {
@@ -777,6 +796,7 @@ function setzeFort(z: PartieZustand): PartieZustand {
     spieler,
     rettungsring,
     chipsVorRunde: chipsVon(z.spieler),
+    doppeltZusatz: {},
     phase: 'spiel',
     bereit: [],
   };
@@ -833,6 +853,7 @@ function starteRunde(z: PartieZustand): PartieZustand {
     spieler,
     wartend: [],
     chipsVorRunde: chipsVon(vorher),
+    doppeltZusatz: {},
     chipsVorFinale: plan.id === 'finale' ? chipsVon(spieler) : z.chipsVorFinale,
     rettungsring,
     phase: 'spiel',

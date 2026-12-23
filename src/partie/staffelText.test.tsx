@@ -20,7 +20,7 @@ describe('Chips nach Platz als Text', () => {
   it('zählt die Plätze der Spielerzahl auf und fasst gleiche Beträge zusammen', () => {
     expect(plaetzeText(t, 150, 4)).toBe('1. +150, 2. +75');
     expect(plaetzeText(t, 150, 6)).toBe('1. +150, 2. +90, 3. +45');
-    expect(plaetzeText(t, 150, 9)).toBe('1. +150, 2. +115, 3. +75, 4. und 5. je +30');
+    expect(plaetzeText(t, 150, 9)).toBe('1. +150, 2. +110, 3. +75, 4. und 5. je +30');
     expect(plaetzeText(t, 300, 3)).toBe('1. +300, 2. +150');
   });
 

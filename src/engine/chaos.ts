@@ -5,6 +5,7 @@
  * Runde auf, vor dem Taschendieb.
  */
 import { CHAOS } from './scoring';
+import { ab5 } from './staffel';
 import type { SpielerId } from './typen';
 import { Zufall } from './zufall';
 
@@ -98,17 +99,24 @@ function platzAbseits(liste: readonly number[], belegt: readonly number[]): numb
 /**
  * Was die Regel jedem zusätzlich gibt (negativ = nimmt), aus dem Rundengewinn `gewinn` (Chips am
  * Ende minus Chips zu Beginn, ohne Rettungsring) und dem Chipstand vor der Runde `vorher`.
+ *
+ * `jokerZusatz`: was „Doppelter Einsatz“ in dieser Runde dazugegeben hat. „Alles doppelt“ und
+ * „Aufholjagd“ verdoppeln nur den Gewinn ohne diesen Zusatz, damit sich beide addieren statt
+ * multiplizieren: Gewinne zählen mit dem Joker dreifach, nicht vierfach (DECISIONS.md „Doppelter
+ * Einsatz in der Chaos-Runde: dreifach statt vierfach“).
  */
 export function chaosWirkung(
   regel: ChaosRegel,
   gewinn: Readonly<Record<SpielerId, number>>,
   vorher: Readonly<Record<SpielerId, number>>,
+  jokerZusatz: Readonly<Record<SpielerId, number>> = {},
 ): Record<SpielerId, number> {
   const ids = Object.keys(gewinn);
   const wirkung: Record<SpielerId, number> = {};
+  const ohneJoker = (id: SpielerId) => (gewinn[id] ?? 0) - (jokerZusatz[id] ?? 0);
   switch (regel) {
     case 'allesDoppelt':
-      for (const id of ids) if (gewinn[id]) wirkung[id] = gewinn[id]!;
+      for (const id of ids) if (ohneJoker(id)) wirkung[id] = ohneJoker(id);
       break;
     case 'sicherheitsnetz':
       for (const id of ids) if ((gewinn[id] ?? 0) < 0) wirkung[id] = -gewinn[id]!;
@@ -120,7 +128,8 @@ export function chaosWirkung(
       const haelfte = Math.ceil(mitStand.length / 2);
       for (const id of mitStand) {
         const davor = mitStand.filter((x) => vorher[x]! > vorher[id]!).length;
-        if (davor >= haelfte && (gewinn[id] ?? 0) > 0) wirkung[id] = gewinn[id]!;
+        if (davor >= haelfte && (gewinn[id] ?? 0) > 0 && ohneJoker(id) > 0)
+          wirkung[id] = ohneJoker(id);
       }
       break;
     }
@@ -128,8 +137,8 @@ export function chaosWirkung(
       const bester = Math.max(0, ...ids.map((id) => gewinn[id] ?? 0));
       if (bester <= 0) break;
       const sieger = ids.filter((id) => gewinn[id] === bester);
-      // Gleiche teilen den Bonus, abgerundet auf 10.
-      const jeder = Math.floor(CHAOS.jackpot / sieger.length / 10) * 10;
+      // Gleiche teilen den Bonus, abgerundet auf 5 (vorher auf 10).
+      const jeder = ab5(CHAOS.jackpot / sieger.length);
       if (jeder > 0) for (const id of sieger) wirkung[id] = jeder;
       break;
     }

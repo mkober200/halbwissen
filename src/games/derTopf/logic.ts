@@ -37,11 +37,11 @@ export type DerTopfZustand = {
 
 export type DerTopfAktion = { typ: 'einzahlen'; spieler: SpielerId; betrag: number };
 
-/** Anteil pro Kopf: Topf × 2 geteilt durch alle, auf die nächste Zehnerzahl aufgerundet. */
+/** Anteil pro Kopf: Topf × 2 geteilt durch alle, auf 5 abgerundet. */
 export function anteil(summe: number, anzahl: number): number {
   if (anzahl <= 0 || summe <= 0) return 0;
   const roh = (summe * DER_TOPF.faktor) / anzahl;
-  return Math.ceil(roh / DER_TOPF.aufrunden) * DER_TOPF.aufrunden;
+  return Math.floor(roh / DER_TOPF.abrunden) * DER_TOPF.abrunden;
 }
 
 /** Was ein Spieler bisher bekommen minus gegeben hat (abgeschlossene Runden). */

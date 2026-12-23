@@ -362,8 +362,9 @@ describe('Taschendieb (DECISIONS.md â€žJoker: Taschendieb statt Ergebnis klauenâ
       chips: { s1: 75, s2: -75 },
       beute: { s1: 75 },
     });
-    // Ungerade: abgerundet, der Rest bleibt beim Ziel.
-    expect(taschendiebBeute({ s2: 15 }, paare).chips).toEqual({ s1: 7, s2: -7 });
+    // Geht es nicht auf: auf 5 abgerundet, der Rest bleibt beim Ziel.
+    expect(taschendiebBeute({ s2: 15 }, paare).chips).toEqual({ s1: 5, s2: -5 });
+    expect(taschendiebBeute({ s2: 175 }, paare).chips).toEqual({ s1: 85, s2: -85 });
     expect(taschendiebBeute({ s2: 900 }, paare).chips).toEqual({ s1: 300, s2: -300 });
   });
 

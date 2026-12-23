@@ -5,6 +5,7 @@
  */
 import { type Posten, type PostenListe, postenSumme } from './posten';
 import { TASCHENDIEB } from './scoring';
+import { ab5 } from './staffel';
 import type { ChipAenderung, SpielerId } from './typen';
 import { Zufall } from './zufall';
 
@@ -145,8 +146,10 @@ export function taschendiebBeute(
   for (const [ziel, diebe] of diebeNach) {
     const plus = gewinn[ziel] ?? 0;
     if (plus <= 0) continue;
-    const gesamt = Math.min(Math.floor(plus * TASCHENDIEB.anteil), TASCHENDIEB.hoechstens);
-    const jeder = Math.floor(gesamt / diebe.length);
+    // Immer auf 5 abgerundet (DECISIONS.md „Chips: Gleichstand teilt die belegten Plätze, immer
+    // auf 5 abrunden“).
+    const gesamt = Math.min(ab5(plus * TASCHENDIEB.anteil), TASCHENDIEB.hoechstens);
+    const jeder = ab5(gesamt / diebe.length);
     if (jeder <= 0) continue;
     chips[ziel] = (chips[ziel] ?? 0) - jeder * diebe.length;
     for (const dieb of diebe) {

@@ -6,7 +6,7 @@
 import type { TFunction } from 'i18next';
 
 import type { RundenId } from '../engine/partie';
-import { BONUS, RUHIGE_HAND, ZEITRENNEN } from '../engine/scoring';
+import { BONUS, RUHIGE_HAND, ZEITRENNEN, ZEITSTRAHL } from '../engine/scoring';
 import { boniProPlatz } from '../engine/staffel';
 import { KARTEN } from '../games/karten';
 
@@ -18,6 +18,7 @@ export const STAFFEL_SIEGER = {
   ruhigeHand: RUHIGE_HAND.besterBonus,
   merkDirDas: ZEITRENNEN.sieger,
   buchstabensalat: ZEITRENNEN.sieger,
+  zeitstrahl: ZEITSTRAHL.siegerBonus,
 } as const satisfies Partial<Record<RundenId, number>>;
 
 export type StaffelSpiel = keyof typeof STAFFEL_SIEGER;

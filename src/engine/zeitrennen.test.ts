@@ -1,7 +1,7 @@
 import { werteZeitrennen } from './zeitrennen';
 
 describe('Zeitrennen (DECISIONS.md „3 Aufgaben, Gesamtzeit“)', () => {
-  it('8 Spieler: Plätze 1 bis 5 +150, +115, +75, +30, +30, danach und ohne Treffer nichts', () => {
+  it('8 Spieler: Plätze 1 bis 5 +150, +110, +75, +30, +30, danach und ohne Treffer nichts', () => {
     const w = werteZeitrennen({
       a: 9000,
       b: 7000,
@@ -15,7 +15,7 @@ describe('Zeitrennen (DECISIONS.md „3 Aufgaben, Gesamtzeit“)', () => {
     expect(w.reihe).toEqual(['b', 'a', 'c', 'e', 'f', 'g', 'h']);
     expect(w.erste).toEqual(['b']);
     expect(w.platz).toEqual({ b: 1, a: 2, c: 3, e: 4, f: 5, g: 6, h: 7 });
-    expect(w.bonus).toEqual({ b: 150, a: 115, c: 75, e: 30, f: 30 });
+    expect(w.bonus).toEqual({ b: 150, a: 110, c: 75, e: 30, f: 30 });
   });
 
   it('3 Spieler: +150, +75; wer eine Aufgabe nicht geschafft hat, bekommt nichts, der Nächste rückt auf', () => {

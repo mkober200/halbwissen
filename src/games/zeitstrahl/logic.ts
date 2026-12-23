@@ -155,8 +155,8 @@ export const richtigGelegt = (z: ZeitstrahlZustand, id: SpielerId) =>
 
 function aufloesen(z: ZeitstrahlZustand): Schrittergebnis<ZeitstrahlZustand> {
   const werte = Object.fromEntries(z.teilnehmer.map((id) => [id, anzahl(z, id)]));
-  // Nur der Beste bekommt den Bonus, Gleichstand teilt (DECISIONS.md „Chips nach Platz: nach
-  // Spielerzahl“: Zeitstrahl ist ein Wissensspiel). Wer kein Ereignis richtig gelegt hat, hat nur
+  // Chips nach Platz wie bei Höher oder tiefer (DECISIONS.md „Zeitstrahl: Chips nach Platz“;
+  // vorher nur der Beste). Wer kein Ereignis richtig gelegt hat, hat nur
   // sein Start-Ereignis und bekommt keinen Platz (DECISIONS.md „Zeitstrahl: nur richtig gelegte
   // Ereignisse zählen“); liegt niemand richtig, gibt es keinen Sieger.
   const mitTreffer = Object.fromEntries(
@@ -165,6 +165,7 @@ function aufloesen(z: ZeitstrahlZustand): Schrittergebnis<ZeitstrahlZustand> {
   const staffel = werteStaffel(mitTreffer, {
     sieger: ZEITSTRAHL.siegerBonus,
     kleinerBesser: false,
+    spielerzahl: z.teilnehmer.length,
   });
   const { erste, bonus } = staffel;
   const chips = addiere(bonus, werteSiegerwetten(z.wetten, erste));

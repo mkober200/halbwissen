@@ -122,7 +122,7 @@ describe('Zeitstrahl (SPEC 6.2, DECISIONS.md)', () => {
     expect([...jahre].sort((a, b) => a - b)).toEqual(jahre);
   });
 
-  it('jeder spielt seine Serie; nur der Beste +300, Wetten doppelt', () => {
+  it('jeder spielt seine Serie; Chips nach Platz (3 Spieler: +300, +150), Wetten doppelt', () => {
     let z = spieleRunde(zeitstrahl, neu(), spieler, [
       { typ: 'wette', spieler: 's1', auf: 's1', einsatz: 100 },
       { typ: 'wette', spieler: 's2', auf: 's3', einsatz: 50 },
@@ -138,7 +138,8 @@ describe('Zeitstrahl (SPEC 6.2, DECISIONS.md)', () => {
     expect(z.ergebnis).toMatchObject({
       anzahl: { s1: 6, s2: 4, s3: 1 },
       erste: ['s1'],
-      chips: { s1: 300 + 100, s2: -50 },
+      // s2 ist Zweiter: +150, Wette auf s3 (50) verloren. s3 hat nichts richtig: kein Platz.
+      chips: { s1: 300 + 100, s2: 150 - 50 },
     });
     expect(zeitstrahl.statistik(z)).toEqual({
       s1: { richtigWissen: 5, einsatzSumme: 100 },
@@ -147,14 +148,15 @@ describe('Zeitstrahl (SPEC 6.2, DECISIONS.md)', () => {
     expect(zeitstrahl.fertig(tu(z, { typ: 'weiter' }))).toBe(true);
   });
 
-  it('endet, wenn alle ihre Züge gemacht haben; Gleichstand teilt den Bonus', () => {
+  it('endet, wenn alle ihre Züge gemacht haben; Gleichstand teilt Platz 1 und 2', () => {
     let z = gewettet();
     z = serie(z, 's1', (i) => i < 2);
     z = serie(z, 's2', (i) => i < 2);
     z = serie(z, 's3', () => false);
     expect(z.schritt).toBe('aufloesung');
     expect(z.ergebnis).toMatchObject({ anzahl: { s1: 3, s2: 3, s3: 1 }, erste: ['s1', 's2'] });
-    expect(z.ergebnis!.chips).toEqual({ s1: 150, s2: 150 });
+    // (300 + 150) : 2 = 225 je.
+    expect(z.ergebnis!.chips).toEqual({ s1: 225, s2: 225 });
   });
 
   it('liegt niemand richtig, gibt es keinen Sieger, keine Chips, und alle Wetten sind verloren', () => {

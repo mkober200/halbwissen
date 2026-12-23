@@ -11,11 +11,11 @@ describe('Chips nach Platz (DECISIONS.md „nach Spielerzahl“)', () => {
     expect(anteile()).toEqual([1]);
   });
 
-  it('rechnet die Staffel für alle Siegerboni, auf 5 gerundet', () => {
+  it('rechnet die Staffel für alle Siegerboni, auf 5 abgerundet', () => {
     const reihe = (sieger: number, n: number) =>
       [0, 1, 2, 3, 4, 5].map((i) => platzBonus(sieger, i, n));
     expect(reihe(100, 12)).toEqual([100, 75, 50, 20, 20, 0]);
-    expect(reihe(150, 8)).toEqual([150, 115, 75, 30, 30, 0]);
+    expect(reihe(150, 8)).toEqual([150, 110, 75, 30, 30, 0]);
     expect(reihe(300, 8)).toEqual([300, 225, 150, 60, 60, 0]);
     expect(reihe(150, 6)).toEqual([150, 90, 45, 0, 0, 0]);
     expect(reihe(300, 5)).toEqual([300, 180, 90, 0, 0, 0]);
@@ -34,7 +34,7 @@ describe('Chips nach Platz (DECISIONS.md „nach Spielerzahl“)', () => {
     expect(klein.zweite).toEqual(['a']);
   });
 
-  it('Gleichstand teilt den Bonus des Platzes, danach kommt der übernächste Platz', () => {
+  it('Gleichstand legt die belegten Plätze zusammen und teilt, danach kommt der übernächste Platz', () => {
     const w = werteStaffel(
       { a: 5, b: 5, c: 6 },
       { sieger: 100, kleinerBesser: true, spielerzahl: 8 },
@@ -42,11 +42,25 @@ describe('Chips nach Platz (DECISIONS.md „nach Spielerzahl“)', () => {
     expect(w.erste).toEqual(['a', 'b']);
     expect(w.zweite).toEqual([]);
     expect(w.platz).toEqual({ a: 1, b: 1, c: 3 });
-    expect(w.bonus).toEqual({ a: 50, b: 50, c: 50 });
+    // (100 + 75) : 2 = 87,5 → 85 je, dann Platz 3.
+    expect(w.bonus).toEqual({ a: 85, b: 85, c: 50 });
+    // Zwei Zweite: (75 + 50) : 2 = 62,5 → 60.
     expect(
       werteStaffel({ a: 1, b: 2, c: 2 }, { sieger: 100, kleinerBesser: true, spielerzahl: 8 })
         .bonus,
-    ).toEqual({ a: 100, b: 35, c: 35 });
+    ).toEqual({ a: 100, b: 60, c: 60 });
+    // Das Beispiel aus der Anleitung: zwei Erste bei 8 Spielern (150 + 110) : 2 = 130.
+    expect(
+      werteStaffel({ a: 9, b: 9, c: 5 }, { sieger: 150, kleinerBesser: false, spielerzahl: 8 })
+        .bonus,
+    ).toEqual({ a: 130, b: 130, c: 75 });
+    // Drei gleichauf an der Grenze (Plätze 4 bis 6 von 5 bezahlten): (30 + 30 + 0) : 3 = 20.
+    expect(
+      werteStaffel(
+        { a: 1, b: 2, c: 3, d: 4, e: 4, f: 4 },
+        { sieger: 150, kleinerBesser: true, spielerzahl: 8 },
+      ).bonus,
+    ).toEqual({ a: 150, b: 110, c: 75, d: 20, e: 20, f: 20 });
     // Nur der Sieger: zwei Gleiche teilen sich den Bonus.
     expect(werteStaffel({ a: 1, b: 1, c: 2 }, { sieger: 150, kleinerBesser: true }).bonus).toEqual({
       a: 75,
@@ -82,7 +96,7 @@ describe('Boni aller Plätze für die Erklärung (Spielkarte, Anleitung)', () =>
   it('nennt genau die Beträge, die auch gewertet werden', () => {
     expect(boniProPlatz(150, 3)).toEqual([150, 75]);
     expect(boniProPlatz(150, 6)).toEqual([150, 90, 45]);
-    expect(boniProPlatz(150, 10)).toEqual([150, 115, 75, 30, 30]);
+    expect(boniProPlatz(150, 10)).toEqual([150, 110, 75, 30, 30]);
     expect(boniProPlatz(300, 5)).toEqual([300, 180, 90]);
     expect(boniProPlatz(100, 12)).toEqual([100, 75, 50, 20, 20]);
     for (const zahl of [3, 4, 5, 7, 8, 12])

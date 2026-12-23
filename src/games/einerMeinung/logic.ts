@@ -9,7 +9,7 @@
  */
 import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
 import { bisHier, durchgangAus, ichZuerst, nurEigene, offeneSpieler } from '../../engine/minispiel';
-import type { Posten } from '../../engine/posten';
+import { gedeckelterPosten, type Posten } from '../../engine/posten';
 import { EINER_MEINUNG } from '../../engine/scoring';
 import { levenshtein, normalisiere, toleranz } from '../../content/antwort';
 import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
@@ -145,11 +145,17 @@ export function eigeneAntwort(gruppe: Gruppe, spieler: SpielerId): string {
   return gruppe.texte[gruppe.spieler.indexOf(spieler)] ?? gruppe.anzeige;
 }
 
-/** Chips: +50 pro anderem Spieler in derselben Gruppe, ohne Obergrenze. */
+/**
+ * Chips: +50 pro anderem Spieler in derselben Gruppe, höchstens +200 pro Frage (DECISIONS.md
+ * „Einer Meinung: höchstens +200 pro Frage“).
+ */
 export function chipsFuer(gruppen: readonly Gruppe[]): ChipAenderung {
   const chips: Record<SpielerId, number> = {};
   for (const g of gruppen) {
-    const wert = EINER_MEINUNG.proGleichem * (g.spieler.length - 1);
+    const wert = Math.min(
+      EINER_MEINUNG.proGleichem * (g.spieler.length - 1),
+      EINER_MEINUNG.hoechstensProFrage,
+    );
     if (wert <= 0) continue;
     for (const id of g.spieler) chips[id] = wert;
   }
@@ -158,7 +164,7 @@ export function chipsFuer(gruppen: readonly Gruppe[]): ChipAenderung {
 
 /**
  * Posten der Auflösung (DECISIONS.md „Info-Knopf: Chips nach Posten“): „+50 für jeden mit
- * derselben Antwort“.
+ * derselben Antwort“, darüber „Mehr als 200 gibt es hier nicht“.
  */
 export function postenFuer(gruppen: readonly Gruppe[]): Record<SpielerId, Posten[]> {
   const posten: Record<SpielerId, Posten[]> = {};
@@ -166,7 +172,9 @@ export function postenFuer(gruppen: readonly Gruppe[]): Record<SpielerId, Posten
     const andere = g.spieler.length - 1;
     const betrag = EINER_MEINUNG.proGleichem * andere;
     if (betrag <= 0) continue;
-    for (const id of g.spieler) posten[id] = [{ art: 'gleicheAntwort', betrag, anzahl: andere }];
+    const eintrag: Posten = { art: 'gleicheAntwort', betrag, anzahl: andere };
+    for (const id of g.spieler)
+      posten[id] = gedeckelterPosten(eintrag, EINER_MEINUNG.hoechstensProFrage);
   }
   return posten;
 }

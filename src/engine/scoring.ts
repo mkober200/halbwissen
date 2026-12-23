@@ -259,7 +259,7 @@ export const RUHIGE_HAND = {
 
 /** Zeitstrahl (SPEC 6.2, DECISIONS.md „Zeitstrahl: Ablauf und Sonderfälle“). */
 export const ZEITSTRAHL = {
-  /** Für die meisten liegenden Ereignisse; nur der Beste, Gleichstand teilt. */
+  /** Platz 1 (meiste richtig gelegte Ereignisse), die anderen Plätze nach `STAFFEL`. */
   siegerBonus: 300,
   /** Die Runde endet, sobald jemand so viele Ereignisse liegen hat (Start-Ereignis zählt mit). */
   ziel: 6,
@@ -390,7 +390,11 @@ export const ERFUNDENE_WAHRHEIT = {
 export const EINER_MEINUNG = {
   /** Pro anderem Spieler mit derselben Antwort (DECISIONS.md „Chip-Balance: gute Runde etwa 150“: 50, vorher 30). */
   proGleichem: 50,
-  // Keine Obergrenze mehr (DECISIONS.md „Einer Meinung: keine Obergrenze“).
+  /**
+   * Höchstens so viel pro Frage und Spieler (DECISIONS.md „Einer Meinung: höchstens +200 pro
+   * Frage“; ersetzt „keine Obergrenze“). Betrifft erst Gruppen ab 6 gleichen Antworten.
+   */
+  hoechstensProFrage: 200,
   /** Fragen pro Auftritt; ab 6 Spielern weniger (am einen Handy und in der Lobby). */
   fragen: 3,
   fragenViele: 2,
@@ -474,8 +478,11 @@ export const DER_TOPF = {
   max: WETT_MAX,
   schritt: WETT_SCHRITT,
   vorwahl: WETT_VORWAHL,
-  /** Geht der Anteil nicht auf, wird er auf die nächste Zehnerzahl aufgerundet. */
-  aufrunden: 10,
+  /**
+   * Geht der Anteil nicht auf, wird er auf 5 abgerundet (DECISIONS.md „Chips: Gleichstand teilt
+   * die belegten Plätze, immer auf 5 abrunden“; vorher auf die nächste Zehnerzahl aufgerundet).
+   */
+  abrunden: 5,
   /** Geheim einzahlen. */
   einzahlenMs: 30_000,
 } as const;

@@ -33,7 +33,7 @@ describe('Anleitung', () => {
       /Innere Uhr, Chipturm, Ruhige Hand.*1\. \+150, 2\. \+90, 3\. \+45$/,
     );
     expect(screen.getByTestId('anleitung-plaetze-300')).toHaveTextContent(
-      /Höher oder tiefer.*1\. \+300, 2\. \+180, 3\. \+90$/,
+      /Höher oder tiefer, Zeitstrahl.*1\. \+300, 2\. \+180, 3\. \+90$/,
     );
     await fireEvent.press(screen.getByLabelText('3–4'));
     // Merk dir das und Buchstabensalat haben seit „Chip-Balance“ denselben Siegerbonus wie Innere Uhr.
@@ -43,7 +43,7 @@ describe('Anleitung', () => {
     );
     await fireEvent.press(screen.getByLabelText('8–12'));
     expect(screen.getByTestId('anleitung-plaetze-150')).toHaveTextContent(
-      /1\. \+150, 2\. \+115, 3\. \+75, 4\. und 5\. je \+30$/,
+      /1\. \+150, 2\. \+110, 3\. \+75, 4\. und 5\. je \+30$/,
     );
   });
 });

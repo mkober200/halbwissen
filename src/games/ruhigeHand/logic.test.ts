@@ -100,7 +100,7 @@ describe('Ruhige Hand (DECISIONS.md)', () => {
     z = tu(z, drin('s2', 7000));
     z = tu(z, drin('s3', 2000));
     expect(z.ergebnis).toMatchObject({ erste: ['s1', 's2'], zweite: [] });
-    expect(z.ergebnis!.chips).toEqual({ s1: 75, s2: 75 - 50 });
+    expect(z.ergebnis!.chips).toEqual({ s1: 110, s2: 110 - 50 });
   });
 
   it('niemand im Ziel: keine Chips, kein Sieger', () => {

@@ -191,12 +191,12 @@ describe('Buchstabensalat (SPEC 6.22, DECISIONS.md)', () => {
     ]);
   });
 
-  it('Gleichstand vorn: beide je +75', () => {
+  it('Gleichstand vorn: Platz 1 und 2 zusammen geteilt, (150 + 75) : 2 → je +110', () => {
     let z = start();
     z = dreiWoerter(z, 's1', [1000, 1000, 1000]);
     z = dreiWoerter(z, 's2', [1500, 1000, 500]);
     z = dreiWoerter(z, 's3', [null, null, null]);
-    expect(z.ergebnis!.chips).toEqual({ s1: 75, s2: 75 });
+    expect(z.ergebnis!.chips).toEqual({ s1: 110, s2: 110 });
   });
 
   it('zeigt das Wort nie unter dem geheimen Schlüssel, gespielte Wörter als „gesucht“', () => {

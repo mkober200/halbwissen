@@ -164,12 +164,12 @@ describe('Chaos-Regeln (Wirkung auf den Rundengewinn)', () => {
     expect(chaosWirkung('aufholjagd', { a: 50, b: 50 }, { a: 1, b: 1 })).toEqual({});
   });
 
-  it('Jackpot: +200 für den Rundenbesten, Gleiche teilen abgerundet auf 10', () => {
+  it('Jackpot: +200 für den Rundenbesten, Gleiche teilen abgerundet auf 5', () => {
     expect(chaosWirkung('jackpot', gewinn, vorher)).toEqual({ a: CHAOS.jackpot });
     expect(chaosWirkung('jackpot', { a: 50, b: 50, c: 50 }, vorher)).toEqual({
-      a: 60,
-      b: 60,
-      c: 60,
+      a: 65,
+      b: 65,
+      c: 65,
     });
     expect(chaosWirkung('jackpot', { a: 0, b: -20 }, vorher)).toEqual({});
   });
@@ -209,10 +209,25 @@ describe('Chaos-Runde in der Partie', () => {
     expect(deltas(z)).toEqual({ s1: -90, s2: 710, s3: 150, s4: 0 });
   });
 
-  it('Doppelter Einsatz und Alles doppelt addieren sich', () => {
+  it('Doppelter Einsatz und Alles doppelt addieren sich: Gewinne dreifach, nicht vierfach', () => {
     let z = mitKarte(mitChaosJetzt(partie(), 'allesDoppelt'), 'doppelterEinsatz', 's2');
     z = spieleSchaetzWette(tu(z, { typ: 'joker', spieler: 's2' }, { typ: 'losGehts' }));
-    expect(deltas(z).s2).toBe(510 * 4);
+    expect(deltas(z).s2).toBe(510 * 3);
+    // Die anderen bekommen wie immer das Doppelte.
+    expect(deltas(z).s3).toBe(150 * 2);
+  });
+
+  it('Doppelter Einsatz und Aufholjagd: Gewinne dreifach, nicht vierfach', () => {
+    let z = mitKarte(mitChaosJetzt(partie(), 'aufholjagd'), 'doppelterEinsatz', 's3');
+    const vorne: Record<string, number> = { s1: 400, s2: 1200, s3: 500, s4: 1000 };
+    z = { ...z, spieler: z.spieler.map((s) => ({ ...s, chips: vorne[s.id]! })) };
+    z = spieleSchaetzWette(tu(z, { typ: 'joker', spieler: 's3' }, { typ: 'losGehts' }));
+    expect(deltas(z).s3).toBe(150 * 3);
+  });
+
+  it('der Zusatz des Joker zählt nur in seiner Runde', () => {
+    const z = mitKarte(mitChaosJetzt(partie(), 'allesDoppelt'), 'doppelterEinsatz', 's2');
+    expect(tu(z, { typ: 'losGehts' }).doppeltZusatz ?? {}).toEqual({});
   });
 
   it('der Taschendieb rechnet zuletzt, mit dem Chaos-Gewinn', () => {

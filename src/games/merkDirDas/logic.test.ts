@@ -221,7 +221,7 @@ describe('Merk dir das (SPEC 6.21, DECISIONS.md)', () => {
     expect(merkDirDas.fertig(fertig)).toBe(true);
   });
 
-  it('Gleichstand vorn: beide den halben Bonus, Wetten auf die Gleichen zurück', () => {
+  it('Gleichstand vorn: beide teilen Platz 1 und 2, Wetten auf die Gleichen zurück', () => {
     let z = spieleRunde(merkDirDas, mitWetten(), spieler, [
       { typ: 'wette', spieler: 's1', auf: 's1', einsatz: 100 },
       { typ: 'wette', spieler: 's2', auf: 's3', einsatz: 50 },
@@ -231,9 +231,9 @@ describe('Merk dir das (SPEC 6.21, DECISIONS.md)', () => {
     z = dreiAufgaben(z, 's2', [1500, 1500, 0]);
     z = dreiAufgaben(z, 's3', [5000, 5000, 5000]);
     expect(z.ergebnis).toMatchObject({ erste: ['s1', 's2'], platz: { s1: 1, s2: 1, s3: 3 } });
-    // s1: 75 Bonus, Wette zurück; s2: 75 Bonus, Wette auf s3 (50) verloren; s3: Platz 3, bei 3
-    // Spielern ohne Chips.
-    expect(z.ergebnis!.chips).toEqual({ s1: 75, s2: 25 });
+    // s1: Platz 1 und 2 geteilt, (150 + 75) : 2 → 110, Wette zurück; s2: 110, Wette auf s3 (50)
+    // verloren; s3: Platz 3, bei 3 Spielern ohne Chips.
+    expect(z.ergebnis!.chips).toEqual({ s1: 110, s2: 60 });
   });
 
   it('wer eine Aufgabe nicht geschafft hat, bekommt keine Chips', () => {

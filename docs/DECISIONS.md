@@ -3473,3 +3473,42 @@ Format pro Eintrag:
   - **Halbe-halbe zu dritt:** Über den Reglern steht „Mia bekommt“, beim zweiten Regler darunter „Höchstens 200: So viel bleibt nach dem Anteil von Mia.“, die letzte Zeile heißt „Cem bekommt den Rest“.
   - **Glaubst du mir?:** Vor jedem Abstimmenden kommt die Weitergabe („Gib das Handy …“). Die Uhr läuft erst, wenn er das Handy hat.
 - **Begründung:** Lars am 23.12.2026 nach dem Android-Test der Testversion 9q: „ja mach alle“, beim Chipturm erst „sehr großzügig, sagen wir 2 Minuten“, dann „mach 45 Sekunden“. Platz 1 bleibt einmalig, weil Lars am 19.12. ausdrücklich keine zwei ersten Plätze wollte („Keine geteilten Plätze“). Der Tausch beim Veto ist selbst gewählt: Er ist der einzige Weg, ohne doppeltes Spiel auszukommen, wenn nur eingeplante Spiele übrig sind (z. B. viele Spiele abgewählt).
+
+## 2026-12-23 · Chips: Gleichstand teilt die belegten Plätze, immer auf 5 abrunden
+
+- **Betrifft:** DECISIONS „Chips nach Platz: nach Spielerzahl“ (Gleichstand), „Chaos-Runde“ (Jackpot), „Joker: Taschendieb statt Ergebnis klauen“, „Der Topf: Ablauf und Sonderfälle“ (Rundung), Anleitung „Chips nach Platz“, `src/engine/staffel.ts`, `src/engine/joker.ts`, `src/engine/chaos.ts`, `src/games/derTopf/logic.ts`
+- **Entscheidung:**
+  - **Gleichstand:** Wer gleichauf liegt, legt die Chips aller Plätze zusammen, die die Gleichen belegen, und teilt sie. Zwei Erste bei 8 Spielern: (150 + 110) : 2 = 130 je (vorher 75 je, weniger als ein einzelner Zweiter). Danach geht es mit dem übernächsten Platz weiter. In Spielen, in denen nur der Beste Chips bekommt, ändert sich nichts (Platz 2 bringt dort 0). Die Ausnahme für „Antwort klauen“ bleibt.
+  - **Rundung:** Alles, was geteilt oder anteilig berechnet wird, ist auf 5 abgerundet: die Plätze nach Spielerzahl (Platz 2 bei 8 bis 12 Spielern in den 150er-Spielen +110 statt +115), geteilte Plätze, der geteilte Jackpot (vorher auf 10), die Beute des Taschendiebs (vorher auf 1), und der Anteil beim Topf (vorher auf die nächste Zehnerzahl aufgerundet). Der Tempobonus bei Umrisse & Flaggen in der Lobby bleibt, wie er ist (nichts wird dort geteilt; abgerundet wären die +40 für sofortiges Tippen kaum zu erreichen).
+  - Anleitung „Chips nach Platz“ nennt beides mit Beispiel.
+  - Spielkarte „Der Topf“:
+    - Prinzip: Gebt in den Topf, und er verdoppelt sich für alle.
+    - 1. Jeder zahlt verdeckt 0 bis 300 Chips in einen gemeinsamen Topf. 2. Der Topf wird verdoppelt und gleich an alle verteilt, auch an die, die nichts gegeben haben. Ihr seht nur die Summe. 3. Nur eine Runde. Erst danach zeigt die App, wer wie viel gegeben hat.
+    - Chips: Dein Anteil am Topf minus das, was du gegeben hast. Geht der Anteil nicht auf, wird er auf 5 abgerundet.
+- **Begründung:** Vorschläge A und E aus dem Android-Test (23.12.2026). Rechnung: wirkt fast nur bei Höher oder tiefer und Chipturm (im Schnitt +3 bis +18 Chips pro Spieler), die Rundung ändert höchstens 5 Chips. Lars: „a,c,d,e“ und vorher „bei E immer auf 5 abrunden und in die Anleitung schreiben“.
+
+## 2026-12-23 · Einer Meinung: höchstens +200 pro Frage
+
+- **Betrifft:** DECISIONS „Einer Meinung: keine Obergrenze“ (überholt), `EINER_MEINUNG.hoechstensProFrage` in `scoring.ts`, Spielkarte, Erklärvideo
+- **Entscheidung:** +50 pro Spieler mit derselben Antwort bleibt, aber höchstens +200 pro Frage und Spieler (ab 5 anderen mit derselben Antwort). Das „!“-Fenster zeigt dann „Mehr als 200 gibt es hier nicht“.
+  - Spielkarte „Einer Meinung“:
+    - Prinzip: Schreibe, was die anderen auch schreiben.
+    - 1. Lies die Frage. 2. Schreibe geheim eine kurze Antwort (45 Sekunden). Das Handy geht verdeckt reihum. 3. Gleiche Antworten werden gezählt. Was dasselbe meint, legt ihr zusammen.
+    - Chips: +50 pro Spieler mit derselben Antwort, höchstens +200 pro Frage.
+- **Begründung:** Vorschlag B aus dem Android-Test: Zu zwölft waren bis zu +550 pro Frage möglich. Rechnung mit echten Antwortmustern: bis 8 Spieler ändert sich fast nichts, bei 12 Spielern im Schnitt 180 statt 200. Lars: „b auch wenn du es für sinnvoll hältst“; Claude hält es für sinnvoll, weil nur die Ausreißer gekappt werden.
+
+## 2026-12-23 · Doppelter Einsatz in der Chaos-Runde: dreifach statt vierfach
+
+- **Betrifft:** DECISIONS „Chaos-Runde“ (Joker), „Aufholjagd: Wer hinten liegt, gewinnt doppelt“, `chaosWirkung` in `src/engine/chaos.ts`, `doppeltZusatz` in `src/engine/partie.ts`, Anleitung „Joker“
+- **Entscheidung:** „Alles doppelt“ und „Aufholjagd“ verdoppeln nur den Gewinn ohne den Zusatz des Doppelten Einsatzes. Joker und Chaos-Regel addieren sich also: Gewinne zählen mit dem Joker dreifach statt vierfach, Verluste bei „Alles doppelt“ weiter doppelt. Beispiel: +400 werden +1.200 statt +1.600. Der Taschendieb rechnet weiter zuletzt.
+- **Begründung:** Vorschlag C aus dem Android-Test (aus +400 wurden +1.600). Rechnung über 10.000 Partien: Der Joker bringt in der Chaos-Runde dann genau so viel dazu wie in jeder anderen Runde; wer ihn dort einsetzt, gewinnt dadurch in 4 statt 7 von 100 Partien. Lars: „a,c,d,e“.
+
+## 2026-12-23 · Zeitstrahl: Chips nach Platz
+
+- **Betrifft:** DECISIONS „Chips nach Platz: nach Spielerzahl“ (Zeitstrahl war dort ein Wissensspiel mit nur einem Besten), „Zeitstrahl: nur richtig gelegte Ereignisse zählen“, `src/games/zeitstrahl/logic.ts`, `src/partie/staffelText.ts`, Anleitung, Erklärvideo
+- **Entscheidung:** Zeitstrahl vergibt Chips nach Platz wie Höher oder tiefer: 3 bis 4 Spieler 300 / 150, 5 bis 7 Spieler 300 / 180 / 90, ab 8 Spielern 300 / 225 / 150 / 60 / 60. Einen Platz hat nur, wer mindestens ein Ereignis richtig gelegt hat. Die Siegerwette bleibt. Die Spielkarte nennt die Beträge passend zur Spielerzahl, die Anleitung zählt Zeitstrahl zu den Spielen mit Chips nach Platz (jetzt sieben).
+  - Spielkarte „Zeitstrahl“:
+    - Prinzip: Lege Ereignisse an die richtige Stelle in der Zeit.
+    - 1. Setze Chips auf den, der am Ende die meisten Ereignisse richtig liegen hat. 2. Du bekommst ein Ereignis ohne Jahr und tippst die Lücke an, in die es gehört. 3. Richtig bleibt liegen, falsch fliegt raus. Jeder macht seine 5 Züge am Stück (ab 7 Spielern 3), dann ist der Nächste dran.
+    - Chips: Platz 1 +300, dahinter je nach Spielerzahl weitere Plätze. Es zählen nur richtig gelegte Ereignisse. Wetten: richtig doppelt, falsch weg.
+- **Begründung:** Vorschlag D aus dem Android-Test: Zwei Spieler mit je 2 richtigen Ereignissen gingen leer aus. Rechnung: im Schnitt pro Spieler 51 statt 31 (6 Spieler), 36 statt 17 (8 Spieler), damit im Mittelfeld der Spiele. Lars: „a,c,d,e“.

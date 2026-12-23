@@ -47,13 +47,13 @@ describe('Der Topf: Anteil', () => {
     expect(anteil(0, 4)).toBe(0);
   });
 
-  it('rundet auf die nächste Zehnerzahl auf, wenn es nicht aufgeht', () => {
-    // 100 × 2 = 200 durch 3 = 66,7 → 70
-    expect(anteil(100, 3)).toBe(70);
-    // 10 × 2 = 20 durch 3 = 6,7 → 10
-    expect(anteil(10, 3)).toBe(10);
-    // 70 × 2 = 140 durch 4 = 35 → 40
-    expect(anteil(70, 4)).toBe(40);
+  it('rundet auf 5 ab, wenn es nicht aufgeht', () => {
+    // 100 × 2 = 200 durch 3 = 66,7 → 65
+    expect(anteil(100, 3)).toBe(65);
+    // 10 × 2 = 20 durch 3 = 6,7 → 5
+    expect(anteil(10, 3)).toBe(5);
+    // 70 × 2 = 140 durch 4 = 35 → 35
+    expect(anteil(70, 4)).toBe(35);
   });
 });
 
