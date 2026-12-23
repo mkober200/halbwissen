@@ -11,7 +11,7 @@ describe('Anleitung', () => {
     await render(<Anleitung />);
     for (const titel of [
       'Worum geht es?',
-      '25 Minispiele in vier Säulen',
+      '26 Minispiele in vier Säulen',
       'So spielt ihr',
       'Ablauf einer Partie',
       'Chips und Einsätze',

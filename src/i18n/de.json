@@ -15,7 +15,7 @@
     "hinweis": "Tippen überspringt das Intro."
   },
   "start": {
-    "saeulenTitel": "25 Minispiele in vier Säulen",
+    "saeulenTitel": "26 Minispiele in vier Säulen",
     "saeuleLabel": "Säule {{name}}",
     "einstellungen": "Einstellungen",
     "spielStarten": "Spiel starten",
@@ -320,7 +320,9 @@
       "summer_one": "{{count}} Summer.",
       "summer_other": "{{count}} Summer.",
       "bilder_one": "{{count}} Bild.",
-      "bilder_other": "{{count}} Bilder."
+      "bilder_other": "{{count}} Bilder.",
+      "botschaften_one": "{{count}} Botschaft.",
+      "botschaften_other": "{{count}} Botschaften."
     }
   },
   "auslosung": {
@@ -484,6 +486,17 @@
       "chips": "Erster richtiger Rater +100, Summer +100, wenn erraten. Fast richtig: je +50.",
       "lobby": {
         "schritt3": "Wer den Titel errät, ruft ihn. Fast richtig (z. B. „Break Free“) zählt halb. Bis zu 2 Summer."
+      }
+    },
+    "emojiBotschaft": {
+      "name": "Emoji-Botschaft",
+      "prinzip": "Du beschreibst einen Begriff mit Emojis, die anderen raten.",
+      "schritt1": "Der Botschafter sieht geheim 2 Begriffe und wählt einen. Bis zu 3-mal neue Vorschläge.",
+      "schritt2": "Er legt höchstens 3 Emojis aus der Auswahl dazu und zeigt sie allen.",
+      "schritt3": "Alle raten 30 Sekunden laut, der Botschafter schweigt und tippt an, wer es zuerst errät. Bis zu 3 Botschafter.",
+      "chips": "Erster richtiger Rater +100, Botschafter +100, wenn erraten.",
+      "lobby": {
+        "schritt3": "Alle raten 30 Sekunden laut, der Botschafter schweigt und tippt an, wer es zuerst errät. Bis zu 2 Botschafter."
       }
     },
     "umrisseFlaggen": {
@@ -752,19 +765,19 @@
       "p2": "Wer wenig weiß, kann trotzdem gewinnen. Am Ende gewinnt, wer die meisten Chips hat."
     },
     "saeulen": {
-      "titel": "25 Minispiele in vier Säulen",
+      "titel": "26 Minispiele in vier Säulen",
       "wissen": "Wissen & Wetten · 9 Spiele",
       "wissenSpiele": "Schätz & Wette, Zeitstrahl, Höher oder tiefer, Top-10-Liste, Exot, Fachgebiet, Umrisse & Flaggen, Fünf Hinweise, Ich trau mir das zu",
       "bluff": "Bluff · 4 Spiele",
       "bluffSpiele": "Erfundene Wahrheit, Wundertüte, Glaubst du mir?, Halbe-halbe",
       "soziales": "Soziales · 5 Spiele",
       "sozialesSpiele": "Wer von uns …?, Kennst du mich?, Einer Meinung, Ganz ehrlich, Der Topf",
-      "skill": "Skill · 7 Spiele",
-      "skillSpiele": "Reaktion, Innere Uhr, Summen, Ruhige Hand, Chipturm, Was fehlt?, Buchstabensalat"
+      "skill": "Skill · 8 Spiele",
+      "skillSpiele": "Reaktion, Innere Uhr, Summen, Emoji-Botschaft, Ruhige Hand, Chipturm, Was fehlt?, Buchstabensalat"
     },
     "modi": {
       "titel": "So spielt ihr",
-      "p1": "Ihr seid 3 bis 12 Spieler im selben Raum. Vier Spiele kommen erst ab 4 Spielern: „Wer von uns …?“, „Ganz ehrlich“, Exot und Einer Meinung. Zu dritt bleiben 21 Spiele.",
+      "p1": "Ihr seid 3 bis 12 Spieler im selben Raum. Vier Spiele kommen erst ab 4 Spielern: „Wer von uns …?“, „Ganz ehrlich“, Exot und Einer Meinung. Zu dritt bleiben 22 Spiele.",
       "p2": "Ein Handy: Es wird herumgereicht oder liegt in der Mitte. Geheimes siehst du erst, wenn du das Handy gedrückt hältst. Kein Internet nötig; ohne Vollversion muss das Handy nach zwei Partien ohne Internet einmal kurz online sein.",
       "p3": "Lobby: Jeder spielt am eigenen Handy. Ihr tretet mit Code, QR-Code oder Link bei. Bis zu 100 Leute können zuschauen."
     },
@@ -806,7 +819,7 @@
     },
     "lobby": {
       "titel": "In der Lobby",
-      "p1": "Alle spielen gleichzeitig am eigenen Handy, darum geht es schneller. Einige Spiele sind dort kürzer: je 2 Fragen bei „Wer von uns …?“, „Ganz ehrlich“ und „Kennst du mich?“, 2 Sprecher bei „Glaubst du mir?“, 2 Summer bei Summen, 2 Begriffe bei Erfundene Wahrheit. Beim Zeitstrahl bekommen alle dieselben Ereignisse, höchstens 7. Bei Höher oder tiefer spielt jeder seine Serie im eigenen Tempo; wer am weitesten kam, seht ihr am Ende.",
+      "p1": "Alle spielen gleichzeitig am eigenen Handy, darum geht es schneller. Einige Spiele sind dort kürzer: je 2 Fragen bei „Wer von uns …?“, „Ganz ehrlich“ und „Kennst du mich?“, 2 Sprecher bei „Glaubst du mir?“, 2 Summer bei Summen, 2 Botschafter bei der Emoji-Botschaft, 2 Begriffe bei Erfundene Wahrheit. Beim Zeitstrahl bekommen alle dieselben Ereignisse, höchstens 7. Bei Höher oder tiefer spielt jeder seine Serie im eigenen Tempo; wer am weitesten kam, seht ihr am Ende.",
       "p2": "Der Host führt durch die Partie: Er tippt auf „Weiter“, und alle Handys gehen mit. Vor jedem Spiel liest jeder die Spielkarte und tippt auf „Ich bin bereit“. Sind alle bereit, geht es los. Nach 30 Sekunden kann der Host auf „Trotzdem starten“ tippen. Joker: Der Host tippt auf „Joker ziehen“, dann zieht jeder am eigenen Handy.",
       "p2b": "Offline: Ist ein Handy 10 Sekunden nicht verbunden, setzt sein Spieler aus, und niemand wartet auf ihn. Ist es wieder da, spielt er ab dem nächsten Spiel mit seinen Chips weiter. Nur wenn sonst weniger als 3 Spieler übrig wären, bleibt er dabei. Der Bildschirm bleibt in der Lobby an.",
       "p4": "Umrisse & Flaggen: Tippe eine von vier Antworten an. 15 Sekunden, ein Versuch. Richtig +20, dazu bis +20 für Tempo. 6 Bilder; wer am Ende die meisten Chips hat, bekommt noch +50.",
@@ -918,7 +931,8 @@
       "raetsel": "Rätsel {{nummer}} von {{anzahl}}",
       "themen": "Thema {{nummer}} von {{anzahl}}",
       "summer": "Summer {{nummer}} von {{anzahl}}",
-      "bilder": "Bild {{nummer}} von {{anzahl}}"
+      "bilder": "Bild {{nummer}} von {{anzahl}}",
+      "botschaften": "Botschaft {{nummer}} von {{anzahl}}"
     },
     "finale": "Finale",
     "endstand": "Endstand",
@@ -962,6 +976,8 @@
         "tempo": "Schnell geantwortet",
         "erraten_one": "Gesummter Song wurde erraten",
         "erraten_other": "{{count}} gesummte Songs wurden erraten",
+        "botschaftErraten_one": "Deine Botschaft wurde erraten",
+        "botschaftErraten_other": "{{count}} Botschaften von dir wurden erraten",
         "gefunden_one": "1 Antwort gefunden",
         "gefunden_other": "{{count}} Antworten gefunden",
         "einzigartig": "Antwort, die sonst niemand hatte",
@@ -1546,6 +1562,41 @@
     "fastRichtig": "Nur fast richtig: halbe Chips",
     "halbErraten": "fast erraten von {{name}} (halbe Chips)",
     "halbGeraten": "hat „{{titel}}“ fast erraten (halbe Chips)"
+  },
+  "emojiBotschaft": {
+    "waehlen": "Suche dir einen Begriff aus.",
+    "waehlenText": "Die anderen dürfen nicht hinschauen. Danach legst du höchstens 3 Emojis dazu.",
+    "neue": "Neue Vorschläge (noch {{anzahl}})",
+    "deinBegriff": "Dein Begriff",
+    "leer": "Leerer Platz",
+    "wegnehmenA11y": "{{emoji}} wieder wegnehmen",
+    "waehleEmojis": "Tippe bis zu 3 Emojis an",
+    "zeigen": "Emojis zeigen",
+    "gruppe": {
+      "menschen": "Menschen",
+      "natur": "Natur",
+      "essen": "Essen",
+      "dinge": "Dinge",
+      "orte": "Orte",
+      "zeichen": "Zeichen"
+    },
+    "botschaftA11y": "Botschaft: {{emojis}}",
+    "raten": "Leg das Handy in die Mitte. Alle raten laut, {{name}} sagt nichts.",
+    "ratenLobby": "Alle raten laut. Du sagst nichts.",
+    "zeitUm": "Zeit um! Hat es jemand erraten?",
+    "werFrage": "Wer hat es zuerst erraten?",
+    "erratenVon": "{{name}} hat es erraten",
+    "waehleRater": "Tippe an, wer es erraten hat",
+    "keiner": "Keiner hat es erraten",
+    "ende": "Erraten: {{anzahl}} von {{gesamt}}",
+    "beschrieb": "beschrieb „{{begriff}}“",
+    "erraten": "erraten von {{name}}",
+    "nichtErraten": "nicht erraten",
+    "keineEmojis": "keine Emojis gelegt",
+    "geraten": "hat „{{begriff}}“ erraten",
+    "lobbySucht": "{{name}} sucht Emojis aus.",
+    "lobbyRatet": "Was meint {{name}}? Ratet laut!",
+    "lobbyWer": "Zeit um! {{name}} tippt an, wer es erraten hat."
   },
   "umrisseFlaggen": {
     "frage": {

@@ -57,6 +57,8 @@ function andereLoesung(wofuer: string, eintrag: MitId, seed: number): MitId {
       return { ...e, jahr: 500 - (e.jahr as number) } as unknown as MitId;
     case 'summen':
       return { ...e, titel: 'Ein anderes Lied' } as unknown as MitId;
+    case 'emojiBotschaft':
+      return { ...e, begriff: 'Ein anderer Begriff' } as unknown as MitId;
     case 'topZehn':
       return {
         ...e,
@@ -239,6 +241,7 @@ function eingeweiht(id: SpielId, z: PartieZustand, spieler: SpielerId): boolean 
     index?: number;
     runden?: { sprecher?: SpielerId }[];
     summer?: SpielerId[];
+    botschafter?: SpielerId[];
     erfinder?: SpielerId[];
   };
   if (id === 'glaubstDuMir') {
@@ -247,6 +250,7 @@ function eingeweiht(id: SpielId, z: PartieZustand, spieler: SpielerId): boolean 
     );
   }
   if (id === 'summen') return zustand.summer?.[zustand.index ?? 0] === spieler;
+  if (id === 'emojiBotschaft') return zustand.botschafter?.[zustand.index ?? 0] === spieler;
   // Höher oder tiefer in der Lobby: Wer einen Vergleich beantwortet hat, sieht dessen Werte; dass
   // spätere verdeckt bleiben, prüft logic.test („jedes Handy sieht nur die eigene Serie“).
   if (id === 'hoeherOderTiefer') {
@@ -273,6 +277,7 @@ const MIT_LOESUNG = (
     'hoeherOderTiefer',
     'zeitstrahl',
     'summen',
+    'emojiBotschaft',
     'topZehn',
     'exot',
     'erfundeneWahrheit',

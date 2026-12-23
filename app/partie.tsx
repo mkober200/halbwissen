@@ -66,6 +66,8 @@ import type { UmrisseFlaggenZustand } from '@/games/umrisseFlaggen/logic';
 import { UmrisseFlaggenRunde } from '@/games/umrisseFlaggen/ui/UmrisseFlaggenRunde';
 import type { SummenZustand } from '@/games/summen/logic';
 import { SummenRunde } from '@/games/summen/ui/SummenRunde';
+import type { EmojiBotschaftZustand } from '@/games/emojiBotschaft/logic';
+import { EmojiBotschaftRunde } from '@/games/emojiBotschaft/ui/EmojiBotschaftRunde';
 import type { ZeitstrahlZustand } from '@/games/zeitstrahl/logic';
 import { ZeitstrahlRunde } from '@/games/zeitstrahl/ui/ZeitstrahlRunde';
 import type { MerkDirDasZustand } from '@/games/merkDirDas/logic';
@@ -302,6 +304,10 @@ function Inhalt({ zustand: z, weiter }: { zustand: PartieZustand; weiter: () => 
           return <ZeitstrahlRunde {...basis} zustand={runde.zustand as ZeitstrahlZustand} />;
         case 'summen':
           return <SummenRunde {...basis} zustand={runde.zustand as SummenZustand} />;
+        case 'emojiBotschaft':
+          return (
+            <EmojiBotschaftRunde {...basis} zustand={runde.zustand as EmojiBotschaftZustand} />
+          );
         case 'umrisseFlaggen':
           return (
             <UmrisseFlaggenRunde {...basis} zustand={runde.zustand as UmrisseFlaggenZustand} />

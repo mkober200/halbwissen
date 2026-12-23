@@ -63,6 +63,7 @@ describe('Gebündelte Inhalte (SPEC 17.8)', () => {
       'derTopf',
       'umrisseFlaggen',
       'summen',
+      'emojiBotschaft',
       'werVonUns',
       'wundertuete',
       'zeitstrahl',

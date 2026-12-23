@@ -72,6 +72,9 @@ import schaetzWette006 from '../../content/schaetzWette/paket-006.json';
 import summen005 from '../../content/summen/paket-005.json';
 import summen006 from '../../content/summen/paket-006.json';
 import summen007 from '../../content/summen/paket-007.json';
+import emojiBotschaft001 from '../../content/emojiBotschaft/paket-001.json';
+import emojiBotschaft002 from '../../content/emojiBotschaft/paket-002.json';
+import emojiBotschaft003 from '../../content/emojiBotschaft/paket-003.json';
 import topZehn003 from '../../content/topZehn/paket-003.json';
 import topZehn004 from '../../content/topZehn/paket-004.json';
 import zeitstrahl005 from '../../content/zeitstrahl/paket-005.json';
@@ -203,6 +206,9 @@ export const GEBUENDELTE_DATEIEN: Readonly<Record<string, unknown>> = {
   'summen/paket-005.json': summen005,
   'summen/paket-006.json': summen006,
   'summen/paket-007.json': summen007,
+  'emojiBotschaft/paket-001.json': emojiBotschaft001,
+  'emojiBotschaft/paket-002.json': emojiBotschaft002,
+  'emojiBotschaft/paket-003.json': emojiBotschaft003,
   'topZehn/paket-003.json': topZehn003,
   'topZehn/paket-004.json': topZehn004,
   'zeitstrahl/paket-005.json': zeitstrahl005,

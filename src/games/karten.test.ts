@@ -69,6 +69,7 @@ const ABSCHNITTE = {
   ichTrauMirDasZu: '',
   halbeHalbe: '',
   derTopf: '',
+  emojiBotschaft: '',
   finale: '## 7. Finale: Alles auf eine Karte',
 } as const;
 

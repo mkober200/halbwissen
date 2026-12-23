@@ -23,11 +23,11 @@ Quiz, Bluff und Chips setzen
 
 ## Kurzbeschreibung (nur Google, 80)
 
-Partyspiel für den Küchentisch: 25 Minispiele, Chips setzen, ein Handy reicht.
+Partyspiel für den Küchentisch: 26 Minispiele, Chips setzen, ein Handy reicht.
 
 ## Werbetext (nur Apple, 170, jederzeit ohne Prüfung änderbar)
 
-Schätzen, bluffen, Freunde durchschauen: 25 Minispiele für 3 bis 12 Leute. Ein Handy reicht, oder jeder spielt auf seinem eigenen.
+Schätzen, bluffen, Freunde durchschauen: 26 Minispiele für 3 bis 12 Leute. Ein Handy reicht, oder jeder spielt auf seinem eigenen.
 
 ## Beschreibung (Apple 4.000, Google 4.000)
 
@@ -38,7 +38,7 @@ SO SPIELT IHR
 • Lobby: Jeder spielt auf seinem eigenen Handy. Einer öffnet einen Raum, die anderen treten mit einem Code bei. Dafür braucht ihr Internet.
 • Kurz, Normal oder Lang: 6, 8 oder 10 Runden. Zum Schluss kommt das Finale, in dem jeder so viele Chips setzt, wie er sich traut.
 
-25 MINISPIELE, ZUM BEISPIEL
+26 MINISPIELE, ZUM BEISPIEL
 • Schätz & Wette: Wie viele Kilometer …? Wer liegt am nächsten dran?
 • Glaubst du mir?: Einer kennt die Wahrheit. Sagt er sie auch?
 • Wer von uns …?: Wer aus der Runde passt am besten? Stimmt geheim ab.
@@ -55,7 +55,7 @@ FÜR JEDE RUNDE DIE PASSENDEN FRAGEN
 • Jedes Spiel erklärt sich in einem kurzen Video, bevor es losgeht.
 
 KOSTENLOS ODER VOLLVERSION
-Alle 25 Spiele sind kostenlos. Nach jeder Partie zeigt die App Werbung. Ohne Vollversion muss das Handy nach zwei Partien ohne Internet einmal kurz online gehen.
+Alle 26 Spiele sind kostenlos. Nach jeder Partie zeigt die App Werbung. Ohne Vollversion muss das Handy nach zwei Partien ohne Internet einmal kurz online gehen.
 
 Die Vollversion ist ein einmaliger Kauf, kein Abo. Sie bringt:
 • keine Werbung, und am einen Handy spielt ihr ohne Internet, so lange ihr wollt,

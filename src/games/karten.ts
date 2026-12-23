@@ -45,5 +45,6 @@ export const KARTEN = {
   ichTrauMirDasZu: schluesselFuer('ichTrauMirDasZu'),
   halbeHalbe: schluesselFuer('halbeHalbe'),
   derTopf: schluesselFuer('derTopf'),
+  emojiBotschaft: schluesselFuer('emojiBotschaft'),
   finale: schluesselFuer('finale'),
 } as const satisfies Record<RundenId, KartenSchluessel>;

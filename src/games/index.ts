@@ -25,6 +25,7 @@ import { halbeHalbe } from './halbeHalbe/logic';
 import { derTopf } from './derTopf/logic';
 import { umrisseFlaggen } from './umrisseFlaggen/logic';
 import { summen } from './summen/logic';
+import { emojiBotschaft } from './emojiBotschaft/logic';
 import { zeitstrahl } from './zeitstrahl/logic';
 
 /** Minispiel ohne festgelegte Typen, für die Engine, die alle gleich behandelt. */
@@ -56,6 +57,7 @@ export const MINISPIELE: Readonly<Record<SpielId, BeliebigesMinispiel>> = {
   ichTrauMirDasZu,
   halbeHalbe,
   derTopf,
+  emojiBotschaft,
 };
 
 export const SPIEL_IDS = Object.keys(MINISPIELE) as SpielId[];

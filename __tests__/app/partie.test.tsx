@@ -259,6 +259,17 @@ async function schritt(): Promise<void> {
         return druecke('sm-erraten');
       }
       return druecke('partie-weiter');
+    case 'emojiBotschaft':
+      if (name?.startsWith('waehlen-')) return druecke('eb-vorschlag-0');
+      if (name?.startsWith('legen-')) {
+        await druecke('eb-emoji-🎢');
+        return druecke('eb-zeigen');
+      }
+      if (name?.startsWith('raten-') || name?.startsWith('wer-')) {
+        await fireEvent.press(within(screen.getByTestId('eb-rater')).getAllByRole('radio')[0]!);
+        return druecke('eb-erraten');
+      }
+      return druecke('partie-weiter');
     case 'chipturm':
       if (name === 'wetten') {
         await druecke('wette-ziel-s1');
@@ -469,6 +480,7 @@ describe('Partie im Ein-Handy-Modus', () => {
       'ruhigeHand',
       'zeitstrahl',
       'summen',
+      'emojiBotschaft',
       'umrisseFlaggen',
       'topZehn',
       'exot',

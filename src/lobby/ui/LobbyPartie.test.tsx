@@ -164,9 +164,9 @@ describe('Partie auf dem eigenen Handy', () => {
             expect(screen.queryByTestId('mein-zug')).toBeNull();
           }
         });
-        // Wundertüte kennt keinen eigenen Zug: Dort bieten alle jederzeit. Beim Summen sind nur
-        // die ausgelosten Summer dran, das muss nicht der Mensch sein.
-        if (rolle === 'gast' && id !== 'wundertuete' && id !== 'summen') {
+        // Wundertüte kennt keinen eigenen Zug: Dort bieten alle jederzeit. Beim Summen und bei der
+        // Emoji-Botschaft sind nur die Ausgelosten dran, das muss nicht der Mensch sein.
+        if (rolle === 'gast' && !['wundertuete', 'summen', 'emojiBotschaft'].includes(id)) {
           expect(eingaben).toBeGreaterThan(0);
         }
       }

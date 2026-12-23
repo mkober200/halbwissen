@@ -18,6 +18,7 @@ import { begriffeAnzahl } from '../games/erfundeneWahrheit/logic';
 import { fragenAnzahl as meinungFragen } from '../games/einerMeinung/logic';
 import { fragenAnzahl as schaetzFragen } from '../games/schaetzWette/logic';
 import { summerAnzahl } from '../games/summen/logic';
+import { botschafterAnzahl } from '../games/emojiBotschaft/logic';
 import { fragenAnzahl as werVonUnsFragen } from '../games/werVonUns/logic';
 import {
   FUENF_HINWEISE,
@@ -28,6 +29,7 @@ import {
   REAKTION,
   RUNDEN,
   SUMMEN,
+  EMOJI_BOTSCHAFT,
   UMRISSE_FLAGGEN,
   ZEITSTRAHL,
 } from './scoring';
@@ -87,6 +89,9 @@ const SCHAETZUNG: Record<SpielId, Schaetzung> = {
   zeitstrahl: (n, m) =>
     (m === 'einHandy' ? n * 7 * 10 : (ZEITSTRAHL.zuegeLobby - 1) * 14) + AUFLOESUNG,
   summen: (n, m) => summerAnzahl(n, m) * (15 + SUMMEN.summenMs / 1000 + 10) + AUFLOESUNG,
+  // Wählen etwa 10 s, Emojis legen etwa 25 s, Raten meist kürzer als die 30 s.
+  emojiBotschaft: (n, m) =>
+    botschafterAnzahl(n, m) * (10 + 25 + (EMOJI_BOTSCHAFT.ratenMs / 1000) * 0.7 + 5) + AUFLOESUNG,
   // Lobby: vier Antworten, 10 s, danach kurz die Lösung.
   umrisseFlaggen: (_n, m) =>
     m === 'einHandy'

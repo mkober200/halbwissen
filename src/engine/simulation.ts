@@ -157,6 +157,8 @@ export function testInhalte(): InhaltsQuelle {
           falsch: ['Anderland', 'Drittland', 'Viertland', 'Fünftland'],
           schwierigkeit: 1,
         } as MitId);
+      } else if (wofuer === 'emojiBotschaft') {
+        liste.push({ id, begriff: 'Ein Testbegriff' } as MitId);
       } else if (wofuer === 'summen') {
         liste.push({ id, titel: 'Ein Testlied', interpret: 'Die Tester' } as MitId);
       } else if (wofuer === 'zeitstrahl') {

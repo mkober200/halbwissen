@@ -6,3 +6,4 @@ android/
 docs/SPEC.md
 CLAUDE.md
 package-lock.json
+src/games/emojiBotschaft/twemoji.ts
