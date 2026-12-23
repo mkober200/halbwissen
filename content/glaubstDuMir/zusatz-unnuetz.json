@@ -803,12 +803,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:unnuetz"],
-    "version": 1,
+    "version": 2,
     "quelle": "Library of Congress, „Who invented the toothbrush?“",
     "behauptung": "Die Zahnbürste mit Borsten wurde in Europa erfunden.",
     "dass": "die Zahnbürste mit Borsten in Europa erfunden wurde",
     "wahr": false,
-    "erklaerung": "Die ersten Bürsten mit Tierborsten an einem Griff sind aus China bekannt, aus dem 15. Jahrhundert. Nach Europa kam die Idee erst später."
+    "erklaerung": "Bürsten mit Tierborsten an einem Griff gab es in China schon im Mittelalter. In Europa setzten sie sich erst ab dem 17. Jahrhundert durch."
   },
   {
     "id": "wou-918035",

@@ -263,12 +263,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:essen"],
-    "version": 1,
+    "version": 2,
     "quelle": "Milchindustrie-Verband; Bundesanstalt für Landwirtschaft und Ernährung",
     "frage": "Wie viele Liter Milch braucht man ungefähr für ein Kilogramm Butter?",
     "antwort": 22,
     "einheit": "Liter",
-    "zusatzfakt": "Übrig bleibt Buttermilch, die man trinken kann."
+    "zusatzfakt": "Übrig bleiben vor allem Magermilch und ein wenig Buttermilch."
   },
   {
     "id": "sw-900319",
@@ -683,13 +683,13 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:essen"],
-    "version": 1,
+    "version": 2,
     "quelle": "Verbraucherzentrale Hamburg (Mogelpackung des Monats); Haribo",
     "stand": 2024,
     "frage": "Wie viele Gramm Fruchtgummi stecken heute in der Standardtüte Haribo Goldbären?",
     "antwort": 175,
     "einheit": "Gramm",
-    "zusatzfakt": "Früher waren es 200 Gramm. Die Tüte wurde kleiner, der Preis nicht."
+    "zusatzfakt": "Bis 2022 waren es 200 Gramm. Die Tüte wurde kleiner, der Preis blieb damals gleich."
   },
   {
     "id": "sw-912022",
@@ -1002,9 +1002,9 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:essen"],
-    "version": 1,
+    "version": 2,
     "quelle": "Bundesinstitut für Risikobewertung (BfR); EFSA",
-    "frage": "Wie viele Male süßer als Haushaltszucker ist der Süßstoff Aspartam ungefähr?",
+    "frage": "Ungefähr wievielmal so süß wie Haushaltszucker ist der Süßstoff Aspartam?",
     "antwort": 200,
     "einheit": "Mal so süß",
     "zusatzfakt": "Darum reichen winzige Mengen, etwa in Light-Getränken."

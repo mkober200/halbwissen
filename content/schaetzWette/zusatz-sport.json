@@ -852,12 +852,12 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:sport"],
-    "version": 1,
+    "version": 2,
     "quelle": "World Rowing",
-    "frage": "Wie viele Meter lang ist die Strecke bei olympischen Ruderrennen?",
+    "frage": "Wie viele Meter lang war die Strecke der Ruderrennen bei den Olympischen Spielen 2024 in Paris?",
     "antwort": 2000,
     "einheit": "Meter",
-    "zusatzfakt": "Ein Männer-Achter schafft sie in etwas mehr als fünf Minuten."
+    "zusatzfakt": "2000 Meter sind die übliche Wettkampfstrecke. 2028 in Los Angeles wird ausnahmsweise nur über 1500 Meter gerudert."
   },
   {
     "id": "sw-910033",

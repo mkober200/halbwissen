@@ -133,7 +133,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:tiere"],
-    "version": 1,
+    "version": 2,
     "quelle": "Senckenberg Gesellschaft für Naturforschung",
     "thema": "Kuriose Meeresbewohner",
     "fragen": [
@@ -142,7 +142,7 @@
         "optionen": [
           "Der Pfeilschwanzkrebs",
           "Der Röhrenwurm",
-          "Die Qualle Turritopsis dohrnii",
+          "Eine winzige Qualle",
           "Die Seegurke"
         ],
         "richtig": 2

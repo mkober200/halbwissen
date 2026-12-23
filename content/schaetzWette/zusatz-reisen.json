@@ -754,13 +754,13 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:reisen"],
-    "version": 1,
+    "version": 2,
     "quelle": "Scandlines",
     "stand": 2025,
     "frage": "Wie viele Minuten dauert die Fährüberfahrt von Puttgarden auf Fehmarn nach Rødby in Dänemark?",
     "antwort": 45,
     "einheit": "Minuten",
-    "zusatzfakt": "Künftig soll ein Tunnel unter dem Fehmarnbelt die Fähre ersetzen."
+    "zusatzfakt": "Unter dem Fehmarnbelt entsteht außerdem ein Tunnel, durch den man später ohne Schiff nach Dänemark kommt."
   },
   {
     "id": "sw-913027",

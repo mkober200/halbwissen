@@ -592,12 +592,12 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:neunziger"],
-    "version": 1,
+    "version": 2,
     "quelle": "Rat für deutsche Rechtschreibung",
-    "behauptung": "Seit der Rechtschreibreform schreibt man „Schifffahrt“ mit nur zwei f.",
-    "dass": "man seit der Rechtschreibreform „Schifffahrt“ mit nur zwei f schreibt",
+    "behauptung": "Seit der Rechtschreibreform schreibt man das Wort für den Verkehr mit Schiffen mit nur zwei f.",
+    "dass": "man seit der Rechtschreibreform das Wort für den Verkehr mit Schiffen mit nur zwei f schreibt",
     "wahr": false,
-    "erklaerung": "Es ist genau umgekehrt: Vorher waren es zwei f, seit der Reform sind es drei."
+    "erklaerung": "Es ist genau umgekehrt: Vorher schrieb man „Schiffahrt“ mit zwei f, seit der Reform „Schifffahrt“ mit drei."
   },
   {
     "id": "wou-911021",
@@ -718,22 +718,6 @@
     "dass": "Michael Schumacher sein erstes Formel-1-Rennen für Ferrari fuhr",
     "wahr": false,
     "erklaerung": "Er debütierte 1991 in Belgien für das Team Jordan. Seine ersten beiden Titel holte er mit Benetton, erst ab 1996 fuhr er für Ferrari."
-  },
-  {
-    "id": "wou-911029",
-    "spiel": "glaubstDuMir",
-    "kategorie": "Sport",
-    "schwierigkeit": 1,
-    "altersstufe": "familie",
-    "sprache": "de",
-    "tags": ["paket:neunziger"],
-    "version": 1,
-    "quelle": "Women’s Tennis Association (WTA)",
-    "stand": 2026,
-    "behauptung": "Steffi Graf und Andre Agassi sind miteinander verheiratet.",
-    "dass": "Steffi Graf und Andre Agassi miteinander verheiratet sind",
-    "wahr": true,
-    "erklaerung": "Die beiden Tennisstars heirateten 2001 und leben in Las Vegas."
   },
   {
     "id": "wou-911030",

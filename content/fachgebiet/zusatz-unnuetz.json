@@ -381,13 +381,13 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:unnuetz"],
-    "version": 1,
+    "version": 2,
     "quelle": "Duden, Band 11: Redewendungen",
     "thema": "Zahlen in Redewendungen",
     "fragen": [
       {
         "frage": "Auf welcher Wolke schwebt man, wenn man sehr verliebt oder glücklich ist?",
-        "optionen": ["Auf Wolke drei", "Auf Wolke sieben", "Auf Wolke neun", "Auf Wolke zwölf"],
+        "optionen": ["Auf Wolke drei", "Auf Wolke sieben", "Auf Wolke acht", "Auf Wolke zwölf"],
         "richtig": 1
       },
       {

@@ -760,13 +760,13 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:reisen"],
-    "version": 1,
-    "quelle": "Forschungsgemeinschaft Urlaub und Reisen (Reiseanalyse)",
-    "stand": 2024,
-    "behauptung": "Italien ist das beliebteste Auslandsreiseziel der Deutschen, noch vor Spanien.",
-    "dass": "Italien das beliebteste Auslandsreiseziel der Deutschen ist, noch vor Spanien",
+    "version": 2,
+    "quelle": "Forschungsgemeinschaft Urlaub und Reisen (Reiseanalyse 2026)",
+    "stand": 2025,
+    "behauptung": "Bei Urlaubsreisen ab fünf Tagen fahren die Deutschen häufiger nach Italien als nach Spanien.",
+    "dass": "die Deutschen bei Urlaubsreisen ab fünf Tagen häufiger nach Italien als nach Spanien fahren",
     "wahr": false,
-    "erklaerung": "Bei Urlaubsreisen ins Ausland liegt Spanien vorn, Italien folgt auf Platz zwei."
+    "erklaerung": "Bei Urlaubsreisen ab fünf Tagen liegt Spanien klar vorn: Etwa doppelt so viele fahren dorthin wie nach Italien."
   },
   {
     "id": "wou-913032",

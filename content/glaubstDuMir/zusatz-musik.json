@@ -22,12 +22,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:musik"],
-    "version": 1,
+    "version": 2,
     "quelle": "Rammstein (rammstein.de); Der Spiegel",
     "behauptung": "Die Band Rammstein ist nach einem Flugtag-Unglück benannt.",
     "dass": "die Band Rammstein nach einem Flugtag-Unglück benannt ist",
     "wahr": true,
-    "erklaerung": "Bei der Flugschau in Ramstein stürzten 1988 Kunstflugzeuge ab und töteten 70 Menschen. Die Band hängte ein zweites „m“ an."
+    "erklaerung": "Bei der Flugschau in Ramstein stürzten 1988 Kunstflugzeuge ab, 70 Menschen starben. Das zweite „m“ im Bandnamen war laut Gitarrist Paul Landers ein Schreibfehler."
   },
   {
     "id": "wou-900703",
@@ -773,12 +773,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:musik"],
-    "version": 1,
+    "version": 2,
     "quelle": "Encyclopaedia Britannica; Brockhaus",
     "behauptung": "Eine Sinfonie hat immer genau vier Sätze.",
     "dass": "eine Sinfonie immer genau vier Sätze hat",
     "wahr": false,
-    "erklaerung": "Vier sind üblich, aber nicht Pflicht. Beethovens „Pastorale“ hat fünf, Schuberts „Unvollendete“ nur zwei."
+    "erklaerung": "Vier sind üblich, aber nicht Pflicht. Beethovens „Pastorale“ hat zum Beispiel fünf Sätze, Mahlers Dritte sogar sechs."
   },
   {
     "id": "wou-916033",
@@ -1043,11 +1043,11 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:musik"],
-    "version": 1,
+    "version": 2,
     "quelle": "Instrumentenkunde (Brockhaus)",
     "behauptung": "Geigenbögen werden traditionell mit Pferdehaar bespannt.",
     "dass": "Geigenbögen traditionell mit Pferdehaar bespannt werden",
     "wahr": true,
-    "erklaerung": "Meist nimmt man Schweifhaar von Hengsten. Mit Kolophonium eingerieben greift es die Saite."
+    "erklaerung": "Verwendet wird Schweifhaar, gern von Pferden aus kalten Gegenden wie der Mongolei. Mit Kolophonium eingerieben greift es die Saite."
   }
 ]

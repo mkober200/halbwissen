@@ -752,21 +752,6 @@
     "zusatzfakt": "Wenn in Kaliningrad Mitternacht ist, ist es auf Kamtschatka schon 10 Uhr morgens."
   },
   {
-    "id": "sw-918027",
-    "spiel": "schaetzWette",
-    "kategorie": "Alltag & Deutschland",
-    "schwierigkeit": 1,
-    "altersstufe": "familie",
-    "sprache": "de",
-    "tags": ["paket:unnuetz"],
-    "version": 1,
-    "quelle": "Deutscher Wetterdienst; Time and Date AS (Sonnenzeiten Hamburg)",
-    "frage": "Wie viele Stunden steht die Sonne in Hamburg am längsten Tag des Jahres ungefähr am Himmel?",
-    "antwort": 17,
-    "einheit": "Stunden",
-    "zusatzfakt": "In München sind es gut 16. Je weiter nördlich, desto länger ist der Sommertag."
-  },
-  {
     "id": "sw-918028",
     "spiel": "schaetzWette",
     "kategorie": "Sport",
@@ -894,12 +879,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:unnuetz"],
-    "version": 1,
+    "version": 2,
     "quelle": "IEC 60908 („Red Book“, Standard der Audio-CD)",
     "frage": "Wie viele Titel (Tracks) darf eine Audio-CD laut Standard höchstens haben?",
     "antwort": 99,
     "einheit": "Titel",
-    "zusatzfakt": "Mehr lässt das zweistellige Feld für die Titelnummer nicht zu. Manche Bands versteckten deshalb Bonusstücke auf Track 99."
+    "zusatzfakt": "Mehr lässt das zweistellige Feld für die Titelnummer nicht zu. Manche Bands versteckten ein Bonusstück sogar ganz hinten auf Track 99."
   },
   {
     "id": "sw-918037",
@@ -1044,11 +1029,11 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:unnuetz"],
-    "version": 1,
+    "version": 2,
     "quelle": "Fédération Aéronautique Internationale (FAI); Breitling Orbiter 3",
     "frage": "Wie viele Tage waren Bertrand Piccard und Brian Jones 1999 bei der ersten Nonstop-Weltumrundung im Ballon insgesamt vom Start bis zur Landung in der Luft?",
     "antwort": 20,
     "einheit": "Tage",
-    "zusatzfakt": "Genauer waren es 19 Tage und knapp 22 Stunden. Die Gondel ihres Ballons „Breitling Orbiter 3“ steht heute im Smithsonian-Museum in Washington."
+    "zusatzfakt": "Genauer waren es 19 Tage und knapp 22 Stunden. Die Gondel ihres Ballons „Breitling Orbiter 3“ gehört heute zum Smithsonian-Luftfahrtmuseum der USA."
   }
 ]

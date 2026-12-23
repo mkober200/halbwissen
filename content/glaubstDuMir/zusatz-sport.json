@@ -592,12 +592,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:sport"],
-    "version": 1,
+    "version": 2,
     "quelle": "BoxRec",
     "behauptung": "Henry Maske hat als Profiboxer nur einen einzigen Kampf verloren.",
     "dass": "Henry Maske als Profiboxer nur einen einzigen Kampf verloren hat",
     "wahr": true,
-    "erklaerung": "1996 unterlag er Virgil Hill. Elf Jahre später gewann er das Rückkampf."
+    "erklaerung": "1996 unterlag er Virgil Hill. Elf Jahre später gewann er den Rückkampf."
   },
   {
     "id": "wou-910021",

@@ -412,12 +412,12 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:tiere"],
-    "version": 1,
+    "version": 2,
     "quelle": "NABU",
     "behauptung": "Wölfe heulen den Mond an.",
     "dass": "Wölfe den Mond anheulen",
     "wahr": false,
-    "erklaerung": "Mit Heulen verständigen sich Wölfe über weite Strecken und halten ihr Rudel zusammen. Mit dem Mond hat das nichts zu tun, sie sind nur nachts besonders aktiv."
+    "erklaerung": "Mit Heulen verständigen sich Wölfe über weite Strecken und halten ihr Rudel zusammen. Mit dem Mond hat das nichts zu tun, sie sind einfach oft nachts unterwegs."
   },
   {
     "id": "wou-917009",
@@ -682,12 +682,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:tiere"],
-    "version": 1,
+    "version": 2,
     "quelle": "NOAA National Severe Storms Laboratory",
     "behauptung": "Die meisten Blitze schlagen gar nicht in den Boden ein.",
     "dass": "die meisten Blitze gar nicht in den Boden einschlagen",
     "wahr": true,
-    "erklaerung": "Der Großteil entlädt sich innerhalb einer Wolke oder zwischen Wolken. Höchstens etwa jeder sechste Blitz erreicht den Erdboden."
+    "erklaerung": "Der Großteil entlädt sich innerhalb einer Wolke oder zwischen Wolken. Je nach Gewitter erreicht nur etwa jeder vierte bis zehnte Blitz den Erdboden."
   },
   {
     "id": "wou-917027",

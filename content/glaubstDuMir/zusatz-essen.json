@@ -142,12 +142,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:essen"],
-    "version": 1,
+    "version": 2,
     "quelle": "EU-Register geschützter Angaben (Gouda Holland g.g.A.)",
     "behauptung": "Gouda darf nur so heißen, wenn er in den Niederlanden hergestellt wurde.",
     "dass": "Gouda nur so heißen darf, wenn er in den Niederlanden hergestellt wurde",
     "wahr": false,
-    "erklaerung": "Geschützt ist nur „Gouda Holland“. Einfachen Gouda darf man überall auf der Welt herstellen, auch in Deutschland."
+    "erklaerung": "Geschützt sind nur Herkunftsnamen wie „Gouda Holland“. Einfachen Gouda darf man überall auf der Welt herstellen, auch in Deutschland."
   },
   {
     "id": "wou-900311",

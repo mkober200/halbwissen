@@ -329,12 +329,12 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:tiere"],
-    "version": 1,
+    "version": 2,
     "quelle": "NABU",
-    "frage": "Wie viele Zentimeter lang kann ein Tauwurm, unser größter heimischer Regenwurm, werden?",
+    "frage": "Wie viele Zentimeter lang kann ein Tauwurm, unser bekanntester großer Regenwurm, werden?",
     "antwort": 30,
     "einheit": "Zentimeter",
-    "zusatzfakt": "Regenwürmer atmen über die Haut. Bei Regen kommen sie laut NABU nicht aus Angst vor dem Ertrinken hoch: Die Erschütterung der Tropfen lockt sie heraus."
+    "zusatzfakt": "Regenwürmer atmen über die Haut. Noch größer wird der seltene Badische Riesenregenwurm im Schwarzwald: bis zu 60 Zentimeter."
   },
   {
     "id": "sw-900823",
@@ -510,12 +510,12 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:tiere"],
-    "version": 1,
+    "version": 2,
     "quelle": "Bundesinformationszentrum Landwirtschaft",
     "frage": "Wie viele Gramm wiegt ein Hühnerküken direkt nach dem Schlüpfen ungefähr?",
     "antwort": 40,
     "einheit": "Gramm",
-    "zusatzfakt": "Das sind etwa zwei Drittel des Eigewichts. Den Rest hat das Küken im Ei als Energie verbraucht."
+    "zusatzfakt": "Das sind etwa zwei Drittel des Eigewichts. Der Rest geht für die Schale, verdunstetes Wasser und den Energieverbrauch beim Brüten drauf."
   },
   {
     "id": "sw-917010",
