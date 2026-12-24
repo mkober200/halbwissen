@@ -35,6 +35,7 @@ import {
   type Frist,
   ABLAUF_KULANZ_MS,
   HAENGER_MS,
+  NEU_VERBINDEN_MS,
   HOST_STILL_MS,
   KULANZ_MS,
   NACHFRIST_MS,
@@ -123,6 +124,8 @@ export class HostSitzung implements Sitzung {
    * an, wenn die Spielleitung hängt“).
    */
   private stumm = false;
+  /** Wann dieses Handy zuletzt die Verbindung neu aufgebaut hat (`verbindeNeu`). */
+  private neuVerbundenUm = Number.NEGATIVE_INFINITY;
   private sichernAus: (() => void) | null = null;
   /** Hält Aufrufe an den Server in Reihenfolge. */
   private reihe: Promise<void> = Promise.resolve();
@@ -431,7 +434,7 @@ export class HostSitzung implements Sitzung {
   private planeHerzschlag(): void {
     this.herzschlagAus = this.wecke(HERZSCHLAG_MS, () => {
       if (this.geschlossen) return;
-      this.pruefeStumm(HOST_STILL_MS);
+      if (this.pruefeStumm(HOST_STILL_MS)) this.verbindeNeu();
       this.schlageEigen();
       this.planeHerzschlag();
     });
@@ -701,6 +704,8 @@ export class HostSitzung implements Sitzung {
     const weiter = this.weiter;
     if (weiter && weiter.endet !== null) weiter.endet += luecke;
     this.melde();
+    // Nach einem langen Hänger ist die alte Verbindung oft tot, ohne dass das SDK es weiß.
+    if (luecke > HOST_STILL_MS) this.verbindeNeu();
     // Erst nach dem nächsten Herzschlag senden: Vielleicht ist inzwischen ein anderer Host.
     this.inReihe(async () => {
       if (!(await this.schlage())) return;
@@ -723,6 +728,18 @@ export class HostSitzung implements Sitzung {
     this.planeWeiter();
     this.melde();
     return true;
+  }
+
+  /**
+   * Baut die Verbindung zum Server neu auf, höchstens alle `NEU_VERBINDEN_MS`. So erfährt eine
+   * Spielleitung nach einem Hänger sofort, ob inzwischen ein anderes Handy leitet, statt erst,
+   * wenn das SDK nach 1 bis 2 Minuten die tote Verbindung bemerkt.
+   */
+  private verbindeNeu(): void {
+    const jetzt = this.uhr.jetzt();
+    if (!this.dienst.neuVerbinden || jetzt - this.neuVerbundenUm < NEU_VERBINDEN_MS) return;
+    this.neuVerbundenUm = jetzt;
+    this.dienst.neuVerbinden();
   }
 
   private bestaetigt(): void {

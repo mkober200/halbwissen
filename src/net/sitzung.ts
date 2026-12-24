@@ -80,6 +80,8 @@ export const KULANZ_MS = 1_500;
  * Spielleitung hängen“).
  */
 export const HAENGER_MS = 2_000;
+/** Höchstens so oft baut die Spielleitung ihre Verbindung neu auf, solange der Server schweigt. */
+export const NEU_VERBINDEN_MS = 15_000;
 export const NACHFRIST_MS = 1_500;
 /** So viel zu früh darf ein Wecker klingeln, ohne dass die Frist den Rest abwartet. */
 export const UHR_TOLERANZ_MS = 50;
@@ -105,6 +107,24 @@ export const HOST_STAFFEL_MS = 3_000;
  * wenn die Anwesenheit das erst viel später merkt (DECISIONS.md „Funde aus dem Nachtest von 10a“).
  */
 export const HOST_STILL_MS = 11_000;
+/**
+ * Bleibt der Herzschlag des Hosts so lange aus, versucht der erste Anwärter die Übernahme, auch
+ * wenn die Anwesenheit den Host noch als verbunden meldet. Bei einem harten Abriss (Funkloch,
+ * eingefrorenes Fenster) merkt die Datenbank das erst nach 1 bis 2 Minuten. Der Server lässt die
+ * Übernahme nur zu, wenn der Herzschlag älter als 15 Sekunden ist; so leiten nie zwei zugleich
+ * (DECISIONS.md „Lobby: Übernahme nach 25 Sekunden ohne Herzschlag“).
+ */
+export const HOST_STUMM_WECHSEL_MS = 25_000;
+/**
+ * Kam der Herzschlag vor höchstens so langer Zeit, gilt der Host als da, auch wenn die Anwesenheit
+ * ihn kurz nicht führt (alte Trennung, die die Datenbank erst nach der Rückkehr verarbeitet).
+ */
+export const HOST_FRISCH_MS = 7_000;
+/**
+ * So lange muss der Host in der Anwesenheit fehlen, bevor die Mitspieler „keine Verbindung“
+ * zeigen, solange sein Herzschlag noch frisch ist. Gegen kurzes Aufblitzen des Hinweises.
+ */
+export const ANWESENHEIT_ENTPRELLT_MS = 3_000;
 /** So viel länger als die 15 Sekunden wartet der erste Anwärter, bevor er den Server fragt. */
 export const HOST_PUFFER_MS = 1_000;
 /** Lehnt der Server ab, fragt derselbe Anwärter so bald wieder: früher als der nächste dran ist. */

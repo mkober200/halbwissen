@@ -133,7 +133,11 @@ function geraet(zufall: () => number, uhr: Uhr): Geraet {
     connectDatabaseEmulator(db, '127.0.0.1', 9000);
   }
   const baum = echterBaum(auth, db);
-  const g = { baum, db, dienst: new FirebaseDienst({ baum, uhr, zufall }) };
+  const dienst = new FirebaseDienst({ baum, uhr, zufall });
+  // Hier steht `goOffline` für ein totes Netz. Baute die Spielleitung ihre Verbindung neu auf
+  // (`neuVerbinden` nach einem Hänger), wäre sie in der Probe sofort wieder online.
+  dienst.neuVerbinden = () => {};
+  const g = { baum, db, dienst };
   geraete.push(g);
   return g;
 }

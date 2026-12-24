@@ -305,6 +305,10 @@ export class FirebaseDienst implements LobbyDienst {
     }
   }
 
+  neuVerbinden(): void {
+    this.baum.neuVerbinden?.();
+  }
+
   herzschlag(code: string): Promise<Ergebnis<null>> {
     return this.alsHost(code, () => this.baum.schreibe({ [pfade(code).herzschlag]: SERVER_ZEIT }));
   }

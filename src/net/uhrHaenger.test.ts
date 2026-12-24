@@ -56,6 +56,7 @@ async function welt() {
   if (!zugang.ok) throw new Error(zugang.grund);
   const host = {
     ich: zugang.wert.ich,
+    dienst,
     verbindung: new LobbyVerbindung({ dienst, zugang: zugang.wert, uhr, anlegen: w.anlegen }),
   };
   await w.setze();
@@ -84,13 +85,15 @@ function antworten(z: ReturnType<typeof vollerZustand>, id: string) {
 describe('Lobby: Uhren der Spielleitung hängen (DECISIONS.md)', () => {
   it('zählt Antworten, die während eines Hängers rechtzeitig getippt wurden', async () => {
     const { w, uhr, host, gaeste } = await welt();
+    await w.vor(10_000);
     uhr.haengt = true;
-    // Die Mitspieler tippen nach 20 Sekunden, rechtzeitig. Das Handy der Spielleitung hängt und
-    // bekommt die Antworten erst nach dem Hänger, nach seinen Weckern.
-    w.uhr.vor(20_000);
+    // Die Mitspieler tippen nach 18 Sekunden, rechtzeitig. Das Handy der Spielleitung hängt bis
+    // nach dem Ende der Frist und bekommt die Antworten erst nach dem Hänger, nach seinen Weckern.
+    // Kürzer als `HOST_STUMM_WECHSEL_MS`, sonst übernähme ein anderes Handy.
+    w.uhr.vor(8_000);
     for (const g of gaeste)
-      g.verbindung.sende(runde({ typ: 'antwort', spieler: g.ich, wahl: 1, zeitMs: 20_000 }));
-    w.uhr.vor(20_000);
+      g.verbindung.sende(runde({ typ: 'antwort', spieler: g.ich, wahl: 1, zeitMs: 18_000 }));
+    w.uhr.vor(10_000);
     uhr.loesen();
     await w.setze();
     await w.vor(KULANZ_MS + 2_000);
@@ -107,14 +110,20 @@ describe('Lobby: Uhren der Spielleitung hängen (DECISIONS.md)', () => {
 
   it('hält bei einem Hänger über 11 Sekunden alles an und nimmt danach Antworten an', async () => {
     const { w, uhr, host, gaeste } = await welt();
+    const { dienst } = host;
     await w.vor(5_000);
     uhr.haengt = true;
-    await w.vor(25_000);
+    const neu = jest.fn();
+    (dienst as { neuVerbinden?: () => void }).neuVerbinden = neu;
+    await w.vor(15_000);
     const gast = gaeste[0]!;
     // Die Mitspieler sehen „Die Spielleitung hat keine Verbindung“, ihre Uhr steht.
     expect(gast.verbindung.sicht().hostFehlt).toBe(true);
     expect(gast.verbindung.sicht().frist?.endet).toBeNull();
+    expect(neu).not.toHaveBeenCalled();
     uhr.loesen();
+    // Nach dem langen Hänger baut die Spielleitung ihre Verbindung neu auf.
+    expect(neu).toHaveBeenCalledTimes(1);
     await w.vor(3_500);
     // Nichts ist abgelaufen: Alle sind noch bei Frage 1, ohne Eintrag.
     let z = vollerZustand(host)!;

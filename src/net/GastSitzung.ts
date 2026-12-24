@@ -1,7 +1,8 @@
 /**
  * Ein Mitspieler oder Zuschauer in einer Lobby (SPEC 18.4): Sein Handy kennt nur die öffentliche
  * Sicht und die eigene private. Es schickt Absichten an den Host und zeigt, was der Host meldet.
- * Fehlt der Host, übernimmt nach 15 Sekunden der am längsten anwesende Spieler.
+ * Fehlt der Host, übernimmt nach 15 Sekunden der am längsten anwesende Spieler; bleibt nur sein
+ * Herzschlag aus, nach 25 Sekunden.
  */
 import type { PartieAktion } from '../engine/partie';
 import type { OeffentlichePartie, PrivateSicht } from '../engine/sicht';
@@ -18,13 +19,16 @@ import type { LobbyDienst } from './dienst';
 import type { Leitung } from './leitung';
 import type { AnEinen, FristNachricht } from './protokoll';
 import {
+  ANWESENHEIT_ENTPRELLT_MS,
   type Frist,
   HALLO_WIEDERHOLEN_MS,
   NACHZUEGLER_MS,
   HOST_NOCHMAL_MS,
   HOST_PUFFER_MS,
+  HOST_FRISCH_MS,
   HOST_STAFFEL_MS,
   HOST_STILL_MS,
+  HOST_STUMM_WECHSEL_MS,
   type LobbySicht,
   type Sitzung,
   type SitzungsEnde,
@@ -81,6 +85,11 @@ export class GastSitzung implements Sitzung {
   private hostGegangen = false;
   /** Sein Herzschlag bleibt aus (`HOST_STILL_MS`): Er hat keine Verbindung. */
   private hostStill = false;
+  /** Wann der letzte Herzschlag oder Stand des Hosts ankam (Uhr dieses Handys). */
+  private letztesLebenszeichen = 0;
+  /** Seit wann jemand in der Anwesenheit fehlt (Uhr dieses Handys). */
+  private readonly fehltSeit = new Map<string, number>();
+  private entprellAus: (() => void) | null = null;
   private stillAus: (() => void) | null = null;
   private begruesst = false;
   private halloAus: (() => void) | null = null;
@@ -121,15 +130,18 @@ export class GastSitzung implements Sitzung {
   /** Der Host lebt: Herzschlag oder neuer Stand. Bleibt das aus, fehlt er (`HOST_STILL_MS`). */
   private lebenszeichen(): void {
     if (this.geschlossen) return;
+    this.letztesLebenszeichen = this.uhr.jetzt();
     this.stillAus?.();
     this.stillAus = this.uhr.nach(HOST_STILL_MS, () => {
       this.stillAus = null;
       if (this.geschlossen || !this.verbunden) return;
       this.hostStill = true;
+      this.pruefeHost();
       this.melde();
     });
     if (this.hostStill) {
       this.hostStill = false;
+      this.pruefeHost();
       this.melde();
     }
   }
@@ -140,13 +152,35 @@ export class GastSitzung implements Sitzung {
     return this.hostGegangen || hostFehlt(this.raum) || !this.anwesend.has(this.raum.hostId);
   }
 
+  /** Sein Herzschlag kam eben noch an: Dann zählt eine fehlende Anwesenheit (noch) nicht. */
+  private herzFrisch(): boolean {
+    return (
+      !!this.leitung.beiHerzschlag &&
+      !this.hostStill &&
+      this.uhr.jetzt() - this.letztesLebenszeichen < HOST_FRISCH_MS
+    );
+  }
+
+  /** Ein Grund für die Übernahme: Der Host fehlt, oder sein Herzschlag bleibt aus. */
+  private uebernahmeGrund(): boolean {
+    return this.fehltHost() || this.hostStill;
+  }
+
   /**
    * Für die Anzeige: Der Host fehlt, oder sein Herzschlag bleibt aus. Das hält das Spiel an, löst
    * aber allein keinen Host-Wechsel aus: Eine Spielleitung, deren Uhren nur kurz hängen (App kurz
    * im Hintergrund), soll nicht gleich ihre Rolle verlieren.
    */
   private hostWeg(): boolean {
-    return this.hostStill || this.fehltHost();
+    if (this.hostStill || this.hostGegangen || hostFehlt(this.raum)) return true;
+    const host = this.raum.hostId;
+    if (this.anwesend.has(host)) return false;
+    const seit = this.fehltSeit.get(host);
+    return (
+      !this.herzFrisch() ||
+      seit === undefined ||
+      this.uhr.jetzt() - seit >= ANWESENHEIT_ENTPRELLT_MS
+    );
   }
 
   sicht(): LobbySicht {
@@ -324,6 +358,18 @@ export class GastSitzung implements Sitzung {
   private beiAnwesenheit(ids: ReadonlySet<string>): void {
     if (this.geschlossen) return;
     this.anwesend = new Set([...ids, this.ich]);
+    const jetzt = this.uhr.jetzt();
+    for (const m of this.raum.mitglieder) {
+      if (this.anwesend.has(m.id)) this.fehltSeit.delete(m.id);
+      else if (!this.fehltSeit.has(m.id)) this.fehltSeit.set(m.id, jetzt);
+    }
+    if (!this.anwesend.has(this.raum.hostId) && !this.entprellAus) {
+      // Danach die Anzeige neu bestimmen: Fehlt der Host dann noch, zeigt sie es.
+      this.entprellAus = this.uhr.nach(ANWESENHEIT_ENTPRELLT_MS, () => {
+        this.entprellAus = null;
+        this.melde();
+      });
+    }
     this.raum = setzeAnwesende(this.raum, this.anwesend);
     this.pruefeHost();
     this.melde();
@@ -353,7 +399,7 @@ export class GastSitzung implements Sitzung {
 
   private pruefeHost(): void {
     if (this.geschlossen) return;
-    if (!this.fehltHost() || !this.verbunden) {
+    if (!this.uebernahmeGrund() || !this.verbunden) {
       this.uebernahmeAus?.();
       this.uebernahmeAus = null;
       return;
@@ -364,7 +410,15 @@ export class GastSitzung implements Sitzung {
     if (rang < 0) return;
     const sofort = this.hostGegangen || hostFehlt(this.raum);
     // Etwas länger als die 15 Sekunden des Servers, weil die Uhren nicht genau gleich gehen.
-    this.plane((sofort ? 0 : HOST_WEG_NACH_MS + HOST_PUFFER_MS) + rang * HOST_STAFFEL_MS);
+    let warten = sofort ? 0 : HOST_WEG_NACH_MS + HOST_PUFFER_MS;
+    if (!sofort && !this.fehltHost()) {
+      // Nur der Herzschlag fehlt: ab seinem letzten Eintreffen gerechnet.
+      warten = Math.max(
+        HOST_PUFFER_MS,
+        this.letztesLebenszeichen + HOST_STUMM_WECHSEL_MS - this.uhr.jetzt(),
+      );
+    }
+    this.plane(warten + rang * HOST_STAFFEL_MS);
   }
 
   private plane(ms: number): void {
@@ -375,7 +429,7 @@ export class GastSitzung implements Sitzung {
   }
 
   private async uebernimm(): Promise<void> {
-    if (this.geschlossen || !this.fehltHost() || !this.verbunden) return;
+    if (this.geschlossen || !this.uebernahmeGrund() || !this.verbunden) return;
     const ergebnis = await this.dienst.uebernimmHost(this.raum.code);
     if (this.geschlossen) return;
     if (ergebnis.ok) {
@@ -390,7 +444,7 @@ export class GastSitzung implements Sitzung {
       return;
     }
     // Der Server sieht den Host noch (oder ist nicht erreichbar): später noch einmal fragen.
-    if (this.fehltHost() && !this.uebernahmeAus) this.plane(HOST_NOCHMAL_MS);
+    if (this.uebernahmeGrund() && !this.uebernahmeAus) this.plane(HOST_NOCHMAL_MS);
   }
 
   // ---------------------------------------------------------------- Aktionen
@@ -422,6 +476,7 @@ export class GastSitzung implements Sitzung {
     this.nachzueglerAus?.();
     this.uebernahmeAus?.();
     this.stillAus?.();
+    this.entprellAus?.();
     for (const ab of this.abmelden) ab();
     this.leitung.schliessen();
   }

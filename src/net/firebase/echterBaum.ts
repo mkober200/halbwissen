@@ -7,6 +7,8 @@ import { type Auth, signInAnonymously } from 'firebase/auth';
 import {
   type Database,
   get,
+  goOffline,
+  goOnline,
   onChildAdded,
   onDisconnect,
   onValue,
@@ -104,6 +106,10 @@ export function echterBaum(auth: Auth, db: Database): Baum {
     },
     beobachteVerbindung(zuhoerer): Abmelden {
       return onValue(ref(db, '.info/connected'), (bild) => zuhoerer(bild.val() === true));
+    },
+    neuVerbinden() {
+      goOffline(db);
+      goOnline(db);
     },
     jetzt() {
       return Date.now() + versatz;

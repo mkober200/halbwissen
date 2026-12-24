@@ -198,6 +198,11 @@ export default function EinHandy() {
           onPress={() => router.push('/ein-handy/neuer-spieler')}
           testID="ein-handy-neu"
         />
+        {voll ? (
+          <Schrift art="klein" gedaempft mittig testID="ein-handy-voll">
+            {t('einHandy.voll', { max: SPIELER_MAX })}
+          </Schrift>
+        ) : null}
       </View>
 
       {nichtAusgewaehlt.length > 0 ? (

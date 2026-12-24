@@ -279,6 +279,20 @@ describe('Ein Handy: Spieler wählen', () => {
     expect((await mitspieler.lade()).map((m) => m.id)).toEqual(['m2']);
   });
 
+  it('sagt bei 12 Spielern, dass nicht mehr gehen', async () => {
+    await mitspieler.merke(
+      Array.from({ length: 11 }, (_, i) => ({ id: `m${i}`, name: `Name ${i}`, avatar: null })),
+      10,
+    );
+    await render(<EinHandy />);
+    await geladen();
+    expect(screen.getByTestId('ein-handy-voll')).toHaveTextContent(
+      'Mehr als 12 Spieler gehen nicht.',
+    );
+    await fireEvent.press(screen.getByLabelText(/Name 0 entfernen/));
+    expect(screen.queryByTestId('ein-handy-voll')).toBeNull();
+  });
+
   it('öffnet „Neuer Spieler“', async () => {
     await render(<EinHandy />);
     await geladen();

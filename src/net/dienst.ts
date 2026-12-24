@@ -57,6 +57,11 @@ export interface LobbyDienst {
   speichereSnapshot(code: string, snapshot: Snapshot): Promise<Ergebnis<null>>;
   ladeSnapshot(code: string): Promise<Ergebnis<Snapshot | null>>;
   verbinde(code: string, alsHost: boolean): Leitung;
+  /**
+   * Die Verbindung zum Server neu aufbauen, etwa nach einem Hänger dieses Handys. Ohne echte
+   * Datenbank gibt es nichts neu aufzubauen.
+   */
+  neuVerbinden?(): void;
 }
 
 type RaumEintrag = { raum: Raum; herzschlag: number; snapshot: Snapshot | null };

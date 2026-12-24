@@ -917,6 +917,7 @@
     "du": "Das bist du",
     "entfernen": "{{name}} entfernen",
     "neuerSpieler": "Neuer Spieler",
+    "voll": "Mehr als {{max}} Spieler gehen nicht.",
     "zuletzt": "Zuletzt dabei",
     "dazunehmen": "{{name}} dazunehmen",
     "bearbeiten": "Bearbeiten",

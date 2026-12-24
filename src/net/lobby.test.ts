@@ -11,6 +11,7 @@ import type { AnEinen } from './protokoll';
 import type { LobbyRegeln } from '../lobby/regeln';
 import {
   ABLAUF_KULANZ_MS,
+  ANWESENHEIT_ENTPRELLT_MS,
   KULANZ_MS,
   HALLO_WIEDERHOLEN_MS,
   NACHZUEGLER_MS,
@@ -656,6 +657,9 @@ describe('Host-Wechsel (SPEC 18.4)', () => {
     host.dienst.offline = true;
     w.server.vermittler.setzeVerbunden(code, host.ich, false);
     await w.setze();
+    // Erst nach `ANWESENHEIT_ENTPRELLT_MS` zeigen sie es: Der letzte Herzschlag ist noch frisch.
+    expect(a.verbindung.sicht().hostFehlt).toBe(false);
+    await w.vor(ANWESENHEIT_ENTPRELLT_MS);
     expect(a.verbindung.sicht().hostFehlt).toBe(true);
     expect(b.verbindung.sicht().hostFehlt).toBe(true);
 

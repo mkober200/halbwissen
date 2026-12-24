@@ -8,7 +8,8 @@ import { zugVon } from '../engine/sicht';
 import { ok } from '../engine/testhilfen';
 import { TIMER_MS } from '../engine/timer';
 import type { FachgebietZustand } from '../games/fachgebiet/logic';
-import { HOST_STILL_MS } from './sitzung';
+import { GastSitzung } from './GastSitzung';
+import { HOST_STILL_MS, HOST_STUMM_WECHSEL_MS } from './sitzung';
 import { testwelt, vollerZustand } from './testwelt';
 
 const runde = (aktion: { typ: string } & Record<string, unknown>): PartieAktion => ({
@@ -134,7 +135,8 @@ describe('Lobby: Spielleitung kurz ohne Verbindung (Nachtest 10a)', () => {
     const haengend: (() => void)[] = [];
     dienst.herzschlag = (c) =>
       new Promise((fertig) => haengend.push(() => void echtHerzschlag(c).then(fertig)));
-    await w.vor(TIMER_MS.fachfrage * 2);
+    // Länger als `HOST_STILL_MS`, aber kürzer als `HOST_STUMM_WECHSEL_MS`: Die Spielleitung bleibt.
+    await w.vor(20_000);
     const gast = gaeste[0]!;
     expect(gast.verbindung.sicht().hostFehlt).toBe(true);
     // Die Spielleitung merkt es selbst, zeigt „Keine Verbindung“, und ihre Uhren stehen.
@@ -157,5 +159,64 @@ describe('Lobby: Spielleitung kurz ohne Verbindung (Nachtest 10a)', () => {
     await w.setze();
     z = vollerZustand(host)!;
     for (const g of gaeste) expect(antworten(z, g.ich)[0]?.wahl).toBe(1);
+  });
+
+  it('übergibt nach 25 Sekunden ohne Herzschlag, auch wenn die Anwesenheit den Host noch führt', async () => {
+    const { w, host, gaeste, code } = await welt();
+    // Harter Abriss: Das Handy der Spielleitung gilt in der Datenbank noch als anwesend (das merkt
+    // sie erst nach 1 bis 2 Minuten), aber kein Herzschlag kommt mehr an.
+    const vermittler = w.server.vermittler as unknown as {
+      schlage: (c: string, i: string) => void;
+    };
+    const echtSchlage = vermittler.schlage.bind(vermittler);
+    vermittler.schlage = () => {};
+    const dienst = host.dienst as unknown as { herzschlag: (c: string) => Promise<unknown> };
+    const echtHerzschlag = dienst.herzschlag.bind(dienst);
+    const haengend: (() => void)[] = [];
+    dienst.herzschlag = (c) =>
+      new Promise((fertig) => haengend.push(() => void echtHerzschlag(c).then(fertig)));
+    const serverHost = () => w.server.raeume.get(code)!.raum.hostId;
+    let neuerHost: (typeof gaeste)[number] | undefined;
+    let sekunden = 0;
+    while (!neuerHost && sekunden < 40) {
+      await w.vor(1_000);
+      sekunden += 1;
+      const hosts = gaeste.filter((g) => g.verbindung.sicht().istHost);
+      // Nie zwei neue Spielleitungen, und immer die, die auch der Server nennt.
+      expect(hosts.length).toBeLessThanOrEqual(1);
+      neuerHost = hosts[0];
+      if (neuerHost) expect(serverHost()).toBe(neuerHost.ich);
+    }
+    expect(neuerHost).toBeDefined();
+    // Nicht vor 25 Sekunden, spätestens nach etwa 30.
+    expect(sekunden * 1_000).toBeGreaterThanOrEqual(HOST_STUMM_WECHSEL_MS - 5_000);
+    expect(sekunden).toBeLessThanOrEqual(30);
+    // Beim neuen Host geht Frage 1 weiter.
+    const z = vollerZustand(neuerHost!)!;
+    for (const g of gaeste) expect(zugVon(z, g.ich)?.name).toBe('frage-0');
+    await w.vor(2_000);
+    for (const g of gaeste) expect(g.verbindung.sicht().hostFehlt).toBe(false);
+    // Die alte Spielleitung ist wieder da: Ihr Herzschlag wird abgelehnt, sie tritt ab.
+    vermittler.schlage = echtSchlage;
+    dienst.herzschlag = echtHerzschlag;
+    for (const los of haengend.splice(0)) los();
+    await w.vor(6_000);
+    expect(host.verbindung.aktuell).toBeInstanceOf(GastSitzung);
+    expect(host.verbindung.sicht().raum.hostId).toBe(neuerHost!.ich);
+    expect(serverHost()).toBe(neuerHost!.ich);
+  });
+
+  it('zeigt keinen Hinweis, wenn die Anwesenheit der Spielleitung nur kurz fehlt', async () => {
+    const { w, host, gaeste, code } = await welt();
+    // Eine alte Trennung, die die Datenbank erst nach der Rückkehr verarbeitet, löscht den
+    // Eintrag kurz; die Spielleitung meldet sich gleich wieder.
+    w.server.vermittler.setzeVerbunden(code, host.ich, false);
+    await w.vor(500);
+    for (const g of gaeste) expect(g.verbindung.sicht().hostFehlt).toBe(false);
+    w.server.vermittler.setzeVerbunden(code, host.ich, true);
+    for (let i = 0; i < 6; i += 1) {
+      await w.vor(1_000);
+      for (const g of gaeste) expect(g.verbindung.sicht().hostFehlt).toBe(false);
+    }
   });
 });

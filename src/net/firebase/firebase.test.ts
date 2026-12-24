@@ -132,6 +132,18 @@ describe('Raum über Firebase (SPEC 3.3)', () => {
     expect(sicht()?.anwesend).toBe(true);
     expect(weg.verbindung.sicht().verbunden).toBe(true);
   });
+
+  it('meldet sich sofort wieder an, wenn eine alte Trennung den Eintrag nachträglich löscht', async () => {
+    const w = firebaseWelt();
+    const { host, gaeste, code } = await w.raumMit(3);
+    const gast = gaeste[0]!;
+    // Die Datenbank führt das Löschen einer früheren, toten Verbindung erst jetzt aus.
+    await host.baum.schreibe({ [pfade(code).da(gast.ich)]: null });
+    await w.setze();
+    const sicht = () => host.verbindung.sicht().raum.mitglieder.find((m) => m.id === gast.ich);
+    expect(sicht()?.anwesend).toBe(true);
+    expect(await host.baum.lies(pfade(code).da(gast.ich))).toBe(true);
+  });
 });
 
 describe('Partie über Firebase (SPEC 18.4)', () => {

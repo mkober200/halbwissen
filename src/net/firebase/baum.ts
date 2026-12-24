@@ -51,6 +51,11 @@ export interface Baum {
   behalteBeiTrennung(pfad: string): Promise<void>;
   /** Ob dieses Handy gerade mit der Datenbank verbunden ist. */
   beobachteVerbindung(zuhoerer: (verbunden: boolean) => void): Abmelden;
+  /**
+   * Baut die Verbindung zur Datenbank neu auf. Nach einem Hänger (Fenster eingefroren, Handy
+   * gesperrt) hält das SDK sonst bis zu 1 bis 2 Minuten an einer toten Verbindung fest.
+   */
+  neuVerbinden?(): void;
   /** Die Uhrzeit der Datenbank, so gut dieses Handy sie kennt. */
   jetzt(): number;
 }

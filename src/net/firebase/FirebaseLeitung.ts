@@ -70,16 +70,28 @@ export class FirebaseLeitung implements Leitung {
     this.p = pfade(o.code);
 
     // Anwesenheit: Eintrag setzen, sobald verbunden; die Datenbank löscht ihn bei Abbruch.
+    const meldeDa = () => {
+      void this.baum
+        .loescheBeiTrennung(this.p.da(this.ich))
+        .then(() => (this.geschlossen ? undefined : this.schreibe({ [this.p.da(this.ich)]: true })))
+        .catch(warne('Anwesenheit melden'));
+    };
+    let verbunden = false;
     this.aus.push(
-      this.baum.beobachteVerbindung((verbunden) => {
-        if (!verbunden || this.geschlossen) return;
-        void this.baum
-          .loescheBeiTrennung(this.p.da(this.ich))
-          .then(() =>
-            this.geschlossen ? undefined : this.schreibe({ [this.p.da(this.ich)]: true }),
-          )
-          .catch(warne('Anwesenheit melden'));
+      this.baum.beobachteVerbindung((jetzt) => {
+        verbunden = jetzt;
+        if (!jetzt || this.geschlossen) return;
+        meldeDa();
       }),
+      // Verarbeitet die Datenbank eine alte Trennung erst nach der Rückkehr, löscht sie den
+      // frischen Eintrag wieder. Dann gleich neu melden, sonst gälte dieses Handy als weg.
+      this.baum.beobachte(
+        this.p.da(this.ich),
+        (wert) => {
+          if (wert === null && verbunden && !this.geschlossen) meldeDa();
+        },
+        () => {},
+      ),
     );
 
     if (this.alsHost) {
