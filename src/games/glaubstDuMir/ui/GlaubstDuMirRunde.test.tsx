@@ -28,7 +28,7 @@ describe('Glaubst du mir?: Vorlesen (DECISIONS.md „Rückmeldungen aus der Test
   beforeEach(() => jest.useFakeTimers());
   afterEach(() => jest.useRealTimers());
 
-  it('zeigt „Es stimmt nicht, dass …“, startet den Timer neu und gibt bei Zeitende die gewählte Aussage ab', async () => {
+  it('zeigt immer „Es stimmt, dass …“, startet den Timer neu und gibt bei Zeitende „Es stimmt“ ab', async () => {
     const zustand = glaubstDuMir.start(
       { spieler: spielerListe(3), modus: 'einHandy' },
       behauptungen,
@@ -46,17 +46,21 @@ describe('Glaubst du mir?: Vorlesen (DECISIONS.md „Rückmeldungen aus der Test
     );
     await fireEvent(screen.getByTestId('halten-knopf'), 'pressIn');
     await warte(700);
-    // 20 Sekunden überlegen, dann entscheiden.
+    // Nur ein Weg: Die Wahl „Stimmt“ oder „Unsinn“ gibt es nicht mehr (Lars 24.12.2026).
+    expect(screen.queryByTestId('sage-unsinn')).toBeNull();
+    expect(screen.getByTestId('loesung')).toBeTruthy();
+    // 20 Sekunden lesen, dann zum Satz.
     await warte(20_000);
-    await fireEvent.press(screen.getByTestId('sage-unsinn'));
+    await fireEvent.press(screen.getByTestId('zum-satz'));
     expect(screen.getByTestId('vorlesen-antwort')).toHaveTextContent(
-      '„Es stimmt nicht, dass ein Oktopus 3 Herzen hat.“',
+      `„Es stimmt, dass ${zustand.runden[0]!.behauptung.dass}.“`,
     );
+    expect(screen.queryByText(/stimmt nicht/)).toBeNull();
     // Zum Vorlesen gibt es wieder volle 30 Sekunden.
     await warte(25_000);
     expect(gesendet).toEqual([]);
     await warte(6_000);
-    expect(gesendet).toEqual([{ typ: 'aussage', spieler: sprecher, stimmt: false }]);
+    expect(gesendet).toEqual([{ typ: 'aussage', spieler: sprecher, stimmt: true }]);
   });
 
   it('nimmt ohne Nebensatz die ganze Behauptung nach einem Doppelpunkt', async () => {
@@ -71,9 +75,9 @@ describe('Glaubst du mir?: Vorlesen (DECISIONS.md „Rückmeldungen aus der Test
     );
     await fireEvent(screen.getByTestId('halten-knopf'), 'pressIn');
     await warte(700);
-    await fireEvent.press(screen.getByTestId('sage-stimmt'));
+    await fireEvent.press(screen.getByTestId('zum-satz'));
     expect(screen.getByTestId('vorlesen-antwort')).toHaveTextContent(
-      '„Es stimmt: Ein Oktopus hat 3 Herzen.“',
+      `„Es stimmt: ${zustand.runden[0]!.behauptung.behauptung}.“`,
     );
   });
 });

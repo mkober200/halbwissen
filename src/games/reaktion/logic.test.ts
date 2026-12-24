@@ -251,6 +251,27 @@ describe('Reaktion (SPEC 6.15, DECISIONS.md)', () => {
     expect(reaktion.privat(start(), d.wettende[0]!)).toEqual({ eigeneWette: null });
   });
 
+  it('zeigt den Stand eines laufenden Duells nur den beiden Duellanten (Lars 24.12.2026)', () => {
+    const spieler = spielerListe(4);
+    let z = start();
+    const d = duell(z);
+    z = spieleRunde(reaktion, z, spieler, [...ohneWetten(z), ...durchgang(z, d.a)]).zustand;
+    expect(duell(z).durchgaenge).toHaveLength(1);
+    const offen = reaktion.oeffentlich(z) as { duelle: { durchgaenge: unknown[] }[] };
+    expect(offen.duelle[z.aktuell]!.durchgaenge).toEqual([]);
+    const wettender = reaktion.lokal!(z, d.wettende[0]!);
+    expect(wettender.duelle[z.aktuell]!.durchgaenge).toEqual([]);
+    expect(reaktion.lokal!(z, null).duelle[z.aktuell]!.durchgaenge).toEqual([]);
+    expect(reaktion.lokal!(z, d.a).duelle[z.aktuell]!.durchgaenge).toHaveLength(1);
+    expect(reaktion.lokal!(z, d.b).duelle[z.aktuell]!.durchgaenge).toHaveLength(1);
+    // Ist das Duell entschieden, sehen es alle.
+    z = spieleRunde(reaktion, z, spieler, durchgang(z, d.a)).zustand;
+    expect(z.schritt).toBe('ergebnis');
+    const danach = reaktion.oeffentlich(z) as { duelle: { durchgaenge: unknown[] }[] };
+    expect(danach.duelle[z.aktuell]!.durchgaenge).toHaveLength(2);
+    expect(reaktion.lokal!(z, d.wettende[0]!).duelle[z.aktuell]!.durchgaenge).toHaveLength(2);
+  });
+
   it('lässt ein Duell ausfallen, wenn ein Duellant entfernt wird; Wetten darauf verfallen', () => {
     const spieler = spielerListe(4);
     let z = start();

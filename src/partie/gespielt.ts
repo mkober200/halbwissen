@@ -19,7 +19,7 @@ export function profilVon(name: string): string {
 
 /**
  * Ab so vielen Runden ist niemand mehr Neuling: Bis dahin steht das Banner länger, damit Zeit
- * für „Joker einsetzen“ bleibt (DECISIONS.md „Banner: länger für Neulinge“).
+ * für „Joker einsetzen“ bleibt (DECISIONS.md „Lars' Entscheidungen und letzte Funde nach dem Durchspielen von 10b“).
  */
 export const VERTRAUT_AB = 4;
 

@@ -136,6 +136,7 @@ import werVonUnsZusatzTiere from '../../content/werVonUns/zusatz-tiere.json';
 import werVonUnsZusatzUnnuetz from '../../content/werVonUns/zusatz-unnuetz.json';
 import { eintragFreigeschaltet, type Freischaltung, OHNE_KAUF } from '../entitlements';
 import { type InhaltsSpiel, SPIEL_SCHEMAS } from './registry';
+import { istRuhend } from './ruhend';
 import type { Pools } from './ziehen';
 
 /** Pfad relativ zu /content → Inhalt. */
@@ -278,6 +279,7 @@ export const GEBUENDELTE_DATEIEN: Readonly<Record<string, unknown>> = {
  * still heraus; `npm run content:validate` meldet sie schon vor dem Bauen. Einträge aus
  * Zusatzpaketen (Tag `paket:…`) kommen nur mit Vollversion dazu; ohne Angabe nie
  * (DECISIONS „Zusatzpakete der Vollversion“). `ohnePakete`: in den Hausregeln ausgeschaltete Pakete.
+ * Ruhende Einträge (Tag `ruhend`) kommen nie in einen Pool.
  */
 export function ladeGebuendeltePools(
   stand: Freischaltung = OHNE_KAUF,
@@ -289,6 +291,7 @@ export function ladeGebuendeltePools(
   ) as Record<InhaltsSpiel, unknown[]>;
   for (const [spiel, eintraege] of Object.entries(gueltig) as [InhaltsSpiel, Geprueft[]][]) {
     for (const eintrag of eintraege) {
+      if (istRuhend(eintrag)) continue;
       if (eintragFreigeschaltet(eintrag.tags, stand, ohnePakete)) pools[spiel].push(eintrag);
     }
   }

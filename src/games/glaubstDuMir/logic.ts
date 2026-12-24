@@ -1,9 +1,10 @@
 /**
  * Glaubst du mir? (DECISIONS.md, ersetzt SPEC 6.10): Der Sprecher sieht geheim, ob eine
- * Behauptung stimmt, und sagt laut „Stimmt“ oder „Unsinn“, ehrlich oder gelogen. Alle anderen
+ * Behauptung stimmt, und liest sie immer als „Es stimmt, dass …“ vor (Lars 24.12.2026, DECISIONS.md
+ * „Glaubst du mir?: immer ‚Es stimmt, dass …‘“). Ist sie Unsinn, lügt er also. Alle anderen
  * wetten „Glaub ich“ oder „Glaub ich nicht“ mit 0–300 Chips. Richtige Wetten zahlen doppelt,
  * falsche kosten den Einsatz. Der Sprecher bekommt +100 pro reingelegtem Spieler, höchstens 500.
- * 3 Sprecher pro Auftritt.
+ * 3 Sprecher pro Auftritt. Wahre und falsche Behauptungen kommen gleich oft (`waehleBehauptungen`).
  */
 import {
   bisHier,
@@ -32,6 +33,7 @@ import {
 import { addiere, zufallsEinsatz } from '../../engine/siegerwette';
 import { TIMER_MS } from '../../engine/timer';
 import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
+import type { Zufall } from '../../engine/zufall';
 import type { Behauptung } from './inhalt';
 
 /** Eine Wette auf den Sprecher. null = keine Eingabe (SPEC 4.7). */
@@ -66,7 +68,10 @@ export type GlaubstDuMirZustand = {
 };
 
 export type GlaubstDuMirAktion =
-  /** Der Sprecher legt fest, was er laut sagt: true = „Stimmt“. */
+  /**
+   * Der Sprecher hat seinen Satz vorgelesen. Er sagt immer „Es stimmt, dass …“, darum ist nur
+   * `stimmt: true` erlaubt (ältere Stände kannten auch „Es stimmt nicht“).
+   */
   | { typ: 'aussage'; spieler: SpielerId; stimmt: boolean }
   | { typ: 'wette'; spieler: SpielerId; glaube: boolean; einsatz: number };
 
@@ -77,6 +82,37 @@ export const VORLESEN_MS = 20_000;
 export const SPRECHER_PRO_AUFTRITT = 3;
 /** Lobby: ein Sprecher weniger (DECISIONS.md „Lobby: kürzere Spiele“). */
 export const SPRECHER_LOBBY = 2;
+/**
+ * Je Sprecher werden so viele Behauptungen gezogen, damit sich eine wahre oder eine falsche
+ * finden lässt (bei „Schwer“ sind etwa drei von vier wahr). Gespielt wird je Sprecher nur eine;
+ * nur sie gilt als gesehen (`gezeigt`).
+ */
+export const KANDIDATEN_JE_SPRECHER = 4;
+
+/**
+ * Wählt je Sprecher eine Behauptung: Per Münzwurf soll sie wahr oder falsch sein, damit beides
+ * gleich oft vorkommt, egal wie der Vorrat gemischt ist. Seit der Sprecher immer „Es stimmt“
+ * sagt, hinge sonst jede Wette am Anteil wahrer Behauptungen. Gibt es keine passende, kommt die
+ * nächste. Die Reihenfolge der Kandidaten bleibt, so kommen eigene Fragen zuerst dran.
+ */
+export function waehleBehauptungen(
+  kandidaten: readonly Behauptung[],
+  anzahl: number,
+  zufall: Zufall,
+): Behauptung[] {
+  const rest = [...kandidaten];
+  const auswahl: Behauptung[] = [];
+  while (auswahl.length < anzahl && rest.length > 0) {
+    const wahr = zufall.zahl() < 0.5;
+    const i = Math.max(
+      0,
+      rest.findIndex((b) => b.wahr === wahr),
+    );
+    auswahl.push(...rest.splice(i, 1));
+  }
+  return auswahl;
+}
+
 /** So viele Sprecher hat ein Auftritt in diesem Modus. */
 export const sprecherAnzahl = (modus: Modus): number =>
   modus === 'lobby' ? SPRECHER_LOBBY : SPRECHER_PRO_AUFTRITT;
@@ -203,7 +239,9 @@ export const glaubstDuMir: Minispiel<GlaubstDuMirZustand, GlaubstDuMirAktion, Be
     return z.ergebnisse[z.ergebnisse.length - 1]?.posten ?? null;
   },
 
-  inhaltsbedarf: (_spielerzahl, modus) => sprecherAnzahl(modus),
+  inhaltsbedarf: (_spielerzahl, modus) => sprecherAnzahl(modus) * KANDIDATEN_JE_SPRECHER,
+
+  gezeigt: (z) => z.runden.map((r) => r.behauptung.id),
 
   start(kontext, inhalte, zufall) {
     const teilnehmer = kontext.spieler.map((s) => s.id);
@@ -213,9 +251,10 @@ export const glaubstDuMir: Minispiel<GlaubstDuMirZustand, GlaubstDuMirAktion, Be
       serieVon(kontext),
       zufall,
     );
+    const behauptungen = waehleBehauptungen(inhalte, sprecher.length, zufall);
     const runden = sprecher
-      .slice(0, inhalte.length)
-      .map((id, i) => ({ sprecher: id, behauptung: inhalte[i] as Behauptung }));
+      .slice(0, behauptungen.length)
+      .map((id, i) => ({ sprecher: id, behauptung: behauptungen[i]! }));
     return naechste(
       {
         teilnehmer,
@@ -246,7 +285,8 @@ export const glaubstDuMir: Minispiel<GlaubstDuMirZustand, GlaubstDuMirAktion, Be
       case 'aussage': {
         if (z.schritt !== 'sprechen') return fehler('falscher-schritt');
         if (!offen(z).includes(aktion.spieler)) return fehler('nicht-offen');
-        return erfolg({ zustand: { ...z, schritt: 'wetten', aussage: aktion.stimmt } });
+        if (aktion.stimmt !== true) return fehler('nur-es-stimmt');
+        return erfolg({ zustand: { ...z, schritt: 'wetten', aussage: true } });
       }
       case 'wette': {
         if (z.schritt !== 'wetten') return fehler('falscher-schritt');
@@ -370,7 +410,10 @@ export const glaubstDuMir: Minispiel<GlaubstDuMirZustand, GlaubstDuMirAktion, Be
     const spieler = offen(z)[0];
     if (!spieler) return { typ: 'weiter' };
     if (zufall.zahl() < 0.06) return { typ: 'zeitAbgelaufen', spieler };
-    if (z.schritt === 'sprechen') return { typ: 'aussage', spieler, stimmt: zufall.zahl() < 0.5 };
+    if (z.schritt === 'sprechen') {
+      // Manchmal ungültig: „Es stimmt nicht“ gibt es nicht mehr.
+      return { typ: 'aussage', spieler, stimmt: zufall.zahl() >= 0.03 };
+    }
     const gewuenscht = zufallsEinsatz(() => zufall.zahl());
     // Manchmal ungültig: über dem Höchsteinsatz.
     const einsatz =

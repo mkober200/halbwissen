@@ -26,6 +26,13 @@ const draht = <T>(wert: T): T => JSON.parse(JSON.stringify(wert ?? null)) as T;
 const text = (wert: unknown) => JSON.stringify(wert ?? null);
 
 /** Erste Stelle, an der sich zwei Texte unterscheiden; null, wenn sie gleich sind. */
+/** Reaktion: Sind `a` und `b` die beiden Duellanten des laufenden Duells? */
+function gegnerImDuell(z: PartieZustand, a: string, b: string): boolean {
+  const r = z.runde?.zustand as { duelle?: { a: string; b: string }[]; aktuell?: number };
+  const d = r.duelle?.[r.aktuell ?? -1];
+  return !!d && [d.a, d.b].includes(a) && [d.a, d.b].includes(b);
+}
+
 function unterschied(a: string, b: string): string | null {
   if (a === b) return null;
   let i = 0;
@@ -214,6 +221,9 @@ describe.each(MIT_LOKAL)('%s auf dem eigenen Handy', (id) => {
           ) {
             for (const p of z.spieler) {
               if (p.id === q) continue;
+              // Reaktion: Ist ein Durchgang fertig, sieht der Gegner im Duell sein Ergebnis samt
+              // Zeiten; alle anderen erst mit dem Ergebnis des Duells (Lars 24.12.2026).
+              if (id === 'reaktion' && gegnerImDuell(z, q, p.id)) continue;
               verglichen += 1;
               expect([
                 seed,

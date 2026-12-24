@@ -40,7 +40,7 @@ SO SPIELT IHR
 
 27 MINISPIELE, ZUM BEISPIEL
 • Schätz & Wette: Wie viele Kilometer …? Wer liegt am nächsten dran?
-• Glaubst du mir?: Einer kennt die Wahrheit. Sagt er sie auch?
+• Glaubst du mir?: Einer kennt die Wahrheit. Glaubt ihr ihm?
 • Wer von uns …?: Wer aus der Runde passt am besten? Stimmt geheim ab.
 • Innere Uhr: Stoppt genau nach 13 Sekunden, ohne Uhr.
 • Höher oder tiefer, Zeitstrahl, Top-10-Liste, Umrisse & Flaggen, Ganz ehrlich, Was fehlt?, Chipturm und viele mehr.

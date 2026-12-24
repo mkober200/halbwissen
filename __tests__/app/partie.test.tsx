@@ -131,9 +131,9 @@ async function schritt(): Promise<void> {
       return druecke('partie-weiter');
     case 'glaubstDuMir':
       if (name === 'sprechen') {
-        // Erst wählen, dann bekommt nur der Sprecher den Satz zum Vorlesen.
+        // Erst die Lösung, dann bekommt nur der Sprecher den Satz „Es stimmt, dass …“.
         if (screen.queryByTestId('vorlesen')) return druecke('vorgelesen');
-        return druecke('sage-unsinn');
+        return druecke('zum-satz');
       }
       if (name === 'wetten') {
         // Kein Daumen-Bildschirm mehr: direkt abstimmen.

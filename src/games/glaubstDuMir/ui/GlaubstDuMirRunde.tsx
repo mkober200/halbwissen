@@ -32,17 +32,17 @@ import { glaubstDuMir, type GlaubstDuMirAktion, type GlaubstDuMirZustand } from 
 type Props = RundenProps<GlaubstDuMirZustand, GlaubstDuMirAktion>;
 
 /**
- * Glaubst du mir? (DECISIONS.md): Der Sprecher entscheidet geheim, was er sagt, und bekommt
- * dann den Satz zum Vorlesen. Die anderen hören ihn nur und tippen reihum „Glaub ich“ oder
+ * Glaubst du mir? (DECISIONS.md): Der Sprecher sieht geheim die Lösung und bekommt dann den Satz
+ * „Es stimmt, dass …“ zum Vorlesen (Lars 24.12.2026: keine doppelte Verneinung mehr). Die anderen hören ihn nur und tippen reihum „Glaub ich“ oder
  * „Glaub ich nicht“ und ihren Einsatz ein.
  */
 export function GlaubstDuMirRunde(props: Props) {
   const { zustand: z, spieler, pausiert, senden } = props;
   const runde = z.runden[z.index];
   const am = glaubstDuMir.schritt(z).offen[0];
-  // Was der Sprecher gewählt hat, solange er vorliest (pro Sprecher). Zum Vorlesen startet der
-  // Timer neu mit voller Zeit (Wunsch des Nutzers); läuft er ab, gilt die gewählte Aussage.
-  const [vorlesen, setVorlesen] = useState<{ index: number; stimmt: boolean } | null>(null);
+  // Liest der Sprecher gerade vor (pro Sprecher)? Zum Vorlesen startet der Timer neu mit voller
+  // Zeit (Wunsch des Nutzers); läuft er ab, gilt der Satz als gesagt.
+  const [vorlesen, setVorlesen] = useState<number | null>(null);
   if (!runde) return null;
   const sprecher = spielerMitId(spieler, runde.sprecher);
 
@@ -53,26 +53,25 @@ export function GlaubstDuMirRunde(props: Props) {
         spieler={sprecher}
         geheim
         timerMs={TIMER_MS.sprecher}
-        timerSchluessel={vorlesen?.index === z.index ? 'vorlesen' : 'sprechen'}
+        timerSchluessel={vorlesen === z.index ? 'vorlesen' : 'sprechen'}
         pausiert={pausiert}
         onZeitAbgelaufen={() => {
-          if (vorlesen?.index === z.index) {
+          if (vorlesen === z.index) {
             setVorlesen(null);
-            senden({ typ: 'aussage', spieler: am, stimmt: vorlesen.stimmt });
+            senden({ typ: 'aussage', spieler: am, stimmt: true });
           } else senden({ typ: 'zeitAbgelaufen', spieler: am });
         }}
       >
-        {vorlesen?.index === z.index ? (
+        {vorlesen === z.index ? (
           <Vorlesen
             {...props}
-            stimmt={vorlesen.stimmt}
             onFertig={() => {
               setVorlesen(null);
-              senden({ typ: 'aussage', spieler: am, stimmt: vorlesen.stimmt });
+              senden({ typ: 'aussage', spieler: am, stimmt: true });
             }}
           />
         ) : (
-          <Sprechen {...props} onWahl={(stimmt) => setVorlesen({ index: z.index, stimmt })} />
+          <Sprechen {...props} onWeiter={() => setVorlesen(z.index)} />
         )}
       </Reihum>
     );
@@ -102,8 +101,8 @@ export function GlaubstDuMirRunde(props: Props) {
   return null;
 }
 
-/** Nur der Sprecher sieht die Lösung und legt fest, was er sagt. */
-function Sprechen({ zustand: z, onWahl }: Props & { onWahl: (stimmt: boolean) => void }) {
+/** Nur der Sprecher sieht die Lösung, dann geht es zum Satz. */
+function Sprechen({ zustand: z, onWeiter }: Props & { onWeiter: () => void }) {
   const { t } = useTranslation();
   const runde = z.runden[z.index];
   if (!runde) return null;
@@ -118,21 +117,7 @@ function Sprechen({ zustand: z, onWahl }: Props & { onWahl: (stimmt: boolean) =>
         klein={t('glaubstDuMir.nurDu')}
         testID="loesung"
       />
-      <Schrift art="textFett">{t('glaubstDuMir.wasSagst')}</Schrift>
-      <View style={styles.zeile}>
-        <Knopf
-          titel={t('glaubstDuMir.sagStimmt')}
-          onPress={() => onWahl(true)}
-          style={styles.flex}
-          testID="sage-stimmt"
-        />
-        <Knopf
-          titel={t('glaubstDuMir.sagUnsinn')}
-          onPress={() => onWahl(false)}
-          style={styles.flex}
-          testID="sage-unsinn"
-        />
-      </View>
+      <Knopf titel={t('glaubstDuMir.zumSatz')} onPress={onWeiter} testID="zum-satz" />
     </Block>
   );
 }
@@ -143,17 +128,13 @@ export function mitPunkt(satz: string): string {
   return /[.!?…“"]$/.test(s) ? s : `${s}.`;
 }
 
-/** Nur der Sprecher: ein fertiger Satz zum Vorlesen, mit seiner Antwort am Ende. */
-function Vorlesen({
-  zustand: z,
-  stimmt,
-  onFertig,
-}: Props & { stimmt: boolean; onFertig: () => void }) {
+/** Nur der Sprecher: ein fertiger Satz zum Vorlesen, immer mit „Es stimmt“. */
+function Vorlesen({ zustand: z, onFertig }: Props & { onFertig: () => void }) {
   const { t } = useTranslation();
   const band = useBandFarbe();
   const runde = z.runden[z.index];
-  // Läuft die Zeit beim Vorlesen ab, gilt, was der Sprecher gewählt hat (auch in der Lobby, wo die
-  // Uhr beim Host läuft): Er hat es ja schon laut gesagt.
+  // Läuft die Zeit beim Vorlesen ab, gilt der Satz als gesagt (auch in der Lobby, wo die Uhr beim
+  // Host läuft): Er hat ihn ja schon laut vorgelesen.
   useAbgabeBeiZeitende(() => {
     onFertig();
     return true;
@@ -164,14 +145,12 @@ function Vorlesen({
       <Schrift art="etikett" gedaempft>
         {t('glaubstDuMir.liesVor')}
       </Schrift>
-      {/* Ein fertiger Satz zum Vorlesen, je nach Wahl mit „stimmt“ oder „Unsinn“ am Ende. */}
+      {/* Ein fertiger Satz zum Vorlesen, immer „Es stimmt, dass …“. */}
       <View style={[styles.sag, { backgroundColor: band.basis, borderColor: band.kante }]}>
         <Schrift art="ueberschrift" farbe={textAufFlaeche} testID="vorlesen-antwort">
           {runde.behauptung.dass
-            ? t(stimmt ? 'glaubstDuMir.satzDassStimmt' : 'glaubstDuMir.satzDassUnsinn', {
-                dass: mitPunkt(runde.behauptung.dass),
-              })
-            : t(stimmt ? 'glaubstDuMir.satzGanzStimmt' : 'glaubstDuMir.satzGanzUnsinn', {
+            ? t('glaubstDuMir.satzDassStimmt', { dass: mitPunkt(runde.behauptung.dass) })
+            : t('glaubstDuMir.satzGanzStimmt', {
                 behauptung: mitPunkt(runde.behauptung.behauptung),
               })}
         </Schrift>
@@ -308,8 +287,6 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
 }
 
 const styles = StyleSheet.create({
-  zeile: { flexDirection: 'row', alignItems: 'center', gap: abstand.s },
-  flex: { flex: 1 },
   sag: {
     alignSelf: 'stretch',
     paddingVertical: abstand.s,

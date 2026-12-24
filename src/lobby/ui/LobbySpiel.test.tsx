@@ -54,6 +54,7 @@ import { ansicht as exotAnsicht, exot, type ExotZustand } from '@/games/exot/log
 import { ExotRunde } from '@/games/exot/ui/ExotRunde';
 import { LOBBY_VORLAUF_MS, reaktion } from '@/games/reaktion/logic';
 import { ReaktionRunde } from '@/games/reaktion/ui/ReaktionRunde';
+import { ReaktionWartet } from './spiele/ReaktionWartet';
 import { ruhigeHand } from '@/games/ruhigeHand/logic';
 import { RuhigeHandRunde } from '@/games/ruhigeHand/ui/RuhigeHandRunde';
 import type { Liste } from '@/games/topZehn/inhalt';
@@ -224,6 +225,27 @@ describe('Reaktion auf dem eigenen Handy', () => {
     await zeige(ReaktionRunde, reaktion.lokal!(lokal, zuschauer), zuschauer);
     expect(screen.queryByTestId('re-allein')).toBeNull();
     expect(screen.queryByTestId('re-feld')).toBeNull();
+  });
+  it('zeigt Wartenden nur, wer gegen wen spielt, nicht den Zwischenstand', async () => {
+    const { lokal } = imDuell('erster');
+    const duell = lokal.duelle[lokal.aktuell]!;
+    const wartender = SPIELER.find((s) => s.id !== duell.a && s.id !== duell.b)!;
+    const a = SPIELER.find((s) => s.id === duell.a)!;
+    const b = SPIELER.find((s) => s.id === duell.b)!;
+    await render(
+      <ReaktionWartet
+        ansicht={reaktion.oeffentlich(lokal)}
+        zustand={reaktion.lokal!(lokal, wartender.id)}
+        ich={wartender.id}
+        spieler={SPIELER}
+      />,
+    );
+    expect(
+      screen.getByText(
+        `${a.name} und ${b.name} duellieren sich gerade. Das Ergebnis siehst du gleich.`,
+      ),
+    ).toBeTruthy();
+    expect(screen.queryByText(/ : /)).toBeNull();
   });
 });
 

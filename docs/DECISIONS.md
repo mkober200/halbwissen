@@ -3869,3 +3869,22 @@ Format pro Eintrag:
     - 1. Setze Chips auf den, der am Ende vorn liegt. 2. Oben stehen Symbole (Leicht 12, Mittel 16, Schwer 20), unten dieselben ohne eines. Merken musst du dir nichts. 3. Tippe oben an, was unten fehlt. 3-mal (am einen Handy ab 6 Spielern 2-mal). Die Zeiten werden zusammengezählt.
     - Chips: Wer mehr Aufgaben schafft, liegt vorn, bei Gleichstand zählt die Zeit. Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Keine geschafft: nichts. Wetten: richtig doppelt, falsch weg.
 - **Begründung:** Lars am 24.12.2026 auf die neun Entscheidungen aus dem Durchspielen von 10b: „3. Bei 45 Sekunden Abwesenheit 4. Gleiche Anzeige als Gleichstand 5. Ja wie du es sagst 6. Dann lass es nur bei Neulingen etwas länger … 9. Der andere muss noch tippen“, danach „Ja das passt alles so“. Die übrigen Punkte sind Funde aus demselben Durchspielen; was ein Neuling ist (erst zwei- oder dreimal gespielt), ist selbst gewählt.
+
+## 2026-12-24 · Reaktion: Wer nicht duelliert, sieht nicht mit
+
+- **Betrifft:** SPEC 6.15, DECISIONS „Lobby: alle Spiele auf dem eigenen Handy“, `src/games/reaktion/logic.ts`, `src/lobby/ui/spiele/ReaktionWartet.tsx`
+- **Entscheidung:** In der Lobby sehen alle, die gerade nicht duellieren (Mitspieler, Zuschauer, großer Bildschirm), während des Duells nur „A und B duellieren sich gerade. Das Ergebnis siehst du gleich.“ Kein Signal, keine Tippfläche und auch kein Zwischenstand der Durchgänge mehr. Die Durchgänge gehen erst mit dem Ergebnis des Duells an sie (`oeffentlich` und `lokal` ohne Durchgänge, solange das Duell läuft); die beiden Duellanten sehen ihren Stand weiter. Wetten bleiben wie bisher. Am einen Handy liegt das Handy zwischen den beiden Duellanten; dort lässt sich das Zuschauen nicht verhindern.
+- **Begründung:** Lars am 24.12.2026 nach einem Spieleabend mit 10b: „Man sollte nie Reaktion mitschauen können wenn man nicht ausgewählt wurde.“ Signal und Tippfläche bekamen Wartende schon vorher nicht, sichtbar war noch der Zwischenstand.
+
+## 2026-12-24 · Glaubst du mir?: immer „Es stimmt, dass …“
+
+- **Betrifft:** DECISIONS „Glaubst du mir?“ (Sprecher wählt „Stimmt“ oder „Unsinn“), `src/games/glaubstDuMir/`, `src/content/ruhend.ts`, `content/glaubstDuMir/`, Erklärvideo
+- **Entscheidung:**
+  - Der Sprecher sieht geheim, ob die Behauptung stimmt, und liest sie immer als „Es stimmt, dass …“ vor. Die Wahl „Stimmt“ oder „Unsinn“ und der Satz „Es stimmt nicht, dass …“ fallen weg. Ist die Behauptung Unsinn, lügt er also; ist sie wahr, sagt er die Wahrheit. Ablauf am Handy: Lösung lesen, „Weiter zum Satz“, vorlesen, „Vorgelesen“. Läuft die Zeit vor „Weiter zum Satz“ ab, fällt der Durchgang weg wie bisher. Die Wertung bleibt: Wetten doppelt oder nichts, Sprecher +100 pro Reingelegtem, höchstens 500.
+  - Wahr und Unsinn kommen gleich oft: Je Sprecher werden 4 Behauptungen gezogen, per Münzwurf wird eine wahre oder eine falsche gespielt (`waehleBehauptungen`). Nur gespielte gelten als gesehen. Ohne das wäre bei „Schwer“ etwa drei von vier Behauptungen wahr, und „Ich glaube es“ wäre fast immer richtig.
+  - 104 Behauptungen, die selbst „nicht“, „kein“ oder „nie“ enthalten, tragen das neue Tag `ruhend` und werden nicht mehr gezogen. Sie bleiben mit ihrer ID im Inhalt. Ausgenommen sind 6, bei denen die Verneinung nur in einem Titel oder Zitat steht (z. B. „Mensch ärgere Dich nicht“). Vorrat danach ohne Pakete: Leicht 143, Mittel 270, Schwer 117.
+  - Spielkarte „Glaubst du mir?“:
+    - Prinzip: Einer kennt die Wahrheit. Glaubt ihr ihm?
+    - 1. Der Sprecher sieht geheim, ob eine Behauptung stimmt. 2. Er liest sie immer so vor: „Es stimmt, dass …“. Ist sie Unsinn, lügt er dabei. 3. Alle anderen wetten: Glaubst du ihm?
+    - Chips: Wetten: richtig doppelt, falsch weg. Sprecher +100 pro hereingelegtem Spieler, höchstens 500.
+- **Begründung:** Lars am 24.12.2026: „bei glaubst du mir sollte es nur es stimmt dass geben viele verwirrt die doppelte Verneinung“. Auf die Rückfrage, dass damit die Wahl des Sprechers wegfällt, die Sätze mit Verneinung weggelassen werden und das Video neu vertont wird: „Ja mach das alles so“. Der Münzwurf für gleich viel Wahr und Unsinn ist selbst gewählt.

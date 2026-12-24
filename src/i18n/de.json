@@ -358,9 +358,9 @@
     },
     "glaubstDuMir": {
       "name": "Glaubst du mir?",
-      "prinzip": "Einer kennt die Wahrheit. Sagt er sie auch?",
+      "prinzip": "Einer kennt die Wahrheit. Glaubt ihr ihm?",
       "schritt1": "Der Sprecher sieht geheim, ob eine Behauptung stimmt.",
-      "schritt2": "Er liest einen Satz vor, der mit „Es stimmt“ oder „Es stimmt nicht“ beginnt, ehrlich oder gelogen.",
+      "schritt2": "Er liest sie immer so vor: „Es stimmt, dass …“. Ist sie Unsinn, lügt er dabei.",
       "schritt3": "Alle anderen wetten: Glaubst du ihm?",
       "chips": "Wetten: richtig doppelt, falsch weg. Sprecher +100 pro hereingelegtem Spieler, höchstens 500."
     },
@@ -843,7 +843,7 @@
       "p2": "Summen: Der Summer sieht 2 bekannte Songs und darf bis zu 5-mal neue holen. Ist der gerufene Titel nur fast richtig, zum Beispiel „Break Free“ statt „I Want to Break Free“, bekommen Rater und Summer je 50 statt 100 Chips.",
       "p3": "Top-10-Liste und Exot: Tippfehler erkennt die App selbst, zum Beispiel „Duseldorff“ für Düsseldorf. Liegt es weiter daneben, entscheidet ihr mit „Zählt das?“.",
       "p4": "Hier kann man Chips verlieren: Wundertüte (mehr geboten, als drin ist) und Der Topf (viel gegeben, die anderen wenig). Bei Halbe-halbe geht leer aus, wer teilt, während ein anderer nimmt; nehmen mehrere, bekommt keiner etwas. Wer keine Karte legt, bekommt nichts.",
-      "p5": "Ganz ehrlich: Chips für die Schätzung gibt es erst, wenn mindestens 3 geantwortet haben. Glaubst du mir?: Wählt der Sprecher nichts, fällt der Durchgang weg, und niemand setzt."
+      "p5": "Ganz ehrlich: Chips für die Schätzung gibt es erst, wenn mindestens 3 geantwortet haben. Glaubst du mir?: Tippt der Sprecher nicht rechtzeitig weiter, fällt der Durchgang weg, und niemand setzt."
     },
     "lobby": {
       "titel": "In der Lobby",
@@ -1173,18 +1173,12 @@
   "glaubstDuMir": {
     "loesungWahr": "Die Behauptung stimmt.",
     "loesungUnsinn": "Die Behauptung ist Unsinn.",
-    "nurDu": "Nur du siehst die Lösung. Ob du ehrlich bist, entscheidest du.",
-    "wasSagst": "Was sagst du dazu? Danach bekommst du den Satz zum Vorlesen.",
+    "nurDu": "Nur du siehst die Lösung. Gleich liest du vor: „Es stimmt, dass …“. Ist die Behauptung Unsinn, lügst du dabei, ohne dir etwas anmerken zu lassen.",
+    "zumSatz": "Weiter zum Satz",
     "liesVor": "Lies diesen Satz laut und überzeugend vor, nur du siehst ihn:",
     "satzGanzStimmt": "„Es stimmt: {{behauptung}}“",
-    "satzGanzUnsinn": "„Es stimmt nicht: {{behauptung}}“",
     "satzDassStimmt": "„Es stimmt, dass {{dass}}“",
-    "satzDassUnsinn": "„Es stimmt nicht, dass {{dass}}“",
     "vorgelesen": "Vorgelesen, jetzt stimmen die anderen ab",
-    "sagStimmt": "Ich sage: Stimmt",
-    "sagUnsinn": "Ich sage: Unsinn",
-    "aussageStimmt": "Stimmt",
-    "aussageUnsinn": "Unsinn",
     "glaubstDu": "Glaubst du {{name}}?",
     "glaubIch": "Ich glaube es",
     "glaubIchNicht": "Ich glaube es nicht",
@@ -1467,7 +1461,8 @@
     "lobbyAchtung": "Achtung …\nTippe, sobald die Farbe wechselt.",
     "lobbyGegen": "Gegen {{name}}",
     "lobbyZeit": "{{ms}} ms",
-    "lobbyWetten": "{{a}} gegen {{b}}. Die anderen wetten."
+    "lobbyWetten": "{{a}} gegen {{b}}. Die anderen wetten.",
+    "lobbyDuellLaeuft": "{{a}} und {{b}} duellieren sich gerade. Das Ergebnis siehst du gleich."
   },
   "chipturm": {
     "wetteFrage": "Wer baut den höchsten Turm?",

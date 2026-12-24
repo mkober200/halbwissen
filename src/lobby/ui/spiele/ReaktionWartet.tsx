@@ -8,19 +8,19 @@ import type { WartetProps } from '../LobbySpiel';
 type Ansicht = {
   schritt: string;
   aktuell: number;
-  duelle: { a: SpielerId; b: SpielerId; durchgaenge: { sieger: SpielerId | null }[] }[];
+  duelle: { a: SpielerId; b: SpielerId }[];
 };
 
 /**
  * Reaktion auf den Handys, die gerade nicht tippen (DECISIONS.md „Lobby: alle Spiele auf dem
- * eigenen Handy“): wer gegen wen spielt und wie es steht. Die Zeiten kommen erst mit dem Ergebnis.
+ * eigenen Handy“): nur, wer gegen wen spielt. Wer nicht duelliert, sieht das Duell nicht mit, auch
+ * nicht den Zwischenstand (Lars 24.12.2026); alles kommt erst mit dem Ergebnis.
  */
 export function ReaktionWartet({ ansicht, spieler }: WartetProps) {
   const { t } = useTranslation();
   const a = ansicht as Ansicht;
   const duell = a.duelle[a.aktuell];
   if (!duell) return null;
-  const siege = (id: SpielerId) => duell.durchgaenge.filter((d) => d.sieger === id).length;
   const namen = {
     a: spielerMitId(spieler, duell.a).name,
     b: spielerMitId(spieler, duell.b).name,
@@ -30,7 +30,7 @@ export function ReaktionWartet({ ansicht, spieler }: WartetProps) {
       frage={
         a.schritt === 'wetten'
           ? t('reaktion.lobbyWetten', namen)
-          : t('reaktion.endstand', { ...namen, sa: siege(duell.a), sb: siege(duell.b) })
+          : t('reaktion.lobbyDuellLaeuft', namen)
       }
     />
   );
