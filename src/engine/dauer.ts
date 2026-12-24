@@ -8,7 +8,7 @@
  */
 import { MINISPIELE, SPIEL_IDS } from '../games';
 import { dauerGewicht } from './auswahl';
-import { fragenProSpieler } from '../games/fachgebiet/logic';
+import { FRAGEN_PRO_SPIELER } from '../games/fachgebiet/logic';
 import { sprecherAnzahl } from '../games/glaubstDuMir/logic';
 import { durchgaenge } from '../games/innereUhr/logic';
 import { personenAnzahl } from '../games/kennstDuMich/logic';
@@ -64,8 +64,8 @@ const SCHAETZUNG: Record<SpielId, Schaetzung> = {
     werVonUnsFragen(n, m) * (m === 'einHandy' ? n * (WEITERGEBEN + 14) + AUFLOESUNG : 45),
   fachgebiet: (n, m) =>
     m === 'einHandy'
-      ? n * (WEITERGEBEN + 8 + fragenProSpieler(n, m) * 10) + AUFLOESUNG
-      : 30 + fragenProSpieler(n, m) * 12 + AUFLOESUNG,
+      ? n * (WEITERGEBEN + 8 + FRAGEN_PRO_SPIELER * 10) + AUFLOESUNG
+      : 30 + FRAGEN_PRO_SPIELER * 12 + AUFLOESUNG,
   kennstDuMich: (n, m) =>
     personenAnzahl(n, m) * (m === 'einHandy' ? 10 + (n - 1) * (WEITERGEBEN + 8) : 40) + AUFLOESUNG,
   hoeherOderTiefer: (n, m) => (m === 'einHandy' ? n * (WEITERGEBEN + 20) : 90) + AUFLOESUNG,

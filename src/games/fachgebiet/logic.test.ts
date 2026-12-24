@@ -2,7 +2,7 @@ import { TIMER_MS } from '../../engine/timer';
 import { spielerListe, spieleRunde } from '../../engine/testhilfen';
 import { Zufall } from '../../engine/zufall';
 import type { FachgebietThema } from './inhalt';
-import { fachgebiet, type FachgebietAktion, fragenProSpieler } from './logic';
+import { fachgebiet, type FachgebietAktion, FRAGEN_PRO_SPIELER } from './logic';
 
 const thema: FachgebietThema = {
   id: 'fg-1',
@@ -181,10 +181,10 @@ describe('Fachgebiet (DECISIONS.md)', () => {
     expect(ohne.chips).toEqual({ s1: 250, s2: 100 });
   });
 
-  it('spielt 3 Fragen, im Ein-Handy-Modus ab 9 Spielern 2, und endet nach „Weiter“', () => {
-    expect([3, 6, 9, 12].map((n) => fragenProSpieler(n, 'einHandy'))).toEqual([3, 2, 2, 2]);
-    expect(fragenProSpieler(12, 'lobby')).toBe(3);
-    expect(start(9).anzahl).toBe(2);
+  it('spielt immer 3 Fragen, auch am einen Handy mit 12 Spielern, und endet nach „Weiter“', () => {
+    expect(FRAGEN_PRO_SPIELER).toBe(3);
+    expect(start(9).anzahl).toBe(3);
+    expect(start(12).anzahl).toBe(3);
     const ende = spieleRunde(fachgebiet, start(), spieler, [
       ...zug('s1', [0, 1, 2]),
       ...zug('s2', [0, 1, 2]),

@@ -3763,3 +3763,17 @@ Format pro Eintrag:
 - **Betrifft:** 47 Einträge in `content/` (Schätz & Wette, Glaubst du mir?, Fachgebiet, Wer von uns …?, Ganz ehrlich, Kennst du mich?), 9 Hinweise bei Fünf Hinweise.
 - **Entscheidung:** Fast doppelte Fragen und Hinweise, die die Lösung verraten, wurden durch neue ersetzt. IDs bleiben, version +1.
 - **Begründung:** Lars' Ja vom 24.12. (Punkt 7), damit in einer Partie nichts doppelt kommt.
+
+## 2026-12-24 · Fachgebiet: immer 3 Fragen
+
+- **Betrifft:** Fachgebiet am einen Handy ab 6 Spielern (`FRAGEN_PRO_SPIELER` in `src/games/fachgebiet/logic.ts`, geschätzte Dauer in `src/engine/dauer.ts`), Spielkarte, Erklärvideo; DECISIONS „Ein Handy: kürzere Spiele“ (dort: ab 6 Spielern 2 Fragen)
+- **Entscheidung:**
+  - Jeder beantwortet immer 3 Fragen, auch am einen Handy mit 6 bis 12 Spielern. Vorher waren es dort 2. In der Lobby waren es schon immer 3.
+  - Chips bleiben: pro richtiger Antwort +50, der Beste +100. Wer alles richtig hat, kann so 250 statt 200 bekommen (unter der Grenze von 300 pro Auftritt). Bei der Hälfte richtiger Antworten sind es im Schnitt 25 Chips mehr pro Spieler als vorher, so viel wie zu dritt bis fünft und in der Lobby. Mit 3 Fragen gibt es seltener Gleichstand an der Spitze.
+  - Das Spiel dauert am einen Handy laut grober Schätzung zu sechst etwa 4½ statt 3½ Minuten, zu zwölft etwa 9 statt 7. Es wird darum etwas seltener ausgelost (Gewicht nach Dauer, DECISIONS „Ein Handy: kürzere Spiele“).
+  - Erklärvideo: Der Satz „Spielt ihr ab sechs Leuten an einem Handy, sind es zwei Fragen.“ ist aus Text und Ton herausgeschnitten. Nichts neu vertont.
+  - Spielkarte „Fachgebiet“:
+    - Prinzip: Wer kennt sich mit dem Thema am besten aus?
+    - 1. Lies das Thema und setze Chips auf den, der am meisten weiß. 2. Beantworte geheim 3 Fragen zum Thema, je 4 Antworten zur Wahl. 3. Wer am meisten richtig hat, liegt vorn. Bei Gleichstand teilen sich die Besten den Bonus.
+    - Chips: Pro richtiger Antwort +50, der Beste +100. Wetten: richtig doppelt, falsch weg.
+- **Begründung:** Lars am 24.12.2026 auf das Bild der Auflösung zu zwölft (2 Fragen, alle gleich): „ne mach 3 fragen dann verteilt es sich besser“.

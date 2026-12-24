@@ -3,7 +3,7 @@
  * Spiele“ und „Mindestzahl an Spielern pro Spiel“).
  */
 import { MINISPIELE, SPIEL_IDS } from '../games';
-import { fragenProSpieler } from '../games/fachgebiet/logic';
+import { FRAGEN_PRO_SPIELER } from '../games/fachgebiet/logic';
 import { glaubstDuMir, sprecherAnzahl } from '../games/glaubstDuMir/logic';
 import { durchgaenge } from '../games/innereUhr/logic';
 import { personenAnzahl } from '../games/kennstDuMich/logic';
@@ -29,7 +29,7 @@ describe('Lobby: kürzere Spiele', () => {
       // Schätz & Wette hat immer 3 Fragen (DECISIONS.md „Schätz & Wette: wieder 3 Fragen …“),
       // Fachgebiet 3 Fragen pro Spieler.
       expect(schaetzFragen(n, 'lobby')).toBe(3);
-      expect(fragenProSpieler(n, 'lobby')).toBe(3);
+      expect(FRAGEN_PRO_SPIELER).toBe(3);
     }
     expect([sprecherAnzahl('lobby'), sprecherAnzahl('einHandy')]).toEqual([2, 3]);
     expect([summerAnzahl(8, 'einHandy'), summerAnzahl(2, 'einHandy')]).toEqual([3, 2]);

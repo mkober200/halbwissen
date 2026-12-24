@@ -31,7 +31,7 @@ import {
   zufallsWette,
 } from '../../engine/siegerwette';
 import { TIMER_MS } from '../../engine/timer';
-import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
+import { type ChipAenderung, erfolg, fehler, type SpielerId } from '../../engine/typen';
 import type { Fachfrage, FachgebietThema } from './inhalt';
 import { werteStaffel } from '../../engine/staffel';
 
@@ -76,10 +76,8 @@ export type FachgebietAktion =
   /** Wer „Antwort klauen“ eingesetzt hat: Frage angesehen, weiter zur nächsten. */
   | { typ: 'ansehen'; spieler: SpielerId };
 
-/** 3 Fragen; im Ein-Handy-Modus ab 6 Spielern 2, damit es nicht zu lange dauert (DECISIONS.md „Ein Handy: kürzere Spiele“). */
-export function fragenProSpieler(spielerzahl: number, modus: Modus): number {
-  return modus === 'einHandy' && spielerzahl >= 6 ? 2 : 3;
-}
+/** Immer 3 Fragen pro Spieler, auch am einen Handy mit vielen Spielern (DECISIONS.md „Fachgebiet: immer 3 Fragen“). */
+export const FRAGEN_PRO_SPIELER = 3;
 
 function beantwortet(z: FachgebietZustand, id: SpielerId): number {
   return z.antworten[id]?.length ?? 0;
@@ -197,7 +195,7 @@ export const fachgebiet: Minispiel<FachgebietZustand, FachgebietAktion, Fachgebi
     return {
       teilnehmer: kontext.spieler.map((s) => s.id),
       thema,
-      anzahl: fragenProSpieler(kontext.spieler.length, kontext.modus),
+      anzahl: FRAGEN_PRO_SPIELER,
       schritt: thema ? 'spielen' : 'fertig',
       wetten: {},
       antworten: {},
