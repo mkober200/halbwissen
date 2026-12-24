@@ -70,6 +70,20 @@ export async function setzeEinstellung<S extends EinstellungsSchluessel>(
   }
 }
 
+/** Setzt mehrere Einstellungen auf einmal und speichert sie in einem Schritt. */
+export async function setzeEinstellungen(neu: Partial<Einstellungen>): Promise<void> {
+  const werte = leseEinstellungen({ ...useEinstellungsStore.getState().werte, ...neu });
+  useEinstellungsStore.setState({ werte });
+  const geaendert: Record<string, unknown> = {};
+  for (const schluessel of Object.keys(neu) as EinstellungsSchluessel[])
+    geaendert[schluessel] = werte[schluessel];
+  try {
+    await speicher?.speichere(geaendert as Partial<Einstellungen>);
+  } catch (fehler) {
+    console.warn('Einstellungen konnten nicht gespeichert werden.', fehler);
+  }
+}
+
 /** Liest eine einzelne Einstellung und rendert neu, wenn sie sich ändert. */
 export function useEinstellung<S extends EinstellungsSchluessel>(schluessel: S): Einstellungen[S] {
   return useEinstellungsStore((zustand) => zustand.werte[schluessel]);

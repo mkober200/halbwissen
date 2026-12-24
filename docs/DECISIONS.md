@@ -3969,3 +3969,14 @@ Format pro Eintrag:
   - Einzelheiten, die die Hausregeln-Seite selbst zeigt (Tempo-Stufen, Startchips-Werte), stehen nicht mehr doppelt in der Anleitung. Chipturm- und Innere-Uhr-Fristen stehen bei den besonderen Regeln statt beim Timer.
   - Die Kartenbilder und Chips-Bilder der Erklärvideos der neun vereinfachten Spielkarten und von Summen sind neu fotografiert. Das Summen-Video ist neu vertont („Je mehr ihr seid, desto mehr von euch summen, höchstens fünf.“, 477 Zeichen).
 - **Begründung:** Lars am 24.12.2026: „Die Anleitungen das es jeder blöde versteht“ und „Mach alles rein“; Ja zur Neuvertonung des Summen-Videos per Karte.
+
+## 2026-12-24 · Lobby: gemerkter Raum geht nicht mehr verloren
+
+- **Betrifft:** DECISIONS „Funde der Code-Prüfung von 10b“ (direkt zurück nur bis 30 Minuten), `src/lobby/store.ts` (`verbinde`), `src/einstellungen/speicher.ts` (`AblageSpeicher`), `src/einstellungen/store.ts` (`setzeEinstellungen`), `src/speicher/datenbank.ts` und `src/speicher/nacheinander.ts`
+- **Entscheidung:** Fund aus dem Nachtest von 10c: Nach dem Neuladen fehlte „Zurück in den Raum“, oder die App führte in einen alten Raum. Ursache seit 0afe066: Beim Betreten eines Raums wurden Raum-Code und Uhrzeit gleichzeitig gespeichert.
+  - Im Browser las die zweite Speicherung den alten Stand und überschrieb die erste. Jetzt liest und schreibt der Browser-Speicher ohne Pause dazwischen.
+  - Auf dem Handy (expo-sqlite) scheiterte die zweite Transaktion, und ihr Zurückrollen nahm die erste mit. Übrig blieb ein alter Raum-Code mit frischer Uhrzeit. Jetzt laufen alle Transaktionen der App-Datenbank nacheinander.
+  - Raum-Code und Uhrzeit werden außerdem in einem Schritt gespeichert. Gemerkt ist immer nur der zuletzt betretene Raum.
+  - Tests stellen die drei Fälle aus dem Nachtest nach (Gast ohne alten Raum, Gast mit altem Raum als Spielleitung, Spielleitung mit Raum vom Nachmittag), jeweils für Browser und Handy, mit einem Nachbau des expo-sqlite-Verhaltens.
+  - Nicht übernommen: Joker-Hinweise bei 360×640 (siehe Bericht an die Koordinatorin), weil die Spielkarte dort schon auf der knappsten Stufe scrollt und ein Umbau nicht ohne Risiko ist.
+- **Begründung:** Nachtest von 10c am 24.12.2026 im Thread „App auf Android am PC testen“.

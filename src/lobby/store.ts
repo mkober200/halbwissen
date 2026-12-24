@@ -7,7 +7,7 @@
 import { create } from 'zustand';
 
 import { inhaltsQuelle } from '../content/ziehen';
-import { setzeEinstellung, useEinstellungsStore } from '../einstellungen/store';
+import { setzeEinstellung, setzeEinstellungen, useEinstellungsStore } from '../einstellungen/store';
 import { gesehenInRunde, neuePartie, type PartieAktion } from '../engine/partie';
 import { TEMPI } from '../engine/timer';
 import { type Ergebnis, erfolg, fehler } from '../engine/typen';
@@ -155,11 +155,10 @@ export function direktZurueck(
   return werte.letzterRaum !== '' && jetzt - werte.letzterRaumZeit <= DIREKT_ZURUECK_MS;
 }
 
-function merkeRaumZeit(erzwingen = false): void {
+function merkeRaumZeit(): void {
   const jetzt = echteUhr.jetzt();
   const vorher = useEinstellungsStore.getState().werte.letzterRaumZeit;
-  if (erzwingen || jetzt - vorher >= RAUM_ZEIT_TAKT_MS)
-    void setzeEinstellung('letzterRaumZeit', jetzt);
+  if (jetzt - vorher >= RAUM_ZEIT_TAKT_MS) void setzeEinstellung('letzterRaumZeit', jetzt);
 }
 
 /** Der Raum ist zu Ende oder selbst verlassen: kein „Zurück in den Raum“ mehr. */
@@ -217,10 +216,10 @@ function verbinde(d: LobbyDienst, zugang: RaumZugang): void {
     neu.regelnGeaendert();
   });
   useLobbyStore.setState({ ende: null });
-  // Nach einem Neustart der App geht es mit diesem Code zurück auf den eigenen Platz.
-  if (useEinstellungsStore.getState().werte.letzterRaum !== zugang.raum.code)
-    void setzeEinstellung('letzterRaum', zugang.raum.code);
-  merkeRaumZeit(true);
+  // Nach einem Neustart der App geht es mit diesem Code zurück auf den eigenen Platz. Raum und
+  // Uhrzeit in einem Schritt speichern: Getrennt gespeichert, ging einer davon verloren, und nach
+  // dem Neuladen bot die App keinen oder einen alten Raum an (Nachtest 10c).
+  void setzeEinstellungen({ letzterRaum: zugang.raum.code, letzterRaumZeit: echteUhr.jetzt() });
   raumTakt = setInterval(() => merkeRaumZeit(), RAUM_ZEIT_TAKT_MS);
   uebernimm();
 }

@@ -79,8 +79,16 @@ export class AblageSpeicher implements EinstellungsSpeicher {
     );
   }
 
-  async speichere(werte: Partial<Einstellungen>): Promise<void> {
-    const bisher = await this.lade();
+  speichere(werte: Partial<Einstellungen>): Promise<void> {
+    // Lesen und Schreiben ohne Pause dazwischen: Mit einem `await` dazwischen überschrieb eine
+    // zweite, gleichzeitige Speicherung die erste mit dem alten Stand. So ging im Browser der
+    // gemerkte Lobby-Raum verloren, weil Raum und Uhrzeit zugleich gespeichert wurden (Nachtest 10c).
+    const roh = liesAblage(this.ablage, 'einstellungen');
+    const bisher =
+      typeof roh === 'object' && roh !== null && !Array.isArray(roh)
+        ? (roh as Record<string, unknown>)
+        : {};
     schreibeAblage(this.ablage, 'einstellungen', { ...bisher, ...werte });
+    return Promise.resolve();
   }
 }
