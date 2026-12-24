@@ -4,7 +4,7 @@ import { ScrollView, Share, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { prognoseMinuten } from '@/engine/dauer';
-import { RUNDEN, SPIELER_MAX, SPIELER_MIN } from '@/engine/scoring';
+import { SPIELER_MAX, SPIELER_MIN } from '@/engine/scoring';
 import type { Laenge } from '@/engine/typen';
 import type { LobbySicht } from '@/net/sitzung';
 import { useEinstellung } from '@/einstellungen/store';
@@ -14,6 +14,7 @@ import {
   mitFinale,
   moeglicheSpiele,
   passendeLaenge,
+  rundenDerLaenge,
 } from '@/partie/hausregeln';
 import { SpieleHinweis } from '@/partie/ui/SpieleHinweis';
 import { STUFEN_NAMEN, StufenWahl } from '@/partie/ui/StufenWahl';
@@ -119,7 +120,7 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
   // Rundenzahl inkl. Finale (Lars 22.12.2026: Kurz 6, Normal 8, Lang 10) und Dauer.
   const mitRunden = (l: Laenge, zeilen = false) =>
     t(zeilen ? 'einHandy.rundenUndDauerZeilen' : 'einHandy.rundenUndDauer', {
-      runden: RUNDEN[l],
+      runden: rundenDerLaenge(l, moeglich),
       dauer: dauer(l),
     });
   const Zurueck = symbol.zurueck;

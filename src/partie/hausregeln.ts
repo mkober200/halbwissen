@@ -79,6 +79,15 @@ export function moeglicheSpiele(aktiv: readonly SpielId[], spielerzahl: number):
 }
 
 /**
+ * Wie viele Runden eine Partie mit Kurz, Normal oder Lang wirklich hat, Finale mitgezählt: Bleiben
+ * weniger Spiele als Runden, wird sie kürzer (je Spiel eine Runde plus Finale). So zeigen
+ * Einrichten und Warteraum dieselbe Zahl, die die Partie später hat.
+ */
+export function rundenDerLaenge(laenge: Laenge, moeglich: number): number {
+  return moeglich > 0 ? Math.min(RUNDEN[laenge], moeglich + 1) : RUNDEN[laenge];
+}
+
+/**
  * Die neue Liste der abgewählten Spiele, oder der Grund, warum es nicht geht: zu wenige immer
  * spielbare Spiele übrig („mindestens“) oder ohne Vollversion mehr als fünf abgewählt („kostenlos“).
  */

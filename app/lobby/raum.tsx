@@ -3,7 +3,8 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { zumStart } from '@/bildschirme/zumStart';
-import { bestaetigeLobbyEnde, useLobbyStore, verlasseLobby } from '@/lobby/store';
+import { useEinstellung, useEinstellungsStore } from '@/einstellungen/store';
+import { bestaetigeLobbyEnde, direktZurueck, useLobbyStore, verlasseLobby } from '@/lobby/store';
 import { GrosserBildschirm } from '@/lobby/ui/GrosserBildschirm';
 import { Fehlerfang } from '@/lobby/ui/Fehlerfang';
 import type { LobbySicht } from '@/net/sitzung';
@@ -30,10 +31,21 @@ export default function LobbyRaum() {
   // Solange man im Raum ist, bleibt der Bildschirm an: Ein gesperrtes Handy wäre offline.
   useWach(!!sicht);
 
-  // Ohne Raum (z. B. nach einem Neustart der App) gibt es hier nichts zu sehen.
+  // Ohne Raum gibt es hier nichts zu sehen. Im Browser landet ein Neuladen direkt hier (das Handy
+  // startet beim Intro): Wie dort geht es bis 30 Minuten danach von selbst zurück in den Raum
+  // (`direktZurueck`, Durchspieltest 10b), sonst zu „Modus wählen“. Erst entscheiden, wenn die
+  // gespeicherten Einstellungen da sind, sonst fehlte der Raum noch.
+  const geladen = useEinstellungsStore((z) => z.geladen);
+  const letzterRaum = useEinstellung('letzterRaum');
+  const letzterRaumZeit = useEinstellung('letzterRaumZeit');
+  const lobbyDa = useLobbyStore((s) => s.verfuegbar);
+  const [startZeit] = useState(() => Date.now());
   useEffect(() => {
-    if (!sicht && !ende) router.replace('/spielen');
-  }, [sicht, ende]);
+    if (sicht || ende || !geladen) return;
+    if (lobbyDa && direktZurueck({ letzterRaum, letzterRaumZeit }, startZeit))
+      router.replace({ pathname: '/lobby/beitreten', params: { code: letzterRaum, sofort: '1' } });
+    else router.replace('/spielen');
+  }, [sicht, ende, geladen, lobbyDa, letzterRaum, letzterRaumZeit, startZeit]);
 
   // Zuschauer kommen von selbst zum Start, wenn der Raum zu ist (DECISIONS.md „Zuschauer nach der
   // Partie“). Spieler sehen weiter den Grund.

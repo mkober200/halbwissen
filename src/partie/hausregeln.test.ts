@@ -7,6 +7,7 @@ import {
   mitFinale,
   moeglicheSpiele,
   passendeLaenge,
+  rundenDerLaenge,
   schalteSpiel,
   schalteSpiele,
   zuWenigSpieler,
@@ -139,5 +140,17 @@ describe('Hausregeln (SPEC 15.2)', () => {
   it('nennen die ausgewählten Spiele, die für zu wenige Spieler nicht gehen', () => {
     expect(zuWenigSpieler(DREI, 3)).toEqual(['werVonUns']);
     expect(zuWenigSpieler(DREI, 4)).toEqual([]);
+  });
+});
+
+describe('rundenDerLaenge (Warteraum und Einrichten zeigen die echte Rundenzahl)', () => {
+  it('zählt je Spiel eine Runde plus Finale, wenn weniger Spiele als Runden bleiben', () => {
+    expect(rundenDerLaenge('kurz', 2)).toBe(3);
+    expect(rundenDerLaenge('lang', 5)).toBe(6);
+  });
+  it('bleibt bei genug Spielen bei 6, 8 und 10', () => {
+    expect(rundenDerLaenge('kurz', 27)).toBe(6);
+    expect(rundenDerLaenge('normal', 7)).toBe(8);
+    expect(rundenDerLaenge('lang', 9)).toBe(10);
   });
 });

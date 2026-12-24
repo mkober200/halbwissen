@@ -238,6 +238,46 @@ describe('Raum', () => {
     expect(mockRouter.replace).toHaveBeenCalledWith('/spielen');
   });
 
+  it('geht nach dem Neuladen im Browser von selbst zurück in den Raum, bis 30 Minuten danach', async () => {
+    // Im Browser startet ein Neuladen direkt auf dieser Seite, nicht beim Intro (Durchspieltest 10b).
+    probe();
+    useEinstellungsStore.setState({
+      geladen: true,
+      werte: {
+        ...STANDARD_EINSTELLUNGEN,
+        name: 'Lars',
+        letzterRaum: 'ABCD',
+        letzterRaumZeit: Date.now() - 10 * 60_000,
+      },
+    });
+    await render(<LobbyRaum />);
+    expect(mockRouter.replace).toHaveBeenCalledWith({
+      pathname: '/lobby/beitreten',
+      params: { code: 'ABCD', sofort: '1' },
+    });
+    expect(mockRouter.replace).not.toHaveBeenCalledWith('/spielen');
+  });
+
+  it('geht nach mehr als 30 Minuten zur Moduswahl', async () => {
+    probe();
+    useEinstellungsStore.setState({
+      geladen: true,
+      werte: {
+        ...STANDARD_EINSTELLUNGEN,
+        letzterRaum: 'ABCD',
+        letzterRaumZeit: Date.now() - 40 * 60_000,
+      },
+    });
+    await render(<LobbyRaum />);
+    expect(mockRouter.replace).toHaveBeenCalledWith('/spielen');
+  });
+
+  it('wartet auf die gespeicherten Einstellungen, bevor es entscheidet', async () => {
+    useEinstellungsStore.setState({ geladen: false });
+    await render(<LobbyRaum />);
+    expect(mockRouter.replace).not.toHaveBeenCalled();
+  });
+
   it('fragt vor dem Verlassen nach und geht dann zum Start', async () => {
     probe();
     const erstellen = await render(<LobbyErstellen />);

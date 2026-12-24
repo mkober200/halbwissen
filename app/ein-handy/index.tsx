@@ -8,7 +8,7 @@ import type { Spielstufe } from '@/content/ziehen';
 import { setzeEinstellung, useEinstellung } from '@/einstellungen/store';
 import type { Laenge } from '@/engine/typen';
 import { prognoseMinuten } from '@/engine/dauer';
-import { RUNDEN, SPIELER_MAX, SPIELER_MIN } from '@/engine/scoring';
+import { SPIELER_MAX, SPIELER_MIN } from '@/engine/scoring';
 import { TEMPI } from '@/engine/timer';
 import { SPIEL_IDS } from '@/games';
 import {
@@ -26,6 +26,7 @@ import {
   mitFinale,
   moeglicheSpiele,
   passendeLaenge,
+  rundenDerLaenge,
 } from '@/partie/hausregeln';
 import { starteEinHandyPartie } from '@/partie/store';
 import { HausregelnZeile } from '@/partie/ui/HausregelnZeile';
@@ -288,7 +289,7 @@ export default function EinHandy() {
               // Spiele“), mindestens für 3 Spieler gerechnet.
               // Rundenzahl inkl. Finale (Lars 22.12.2026: Kurz 6, Normal 8, Lang 10).
               zusatz: t('einHandy.rundenUndDauerZeilen', {
-                runden: RUNDEN[l],
+                runden: rundenDerLaenge(l, moeglich),
                 dauer: t('einHandy.dauer', {
                   minuten: prognoseMinuten(l, 'einHandy', spielerzahl, aktiv),
                 }),
