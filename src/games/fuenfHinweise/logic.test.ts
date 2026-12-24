@@ -311,3 +311,20 @@ describe('Fünf Hinweise: falsch raten kostet nichts (DECISIONS.md „Fünf Hinw
     expect(posten[c]).toBeUndefined();
   });
 });
+
+describe('Fünf Hinweise: Gut zu wissen (DECISIONS.md „Gut zu wissen nach der Auflösung“)', () => {
+  const mitZusatz: Raetsel = { ...goethe, zusatz: 'Er schrieb den Faust.' };
+
+  it('kommt erst mit der Auflösung, öffentlich und auf die Handys', () => {
+    let z = fuenfHinweise.start({ spieler: leute, modus: 'lobby' }, [mitZusatz], new Zufall(1));
+    expect(ansicht(z).zusatz).toBeNull();
+    for (const id of ids)
+      expect(JSON.stringify(fuenfHinweise.lokal!(z, id))).not.toContain('Faust');
+    for (const id of [a, b, c]) z = tu(z, { typ: 'raten', spieler: id, text: 'Goethe' }).zustand;
+    expect(JSON.stringify(fuenfHinweise.lokal!(z, d))).not.toContain('Faust');
+    z = tu(z, { typ: 'raten', spieler: d, text: 'Schiller' }).zustand;
+    expect(z.schritt).toBe('aufloesung');
+    expect(ansicht(z).zusatz).toBe('Er schrieb den Faust.');
+    expect(JSON.stringify(fuenfHinweise.lokal!(z, d))).toContain('Er schrieb den Faust.');
+  });
+});

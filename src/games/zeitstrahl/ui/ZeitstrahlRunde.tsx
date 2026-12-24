@@ -18,7 +18,7 @@ import {
   Block,
 } from '@/partie/ui/gemeinsam';
 import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
-import { useRueckmeldung } from '@/partie/ui/Rueckmeldung';
+import { RUECKMELDUNG_MS, useRueckmeldung } from '@/partie/ui/Rueckmeldung';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { useErgebnisKlang } from '@/ui/ergebnisKlang';
@@ -37,6 +37,7 @@ import {
 import type { Ereignis } from '../inhalt';
 import {
   aktuellesEreignis,
+  letztesEreignis,
   passt,
   zeitstrahl,
   type ZeitstrahlAktion,
@@ -59,6 +60,9 @@ export function jahrText(t: TFunction, jahr: number): string {
  * am Ende die meisten Ereignisse liegen hat. Dann ist reihum jeder dran: ein neues Ereignis ohne
  * Jahr, Tipp auf die Lücke im eigenen Zeitstrahl. Nach dem Tipp steht kurz das Jahr da.
  */
+/** Am einen Handy: so viel länger steht die Rückmeldung, wenn es ein „Gut zu wissen“ gibt. */
+export const ZUSATZ_LESEN_MS = 4_000;
+
 export function ZeitstrahlRunde(props: Props) {
   const { zustand: z, spieler, pausiert, senden } = props;
   const schritt = zeitstrahl.schritt(z);
@@ -81,6 +85,10 @@ export function ZeitstrahlRunde(props: Props) {
   }
   if (z.schritt === 'legen' && am) {
     const schluessel = `${am}-${z.zug}`;
+    // Mit „Gut zu wissen“ bleibt die Rückmeldung länger stehen, damit man es lesen kann.
+    const dauer = aktuellesEreignis(z, am)?.zusatz
+      ? RUECKMELDUNG_MS + ZUSATZ_LESEN_MS
+      : RUECKMELDUNG_MS;
     return (
       // Jeder macht seine Züge am Stück: Weitergegeben wird nur, wenn der Nächste dran ist; der
       // Timer beginnt mit jedem Zug neu.
@@ -94,8 +102,11 @@ export function ZeitstrahlRunde(props: Props) {
         ohneZeitUm
         pausiert={pausiert || rueckmeldung.aktiv}
         onZeitAbgelaufen={() =>
-          rueckmeldung.tippe(schluessel, ZEIT_UM, () =>
-            senden({ typ: 'zeitAbgelaufen', spieler: am }),
+          rueckmeldung.tippe(
+            schluessel,
+            ZEIT_UM,
+            () => senden({ typ: 'zeitAbgelaufen', spieler: am }),
+            dauer,
           )
         }
       >
@@ -105,8 +116,11 @@ export function ZeitstrahlRunde(props: Props) {
           wer={am}
           gewaehlt={rueckmeldung.fuer(schluessel)}
           onTipp={(luecke) =>
-            rueckmeldung.tippe(schluessel, luecke, () =>
-              senden({ typ: 'legen', spieler: am, luecke }),
+            rueckmeldung.tippe(
+              schluessel,
+              luecke,
+              () => senden({ typ: 'legen', spieler: am, luecke }),
+              dauer,
             )
           }
         />
@@ -194,9 +208,12 @@ function Zug({
                 ? t('zeitstrahl.richtig', { jahr })
                 : t('zeitstrahl.falsch', { jahr })
           }
+          text={e.zusatz ? t('partie.gutZuWissen', { text: e.zusatz }) : undefined}
           testID="zs-rueckmeldung"
         />
-      ) : null}
+      ) : (
+        <Eben z={z} />
+      )}
       <View style={styles.strahl} accessibilityRole="list">
         {leiste.map((liegend, i) => (
           <Fragment key={liegend.id}>
@@ -221,6 +238,23 @@ function Zug({
         />
       </View>
     </Block>
+  );
+}
+
+/**
+ * Lobby: „Gut zu wissen“ zum Ereignis des letzten Zugs, sobald dessen Jahr für alle aufgedeckt ist
+ * (DECISIONS.md „Gut zu wissen nach der Auflösung“).
+ */
+function Eben({ z }: { z: ZeitstrahlZustand }) {
+  const { t } = useTranslation();
+  const e = letztesEreignis(z);
+  if (!e?.zusatz) return null;
+  return (
+    <Merkzettel
+      oben={t('zeitstrahl.eben', { jahr: jahrText(t, e.jahr), ereignis: e.ereignis })}
+      text={t('partie.gutZuWissen', { text: e.zusatz })}
+      testID="zs-eben"
+    />
   );
 }
 
@@ -317,6 +351,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
         wert={e.erste.length > 0 ? t('zeitstrahl.meiste', { namen }) : t('zeitstrahl.niemand')}
         klein
       />
+      <Eben z={z} />
       <GleichstandHinweis vorn={e.erste} spieler={spieler} />
       <Zeilen>
         {reihe.map((id) => {

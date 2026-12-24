@@ -219,6 +219,16 @@ export function ichZuerst(teilnehmer: readonly SpielerId[], ich: SpielerId | nul
     : [...teilnehmer];
 }
 
+/**
+ * Lobby: „Gut zu wissen“ (`zusatz`) gehört zur Lösung und verlässt den Host erst mit der
+ * Auflösung (DECISIONS.md „Gut zu wissen nach der Auflösung“). Mit `behalten` bleibt er stehen.
+ */
+export function ohneZusatz<T extends { zusatz?: string }>(eintrag: T, behalten = false): T {
+  if (behalten || !('zusatz' in eintrag)) return eintrag;
+  const { zusatz: _weg, ...rest } = eintrag;
+  return rest as T;
+}
+
 /** Lobby: von geheimen Eingaben bleibt nur die eigene. */
 export function nurEigene<T>(
   eingaben: Readonly<Record<SpielerId, T>>,

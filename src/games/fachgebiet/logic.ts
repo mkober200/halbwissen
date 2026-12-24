@@ -9,6 +9,7 @@ import {
   ichZuerst,
   type Minispiel,
   nurEigene,
+  ohneZusatz,
   type Schritt,
   type Schrittergebnis,
 } from '../../engine/minispiel';
@@ -317,6 +318,7 @@ export const fachgebiet: Minispiel<FachgebietZustand, FachgebietAktion, Fachgebi
                 text: f.frage,
                 optionen: f.optionen,
                 loesung: f.richtig,
+                zusatz: f.zusatz ?? null,
               })),
               treffer: e.treffer,
               zeitMs: e.zeitMs,
@@ -364,7 +366,9 @@ export const fachgebiet: Minispiel<FachgebietZustand, FachgebietAktion, Fachgebi
         ? Math.min(beantwortet(z, spieler), z.anzahl - 1)
         : -1;
     const leer: Fachfrage = { frage: '', optionen: ['', '', '', ''], richtig: -1 };
-    const fragen = z.thema?.fragen.map((f, i) => (i <= nummer ? { ...f, richtig: -1 } : leer));
+    const fragen = z.thema?.fragen.map((f, i) =>
+      i <= nummer ? { ...ohneZusatz(f), richtig: -1 } : leer,
+    );
     return {
       ...rest,
       ...(Object.keys(eigenes).length > 0 ? { klauen: eigenes } : {}),

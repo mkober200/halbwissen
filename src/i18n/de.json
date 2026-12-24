@@ -1082,6 +1082,7 @@
     "weiter": "Weiter",
     "fertig": "Fertig",
     "quelle": "Quelle: {{quelle}}",
+    "gutZuWissen": "Gut zu wissen: {{text}}",
     "keineEingabe": "keine Eingabe",
     "platz": "Platz {{platz}}",
     "zwischenstand": "Zwischenstand",
@@ -1426,6 +1427,7 @@
     "nichtGespielt": "nicht gespielt"
   },
   "zeitstrahl": {
+    "eben": "Eben: {{jahr}} · {{ereignis}}",
     "wetteFrage": "Wer legt am Ende die meisten Ereignisse richtig?",
     "setzenMit": "{{betrag}} Chips auf {{name}}",
     "setzenOhne": "Ohne Wette weiter",

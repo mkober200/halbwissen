@@ -17,6 +17,7 @@ import {
   WeiterKnopf,
   Zeilen,
   Block,
+  GutZuWissen,
 } from '@/partie/ui/gemeinsam';
 import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
@@ -318,6 +319,7 @@ function Aufloesung(props: Props) {
         klein
         testID="fh-loesung"
       />
+      <GutZuWissen text={offen.zusatz} />
       <Zeilen>
         {zeilen.map(({ spieler: id, versuch }) => {
           const p = spielerMitId(spieler, id);

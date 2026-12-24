@@ -46,6 +46,7 @@ function andereLoesung(wofuer: string, eintrag: MitId, seed: number): MitId {
         fragen: (e.fragen as { richtig: number }[]).map((f) => ({
           ...f,
           richtig: (f.richtig + 1) % 4,
+          zusatz: 'Ein anderes Gut zu wissen.',
         })),
       } as unknown as MitId;
     case 'hoeherOderTiefer': {
@@ -54,7 +55,11 @@ function andereLoesung(wofuer: string, eintrag: MitId, seed: number): MitId {
       return { ...e, a: { ...a, wert: b.wert }, b: { ...b, wert: a.wert } } as unknown as MitId;
     }
     case 'zeitstrahl':
-      return { ...e, jahr: 500 - (e.jahr as number) } as unknown as MitId;
+      return {
+        ...e,
+        jahr: 500 - (e.jahr as number),
+        zusatz: 'Ein anderes Gut zu wissen.',
+      } as unknown as MitId;
     case 'summen':
       return { ...e, titel: 'Ein anderes Lied' } as unknown as MitId;
     case 'geraeuschemacher':
@@ -76,7 +81,12 @@ function andereLoesung(wofuer: string, eintrag: MitId, seed: number): MitId {
       } as unknown as MitId;
     case 'fuenfHinweise':
       // Nur die Lösung: Die Hinweise sind nach und nach ohnehin öffentlich.
-      return { ...e, loesung: `${e.loesung as string} Anders`, aliase: [] } as unknown as MitId;
+      return {
+        ...e,
+        loesung: `${e.loesung as string} Anders`,
+        aliase: [],
+        zusatz: 'Ein anderes Gut zu wissen.',
+      } as unknown as MitId;
     case 'erfundeneWahrheit':
       return {
         ...e,

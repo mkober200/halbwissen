@@ -113,3 +113,50 @@ describe('Fachgebiet: Rückmeldung nach dem Tipp (DECISIONS.md)', () => {
     expect(screen.queryByTestId('fach-marken-s1-0-falsch')).toBeNull();
   });
 });
+
+describe('Fachgebiet: Gut zu wissen (DECISIONS.md „Gut zu wissen nach der Auflösung“)', () => {
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(() => jest.useRealTimers());
+
+  const mitZusatz: FachgebietThema = {
+    ...thema,
+    fragen: thema.fragen.map((f, i) =>
+      i === 1 ? { ...f, zusatz: 'Das ist ein kurzer Fakt dazu.' } : f,
+    ) as FachgebietThema['fragen'],
+  };
+
+  it('steht erst bei der Auflösung unter der richtigen Antwort', async () => {
+    const start = fachgebiet.start(
+      { spieler: spielerListe(3), modus: 'einHandy' },
+      [mitZusatz],
+      new Zufall(1),
+    );
+    const antworten = (id: string): FachgebietAktion[] => [
+      { typ: 'wette', spieler: id, auf: null, einsatz: 0 },
+      ...[1, 2, 0].map((wahl) => ({ typ: 'antwort' as const, spieler: id, wahl, zeitMs: 3000 })),
+    ];
+    const { zustand } = spieleRunde(fachgebiet, start, spielerListe(3), [
+      ...antworten('s1'),
+      ...antworten('s2'),
+      ...antworten('s3'),
+    ]);
+    expect(zustand.schritt).toBe('aufloesung');
+    await render(
+      <FachgebietRunde zustand={zustand} spieler={spieler} pausiert={false} senden={() => {}} />,
+    );
+    await warte(3000);
+    expect(screen.getByTestId('fg-zusatz-1').props.children).toBe(
+      'Gut zu wissen: Das ist ein kurzer Fakt dazu.',
+    );
+    expect(screen.queryByTestId('fg-zusatz-0')).toBeNull();
+    // Öffentlich erst in der Auflösung.
+    const ergebnis = fachgebiet.oeffentlich(zustand) as {
+      ergebnis?: { loesungen: { zusatz: string | null }[] };
+    };
+    expect(ergebnis.ergebnis?.loesungen.map((l) => l.zusatz)).toEqual([
+      null,
+      'Das ist ein kurzer Fakt dazu.',
+      null,
+    ]);
+  });
+});

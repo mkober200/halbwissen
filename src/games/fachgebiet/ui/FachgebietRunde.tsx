@@ -17,6 +17,7 @@ import {
   WeiterKnopf,
   Zeilen,
   Block,
+  GutZuWissen,
 } from '@/partie/ui/gemeinsam';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { AntwortOption, RueckmeldungZeile, useRueckmeldung } from '@/partie/ui/Rueckmeldung';
@@ -334,6 +335,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
             <Schrift art="klein" style={styles.fett}>
               {`${sehrEng ? `${i + 1}. ` : ''}${BUCHSTABEN[f.richtig]}: ${f.optionen[f.richtig]}`}
             </Schrift>
+            <GutZuWissen text={f.zusatz} klein testID={`fg-zusatz-${i}`} />
           </View>
         ))}
       </View>

@@ -5,6 +5,7 @@ import { Zufall } from '../../engine/zufall';
 import type { Ereignis } from './inhalt';
 import {
   aktuellesEreignis,
+  letztesEreignis,
   passt,
   zeitstrahl,
   type ZeitstrahlAktion,
@@ -235,5 +236,36 @@ describe('Zeitstrahl (SPEC 6.2, DECISIONS.md)', () => {
       }
       expect(zeitstrahl.fertig(z)).toBe(true);
     }
+  });
+});
+
+describe('Zeitstrahl: Gut zu wissen (DECISIONS.md „Gut zu wissen nach der Auflösung“)', () => {
+  const mitZusatz = inhalte.map((e) => ({ ...e, zusatz: `Zusatz zu ${e.id}` }));
+  const start = () =>
+    spieleRunde(
+      zeitstrahl,
+      zeitstrahl.start({ spieler, modus: 'lobby' }, mitZusatz, new Zufall(1)),
+      spieler,
+      spieler.map((s) => ohneWette(s.id)),
+    ).zustand;
+
+  it('verlässt den Host erst, wenn das Jahr für alle aufgedeckt ist', () => {
+    let z = start();
+    const erstes = aktuellesEreignis(z, 's1')!;
+    expect(letztesEreignis(z)).toBeUndefined();
+    for (const s of spieler) {
+      expect(JSON.stringify(zeitstrahl.lokal!(z, s.id))).not.toContain(`Zusatz zu ${erstes.id}`);
+    }
+    z = lege(z, 's1', true);
+    for (const s of spieler) {
+      expect(JSON.stringify(zeitstrahl.lokal!(z, s.id))).not.toContain(`Zusatz zu ${erstes.id}`);
+    }
+    z = lege(lege(z, 's2', false), 's3', true);
+    // Alle haben gelegt: Das Jahr ist aufgedeckt, der Zusatz darf mit.
+    expect(letztesEreignis(z)?.id).toBe(erstes.id);
+    expect(JSON.stringify(zeitstrahl.lokal!(z, 's2'))).toContain(`Zusatz zu ${erstes.id}`);
+    expect(JSON.stringify(zeitstrahl.lokal!(z, 's2'))).not.toContain(
+      `Zusatz zu ${aktuellesEreignis(z, 's1')!.id}`,
+    );
   });
 });

@@ -46,7 +46,8 @@ export function useRueckmeldung() {
     aktiv: laufend !== null,
     fuer: (schluessel: string): number | null =>
       laufend?.schluessel === schluessel ? laufend.wahl : null,
-    tippe: (schluessel: string, wahl: number, abgeben: () => void) => {
+    /** `dauerMs`: länger stehen lassen, z. B. für ein „Gut zu wissen“. */
+    tippe: (schluessel: string, wahl: number, abgeben: () => void, dauerMs = RUECKMELDUNG_MS) => {
       if (lobby) {
         abgeben();
         return;
@@ -57,7 +58,7 @@ export function useRueckmeldung() {
         timer.current = null;
         setLaufend(null);
         abgeben();
-      }, RUECKMELDUNG_MS);
+      }, dauerMs);
     },
   };
 }

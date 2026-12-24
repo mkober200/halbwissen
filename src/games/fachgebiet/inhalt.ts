@@ -7,6 +7,8 @@ const fachfrageSchema = z.object({
   frage: z.string().min(10),
   optionen: z.tuple([z.string().min(1), z.string().min(1), z.string().min(1), z.string().min(1)]),
   richtig: z.number().int().min(0).max(3),
+  /** „Gut zu wissen“: kurze Aufklärung zu dieser Frage, erscheint erst bei der Auflösung. */
+  zusatz: z.string().min(1).max(140).optional(),
 });
 
 /**

@@ -15,6 +15,7 @@ import {
   ichZuerst,
   type Minispiel,
   nurEigene,
+  ohneZusatz,
   type Schritt,
   type Schrittergebnis,
 } from '../../engine/minispiel';
@@ -78,7 +79,7 @@ export type ZeitstrahlAktion =
   | { typ: 'wette'; spieler: SpielerId; auf: SpielerId | null; einsatz: number }
   | { typ: 'legen'; spieler: SpielerId; luecke: number };
 
-const GEMEINSAM = 'gemeinsam';
+export const GEMEINSAM = 'gemeinsam';
 
 /** Höchstzahl der Züge pro Spieler im Ein-Handy-Modus (SPEC 6.2). */
 export function zuegeProSpieler(_spielerzahl: number): number {
@@ -122,6 +123,15 @@ function amZug(z: ZeitstrahlZustand): SpielerId | undefined {
 }
 
 /** Das Ereignis, das dieser Spieler gerade legen soll (mit Jahr; nur für die Logik). */
+/**
+ * Lobby: das Ereignis des letzten fertigen Zugs. Sein Jahr ist dann für alle aufgedeckt, darum
+ * darf jetzt auch sein „Gut zu wissen“ auf die Handys.
+ */
+export function letztesEreignis(z: ZeitstrahlZustand): Ereignis | undefined {
+  if (z.modus !== 'lobby' || z.zug === 0) return undefined;
+  return z.stapel[GEMEINSAM]?.[z.zug - 1];
+}
+
 export function aktuellesEreignis(z: ZeitstrahlZustand, id: SpielerId): Ereignis | undefined {
   if (z.modus === 'lobby') return z.stapel[GEMEINSAM]?.[z.zug];
   return z.stapel[id]?.[gespielt(z, id)];
@@ -401,7 +411,11 @@ export const zeitstrahl: Minispiel<ZeitstrahlZustand, ZeitstrahlAktion, Ereignis
       Object.entries(z.stapel).map(([id, liste]) => {
         const jetzt = z.modus === 'lobby' ? z.zug : gespielt(z, id);
         const aktuell = aufgeloest ? undefined : liste[jetzt];
-        const verdeckt = { ...(aktuell ?? { id: '', ereignis: '' }), jahr: 0 };
+        // Ohne Jahr und ohne „Gut zu wissen“: Der Zusatz könnte das Jahr verraten.
+        const verdeckt = {
+          ...ohneZusatz<Ereignis>(aktuell ?? { id: '', ereignis: '', jahr: 0 }),
+          jahr: 0,
+        };
         return [id, liste.map((e, i) => (i < jetzt ? e : verdeckt))];
       }),
     );
@@ -417,7 +431,11 @@ export const zeitstrahl: Minispiel<ZeitstrahlZustand, ZeitstrahlAktion, Ereignis
       gelegt:
         spieler !== null && eigener
           ? {
-              [spieler]: { ...eigener, richtig: false, ereignis: { ...eigener.ereignis, jahr: 0 } },
+              [spieler]: {
+                ...eigener,
+                richtig: false,
+                ereignis: { ...ohneZusatz(eigener.ereignis), jahr: 0 },
+              },
             }
           : {},
     };

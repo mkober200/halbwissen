@@ -14,9 +14,12 @@ export const fuenfHinweiseEintragSchema = basisEintragSchema.extend({
   aliase: z.array(z.string().min(2).max(40)).max(6),
   hinweise: z.array(z.string().min(10).max(120)).length(5),
   quelle: z.string().min(1),
+  /** „Gut zu wissen“: kurze Aufklärung, erscheint erst bei der Auflösung. */
+  zusatz: z.string().min(1).max(140).optional(),
 });
 
 export type FuenfHinweiseEintrag = z.infer<typeof fuenfHinweiseEintragSchema>;
 
 /** Was die Spiellogik von einem Eintrag braucht. */
-export type Raetsel = Pick<FuenfHinweiseEintrag, 'id' | 'art' | 'loesung' | 'aliase' | 'hinweise'>;
+export type Raetsel = Pick<FuenfHinweiseEintrag, 'id' | 'art' | 'loesung' | 'aliase' | 'hinweise'> &
+  Partial<Pick<FuenfHinweiseEintrag, 'zusatz'>>;

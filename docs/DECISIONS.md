@@ -4038,3 +4038,15 @@ Format pro Eintrag:
     - Prinzip: Wähle Einsatz und Schwierigkeit. Dann kommen 3 Fragen.
     - 1. Setze geheim, mit wie vielen Chips du spielst. Der Rest ist sicher. 2. Wähle Leicht, Mittel oder Schwer. Je schwerer, desto mehr bringt jede Frage. 3. Beantworte 3 Fragen. Danach wird aufgedeckt, vom Letzten zum Ersten.
     - Chips: Jede richtige Antwort bringt einen Teil deines Einsatzes dazu, jede falsche kostet genauso viel: Leicht 30 %, Mittel 40 %, Schwer 50 %. Mehr als deinen Einsatz verlierst du nie. Beispiel: 500 gesetzt, Schwer, 3 richtig: +750.
+
+## 2026-12-25 · Gut zu wissen nach der Auflösung
+
+- **Betrifft:** Schätz & Wette, Fachgebiet, Zeitstrahl, Fünf Hinweise; Inhalts-Schemas; Lobby (Wunsch von Lars am 24.12.2026: Aufklärung nach jeder Frage).
+- **Entscheidung:**
+  - Feld `zusatz` (freiwillig, 1 bis 140 Zeichen): bei Zeitstrahl je Ereignis (gab es schon, wurde aber nicht angezeigt), bei Fachgebiet je Frage (`fragen[i].zusatz`), bei Fünf Hinweise je Rätsel. Schätz & Wette behält sein bestehendes Feld `zusatzfakt` (bei fast allen Fragen gefüllt).
+  - Angezeigt wird „Gut zu wissen: …“ erst bei der Auflösung: Schätz & Wette und Fünf Hinweise unter der Lösung, Fachgebiet klein unter der richtigen Antwort jeder Frage (bei sehr vollem Bildschirm fällt mit der Frage auch das weg).
+  - Zeitstrahl am einen Handy: in der Rückmeldung nach dem Tipp, wenn das Jahr erscheint. Mit Zusatz steht die Rückmeldung 4 Sekunden länger (`ZUSATZ_LESEN_MS`), die Uhr steht so lange.
+  - Zeitstrahl in der Lobby: Das Jahr eines Ereignisses ist erst aufgedeckt, wenn alle gelegt haben. Darum steht sein „Gut zu wissen“ beim nächsten Ereignis über dem Zeitstrahl („Eben: 1969 · …“), das des letzten Ereignisses bei der Auflösung.
+  - Der Zusatz verlässt in der Lobby den Host erst mit der Auflösung (bzw. beim Zeitstrahl, wenn das Jahr für alle aufgedeckt ist), weil er die Lösung verraten kann. `lokal.test.ts` spielt dazu Partien mit verschiedenen Zusätzen und prüft, dass vorher kein Handy einen Unterschied sieht.
+  - Geprüft: Schätz & Wette zeigt `zusatzfakt` auch in der Lobby auf jedem Handy (neuer Test `SchaetzWetteLobby.test.tsx`), jetzt mit „Gut zu wissen:“ davor. Glaubst du mir? zeigt die Erklärung in der Auflösung auf allen Handys, das Finale in der Lobby nach dem Aufdecken bei den eigenen Fragen. Erfundene Wahrheit ließ die Erklärung bei sehr vollem Bildschirm (viele Spieler) weg; jetzt steht sie immer da.
+- **Begründung:** Die Texte schreibt ein eigener Thread. Der Lobby-Stand wächst höchstens um einige Tausend Zeichen (Zeitstrahl: bis zu 8 Ereignisse je Handy), weit unter der Grenze.

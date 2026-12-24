@@ -20,6 +20,7 @@ import {
   ichZuerst,
   mitVerlustgrenze,
   nurEigene,
+  ohneZusatz,
 } from '../../engine/minispiel';
 import type { Posten } from '../../engine/posten';
 import { FUENF_HINWEISE } from '../../engine/scoring';
@@ -132,6 +133,8 @@ export function ansicht(z: FuenfHinweiseZustand) {
       Object.entries(z.versuche).map(([id, v]) => [id, v.richtig ? 'richtig' : 'falsch']),
     ) as Record<SpielerId, 'richtig' | 'falsch'>,
     loesung: aufgeloest ? (r?.loesung ?? null) : null,
+    /** „Gut zu wissen“ erst bei der Auflösung. */
+    zusatz: aufgeloest ? (r?.zusatz ?? null) : null,
     auflistung: aufgeloest
       ? z.teilnehmer.map((id) => ({ spieler: id, versuch: z.versuche[id] ?? null }))
       : [],
@@ -333,7 +336,7 @@ export const fuenfHinweise: Minispiel<FuenfHinweiseZustand, FuenfHinweiseAktion,
     const aufgeloest = z.schritt === 'aufloesung' || z.schritt === 'fertig';
     const sichtbar = r
       ? {
-          ...r,
+          ...ohneZusatz(r, aufgeloest),
           loesung: aufgeloest ? r.loesung : '',
           aliase: [],
           hinweise: r.hinweise.map((h, i) => (aufgeloest || i <= z.hinweis ? h : '')),

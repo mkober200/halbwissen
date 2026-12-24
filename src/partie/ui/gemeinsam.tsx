@@ -584,6 +584,28 @@ export function Bereit({
 }
 
 /**
+ * „Gut zu wissen: …“ nach der Auflösung (DECISIONS.md „Gut zu wissen nach der Auflösung“). Ohne
+ * Text steht nichts da.
+ */
+export function GutZuWissen({
+  text,
+  klein,
+  testID = 'gut-zu-wissen',
+}: {
+  text?: string | null;
+  klein?: boolean;
+  testID?: string;
+}) {
+  const { t } = useTranslation();
+  if (!text) return null;
+  return (
+    <Schrift art={klein ? 'klein' : undefined} testID={testID}>
+      {t('partie.gutZuWissen', { text })}
+    </Schrift>
+  );
+}
+
+/**
  * Ein Zettel mit hartem Rand für kurze Erklärungen. Mit `art` steht oben eine farbige Zeile,
  * z. B. „Die Behauptung stimmt.“ in Grün; die Farbe ist nie die einzige Auskunft (SPEC 16.2).
  */

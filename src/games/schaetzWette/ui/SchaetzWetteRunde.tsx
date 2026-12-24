@@ -19,6 +19,7 @@ import {
   Zeilen,
   Block,
   useSehrEng,
+  GutZuWissen,
 } from '@/partie/ui/gemeinsam';
 import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
@@ -159,7 +160,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
       />
       {frage.zusatzfakt || (frage.quelle && !sehrEng) ? (
         <View style={styles.antwort}>
-          {frage.zusatzfakt ? <Schrift>{frage.zusatzfakt}</Schrift> : null}
+          <GutZuWissen text={frage.zusatzfakt} />
           {frage.quelle && !sehrEng ? (
             <Schrift art="klein" gedaempft>
               {t('partie.quelle', { quelle: frage.quelle })}

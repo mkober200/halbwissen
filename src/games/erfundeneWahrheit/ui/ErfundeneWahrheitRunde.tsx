@@ -345,7 +345,7 @@ function Aufloesung(props: Props) {
           </View>
         );
       })}
-      {auf.erklaerung && !sehrEng ? (
+      {auf.erklaerung ? (
         <Schrift art="klein" mittig testID="ew-erklaerung">
           {auf.erklaerung}
         </Schrift>
