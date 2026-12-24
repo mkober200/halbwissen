@@ -17,6 +17,7 @@ export function SpielkartenAnsicht({
   losTitel,
   wartetText,
   vorDemKnopf,
+  knopfNebenLos,
   unterDemKnopf,
   spielerzahl,
   lobby = false,
@@ -28,6 +29,7 @@ export function SpielkartenAnsicht({
   /** Lobby: Statt des Knopfs steht hier, auf wen dieses Handy wartet. */
   wartetText?: string;
   vorDemKnopf?: ReactNode;
+  knopfNebenLos?: ReactNode;
   unterDemKnopf?: ReactNode;
   /** In der Partie: Die Karte nennt dann die Chips nach Platz genau für so viele Spieler. */
   spielerzahl?: number;
@@ -68,6 +70,7 @@ export function SpielkartenAnsicht({
       unterDemKnopf={unterDemKnopf}
       vorDenChips={<ErklaerKnopf id={id} name={t(k.name)} />}
       vorDemKnopf={vorDemKnopf}
+      knopfNebenLos={knopfNebenLos}
       anBand
       testID={`spielkarte-${id}`}
     />

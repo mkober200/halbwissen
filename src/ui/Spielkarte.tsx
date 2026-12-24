@@ -67,8 +67,14 @@ type Props = SpielkartenText & {
   wartetText?: string;
   /** Unter dem Hauptknopf, z. B. „Trotzdem starten“ für den Host. */
   unterDemKnopf?: ReactNode;
-  /** Zwischen Karte und „Los geht’s“, z. B. die Joker (SPEC 8). */
+  /** Zwischen Karte und „Los geht’s“, z. B. die Joker-Ansagen (SPEC 8). */
   vorDemKnopf?: ReactNode;
+  /**
+   * Ein Knopf direkt über „Los geht’s“ (z. B. „Joker einsetzen“). Auf der knappsten Stufe steht er
+   * daneben; dann nur er, alles andere bleibt in `vorDemKnopf` darüber, sonst bliebe für
+   * „Los geht’s“ kein Platz.
+   */
+  knopfNebenLos?: ReactNode;
   /** Zwischen dem letzten Schritt und „So gibt’s Chips“, z. B. „Erklärung ansehen“. */
   vorDenChips?: ReactNode;
   /** Direkt unter dem Kopfband der Partie: Die Farbfläche setzt das Band fort. */
@@ -98,6 +104,7 @@ export function Spielkarte({
   losTitel,
   wartetText,
   vorDemKnopf,
+  knopfNebenLos,
   vorDenChips,
   unterDemKnopf,
   anBand = false,
@@ -272,16 +279,17 @@ export function Spielkarte({
           </View>
         </SchriftFarbeProvider>
       </ScrollView>
+      {vorDemKnopf}
       {nebeneinander ? (
         <NebenDemLos.Provider value>
           <View style={styles.knopfReihe}>
-            <View style={styles.nebenLinks}>{vorDemKnopf}</View>
-            <View style={styles.flex}>{losKnopf}</View>
+            <View style={styles.nebenLinks}>{knopfNebenLos}</View>
+            <View style={[styles.flex, styles.losBreite]}>{losKnopf}</View>
           </View>
         </NebenDemLos.Provider>
       ) : (
         <>
-          {vorDemKnopf}
+          {knopfNebenLos}
           {losKnopf}
         </>
       )}
@@ -440,7 +448,9 @@ export function useKnappheit(start: number) {
 
 const styles = StyleSheet.create({
   knopfReihe: { flexDirection: 'row', alignItems: 'flex-end', gap: abstand.s },
-  nebenLinks: { flexShrink: 1 },
+  nebenLinks: { flexShrink: 1, maxWidth: '50%' },
+  /** „Los geht’s“ behält immer mindestens die halbe Breite. */
+  losBreite: { minWidth: '50%' },
   flex: { flex: 1 },
   ganz: {
     flex: 1,

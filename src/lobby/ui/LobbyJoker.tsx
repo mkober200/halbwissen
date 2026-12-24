@@ -30,6 +30,8 @@ type Props = {
   ich: SpielerId;
   spieler: readonly Spieler[];
   senden: (aktion: PartieAktion) => void;
+  /** Nur die Ansagen (mit „gesperrt“) oder nur der Knopf, wie bei `JokerLeiste`. */
+  teil?: 'ansagen' | 'knopf';
 };
 
 /** Warum der eigene Joker gerade nicht geht, als kurzer Zusatz. */
@@ -45,7 +47,7 @@ const GRUND = {
  * Auf der Spielkarte: die Joker, die in dieser Runde schon gespielt sind, und der Knopf für den
  * eigenen. Vor dem Einsetzen fragt das Handy nach, denn ein Tipp verbraucht den Joker.
  */
-export function LobbyJokerLeiste({ zustand: z, privat, ich, spieler, senden }: Props) {
+export function LobbyJokerLeiste({ zustand: z, privat, ich, spieler, senden, teil }: Props) {
   const { t } = useTranslation();
   const { farben } = useTheme();
   const [offen, setOffen] = useState(false);
@@ -58,6 +60,10 @@ export function LobbyJokerLeiste({ zustand: z, privat, ich, spieler, senden }: P
   const mitZiel = karte !== null && JOKER_MIT_ZIEL.has(karte.typ);
   const ziele = new Set(privat?.joker.ziele ?? []);
   const grund = sperre && sperre in GRUND ? t(GRUND[sperre as keyof typeof GRUND]) : null;
+  const ansagen = teil !== 'knopf';
+  const knopf = teil !== 'ansagen' && karte !== null && sperre === null;
+  const gesperrt = ansagen && karte !== null && sperre !== null && grund !== null;
+  if (!knopf && !gesperrt && (!ansagen || z.joker.runde.length === 0)) return null;
   const einsetzen = (ziel?: SpielerId) => {
     setOffen(false);
     klang('joker');
@@ -66,7 +72,7 @@ export function LobbyJokerLeiste({ zustand: z, privat, ich, spieler, senden }: P
 
   return (
     <View style={styles.leiste}>
-      {z.joker.runde.map((e, i) => {
+      {(ansagen ? z.joker.runde : []).map((e, i) => {
         const Symbol = jokerSymbol[e.typ];
         return (
           <View
@@ -82,7 +88,7 @@ export function LobbyJokerLeiste({ zustand: z, privat, ich, spieler, senden }: P
           </View>
         );
       })}
-      {karte && sperre === null ? (
+      {knopf && karte ? (
         <Knopf
           art="zweit"
           symbol={symbol.joker}
@@ -96,12 +102,12 @@ export function LobbyJokerLeiste({ zustand: z, privat, ich, spieler, senden }: P
           onPress={() => setOffen(true)}
           testID="joker-einsetzen"
         />
-      ) : karte && grund ? (
+      ) : gesperrt && karte ? (
         <Schrift art="klein" gedaempft mittig testID="joker-gesperrt">
           {t('lobby.deinJoker', { joker: t(`joker.typ.${karte.typ}.name`), grund })}
         </Schrift>
       ) : null}
-      {karte && !mitZiel ? (
+      {knopf && karte && !mitZiel ? (
         <Dialog
           sichtbar={offen}
           titel={t(`joker.typ.${karte.typ}.name`)}
@@ -112,7 +118,7 @@ export function LobbyJokerLeiste({ zustand: z, privat, ich, spieler, senden }: P
           testID="joker-frage"
         />
       ) : null}
-      {karte && mitZiel ? (
+      {knopf && karte && mitZiel ? (
         <Modal visible={offen} animationType="slide" onRequestClose={() => setOffen(false)}>
           <SafeAreaView style={[styles.vollbild, { backgroundColor: farben.hintergrund }]}>
             <View style={styles.wahl} testID="joker-wahl">

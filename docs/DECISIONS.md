@@ -3792,3 +3792,9 @@ Format pro Eintrag:
   - **Nach dem Abend nicht mehr im alten Raum:** Direkt ohne Klick zurück in den Raum geht die App nach einem Neustart nur, wenn sie höchstens 30 Minuten vorher noch dort war (das Handy merkt sich das jede Minute, auch im ruhigen Warteraum). Sonst steht unter „Modus wählen“ nur der Knopf „Zurück in den Raum“. So hält auch niemand einen alten Raum als neue Spielleitung am Leben.
   - **Erklärvideo Fachgebiet:** Kartenbild neu (ohne „am einen Handy ab 6 Spielern 2“).
 - **Begründung:** Code-Prüfung von 10b. Punkt 1 passt zu Lars' Entscheidung vom 24.12. „das Spiel hält an“. Den alten Raum hat die Koordinatorin so festgelegt, Lars am 24.12.2026: „ja punkt 4 wie gesagt“.
+
+## 2026-12-24 · Spielkarte: „Los geht’s“ neben dem Joker-Knopf immer breit genug
+
+- **Betrifft:** `Spielkarte` (knappste Stufe, neue Eigenschaft `knopfNebenLos`), `JokerLeiste` und `LobbyJokerLeiste` (`teil`), Spielkarte am einen Handy und in der Lobby; DECISIONS „Spielkarte passt auf einen Bildschirm“
+- **Entscheidung:** Auf der knappsten Stufe der Spielkarte (kleine Handys) steht neben „Los geht’s“ nur noch der Knopf „Joker“. Die Ansagen („Anna ist als Taschendieb unterwegs!“), der Chaos-Hinweis und „Dein Joker geht hier nicht …“ stehen in voller Breite darüber. „Los geht’s“ behält mindestens die halbe Breite, der Joker-Knopf höchstens die Hälfte. Vorher lagen die Ansagen mit in der linken Spalte: Im Browser war „Los geht’s“ auf 320 bis 390 px Breite 0 px breit und nicht zu tippen, am Android-Handy (360 dp) brach die Ansage buchstabenweise um und schob die Karte aus dem Bild. In der Lobby steht „Noch offen: …“ jetzt über dem Knopf statt darunter.
+- **Begründung:** Durchspieltest von 10b am PC (Web und Android-Emulator). Gemessen im Browser nach dem Umbau mit 5 Spielern, langen Namen und bis zu vier eingesetzten Jokern: „Los geht’s“ 169 px breit (320×568), 209 px (360×640), 239 bis 342 px (390×844).

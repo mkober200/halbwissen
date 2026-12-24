@@ -61,7 +61,10 @@ export function RundenStart({
     return <ChaosAnkuendigung regel={chaos.regel} onWeiter={() => setChaosGezeigt(true)} />;
   }
   const losGehts = () => senden({ typ: 'losGehts' });
-  const joker = <JokerLeiste zustand={z} senden={senden} onOeffnen={() => setAngehalten(true)} />;
+  const jokerTeil = (teil: 'ansagen' | 'knopf') => (
+    <JokerLeiste zustand={z} senden={senden} onOeffnen={() => setAngehalten(true)} teil={teil} />
+  );
+  const joker = jokerTeil('ansagen');
   const leiste = chaos ? (
     <>
       <ChaosHinweis regel={chaos.regel} />
@@ -77,6 +80,7 @@ export function RundenStart({
         id={plan.id}
         onLos={losGehts}
         vorDemKnopf={leiste}
+        knopfNebenLos={jokerTeil('knopf')}
         spielerzahl={z.spieler.length}
       />
     );
@@ -100,6 +104,7 @@ export function RundenStart({
         />
       </View>
       {leiste}
+      {jokerTeil('knopf')}
       {angehalten || z.pausiert ? (
         <Knopf titel={t('spielkarte.los')} onPress={losGehts} testID="banner-los" />
       ) : null}

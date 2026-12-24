@@ -737,6 +737,7 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
         ich={ich}
         spieler={partie.spieler}
         senden={sendeLobby}
+        teil="ansagen"
       />
       {offen.length > 0 ? (
         <Schrift art="klein" gedaempft mittig testID="lobby-joker-offen">
@@ -772,6 +773,16 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
         losTitel={t('lobby.bereit')}
         wartetText={wartetText}
         vorDemKnopf={leiste}
+        knopfNebenLos={
+          <LobbyJokerLeiste
+            zustand={z}
+            privat={privat}
+            ich={ich}
+            spieler={partie.spieler}
+            senden={sendeLobby}
+            teil="knopf"
+          />
+        }
         unterDemKnopf={
           <BereitStand
             bereit={partie.spieler.length - fehlen.length}

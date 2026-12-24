@@ -173,17 +173,21 @@ export function jokerAnsage(t: TFunction, z: PartieZustand, e: JokerEinsatz): st
 
 /**
  * Auf der Spielkarte über „Los geht’s“: die Joker dieser Runde und der Knopf
- * „Joker einsetzen“, solange noch jemand einen einsetzen kann.
+ * „Joker einsetzen“, solange noch jemand einen einsetzen kann. `teil` zeigt nur die Ansagen
+ * oder nur den Knopf: Auf der knappsten Stufe der Spielkarte steht der Knopf neben
+ * „Los geht’s“, die Ansagen darüber (`Spielkarte` `knopfNebenLos`).
  */
 export function JokerLeiste({
   zustand: z,
   senden,
   onOeffnen,
+  teil,
 }: {
   zustand: PartieZustand;
   senden: (aktion: PartieAktion) => void;
   /** Meldet, dass jemand „Joker einsetzen“ getippt hat, z. B. um das Banner anzuhalten. */
   onOeffnen?: () => void;
+  teil?: 'ansagen' | 'knopf';
 }) {
   const { t } = useTranslation();
   const { farben } = useTheme();
@@ -193,10 +197,13 @@ export function JokerLeiste({
   const neben = useNebenDemLos();
   if (!z.joker.an) return null;
   const jemand = z.spieler.some((s) => jokerSperre(z, s.id) === null);
+  const ansagen = teil !== 'knopf';
+  const knopf = teil !== 'ansagen' && jokerFensterOffen(z) && jemand;
+  if (!knopf && (!ansagen || z.joker.runde.length === 0)) return null;
 
   return (
     <View style={styles.leiste}>
-      {z.joker.runde.map((e, i) => {
+      {(ansagen ? z.joker.runde : []).map((e, i) => {
         const Symbol = jokerSymbol[e.typ];
         return (
           <View
@@ -212,7 +219,7 @@ export function JokerLeiste({
           </View>
         );
       })}
-      {jokerFensterOffen(z) && jemand ? (
+      {knopf ? (
         <View style={styles.knopfZeile}>
           <View style={neben ? undefined : styles.flex}>
             <Knopf
@@ -230,16 +237,18 @@ export function JokerLeiste({
           </View>
         </View>
       ) : null}
-      <JokerWahl
-        sichtbar={offen}
-        zustand={z}
-        onFertig={(spieler, ziel) => {
-          setOffen(false);
-          klang('joker');
-          senden({ typ: 'joker', spieler, ...(ziel ? { ziel } : {}) });
-        }}
-        onAbbrechen={() => setOffen(false)}
-      />
+      {knopf ? (
+        <JokerWahl
+          sichtbar={offen}
+          zustand={z}
+          onFertig={(spieler, ziel) => {
+            setOffen(false);
+            klang('joker');
+            senden({ typ: 'joker', spieler, ...(ziel ? { ziel } : {}) });
+          }}
+          onAbbrechen={() => setOffen(false)}
+        />
+      ) : null}
     </View>
   );
 }
