@@ -7,17 +7,17 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Guy Fawkes“",
     "art": "person",
     "loesung": "Guy Fawkes",
     "aliase": ["Fawkes"],
     "hinweise": [
-      "Er kämpfte jahrelang für Spanien in den Niederlanden und nannte sich dort Guido.",
-      "Er wurde in einem Keller unter dem Parlament in London gefasst.",
-      "Dort bewachte er 36 Fässer Schießpulver.",
+      "Er kämpfte jahrelang für Spanien und nannte sich dort Guido.",
+      "Er wurde 1605 in einem Keller unter dem Parlament in London gefasst.",
+      "Dort bewachte er Fässer voller Schießpulver.",
       "In England brennen jedes Jahr am 5. November Feuer und Puppen von ihm.",
-      "Eine Maske mit seinem Gesicht wurde durch „V wie Vendetta“ und Anonymous bekannt."
+      "Seine Maske wurde durch „V wie Vendetta“ und die Gruppe Anonymous weltbekannt."
     ]
   },
   {
@@ -28,17 +28,17 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Faradayscher Käfig“",
     "art": "ding",
     "loesung": "Faradayscher Käfig",
     "aliase": ["Faraday-Käfig", "Faradaykäfig"],
     "hinweise": [
-      "Er schützt auch dann, wenn er nur aus einem Gitter besteht.",
-      "Deshalb hat man im Aufzug oft schlechten Handyempfang.",
-      "Er schirmt elektrische Felder nach außen ab.",
+      "Schon ein einfaches Metallgitter rundherum reicht dafür aus.",
+      "Deshalb hat man in Aufzügen oft schlechten Handyempfang.",
+      "Er schirmt elektrische Felder im Inneren ab.",
       "Darum ist man bei Gewitter im Auto recht sicher.",
-      "Er ist nach dem englischen Entdecker der elektromagnetischen Induktion benannt."
+      "Die schützende Metallhülle ist nach einem berühmten englischen Physiker benannt."
     ]
   },
   {
@@ -49,17 +49,17 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Mayonnaise“",
     "art": "ding",
     "loesung": "Mayonnaise",
     "aliase": ["Majonäse", "Mayo"],
     "hinweise": [
-      "Sie ist eine Emulsion, bei der das Lecithin hilft.",
       "Ihr Name erinnert vermutlich an die Hafenstadt Mahón auf Menorca.",
-      "Der Legende nach entstand sie 1756 nach einer französischen Eroberung der Insel.",
-      "Man rührt Öl tröpfchenweise in Eigelb.",
-      "Auf Pommes kommt sie gern zusammen mit Ketchup, „rot-weiß“."
+      "Man kann sie mit dem Schneebesen oder dem Pürierstab selbst machen.",
+      "Man rührt dafür Öl tröpfchenweise in Eigelb.",
+      "Sie steckt in vielen Kartoffelsalaten.",
+      "Auf Pommes kommt sie gern zusammen mit Ketchup als „rot-weiß“."
     ]
   },
   {
@@ -70,17 +70,17 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Perpetuum mobile“",
     "art": "ding",
     "loesung": "Perpetuum mobile",
     "aliase": [],
     "hinweise": [
+      "Schon Leonardo da Vinci zeichnete Entwürfe dafür und hielt sie für unmöglich.",
       "Die Pariser Akademie nahm ab 1775 keine Entwürfe mehr dafür an.",
-      "Leonardo da Vinci zeichnete Entwürfe und hielt sie für unmöglich.",
-      "Um 1715 führte Johann Bessler ein angeblich ewig drehendes Rad vor.",
-      "Der Satz von der Erhaltung der Energie macht es unmöglich.",
-      "Die Maschine soll sich ohne Energiezufuhr ewig weiterbewegen."
+      "Tüftler versuchen seit Jahrhunderten vergeblich, so etwas zu bauen.",
+      "Die Physik sagt: Ohne Energie von außen bleibt jede Maschine irgendwann stehen.",
+      "Gemeint ist eine Maschine, die ohne Energiezufuhr immer weiterlaufen soll."
     ]
   },
   {
@@ -91,17 +91,17 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Rohrpost“",
     "art": "ding",
     "loesung": "Rohrpost",
     "aliase": [],
     "hinweise": [
-      "Das Berliner Netz war einmal über 400 Kilometer lang.",
-      "In Paris lief sie für Briefe bis 1984.",
+      "Das Berliner Netz war einmal rund 400 Kilometer lang.",
+      "In Paris verschickte man so Briefe bis 1984.",
       "Krankenhäuser nutzen sie noch heute für Laborproben.",
-      "Kapseln werden mit Druckluft oder Unterdruck befördert.",
-      "Früher sausten so Briefe in Röhren quer durch die Stadt."
+      "Kapseln sausen, von Druckluft angetrieben, durch lange Leitungen.",
+      "Mit ihr flogen früher Briefe in Kapseln unterirdisch quer durch die Stadt."
     ]
   },
   {
@@ -133,17 +133,17 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Brailleschrift“",
     "art": "ding",
     "loesung": "Brailleschrift",
     "aliase": ["Blindenschrift", "Braille"],
     "hinweise": [
-      "Sie geht auf eine „Nachtschrift“ für Soldaten zurück.",
-      "Jedes Zeichen besteht aus bis zu sechs Punkten.",
       "Ihr Erfinder entwickelte sie mit 15 Jahren in Paris.",
+      "Sie geht auf ein Tastsystem zurück, mit dem Soldaten im Dunkeln lesen sollten.",
+      "Jedes Zeichen besteht aus bis zu sechs Punkten.",
       "Man findet sie auf Medikamentenpackungen und an Aufzugknöpfen.",
-      "Man liest sie mit den Fingerkuppen."
+      "Menschen, die nicht sehen können, lesen sie mit den Fingerkuppen."
     ]
   },
   {
@@ -154,17 +154,17 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Venus von Milo“",
     "art": "ding",
     "loesung": "Venus von Milo",
     "aliase": ["Aphrodite von Milos"],
     "hinweise": [
-      "Sie wurde 1820 auf einer Kykladeninsel von einem Bauern gefunden.",
+      "Ein Bauer fand sie 1820 auf einer griechischen Insel.",
       "Sie ist rund zwei Meter groß und aus Marmor.",
-      "Bis heute rätselt man, was sie in den Händen hielt.",
+      "Sie stellt die Göttin der Liebe dar.",
       "Ihr fehlen beide Arme.",
-      "Die Statue der Liebesgöttin steht im Louvre."
+      "Die armlose Marmorfigur ist neben der Mona Lisa ein Star im Louvre."
     ]
   },
   {
@@ -175,16 +175,16 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Edith Piaf“",
     "art": "person",
     "loesung": "Edith Piaf",
     "aliase": ["Piaf"],
     "hinweise": [
-      "Sie förderte Yves Montand und Charles Aznavour.",
+      "Sie förderte junge Sänger wie Yves Montand und Charles Aznavour.",
       "Ihr Grab auf dem Pariser Friedhof Père Lachaise wird viel besucht.",
-      "Ihr Künstlername bedeutet „Spatz“.",
-      "Sie sang „La vie en rose“.",
+      "Als junge Frau sang sie auf den Straßen von Paris.",
+      "Sie sang den Chanson „La vie en rose“.",
       "Ihr „Non, je ne regrette rien“ ist weltberühmt."
     ]
   },
@@ -217,17 +217,17 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Sepp Herberger“",
     "art": "person",
     "loesung": "Sepp Herberger",
     "aliase": ["Herberger"],
     "hinweise": [
       "Er stammte aus Mannheim.",
-      "Schon vor dem Krieg war er Reichstrainer.",
+      "Er trainierte die deutsche Fußball-Nationalmannschaft fast drei Jahrzehnte lang.",
       "Fritz Walter war sein verlängerter Arm auf dem Platz.",
       "Er prägte Sätze wie „Der Ball ist rund“.",
-      "Er führte Deutschland 1954 in Bern zum WM-Titel."
+      "Er führte Deutschland 1954 zum „Wunder von Bern“."
     ]
   },
   {
@@ -238,17 +238,17 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Maria Stuart“",
     "art": "person",
     "loesung": "Maria Stuart",
     "aliase": ["Mary Stuart"],
     "hinweise": [
       "Mit 16 Jahren wurde sie für kurze Zeit Königin von Frankreich.",
+      "Schon als Säugling wurde sie Königin von Schottland.",
       "Sie floh nach England und war dort fast 19 Jahre in Haft.",
-      "Schon als Säugling war sie Königin von Schottland.",
-      "1587 ließ ihre Cousine Elisabeth I. sie enthaupten.",
-      "Schiller schrieb über sie ein Drama mit ihrem Namen als Titel."
+      "Ihre Cousine Elisabeth I. ließ sie hinrichten.",
+      "Schiller schrieb über die schottische Königin ein Drama mit ihrem Namen als Titel."
     ]
   },
   {
@@ -259,17 +259,17 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Schrödingers Katze“",
     "art": "ding",
     "loesung": "Schrödingers Katze",
     "aliase": ["Schrödinger-Katze", "Schrödingers Kater"],
     "hinweise": [
-      "Das Gedankenexperiment stammt von 1935.",
-      "Es sollte eine Deutung der Quantenmechanik ins Absurde führen.",
-      "In einer Kiste stecken ein radioaktives Atom, Gift und ein Tier.",
+      "Ein Physiker wollte damit zeigen, wie seltsam die Quantenwelt ist.",
+      "In einer geschlossenen Kiste stecken ein radioaktives Atom, Gift und ein Tier.",
       "Solange niemand nachsieht, ist das Tier zugleich tot und lebendig.",
-      "Ein österreichischer Physiker erdachte das berühmte Tier in der Kiste."
+      "Das Gedankenexperiment stammt von einem österreichischen Nobelpreisträger.",
+      "Das berühmte Tier in der Kiste trägt den Namen seines Erfinders."
     ]
   },
   {
@@ -280,17 +280,17 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Carpaccio“",
     "art": "ding",
     "loesung": "Carpaccio",
     "aliase": [],
     "hinweise": [
-      "Es wurde in einer berühmten Bar in Venedig erfunden.",
-      "Der Wirt benannte es nach einem Renaissance-Maler, der gern kräftiges Rot verwendete.",
+      "Es wurde in „Harry’s Bar“ in Venedig erfunden.",
+      "Der Wirt benannte es nach einem Maler der Renaissance.",
       "Das Fleisch wird hauchdünn geschnitten.",
-      "Man serviert es mit Olivenöl, Zitrone, Rucola und Parmesan.",
-      "Die italienische Vorspeise besteht aus rohem Rindfleisch."
+      "Man serviert es mit Olivenöl, Rucola und Parmesan.",
+      "Die italienische Vorspeise besteht aus rohem Rindfleisch in dünnen Scheiben."
     ]
   },
   {
@@ -301,17 +301,17 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Paternoster“",
     "art": "ding",
     "loesung": "Paternoster",
     "aliase": ["Paternosteraufzug"],
     "hinweise": [
-      "Benannt ist er nach einem Gebet, das man an einer Perlenkette zählt.",
-      "Seit 1974 dürfen in Deutschland keine neuen gebaut werden.",
-      "2015 sollten ihn nur noch eingewiesene Leute benutzen dürfen; nach Protesten wurde die Regel zurückgenommen.",
-      "Seine Kabinen haben keine Türen und halten nie an.",
-      "In diesen Umlaufaufzug springt man während der Fahrt hinein."
+      "Sein Name kommt von einem Gebet, das man an einer Perlenkette zählt.",
+      "In Deutschland dürfen seit 1974 keine neuen mehr gebaut werden.",
+      "Man findet ihn noch in alten Rathäusern und Behörden.",
+      "Seine offenen Kabinen halten nie an.",
+      "In diesen ständig kreisenden Lift steigt man während der Fahrt ein."
     ]
   },
   {
@@ -322,17 +322,17 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Augsburger Puppenkiste“",
     "art": "ding",
     "loesung": "Augsburger Puppenkiste",
     "aliase": ["Puppenkiste"],
     "hinweise": [
-      "Gegründet wurde sie 1948 von Walter Oehmichen.",
+      "Sie wurde 1948 von Walter Oehmichen gegründet.",
       "Ab 1953 zeigte das Fernsehen ihre Stücke.",
-      "Sie spielte „Urmel aus dem Eis“ und „Jim Knopf“.",
-      "Bei ihr ist Lummerland eine kleine Insel mit zwei Bergen.",
-      "Das Marionettentheater sitzt in einer Stadt in Bayerisch-Schwaben."
+      "Dort spielten „Urmel aus dem Eis“ und „Jim Knopf“.",
+      "Ihre Figuren hängen an Fäden und werden von oben geführt.",
+      "Das berühmte Marionettentheater steht in einer großen Stadt in Bayerisch-Schwaben."
     ]
   },
   {
@@ -343,13 +343,13 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Lautmalerei“",
     "art": "ding",
     "loesung": "Lautmalerei",
     "aliase": ["Onomatopoesie", "Onomatopöie", "Onomatopoetikum"],
     "hinweise": [
-      "Das Fachwort kommt aus dem Griechischen und heißt etwa „Namen machen“.",
+      "Das Fachwort dafür stammt aus dem Griechischen.",
       "Im Comic sind „Wumm“, „Peng“ und „Zisch“ typische Beispiele.",
       "Auch Vogelnamen wie „Kuckuck“ und „Uhu“ sind so entstanden.",
       "Kleine Kinder sagen „Wauwau“ statt Hund.",
@@ -360,18 +360,18 @@
     "id": "fh-001218",
     "spiel": "fuenfHinweise",
     "kategorie": "Kunst & Kultur",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Frida Kahlo“",
     "art": "person",
     "loesung": "Frida Kahlo",
     "aliase": ["Kahlo"],
     "hinweise": [
-      "Ihr Geburtshaus in Coyoacán heißt „Casa Azul“, das Blaue Haus.",
       "Ihr Vater stammte aus Pforzheim.",
+      "Ihr Elternhaus in Mexiko-Stadt heißt „Casa Azul“, das Blaue Haus.",
       "Sie war mit dem Maler Diego Rivera verheiratet.",
       "Viele ihrer Bilder sind Selbstporträts.",
       "Die mexikanische Malerin trug oft Tracht und Blumen im Haar."
@@ -385,7 +385,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Gottesanbeterin“",
     "art": "ding",
     "loesung": "Gottesanbeterin",
@@ -393,9 +393,9 @@
     "hinweise": [
       "Ihre Eier legt sie in ein schaumiges Paket.",
       "In Deutschland breitet sie sich mit dem Klimawandel nach Norden aus.",
-      "Das Weibchen frisst manchmal das Männchen nach der Paarung.",
       "Sie lauert reglos und schnappt dann blitzschnell zu.",
-      "Sie hält ihre Fangbeine, als würde sie beten."
+      "Das Weibchen frisst manchmal das Männchen nach der Paarung.",
+      "Die grüne Fangschrecke hält ihre Vorderbeine, als würde sie die Hände falten."
     ]
   },
   {
@@ -406,17 +406,17 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Vierschanzentournee“",
     "art": "ding",
     "loesung": "Vierschanzentournee",
     "aliase": ["Vierschanzen-Tournee"],
     "hinweise": [
-      "Sie wurde im Winter 1952/53 erstmals ausgetragen.",
-      "Sven Hannawald gewann 2002 als Erster alle vier Springen.",
-      "Sie beginnt in Oberstdorf und endet am Dreikönigstag.",
-      "In Garmisch-Partenkirchen wird an Neujahr gesprungen.",
-      "Die Skisprung-Serie führt über vier Schanzen in Deutschland und Österreich."
+      "Sven Hannawald gewann 2002 als Erster alle Springen dieser Serie.",
+      "Sie findet jedes Jahr rund um den Jahreswechsel statt.",
+      "Sie beginnt in Oberstdorf und endet in Bischofshofen.",
+      "Am Neujahrstag wird in Garmisch-Partenkirchen gesprungen.",
+      "Die berühmte Skisprung-Serie führt durch Deutschland und Österreich."
     ]
   },
   {
@@ -427,17 +427,17 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Klaus Störtebeker“",
     "art": "person",
     "loesung": "Klaus Störtebeker",
     "aliase": ["Störtebeker"],
     "hinweise": [
-      "Er gehörte zu den Vitalienbrüdern, die das belagerte Stockholm versorgten.",
-      "Später kaperten sie Schiffe der Hanse in Nord- und Ostsee.",
-      "1401 wurde er in Hamburg auf dem Grasbrook enthauptet.",
-      "Der Legende nach lief er ohne Kopf an seinen Männern vorbei, um sie zu retten.",
-      "Er ist der berühmteste Pirat der deutschen Küste; Festspiele auf Rügen erzählen von ihm."
+      "Er gehörte zu den Vitalienbrüdern.",
+      "Seine Leute kaperten Schiffe der Hanse in Nord- und Ostsee.",
+      "Er wurde in Hamburg hingerichtet.",
+      "Der Sage nach lief er ohne Kopf an seinen Männern vorbei, um sie zu retten.",
+      "Er ist der berühmteste Pirat der deutschen Küste."
     ]
   },
   {
@@ -448,17 +448,17 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Muskatnuss“",
     "art": "ding",
     "loesung": "Muskatnuss",
     "aliase": ["Muskat"],
     "hinweise": [
-      "Die Niederländer tauschten Manhattan gegen eine Insel, auf der sie wuchs.",
+      "Die Niederländer tauschten Manhattan einst gegen eine Insel, auf der sie wuchs.",
       "Ihr Samenmantel ist ein eigenes Gewürz namens Macis.",
-      "Sie wuchs ursprünglich nur auf den Banda-Inseln.",
-      "Man reibt sie frisch über Kartoffelpüree und Blumenkohl.",
-      "Ohne das Gewürz schmeckt keine Béchamelsauce richtig."
+      "Das harte, braune Samenkorn ist etwa so groß wie eine Olive.",
+      "Man reibt sie frisch auf einer kleinen Reibe, oft über Blumenkohl.",
+      "Ohne dieses Gewürz schmecken Kartoffelpüree und Béchamelsauce nur halb so gut."
     ]
   },
   {
@@ -469,28 +469,28 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Tempo-Taschentuch“",
     "art": "ding",
     "loesung": "Tempo-Taschentuch",
     "aliase": ["Tempo", "Tempotaschentuch"],
     "hinweise": [
-      "1929 meldete eine Nürnberger Papierfabrik es zum Patent an.",
-      "Der Name sollte modern und schnell klingen.",
+      "1929 ließ eine Nürnberger Firma seinen Namen als Marke eintragen.",
+      "Es verdrängte das Stück Stoff, das man nach dem Waschen wieder benutzte.",
       "Es besteht aus mehreren Lagen Zellstoff.",
-      "Es löste das Stofftuch in der Hosentasche ab.",
-      "Sein Markenname steht heute für alle Papiertaschentücher."
+      "Man kauft es meist im Päckchen mit zehn Stück.",
+      "Sein Markenname steht heute für alles aus Papier, in das man sich schnäuzt."
     ]
   },
   {
     "id": "fh-001224",
     "spiel": "fuenfHinweise",
     "kategorie": "Film & Fernsehen",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Heinz Erhardt“",
     "art": "person",
     "loesung": "Heinz Erhardt",
@@ -500,7 +500,7 @@
       "Er begann als Pianist und Kabarettist.",
       "In den 1950ern wurde er zum Lieblingskomiker der Wirtschaftswunderzeit.",
       "Seine Ankündigung „Noch’n Gedicht“ wurde zum Markenzeichen.",
-      "Der Komiker mit Hornbrille liebte Wortspiele und Gedichte wie „Die Made“."
+      "Der Komiker liebte Wortspiele, etwa in seinem Gedicht „Die Made“."
     ]
   },
   {
@@ -574,16 +574,16 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Märklin“",
     "art": "ding",
     "loesung": "Märklin",
     "aliase": [],
     "hinweise": [
       "Die Firma begann 1859 in Göppingen mit Puppenküchen aus Blech.",
-      "Sie führte 1891 feste Spurweiten für Spielzeugbahnen ein.",
-      "Ihr Metallbaukasten konkurrierte mit Meccano.",
-      "Ihre Züge im Maßstab 1:87 fahren auf Gleisen mit Mittelleiter.",
+      "Sie legte 1891 feste Spurweiten für Spielzeugbahnen fest.",
+      "Viele Fans bauen mit ihren Produkten im Keller ganze Landschaften mit Bahnhöfen.",
+      "Ihre bekanntesten Züge fahren auf Gleisen mit Mittelleiter.",
       "Die Marke ist der bekannteste deutsche Hersteller von Modelleisenbahnen."
     ]
   },
@@ -595,17 +595,17 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Stein von Rosette“",
     "art": "ding",
     "loesung": "Stein von Rosette",
     "aliase": ["Rosettastein", "Rosetta-Stein", "Stein von Rosetta", "Rosetta Stone"],
     "hinweise": [
-      "Französische Soldaten fanden ihn 1799 beim Ausbau einer Festung.",
+      "Französische Soldaten fanden ihn 1799 in Ägypten.",
       "Die Briten bekamen ihn 1801 als Kriegsbeute.",
-      "Er enthält denselben Erlass in drei Schriften.",
-      "Champollion entzifferte mit seiner Hilfe die Hieroglyphen.",
-      "Die Steinplatte steht im British Museum und ist nach einem Ort im Nildelta benannt."
+      "Darauf steht derselbe Text in drei Schriften, auch in Hieroglyphen.",
+      "Mit seiner Hilfe entzifferte Champollion die Hieroglyphen.",
+      "Die berühmte dunkle Platte mit Inschriften steht im British Museum in London."
     ]
   },
   {
@@ -616,17 +616,17 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Maibaum“",
     "art": "ding",
     "loesung": "Maibaum",
     "aliase": [],
     "hinweise": [
       "In Bayern versuchen Nachbarorte, ihn vorher zu stehlen.",
-      "Er ist oft weiß-blau geringelt.",
-      "An ihm hängen Zunftzeichen der Handwerke im Ort.",
-      "Er wird am Vorabend oder am Morgen des 1. Mai aufgestellt.",
-      "Der geschmückte Baumstamm steht mitten auf dem Dorfplatz."
+      "Oft ist er weiß-blau geringelt.",
+      "An ihm hängen Schilder mit Zeichen der Handwerke im Ort.",
+      "Mit Stangen und viel Muskelkraft richten ihn viele Leute gemeinsam auf.",
+      "Der hohe, geschmückte Stamm steht im Frühling mitten auf dem Dorfplatz."
     ]
   }
 ]

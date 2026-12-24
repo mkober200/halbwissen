@@ -28,16 +28,16 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Albert Einstein“",
     "art": "person",
     "loesung": "Albert Einstein",
     "aliase": ["Einstein"],
     "hinweise": [
-      "Als Jugendlicher gab er die deutsche Staatsangehörigkeit auf und wurde später Schweizer.",
       "Er arbeitete einige Jahre als Prüfer am Patentamt in Bern.",
-      "Den Nobelpreis bekam er für die Erklärung des photoelektrischen Effekts.",
-      "Er wurde 1879 in Ulm geboren und emigrierte später in die USA.",
+      "Er wurde in Ulm geboren und ging später in die USA.",
+      "Ein Foto, auf dem er frech die Zunge herausstreckt, ist weltberühmt.",
+      "Sein Name wird oft als Spitzname für besonders kluge Menschen benutzt.",
       "Von ihm stammen die Relativitätstheorie und die Formel E = mc²."
     ]
   },
@@ -112,16 +112,16 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Island“",
     "art": "ort",
     "loesung": "Island",
     "aliase": ["Iceland"],
     "hinweise": [
       "Sein Parlament, das Althing, gilt als eines der ältesten der Welt.",
-      "Hier driften die Nordamerikanische und die Eurasische Platte auseinander.",
+      "In diesem Land gibt es kaum Wald, und Stechmücken wurden dort erst 2025 erstmals entdeckt.",
       "Ein Vulkan dieses Landes legte 2010 den Flugverkehr über Europa lahm.",
-      "Seine Hauptstadt Reykjavík ist die nördlichste Hauptstadt eines souveränen Staates.",
+      "Seine Hauptstadt heißt Reykjavík.",
       "Die Insel im Nordatlantik ist berühmt für Geysire, Gletscher und Vulkane."
     ]
   },
@@ -175,7 +175,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Schloss Neuschwanstein“",
     "art": "ort",
     "loesung": "Schloss Neuschwanstein",
@@ -183,7 +183,7 @@
     "hinweise": [
       "Sein Bauherr wohnte nur wenige Monate darin, bevor er starb.",
       "Es wurde nie ganz fertiggestellt, viele Räume blieben unvollendet.",
-      "Es steht hoch über der Pöllatschlucht bei Füssen im Allgäu.",
+      "Es steht auf einem Felsen bei Füssen im Allgäu, nahe der Grenze zu Österreich.",
       "Es gilt als Vorbild für das Dornröschen-Gebäude im Disneyland.",
       "König Ludwig II. ließ diesen weißen Prachtbau in Bayern errichten."
     ]
@@ -280,16 +280,16 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Kleopatra VII.“",
     "art": "person",
     "loesung": "Kleopatra",
     "aliase": ["Cleopatra", "Kleopatra VII."],
     "hinweise": [
-      "Sie stammte aus einer makedonisch-griechischen Herrscherfamilie.",
-      "Sie war die letzte Herrscherin aus der Dynastie der Ptolemäer.",
+      "Laut antiken Berichten sprach sie als Erste ihrer Herrscherfamilie Ägyptisch.",
       "Sie hatte einen Sohn mit Julius Caesar.",
-      "Mit Marcus Antonius verlor sie die Seeschlacht bei Actium.",
+      "Später verliebte sie sich in den Römer Marcus Antonius.",
+      "Im Asterix-Band, der ihren Namen trägt, sollen die Gallier ihr einen Palast bauen helfen.",
       "Die berühmte Königin des alten Ägyptens soll durch einen Schlangenbiss gestorben sein."
     ]
   },
@@ -322,7 +322,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Kolosseum“",
     "art": "ort",
     "loesung": "Kolosseum",
@@ -330,7 +330,7 @@
     "hinweise": [
       "Sein Name geht vermutlich auf eine riesige Kaiserstatue zurück, die daneben stand.",
       "Zur Eröffnung unter Kaiser Titus fanden 100 Tage lang Spiele statt.",
-      "Es bot Platz für rund 50.000 Zuschauer.",
+      "Das riesige ovale Bauwerk hat eine Außenmauer, die zum Teil eingestürzt ist.",
       "Hier kämpften Gladiatoren gegeneinander und gegen wilde Tiere.",
       "Die riesige antike Arena ist ein Wahrzeichen Roms."
     ]
@@ -406,7 +406,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Michael Jackson“",
     "art": "person",
     "loesung": "Michael Jackson",
@@ -415,7 +415,7 @@
       "Er wurde als Kind mit seinen Brüdern in einer Familienband bekannt.",
       "Ein einzelner glitzernder Handschuh war eines seiner Markenzeichen.",
       "Sein Album „Thriller“ ist eines der meistverkauften aller Zeiten.",
-      "Man nannte ihn den „King of Pop“.",
+      "Er sang „Billie Jean“ und „Beat It“.",
       "Er machte den Tanzschritt Moonwalk weltberühmt."
     ]
   },
@@ -448,7 +448,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Kölner Dom“",
     "art": "ort",
     "loesung": "Kölner Dom",
@@ -457,8 +457,8 @@
       "Als er 1880 fertig wurde, war er kurze Zeit das höchste Bauwerk der Welt.",
       "Mit einer langen Pause dauerte sein Bau über 600 Jahre.",
       "Er ist UNESCO-Welterbe und steht direkt neben dem Hauptbahnhof.",
-      "Seine beiden Türme sind rund 157 Meter hoch.",
-      "Die gotische Kathedrale ist das Wahrzeichen der größten Stadt Nordrhein-Westfalens."
+      "Ein goldener Schrein in ihm soll die Gebeine der Heiligen Drei Könige enthalten.",
+      "Der gotische Riesenbau mit zwei Türmen ist das Wahrzeichen der größten Stadt Nordrhein-Westfalens."
     ]
   },
   {
@@ -574,14 +574,14 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Mount Everest“",
     "art": "ort",
     "loesung": "Mount Everest",
     "aliase": ["Everest", "Mt. Everest", "Chomolungma", "Sagarmatha"],
     "hinweise": [
       "Benannt wurde er nach einem britischen Landvermesser.",
-      "In Nepal heißt er Sagarmatha, in Tibet Chomolungma.",
+      "Auf seinem Gipfel ist die Luft so dünn, dass die meisten Bergsteiger Flaschensauerstoff nutzen.",
       "Edmund Hillary und Tenzing Norgay erreichten 1953 als Erste seinen Gipfel.",
       "Er liegt im Himalaya an der Grenze zwischen Nepal und China.",
       "Mit rund 8849 Metern ist er der höchste Berg der Erde."
@@ -700,7 +700,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Grand Canyon“",
     "art": "ort",
     "loesung": "Grand Canyon",
@@ -710,7 +710,7 @@
       "Auf einer gläsernen Plattform namens Skywalk kann man in die Tiefe blicken.",
       "Er liegt im US-Bundesstaat Arizona.",
       "Der Colorado River hat ihn über Millionen Jahre ausgegraben.",
-      "Die riesige Schlucht ist stellenweise rund 1,8 Kilometer tief."
+      "Die berühmteste Schlucht der USA ist an manchen Stellen rund 1,8 Kilometer tief."
     ]
   },
   {
@@ -721,13 +721,13 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Johann Wolfgang von Goethe“",
     "art": "person",
     "loesung": "Johann Wolfgang von Goethe",
     "aliase": ["Goethe", "J. W. von Goethe", "Johann Wolfgang Goethe"],
     "hinweise": [
-      "Er forschte auch zur Farbenlehre und beschrieb beim Menschen den Zwischenkieferknochen.",
+      "Neben dem Dichten forschte er auch über Farben, Pflanzen und Knochen.",
       "Er war viele Jahre Minister am Hof in Weimar.",
       "Er schrieb den Briefroman „Die Leiden des jungen Werthers“.",
       "Sein berühmtestes Werk handelt von einem Gelehrten, der einen Pakt mit dem Teufel schließt.",
@@ -952,15 +952,15 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Brandenburger Tor“",
     "art": "ort",
     "loesung": "Brandenburger Tor",
     "aliase": [],
     "hinweise": [
       "Die Quadriga auf seinem Dach ließ Napoleon einst nach Paris bringen.",
-      "Es wurde nach dem Vorbild der Propyläen auf der Akropolis gebaut.",
-      "Während der Teilung stand es direkt an der Mauer im Sperrgebiet.",
+      "Während der deutschen Teilung stand es direkt an der Mauer im Sperrgebiet.",
+      "Vor ihm findet jedes Jahr eine riesige Silvesterparty statt.",
       "Es steht am Pariser Platz am Ende der Straße Unter den Linden.",
       "Das Bauwerk mit zwölf Säulen ist das Wahrzeichen Berlins."
     ]
@@ -1036,7 +1036,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Ludwig van Beethoven“",
     "art": "person",
     "loesung": "Ludwig van Beethoven",
@@ -1044,7 +1044,7 @@
     "hinweise": [
       "Er wurde in Bonn getauft, sein genaues Geburtsdatum ist unbekannt.",
       "Mit Anfang 20 zog er nach Wien und blieb dort bis zu seinem Tod.",
-      "Er schrieb nur eine einzige Oper: „Fidelio“.",
+      "Seine 5. Sinfonie beginnt mit vier berühmten Tönen: „Ta-ta-ta-taaa“.",
       "Seine 9. Sinfonie endet mit der „Ode an die Freude“.",
       "Er komponierte „Für Elise“ und die „Mondscheinsonate“."
     ]
@@ -1141,17 +1141,17 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Machu Picchu“",
     "art": "ort",
     "loesung": "Machu Picchu",
     "aliase": ["Machu Pichu"],
     "hinweise": [
       "Ein US-Forscher machte die Ruinen 1911 weltweit bekannt.",
-      "Die Anlage liegt auf etwa 2400 Metern Höhe.",
-      "Die spanischen Eroberer haben sie vermutlich nie gefunden.",
+      "Die spanischen Eroberer haben die Anlage vermutlich nie gefunden.",
+      "Sie liegt in Peru auf rund 2400 Metern Höhe über einem tiefen Flusstal.",
       "Viele Besucher wandern auf einem alten Pfad der Inka dorthin.",
-      "Die berühmte Ruinenstadt der Inka liegt in den Anden von Peru."
+      "Die berühmte Ruinenstadt der Inka thront hoch oben in den Anden."
     ]
   },
   {
@@ -1414,14 +1414,14 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Freddie Mercury“",
     "art": "person",
     "loesung": "Freddie Mercury",
     "aliase": ["Mercury", "Farrokh Bulsara"],
     "hinweise": [
       "Er wurde auf der Insel Sansibar geboren.",
-      "Sein bürgerlicher Name war Farrokh Bulsara.",
+      "Beim Live-Aid-Konzert 1985 gab er mit seiner Band einen legendären Auftritt.",
       "Er entwarf das Wappen-Logo seiner Band selbst.",
       "Er sang „We Are the Champions“ und „Don't Stop Me Now“.",
       "Der Sänger von Queen schrieb „Bohemian Rhapsody“."
@@ -1624,15 +1624,15 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Internet“",
     "art": "ding",
     "loesung": "Internet",
     "aliase": ["das Internet", "Web", "World Wide Web", "WWW", "Netz"],
     "hinweise": [
       "Sein Vorläufer ARPANET verband 1969 zunächst nur vier Rechner.",
-      "Das Protokoll TCP/IP ist seine technische Grundlage.",
       "Tim Berners-Lee schuf am CERN einen wichtigen Dienst dafür.",
+      "E-Mails, Online-Shopping und Videoanrufe laufen darüber.",
       "Man kommt per WLAN, Kabel oder Mobilfunk hinein.",
       "Hier surfen, streamen und chatten Milliarden Menschen."
     ]
@@ -1666,7 +1666,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Steffi Graf“",
     "art": "person",
     "loesung": "Steffi Graf",
@@ -1674,7 +1674,7 @@
     "hinweise": [
       "Sie stand 377 Wochen an der Spitze der Weltrangliste.",
       "Sie gewann insgesamt 22 Grand-Slam-Einzeltitel.",
-      "Sie wuchs in Brühl bei Mannheim auf.",
+      "Wegen ihres harten Schlags nannte man sie „Fräulein Vorhand“.",
       "Sie ist mit dem Tennisspieler Andre Agassi verheiratet.",
       "Die deutsche Tennislegende gewann 1988 alle vier Grand-Slam-Turniere und Olympia-Gold."
     ]
@@ -1981,16 +1981,16 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Astrid Lindgren“",
     "art": "person",
     "loesung": "Astrid Lindgren",
     "aliase": ["Lindgren"],
     "hinweise": [
       "Im Zweiten Weltkrieg arbeitete sie für einen Geheimdienst als Briefzensorin.",
-      "1978 erhielt sie den Friedenspreis des Deutschen Buchhandels.",
-      "Sie stammte aus Småland und lebte in Stockholm.",
-      "Sie schrieb „Michel aus Lönneberga“ und „Ronja Räubertochter“.",
+      "Sie stammte aus Småland in Schweden und lebte in Stockholm.",
+      "Sie schrieb „Wir Kinder aus Bullerbü“.",
+      "Sie schrieb auch „Michel aus Lönneberga“ und „Ronja Räubertochter“.",
       "Die schwedische Autorin erfand Pippi Langstrumpf."
     ]
   },

@@ -7,17 +7,17 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Istanbul“",
     "art": "ort",
     "loesung": "Istanbul",
     "aliase": ["Konstantinopel"],
     "hinweise": [
-      "Ihr Großer Basar ist einer der ältesten überdachten Märkte der Welt.",
       "Hier endete einst der berühmte Orient-Express aus Paris.",
+      "Ihr Großer Basar ist einer der ältesten überdachten Märkte der Welt.",
       "Sie ist die größte Stadt ihres Landes, aber nicht dessen Hauptstadt.",
       "Ihr bekanntestes Bauwerk ist die Hagia Sophia.",
-      "Die Metropole am Bosporus liegt auf zwei Kontinenten."
+      "Die Metropole am Bosporus liegt in Europa und Asien zugleich."
     ]
   },
   {
@@ -28,16 +28,16 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Marie Antoinette“",
     "art": "person",
     "loesung": "Marie Antoinette",
     "aliase": ["Marie-Antoinette", "Antoinette"],
     "hinweise": [
       "Als Kind soll ihr der junge Mozart einen Heiratsantrag gemacht haben.",
-      "Sie war die jüngste Tochter der Kaiserin Maria Theresia.",
-      "Mit 14 Jahren heiratete sie den späteren König Ludwig XVI.",
-      "Sie starb 1793 unter der Guillotine.",
+      "Sie war eine Tochter der österreichischen Kaiserin Maria Theresia.",
+      "Mit 14 Jahren heiratete sie den späteren französischen König Ludwig XVI.",
+      "In der Französischen Revolution starb sie unter der Guillotine.",
       "Ihr wird fälschlich der Satz „Sollen sie doch Kuchen essen!“ zugeschrieben."
     ]
   },
@@ -49,7 +49,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Gebrüder Wright“",
     "art": "person",
     "loesung": "Gebrüder Wright",
@@ -57,9 +57,9 @@
     "hinweise": [
       "Bevor sie Geschichte schrieben, betrieben sie ein Fahrradgeschäft in Ohio.",
       "Wer von ihnen zuerst fliegen durfte, entschieden sie per Münzwurf.",
-      "Ihr erster Flug dauerte nur zwölf Sekunden.",
-      "Sie flogen in den Dünen von Kitty Hawk in North Carolina.",
-      "Den beiden amerikanischen Brüdern gelang 1903 der erste gesteuerte Motorflug."
+      "Ihr allererster Flug dauerte nur zwölf Sekunden.",
+      "Ihr Flugzeug „Flyer“ hob in den Dünen von Kitty Hawk ab.",
+      "Diesem amerikanischen Duo aus ein und derselben Familie gelang 1903 der erste gesteuerte Motorflug."
     ]
   },
   {
@@ -70,16 +70,16 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Gepard“",
     "art": "ding",
     "loesung": "Gepard",
     "aliase": [],
     "hinweise": [
       "Er kann nicht brüllen, sondern schnurrt und zwitschert.",
-      "Seine Krallen kann er nicht ganz einziehen.",
       "Dunkle „Tränenstreifen“ laufen von seinen Augen bis zum Maul.",
       "Nach der Jagd muss er oft erst verschnaufen, bevor er frisst.",
+      "Im Sprint schafft er über 90 Kilometer pro Stunde.",
       "Die gefleckte Raubkatze ist das schnellste Landtier der Welt."
     ]
   },
@@ -91,17 +91,17 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Michael Jordan“",
     "art": "person",
     "loesung": "Michael Jordan",
     "aliase": ["Jordan"],
     "hinweise": [
       "Mitten in seiner Karriere wechselte er für eine Saison zum Baseball.",
-      "Ein Sportschuh mit seinem Namen ist bis heute Kult.",
       "Er spielte 1992 im „Dream Team“ bei Olympia.",
+      "Ein Sportschuh mit seinem Namen ist bis heute Kult.",
       "Mit den Chicago Bulls gewann er sechs Meisterschaften.",
-      "Der Basketballer mit der Nummer 23 hieß „Air“."
+      "Der Basketballer mit der Nummer 23 gilt vielen als bester Spieler aller Zeiten."
     ]
   },
   {
@@ -133,14 +133,14 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Udo Lindenberg“",
     "art": "person",
     "loesung": "Udo Lindenberg",
     "aliase": ["Lindenberg"],
     "hinweise": [
       "Er wohnt seit Jahrzehnten im Hotel Atlantic in Hamburg.",
-      "1983 trat er im Palast der Republik in Ost-Berlin auf.",
+      "Er malt auch, seine Bilder mit Likör nennt er „Likörelle“.",
       "In einem Lied bittet er Erich Honecker um einen Sonderzug nach Pankow.",
       "Seine Band heißt Panikorchester.",
       "Der Sänger mit Hut und Sonnenbrille nuschelt „Keine Panik“."
@@ -175,7 +175,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Duden“",
     "art": "ding",
     "loesung": "Duden",
@@ -184,8 +184,8 @@
       "Ein Gymnasialdirektor aus Hersfeld veröffentlichte 1880 die erste Ausgabe.",
       "Jede neue Auflage meldet, welche Wörter neu aufgenommen wurden.",
       "Seine Bände haben einen gelben Einband.",
-      "Er gilt als Maßstab für die deutsche Rechtschreibung.",
-      "Das bekannteste deutsche Wörterbuch trägt den Namen seines Begründers."
+      "Wer unsicher ist, wie man ein Wort schreibt, schlägt hier nach.",
+      "Das bekannteste deutsche Wörterbuch gilt als Maßstab für die Rechtschreibung."
     ]
   },
   {
@@ -196,7 +196,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Autobahn“",
     "art": "ding",
     "loesung": "Autobahn",
@@ -204,9 +204,9 @@
     "hinweise": [
       "Das Wort ist im Englischen als Lehnwort bekannt.",
       "Die Band Kraftwerk widmete ihr ein ganzes Album.",
-      "Die erste kreuzungsfreie Strecke dieser Art eröffnete 1932 zwischen Köln und Bonn.",
       "Ihre Wegweiser sind blau mit weißer Schrift.",
-      "Auf vielen Abschnitten gibt es in Deutschland kein festes Tempolimit."
+      "Hier gilt eine Richtgeschwindigkeit von 130 Kilometern pro Stunde.",
+      "Auf vielen ihrer Abschnitte gibt es in Deutschland kein festes Tempolimit."
     ]
   },
   {
@@ -217,16 +217,16 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Vincent van Gogh“",
     "art": "person",
     "loesung": "Vincent van Gogh",
     "aliase": ["van Gogh", "Van Gogh", "Gogh"],
     "hinweise": [
       "Bevor er malte, arbeitete er als Kunsthändler und Hilfsprediger.",
+      "Zu Lebzeiten verkaufte er kaum ein Bild.",
       "Sein Bruder Theo unterstützte ihn sein Leben lang.",
-      "In Arles malte er sein „Gelbes Haus“.",
-      "In nur rund zehn Jahren malte er etwa 900 Gemälde.",
+      "In Südfrankreich malte er leuchtende Bilder wie „Das gelbe Haus“.",
       "Der Niederländer malte „Sternennacht“ und „Sonnenblumen“."
     ]
   },
@@ -238,17 +238,17 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Loch Ness“",
     "art": "ort",
     "loesung": "Loch Ness",
-    "aliase": ["Nessie"],
+    "aliase": [],
     "hinweise": [
       "Er enthält mehr Wasser als alle Seen in England und Wales zusammen.",
-      "Ein berühmtes Foto von 1934 stellte sich als Fälschung heraus.",
       "An seinem Ufer steht die Ruine von Urquhart Castle.",
+      "Ein berühmtes Foto von 1934 stellte sich als Fälschung heraus.",
       "Er liegt in den schottischen Highlands.",
-      "Hier soll ein Seeungeheuer leben."
+      "Hier soll ein Seeungeheuer mit langem Hals leben."
     ]
   },
   {
@@ -259,7 +259,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Kapstadt“",
     "art": "ort",
     "loesung": "Kapstadt",
@@ -268,8 +268,8 @@
       "Sie ist eine von drei Hauptstädten ihres Landes, dort tagt das Parlament.",
       "Über ihrem flachen Hausberg liegt oft eine Wolkendecke, das „Tischtuch“.",
       "Vor ihrer Küste liegt Robben Island, wo Nelson Mandela gefangen war.",
-      "Ganz in der Nähe liegt das Kap der Guten Hoffnung.",
-      "Die Stadt am Tafelberg liegt an der Südspitze Afrikas."
+      "Sie ist die bekannteste Hafenmetropole Südafrikas.",
+      "Die Metropole am Tafelberg liegt ganz im Südwesten Afrikas."
     ]
   },
   {
@@ -280,14 +280,14 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Ludwig XIV.“",
     "art": "person",
     "loesung": "Ludwig XIV.",
     "aliase": ["Ludwig XIV", "Ludwig der Vierzehnte", "Sonnenkönig", "Louis XIV"],
     "hinweise": [
-      "Er regierte 72 Jahre, länger als jeder andere König Europas.",
       "Schon mit vier Jahren wurde er König.",
+      "Er regierte 72 Jahre, länger als jeder andere König Europas.",
       "Ihm wird der Satz „Der Staat bin ich“ zugeschrieben.",
       "Er ließ Schloss Versailles prachtvoll ausbauen.",
       "Der französische König wählte die Sonne zu seinem Sinnbild."
@@ -301,16 +301,16 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Archimedes“",
     "art": "person",
     "loesung": "Archimedes",
     "aliase": [],
     "hinweise": [
       "Mit Brennspiegeln soll er feindliche Schiffe in Brand gesetzt haben.",
-      "Er berechnete die Kreiszahl Pi erstaunlich genau.",
-      "„Störe meine Kreise nicht!“ sollen seine letzten Worte gewesen sein.",
       "Er lebte im antiken Syrakus auf Sizilien.",
+      "Er berechnete die Kreiszahl Pi erstaunlich genau.",
+      "Er erklärte den Auftrieb, also warum Dinge im Wasser leichter werden.",
       "In der Badewanne soll er „Heureka!“ gerufen haben."
     ]
   },
@@ -322,17 +322,17 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Axolotl“",
     "art": "ding",
     "loesung": "Axolotl",
     "aliase": [],
     "hinweise": [
       "Er kann ganze Beine und sogar Teile seines Herzens nachwachsen lassen.",
-      "Er bleibt sein Leben lang im Larvenstadium.",
       "In freier Natur lebt er fast nur noch in Kanälen bei Mexiko-Stadt.",
+      "Er bleibt sein Leben lang im Larvenstadium.",
       "Seitlich am Kopf trägt er federartige Kiemenbüschel.",
-      "Der „lächelnde“ Schwanzlurch wird oft in Rosa gezüchtet."
+      "Den „lächelnden“ rosa Schwanzlurch gibt es sogar in Minecraft."
     ]
   },
   {
@@ -343,14 +343,14 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Michael Phelps“",
     "art": "person",
     "loesung": "Michael Phelps",
     "aliase": ["Phelps"],
     "hinweise": [
-      "Sein Spitzname ist „Baltimore Bullet“.",
       "Seine Armspannweite ist größer als seine Körpergröße.",
+      "Sein Spitzname ist „Baltimore Bullet“.",
       "In Peking gewann er 2008 achtmal Gold.",
       "Er holte insgesamt 23 olympische Goldmedaillen.",
       "Der US-Schwimmer ist der erfolgreichste Olympionike aller Zeiten."
@@ -364,15 +364,15 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Marilyn Monroe“",
     "art": "person",
     "loesung": "Marilyn Monroe",
     "aliase": ["Monroe"],
     "hinweise": [
       "Ihr Geburtsname war Norma Jeane.",
-      "Sie war mit dem Schriftsteller Arthur Miller verheiratet.",
       "Andy Warhol machte aus ihrem Foto eine bunte Siebdruck-Serie.",
+      "In „Manche mögen's heiß“ spielte sie neben Tony Curtis und Jack Lemmon.",
       "Für Präsident Kennedy hauchte sie „Happy Birthday, Mr. President“.",
       "In „Das verflixte 7. Jahr“ weht ihr weißes Kleid über einem U-Bahn-Schacht."
     ]
@@ -385,7 +385,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Nena“",
     "art": "person",
     "loesung": "Nena",
@@ -393,7 +393,7 @@
     "hinweise": [
       "Ihr bürgerlicher Name ist Gabriele Kerner.",
       "Sie saß in der Jury von „The Voice of Germany“.",
-      "Sie sang „Irgendwie, irgendwo, irgendwann“.",
+      "Sie sang „Irgendwie, irgendwo, irgendwann“ und „Nur geträumt“.",
       "Die englische Fassung ihres größten Hits stand in Großbritannien auf Platz 1.",
       "Sie wurde mit „99 Luftballons“ weltberühmt."
     ]
@@ -406,15 +406,15 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Camembert“",
     "art": "ding",
     "loesung": "Camembert",
     "aliase": [],
     "hinweise": [
       "Eine Bäuerin namens Marie Harel soll ihn erfunden haben.",
-      "Er ist nach einem Dorf in der Normandie benannt.",
       "Er wird in einer runden Holzschachtel verkauft.",
+      "Er ist nach einem Dorf in der Normandie benannt.",
       "Paniert und gebacken isst man ihn mit Preiselbeeren.",
       "Der französische Weichkäse hat eine weiße Schimmelrinde."
     ]
@@ -427,17 +427,17 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Esperanto“",
     "art": "ding",
     "loesung": "Esperanto",
     "aliase": [],
     "hinweise": [
-      "In ihr enden alle Hauptwörter auf -o.",
+      "In dieser Sprache enden alle Hauptwörter auf -o.",
       "Ihre Grammatik passt auf 16 Grundregeln.",
-      "Ein Augenarzt aus Białystok entwickelte sie.",
-      "Ihr Erfinder veröffentlichte sie 1887 unter dem Namen „Doktor Hoffender“.",
-      "Die bekannteste Plansprache sollte Völker verbinden."
+      "Der polnische Augenarzt Ludwik Zamenhof entwickelte sie.",
+      "Ihr Name bedeutet „einer, der hofft“.",
+      "Die bekannteste Kunstsprache sollte Völker auf der ganzen Welt verbinden."
     ]
   },
   {
@@ -448,7 +448,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Schrebergarten“",
     "art": "ding",
     "loesung": "Schrebergarten",
@@ -458,7 +458,7 @@
       "Mindestens ein Drittel der Fläche soll für Obst und Gemüse genutzt werden.",
       "Seine Laube darf nicht zum dauerhaften Wohnen dienen.",
       "Der Verein regelt oft, wie hoch die Hecke sein darf.",
-      "Die kleine Gartenparzelle in einer Kolonie gilt als typisch deutsch."
+      "Die kleine Parzelle mit Laube in einer Kolonie gilt als typisch deutsch."
     ]
   },
   {
@@ -469,16 +469,16 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Rembrandt“",
     "art": "person",
     "loesung": "Rembrandt",
     "aliase": ["Rembrandt van Rijn"],
     "hinweise": [
       "Er malte und zeichnete rund 80 Selbstbildnisse.",
-      "Sein Wohnhaus in Amsterdam ist heute ein Museum.",
       "„Der Mann mit dem Goldhelm“ galt lange als sein Werk.",
-      "Er war ein Meister von Licht und Schatten im 17. Jahrhundert.",
+      "Sein Wohnhaus in Amsterdam ist heute ein Museum.",
+      "Er war im 17. Jahrhundert ein Meister von Licht und Schatten.",
       "Der Niederländer malte „Die Nachtwache“."
     ]
   },
@@ -490,15 +490,15 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Bermudadreieck“",
     "art": "ort",
     "loesung": "Bermudadreieck",
-    "aliase": ["Bermuda-Dreieck", "Bermudas"],
+    "aliase": ["Bermuda-Dreieck"],
     "hinweise": [
-      "Seine Ecken bilden Miami, Puerto Rico und eine Inselgruppe.",
-      "1945 verschwand hier eine Staffel von Navy-Bombern, „Flight 19“.",
       "Statistisch verschwinden hier nicht mehr Schiffe als anderswo.",
+      "1945 verschwand hier eine Staffel von Navy-Bombern, „Flight 19“.",
+      "Seine Ecken bilden Miami, Puerto Rico und eine britische Inselgruppe.",
       "Es liegt im Atlantik vor Florida.",
       "Hier sollen Schiffe und Flugzeuge auf rätselhafte Weise verschwinden."
     ]
@@ -511,16 +511,16 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Lissabon“",
     "art": "ort",
     "loesung": "Lissabon",
     "aliase": ["Lisboa"],
     "hinweise": [
       "1755 zerstörten ein Erdbeben, ein Tsunami und ein Großbrand große Teile der Stadt.",
-      "Ihre rote Hängebrücke über den Tejo erinnert an die Golden Gate Bridge.",
       "Von hier brach Vasco da Gama zu seiner Fahrt nach Indien auf.",
-      "Gelbe historische Straßenbahnen fahren durch die steilen Gassen der Alfama.",
+      "Ihre rote Hängebrücke über den Tejo erinnert an die Golden Gate Bridge.",
+      "Gelbe historische Straßenbahnen fahren durch ihre steilen Gassen.",
       "Die Hauptstadt Portugals ist berühmt für Fado und Pastéis de Nata."
     ]
   },
@@ -532,15 +532,15 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Otto von Bismarck“",
     "art": "person",
     "loesung": "Otto von Bismarck",
     "aliase": ["Bismarck"],
     "hinweise": [
-      "Unter ihm entstanden Kranken-, Unfall- und Rentenversicherung.",
-      "1890 entließ ihn Wilhelm II.: „Der Lotse geht von Bord.“",
       "Ein eingelegter Hering und ein Schlachtschiff tragen seinen Namen.",
+      "Unter ihm entstanden Kranken-, Unfall- und Rentenversicherung.",
+      "1890 wurde er vom jungen Kaiser Wilhelm II. entlassen.",
       "Man nannte ihn den „Eisernen Kanzler“.",
       "Der Preuße war der erste Reichskanzler des Deutschen Kaiserreichs."
     ]
@@ -553,7 +553,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Pythagoras“",
     "art": "person",
     "loesung": "Pythagoras",
@@ -562,7 +562,7 @@
       "Seine Anhänger sollen keine Bohnen gegessen haben.",
       "Er stammte von der griechischen Insel Samos.",
       "Er soll entdeckt haben, wie Saitenlänge und Tonhöhe zusammenhängen.",
-      "Fast jeder kennt ihn aus dem Mathematikunterricht.",
+      "Sein berühmter Lehrsatz gilt für rechtwinklige Dreiecke.",
       "Nach ihm ist der Satz a² + b² = c² benannt."
     ]
   },
@@ -574,15 +574,15 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Kolibri“",
     "art": "ding",
     "loesung": "Kolibri",
     "aliase": [],
     "hinweise": [
-      "Er kann als einziger Vogel ausdauernd rückwärts fliegen.",
       "Nachts fällt er in eine Kältestarre, um Energie zu sparen.",
       "Sein Herz schlägt über 1000-mal pro Minute.",
+      "Er kann als einziger Vogel ausdauernd rückwärts fliegen.",
       "Der kleinste Vogel der Welt gehört zu seiner Familie.",
       "Er schwirrt in der Luft stehend vor Blüten und saugt Nektar."
     ]
@@ -595,7 +595,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Tour de France“",
     "art": "ding",
     "loesung": "Tour de France",
@@ -603,9 +603,9 @@
     "hinweise": [
       "Sie wurde 1903 erfunden, um eine Sportzeitung zu verkaufen.",
       "Der beste Bergfahrer trägt ein weißes Trikot mit roten Punkten.",
-      "Die letzte Etappe endet traditionell auf den Champs-Élysées.",
+      "Jan Ullrich gewann sie 1997.",
       "Der Führende fährt im Gelben Trikot.",
-      "Das berühmteste Radrennen der Welt führt drei Wochen durch Frankreich."
+      "Das berühmteste Radrennen der Welt dauert drei Wochen und endet meist in Paris."
     ]
   },
   {
@@ -616,7 +616,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Audrey Hepburn“",
     "art": "person",
     "loesung": "Audrey Hepburn",
@@ -625,8 +625,8 @@
       "Sie erlebte den Zweiten Weltkrieg als Jugendliche in den Niederlanden.",
       "Später reiste sie als Botschafterin für UNICEF um die Welt.",
       "Ihren Oscar gewann sie für „Ein Herz und eine Krone“.",
-      "Ihr kleines Schwarzes mit großer Sonnenbrille wurde zur Stilikone.",
-      "Sie spielte Holly Golightly in „Frühstück bei Tiffany“."
+      "In „My Fair Lady“ spielte sie das Blumenmädchen Eliza Doolittle.",
+      "Mit kleinem Schwarzen und Sonnenbrille wurde sie in „Frühstück bei Tiffany“ zur Stilikone."
     ]
   },
   {
@@ -637,16 +637,16 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Kraftwerk“",
     "art": "ding",
     "loesung": "Kraftwerk",
     "aliase": [],
     "hinweise": [
       "Ihr Studio in Düsseldorf hieß „Kling Klang“.",
+      "Auf der Bühne ließen sie sich auch von Puppen vertreten.",
       "Sie gelten als Väter der elektronischen Popmusik.",
       "1974 brachten sie ein Album namens „Autobahn“ heraus.",
-      "Auf der Bühne ließen sie sich auch von Puppen vertreten.",
       "Die Düsseldorfer Band sang „Wir sind die Roboter“."
     ]
   },
@@ -658,7 +658,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Parmesan“",
     "art": "ding",
     "loesung": "Parmesan",
@@ -666,8 +666,8 @@
     "hinweise": [
       "Prüfer klopfen die Laibe mit einem Hammer auf Hohlräume ab.",
       "Ein Laib wiegt rund 40 Kilogramm.",
-      "Er reift mindestens zwölf Monate.",
-      "Sein Name verweist auf eine Stadt in der Emilia-Romagna.",
+      "Er reift mindestens zwölf Monate und stammt aus der Emilia-Romagna.",
+      "Er gehört ins klassische Pesto und auf Caesar Salad.",
       "Der harte italienische Käse wird über Pasta gerieben."
     ]
   },
@@ -679,16 +679,16 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Latein“",
     "art": "ding",
     "loesung": "Latein",
     "aliase": ["Lateinisch"],
     "hinweise": [
-      "Viele Fachbegriffe in Biologie und Medizin stammen aus ihr.",
+      "Viele Fachbegriffe in Biologie und Medizin stammen aus dieser Sprache.",
       "Sie ist bis heute Amtssprache im Vatikan.",
-      "„Carpe diem“ und „Veni, vidi, vici“ stammen aus ihr.",
       "Man nennt sie eine „tote“ Sprache, obwohl sie an Schulen gelehrt wird.",
+      "„Carpe diem“ und „Veni, vidi, vici“ stammen aus ihr.",
       "Es ist die Sprache der alten Römer."
     ]
   },
@@ -700,17 +700,17 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Ampelmännchen“",
     "art": "ding",
     "loesung": "Ampelmännchen",
     "aliase": ["Ampelmann"],
     "hinweise": [
       "Der Verkehrspsychologe Karl Peglau entwarf es 1961.",
-      "Nach der Wende retteten Bürger es mit einer Kampagne.",
-      "Es trägt einen Hut.",
+      "Nach der Wende retteten Bürger es mit einer Kampagne vor dem Verschwinden.",
+      "Es trägt einen Hut, und in Rot breitet es die Arme aus.",
       "In Berlin gibt es eigene Souvenirläden für die Figur.",
-      "Die kleine Figur in Rot und Grün regelt im Osten das Gehen über die Straße."
+      "Die kleine Figur in Rot und Grün zeigt im Osten, wann man über die Straße gehen darf."
     ]
   },
   {
@@ -721,7 +721,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Albrecht Dürer“",
     "art": "person",
     "loesung": "Albrecht Dürer",
@@ -729,7 +729,7 @@
     "hinweise": [
       "Er schuf einen berühmten Holzschnitt eines Nashorns, ohne je eines gesehen zu haben.",
       "Sein Selbstbildnis von 1500 zeigt ihn frontal wie eine Christusfigur.",
-      "Er stammte aus Nürnberg.",
+      "Er lebte um 1500 in Nürnberg.",
       "Seine „Betenden Hände“ hängen in vielen Wohnzimmern.",
       "Sein Aquarell eines jungen Feldhasen ist weltberühmt."
     ]
@@ -805,16 +805,16 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Nikolaus Kopernikus“",
     "art": "person",
     "loesung": "Nikolaus Kopernikus",
     "aliase": ["Kopernikus", "Copernicus"],
     "hinweise": [
       "Er war Domherr im Ermland und arbeitete auch als Arzt.",
-      "Sein Hauptwerk erschien erst kurz vor seinem Tod 1543.",
-      "Das chemische Element 112 ist nach ihm benannt.",
       "Er stammte aus Thorn im heutigen Polen.",
+      "Das chemische Element 112 ist nach ihm benannt.",
+      "Eine nach ihm benannte „Wende“ veränderte die Astronomie.",
       "Er stellte die Sonne statt der Erde in die Mitte der Planetenbahnen."
     ]
   },
@@ -826,15 +826,15 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Seepferdchen“",
     "art": "ding",
     "loesung": "Seepferdchen",
     "aliase": [],
     "hinweise": [
-      "Es kann seine Augen unabhängig voneinander bewegen.",
       "Es hat keinen echten Magen und frisst darum fast ununterbrochen.",
-      "Es schwimmt aufrecht und hält sich mit dem Schwanz an Seegras fest.",
+      "Es kann seine Augen unabhängig voneinander bewegen.",
+      "Es schwimmt aufrecht und hält sich mit dem Schwanz an Wasserpflanzen fest.",
       "Bei ihm tragen die Männchen den Nachwuchs aus.",
       "So heißt auch das erste Schwimmabzeichen für Kinder."
     ]
@@ -847,14 +847,14 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Wimbledon“",
     "art": "ding",
     "loesung": "Wimbledon",
     "aliase": [],
     "hinweise": [
-      "Zu diesem Turnier gehören Erdbeeren mit Sahne.",
       "Sein Center Court hat seit 2009 ein schließbares Dach.",
+      "Zu diesem Turnier gehören Erdbeeren mit Sahne.",
       "Die Spieler müssen fast ganz in Weiß antreten.",
       "Boris Becker gewann es 1985 mit 17 Jahren.",
       "Das älteste Tennisturnier der Welt wird auf Rasen in London gespielt."
@@ -868,16 +868,16 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Tatort“",
     "art": "ding",
     "loesung": "Tatort",
     "aliase": [],
     "hinweise": [
       "Seine Titelmusik stammt von Klaus Doldinger.",
-      "Im Vorspann sieht man Augen hinter einem Fadenkreuz und rennende Beine.",
       "Die Ermittler aus Münster, Thiel und Boerne, holen oft die besten Quoten.",
-      "Seit 1970 läuft er fast jeden Sonntagabend.",
+      "Im Vorspann sieht man Augen hinter einem Fadenkreuz und rennende Beine.",
+      "Seit 1970 läuft er fast jeden Sonntagabend um Viertel nach acht.",
       "Die Krimireihe der ARD spielt in wechselnden Städten."
     ]
   },
@@ -889,17 +889,17 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „ABBA“",
     "art": "ding",
     "loesung": "ABBA",
     "aliase": [],
     "hinweise": [
       "Ihre Konzertshow „Voyage“ mit digitalen Avataren läuft in London.",
-      "Die Band gewann 1974 den Eurovision Song Contest.",
-      "Das Musical „Mamma Mia!“ basiert auf ihren Liedern.",
       "Ihr Name besteht aus den Anfangsbuchstaben der vier Mitglieder.",
-      "Die schwedische Band sang „Waterloo“ und „Dancing Queen“."
+      "Das Musical „Mamma Mia!“ basiert auf ihren Liedern.",
+      "Die Band gewann 1974 den Eurovision Song Contest mit „Waterloo“.",
+      "Die schwedische Band sang „Dancing Queen“."
     ]
   },
   {
@@ -910,16 +910,16 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Pesto“",
     "art": "ding",
     "loesung": "Pesto",
     "aliase": ["Pesto Genovese", "Pesto alla genovese"],
     "hinweise": [
-      "Traditionell wird es im Marmormörser zerstoßen.",
       "Sein Name kommt vom italienischen Wort für „zerstampfen“.",
-      "Es enthält Pinienkerne und geriebenen Käse.",
+      "Traditionell wird es im Marmormörser zerstoßen.",
       "Es stammt aus Genua in Ligurien.",
+      "Es enthält Pinienkerne, Olivenöl und geriebenen Käse.",
       "Die grüne Nudelsoße wird aus Basilikum gemacht."
     ]
   },
@@ -931,15 +931,15 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Morsecode“",
     "art": "ding",
     "loesung": "Morsecode",
     "aliase": ["Morsealphabet", "Morse-Code", "Morsezeichen"],
     "hinweise": [
-      "Der Buchstabe E besteht darin aus einem einzigen kurzen Signal.",
       "Sein Erfinder war eigentlich Porträtmaler.",
-      "Funkamateure nutzen ihn bis heute.",
+      "Der Buchstabe E besteht darin aus einem einzigen kurzen Signal.",
+      "Seeleute und Funkamateure nutzten ihn lange zum Funken.",
       "Drei kurz, drei lang, drei kurz bedeutet SOS.",
       "Das Telegrafen-Alphabet besteht aus Punkten und Strichen."
     ]
@@ -952,16 +952,16 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Trabant“",
     "art": "ding",
     "loesung": "Trabant",
     "aliase": ["Trabi"],
     "hinweise": [
-      "Seine Karosserie bestand aus Duroplast.",
-      "Auf einen Neuwagen wartete man oft über zehn Jahre.",
+      "Die Außenhaut seiner Karosserie bestand aus dem Kunststoff Duroplast.",
       "Er wurde in Zwickau gebaut.",
-      "Nach der Grenzöffnung 1989 knatterten Tausende in den Westen.",
+      "Auf einen Neuwagen wartete man oft über zehn Jahre.",
+      "Nach dem Mauerfall 1989 knatterten Tausende in den Westen.",
       "Das bekannteste Auto der DDR hatte einen Zweitaktmotor."
     ]
   },
@@ -973,15 +973,15 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Michelangelo“",
     "art": "person",
     "loesung": "Michelangelo",
     "aliase": ["Michelangelo Buonarroti", "Buonarroti"],
     "hinweise": [
       "Ein Rivale brach ihm im Streit die Nase.",
-      "Er entwarf die Kuppel des Petersdoms.",
-      "Mit 24 Jahren schuf er die Pietà.",
+      "Mit 24 Jahren schuf er die Marmorfigur „Pietà“.",
+      "Er entwarf die Kuppel des Petersdoms in Rom.",
       "Er bemalte die Decke der Sixtinischen Kapelle.",
       "Seine Marmorstatue des David steht in Florenz."
     ]
@@ -994,17 +994,17 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Atlantis“",
     "art": "ort",
     "loesung": "Atlantis",
     "aliase": [],
     "hinweise": [
       "Platon beschrieb sie als Erster.",
-      "Sie lag angeblich jenseits der Säulen des Herakles.",
+      "Sie lag angeblich jenseits der Säulen des Herakles, also hinter Gibraltar.",
       "Manche vermuten ihr Vorbild auf der Vulkaninsel Santorin.",
       "Sie soll an einem einzigen Tag und in einer Nacht untergegangen sein.",
-      "Die sagenhafte Insel versank im Meer."
+      "Die sagenhafte Insel mit einer reichen Hochkultur versank im Meer."
     ]
   },
   {
@@ -1015,15 +1015,15 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Dubai“",
     "art": "ort",
     "loesung": "Dubai",
     "aliase": [],
     "hinweise": [
       "Mitten in der Wüste gibt es hier eine Skihalle mit echtem Schnee.",
-      "Vor ihrer Küste wurden künstliche Inseln in Form einer Palme aufgeschüttet.",
       "Das Hotel Burj al Arab sieht aus wie ein riesiges Segel.",
+      "Vor ihrer Küste wurden künstliche Inseln in Form einer Palme aufgeschüttet.",
       "Hier steht der Burj Khalifa, das höchste Gebäude der Welt.",
       "Die Wüstenmetropole am Persischen Golf liegt in den Vereinigten Arabischen Emiraten."
     ]
@@ -1036,7 +1036,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Alexander der Große“",
     "art": "person",
     "loesung": "Alexander der Große",
@@ -1045,8 +1045,8 @@
       "Sein Pferd hieß Bukephalos.",
       "Sein Lehrer war der Philosoph Aristoteles.",
       "Den Gordischen Knoten soll er einfach mit dem Schwert durchschlagen haben.",
-      "Der makedonische König eroberte ein Reich bis nach Indien.",
-      "Die ägyptische Hafenstadt Alexandria ist nach ihm benannt."
+      "Mehrere Städte in Ägypten und Asien benannte er nach sich selbst.",
+      "Der makedonische König eroberte mit Anfang 30 ein Reich bis nach Indien."
     ]
   },
   {
@@ -1057,17 +1057,17 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Sigmund Freud“",
     "art": "person",
     "loesung": "Sigmund Freud",
     "aliase": ["Freud"],
     "hinweise": [
       "Er sammelte über 2000 antike Figuren für seinen Schreibtisch und seine Regale.",
-      "1938 floh er vor den Nationalsozialisten nach London.",
-      "Sein Buch „Die Traumdeutung“ ist auf das Jahr 1900 datiert.",
-      "Seine Patienten lagen in Wien auf einer berühmten Couch.",
-      "Er gilt als Begründer der Psychoanalyse."
+      "1938 floh er vor den Nationalsozialisten von Wien nach London.",
+      "Er schrieb das Buch „Die Traumdeutung“.",
+      "Seine Patienten lagen auf einer berühmten Couch.",
+      "Der Begründer der Psychoanalyse gab einem verräterischen Versprecher den Namen."
     ]
   },
   {
@@ -1078,17 +1078,17 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Nashorn“",
     "art": "ding",
     "loesung": "Nashorn",
     "aliase": ["Rhinozeros", "Nashörner"],
     "hinweise": [
-      "Sein Horn besteht aus Keratin, wie unsere Fingernägel.",
       "Das letzte Männchen einer nördlichen Unterart hieß Sudan und starb 2018.",
       "Madenhacker-Vögel sitzen auf seinem Rücken und picken Parasiten.",
       "Es sieht schlecht, hört und riecht aber sehr gut.",
-      "In Afrika leben Breitmaul- und Spitzmaul-Arten dieses Dickhäuters."
+      "Wilderer töten es, weil manche dem Auswuchs auf seiner Nase Heilkräfte nachsagen.",
+      "Der schwere Dickhäuter aus Afrika und Asien trägt eine oder zwei Spitzen auf der Nase."
     ]
   },
   {
@@ -1099,7 +1099,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Olympische Spiele“",
     "art": "ding",
     "loesung": "Olympische Spiele",
@@ -1107,7 +1107,7 @@
     "hinweise": [
       "Bis 1912 gab es Goldmedaillen aus massivem Gold.",
       "Pierre de Coubertin ließ sie in der Neuzeit wieder aufleben.",
-      "Ihr Feuer wird in einem antiken Hain in Griechenland entzündet.",
+      "Ihr Feuer wird in Griechenland entzündet und dann per Fackel weitergetragen.",
       "Sie finden alle vier Jahre statt, im Sommer und im Winter.",
       "Ihr Zeichen sind fünf ineinander verschlungene Ringe."
     ]
@@ -1120,17 +1120,17 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Wetten, dass..?“",
     "art": "ding",
     "loesung": "Wetten, dass..?",
     "aliase": ["Wetten dass", "Wetten, dass"],
     "hinweise": [
       "Erfunden hat die Sendung Frank Elstner, der sie ab 1981 moderierte.",
-      "Prominente Gäste mussten einen Einsatz einlösen, wenn sie falsch lagen.",
-      "Sie lief samstags live, mal aus Deutschland, mal aus Österreich oder der Schweiz.",
+      "Prominente müssen einen Einsatz einlösen, wenn sie falsch tippen.",
+      "Sie läuft samstags live und kam oft auch aus Österreich oder der Schweiz.",
       "Thomas Gottschalk moderierte sie am längsten.",
-      "In dieser ZDF-Show zeigten Kandidaten verrückte Kunststücke, und Promis tippten auf Erfolg."
+      "In dieser ZDF-Show zeigen Kandidaten verrückte Kunststücke, und Promis tippen auf den Erfolg."
     ]
   },
   {
@@ -1141,7 +1141,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „The Beatles“",
     "art": "ding",
     "loesung": "The Beatles",
@@ -1149,8 +1149,8 @@
     "hinweise": [
       "Vor dem Durchbruch spielten sie viele Nächte in Hamburger Clubs.",
       "Ihr letzter gemeinsamer Auftritt war 1969 auf einem Dach in London.",
-      "Ein Albumcover zeigt sie auf einem Zebrastreifen an der Abbey Road.",
       "Man nannte sie die „Pilzköpfe“.",
+      "Ein Albumcover zeigt sie auf einem Zebrastreifen an der Abbey Road.",
       "John, Paul, George und Ringo kamen aus Liverpool."
     ]
   },
@@ -1162,16 +1162,16 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Tiramisu“",
     "art": "ding",
     "loesung": "Tiramisu",
     "aliase": ["Tiramisù"],
     "hinweise": [
       "Es wurde wohl erst in den 1960er- oder 70er-Jahren in Venetien erfunden.",
+      "Sein Name bedeutet „Zieh mich hoch“.",
       "In ihm steckt Mascarpone.",
       "Löffelbiskuits werden dafür in Kaffee getaucht.",
-      "Sein Name bedeutet „Zieh mich hoch“.",
       "Das italienische Schichtdessert wird mit Kakao bestäubt."
     ]
   },
@@ -1183,16 +1183,16 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Hieroglyphen“",
     "art": "ding",
     "loesung": "Hieroglyphen",
     "aliase": ["Hieroglyphe"],
     "hinweise": [
-      "Königsnamen stehen darin in einem Oval, der Kartusche.",
       "Ihr Name bedeutet „heilige Einritzungen“.",
+      "Königsnamen stehen darin in einem Oval, der Kartusche.",
       "Der Stein von Rosette half, sie zu entschlüsseln.",
-      "Jean-François Champollion knackte sie 1822.",
+      "Man findet sie an Tempelwänden und auf Papyrus.",
       "Die Bilderschrift der alten Ägypter zeigt Vögel, Augen und Schlangen."
     ]
   },
@@ -1200,19 +1200,19 @@
     "id": "fh-000358",
     "spiel": "fuenfHinweise",
     "kategorie": "Alltag & Deutschland",
-    "schwierigkeit": 1,
+    "schwierigkeit": 2,
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Kehrwoche“",
     "art": "ding",
     "loesung": "Kehrwoche",
     "aliase": [],
     "hinweise": [
       "In Stuttgart war sie früher von der Stadt vorgeschrieben.",
-      "Ein Schild an der Wohnungstür zeigt, wer an der Reihe ist.",
       "Man unterscheidet die kleine und die große.",
+      "Ein Schild an der Wohnungstür zeigt, wer an der Reihe ist.",
       "Sie ist vor allem in Schwaben verbreitet.",
       "Reihum putzen Mieter Treppenhaus und Gehweg."
     ]
@@ -1225,17 +1225,17 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Claude Monet“",
     "art": "person",
     "loesung": "Claude Monet",
     "aliase": ["Monet"],
     "hinweise": [
       "Er malte die Kathedrale von Rouen über 30-mal.",
-      "Sein Garten in Giverny ist heute ein Besuchermagnet.",
+      "Sein Garten in Giverny mit japanischer Brücke ist heute ein Besuchermagnet.",
       "Eines seiner Bilder gab einer ganzen Kunstrichtung ihren Namen.",
-      "„Impression, Sonnenaufgang“ stammt von ihm.",
-      "Der französische Maler malte immer wieder Seerosen."
+      "Er gilt als wichtigster Maler des Impressionismus.",
+      "Der französische Maler malte immer wieder die Seerosen in seinem Teich."
     ]
   },
   {
@@ -1246,7 +1246,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Area 51“",
     "art": "ort",
     "loesung": "Area 51",
@@ -1255,7 +1255,7 @@
       "Erst 2013 bestätigte die CIA ihre Existenz offiziell.",
       "Dort wurden Spionageflugzeuge wie die U-2 getestet.",
       "2019 riefen Tausende im Internet scherzhaft dazu auf, sie zu stürmen.",
-      "Sie liegt in der Wüste von Nevada.",
+      "Das geheime Militärgelände liegt in der Wüste von Nevada.",
       "Dort sollen angeblich Außerirdische versteckt werden."
     ]
   },
@@ -1267,16 +1267,16 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Kuba“",
     "art": "ort",
     "loesung": "Kuba",
     "aliase": ["Cuba"],
     "hinweise": [
-      "Die Insel liegt nur rund 150 Kilometer vor der Südspitze Floridas.",
       "Auf ihren Straßen fahren noch viele amerikanische Autos aus den 1950ern.",
-      "Musikstile wie Son, Mambo und Cha-Cha-Cha stammen von hier.",
-      "1962 brachte eine Krise um Raketen auf dieser Insel die Welt an den Rand eines Atomkriegs.",
+      "Musikstile wie Mambo und Cha-Cha-Cha stammen von hier.",
+      "Die Insel liegt nur rund 150 Kilometer vor der Südspitze Floridas.",
+      "Zigarren und Rum von hier sind weltberühmt.",
       "Die Hauptstadt der größten Karibikinsel heißt Havanna."
     ]
   },
@@ -1288,16 +1288,16 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Hannibal“",
     "art": "person",
     "loesung": "Hannibal",
     "aliase": [],
     "hinweise": [
       "Sein Vater ließ ihn als Kind ewige Feindschaft gegen Rom schwören.",
-      "Bei Cannae schlug er ein viel größeres römisches Heer.",
       "Er stammte aus Karthago im heutigen Tunesien.",
-      "„… ante portas!“ riefen die Römer, als er nahte.",
+      "Bei Cannae schlug er ein viel größeres römisches Heer.",
+      "„… ante portas!“ riefen die Römer angeblich, als er nahte.",
       "Der Feldherr zog mit Kriegselefanten über die Alpen."
     ]
   },
@@ -1309,14 +1309,14 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Alan Turing“",
     "art": "person",
     "loesung": "Alan Turing",
     "aliase": ["Turing"],
     "hinweise": [
       "Er war ein starker Läufer und lief den Marathon in unter drei Stunden.",
-      "Er beschrieb 1936 eine gedachte Rechenmaschine, die heute seinen Namen trägt.",
+      "Er gilt als einer der Väter der Informatik.",
       "Benedict Cumberbatch spielte ihn in „The Imitation Game“.",
       "Ein Test, ob eine Maschine denken kann, ist nach ihm benannt.",
       "Der britische Mathematiker half im Krieg, den Enigma-Code zu knacken."
@@ -1351,15 +1351,15 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Curling“",
     "art": "ding",
     "loesung": "Curling",
     "aliase": [],
     "hinweise": [
       "Die Steine stammen meist aus Granit einer einzigen schottischen Insel.",
-      "Ein Stein wiegt knapp 20 Kilogramm.",
       "Man nennt es „Schach auf dem Eis“.",
+      "Ein Stein wiegt knapp 20 Kilogramm.",
       "Spieler wischen mit Besen vor dem rutschenden Stein.",
       "Bei dieser Sportart schiebt man schwere Steine über das Eis auf ein Ziel."
     ]
@@ -1414,15 +1414,15 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Paella“",
     "art": "ding",
     "loesung": "Paella",
     "aliase": [],
     "hinweise": [
-      "Sie wird traditionell über offenem Holzfeuer gekocht.",
-      "Die knusprige Kruste am Pfannenboden heißt Socarrat.",
       "Das Original aus Valencia enthält Kaninchen und Huhn statt Meeresfrüchten.",
+      "Die knusprige Kruste am Pfannenboden heißt Socarrat.",
+      "Sie wird traditionell über offenem Holzfeuer gekocht.",
       "Safran macht sie gelb.",
       "Das spanische Reisgericht ist nach seiner flachen Pfanne benannt."
     ]
@@ -1477,17 +1477,17 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Salvador Dalí“",
     "art": "person",
     "loesung": "Salvador Dalí",
     "aliase": ["Dalí", "Dali", "Salvador Dali"],
     "hinweise": [
       "Er entwarf das Logo von Chupa Chups.",
-      "Er arbeitete mit Walt Disney an einem Kurzfilm.",
       "Sein Museum in Figueres hat riesige Eier auf dem Dach.",
+      "Er gilt als bekanntester Maler des Surrealismus.",
       "Sein gezwirbelter Schnurrbart war sein Markenzeichen.",
-      "Der spanische Surrealist malte zerfließende Uhren."
+      "Der spanische Künstler malte zerfließende Uhren."
     ]
   },
   {
@@ -1498,15 +1498,15 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Tamagotchi“",
     "art": "ding",
     "loesung": "Tamagotchi",
     "aliase": [],
     "hinweise": [
       "Sein Name verbindet das japanische Wort für „Ei“ mit dem englischen „Watch“.",
-      "Es kam 1996 in Japan auf den Markt.",
       "Manche Schulen verboten es im Unterricht.",
+      "Es kam in den 1990ern aus Japan und wurde ein riesiger Trend.",
       "Wer es vernachlässigte, fand es bald tot vor.",
       "Das eiförmige Spielzeug wollte gefüttert und gepflegt werden."
     ]
@@ -1540,7 +1540,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Winston Churchill“",
     "art": "person",
     "loesung": "Winston Churchill",
@@ -1548,8 +1548,8 @@
     "hinweise": [
       "Er bekam den Nobelpreis für Literatur, nicht den für Frieden.",
       "In seiner Freizeit malte er Landschaften und mauerte Wände.",
+      "Er rauchte fast immer eine dicke Zigarre.",
       "Er versprach seinem Volk nichts als „Blut, Mühe, Tränen und Schweiß“.",
-      "Sein Markenzeichen war das V-Zeichen mit zwei Fingern.",
       "Er führte Großbritannien als Premierminister durch den Zweiten Weltkrieg."
     ]
   },
@@ -1582,16 +1582,16 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Biber“",
     "art": "ding",
     "loesung": "Biber",
     "aliase": [],
     "hinweise": [
       "Seine Zähne sind orange, weil Eisen im Zahnschmelz steckt.",
-      "Bei Gefahr klatscht er mit seinem breiten, schuppigen Schwanz aufs Wasser.",
-      "Er ist das größte Nagetier Europas.",
       "Der Eingang seiner Burg liegt unter Wasser.",
+      "Bei Gefahr klatscht er mit seinem breiten, flachen Schwanz aufs Wasser.",
+      "Er ist das größte Nagetier Europas.",
       "Er fällt Bäume und staut Bäche mit Dämmen auf."
     ]
   },
@@ -1603,16 +1603,16 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Marathon“",
     "art": "ding",
     "loesung": "Marathon",
     "aliase": ["Marathonlauf"],
     "hinweise": [
-      "Die heutige Länge wurde 1908 in London festgelegt, wegen des Starts am Schloss Windsor.",
-      "Ein Bote soll von einem Schlachtfeld nach Athen gelaufen und danach gestorben sein.",
+      "Die heutige Länge wurde 1908 bei den Spielen in London festgelegt.",
       "Eliud Kipchoge lief als Erster unter zwei Stunden, aber nicht offiziell.",
       "Die Rennen in Berlin, New York und Boston sind die bekanntesten.",
+      "Der Sage nach lief ein Bote vom Schlachtfeld nach Athen und starb danach.",
       "Der Langstreckenlauf geht über 42,195 Kilometer."
     ]
   },
@@ -1624,7 +1624,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Sandmännchen“",
     "art": "ding",
     "loesung": "Sandmännchen",
@@ -1634,7 +1634,7 @@
       "Es reiste in immer neuen Fahrzeugen an, vom Hubschrauber bis zur Rakete.",
       "Es trägt einen spitzen weißen Kinnbart und eine Zipfelmütze.",
       "Seit 1959 kommt es jeden Abend kurz vor sieben ins Fernsehen.",
-      "Die kleine Puppe streut Kindern zum Einschlafen Schlafsand in die Augen."
+      "Die kleine Puppe wünscht Kindern im Fernsehen jeden Abend eine gute Nacht."
     ]
   },
   {
@@ -1645,17 +1645,17 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „David Bowie“",
     "art": "person",
     "loesung": "David Bowie",
     "aliase": ["Bowie"],
     "hinweise": [
       "Im Film „Die Reise ins Labyrinth“ spielte er den Koboldkönig.",
-      "Sein letztes Album „Blackstar“ erschien zwei Tage vor seinem Tod.",
       "In den 1970ern lebte er einige Jahre in Berlin-Schöneberg.",
       "Seine Kunstfigur hieß Ziggy Stardust.",
-      "Er sang „Heroes“ und „Space Oddity“."
+      "Sein Lied „Heroes“ handelt von einem Paar an der Berliner Mauer.",
+      "Er sang „Space Oddity“ über den Astronauten Major Tom."
     ]
   },
   {
@@ -1687,7 +1687,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Eszett“",
     "art": "ding",
     "loesung": "Eszett",
@@ -1695,9 +1695,9 @@
     "hinweise": [
       "Erst seit 2017 gibt es offiziell eine Großbuchstaben-Form von ihm.",
       "In der Schweiz verwendet man es gar nicht.",
-      "Es entstand aus einer Verbindung von langem s und z.",
       "Seit der Rechtschreibreform schreibt man „dass“ ohne es.",
-      "Diesen Buchstaben gibt es nur im Deutschen, etwa in „Straße“."
+      "Auf englischen Tastaturen fehlt es.",
+      "Diesen Buchstaben kennt fast nur das Deutsche, und er sieht ein wenig wie ein großes B aus."
     ]
   },
   {
@@ -1708,17 +1708,17 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Schultüte“",
     "art": "ding",
     "loesung": "Schultüte",
     "aliase": ["Zuckertüte"],
     "hinweise": [
       "Außerhalb des deutschsprachigen Raums kennt man den Brauch kaum.",
-      "Kindern erzählt man, sie wachse an einem Baum im Schulkeller.",
+      "Kindern erzählt man manchmal, sie wachse an einem Baum.",
       "Sie hat die Form eines großen Kegels.",
       "Eltern füllen sie mit Süßem und Stiften.",
-      "Kinder bekommen sie zum ersten Schultag."
+      "Erstklässler tragen sie an ihrem ersten Tag stolz im Arm."
     ]
   },
   {
@@ -1729,16 +1729,16 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Andy Warhol“",
     "art": "person",
     "loesung": "Andy Warhol",
     "aliase": ["Warhol"],
     "hinweise": [
+      "Er sagte, in Zukunft werde jeder für 15 Minuten berühmt sein.",
       "Sein Atelier in New York hieß „The Factory“.",
-      "Er sagte, in Zukunft werde jeder 15 Minuten berühmt sein.",
       "Er gestaltete das Bananen-Cover eines Albums von The Velvet Underground.",
-      "Er malte Suppendosen der Marke Campbell's.",
+      "Er malte immer wieder Suppendosen der Marke Campbell's.",
       "Der Pop-Art-Künstler machte bunte Siebdrucke von Marilyn Monroe."
     ]
   },
@@ -1750,16 +1750,16 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Tetris“",
     "art": "ding",
     "loesung": "Tetris",
     "aliase": [],
     "hinweise": [
-      "Alexei Paschitnow programmierte es 1984 in Moskau.",
+      "Es wurde in der Sowjetunion an einem Computer in Moskau erfunden.",
       "Sein Name verbindet das griechische Wort für „vier“ mit Tennis.",
       "Mit dem Game Boy wurde es weltberühmt.",
-      "Seine Musik ist ein russisches Volkslied.",
+      "Seine Melodie ist ein russisches Volkslied, das fast jeder summen kann.",
       "Man dreht fallende Bausteine, bis volle Reihen verschwinden."
     ]
   },
@@ -1771,14 +1771,14 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Donau“",
     "art": "ort",
     "loesung": "Donau",
     "aliase": [],
     "hinweise": [
       "Sie fließt durch mehr Länder als jeder andere Fluss der Erde.",
-      "Auf der Schwäbischen Alb versickert sie an manchen Tagen fast ganz im Boden.",
+      "Sie entspringt im Schwarzwald und fließt nach Osten.",
       "Sie mündet in einem großen Delta ins Schwarze Meer.",
       "Wien, Bratislava, Budapest und Belgrad liegen an ihr.",
       "Johann Strauss widmete ihr den Walzer „An der schönen blauen …“."
@@ -1788,21 +1788,21 @@
     "id": "fh-000386",
     "spiel": "fuenfHinweise",
     "kategorie": "Geschichte",
-    "schwierigkeit": 2,
+    "schwierigkeit": 1,
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Abraham Lincoln“",
     "art": "person",
     "loesung": "Abraham Lincoln",
     "aliase": ["Lincoln"],
     "hinweise": [
-      "Er ist der einzige US-Präsident mit einem Patent: für ein Gerät, das Boote über Sandbänke hebt.",
-      "Er wuchs in einer einfachen Blockhütte an der Grenze zum Wilden Westen auf.",
-      "Seine Rede in Gettysburg dauerte nur etwa zwei Minuten.",
+      "Er ist der einzige US-Präsident mit einem eigenen Patent.",
+      "Er wuchs in einer einfachen Blockhütte auf und brachte sich vieles selbst bei.",
+      "Er führte die Nordstaaten durch den Amerikanischen Bürgerkrieg.",
       "1865 wurde er in einem Theater in Washington erschossen.",
-      "Der 16. US-Präsident beendete die Sklaverei; sein Kopf ist am Mount Rushmore."
+      "Der 16. US-Präsident schaffte die Sklaverei ab und ist am Mount Rushmore verewigt."
     ]
   },
   {
@@ -1813,17 +1813,17 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Johannes Kepler“",
     "art": "person",
     "loesung": "Johannes Kepler",
     "aliase": ["Kepler"],
     "hinweise": [
-      "Er musste seine Mutter in einem Hexenprozess verteidigen.",
-      "Er schrieb eine frühe Science-Fiction-Geschichte über eine Reise zum Mond.",
+      "Er musste seine eigene Mutter in einem Hexenprozess verteidigen.",
       "Er war Hofastronom von Kaiser Rudolf II. in Prag.",
       "Ein NASA-Teleskop, das Tausende fremde Planeten fand, trug seinen Namen.",
-      "Er erkannte, dass Planeten auf Ellipsen um die Sonne laufen."
+      "Er erkannte, dass Planeten auf Ellipsen um die Sonne laufen.",
+      "Nach dem deutschen Astronomen sind die drei Gesetze der Planetenbewegung benannt."
     ]
   },
   {
@@ -1834,17 +1834,17 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Maulwurf“",
     "art": "ding",
     "loesung": "Maulwurf",
     "aliase": [],
     "hinweise": [
       "An den Vorderpfoten hat er einen zusätzlichen Knochen, eine Art sechsten Finger.",
-      "Er legt Vorräte aus Regenwürmern an, die er durch einen Biss lähmt.",
-      "In Deutschland steht er unter Naturschutz.",
+      "Er frisst vor allem Regenwürmer und legt sogar Vorräte davon an.",
+      "Er sieht sehr schlecht und lebt fast nur unter der Erde.",
       "Ein kleiner Kerl seiner Art ist der Star einer tschechischen Zeichentrickserie.",
-      "Seine Erdhügel ärgern Gartenbesitzer."
+      "Seine Erdhügel im Rasen ärgern viele Gartenbesitzer."
     ]
   },
   {
@@ -1855,17 +1855,17 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Diego Maradona“",
     "art": "person",
     "loesung": "Diego Maradona",
     "aliase": ["Maradona"],
     "hinweise": [
       "In Neapel wird er bis heute fast wie ein Heiliger verehrt.",
-      "Sein Tor gegen England wurde zum „Tor des Jahrhunderts“ gewählt.",
-      "1986 wurde er mit seinem Land in Mexiko Weltmeister.",
-      "Ein Treffer von ihm ging als „Hand Gottes“ in die Geschichte ein.",
-      "Der argentinische Fußballer trug die Nummer 10."
+      "Er trug die Rückennummer 10 und gilt als einer der besten Fußballer aller Zeiten.",
+      "1986 wurde er mit Argentinien in Mexiko Weltmeister.",
+      "Sein Sololauf gegen England wurde zum „Tor des Jahrhunderts“ gewählt.",
+      "Ein Treffer von ihm ging als „Hand Gottes“ in die Geschichte ein."
     ]
   },
   {
@@ -1876,16 +1876,16 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „King Kong“",
     "art": "ding",
     "loesung": "King Kong",
     "aliase": [],
     "hinweise": [
-      "Im Original von 1933 war er eine nur etwa 45 Zentimeter große Modellfigur.",
+      "Für das Original von 1933 wurde er meist als etwa 45 Zentimeter große Modellfigur animiert.",
       "Er wird auf der geheimnisvollen Totenkopfinsel entdeckt.",
-      "Er verliebt sich in die blonde Ann Darrow.",
       "In späteren Filmen kämpft er auch gegen Godzilla.",
+      "Er wird nach New York gebracht und bricht dort aus.",
       "Der Riesenaffe klettert auf das Empire State Building."
     ]
   },
@@ -1897,7 +1897,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Johnny Cash“",
     "art": "person",
     "loesung": "Johnny Cash",
@@ -1905,9 +1905,9 @@
     "hinweise": [
       "Als Soldat der US-Luftwaffe war er in Landsberg am Lech stationiert.",
       "Er gab berühmte Konzerte in Gefängnissen wie Folsom und San Quentin.",
-      "Man nannte ihn den „Man in Black“.",
       "Sein Lied „Ring of Fire“ wurde ein Welthit.",
-      "Joaquin Phoenix spielte den Country-Sänger in „Walk the Line“."
+      "Man nannte den Country-Sänger den „Man in Black“.",
+      "Joaquin Phoenix spielte ihn im Film „Walk the Line“."
     ]
   },
   {
@@ -1918,16 +1918,16 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Guacamole“",
     "art": "ding",
     "loesung": "Guacamole",
     "aliase": [],
     "hinweise": [
       "Schon die Azteken bereiteten sie zu.",
-      "Traditionell wird sie im Steinmörser Molcajete angerührt.",
-      "Limettensaft verhindert, dass sie braun wird.",
-      "Ein Kern in der Schüssel soll sie angeblich grün halten.",
+      "Limettensaft sorgt dafür, dass sie nicht so schnell braun wird.",
+      "Man isst sie gern zu Tacos, Burritos und Nachos.",
+      "Ihre Hauptzutat ist eine zerdrückte grüne Frucht mit großem Kern.",
       "Den mexikanischen Avocado-Dip isst man mit Tortilla-Chips."
     ]
   },
@@ -1939,17 +1939,17 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „At-Zeichen“",
     "art": "ding",
     "loesung": "At-Zeichen",
     "aliase": ["Klammeraffe", "At"],
     "hinweise": [
-      "Im Spanischen war es früher das Zeichen für ein Gewichtsmaß namens Arroba.",
-      "Auf Niederländisch heißt es „Affenschwänzchen“.",
-      "Ray Tomlinson setzte es 1971 in die erste E-Mail-Adresse.",
-      "In sozialen Netzwerken markiert man damit Personen.",
-      "Dieses Zeichen steht in jeder E-Mail-Adresse."
+      "Im Spanischen stand es früher für ein Gewichtsmaß namens Arroba.",
+      "Auf Italienisch heißt es „chiocciola“, also Schnecke.",
+      "In sozialen Netzwerken markiert man damit andere Personen.",
+      "Auf deutschen Windows-Tastaturen tippt man es mit „Alt Gr“ und der Taste „Q“.",
+      "Dieses Zeichen steht in jeder E-Mail-Adresse zwischen Name und Anbieter."
     ]
   },
   {
@@ -1960,16 +1960,16 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Reclam-Heft“",
     "art": "ding",
     "loesung": "Reclam-Heft",
     "aliase": ["Reclam", "Reclamheft"],
     "hinweise": [
-      "Die Reihe begann 1867 mit Goethes „Faust“ als Nummer 1.",
       "Ab 1912 konnte man die Bändchen sogar am Automaten kaufen.",
-      "Der Verlag stammt ursprünglich aus Leipzig.",
-      "Schüler kennen die schmalen Bücher aus dem Deutschunterricht.",
+      "Die Reihe begann 1867 mit Goethes „Faust“ als Nummer 1.",
+      "Sie sind dünn, günstig und passen in jede Jackentasche.",
+      "Schüler kennen sie aus dem Deutschunterricht.",
       "Die kleinen gelben Bändchen enthalten Klassiker der Literatur."
     ]
   },
@@ -1981,17 +1981,17 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Gustav Klimt“",
     "art": "person",
     "loesung": "Gustav Klimt",
     "aliase": ["Klimt"],
     "hinweise": [
-      "Er war erster Präsident der Wiener Secession.",
-      "Sein Bild „Adele Bloch-Bauer I“ wurde nach einem langen Rechtsstreit zurückgegeben.",
-      "Beim Malen trug er gern einen langen Kittel.",
-      "In seinen Bildern verwendete er viel Blattgold.",
-      "Der Wiener Maler schuf „Der Kuss“."
+      "Er war der erste Präsident der Wiener Secession.",
+      "Beim Malen trug er gern einen langen, weiten Kittel.",
+      "Sein Bild „Adele Bloch-Bauer I“ nennt man auch „Die Goldene Adele“.",
+      "In seinen Bildern verwendete er viel echtes Blattgold.",
+      "Der Wiener Maler schuf das Gemälde „Der Kuss“."
     ]
   },
   {
@@ -2002,16 +2002,16 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Super Mario“",
     "art": "person",
     "loesung": "Super Mario",
     "aliase": ["Mario"],
     "hinweise": [
-      "Ursprünglich hieß er „Jumpman“.",
+      "Ursprünglich hieß er „Jumpman“ und kämpfte gegen Donkey Kong.",
       "Er ist von Beruf Klempner.",
+      "Pilze lassen ihn größer werden.",
       "Sein Bruder heißt Luigi.",
-      "Er rettet immer wieder Prinzessin Peach.",
       "Nintendos berühmtester Held trägt rote Mütze und Schnurrbart."
     ]
   },
@@ -2023,14 +2023,14 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Suezkanal“",
     "art": "ort",
     "loesung": "Suezkanal",
     "aliase": ["Sueskanal", "Suez-Kanal"],
     "hinweise": [
       "Er kommt ganz ohne Schleusen aus.",
-      "Ferdinand de Lesseps leitete seinen Bau, eröffnet wurde er 1869.",
+      "Der Franzose Ferdinand de Lesseps leitete seinen Bau.",
       "2021 blockierte ihn das Containerschiff „Ever Given“ fast eine Woche lang.",
       "Er verbindet das Mittelmeer mit dem Roten Meer.",
       "Der Wasserweg in Ägypten erspart Schiffen die Fahrt um Afrika."
@@ -2065,16 +2065,16 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Gregor Mendel“",
     "art": "person",
     "loesung": "Gregor Mendel",
     "aliase": ["Mendel"],
     "hinweise": [
-      "Er fiel zweimal durch die Prüfung zum Gymnasiallehrer.",
-      "Er war Abt eines Klosters in Brünn.",
-      "Seine Arbeit wurde erst 16 Jahre nach seinem Tod wiederentdeckt.",
+      "Er fiel zweimal durch die Prüfung zum Lehrer.",
+      "Er war Mönch und später Abt eines Klosters in Brünn.",
       "Er kreuzte im Klostergarten Tausende Erbsenpflanzen.",
+      "Er gilt als Vater der Genetik.",
       "Die Grundregeln der Vererbung sind nach ihm benannt."
     ]
   },
@@ -2086,16 +2086,16 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Glühwürmchen“",
     "art": "ding",
     "loesung": "Glühwürmchen",
     "aliase": ["Leuchtkäfer", "Johanniskäfer", "Glühwurm"],
     "hinweise": [
       "Sein Licht erzeugt fast keine Wärme.",
-      "Es leuchtet, um einen Partner zu finden.",
-      "In Deutschland sieht man es vor allem Ende Juni.",
-      "Es ist gar kein Wurm, sondern ein Käfer.",
+      "In Deutschland sieht man es vor allem in Nächten Ende Juni.",
+      "Es ist ein Insekt, dessen Hinterleib Licht abgibt.",
+      "Mit seinem Licht lockt es einen Partner an.",
       "In warmen Sommernächten schweben die kleinen Lichter über Wiesen."
     ]
   },
@@ -2107,7 +2107,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Cristiano Ronaldo“",
     "art": "person",
     "loesung": "Cristiano Ronaldo",
@@ -2115,9 +2115,9 @@
     "hinweise": [
       "Der Flughafen seiner Heimatinsel Madeira trägt seinen Namen.",
       "Er spielte für Manchester United, Real Madrid und Juventus Turin.",
-      "2016 gewann er mit seinem Land die Europameisterschaft.",
+      "2016 gewann er mit Portugal die Europameisterschaft.",
       "Sein Torjubel ist ein Sprung mit dem Ruf „Siu!“.",
-      "Den portugiesischen Stürmer kürzt man mit zwei Buchstaben und einer Sieben ab."
+      "Den portugiesischen Superstar kürzt man mit zwei Buchstaben und einer Sieben ab."
     ]
   },
   {
@@ -2128,16 +2128,16 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „E.T. – Der Außerirdische“",
     "art": "ding",
     "loesung": "E.T. – Der Außerirdische",
     "aliase": ["E.T.", "ET", "E.T. der Außerirdische"],
     "hinweise": [
-      "Die Hauptfigur liebt bunte Schokolinsen.",
+      "Mit bunten Erdnussbutter-Linsen lockt ein Junge die Hauptfigur an.",
       "Steven Spielberg drehte den Film 1982.",
-      "Der Junge Elliott versteckt seinen Gast im Kleiderschrank.",
-      "Der Zeigefinger des Besuchers leuchtet, wenn er Wunden heilt.",
+      "Der Junge Elliott versteckt seinen Gast aus dem All im Kleiderschrank.",
+      "Der leuchtende Zeigefinger des Besuchers kann Wunden heilen.",
       "Die Titelfigur will „nach Hause telefonieren“ und fliegt im Fahrradkorb vor dem Mond."
     ]
   },
@@ -2149,17 +2149,17 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Tina Turner“",
     "art": "person",
     "loesung": "Tina Turner",
     "aliase": ["Turner"],
     "hinweise": [
-      "Sie lebte jahrzehntelang am Zürichsee und wurde Schweizerin.",
       "Ihr Geburtsname war Anna Mae Bullock.",
+      "Sie lebte jahrzehntelang am Zürichsee und wurde Schweizerin.",
       "Sie spielte in „Mad Max – Jenseits der Donnerkuppel“ mit.",
-      "Ein Musical über ihr Leben lief auch in Hamburg.",
-      "Die „Queen of Rock 'n' Roll“ sang „The Best“."
+      "Man nannte sie die „Queen of Rock 'n' Roll“.",
+      "Die Sängerin mit der rauen Stimme sang „The Best“ und „What's Love Got to Do with It“."
     ]
   },
   {
@@ -2170,17 +2170,17 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Sauerkraut“",
     "art": "ding",
     "loesung": "Sauerkraut",
     "aliase": [],
     "hinweise": [
       "James Cook nahm es auf Seereisen gegen Skorbut mit.",
-      "Es entsteht durch Milchsäuregärung.",
-      "Früher stampfte man es in großen Steinguttöpfen ein.",
-      "Es passt zu Eisbein und Kassler.",
-      "Es besteht aus fein gehobeltem, gesäuertem Weißkohl."
+      "Es entsteht durch Gärung in großen Töpfen oder Fässern.",
+      "Es passt zu Eisbein, Kassler und Bratwurst.",
+      "Im Englischen heißt es genauso wie auf Deutsch.",
+      "Es besteht aus fein gehobeltem, vergorenem Weißkohl."
     ]
   },
   {
@@ -2191,14 +2191,14 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Runen“",
     "art": "ding",
     "loesung": "Runen",
     "aliase": ["Rune"],
     "hinweise": [
+      "Das Bluetooth-Logo besteht aus zwei von ihnen.",
       "Ihr Alphabet heißt nach seinen ersten Zeichen Futhark.",
-      "Das Bluetooth-Logo besteht aus zweien von ihnen.",
       "Tolkien zeichnete sie auf die Karte im „Hobbit“.",
       "Wikinger ritzten sie in große Gedenksteine.",
       "Die alten Schriftzeichen der Germanen bestehen aus geraden Strichen."
@@ -2212,7 +2212,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Playmobil“",
     "art": "ding",
     "loesung": "Playmobil",
@@ -2220,9 +2220,9 @@
     "hinweise": [
       "Ihr Erfinder Hans Beck entwarf die Figuren nach Kinderzeichnungen.",
       "Sie stammen aus Zirndorf bei Nürnberg.",
-      "Die ersten Figuren kamen 1974 auf den Markt.",
-      "Die Figuren haben keine Ellenbogen, aber drehbare Hände.",
-      "Die 7,5 Zentimeter großen Spielfiguren lächeln immer."
+      "Es gibt sie als Ritterburg, Piratenschiff und Polizeistation.",
+      "Die Figuren haben keine Ellenbogen, lächeln aber immer.",
+      "Die 7,5 Zentimeter großen Spielfiguren aus Plastik sind ein Klassiker im Kinderzimmer."
     ]
   },
   {
@@ -2296,17 +2296,17 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Friedrich der Große“",
     "art": "person",
     "loesung": "Friedrich der Große",
     "aliase": ["Friedrich II.", "Friedrich II", "Alter Fritz"],
     "hinweise": [
       "Er spielte Flöte und komponierte über 100 Sonaten.",
-      "Als Kronprinz wollte er fliehen und musste die Hinrichtung seines Freundes Katte mit ansehen.",
-      "Er ließ den Anbau der Kartoffel fördern; Besucher legen sie bis heute auf sein Grab.",
+      "Als Kronprinz wollte er vor seinem strengen Vater fliehen.",
+      "Er förderte den Kartoffelanbau; Besucher legen bis heute Kartoffeln auf sein Grab.",
       "Er führte drei Kriege um Schlesien gegen Österreich.",
-      "Den preußischen König nennt man auch „den Alten Fritz“."
+      "Der berühmteste König Preußens ließ sich das Schloss Sanssouci in Potsdam bauen."
     ]
   },
   {
@@ -2317,7 +2317,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Konrad Zuse“",
     "art": "person",
     "loesung": "Konrad Zuse",
@@ -2325,9 +2325,9 @@
     "hinweise": [
       "Als Maler signierte er seine Bilder mit „Kuno See“.",
       "Seine ersten Rechner baute er im Wohnzimmer seiner Eltern in Berlin.",
-      "Sein wichtigstes Gerät wurde 1943 bei einem Bombenangriff zerstört.",
       "Seine Maschinen hießen Z1, Z2, Z3 und Z4.",
-      "Der deutsche Ingenieur baute 1941 den ersten funktionsfähigen programmierbaren Computer."
+      "Sein Rechner von 1941 gilt als erster funktionierender Computer der Welt.",
+      "Den deutschen Ingenieur nennt man den „Vater des Computers“."
     ]
   },
   {
@@ -2338,14 +2338,14 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Komodowaran“",
     "art": "ding",
     "loesung": "Komodowaran",
     "aliase": ["Komodo-Waran", "Waran"],
     "hinweise": [
       "Weibchen können sich auch ganz ohne Männchen fortpflanzen.",
-      "Aus Drüsen im Unterkiefer gibt er beim Biss Gift ab.",
+      "Beim Biss gibt er Gift ab.",
       "Er kann auf einmal bis zu 80 Prozent seines Körpergewichts fressen.",
       "Er lebt nur auf wenigen Inseln Indonesiens.",
       "Die größte Echse der Welt ist nach einer dieser Inseln benannt."
@@ -2422,16 +2422,16 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Marzipan“",
     "art": "ding",
     "loesung": "Marzipan",
     "aliase": [],
     "hinweise": [
       "In Toledo in Spanien hat es eine jahrhundertealte Tradition.",
-      "Ein wenig Bittermandel gibt ihm seinen typischen Geschmack.",
       "Zu Silvester verschenkt man es gern als Glücksschweinchen.",
-      "Es besteht vor allem aus Mandeln und Zucker.",
+      "Aus ihm formt man kleine Kartoffeln, Früchte und Tiere.",
+      "Es besteht vor allem aus gemahlenen Mandeln und Zucker.",
       "Lübeck ist für diese Süßigkeit berühmt."
     ]
   },
@@ -2443,17 +2443,17 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Keilschrift“",
     "art": "ding",
     "loesung": "Keilschrift",
     "aliase": [],
     "hinweise": [
-      "Georg Friedrich Grotefend begann um 1802 mit ihrer Entzifferung.",
-      "Das Gilgamesch-Epos ist in ihr überliefert.",
-      "Man drückte sie mit einem Schilfgriffel in feuchten Ton.",
+      "Das Gilgamesch-Epos, eine der ältesten Geschichten der Welt, ist in ihr überliefert.",
       "Sie entstand vor über 5000 Jahren in Mesopotamien.",
-      "Die Schrift der Sumerer besteht aus kleinen dreieckigen Eindrücken."
+      "Man drückte ihre Zeichen mit einem Schilfrohr in feuchte Tontafeln.",
+      "Sie gilt als eines der ältesten Systeme, mit denen Menschen Sprache aufschrieben.",
+      "Ihre Zeichen sehen aus wie viele kleine, in Ton gedrückte Dreiecke."
     ]
   },
   {
@@ -2464,16 +2464,16 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Ruhrgebiet“",
     "art": "ort",
     "loesung": "Ruhrgebiet",
     "aliase": ["Ruhrpott", "Pott"],
     "hinweise": [
-      "Hier steht ein riesiger Gasometer, der heute Ausstellungshalle ist.",
-      "Die Zeche Zollverein ist hier Welterbe.",
+      "Hier steht ein riesiger Gasometer, der heute eine Ausstellungshalle ist.",
       "„Glück auf!“ ist hier ein bekannter Gruß.",
-      "2010 war es Kulturhauptstadt Europas.",
+      "Die Zeche Zollverein ist hier Welterbe.",
+      "Schalke und Borussia Dortmund sind hier erbitterte Fußballrivalen.",
       "Die Region um Essen, Dortmund und Bochum lebte lange von Kohle und Stahl."
     ]
   },
@@ -2485,7 +2485,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „William Shakespeare“",
     "art": "person",
     "loesung": "William Shakespeare",
@@ -2494,8 +2494,8 @@
       "In seinem Testament vermachte er seiner Frau sein „zweitbestes Bett“.",
       "Er soll Hunderte englische Wörter erfunden haben.",
       "Er wurde in Stratford-upon-Avon geboren.",
-      "Sein Theater in London hieß „The Globe“.",
-      "Er schrieb „Hamlet“ und „Macbeth“."
+      "Er schrieb „Romeo und Julia“.",
+      "Von ihm stammt der Satz „Sein oder Nichtsein, das ist hier die Frage“."
     ]
   },
   {
@@ -2506,17 +2506,17 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Überraschungsei“",
     "art": "ding",
     "loesung": "Überraschungsei",
     "aliase": ["Ü-Ei", "Kinder Überraschung", "Ü Ei", "Überraschungseier"],
     "hinweise": [
-      "In den USA war es lange verboten.",
-      "Ferrero brachte es 1974 heraus.",
+      "In den USA darf es in seiner klassischen Form bis heute nicht verkauft werden.",
       "Die „Happy Hippos“ waren beliebte Sammelfiguren daraus.",
-      "In seinem Inneren steckt eine gelbe Kapsel.",
-      "Das Schokoladenei hat ein Spielzeug in sich."
+      "In seinem Inneren steckt eine gelbe Plastikkapsel.",
+      "Es ist außen aus Milchschokolade und innen weiß.",
+      "Die hohle Schokoladenhülle verbirgt ein kleines Spielzeug."
     ]
   },
   {
@@ -2590,7 +2590,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Pfau“",
     "art": "ding",
     "loesung": "Pfau",
@@ -2599,7 +2599,7 @@
       "Sein lauter Ruf klingt fast wie ein Hilfeschrei.",
       "Laut Sage setzte Hera die hundert Augen des Riesen Argus in sein Gefieder.",
       "Er ist der Nationalvogel Indiens.",
-      "Sein prächtiges Rad besteht nicht aus Schwanzfedern, sondern aus verlängerten Rückenfedern.",
+      "Das Männchen schlägt ein prächtiges Rad mit schillernden Augenflecken.",
       "Man sagt „stolz wie ein …“."
     ]
   },
@@ -2611,15 +2611,15 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Max Schmeling“",
     "art": "person",
     "loesung": "Max Schmeling",
     "aliase": ["Schmeling"],
     "hinweise": [
-      "1938 versteckte er in Berlin zwei jüdische Jungen in seinem Hotelzimmer.",
-      "Er war mit der Schauspielerin Anny Ondra verheiratet.",
       "Nach der Karriere wurde er Unternehmer bei Coca-Cola.",
+      "Er war mit der Schauspielerin Anny Ondra verheiratet.",
+      "1938 versteckte er in Berlin zwei jüdische Jungen vor den Nazis.",
       "1936 schlug er den Amerikaner Joe Louis überraschend k. o.",
       "Er war der erste deutsche Box-Weltmeister im Schwergewicht."
     ]
@@ -2674,17 +2674,17 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Spätzle“",
     "art": "ding",
     "loesung": "Spätzle",
     "aliase": ["Spätzli"],
     "hinweise": [
       "Kenner schaben sie vom Brett direkt ins kochende Wasser.",
-      "Seit 2012 ist ihre schwäbische Variante von der EU geschützt.",
       "Mit Linsen und Saitenwürstchen sind sie ein Klassiker.",
-      "Mit Käse und Röstzwiebeln überbacken heißen sie anders.",
-      "Die Eierteigware ist eine Spezialität aus Schwaben."
+      "Man kann sie auch mit einer Presse oder einem Hobel machen.",
+      "Mit Käse und Röstzwiebeln überbacken sind sie ein Klassiker aus dem Allgäu.",
+      "Die kleinen Eierteig-Nudeln sind die bekannteste Beilage aus Schwaben."
     ]
   },
   {
@@ -2716,7 +2716,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Wattenmeer“",
     "art": "ort",
     "loesung": "Wattenmeer",
@@ -2724,7 +2724,7 @@
     "hinweise": [
       "Seit 2009 ist es UNESCO-Welterbe.",
       "Auf seinen Sandbänken ruhen Seehunde.",
-      "Wattwürmer hinterlassen hier kleine Sandhäufchen.",
+      "Bei Flut ist es von Wasser bedeckt.",
       "Zweimal am Tag fällt es trocken.",
       "Bei Ebbe kann man es vor der Nordseeküste zu Fuß erkunden."
     ]
@@ -2737,16 +2737,16 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Friedrich Schiller“",
     "art": "person",
     "loesung": "Friedrich Schiller",
     "aliase": ["Schiller", "Friedrich von Schiller"],
     "hinweise": [
-      "1782 floh er als Regimentsarzt aus Stuttgart.",
+      "Er floh als junger Regimentsarzt aus Stuttgart.",
       "Er war Professor für Geschichte in Jena.",
-      "Beethoven vertonte sein Gedicht „An die Freude“.",
       "In Weimar war er eng mit Goethe befreundet.",
+      "Beethoven vertonte sein Gedicht „An die Freude“.",
       "Er schrieb „Die Räuber“ und „Wilhelm Tell“."
     ]
   },
@@ -2842,16 +2842,16 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Storch“",
     "art": "ding",
     "loesung": "Storch",
     "aliase": ["Weißstorch", "Klapperstorch", "Adebar"],
     "hinweise": [
-      "1822 kehrte einer mit einem afrikanischen Pfeil im Hals nach Mecklenburg zurück.",
-      "Er überwintert in Afrika und baut große Nester auf Dächern.",
-      "Statt zu singen, klappert er mit dem Schnabel.",
-      "Er hat rote Beine und einen roten Schnabel.",
+      "Einer kehrte 1822 mit einem afrikanischen Pfeil im Hals nach Mecklenburg zurück.",
+      "Er überwintert in Afrika.",
+      "Er baut große Nester auf Kirchtürmen und Schornsteinen.",
+      "Er hat lange rote Beine und einen roten Schnabel.",
       "Einer alten Geschichte nach bringt er die Babys."
     ]
   },
@@ -2926,7 +2926,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Maultaschen“",
     "art": "ding",
     "loesung": "Maultaschen",
@@ -2934,9 +2934,9 @@
     "hinweise": [
       "Ihr Spitzname lautet „Herrgottsbscheißerle“.",
       "Der Legende nach versteckten Mönche darin in der Fastenzeit Fleisch.",
-      "Sie sollen aus dem Kloster Maulbronn stammen.",
-      "Man isst sie in Brühe oder in der Pfanne mit Ei.",
-      "Die großen schwäbischen Teigtaschen sind mit Brät und Spinat gefüllt."
+      "Man isst sie in Brühe oder angebraten mit Ei.",
+      "Sie sehen aus wie sehr große Ravioli.",
+      "Die schwäbische Spezialität aus Nudelteig ist mit Brät und Spinat gefüllt."
     ]
   },
   {
@@ -2947,17 +2947,17 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia „Lorem ipsum“",
+    "version": 2,
+    "quelle": "Wikipedia „Anagramm“",
     "art": "ding",
-    "loesung": "Lorem ipsum",
-    "aliase": ["Lorem"],
+    "loesung": "Anagramm",
+    "aliase": ["Anagramme"],
     "hinweise": [
-      "Der Text geht auf eine Schrift von Cicero zurück.",
-      "Er besteht aus absichtlich verstümmeltem Latein.",
-      "Grafiker und Webdesigner nutzen ihn seit Jahrzehnten.",
-      "Er füllt Seiten, damit man die Gestaltung ohne echten Inhalt beurteilen kann.",
-      "Der bekannteste Blindtext geht weiter mit „… dolor sit amet“."
+      "Im deutschen „Harry Potter“ wird so aus „Tom Vorlost Riddle“ der Satz „Ist Lord Voldemort“.",
+      "In Rätselheften ist es ein beliebtes Wortspiel.",
+      "Früher versteckten Autoren damit ihren echten Namen in einem Künstlernamen.",
+      "Aus „Regal“ wird so „Lager“, aus „Ampel“ wird „Lampe“.",
+      "So heißt ein Wort, das durch Umstellen der Buchstaben eines anderen Wortes entsteht."
     ]
   },
   {
@@ -2968,7 +2968,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Loreley“",
     "art": "ort",
     "loesung": "Loreley",
@@ -2976,9 +2976,9 @@
     "hinweise": [
       "Der Schieferfelsen ist rund 130 Meter hoch.",
       "Auf seinem Plateau gibt es eine große Freilichtbühne.",
-      "Heinrich Heine dichtete: „Ich weiß nicht, was soll es bedeuten.“",
       "Eine Frau mit goldenem Haar soll Schiffer dort ins Verderben gelockt haben.",
-      "Der sagenumwobene Felsen ragt am Mittelrhein auf."
+      "Heinrich Heine dichtete über sie: „Ich weiß nicht, was soll es bedeuten.“",
+      "Der sagenumwobene Felsen ragt bei St. Goarshausen am Rhein auf."
     ]
   },
   {
@@ -3010,7 +3010,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Sudoku“",
     "art": "ding",
     "loesung": "Sudoku",
@@ -3018,8 +3018,8 @@
     "hinweise": [
       "Erfunden wurde es wohl in den USA unter dem Namen „Number Place“.",
       "Sein Name ist eine japanische Abkürzung für „Ziffern nur einmal“.",
-      "Ein eindeutiges Rätsel braucht mindestens 17 vorgegebene Zahlen.",
       "Es besteht aus neun Blöcken mit je neun Feldern.",
+      "Man findet es in Zeitungen oft neben dem Kreuzworträtsel.",
       "In jeder Zeile, Spalte und jedem Block stehen die Zahlen 1 bis 9."
     ]
   },
@@ -3220,17 +3220,17 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Wartburg“",
     "art": "ort",
     "loesung": "Wartburg",
     "aliase": [],
     "hinweise": [
+      "Der Sage nach fand hier ein berühmter Sängerkrieg statt.",
       "Ein Auto aus der DDR war nach ihr benannt.",
-      "Der Sage nach fand hier ein Sängerwettstreit statt.",
       "1817 feierten hier Studenten ein Fest für die Einheit Deutschlands.",
-      "Martin Luther übersetzte hier das Neue Testament.",
-      "Die Burg thront über Eisenach in Thüringen."
+      "Martin Luther übersetzte hier versteckt das Neue Testament.",
+      "Die Anlage aus dem Mittelalter thront über Eisenach in Thüringen."
     ]
   },
   {
@@ -3346,17 +3346,17 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Mammutbaum“",
     "art": "ding",
     "loesung": "Mammutbaum",
     "aliase": ["Sequoia", "Riesenmammutbaum", "Küstenmammutbaum"],
     "hinweise": [
-      "Seine Rinde wird bis zu einen halben Meter dick und schützt vor Waldbränden.",
-      "Ein Exemplar namens „General Sherman“ gilt als größter Baum der Welt nach Volumen.",
-      "Auch der höchste bekannte Baum der Erde, über 115 Meter hoch, gehört zu dieser Gruppe.",
-      "Seine Heimat ist Kalifornien.",
-      "Der Riesenbaum ist nach einem ausgestorbenen Elefanten benannt."
+      "Seine Rinde kann über einen halben Meter dick werden und schützt vor Waldbränden.",
+      "Ein Exemplar namens „General Sherman“ gilt nach Holzvolumen als größter Einzelstamm der Erde.",
+      "Einige von ihnen sind über 3000 Jahre alt.",
+      "Seine Heimat sind die Wälder Kaliforniens.",
+      "Der Riese unter den Nadelhölzern ist nach einem ausgestorbenen Elefanten benannt."
     ]
   },
   {
@@ -3388,7 +3388,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Das Boot“",
     "art": "ding",
     "loesung": "Das Boot",
@@ -3396,8 +3396,8 @@
     "hinweise": [
       "Der Film beruht auf einem Roman von Lothar-Günther Buchheim.",
       "Er wurde für sechs Oscars nominiert.",
-      "Jürgen Prochnow spielt darin den „Alten“.",
       "Wolfgang Petersen führte Regie.",
+      "Jürgen Prochnow spielt darin den Kapitän, den „Alten“.",
       "Der Film zeigt die Enge einer Feindfahrt unter Wasser im Zweiten Weltkrieg."
     ]
   },
@@ -3451,17 +3451,17 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Plattdeutsch“",
     "art": "ding",
     "loesung": "Plattdeutsch",
     "aliase": ["Niederdeutsch", "Platt"],
     "hinweise": [
-      "Es hat die zweite Lautverschiebung nicht mitgemacht.",
       "Es war die Verkehrssprache der Hanse.",
-      "Das Ohnsorg-Theater in Hamburg spielt in ihr.",
-      "„Wat mutt, dat mutt“ ist ein Satz aus ihr.",
-      "Die Regionalsprache wird an der Küste Norddeutschlands gesprochen."
+      "Das Ohnsorg-Theater in Hamburg spielt Stücke in ihr.",
+      "Statt „Wasser“ sagt man in ihr „Water“, statt „Apfel“ „Appel“.",
+      "„Wat mutt, dat mutt“ ist ein Satz in ihr.",
+      "Die Regionalsprache hört man vor allem im Norden, etwa in Ostfriesland und an der Küste."
     ]
   },
   {
@@ -3472,7 +3472,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Sanssouci“",
     "art": "ort",
     "loesung": "Sanssouci",
@@ -3480,8 +3480,8 @@
     "hinweise": [
       "In seinem Park steht ein Chinesisches Haus.",
       "Neben dem Park steht eine historische Windmühle.",
-      "Sein Name bedeutet „ohne Sorge“.",
-      "Das Rokoko-Schloss steht in Potsdam.",
+      "Sein Name ist französisch, obwohl es in Brandenburg steht.",
+      "Das Rokoko-Schloss mit Weinbergterrassen steht in Potsdam.",
       "Friedrich der Große ließ es als Sommerschloss bauen."
     ]
   },
@@ -3594,21 +3594,21 @@
     "id": "fh-000472",
     "spiel": "fuenfHinweise",
     "kategorie": "Natur & Tiere",
-    "schwierigkeit": 1,
+    "schwierigkeit": 2,
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Venusfliegenfalle“",
     "art": "ding",
     "loesung": "Venusfliegenfalle",
     "aliase": [],
     "hinweise": [
-      "Ihre Falle schnappt erst zu, wenn ein Sinneshaar zweimal berührt wird.",
       "Wild wächst sie nur in einem kleinen Gebiet in North und South Carolina.",
       "Charles Darwin nannte sie eine der wunderbarsten Pflanzen der Welt.",
-      "Sie wächst auf nährstoffarmen Mooren und holt sich Stickstoff aus Beute.",
-      "Die fleischfressende Pflanze klappt ihre Blätter über Insekten zusammen."
+      "Sie schnappt erst zu, wenn ein Sinneshaar zweimal berührt wird.",
+      "Die Pflanze holt sich Nährstoffe aus gefangenen Insekten.",
+      "Die fleischfressende Pflanze klappt ihre Blätter blitzschnell über Insekten zusammen."
     ]
   },
   {
@@ -3619,7 +3619,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Lewis Hamilton“",
     "stand": 2026,
     "art": "person",
@@ -3630,7 +3630,7 @@
       "Als Kind sagte er dem McLaren-Chef, er wolle eines Tages für ihn fahren.",
       "2025 wechselte er von Mercedes zu Ferrari.",
       "Wie Michael Schumacher wurde er siebenmal Weltmeister.",
-      "Der Brite ist der Formel-1-Fahrer mit den meisten Grand-Prix-Siegen."
+      "Der britische Rennfahrer wurde mit McLaren und Mercedes Formel-1-Weltmeister."
     ]
   },
   {
@@ -3704,16 +3704,16 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Emoji“",
     "art": "ding",
     "loesung": "Emoji",
     "aliase": ["Emojis"],
     "hinweise": [
-      "Die ersten 176 entwarf Shigetaka Kurita 1999 für Handys in Japan.",
+      "Ein berühmtes frühes Set mit 176 Stück entwarf Shigetaka Kurita 1999 für Handys in Japan.",
       "Ihr Name hat nichts mit „Emotion“ zu tun, sondern bedeutet etwa „Bildzeichen“.",
       "Das Oxford Dictionary kürte 2015 eines davon zum Wort des Jahres.",
-      "Am 17. Juli ist ihr Welttag.",
+      "Es gibt sie als Herz, Daumen hoch oder Gesicht mit Freudentränen.",
       "Die kleinen Bildchen schickt man in Chats, etwa einen lachenden Smiley."
     ]
   },
@@ -3767,7 +3767,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Till Eulenspiegel“",
     "art": "person",
     "loesung": "Till Eulenspiegel",
@@ -3776,29 +3776,29 @@
       "Er soll 1350 in Mölln gestorben sein.",
       "Richard Strauss schrieb eine sinfonische Dichtung über ihn.",
       "Er nahm Anweisungen wörtlich, um die Leute zu foppen.",
-      "Der Schelm zog als Narr durch das mittelalterliche Deutschland.",
-      "Sein Name besteht aus einem Vogel und einem Spiegel."
+      "Er zog als Narr durch das mittelalterliche Deutschland.",
+      "Er ist der berühmteste Schelm der deutschen Volksbücher."
     ]
   },
   {
     "id": "fh-000481",
     "spiel": "fuenfHinweise",
     "kategorie": "Geografie",
-    "schwierigkeit": 1,
+    "schwierigkeit": 2,
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Yellowstone-Nationalpark“",
     "art": "ort",
     "loesung": "Yellowstone-Nationalpark",
     "aliase": ["Yellowstone", "Yellowstone Nationalpark"],
     "hinweise": [
       "Unter ihm schlummert ein Supervulkan.",
-      "Er wurde 1872 als erstes Schutzgebiet seiner Art auf der Welt gegründet.",
-      "Seine heiße Quelle „Grand Prismatic Spring“ leuchtet in Regenbogenfarben.",
+      "Er wurde als erstes Schutzgebiet seiner Art auf der Welt gegründet.",
+      "Hier leben frei Bisons, Wölfe und Grizzlybären.",
       "Hier bricht der Geysir „Old Faithful“ regelmäßig aus.",
-      "Yogi Bär lebt im Zeichentrick in einer Parodie dieses Parks namens „Jellystone“."
+      "Der Trickfilm-Bär Yogi lebt in einer witzigen Nachahmung dieses Parks."
     ]
   },
   {
@@ -3851,17 +3851,17 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Fliegenpilz“",
     "art": "ding",
     "loesung": "Fliegenpilz",
     "aliase": [],
     "hinweise": [
-      "Früher legte man ihn in Milch, um damit Fliegen zu fangen.",
       "Er lebt in enger Gemeinschaft mit Birken und Fichten.",
-      "Er gilt als Glückssymbol und ziert Neujahrskarten.",
+      "Früher legte man ihn in gezuckerte Milch, um damit Insekten zu töten.",
       "Er ist giftig, aber selten tödlich.",
-      "Der Pilz hat einen roten Hut mit weißen Punkten."
+      "Er gilt als Glückssymbol und ziert Neujahrskarten.",
+      "Sein roter Hut ist mit weißen Punkten übersät."
     ]
   },
   {
@@ -3957,7 +3957,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Rattenfänger von Hameln“",
     "art": "ding",
     "loesung": "Rattenfänger von Hameln",
@@ -3966,8 +3966,8 @@
       "Einer Inschrift nach verschwanden 1284 rund 130 Kinder.",
       "Er trug einen auffallend bunten Rock.",
       "Weil man ihm den Lohn verweigerte, kam er zurück.",
-      "Mit seiner Pfeife lockte er die Plage einer Weserstadt ins Wasser.",
-      "Die Sage von ihm wird im Sommer jeden Sonntag in der Altstadt aufgeführt."
+      "Mit seiner Pfeife lockte er eine Plage von Nagern in die Weser.",
+      "Danach führte er mit seiner Flöte die Kinder der Stadt fort, und sie kamen nie wieder."
     ]
   },
   {
@@ -3999,7 +3999,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Schildbürger“",
     "art": "ding",
     "loesung": "Schildbürger",
@@ -4008,7 +4008,7 @@
       "Sie versenkten ihre Glocke und markierten die Stelle am Boot.",
       "Sie bauten ein Rathaus ohne Fenster.",
       "Sie wollten Licht in Säcken hineintragen.",
-      "Ihre Stadt heißt in den Geschichten Schilda.",
+      "Ein unsinniges Vorhaben von Ämtern nennt man nach ihnen einen „…streich“.",
       "Die Bewohner eines Städtchens stehen sprichwörtlich für törichte Streiche."
     ]
   },
@@ -4146,16 +4146,16 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Dudelsack“",
     "art": "ding",
     "loesung": "Dudelsack",
     "aliase": ["Sackpfeife"],
     "hinweise": [
-      "Sein Luftsack war früher aus Tierhaut.",
-      "Die Pfeife, auf der man die Melodie greift, heißt Chanter.",
-      "Er erklingt in „Mull of Kintyre“ von Paul McCartney.",
+      "Seine Luft speichert er in einem Beutel, der früher aus Tierhaut war.",
       "Auch in Galicien und der Bretagne ist er zu Hause.",
+      "Er erklingt in „Mull of Kintyre“ von Paul McCartney.",
+      "Man bläst Luft in einen Beutel und drückt ihn mit dem Arm zusammen.",
       "Schotten im Kilt spielen dieses Instrument."
     ]
   },
@@ -4188,13 +4188,13 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Strandkorb“",
     "art": "ding",
     "loesung": "Strandkorb",
     "aliase": ["Strandkörbe"],
     "hinweise": [
-      "Ein Rostocker Korbmacher baute 1882 den ersten für eine ältere Dame.",
+      "Ein Rostocker Handwerker baute 1882 den ersten für eine ältere Dame.",
       "Er hat ausziehbare Fußstützen.",
       "Man mietet ihn tageweise an der Küste.",
       "Er schützt vor Wind und Sonne.",
@@ -4230,16 +4230,16 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Freitag der 13.“",
     "art": "ding",
     "loesung": "Freitag der 13.",
     "aliase": ["Freitag, der 13.", "Freitag der dreizehnte", "Freitag der 13"],
     "hinweise": [
-      "Die Angst davor heißt Paraskavedekatriaphobie.",
-      "In Italien gilt eher ein anderer Tag mit der Zahl 17 als Unglückstag.",
+      "In Spanien und Griechenland gilt eher ein Dienstag mit dieser Zahl als Unglückstag.",
       "Er kommt in jedem Jahr mindestens einmal vor.",
       "Eine Horrorfilmreihe mit Jason trägt seinen Namen.",
+      "Viele Hotels lassen die Zahl aus seinem Namen bei den Zimmern weg.",
       "Dieser Kalendertag gilt als Unglückstag."
     ]
   },
@@ -4377,7 +4377,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Sachertorte“",
     "art": "ding",
     "loesung": "Sachertorte",
@@ -4387,7 +4387,7 @@
       "Ein 16-jähriger Kochlehrling soll sie 1832 erfunden haben.",
       "Unter der Glasur steckt eine Schicht Marillenmarmelade.",
       "Man serviert sie mit ungesüßtem Schlagobers.",
-      "Die berühmte Wiener Schokoladentorte trägt denselben Namen wie ein Hotel."
+      "Der berühmte Wiener Schokoladenkuchen trägt denselben Namen wie ein Hotel."
     ]
   },
   {
@@ -4419,7 +4419,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Glückskeks“",
     "art": "ding",
     "loesung": "Glückskeks",
@@ -4429,7 +4429,7 @@
       "Seine Idee stammt vermutlich aus Japan.",
       "Er wird noch warm gefaltet, bevor er hart wird.",
       "In ihm steckt ein kleiner Zettel.",
-      "Den knusprigen Keks mit Spruch gibt es nach dem Essen im China-Restaurant."
+      "Das knusprige Gebäck mit Spruch gibt es nach dem Essen im China-Restaurant."
     ]
   },
   {
@@ -4503,16 +4503,16 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Narwal“",
     "art": "ding",
     "loesung": "Narwal",
     "aliase": [],
     "hinweise": [
       "Er lebt im Nordpolarmeer und taucht über 1500 Meter tief.",
-      "Er gehört zu den Zahnwalen.",
-      "Sein langer Stoßzahn wächst meist links durch die Oberlippe.",
       "Im Mittelalter verkaufte man seinen Zahn als Horn eines Fabeltiers.",
+      "Er ist mit dem Beluga und den Delfinen verwandt.",
+      "Sein langer, gedrehter Stoßzahn wächst durch die Oberlippe.",
       "Wegen seines Spießes heißt er auch „Einhorn der Meere“."
     ]
   },
@@ -4625,21 +4625,21 @@
     "id": "fh-000521",
     "spiel": "fuenfHinweise",
     "kategorie": "Wissenschaft & Technik",
-    "schwierigkeit": 1,
+    "schwierigkeit": 2,
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Halleyscher Komet“",
     "art": "ding",
     "loesung": "Halleyscher Komet",
     "aliase": ["Halley", "Komet Halley", "Halley-Komet"],
     "hinweise": [
       "Mark Twain kam in einem Jahr seines Erscheinens zur Welt und starb beim nächsten.",
-      "Er ist auf dem Teppich von Bayeux zu sehen.",
+      "Er ist schon auf dem Teppich von Bayeux zu sehen.",
       "Die europäische Sonde Giotto flog 1986 dicht an ihm vorbei.",
       "Er kehrt etwa alle 76 Jahre wieder, das nächste Mal 2061.",
-      "Ein englischer Astronom sagte seine Wiederkehr voraus; er trägt dessen Namen."
+      "Der berühmteste Schweifstern ist nach einem englischen Astronomen benannt."
     ]
   },
   {
@@ -4692,7 +4692,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Frank Sinatra“",
     "art": "person",
     "loesung": "Frank Sinatra",
@@ -4700,9 +4700,9 @@
     "hinweise": [
       "Seine Fans nannten ihn „The Voice“.",
       "Für „Verdammt in alle Ewigkeit“ bekam er einen Oscar.",
-      "Er gehörte zum „Rat Pack“ in Las Vegas.",
-      "Seine Tochter Nancy sang „These Boots Are Made for Walkin'“.",
-      "Er sang „My Way“ und „New York, New York“."
+      "Mit Dean Martin und Sammy Davis Jr. bildete er das „Rat Pack“ in Las Vegas.",
+      "Er sang „Strangers in the Night“.",
+      "Seine bekanntesten Lieder sind „My Way“ und „New York, New York“."
     ]
   },
   {
@@ -4713,17 +4713,17 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Der kleine Prinz“",
     "art": "ding",
     "loesung": "Der kleine Prinz",
     "aliase": ["Kleiner Prinz", "Le Petit Prince"],
     "hinweise": [
-      "Sein Autor verschwand 1944 bei einem Aufklärungsflug.",
-      "Seine Heimat ist der Asteroid B 612.",
-      "Er liebt eine eitle Rose.",
-      "Ein Fuchs lehrt ihn: „Man sieht nur mit dem Herzen gut.“",
-      "Antoine de Saint-Exupéry erzählt von einem Jungen, der von einem winzigen Planeten kommt."
+      "Sein Autor war Pilot und verschwand 1944 bei einem Flug über dem Mittelmeer.",
+      "Er lebt auf einem winzigen Planeten, kaum größer als ein Haus.",
+      "Er liebt eine eitle Rose und freundet sich mit einem Fuchs an.",
+      "Der Fuchs verrät ihm: „Man sieht nur mit dem Herzen gut.“",
+      "Das Buch von Antoine de Saint-Exupéry erzählt von einem Jungen, der von einem Asteroiden kommt."
     ]
   },
   {
@@ -4734,17 +4734,17 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Concorde“",
     "art": "ding",
     "loesung": "Concorde",
     "aliase": [],
     "hinweise": [
-      "Ihre Nase wurde zum Starten und Landen abgesenkt.",
+      "Beim Starten und Landen senkte sie ihre lange, spitze Nase ab.",
       "Großbritannien und Frankreich bauten sie gemeinsam.",
-      "Ihr letzter Linienflug war im Jahr 2003.",
+      "Sie flog nur bis zum Jahr 2003 im Liniendienst.",
       "Von London nach New York brauchte sie nur rund dreieinhalb Stunden.",
-      "Das Passagierflugzeug flog mit doppelter Schallgeschwindigkeit."
+      "Das berühmte Passagierflugzeug flog schneller als der Schall."
     ]
   },
   {
@@ -4755,17 +4755,17 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Frankenstein“",
     "art": "ding",
     "loesung": "Frankenstein",
     "aliase": [],
     "hinweise": [
-      "Seine Autorin begann den Roman mit 18 bei einem Gruselwettbewerb am Genfer See.",
-      "Sein Untertitel lautet „Der moderne Prometheus“.",
-      "Eine Burg dieses Namens steht bei Darmstadt.",
-      "Eigentlich heißt so der Wissenschaftler, nicht das Monster.",
-      "Im Roman von Mary Shelley erschafft ein Forscher ein künstliches Wesen."
+      "Die Geschichte entstand bei einem Gruselwettbewerb in einer Villa am Genfer See.",
+      "Der Roman trägt den Untertitel „Der moderne Prometheus“.",
+      "Ein Wissenschaftler setzt darin ein Wesen aus Leichenteilen zusammen und erweckt es zum Leben.",
+      "In alten Filmen hat das Monster einen eckigen Kopf und Bolzen am Hals.",
+      "Viele nennen das Monster aus Mary Shelleys Roman fälschlich nach seinem Erschaffer."
     ]
   },
   {
@@ -4776,17 +4776,17 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Max und Moritz“",
     "art": "ding",
     "loesung": "Max und Moritz",
     "aliase": [],
     "hinweise": [
-      "Am Ende werden sie in einer Mühle zu Schrot gemahlen.",
-      "Sie stehlen der Witwe Bolte die Hühner.",
+      "Am Ende werden die beiden in einer Mühle zu Schrot gemahlen.",
+      "Sie stehlen der Witwe Bolte die gebratenen Hühner.",
       "Sie füllen Lehrer Lämpels Pfeife mit Schießpulver.",
-      "Wilhelm Busch erfand die beiden 1865.",
-      "„Dies war der erste Streich, doch der zweite folgt sogleich.“"
+      "Wilhelm Busch erfand die beiden frechen Jungen.",
+      "„Dieses war der erste Streich, doch der zweite folgt sogleich.“"
     ]
   },
   {
@@ -4797,17 +4797,17 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Romeo und Julia“",
     "art": "ding",
     "loesung": "Romeo und Julia",
     "aliase": ["Romeo & Julia"],
     "hinweise": [
       "In Verona kann man ihren angeblichen Balkon besichtigen.",
-      "Ihre Familien heißen Montague und Capulet.",
-      "Das Musical „West Side Story“ beruht auf ihrer Geschichte.",
+      "Ihre beiden Familien sind tief verfeindet.",
+      "Das Musical „West Side Story“ erzählt ihre Geschichte neu.",
       "Am Ende sterben beide durch Gift und Dolch.",
-      "Sie sind das berühmteste Liebespaar von Shakespeare."
+      "Sie sind das berühmteste Liebespaar von William Shakespeare."
     ]
   },
   {
@@ -4818,17 +4818,17 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Die Zauberflöte“",
     "art": "ding",
     "loesung": "Die Zauberflöte",
     "aliase": ["Zauberflöte"],
     "hinweise": [
-      "Das Textbuch schrieb Emanuel Schikaneder.",
-      "Prinz Tamino muss darin Prüfungen bestehen.",
+      "Das Textbuch schrieb der Theatermann Emanuel Schikaneder.",
+      "Prinz Tamino muss darin mehrere Prüfungen bestehen.",
       "Die Königin der Nacht singt darin extrem hohe Töne.",
-      "Der Vogelfänger Papageno ist ihre lustigste Figur.",
-      "Mozarts bekannteste Oper ist nach einem magischen Instrument benannt."
+      "Der lustige Vogelfänger Papageno ist ihre bekannteste Figur.",
+      "Mozarts berühmteste Oper ist nach einem magischen Blasinstrument benannt."
     ]
   }
 ]
