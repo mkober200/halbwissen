@@ -3717,10 +3717,11 @@ Format pro Eintrag:
 
 ## 2026-12-24 · Funde aus dem Durchspieltest von 9z
 
-- **Betrifft:** Halbe-halbe (Auflösung), Joker „Zeit halbieren“ in der Lobby, Exot (Hinweis beim Schreiben), Fachgebiet (Lösungen in der Auflösung)
+- **Betrifft:** Halbe-halbe (Auflösung), Joker „Zeit halbieren“ in der Lobby, Exot (Hinweis beim Schreiben), Fachgebiet (Lösungen in der Auflösung), Erklärvideo „Ganz ehrlich“ (Bilder)
 - **Entscheidung:**
   - **Halbe-halbe:** Eine Gruppe, in der jemand keine Karte gelegt hat, zählt nicht mehr als „geteilt“. Über ihr steht „Geteilt, aber ohne Karte gibt es nichts für Ben“ bzw. „Niemand hat eine Karte gelegt: keine Chips“ (zwei Spalten: „Nichts für Ben“, „Keine Karten, keine Chips“). Die Kopfzeile „x von y Gruppen haben geteilt“ zählt nur Gruppen, in denen alle mit Karte geteilt haben. Die Chips bleiben wie entschieden (b2).
   - **Zeit halbieren in der Lobby:** Das Ziel eines Jokers ist bis zur Auflösung für alle verdeckt. Damit der Getroffene trotzdem „Mia hat deine Zeit halbiert!“ sieht (l2), steht in seiner eigenen Sicht, wer ihm die Zeit halbiert hat (`joker.halbiertVon`). Die anderen erfahren es weiter erst in der Auflösung.
   - **Exot:** Der Hinweis beim Schreiben heißt „Je seltener, desto besser: Eine richtige Antwort, die sonst keiner hat, bringt die meisten Chips.“ Der alte Satz („Nur wer als Einziger …“) widersprach den +20 für doppelte Antworten.
   - **Fachgebiet:** In der Auflösung steht die richtige Antwort immer ganz da, in einer eigenen Zeile. Gekürzt wird nur die Frage darüber.
-- **Begründung:** Durchspieltest von Testversion 9z am 24.12.2026.
+  - **Erklärvideo „Ganz ehrlich“:** Das erste Bild (Spielkarte) und das letzte Bild (Chips) zeigten die Karte von „Schätz & Wette“. Beide sind neu fotografiert und zeigen jetzt die Karte von „Ganz ehrlich“. Der Sprechtext bleibt, nichts neu vertont. Alle übrigen Videos haben die richtige Karte.
+- **Begründung:** Durchspieltest von Testversion 9z am 24.12.2026 (Erklärvideo: Nachtest von 10a).
