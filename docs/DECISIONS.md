@@ -4026,18 +4026,18 @@ Format pro Eintrag:
 - **Entscheidung (Lars 24./25.12.2026):**
   - Jeder setzt vor dem Finale geheim so viele Chips, wie er will (0 bis alles), und wählt Leicht, Mittel oder Schwer. Der Rest seiner Chips ist sicher.
   - Dann bekommt jeder 3 eigene Fragen seiner Stufe (Schwierigkeit 1, 2 oder 3 der Finale-Inhalte). Ist eine Stufe aufgebraucht, kommen ihre ältesten Fragen wieder, nie Fragen einer anderen Stufe.
-  - Jede richtige Antwort bringt 30 % (Leicht), 40 % (Mittel) oder 50 % (Schwer) des Einsatzes, jede falsche kostet genauso viel. Immer vom Einsatz gerechnet, nicht aufeinander: 3 richtige machen den Einsatz ×1,9, ×2,2 oder ×2,5. Der Betrag pro Frage wird auf 5 abgerundet. Mehr als den Einsatz verliert niemand. Die Prozente stehen nur in `FINALE` in `src/engine/scoring.ts`.
+  - Jede richtige Antwort bringt 20 % (Leicht), 40 % (Mittel) oder 60 % (Schwer) des Einsatzes, jede falsche kostet genauso viel (Lars 25.12.2026 00:40 MEZ, ersetzt 30/40/50). Immer vom Einsatz gerechnet, nicht aufeinander: 3 richtige machen den Einsatz ×1,6, ×2,2 oder ×2,8. Der Betrag pro Frage wird auf 5 abgerundet. Mehr als den Einsatz verliert niemand. Die Prozente stehen nur in `FINALE` in `src/engine/scoring.ts`.
   - Keine Antwort zählt wie falsch. Ohne Wahl in der Zeit gilt Einsatz 0 mit Mittel; die Fragen kommen trotzdem.
   - Ob eine Antwort stimmt, zeigt erst das Aufdecken (wie bisher, Wunsch des Nutzers 22.12.2026). Aufgedeckt wird vom Letzten zum Ersten mit Stufe, Einsatz, „x von 3 richtig“ und Gewinn oder Verlust, ab 7 Spielern von selbst.
   - Am einen Handy ist einer nach dem anderen dran: Einsatz und Stufe (30 s), dann seine 3 Fragen (je 25 s, wie eine Fachgebiet-Frage), dann gibt er weiter. Zu zwölft dauert das etwa 10 bis 12 Minuten (vorher etwa 5).
   - In der Lobby wählen und antworten alle gleichzeitig. Nach dem Aufdecken sieht jeder seine 3 Fragen mit Lösung und Erklärung.
   - Kein Rettungsring nach dem Finale, 0 Chips sind möglich. Gleichstand an der Spitze: das bisherige Stechen.
   - Das Erklärvideo zum Finale ist ausgeblendet, bis der neue Sprechtext vertont ist (`VERALTETE_VIDEOS`; Text in `/mnt/project-files/erklaervideos/finale-neu-sprechtext.json`).
-- **Begründung:** Mehr Spannung und eine echte Wahl. Durchgerechnet mit den Chipständen der Bot-Simulation und geschätzten Trefferquoten (Leicht 85 %, Mittel 65 %, Schwer 45 %): Leicht bringt im Schnitt am meisten, Schwer lohnt mit großem Rückstand. Der Erste gewinnt die Partie zu dritt in 69 % (vorher 59 %), zu sechst in 62 % (58 %), zu zwölft in 48 % (65 %).
+- **Begründung:** Mehr Spannung und eine echte Wahl. Durchgerechnet mit den Chipständen der Bot-Simulation und geschätzten Trefferquoten (Leicht 85 %, Mittel 65 %, Schwer 45 %): Leicht bringt im Schnitt am meisten, Schwer lohnt mit großem Rückstand. Mit 20/40/60 bringt je gesetztem Chip Leicht im Schnitt ×1,42, Mittel ×1,37, Schwer ×0,95. Der Erste gewinnt die Partie zu dritt in 66 % (vor dem neuen Finale 59 %), zu sechst in 54 % (58 %), zu zwölft in 34 % (65 %). Mit 30/40/50 wären es 69, 62 und 48 % gewesen.
   - Spielkarte „Alles auf eine Karte“:
     - Prinzip: Wähle Einsatz und Schwierigkeit. Dann kommen 3 Fragen.
     - 1. Setze geheim, mit wie vielen Chips du spielst. Der Rest ist sicher. 2. Wähle Leicht, Mittel oder Schwer. Je schwerer, desto mehr bringt jede Frage. 3. Beantworte 3 Fragen. Danach wird aufgedeckt, vom Letzten zum Ersten.
-    - Chips: Jede richtige Antwort bringt einen Teil deines Einsatzes dazu, jede falsche kostet genauso viel: Leicht 30 %, Mittel 40 %, Schwer 50 %. Mehr als deinen Einsatz verlierst du nie. Beispiel: 500 gesetzt, Schwer, 3 richtig: +750.
+    - Chips: Jede richtige Antwort bringt einen Teil deines Einsatzes dazu, jede falsche kostet genauso viel: Leicht 20 %, Mittel 40 %, Schwer 60 %. Mehr als deinen Einsatz verlierst du nie. Beispiel: 500 gesetzt, Schwer, 3 richtig: +900.
 
 ## 2026-12-25 · Gut zu wissen nach der Auflösung
 

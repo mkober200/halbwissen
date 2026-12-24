@@ -44,24 +44,24 @@ const drei = (s: string, richtig: number): FinaleAktion[] =>
   [0, 1, 2].map((i) => antworte(s, i < richtig ? 2 : 0));
 
 describe('Finale: Einsatz, Schwierigkeit, drei Fragen', () => {
-  it('rechnet pro Frage 30/40/50 % des Einsatzes, auf 5 abgerundet', () => {
-    expect(FINALE.prozent).toEqual({ 1: 30, 2: 40, 3: 50 });
-    expect(betragProFrage(500, 1)).toBe(150);
+  it('rechnet pro Frage 20/40/60 % des Einsatzes, auf 5 abgerundet', () => {
+    expect(FINALE.prozent).toEqual({ 1: 20, 2: 40, 3: 60 });
+    expect(betragProFrage(500, 1)).toBe(100);
     expect(betragProFrage(500, 2)).toBe(200);
-    expect(betragProFrage(500, 3)).toBe(250);
-    expect(betragProFrage(333, 1)).toBe(95); // 99,9 → 95
+    expect(betragProFrage(500, 3)).toBe(300);
+    expect(betragProFrage(333, 1)).toBe(65); // 66,6 → 65
     expect(betragProFrage(0, 3)).toBe(0);
   });
 
   it('richtig bringt, falsch kostet, vom Einsatz gerechnet; Verlust höchstens der Einsatz', () => {
-    expect(finaleAenderung(1000, 1, 3)).toBe(900); // ×1,9
+    expect(finaleAenderung(1000, 1, 3)).toBe(600); // ×1,6
     expect(finaleAenderung(1000, 2, 3)).toBe(1200); // ×2,2
-    expect(finaleAenderung(1000, 3, 3)).toBe(1500); // ×2,5
-    expect(finaleAenderung(1000, 3, 2)).toBe(500);
+    expect(finaleAenderung(1000, 3, 3)).toBe(1800); // ×2,8
+    expect(finaleAenderung(1000, 3, 2)).toBe(600);
     expect(finaleAenderung(1000, 2, 1)).toBe(-400);
-    expect(finaleAenderung(1000, 1, 0)).toBe(-900);
+    expect(finaleAenderung(1000, 1, 0)).toBe(-600);
     expect(finaleAenderung(1000, 2, 0)).toBe(-1000); // −120 % wird −100 %
-    expect(finaleAenderung(1000, 3, 0)).toBe(-1000); // −150 % wird −100 %
+    expect(finaleAenderung(1000, 3, 0)).toBe(-1000); // −180 % wird −100 %
   });
 
   it('erst Einsatz und Stufe, dann drei eigene Fragen der Stufe; die Frage erst nach der Wahl', () => {
@@ -101,7 +101,7 @@ describe('Finale: Einsatz, Schwierigkeit, drei Fragen', () => {
       setze('s3', 0, 1),
       ...drei('s3', 3),
     ]);
-    expect(chips).toEqual({ s1: 450, s2: -200 });
+    expect(chips).toEqual({ s1: 540, s2: -200 });
     expect(zustand.aufdeckung.map((a) => a.spieler)).toEqual(['s1', 's3', 's2']);
     expect(zustand.aufdeckung[0]).toMatchObject({ stufe: 3, einsatz: 300, richtig: 3 });
     expect((finale.privat(zustand, 's2') as FinaleEigenes).loesungen).toHaveLength(3);
@@ -122,8 +122,8 @@ describe('Finale: Einsatz, Schwierigkeit, drei Fragen', () => {
       setze('s3', 600, 1),
       ...drei('s3', 3),
     ]);
-    // s1: 1 richtig, 2 ohne Antwort: 90 × (1 − 2) = −90.
-    expect(chips).toEqual({ s1: -90, s3: 540 });
+    // s1: 1 richtig, 2 ohne Antwort: 60 × (1 − 2) = −60.
+    expect(chips).toEqual({ s1: -60, s3: 360 });
     expect(zustand.aufdeckung.find((a) => a.spieler === 's2')).toMatchObject({
       einsatz: 0,
       stufe: 2,
