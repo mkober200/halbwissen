@@ -180,7 +180,14 @@ function aufloesen(z: MerkDirDasZustand): Schrittergebnis<MerkDirDasZustand> {
   );
   // Wer eine Aufgabe nicht geschafft hat, kommt nach hinten und bekommt keine Chips.
   const fehlgeschlagen = z.teilnehmer.filter((id) => (z.antworten[id] ?? []).some(nichtGeschafft));
-  const w = werteZeitrennen(zeiten, fehlgeschlagen);
+  // Schafft niemand alles, gewinnt, wer die meisten geschafft hat (Lars 24.12.2026).
+  const geschafft = Object.fromEntries(
+    z.teilnehmer.map((id) => [
+      id,
+      (z.antworten[id] ?? []).filter((a) => !nichtGeschafft(a)).length,
+    ]),
+  );
+  const w = werteZeitrennen(zeiten, fehlgeschlagen, geschafft);
   const chips = addiere(w.bonus, werteSiegerwetten(z.wetten, w.erste));
   const posten = fuegePostenZusammen(
     bonusPosten(w.bonus, 'platz', (id) => w.platz[id]),

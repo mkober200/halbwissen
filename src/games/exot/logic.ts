@@ -2,11 +2,11 @@
  * Exot (SPEC 6.5, DECISIONS.md „Exot: Ablauf und Sonderfälle“): Thema und Anfangsbuchstabe
  * erscheinen („Tier mit K“). Jeder schreibt geheim eine Antwort (20 s). Dann wird aufgedeckt:
  * Antworten aus der Liste zählen sofort, falscher Anfangsbuchstabe zählt nicht. Steht eine
- * Antwort nicht in der Liste, entscheidet die Runde („Zählt das?“, ohne Entscheidung zählt sie).
+ * Antwort nicht in der Liste, entscheidet die Runde („Zählt das?“, ohne Entscheidung zählt sie nicht).
  * Gleiche Antworten werden zusammengefasst. Richtig und von niemand anderem genannt: +100.
  *
  * Lobby (DECISIONS.md „Exot in der Lobby“): Alle schreiben gleichzeitig am eigenen Handy. Bei
- * „Zählt das?“ stimmen die anderen ab (Mehrheit, Gleichstand zählt, wer sie geschrieben hat,
+ * „Zählt das?“ stimmen die anderen ab (Mehrheit, Gleichstand zählt, ohne Stimme nicht, wer sie geschrieben hat,
  * stimmt nicht mit). Die Antwortlisten bleiben beim Host.
  */
 import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
@@ -241,13 +241,14 @@ function entscheide(z: ExotZustand, zaehlt: boolean): Schrittergebnis<ExotZustan
   return weiterNachEingabe({ ...z, gruppen: mitUrteil(z.gruppen, zaehlt) });
 }
 
-/** Lobby: Haben alle abgestimmt, entscheidet die Mehrheit; Gleichstand zählt als richtig. */
+/** Lobby: Haben alle abgestimmt, entscheidet die Mehrheit; Gleichstand zählt als richtig, keine Stimme nicht. */
 function nachStimme(z: ExotZustand): Schrittergebnis<ExotZustand> {
   if (stimmtNoch(z).length > 0) return { zustand: z };
   const stimmen = Object.values(z.stimmen);
   const ja = stimmen.filter((s) => s === true).length;
   const nein = stimmen.filter((s) => s === false).length;
-  return entscheide(z, ja >= nein);
+  // Hat niemand abgestimmt (alle haben sich enthalten), zählt sie nicht (Lars 24.12.2026).
+  return entscheide(z, ja + nein > 0 && ja >= nein);
 }
 
 /** Für alle sichtbar. Die Antwortliste und fremde Eingaben bleiben bis zum Aufdecken geheim. */
@@ -380,8 +381,9 @@ export const exot: Minispiel<ExotZustand, ExotAktion, Aufgabe> = {
           if (!stimmtNoch(z).includes(aktion.spieler)) return fehler('nicht-offen');
           return erfolg(nachStimme({ ...z, stimmen: { ...z.stimmen, [aktion.spieler]: null } }));
         }
-        // Prüfung ohne Entscheidung: zählt wie Gleichstand als richtig (SPEC 6.5 Schritt 4).
-        if (z.schritt === 'pruefen') return erfolg(entscheide(z, true));
+        // Prüfung ohne Entscheidung zählt nicht (Lars 24.12.2026, DECISIONS „Entscheidungen nach
+        // dem Lobby-Test“; vorher wie Gleichstand als richtig).
+        if (z.schritt === 'pruefen') return erfolg(entscheide(z, false));
         if (z.schritt !== 'schreiben') return fehler('falscher-schritt');
         if (!z.teilnehmer.includes(aktion.spieler) || aktion.spieler in z.eingaben) {
           return fehler('nicht-offen');

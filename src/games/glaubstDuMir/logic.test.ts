@@ -66,12 +66,23 @@ describe('Glaubst du mir? (DECISIONS.md)', () => {
     ]);
   });
 
-  it('lässt den Sprecher bei abgelaufener Zeit die Wahrheit sagen', () => {
+  it('lässt den Durchgang wegfallen, wenn der Sprecher nichts wählt (Lars 24.12.2026)', () => {
     const z = start();
-    const { zustand } = spieleRunde(glaubstDuMir, z, spieler, [
+    const { zustand, chips } = spieleRunde(glaubstDuMir, z, spieler, [
       { typ: 'zeitAbgelaufen', spieler: sprecherVon(z) },
     ]);
-    expect(zustand).toMatchObject({ schritt: 'wetten', aussage: true });
+    expect(zustand.schritt).toBe('aufloesung');
+    expect(zustand.ergebnisse[0]).toMatchObject({
+      sprecher: sprecherVon(z),
+      aussage: null,
+      wetten: {},
+      reingelegt: [],
+      chips: {},
+    });
+    expect(chips ?? {}).toEqual({});
+    // Danach geht es mit dem nächsten Sprecher weiter.
+    const weiter = spieleRunde(glaubstDuMir, zustand, spieler, [{ typ: 'weiter' }]).zustand;
+    expect(weiter).toMatchObject({ schritt: 'sprechen', index: 1 });
   });
 
   it('zählt Spieler ohne Eingabe nicht als reingelegt', () => {

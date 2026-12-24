@@ -1,3 +1,4 @@
+import { BONUS } from '@/engine/scoring';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -164,7 +165,11 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
           gesamt: ergebnis.antworten,
         })}
         unten={
-          beste.length > 0 ? t('handAufsHerz.genauester', { namen: beste.join(', ') }) : undefined
+          ergebnis.antworten < BONUS.handAufsHerzAbAntworten
+            ? t('handAufsHerz.zuWenige', { anzahl: BONUS.handAufsHerzAbAntworten })
+            : beste.length > 0
+              ? t('handAufsHerz.genauester', { namen: beste.join(', ') })
+              : undefined
         }
         klein
         testID="ja-anzahl"

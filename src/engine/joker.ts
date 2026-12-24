@@ -101,6 +101,20 @@ export function halbierteZeit(
   );
 }
 
+/**
+ * Wer wessen Zeit halbiert hat: Ziel → wer den Joker eingesetzt hat. Für den Hinweis an den
+ * Getroffenen (DECISIONS.md „Entscheidungen nach dem Lobby-Test“).
+ */
+export function zeitHalbiertVon(
+  joker: Pick<JokerZustand, 'runde'> | undefined,
+): ReadonlyMap<SpielerId, SpielerId> {
+  return new Map(
+    (joker?.runde ?? [])
+      .filter((e) => e.typ === 'zeitHalbieren' && e.ziel)
+      .map((e) => [e.ziel!, e.spieler] as const),
+  );
+}
+
 /** Wessen Gewinne und Verluste in dieser Runde doppelt zählen. */
 export function doppelterEinsatz(
   joker: Pick<JokerZustand, 'runde'> | undefined,

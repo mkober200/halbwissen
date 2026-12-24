@@ -4,9 +4,10 @@ import { useTranslation } from 'react-i18next';
 import { BackHandler, KeyboardAvoidingView, Modal, Platform, StyleSheet, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { doppelterEinsatz, halbierteZeit, JOKER_TYPEN } from '@/engine/joker';
+import { doppelterEinsatz, halbierteZeit, JOKER_TYPEN, zeitHalbiertVon } from '@/engine/joker';
 import { chaosDerRunde, neuerSpielerSpieltNochMit, nochNichtBereit } from '@/engine/partie';
 import type { PartieAktion, PartieZustand } from '@/engine/partie';
+import { ZWISCHENSTAND_LOBBY_MS } from '@/engine/timer';
 import type { OeffentlichePartie } from '@/engine/sicht';
 import type { FinaleAnsicht, FinaleEigenes } from '@/games/finale/logic';
 import type { InnereUhrAnsicht, InnereUhrEigenes } from '@/games/innereUhr/logic';
@@ -139,12 +140,19 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
 
   // Joker dieser Runde für die Chip-Anzeigen (SPEC 8).
   const jokerRunde = partie?.joker.runde;
+  const jokerSpieler = partie?.spieler;
   const jokerWirkung = useMemo(
     () => ({
       halbiert: halbierteZeit(jokerRunde ? { runde: jokerRunde } : undefined),
+      halbiertVon: new Map(
+        [...zeitHalbiertVon(jokerRunde ? { runde: jokerRunde } : undefined)].map(([ziel, von]) => [
+          ziel,
+          jokerSpieler?.find((s) => s.id === von)?.name ?? '',
+        ]),
+      ),
       doppelt: doppelterEinsatz(jokerRunde ? { runde: jokerRunde } : undefined),
     }),
-    [jokerRunde],
+    [jokerRunde, jokerSpieler],
   );
 
   // Neuer Bildschirm (Phase, Runde, Schritt oder eigener Zug): Die Scrollfläche beginnt wieder oben
@@ -891,9 +899,10 @@ function Inhalt({
           chaos={partie.chaosAnkuendigen ? chaosDerRunde(partie, partie.rundeIndex + 1) : null}
         >
           <Spannung trommel>
-            {/* Beim Host geht es nach 5 Sekunden von selbst weiter; seine Sitzung zählt mit. */}
+            {/* Beim Host geht es nach 7 Sekunden von selbst weiter; seine Sitzung zählt mit. */}
             <Zwischenstand
               zustand={z}
+              dauerMs={ZWISCHENSTAND_LOBBY_MS}
               ich={zuschauer ? undefined : ich}
               onWeiter={() => {
                 if (istHost) sendeLobby({ typ: 'weiter' });

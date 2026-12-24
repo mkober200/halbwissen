@@ -243,15 +243,19 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const sprecher = spielerMitId(spieler, ergebnis.sprecher);
   const ehrlich = ergebnis.aussage === ergebnis.behauptung.wahr;
   const wahr = ergebnis.behauptung.wahr;
+  // Nichts gewählt: Der Durchgang fällt weg (DECISIONS.md „Entscheidungen nach dem Lobby-Test“).
+  const nichts = ergebnis.aussage === null;
   return (
     <Block testID="aufloesung">
       <ErgebnisKopf
         frage={ergebnis.behauptung.behauptung}
         wert={wahr ? t('glaubstDuMir.loesungWahr') : t('glaubstDuMir.loesungUnsinn')}
         unten={
-          ehrlich
-            ? t('glaubstDuMir.ehrlich', { name: sprecher.name })
-            : t('glaubstDuMir.gelogen', { name: sprecher.name })
+          nichts
+            ? t('glaubstDuMir.nichtsGesagt', { name: sprecher.name })
+            : ehrlich
+              ? t('glaubstDuMir.ehrlich', { name: sprecher.name })
+              : t('glaubstDuMir.gelogen', { name: sprecher.name })
         }
         klein
       />
@@ -261,12 +265,14 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
           name={sprecher.name}
           avatar={sprecher.avatar}
           zusatz={
-            ergebnis.reingelegt.length > 0
-              ? t('glaubstDuMir.reingelegt', {
-                  name: sprecher.name,
-                  count: ergebnis.reingelegt.length,
-                })
-              : t('glaubstDuMir.niemandReingelegt', { name: sprecher.name })
+            nichts
+              ? t('glaubstDuMir.faelltWeg')
+              : ergebnis.reingelegt.length > 0
+                ? t('glaubstDuMir.reingelegt', {
+                    name: sprecher.name,
+                    count: ergebnis.reingelegt.length,
+                  })
+                : t('glaubstDuMir.niemandReingelegt', { name: sprecher.name })
           }
           hinten={
             <ChipDelta

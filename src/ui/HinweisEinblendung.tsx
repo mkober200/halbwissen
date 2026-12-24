@@ -12,16 +12,22 @@ import { abstand, kante, radius } from './tokens';
 export const HINWEIS_MS = 4000;
 
 /** Die Hinweise, die es gibt (Textschlüssel aus /src/i18n). */
-export type HinweisSchluessel = 'hausregeln.wortfilterAbgelehnt' | 'lobby.raumVollZuschauer';
+export type HinweisSchluessel =
+  'hausregeln.wortfilterAbgelehnt' | 'lobby.raumVollZuschauer' | 'joker.deineZeitHalbiert';
 
-const zuhoerer = new Set<(schluessel: HinweisSchluessel) => void>();
+/** Werte für Platzhalter im Text, z. B. `{{name}}`. */
+type HinweisWerte = Record<string, string>;
+
+type Hinweis = { schluessel: HinweisSchluessel; werte?: HinweisWerte };
+
+const zuhoerer = new Set<(hinweis: Hinweis) => void>();
 
 /**
  * Zeigt einen kurzen Hinweis oben über allem, egal auf welchem Bildschirm, z. B. wenn der
  * Wortfilter eine Antwort nicht zulässt.
  */
-export function zeigeHinweis(schluessel: HinweisSchluessel): void {
-  zuhoerer.forEach((f) => f(schluessel));
+export function zeigeHinweis(schluessel: HinweisSchluessel, werte?: HinweisWerte): void {
+  zuhoerer.forEach((f) => f({ schluessel, werte }));
 }
 
 /**
@@ -33,12 +39,9 @@ export function HinweisEinblendung() {
   const { t } = useTranslation();
   const { farben } = useTheme();
   const oben = useSafeAreaInsets().top;
-  const [hinweis, setHinweis] = useState<{ schluessel: HinweisSchluessel; nummer: number } | null>(
-    null,
-  );
+  const [hinweis, setHinweis] = useState<(Hinweis & { nummer: number }) | null>(null);
   useEffect(() => {
-    const zeigen = (schluessel: HinweisSchluessel) =>
-      setHinweis((h) => ({ schluessel, nummer: (h?.nummer ?? 0) + 1 }));
+    const zeigen = (neu: Hinweis) => setHinweis((h) => ({ ...neu, nummer: (h?.nummer ?? 0) + 1 }));
     zuhoerer.add(zeigen);
     return () => {
       zuhoerer.delete(zeigen);
@@ -65,7 +68,9 @@ export function HinweisEinblendung() {
         ]}
       >
         <Schrift art="textFett" mittig accessibilityLiveRegion="assertive">
-          {t(hinweis.schluessel)}
+          {hinweis.schluessel === 'joker.deineZeitHalbiert'
+            ? t('joker.deineZeitHalbiert', { name: hinweis.werte?.name ?? '' })
+            : t(hinweis.schluessel)}
         </Schrift>
       </Animated.View>
     </View>

@@ -64,9 +64,10 @@ function bester(
 /**
  * Rekord-Rollen gehen immer an den, der den Rekord hält, und zählen bei der Verteilung nicht mit:
  * Sonst bekäme sie wegen der Verteilung jemand mit viel weniger, und der Satz unter der Rolle
- * („100 Chips in einer Runde gewonnen“) stimmte nicht (Android-Test und Lobby-Test 23.12.).
+ * („100 Chips in einer Runde gewonnen“) stimmte nicht (Android-Test und Lobby-Test 23.12.). Der
+ * Schnellste Daumen ebenso (Lars 24.12.2026, DECISIONS.md „Entscheidungen nach dem Lobby-Test“).
  */
-const IMMER_DER_BESTE: ReadonlySet<AwardTyp> = new Set(['zocker', 'abraeumer']);
+const IMMER_DER_BESTE: ReadonlySet<AwardTyp> = new Set(['zocker', 'abraeumer', 'daumen']);
 
 export function vergebeAwards(
   statistik: Record<SpielerId, Record<string, number>>,

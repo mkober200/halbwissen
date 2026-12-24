@@ -11,7 +11,7 @@ import {
   reducePartie,
 } from '../engine/partie';
 import { ablaufVon, darfSenden, oeffentlicheSicht, privateSicht, zugVon } from '../engine/sicht';
-import { diebSzeneMs, ZWISCHENSTAND_MS } from '../engine/timer';
+import { diebSzeneMs, ZWISCHENSTAND_LOBBY_MS } from '../engine/timer';
 import { diebeImZwischenstand } from '../engine/joker';
 import { type Ergebnis, erfolg, fehler, type SpielerId } from '../engine/typen';
 import {
@@ -664,8 +664,8 @@ export class HostSitzung implements Sitzung {
   }
 
   /**
-   * Was beim Host von selbst weitergeht, auch für alle anderen: der Zwischenstand nach 5 Sekunden
-   * (SPEC 4.4) und ein Countdown des laufenden Spiels (`ablauf` der Rundenlogik). In der Pause
+   * Was beim Host von selbst weitergeht, auch für alle anderen: der Zwischenstand nach 7 Sekunden
+   * (SPEC 4.4, DECISIONS.md „Entscheidungen nach dem Lobby-Test“) und ein Countdown des laufenden Spiels (`ablauf` der Rundenlogik). In der Pause
    * bleibt die Zeit stehen und läuft danach mit dem Rest weiter.
    */
   private planeWeiter(): void {
@@ -684,7 +684,9 @@ export class HostSitzung implements Sitzung {
             // Die Szene des Taschendiebs läuft vor den 5 Sekunden (DECISIONS.md „Taschendieb:
             // Szene im Zwischenstand“); sonst ginge es mitten in ihr weiter.
             dauerMs:
-              TROMMELWIRBEL_MS + diebSzeneMs(diebeImZwischenstand(z).length) + ZWISCHENSTAND_MS,
+              TROMMELWIRBEL_MS +
+              diebSzeneMs(diebeImZwischenstand(z).length) +
+              ZWISCHENSTAND_LOBBY_MS,
             aktion: { typ: 'weiter' },
           }
         : ablauf

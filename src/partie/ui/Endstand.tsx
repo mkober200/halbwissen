@@ -65,6 +65,12 @@ export function Endstand({
           {t('partie.gewinnt', { name: sieger?.name ?? '' })}
         </Schrift>
       ) : null}
+      {/* Gleich viele Chips an der Spitze: dazuschreiben, warum er gewinnt (Lars 24.12.2026). */}
+      {fertig && z.siegGrund ? (
+        <Schrift art="klein" gedaempft mittig testID="sieg-grund">
+          {t(`partie.siegGrund.${z.siegGrund}`, { name: sieger?.name ?? '' })}
+        </Schrift>
+      ) : null}
       {fertig && gezeigt.length > 0 ? <Rangliste eintraege={gezeigt} /> : null}
       {fertig && rest.length > UNTER_DEM_PODIUM ? (
         <Knopf

@@ -40,8 +40,11 @@ export type Glaube = { glaube: boolean; einsatz: number };
 export type GlaubstDuMirErgebnis = {
   sprecher: SpielerId;
   behauptung: Behauptung;
-  /** Was der Sprecher gesagt hat: true = „Stimmt“. */
-  aussage: boolean;
+  /**
+   * Was der Sprecher gesagt hat: true = „Stimmt“. null = er hat nichts gewählt, der Durchgang fällt
+   * weg (DECISIONS.md „Entscheidungen nach dem Lobby-Test“).
+   */
+  aussage: boolean | null;
   wetten: Record<SpielerId, Glaube | null>;
   /** Wer falsch lag und dem Sprecher +50 bringt. */
   reingelegt: SpielerId[];
@@ -158,6 +161,30 @@ function aufloesen(z: GlaubstDuMirZustand): Schrittergebnis<GlaubstDuMirZustand>
   };
 }
 
+/** Der Sprecher hat nichts gewählt: „Ben hat nichts gesagt“, ohne Wetten und ohne Chips. */
+function stumm(z: GlaubstDuMirZustand): Schrittergebnis<GlaubstDuMirZustand> {
+  const r = runde(z);
+  if (!r) return { zustand: naechste(z, z.index + 1) };
+  const ergebnis: GlaubstDuMirErgebnis = {
+    sprecher: r.sprecher,
+    behauptung: r.behauptung,
+    aussage: null,
+    wetten: {},
+    reingelegt: [],
+    chips: {},
+    posten: {},
+  };
+  return {
+    zustand: {
+      ...z,
+      schritt: 'aufloesung',
+      aussage: null,
+      wetten: {},
+      ergebnisse: [...z.ergebnisse, ergebnis],
+    },
+  };
+}
+
 function nachWette(z: GlaubstDuMirZustand): Schrittergebnis<GlaubstDuMirZustand> {
   return offen(z).length > 0 ? { zustand: z } : aufloesen(z);
 }
@@ -231,11 +258,9 @@ export const glaubstDuMir: Minispiel<GlaubstDuMirZustand, GlaubstDuMirAktion, Be
       }
       case 'zeitAbgelaufen': {
         if (!offen(z).includes(aktion.spieler)) return fehler('nicht-offen');
-        // Ohne Entscheidung sagt der Sprecher die Wahrheit (DECISIONS.md).
-        if (z.schritt === 'sprechen') {
-          const wahr = runde(z)?.behauptung.wahr ?? true;
-          return erfolg({ zustand: { ...z, schritt: 'wetten', aussage: wahr } });
-        }
+        // Ohne Entscheidung fällt der Durchgang weg: Niemand hat schon gesetzt, der Sprecher bekommt
+        // nichts (Lars 24.12.2026, DECISIONS.md „Entscheidungen nach dem Lobby-Test“).
+        if (z.schritt === 'sprechen') return erfolg(stumm(z));
         return erfolg(nachWette({ ...z, wetten: { ...z.wetten, [aktion.spieler]: null } }));
       }
       case 'weiter': {
@@ -313,7 +338,7 @@ export const glaubstDuMir: Minispiel<GlaubstDuMirZustand, GlaubstDuMirAktion, Be
   },
 
   // Lobby: Der Sprecher liest auf seinem Handy vor, dafür bekommt er mehr Zeit. Kommt bis dahin
-  // nichts, zählt wie im Ein-Handy-Modus die Wahrheit.
+  // nichts, fällt der Durchgang wie im Ein-Handy-Modus weg.
   zug(z, spieler) {
     if (!offen(z).includes(spieler)) return null;
     if (z.schritt === 'sprechen') {

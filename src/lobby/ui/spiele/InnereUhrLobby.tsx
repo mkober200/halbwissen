@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type {
@@ -24,6 +25,9 @@ type Props = LobbySpielProps<InnereUhrAnsicht, InnereUhrEigenes, InnereUhrAktion
 export function InnereUhrLobby({ ansicht, eigenes, ich, spieler, pausiert, frist, senden }: Props) {
   const { t } = useTranslation();
   const ergebnis = ansicht.ergebnis;
+  // Die Uhr verschwindet sofort mit „Start“, nicht erst, wenn der Host es bestätigt.
+  const [gestartetBei, setGestartetBei] = useState<number | null>(null);
+  const gestartet = gestartetBei === ansicht.index;
 
   if (ansicht.schritt === 'aufloesung' && ergebnis) {
     const { gesetzt, ...rest } = ergebnis;
@@ -74,11 +78,21 @@ export function InnereUhrLobby({ ansicht, eigenes, ich, spieler, pausiert, frist
   }
   if (eigenes?.teil === 'messung') {
     return (
-      // Ohne Uhr: Beim Messen darf keine Zeit zu sehen sein (SPEC 6.16).
-      <MeinZug key={`messung-${ansicht.index}`} spieler={selbst} frist={frist} ohneTimer>
+      // Bis „Start“ die übliche Uhr (30 s), danach keine: Beim Messen darf keine Zeit zu sehen
+      // sein (SPEC 6.16, DECISIONS.md „Entscheidungen nach dem Lobby-Test“).
+      <MeinZug
+        key={`messung-${ansicht.index}`}
+        spieler={selbst}
+        frist={frist}
+        ohneTimer={eigenes.gestartet || gestartet}
+      >
         <Messung
           ziel={ziel}
           wer={ich}
+          onGestartet={() => {
+            setGestartetBei(ansicht.index);
+            senden({ typ: 'gestartet', spieler: ich });
+          }}
           senden={(aktion) => {
             // Die Zeit läuft beim Host ab (SPEC 18.4): Das eigene Handy meldet nur die Messung.
             if (aktion.typ !== 'zeitAbgelaufen') senden(aktion);

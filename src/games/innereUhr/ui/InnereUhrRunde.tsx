@@ -53,7 +53,7 @@ export function InnereUhrRunde(props: Props) {
         spieler={spielerMitId(spieler, am)}
         geheim
         timerMs={schritt.timerMs}
-        timerSchluessel={wetten ? 'wette' : 'messen'}
+        timerSchluessel={wetten ? 'wette' : 'start'}
         pausiert={pausiert}
         onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}
       >
@@ -79,7 +79,13 @@ export function InnereUhrRunde(props: Props) {
             />
           </>
         ) : (
-          <Messung ziel={ziel} wer={am} senden={senden} />
+          <Messung
+            ziel={ziel}
+            wer={am}
+            senden={senden}
+            // Mit „Start“ verschwindet die Uhr (DECISIONS.md „Entscheidungen nach dem Lobby-Test“).
+            onGestartet={() => senden({ typ: 'gestartet', spieler: am })}
+          />
         )}
       </Reihum>
     );

@@ -4,7 +4,7 @@
  */
 import type { PartieAktion } from '../engine/partie';
 import { ok } from '../engine/testhilfen';
-import { TIMER_MS, ZWISCHENSTAND_MS } from '../engine/timer';
+import { TIMER_MS, ZWISCHENSTAND_LOBBY_MS } from '../engine/timer';
 import { LobbyVerbindung } from './LobbyVerbindung';
 import { KULANZ_MS, OFFLINE_RAUS_MS, TROMMELWIRBEL_MS } from './sitzung';
 import { type Handy, testwelt, vollerZustand } from './testwelt';
@@ -93,7 +93,7 @@ describe('Lobby: Wer offline ist, setzt aus', () => {
       await w.vor(TIMER_MS.wetten + KULANZ_MS);
     }
     // Der Zwischenstand geht nach kurzer Zeit von selbst weiter zur nächsten Spielkarte.
-    await w.vor(TROMMELWIRBEL_MS + ZWISCHENSTAND_MS);
+    await w.vor(TROMMELWIRBEL_MS + ZWISCHENSTAND_LOBBY_MS);
     expect(vollerZustand(host)?.phase).toBe('spielkarte');
     // Schon seit dem Zwischenstand ist er wieder ein Spieler, mit seinen Chips.
     expect(namen(host)).toEqual(['Host', 'Gast 1', 'Gast 2', 'Gast 3', 'Gast 4']);
@@ -216,7 +216,7 @@ describe('Lobby: Wer offline ist, setzt aus', () => {
       if (ansicht.schritt === 'aufloesung') host.verbindung.sende(runde({ typ: 'weiter' }));
       await w.vor(TIMER_MS.wetten + KULANZ_MS);
     }
-    await w.vor(TROMMELWIRBEL_MS + ZWISCHENSTAND_MS);
+    await w.vor(TROMMELWIRBEL_MS + ZWISCHENSTAND_LOBBY_MS);
     expect(vollerZustand(host)?.phase).toBe('spielkarte');
     expect(namen(host)).toEqual(['Host', 'Gast 1', 'Gast 2', 'Gast 3', 'Gast 4']);
     expect(vollerZustand(host)?.spieler.find((s) => s.id === weg.ich)?.chips).toBe(1000);

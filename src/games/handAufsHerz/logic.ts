@@ -75,11 +75,17 @@ function aufloesen(z: HandAufsHerzZustand): Schrittergebnis<HandAufsHerzZustand>
     abgaben.map(([id, a]) => [id, Math.abs(a.schaetzung - jaAnzahl)]),
   );
   const beste = kleinste(abstaende);
-  const chips: ChipAenderung = Object.fromEntries(
-    abgaben
-      .map(([id, a]) => [id, schaetzChips(a.schaetzung, jaAnzahl, z.teilnehmer.length)] as const)
-      .filter(([, betrag]) => betrag > 0),
-  );
+  // Erst ab 3 Antworten gibt es Chips: Antwortet nur einer, träfe er sicher (Lars 24.12.2026).
+  const genugAntworten = abgaben.length >= BONUS.handAufsHerzAbAntworten;
+  const chips: ChipAenderung = genugAntworten
+    ? Object.fromEntries(
+        abgaben
+          .map(
+            ([id, a]) => [id, schaetzChips(a.schaetzung, jaAnzahl, z.teilnehmer.length)] as const,
+          )
+          .filter(([, betrag]) => betrag > 0),
+      )
+    : {};
   const ergebnis: HandAufsHerzErgebnis = {
     frage,
     jaAnzahl,

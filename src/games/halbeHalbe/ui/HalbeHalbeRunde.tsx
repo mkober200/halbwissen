@@ -473,6 +473,8 @@ function Aufloesung(props: Props) {
                 {g.spieler.map((id, i) => {
                   const p = spielerMitId(spieler, id);
                   const karte = offen.karten[id] ?? 'teilen';
+                  // Keine Karte gelegt (Zeit um): bekommt nichts, es gibt nichts umzudrehen.
+                  const ohne = offen.keineKarte.includes(id);
                   const sichtbar = offenZahl > erste + i;
                   return (
                     <SpielerZeile
@@ -480,7 +482,7 @@ function Aufloesung(props: Props) {
                       name={p.name}
                       avatar={p.avatar}
                       vorne={
-                        zwei ? undefined : sichtbar ? (
+                        zwei ? undefined : sichtbar && !ohne ? (
                           <WahlKarteUmdrehen wahl={karte} breite={30} verzoegerungMs={0} />
                         ) : (
                           <View style={styles.miniPlatz}>
@@ -491,9 +493,11 @@ function Aufloesung(props: Props) {
                       zusatz={
                         sichtbar
                           ? t(
-                              karte === 'nehmen'
-                                ? 'halbeHalbe.zeileNehmen'
-                                : 'halbeHalbe.zeileTeilen',
+                              ohne
+                                ? 'halbeHalbe.zeileOhneKarte'
+                                : karte === 'nehmen'
+                                  ? 'halbeHalbe.zeileNehmen'
+                                  : 'halbeHalbe.zeileTeilen',
                             )
                           : t(zwei ? 'halbeHalbe.verdecktKurz' : 'halbeHalbe.verdeckt')
                       }

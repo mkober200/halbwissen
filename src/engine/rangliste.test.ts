@@ -1,4 +1,4 @@
-import { rangliste, stechenNoetig } from './rangliste';
+import { rangliste, siegGrund, stechenNoetig } from './rangliste';
 import type { Spieler } from './typen';
 
 const s = (id: string, chips: number): Spieler => ({ id, name: id, avatar: null, chips });
@@ -90,5 +90,19 @@ describe('Rangliste und Stechen-Bedarf (DECISIONS.md)', () => {
     // Weniger Chips schlägt das Stechen nie.
     const andere = rangliste([s('a', 900), s('b', 900), s('d', 950)], null, null, [], ['a', 'b']);
     expect(andere[0]?.spieler).toBe('d');
+  });
+});
+
+describe('siegGrund (Lars 24.12.2026)', () => {
+  const s = (id: string, chips: number) => ({ id, name: id, avatar: null, chips });
+  it('kein Grund ohne Gleichstand an der Spitze', () => {
+    expect(siegGrund([s('a', 900), s('b', 800)], null, null)).toBeNull();
+  });
+  it('Stechen, dann Chips vor dem Finale, zuletzt das Los', () => {
+    const oben = [s('a', 900), s('b', 900), s('c', 100)];
+    expect(siegGrund(oben, null, 'b')).toBe('stechen');
+    expect(siegGrund(oben, { a: 500, b: 700, c: 100 }, null)).toBe('vorFinale');
+    expect(siegGrund(oben, { a: 500, b: 500, c: 100 }, null)).toBe('los');
+    expect(siegGrund(oben, null, null, ['a'])).toBe('stechen');
   });
 });

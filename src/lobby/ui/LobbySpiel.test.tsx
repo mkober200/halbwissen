@@ -626,7 +626,9 @@ describe('Exot auf dem eigenen Handy', () => {
     const { senden } = await zeige(ExotRunde, exot.lokal!(z, 'c'), 'c');
     expect(screen.getByTestId('ex-eingegeben')).toHaveTextContent('„Kiwi“');
     expect(
-      screen.getByText('Stimme ab. Die Mehrheit entscheidet, bei Gleichstand zählt es.'),
+      screen.getByText(
+        'Stimme ab. Die Mehrheit entscheidet, bei Gleichstand zählt es. Stimmt niemand ab, zählt es nicht.',
+      ),
     ).toBeOnTheScreen();
     await fireEvent(screen.getByTestId('ex-zaehlt-nicht'), 'pressIn');
     expect(senden).toHaveBeenCalledWith({ typ: 'stimme', spieler: 'c', zaehlt: false });
@@ -1090,7 +1092,7 @@ describe('Fünf Hinweise auf dem eigenen Handy (DECISIONS.md „Fünf Hinweise i
     expect(screen.getByTestId('lobby-noch-dran')).toHaveTextContent('Noch 3 raten');
   });
 
-  it('zeigt nach dem eigenen Tipp gleich die richtige Lösung, grün oder rot', async () => {
+  it('zeigt nach dem eigenen Tipp nur Richtig oder Falsch, die Lösung erst in der Auflösung (Lars 24.12.2026)', async () => {
     let z = start();
     z = tu(z, { typ: 'raten', spieler: 'a', text: 'Paris' });
     z = tu(z, { typ: 'raten', spieler: 'b', text: 'Lyon' });
@@ -1105,8 +1107,8 @@ describe('Fünf Hinweise auf dem eigenen Handy (DECISIONS.md „Fünf Hinweise i
       />,
     );
     expect(screen.getByTestId('fh-eigenes')).toHaveTextContent(/Leider daneben/);
-    expect(screen.getByText('Paris')).toBeOnTheScreen();
-    expect(screen.getByText('Die richtige Antwort ist')).toBeOnTheScreen();
+    expect(JSON.stringify(fuenfHinweise.lokal!(z, 'b'))).not.toContain('Paris');
+    expect(screen.queryByText('Paris')).toBeNull();
   });
 
   it('zeigt in der Auflösung allen die Lösung und die Tipps', async () => {

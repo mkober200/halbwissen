@@ -203,7 +203,7 @@ describe('Exot (SPEC 6.5)', () => {
     expect(ansicht(weiter).buchstabe).toBe('B');
   });
 
-  it('lässt die Runde über Antworten außerhalb der Liste entscheiden, ohne Entscheidung zählt es', () => {
+  it('lässt die Runde über Antworten außerhalb der Liste entscheiden, ohne Entscheidung zählt es nicht', () => {
     const r = alleSchreiben(neu(), ['Kiwi', 'Kolkrabe', 'Koala', 'Koala']);
     expect(r.zustand.schritt).toBe('pruefen');
     expect(ansicht(r.zustand).pruefung?.anzeige).toBe('Kiwi');
@@ -213,8 +213,8 @@ describe('Exot (SPEC 6.5)', () => {
     expect(ansicht(nachKiwi.zustand).pruefung?.anzeige).toBe('Kolkrabe');
     const ende = ok(versuch(nachKiwi.zustand, { typ: 'zeitAbgelaufen', spieler: 's2' }));
     expect(ende.zustand.schritt).toBe('aufdecken');
-    // Kiwi abgelehnt, Kolkrabe zählt (Zeit um), Koala doppelt.
-    expect(ende.chips).toEqual({ s2: 70, s3: 20, s4: 20 });
+    // Kiwi abgelehnt, Kolkrabe zählt nicht (Zeit um, Lars 24.12.), Koala doppelt.
+    expect(ende.chips).toEqual({ s3: 20, s4: 20 });
   });
 
   it('verrät Liste und fremde Eingaben nicht vor dem Aufdecken', () => {
@@ -318,12 +318,12 @@ describe('Exot in der Lobby (DECISIONS „Exot in der Lobby“)', () => {
     const ende = ok(vl(z, { typ: 'zeitAbgelaufen', spieler: 's4' }));
     expect(ende.zustand.schritt).toBe('aufdecken');
     expect(ende.chips).toEqual({ s1: 70, s2: 20, s3: 20, s4: 20 });
-    // Niemand stimmt ab: zählt ebenfalls.
+    // Niemand stimmt ab: zählt nicht (Lars 24.12.).
     let leer = r.zustand;
     for (const id of ['s2', 's3', 's4']) {
       leer = ok(vl(leer, { typ: 'zeitAbgelaufen', spieler: id })).zustand;
     }
-    expect(ansicht(leer).antwortGruppen.find((g) => g.anzeige === 'Kiwi')?.zaehlt).toBe(true);
+    expect(ansicht(leer).antwortGruppen.find((g) => g.anzeige === 'Kiwi')?.zaehlt).toBe(false);
   });
 
   it('fragt nacheinander nach jeder Antwort außerhalb der Liste, mit frischen Stimmen', () => {

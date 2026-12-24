@@ -212,15 +212,16 @@ function Erfinden(props: Props & { wer: SpielerId }) {
 }
 
 function Waehlen(props: Props & { wer: SpielerId }) {
-  const { zustand: z, spieler, senden, pausiert, wer } = props;
+  const { zustand: z, senden, pausiert, wer } = props;
   const { t } = useTranslation();
   const offen = ansicht(z);
-  const erfinder = offen.erfinderId ? spielerMitId(spieler, offen.erfinderId).name : '';
   return (
     <Block eng>
       <Kopf {...props} oben={t('erfundeneWahrheit.wasBedeutet')} />
       <Schrift art="klein" gedaempft mittig>
-        {t('erfundeneWahrheit.waehlenHinweis', { name: erfinder })}
+        {/* Immer derselbe neutrale Text, auch wenn dem Erfinder nichts einfiel und die App einen
+          zweiten Köder einsetzt (DECISIONS.md „Entscheidungen nach dem Lobby-Test“). */}
+        {t('erfundeneWahrheit.waehlenHinweis')}
       </Schrift>
       {offen.bedeutungen.map((text, i) => (
         <AntwortOption

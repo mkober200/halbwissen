@@ -180,4 +180,20 @@ describe('Ehrungen (DECISIONS.md „Rollen mit dem Podium, etwa fünf“)', () =
     const awards = vergebeAwards({ c: { einsatzSumme: 300 }, b: { einsatzSumme: 300 } }, endstand);
     expect(awards).toEqual([{ typ: 'zocker', spieler: 'b', wert: 300 }]);
   });
+
+  it('gibt den Schnellsten Daumen immer dem mit den meisten Skill-Siegen (Lars 24.12.2026)', () => {
+    const awards = vergebeAwards(
+      {
+        a: { reingelegt: 3, skillSiege: 3 },
+        b: { skillSiege: 1 },
+      },
+      endstand,
+    );
+    // a hat schon den Lügenbaron, bekommt den Daumen aber trotzdem; b rückt nicht nach.
+    expect(awards.find((x) => x.typ === 'daumen')).toEqual({
+      typ: 'daumen',
+      spieler: 'a',
+      wert: 3,
+    });
+  });
 });

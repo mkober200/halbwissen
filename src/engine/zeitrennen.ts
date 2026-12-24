@@ -24,22 +24,35 @@ export type Zeitwertung = Staffelwertung;
 
 /**
  * `fehlgeschlagen`: hat mindestens eine Aufgabe nicht geschafft. Wer alle geschafft hat, liegt
- * immer vorn (nach Gesamtzeit); wer eine verpasst hat, kommt dahinter und bekommt keine Chips
- * (DECISIONS.md „Merk dir das und Buchstabensalat: Erster nur, wer alles schafft“). Erster und
- * Ziel der Siegerwetten ist also der Schnellste von denen, die alles geschafft haben; hat das
- * niemand, gibt es keinen Ersten.
+ * immer vorn (nach Gesamtzeit, Chips nach Platz); wer eine verpasst hat, kommt dahinter (DECISIONS.md
+ * „Merk dir das und Buchstabensalat: Erster nur, wer alles schafft“), geordnet nach geschafften
+ * Aufgaben (`geschafft`), dann nach Zeit. Hat niemand alles geschafft, gewinnt, wer die meisten
+ * Aufgaben geschafft hat (bei Gleichstand der Schnellere): Er bekommt die Chips von Platz 1, und
+ * Siegerwetten auf ihn gewinnen; die anderen bekommen nichts (Lars 24.12.2026, DECISIONS.md
+ * „Entscheidungen nach dem Lobby-Test“).
  */
 export function werteZeitrennen(
   zeiten: Readonly<Record<SpielerId, number | null>>,
   fehlgeschlagen: readonly SpielerId[] = [],
+  geschafft: Readonly<Record<SpielerId, number>> = {},
 ): Zeitwertung {
   const mitZeit = Object.entries(zeiten).filter((e): e is [SpielerId, number] => e[1] !== null);
-  const geschafft = Object.fromEntries(mitZeit.filter(([id]) => !fehlgeschlagen.includes(id)));
-  const verpasst = Object.fromEntries(mitZeit.filter(([id]) => fehlgeschlagen.includes(id)));
+  const geschaffteAlle = Object.fromEntries(mitZeit.filter(([id]) => !fehlgeschlagen.includes(id)));
+  // Mehr geschaffte Aufgaben zählen vor der Zeit: je geschaffte Aufgabe weit nach vorn.
+  const verpasst = Object.fromEntries(
+    mitZeit
+      .filter(([id]) => fehlgeschlagen.includes(id))
+      .map(([id, zeit]) => [id, zeit - (geschafft[id] ?? 0) * AUFGABE_VOR_ZEIT]),
+  );
   const spielerzahl = Object.keys(zeiten).length;
   const optionen = { sieger: ZEITRENNEN.sieger, kleinerBesser: true, spielerzahl };
-  const vorn = werteStaffel(geschafft, optionen);
-  // Dahinter nach Zeit, ohne Chips; die Plätze zählen weiter.
+  const vorn = werteStaffel(geschaffteAlle, optionen);
+  if (vorn.reihe.length === 0) {
+    // Niemand hat alles geschafft: Nur Platz 1 bekommt Chips (ohne Spielerzahl nur der Erste).
+    const hinten = werteStaffel(verpasst, { sieger: ZEITRENNEN.sieger, kleinerBesser: true });
+    return hinten;
+  }
+  // Dahinter ohne Chips; die Plätze zählen weiter.
   const hinten = werteStaffel(verpasst, { ...optionen, ohneBonus: Object.keys(verpasst) });
   const versatz = vorn.reihe.length;
   const platz = { ...vorn.platz };
@@ -53,3 +66,6 @@ export function werteZeitrennen(
     bonus: vorn.bonus,
   };
 }
+
+/** Eine geschaffte Aufgabe wiegt mehr als jede Zeit (eine Stunde in ms). */
+const AUFGABE_VOR_ZEIT = 3_600_000;

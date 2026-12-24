@@ -544,8 +544,11 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
                   anzahl: anzahlAufgaben(z),
                 }),
           );
+          // Schafft niemand alles, gewinnt, wer die meisten geschafft hat (Lars 24.12.2026).
           if (e.platz[id] !== undefined && antworten.some(nichtGeschafft))
-            teile.push(t('zeitrennen.nichtAlles'));
+            teile.push(
+              e.erste.includes(id) ? t('zeitrennen.meisteGeschafft') : t('zeitrennen.nichtAlles'),
+            );
           const zuWette = wettText(t, spieler, z.wetten[id], e.erste);
           if (zuWette) teile.push(zuWette);
           return (

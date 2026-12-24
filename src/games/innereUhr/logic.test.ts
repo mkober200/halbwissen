@@ -2,6 +2,7 @@ import { spielerListe, spieleRunde } from '../../engine/testhilfen';
 import { Zufall } from '../../engine/zufall';
 import { formatiereZiel } from '../../ui/zahlen';
 import {
+  START_FRIST_MS,
   durchgaenge,
   innereUhr,
   type InnereUhrAktion,
@@ -139,6 +140,7 @@ describe('Innere Uhr (SPEC 6.16 mit Siegerwette)', () => {
     expect(innereUhr.privat(gewettet, 's1')).toEqual({
       eigeneWette: { auf: 's1', einsatz: 150 },
       teil: 'messung',
+      gestartet: false,
     });
   });
 
@@ -161,8 +163,8 @@ describe('Innere Uhr (SPEC 6.16 mit Siegerwette)', () => {
       name: 'messen',
       offen: ['s1', 's2', 's3'],
     });
-    // In der Lobby beginnt damit eine neue Frist für die Messung.
-    expect(innereUhr.zug?.(nachWette, 's1')?.name).toBe('messung-0');
+    // In der Lobby beginnt damit die Frist für „Start“.
+    expect(innereUhr.zug?.(nachWette, 's1')?.name).toBe('start-0');
     // Eine Wette nimmt die Engine jetzt nicht mehr an.
     expect(
       innereUhr.reduce(nachWette, wette('s1', 's1', 50), { spieler, chips: { s1: 1000 } }),
@@ -195,5 +197,26 @@ describe('Innere Uhr (SPEC 6.16 mit Siegerwette)', () => {
   it('misst die Zeit nur einmal, auf einem Handy und in der Lobby', () => {
     expect([3, 8, 9, 12].map((n) => durchgaenge(n, 'einHandy'))).toEqual([1, 1, 1, 1]);
     expect([3, 8, 12].map((n) => durchgaenge(n, 'lobby'))).toEqual([1, 1, 1]);
+  });
+
+  it('gibt 30 s für „Start“ mit Uhr; danach läuft keine sichtbare Uhr (Lars 24.12.2026)', () => {
+    const k = { spieler, chips: { s1: 1000, s2: 1000, s3: 1000 } };
+    const gewettet = spieleRunde(innereUhr, start(), spieler, [wette('s1', null, 0)]).zustand;
+    expect(innereUhr.schritt(gewettet).timerMs).toBe(START_FRIST_MS);
+    expect(innereUhr.zug?.(gewettet, 's1')).toEqual({ name: 'start-0', timerMs: START_FRIST_MS });
+    // Wer noch wettet, kann nicht starten.
+    expect(innereUhr.reduce(gewettet, { typ: 'gestartet', spieler: 's2' }, k).ok).toBe(false);
+    const r = innereUhr.reduce(gewettet, { typ: 'gestartet', spieler: 's1' }, k);
+    if (!r.ok) throw new Error(r.grund);
+    const los = r.wert.zustand;
+    expect(innereUhr.schritt(los).timerMs).toBeNull();
+    expect(innereUhr.zug?.(los, 's1')).toMatchObject({ name: 'messung-0', festeZeit: true });
+    expect(innereUhr.privat(los, 's1')).toMatchObject({ gestartet: true });
+
+    // Läuft die Start-Frist ab: keine Eingabe, die Wette bleibt.
+    const ohne = spieleRunde(innereUhr, gewettet, spieler, [
+      { typ: 'zeitAbgelaufen', spieler: 's1' },
+    ]).zustand;
+    expect(ohne.messungen).toEqual({ s1: null });
   });
 });

@@ -324,18 +324,17 @@ export const fuenfHinweise: Minispiel<FuenfHinweiseZustand, FuenfHinweiseAktion,
   },
 
   /**
-   * Lobby: Lösung und spätere Hinweise bleiben beim Host, fremde Versuche ohne Text. Wer selbst
-   * schon geraten hat, bekommt die Lösung gleich auf sein Handy (DECISIONS.md „Fünf Hinweise ohne
-   * Abzug“); die anderen sehen sie erst mit der Auflösung.
+   * Lobby: Lösung und spätere Hinweise bleiben beim Host, fremde Versuche ohne Text. Die Lösung
+   * sehen alle erst mit der Auflösung, auch wer schon geraten hat: Nach dem eigenen Tipp steht nur
+   * „Richtig“ oder „Falsch“ (DECISIONS.md „Entscheidungen nach dem Lobby-Test“).
    */
   lokal(z, spieler) {
     const r = aktuelles(z);
     const aufgeloest = z.schritt === 'aufloesung' || z.schritt === 'fertig';
-    const geraten = spieler !== null && spieler in z.versuche;
     const sichtbar = r
       ? {
           ...r,
-          loesung: aufgeloest || geraten ? r.loesung : '',
+          loesung: aufgeloest ? r.loesung : '',
           aliase: [],
           hinweise: r.hinweise.map((h, i) => (aufgeloest || i <= z.hinweis ? h : '')),
         }

@@ -60,6 +60,7 @@ const ABSCHNITTE = [
       'anleitung.sonderregeln.p2',
       'anleitung.sonderregeln.p3',
       'anleitung.sonderregeln.p4',
+      'anleitung.sonderregeln.p5',
     ],
   },
   {

@@ -220,8 +220,8 @@ describe('Fünf Hinweise in der Lobby', () => {
     expect(fuerB).not.toContain('Paris');
     const fuerA = JSON.stringify(fuenfHinweise.lokal!(z, a));
     expect(fuerA).toContain('"text":"Goethe"');
-    // Wer geraten hat, bekommt die Lösung (DECISIONS.md „Fünf Hinweise ohne Abzug“).
-    expect(fuerA).toContain('Wolfgang');
+    // Die Lösung kommt erst mit der Auflösung, auch für den, der schon geraten hat (Lars 24.12.2026).
+    expect(fuerA).not.toContain('Wolfgang');
     expect(fuerB).not.toContain('Wolfgang');
   });
 

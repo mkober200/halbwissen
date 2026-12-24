@@ -79,11 +79,17 @@ export type InnereUhrZustand = {
   messungen: Record<SpielerId, number | null>;
   /** Geheim, vor der eigenen Messung. null = keine Eingabe. */
   wetten: Record<SpielerId, Siegerwette | null>;
+  /**
+   * Wer schon „Start“ getippt hat. Bis dahin läuft die übliche Uhr (30 s, DECISIONS.md
+   * „Entscheidungen nach dem Lobby-Test“). Fehlt in Ständen von vor dem 24.12.2026.
+   */
+  gestartet?: SpielerId[];
   ergebnisse: DurchgangErgebnis[];
 };
 
 export type InnereUhrAktion =
   | { typ: 'messung'; spieler: SpielerId; dauerMs: number }
+  | { typ: 'gestartet'; spieler: SpielerId }
   | { typ: 'wette'; spieler: SpielerId; auf: SpielerId | null; einsatz: number };
 
 /** 2 Durchgänge; im Ein-Handy-Modus immer 1 (DECISIONS.md „Ein Handy: kürzere Spiele“). */
@@ -148,10 +154,21 @@ function aufgedeckt(z: InnereUhrZustand) {
 }
 
 /**
- * Lobby: So lange hat jeder für „Start“ und „Stopp“ zusammen. Der Host zählt mit, damit die
- * Runde weitergeht, wenn ein Handy nicht mehr antwortet (SPEC 4.7, 18.4).
+ * So lange hat jeder für „Start“, mit der üblichen Uhr wie in den anderen Spielen. Wer nicht
+ * startet, hat keine Eingabe (SPEC 4.7, DECISIONS.md „Entscheidungen nach dem Lobby-Test“).
  */
-export const MESSEN_FRIST_MS = MESSUNG_MAX_MS + 30_000;
+export const START_FRIST_MS = 30_000;
+
+/**
+ * Lobby: Nach „Start“ zählt der Host bis zur längsten Messung mit (plus etwas Luft fürs Netz),
+ * damit die Runde weitergeht, wenn ein Handy nicht mehr antwortet (SPEC 18.4). Ohne Anzeige.
+ */
+export const MESSEN_FRIST_MS = MESSUNG_MAX_MS + 5_000;
+
+/** Hat dieser Spieler schon „Start“ getippt? */
+export function hatGestartet(z: InnereUhrZustand, id: SpielerId): boolean {
+  return (z.gestartet ?? []).includes(id);
+}
 
 function ansicht(z: InnereUhrZustand) {
   return {
@@ -171,6 +188,7 @@ function eigeneAnsicht(z: InnereUhrZustand, spieler: SpielerId) {
   return {
     eigeneWette: z.wetten[spieler] ?? null,
     teil: !dran ? null : wettetGerade(z, spieler) ? ('wette' as const) : ('messung' as const),
+    gestartet: hatGestartet(z, spieler),
   };
 }
 
@@ -204,6 +222,7 @@ export const innereUhr: Minispiel<InnereUhrZustand, InnereUhrAktion> = {
       schritt: 'messen',
       messungen: {},
       wetten: {},
+      gestartet: [],
       ergebnisse: [],
     };
   },
@@ -217,7 +236,12 @@ export const innereUhr: Minispiel<InnereUhrZustand, InnereUhrAktion> = {
         name: wetten ? 'wetten' : 'messen',
         offen: offen(z),
         geheim: true,
-        timerMs: wetten ? TIMER_MS.wetten : null,
+        // Bis „Start“ die übliche Uhr, danach keine: Die Zeit ist die Aufgabe (SPEC 6.16).
+        timerMs: wetten
+          ? TIMER_MS.wetten
+          : am !== undefined && hatGestartet(z, am)
+            ? null
+            : START_FRIST_MS,
       };
     }
     return { name: z.schritt, offen: [], geheim: false, timerMs: null };
@@ -236,6 +260,15 @@ export const innereUhr: Minispiel<InnereUhrZustand, InnereUhrAktion> = {
         return erfolg(
           nachEingabe({ ...z, messungen: { ...z.messungen, [aktion.spieler]: dauer } }),
         );
+      }
+      case 'gestartet': {
+        if (z.schritt !== 'messen') return fehler('falscher-schritt');
+        if (!offen(z).includes(aktion.spieler) || wettetGerade(z, aktion.spieler))
+          return fehler('nicht-offen');
+        if (hatGestartet(z, aktion.spieler)) return erfolg({ zustand: z });
+        return erfolg({
+          zustand: { ...z, gestartet: [...(z.gestartet ?? []), aktion.spieler] },
+        });
       }
       case 'wette': {
         if (z.schritt !== 'messen') return fehler('falscher-schritt');
@@ -264,7 +297,14 @@ export const innereUhr: Minispiel<InnereUhrZustand, InnereUhrAktion> = {
         if (naechste >= z.zielzeiten.length)
           return erfolg({ zustand: { ...z, schritt: 'fertig' } });
         return erfolg({
-          zustand: { ...z, index: naechste, schritt: 'messen', messungen: {}, wetten: {} },
+          zustand: {
+            ...z,
+            index: naechste,
+            schritt: 'messen',
+            messungen: {},
+            wetten: {},
+            gestartet: [],
+          },
         });
       }
       default:
@@ -280,6 +320,7 @@ export const innereUhr: Minispiel<InnereUhrZustand, InnereUhrAktion> = {
       teilnehmer: z.teilnehmer.filter((id) => id !== spieler),
       messungen: ohne(z.messungen),
       wetten: ohne(z.wetten),
+      gestartet: (z.gestartet ?? []).filter((id) => id !== spieler),
     };
     return z.schritt === 'messen' ? nachEingabe(neu) : { zustand: neu };
   },
@@ -307,10 +348,11 @@ export const innereUhr: Minispiel<InnereUhrZustand, InnereUhrAktion> = {
   zug(z, spieler) {
     const teil = eigeneAnsicht(z, spieler).teil;
     if (!teil) return null;
-    // Zum Messen bleibt Zeit für „Start“ und die längste Messung, die noch zählt.
-    return teil === 'wette'
-      ? { name: `wette-${z.index}`, timerMs: TIMER_MS.wetten }
-      : { name: `messung-${z.index}`, timerMs: MESSEN_FRIST_MS, festeZeit: true };
+    // Erst 30 s für „Start“ mit der üblichen Uhr, danach die längste Messung, die noch zählt.
+    if (teil === 'wette') return { name: `wette-${z.index}`, timerMs: TIMER_MS.wetten };
+    return hatGestartet(z, spieler)
+      ? { name: `messung-${z.index}`, timerMs: MESSEN_FRIST_MS, festeZeit: true }
+      : { name: `start-${z.index}`, timerMs: START_FRIST_MS };
   },
 
   zufallsAktion(z, kontext, zufall) {
@@ -321,6 +363,7 @@ export const innereUhr: Minispiel<InnereUhrZustand, InnereUhrAktion> = {
       const wette = zufallsWette(z.teilnehmer, kontext.chips[spieler] ?? 0, () => zufall.zahl());
       return { typ: 'wette', spieler, ...wette };
     }
+    if (!hatGestartet(z, spieler) && zufall.zahl() < 0.5) return { typ: 'gestartet', spieler };
     const ziel = (z.zielzeiten[z.index] ?? 10) * 1000;
     return { typ: 'messung', spieler, dauerMs: ziel * (0.6 + zufall.zahl() * 0.8) };
   },

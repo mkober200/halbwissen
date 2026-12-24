@@ -39,10 +39,27 @@ describe('Zeitrennen (DECISIONS.md „3 Aufgaben, Gesamtzeit“)', () => {
     expect(w.bonus).toEqual({ b: 150, c: 75 });
   });
 
-  it('hat niemand alles geschafft, gibt es keinen Ersten und keine Chips', () => {
-    const w = werteZeitrennen({ a: 17000, b: 24000, c: null }, ['a', 'b']);
-    expect(w.erste).toEqual([]);
-    expect(w.platz).toEqual({ a: 1, b: 2 });
-    expect(w.bonus).toEqual({});
+  it('hat niemand alles geschafft, gewinnt, wer die meisten Aufgaben schafft (Lars 24.12.2026)', () => {
+    // b ist langsamer, hat aber 2 Aufgaben geschafft, a nur eine.
+    const w = werteZeitrennen({ a: 17000, b: 24000, c: null }, ['a', 'b'], { a: 1, b: 2 });
+    expect(w.erste).toEqual(['b']);
+    expect(w.platz).toEqual({ b: 1, a: 2 });
+    // Nur Platz 1 bekommt Chips.
+    expect(w.bonus).toEqual({ b: 150 });
+    // Gleich viele geschafft: der Schnellere.
+    const gleich = werteZeitrennen({ a: 17000, b: 24000, c: 9000 }, ['a', 'b', 'c'], {
+      a: 2,
+      b: 2,
+      c: 1,
+    });
+    expect(gleich.erste).toEqual(['a']);
+    expect(gleich.reihe).toEqual(['a', 'b', 'c']);
+    expect(gleich.bonus).toEqual({ a: 150 });
+  });
+
+  it('wer alles schafft, bleibt vorn, auch vor dem mit mehr Tempo', () => {
+    const w = werteZeitrennen({ a: 40000, b: 9000 }, ['b'], { a: 3, b: 2 });
+    expect(w.erste).toEqual(['a']);
+    expect(w.bonus).toEqual({ a: 150 });
   });
 });

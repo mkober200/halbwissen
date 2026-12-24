@@ -63,4 +63,32 @@ describe('Fachgebiet: Rückmeldung nach dem Tipp (DECISIONS.md)', () => {
     await warte(RUECKMELDUNG_MS);
     expect(gesendet).toEqual([expect.objectContaining({ typ: 'antwort', spieler: 's1', wahl: 0 })]);
   });
+
+  it('zeigt ohne Antwort „Keine Antwort“ und graue Kästchen statt „falsch“ (Lars 24.12.2026)', async () => {
+    const start = fachgebiet.start(
+      { spieler: spielerListe(3), modus: 'einHandy' },
+      [thema],
+      new Zufall(1),
+    );
+    const antworten = (id: string): FachgebietAktion[] => [
+      { typ: 'wette', spieler: id, auf: null, einsatz: 0 },
+      ...[1, 2, 0].map((wahl) => ({ typ: 'antwort' as const, spieler: id, wahl, zeitMs: 3000 })),
+    ];
+    const zeitUm = (id: string) =>
+      Array.from({ length: 4 }, () => ({ typ: 'zeitAbgelaufen' as const, spieler: id }));
+    const { zustand } = spieleRunde(fachgebiet, start, spielerListe(3), [
+      ...antworten('s1'),
+      ...zeitUm('s2'),
+      ...antworten('s3'),
+    ]);
+    expect(zustand.schritt).toBe('aufloesung');
+    await render(
+      <FachgebietRunde zustand={zustand} spieler={spieler} pausiert={false} senden={() => {}} />,
+    );
+    await warte(3000);
+    expect(screen.getByText(/Keine Antwort/)).toBeTruthy();
+    expect(screen.getByTestId('fach-marken-s2-0-leer')).toBeTruthy();
+    expect(screen.queryByTestId('fach-marken-s2-0-falsch')).toBeNull();
+    expect(screen.getByTestId('fach-marken-s1-0-richtig')).toBeTruthy();
+  });
 });

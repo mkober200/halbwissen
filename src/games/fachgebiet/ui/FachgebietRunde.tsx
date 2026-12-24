@@ -25,6 +25,7 @@ import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
 import { istGleichstand } from '@/engine/siegerwette';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
+import { useTheme } from '@/ui/theme';
 import { symbol } from '@/ui/symbole';
 import { abstand, minusFlaeche, plusFlaeche, schriftfamilie, textAufFlaeche } from '@/ui/tokens';
 import { formatiereSekunden } from '@/ui/zahlen';
@@ -240,31 +241,53 @@ function TrefferMarken({
   testID?: string;
 }) {
   const { t } = useTranslation();
+  const { farben } = useTheme();
   const Haken = symbol.haken;
   const Kreuz = symbol.schliessen;
-  const treffer = richtig.map((r, i) => gewaehlt[i] !== null && gewaehlt[i] === r);
+  // Ohne Antwort: grauer, leerer Kasten statt Kreuz, denn „falsch“ stimmt dann nicht (Lars
+  // 24.12.2026, DECISIONS.md „Entscheidungen nach dem Lobby-Test“).
+  const treffer = richtig.map((r, i): 'richtig' | 'falsch' | 'leer' =>
+    gewaehlt[i] === null || gewaehlt[i] === undefined
+      ? 'leer'
+      : gewaehlt[i] === r
+        ? 'richtig'
+        : 'falsch',
+  );
   return (
     <View
       style={styles.marken}
       accessible
       accessibilityLabel={treffer
-        .map((ok, i) =>
-          t(ok ? 'fachgebiet.markeRichtig' : 'fachgebiet.markeFalsch', { nummer: i + 1 }),
+        .map((art, i) =>
+          t(
+            art === 'richtig'
+              ? 'fachgebiet.markeRichtig'
+              : art === 'falsch'
+                ? 'fachgebiet.markeFalsch'
+                : 'fachgebiet.markeLeer',
+            { nummer: i + 1 },
+          ),
         )
         .join(', ')}
       testID={testID}
     >
-      {treffer.map((ok, i) => (
+      {treffer.map((art, i) => (
         <View
           key={i}
-          style={[styles.marke, { backgroundColor: ok ? plusFlaeche : minusFlaeche }]}
-          testID={testID ? `${testID}-${i}-${ok ? 'richtig' : 'falsch'}` : undefined}
+          style={[
+            styles.marke,
+            {
+              backgroundColor:
+                art === 'richtig' ? plusFlaeche : art === 'falsch' ? minusFlaeche : farben.linien,
+            },
+          ]}
+          testID={testID ? `${testID}-${i}-${art}` : undefined}
         >
-          {ok ? (
+          {art === 'richtig' ? (
             <Haken size={12} color={textAufFlaeche} weight="bold" />
-          ) : (
+          ) : art === 'falsch' ? (
             <Kreuz size={12} color={textAufFlaeche} weight="bold" />
-          )}
+          ) : null}
         </View>
       ))}
     </View>
@@ -314,10 +337,14 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
         {reihenfolge.map((id) => {
           const s = spielerMitId(spieler, id);
           const wette = e.wetten[id];
-          const teile = [
-            t('fachgebiet.treffer', { anzahl: e.treffer[id] ?? 0, von: fragen.length }),
-            t('fachgebiet.sekunden', { zeit: formatiereSekunden(e.zeitMs[id] ?? 0) }),
-          ];
+          // Gar nichts getippt: „Keine Antwort“ statt „0 von 3 richtig“ (Lars 24.12.2026).
+          const nichts = (e.gewaehlt[id] ?? []).every((g) => g === null || g === undefined);
+          const teile = nichts
+            ? [t('fachgebiet.keineAntwort')]
+            : [
+                t('fachgebiet.treffer', { anzahl: e.treffer[id] ?? 0, von: fragen.length }),
+                t('fachgebiet.sekunden', { zeit: formatiereSekunden(e.zeitMs[id] ?? 0) }),
+              ];
           const opfer = e.geklaut?.[id];
           if (opfer) teile.push(t('joker.geklautVon', { name: spielerMitId(spieler, opfer).name }));
           const zuWette = wettText(t, spieler, wette, e.beste, e.geklaut);

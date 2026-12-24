@@ -14,7 +14,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { doppelterEinsatz, halbierteZeit } from '@/engine/joker';
+import { doppelterEinsatz, halbierteZeit, zeitHalbiertVon } from '@/engine/joker';
 import {
   aktuellerPlan,
   chaosAnkuendigen,
@@ -160,12 +160,19 @@ export default function Partie() {
 
   // Joker dieser Runde für Timer und Chip-Anzeigen (SPEC 8).
   const jokerRunde = z?.joker.runde;
+  const jokerSpieler = z?.spieler;
   const jokerWirkung = useMemo(
     () => ({
       halbiert: halbierteZeit(jokerRunde ? { runde: jokerRunde } : undefined),
+      halbiertVon: new Map(
+        [...zeitHalbiertVon(jokerRunde ? { runde: jokerRunde } : undefined)].map(([ziel, von]) => [
+          ziel,
+          jokerSpieler?.find((s) => s.id === von)?.name ?? '',
+        ]),
+      ),
       doppelt: doppelterEinsatz(jokerRunde ? { runde: jokerRunde } : undefined),
     }),
-    [jokerRunde],
+    [jokerRunde, jokerSpieler],
   );
 
   if (!z) return null;

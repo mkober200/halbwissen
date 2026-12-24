@@ -59,6 +59,23 @@ describe('Ganz ehrlich (DECISIONS.md)', () => {
     expect(zustand.ergebnisse[0]).toMatchObject({ jaAnzahl: 2, antworten: 2 });
   });
 
+  it('gibt erst ab 3 Antworten Chips (Lars 24.12.2026)', () => {
+    const zwei = spieleRunde(handAufsHerz, start(), spieler, [
+      abgabe('s1', true, 2),
+      { typ: 'zeitAbgelaufen', spieler: 's2' },
+      abgabe('s3', true, 2),
+      { typ: 'zeitAbgelaufen', spieler: 's4' },
+    ]);
+    expect(zwei.chips ?? {}).toEqual({});
+    const drei = spieleRunde(handAufsHerz, start(), spieler, [
+      abgabe('s1', true, 2),
+      abgabe('s2', false, 2),
+      abgabe('s3', true, 1),
+      { typ: 'zeitAbgelaufen', spieler: 's4' },
+    ]);
+    expect(drei.chips).toEqual({ s1: 100, s2: 100 });
+  });
+
   it('zeigt nie, wer Ja gesagt hat', () => {
     const z = spieleRunde(handAufsHerz, start(), spieler, [
       abgabe('s1', true, 1),

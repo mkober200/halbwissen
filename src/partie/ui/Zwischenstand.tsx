@@ -27,9 +27,12 @@ export function Zwischenstand({
   zustand: z,
   onWeiter,
   ich,
+  dauerMs = ZWISCHENSTAND_MS,
 }: {
   zustand: PartieZustand;
   onWeiter: () => void;
+  /** So lange steht der Zwischenstand; in der Lobby länger (`ZWISCHENSTAND_LOBBY_MS`). */
+  dauerMs?: number;
   /** Lobby: der eigene Spieler; der Klang richtet sich nach den eigenen Chips. */
   ich?: SpielerId;
 }) {
@@ -96,9 +99,9 @@ export function Zwischenstand({
   // Die Uhr läuft erst, wenn alle Diebe zurück sind.
   useEffect(() => {
     if (z.pausiert || szeneLaeuft) return;
-    const zeit = setTimeout(onWeiter, ZWISCHENSTAND_MS);
+    const zeit = setTimeout(onWeiter, dauerMs);
     return () => clearTimeout(zeit);
-  }, [z.pausiert, szeneLaeuft, onWeiter]);
+  }, [z.pausiert, szeneLaeuft, onWeiter, dauerMs]);
 
   return (
     <Block testID="zwischenstand">
@@ -154,7 +157,7 @@ export function Zwischenstand({
         </View>
       ) : null}
       {!z.pausiert && !szeneLaeuft ? (
-        <Fortschritt key={z.rundeIndex} dauerMs={ZWISCHENSTAND_MS} farbe={band.basis} />
+        <Fortschritt key={z.rundeIndex} dauerMs={dauerMs} farbe={band.basis} />
       ) : null}
       <WeiterKnopf
         titel={finaleNaechstes ? t('partie.zumFinale') : t('partie.weiter')}

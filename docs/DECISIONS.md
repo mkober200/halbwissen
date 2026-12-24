@@ -3666,3 +3666,45 @@ Format pro Eintrag:
   - **Finale in der Lobby:** Der Thema-Bildschirm sagt „Gleich setzt jeder auf seinem Handy geheim so viele Chips, wie er will.“ statt „reihum“.
   - Nicht nachstellbar und darum offen: Im Browser bei 1024×768 sollen Joker-Knopf und Chaos-Zeile die Karte „So gibt es Chips“ verdeckt haben. In der Web-Vorschau (1024×768 und 1024×650, mit Chaos-Zeile und Joker-Knopf) passt die Karte, bei wenig Höhe wird sie wie vorgesehen knapper. Die Warte-Uhr bei 0 (Schätz & Wette, Summen): Die Uhr kommt als Restzeit vom Host, der danach nur 1,5 Sekunden wartet. Bleibt sie länger auf 0, liefen die Uhren des Host-Geräts zu spät (Fenster oder App im Hintergrund).
 - **Begründung:** Lobby-Nachtest 24.12.2026: Gabi trat im Finale bei, setzte alle 1.020 Chips und gewann die Partie, ohne ein Spiel gespielt zu haben; der Hinweis versprach „Beim nächsten Spiel“. SPEC 4.6 sagt „zur nächsten Runde“, aber nichts zum Finale; zuschauen passt zum Hinweis und verhindert den Sieg ohne Spiel (Vorgabe der Koordinatorin, an Lars berichtet).
+
+## 2026-12-24 · Entscheidungen nach dem Lobby-Test
+
+- **Betrifft:** Exot („Zählt das?“), Halbe-halbe, Finale (Aufdecken), Endstand bei Gleichstand an der Spitze (DECISIONS „Podium: keine zwei ersten Plätze“), Ganz ehrlich, Innere Uhr (SPEC 6.16, „Uhr auch beim Warten (Lobby)“), Zwischenstand in der Lobby (SPEC 4.4), Fünf Hinweise in der Lobby („Fünf Hinweise ohne Abzug“, Testrunde 22.12. abends), Ehrungen („Rollen mit dem Podium, etwa fünf“), Joker „Zeit halbieren“ (SPEC 8), Buchstabensalat und Was fehlt? („Merk dir das und Buchstabensalat: Erster nur, wer alles schafft“), Glaubst du mir? (Sprecher ohne Entscheidung, 19.12.), Erfundene Wahrheit (zweiter Köder, 21.12.), Fachgebiet (Auflösung); Anleitung, Spielkarten
+- **Entscheidung:**
+  - **a) Exot:** Steht eine Antwort nicht in der Liste und stimmt niemand ab (Lobby) oder entscheidet die Runde nicht (Ein Handy, Zeit um), zählt sie nicht. Sonst wie bisher: Mehrheit, bei Gleichstand zählt es. Top-10-Liste unverändert.
+  - **b) Halbe-halbe:** Wer keine Karte legt, bekommt nichts. Die anderen der Gruppe bekommen ihren Teil wie bei „alle teilen“; nimmt einer, bekommt er wie bisher den ganzen Topf. In der Auflösung steht bei ihm „keine Karte“.
+  - **c) Finale:** Ab 7 Spielern deckt die App die Einsätze von selbst auf, eine Sekunde pro Spieler (Pause hält an). Bis 6 Spieler weiter per Tipp.
+  - **d) Gleichstand an der Spitze:** Die Regel bleibt (Stechen, dann Chips vor dem Finale, zuletzt Los). Unter dem Sieger steht jetzt, was entschieden hat: „Gleich viele Chips an der Spitze: Das Stechen hat entschieden.“ / „… Vor dem Finale lag Ben vorn.“ / „… Das Los hat entschieden.“
+  - **e) Ganz ehrlich:** Chips für die Schätzung gibt es erst ab 3 abgegebenen Antworten. Darunter steht „Weniger als 3 Antworten: diesmal keine Chips.“
+  - **f) „Alles doppelt“** verdoppelt weiter auch gewonnene Wetten. **k)** Geteilte Preise werden weiter auf 5 abgerundet.
+  - **g) Innere Uhr:** Für „Start“ hat jeder 30 Sekunden, mit der üblichen Uhr wie in den anderen Spielen (die Hausregel „Tempo“ gilt). Wer nicht startet, hat keine Eingabe (SPEC 4.7), seine Wette bleibt. Nach „Start“ verschwindet die Uhr wie bisher; die längste Messung, die zählt, bleibt 60 Sekunden. In der Lobby meldet das Handy dem Host den Start (Aktion `gestartet`); danach zählt der Host nur noch die Messung (60 + 5 Sekunden, ohne Anzeige). Wartende sehen weiter keine Uhr.
+  - **h) Zwischenstand in der Lobby:** 7 Sekunden statt 5 (nach Trommelwirbel und Taschendieb-Szene). Am einen Handy bleibt es bei 5.
+  - **i) Fünf Hinweise in der Lobby:** Nach dem eigenen Tipp steht nur „Richtig!“ oder „Leider daneben“, die Lösung erst in der Auflösung. Sie verlässt den Host vorher nicht mehr.
+  - **j) Schnellster Daumen** geht wie Zocker und Abräumer immer an den mit den meisten Skill-Siegen und zählt bei der Verteilung nicht mit.
+  - **l) Zeit halbieren:** Ist der Getroffene dran, steht oben kurz „Mia hat deine Zeit halbiert!“ (am einen Handy nach dem Aufdecken, in der Lobby auf seinem Handy).
+  - **m) Buchstabensalat und Was fehlt?:** Wer alles schafft, liegt weiter immer vorn. Schafft niemand alles, gewinnt, wer die meisten Aufgaben geschafft hat, bei Gleichstand der Schnellere: Er bekommt die Chips von Platz 1, Siegerwetten auf ihn gewinnen, die anderen bekommen nichts. In der Auflösung steht bei ihm „niemand hat alles geschafft, die meisten Aufgaben“. Hinter denen, die alles geschafft haben, wird ebenso nach geschafften Aufgaben und dann nach Zeit geordnet.
+  - **n) Glaubst du mir?:** Wählt der Sprecher nichts, fällt der Durchgang weg: Niemand setzt (die Wetten kommen erst nach dem Sprecher), der Sprecher bekommt nichts. Die Auflösung zeigt die Behauptung mit Lösung und „Ben hat nichts gesagt.“ Ersetzt „Läuft die Zeit ab, sagt er die Wahrheit“ (19.12.).
+  - **o) Erfundene Wahrheit:** Beim Wählen steht immer „Eine Bedeutung ist wahr. Zwei Bedeutungen sind falsch.“ statt „eine hat Cleo erfunden, eine ist ein Köder“. Der zweite Köder bei leerem Erfinden bleibt.
+  - **p) Fachgebiet:** Wer gar nichts getippt hat, liest in der Auflösung „Keine Antwort“ statt „0 von 3 richtig“; unbeantwortete Fragen haben ein graues, leeres Kästchen statt eines Kreuzes. Chips unverändert.
+  - Anleitung: Timer (Innere Uhr), Joker (Hinweis), Sonderregeln (Halbe-halbe, Ganz ehrlich, Glaubst du mir?), Lobby (7 Sekunden, Fünf Hinweise), Finale (Aufdecken ab 7), Ende (was entscheidet), Was fehlt? und Buchstabensalat.
+  - Spielkarte „Innere Uhr“:
+    - Prinzip: Stoppe genau nach der genannten Zeit, ohne Uhr.
+    - 1. Lies die Zielzeit und setze Chips auf den, der am genauesten stoppt. 2. Tippe innerhalb von 30 Sekunden auf Start, dann verschwindet die Uhr. 3. Tippe auf Stopp, wenn die Zeit um ist.
+    - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Ganz ehrlich“:
+    - Prinzip: Wie viele von euch haben das schon einmal gemacht?
+    - 1. Lies die Frage. 2. Tippe geheim Ja oder Nein. 3. Schätze, wie viele Ja sagen, dich mitgezählt.
+    - Chips: Genau richtig +100. Ab 6 Spielern auch um eins daneben +50. Chips gibt es erst ab 3 Antworten.
+  - Spielkarte „Halbe-halbe“:
+    - Prinzip: Teilt ihr, oder nimmt einer alles?
+    - 1. Die App teilt euch in Paare, bei ungerader Spielerzahl gibt es eine Dreiergruppe. Jede Gruppe hat einen Topf: 200 Chips für ein Paar, 300 für eine Dreiergruppe. 2. Verhandelt 45 Sekunden laut, wer wie viel bekommt, zum Beispiel 90 und 110 Chips. Stellt die Aufteilung ein. Dann legt jeder verdeckt eine Karte ab: Teilen oder Nehmen. 3. Die Karten werden umgedreht. Zwei Runden mit neuen Gruppen.
+    - Chips: Alle teilen: Jeder bekommt seinen ausgehandelten Teil. Nimmt genau einer: Er bekommt den ganzen Topf, die anderen nichts. Nehmen mehrere: Keiner bekommt etwas. Keine Karte gelegt: nichts.
+  - Spielkarte „Buchstabensalat“:
+    - Prinzip: Ordne die Buchstaben zum richtigen Wort.
+    - 1. Setze Chips auf den, der am schnellsten ist. 2. Tippe die gemischten Buchstaben in der richtigen Reihenfolge an. Tippst du einen noch einmal an, ist er wieder weg. 3. 3 Wörter hintereinander (am einen Handy ab 6 Spielern 2). Je schwerer die Stufe, desto länger die Wörter. Die Zeiten werden zusammengezählt.
+    - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Nicht alles geschafft: nichts. Schafft niemand alles, gewinnt, wer am meisten schafft. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Was fehlt?“:
+    - Prinzip: Vergleiche zwei Gruppen und finde, was fehlt.
+    - 1. Setze Chips auf den, der am schnellsten ist. 2. Oben stehen Symbole (Leicht 12, Mittel 16, Schwer 20), unten dieselben ohne eines. Merken musst du dir nichts. 3. Tippe oben an, was unten fehlt. 3-mal (am einen Handy ab 6 Spielern 2-mal). Die Zeiten werden zusammengezählt.
+    - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Nicht alles geschafft: nichts. Schafft niemand alles, gewinnt, wer am meisten schafft. Wetten: richtig doppelt, falsch weg.
+- **Begründung:** Lars am 24.12.2026 auf die Fragen a bis p der Zusammenfassung des Lobby-Tests: „a2,b2,c3,d2,e2,f1,g …,h2 aber 7 sekunden,i2,j2,k1,l2,m2,n2,o2,p2“, zu g: „g sollte man 30 sekunden haben aber da sollte das wie bei den anderen spoielen sein“. Bei h hatte die Empfehlung 8 Sekunden genannt; Lars wollte 7.

@@ -49,3 +49,28 @@ export function rangliste(
   });
   return plaetze;
 }
+
+/** Warum Platz 1 bei gleichen Chips an der Spitze an genau diesen Spieler ging. */
+export type SiegGrund = 'stechen' | 'vorFinale' | 'los';
+
+/**
+ * Grund für den Sieg, wenn an der Spitze mehrere gleich viele Chips haben; sonst null. Er steht
+ * im Endstand unter „Ben gewinnt!“ (Lars 24.12.2026, DECISIONS.md „Entscheidungen nach dem
+ * Lobby-Test“). Gleiche Reihenfolge der Regeln wie `rangliste`.
+ */
+export function siegGrund(
+  spieler: readonly Spieler[],
+  chipsVorFinale: Readonly<Record<SpielerId, number>> | null,
+  stechenSieger: SpielerId | null,
+  imStechen: readonly SpielerId[] = [],
+): SiegGrund | null {
+  const oben = stechenNoetig(spieler);
+  if (oben.length < 2) return null;
+  if (stechenSieger && oben.includes(stechenSieger)) return 'stechen';
+  const bisZuletzt = oben.filter((id) => imStechen.includes(id));
+  if (bisZuletzt.length === 1) return 'stechen';
+  const kandidaten = bisZuletzt.length > 1 ? bisZuletzt : oben;
+  const vorFinale = kandidaten.map((id) => chipsVorFinale?.[id] ?? 0);
+  const max = Math.max(...vorFinale);
+  return vorFinale.filter((v) => v === max).length === 1 ? 'vorFinale' : 'los';
+}

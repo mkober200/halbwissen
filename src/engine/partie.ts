@@ -31,7 +31,7 @@ import type {
   Schwierigkeit,
   Statistik,
 } from './minispiel';
-import { type Platz, rangliste, stechenNoetig } from './rangliste';
+import { type Platz, rangliste, type SiegGrund, siegGrund, stechenNoetig } from './rangliste';
 import {
   NACHRUECKEN_MINDESTENS,
   RETTUNGSRING,
@@ -138,6 +138,8 @@ export type PartieZustand = {
   stechenFragen: SchaetzFrage[];
   stechen: StechenZustand | null;
   endstand: Platz[] | null;
+  /** Gleich viele Chips an der Spitze: warum Platz 1 an den Sieger ging. Fehlt = kein Gleichstand. */
+  siegGrund?: SiegGrund | null;
   /** Gesammelte Werte für die Awards (Phase 7). */
   statistik: Record<SpielerId, Record<string, number>>;
   /** Joker der Spieler und die in dieser Runde eingesetzten (SPEC 8). */
@@ -530,6 +532,12 @@ function zumEndstand(zuvor: PartieZustand, sieger: SpielerId | null): PartieZust
       z.chipsVorFinale,
       sieger,
       new Zufall(z.zufall).mischen(z.spieler.map((s) => s.id)),
+      z.stechen ? nochImStechen(z.stechen) : [],
+    ),
+    siegGrund: siegGrund(
+      z.spieler,
+      z.chipsVorFinale,
+      sieger,
       z.stechen ? nochImStechen(z.stechen) : [],
     ),
   };

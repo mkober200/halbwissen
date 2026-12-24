@@ -1,5 +1,5 @@
 import { formatiereZahl } from '@/ui/zahlen';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -156,10 +156,24 @@ function Antwort({
   );
 }
 
-/** Einsätze nacheinander aufdecken, vom Letzten zum Ersten (SPEC 7 Schritt 4). */
-function Aufdecken({ zustand: z, spieler, senden }: Props) {
+/** Ab so vielen Spielern deckt die App die Einsätze von selbst auf (Lars 24.12.2026). */
+export const FINALE_SELBST_AB = 7;
+/** Abstand zwischen zwei Einsätzen beim Aufdecken von selbst. */
+export const FINALE_AUFDECKEN_MS = 1_000;
+
+/**
+ * Einsätze nacheinander aufdecken, vom Letzten zum Ersten (SPEC 7 Schritt 4). Bis 6 Spieler per
+ * Tipp, ab 7 von selbst etwa einer pro Sekunde (DECISIONS.md „Entscheidungen nach dem Lobby-Test“).
+ */
+function Aufdecken({ zustand: z, spieler, senden, pausiert }: Props) {
   const { t } = useTranslation();
   const [offen, setOffen] = useState(0);
+  const vonSelbst = z.aufdeckung.length >= FINALE_SELBST_AB;
+  useEffect(() => {
+    if (!vonSelbst || pausiert || offen >= z.aufdeckung.length) return;
+    const zeit = setTimeout(() => setOffen((n) => n + 1), FINALE_AUFDECKEN_MS);
+    return () => clearTimeout(zeit);
+  }, [vonSelbst, pausiert, offen, z.aufdeckung.length]);
   // Sehr knapp entfällt die Quelle, damit alle Einsätze auf den Bildschirm passen.
   const sehrEng = useSehrEng();
   const frage = z.frage;
@@ -202,7 +216,7 @@ function Aufdecken({ zustand: z, spieler, senden }: Props) {
       </Zeilen>
       {alle ? (
         <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
-      ) : (
+      ) : vonSelbst ? null : (
         <Knopf
           titel={t('finale.naechster', {
             name: spielerMitId(spieler, z.aufdeckung[offen]?.spieler ?? '').name,

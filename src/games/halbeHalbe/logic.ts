@@ -30,6 +30,11 @@ export type HalbeHalbeZustand = {
   festgelegt?: SpielerId[];
   /** Geheim bis zur Auflösung. */
   wahlen: Record<SpielerId, Wahl>;
+  /**
+   * Wer in dieser Runde keine Karte gelegt hat (Zeit um): bekommt nichts, zählt für die anderen
+   * wie „Teilen“ (Lars 24.12.2026). Fehlt in älteren Ständen = niemand.
+   */
+  ohneKarte?: SpielerId[];
   verlauf: ChipAenderung[];
 };
 
@@ -131,13 +136,14 @@ export function anteileDerGruppe(
 
 /**
  * Chips einer Gruppe: Teilen alle, bekommt jeder seinen ausgehandelten Anteil (ohne Absprache
- * 100). Nimmt genau einer, bekommt er den ganzen Topf, die anderen nichts. Nehmen mehrere,
+ * 100); wer keine Karte gelegt hat, bekommt nichts, die anderen ihren Teil. Nimmt genau einer, bekommt er den ganzen Topf, die anderen nichts. Nehmen mehrere,
  * bekommt keiner etwas.
  */
 export function werteGruppe(
   gruppe: readonly SpielerId[],
   wahlen: Readonly<Record<SpielerId, Wahl>>,
   anteile?: Readonly<Record<SpielerId, number>>,
+  ohneKarte: readonly SpielerId[] = [],
 ): { ausgang: Ausgang; nehmer: SpielerId[]; chips: Record<SpielerId, number> } {
   const teile = anteileDerGruppe(gruppe, anteile);
   const nehmer = gruppe.filter((id) => wahlen[id] === 'nehmen');
@@ -147,7 +153,9 @@ export function werteGruppe(
   for (const id of gruppe) {
     chips[id] =
       ausgang === 'geteilt'
-        ? teile[id]!
+        ? ohneKarte.includes(id)
+          ? 0
+          : teile[id]!
         : ausgang === 'genommen' && id === nehmer[0]
           ? topf(gruppe)
           : 0;
@@ -198,7 +206,9 @@ function offene(z: HalbeHalbeZustand): SpielerId[] {
 function aufloesen(z: HalbeHalbeZustand): Schrittergebnis<HalbeHalbeZustand> {
   const chips: Record<SpielerId, number> = {};
   for (const g of aktuelle(z)) {
-    for (const [id, wert] of Object.entries(werteGruppe(g, z.wahlen, z.anteile).chips)) {
+    for (const [id, wert] of Object.entries(
+      werteGruppe(g, z.wahlen, z.anteile, z.ohneKarte).chips,
+    )) {
       if (wert > 0) chips[id] = wert;
     }
   }
@@ -221,13 +231,15 @@ export function ansicht(z: HalbeHalbeZustand) {
       /** Die ausgehandelte Aufteilung (vor dem Festlegen: gleich verteilt). */
       anteile: anteileDerGruppe(g, z.anteile),
       festgelegt: g.some((id) => (z.festgelegt ?? []).includes(id)),
-      ...(aufgeloest ? werteGruppe(g, z.wahlen, z.anteile) : {}),
+      ...(aufgeloest ? werteGruppe(g, z.wahlen, z.anteile, z.ohneKarte) : {}),
     })),
     /** Wer noch wählen muss (Lobby: alle anderen warten). */
     offen: halbeHalbe.schritt(z).offen,
     gewaehlt: Object.keys(z.wahlen),
     /** Aufgedeckte Karten, erst in der Auflösung. */
     karten: aufgeloest ? z.wahlen : ({} as Record<SpielerId, Wahl>),
+    /** Wer keine Karte gelegt hat, erst in der Auflösung. */
+    keineKarte: aufgeloest ? (z.ohneKarte ?? []) : [],
     verlauf: z.verlauf,
   };
 }
@@ -239,7 +251,7 @@ export const halbeHalbe: Minispiel<HalbeHalbeZustand, HalbeHalbeAktion> = {
   langsam: true,
   amStueck: true,
   einstieg: false,
-  geheimeSchluessel: ['wahlen'],
+  geheimeSchluessel: ['wahlen', 'ohneKarte'],
 
   inhaltsbedarf: () => 0,
 
@@ -329,9 +341,13 @@ export const halbeHalbe: Minispiel<HalbeHalbeZustand, HalbeHalbeAktion> = {
           return erfolg({ zustand: legeFest(z, gruppe, gleichVerteilt(gruppe)) });
         }
         if (z.schritt !== 'waehlen') return fehler('falscher-schritt');
-        // Wer nicht wählt, teilt (jeder nur für sich).
+        // Wer keine Karte legt, bekommt nichts; für die anderen zählt es wie „Teilen“.
         if (!halbeHalbe.schritt(z).offen.includes(aktion.spieler)) return fehler('nicht-offen');
-        const neu = { ...z, wahlen: { ...z.wahlen, [aktion.spieler]: 'teilen' as const } };
+        const neu = {
+          ...z,
+          wahlen: { ...z.wahlen, [aktion.spieler]: 'teilen' as const },
+          ohneKarte: [...(z.ohneKarte ?? []), aktion.spieler],
+        };
         return erfolg(offene(neu).length === 0 ? aufloesen(neu) : { zustand: neu });
       }
       case 'weiter':
@@ -348,6 +364,7 @@ export const halbeHalbe: Minispiel<HalbeHalbeZustand, HalbeHalbeAktion> = {
                   runde: z.runde + 1,
                   schritt: 'verhandeln',
                   wahlen: {},
+                  ohneKarte: [],
                   anteile: {},
                   festgelegt: [],
                 }
@@ -378,7 +395,7 @@ export const halbeHalbe: Minispiel<HalbeHalbeZustand, HalbeHalbeAktion> = {
     if (z.schritt !== 'aufloesung') return null;
     const liste: Record<SpielerId, Posten[]> = {};
     for (const g of aktuelle(z)) {
-      const { ausgang, chips } = werteGruppe(g, z.wahlen, z.anteile);
+      const { ausgang, chips } = werteGruppe(g, z.wahlen, z.anteile, z.ohneKarte);
       for (const id of g) {
         const betrag = chips[id] ?? 0;
         if (betrag > 0)
@@ -421,6 +438,8 @@ export const halbeHalbe: Minispiel<HalbeHalbeZustand, HalbeHalbeAktion> = {
             ...Object.fromEntries(Object.keys(z.wahlen).map((id) => [id, 'teilen' as Wahl])),
             ...(spieler ? nurEigene(z.wahlen, spieler) : {}),
           },
+      // Wer keine Karte gelegt hat, steht erst in der Auflösung fest.
+      ohneKarte: aufgeloest ? z.ohneKarte : (z.ohneKarte ?? []).filter((id) => id === spieler),
     };
   },
 

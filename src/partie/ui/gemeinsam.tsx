@@ -43,7 +43,7 @@ import {
 import { Weitergabe } from '@/ui/Weitergabe';
 import { formatiereZahl } from '@/ui/zahlen';
 import { useBewegungReduziert, useSchriftFaktor } from '@/ui/zugang';
-import { useJokerWirkung } from './JokerKontext';
+import { useHalbiertHinweis, useJokerWirkung } from './JokerKontext';
 import { usePosten } from './PostenKontext';
 import { useLobbyZug } from './LobbyZugKontext';
 import { useWartenAuf } from './WeiterKontext';
@@ -150,6 +150,8 @@ export function Reihum({
   // Joker „Zeit halbieren“: dieser Spieler hat in der Runde nur die halbe Zeit (SPEC 8).
   const { halbiert } = useJokerWirkung();
   const dauerMs = halbierbar ? jokerTimer(timerMs, spieler.id, halbiert) : timerMs;
+  // Der Getroffene erfährt es beim Aufdecken (DECISIONS.md „Entscheidungen nach dem Lobby-Test“).
+  useHalbiertHinweis(spieler.id, halbierbar && aufgedeckt && timerMs !== null);
   // Was schon eingetippt ist, zählt beim Zeitende (DECISIONS.md „Timer: genug Zeit und Eingetipptes zählt“).
   const zeitende = useZeitende();
   useAbgabeVorFristende(zeitende.abgeben, lobby?.frist?.endet ?? null, lobby?.frist?.name ?? null);

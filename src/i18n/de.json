@@ -352,7 +352,7 @@
       "name": "Innere Uhr",
       "prinzip": "Stoppe genau nach der genannten Zeit, ohne Uhr.",
       "schritt1": "Lies die Zielzeit und setze Chips auf den, der am genauesten stoppt.",
-      "schritt2": "Tippe auf Start, dann verschwindet die Uhr.",
+      "schritt2": "Tippe innerhalb von 30 Sekunden auf Start, dann verschwindet die Uhr.",
       "schritt3": "Tippe auf Stopp, wenn die Zeit um ist.",
       "chips": "Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg."
     },
@@ -370,7 +370,7 @@
       "schritt1": "Lies die Frage.",
       "schritt2": "Tippe geheim Ja oder Nein.",
       "schritt3": "Schätze, wie viele Ja sagen, dich mitgezählt.",
-      "chips": "Genau richtig +100. Ab 6 Spielern auch um eins daneben +50."
+      "chips": "Genau richtig +100. Ab 6 Spielern auch um eins daneben +50. Chips gibt es erst ab 3 Antworten."
     },
     "fachgebiet": {
       "name": "Fachgebiet",
@@ -439,7 +439,7 @@
       "schritt1": "Setze Chips auf den, der am schnellsten ist.",
       "schritt2": "Tippe die gemischten Buchstaben in der richtigen Reihenfolge an. Tippst du einen noch einmal an, ist er wieder weg.",
       "schritt3": "3 Wörter hintereinander (am einen Handy ab 6 Spielern 2). Je schwerer die Stufe, desto länger die Wörter. Die Zeiten werden zusammengezählt.",
-      "chips": "Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg."
+      "chips": "Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Nicht alles geschafft: nichts. Schafft niemand alles, gewinnt, wer am meisten schafft. Wetten: richtig doppelt, falsch weg."
     },
     "ruhigeHand": {
       "name": "Ruhige Hand",
@@ -467,7 +467,7 @@
       "schritt1": "Setze Chips auf den, der am schnellsten ist.",
       "schritt2": "Oben stehen Symbole (Leicht 12, Mittel 16, Schwer 20), unten dieselben ohne eines. Merken musst du dir nichts.",
       "schritt3": "Tippe oben an, was unten fehlt. 3-mal (am einen Handy ab 6 Spielern 2-mal). Die Zeiten werden zusammengezählt.",
-      "chips": "Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg."
+      "chips": "Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Nicht alles geschafft: nichts. Schafft niemand alles, gewinnt, wer am meisten schafft. Wetten: richtig doppelt, falsch weg."
     },
     "finale": {
       "name": "Alles auf eine Karte",
@@ -598,7 +598,7 @@
       "schritt1": "Die App teilt euch in Paare, bei ungerader Spielerzahl gibt es eine Dreiergruppe. Jede Gruppe hat einen Topf: 200 Chips für ein Paar, 300 für eine Dreiergruppe.",
       "schritt2": "Verhandelt 45 Sekunden laut, wer wie viel bekommt, zum Beispiel 90 und 110 Chips. Stellt die Aufteilung ein. Dann legt jeder verdeckt eine Karte ab: Teilen oder Nehmen.",
       "schritt3": "Die Karten werden umgedreht. Zwei Runden mit neuen Gruppen.",
-      "chips": "Alle teilen: Jeder bekommt seinen ausgehandelten Teil. Nimmt genau einer: Er bekommt den ganzen Topf, die anderen nichts. Nehmen mehrere: Keiner bekommt etwas.",
+      "chips": "Alle teilen: Jeder bekommt seinen ausgehandelten Teil. Nimmt genau einer: Er bekommt den ganzen Topf, die anderen nichts. Nehmen mehrere: Keiner bekommt etwas. Keine Karte gelegt: nichts.",
       "lobby": {
         "schritt2": "Verhandelt 45 Sekunden laut, wer wie viel bekommt, zum Beispiel 90 und 110 Chips. Stellt die Aufteilung ein. Dann legt jeder auf seinem Handy verdeckt eine Karte ab: Teilen oder Nehmen."
       }
@@ -806,7 +806,7 @@
       "p2": "Jede Runde ist ein Minispiel. Eine Walze lost es aus (Tippen überspringt), danach erklärt eine Spielkarte, wie es geht. Kennen alle das Spiel schon, kommt nur ein kurzes Banner, außer in einer Chaos-Runde. Das „?“ zeigt die Anleitung jederzeit.",
       "p3": "Nach jeder Runde seht ihr, wer Chips gewonnen oder verloren hat, und den Zwischenstand.",
       "p4": "Hausregeln: Tippt beim Einrichten auf „Hausregeln ändern“. Dort könnt ihr die Joker ausschalten, Spiele oder ganze Säulen abwählen, das Tempo ändern (0,75×, normal oder 1,5× Zeit; wo die Zeit selbst die Aufgabe ist, bleibt sie gleich), die Startchips wählen (500, 1.000, 1.500 oder 2.000), die Chaos-Runden einstellen (Aus, Auto oder 1 bis 5) und einen Wortfilter für Schimpfwörter einschalten. Abgewählte Spiele kommen nie, auch nicht per Veto. Ohne Vollversion könnt ihr bis zu 5 Spiele abwählen, mit Vollversion so viele, wie ihr wollt, auch bis auf ein einziges Spiel. Ohne eigene Rundenzahl wird die Partie kürzer, wenn weniger Spiele an sind als Runden. Das Handy merkt sich die Hausregeln. In der Lobby stellt sie der Host ein, alle sehen sie im Warteraum. Übernimmt ein anderer die Spielleitung, gelten sie weiter.",
-      "p5": "Timer: In den letzten 5 Sekunden vibriert das Handy jede Sekunde (abschaltbar in den Einstellungen). Läuft die Zeit beim Wetten ab, setzt du nichts, darfst aber noch antworten. Beim Chipturm gibt es keine feste Zeit: Tippt 45 Sekunden lang niemand, ist der Zug vorbei und der Turm zählt, wie er steht. Jeder Tipp fängt die 45 Sekunden neu an, die Uhr erscheint erst in den letzten 15 Sekunden."
+      "p5": "Timer: In den letzten 5 Sekunden vibriert das Handy jede Sekunde (abschaltbar in den Einstellungen). Läuft die Zeit beim Wetten ab, setzt du nichts, darfst aber noch antworten. Beim Chipturm gibt es keine feste Zeit: Tippt 45 Sekunden lang niemand, ist der Zug vorbei und der Turm zählt, wie er steht. Jeder Tipp fängt die 45 Sekunden neu an, die Uhr erscheint erst in den letzten 15 Sekunden. Bei Innere Uhr hast du 30 Sekunden, um auf „Start“ zu tippen; sonst hast du diesmal keine Zeit gestoppt."
     },
     "chips": {
       "titel": "Chips und Einsätze",
@@ -825,7 +825,7 @@
     },
     "joker": {
       "titel": "Joker",
-      "p1": "Jeder zieht zu Beginn eine Joker-Karte. Zeit halbieren: Ein Gegner hat nur die halbe Zeit (nur Schätz & Wette, Fachgebiet und Höher oder tiefer). Taschendieb: Du spielst normal mit und nimmst einem Gegner die Hälfte von dem weg, was er in der Runde gewinnt, höchstens 300. Doppelter Einsatz: Deine Gewinne der Runde zählen doppelt, Verluste einfach; in der Chaos-Runde „Alles doppelt“ zählen deine Gewinne dreifach. Veto: Das angesagte Spiel wird gegen ein anderes getauscht.",
+      "p1": "Jeder zieht zu Beginn eine Joker-Karte. Zeit halbieren: Ein Gegner hat nur die halbe Zeit (nur Schätz & Wette, Fachgebiet und Höher oder tiefer); wenn er dran ist, sieht er kurz, wer sie ihm halbiert hat. Taschendieb: Du spielst normal mit und nimmst einem Gegner die Hälfte von dem weg, was er in der Runde gewinnt, höchstens 300. Doppelter Einsatz: Deine Gewinne der Runde zählen doppelt, Verluste einfach; in der Chaos-Runde „Alles doppelt“ zählen deine Gewinne dreifach. Veto: Das angesagte Spiel wird gegen ein anderes getauscht.",
       "p2": "Einsetzen: vor einer Runde auf der Spielkarte oder im Banner „Joker einsetzen“ tippen. Einmal pro Partie, nie im Finale.",
       "p3": "Ohne Joker spielen: in den Hausregeln ausschalten."
     },
@@ -840,28 +840,29 @@
       "p1": "Schätz & Wette: 3 Fragen, bei jeder setzt du neu.",
       "p2": "Summen: Der Summer sieht 2 bekannte Songs und darf bis zu 5-mal neue holen. Ist der gerufene Titel nur fast richtig, zum Beispiel „Break Free“ statt „I Want to Break Free“, bekommen Rater und Summer je 50 statt 100 Chips.",
       "p3": "Top-10-Liste und Exot: Tippfehler erkennt die App selbst, zum Beispiel „Duseldorff“ für Düsseldorf. Liegt es weiter daneben, entscheidet ihr mit „Zählt das?“.",
-      "p4": "Hier kann man Chips verlieren: Wundertüte (mehr geboten, als drin ist) und Der Topf (viel gegeben, die anderen wenig). Bei Halbe-halbe geht leer aus, wer teilt, während ein anderer nimmt; nehmen mehrere, bekommt keiner etwas."
+      "p4": "Hier kann man Chips verlieren: Wundertüte (mehr geboten, als drin ist) und Der Topf (viel gegeben, die anderen wenig). Bei Halbe-halbe geht leer aus, wer teilt, während ein anderer nimmt; nehmen mehrere, bekommt keiner etwas. Wer keine Karte legt, bekommt nichts.",
+      "p5": "Ganz ehrlich: Chips für die Schätzung gibt es erst, wenn mindestens 3 geantwortet haben. Glaubst du mir?: Wählt der Sprecher nichts, fällt der Durchgang weg, und niemand setzt."
     },
     "lobby": {
       "titel": "In der Lobby",
       "p1": "Alle spielen gleichzeitig am eigenen Handy, darum geht es schneller. Einige Spiele sind dort kürzer: je 2 Fragen bei „Wer von uns …?“, „Ganz ehrlich“ und „Kennst du mich?“, 2 Sprecher bei „Glaubst du mir?“, 2 Summer bei Summen, beim Geräuschemacher 2 statt 3 Geräuschemacher, 2 Begriffe bei Erfundene Wahrheit. Beim Zeitstrahl bekommen alle dieselben Ereignisse, höchstens 7. Bei Höher oder tiefer spielt jeder seine Serie im eigenen Tempo; wer am weitesten kam, seht ihr am Ende.",
-      "p2": "Der Host führt durch die Partie: Er tippt auf „Weiter“, und alle Handys gehen mit. Vor jedem Spiel liest jeder die Spielkarte und tippt auf „Ich bin bereit“. Sind alle bereit, geht es los. Nach 30 Sekunden kann der Host auf „Trotzdem starten“ tippen. Joker: Der Host tippt auf „Joker ziehen“, dann zieht jeder am eigenen Handy.",
+      "p2": "Der Host führt durch die Partie: Er tippt auf „Weiter“, und alle Handys gehen mit. Vor jedem Spiel liest jeder die Spielkarte und tippt auf „Ich bin bereit“. Sind alle bereit, geht es los. Nach 30 Sekunden kann der Host auf „Trotzdem starten“ tippen. Der Zwischenstand bleibt 7 Sekunden stehen. Joker: Der Host tippt auf „Joker ziehen“, dann zieht jeder am eigenen Handy.",
       "p2b": "Offline: Ist ein Handy 10 Sekunden nicht verbunden, setzt sein Spieler aus, und niemand wartet auf ihn. Ist es wieder da, spielt er ab dem nächsten Spiel mit seinen Chips weiter. Nur wenn sonst weniger als 3 Spieler übrig wären, bleibt er dabei. Der Bildschirm bleibt in der Lobby an.",
       "p4": "Umrisse & Flaggen: Tippe eine von vier Antworten an. 15 Sekunden, ein Versuch. Richtig +20, dazu bis +20 für Tempo. 6 Bilder; wer am Ende die meisten Chips hat, bekommt noch +50.",
-      "p5": "Top-10-Liste und Exot: Ist eine Antwort nur fast richtig oder steht nicht in der Liste, stimmen die anderen ab. Die Mehrheit entscheidet, bei Gleichstand zählt es.",
+      "p5": "Top-10-Liste und Exot: Ist eine Antwort nur fast richtig oder steht nicht in der Liste, stimmen die anderen ab. Die Mehrheit entscheidet, bei Gleichstand zählt es. Stimmt niemand ab, zählt es bei Exot nicht.",
       "p6": "Großer Bildschirm: Ein übriges Handy oder Tablet tritt mit „Nur zuschauen“ und „Großer Bildschirm“ bei und wird auf den Fernseher gespiegelt (AirPlay, Chromecast oder Kabel); der Knopf „Auf Fernseher zeigen“ erklärt, wie. Dort sehen alle den Raum-Code, die Aufgabe, wer schon fertig ist, und die Auflösung, aber nie Tipps, Wetten oder Antworten vor der Auflösung. Zuschauer gehen oben rechts mit dem Ausgang-Symbol. Nach der Partie kommen sie nach 45 Sekunden von selbst zum Start, außer sie tippen „Weiter zuschauen“.",
       "p7": "Einer Meinung: Alle schreiben gleichzeitig. Danach legt der Host zusammen, was dasselbe meint; ruft es ihm zu. Ich trau mir das zu: Ihr bietet reihum und wettet gleichzeitig. Wer an der Reihe ist, tippt am eigenen Handy, alle sehen die Treffer. Über unbekannte Antworten entscheidet der Host.",
-      "p8": "Fünf Hinweise, Wundertüte, Halbe-halbe und Der Topf: Raten, Bieten, Karte wählen und Einzahlen machen alle am eigenen Handy. Verhandelt wird trotzdem laut am Tisch."
+      "p8": "Fünf Hinweise, Wundertüte, Halbe-halbe und Der Topf: Raten, Bieten, Karte wählen und Einzahlen machen alle am eigenen Handy. Verhandelt wird trotzdem laut am Tisch. Bei Fünf Hinweise siehst du nach deinem Tipp nur, ob er richtig war; die Lösung kommt mit der Auflösung."
     },
     "finale": {
       "titel": "Finale: Alles auf eine Karte",
       "p1": "Die letzte Runde. Setze geheim so viele Chips, wie du willst, auf eine letzte Frage.",
-      "p2": "Richtig: Einsatz verdoppelt. Falsch oder keine Antwort: Einsatz weg."
+      "p2": "Richtig: Einsatz verdoppelt. Falsch oder keine Antwort: Einsatz weg. Ab 7 Spielern deckt die App die Einsätze von selbst nacheinander auf."
     },
     "zeitrennen": {
       "titel": "Was fehlt? und Buchstabensalat",
       "p1": "Erst wettet jeder geheim, wer am schnellsten ist. Dann spielt jeder 3 Aufgaben am Stück (am einen Handy ab 6 Spielern 2). Die Zeiten werden zusammengezählt.",
-      "p2": "Chips gibt es nach Gesamtzeit, siehe „Chips nach Platz“. Wer eine Aufgabe nicht schafft, landet hinter allen, die alles geschafft haben, und bekommt keine Chips.",
+      "p2": "Chips gibt es nach Gesamtzeit, siehe „Chips nach Platz“. Wer eine Aufgabe nicht schafft, landet hinter allen, die alles geschafft haben, und bekommt keine Chips. Schafft niemand alles, gewinnt, wer die meisten Aufgaben geschafft hat (bei Gleichstand der Schnellere): Er bekommt die Chips von Platz 1.",
       "p3": "Was fehlt?: Oben stehen Symbole (Leicht 12, Mittel 16, Schwer 20), unten dieselben ohne eines. Tippe oben das Symbol an, das unten fehlt. Du hast 30 Sekunden. Ein falscher Tipp kostet 5 Strafsekunden, beim zweiten ist die Aufgabe verloren. Verloren oder zu spät zählt als 30 Sekunden.",
       "p4": "Buchstabensalat: 3 Wörter, bei Leicht mit 4, 4 und 5 Buchstaben, bei Mittel 4, 5 und 6, bei Schwer 5, 6 und 7. Tippe die Buchstaben in der richtigen Reihenfolge an. Pro Wort hast du 40 Sekunden und beliebig viele Versuche. Jedes echte Wort aus allen Buchstaben zählt. Nicht geschafft zählt als 40 Sekunden."
     },
@@ -871,7 +872,7 @@
     },
     "ende": {
       "titel": "Sieg und Siegerehrung",
-      "p1": "Gleichstand auf Platz 1? Dann entscheidet ein Stechen mit einer Schätzfrage. Wer dahinter gleich viele Chips hat, teilt sich den Platz.",
+      "p1": "Gleichstand auf Platz 1? Dann entscheidet ein Stechen mit einer Schätzfrage. Bleibt es gleich, gewinnt, wer vor dem Finale mehr Chips hatte, zuletzt entscheidet das Los. Unter dem Sieger steht, was entschieden hat. Wer dahinter gleich viele Chips hat, teilt sich den Platz.",
       "p2": "Danach kommt das Podium, darunter bis zu 5 Ehrungen des Abends, zum Beispiel Lügenbaron, Wandelndes Lexikon, Zocker des Abends oder Pechvogel. Zum Schluss könnt ihr das Ergebnis als Bild teilen.",
       "p3": "Früher aufhören? Im Menü der Partie beendet „Siegerehrung jetzt“ die Partie mit Podium. „Partie beenden“ führt ohne Siegerehrung zurück zum Start."
     }
@@ -1036,6 +1037,11 @@
     "rettungsring": "Rettungsring: +{{betrag}}",
     "zumFinale": "Zum Finale",
     "gewinnt": "{{name}} gewinnt!",
+    "siegGrund": {
+      "stechen": "Gleich viele Chips an der Spitze: Das Stechen hat entschieden.",
+      "vorFinale": "Gleich viele Chips an der Spitze: Vor dem Finale lag {{name}} vorn.",
+      "los": "Gleich viele Chips an der Spitze: Das Los hat entschieden."
+    },
     "revanche": "Revanche",
     "zumStart": "Zum Start",
     "pause": "Pause",
@@ -1180,6 +1186,8 @@
     "setzenOhne": "{{wahl}}, ohne Einsatz",
     "ehrlich": "{{name}} hat die Wahrheit gesagt.",
     "gelogen": "{{name}} hat gelogen.",
+    "nichtsGesagt": "{{name}} hat nichts gesagt.",
+    "faelltWeg": "Der Durchgang fällt weg, niemand setzt.",
     "reingelegt_one": "{{name}} hat {{count}} Spieler hereingelegt.",
     "reingelegt_other": "{{name}} hat {{count}} Spieler hereingelegt.",
     "niemandReingelegt": "Niemand ist auf {{name}} hereingefallen."
@@ -1197,6 +1205,7 @@
     "jaAnzahl_other": "{{count}} von {{gesamt}} haben Ja gesagt.",
     "schaetzte": "schätzt {{zahl}}",
     "genauester": "Am genauesten: {{namen}}",
+    "zuWenige": "Weniger als {{anzahl}} Antworten: diesmal keine Chips.",
     "abgeben": "Abgeben"
   },
   "fachgebiet": {
@@ -1217,6 +1226,8 @@
     "treffer": "{{anzahl}}/{{von}} richtig",
     "markeRichtig": "Frage {{nummer}} richtig",
     "markeFalsch": "Frage {{nummer}} falsch",
+    "markeLeer": "Frage {{nummer}} keine Antwort",
+    "keineAntwort": "Keine Antwort",
     "sekunden": "{{zeit}} s"
   },
   "kennstDuMich": {
@@ -1411,7 +1422,8 @@
   "zeitrennen": {
     "platz": "Platz {{platz}}",
     "nichtAlles": "nicht alles geschafft, keine Chips",
-    "chips": "Chips nach Gesamtzeit. {{plaetze}} Alle anderen bekommen nichts."
+    "meisteGeschafft": "niemand hat alles geschafft, die meisten Aufgaben",
+    "chips": "Chips nach Gesamtzeit. {{plaetze}} Alle anderen bekommen nichts. Schafft niemand alles, gewinnt, wer am meisten schafft."
   },
   "staffel": {
     "offen": "Platz 1 +{{chips}}, dahinter je nach Spielerzahl weitere Plätze.",
@@ -1478,6 +1490,7 @@
     "verstanden": "Joker ziehen",
     "einsetzen": "Joker einsetzen",
     "kurz": "Joker",
+    "deineZeitHalbiert": "{{name}} hat deine Zeit halbiert!",
     "werSetztEin": "Wer setzt seinen Joker ein?",
     "gegnerWaehlen": "{{name}}: Gegen wen?",
     "zurueck": "Zurück",
@@ -1708,7 +1721,7 @@
     "pruefenOben": "Fast richtig?",
     "zaehltDas": "Zählt das?",
     "vermutet": "{{name}} hat getippt. Gemeint ist wohl: {{antwort}}",
-    "pruefenHinweis": "Entscheidet zusammen. Ohne Entscheidung zählt es.",
+    "pruefenHinweis": "Entscheidet zusammen. Ohne Entscheidung zählt es nicht.",
     "lobbyPruefenHinweis": "Stimme ab. Die Mehrheit entscheidet, bei Gleichstand zählt es.",
     "lobbyStimmenAb": "{{name}} hat „{{eingabe}}“ getippt. Zählt das? Die anderen stimmen ab.",
     "zaehlt": "Zählt",
@@ -1759,11 +1772,11 @@
     "pruefenOben": "{{thema}} mit {{buchstabe}}",
     "zaehltDas": "Zählt das?",
     "nichtInListe": "Steht nicht in unserer Liste. Geschrieben von: {{namen}}",
-    "lobbyPruefenHinweis": "Stimme ab. Die Mehrheit entscheidet, bei Gleichstand zählt es.",
+    "lobbyPruefenHinweis": "Stimme ab. Die Mehrheit entscheidet, bei Gleichstand zählt es. Stimmt niemand ab, zählt es nicht.",
     "lobbyStimmenAb": "„{{antwort}}“ von {{namen}} steht nicht in unserer Liste. Zählt das? Die anderen stimmen ab.",
     "lobbyDeineAntwort": "Deine Antwort: {{antwort}}",
     "lobbyNichts": "Du hast nichts geschrieben.",
-    "pruefenHinweis": "Entscheidet zusammen. Ohne Entscheidung zählt es.",
+    "pruefenHinweis": "Entscheidet zusammen. Ohne Entscheidung zählt es nicht.",
     "zaehlt": "Zählt",
     "zaehltNicht": "Zählt nicht",
     "ergebnis": "{{thema}} mit {{buchstabe}}",
@@ -1785,7 +1798,7 @@
     "nichts": "Mir fällt nichts ein",
     "abgeben": "Abgeben",
     "wasBedeutet": "Was bedeutet das?",
-    "waehlenHinweis": "Eine Bedeutung ist wahr, eine hat {{name}} erfunden, eine ist ein Köder.",
+    "waehlenHinweis": "Eine Bedeutung ist wahr. Zwei Bedeutungen sind falsch.",
     "aufloesungOben": "Auflösung",
     "herkunft": {
       "wahr": "Die wahre Bedeutung",
@@ -1853,7 +1866,6 @@
     "zeileFalsch": "„{{text}}“ – daneben",
     "zeileNichts": "hat nicht geraten",
     "lobby": {
-      "loesungIst": "Die richtige Antwort ist",
       "richtig": "Richtig! Warte auf die anderen.",
       "falsch": "Leider daneben. Warte auf die anderen.",
       "zuschauen": "Die anderen raten."
@@ -1935,6 +1947,7 @@
     "umdrehen": "Die Karten werden umgedreht",
     "zeileTeilen": "teilt",
     "zeileNehmen": "nimmt",
+    "zeileOhneKarte": "keine Karte",
     "verhandelnHinweis": "Sprecht ab, wer wie viel bekommt, wenn alle teilen. Danach stellt jede Gruppe ihre Aufteilung ein.",
     "aufteilenFrage": "Wie teilt ihr auf?",
     "aufteilenHinweis": "Stellt ein, was jeder von den {{betrag}} bekommt, wenn alle teilen. Ohne Einstellung wird gleich geteilt.",

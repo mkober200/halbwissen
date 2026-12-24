@@ -32,6 +32,12 @@ export const TIMER_MS = {
 export const ZWISCHENSTAND_MS = 5_000;
 
 /**
+ * In der Lobby länger: Jeder schaut auf sein eigenes Handy und sucht sich erst (Lars 24.12.2026,
+ * DECISIONS.md „Entscheidungen nach dem Lobby-Test“).
+ */
+export const ZWISCHENSTAND_LOBBY_MS = 7_000;
+
+/**
  * Ablauf eines Diebstahls im Zwischenstand (DECISIONS.md „Taschendieb: Szene im Zwischenstand“):
  * Die Figur des Diebs schleicht zur Zeile des Ziels, die Chips fliegen von dort zu ihr, sie geht
  * mit der Beute zurück, kurze Pause. Gibt es nichts zu holen, schüttelt sie den Kopf.

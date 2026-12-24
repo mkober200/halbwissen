@@ -51,6 +51,11 @@ export const BONUS = {
    * (DECISIONS.md „Chip-Balance: Ausreißer angeglichen“).
    */
   handAufsHerzUmEinsAb: 6,
+  /**
+   * Ganz ehrlich: Chips für die Schätzung erst, wenn mindestens so viele geantwortet haben. Sonst
+   * trifft, wer allein antwortet, sicher (Lars 24.12.2026).
+   */
+  handAufsHerzAbAntworten: 3,
   /** Glaubst du mir?: Sprecher pro reingelegtem Spieler (DECISIONS.md: 100 statt 50). */
   sprecherProReingelegtem: 100,
   /** Fachgebiet: pro richtiger Antwort (DECISIONS.md). */

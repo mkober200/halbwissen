@@ -1,7 +1,7 @@
 import { type PartieAktion, rundenlogik } from '../engine/partie';
 import { oeffentlicheSicht, privateSicht } from '../engine/sicht';
 import { ok } from '../engine/testhilfen';
-import { TIMER_MS, ZWISCHENSTAND_MS } from '../engine/timer';
+import { TIMER_MS, ZWISCHENSTAND_LOBBY_MS } from '../engine/timer';
 import { istCode } from '../lobby/code';
 import { GastSitzung } from './GastSitzung';
 import { HostSitzung } from './HostSitzung';
@@ -432,7 +432,7 @@ describe('Partie in der Lobby (SPEC 18.4)', () => {
       phase: 'zwischenstand',
       rundeIndex: 0,
     });
-    await w.vor(TROMMELWIRBEL_MS + ZWISCHENSTAND_MS - 1);
+    await w.vor(TROMMELWIRBEL_MS + ZWISCHENSTAND_LOBBY_MS - 1);
     expect(gaeste[0]!.verbindung.sicht().partie?.phase).toBe('zwischenstand');
     await w.vor(1);
     expect(gaeste[0]!.verbindung.sicht().partie).toMatchObject({

@@ -172,10 +172,24 @@ describe('Halbe-halbe: Ablauf', () => {
     expect(a.karten[g1![1]!]).toBe('teilen');
   });
 
-  it('Zeit um beim Wählen: teilt', () => {
-    const z = gleich(tu(neu(), { typ: 'verhandelt' }).zustand);
-    const id = spiel.schritt(z).offen[0]!;
-    expect(tu(z, { typ: 'zeitAbgelaufen', spieler: id }).zustand.wahlen[id]).toBe('teilen');
+  it('Zeit um beim Wählen: keine Karte, bekommt nichts; die anderen teilen wie abgesprochen', () => {
+    let z = gleich(tu(neu(), { typ: 'verhandelt' }).zustand);
+    const stumm = spiel.schritt(z).offen[0];
+    z = tu(z, { typ: 'zeitAbgelaufen', spieler: stumm! }).zustand;
+    expect(z.wahlen[stumm!]).toBe('teilen');
+    let r = { zustand: z } as ReturnType<typeof tu>;
+    while (r.zustand.schritt === 'waehlen') {
+      const id = spiel.schritt(r.zustand).offen[0]!;
+      r = tu(r.zustand, { typ: 'waehlen', spieler: id, wahl: 'teilen' });
+    }
+    expect(r.zustand.schritt).toBe('aufloesung');
+    expect(r.chips?.[stumm!]).toBeUndefined();
+    const partner = ansicht(r.zustand).gruppen.find((g) => g.spieler.includes(stumm!))!;
+    const anderer = partner.spieler.find((id) => id !== stumm)!;
+    expect(r.chips?.[anderer]).toBe(100);
+    expect(ansicht(r.zustand).keineKarte).toEqual([stumm]);
+    // Nächste Runde: wieder alle mit Karte.
+    expect(tu(r.zustand, { typ: 'weiter' }).zustand.ohneKarte).toEqual([]);
   });
 
   it('zwei Runden, dann fertig', () => {
