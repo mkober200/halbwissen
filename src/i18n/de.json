@@ -1923,6 +1923,12 @@
       "genommen": "{{name}} nimmt den ganzen Topf: {{betrag}}",
       "leer": "Mehrere haben genommen: alle gehen leer aus"
     },
+    "ausgangKurz": {
+      "geteilt": "Geteilt wie abgesprochen",
+      "genommen": "{{name}} nimmt {{betrag}}",
+      "leer": "Alle gehen leer aus"
+    },
+    "verdecktKurz": "Verdeckt",
     "verdeckt": "Karte liegt verdeckt",
     "umdrehen": "Die Karten werden umgedreht",
     "zeileTeilen": "teilt",

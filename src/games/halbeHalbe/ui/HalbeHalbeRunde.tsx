@@ -435,6 +435,9 @@ function Aufloesung(props: Props) {
     return () => clearTimeout(zeit);
   }, [gesamt, offenZahl]);
   // Erste Karte jeder Gruppe in der Reihenfolge des Aufdeckens.
+  // Viele Gruppen stehen in zwei Spalten: dort kurze Texte und keine Karte vorn in der Zeile, sonst
+  // passt der Name nicht mehr (Lobby-Test 24.12. mit 12 Spielern).
+  const zwei = offen.gruppen.length >= ZWEI_SPALTEN_GRUPPEN;
   const starts = offen.gruppen.map((_, i) =>
     offen.gruppen.slice(0, i).reduce((n, g) => n + g.spieler.length, 0),
   );
@@ -450,7 +453,7 @@ function Aufloesung(props: Props) {
         klein
         testID="hh-ergebnis"
       />
-      <GruppenSpalten zwei={offen.gruppen.length >= ZWEI_SPALTEN_GRUPPEN}>
+      <GruppenSpalten zwei={zwei}>
         {offen.gruppen.map((g, gi) => {
           const erste = starts[gi] ?? 0;
           // Fertig, sobald die letzte Karte der Gruppe umgedreht wird.
@@ -460,7 +463,7 @@ function Aufloesung(props: Props) {
             <Block key={g.spieler.join('-')} eng>
               <Schrift art="klein" gedaempft={!fertig} mittig testID={`hh-ausgang-${g.spieler[0]}`}>
                 {fertig && g.ausgang
-                  ? t(`halbeHalbe.ausgang.${g.ausgang}`, {
+                  ? t(`halbeHalbe.${zwei ? 'ausgangKurz' : 'ausgang'}.${g.ausgang}`, {
                       betrag: formatiereZahl(g.topf),
                       name: nehmer ? spielerMitId(spieler, nehmer).name : '',
                     })
@@ -477,7 +480,7 @@ function Aufloesung(props: Props) {
                       name={p.name}
                       avatar={p.avatar}
                       vorne={
-                        sichtbar ? (
+                        zwei ? undefined : sichtbar ? (
                           <WahlKarteUmdrehen wahl={karte} breite={30} verzoegerungMs={0} />
                         ) : (
                           <View style={styles.miniPlatz}>
@@ -492,7 +495,7 @@ function Aufloesung(props: Props) {
                                 ? 'halbeHalbe.zeileNehmen'
                                 : 'halbeHalbe.zeileTeilen',
                             )
-                          : t('halbeHalbe.verdeckt')
+                          : t(zwei ? 'halbeHalbe.verdecktKurz' : 'halbeHalbe.verdeckt')
                       }
                       hinten={fertig ? <ChipDelta betrag={chips[id] ?? 0} spieler={id} /> : null}
                       hervorgehoben={fertig && (chips[id] ?? 0) > 0}
