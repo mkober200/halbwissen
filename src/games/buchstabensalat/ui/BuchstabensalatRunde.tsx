@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 
 import { BUCHSTABENSALAT, ZEITRENNEN } from '@/engine/scoring';
+import { zeigePlatz } from '@/engine/zeitrennen';
 import type { SpielerId } from '@/engine/typen';
 import {
   BandBlock,
@@ -515,12 +516,16 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const rang = (id: SpielerId) => e.platz[id] ?? Number.POSITIVE_INFINITY;
   const reihe = [...z.teilnehmer].sort((a, b) => rang(a) - rang(b));
   const sekunden = (ms: number) => (ms / 1000).toFixed(1).replace('.', ',');
+  const geschafft = (id: SpielerId) =>
+    (z.antworten[id] ?? []).filter((a) => !nichtGeschafft(a)).length;
+  // Vorn steht, wer alles geschafft hat, sonst wer die meisten Wörter hat (Lars 24.12.2026).
+  const alleGeschafft = e.erste.every((id) => geschafft(id) >= anzahlAufgaben(z));
   return (
     <Block testID="aufloesung">
       <ErgebnisKopf
         wert={
           e.erste.length > 0
-            ? t('buchstabensalat.schnellste', {
+            ? t(alleGeschafft ? 'buchstabensalat.schnellste' : 'buchstabensalat.meiste', {
                 namen: e.erste.map((id) => spielerMitId(spieler, id).name).join(', '),
               })
             : t('buchstabensalat.keiner')
@@ -531,24 +536,20 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
       <Zeilen>
         {reihe.map((id) => {
           const p = spielerMitId(spieler, id);
-          const antworten = z.antworten[id] ?? [];
           const gesamt = e.zeiten[id];
           const teile: string[] = [];
-          if (e.platz[id] !== undefined) teile.push(t('zeitrennen.platz', { platz: e.platz[id] }));
+          // „Platz N“ nur, wenn der Platz Chips bringt; sonst zählt „x von y Wörtern“.
+          if (zeigePlatz(e.platz[id], geschafft(id), z.teilnehmer.length))
+            teile.push(t('zeitrennen.platz', { platz: e.platz[id] }));
           teile.push(
             gesamt === null || gesamt === undefined
               ? t('buchstabensalat.nichtsGeschafft')
               : t('buchstabensalat.gesamtZeit', {
                   sekunden: sekunden(gesamt),
-                  geschafft: antworten.filter((a) => a !== null).length,
+                  geschafft: geschafft(id),
                   anzahl: anzahlAufgaben(z),
                 }),
           );
-          // Schafft niemand alles, gewinnt, wer die meisten geschafft hat (Lars 24.12.2026).
-          if (e.platz[id] !== undefined && antworten.some(nichtGeschafft))
-            teile.push(
-              e.erste.includes(id) ? t('zeitrennen.meisteGeschafft') : t('zeitrennen.nichtAlles'),
-            );
           const zuWette = wettText(t, spieler, z.wetten[id], e.erste);
           if (zuWette) teile.push(zuWette);
           return (

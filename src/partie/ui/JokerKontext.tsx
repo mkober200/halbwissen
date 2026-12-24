@@ -1,7 +1,8 @@
 /** Was die Joker der laufenden Runde für die Bildschirme bedeuten (SPEC 8). */
-import { createContext, useContext, useEffect } from 'react';
+import { createContext, useContext } from 'react';
+import { useTranslation } from 'react-i18next';
 
-import { zeigeHinweis } from '@/ui/HinweisEinblendung';
+import { Schrift } from '@/ui/Schrift';
 
 import type { SpielerId } from '@/engine/typen';
 
@@ -23,13 +24,24 @@ export function useJokerWirkung(): JokerWirkung {
 }
 
 /**
- * Zeigt dem Getroffenen beim Beginn seines Zugs kurz oben „Mia hat deine Zeit halbiert!“
- * (Lars 24.12.2026, DECISIONS.md „Entscheidungen nach dem Lobby-Test“). Einmal pro Zug.
+ * Wer diesem Spieler in seinem Zug die Zeit halbiert hat (Name), sonst `null` (Lars 24.12.2026,
+ * DECISIONS.md „Entscheidungen nach dem Lobby-Test“ und „Funde aus dem Nachtest von 10a“).
  */
-export function useHalbiertHinweis(spieler: SpielerId, aktiv: boolean): void {
+export function useHalbiertVon(spieler: SpielerId, aktiv: boolean): string | null {
   const { halbiert, halbiertVon } = useJokerWirkung();
-  const name = aktiv && halbiert.has(spieler) ? (halbiertVon?.get(spieler) ?? null) : null;
-  useEffect(() => {
-    if (name) zeigeHinweis('joker.deineZeitHalbiert', { name });
-  }, [name]);
+  return aktiv && halbiert.has(spieler) ? (halbiertVon?.get(spieler) ?? null) : null;
+}
+
+/**
+ * „Mia hat deine Zeit halbiert!“ als Zeile unter „Du bist dran“, solange der Zug läuft. Steht im
+ * Ablauf statt darüber, damit sie weder Chips noch Rundenanzeige verdeckt.
+ */
+export function HalbiertZeile({ von }: { von: string | null }) {
+  const { t } = useTranslation();
+  if (!von) return null;
+  return (
+    <Schrift art="textFett" numberOfLines={2} testID="halbiert-zeile">
+      {t('joker.deineZeitHalbiert', { name: von })}
+    </Schrift>
+  );
 }

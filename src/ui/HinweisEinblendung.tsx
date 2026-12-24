@@ -12,8 +12,7 @@ import { abstand, kante, radius } from './tokens';
 export const HINWEIS_MS = 4000;
 
 /** Die Hinweise, die es gibt (Textschlüssel aus /src/i18n). */
-export type HinweisSchluessel =
-  'hausregeln.wortfilterAbgelehnt' | 'lobby.raumVollZuschauer' | 'joker.deineZeitHalbiert';
+export type HinweisSchluessel = 'hausregeln.wortfilterAbgelehnt' | 'lobby.raumVollZuschauer';
 
 /** Werte für Platzhalter im Text, z. B. `{{name}}`. */
 type HinweisWerte = Record<string, string>;
@@ -68,9 +67,7 @@ export function HinweisEinblendung() {
         ]}
       >
         <Schrift art="textFett" mittig accessibilityLiveRegion="assertive">
-          {hinweis.schluessel === 'joker.deineZeitHalbiert'
-            ? t('joker.deineZeitHalbiert', { name: hinweis.werte?.name ?? '' })
-            : t(hinweis.schluessel)}
+          {t(hinweis.schluessel)}
         </Schrift>
       </Animated.View>
     </View>

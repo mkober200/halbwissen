@@ -439,7 +439,7 @@
       "schritt1": "Setze Chips auf den, der am schnellsten ist.",
       "schritt2": "Tippe die gemischten Buchstaben in der richtigen Reihenfolge an. Tippst du einen noch einmal an, ist er wieder weg.",
       "schritt3": "3 Wörter hintereinander (am einen Handy ab 6 Spielern 2). Je schwerer die Stufe, desto länger die Wörter. Die Zeiten werden zusammengezählt.",
-      "chips": "Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Nicht alles geschafft: nichts. Schafft niemand alles, gewinnt, wer am meisten schafft. Wetten: richtig doppelt, falsch weg."
+      "chips": "Wer mehr Wörter schafft, liegt vorn, bei Gleichstand zählt die Zeit. Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Kein Wort: nichts. Wetten: richtig doppelt, falsch weg."
     },
     "ruhigeHand": {
       "name": "Ruhige Hand",
@@ -467,7 +467,7 @@
       "schritt1": "Setze Chips auf den, der am schnellsten ist.",
       "schritt2": "Oben stehen Symbole (Leicht 12, Mittel 16, Schwer 20), unten dieselben ohne eines. Merken musst du dir nichts.",
       "schritt3": "Tippe oben an, was unten fehlt. 3-mal (am einen Handy ab 6 Spielern 2-mal). Die Zeiten werden zusammengezählt.",
-      "chips": "Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Nicht alles geschafft: nichts. Schafft niemand alles, gewinnt, wer am meisten schafft. Wetten: richtig doppelt, falsch weg."
+      "chips": "Wer mehr Aufgaben schafft, liegt vorn, bei Gleichstand zählt die Zeit. Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Keine geschafft: nichts. Wetten: richtig doppelt, falsch weg."
     },
     "finale": {
       "name": "Alles auf eine Karte",
@@ -862,7 +862,7 @@
     "zeitrennen": {
       "titel": "Was fehlt? und Buchstabensalat",
       "p1": "Erst wettet jeder geheim, wer am schnellsten ist. Dann spielt jeder 3 Aufgaben am Stück (am einen Handy ab 6 Spielern 2). Die Zeiten werden zusammengezählt.",
-      "p2": "Chips gibt es nach Gesamtzeit, siehe „Chips nach Platz“. Wer eine Aufgabe nicht schafft, landet hinter allen, die alles geschafft haben, und bekommt keine Chips. Schafft niemand alles, gewinnt, wer die meisten Aufgaben geschafft hat (bei Gleichstand der Schnellere): Er bekommt die Chips von Platz 1.",
+      "p2": "Chips gibt es nach Platz, siehe „Chips nach Platz“. Vorn liegt, wer mehr Aufgaben geschafft hat, bei gleich vielen der Schnellere (Gesamtzeit). Wer keine Aufgabe schafft, bekommt keine Chips.",
       "p3": "Was fehlt?: Oben stehen Symbole (Leicht 12, Mittel 16, Schwer 20), unten dieselben ohne eines. Tippe oben das Symbol an, das unten fehlt. Du hast 30 Sekunden. Ein falscher Tipp kostet 5 Strafsekunden, beim zweiten ist die Aufgabe verloren. Verloren oder zu spät zählt als 30 Sekunden.",
       "p4": "Buchstabensalat: 3 Wörter, bei Leicht mit 4, 4 und 5 Buchstaben, bei Mittel 4, 5 und 6, bei Schwer 5, 6 und 7. Tippe die Buchstaben in der richtigen Reihenfolge an. Pro Wort hast du 40 Sekunden und beliebig viele Versuche. Jedes echte Wort aus allen Buchstaben zählt. Nicht geschafft zählt als 40 Sekunden."
     },
@@ -1346,9 +1346,10 @@
     "loesungWar": "Zeit um! Die Lösung: {{wort}}",
     "wegnehmen": "Tippst du einen Buchstaben noch einmal an, ist er wieder weg.",
     "schnellste": "Am schnellsten: {{namen}}",
-    "keiner": "Niemand hat alle Wörter geschafft.",
-    "gesamtZeit": "{{sekunden}} s gesamt, {{geschafft}} von {{anzahl}} Wörtern",
-    "nichtsGeschafft": "kein Wort geschafft"
+    "keiner": "Niemand hat ein Wort geschafft.",
+    "gesamtZeit": "{{geschafft}} von {{anzahl}} Wörtern, {{sekunden}} s gesamt",
+    "nichtsGeschafft": "kein Wort geschafft",
+    "meiste": "Die meisten Wörter: {{namen}}"
   },
   "ruhigeHand": {
     "wetteFrage": "Wer bleibt am längsten im Ziel?",
@@ -1413,17 +1414,16 @@
     "richtig": "Richtig!",
     "falsch": "Leider falsch.",
     "schnellster": "Am schnellsten: {{name}}",
-    "keiner": "Niemand hat alle Aufgaben geschafft.",
-    "gesamtZeit": "{{sekunden}} s gesamt, {{richtig}} von {{anzahl}} richtig",
+    "keiner": "Niemand hat eine Aufgabe geschafft.",
+    "gesamtZeit": "{{richtig}} von {{anzahl}} richtig, {{sekunden}} s gesamt",
     "nichtsRichtig": "nichts richtig",
     "strafe": "Falsch! 5 Strafsekunden. Noch ein Versuch.",
-    "zeitUm": "Zeit um! Grün ist die Lösung."
+    "zeitUm": "Zeit um! Grün ist die Lösung.",
+    "meiste": "Die meisten Aufgaben: {{name}}"
   },
   "zeitrennen": {
     "platz": "Platz {{platz}}",
-    "nichtAlles": "nicht alles geschafft, keine Chips",
-    "meisteGeschafft": "niemand hat alles geschafft, die meisten Aufgaben",
-    "chips": "Chips nach Gesamtzeit. {{plaetze}} Alle anderen bekommen nichts. Schafft niemand alles, gewinnt, wer am meisten schafft."
+    "chips": "Vorn liegt, wer mehr schafft, bei Gleichstand der Schnellere. {{plaetze}} Alle anderen bekommen nichts."
   },
   "staffel": {
     "offen": "Platz 1 +{{chips}}, dahinter je nach Spielerzahl weitere Plätze.",

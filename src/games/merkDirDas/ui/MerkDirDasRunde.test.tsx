@@ -51,7 +51,7 @@ describe('Merk dir das: Auflösung, wenn der Schnellste eine Aufgabe verpasst ha
   beforeEach(() => jest.useFakeTimers());
   afterEach(() => jest.useRealTimers());
 
-  it('nennt den Schnellsten, der alles geschafft hat, und zeigt „keine Chips“ beim anderen', async () => {
+  it('nennt den Schnellsten, der alles geschafft hat, und zeigt beim anderen, wie viel er geschafft hat', async () => {
     await render(
       <MerkDirDasRunde zustand={aufloesung()} spieler={leute} pausiert={false} senden={() => {}} />,
     );
@@ -59,7 +59,9 @@ describe('Merk dir das: Auflösung, wenn der Schnellste eine Aufgabe verpasst ha
     await act(() => jest.advanceTimersByTime(5_000));
     const name = (id: string) => leute.find((s) => s.id === id)!.name;
     expect(screen.getByText(`Am schnellsten: ${name('s2')}`)).toBeTruthy();
-    // In der Zeile steht nur der Platz; „nicht alles geschafft, keine Chips“ steht hinter dem „!“.
-    expect(screen.getByText('Platz 3')).toBeTruthy();
+    // Platz 3 bringt zu dritt keine Chips: Dort steht statt des Platzes, wie viel geschafft ist.
+    expect(screen.getByText('Platz 1')).toBeTruthy();
+    expect(screen.getByText(/^2 von 3 richtig/)).toBeTruthy();
+    expect(screen.queryByText('Platz 3')).toBeNull();
   });
 });

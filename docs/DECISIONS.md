@@ -3725,3 +3725,30 @@ Format pro Eintrag:
   - **Fachgebiet:** In der Auflösung steht die richtige Antwort immer ganz da, in einer eigenen Zeile. Gekürzt wird nur die Frage darüber.
   - **Erklärvideo „Ganz ehrlich“:** Das erste Bild (Spielkarte) und das letzte Bild (Chips) zeigten die Karte von „Schätz & Wette“. Beide sind neu fotografiert und zeigen jetzt die Karte von „Ganz ehrlich“. Der Sprechtext bleibt, nichts neu vertont. Alle übrigen Videos haben die richtige Karte.
 - **Begründung:** Durchspieltest von Testversion 9z am 24.12.2026 (Erklärvideo: Nachtest von 10a).
+
+## 2026-12-24 · Buchstabensalat und Was fehlt?: Chips auch ohne alle Aufgaben
+
+- **Betrifft:** Buchstabensalat, Was fehlt? (Wertung `werteZeitrennen`, Auflösung, Spielkarten, Anleitung „Zeitrennen“), DECISIONS „Entscheidungen nach dem Lobby-Test“ (m)
+- **Entscheidung:**
+  - Vorn liegt, wer mehr Aufgaben geschafft hat, bei gleich vielen der Schnellere (Gesamtzeit wie bisher, nicht geschaffte Aufgaben zählen mit der vollen Zeit). Zuerst kommen also alle mit 3 Aufgaben nach Zeit, dann alle mit 2, dann alle mit 1.
+  - Alle bekommen die Chips ihres Platzes aus der Staffel (zum Beispiel zu zwölft +150, +110, +75, +30, +30), auch wer nicht alles geschafft hat. Vorher bekamen nur die Chips, die alles geschafft hatten, und wenn das niemand schaffte, nur der Erste.
+  - Wer keine Aufgabe schafft, bekommt nichts und ist nie Erster (auch nicht für die Siegerwetten).
+  - Auflösung: „Platz N“ steht nur bei Plätzen, die Chips bringen. Bei allen steht „2 von 3 Wörtern“ bzw. „2 von 3 richtig“ vorn, dann die Zeit, damit man die Reihenfolge versteht. Die Überschrift heißt „Am schnellsten: …“, wenn der Erste alles geschafft hat, sonst „Die meisten Wörter: …“ bzw. „Die meisten Aufgaben: …“; hat niemand etwas geschafft, „Niemand hat ein Wort geschafft.“ bzw. „Niemand hat eine Aufgabe geschafft.“
+  - Nachgerechnet: Damit zahlen beide Spiele fast immer die volle Staffel aus, wie Chipturm, Innere Uhr und die anderen Spiele mit Chips nach Platz (zu dritt 225, ab 8 Spielern 395 Chips je Runde). Vorher lag es je nach Trefferquote darunter (bei der Hälfte geschaffter Aufgaben zu acht im Schnitt 183 statt 395).
+  - Die Erklärvideos sind nicht neu vertont (Guthaben fast leer): Ihr letzter Satz nennt noch die alte Regel.
+  - Spielkarte „Buchstabensalat“:
+    - Prinzip: Ordne die Buchstaben zum richtigen Wort.
+    - 1. Setze Chips auf den, der am schnellsten ist. 2. Tippe die gemischten Buchstaben in der richtigen Reihenfolge an. Tippst du einen noch einmal an, ist er wieder weg. 3. 3 Wörter hintereinander (am einen Handy ab 6 Spielern 2). Je schwerer die Stufe, desto länger die Wörter. Die Zeiten werden zusammengezählt.
+    - Chips: Wer mehr Wörter schafft, liegt vorn, bei Gleichstand zählt die Zeit. Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Kein Wort: nichts. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Was fehlt?“:
+    - Prinzip: Vergleiche zwei Gruppen und finde, was fehlt.
+    - 1. Setze Chips auf den, der am schnellsten ist. 2. Oben stehen Symbole (Leicht 12, Mittel 16, Schwer 20), unten dieselben ohne eines. Merken musst du dir nichts. 3. Tippe oben an, was unten fehlt. 3-mal (am einen Handy ab 6 Spielern 2-mal). Die Zeiten werden zusammengezählt.
+    - Chips: Wer mehr Aufgaben schafft, liegt vorn, bei Gleichstand zählt die Zeit. Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Keine geschafft: nichts. Wetten: richtig doppelt, falsch weg.
+- **Begründung:** Lars am 24.12.2026 auf die Erklärung der Wertung zu zwölft: „…das es so bleibt aber wenn es jemanden gibt mit 2 das es dann nach zeit geht und die auch punkte bekommen“, auf die Rückfrage, ob auch 1 Wort zählt und „Was fehlt?“ dieselbe Regel bekommt: „ne passt“.
+
+## 2026-12-24 · Funde aus dem Nachtest von 10a
+
+- **Betrifft:** Joker „Zeit halbieren“ (Hinweis für den Getroffenen), DECISIONS „Entscheidungen nach dem Lobby-Test“ (l)
+- **Entscheidung:**
+  - **Zeit halbieren:** „Mia hat deine Zeit halbiert!“ ist keine Einblendung über dem Bildschirm mehr (sie lag über Chips und Rundenanzeige), sondern steht als eigene Zeile unter „Du bist dran“ bzw. „Ben ist dran“, so lange der Zug läuft. Die Überschrift ist dann einzeilig, der Hinweis höchstens zwei Zeilen; so passt es auch auf kleine Handys und bei langen Namen. Gilt am einen Handy und in der Lobby.
+- **Begründung:** Lars am 24.12.2026 beim Nachtest von 10a: „ist das normal das der zeit halbieren banner über coins und runde ragt“; die Koordinatorin: Es soll nichts verdecken, auch nicht auf kleinen Handys und bei langen Namen.

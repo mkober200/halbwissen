@@ -15,8 +15,6 @@ import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { mitEinheit } from '@/ui/zahlen';
 
-import { useHalbiertHinweis } from '@/partie/ui/JokerKontext';
-
 import { type LobbySpielProps, MeinZug, Warten } from '../zug';
 
 type Props = LobbySpielProps<SchaetzWetteAnsicht, SchaetzWetteEigenes, SchaetzWetteAktion>;
@@ -37,9 +35,6 @@ export function SchaetzWetteLobby({
   const { t } = useTranslation();
   const kurz = useKurzerBildschirm();
   const ergebnis = ansicht.ergebnis;
-  // Wer per Joker nur die halbe Zeit hat, erfährt es beim Schätzen (DECISIONS.md „Entscheidungen
-  // nach dem Lobby-Test“).
-  useHalbiertHinweis(ich, eigenes?.teil === 'schaetzung');
 
   if (ansicht.schritt === 'aufloesung' && ergebnis) {
     // Bei der Auflösung ist alles öffentlich: Daraus entsteht der Zustand für die Anzeige.
@@ -101,7 +96,7 @@ export function SchaetzWetteLobby({
   }
   if (eigenes?.teil === 'schaetzung') {
     return (
-      <MeinZug key={`schaetzung-${ansicht.index}`} spieler={selbst} frist={frist}>
+      <MeinZug key={`schaetzung-${ansicht.index}`} spieler={selbst} frist={frist} halbierbar>
         <FrageKopf frage={frage.frage} kompakt={kurz} unten={tipp ? `${unten} · ${tipp}` : unten} />
         {/* Joker „Antwort klauen“: Der Dieb sucht sich eine der Fragen aus, wie am einen Handy. */}
         {klau?.kannHier ? (

@@ -10,6 +10,7 @@ import type { BasisAktion } from '@/engine/minispiel';
 import type { Spieler, SpielerId } from '@/engine/typen';
 import type { Frist } from '@/net/sitzung';
 import { spielerMitId, useKurzerBildschirm } from '@/partie/ui/gemeinsam';
+import { HalbiertZeile, useHalbiertVon } from '@/partie/ui/JokerKontext';
 import { useAbgabeVorFristende, useZeitende, ZeitendeKontext } from '@/partie/ui/Zeitende';
 import { Avatar } from '@/ui/Avatar';
 import { Schrift } from '@/ui/Schrift';
@@ -41,6 +42,8 @@ type ZugProps = {
   frist: Frist | null;
   /** Ohne Uhr, z. B. bei der Inneren Uhr: Dort darf keine Zeit zu sehen sein. */
   ohneTimer?: boolean;
+  /** Joker „Zeit halbieren“ wirkt hier: Wer getroffen ist, liest es unter „Du bist dran“. */
+  halbierbar?: boolean;
   children: ReactNode;
 };
 
@@ -48,8 +51,16 @@ type ZugProps = {
  * Der eigene Zug: oben „Du bist dran“ mit der eigenen Figur und der Uhr, darunter die Eingabe.
  * Die Zeit läuft beim Host ab; die Uhr hier zeigt sie nur an.
  */
-export function MeinZug({ spieler, frist, ohneTimer = false, children }: ZugProps) {
+export function MeinZug({
+  spieler,
+  frist,
+  ohneTimer = false,
+  halbierbar = false,
+  children,
+}: ZugProps) {
   const { t } = useTranslation();
+  // Joker „Zeit halbieren“: Der Getroffene liest es unter „Du bist dran“.
+  const halbiertVon = useHalbiertVon(spieler.id, halbierbar);
   const kurz = useKurzerBildschirm();
   // Was schon eingetippt ist, zählt beim Fristende (DECISIONS.md „Timer: genug Zeit und Eingetipptes zählt“).
   const zeitende = useZeitende();
@@ -58,9 +69,12 @@ export function MeinZug({ spieler, frist, ohneTimer = false, children }: ZugProp
     <View style={[styles.zug, kurz && styles.zugKurz]} testID="mein-zug">
       <View style={styles.dran}>
         <Avatar wahl={spieler.avatar} groesse={kurz ? 32 : 40} stimmung="dran" />
-        <Schrift art="ueberschrift" style={styles.flex} numberOfLines={2}>
-          {t('lobby.duBistDran')}
-        </Schrift>
+        <View style={styles.flex}>
+          <Schrift art="ueberschrift" numberOfLines={halbiertVon ? 1 : 2}>
+            {t('lobby.duBistDran')}
+          </Schrift>
+          <HalbiertZeile von={halbiertVon} />
+        </View>
         {frist && !ohneTimer ? (
           <Timer
             key={frist.name}

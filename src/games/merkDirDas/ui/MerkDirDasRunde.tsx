@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View, type ViewStyle } from 'react-native';
 
 import { MERK_DIR_DAS, ZEITRENNEN } from '@/engine/scoring';
+import { zeigePlatz } from '@/engine/zeitrennen';
 import type { SpielerId } from '@/engine/typen';
 import {
   BandBlock,
@@ -41,7 +42,6 @@ import {
   type MerkDirDasZustand,
   SYMBOLE,
   waehlbar,
-  nichtGeschafft,
 } from '../logic';
 import { MERK_SYMBOLE } from './symbolset';
 import { Taste } from '@/ui/Taste';
@@ -479,11 +479,16 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const rang = (id: SpielerId) => e.platz[id] ?? Number.POSITIVE_INFINITY;
   const reihe = [...z.teilnehmer].sort((a, b) => rang(a) - rang(b));
   const namen = e.erste.map((id) => spielerMitId(spieler, id).name).join(', ');
+  const geschafft = (id: SpielerId) => (z.antworten[id] ?? []).filter((a) => a.richtig).length;
+  // Vorn steht, wer alles geschafft hat, sonst wer die meisten Aufgaben hat (Lars 24.12.2026).
+  const alleGeschafft = e.erste.every((id) => geschafft(id) >= anzahlAufgaben(z));
   return (
     <Block testID="aufloesung">
       <ErgebnisKopf
         wert={
-          e.erste.length > 0 ? t('merkDirDas.schnellster', { name: namen }) : t('merkDirDas.keiner')
+          e.erste.length > 0
+            ? t(alleGeschafft ? 'merkDirDas.schnellster' : 'merkDirDas.meiste', { name: namen })
+            : t('merkDirDas.keiner')
         }
         klein
       />
@@ -491,25 +496,19 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
       <Zeilen>
         {reihe.map((id) => {
           const p = spielerMitId(spieler, id);
-          const antworten = z.antworten[id] ?? [];
-          const richtig = antworten.filter((a) => a.richtig).length;
           const gesamt = e.zeiten[id];
           const teile = [
             gesamt === null || gesamt === undefined
               ? t('merkDirDas.nichtsRichtig')
               : t('merkDirDas.gesamtZeit', {
                   sekunden: (gesamt / 1000).toFixed(1).replace('.', ','),
-                  richtig,
+                  richtig: geschafft(id),
                   anzahl: anzahlAufgaben(z),
                 }),
           ];
-          if (e.platz[id] !== undefined)
+          // „Platz N“ nur, wenn der Platz Chips bringt; sonst zählt „x von y richtig“.
+          if (zeigePlatz(e.platz[id], geschafft(id), z.teilnehmer.length))
             teile.unshift(t('zeitrennen.platz', { platz: e.platz[id] }));
-          // Schafft niemand alles, gewinnt, wer die meisten geschafft hat (Lars 24.12.2026).
-          if (e.platz[id] !== undefined && antworten.some(nichtGeschafft))
-            teile.push(
-              e.erste.includes(id) ? t('zeitrennen.meisteGeschafft') : t('zeitrennen.nichtAlles'),
-            );
           const zuWette = wettText(t, spieler, z.wetten[id], e.erste);
           if (zuWette) teile.push(zuWette);
           return (

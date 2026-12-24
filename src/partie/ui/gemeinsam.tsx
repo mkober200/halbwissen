@@ -43,7 +43,7 @@ import {
 import { Weitergabe } from '@/ui/Weitergabe';
 import { formatiereZahl } from '@/ui/zahlen';
 import { useBewegungReduziert, useSchriftFaktor } from '@/ui/zugang';
-import { useHalbiertHinweis, useJokerWirkung } from './JokerKontext';
+import { HalbiertZeile, useHalbiertVon, useJokerWirkung } from './JokerKontext';
 import { usePosten } from './PostenKontext';
 import { useLobbyZug } from './LobbyZugKontext';
 import { useWartenAuf } from './WeiterKontext';
@@ -150,8 +150,8 @@ export function Reihum({
   // Joker „Zeit halbieren“: dieser Spieler hat in der Runde nur die halbe Zeit (SPEC 8).
   const { halbiert } = useJokerWirkung();
   const dauerMs = halbierbar ? jokerTimer(timerMs, spieler.id, halbiert) : timerMs;
-  // Der Getroffene erfährt es beim Aufdecken (DECISIONS.md „Entscheidungen nach dem Lobby-Test“).
-  useHalbiertHinweis(spieler.id, halbierbar && aufgedeckt && timerMs !== null);
+  // Der Getroffene liest es unter „Du bist dran“ (DECISIONS.md „Funde aus dem Nachtest von 10a“).
+  const halbiertVon = useHalbiertVon(spieler.id, halbierbar && aufgedeckt && timerMs !== null);
   // Was schon eingetippt ist, zählt beim Zeitende (DECISIONS.md „Timer: genug Zeit und Eingetipptes zählt“).
   const zeitende = useZeitende();
   useAbgabeVorFristende(zeitende.abgeben, lobby?.frist?.endet ?? null, lobby?.frist?.name ?? null);
@@ -178,9 +178,12 @@ export function Reihum({
         <BandFuss>
           <View style={styles.dran}>
             <Avatar wahl={spieler.avatar} groesse={kurz ? 40 : 52} stimmung="dran" />
-            <Schrift art="ueberschrift" style={styles.flex} numberOfLines={2}>
-              {lobby ? t('lobby.duBistDran') : t('partie.istDran', { name: spieler.name })}
-            </Schrift>
+            <View style={styles.flex}>
+              <Schrift art="ueberschrift" numberOfLines={halbiertVon ? 1 : 2}>
+                {lobby ? t('lobby.duBistDran') : t('partie.istDran', { name: spieler.name })}
+              </Schrift>
+              <HalbiertZeile von={halbiertVon} />
+            </View>
             {lobby ? (
               lobby.frist && !uhrImInhalt ? (
                 <Timer
