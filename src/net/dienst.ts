@@ -24,7 +24,11 @@ import {
 } from '../lobby/raum';
 import { type Leitung, SpeicherVermittler } from './leitung';
 
-export type RaumZugang = { raum: Raum; ich: string; rolle: Rolle };
+/**
+ * Zugang zu einem Raum. `schonDrin`: Das Handy war schon Mitglied (Rückkehr auf den eigenen Platz),
+ * der Beitritt hat also niemanden neu aufgenommen.
+ */
+export type RaumZugang = { raum: Raum; ich: string; rolle: Rolle; schonDrin?: true };
 
 export type Snapshot = { version: number; zustand: PartieZustand };
 
@@ -138,6 +142,7 @@ export class SpeicherDienst implements LobbyDienst {
   tritBei(code: string, profil: Profil, zuschauen: boolean): Promise<Ergebnis<RaumZugang>> {
     const e = this.eintrag(code);
     if (!e.ok) return Promise.resolve(e);
+    const schonDrin = mitglied(e.wert.raum, this.ich) !== null;
     const ergebnis = tritBei(
       e.wert.raum,
       { ...profil, id: this.ich, zuschauen },
@@ -146,7 +151,12 @@ export class SpeicherDienst implements LobbyDienst {
     if (!ergebnis.ok) return Promise.resolve(ergebnis);
     e.wert.raum = ergebnis.wert.raum;
     return Promise.resolve(
-      erfolg({ raum: ergebnis.wert.raum, ich: this.ich, rolle: ergebnis.wert.rolle }),
+      erfolg({
+        raum: ergebnis.wert.raum,
+        ich: this.ich,
+        rolle: ergebnis.wert.rolle,
+        ...(schonDrin ? { schonDrin: true as const } : {}),
+      }),
     );
   }
 

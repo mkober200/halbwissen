@@ -27,14 +27,22 @@ jest.mock('expo-router', () => ({
 const mockRouter = (jest.requireMock('expo-router') as { router: Record<string, jest.Mock> })
   .router;
 
+const ungebremst = new WeakMap<SpeicherDienst, SpeicherDienst['tritBei']>();
+/** Das tritBei des Handys ohne Verzögerung, für den Aufbau eines Tests. */
+const SpeicherDienstTritBei = (handy: SpeicherDienst) => ungebremst.get(handy)!;
+
 /** Ein Handy, dessen Server bei Erstellen und Beitreten erst nach `spaetMs` antwortet. */
-function langsamesHandy(server: SpeicherServer, spaetMs: number) {
+function langsamesHandy(server: SpeicherServer, spaetMs: number | number[]) {
   const handy: SpeicherDienst = server.handy();
   const verlassen: string[] = [];
+  // Mit einer Liste braucht jeder Aufruf so lange wie sein Eintrag (der letzte gilt weiter).
+  const zeiten = Array.isArray(spaetMs) ? [...spaetMs] : [spaetMs];
+  const naechste = () => (zeiten.length > 1 ? zeiten.shift()! : zeiten[0]!);
   const spaeter =
     <A extends unknown[], R>(f: (...a: A) => Promise<R>) =>
     (...a: A) =>
-      new Promise<R>((fertig) => setTimeout(() => void f(...a).then(fertig), spaetMs));
+      new Promise<R>((fertig) => setTimeout(() => void f(...a).then(fertig), naechste()));
+  ungebremst.set(handy, handy.tritBei.bind(handy));
   handy.erstelleRaum = spaeter(handy.erstelleRaum.bind(handy));
   handy.tritBei = spaeter(handy.tritBei.bind(handy));
   const verlasse = handy.verlasse.bind(handy);
@@ -102,6 +110,37 @@ describe('Lobby: Knöpfe hängen nie (Nachtest 10c)', () => {
     await jest.advanceTimersByTimeAsync(10_000);
     expect(verlassen).toEqual([code]);
     expect(useLobbyStore.getState().sicht).toBeNull();
+  });
+
+  it('eine späte Antwort wirft niemanden hinaus, der mit einem neueren Versuch schon drin ist', async () => {
+    const code = await fremderRaum();
+    // Versuch 1 braucht 20 s, Versuch 2 nur 1 s (Gegenprüfung 7).
+    const { handy, verlassen } = langsamesHandy(server, [20_000, 1_000]);
+    setzeLobbyDienst(handy);
+    const erster = tritLobbyBei(code, { name: 'Mia', avatar: null }, false);
+    await jest.advanceTimersByTimeAsync(ANTWORT_FRIST_MS);
+    expect(await erster).toEqual({ ok: false, grund: 'keine-antwort' });
+    const zweiter = tritLobbyBei(code, { name: 'Mia', avatar: null }, false);
+    await jest.advanceTimersByTimeAsync(1_000);
+    expect((await zweiter).ok).toBe(true);
+    await jest.advanceTimersByTimeAsync(10_000);
+    expect(verlassen).toEqual([]);
+    expect(server.raeume.get(code)!.raum.mitglieder.map((m) => m.name)).toContain('Mia');
+    expect(useLobbyStore.getState().sicht?.raum.code).toBe(code);
+  });
+
+  it('„Zurück in den Raum“: Wer schon Mitglied war, behält nach einer späten Antwort seinen Platz', async () => {
+    const code = await fremderRaum();
+    const { handy, verlassen } = langsamesHandy(server, 20_000);
+    // Mia ist schon im Raum (z. B. als Spielleitung) und kommt nach einem Neustart zurück.
+    await SpeicherDienstTritBei(handy)(code, { name: 'Mia', avatar: null }, false);
+    setzeLobbyDienst(handy);
+    const zurueck = tritLobbyBei(code, { name: 'Mia', avatar: null }, false);
+    await jest.advanceTimersByTimeAsync(ANTWORT_FRIST_MS);
+    expect(await zurueck).toEqual({ ok: false, grund: 'keine-antwort' });
+    await jest.advanceTimersByTimeAsync(10_000);
+    expect(verlassen).toEqual([]);
+    expect(server.raeume.get(code)!.raum.mitglieder.map((m) => m.name)).toContain('Mia');
   });
 
   it('antwortet der Server rechtzeitig, geht es wie bisher in den Raum', async () => {

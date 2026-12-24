@@ -251,13 +251,20 @@ let antwortVersuch = 0;
  * Wie `mitDienst`, aber mit Frist. `gilt()` sagt, ob das Ergebnis noch erwartet wird: Kommt die
  * Antwort erst nach der Meldung oder nach einem neuen Versuch, zählt sie nicht mehr.
  */
+type Gilt = (() => boolean) & { neuerer: () => boolean };
+
+/** Hat nach diesem Versuch schon ein neuerer begonnen? */
+const neuererVersuch = (gilt: Gilt) => gilt.neuerer();
+
 function mitAntwortFrist<T>(
-  aufgabe: (d: LobbyDienst, gilt: () => boolean) => Promise<Ergebnis<T>>,
+  aufgabe: (d: LobbyDienst, gilt: Gilt) => Promise<Ergebnis<T>>,
 ): Promise<Ergebnis<T>> {
   antwortVersuch += 1;
   const meiner = antwortVersuch;
   let vorbei = false;
-  const gilt = () => !vorbei && antwortVersuch === meiner;
+  const gilt = Object.assign(() => !vorbei && antwortVersuch === meiner, {
+    neuerer: () => antwortVersuch !== meiner,
+  });
   return new Promise((fertig) => {
     const zeit = setTimeout(() => {
       vorbei = true;
@@ -271,9 +278,9 @@ function mitAntwortFrist<T>(
   });
 }
 
-/** Die Antwort kam erst nach der Meldung: Den Platz im Raum gleich wieder freigeben. */
-async function zuSpaet(d: LobbyDienst, code: string): Promise<Ergebnis<never>> {
-  await d.verlasse(code).catch(() => undefined);
+/** Die Antwort kam erst nach der Meldung: wenn `freigeben`, den Platz im Raum gleich wieder räumen. */
+async function zuSpaet(d: LobbyDienst, code: string, freigeben: boolean): Promise<Ergebnis<never>> {
+  if (freigeben) await d.verlasse(code).catch(() => undefined);
   return fehler('keine-antwort');
 }
 
@@ -285,7 +292,8 @@ export function erstelleLobby(
   return mitAntwortFrist(async (d, gilt) => {
     const zugang = await d.erstelleRaum(profil, einstellungen);
     if (!zugang.ok) return zugang;
-    if (!gilt()) return zuSpaet(d, zugang.wert.raum.code);
+    // Ein zu spät angelegter Raum ist immer neu und leer: wieder löschen.
+    if (!gilt()) return zuSpaet(d, zugang.wert.raum.code, true);
     useLobbyStore.setState({ gross: false });
     verbinde(d, zugang.wert);
     return erfolg(null);
@@ -304,7 +312,14 @@ export function tritLobbyBei(
     const { vollversion } = useEinstellungsStore.getState().werte;
     const zugang = await d.tritBei(code, { ...profil, vollversion }, zuschauen);
     if (!zugang.ok) return zugang;
-    if (!gilt()) return zuSpaet(d, zugang.wert.raum.code);
+    if (!gilt()) {
+      // Nur einen wirklich neuen Beitritt zurücknehmen. War das Handy schon Mitglied, läuft schon
+      // ein neuerer Versuch oder ist es längst wieder im Raum, bleibt der Platz; wer wirklich weg
+      // ist, setzt nach den Offline-Regeln aus (Gegenprüfung 7).
+      const zuruecknehmen =
+        !zugang.wert.schonDrin && !neuererVersuch(gilt) && verbindung?.sicht().raum.code !== code;
+      return zuSpaet(d, zugang.wert.raum.code, zuruecknehmen);
+    }
     // Den großen Bildschirm gibt es nur für Zuschauer: Er darf nie etwas Eigenes zeigen.
     useLobbyStore.setState({ gross: zuschauen && gross });
     verbinde(d, zugang.wert);

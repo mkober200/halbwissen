@@ -139,7 +139,10 @@ export class FirebaseDienst implements LobbyDienst {
       if (!(await this.baum.lies(p.meta))) return fehler('kein-raum');
       // Wer schon drin ist (App neu gestartet), kommt auf seinen Platz zurück.
       const schonDa = objekt(await this.baum.lies(p.mitglied(ich)));
-      if (schonDa) return await this.zugang(code, ich);
+      if (schonDa) {
+        const zugang = await this.zugang(code, ich);
+        return zugang.ok ? erfolg({ ...zugang.wert, schonDrin: true as const }) : zugang;
+      }
     } catch (grund) {
       return fehler(grundAus(grund, 'kein-raum'));
     }
