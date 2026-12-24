@@ -46,7 +46,9 @@ export function SpielkartenAnsicht({
   const k = KARTEN[id];
   const text = (teil: 'schritt1' | 'schritt2' | 'schritt3') => {
     const eigener = `spiele.${id}.lobby.${teil}`;
-    return lobby && i18n.exists(eigener) ? t(eigener as typeof k.schritt1) : t(k[teil]);
+    if (lobby && i18n.exists(eigener)) return t(eigener as typeof k.schritt1);
+    const nachZahl = teil === 'schritt1' ? schritt1NachZahl(id, spielerzahl) : null;
+    return nachZahl && i18n.exists(nachZahl) ? t(nachZahl as typeof k.schritt1) : t(k[teil]);
   };
   // In der Partie steht vorn, wie viele Durchgänge es werden („3 Fragen.“), wo der Kartentext
   // das nicht schon sagt (DECISIONS.md „Zweite Testrunde“).
@@ -78,4 +80,14 @@ export function SpielkartenAnsicht({
       testID={`spielkarte-${id}`}
     />
   );
+}
+
+/**
+ * Halbe-halbe: Schritt 1 passend zur Spielerzahl (Gegenprüfung 6): Paare, eine Dreiergruppe bei
+ * ungerader Zahl, zu dritt spielen alle zusammen. Ohne Spielerzahl gilt der allgemeine Text.
+ */
+export function schritt1NachZahl(id: RundenId, spielerzahl: number | undefined): string | null {
+  if (id !== 'halbeHalbe' || spielerzahl === undefined) return null;
+  const art = spielerzahl === 3 ? 'Drei' : spielerzahl % 2 === 0 ? 'Gerade' : 'Ungerade';
+  return `spiele.${id}.schritt1${art}`;
 }

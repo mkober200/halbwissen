@@ -171,3 +171,26 @@ describe('Durchgänge auf der Spielkarte (DECISIONS.md „Zweite Testrunde“)',
     expect(screen.getByText(/^\d Aufgaben\. Ein Thema mit Anfangsbuchstabe/)).toBeOnTheScreen();
   });
 });
+
+describe('Halbe-halbe: Spielkarte nach Spielerzahl (Gegenprüfung 6)', () => {
+  const schritt1 = async (spielerzahl: number | undefined, lobby = false) => {
+    await render(
+      <SpielkartenAnsicht
+        id="halbeHalbe"
+        onLos={() => {}}
+        spielerzahl={spielerzahl}
+        lobby={lobby}
+      />,
+    );
+    return screen.getByText(/^Ihr spielt/);
+  };
+
+  it('nennt Paare, die Dreiergruppe und zu dritt die ganze Runde richtig', async () => {
+    expect(await schritt1(4)).toHaveTextContent(/^Ihr spielt zu zweit\. Jedes Paar hat 200/);
+    expect(await schritt1(12, true)).toHaveTextContent(/^Ihr spielt zu zweit\. Jedes Paar/);
+    expect(await schritt1(5)).toHaveTextContent(/eine Gruppe zu dritt\. .*die Dreiergruppe 300\.$/);
+    expect(await schritt1(11, true)).toHaveTextContent(/die Dreiergruppe 300\.$/);
+    expect(await schritt1(3)).toHaveTextContent(/^Ihr spielt alle drei zusammen\. .*300 Chips\.$/);
+    expect(await schritt1(undefined)).toHaveTextContent(/bei ungerader Zahl einmal zu dritt/);
+  });
+});

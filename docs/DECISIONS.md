@@ -3980,3 +3980,18 @@ Format pro Eintrag:
   - Tests stellen die drei Fälle aus dem Nachtest nach (Gast ohne alten Raum, Gast mit altem Raum als Spielleitung, Spielleitung mit Raum vom Nachmittag), jeweils für Browser und Handy, mit einem Nachbau des expo-sqlite-Verhaltens.
   - Nicht übernommen: Joker-Hinweise bei 360×640 (siehe Bericht an die Koordinatorin), weil die Spielkarte dort schon auf der knappsten Stufe scrollt und ein Umbau nicht ohne Risiko ist.
 - **Begründung:** Nachtest von 10c am 24.12.2026 im Thread „App auf Android am PC testen“.
+
+## 2026-12-24 · Halbe-halbe: Spielkarte nach Spielerzahl
+
+- **Betrifft:** DECISIONS „Spielkarten, die jeder versteht“ (Halbe-halbe), `spiele.halbeHalbe.*` in `src/i18n/de.json`, `schritt1NachZahl` in `src/partie/ui/SpielkartenAnsicht.tsx`, Erklärvideo Halbe-halbe (Kartenbild)
+- **Entscheidung:** Die vereinfachte Karte sagte nur „Ihr spielt zu zweit“. Bei ungerader Spielerzahl gibt es aber eine Dreiergruppe mit 300 Chips, zu dritt spielen alle zusammen. Schritt 1 richtet sich jetzt nach der echten Spielerzahl:
+  - gerade Zahl: „Ihr spielt zu zweit. Jedes Paar hat 200 Chips im Topf.“
+  - ungerade Zahl ab 5: „Ihr spielt zu zweit, eine Gruppe zu dritt. Ein Paar hat 200 Chips im Topf, die Dreiergruppe 300.“
+  - zu dritt: „Ihr spielt alle drei zusammen. Im Topf liegen 300 Chips.“
+  - ohne Spielerzahl (z. B. Erklärung außerhalb der Partie) der allgemeine Text unten.
+  - Schritt 3 sagt nicht mehr „mit neuen Paaren“, weil das zu dritt nicht geht.
+  - Spielkarte „Halbe-halbe“:
+    - Prinzip: Teilen oder alles nehmen?
+    - 1. Ihr spielt zu zweit, bei ungerader Zahl einmal zu dritt. Im Topf liegen 200 Chips, zu dritt 300 Chips. 2. Macht laut aus, wie ihr teilt, zum Beispiel 80 für Mia und 120 für Ben. Dann wählt jeder geheim: Teilen oder Nehmen. 3. Die Karten werden aufgedeckt. Danach kommt noch eine zweite Runde.
+    - Chips: Alle teilen: Jeder bekommt seinen Teil. Einer nimmt: Er bekommt alles. Mehrere nehmen: Keiner bekommt etwas.
+- **Begründung:** Gegenprüfung 6 am 24.12.2026 (`/mnt/project-files/pruefung-10b/gegenpruefung-6-2c23b92.md`), Vorschlag der Koordinatorin.

@@ -592,10 +592,13 @@
     "halbeHalbe": {
       "name": "Halbe-halbe",
       "prinzip": "Teilen oder alles nehmen?",
-      "schritt1": "Ihr spielt zu zweit. Jedes Paar hat 200 Chips im Topf.",
+      "schritt1": "Ihr spielt zu zweit, bei ungerader Zahl einmal zu dritt. Im Topf liegen 200 Chips, zu dritt 300 Chips.",
+      "schritt1Gerade": "Ihr spielt zu zweit. Jedes Paar hat 200 Chips im Topf.",
+      "schritt1Ungerade": "Ihr spielt zu zweit, eine Gruppe zu dritt. Ein Paar hat 200 Chips im Topf, die Dreiergruppe 300.",
+      "schritt1Drei": "Ihr spielt alle drei zusammen. Im Topf liegen 300 Chips.",
       "schritt2": "Macht laut aus, wie ihr teilt, zum Beispiel 80 für Mia und 120 für Ben. Dann wählt jeder geheim: Teilen oder Nehmen.",
-      "schritt3": "Die Karten werden aufgedeckt. Danach noch eine Runde mit neuen Paaren.",
-      "chips": "Beide teilen: Jeder bekommt seinen Teil. Einer nimmt: Er bekommt alles. Beide nehmen: Keiner bekommt etwas.",
+      "schritt3": "Die Karten werden aufgedeckt. Danach kommt noch eine zweite Runde.",
+      "chips": "Alle teilen: Jeder bekommt seinen Teil. Einer nimmt: Er bekommt alles. Mehrere nehmen: Keiner bekommt etwas.",
       "lobby": {
         "schritt2": "Macht laut aus, wie ihr teilt, zum Beispiel 80 für Mia und 120 für Ben. Dann wählt jeder auf seinem Handy geheim: Teilen oder Nehmen."
       }
