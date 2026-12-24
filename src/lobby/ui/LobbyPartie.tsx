@@ -84,6 +84,15 @@ import { useFenster } from '@/ui/fenster';
  * Endstand, Host-Menü, Joker-Ansage). Sie lesen nur Felder, die auch öffentlich sind: Spieler,
  * Chips, Phase, Plan-Kennungen, Joker dieser Runde, Statistik und Endstand.
  */
+/**
+ * Ob das Spiel gerade steht: Pause, die Spielleitung hat keine Verbindung oder dieses Handy hat
+ * keine (DECISIONS.md „Funde aus dem Nachtest von 10a“). Dann ist nichts zu tippen, die Uhren
+ * stehen.
+ */
+function steht(sicht: LobbySicht): boolean {
+  return (sicht.partie?.pausiert ?? false) || sicht.hostFehlt || !sicht.verbunden;
+}
+
 function alsZustand(partie: OeffentlichePartie): PartieZustand {
   return partie as unknown as PartieZustand;
 }
@@ -377,7 +386,13 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
               <View style={styles.hinweis}>
                 <Banner
                   art="fehler"
-                  text={t(!sicht.verbunden ? 'lobby.verbindungWeg' : 'lobby.hostFehlt')}
+                  text={t(
+                    !sicht.verbunden
+                      ? sicht.istHost
+                        ? 'lobby.verbindungWegHost'
+                        : 'lobby.verbindungWeg'
+                      : 'lobby.hostFehlt',
+                  )}
                   testID="lobby-getrennt"
                 />
               </View>
@@ -607,7 +622,7 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
         <>
           <BereitStart
             aktiv={istHost}
-            pausiert={partie.pausiert}
+            pausiert={steht(sicht)}
             runde={partie.rundeIndex}
             alleDaBereit={fehlen.length > 0 && fehlen.length === nichtDa.length}
             hostBereit={ichBereit || !mussZiehen}
@@ -744,7 +759,7 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
     <>
       <BereitStart
         aktiv={istHost}
-        pausiert={partie.pausiert}
+        pausiert={steht(sicht)}
         runde={partie.rundeIndex}
         alleDaBereit={fehlen.length > 0 && fehlen.length === nichtDa.length}
         hostBereit={ichBereit}
@@ -891,7 +906,7 @@ function Inhalt({
   const basis = {
     ich,
     spieler: partie.spieler,
-    pausiert: partie.pausiert,
+    pausiert: steht(sicht),
     frist,
     senden: rundeSenden,
   };
@@ -1010,7 +1025,7 @@ function Inhalt({
                 ich={ich}
                 istHost={istHost}
                 spieler={partie.spieler}
-                pausiert={partie.pausiert}
+                pausiert={steht(sicht)}
                 frist={frist}
                 abgelehnt={sicht.abgelehnt?.nr ?? null}
                 senden={rundeSenden}

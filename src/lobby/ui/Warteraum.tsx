@@ -354,7 +354,7 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
         ) : (
           <Schrift art="textFett" mittig testID="lobby-wartet">
             {sicht.hostFehlt
-              ? t('lobby.hostFehlt')
+              ? t('lobby.hostFehltWarteraum')
               : t('lobby.hostStartet', { name: host?.name ?? '' })}
           </Schrift>
         )}

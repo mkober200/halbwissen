@@ -99,6 +99,12 @@ export const HALLO_WIEDERHOLEN_MS = 2_500;
 export const NACHZUEGLER_MS = 1_500;
 /** Jeder weitere Anwärter auf den Host wartet so viel länger, damit nicht alle zugleich fragen. */
 export const HOST_STAFFEL_MS = 3_000;
+/**
+ * Kommt so lange kein Herzschlag des Hosts an (er schlägt alle 5 Sekunden), hat er keine
+ * Verbindung: Die Mitspieler zeigen „Die Spielleitung hat keine Verbindung“ und halten an, auch
+ * wenn die Anwesenheit das erst viel später merkt (DECISIONS.md „Funde aus dem Nachtest von 10a“).
+ */
+export const HOST_STILL_MS = 11_000;
 /** So viel länger als die 15 Sekunden wartet der erste Anwärter, bevor er den Server fragt. */
 export const HOST_PUFFER_MS = 1_000;
 /** Lehnt der Server ab, fragt derselbe Anwärter so bald wieder: früher als der nächste dran ist. */

@@ -256,6 +256,19 @@ export class FirebaseLeitung implements Leitung {
     return ab;
   }
 
+  beiHerzschlag(zuhoerer: () => void): Abmelden {
+    if (this.alsHost) return () => {};
+    const ab = this.baum.beobachte(
+      this.p.herzschlag,
+      () => {
+        if (!this.geschlossen) zuhoerer();
+      },
+      hoerfehler('Herzschlag lesen'),
+    );
+    this.aus.push(ab);
+    return ab;
+  }
+
   schliessen(): void {
     if (this.geschlossen) return;
     this.geschlossen = true;

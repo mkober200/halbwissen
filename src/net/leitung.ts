@@ -28,6 +28,12 @@ export interface Leitung {
   beiAnwesenheit(zuhoerer: (ids: ReadonlySet<string>) => void): Abmelden;
   /** Ob dieses Handy selbst verbunden ist. */
   beiVerbindung(zuhoerer: (verbunden: boolean) => void): Abmelden;
+  /**
+   * Mitspieler: Der Herzschlag des Hosts kam an (alle `HERZSCHLAG_MS`). Bleibt er aus, hat der
+   * Host keine Verbindung, auch wenn die Anwesenheit das noch nicht weiß (DECISIONS.md „Funde
+   * aus dem Nachtest von 10a“).
+   */
+  beiHerzschlag?(zuhoerer: () => void): Abmelden;
   schliessen(): void;
 }
 
@@ -39,6 +45,7 @@ type Anschluss = {
   anHost: Set<(von: string, nachricht: AnHost) => void>;
   anwesenheit: Set<(ids: ReadonlySet<string>) => void>;
   verbindung: Set<(verbunden: boolean) => void>;
+  herzschlag: Set<() => void>;
 };
 
 /** Geht einmal durch JSON, wie über das Netz: Was sich nicht übertragen lässt, fällt hier auf. */
@@ -101,6 +108,15 @@ export class SpeicherVermittler {
     });
   }
 
+  /** Der Host `id` schlägt: Kommt nur an, wenn sein Handy verbunden ist. */
+  schlage(code: string, id: string): void {
+    const raum = this.anschluesse(code);
+    if (![...raum].some((a) => a.id === id && a.verbunden)) return;
+    this.plane(() => {
+      for (const a of raum) if (a.id !== id && a.verbunden) for (const z of a.herzschlag) z();
+    });
+  }
+
   /** Simuliert Verbindungsverlust (Handy gesperrt, Funkloch) und Rückkehr. */
   setzeVerbunden(code: string, id: string, verbunden: boolean): void {
     for (const a of this.anschluesse(code)) {
@@ -122,6 +138,7 @@ export class SpeicherVermittler {
       anHost: new Set(),
       anwesenheit: new Set(),
       verbindung: new Set(),
+      herzschlag: new Set(),
     };
     const raum = this.anschluesse(code);
     raum.add(anschluss);
@@ -178,6 +195,7 @@ export class SpeicherVermittler {
         return ab;
       },
       beiVerbindung: (zuhoerer) => abo(anschluss.verbindung, zuhoerer),
+      beiHerzschlag: (zuhoerer) => abo(anschluss.herzschlag, zuhoerer),
       schliessen: () => {
         raum.delete(anschluss);
         anschluss.verbunden = false;

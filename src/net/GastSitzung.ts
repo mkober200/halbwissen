@@ -24,6 +24,7 @@ import {
   HOST_NOCHMAL_MS,
   HOST_PUFFER_MS,
   HOST_STAFFEL_MS,
+  HOST_STILL_MS,
   type LobbySicht,
   type Sitzung,
   type SitzungsEnde,
@@ -78,6 +79,9 @@ export class GastSitzung implements Sitzung {
 
   /** Der Host hat sich abgemeldet: nicht erst 15 Sekunden warten. */
   private hostGegangen = false;
+  /** Sein Herzschlag bleibt aus (`HOST_STILL_MS`): Er hat keine Verbindung. */
+  private hostStill = false;
+  private stillAus: (() => void) | null = null;
   private begruesst = false;
   private halloAus: (() => void) | null = null;
   private uebernahmeAus: (() => void) | null = null;
@@ -106,8 +110,28 @@ export class GastSitzung implements Sitzung {
       this.leitung.beiAnwesenheit((ids) => this.beiAnwesenheit(ids)),
       this.leitung.beiVerbindung((verbunden) => this.beiVerbindung(verbunden)),
     );
+    if (this.leitung.beiHerzschlag) {
+      this.abmelden.push(this.leitung.beiHerzschlag(() => this.lebenszeichen()));
+      this.lebenszeichen();
+    }
     this.sageHallo();
     this.pruefeHost();
+  }
+
+  /** Der Host lebt: Herzschlag oder neuer Stand. Bleibt das aus, fehlt er (`HOST_STILL_MS`). */
+  private lebenszeichen(): void {
+    if (this.geschlossen) return;
+    this.stillAus?.();
+    this.stillAus = this.uhr.nach(HOST_STILL_MS, () => {
+      this.stillAus = null;
+      if (this.geschlossen || !this.verbunden) return;
+      this.hostStill = true;
+      this.melde();
+    });
+    if (this.hostStill) {
+      this.hostStill = false;
+      this.melde();
+    }
   }
 
   // ---------------------------------------------------------------- Sicht
@@ -116,15 +140,34 @@ export class GastSitzung implements Sitzung {
     return this.hostGegangen || hostFehlt(this.raum) || !this.anwesend.has(this.raum.hostId);
   }
 
+  /**
+   * Für die Anzeige: Der Host fehlt, oder sein Herzschlag bleibt aus. Das hält das Spiel an, löst
+   * aber allein keinen Host-Wechsel aus: Eine Spielleitung, deren Uhren nur kurz hängen (App kurz
+   * im Hintergrund), soll nicht gleich ihre Rolle verlieren.
+   */
+  private hostWeg(): boolean {
+    return this.hostStill || this.fehltHost();
+  }
+
   sicht(): LobbySicht {
+    // Fehlt der Host, steht das Spiel: Die Uhren bleiben stehen, bis er wieder da ist (seine
+    // eigenen halten an, sobald er offline ist).
+    const halt = this.hostWeg() || !this.verbunden;
+    const jetzt = this.uhr.jetzt();
+    const angehalten = (f: Frist | null): Frist | null =>
+      halt && f && f.endet !== null
+        ? { ...f, endet: null, restMs: Math.max(0, f.endet - jetzt) }
+        : f;
     this.zwischenspeicher ??= {
       ich: this.ich,
       istHost: false,
       raum: this.raum,
       ...this.gezeigt,
+      frist: angehalten(this.gezeigt.frist),
+      uhr: angehalten(this.gezeigt.uhr),
       regeln: this.regeln,
       verbunden: this.verbunden,
-      hostFehlt: this.fehltHost(),
+      hostFehlt: this.hostWeg(),
       ende: this.ende,
       abgelehnt: this.abgelehnt,
     };
@@ -193,6 +236,7 @@ export class GastSitzung implements Sitzung {
       this.version = -1;
       this.privatVersion = -1;
       this.hostGegangen = false;
+      if (this.leitung.beiHerzschlag) this.lebenszeichen();
       const { stand, privat } = this.zuFrueh;
       this.zuFrueh = { stand: null, privat: null };
       if (stand?.t === 'stand' && stand.host === neu.hostId) this.empfange(stand);
@@ -220,6 +264,7 @@ export class GastSitzung implements Sitzung {
           return;
         }
         if (nachricht.version < this.version) return;
+        if (this.leitung.beiHerzschlag) this.lebenszeichen();
         this.version = nachricht.version;
         this.partie = nachricht.partie;
         // Ältere Apps schicken keine Regeln: Dann gelten die zuletzt bekannten weiter.
@@ -291,6 +336,7 @@ export class GastSitzung implements Sitzung {
       // Wieder da (SPEC 18.4): Der Platz ist noch reserviert, der Host schickt den Stand.
       this.begruesst = false;
       this.sageHallo();
+      if (this.leitung.beiHerzschlag && !this.stillAus) this.lebenszeichen();
     }
     this.melde();
   }
@@ -375,6 +421,7 @@ export class GastSitzung implements Sitzung {
     this.halloAus?.();
     this.nachzueglerAus?.();
     this.uebernahmeAus?.();
+    this.stillAus?.();
     for (const ab of this.abmelden) ab();
     this.leitung.schliessen();
   }

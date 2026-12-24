@@ -190,6 +190,7 @@ export class SpeicherDienst implements LobbyDienst {
     const e = this.alsHost(code);
     if (!e.ok) return Promise.resolve(e);
     e.wert.herzschlag = this.server.jetzt();
+    this.server.vermittler.schlage(code, this.ich);
     return Promise.resolve(erfolg(null));
   }
 

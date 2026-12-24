@@ -330,8 +330,11 @@ export class HostSitzung implements Sitzung {
   private beiVerbindung(verbunden: boolean): void {
     if (this.verbunden === verbunden) return;
     this.verbunden = verbunden;
-    // Ist der Host selbst offline, weiß er nicht, wer fehlt: Dann setzt niemand aus.
+    // Ist der Host selbst offline, weiß er nicht, wer fehlt: Dann setzt niemand aus. Seine Uhren
+    // halten an, bis er wieder da ist; sonst verlören alle ihre Eingaben.
     this.pruefeOffline();
+    this.planeFristen();
+    this.planeWeiter();
     this.melde();
     if (!verbunden) return;
     // Zurück nach einer Unterbrechung: Vielleicht ist inzwischen ein anderer Host.
@@ -608,6 +611,14 @@ export class HostSitzung implements Sitzung {
 
   // ---------------------------------------------------------------- Timer
 
+  /**
+   * Die Uhren stehen: in der Pause (SPEC 4.6) und solange die Spielleitung keine Verbindung hat
+   * (DECISIONS.md „Funde aus dem Nachtest von 10a“). Danach laufen sie mit dem Rest weiter.
+   */
+  private haelt(z: PartieZustand): boolean {
+    return z.pausiert || !this.verbunden;
+  }
+
   /** Jeder Spieler hat für seinen Zug eine eigene Frist; sie läuft beim Host ab (SPEC 18.4). */
   private planeFristen(): void {
     const z = this.zustand;
@@ -631,13 +642,14 @@ export class HostSitzung implements Sitzung {
           };
           this.fristen.set(s.id, frist);
         }
-        if (z.pausiert && frist.endet !== null) {
-          // Pause: Alle Timer stoppen (SPEC 4.6).
+        if (this.haelt(z) && frist.endet !== null) {
+          // Pause: Alle Timer stoppen (SPEC 4.6). Ebenso, solange die Spielleitung selbst keine
+          // Verbindung hat: Sonst liefen die Fristen ab, ohne dass Eingaben ankommen können.
           frist.abbrechen?.();
           frist.abbrechen = null;
           frist.restMs = Math.max(0, frist.endet - jetzt);
           frist.endet = null;
-        } else if (!z.pausiert && frist.endet === null) {
+        } else if (!this.haelt(z) && frist.endet === null) {
           frist.endet = jetzt + frist.restMs;
           const id = s.id;
           frist.abbrechen = this.uhr.nach(frist.restMs + KULANZ_MS, () =>
@@ -736,12 +748,12 @@ export class HostSitzung implements Sitzung {
       anzeigeMs: plan.anzeigeMs ?? null,
     };
     this.weiter = weiter;
-    if (z.pausiert && weiter.endet !== null) {
+    if (this.haelt(z) && weiter.endet !== null) {
       weiter.abbrechen?.();
       weiter.abbrechen = null;
       weiter.restMs = Math.max(0, weiter.endet - jetzt);
       weiter.endet = null;
-    } else if (!z.pausiert && weiter.endet === null) {
+    } else if (!this.haelt(z) && weiter.endet === null) {
       weiter.endet = jetzt + weiter.restMs;
       const { schluessel, aktion } = plan;
       const ablaufen = () => {

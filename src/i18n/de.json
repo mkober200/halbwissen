@@ -702,7 +702,7 @@
     "einstellungen": "Einstellungen",
     "einstellungenText": "{{stufe}} · {{laenge}}",
     "tippFernseher": "Tipp: Spiegle dein Handy auf den Fernseher, dann sehen alle das Spielfeld.",
-    "hostFehlt": "Die Spielleitung ist gerade nicht verbunden. Gleich geht es weiter.",
+    "hostFehlt": "Die Spielleitung hat keine Verbindung. Das Spiel ist angehalten, bis sie wieder da ist.",
     "hostStartet": "{{name}} startet das Spiel.",
     "hostMachtWeiter": "{{name}} tippt auf Weiter.",
     "duBistDran": "Du bist dran",
@@ -774,7 +774,9 @@
     "entferntTitel": "Du wurdest entfernt",
     "entferntText": "Die Spielleitung hat dich aus dem Raum entfernt.",
     "raumWegTitel": "Raum geschlossen",
-    "raumWegText": "Diesen Raum gibt es nicht mehr."
+    "raumWegText": "Diesen Raum gibt es nicht mehr.",
+    "verbindungWegHost": "Keine Verbindung. Das Spiel ist für alle angehalten, bis du wieder da bist.",
+    "hostFehltWarteraum": "Die Spielleitung ist gerade nicht verbunden. Gleich geht es weiter."
   },
   "anleitung": {
     "titel": "Anleitung",
