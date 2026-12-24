@@ -16,6 +16,7 @@ import {
   Zeilen,
   Block,
 } from '@/partie/ui/gemeinsam';
+import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { AntwortOption } from '@/partie/ui/Rueckmeldung';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { Knopf } from '@/ui/Knopf';
@@ -77,9 +78,14 @@ export function SummenRunde(props: Props) {
 /** Zwei Songs zur Wahl, dazu bis zu 5-mal „Neue Vorschläge“. */
 function Waehlen({ zustand: z, senden, wer }: Props & { wer: SpielerId }) {
   const { t } = useTranslation();
+  // Lobby: Jeder hat sein eigenes Handy, „nicht hinschauen“ passt dort nicht (Lobby-Test 23.12.).
+  const lobby = useLobbyZug();
   return (
     <Block testID="sm-waehlen">
-      <Merkzettel fett={t('summen.waehlen')} text={t('summen.waehlenText')} />
+      <Merkzettel
+        fett={t('summen.waehlen')}
+        text={t(lobby ? 'summen.waehlenTextLobby' : 'summen.waehlenText')}
+      />
       {vorschlaege(z).map((song, i) => (
         <AntwortOption
           key={song.id}

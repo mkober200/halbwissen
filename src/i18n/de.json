@@ -533,7 +533,7 @@
       "schritt1": "Eine Top-10-Liste erscheint mit 13 Kacheln. Drei davon sind Platz 11 bis 13, also Nieten. Ab 7 Spielern gibt es zwei Listen.",
       "schritt2": "Wer dran ist, tippt eine Kachel an oder steigt aus (30 Sekunden). Das Handy geht offen reihum.",
       "schritt3": "Treffer kommen in deinen Beutel. Eine Niete leert ihn und du bist raus. Wer aussteigt, behält ihn.",
-      "chips": "Der erste Treffer bringt +25, jeder weitere 5 mehr. Wer am meisten behält: +100. Niete: Beutel weg.",
+      "chips": "Der Wert steigt für alle gemeinsam: Der erste Treffer bringt +25, jeder weitere 5 mehr, egal wer ihn findet. Wer am meisten behält: +100. Niete: Beutel weg.",
       "lobby": {
         "schritt2": "Wer dran ist, tippt auf dem eigenen Handy eine Kachel an oder steigt aus (30 Sekunden). Alle sehen die Kacheln live."
       }
@@ -1609,6 +1609,7 @@
   "summen": {
     "waehlen": "Suche dir einen Song aus, den du summen kannst.",
     "waehlenText": "Die anderen dürfen nicht hinschauen. Danach hast du 20 Sekunden zum Summen.",
+    "waehlenTextLobby": "Nur du siehst die Vorschläge. Danach hast du 20 Sekunden zum Summen.",
     "vorschlagA11y": "{{titel}} von {{interpret}}",
     "neue": "Neue Vorschläge (noch {{anzahl}})",
     "summ": "Jetzt summen! Keine Worte, kein Text.",
@@ -1633,6 +1634,7 @@
   "geraeuschemacher": {
     "waehlen": "Suche dir ein Geräusch aus.",
     "waehlenText": "Die anderen dürfen nicht hinschauen. Danach machst du es 30 Sekunden lang nach.",
+    "waehlenTextLobby": "Nur du siehst die Vorschläge. Danach machst du es 30 Sekunden lang nach.",
     "neue": "Neue Vorschläge (noch {{anzahl}})",
     "deinGeraeusch": "Dein Geräusch",
     "mach": "Jetzt nachmachen! Stimme und Hände ja, Wörter nein.",

@@ -3626,3 +3626,17 @@ Format pro Eintrag:
   - **Taschendieb:** Vor dem Zwischenstand steht in der Lobby „Emil ist als Taschendieb unterwegs!“ wie am einen Handy. Vorher kam dort schon „Emil wollte bestehlen, aber da war nichts zu holen.“ ohne Namen, weil der Gegner bis zum Zwischenstand nur beim Host liegt.
   - **Rundenschild oben:** Passt „Runde 10/12“ neben Chips, Musik, „?“ und Menü nicht, wird die Schrift bis 15 pt kleiner; reicht auch das nicht, steht nur „10/12“ da. Die zweite Zeile („Frage 1 von 3“) wird bis auf 70 % kleiner und sonst mit „…“ gekürzt. Vorher schoben sich die Chips auf schmalen Handys über das Schild.
 - **Begründung:** Lobby-Test mit Testversion 9r am 23./24.12.2026.
+
+## 2026-12-24 · Lobby-Test (9r), dritte Runde: Texte und Prüfungen
+
+- **Betrifft:** Spielkarte „Knapp daneben“ (DECISIONS „Knapp daneben: zwei Listen ab 7 Spielern, +100 für den Besten“), Summen und Geräuschemacher in der Lobby (`summen.waehlenTextLobby`, `geraeuschemacher.waehlenTextLobby`), Chipturm und Ruhige Hand in der Lobby
+- **Entscheidung:**
+  - Summen und Geräuschemacher: In der Lobby steht beim Aussuchen „Nur du siehst die Vorschläge.“ statt „Die anderen dürfen nicht hinschauen.“ (jeder hat dort sein eigenes Handy). Am einen Handy bleibt der alte Satz.
+  - Spielkarte „Knapp daneben“: Die Chips-Zeile sagt jetzt, dass der Wert für alle gemeinsam steigt, egal wer den Treffer findet. Regel und Chips ändern sich nicht, der Sprechtext des Erklärvideos bleibt (nicht neu vertont).
+  - Spielkarte „Knapp daneben“:
+    - Prinzip: Tippe Treffer an, aber nicht die drei Nieten.
+    - 1. Eine Top-10-Liste erscheint mit 13 Kacheln. Drei davon sind Platz 11 bis 13, also Nieten. Ab 7 Spielern gibt es zwei Listen. 2. Wer dran ist, tippt eine Kachel an oder steigt aus (30 Sekunden). Das Handy geht offen reihum. 3. Treffer kommen in deinen Beutel. Eine Niete leert ihn und du bist raus. Wer aussteigt, behält ihn.
+    - Chips: Der Wert steigt für alle gemeinsam: Der erste Treffer bringt +25, jeder weitere 5 mehr, egal wer ihn findet. Wer am meisten behält: +100. Niete: Beutel weg.
+  - Chipturm und Ruhige Hand: Die Uhr bei „Du bist dran“ (10 Sekunden) beginnt bei jedem Zug neu und läuft nicht aus der Wettphase weiter; ein Test hält das fest. Sie startet, sobald das Handy den neuen Stand bekommt. Beim Test am PC laufen Fenster im Hintergrund weiter, darum stand sie beim Hinschauen schon bei 8. Keine Änderung.
+  - Geprüft und wie festgelegt, keine Änderung: Innere Uhr zeigt beim Warten keine Uhr („Uhr auch beim Warten (Lobby)“, SPEC 6.16), Ganz ehrlich zählt nur abgegebene Antworten („Hand aufs Herz: Ablauf“), „Alles doppelt“ verdoppelt auch gewonnene Wetten („Chaos-Runde“), Fünf Hinweise zeigt nach dem eigenen Tipp sofort die Lösung (Testrunde 22.12. abends), Halbe-halbe: jedes Mitglied darf die Aufteilung festlegen, ohne Eingabe wird gleich geteilt („Halbe-halbe: Aufteilung aushandeln“), „Schnellster Daumen“: erst bekommt jeder höchstens eine Rolle („Rollen mit dem Podium, etwa fünf“).
+- **Begründung:** Funde aus dem Lobby-Test am PC mit Testversion 9r (24.12.2026). Eindeutige Text-Fehler werden behoben, Regeländerungen bleiben Lars' Entscheidung.

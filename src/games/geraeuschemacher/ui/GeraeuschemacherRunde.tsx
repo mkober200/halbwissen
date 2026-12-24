@@ -17,6 +17,7 @@ import {
   WeiterKnopf,
   Zeilen,
 } from '@/partie/ui/gemeinsam';
+import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { AntwortOption } from '@/partie/ui/Rueckmeldung';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { Knopf } from '@/ui/Knopf';
@@ -86,9 +87,14 @@ export function GeraeuschemacherRunde(props: Props) {
 /** Zwei Geräusche zur Wahl, dazu bis zu 3-mal „Neue Vorschläge“. */
 function Waehlen({ zustand: z, senden, wer }: Props & { wer: SpielerId }) {
   const { t } = useTranslation();
+  // Lobby: Jeder hat sein eigenes Handy, „nicht hinschauen“ passt dort nicht (Lobby-Test 23.12.).
+  const lobby = useLobbyZug();
   return (
     <Block testID="gm-waehlen">
-      <Merkzettel fett={t('geraeuschemacher.waehlen')} text={t('geraeuschemacher.waehlenText')} />
+      <Merkzettel
+        fett={t('geraeuschemacher.waehlen')}
+        text={t(lobby ? 'geraeuschemacher.waehlenTextLobby' : 'geraeuschemacher.waehlenText')}
+      />
       {vorschlaege(z).map((b, i) => (
         <AntwortOption
           key={b.id}

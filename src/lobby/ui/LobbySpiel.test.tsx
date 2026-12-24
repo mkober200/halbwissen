@@ -255,6 +255,14 @@ describe('Chipturm auf dem eigenen Handy', () => {
     expect(screen.getByTestId('ct-hoehe')).toHaveTextContent('1 Chip');
   });
 
+  it('startet die Uhr bei „Du bist dran“ neu, nicht aus der Wettphase (Lobby-Test 24.12.)', async () => {
+    const start = chipturm.start(START, [], new Zufall(1));
+    const { neu } = await zeige(ChipturmRunde, chipturm.lokal!(start, 'c'), 'c');
+    await vor(5_000);
+    await neu(chipturm.lokal!(beimBauen(), 'c'));
+    expect(screen.getByTestId('bereit-timer')).toHaveTextContent('10');
+  });
+
   it('zeigt von den Türmen der anderen nichts', () => {
     let z = beimBauen();
     const neu = chipturm.reduce(z, { typ: 'chip', spieler: 'a', versatz: 0 }, KONTEXT);
