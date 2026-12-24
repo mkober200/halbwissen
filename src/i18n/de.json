@@ -436,7 +436,7 @@
     "buchstabensalat": {
       "name": "Buchstabensalat",
       "prinzip": "Ordne die Buchstaben zum richtigen Wort.",
-      "schritt1": "Setze Chips auf den, der am schnellsten ist.",
+      "schritt1": "Setze Chips auf den, der am Ende vorn liegt.",
       "schritt2": "Tippe die gemischten Buchstaben in der richtigen Reihenfolge an. Tippst du einen noch einmal an, ist er wieder weg.",
       "schritt3": "3 Wörter hintereinander (am einen Handy ab 6 Spielern 2). Je schwerer die Stufe, desto länger die Wörter. Die Zeiten werden zusammengezählt.",
       "chips": "Wer mehr Wörter schafft, liegt vorn, bei Gleichstand zählt die Zeit. Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Kein Wort: nichts. Wetten: richtig doppelt, falsch weg."
@@ -464,7 +464,7 @@
     "merkDirDas": {
       "name": "Was fehlt?",
       "prinzip": "Vergleiche zwei Gruppen und finde, was fehlt.",
-      "schritt1": "Setze Chips auf den, der am schnellsten ist.",
+      "schritt1": "Setze Chips auf den, der am Ende vorn liegt.",
       "schritt2": "Oben stehen Symbole (Leicht 12, Mittel 16, Schwer 20), unten dieselben ohne eines. Merken musst du dir nichts.",
       "schritt3": "Tippe oben an, was unten fehlt. 3-mal (am einen Handy ab 6 Spielern 2-mal). Die Zeiten werden zusammengezählt.",
       "chips": "Wer mehr Aufgaben schafft, liegt vorn, bei Gleichstand zählt die Zeit. Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Keine geschafft: nichts. Wetten: richtig doppelt, falsch weg."
@@ -834,7 +834,7 @@
     "chaos": {
       "titel": "Chaos-Runden",
       "p1": "In einer oder mehreren Runden gilt überraschend eine Sonderregel, nie im Finale. Wie viele es sind, stellt ihr in den Hausregeln ein. Auto heißt: bei 6 Runden eine, bei 8 und 10 Runden zwei, bei noch mehr Runden mehr. Welche Runden es trifft, wird in jeder Partie neu ausgelost, ab der dritten Runde. Hat die Partie dafür zu wenige Runden, gibt es weniger. Gleich nach der Auslosung erfahrt ihr die Regel, noch bevor ihr Joker einsetzt.",
-      "p2": "Alles doppelt: Jedes Plus und jedes Minus der Runde zählt doppelt. Sicherheitsnetz: Niemand verliert Chips. Aufholjagd: Wer vor der Runde in der hinteren Hälfte liegt, bekommt seine Gewinne der Runde doppelt. Jackpot: Wer in der Runde am meisten gewinnt, bekommt zusätzlich 200; bei Gleichstand wird geteilt.",
+      "p2": "Alles doppelt: Jedes Plus und jedes Minus der Runde zählt doppelt. Sicherheitsnetz: Niemand verliert Chips. Aufholjagd: Wer vor der Runde in der hinteren Hälfte liegt, bekommt seine Gewinne der Runde doppelt; verlorene Wetten zählen dabei einfach. Jackpot: Wer in der Runde am meisten gewinnt, bekommt zusätzlich 200; bei Gleichstand wird geteilt.",
       "p3": "Mit „Doppelter Einsatz“ zählen deine Gewinne bei „Alles doppelt“ dreifach. Der Taschendieb rechnet zuletzt, also mit allem, was die Chaos-Runde gebracht hat. Ohne Chaos-Runden spielen: in den Hausregeln auf „Aus“ stellen."
     },
     "sonderregeln": {
@@ -849,6 +849,7 @@
       "titel": "In der Lobby",
       "p1": "Alle spielen gleichzeitig am eigenen Handy, darum geht es schneller. Einige Spiele sind dort kürzer: je 2 Fragen bei „Wer von uns …?“, „Ganz ehrlich“ und „Kennst du mich?“, 2 Sprecher bei „Glaubst du mir?“, 2 Summer bei Summen, beim Geräuschemacher 2 statt 3 Geräuschemacher, 2 Begriffe bei Erfundene Wahrheit. Beim Zeitstrahl bekommen alle dieselben Ereignisse, höchstens 7. Bei Höher oder tiefer spielt jeder seine Serie im eigenen Tempo; wer am weitesten kam, seht ihr am Ende.",
       "p2": "Der Host führt durch die Partie: Er tippt auf „Weiter“, und alle Handys gehen mit. Vor jedem Spiel liest jeder die Spielkarte und tippt auf „Ich bin bereit“. Sind alle bereit, geht es los. Nach 30 Sekunden kann der Host auf „Trotzdem starten“ tippen. Der Zwischenstand bleibt 7 Sekunden stehen. Joker: Der Host tippt auf „Joker ziehen“, dann zieht jeder am eigenen Handy.",
+      "p2c": "Pause und Spielleitung: Der Host kann die Partie im Menü anhalten. Dann stehen alle Uhren, bis er fortsetzt. Hat das Handy des Hosts keine Verbindung mehr, hält das Spiel an, und alle sehen einen Hinweis. Ist es nach 45 Sekunden nicht zurück, übernimmt ein anderes Handy die Spielleitung, und es geht mit allen Chips weiter. Verlässt der Host den Raum, geht das schneller.",
       "p2b": "Offline: Ist ein Handy 10 Sekunden nicht verbunden, setzt sein Spieler aus, und niemand wartet auf ihn. Ist es wieder da, spielt er ab dem nächsten Spiel mit seinen Chips weiter. Nur wenn sonst weniger als 3 Spieler übrig wären, bleibt er dabei. Der Bildschirm bleibt in der Lobby an.",
       "p4": "Umrisse & Flaggen: Tippe eine von vier Antworten an. 15 Sekunden, ein Versuch. Richtig +20, dazu bis +20 für Tempo. 6 Bilder; wer am Ende die meisten Chips hat, bekommt noch +50.",
       "p5": "Top-10-Liste und Exot: Ist eine Antwort nur fast richtig oder steht nicht in der Liste, stimmen die anderen ab. Die Mehrheit entscheidet, bei Gleichstand zählt es. Stimmt niemand ab, zählt es bei Exot nicht.",
@@ -863,7 +864,7 @@
     },
     "zeitrennen": {
       "titel": "Was fehlt? und Buchstabensalat",
-      "p1": "Erst wettet jeder geheim, wer am schnellsten ist. Dann spielt jeder 3 Aufgaben am Stück (am einen Handy ab 6 Spielern 2). Die Zeiten werden zusammengezählt.",
+      "p1": "Erst wettet jeder geheim, wer am Ende vorn liegt. Dann spielt jeder 3 Aufgaben am Stück (am einen Handy ab 6 Spielern 2). Die Zeiten werden zusammengezählt.",
       "p2": "Chips gibt es nach Platz, siehe „Chips nach Platz“. Vorn liegt, wer mehr Aufgaben geschafft hat, bei gleich vielen der Schnellere (Gesamtzeit). Wer keine Aufgabe schafft, bekommt keine Chips.",
       "p3": "Was fehlt?: Oben stehen Symbole (Leicht 12, Mittel 16, Schwer 20), unten dieselben ohne eines. Tippe oben das Symbol an, das unten fehlt. Du hast 30 Sekunden. Ein falscher Tipp kostet 5 Strafsekunden, beim zweiten ist die Aufgabe verloren. Verloren oder zu spät zählt als 30 Sekunden.",
       "p4": "Buchstabensalat: 3 Wörter, bei Leicht mit 4, 4 und 5 Buchstaben, bei Mittel 4, 5 und 6, bei Schwer 5, 6 und 7. Tippe die Buchstaben in der richtigen Reihenfolge an. Pro Wort hast du 40 Sekunden und beliebig viele Versuche. Jedes echte Wort aus allen Buchstaben zählt. Nicht geschafft zählt als 40 Sekunden."
@@ -874,7 +875,7 @@
     },
     "ende": {
       "titel": "Sieg und Siegerehrung",
-      "p1": "Gleichstand auf Platz 1? Dann entscheidet ein Stechen mit einer Schätzfrage. Bleibt es gleich, gewinnt, wer vor dem Finale mehr Chips hatte, zuletzt entscheidet das Los. Unter dem Sieger steht, was entschieden hat. Wer dahinter gleich viele Chips hat, teilt sich den Platz.",
+      "p1": "Gleichstand auf Platz 1? Dann entscheidet ein Stechen mit einer Schätzfrage. Liegen alle gleich nah, kommt noch eine, höchstens 3. Bleibt es gleich, gewinnt, wer vor dem Finale mehr Chips hatte, zuletzt entscheidet das Los. Unter dem Sieger steht, was entschieden hat. Wer dahinter gleich viele Chips hat, teilt sich den Platz.",
       "p2": "Danach kommt das Podium, darunter bis zu 5 Ehrungen des Abends, zum Beispiel Lügenbaron, Wandelndes Lexikon, Zocker des Abends oder Pechvogel. Zum Schluss könnt ihr das Ergebnis als Bild teilen.",
       "p3": "Früher aufhören? Im Menü der Partie beendet „Siegerehrung jetzt“ die Partie mit Podium. „Partie beenden“ führt ohne Siegerehrung zurück zum Start."
     }
@@ -971,6 +972,7 @@
     "istDran": "{{name}} ist dran",
     "trommelwirbel": "Und …",
     "deltaBeschriftung": "{{betrag}} Chips",
+    "zusatzMehr": "{{erstes}} (und {{anzahl}} mehr)",
     "chipInfo": {
       "oeffnen": "{{name}}: ansehen, wie die Chips dieser Runde zustande kommen",
       "erklaerung": "Tippe auf das „!“ neben den Chips. Dann siehst du, wie sie zustande kommen.",
@@ -1051,7 +1053,7 @@
     "fortsetzen": "Weiterspielen",
     "hinzufuegen": "Spieler hinzufügen",
     "hinzufuegenTitel": "Spieler hinzufügen",
-    "hinzufuegenHinweis": "Der neue Spieler steigt ab der nächsten Runde ein, mit dem niedrigsten Chipstand der Runde (mindestens 500). Ins Finale steigt niemand neu ein, dann ist er bei der Revanche dabei.",
+    "hinzufuegenHinweis": "Der neue Spieler spielt ab dem nächsten Spielstart mit, auch wenn gerade die Spielkarte zu sehen ist. Er beginnt mit dem niedrigsten Chipstand der Runde (mindestens 500). Ins Finale steigt niemand neu ein, dann ist er bei der Revanche dabei.",
     "entfernen": "Entfernen",
     "entfernenTitel": "Spieler entfernen",
     "entfernenHinweis": "Wer entfernt wird, kann in dieser Partie nicht wieder einsteigen.",
@@ -1075,7 +1077,7 @@
     }
   },
   "schaetzWette": {
-    "einheit": "Antwort in {{einheit}}",
+    "einheit": "Einheit: {{einheit}}",
     "einheitJahr": "Antwort als Jahreszahl",
     "ohneSchaetzung": "Ohne Schätzung: {{namen}}",
     "richtig": "Richtig ist",
@@ -1132,15 +1134,17 @@
     "richtig": "Richtig ist",
     "aufgedeckt": "{{betrag}} Chips auf {{antwort}}",
     "aufgedecktOhne": "{{betrag}} Chips gesetzt, aber keine Antwort",
+    "ohneEinsatzOhneAntwort": "Nichts gesetzt, keine Antwort",
     "naechster": "Aufdecken: {{name}}"
   },
   "stechen": {
     "titel": "Stechen",
-    "text": "Gleichstand auf Platz 1. Eine Schätzfrage entscheidet: Wer näher an der Lösung liegt, gewinnt. Die Chips bleiben, wie sie sind.",
+    "text": "Gleichstand auf Platz 1. Eine Schätzfrage entscheidet: Wer näher an der Lösung liegt, gewinnt. Liegt ihr gleich nah, kommt noch eine (höchstens 3). Die Chips bleiben, wie sie sind.",
+    "titelNummer": "Stechen · Frage {{nummer}}",
     "gegen": "gegen",
     "los": "Los",
     "sieger": "{{name}} gewinnt das Stechen!",
-    "nochmal": "Wieder gleich nah an der Lösung. Noch eine Frage!",
+    "nochmal": "Gleich nah an der Lösung. Noch eine Frage!",
     "geteilt": "Wieder gleich nah an der Lösung. Jetzt entscheiden die Chips vor dem Finale, sonst das Los."
   },
   "podium": {
@@ -1333,7 +1337,7 @@
     "lobbyAnleitung": "Jedes Gebot liegt 50 Chips höher, höchstens 500. Wer am Ende am meisten bietet, zahlt und bekommt die Tüte."
   },
   "buchstabensalat": {
-    "wetteFrage": "Wer ist am schnellsten?",
+    "wetteFrage": "Wer liegt am Ende vorn?",
     "setzenMit": "{{betrag}} Chips auf {{name}}",
     "setzenOhne": "Ohne Wette weiter",
     "bereit": "Gib das Handy {{name}}.",
@@ -1345,14 +1349,12 @@
     "gelegt": "Gelegt: {{wort}}",
     "richtig": "Richtig!",
     "keinWort": "Kein Wort. Versuche es noch einmal!",
-    "zeitUm": "Zeit um! Das wäre die Lösung gewesen.",
     "loesungWar": "Zeit um! Die Lösung: {{wort}}",
     "wegnehmen": "Tippst du einen Buchstaben noch einmal an, ist er wieder weg.",
-    "schnellste": "Am schnellsten: {{namen}}",
+    "vorn": "Platz 1: {{namen}}",
     "keiner": "Niemand hat ein Wort geschafft.",
     "gesamtZeit": "{{geschafft}} von {{anzahl}} Wörtern, {{sekunden}} s gesamt",
-    "nichtsGeschafft": "kein Wort geschafft",
-    "meiste": "Die meisten Wörter: {{namen}}"
+    "nichtsGeschafft": "kein Wort geschafft"
   },
   "ruhigeHand": {
     "wetteFrage": "Wer bleibt am längsten im Ziel?",
@@ -1402,7 +1404,7 @@
   },
   "merkDirDas": {
     "bereit": "Gib das Handy {{name}}.",
-    "wetteFrage": "Wer ist am schnellsten?",
+    "wetteFrage": "Wer liegt am Ende vorn?",
     "setzenMit": "{{betrag}} Chips auf {{name}}",
     "setzenOhne": "Ohne Wette weiter",
     "bereitNeu": "Du siehst {{anzahl}} Symbole. Danach ist eines ausgetauscht. Tippe unten auf das neue.",
@@ -1416,13 +1418,12 @@
     "waehleNeu": "Eines davon ist oben neu:",
     "richtig": "Richtig!",
     "falsch": "Leider falsch.",
-    "schnellster": "Am schnellsten: {{name}}",
+    "vorn": "Platz 1: {{name}}",
     "keiner": "Niemand hat eine Aufgabe geschafft.",
     "gesamtZeit": "{{richtig}} von {{anzahl}} richtig, {{sekunden}} s gesamt",
     "nichtsRichtig": "nichts richtig",
     "strafe": "Falsch! 5 Strafsekunden. Noch ein Versuch.",
-    "zeitUm": "Zeit um! Grün ist die Lösung.",
-    "meiste": "Die meisten Aufgaben: {{name}}"
+    "zeitUm": "Zeit um! Grün ist die Lösung."
   },
   "zeitrennen": {
     "platz": "Platz {{platz}}",
@@ -1559,7 +1560,7 @@
       },
       "aufholjagd": {
         "name": "Aufholjagd",
-        "text": "Wer vor der Runde in der hinteren Hälfte liegt, bekommt alles doppelt, was er in dieser Runde gewinnt."
+        "text": "Wer vor der Runde in der hinteren Hälfte liegt, bekommt alles doppelt, was er in dieser Runde gewinnt. Verlorene Wetten zählen einfach."
       },
       "jackpot": {
         "name": "Jackpot",
@@ -1925,7 +1926,8 @@
     "regel": "Teilen alle: Jeder bekommt seinen ausgehandelten Teil. Nimmt genau einer: Er bekommt den ganzen Topf. Nehmen mehrere: Keiner bekommt etwas.",
     "topf": "{{betrag}} im Topf",
     "fertigVerhandelt": "Fertig verhandelt",
-    "mit": "Deine Gruppe: du und {{namen}}",
+    "mit": "Deine Gruppe: {{namen}}",
+    "du": "du",
     "frage": "Teilen oder Nehmen?",
     "teilen": "Teilen",
     "nehmen": "Nehmen",
@@ -1935,6 +1937,8 @@
     "ablegen": "Karte verdeckt ablegen",
     "einig_one": "{{count}} von {{anzahl}} Gruppen hat geteilt",
     "einig_other": "{{count}} von {{anzahl}} Gruppen haben geteilt",
+    "eineGruppeGeteilt": "Die Gruppe hat geteilt",
+    "eineGruppeNicht": "Die Gruppe hat nicht geteilt",
     "ausgang": {
       "geteilt": "Alle haben geteilt, wie abgesprochen",
       "genommen": "{{name}} nimmt den ganzen Topf: {{betrag}}",

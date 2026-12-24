@@ -5,6 +5,8 @@ import {
   istBekannt,
   profilVon,
   SqliteGespieltSpeicher,
+  hatNeuling,
+  VERTRAUT_AB,
   zaehle,
 } from './gespielt';
 
@@ -19,6 +21,17 @@ describe('Gespielte Spiele zählen (SPEC 10.2)', () => {
     expect(istBekannt(g, 'innereUhr', ['Ana', 'Ben', 'Cem'])).toBe(false);
     expect(istBekannt(g, 'chipturm', ['Ana', 'Ben'])).toBe(false);
     expect(istBekannt(g, 'innereUhr', [])).toBe(false);
+  });
+
+  it('Neuling bis zur vierten Runde: Dann steht das Banner länger (Lars 24.12.2026)', () => {
+    expect(VERTRAUT_AB).toBe(4);
+    let g = zaehle(zaehle({}, 'innereUhr', ['Ana', 'Ben']), 'innereUhr', ['Ana', 'Ben']);
+    expect(hatNeuling(g, 'innereUhr', ['Ana', 'Ben'])).toBe(true);
+    g = zaehle(zaehle(g, 'innereUhr', ['Ana', 'Ben']), 'innereUhr', ['Ana']);
+    expect(hatNeuling(g, 'innereUhr', ['Ana'])).toBe(false);
+    expect(hatNeuling(g, 'innereUhr', ['Ana', 'Ben'])).toBe(true);
+    g = zaehle(g, 'innereUhr', ['Ben']);
+    expect(hatNeuling(g, 'innereUhr', ['ana', 'BEN'])).toBe(false);
   });
 
   it('zählt jeden Namen als Profil, ohne Groß- und Kleinschreibung', () => {

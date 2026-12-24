@@ -26,6 +26,7 @@ import {
   FluechtigerGespieltSpeicher,
   type Gespielt,
   type GespieltSpeicher,
+  hatNeuling,
   istBekannt,
   zaehle,
 } from './gespielt';
@@ -236,6 +237,17 @@ export function rundeBekannt(z: PartieZustand): boolean {
   const spiel = z.plan[z.rundeIndex]?.id;
   if (!spiel) return false;
   return istBekannt(
+    usePartieStore.getState().gespielt,
+    spiel,
+    z.spieler.map((s) => s.name),
+  );
+}
+
+/** Bekanntes Spiel, aber jemand hat es erst zwei- oder dreimal gespielt: Banner länger. */
+export function rundeMitNeuling(z: PartieZustand): boolean {
+  const spiel = z.plan[z.rundeIndex]?.id;
+  if (!spiel) return false;
+  return hatNeuling(
     usePartieStore.getState().gespielt,
     spiel,
     z.spieler.map((s) => s.name),

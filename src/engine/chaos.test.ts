@@ -73,7 +73,10 @@ function mitKarte(z: PartieZustand, typ: JokerTyp, id = 's1'): PartieZustand {
  * 50 auf s2 (+50), s1 setzt 30 auf s4 (−30), s4 setzt nichts. Ohne Chaos also s2 +510, s3 +150,
  * s1 −90, s4 0.
  */
-function spieleSchaetzWette(start: PartieZustand): PartieZustand {
+function spieleSchaetzWette(
+  start: PartieZustand,
+  andereWette?: (wer: string, frage: number) => [string | null, number] | undefined,
+): PartieZustand {
   let z = start;
   for (let i = 0; i < 300 && z.phase === 'spiel'; i += 1) {
     const sw = z.runde!.zustand as SchaetzWetteZustand;
@@ -87,8 +90,9 @@ function spieleSchaetzWette(start: PartieZustand): PartieZustand {
         s3: ['s2', 50],
         s4: [null, 0],
       };
+      const [auf, einsatz] = andereWette?.(wer, sw.index) ?? wette[wer]!;
       aktion = !sw.wetten[wer]
-        ? { typ: 'wette', spieler: wer, auf: wette[wer]![0], einsatz: wette[wer]![1] }
+        ? { typ: 'wette', spieler: wer, auf, einsatz }
         : { typ: 'schaetzung', spieler: wer, wert: wer === 's2' ? antwort : antwort * 3 + 7 };
     }
     z = tu(z, { typ: 'runde', aktion });
@@ -143,25 +147,26 @@ describe('Chaos-Regeln (Wirkung auf den Rundengewinn)', () => {
     expect(chaosWirkung('sicherheitsnetz', gewinn, vorher)).toEqual({ b: 60 });
   });
 
-  it('Aufholjagd: die hintere Hälfte bekommt ihre eigenen Gewinne doppelt', () => {
-    // Hinten liegen c (700) und b (900); b verliert, c gewinnt nichts: nichts dazu.
-    expect(chaosWirkung('aufholjagd', gewinn, vorher)).toEqual({});
-    expect(chaosWirkung('aufholjagd', { a: 200, b: 80, c: 50, d: 120 }, vorher)).toEqual({
-      b: 80,
-      c: 50,
-    });
+  it('Aufholjagd: die hintere Hälfte bekommt ihren reinen Gewinn doppelt', () => {
+    const auf = (
+      g: Record<string, number>,
+      v: Record<string, number>,
+      rein: Record<string, number> = g,
+    ) => chaosWirkung('aufholjagd', g, v, {}, rein);
+    // Hinten liegen c (700) und b (900); b hat nichts gewonnen, c auch nicht: nichts dazu.
+    expect(auf(gewinn, vorher, { a: 300 })).toEqual({});
+    expect(auf({ a: 200, b: 80, c: 50, d: 120 }, vorher)).toEqual({ b: 80, c: 50 });
+    // Verlorene Wetten zählen einfach: 200 gewonnen, 100 verwettet, ergibt +300 statt +200.
+    expect(auf({ a: 0, b: 100, c: 0, d: 0 }, vorher, { b: 200 })).toEqual({ b: 200 });
+    // Auch wenn die Runde unterm Strich im Minus endet, zählt der Gewinn doppelt.
+    expect(auf({ a: 0, b: -50, c: 0, d: 0 }, vorher, { b: 150 })).toEqual({ b: 150 });
     // Zu dritt nur der Letzte; zu fünft die hinteren zwei.
-    expect(chaosWirkung('aufholjagd', { a: 10, b: 20, c: 30 }, { a: 3, b: 2, c: 1 })).toEqual({
-      c: 30,
-    });
+    expect(auf({ a: 10, b: 20, c: 30 }, { a: 3, b: 2, c: 1 })).toEqual({ c: 30 });
     const fuenf = { a: 10, b: 10, c: 10, d: 10, e: 10 };
-    expect(chaosWirkung('aufholjagd', fuenf, { a: 5, b: 4, c: 3, d: 2, e: 1 })).toEqual({
-      d: 10,
-      e: 10,
-    });
+    expect(auf(fuenf, { a: 5, b: 4, c: 3, d: 2, e: 1 })).toEqual({ d: 10, e: 10 });
     // Gleichstand an der Grenze zählt nicht zur hinteren Hälfte; alle gleich: niemand.
-    expect(chaosWirkung('aufholjagd', fuenf, { a: 3, b: 2, c: 2, d: 2, e: 1 })).toEqual({ e: 10 });
-    expect(chaosWirkung('aufholjagd', { a: 50, b: 50 }, { a: 1, b: 1 })).toEqual({});
+    expect(auf(fuenf, { a: 3, b: 2, c: 2, d: 2, e: 1 })).toEqual({ e: 10 });
+    expect(auf({ a: 50, b: 50 }, { a: 1, b: 1 })).toEqual({});
   });
 
   it('Jackpot: +200 für den Rundenbesten, Gleiche teilen abgerundet auf 5', () => {
@@ -202,6 +207,18 @@ describe('Chaos-Runde in der Partie', () => {
     z = spieleSchaetzWette(tu(z, { typ: 'losGehts' }));
     // Hinten: s1 (−90, bleibt) und s3 (+150 → +300).
     expect(deltas(z)).toEqual({ s1: -90, s2: 510, s3: 300, s4: 0 });
+  });
+
+  it('Aufholjagd: verlorene Wetten zählen einfach, nur der Gewinn doppelt', () => {
+    let z = mitChaosJetzt(partie(), 'aufholjagd');
+    const vorne: Record<string, number> = { s1: 400, s2: 1200, s3: 500, s4: 1000 };
+    z = { ...z, spieler: z.spieler.map((s) => ({ ...s, chips: vorne[s.id]! })) };
+    // s1 wettet zweimal richtig (+30, +30) und einmal falsch (−30): unterm Strich +30, rein +60.
+    z = spieleSchaetzWette(tu(z, { typ: 'losGehts' }), (wer, frage) =>
+      wer === 's1' ? [frage < 2 ? 's2' : 's4', 30] : undefined,
+    );
+    expect(deltas(z).s1).toBe(30 + 60);
+    expect(deltas(z).s3).toBe(300);
   });
 
   it('Jackpot: +200 für den Rundenbesten', () => {

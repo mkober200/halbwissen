@@ -191,5 +191,12 @@ export function prognoseMinuten(
     RAHMEN +
     spieleAnzahl * (mittel + PRO_RUNDE) +
     (mitFinale ? finaleSekunden(spielerzahl, modus) + PRO_RUNDE : 0);
-  return Math.max(5, Math.round(sekunden / 60 / 5) * 5);
+  const minuten = Math.max(5, Math.round(sekunden / 60 / 5) * 5);
+  // Hat die längere Partie wirklich mehr Spiele, zeigt sie nie dieselbe Zeit wie die kürzere
+  // (sonst stand bei Normal und Lang beide Male „ca. 20 Min.“).
+  const kuerzer = laenge === 'lang' ? 'normal' : laenge === 'normal' ? 'kurz' : null;
+  if (kuerzer && Math.min(moeglich.length, RUNDEN[kuerzer] - 1) < spieleAnzahl) {
+    return Math.max(minuten, prognoseMinuten(kuerzer, modus, spielerzahl, spiele, finale) + 5);
+  }
+  return minuten;
 }

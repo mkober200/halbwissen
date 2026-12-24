@@ -112,9 +112,9 @@ export const HOST_STILL_MS = 11_000;
  * wenn die Anwesenheit den Host noch als verbunden meldet. Bei einem harten Abriss (Funkloch,
  * eingefrorenes Fenster) merkt die Datenbank das erst nach 1 bis 2 Minuten. Der Server lässt die
  * Übernahme nur zu, wenn der Herzschlag älter als 15 Sekunden ist; so leiten nie zwei zugleich
- * (DECISIONS.md „Lobby: Übernahme nach 25 Sekunden ohne Herzschlag“).
+ * (DECISIONS.md „Lobby: Übernahme nach 45 Sekunden ohne Herzschlag“).
  */
-export const HOST_STUMM_WECHSEL_MS = 25_000;
+export const HOST_STUMM_WECHSEL_MS = 45_000;
 /**
  * Kam der Herzschlag vor höchstens so langer Zeit, gilt der Host als da, auch wenn die Anwesenheit
  * ihn kurz nicht führt (alte Trennung, die die Datenbank erst nach der Rückkehr verarbeitet).

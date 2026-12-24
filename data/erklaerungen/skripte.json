@@ -98,7 +98,7 @@
         },
         {
           "bild": "5-chips.jpg",
-          "text": "Wer richtig liegt, bekommt seinen Einsatz doppelt zurück, wer falsch liegt, verliert ihn. Der Sprecher bekommt 100 Chips für jeden, den er reinlegt, höchstens 500. Also: gut schauspielern!"
+          "text": "Wer richtig liegt, bekommt seinen Einsatz doppelt zurück, wer falsch liegt, verliert ihn. Der Sprecher bekommt 100 Chips für jeden, den er hereinlegt, höchstens 500. Also: gut schauspielern!"
         }
       ]
     },
@@ -266,7 +266,7 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Buchstabensalat. Vorher setzt du Chips auf den, der am schnellsten ist."
+          "text": "Buchstabensalat. Vorher setzt du Chips auf den, der am Ende vorn liegt."
         },
         {
           "bild": "2-legen.jpg",
@@ -274,7 +274,7 @@
         },
         {
           "bild": "3-chips.jpg",
-          "text": "Deine Zeiten werden zusammengezählt, und der Schnellste bekommt 150 Chips, die nächsten Plätze etwas weniger. Wie viele Plätze etwas bekommen, hängt von eurer Zahl ab: Zu dritt oder zu viert sind es die besten zwei, bei 5 bis 7 Spielern die besten drei und ab 8 Spielern die besten fünf. Wer ein Wort nicht schafft, bekommt nichts. Schafft niemand alle, gewinnt, wer die meisten geschafft hat."
+          "text": "Wer mehr Wörter schafft, liegt vorn. Bei gleich vielen entscheidet die Zeit: Deine Zeiten werden zusammengezählt. Der Beste bekommt 150 Chips, die nächsten Plätze etwas weniger. Wie viele Plätze etwas bekommen, hängt von eurer Zahl ab: Zu dritt oder zu viert sind es die besten zwei, bei 5 bis 7 Spielern die besten drei und ab 8 Spielern die besten fünf. Wer kein Wort schafft, bekommt nichts."
         }
       ]
     },
@@ -322,7 +322,7 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Was fehlt? Vorher setzt du Chips auf den, der am schnellsten ist."
+          "text": "Was fehlt? Vorher setzt du Chips auf den, der am Ende vorn liegt."
         },
         {
           "bild": "2-ansehen.jpg",
@@ -334,7 +334,7 @@
         },
         {
           "bild": "4-chips.jpg",
-          "text": "Deine Zeiten werden zusammengezählt, und der Schnellste bekommt 150 Chips, die nächsten Plätze etwas weniger. Wie viele Plätze etwas bekommen, hängt von eurer Zahl ab: Zu dritt oder zu viert sind es die besten zwei, bei 5 bis 7 Spielern die besten drei und ab 8 Spielern die besten fünf. Wer eine Aufgabe nicht schafft, bekommt nichts. Schafft niemand alle, gewinnt, wer die meisten geschafft hat."
+          "text": "Wer mehr Aufgaben schafft, liegt vorn. Bei gleich vielen entscheidet die Zeit: Deine Zeiten werden zusammengezählt. Der Beste bekommt 150 Chips, die nächsten Plätze etwas weniger. Wie viele Plätze etwas bekommen, hängt von eurer Zahl ab: Zu dritt oder zu viert sind es die besten zwei, bei 5 bis 7 Spielern die besten drei und ab 8 Spielern die besten fünf. Wer keine Aufgabe schafft, bekommt nichts."
         }
       ]
     },

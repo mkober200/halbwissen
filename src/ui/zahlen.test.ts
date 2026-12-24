@@ -21,6 +21,11 @@ describe('Zahl mit Einheit', () => {
   it('hängt die Einheit an, nur Jahreszahlen stehen allein', () => {
     expect(mitEinheit(1200, 'Meter')).toBe('1.200 Meter');
     expect(mitEinheit(1993, 'Jahr')).toBe('1993');
+    // Bei genau 1 die Einzahl: „1 Jahr“, „1 Kilokalorie“; unbekannte Einheiten bleiben.
+    expect(mitEinheit(1, 'Jahre')).toBe('1 Jahr');
+    expect(mitEinheit(1, 'Kilokalorien')).toBe('1 Kilokalorie');
+    expect(mitEinheit(2, 'Jahre')).toBe('2 Jahre');
+    expect(mitEinheit(1, 'Meter')).toBe('1 Meter');
     expect(mitEinheit(42)).toBe('42');
   });
 });

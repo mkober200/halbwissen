@@ -60,7 +60,7 @@ const jetzt = (): number =>
 
 /**
  * Was fehlt? (früher „Merk dir das“; SPEC 6.21, DECISIONS.md „Was fehlt? statt Merk dir das“):
- * Erst wettet jeder geheim, wer am schnellsten ist. Dann hat reihum jeder einen eigenen Durchgang:
+ * Erst wettet jeder geheim, wer am Ende vorn liegt. Dann hat reihum jeder einen eigenen Durchgang:
  * Handy weitergeben und starten. Oben stehen alle Symbole, unten dieselben ohne eines; auf Zeit
  * tippt man oben das an, das unten fehlt. Merken muss man sich nichts.
  */
@@ -480,16 +480,10 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const reihe = [...z.teilnehmer].sort((a, b) => rang(a) - rang(b));
   const namen = e.erste.map((id) => spielerMitId(spieler, id).name).join(', ');
   const geschafft = (id: SpielerId) => (z.antworten[id] ?? []).filter((a) => a.richtig).length;
-  // Vorn steht, wer alles geschafft hat, sonst wer die meisten Aufgaben hat (Lars 24.12.2026).
-  const alleGeschafft = e.erste.every((id) => geschafft(id) >= anzahlAufgaben(z));
   return (
     <Block testID="aufloesung">
       <ErgebnisKopf
-        wert={
-          e.erste.length > 0
-            ? t(alleGeschafft ? 'merkDirDas.schnellster' : 'merkDirDas.meiste', { name: namen })
-            : t('merkDirDas.keiner')
-        }
+        wert={e.erste.length > 0 ? t('merkDirDas.vorn', { name: namen }) : t('merkDirDas.keiner')}
         klein
       />
       <GleichstandHinweis vorn={e.erste} spieler={spieler} />

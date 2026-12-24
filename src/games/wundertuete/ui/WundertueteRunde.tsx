@@ -245,7 +245,8 @@ function Versteigerung({ zustand: z, spieler, pausiert, senden }: Props) {
                 ? t('wundertuete.bietetGerade')
                 : naechstes > WUNDERTUETE.gebotMax
                   ? t('wundertuete.maxErreicht')
-                  : gesperrt.has(s.id)
+                  : // Nach „Verkauft!“ sind alle gesperrt, aber nicht wegen zu weniger Chips (10b).
+                    !verkauft && gesperrt.has(s.id)
                     ? t('wundertuete.zuWenig')
                     : t('wundertuete.chipsStand', { betrag: formatiereZahl(s.chips) })
             }

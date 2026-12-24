@@ -38,6 +38,7 @@ import { NUR_DAS_SPIEL_ZIEHT } from '@/ui/webBeruehrung';
 import { useHaptik } from '@/ui/zugang';
 import { aboNeigung, erlaubeSensor, pruefeSensor, type SensorStand } from './neigung';
 import {
+  angezeigteZeit,
   type Pfad,
   ruhigeHand,
   type RuhigeHandAktion,
@@ -67,7 +68,7 @@ const jetzt = (): number =>
     ? performance.now()
     : Date.now();
 
-const sekunden = (ms: number) => (ms / 1000).toFixed(1).replace('.', ',');
+const sekunden = (ms: number) => (angezeigteZeit(ms) / 1000).toFixed(1).replace('.', ',');
 
 /**
  * Ruhige Hand (DECISIONS.md): Erst wettet jeder geheim, wer am längsten im Ziel bleibt. Dann ist

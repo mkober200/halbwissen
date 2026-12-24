@@ -78,7 +78,9 @@ export function StechenAnsicht({ stechen: z, spieler, pausiert, senden }: Props)
         onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: am })}
       >
         <FrageKopf
-          oben={t('stechen.titel')}
+          oben={
+            z.index > 0 ? t('stechen.titelNummer', { nummer: z.index + 1 }) : t('stechen.titel')
+          }
           frage={frage.frage}
           unten={einheitHinweis(t, frage.einheit)}
         />

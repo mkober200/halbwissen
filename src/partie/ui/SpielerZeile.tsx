@@ -30,6 +30,8 @@ type Props = {
   avatar: AvatarTyp;
   /** Kleiner Text unter dem Namen. */
   zusatz?: string;
+  /** Mehrere Teile im Zusatz: „(und 1 mehr)“ anhängen statt den Rest still wegzulassen. */
+  mehrZeigen?: boolean;
   /** Links vor dem Avatar, z. B. der Platz. */
   vorne?: ReactNode;
   /** Rechts, z. B. Chips oder ein Knopf. */
@@ -61,6 +63,7 @@ export function SpielerZeile({
   name,
   avatar,
   zusatz,
+  mehrZeigen = false,
   vorne,
   hinten,
   hervorgehoben,
@@ -108,7 +111,16 @@ export function SpielerZeile({
   ) : (
     hinten
   );
-  const kurz = mitChips && zusatz ? (chipInfoTeile(zusatz)[0] ?? zusatz) : zusatz;
+  // Mit Chip-Info steht nur der erste Teil da, der Rest im Fenster. Mit `mehrZeigen` sagt die
+  // Zeile, dass es mehr gibt, sonst wirkt die Summe der Chips wie zu einer einzigen Sache (10b,
+  // Geräuschemacher und Summen).
+  const teile = mitChips && zusatz ? chipInfoTeile(zusatz) : [];
+  const kurz =
+    mehrZeigen && teile.length > 1
+      ? t('partie.zusatzMehr', { erstes: teile[0], anzahl: teile.length - 1 })
+      : mitChips && zusatz
+        ? (teile[0] ?? zusatz)
+        : zusatz;
   const zeile = (
     <View
       testID={testID}

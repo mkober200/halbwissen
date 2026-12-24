@@ -108,7 +108,9 @@ function aufloesen(z: InnereUhrZustand): Schrittergebnis<InnereUhrZustand> {
       abweichungen[id] = null;
     } else {
       abweichungen[id] = Math.abs(dauer - ziel * 1000);
-      gueltig[id] = abweichungen[id];
+      // Gewertet wird, was angezeigt wird (zwei Nachkommastellen): Gleiche Anzeige ist
+      // Gleichstand (DECISIONS.md „Ruhige Hand und Innere Uhr: gleiche Anzeige ist Gleichstand“).
+      gueltig[id] = Math.round(abweichungen[id] / 10) * 10;
     }
   }
   // Chips nach Platz, Gleichstand teilt (DECISIONS.md „Chips nach Platz: nach Spielerzahl“).

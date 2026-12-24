@@ -209,6 +209,16 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
     : [...partie.wartend, ...(partie.abwesend ?? [])].find(
         (s) => s.id === ich && s.chips !== undefined,
       );
+  // Finale: Beim Aufdecken stehen die neuen Chips schon fest. Oben steht bis zum Weiter der Stand
+  // davor, sonst verrät er das eigene Ergebnis vor dem Aufdecken (10b).
+  const finaleAufdeckung =
+    partie.phase === 'spiel' && partie.runde?.id === 'finale'
+      ? (partie.runde.ansicht as FinaleAnsicht)
+      : null;
+  const finaleNoch =
+    finaleAufdeckung?.schritt === 'aufdecken'
+      ? (finaleAufdeckung.aufdeckung.find((a) => a.spieler === ich)?.aenderung ?? 0)
+      : 0;
   // Neu im Raum, während schon gespielt wird: Er steigt beim nächsten Spiel ein, ins Finale nie,
   // dann erst bei der Revanche (Lobby-Test 24.12.: vorher ohne Hinweis).
   const nachruecker =
@@ -327,7 +337,7 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
               {gross ? null : selbst || aussetzer ? (
                 <View style={[styles.chips, { backgroundColor: farben.flaeche }]}>
                   <ChipAnzeige
-                    betrag={selbst?.chips ?? aussetzer?.chips ?? 0}
+                    betrag={(selbst?.chips ?? aussetzer?.chips ?? 0) - (selbst ? finaleNoch : 0)}
                     testID="lobby-meine-chips"
                   />
                 </View>
@@ -478,6 +488,9 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
                   <KeyboardAvoidingView
                     style={styles.wurzel}
                     behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+                    // In der Pause nimmt das Spiel keine Tipps an, auch keine Einsätze (10b).
+                    pointerEvents={partie.pausiert ? 'none' : 'auto'}
+                    testID="lobby-spielflaeche"
                   >
                     <PlatzMelderProvider value={einpassen.meldePlatz}>
                       <Scrollflaeche

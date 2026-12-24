@@ -1,6 +1,6 @@
 import { spielerListe, spieleRunde } from '../../engine/testhilfen';
 import { Zufall } from '../../engine/zufall';
-import { formatiereZiel } from '../../ui/zahlen';
+import { formatiereSekunden, formatiereZiel } from '../../ui/zahlen';
 import {
   START_FRIST_MS,
   durchgaenge,
@@ -53,6 +53,17 @@ describe('Innere Uhr (SPEC 6.16 mit Siegerwette)', () => {
     // Durchgang 1: s1 +150, s2 +75. Durchgang 2: s2 und s3 teilen Platz 1 und 2,
     // (150 + 75) : 2 → je +110; s1 Dritter ohne Chips.
     expect(chips).toEqual({ s1: 150, s2: 185, s3: 110 });
+  });
+
+  it('gleiche Anzeige ist Gleichstand: 0,12 s daneben ist 0,12 s daneben', () => {
+    const { zustand, chips } = spieleRunde(innereUhr, start(), spieler, [
+      ...zug('s1', 10_118),
+      ...zug('s2', 9_876),
+      ...zug('s3', 10_300),
+    ]);
+    expect(formatiereSekunden(118)).toBe(formatiereSekunden(124));
+    expect(zustand.ergebnisse[0]?.gewinner).toEqual(['s1', 's2']);
+    expect(chips).toEqual({ s1: 110, s2: 110 });
   });
 
   it('wählt verschiedene Zielzeiten von 5 bis höchstens 20 Sekunden, ganze und krumme', () => {

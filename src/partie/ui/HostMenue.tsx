@@ -79,9 +79,8 @@ export function HostMenue({
     setMelden(false);
     onSchliessen();
   };
-  const hinzufuegenMoeglich =
-    z.phase !== 'stechen' &&
-    z.spieler.length + z.wartend.length + (z.abwesend?.length ?? 0) < SPIELER_MAX;
+  const voll = z.spieler.length + z.wartend.length + (z.abwesend?.length ?? 0) >= SPIELER_MAX;
+  const hinzufuegenMoeglich = z.phase !== 'stechen' && !voll;
   const entfernenMoeglich = z.spieler.length > SPIELER_MIN;
 
   return (
@@ -192,6 +191,11 @@ export function HostMenue({
                       }}
                       testID="menue-hinzufuegen"
                     />
+                    {voll ? (
+                      <Schrift art="klein" gedaempft mittig testID="menue-voll">
+                        {t('einHandy.voll', { max: SPIELER_MAX })}
+                      </Schrift>
+                    ) : null}
                     <Knopf
                       art="zweit"
                       symbol={symbol.entfernen}

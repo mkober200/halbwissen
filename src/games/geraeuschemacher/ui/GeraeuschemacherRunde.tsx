@@ -200,6 +200,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
               name={p.name}
               avatar={p.avatar}
               zusatz={teile.join(' · ') || undefined}
+              mehrZeigen
               hinten={<ChipDelta betrag={chips[id] ?? 0} spieler={id} />}
               hervorgehoben={(chips[id] ?? 0) > 0}
             />

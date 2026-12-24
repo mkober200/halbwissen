@@ -100,16 +100,20 @@ function platzAbseits(liste: readonly number[], belegt: readonly number[]): numb
  * Was die Regel jedem zusätzlich gibt (negativ = nimmt), aus dem Rundengewinn `gewinn` (Chips am
  * Ende minus Chips zu Beginn, ohne Rettungsring) und dem Chipstand vor der Runde `vorher`.
  *
- * `jokerZusatz`: was „Doppelter Einsatz“ in dieser Runde dazugegeben hat. „Alles doppelt“ und
- * „Aufholjagd“ verdoppeln nur den Gewinn ohne diesen Zusatz, damit sich beide addieren statt
+ * `jokerZusatz`: was „Doppelter Einsatz“ in dieser Runde dazugegeben hat. „Alles doppelt“
+ * verdoppelt nur den Gewinn ohne diesen Zusatz, damit sich beide addieren statt
  * multiplizieren: Gewinne zählen mit dem Joker dreifach, nicht vierfach (DECISIONS.md „Doppelter
  * Einsatz in der Chaos-Runde: dreifach statt vierfach“).
+ *
+ * `reinerGewinn`: für „Aufholjagd“ alles mit Plus aus der Runde, ohne verlorene Wetten und ohne
+ * den Zusatz des Jokers.
  */
 export function chaosWirkung(
   regel: ChaosRegel,
   gewinn: Readonly<Record<SpielerId, number>>,
   vorher: Readonly<Record<SpielerId, number>>,
   jokerZusatz: Readonly<Record<SpielerId, number>> = {},
+  reinerGewinn: Readonly<Record<SpielerId, number>> = {},
 ): Record<SpielerId, number> {
   const ids = Object.keys(gewinn);
   const wirkung: Record<SpielerId, number> = {};
@@ -123,13 +127,15 @@ export function chaosWirkung(
       break;
     case 'aufholjagd': {
       // Hintere Hälfte: Mindestens die Hälfte der Spieler hatte vor der Runde mehr Chips. Wer
-      // dort liegt, bekommt seinen eigenen Gewinn der Runde noch einmal; Verluste bleiben.
+      // dort liegt, bekommt seinen reinen Gewinn der Runde noch einmal: alles mit Plus, ohne
+      // verlorene Wetten abzuziehen; die zählen einfach (DECISIONS.md „Aufholjagd: nur der reine
+      // Gewinn zählt doppelt“).
       const mitStand = ids.filter((id) => vorher[id] !== undefined);
       const haelfte = Math.ceil(mitStand.length / 2);
       for (const id of mitStand) {
         const davor = mitStand.filter((x) => vorher[x]! > vorher[id]!).length;
-        if (davor >= haelfte && (gewinn[id] ?? 0) > 0 && ohneJoker(id) > 0)
-          wirkung[id] = ohneJoker(id);
+        const rein = reinerGewinn[id] ?? 0;
+        if (davor >= haelfte && rein > 0) wirkung[id] = rein;
       }
       break;
     }

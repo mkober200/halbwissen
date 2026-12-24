@@ -161,7 +161,7 @@ describe('Lobby: Spielleitung kurz ohne Verbindung (Nachtest 10a)', () => {
     for (const g of gaeste) expect(antworten(z, g.ich)[0]?.wahl).toBe(1);
   });
 
-  it('übergibt nach 25 Sekunden ohne Herzschlag, auch wenn die Anwesenheit den Host noch führt', async () => {
+  it('übergibt nach 45 Sekunden ohne Herzschlag, auch wenn die Anwesenheit den Host noch führt', async () => {
     const { w, host, gaeste, code } = await welt();
     // Harter Abriss: Das Handy der Spielleitung gilt in der Datenbank noch als anwesend (das merkt
     // sie erst nach 1 bis 2 Minuten), aber kein Herzschlag kommt mehr an.
@@ -178,7 +178,7 @@ describe('Lobby: Spielleitung kurz ohne Verbindung (Nachtest 10a)', () => {
     const serverHost = () => w.server.raeume.get(code)!.raum.hostId;
     let neuerHost: (typeof gaeste)[number] | undefined;
     let sekunden = 0;
-    while (!neuerHost && sekunden < 40) {
+    while (!neuerHost && sekunden < 60) {
       await w.vor(1_000);
       sekunden += 1;
       const hosts = gaeste.filter((g) => g.verbindung.sicht().istHost);
@@ -188,9 +188,9 @@ describe('Lobby: Spielleitung kurz ohne Verbindung (Nachtest 10a)', () => {
       if (neuerHost) expect(serverHost()).toBe(neuerHost.ich);
     }
     expect(neuerHost).toBeDefined();
-    // Nicht vor 25 Sekunden, spätestens nach etwa 30.
+    // Nicht vor 45 Sekunden ab dem letzten Herzschlag, spätestens etwa 5 Sekunden danach.
     expect(sekunden * 1_000).toBeGreaterThanOrEqual(HOST_STUMM_WECHSEL_MS - 5_000);
-    expect(sekunden).toBeLessThanOrEqual(30);
+    expect(sekunden * 1_000).toBeLessThanOrEqual(HOST_STUMM_WECHSEL_MS + 5_000);
     // Beim neuen Host geht Frage 1 weiter.
     const z = vollerZustand(neuerHost!)!;
     for (const g of gaeste) expect(zugVon(z, g.ich)?.name).toBe('frage-0');

@@ -53,6 +53,9 @@ function beschreibung(stand: Spielstand, t: TFunction): string {
 export function FortsetzenFrage() {
   const { t } = useTranslation();
   const [stand, setStand] = useState<Spielstand | null>(null);
+  // Das Laden kann auf langsamen Handys einige Sekunden dauern: Der Dialog bleibt mit drehendem
+  // Knopf stehen, bis die Partie da ist (10b: rund 8 Sekunden ohne Anzeige).
+  const [laedt, setLaedt] = useState(false);
 
   useEffect(() => {
     if (schonGefragt) return;
@@ -75,9 +78,16 @@ export function FortsetzenFrage() {
       text={beschreibung(stand, t)}
       haupt={{
         titel: t('start.fortsetzen.ja'),
+        laedt,
         onPress: () => {
-          setStand(null);
-          void setzePartieFort(stand).then(() => router.replace('/partie'));
+          if (laedt) return;
+          setLaedt(true);
+          void setzePartieFort(stand)
+            .then(() => router.replace('/partie'))
+            .finally(() => {
+              setLaedt(false);
+              setStand(null);
+            });
         },
       }}
       zweit={{
@@ -87,7 +97,9 @@ export function FortsetzenFrage() {
           void verwerfeSpielstand();
         },
       }}
-      onSchliessen={() => setStand(null)}
+      onSchliessen={() => {
+        if (!laedt) setStand(null);
+      }}
       testID="fortsetzen-frage"
     />
   );

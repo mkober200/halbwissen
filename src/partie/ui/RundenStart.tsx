@@ -5,11 +5,11 @@ import { StyleSheet, View } from 'react-native';
 import { chaosDerRunde, type PartieAktion, type PartieZustand } from '@/engine/partie';
 import { MINISPIELE } from '@/games';
 import { KARTEN, prinzipText } from '@/games/karten';
-import { rundeBekannt, usePartieStore } from '@/partie/store';
+import { rundeBekannt, rundeMitNeuling, usePartieStore } from '@/partie/store';
 import { Knopf } from '@/ui/Knopf';
 import { SpielBanner } from '@/ui/Spielkarte';
 import { spielSymbol } from '@/ui/symbole';
-import { abstand } from '@/ui/tokens';
+import { abstand, bewegung } from '@/ui/tokens';
 
 import { Auslosung } from './Auslosung';
 import { ChaosAnkuendigung, ChaosHinweis } from './ChaosRunde';
@@ -37,6 +37,7 @@ export function RundenStart({
   const { t, i18n } = useTranslation();
   // Einmal beim Zeigen festlegen: Das Zählen beim Start darf das Bild nicht mehr ändern.
   const [bekannt] = useState(() => rundeBekannt(z));
+  const [neuling] = useState(() => rundeMitNeuling(z));
   const [angehalten, setAngehalten] = useState(false);
   const plan = z.plan[z.rundeIndex];
   const [gelost, setGelost] = useState(plan?.id === 'finale');
@@ -96,6 +97,7 @@ export function RundenStart({
           name={t(k.name)}
           prinzip={prinzipText(t, (s) => i18n.exists(s), plan.id, false)}
           angehalten={angehalten || z.pausiert}
+          dauerMs={neuling ? bewegung.bannerNeuling : bewegung.bannerBekannt}
           onFertig={() => {
             // Während der Pause (z. B. „?“ offen) startet nichts von selbst.
             if (usePartieStore.getState().zustand?.pausiert) setAngehalten(true);

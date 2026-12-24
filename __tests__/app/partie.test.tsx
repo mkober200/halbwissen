@@ -689,13 +689,12 @@ describe('Partie im Ein-Handy-Modus', () => {
 });
 
 describe('Banner für bekannte Spiele (SPEC 10.2)', () => {
-  /** Alle drei haben jedes Spiel schon zweimal auf diesem Handy gespielt. */
-  async function allesBekannt() {
+  /** Alle drei haben jedes Spiel schon oft (Standard: viermal) auf diesem Handy gespielt. */
+  async function allesBekannt(mal = 4) {
     const speicher = new FluechtigerGespieltSpeicher();
     const namen = SPIELER.map((s) => s.name);
     for (const spiel of [...Object.keys(MINISPIELE), 'finale'] as const) {
-      await speicher.merke(spiel as never, namen);
-      await speicher.merke(spiel as never, namen);
+      for (let i = 0; i < mal; i += 1) await speicher.merke(spiel as never, namen);
     }
     setzeDienste({ gespielt: () => Promise.resolve(speicher) });
   }
@@ -709,6 +708,19 @@ describe('Banner für bekannte Spiele (SPEC 10.2)', () => {
     expect(screen.getByTestId(`spielbanner-${id}`)).toBeOnTheScreen();
     expect(screen.queryByTestId('spielkarte-los')).toBeNull();
     await warte(3900);
+    expect(usePartieStore.getState().zustand?.phase).toBe('spielkarte');
+    await warte(200);
+    expect(usePartieStore.getState().zustand?.phase).toBe('spiel');
+  });
+
+  it('steht 7 Sekunden, solange jemand das Spiel erst zwei- oder dreimal gespielt hat', async () => {
+    await allesBekannt(2);
+    await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
+    await render(<Partie />);
+    await zurSpielkarte();
+    const id = usePartieStore.getState().zustand!.plan[0]!.id;
+    expect(screen.getByTestId(`spielbanner-${id}`)).toBeOnTheScreen();
+    await warte(6900);
     expect(usePartieStore.getState().zustand?.phase).toBe('spielkarte');
     await warte(200);
     expect(usePartieStore.getState().zustand?.phase).toBe('spiel');

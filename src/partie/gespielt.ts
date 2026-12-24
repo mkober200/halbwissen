@@ -17,6 +17,17 @@ export function profilVon(name: string): string {
   return name.trim().toLocaleLowerCase('de');
 }
 
+/**
+ * Ab so vielen Runden ist niemand mehr Neuling: Bis dahin steht das Banner länger, damit Zeit
+ * für „Joker einsetzen“ bleibt (DECISIONS.md „Banner: länger für Neulinge“).
+ */
+export const VERTRAUT_AB = 4;
+
+/** Hat jemand dieses Spiel erst wenige Male gespielt (unter VERTRAUT_AB)? */
+export function hatNeuling(gespielt: Gespielt, spiel: RundenId, namen: readonly string[]): boolean {
+  return namen.some((name) => (gespielt[profilVon(name)]?.[spiel] ?? 0) < VERTRAUT_AB);
+}
+
 export function istBekannt(gespielt: Gespielt, spiel: RundenId, namen: readonly string[]): boolean {
   return (
     namen.length > 0 &&

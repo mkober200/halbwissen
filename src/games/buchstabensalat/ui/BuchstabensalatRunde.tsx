@@ -96,7 +96,7 @@ const jetzt = (): number =>
     : Date.now();
 
 /**
- * Buchstabensalat (SPEC 6.22, DECISIONS.md): Erst wettet jeder geheim, wer am schnellsten ist.
+ * Buchstabensalat (SPEC 6.22, DECISIONS.md): Erst wettet jeder geheim, wer am Ende vorn liegt.
  * Dann legt reihum jeder 3 eigene Wörter hintereinander: starten, die Steine in der richtigen
  * Reihenfolge antippen.
  */
@@ -411,9 +411,7 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
         testID="bs-rueckmeldung"
       >
         {aufloesen
-          ? angekommen >= aufgabe.wort.length
-            ? t('buchstabensalat.loesungWar', { wort: aufgabe.wort })
-            : t('buchstabensalat.zeitUm')
+          ? t('buchstabensalat.loesungWar', { wort: aufgabe.wort })
           : ergebnis === 'richtig'
             ? t('buchstabensalat.richtig')
             : ergebnis === 'falsch'
@@ -518,14 +516,12 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const sekunden = (ms: number) => (ms / 1000).toFixed(1).replace('.', ',');
   const geschafft = (id: SpielerId) =>
     (z.antworten[id] ?? []).filter((a) => !nichtGeschafft(a)).length;
-  // Vorn steht, wer alles geschafft hat, sonst wer die meisten Wörter hat (Lars 24.12.2026).
-  const alleGeschafft = e.erste.every((id) => geschafft(id) >= anzahlAufgaben(z));
   return (
     <Block testID="aufloesung">
       <ErgebnisKopf
         wert={
           e.erste.length > 0
-            ? t(alleGeschafft ? 'buchstabensalat.schnellste' : 'buchstabensalat.meiste', {
+            ? t('buchstabensalat.vorn', {
                 namen: e.erste.map((id) => spielerMitId(spieler, id).name).join(', '),
               })
             : t('buchstabensalat.keiner')

@@ -6,7 +6,12 @@ import { Schrift } from './Schrift';
 import { useTheme } from './theme';
 import { abstand, kante, kraeftigerRand, radius } from './tokens';
 
-type Aktion = { titel: string; onPress: () => void };
+type Aktion = {
+  titel: string;
+  onPress: () => void;
+  /** Dreht sich, solange es lädt (z. B. „Fortsetzen“, bis die Partie da ist). */
+  laedt?: boolean;
+};
 
 type InhaltProps = {
   titel: string;
@@ -61,9 +66,12 @@ export function DialogKarte({ titel, text, haupt, zweit, testID }: InhaltProps) 
         <Knopf
           titel={haupt.titel}
           onPress={haupt.onPress}
+          laedt={haupt.laedt}
           testID={testID ? `${testID}-ja` : undefined}
         />
-        {zweit ? <Knopf titel={zweit.titel} onPress={zweit.onPress} art="zweit" /> : null}
+        {zweit && !haupt.laedt ? (
+          <Knopf titel={zweit.titel} onPress={zweit.onPress} art="zweit" />
+        ) : null}
       </View>
     </Karte>
   );

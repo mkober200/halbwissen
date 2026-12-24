@@ -94,6 +94,11 @@ export function neuerPfad(zufall: Zufall): Pfad {
   };
 }
 
+/** Die Zeit im Ziel, wie sie angezeigt wird: auf Zehntelsekunden gerundet, in Millisekunden. */
+export function angezeigteZeit(ms: number): number {
+  return Math.round(ms / 100) * 100;
+}
+
 /** Alle mit der längsten Zeit über 0; dazu die zweitlängste. */
 export function platzierung(zeiten: Readonly<Record<SpielerId, number | null>>): {
   erste: SpielerId[];
@@ -117,8 +122,12 @@ function offen(z: RuhigeHandZustand): SpielerId[] {
 function aufloesen(z: RuhigeHandZustand): Schrittergebnis<RuhigeHandZustand> {
   const zeiten = Object.fromEntries(z.teilnehmer.map((id) => [id, z.zeiten[id] ?? null]));
   // Chips nach Platz, Gleichstand teilt (DECISIONS.md „Chips nach Platz: nach Spielerzahl“).
+  // Gewertet wird, was angezeigt wird (eine Nachkommastelle): Gleiche Anzeige ist Gleichstand
+  // (DECISIONS.md „Ruhige Hand und Innere Uhr: gleiche Anzeige ist Gleichstand“).
   const imZiel = Object.fromEntries(
-    Object.entries(zeiten).filter((e): e is [SpielerId, number] => e[1] !== null && e[1] > 0),
+    Object.entries(zeiten)
+      .map(([id, t]) => [id, t === null ? null : angezeigteZeit(t)] as const)
+      .filter((e): e is [SpielerId, number] => e[1] !== null && e[1] > 0),
   );
   const staffel = werteStaffel(imZiel, {
     sieger: RUHIGE_HAND.besterBonus,

@@ -105,6 +105,35 @@ describe('Höher oder tiefer (SPEC 6.3)', () => {
     expect(haerte(ersterVonS2)).toBeLessThan(haerten[5] as number);
   });
 
+  it('auch spätere Spieler bekommen nie einen leichteren Vergleich als den davor (10b)', () => {
+    for (let seed = 1; seed <= 20; seed += 1) {
+      const gemischt: Vergleich[] = Array.from({ length: 24 }, (_, i) => ({
+        id: `hot-${String(i + 1).padStart(6, '0')}`,
+        frage: 'Was ist mehr?',
+        richtung: 'hoeher',
+        einheit: 'Stück',
+        schwierigkeit: (((i * 7 + seed) % 3) + 1) as 1 | 2 | 3,
+        a: { name: `Groß ${i}`, wert: 110 + ((i * 53 + seed * 11) % 190) },
+        b: { name: `Klein ${i}`, wert: 100 },
+      }));
+      const spieler = spielerListe(3);
+      const z0 = hot.start({ spieler, modus: 'einHandy' }, gemischt, new Zufall(seed));
+      const { zustand } = spieleRunde(hot, z0, spieler, [
+        ...ohneWetten(3),
+        ...serie('s1', 8),
+        ...serie('s2', 8),
+        ...serie('s3', 8),
+      ]);
+      for (const id of ['s1', 's2', 's3']) {
+        const h = zustand.zuege
+          .filter((zug) => zug.fuer.includes(id))
+          .map((zug) => haerte(zug.vergleich));
+        for (let i = 1; i < h.length; i += 1)
+          expect(h[i]).toBeGreaterThanOrEqual(h[i - 1] as number);
+      }
+    }
+  });
+
   it('beginnt mit der geheimen Wette aller, dann reihum offen mit 15 s', () => {
     const z = start();
     expect(hot.schritt(z)).toMatchObject({

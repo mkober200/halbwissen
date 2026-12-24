@@ -49,7 +49,7 @@ export function SchaetzEingabe({
 
 const styles = StyleSheet.create({ ganz: { gap: abstand.m } });
 
-/** Hinweis unter der Frage: „Antwort in Meter“, bei Jahreszahlen „Antwort als Jahreszahl“. */
+/** Hinweis unter der Frage: „Einheit: Meter“, bei Jahreszahlen „Antwort als Jahreszahl“. */
 export function einheitHinweis(t: TFunction, einheit: string): string {
   return ohneTausenderpunkte(einheit)
     ? t('schaetzWette.einheitJahr')

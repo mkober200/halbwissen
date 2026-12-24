@@ -4074,7 +4074,7 @@
     ]
   },
   {
-    "id": "fh-000795",
+    "id": "fh-001532",
     "spiel": "fuenfHinweise",
     "kategorie": "Kurioses",
     "schwierigkeit": 2,
@@ -4082,16 +4082,16 @@
     "sprache": "de",
     "tags": [],
     "version": 1,
-    "quelle": "Wikipedia „Tunguska-Ereignis“",
+    "quelle": "Wikipedia „Lavalampe“",
     "art": "ding",
-    "loesung": "Tunguska-Ereignis",
-    "aliase": ["Tunguska", "Tunguska-Explosion"],
+    "loesung": "Lavalampe",
+    "aliase": ["Lava-Lampe", "Lavaleuchte", "Astrolampe"],
     "hinweise": [
-      "1908 knickte eine Explosion in Sibirien rund 80 Millionen Bäume um.",
-      "In den Nächten danach war der Himmel über Europa ungewöhnlich hell.",
-      "Einen Einschlagkrater fand man nie.",
-      "Vermutlich explodierte ein Asteroid oder Komet in der Luft.",
-      "Das Ereignis ist nach einem sibirischen Fluss benannt."
+      "Der Brite Edward Craven Walker brachte sie 1963 auf den Markt.",
+      "In ihr treffen sich zwei Stoffe, die sich nicht miteinander vermischen.",
+      "Unten sitzt eine Glühbirne, die das Wachs erwärmt.",
+      "Warme Wachsklumpen steigen langsam auf, abgekühlt sinken sie wieder ab.",
+      "Die blubbernde Leuchte ist nach dem glühenden Gestein aus Vulkanen benannt."
     ]
   },
   {

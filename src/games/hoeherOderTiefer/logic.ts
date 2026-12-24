@@ -183,19 +183,32 @@ function offen(z: HoeherOderTieferZustand): SpielerId[] {
 }
 
 /**
- * Zieht für Schritt `k` (ab 0) von `schritte` den passenden unbenutzten Vergleich und legt ihn
- * an die Stelle `index`: Schritt 0 bekommt den leichtesten, der letzte den schwersten, dazwischen
- * gleichmäßig verteilt über alle Vergleiche dieses Auftritts.
+ * Zieht für Schritt `k` (ab 0) von `am` den nächsten Vergleich und legt ihn an die Stelle
+ * `index`. Jeder Spieler hat seinen eigenen Stapel: Alle Vergleiche nach Härte sortiert und im
+ * Schlangen-Verfahren ausgeteilt (1, 2, 3, 3, 2, 1, …), so bekommt jeder etwa gleich schwere, und
+ * jede Serie wird von Vergleich zu Vergleich schwerer, auch beim Letzten (10b: „schwer, schwer,
+ * mittel“, weil die schweren schon weg waren).
  */
-function zieheVergleich(z: HoeherOderTieferZustand, k: number, schritte: number): Vergleich[] {
-  const haerten = z.vergleiche.map(haerte);
-  const min = Math.min(...haerten);
-  const max = Math.max(...haerten);
-  const ziel = min + (max - min) * Math.min(1, k / Math.max(1, schritte - 1));
-  let beste = z.index;
-  for (let i = z.index + 1; i < z.vergleiche.length; i += 1) {
-    if (Math.abs((haerten[i] ?? 0) - ziel) < Math.abs((haerten[beste] ?? 0) - ziel)) beste = i;
-  }
+function zieheVergleich(z: HoeherOderTieferZustand, am: SpielerId, k: number): Vergleich[] {
+  const haerten = new Map(z.vergleiche.map((v) => [v.id, haerte(v)]));
+  const sortiert = [...z.vergleiche].sort(
+    (x, y) => (haerten.get(x.id) ?? 0) - (haerten.get(y.id) ?? 0) || (x.id < y.id ? -1 : 1),
+  );
+  const n = Math.max(1, z.teilnehmer.length);
+  const platz = Math.max(0, z.teilnehmer.indexOf(am));
+  const eigene = sortiert.filter((_, j) => {
+    const block = Math.floor(j / n);
+    return (block % 2 === 0 ? j % n : n - 1 - (j % n)) === platz;
+  });
+  const offen = (id: string) => z.vergleiche.findIndex((v) => v.id === id) >= z.index;
+  const vorher = k > 0 ? (haerten.get(z.vergleiche[z.index - 1]?.id ?? '') ?? 0) : -Infinity;
+  // Der eigene Stapel der Reihe nach; ist er aus (zu wenig Inhalte), der leichteste übrige, der
+  // nicht leichter ist als der davor, sonst der schwerste übrige.
+  const kandidat =
+    eigene.slice(k).find((v) => offen(v.id)) ??
+    sortiert.find((v) => offen(v.id) && (haerten.get(v.id) ?? 0) >= vorher) ??
+    [...sortiert].reverse().find((v) => offen(v.id));
+  const beste = kandidat ? z.vergleiche.indexOf(kandidat) : z.index;
   const neu = [...z.vergleiche];
   [neu[z.index], neu[beste]] = [neu[beste] as Vergleich, neu[z.index] as Vergleich];
   return neu;
@@ -224,7 +237,7 @@ function naechsterVergleich(z: HoeherOderTieferZustand): Schrittergebnis<HoeherO
     zustand: {
       ...z,
       schritt: 'vergleich',
-      vergleiche: zieheVergleich(z, z.serien[am] ?? 0, SERIE_MAX),
+      vergleiche: zieheVergleich(z, am, z.serien[am] ?? 0),
       index: z.index + 1,
       fuer: [am],
       antworten: {},

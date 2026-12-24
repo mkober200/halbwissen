@@ -34,7 +34,7 @@ export function LobbyStechen({ partie, privat, ich, frist, senden }: Props) {
     const frage = s.frage;
     const kopf = (
       <FrageKopf
-        oben={t('stechen.titel')}
+        oben={s.index > 0 ? t('stechen.titelNummer', { nummer: s.index + 1 }) : t('stechen.titel')}
         frage={frage.frage}
         unten={einheitHinweis(t, frage.einheit)}
       />

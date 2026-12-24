@@ -343,10 +343,17 @@ function Waehlen(props: Props & { wer: SpielerId }) {
   const ganzerTopf = gruppe ? topf(gruppe.spieler) : HALBE_HALBE.proKopf * 2;
   const [wahl, setWahl] = useState<Wahl | null>(null);
   const haptik = useHaptik();
-  const andere = (gruppe?.spieler ?? [])
-    .filter((id) => id !== wer)
-    .map((id) => spielerMitId(spieler, id).name)
-    .join(' und ');
+  // „Du und Hugo“, zu dritt „du, Hugo und Ida“.
+  const namen = [
+    t('halbeHalbe.du'),
+    ...(gruppe?.spieler ?? [])
+      .filter((id) => id !== wer)
+      .map((id) => spielerMitId(spieler, id).name),
+  ];
+  const andere = t('start.fortsetzen.und', {
+    erste: namen.slice(0, -1).join(', '),
+    letzter: namen[namen.length - 1],
+  });
   const breite = Math.min(150, Math.round((fenster.width - abstand.m * 3 - abstand.l * 2) / 2));
   const texte: Record<Wahl, string> = {
     teilen: t('halbeHalbe.teilenText', {
@@ -456,7 +463,9 @@ function Aufloesung(props: Props) {
         // Erst wenn alle Karten offen liegen, sonst nimmt der Kopf das Ergebnis vorweg.
         wert={
           offenZahl >= gesamt
-            ? t('halbeHalbe.einig', { count: einig, anzahl: offen.gruppen.length })
+            ? offen.gruppen.length === 1
+              ? t(einig === 1 ? 'halbeHalbe.eineGruppeGeteilt' : 'halbeHalbe.eineGruppeNicht')
+              : t('halbeHalbe.einig', { count: einig, anzahl: offen.gruppen.length })
             : t('halbeHalbe.umdrehen')
         }
         klein
@@ -523,7 +532,11 @@ function Aufloesung(props: Props) {
           );
         })}
       </GruppenSpalten>
-      <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
+      {/* Liegen noch Karten verdeckt, deckt der erste Tipp alle auf, erst der zweite geht weiter
+          (10b: sonst sah niemand den Rest). */}
+      <WeiterKnopf
+        onPress={() => (offenZahl < gesamt ? setOffenZahl(gesamt) : senden({ typ: 'weiter' }))}
+      />
     </Block>
   );
 }

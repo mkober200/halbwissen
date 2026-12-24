@@ -12,6 +12,7 @@ import { type Verlauf, waehleSpiele } from './auswahl';
 import { dauerSekunden } from './dauer';
 import {
   doppelterEinsatz,
+  jokerZusatz,
   JOKER_MIT_ZIEL,
   type JokerEinsatz,
   type JokerZustand,
@@ -130,6 +131,12 @@ export type PartieZustand = {
    * verdoppelt nur den Rest (DECISIONS.md „Doppelter Einsatz in der Chaos-Runde: dreifach“).
    */
   doppeltZusatz?: Record<SpielerId, number>;
+  /**
+   * Chaos-Runde „Aufholjagd“: der reine Gewinn jedes Spielers seit Beginn der Runde, ohne
+   * verlorene Wetten und ohne den Zusatz von „Doppelter Einsatz“ (DECISIONS.md „Aufholjagd:
+   * nur der reine Gewinn zählt doppelt“). Nur in einer Aufholjagd-Runde geführt.
+   */
+  aufholGewinn?: Record<SpielerId, number>;
   /** Für den Entscheid bei Gleichstand auf den Plätzen 2–5. */
   chipsVorFinale: Record<SpielerId, number> | null;
   /** Wer zu Beginn der laufenden Runde den Rettungsring bekam (SPEC 5). */
@@ -624,9 +631,20 @@ function nachRundenschritt(
   // Doppelter Einsatz: jeder Gewinn zählt doppelt, Verluste einfach (SPEC 8, DECISIONS.md
   // „Doppelter Einsatz: jeder Gewinn doppelt“). Was ein Gewinn ist, sagen die Posten der Auflösung.
   const doppelt = doppelterEinsatz(z.joker);
+  const aufholjagd = chaosDerRunde(z)?.regel === 'aufholjagd';
   const posten =
-    roh && doppelt.size > 0 ? (rundenlogik(runde.id).posten?.(runde.zustand) ?? null) : null;
+    roh && (doppelt.size > 0 || aufholjagd)
+      ? (rundenlogik(runde.id).posten?.(runde.zustand) ?? null)
+      : null;
   const chips = verdopple(roh, doppelt, posten);
+  let aufholGewinn = z.aufholGewinn;
+  if (roh && aufholjagd) {
+    aufholGewinn = { ...(aufholGewinn ?? {}) };
+    for (const [id, delta] of Object.entries(roh)) {
+      const rein = jokerZusatz(delta, posten?.[id]);
+      if (rein > 0) aufholGewinn[id] = (aufholGewinn[id] ?? 0) + rein;
+    }
+  }
   let statistik = z.statistik;
   let doppeltZusatz = z.doppeltZusatz;
   if (roh && chips && doppelt.size > 0) {
@@ -646,6 +664,7 @@ function nachRundenschritt(
     runde,
     statistik,
     ...(doppeltZusatz ? { doppeltZusatz } : {}),
+    ...(aufholGewinn ? { aufholGewinn } : {}),
     spieler: wendeChipsAn(z.spieler, chips),
   };
   if (rundenlogik(runde.id).fertig(runde.zustand)) return rundeBeendet(neu);
@@ -768,7 +787,7 @@ function mitChaos(z: PartieZustand): PartieZustand {
   );
   const spieler = wendeChipsAn(
     z.spieler,
-    chaosWirkung(chaos.regel, rundengewinn(z), vorher, z.doppeltZusatz ?? {}),
+    chaosWirkung(chaos.regel, rundengewinn(z), vorher, z.doppeltZusatz ?? {}, z.aufholGewinn ?? {}),
   );
   // Was wirklich ankam (der Chipstand fällt nie unter 0).
   const wirkung: Record<SpielerId, number> = {};
@@ -824,6 +843,7 @@ function setzeFort(z: PartieZustand): PartieZustand {
     rettungsring,
     chipsVorRunde: chipsVon(z.spieler),
     doppeltZusatz: {},
+    aufholGewinn: {},
     phase: 'spiel',
     bereit: [],
   };
@@ -886,6 +906,7 @@ function starteRunde(z: PartieZustand): PartieZustand {
     wartend: z.wartend.filter(neuImFinale),
     chipsVorRunde: chipsVon(vorher),
     doppeltZusatz: {},
+    aufholGewinn: {},
     chipsVorFinale: plan.id === 'finale' ? chipsVon(spieler) : z.chipsVorFinale,
     rettungsring,
     phase: 'spiel',

@@ -205,7 +205,9 @@ function Aufdecken({ zustand: z, spieler, senden, pausiert }: Props) {
               avatar={s.avatar}
               zusatz={
                 a.option === null
-                  ? t('finale.aufgedecktOhne', { betrag: formatiereZahl(a.einsatz) })
+                  ? a.einsatz > 0
+                    ? t('finale.aufgedecktOhne', { betrag: formatiereZahl(a.einsatz) })
+                    : t('finale.ohneEinsatzOhneAntwort')
                   : t('finale.aufgedeckt', { betrag: formatiereZahl(a.einsatz), antwort: gewaehlt })
               }
               hervorgehoben={a.richtig && a.einsatz > 0}

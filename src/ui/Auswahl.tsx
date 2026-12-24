@@ -58,7 +58,14 @@ export function Auswahl<W extends string>({
                 : { borderColor: farben.linien, backgroundColor: farben.flaeche },
             ]}
           >
-            <Schrift art="textFett" mittig>
+            {/* Ein einzelnes Wort bricht bei großer Schrift nie mitten durch („Gemütli/ch“, 10b),
+                sondern wird etwas kleiner. */}
+            <Schrift
+              art="textFett"
+              mittig
+              numberOfLines={/\s/.test(option.titel) ? undefined : 1}
+              adjustsFontSizeToFit={!/\s/.test(option.titel)}
+            >
               {option.titel}
             </Schrift>
             {option.zusatz ? (

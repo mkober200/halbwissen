@@ -2,7 +2,7 @@
  * Ein Mitspieler oder Zuschauer in einer Lobby (SPEC 18.4): Sein Handy kennt nur die öffentliche
  * Sicht und die eigene private. Es schickt Absichten an den Host und zeigt, was der Host meldet.
  * Fehlt der Host, übernimmt nach 15 Sekunden der am längsten anwesende Spieler; bleibt nur sein
- * Herzschlag aus, nach 25 Sekunden.
+ * Herzschlag aus, nach 45 Sekunden.
  */
 import type { PartieAktion } from '../engine/partie';
 import type { OeffentlichePartie, PrivateSicht } from '../engine/sicht';

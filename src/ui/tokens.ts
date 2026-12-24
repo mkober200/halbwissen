@@ -207,6 +207,8 @@ export const bewegung = {
   aufdeckenHalten: 600,
   /** Banner für bekannte Spiele (SPEC 10.2). */
   bannerBekannt: 4000,
+  /** Banner, solange jemand das Spiel erst zwei- oder dreimal gespielt hat (Lars 24.12.2026). */
+  bannerNeuling: 7000,
 } as const;
 
 /**

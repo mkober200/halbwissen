@@ -131,6 +131,10 @@ export function Knopf({
           art="knopf"
           farbe={textFarbe}
           numberOfLines={2}
+          // Passt der Text bei großer Schrift nicht in zwei Zeilen, wird er kleiner statt
+          // abgeschnitten (10b: Kennst du mich?, „Eine Nacht im Spukschloss, 150 Chips“).
+          adjustsFontSizeToFit
+          minimumFontScale={0.6}
           mittig
           style={art === 'text' && styles.unterstrichen}
         >

@@ -326,6 +326,8 @@ type BannerProps = {
   onFertig: () => void;
   /** Angehalten: kein Balken, die Runde startet nicht von selbst. */
   angehalten?: boolean;
+  /** Länger für Neulinge (DECISIONS.md „Banner: länger für Neulinge“). */
+  dauerMs?: number;
   testID?: string;
 };
 
@@ -340,6 +342,7 @@ export function SpielBanner({
   prinzip,
   onFertig,
   angehalten = false,
+  dauerMs = bewegung.bannerBekannt,
   testID,
 }: BannerProps) {
   const Symbol = spielSymbol ?? (saeule ? saeulenSymbol[saeule] : symbol.krone);
@@ -362,11 +365,7 @@ export function SpielBanner({
         </View>
         <Schrift art="textFett">{prinzip}</Schrift>
         {angehalten ? null : (
-          <Fortschritt
-            dauerMs={bewegung.bannerBekannt}
-            onFertig={onFertig}
-            farbe={textAufFlaeche}
-          />
+          <Fortschritt dauerMs={dauerMs} onFertig={onFertig} farbe={textAufFlaeche} />
         )}
       </SchriftFarbeProvider>
     </View>

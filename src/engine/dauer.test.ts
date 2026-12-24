@@ -1,4 +1,4 @@
-import { SPIEL_IDS } from '../games';
+import { MINISPIELE, SPIEL_IDS } from '../games';
 import { dauerSekunden, prognoseMinuten } from './dauer';
 
 describe('Dauer und Prognose (DECISIONS.md „Ein Handy: kürzere Spiele“)', () => {
@@ -37,6 +37,20 @@ describe('Dauer und Prognose (DECISIONS.md „Ein Handy: kürzere Spiele“)', (
     expect(prognoseMinuten('normal', 'einHandy', 10)).toBeGreaterThan(
       prognoseMinuten('normal', 'einHandy', 4),
     );
+  });
+
+  it('mehr Spiele heißt nie dieselbe Zeit: Normal und Lang mit wenigen Spielen (10b)', () => {
+    const ids = SPIEL_IDS.filter((id) => MINISPIELE[id].minSpieler <= 4);
+    for (let anzahl = 2; anzahl <= ids.length; anzahl += 1) {
+      for (const modus of ['einHandy', 'lobby'] as const) {
+        const spiele = ids.slice(0, anzahl);
+        const [k, m, l] = (['kurz', 'normal', 'lang'] as const).map((x) =>
+          prognoseMinuten(x, modus, 4, spiele),
+        );
+        if (anzahl > 5) expect(m).toBeGreaterThan(k!);
+        if (anzahl > 7) expect(l).toBeGreaterThan(m!);
+      }
+    }
   });
 
   it('zählt nur Spiele, die es gibt: mit nur einem Spiel ist Lang so lang wie Kurz', () => {

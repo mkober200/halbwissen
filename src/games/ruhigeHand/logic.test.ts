@@ -2,6 +2,7 @@ import type { BasisAktion } from '../../engine/minispiel';
 import { kontext, ok, spielerListe, spieleRunde } from '../../engine/testhilfen';
 import { Zufall } from '../../engine/zufall';
 import {
+  angezeigteZeit,
   neuerPfad,
   platzierung,
   ruhigeHand,
@@ -101,6 +102,19 @@ describe('Ruhige Hand (DECISIONS.md)', () => {
     z = tu(z, drin('s3', 2000));
     expect(z.ergebnis).toMatchObject({ erste: ['s1', 's2'], zweite: [] });
     expect(z.ergebnis!.chips).toEqual({ s1: 110, s2: 110 - 50 });
+  });
+
+  it('gleiche Anzeige ist Gleichstand: 7,04 s und 6,96 s zeigen beide 7,0 s', () => {
+    expect(angezeigteZeit(7040)).toBe(7000);
+    expect(angezeigteZeit(6960)).toBe(7000);
+    expect(angezeigteZeit(6940)).toBe(6900);
+    let z = start();
+    z = tu(z, drin('s1', 7040));
+    z = tu(z, drin('s2', 6960));
+    z = tu(z, drin('s3', 6940));
+    expect(z.ergebnis).toMatchObject({ erste: ['s1', 's2'] });
+    // Platz 1 und 2 geteilt: (150 + 75) : 2 → je +110; s3 Dritter ohne Chips.
+    expect(z.ergebnis!.chips).toEqual({ s1: 110, s2: 110 });
   });
 
   it('niemand im Ziel: keine Chips, kein Sieger', () => {

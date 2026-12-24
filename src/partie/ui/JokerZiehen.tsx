@@ -91,7 +91,16 @@ export function JokerZiehen({
             groesse={kurz ? 40 : 52}
             stimmung={typ ? undefined : 'dran'}
           />
-          <Schrift art="ueberschrift" style={styles.flex} accessibilityRole="header">
+          {/* Höchstens zwei Zeilen, bei großer Schrift kleiner: Sonst lief der Satz bei 360 pt
+              Breite bis in die Knopfzeile oben (10b). */}
+          <Schrift
+            art="ueberschrift"
+            style={styles.flex}
+            accessibilityRole="header"
+            numberOfLines={2}
+            adjustsFontSizeToFit
+            minimumFontScale={0.6}
+          >
             {typ
               ? t('joker.deinJoker', { name: spieler.name })
               : t('joker.ziehenTitel', { name: spieler.name })}

@@ -5,7 +5,7 @@ import { Schrift } from './Schrift';
 import { SYMBOL_GEWICHT, symbol } from './symbole';
 import { useTheme } from './theme';
 import { abstand, kante, kraeftigerRand, radius, TIPPFLAECHE_MIN } from './tokens';
-import { formatiereZiffern, zifferAnhaengen, zifferLoeschen } from './zahlen';
+import { einheitZurZahl, formatiereZiffern, zifferAnhaengen, zifferLoeschen } from './zahlen';
 import { Taste } from './Taste';
 
 type Props = {
@@ -59,7 +59,7 @@ export function Zahleneingabe({
         accessible
         accessibilityLabel={t('zahleneingabe.anzeige', {
           zahl: wert === '' ? t('zahleneingabe.leer') : anzeigen(wert),
-          einheit: einheit ?? '',
+          einheit: einheit ? einheitZurZahl(Number(wert), einheit) : '',
         })}
         style={[
           styles.anzeige,
@@ -76,7 +76,7 @@ export function Zahleneingabe({
         >
           {wert === '' ? '0' : anzeigen(wert)}
         </Schrift>
-        {einheit ? <Schrift gedaempft>{einheit}</Schrift> : null}
+        {einheit ? <Schrift gedaempft>{einheitZurZahl(Number(wert), einheit)}</Schrift> : null}
       </View>
 
       {TASTEN.map((reihe, zeile) => (
