@@ -37,6 +37,21 @@ export const ZWISCHENSTAND_MS = 5_000;
  */
 export const ZWISCHENSTAND_LOBBY_MS = 7_000;
 
+/** Ankündigung der Chaos-Runde: So lange nach dem Start erscheint der Text der Regel. */
+export const CHAOS_TEXT_MS = 3_300;
+/**
+ * Lobby: So lange bleibt die Regel stehen, nachdem sie erschienen ist; dann geht es auf jedem
+ * Handy von selbst weiter (DECISIONS.md „Funde aus dem Nachtest von 10a“). Genug, um auch die
+ * längste Regel in Ruhe zu lesen.
+ */
+export const CHAOS_LESEN_MS = 8_000;
+/**
+ * Lobby, ein Spiel am Stück: Die Ankündigung läuft vor dem Zwischenstand. So viel länger wartet
+ * die Spielleitung dort, sonst ginge es mitten in der Ankündigung weiter (DECISIONS.md „Lobby:
+ * Spiel hält an, wenn die Spielleitung hängt“).
+ */
+export const CHAOS_ANKUENDIGUNG_LOBBY_MS = CHAOS_TEXT_MS + CHAOS_LESEN_MS;
+
 /**
  * Ablauf eines Diebstahls im Zwischenstand (DECISIONS.md „Taschendieb: Szene im Zwischenstand“):
  * Die Figur des Diebs schleicht zur Zeile des Ziels, die Chips fliegen von dort zu ihr, sie geht

@@ -79,4 +79,43 @@ describe('Lobby: Spielleitung kurz ohne Verbindung (Nachtest 10a)', () => {
     expect(gast.verbindung.sicht().hostFehlt).toBe(false);
     expect(gast.verbindung.sicht().frist?.endet).not.toBeNull();
   });
+
+  it('hält auch die Fristen der Spielleitung an, wenn der Server ihren Herzschlag nicht bestätigt', async () => {
+    const { w, host, gaeste } = await welt();
+    // Hartes Funkloch: Das Handy hält sich für verbunden, aber nichts kommt beim Server an. Der
+    // Herzschlag bleibt unbestätigt hängen (wie ein Schreiben bei Firebase ohne Netz).
+    const vermittler = w.server.vermittler as unknown as {
+      schlage: (c: string, i: string) => void;
+    };
+    const echtSchlage = vermittler.schlage.bind(vermittler);
+    vermittler.schlage = () => {};
+    const dienst = host.dienst as unknown as { herzschlag: (c: string) => Promise<unknown> };
+    const echtHerzschlag = dienst.herzschlag.bind(dienst);
+    const haengend: (() => void)[] = [];
+    dienst.herzschlag = (c) =>
+      new Promise((fertig) => haengend.push(() => void echtHerzschlag(c).then(fertig)));
+    await w.vor(TIMER_MS.fachfrage * 2);
+    const gast = gaeste[0]!;
+    expect(gast.verbindung.sicht().hostFehlt).toBe(true);
+    // Die Spielleitung merkt es selbst, zeigt „Keine Verbindung“, und ihre Uhren stehen.
+    expect(host.verbindung.sicht().verbunden).toBe(false);
+    expect(host.verbindung.sicht().frist?.endet).toBeNull();
+    let z = vollerZustand(host)!;
+    for (const g of gaeste) {
+      expect(zugVon(z, g.ich)?.name).toBe('frage-0');
+      expect(antworten(z, g.ich)).toEqual([]);
+    }
+    // Das Netz ist zurück: Der Herzschlag kommt an, es geht mit der Restzeit weiter.
+    vermittler.schlage = echtSchlage;
+    dienst.herzschlag = echtHerzschlag;
+    for (const los of haengend.splice(0)) los();
+    await w.vor(6_000);
+    expect(host.verbindung.sicht().verbunden).toBe(true);
+    expect(gast.verbindung.sicht().hostFehlt).toBe(false);
+    for (const g of gaeste)
+      g.verbindung.sende(runde({ typ: 'antwort', spieler: g.ich, wahl: 1, zeitMs: 9_000 }));
+    await w.setze();
+    z = vollerZustand(host)!;
+    for (const g of gaeste) expect(antworten(z, g.ich)[0]?.wahl).toBe(1);
+  });
 });

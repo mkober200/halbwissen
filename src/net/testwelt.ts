@@ -2,6 +2,7 @@
  * Eine kleine Welt aus simulierten Handys für Tests der Lobby: ein Server im Arbeitsspeicher,
  * eine Uhr zum Vorstellen und Handys, die Räume erstellen und betreten.
  */
+import type { ChaosEinstellung } from '../engine/chaos';
 import { neuePartie, type PartieZustand } from '../engine/partie';
 import { testInhalte } from '../engine/simulation';
 import type { SpielId } from '../engine/typen';
@@ -56,6 +57,8 @@ export type WeltOptionen = {
    * Spiel am Stück über mehrere Runden“).
    */
   amStueck?: number;
+  /** Chaos-Runden wie in den Hausregeln. */
+  chaos?: ChaosEinstellung;
   /** Sieht, womit der Host die Partie anlegt (z. B. ob jemand die Vollversion hat). */
   beimAnlegen?: (einrichtung: Parameters<PartieAnleger>[0]) => void;
   /** Die Hausregeln auf dem Handy mit diesem Namen (`VerbindungsOptionen.eigeneRegeln`). */
@@ -74,6 +77,7 @@ export function testAnleger(zufall: Zufall, optionen: WeltOptionen = {}): Partie
       seed: zufall.ganz(2 ** 31),
       inhalte: testInhalte(),
       joker: optionen.joker ?? true,
+      ...(optionen.chaos !== undefined ? { chaos: optionen.chaos } : {}),
       ...(optionen.amStueck && optionen.erstesSpiel
         ? { runden: optionen.amStueck, finale: false, nurSpiele: [optionen.erstesSpiel] }
         : {}),

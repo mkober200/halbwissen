@@ -18,6 +18,7 @@ import { CHAOS_REGELN, type ChaosRegel, type ChaosZustand } from '@/engine/chaos
 import { zeitFuer } from '@/partie/walzeTakt';
 import { chaosDerRunde, type PartieZustand } from '@/engine/partie';
 import { CHAOS } from '@/engine/scoring';
+import { CHAOS_LESEN_MS, CHAOS_TEXT_MS } from '@/engine/timer';
 import { Knopf } from '@/ui/Knopf';
 import { useKlang } from '@/ui/klang';
 import { Schrift } from '@/ui/Schrift';
@@ -69,15 +70,10 @@ export const CHAOS_ABLAUF = {
   karte: 750,
   walze: 900,
   walzeMs: 2300,
-  text: 3300,
+  text: CHAOS_TEXT_MS,
 } as const;
 
-/**
- * Lobby: So lange bleibt die Regel stehen, nachdem sie erschienen ist; dann geht es auf jedem
- * Handy von selbst weiter (DECISIONS.md „Funde aus dem Nachtest von 10a“). Genug, um auch die
- * längste Regel in Ruhe zu lesen.
- */
-export const CHAOS_LESEN_MS = 8_000;
+export { CHAOS_LESEN_MS };
 
 /** So viele Regeln laufen durch die Walze, die geloste zuletzt (knapp vier Runden durch alle). */
 export const CHAOS_WALZE_LAUF = 15;

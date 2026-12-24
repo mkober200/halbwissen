@@ -51,6 +51,7 @@ describe('Schema der Einstellungen (SPEC 15.1)', () => {
       wortfilter: false,
       chaos: 'auto',
       letzterRaum: '',
+      letzterRaumZeit: 0,
       partienOhneWerbung: 0,
     });
   });

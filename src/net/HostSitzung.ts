@@ -6,12 +6,13 @@
  */
 import {
   aktuellerSchritt,
+  chaosAnkuendigen,
   type PartieAktion,
   type PartieZustand,
   reducePartie,
 } from '../engine/partie';
 import { ablaufVon, darfSenden, oeffentlicheSicht, privateSicht, zugVon } from '../engine/sicht';
-import { diebSzeneMs, ZWISCHENSTAND_LOBBY_MS } from '../engine/timer';
+import { CHAOS_ANKUENDIGUNG_LOBBY_MS, diebSzeneMs, ZWISCHENSTAND_LOBBY_MS } from '../engine/timer';
 import { diebeImZwischenstand } from '../engine/joker';
 import { type Ergebnis, erfolg, fehler, type SpielerId } from '../engine/typen';
 import {
@@ -34,6 +35,7 @@ import {
   type Frist,
   ABLAUF_KULANZ_MS,
   HAENGER_MS,
+  HOST_STILL_MS,
   KULANZ_MS,
   NACHFRIST_MS,
   UHR_TOLERANZ_MS,
@@ -46,6 +48,12 @@ import {
   TROMMELWIRBEL_MS,
 } from './sitzung';
 import type { Uhr } from './uhr';
+
+/**
+ * Eine Frist läuft nur ab, wenn der Server einen Herzschlag zuletzt vor höchstens so langer Zeit
+ * bestätigt hat (5 Sekunden Takt + 2 Sekunden Spielraum).
+ */
+const ENTSCHEIDEN_MS = HERZSCHLAG_MS + HAENGER_MS;
 
 type LaufendeFrist = Frist & {
   abbrechen: (() => void) | null;
@@ -105,6 +113,16 @@ export class HostSitzung implements Sitzung {
     anzeigeMs: number | null;
   } | null = null;
   private herzschlagAus: (() => void) | null = null;
+  /** Wann zuletzt ein Wecker dieses Handys geklingelt hat: So merkt es, dass es hing. */
+  private zuletztWach: number;
+  /** Wann der Server zuletzt einen Herzschlag bestätigt hat. */
+  private letzteBestaetigung: number;
+  /**
+   * Der Server bestätigt keinen Herzschlag mehr, obwohl die Verbindung als „da“ gilt (hartes
+   * Funkloch): Dann halten die Uhren an wie ohne Verbindung (DECISIONS.md „Lobby: Spiel hält
+   * an, wenn die Spielleitung hängt“).
+   */
+  private stumm = false;
   private sichernAus: (() => void) | null = null;
   /** Hält Aufrufe an den Server in Reihenfolge. */
   private reihe: Promise<void> = Promise.resolve();
@@ -118,6 +136,8 @@ export class HostSitzung implements Sitzung {
     this.beiAbgeloest = o.beiAbgeloest ?? (() => {});
     this.regeln = o.regeln ?? (() => null);
     this.raum = o.raum;
+    this.zuletztWach = this.uhr.jetzt();
+    this.letzteBestaetigung = this.zuletztWach;
     this.zustand = o.snapshot?.zustand ?? null;
     // Jede Host-Sitzung zählt ab der Uhrzeit weiter, also über allem, was dieses Handy früher
     // gesendet hat. Sonst zählten die anderen nach einem Neustart der App des Hosts dessen neue
@@ -166,7 +186,7 @@ export class HostSitzung implements Sitzung {
         : null,
       uhr: this.wartenUhr(),
       regeln: this.regeln(),
-      verbunden: this.verbunden,
+      verbunden: this.verbunden && !this.stumm,
       hostFehlt: false,
       ende: this.ende,
       abgelehnt: this.abgelehnt,
@@ -372,6 +392,7 @@ export class HostSitzung implements Sitzung {
   /** Herzschlag (SPEC 18.4). false, wenn dieses Handy nicht mehr Host ist. */
   private async schlage(): Promise<boolean> {
     const ergebnis = await this.dienst.herzschlag(this.raum.code);
+    if (ergebnis.ok && !this.geschlossen) this.bestaetigt();
     if (ergebnis.ok || this.geschlossen) return true;
     if (ergebnis.grund === 'nur-host') {
       this.schliesse();
@@ -386,8 +407,9 @@ export class HostSitzung implements Sitzung {
   }
 
   private planeHerzschlag(): void {
-    this.herzschlagAus = this.uhr.nach(HERZSCHLAG_MS, () => {
+    this.herzschlagAus = this.wecke(HERZSCHLAG_MS, () => {
       if (this.geschlossen) return;
+      this.pruefeStumm(HOST_STILL_MS);
       this.inReihe(async () => {
         await this.schlage();
       });
@@ -472,6 +494,7 @@ export class HostSitzung implements Sitzung {
       z.phase !== 'endstand' &&
       !z.pausiert &&
       this.verbunden &&
+      !this.stumm &&
       this.anwesenheitBekannt;
     const fehlt = new Set<SpielerId>();
     if (laeuft && z) {
@@ -488,7 +511,7 @@ export class HostSitzung implements Sitzung {
       if (this.offline.has(id)) continue;
       this.offline.set(
         id,
-        this.uhr.nach(OFFLINE_RAUS_MS, () => {
+        this.wecke(OFFLINE_RAUS_MS, () => {
           this.offline.delete(id);
           this.setzeAus(id);
         }),
@@ -507,7 +530,7 @@ export class HostSitzung implements Sitzung {
   private setzeAus(id: SpielerId): void {
     const z = this.zustand;
     if (this.geschlossen || !z || z.phase === 'endstand' || z.pausiert || !this.verbunden) return;
-    if (this.anwesend.has(id)) return;
+    if (this.anwesend.has(id) || this.pruefeStumm(ENTSCHEIDEN_MS)) return;
     // Geht es nicht (sonst wären es zu wenige), bleibt er dabei: Dann laufen seine Timer ab.
     this.wende({ typ: 'spielerAussetzen', spieler: id });
   }
@@ -603,7 +626,7 @@ export class HostSitzung implements Sitzung {
     ) {
       this.sichere();
     } else {
-      this.sichernAus ??= this.uhr.nach(SICHERN_NACH_MS, () => this.sichere());
+      this.sichernAus ??= this.wecke(SICHERN_NACH_MS, () => this.sichere());
     }
     if (neu.phase === 'endstand') this.setzeStatus('beendet');
     this.melde();
@@ -616,7 +639,69 @@ export class HostSitzung implements Sitzung {
    * (DECISIONS.md „Funde aus dem Nachtest von 10a“). Danach laufen sie mit dem Rest weiter.
    */
   private haelt(z: PartieZustand): boolean {
-    return z.pausiert || !this.verbunden;
+    return z.pausiert || !this.verbunden || this.stumm;
+  }
+
+  /**
+   * Alle Wecker gehen hierüber. Klingelt einer viel zu spät, hing dieses Handy (Bildschirm aus,
+   * App im Hintergrund): Dann verschieben sich alle laufenden Fristen und Abläufe um die Zeit seit
+   * dem letzten Wecker, als hätte das Spiel so lange angehalten. Die Mitspieler haben in der Zeit
+   * „Die Spielleitung hat keine Verbindung“ gesehen und nichts tippen können.
+   */
+  private wecke(ms: number, aufgabe: () => void): () => void {
+    const soll = this.uhr.jetzt() + ms;
+    return this.uhr.nach(ms, () => {
+      this.pruefeLuecke(soll);
+      aufgabe();
+    });
+  }
+
+  private pruefeLuecke(soll: number): void {
+    const jetzt = this.uhr.jetzt();
+    const luecke = jetzt - this.zuletztWach;
+    this.zuletztWach = jetzt;
+    if (this.geschlossen || jetzt - soll <= HAENGER_MS || luecke <= HAENGER_MS) return;
+    // Die Wecker, die noch kommen, merken selbst, dass ihre Zeit noch nicht um ist.
+    for (const frist of this.fristen.values()) {
+      if (frist.endet !== null) frist.endet += luecke;
+    }
+    const weiter = this.weiter;
+    if (weiter && weiter.endet !== null) weiter.endet += luecke;
+    this.melde();
+    // Erst nach dem nächsten Herzschlag senden: Vielleicht ist inzwischen ein anderer Host.
+    this.inReihe(async () => {
+      if (!(await this.schlage())) return;
+      this.sendeStand();
+      this.sendeAllePrivat(true);
+      this.melde();
+    });
+  }
+
+  /**
+   * Wurde der letzte Herzschlag vor mehr als `grenze` bestätigt, gilt die Spielleitung als stumm:
+   * Die Uhren halten an, bis der Server wieder antwortet. true, solange sie stumm ist.
+   */
+  private pruefeStumm(grenze: number): boolean {
+    if (this.stumm) return true;
+    if (this.uhr.jetzt() - this.letzteBestaetigung <= grenze) return false;
+    this.stumm = true;
+    this.pruefeOffline();
+    this.planeFristen();
+    this.planeWeiter();
+    this.melde();
+    return true;
+  }
+
+  private bestaetigt(): void {
+    this.letzteBestaetigung = this.uhr.jetzt();
+    if (!this.stumm) return;
+    this.stumm = false;
+    this.pruefeOffline();
+    this.planeFristen();
+    this.planeWeiter();
+    this.sendeStand();
+    this.sendeAllePrivat(true);
+    this.melde();
   }
 
   /** Jeder Spieler hat für seinen Zug eine eigene Frist; sie läuft beim Host ab (SPEC 18.4). */
@@ -652,7 +737,7 @@ export class HostSitzung implements Sitzung {
         } else if (!this.haelt(z) && frist.endet === null) {
           frist.endet = jetzt + frist.restMs;
           const id = s.id;
-          frist.abbrechen = this.uhr.nach(frist.restMs + KULANZ_MS, () =>
+          frist.abbrechen = this.wecke(frist.restMs + KULANZ_MS, () =>
             this.fristAbgelaufen(id, name),
           );
         }
@@ -676,12 +761,15 @@ export class HostSitzung implements Sitzung {
         // Kommt er viel zu spät, hing dieses Handy (Bildschirm aus, App im Hintergrund):
         // Erst die Eingaben annehmen, die inzwischen angekommen sind, dann erst ablaufen.
         if (spaet > 0) frist.nachgefasst = true;
-        frist.abbrechen = this.uhr.nach(spaet < 0 ? -spaet : NACHFRIST_MS, () =>
+        frist.abbrechen = this.wecke(spaet < 0 ? -spaet : NACHFRIST_MS, () =>
           this.fristAbgelaufen(id, name),
         );
         return;
       }
     }
+    // Ablaufen lassen nur, wenn der Server eben noch geantwortet hat: Sonst kommen Eingaben
+    // vielleicht gerade nicht an. Dann hält die Frist an (`pruefeStumm`).
+    if (this.pruefeStumm(ENTSCHEIDEN_MS)) return;
     this.fristen.delete(id);
     const aktion = { typ: 'zeitAbgelaufen' as const, spieler: id };
     const ergebnis = this.wende(
@@ -716,7 +804,10 @@ export class HostSitzung implements Sitzung {
             schluessel: `zwischenstand:${z.rundeIndex}`,
             // Die Szene des Taschendiebs läuft vor den 5 Sekunden (DECISIONS.md „Taschendieb:
             // Szene im Zwischenstand“); sonst ginge es mitten in ihr weiter.
+            // Läuft ein Spiel am Stück und kommt eine Chaos-Runde, sehen alle vorher ihre
+            // Ankündigung; auch die wartet der Host ab.
             dauerMs:
+              (chaosAnkuendigen(z) ? CHAOS_ANKUENDIGUNG_LOBBY_MS : 0) +
               TROMMELWIRBEL_MS +
               diebSzeneMs(diebeImZwischenstand(z).length) +
               ZWISCHENSTAND_LOBBY_MS,
@@ -762,13 +853,14 @@ export class HostSitzung implements Sitzung {
         // Zu früh geweckt: den Rest abwarten (DECISIONS.md „Lobby: Uhren der Spielleitung hängen“).
         const rest = w.endet - this.uhr.jetzt();
         if (rest > UHR_TOLERANZ_MS) {
-          w.abbrechen = this.uhr.nach(rest, ablaufen);
+          w.abbrechen = this.wecke(rest, ablaufen);
           return;
         }
+        if (this.pruefeStumm(ENTSCHEIDEN_MS)) return;
         this.weiter = null;
         if (!this.geschlossen) this.wende(aktion);
       };
-      weiter.abbrechen = this.uhr.nach(weiter.restMs, ablaufen);
+      weiter.abbrechen = this.wecke(weiter.restMs, ablaufen);
     }
   }
 

@@ -94,10 +94,77 @@ describe('Lobby: Uhren der Spielleitung hängen (DECISIONS.md)', () => {
     uhr.loesen();
     await w.setze();
     await w.vor(KULANZ_MS + 2_000);
-    const z = vollerZustand(host);
+    let z = vollerZustand(host);
     for (const g of gaeste) expect(antworten(z, g.ich)[0]?.wahl).toBe(1);
-    // Die Spielleitung selbst hat nichts getippt: keine Antwort.
+    // Die Frist der Spielleitung hat während des Hängers angehalten (DECISIONS.md „Lobby: Spiel
+    // hält an, wenn die Spielleitung hängt“): Sie ist noch dran.
+    expect(zugVon(z!, host.ich)?.name).toBe('frage-0');
+    // Hat sie danach nichts getippt, läuft ihre Frist mit der Restzeit ab: keine Antwort.
+    await w.vor(TIMER_MS.fachfrage + KULANZ_MS);
+    z = vollerZustand(host);
     expect(antworten(z, host.ich)[0]?.wahl).toBeNull();
+  });
+
+  it('hält bei einem Hänger über 11 Sekunden alles an und nimmt danach Antworten an', async () => {
+    const { w, uhr, host, gaeste } = await welt();
+    await w.vor(5_000);
+    uhr.haengt = true;
+    await w.vor(25_000);
+    const gast = gaeste[0]!;
+    // Die Mitspieler sehen „Die Spielleitung hat keine Verbindung“, ihre Uhr steht.
+    expect(gast.verbindung.sicht().hostFehlt).toBe(true);
+    expect(gast.verbindung.sicht().frist?.endet).toBeNull();
+    uhr.loesen();
+    await w.vor(3_500);
+    // Nichts ist abgelaufen: Alle sind noch bei Frage 1, ohne Eintrag.
+    let z = vollerZustand(host)!;
+    for (const g of gaeste) {
+      expect(zugVon(z, g.ich)?.name).toBe('frage-0');
+      expect(antworten(z, g.ich)).toEqual([]);
+    }
+    expect(gast.verbindung.sicht().hostFehlt).toBe(false);
+    // Die Restzeit von vor dem Hänger ist wieder da (die 5 Sekunden davor sind verbraucht).
+    const rest = gast.verbindung.sicht().frist!;
+    expect(rest.endet).not.toBeNull();
+    const restMs = rest.endet! - w.uhr.jetzt();
+    expect(restMs).toBeGreaterThan(TIMER_MS.fachfrage - 5_000 - 6_000);
+    expect(restMs).toBeLessThanOrEqual(TIMER_MS.fachfrage);
+    for (const g of gaeste)
+      g.verbindung.sende(runde({ typ: 'antwort', spieler: g.ich, wahl: 2, zeitMs: 12_000 }));
+    await w.setze();
+    z = vollerZustand(host)!;
+    for (const g of gaeste) expect(antworten(z, g.ich)[0]?.wahl).toBe(2);
+  });
+
+  it('übergibt an ein anderes Handy, wenn die Spielleitung lange weg ist, und der alte Host tritt ab', async () => {
+    const { w, uhr, host, gaeste } = await welt();
+    const code = host.verbindung.sicht().raum.code;
+    await w.vor(5_000);
+    uhr.haengt = true;
+    w.server.vermittler.setzeVerbunden(code, host.ich, false);
+    let neuerHost: (typeof gaeste)[number] | undefined;
+    for (let s = 0; s < 40 && !neuerHost; s += 1) {
+      await w.vor(1_000);
+      neuerHost = gaeste.find((g) => g.verbindung.sicht().istHost);
+    }
+    expect(neuerHost).toBeDefined();
+    for (const g of gaeste) expect(g.verbindung.sicht().raum.hostId).toBe(neuerHost!.ich);
+    // Beim neuen Host läuft Frage 1 weiter; die Mitspieler antworten.
+    let z = vollerZustand(neuerHost!)!;
+    for (const g of gaeste) expect(zugVon(z, g.ich)?.name).toBe('frage-0');
+    for (const g of gaeste)
+      g.verbindung.sende(runde({ typ: 'antwort', spieler: g.ich, wahl: 3, zeitMs: 8_000 }));
+    await w.setze();
+    // Der alte Host kommt zurück: Seine Wecker klingeln alle auf einmal. Er lässt nichts ablaufen,
+    // schickt keinen alten Stand und gibt die Leitung ab.
+    w.server.vermittler.setzeVerbunden(code, host.ich, true);
+    uhr.loesen();
+    await w.vor(6_000);
+    expect(host.verbindung.sicht().istHost).toBe(false);
+    expect(host.verbindung.sicht().raum.hostId).toBe(neuerHost!.ich);
+    z = vollerZustand(neuerHost!)!;
+    for (const g of gaeste) expect(g.verbindung.sicht().partie?.rundeIndex).toBe(z.rundeIndex);
+    for (const g of gaeste) expect(antworten(z, g.ich)[0]?.wahl).toBe(3);
   });
 
   it('lässt keine Frist ablaufen, bevor ihre Zeit um ist, auch wenn der Wecker zu früh klingelt', async () => {

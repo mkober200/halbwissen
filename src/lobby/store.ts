@@ -137,6 +137,31 @@ function merkeGesehen(): void {
     .catch((grund: unknown) => console.warn('Gesehen-Verlauf nicht gespeichert.', grund));
 }
 
+/** So lange nach dem letzten Lebenszeichen im Raum geht die App nach einem Neustart direkt zurück. */
+export const DIREKT_ZURUECK_MS = 30 * 60_000;
+/** So oft merkt sich das Handy, dass es noch im Raum ist. */
+const RAUM_ZEIT_TAKT_MS = 60_000;
+
+/**
+ * Geht die App nach einem Neustart ohne Klick zurück in den Raum? Nur, wenn sie höchstens 30
+ * Minuten vorher noch dort war. Sonst bleibt nur der Knopf „Zurück in den Raum“: Wer nach dem
+ * Abend die App einfach schließt, landet beim nächsten Start nicht im alten Raum und hält ihn
+ * auch nicht als neue Spielleitung am Leben.
+ */
+export function direktZurueck(
+  werte: { letzterRaum: string; letzterRaumZeit: number },
+  jetzt: number,
+): boolean {
+  return werte.letzterRaum !== '' && jetzt - werte.letzterRaumZeit <= DIREKT_ZURUECK_MS;
+}
+
+function merkeRaumZeit(erzwingen = false): void {
+  const jetzt = echteUhr.jetzt();
+  const vorher = useEinstellungsStore.getState().werte.letzterRaumZeit;
+  if (erzwingen || jetzt - vorher >= RAUM_ZEIT_TAKT_MS)
+    void setzeEinstellung('letzterRaumZeit', jetzt);
+}
+
 /** Der Raum ist zu Ende oder selbst verlassen: kein „Zurück in den Raum“ mehr. */
 function vergissRaum(): void {
   if (useEinstellungsStore.getState().werte.letzterRaum !== '')
@@ -175,6 +200,7 @@ function verbinde(d: LobbyDienst, zugang: RaumZugang): void {
     }
     if (sicht.partie === null) gesehenBis = -1;
     merkeGesehen();
+    merkeRaumZeit();
     const rolle = sicht.raum.mitglieder.find((m) => m.id === sicht.ich)?.rolle;
     useLobbyStore.setState({ sicht, zuschauer: rolle === 'zuschauer' });
   };
@@ -189,6 +215,7 @@ function verbinde(d: LobbyDienst, zugang: RaumZugang): void {
   // Nach einem Neustart der App geht es mit diesem Code zurück auf den eigenen Platz.
   if (useEinstellungsStore.getState().werte.letzterRaum !== zugang.raum.code)
     void setzeEinstellung('letzterRaum', zugang.raum.code);
+  merkeRaumZeit(true);
   uebernimm();
 }
 

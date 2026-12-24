@@ -13,7 +13,7 @@ import {
   verlassePartie,
 } from '@/partie/store';
 import { useEinstellungsStore } from '@/einstellungen/store';
-import { setzeLobbyDienst } from '@/lobby/store';
+import { direktZurueck, setzeLobbyDienst } from '@/lobby/store';
 import { ProbeDienst } from '@/lobby/probe';
 
 import { buehnenMasse } from '@/bildschirme/Buehne';
@@ -111,7 +111,12 @@ describe('Zurück nach einem Neustart (Nachtest 10a)', () => {
   it('geht aus einer laufenden Lobby ohne Intro und ohne Klick zurück in den Raum', async () => {
     setzeLobbyDienst(new ProbeDienst({ anlegen: async () => null as never }), true);
     useEinstellungsStore.setState({
-      werte: { ...STANDARD_EINSTELLUNGEN, einfuehrungGesehen: true, letzterRaum: 'ABCD' },
+      werte: {
+        ...STANDARD_EINSTELLUNGEN,
+        einfuehrungGesehen: true,
+        letzterRaum: 'ABCD',
+        letzterRaumZeit: Date.now() - 10 * 60_000,
+      },
       geladen: true,
     });
     await render(<Intro />);
@@ -125,6 +130,39 @@ describe('Zurück nach einem Neustart (Nachtest 10a)', () => {
       pathname: '/lobby/beitreten',
       params: { code: 'ABCD', sofort: '1' },
     });
+  });
+});
+
+describe('Zurück in den Raum nach einem Neustart', () => {
+  it('geht nur bis 30 Minuten nach dem letzten Lebenszeichen im Raum direkt zurück', () => {
+    const jetzt = 1_000_000_000;
+    const werte = (vorMin: number) => ({
+      letzterRaum: 'ABCD',
+      letzterRaumZeit: jetzt - vorMin * 60_000,
+    });
+    expect(direktZurueck(werte(0), jetzt)).toBe(true);
+    expect(direktZurueck(werte(30), jetzt)).toBe(true);
+    expect(direktZurueck(werte(31), jetzt)).toBe(false);
+    expect(direktZurueck({ letzterRaum: '', letzterRaumZeit: jetzt }, jetzt)).toBe(false);
+  });
+
+  it('zeigt nach einem alten Raum normal den Startbildschirm', async () => {
+    jest.clearAllMocks();
+    setzeLobbyDienst(new ProbeDienst({ anlegen: async () => null as never }), true);
+    useEinstellungsStore.setState({
+      werte: {
+        ...STANDARD_EINSTELLUNGEN,
+        einfuehrungGesehen: true,
+        letzterRaum: 'ABCD',
+        letzterRaumZeit: Date.now() - 3 * 60 * 60_000,
+      },
+      geladen: true,
+    });
+    await render(<Intro />);
+    expect(mockRouter.replace).not.toHaveBeenCalled();
+    await fireEvent.press(screen.getByTestId('intro'));
+    await act(() => jest.advanceTimersByTime(WECHSEL_DAUER + 500));
+    expect(mockRouter.replace).toHaveBeenCalledWith('/start');
   });
 });
 

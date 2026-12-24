@@ -3777,3 +3777,17 @@ Format pro Eintrag:
     - 1. Lies das Thema und setze Chips auf den, der am meisten weiß. 2. Beantworte geheim 3 Fragen zum Thema, je 4 Antworten zur Wahl. 3. Wer am meisten richtig hat, liegt vorn. Bei Gleichstand teilen sich die Besten den Bonus.
     - Chips: Pro richtiger Antwort +50, der Beste +100. Wetten: richtig doppelt, falsch weg.
 - **Begründung:** Lars am 24.12.2026 auf das Bild der Auflösung zu zwölft (2 Fragen, alle gleich): „ne mach 3 fragen dann verteilt es sich besser“.
+
+## 2026-12-24 · Lobby: Spiel hält an, wenn die Spielleitung hängt
+
+- **Betrifft:** `HostSitzung` (Fristen und Abläufe, Herzschlag), Zwischenstand in der Lobby bei einem Spiel am Stück mit Chaos-Runde, Neustart der App nach einem Raum (`app/index.tsx`, Einstellung `letzterRaumZeit`), Erklärvideo Fachgebiet (Kartenbild); DECISIONS „Funde aus dem Nachtest von 10a“, „Lobby: Uhren der Spielleitung hängen“, „Lobby: Hängenbleiben und Wiedereinstieg“
+- **Entscheidung:**
+  - **Spielleitung hängt** (Bildschirm aus, App im Hintergrund) oder hat ein hartes Funkloch, das die Verbindung erst spät merkt: Seit 10b sahen die Mitspieler dann „Die Spielleitung hat keine Verbindung … angehalten“ und konnten nichts tippen, aber die Uhren der Spielleitung liefen weiter. Danach hatten alle „keine Antwort“. Jetzt hält das Spiel wirklich an:
+    - Klingelt ein Wecker der Spielleitung mehr als 2 Sekunden zu spät, hing ihr Handy. Alle laufenden Fristen und Abläufe verschieben sich um die Zeit seit ihrem letzten Wecker (höchstens 5 Sekunden mehr als die echte Lücke, weil sie alle 5 Sekunden schlägt). Erst nach dem nächsten Herzschlag schickt sie den neuen Stand; ist inzwischen ein anderer Host, tritt sie ab, ohne etwas ablaufen zu lassen.
+    - Bestätigt der Server 11 Sekunden lang keinen Herzschlag (so lange, bis auch die Mitspieler „keine Verbindung“ zeigen), halten ihre Uhren an, und sie liest „Keine Verbindung. Das Spiel ist für alle angehalten, bis du wieder da bist.“ Mit dem nächsten bestätigten Herzschlag geht es mit der Restzeit weiter.
+    - Eine Frist oder ein Ablauf endet nur, wenn der letzte Herzschlag vor höchstens 7 Sekunden bestätigt wurde; sonst hält sie an, statt abzulaufen.
+    - Der Host-Wechsel nach SPEC 18.4 bleibt wie bisher.
+  - **Ein Spiel am Stück mit Chaos-Runde (Lobby):** Die Ankündigung läuft vor dem Zwischenstand und geht auf jedem Handy nach etwa 11 Sekunden von selbst weiter. So viel länger wartet die Spielleitung jetzt im Zwischenstand. Vorher schaltete sie nach 9 Sekunden weiter, und den Zwischenstand sah niemand.
+  - **Nach dem Abend nicht mehr im alten Raum:** Direkt ohne Klick zurück in den Raum geht die App nach einem Neustart nur, wenn sie höchstens 30 Minuten vorher noch dort war (das Handy merkt sich das etwa jede Minute). Sonst steht unter „Modus wählen“ nur der Knopf „Zurück in den Raum“. So hält auch niemand einen alten Raum als neue Spielleitung am Leben.
+  - **Erklärvideo Fachgebiet:** Kartenbild neu (ohne „am einen Handy ab 6 Spielern 2“).
+- **Begründung:** Code-Prüfung von 10b. Punkt 1 passt zu Lars' Entscheidung vom 24.12. „das Spiel hält an“. Den alten Raum hat die Koordinatorin so festgelegt, Lars am 24.12.2026: „ja punkt 4 wie gesagt“.

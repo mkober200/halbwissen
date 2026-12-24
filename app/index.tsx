@@ -7,7 +7,7 @@ import { Easing, useSharedValue, withTiming } from 'react-native-reanimated';
 import { Buehne, INTRO_ZEIT } from '@/bildschirme/Buehne';
 import { IntroVorschau, KopfKnoepfe, SpielStartenKnopf } from '@/bildschirme/StartKopf';
 import { useEinstellung, useEinstellungsStore } from '@/einstellungen/store';
-import { useLobbyStore } from '@/lobby/store';
+import { direktZurueck, useLobbyStore } from '@/lobby/store';
 import { SAEULEN } from '@/engine/saeulen';
 import { faecherDauer } from '@/ui/Kartenfaecher';
 import { introZeit } from '@/ui/tokens';
@@ -37,13 +37,20 @@ export default function Intro() {
   const einfuehrungGesehen = useEinstellung('einfuehrungGesehen');
   const geladen = useEinstellungsStore((z) => z.geladen);
   const letzterRaum = useEinstellung('letzterRaum');
+  const letzterRaumZeit = useEinstellung('letzterRaumZeit');
   const lobbyDa = useLobbyStore((s) => s.verfuegbar);
   const weiter = useRef(false);
   const wechsel = useSharedValue(0);
   const [moechteWeiter, setMoechteWeiter] = useState(false);
   const [wartenVorbei, setWartenVorbei] = useState(false);
-  // Nach einem Neustart mitten in einer Lobby geht es ohne Intro zurück in den Raum.
-  const zurueckInRaum = geladen && einfuehrungGesehen && lobbyDa && letzterRaum !== '';
+  // Nach einem Neustart mitten in einer Lobby geht es ohne Intro zurück in den Raum, aber nur bis
+  // 30 Minuten danach (`direktZurueck`).
+  const [startZeit] = useState(() => Date.now());
+  const zurueckInRaum =
+    geladen &&
+    einfuehrungGesehen &&
+    lobbyDa &&
+    direktZurueck({ letzterRaum, letzterRaumZeit }, startZeit);
 
   const weitergehen = useCallback(() => setMoechteWeiter(true), []);
 

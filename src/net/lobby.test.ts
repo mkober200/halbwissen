@@ -1,7 +1,7 @@
-import { type PartieAktion, rundenlogik } from '../engine/partie';
+import { chaosAnkuendigen, type PartieAktion, rundenlogik } from '../engine/partie';
 import { oeffentlicheSicht, privateSicht } from '../engine/sicht';
 import { ok } from '../engine/testhilfen';
-import { TIMER_MS, ZWISCHENSTAND_LOBBY_MS } from '../engine/timer';
+import { CHAOS_ANKUENDIGUNG_LOBBY_MS, TIMER_MS, ZWISCHENSTAND_LOBBY_MS } from '../engine/timer';
 import { istCode } from '../lobby/code';
 import { GastSitzung } from './GastSitzung';
 import { HostSitzung } from './HostSitzung';
@@ -439,6 +439,34 @@ describe('Partie in der Lobby (SPEC 18.4)', () => {
       phase: 'spielkarte',
       rundeIndex: 1,
     });
+  });
+
+  it('wartet am Stück mit dem Zwischenstand, bis die Ankündigung der Chaos-Runde vorbei ist', async () => {
+    const w = testwelt(3, { erstesSpiel: 'schaetzWette', joker: false, amStueck: 4, chaos: 1 });
+    const { host, gaeste } = await w.raumMit(3);
+    await insSpiel(w, host);
+    for (let i = 0; i < 60; i += 1) {
+      const z = vollerZustand(host)!;
+      if (z.phase === 'zwischenstand' && chaosAnkuendigen(z)) break;
+      if (z.phase === 'spielkarte') host.verbindung.sende({ typ: 'losGehts' });
+      else if (z.phase === 'zwischenstand') await w.vor(20_000);
+      else {
+        await w.vor(30_000 + KULANZ_MS);
+        host.verbindung.sende(runde({ typ: 'weiter' }));
+      }
+      await w.setze();
+    }
+    const z = vollerZustand(host)!;
+    expect(z.phase).toBe('zwischenstand');
+    expect(chaosAnkuendigen(z)).toBe(true);
+    const runde0 = z.rundeIndex;
+    await w.vor(CHAOS_ANKUENDIGUNG_LOBBY_MS + TROMMELWIRBEL_MS + ZWISCHENSTAND_LOBBY_MS - 1);
+    expect(gaeste[0]!.verbindung.sicht().partie).toMatchObject({
+      phase: 'zwischenstand',
+      rundeIndex: runde0,
+    });
+    await w.vor(1);
+    expect(gaeste[0]!.verbindung.sicht().partie?.rundeIndex).toBe(runde0 + 1);
   });
 
   it('lässt den Countdown der Wundertüte beim Host ablaufen, für alle Handys', async () => {

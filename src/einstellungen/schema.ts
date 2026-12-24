@@ -112,6 +112,12 @@ export const einstellungenSchema = z.object({
    */
   letzterRaum: z.string().catch(''),
   /**
+   * Wann dieses Handy zuletzt in `letzterRaum` war (ms seit 1970). Direkt zurück nach einem
+   * Neustart nur, wenn das höchstens 30 Minuten her ist; sonst nur der Knopf (DECISIONS.md
+   * „Lobby: Spiel hält an, wenn die Spielleitung hängt“).
+   */
+  letzterRaumZeit: z.number().catch(0),
+  /**
    * Partien hintereinander, nach denen keine Werbung kam (meist offline). Ab 2 muss das Handy vor
    * der nächsten Partie einmal online sein (DECISIONS.md „Werbung ohne Internet: eigene Werbung und Grenze“).
    */
