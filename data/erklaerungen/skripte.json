@@ -66,7 +66,7 @@
         },
         {
           "bild": "3-messen.jpg",
-          "text": "Dann tippst du auf Start, die Uhr verschwindet, und du zählst im Kopf mit. Wenn du glaubst, die Zeit ist um, tippst du auf Stopp."
+          "text": "Dann tippst du innerhalb von dreißig Sekunden auf Start, die Uhr verschwindet, und du zählst im Kopf mit. Wenn du glaubst, die Zeit ist um, tippst du auf Stopp."
         },
         {
           "bild": "4-aufloesung.jpg",
@@ -122,7 +122,7 @@
         },
         {
           "bild": "5-chips.jpg",
-          "text": "Liegst du genau richtig, bekommst du 100 Chips. Ab sechs Spielern gibt es auch für „um eins daneben“ noch 50 Chips."
+          "text": "Liegst du genau richtig, bekommst du 100 Chips. Ab sechs Spielern gibt es auch für „um eins daneben“ noch 50 Chips. Chips gibt es aber erst, wenn mindestens drei geantwortet haben."
         }
       ]
     },
@@ -274,7 +274,7 @@
         },
         {
           "bild": "3-chips.jpg",
-          "text": "Deine Zeiten werden zusammengezählt, und der Schnellste bekommt 150 Chips, die nächsten Plätze etwas weniger. Wie viele Plätze etwas bekommen, hängt von eurer Zahl ab: Zu dritt oder zu viert sind es die besten zwei, bei 5 bis 7 Spielern die besten drei und ab 8 Spielern die besten fünf. Wer ein Wort nicht schafft, bekommt nichts."
+          "text": "Deine Zeiten werden zusammengezählt, und der Schnellste bekommt 150 Chips, die nächsten Plätze etwas weniger. Wie viele Plätze etwas bekommen, hängt von eurer Zahl ab: Zu dritt oder zu viert sind es die besten zwei, bei 5 bis 7 Spielern die besten drei und ab 8 Spielern die besten fünf. Wer ein Wort nicht schafft, bekommt nichts. Schafft niemand alle, gewinnt, wer die meisten geschafft hat."
         }
       ]
     },
@@ -334,7 +334,7 @@
         },
         {
           "bild": "4-chips.jpg",
-          "text": "Deine Zeiten werden zusammengezählt, und der Schnellste bekommt 150 Chips, die nächsten Plätze etwas weniger. Wie viele Plätze etwas bekommen, hängt von eurer Zahl ab: Zu dritt oder zu viert sind es die besten zwei, bei 5 bis 7 Spielern die besten drei und ab 8 Spielern die besten fünf. Wer eine Aufgabe nicht schafft, bekommt nichts."
+          "text": "Deine Zeiten werden zusammengezählt, und der Schnellste bekommt 150 Chips, die nächsten Plätze etwas weniger. Wie viele Plätze etwas bekommen, hängt von eurer Zahl ab: Zu dritt oder zu viert sind es die besten zwei, bei 5 bis 7 Spielern die besten drei und ab 8 Spielern die besten fünf. Wer eine Aufgabe nicht schafft, bekommt nichts. Schafft niemand alle, gewinnt, wer die meisten geschafft hat."
         }
       ]
     },
@@ -514,7 +514,7 @@
         },
         {
           "bild": "3-aufloesung.jpg",
-          "text": "Am Ende seht ihr, wer wann richtig lag. In der Lobby siehst du die richtige Antwort schon gleich nach deinem Tipp, grün, wenn du richtig lagst, und rot, wenn nicht."
+          "text": "Am Ende seht ihr die Lösung und wer wann richtig lag. In der Lobby siehst du nach deinem Tipp nur, ob er richtig war."
         },
         {
           "bild": "4-chips.jpg",
@@ -566,7 +566,7 @@
         },
         {
           "bild": "5-chips.jpg",
-          "text": "Teilen alle, bekommt jeder seinen ausgehandelten Teil. Nimmt genau einer, bekommt er den ganzen Topf, und die anderen gehen leer aus. Nehmen mehrere, bekommt keiner etwas."
+          "text": "Teilen alle, bekommt jeder seinen ausgehandelten Teil. Nimmt genau einer, bekommt er den ganzen Topf, und die anderen gehen leer aus. Nehmen mehrere, bekommt keiner etwas. Und wer gar keine Karte legt, bekommt nichts."
         }
       ]
     },
