@@ -3814,3 +3814,16 @@ Format pro Eintrag:
   - Warteraum und Einrichten zeigen bei Kurz, Normal und Lang die echte Rundenzahl. Sind weniger Spiele an, als die Länge braucht, steht dort zum Beispiel „Kurz (3 Runden)“ statt „Kurz (6 Runden)“ (Spiele plus Finale, höchstens die Länge).
   - Lädt man im Browser die Seite eines Raums neu, geht es ohne Klick zurück in den Raum, wenn man höchstens 30 Minuten vorher noch dort war. Sonst kommt „Modus wählen“ mit dem Knopf „Zurück in den Raum“. Am Handy machte das der Neustart der App schon so.
 - **Begründung:** Durchspielen von 10b am PC. Den direkten Rückweg nach dem Neuladen hat Lars am 24.12.2026 freigegeben.
+
+## 2026-12-24 · Erklärvideos: Beispielbilder passen zur Aufgabe
+
+- **Betrifft:** Bilder der Erklärvideos (`assets/erklaerungen/`) von Exot, Erfundene Wahrheit, Top-10-Liste, Umrisse & Flaggen, Schätz & Wette, Innere Uhr, Fachgebiet, Chipturm, Ruhige Hand, Fünf Hinweise, Ganz ehrlich, Wer von uns …? und Höher oder tiefer; Sprechtexte unverändert, keine Neuvertonung
+- **Entscheidung:** Alle 27 Videos Szene für Szene durchgesehen. Wo Aufgabe, Antworten und Auflösung nicht zusammenpassten, sind die Bilder neu aus einem einzigen Spielverlauf aufgenommen:
+  - Exot: „Figur aus der griechischen Sage mit E“ mit Endymion (+70), zweimal Echo (je +20) und Medusa (falscher Buchstabe).
+  - Erfundene Wahrheit: Erfinden, Wählen und Auflösung zeigen denselben Begriff (Defenestration).
+  - Top-10-Liste: Eintippen und Auflösung zeigen dieselbe Liste (Oscar-Gewinner „Bester Animationsfilm“), 5 von 10 gefunden, unterschiedliche Chips.
+  - Umrisse & Flaggen: Karte „Runde 1 von 2“ wie im Spiel; das Flaggen-Bild trägt das Schild „Am einen Handy“, das Umriss-Bild „In der Lobby“.
+  - Schätz & Wette und Innere Uhr: Frage, Schätzungen und Auflösung aus demselben Lauf (Schumacher 91 Siege; Zielzeit 16,01 s).
+  - Fachgebiet, Chipturm, Ruhige Hand, Ganz ehrlich, Wer von uns …? und Höher oder tiefer zeigen unterschiedliche Ergebnisse statt Gleichstand; Fünf Hinweise zeigt zwei richtige Tipps (nach Hinweis 4 und 5).
+  - Karten mit Chips nach Platz (Chipturm, Ruhige Hand, Innere Uhr, Höher oder tiefer) sowie Ganz ehrlich und Wer von uns …? zeigen 4 Spieler wie das Beispiel („Bei 4 Spielern …“, „3 Fragen“); die Chips-Bilder dazu sind neu.
+- **Begründung:** Durchspielen von 10b: Die Beispiele zeigten Antworten zu einer anderen Aufgabe, weil sich die Inhalte seit der Aufnahme geändert hatten.
