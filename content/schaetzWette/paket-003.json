@@ -1565,10 +1565,10 @@
     "tags": [],
     "version": 1,
     "quelle": "Deutsche Post, Preise",
-    "frage": "Wie viele Cent kostet das Porto für einen Standardbrief in Deutschland?",
+    "frage": "Wie viele Cent kostet ab 2027 das Porto für einen Standardbrief in Deutschland?",
     "antwort": 115,
     "einheit": "Cent",
-    "zusatzfakt": "Bis Ende 2026 waren es 95 Cent.",
+    "zusatzfakt": "Dieser Preis gilt ab dem 1. Januar 2027. Bis Ende 2026 sind es 95 Cent.",
     "stand": 2027
   },
   {

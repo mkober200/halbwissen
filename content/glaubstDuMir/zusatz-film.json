@@ -637,12 +637,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:film"],
-    "version": 1,
-    "quelle": "Academy of Motion Picture Arts and Sciences",
-    "behauptung": "„Das Leben der Anderen“ ging bei den Oscars leer aus.",
-    "dass": "„Das Leben der Anderen“ bei den Oscars leer ausging",
+    "version": 2,
+    "quelle": "British Film Institute; Encyclopaedia Britannica (Charlie Chaplin)",
+    "behauptung": "Charlie Chaplin sprach in keinem einzigen seiner Filme.",
+    "dass": "Charlie Chaplin in keinem einzigen seiner Filme sprach",
     "wahr": false,
-    "erklaerung": "Der Film gewann 2007 den Oscar für den besten fremdsprachigen Film."
+    "erklaerung": "Lange blieb er beim Stummfilm, doch in „Der große Diktator“ von 1940 spricht er viel und hält am Ende eine berühmte Rede."
   },
   {
     "id": "wou-915024",

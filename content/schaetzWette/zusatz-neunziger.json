@@ -952,17 +952,17 @@
   {
     "id": "sw-911039",
     "spiel": "schaetzWette",
-    "kategorie": "Musik",
+    "kategorie": "Kunst & Kultur",
     "schwierigkeit": 3,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:neunziger"],
-    "version": 1,
-    "quelle": "IEC 60908 (Red Book der Audio-CD)",
-    "frage": "Wie viele Tausend Mal pro Sekunde wird der Ton bei einer Audio-CD abgetastet?",
-    "antwort": 44.1,
-    "einheit": "Tausend Mal pro Sekunde",
-    "zusatzfakt": "Fachleute sagen 44,1 Kilohertz. Das reicht, um alles abzubilden, was das menschliche Ohr hört."
+    "version": 2,
+    "quelle": "Deutscher Bundestag (bundestag.de, Die Kuppel)",
+    "frage": "Wie viele Meter Durchmesser hat die gläserne Kuppel auf dem Reichstagsgebäude, das der Bundestag 1999 bezog?",
+    "antwort": 40,
+    "einheit": "Meter",
+    "zusatzfakt": "Zwei spiralförmige Rampen von je etwa 230 Metern Länge führen die Besucher nach oben."
   },
   {
     "id": "sw-911040",
@@ -1017,12 +1017,12 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:neunziger"],
-    "version": 1,
-    "quelle": "FIFA",
-    "frage": "Wie viele Mannschaften spielten bei der WM 2006 in Deutschland mit?",
-    "antwort": 32,
-    "einheit": "Mannschaften",
-    "zusatzfakt": "Seit 2026 sind es 48 Teams."
+    "version": 2,
+    "quelle": "Olympedia (1996 Summer Olympics); IOC (olympics.com)",
+    "frage": "Wie viele Länder und Gebiete schickten Sportlerinnen und Sportler zu den Olympischen Sommerspielen 1996 in Atlanta?",
+    "antwort": 197,
+    "einheit": "Länder und Gebiete",
+    "zusatzfakt": "Zum ersten Mal waren alle damaligen Mitglieder des Internationalen Olympischen Komitees dabei."
   },
   {
     "id": "sw-911044",

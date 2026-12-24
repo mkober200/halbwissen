@@ -369,12 +369,12 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:unnuetz"],
-    "version": 1,
-    "quelle": "Spielregel Mühle (Neunmühlenspiel)",
-    "frage": "Auf wie vielen Punkten des Spielbretts kann man beim Mühlespiel Steine setzen?",
-    "antwort": 24,
-    "einheit": "Punkte",
-    "zusatzfakt": "Drei ineinanderliegende Quadrate mit je acht Punkten. Jeder Spieler hat neun Steine."
+    "version": 2,
+    "quelle": "Deutscher Doppelkopf-Verband, Turnierspielregeln",
+    "frage": "Mit wie vielen Karten spielt man Doppelkopf, wenn die Neunen dabei sind?",
+    "antwort": 48,
+    "einheit": "Karten",
+    "zusatzfakt": "Jede Karte gibt es zweimal. Daher kommt auch der Name: Das Spiel ist eine Art doppelter Schafkopf."
   },
   {
     "id": "sw-918002",
@@ -399,12 +399,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:unnuetz"],
-    "version": 1,
-    "quelle": "FIFA-Museum; adidas (WM-Ball „Telstar“ 1970)",
-    "frage": "Aus wie vielen Flächen besteht ein klassischer Fußball mit schwarzen Fünfecken und weißen Sechsecken?",
-    "antwort": 32,
-    "einheit": "Flächen",
-    "zusatzfakt": "12 Fünfecke und 20 Sechsecke. Berühmt wurde das Muster mit dem WM-Ball „Telstar“ von 1970, weil es im Schwarz-Weiß-Fernsehen gut zu sehen war."
+    "version": 2,
+    "quelle": "World Aquatics, Diving Rules",
+    "frage": "Mit wie vielen Kilometern pro Stunde taucht man beim Sprung vom 10-Meter-Turm ungefähr ins Wasser ein?",
+    "antwort": 50,
+    "einheit": "Kilometer pro Stunde",
+    "zusatzfakt": "Der Sprung dauert nur etwa anderthalb Sekunden."
   },
   {
     "id": "sw-918004",
@@ -429,12 +429,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:unnuetz"],
-    "version": 1,
-    "quelle": "Michael Dummett, „The Game of Tarot“ (1980)",
-    "frage": "Aus wie vielen Karten besteht ein vollständiges Tarot-Blatt?",
-    "antwort": 78,
-    "einheit": "Karten",
-    "zusatzfakt": "56 Farbkarten und 22 Trümpfe. Im Italien des 15. Jahrhunderts war Tarot ein ganz normales Kartenspiel, zum Wahrsagen nutzte man es erst viel später."
+    "version": 2,
+    "quelle": "Spielregel Rummikub (Jumbo)",
+    "frage": "Aus wie vielen Spielsteinen besteht ein klassisches Rummikub-Spiel?",
+    "antwort": 106,
+    "einheit": "Spielsteine",
+    "zusatzfakt": "104 Zahlensteine in vier Farben, jede Zahl von 1 bis 13 doppelt, dazu zwei Joker."
   },
   {
     "id": "sw-918006",
@@ -579,12 +579,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:unnuetz"],
-    "version": 1,
-    "quelle": "Guinness World Records; Wiener Staatsoper",
-    "frage": "Wie viele Minuten lang applaudierte das Publikum 1991 an der Wiener Staatsoper dem Tenor Plácido Domingo nach Verdis „Otello“?",
-    "antwort": 80,
-    "einheit": "Minuten",
-    "zusatzfakt": "Er musste 101-mal vor den Vorhang. Der Beifall gilt als einer der längsten Applause der Operngeschichte."
+    "version": 2,
+    "quelle": "Wikipedia, Vexations",
+    "frage": "Wie oft wird Erik Saties kurzes Klavierstück „Vexations“ bei einer vollständigen Aufführung gespielt?",
+    "antwort": 840,
+    "einheit": "Mal",
+    "zusatzfakt": "So deutet man seit den 1960er-Jahren Saties rätselhafte Notiz auf dem Notenblatt. Bei der ersten solchen Aufführung 1963 in New York wechselten sich mehrere Pianisten über 18 Stunden lang ab."
   },
   {
     "id": "sw-918016",
@@ -729,12 +729,12 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:unnuetz"],
-    "version": 1,
-    "quelle": "Physikalisch-Technische Bundesanstalt (PTB); Time and Date AS",
-    "frage": "Wie viele Stunden ist Neuseeland Deutschland voraus, wenn bei uns Winter ist?",
-    "antwort": 12,
-    "einheit": "Stunden",
-    "zusatzfakt": "Dann gilt in Neuseeland Sommerzeit und bei uns Winterzeit. Im deutschen Sommer sind es nur 10 Stunden."
+    "version": 2,
+    "quelle": "Vereinte Nationen (Mitgliedstaaten)",
+    "frage": "Wie viele Staaten in Afrika sind Mitglied der Vereinten Nationen?",
+    "antwort": 54,
+    "einheit": "Staaten",
+    "zusatzfakt": "Kein anderer Kontinent hat so viele Staaten. 16 davon haben keinen Zugang zum Meer."
   },
   {
     "id": "sw-918026",
@@ -759,12 +759,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:unnuetz"],
-    "version": 1,
-    "quelle": "The R&A und USGA, Rules of Golf (Equipment Rules)",
-    "frage": "Wie viele Gramm darf ein Golfball nach den offiziellen Regeln höchstens wiegen?",
-    "antwort": 45.93,
-    "einheit": "Gramm",
-    "zusatzfakt": "Im Durchmesser muss er mindestens 42,67 Millimeter haben. Die Dellen sorgen dafür, dass er viel weiter fliegt als eine glatte Kugel."
+    "version": 2,
+    "quelle": "Badminton World Federation (BWF), Laws of Badminton",
+    "frage": "Wie viele Meter lang ist ein Badmintonfeld?",
+    "antwort": 13.4,
+    "einheit": "Meter",
+    "zusatzfakt": "Für das Doppel ist es 6,10 Meter breit. Das Netz hängt in der Mitte gut anderthalb Meter hoch."
   },
   {
     "id": "sw-918029",
@@ -774,12 +774,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:unnuetz"],
-    "version": 1,
-    "quelle": "United States Bowling Congress (USBC), Equipment Specifications",
-    "frage": "Wie viele Meter liegen beim Bowling zwischen der Foul-Linie und dem vordersten Pin?",
-    "antwort": 18.29,
+    "version": 2,
+    "quelle": "Fédération Internationale d’Escrime (FIE), Material-Reglement",
+    "frage": "Wie viele Meter lang ist die Bahn, auf der sich zwei Fechter beim Wettkampf gegenüberstehen?",
+    "antwort": 14,
     "einheit": "Meter",
-    "zusatzfakt": "Genau 60 Fuß. Breit ist die Bahn dagegen nur gut einen Meter."
+    "zusatzfakt": "Breit ist sie nur 1,50 bis 2 Meter. Wer seitlich hinaustritt, wird bestraft."
   },
   {
     "id": "sw-918030",
@@ -789,12 +789,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:unnuetz"],
-    "version": 1,
-    "quelle": "World Rugby, Laws of the Game",
-    "frage": "Wie viele Spieler stehen bei einer Rugby-Union-Mannschaft gleichzeitig auf dem Feld?",
+    "version": 2,
+    "quelle": "International Federation of Sport Climbing (IFSC), Rules",
+    "frage": "Wie viele Meter hoch ist die genormte Wand beim Speedklettern?",
     "antwort": 15,
-    "einheit": "Spieler",
-    "zusatzfakt": "Bei Rugby League sind es 13, beim olympischen Siebener-Rugby nur 7."
+    "einheit": "Meter",
+    "zusatzfakt": "Die Griffe sitzen auf jeder Wettkampfwand der Welt an derselben Stelle. Die schnellsten Männer sind in weniger als fünf Sekunden oben."
   },
   {
     "id": "sw-918031",
@@ -879,12 +879,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:unnuetz"],
-    "version": 2,
-    "quelle": "IEC 60908 („Red Book“, Standard der Audio-CD)",
-    "frage": "Wie viele Titel (Tracks) darf eine Audio-CD laut Standard höchstens haben?",
-    "antwort": 99,
-    "einheit": "Titel",
-    "zusatzfakt": "Mehr lässt das zweistellige Feld für die Titelnummer nicht zu. Manche Bands versteckten ein Bonusstück sogar ganz hinten auf Track 99."
+    "version": 3,
+    "quelle": "Encyclopaedia Britannica (1812 Overture); Wikipedia, 1812 Overture",
+    "frage": "Wie viele Kanonenschüsse sieht die Partitur von Tschaikowskys „Ouvertüre 1812“ vor?",
+    "antwort": 16,
+    "einheit": "Schüsse",
+    "zusatzfakt": "Im Konzertsaal ersetzt man sie meist durch große Trommeln. Bei Konzerten unter freiem Himmel knallen manchmal echte Kanonen."
   },
   {
     "id": "sw-918037",

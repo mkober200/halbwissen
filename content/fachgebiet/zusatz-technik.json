@@ -230,8 +230,8 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:technik"],
-    "version": 1,
-    "quelle": "Pixar (WALL·E, 2008); Lucasfilm; Orion Pictures (Terminator, 1984)",
+    "version": 2,
+    "quelle": "Pixar (WALL·E, 2008); Paramount (Transformers, 2007); Lucasfilm",
     "thema": "Roboter im Film",
     "fragen": [
       {
@@ -240,8 +240,8 @@
         "richtig": 2
       },
       {
-        "frage": "In welchem Film spielt Arnold Schwarzenegger eine Kampfmaschine aus der Zukunft?",
-        "optionen": ["RoboCop", "Predator", "Total Recall", "Terminator"],
+        "frage": "In welcher Filmreihe werden aus Autos und Lastwagen riesige Roboter?",
+        "optionen": ["Pacific Rim", "Real Steel", "Robots", "Transformers"],
         "richtig": 3
       },
       {

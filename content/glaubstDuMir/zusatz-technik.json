@@ -563,12 +563,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:technik"],
-    "version": 1,
-    "quelle": "Apple, Pressemitteilungen 2007 und 2008",
-    "behauptung": "Das erste iPhone hatte noch keinen App Store.",
-    "dass": "das erste iPhone noch keinen App Store hatte",
+    "version": 2,
+    "quelle": "CERN; Les Horribles Cernettes (cernettes.com)",
+    "behauptung": "Eines der ersten Fotos im World Wide Web zeigte eine Frauen-Popband, die am Forschungszentrum CERN entstanden war.",
+    "dass": "eines der ersten Fotos im World Wide Web eine Frauen-Popband zeigte, die am Forschungszentrum CERN entstanden war",
     "wahr": true,
-    "erklaerung": "Der App Store kam erst ein Jahr später, im Juli 2008. Bis dahin gab es nur die vorinstallierten Programme von Apple."
+    "erklaerung": "Die Band „Les Horribles Cernettes“ sang Spaßlieder über Physik. Ihr Foto kam 1992 ins Netz, als das Web fast nur aus Text bestand."
   },
   {
     "id": "wou-919019",

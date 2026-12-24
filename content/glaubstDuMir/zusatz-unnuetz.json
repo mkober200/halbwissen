@@ -157,12 +157,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:unnuetz"],
-    "version": 1,
-    "quelle": "NASA",
-    "behauptung": "Die Erde ist der Sonne im Januar näher als im Juli.",
-    "dass": "die Erde der Sonne im Januar näher ist als im Juli",
+    "version": 2,
+    "quelle": "U.S. Environmental Protection Agency (Radioactivity in Food)",
+    "behauptung": "Bananen sind von Natur aus ein ganz klein wenig radioaktiv.",
+    "dass": "Bananen von Natur aus ein ganz klein wenig radioaktiv sind",
     "wahr": true,
-    "erklaerung": "Den sonnennächsten Punkt ihrer Bahn erreicht sie Anfang Januar. Die Jahreszeiten kommen nicht vom Abstand, sondern von der schrägen Erdachse."
+    "erklaerung": "Sie enthalten viel Kalium, und ein winziger Teil davon ist radioaktives Kalium-40. Gefährlich ist das nicht, auch der menschliche Körper enthält ständig etwas davon."
   },
   {
     "id": "wou-900912",

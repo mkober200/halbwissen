@@ -907,9 +907,9 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
-    "frage": "Lieber ein Jahr in der Vergangenheit leben oder ein Jahr in der Zukunft?",
-    "optionen": ["Vergangenheit", "Zukunft"]
+    "version": 2,
+    "frage": "Lieber eine Woche ohne Musik oder eine Woche ohne Fernsehen?",
+    "optionen": ["Ohne Musik", "Ohne Fernsehen"]
   },
   {
     "id": "kdm-000139",

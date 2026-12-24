@@ -727,12 +727,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:liebe"],
-    "version": 1,
-    "quelle": "Encyclopaedia Britannica (Mantid)",
-    "behauptung": "Weibliche Gottesanbeterinnen fressen das Männchen bei jeder Paarung auf.",
-    "dass": "weibliche Gottesanbeterinnen das Männchen bei jeder Paarung auffressen",
+    "version": 2,
+    "quelle": "Encyclopaedia Britannica (Cricket)",
+    "behauptung": "Bei Grillen zirpen vor allem die Weibchen, um Männchen anzulocken.",
+    "dass": "bei Grillen vor allem die Weibchen zirpen, um Männchen anzulocken",
     "wahr": false,
-    "erklaerung": "Das kommt vor, aber längst nicht immer. In freier Natur überleben die meisten Männchen das Treffen."
+    "erklaerung": "Zirpen können nur die Männchen. Sie reiben ihre Flügel aneinander, und die Weibchen folgen dem Gesang, der ihnen am besten gefällt."
   },
   {
     "id": "wou-920030",

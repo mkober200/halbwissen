@@ -127,12 +127,12 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
-    "quelle": "Polar Bears International",
-    "behauptung": "Die Haare eines Eisbären sind nicht weiß, sondern durchsichtig.",
-    "dass": "die Haare eines Eisbären nicht weiß sind, sondern durchsichtig",
+    "version": 2,
+    "quelle": "San Diego Zoo Wildlife Alliance (Zebra)",
+    "behauptung": "Jedes Zebra hat ein eigenes Streifenmuster, das kein anderes Zebra genau so hat.",
+    "dass": "jedes Zebra ein eigenes Streifenmuster hat, das kein anderes Zebra genau so hat",
     "wahr": true,
-    "erklaerung": "Die hohlen Haare streuen das Licht. Darum sieht das Fell weiß aus."
+    "erklaerung": "Die Streifen sind so einzigartig wie ein Fingerabdruck. Forschende erkennen einzelne Tiere deshalb auf Fotos wieder."
   },
   {
     "id": "wou-000096",

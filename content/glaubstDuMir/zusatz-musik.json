@@ -983,12 +983,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:musik"],
-    "version": 1,
-    "quelle": "Eurovision Song Contest (eurovision.tv)",
-    "behauptung": "Stefan Raab ist beim Eurovision Song Contest selbst als Sänger für Deutschland angetreten.",
-    "dass": "Stefan Raab beim Eurovision Song Contest selbst als Sänger für Deutschland angetreten ist",
+    "version": 2,
+    "quelle": "Passport, Album „Passport“ (1971), Besetzung",
+    "behauptung": "Udo Lindenberg spielte Schlagzeug, bevor er als Sänger berühmt wurde.",
+    "dass": "Udo Lindenberg Schlagzeug spielte, bevor er als Sänger berühmt wurde",
     "wahr": true,
-    "erklaerung": "2000 sang er in Stockholm „Wadde hadde dudde da?“ und wurde Fünfter."
+    "erklaerung": "Er trommelte unter anderem 1971 auf dem ersten Album der Jazzrock-Band Passport von Klaus Doldinger."
   },
   {
     "id": "wou-916047",

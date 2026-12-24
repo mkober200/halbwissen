@@ -191,13 +191,18 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:liebe"],
-    "version": 1,
+    "version": 2,
     "quelle": "Reclams Opernführer",
     "thema": "Liebe in der Oper",
     "fragen": [
       {
-        "frage": "In welcher Stadt spielt Bizets Oper „Carmen“?",
-        "optionen": ["Madrid", "Barcelona", "Sevilla", "Granada"],
+        "frage": "In welcher Oper von Mozart möchte Graf Almaviva das Kammermädchen Susanna verführen?",
+        "optionen": [
+          "Don Giovanni",
+          "Così fan tutte",
+          "Die Hochzeit des Figaro",
+          "Die Zauberflöte"
+        ],
         "richtig": 2
       },
       {
@@ -206,7 +211,7 @@
         "richtig": 3
       },
       {
-        "frage": "In welcher Stadt spielt Puccinis „Madama Butterfly“?",
+        "frage": "In welcher japanischen Stadt spielt die Oper „Madama Butterfly“?",
         "optionen": ["Nagasaki", "Tokio", "Kyoto", "Osaka"],
         "richtig": 0
       }
@@ -336,7 +341,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:liebe"],
-    "version": 1,
+    "version": 2,
     "quelle": "Offizielle Deutsche Charts / Diskografien",
     "thema": "Deutsche Liebeslieder",
     "fragen": [
@@ -346,8 +351,8 @@
         "richtig": 1
       },
       {
-        "frage": "Wer sang den Schlager „Er gehört zu mir“?",
-        "optionen": ["Nicole", "Katja Ebstein", "Marianne Rosenberg", "Juliane Werding"],
+        "frage": "Wer sang 1970 den Liebesschlager „Du“?",
+        "optionen": ["Howard Carpendale", "Chris Roberts", "Peter Maffay", "Bernd Clüver"],
         "richtig": 2
       },
       {

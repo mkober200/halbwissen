@@ -13,32 +13,17 @@
     "fragen": [
       {
         "frage": "Wie viele Basiseinheiten hat das Internationale Einheitensystem (SI)?",
-        "optionen": [
-          "5",
-          "6",
-          "7",
-          "9"
-        ],
+        "optionen": ["5", "6", "7", "9"],
         "richtig": 2
       },
       {
         "frage": "Welche SI-Basiseinheit gilt für die Lichtstärke?",
-        "optionen": [
-          "Lumen",
-          "Lux",
-          "Watt",
-          "Candela"
-        ],
+        "optionen": ["Lumen", "Lux", "Watt", "Candela"],
         "richtig": 3
       },
       {
         "frage": "Welche SI-Einheit hat die magnetische Flussdichte?",
-        "optionen": [
-          "Weber",
-          "Tesla",
-          "Henry",
-          "Siemens"
-        ],
+        "optionen": ["Weber", "Tesla", "Henry", "Siemens"],
         "richtig": 1
       }
     ]
@@ -67,22 +52,12 @@
       },
       {
         "frage": "Welche deutsche Gemeinde ist vollständig von der Schweiz umgeben?",
-        "optionen": [
-          "Jestetten",
-          "Büsingen am Hochrhein",
-          "Gailingen am Hochrhein",
-          "Lottstetten"
-        ],
+        "optionen": ["Jestetten", "Büsingen am Hochrhein", "Gailingen am Hochrhein", "Lottstetten"],
         "richtig": 1
       },
       {
         "frage": "Welches Land ist vollständig von Südafrika umschlossen?",
-        "optionen": [
-          "Eswatini",
-          "Botswana",
-          "Simbabwe",
-          "Lesotho"
-        ],
+        "optionen": ["Eswatini", "Botswana", "Simbabwe", "Lesotho"],
         "richtig": 3
       }
     ]
@@ -101,32 +76,17 @@
     "fragen": [
       {
         "frage": "Welcher Staatsmann prägte im 5. Jahrhundert v. Chr. das „Goldene Zeitalter“ Athens?",
-        "optionen": [
-          "Solon",
-          "Kleisthenes",
-          "Perikles",
-          "Themistokles"
-        ],
+        "optionen": ["Solon", "Kleisthenes", "Perikles", "Themistokles"],
         "richtig": 2
       },
       {
         "frage": "Wer war der Lehrer Alexanders des Großen?",
-        "optionen": [
-          "Aristoteles",
-          "Platon",
-          "Sokrates",
-          "Diogenes"
-        ],
+        "optionen": ["Aristoteles", "Platon", "Sokrates", "Diogenes"],
         "richtig": 0
       },
       {
         "frage": "In welcher Stadt starb Alexander der Große?",
-        "optionen": [
-          "Persepolis",
-          "Alexandria",
-          "Susa",
-          "Babylon"
-        ],
+        "optionen": ["Persepolis", "Alexandria", "Susa", "Babylon"],
         "richtig": 3
       }
     ]
@@ -165,12 +125,7 @@
       },
       {
         "frage": "Wie heißt das rund 3,2 Millionen Jahre alte Skelett eines Vormenschen, das 1974 in Äthiopien gefunden wurde?",
-        "optionen": [
-          "Selam",
-          "Ardi",
-          "Lucy",
-          "Toumaï"
-        ],
+        "optionen": ["Selam", "Ardi", "Lucy", "Toumaï"],
         "richtig": 2
       }
     ]
@@ -189,12 +144,7 @@
     "fragen": [
       {
         "frage": "Wer stellte 1869 ein Periodensystem auf und sagte damit noch unbekannte Elemente voraus?",
-        "optionen": [
-          "John Dalton",
-          "Antoine Lavoisier",
-          "Dmitri Mendelejew",
-          "Robert Bunsen"
-        ],
+        "optionen": ["John Dalton", "Antoine Lavoisier", "Dmitri Mendelejew", "Robert Bunsen"],
         "richtig": 2
       },
       {
@@ -209,12 +159,7 @@
       },
       {
         "frage": "Welcher Franzose gilt als Vater der modernen Chemie und zeigte, dass bei Verbrennung Sauerstoff verbraucht wird?",
-        "optionen": [
-          "Louis Pasteur",
-          "Joseph Gay-Lussac",
-          "Pierre Curie",
-          "Antoine Lavoisier"
-        ],
+        "optionen": ["Louis Pasteur", "Joseph Gay-Lussac", "Pierre Curie", "Antoine Lavoisier"],
         "richtig": 3
       }
     ]
@@ -233,12 +178,7 @@
     "fragen": [
       {
         "frage": "Welche Meerenge verbindet das Rote Meer mit dem Golf von Aden?",
-        "optionen": [
-          "Bab al-Mandab",
-          "Straße von Hormus",
-          "Straße von Tiran",
-          "Golf von Sues"
-        ],
+        "optionen": ["Bab al-Mandab", "Straße von Hormus", "Straße von Tiran", "Golf von Sues"],
         "richtig": 0
       },
       {
@@ -277,32 +217,17 @@
     "fragen": [
       {
         "frage": "Wie viele Kurfürsten durften laut Goldener Bulle von 1356 den König wählen?",
-        "optionen": [
-          "Fünf",
-          "Neun",
-          "Sieben",
-          "Zwölf"
-        ],
+        "optionen": ["Fünf", "Neun", "Sieben", "Zwölf"],
         "richtig": 2
       },
       {
         "frage": "In welchem Jahr endete das Heilige Römische Reich?",
-        "optionen": [
-          "1806",
-          "1648",
-          "1815",
-          "1871"
-        ],
+        "optionen": ["1806", "1648", "1815", "1871"],
         "richtig": 0
       },
       {
         "frage": "In welcher Stadt wurden ab 1562 die meisten römisch-deutschen Kaiser gekrönt?",
-        "optionen": [
-          "Aachen",
-          "Regensburg",
-          "Mainz",
-          "Frankfurt am Main"
-        ],
+        "optionen": ["Aachen", "Regensburg", "Mainz", "Frankfurt am Main"],
         "richtig": 3
       }
     ]
@@ -331,22 +256,12 @@
       },
       {
         "frage": "Wie nennt man die schornsteinartigen heißen Quellen am Meeresboden, aus denen dunkles, mineralreiches Wasser strömt?",
-        "optionen": [
-          "Dunkle Schlote",
-          "Tiefe Kamine",
-          "Schwarze Raucher",
-          "Heiße Essen"
-        ],
+        "optionen": ["Dunkle Schlote", "Tiefe Kamine", "Schwarze Raucher", "Heiße Essen"],
         "richtig": 2
       },
       {
         "frage": "Welcher Tiefseefisch lockt seine Beute mit einem leuchtenden Köder an einem Fortsatz auf dem Kopf an?",
-        "optionen": [
-          "Viperfisch",
-          "Anglerfisch",
-          "Beilfisch",
-          "Laternenfisch"
-        ],
+        "optionen": ["Viperfisch", "Anglerfisch", "Beilfisch", "Laternenfisch"],
         "richtig": 1
       }
     ]
@@ -365,32 +280,17 @@
     "fragen": [
       {
         "frage": "Welcher Physiker legte 1900 mit seinem Wirkungsquantum den Grundstein der Quantentheorie?",
-        "optionen": [
-          "Werner Heisenberg",
-          "Max Born",
-          "Erwin Schrödinger",
-          "Max Planck"
-        ],
+        "optionen": ["Werner Heisenberg", "Max Born", "Erwin Schrödinger", "Max Planck"],
         "richtig": 3
       },
       {
         "frage": "Wie heißt das Prinzip, nach dem man Ort und Impuls eines Teilchens nie zugleich genau kennen kann?",
-        "optionen": [
-          "Ausschlussprinzip",
-          "Komplementarität",
-          "Unschärferelation",
-          "Superposition"
-        ],
+        "optionen": ["Ausschlussprinzip", "Komplementarität", "Unschärferelation", "Superposition"],
         "richtig": 2
       },
       {
         "frage": "Nach welcher Stadt ist die bekannteste Deutung der Quantenmechanik benannt?",
-        "optionen": [
-          "Kopenhagen",
-          "Göttingen",
-          "München",
-          "Zürich"
-        ],
+        "optionen": ["Kopenhagen", "Göttingen", "München", "Zürich"],
         "richtig": 0
       }
     ]
@@ -409,12 +309,7 @@
     "fragen": [
       {
         "frage": "Welcher ist der flächenmäßig größte Süßwassersee der Welt?",
-        "optionen": [
-          "Victoriasee",
-          "Oberer See",
-          "Baikalsee",
-          "Huronsee"
-        ],
+        "optionen": ["Victoriasee", "Oberer See", "Baikalsee", "Huronsee"],
         "richtig": 1
       },
       {
@@ -429,12 +324,7 @@
       },
       {
         "frage": "Aus welchem See fließt der Weiße Nil?",
-        "optionen": [
-          "Tanganjikasee",
-          "Malawisee",
-          "Tschadsee",
-          "Victoriasee"
-        ],
+        "optionen": ["Tanganjikasee", "Malawisee", "Tschadsee", "Victoriasee"],
         "richtig": 3
       }
     ]
@@ -453,32 +343,17 @@
     "fragen": [
       {
         "frage": "Wie hieß das Kontor der Hanse in London?",
-        "optionen": [
-          "Peterhof",
-          "Stalhof",
-          "Deutsche Brücke",
-          "Fondaco dei Tedeschi"
-        ],
+        "optionen": ["Peterhof", "Stalhof", "Deutsche Brücke", "Fondaco dei Tedeschi"],
         "richtig": 1
       },
       {
         "frage": "In welcher Stadt lag das Hansekontor Peterhof?",
-        "optionen": [
-          "Moskau",
-          "Riga",
-          "Nowgorod",
-          "Pskow"
-        ],
+        "optionen": ["Moskau", "Riga", "Nowgorod", "Pskow"],
         "richtig": 2
       },
       {
         "frage": "Wie hieß die Versammlung der Hansestädte, die meist in Lübeck tagte?",
-        "optionen": [
-          "Reichstag",
-          "Städtetag",
-          "Bundestag",
-          "Hansetag"
-        ],
+        "optionen": ["Reichstag", "Städtetag", "Bundestag", "Hansetag"],
         "richtig": 3
       }
     ]
@@ -497,32 +372,17 @@
     "fragen": [
       {
         "frage": "Welches Säugetier hat bei den Männchen einen Giftsporn an den Hinterbeinen?",
-        "optionen": [
-          "Erdferkel",
-          "Gürteltier",
-          "Schnabeltier",
-          "Faultier"
-        ],
+        "optionen": ["Erdferkel", "Gürteltier", "Schnabeltier", "Faultier"],
         "richtig": 2
       },
       {
         "frage": "Welche Qualle vor Australien gilt als eines der giftigsten Tiere der Welt?",
-        "optionen": [
-          "Portugiesische Galeere",
-          "Seewespe",
-          "Feuerqualle",
-          "Kompassqualle"
-        ],
+        "optionen": ["Portugiesische Galeere", "Seewespe", "Feuerqualle", "Kompassqualle"],
         "richtig": 1
       },
       {
         "frage": "Welche Schlange hat im Labortest das stärkste Gift aller Landschlangen?",
-        "optionen": [
-          "Inlandtaipan",
-          "Schwarze Mamba",
-          "Königskobra",
-          "Östliche Braunschlange"
-        ],
+        "optionen": ["Inlandtaipan", "Schwarze Mamba", "Königskobra", "Östliche Braunschlange"],
         "richtig": 0
       }
     ]
@@ -551,22 +411,12 @@
       },
       {
         "frage": "In welcher Stadt arbeitete Einstein 1905 im Patentamt, als er seine berühmtesten Aufsätze schrieb?",
-        "optionen": [
-          "Zürich",
-          "Basel",
-          "Bern",
-          "Ulm"
-        ],
+        "optionen": ["Zürich", "Basel", "Bern", "Ulm"],
         "richtig": 2
       },
       {
         "frage": "Welches Instrument spielte Einstein sein Leben lang leidenschaftlich?",
-        "optionen": [
-          "Geige",
-          "Klavier",
-          "Cello",
-          "Querflöte"
-        ],
+        "optionen": ["Geige", "Klavier", "Cello", "Querflöte"],
         "richtig": 0
       }
     ]
@@ -585,32 +435,17 @@
     "fragen": [
       {
         "frage": "Zu welchem Land gehört die Osterinsel?",
-        "optionen": [
-          "Peru",
-          "Chile",
-          "Frankreich",
-          "Neuseeland"
-        ],
+        "optionen": ["Peru", "Chile", "Frankreich", "Neuseeland"],
         "richtig": 1
       },
       {
         "frage": "Mit welchem Land teilt sich Papua-Neuguinea die Insel Neuguinea?",
-        "optionen": [
-          "Australien",
-          "Malaysia",
-          "Philippinen",
-          "Indonesien"
-        ],
+        "optionen": ["Australien", "Malaysia", "Philippinen", "Indonesien"],
         "richtig": 3
       },
       {
         "frage": "Welcher Inselstaat hat Suva als Hauptstadt?",
-        "optionen": [
-          "Samoa",
-          "Fidschi",
-          "Tonga",
-          "Vanuatu"
-        ],
+        "optionen": ["Samoa", "Fidschi", "Tonga", "Vanuatu"],
         "richtig": 1
       }
     ]
@@ -673,12 +508,7 @@
     "fragen": [
       {
         "frage": "Welcher Vogel legt jedes Jahr die längste bekannte Zugstrecke zurück, von der Arktis bis zur Antarktis und zurück?",
-        "optionen": [
-          "Küstenseeschwalbe",
-          "Wanderalbatros",
-          "Weißstorch",
-          "Mauersegler"
-        ],
+        "optionen": ["Küstenseeschwalbe", "Wanderalbatros", "Weißstorch", "Mauersegler"],
         "richtig": 0
       },
       {
@@ -717,32 +547,17 @@
     "fragen": [
       {
         "frage": "Wie heißt der Stern, der der Sonne am nächsten ist?",
-        "optionen": [
-          "Sirius",
-          "Proxima Centauri",
-          "Barnards Pfeilstern",
-          "Wega"
-        ],
+        "optionen": ["Sirius", "Proxima Centauri", "Barnards Pfeilstern", "Wega"],
         "richtig": 1
       },
       {
         "frage": "Wie heißt der rote Riesenstern im Orion, der eines Tages als Supernova explodieren wird?",
-        "optionen": [
-          "Rigel",
-          "Aldebaran",
-          "Beteigeuze",
-          "Antares"
-        ],
+        "optionen": ["Rigel", "Aldebaran", "Beteigeuze", "Antares"],
         "richtig": 2
       },
       {
         "frage": "Zu welchem Sternbild gehört der Polarstern?",
-        "optionen": [
-          "Kleiner Bär",
-          "Großer Bär",
-          "Kassiopeia",
-          "Drache"
-        ],
+        "optionen": ["Kleiner Bär", "Großer Bär", "Kassiopeia", "Drache"],
         "richtig": 0
       }
     ]
@@ -761,32 +576,17 @@
     "fragen": [
       {
         "frage": "Welches ist das größte Binnenland der Welt, also ohne Zugang zum offenen Meer?",
-        "optionen": [
-          "Mongolei",
-          "Tschad",
-          "Bolivien",
-          "Kasachstan"
-        ],
+        "optionen": ["Mongolei", "Tschad", "Bolivien", "Kasachstan"],
         "richtig": 3
       },
       {
         "frage": "Welcher See ist durch die Bewässerung von Baumwollfeldern zum großen Teil ausgetrocknet?",
-        "optionen": [
-          "Balchaschsee",
-          "Issyk-Kul",
-          "Kaspisches Meer",
-          "Aralsee"
-        ],
+        "optionen": ["Balchaschsee", "Issyk-Kul", "Kaspisches Meer", "Aralsee"],
         "richtig": 3
       },
       {
         "frage": "Wie heißt die Hauptstadt von Usbekistan?",
-        "optionen": [
-          "Bischkek",
-          "Taschkent",
-          "Duschanbe",
-          "Aschgabat"
-        ],
+        "optionen": ["Bischkek", "Taschkent", "Duschanbe", "Aschgabat"],
         "richtig": 1
       }
     ]
@@ -805,12 +605,7 @@
     "fragen": [
       {
         "frage": "In welcher Stadt krönte sich Friedrich I. 1701 zum ersten König in Preußen?",
-        "optionen": [
-          "Königsberg",
-          "Berlin",
-          "Potsdam",
-          "Danzig"
-        ],
+        "optionen": ["Königsberg", "Berlin", "Potsdam", "Danzig"],
         "richtig": 0
       },
       {
@@ -825,12 +620,7 @@
       },
       {
         "frage": "Welche Feldfrucht ließ Friedrich der Große mit eigenen Befehlen im Land verbreiten?",
-        "optionen": [
-          "Kartoffel",
-          "Zuckerrübe",
-          "Mais",
-          "Tabak"
-        ],
+        "optionen": ["Kartoffel", "Zuckerrübe", "Mais", "Tabak"],
         "richtig": 0
       }
     ]
@@ -849,22 +639,12 @@
     "fragen": [
       {
         "frage": "Welche heimische Moorpflanze fängt Insekten mit klebrigen Tropfen an ihren Drüsenhaaren?",
-        "optionen": [
-          "Wasserschlauch",
-          "Sonnentau",
-          "Venusfliegenfalle",
-          "Kannenpflanze"
-        ],
+        "optionen": ["Wasserschlauch", "Sonnentau", "Venusfliegenfalle", "Kannenpflanze"],
         "richtig": 1
       },
       {
         "frage": "Wo wächst die Venusfliegenfalle von Natur aus?",
-        "optionen": [
-          "In Brasilien",
-          "In Indonesien",
-          "Auf Madagaskar",
-          "In den USA"
-        ],
+        "optionen": ["In Brasilien", "In Indonesien", "Auf Madagaskar", "In den USA"],
         "richtig": 3
       },
       {
@@ -893,22 +673,12 @@
     "fragen": [
       {
         "frage": "Wie heißt der größte Himmelskörper im Asteroidengürtel, heute als Zwergplanet eingestuft?",
-        "optionen": [
-          "Vesta",
-          "Pallas",
-          "Ceres",
-          "Eris"
-        ],
+        "optionen": ["Vesta", "Pallas", "Ceres", "Eris"],
         "richtig": 2
       },
       {
         "frage": "Wie hieß die ESA-Sonde, die 2014 ein Landemodul auf einem Kometen absetzte?",
-        "optionen": [
-          "Rosetta",
-          "Giotto",
-          "Huygens",
-          "Mars Express"
-        ],
+        "optionen": ["Rosetta", "Giotto", "Huygens", "Mars Express"],
         "richtig": 0
       },
       {
@@ -938,32 +708,17 @@
     "fragen": [
       {
         "frage": "Welche kanadische Provinz hat als einzige nur Französisch als Amtssprache?",
-        "optionen": [
-          "New Brunswick",
-          "Québec",
-          "Ontario",
-          "Manitoba"
-        ],
+        "optionen": ["New Brunswick", "Québec", "Ontario", "Manitoba"],
         "richtig": 1
       },
       {
         "frage": "Wo gibt es den größten Tidenhub der Welt, bis zu 16 Meter?",
-        "optionen": [
-          "Hudsonbai",
-          "Bucht von Mont-Saint-Michel",
-          "Fundybucht",
-          "Cook Inlet"
-        ],
+        "optionen": ["Hudsonbai", "Bucht von Mont-Saint-Michel", "Fundybucht", "Cook Inlet"],
         "richtig": 2
       },
       {
         "frage": "Welche ist die größte Stadt Kanadas?",
-        "optionen": [
-          "Montreal",
-          "Toronto",
-          "Vancouver",
-          "Ottawa"
-        ],
+        "optionen": ["Montreal", "Toronto", "Vancouver", "Ottawa"],
         "richtig": 1
       }
     ]
@@ -982,12 +737,7 @@
     "fragen": [
       {
         "frage": "In welcher Schlacht besiegte Napoleon 1805 Österreich und Russland, der „Dreikaiserschlacht“?",
-        "optionen": [
-          "Austerlitz",
-          "Jena und Auerstedt",
-          "Wagram",
-          "Leipzig"
-        ],
+        "optionen": ["Austerlitz", "Jena und Auerstedt", "Wagram", "Leipzig"],
         "richtig": 0
       },
       {
@@ -1002,12 +752,7 @@
       },
       {
         "frage": "Wie hieß der Bund deutscher Staaten, den Napoleon 1806 gründete?",
-        "optionen": [
-          "Rheinbund",
-          "Deutscher Bund",
-          "Norddeutscher Bund",
-          "Fürstenbund"
-        ],
+        "optionen": ["Rheinbund", "Deutscher Bund", "Norddeutscher Bund", "Fürstenbund"],
         "richtig": 0
       }
     ]
@@ -1026,12 +771,7 @@
     "fragen": [
       {
         "frage": "Mit welchen Tieren erforschte Konrad Lorenz vor allem die Prägung?",
-        "optionen": [
-          "Stockenten",
-          "Weißstörche",
-          "Kraniche",
-          "Graugänse"
-        ],
+        "optionen": ["Stockenten", "Weißstörche", "Kraniche", "Graugänse"],
         "richtig": 3
       },
       {
@@ -1046,12 +786,7 @@
       },
       {
         "frage": "Welche Art ist neben dem Schimpansen der nächste lebende Verwandte des Menschen?",
-        "optionen": [
-          "Gorilla",
-          "Orang-Utan",
-          "Bonobo",
-          "Gibbon"
-        ],
+        "optionen": ["Gorilla", "Orang-Utan", "Bonobo", "Gibbon"],
         "richtig": 2
       }
     ]
@@ -1070,12 +805,7 @@
     "fragen": [
       {
         "frage": "Welche Farbe des sichtbaren Lichts hat die kürzeste Wellenlänge?",
-        "optionen": [
-          "Blau",
-          "Grün",
-          "Rot",
-          "Violett"
-        ],
+        "optionen": ["Blau", "Grün", "Rot", "Violett"],
         "richtig": 3
       },
       {
@@ -1090,12 +820,7 @@
       },
       {
         "frage": "Welches Phänomen sorgt dafür, dass Licht in Glasfaserkabeln nicht seitlich austritt?",
-        "optionen": [
-          "Lichtbrechung",
-          "Beugung",
-          "Totalreflexion",
-          "Interferenz"
-        ],
+        "optionen": ["Lichtbrechung", "Beugung", "Totalreflexion", "Interferenz"],
         "richtig": 2
       }
     ]
@@ -1114,32 +839,17 @@
     "fragen": [
       {
         "frage": "Wie heißt der höchste Berg Skandinaviens?",
-        "optionen": [
-          "Kebnekaise",
-          "Galdhøpiggen",
-          "Snøhetta",
-          "Glittertind"
-        ],
+        "optionen": ["Kebnekaise", "Galdhøpiggen", "Snøhetta", "Glittertind"],
         "richtig": 1
       },
       {
         "frage": "Welche Inselgruppe zwischen Island und Norwegen gehört zum Königreich Dänemark?",
-        "optionen": [
-          "Shetlandinseln",
-          "Orkneyinseln",
-          "Färöer",
-          "Lofoten"
-        ],
+        "optionen": ["Shetlandinseln", "Orkneyinseln", "Färöer", "Lofoten"],
         "richtig": 2
       },
       {
         "frage": "Zu welchem Land gehören die schwedischsprachigen Ålandinseln?",
-        "optionen": [
-          "Finnland",
-          "Schweden",
-          "Estland",
-          "Dänemark"
-        ],
+        "optionen": ["Finnland", "Schweden", "Estland", "Dänemark"],
         "richtig": 0
       }
     ]
@@ -1168,12 +878,7 @@
       },
       {
         "frage": "Welche neue Währung beendete im November 1923 die Hyperinflation?",
-        "optionen": [
-          "Reichsmark",
-          "Rentenmark",
-          "Goldmark",
-          "Deutsche Mark"
-        ],
+        "optionen": ["Reichsmark", "Rentenmark", "Goldmark", "Deutsche Mark"],
         "richtig": 1
       },
       {
@@ -1202,32 +907,17 @@
     "fragen": [
       {
         "frage": "Welches Raubtier starb 1936 in einem Zoo in Hobart als letzter bekannter Vertreter seiner Art?",
-        "optionen": [
-          "Beutelteufel",
-          "Beutelwolf",
-          "Beutelmarder",
-          "Ameisenbeutler"
-        ],
+        "optionen": ["Beutelteufel", "Beutelwolf", "Beutelmarder", "Ameisenbeutler"],
         "richtig": 1
       },
       {
         "frage": "Wie hießen die riesigen flugunfähigen Vögel Neuseelands, die nach der Ankunft der Menschen ausstarben?",
-        "optionen": [
-          "Moas",
-          "Takahes",
-          "Elefantenvögel",
-          "Kakapos"
-        ],
+        "optionen": ["Moas", "Takahes", "Elefantenvögel", "Kakapos"],
         "richtig": 0
       },
       {
         "frage": "Welches Wildrind, der Vorfahr unseres Hausrinds, starb 1627 in Polen aus?",
-        "optionen": [
-          "Wisent",
-          "Wasserbüffel",
-          "Gaur",
-          "Auerochse"
-        ],
+        "optionen": ["Wisent", "Wasserbüffel", "Gaur", "Auerochse"],
         "richtig": 3
       }
     ]
@@ -1266,12 +956,7 @@
       },
       {
         "frage": "Nach wem ist die Änderung der Tonhöhe benannt, wenn ein Krankenwagen an dir vorbeifährt?",
-        "optionen": [
-          "Christian Doppler",
-          "Ernst Mach",
-          "Heinrich Hertz",
-          "Daniel Bernoulli"
-        ],
+        "optionen": ["Christian Doppler", "Ernst Mach", "Heinrich Hertz", "Daniel Bernoulli"],
         "richtig": 0
       }
     ]
@@ -1290,32 +975,17 @@
     "fragen": [
       {
         "frage": "Welcher große Fluss entspringt in der Schweiz und mündet ins Mittelmeer?",
-        "optionen": [
-          "Rhein",
-          "Inn",
-          "Aare",
-          "Rhone"
-        ],
+        "optionen": ["Rhein", "Inn", "Aare", "Rhone"],
         "richtig": 3
       },
       {
         "frage": "Welcher ist der größte See, der vollständig in der Schweiz liegt?",
-        "optionen": [
-          "Genfersee",
-          "Neuenburgersee",
-          "Vierwaldstättersee",
-          "Zürichsee"
-        ],
+        "optionen": ["Genfersee", "Neuenburgersee", "Vierwaldstättersee", "Zürichsee"],
         "richtig": 1
       },
       {
         "frage": "Wie heißt der höchste Berg der Schweiz?",
-        "optionen": [
-          "Dufourspitze",
-          "Matterhorn",
-          "Dom",
-          "Jungfrau"
-        ],
+        "optionen": ["Dufourspitze", "Matterhorn", "Dom", "Jungfrau"],
         "richtig": 0
       }
     ]
@@ -1334,22 +1004,12 @@
     "fragen": [
       {
         "frage": "Welcher deutsche Kaiser regierte 1888 nur 99 Tage?",
-        "optionen": [
-          "Wilhelm I.",
-          "Wilhelm II.",
-          "Friedrich Wilhelm IV.",
-          "Friedrich III."
-        ],
+        "optionen": ["Wilhelm I.", "Wilhelm II.", "Friedrich Wilhelm IV.", "Friedrich III."],
         "richtig": 3
       },
       {
         "frage": "Welcher Kaiser entließ 1890 Reichskanzler Otto von Bismarck?",
-        "optionen": [
-          "Wilhelm I.",
-          "Friedrich III.",
-          "Wilhelm II.",
-          "Ludwig II."
-        ],
+        "optionen": ["Wilhelm I.", "Friedrich III.", "Wilhelm II.", "Ludwig II."],
         "richtig": 2
       },
       {
@@ -1378,32 +1038,17 @@
     "fragen": [
       {
         "frage": "Zu welcher Tiergruppe gehören Zecken?",
-        "optionen": [
-          "Insekten",
-          "Spinnentiere",
-          "Krebstiere",
-          "Tausendfüßer"
-        ],
+        "optionen": ["Insekten", "Spinnentiere", "Krebstiere", "Tausendfüßer"],
         "richtig": 1
       },
       {
         "frage": "Woraus besteht Spinnenseide hauptsächlich?",
-        "optionen": [
-          "Aus Chitin",
-          "Aus Zellulose",
-          "Aus Kalk",
-          "Aus Eiweißen"
-        ],
+        "optionen": ["Aus Chitin", "Aus Zellulose", "Aus Kalk", "Aus Eiweißen"],
         "richtig": 3
       },
       {
         "frage": "Welche heimische Spinne lebt fast ihr ganzes Leben unter Wasser in einer selbst gebauten Luftglocke?",
-        "optionen": [
-          "Listspinne",
-          "Krabbenspinne",
-          "Wasserspinne",
-          "Gerandete Jagdspinne"
-        ],
+        "optionen": ["Listspinne", "Krabbenspinne", "Wasserspinne", "Gerandete Jagdspinne"],
         "richtig": 2
       }
     ]
@@ -1467,32 +1112,17 @@
     "fragen": [
       {
         "frage": "Welches Balkanland nutzt den Euro als Zahlungsmittel, ist aber kein EU-Mitglied?",
-        "optionen": [
-          "Serbien",
-          "Albanien",
-          "Nordmazedonien",
-          "Montenegro"
-        ],
+        "optionen": ["Serbien", "Albanien", "Nordmazedonien", "Montenegro"],
         "richtig": 3
       },
       {
         "frage": "Wie heißt die Hauptstadt von Nordmazedonien?",
-        "optionen": [
-          "Tirana",
-          "Skopje",
-          "Podgorica",
-          "Sarajevo"
-        ],
+        "optionen": ["Tirana", "Skopje", "Podgorica", "Sarajevo"],
         "richtig": 1
       },
       {
         "frage": "An welchem See liegt die Grenze zwischen Nordmazedonien und Albanien?",
-        "optionen": [
-          "Skutarisee",
-          "Plattensee",
-          "Ohridsee",
-          "Bleder See"
-        ],
+        "optionen": ["Skutarisee", "Plattensee", "Ohridsee", "Bleder See"],
         "richtig": 2
       }
     ]
@@ -1511,32 +1141,17 @@
     "fragen": [
       {
         "frage": "Welcher Sultan eroberte 1453 Konstantinopel?",
-        "optionen": [
-          "Mehmed II.",
-          "Süleyman I.",
-          "Osman I.",
-          "Selim I."
-        ],
+        "optionen": ["Mehmed II.", "Süleyman I.", "Osman I.", "Selim I."],
         "richtig": 0
       },
       {
         "frage": "Welche Stadt belagerten die Osmanen 1529 und 1683 vergeblich?",
-        "optionen": [
-          "Budapest",
-          "Belgrad",
-          "Prag",
-          "Wien"
-        ],
+        "optionen": ["Budapest", "Belgrad", "Prag", "Wien"],
         "richtig": 3
       },
       {
         "frage": "Welches Bauwerk in Istanbul war fast tausend Jahre lang die größte Kirche der Christenheit?",
-        "optionen": [
-          "Hagia Irene",
-          "Hagia Sophia",
-          "Chora-Kirche",
-          "Sergios-und-Bakchos-Kirche"
-        ],
+        "optionen": ["Hagia Irene", "Hagia Sophia", "Chora-Kirche", "Sergios-und-Bakchos-Kirche"],
         "richtig": 1
       }
     ]
@@ -1555,32 +1170,17 @@
     "fragen": [
       {
         "frage": "Welches große Wildtier wurde 2013 im Rothaargebirge ausgewildert, als erste frei lebende Herde in Westeuropa?",
-        "optionen": [
-          "Elch",
-          "Steinbock",
-          "Heckrind",
-          "Wisent"
-        ],
+        "optionen": ["Elch", "Steinbock", "Heckrind", "Wisent"],
         "richtig": 3
       },
       {
         "frage": "Wie heißt der größte Käfer Europas, der auch in alten deutschen Eichenwäldern lebt?",
-        "optionen": [
-          "Nashornkäfer",
-          "Großer Eichenbock",
-          "Hirschkäfer",
-          "Maikäfer"
-        ],
+        "optionen": ["Nashornkäfer", "Großer Eichenbock", "Hirschkäfer", "Maikäfer"],
         "richtig": 2
       },
       {
         "frage": "Welcher Greifvogel mit fast 2,5 Metern Spannweite brütet vor allem an Seen und Küsten Norddeutschlands?",
-        "optionen": [
-          "Seeadler",
-          "Steinadler",
-          "Fischadler",
-          "Rotmilan"
-        ],
+        "optionen": ["Seeadler", "Steinadler", "Fischadler", "Rotmilan"],
         "richtig": 0
       }
     ]
@@ -1599,32 +1199,17 @@
     "fragen": [
       {
         "frage": "Welcher Arzt senkte in Wien die Todesfälle durch Kindbettfieber, indem er Händewaschen mit Chlorkalk einführte?",
-        "optionen": [
-          "Joseph Lister",
-          "Rudolf Virchow",
-          "Theodor Billroth",
-          "Ignaz Semmelweis"
-        ],
+        "optionen": ["Joseph Lister", "Rudolf Virchow", "Theodor Billroth", "Ignaz Semmelweis"],
         "richtig": 3
       },
       {
         "frage": "Wer entwickelte Ende des 18. Jahrhunderts die erste Impfung gegen Pocken?",
-        "optionen": [
-          "Edward Jenner",
-          "Louis Pasteur",
-          "Robert Koch",
-          "Emil von Behring"
-        ],
+        "optionen": ["Edward Jenner", "Louis Pasteur", "Robert Koch", "Emil von Behring"],
         "richtig": 0
       },
       {
         "frage": "Welcher deutsche Forscher entwickelte das Syphilis-Mittel Salvarsan und sprach von „Zauberkugeln“?",
-        "optionen": [
-          "Emil von Behring",
-          "Paul Ehrlich",
-          "Robert Koch",
-          "Gerhard Domagk"
-        ],
+        "optionen": ["Emil von Behring", "Paul Ehrlich", "Robert Koch", "Gerhard Domagk"],
         "richtig": 1
       }
     ]
@@ -1643,32 +1228,17 @@
     "fragen": [
       {
         "frage": "Welcher ist der höchste Berg Deutschlands außerhalb der Alpen?",
-        "optionen": [
-          "Großer Arber",
-          "Fichtelberg",
-          "Feldberg",
-          "Brocken"
-        ],
+        "optionen": ["Großer Arber", "Fichtelberg", "Feldberg", "Brocken"],
         "richtig": 2
       },
       {
         "frage": "In welchem Mittelgebirge liegt die Wasserkuppe, ein Zentrum des Segelflugs?",
-        "optionen": [
-          "Vogelsberg",
-          "Spessart",
-          "Taunus",
-          "Rhön"
-        ],
+        "optionen": ["Vogelsberg", "Spessart", "Taunus", "Rhön"],
         "richtig": 3
       },
       {
         "frage": "Welches Mittelgebirge bildet einen großen Teil der Grenze zwischen Sachsen und Tschechien?",
-        "optionen": [
-          "Fichtelgebirge",
-          "Erzgebirge",
-          "Riesengebirge",
-          "Bayerischer Wald"
-        ],
+        "optionen": ["Fichtelgebirge", "Erzgebirge", "Riesengebirge", "Bayerischer Wald"],
         "richtig": 1
       }
     ]
@@ -1687,22 +1257,12 @@
     "fragen": [
       {
         "frage": "Wie hieß die Hauptstadt des Mongolenreichs im 13. Jahrhundert?",
-        "optionen": [
-          "Karakorum",
-          "Ulaanbaatar",
-          "Samarkand",
-          "Buchara"
-        ],
+        "optionen": ["Karakorum", "Ulaanbaatar", "Samarkand", "Buchara"],
         "richtig": 0
       },
       {
         "frage": "Welcher Enkel Dschingis Khans gründete in China die Yuan-Dynastie?",
-        "optionen": [
-          "Ögedei Khan",
-          "Batu Khan",
-          "Kublai Khan",
-          "Timur"
-        ],
+        "optionen": ["Ögedei Khan", "Batu Khan", "Kublai Khan", "Timur"],
         "richtig": 2
       },
       {
@@ -1731,32 +1291,17 @@
     "fragen": [
       {
         "frage": "Welche Baumart stellt die höchsten Bäume der Welt, mit über 115 Metern?",
-        "optionen": [
-          "Riesenmammutbaum",
-          "Rieseneukalyptus",
-          "Küstenmammutbaum",
-          "Douglasie"
-        ],
+        "optionen": ["Riesenmammutbaum", "Rieseneukalyptus", "Küstenmammutbaum", "Douglasie"],
         "richtig": 2
       },
       {
         "frage": "Zu welcher Art gehört einer der ältesten bekannten Einzelbäume der Welt, fast 5.000 Jahre alt, in Kalifornien?",
-        "optionen": [
-          "Langlebige Kiefer",
-          "Riesenmammutbaum",
-          "Europäische Eibe",
-          "Libanon-Zeder"
-        ],
+        "optionen": ["Langlebige Kiefer", "Riesenmammutbaum", "Europäische Eibe", "Libanon-Zeder"],
         "richtig": 0
       },
       {
         "frage": "Welcher Baum aus China ist der einzige lebende Vertreter seiner Pflanzenklasse und hat fächerförmige Blätter?",
-        "optionen": [
-          "Araukarie",
-          "Ginkgo",
-          "Urweltmammutbaum",
-          "Palmfarn"
-        ],
+        "optionen": ["Araukarie", "Ginkgo", "Urweltmammutbaum", "Palmfarn"],
         "richtig": 1
       }
     ]
@@ -1785,22 +1330,12 @@
       },
       {
         "frage": "In welcher Stadt ging 1942 der erste Kernreaktor der Welt in Betrieb?",
-        "optionen": [
-          "Chicago",
-          "Los Alamos",
-          "Oak Ridge",
-          "New York"
-        ],
+        "optionen": ["Chicago", "Los Alamos", "Oak Ridge", "New York"],
         "richtig": 0
       },
       {
         "frage": "Welches Kernkraftwerk gehörte zu den letzten drei in Deutschland, die im April 2023 vom Netz gingen?",
-        "optionen": [
-          "Grohnde",
-          "Brokdorf",
-          "Neckarwestheim 2",
-          "Gundremmingen C"
-        ],
+        "optionen": ["Grohnde", "Brokdorf", "Neckarwestheim 2", "Gundremmingen C"],
         "richtig": 2
       }
     ]
@@ -1839,12 +1374,7 @@
       },
       {
         "frage": "In welcher Stadt mündet der Nord-Ostsee-Kanal in die Ostsee?",
-        "optionen": [
-          "Kiel",
-          "Lübeck",
-          "Flensburg",
-          "Rostock"
-        ],
+        "optionen": ["Kiel", "Lübeck", "Flensburg", "Rostock"],
         "richtig": 0
       }
     ]
@@ -1863,32 +1393,17 @@
     "fragen": [
       {
         "frage": "Wie viele Kinder bekam Kaiserin Maria Theresia?",
-        "optionen": [
-          "8",
-          "16",
-          "12",
-          "21"
-        ],
+        "optionen": ["8", "16", "12", "21"],
         "richtig": 1
       },
       {
         "frage": "Welche Tochter Maria Theresias wurde Königin von Frankreich?",
-        "optionen": [
-          "Maria Karolina",
-          "Maria Amalia",
-          "Marie Antoinette",
-          "Maria Christina"
-        ],
+        "optionen": ["Maria Karolina", "Maria Amalia", "Marie Antoinette", "Maria Christina"],
         "richtig": 2
       },
       {
         "frage": "Welcher Habsburger wurde 1864 Kaiser von Mexiko?",
-        "optionen": [
-          "Franz Joseph",
-          "Maximilian",
-          "Rudolf",
-          "Ferdinand"
-        ],
+        "optionen": ["Franz Joseph", "Maximilian", "Rudolf", "Ferdinand"],
         "richtig": 1
       }
     ]
@@ -1918,22 +1433,12 @@
       },
       {
         "frage": "In welchem Land sitzt TSMC, der weltgrößte Auftragsfertiger von Computerchips?",
-        "optionen": [
-          "Taiwan",
-          "Südkorea",
-          "Japan",
-          "Singapur"
-        ],
+        "optionen": ["Taiwan", "Südkorea", "Japan", "Singapur"],
         "richtig": 0
       },
       {
         "frage": "In welchem Forschungslabor wurde 1947 der Transistor erfunden?",
-        "optionen": [
-          "IBM Research",
-          "Xerox PARC",
-          "Siemens-Forschungslabor",
-          "Bell Labs"
-        ],
+        "optionen": ["IBM Research", "Xerox PARC", "Siemens-Forschungslabor", "Bell Labs"],
         "richtig": 3
       }
     ]
@@ -1952,32 +1457,17 @@
     "fragen": [
       {
         "frage": "Welches Land hat mit seinen Überseegebieten die meisten Zeitzonen?",
-        "optionen": [
-          "Russland",
-          "USA",
-          "Frankreich",
-          "Großbritannien"
-        ],
+        "optionen": ["Russland", "USA", "Frankreich", "Großbritannien"],
         "richtig": 2
       },
       {
         "frage": "Welcher Kontinent wird sowohl vom Äquator als auch vom Nullmeridian durchquert?",
-        "optionen": [
-          "Europa",
-          "Afrika",
-          "Südamerika",
-          "Asien"
-        ],
+        "optionen": ["Europa", "Afrika", "Südamerika", "Asien"],
         "richtig": 1
       },
       {
         "frage": "Wie viele Zeitzonen nutzt China offiziell?",
-        "optionen": [
-          "Drei",
-          "Vier",
-          "Fünf",
-          "Eine"
-        ],
+        "optionen": ["Drei", "Vier", "Fünf", "Eine"],
         "richtig": 3
       }
     ]
@@ -2016,12 +1506,7 @@
       },
       {
         "frage": "Welche Familie baute in Essen ein Stahlimperium auf, das weltweit für seine Kanonen bekannt wurde?",
-        "optionen": [
-          "Thyssen",
-          "Borsig",
-          "Henschel",
-          "Krupp"
-        ],
+        "optionen": ["Thyssen", "Borsig", "Henschel", "Krupp"],
         "richtig": 3
       }
     ]
@@ -2040,12 +1525,7 @@
     "fragen": [
       {
         "frage": "Wie heißt das Verschlüsselungsgerät der Spartaner, ein Stab, um den ein Lederstreifen gewickelt wurde?",
-        "optionen": [
-          "Atbasch",
-          "Polybios-Quadrat",
-          "Skytale",
-          "Caesar-Scheibe"
-        ],
+        "optionen": ["Atbasch", "Polybios-Quadrat", "Skytale", "Caesar-Scheibe"],
         "richtig": 2
       },
       {
@@ -2084,32 +1564,17 @@
     "fragen": [
       {
         "frage": "Auf welcher Halbinsel im Osten Russlands liegen besonders viele aktive Vulkane?",
-        "optionen": [
-          "Tschukotka",
-          "Taimyr",
-          "Jamal",
-          "Kamtschatka"
-        ],
+        "optionen": ["Tschukotka", "Taimyr", "Jamal", "Kamtschatka"],
         "richtig": 3
       },
       {
         "frage": "In welcher Stadt am Pazifik endet die Transsibirische Eisenbahn?",
-        "optionen": [
-          "Chabarowsk",
-          "Wladiwostok",
-          "Magadan",
-          "Irkutsk"
-        ],
+        "optionen": ["Chabarowsk", "Wladiwostok", "Magadan", "Irkutsk"],
         "richtig": 1
       },
       {
         "frage": "Welcher Fluss fließt durch Sankt Petersburg?",
-        "optionen": [
-          "Newa",
-          "Wolga",
-          "Moskwa",
-          "Düna"
-        ],
+        "optionen": ["Newa", "Wolga", "Moskwa", "Düna"],
         "richtig": 0
       }
     ]
@@ -2128,22 +1593,12 @@
     "fragen": [
       {
         "frage": "Welcher babylonische König ließ eine der ältesten Gesetzessammlungen auf eine Stele schreiben?",
-        "optionen": [
-          "Hammurabi",
-          "Nebukadnezar II.",
-          "Sargon von Akkad",
-          "Gilgamesch"
-        ],
+        "optionen": ["Hammurabi", "Nebukadnezar II.", "Sargon von Akkad", "Gilgamesch"],
         "richtig": 0
       },
       {
         "frage": "Welches Volk entwickelte die Keilschrift?",
-        "optionen": [
-          "Assyrer",
-          "Sumerer",
-          "Phönizier",
-          "Hethiter"
-        ],
+        "optionen": ["Assyrer", "Sumerer", "Phönizier", "Hethiter"],
         "richtig": 1
       },
       {
@@ -2173,32 +1628,17 @@
     "fragen": [
       {
         "frage": "Welche Raumsonde ist das am weitesten von der Erde entfernte von Menschen gebaute Objekt?",
-        "optionen": [
-          "Voyager 2",
-          "Pioneer 10",
-          "New Horizons",
-          "Voyager 1"
-        ],
+        "optionen": ["Voyager 2", "Pioneer 10", "New Horizons", "Voyager 1"],
         "richtig": 3
       },
       {
         "frage": "Welche Sonde flog 2015 als erste am Pluto vorbei?",
-        "optionen": [
-          "New Horizons",
-          "Cassini",
-          "Juno",
-          "Dawn"
-        ],
+        "optionen": ["New Horizons", "Cassini", "Juno", "Dawn"],
         "richtig": 0
       },
       {
         "frage": "Wie hieß die Sonde, die 13 Jahre lang den Saturn erforschte und 2017 gezielt in ihn stürzte?",
-        "optionen": [
-          "Galileo",
-          "Cassini",
-          "Juno",
-          "Magellan"
-        ],
+        "optionen": ["Galileo", "Cassini", "Juno", "Magellan"],
         "richtig": 1
       }
     ]
@@ -2218,32 +1658,17 @@
     "fragen": [
       {
         "frage": "In welchem Land entspringt der Blaue Nil, am Tanasee?",
-        "optionen": [
-          "Sudan",
-          "Uganda",
-          "Äthiopien",
-          "Kenia"
-        ],
+        "optionen": ["Sudan", "Uganda", "Äthiopien", "Kenia"],
         "richtig": 2
       },
       {
         "frage": "Welches ist das bevölkerungsreichste Land Afrikas?",
-        "optionen": [
-          "Äthiopien",
-          "Ägypten",
-          "DR Kongo",
-          "Nigeria"
-        ],
+        "optionen": ["Äthiopien", "Ägypten", "DR Kongo", "Nigeria"],
         "richtig": 3
       },
       {
         "frage": "Welches afrikanische Land hat drei Hauptstädte?",
-        "optionen": [
-          "Südafrika",
-          "Nigeria",
-          "Tansania",
-          "Elfenbeinküste"
-        ],
+        "optionen": ["Südafrika", "Nigeria", "Tansania", "Elfenbeinküste"],
         "richtig": 0
       }
     ]
@@ -2262,32 +1687,17 @@
     "fragen": [
       {
         "frage": "In welchem heutigen Land lag Karthago?",
-        "optionen": [
-          "Libyen",
-          "Algerien",
-          "Marokko",
-          "Tunesien"
-        ],
+        "optionen": ["Libyen", "Algerien", "Marokko", "Tunesien"],
         "richtig": 3
       },
       {
         "frage": "In welcher Schlacht vernichtete Hannibal 216 v. Chr. ein großes römisches Heer?",
-        "optionen": [
-          "Zama",
-          "Actium",
-          "Cannae",
-          "Pharsalos"
-        ],
+        "optionen": ["Zama", "Actium", "Cannae", "Pharsalos"],
         "richtig": 2
       },
       {
         "frage": "Welcher römische Feldherr besiegte Hannibal bei Zama?",
-        "optionen": [
-          "Fabius Maximus",
-          "Scipio",
-          "Cato der Ältere",
-          "Gaius Marius"
-        ],
+        "optionen": ["Fabius Maximus", "Scipio", "Cato der Ältere", "Gaius Marius"],
         "richtig": 1
       }
     ]
@@ -2316,12 +1726,7 @@
       },
       {
         "frage": "In welchem Land betreibt die Europäische Südsternwarte ESO ihre großen Teleskope?",
-        "optionen": [
-          "Spanien",
-          "Südafrika",
-          "Chile",
-          "Argentinien"
-        ],
+        "optionen": ["Spanien", "Südafrika", "Chile", "Argentinien"],
         "richtig": 2
       },
       {
@@ -2350,32 +1755,17 @@
     "fragen": [
       {
         "frage": "Welches Land in Südamerika hat außer Bolivien keinen Zugang zum Meer?",
-        "optionen": [
-          "Uruguay",
-          "Ecuador",
-          "Suriname",
-          "Paraguay"
-        ],
+        "optionen": ["Uruguay", "Ecuador", "Suriname", "Paraguay"],
         "richtig": 3
       },
       {
         "frage": "Wie heißt der höchste Wasserfall der Welt?",
-        "optionen": [
-          "Iguazú-Fälle",
-          "Kaieteur-Fall",
-          "Gocta-Fälle",
-          "Salto Ángel"
-        ],
+        "optionen": ["Iguazú-Fälle", "Kaieteur-Fall", "Gocta-Fälle", "Salto Ángel"],
         "richtig": 3
       },
       {
         "frage": "Welche Stadt ist der höchstgelegene Regierungssitz der Welt?",
-        "optionen": [
-          "Quito",
-          "Bogotá",
-          "La Paz",
-          "Sucre"
-        ],
+        "optionen": ["Quito", "Bogotá", "La Paz", "Sucre"],
         "richtig": 2
       }
     ]
@@ -2414,12 +1804,7 @@
       },
       {
         "frage": "Auf welchem Schloss feierten 1832 Zehntausende ein Fest für Freiheit und Einheit?",
-        "optionen": [
-          "Wartburg",
-          "Hambacher Schloss",
-          "Heidelberger Schloss",
-          "Schloss Sanssouci"
-        ],
+        "optionen": ["Wartburg", "Hambacher Schloss", "Heidelberger Schloss", "Schloss Sanssouci"],
         "richtig": 1
       }
     ]
@@ -2432,8 +1817,8 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
-    "quelle": "Encyclopaedia Britannica; International Hydropower Association",
+    "version": 2,
+    "quelle": "Encyclopaedia Britannica; International Hydropower Association; Guinness World Records (Most capacious building)",
     "stand": 2026,
     "thema": "Rekordbauwerke der Technik",
     "fragen": [
@@ -2449,21 +1834,16 @@
       },
       {
         "frage": "Welcher Staudamm hat das leistungsstärkste Wasserkraftwerk der Welt?",
-        "optionen": [
-          "Itaipú-Damm",
-          "Hoover-Damm",
-          "Assuan-Staudamm",
-          "Drei-Schluchten-Damm"
-        ],
+        "optionen": ["Itaipú-Damm", "Hoover-Damm", "Assuan-Staudamm", "Drei-Schluchten-Damm"],
         "richtig": 3
       },
       {
-        "frage": "Welche Brücke verbindet Dänemark mit Schweden?",
+        "frage": "Welches Gebäude ist nach umbautem Raum das größte der Welt?",
         "optionen": [
-          "Storebæltbrücke",
-          "Fehmarnsundbrücke",
-          "Øresundbrücke",
-          "Kleiner-Belt-Brücke"
+          "Pentagon bei Washington",
+          "Kaiserpalast in Peking",
+          "Boeing-Werk in Everett",
+          "Tropical-Islands-Halle bei Berlin"
         ],
         "richtig": 2
       }
@@ -2493,12 +1873,7 @@
       },
       {
         "frage": "Wie hieß der Superkontinent, in dem vor rund 300 Millionen Jahren fast alles Land vereint war?",
-        "optionen": [
-          "Gondwana",
-          "Laurasia",
-          "Pangaea",
-          "Rodinia"
-        ],
+        "optionen": ["Gondwana", "Laurasia", "Pangaea", "Rodinia"],
         "richtig": 2
       },
       {
@@ -2537,22 +1912,12 @@
       },
       {
         "frage": "Von welchem Kreuzer soll der Signalschuss zum Sturm auf den Winterpalast gekommen sein?",
-        "optionen": [
-          "Potemkin",
-          "Aurora",
-          "Warjag",
-          "Kirow"
-        ],
+        "optionen": ["Potemkin", "Aurora", "Warjag", "Kirow"],
         "richtig": 1
       },
       {
         "frage": "In welchem Ort schloss Sowjetrussland 1918 Frieden mit Deutschland?",
-        "optionen": [
-          "Rapallo",
-          "Riga",
-          "Brest-Litowsk",
-          "Compiègne"
-        ],
+        "optionen": ["Rapallo", "Riga", "Brest-Litowsk", "Compiègne"],
         "richtig": 2
       }
     ]
@@ -2591,12 +1956,7 @@
       },
       {
         "frage": "Was fehlt Bakterien, was Pflanzen- und Tierzellen haben?",
-        "optionen": [
-          "Eine Zellmembran",
-          "Ein echter Zellkern",
-          "Ribosomen",
-          "Erbgut aus DNA"
-        ],
+        "optionen": ["Eine Zellmembran", "Ein echter Zellkern", "Ribosomen", "Erbgut aus DNA"],
         "richtig": 1
       }
     ]
@@ -2615,22 +1975,12 @@
     "fragen": [
       {
         "frage": "Wer war der erste Bundespräsident der Bundesrepublik?",
-        "optionen": [
-          "Heinrich Lübke",
-          "Konrad Adenauer",
-          "Theodor Heuss",
-          "Walter Scheel"
-        ],
+        "optionen": ["Heinrich Lübke", "Konrad Adenauer", "Theodor Heuss", "Walter Scheel"],
         "richtig": 2
       },
       {
         "frage": "Welche Affäre von 1962 gilt als Wendepunkt für die Pressefreiheit in der Bundesrepublik?",
-        "optionen": [
-          "Spiegel-Affäre",
-          "Flick-Affäre",
-          "Guillaume-Affäre",
-          "Starfighter-Affäre"
-        ],
+        "optionen": ["Spiegel-Affäre", "Flick-Affäre", "Guillaume-Affäre", "Starfighter-Affäre"],
         "richtig": 0
       },
       {
@@ -2659,32 +2009,17 @@
     "fragen": [
       {
         "frage": "Wie lauten die ersten fünf Nachkommastellen der Kreiszahl Pi?",
-        "optionen": [
-          "3,14169",
-          "3,14159",
-          "3,14195",
-          "3,14156"
-        ],
+        "optionen": ["3,14169", "3,14159", "3,14195", "3,14156"],
         "richtig": 1
       },
       {
         "frage": "Welchen Wert hat die Eulersche Zahl e ungefähr?",
-        "optionen": [
-          "2,718",
-          "1,618",
-          "1,414",
-          "3,162"
-        ],
+        "optionen": ["2,718", "1,618", "1,414", "3,162"],
         "richtig": 0
       },
       {
         "frage": "In welchem Verhältnis stehen die Seiten eines DIN-A4-Blattes?",
-        "optionen": [
-          "1 zu 1,5",
-          "1 zu Goldener Schnitt",
-          "3 zu 4",
-          "1 zu Wurzel aus 2"
-        ],
+        "optionen": ["1 zu 1,5", "1 zu Goldener Schnitt", "3 zu 4", "1 zu Wurzel aus 2"],
         "richtig": 3
       }
     ]
@@ -2703,22 +2038,12 @@
     "fragen": [
       {
         "frage": "In welcher Schlacht besiegte Otto I. im Jahr 955 die Ungarn?",
-        "optionen": [
-          "Bei Riade",
-          "Im Teutoburger Wald",
-          "Auf dem Lechfeld",
-          "Auf dem Marchfeld"
-        ],
+        "optionen": ["Bei Riade", "Im Teutoburger Wald", "Auf dem Lechfeld", "Auf dem Marchfeld"],
         "richtig": 2
       },
       {
         "frage": "Welcher Kaiser zog 1077 im Büßergewand nach Canossa?",
-        "optionen": [
-          "Heinrich V.",
-          "Heinrich IV.",
-          "Otto III.",
-          "Friedrich II."
-        ],
+        "optionen": ["Heinrich V.", "Heinrich IV.", "Otto III.", "Friedrich II."],
         "richtig": 1
       },
       {
@@ -2747,22 +2072,12 @@
     "fragen": [
       {
         "frage": "In welcher Schicht der Atmosphäre liegt der größte Teil der Ozonschicht?",
-        "optionen": [
-          "Troposphäre",
-          "Mesosphäre",
-          "Stratosphäre",
-          "Thermosphäre"
-        ],
+        "optionen": ["Troposphäre", "Mesosphäre", "Stratosphäre", "Thermosphäre"],
         "richtig": 2
       },
       {
         "frage": "Welches Gas ist nach Stickstoff und Sauerstoff das dritthäufigste in trockener Luft?",
-        "optionen": [
-          "Argon",
-          "Kohlendioxid",
-          "Wasserstoff",
-          "Helium"
-        ],
+        "optionen": ["Argon", "Kohlendioxid", "Wasserstoff", "Helium"],
         "richtig": 0
       },
       {
@@ -2791,32 +2106,17 @@
     "fragen": [
       {
         "frage": "Welcher Kaiser ließ sich mit der Terrakotta-Armee begraben?",
-        "optionen": [
-          "Han Wudi",
-          "Kublai Khan",
-          "Qin Shihuangdi",
-          "Kangxi"
-        ],
+        "optionen": ["Han Wudi", "Kublai Khan", "Qin Shihuangdi", "Kangxi"],
         "richtig": 2
       },
       {
         "frage": "Unter welcher Dynastie entstand der größte Teil der heute sichtbaren Chinesischen Mauer?",
-        "optionen": [
-          "Ming",
-          "Qin",
-          "Han",
-          "Tang"
-        ],
+        "optionen": ["Ming", "Qin", "Han", "Tang"],
         "richtig": 0
       },
       {
         "frage": "Welcher Denker prägte mit seiner Lehre über 2.000 Jahre lang die chinesische Beamtenwelt?",
-        "optionen": [
-          "Laozi",
-          "Konfuzius",
-          "Menzius",
-          "Sunzi"
-        ],
+        "optionen": ["Laozi", "Konfuzius", "Menzius", "Sunzi"],
         "richtig": 1
       }
     ]
@@ -2845,22 +2145,12 @@
       },
       {
         "frage": "Welche Physikerin erklärte 1939 die Kernspaltung, ging beim Nobelpreis aber leer aus?",
-        "optionen": [
-          "Emmy Noether",
-          "Irène Joliot-Curie",
-          "Hertha Sponer",
-          "Lise Meitner"
-        ],
+        "optionen": ["Emmy Noether", "Irène Joliot-Curie", "Hertha Sponer", "Lise Meitner"],
         "richtig": 3
       },
       {
         "frage": "Wessen Röntgenaufnahme „Foto 51“ half entscheidend, die Struktur der DNA zu entschlüsseln?",
-        "optionen": [
-          "Dorothy Hodgkin",
-          "Barbara McClintock",
-          "Rosalind Franklin",
-          "Gerty Cori"
-        ],
+        "optionen": ["Dorothy Hodgkin", "Barbara McClintock", "Rosalind Franklin", "Gerty Cori"],
         "richtig": 2
       }
     ]
@@ -2879,12 +2169,7 @@
     "fragen": [
       {
         "frage": "Wie hieß die Hauptstadt des Inkareichs?",
-        "optionen": [
-          "Cusco",
-          "Lima",
-          "Quito",
-          "Machu Picchu"
-        ],
+        "optionen": ["Cusco", "Lima", "Quito", "Machu Picchu"],
         "richtig": 0
       },
       {
@@ -2933,12 +2218,7 @@
       },
       {
         "frage": "Wer erkannte, dass sich die Planeten auf Ellipsen um die Sonne bewegen?",
-        "optionen": [
-          "Nikolaus Kopernikus",
-          "Tycho Brahe",
-          "Johannes Kepler",
-          "Galileo Galilei"
-        ],
+        "optionen": ["Nikolaus Kopernikus", "Tycho Brahe", "Johannes Kepler", "Galileo Galilei"],
         "richtig": 2
       },
       {

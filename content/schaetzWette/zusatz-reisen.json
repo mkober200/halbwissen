@@ -558,12 +558,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:reisen"],
-    "version": 1,
-    "quelle": "Øresundsbro Konsortiet",
-    "frage": "Wie viele Kilometer lang ist die feste Verbindung über den Öresund aus Brücke, künstlicher Insel und Tunnel?",
-    "antwort": 16,
+    "version": 2,
+    "quelle": "Highways Department Hongkong (Factsheet Hong Kong–Zhuhai–Macao Bridge)",
+    "frage": "Wie viele Kilometer lang ist die Brücken- und Tunnelverbindung zwischen Hongkong, Zhuhai und Macau?",
+    "antwort": 55,
     "einheit": "Kilometer",
-    "zusatzfakt": "Die künstliche Insel in der Mitte heißt Peberholm."
+    "zusatzfakt": "Sie wurde 2018 eröffnet. Ein Stück verläuft in einem Tunnel unter dem Meer, damit große Schiffe passieren können."
   },
   {
     "id": "sw-913014",

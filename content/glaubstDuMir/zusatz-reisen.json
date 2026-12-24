@@ -202,12 +202,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:reisen"],
-    "version": 1,
-    "quelle": "Deutscher Wetterdienst",
-    "behauptung": "Der Flug von New York nach Frankfurt dauert meist länger als der Flug von Frankfurt nach New York.",
-    "dass": "der Flug von New York nach Frankfurt meist länger dauert als der Flug von Frankfurt nach New York",
+    "version": 2,
+    "quelle": "US-Luftfahrtbehörde FAA (14 CFR § 25.841)",
+    "behauptung": "Im Flugzeug herrscht während des Reiseflugs in der Kabine derselbe Luftdruck wie am Boden.",
+    "dass": "im Flugzeug während des Reiseflugs in der Kabine derselbe Luftdruck herrscht wie am Boden",
     "wahr": false,
-    "erklaerung": "Umgekehrt: Richtung Osten schiebt der Jetstream, darum ist man meist eine Stunde oder mehr schneller zurück."
+    "erklaerung": "Der Druck in der Kabine entspricht etwa dem in 1.800 bis 2.400 Metern Höhe. Darum bläht sich eine geschlossene Chipstüte im Flug auf."
   },
   {
     "id": "wou-900415",
@@ -899,7 +899,7 @@
     "version": 1,
     "quelle": "Bundesamt für Strahlenschutz",
     "behauptung": "In den Bergen ist die UV-Strahlung schwächer als am Meer, weil es dort kälter ist.",
-    "dass": "in den Bergen die UV-Strahlung schwächer ist als am Meer",
+    "dass": "in den Bergen die UV-Strahlung schwächer ist als am Meer, weil es dort kälter ist",
     "wahr": false,
     "erklaerung": "Mit der Höhe nimmt die UV-Strahlung zu, weil weniger Luft darüber liegt. Die Temperatur spielt dabei keine Rolle."
   },

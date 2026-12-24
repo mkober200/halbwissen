@@ -65,13 +65,13 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:film"],
-    "version": 1,
-    "quelle": "Paramount; Fox Searchlight; Universal Pictures",
+    "version": 2,
+    "quelle": "20th Century Fox; Fox Searchlight; Universal Pictures",
     "thema": "Drehorte",
     "fragen": [
       {
-        "frage": "In welchem Land liegt die Felsenstadt Petra, in der „Indiana Jones und der letzte Kreuzzug“ endet?",
-        "optionen": ["Ägypten", "Marokko", "Jordanien", "Tunesien"],
+        "frage": "Auf welcher Insel liegt die Bucht, in der „The Beach“ mit Leonardo DiCaprio gedreht wurde?",
+        "optionen": ["Bali", "Boracay", "Ko Phi Phi Le", "Langkawi"],
         "richtig": 2
       },
       {

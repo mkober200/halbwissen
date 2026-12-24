@@ -1097,24 +1097,24 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 3,
     "quelle": "Europäische Union",
     "thema": "Europa",
     "fragen": [
       {
-        "frage": "Welcher ist der längste Fluss Europas?",
-        "optionen": ["Donau", "Wolga", "Rhein", "Dnepr"],
+        "frage": "Welches Land hat die Hauptstadt Oslo?",
+        "optionen": ["Schweden", "Norwegen", "Dänemark", "Finnland"],
         "richtig": 1
       },
       {
-        "frage": "Welches ist der höchste Berg der Alpen?",
-        "optionen": ["Matterhorn", "Großglockner", "Zugspitze", "Mont Blanc"],
+        "frage": "Welche Hauptstadt ist für ihre vielen Grachten berühmt?",
+        "optionen": ["Kopenhagen", "Brüssel", "Stockholm", "Amsterdam"],
         "richtig": 3
       },
       {
-        "frage": "In welchem Land liegt die Stadt Porto?",
-        "optionen": ["Spanien", "Portugal", "Italien", "Brasilien"],
-        "richtig": 1
+        "frage": "Wie heißt die Hauptstadt von Irland?",
+        "optionen": ["Dublin", "Belfast", "Cork", "Galway"],
+        "richtig": 0
       }
     ]
   },
@@ -1644,13 +1644,13 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Marvel Studios",
     "thema": "Marvel-Filme",
     "fragen": [
       {
-        "frage": "Wie heißt Thors Hammer?",
-        "optionen": ["Mjölnir", "Stormbreaker", "Gungnir", "Excalibur"],
+        "frage": "Wie heißt das afrikanische Königreich, aus dem Black Panther stammt?",
+        "optionen": ["Wakanda", "Sokovia", "Latveria", "Genosha"],
         "richtig": 0
       },
       {
@@ -1881,7 +1881,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Encyclopaedia Britannica",
     "thema": "Architektur",
     "fragen": [
@@ -1891,9 +1891,9 @@
         "richtig": 2
       },
       {
-        "frage": "Welcher Architekt entwarf die Sagrada Família in Barcelona?",
-        "optionen": ["Antoni Gaudí", "Le Corbusier", "Frank Gehry", "Santiago Calatrava"],
-        "richtig": 0
+        "frage": "In welchem Land wurde der Architekt Le Corbusier geboren?",
+        "optionen": ["Frankreich", "Schweiz", "Belgien", "Italien"],
+        "richtig": 1
       },
       {
         "frage": "Welcher Baustil hat spitze Bögen und große bunte Kirchenfenster?",
@@ -2506,7 +2506,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 3,
     "quelle": "Statistisches Bundesamt",
     "thema": "Deutsche Städte",
     "fragen": [
@@ -2516,13 +2516,13 @@
         "richtig": 3
       },
       {
-        "frage": "In welcher Stadt steht die Porta Nigra?",
-        "optionen": ["Köln", "Trier", "Mainz", "Aachen"],
+        "frage": "In welcher Stadt steht das Rathaus „Römer“?",
+        "optionen": ["Köln", "Frankfurt am Main", "Mainz", "Aachen"],
         "richtig": 1
       },
       {
-        "frage": "Welche Stadt ist die Landeshauptstadt von Niedersachsen?",
-        "optionen": ["Braunschweig", "Oldenburg", "Göttingen", "Hannover"],
+        "frage": "In welcher Stadt steht das Holstentor?",
+        "optionen": ["Kiel", "Rostock", "Flensburg", "Lübeck"],
         "richtig": 3
       }
     ]
@@ -2569,14 +2569,14 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
-    "quelle": "Deutsches GeoForschungsZentrum",
+    "version": 2,
+    "quelle": "Deutsches GeoForschungsZentrum; Isländisches Wetteramt (Veðurstofa Íslands)",
     "thema": "Erdbeben und Vulkane",
     "fragen": [
       {
-        "frage": "Wie heißt das Gebiet rund um den Pazifik mit besonders vielen Vulkanen?",
-        "optionen": ["Ring of Ice", "Pazifischer Feuerring", "Pazifischer Gürtel", "Magma-Bogen"],
-        "richtig": 1
+        "frage": "Wie heißt die bekannte Skala, mit der man die Stärke von Erdbeben lange angab?",
+        "optionen": ["Beaufort-Skala", "Mohs-Skala", "Richterskala", "Kelvin-Skala"],
+        "richtig": 2
       },
       {
         "frage": "Mit welchem Gerät misst man Erdbeben?",
@@ -2584,8 +2584,8 @@
         "richtig": 3
       },
       {
-        "frage": "Welche römische Stadt wurde 79 nach Christus vom Vesuv verschüttet?",
-        "optionen": ["Ostia", "Pompeji", "Paestum", "Syrakus"],
+        "frage": "Welcher isländische Vulkan legte 2010 mit seiner Aschewolke den Flugverkehr in Europa lahm?",
+        "optionen": ["Hekla", "Eyjafjallajökull", "Katla", "Askja"],
         "richtig": 1
       }
     ]
@@ -2932,19 +2932,19 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Duden, Redewendungen",
     "thema": "Deutsche Redensarten",
     "fragen": [
       {
-        "frage": "Was bedeutet „Tomaten auf den Augen haben“?",
+        "frage": "Was bedeutet „ins Fettnäpfchen treten“?",
         "optionen": [
-          "Etwas Offensichtliches nicht sehen",
-          "Sehr müde sein",
-          "Rot werden",
-          "Weinen"
+          "Zu viel essen",
+          "Etwas Unpassendes sagen oder tun",
+          "Reich werden",
+          "Sich schmutzig machen"
         ],
-        "richtig": 0
+        "richtig": 1
       },
       {
         "frage": "Was meint man, wenn jemand „auf dem Holzweg“ ist?",
@@ -2957,14 +2957,14 @@
         "richtig": 2
       },
       {
-        "frage": "Was bedeutet „jemandem einen Bären aufbinden“?",
+        "frage": "Was bedeutet „die Katze im Sack kaufen“?",
         "optionen": [
-          "Jemandem eine Lüge erzählen",
-          "Jemandem eine schwere Arbeit geben",
-          "Jemanden beschenken",
-          "Jemanden erschrecken"
+          "Ein Geheimnis verraten",
+          "Ein Haustier verschenken",
+          "Zu viel bezahlen",
+          "Etwas ungeprüft kaufen"
         ],
-        "richtig": 0
+        "richtig": 3
       }
     ]
   },
@@ -4003,7 +4003,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 3,
     "quelle": "Mercedes-Benz Museum",
     "thema": "Autos",
     "fragen": [
@@ -4013,14 +4013,14 @@
         "richtig": 3
       },
       {
-        "frage": "Welche Frau fuhr 1888 als Erste eine lange Strecke mit dem Auto, von Mannheim nach Pforzheim?",
-        "optionen": ["Clärenore Stinnes", "Bertha Benz", "Mercedes Jellinek", "Emilie Daimler"],
+        "frage": "Welche italienische Automarke hat ein schwarzes springendes Pferd im Logo?",
+        "optionen": ["Lamborghini", "Ferrari", "Maserati", "Alfa Romeo"],
         "richtig": 1
       },
       {
-        "frage": "In welcher Stadt hat Porsche seinen Hauptsitz?",
-        "optionen": ["Wolfsburg", "Ingolstadt", "München", "Stuttgart"],
-        "richtig": 3
+        "frage": "Wofür steht die Abkürzung „VW“?",
+        "optionen": ["Verkehrswagen", "Vereinigte Werke", "Volkswagen", "Viertaktwagen"],
+        "richtig": 2
       }
     ]
   },
@@ -4357,7 +4357,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 3,
     "quelle": "UN Tourism (UNWTO)",
     "thema": "Weltreisen",
     "fragen": [
@@ -4367,19 +4367,14 @@
         "richtig": 3
       },
       {
-        "frage": "In welchem Land liegt die Felsenstadt Petra?",
-        "optionen": ["Ägypten", "Jordanien", "Israel", "Syrien"],
+        "frage": "Mit welcher Währung bezahlt man in Thailand?",
+        "optionen": ["Ringgit", "Baht", "Dong", "Rupiah"],
         "richtig": 1
       },
       {
-        "frage": "In der Nähe welcher Stadt liegt die Tempelanlage Angkor Wat?",
-        "optionen": [
-          "Bangkok in Thailand",
-          "Hanoi in Vietnam",
-          "Vientiane in Laos",
-          "Siem Reap in Kambodscha"
-        ],
-        "richtig": 3
+        "frage": "In welchem Land liegt die Stadt Marrakesch?",
+        "optionen": ["Tunesien", "Algerien", "Marokko", "Ägypten"],
+        "richtig": 2
       }
     ]
   },

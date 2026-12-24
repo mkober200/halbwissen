@@ -409,7 +409,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:tiere"],
-    "version": 1,
+    "version": 2,
     "quelle": "Alfred-Wegener-Institut",
     "thema": "Gletscher und Eis",
     "fragen": [
@@ -419,8 +419,8 @@
         "richtig": 0
       },
       {
-        "frage": "Welcher ist der längste Gletscher der Alpen?",
-        "optionen": ["Pasterze", "Großer Aletschgletscher", "Mer de Glace", "Rhonegletscher"],
+        "frage": "Wie heißt die riesige, dauerhafte Eisdecke, die Grönland fast vollständig bedeckt?",
+        "optionen": ["Packeis", "Eisschild", "Schelfeis", "Permafrost"],
         "richtig": 1
       },
       {

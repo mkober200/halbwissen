@@ -37,12 +37,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:film"],
-    "version": 1,
-    "quelle": "WDR (Lindenstraße)",
-    "frage": "Wie viele Folgen hatte die ARD-Serie „Lindenstraße“ von 1985 bis 2020?",
-    "antwort": 1758,
+    "version": 2,
+    "quelle": "Wikipedia, List of Dallas (1978 TV series) episodes",
+    "frage": "Wie viele Folgen hat die US-Serie „Dallas“ um die Ölfamilie Ewing, die von 1978 bis 1991 lief?",
+    "antwort": 357,
     "einheit": "Folgen",
-    "zusatzfakt": "Die Serie lief fast 35 Jahre lang, meist sonntagabends."
+    "zusatzfakt": "Die Frage „Wer hat J. R. erschossen?“ hielt 1980 einen ganzen Sommer lang Millionen Fans in Atem."
   },
   {
     "id": "sw-900604",

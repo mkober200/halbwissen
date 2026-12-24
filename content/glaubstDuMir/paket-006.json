@@ -633,17 +633,17 @@
   {
     "id": "wou-000850",
     "spiel": "glaubstDuMir",
-    "kategorie": "Kurioses",
+    "kategorie": "Geschichte",
     "schwierigkeit": 2,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
-    "quelle": "Rubik’s Brand Ltd. (rubiks.com)",
-    "behauptung": "Der Rubik’s Cube wurde als Spielzeug für Kinder erfunden.",
-    "dass": "der Rubik’s Cube als Spielzeug für Kinder erfunden wurde",
+    "version": 2,
+    "quelle": "Encyclopaedia Britannica (Parachute)",
+    "behauptung": "Den Fallschirm gibt es erst, seit Menschen mit Flugzeugen fliegen.",
+    "dass": "es den Fallschirm erst gibt, seit Menschen mit Flugzeugen fliegen",
     "wahr": false,
-    "erklaerung": "Ernő Rubik baute ihn 1974 als Lehrmodell, um Studenten räumliches Denken zu zeigen."
+    "erklaerung": "André-Jacques Garnerin sprang schon 1797 über Paris mit einem Fallschirm aus einem Ballon, gut hundert Jahre vor dem ersten Motorflug."
   },
   {
     "id": "wou-000851",
