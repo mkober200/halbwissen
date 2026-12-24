@@ -1,10 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { SUMMEN } from '@/engine/scoring';
 import type { SpielerId } from '@/engine/typen';
 import { FrageKopf, spielerMitId } from '@/partie/ui/gemeinsam';
-import { Timer } from '@/ui/Timer';
 import { abstand } from '@/ui/tokens';
 
 import type { WartetProps } from '../LobbySpiel';
@@ -32,10 +30,6 @@ export function SummenWartet({ ansicht, spieler }: WartetProps) {
       <View style={styles.flex}>
         <FrageKopf frage={satz} />
       </View>
-      {a.schritt === 'summen' ? (
-        // Die Zeit läuft beim Host; hier zeigt die Uhr sie nur an.
-        <Timer key={`summen-${a.index}`} dauerMs={SUMMEN.summenMs} festeZeit laeuft groesse={56} />
-      ) : null}
     </View>
   );
 }

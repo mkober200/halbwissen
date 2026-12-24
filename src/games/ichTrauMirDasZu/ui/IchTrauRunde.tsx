@@ -51,8 +51,20 @@ export function IchTrauRunde(props: Props) {
   if (z.schritt === 'wetten') {
     const am = schritt.offen[0];
     if (lobby) {
-      return lobby.ich && schritt.offen.includes(lobby.ich) ? (
-        <Wette key={schritt.name} {...props} wer={lobby.ich} />
+      const ich = lobby.ich;
+      // „Du bist dran“ mit der Uhr des Hosts, wie in den anderen Spielen (Lobby-Test 23.12.:
+      // vorher sah, wer gerade wettet, keine Uhr).
+      return ich && schritt.offen.includes(ich) ? (
+        <Reihum
+          key={schritt.name}
+          spieler={spielerMitId(spieler, ich)}
+          geheim={false}
+          timerMs={schritt.timerMs}
+          pausiert={pausiert}
+          onZeitAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: ich })}
+        >
+          <Wette {...props} wer={ich} />
+        </Reihum>
       ) : (
         <Warten {...props} text="wetteFrage" />
       );
@@ -102,16 +114,32 @@ function Kopf({
       titel={titel ?? offen.thema}
       uhr={
         uhr && schritt.timerMs !== null ? (
-          <Timer
-            key={schritt.name}
-            dauerMs={schritt.timerMs}
-            festeZeit={schritt.festeZeit}
-            laeuft={!pausiert}
-            onAbgelaufen={lobby ? undefined : () => senden({ typ: 'zeitAbgelaufen', spieler: wer })}
-            groesse={56}
-            gefuellt
-            testID="itm-timer"
-          />
+          // Lobby: die Uhr des Hosts, wenn dieses Handy am Zug ist; sonst zeigt sie nur an.
+          lobby?.frist ? (
+            <Timer
+              key={lobby.frist.name}
+              dauerMs={lobby.frist.dauerMs}
+              bis={lobby.frist}
+              festeZeit
+              laeuft={lobby.frist.endet !== null}
+              groesse={56}
+              gefuellt
+              testID="itm-timer"
+            />
+          ) : (
+            <Timer
+              key={schritt.name}
+              dauerMs={schritt.timerMs}
+              festeZeit={schritt.festeZeit}
+              laeuft={!pausiert}
+              onAbgelaufen={
+                lobby ? undefined : () => senden({ typ: 'zeitAbgelaufen', spieler: wer })
+              }
+              groesse={56}
+              gefuellt
+              testID="itm-timer"
+            />
+          )
         ) : null
       }
     />

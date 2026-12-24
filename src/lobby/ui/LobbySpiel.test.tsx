@@ -1024,7 +1024,8 @@ describe('Fünf Hinweise auf dem eigenen Handy (DECISIONS.md „Fünf Hinweise i
     expect(screen.getByTestId('fh-hinweis-1')).toHaveTextContent('Ort zwei');
     expect(screen.getByTestId('fh-eigenes')).toHaveTextContent('Richtig! Warte auf die anderen.');
     expect(screen.queryByText(/Paris/)).toBeNull();
-    expect(screen.getByTestId('fh-timer')).toBeOnTheScreen();
+    // Die Uhr des Hosts steht bei „noch dran“ (Warten), keine zweite eigene (Lobby-Test 23.12.).
+    expect(screen.queryByTestId('fh-timer')).toBeNull();
     await screen.unmount();
     await wartet('b');
     expect(screen.getByTestId('fh-eigenes')).toHaveTextContent(/Leider daneben/);
@@ -1301,7 +1302,8 @@ describe('Halbe-halbe auf dem eigenen Handy (DECISIONS.md „Halbe-halbe in der 
     );
     expect(screen.getByTestId('hh-eigene')).toHaveTextContent('Deine Karte: Teilen');
     expect(screen.queryByText(/Nehmen/)).toBeNull();
-    expect(screen.getByTestId('hh-timer')).toBeOnTheScreen();
+    // Die Uhr des Hosts steht bei „noch dran“ (Warten), keine zweite eigene (Lobby-Test 23.12.).
+    expect(screen.queryByTestId('hh-timer')).toBeNull();
     await screen.unmount();
     // Zuschauer sehen nur die Gruppen.
     await render(

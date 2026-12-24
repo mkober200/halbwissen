@@ -92,3 +92,15 @@ export function useFaktorFuerLaengstesWort(
   const faktor = useSchriftFaktor();
   return faktorFuerLaengstesWort(text, (width - randPt) / spalten, schriftPt * faktor);
 }
+
+/** Mittlere Breite eines Zeichens der Text-Schrift (Atkinson Hyperlegible, fett), gemessen gut 0,55, mit Luft. */
+const TEXT_ZEICHEN_BREITE = 0.57;
+
+/**
+ * Faktor (höchstens 1), um den eine einzeilige Text-Schrift kleiner werden muss, damit der ganze
+ * Text in diese Breite passt; geschätzt über die mittlere Zeichenbreite.
+ */
+export function faktorFuerZeile(text: string, breitePt: number, schriftPt: number): number {
+  const noetig = Math.max(1, text.length) * schriftPt * TEXT_ZEICHEN_BREITE;
+  return Math.min(1, Math.max(0, breitePt) / noetig);
+}

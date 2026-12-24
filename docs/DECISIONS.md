@@ -3617,3 +3617,12 @@ Format pro Eintrag:
   - **Zwischenstand in der Lobby:** Der Host wartet die Szene des Taschendiebs ab (2,9 Sekunden je Diebstahl), bevor die 5 Sekunden laufen. Vorher ging es mitten in der Szene weiter.
   - **Der Topf in der Lobby:** Beim Einzahlen steht wie in den anderen Spielen „Du bist dran“ mit der Uhr des Hosts. Wer schon eingezahlt hat, sieht die Uhr des Hosts bei „noch dran“; die zweite, eigene Uhr dort (immer 30 Sekunden, ohne Tempo) ist weg.
 - **Begründung:** Lobby-Test mit Testversion 9r am 23.12.2026.
+
+## 2026-12-24 · Lobby: eine Uhr für Wartende, Taschendieb-Ansage, Rundenschild
+
+- **Betrifft:** „Timer: genug Zeit und Eingetipptes zählt“ (Uhr für alle, die warten), „Joker: Taschendieb statt Ergebnis klauen“, „Lobby: alle Spiele auf dem eigenen Handy“ (Kopfzeile)
+- **Entscheidung:**
+  - **Uhren:** Wer in der Lobby wartet, sieht nur noch die Uhr des Hosts bei „noch dran“. Fünf Spiele (Ich trau mir das zu, Fünf Hinweise, Halbe-halbe, Summen, Geräuschemacher) zeigten dort zusätzlich eine eigene Uhr, die beim Öffnen neu anfing und nicht zum Host passte. Läuft im Spiel ein Takt für alle (z. B. der nächste Hinweis bei Fünf Hinweise), zeigt die Uhr der Wartenden auch ihn. Wer bei „Ich trau mir das zu“ wettet, sieht jetzt „Du bist dran“ mit der Uhr des Hosts, wer bietet oder liefert, die Uhr des Hosts statt einer eigenen.
+  - **Taschendieb:** Vor dem Zwischenstand steht in der Lobby „Emil ist als Taschendieb unterwegs!“ wie am einen Handy. Vorher kam dort schon „Emil wollte bestehlen, aber da war nichts zu holen.“ ohne Namen, weil der Gegner bis zum Zwischenstand nur beim Host liegt.
+  - **Rundenschild oben:** Passt „Runde 10/12“ neben Chips, Musik, „?“ und Menü nicht, wird die Schrift bis 15 pt kleiner; reicht auch das nicht, steht nur „10/12“ da. Die zweite Zeile („Frage 1 von 3“) wird bis auf 70 % kleiner und sonst mit „…“ gekürzt. Vorher schoben sich die Chips auf schmalen Handys über das Schild.
+- **Begründung:** Lobby-Test mit Testversion 9r am 23./24.12.2026.

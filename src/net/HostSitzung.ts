@@ -94,6 +94,8 @@ export class HostSitzung implements Sitzung {
     endet: number | null;
     restMs: number;
     abbrechen: (() => void) | null;
+    /** Ablauf im Spiel (z. B. nächster Hinweis): so lange zeigt die Uhr der Wartenden; sonst null. */
+    anzeigeMs: number | null;
   } | null = null;
   private herzschlagAus: (() => void) | null = null;
   private sichernAus: (() => void) | null = null;
@@ -217,10 +219,23 @@ export class HostSitzung implements Sitzung {
   /** Die längste laufende Frist: So lange müssen die Wartenden höchstens noch warten. */
   private wartenUhr(): Frist | null {
     const jetzt = this.uhr.jetzt();
-    const rest = (f: LaufendeFrist) => (f.endet !== null ? Math.max(0, f.endet - jetzt) : f.restMs);
-    let laengste: LaufendeFrist | null = null;
+    const rest = (f: Frist) => (f.endet !== null ? Math.max(0, f.endet - jetzt) : f.restMs);
+    let laengste: Frist | null = null;
     for (const f of this.fristen.values()) {
       if (!laengste || rest(f) > rest(laengste)) laengste = f;
+    }
+    // Läuft im Spiel ein Ablauf für alle (nächster Hinweis, Verhandeln, Prüfen …), zählt auch er:
+    // Die Wartenden sehen sonst eine eigene Uhr, die nicht zum Host passt (Lobby-Test 23.12.).
+    const w = this.weiter;
+    if (w && w.anzeigeMs !== null) {
+      // Ohne die Kulanz: Die Uhr zeigt die Zeit des Spiels, nicht die Nachsicht des Hosts.
+      const ablauf: Frist = {
+        name: w.schluessel,
+        dauerMs: w.anzeigeMs,
+        endet: w.endet !== null ? w.endet - ABLAUF_KULANZ_MS : null,
+        restMs: Math.max(0, w.restMs - ABLAUF_KULANZ_MS),
+      };
+      if (!laengste || rest(ablauf) > rest(laengste)) laengste = ablauf;
     }
     if (!laengste) return null;
     return {
@@ -656,7 +671,12 @@ export class HostSitzung implements Sitzung {
   private planeWeiter(): void {
     const z = this.zustand;
     const ablauf = z ? ablaufVon(z) : null;
-    const plan: { schluessel: string; dauerMs: number; aktion: PartieAktion } | null = !z
+    const plan: {
+      schluessel: string;
+      dauerMs: number;
+      aktion: PartieAktion;
+      anzeigeMs?: number;
+    } | null = !z
       ? null
       : z.phase === 'zwischenstand'
         ? {
@@ -671,6 +691,7 @@ export class HostSitzung implements Sitzung {
           ? {
               schluessel: `spiel:${z.rundeIndex}:${ablauf.name}`,
               dauerMs: ablauf.timerMs + ABLAUF_KULANZ_MS,
+              anzeigeMs: ablauf.timerMs,
               aktion: { typ: 'runde', aktion: { typ: 'weiter' } },
             }
           : null;
@@ -684,7 +705,13 @@ export class HostSitzung implements Sitzung {
       this.weiter = null;
       return;
     }
-    weiter ??= { schluessel: plan.schluessel, endet: null, restMs: plan.dauerMs, abbrechen: null };
+    weiter ??= {
+      schluessel: plan.schluessel,
+      endet: null,
+      restMs: plan.dauerMs,
+      abbrechen: null,
+      anzeigeMs: plan.anzeigeMs ?? null,
+    };
     this.weiter = weiter;
     if (z.pausiert && weiter.endet !== null) {
       weiter.abbrechen?.();

@@ -9,7 +9,14 @@ import type { Durchgang } from '@/engine/minispiel';
 import { Schrift } from '@/ui/Schrift';
 import { textAufFlaeche } from '@/ui/tokens';
 
-export function DurchgangZeile({ durchgang }: { durchgang: Durchgang | null }) {
+export function DurchgangZeile({
+  durchgang,
+  verkleinern = 1,
+}: {
+  durchgang: Durchgang | null;
+  /** Lobby: kleiner, wenn das Schild neben Chips und Knöpfen wenig Platz hat. */
+  verkleinern?: number;
+}) {
   const { t } = useTranslation();
   if (!durchgang) return null;
   return (
@@ -19,6 +26,7 @@ export function DurchgangZeile({ durchgang }: { durchgang: Durchgang | null }) {
       art="klein"
       farbe={textAufFlaeche}
       numberOfLines={1}
+      verkleinern={verkleinern}
       adjustsFontSizeToFit
       minimumFontScale={0.7}
       testID="partie-durchgang"

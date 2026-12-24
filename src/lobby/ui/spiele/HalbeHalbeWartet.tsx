@@ -1,14 +1,11 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { HALBE_HALBE } from '@/engine/scoring';
 import type { ansicht as halbeAnsicht, HalbeHalbeZustand } from '@/games/halbeHalbe/logic';
 import { GruppenListe } from '@/games/halbeHalbe/ui/HalbeHalbeRunde';
 import { WahlKarteVorne } from '@/games/halbeHalbe/ui/WahlKarte';
 import { BandBlock, Block } from '@/partie/ui/gemeinsam';
-import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { Schrift } from '@/ui/Schrift';
-import { Timer } from '@/ui/Timer';
 import { abstand } from '@/ui/tokens';
 
 import type { WartetProps } from '../LobbySpiel';
@@ -20,7 +17,6 @@ import type { WartetProps } from '../LobbySpiel';
  */
 export function HalbeHalbeWartet({ ansicht, zustand, ich, spieler }: WartetProps) {
   const { t } = useTranslation();
-  const lobby = useLobbyZug();
   const a = ansicht as ReturnType<typeof halbeAnsicht>;
   if (a.schritt === 'aufteilen') {
     // Die eigene Gruppe hat schon festgelegt; die anderen stellen noch ein.
@@ -31,14 +27,6 @@ export function HalbeHalbeWartet({ ansicht, zustand, ich, spieler }: WartetProps
             <View style={styles.flex}>
               <Schrift art="ueberschrift">{t('halbeHalbe.aufteilenWarten')}</Schrift>
             </View>
-            <Timer
-              key={`aufteilen-${a.runde}`}
-              dauerMs={HALBE_HALBE.aufteilenMs}
-              laeuft={!(lobby?.pausiert ?? false)}
-              groesse={56}
-              gefuellt
-              testID="hh-timer"
-            />
           </View>
         </BandBlock>
         <GruppenListe offen={a} spieler={spieler} ich={ich} />
@@ -54,14 +42,6 @@ export function HalbeHalbeWartet({ ansicht, zustand, ich, spieler }: WartetProps
           <View style={styles.flex}>
             <Schrift art="ueberschrift">{t('halbeHalbe.warten')}</Schrift>
           </View>
-          <Timer
-            key={`fordern-${a.runde}`}
-            dauerMs={HALBE_HALBE.waehlenMs}
-            laeuft={!(lobby?.pausiert ?? false)}
-            groesse={56}
-            gefuellt
-            testID="hh-timer"
-          />
         </View>
       </BandBlock>
       {eigene !== undefined ? (

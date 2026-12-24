@@ -649,6 +649,7 @@
     "fehlerText": "Die Anzeige ist kurz abgestürzt. Die Partie läuft weiter.",
     "fehlerNeu": "Neu anzeigen",
     "rundeKurz": "Runde {{nummer}}/{{anzahl}}",
+    "rundeZahl": "{{nummer}}/{{anzahl}}",
     "raumErstellen": "Raum erstellen",
     "probeTitel": "Probe-Lobby",
     "probeText": "Die Verbindung zwischen echten Handys fehlt noch. Deine Mitspieler sind hier Test-Figuren, die von selbst spielen.",

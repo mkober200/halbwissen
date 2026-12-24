@@ -380,6 +380,21 @@ describe('Partie in der Lobby (SPEC 18.4)', () => {
     expect(host.verbindung.sicht().uhr).toBeNull();
   });
 
+  it('zeigt Wartenden auch einen Ablauf für alle, z. B. den nächsten Hinweis (Lobby-Test 23.12.)', async () => {
+    const w = testwelt(3, { erstesSpiel: 'fuenfHinweise', joker: false });
+    const { host, gaeste } = await w.raumMit(3);
+    await insSpiel(w, host);
+    expect(vollerZustand(host)?.runde?.id).toBe('fuenfHinweise');
+    await w.vor(5_000);
+    // Beim Raten gibt es keine Frist pro Spieler, nur den Hinweis-Takt des Hosts (ohne Kulanz).
+    for (const handy of [host, ...gaeste]) {
+      expect(handy.verbindung.sicht().uhr).toMatchObject({
+        dauerMs: 15_000,
+        endet: w.uhr.jetzt() + 10_000,
+      });
+    }
+  });
+
   it('hält in der Pause alle Timer an (SPEC 4.6)', async () => {
     const w = testwelt(3, { erstesSpiel: 'werVonUns', joker: false });
     const { host, gaeste } = await w.raumMit(3);

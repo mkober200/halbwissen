@@ -150,7 +150,10 @@ export function JokerErklaerung({
  */
 export function jokerAnsage(t: TFunction, z: PartieZustand, e: JokerEinsatz): string {
   const name = spielerMitId(z.spieler, e.spieler).name;
-  if (jokerVerdeckt(z, e)) return t(`joker.typ.${e.typ}.ansageOhneZiel`, { name });
+  // In der Lobby fehlt der Gegner im öffentlichen Stand, solange er verdeckt ist (Lobby-Test 23.12.:
+  // vorher „Emil wollte  bestehlen …“ schon vor der Runde).
+  if (jokerVerdeckt(z, e) || (JOKER_MIT_ZIEL.has(e.typ) && e.ziel === undefined))
+    return t(`joker.typ.${e.typ}.ansageOhneZiel`, { name });
   const ziel = e.ziel ? spielerMitId(z.spieler, e.ziel).name : '';
   const spielName = (id: string | undefined) =>
     id && id in KARTEN ? t(KARTEN[id as keyof typeof KARTEN].name) : '';

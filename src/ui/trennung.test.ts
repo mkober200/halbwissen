@@ -2,6 +2,7 @@ import de from '@/i18n/de.json';
 
 import {
   faktorFuerLaengstesWort,
+  faktorFuerZeile,
   OHNE_TRENNSTELLE,
   TRENNSTELLEN,
   trenneName,
@@ -73,5 +74,15 @@ describe('faktorFuerLaengstesWort', () => {
     const f = faktorFuerLaengstesWort('Galápagos-Riesenschildkröte', 200, 22);
     expect(f).toBeCloseTo(14 / 17);
     expect(zeichenProZeile(200, 22 * f)).toBeGreaterThanOrEqual(17);
+  });
+});
+
+describe('faktorFuerZeile (Rundenschild der Lobby)', () => {
+  it('lässt passenden Text in voller Größe und verkleinert zu langen', () => {
+    expect(faktorFuerZeile('1/6', 100, 17)).toBe(1);
+    const f = faktorFuerZeile('Runde 10/10', 100, 17);
+    expect(f).toBeGreaterThan(0.8);
+    expect(f).toBeLessThan(1);
+    expect(faktorFuerZeile('Runde 10/10', 0, 17)).toBe(0);
   });
 });

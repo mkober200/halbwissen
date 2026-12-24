@@ -58,9 +58,12 @@ import {
   akzentFlaeche,
   neutralFlaeche,
   saeulenFlaeche,
+  schriftgroesse,
   textAufFlaeche,
   TIPPFLAECHE_MIN,
 } from '@/ui/tokens';
+import { faktorFuerZeile } from '@/ui/trennung';
+import { useSchriftFaktor } from '@/ui/zugang';
 
 import { entferneAusLobby, sendeLobby, starteLobbyPartie } from '../store';
 import { LobbyJokerLeiste } from './LobbyJoker';
@@ -115,6 +118,10 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
   const [gemeldet, setGemeldet] = useState<string | null>(null);
   const rand = useSafeAreaInsets();
   const { width } = useFenster();
+  // So breit darf das Rundenschild neben Chips und Knöpfen werden (Lobby-Test 23.12.: auf
+  // schmalen Handys schoben sich die Chips über „Runde 10/…“).
+  const [schildPlatz, setSchildPlatz] = useState<number | null>(null);
+  const schriftFaktor = useSchriftFaktor();
   useHintergrundmusik(true);
 
   const partie = sicht.partie;
@@ -211,6 +218,22 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
           ? t('partie.finale')
           : // Kurz, damit neben Chips, Musik, „?“ und Menü alles in eine Zeile passt.
             t('lobby.rundeKurz', { nummer: partie.rundeIndex + 1, anzahl: partie.plan.length });
+  const durchgang = partie.runde?.durchgang ?? null;
+  const durchgangText = durchgang
+    ? t(`partie.durchgang.${durchgang.art}`, { nummer: durchgang.nummer, anzahl: durchgang.anzahl })
+    : '';
+  // Reicht der Platz nicht, steht nur „10/12“ da, und die Schrift wird etwas kleiner.
+  const innen = schildPlatz === null ? null : schildPlatz - 2 * PILLE_RAND;
+  const passt = (text: string, pt: number) =>
+    innen === null ? 1 : faktorFuerZeile(text, innen, pt * schriftFaktor);
+  const istRunde =
+    partie.phase !== 'stechen' && partie.phase !== 'endstand' && plan?.id !== 'finale';
+  const zeigeTitel =
+    istRunde && passt(titel, schriftgroesse.text) < TITEL_MIN
+      ? t('lobby.rundeZahl', { nummer: partie.rundeIndex + 1, anzahl: partie.plan.length })
+      : titel;
+  const titelKleiner = Math.max(TITEL_MIN, passt(zeigeTitel, schriftgroesse.text));
+  const durchgangKleiner = Math.max(0.7, passt(durchgangText, schriftgroesse.minimum));
 
   // Kopfband wie im Ein-Handy-Modus: Säulenfarbe, sobald das Spiel feststeht, Signalrot im Finale.
   const rundenSchluessel = `${partie.rundeIndex}-${plan?.id ?? ''}`;
@@ -248,18 +271,25 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
         >
           <View style={{ backgroundColor: band.basis, paddingTop: rand.top }}>
             <View style={styles.kopf}>
-              <View style={styles.titel} accessible accessibilityRole="header">
+              <View
+                style={styles.titel}
+                accessible
+                accessibilityRole="header"
+                accessibilityLabel={durchgangText ? `${titel}, ${durchgangText}` : titel}
+                onLayout={(e) => setSchildPlatz(Math.round(e.nativeEvent.layout.width))}
+              >
                 <View style={[styles.pille, { backgroundColor: band.kante }]}>
                   <View style={styles.pilleText}>
                     <Schrift
                       art="textFett"
                       farbe={textAufFlaeche}
                       numberOfLines={1}
+                      verkleinern={titelKleiner}
                       testID="partie-runde"
                     >
-                      {titel}
+                      {zeigeTitel}
                     </Schrift>
-                    <DurchgangZeile durchgang={partie.runde?.durchgang ?? null} />
+                    <DurchgangZeile durchgang={durchgang} verkleinern={durchgangKleiner} />
                   </View>
                 </View>
                 {partie.pausiert ? (
@@ -958,6 +988,11 @@ function Inhalt({
   }
 }
 
+/** Innenrand des Rundenschilds links und rechts. */
+const PILLE_RAND = abstand.m - 2;
+/** So weit darf „Runde 10/12“ kleiner werden (17 auf 15 pt, SPEC 16.3), sonst steht nur „10/12“ da. */
+const TITEL_MIN = schriftgroesse.minimum / schriftgroesse.text;
+
 const styles = StyleSheet.create({
   wurzel: { flex: 1 },
   kopf: {
@@ -970,18 +1005,19 @@ const styles = StyleSheet.create({
     maxWidth: INHALT_MAX,
     alignSelf: 'center',
   },
-  titel: { flex: 1, alignItems: 'flex-start', gap: 2 },
+  titel: { flex: 1, minWidth: 0, alignItems: 'flex-start', gap: 2 },
   pille: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: abstand.xs + 2,
     minHeight: 36,
-    paddingHorizontal: abstand.m - 2,
+    maxWidth: '100%',
+    paddingHorizontal: PILLE_RAND,
     // Mit der Durchgang-Zeile ist das Schild zweizeilig und braucht oben und unten etwas Luft.
     paddingVertical: 3,
     borderRadius: 18,
   },
-  pilleText: { flexShrink: 1 },
+  pilleText: { flexShrink: 1, minWidth: 0 },
   chips: {
     minHeight: 36,
     justifyContent: 'center',
