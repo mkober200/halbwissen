@@ -322,15 +322,18 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
       {/* Die richtigen Antworten kurz in einer Zeile pro Frage, damit die Spieler darunter Platz haben. */}
       <View style={styles.loesungen}>
         {fragen.map((f, i) => (
-          <Schrift key={i} art="klein" numberOfLines={sehrEng ? 1 : 2}>
-            {/* Sehr knapp steht nur die Antwort da, damit sie nicht abgeschnitten wird. */}
-            <Schrift art="klein" gedaempft>
-              {sehrEng ? `${i + 1}. ` : `${i + 1}. ${f.frage} `}
-            </Schrift>
+          // Die Antwort steht immer ganz da; gekürzt wird nur die Frage darüber (Durchspieltest 9z:
+          // eine lange Frage schnitt die Lösung ab). Sehr knapp steht nur die Antwort da.
+          <View key={i} testID={`fg-loesung-${i}`}>
+            {sehrEng ? null : (
+              <Schrift art="klein" gedaempft numberOfLines={1}>
+                {`${i + 1}. ${f.frage}`}
+              </Schrift>
+            )}
             <Schrift art="klein" style={styles.fett}>
-              {`${BUCHSTABEN[f.richtig]}: ${f.optionen[f.richtig]}`}
+              {`${sehrEng ? `${i + 1}. ` : ''}${BUCHSTABEN[f.richtig]}: ${f.optionen[f.richtig]}`}
             </Schrift>
-          </Schrift>
+          </View>
         ))}
       </View>
       <Zeilen>

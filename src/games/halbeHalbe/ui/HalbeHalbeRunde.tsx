@@ -422,7 +422,16 @@ function Aufloesung(props: Props) {
   const reduziert = useBewegungReduziert();
   const offen = ansicht(z);
   const chips = offen.verlauf[offen.verlauf.length - 1] ?? {};
-  const einig = offen.gruppen.filter((g) => g.ausgang === 'geteilt').length;
+  // Wer keine Karte gelegt hat, hat nicht geteilt und bekommt nichts (DECISIONS.md
+  // „Entscheidungen nach dem Lobby-Test“, b): Solche Gruppen zählen nicht als „geteilt“.
+  const ohneKarte = (g: (typeof offen.gruppen)[number]) =>
+    g.spieler.filter((id) => offen.keineKarte.includes(id));
+  const ausgangVon = (g: (typeof offen.gruppen)[number]) => {
+    if (g.ausgang !== 'geteilt') return g.ausgang;
+    const ohne = ohneKarte(g).length;
+    return ohne === 0 ? 'geteilt' : ohne === g.spieler.length ? 'ohneKarte' : 'teilsOhneKarte';
+  };
+  const einig = offen.gruppen.filter((g) => ausgangVon(g) === 'geteilt').length;
   const gesamt = offen.gruppen.reduce((n, g) => n + g.spieler.length, 0);
   // Wie viele Karten schon offen liegen (alle, wenn Bewegung reduziert ist).
   const [offenZahl, setOffenZahl] = useState(reduziert ? gesamt : 0);
@@ -463,9 +472,12 @@ function Aufloesung(props: Props) {
             <Block key={g.spieler.join('-')} eng>
               <Schrift art="klein" gedaempft={!fertig} mittig testID={`hh-ausgang-${g.spieler[0]}`}>
                 {fertig && g.ausgang
-                  ? t(`halbeHalbe.${zwei ? 'ausgangKurz' : 'ausgang'}.${g.ausgang}`, {
+                  ? t(`halbeHalbe.${zwei ? 'ausgangKurz' : 'ausgang'}.${ausgangVon(g)!}`, {
                       betrag: formatiereZahl(g.topf),
                       name: nehmer ? spielerMitId(spieler, nehmer).name : '',
+                      namen: ohneKarte(g)
+                        .map((id) => spielerMitId(spieler, id).name)
+                        .join(', '),
                     })
                   : t('halbeHalbe.topf', { betrag: formatiereZahl(g.topf) })}
               </Schrift>

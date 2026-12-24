@@ -3708,3 +3708,19 @@ Format pro Eintrag:
     - 1. Setze Chips auf den, der am schnellsten ist. 2. Oben stehen Symbole (Leicht 12, Mittel 16, Schwer 20), unten dieselben ohne eines. Merken musst du dir nichts. 3. Tippe oben an, was unten fehlt. 3-mal (am einen Handy ab 6 Spielern 2-mal). Die Zeiten werden zusammengezählt.
     - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Nicht alles geschafft: nichts. Schafft niemand alles, gewinnt, wer am meisten schafft. Wetten: richtig doppelt, falsch weg.
 - **Begründung:** Lars am 24.12.2026 auf die Fragen a bis p der Zusammenfassung des Lobby-Tests: „a2,b2,c3,d2,e2,f1,g …,h2 aber 7 sekunden,i2,j2,k1,l2,m2,n2,o2,p2“, zu g: „g sollte man 30 sekunden haben aber da sollte das wie bei den anderen spoielen sein“. Bei h hatte die Empfehlung 8 Sekunden genannt; Lars wollte 7.
+
+## 2026-12-24 · Lobby: Uhren der Spielleitung hängen
+
+- **Betrifft:** `src/net/HostSitzung.ts` (Fristen und Abläufe beim Host), `src/net/sitzung.ts`, DECISIONS „Lobby: Der Host führt“
+- **Entscheidung:** Ob eine Frist abgelaufen ist, entscheidet beim Host die Uhrzeit, nicht der Wecker (`setTimeout`). Klingelt der Wecker zu früh, wartet die Frist den Rest ab; dasselbe gilt für Abläufe für alle (Zwischenstand, Countdown im Spiel). Klingelt er mehr als 2 Sekunden zu spät, hing das Handy der Spielleitung (Bildschirm aus, App im Hintergrund, Emulator verdeckt): Dann wartet die Frist noch 1,5 Sekunden, damit die Eingaben, die in der Zwischenzeit angekommen sind, vorher zählen. Erst danach gilt „keine Antwort“.
+- **Begründung:** Durchspieltest von Testversion 9z am 24.12.2026 (Spielleitung Android-Emulator, Mitspieler im Browser): Phasen endeten zu früh oder sofort, bei 12 Spielern hatten alle zehn Mitspieler bei Frage 2 „keine Antwort“, obwohl sie getippt hatten, und das Handy der Spielleitung blieb auf „Noch 0 Sekunden“ stehen. Die Spiellogik selbst lief im Test über mehrere Runden, Partien und Revanchen ohne Fehler, auch über die Firebase-Anbindung. Nachstellen ließ sich das Bild mit einem Handy, dessen Wecker hängen und danach alle auf einmal klingeln (die Antworten kamen erst nach dem Wecker an und zählten nicht) oder zu früh klingeln (`src/net/uhrHaenger.test.ts`).
+
+## 2026-12-24 · Funde aus dem Durchspieltest von 9z
+
+- **Betrifft:** Halbe-halbe (Auflösung), Joker „Zeit halbieren“ in der Lobby, Exot (Hinweis beim Schreiben), Fachgebiet (Lösungen in der Auflösung)
+- **Entscheidung:**
+  - **Halbe-halbe:** Eine Gruppe, in der jemand keine Karte gelegt hat, zählt nicht mehr als „geteilt“. Über ihr steht „Geteilt, aber ohne Karte gibt es nichts für Ben“ bzw. „Niemand hat eine Karte gelegt: keine Chips“ (zwei Spalten: „Nichts für Ben“, „Keine Karten, keine Chips“). Die Kopfzeile „x von y Gruppen haben geteilt“ zählt nur Gruppen, in denen alle mit Karte geteilt haben. Die Chips bleiben wie entschieden (b2).
+  - **Zeit halbieren in der Lobby:** Das Ziel eines Jokers ist bis zur Auflösung für alle verdeckt. Damit der Getroffene trotzdem „Mia hat deine Zeit halbiert!“ sieht (l2), steht in seiner eigenen Sicht, wer ihm die Zeit halbiert hat (`joker.halbiertVon`). Die anderen erfahren es weiter erst in der Auflösung.
+  - **Exot:** Der Hinweis beim Schreiben heißt „Je seltener, desto besser: Eine richtige Antwort, die sonst keiner hat, bringt die meisten Chips.“ Der alte Satz („Nur wer als Einziger …“) widersprach den +20 für doppelte Antworten.
+  - **Fachgebiet:** In der Auflösung steht die richtige Antwort immer ganz da, in einer eigenen Zeile. Gekürzt wird nur die Frage darüber.
+- **Begründung:** Durchspieltest von Testversion 9z am 24.12.2026.

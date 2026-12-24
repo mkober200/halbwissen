@@ -20,6 +20,7 @@ import {
   verdopple,
 } from './joker';
 import type { Posten } from './posten';
+import { privateSicht } from './sicht';
 import {
   aktuellerPlan,
   jokerFensterOffen,
@@ -267,6 +268,18 @@ describe('Zeit halbieren', () => {
     expect(jokerTimer(15_000, 's2', halbiert)).toBe(8_000);
     expect(jokerTimer(30_000, 's3', halbiert)).toBe(30_000);
     expect(jokerTimer(null, 's2', halbiert)).toBeNull();
+  });
+
+  it('Lobby: Nur der Getroffene erfährt vor der Auflösung, wer seine Zeit halbiert hat (Durchspieltest 9z)', () => {
+    let z = mitSpiel(
+      mitKarte(lobbyGezogen(['s1', 's2', 's3', 's4']), 'zeitHalbieren'),
+      'fachgebiet',
+    );
+    z = tu(z, { typ: 'joker', spieler: 's1', ziel: 's2' });
+    expect(oeffentlicherZustand(z).joker.runde[0]).not.toHaveProperty('ziel');
+    expect(privateSicht(z, 's2').joker.halbiertVon).toBe('s1');
+    expect(privateSicht(z, 's3').joker.halbiertVon).toBeNull();
+    expect(privateSicht(z, 's1').joker.halbiertVon).toBeNull();
   });
 
   it('wirkt nicht doppelt auf denselben Gegner', () => {

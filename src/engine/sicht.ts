@@ -11,6 +11,7 @@ import {
   type JokerTyp,
   diebPaare,
   nochZiehen,
+  zeitHalbiertVon,
 } from './joker';
 import type { Ablauf, Zug } from './minispiel';
 import {
@@ -151,6 +152,12 @@ export type PrivateSicht = {
      * Ergebnis klauen“). Nur er selbst erfährt es vor dem Zwischenstand.
      */
     bestiehlt: SpielerId | null;
+    /**
+     * Wer diesem Spieler in dieser Runde die Zeit halbiert hat. Nur er selbst erfährt es vor der
+     * Auflösung, für den Hinweis „Mia hat deine Zeit halbiert!“ (DECISIONS.md „Entscheidungen nach
+     * dem Lobby-Test“, l).
+     */
+    halbiertVon: SpielerId | null;
   };
   zug: Zug | null;
   /** Private Sicht des laufenden Spiels (`privat` der Rundenlogik). */
@@ -174,6 +181,7 @@ export function privateSicht(z: PartieZustand, spieler: SpielerId): PrivateSicht
       sperre: jokerSperre(z, spieler),
       ziele: jokerZiele(z, spieler),
       bestiehlt: diebPaare(z.joker)[spieler] ?? null,
+      halbiertVon: zeitHalbiertVon(z.joker).get(spieler) ?? null,
     },
     zug: zugVon(z, spieler),
     runde:

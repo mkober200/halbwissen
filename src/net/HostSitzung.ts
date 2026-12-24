@@ -33,7 +33,10 @@ import type { AnHost, FristNachricht } from './protokoll';
 import {
   type Frist,
   ABLAUF_KULANZ_MS,
+  HAENGER_MS,
   KULANZ_MS,
+  NACHFRIST_MS,
+  UHR_TOLERANZ_MS,
   type LobbySicht,
   OFFLINE_RAUS_MS,
   SICHERN_NACH_MS,
@@ -44,7 +47,11 @@ import {
 } from './sitzung';
 import type { Uhr } from './uhr';
 
-type LaufendeFrist = Frist & { abbrechen: (() => void) | null };
+type LaufendeFrist = Frist & {
+  abbrechen: (() => void) | null;
+  /** Die Nachfrist nach einem Hänger der Spielleitung ist schon gewährt (`HAENGER_MS`). */
+  nachgefasst?: boolean;
+};
 
 export type HostOptionen = {
   dienst: LobbyDienst;
@@ -649,6 +656,20 @@ export class HostSitzung implements Sitzung {
   private fristAbgelaufen(id: SpielerId, name: string): void {
     const frist = this.fristen.get(id);
     if (this.geschlossen || !frist || frist.name !== name || !this.zustand) return;
+    if (frist.endet !== null) {
+      // Die Uhr des Handys entscheidet, nicht der Wecker (DECISIONS.md „Lobby: Uhren der
+      // Spielleitung hängen“): Kommt er zu früh, wartet die Frist den Rest ab.
+      const spaet = this.uhr.jetzt() - (frist.endet + KULANZ_MS);
+      if (spaet < -UHR_TOLERANZ_MS || (spaet > HAENGER_MS && !frist.nachgefasst)) {
+        // Kommt er viel zu spät, hing dieses Handy (Bildschirm aus, App im Hintergrund):
+        // Erst die Eingaben annehmen, die inzwischen angekommen sind, dann erst ablaufen.
+        if (spaet > 0) frist.nachgefasst = true;
+        frist.abbrechen = this.uhr.nach(spaet < 0 ? -spaet : NACHFRIST_MS, () =>
+          this.fristAbgelaufen(id, name),
+        );
+        return;
+      }
+    }
     this.fristen.delete(id);
     const aktion = { typ: 'zeitAbgelaufen' as const, spieler: id };
     const ergebnis = this.wende(
@@ -723,11 +744,19 @@ export class HostSitzung implements Sitzung {
     } else if (!z.pausiert && weiter.endet === null) {
       weiter.endet = jetzt + weiter.restMs;
       const { schluessel, aktion } = plan;
-      weiter.abbrechen = this.uhr.nach(weiter.restMs, () => {
-        if (this.weiter?.schluessel !== schluessel) return;
+      const ablaufen = () => {
+        const w = this.weiter;
+        if (w?.schluessel !== schluessel || w.endet === null) return;
+        // Zu früh geweckt: den Rest abwarten (DECISIONS.md „Lobby: Uhren der Spielleitung hängen“).
+        const rest = w.endet - this.uhr.jetzt();
+        if (rest > UHR_TOLERANZ_MS) {
+          w.abbrechen = this.uhr.nach(rest, ablaufen);
+          return;
+        }
         this.weiter = null;
         if (!this.geschlossen) this.wende(aktion);
-      });
+      };
+      weiter.abbrechen = this.uhr.nach(weiter.restMs, ablaufen);
     }
   }
 

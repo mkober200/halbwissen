@@ -1072,6 +1072,7 @@ describe('Fünf Hinweise auf dem eigenen Handy (DECISIONS.md „Fünf Hinweise i
             sperre: null,
             ziele: [],
             bestiehlt: null,
+            halbiertVon: null,
           },
           zug: null,
           runde: {},
@@ -1344,6 +1345,26 @@ describe('Halbe-halbe auf dem eigenen Handy (DECISIONS.md „Halbe-halbe in der 
     for (let i = 0; i < 8; i += 1) await vor(1_100);
     expect(screen.getByText(/Spieler A nimmt den ganzen Topf/)).toBeOnTheScreen();
     expect(screen.getByTestId('hh-ergebnis')).toHaveTextContent(/von \d Gruppen/);
+  });
+
+  it('Auflösung: Wer keine Karte legt, hat nicht geteilt (Durchspieltest 9z)', async () => {
+    let z = gleich(tu(start(), { typ: 'weiter' }));
+    const [erste, zweite] = halbeAnsicht(z).gruppen.map((g) => g.spieler) as [string[], string[]];
+    // Gruppe 1: einer teilt, der Rest legt keine Karte. Gruppe 2 und weitere: niemand legt eine.
+    z = tu(z, { typ: 'waehlen', spieler: erste[0]!, wahl: 'teilen' });
+    for (const id of halbeHalbe.schritt(z).offen) z = tu(z, { typ: 'zeitAbgelaufen', spieler: id });
+    expect(z.schritt).toBe('aufloesung');
+    await zeige(HalbeHalbeRunde, halbeHalbe.lokal!(z, erste[0]!), erste[0]!);
+    for (let i = 0; i < 10; i += 1) await vor(1_100);
+    const name = (id: string) => SPIELER.find((s) => s.id === id)!.name;
+    expect(screen.getByTestId(`hh-ausgang-${erste[0]}`)).toHaveTextContent(
+      new RegExp(`Geteilt, aber ohne Karte gibt es nichts für ${name(erste[1]!)}`),
+    );
+    expect(screen.getByTestId(`hh-ausgang-${zweite[0]}`)).toHaveTextContent(
+      'Niemand hat eine Karte gelegt: keine Chips',
+    );
+    expect(screen.queryByText(/wie abgesprochen/)).toBeNull();
+    expect(screen.getByTestId('hh-ergebnis')).toHaveTextContent(/^0 von \d Gruppen/);
   });
 });
 

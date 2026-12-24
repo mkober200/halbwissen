@@ -141,19 +141,24 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
   // Joker dieser Runde für die Chip-Anzeigen (SPEC 8).
   const jokerRunde = partie?.joker.runde;
   const jokerSpieler = partie?.spieler;
-  const jokerWirkung = useMemo(
-    () => ({
-      halbiert: halbierteZeit(jokerRunde ? { runde: jokerRunde } : undefined),
+  // Wer mir die Zeit halbiert hat, steht bis zur Auflösung nur in meiner eigenen Sicht: Das Ziel
+  // ist für alle anderen verdeckt (Durchspieltest 9z).
+  const meineId = sicht.ich;
+  const meinHalbierer = sicht.privat?.joker.halbiertVon ?? null;
+  const jokerWirkung = useMemo(() => {
+    const von = new Map(zeitHalbiertVon(jokerRunde ? { runde: jokerRunde } : undefined));
+    if (meinHalbierer) von.set(meineId, meinHalbierer);
+    return {
+      halbiert: new Set([
+        ...halbierteZeit(jokerRunde ? { runde: jokerRunde } : undefined),
+        ...von.keys(),
+      ]),
       halbiertVon: new Map(
-        [...zeitHalbiertVon(jokerRunde ? { runde: jokerRunde } : undefined)].map(([ziel, von]) => [
-          ziel,
-          jokerSpieler?.find((s) => s.id === von)?.name ?? '',
-        ]),
+        [...von].map(([ziel, wer]) => [ziel, jokerSpieler?.find((s) => s.id === wer)?.name ?? '']),
       ),
       doppelt: doppelterEinsatz(jokerRunde ? { runde: jokerRunde } : undefined),
-    }),
-    [jokerRunde, jokerSpieler],
-  );
+    };
+  }, [jokerRunde, jokerSpieler, meineId, meinHalbierer]);
 
   // Neuer Bildschirm (Phase, Runde, Schritt oder eigener Zug): Die Scrollfläche beginnt wieder oben
   // (DECISIONS.md „Nichts bleibt oben abgeschnitten“). Im eigenen Zug bleibt sie stehen.

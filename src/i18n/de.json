@@ -1765,7 +1765,7 @@
   },
   "exot": {
     "buchstabeA11y": "Anfangsbuchstabe {{buchstabe}}",
-    "hinweis": "Je seltener, desto besser: Nur wer als Einziger eine richtige Antwort hat, bekommt Chips.",
+    "hinweis": "Je seltener, desto besser: Eine richtige Antwort, die sonst keiner hat, bringt die meisten Chips.",
     "eingabe": "Deine Antwort mit {{buchstabe}}",
     "nichts": "Weiß nichts",
     "abgeben": "Abgeben",
@@ -1935,12 +1935,16 @@
     "ausgang": {
       "geteilt": "Alle haben geteilt, wie abgesprochen",
       "genommen": "{{name}} nimmt den ganzen Topf: {{betrag}}",
-      "leer": "Mehrere haben genommen: alle gehen leer aus"
+      "leer": "Mehrere haben genommen: alle gehen leer aus",
+      "teilsOhneKarte": "Geteilt, aber ohne Karte gibt es nichts für {{namen}}",
+      "ohneKarte": "Niemand hat eine Karte gelegt: keine Chips"
     },
     "ausgangKurz": {
       "geteilt": "Geteilt wie abgesprochen",
       "genommen": "{{name}} nimmt {{betrag}}",
-      "leer": "Alle gehen leer aus"
+      "leer": "Alle gehen leer aus",
+      "teilsOhneKarte": "Nichts für {{namen}}",
+      "ohneKarte": "Keine Karten, keine Chips"
     },
     "verdecktKurz": "Verdeckt",
     "verdeckt": "Karte liegt verdeckt",

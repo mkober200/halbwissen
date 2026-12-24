@@ -74,6 +74,16 @@ export type PartieAnleger = (einrichtung: {
 /** So viel länger wartet der Host nach Ablauf einer Frist, damit knappe Eingaben noch zählen. */
 export const KULANZ_MS = 1_500;
 /**
+ * Läuft der Wecker einer Frist so viel später ab als geplant, hing die Spielleitung (Bildschirm
+ * aus, App im Hintergrund, Emulator verdeckt). Dann wartet sie noch `NACHFRIST_MS`, damit die
+ * Eingaben, die inzwischen angekommen sind, vorher zählen (DECISIONS.md „Lobby: Uhren der
+ * Spielleitung hängen“).
+ */
+export const HAENGER_MS = 2_000;
+export const NACHFRIST_MS = 1_500;
+/** So viel zu früh darf ein Wecker klingeln, ohne dass die Frist den Rest abwartet. */
+export const UHR_TOLERANZ_MS = 50;
+/**
  * Der Zwischenstand geht beim Host von selbst weiter: nach dem Trommelwirbel (2 s, wie `bewegung.trommelwirbel`) und den
  * 5 Sekunden aus SPEC 4.4.
  */
