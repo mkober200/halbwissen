@@ -19,7 +19,10 @@ import { abstand, saeulenFlaeche, textAufFlaeche } from '@/ui/tokens';
 const ABSCHNITTE = [
   { id: 'worum', absaetze: ['anleitung.worum.p1', 'anleitung.worum.p2'] },
   { id: 'saeulen', absaetze: [] },
-  { id: 'modi', absaetze: ['anleitung.modi.p1', 'anleitung.modi.p2', 'anleitung.modi.p3'] },
+  {
+    id: 'modi',
+    absaetze: ['anleitung.modi.p1', 'anleitung.modi.p2', 'anleitung.modi.p3', 'anleitung.modi.p4'],
+  },
   {
     id: 'ablauf',
     absaetze: [
@@ -28,6 +31,11 @@ const ABSCHNITTE = [
       'anleitung.ablauf.p3',
       'anleitung.ablauf.p4',
       'anleitung.ablauf.p5',
+      'anleitung.ablauf.p6',
+      'anleitung.ablauf.p7',
+      'anleitung.ablauf.p8',
+      'anleitung.ablauf.p9',
+      'anleitung.ablauf.p10',
     ],
   },
   {
@@ -38,12 +46,37 @@ const ABSCHNITTE = [
       'anleitung.chips.p3',
       'anleitung.chips.p4',
       'anleitung.chips.p5',
-      'anleitung.chips.p6',
     ],
   },
   { id: 'plaetze', absaetze: ['anleitung.plaetze.p1'] },
-  { id: 'joker', absaetze: ['anleitung.joker.p1', 'anleitung.joker.p2', 'anleitung.joker.p3'] },
-  { id: 'chaos', absaetze: ['anleitung.chaos.p1', 'anleitung.chaos.p2', 'anleitung.chaos.p3'] },
+  {
+    id: 'joker',
+    absaetze: [
+      'anleitung.joker.p1',
+      'anleitung.joker.p2',
+      'anleitung.joker.p3',
+      'anleitung.joker.p4',
+      'anleitung.joker.p5',
+      'anleitung.joker.p6',
+    ],
+  },
+  {
+    id: 'chaos',
+    absaetze: [
+      'anleitung.chaos.p1',
+      'anleitung.chaos.p2',
+      'anleitung.chaos.p3',
+      'anleitung.chaos.p4',
+      'anleitung.chaos.p5',
+      'anleitung.chaos.p6',
+      'anleitung.chaos.p7',
+    ],
+  },
+  { id: 'finale', absaetze: ['anleitung.finale.p1', 'anleitung.finale.p2'] },
+  {
+    id: 'ende',
+    absaetze: ['anleitung.ende.p1', 'anleitung.ende.p2', 'anleitung.ende.p3', 'anleitung.ende.p4'],
+  },
   {
     id: 'zeitrennen',
     absaetze: [
@@ -51,6 +84,8 @@ const ABSCHNITTE = [
       'anleitung.zeitrennen.p2',
       'anleitung.zeitrennen.p3',
       'anleitung.zeitrennen.p4',
+      'anleitung.zeitrennen.p5',
+      'anleitung.zeitrennen.p6',
     ],
   },
   {
@@ -65,6 +100,13 @@ const ABSCHNITTE = [
       'anleitung.sonderregeln.p7',
       'anleitung.sonderregeln.p8',
       'anleitung.sonderregeln.p9',
+      'anleitung.sonderregeln.p10',
+      'anleitung.sonderregeln.p11',
+      'anleitung.sonderregeln.p12',
+      'anleitung.sonderregeln.p13',
+      'anleitung.sonderregeln.p14',
+      'anleitung.sonderregeln.p15',
+      'anleitung.sonderregeln.p16',
     ],
   },
   {
@@ -72,18 +114,21 @@ const ABSCHNITTE = [
     absaetze: [
       'anleitung.lobby.p1',
       'anleitung.lobby.p2',
-      'anleitung.lobby.p2b',
-      'anleitung.lobby.p2c',
+      'anleitung.lobby.p3',
       'anleitung.lobby.p4',
       'anleitung.lobby.p5',
+      'anleitung.lobby.p6',
       'anleitung.lobby.p7',
       'anleitung.lobby.p8',
-      'anleitung.lobby.p6',
+      'anleitung.lobby.p9',
+      'anleitung.lobby.p10',
+      'anleitung.lobby.p11',
+      'anleitung.lobby.p12',
+      'anleitung.lobby.p13',
+      'anleitung.lobby.p14',
     ],
   },
-  { id: 'finale', absaetze: ['anleitung.finale.p1', 'anleitung.finale.p2'] },
   { id: 'erklaerungen', absaetze: ['anleitung.erklaerungen.p1'] },
-  { id: 'ende', absaetze: ['anleitung.ende.p1', 'anleitung.ende.p2', 'anleitung.ende.p3'] },
 ] as const;
 
 /** Die drei Stufen der Chips nach Platz mit je einer Spielerzahl, die für die Stufe steht. */

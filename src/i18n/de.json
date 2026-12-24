@@ -779,8 +779,8 @@
     "titel": "Anleitung",
     "worum": {
       "titel": "Worum geht es?",
-      "p1": "Jeder startet mit 1.000 Chips. Chips gibt es für Wissen, aber auch fürs Wetten, Bluffen und Durchschauen.",
-      "p2": "Wer wenig weiß, kann trotzdem gewinnen. Am Ende gewinnt, wer die meisten Chips hat."
+      "p1": "Jeder startet mit 1.000 Chips. Ihr spielt mehrere Minispiele hintereinander. Wer am Ende die meisten Chips hat, gewinnt.",
+      "p2": "Chips gibt es nicht nur für Wissen, sondern auch fürs Wetten, Bluffen und Geschick. Auch wer wenig weiß, kann gewinnen."
     },
     "saeulen": {
       "titel": "27 Minispiele in vier Säulen",
@@ -796,89 +796,116 @@
     "modi": {
       "titel": "So spielt ihr",
       "p1": "Ihr seid 3 bis 12 Spieler im selben Raum. Vier Spiele kommen erst ab 4 Spielern: „Wer von uns …?“, „Ganz ehrlich“, Exot und Einer Meinung. Zu dritt bleiben 23 Spiele.",
-      "p2": "Ein Handy: Es wird herumgereicht oder liegt in der Mitte. Geheimes siehst du erst, wenn du das Handy gedrückt hältst. Kein Internet nötig; ohne Vollversion muss das Handy nach zwei Partien ohne Internet einmal kurz online sein.",
-      "p3": "Lobby: Jeder spielt am eigenen Handy. Ihr tretet mit Code, QR-Code oder Link bei. Bis zu 100 Leute können zuschauen."
+      "p2": "Ein Handy: Ihr gebt das Handy herum oder legt es in die Mitte. Geheimes siehst du nur, solange du den Knopf gedrückt hältst.",
+      "p3": "Ihr braucht kein Internet. Ohne Vollversion muss das Handy nach zwei Partien ohne Internet einmal kurz online sein.",
+      "p4": "Lobby: Jeder spielt am eigenen Handy. Ihr kommt mit Code, QR-Code oder Link in den Raum. Bis zu 100 Leute können zuschauen."
     },
     "ablauf": {
-      "titel": "Ablauf einer Partie",
-      "p1": "Wählt die Schwierigkeit: Leicht, Mittel oder Schwer. Sie gilt für alle Wissensspiele, für „Was fehlt?“ (mehr Symbole) und für Buchstabensalat (längere Wörter). Der Schalter 18+ bringt spicy Fragen bei „Wer von uns …?“ und „Ganz ehrlich“, dazu ein paar Fragen rund um Party und Alkohol; das müsst ihr in jeder Partie neu bestätigen. Dann wählt die Länge: Kurz (6 Runden), Normal (8 Runden) oder Lang (10 Runden). Das Finale zählt jeweils mit. Darunter steht, wie lange es mit eurer Spielerzahl ungefähr dauert. Mit der Vollversion könnt ihr in den Hausregeln auch eine eigene Rundenzahl einstellen, mit oder ohne Finale; sind weniger Spiele an als Runden, kommen sie mit neuen Fragen noch einmal dran. Ist nur ein Spiel an, läuft es am Stück: Das Banner zählt weiter (zum Beispiel „Frage 4 von 9“), nach jeder Runde kommt der Zwischenstand, und der Bonus für den Besten des ganzen Spiels kommt einmal am Ende.",
-      "p2": "Jede Runde ist ein Minispiel. Eine Walze lost es aus (Tippen überspringt), danach erklärt eine Spielkarte, wie es geht. Hat jemand das Spiel noch nie gespielt, läuft vorher das Erklärvideo; Schließen führt zur Spielkarte. Kennen alle das Spiel schon, kommt nur ein kurzes Banner, außer in einer Chaos-Runde. Das „?“ zeigt die Anleitung jederzeit.",
-      "p3": "Nach jeder Runde seht ihr, wer Chips gewonnen oder verloren hat, und den Zwischenstand.",
-      "p4": "Hausregeln: Tippt beim Einrichten auf „Hausregeln ändern“. Dort könnt ihr die Joker ausschalten, Spiele oder ganze Säulen abwählen, das Tempo ändern (0,75×, normal oder 1,5× Zeit; wo die Zeit selbst die Aufgabe ist, bleibt sie gleich), die Startchips wählen (500, 1.000, 1.500 oder 2.000), die Chaos-Runden einstellen (Aus, Auto oder 1 bis 5) und einen Wortfilter für Schimpfwörter einschalten. Abgewählte Spiele kommen nie, auch nicht per Veto. Ohne Vollversion könnt ihr bis zu 5 Spiele abwählen, mit Vollversion so viele, wie ihr wollt, auch bis auf ein einziges Spiel. Ohne eigene Rundenzahl wird die Partie kürzer, wenn weniger Spiele an sind als Runden. Das Handy merkt sich die Hausregeln. In der Lobby stellt sie der Host ein, alle sehen sie im Warteraum. Übernimmt ein anderer die Spielleitung, gelten sie weiter.",
-      "p5": "Timer: In den letzten 5 Sekunden vibriert das Handy jede Sekunde (abschaltbar in den Einstellungen). Läuft die Zeit beim Wetten ab, setzt du nichts, darfst aber noch antworten. Beim Chipturm gibt es keine feste Zeit: Tippt 45 Sekunden lang niemand, ist der Zug vorbei und der Turm zählt, wie er steht. Jeder Tipp fängt die 45 Sekunden neu an, die Uhr erscheint erst in den letzten 15 Sekunden. Bei Innere Uhr hast du 30 Sekunden, um auf „Start“ zu tippen; sonst hast du diesmal keine Zeit gestoppt."
+      "titel": "So läuft eine Partie",
+      "p1": "Zuerst wählt ihr die Stufe: Leicht, Mittel oder Schwer. Sie gilt für alle Wissensspiele, für „Was fehlt?“ und für Buchstabensalat.",
+      "p2": "Dann wählt ihr die Länge: Kurz (6 Runden), Normal (8 Runden) oder Lang (10 Runden), jeweils mit Finale. Darunter steht, wie lange es ungefähr dauert.",
+      "p3": "Der Schalter 18+ bringt frechere Fragen bei „Wer von uns …?“ und „Ganz ehrlich“ und ein paar Fragen über Party und Alkohol. Das bestätigt ihr in jeder Partie neu.",
+      "p4": "Jede Runde ist ein Minispiel. Eine Walze lost es aus. Danach erklärt eine Spielkarte, wie es geht.",
+      "p5": "Kennt jemand das Spiel noch nicht, läuft vorher ein kurzes Erklärvideo. Kennen es alle, reicht meist ein kurzes Banner.",
+      "p6": "Nach jeder Runde seht ihr, wer Chips gewonnen oder verloren hat, und den Zwischenstand. Das „?“ oben zeigt jederzeit diese Anleitung.",
+      "p7": "Uhr: In den letzten 5 Sekunden vibriert das Handy. Ist die Zeit beim Wetten um, setzt du nichts, darfst aber noch antworten.",
+      "p8": "Hausregeln: Beim Einrichten unter „Hausregeln ändern“ könnt ihr zum Beispiel Joker ausschalten, Spiele abwählen, mehr oder weniger Zeit geben, die Startchips ändern, Chaos-Runden einstellen und einen Schimpfwort-Filter einschalten. Das Handy merkt sich alles. In der Lobby stellt der Host sie ein.",
+      "p9": "Abgewählte Spiele kommen nie dran. Ohne Vollversion könnt ihr bis zu 5 Spiele abwählen. Mit Vollversion so viele, wie ihr wollt, und ihr könnt eine eigene Rundenzahl einstellen.",
+      "p10": "Sind weniger Spiele an als Runden, wird die Partie kürzer. Mit eigener Rundenzahl kommen Spiele stattdessen mit neuen Fragen noch einmal. Ist nur ein Spiel an, spielt ihr es am Stück; der Bonus für den Besten kommt dann einmal am Ende."
     },
     "chips": {
-      "titel": "Chips und Einsätze",
-      "p1": "Pro Wette setzt du 0 bis 300 Chips, nie mehr, als du hast. Dein Chipstand fällt nie unter 0. Nur im Finale darfst du alles setzen.",
-      "p2": "Doppelt oder nichts: Liegst du richtig, gewinnst du deinen Einsatz dazu (250 gesetzt, 250 mehr). Liegst du falsch, ist der Einsatz weg.",
-      "p3": "Rettungsring: Wer zu Beginn einer Runde 0 Chips hat, bekommt 50 Chips.",
-      "p4": "In den meisten Spielen bekommt nur der Beste den Bonus. In sieben Spielen gibt es Chips nach Platz (siehe nächsten Abschnitt).",
-      "p5": "Gleichstand an der Spitze: Wer auf einen der Gleichen gesetzt hat, bekommt seinen Einsatz zurück. Alle anderen Einsätze sind weg. Bei „Wer von uns …?“ gibt es dann keinen Bonus für Tipps.",
-      "p6": "Nachvollziehen: In jeder Auflösung steht neben den Chips jedes Spielers ein kleines Ausrufezeichen. Tippe darauf, dann siehst du, was er gesetzt hat und woraus sich seine Chips zusammensetzen, zum Beispiel „Platz 1 +150“."
+      "titel": "Chips und Wetten",
+      "p1": "Bei einer Wette setzt du 0 bis 300 Chips, nie mehr, als du hast. Liegst du richtig, bekommst du den Einsatz dazu: 100 gesetzt, 100 mehr. Liegst du falsch, ist er weg.",
+      "p2": "Du fällst nie unter 0. Wer zu Beginn einer Runde 0 Chips hat, bekommt 50 geschenkt. Nur im Finale darfst du alles setzen.",
+      "p3": "Meist bekommt nur der Beste einer Runde Bonus-Chips. In sieben Spielen bekommen mehrere Plätze Chips (siehe nächster Abschnitt).",
+      "p4": "Gleichstand an der Spitze: Wer auf einen der Gleichen gewettet hat, bekommt seinen Einsatz zurück. Die anderen Einsätze sind weg. Bei „Wer von uns …?“ gibt es dann keinen Bonus für Tipps.",
+      "p5": "Tippe in der Auflösung auf das kleine Ausrufezeichen neben einem Spieler. Dann siehst du, was er gesetzt hat und wofür er Chips bekommen hat."
     },
     "plaetze": {
       "titel": "Chips nach Platz",
-      "p1": "In den Spielen Innere Uhr, Höher oder tiefer, Zeitstrahl, Chipturm, Ruhige Hand, „Was fehlt?“ und Buchstabensalat bekommen mehrere Plätze Chips. Wie viele, hängt davon ab, wie viele ihr seid.",
+      "p1": "In Innere Uhr, Höher oder tiefer, Zeitstrahl, Chipturm, Ruhige Hand, „Was fehlt?“ und Buchstabensalat bekommen mehrere Plätze Chips. Je mehr ihr seid, desto mehr Plätze.",
       "wahl": "So viele Spieler seid ihr",
-      "p2": "Wer falsch liegt oder nichts schafft, bekommt nichts. Liegen mehrere gleichauf, legen sie die Chips der Plätze zusammen, die sie belegen, und teilen sie: Zwei Erste bei 8 Spielern bekommen (150 + 110) : 2 = 130. Was geteilt oder anteilig berechnet wird, wird immer auf volle 5 abgerundet. Im Spiel zeigt die Spielkarte immer die Chips für eure Spielerzahl."
+      "p2": "Wer falsch liegt oder nichts schafft, bekommt nichts. Liegen mehrere gleichauf, teilen sie sich die Chips ihrer Plätze. Beispiel mit 8 Spielern: Zwei Erste bekommen je (150 + 110) : 2 = 130. Geteilte Chips werden auf volle 5 abgerundet. Die Spielkarte zeigt immer die Chips für eure Spielerzahl."
     },
     "joker": {
       "titel": "Joker",
-      "p1": "Jeder zieht zu Beginn eine Joker-Karte. Zeit halbieren: Ein Gegner hat nur die halbe Zeit (nur Schätz & Wette, Fachgebiet und Höher oder tiefer); wenn er dran ist, sieht er kurz, wer sie ihm halbiert hat. Taschendieb: Du spielst normal mit und nimmst einem Gegner die Hälfte von dem weg, was er in der Runde gewinnt, höchstens 300. Doppelter Einsatz: Deine Gewinne der Runde zählen doppelt, Verluste einfach; in der Chaos-Runde „Alles doppelt“ zählen deine Gewinne dreifach. Veto: Das angesagte Spiel wird gegen ein anderes getauscht.",
-      "p2": "Einsetzen: vor einer Runde auf der Spielkarte oder im Banner „Joker einsetzen“ tippen. Einmal pro Partie, nie im Finale.",
-      "p3": "Ohne Joker spielen: in den Hausregeln ausschalten."
+      "p1": "Jeder zieht am Anfang eine Joker-Karte. Du setzt sie einmal pro Partie ein: vor einer Runde auf „Joker einsetzen“ tippen. Im Finale geht das nicht.",
+      "p2": "Zeit halbieren: Ein Gegner hat nur die halbe Zeit. Das geht nur bei Schätz & Wette, Fachgebiet und Höher oder tiefer.",
+      "p3": "Taschendieb: Du nimmst einem Gegner die Hälfte von dem weg, was er in der Runde gewinnt, höchstens 300.",
+      "p4": "Doppelter Einsatz: Deine Gewinne der Runde zählen doppelt, Verluste nur einfach.",
+      "p5": "Veto: Das angesagte Spiel wird gegen ein anderes getauscht.",
+      "p6": "Ohne Joker spielen: in den Hausregeln ausschalten."
     },
     "chaos": {
       "titel": "Chaos-Runden",
-      "p1": "In einer oder mehreren Runden gilt überraschend eine Sonderregel, nie im Finale. Wie viele es sind, stellt ihr in den Hausregeln ein. Auto heißt: bei 6 Runden eine, bei 8 und 10 Runden zwei, bei noch mehr Runden mehr. Welche Runden es trifft, wird in jeder Partie neu ausgelost, ab der dritten Runde. Hat die Partie dafür zu wenige Runden, gibt es weniger. Gleich nach der Auslosung erfahrt ihr die Regel, noch bevor ihr Joker einsetzt.",
-      "p2": "Alles doppelt: Jedes Plus und jedes Minus der Runde zählt doppelt. Sicherheitsnetz: Niemand verliert Chips. Aufholjagd: Wer vor der Runde in der hinteren Hälfte liegt, bekommt seine Gewinne der Runde doppelt; verlorene Wetten zählen dabei einfach. Jackpot: Wer in der Runde am meisten gewinnt, bekommt zusätzlich 200; bei Gleichstand wird geteilt.",
-      "p3": "Mit „Doppelter Einsatz“ zählen deine Gewinne bei „Alles doppelt“ dreifach. Der Taschendieb rechnet zuletzt, also mit allem, was die Chaos-Runde gebracht hat. Ohne Chaos-Runden spielen: in den Hausregeln auf „Aus“ stellen."
-    },
-    "sonderregeln": {
-      "titel": "Besondere Regeln",
-      "p1": "Schätz & Wette: 3 Fragen, bei jeder setzt du neu.",
-      "p2": "Summen: Der Summer sieht 2 bekannte Songs und darf bis zu 5-mal neue holen. Ist der gerufene Titel nur fast richtig, zum Beispiel „Break Free“ statt „I Want to Break Free“, bekommen Rater und Summer je 50 statt 100 Chips. Wie viele nacheinander summen, hängt von der Spielerzahl ab: am einen Handy bis 6 Spieler 3, mit 7 oder 8 Spielern 4, ab 9 Spielern 5. In der Lobby summen mit 3 oder 4 Spielern 2, mit 5 oder 6 Spielern 3, sonst wie am einen Handy.",
-      "p3": "Top-10-Liste und Exot: Tippfehler erkennt die App selbst, zum Beispiel „Duseldorff“ für Düsseldorf. Liegt es weiter daneben, entscheidet ihr mit „Zählt das?“.",
-      "p4": "Hier kann man Chips verlieren: Wundertüte (mehr geboten, als drin ist) und Der Topf (viel gegeben, die anderen wenig). Bei Halbe-halbe geht leer aus, wer teilt, während ein anderer nimmt; nehmen mehrere, bekommt keiner etwas. Wer keine Karte legt, bekommt nichts.",
-      "p5": "Ganz ehrlich: Chips für die Schätzung gibt es erst, wenn mindestens 3 geantwortet haben. Glaubst du mir?: Tippt der Sprecher nicht rechtzeitig weiter, fällt der Durchgang weg, und niemand setzt.",
-      "p6": "Halbe-halbe: Bei ungerader Spielerzahl gibt es eine Dreiergruppe mit 300 Chips im Topf. Zum Verhandeln habt ihr 45 Sekunden; stellt ihr keine Aufteilung ein, wird gleich geteilt.",
-      "p7": "Knapp daneben: Ab 7 Spielern gibt es zwei Listen. Pro Zug habt ihr 30 Sekunden. Der Wert der Treffer steigt für alle gemeinsam, egal wer trifft. Schluss ist, wenn alle 10 Treffer oder alle 3 Nieten gefunden sind oder keiner mehr drin ist. Ich trau mir das zu: Der Erste muss bieten. Kennt die App eine Antwort nicht, entscheidet ihr, ob sie zählt.",
-      "p8": "Buchstabensalat und Was fehlt?: 3 Wörter oder Aufgaben, am einen Handy ab 6 Spielern 2. Je schwerer die Stufe, desto länger die Wörter und desto mehr Symbole (Leicht 12, Mittel 16, Schwer 20). Wer gar nichts schafft, bekommt nichts. Zeitstrahl: In der Lobby ist spätestens nach 7 Ereignissen Schluss.",
-      "p9": "Fünf Hinweise: Alle 15 Sekunden kommt ein neuer Hinweis. Die Lösung kommt nach dem fünften Hinweis oder sobald alle geraten haben. Erfundene Wahrheit: Der Erfinder hat 90 Sekunden. Eine der drei Erklärungen ist ein Köder der App; wer darauf tippt, bekommt nichts. Exot: Am einen Handy ab 6 Spielern gibt es nur 2 Aufgaben. Steht eine Antwort nicht in der Liste, entscheidet ihr zusammen, in der Lobby stimmen die anderen ab."
-    },
-    "lobby": {
-      "titel": "In der Lobby",
-      "p1": "Alle spielen gleichzeitig am eigenen Handy, darum geht es schneller. Einige Spiele sind dort kürzer: je 2 Fragen bei „Wer von uns …?“, „Ganz ehrlich“ und „Kennst du mich?“, 2 Sprecher bei „Glaubst du mir?“, beim Geräuschemacher 2 statt 3 Geräuschemacher, 2 Begriffe bei Erfundene Wahrheit. Beim Zeitstrahl bekommen alle dieselben Ereignisse, höchstens 7. Bei Höher oder tiefer spielt jeder seine Serie im eigenen Tempo; wer am weitesten kam, seht ihr am Ende.",
-      "p2": "Der Host führt durch die Partie: Er tippt auf „Weiter“, und alle Handys gehen mit. Vor jedem Spiel liest jeder die Spielkarte und tippt auf „Ich bin bereit“. Sind alle bereit, geht es los. Nach 30 Sekunden kann der Host auf „Trotzdem starten“ tippen. Der Zwischenstand bleibt 7 Sekunden stehen. Joker: Der Host tippt auf „Joker ziehen“, dann zieht jeder am eigenen Handy.",
-      "p2c": "Pause und Spielleitung: Der Host kann die Partie im Menü anhalten. Dann stehen alle Uhren, bis er fortsetzt. Hat das Handy des Hosts keine Verbindung mehr, hält das Spiel an, und alle sehen einen Hinweis. Ist es nach 45 Sekunden nicht zurück, übernimmt ein anderes Handy die Spielleitung, und es geht mit allen Chips weiter. Verlässt der Host den Raum, geht das schneller.",
-      "p2b": "Offline: Ist ein Handy 10 Sekunden nicht verbunden, setzt sein Spieler aus, und niemand wartet auf ihn. Ist es wieder da, spielt er ab dem nächsten Spiel mit seinen Chips weiter. Nur wenn sonst weniger als 3 Spieler übrig wären, bleibt er dabei. Der Bildschirm bleibt in der Lobby an.",
-      "p4": "Umrisse & Flaggen: Tippe eine von vier Antworten an. 15 Sekunden, ein Versuch. Richtig +20, dazu bis +20 für Tempo. 6 Bilder; wer am Ende die meisten Chips hat, bekommt noch +50.",
-      "p5": "Top-10-Liste und Exot: Ist eine Antwort nur fast richtig oder steht nicht in der Liste, stimmen die anderen ab. Die Mehrheit entscheidet, bei Gleichstand zählt es. Stimmt niemand ab, zählt es bei Exot nicht.",
-      "p6": "Großer Bildschirm: Ein übriges Handy oder Tablet tritt mit „Nur zuschauen“ und „Großer Bildschirm“ bei und wird auf den Fernseher gespiegelt (AirPlay, Chromecast oder Kabel); der Knopf „Auf Fernseher zeigen“ erklärt, wie. Dort sehen alle den Raum-Code, die Aufgabe, wer schon fertig ist, und die Auflösung, aber nie Tipps, Wetten oder Antworten vor der Auflösung. Zuschauer gehen oben rechts mit dem Ausgang-Symbol. Nach der Partie kommen sie nach 45 Sekunden von selbst zum Start, außer sie tippen „Weiter zuschauen“.",
-      "p7": "Einer Meinung: Alle schreiben gleichzeitig. Danach legt der Host zusammen, was dasselbe meint; ruft es ihm zu. Ich trau mir das zu: Ihr bietet reihum und wettet gleichzeitig. Wer an der Reihe ist, tippt am eigenen Handy, alle sehen die Treffer. Über unbekannte Antworten entscheidet der Host.",
-      "p8": "Fünf Hinweise, Wundertüte, Halbe-halbe und Der Topf: Raten, Bieten, Karte wählen und Einzahlen machen alle am eigenen Handy. Verhandelt wird trotzdem laut am Tisch. Bei Fünf Hinweise siehst du nach deinem Tipp nur, ob er richtig war; die Lösung kommt mit der Auflösung."
+      "p1": "In manchen Runden gilt überraschend eine Sonderregel. Ihr erfahrt sie gleich nach der Walze, noch vor den Jokern. Das passiert frühestens in Runde 3 und nie im Finale.",
+      "p2": "Wie viele Chaos-Runden es gibt, stellt ihr in den Hausregeln ein: Aus, Auto oder 1 bis 5. Auto heißt: bei 6 Runden eine, bei 8 oder 10 Runden zwei, bei mehr Runden mehr.",
+      "p3": "Alles doppelt: Jedes Plus und jedes Minus der Runde zählt doppelt. Mit „Doppelter Einsatz“ zählen deine Gewinne dreifach.",
+      "p4": "Sicherheitsnetz: Niemand verliert Chips.",
+      "p5": "Aufholjagd: Wer vor der Runde in der hinteren Hälfte liegt, bekommt seine Gewinne doppelt. Verlorene Wetten zählen nur einfach.",
+      "p6": "Jackpot: Wer in der Runde am meisten gewinnt, bekommt 200 dazu. Bei Gleichstand wird geteilt.",
+      "p7": "Der Taschendieb rechnet zum Schluss, also mit allem, was die Chaos-Runde gebracht hat."
     },
     "finale": {
       "titel": "Finale: Alles auf eine Karte",
       "p1": "Die letzte Runde. Setze geheim so viele Chips, wie du willst, auf eine letzte Frage.",
       "p2": "Richtig: Einsatz verdoppelt. Falsch oder keine Antwort: Einsatz weg. Ab 7 Spielern deckt die App die Einsätze von selbst nacheinander auf."
     },
+    "ende": {
+      "titel": "Sieg und Siegerehrung",
+      "p1": "Gleichstand auf Platz 1? Dann entscheidet eine Schätzfrage. Liegen alle gleich nah, kommt noch eine, höchstens 3. Danach gewinnt, wer vor dem Finale mehr Chips hatte, zuletzt das Los.",
+      "p2": "Wer hinter dem Sieger gleich viele Chips hat, teilt sich den Platz.",
+      "p3": "Danach kommt das Podium mit bis zu 5 Ehrungen, zum Beispiel Lügenbaron oder Pechvogel. Das Ergebnis könnt ihr als Bild teilen.",
+      "p4": "Früher aufhören? Im Menü der Partie führt „Siegerehrung jetzt“ direkt zum Podium. „Partie beenden“ führt ohne Siegerehrung zurück zum Start."
+    },
     "zeitrennen": {
       "titel": "Was fehlt? und Buchstabensalat",
-      "p1": "Erst wettet jeder geheim, wer am Ende vorn liegt. Dann spielt jeder 3 Aufgaben am Stück (am einen Handy ab 6 Spielern 2). Die Zeiten werden zusammengezählt.",
-      "p2": "Chips gibt es nach Platz, siehe „Chips nach Platz“. Vorn liegt, wer mehr Aufgaben geschafft hat, bei gleich vielen der Schnellere (Gesamtzeit). Wer keine Aufgabe schafft, bekommt keine Chips.",
-      "p3": "Was fehlt?: Oben stehen Symbole (Leicht 12, Mittel 16, Schwer 20), unten dieselben ohne eines. Tippe oben das Symbol an, das unten fehlt. Du hast 30 Sekunden. Ein falscher Tipp kostet 5 Strafsekunden, beim zweiten ist die Aufgabe verloren. Verloren oder zu spät zählt als 30 Sekunden.",
-      "p4": "Buchstabensalat: 3 Wörter, bei Leicht mit 4, 4 und 5 Buchstaben, bei Mittel 4, 5 und 6, bei Schwer 5, 6 und 7. Tippe die Buchstaben in der richtigen Reihenfolge an. Pro Wort hast du 40 Sekunden und beliebig viele Versuche. Jedes echte Wort aus allen Buchstaben zählt. Nicht geschafft zählt als 40 Sekunden."
+      "p1": "Erst wettet jeder geheim, wer am Ende vorn liegt. Dann spielt jeder 3 Aufgaben am Stück, am einen Handy ab 6 Spielern 2.",
+      "p2": "Vorn liegt, wer mehr Aufgaben schafft. Bei gleich vielen gewinnt der Schnellere. Wer keine schafft, bekommt nichts. Chips gibt es nach Platz.",
+      "p3": "Was fehlt?: Oben stehen viele Symbole, unten dieselben ohne eines. Tippe oben an, was unten fehlt. Leicht 12, Mittel 16, Schwer 20 Symbole.",
+      "p4": "Pro Aufgabe hast du 30 Sekunden. Ein falscher Tipp kostet 5 Sekunden, beim zweiten ist die Aufgabe verloren. Verloren oder zu spät zählt als 30 Sekunden.",
+      "p5": "Buchstabensalat: Tippe die Buchstaben in der richtigen Reihenfolge an. Jedes echte Wort aus allen Buchstaben zählt. Pro Wort hast du 40 Sekunden und so viele Versuche, wie du willst. Nicht geschafft zählt als 40 Sekunden.",
+      "p6": "Die Wörter haben bei Leicht 4, 4 und 5 Buchstaben, bei Mittel 4, 5 und 6, bei Schwer 5, 6 und 7."
+    },
+    "sonderregeln": {
+      "titel": "Besondere Regeln einzelner Spiele",
+      "p1": "Chipturm: Tippt 45 Sekunden lang niemand, ist der Zug vorbei, und der Turm zählt, wie er steht. Jeder Tipp startet die 45 Sekunden neu. Die Uhr erscheint erst in den letzten 15 Sekunden.",
+      "p2": "Erfundene Wahrheit: Der Erfinder hat 90 Sekunden. Eine der drei Erklärungen ist ein Köder der App. Wer darauf tippt, bekommt nichts.",
+      "p3": "Exot: Am einen Handy gibt es ab 6 Spielern nur 2 Aufgaben. Steht eine Antwort nicht in der Liste, entscheidet ihr zusammen.",
+      "p4": "Fünf Hinweise: Alle 15 Sekunden kommt ein neuer Hinweis. Die Lösung kommt nach dem fünften Hinweis oder sobald alle geraten haben.",
+      "p5": "Ganz ehrlich: Chips für die Schätzung gibt es erst, wenn mindestens 3 geantwortet haben.",
+      "p6": "Glaubst du mir?: Tippt der Sprecher nicht rechtzeitig weiter, fällt der Durchgang weg, und niemand setzt.",
+      "p7": "Halbe-halbe: Teilen beide, bekommt jeder seinen Teil. Nimmt einer, bekommt er alles. Nehmen mehrere, bekommt keiner etwas. Wer keine Karte legt, bekommt nichts.",
+      "p8": "Bei ungerader Spielerzahl gibt es eine Dreiergruppe mit 300 Chips im Topf. Zum Verhandeln habt ihr 45 Sekunden. Stellt ihr nichts ein, wird gleich geteilt.",
+      "p9": "Ich trau mir das zu: Der Erste muss bieten. Kennt die App eine Antwort nicht, entscheidet ihr, ob sie zählt.",
+      "p10": "Innere Uhr: Du hast 30 Sekunden, um auf „Start“ zu tippen. Sonst hast du diesmal keine Zeit gestoppt.",
+      "p11": "Knapp daneben: Ab 7 Spielern gibt es zwei Listen. Pro Zug habt ihr 30 Sekunden. Jeder Treffer ist mehr wert als der davor, egal wer trifft. Schluss ist, wenn alle Treffer oder alle Nieten gefunden sind oder keiner mehr drin ist.",
+      "p12": "Schätz & Wette: 3 Fragen, bei jeder setzt du neu.",
+      "p13": "Summen: Wer summt, sieht 2 bekannte Songs und darf bis zu 5-mal neue holen. Fast richtig, zum Beispiel „Break Free“ statt „I Want to Break Free“, bringt je 50 statt 100 Chips.",
+      "p14": "Je mehr ihr seid, desto mehr summen. Am einen Handy: bis 6 Spieler 3, mit 7 oder 8 Spielern 4, ab 9 Spielern 5. In der Lobby: mit 3 oder 4 Spielern 2, mit 5 oder 6 Spielern 3, sonst wie am einen Handy.",
+      "p15": "Top-10-Liste und Exot: Kleine Tippfehler erkennt die App selbst, zum Beispiel „Duseldorff“ für Düsseldorf. Liegt es weiter daneben, entscheidet ihr mit „Zählt das?“.",
+      "p16": "Hier kannst du Chips verlieren: Wundertüte (mehr geboten, als drin ist) und Der Topf (viel gegeben, die anderen wenig)."
+    },
+    "lobby": {
+      "titel": "In der Lobby",
+      "p1": "Alle spielen gleichzeitig am eigenen Handy. Darum sind einige Spiele kürzer: 2 Fragen bei „Wer von uns …?“, „Ganz ehrlich“ und „Kennst du mich?“, 2 Sprecher bei „Glaubst du mir?“, 2 Geräuschemacher und 2 Begriffe bei Erfundene Wahrheit.",
+      "p2": "Beim Zeitstrahl bekommen alle dieselben Ereignisse, höchstens 7. Bei Höher oder tiefer spielt jeder seine Serie im eigenen Tempo.",
+      "p3": "Der Host führt durch die Partie. Tippt er auf „Weiter“, gehen alle Handys mit.",
+      "p4": "Vor jedem Spiel liest jeder die Spielkarte und tippt auf „Ich bin bereit“. Sind alle bereit, geht es los. Nach 30 Sekunden kann der Host trotzdem starten. Die Joker zieht jeder am eigenen Handy.",
+      "p5": "Pause: Der Host kann die Partie im Menü anhalten. Dann stehen alle Uhren.",
+      "p6": "Verliert das Handy des Hosts die Verbindung, hält das Spiel an. Ist es nach 45 Sekunden nicht zurück, übernimmt ein anderes Handy die Spielleitung. Alle Chips bleiben. Verlässt der Host den Raum, geht das schneller.",
+      "p7": "Ist ein Handy 10 Sekunden ohne Verbindung, setzt sein Spieler aus, und niemand wartet auf ihn. Ist es wieder da, spielt er ab dem nächsten Spiel mit seinen Chips weiter. Wären sonst weniger als 3 Spieler übrig, bleibt er dabei.",
+      "p8": "Top-10-Liste und Exot: Ist eine Antwort nur fast richtig oder steht nicht in der Liste, stimmen die anderen ab. Bei Gleichstand zählt sie. Stimmt niemand ab, zählt sie bei Exot nicht.",
+      "p9": "Umrisse & Flaggen: Tippe eine von vier Antworten an, 15 Sekunden, ein Versuch. Richtig +20, dazu bis +20 fürs Tempo. 6 Bilder. Wer am Ende die meisten Chips hat, bekommt noch +50.",
+      "p10": "Einer Meinung: Alle schreiben gleichzeitig. Danach legt der Host zusammen, was dasselbe meint. Ruft es ihm zu.",
+      "p11": "Ich trau mir das zu: Ihr bietet reihum und wettet gleichzeitig. Wer dran ist, tippt am eigenen Handy. Über unbekannte Antworten entscheidet der Host.",
+      "p12": "Fünf Hinweise, Wundertüte, Halbe-halbe und Der Topf: Raten, Bieten, Karte wählen und Einzahlen macht jeder am eigenen Handy. Verhandelt wird trotzdem laut am Tisch. Bei Fünf Hinweise kommt die Lösung erst mit der Auflösung.",
+      "p13": "Großer Bildschirm: Ein übriges Handy oder Tablet tritt mit „Nur zuschauen“ und „Großer Bildschirm“ bei und wird auf den Fernseher gespiegelt. Der Knopf „Auf Fernseher zeigen“ erklärt, wie. Tipps, Wetten und Antworten zeigt er nie vor der Auflösung.",
+      "p14": "Zuschauer gehen oben rechts mit dem Ausgang-Symbol. Nach der Partie kommen sie nach 45 Sekunden von selbst zum Start, außer sie tippen „Weiter zuschauen“."
     },
     "erklaerungen": {
       "titel": "Erklärungen zum Anschauen",
-      "p1": "Zu diesen Spielen gibt es eine kurze Erklärung mit Bildern und Stimme. Du findest sie auch auf der Spielkarte vor jeder Runde unter „Erklärung ansehen“. In der Lobby startet die Spielleitung das Video für alle; der Ton kommt nur von ihrem Handy, und jeder kann es bei sich schließen."
-    },
-    "ende": {
-      "titel": "Sieg und Siegerehrung",
-      "p1": "Gleichstand auf Platz 1? Dann entscheidet ein Stechen mit einer Schätzfrage. Liegen alle gleich nah, kommt noch eine, höchstens 3. Bleibt es gleich, gewinnt, wer vor dem Finale mehr Chips hatte, zuletzt entscheidet das Los. Unter dem Sieger steht, was entschieden hat. Wer dahinter gleich viele Chips hat, teilt sich den Platz.",
-      "p2": "Danach kommt das Podium, darunter bis zu 5 Ehrungen des Abends, zum Beispiel Lügenbaron, Wandelndes Lexikon, Zocker des Abends oder Pechvogel. Zum Schluss könnt ihr das Ergebnis als Bild teilen.",
-      "p3": "Früher aufhören? Im Menü der Partie beendet „Siegerehrung jetzt“ die Partie mit Podium. „Partie beenden“ führt ohne Siegerehrung zurück zum Start."
+      "p1": "Zu diesen Spielen gibt es eine kurze Erklärung mit Bildern und Stimme. Du findest sie auch auf der Spielkarte unter „Erklärung ansehen“. In der Lobby startet die Spielleitung das Video für alle. Der Ton kommt nur von ihrem Handy, und jeder kann es bei sich schließen."
     }
   },
   "gross": {
