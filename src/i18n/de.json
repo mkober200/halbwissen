@@ -837,7 +837,7 @@
     "sonderregeln": {
       "titel": "Besondere Regeln",
       "p1": "Schätz & Wette: 3 Fragen, bei jeder setzt du neu.",
-      "p2": "Summen: Der Summer sieht 2 bekannte Songs und darf bis zu 5-mal neue holen. Ist der gerufene Titel nur fast richtig, zum Beispiel „Break Free“ statt „I Want to Break Free“, bekommen Rater und Summer je 50 statt 100 Chips.",
+      "p2": "Summen: Der Summer sieht 2 bekannte Songs und darf bis zu 5-mal neue holen. Ist der gerufene Titel nur fast richtig, zum Beispiel „Break Free“ statt „I Want to Break Free“, bekommen Rater und Summer je 50 statt 100 Chips. Wie viele nacheinander summen, hängt von der Spielerzahl ab: am einen Handy bis 6 Spieler 3, mit 7 oder 8 Spielern 4, ab 9 Spielern 5. In der Lobby summen mit 3 oder 4 Spielern 2, mit 5 oder 6 Spielern 3, sonst wie am einen Handy.",
       "p3": "Top-10-Liste und Exot: Tippfehler erkennt die App selbst, zum Beispiel „Duseldorff“ für Düsseldorf. Liegt es weiter daneben, entscheidet ihr mit „Zählt das?“.",
       "p4": "Hier kann man Chips verlieren: Wundertüte (mehr geboten, als drin ist) und Der Topf (viel gegeben, die anderen wenig). Bei Halbe-halbe geht leer aus, wer teilt, während ein anderer nimmt; nehmen mehrere, bekommt keiner etwas. Wer keine Karte legt, bekommt nichts.",
       "p5": "Ganz ehrlich: Chips für die Schätzung gibt es erst, wenn mindestens 3 geantwortet haben. Glaubst du mir?: Tippt der Sprecher nicht rechtzeitig weiter, fällt der Durchgang weg, und niemand setzt."
@@ -960,6 +960,20 @@
       "summer": "Summer {{nummer}} von {{anzahl}}",
       "bilder": "Bild {{nummer}} von {{anzahl}}",
       "geraeusche": "Geräusch {{nummer}} von {{anzahl}}"
+    },
+    "durchgangKurz": {
+      "fragen": "Frage {{nummer}}/{{anzahl}}",
+      "sprecher": "Sprecher {{nummer}}/{{anzahl}}",
+      "durchgaenge": "Durchgang {{nummer}}/{{anzahl}}",
+      "tueten": "Tüte {{nummer}}/{{anzahl}}",
+      "duelle": "Duell {{nummer}}/{{anzahl}}",
+      "aufgaben": "Aufgabe {{nummer}}/{{anzahl}}",
+      "begriffe": "Begriff {{nummer}}/{{anzahl}}",
+      "raetsel": "Rätsel {{nummer}}/{{anzahl}}",
+      "themen": "Thema {{nummer}}/{{anzahl}}",
+      "summer": "Summer {{nummer}}/{{anzahl}}",
+      "bilder": "Bild {{nummer}}/{{anzahl}}",
+      "geraeusche": "Geräusch {{nummer}}/{{anzahl}}"
     },
     "finale": "Finale",
     "endstand": "Endstand",

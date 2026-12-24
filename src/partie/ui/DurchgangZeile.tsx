@@ -12,10 +12,13 @@ import { textAufFlaeche } from '@/ui/tokens';
 export function DurchgangZeile({
   durchgang,
   verkleinern = 1,
+  kurz = false,
 }: {
   durchgang: Durchgang | null;
   /** Lobby: kleiner, wenn das Schild neben Chips und Knöpfen wenig Platz hat. */
   verkleinern?: number;
+  /** Lobby, schmales Schild: „Duell 1/2“ statt „Duell 1 von 2“. */
+  kurz?: boolean;
 }) {
   const { t } = useTranslation();
   if (!durchgang) return null;
@@ -31,7 +34,7 @@ export function DurchgangZeile({
       minimumFontScale={0.7}
       testID="partie-durchgang"
     >
-      {t(`partie.durchgang.${durchgang.art}`, {
+      {t(`partie.${kurz ? 'durchgangKurz' : 'durchgang'}.${durchgang.art}`, {
         nummer: durchgang.nummer,
         anzahl: durchgang.anzahl,
       })}

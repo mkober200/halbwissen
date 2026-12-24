@@ -272,7 +272,17 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
       ? t('lobby.rundeZahl', { nummer: partie.rundeIndex + 1, anzahl: partie.plan.length })
       : titel;
   const titelKleiner = Math.max(TITEL_MIN, passt(zeigeTitel, schriftgroesse.text));
-  const durchgangKleiner = Math.max(0.7, passt(durchgangText, schriftgroesse.minimum));
+  // Passt „Duell 1 von 2“ auch verkleinert nicht, steht „Duell 1/2“ da (Gegenprüfung 24.12.2026,
+  // 360 pt breit als Zuschauer).
+  const durchgangKurz = !!durchgang && passt(durchgangText, schriftgroesse.minimum) < 0.7;
+  const durchgangZeigen =
+    durchgang && durchgangKurz
+      ? t(`partie.durchgangKurz.${durchgang.art}`, {
+          nummer: durchgang.nummer,
+          anzahl: durchgang.anzahl,
+        })
+      : durchgangText;
+  const durchgangKleiner = Math.max(0.7, passt(durchgangZeigen, schriftgroesse.minimum));
 
   // Kopfband wie im Ein-Handy-Modus: Säulenfarbe, sobald das Spiel feststeht, Signalrot im Finale.
   const rundenSchluessel = `${partie.rundeIndex}-${plan?.id ?? ''}`;
@@ -328,7 +338,11 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
                     >
                       {zeigeTitel}
                     </Schrift>
-                    <DurchgangZeile durchgang={durchgang} verkleinern={durchgangKleiner} />
+                    <DurchgangZeile
+                      durchgang={durchgang}
+                      verkleinern={durchgangKleiner}
+                      kurz={durchgangKurz}
+                    />
                   </View>
                 </View>
                 {partie.pausiert ? (

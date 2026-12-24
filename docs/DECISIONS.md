@@ -3903,6 +3903,12 @@ Format pro Eintrag:
     - Chips: Erster richtiger Rater +100, Summer +100, wenn erraten. Fast richtig: je +50.
 - **Begründung:** Lars am 24.12.2026 nach einem Spieleabend mit 10b: „Und bei Summen das bei mehreren Personen mehr Leute Summen und es nicht auf 2 Summer ist“. Die Staffel ist selbst gewählt und wurde Lars gezeigt.
 
+## 2026-12-24 · Lobby: Durchgang kurz, wenn das Schild schmal ist
+
+- **Betrifft:** DECISIONS „Weitere Funde aus dem Lobby-Test (9r)“ (Rundenschild), `src/lobby/ui/LobbyPartie.tsx`, `src/partie/ui/DurchgangZeile.tsx`
+- **Entscheidung:** Passt die Zeile unter der Rundenzahl („Duell 1 von 2“) auch verkleinert nicht ins Schild, steht dort „Duell 1/2“. Die Anleitung zu Summen nennt jetzt die Zahl der Summenden je Spielerzahl, auch die 2 in der Lobby zu dritt oder viert.
+- **Begründung:** Gegenprüfung von 340be96 (24.12.2026): Auf 360 pt Breite stand als Zuschauer nur „Duell 1…“, und die Anleitung erwähnte die Staffel in der Lobby nicht.
+
 ## 2026-12-24 · Erklärvideo vor dem Spiel
 
 - **Betrifft:** SPEC 10.2 (Spielkarte vor jeder Runde), DECISIONS „Erklärvideos zu den Spielen“, `src/partie/ui/RundenStart.tsx`, `src/lobby/ui/LobbyPartie.tsx` (`VideoFuerAlle`), `src/erklaerung/`, `PartieZustand.erklaervideo`, Aktion `erklaervideo`
