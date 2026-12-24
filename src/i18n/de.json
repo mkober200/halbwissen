@@ -435,11 +435,11 @@
     },
     "buchstabensalat": {
       "name": "Buchstabensalat",
-      "prinzip": "Ordne die Buchstaben zum richtigen Wort.",
-      "schritt1": "Setze Chips auf den, der am Ende vorn liegt.",
-      "schritt2": "Tippe die gemischten Buchstaben in der richtigen Reihenfolge an. Tippst du einen noch einmal an, ist er wieder weg.",
-      "schritt3": "3 Wörter hintereinander (am einen Handy ab 6 Spielern 2). Je schwerer die Stufe, desto länger die Wörter. Die Zeiten werden zusammengezählt.",
-      "chips": "Wer mehr Wörter schafft, liegt vorn, bei Gleichstand zählt die Zeit. Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Kein Wort: nichts. Wetten: richtig doppelt, falsch weg."
+      "prinzip": "Mach aus den Buchstaben ein Wort.",
+      "schritt1": "Setze Chips auf den, der gewinnt.",
+      "schritt2": "Tippe die Buchstaben in der richtigen Reihenfolge an. Falsch? Tippe den Buchstaben noch einmal an, dann ist er weg.",
+      "schritt3": "Löse mehrere Wörter nacheinander, so schnell du kannst.",
+      "chips": "Wer die meisten Wörter schafft, gewinnt. Bei gleich vielen gewinnt der Schnellere. Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg."
     },
     "ruhigeHand": {
       "name": "Ruhige Hand",
@@ -451,23 +451,23 @@
     },
     "zeitstrahl": {
       "name": "Zeitstrahl",
-      "prinzip": "Lege Ereignisse an die richtige Stelle in der Zeit.",
-      "schritt1": "Setze Chips auf den, der am Ende die meisten Ereignisse richtig gelegt hat.",
-      "schritt2": "Du bekommst ein Ereignis ohne Jahr und tippst die Lücke an, in die es gehört.",
-      "schritt3": "Richtig bleibt liegen, falsch fliegt raus. Jeder macht seine 5 Züge am Stück, dann ist der Nächste dran.",
-      "chips": "Platz 1 +300, dahinter je nach Spielerzahl weitere Plätze. Es zählen nur richtig gelegte Ereignisse. Wetten: richtig doppelt, falsch weg.",
+      "prinzip": "Ordne Ereignisse richtig in die Zeit ein.",
+      "schritt1": "Setze Chips auf den, der die meisten Ereignisse richtig legt.",
+      "schritt2": "Du siehst ein Ereignis ohne Jahr. Tippe die Lücke an, in die es gehört, zum Beispiel zwischen Mondlandung und Mauerfall.",
+      "schritt3": "Richtig bleibt liegen, falsch fliegt raus. Jeder ist 5-mal hintereinander dran.",
+      "chips": "Platz 1 +300, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg.",
       "lobby": {
-        "schritt2": "Alle bekommen dasselbe Ereignis ohne Jahr und tippen auf dem eigenen Handy die Lücke an, in die es gehört.",
-        "schritt3": "Richtig bleibt liegen, falsch fliegt raus. Hat jemand 5 Ereignisse richtig gelegt oder sind 7 gespielt, ist Schluss."
+        "schritt2": "Alle sehen dasselbe Ereignis ohne Jahr und tippen auf dem eigenen Handy die Lücke an, in die es gehört.",
+        "schritt3": "Richtig bleibt liegen, falsch fliegt raus. Wer zuerst 5 richtig hat, beendet das Spiel."
       }
     },
     "merkDirDas": {
       "name": "Was fehlt?",
-      "prinzip": "Vergleiche zwei Gruppen und finde, was fehlt.",
-      "schritt1": "Setze Chips auf den, der am Ende vorn liegt.",
-      "schritt2": "Oben stehen Symbole (Leicht 12, Mittel 16, Schwer 20), unten dieselben ohne eines. Merken musst du dir nichts.",
-      "schritt3": "Tippe oben an, was unten fehlt. 3-mal (am einen Handy ab 6 Spielern 2-mal). Die Zeiten werden zusammengezählt.",
-      "chips": "Wer mehr Aufgaben schafft, liegt vorn, bei Gleichstand zählt die Zeit. Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Keine geschafft: nichts. Wetten: richtig doppelt, falsch weg."
+      "prinzip": "Finde, was fehlt.",
+      "schritt1": "Setze Chips auf den, der gewinnt.",
+      "schritt2": "Oben stehen viele Symbole, unten dieselben ohne eines.",
+      "schritt3": "Tippe oben an, was unten fehlt. Mehrmals hintereinander, so schnell du kannst.",
+      "chips": "Wer die meisten Aufgaben schafft, gewinnt. Bei gleich vielen gewinnt der Schnellere. Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg."
     },
     "finale": {
       "name": "Alles auf eine Karte",
@@ -526,34 +526,34 @@
     },
     "knappDaneben": {
       "name": "Knapp daneben",
-      "prinzip": "Tippe Treffer an, aber nicht die drei Nieten.",
-      "schritt1": "Eine Top-10-Liste erscheint mit 13 Kacheln. Drei davon sind Platz 11 bis 13, also Nieten. Ab 7 Spielern gibt es zwei Listen.",
-      "schritt2": "Wer dran ist, tippt eine Kachel an oder steigt aus (30 Sekunden). Das Handy geht offen reihum.",
-      "schritt3": "Treffer kommen in deinen Beutel. Eine Niete leert ihn und du bist raus. Wer aussteigt, behält ihn.",
-      "chips": "Der Wert steigt für alle gemeinsam: Der erste Treffer bringt +25, jeder weitere 5 mehr, egal wer ihn findet. Wer am meisten behält: +100. Niete: Beutel weg.",
+      "prinzip": "Sammle Treffer, aber erwische keine Niete.",
+      "schritt1": "Zu einer Top-10-Liste liegen 13 Kacheln. 10 sind Treffer, 3 sind Nieten.",
+      "schritt2": "Reihum tippt jeder eine Kachel an. Oder er hört auf und behält, was er hat.",
+      "schritt3": "Treffer bringen Chips. Bei einer Niete sind deine Chips aus diesem Spiel weg und du bist raus.",
+      "chips": "Jeder Treffer bringt mehr als der davor: 25, 30, 35 … Wer am Ende am meisten hat: +100.",
       "lobby": {
-        "schritt2": "Wer dran ist, tippt auf dem eigenen Handy eine Kachel an oder steigt aus (30 Sekunden). Alle sehen die Kacheln live."
+        "schritt2": "Reihum tippt jeder auf seinem Handy eine Kachel an. Oder er hört auf und behält, was er hat. Alle sehen die Kacheln."
       }
     },
     "exot": {
       "name": "Exot",
       "prinzip": "Finde eine richtige Antwort, die sonst keiner hat.",
-      "schritt1": "Thema und Anfangsbuchstabe erscheinen, z. B. „Tier mit K“.",
-      "schritt2": "Schreibe geheim eine Antwort (45 Sekunden). Das Handy geht verdeckt reihum.",
-      "schritt3": "Alle Antworten werden aufgedeckt. Was nicht in der Liste steht, entscheidet ihr zusammen.",
-      "chips": "Richtig und einzigartig +70, richtig, aber doppelt +20. Am einen Handy ab 6 Spielern (nur 2 Aufgaben) +100 und +30. Falsch: 0.",
+      "schritt1": "Ein Thema mit Anfangsbuchstabe erscheint, zum Beispiel „Tier mit K“.",
+      "schritt2": "Jeder schreibt geheim eine Antwort, zum Beispiel „Koala“.",
+      "schritt3": "Alle Antworten werden aufgedeckt.",
+      "chips": "Richtig und sonst keiner: +70. Richtig, aber nicht allein: +20. Bei nur 2 Aufgaben: +100 und +30.",
       "lobby": {
-        "schritt2": "Schreibe geheim eine Antwort auf deinem Handy (45 Sekunden).",
-        "schritt3": "Alles wird aufgedeckt. Steht etwas nicht in der Liste, stimmen die anderen ab."
+        "schritt2": "Jeder schreibt geheim eine Antwort auf seinem Handy.",
+        "schritt3": "Alle Antworten werden aufgedeckt."
       }
     },
     "erfundeneWahrheit": {
       "name": "Erfundene Wahrheit",
-      "prinzip": "Erfinde eine falsche Bedeutung, die echt klingt, und finde die wahre.",
-      "schritt1": "Ein seltener, echter Begriff erscheint. Reihum ist einer der Erfinder und sieht als Einziger die wahre Bedeutung.",
-      "schritt2": "Der Erfinder schreibt geheim eine falsche Bedeutung (90 Sekunden).",
-      "schritt3": "Die anderen wählen geheim aus drei Bedeutungen: der wahren, der erfundenen und einem Köder der App.",
-      "chips": "Wahre Bedeutung gefunden +75. Erfinder +50 pro hereingelegtem Spieler. Köder bringt niemandem etwas."
+      "prinzip": "Erfinde eine Erklärung, die echt klingt.",
+      "schritt1": "Ein seltenes, echtes Wort erscheint. Reihum ist einer der Erfinder. Nur er sieht, was das Wort wirklich heißt.",
+      "schritt2": "Er schreibt geheim eine falsche Erklärung, die echt klingt.",
+      "schritt3": "Die anderen sehen drei Erklärungen und tippen geheim auf die, die sie für wahr halten.",
+      "chips": "Richtig getippt: +75. Erfinder: +50 für jeden, der auf seine Erklärung tippt."
     },
     "einerMeinung": {
       "name": "Einer Meinung",
@@ -569,35 +569,35 @@
     },
     "fuenfHinweise": {
       "name": "Fünf Hinweise",
-      "prinzip": "Wer es zuerst weiß, bekommt am meisten.",
-      "schritt1": "Gesucht ist eine Person, ein Ort oder ein Ding. Alle 15 Sekunden kommt ein Hinweis dazu, vom schweren zum leichten.",
-      "schritt2": "Wer es weiß, tippt auf seinen Namen und gibt die Lösung verdeckt ein. Jeder rät nur einmal pro Rätsel.",
-      "schritt3": "Nach dem fünften Hinweis oder wenn alle geraten haben, kommt die Lösung.",
+      "prinzip": "Wer es zuerst errät, bekommt am meisten.",
+      "schritt1": "Gesucht ist eine Person, ein Ort oder ein Ding. Nach und nach kommen 5 Hinweise, erst schwer, dann leicht.",
+      "schritt2": "Weißt du es, tippe auf deinen Namen und gib die Lösung geheim ein. Du hast nur einen Versuch.",
+      "schritt3": "Am Ende kommt die Lösung.",
       "chips": "Richtig nach Hinweis 1: +150, nach 2: +125, nach 3: +100, nach 4: +75, nach 5: +50. Falsch kostet nichts.",
       "lobby": {
-        "schritt2": "Wer es weiß, tippt die Lösung auf seinem Handy ein. Jeder rät nur einmal pro Rätsel."
+        "schritt2": "Weißt du es, gib die Lösung auf deinem Handy ein. Du hast nur einen Versuch."
       }
     },
     "ichTrauMirDasZu": {
       "name": "Ich trau mir das zu",
-      "prinzip": "Biete, wie viele du schaffst, und dann beweise es.",
-      "schritt1": "Ein Thema erscheint, zum Beispiel Automarken. Reihum bietet jeder, wie viele Antworten er in 60 Sekunden eintippen kann. Der Erste muss bieten, danach darf man aussteigen.",
-      "schritt2": "Die anderen wetten, ob der Höchstbietende es schafft.",
-      "schritt3": "Er tippt los. Kennt die App eine Antwort nicht, entscheidet ihr: Zählt das?",
-      "chips": "Geschafft: +15 pro gebotener Antwort und +150 dazu. Verfehlt: nichts. Wetten: doppelt oder nichts.",
+      "prinzip": "Sag, wie viele du schaffst. Dann beweise es.",
+      "schritt1": "Ein Thema erscheint, zum Beispiel Automarken.",
+      "schritt2": "Reihum bietet jeder höher: „Ich schaffe 8 in 60 Sekunden.“ Wer nicht höher will, steigt aus.",
+      "schritt3": "Wer am höchsten geboten hat, tippt los. Vorher wetten die anderen, ob er es schafft.",
+      "chips": "Geschafft: +150 und 15 pro Antwort, bei 8 also +270. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg.",
       "lobby": {
-        "schritt3": "Er tippt auf seinem Handy, alle sehen die Treffer. Kennt die App eine Antwort nicht, entscheidet der Host: Zählt das?"
+        "schritt3": "Wer am höchsten geboten hat, tippt auf seinem Handy los. Alle sehen die Treffer. Vorher wetten die anderen, ob er es schafft."
       }
     },
     "halbeHalbe": {
       "name": "Halbe-halbe",
-      "prinzip": "Teilt ihr, oder nimmt einer alles?",
-      "schritt1": "Die App teilt euch in Paare, bei ungerader Spielerzahl gibt es eine Dreiergruppe. Jede Gruppe hat einen Topf: 200 Chips für ein Paar, 300 für eine Dreiergruppe.",
-      "schritt2": "Verhandelt 45 Sekunden laut, wer wie viel bekommt, zum Beispiel 90 und 110 Chips. Stellt die Aufteilung ein. Dann legt jeder verdeckt eine Karte ab: Teilen oder Nehmen.",
-      "schritt3": "Die Karten werden umgedreht. Zwei Runden mit neuen Gruppen.",
-      "chips": "Alle teilen: Jeder bekommt seinen ausgehandelten Teil. Nimmt genau einer: Er bekommt den ganzen Topf, die anderen nichts. Nehmen mehrere: Keiner bekommt etwas. Keine Karte gelegt: nichts.",
+      "prinzip": "Teilen oder alles nehmen?",
+      "schritt1": "Ihr spielt zu zweit. Jedes Paar hat 200 Chips im Topf.",
+      "schritt2": "Macht laut aus, wie ihr teilt, zum Beispiel 80 für Mia und 120 für Ben. Dann wählt jeder geheim: Teilen oder Nehmen.",
+      "schritt3": "Die Karten werden aufgedeckt. Danach noch eine Runde mit neuen Paaren.",
+      "chips": "Beide teilen: Jeder bekommt seinen Teil. Einer nimmt: Er bekommt alles. Beide nehmen: Keiner bekommt etwas.",
       "lobby": {
-        "schritt2": "Verhandelt 45 Sekunden laut, wer wie viel bekommt, zum Beispiel 90 und 110 Chips. Stellt die Aufteilung ein. Dann legt jeder auf seinem Handy verdeckt eine Karte ab: Teilen oder Nehmen."
+        "schritt2": "Macht laut aus, wie ihr teilt, zum Beispiel 80 für Mia und 120 für Ben. Dann wählt jeder auf seinem Handy geheim: Teilen oder Nehmen."
       }
     },
     "derTopf": {
@@ -840,7 +840,11 @@
       "p2": "Summen: Der Summer sieht 2 bekannte Songs und darf bis zu 5-mal neue holen. Ist der gerufene Titel nur fast richtig, zum Beispiel „Break Free“ statt „I Want to Break Free“, bekommen Rater und Summer je 50 statt 100 Chips. Wie viele nacheinander summen, hängt von der Spielerzahl ab: am einen Handy bis 6 Spieler 3, mit 7 oder 8 Spielern 4, ab 9 Spielern 5. In der Lobby summen mit 3 oder 4 Spielern 2, mit 5 oder 6 Spielern 3, sonst wie am einen Handy.",
       "p3": "Top-10-Liste und Exot: Tippfehler erkennt die App selbst, zum Beispiel „Duseldorff“ für Düsseldorf. Liegt es weiter daneben, entscheidet ihr mit „Zählt das?“.",
       "p4": "Hier kann man Chips verlieren: Wundertüte (mehr geboten, als drin ist) und Der Topf (viel gegeben, die anderen wenig). Bei Halbe-halbe geht leer aus, wer teilt, während ein anderer nimmt; nehmen mehrere, bekommt keiner etwas. Wer keine Karte legt, bekommt nichts.",
-      "p5": "Ganz ehrlich: Chips für die Schätzung gibt es erst, wenn mindestens 3 geantwortet haben. Glaubst du mir?: Tippt der Sprecher nicht rechtzeitig weiter, fällt der Durchgang weg, und niemand setzt."
+      "p5": "Ganz ehrlich: Chips für die Schätzung gibt es erst, wenn mindestens 3 geantwortet haben. Glaubst du mir?: Tippt der Sprecher nicht rechtzeitig weiter, fällt der Durchgang weg, und niemand setzt.",
+      "p6": "Halbe-halbe: Bei ungerader Spielerzahl gibt es eine Dreiergruppe mit 300 Chips im Topf. Zum Verhandeln habt ihr 45 Sekunden; stellt ihr keine Aufteilung ein, wird gleich geteilt.",
+      "p7": "Knapp daneben: Ab 7 Spielern gibt es zwei Listen. Pro Zug habt ihr 30 Sekunden. Der Wert der Treffer steigt für alle gemeinsam, egal wer trifft. Schluss ist, wenn alle 10 Treffer oder alle 3 Nieten gefunden sind oder keiner mehr drin ist. Ich trau mir das zu: Der Erste muss bieten. Kennt die App eine Antwort nicht, entscheidet ihr, ob sie zählt.",
+      "p8": "Buchstabensalat und Was fehlt?: 3 Wörter oder Aufgaben, am einen Handy ab 6 Spielern 2. Je schwerer die Stufe, desto länger die Wörter und desto mehr Symbole (Leicht 12, Mittel 16, Schwer 20). Wer gar nichts schafft, bekommt nichts. Zeitstrahl: In der Lobby ist spätestens nach 7 Ereignissen Schluss.",
+      "p9": "Fünf Hinweise: Alle 15 Sekunden kommt ein neuer Hinweis. Die Lösung kommt nach dem fünften Hinweis oder sobald alle geraten haben. Erfundene Wahrheit: Der Erfinder hat 90 Sekunden. Eine der drei Erklärungen ist ein Köder der App; wer darauf tippt, bekommt nichts. Exot: Am einen Handy ab 6 Spielern gibt es nur 2 Aufgaben. Steht eine Antwort nicht in der Liste, entscheidet ihr zusammen, in der Lobby stimmen die anderen ab."
     },
     "lobby": {
       "titel": "In der Lobby",

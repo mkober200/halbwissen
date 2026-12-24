@@ -3903,6 +3903,48 @@ Format pro Eintrag:
     - Chips: Erster richtiger Rater +100, Summer +100, wenn erraten. Fast richtig: je +50.
 - **Begründung:** Lars am 24.12.2026 nach einem Spieleabend mit 10b: „Und bei Summen das bei mehreren Personen mehr Leute Summen und es nicht auf 2 Summer ist“. Die Staffel ist selbst gewählt und wurde Lars gezeigt.
 
+## 2026-12-24 · Spielkarten, die jeder versteht
+
+- **Betrifft:** Spielkarten von Halbe-halbe, Knapp daneben, Ich trau mir das zu, Buchstabensalat, Was fehlt?, Zeitstrahl, Fünf Hinweise, Erfundene Wahrheit und Exot (`spiele.<id>` in `src/i18n/de.json`, auch die Lobby-Fassungen), Anleitung „Besondere Regeln“ (`anleitung.sonderregeln.p6`–`p9`, `app/anleitung.tsx`)
+- **Entscheidung:** Diese neun Karten sind neu geschrieben: kurze Sätze, ein Gedanke pro Schritt, das Wichtigste zuerst, kleine Beispiele, keine Sonderfälle. Die Regeln bleiben gleich. Was von den Karten wegfällt (Dreiergruppe, zwei Listen ab 7 Spielern, 2 statt 3 Wörter am einen Handy ab 6 Spielern, Zeiten, Köder, wer über unbekannte Antworten entscheidet), steht jetzt in der Anleitung unter „Besondere Regeln“. Die übrigen Karten waren schon einfach genug und bleiben. Die Erklärvideos sprechen eigene Texte und bleiben; ihre Kartenbilder werden neu aufgenommen.
+  - Spielkarte „Halbe-halbe“:
+    - Prinzip: Teilen oder alles nehmen?
+    - 1. Ihr spielt zu zweit. Jedes Paar hat 200 Chips im Topf. 2. Macht laut aus, wie ihr teilt, zum Beispiel 80 für Mia und 120 für Ben. Dann wählt jeder geheim: Teilen oder Nehmen. 3. Die Karten werden aufgedeckt. Danach noch eine Runde mit neuen Paaren.
+    - Chips: Beide teilen: Jeder bekommt seinen Teil. Einer nimmt: Er bekommt alles. Beide nehmen: Keiner bekommt etwas.
+  - Spielkarte „Knapp daneben“:
+    - Prinzip: Sammle Treffer, aber erwische keine Niete.
+    - 1. Zu einer Top-10-Liste liegen 13 Kacheln. 10 sind Treffer, 3 sind Nieten. 2. Reihum tippt jeder eine Kachel an. Oder er hört auf und behält, was er hat. 3. Treffer bringen Chips. Bei einer Niete sind deine Chips aus diesem Spiel weg und du bist raus.
+    - Chips: Jeder Treffer bringt mehr als der davor: 25, 30, 35 … Wer am Ende am meisten hat: +100.
+  - Spielkarte „Ich trau mir das zu“:
+    - Prinzip: Sag, wie viele du schaffst. Dann beweise es.
+    - 1. Ein Thema erscheint, zum Beispiel Automarken. 2. Reihum bietet jeder höher: „Ich schaffe 8 in 60 Sekunden.“ Wer nicht höher will, steigt aus. 3. Wer am höchsten geboten hat, tippt los. Vorher wetten die anderen, ob er es schafft.
+    - Chips: Geschafft: +150 und 15 pro Antwort, bei 8 also +270. Nicht geschafft: nichts. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Buchstabensalat“:
+    - Prinzip: Mach aus den Buchstaben ein Wort.
+    - 1. Setze Chips auf den, der gewinnt. 2. Tippe die Buchstaben in der richtigen Reihenfolge an. Falsch? Tippe den Buchstaben noch einmal an, dann ist er weg. 3. Löse mehrere Wörter nacheinander, so schnell du kannst.
+    - Chips: Wer die meisten Wörter schafft, gewinnt. Bei gleich vielen gewinnt der Schnellere. Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Was fehlt?“:
+    - Prinzip: Finde, was fehlt.
+    - 1. Setze Chips auf den, der gewinnt. 2. Oben stehen viele Symbole, unten dieselben ohne eines. 3. Tippe oben an, was unten fehlt. Mehrmals hintereinander, so schnell du kannst.
+    - Chips: Wer die meisten Aufgaben schafft, gewinnt. Bei gleich vielen gewinnt der Schnellere. Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Zeitstrahl“:
+    - Prinzip: Ordne Ereignisse richtig in die Zeit ein.
+    - 1. Setze Chips auf den, der die meisten Ereignisse richtig legt. 2. Du siehst ein Ereignis ohne Jahr. Tippe die Lücke an, in die es gehört, zum Beispiel zwischen Mondlandung und Mauerfall. 3. Richtig bleibt liegen, falsch fliegt raus. Jeder ist 5-mal hintereinander dran.
+    - Chips: Platz 1 +300, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Fünf Hinweise“:
+    - Prinzip: Wer es zuerst errät, bekommt am meisten.
+    - 1. Gesucht ist eine Person, ein Ort oder ein Ding. Nach und nach kommen 5 Hinweise, erst schwer, dann leicht. 2. Weißt du es, tippe auf deinen Namen und gib die Lösung geheim ein. Du hast nur einen Versuch. 3. Am Ende kommt die Lösung.
+    - Chips: Richtig nach Hinweis 1: +150, nach 2: +125, nach 3: +100, nach 4: +75, nach 5: +50. Falsch kostet nichts.
+  - Spielkarte „Erfundene Wahrheit“:
+    - Prinzip: Erfinde eine Erklärung, die echt klingt.
+    - 1. Ein seltenes, echtes Wort erscheint. Reihum ist einer der Erfinder. Nur er sieht, was das Wort wirklich heißt. 2. Er schreibt geheim eine falsche Erklärung, die echt klingt. 3. Die anderen sehen drei Erklärungen und tippen geheim auf die, die sie für wahr halten.
+    - Chips: Richtig getippt: +75. Erfinder: +50 für jeden, der auf seine Erklärung tippt.
+  - Spielkarte „Exot“:
+    - Prinzip: Finde eine richtige Antwort, die sonst keiner hat.
+    - 1. Ein Thema mit Anfangsbuchstabe erscheint, zum Beispiel „Tier mit K“. 2. Jeder schreibt geheim eine Antwort, zum Beispiel „Koala“. 3. Alle Antworten werden aufgedeckt.
+    - Chips: Richtig und sonst keiner: +70. Richtig, aber nicht allein: +20. Bei nur 2 Aufgaben: +100 und +30.
+- **Begründung:** Lars am 24.12.2026 nach dem Spieleabend mit 10b: „Die Erklärungen müssen einfacher gestaltet werden“, „Die Anleitungen das es jeder blöde versteht“; auf den Entwurf für drei Spiele: „Ja schreibe die die noch zu anspruchsvoll und schwer sind so um dass sie jeder idiot versteht“.
+
 ## 2026-12-24 · Lobby: Durchgang kurz, wenn das Schild schmal ist
 
 - **Betrifft:** DECISIONS „Weitere Funde aus dem Lobby-Test (9r)“ (Rundenschild), `src/lobby/ui/LobbyPartie.tsx`, `src/partie/ui/DurchgangZeile.tsx`

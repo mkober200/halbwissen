@@ -168,6 +168,6 @@ describe('Durchgänge auf der Spielkarte (DECISIONS.md „Zweite Testrunde“)',
     await rerender(<SpielkartenAnsicht id="werVonUns" onLos={() => {}} />);
     expect(screen.getByText('Lies die Frage.')).toBeOnTheScreen();
     await rerender(<SpielkartenAnsicht id="exot" onLos={() => {}} spielerzahl={4} lobby />);
-    expect(screen.getByText(/^\d Aufgaben\. Thema und Anfangsbuchstabe/)).toBeOnTheScreen();
+    expect(screen.getByText(/^\d Aufgaben\. Ein Thema mit Anfangsbuchstabe/)).toBeOnTheScreen();
   });
 });
