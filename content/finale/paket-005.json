@@ -11,12 +11,7 @@
     "quelle": "Statistiska centralbyrån (SCB), Inselzählung 2013",
     "thema": "Inseln",
     "frage": "Welches Land hat die meisten Inseln der Welt?",
-    "optionen": [
-      "Norwegen",
-      "Schweden",
-      "Griechenland",
-      "Finnland"
-    ],
+    "optionen": ["Norwegen", "Schweden", "Griechenland", "Finnland"],
     "richtig": 1,
     "erklaerung": "Die schwedische Statistikbehörde zählte über 260.000 Inseln, die meisten davon winzig."
   },
@@ -32,12 +27,7 @@
     "quelle": "Encyclopaedia Britannica (Tunisia)",
     "thema": "Afrika",
     "frage": "In welchem Land liegt der nördlichste Punkt des afrikanischen Festlands?",
-    "optionen": [
-      "Marokko",
-      "Algerien",
-      "Ägypten",
-      "Tunesien"
-    ],
+    "optionen": ["Marokko", "Algerien", "Ägypten", "Tunesien"],
     "richtig": 3,
     "erklaerung": "Das Kap Ras ben Sakka bei Bizerta ragt am weitesten nach Norden."
   },
@@ -54,12 +44,7 @@
     "stand": 2023,
     "thema": "Bevölkerung",
     "frage": "Welches Land ist das am dünnsten besiedelte der Welt?",
-    "optionen": [
-      "Mongolei",
-      "Namibia",
-      "Australien",
-      "Island"
-    ],
+    "optionen": ["Mongolei", "Namibia", "Australien", "Island"],
     "richtig": 0,
     "erklaerung": "Auf einen Quadratkilometer kommen in der Mongolei nur rund zwei Menschen."
   },
@@ -75,12 +60,7 @@
     "quelle": "Encyclopaedia Britannica (Meroe)",
     "thema": "Archäologie",
     "frage": "In welchem Land stehen die meisten Pyramiden der Welt?",
-    "optionen": [
-      "Ägypten",
-      "Mexiko",
-      "Sudan",
-      "Peru"
-    ],
+    "optionen": ["Ägypten", "Mexiko", "Sudan", "Peru"],
     "richtig": 2,
     "erklaerung": "Die Könige von Kusch und Meroë ließen über 200 Pyramiden bauen, mehr als in Ägypten stehen."
   },
@@ -96,12 +76,7 @@
     "quelle": "Stadt Passau; Bayerisches Landesamt für Umwelt",
     "thema": "Flüsse",
     "frage": "Welcher Fluss mündet in Passau von Norden in die Donau?",
-    "optionen": [
-      "Ilz",
-      "Inn",
-      "Isar",
-      "Regen"
-    ],
+    "optionen": ["Ilz", "Inn", "Isar", "Regen"],
     "richtig": 0,
     "erklaerung": "In Passau treffen sich drei Flüsse: Der Inn kommt von Süden, die Ilz von Norden."
   },
@@ -117,12 +92,7 @@
     "quelle": "Encyclopaedia Britannica (Suriname)",
     "thema": "Südamerika",
     "frage": "Paramaribo ist die Hauptstadt welches Landes?",
-    "optionen": [
-      "Guyana",
-      "Belize",
-      "Trinidad und Tobago",
-      "Suriname"
-    ],
+    "optionen": ["Guyana", "Belize", "Trinidad und Tobago", "Suriname"],
     "richtig": 3,
     "erklaerung": "Suriname war bis 1975 niederländische Kolonie, Amtssprache ist bis heute Niederländisch."
   },
@@ -138,12 +108,7 @@
     "quelle": "Encyclopaedia Britannica (Lake Victoria)",
     "thema": "Seen",
     "frage": "Auf welches Land entfällt der größte Teil des Victoriasees?",
-    "optionen": [
-      "Uganda",
-      "Tansania",
-      "Kenia",
-      "Ruanda"
-    ],
+    "optionen": ["Uganda", "Tansania", "Kenia", "Ruanda"],
     "richtig": 1,
     "erklaerung": "Knapp die Hälfte der Seefläche gehört zu Tansania, gut 40 Prozent zu Uganda, der Rest zu Kenia."
   },
@@ -159,12 +124,7 @@
     "quelle": "Alpenkonvention, Ständiges Sekretariat",
     "thema": "Alpen",
     "frage": "Welches Land hat flächenmäßig den größten Anteil an den Alpen?",
-    "optionen": [
-      "Schweiz",
-      "Italien",
-      "Österreich",
-      "Frankreich"
-    ],
+    "optionen": ["Schweiz", "Italien", "Österreich", "Frankreich"],
     "richtig": 2,
     "erklaerung": "Knapp 29 Prozent der Alpenfläche liegen in Österreich, dicht gefolgt von Italien."
   },
@@ -180,12 +140,7 @@
     "quelle": "NOAA; Encyclopaedia Britannica (Atlantic Ocean)",
     "thema": "Ozeane",
     "frage": "Welcher Ozean hat im Mittel den höchsten Salzgehalt?",
-    "optionen": [
-      "Pazifik",
-      "Atlantik",
-      "Indischer Ozean",
-      "Arktischer Ozean"
-    ],
+    "optionen": ["Pazifik", "Atlantik", "Indischer Ozean", "Arktischer Ozean"],
     "richtig": 1,
     "erklaerung": "Im Atlantik verdunstet viel Wasser, und über das Mittelmeer kommt zusätzlich salziges Wasser hinein."
   },
@@ -201,12 +156,7 @@
     "quelle": "Encyclopaedia Britannica (Ravenna; Romulus Augustulus)",
     "thema": "Spätantike",
     "frage": "In welcher Stadt residierte der letzte weströmische Kaiser, als er 476 abgesetzt wurde?",
-    "optionen": [
-      "Rom",
-      "Mailand",
-      "Trier",
-      "Ravenna"
-    ],
+    "optionen": ["Rom", "Mailand", "Trier", "Ravenna"],
     "richtig": 3,
     "erklaerung": "Seit Anfang des 5. Jahrhunderts war das gut zu verteidigende Ravenna Residenz der Westkaiser."
   },
@@ -222,12 +172,7 @@
     "quelle": "Encyclopaedia Britannica (Theodosius I)",
     "thema": "Spätantike",
     "frage": "Welcher Kaiser herrschte als letzter über das ganze Römische Reich?",
-    "optionen": [
-      "Theodosius I.",
-      "Konstantin der Große",
-      "Diokletian",
-      "Justinian I."
-    ],
+    "optionen": ["Theodosius I.", "Konstantin der Große", "Diokletian", "Justinian I."],
     "richtig": 0,
     "erklaerung": "Nach seinem Tod 395 teilten seine Söhne das Reich in eine West- und eine Osthälfte."
   },
@@ -243,12 +188,7 @@
     "quelle": "Österreichische Präsidentschaftskanzlei",
     "thema": "Österreich",
     "frage": "Wer wurde 1945 erster Bundespräsident der Zweiten Republik Österreich?",
-    "optionen": [
-      "Theodor Körner",
-      "Leopold Figl",
-      "Karl Renner",
-      "Adolf Schärf"
-    ],
+    "optionen": ["Theodor Körner", "Leopold Figl", "Karl Renner", "Adolf Schärf"],
     "richtig": 2,
     "erklaerung": "Renner hatte schon 1918 als Staatskanzler die Erste Republik mitbegründet."
   },
@@ -264,12 +204,7 @@
     "quelle": "Deutsches Historisches Museum (LeMO)",
     "thema": "Weimarer Republik",
     "frage": "Wer war der letzte Reichskanzler vor Hitler?",
-    "optionen": [
-      "Franz von Papen",
-      "Heinrich Brüning",
-      "Hermann Müller",
-      "Kurt von Schleicher"
-    ],
+    "optionen": ["Franz von Papen", "Heinrich Brüning", "Hermann Müller", "Kurt von Schleicher"],
     "richtig": 3,
     "erklaerung": "Schleicher blieb nur 57 Tage im Amt und wurde 1934 ermordet."
   },
@@ -285,12 +220,7 @@
     "quelle": "The Royal Household (royal.uk)",
     "thema": "Britische Monarchie",
     "frage": "Wer regierte das Vereinigte Königreich unmittelbar vor Königin Victoria?",
-    "optionen": [
-      "Wilhelm IV.",
-      "Georg III.",
-      "Georg IV.",
-      "Eduard VII."
-    ],
+    "optionen": ["Wilhelm IV.", "Georg III.", "Georg IV.", "Eduard VII."],
     "richtig": 0,
     "erklaerung": "Victoria war seine Nichte; Wilhelm IV. hinterließ keine ehelichen Kinder."
   },
@@ -306,12 +236,7 @@
     "quelle": "U.S. Department of State, Office of the Historian",
     "thema": "USA",
     "frage": "Welcher US-Außenminister handelte 1867 den Kauf Alaskas von Russland aus?",
-    "optionen": [
-      "John Hay",
-      "William Seward",
-      "Henry Clay",
-      "Daniel Webster"
-    ],
+    "optionen": ["John Hay", "William Seward", "Henry Clay", "Daniel Webster"],
     "richtig": 1,
     "erklaerung": "Kritiker spotteten über „Sewards Torheit“, bis man in Alaska Gold fand."
   },
@@ -327,12 +252,7 @@
     "quelle": "Encyclopaedia Britannica (Bandung Conference)",
     "thema": "20. Jahrhundert",
     "frage": "In welcher Stadt trafen sich 1955 Staaten Asiens und Afrikas zu einer Konferenz, die als Vorläufer der Blockfreien-Bewegung gilt?",
-    "optionen": [
-      "Belgrad",
-      "Kairo",
-      "Bandung",
-      "Neu-Delhi"
-    ],
+    "optionen": ["Belgrad", "Kairo", "Bandung", "Neu-Delhi"],
     "richtig": 2,
     "erklaerung": "Gastgeber war Indonesiens Präsident Sukarno, 29 Staaten nahmen teil."
   },
@@ -348,12 +268,7 @@
     "quelle": "Patrimonio Nacional; Encyclopaedia Britannica",
     "thema": "Spanien",
     "frage": "Welcher König ließ das Kloster und den Palast El Escorial bei Madrid bauen?",
-    "optionen": [
-      "Philipp II.",
-      "Karl V.",
-      "Philipp V.",
-      "Ferdinand II."
-    ],
+    "optionen": ["Philipp II.", "Karl V.", "Philipp V.", "Ferdinand II."],
     "richtig": 0,
     "erklaerung": "Von dort aus regierte er sein Weltreich, in dem „die Sonne nie unterging“."
   },
@@ -369,12 +284,7 @@
     "quelle": "The Royal Household (royal.uk)",
     "thema": "England",
     "frage": "Welches Königshaus folgte in England auf die Tudors?",
-    "optionen": [
-      "Die Windsors",
-      "Die Hannoveraner",
-      "Die Plantagenets",
-      "Die Stuarts"
-    ],
+    "optionen": ["Die Windsors", "Die Hannoveraner", "Die Plantagenets", "Die Stuarts"],
     "richtig": 3,
     "erklaerung": "Nach Elisabeths I. Tod 1603 wurde der schottische König Jakob VI. als Jakob I. König von England."
   },
@@ -390,12 +300,7 @@
     "quelle": "Vereinte Nationen (un.org)",
     "thema": "Vereinte Nationen",
     "frage": "Wer war der erste Generalsekretär der Vereinten Nationen?",
-    "optionen": [
-      "Dag Hammarskjöld",
-      "U Thant",
-      "Trygve Lie",
-      "Kurt Waldheim"
-    ],
+    "optionen": ["Dag Hammarskjöld", "U Thant", "Trygve Lie", "Kurt Waldheim"],
     "richtig": 2,
     "erklaerung": "Der Norweger war von 1946 bis 1952 im Amt."
   },
@@ -411,12 +316,7 @@
     "quelle": "The White House (whitehouse.gov), Präsidentenbiografien",
     "thema": "USA",
     "frage": "Welcher US-Präsident war am kürzesten im Amt?",
-    "optionen": [
-      "James Garfield",
-      "William Henry Harrison",
-      "Zachary Taylor",
-      "Warren G. Harding"
-    ],
+    "optionen": ["James Garfield", "William Henry Harrison", "Zachary Taylor", "Warren G. Harding"],
     "richtig": 1,
     "erklaerung": "Er starb 1841 nur 31 Tage nach seiner Amtseinführung."
   },
@@ -432,12 +332,7 @@
     "quelle": "Encyclopaedia Britannica (Battle of Lepanto)",
     "thema": "Seeschlachten",
     "frage": "In welcher Seeschlacht besiegte 1571 eine christliche Flotte die Osmanen?",
-    "optionen": [
-      "Lepanto",
-      "Preveza",
-      "Actium",
-      "Navarino"
-    ],
+    "optionen": ["Lepanto", "Preveza", "Actium", "Navarino"],
     "richtig": 0,
     "erklaerung": "Auch Miguel de Cervantes kämpfte mit und verlor dabei die Beweglichkeit seiner linken Hand."
   },
@@ -453,12 +348,7 @@
     "quelle": "Deutsches Historisches Museum (LeMO)",
     "thema": "Erster Weltkrieg",
     "frage": "Wo wurde im November 1918 der Waffenstillstand zwischen Deutschland und den Alliierten unterzeichnet?",
-    "optionen": [
-      "In Versailles",
-      "In Spa",
-      "In Brest-Litowsk",
-      "Im Wald von Compiègne"
-    ],
+    "optionen": ["In Versailles", "In Spa", "In Brest-Litowsk", "Im Wald von Compiègne"],
     "richtig": 3,
     "erklaerung": "Unterschrieben wurde in einem Eisenbahnwagen, den Hitler 1940 für Frankreichs Kapitulation wieder holen ließ."
   },
@@ -474,12 +364,7 @@
     "quelle": "Deutsches Historisches Museum; Encyclopaedia Britannica",
     "thema": "Kolonialgeschichte",
     "frage": "Welcher Bremer Kaufmann erwarb 1883 Land im heutigen Namibia, nach dem bis heute eine Stadt benannt ist?",
-    "optionen": [
-      "Carl Peters",
-      "Gustav Nachtigal",
-      "Adolf Lüderitz",
-      "Adolph Woermann"
-    ],
+    "optionen": ["Carl Peters", "Gustav Nachtigal", "Adolf Lüderitz", "Adolph Woermann"],
     "richtig": 2,
     "erklaerung": "Sein Landerwerb gilt als Beginn der Kolonie Deutsch-Südwestafrika."
   },
@@ -495,12 +380,7 @@
     "quelle": "Encyclopaedia Britannica (Barnacle)",
     "thema": "Meerestiere",
     "frage": "Zu welcher Tiergruppe gehören Seepocken?",
-    "optionen": [
-      "Muscheln",
-      "Krebstiere",
-      "Schnecken",
-      "Nesseltiere"
-    ],
+    "optionen": ["Muscheln", "Krebstiere", "Schnecken", "Nesseltiere"],
     "richtig": 1,
     "erklaerung": "Sie sehen aus wie Muscheln, sind aber Rankenfußkrebse, die kopfüber festgewachsen leben."
   },
@@ -516,12 +396,7 @@
     "quelle": "Encyclopaedia Britannica (Shark)",
     "thema": "Haie",
     "frage": "Welches Organ haben Haie im Gegensatz zu den meisten Knochenfischen nicht?",
-    "optionen": [
-      "Leber",
-      "Milz",
-      "Schwimmblase",
-      "Magen"
-    ],
+    "optionen": ["Leber", "Milz", "Schwimmblase", "Magen"],
     "richtig": 2,
     "erklaerung": "Stattdessen hilft ihnen eine große, ölreiche Leber beim Auftrieb."
   },
@@ -537,12 +412,7 @@
     "quelle": "Mammal Diversity Database (American Society of Mammalogists)",
     "thema": "Säugetiere",
     "frage": "Welche Ordnung der Säugetiere hat die meisten Arten?",
-    "optionen": [
-      "Nagetiere",
-      "Fledermäuse",
-      "Raubtiere",
-      "Paarhufer"
-    ],
+    "optionen": ["Nagetiere", "Fledermäuse", "Raubtiere", "Paarhufer"],
     "richtig": 0,
     "erklaerung": "Rund 40 Prozent aller Säugetierarten sind Nagetiere, die Fledermäuse folgen auf Platz zwei."
   },
@@ -558,12 +428,7 @@
     "quelle": "Marylebone Cricket Club (MCC); Encyclopaedia Britannica",
     "thema": "Bäume",
     "frage": "Aus welchem Holz werden traditionell Cricketschläger gefertigt?",
-    "optionen": [
-      "Esche",
-      "Weide",
-      "Ahorn",
-      "Buche"
-    ],
+    "optionen": ["Esche", "Weide", "Ahorn", "Buche"],
     "richtig": 1,
     "erklaerung": "Man verwendet das leichte, zähe Holz einer besonderen Silberweiden-Sorte."
   },
@@ -579,12 +444,7 @@
     "quelle": "Encyclopaedia Britannica (Giraffe)",
     "thema": "Rekorde",
     "frage": "Welches Tier hat den höchsten Blutdruck?",
-    "optionen": [
-      "Elefant",
-      "Blauwal",
-      "Nashorn",
-      "Giraffe"
-    ],
+    "optionen": ["Elefant", "Blauwal", "Nashorn", "Giraffe"],
     "richtig": 3,
     "erklaerung": "Ihr Herz muss das Blut gut zwei Meter hoch bis zum Kopf pumpen."
   },
@@ -600,12 +460,7 @@
     "quelle": "Encyclopaedia Britannica (Perissodactyl)",
     "thema": "Huftiere",
     "frage": "Welches dieser Tiere ist ein Unpaarhufer?",
-    "optionen": [
-      "Flusspferd",
-      "Giraffe",
-      "Nashorn",
-      "Kamel"
-    ],
+    "optionen": ["Flusspferd", "Giraffe", "Nashorn", "Kamel"],
     "richtig": 2,
     "erklaerung": "Zu den Unpaarhufern gehören nur Pferde, Tapire und Nashörner."
   },
@@ -621,12 +476,7 @@
     "quelle": "Encyclopaedia Britannica (Megapode)",
     "thema": "Vögel",
     "frage": "Welche Vögel brüten ihre Eier nicht selbst aus, sondern in Hügeln aus verrottendem Laub?",
-    "optionen": [
-      "Großfußhühner",
-      "Kuckucke",
-      "Kiwis",
-      "Emus"
-    ],
+    "optionen": ["Großfußhühner", "Kuckucke", "Kiwis", "Emus"],
     "richtig": 0,
     "erklaerung": "Die Männchen prüfen mit dem Schnabel die Temperatur und tragen Material ab oder auf."
   },
@@ -642,12 +492,7 @@
     "quelle": "Physikalisch-Technische Bundesanstalt (SI-Einheiten)",
     "thema": "Physik",
     "frage": "In welcher Einheit misst man die elektrische Kapazität eines Kondensators?",
-    "optionen": [
-      "Henry",
-      "Siemens",
-      "Tesla",
-      "Farad"
-    ],
+    "optionen": ["Henry", "Siemens", "Tesla", "Farad"],
     "richtig": 3,
     "erklaerung": "Benannt ist sie nach dem englischen Naturforscher Michael Faraday."
   },
@@ -663,12 +508,7 @@
     "quelle": "Löffler/Petrides, Biochemie und Pathobiochemie",
     "thema": "Biologie",
     "frage": "Welches Enzym im Speichel beginnt schon im Mund, Stärke zu spalten?",
-    "optionen": [
-      "Pepsin",
-      "Lipase",
-      "Amylase",
-      "Trypsin"
-    ],
+    "optionen": ["Pepsin", "Lipase", "Amylase", "Trypsin"],
     "richtig": 2,
     "erklaerung": "Darum schmeckt Brot süßlich, wenn man es lange kaut."
   },
@@ -684,12 +524,7 @@
     "quelle": "Wolfram MathWorld (Tesseract)",
     "thema": "Mathematik",
     "frage": "Wie viele Dimensionen hat ein Tesserakt?",
-    "optionen": [
-      "Drei",
-      "Fünf",
-      "Sechs",
-      "Vier"
-    ],
+    "optionen": ["Drei", "Fünf", "Sechs", "Vier"],
     "richtig": 3,
     "erklaerung": "Er ist das vierdimensionale Gegenstück zum Würfel, ein sogenannter Hyperwürfel."
   },
@@ -705,12 +540,7 @@
     "quelle": "Encyclopaedia Britannica (Lithium)",
     "thema": "Chemie",
     "frage": "Welches ist das leichteste Metall?",
-    "optionen": [
-      "Lithium",
-      "Natrium",
-      "Magnesium",
-      "Aluminium"
-    ],
+    "optionen": ["Lithium", "Natrium", "Magnesium", "Aluminium"],
     "richtig": 0,
     "erklaerung": "Lithium hat nur gut halb so viel Dichte wie Wasser und schwimmt darauf."
   },
@@ -726,12 +556,7 @@
     "quelle": "Wolfram MathWorld (Perfect Number)",
     "thema": "Mathematik",
     "frage": "Welches ist die kleinste vollkommene Zahl, also gleich der Summe ihrer echten Teiler?",
-    "optionen": [
-      "28",
-      "6",
-      "12",
-      "10"
-    ],
+    "optionen": ["28", "6", "12", "10"],
     "richtig": 1,
     "erklaerung": "1 + 2 + 3 = 6. Die nächste vollkommene Zahl ist 28."
   },
@@ -747,12 +572,7 @@
     "quelle": "Wolfram MathWorld (Tetrahedron)",
     "thema": "Geometrie",
     "frage": "Wie viele Kanten hat ein Tetraeder?",
-    "optionen": [
-      "4",
-      "8",
-      "12",
-      "6"
-    ],
+    "optionen": ["4", "8", "12", "6"],
     "richtig": 3,
     "erklaerung": "Die dreiseitige Pyramide hat vier Ecken, vier Flächen und sechs Kanten."
   },
@@ -789,12 +609,7 @@
     "quelle": "CERN; Encyclopaedia Britannica (Gluon)",
     "thema": "Physik",
     "frage": "Welche Teilchen halten die Quarks in Protonen und Neutronen zusammen?",
-    "optionen": [
-      "Photonen",
-      "Neutrinos",
-      "Gluonen",
-      "Myonen"
-    ],
+    "optionen": ["Photonen", "Neutrinos", "Gluonen", "Myonen"],
     "richtig": 2,
     "erklaerung": "Der Name kommt vom englischen „glue“, Klebstoff."
   },
@@ -810,12 +625,7 @@
     "quelle": "IETF, RFC 791",
     "thema": "Computer",
     "frage": "Wie viele Bit lang ist eine IPv4-Adresse?",
-    "optionen": [
-      "64",
-      "32",
-      "128",
-      "16"
-    ],
+    "optionen": ["64", "32", "128", "16"],
     "richtig": 1,
     "erklaerung": "Damit gibt es gut vier Milliarden Adressen, zu wenige für heute. Deshalb kam IPv6 mit 128 Bit."
   },
@@ -831,12 +641,7 @@
     "quelle": "Deutsches Rotes Kreuz, Blutspendedienst",
     "thema": "Medizin",
     "frage": "Welche Blutgruppe ist in Deutschland am häufigsten?",
-    "optionen": [
-      "A",
-      "0",
-      "B",
-      "AB"
-    ],
+    "optionen": ["A", "0", "B", "AB"],
     "richtig": 0,
     "erklaerung": "Etwa 43 Prozent haben Blutgruppe A, knapp dahinter folgt 0."
   },
@@ -853,12 +658,7 @@
     "stand": 2025,
     "thema": "Handball",
     "frage": "Welches Land ist Rekordweltmeister im Männerhandball?",
-    "optionen": [
-      "Schweden",
-      "Frankreich",
-      "Dänemark",
-      "Deutschland"
-    ],
+    "optionen": ["Schweden", "Frankreich", "Dänemark", "Deutschland"],
     "richtig": 1,
     "erklaerung": "Frankreich holte sechs Titel, zuletzt 2017."
   },
@@ -874,12 +674,7 @@
     "quelle": "World Curling, Regelwerk",
     "thema": "Curling",
     "frage": "Wie heißt beim Curling der Zielkreis, in dem die Steine landen sollen?",
-    "optionen": [
-      "Nest",
-      "Topf",
-      "Teller",
-      "Haus"
-    ],
+    "optionen": ["Nest", "Topf", "Teller", "Haus"],
     "richtig": 3,
     "erklaerung": "Wer am Ende die Steine näher am Mittelpunkt hat, punktet."
   },
@@ -895,12 +690,7 @@
     "quelle": "World Athletics, Regelwerk",
     "thema": "Leichtathletik",
     "frage": "Über welche Distanz wird der olympische Hindernislauf ausgetragen?",
-    "optionen": [
-      "2000 Meter",
-      "5000 Meter",
-      "3000 Meter",
-      "1500 Meter"
-    ],
+    "optionen": ["2000 Meter", "5000 Meter", "3000 Meter", "1500 Meter"],
     "richtig": 2,
     "erklaerung": "Auf jeder Runde warten vier Hürden und ein Wassergraben."
   },
@@ -916,12 +706,7 @@
     "quelle": "World Bowling, Regelwerk",
     "thema": "Bowling",
     "frage": "Wie heißt es beim Bowling, wenn mit dem zweiten Wurf alle übrigen Pins fallen?",
-    "optionen": [
-      "Spare",
-      "Strike",
-      "Split",
-      "Turkey"
-    ],
+    "optionen": ["Spare", "Strike", "Split", "Turkey"],
     "richtig": 0,
     "erklaerung": "Ein Strike ist es, wenn schon der erste Wurf alle zehn Pins umwirft."
   },
@@ -937,12 +722,7 @@
     "quelle": "Internationales Olympisches Komitee (olympics.com)",
     "thema": "Wintersport",
     "frage": "In welcher Disziplin wurde Ulrich Wehling dreimal hintereinander Olympiasieger?",
-    "optionen": [
-      "Skispringen",
-      "Nordische Kombination",
-      "Biathlon",
-      "Rodeln"
-    ],
+    "optionen": ["Skispringen", "Nordische Kombination", "Biathlon", "Rodeln"],
     "richtig": 1,
     "erklaerung": "Der DDR-Sportler gewann 1972, 1976 und 1980."
   },
@@ -958,12 +738,7 @@
     "quelle": "Deutscher Go-Bund",
     "thema": "Brettspiele",
     "frage": "Auf wie vielen Linien je Seite wird Go auf dem Standardbrett gespielt?",
-    "optionen": [
-      "21",
-      "17",
-      "15",
-      "19"
-    ],
+    "optionen": ["21", "17", "15", "19"],
     "richtig": 3,
     "erklaerung": "Daraus ergeben sich 361 Schnittpunkte, auf die die Steine gesetzt werden."
   },
@@ -979,12 +754,7 @@
     "quelle": "Tour de France (letour.fr)",
     "thema": "Radsport",
     "frage": "Wer gewann als Erster fünfmal die Tour de France?",
-    "optionen": [
-      "Eddy Merckx",
-      "Bernard Hinault",
-      "Jacques Anquetil",
-      "Miguel Induráin"
-    ],
+    "optionen": ["Eddy Merckx", "Bernard Hinault", "Jacques Anquetil", "Miguel Induráin"],
     "richtig": 2,
     "erklaerung": "Anquetil siegte 1957 und von 1961 bis 1964."
   },
@@ -1001,12 +771,7 @@
     "stand": 2025,
     "thema": "Tennis",
     "frage": "Welches Land hat den Davis Cup am häufigsten gewonnen?",
-    "optionen": [
-      "USA",
-      "Australien",
-      "Frankreich",
-      "Großbritannien"
-    ],
+    "optionen": ["USA", "Australien", "Frankreich", "Großbritannien"],
     "richtig": 0,
     "erklaerung": "Die USA holten den Mannschaftswettbewerb über 30-mal."
   },
@@ -1022,12 +787,7 @@
     "quelle": "Universal Pictures; IMDb",
     "thema": "Filmklassiker",
     "frage": "Wie nannte die Filmcrew den mechanischen Hai aus „Der weiße Hai“?",
-    "optionen": [
-      "Jaws",
-      "Bruce",
-      "Moby",
-      "Chomp"
-    ],
+    "optionen": ["Jaws", "Bruce", "Moby", "Chomp"],
     "richtig": 1,
     "erklaerung": "Spielberg benannte ihn nach seinem Anwalt Bruce Ramer."
   },
@@ -1043,12 +803,7 @@
     "quelle": "American Film Institute; IMDb",
     "thema": "Filmklassiker",
     "frage": "Wer spielte in „Casablanca“ den Polizeichef Renault?",
-    "optionen": [
-      "Peter Lorre",
-      "Sydney Greenstreet",
-      "Conrad Veidt",
-      "Claude Rains"
-    ],
+    "optionen": ["Peter Lorre", "Sydney Greenstreet", "Conrad Veidt", "Claude Rains"],
     "richtig": 3,
     "erklaerung": "Von ihm stammt der berühmte Befehl, „die üblichen Verdächtigen“ zu verhaften."
   },
@@ -1064,12 +819,7 @@
     "quelle": "Deutsches Filminstitut (filmportal.de)",
     "thema": "Deutscher Film",
     "frage": "Wer spielte in „Der blaue Engel“ den Professor Unrat?",
-    "optionen": [
-      "Emil Jannings",
-      "Hans Albers",
-      "Heinz Rühmann",
-      "Gustaf Gründgens"
-    ],
+    "optionen": ["Emil Jannings", "Hans Albers", "Heinz Rühmann", "Gustaf Gründgens"],
     "richtig": 0,
     "erklaerung": "Jannings hatte kurz zuvor als erster Schauspieler überhaupt einen Oscar bekommen."
   },
@@ -1085,12 +835,7 @@
     "quelle": "Deutsches Filminstitut (filmportal.de)",
     "thema": "Deutscher Film",
     "frage": "Wer spielte 1956 die Titelrolle in „Der Hauptmann von Köpenick“?",
-    "optionen": [
-      "Hans Albers",
-      "Heinz Rühmann",
-      "Curd Jürgens",
-      "O. W. Fischer"
-    ],
+    "optionen": ["Hans Albers", "Heinz Rühmann", "Curd Jürgens", "O. W. Fischer"],
     "richtig": 1,
     "erklaerung": "Der Film erzählt die wahre Geschichte des Schusters Wilhelm Voigt."
   },
@@ -1106,12 +851,7 @@
     "quelle": "Universal Pictures; IMDb",
     "thema": "Filmklassiker",
     "frage": "Wie heißt der Hund von Doc Brown in „Zurück in die Zukunft“?",
-    "optionen": [
-      "Kopernikus",
-      "Newton",
-      "Einstein",
-      "Tesla"
-    ],
+    "optionen": ["Kopernikus", "Newton", "Einstein", "Tesla"],
     "richtig": 2,
     "erklaerung": "Er ist der erste Zeitreisende im Film und landet eine Minute in der Zukunft."
   },
@@ -1127,12 +867,7 @@
     "quelle": "Encyclopaedia Britannica (Elton John)",
     "thema": "Pop",
     "frage": "Unter welchem Namen wurde Reginald Dwight berühmt?",
-    "optionen": [
-      "Rod Stewart",
-      "Cat Stevens",
-      "Cliff Richard",
-      "Elton John"
-    ],
+    "optionen": ["Rod Stewart", "Cat Stevens", "Cliff Richard", "Elton John"],
     "richtig": 3,
     "erklaerung": "Seinen Künstlernamen setzte er aus den Vornamen zweier Bandkollegen zusammen."
   },
@@ -1148,12 +883,7 @@
     "quelle": "Encyclopaedia Britannica (Sting)",
     "thema": "Pop",
     "frage": "Wie heißt der Sänger Gordon Sumner mit Künstlernamen?",
-    "optionen": [
-      "Seal",
-      "Sting",
-      "Bono",
-      "Moby"
-    ],
+    "optionen": ["Seal", "Sting", "Bono", "Moby"],
     "richtig": 1,
     "erklaerung": "Den Spitznamen bekam er wegen eines schwarz-gelb gestreiften Pullovers, der an eine Wespe erinnerte."
   },
@@ -1169,12 +899,7 @@
     "quelle": "Encyclopaedia Britannica (Tina Turner)",
     "thema": "Pop",
     "frage": "Welche Sängerin hieß mit bürgerlichem Namen Anna Mae Bullock?",
-    "optionen": [
-      "Tina Turner",
-      "Aretha Franklin",
-      "Diana Ross",
-      "Gladys Knight"
-    ],
+    "optionen": ["Tina Turner", "Aretha Franklin", "Diana Ross", "Gladys Knight"],
     "richtig": 0,
     "erklaerung": "Sie lebte zuletzt in der Schweiz und starb 2023 in Küsnacht."
   },
@@ -1211,12 +936,7 @@
     "quelle": "Europäische Rundfunkunion (eurovision.tv)",
     "thema": "Eurovision",
     "frage": "Welches Land gewann 1956 den allerersten Eurovision Song Contest?",
-    "optionen": [
-      "Niederlande",
-      "Frankreich",
-      "Italien",
-      "Schweiz"
-    ],
+    "optionen": ["Niederlande", "Frankreich", "Italien", "Schweiz"],
     "richtig": 3,
     "erklaerung": "Lys Assia sang „Refrain“; der Wettbewerb fand im schweizerischen Lugano statt."
   },
@@ -1232,12 +952,7 @@
     "quelle": "Encyclopaedia Britannica (Edward Elgar)",
     "thema": "Klassik",
     "frage": "Wer komponierte die Märsche „Pomp and Circumstance“?",
-    "optionen": [
-      "Benjamin Britten",
-      "Edward Elgar",
-      "Gustav Holst",
-      "Ralph Vaughan Williams"
-    ],
+    "optionen": ["Benjamin Britten", "Edward Elgar", "Gustav Holst", "Ralph Vaughan Williams"],
     "richtig": 1,
     "erklaerung": "Aus dem ersten Marsch wurde das patriotische Lied „Land of Hope and Glory“."
   },
@@ -1253,12 +968,7 @@
     "quelle": "Encyclopaedia Britannica (Gustav Holst)",
     "thema": "Klassik",
     "frage": "Wer komponierte die Orchestersuite „Die Planeten“?",
-    "optionen": [
-      "Gustav Holst",
-      "Edward Elgar",
-      "Maurice Ravel",
-      "Richard Strauss"
-    ],
+    "optionen": ["Gustav Holst", "Edward Elgar", "Maurice Ravel", "Richard Strauss"],
     "richtig": 0,
     "erklaerung": "Die Erde fehlt darin, Pluto war bei der Entstehung noch nicht entdeckt."
   },
@@ -1274,12 +984,7 @@
     "quelle": "Encyclopaedia Britannica (Alban Berg)",
     "thema": "Oper",
     "frage": "Wer komponierte die Oper „Wozzeck“ nach Georg Büchner?",
-    "optionen": [
-      "Arnold Schönberg",
-      "Anton Webern",
-      "Paul Hindemith",
-      "Alban Berg"
-    ],
+    "optionen": ["Arnold Schönberg", "Anton Webern", "Paul Hindemith", "Alban Berg"],
     "richtig": 3,
     "erklaerung": "Die Uraufführung 1925 in Berlin war einer der großen Opernskandale des Jahrhunderts."
   },
@@ -1295,12 +1000,7 @@
     "quelle": "Encyclopaedia Britannica (Björk)",
     "thema": "Pop",
     "frage": "In welcher Band sang Björk, bevor sie solo berühmt wurde?",
-    "optionen": [
-      "Of Monsters and Men",
-      "Sigur Rós",
-      "The Sugarcubes",
-      "Múm"
-    ],
+    "optionen": ["Of Monsters and Men", "Sigur Rós", "The Sugarcubes", "Múm"],
     "richtig": 2,
     "erklaerung": "Die Isländer hatten 1987 mit „Birthday“ einen Hit in Großbritannien."
   },
@@ -1316,12 +1016,7 @@
     "quelle": "Encyclopaedia Britannica (Samuel Barber)",
     "thema": "Klassik",
     "frage": "Wer komponierte das „Adagio for Strings“?",
-    "optionen": [
-      "Aaron Copland",
-      "Samuel Barber",
-      "Leonard Bernstein",
-      "Charles Ives"
-    ],
+    "optionen": ["Aaron Copland", "Samuel Barber", "Leonard Bernstein", "Charles Ives"],
     "richtig": 1,
     "erklaerung": "Es erklang bei vielen Trauerfeiern, etwa nach dem Tod von John F. Kennedy."
   },
@@ -1358,12 +1053,7 @@
     "quelle": "Encyclopaedia Britannica (Modest Mussorgsky)",
     "thema": "Oper",
     "frage": "Wer komponierte die Oper „Boris Godunow“?",
-    "optionen": [
-      "Peter Tschaikowsky",
-      "Alexander Borodin",
-      "Michail Glinka",
-      "Modest Mussorgski"
-    ],
+    "optionen": ["Peter Tschaikowsky", "Alexander Borodin", "Michail Glinka", "Modest Mussorgski"],
     "richtig": 3,
     "erklaerung": "Die Oper beruht auf einem Drama von Alexander Puschkin."
   },
@@ -1379,12 +1069,7 @@
     "quelle": "Encyclopaedia Britannica (Grapefruit)",
     "thema": "Obst",
     "frage": "Welche Zitrusfrucht entstand als Kreuzung aus Pampelmuse und Orange?",
-    "optionen": [
-      "Grapefruit",
-      "Mandarine",
-      "Bergamotte",
-      "Clementine"
-    ],
+    "optionen": ["Grapefruit", "Mandarine", "Bergamotte", "Clementine"],
     "richtig": 0,
     "erklaerung": "Sie wurde im 18. Jahrhundert auf Barbados zuerst beschrieben."
   },
@@ -1421,12 +1106,7 @@
     "quelle": "Encyclopaedia Britannica (Turmeric)",
     "thema": "Gewürze",
     "frage": "Zu welcher Pflanzenfamilie gehört Kurkuma?",
-    "optionen": [
-      "Lippenblütler",
-      "Ingwergewächse",
-      "Doldenblütler",
-      "Nachtschattengewächse"
-    ],
+    "optionen": ["Lippenblütler", "Ingwergewächse", "Doldenblütler", "Nachtschattengewächse"],
     "richtig": 1,
     "erklaerung": "Verwendet wird der Wurzelstock, der dem Ingwer ähnelt, aber leuchtend gelb ist."
   },
@@ -1442,12 +1122,7 @@
     "quelle": "Bundeszentrum für Ernährung",
     "thema": "Zutaten",
     "frage": "Woraus wird das Geliermittel Agar-Agar gewonnen?",
-    "optionen": [
-      "Aus Seegras",
-      "Aus Kakteen",
-      "Aus Maniok",
-      "Aus Rotalgen"
-    ],
+    "optionen": ["Aus Seegras", "Aus Kakteen", "Aus Maniok", "Aus Rotalgen"],
     "richtig": 3,
     "erklaerung": "Es ist eine pflanzliche Alternative zu Gelatine."
   },
@@ -1484,12 +1159,7 @@
     "quelle": "Encyclopaedia Britannica (Chimichurri)",
     "thema": "Saucen",
     "frage": "Aus welchem Land stammt die Kräutersauce Chimichurri?",
-    "optionen": [
-      "Mexiko",
-      "Spanien",
-      "Peru",
-      "Argentinien"
-    ],
+    "optionen": ["Mexiko", "Spanien", "Peru", "Argentinien"],
     "richtig": 3,
     "erklaerung": "Sie wird dort vor allem zu gegrilltem Rindfleisch gereicht."
   },
@@ -1505,12 +1175,7 @@
     "quelle": "Duden, Herkunftswörterbuch",
     "thema": "Lehnwörter",
     "frage": "Aus welcher Sprache stammt das Wort „Ombudsmann“?",
-    "optionen": [
-      "Niederländisch",
-      "Dänisch",
-      "Schwedisch",
-      "Finnisch"
-    ],
+    "optionen": ["Niederländisch", "Dänisch", "Schwedisch", "Finnisch"],
     "richtig": 2,
     "erklaerung": "In Schweden gibt es das Amt eines Ombudsmanns schon seit 1809."
   },
@@ -1526,14 +1191,9 @@
     "quelle": "Duden, Herkunftswörterbuch",
     "thema": "Lehnwörter",
     "frage": "Aus welcher Sprache stammt „Kotau“, das Wort für eine unterwürfige Verbeugung?",
-    "optionen": [
-      "Japanisch",
-      "Mongolisch",
-      "Türkisch",
-      "Chinesisch"
-    ],
+    "optionen": ["Japanisch", "Mongolisch", "Türkisch", "Chinesisch"],
     "richtig": 3,
-    "erklaerung": "Es bezeichnete den Kniefall mit Stirn am Boden vor dem chinesischen Kaiser."
+    "erklaerung": "Es bezeichnete den Kniefall mit der Stirn am Boden vor dem chinesischen Kaiser."
   },
   {
     "id": "fin-000778",
@@ -1547,14 +1207,9 @@
     "quelle": "Encyclopaedia Britannica (Alhambra)",
     "thema": "Namen",
     "frage": "Was bedeutet der Name „Alhambra“?",
-    "optionen": [
-      "Die Hohe",
-      "Die Weiße",
-      "Die Rote",
-      "Die Starke"
-    ],
+    "optionen": ["Die Hohe", "Die Weiße", "Die Rote", "Die Starke"],
     "richtig": 2,
-    "erklaerung": "Der Name kommt vom Arabischen und bezieht sich auf die rötlichen Mauern."
+    "erklaerung": "Der Name kommt aus dem Arabischen und bezieht sich auf die rötlichen Mauern."
   },
   {
     "id": "fin-000779",
@@ -1568,12 +1223,7 @@
     "quelle": "Duden; Encyclopaedia Britannica (Bonsai)",
     "thema": "Lehnwörter",
     "frage": "Was bedeutet das japanische Wort „Bonsai“ wörtlich?",
-    "optionen": [
-      "Kleiner Baum",
-      "Baum in der Schale",
-      "Alter Baum",
-      "Geduldiger Baum"
-    ],
+    "optionen": ["Kleiner Baum", "Baum in der Schale", "Alter Baum", "Geduldiger Baum"],
     "richtig": 1,
     "erklaerung": "Die Kunst kam ursprünglich aus China und hieß dort „penjing“."
   },
@@ -1589,12 +1239,7 @@
     "quelle": "Duden, Herkunftswörterbuch",
     "thema": "Wortherkunft",
     "frage": "Was bedeutet „Philharmonie“ wörtlich?",
-    "optionen": [
-      "Liebe zur Harmonie",
-      "Viele Harmonien",
-      "Halle der Klänge",
-      "Freunde der Musik"
-    ],
+    "optionen": ["Liebe zur Harmonie", "Viele Harmonien", "Halle der Klänge", "Freunde der Musik"],
     "richtig": 0,
     "erklaerung": "Das griechische „philos“ heißt Freund oder liebend."
   },
@@ -1610,12 +1255,7 @@
     "quelle": "Statistisches Bundesamt; Brockhaus",
     "thema": "Bundesländer",
     "frage": "Welches Bundesland grenzt an die meisten anderen Bundesländer?",
-    "optionen": [
-      "Hessen",
-      "Thüringen",
-      "Brandenburg",
-      "Niedersachsen"
-    ],
+    "optionen": ["Hessen", "Thüringen", "Brandenburg", "Niedersachsen"],
     "richtig": 3,
     "erklaerung": "Niedersachsen hat neun Nachbarn, Bremen liegt sogar mittendrin."
   },
@@ -1631,12 +1271,7 @@
     "quelle": "Bundesnetzagentur, Nummernplan",
     "thema": "Telefon",
     "frage": "Welche Stadt hat die Telefonvorwahl 0711?",
-    "optionen": [
-      "Stuttgart",
-      "Mannheim",
-      "Karlsruhe",
-      "Freiburg"
-    ],
+    "optionen": ["Stuttgart", "Mannheim", "Karlsruhe", "Freiburg"],
     "richtig": 0,
     "erklaerung": "Die Vorwahlen sind grob nach Regionen geordnet; die 07 steht für den Südwesten."
   },
@@ -1652,12 +1287,7 @@
     "quelle": "Bundesrechnungshof (bundesrechnungshof.de)",
     "thema": "Behörden",
     "frage": "In welcher Stadt hat der Bundesrechnungshof seinen Sitz?",
-    "optionen": [
-      "Berlin",
-      "Bonn",
-      "Frankfurt am Main",
-      "Potsdam"
-    ],
+    "optionen": ["Berlin", "Bonn", "Frankfurt am Main", "Potsdam"],
     "richtig": 1,
     "erklaerung": "Er prüft, ob der Bund sein Geld sparsam und richtig ausgibt."
   },
@@ -1673,12 +1303,7 @@
     "quelle": "Straßenverkehrs-Ordnung, Zeichen 386",
     "thema": "Verkehr",
     "frage": "Welche Farbe haben in Deutschland Hinweisschilder auf touristische Ziele an Autobahnen?",
-    "optionen": [
-      "Grün",
-      "Blau",
-      "Braun",
-      "Weiß"
-    ],
+    "optionen": ["Grün", "Blau", "Braun", "Weiß"],
     "richtig": 2,
     "erklaerung": "Die braunen Unterrichtungstafeln zeigen Sehenswürdigkeiten und Landschaften."
   },
@@ -1694,12 +1319,7 @@
     "quelle": "Alte Nationalgalerie Berlin; Kunstmuseum Basel",
     "thema": "Malerei",
     "frage": "Wer malte „Die Toteninsel“?",
-    "optionen": [
-      "Caspar David Friedrich",
-      "Arnold Böcklin",
-      "Franz von Stuck",
-      "Max Klinger"
-    ],
+    "optionen": ["Caspar David Friedrich", "Arnold Böcklin", "Franz von Stuck", "Max Klinger"],
     "richtig": 1,
     "erklaerung": "Der Schweizer malte das Motiv zwischen 1880 und 1886 in fünf Fassungen."
   },
@@ -1715,12 +1335,7 @@
     "quelle": "Art Institute of Chicago",
     "thema": "Malerei",
     "frage": "Wer malte „American Gothic“, das Bild eines Farmers mit Heugabel und einer Frau?",
-    "optionen": [
-      "Edward Hopper",
-      "Norman Rockwell",
-      "Andrew Wyeth",
-      "Grant Wood"
-    ],
+    "optionen": ["Edward Hopper", "Norman Rockwell", "Andrew Wyeth", "Grant Wood"],
     "richtig": 3,
     "erklaerung": "Die Modelle waren seine Schwester und sein Zahnarzt."
   },
@@ -1736,12 +1351,7 @@
     "quelle": "Staatliche Kunstsammlungen Dresden",
     "thema": "Malerei",
     "frage": "Wer malte die „Sixtinische Madonna“ mit den zwei nachdenklichen Engelchen am unteren Rand?",
-    "optionen": [
-      "Raffael",
-      "Tizian",
-      "Leonardo da Vinci",
-      "Correggio"
-    ],
+    "optionen": ["Raffael", "Tizian", "Leonardo da Vinci", "Correggio"],
     "richtig": 0,
     "erklaerung": "Das Bild hängt in der Gemäldegalerie Alte Meister in Dresden."
   },
@@ -1778,12 +1388,7 @@
     "quelle": "Encyclopaedia Britannica (Robert Musil)",
     "thema": "Literatur",
     "frage": "Wer schrieb den Roman „Der Mann ohne Eigenschaften“?",
-    "optionen": [
-      "Hermann Broch",
-      "Joseph Roth",
-      "Stefan Zweig",
-      "Robert Musil"
-    ],
+    "optionen": ["Hermann Broch", "Joseph Roth", "Stefan Zweig", "Robert Musil"],
     "richtig": 3,
     "erklaerung": "Der riesige Roman blieb unvollendet, als Musil 1942 starb."
   },
@@ -1799,12 +1404,7 @@
     "quelle": "Encyclopaedia Britannica (Friedrich Hölderlin)",
     "thema": "Literatur",
     "frage": "Wer schrieb den Briefroman „Hyperion“?",
-    "optionen": [
-      "Novalis",
-      "Friedrich Hölderlin",
-      "Heinrich von Kleist",
-      "Jean Paul"
-    ],
+    "optionen": ["Novalis", "Friedrich Hölderlin", "Heinrich von Kleist", "Jean Paul"],
     "richtig": 1,
     "erklaerung": "Hyperion ist ein junger Grieche, der für die Freiheit seines Landes kämpft."
   },
@@ -1841,12 +1441,7 @@
     "quelle": "Encyclopaedia Britannica (E. T. A. Hoffmann)",
     "thema": "Literatur",
     "frage": "Wer schrieb den Schauerroman „Die Elixiere des Teufels“?",
-    "optionen": [
-      "E. T. A. Hoffmann",
-      "Ludwig Tieck",
-      "Clemens Brentano",
-      "Achim von Arnim"
-    ],
+    "optionen": ["E. T. A. Hoffmann", "Ludwig Tieck", "Clemens Brentano", "Achim von Arnim"],
     "richtig": 0,
     "erklaerung": "Hoffmann war im Hauptberuf Jurist am Berliner Kammergericht."
   },
@@ -1862,12 +1457,7 @@
     "quelle": "Art Institute of Chicago",
     "thema": "Malerei",
     "frage": "Wer malte „Nighthawks“, das Bild einer nächtlichen Imbissbar?",
-    "optionen": [
-      "Grant Wood",
-      "Andrew Wyeth",
-      "Edward Hopper",
-      "Jackson Pollock"
-    ],
+    "optionen": ["Grant Wood", "Andrew Wyeth", "Edward Hopper", "Jackson Pollock"],
     "richtig": 2,
     "erklaerung": "Das Bild entstand 1942 und hängt im Art Institute of Chicago."
   },
@@ -1883,12 +1473,7 @@
     "quelle": "Musée Rodin, Paris",
     "thema": "Bildhauerei",
     "frage": "Wer schuf die Skulpturengruppe „Die Bürger von Calais“?",
-    "optionen": [
-      "Auguste Rodin",
-      "Camille Claudel",
-      "Aristide Maillol",
-      "Antoine Bourdelle"
-    ],
+    "optionen": ["Auguste Rodin", "Camille Claudel", "Aristide Maillol", "Antoine Bourdelle"],
     "richtig": 0,
     "erklaerung": "Sie erinnert an sechs Bürger, die sich 1347 dem englischen König ausliefern wollten."
   },
@@ -1946,12 +1531,7 @@
     "quelle": "Encyclopaedia Britannica (Tarot)",
     "thema": "Spiele",
     "frage": "Aus wie vielen Karten besteht ein vollständiges Tarot-Spiel?",
-    "optionen": [
-      "72",
-      "56",
-      "78",
-      "64"
-    ],
+    "optionen": ["72", "56", "78", "64"],
     "richtig": 2,
     "erklaerung": "Es hat 56 Karten in vier Farben und 22 Trümpfe, die „Großen Arkana“."
   },
@@ -1967,12 +1547,7 @@
     "quelle": "Wolfram MathWorld (Truncated Icosahedron)",
     "thema": "Fußball",
     "frage": "Wie viele Fünfecke hat ein klassischer Fußball aus schwarzen und weißen Feldern?",
-    "optionen": [
-      "20",
-      "10",
-      "32",
-      "12"
-    ],
+    "optionen": ["20", "10", "32", "12"],
     "richtig": 3,
     "erklaerung": "Dazu kommen 20 Sechsecke, insgesamt also 32 Felder."
   },
@@ -1988,12 +1563,7 @@
     "quelle": "Deutsches Spielearchiv Nürnberg",
     "thema": "Spiele",
     "frage": "Auf wie vielen Punkten kann man beim Mühlespiel Steine setzen?",
-    "optionen": [
-      "18",
-      "24",
-      "32",
-      "27"
-    ],
+    "optionen": ["18", "24", "32", "27"],
     "richtig": 1,
     "erklaerung": "Die drei ineinanderliegenden Quadrate haben je acht Punkte."
   },
@@ -2009,12 +1579,7 @@
     "quelle": "Encyclopaedia Britannica (Mahjong)",
     "thema": "Spiele",
     "frage": "Aus wie vielen Steinen besteht ein vollständiges chinesisches Mahjong-Spiel mit Blumen und Jahreszeiten?",
-    "optionen": [
-      "144",
-      "136",
-      "108",
-      "152"
-    ],
+    "optionen": ["144", "136", "108", "152"],
     "richtig": 0,
     "erklaerung": "Ohne die acht Blumen- und Jahreszeitensteine sind es 136."
   },
@@ -2030,12 +1595,7 @@
     "quelle": "Mattel, Scrabble-Spielregeln",
     "thema": "Spiele",
     "frage": "Wie viele Felder hat ein Scrabble-Spielbrett?",
-    "optionen": [
-      "196",
-      "225",
-      "256",
-      "169"
-    ],
+    "optionen": ["196", "225", "256", "169"],
     "richtig": 1,
     "erklaerung": "Das Brett hat 15 mal 15 Felder."
   }

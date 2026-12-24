@@ -538,7 +538,7 @@
     "behauptung": "111.111.111 mal 111.111.111 ergibt 12.345.678.987.654.321.",
     "dass": "beim Malnehmen von 111.111.111 mit sich selbst 12.345.678.987.654.321 herauskommt",
     "wahr": true,
-    "erklaerung": "Beim Malnehmen steigen die Ziffern wie eine Treppe bis zur 9 und wieder hinab. Das klappt bis zu neun Einsen, danach gibt es Überträge."
+    "erklaerung": "Beim Malnehmen steigen die Ziffern wie eine Treppe bis zur 9 und wieder hinab. Das funktioniert bis zu neun Einsen, danach gibt es Überträge."
   },
   {
     "id": "wou-918017",

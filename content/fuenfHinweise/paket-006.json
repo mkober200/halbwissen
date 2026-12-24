@@ -11,9 +11,7 @@
     "quelle": "Wikipedia „Guy Fawkes“",
     "art": "person",
     "loesung": "Guy Fawkes",
-    "aliase": [
-      "Fawkes"
-    ],
+    "aliase": ["Fawkes"],
     "hinweise": [
       "Er kämpfte jahrelang für Spanien in den Niederlanden und nannte sich dort Guido.",
       "Er wurde in einem Keller unter dem Parlament in London gefasst.",
@@ -34,10 +32,7 @@
     "quelle": "Wikipedia „Faradayscher Käfig“",
     "art": "ding",
     "loesung": "Faradayscher Käfig",
-    "aliase": [
-      "Faraday-Käfig",
-      "Faradaykäfig"
-    ],
+    "aliase": ["Faraday-Käfig", "Faradaykäfig"],
     "hinweise": [
       "Er schützt auch dann, wenn er nur aus einem Gitter besteht.",
       "Deshalb hat man im Aufzug oft schlechten Handyempfang.",
@@ -58,10 +53,7 @@
     "quelle": "Wikipedia „Mayonnaise“",
     "art": "ding",
     "loesung": "Mayonnaise",
-    "aliase": [
-      "Majonäse",
-      "Mayo"
-    ],
+    "aliase": ["Majonäse", "Mayo"],
     "hinweise": [
       "Sie ist eine Emulsion, bei der das Lecithin hilft.",
       "Ihr Name erinnert vermutlich an die Hafenstadt Mahón auf Menorca.",
@@ -145,10 +137,7 @@
     "quelle": "Wikipedia „Brailleschrift“",
     "art": "ding",
     "loesung": "Brailleschrift",
-    "aliase": [
-      "Blindenschrift",
-      "Braille"
-    ],
+    "aliase": ["Blindenschrift", "Braille"],
     "hinweise": [
       "Sie geht auf eine „Nachtschrift“ für Soldaten zurück.",
       "Jedes Zeichen besteht aus bis zu sechs Punkten.",
@@ -169,9 +158,7 @@
     "quelle": "Wikipedia „Venus von Milo“",
     "art": "ding",
     "loesung": "Venus von Milo",
-    "aliase": [
-      "Aphrodite von Milos"
-    ],
+    "aliase": ["Aphrodite von Milos"],
     "hinweise": [
       "Sie wurde 1820 auf einer Kykladeninsel von einem Bauern gefunden.",
       "Sie ist rund zwei Meter groß und aus Marmor.",
@@ -192,9 +179,7 @@
     "quelle": "Wikipedia „Edith Piaf“",
     "art": "person",
     "loesung": "Edith Piaf",
-    "aliase": [
-      "Piaf"
-    ],
+    "aliase": ["Piaf"],
     "hinweise": [
       "Sie förderte Yves Montand und Charles Aznavour.",
       "Ihr Grab auf dem Pariser Friedhof Père Lachaise wird viel besucht.",
@@ -215,9 +200,7 @@
     "quelle": "Wikipedia „Fata Morgana“",
     "art": "ding",
     "loesung": "Fata Morgana",
-    "aliase": [
-      "Luftspiegelung"
-    ],
+    "aliase": ["Luftspiegelung"],
     "hinweise": [
       "Sie ist nach einer Zauberin aus der Artussage benannt.",
       "Sie entsteht durch Luftschichten mit unterschiedlicher Temperatur.",
@@ -238,9 +221,7 @@
     "quelle": "Wikipedia „Sepp Herberger“",
     "art": "person",
     "loesung": "Sepp Herberger",
-    "aliase": [
-      "Herberger"
-    ],
+    "aliase": ["Herberger"],
     "hinweise": [
       "Er stammte aus Mannheim.",
       "Schon vor dem Krieg war er Reichstrainer.",
@@ -261,9 +242,7 @@
     "quelle": "Wikipedia „Maria Stuart“",
     "art": "person",
     "loesung": "Maria Stuart",
-    "aliase": [
-      "Mary Stuart"
-    ],
+    "aliase": ["Mary Stuart"],
     "hinweise": [
       "Mit 16 Jahren wurde sie für kurze Zeit Königin von Frankreich.",
       "Sie floh nach England und war dort fast 19 Jahre in Haft.",
@@ -284,10 +263,7 @@
     "quelle": "Wikipedia „Schrödingers Katze“",
     "art": "ding",
     "loesung": "Schrödingers Katze",
-    "aliase": [
-      "Schrödinger-Katze",
-      "Schrödingers Kater"
-    ],
+    "aliase": ["Schrödinger-Katze", "Schrödingers Kater"],
     "hinweise": [
       "Das Gedankenexperiment stammt von 1935.",
       "Es sollte eine Deutung der Quantenmechanik ins Absurde führen.",
@@ -329,13 +305,11 @@
     "quelle": "Wikipedia „Paternoster“",
     "art": "ding",
     "loesung": "Paternoster",
-    "aliase": [
-      "Paternosteraufzug"
-    ],
+    "aliase": ["Paternosteraufzug"],
     "hinweise": [
       "Benannt ist er nach einem Gebet, das man an einer Perlenkette zählt.",
       "Seit 1974 dürfen in Deutschland keine neuen gebaut werden.",
-      "2015 sollten ihn nur noch eingewiesene Leute benutzen dürfen, nach Protesten kippte die Regel.",
+      "2015 sollten ihn nur noch eingewiesene Leute benutzen dürfen; nach Protesten wurde die Regel zurückgenommen.",
       "Seine Kabinen haben keine Türen und halten nie an.",
       "In diesen Umlaufaufzug springt man während der Fahrt hinein."
     ]
@@ -352,9 +326,7 @@
     "quelle": "Wikipedia „Augsburger Puppenkiste“",
     "art": "ding",
     "loesung": "Augsburger Puppenkiste",
-    "aliase": [
-      "Puppenkiste"
-    ],
+    "aliase": ["Puppenkiste"],
     "hinweise": [
       "Gegründet wurde sie 1948 von Walter Oehmichen.",
       "Ab 1953 zeigte das Fernsehen ihre Stücke.",
@@ -375,11 +347,7 @@
     "quelle": "Wikipedia „Lautmalerei“",
     "art": "ding",
     "loesung": "Lautmalerei",
-    "aliase": [
-      "Onomatopoesie",
-      "Onomatopöie",
-      "Onomatopoetikum"
-    ],
+    "aliase": ["Onomatopoesie", "Onomatopöie", "Onomatopoetikum"],
     "hinweise": [
       "Das Fachwort kommt aus dem Griechischen und heißt etwa „Namen machen“.",
       "Im Comic sind „Wumm“, „Peng“ und „Zisch“ typische Beispiele.",
@@ -400,9 +368,7 @@
     "quelle": "Wikipedia „Frida Kahlo“",
     "art": "person",
     "loesung": "Frida Kahlo",
-    "aliase": [
-      "Kahlo"
-    ],
+    "aliase": ["Kahlo"],
     "hinweise": [
       "Ihr Geburtshaus in Coyoacán heißt „Casa Azul“, das Blaue Haus.",
       "Ihr Vater stammte aus Pforzheim.",
@@ -444,9 +410,7 @@
     "quelle": "Wikipedia „Vierschanzentournee“",
     "art": "ding",
     "loesung": "Vierschanzentournee",
-    "aliase": [
-      "Vierschanzen-Tournee"
-    ],
+    "aliase": ["Vierschanzen-Tournee"],
     "hinweise": [
       "Sie wurde im Winter 1952/53 erstmals ausgetragen.",
       "Sven Hannawald gewann 2002 als Erster alle vier Springen.",
@@ -467,9 +431,7 @@
     "quelle": "Wikipedia „Klaus Störtebeker“",
     "art": "person",
     "loesung": "Klaus Störtebeker",
-    "aliase": [
-      "Störtebeker"
-    ],
+    "aliase": ["Störtebeker"],
     "hinweise": [
       "Er gehörte zu den Vitalienbrüdern, die das belagerte Stockholm versorgten.",
       "Später kaperten sie Schiffe der Hanse in Nord- und Ostsee.",
@@ -490,9 +452,7 @@
     "quelle": "Wikipedia „Muskatnuss“",
     "art": "ding",
     "loesung": "Muskatnuss",
-    "aliase": [
-      "Muskat"
-    ],
+    "aliase": ["Muskat"],
     "hinweise": [
       "Die Niederländer tauschten Manhattan gegen eine Insel, auf der sie wuchs.",
       "Ihr Samenmantel ist ein eigenes Gewürz namens Macis.",
@@ -513,10 +473,7 @@
     "quelle": "Wikipedia „Tempo-Taschentuch“",
     "art": "ding",
     "loesung": "Tempo-Taschentuch",
-    "aliase": [
-      "Tempo",
-      "Tempotaschentuch"
-    ],
+    "aliase": ["Tempo", "Tempotaschentuch"],
     "hinweise": [
       "1929 meldete eine Nürnberger Papierfabrik es zum Patent an.",
       "Der Name sollte modern und schnell klingen.",
@@ -537,9 +494,7 @@
     "quelle": "Wikipedia „Heinz Erhardt“",
     "art": "person",
     "loesung": "Heinz Erhardt",
-    "aliase": [
-      "Erhardt"
-    ],
+    "aliase": ["Erhardt"],
     "hinweise": [
       "Er stammte aus Riga.",
       "Er begann als Pianist und Kabarettist.",
@@ -581,9 +536,7 @@
     "quelle": "Wikipedia „Excalibur“",
     "art": "ding",
     "loesung": "Excalibur",
-    "aliase": [
-      "Exkalibur"
-    ],
+    "aliase": ["Exkalibur"],
     "hinweise": [
       "In manchen Fassungen bekommt der Held diese Waffe von der Herrin vom See.",
       "Am Ende wird die Waffe in einen See zurückgeworfen.",
@@ -604,10 +557,7 @@
     "quelle": "Wikipedia „Ludwig II.“",
     "art": "person",
     "loesung": "Ludwig II.",
-    "aliase": [
-      "König Ludwig II.",
-      "Märchenkönig"
-    ],
+    "aliase": ["König Ludwig II.", "Märchenkönig"],
     "hinweise": [
       "Er war ein großer Förderer Richard Wagners.",
       "Auf einer Insel im Chiemsee ließ er ein zweites Versailles bauen.",
@@ -649,12 +599,7 @@
     "quelle": "Wikipedia „Stein von Rosette“",
     "art": "ding",
     "loesung": "Stein von Rosette",
-    "aliase": [
-      "Rosettastein",
-      "Rosetta-Stein",
-      "Stein von Rosetta",
-      "Rosetta Stone"
-    ],
+    "aliase": ["Rosettastein", "Rosetta-Stein", "Stein von Rosetta", "Rosetta Stone"],
     "hinweise": [
       "Französische Soldaten fanden ihn 1799 beim Ausbau einer Festung.",
       "Die Briten bekamen ihn 1801 als Kriegsbeute.",

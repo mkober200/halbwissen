@@ -20231,7 +20231,7 @@
         "aliase": []
       },
       {
-        "antwort": "Cafe Cubano",
+        "antwort": "Café Cubano",
         "aliase": ["Cubano"]
       },
       {
@@ -22150,7 +22150,7 @@
     "tags": [],
     "version": 1,
     "quelle": "Deutscher Wetterdienst, Wetter- und Klimalexikon",
-    "thema": "Wetter-Erscheinungen",
+    "thema": "Wettererscheinungen",
     "antworten": [
       {
         "antwort": "Regen",

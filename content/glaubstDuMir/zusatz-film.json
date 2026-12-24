@@ -132,7 +132,7 @@
     "behauptung": "Die Katze, die Marlon Brando am Anfang von „Der Pate“ streichelt, war ein Streuner aus dem Studio.",
     "dass": "die Katze, die Marlon Brando am Anfang von „Der Pate“ streichelt, ein Streuner aus dem Studio war",
     "wahr": true,
-    "erklaerung": "Coppola setzte sie Brando spontan auf den Schoß. Sie schnurrte so laut, dass man Dialog nachsprechen musste."
+    "erklaerung": "Coppola setzte sie Brando spontan auf den Schoß. Sie schnurrte so laut, dass man Dialoge nachsprechen musste."
   },
   {
     "id": "wou-900610",
@@ -252,7 +252,7 @@
     "behauptung": "Die Filmfestspiele von Cannes finden jedes Jahr im Herbst statt.",
     "dass": "die Filmfestspiele von Cannes jedes Jahr im Herbst stattfinden",
     "wahr": false,
-    "erklaerung": "Das Festival ist im Mai. Im Spätsommer ist dagegen Venedig dran."
+    "erklaerung": "Das Festival ist im Mai. Im Spätsommer ist dagegen Venedig an der Reihe."
   },
   {
     "id": "wou-900618",
@@ -729,8 +729,8 @@
     "tags": ["paket:film"],
     "version": 1,
     "quelle": "New Line Cinema; Peter Jackson",
-    "behauptung": "Die drei Teile von „Der Herr der Ringe“ wurden in einem Rutsch gedreht.",
-    "dass": "die drei Teile von „Der Herr der Ringe“ in einem Rutsch gedreht wurden",
+    "behauptung": "Die drei Teile von „Der Herr der Ringe“ wurden am Stück gedreht.",
+    "dass": "die drei Teile von „Der Herr der Ringe“ am Stück gedreht wurden",
     "wahr": true,
     "erklaerung": "Alle drei Filme entstanden gleichzeitig in Neuseeland, danach gab es nur noch Nachdrehs."
   },
@@ -912,7 +912,7 @@
     "behauptung": "Der offizielle Name des Oscars lautet „Academy Award of Merit“.",
     "dass": "der offizielle Name des Oscars „Academy Award of Merit“ lautet",
     "wahr": true,
-    "erklaerung": "Der Spitzname „Oscar“ setzte sich in den 1930er-Jahren durch, woher er kommt, ist umstritten."
+    "erklaerung": "Der Spitzname „Oscar“ setzte sich in den 1930er-Jahren durch. Woher er kommt, ist umstritten."
   },
   {
     "id": "wou-915042",

@@ -13,9 +13,7 @@
     "antworten": [
       {
         "antwort": "Otto I.",
-        "aliase": [
-          "Otto der Große"
-        ]
+        "aliase": ["Otto der Große"]
       },
       {
         "antwort": "Otto II.",
@@ -27,9 +25,7 @@
       },
       {
         "antwort": "Heinrich II.",
-        "aliase": [
-          "Heinrich der Heilige"
-        ]
+        "aliase": ["Heinrich der Heilige"]
       },
       {
         "antwort": "Konrad II.",
@@ -49,16 +45,11 @@
       },
       {
         "antwort": "Lothar III.",
-        "aliase": [
-          "Lothar von Supplinburg"
-        ]
+        "aliase": ["Lothar von Supplinburg"]
       },
       {
         "antwort": "Friedrich I.",
-        "aliase": [
-          "Friedrich Barbarossa",
-          "Barbarossa"
-        ]
+        "aliase": ["Friedrich Barbarossa", "Barbarossa"]
       },
       {
         "antwort": "Heinrich VI.",
@@ -78,9 +69,7 @@
       },
       {
         "antwort": "Ludwig IV.",
-        "aliase": [
-          "Ludwig der Bayer"
-        ]
+        "aliase": ["Ludwig der Bayer"]
       },
       {
         "antwort": "Karl IV.",
@@ -140,16 +129,11 @@
       },
       {
         "antwort": "Karl VII.",
-        "aliase": [
-          "Karl Albrecht"
-        ]
+        "aliase": ["Karl Albrecht"]
       },
       {
         "antwort": "Franz I.",
-        "aliase": [
-          "Franz Stephan",
-          "Franz I. Stephan"
-        ]
+        "aliase": ["Franz Stephan", "Franz I. Stephan"]
       },
       {
         "antwort": "Joseph II.",
@@ -188,9 +172,7 @@
       },
       {
         "antwort": "Amapá",
-        "aliase": [
-          "Amapa"
-        ]
+        "aliase": ["Amapa"]
       },
       {
         "antwort": "Amazonas",
@@ -202,27 +184,19 @@
       },
       {
         "antwort": "Ceará",
-        "aliase": [
-          "Ceara"
-        ]
+        "aliase": ["Ceara"]
       },
       {
         "antwort": "Espírito Santo",
-        "aliase": [
-          "Espirito Santo"
-        ]
+        "aliase": ["Espirito Santo"]
       },
       {
         "antwort": "Goiás",
-        "aliase": [
-          "Goias"
-        ]
+        "aliase": ["Goias"]
       },
       {
         "antwort": "Maranhão",
-        "aliase": [
-          "Maranhao"
-        ]
+        "aliase": ["Maranhao"]
       },
       {
         "antwort": "Mato Grosso",
@@ -238,21 +212,15 @@
       },
       {
         "antwort": "Pará",
-        "aliase": [
-          "Para"
-        ]
+        "aliase": ["Para"]
       },
       {
         "antwort": "Paraíba",
-        "aliase": [
-          "Paraiba"
-        ]
+        "aliase": ["Paraiba"]
       },
       {
         "antwort": "Paraná",
-        "aliase": [
-          "Parana"
-        ]
+        "aliase": ["Parana"]
       },
       {
         "antwort": "Pernambuco",
@@ -260,9 +228,7 @@
       },
       {
         "antwort": "Piauí",
-        "aliase": [
-          "Piaui"
-        ]
+        "aliase": ["Piaui"]
       },
       {
         "antwort": "Rio de Janeiro",
@@ -278,9 +244,7 @@
       },
       {
         "antwort": "Rondônia",
-        "aliase": [
-          "Rondonia"
-        ]
+        "aliase": ["Rondonia"]
       },
       {
         "antwort": "Roraima",
@@ -292,9 +256,7 @@
       },
       {
         "antwort": "São Paulo",
-        "aliase": [
-          "Sao Paulo"
-        ]
+        "aliase": ["Sao Paulo"]
       },
       {
         "antwort": "Sergipe",
@@ -306,11 +268,7 @@
       },
       {
         "antwort": "Distrito Federal",
-        "aliase": [
-          "Bundesdistrikt",
-          "Brasília",
-          "Brasilia"
-        ]
+        "aliase": ["Bundesdistrikt", "Brasília", "Brasilia"]
       }
     ]
   },
@@ -333,9 +291,7 @@
       },
       {
         "antwort": "Baja California",
-        "aliase": [
-          "Niederkalifornien"
-        ]
+        "aliase": ["Niederkalifornien"]
       },
       {
         "antwort": "Baja California Sur",
@@ -383,18 +339,11 @@
       },
       {
         "antwort": "México",
-        "aliase": [
-          "Estado de México",
-          "Bundesstaat Mexiko",
-          "Mexico",
-          "Estado de Mexico"
-        ]
+        "aliase": ["Estado de México", "Bundesstaat Mexiko", "Mexico", "Estado de Mexico"]
       },
       {
         "antwort": "Michoacán",
-        "aliase": [
-          "Michoacan"
-        ]
+        "aliase": ["Michoacan"]
       },
       {
         "antwort": "Morelos",
@@ -406,9 +355,7 @@
       },
       {
         "antwort": "Nuevo León",
-        "aliase": [
-          "Nuevo Leon"
-        ]
+        "aliase": ["Nuevo Leon"]
       },
       {
         "antwort": "Oaxaca",
@@ -420,9 +367,7 @@
       },
       {
         "antwort": "Querétaro",
-        "aliase": [
-          "Queretaro"
-        ]
+        "aliase": ["Queretaro"]
       },
       {
         "antwort": "Quintana Roo",
@@ -430,9 +375,7 @@
       },
       {
         "antwort": "San Luis Potosí",
-        "aliase": [
-          "San Luis Potosi"
-        ]
+        "aliase": ["San Luis Potosi"]
       },
       {
         "antwort": "Sinaloa",
@@ -460,9 +403,7 @@
       },
       {
         "antwort": "Yucatán",
-        "aliase": [
-          "Yucatan"
-        ]
+        "aliase": ["Yucatan"]
       },
       {
         "antwort": "Zacatecas",
@@ -470,11 +411,7 @@
       },
       {
         "antwort": "Mexiko-Stadt",
-        "aliase": [
-          "Ciudad de México",
-          "Mexico City",
-          "Ciudad de Mexico"
-        ]
+        "aliase": ["Ciudad de México", "Mexico City", "Ciudad de Mexico"]
       }
     ]
   },
@@ -541,9 +478,7 @@
       },
       {
         "antwort": "Durham",
-        "aliase": [
-          "County Durham"
-        ]
+        "aliase": ["County Durham"]
       },
       {
         "antwort": "East Riding of Yorkshire",
@@ -635,9 +570,7 @@
       },
       {
         "antwort": "Shropshire",
-        "aliase": [
-          "Salop"
-        ]
+        "aliase": ["Salop"]
       },
       {
         "antwort": "Somerset",
@@ -739,9 +672,7 @@
     "antworten": [
       {
         "antwort": "Straße von Gibraltar",
-        "aliase": [
-          "Gibraltar"
-        ]
+        "aliase": ["Gibraltar"]
       },
       {
         "antwort": "Bosporus",
@@ -749,21 +680,15 @@
       },
       {
         "antwort": "Dardanellen",
-        "aliase": [
-          "Hellespont"
-        ]
+        "aliase": ["Hellespont"]
       },
       {
         "antwort": "Straße von Dover",
-        "aliase": [
-          "Pas de Calais"
-        ]
+        "aliase": ["Pas de Calais"]
       },
       {
         "antwort": "Ärmelkanal",
-        "aliase": [
-          "Englischer Kanal"
-        ]
+        "aliase": ["Englischer Kanal"]
       },
       {
         "antwort": "Beringstraße",
@@ -775,21 +700,15 @@
       },
       {
         "antwort": "Straße von Hormus",
-        "aliase": [
-          "Hormus"
-        ]
+        "aliase": ["Hormus"]
       },
       {
         "antwort": "Bab al-Mandab",
-        "aliase": [
-          "Bab el-Mandeb"
-        ]
+        "aliase": ["Bab el-Mandeb"]
       },
       {
         "antwort": "Straße von Malakka",
-        "aliase": [
-          "Malakkastraße"
-        ]
+        "aliase": ["Malakkastraße"]
       },
       {
         "antwort": "Öresund",
@@ -845,15 +764,11 @@
       },
       {
         "antwort": "Drakestraße",
-        "aliase": [
-          "Drake-Passage"
-        ]
+        "aliase": ["Drake-Passage"]
       },
       {
         "antwort": "Bassstraße",
-        "aliase": [
-          "Bass-Straße"
-        ]
+        "aliase": ["Bass-Straße"]
       },
       {
         "antwort": "Cookstraße",
@@ -865,9 +780,7 @@
       },
       {
         "antwort": "Taiwanstraße",
-        "aliase": [
-          "Formosastraße"
-        ]
+        "aliase": ["Formosastraße"]
       },
       {
         "antwort": "Koreastraße",
@@ -875,9 +788,7 @@
       },
       {
         "antwort": "La-Pérouse-Straße",
-        "aliase": [
-          "La-Perouse-Strasse"
-        ]
+        "aliase": ["La-Perouse-Strasse"]
       },
       {
         "antwort": "Tsugaru-Straße",
@@ -901,9 +812,7 @@
       },
       {
         "antwort": "Straße von Mosambik",
-        "aliase": [
-          "Kanal von Mosambik"
-        ]
+        "aliase": ["Kanal von Mosambik"]
       },
       {
         "antwort": "Straße von Sizilien",
@@ -931,9 +840,7 @@
       },
       {
         "antwort": "Yucatánstraße",
-        "aliase": [
-          "Yucatanstrasse"
-        ]
+        "aliase": ["Yucatanstrasse"]
       },
       {
         "antwort": "Straße von Belle Isle",
@@ -953,9 +860,7 @@
       },
       {
         "antwort": "Straße von Singapur",
-        "aliase": [
-          "Singapurstraße"
-        ]
+        "aliase": ["Singapurstraße"]
       },
       {
         "antwort": "Fehmarnsund",
@@ -993,10 +898,7 @@
       },
       {
         "antwort": "Nord-Ostsee-Kanal",
-        "aliase": [
-          "Kiel-Kanal",
-          "Kaiser-Wilhelm-Kanal"
-        ]
+        "aliase": ["Kiel-Kanal", "Kaiser-Wilhelm-Kanal"]
       },
       {
         "antwort": "Mittellandkanal",
@@ -1004,9 +906,7 @@
       },
       {
         "antwort": "Main-Donau-Kanal",
-        "aliase": [
-          "Rhein-Main-Donau-Kanal"
-        ]
+        "aliase": ["Rhein-Main-Donau-Kanal"]
       },
       {
         "antwort": "Dortmund-Ems-Kanal",
@@ -1054,9 +954,7 @@
       },
       {
         "antwort": "Ludwig-Donau-Main-Kanal",
-        "aliase": [
-          "Ludwigskanal"
-        ]
+        "aliase": ["Ludwigskanal"]
       },
       {
         "antwort": "Canal du Midi",
@@ -1064,9 +962,7 @@
       },
       {
         "antwort": "Kanal von Korinth",
-        "aliase": [
-          "Korinth-Kanal"
-        ]
+        "aliase": ["Korinth-Kanal"]
       },
       {
         "antwort": "Göta-Kanal",
@@ -1074,9 +970,7 @@
       },
       {
         "antwort": "Kaledonischer Kanal",
-        "aliase": [
-          "Caledonian Canal"
-        ]
+        "aliase": ["Caledonian Canal"]
       },
       {
         "antwort": "Manchester Ship Canal",
@@ -1088,9 +982,7 @@
       },
       {
         "antwort": "Eriekanal",
-        "aliase": [
-          "Erie-Kanal"
-        ]
+        "aliase": ["Erie-Kanal"]
       },
       {
         "antwort": "Welland-Kanal",
@@ -1106,9 +998,7 @@
       },
       {
         "antwort": "Kaiserkanal",
-        "aliase": [
-          "Großer Kanal"
-        ]
+        "aliase": ["Großer Kanal"]
       },
       {
         "antwort": "Weißmeer-Ostsee-Kanal",
@@ -1132,9 +1022,7 @@
       },
       {
         "antwort": "Rhein-Rhône-Kanal",
-        "aliase": [
-          "Rhein-Rhone-Kanal"
-        ]
+        "aliase": ["Rhein-Rhone-Kanal"]
       },
       {
         "antwort": "Albertkanal",
@@ -1188,38 +1076,23 @@
     "antworten": [
       {
         "antwort": "Niagarafälle",
-        "aliase": [
-          "Niagara",
-          "Horseshoe Falls"
-        ]
+        "aliase": ["Niagara", "Horseshoe Falls"]
       },
       {
         "antwort": "Victoriafälle",
-        "aliase": [
-          "Viktoriafälle"
-        ]
+        "aliase": ["Viktoriafälle"]
       },
       {
         "antwort": "Iguaçu-Fälle",
-        "aliase": [
-          "Iguazú-Fälle",
-          "Iguazu",
-          "Iguacu-Fälle",
-          "Iguazu-Fälle"
-        ]
+        "aliase": ["Iguazú-Fälle", "Iguazu", "Iguacu-Fälle", "Iguazu-Fälle"]
       },
       {
         "antwort": "Salto Ángel",
-        "aliase": [
-          "Angel Falls",
-          "Salto Angel"
-        ]
+        "aliase": ["Angel Falls", "Salto Angel"]
       },
       {
         "antwort": "Rheinfall",
-        "aliase": [
-          "Rheinfall von Schaffhausen"
-        ]
+        "aliase": ["Rheinfall von Schaffhausen"]
       },
       {
         "antwort": "Krimmler Wasserfälle",
@@ -1239,9 +1112,7 @@
       },
       {
         "antwort": "Skógafoss",
-        "aliase": [
-          "Skogafoss"
-        ]
+        "aliase": ["Skogafoss"]
       },
       {
         "antwort": "Seljalandsfoss",
@@ -1249,9 +1120,7 @@
       },
       {
         "antwort": "Goðafoss",
-        "aliase": [
-          "Godafoss"
-        ]
+        "aliase": ["Godafoss"]
       },
       {
         "antwort": "Yosemite Falls",
@@ -1311,9 +1180,7 @@
       },
       {
         "antwort": "Detian-Wasserfall",
-        "aliase": [
-          "Ban-Gioc-Wasserfall"
-        ]
+        "aliase": ["Ban-Gioc-Wasserfall"]
       },
       {
         "antwort": "Huangguoshu-Wasserfall",
@@ -1333,15 +1200,11 @@
       },
       {
         "antwort": "Vøringsfossen",
-        "aliase": [
-          "Voringsfossen"
-        ]
+        "aliase": ["Voringsfossen"]
       },
       {
         "antwort": "Sieben Schwestern",
-        "aliase": [
-          "De syv søstrene"
-        ]
+        "aliase": ["De syv søstrene"]
       },
       {
         "antwort": "Kjosfossen",
@@ -1381,10 +1244,7 @@
       },
       {
         "antwort": "Blue Nile Falls",
-        "aliase": [
-          "Tis Issat",
-          "Blaue-Nil-Fälle"
-        ]
+        "aliase": ["Tis Issat", "Blaue-Nil-Fälle"]
       },
       {
         "antwort": "Khone-Fälle",
@@ -1435,28 +1295,19 @@
     "antworten": [
       {
         "antwort": "Cirrus",
-        "aliase": [
-          "Zirrus",
-          "Federwolke"
-        ]
+        "aliase": ["Zirrus", "Federwolke"]
       },
       {
         "antwort": "Cirrocumulus",
-        "aliase": [
-          "Zirrokumulus"
-        ]
+        "aliase": ["Zirrokumulus"]
       },
       {
         "antwort": "Cirrostratus",
-        "aliase": [
-          "Zirrostratus"
-        ]
+        "aliase": ["Zirrostratus"]
       },
       {
         "antwort": "Altocumulus",
-        "aliase": [
-          "Schäfchenwolke"
-        ]
+        "aliase": ["Schäfchenwolke"]
       },
       {
         "antwort": "Altostratus",
@@ -1472,23 +1323,15 @@
       },
       {
         "antwort": "Stratus",
-        "aliase": [
-          "Hochnebel"
-        ]
+        "aliase": ["Hochnebel"]
       },
       {
         "antwort": "Cumulus",
-        "aliase": [
-          "Kumulus",
-          "Haufenwolke"
-        ]
+        "aliase": ["Kumulus", "Haufenwolke"]
       },
       {
         "antwort": "Cumulonimbus",
-        "aliase": [
-          "Kumulonimbus",
-          "Gewitterwolke"
-        ]
+        "aliase": ["Kumulonimbus", "Gewitterwolke"]
       },
       {
         "antwort": "Fibratus",
@@ -1520,10 +1363,7 @@
       },
       {
         "antwort": "Lenticularis",
-        "aliase": [
-          "Linsenwolke",
-          "Föhnwolke"
-        ]
+        "aliase": ["Linsenwolke", "Föhnwolke"]
       },
       {
         "antwort": "Fractus",
@@ -1551,15 +1391,11 @@
       },
       {
         "antwort": "Volutus",
-        "aliase": [
-          "Rollwolke"
-        ]
+        "aliase": ["Rollwolke"]
       },
       {
         "antwort": "Mammatus",
-        "aliase": [
-          "Mamma"
-        ]
+        "aliase": ["Mamma"]
       },
       {
         "antwort": "Pileus",
@@ -1571,21 +1407,15 @@
       },
       {
         "antwort": "Arcus",
-        "aliase": [
-          "Böenwalze"
-        ]
+        "aliase": ["Böenwalze"]
       },
       {
         "antwort": "Incus",
-        "aliase": [
-          "Amboss"
-        ]
+        "aliase": ["Amboss"]
       },
       {
         "antwort": "Virga",
-        "aliase": [
-          "Fallstreifen"
-        ]
+        "aliase": ["Fallstreifen"]
       },
       {
         "antwort": "Praecipitatio",
@@ -1593,9 +1423,7 @@
       },
       {
         "antwort": "Tuba",
-        "aliase": [
-          "Wolkenschlauch"
-        ]
+        "aliase": ["Wolkenschlauch"]
       },
       {
         "antwort": "Asperitas",
@@ -1603,21 +1431,15 @@
       },
       {
         "antwort": "Fluctus",
-        "aliase": [
-          "Kelvin-Helmholtz-Wolke"
-        ]
+        "aliase": ["Kelvin-Helmholtz-Wolke"]
       },
       {
         "antwort": "Cavum",
-        "aliase": [
-          "Fallstreak-Loch"
-        ]
+        "aliase": ["Fallstreak-Loch"]
       },
       {
         "antwort": "Murus",
-        "aliase": [
-          "Wallwolke"
-        ]
+        "aliase": ["Wallwolke"]
       },
       {
         "antwort": "Cauda",
@@ -1625,21 +1447,15 @@
       },
       {
         "antwort": "Kondensstreifen",
-        "aliase": [
-          "Homogenitus"
-        ]
+        "aliase": ["Homogenitus"]
       },
       {
         "antwort": "Pyrocumulus",
-        "aliase": [
-          "Flammagenitus"
-        ]
+        "aliase": ["Flammagenitus"]
       },
       {
         "antwort": "Perlmuttwolke",
-        "aliase": [
-          "Polare Stratosphärenwolke"
-        ]
+        "aliase": ["Polare Stratosphärenwolke"]
       },
       {
         "antwort": "Leuchtende Nachtwolke",
@@ -1705,9 +1521,7 @@
     "antworten": [
       {
         "antwort": "Palstek",
-        "aliase": [
-          "Bulin"
-        ]
+        "aliase": ["Bulin"]
       },
       {
         "antwort": "Spanischer Palstek",
@@ -1719,9 +1533,7 @@
       },
       {
         "antwort": "Kreuzknoten",
-        "aliase": [
-          "Weberknoten"
-        ]
+        "aliase": ["Weberknoten"]
       },
       {
         "antwort": "Schotstek",
@@ -1737,9 +1549,7 @@
       },
       {
         "antwort": "Achtknoten",
-        "aliase": [
-          "Achterknoten"
-        ]
+        "aliase": ["Achterknoten"]
       },
       {
         "antwort": "Mastwurf",
@@ -1747,9 +1557,7 @@
       },
       {
         "antwort": "Halbmastwurf",
-        "aliase": [
-          "HMS"
-        ]
+        "aliase": ["HMS"]
       },
       {
         "antwort": "Stopperstek",
@@ -1757,9 +1565,7 @@
       },
       {
         "antwort": "Rundtörn mit zwei halben Schlägen",
-        "aliase": [
-          "Rundtörn"
-        ]
+        "aliase": ["Rundtörn"]
       },
       {
         "antwort": "Halber Schlag",
@@ -1779,9 +1585,7 @@
       },
       {
         "antwort": "Prusikknoten",
-        "aliase": [
-          "Prusik"
-        ]
+        "aliase": ["Prusik"]
       },
       {
         "antwort": "Sackstich",
@@ -1789,9 +1593,7 @@
       },
       {
         "antwort": "Überhandknoten",
-        "aliase": [
-          "Einfacher Knoten"
-        ]
+        "aliase": ["Einfacher Knoten"]
       },
       {
         "antwort": "Zimmermannsstek",
@@ -1803,9 +1605,7 @@
       },
       {
         "antwort": "Ankerstich",
-        "aliase": [
-          "Kuhstek"
-        ]
+        "aliase": ["Kuhstek"]
       },
       {
         "antwort": "Ankerstek",
@@ -1821,9 +1621,7 @@
       },
       {
         "antwort": "Würgeknoten",
-        "aliase": [
-          "Constrictor"
-        ]
+        "aliase": ["Constrictor"]
       },
       {
         "antwort": "Spierenstich",
@@ -1835,9 +1633,7 @@
       },
       {
         "antwort": "Schmetterlingsknoten",
-        "aliase": [
-          "Alpiner Schmetterling"
-        ]
+        "aliase": ["Alpiner Schmetterling"]
       },
       {
         "antwort": "Rollstek",
@@ -1883,9 +1679,7 @@
       },
       {
         "antwort": "Barkentine",
-        "aliase": [
-          "Schonerbark"
-        ]
+        "aliase": ["Schonerbark"]
       },
       {
         "antwort": "Brigg",
@@ -1893,9 +1687,7 @@
       },
       {
         "antwort": "Brigantine",
-        "aliase": [
-          "Schonerbrigg"
-        ]
+        "aliase": ["Schonerbrigg"]
       },
       {
         "antwort": "Schoner",
@@ -1935,9 +1727,7 @@
       },
       {
         "antwort": "Karacke",
-        "aliase": [
-          "Nao"
-        ]
+        "aliase": ["Nao"]
       },
       {
         "antwort": "Holk",
@@ -1957,9 +1747,7 @@
       },
       {
         "antwort": "Klipper",
-        "aliase": [
-          "Teeklipper"
-        ]
+        "aliase": ["Teeklipper"]
       },
       {
         "antwort": "Ketsch",
@@ -1971,9 +1759,7 @@
       },
       {
         "antwort": "Slup",
-        "aliase": [
-          "Sloop"
-        ]
+        "aliase": ["Sloop"]
       },
       {
         "antwort": "Kutter",
@@ -2001,10 +1787,7 @@
       },
       {
         "antwort": "Langschiff",
-        "aliase": [
-          "Drachenboot",
-          "Drakkar"
-        ]
+        "aliase": ["Drachenboot", "Drakkar"]
       },
       {
         "antwort": "Dschunke",
@@ -2012,9 +1795,7 @@
       },
       {
         "antwort": "Dau",
-        "aliase": [
-          "Dhau"
-        ]
+        "aliase": ["Dhau"]
       },
       {
         "antwort": "Feluke",
@@ -2038,9 +1819,7 @@
       },
       {
         "antwort": "Jacht",
-        "aliase": [
-          "Yacht"
-        ]
+        "aliase": ["Yacht"]
       }
     ]
   },
@@ -2086,9 +1865,7 @@
       },
       {
         "antwort": "Querhaus",
-        "aliase": [
-          "Querschiff"
-        ]
+        "aliase": ["Querschiff"]
       },
       {
         "antwort": "Vierung",
@@ -2144,10 +1921,7 @@
       },
       {
         "antwort": "Fensterrose",
-        "aliase": [
-          "Rosette",
-          "Rosenfenster"
-        ]
+        "aliase": ["Rosette", "Rosenfenster"]
       },
       {
         "antwort": "Portal",
@@ -2167,9 +1941,7 @@
       },
       {
         "antwort": "Trumeau",
-        "aliase": [
-          "Mittelpfeiler"
-        ]
+        "aliase": ["Mittelpfeiler"]
       },
       {
         "antwort": "Wasserspeier",
@@ -2177,9 +1949,7 @@
       },
       {
         "antwort": "Kreuzrippengewölbe",
-        "aliase": [
-          "Rippengewölbe"
-        ]
+        "aliase": ["Rippengewölbe"]
       },
       {
         "antwort": "Schlussstein",
@@ -2223,9 +1993,7 @@
       },
       {
         "antwort": "Vorhalle",
-        "aliase": [
-          "Narthex"
-        ]
+        "aliase": ["Narthex"]
       },
       {
         "antwort": "Doppelturmfassade",
@@ -2249,10 +2017,7 @@
       },
       {
         "antwort": "Turm",
-        "aliase": [
-          "Westturm",
-          "Kirchturm"
-        ]
+        "aliase": ["Westturm", "Kirchturm"]
       }
     ]
   },
@@ -2270,29 +2035,19 @@
     "antworten": [
       {
         "antwort": "Plié",
-        "aliase": [
-          "Demi-plié",
-          "Plie",
-          "Demi-plie"
-        ]
+        "aliase": ["Demi-plié", "Plie", "Demi-plie"]
       },
       {
         "antwort": "Grand plié",
-        "aliase": [
-          "Grand plie"
-        ]
+        "aliase": ["Grand plie"]
       },
       {
         "antwort": "Relevé",
-        "aliase": [
-          "Releve"
-        ]
+        "aliase": ["Releve"]
       },
       {
         "antwort": "Tendu",
-        "aliase": [
-          "Battement tendu"
-        ]
+        "aliase": ["Battement tendu"]
       },
       {
         "antwort": "Grand battement",
@@ -2300,15 +2055,11 @@
       },
       {
         "antwort": "Jeté",
-        "aliase": [
-          "Jete"
-        ]
+        "aliase": ["Jete"]
       },
       {
         "antwort": "Grand jeté",
-        "aliase": [
-          "Grand jete"
-        ]
+        "aliase": ["Grand jete"]
       },
       {
         "antwort": "Pirouette",
@@ -2324,9 +2075,7 @@
       },
       {
         "antwort": "Fouetté",
-        "aliase": [
-          "Fouette"
-        ]
+        "aliase": ["Fouette"]
       },
       {
         "antwort": "Pas de deux",
@@ -2342,9 +2091,7 @@
       },
       {
         "antwort": "Pas de bourrée",
-        "aliase": [
-          "Pas de bourree"
-        ]
+        "aliase": ["Pas de bourree"]
       },
       {
         "antwort": "Pas de basque",
@@ -2356,9 +2103,7 @@
       },
       {
         "antwort": "Assemblé",
-        "aliase": [
-          "Assemble"
-        ]
+        "aliase": ["Assemble"]
       },
       {
         "antwort": "Sissonne",
@@ -2382,27 +2127,19 @@
       },
       {
         "antwort": "Développé",
-        "aliase": [
-          "Developpe"
-        ]
+        "aliase": ["Developpe"]
       },
       {
         "antwort": "Échappé",
-        "aliase": [
-          "Echappe"
-        ]
+        "aliase": ["Echappe"]
       },
       {
         "antwort": "Chassé",
-        "aliase": [
-          "Chasse"
-        ]
+        "aliase": ["Chasse"]
       },
       {
         "antwort": "Balancé",
-        "aliase": [
-          "Balance"
-        ]
+        "aliase": ["Balance"]
       },
       {
         "antwort": "Soubresaut",
@@ -2414,21 +2151,15 @@
       },
       {
         "antwort": "Sauté",
-        "aliase": [
-          "Saute"
-        ]
+        "aliase": ["Saute"]
       },
       {
         "antwort": "Penché",
-        "aliase": [
-          "Penche"
-        ]
+        "aliase": ["Penche"]
       },
       {
         "antwort": "Piqué",
-        "aliase": [
-          "Pique"
-        ]
+        "aliase": ["Pique"]
       },
       {
         "antwort": "Fondu",
@@ -2436,15 +2167,11 @@
       },
       {
         "antwort": "Frappé",
-        "aliase": [
-          "Frappe"
-        ]
+        "aliase": ["Frappe"]
       },
       {
         "antwort": "Brisé",
-        "aliase": [
-          "Brise"
-        ]
+        "aliase": ["Brise"]
       },
       {
         "antwort": "Tour en l’air",
@@ -2452,35 +2179,23 @@
       },
       {
         "antwort": "Révérence",
-        "aliase": [
-          "Reverence"
-        ]
+        "aliase": ["Reverence"]
       },
       {
         "antwort": "Cambré",
-        "aliase": [
-          "Cambre"
-        ]
+        "aliase": ["Cambre"]
       },
       {
         "antwort": "Passé",
-        "aliase": [
-          "Retiré",
-          "Passe",
-          "Retire"
-        ]
+        "aliase": ["Retiré", "Passe", "Retire"]
       },
       {
         "antwort": "Coupé",
-        "aliase": [
-          "Coupe"
-        ]
+        "aliase": ["Coupe"]
       },
       {
         "antwort": "Temps levé",
-        "aliase": [
-          "Temps leve"
-        ]
+        "aliase": ["Temps leve"]
       },
       {
         "antwort": "En dehors",
@@ -2492,34 +2207,23 @@
       },
       {
         "antwort": "Épaulement",
-        "aliase": [
-          "Epaulement"
-        ]
+        "aliase": ["Epaulement"]
       },
       {
         "antwort": "Croisé",
-        "aliase": [
-          "Croise"
-        ]
+        "aliase": ["Croise"]
       },
       {
         "antwort": "Effacé",
-        "aliase": [
-          "Efface"
-        ]
+        "aliase": ["Efface"]
       },
       {
         "antwort": "Écarté",
-        "aliase": [
-          "Ecarte"
-        ]
+        "aliase": ["Ecarte"]
       },
       {
         "antwort": "Spitzentanz",
-        "aliase": [
-          "Sur les pointes",
-          "En pointe"
-        ]
+        "aliase": ["Sur les pointes", "En pointe"]
       },
       {
         "antwort": "Adagio",
@@ -2531,11 +2235,7 @@
       },
       {
         "antwort": "Chaîné",
-        "aliase": [
-          "Chaînés",
-          "Chaine",
-          "Chaines"
-        ]
+        "aliase": ["Chaînés", "Chaine", "Chaines"]
       },
       {
         "antwort": "Pas de quatre",
@@ -2543,15 +2243,11 @@
       },
       {
         "antwort": "Manège",
-        "aliase": [
-          "Manege"
-        ]
+        "aliase": ["Manege"]
       },
       {
         "antwort": "Emboîté",
-        "aliase": [
-          "Emboite"
-        ]
+        "aliase": ["Emboite"]
       }
     ]
   },
@@ -2581,10 +2277,7 @@
       },
       {
         "antwort": "Albatros",
-        "aliase": [
-          "Albatross",
-          "Double Eagle"
-        ]
+        "aliase": ["Albatross", "Double Eagle"]
       },
       {
         "antwort": "Bogey",
@@ -2592,15 +2285,11 @@
       },
       {
         "antwort": "Doppelbogey",
-        "aliase": [
-          "Double Bogey"
-        ]
+        "aliase": ["Double Bogey"]
       },
       {
         "antwort": "Hole-in-one",
-        "aliase": [
-          "Ass"
-        ]
+        "aliase": ["Ass"]
       },
       {
         "antwort": "Fairway",
@@ -2608,15 +2297,11 @@
       },
       {
         "antwort": "Green",
-        "aliase": [
-          "Grün"
-        ]
+        "aliase": ["Grün"]
       },
       {
         "antwort": "Vorgrün",
-        "aliase": [
-          "Fringe"
-        ]
+        "aliase": ["Fringe"]
       },
       {
         "antwort": "Bunker",
@@ -2656,9 +2341,7 @@
       },
       {
         "antwort": "Holz",
-        "aliase": [
-          "Fairwayholz"
-        ]
+        "aliase": ["Fairwayholz"]
       },
       {
         "antwort": "Hybrid",
@@ -2666,10 +2349,7 @@
       },
       {
         "antwort": "Wedge",
-        "aliase": [
-          "Pitching Wedge",
-          "Sand Wedge"
-        ]
+        "aliase": ["Pitching Wedge", "Sand Wedge"]
       },
       {
         "antwort": "Caddie",
@@ -2677,9 +2357,7 @@
       },
       {
         "antwort": "Handicap",
-        "aliase": [
-          "Vorgabe"
-        ]
+        "aliase": ["Vorgabe"]
       },
       {
         "antwort": "Chip",
@@ -2723,22 +2401,15 @@
       },
       {
         "antwort": "Fahne",
-        "aliase": [
-          "Flagge",
-          "Pin"
-        ]
+        "aliase": ["Flagge", "Pin"]
       },
       {
         "antwort": "Loch",
-        "aliase": [
-          "Cup"
-        ]
+        "aliase": ["Cup"]
       },
       {
         "antwort": "Annäherung",
-        "aliase": [
-          "Approach"
-        ]
+        "aliase": ["Approach"]
       },
       {
         "antwort": "Dogleg",
@@ -2750,21 +2421,15 @@
       },
       {
         "antwort": "Links",
-        "aliase": [
-          "Linkskurs"
-        ]
+        "aliase": ["Linkskurs"]
       },
       {
         "antwort": "Lochspiel",
-        "aliase": [
-          "Matchplay"
-        ]
+        "aliase": ["Matchplay"]
       },
       {
         "antwort": "Zählspiel",
-        "aliase": [
-          "Strokeplay"
-        ]
+        "aliase": ["Strokeplay"]
       },
       {
         "antwort": "Stableford",
@@ -2784,9 +2449,7 @@
       },
       {
         "antwort": "Vierer",
-        "aliase": [
-          "Foursome"
-        ]
+        "aliase": ["Foursome"]
       },
       {
         "antwort": "Scramble",
@@ -2794,21 +2457,15 @@
       },
       {
         "antwort": "Schwung",
-        "aliase": [
-          "Swing"
-        ]
+        "aliase": ["Swing"]
       },
       {
         "antwort": "Aus",
-        "aliase": [
-          "Out of Bounds"
-        ]
+        "aliase": ["Out of Bounds"]
       },
       {
         "antwort": "Penalty Area",
-        "aliase": [
-          "Wasserhindernis"
-        ]
+        "aliase": ["Wasserhindernis"]
       },
       {
         "antwort": "Pitchgabel",
@@ -2838,9 +2495,7 @@
       },
       {
         "antwort": "Korbblütler",
-        "aliase": [
-          "Asterngewächse"
-        ]
+        "aliase": ["Asterngewächse"]
       },
       {
         "antwort": "Lippenblütler",
@@ -2848,34 +2503,23 @@
       },
       {
         "antwort": "Doldenblütler",
-        "aliase": [
-          "Doldengewächse"
-        ]
+        "aliase": ["Doldengewächse"]
       },
       {
         "antwort": "Kreuzblütler",
-        "aliase": [
-          "Kreuzblütengewächse"
-        ]
+        "aliase": ["Kreuzblütengewächse"]
       },
       {
         "antwort": "Hülsenfrüchtler",
-        "aliase": [
-          "Schmetterlingsblütler",
-          "Leguminosen"
-        ]
+        "aliase": ["Schmetterlingsblütler", "Leguminosen"]
       },
       {
         "antwort": "Süßgräser",
-        "aliase": [
-          "Gräser"
-        ]
+        "aliase": ["Gräser"]
       },
       {
         "antwort": "Sauergrasgewächse",
-        "aliase": [
-          "Riedgräser"
-        ]
+        "aliase": ["Riedgräser"]
       },
       {
         "antwort": "Nachtschattengewächse",
@@ -2887,9 +2531,7 @@
       },
       {
         "antwort": "Orchideen",
-        "aliase": [
-          "Orchideengewächse"
-        ]
+        "aliase": ["Orchideengewächse"]
       },
       {
         "antwort": "Hahnenfußgewächse",
@@ -2925,15 +2567,11 @@
       },
       {
         "antwort": "Seifenbaumgewächse",
-        "aliase": [
-          "Ahorngewächse"
-        ]
+        "aliase": ["Ahorngewächse"]
       },
       {
         "antwort": "Malvengewächse",
-        "aliase": [
-          "Lindengewächse"
-        ]
+        "aliase": ["Lindengewächse"]
       },
       {
         "antwort": "Wolfsmilchgewächse",
@@ -2953,15 +2591,11 @@
       },
       {
         "antwort": "Palmengewächse",
-        "aliase": [
-          "Palmen"
-        ]
+        "aliase": ["Palmen"]
       },
       {
         "antwort": "Kakteengewächse",
-        "aliase": [
-          "Kakteen"
-        ]
+        "aliase": ["Kakteen"]
       },
       {
         "antwort": "Heidekrautgewächse",
@@ -2985,9 +2619,7 @@
       },
       {
         "antwort": "Rötegewächse",
-        "aliase": [
-          "Krappgewächse"
-        ]
+        "aliase": ["Krappgewächse"]
       },
       {
         "antwort": "Raublattgewächse",
@@ -3031,9 +2663,7 @@
       },
       {
         "antwort": "Bromeliengewächse",
-        "aliase": [
-          "Ananasgewächse"
-        ]
+        "aliase": ["Ananasgewächse"]
       },
       {
         "antwort": "Aronstabgewächse",
@@ -3085,9 +2715,7 @@
       },
       {
         "antwort": "Stachelbeergewächse",
-        "aliase": [
-          "Johannisbeergewächse"
-        ]
+        "aliase": ["Johannisbeergewächse"]
       },
       {
         "antwort": "Dickblattgewächse",
@@ -3133,16 +2761,11 @@
     "antworten": [
       {
         "antwort": "Großhirn",
-        "aliase": [
-          "Cerebrum",
-          "Endhirn"
-        ]
+        "aliase": ["Cerebrum", "Endhirn"]
       },
       {
         "antwort": "Kleinhirn",
-        "aliase": [
-          "Cerebellum"
-        ]
+        "aliase": ["Cerebellum"]
       },
       {
         "antwort": "Hirnstamm",
@@ -3150,28 +2773,19 @@
       },
       {
         "antwort": "Zwischenhirn",
-        "aliase": [
-          "Diencephalon"
-        ]
+        "aliase": ["Diencephalon"]
       },
       {
         "antwort": "Mittelhirn",
-        "aliase": [
-          "Mesencephalon"
-        ]
+        "aliase": ["Mesencephalon"]
       },
       {
         "antwort": "Brücke",
-        "aliase": [
-          "Pons"
-        ]
+        "aliase": ["Pons"]
       },
       {
         "antwort": "Verlängertes Mark",
-        "aliase": [
-          "Medulla oblongata",
-          "Nachhirn"
-        ]
+        "aliase": ["Medulla oblongata", "Nachhirn"]
       },
       {
         "antwort": "Thalamus",
@@ -3183,70 +2797,47 @@
       },
       {
         "antwort": "Hypophyse",
-        "aliase": [
-          "Hirnanhangdrüse"
-        ]
+        "aliase": ["Hirnanhangdrüse"]
       },
       {
         "antwort": "Zirbeldrüse",
-        "aliase": [
-          "Epiphyse"
-        ]
+        "aliase": ["Epiphyse"]
       },
       {
         "antwort": "Hippocampus",
-        "aliase": [
-          "Ammonshorn"
-        ]
+        "aliase": ["Ammonshorn"]
       },
       {
         "antwort": "Amygdala",
-        "aliase": [
-          "Mandelkern"
-        ]
+        "aliase": ["Mandelkern"]
       },
       {
         "antwort": "Balken",
-        "aliase": [
-          "Corpus callosum"
-        ]
+        "aliase": ["Corpus callosum"]
       },
       {
         "antwort": "Großhirnrinde",
-        "aliase": [
-          "Kortex",
-          "Cortex"
-        ]
+        "aliase": ["Kortex", "Cortex"]
       },
       {
         "antwort": "Frontallappen",
-        "aliase": [
-          "Stirnlappen"
-        ]
+        "aliase": ["Stirnlappen"]
       },
       {
         "antwort": "Scheitellappen",
-        "aliase": [
-          "Parietallappen"
-        ]
+        "aliase": ["Parietallappen"]
       },
       {
         "antwort": "Schläfenlappen",
-        "aliase": [
-          "Temporallappen"
-        ]
+        "aliase": ["Temporallappen"]
       },
       {
         "antwort": "Hinterhauptslappen",
-        "aliase": [
-          "Okzipitallappen"
-        ]
+        "aliase": ["Okzipitallappen"]
       },
       {
         "antwort": "Inselrinde",
-        "aliase": [
-          "Insula"
-        ]
+        "aliase": ["Insula"]
       },
       {
         "antwort": "Präfrontaler Kortex",
@@ -3254,9 +2845,7 @@
       },
       {
         "antwort": "Motorkortex",
-        "aliase": [
-          "Motorischer Kortex"
-        ]
+        "aliase": ["Motorischer Kortex"]
       },
       {
         "antwort": "Somatosensorischer Kortex",
@@ -3264,27 +2853,19 @@
       },
       {
         "antwort": "Sehrinde",
-        "aliase": [
-          "Visueller Kortex"
-        ]
+        "aliase": ["Visueller Kortex"]
       },
       {
         "antwort": "Hörrinde",
-        "aliase": [
-          "Auditiver Kortex"
-        ]
+        "aliase": ["Auditiver Kortex"]
       },
       {
         "antwort": "Broca-Areal",
-        "aliase": [
-          "Broca-Zentrum"
-        ]
+        "aliase": ["Broca-Zentrum"]
       },
       {
         "antwort": "Wernicke-Areal",
-        "aliase": [
-          "Wernicke-Zentrum"
-        ]
+        "aliase": ["Wernicke-Zentrum"]
       },
       {
         "antwort": "Basalganglien",
@@ -3300,21 +2881,15 @@
       },
       {
         "antwort": "Nucleus caudatus",
-        "aliase": [
-          "Schweifkern"
-        ]
+        "aliase": ["Schweifkern"]
       },
       {
         "antwort": "Pallidum",
-        "aliase": [
-          "Globus pallidus"
-        ]
+        "aliase": ["Globus pallidus"]
       },
       {
         "antwort": "Substantia nigra",
-        "aliase": [
-          "Schwarze Substanz"
-        ]
+        "aliase": ["Schwarze Substanz"]
       },
       {
         "antwort": "Nucleus accumbens",
@@ -3330,9 +2905,7 @@
       },
       {
         "antwort": "Gyrus cinguli",
-        "aliase": [
-          "Cingulum"
-        ]
+        "aliase": ["Cingulum"]
       },
       {
         "antwort": "Fornix",
@@ -3340,27 +2913,19 @@
       },
       {
         "antwort": "Corpus mamillare",
-        "aliase": [
-          "Mamillarkörper"
-        ]
+        "aliase": ["Mamillarkörper"]
       },
       {
         "antwort": "Riechkolben",
-        "aliase": [
-          "Bulbus olfactorius"
-        ]
+        "aliase": ["Bulbus olfactorius"]
       },
       {
         "antwort": "Sehnervenkreuzung",
-        "aliase": [
-          "Chiasma opticum"
-        ]
+        "aliase": ["Chiasma opticum"]
       },
       {
         "antwort": "Vierhügelplatte",
-        "aliase": [
-          "Tectum"
-        ]
+        "aliase": ["Tectum"]
       },
       {
         "antwort": "Formatio reticularis",
@@ -3372,33 +2937,23 @@
       },
       {
         "antwort": "Hirnventrikel",
-        "aliase": [
-          "Ventrikel"
-        ]
+        "aliase": ["Ventrikel"]
       },
       {
         "antwort": "Hirnhaut",
-        "aliase": [
-          "Meningen"
-        ]
+        "aliase": ["Meningen"]
       },
       {
         "antwort": "Dura mater",
-        "aliase": [
-          "Harte Hirnhaut"
-        ]
+        "aliase": ["Harte Hirnhaut"]
       },
       {
         "antwort": "Arachnoidea",
-        "aliase": [
-          "Spinnengewebshaut"
-        ]
+        "aliase": ["Spinnengewebshaut"]
       },
       {
         "antwort": "Pia mater",
-        "aliase": [
-          "Weiche Hirnhaut"
-        ]
+        "aliase": ["Weiche Hirnhaut"]
       }
     ]
   },
@@ -3421,9 +2976,7 @@
       },
       {
         "antwort": "Freie Entfaltung der Persönlichkeit",
-        "aliase": [
-          "Allgemeine Handlungsfreiheit"
-        ]
+        "aliase": ["Allgemeine Handlungsfreiheit"]
       },
       {
         "antwort": "Allgemeines Persönlichkeitsrecht",
@@ -3447,27 +3000,19 @@
       },
       {
         "antwort": "Gleichheit vor dem Gesetz",
-        "aliase": [
-          "Gleichheitssatz"
-        ]
+        "aliase": ["Gleichheitssatz"]
       },
       {
         "antwort": "Gleichberechtigung",
-        "aliase": [
-          "Gleichberechtigung von Mann und Frau"
-        ]
+        "aliase": ["Gleichberechtigung von Mann und Frau"]
       },
       {
         "antwort": "Diskriminierungsverbot",
-        "aliase": [
-          "Benachteiligungsverbot"
-        ]
+        "aliase": ["Benachteiligungsverbot"]
       },
       {
         "antwort": "Glaubensfreiheit",
-        "aliase": [
-          "Religionsfreiheit"
-        ]
+        "aliase": ["Religionsfreiheit"]
       },
       {
         "antwort": "Gewissensfreiheit",
@@ -3503,9 +3048,7 @@
       },
       {
         "antwort": "Wissenschaftsfreiheit",
-        "aliase": [
-          "Freiheit von Forschung und Lehre"
-        ]
+        "aliase": ["Freiheit von Forschung und Lehre"]
       },
       {
         "antwort": "Schutz von Ehe und Familie",
@@ -3517,9 +3060,7 @@
       },
       {
         "antwort": "Mutterschutz",
-        "aliase": [
-          "Schutz der Mutter"
-        ]
+        "aliase": ["Schutz der Mutter"]
       },
       {
         "antwort": "Gleichstellung nichtehelicher Kinder",
@@ -3571,9 +3112,7 @@
       },
       {
         "antwort": "Eigentum",
-        "aliase": [
-          "Eigentumsgarantie"
-        ]
+        "aliase": ["Eigentumsgarantie"]
       },
       {
         "antwort": "Erbrecht",
@@ -3613,9 +3152,7 @@
       },
       {
         "antwort": "Gesetzlicher Richter",
-        "aliase": [
-          "Recht auf den gesetzlichen Richter"
-        ]
+        "aliase": ["Recht auf den gesetzlichen Richter"]
       },
       {
         "antwort": "Rechtliches Gehör",
@@ -3623,21 +3160,15 @@
       },
       {
         "antwort": "Keine Strafe ohne Gesetz",
-        "aliase": [
-          "Nulla poena sine lege"
-        ]
+        "aliase": ["Nulla poena sine lege"]
       },
       {
         "antwort": "Verbot der Doppelbestrafung",
-        "aliase": [
-          "Ne bis in idem"
-        ]
+        "aliase": ["Ne bis in idem"]
       },
       {
         "antwort": "Abschaffung der Todesstrafe",
-        "aliase": [
-          "Verbot der Todesstrafe"
-        ]
+        "aliase": ["Verbot der Todesstrafe"]
       }
     ]
   },
@@ -3659,9 +3190,7 @@
       },
       {
         "antwort": "Die kleine Meerjungfrau",
-        "aliase": [
-          "Die kleine Seejungfrau"
-        ]
+        "aliase": ["Die kleine Seejungfrau"]
       },
       {
         "antwort": "Des Kaisers neue Kleider",
@@ -3685,15 +3214,11 @@
       },
       {
         "antwort": "Das Mädchen mit den Schwefelhölzern",
-        "aliase": [
-          "Die Schwefelhölzer"
-        ]
+        "aliase": ["Die Schwefelhölzer"]
       },
       {
         "antwort": "Däumelinchen",
-        "aliase": [
-          "Däumelieschen"
-        ]
+        "aliase": ["Däumelieschen"]
       },
       {
         "antwort": "Die wilden Schwäne",
@@ -3721,17 +3246,11 @@
       },
       {
         "antwort": "Ole Lukøje",
-        "aliase": [
-          "Ole Luköie",
-          "Ole Lukoie",
-          "Der Sandmann"
-        ]
+        "aliase": ["Ole Luköie", "Ole Lukoie", "Der Sandmann"]
       },
       {
         "antwort": "Der kleine Klaus und der große Klaus",
-        "aliase": [
-          "Klein Klaus und Groß Klaus"
-        ]
+        "aliase": ["Klein Klaus und Groß Klaus"]
       },
       {
         "antwort": "Die Hirtin und der Schornsteinfeger",
@@ -3775,9 +3294,7 @@
       },
       {
         "antwort": "Das Liebespaar",
-        "aliase": [
-          "Der Kreisel und der Ball"
-        ]
+        "aliase": ["Der Kreisel und der Ball"]
       },
       {
         "antwort": "Die Stopfnadel",
@@ -3825,9 +3342,7 @@
       },
       {
         "antwort": "Hans Tölpel",
-        "aliase": [
-          "Tölpel-Hans"
-        ]
+        "aliase": ["Tölpel-Hans"]
       },
       {
         "antwort": "Der Halskragen",
@@ -3835,9 +3350,7 @@
       },
       {
         "antwort": "Die Springer",
-        "aliase": [
-          "Die Hüpfer"
-        ]
+        "aliase": ["Die Hüpfer"]
       },
       {
         "antwort": "Der Rosenelf",
@@ -3849,9 +3362,7 @@
       },
       {
         "antwort": "Fliedermütterchen",
-        "aliase": [
-          "Holundermütterchen"
-        ]
+        "aliase": ["Holundermütterchen"]
       },
       {
         "antwort": "Das Unglaublichste",
@@ -3867,9 +3378,7 @@
       },
       {
         "antwort": "Das Metallschwein",
-        "aliase": [
-          "Das Bronzeschwein"
-        ]
+        "aliase": ["Das Bronzeschwein"]
       },
       {
         "antwort": "Der Schmetterling",
@@ -3987,15 +3496,11 @@
       },
       {
         "antwort": "Die Brück’ am Tay",
-        "aliase": [
-          "Die Brücke am Tay"
-        ]
+        "aliase": ["Die Brücke am Tay"]
       },
       {
         "antwort": "Herr von Ribbeck",
-        "aliase": [
-          "Ribbeck"
-        ]
+        "aliase": ["Ribbeck"]
       },
       {
         "antwort": "Archibald Douglas",
@@ -4023,15 +3528,11 @@
       },
       {
         "antwort": "Die Loreley",
-        "aliase": [
-          "Die Lorelei"
-        ]
+        "aliase": ["Die Lorelei"]
       },
       {
         "antwort": "Die Grenadiere",
-        "aliase": [
-          "Die beiden Grenadiere"
-        ]
+        "aliase": ["Die beiden Grenadiere"]
       },
       {
         "antwort": "Des Sängers Fluch",
@@ -4067,15 +3568,11 @@
       },
       {
         "antwort": "Die Heinzelmännchen zu Köln",
-        "aliase": [
-          "Die Heinzelmännchen"
-        ]
+        "aliase": ["Die Heinzelmännchen"]
       },
       {
         "antwort": "Barbarossa",
-        "aliase": [
-          "Kaiser Rotbart"
-        ]
+        "aliase": ["Kaiser Rotbart"]
       },
       {
         "antwort": "Die Weiber von Weinsberg",
@@ -4109,9 +3606,7 @@
     "antworten": [
       {
         "antwort": "Wotan",
-        "aliase": [
-          "Wanderer"
-        ]
+        "aliase": ["Wanderer"]
       },
       {
         "antwort": "Fricka",
@@ -4235,9 +3730,7 @@
       },
       {
         "antwort": "Nornen",
-        "aliase": [
-          "Die drei Nornen"
-        ]
+        "aliase": ["Die drei Nornen"]
       }
     ]
   },
@@ -4259,9 +3752,7 @@
       },
       {
         "antwort": "Chenonceau",
-        "aliase": [
-          "Chenonceaux"
-        ]
+        "aliase": ["Chenonceaux"]
       },
       {
         "antwort": "Amboise",
@@ -4285,9 +3776,7 @@
       },
       {
         "antwort": "Ussé",
-        "aliase": [
-          "Usse"
-        ]
+        "aliase": ["Usse"]
       },
       {
         "antwort": "Chinon",
@@ -4299,9 +3788,7 @@
       },
       {
         "antwort": "Chaumont",
-        "aliase": [
-          "Chaumont-sur-Loire"
-        ]
+        "aliase": ["Chaumont-sur-Loire"]
       },
       {
         "antwort": "Saumur",
@@ -4313,9 +3800,7 @@
       },
       {
         "antwort": "Valençay",
-        "aliase": [
-          "Valencay"
-        ]
+        "aliase": ["Valencay"]
       },
       {
         "antwort": "Loches",
@@ -4335,11 +3820,7 @@
       },
       {
         "antwort": "Clos Lucé",
-        "aliase": [
-          "Le Clos Lucé",
-          "Clos Luce",
-          "Le Clos Luce"
-        ]
+        "aliase": ["Le Clos Lucé", "Clos Luce", "Le Clos Luce"]
       },
       {
         "antwort": "Beauregard",
@@ -4347,9 +3828,7 @@
       },
       {
         "antwort": "Fougères-sur-Bièvre",
-        "aliase": [
-          "Fougeres-sur-Bievre"
-        ]
+        "aliase": ["Fougeres-sur-Bievre"]
       },
       {
         "antwort": "Talcy",
@@ -4377,9 +3856,7 @@
       },
       {
         "antwort": "Plessis-Bourré",
-        "aliase": [
-          "Plessis-Bourre"
-        ]
+        "aliase": ["Plessis-Bourre"]
       },
       {
         "antwort": "Serrant",
@@ -4395,21 +3872,15 @@
       },
       {
         "antwort": "Saché",
-        "aliase": [
-          "Sache"
-        ]
+        "aliase": ["Sache"]
       },
       {
         "antwort": "Ménars",
-        "aliase": [
-          "Menars"
-        ]
+        "aliase": ["Menars"]
       },
       {
         "antwort": "Brézé",
-        "aliase": [
-          "Breze"
-        ]
+        "aliase": ["Breze"]
       },
       {
         "antwort": "Le Lude",
@@ -4417,9 +3888,7 @@
       },
       {
         "antwort": "Montrésor",
-        "aliase": [
-          "Montresor"
-        ]
+        "aliase": ["Montresor"]
       },
       {
         "antwort": "Gizeux",
@@ -4427,9 +3896,7 @@
       },
       {
         "antwort": "Châteaudun",
-        "aliase": [
-          "Chateaudun"
-        ]
+        "aliase": ["Chateaudun"]
       },
       {
         "antwort": "Montgeoffroy",
@@ -4437,9 +3904,7 @@
       },
       {
         "antwort": "Plessis-lès-Tours",
-        "aliase": [
-          "Plessis-les-Tours"
-        ]
+        "aliase": ["Plessis-les-Tours"]
       }
     ]
   },
@@ -4457,28 +3922,19 @@
     "antworten": [
       {
         "antwort": "Iberische Halbinsel",
-        "aliase": [
-          "Pyrenäenhalbinsel",
-          "Iberien"
-        ]
+        "aliase": ["Pyrenäenhalbinsel", "Iberien"]
       },
       {
         "antwort": "Apenninhalbinsel",
-        "aliase": [
-          "Italienische Halbinsel"
-        ]
+        "aliase": ["Italienische Halbinsel"]
       },
       {
         "antwort": "Balkanhalbinsel",
-        "aliase": [
-          "Balkan"
-        ]
+        "aliase": ["Balkan"]
       },
       {
         "antwort": "Skandinavische Halbinsel",
-        "aliase": [
-          "Skandinavien"
-        ]
+        "aliase": ["Skandinavien"]
       },
       {
         "antwort": "Krim",
@@ -4486,9 +3942,7 @@
       },
       {
         "antwort": "Kola",
-        "aliase": [
-          "Kola-Halbinsel"
-        ]
+        "aliase": ["Kola-Halbinsel"]
       },
       {
         "antwort": "Jütland",
@@ -4496,9 +3950,7 @@
       },
       {
         "antwort": "Arabische Halbinsel",
-        "aliase": [
-          "Arabien"
-        ]
+        "aliase": ["Arabien"]
       },
       {
         "antwort": "Sinai",
@@ -4506,33 +3958,23 @@
       },
       {
         "antwort": "Anatolien",
-        "aliase": [
-          "Kleinasien"
-        ]
+        "aliase": ["Kleinasien"]
       },
       {
         "antwort": "Hinterindien",
-        "aliase": [
-          "Indochina"
-        ]
+        "aliase": ["Indochina"]
       },
       {
         "antwort": "Vorderindien",
-        "aliase": [
-          "Indischer Subkontinent"
-        ]
+        "aliase": ["Indischer Subkontinent"]
       },
       {
         "antwort": "Malaiische Halbinsel",
-        "aliase": [
-          "Malakka"
-        ]
+        "aliase": ["Malakka"]
       },
       {
         "antwort": "Koreanische Halbinsel",
-        "aliase": [
-          "Korea"
-        ]
+        "aliase": ["Korea"]
       },
       {
         "antwort": "Kamtschatka",
@@ -4556,9 +3998,7 @@
       },
       {
         "antwort": "Alaska-Halbinsel",
-        "aliase": [
-          "Alaska"
-        ]
+        "aliase": ["Alaska"]
       },
       {
         "antwort": "Labrador",
@@ -4570,15 +4010,11 @@
       },
       {
         "antwort": "Yucatán",
-        "aliase": [
-          "Yucatan"
-        ]
+        "aliase": ["Yucatan"]
       },
       {
         "antwort": "Niederkalifornien",
-        "aliase": [
-          "Baja California"
-        ]
+        "aliase": ["Baja California"]
       },
       {
         "antwort": "Antarktische Halbinsel",
@@ -4586,9 +4022,7 @@
       },
       {
         "antwort": "Kap-York-Halbinsel",
-        "aliase": [
-          "Kap York"
-        ]
+        "aliase": ["Kap York"]
       },
       {
         "antwort": "Arnhemland",
@@ -4628,15 +4062,11 @@
       },
       {
         "antwort": "Horn von Afrika",
-        "aliase": [
-          "Somali-Halbinsel"
-        ]
+        "aliase": ["Somali-Halbinsel"]
       },
       {
         "antwort": "Fischland-Darß-Zingst",
-        "aliase": [
-          "Darß"
-        ]
+        "aliase": ["Darß"]
       },
       {
         "antwort": "Eiderstedt",
@@ -4648,9 +4078,7 @@
       },
       {
         "antwort": "Hel",
-        "aliase": [
-          "Hela"
-        ]
+        "aliase": ["Hela"]
       },
       {
         "antwort": "Gargano",
@@ -4662,17 +4090,11 @@
       },
       {
         "antwort": "Sorrentinische Halbinsel",
-        "aliase": [
-          "Sorrent"
-        ]
+        "aliase": ["Sorrent"]
       },
       {
         "antwort": "Valdés",
-        "aliase": [
-          "Península Valdés",
-          "Valdes",
-          "Peninsula Valdes"
-        ]
+        "aliase": ["Península Valdés", "Valdes", "Peninsula Valdes"]
       },
       {
         "antwort": "Dingle",
@@ -4692,17 +4114,11 @@
       },
       {
         "antwort": "Nova Scotia",
-        "aliase": [
-          "Neuschottland"
-        ]
+        "aliase": ["Neuschottland"]
       },
       {
         "antwort": "Gaspé",
-        "aliase": [
-          "Gaspésie",
-          "Gaspe",
-          "Gaspesie"
-        ]
+        "aliase": ["Gaspésie", "Gaspe", "Gaspesie"]
       },
       {
         "antwort": "Kenai",
@@ -4722,9 +4138,7 @@
       },
       {
         "antwort": "Absheron",
-        "aliase": [
-          "Apscheron"
-        ]
+        "aliase": ["Apscheron"]
       }
     ]
   },
@@ -4750,10 +4164,7 @@
       },
       {
         "antwort": "Zhou",
-        "aliase": [
-          "Westliche Zhou",
-          "Östliche Zhou"
-        ]
+        "aliase": ["Westliche Zhou", "Östliche Zhou"]
       },
       {
         "antwort": "Qin",
@@ -4761,10 +4172,7 @@
       },
       {
         "antwort": "Han",
-        "aliase": [
-          "Westliche Han",
-          "Östliche Han"
-        ]
+        "aliase": ["Westliche Han", "Östliche Han"]
       },
       {
         "antwort": "Xin",
@@ -4776,9 +4184,7 @@
       },
       {
         "antwort": "Shu",
-        "aliase": [
-          "Shu Han"
-        ]
+        "aliase": ["Shu Han"]
       },
       {
         "antwort": "Wu",
@@ -4786,10 +4192,7 @@
       },
       {
         "antwort": "Jin",
-        "aliase": [
-          "Westliche Jin",
-          "Östliche Jin"
-        ]
+        "aliase": ["Westliche Jin", "Östliche Jin"]
       },
       {
         "antwort": "Liu Song",
@@ -4861,16 +4264,11 @@
       },
       {
         "antwort": "Song",
-        "aliase": [
-          "Nördliche Song",
-          "Südliche Song"
-        ]
+        "aliase": ["Nördliche Song", "Südliche Song"]
       },
       {
         "antwort": "Westliche Xia",
-        "aliase": [
-          "Xixia"
-        ]
+        "aliase": ["Xixia"]
       },
       {
         "antwort": "Jin der Jurchen",
@@ -4878,9 +4276,7 @@
       },
       {
         "antwort": "Yuan",
-        "aliase": [
-          "Mongolen-Dynastie"
-        ]
+        "aliase": ["Mongolen-Dynastie"]
       },
       {
         "antwort": "Ming",
@@ -4888,9 +4284,7 @@
       },
       {
         "antwort": "Qing",
-        "aliase": [
-          "Mandschu-Dynastie"
-        ]
+        "aliase": ["Mandschu-Dynastie"]
       }
     ]
   },
@@ -4933,9 +4327,7 @@
       },
       {
         "antwort": "Ardèche",
-        "aliase": [
-          "Ardeche"
-        ]
+        "aliase": ["Ardeche"]
       },
       {
         "antwort": "Ardennes",
@@ -4943,9 +4335,7 @@
       },
       {
         "antwort": "Ariège",
-        "aliase": [
-          "Ariege"
-        ]
+        "aliase": ["Ariege"]
       },
       {
         "antwort": "Aube",
@@ -4961,9 +4351,7 @@
       },
       {
         "antwort": "Bouches-du-Rhône",
-        "aliase": [
-          "Bouches-du-Rhone"
-        ]
+        "aliase": ["Bouches-du-Rhone"]
       },
       {
         "antwort": "Calvados",
@@ -4987,9 +4375,7 @@
       },
       {
         "antwort": "Corrèze",
-        "aliase": [
-          "Correze"
-        ]
+        "aliase": ["Correze"]
       },
       {
         "antwort": "Corse-du-Sud",
@@ -5001,15 +4387,11 @@
       },
       {
         "antwort": "Côte-d’Or",
-        "aliase": [
-          "Cote-d’Or"
-        ]
+        "aliase": ["Cote-d’Or"]
       },
       {
         "antwort": "Côtes-d’Armor",
-        "aliase": [
-          "Cotes-d’Armor"
-        ]
+        "aliase": ["Cotes-d’Armor"]
       },
       {
         "antwort": "Creuse",
@@ -5025,9 +4407,7 @@
       },
       {
         "antwort": "Drôme",
-        "aliase": [
-          "Drome"
-        ]
+        "aliase": ["Drome"]
       },
       {
         "antwort": "Eure",
@@ -5039,9 +4419,7 @@
       },
       {
         "antwort": "Finistère",
-        "aliase": [
-          "Finistere"
-        ]
+        "aliase": ["Finistere"]
       },
       {
         "antwort": "Gard",
@@ -5061,9 +4439,7 @@
       },
       {
         "antwort": "Hérault",
-        "aliase": [
-          "Herault"
-        ]
+        "aliase": ["Herault"]
       },
       {
         "antwort": "Ille-et-Vilaine",
@@ -5079,9 +4455,7 @@
       },
       {
         "antwort": "Isère",
-        "aliase": [
-          "Isere"
-        ]
+        "aliase": ["Isere"]
       },
       {
         "antwort": "Jura",
@@ -5121,9 +4495,7 @@
       },
       {
         "antwort": "Lozère",
-        "aliase": [
-          "Lozere"
-        ]
+        "aliase": ["Lozere"]
       },
       {
         "antwort": "Maine-et-Loire",
@@ -5163,9 +4535,7 @@
       },
       {
         "antwort": "Nièvre",
-        "aliase": [
-          "Nievre"
-        ]
+        "aliase": ["Nievre"]
       },
       {
         "antwort": "Nord",
@@ -5185,27 +4555,19 @@
       },
       {
         "antwort": "Puy-de-Dôme",
-        "aliase": [
-          "Puy-de-Dome"
-        ]
+        "aliase": ["Puy-de-Dome"]
       },
       {
         "antwort": "Pyrénées-Atlantiques",
-        "aliase": [
-          "Pyrenees-Atlantiques"
-        ]
+        "aliase": ["Pyrenees-Atlantiques"]
       },
       {
         "antwort": "Hautes-Pyrénées",
-        "aliase": [
-          "Hautes-Pyrenees"
-        ]
+        "aliase": ["Hautes-Pyrenees"]
       },
       {
         "antwort": "Pyrénées-Orientales",
-        "aliase": [
-          "Pyrenees-Orientales"
-        ]
+        "aliase": ["Pyrenees-Orientales"]
       },
       {
         "antwort": "Bas-Rhin",
@@ -5217,21 +4579,15 @@
       },
       {
         "antwort": "Rhône",
-        "aliase": [
-          "Rhone"
-        ]
+        "aliase": ["Rhone"]
       },
       {
         "antwort": "Haute-Saône",
-        "aliase": [
-          "Haute-Saone"
-        ]
+        "aliase": ["Haute-Saone"]
       },
       {
         "antwort": "Saône-et-Loire",
-        "aliase": [
-          "Saone-et-Loire"
-        ]
+        "aliase": ["Saone-et-Loire"]
       },
       {
         "antwort": "Sarthe",
@@ -5263,9 +4619,7 @@
       },
       {
         "antwort": "Deux-Sèvres",
-        "aliase": [
-          "Deux-Sevres"
-        ]
+        "aliase": ["Deux-Sevres"]
       },
       {
         "antwort": "Somme",
@@ -5289,9 +4643,7 @@
       },
       {
         "antwort": "Vendée",
-        "aliase": [
-          "Vendee"
-        ]
+        "aliase": ["Vendee"]
       },
       {
         "antwort": "Vienne",
@@ -5311,9 +4663,7 @@
       },
       {
         "antwort": "Territoire de Belfort",
-        "aliase": [
-          "Belfort"
-        ]
+        "aliase": ["Belfort"]
       },
       {
         "antwort": "Essonne",
@@ -5345,17 +4695,11 @@
       },
       {
         "antwort": "Französisch-Guayana",
-        "aliase": [
-          "Guyane"
-        ]
+        "aliase": ["Guyane"]
       },
       {
         "antwort": "La Réunion",
-        "aliase": [
-          "Réunion",
-          "La Reunion",
-          "Reunion"
-        ]
+        "aliase": ["Réunion", "La Reunion", "Reunion"]
       },
       {
         "antwort": "Mayotte",
@@ -5728,9 +5072,7 @@
     "antworten": [
       {
         "antwort": "Indogermanisch",
-        "aliase": [
-          "Indoeuropäisch"
-        ]
+        "aliase": ["Indoeuropäisch"]
       },
       {
         "antwort": "Germanisch",
@@ -5758,9 +5100,7 @@
       },
       {
         "antwort": "Hellenisch",
-        "aliase": [
-          "Griechisch"
-        ]
+        "aliase": ["Griechisch"]
       },
       {
         "antwort": "Albanisch",
@@ -5796,9 +5136,7 @@
       },
       {
         "antwort": "Finno-ugrisch",
-        "aliase": [
-          "Finnougrisch"
-        ]
+        "aliase": ["Finnougrisch"]
       },
       {
         "antwort": "Samojedisch",
@@ -5806,9 +5144,7 @@
       },
       {
         "antwort": "Turksprachen",
-        "aliase": [
-          "Türkisch"
-        ]
+        "aliase": ["Türkisch"]
       },
       {
         "antwort": "Mongolisch",
@@ -5824,9 +5160,7 @@
       },
       {
         "antwort": "Sinotibetisch",
-        "aliase": [
-          "Sino-tibetisch"
-        ]
+        "aliase": ["Sino-tibetisch"]
       },
       {
         "antwort": "Tibetobirmanisch",
@@ -5834,9 +5168,7 @@
       },
       {
         "antwort": "Afroasiatisch",
-        "aliase": [
-          "Hamitosemitisch"
-        ]
+        "aliase": ["Hamitosemitisch"]
       },
       {
         "antwort": "Semitisch",
@@ -5912,9 +5244,7 @@
       },
       {
         "antwort": "Kaukasisch",
-        "aliase": [
-          "Nordkaukasisch"
-        ]
+        "aliase": ["Nordkaukasisch"]
       },
       {
         "antwort": "Baskisch",
@@ -5926,9 +5256,7 @@
       },
       {
         "antwort": "Na-Dené",
-        "aliase": [
-          "Na-Dene"
-        ]
+        "aliase": ["Na-Dene"]
       },
       {
         "antwort": "Uto-Aztekisch",
@@ -5952,9 +5280,7 @@
       },
       {
         "antwort": "Tupí-Guaraní",
-        "aliase": [
-          "Tupi-Guarani"
-        ]
+        "aliase": ["Tupi-Guarani"]
       },
       {
         "antwort": "Pama-Nyunga",
@@ -5962,9 +5288,7 @@
       },
       {
         "antwort": "Papua-Sprachen",
-        "aliase": [
-          "Papua"
-        ]
+        "aliase": ["Papua"]
       }
     ]
   }

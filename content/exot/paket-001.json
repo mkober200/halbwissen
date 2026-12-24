@@ -13454,8 +13454,8 @@
         "aliase": ["Heißkleber", "Heißklebepistolen"]
       },
       {
-        "antwort": "Heißluftfön",
-        "aliase": ["Heißluftpistole", "Heißluftgebläse", "Heißluftföhn"]
+        "antwort": "Heißluftföhn",
+        "aliase": ["Heißluftpistole", "Heißluftgebläse", "Heißluftfön"]
       },
       {
         "antwort": "Holzhammer",
@@ -14911,7 +14911,7 @@
         "aliase": []
       },
       {
-        "antwort": "Rote Bete Salat",
+        "antwort": "Rote-Bete-Salat",
         "aliase": []
       },
       {

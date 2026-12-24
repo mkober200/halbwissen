@@ -11,12 +11,7 @@
     "quelle": "Ryder Cup Europe",
     "thema": "Golf",
     "frage": "In welcher Sportart treten Europa und die USA im Ryder Cup gegeneinander an?",
-    "optionen": [
-      "Segeln",
-      "Polo",
-      "Golf",
-      "Tennis"
-    ],
+    "optionen": ["Segeln", "Polo", "Golf", "Tennis"],
     "richtig": 2,
     "erklaerung": "Der Wettkampf findet alle zwei Jahre statt, abwechselnd in Europa und den USA."
   },
@@ -32,12 +27,7 @@
     "quelle": "Encyclopaedia Britannica (Edvard Grieg)",
     "thema": "Klassik",
     "frage": "Wer schrieb die Musik zu Ibsens „Peer Gynt“?",
-    "optionen": [
-      "Edvard Grieg",
-      "Jean Sibelius",
-      "Carl Nielsen",
-      "Antonín Dvořák"
-    ],
+    "optionen": ["Edvard Grieg", "Jean Sibelius", "Carl Nielsen", "Antonín Dvořák"],
     "richtig": 0,
     "erklaerung": "Daraus stammen „Morgenstimmung“ und „In der Halle des Bergkönigs“."
   },
@@ -53,12 +43,7 @@
     "quelle": "Encyclopaedia Britannica (2001: A Space Odyssey)",
     "thema": "Science-Fiction",
     "frage": "Wie heißt der Bordcomputer in Stanley Kubricks „2001: Odyssee im Weltraum“?",
-    "optionen": [
-      "Skynet",
-      "Mother",
-      "Joshua",
-      "HAL 9000"
-    ],
+    "optionen": ["Skynet", "Mother", "Joshua", "HAL 9000"],
     "richtig": 3,
     "erklaerung": "Gerüchte, der Name sei aus IBM abgeleitet, wiesen die Macher immer zurück."
   },
@@ -74,12 +59,7 @@
     "quelle": "Encyclopaedia Britannica (Hagia Sophia)",
     "thema": "Bauwerke",
     "frage": "Welcher Kaiser ließ die Hagia Sophia in Istanbul in ihrer heutigen Form bauen?",
-    "optionen": [
-      "Konstantin der Große",
-      "Justinian I.",
-      "Theodosius I.",
-      "Hadrian"
-    ],
+    "optionen": ["Konstantin der Große", "Justinian I.", "Theodosius I.", "Hadrian"],
     "richtig": 1,
     "erklaerung": "Der Bau dauerte nur rund fünf Jahre und war 537 fertig. Fast tausend Jahre lang war sie eine der größten Kirchen der Welt."
   },
@@ -95,12 +75,7 @@
     "quelle": "World Aquatics, Wasserballregeln",
     "thema": "Wassersport",
     "frage": "Wie viele Spieler einer Mannschaft sind beim Wasserball gleichzeitig im Wasser, den Torwart mitgezählt?",
-    "optionen": [
-      "5",
-      "7",
-      "6",
-      "8"
-    ],
+    "optionen": ["5", "7", "6", "8"],
     "richtig": 1,
     "erklaerung": "Sechs Feldspieler und ein Torwart. Die Feldspieler dürfen den Boden des Beckens nicht berühren."
   },
@@ -116,12 +91,7 @@
     "quelle": "Encyclopaedia Britannica (Wellington)",
     "thema": "Hauptstädte",
     "frage": "Welche dieser Hauptstädte liegt am weitesten im Süden?",
-    "optionen": [
-      "Wellington",
-      "Canberra",
-      "Buenos Aires",
-      "Montevideo"
-    ],
+    "optionen": ["Wellington", "Canberra", "Buenos Aires", "Montevideo"],
     "richtig": 0,
     "erklaerung": "Wellington in Neuseeland liegt auf gut 41 Grad südlicher Breite. Keine Hauptstadt eines Landes liegt südlicher."
   },
@@ -137,12 +107,7 @@
     "quelle": "Encyclopaedia Britannica (Andorra)",
     "thema": "Sprachen",
     "frage": "Welche Sprache ist die einzige Amtssprache von Andorra?",
-    "optionen": [
-      "Spanisch",
-      "Französisch",
-      "Katalanisch",
-      "Okzitanisch"
-    ],
+    "optionen": ["Spanisch", "Französisch", "Katalanisch", "Okzitanisch"],
     "richtig": 2,
     "erklaerung": "Andorra ist das einzige Land, in dem Katalanisch alleinige Amtssprache ist."
   },
@@ -158,12 +123,7 @@
     "quelle": "Encyclopaedia Britannica (East Frisian Islands)",
     "thema": "Inseln",
     "frage": "Welche ist die größte der Ostfriesischen Inseln?",
-    "optionen": [
-      "Norderney",
-      "Juist",
-      "Langeoog",
-      "Borkum"
-    ],
+    "optionen": ["Norderney", "Juist", "Langeoog", "Borkum"],
     "richtig": 3,
     "erklaerung": "Borkum liegt am weitesten im Westen, nahe der niederländischen Grenze."
   },
@@ -179,12 +139,7 @@
     "quelle": "Encyclopaedia Britannica (Baghdad)",
     "thema": "Flüsse",
     "frage": "Welcher Fluss fließt durch Bagdad?",
-    "optionen": [
-      "Euphrat",
-      "Tigris",
-      "Jordan",
-      "Orontes"
-    ],
+    "optionen": ["Euphrat", "Tigris", "Jordan", "Orontes"],
     "richtig": 1,
     "erklaerung": "Der Euphrat fließt weiter westlich. Beide Flüsse vereinen sich erst im Süden des Irak."
   },
@@ -200,12 +155,7 @@
     "quelle": "Encyclopaedia Britannica (Tungsten)",
     "thema": "Chemie",
     "frage": "Welches Metall hat den höchsten Schmelzpunkt?",
-    "optionen": [
-      "Titan",
-      "Platin",
-      "Wolfram",
-      "Eisen"
-    ],
+    "optionen": ["Titan", "Platin", "Wolfram", "Eisen"],
     "richtig": 2,
     "erklaerung": "Wolfram schmilzt erst bei rund 3.400 Grad. Darum bestanden Glühfäden daraus."
   },
@@ -221,12 +171,7 @@
     "quelle": "Encyclopaedia Britannica (Marsupial)",
     "thema": "Tiere",
     "frage": "Welches dieser Tiere ist kein Beuteltier?",
-    "optionen": [
-      "Koala",
-      "Wombat",
-      "Gürteltier",
-      "Opossum"
-    ],
+    "optionen": ["Koala", "Wombat", "Gürteltier", "Opossum"],
     "richtig": 2,
     "erklaerung": "Das Opossum aus Amerika trägt seine Jungen dagegen im Beutel, genau wie Koala und Wombat."
   },
@@ -242,12 +187,7 @@
     "quelle": "Encyclopaedia Britannica (Alien)",
     "thema": "Science-Fiction",
     "frage": "Wie heißt das Raumschiff im Film „Alien“ von 1979?",
-    "optionen": [
-      "Nostromo",
-      "Sulaco",
-      "Discovery",
-      "Prometheus"
-    ],
+    "optionen": ["Nostromo", "Sulaco", "Discovery", "Prometheus"],
     "richtig": 0,
     "erklaerung": "Den Namen lieh sich Drehbuchautor Dan O'Bannon von einem Roman von Joseph Conrad."
   },
@@ -263,12 +203,7 @@
     "quelle": "Nielsen et al., Science 2016",
     "thema": "Tiere",
     "frage": "Welches Wirbeltier kann von allen am ältesten werden?",
-    "optionen": [
-      "Grönlandwal",
-      "Riesenschildkröte",
-      "Stör",
-      "Grönlandhai"
-    ],
+    "optionen": ["Grönlandwal", "Riesenschildkröte", "Stör", "Grönlandhai"],
     "richtig": 3,
     "erklaerung": "Forscher schätzten ein Tier auf rund 400 Jahre. Erst mit etwa 150 Jahren wird er geschlechtsreif."
   },
@@ -284,12 +219,7 @@
     "quelle": "Encyclopaedia Britannica (Caspian Sea)",
     "thema": "Meere",
     "frage": "Welches dieser Länder grenzt nicht an das Kaspische Meer?",
-    "optionen": [
-      "Iran",
-      "Usbekistan",
-      "Kasachstan",
-      "Turkmenistan"
-    ],
+    "optionen": ["Iran", "Usbekistan", "Kasachstan", "Turkmenistan"],
     "richtig": 1,
     "erklaerung": "Usbekistan hat keinen Meerzugang und ist sogar nur von Ländern ohne Meerzugang umgeben."
   },
@@ -305,12 +235,7 @@
     "quelle": "Theodor-Storm-Gesellschaft",
     "thema": "Literatur",
     "frage": "Wer schrieb die Novelle „Der Schimmelreiter“?",
-    "optionen": [
-      "Theodor Fontane",
-      "Theodor Storm",
-      "Wilhelm Raabe",
-      "Gottfried Keller"
-    ],
+    "optionen": ["Theodor Fontane", "Theodor Storm", "Wilhelm Raabe", "Gottfried Keller"],
     "richtig": 1,
     "erklaerung": "Storm stammte aus Husum an der Nordsee, wo auch die Geschichte vom Deichgrafen spielt."
   },
@@ -326,12 +251,7 @@
     "quelle": "Natural History Museum London",
     "thema": "Dinosaurier",
     "frage": "Welche heutigen Tiere stammen direkt von Dinosauriern ab?",
-    "optionen": [
-      "Vögel",
-      "Krokodile",
-      "Warane",
-      "Schildkröten"
-    ],
+    "optionen": ["Vögel", "Krokodile", "Warane", "Schildkröten"],
     "richtig": 0,
     "erklaerung": "Vögel sind die einzigen überlebenden Dinosaurier. Krokodile sind nur entfernte Verwandte."
   },
@@ -347,12 +267,7 @@
     "quelle": "Nationalpark Bayerischer Wald",
     "thema": "Natur in Deutschland",
     "frage": "Welches ist der älteste Nationalpark Deutschlands?",
-    "optionen": [
-      "Harz",
-      "Berchtesgaden",
-      "Bayerischer Wald",
-      "Wattenmeer"
-    ],
+    "optionen": ["Harz", "Berchtesgaden", "Bayerischer Wald", "Wattenmeer"],
     "richtig": 2,
     "erklaerung": "Er wurde 1970 gegründet. Zusammen mit dem Böhmerwald ist er das größte Waldschutzgebiet Mitteleuropas."
   },
@@ -368,12 +283,7 @@
     "quelle": "Encyclopaedia Britannica (Charles I of Austria)",
     "thema": "Herrscher",
     "frage": "Wie hieß der letzte Kaiser von Österreich?",
-    "optionen": [
-      "Franz Joseph I.",
-      "Ferdinand I.",
-      "Leopold II.",
-      "Karl I."
-    ],
+    "optionen": ["Franz Joseph I.", "Ferdinand I.", "Leopold II.", "Karl I."],
     "richtig": 3,
     "erklaerung": "Er folgte 1916 auf Franz Joseph und regierte nur zwei Jahre bis zum Ende der Monarchie."
   },
@@ -410,12 +320,7 @@
     "quelle": "Encyclopaedia Britannica (Mount Elbrus)",
     "thema": "Berge",
     "frage": "Welcher Berg ist der höchste Europas, wenn man den Kaukasus zu Europa zählt?",
-    "optionen": [
-      "Mont Blanc",
-      "Kasbek",
-      "Elbrus",
-      "Dufourspitze"
-    ],
+    "optionen": ["Mont Blanc", "Kasbek", "Elbrus", "Dufourspitze"],
     "richtig": 2,
     "erklaerung": "Der Elbrus in Russland ist 5.642 Meter hoch, gut 800 Meter höher als der Mont Blanc."
   },
@@ -473,12 +378,7 @@
     "quelle": "Encyclopaedia Britannica (Symphony)",
     "thema": "Klassik",
     "frage": "Wie viele Sätze hat eine klassische Sinfonie in der Regel?",
-    "optionen": [
-      "4",
-      "3",
-      "5",
-      "6"
-    ],
+    "optionen": ["4", "3", "5", "6"],
     "richtig": 0,
     "erklaerung": "Meist folgen auf einen schnellen ersten Satz ein langsamer Satz, ein Tanzsatz und ein schnelles Finale."
   },
@@ -494,12 +394,7 @@
     "quelle": "Encyclopaedia Britannica (Lake Ladoga)",
     "thema": "Seen",
     "frage": "Welcher dieser Seen ist der größte Europas?",
-    "optionen": [
-      "Onegasee",
-      "Vänern",
-      "Peipussee",
-      "Ladogasee"
-    ],
+    "optionen": ["Onegasee", "Vänern", "Peipussee", "Ladogasee"],
     "richtig": 3,
     "erklaerung": "Der Ladogasee bei Sankt Petersburg ist mit rund 17.700 Quadratkilometern etwa 33-mal so groß wie der Bodensee."
   },
@@ -515,12 +410,7 @@
     "quelle": "Filmarchiv Austria",
     "thema": "Filmklassiker",
     "frage": "In welcher Stadt spielt der Filmklassiker „Der dritte Mann“?",
-    "optionen": [
-      "Berlin",
-      "Wien",
-      "Prag",
-      "Budapest"
-    ],
+    "optionen": ["Berlin", "Wien", "Prag", "Budapest"],
     "richtig": 1,
     "erklaerung": "Der Film zeigt das zerbombte Wien nach dem Krieg. Berühmt sind die Riesenrad-Szene und die Jagd durch die Kanäle."
   },
@@ -557,12 +447,7 @@
     "quelle": "Bundesamt für Strahlenschutz",
     "thema": "Physik",
     "frage": "In welcher SI-Einheit misst man, wie viele Atome einer radioaktiven Probe pro Sekunde zerfallen?",
-    "optionen": [
-      "Sievert",
-      "Gray",
-      "Tesla",
-      "Becquerel"
-    ],
+    "optionen": ["Sievert", "Gray", "Tesla", "Becquerel"],
     "richtig": 3,
     "erklaerung": "Ein Becquerel ist ein Zerfall pro Sekunde. In Sievert misst man dagegen, wie stark Strahlung den Menschen belastet."
   },
@@ -578,12 +463,7 @@
     "quelle": "Duden, Herkunftswörterbuch",
     "thema": "Wortherkunft",
     "frage": "Aus welcher Sprache stammt das Wort „Schach“?",
-    "optionen": [
-      "Persisch",
-      "Arabisch",
-      "Sanskrit",
-      "Türkisch"
-    ],
+    "optionen": ["Persisch", "Arabisch", "Sanskrit", "Türkisch"],
     "richtig": 0,
     "erklaerung": "„Schah“ heißt König. „Schachmatt“ bedeutet ungefähr „Der König ist hilflos“."
   },
@@ -599,12 +479,7 @@
     "quelle": "Nobelprize.org",
     "thema": "Physik",
     "frage": "Wer entdeckte 1897 das Elektron?",
-    "optionen": [
-      "Ernest Rutherford",
-      "Niels Bohr",
-      "Joseph John Thomson",
-      "Max Planck"
-    ],
+    "optionen": ["Ernest Rutherford", "Niels Bohr", "Joseph John Thomson", "Max Planck"],
     "richtig": 2,
     "erklaerung": "Thomson bekam dafür 1906 den Physik-Nobelpreis. Rutherford war sein Schüler."
   },
@@ -620,12 +495,7 @@
     "quelle": "UNESCO, Immaterielles Kulturerbe",
     "thema": "Länderküche",
     "frage": "Aus welchem Land stammt das Fischgericht Ceviche?",
-    "optionen": [
-      "Mexiko",
-      "Spanien",
-      "Chile",
-      "Peru"
-    ],
+    "optionen": ["Mexiko", "Spanien", "Chile", "Peru"],
     "richtig": 3,
     "erklaerung": "Der rohe Fisch gart in Limettensaft. Seit 2023 gehört die Zubereitung zum Kulturerbe der UNESCO."
   },
@@ -641,12 +511,7 @@
     "quelle": "Encyclopaedia Britannica (Osmium)",
     "thema": "Chemie",
     "frage": "Welches Element hat die höchste Dichte?",
-    "optionen": [
-      "Gold",
-      "Osmium",
-      "Blei",
-      "Platin"
-    ],
+    "optionen": ["Gold", "Osmium", "Blei", "Platin"],
     "richtig": 1,
     "erklaerung": "Ein Liter Osmium wöge über 22 Kilogramm, fast doppelt so viel wie ein Liter Blei."
   },
@@ -662,12 +527,7 @@
     "quelle": "UNESCO-Welterbe (Sydney Opera House)",
     "thema": "Architektur",
     "frage": "Welcher Architekt entwarf das Opernhaus in Sydney?",
-    "optionen": [
-      "Oscar Niemeyer",
-      "Alvar Aalto",
-      "Jørn Utzon",
-      "Norman Foster"
-    ],
+    "optionen": ["Oscar Niemeyer", "Alvar Aalto", "Jørn Utzon", "Norman Foster"],
     "richtig": 2,
     "erklaerung": "Der Däne verließ das Projekt im Streit und sah sein fertiges Gebäude nie mit eigenen Augen."
   },
@@ -704,12 +564,7 @@
     "quelle": "Encyclopaedia Britannica (Mario Puzo)",
     "thema": "Filmvorlagen",
     "frage": "Wer schrieb den Roman, auf dem „Der Pate“ beruht?",
-    "optionen": [
-      "Francis Ford Coppola",
-      "Elmore Leonard",
-      "Mario Puzo",
-      "Truman Capote"
-    ],
+    "optionen": ["Francis Ford Coppola", "Elmore Leonard", "Mario Puzo", "Truman Capote"],
     "richtig": 2,
     "erklaerung": "Puzo schrieb auch am Drehbuch mit und bekam dafür zwei Oscars."
   },
@@ -725,12 +580,7 @@
     "quelle": "Encyclopaedia Britannica (Umberto Eco)",
     "thema": "Literatur",
     "frage": "Wer schrieb den Roman „Der Name der Rose“?",
-    "optionen": [
-      "Umberto Eco",
-      "Italo Calvino",
-      "Alberto Moravia",
-      "Dario Fo"
-    ],
+    "optionen": ["Umberto Eco", "Italo Calvino", "Alberto Moravia", "Dario Fo"],
     "richtig": 0,
     "erklaerung": "Eco war eigentlich Professor für Zeichenlehre in Bologna. Der Krimi spielt in einem Kloster im Jahr 1327."
   },
@@ -746,12 +596,7 @@
     "quelle": "Die Bundesregierung (Bundeskanzler seit 1949)",
     "thema": "Bundeskanzler",
     "frage": "Welcher dieser Bundeskanzler war am kürzesten im Amt?",
-    "optionen": [
-      "Ludwig Erhard",
-      "Olaf Scholz",
-      "Helmut Schmidt",
-      "Kurt Georg Kiesinger"
-    ],
+    "optionen": ["Ludwig Erhard", "Olaf Scholz", "Helmut Schmidt", "Kurt Georg Kiesinger"],
     "richtig": 3,
     "erklaerung": "Kiesinger regierte knapp drei Jahre von 1966 bis 1969, kürzer als jeder andere Bundeskanzler."
   },
@@ -767,12 +612,7 @@
     "quelle": "Encyclopaedia Britannica",
     "thema": "Hauptstädte",
     "frage": "Welche dieser Hauptstädte liegt am höchsten über dem Meer?",
-    "optionen": [
-      "Bogotá",
-      "Quito",
-      "Addis Abeba",
-      "Mexiko-Stadt"
-    ],
+    "optionen": ["Bogotá", "Quito", "Addis Abeba", "Mexiko-Stadt"],
     "richtig": 1,
     "erklaerung": "Quito liegt auf rund 2.850 Metern, Bogotá auf 2.640, Addis Abeba auf 2.355 und Mexiko-Stadt auf 2.240 Metern."
   },
@@ -788,12 +628,7 @@
     "quelle": "Mekong River Commission",
     "thema": "Flüsse",
     "frage": "Durch welches dieser Länder fließt der Mekong nicht?",
-    "optionen": [
-      "Laos",
-      "Thailand",
-      "Kambodscha",
-      "Malaysia"
-    ],
+    "optionen": ["Laos", "Thailand", "Kambodscha", "Malaysia"],
     "richtig": 3,
     "erklaerung": "Der Mekong fließt von China durch Myanmar, Laos, Thailand und Kambodscha bis nach Vietnam."
   },
@@ -830,12 +665,7 @@
     "quelle": "HBO",
     "thema": "Serien",
     "frage": "In welcher Stadt spielt die Krimiserie „The Wire“?",
-    "optionen": [
-      "Chicago",
-      "Detroit",
-      "Baltimore",
-      "Philadelphia"
-    ],
+    "optionen": ["Chicago", "Detroit", "Baltimore", "Philadelphia"],
     "richtig": 2,
     "erklaerung": "Autor David Simon war dort vorher Polizeireporter."
   },
@@ -851,12 +681,7 @@
     "quelle": "Museo del Prado",
     "thema": "Malerei",
     "frage": "Wer malte „Las Meninas“, eines der berühmtesten Bilder im Prado?",
-    "optionen": [
-      "Francisco de Goya",
-      "El Greco",
-      "Bartolomé Murillo",
-      "Diego Velázquez"
-    ],
+    "optionen": ["Francisco de Goya", "El Greco", "Bartolomé Murillo", "Diego Velázquez"],
     "richtig": 3,
     "erklaerung": "Velázquez malte sich selbst mit ins Bild, wie er an einer großen Leinwand steht."
   },
@@ -872,12 +697,7 @@
     "quelle": "Nilsson et al., Current Biology 2012",
     "thema": "Tiere",
     "frage": "Welches Tier hat die größten Augen?",
-    "optionen": [
-      "Blauwal",
-      "Riesenkalmar",
-      "Pottwal",
-      "Strauß"
-    ],
+    "optionen": ["Blauwal", "Riesenkalmar", "Pottwal", "Strauß"],
     "richtig": 1,
     "erklaerung": "Seine Augen sind so groß wie ein Teller, rund 27 Zentimeter. So sieht er in der Tiefsee Pottwale kommen."
   },
@@ -893,12 +713,7 @@
     "quelle": "Internationales Olympisches Komitee",
     "thema": "Olympia",
     "frage": "Wo fanden 1924 die ersten Olympischen Winterspiele statt?",
-    "optionen": [
-      "St. Moritz",
-      "Oslo",
-      "Chamonix",
-      "Lake Placid"
-    ],
+    "optionen": ["St. Moritz", "Oslo", "Chamonix", "Lake Placid"],
     "richtig": 2,
     "erklaerung": "Erst im Nachhinein erklärte das IOC die „Internationale Wintersportwoche“ zu den ersten Winterspielen."
   },
@@ -914,12 +729,7 @@
     "quelle": "Europäische Kommission (eAmbrosia, Halloumi)",
     "thema": "Käse",
     "frage": "Aus welchem Land stammt der Grillkäse Halloumi?",
-    "optionen": [
-      "Zypern",
-      "Griechenland",
-      "Türkei",
-      "Libanon"
-    ],
+    "optionen": ["Zypern", "Griechenland", "Türkei", "Libanon"],
     "richtig": 0,
     "erklaerung": "Seit 2021 ist der Name in der EU als zyprische Spezialität geschützt."
   },
@@ -935,12 +745,7 @@
     "quelle": "Händel-Haus Halle",
     "thema": "Komponisten",
     "frage": "In welcher Stadt wurde Georg Friedrich Händel geboren?",
-    "optionen": [
-      "Leipzig",
-      "Eisenach",
-      "Halle",
-      "Hamburg"
-    ],
+    "optionen": ["Leipzig", "Eisenach", "Halle", "Hamburg"],
     "richtig": 2,
     "erklaerung": "Berühmt wurde er in London, wo er auch begraben ist."
   },
@@ -956,12 +761,7 @@
     "quelle": "Städtische Galerie im Lenbachhaus München",
     "thema": "Malerei",
     "frage": "Welcher Maler gehörte zur Künstlergruppe „Der Blaue Reiter“?",
-    "optionen": [
-      "Franz Marc",
-      "Emil Nolde",
-      "Max Ernst",
-      "Otto Dix"
-    ],
+    "optionen": ["Franz Marc", "Emil Nolde", "Max Ernst", "Otto Dix"],
     "richtig": 0,
     "erklaerung": "Marc ist für seine blauen Pferde bekannt. Nolde stand der Dresdner Gruppe „Die Brücke“ nahe."
   },
@@ -977,12 +777,7 @@
     "quelle": "Encyclopaedia Britannica (Rabat)",
     "thema": "Nordafrika",
     "frage": "In welcher Stadt residieren Marokkos König und Regierung?",
-    "optionen": [
-      "Casablanca",
-      "Marrakesch",
-      "Fès",
-      "Rabat"
-    ],
+    "optionen": ["Casablanca", "Marrakesch", "Fès", "Rabat"],
     "richtig": 3,
     "erklaerung": "Casablanca ist die größte Stadt, Rabat aber Sitz von König und Regierung."
   },
@@ -998,12 +793,7 @@
     "quelle": "Deutsches Filminstitut (filmportal.de)",
     "thema": "Deutscher Film",
     "frage": "Wer führte Regie bei „Das Boot“ von 1981?",
-    "optionen": [
-      "Rainer Werner Fassbinder",
-      "Wolfgang Petersen",
-      "Werner Herzog",
-      "Wim Wenders"
-    ],
+    "optionen": ["Rainer Werner Fassbinder", "Wolfgang Petersen", "Werner Herzog", "Wim Wenders"],
     "richtig": 1,
     "erklaerung": "Der Film bekam sechs Oscar-Nominierungen. Petersen drehte danach in Hollywood."
   },
@@ -1019,12 +809,7 @@
     "quelle": "Monterey Bay Aquarium",
     "thema": "Tiere",
     "frage": "Welches Tier hat das dichteste Fell?",
-    "optionen": [
-      "Eisbär",
-      "Seeotter",
-      "Chinchilla",
-      "Moschusochse"
-    ],
+    "optionen": ["Eisbär", "Seeotter", "Chinchilla", "Moschusochse"],
     "richtig": 1,
     "erklaerung": "Auf einem Quadratzentimeter wachsen bis zu 150.000 Haare. Anders als Robben hat er keine Fettschicht."
   },
@@ -1040,12 +825,7 @@
     "quelle": "Encyclopaedia Britannica (Cyrillic alphabet)",
     "thema": "Schriften",
     "frage": "Wie viele Buchstaben hat das russische Alphabet?",
-    "optionen": [
-      "30",
-      "26",
-      "36",
-      "33"
-    ],
+    "optionen": ["30", "26", "36", "33"],
     "richtig": 3,
     "erklaerung": "Darunter sind zwei Zeichen ohne eigenen Laut, das Weich- und das Hartzeichen."
   },
@@ -1061,12 +841,7 @@
     "quelle": "Staatliche Museen zu Berlin",
     "thema": "Architektur",
     "frage": "Welcher Architekt entwarf die Neue Nationalgalerie in Berlin?",
-    "optionen": [
-      "Ludwig Mies van der Rohe",
-      "Walter Gropius",
-      "Hans Scharoun",
-      "Le Corbusier"
-    ],
+    "optionen": ["Ludwig Mies van der Rohe", "Walter Gropius", "Hans Scharoun", "Le Corbusier"],
     "richtig": 0,
     "erklaerung": "Es war eines seiner letzten Werke, eröffnet 1968. Die Philharmonie gleich daneben stammt von Scharoun."
   },
@@ -1083,12 +858,7 @@
     "stand": 2024,
     "thema": "Fußball",
     "frage": "Welches Land hat die meisten Weltmeistertitel im Frauenfußball?",
-    "optionen": [
-      "Deutschland",
-      "Norwegen",
-      "Japan",
-      "USA"
-    ],
+    "optionen": ["Deutschland", "Norwegen", "Japan", "USA"],
     "richtig": 3,
     "erklaerung": "Die USA wurden viermal Weltmeisterinnen, Deutschland zweimal."
   },
@@ -1104,12 +874,7 @@
     "quelle": "Encyclopaedia Britannica (Nipper)",
     "thema": "Markenzeichen",
     "frage": "Wie hieß der Hund, der vor dem Grammophon im Logo „His Master's Voice“ sitzt?",
-    "optionen": [
-      "Rex",
-      "Nipper",
-      "Toby",
-      "Bingo"
-    ],
+    "optionen": ["Rex", "Nipper", "Toby", "Bingo"],
     "richtig": 1,
     "erklaerung": "Der Hund lebte wirklich, in England. Ein Maler hielt nach seinem Tod fest, wie er dem Trichter lauschte."
   },
@@ -1125,12 +890,7 @@
     "quelle": "Encyclopaedia Britannica (Bedřich Smetana)",
     "thema": "Klassik",
     "frage": "Wer komponierte „Die Moldau“?",
-    "optionen": [
-      "Antonín Dvořák",
-      "Leoš Janáček",
-      "Bedřich Smetana",
-      "Franz Liszt"
-    ],
+    "optionen": ["Antonín Dvořák", "Leoš Janáček", "Bedřich Smetana", "Franz Liszt"],
     "richtig": 2,
     "erklaerung": "Das Stück gehört zum Zyklus „Mein Vaterland“. Smetana war beim Komponieren schon taub."
   },
@@ -1146,12 +906,7 @@
     "quelle": "UNESCO-Welterbe (Imperial Palaces of the Ming and Qing Dynasties)",
     "thema": "China",
     "frage": "Welche Dynastie regierte China, als in Peking die Verbotene Stadt gebaut wurde?",
-    "optionen": [
-      "Ming",
-      "Qing",
-      "Tang",
-      "Han"
-    ],
+    "optionen": ["Ming", "Qing", "Tang", "Han"],
     "richtig": 0,
     "erklaerung": "Kaiser Yongle ließ sie ab 1406 bauen. Der letzte Kaiser wohnte dort noch bis 1924."
   },
@@ -1167,12 +922,7 @@
     "quelle": "ITTF Museum",
     "thema": "Sportgeschichte",
     "frage": "In welchem Land wurde Tischtennis erfunden?",
-    "optionen": [
-      "China",
-      "Japan",
-      "England",
-      "Schweden"
-    ],
+    "optionen": ["China", "Japan", "England", "Schweden"],
     "richtig": 2,
     "erklaerung": "Ende des 19. Jahrhunderts spielte man es dort nach dem Essen auf dem Esstisch, mit Büchern als Netz."
   },
@@ -1188,12 +938,7 @@
     "quelle": "Landesamt für Umwelt, Naturschutz und Geologie Mecklenburg-Vorpommern",
     "thema": "Küsten",
     "frage": "Welches Bundesland hat die längste Küste, wenn man Bodden und Haffs mitzählt?",
-    "optionen": [
-      "Mecklenburg-Vorpommern",
-      "Schleswig-Holstein",
-      "Niedersachsen",
-      "Hamburg"
-    ],
+    "optionen": ["Mecklenburg-Vorpommern", "Schleswig-Holstein", "Niedersachsen", "Hamburg"],
     "richtig": 0,
     "erklaerung": "Mit allen Bodden, Haffs und Inseln kommt Mecklenburg-Vorpommern auf fast 2.000 Kilometer Küste."
   },
@@ -1209,12 +954,7 @@
     "quelle": "Staatliche Museen zu Berlin, Neues Museum",
     "thema": "Altes Ägypten",
     "frage": "Mit welchem Pharao war Nofretete verheiratet?",
-    "optionen": [
-      "Ramses II.",
-      "Echnaton",
-      "Thutmosis III.",
-      "Tutanchamun"
-    ],
+    "optionen": ["Ramses II.", "Echnaton", "Thutmosis III.", "Tutanchamun"],
     "richtig": 1,
     "erklaerung": "Echnaton verehrte fast nur noch den Sonnengott Aton. Ihre berühmte Büste steht in Berlin."
   },
@@ -1231,12 +971,7 @@
     "stand": 2024,
     "thema": "Südamerika",
     "frage": "Welches Land Südamerikas hat nach Brasilien die meisten Einwohner?",
-    "optionen": [
-      "Argentinien",
-      "Kolumbien",
-      "Peru",
-      "Venezuela"
-    ],
+    "optionen": ["Argentinien", "Kolumbien", "Peru", "Venezuela"],
     "richtig": 1,
     "erklaerung": "Kolumbien hat gut 50 Millionen Einwohner, Argentinien rund 46 Millionen."
   },
@@ -1252,12 +987,7 @@
     "quelle": "Bundeszentrale für politische Bildung",
     "thema": "DDR",
     "frage": "Wer stand an der Spitze der DDR, als am 9. November 1989 die Mauer fiel?",
-    "optionen": [
-      "Erich Honecker",
-      "Hans Modrow",
-      "Willi Stoph",
-      "Egon Krenz"
-    ],
+    "optionen": ["Erich Honecker", "Hans Modrow", "Willi Stoph", "Egon Krenz"],
     "richtig": 3,
     "erklaerung": "Krenz hatte Honecker wenige Wochen vorher abgelöst. Im Dezember trat auch er zurück."
   },
@@ -1273,12 +1003,7 @@
     "quelle": "Encyclopaedia Britannica (Madame Bovary)",
     "thema": "Literatur",
     "frage": "Wer schrieb den Roman „Madame Bovary“?",
-    "optionen": [
-      "Gustave Flaubert",
-      "Honoré de Balzac",
-      "Émile Zola",
-      "Stendhal"
-    ],
+    "optionen": ["Gustave Flaubert", "Honoré de Balzac", "Émile Zola", "Stendhal"],
     "richtig": 0,
     "erklaerung": "Wegen des Romans musste Flaubert 1857 vor Gericht, wurde aber freigesprochen."
   },
@@ -1294,12 +1019,7 @@
     "quelle": "Bayreuther Festspiele",
     "thema": "Oper",
     "frage": "Welche Oper folgt in Wagners „Der Ring des Nibelungen“ auf „Das Rheingold“?",
-    "optionen": [
-      "Siegfried",
-      "Götterdämmerung",
-      "Die Walküre",
-      "Parsifal"
-    ],
+    "optionen": ["Siegfried", "Götterdämmerung", "Die Walküre", "Parsifal"],
     "richtig": 2,
     "erklaerung": "Aus ihr stammt der berühmte „Walkürenritt“."
   },
@@ -1315,12 +1035,7 @@
     "quelle": "Vereinte Nationen Genf",
     "thema": "Zwischenkriegszeit",
     "frage": "In welcher Stadt hatte der Völkerbund seinen Sitz?",
-    "optionen": [
-      "Den Haag",
-      "Paris",
-      "Brüssel",
-      "Genf"
-    ],
+    "optionen": ["Den Haag", "Paris", "Brüssel", "Genf"],
     "richtig": 3,
     "erklaerung": "Sein Palast in Genf ist heute der europäische Sitz der Vereinten Nationen."
   },
@@ -1336,12 +1051,7 @@
     "quelle": "Pschyrembel Klinisches Wörterbuch",
     "thema": "Körper",
     "frage": "Wie heißt die kleine Rinne zwischen Nase und Oberlippe?",
-    "optionen": [
-      "Septum",
-      "Philtrum",
-      "Glabella",
-      "Tragus"
-    ],
+    "optionen": ["Septum", "Philtrum", "Glabella", "Tragus"],
     "richtig": 1,
     "erklaerung": "Die Glabella ist die glatte Stelle zwischen den Augenbrauen, der Tragus der kleine Knorpel vor dem Ohr."
   },
@@ -1357,12 +1067,7 @@
     "quelle": "Encyclopaedia Britannica (Edward Jenner)",
     "thema": "Medizin",
     "frage": "Wer entwickelte die erste Impfung gegen die Pocken?",
-    "optionen": [
-      "Louis Pasteur",
-      "Robert Koch",
-      "Edward Jenner",
-      "Emil von Behring"
-    ],
+    "optionen": ["Louis Pasteur", "Robert Koch", "Edward Jenner", "Emil von Behring"],
     "richtig": 2,
     "erklaerung": "Der englische Landarzt nutzte 1796 die harmlosen Kuhpocken. Daher kommt das Wort „Vakzin“ von lateinisch „vacca“, Kuh."
   }

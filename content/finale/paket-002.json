@@ -10,13 +10,8 @@
     "version": 1,
     "quelle": "Encyclopaedia Britannica",
     "thema": "Tiere",
-    "frage": "Welches Säugetier kann als einziges richtig fliegen statt nur zu gleiten?",
-    "optionen": [
-      "Fledermaus",
-      "Flughörnchen",
-      "Gleitbeutler",
-      "Kolugo"
-    ],
+    "frage": "Welches Säugetier kann als einziges richtig fliegen, statt nur zu gleiten?",
+    "optionen": ["Fledermaus", "Flughörnchen", "Gleitbeutler", "Kolugo"],
     "richtig": 0,
     "erklaerung": "Die anderen breiten nur Hautlappen aus und gleiten durch die Luft."
   },
@@ -32,12 +27,7 @@
     "quelle": "Australian Museum",
     "thema": "Tiere",
     "frage": "Wie nennt man ein Känguru-Baby?",
-    "optionen": [
-      "Kitz",
-      "Fohlen",
-      "Frischling",
-      "Joey"
-    ],
+    "optionen": ["Kitz", "Fohlen", "Frischling", "Joey"],
     "richtig": 3,
     "erklaerung": "Ein Joey ist bei der Geburt nur so groß wie eine Bohne und wächst im Beutel heran."
   },
@@ -53,12 +43,7 @@
     "quelle": "NASA",
     "thema": "Weltraum",
     "frage": "Wie heißt die große Nachbargalaxie, die sich auf unsere Milchstraße zubewegt?",
-    "optionen": [
-      "Sombrero",
-      "Triangulum",
-      "Andromeda",
-      "Whirlpool"
-    ],
+    "optionen": ["Sombrero", "Triangulum", "Andromeda", "Whirlpool"],
     "richtig": 2,
     "erklaerung": "In einigen Milliarden Jahren könnten die beiden Galaxien zusammenstoßen."
   },
@@ -74,12 +59,7 @@
     "quelle": "NASA",
     "thema": "Weltraum",
     "frage": "Auf welchem Planeten tobt der riesige Sturm namens Großer Roter Fleck?",
-    "optionen": [
-      "Saturn",
-      "Jupiter",
-      "Neptun",
-      "Mars"
-    ],
+    "optionen": ["Saturn", "Jupiter", "Neptun", "Mars"],
     "richtig": 1,
     "erklaerung": "Der Sturm ist größer als die ganze Erde und wird seit über 150 Jahren beobachtet."
   },
@@ -95,12 +75,7 @@
     "quelle": "Europäische Weltraumorganisation (ESA)",
     "thema": "Raumfahrt",
     "frage": "Wer war der erste Mensch im Weltall?",
-    "optionen": [
-      "Neil Armstrong",
-      "Juri Gagarin",
-      "Alan Shepard",
-      "Sigmund Jähn"
-    ],
+    "optionen": ["Neil Armstrong", "Juri Gagarin", "Alan Shepard", "Sigmund Jähn"],
     "richtig": 1,
     "erklaerung": "Gagarin umrundete 1961 einmal die Erde, der Flug dauerte 108 Minuten."
   },
@@ -116,12 +91,7 @@
     "quelle": "Bundeszahnärztekammer",
     "thema": "Der Körper",
     "frage": "Wie viele Zähne hat ein Erwachsener, wenn alle Weisheitszähne da sind?",
-    "optionen": [
-      "32",
-      "28",
-      "30",
-      "36"
-    ],
+    "optionen": ["32", "28", "30", "36"],
     "richtig": 0,
     "erklaerung": "Ohne Weisheitszähne sind es 28."
   },
@@ -137,12 +107,7 @@
     "quelle": "Deutsche Leberstiftung",
     "thema": "Der Körper",
     "frage": "Welches Organ kann nachwachsen, wenn ein Teil davon entfernt wurde?",
-    "optionen": [
-      "Niere",
-      "Herz",
-      "Lunge",
-      "Leber"
-    ],
+    "optionen": ["Niere", "Herz", "Lunge", "Leber"],
     "richtig": 3,
     "erklaerung": "Schon ein Viertel der Leber kann wieder zu fast voller Größe heranwachsen."
   },
@@ -158,12 +123,7 @@
     "quelle": "Museum für Kommunikation Frankfurt",
     "thema": "Erfindungen",
     "frage": "Wer bekam 1876 das Patent auf das Telefon?",
-    "optionen": [
-      "Thomas Edison",
-      "Philipp Reis",
-      "Alexander Graham Bell",
-      "Nikola Tesla"
-    ],
+    "optionen": ["Thomas Edison", "Philipp Reis", "Alexander Graham Bell", "Nikola Tesla"],
     "richtig": 2,
     "erklaerung": "Der Deutsche Philipp Reis hatte schon 1861 ein Telefon vorgeführt, aber kein Patent."
   },
@@ -179,12 +139,7 @@
     "quelle": "Gutenberg-Museum Mainz",
     "thema": "Erfindungen",
     "frage": "In welcher Stadt druckte Johannes Gutenberg seine berühmte Bibel?",
-    "optionen": [
-      "Straßburg",
-      "Köln",
-      "Mainz",
-      "Nürnberg"
-    ],
+    "optionen": ["Straßburg", "Köln", "Mainz", "Nürnberg"],
     "richtig": 2,
     "erklaerung": "Die Gutenberg-Bibel entstand um 1455."
   },
@@ -200,12 +155,7 @@
     "quelle": "Vereinte Nationen, World Population Prospects",
     "thema": "Länder",
     "frage": "Welches Land hat seit 2023 die meisten Einwohner der Welt?",
-    "optionen": [
-      "China",
-      "Indien",
-      "USA",
-      "Indonesien"
-    ],
+    "optionen": ["China", "Indien", "USA", "Indonesien"],
     "richtig": 1,
     "erklaerung": "Indien hat China 2023 überholt, beide haben über 1,4 Milliarden Menschen.",
     "stand": 2023
@@ -222,12 +172,7 @@
     "quelle": "Encyclopaedia Britannica",
     "thema": "Länder",
     "frage": "Welches ist das kleinste Land der Welt?",
-    "optionen": [
-      "Vatikanstadt",
-      "Monaco",
-      "San Marino",
-      "Liechtenstein"
-    ],
+    "optionen": ["Vatikanstadt", "Monaco", "San Marino", "Liechtenstein"],
     "richtig": 0,
     "erklaerung": "Es ist nicht einmal einen halben Quadratkilometer groß."
   },
@@ -243,12 +188,7 @@
     "quelle": "Encyclopaedia Britannica",
     "thema": "Wüsten",
     "frage": "Auf welchem Kontinent liegt die Atacama, eine der trockensten Wüsten der Erde?",
-    "optionen": [
-      "Afrika",
-      "Australien",
-      "Asien",
-      "Südamerika"
-    ],
+    "optionen": ["Afrika", "Australien", "Asien", "Südamerika"],
     "richtig": 3,
     "erklaerung": "An manchen Messstellen hat es dort jahrzehntelang nicht geregnet."
   },
@@ -264,12 +204,7 @@
     "quelle": "Encyclopaedia Britannica",
     "thema": "Städte",
     "frage": "Welche große Stadt liegt auf zwei Kontinenten?",
-    "optionen": [
-      "Kairo",
-      "Athen",
-      "Rom",
-      "Istanbul"
-    ],
+    "optionen": ["Kairo", "Athen", "Rom", "Istanbul"],
     "richtig": 3,
     "erklaerung": "Der Bosporus trennt den europäischen vom asiatischen Teil."
   },
@@ -285,12 +220,7 @@
     "quelle": "Encyclopaedia Britannica",
     "thema": "Das alte Rom",
     "frage": "Wer war der erste Kaiser des Römischen Reiches?",
-    "optionen": [
-      "Julius Caesar",
-      "Nero",
-      "Augustus",
-      "Konstantin"
-    ],
+    "optionen": ["Julius Caesar", "Nero", "Augustus", "Konstantin"],
     "richtig": 2,
     "erklaerung": "Caesar war nie Kaiser. Sein Großneffe Augustus regierte ab 27 vor Christus."
   },
@@ -306,12 +236,7 @@
     "quelle": "Natural History Museum London",
     "thema": "Entdecker",
     "frage": "Wie hieß das Schiff, mit dem Charles Darwin um die Welt segelte?",
-    "optionen": [
-      "Endeavour",
-      "Beagle",
-      "Bounty",
-      "Victory"
-    ],
+    "optionen": ["Endeavour", "Beagle", "Bounty", "Victory"],
     "richtig": 1,
     "erklaerung": "Die Reise dauerte fast fünf Jahre und brachte ihn auf die Idee der Evolution."
   },
@@ -327,12 +252,7 @@
     "quelle": "UNESCO-Welterbe",
     "thema": "Alte Kulturen",
     "frage": "Welches Volk baute die Bergstadt Machu Picchu?",
-    "optionen": [
-      "Inka",
-      "Maya",
-      "Azteken",
-      "Olmeken"
-    ],
+    "optionen": ["Inka", "Maya", "Azteken", "Olmeken"],
     "richtig": 0,
     "erklaerung": "Die Stadt liegt auf rund 2.400 Metern in den Anden von Peru."
   },
@@ -369,12 +289,7 @@
     "quelle": "Vatikanische Museen",
     "thema": "Malerei",
     "frage": "Wer malte die Decke der Sixtinischen Kapelle?",
-    "optionen": [
-      "Raffael",
-      "Leonardo da Vinci",
-      "Botticelli",
-      "Michelangelo"
-    ],
+    "optionen": ["Raffael", "Leonardo da Vinci", "Botticelli", "Michelangelo"],
     "richtig": 3,
     "erklaerung": "Er arbeitete rund vier Jahre daran, meist im Stehen mit dem Kopf im Nacken."
   },
@@ -390,12 +305,7 @@
     "quelle": "Van Gogh Museum Amsterdam",
     "thema": "Malerei",
     "frage": "Welcher Maler schnitt sich einen Teil seines Ohres ab?",
-    "optionen": [
-      "Paul Gauguin",
-      "Claude Monet",
-      "Vincent van Gogh",
-      "Edvard Munch"
-    ],
+    "optionen": ["Paul Gauguin", "Claude Monet", "Vincent van Gogh", "Edvard Munch"],
     "richtig": 2,
     "erklaerung": "Das geschah 1888 in Arles nach einem Streit mit Gauguin."
   },
@@ -411,12 +321,7 @@
     "quelle": "Brockhaus Riemann Musiklexikon",
     "thema": "Instrumente",
     "frage": "Welches Instrument hat als Konzertinstrument meist 47 Saiten?",
-    "optionen": [
-      "Gitarre",
-      "Harfe",
-      "Cello",
-      "Mandoline"
-    ],
+    "optionen": ["Gitarre", "Harfe", "Cello", "Mandoline"],
     "richtig": 1,
     "erklaerung": "Mit sieben Pedalen kann man jede Saite höher oder tiefer stimmen."
   },
@@ -432,12 +337,7 @@
     "quelle": "Encyclopaedia Britannica",
     "thema": "Bands",
     "frage": "In welcher Band sang Freddie Mercury?",
-    "optionen": [
-      "Genesis",
-      "Queen",
-      "The Who",
-      "Pink Floyd"
-    ],
+    "optionen": ["Genesis", "Queen", "The Who", "Pink Floyd"],
     "richtig": 1,
     "erklaerung": "Sein bekanntestes Lied mit der Band ist „Bohemian Rhapsody“."
   },
@@ -453,12 +353,7 @@
     "quelle": "FIVB, Volleyballregeln",
     "thema": "Volleyball",
     "frage": "Wie viele Spieler einer Mannschaft stehen beim Hallenvolleyball auf dem Feld?",
-    "optionen": [
-      "6",
-      "5",
-      "7",
-      "8"
-    ],
+    "optionen": ["6", "5", "7", "8"],
     "richtig": 0,
     "erklaerung": "Beim Beachvolleyball sind es nur zwei."
   },
@@ -474,12 +369,7 @@
     "quelle": "R&A, Golfregeln",
     "thema": "Golf",
     "frage": "In welcher Sportart gibt es einen „Albatros“?",
-    "optionen": [
-      "Badminton",
-      "Segeln",
-      "Skispringen",
-      "Golf"
-    ],
+    "optionen": ["Badminton", "Segeln", "Skispringen", "Golf"],
     "richtig": 3,
     "erklaerung": "Ein Albatros ist ein Loch, das man drei Schläge besser als vorgesehen schafft."
   },
@@ -495,12 +385,7 @@
     "quelle": "World Aquatics",
     "thema": "Schwimmen",
     "frage": "Wie lang ist ein olympisches Schwimmbecken?",
-    "optionen": [
-      "25 Meter",
-      "100 Meter",
-      "50 Meter",
-      "33 Meter"
-    ],
+    "optionen": ["25 Meter", "100 Meter", "50 Meter", "33 Meter"],
     "richtig": 2,
     "erklaerung": "Bei Olympischen Spielen muss es außerdem mindestens 2,5 Meter tief sein."
   },
@@ -516,12 +401,7 @@
     "quelle": "Duden Herkunftswörterbuch",
     "thema": "Wörter",
     "frage": "Was bedeutet das Wort „Dinosaurier“ übersetzt ungefähr?",
-    "optionen": [
-      "Riesiger Vogel",
-      "Alte Schlange",
-      "Schreckliche Echse",
-      "Donnernder Drache"
-    ],
+    "optionen": ["Riesiger Vogel", "Alte Schlange", "Schreckliche Echse", "Donnernder Drache"],
     "richtig": 2,
     "erklaerung": "Es kommt aus dem Griechischen: deinos = schrecklich, sauros = Echse."
   },
@@ -537,12 +417,7 @@
     "quelle": "Duden",
     "thema": "Wörter",
     "frage": "Aus welcher Sprache kommt das Wort „Tsunami“?",
-    "optionen": [
-      "Chinesisch",
-      "Japanisch",
-      "Indonesisch",
-      "Hawaiianisch"
-    ],
+    "optionen": ["Chinesisch", "Japanisch", "Indonesisch", "Hawaiianisch"],
     "richtig": 1,
     "erklaerung": "Es bedeutet „Hafenwelle“."
   },
@@ -558,12 +433,7 @@
     "quelle": "Natural History Museum London",
     "thema": "Riesen",
     "frage": "Welches ist das größte Tier, das je gelebt hat?",
-    "optionen": [
-      "Blauwal",
-      "Argentinosaurus",
-      "Megalodon",
-      "Mammut"
-    ],
+    "optionen": ["Blauwal", "Argentinosaurus", "Megalodon", "Mammut"],
     "richtig": 0,
     "erklaerung": "Er ist schwerer als jeder bekannte Dinosaurier."
   },
@@ -579,12 +449,7 @@
     "quelle": "Erickson et al., PLoS ONE (2012)",
     "thema": "Raubtiere",
     "frage": "Welches heute lebende Tier hat den stärksten Biss?",
-    "optionen": [
-      "Weißer Hai",
-      "Löwe",
-      "Nilpferd",
-      "Leistenkrokodil"
-    ],
+    "optionen": ["Weißer Hai", "Löwe", "Nilpferd", "Leistenkrokodil"],
     "richtig": 3,
     "erklaerung": "Gemessen wurden über 16.000 Newton, mehr als bei jedem anderen Tier."
   },
@@ -600,12 +465,7 @@
     "quelle": "Bundesinformationszentrum Landwirtschaft",
     "thema": "Bauernhof",
     "frage": "Wie viele Kammern hat der Magen einer Kuh?",
-    "optionen": [
-      "2",
-      "3",
-      "1",
-      "4"
-    ],
+    "optionen": ["2", "3", "1", "4"],
     "richtig": 3,
     "erklaerung": "Pansen, Netzmagen, Blättermagen und Labmagen."
   },
@@ -621,12 +481,7 @@
     "quelle": "San Diego Zoo Wildlife Alliance",
     "thema": "Vögel",
     "frage": "Welcher Vogel legt die größten Eier?",
-    "optionen": [
-      "Emu",
-      "Albatros",
-      "Strauß",
-      "Kondor"
-    ],
+    "optionen": ["Emu", "Albatros", "Strauß", "Kondor"],
     "richtig": 2,
     "erklaerung": "Ein Straußenei wiegt so viel wie etwa 24 Hühnereier."
   },
@@ -642,12 +497,7 @@
     "quelle": "Internationales Kartoffelzentrum (CIP)",
     "thema": "Gemüse",
     "frage": "Wo liegt die Heimat der Kartoffel?",
-    "optionen": [
-      "In Irland",
-      "In den Anden in Südamerika",
-      "In Nordamerika",
-      "In China"
-    ],
+    "optionen": ["In Irland", "In den Anden in Südamerika", "In Nordamerika", "In China"],
     "richtig": 1,
     "erklaerung": "Spanische Seefahrer brachten sie im 16. Jahrhundert nach Europa."
   },
@@ -663,12 +513,7 @@
     "quelle": "Bundeszentrum für Ernährung",
     "thema": "Obst",
     "frage": "Welche dieser Früchte wächst an einer Staude statt an einem Baum?",
-    "optionen": [
-      "Banane",
-      "Mango",
-      "Avocado",
-      "Kokosnuss"
-    ],
+    "optionen": ["Banane", "Mango", "Avocado", "Kokosnuss"],
     "richtig": 0,
     "erklaerung": "Die Bananenstaude hat keinen Stamm aus Holz, sondern aus eingerollten Blättern."
   },
@@ -684,12 +529,7 @@
     "quelle": "Encyclopaedia Britannica",
     "thema": "Gewürze",
     "frage": "Welches Gewürz ist nach Gewicht das teuerste der Welt?",
-    "optionen": [
-      "Safran",
-      "Vanille",
-      "Kardamom",
-      "Zimt"
-    ],
+    "optionen": ["Safran", "Vanille", "Kardamom", "Zimt"],
     "richtig": 0,
     "erklaerung": "Für ein Kilogramm braucht man die Fäden von rund 150.000 Krokusblüten."
   },
@@ -705,12 +545,7 @@
     "quelle": "Walt Disney Studios",
     "thema": "Disney",
     "frage": "Wie heißt der Schneemann in „Die Eiskönigin“?",
-    "optionen": [
-      "Sven",
-      "Kristoff",
-      "Hans",
-      "Olaf"
-    ],
+    "optionen": ["Sven", "Kristoff", "Hans", "Olaf"],
     "richtig": 3,
     "erklaerung": "Sven ist das Rentier, Hans der falsche Prinz."
   },
@@ -726,12 +561,7 @@
     "quelle": "Walt Disney Studios",
     "thema": "Disney",
     "frage": "Wie heißt der böse Onkel in „Der König der Löwen“?",
-    "optionen": [
-      "Mufasa",
-      "Rafiki",
-      "Scar",
-      "Zazu"
-    ],
+    "optionen": ["Mufasa", "Rafiki", "Scar", "Zazu"],
     "richtig": 2,
     "erklaerung": "Mufasa ist Simbas Vater, Rafiki der weise Affe."
   },
@@ -747,12 +577,7 @@
     "quelle": "Nachrechenbar",
     "thema": "Spiele",
     "frage": "Wie viele Augen hat ein normaler Spielwürfel insgesamt?",
-    "optionen": [
-      "18",
-      "21",
-      "20",
-      "24"
-    ],
+    "optionen": ["18", "21", "20", "24"],
     "richtig": 1,
     "erklaerung": "1 + 2 + 3 + 4 + 5 + 6 = 21. Gegenüberliegende Seiten ergeben immer 7."
   },
@@ -768,12 +593,7 @@
     "quelle": "Bundesstelle für Flugunfalluntersuchung",
     "thema": "Flugzeuge",
     "frage": "Welche Farbe hat der „Black Box“ genannte Flugschreiber?",
-    "optionen": [
-      "Schwarz",
-      "Orange",
-      "Rot",
-      "Gelb"
-    ],
+    "optionen": ["Schwarz", "Orange", "Rot", "Gelb"],
     "richtig": 1,
     "erklaerung": "So findet man ihn nach einem Unglück leichter."
   },
@@ -789,12 +609,7 @@
     "quelle": "Statistisches Bundesamt",
     "thema": "Bundesländer",
     "frage": "Welches Bundesland hat die meisten Einwohner?",
-    "optionen": [
-      "Nordrhein-Westfalen",
-      "Bayern",
-      "Baden-Württemberg",
-      "Niedersachsen"
-    ],
+    "optionen": ["Nordrhein-Westfalen", "Bayern", "Baden-Württemberg", "Niedersachsen"],
     "richtig": 0,
     "erklaerung": "Dort leben rund 18 Millionen Menschen.",
     "stand": 2024
@@ -811,12 +626,7 @@
     "quelle": "Bundesamt für Kartographie und Geodäsie",
     "thema": "Berge",
     "frage": "Welcher ist der höchste Berg Deutschlands außerhalb der Alpen?",
-    "optionen": [
-      "Brocken",
-      "Fichtelberg",
-      "Großer Arber",
-      "Feldberg"
-    ],
+    "optionen": ["Brocken", "Fichtelberg", "Großer Arber", "Feldberg"],
     "richtig": 3,
     "erklaerung": "Er steht im Schwarzwald und ist knapp 1.500 Meter hoch."
   },
@@ -832,12 +642,7 @@
     "quelle": "Deutscher Wetterdienst",
     "thema": "Wetter",
     "frage": "Was misst ein Barometer?",
-    "optionen": [
-      "Temperatur",
-      "Luftfeuchtigkeit",
-      "Luftdruck",
-      "Windstärke"
-    ],
+    "optionen": ["Temperatur", "Luftfeuchtigkeit", "Luftdruck", "Windstärke"],
     "richtig": 2,
     "erklaerung": "Fällt der Luftdruck schnell, kommt oft schlechtes Wetter."
   },
@@ -853,14 +658,9 @@
     "quelle": "Physikalisch-Technische Bundesanstalt",
     "thema": "Temperatur",
     "frage": "Bei wie viel Grad Fahrenheit gefriert Wasser?",
-    "optionen": [
-      "0",
-      "100",
-      "32",
-      "-32"
-    ],
+    "optionen": ["0", "100", "32", "-32"],
     "richtig": 2,
-    "erklaerung": "Kochen tut es bei 212 Grad Fahrenheit."
+    "erklaerung": "Es kocht bei 212 Grad Fahrenheit."
   },
   {
     "id": "fin-000210",
@@ -874,12 +674,7 @@
     "quelle": "Encyclopaedia Britannica",
     "thema": "Pflanzen",
     "frage": "Welches Gas nehmen Pflanzen für die Fotosynthese auf?",
-    "optionen": [
-      "Sauerstoff",
-      "Kohlendioxid",
-      "Stickstoff",
-      "Helium"
-    ],
+    "optionen": ["Sauerstoff", "Kohlendioxid", "Stickstoff", "Helium"],
     "richtig": 1,
     "erklaerung": "Daraus machen sie mit Sonnenlicht Zucker und geben Sauerstoff ab."
   },
@@ -895,12 +690,7 @@
     "quelle": "Nobelprize.org",
     "thema": "Medizin",
     "frage": "Wer entdeckte 1928 das Penicillin?",
-    "optionen": [
-      "Alexander Fleming",
-      "Louis Pasteur",
-      "Robert Koch",
-      "Marie Curie"
-    ],
+    "optionen": ["Alexander Fleming", "Louis Pasteur", "Robert Koch", "Marie Curie"],
     "richtig": 0,
     "erklaerung": "Er bemerkte, dass Schimmel auf einer vergessenen Petrischale Bakterien abtötete."
   },
@@ -916,12 +706,7 @@
     "quelle": "NASA",
     "thema": "Licht",
     "frage": "Welche Farbe hat das sichtbare Licht mit der längsten Wellenlänge?",
-    "optionen": [
-      "Violett",
-      "Blau",
-      "Grün",
-      "Rot"
-    ],
+    "optionen": ["Violett", "Blau", "Grün", "Rot"],
     "richtig": 3,
     "erklaerung": "Dahinter beginnt das unsichtbare Infrarot."
   },
@@ -937,12 +722,7 @@
     "quelle": "Encyclopaedia Britannica",
     "thema": "Meere",
     "frage": "In welchem Gewässer ist das Wasser so salzig, dass man fast von selbst obenauf treibt?",
-    "optionen": [
-      "Rotes Meer",
-      "Schwarzes Meer",
-      "Kaspisches Meer",
-      "Totes Meer"
-    ],
+    "optionen": ["Rotes Meer", "Schwarzes Meer", "Kaspisches Meer", "Totes Meer"],
     "richtig": 3,
     "erklaerung": "Es ist fast zehnmal so salzig wie das Mittelmeer."
   },
@@ -958,12 +738,7 @@
     "quelle": "Encyclopaedia Britannica",
     "thema": "Berge",
     "frage": "Welches ist der höchste Berg Afrikas?",
-    "optionen": [
-      "Mount Kenya",
-      "Ruwenzori",
-      "Kilimandscharo",
-      "Toubkal"
-    ],
+    "optionen": ["Mount Kenya", "Ruwenzori", "Kilimandscharo", "Toubkal"],
     "richtig": 2,
     "erklaerung": "Er ist fast 5.900 Meter hoch und trägt trotz Äquatornähe Gletscher."
   },
@@ -979,12 +754,7 @@
     "quelle": "Michael-Ende-Museum",
     "thema": "Kinderbücher",
     "frage": "Wer schrieb „Die unendliche Geschichte“?",
-    "optionen": [
-      "Cornelia Funke",
-      "Michael Ende",
-      "Otfried Preußler",
-      "Astrid Lindgren"
-    ],
+    "optionen": ["Cornelia Funke", "Michael Ende", "Otfried Preußler", "Astrid Lindgren"],
     "richtig": 1,
     "erklaerung": "Von ihm stammt auch „Momo“."
   },
@@ -1000,12 +770,7 @@
     "quelle": "Astrid Lindgren: Pippi Langstrumpf (Oetinger)",
     "thema": "Kinderbücher",
     "frage": "Wie heißt das Pferd von Pippi Langstrumpf?",
-    "optionen": [
-      "Kleiner Onkel",
-      "Herr Nilsson",
-      "Fury",
-      "Sleipnir"
-    ],
+    "optionen": ["Kleiner Onkel", "Herr Nilsson", "Fury", "Sleipnir"],
     "richtig": 0,
     "erklaerung": "Herr Nilsson ist ihr Äffchen."
   },
@@ -1021,12 +786,7 @@
     "quelle": "Egmont Ehapa Media",
     "thema": "Comics",
     "frage": "In welcher Stadt wohnt Micky Maus in den deutschen Heften?",
-    "optionen": [
-      "Entenhausen",
-      "Gotham City",
-      "Springfield",
-      "Bikini Bottom"
-    ],
+    "optionen": ["Entenhausen", "Gotham City", "Springfield", "Bikini Bottom"],
     "richtig": 0,
     "erklaerung": "Die Übersetzerin Erika Fuchs erfand den Namen."
   },
@@ -1042,12 +802,7 @@
     "quelle": "DFB",
     "thema": "Fußball",
     "frage": "Wie oft wurde die deutsche Männer-Nationalmannschaft Fußball-Weltmeister?",
-    "optionen": [
-      "3",
-      "5",
-      "2",
-      "4"
-    ],
+    "optionen": ["3", "5", "2", "4"],
     "richtig": 3,
     "erklaerung": "1954, 1974, 1990 und 2014.",
     "stand": 2026
@@ -1064,12 +819,7 @@
     "quelle": "Encyclopaedia Britannica",
     "thema": "Pyramiden",
     "frage": "Welcher Pharao ließ die größte Pyramide von Gizeh bauen?",
-    "optionen": [
-      "Chephren",
-      "Mykerinos",
-      "Cheops",
-      "Ramses II."
-    ],
+    "optionen": ["Chephren", "Mykerinos", "Cheops", "Ramses II."],
     "richtig": 2,
     "erklaerung": "Sie ist das einzige erhaltene der sieben Weltwunder der Antike."
   },
@@ -1085,12 +835,7 @@
     "quelle": "Encyclopaedia Britannica",
     "thema": "Kaiser",
     "frage": "Wo wurde Karl der Große im Jahr 800 zum Kaiser gekrönt?",
-    "optionen": [
-      "Aachen",
-      "Rom",
-      "Paris",
-      "Konstantinopel"
-    ],
+    "optionen": ["Aachen", "Rom", "Paris", "Konstantinopel"],
     "richtig": 1,
     "erklaerung": "Papst Leo III. krönte ihn am Weihnachtstag im Petersdom."
   },
@@ -1106,12 +851,7 @@
     "quelle": "Bundeskanzler-Willy-Brandt-Stiftung",
     "thema": "Bundeskanzler",
     "frage": "Welcher Bundeskanzler kniete 1970 in Warschau vor dem Ghetto-Denkmal nieder?",
-    "optionen": [
-      "Konrad Adenauer",
-      "Willy Brandt",
-      "Helmut Schmidt",
-      "Ludwig Erhard"
-    ],
+    "optionen": ["Konrad Adenauer", "Willy Brandt", "Helmut Schmidt", "Ludwig Erhard"],
     "richtig": 1,
     "erklaerung": "Das Bild vom Kniefall ging um die Welt."
   },
@@ -1127,12 +867,7 @@
     "quelle": "Nobelprize.org",
     "thema": "Nobelpreis",
     "frage": "Wer war die erste Frau, die einen Nobelpreis bekam?",
-    "optionen": [
-      "Marie Curie",
-      "Bertha von Suttner",
-      "Lise Meitner",
-      "Selma Lagerlöf"
-    ],
+    "optionen": ["Marie Curie", "Bertha von Suttner", "Lise Meitner", "Selma Lagerlöf"],
     "richtig": 0,
     "erklaerung": "1903 für Physik, 1911 bekam sie noch einen für Chemie."
   },
@@ -1148,12 +883,7 @@
     "quelle": "Encyclopaedia Britannica",
     "thema": "Industrie",
     "frage": "In welchem Land begann die Industrielle Revolution?",
-    "optionen": [
-      "Deutschland",
-      "Frankreich",
-      "USA",
-      "Großbritannien"
-    ],
+    "optionen": ["Deutschland", "Frankreich", "USA", "Großbritannien"],
     "richtig": 3,
     "erklaerung": "Die Dampfmaschine von James Watt trieb sie an."
   },
@@ -1169,12 +899,7 @@
     "quelle": "Deutsches Historisches Museum",
     "thema": "Kaiserreich",
     "frage": "Wer war der letzte deutsche Kaiser?",
-    "optionen": [
-      "Wilhelm I.",
-      "Friedrich III.",
-      "Wilhelm II.",
-      "Ludwig II."
-    ],
+    "optionen": ["Wilhelm I.", "Friedrich III.", "Wilhelm II.", "Ludwig II."],
     "richtig": 2,
     "erklaerung": "Er dankte 1918 ab und ging ins Exil in die Niederlande."
   },
@@ -1190,12 +915,7 @@
     "quelle": "IUPAC",
     "thema": "Chemie",
     "frage": "Welches Element hat das chemische Zeichen „K“?",
-    "optionen": [
-      "Kalzium",
-      "Kohlenstoff",
-      "Kalium",
-      "Krypton"
-    ],
+    "optionen": ["Kalzium", "Kohlenstoff", "Kalium", "Krypton"],
     "richtig": 2,
     "erklaerung": "Das K kommt vom lateinischen Wort Kalium. Kohlenstoff hat das C."
   },
@@ -1211,12 +931,7 @@
     "quelle": "Physikalisch-Technische Bundesanstalt",
     "thema": "Physik",
     "frage": "Wie heißt die Einheit für den elektrischen Widerstand?",
-    "optionen": [
-      "Volt",
-      "Ohm",
-      "Watt",
-      "Ampere"
-    ],
+    "optionen": ["Volt", "Ohm", "Watt", "Ampere"],
     "richtig": 1,
     "erklaerung": "Benannt nach dem Erlanger Physiker Georg Simon Ohm."
   },
@@ -1232,12 +947,7 @@
     "quelle": "Encyclopaedia Britannica",
     "thema": "Astronomie",
     "frage": "Wer fand die drei Gesetze, nach denen sich Planeten um die Sonne bewegen?",
-    "optionen": [
-      "Johannes Kepler",
-      "Galileo Galilei",
-      "Nikolaus Kopernikus",
-      "Isaac Newton"
-    ],
+    "optionen": ["Johannes Kepler", "Galileo Galilei", "Nikolaus Kopernikus", "Isaac Newton"],
     "richtig": 0,
     "erklaerung": "Er erkannte, dass die Bahnen Ellipsen sind und keine Kreise."
   },
@@ -1253,12 +963,7 @@
     "quelle": "Encyclopaedia Britannica",
     "thema": "Gestein",
     "frage": "Welches ist das härteste natürliche Material?",
-    "optionen": [
-      "Quarz",
-      "Korund",
-      "Granit",
-      "Diamant"
-    ],
+    "optionen": ["Quarz", "Korund", "Granit", "Diamant"],
     "richtig": 3,
     "erklaerung": "Er besteht nur aus Kohlenstoff, genau wie Graphit in Bleistiften."
   },
@@ -1295,12 +1000,7 @@
     "quelle": "Deutsches Museum",
     "thema": "Computer",
     "frage": "Wie hieß Konrad Zuses Rechner von 1941, der als erster funktionierender programmierbarer Computer gilt?",
-    "optionen": [
-      "Z1",
-      "Mark I",
-      "Z3",
-      "ENIAC"
-    ],
+    "optionen": ["Z1", "Mark I", "Z3", "ENIAC"],
     "richtig": 2,
     "erklaerung": "Das Original wurde im Zweiten Weltkrieg zerstört."
   },
@@ -1316,12 +1016,7 @@
     "quelle": "Encyclopaedia Britannica",
     "thema": "Seen",
     "frage": "Welches ist der größte See Afrikas?",
-    "optionen": [
-      "Tanganjikasee",
-      "Victoriasee",
-      "Malawisee",
-      "Tschadsee"
-    ],
+    "optionen": ["Tanganjikasee", "Victoriasee", "Malawisee", "Tschadsee"],
     "richtig": 1,
     "erklaerung": "Aus ihm fließt der Weiße Nil."
   },
@@ -1337,12 +1032,7 @@
     "quelle": "Statistisches Bundesamt",
     "thema": "Grenzen",
     "frage": "Mit welchem Land hat Deutschland die längste gemeinsame Grenze?",
-    "optionen": [
-      "Österreich",
-      "Frankreich",
-      "Polen",
-      "Tschechien"
-    ],
+    "optionen": ["Österreich", "Frankreich", "Polen", "Tschechien"],
     "richtig": 0,
     "erklaerung": "Sie ist über 800 Kilometer lang."
   },
@@ -1358,12 +1048,7 @@
     "quelle": "Encyclopaedia Britannica",
     "thema": "Inseln",
     "frage": "Welche Inselgruppe gehört zu Portugal?",
-    "optionen": [
-      "Azoren",
-      "Kanaren",
-      "Balearen",
-      "Kykladen"
-    ],
+    "optionen": ["Azoren", "Kanaren", "Balearen", "Kykladen"],
     "richtig": 0,
     "erklaerung": "Die Kanaren und Balearen gehören zu Spanien, die Kykladen zu Griechenland."
   },
@@ -1379,12 +1064,7 @@
     "quelle": "UNESCO-Welterbe",
     "thema": "Afrika",
     "frage": "In welchem Land liegt die Wüstenstadt Timbuktu?",
-    "optionen": [
-      "Niger",
-      "Marokko",
-      "Tschad",
-      "Mali"
-    ],
+    "optionen": ["Niger", "Marokko", "Tschad", "Mali"],
     "richtig": 3,
     "erklaerung": "Sie war im Mittelalter ein berühmtes Zentrum für Handel und Bücher."
   },
@@ -1400,12 +1080,7 @@
     "quelle": "Nobelprize.org",
     "thema": "Romane",
     "frage": "Wer schrieb „Buddenbrooks“?",
-    "optionen": [
-      "Heinrich Mann",
-      "Theodor Fontane",
-      "Thomas Mann",
-      "Hermann Hesse"
-    ],
+    "optionen": ["Heinrich Mann", "Theodor Fontane", "Thomas Mann", "Hermann Hesse"],
     "richtig": 2,
     "erklaerung": "Für den Roman bekam er 1929 den Literaturnobelpreis."
   },
@@ -1421,12 +1096,7 @@
     "quelle": "Herman Melville: Moby-Dick (1851)",
     "thema": "Romane",
     "frage": "Wie heißt der Kapitän in „Moby Dick“?",
-    "optionen": [
-      "Nemo",
-      "Ahab",
-      "Hook",
-      "Ismael"
-    ],
+    "optionen": ["Nemo", "Ahab", "Hook", "Ismael"],
     "richtig": 1,
     "erklaerung": "Ismael erzählt die Geschichte."
   },
@@ -1442,12 +1112,7 @@
     "quelle": "William Shakespeare: Romeo und Julia",
     "thema": "Shakespeare",
     "frage": "In welcher Stadt spielt „Romeo und Julia“?",
-    "optionen": [
-      "Venedig",
-      "Verona",
-      "Florenz",
-      "Mantua"
-    ],
+    "optionen": ["Venedig", "Verona", "Florenz", "Mantua"],
     "richtig": 1,
     "erklaerung": "Nach Mantua flieht Romeo, als er verbannt wird."
   },
@@ -1484,12 +1149,7 @@
     "quelle": "Fundació Gala-Salvador Dalí",
     "thema": "Kunststile",
     "frage": "Zu welchem Kunststil gehört Salvador Dalí?",
-    "optionen": [
-      "Kubismus",
-      "Impressionismus",
-      "Expressionismus",
-      "Surrealismus"
-    ],
+    "optionen": ["Kubismus", "Impressionismus", "Expressionismus", "Surrealismus"],
     "richtig": 3,
     "erklaerung": "Berühmt sind seine zerfließenden Uhren."
   },
@@ -1505,12 +1165,7 @@
     "quelle": "Bayreuther Festspiele",
     "thema": "Oper",
     "frage": "Wer komponierte „Der Ring des Nibelungen“?",
-    "optionen": [
-      "Richard Strauss",
-      "Carl Maria von Weber",
-      "Richard Wagner",
-      "Anton Bruckner"
-    ],
+    "optionen": ["Richard Strauss", "Carl Maria von Weber", "Richard Wagner", "Anton Bruckner"],
     "richtig": 2,
     "erklaerung": "Die vier Opern dauern zusammen rund 15 Stunden."
   },
@@ -1526,12 +1181,7 @@
     "quelle": "Encyclopaedia Britannica",
     "thema": "Pop",
     "frage": "Aus welchem Land kommt die Band ABBA?",
-    "optionen": [
-      "Norwegen",
-      "Dänemark",
-      "Schweden",
-      "Finnland"
-    ],
+    "optionen": ["Norwegen", "Dänemark", "Schweden", "Finnland"],
     "richtig": 2,
     "erklaerung": "Sie gewann 1974 den Eurovision Song Contest mit „Waterloo“."
   },
@@ -1568,12 +1218,7 @@
     "quelle": "American Film Institute",
     "thema": "Regisseure",
     "frage": "Wer führte Regie bei „Der weiße Hai“?",
-    "optionen": [
-      "Steven Spielberg",
-      "George Lucas",
-      "Ridley Scott",
-      "James Cameron"
-    ],
+    "optionen": ["Steven Spielberg", "George Lucas", "Ridley Scott", "James Cameron"],
     "richtig": 0,
     "erklaerung": "Der mechanische Hai war so oft kaputt, dass man ihn lange kaum zeigte, was den Film spannender machte."
   },
@@ -1589,12 +1234,7 @@
     "quelle": "Paramount",
     "thema": "Science-Fiction",
     "frage": "Wie heißt der Androide in „Star Trek: Das nächste Jahrhundert“?",
-    "optionen": [
-      "Spock",
-      "Worf",
-      "Q",
-      "Data"
-    ],
+    "optionen": ["Spock", "Worf", "Q", "Data"],
     "richtig": 3,
     "erklaerung": "Spock ist halb Vulkanier, Worf ein Klingone."
   },
@@ -1610,12 +1250,7 @@
     "quelle": "Academy of Motion Picture Arts and Sciences",
     "thema": "Superhelden",
     "frage": "Wer spielte den Joker in „The Dark Knight“?",
-    "optionen": [
-      "Joaquin Phoenix",
-      "Jack Nicholson",
-      "Jared Leto",
-      "Heath Ledger"
-    ],
+    "optionen": ["Joaquin Phoenix", "Jack Nicholson", "Jared Leto", "Heath Ledger"],
     "richtig": 3,
     "erklaerung": "Er bekam dafür nach seinem Tod einen Oscar."
   },
@@ -1631,12 +1266,7 @@
     "quelle": "International Tennis Federation",
     "thema": "Tennis",
     "frage": "Wie viele Grand-Slam-Turniere gibt es im Tennis pro Jahr?",
-    "optionen": [
-      "3",
-      "5",
-      "4",
-      "6"
-    ],
+    "optionen": ["3", "5", "4", "6"],
     "richtig": 2,
     "erklaerung": "Australian Open, French Open, Wimbledon und US Open."
   },
@@ -1652,12 +1282,7 @@
     "quelle": "World Bowling",
     "thema": "Bowling",
     "frage": "Wie viele Pins stehen beim Bowling am Ende der Bahn?",
-    "optionen": [
-      "9",
-      "10",
-      "12",
-      "8"
-    ],
+    "optionen": ["9", "10", "12", "8"],
     "richtig": 1,
     "erklaerung": "Beim deutschen Kegeln sind es 9."
   },
@@ -1673,12 +1298,7 @@
     "quelle": "IIHF, Regelbuch",
     "thema": "Eishockey",
     "frage": "Wie lange dauert ein Eishockeyspiel ohne Verlängerung, reine Spielzeit?",
-    "optionen": [
-      "3 × 20 Minuten",
-      "2 × 45 Minuten",
-      "4 × 15 Minuten",
-      "3 × 15 Minuten"
-    ],
+    "optionen": ["3 × 20 Minuten", "2 × 45 Minuten", "4 × 15 Minuten", "3 × 15 Minuten"],
     "richtig": 0,
     "erklaerung": "Weil die Uhr bei jeder Unterbrechung stoppt, dauert ein Spiel aber oft über zwei Stunden."
   },
@@ -1715,12 +1335,7 @@
     "quelle": "Duden, Die Grammatik",
     "thema": "Grammatik",
     "frage": "Wie viele Fälle hat die deutsche Sprache?",
-    "optionen": [
-      "3",
-      "5",
-      "6",
-      "4"
-    ],
+    "optionen": ["3", "5", "6", "4"],
     "richtig": 3,
     "erklaerung": "Nominativ, Genitiv, Dativ und Akkusativ. Das Finnische hat über 14."
   },
@@ -1736,14 +1351,9 @@
     "quelle": "Duden Herkunftswörterbuch",
     "thema": "Wörter",
     "frage": "Das Wort „Algebra“ geht auf welche Sprache zurück?",
-    "optionen": [
-      "Griechisch",
-      "Latein",
-      "Arabisch",
-      "Persisch"
-    ],
+    "optionen": ["Griechisch", "Latein", "Arabisch", "Persisch"],
     "richtig": 2,
-    "erklaerung": "Es kommt aus dem Titel eines Mathebuchs aus dem 9. Jahrhundert."
+    "erklaerung": "Es kommt aus dem Titel eines Mathematikbuchs aus dem 9. Jahrhundert."
   },
   {
     "id": "fin-000252",
@@ -1757,12 +1367,7 @@
     "quelle": "Smithsonian Ocean",
     "thema": "Tiere",
     "frage": "Welches dieser Tiere hat blaues Blut?",
-    "optionen": [
-      "Hai",
-      "Pfeilschwanzkrebs",
-      "Frosch",
-      "Pinguin"
-    ],
+    "optionen": ["Hai", "Pfeilschwanzkrebs", "Frosch", "Pinguin"],
     "richtig": 1,
     "erklaerung": "Sein Blut enthält Kupfer statt Eisen und wird für Medizintests genutzt."
   },
@@ -1778,12 +1383,7 @@
     "quelle": "Royal Botanic Gardens, Kew",
     "thema": "Pflanzen",
     "frage": "Welche Pflanze hat die größte einzelne Blüte der Welt?",
-    "optionen": [
-      "Titanwurz",
-      "Rafflesia",
-      "Riesenseerose",
-      "Sonnenblume"
-    ],
+    "optionen": ["Titanwurz", "Rafflesia", "Riesenseerose", "Sonnenblume"],
     "richtig": 1,
     "erklaerung": "Die Titanwurz hat einen noch größeren Blütenstand, der besteht aber aus vielen kleinen Blüten."
   },
@@ -1799,12 +1399,7 @@
     "quelle": "Smithsonian Ocean",
     "thema": "Fische",
     "frage": "Wie heißt der größte Fisch der Welt?",
-    "optionen": [
-      "Walhai",
-      "Riesenhai",
-      "Weißer Hai",
-      "Mondfisch"
-    ],
+    "optionen": ["Walhai", "Riesenhai", "Weißer Hai", "Mondfisch"],
     "richtig": 0,
     "erklaerung": "Er wird über 12 Meter lang und frisst nur Plankton."
   },
@@ -1820,12 +1415,7 @@
     "quelle": "International Coffee Organization",
     "thema": "Kaffee",
     "frage": "Welches Land erntet den meisten Kaffee der Welt?",
-    "optionen": [
-      "Kolumbien",
-      "Vietnam",
-      "Äthiopien",
-      "Brasilien"
-    ],
+    "optionen": ["Kolumbien", "Vietnam", "Äthiopien", "Brasilien"],
     "richtig": 3,
     "erklaerung": "Es liefert etwa ein Drittel des Kaffees weltweit.",
     "stand": 2023
@@ -1842,12 +1432,7 @@
     "quelle": "Encyclopaedia Britannica",
     "thema": "Küche der Welt",
     "frage": "Woraus wird Hummus hauptsächlich gemacht?",
-    "optionen": [
-      "Linsen",
-      "Weißen Bohnen",
-      "Kichererbsen",
-      "Erbsen"
-    ],
+    "optionen": ["Linsen", "Weißen Bohnen", "Kichererbsen", "Erbsen"],
     "richtig": 2,
     "erklaerung": "Dazu kommen Sesampaste, Zitrone und Knoblauch."
   },
@@ -1863,12 +1448,7 @@
     "quelle": "NASA",
     "thema": "Monde",
     "frage": "Wie heißt der größte Mond des Saturn?",
-    "optionen": [
-      "Europa",
-      "Ganymed",
-      "Titan",
-      "Enceladus"
-    ],
+    "optionen": ["Europa", "Ganymed", "Titan", "Enceladus"],
     "richtig": 2,
     "erklaerung": "Er hat als einziger Mond eine dichte Lufthülle. Europa und Ganymed kreisen um Jupiter."
   },
@@ -1884,12 +1464,7 @@
     "quelle": "NASA",
     "thema": "Planeten",
     "frage": "Welcher ist der kleinste Planet im Sonnensystem?",
-    "optionen": [
-      "Mars",
-      "Merkur",
-      "Venus",
-      "Pluto"
-    ],
+    "optionen": ["Mars", "Merkur", "Venus", "Pluto"],
     "richtig": 1,
     "erklaerung": "Pluto gilt seit 2006 nur noch als Zwergplanet."
   },
@@ -1905,12 +1480,7 @@
     "quelle": "Europäische Zentralbank",
     "thema": "Europa",
     "frage": "In welcher Stadt sitzt die Europäische Zentralbank?",
-    "optionen": [
-      "Frankfurt am Main",
-      "Brüssel",
-      "Luxemburg",
-      "Straßburg"
-    ],
+    "optionen": ["Frankfurt am Main", "Brüssel", "Luxemburg", "Straßburg"],
     "richtig": 0,
     "erklaerung": "Ihr Hochhaus steht im Osten der Stadt."
   },
@@ -1947,12 +1517,7 @@
     "quelle": "English Heritage",
     "thema": "Römer",
     "frage": "Welcher römische Grenzwall verläuft quer durch Nordengland?",
-    "optionen": [
-      "Antoninuswall",
-      "Limes",
-      "Offa's Dyke",
-      "Hadrianswall"
-    ],
+    "optionen": ["Antoninuswall", "Limes", "Offa's Dyke", "Hadrianswall"],
     "richtig": 3,
     "erklaerung": "Kaiser Hadrian ließ ihn ab 122 nach Christus bauen."
   },
@@ -1968,12 +1533,7 @@
     "quelle": "The Tetris Company",
     "thema": "Videospiele",
     "frage": "Welches Spiel erfand Alexei Paschitnow 1984?",
-    "optionen": [
-      "Pac-Man",
-      "Snake",
-      "Tetris",
-      "Space Invaders"
-    ],
+    "optionen": ["Pac-Man", "Snake", "Tetris", "Space Invaders"],
     "richtig": 2,
     "erklaerung": "Er programmierte es in Moskau an einem Computer der Akademie der Wissenschaften."
   },
@@ -1989,12 +1549,7 @@
     "quelle": "Encyclopaedia Britannica",
     "thema": "Flüsse",
     "frage": "Welcher Fluss führt das meiste Wasser der Welt?",
-    "optionen": [
-      "Nil",
-      "Amazonas",
-      "Kongo",
-      "Jangtse"
-    ],
+    "optionen": ["Nil", "Amazonas", "Kongo", "Jangtse"],
     "richtig": 1,
     "erklaerung": "Er bringt mehr Wasser ins Meer als die nächsten sieben größten Flüsse zusammen."
   },
@@ -2010,12 +1565,7 @@
     "quelle": "Bürgerliches Gesetzbuch, § 2 und § 106",
     "thema": "Recht",
     "frage": "Ab welchem Alter ist man in Deutschland voll geschäftsfähig?",
-    "optionen": [
-      "18",
-      "16",
-      "21",
-      "14"
-    ],
+    "optionen": ["18", "16", "21", "14"],
     "richtig": 0,
     "erklaerung": "Davor braucht man für viele Verträge die Zustimmung der Eltern."
   },
@@ -2052,12 +1602,7 @@
     "quelle": "Bundesverfassungsgericht",
     "thema": "Gerichte",
     "frage": "In welcher Stadt sitzt das Bundesverfassungsgericht?",
-    "optionen": [
-      "Leipzig",
-      "Bonn",
-      "Berlin",
-      "Karlsruhe"
-    ],
+    "optionen": ["Leipzig", "Bonn", "Berlin", "Karlsruhe"],
     "richtig": 3,
     "erklaerung": "In Leipzig sitzt das Bundesverwaltungsgericht."
   },
@@ -2073,12 +1618,7 @@
     "quelle": "Verbraucherzentrale",
     "thema": "Einkaufen",
     "frage": "Wie lange gilt in der EU beim Kauf neuer Ware mindestens die gesetzliche Gewährleistung?",
-    "optionen": [
-      "1 Jahr",
-      "3 Jahre",
-      "2 Jahre",
-      "6 Monate"
-    ],
+    "optionen": ["1 Jahr", "3 Jahre", "2 Jahre", "6 Monate"],
     "richtig": 2,
     "erklaerung": "Sie ist nicht dasselbe wie eine freiwillige Garantie des Herstellers."
   },
@@ -2094,12 +1634,7 @@
     "quelle": "Deutscher Bundestag",
     "thema": "Staat",
     "frage": "Wer wählt in Deutschland den Bundespräsidenten?",
-    "optionen": [
-      "Der Bundestag",
-      "Die Bundesversammlung",
-      "Das Volk",
-      "Der Bundesrat"
-    ],
+    "optionen": ["Der Bundestag", "Die Bundesversammlung", "Das Volk", "Der Bundesrat"],
     "richtig": 1,
     "erklaerung": "Sie besteht aus allen Bundestagsabgeordneten und ebenso vielen Vertretern der Länder."
   },
@@ -2115,12 +1650,7 @@
     "quelle": "Grundgesetz, Artikel 54",
     "thema": "Staat",
     "frage": "Wie viele Jahre dauert eine Amtszeit des Bundespräsidenten?",
-    "optionen": [
-      "4",
-      "5",
-      "6",
-      "7"
-    ],
+    "optionen": ["4", "5", "6", "7"],
     "richtig": 1,
     "erklaerung": "Direkt im Anschluss darf man nur einmal wiedergewählt werden."
   },
@@ -2136,12 +1666,7 @@
     "quelle": "Europäische Union",
     "thema": "Europa",
     "frage": "Wie viele Länder gehören zur Europäischen Union?",
-    "optionen": [
-      "27",
-      "25",
-      "28",
-      "30"
-    ],
+    "optionen": ["27", "25", "28", "30"],
     "richtig": 0,
     "erklaerung": "Seit dem Austritt Großbritanniens 2020.",
     "stand": 2026
@@ -2158,12 +1683,7 @@
     "quelle": "Deutsche Börse",
     "thema": "Börse",
     "frage": "Wie viele Unternehmen sind seit 2021 im DAX?",
-    "optionen": [
-      "30",
-      "50",
-      "100",
-      "40"
-    ],
+    "optionen": ["30", "50", "100", "40"],
     "richtig": 3,
     "erklaerung": "Davor waren es über 30 Jahre lang 30."
   },
@@ -2179,12 +1699,7 @@
     "quelle": "Bundesministerium der Finanzen",
     "thema": "Steuern",
     "frage": "Welche Steuerklasse haben Alleinerziehende in Deutschland?",
-    "optionen": [
-      "I",
-      "III",
-      "II",
-      "V"
-    ],
+    "optionen": ["I", "III", "II", "V"],
     "richtig": 2,
     "erklaerung": "Sie gibt einen Entlastungsbetrag für Alleinerziehende."
   },
@@ -2221,12 +1736,7 @@
     "quelle": "Bundeszentrale für politische Bildung",
     "thema": "Nachkriegszeit",
     "frage": "Wie hieß das Hilfsprogramm, mit dem die USA ab 1948 den Wiederaufbau Westeuropas förderten?",
-    "optionen": [
-      "Morgenthau-Plan",
-      "Marshallplan",
-      "Dawes-Plan",
-      "Truman-Doktrin"
-    ],
+    "optionen": ["Morgenthau-Plan", "Marshallplan", "Dawes-Plan", "Truman-Doktrin"],
     "richtig": 1,
     "erklaerung": "Benannt nach dem US-Außenminister George C. Marshall."
   },
@@ -2242,12 +1752,7 @@
     "quelle": "Europäische Union",
     "thema": "Europa",
     "frage": "Welcher Staat ist als erstes Mitgliedsland aus der EU ausgetreten?",
-    "optionen": [
-      "Großbritannien",
-      "Norwegen",
-      "Schweiz",
-      "Island"
-    ],
+    "optionen": ["Großbritannien", "Norwegen", "Schweiz", "Island"],
     "richtig": 0,
     "erklaerung": "Norwegen, die Schweiz und Island waren nie Mitglied."
   },
@@ -2284,12 +1789,7 @@
     "quelle": "John F. Kennedy Presidential Library",
     "thema": "Kalter Krieg",
     "frage": "Wer war Präsident der USA während der Kubakrise 1962?",
-    "optionen": [
-      "Dwight D. Eisenhower",
-      "Richard Nixon",
-      "Lyndon B. Johnson",
-      "John F. Kennedy"
-    ],
+    "optionen": ["Dwight D. Eisenhower", "Richard Nixon", "Lyndon B. Johnson", "John F. Kennedy"],
     "richtig": 3,
     "erklaerung": "13 Tage lang stand die Welt am Rand eines Atomkriegs."
   },
@@ -2305,12 +1805,7 @@
     "quelle": "Deutsche Diabetes Gesellschaft",
     "thema": "Medizin",
     "frage": "Welches Organ bildet das Hormon Insulin?",
-    "optionen": [
-      "Leber",
-      "Niere",
-      "Bauchspeicheldrüse",
-      "Schilddrüse"
-    ],
+    "optionen": ["Leber", "Niere", "Bauchspeicheldrüse", "Schilddrüse"],
     "richtig": 2,
     "erklaerung": "Fehlt Insulin, steigt der Blutzucker, das ist Diabetes."
   },
@@ -2326,12 +1821,7 @@
     "quelle": "Deutsches Rotes Kreuz, Blutspendedienst",
     "thema": "Medizin",
     "frage": "Welche Blutgruppe kann im Notfall fast jeder bekommen?",
-    "optionen": [
-      "AB positiv",
-      "0 negativ",
-      "A negativ",
-      "B positiv"
-    ],
+    "optionen": ["AB positiv", "0 negativ", "A negativ", "B positiv"],
     "richtig": 1,
     "erklaerung": "Darum heißen Menschen mit 0 negativ Universalspender."
   },
@@ -2347,12 +1837,7 @@
     "quelle": "Prometheus Lernatlas der Anatomie",
     "thema": "Medizin",
     "frage": "Welcher Muskel leistet beim ruhigen Atmen die meiste Arbeit?",
-    "optionen": [
-      "Zwerchfell",
-      "Großer Brustmuskel",
-      "Gerader Bauchmuskel",
-      "Kapuzenmuskel"
-    ],
+    "optionen": ["Zwerchfell", "Großer Brustmuskel", "Gerader Bauchmuskel", "Kapuzenmuskel"],
     "richtig": 0,
     "erklaerung": "Er trennt Brust- und Bauchraum. Ein Schluckauf ist ein Krampf dieses Muskels."
   },
@@ -2368,12 +1853,7 @@
     "quelle": "Encyclopaedia Britannica",
     "thema": "Psychologie",
     "frage": "Wie heißt der Effekt, wenn ein Mittel ohne Wirkstoff trotzdem hilft?",
-    "optionen": [
-      "Placebo-Effekt",
-      "Nocebo-Effekt",
-      "Halo-Effekt",
-      "Dunning-Kruger-Effekt"
-    ],
+    "optionen": ["Placebo-Effekt", "Nocebo-Effekt", "Halo-Effekt", "Dunning-Kruger-Effekt"],
     "richtig": 0,
     "erklaerung": "Beim Nocebo-Effekt geht es umgekehrt: Man erwartet Nebenwirkungen und bekommt sie."
   },
@@ -2389,12 +1869,7 @@
     "quelle": "Kruger & Dunning, Journal of Personality and Social Psychology (1999)",
     "thema": "Psychologie",
     "frage": "Wie heißt es, wenn gerade Menschen mit wenig Wissen ihr Können überschätzen?",
-    "optionen": [
-      "Placebo-Effekt",
-      "Pygmalion-Effekt",
-      "Barnum-Effekt",
-      "Dunning-Kruger-Effekt"
-    ],
+    "optionen": ["Placebo-Effekt", "Pygmalion-Effekt", "Barnum-Effekt", "Dunning-Kruger-Effekt"],
     "richtig": 3,
     "erklaerung": "Benannt nach zwei Psychologen, die das 1999 untersuchten."
   },
@@ -2410,12 +1885,7 @@
     "quelle": "Duden",
     "thema": "Ängste",
     "frage": "Wie heißt die Angst vor Spinnen?",
-    "optionen": [
-      "Agoraphobie",
-      "Klaustrophobie",
-      "Arachnophobie",
-      "Akrophobie"
-    ],
+    "optionen": ["Agoraphobie", "Klaustrophobie", "Arachnophobie", "Akrophobie"],
     "richtig": 2,
     "erklaerung": "Akrophobie ist Höhenangst, Klaustrophobie die Angst vor engen Räumen."
   },
@@ -2431,12 +1901,7 @@
     "quelle": "Touchstone Pictures",
     "thema": "Liebesfilme",
     "frage": "Wer spielte in „Pretty Woman“ an der Seite von Richard Gere?",
-    "optionen": [
-      "Meg Ryan",
-      "Julia Roberts",
-      "Sandra Bullock",
-      "Sharon Stone"
-    ],
+    "optionen": ["Meg Ryan", "Julia Roberts", "Sandra Bullock", "Sharon Stone"],
     "richtig": 1,
     "erklaerung": "Der Film machte sie 1990 weltberühmt."
   },
@@ -2452,12 +1917,7 @@
     "quelle": "Paramount",
     "thema": "Gangsterfilme",
     "frage": "Wie heißt die Figur, die Marlon Brando in „Der Pate“ spielt?",
-    "optionen": [
-      "Michael Corleone",
-      "Vito Corleone",
-      "Tony Montana",
-      "Al Capone"
-    ],
+    "optionen": ["Michael Corleone", "Vito Corleone", "Tony Montana", "Al Capone"],
     "richtig": 1,
     "erklaerung": "Michael ist sein Sohn, gespielt von Al Pacino."
   },
@@ -2473,12 +1933,7 @@
     "quelle": "HBO",
     "thema": "Serien",
     "frage": "In welcher Serie kämpfen mächtige Familien um den Eisernen Thron?",
-    "optionen": [
-      "Game of Thrones",
-      "The Witcher",
-      "Vikings",
-      "Die Ringe der Macht"
-    ],
+    "optionen": ["Game of Thrones", "The Witcher", "Vikings", "Die Ringe der Macht"],
     "richtig": 0,
     "erklaerung": "Sie beruht auf den Büchern von George R. R. Martin."
   },
@@ -2494,12 +1949,7 @@
     "quelle": "Festival de Cannes",
     "thema": "Regisseure",
     "frage": "Wer drehte „Pulp Fiction“?",
-    "optionen": [
-      "Martin Scorsese",
-      "Guy Ritchie",
-      "David Fincher",
-      "Quentin Tarantino"
-    ],
+    "optionen": ["Martin Scorsese", "Guy Ritchie", "David Fincher", "Quentin Tarantino"],
     "richtig": 3,
     "erklaerung": "Der Film gewann 1994 die Goldene Palme in Cannes."
   },
@@ -2515,12 +1965,7 @@
     "quelle": "Netflix",
     "thema": "Serien",
     "frage": "Wie heißt die deutsche Serie über Zeitreisen in der Kleinstadt Winden?",
-    "optionen": [
-      "Babylon Berlin",
-      "4 Blocks",
-      "Dark",
-      "Biohackers"
-    ],
+    "optionen": ["Babylon Berlin", "4 Blocks", "Dark", "Biohackers"],
     "richtig": 2,
     "erklaerung": "Sie war die erste deutsche Netflix-Serie."
   },
@@ -2536,12 +1981,7 @@
     "quelle": "Encyclopaedia Britannica",
     "thema": "Romane",
     "frage": "Wer schrieb den Roman „1984“?",
-    "optionen": [
-      "Aldous Huxley",
-      "Ray Bradbury",
-      "George Orwell",
-      "H. G. Wells"
-    ],
+    "optionen": ["Aldous Huxley", "Ray Bradbury", "George Orwell", "H. G. Wells"],
     "richtig": 2,
     "erklaerung": "Daher stammt der Ausdruck „Big Brother is watching you“."
   },
@@ -2557,12 +1997,7 @@
     "quelle": "Encyclopaedia Britannica",
     "thema": "Romane",
     "frage": "Wer schrieb „Der Steppenwolf“?",
-    "optionen": [
-      "Thomas Mann",
-      "Hermann Hesse",
-      "Franz Kafka",
-      "Erich Kästner"
-    ],
+    "optionen": ["Thomas Mann", "Hermann Hesse", "Franz Kafka", "Erich Kästner"],
     "richtig": 1,
     "erklaerung": "Die Rockband Steppenwolf nannte sich nach dem Buch."
   },
@@ -2578,12 +2013,7 @@
     "quelle": "Erich Maria Remarque-Friedenszentrum Osnabrück",
     "thema": "Romane",
     "frage": "Wer schrieb „Im Westen nichts Neues“?",
-    "optionen": [
-      "Erich Maria Remarque",
-      "Ernst Jünger",
-      "Heinrich Böll",
-      "Günter Grass"
-    ],
+    "optionen": ["Erich Maria Remarque", "Ernst Jünger", "Heinrich Böll", "Günter Grass"],
     "richtig": 0,
     "erklaerung": "Die Nazis verbrannten das Buch 1933."
   },
@@ -2599,12 +2029,7 @@
     "quelle": "Nobelprize.org",
     "thema": "Nobelpreis",
     "frage": "Welcher deutsche Schriftsteller bekam 1999 den Literaturnobelpreis?",
-    "optionen": [
-      "Heinrich Böll",
-      "Martin Walser",
-      "Siegfried Lenz",
-      "Günter Grass"
-    ],
+    "optionen": ["Heinrich Böll", "Martin Walser", "Siegfried Lenz", "Günter Grass"],
     "richtig": 3,
     "erklaerung": "Sein bekanntester Roman ist „Die Blechtrommel“."
   },
@@ -2620,12 +2045,7 @@
     "quelle": "Stanford Encyclopedia of Philosophy",
     "thema": "Philosophie",
     "frage": "Von wem stammt der Satz „Ich denke, also bin ich“?",
-    "optionen": [
-      "Immanuel Kant",
-      "Sokrates",
-      "Friedrich Nietzsche",
-      "René Descartes"
-    ],
+    "optionen": ["Immanuel Kant", "Sokrates", "Friedrich Nietzsche", "René Descartes"],
     "richtig": 3,
     "erklaerung": "Auf Latein: Cogito, ergo sum."
   },
@@ -2662,12 +2082,7 @@
     "quelle": "Munchmuseet Oslo",
     "thema": "Malerei",
     "frage": "Wer malte „Der Schrei“?",
-    "optionen": [
-      "Vincent van Gogh",
-      "Edvard Munch",
-      "Gustav Klimt",
-      "Wassily Kandinsky"
-    ],
+    "optionen": ["Vincent van Gogh", "Edvard Munch", "Gustav Klimt", "Wassily Kandinsky"],
     "richtig": 1,
     "erklaerung": "Es gibt mehrere Fassungen, eine davon wurde 2012 für fast 120 Millionen Dollar versteigert."
   },
@@ -2683,12 +2098,7 @@
     "quelle": "Museo Frida Kahlo",
     "thema": "Malerei",
     "frage": "Welche Malerin ist für Selbstporträts mit Blumen im Haar und zusammengewachsenen Augenbrauen bekannt?",
-    "optionen": [
-      "Frida Kahlo",
-      "Georgia O'Keeffe",
-      "Tamara de Lempicka",
-      "Paula Modersohn-Becker"
-    ],
+    "optionen": ["Frida Kahlo", "Georgia O'Keeffe", "Tamara de Lempicka", "Paula Modersohn-Becker"],
     "richtig": 0,
     "erklaerung": "Sie malte viele Bilder im Liegen, nach einem schweren Busunfall."
   },
@@ -2704,12 +2114,7 @@
     "quelle": "Rock & Roll Hall of Fame",
     "thema": "Rock",
     "frage": "Wer war Sänger der Band Nirvana?",
-    "optionen": [
-      "Kurt Cobain",
-      "Jim Morrison",
-      "Eddie Vedder",
-      "Chris Cornell"
-    ],
+    "optionen": ["Kurt Cobain", "Jim Morrison", "Eddie Vedder", "Chris Cornell"],
     "richtig": 0,
     "erklaerung": "Das Album „Nevermind“ von 1991 machte Grunge weltbekannt."
   },
@@ -2725,12 +2130,7 @@
     "quelle": "Rock & Roll Hall of Fame",
     "thema": "Pop",
     "frage": "Wer sang „Purple Rain“?",
-    "optionen": [
-      "Michael Jackson",
-      "David Bowie",
-      "Lenny Kravitz",
-      "Prince"
-    ],
+    "optionen": ["Michael Jackson", "David Bowie", "Lenny Kravitz", "Prince"],
     "richtig": 3,
     "erklaerung": "Zum Lied gibt es auch einen Film mit ihm in der Hauptrolle."
   },
@@ -2746,12 +2146,7 @@
     "quelle": "Die Toten Hosen",
     "thema": "Deutsche Bands",
     "frage": "Aus welcher Stadt kommt die Band Die Toten Hosen?",
-    "optionen": [
-      "Köln",
-      "Berlin",
-      "Düsseldorf",
-      "Hamburg"
-    ],
+    "optionen": ["Köln", "Berlin", "Düsseldorf", "Hamburg"],
     "richtig": 2,
     "erklaerung": "Sänger Campino ist großer Fan von Fortuna Düsseldorf."
   },
@@ -2767,12 +2162,7 @@
     "quelle": "Encyclopaedia Britannica",
     "thema": "Geld",
     "frage": "Welche Kryptowährung startete 2009 als erste überhaupt?",
-    "optionen": [
-      "Ethereum",
-      "Bitcoin",
-      "Litecoin",
-      "Dogecoin"
-    ],
+    "optionen": ["Ethereum", "Bitcoin", "Litecoin", "Dogecoin"],
     "richtig": 1,
     "erklaerung": "Wer sie erfand, ist bis heute unbekannt, der Deckname lautet Satoshi Nakamoto."
   },
@@ -2788,12 +2178,7 @@
     "quelle": "Duden",
     "thema": "Hochzeit",
     "frage": "Wie heißt der Hochzeitstag nach 25 Ehejahren?",
-    "optionen": [
-      "Goldene Hochzeit",
-      "Silberhochzeit",
-      "Rubinhochzeit",
-      "Porzellanhochzeit"
-    ],
+    "optionen": ["Goldene Hochzeit", "Silberhochzeit", "Rubinhochzeit", "Porzellanhochzeit"],
     "richtig": 1,
     "erklaerung": "Die Goldene Hochzeit feiert man nach 50 Jahren."
   },
@@ -2809,12 +2194,7 @@
     "quelle": "Encyclopaedia Britannica",
     "thema": "Mythologie",
     "frage": "Wie heißt der Liebesgott der römischen Sagen?",
-    "optionen": [
-      "Amor",
-      "Eros",
-      "Apollo",
-      "Merkur"
-    ],
+    "optionen": ["Amor", "Eros", "Apollo", "Merkur"],
     "richtig": 0,
     "erklaerung": "Eros ist sein griechisches Gegenstück."
   },
@@ -2830,12 +2210,7 @@
     "quelle": "Mutterschutzgesetz, § 3",
     "thema": "Arbeit",
     "frage": "Wie viele Wochen Mutterschutz gibt es in Deutschland nach der Geburt in der Regel?",
-    "optionen": [
-      "6",
-      "12",
-      "14",
-      "8"
-    ],
+    "optionen": ["6", "12", "14", "8"],
     "richtig": 3,
     "erklaerung": "Vor der Geburt sind es 6 Wochen, zusammen also 14."
   },
@@ -2851,12 +2226,7 @@
     "quelle": "Bürgerliches Gesetzbuch, § 622",
     "thema": "Arbeit",
     "frage": "Wie heißt die Zeit am Anfang eines Jobs, in der beide Seiten mit kurzer Frist kündigen können?",
-    "optionen": [
-      "Karenzzeit",
-      "Sperrzeit",
-      "Probezeit",
-      "Wartezeit"
-    ],
+    "optionen": ["Karenzzeit", "Sperrzeit", "Probezeit", "Wartezeit"],
     "richtig": 2,
     "erklaerung": "Sie darf höchstens sechs Monate dauern."
   },
@@ -2872,12 +2242,7 @@
     "quelle": "Port Authority of New York and New Jersey",
     "thema": "Flughäfen",
     "frage": "Zu welcher Stadt gehört der Flughafen mit dem Kürzel „JFK“?",
-    "optionen": [
-      "Washington",
-      "Chicago",
-      "New York",
-      "Boston"
-    ],
+    "optionen": ["Washington", "Chicago", "New York", "Boston"],
     "richtig": 2,
     "erklaerung": "Er ist nach Präsident John F. Kennedy benannt."
   },
@@ -2893,12 +2258,7 @@
     "quelle": "UN Tourism (UNWTO)",
     "thema": "Reisen",
     "frage": "Welches Land empfängt die meisten Touristen aus dem Ausland?",
-    "optionen": [
-      "Spanien",
-      "Frankreich",
-      "USA",
-      "Italien"
-    ],
+    "optionen": ["Spanien", "Frankreich", "USA", "Italien"],
     "richtig": 1,
     "erklaerung": "Rund 100 Millionen Besuche im Jahr, knapp vor Spanien.",
     "stand": 2025
@@ -2915,12 +2275,7 @@
     "quelle": "Microsoft",
     "thema": "Firmen",
     "frage": "Wer gründete 1975 zusammen mit Paul Allen die Firma Microsoft?",
-    "optionen": [
-      "Bill Gates",
-      "Steve Jobs",
-      "Steve Wozniak",
-      "Larry Page"
-    ],
+    "optionen": ["Bill Gates", "Steve Jobs", "Steve Wozniak", "Larry Page"],
     "richtig": 0,
     "erklaerung": "Jobs und Wozniak gründeten Apple, Larry Page Google."
   },
@@ -2936,12 +2291,7 @@
     "quelle": "World Economic Forum",
     "thema": "Wirtschaft",
     "frage": "Wo trifft sich jedes Jahr im Januar das Weltwirtschaftsforum?",
-    "optionen": [
-      "In St. Moritz",
-      "In Zermatt",
-      "In Gstaad",
-      "In Davos"
-    ],
+    "optionen": ["In St. Moritz", "In Zermatt", "In Gstaad", "In Davos"],
     "richtig": 3,
     "erklaerung": "Das Treffen von Politik und Wirtschaft gibt es seit 1971."
   }

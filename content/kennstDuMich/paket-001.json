@@ -9,10 +9,7 @@
     "tags": [],
     "version": 1,
     "frage": "Urlaub: lieber Strand oder Berge?",
-    "optionen": [
-      "Strand",
-      "Berge"
-    ]
+    "optionen": ["Strand", "Berge"]
   },
   {
     "id": "kdm-000002",
@@ -24,10 +21,7 @@
     "tags": [],
     "version": 1,
     "frage": "Frühstück: lieber süß oder herzhaft?",
-    "optionen": [
-      "Süß",
-      "Herzhaft"
-    ]
+    "optionen": ["Süß", "Herzhaft"]
   },
   {
     "id": "kdm-000003",
@@ -39,10 +33,7 @@
     "tags": [],
     "version": 1,
     "frage": "Bist du eher Frühaufsteher oder Nachteule?",
-    "optionen": [
-      "Frühaufsteher",
-      "Nachteule"
-    ]
+    "optionen": ["Frühaufsteher", "Nachteule"]
   },
   {
     "id": "kdm-000004",
@@ -54,10 +45,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber Hund oder Katze?",
-    "optionen": [
-      "Hund",
-      "Katze"
-    ]
+    "optionen": ["Hund", "Katze"]
   },
   {
     "id": "kdm-000005",
@@ -69,10 +57,7 @@
     "tags": [],
     "version": 1,
     "frage": "Pizza: lieber mit Ananas oder ohne?",
-    "optionen": [
-      "Mit Ananas",
-      "Bloß ohne"
-    ]
+    "optionen": ["Mit Ananas", "Bloß ohne"]
   },
   {
     "id": "kdm-000006",
@@ -84,10 +69,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber eine Woche ohne Handy oder eine Woche ohne Süßes?",
-    "optionen": [
-      "Ohne Handy",
-      "Ohne Süßes"
-    ]
+    "optionen": ["Ohne Handy", "Ohne Süßes"]
   },
   {
     "id": "kdm-000007",
@@ -99,10 +81,7 @@
     "tags": [],
     "version": 1,
     "frage": "Kino: lieber Horrorfilm oder Liebesfilm?",
-    "optionen": [
-      "Horrorfilm",
-      "Liebesfilm"
-    ]
+    "optionen": ["Horrorfilm", "Liebesfilm"]
   },
   {
     "id": "kdm-000008",
@@ -114,10 +93,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber im Sommer schwitzen oder im Winter frieren?",
-    "optionen": [
-      "Schwitzen",
-      "Frieren"
-    ]
+    "optionen": ["Schwitzen", "Frieren"]
   },
   {
     "id": "kdm-000009",
@@ -129,10 +105,7 @@
     "tags": [],
     "version": 1,
     "frage": "Wenn du die Wahl hättest: lieber fliegen können oder unsichtbar sein?",
-    "optionen": [
-      "Fliegen",
-      "Unsichtbar"
-    ]
+    "optionen": ["Fliegen", "Unsichtbar"]
   },
   {
     "id": "kdm-000010",
@@ -144,10 +117,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber Party mit vielen Leuten oder Abend mit zwei Freunden?",
-    "optionen": [
-      "Große Party",
-      "Kleine Runde"
-    ]
+    "optionen": ["Große Party", "Kleine Runde"]
   },
   {
     "id": "kdm-000011",
@@ -159,10 +129,7 @@
     "tags": [],
     "version": 1,
     "frage": "Packst du für den Urlaub lieber Wochen vorher oder in letzter Minute?",
-    "optionen": [
-      "Wochen vorher",
-      "Letzte Minute"
-    ]
+    "optionen": ["Wochen vorher", "Letzte Minute"]
   },
   {
     "id": "kdm-000012",
@@ -174,10 +141,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber Buch lesen oder Hörbuch hören?",
-    "optionen": [
-      "Lesen",
-      "Hören"
-    ]
+    "optionen": ["Lesen", "Hören"]
   },
   {
     "id": "kdm-000013",
@@ -189,10 +153,7 @@
     "tags": [],
     "version": 1,
     "frage": "Nudeln oder Reis, wenn du nur eins für immer essen dürftest?",
-    "optionen": [
-      "Nudeln",
-      "Reis"
-    ]
+    "optionen": ["Nudeln", "Reis"]
   },
   {
     "id": "kdm-000014",
@@ -204,10 +165,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber in die Vergangenheit reisen oder in die Zukunft?",
-    "optionen": [
-      "Vergangenheit",
-      "Zukunft"
-    ]
+    "optionen": ["Vergangenheit", "Zukunft"]
   },
   {
     "id": "kdm-000015",
@@ -219,10 +177,7 @@
     "tags": [],
     "version": 1,
     "frage": "Duschen: lieber morgens oder abends?",
-    "optionen": [
-      "Morgens",
-      "Abends"
-    ]
+    "optionen": ["Morgens", "Abends"]
   },
   {
     "id": "kdm-000016",
@@ -234,10 +189,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber Achterbahn fahren oder Riesenrad?",
-    "optionen": [
-      "Achterbahn",
-      "Riesenrad"
-    ]
+    "optionen": ["Achterbahn", "Riesenrad"]
   },
   {
     "id": "kdm-000017",
@@ -249,10 +201,7 @@
     "tags": [],
     "version": 1,
     "frage": "Bei einem Spiel: lieber gewinnen mit Glück oder knapp verlieren nach einem großen Kampf?",
-    "optionen": [
-      "Glücklich gewinnen",
-      "Stolz verlieren"
-    ]
+    "optionen": ["Glücklich gewinnen", "Stolz verlieren"]
   },
   {
     "id": "kdm-000018",
@@ -264,10 +213,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber Stadt oder Land, wenn du morgen umziehen müsstest?",
-    "optionen": [
-      "Stadt",
-      "Land"
-    ]
+    "optionen": ["Stadt", "Land"]
   },
   {
     "id": "kdm-000019",
@@ -279,10 +225,7 @@
     "tags": [],
     "version": 1,
     "frage": "Schokolade: lieber Vollmilch oder Zartbitter?",
-    "optionen": [
-      "Vollmilch",
-      "Zartbitter"
-    ]
+    "optionen": ["Vollmilch", "Zartbitter"]
   },
   {
     "id": "kdm-000020",
@@ -294,10 +237,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber zu früh kommen oder zu spät?",
-    "optionen": [
-      "Zu früh",
-      "Zu spät"
-    ]
+    "optionen": ["Zu früh", "Zu spät"]
   },
   {
     "id": "kdm-000021",
@@ -309,10 +249,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber alle Sprachen sprechen können oder mit Tieren reden?",
-    "optionen": [
-      "Alle Sprachen",
-      "Mit Tieren reden"
-    ]
+    "optionen": ["Alle Sprachen", "Mit Tieren reden"]
   },
   {
     "id": "kdm-000022",
@@ -324,10 +261,7 @@
     "tags": [],
     "version": 1,
     "frage": "Geschenke: lieber selbst aussuchen oder überraschen lassen?",
-    "optionen": [
-      "Selbst aussuchen",
-      "Überraschen lassen"
-    ]
+    "optionen": ["Selbst aussuchen", "Überraschen lassen"]
   },
   {
     "id": "kdm-000023",
@@ -339,10 +273,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber ein Jahr lang nur Regen oder ein Jahr lang keinen Urlaub?",
-    "optionen": [
-      "Nur Regen",
-      "Kein Urlaub"
-    ]
+    "optionen": ["Nur Regen", "Kein Urlaub"]
   },
   {
     "id": "kdm-000024",
@@ -354,10 +285,7 @@
     "tags": [],
     "version": 1,
     "frage": "Eis: lieber in der Waffel oder im Becher?",
-    "optionen": [
-      "Waffel",
-      "Becher"
-    ]
+    "optionen": ["Waffel", "Becher"]
   },
   {
     "id": "kdm-000025",
@@ -369,10 +297,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber selbst kochen oder bekocht werden?",
-    "optionen": [
-      "Selbst kochen",
-      "Bekocht werden"
-    ]
+    "optionen": ["Selbst kochen", "Bekocht werden"]
   },
   {
     "id": "kdm-000026",
@@ -384,10 +309,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber Superheld oder Bösewicht im Film spielen?",
-    "optionen": [
-      "Superheld",
-      "Bösewicht"
-    ]
+    "optionen": ["Superheld", "Bösewicht"]
   },
   {
     "id": "kdm-000027",
@@ -398,11 +320,8 @@
     "sprache": "de",
     "tags": [],
     "version": 1,
-    "frage": "Wenn es drauf ankommt: eher Kopf oder Bauch?",
-    "optionen": [
-      "Kopf",
-      "Bauch"
-    ]
+    "frage": "Wenn es darauf ankommt: eher Kopf oder Bauch?",
+    "optionen": ["Kopf", "Bauch"]
   },
   {
     "id": "kdm-000028",
@@ -414,10 +333,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber Zelt oder Hotel?",
-    "optionen": [
-      "Zelt",
-      "Hotel"
-    ]
+    "optionen": ["Zelt", "Hotel"]
   },
   {
     "id": "kdm-000029",
@@ -429,10 +345,7 @@
     "tags": [],
     "version": 1,
     "frage": "Musik beim Autofahren: lieber laut mitsingen oder leise im Hintergrund?",
-    "optionen": [
-      "Laut mitsingen",
-      "Leise"
-    ]
+    "optionen": ["Laut mitsingen", "Leise"]
   },
   {
     "id": "kdm-000030",
@@ -444,10 +357,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber Brettspiel oder Videospiel?",
-    "optionen": [
-      "Brettspiel",
-      "Videospiel"
-    ]
+    "optionen": ["Brettspiel", "Videospiel"]
   },
   {
     "id": "kdm-000031",
@@ -459,10 +369,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber für einen Tag berühmt sein oder für immer unbekannt reich?",
-    "optionen": [
-      "Einen Tag berühmt",
-      "Unbekannt reich"
-    ]
+    "optionen": ["Einen Tag berühmt", "Unbekannt reich"]
   },
   {
     "id": "kdm-000032",
@@ -473,11 +380,8 @@
     "sprache": "de",
     "tags": [],
     "version": 1,
-    "frage": "Pommes: lieber mit Ketchup oder mit Mayo?",
-    "optionen": [
-      "Ketchup",
-      "Mayo"
-    ]
+    "frage": "Pommes: lieber mit Ketchup oder mit Mayonnaise?",
+    "optionen": ["Ketchup", "Mayonnaise"]
   },
   {
     "id": "kdm-000033",
@@ -489,10 +393,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber Sonnenaufgang oder Sonnenuntergang?",
-    "optionen": [
-      "Sonnenaufgang",
-      "Sonnenuntergang"
-    ]
+    "optionen": ["Sonnenaufgang", "Sonnenuntergang"]
   },
   {
     "id": "kdm-000034",
@@ -504,10 +405,7 @@
     "tags": [],
     "version": 1,
     "frage": "Wenn du im Lotto gewinnst: eher alles sparen oder sofort losgehen und kaufen?",
-    "optionen": [
-      "Sparen",
-      "Sofort kaufen"
-    ]
+    "optionen": ["Sparen", "Sofort kaufen"]
   },
   {
     "id": "kdm-000035",
@@ -519,10 +417,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber Ordnung auf dem Schreibtisch oder kreatives Chaos?",
-    "optionen": [
-      "Ordnung",
-      "Chaos"
-    ]
+    "optionen": ["Ordnung", "Chaos"]
   },
   {
     "id": "kdm-000036",
@@ -534,10 +429,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber Fußball schauen oder selbst Fußball spielen?",
-    "optionen": [
-      "Schauen",
-      "Selbst spielen"
-    ]
+    "optionen": ["Schauen", "Selbst spielen"]
   },
   {
     "id": "kdm-000037",
@@ -549,10 +441,7 @@
     "tags": [],
     "version": 1,
     "frage": "Wenn ein Film schlecht ist: bis zum Ende schauen oder sofort abbrechen?",
-    "optionen": [
-      "Bis zum Ende",
-      "Sofort abbrechen"
-    ]
+    "optionen": ["Bis zum Ende", "Sofort abbrechen"]
   },
   {
     "id": "kdm-000038",
@@ -564,10 +453,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber Weihnachten oder Geburtstag?",
-    "optionen": [
-      "Weihnachten",
-      "Geburtstag"
-    ]
+    "optionen": ["Weihnachten", "Geburtstag"]
   },
   {
     "id": "kdm-000039",
@@ -579,10 +465,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber am Meer wohnen oder an einem See?",
-    "optionen": [
-      "Meer",
-      "See"
-    ]
+    "optionen": ["Meer", "See"]
   },
   {
     "id": "kdm-000040",
@@ -594,10 +477,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber Sprachnachricht schicken oder tippen?",
-    "optionen": [
-      "Sprachnachricht",
-      "Tippen"
-    ]
+    "optionen": ["Sprachnachricht", "Tippen"]
   },
   {
     "id": "kdm-000041",
@@ -608,11 +488,8 @@
     "sprache": "de",
     "tags": [],
     "version": 1,
-    "frage": "Bei Streit: lieber sofort klären oder erst eine Nacht drüber schlafen?",
-    "optionen": [
-      "Sofort klären",
-      "Drüber schlafen"
-    ]
+    "frage": "Bei Streit: lieber sofort klären oder erst eine Nacht darüber schlafen?",
+    "optionen": ["Sofort klären", "Darüber schlafen"]
   },
   {
     "id": "kdm-000042",
@@ -624,10 +501,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber Serie am Stück durchschauen oder jede Woche eine Folge?",
-    "optionen": [
-      "Am Stück",
-      "Eine pro Woche"
-    ]
+    "optionen": ["Am Stück", "Eine pro Woche"]
   },
   {
     "id": "kdm-000043",
@@ -639,10 +513,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber den perfekten Job mit wenig Geld oder einen langweiligen Job mit viel Geld?",
-    "optionen": [
-      "Perfekter Job",
-      "Viel Geld"
-    ]
+    "optionen": ["Perfekter Job", "Viel Geld"]
   },
   {
     "id": "kdm-000044",
@@ -653,11 +524,8 @@
     "sprache": "de",
     "tags": [],
     "version": 1,
-    "frage": "Lieber alleine verreisen oder nur mit Begleitung?",
-    "optionen": [
-      "Alleine",
-      "Mit Begleitung"
-    ]
+    "frage": "Lieber allein verreisen oder nur mit Begleitung?",
+    "optionen": ["Allein", "Mit Begleitung"]
   },
   {
     "id": "kdm-000045",
@@ -669,10 +537,7 @@
     "tags": [],
     "version": 1,
     "frage": "Beim Einkaufen: lieber mit Zettel oder spontan?",
-    "optionen": [
-      "Mit Zettel",
-      "Spontan"
-    ]
+    "optionen": ["Mit Zettel", "Spontan"]
   },
   {
     "id": "kdm-000046",
@@ -684,10 +549,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber ehrliche Kritik oder ein nettes Lob?",
-    "optionen": [
-      "Ehrliche Kritik",
-      "Nettes Lob"
-    ]
+    "optionen": ["Ehrliche Kritik", "Nettes Lob"]
   },
   {
     "id": "kdm-000047",
@@ -699,10 +561,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber Fahrrad oder Auto in der Stadt?",
-    "optionen": [
-      "Fahrrad",
-      "Auto"
-    ]
+    "optionen": ["Fahrrad", "Auto"]
   },
   {
     "id": "kdm-000048",
@@ -714,10 +573,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber Konzert in der ersten Reihe oder gemütlich auf einem Sitzplatz?",
-    "optionen": [
-      "Erste Reihe",
-      "Sitzplatz"
-    ]
+    "optionen": ["Erste Reihe", "Sitzplatz"]
   },
   {
     "id": "kdm-000049",
@@ -728,11 +584,8 @@
     "sprache": "de",
     "tags": [],
     "version": 1,
-    "frage": "Nachrichten: lieber morgens checken oder den ganzen Tag gar nicht?",
-    "optionen": [
-      "Morgens checken",
-      "Gar nicht"
-    ]
+    "frage": "Nachrichten: lieber morgens lesen oder den ganzen Tag gar nicht?",
+    "optionen": ["Morgens lesen", "Gar nicht"]
   },
   {
     "id": "kdm-000050",
@@ -744,10 +597,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber Wanderurlaub oder Städtereise?",
-    "optionen": [
-      "Wandern",
-      "Städtereise"
-    ]
+    "optionen": ["Wandern", "Städtereise"]
   },
   {
     "id": "kdm-000051",
@@ -759,10 +609,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber Spieleabend zu Hause oder Abend in einer Bar?",
-    "optionen": [
-      "Zu Hause",
-      "In einer Bar"
-    ]
+    "optionen": ["Zu Hause", "In einer Bar"]
   },
   {
     "id": "kdm-000052",
@@ -774,10 +621,7 @@
     "tags": [],
     "version": 1,
     "frage": "Wenn du ein Tier sein müsstest: lieber Adler oder Delfin?",
-    "optionen": [
-      "Adler",
-      "Delfin"
-    ]
+    "optionen": ["Adler", "Delfin"]
   },
   {
     "id": "kdm-000053",
@@ -789,10 +633,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber das Ende eines Buchs vorher kennen oder komplett überrascht werden?",
-    "optionen": [
-      "Ende kennen",
-      "Überrascht werden"
-    ]
+    "optionen": ["Ende kennen", "Überrascht werden"]
   },
   {
     "id": "kdm-000054",
@@ -804,10 +645,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber in einer Quizshow oder in einer Kochshow auftreten?",
-    "optionen": [
-      "Quizshow",
-      "Kochshow"
-    ]
+    "optionen": ["Quizshow", "Kochshow"]
   },
   {
     "id": "kdm-000055",
@@ -819,10 +657,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber Wein oder Bier?",
-    "optionen": [
-      "Wein",
-      "Bier"
-    ]
+    "optionen": ["Wein", "Bier"]
   },
   {
     "id": "kdm-000056",
@@ -834,10 +669,7 @@
     "tags": [],
     "version": 1,
     "frage": "Auf einer Party: lieber auf der Tanzfläche oder in der Küche?",
-    "optionen": [
-      "Tanzfläche",
-      "Küche"
-    ]
+    "optionen": ["Tanzfläche", "Küche"]
   },
   {
     "id": "kdm-000057",
@@ -849,10 +681,7 @@
     "tags": [],
     "version": 1,
     "frage": "Erstes Date: lieber Kino oder Abendessen?",
-    "optionen": [
-      "Kino",
-      "Abendessen"
-    ]
+    "optionen": ["Kino", "Abendessen"]
   },
   {
     "id": "kdm-000058",
@@ -864,10 +693,7 @@
     "tags": [],
     "version": 1,
     "frage": "Nach einer langen Nacht: lieber Katerfrühstück oder ausschlafen?",
-    "optionen": [
-      "Katerfrühstück",
-      "Ausschlafen"
-    ]
+    "optionen": ["Katerfrühstück", "Ausschlafen"]
   },
   {
     "id": "kdm-000059",
@@ -879,10 +705,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber Cocktail oder Schnaps?",
-    "optionen": [
-      "Cocktail",
-      "Schnaps"
-    ]
+    "optionen": ["Cocktail", "Schnaps"]
   },
   {
     "id": "kdm-000060",
@@ -894,10 +717,7 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber ein Wochenende ohne Plan oder alles durchgetaktet?",
-    "optionen": [
-      "Ohne Plan",
-      "Durchgetaktet"
-    ]
+    "optionen": ["Ohne Plan", "Durchgetaktet"]
   },
   {
     "id": "kdm-000061",
@@ -909,10 +729,7 @@
     "tags": [],
     "version": 1,
     "frage": "Bei der Rechnung im Restaurant: lieber getrennt oder einer zahlt alles?",
-    "optionen": [
-      "Getrennt",
-      "Einer zahlt alles"
-    ]
+    "optionen": ["Getrennt", "Einer zahlt alles"]
   },
   {
     "id": "kdm-000062",
@@ -924,9 +741,6 @@
     "tags": [],
     "version": 1,
     "frage": "Lieber im Karaoke singen oder nur zuhören?",
-    "optionen": [
-      "Singen",
-      "Zuhören"
-    ]
+    "optionen": ["Singen", "Zuhören"]
   }
 ]

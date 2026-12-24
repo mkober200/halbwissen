@@ -808,7 +808,7 @@
     "behauptung": "Ein Ladegerät in der Steckdose verbraucht auch dann etwas Strom, wenn kein Handy daran hängt.",
     "dass": "ein Ladegerät in der Steckdose auch dann etwas Strom verbraucht, wenn kein Handy daran hängt",
     "wahr": true,
-    "erklaerung": "Moderne Netzteile brauchen dafür sehr wenig, oft unter einem halben Watt. Bei vielen Geräten zusammen läppert es sich trotzdem."
+    "erklaerung": "Moderne Netzteile brauchen dafür sehr wenig, oft unter einem halben Watt. Bei vielen Geräten zusammen summiert es sich trotzdem."
   },
   {
     "id": "wou-919035",
@@ -868,7 +868,7 @@
     "behauptung": "Durch die Kamera vieler Handys kann man das unsichtbare Licht einer Fernbedienung sehen.",
     "dass": "man durch die Kamera vieler Handys das unsichtbare Licht einer Fernbedienung sehen kann",
     "wahr": true,
-    "erklaerung": "Die Fernbedienung sendet Infrarotlicht. Der Kamerasensor nimmt es als blinkenden Lichtpunkt wahr, so kann man prüfen, ob die Batterien noch gehen."
+    "erklaerung": "Die Fernbedienung sendet Infrarotlicht. Der Kamerasensor nimmt es als blinkenden Lichtpunkt wahr, so kann man prüfen, ob die Batterien noch funktionieren."
   },
   {
     "id": "wou-919039",

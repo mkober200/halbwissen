@@ -102,7 +102,7 @@
     "behauptung": "In Bayern isst man Weißwürste nach alter Tradition vor zwölf Uhr mittags.",
     "dass": "man in Bayern Weißwürste nach alter Tradition vor zwölf Uhr mittags isst",
     "wahr": true,
-    "erklaerung": "Es heißt, die Weißwurst dürfe das Zwölf-Uhr-Läuten nicht hören. Früher ohne Kühlung musste sie frisch gegessen werden."
+    "erklaerung": "Es heißt, die Weißwurst dürfe das Zwölf-Uhr-Läuten nicht hören. Früher, ohne Kühlung, musste sie frisch gegessen werden."
   },
   {
     "id": "wou-900308",
@@ -160,7 +160,7 @@
     "version": 1,
     "quelle": "Deutsches Lebensmittelbuch, Leitsätze für Fleisch und Fleischerzeugnisse",
     "behauptung": "Bayerischer Leberkäse enthält keine Leber.",
-    "dass": "Bayerischer Leberkäse keine Leber enthält",
+    "dass": "bayerischer Leberkäse keine Leber enthält",
     "wahr": true,
     "erklaerung": "Er besteht aus feinem Brät von Rind und Schwein. Außerhalb Bayerns muss „Leberkäse“ dagegen etwas Leber enthalten."
   },
@@ -252,7 +252,7 @@
     "behauptung": "Wackelpudding mit Gelatine wird mit frischer Ananas nicht fest.",
     "dass": "Wackelpudding mit Gelatine mit frischer Ananas nicht fest wird",
     "wahr": true,
-    "erklaerung": "Frische Ananas enthält das Enzym Bromelain, das Eiweiß spaltet, auch Gelatine. Aus der Dose klappt es, weil das Enzym beim Erhitzen zerstört wird."
+    "erklaerung": "Frische Ananas enthält das Enzym Bromelain, das Eiweiß spaltet, auch Gelatine. Aus der Dose funktioniert es, weil das Enzym beim Erhitzen zerstört wird."
   },
   {
     "id": "wou-900318",
@@ -913,7 +913,7 @@
     "behauptung": "Die Schärfe einer Chilischote steckt vor allem in den Kernen.",
     "dass": "die Schärfe einer Chilischote vor allem in den Kernen steckt",
     "wahr": false,
-    "erklaerung": "Das meiste Capsaicin sitzt in den hellen Scheidewänden, an denen die Kerne hängen. Die Kerne werden nur davon mit scharf."
+    "erklaerung": "Das meiste Capsaicin sitzt in den hellen Scheidewänden, an denen die Kerne hängen. Die Kerne werden nur dadurch ebenfalls scharf."
   },
   {
     "id": "wou-912042",

@@ -935,7 +935,7 @@
     "frage": "Was ist in einem Long Island Iced Tea nicht enthalten?",
     "optionen": ["Tee", "Wodka", "Gin", "Tequila"],
     "richtig": 0,
-    "erklaerung": "Der Name täuscht: Die Farbe kommt von Cola, Tee ist keiner drin."
+    "erklaerung": "Der Name täuscht: Die Farbe kommt von Cola, Tee ist keiner darin."
   },
   {
     "id": "fin-000159",

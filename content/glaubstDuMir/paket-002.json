@@ -267,7 +267,7 @@
     "behauptung": "Heißes Wasser gefriert immer schneller als kaltes.",
     "dass": "heißes Wasser immer schneller gefriert als kaltes",
     "wahr": false,
-    "erklaerung": "Das klappt nur manchmal und unter besonderen Bedingungen. Forscher streiten bis heute, ob es den Effekt wirklich gibt."
+    "erklaerung": "Das passiert nur manchmal und unter besonderen Bedingungen. Forscher streiten bis heute, ob es den Effekt wirklich gibt."
   },
   {
     "id": "wou-000105",
@@ -282,7 +282,7 @@
     "behauptung": "Für einen Teelöffel Honig arbeiten etwa zwölf Bienen ihr ganzes Leben lang.",
     "dass": "für einen Teelöffel Honig etwa zwölf Bienen ihr ganzes Leben lang arbeiten",
     "wahr": true,
-    "erklaerung": "Eine Arbeiterin sammelt in ihrem kurzen Leben nur etwa einen Zwölftel Teelöffel."
+    "erklaerung": "Eine Arbeiterin sammelt in ihrem kurzen Leben nur etwa ein Zwölftel Teelöffel."
   },
   {
     "id": "wou-000106",
@@ -1692,7 +1692,7 @@
     "behauptung": "Ab 30 Grad im Büro bekommt man in Deutschland hitzefrei.",
     "dass": "man in Deutschland ab 30 Grad im Büro hitzefrei bekommt",
     "wahr": false,
-    "erklaerung": "Einen Anspruch gibt es nicht. Der Chef muss dann aber etwas tun, zum Beispiel Lüften oder Getränke bereitstellen."
+    "erklaerung": "Einen Anspruch gibt es nicht. Der Chef muss dann aber etwas tun, zum Beispiel lüften oder Getränke bereitstellen."
   },
   {
     "id": "wou-000200",

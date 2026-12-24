@@ -344,7 +344,7 @@
     "frage": "Nach wie vielen Monaten muss ein Auto, das älter als drei Jahre ist, wieder zur Hauptuntersuchung?",
     "antwort": 24,
     "einheit": "Monate",
-    "zusatzfakt": "Neuwagen müssen erst nach 36 Monaten zum ersten Mal hin."
+    "zusatzfakt": "Neuwagen müssen erst nach 36 Monaten zum ersten Mal zur Hauptuntersuchung."
   },
   {
     "id": "sw-000724",
@@ -839,7 +839,7 @@
     "frage": "Wie viele Stunden am Tag schläft ein Neugeborenes ungefähr?",
     "antwort": 16,
     "einheit": "Stunden",
-    "zusatzfakt": "Es schläft aber selten länger als drei, vier Stunden am Stück."
+    "zusatzfakt": "Es schläft aber selten länger als drei bis vier Stunden am Stück."
   },
   {
     "id": "sw-000758",
@@ -1271,7 +1271,7 @@
     "tags": [],
     "version": 1,
     "quelle": "The Proclaimers, „I'm Gonna Be (500 Miles)“ (1988)",
-    "frage": "Wie viele Meilen würden die Proclaimers in ihrem Hit „I'm Gonna Be“ laufen, bevor sie noch einmal so viele drauflegen?",
+    "frage": "Wie viele Meilen würden die Proclaimers in ihrem Hit „I'm Gonna Be“ laufen, bevor sie noch einmal so viele anhängen?",
     "antwort": 500,
     "einheit": "Meilen",
     "zusatzfakt": "Das Lied läuft bis heute in vielen Fußballstadien."

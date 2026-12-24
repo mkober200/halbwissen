@@ -748,7 +748,7 @@
     "behauptung": "Beim Eisschnelllauf auf der 400-Meter-Bahn wechseln die Läufer in den Einzelrennen zu zweit in jeder Runde die Bahn.",
     "dass": "die Läufer beim Eisschnelllauf auf der 400-Meter-Bahn in den Einzelrennen zu zweit in jeder Runde die Bahn wechseln",
     "wahr": true,
-    "erklaerung": "Auf der Wechselgeraden tauscht innen gegen außen. So laufen am Ende beide genau gleich weit."
+    "erklaerung": "Auf der Wechselgeraden tauschen die Läufer innen und außen. So laufen am Ende beide genau gleich weit."
   },
   {
     "id": "wou-910031",
@@ -973,8 +973,8 @@
     "tags": ["paket:sport"],
     "version": 1,
     "quelle": "IFAB, Fußballregeln (Regel 10)",
-    "behauptung": "Beim Elfmeterschießen darf ein Spieler ein zweites Mal schießen, bevor alle Mitspieler dran waren.",
-    "dass": "beim Elfmeterschießen ein Spieler ein zweites Mal schießen darf, bevor alle Mitspieler dran waren",
+    "behauptung": "Beim Elfmeterschießen darf ein Spieler ein zweites Mal schießen, bevor alle Mitspieler an der Reihe waren.",
+    "dass": "beim Elfmeterschießen ein Spieler ein zweites Mal schießen darf, bevor alle Mitspieler an der Reihe waren",
     "wahr": false,
     "erklaerung": "Erst wenn alle berechtigten Spieler einmal geschossen haben, darf jemand ein zweites Mal antreten."
   },

@@ -1292,7 +1292,7 @@
       },
       {
         "frage": "Womit löscht man brennendes Fett in der Pfanne am besten?",
-        "optionen": ["Mit Wasser", "Deckel drauf", "Mit Mehl", "Mit Durchpusten"],
+        "optionen": ["Mit Wasser", "Mit einem Deckel", "Mit Mehl", "Mit Durchpusten"],
         "richtig": 1
       }
     ]
@@ -3919,7 +3919,7 @@
         "frage": "Welches Bild von Banksy zerschredderte sich 2018 direkt nach der Versteigerung teilweise selbst?",
         "optionen": [
           "Blumenwerfer",
-          "Kussende Polizisten",
+          "Küssende Polizisten",
           "Ratte mit Schirm",
           "Mädchen mit Ballon"
         ],

@@ -264,7 +264,7 @@
       "Das Kribbeln von eingeschlafenen Händen und Füßen",
       "Das Zittern der Lippen bei großer Kälte"
     ],
-    "erklaerung": "Von lateinisch „horrere“ (sich sträuben) und „pilus“ (Haar). Bei Tieren mit Fell plustert der Reflex auf, bei uns bleibt nur die Gänsehaut."
+    "erklaerung": "Von lateinisch „horrere“ (sich sträuben) und „pilus“ (Haar). Bei Tieren plustert der Reflex das Fell auf, bei uns bleibt nur die Gänsehaut."
   },
   {
     "id": "ew-000016",
@@ -480,7 +480,7 @@
       "Norddeutsch für einen Spaßvogel und Witzbold",
       "Norddeutsch für einen Wächter auf dem Leuchtturm"
     ],
-    "erklaerung": "Plattdeutsch: „Spök“ ist Spuk, „kieken“ heißt gucken. Besonders im Münsterland erzählte man sich von Menschen mit dem „zweiten Gesicht“."
+    "erklaerung": "Plattdeutsch: „Spök“ ist Spuk, „kieken“ heißt schauen. Besonders im Münsterland erzählte man sich von Menschen mit dem „zweiten Gesicht“."
   },
   {
     "id": "ew-000028",
@@ -1253,7 +1253,7 @@
     "antwort": "Das Kaufen von Büchern, die dann ungelesen liegen bleiben",
     "aliase": ["Ungelesene Bücherstapel", "Bücher stapeln"],
     "koeder": [
-      "Das Lesen eines dicken Buches in einem einzigen Rutsch",
+      "Das Lesen eines dicken Buches in einem einzigen Zug",
       "Das heimliche Lesen unter der Bettdecke mit Taschenlampe"
     ],
     "erklaerung": "Ein japanisches Wort aus „tsunde oku“ (aufstapeln und liegen lassen) und „doku“ (lesen)."

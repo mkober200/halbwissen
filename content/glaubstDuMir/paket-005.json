@@ -448,7 +448,7 @@
     "behauptung": "Rotkohl wird erst durch Essig oder Äpfel richtig rot.",
     "dass": "Rotkohl erst durch Essig oder Äpfel richtig rot wird",
     "wahr": true,
-    "erklaerung": "Sein Farbstoff wirkt wie ein Säure-Test: sauer wird er rot, ohne Säure eher blau. Darum heißt er in Süddeutschland auch Blaukraut."
+    "erklaerung": "Sein Farbstoff wirkt wie ein Säure-Test: Sauer wird er rot, ohne Säure eher blau. Darum heißt er in Süddeutschland auch Blaukraut."
   },
   {
     "id": "wou-000731",
@@ -716,7 +716,7 @@
     "version": 1,
     "quelle": "Internationales Olympisches Komitee",
     "behauptung": "Berlin hätte schon 1916 Olympische Spiele ausrichten sollen.",
-    "dass": "Berlin schon 1916 Olympische Spiele ausrichten sollte",
+    "dass": "Berlin schon 1916 Olympische Spiele hätte ausrichten sollen",
     "wahr": true,
     "erklaerung": "Die Spiele waren an Berlin vergeben, fielen aber wegen des Ersten Weltkriegs aus. Das Stadion dafür war schon gebaut."
   },
@@ -868,7 +868,7 @@
     "behauptung": "Ohne Raumanzug würde ein Mensch im Weltall innerhalb von Sekunden platzen.",
     "dass": "ein Mensch ohne Raumanzug im Weltall innerhalb von Sekunden platzen würde",
     "wahr": false,
-    "erklaerung": "Die Haut hält dicht. Man würde nach etwa 15 Sekunden bewusstlos, aber nicht explodieren."
+    "erklaerung": "Die Haut hält dicht. Man würde nach etwa 15 Sekunden bewusstlos werden, aber nicht explodieren."
   },
   {
     "id": "wou-000759",

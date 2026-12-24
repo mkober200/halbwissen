@@ -15,80 +15,52 @@
       {
         "rang": 1,
         "antwort": "Sully Prudhomme",
-        "aliase": [
-          "Prudhomme",
-          "René Sully Prudhomme"
-        ]
+        "aliase": ["Prudhomme", "René Sully Prudhomme"]
       },
       {
         "rang": 2,
         "antwort": "Theodor Mommsen",
-        "aliase": [
-          "Mommsen"
-        ]
+        "aliase": ["Mommsen"]
       },
       {
         "rang": 3,
         "antwort": "Bjørnstjerne Bjørnson",
-        "aliase": [
-          "Bjørnson",
-          "Björnson",
-          "Bjornson"
-        ]
+        "aliase": ["Bjørnson", "Björnson", "Bjornson"]
       },
       {
         "rang": 4,
         "antwort": "Frédéric Mistral",
-        "aliase": [
-          "Mistral",
-          "Frederic Mistral"
-        ]
+        "aliase": ["Mistral", "Frederic Mistral"]
       },
       {
         "rang": 5,
         "antwort": "José Echegaray",
-        "aliase": [
-          "Echegaray",
-          "Jose Echegaray"
-        ]
+        "aliase": ["Echegaray", "Jose Echegaray"]
       },
       {
         "rang": 6,
         "antwort": "Henryk Sienkiewicz",
-        "aliase": [
-          "Sienkiewicz"
-        ]
+        "aliase": ["Sienkiewicz"]
       },
       {
         "rang": 7,
         "antwort": "Giosuè Carducci",
-        "aliase": [
-          "Carducci",
-          "Giosue Carducci"
-        ]
+        "aliase": ["Carducci", "Giosue Carducci"]
       },
       {
         "rang": 8,
         "antwort": "Rudyard Kipling",
-        "aliase": [
-          "Kipling"
-        ]
+        "aliase": ["Kipling"]
       },
       {
         "rang": 9,
         "antwort": "Rudolf Eucken",
-        "aliase": [
-          "Eucken"
-        ]
+        "aliase": ["Eucken"]
       },
       {
         "rang": 10,
         "antwort": "Selma Lagerlöf",
-        "aliase": [
-          "Lagerlöf",
-          "Lagerlof",
-          "Selma Lagerlof"
-        ]
+        "aliase": ["Lagerlöf", "Lagerlof", "Selma Lagerlof"]
       }
     ]
   },
@@ -108,84 +80,52 @@
       {
         "rang": 1,
         "antwort": "Arno Geiger",
-        "aliase": [
-          "Geiger",
-          "Es geht uns gut"
-        ]
+        "aliase": ["Geiger", "Es geht uns gut"]
       },
       {
         "rang": 2,
         "antwort": "Katharina Hacker",
-        "aliase": [
-          "Hacker",
-          "Die Habenichtse"
-        ]
+        "aliase": ["Hacker", "Die Habenichtse"]
       },
       {
         "rang": 3,
         "antwort": "Julia Franck",
-        "aliase": [
-          "Franck",
-          "Die Mittagsfrau"
-        ]
+        "aliase": ["Franck", "Die Mittagsfrau"]
       },
       {
         "rang": 4,
         "antwort": "Uwe Tellkamp",
-        "aliase": [
-          "Tellkamp",
-          "Der Turm"
-        ]
+        "aliase": ["Tellkamp", "Der Turm"]
       },
       {
         "rang": 5,
         "antwort": "Kathrin Schmidt",
-        "aliase": [
-          "Schmidt",
-          "Du stirbst nicht"
-        ]
+        "aliase": ["Schmidt", "Du stirbst nicht"]
       },
       {
         "rang": 6,
         "antwort": "Melinda Nadj Abonji",
-        "aliase": [
-          "Nadj Abonji",
-          "Abonji",
-          "Tauben fliegen auf"
-        ]
+        "aliase": ["Nadj Abonji", "Abonji", "Tauben fliegen auf"]
       },
       {
         "rang": 7,
         "antwort": "Eugen Ruge",
-        "aliase": [
-          "Ruge",
-          "In Zeiten des abnehmenden Lichts"
-        ]
+        "aliase": ["Ruge", "In Zeiten des abnehmenden Lichts"]
       },
       {
         "rang": 8,
         "antwort": "Ursula Krechel",
-        "aliase": [
-          "Krechel",
-          "Landgericht"
-        ]
+        "aliase": ["Krechel", "Landgericht"]
       },
       {
         "rang": 9,
         "antwort": "Terézia Mora",
-        "aliase": [
-          "Mora",
-          "Terezia Mora",
-          "Das Ungeheuer"
-        ]
+        "aliase": ["Mora", "Terezia Mora", "Das Ungeheuer"]
       },
       {
         "rang": 10,
         "antwort": "Lutz Seiler",
-        "aliase": [
-          "Seiler",
-          "Kruso"
-        ]
+        "aliase": ["Seiler", "Kruso"]
       }
     ]
   },
@@ -205,42 +145,27 @@
       {
         "rang": 1,
         "antwort": "Dämonen und Wunder",
-        "aliase": [
-          "Dheepan",
-          "Dämonen und Wunder – Dheepan"
-        ]
+        "aliase": ["Dheepan", "Dämonen und Wunder – Dheepan"]
       },
       {
         "rang": 2,
         "antwort": "Ich, Daniel Blake",
-        "aliase": [
-          "I, Daniel Blake",
-          "Daniel Blake"
-        ]
+        "aliase": ["I, Daniel Blake", "Daniel Blake"]
       },
       {
         "rang": 3,
         "antwort": "The Square",
-        "aliase": [
-          "Square"
-        ]
+        "aliase": ["Square"]
       },
       {
         "rang": 4,
         "antwort": "Shoplifters",
-        "aliase": [
-          "Shoplifters – Familienbande",
-          "Familienbande",
-          "Manbiki Kazoku"
-        ]
+        "aliase": ["Shoplifters – Familienbande", "Familienbande", "Manbiki Kazoku"]
       },
       {
         "rang": 5,
         "antwort": "Parasite",
-        "aliase": [
-          "Gisaengchung",
-          "Parasit"
-        ]
+        "aliase": ["Gisaengchung", "Parasit"]
       },
       {
         "rang": 6,
@@ -250,17 +175,12 @@
       {
         "rang": 7,
         "antwort": "Triangle of Sadness",
-        "aliase": [
-          "Triangle"
-        ]
+        "aliase": ["Triangle"]
       },
       {
         "rang": 8,
         "antwort": "Anatomie eines Falls",
-        "aliase": [
-          "Anatomy of a Fall",
-          "Anatomie d’une chute"
-        ]
+        "aliase": ["Anatomy of a Fall", "Anatomie d’une chute"]
       },
       {
         "rang": 9,
@@ -270,10 +190,7 @@
       {
         "rang": 10,
         "antwort": "Ein einfacher Unfall",
-        "aliase": [
-          "It Was Just an Accident",
-          "Un simple accident"
-        ]
+        "aliase": ["It Was Just an Accident", "Un simple accident"]
       }
     ]
   }

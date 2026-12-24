@@ -117,7 +117,7 @@
     "frage": "Wie viele Meter hoch ist das Brandenburger Tor mit der Quadriga?",
     "antwort": 26,
     "einheit": "Meter",
-    "zusatzfakt": "Die Quadriga oben drauf ist rund 5 Meter hoch."
+    "zusatzfakt": "Die Quadriga auf dem Tor ist rund 5 Meter hoch."
   },
   {
     "id": "sw-000409",
@@ -234,7 +234,7 @@
     "tags": [],
     "version": 1,
     "quelle": "NASA, Sun Fact Sheet",
-    "frage": "Wie weit ist unser Planet im Schnitt von der Sonne weg, gerechnet in Millionen Kilometern?",
+    "frage": "Wie weit ist unser Planet im Schnitt von der Sonne entfernt, gerechnet in Millionen Kilometern?",
     "antwort": 150,
     "einheit": "Millionen Kilometer",
     "zusatzfakt": "Ihr Licht braucht dafür gut 8 Minuten."
@@ -1553,7 +1553,7 @@
     "frage": "Wie viele Meter hoch ist das Atomium in Brüssel?",
     "antwort": 102,
     "einheit": "Meter",
-    "zusatzfakt": "Es zeigt ein Eisenkristall, 165 Milliarden Mal vergrößert."
+    "zusatzfakt": "Es zeigt einen Eisenkristall, 165 Milliarden Mal vergrößert."
   },
   {
     "id": "sw-000506",
@@ -1675,7 +1675,7 @@
     "frage": "Wie viele Kilogramm Freigepäck darf man bei Lufthansa in der Economy auf Langstrecke aufgeben?",
     "antwort": 23,
     "einheit": "Kilogramm",
-    "zusatzfakt": "Wer mehr dabei hat, zahlt drauf.",
+    "zusatzfakt": "Wer mehr dabeihat, zahlt einen Aufpreis.",
     "stand": 2025
   },
   {
