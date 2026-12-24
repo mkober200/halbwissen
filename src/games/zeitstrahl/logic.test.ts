@@ -138,7 +138,7 @@ describe('Zeitstrahl (SPEC 6.2, DECISIONS.md)', () => {
     z = serie(z, 's3', () => false);
     expect(z.schritt).toBe('aufloesung');
     expect(z.ergebnis).toMatchObject({
-      anzahl: { s1: 6, s2: 4, s3: 1 },
+      anzahl: { s1: 5, s2: 3, s3: 0 },
       erste: ['s1'],
       // s2 ist Zweiter: +150, Wette auf s3 (50) verloren. s3 hat nichts richtig: kein Platz.
       chips: { s1: 300 + 100, s2: 150 - 50 },
@@ -156,7 +156,7 @@ describe('Zeitstrahl (SPEC 6.2, DECISIONS.md)', () => {
     z = serie(z, 's2', (i) => i < 2);
     z = serie(z, 's3', () => false);
     expect(z.schritt).toBe('aufloesung');
-    expect(z.ergebnis).toMatchObject({ anzahl: { s1: 3, s2: 3, s3: 1 }, erste: ['s1', 's2'] });
+    expect(z.ergebnis).toMatchObject({ anzahl: { s1: 2, s2: 2, s3: 0 }, erste: ['s1', 's2'] });
     // (300 + 150) : 2 = 225 je.
     expect(z.ergebnis!.chips).toEqual({ s1: 225, s2: 225 });
   });
@@ -169,7 +169,7 @@ describe('Zeitstrahl (SPEC 6.2, DECISIONS.md)', () => {
     ]).zustand;
     for (const id of ['s1', 's2', 's3']) z = serie(z, id, () => false);
     expect(z.schritt).toBe('aufloesung');
-    expect(z.ergebnis).toMatchObject({ anzahl: { s1: 1, s2: 1, s3: 1 }, erste: [] });
+    expect(z.ergebnis).toMatchObject({ anzahl: { s1: 0, s2: 0, s3: 0 }, erste: [] });
     expect(z.ergebnis!.chips).toEqual({ s1: -100 });
     expect(postenAbweichung(z.ergebnis!.chips, z.ergebnis!.posten)).toBeNull();
   });
@@ -202,7 +202,7 @@ describe('Zeitstrahl (SPEC 6.2, DECISIONS.md)', () => {
       z = lege(z, 's1', true);
     }
     expect(z.schritt).toBe('aufloesung');
-    expect(z.ergebnis).toMatchObject({ anzahl: { s1: 6, s2: 1, s3: 3 }, erste: ['s1'] });
+    expect(z.ergebnis).toMatchObject({ anzahl: { s1: 5, s2: 0, s3: 2 }, erste: ['s1'] });
   });
 
   it('lässt einen entfernten Spieler weg und macht weiter', () => {

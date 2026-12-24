@@ -354,9 +354,10 @@ export function sende(aktion: PartieAktion): Ergebnis<PartieZustand> {
 export async function revanche(): Promise<Ergebnis<PartieZustand>> {
   const { einrichtung, zustand } = usePartieStore.getState();
   if (!einrichtung) return fehler('keine-partie');
-  // Wer in der Partie entfernt wurde, ist bei der Revanche nicht dabei; Nachrücker schon.
+  // Wer in der Partie entfernt wurde, ist bei der Revanche nicht dabei; Nachrücker schon, auch wer
+  // erst zum Finale kam und nur zugeschaut hat.
   const spieler = zustand
-    ? zustand.spieler.map(({ id, name, avatar }) => ({ id, name, avatar }))
+    ? [...zustand.spieler, ...zustand.wartend].map(({ id, name, avatar }) => ({ id, name, avatar }))
     : einrichtung.spieler;
   return starteEinHandyPartie({ ...einrichtung, spieler });
 }

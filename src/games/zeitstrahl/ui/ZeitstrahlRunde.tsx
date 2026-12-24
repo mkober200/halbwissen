@@ -324,7 +324,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
           const gespielt = (z.wuerfe[id]?.length ?? 0) > 0;
           const teile = [
             gespielt
-              ? t('zeitstrahl.anzahl', { anzahl: e.anzahl[id] ?? 0 })
+              ? t('zeitstrahl.anzahl', { count: e.anzahl[id] ?? 0 })
               : t('zeitstrahl.nichtGespielt'),
           ];
           const zuWette = wettText(t, spieler, z.wetten[id], e.erste);

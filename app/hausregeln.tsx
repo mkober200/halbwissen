@@ -373,7 +373,7 @@ function RundenRegler({
         </Schrift>
         <Schrift art="klein" gedaempft mittig>
           {finale
-            ? t('hausregeln.rundenMitFinale', { anzahl: wert - 1 })
+            ? t('hausregeln.rundenMitFinale', { count: wert - 1 })
             : t('hausregeln.rundenOhneFinale', { anzahl: wert })}
         </Schrift>
       </View>

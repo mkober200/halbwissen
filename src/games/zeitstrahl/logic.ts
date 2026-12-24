@@ -154,14 +154,14 @@ export const richtigGelegt = (z: ZeitstrahlZustand, id: SpielerId) =>
   (z.wuerfe[id] ?? []).filter((w) => w.richtig).length;
 
 function aufloesen(z: ZeitstrahlZustand): Schrittergebnis<ZeitstrahlZustand> {
-  const werte = Object.fromEntries(z.teilnehmer.map((id) => [id, anzahl(z, id)]));
+  // Gezählt werden nur richtig gelegte Ereignisse, ohne das Start-Ereignis (Lobby-Test 24.12.:
+  // vorher stand „6 Ereignisse“ bei 5 Treffern und „1 Ereignisse“ bei keinem).
+  const werte = Object.fromEntries(z.teilnehmer.map((id) => [id, richtigGelegt(z, id)]));
   // Chips nach Platz wie bei Höher oder tiefer (DECISIONS.md „Zeitstrahl: Chips nach Platz“;
   // vorher nur der Beste). Wer kein Ereignis richtig gelegt hat, hat nur
   // sein Start-Ereignis und bekommt keinen Platz (DECISIONS.md „Zeitstrahl: nur richtig gelegte
   // Ereignisse zählen“); liegt niemand richtig, gibt es keinen Sieger.
-  const mitTreffer = Object.fromEntries(
-    Object.entries(werte).filter(([id]) => richtigGelegt(z, id) > 0),
-  );
+  const mitTreffer = Object.fromEntries(Object.entries(werte).filter(([, n]) => n > 0));
   const staffel = werteStaffel(mitTreffer, {
     sieger: ZEITSTRAHL.siegerBonus,
     kleinerBesser: false,

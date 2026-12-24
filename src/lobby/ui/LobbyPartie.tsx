@@ -5,7 +5,7 @@ import { BackHandler, KeyboardAvoidingView, Modal, Platform, StyleSheet, View } 
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { doppelterEinsatz, halbierteZeit, JOKER_TYPEN } from '@/engine/joker';
-import { chaosDerRunde, nochNichtBereit } from '@/engine/partie';
+import { chaosDerRunde, neuerSpielerSpieltNochMit, nochNichtBereit } from '@/engine/partie';
 import type { PartieAktion, PartieZustand } from '@/engine/partie';
 import type { OeffentlichePartie } from '@/engine/sicht';
 import type { FinaleAnsicht, FinaleEigenes } from '@/games/finale/logic';
@@ -187,8 +187,8 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
     : [...partie.wartend, ...(partie.abwesend ?? [])].find(
         (s) => s.id === ich && s.chips !== undefined,
       );
-  // Neu im Raum, während schon gespielt wird: Er steigt beim nächsten Spiel ein, im letzten Spiel
-  // erst bei der Revanche (Lobby-Test 24.12.: vorher ohne Hinweis).
+  // Neu im Raum, während schon gespielt wird: Er steigt beim nächsten Spiel ein, ins Finale nie,
+  // dann erst bei der Revanche (Lobby-Test 24.12.: vorher ohne Hinweis).
   const nachruecker =
     !selbst && !aussetzer && partie.wartend.some((s) => s.id === ich && s.chips === undefined);
   const bestiehlt = partie.spieler.find((s) => s.id === sicht.privat?.joker.bestiehlt);
@@ -388,7 +388,11 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
               <View style={styles.hinweis}>
                 <Banner
                   art="info"
-                  text={t(letztesSpielLaeuft ? 'lobby.nachrueckerEnde' : 'lobby.nachruecker')}
+                  text={t(
+                    neuerSpielerSpieltNochMit(partie)
+                      ? 'lobby.nachruecker'
+                      : 'lobby.nachrueckerEnde',
+                  )}
                   testID="lobby-nachruecker"
                 />
               </View>

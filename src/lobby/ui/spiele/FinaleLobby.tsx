@@ -42,7 +42,7 @@ export function FinaleLobby({ ansicht, eigenes, ich, spieler, pausiert, frist, s
           {t('finale.themaTitel')}
         </Schrift>
         <Schrift art="logo">{ansicht.thema}</Schrift>
-        <Schrift>{t('finale.themaText')}</Schrift>
+        <Schrift>{t('finale.themaTextLobby')}</Schrift>
         <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
       </Block>
     );

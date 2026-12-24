@@ -4,6 +4,7 @@ import {
   chipsVon,
   endeNachFinale,
   neuePartie,
+  neuerSpielerSpieltNochMit,
   oeffentlicherZustand,
   type PartieAktion,
   type PartieZustand,
@@ -298,6 +299,32 @@ describe('Host-Menü (SPEC 4.6)', () => {
       { typ: 'losGehts' },
     );
     expect(runde2.spieler.find((s) => s.id === 'n')?.chips).toBe(800);
+  });
+
+  it('lässt Neue nicht ins Finale einsteigen: Sie schauen zu und bleiben für die Revanche', () => {
+    const z = partie(3);
+    const vorFinale: PartieZustand = { ...z, rundeIndex: z.plan.length - 1 };
+    expect(vorFinale.plan[vorFinale.rundeIndex]?.id).toBe('finale');
+    expect(neuerSpielerSpieltNochMit(z)).toBe(true);
+    expect(neuerSpielerSpieltNochMit(vorFinale)).toBe(false);
+    const finale = tu(
+      vorFinale,
+      { typ: 'spielerHinzufuegen', spieler: { id: 'n', name: 'Neu', avatar: null } },
+      { typ: 'losGehts' },
+    );
+    expect(finale.phase).toBe('spiel');
+    expect(finale.spieler.map((s) => s.id)).not.toContain('n');
+    expect(finale.wartend.map((s) => s.id)).toEqual(['n']);
+    // Wer nur offline war, kommt auch im Finale mit seinen Chips zurück.
+    const zurueck = tu(
+      {
+        ...vorFinale,
+        spieler: vorFinale.spieler.slice(1),
+        wartend: [{ ...vorFinale.spieler[0]!, chips: 640 }],
+      },
+      { typ: 'losGehts' },
+    );
+    expect(zurueck.spieler.find((s) => s.id === vorFinale.spieler[0]!.id)?.chips).toBe(640);
   });
 
   it('lehnt doppelte Namen und mehr als 12 Spieler ab', () => {

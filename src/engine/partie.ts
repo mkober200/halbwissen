@@ -488,6 +488,25 @@ function mitRueckkehrern(z: PartieZustand): PartieZustand {
   };
 }
 
+/**
+ * Spielt jemand, der jetzt neu dazukommt, in dieser Partie noch ein Spiel mit? Er steigt beim
+ * nächsten Start eines Spiels ein, aber nie ins Finale (DECISIONS.md „Kein Neueinstieg im Finale“).
+ */
+export function neuerSpielerSpieltNochMit(z: {
+  phase: PartieZustand['phase'];
+  rundeIndex: number;
+  plan: readonly { id: RundenId; fortsetzung?: boolean }[];
+}): boolean {
+  const ab =
+    z.phase === 'spielkarte'
+      ? z.rundeIndex
+      : z.phase === 'spiel' || z.phase === 'zwischenstand'
+        ? z.rundeIndex + 1
+        : Infinity;
+  // Eine Fortsetzung desselben Spiels am Stück startet kein neues Spiel.
+  return z.plan.slice(ab).some((p) => p.id !== 'finale' && !p.fortsetzung);
+}
+
 /** Ende nach dem Finale: Stechen bei Gleichstand auf Platz 1, sonst Endstand. */
 export function endeNachFinale(zuvor: PartieZustand): PartieZustand {
   const z = mitRueckkehrern(zuvor);
@@ -805,13 +824,18 @@ function setzeFort(z: PartieZustand): PartieZustand {
 function starteRunde(z: PartieZustand): PartieZustand {
   const plan = aktuellerPlan(z);
   if (!plan) return endeNachFinale(z);
-  // Wartende steigen ein: niedrigster Chipstand, mindestens 500 (SPEC 4.6).
+  // Wartende steigen ein: niedrigster Chipstand, mindestens 500 (SPEC 4.6). Ins Finale steigt
+  // niemand neu ein, sonst könnte er ohne ein Spiel alles setzen und gewinnen; er schaut zu und
+  // ist bei der Revanche dabei (DECISIONS.md „Kein Neueinstieg im Finale“).
   const niedrigster = Math.min(...z.spieler.map((s) => s.chips));
+  const neuImFinale = (s: Wartender) => plan.id === 'finale' && s.chips === undefined;
   // Wer nur offline war, kommt mit seinen eigenen Chips zurück (DECISIONS.md).
-  const nachruecker = z.wartend.map((s) => ({
-    ...s,
-    chips: s.chips ?? Math.max(NACHRUECKEN_MINDESTENS, niedrigster),
-  }));
+  const nachruecker = z.wartend
+    .filter((s) => !neuImFinale(s))
+    .map((s) => ({
+      ...s,
+      chips: s.chips ?? Math.max(NACHRUECKEN_MINDESTENS, niedrigster),
+    }));
   const vorher = [...z.spieler, ...nachruecker];
   // Rettungsring zu Beginn jeder Runde (SPEC 5).
   const rettungsring = vorher.filter((s) => s.chips === 0).map((s) => s.id);
@@ -851,7 +875,7 @@ function starteRunde(z: PartieZustand): PartieZustand {
     plan: z.plan.map((p, i) => (i === z.rundeIndex ? { ...p, inhalte } : p)),
     zufall: zufall.seed,
     spieler,
-    wartend: [],
+    wartend: z.wartend.filter(neuImFinale),
     chipsVorRunde: chipsVon(vorher),
     doppeltZusatz: {},
     chipsVorFinale: plan.id === 'finale' ? chipsVon(spieler) : z.chipsVorFinale,
@@ -1375,7 +1399,7 @@ export function oeffentlicherZustand(z: PartieZustand) {
             ),
           }
         : { ...joker, haende: {} },
-    plan: plan.map((p) => ({ id: p.id })),
+    plan: plan.map((p) => ({ id: p.id, ...(p.fortsetzung ? { fortsetzung: true } : {}) })),
     runde: runde
       ? {
           id: runde.id,
