@@ -483,6 +483,23 @@ export function BandBlock({
  * „Gib das Handy Mia.“ vor einem Geschicklichkeits-Zug: Name und Figur groß auf der Farbfläche,
  * darunter kurz, was gleich passiert, und der Start-Knopf (DECISIONS.md „Spielbildschirme im neuen Design“).
  */
+/** Wird wahr, sobald der Bildschirm gezeichnet und zu sehen ist. */
+function useGezeichnet(): boolean {
+  const [fertig, setFertig] = useState(false);
+  useEffect(() => {
+    // Zwei Bilder abwarten: Das erste zeichnet den Bildschirm, im zweiten ist er zu sehen.
+    let zweites: number | null = null;
+    const erstes = requestAnimationFrame(() => {
+      zweites = requestAnimationFrame(() => setFertig(true));
+    });
+    return () => {
+      cancelAnimationFrame(erstes);
+      if (zweites !== null) cancelAnimationFrame(zweites);
+    };
+  }, []);
+  return fertig;
+}
+
 export function Bereit({
   spieler,
   titel,
@@ -520,6 +537,9 @@ export function Bereit({
   const kurz = useKurzerBildschirm();
   // Lobby: Niemand gibt das Handy weiter, also steht dort „Du bist dran“.
   const lobby = useLobbyZug();
+  // Die Uhr beginnt erst, wenn der Bildschirm wirklich steht: Auf langsamen Handys stand sie beim
+  // ersten Hinsehen sonst schon bei 8 (Lobby-Test 24.12., Chipturm und Ruhige Hand).
+  const gezeichnet = useGezeichnet();
   return (
     <View style={[styles.reihum, kurz && styles.reihumKurz]} testID={testID}>
       <View style={kurz ? styles.reihumBandKurz : styles.reihumBand}>
@@ -534,7 +554,7 @@ export function Bereit({
               <Timer
                 dauerMs={LOBBY_BEREIT_MS}
                 festeZeit
-                laeuft={!lobby.pausiert && !deaktiviert}
+                laeuft={gezeichnet && !lobby.pausiert && !deaktiviert}
                 onAbgelaufen={onAbgelaufen ?? onLos}
                 groesse={kurz ? 48 : 56}
                 gefuellt

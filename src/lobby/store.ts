@@ -17,7 +17,10 @@ import { LobbyVerbindung } from '../net/LobbyVerbindung';
 import type { LobbySicht, PartieAnleger, SitzungsEnde } from '../net/sitzung';
 import { echteUhr } from '../net/uhr';
 import { holeDienste, usePartieStore } from '../partie/store';
-import type { Profil, RaumEinstellungen } from './raum';
+import { warneBeiWortfilter } from '../partie/wortfilterHinweis';
+import { zeigeHinweis } from '../ui/HinweisEinblendung';
+import { type Profil, type RaumEinstellungen, spielerIm } from './raum';
+import { SPIELER_MAX } from '../engine/scoring';
 import { gleicheRegeln, type LobbyRegeln, regelnAus, spieleNach } from './regeln';
 
 type LobbyStore = {
@@ -233,12 +236,17 @@ export function tritLobbyBei(
     // Den großen Bildschirm gibt es nur für Zuschauer: Er darf nie etwas Eigenes zeigen.
     useLobbyStore.setState({ gross: zuschauen && gross });
     verbinde(d, zugang.wert);
+    // Ab 12 Spielern wird man von selbst Zuschauer; das sagt jetzt ein Hinweis (Lobby-Test 24.12.).
+    const raumVoll = spielerIm(zugang.wert.raum).length >= SPIELER_MAX;
+    if (!zuschauen && zugang.wert.rolle === 'zuschauer' && raumVoll)
+      zeigeHinweis('lobby.raumVollZuschauer');
     return erfolg(null);
   });
 }
 
 /** Schickt eine Absicht: Mitspieler nur für sich selbst, der Host auch den Ablauf. */
 export function sendeLobby(aktion: PartieAktion): void {
+  warneBeiWortfilter(aktion, verbindung?.sicht().regeln?.wortfilter === true);
   verbindung?.sende(aktion);
 }
 

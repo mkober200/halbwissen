@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Children, type ReactNode, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -18,6 +18,7 @@ import {
 } from '@/partie/ui/gemeinsam';
 import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
+import { ZweiSpaltenProvider } from '@/partie/ui/zweiSpalten';
 import { useFenster } from '@/ui/fenster';
 import { useBandFarbe } from '@/ui/Kopfband';
 import { EinsatzRegler } from '@/ui/EinsatzRegler';
@@ -449,64 +450,89 @@ function Aufloesung(props: Props) {
         klein
         testID="hh-ergebnis"
       />
-      {offen.gruppen.map((g, gi) => {
-        const erste = starts[gi] ?? 0;
-        // Fertig, sobald die letzte Karte der Gruppe umgedreht wird.
-        const fertig = offenZahl >= erste + g.spieler.length;
-        const nehmer = g.nehmer?.[0];
-        return (
-          <Block key={g.spieler.join('-')} eng>
-            <Schrift art="klein" gedaempft={!fertig} mittig testID={`hh-ausgang-${g.spieler[0]}`}>
-              {fertig && g.ausgang
-                ? t(`halbeHalbe.ausgang.${g.ausgang}`, {
-                    betrag: formatiereZahl(g.topf),
-                    name: nehmer ? spielerMitId(spieler, nehmer).name : '',
-                  })
-                : t('halbeHalbe.topf', { betrag: formatiereZahl(g.topf) })}
-            </Schrift>
-            <Zeilen>
-              {g.spieler.map((id, i) => {
-                const p = spielerMitId(spieler, id);
-                const karte = offen.karten[id] ?? 'teilen';
-                const sichtbar = offenZahl > erste + i;
-                return (
-                  <SpielerZeile
-                    key={id}
-                    name={p.name}
-                    avatar={p.avatar}
-                    vorne={
-                      sichtbar ? (
-                        <WahlKarteUmdrehen wahl={karte} breite={30} verzoegerungMs={0} />
-                      ) : (
-                        <View style={styles.miniPlatz}>
-                          <KartenRueckseite breite={30} />
-                        </View>
-                      )
-                    }
-                    zusatz={
-                      sichtbar
-                        ? t(
-                            karte === 'nehmen'
-                              ? 'halbeHalbe.zeileNehmen'
-                              : 'halbeHalbe.zeileTeilen',
-                          )
-                        : t('halbeHalbe.verdeckt')
-                    }
-                    hinten={fertig ? <ChipDelta betrag={chips[id] ?? 0} spieler={id} /> : null}
-                    hervorgehoben={fertig && (chips[id] ?? 0) > 0}
-                  />
-                );
-              })}
-            </Zeilen>
-          </Block>
-        );
-      })}
+      <GruppenSpalten zwei={offen.gruppen.length >= ZWEI_SPALTEN_GRUPPEN}>
+        {offen.gruppen.map((g, gi) => {
+          const erste = starts[gi] ?? 0;
+          // Fertig, sobald die letzte Karte der Gruppe umgedreht wird.
+          const fertig = offenZahl >= erste + g.spieler.length;
+          const nehmer = g.nehmer?.[0];
+          return (
+            <Block key={g.spieler.join('-')} eng>
+              <Schrift art="klein" gedaempft={!fertig} mittig testID={`hh-ausgang-${g.spieler[0]}`}>
+                {fertig && g.ausgang
+                  ? t(`halbeHalbe.ausgang.${g.ausgang}`, {
+                      betrag: formatiereZahl(g.topf),
+                      name: nehmer ? spielerMitId(spieler, nehmer).name : '',
+                    })
+                  : t('halbeHalbe.topf', { betrag: formatiereZahl(g.topf) })}
+              </Schrift>
+              <Zeilen>
+                {g.spieler.map((id, i) => {
+                  const p = spielerMitId(spieler, id);
+                  const karte = offen.karten[id] ?? 'teilen';
+                  const sichtbar = offenZahl > erste + i;
+                  return (
+                    <SpielerZeile
+                      key={id}
+                      name={p.name}
+                      avatar={p.avatar}
+                      vorne={
+                        sichtbar ? (
+                          <WahlKarteUmdrehen wahl={karte} breite={30} verzoegerungMs={0} />
+                        ) : (
+                          <View style={styles.miniPlatz}>
+                            <KartenRueckseite breite={30} />
+                          </View>
+                        )
+                      }
+                      zusatz={
+                        sichtbar
+                          ? t(
+                              karte === 'nehmen'
+                                ? 'halbeHalbe.zeileNehmen'
+                                : 'halbeHalbe.zeileTeilen',
+                            )
+                          : t('halbeHalbe.verdeckt')
+                      }
+                      hinten={fertig ? <ChipDelta betrag={chips[id] ?? 0} spieler={id} /> : null}
+                      hervorgehoben={fertig && (chips[id] ?? 0) > 0}
+                    />
+                  );
+                })}
+              </Zeilen>
+            </Block>
+          );
+        })}
+      </GruppenSpalten>
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
     </Block>
   );
 }
 
+/** Ab so vielen Gruppen (8 Spieler) stehen sie in zwei Spalten, sonst scrollt die Auflösung. */
+const ZWEI_SPALTEN_GRUPPEN = 4;
+
+/**
+ * Viele Gruppen: links die vordere Hälfte, rechts die hintere, jede Zeile knapp wie in zwei
+ * Spalten. Bei 12 Spielern lag „Weiter“ sonst unter dem Bildschirm (Lobby-Test 24.12.2026).
+ */
+function GruppenSpalten({ zwei, children }: { zwei: boolean; children: ReactNode }) {
+  if (!zwei) return <>{children}</>;
+  const alle = Children.toArray(children);
+  const halb = Math.ceil(alle.length / 2);
+  return (
+    <ZweiSpaltenProvider value>
+      <View style={styles.spalten} testID="hh-zwei-spalten">
+        <View style={styles.spalte}>{alle.slice(0, halb)}</View>
+        <View style={styles.spalte}>{alle.slice(halb)}</View>
+      </View>
+    </ZweiSpaltenProvider>
+  );
+}
+
 const styles = StyleSheet.create({
+  spalten: { flexDirection: 'row', gap: 6 },
+  spalte: { flex: 1, gap: abstand.s },
   flex: { flex: 1 },
   kopf: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
   gruppen: { gap: abstand.xs },

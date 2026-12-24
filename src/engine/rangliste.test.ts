@@ -66,6 +66,16 @@ describe('Rangliste und Stechen-Bedarf (DECISIONS.md)', () => {
     ]);
   });
 
+  it('Lobby-Test mit 12: drei mit 1.270 teilen sich Platz 2', () => {
+    const chips = [1500, 1270, 1270, 1270, 1100, 900, 800, 700, 600, 500, 400, 300];
+    const plaetze = rangliste(
+      chips.map((c, i) => s(`p${i}`, c)),
+      null,
+      null,
+    );
+    expect(plaetze.map((p) => p.platz)).toEqual([1, 2, 2, 2, 5, 6, 7, 8, 9, 10, 11, 12]);
+  });
+
   it('zählt nach einem geteilten Platz die Plätze weiter wie im Zwischenstand', () => {
     const plaetze = rangliste([s('a', 9), s('b', 5), s('c', 5), s('d', 5), s('e', 1)], null, null);
     expect(plaetze.map((p) => p.platz)).toEqual([1, 2, 2, 2, 5]);

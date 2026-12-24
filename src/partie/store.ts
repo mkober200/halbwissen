@@ -30,6 +30,7 @@ import {
   zaehle,
 } from './gespielt';
 import { FluechtigerMitspielerSpeicher, type MitspielerSpeicher } from './mitspieler';
+import { warneBeiWortfilter } from './wortfilterHinweis';
 import {
   type Einrichtung,
   FluechtigerSpielstandSpeicher,
@@ -345,6 +346,7 @@ export async function starteEinHandyPartie(
 /** Schickt eine Aktion an die Engine. Ungültiges ändert nichts. */
 export function sende(aktion: PartieAktion): Ergebnis<PartieZustand> {
   if (!transport) return fehler('keine-partie');
+  warneBeiWortfilter(aktion, usePartieStore.getState().zustand?.wortfilter === true);
   return transport.senden(aktion);
 }
 

@@ -22,7 +22,10 @@ export function DerTopfWartet({ ansicht, zustand, ich }: WartetProps) {
     <Block eng testID="topf-wartet">
       <BandBlock>
         <Schrift art="etikett">{rundenText(t, a)}</Schrift>
-        <Schrift art="ueberschrift">{t('derTopf.warten')}</Schrift>
+        {/* Zuschauer zahlen nicht ein: Für sie sind es nicht „die anderen“ (Lobby-Test 24.12.). */}
+        <Schrift art="ueberschrift">
+          {t(zustand === null ? 'derTopf.wartenZuschauer' : 'derTopf.warten')}
+        </Schrift>
       </BandBlock>
       {eigener !== undefined ? (
         <Schrift art="textFett" mittig testID="topf-eigener">

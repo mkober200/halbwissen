@@ -116,7 +116,7 @@ export function FinaleLobby({ ansicht, eigenes, ich, spieler, pausiert, frist, s
         !eigenes
           ? undefined
           : typeof einsatz === 'number'
-            ? t('finale.setzen', { betrag: formatiereZahl(einsatz) })
+            ? t('finale.deinEinsatz', { betrag: formatiereZahl(einsatz) })
             : null
       }
       offen={ansicht.offen}

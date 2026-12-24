@@ -25,7 +25,13 @@ export function HalbeHalbeWartet({ ansicht, zustand, ich, spieler }: WartetProps
         <BandBlock>
           <View style={styles.kopf}>
             <View style={styles.flex}>
-              <Schrift art="ueberschrift">{t('halbeHalbe.aufteilenWarten')}</Schrift>
+              <Schrift art="ueberschrift">
+                {t(
+                  zustand === null
+                    ? 'halbeHalbe.aufteilenWartenZuschauer'
+                    : 'halbeHalbe.aufteilenWarten',
+                )}
+              </Schrift>
             </View>
           </View>
         </BandBlock>
@@ -40,7 +46,9 @@ export function HalbeHalbeWartet({ ansicht, zustand, ich, spieler }: WartetProps
       <BandBlock>
         <View style={styles.kopf}>
           <View style={styles.flex}>
-            <Schrift art="ueberschrift">{t('halbeHalbe.warten')}</Schrift>
+            <Schrift art="ueberschrift">
+              {t(zustand === null ? 'halbeHalbe.wartenZuschauer' : 'halbeHalbe.warten')}
+            </Schrift>
           </View>
         </View>
       </BandBlock>

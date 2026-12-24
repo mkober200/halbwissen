@@ -24,3 +24,12 @@ export function istGefiltert(wort: string): boolean {
 export function filtereText(text: string): string {
   return text.replace(/[\p{L}\p{M}]+/gu, (wort) => (istGefiltert(wort) ? ERSATZ : wort));
 }
+
+/**
+ * Bleibt nach dem Filter nichts übrig („***“)? Dann zählt die Antwort nicht, und das Handy sagt
+ * es, statt beim Abgeben stumm zu bleiben (Lobby-Test 24.12.2026).
+ */
+export function nurGefiltert(text: string): boolean {
+  if (!/[\p{L}]/u.test(text)) return false;
+  return !/[\p{L}\p{N}]/u.test(filtereText(text).split(ERSATZ).join(''));
+}

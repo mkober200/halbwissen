@@ -243,6 +243,8 @@ describe('Chipturm auf dem eigenen Handy', () => {
     const { senden } = await zeige(ChipturmRunde, lokal, 'c');
     // „Du bist dran“ startet nach kurzer Zeit von selbst.
     expect(screen.getByTestId('ct-bereit')).toBeOnTheScreen();
+    // Die Uhr beginnt, sobald der Bildschirm gezeichnet ist (zwei Bilder).
+    await vor(50);
     await vor(LOBBY_BEREIT_MS + 200);
     expect(screen.getByTestId('ct-zug-c')).toBeOnTheScreen();
     expect(screen.getByTestId('ct-hoehe')).toHaveTextContent('0 Chips');
@@ -261,6 +263,10 @@ describe('Chipturm auf dem eigenen Handy', () => {
     await vor(5_000);
     await neu(chipturm.lokal!(beimBauen(), 'c'));
     expect(screen.getByTestId('bereit-timer')).toHaveTextContent('10');
+    // Erst wenn der Bildschirm zu sehen ist, läuft sie.
+    await vor(50);
+    await vor(2_000);
+    expect(screen.getByTestId('bereit-timer')).toHaveTextContent('8');
   });
 
   it('zeigt von den Türmen der anderen nichts', () => {
@@ -293,6 +299,8 @@ describe('Ruhige Hand auf dem eigenen Handy', () => {
     expect(screen.getByText('Du bist dran')).toBeOnTheScreen();
     expect(screen.getByTestId('bereit-timer')).toBeOnTheScreen();
     expect(screen.queryByTestId('weitergabe')).toBeNull();
+    // Die Uhr beginnt, sobald der Bildschirm gezeichnet ist (zwei Bilder).
+    await vor(50);
     await vor(LOBBY_BEREIT_MS + 200);
     expect(screen.queryByTestId('bereit-timer')).toBeNull();
   });

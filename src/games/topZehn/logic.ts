@@ -19,7 +19,13 @@ import {
 } from '../../engine/minispiel';
 import type { PostenListe } from '../../engine/posten';
 import { TOP_ZEHN } from '../../engine/scoring';
-import { gleicherAnfang, korrekturGrenzen, levenshtein, normalisiere } from '../../content/antwort';
+import {
+  autoGrenze,
+  gleicherAnfang,
+  korrekturGrenzen,
+  levenshtein,
+  normalisiere,
+} from '../../content/antwort';
 import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
 import type { Liste } from './inhalt';
 
@@ -95,7 +101,7 @@ export function ordneZu(
       const abstand = levenshtein(getippt, form, grenzen.frage);
       if (abstand > grenzen.frage) continue;
       // Mit anderem Anfang verbessert die App nicht selbst, die Runde entscheidet („Zählt das?“).
-      const auto = gleicherAnfang(getippt, form) ? grenzen.auto : -1;
+      const auto = gleicherAnfang(getippt, form) ? autoGrenze(getippt, form) : -1;
       if (!bester || abstand < bester.abstand) {
         bester = { rang: p.rang, abstand, auto };
         gleichauf = false;

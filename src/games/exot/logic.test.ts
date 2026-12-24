@@ -90,6 +90,19 @@ describe('Exot (SPEC 6.5)', () => {
     expect(findeInListe('Beatles', band)).toBe(0);
   });
 
+  it('macht aus zwei falschen Buchstaben in einem kurzen Wort keinen Treffer (Apfel ist nicht Ariel)', () => {
+    const auto: Aufgabe = {
+      ...tier,
+      buchstabe: 'A',
+      antworten: [{ antwort: 'Ariel', aliase: [] }],
+    };
+    expect(findeInListe('Apfel', auto)).toBeNull();
+    // Ein Tippfehler und ein fehlender oder zusätzlicher Buchstabe bleiben erlaubt.
+    expect(findeInListe('Ariell', auto)).toBe(0);
+    expect(findeInListe('Arel', auto)).toBe(0);
+    expect(findeInListe('Arial', auto)).toBe(0);
+  });
+
   it('verbessert nichts, das mit einem anderen Buchstaben beginnt (Zugspitze ist nicht Alpspitze)', () => {
     const berg: Aufgabe = {
       ...tier,

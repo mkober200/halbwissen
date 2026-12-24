@@ -187,6 +187,10 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
     : [...partie.wartend, ...(partie.abwesend ?? [])].find(
         (s) => s.id === ich && s.chips !== undefined,
       );
+  // Neu im Raum, während schon gespielt wird: Er steigt beim nächsten Spiel ein, im letzten Spiel
+  // erst bei der Revanche (Lobby-Test 24.12.: vorher ohne Hinweis).
+  const nachruecker =
+    !selbst && !aussetzer && partie.wartend.some((s) => s.id === ich && s.chips === undefined);
   const bestiehlt = partie.spieler.find((s) => s.id === sicht.privat?.joker.bestiehlt);
   const letztesSpielLaeuft =
     partie.phase === 'stechen' ||
@@ -377,6 +381,15 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
                         : 'lobby.wiederDaGleich',
                   )}
                   testID="lobby-setzt-aus"
+                />
+              </View>
+            ) : null}
+            {nachruecker && partie.phase !== 'endstand' ? (
+              <View style={styles.hinweis}>
+                <Banner
+                  art="info"
+                  text={t(letztesSpielLaeuft ? 'lobby.nachrueckerEnde' : 'lobby.nachruecker')}
+                  testID="lobby-nachruecker"
                 />
               </View>
             ) : null}
@@ -847,6 +860,9 @@ function Inhalt({
   const { istHost, ich, privat, frist, raum } = sicht;
   const partie = sicht.partie!;
   const host = raum.mitglieder.find((m) => m.id === raum.hostId);
+  // Nur wer wirklich Zuschauer ist, geht nach dem Endstand von selbst zum Start. Wer als Spieler
+  // im Finale dazukam, bleibt für die Revanche im Raum.
+  const zuschauerRolle = raum.mitglieder.find((m) => m.id === ich)?.rolle === 'zuschauer';
   // Nach der Siegerehrung kommt ohne Vollversion erst die Werbung, aber nur auf „Zum Start“:
   // Die Revanche des Hosts wartet nicht auf eine Werbung, sonst warten alle anderen mit
   // (DECISIONS.md „Werbung und Vollversion zum Start“). Der große Bildschirm zeigt keine.
@@ -902,7 +918,7 @@ function Inhalt({
           />
           {/* Zuschauer gehen nach einer Weile von selbst zum Start, außer sie schauen weiter zu;
               der große Bildschirm bleibt stehen, bis jemand „Beenden“ tippt. */}
-          {zuschauer && !gross ? (
+          {zuschauer && zuschauerRolle && !gross ? (
             <ZuschauerEnde host={host?.name ?? ''} onZumStart={onVerlassen} />
           ) : !istHost ? (
             <Schrift gedaempft mittig testID="lobby-revanche-hinweis">

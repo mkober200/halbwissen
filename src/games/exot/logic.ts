@@ -14,8 +14,8 @@ import { bisHier, durchgangAus, ichZuerst, nurEigene, offeneSpieler } from '../.
 import type { Posten } from '../../engine/posten';
 import { EXOT } from '../../engine/scoring';
 import {
+  autoGrenze,
   gleicherAnfang,
-  korrekturGrenzen,
   levenshtein,
   normalisiere,
   toleranz,
@@ -92,7 +92,7 @@ export function findeInListe(eingabe: string, aufgabe: Aufgabe): number | null {
       // Mit anderem Anfangsbuchstaben wird nichts verbessert: „Zugspitze“ wurde sonst bei
       // „Berg mit A“ zu „Alpspitze“ (Meldung des Nutzers 23.12.2026).
       if (!gleicherAnfang(getippt, ziel)) continue;
-      const grenze = korrekturGrenzen(ziel.length).auto;
+      const grenze = autoGrenze(getippt, ziel);
       const abstand = levenshtein(getippt, ziel, grenze);
       if (abstand > grenze) continue;
       if (!bester || abstand < bester.abstand) {

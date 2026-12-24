@@ -6,7 +6,7 @@ import { testInhalte } from './simulation';
 import { ok } from './testhilfen';
 import { mitTempo, TEMPI, TIMER_MS } from './timer';
 import type { NeuerSpieler, SpielId } from './typen';
-import { filtereText, istGefiltert } from './wortfilter';
+import { filtereText, istGefiltert, nurGefiltert } from './wortfilter';
 
 const spieler: NeuerSpieler[] = ['Ana', 'Ben', 'Cem', 'Dan'].map((name, i) => ({
   id: `s${i + 1}`,
@@ -105,6 +105,14 @@ describe('Hausregel Startchips (SPEC 5, 15.2)', () => {
 });
 
 describe('Hausregel Wortfilter (SPEC 15.4)', () => {
+  it('erkennt, wenn von einer Antwort nur „***“ übrig bleibt', () => {
+    expect(nurGefiltert('Arschloch')).toBe(true);
+    expect(nurGefiltert(' Wichser! ')).toBe(true);
+    expect(nurGefiltert('Du Arschloch')).toBe(false);
+    expect(nurGefiltert('Schuhregal')).toBe(false);
+    expect(nurGefiltert('')).toBe(false);
+  });
+
   it('ersetzt beleidigende Wörter und Beugungen, sonst nichts', () => {
     expect(filtereText('Du Arschloch!')).toBe('Du ***!');
     expect(filtereText('Wichser und Hurensöhne')).toBe('*** und ***');

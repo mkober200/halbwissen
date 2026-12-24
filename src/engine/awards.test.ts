@@ -90,6 +90,23 @@ describe('Ehrungen (DECISIONS.md „Rollen mit dem Podium, etwa fünf“)', () =
     ]);
   });
 
+  it('Lobby-Test mit 12 (24.12.): Anna +400 schlägt Finn +300 beim Abräumer', () => {
+    const plaetze = [platz('anna', 1, 1500), platz('finn', 2, 1300), platz('ben', 3, 1200)];
+    const awards = vergebeAwards(
+      {
+        anna: { skillSiege: 3, groessterGewinn: 400, einsatzSumme: 100 },
+        finn: { groessterGewinn: 300, einsatzSumme: 50 },
+        ben: { groessterGewinn: 100, einsatzSumme: 300 },
+      },
+      plaetze,
+    );
+    expect(awards.find((a) => a.typ === 'abraeumer')).toEqual({
+      typ: 'abraeumer',
+      spieler: 'anna',
+      wert: 400,
+    });
+  });
+
   it('zeigt höchstens fünf Rollen', () => {
     const viele = [...endstand, platz('e', 5, 600), platz('f', 6, 500), platz('g', 7, 400)];
     const awards = vergebeAwards(

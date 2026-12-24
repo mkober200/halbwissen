@@ -685,6 +685,7 @@
     "duHost": "Du leitest",
     "host": "Spielleitung",
     "bereit": "Ich bin bereit",
+    "mitgliedBereit": "Bereit",
     "zuschauerAnzahl_one": "{{count}} Zuschauer",
     "zuschauerAnzahl_other": "{{count}} Zuschauer",
     "einladen": "Einladen",
@@ -753,6 +754,9 @@
     "wiederDa": "Du warst offline und setzt dieses Spiel aus. Ab dem nächsten Spiel bist du wieder dabei.",
     "wiederDaGleich": "Du warst offline. Beim nächsten Spiel bist du wieder dabei.",
     "wiederDaEnde": "Du warst offline und setzt aus. Deine Chips zählen am Ende mit.",
+    "nachruecker": "Die Partie läuft schon. Beim nächsten Spiel bist du dabei.",
+    "nachrueckerEnde": "Das letzte Spiel läuft schon. Bei der Revanche bist du dabei.",
+    "raumVollZuschauer": "Es sind schon 12 Spieler im Raum. Du schaust zu.",
     "trotzdemStarten": "Trotzdem starten",
     "zuschauerSchild": "Zuschauer",
     "verlassenFrage": "Raum verlassen?",
@@ -1113,6 +1117,7 @@
     "haelfte": "Hälfte",
     "alles": "Alles",
     "setzen": "{{betrag}} Chips setzen",
+    "deinEinsatz": "Dein Einsatz: {{betrag}} Chips",
     "antwortHinweis": "Tippe eine Antwort an und gib dann das Handy weiter.",
     "richtig": "Richtig ist",
     "aufgedeckt": "{{betrag}} Chips auf {{antwort}}",
@@ -1898,6 +1903,7 @@
   "halbeHalbe": {
     "verhandelt": "Jetzt laut verhandeln",
     "warten": "Die anderen wählen noch",
+    "wartenZuschauer": "Die Spieler wählen noch",
     "lobbyEigene": "Deine Karte: {{wahl}}",
     "regel": "Teilen alle: Jeder bekommt seinen ausgehandelten Teil. Nimmt genau einer: Er bekommt den ganzen Topf. Nehmen mehrere: Keiner bekommt etwas.",
     "topf": "{{betrag}} im Topf",
@@ -1929,7 +1935,8 @@
     "bekommtRest": "{{name}} bekommt den Rest",
     "reglerRest": "Höchstens {{rest}}: So viel bleibt nach dem Anteil von {{namen}}.",
     "festlegen": "Aufteilung festlegen",
-    "aufteilenWarten": "Die anderen Gruppen teilen noch auf"
+    "aufteilenWarten": "Die anderen Gruppen teilen noch auf",
+    "aufteilenWartenZuschauer": "Die Gruppen teilen noch auf"
   },
   "derTopf": {
     "oben": "Runde {{nummer}} von {{anzahl}}",
@@ -1939,6 +1946,7 @@
     "geben": "{{betrag}} einzahlen",
     "nichts": "Nichts geben",
     "warten": "Die anderen zahlen noch ein",
+    "wartenZuschauer": "Die Spieler zahlen noch ein",
     "lobbyEigene": "Du gibst {{betrag}} in den Topf.",
     "lobbyNichts": "Du gibst diesmal nichts.",
     "imTopf": "{{betrag}} im Topf",
@@ -1983,6 +1991,7 @@
     "wortfilterBeschreibung": "An: Schimpfwörter in eingetippten Antworten (z. B. Exot, Einer Meinung, Erfundene Wahrheit) werden als *** gezeigt. Besteht eine Antwort nur daraus, zählt sie nicht. Aus: Alles wird so gezeigt, wie es eingetippt wurde.",
     "wortfilterAn": "Wortfilter an",
     "wortfilterAus": "Wortfilter aus",
+    "wortfilterAbgelehnt": "Der Wortfilter lässt diese Antwort nicht zu. Schreibe etwas anderes.",
     "tempo": "Tempo",
     "tempoStufe": {
       "schnell": "Schnell",

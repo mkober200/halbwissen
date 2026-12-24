@@ -12,6 +12,7 @@ import { Avatar } from '@/ui/Avatar';
 import { Banner } from '@/ui/Banner';
 import { Bildschirm } from '@/ui/Bildschirm';
 import { Knopf } from '@/ui/Knopf';
+import { useTastaturOffen } from '@/ui/tastatur';
 import { Schalter } from '@/ui/Schalter';
 import { Schrift } from '@/ui/Schrift';
 import { symbol } from '@/ui/symbole';
@@ -32,6 +33,7 @@ export default function LobbyBeitreten() {
   const [code, setCode] = useState(() => bereinigeCode(ausLink ?? ''));
   const [zuschauen, setZuschauen] = useState(false);
   const [gross, setGross] = useState(false);
+  const tastatur = useTastaturOffen();
   const [laeuft, setLaeuft] = useState(false);
   const [grund, setGrund] = useState<string | null>(null);
   const bereit = istCode(code) && name.trim() !== '';
@@ -56,33 +58,36 @@ export default function LobbyBeitreten() {
     }
   };
 
+  const knopfleiste = (
+    <View style={styles.unten}>
+      {grund ? (
+        <Schrift mittig testID="lobby-fehler">
+          {lobbyFehler(t, grund)}
+        </Schrift>
+      ) : null}
+      <Knopf
+        titel={t(
+          zuschauen && gross
+            ? 'gross.knopf'
+            : zuschauen
+              ? 'lobby.zuschauenKnopf'
+              : 'lobby.beitretenKnopf',
+        )}
+        symbol={symbol.spielen}
+        deaktiviert={!bereit || laeuft}
+        onPress={() => void beitreten()}
+        testID="lobby-beitreten-knopf"
+      />
+    </View>
+  );
   return (
     <Bildschirm
       titel={t('modus.lobbyBeitreten')}
       onZurueck={() => router.back()}
       testID="lobby-beitreten"
-      unten={
-        <View style={styles.unten}>
-          {grund ? (
-            <Schrift mittig testID="lobby-fehler">
-              {lobbyFehler(t, grund)}
-            </Schrift>
-          ) : null}
-          <Knopf
-            titel={t(
-              zuschauen && gross
-                ? 'gross.knopf'
-                : zuschauen
-                  ? 'lobby.zuschauenKnopf'
-                  : 'lobby.beitretenKnopf',
-            )}
-            symbol={symbol.spielen}
-            deaktiviert={!bereit || laeuft}
-            onPress={() => void beitreten()}
-            testID="lobby-beitreten-knopf"
-          />
-        </View>
-      }
+      // Bei offener Tastatur steht der Knopf am Ende der Seite statt fest unten: Sonst verdeckte er
+      // den Schalter „Großer Bildschirm“ (Lobby-Test 24.12.).
+      unten={tastatur ? undefined : knopfleiste}
     >
       {probe ? (
         <Banner art="info" titel={t('lobby.probeTitel')} text={t('lobby.probeBeitreten')} />
@@ -124,6 +129,7 @@ export default function LobbyBeitreten() {
           testID="lobby-gross"
         />
       ) : null}
+      {tastatur ? knopfleiste : null}
     </Bildschirm>
   );
 }

@@ -188,6 +188,12 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
           <Schrift art="ueberschrift" accessibilityRole="header">
             {t('einHandy.spieler', { anzahl: spieler.length, max: SPIELER_MAX })}
           </Schrift>
+          {/* Gleich unter der Überschrift, damit auch der Host es ohne Scrollen sieht (Lobby-Test 24.12.). */}
+          {zuschauer.length > 0 ? (
+            <Schrift gedaempft testID="lobby-zuschauer">
+              {t('lobby.zuschauerAnzahl', { count: zuschauer.length })}
+            </Schrift>
+          ) : null}
           <View style={styles.raster}>
             {spieler.map((m) => (
               <View key={m.id} style={styles.zelle}>
@@ -211,7 +217,7 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
                           ? t(m.id === ich ? 'lobby.duHost' : 'lobby.host')
                           : m.id === ich
                             ? t('einHandy.du')
-                            : t('lobby.bereit')}
+                            : t('lobby.mitgliedBereit')}
                     </Schrift>
                   </View>
                   {istHost && m.id !== ich ? (
@@ -230,11 +236,6 @@ export function Warteraum({ sicht, probe, onVerlassen }: Props) {
               </View>
             ))}
           </View>
-          {zuschauer.length > 0 ? (
-            <Schrift gedaempft testID="lobby-zuschauer">
-              {t('lobby.zuschauerAnzahl', { count: zuschauer.length })}
-            </Schrift>
-          ) : null}
           <Knopf
             art="zweit"
             titel={t('lobby.einladen')}

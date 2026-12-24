@@ -22,6 +22,7 @@ import { sperreHochformat } from '@/lobby/ui/querformat';
 import { richtePartieDiensteEin } from '@/partie/dienste';
 import { ladeKlaenge } from '@/ui/klang';
 import { WebRand } from '@/ui/WebRand';
+import { HinweisEinblendung } from '@/ui/HinweisEinblendung';
 import { ZeitUmEinblendung } from '@/ui/ZeitUmEinblendung';
 import { useTheme } from '@/ui/theme';
 import { farben as palette, schriftfamilie } from '@/ui/tokens';
@@ -154,6 +155,7 @@ export default function RootLayout() {
         <Stack.Screen name="join/[code]" options={{ animation: 'none' }} />
       </Stack>
       <ZeitUmEinblendung />
+      <HinweisEinblendung />
       <ProbeWerbung />
       <WerbeEbene />
     </WebRand>

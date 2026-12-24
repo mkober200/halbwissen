@@ -91,6 +91,16 @@ export function korrekturGrenzen(laenge: number): { auto: number; frage: number 
   return { auto: basis + 1, frage: basis + (laenge >= 8 ? 2 : 1) };
 }
 
+/**
+ * Bis zu welchem Abstand die App eine Eingabe selbst verbessert. Der Buchstabe über der Toleranz
+ * gilt nur, wenn wirklich ein Buchstabe fehlt oder zu viel ist („Duseldorff“), nicht für zwei
+ * vertauschte Buchstaben in einem kurzen Wort: „Apfel“ ist nicht „Ariel“ (Lobby-Test 24.12.2026).
+ */
+export function autoGrenze(getippt: string, ziel: string): number {
+  const { auto } = korrekturGrenzen(ziel.length);
+  return getippt.length === ziel.length ? toleranz(ziel.length) : auto;
+}
+
 /** Ist die Eingabe eine der richtigen Antworten (Antwort oder Alias)? */
 export function istRichtig(
   eingabe: string,
