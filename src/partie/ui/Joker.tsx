@@ -157,6 +157,7 @@ function JokerListe() {
   const kurz = useKurzerBildschirm();
   // Knappste Stufe: Die Einleitung entfällt, was jeder Joker kann, bleibt ganz stehen.
   const sehrEng = useSehrEng();
+  const faktor = useSchriftFaktor();
   return (
     <View style={[styles.liste, kurz && styles.listeKurz]}>
       {sehrEng ? null : (
@@ -176,18 +177,34 @@ function JokerListe() {
             ]}
             testID={`joker-typ-${typ}`}
           >
-            <View
-              style={[
-                styles.jokerMarke,
-                kurz && styles.jokerMarkeKurz,
-                { backgroundColor: neutralFlaeche.basis },
-              ]}
-            >
-              <Symbol size={kurz ? 20 : 22} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
-            </View>
+            {/* Knappste Stufe: ohne Symbol, damit der Text breiter läuft und kürzer wird. */}
+            {sehrEng ? null : (
+              <View
+                style={[
+                  styles.jokerMarke,
+                  kurz && styles.jokerMarkeKurz,
+                  { backgroundColor: neutralFlaeche.basis },
+                ]}
+              >
+                <Symbol size={kurz ? 20 : 22} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
+              </View>
+            )}
             <View style={styles.flex}>
-              <Schrift art="textFett">{t(`joker.typ.${typ}.name`)}</Schrift>
-              <Schrift art="klein">{t(`joker.typ.${typ}.wirkung`)}</Schrift>
+              {sehrEng ? (
+                // Knappste Stufe: Name und Wirkung in einem Absatz, das spart je eine Zeile.
+                <Schrift art="klein">
+                  <Schrift
+                    art="textFett"
+                    style={{ fontSize: schriftgroesse.minimum * faktor }}
+                  >{`${t(`joker.typ.${typ}.name`)}: `}</Schrift>
+                  {t(`joker.typ.${typ}.wirkung`)}
+                </Schrift>
+              ) : (
+                <>
+                  <Schrift art="textFett">{t(`joker.typ.${typ}.name`)}</Schrift>
+                  <Schrift art="klein">{t(`joker.typ.${typ}.wirkung`)}</Schrift>
+                </>
+              )}
             </View>
           </View>
         );
