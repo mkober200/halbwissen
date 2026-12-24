@@ -40,6 +40,16 @@ type Props = {
   titel: string;
   sichtbar: boolean;
   onSchliessen: () => void;
+  /**
+   * Immer von vorn und ohne sich die Stelle zu merken: wenn das Video von selbst vor dem Spiel
+   * startet oder die Spielleitung es für alle startet (DECISIONS.md „Erklärvideo vor dem Spiel“).
+   */
+  vonVorn?: boolean;
+  /**
+   * Lobby: Der Ton kommt nur vom Handy der Spielleitung; hier läuft das Video stumm, und ein Knopf
+   * schaltet den Ton bei Bedarf ein. Die Bilder laufen trotzdem im Takt der Stimme.
+   */
+  tonAus?: boolean;
 };
 
 export function ErklaerVideo({ sichtbar, ...rest }: Props) {
@@ -56,13 +66,20 @@ export function ErklaerVideo({ sichtbar, ...rest }: Props) {
   );
 }
 
-function Abspieler({ video, titel, onSchliessen }: Omit<Props, 'sichtbar'>) {
+function Abspieler({
+  video,
+  titel,
+  onSchliessen,
+  vonVorn = false,
+  tonAus = false,
+}: Omit<Props, 'sichtbar'>) {
   const { t } = useTranslation();
   const { farben, modus } = useTheme();
   const rand = useSafeAreaInsets();
   const reduziert = useBewegungReduziert();
   const spieler = useRef<AudioPlayer | null>(null);
-  const [start] = useState(() => letzteStelle.get(video.ton) ?? 0);
+  const [start] = useState(() => (vonVorn ? 0 : (letzteStelle.get(video.ton) ?? 0)));
+  const [stumm, setStumm] = useState(tonAus);
   const [zeit, setZeit] = useState(start);
   const [zustand, setZustand] = useState<Zustand>(start > 0 ? 'pause' : 'laeuft');
   const zeitRef = useRef(start);
@@ -78,6 +95,7 @@ function Abspieler({ video, titel, onSchliessen }: Omit<Props, 'sichtbar'>) {
     let p: AudioPlayer | null = null;
     try {
       p = createAudioPlayer(video.ton);
+      if (tonAus) p.muted = true;
       if (start > 0) void Promise.resolve(p.seekTo(start)).catch(() => undefined);
       else p.play();
     } catch {
@@ -86,7 +104,7 @@ function Abspieler({ video, titel, onSchliessen }: Omit<Props, 'sichtbar'>) {
     spieler.current = p;
     return () => {
       if (zustandRef.current === 'fertig') letzteStelle.delete(video.ton);
-      else letzteStelle.set(video.ton, zeitRef.current);
+      else if (!vonVorn) letzteStelle.set(video.ton, zeitRef.current);
       try {
         p?.pause();
         p?.remove();
@@ -152,6 +170,16 @@ function Abspieler({ video, titel, onSchliessen }: Omit<Props, 'sichtbar'>) {
     return () => abo?.remove();
   }, []);
 
+  const tonUmschalten = useCallback(() => {
+    const p = spieler.current;
+    try {
+      if (p) p.muted = !stumm;
+    } catch {
+      // Ton darf nie hängen bleiben.
+    }
+    setStumm(!stumm);
+  }, [stumm]);
+
   const umschalten = useCallback(() => {
     const p = spieler.current;
     try {
@@ -210,6 +238,15 @@ function Abspieler({ video, titel, onSchliessen }: Omit<Props, 'sichtbar'>) {
           </Schrift>
           <Schrift art="ueberschrift">{titel}</Schrift>
         </View>
+        {tonAus ? (
+          <Knopf
+            titel={stumm ? t('erklaerung.tonAn') : t('erklaerung.tonAus')}
+            art="zweit"
+            kompakt
+            onPress={tonUmschalten}
+            testID="erklaervideo-ton"
+          />
+        ) : null}
         <Knopf
           titel={t('erklaerung.schliessen')}
           art="zweit"

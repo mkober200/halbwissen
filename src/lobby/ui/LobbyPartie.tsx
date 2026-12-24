@@ -6,7 +6,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { doppelterEinsatz, halbierteZeit, JOKER_TYPEN, zeitHalbiertVon } from '@/engine/joker';
 import { chaosDerRunde, neuerSpielerSpieltNochMit, nochNichtBereit } from '@/engine/partie';
-import type { PartieAktion, PartieZustand } from '@/engine/partie';
+import type { PartieAktion, PartieZustand, RundenId } from '@/engine/partie';
 import { ZWISCHENSTAND_LOBBY_MS } from '@/engine/timer';
 import type { OeffentlichePartie } from '@/engine/sicht';
 import type { FinaleAnsicht, FinaleEigenes } from '@/games/finale/logic';
@@ -30,6 +30,9 @@ import { MusikKnopf } from '@/partie/ui/MusikKnopf';
 import { LobbyMenue } from './LobbyMenue';
 import { MeldenKarte } from './Melden';
 import { SpielkartenAnsicht } from '@/partie/ui/SpielkartenAnsicht';
+import { ErklaerVideo } from '@/erklaerung/ErklaerVideo';
+import { erklaervideo } from '@/erklaerung/videos';
+import { KARTEN } from '@/games/karten';
 import { WeiterKontext } from '@/partie/ui/WeiterKontext';
 import { ChaosAnkuendigung, ChaosHinweis, ChaosVorZwischenstand } from '@/partie/ui/ChaosRunde';
 import { Zwischenstand } from '@/partie/ui/Zwischenstand';
@@ -778,8 +781,17 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
         alleDaBereit={fehlen.length > 0 && fehlen.length === nichtDa.length}
         hostBereit={ichBereit}
       />
+      <VideoFuerAlle
+        id={plan.id}
+        runde={partie.rundeIndex}
+        start={partie.erklaervideo}
+        mitTon={istHost}
+      />
       <SpielkartenAnsicht
         id={plan.id}
+        erklaerungFuerAlle={
+          istHost && erklaervideo(plan.id) ? () => sendeLobby({ typ: 'erklaervideo' }) : undefined
+        }
         onLos={() => {
           if (istSpieler) sendeLobby({ typ: 'bereit', spieler: ich });
         }}
@@ -811,6 +823,47 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
         lobby
       />
     </>
+  );
+}
+
+/**
+ * Das Erklärvideo, das die Spielleitung für alle gestartet hat (DECISIONS.md „Erklärvideo vor dem
+ * Spiel“): Es geht auf, sobald ein neuer Start ankommt, immer von vorn. Ton nur auf dem Handy der
+ * Spielleitung, sonst stumm mit Knopf „Ton an“. Jeder schließt es bei sich und ist dann wieder auf
+ * der Spielkarte; niemand wartet darauf. Wer erst während des Videos beitritt oder neu lädt,
+ * bekommt es nicht aufgedrängt: Gezählt wird ab dem Stand beim Öffnen der Karte.
+ */
+export function VideoFuerAlle({
+  id,
+  runde,
+  start,
+  mitTon,
+}: {
+  id: RundenId;
+  runde: number;
+  start: { runde: number; nr: number } | undefined;
+  mitTon: boolean;
+}) {
+  const { t } = useTranslation();
+  const nr = start?.runde === runde ? start.nr : 0;
+  const [gesehen, setGesehen] = useState(nr);
+  const [offen, setOffen] = useState(false);
+  if (nr > gesehen) {
+    setGesehen(nr);
+    setOffen(true);
+  }
+  const video = erklaervideo(id);
+  if (!video) return null;
+  return (
+    <ErklaerVideo
+      key={nr}
+      video={video}
+      titel={t(KARTEN[id].name)}
+      sichtbar={offen}
+      onSchliessen={() => setOffen(false)}
+      vonVorn
+      tonAus={!mitTon}
+    />
   );
 }
 

@@ -3870,11 +3870,11 @@ Format pro Eintrag:
     - Chips: Wer mehr Aufgaben schafft, liegt vorn, bei Gleichstand zählt die Zeit. Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Keine geschafft: nichts. Wetten: richtig doppelt, falsch weg.
 - **Begründung:** Lars am 24.12.2026 auf die neun Entscheidungen aus dem Durchspielen von 10b: „3. Bei 45 Sekunden Abwesenheit 4. Gleiche Anzeige als Gleichstand 5. Ja wie du es sagst 6. Dann lass es nur bei Neulingen etwas länger … 9. Der andere muss noch tippen“, danach „Ja das passt alles so“. Die übrigen Punkte sind Funde aus demselben Durchspielen; was ein Neuling ist (erst zwei- oder dreimal gespielt), ist selbst gewählt.
 
-## 2026-12-24 · Reaktion: Wer nicht duelliert, sieht nicht mit
+## 2026-12-24 · Reaktion: Alle schauen live zu
 
-- **Betrifft:** SPEC 6.15, DECISIONS „Lobby: alle Spiele auf dem eigenen Handy“, `src/games/reaktion/logic.ts`, `src/lobby/ui/spiele/ReaktionWartet.tsx`
-- **Entscheidung:** In der Lobby sehen alle, die gerade nicht duellieren (Mitspieler, Zuschauer, großer Bildschirm), während des Duells nur „A und B duellieren sich gerade. Das Ergebnis siehst du gleich.“ Kein Signal, keine Tippfläche und auch kein Zwischenstand der Durchgänge mehr. Die Durchgänge gehen erst mit dem Ergebnis des Duells an sie (`oeffentlich` und `lokal` ohne Durchgänge, solange das Duell läuft); die beiden Duellanten sehen ihren Stand weiter. Wetten bleiben wie bisher. Am einen Handy liegt das Handy zwischen den beiden Duellanten; dort lässt sich das Zuschauen nicht verhindern.
-- **Begründung:** Lars am 24.12.2026 nach einem Spieleabend mit 10b: „Man sollte nie Reaktion mitschauen können wenn man nicht ausgewählt wurde.“ Signal und Tippfläche bekamen Wartende schon vorher nicht, sichtbar war noch der Zwischenstand.
+- **Betrifft:** SPEC 6.15, DECISIONS „Lobby: alle Spiele auf dem eigenen Handy“ (dort sahen Wartende nur den Stand), `src/games/reaktion/logic.ts`, `src/games/reaktion/ui/ReaktionRunde.tsx`, `src/lobby/ui/spiele/ReaktionWartet.tsx`
+- **Entscheidung:** In der Lobby sehen alle, die gerade nicht duellieren (Mitspieler, Zuschauer, großer Bildschirm), das Duell live: zwei Felder mit den Namen und Siegen der beiden, erst „Achtung …“, dann „Warten …“, dann das Signal (Farbwechsel und „JETZT!“) zur selben Zeit wie bei den Duellanten. Sobald einer getippt hat, steht in seinem Feld die Zeit, „Zu früh!“ oder „Zu langsam!“. Beim nächsten „Achtung …“ steht, wer den Durchgang gewonnen hat, und der Stand zählt weiter. Oben steht „Du schaust zu. Tippen können nur A und B.“; die Felder sind keine Tippflächen. Ein Duellant, der schon getippt hat, sieht „Deine Zeit: 230 ms. B tippt noch.“ Dafür steht im öffentlichen Zustand beim laufenden Durchgang die Wartezeit bis zum Signal und wer schon getippt hat (`live`); spätere Wartezeiten bleiben geheim, Wetten bis zum Ergebnis auch. Wann der Durchgang begann, nimmt jedes Handy aus der Uhr der Spielleitung für das Duell; so passt das Signal auch nach dem Neuladen. Am einen Handy ändert sich nichts. Spielkarte in der Lobby: „Zwei treten gegeneinander an, jeder am eigenen Handy. Alle anderen wetten und schauen live zu.“ Ersetzt den Eintrag „Reaktion: Wer nicht duelliert, sieht nicht mit“ vom selben Tag (Commit 927906b).
+- **Begründung:** Lars am 24.12.2026 erst: „Man sollte nie Reaktion mitschauen können wenn man nicht ausgewählt wurde.“ Nach dem Hinweis, dass Wartende dann nur noch den Stand sehen: „Ja alle sollen es live sehen und nur die beiden können tippen“.
 
 ## 2026-12-24 · Glaubst du mir?: immer „Es stimmt, dass …“
 
@@ -3888,3 +3888,26 @@ Format pro Eintrag:
     - 1. Der Sprecher sieht geheim, ob eine Behauptung stimmt. 2. Er liest sie immer so vor: „Es stimmt, dass …“. Ist sie Unsinn, lügt er dabei. 3. Alle anderen wetten: Glaubst du ihm?
     - Chips: Wetten: richtig doppelt, falsch weg. Sprecher +100 pro hereingelegtem Spieler, höchstens 500.
 - **Begründung:** Lars am 24.12.2026: „bei glaubst du mir sollte es nur es stimmt dass geben viele verwirrt die doppelte Verneinung“. Auf die Rückfrage, dass damit die Wahl des Sprechers wegfällt, die Sätze mit Verneinung weggelassen werden und das Video neu vertont wird: „Ja mach das alles so“. Der Münzwurf für gleich viel Wahr und Unsinn ist selbst gewählt.
+
+## 2026-12-24 · Summen: mehr Summer bei mehr Spielern
+
+- **Betrifft:** DECISIONS „Lobby: kürzere Spiele“ (Summen 3, Lobby 2 Summer), `src/games/summen/logic.ts` (`summerAnzahl`), `SUMMEN` in `src/engine/scoring.ts`, Spielkarte, Anleitung, Erklärvideo
+- **Entscheidung:** Etwa die Hälfte der Spieler summt, aufgerundet. Am einen Handy mindestens 3, in der Lobby mindestens 2, höchstens 5.
+  - Am einen Handy: 3–6 Spieler 3 Summer, 7–8 Spieler 4, 9–12 Spieler 5.
+  - Lobby: 3–4 Spieler 2 Summer, 5–6 Spieler 3, 7–8 Spieler 4, 9–12 Spieler 5.
+  - Dauer: etwa 45 Sekunden je Summer, mit 5 Summern etwa 4 Minuten. Die Wertung bleibt (+100 für den ersten richtigen Rater und den Summer). Bei 12 Spielern kommen damit pro Kopf höchstens etwa 85 Chips ins Spiel, bei 3 Spielern bis 200, also im Rahmen der anderen Spiele.
+  - Die Spielkarte nennt die Zahl der Summer vorn (wie die Sprecher bei „Glaubst du mir?“). Der Geräuschemacher bleibt bei 3 (Lobby 2).
+  - Spielkarte „Summen“:
+    - Prinzip: Du summst einen Song, die anderen raten.
+    - 1. Der Summer sieht geheim 2 bekannte Songs und wählt einen. Bis zu 5-mal neue Vorschläge. 2. Der Summer summt 20 Sekunden lang, ohne Worte. 3. Wer den Titel errät, ruft ihn. Fast richtig (z. B. „Break Free“) zählt halb. Je mehr ihr seid, desto mehr summen, höchstens 5.
+    - Chips: Erster richtiger Rater +100, Summer +100, wenn erraten. Fast richtig: je +50.
+- **Begründung:** Lars am 24.12.2026 nach einem Spieleabend mit 10b: „Und bei Summen das bei mehreren Personen mehr Leute Summen und es nicht auf 2 Summer ist“. Die Staffel ist selbst gewählt und wurde Lars gezeigt.
+
+## 2026-12-24 · Erklärvideo vor dem Spiel
+
+- **Betrifft:** SPEC 10.2 (Spielkarte vor jeder Runde), DECISIONS „Erklärvideos zu den Spielen“, `src/partie/ui/RundenStart.tsx`, `src/lobby/ui/LobbyPartie.tsx` (`VideoFuerAlle`), `src/erklaerung/`, `PartieZustand.erklaervideo`, Aktion `erklaervideo`
+- **Entscheidung:**
+  - Am einen Handy: Hat jemand am Tisch das Spiel auf diesem Handy noch nie gespielt, startet vor der Spielkarte das Erklärvideo von selbst, immer von vorn. „Schließen“ führt zur Spielkarte, die wie bisher „Erklärung ansehen“ zum Wiederholen hat. Hat jeder es schon einmal gespielt, kommt gleich die Karte; kennen alle es gut, das kurze Banner (unverändert).
+  - Lobby: Die Spielleitung hat auf der Spielkarte statt „Erklärung ansehen“ den Knopf „Erklärvideo für alle starten“. Dann geht das Video auf allen Handys gleichzeitig auf (Spieler, Zuschauer, großer Bildschirm), von vorn. Der Ton kommt nur vom Handy der Spielleitung; alle anderen sehen es stumm und können mit „Ton an“ den Ton bei sich einschalten. Jeder kann es jederzeit schließen und ist dann wieder auf der Spielkarte. Niemand wartet auf das Video: „Ich bin bereit“ und der Start der Runde laufen wie bisher. Wer erst während des Videos beitritt oder neu lädt, bekommt es nicht aufgedrängt. Die Spielleitung kann das Video auch auslassen oder ein zweites Mal starten. Mitspieler haben weiter „Erklärung ansehen“ für sich allein.
+  - Technik: Der Start steht als `erklaervideo: { runde, nr }` im Stand (nur Spielleitung, nur auf der Spielkarte). Firebase-Regeln ändern sich nicht, der Stand ist dort ein Text.
+- **Begründung:** Lars am 24.12.2026 nach einem Spieleabend mit 10b: „die Videos sollen zuerst eingeblendet werden und dann die Anleitung falls man es noch nicht verstanden hat“ und für die Lobby: „Der Host soll auch die Videos starten nicht jeder einzeln, aber dann hat jeder die Möglichkeit zu verlassen und muss es nicht zwingend durchschauen“. „Noch nie gespielt“ als Grenze am einen Handy und der Ton nur bei der Spielleitung sind selbst bzw. von der Koordinatorin gewählt.

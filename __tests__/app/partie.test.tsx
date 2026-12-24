@@ -737,6 +737,29 @@ describe('Banner für bekannte Spiele (SPEC 10.2)', () => {
     expect(usePartieStore.getState().zustand?.phase).toBe('spielkarte');
   });
 
+  it('startet vor der Karte das Erklärvideo, wenn jemand das Spiel noch nie gespielt hat', async () => {
+    await allesBekannt();
+    const vier = [...SPIELER, { id: 's3', name: 'Dora', avatar: null }];
+    await starteEinHandyPartie({ spieler: vier, laenge: 'normal' });
+    await render(<Partie />);
+    await zurSpielkarte();
+    // DECISIONS.md „Erklärvideo vor dem Spiel“: Es läuft von selbst, Schließen führt zur Karte.
+    expect(screen.getByTestId('erklaervideo')).toBeOnTheScreen();
+    await druecke('erklaervideo-schliessen');
+    expect(screen.queryByTestId('erklaervideo')).toBeNull();
+    expect(screen.getByTestId('spielkarte-los')).toBeOnTheScreen();
+    expect(usePartieStore.getState().zustand?.phase).toBe('spielkarte');
+  });
+
+  it('zeigt ohne Video nur die Karte, wenn alle das Spiel schon einmal gespielt haben', async () => {
+    await allesBekannt(1);
+    await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
+    await render(<Partie />);
+    await zurSpielkarte();
+    expect(screen.getByTestId('spielkarte-los')).toBeOnTheScreen();
+    expect(screen.queryByTestId('erklaervideo')).toBeNull();
+  });
+
   it('hält das Banner an, wenn jemand einen Joker einsetzen will', async () => {
     await allesBekannt();
     await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });

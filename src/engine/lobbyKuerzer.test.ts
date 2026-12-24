@@ -25,19 +25,20 @@ describe('Lobby: kürzere Spiele', () => {
       expect(durchgaenge(n, 'lobby')).toBe(1);
       expect(fragenAnzahl(n, 'lobby')).toBe(2);
       expect(personenAnzahl(n, 'lobby')).toBe(2);
-      expect(summerAnzahl(n, 'lobby')).toBe(2);
       // Schätz & Wette hat immer 3 Fragen (DECISIONS.md „Schätz & Wette: wieder 3 Fragen …“),
       // Fachgebiet 3 Fragen pro Spieler.
       expect(schaetzFragen(n, 'lobby')).toBe(3);
       expect(FRAGEN_PRO_SPIELER).toBe(3);
     }
     expect([sprecherAnzahl('lobby'), sprecherAnzahl('einHandy')]).toEqual([2, 3]);
-    expect([summerAnzahl(8, 'einHandy'), summerAnzahl(2, 'einHandy')]).toEqual([3, 2]);
+    // Summen: etwa die Hälfte summt (DECISIONS.md „Summen: mehr Summer bei mehr Spielern“).
+    expect([3, 5, 8, 12].map((n) => summerAnzahl(n, 'lobby'))).toEqual([2, 3, 4, 5]);
+    expect([summerAnzahl(8, 'einHandy'), summerAnzahl(2, 'einHandy')]).toEqual([4, 2]);
     expect(ZEITSTRAHL.zuegeLobby).toBe(7);
     expect(UMRISSE_FLAGGEN.lobbyBilder).toBe(6);
   });
 
-  it('hat in der Lobby 2 Sprecher und 2 Summer', () => {
+  it('hat in der Lobby 2 Sprecher und zu sechst 3 Summer', () => {
     const spieler = spielerListe(6);
     const inhalte = testInhalte();
     const zufall = new Zufall(3);
@@ -52,7 +53,7 @@ describe('Lobby: kürzere Spiele', () => {
       inhalte('summen', summen.inhaltsbedarf(6, 'lobby'), new Set(), zufall) as never,
       zufall,
     );
-    expect(s.summer).toHaveLength(2);
+    expect(s.summer).toHaveLength(3);
   });
 
   it('schätzt jedes Spiel in der Lobby auf höchstens 4 Minuten, fast unabhängig von der Spielerzahl', () => {
@@ -60,11 +61,12 @@ describe('Lobby: kürzere Spiele', () => {
       for (const n of [3, 6, 12]) {
         // Ich trau mir das zu: Geboten wird reihum und geliefert 90 Sekunden lang (Wunsch des
         // Nutzers), bei vielen Spielern bis etwa 5,5 Minuten.
-        const hoechstens = id === 'ichTrauMirDasZu' ? 330 : 240;
+        // Summen: Mit mehr Spielern summen mehr, mit 5 Summern etwa 4,5 Minuten.
+        const hoechstens = id === 'ichTrauMirDasZu' ? 330 : id === 'summen' ? 270 : 240;
         expect([id, dauerSekunden(id, 'lobby', n) <= hoechstens]).toEqual([id, true]);
       }
       // Nur wo einer nach dem anderen dran ist, zählt die Spielerzahl.
-      const reihum = ['topZehn', 'knappDaneben', 'reaktion', 'ichTrauMirDasZu'];
+      const reihum = ['topZehn', 'knappDaneben', 'reaktion', 'ichTrauMirDasZu', 'summen'];
       // Einer Meinung hat ab 6 Spielern nur 2 Fragen (DECISIONS.md „Einer Meinung: Lobby ab 6
       // Spielern 2 Fragen“), wird mit mehr Spielern also kürzer.
       if (id === 'einerMeinung') {

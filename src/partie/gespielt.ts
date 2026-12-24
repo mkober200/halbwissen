@@ -28,6 +28,18 @@ export function hatNeuling(gespielt: Gespielt, spiel: RundenId, namen: readonly 
   return namen.some((name) => (gespielt[profilVon(name)]?.[spiel] ?? 0) < VERTRAUT_AB);
 }
 
+/**
+ * Hat jemand am Tisch dieses Spiel noch nie gespielt? Dann startet vor der Spielkarte das
+ * Erklärvideo von selbst (DECISIONS.md „Erklärvideo vor dem Spiel“).
+ */
+export function kenntJemandNicht(
+  gespielt: Gespielt,
+  spiel: RundenId,
+  namen: readonly string[],
+): boolean {
+  return namen.some((name) => (gespielt[profilVon(name)]?.[spiel] ?? 0) === 0);
+}
+
 export function istBekannt(gespielt: Gespielt, spiel: RundenId, namen: readonly string[]): boolean {
   return (
     namen.length > 0 &&

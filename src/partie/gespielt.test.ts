@@ -3,6 +3,7 @@ import {
   FluechtigerGespieltSpeicher,
   type GespieltDatenbank,
   istBekannt,
+  kenntJemandNicht,
   profilVon,
   SqliteGespieltSpeicher,
   hatNeuling,
@@ -70,5 +71,15 @@ describe('Gespielte Spiele zählen (SPEC 10.2)', () => {
     await speicher.merke('wundertuete', ['Ana', 'Ben']);
     await speicher.merke('wundertuete', ['Ana']);
     expect(await speicher.lade()).toEqual({ ana: { wundertuete: 2 }, ben: { wundertuete: 1 } });
+  });
+});
+
+describe('Erklärvideo vor dem Spiel (DECISIONS.md)', () => {
+  it('startet nur, wenn jemand das Spiel noch nie gespielt hat', () => {
+    const einmal = zaehle({}, 'reaktion', ['Ana', 'Ben']);
+    expect(kenntJemandNicht(einmal, 'reaktion', ['Ana', 'Ben'])).toBe(false);
+    expect(kenntJemandNicht(einmal, 'reaktion', ['Ana', 'Ben', 'Cem'])).toBe(true);
+    expect(kenntJemandNicht(einmal, 'summen', ['Ana'])).toBe(true);
+    expect(kenntJemandNicht(einmal, 'reaktion', [' ana '])).toBe(false);
   });
 });

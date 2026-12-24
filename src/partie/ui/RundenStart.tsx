@@ -5,7 +5,14 @@ import { StyleSheet, View } from 'react-native';
 import { chaosDerRunde, type PartieAktion, type PartieZustand } from '@/engine/partie';
 import { MINISPIELE } from '@/games';
 import { KARTEN, prinzipText } from '@/games/karten';
-import { rundeBekannt, rundeMitNeuling, usePartieStore } from '@/partie/store';
+import { ErklaerVideo } from '@/erklaerung/ErklaerVideo';
+import { erklaervideo } from '@/erklaerung/videos';
+import {
+  rundeBekannt,
+  rundeMitNeuling,
+  rundeNeuFuerJemanden,
+  usePartieStore,
+} from '@/partie/store';
 import { Knopf } from '@/ui/Knopf';
 import { SpielBanner } from '@/ui/Spielkarte';
 import { spielSymbol } from '@/ui/symbole';
@@ -17,7 +24,8 @@ import { JokerLeiste, jokerKnopfDa } from './Joker';
 import { SpielkartenAnsicht } from './SpielkartenAnsicht';
 
 /**
- * Anfang einer Runde (SPEC 10.2): Neues Spiel zeigt die volle Spielkarte, bekanntes Spiel nur
+ * Anfang einer Runde (SPEC 10.2): Neues Spiel zeigt die volle Spielkarte (kennt es jemand noch gar
+ * nicht, läuft davor das Erklärvideo von selbst), bekanntes Spiel nur
  * das 4-Sekunden-Banner, danach startet die Runde von selbst. Tippt jemand im Banner auf
  * „Joker einsetzen“, hält der Balken an, und die Runde startet mit „Los geht’s“.
  * Vorher läuft die Auslosung als Walze (außer vor dem Finale). Pro Runde und Spiel neu
@@ -38,6 +46,12 @@ export function RundenStart({
   // Einmal beim Zeigen festlegen: Das Zählen beim Start darf das Bild nicht mehr ändern.
   const [bekannt] = useState(() => rundeBekannt(z));
   const [neuling] = useState(() => rundeMitNeuling(z));
+  // Kennt jemand am Tisch das Spiel noch gar nicht, startet vor der Spielkarte das Erklärvideo
+  // von selbst (DECISIONS.md „Erklärvideo vor dem Spiel“). Schließen führt zur Spielkarte.
+  const [videoOffen, setVideoOffen] = useState(
+    () =>
+      !rundeBekannt(z) && rundeNeuFuerJemanden(z) && !!erklaervideo(z.plan[z.rundeIndex]?.id ?? ''),
+  );
   const [angehalten, setAngehalten] = useState(false);
   const plan = z.plan[z.rundeIndex];
   const [gelost, setGelost] = useState(plan?.id === 'finale');
@@ -76,14 +90,26 @@ export function RundenStart({
   );
 
   if (!bekannt || chaos) {
+    const video = videoOffen ? erklaervideo(plan.id) : null;
     return (
-      <SpielkartenAnsicht
-        id={plan.id}
-        onLos={losGehts}
-        vorDemKnopf={leiste}
-        knopfNebenLos={jokerKnopfDa(z) ? jokerTeil('knopf') : null}
-        spielerzahl={z.spieler.length}
-      />
+      <>
+        <SpielkartenAnsicht
+          id={plan.id}
+          onLos={losGehts}
+          vorDemKnopf={leiste}
+          knopfNebenLos={jokerKnopfDa(z) ? jokerTeil('knopf') : null}
+          spielerzahl={z.spieler.length}
+        />
+        {video ? (
+          <ErklaerVideo
+            video={video}
+            titel={t(KARTEN[plan.id].name)}
+            sichtbar
+            onSchliessen={() => setVideoOffen(false)}
+            vonVorn
+          />
+        ) : null}
+      </>
     );
   }
 

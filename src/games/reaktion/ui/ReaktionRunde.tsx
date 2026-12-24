@@ -356,8 +356,11 @@ function DuellAllein({
   );
 }
 
-/** Eine Hälfte des geteilten Bildschirms. Das Signal ist Farbwechsel und großes Symbol. */
-function Haelfte({
+/**
+ * Eine Hälfte des geteilten Bildschirms. Das Signal ist Farbwechsel und großes Symbol. Wer in der
+ * Lobby nur zuschaut, bekommt sie kleiner und ohne Tippfläche.
+ */
+export function Haelfte({
   name,
   siege,
   phase,
@@ -365,6 +368,7 @@ function Haelfte({
   text,
   ich,
   gedreht = false,
+  zuschauen = false,
   onTippen,
 }: {
   name: string;
@@ -375,7 +379,9 @@ function Haelfte({
   text?: string;
   ich: SpielerId;
   gedreht?: boolean;
-  onTippen: () => void;
+  /** Lobby: Wer nicht duelliert, schaut nur zu; Tippen löst nichts aus. */
+  zuschauen?: boolean;
+  onTippen?: () => void;
 }) {
   const { t } = useTranslation();
   const { farben } = useTheme();
@@ -389,24 +395,15 @@ function Haelfte({
   else if (phase === 'ergebnis') mitte = '';
   else mitte = signal ? t('reaktion.jetzt') : t('reaktion.warten');
 
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={t('reaktion.haelfte', { name })}
-      accessibilityHint={t('reaktion.tippenHinweis')}
-      accessibilityLiveRegion="assertive"
-      // onPressIn kommt auf iOS und Android ohne Verzögerung, die Zeit stimmt also.
-      onPressIn={onTippen}
-      {...SOFORT_DRUECKEN}
-      style={[
-        styles.haelfte,
-        signal
-          ? { backgroundColor: akzentFlaeche.basis, borderColor: akzentFlaeche.kante }
-          : { backgroundColor: farben.flaeche, borderColor: farben.linien },
-        gedreht && styles.gedreht,
-      ]}
-      testID={`re-haelfte-${ich}`}
-    >
+  const flaeche = [
+    styles.haelfte,
+    signal
+      ? { backgroundColor: akzentFlaeche.basis, borderColor: akzentFlaeche.kante }
+      : { backgroundColor: farben.flaeche, borderColor: farben.linien },
+    gedreht && styles.gedreht,
+  ];
+  const inhalt = (
+    <>
       <View style={styles.kopf}>
         <Schrift art="textFett" farbe={schrift} numberOfLines={1} style={styles.flex}>
           {name}
@@ -416,16 +413,51 @@ function Haelfte({
         </Schrift>
       </View>
       <View style={styles.mitte}>
-        {signal ? <Blitz size={96} color={textAufFlaeche} weight={SYMBOL_GEWICHT} /> : null}
-        <Schrift art="titel" farbe={schrift} mittig testID="re-text">
+        {signal ? (
+          <Blitz size={zuschauen ? 48 : 96} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
+        ) : null}
+        <Schrift
+          art={zuschauen ? 'ueberschrift' : 'titel'}
+          farbe={schrift}
+          mittig
+          testID={zuschauen ? `re-zuschauen-text-${ich}` : 're-text'}
+        >
           {mitte}
         </Schrift>
       </View>
+    </>
+  );
+  if (zuschauen) {
+    return (
+      <View
+        accessible
+        accessibilityLabel={`${t('reaktion.haelfte', { name })}: ${mitte}`}
+        accessibilityLiveRegion="polite"
+        style={[flaeche, styles.zuschauen]}
+        testID={`re-zuschauen-${ich}`}
+      >
+        {inhalt}
+      </View>
+    );
+  }
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={t('reaktion.haelfte', { name })}
+      accessibilityHint={t('reaktion.tippenHinweis')}
+      accessibilityLiveRegion="assertive"
+      // onPressIn kommt auf iOS und Android ohne Verzögerung, die Zeit stimmt also.
+      onPressIn={onTippen}
+      {...SOFORT_DRUECKEN}
+      style={flaeche}
+      testID={`re-haelfte-${ich}`}
+    >
+      {inhalt}
     </Pressable>
   );
 }
 
-function ergebnisText(t: TFunction, d: Durchgang, ich: SpielerId): string {
+export function ergebnisText(t: TFunction, d: Durchgang, ich: SpielerId): string {
   if (d.sieger === null) return t('reaktion.keiner');
   if (d.sieger === ich) {
     const zeit = d.zeiten[ich];
@@ -503,6 +535,7 @@ const styles = StyleSheet.create({
     padding: abstand.m,
   },
   gedreht: { transform: [{ rotate: '180deg' }] },
+  zuschauen: { flex: 0, minHeight: 150, padding: abstand.s },
   kopf: { flexDirection: 'row', alignItems: 'center', gap: abstand.s },
   mitte: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: abstand.s },
 });

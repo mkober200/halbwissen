@@ -359,17 +359,26 @@ export const reaktion: Minispiel<ReaktionZustand, ReaktionAktion> = {
   },
 
   oeffentlich(z) {
+    const laufend = duellVon(z);
     return {
       schritt: z.schritt,
       aktuell: z.aktuell,
       offen: offen(z),
+      // Alle schauen dem Duell live zu (Lars 24.12.2026): wann das Signal im laufenden Durchgang
+      // kommt und wer schon getippt hat. Tippen können nur die beiden Duellanten.
+      live:
+        z.schritt === 'duell' && laufend
+          ? {
+              durchgang: laufend.durchgaenge.length,
+              signalNachMs: laufend.wartezeiten[laufend.durchgaenge.length] ?? REAKTION.wartenMinMs,
+              getippt: laufend.reaktionen,
+            }
+          : null,
       duelle: z.duelle.map((d) => ({
         a: d.a,
         b: d.b,
         wettende: d.wettende,
-        // Wer nicht duelliert, sieht das Duell nicht mit (Lars 24.12.2026): Die Durchgänge erst,
-        // wenn das Duell entschieden ist.
-        durchgaenge: d.chips !== null ? d.durchgaenge : [],
+        durchgaenge: d.durchgaenge,
         sieger: d.sieger,
         ausgefallen: d.ausgefallen ?? false,
         // Die Wetten erst, wenn das Duell entschieden ist.
@@ -414,8 +423,6 @@ export const reaktion: Minispiel<ReaktionZustand, ReaktionAktion> = {
         return {
           ...d,
           wettende: ichZuerst(d.wettende, spieler),
-          // Den Stand des laufenden Duells sehen nur die beiden Duellanten (Lars 24.12.2026).
-          durchgaenge: duellant ? d.durchgaenge : [],
           wetten: nurEigene(d.wetten, spieler),
           wartezeiten: d.wartezeiten.map((w, n) => (laeuft && n === d.durchgaenge.length ? w : 0)),
           // Vom anderen kommt nie eine Zeit an. Am eigenen Handy ist man selbst dran.

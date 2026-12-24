@@ -27,6 +27,7 @@ import {
   type Gespielt,
   type GespieltSpeicher,
   hatNeuling,
+  kenntJemandNicht,
   istBekannt,
   zaehle,
 } from './gespielt';
@@ -237,6 +238,17 @@ export function rundeBekannt(z: PartieZustand): boolean {
   const spiel = z.plan[z.rundeIndex]?.id;
   if (!spiel) return false;
   return istBekannt(
+    usePartieStore.getState().gespielt,
+    spiel,
+    z.spieler.map((s) => s.name),
+  );
+}
+
+/** Jemand am Tisch hat dieses Spiel noch nie gespielt: Das Erklärvideo startet von selbst. */
+export function rundeNeuFuerJemanden(z: PartieZustand): boolean {
+  const spiel = z.plan[z.rundeIndex]?.id;
+  if (!spiel) return false;
+  return kenntJemandNicht(
     usePartieStore.getState().gespielt,
     spiel,
     z.spieler.map((s) => s.name),

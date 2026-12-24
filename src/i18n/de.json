@@ -430,7 +430,7 @@
       "schritt3": "Wer zuerst tippt, gewinnt. Wer zu früh tippt, verliert.",
       "chips": "Duellsieger +150. Wetten: richtig doppelt, falsch weg.",
       "lobby": {
-        "schritt1": "Zwei treten gegeneinander an, jeder am eigenen Handy. Alle anderen wetten."
+        "schritt1": "Zwei treten gegeneinander an, jeder am eigenen Handy. Alle anderen wetten und schauen live zu."
       }
     },
     "buchstabensalat": {
@@ -482,11 +482,8 @@
       "prinzip": "Du summst einen Song, die anderen raten.",
       "schritt1": "Der Summer sieht geheim 2 bekannte Songs und wählt einen. Bis zu 5-mal neue Vorschläge.",
       "schritt2": "Der Summer summt 20 Sekunden lang, ohne Worte.",
-      "schritt3": "Wer den Titel errät, ruft ihn. Fast richtig (z. B. „Break Free“) zählt halb. Bis zu 3 Summer.",
-      "chips": "Erster richtiger Rater +100, Summer +100, wenn erraten. Fast richtig: je +50.",
-      "lobby": {
-        "schritt3": "Wer den Titel errät, ruft ihn. Fast richtig (z. B. „Break Free“) zählt halb. Bis zu 2 Summer."
-      }
+      "schritt3": "Wer den Titel errät, ruft ihn. Fast richtig (z. B. „Break Free“) zählt halb. Je mehr ihr seid, desto mehr summen, höchstens 5.",
+      "chips": "Erster richtiger Rater +100, Summer +100, wenn erraten. Fast richtig: je +50."
     },
     "geraeuschemacher": {
       "name": "Geräuschemacher",
@@ -805,7 +802,7 @@
     "ablauf": {
       "titel": "Ablauf einer Partie",
       "p1": "Wählt die Schwierigkeit: Leicht, Mittel oder Schwer. Sie gilt für alle Wissensspiele, für „Was fehlt?“ (mehr Symbole) und für Buchstabensalat (längere Wörter). Der Schalter 18+ bringt spicy Fragen bei „Wer von uns …?“ und „Ganz ehrlich“, dazu ein paar Fragen rund um Party und Alkohol; das müsst ihr in jeder Partie neu bestätigen. Dann wählt die Länge: Kurz (6 Runden), Normal (8 Runden) oder Lang (10 Runden). Das Finale zählt jeweils mit. Darunter steht, wie lange es mit eurer Spielerzahl ungefähr dauert. Mit der Vollversion könnt ihr in den Hausregeln auch eine eigene Rundenzahl einstellen, mit oder ohne Finale; sind weniger Spiele an als Runden, kommen sie mit neuen Fragen noch einmal dran. Ist nur ein Spiel an, läuft es am Stück: Das Banner zählt weiter (zum Beispiel „Frage 4 von 9“), nach jeder Runde kommt der Zwischenstand, und der Bonus für den Besten des ganzen Spiels kommt einmal am Ende.",
-      "p2": "Jede Runde ist ein Minispiel. Eine Walze lost es aus (Tippen überspringt), danach erklärt eine Spielkarte, wie es geht. Kennen alle das Spiel schon, kommt nur ein kurzes Banner, außer in einer Chaos-Runde. Das „?“ zeigt die Anleitung jederzeit.",
+      "p2": "Jede Runde ist ein Minispiel. Eine Walze lost es aus (Tippen überspringt), danach erklärt eine Spielkarte, wie es geht. Hat jemand das Spiel noch nie gespielt, läuft vorher das Erklärvideo; Schließen führt zur Spielkarte. Kennen alle das Spiel schon, kommt nur ein kurzes Banner, außer in einer Chaos-Runde. Das „?“ zeigt die Anleitung jederzeit.",
       "p3": "Nach jeder Runde seht ihr, wer Chips gewonnen oder verloren hat, und den Zwischenstand.",
       "p4": "Hausregeln: Tippt beim Einrichten auf „Hausregeln ändern“. Dort könnt ihr die Joker ausschalten, Spiele oder ganze Säulen abwählen, das Tempo ändern (0,75×, normal oder 1,5× Zeit; wo die Zeit selbst die Aufgabe ist, bleibt sie gleich), die Startchips wählen (500, 1.000, 1.500 oder 2.000), die Chaos-Runden einstellen (Aus, Auto oder 1 bis 5) und einen Wortfilter für Schimpfwörter einschalten. Abgewählte Spiele kommen nie, auch nicht per Veto. Ohne Vollversion könnt ihr bis zu 5 Spiele abwählen, mit Vollversion so viele, wie ihr wollt, auch bis auf ein einziges Spiel. Ohne eigene Rundenzahl wird die Partie kürzer, wenn weniger Spiele an sind als Runden. Das Handy merkt sich die Hausregeln. In der Lobby stellt sie der Host ein, alle sehen sie im Warteraum. Übernimmt ein anderer die Spielleitung, gelten sie weiter.",
       "p5": "Timer: In den letzten 5 Sekunden vibriert das Handy jede Sekunde (abschaltbar in den Einstellungen). Läuft die Zeit beim Wetten ab, setzt du nichts, darfst aber noch antworten. Beim Chipturm gibt es keine feste Zeit: Tippt 45 Sekunden lang niemand, ist der Zug vorbei und der Turm zählt, wie er steht. Jeder Tipp fängt die 45 Sekunden neu an, die Uhr erscheint erst in den letzten 15 Sekunden. Bei Innere Uhr hast du 30 Sekunden, um auf „Start“ zu tippen; sonst hast du diesmal keine Zeit gestoppt."
@@ -847,7 +844,7 @@
     },
     "lobby": {
       "titel": "In der Lobby",
-      "p1": "Alle spielen gleichzeitig am eigenen Handy, darum geht es schneller. Einige Spiele sind dort kürzer: je 2 Fragen bei „Wer von uns …?“, „Ganz ehrlich“ und „Kennst du mich?“, 2 Sprecher bei „Glaubst du mir?“, 2 Summer bei Summen, beim Geräuschemacher 2 statt 3 Geräuschemacher, 2 Begriffe bei Erfundene Wahrheit. Beim Zeitstrahl bekommen alle dieselben Ereignisse, höchstens 7. Bei Höher oder tiefer spielt jeder seine Serie im eigenen Tempo; wer am weitesten kam, seht ihr am Ende.",
+      "p1": "Alle spielen gleichzeitig am eigenen Handy, darum geht es schneller. Einige Spiele sind dort kürzer: je 2 Fragen bei „Wer von uns …?“, „Ganz ehrlich“ und „Kennst du mich?“, 2 Sprecher bei „Glaubst du mir?“, beim Geräuschemacher 2 statt 3 Geräuschemacher, 2 Begriffe bei Erfundene Wahrheit. Beim Zeitstrahl bekommen alle dieselben Ereignisse, höchstens 7. Bei Höher oder tiefer spielt jeder seine Serie im eigenen Tempo; wer am weitesten kam, seht ihr am Ende.",
       "p2": "Der Host führt durch die Partie: Er tippt auf „Weiter“, und alle Handys gehen mit. Vor jedem Spiel liest jeder die Spielkarte und tippt auf „Ich bin bereit“. Sind alle bereit, geht es los. Nach 30 Sekunden kann der Host auf „Trotzdem starten“ tippen. Der Zwischenstand bleibt 7 Sekunden stehen. Joker: Der Host tippt auf „Joker ziehen“, dann zieht jeder am eigenen Handy.",
       "p2c": "Pause und Spielleitung: Der Host kann die Partie im Menü anhalten. Dann stehen alle Uhren, bis er fortsetzt. Hat das Handy des Hosts keine Verbindung mehr, hält das Spiel an, und alle sehen einen Hinweis. Ist es nach 45 Sekunden nicht zurück, übernimmt ein anderes Handy die Spielleitung, und es geht mit allen Chips weiter. Verlässt der Host den Raum, geht das schneller.",
       "p2b": "Offline: Ist ein Handy 10 Sekunden nicht verbunden, setzt sein Spieler aus, und niemand wartet auf ihn. Ist es wieder da, spielt er ab dem nächsten Spiel mit seinen Chips weiter. Nur wenn sonst weniger als 3 Spieler übrig wären, bleibt er dabei. Der Bildschirm bleibt in der Lobby an.",
@@ -871,7 +868,7 @@
     },
     "erklaerungen": {
       "titel": "Erklärungen zum Anschauen",
-      "p1": "Zu diesen Spielen gibt es eine kurze Erklärung mit Bildern und Stimme. Du findest sie auch auf der Spielkarte vor jeder Runde unter „Erklärung ansehen“."
+      "p1": "Zu diesen Spielen gibt es eine kurze Erklärung mit Bildern und Stimme. Du findest sie auch auf der Spielkarte vor jeder Runde unter „Erklärung ansehen“. In der Lobby startet die Spielleitung das Video für alle; der Ton kommt nur von ihrem Handy, und jeder kann es bei sich schließen."
     },
     "ende": {
       "titel": "Sieg und Siegerehrung",
@@ -1462,7 +1459,13 @@
     "lobbyGegen": "Gegen {{name}}",
     "lobbyZeit": "{{ms}} ms",
     "lobbyWetten": "{{a}} gegen {{b}}. Die anderen wetten.",
-    "lobbyDuellLaeuft": "{{a}} und {{b}} duellieren sich gerade. Das Ergebnis siehst du gleich."
+    "lobbyDuellStand": "{{a}} und {{b}} duellieren sich. Stand: {{a}} {{sa}} : {{sb}} {{b}}",
+    "lobbyZuschauen": "Du schaust zu. Tippen können nur {{a}} und {{b}}.",
+    "achtung": "Achtung …",
+    "lobbyGegnerTippt": "{{name}} tippt noch.",
+    "lobbyDuGetippt": "Deine Zeit: {{ms}} ms. {{name}} tippt noch.",
+    "lobbyDuZuFrueh": "Zu früh! {{name}} tippt noch.",
+    "lobbyDuZuLangsam": "Zu langsam! {{name}} tippt noch."
   },
   "chipturm": {
     "wetteFrage": "Wer baut den höchsten Turm?",
@@ -2055,7 +2058,11 @@
     "schliessen": "Schließen",
     "pause": "Pause",
     "weiter": "Weiter abspielen",
-    "nochmal": "Noch einmal ansehen"
+    "nochmal": "Noch einmal ansehen",
+    "tonAn": "Ton an",
+    "tonAus": "Ton aus",
+    "fuerAlle": "Erklärvideo für alle starten",
+    "fuerAlleBeschriftung": "Erklärvideo zu {{name}} auf allen Handys starten"
   },
   "melden": {
     "titel": "Melden",

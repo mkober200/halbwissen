@@ -21,7 +21,11 @@ import { RundenStart } from './RundenStart';
 import { Zwischenstand } from './Zwischenstand';
 
 const mockKlang = jest.fn();
-jest.mock('@/ui/klang', () => ({ useKlang: () => mockKlang, stoppeKlang: jest.fn() }));
+jest.mock('@/ui/klang', () => ({
+  useKlang: () => mockKlang,
+  stoppeKlang: jest.fn(),
+  bereiteAudioVor: jest.fn(),
+}));
 
 function partie(): PartieZustand {
   return ok(

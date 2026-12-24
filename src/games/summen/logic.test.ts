@@ -3,7 +3,14 @@ import { SUMMEN } from '../../engine/scoring';
 import { kontext, ok, spielerListe } from '../../engine/testhilfen';
 import { Zufall } from '../../engine/zufall';
 import type { Song } from './inhalt';
-import { neueMoeglich, summen, type SummenAktion, type SummenZustand, vorschlaege } from './logic';
+import {
+  neueMoeglich,
+  summen,
+  summerAnzahl,
+  type SummenAktion,
+  type SummenZustand,
+  vorschlaege,
+} from './logic';
 
 type Aktion = SummenAktion | BasisAktion;
 const lied = (n: number): Song => ({
@@ -52,9 +59,17 @@ describe('Summen (SPEC 6.18)', () => {
     expect(JSON.stringify(summen.oeffentlich(z))).not.toContain('gezeigt');
   });
 
-  it('hat bis zu 3 Summer mit je 2 Vorschlägen und 5-mal 2 Ersatz-Vorschlägen', () => {
+  it('lässt etwa die Hälfte summen: am einen Handy mindestens 3, in der Lobby 2, höchstens 5', () => {
+    const einHandy = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => summerAnzahl(n, 'einHandy'));
+    expect(einHandy).toEqual([3, 3, 3, 3, 4, 4, 5, 5, 5, 5]);
+    const lobby = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => summerAnzahl(n, 'lobby'));
+    expect(lobby).toEqual([2, 2, 3, 3, 4, 4, 5, 5, 5, 5]);
+    expect(summen.inhaltsbedarf(12, 'einHandy')).toBe(5 * 6 * 2);
+  });
+
+  it('hat bei 5 Spielern 3 Summer mit je 2 Vorschlägen und 5-mal 2 Ersatz-Vorschlägen', () => {
     const z = neu(5);
-    expect(z.summer).toHaveLength(SUMMEN.summerMax);
+    expect(z.summer).toHaveLength(3);
     expect(new Set(z.summer).size).toBe(3);
     for (const id of z.summer) expect(z.songs[id]).toHaveLength(12);
     const alle = z.summer.flatMap((id) => z.songs[id]!.map((s) => s.id));

@@ -26,13 +26,6 @@ const draht = <T>(wert: T): T => JSON.parse(JSON.stringify(wert ?? null)) as T;
 const text = (wert: unknown) => JSON.stringify(wert ?? null);
 
 /** Erste Stelle, an der sich zwei Texte unterscheiden; null, wenn sie gleich sind. */
-/** Reaktion: Sind `a` und `b` die beiden Duellanten des laufenden Duells? */
-function gegnerImDuell(z: PartieZustand, a: string, b: string): boolean {
-  const r = z.runde?.zustand as { duelle?: { a: string; b: string }[]; aktuell?: number };
-  const d = r.duelle?.[r.aktuell ?? -1];
-  return !!d && [d.a, d.b].includes(a) && [d.a, d.b].includes(b);
-}
-
 function unterschied(a: string, b: string): string | null {
   if (a === b) return null;
   let i = 0;
@@ -221,9 +214,6 @@ describe.each(MIT_LOKAL)('%s auf dem eigenen Handy', (id) => {
           ) {
             for (const p of z.spieler) {
               if (p.id === q) continue;
-              // Reaktion: Ist ein Durchgang fertig, sieht der Gegner im Duell sein Ergebnis samt
-              // Zeiten; alle anderen erst mit dem Ergebnis des Duells (Lars 24.12.2026).
-              if (id === 'reaktion' && gegnerImDuell(z, q, p.id)) continue;
               verglichen += 1;
               expect([
                 seed,
@@ -497,14 +487,12 @@ describe.each(MIT_ERZEUGTEM)('%s: Was das Spiel selbst auslost, bleibt beim Host
             ]).toEqual([seed, s.id, null]);
           }
         }
-        // Reaktion: Die Wartezeit des laufenden Durchgangs kennt nur, wer gerade tippen muss.
+        // Reaktion: Die Wartezeit des laufenden Durchgangs steht öffentlich, damit alle das Signal
+        // live mitsehen (DECISIONS.md „Reaktion: Alle schauen live zu“). Im eigenen Zustand hat
+        // sie weiter nur, wer gerade tippen muss.
         const laufend = id === 'reaktion' ? verfremde(id, z.runde!.zustand, true) : null;
         if (laufend) {
           const b = mit(z, laufend);
-          expect([
-            seed,
-            unterschied(text(oeffentlicheSicht(z).runde), text(oeffentlicheSicht(b).runde)),
-          ]).toEqual([seed, null]);
           for (const s of z.spieler) {
             if (zugVon(z, s.id) !== null) continue;
             expect([

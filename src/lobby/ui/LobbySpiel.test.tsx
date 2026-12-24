@@ -55,6 +55,7 @@ import { ExotRunde } from '@/games/exot/ui/ExotRunde';
 import { LOBBY_VORLAUF_MS, reaktion } from '@/games/reaktion/logic';
 import { ReaktionRunde } from '@/games/reaktion/ui/ReaktionRunde';
 import { ReaktionWartet } from './spiele/ReaktionWartet';
+import { WarteUhrKontext } from './zug';
 import { ruhigeHand } from '@/games/ruhigeHand/logic';
 import { RuhigeHandRunde } from '@/games/ruhigeHand/ui/RuhigeHandRunde';
 import type { Liste } from '@/games/topZehn/inhalt';
@@ -169,7 +170,7 @@ describe('Reaktion auf dem eigenen Handy', () => {
     }
     const duell = z.duelle[z.aktuell]!;
     const duellant = ich === 'erster' ? duell.a : duell.b;
-    return { lokal: reaktion.lokal!(z, duellant), duellant, wartezeit: duell.wartezeiten[0]! };
+    return { z, lokal: reaktion.lokal!(z, duellant), duellant, wartezeit: duell.wartezeiten[0]! };
   }
 
   it('startet von selbst und meldet nur die eigene Zeit', async () => {
@@ -226,26 +227,113 @@ describe('Reaktion auf dem eigenen Handy', () => {
     expect(screen.queryByTestId('re-allein')).toBeNull();
     expect(screen.queryByTestId('re-feld')).toBeNull();
   });
-  it('zeigt Wartenden nur, wer gegen wen spielt, nicht den Zwischenstand', async () => {
-    const { lokal } = imDuell('erster');
-    const duell = lokal.duelle[lokal.aktuell]!;
+  it('lässt Wartende das Duell live mitsehen, ohne dass sie tippen können', async () => {
+    const { z, wartezeit } = imDuell('erster');
+    const duell = z.duelle[z.aktuell]!;
     const wartender = SPIELER.find((s) => s.id !== duell.a && s.id !== duell.b)!;
     const a = SPIELER.find((s) => s.id === duell.a)!;
     const b = SPIELER.find((s) => s.id === duell.b)!;
-    await render(
+    const anzeigen = async (stand: typeof z) =>
+      render(
+        <ReaktionWartet
+          ansicht={reaktion.oeffentlich(stand)}
+          zustand={reaktion.lokal!(stand, wartender.id)}
+          ich={wartender.id}
+          spieler={SPIELER}
+        />,
+      );
+    const textVon = (id: string) => screen.getByTestId(`re-zuschauen-text-${id}`);
+    const ansicht = await anzeigen(z);
+    expect(screen.getByTestId('re-zuschauen-hinweis')).toHaveTextContent(
+      `Du schaust zu. Tippen können nur ${a.name} und ${b.name}.`,
+    );
+    // Keine Tippfläche: Nur die Duellanten tippen.
+    expect(screen.queryByTestId(`re-haelfte-${duell.a}`)).toBeNull();
+    expect(screen.queryByRole('button')).toBeNull();
+    expect(textVon(duell.a)).toHaveTextContent('Achtung …');
+    await vor(LOBBY_VORLAUF_MS + 20);
+    expect(textVon(duell.b)).toHaveTextContent('Warten …');
+    await vor(wartezeit + 20);
+    expect(textVon(duell.a)).toHaveTextContent('JETZT!');
+    expect(textVon(duell.b)).toHaveTextContent('JETZT!');
+
+    // Wer getippt hat, steht sofort da, mit Zeit.
+    const nachA = reaktion.reduce(z, { typ: 'reaktion', spieler: duell.a, zeitMs: 230 }, KONTEXT);
+    if (!nachA.ok) throw new Error(nachA.grund);
+    await ansicht.rerender(
       <ReaktionWartet
-        ansicht={reaktion.oeffentlich(lokal)}
-        zustand={reaktion.lokal!(lokal, wartender.id)}
+        ansicht={reaktion.oeffentlich(nachA.wert.zustand)}
+        zustand={reaktion.lokal!(nachA.wert.zustand, wartender.id)}
         ich={wartender.id}
         spieler={SPIELER}
       />,
     );
-    expect(
-      screen.getByText(
-        `${a.name} und ${b.name} duellieren sich gerade. Das Ergebnis siehst du gleich.`,
-      ),
-    ).toBeTruthy();
-    expect(screen.queryByText(/ : /)).toBeNull();
+    expect(textVon(duell.a)).toHaveTextContent('230 ms');
+    expect(textVon(duell.b)).toHaveTextContent('JETZT!');
+
+    // Ist der Durchgang fertig, steht beim nächsten „Achtung“, wer ihn gewonnen hat, und der Stand.
+    const nachB = reaktion.reduce(
+      nachA.wert.zustand,
+      { typ: 'reaktion', spieler: duell.b, zeitMs: 410 },
+      KONTEXT,
+    );
+    if (!nachB.ok) throw new Error(nachB.grund);
+    await ansicht.rerender(
+      <ReaktionWartet
+        ansicht={reaktion.oeffentlich(nachB.wert.zustand)}
+        zustand={reaktion.lokal!(nachB.wert.zustand, wartender.id)}
+        ich={wartender.id}
+        spieler={SPIELER}
+      />,
+    );
+    expect(textVon(duell.a)).toHaveTextContent(/Gewonnen!\s*230 ms/);
+    expect(textVon(duell.b)).toHaveTextContent('Zu langsam!');
+    expect(screen.getByTestId(`re-zuschauen-${duell.a}`)).toHaveTextContent(/1 Sieg/);
+  });
+
+  it('zeigt das Signal auch dem, der mitten im Durchgang dazukommt, zur richtigen Zeit', async () => {
+    const { z, wartezeit } = imDuell('erster');
+    const duell = z.duelle[z.aktuell]!;
+    const wartender = SPIELER.find((s) => s.id !== duell.a && s.id !== duell.b)!;
+    const dauerMs = 12_000;
+    // Die Uhr des Hosts für das Duell läuft schon so lange, dass das Signal gleich kommt.
+    const uhr = {
+      name: `0:spiel:duell-${z.aktuell}-0`,
+      dauerMs,
+      endet: Date.now() + dauerMs - (LOBBY_VORLAUF_MS + wartezeit - 100),
+      restMs: 0,
+    };
+    await render(
+      <WarteUhrKontext.Provider value={uhr}>
+        <ReaktionWartet
+          ansicht={reaktion.oeffentlich(z)}
+          zustand={reaktion.lokal!(z, wartender.id)}
+          ich={wartender.id}
+          spieler={SPIELER}
+        />
+      </WarteUhrKontext.Provider>,
+    );
+    expect(screen.getByTestId(`re-zuschauen-text-${duell.a}`)).toHaveTextContent('Warten …');
+    await vor(150);
+    expect(screen.getByTestId(`re-zuschauen-text-${duell.a}`)).toHaveTextContent('JETZT!');
+  });
+
+  it('zeigt dem Duellanten nach seinem Tipp die eigene Zeit, bis der andere getippt hat', async () => {
+    const { z } = imDuell('erster');
+    const duell = z.duelle[z.aktuell]!;
+    const b = SPIELER.find((s) => s.id === duell.b)!;
+    const nachA = reaktion.reduce(z, { typ: 'reaktion', spieler: duell.a, zeitMs: 230 }, KONTEXT);
+    if (!nachA.ok) throw new Error(nachA.grund);
+    await render(
+      <ReaktionWartet
+        ansicht={reaktion.oeffentlich(nachA.wert.zustand)}
+        zustand={reaktion.lokal!(nachA.wert.zustand, duell.a)}
+        ich={duell.a}
+        spieler={SPIELER}
+      />,
+    );
+    expect(screen.getByText(`Deine Zeit: 230 ms. ${b.name} tippt noch.`)).toBeTruthy();
+    expect(screen.queryByTestId('re-live')).toBeNull();
   });
 });
 

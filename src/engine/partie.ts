@@ -174,6 +174,13 @@ export type PartieZustand = {
    */
   vorspann?: Vorspann;
   /**
+   * Lobby: Die Spielleitung hat auf der Spielkarte dieser Runde das Erklärvideo für alle gestartet
+   * (DECISIONS.md „Erklärvideo vor dem Spiel“). `nr` zählt jeden Start, damit es auch ein zweites
+   * Mal aufgeht. Jedes Handy öffnet es, sobald sich `nr` ändert, und jeder kann es bei sich
+   * schließen; niemand wartet auf das Video. Fehlt = noch nicht gestartet.
+   */
+  erklaervideo?: { runde: number; nr: number };
+  /**
    * Hausregel „Chaos-Runden“ (DECISIONS.md „Chaos-Runde“, „Mehr Chaos-Runden bei mehr Runden“):
    * In diesen Runden gilt je eine Sonderregel, sortiert nach Runde. Fehlt = keine Chaos-Runde.
    */
@@ -194,6 +201,8 @@ export type PartieAktion =
   | { typ: 'auslosen' }
   /** Lobby, Host: Die Walze ist durch (oder übersprungen); alle sehen die Spielkarte. */
   | { typ: 'gelost' }
+  /** Lobby, Host: Auf der Spielkarte startet das Erklärvideo auf allen Handys. */
+  | { typ: 'erklaervideo' }
   /** Joker einsetzen, im Joker-Fenster auf der Spielkarte (SPEC 8). */
   | { typ: 'joker'; spieler: SpielerId; ziel?: SpielerId }
   /** Die Erklärung der Joker zu Beginn wurde gezeigt (DECISIONS.md „Joker“). */
@@ -1222,6 +1231,14 @@ export function reducePartie(z: PartieZustand, aktion: PartieAktion): Ergebnis<P
       if (z.phase !== 'spielkarte') return fehler('falsche-phase');
       if (z.vorspann !== 'walze') return erfolg(z);
       return erfolg({ ...z, vorspann: 'karte' });
+    }
+
+    case 'erklaervideo': {
+      if (z.modus !== 'lobby') return fehler('nur-lobby');
+      if (z.phase !== 'spielkarte') return fehler('falsche-phase');
+      if (z.vorspann !== undefined && z.vorspann !== 'karte') return fehler('noch-vorspann');
+      const nr = z.erklaervideo?.runde === z.rundeIndex ? z.erklaervideo.nr + 1 : 1;
+      return erfolg({ ...z, erklaervideo: { runde: z.rundeIndex, nr } });
     }
 
     case 'joker':

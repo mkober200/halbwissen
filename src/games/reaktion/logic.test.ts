@@ -12,6 +12,7 @@ import {
   type ReaktionZustand,
   wartezeit,
   werteDurchgang,
+  type Durchgang,
 } from './logic';
 
 type Aktion = ReaktionAktion | BasisAktion;
@@ -251,25 +252,35 @@ describe('Reaktion (SPEC 6.15, DECISIONS.md)', () => {
     expect(reaktion.privat(start(), d.wettende[0]!)).toEqual({ eigeneWette: null });
   });
 
-  it('zeigt den Stand eines laufenden Duells nur den beiden Duellanten (Lars 24.12.2026)', () => {
+  it('lässt alle das Duell live mitsehen: Signal, wer getippt hat, Ergebnis mit Zeiten', () => {
+    type Live = { durchgang: number; signalNachMs: number; getippt: Record<string, number | null> };
+    type Offen = { live: Live | null; duelle: { durchgaenge: Durchgang[] }[] };
     const spieler = spielerListe(4);
     let z = start();
     const d = duell(z);
-    z = spieleRunde(reaktion, z, spieler, [...ohneWetten(z), ...durchgang(z, d.a)]).zustand;
-    expect(duell(z).durchgaenge).toHaveLength(1);
-    const offen = reaktion.oeffentlich(z) as { duelle: { durchgaenge: unknown[] }[] };
-    expect(offen.duelle[z.aktuell]!.durchgaenge).toEqual([]);
-    const wettender = reaktion.lokal!(z, d.wettende[0]!);
-    expect(wettender.duelle[z.aktuell]!.durchgaenge).toEqual([]);
-    expect(reaktion.lokal!(z, null).duelle[z.aktuell]!.durchgaenge).toEqual([]);
-    expect(reaktion.lokal!(z, d.a).duelle[z.aktuell]!.durchgaenge).toHaveLength(1);
-    expect(reaktion.lokal!(z, d.b).duelle[z.aktuell]!.durchgaenge).toHaveLength(1);
-    // Ist das Duell entschieden, sehen es alle.
-    z = spieleRunde(reaktion, z, spieler, durchgang(z, d.a)).zustand;
-    expect(z.schritt).toBe('ergebnis');
-    const danach = reaktion.oeffentlich(z) as { duelle: { durchgaenge: unknown[] }[] };
-    expect(danach.duelle[z.aktuell]!.durchgaenge).toHaveLength(2);
-    expect(reaktion.lokal!(z, d.wettende[0]!).duelle[z.aktuell]!.durchgaenge).toHaveLength(2);
+    // Beim Wetten gibt es noch nichts zu sehen.
+    expect((reaktion.oeffentlich(z) as Offen).live).toBeNull();
+    z = spieleRunde(reaktion, z, spieler, ohneWetten(z)).zustand;
+    expect((reaktion.oeffentlich(z) as Offen).live).toEqual({
+      durchgang: 0,
+      signalNachMs: duell(z).wartezeiten[0],
+      getippt: {},
+    });
+    z = spieleRunde(reaktion, z, spieler, [{ typ: 'reaktion', spieler: d.a, zeitMs: 250 }]).zustand;
+    expect((reaktion.oeffentlich(z) as Offen).live!.getippt).toEqual({ [d.a]: 250 });
+    expect((reaktion.oeffentlich(z) as { offen: string[] }).offen).toEqual([d.b]);
+    z = spieleRunde(reaktion, z, spieler, [{ typ: 'reaktion', spieler: d.b, zeitMs: 400 }]).zustand;
+    const offen = reaktion.oeffentlich(z) as Offen;
+    expect(offen.live).toEqual({
+      durchgang: 1,
+      signalNachMs: duell(z).wartezeiten[1],
+      getippt: {},
+    });
+    const erster = { sieger: d.a, grund: 'schneller', zeiten: { [d.a]: 250, [d.b]: 400 } };
+    expect(offen.duelle[z.aktuell]!.durchgaenge).toEqual([erster]);
+    expect(reaktion.lokal!(z, d.wettende[0]!).duelle[z.aktuell]!.durchgaenge).toEqual([erster]);
+    // Die Wartezeit eines späteren Durchgangs kennt niemand vorher.
+    expect(JSON.stringify(offen)).not.toContain('wartezeiten');
   });
 
   it('lässt ein Duell ausfallen, wenn ein Duellant entfernt wird; Wetten darauf verfallen', () => {

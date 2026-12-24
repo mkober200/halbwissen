@@ -145,8 +145,14 @@ const amZug = (z: SummenZustand): SpielerId[] => {
 };
 
 /** So viele Summer hat ein Auftritt: höchstens 3, in der Lobby höchstens 2. */
+/**
+ * Wie viele summen: etwa die Hälfte der Spieler, am einen Handy mindestens 3, in der Lobby
+ * mindestens 2, höchstens 5 (DECISIONS.md „Summen: mehr Summer bei mehr Spielern“).
+ */
 export function summerAnzahl(spielerzahl: number, modus: Modus): number {
-  return Math.min(modus === 'lobby' ? SUMMEN.summerLobby : SUMMEN.summerMax, spielerzahl);
+  const mindestens = modus === 'lobby' ? SUMMEN.summerMinLobby : SUMMEN.summerMin;
+  const haelfte = Math.ceil(spielerzahl / 2);
+  return Math.min(spielerzahl, SUMMEN.summerMax, Math.max(mindestens, haelfte));
 }
 
 export const summen: Minispiel<SummenZustand, SummenAktion, Song> = {

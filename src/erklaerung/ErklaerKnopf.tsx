@@ -17,6 +17,7 @@ export function ErklaerKnopf({
   name,
   art = 'text',
   style,
+  onFuerAlle,
 }: {
   id: string;
   /** Beschriftung; ohne Angabe „Erklärung ansehen“. */
@@ -25,6 +26,11 @@ export function ErklaerKnopf({
   name: string;
   art?: KnopfArt;
   style?: StyleProp<ViewStyle>;
+  /**
+   * Lobby, Spielleitung: Der Knopf startet das Video auf allen Handys statt nur hier
+   * (DECISIONS.md „Erklärvideo vor dem Spiel“). Aufgehen tut es dann bei allen gleich.
+   */
+  onFuerAlle?: () => void;
 }) {
   const { t } = useTranslation();
   const [offen, setOffen] = useState(false);
@@ -33,14 +39,18 @@ export function ErklaerKnopf({
   return (
     <>
       <Knopf
-        titel={titel ?? t('erklaerung.ansehen')}
-        beschriftung={t('erklaerung.ansehenFuer', { name })}
+        titel={titel ?? (onFuerAlle ? t('erklaerung.fuerAlle') : t('erklaerung.ansehen'))}
+        beschriftung={
+          onFuerAlle
+            ? t('erklaerung.fuerAlleBeschriftung', { name })
+            : t('erklaerung.ansehenFuer', { name })
+        }
         art={art}
         symbol={symbol.spielen}
         kompakt
-        onPress={() => setOffen(true)}
+        onPress={() => (onFuerAlle ? onFuerAlle() : setOffen(true))}
         style={style}
-        testID={`erklaerung-${id}`}
+        testID={onFuerAlle ? `erklaerung-alle-${id}` : `erklaerung-${id}`}
       />
       <ErklaerVideo
         video={video}

@@ -282,10 +282,15 @@ export const SUMMEN = {
   rater: 100,
   /** Der Summer, wenn sein Song erraten wurde. */
   summer: 100,
-  /** Höchstens so viele Summer pro Auftritt. */
-  summerMax: 3,
-  /** Lobby: ein Summer weniger (DECISIONS.md „Lobby: kürzere Spiele“). */
-  summerLobby: 2,
+  /**
+   * Etwa die Hälfte der Spieler summt (Lars 24.12.2026: „bei mehreren Personen mehr Leute“,
+   * DECISIONS.md „Summen: mehr Summer bei mehr Spielern“), mindestens so viele …
+   */
+  summerMin: 3,
+  /** … in der Lobby mindestens so viele (dort geht es schneller) … */
+  summerMinLobby: 2,
+  /** … und höchstens so viele, damit das Spiel nicht zu lang wird. */
+  summerMax: 5,
   /** Vorschläge zur Wahl. */
   vorschlaege: 2,
   /** So oft darf jeder Summer „Neue Vorschläge“ holen (Wunsch des Nutzers, 21.12.2026). */
