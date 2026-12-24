@@ -4013,3 +4013,9 @@ Format pro Eintrag:
   - Joker ziehen: Der Kartentisch darf schrumpfen, wenn nach dem Ziehen Wirkung und Knopf dazukommen, und misst dann neu. Im Nachtest war bei 496×808 im Browser die untere Kartenreihe abgeschnitten. Am einen Handy ließ sich das bei 360×640, 375×667, 412×732, 496×808, 600×960 und 768×1024 nicht nachstellen; die Korrektur ist vorbeugend.
   - Geprüft, ohne Änderung: Dreimal dieselbe Dauer bei Kurz, Normal und Lang ist richtig, wenn höchstens 5 Spiele an sind; dann haben alle Längen 6 Runden.
 - **Begründung:** Nachtest von 10c am 24.12.2026.
+
+## 2026-12-24 · Spielkarte: Kopfzeile nicht mehr abgeschnitten
+
+- **Betrifft:** Spielkarte am einen Handy und in der Lobby (Fund von Lars, iPhone 14 Plus, 10c).
+- **Entscheidung:** Der Rand über der Spielkarte richtet sich immer nach dem normalen Bandabstand, nicht nach der Stufe aus „Kein Scrollen: Bildschirme passen sich an“. Die Karte zieht ihr Farbband genau um diesen Abstand nach oben. Galt vorher noch eine knappere Stufe (die Messung des vorigen Bildschirms wurde auch für die Karte übernommen), war der Rand 14 pt kleiner, und das Farbband lag über dem unteren Teil der Schilder Runde, Chips, Noten, „?“ und Menü. Das betraf alle Spielkarten.
+- **Begründung:** Die Spielkarte passt sich selbst an (Symbol neben dem Namen, kleinere Abstände). Der Rand muss zum Band der Karte passen.

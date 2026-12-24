@@ -429,6 +429,10 @@ function Rahmen({
   // passen sich an“).
   const einpassen = useEinpassen(bildschirmSchluessel(z), bildschirmArt(z));
   const masse = useBandMasse(einpassen.enge);
+  // Die Spielkarte setzt sich selbst knapper und zieht ihr Farbband um den normalen Abstand nach
+  // oben (`BandFuss` ohne Stufe). Der Rand darüber muss dazu passen, sonst überdeckte das Band die
+  // Schilder im Kopf, wenn die Stufe des vorigen Bildschirms noch galt (iPhone 14 Plus, 10c).
+  const masseKarte = useBandMasse(0);
   const bogen = voll ? null : (
     <View
       pointerEvents="none"
@@ -492,7 +496,7 @@ function Rahmen({
             <View
               style={[
                 styles.karte,
-                { paddingTop: masse.abstand, paddingBottom: abstand.l + rand.bottom },
+                { paddingTop: masseKarte.abstand, paddingBottom: abstand.l + rand.bottom },
               ]}
             >
               {bogen}

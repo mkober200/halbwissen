@@ -198,6 +198,10 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
     ].join('|'),
   );
   const masse = useBandMasse(einpassen.enge);
+  // Die Spielkarte setzt sich selbst knapper und zieht ihr Farbband um den normalen Abstand nach
+  // oben (`BandFuss` ohne Stufe). Der Rand darüber muss dazu passen, sonst überdeckte das Band die
+  // Schilder im Kopf, wenn die Stufe des vorigen Bildschirms noch galt (iPhone 14 Plus, 10c).
+  const masseKarte = useBandMasse(0);
 
   if (!partie) return null;
   const { raum, istHost, ich } = sicht;
@@ -488,7 +492,7 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
                   <View
                     style={[
                       styles.karte,
-                      { paddingTop: masse.abstand, paddingBottom: abstand.l + rand.bottom },
+                      { paddingTop: masseKarte.abstand, paddingBottom: abstand.l + rand.bottom },
                     ]}
                   >
                     {bogen}
