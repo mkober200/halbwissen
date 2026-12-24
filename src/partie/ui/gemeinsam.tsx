@@ -688,11 +688,15 @@ export function WeiterKnopf({ onPress, titel }: { onPress: () => void; titel?: s
   const wartenAuf = useWartenAuf();
   // In der ersten Auflösung der Partie erklärt ein Satz, wofür das „!“ neben den Chips ist.
   const posten = usePosten();
-  const erklaerung = posten?.erklaeren ? (
-    <Schrift art="klein" gedaempft mittig testID="chip-info-erklaerung">
-      {t('partie.chipInfo.erklaerung')}
-    </Schrift>
-  ) : null;
+  // Auf der knappsten Stufe (kleines Handy, große Runde) entfällt der Satz, damit „Weiter“ ohne
+  // Scrollen zu sehen ist (DECISIONS.md „Hauptknopf immer erreichbar“).
+  const sehrEng = useSehrEng();
+  const erklaerung =
+    posten?.erklaeren && !sehrEng ? (
+      <Schrift art="klein" gedaempft mittig testID="chip-info-erklaerung">
+        {t('partie.chipInfo.erklaerung')}
+      </Schrift>
+    ) : null;
   if (wartenAuf !== null) {
     return (
       <View style={styles.weiter} testID="partie-wartet">

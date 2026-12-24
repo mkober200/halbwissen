@@ -44,6 +44,27 @@ describe('useKnappheit (Spielkarte passt auf einen Bildschirm)', () => {
     expect(result.current.wert).toBe(3);
   });
 
+  it('misst nach einer anderen Fenstergröße von vorn (Browserfenster klein und wieder groß)', async () => {
+    const { result, rerender } = await renderHook(
+      ({ groesse }: { groesse: string }) => useKnappheit(0, groesse),
+      { initialProps: { groesse: '360x640' } },
+    );
+    await act(async () => {
+      result.current.messeFenster(400);
+      result.current.messeInhalt(450);
+    });
+    await ruhe();
+    expect(result.current.wert).toBe(1);
+    await rerender({ groesse: '390x844' });
+    expect(result.current.wert).toBe(0);
+    await act(async () => {
+      result.current.messeFenster(600);
+      result.current.messeInhalt(450);
+    });
+    await ruhe();
+    expect(result.current.wert).toBe(0);
+  });
+
   it('geht nie zurück, auch wenn danach Platz frei wird', async () => {
     const { result } = await renderHook(() => useKnappheit(0));
     await act(async () => {

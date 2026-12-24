@@ -67,7 +67,7 @@ import { faktorFuerZeile } from '@/ui/trennung';
 import { useSchriftFaktor } from '@/ui/zugang';
 
 import { entferneAusLobby, sendeLobby, starteLobbyPartie } from '../store';
-import { LobbyJokerLeiste } from './LobbyJoker';
+import { LobbyJokerLeiste, lobbyJokerKnopfDa } from './LobbyJoker';
 import { LobbySpiel } from './LobbySpiel';
 import { LobbyStechen } from './LobbyStechen';
 import { LOBBY_RUNDEN } from './runden';
@@ -774,14 +774,16 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
         wartetText={wartetText}
         vorDemKnopf={leiste}
         knopfNebenLos={
-          <LobbyJokerLeiste
-            zustand={z}
-            privat={privat}
-            ich={ich}
-            spieler={partie.spieler}
-            senden={sendeLobby}
-            teil="knopf"
-          />
+          lobbyJokerKnopfDa(z, privat) ? (
+            <LobbyJokerLeiste
+              zustand={z}
+              privat={privat}
+              ich={ich}
+              spieler={partie.spieler}
+              senden={sendeLobby}
+              teil="knopf"
+            />
+          ) : null
         }
         unterDemKnopf={
           <BereitStand

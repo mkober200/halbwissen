@@ -161,7 +161,16 @@ export function Zwischenstand({
       ) : null}
       <WeiterKnopf
         titel={finaleNaechstes ? t('partie.zumFinale') : t('partie.weiter')}
-        onPress={onWeiter}
+        // Ein Tipp während der Szene springt zur Aufdeckung, statt sie zu überspringen: Sonst
+        // sähe niemand, wer wen bestohlen hat (Durchspieltest 10b). Erst der nächste geht weiter.
+        onPress={
+          szeneLaeuft
+            ? () => {
+                setSchritte(alleSchritte);
+                setSzeneVorbei(true);
+              }
+            : onWeiter
+        }
       />
     </Block>
   );

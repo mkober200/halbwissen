@@ -13,7 +13,7 @@ import { abstand } from '@/ui/tokens';
 
 import { Auslosung } from './Auslosung';
 import { ChaosAnkuendigung, ChaosHinweis } from './ChaosRunde';
-import { JokerLeiste } from './Joker';
+import { JokerLeiste, jokerKnopfDa } from './Joker';
 import { SpielkartenAnsicht } from './SpielkartenAnsicht';
 
 /**
@@ -80,7 +80,7 @@ export function RundenStart({
         id={plan.id}
         onLos={losGehts}
         vorDemKnopf={leiste}
-        knopfNebenLos={jokerTeil('knopf')}
+        knopfNebenLos={jokerKnopfDa(z) ? jokerTeil('knopf') : null}
         spielerzahl={z.spieler.length}
       />
     );

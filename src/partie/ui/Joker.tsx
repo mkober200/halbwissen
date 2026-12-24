@@ -8,7 +8,13 @@ import { useTranslation } from 'react-i18next';
 import { Modal, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { JOKER_MIT_ZIEL, JOKER_TYPEN, type JokerEinsatz, nochZiehen } from '@/engine/joker';
+import {
+  JOKER_MIT_ZIEL,
+  JOKER_TYPEN,
+  type JokerEinsatz,
+  type JokerTyp,
+  nochZiehen,
+} from '@/engine/joker';
 import {
   jokerFensterOffen,
   jokerSperre,
@@ -20,13 +26,22 @@ import {
 import type { SpielerId } from '@/engine/typen';
 import { KARTEN } from '@/games/karten';
 import { useKlang } from '@/ui/klang';
+import { EinpassSeite } from '@/ui/EinpassSeite';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
-import { useNebenDemLos } from '@/ui/Spielkarte';
+import { useKarteKnapp, useNebenDemLos } from '@/ui/Spielkarte';
 import { jokerSymbol, SYMBOL_GEWICHT, symbol } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
-import { abstand, kante, neutralFlaeche, radius, textAufFlaeche } from '@/ui/tokens';
-import { BandBlock, SpielerWahl, spielerMitId, useKurzerBildschirm } from './gemeinsam';
+import {
+  abstand,
+  kante,
+  neutralFlaeche,
+  radius,
+  schriftgroesse,
+  textAufFlaeche,
+} from '@/ui/tokens';
+import { useSchriftFaktor } from '@/ui/zugang';
+import { BandBlock, SpielerWahl, spielerMitId, useKurzerBildschirm, useSehrEng } from './gemeinsam';
 import { JokerZiehen } from './JokerZiehen';
 
 /**
@@ -95,51 +110,88 @@ export function JokerErklaerung({
   fuss?: ReactNode;
 }) {
   const { t } = useTranslation();
-  const { farben } = useTheme();
+  return (
+    <EinpassSeite
+      schluessel="joker-erklaerung"
+      testID="joker-erklaerung"
+      oben={<JokerTitel />}
+      unten={
+        <>
+          {wartetText !== undefined ? (
+            <Schrift gedaempft mittig accessibilityLiveRegion="polite" testID="joker-wartet">
+              {wartetText}
+            </Schrift>
+          ) : (
+            <Knopf
+              titel={knopfTitel ?? t('joker.verstanden')}
+              onPress={onVerstanden}
+              testID="joker-verstanden"
+            />
+          )}
+          {fuss}
+        </>
+      }
+    >
+      <JokerListe />
+    </EinpassSeite>
+  );
+}
+
+/** „Eure Joker“ im Farbband. */
+function JokerTitel() {
+  const { t } = useTranslation();
   const kurz = useKurzerBildschirm();
   return (
-    <View style={styles.erklaerung} testID="joker-erklaerung">
-      <View style={[styles.liste, kurz && styles.listeKurz]}>
-        <BandBlock einzug={abstand.l}>
-          <Schrift art={kurz ? 'ueberschrift' : 'titel'} mittig accessibilityRole="header">
-            {t('joker.titel')}
-          </Schrift>
-        </BandBlock>
-        <Schrift art={kurz ? 'klein' : 'text'}>{t('joker.einleitung')}</Schrift>
-        {JOKER_TYPEN.map((typ) => {
-          const Symbol = jokerSymbol[typ];
-          return (
-            <View
-              key={typ}
-              style={[
-                styles.joker,
-                { borderColor: farben.linien, backgroundColor: farben.flaeche },
-              ]}
-              testID={`joker-typ-${typ}`}
-            >
-              <View style={[styles.jokerMarke, { backgroundColor: neutralFlaeche.basis }]}>
-                <Symbol size={kurz ? 20 : 22} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
-              </View>
-              <View style={styles.flex}>
-                <Schrift art="textFett">{t(`joker.typ.${typ}.name`)}</Schrift>
-                <Schrift art="klein">{t(`joker.typ.${typ}.wirkung`)}</Schrift>
-              </View>
-            </View>
-          );
-        })}
-      </View>
-      {wartetText !== undefined ? (
-        <Schrift gedaempft mittig accessibilityLiveRegion="polite" testID="joker-wartet">
-          {wartetText}
+    <BandBlock einzug={abstand.l}>
+      <Schrift art={kurz ? 'ueberschrift' : 'titel'} mittig accessibilityRole="header">
+        {t('joker.titel')}
+      </Schrift>
+    </BandBlock>
+  );
+}
+
+/** Einleitung und die vier Joker; rückt auf knappen Stufen zusammen. */
+function JokerListe() {
+  const { t } = useTranslation();
+  const { farben } = useTheme();
+  const kurz = useKurzerBildschirm();
+  // Knappste Stufe: Die Einleitung entfällt, was jeder Joker kann, bleibt ganz stehen.
+  const sehrEng = useSehrEng();
+  return (
+    <View style={[styles.liste, kurz && styles.listeKurz]}>
+      {sehrEng ? null : (
+        <Schrift art={kurz ? 'klein' : 'text'} testID="joker-einleitung">
+          {t('joker.einleitung')}
         </Schrift>
-      ) : (
-        <Knopf
-          titel={knopfTitel ?? t('joker.verstanden')}
-          onPress={onVerstanden}
-          testID="joker-verstanden"
-        />
       )}
-      {fuss}
+      {JOKER_TYPEN.map((typ) => {
+        const Symbol = jokerSymbol[typ];
+        return (
+          <View
+            key={typ}
+            style={[
+              styles.joker,
+              kurz && styles.jokerKurz,
+              { borderColor: farben.linien, backgroundColor: farben.flaeche },
+            ]}
+            testID={`joker-typ-${typ}`}
+          >
+            <View
+              style={[
+                styles.jokerMarke,
+                kurz && styles.jokerMarkeKurz,
+                { backgroundColor: neutralFlaeche.basis },
+              ]}
+            >
+              <Symbol size={kurz ? 20 : 22} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
+            </View>
+            <View style={styles.flex}>
+              <Schrift art="textFett">{t(`joker.typ.${typ}.name`)}</Schrift>
+              <Schrift art="klein">{t(`joker.typ.${typ}.wirkung`)}</Schrift>
+            </View>
+          </View>
+        );
+      })}
     </View>
   );
 }
@@ -172,6 +224,56 @@ export function jokerAnsage(t: TFunction, z: PartieZustand, e: JokerEinsatz): st
 }
 
 /**
+ * Eine Joker-Ansage über „Los geht’s“ („Mia ist als Taschendieb unterwegs!“). Braucht die
+ * Spielkarte schon die kleine Schrift, steht sie flacher und kleiner (DECISIONS.md „Hauptknopf
+ * immer erreichbar“).
+ */
+export function JokerAnsageZeile({
+  typ,
+  text,
+  index,
+}: {
+  typ: JokerTyp;
+  text: string;
+  index: number;
+}) {
+  const { farben } = useTheme();
+  const knapp = useKarteKnapp();
+  const faktor = useSchriftFaktor();
+  const Symbol = jokerSymbol[typ];
+  return (
+    <View
+      style={[
+        styles.ansage,
+        knapp && styles.ansageKnapp,
+        { borderColor: farben.text, backgroundColor: farben.flaeche },
+      ]}
+      accessibilityLiveRegion="polite"
+      testID={`joker-ansage-${index}`}
+    >
+      <Symbol size={knapp ? 20 : 24} color={farben.text} weight={SYMBOL_GEWICHT} />
+      <Schrift
+        art="textFett"
+        style={[
+          styles.flex,
+          knapp && {
+            fontSize: schriftgroesse.minimum * faktor,
+            lineHeight: Math.round(schriftgroesse.minimum * faktor * 1.3),
+          },
+        ]}
+      >
+        {text}
+      </Schrift>
+    </View>
+  );
+}
+
+/** Steht auf der Spielkarte der Knopf „Joker einsetzen“? Nur dann kommt er neben „Los geht’s“. */
+export function jokerKnopfDa(z: PartieZustand): boolean {
+  return z.joker.an && jokerFensterOffen(z) && z.spieler.some((s) => jokerSperre(z, s.id) === null);
+}
+
+/**
  * Auf der Spielkarte über „Los geht’s“: die Joker dieser Runde und der Knopf
  * „Joker einsetzen“, solange noch jemand einen einsetzen kann. `teil` zeigt nur die Ansagen
  * oder nur den Knopf: Auf der knappsten Stufe der Spielkarte steht der Knopf neben
@@ -190,35 +292,20 @@ export function JokerLeiste({
   teil?: 'ansagen' | 'knopf';
 }) {
   const { t } = useTranslation();
-  const { farben } = useTheme();
   const [offen, setOffen] = useState(false);
   const klang = useKlang();
   // Kleines iPhone: Der Knopf steht neben „Los geht’s“ und ist darum nur so breit wie nötig.
   const neben = useNebenDemLos();
   if (!z.joker.an) return null;
-  const jemand = z.spieler.some((s) => jokerSperre(z, s.id) === null);
   const ansagen = teil !== 'knopf';
-  const knopf = teil !== 'ansagen' && jokerFensterOffen(z) && jemand;
+  const knopf = teil !== 'ansagen' && jokerKnopfDa(z);
   if (!knopf && (!ansagen || z.joker.runde.length === 0)) return null;
 
   return (
     <View style={styles.leiste}>
-      {(ansagen ? z.joker.runde : []).map((e, i) => {
-        const Symbol = jokerSymbol[e.typ];
-        return (
-          <View
-            key={i}
-            style={[styles.ansage, { borderColor: farben.text, backgroundColor: farben.flaeche }]}
-            accessibilityLiveRegion="polite"
-            testID={`joker-ansage-${i}`}
-          >
-            <Symbol size={24} color={farben.text} weight={SYMBOL_GEWICHT} />
-            <Schrift art="textFett" style={styles.flex}>
-              {jokerAnsage(t, z, e)}
-            </Schrift>
-          </View>
-        );
-      })}
+      {(ansagen ? z.joker.runde : []).map((e, i) => (
+        <JokerAnsageZeile key={i} typ={e.typ} text={jokerAnsage(t, z, e)} index={i} />
+      ))}
       {knopf ? (
         <View style={styles.knopfZeile}>
           <View style={neben ? undefined : styles.flex}>
@@ -299,11 +386,18 @@ function JokerWahl({
       <SafeAreaView style={[styles.vollbild, { backgroundColor: farben.hintergrund }]}>
         <View style={styles.wahl} testID="joker-wahl">
           {wer && mitZiel ? (
-            <>
-              <Schrift art="ueberschrift" accessibilityRole="header">
-                {t('joker.gegnerWaehlen', { name: spielerMitId(z.spieler, wer).name })}
-              </Schrift>
-              <Schrift gedaempft>{t(`joker.typ.${karte.typ}.wirkung`)}</Schrift>
+            <EinpassSeite
+              schluessel="joker-ziel"
+              oben={
+                <>
+                  <Schrift art="ueberschrift" accessibilityRole="header">
+                    {t('joker.gegnerWaehlen', { name: spielerMitId(z.spieler, wer).name })}
+                  </Schrift>
+                  <Schrift gedaempft>{t(`joker.typ.${karte.typ}.wirkung`)}</Schrift>
+                </>
+              }
+              unten={<Knopf titel={t('joker.zurueck')} art="text" onPress={() => setWer(null)} />}
+            >
               <SpielerWahl
                 spieler={z.spieler.filter((s) => s.id !== wer)}
                 gewaehlt={null}
@@ -316,13 +410,17 @@ function JokerWahl({
                 raster
                 testID="joker-ziel"
               />
-              <Knopf titel={t('joker.zurueck')} art="text" onPress={() => setWer(null)} />
-            </>
+            </EinpassSeite>
           ) : (
-            <>
-              <Schrift art="ueberschrift" accessibilityRole="header">
-                {t('joker.werSetztEin')}
-              </Schrift>
+            <EinpassSeite
+              schluessel="joker-spieler"
+              oben={
+                <Schrift art="ueberschrift" accessibilityRole="header">
+                  {t('joker.werSetztEin')}
+                </Schrift>
+              }
+              unten={<Knopf titel={t('joker.abbrechen')} art="text" onPress={schliessen} />}
+            >
               <SpielerWahl
                 spieler={z.spieler}
                 gewaehlt={null}
@@ -339,8 +437,7 @@ function JokerWahl({
                 raster={z.spieler.length > 6}
                 testID="joker-spieler"
               />
-              <Knopf titel={t('joker.abbrechen')} art="text" onPress={schliessen} />
-            </>
+            </EinpassSeite>
           )}
         </View>
       </SafeAreaView>
@@ -350,7 +447,6 @@ function JokerWahl({
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  erklaerung: { flex: 1, gap: abstand.m, justifyContent: 'space-between' },
   liste: { gap: abstand.s },
   listeKurz: { gap: abstand.xs },
   joker: {
@@ -363,6 +459,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: abstand.s + 2,
     paddingVertical: abstand.xs,
   },
+  jokerKurz: { paddingVertical: 2 },
   jokerMarke: {
     width: 38,
     height: 38,
@@ -370,6 +467,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  jokerMarkeKurz: { width: 32, height: 32, borderRadius: 16 },
   leiste: { gap: abstand.s },
   knopfZeile: { flexDirection: 'row', alignItems: 'center', gap: abstand.s },
   ansage: {
@@ -380,6 +478,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.klein,
     padding: abstand.s,
   },
+  ansageKnapp: { paddingVertical: abstand.xs, gap: abstand.xs + 2 },
   vollbild: { flex: 1 },
   wahl: {
     flex: 1,

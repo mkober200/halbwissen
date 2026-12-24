@@ -12,15 +12,16 @@ import type { PartieAktion, PartieZustand } from '@/engine/partie';
 import type { PrivateSicht } from '@/engine/sicht';
 import type { Spieler, SpielerId } from '@/engine/typen';
 import { SpielerWahl } from '@/partie/ui/gemeinsam';
-import { jokerAnsage } from '@/partie/ui/Joker';
+import { JokerAnsageZeile, jokerAnsage } from '@/partie/ui/Joker';
 import { useKlang } from '@/ui/klang';
 import { Dialog } from '@/ui/Dialog';
+import { EinpassSeite } from '@/ui/EinpassSeite';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { useNebenDemLos } from '@/ui/Spielkarte';
-import { jokerSymbol, SYMBOL_GEWICHT, symbol } from '@/ui/symbole';
+import { symbol } from '@/ui/symbole';
 import { useTheme } from '@/ui/theme';
-import { abstand, radius } from '@/ui/tokens';
+import { abstand } from '@/ui/tokens';
 
 type Props = {
   /** Die öffentliche Partie in der Form, die `jokerAnsage` liest. */
@@ -43,6 +44,13 @@ const GRUND = {
   'schon-veto': 'joker.schonVeto',
 } as const;
 
+/** Hat dieses Handy auf der Spielkarte den Knopf „Joker einsetzen“? Nur dann steht er neben „Los“. */
+export function lobbyJokerKnopfDa(z: Props['zustand'], privat: Props['privat']): boolean {
+  return (
+    z.joker.an && (privat?.joker.karte ?? null) !== null && (privat?.joker.sperre ?? null) === null
+  );
+}
+
 /**
  * Auf der Spielkarte: die Joker, die in dieser Runde schon gespielt sind, und der Knopf für den
  * eigenen. Vor dem Einsetzen fragt das Handy nach, denn ein Tipp verbraucht den Joker.
@@ -61,7 +69,7 @@ export function LobbyJokerLeiste({ zustand: z, privat, ich, spieler, senden, tei
   const ziele = new Set(privat?.joker.ziele ?? []);
   const grund = sperre && sperre in GRUND ? t(GRUND[sperre as keyof typeof GRUND]) : null;
   const ansagen = teil !== 'knopf';
-  const knopf = teil !== 'ansagen' && karte !== null && sperre === null;
+  const knopf = teil !== 'ansagen' && lobbyJokerKnopfDa(z, privat);
   const gesperrt = ansagen && karte !== null && sperre !== null && grund !== null;
   if (!knopf && !gesperrt && (!ansagen || z.joker.runde.length === 0)) return null;
   const einsetzen = (ziel?: SpielerId) => {
@@ -72,22 +80,9 @@ export function LobbyJokerLeiste({ zustand: z, privat, ich, spieler, senden, tei
 
   return (
     <View style={styles.leiste}>
-      {(ansagen ? z.joker.runde : []).map((e, i) => {
-        const Symbol = jokerSymbol[e.typ];
-        return (
-          <View
-            key={i}
-            style={[styles.ansage, { borderColor: farben.text, backgroundColor: farben.flaeche }]}
-            accessibilityLiveRegion="polite"
-            testID={`joker-ansage-${i}`}
-          >
-            <Symbol size={24} color={farben.text} weight={SYMBOL_GEWICHT} />
-            <Schrift art="textFett" style={styles.flex}>
-              {jokerAnsage(t, z, e)}
-            </Schrift>
-          </View>
-        );
-      })}
+      {(ansagen ? z.joker.runde : []).map((e, i) => (
+        <JokerAnsageZeile key={i} typ={e.typ} text={jokerAnsage(t, z, e)} index={i} />
+      ))}
       {knopf && karte ? (
         <Knopf
           art="zweit"
@@ -122,20 +117,30 @@ export function LobbyJokerLeiste({ zustand: z, privat, ich, spieler, senden, tei
         <Modal visible={offen} animationType="slide" onRequestClose={() => setOffen(false)}>
           <SafeAreaView style={[styles.vollbild, { backgroundColor: farben.hintergrund }]}>
             <View style={styles.wahl} testID="joker-wahl">
-              <Schrift art="ueberschrift" accessibilityRole="header">
-                {t('lobby.jokerGegen', { joker: t(`joker.typ.${karte.typ}.name`) })}
-              </Schrift>
-              <Schrift gedaempft>{t(`joker.typ.${karte.typ}.wirkung`)}</Schrift>
-              <SpielerWahl
-                spieler={spieler.filter((s) => s.id !== ich)}
-                gewaehlt={null}
-                gesperrt={new Set(spieler.map((s) => s.id).filter((id) => !ziele.has(id)))}
-                onWahl={(ziel) => einsetzen(ziel)}
-                beschriftung={t('lobby.jokerZiel')}
-                raster
-                testID="joker-ziel"
-              />
-              <Knopf titel={t('joker.abbrechen')} art="text" onPress={() => setOffen(false)} />
+              <EinpassSeite
+                schluessel="lobby-joker-ziel"
+                oben={
+                  <>
+                    <Schrift art="ueberschrift" accessibilityRole="header">
+                      {t('lobby.jokerGegen', { joker: t(`joker.typ.${karte.typ}.name`) })}
+                    </Schrift>
+                    <Schrift gedaempft>{t(`joker.typ.${karte.typ}.wirkung`)}</Schrift>
+                  </>
+                }
+                unten={
+                  <Knopf titel={t('joker.abbrechen')} art="text" onPress={() => setOffen(false)} />
+                }
+              >
+                <SpielerWahl
+                  spieler={spieler.filter((s) => s.id !== ich)}
+                  gewaehlt={null}
+                  gesperrt={new Set(spieler.map((s) => s.id).filter((id) => !ziele.has(id)))}
+                  onWahl={(ziel) => einsetzen(ziel)}
+                  beschriftung={t('lobby.jokerZiel')}
+                  raster
+                  testID="joker-ziel"
+                />
+              </EinpassSeite>
             </View>
           </SafeAreaView>
         </Modal>
@@ -147,14 +152,6 @@ export function LobbyJokerLeiste({ zustand: z, privat, ich, spieler, senden, tei
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   leiste: { gap: abstand.s },
-  ansage: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: abstand.s,
-    borderWidth: 2,
-    borderRadius: radius.klein,
-    padding: abstand.s,
-  },
   vollbild: { flex: 1 },
   wahl: {
     flex: 1,

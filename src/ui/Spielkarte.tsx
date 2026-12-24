@@ -120,7 +120,11 @@ export function Spielkarte({
   // trotzdem nicht (langer Text, Joker und Bereit-Zeile darunter, große Systemschrift), wird sie
   // Stufe um Stufe knapper, bis „So gibt’s Chips“ ganz zu sehen ist
   // (DECISIONS.md „Spielkarte passt auf einen Bildschirm“).
-  const stufe = useKnappheit(useFenster().height < 900 ? 1 : 0);
+  const fenster = useFenster();
+  const stufe = useKnappheit(
+    fenster.height < 900 ? 1 : 0,
+    `${Math.round(fenster.width)}x${Math.round(fenster.height)}`,
+  );
   // Erst zeigen, wenn die Stufe feststeht, dann kurz einblenden.
   const sichtbar = useSharedValue(0);
   useEffect(() => {
@@ -147,11 +151,26 @@ export function Spielkarte({
   // Ein langer Name wird mit Bindestrich getrennt, nie mitten im Wort umbrochen.
   const nameZeilen = useGetrennterName(name, nameGroesse, reihe ? BANNER_RAND : NAME_RAND);
 
+  // Nur wenn daneben wirklich ein Knopf steht, teilen sich beide die Zeile. Dann rückt die
+  // Beschriftung näher an den Rand, damit „Ich bin bereit“ auch auf 320 pt in eine Zeile passt.
+  const mitNeben = knopfNebenLos !== undefined && knopfNebenLos !== null && knopfNebenLos !== false;
+  const geteilt = nebeneinander && mitNeben;
   const losKnopf =
     wartetText !== undefined ? (
-      <Knopf titel={wartetText} deaktiviert onPress={() => {}} testID="spielkarte-wartet" />
+      <Knopf
+        titel={wartetText}
+        deaktiviert
+        onPress={() => {}}
+        kompakt={geteilt}
+        testID="spielkarte-wartet"
+      />
     ) : (
-      <Knopf titel={losTitel ?? t('spielkarte.los')} onPress={onLos} testID="spielkarte-los" />
+      <Knopf
+        titel={losTitel ?? t('spielkarte.los')}
+        onPress={onLos}
+        kompakt={geteilt}
+        testID="spielkarte-los"
+      />
     );
 
   const kopf = (
@@ -279,8 +298,8 @@ export function Spielkarte({
           </View>
         </SchriftFarbeProvider>
       </ScrollView>
-      {vorDemKnopf}
-      {nebeneinander ? (
+      <KarteKnapp.Provider value={winzig}>{vorDemKnopf}</KarteKnapp.Provider>
+      {geteilt ? (
         <NebenDemLos.Provider value>
           <View style={styles.knopfReihe}>
             <View style={styles.nebenLinks}>{knopfNebenLos}</View>
@@ -366,6 +385,16 @@ const STUFE_MAX = 5;
 
 const NebenDemLos = createContext(false);
 
+const KarteKnapp = createContext(false);
+
+/**
+ * `true` über „Los geht’s“, wenn die Spielkarte schon die kleine Schrift braucht (Stufe 4 und 5):
+ * Dann setzen sich die Joker-Ansagen flacher, damit Regeln und Chips mehr Platz behalten.
+ */
+export function useKarteKnapp(): boolean {
+  return useContext(KarteKnapp);
+}
+
 /**
  * `true`, wenn ein Knopf unter der Spielkarte neben „Los geht’s“ steht (knappste Stufe): Dann nur
  * so breit wie nötig setzen.
@@ -391,9 +420,17 @@ export const KNAPPHEIT_SPAETESTENS_MS = 900;
  * wird erst gemessen, bevor die nächste kommt, damit die Karte nur so weit schrumpft wie nötig.
  * Erst die knappste Stufe darf noch scrollen.
  */
-export function useKnappheit(start: number) {
+export function useKnappheit(start: number, groesse = '') {
   const [wert, setWert] = useState(Math.min(start, STUFE_MAX));
   const [ueberlauf, setUeberlauf] = useState(false);
+  // Andere Fenstergröße (Browserfenster verkleinert und wieder vergrößert, Handy gedreht): von
+  // vorn messen, sonst bliebe die Karte in der knappen Fassung, obwohl wieder Platz ist.
+  const [fuer, setFuer] = useState(groesse);
+  if (fuer !== groesse) {
+    setFuer(groesse);
+    setWert(Math.min(start, STUFE_MAX));
+    setUeberlauf(false);
+  }
   // Die passende Stufe steht fest: Erst dann wird die Karte gezeigt, damit man das Schrumpfen
   // nicht sieht (Lars 23.12.2026: „die nächste Seite springt etwas, bis es passt“).
   const [bereit, setBereit] = useState(false);

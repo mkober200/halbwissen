@@ -106,6 +106,24 @@ describe('Taschendieb-Szene im Zwischenstand (DECISIONS.md „Taschendieb: Szene
     );
   });
 
+  it('springt beim ersten „Weiter“ während der Szene zur Aufdeckung, erst das zweite geht weiter', async () => {
+    const weiter = jest.fn();
+    await render(<Zwischenstand zustand={zwischenstand()} onWeiter={weiter} />);
+    await vermessen();
+    // Die Sperre gegen Doppeltipps abwarten, dann mitten in der Szene tippen.
+    await act(async () => {
+      jest.advanceTimersByTime(1_000);
+    });
+    expect(screen.queryByText(/aus der Tasche gezogen/)).toBeNull();
+    await fireEvent.press(screen.getByTestId('partie-weiter'));
+    expect(weiter).not.toHaveBeenCalled();
+    expect(chipsVon('s1')).toHaveTextContent(/1\.075/);
+    expect(screen.getByText('S1 hat S2 75 Chips aus der Tasche gezogen!')).toBeOnTheScreen();
+    expect(screen.queryByTestId('taschendieb-szene')).toBeNull();
+    await fireEvent.press(screen.getByTestId('partie-weiter'));
+    expect(weiter).toHaveBeenCalledTimes(1);
+  });
+
   it('geht bei nichts zu holen mit leeren Händen zurück', async () => {
     await render(<Zwischenstand zustand={zwischenstand(0)} onWeiter={jest.fn()} />);
     await vermessen();

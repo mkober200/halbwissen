@@ -55,6 +55,27 @@ describe('Spielkarte: Knopf neben „Los geht’s“', () => {
     expect(StyleSheet.flatten(links!.props.style as never)).toMatchObject({ maxWidth: '50%' });
   });
 
+  it('gibt „Los geht’s“ die ganze Breite, wenn daneben kein Knopf steht', async () => {
+    // Lobby nach dem Einsetzen: Der eigene Joker ist weg. Vorher blieb die leere linke Spalte
+    // samt Abstand stehen, und „Ich bin bereit“ war 8 px eingerückt (Gegenprüfung 10b).
+    await render(
+      <Spielkarte
+        name="Ich trau mir das zu"
+        prinzip="Wie viele schaffst du?"
+        schritte={['Eins', 'Zwei', 'Drei']}
+        chips="Chips"
+        onLos={() => {}}
+        knopfNebenLos={null}
+      />,
+    );
+    await aufKnappsteStufe();
+    let vorfahr = screen.getByTestId('spielkarte-los').parent;
+    while (vorfahr) {
+      expect(StyleSheet.flatten(vorfahr.props.style)?.flexDirection).not.toBe('row');
+      vorfahr = vorfahr.parent;
+    }
+  });
+
   it('setzt den Knopf sonst über „Los geht’s“', async () => {
     await render(
       <Spielkarte

@@ -55,6 +55,11 @@ export function vergissEnge(): void {
 export function useEinpassen(
   schluesselRoh: string,
   art: string,
+  /**
+   * Bildschirm ohne Eingabefeld, dessen Knopf unten fest steht (`EinpassSeite`): Dort ist wenig
+   * Platz nie die Tastatur, auch wenn die Fläche darüber kleiner als 60 % des Fensters ist.
+   */
+  ohneTastatur = false,
 ): { enge: Enge; meldePlatz: PlatzMelder } {
   const fenster = useFenster();
   const kleinesHandy = useNutzhoehe() < KURZ_UNTER;
@@ -78,7 +83,7 @@ export function useEinpassen(
     wartet.current = null;
     const { inhalt, platz } = letzte.current;
     if (platz <= 0 || inhalt <= platz + 1) return;
-    if (platz < fenster.height * TASTATUR_ANTEIL) return;
+    if (!ohneTastatur && platz < fenster.height * TASTATUR_ANTEIL) return;
     setStand((alt) => {
       const bisher = alt.schluessel === schluessel ? alt.enge : (gemerkt.get(merkName) ?? 0);
       if (bisher >= ENGE_MAX)
@@ -87,7 +92,7 @@ export function useEinpassen(
       gemerkt.set(merkName, neu);
       return { schluessel, enge: neu };
     });
-  }, [fenster.height, kleinesHandy, merkName, schluessel]);
+  }, [fenster.height, kleinesHandy, merkName, ohneTastatur, schluessel]);
 
   const plane = useCallback(
     (ms: number) => {
