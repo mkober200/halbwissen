@@ -273,7 +273,10 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderRadius: radius.kachel,
   },
-  tisch: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  // minHeight 0: Der Tisch darf schrumpfen, wenn nach dem Ziehen Wirkung und Knopf dazukommen.
+  // Sonst behielt er im Browser die Höhe der Karten, und die untere Reihe wurde abgeschnitten
+  // (Nachtest 10c, 496×808); so misst er neu, und die Karten werden kleiner.
+  tisch: { flex: 1, minHeight: 0, alignItems: 'center', justifyContent: 'center' },
   raster: {
     flexDirection: 'row',
     flexWrap: 'wrap',

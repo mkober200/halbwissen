@@ -4004,3 +4004,12 @@ Format pro Eintrag:
   - Kommt die Antwort des Servers erst nach der Meldung, geht das Handy nicht von selbst in den Raum. Ein zu spät angelegter Raum wird gelöscht. Ein zu später Beitritt wird nur zurückgenommen, wenn er wirklich neu war: nicht, wenn das Handy schon Mitglied war („Zurück in den Raum“, auch als Spielleitung), schon ein neuerer Versuch läuft oder es längst wieder im Raum ist (Gegenprüfung 7: sonst warf die späte Antwort Mia nach einem geglückten zweiten Versuch hinaus). Den Rest regeln die Offline-Regeln. Der Server meldet dafür `schonDrin` am Zugang.
   - Das echte Firebase lief beim Prüfen am 24.12. um etwa 23 Uhr (anmelden, Raum anlegen und löschen in unter 2 Sekunden, auch in der Web-Fassung). Ursache am Test-PC laut Nachtest: Die Browser-Fenster waren verborgen, dann baut die Firebase-Bibliothek keine Datenbank-Verbindung auf.
 - **Begründung:** Nachtest von 10c, Auftrag der Koordinatorin: „Der Knopf darf nie tot sein.“
+
+## 2026-12-24 · Kleinigkeiten aus dem Nachtest von 10c
+
+- **Betrifft:** `src/partie/ui/Joker.tsx`, `src/partie/ui/JokerZiehen.tsx`
+- **Entscheidung:**
+  - Joker-Zieldialog am einen Handy: Die Beschriftung der Spielerauswahl hieß „: Gegen wen?“ (leerer Name). Jetzt „Gegen wen?“.
+  - Joker ziehen: Der Kartentisch darf schrumpfen, wenn nach dem Ziehen Wirkung und Knopf dazukommen, und misst dann neu. Im Nachtest war bei 496×808 im Browser die untere Kartenreihe abgeschnitten. Am einen Handy ließ sich das bei 360×640, 375×667, 412×732, 496×808, 600×960 und 768×1024 nicht nachstellen; die Korrektur ist vorbeugend.
+  - Geprüft, ohne Änderung: Dreimal dieselbe Dauer bei Kurz, Normal und Lang ist richtig, wenn höchstens 5 Spiele an sind; dann haben alle Längen 6 Runden.
+- **Begründung:** Nachtest von 10c am 24.12.2026.

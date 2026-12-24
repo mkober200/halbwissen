@@ -423,7 +423,7 @@ function JokerWahl({
                   setWer(null);
                   onFertig(wer, ziel);
                 }}
-                beschriftung={t('joker.gegnerWaehlen', { name: '' })}
+                beschriftung={t('lobby.jokerZiel')}
                 raster
                 testID="joker-ziel"
               />
