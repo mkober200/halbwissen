@@ -123,11 +123,13 @@ describe('Lobby: Uhren der Spielleitung hängen (DECISIONS.md)', () => {
       expect(antworten(z, g.ich)).toEqual([]);
     }
     expect(gast.verbindung.sicht().hostFehlt).toBe(false);
-    // Die Restzeit von vor dem Hänger ist wieder da (die 5 Sekunden davor sind verbraucht).
+    // Die Restzeit von vor dem Hänger ist wieder da: verbraucht sind die 5 Sekunden davor, die
+    // 3,5 Sekunden danach und höchstens ein Herzschlag-Takt (5 s), weil die Spielleitung die
+    // Verspätung ihres ersten Weckers nach dem Hänger misst.
     const rest = gast.verbindung.sicht().frist!;
     expect(rest.endet).not.toBeNull();
     const restMs = rest.endet! - w.uhr.jetzt();
-    expect(restMs).toBeGreaterThan(TIMER_MS.fachfrage - 5_000 - 6_000);
+    expect(restMs).toBeGreaterThanOrEqual(TIMER_MS.fachfrage - 5_000 - 3_500 - 5_000);
     expect(restMs).toBeLessThanOrEqual(TIMER_MS.fachfrage);
     for (const g of gaeste)
       g.verbindung.sende(runde({ typ: 'antwort', spieler: g.ich, wahl: 2, zeitMs: 12_000 }));

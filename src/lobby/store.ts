@@ -168,7 +168,12 @@ function vergissRaum(): void {
     void setzeEinstellung('letzterRaum', '');
 }
 
+/** Merkt sich auch im ruhigen Warteraum jede Minute, dass das Handy noch im Raum ist. */
+let raumTakt: ReturnType<typeof setInterval> | null = null;
+
 function trenne(): void {
+  if (raumTakt) clearInterval(raumTakt);
+  raumTakt = null;
   abmelden?.();
   abmelden = null;
   regelnAbmelden?.();
@@ -216,6 +221,7 @@ function verbinde(d: LobbyDienst, zugang: RaumZugang): void {
   if (useEinstellungsStore.getState().werte.letzterRaum !== zugang.raum.code)
     void setzeEinstellung('letzterRaum', zugang.raum.code);
   merkeRaumZeit(true);
+  raumTakt = setInterval(() => merkeRaumZeit(), RAUM_ZEIT_TAKT_MS);
   uebernimm();
 }
 

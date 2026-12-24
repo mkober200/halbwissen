@@ -113,8 +113,8 @@ export class HostSitzung implements Sitzung {
     anzeigeMs: number | null;
   } | null = null;
   private herzschlagAus: (() => void) | null = null;
-  /** Wann zuletzt ein Wecker dieses Handys geklingelt hat: So merkt es, dass es hing. */
-  private zuletztWach: number;
+  /** Bis hierhin ist ein Hänger dieses Handys schon verrechnet (`pruefeLuecke`). */
+  private verrechnetBis = 0;
   /** Wann der Server zuletzt einen Herzschlag bestätigt hat. */
   private letzteBestaetigung: number;
   /**
@@ -126,6 +126,11 @@ export class HostSitzung implements Sitzung {
   private sichernAus: (() => void) | null = null;
   /** Hält Aufrufe an den Server in Reihenfolge. */
   private reihe: Promise<void> = Promise.resolve();
+  private herzReihe: Promise<void> = Promise.resolve();
+  private schlaegt = false;
+  /** Snapshots in eigener Reihe; `snapshotWartet` ist der neueste, noch nicht geschriebene. */
+  private snapshotReihe: Promise<void> = Promise.resolve();
+  private snapshotWartet: Snapshot | null = null;
   private zwischenspeicher: LobbySicht | null = null;
 
   constructor(o: HostOptionen) {
@@ -136,8 +141,7 @@ export class HostSitzung implements Sitzung {
     this.beiAbgeloest = o.beiAbgeloest ?? (() => {});
     this.regeln = o.regeln ?? (() => null);
     this.raum = o.raum;
-    this.zuletztWach = this.uhr.jetzt();
-    this.letzteBestaetigung = this.zuletztWach;
+    this.letzteBestaetigung = this.uhr.jetzt();
     this.zustand = o.snapshot?.zustand ?? null;
     // Jede Host-Sitzung zählt ab der Uhrzeit weiter, also über allem, was dieses Handy früher
     // gesendet hat. Sonst zählten die anderen nach einem Neustart der App des Hosts dessen neue
@@ -378,8 +382,26 @@ export class HostSitzung implements Sitzung {
   }
 
   /** Wartet, bis alle laufenden Aufrufe an den Server durch sind (für Tests). */
-  ruhe(): Promise<void> {
-    return this.reihe;
+  async ruhe(): Promise<void> {
+    await Promise.all([this.reihe, this.herzReihe, this.snapshotReihe]);
+  }
+
+  /**
+   * Der regelmäßige Herzschlag hat eine eigene Reihe: Hinter großen Snapshots auf langsamem Netz
+   * käme er sonst zu spät an, und das Spiel hielte an, obwohl die Verbindung da ist. Läuft noch
+   * einer, kommt kein zweiter dazu.
+   */
+  private schlageEigen(): void {
+    if (this.schlaegt) return;
+    this.schlaegt = true;
+    this.herzReihe = this.herzReihe
+      .then(async () => {
+        if (!this.geschlossen) await this.schlage();
+      })
+      .catch((grund: unknown) => console.warn('Lobby: Herzschlag fehlgeschlagen.', grund))
+      .finally(() => {
+        this.schlaegt = false;
+      });
   }
 
   private beende(ende: SitzungsEnde): void {
@@ -410,9 +432,7 @@ export class HostSitzung implements Sitzung {
     this.herzschlagAus = this.wecke(HERZSCHLAG_MS, () => {
       if (this.geschlossen) return;
       this.pruefeStumm(HOST_STILL_MS);
-      this.inReihe(async () => {
-        await this.schlage();
-      });
+      this.schlageEigen();
       this.planeHerzschlag();
     });
   }
@@ -555,10 +575,20 @@ export class HostSitzung implements Sitzung {
     this.sichernAus = null;
     const z = this.zustand;
     if (!z || this.geschlossen) return;
-    const snapshot: Snapshot = { version: this.version, zustand: z };
-    this.inReihe(async () => {
-      await this.dienst.speichereSnapshot(this.raum.code, snapshot);
-    });
+    // Nur der neueste zählt: Wartet noch einer, ersetzt ihn dieser. So stauen sich auf langsamem
+    // Netz keine alten Snapshots (bis zu einigen hundert KB), und der letzte geschriebene ist
+    // immer der neueste (für Neustart und Übernahme).
+    const leer = this.snapshotWartet === null;
+    this.snapshotWartet = { version: this.version, zustand: z };
+    if (!leer) return;
+    this.snapshotReihe = this.snapshotReihe
+      .then(async () => {
+        const snapshot = this.snapshotWartet;
+        this.snapshotWartet = null;
+        if (snapshot && !this.geschlossen)
+          await this.dienst.speichereSnapshot(this.raum.code, snapshot);
+      })
+      .catch((grund: unknown) => console.warn('Lobby: Snapshot nicht gespeichert.', grund));
   }
 
   // ---------------------------------------------------------------- Engine
@@ -644,8 +674,8 @@ export class HostSitzung implements Sitzung {
 
   /**
    * Alle Wecker gehen hierüber. Klingelt einer viel zu spät, hing dieses Handy (Bildschirm aus,
-   * App im Hintergrund): Dann verschieben sich alle laufenden Fristen und Abläufe um die Zeit seit
-   * dem letzten Wecker, als hätte das Spiel so lange angehalten. Die Mitspieler haben in der Zeit
+   * App im Hintergrund): Dann verschieben sich alle laufenden Fristen und Abläufe um seine
+   * Verspätung, als hätte das Spiel so lange angehalten. Die Mitspieler haben in der Zeit
    * „Die Spielleitung hat keine Verbindung“ gesehen und nichts tippen können.
    */
   private wecke(ms: number, aufgabe: () => void): () => void {
@@ -658,9 +688,12 @@ export class HostSitzung implements Sitzung {
 
   private pruefeLuecke(soll: number): void {
     const jetzt = this.uhr.jetzt();
-    const luecke = jetzt - this.zuletztWach;
-    this.zuletztWach = jetzt;
-    if (this.geschlossen || jetzt - soll <= HAENGER_MS || luecke <= HAENGER_MS) return;
+    if (this.geschlossen || jetzt - soll <= HAENGER_MS) return;
+    // Um die Verspätung des Weckers; klingeln nach einem Hänger mehrere auf einmal, zählt sie nur
+    // einmal.
+    const luecke = jetzt - Math.max(soll, this.verrechnetBis);
+    this.verrechnetBis = jetzt;
+    if (luecke <= 0) return;
     // Die Wecker, die noch kommen, merken selbst, dass ihre Zeit noch nicht um ist.
     for (const frist of this.fristen.values()) {
       if (frist.endet !== null) frist.endet += luecke;

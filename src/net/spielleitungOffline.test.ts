@@ -80,6 +80,46 @@ describe('Lobby: Spielleitung kurz ohne Verbindung (Nachtest 10a)', () => {
     expect(gast.verbindung.sicht().frist?.endet).not.toBeNull();
   });
 
+  it('hält nicht an, wenn große Snapshots auf langsamem Netz lange brauchen, und schreibt zuletzt den neuesten', async () => {
+    const { w, host, gaeste, code } = await welt();
+    const dienst = host.dienst as unknown as {
+      speichereSnapshot: (c: string, s: unknown) => Promise<unknown>;
+    };
+    const echt = dienst.speichereSnapshot.bind(dienst);
+    let geschrieben = 0;
+    // Jeder Snapshot braucht 3 Sekunden bis zum Server.
+    dienst.speichereSnapshot = (c, snap) =>
+      new Promise((fertig) =>
+        w.uhr.nach(3_000, () => {
+          geschrieben += 1;
+          void echt(c, snap as never).then(fertig);
+        }),
+      );
+    const alle = [host, ...gaeste];
+    let verbundenImmer = true;
+    let fehltNie = true;
+    // 12 Antworten in gut 8 Sekunden: Jede löst einen Snapshot aus.
+    for (let i = 0; i < 12; i += 1) {
+      const h = alle[i % alle.length]!;
+      const frage = Math.floor(i / alle.length);
+      h.verbindung.sende(runde({ typ: 'antwort', spieler: h.ich, wahl: 1, zeitMs: 1_000 + frage }));
+      await w.vor(700);
+      verbundenImmer &&= host.verbindung.sicht().verbunden;
+      fehltNie &&= !gaeste.some((g) => g.verbindung.sicht().hostFehlt);
+    }
+    for (let i = 0; i < 20; i += 1) {
+      await w.vor(1_000);
+      verbundenImmer &&= host.verbindung.sicht().verbunden;
+      fehltNie &&= !gaeste.some((g) => g.verbindung.sicht().hostFehlt);
+    }
+    expect(verbundenImmer).toBe(true);
+    expect(fehltNie).toBe(true);
+    // Alte Snapshots wurden übersprungen, der zuletzt geschriebene ist der aktuelle Stand.
+    expect(geschrieben).toBeLessThan(12);
+    const z = vollerZustand(host)!;
+    expect(w.server.raeume.get(code)!.snapshot?.zustand).toEqual(z);
+  });
+
   it('hält auch die Fristen der Spielleitung an, wenn der Server ihren Herzschlag nicht bestätigt', async () => {
     const { w, host, gaeste } = await welt();
     // Hartes Funkloch: Das Handy hält sich für verbunden, aber nichts kommt beim Server an. Der
