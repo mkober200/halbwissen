@@ -674,6 +674,7 @@
       "spielerzahl": "Zum Starten braucht ihr 3 bis 12 Spieler.",
       "keine-inhalte": "Für diese Auswahl fehlen Fragen. Wähle eine andere Stufe.",
       "host-antwortet-nicht": "Der Raum antwortet nicht. Versuche es gleich noch einmal.",
+      "keine-antwort": "Keine Antwort vom Server. Prüfe dein Internet und versuche es noch einmal.",
       "unbekannt": "Das hat nicht geklappt. Versuche es noch einmal."
     },
     "verlassen": "Raum verlassen",

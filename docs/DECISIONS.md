@@ -3995,3 +3995,12 @@ Format pro Eintrag:
     - 1. Ihr spielt zu zweit, bei ungerader Zahl einmal zu dritt. Im Topf liegen 200 Chips, zu dritt 300 Chips. 2. Macht laut aus, wie ihr teilt, zum Beispiel 80 für Mia und 120 für Ben. Dann wählt jeder geheim: Teilen oder Nehmen. 3. Die Karten werden aufgedeckt. Danach kommt noch eine zweite Runde.
     - Chips: Alle teilen: Jeder bekommt seinen Teil. Einer nimmt: Er bekommt alles. Mehrere nehmen: Keiner bekommt etwas.
 - **Begründung:** Gegenprüfung 6 am 24.12.2026 (`/mnt/project-files/pruefung-10b/gegenpruefung-6-2c23b92.md`), Vorschlag der Koordinatorin.
+
+## 2026-12-24 · Lobby: Erstellen und Beitreten hängen nie
+
+- **Betrifft:** `erstelleLobby` und `tritLobbyBei` in `src/lobby/store.ts` (`ANTWORT_FRIST_MS`), `lobby.fehler.keine-antwort`, „Lobby erstellen“, „Lobby beitreten“, „Zurück in den Raum“
+- **Entscheidung:** Fund aus dem Nachtest von 10c: „Raum erstellen“ blieb im Browser ohne Meldung grau. Jetzt gibt es für Erstellen, Beitreten und „Zurück in den Raum“ eine Gesamtfrist von 15 Sekunden. Danach steht „Keine Antwort vom Server. Prüfe dein Internet und versuche es noch einmal.“, und der Knopf geht wieder.
+  - 15 statt 10 Sekunden, weil der Beitritt selbst bis zu 10 Sekunden auf die Annahme durch den Host wartet.
+  - Kommt die Antwort des Servers erst nach der Meldung, gibt das Handy den Platz gleich wieder frei (ein zu spät angelegter Raum wird gelöscht) und geht nicht von selbst in den Raum. Auch ein neuer Versuch macht eine ältere, noch offene Antwort ungültig.
+  - Das echte Firebase lief beim Prüfen am 24.12. um etwa 23 Uhr (anmelden, Raum anlegen und löschen in unter 2 Sekunden, auch in der Web-Fassung). Ursache am Test-PC laut Nachtest: Die Browser-Fenster waren verborgen, dann baut die Firebase-Bibliothek keine Datenbank-Verbindung auf.
+- **Begründung:** Nachtest von 10c, Auftrag der Koordinatorin: „Der Knopf darf nie tot sein.“

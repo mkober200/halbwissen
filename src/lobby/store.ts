@@ -239,14 +239,53 @@ async function mitDienst<T>(
   }
 }
 
+/**
+ * So lange darf „Raum erstellen“, „Beitreten“ oder „Zurück in den Raum“ höchstens dauern. Danach
+ * kommt eine Meldung, und der Knopf geht wieder (Nachtest 10c: Der Knopf blieb ohne Meldung grau).
+ * Der Beitritt wartet selbst bis zu 10 Sekunden auf den Host, darum 15.
+ */
+export const ANTWORT_FRIST_MS = 15_000;
+let antwortVersuch = 0;
+
+/**
+ * Wie `mitDienst`, aber mit Frist. `gilt()` sagt, ob das Ergebnis noch erwartet wird: Kommt die
+ * Antwort erst nach der Meldung oder nach einem neuen Versuch, zählt sie nicht mehr.
+ */
+function mitAntwortFrist<T>(
+  aufgabe: (d: LobbyDienst, gilt: () => boolean) => Promise<Ergebnis<T>>,
+): Promise<Ergebnis<T>> {
+  antwortVersuch += 1;
+  const meiner = antwortVersuch;
+  let vorbei = false;
+  const gilt = () => !vorbei && antwortVersuch === meiner;
+  return new Promise((fertig) => {
+    const zeit = setTimeout(() => {
+      vorbei = true;
+      fertig(fehler('keine-antwort'));
+    }, ANTWORT_FRIST_MS);
+    void mitDienst((d) => aufgabe(d, gilt)).then((ergebnis) => {
+      clearTimeout(zeit);
+      if (!vorbei) fertig(ergebnis);
+      vorbei = true;
+    });
+  });
+}
+
+/** Die Antwort kam erst nach der Meldung: Den Platz im Raum gleich wieder freigeben. */
+async function zuSpaet(d: LobbyDienst, code: string): Promise<Ergebnis<never>> {
+  await d.verlasse(code).catch(() => undefined);
+  return fehler('keine-antwort');
+}
+
 /** Neuer Raum; dieses Handy ist Host (SPEC 3.3). */
 export function erstelleLobby(
   profil: Profil,
   einstellungen: RaumEinstellungen,
 ): Promise<Ergebnis<null>> {
-  return mitDienst(async (d) => {
+  return mitAntwortFrist(async (d, gilt) => {
     const zugang = await d.erstelleRaum(profil, einstellungen);
     if (!zugang.ok) return zugang;
+    if (!gilt()) return zuSpaet(d, zugang.wert.raum.code);
     useLobbyStore.setState({ gross: false });
     verbinde(d, zugang.wert);
     return erfolg(null);
@@ -260,11 +299,12 @@ export function tritLobbyBei(
   zuschauen: boolean,
   gross = false,
 ): Promise<Ergebnis<null>> {
-  return mitDienst(async (d) => {
+  return mitAntwortFrist(async (d, gilt) => {
     // Eigene Vollversion mitschicken: Eine im Raum reicht für die Pakete aller.
     const { vollversion } = useEinstellungsStore.getState().werte;
     const zugang = await d.tritBei(code, { ...profil, vollversion }, zuschauen);
     if (!zugang.ok) return zugang;
+    if (!gilt()) return zuSpaet(d, zugang.wert.raum.code);
     // Den großen Bildschirm gibt es nur für Zuschauer: Er darf nie etwas Eigenes zeigen.
     useLobbyStore.setState({ gross: zuschauen && gross });
     verbinde(d, zugang.wert);

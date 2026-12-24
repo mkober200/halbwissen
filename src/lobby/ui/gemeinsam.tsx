@@ -18,6 +18,7 @@ const GRUENDE = [
   'spielerzahl',
   'keine-inhalte',
   'host-antwortet-nicht',
+  'keine-antwort',
 ] as const;
 type Grund = (typeof GRUENDE)[number];
 const istGrund = (grund: string): grund is Grund => (GRUENDE as readonly string[]).includes(grund);
