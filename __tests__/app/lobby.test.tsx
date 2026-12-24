@@ -13,7 +13,7 @@ import LobbyErstellen from '../../app/lobby/erstellen';
 import LobbyRaum from '../../app/lobby/raum';
 import Spielen from '../../app/spielen';
 
-let mockParameter: { code?: string } = {};
+let mockParameter: { code?: string; sofort?: string } = {};
 jest.mock('expo-router', () => ({
   router: {
     replace: jest.fn(),
@@ -123,6 +123,14 @@ describe('Lobby erstellen', () => {
 });
 
 describe('Lobby beitreten', () => {
+  it('„Zurück in den Raum“ tritt gleich bei, ohne Klick (Nachtest 10a)', async () => {
+    probe();
+    mockParameter = { code: 'ABCD', sofort: '1' };
+    await render(<LobbyBeitreten />);
+    await warte(500);
+    expect(mockRouter.replace).toHaveBeenCalledWith('/lobby/raum');
+  });
+
   it('nimmt den Code aus dem Einladungslink und braucht 4 Zeichen', async () => {
     probe();
     mockParameter = { code: 'ab' };

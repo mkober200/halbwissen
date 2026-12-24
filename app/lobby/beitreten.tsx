@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -26,7 +26,7 @@ import { abstand } from '@/ui/tokens';
  */
 export default function LobbyBeitreten() {
   const { t } = useTranslation();
-  const { code: ausLink } = useLocalSearchParams<{ code?: string }>();
+  const { code: ausLink, sofort } = useLocalSearchParams<{ code?: string; sofort?: string }>();
   const { name, setName, avatar, merke } = useLobbyProfil();
   const probe = useLobbyStore((s) => s.probe);
   const letzterRaum = useEinstellung('letzterRaum');
@@ -57,6 +57,17 @@ export default function LobbyBeitreten() {
         void setzeEinstellung('letzterRaum', '');
     }
   };
+
+  // „Zurück in den Raum“ (nach einem Neustart): gleich beitreten, wenn Code und Name da sind. Klappt
+  // es nicht, bleibt die Seite mit dem Grund stehen.
+  const schonVersucht = useRef(false);
+  useEffect(() => {
+    if (sofort !== '1' || schonVersucht.current || !bereit) return;
+    schonVersucht.current = true;
+    void beitreten();
+    // Nur einmal beim Öffnen.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sofort, bereit]);
 
   const knopfleiste = (
     <View style={styles.unten}>

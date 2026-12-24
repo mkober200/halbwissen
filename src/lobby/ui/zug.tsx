@@ -117,8 +117,6 @@ type WartenProps = {
   /** Wer noch überlegt. */
   offen: readonly SpielerId[];
   spieler: readonly Spieler[];
-  /** Ohne Uhr, z. B. bei der Inneren Uhr: Dort darf keine Zeit zu sehen sein. */
-  ohneUhr?: boolean;
   /** Einer ist allein dran (z. B. der Sprecher): „Lars ist am Zug“ statt „Noch 1 überlegt“. */
   amZug?: boolean;
   /** Was die anderen tun: „Noch 2 stimmen ab“. Ohne Angabe „überlegen“. */
@@ -134,7 +132,6 @@ export function Warten({
   abgegeben,
   offen,
   spieler,
-  ohneUhr = false,
   amZug = false,
   taetigkeit = 'ueberlegt',
 }: WartenProps) {
@@ -162,7 +159,7 @@ export function Warten({
             ? t('lobby.istAmZug', { name: spielerMitId(spieler, offen[0]!).name })
             : t(`lobby.noch.${taetigkeit}`, { count: offen.length })}
         </Schrift>
-        {uhr && !ohneUhr && offen.length > 0 ? (
+        {uhr && offen.length > 0 ? (
           <Timer
             key={uhr.name}
             dauerMs={uhr.dauerMs}

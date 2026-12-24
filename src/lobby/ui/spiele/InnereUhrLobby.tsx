@@ -112,13 +112,7 @@ export function InnereUhrLobby({ ansicht, eigenes, ich, spieler, pausiert, frist
         })
       : null;
   return (
-    <Warten
-      abgegeben={abgegeben}
-      offen={ansicht.offen}
-      spieler={spieler}
-      taetigkeit="spielt"
-      ohneUhr
-    >
+    <Warten abgegeben={abgegeben} offen={ansicht.offen} spieler={spieler} taetigkeit="spielt">
       <Schrift art="ueberschrift">
         {t('innereUhr.zielKurz', { count: ziel, zahl: formatiereZiel(ziel) })}
       </Schrift>

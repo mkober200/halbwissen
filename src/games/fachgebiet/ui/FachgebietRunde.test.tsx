@@ -91,4 +91,25 @@ describe('Fachgebiet: Rückmeldung nach dem Tipp (DECISIONS.md)', () => {
     expect(screen.queryByTestId('fach-marken-s2-0-falsch')).toBeNull();
     expect(screen.getByTestId('fach-marken-s1-0-richtig')).toBeTruthy();
   });
+
+  it('zeigt zu zwölft in zwei Spalten die Namen statt der Kästchen (Lars 24.12.2026)', async () => {
+    const zwoelf = spielerListe(12).map((s, i) => ({ ...s, name: `Name${i + 1}` }));
+    const start = fachgebiet.start({ spieler: zwoelf, modus: 'lobby' }, [thema], new Zufall(1));
+    const aktionen: FachgebietAktion[] = zwoelf.flatMap((p) => [
+      { typ: 'wette' as const, spieler: p.id, auf: null, einsatz: 0 },
+    ]);
+    for (let f = 0; f < start.anzahl; f += 1)
+      for (const p of zwoelf)
+        aktionen.push({ typ: 'antwort', spieler: p.id, wahl: f % 3, zeitMs: 3000 });
+    const { zustand } = spieleRunde(fachgebiet, start, zwoelf, aktionen);
+    expect(zustand.schritt).toBe('aufloesung');
+    await render(
+      <FachgebietRunde zustand={zustand} spieler={zwoelf} pausiert={false} senden={() => {}} />,
+    );
+    await warte(3000);
+    expect(screen.getByTestId('zeilen-zwei-spalten')).toBeTruthy();
+    expect(screen.getByText('Name12')).toBeTruthy();
+    expect(screen.queryByTestId('fach-marken-s1-0-richtig')).toBeNull();
+    expect(screen.queryByTestId('fach-marken-s1-0-falsch')).toBeNull();
+  });
 });

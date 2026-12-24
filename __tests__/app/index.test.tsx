@@ -13,6 +13,8 @@ import {
   verlassePartie,
 } from '@/partie/store';
 import { useEinstellungsStore } from '@/einstellungen/store';
+import { setzeLobbyDienst } from '@/lobby/store';
+import { ProbeDienst } from '@/lobby/probe';
 
 import { buehnenMasse } from '@/bildschirme/Buehne';
 
@@ -26,8 +28,11 @@ jest.mock('expo-router', () => ({
     back: jest.fn(),
     canDismiss: jest.fn(() => false),
     dismissTo: jest.fn(),
+    setParams: jest.fn(),
   },
+  useLocalSearchParams: () => mockParameter,
 }));
+let mockParameter: { zurueck?: string } = {};
 const mockRouter = (jest.requireMock('expo-router') as { router: Record<string, jest.Mock> })
   .router;
 
@@ -79,6 +84,47 @@ describe('Intro', () => {
     expect(mockRouter.replace).toHaveBeenCalledWith('/start');
     await act(() => jest.advanceTimersByTime(INTRO_DAUER + WECHSEL_DAUER + 100));
     expect(mockRouter.replace).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('Zurück nach einem Neustart (Nachtest 10a)', () => {
+  beforeEach(() => {
+    jest.useFakeTimers();
+    jest.clearAllMocks();
+    mockParameter = {};
+  });
+  afterEach(() => {
+    setzeLobbyDienst(null);
+    jest.useRealTimers();
+  });
+
+  it('wartet auf langsam geladene Einstellungen, statt die Einführung noch einmal zu zeigen', async () => {
+    useEinstellungsStore.setState({ werte: { ...STANDARD_EINSTELLUNGEN }, geladen: false });
+    await render(<Intro />);
+    await fireEvent.press(screen.getByTestId('intro'));
+    await act(() => jest.advanceTimersByTime(INTRO_DAUER + WECHSEL_DAUER + 500));
+    expect(mockRouter.replace).not.toHaveBeenCalled();
+    await act(() => setzeGesehen(true));
+    expect(mockRouter.replace).toHaveBeenCalledWith('/start');
+  });
+
+  it('geht aus einer laufenden Lobby ohne Intro und ohne Klick zurück in den Raum', async () => {
+    setzeLobbyDienst(new ProbeDienst({ anlegen: async () => null as never }), true);
+    useEinstellungsStore.setState({
+      werte: { ...STANDARD_EINSTELLUNGEN, einfuehrungGesehen: true, letzterRaum: 'ABCD' },
+      geladen: true,
+    });
+    await render(<Intro />);
+    expect(mockRouter.replace).toHaveBeenCalledWith({
+      pathname: '/start',
+      params: { zurueck: 'ABCD' },
+    });
+    mockParameter = { zurueck: 'ABCD' };
+    await render(<Startbildschirm />);
+    expect(mockRouter.push).toHaveBeenCalledWith({
+      pathname: '/lobby/beitreten',
+      params: { code: 'ABCD', sofort: '1' },
+    });
   });
 });
 

@@ -1,5 +1,5 @@
 import type { Icon } from 'phosphor-react-native';
-import { type ReactNode, useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -72,6 +72,13 @@ export const CHAOS_ABLAUF = {
   text: 3300,
 } as const;
 
+/**
+ * Lobby: So lange bleibt die Regel stehen, nachdem sie erschienen ist; dann geht es auf jedem
+ * Handy von selbst weiter (DECISIONS.md „Funde aus dem Nachtest von 10a“). Genug, um auch die
+ * längste Regel in Ruhe zu lesen.
+ */
+export const CHAOS_LESEN_MS = 8_000;
+
 /** So viele Regeln laufen durch die Walze, die geloste zuletzt (knapp vier Runden durch alle). */
 export const CHAOS_WALZE_LAUF = 15;
 const KACHEL_HOEHE = 76;
@@ -113,6 +120,7 @@ export function ChaosAnkuendigung({
   weiterTitel,
   wartetText,
   vorab,
+  vonSelbst = false,
 }: {
   regel: ChaosRegel;
   /** Am Stück: Satz über dem Stempel, z. B. „Die nächste Runde ist eine Chaos-Runde!“. */
@@ -122,6 +130,8 @@ export function ChaosAnkuendigung({
   weiterTitel?: string;
   /** Lobby: Statt des Knopfs steht hier, worauf dieses Handy wartet. */
   wartetText?: string;
+  /** Lobby: geht `CHAOS_LESEN_MS` nach dem Erscheinen der Regel von selbst weiter. */
+  vonSelbst?: boolean;
 }) {
   const { t } = useTranslation();
   const klang = useKlang();
@@ -135,6 +145,19 @@ export function ChaosAnkuendigung({
   const walzeY = useSharedValue(ruhig ? 1 : 0);
   const text = useSharedValue(ruhig ? 1 : 0);
   const kacheln = chaosWalze(regel);
+  // Lobby: Niemand muss tippen, damit es weitergeht; „Weiter“ geht trotzdem früher.
+  const weiterRef = useRef(onWeiter);
+  useEffect(() => {
+    weiterRef.current = onWeiter;
+  }, [onWeiter]);
+  useEffect(() => {
+    if (!vonSelbst) return;
+    const zeit = setTimeout(
+      () => weiterRef.current?.(),
+      (ruhig ? 0 : CHAOS_ABLAUF.text) + CHAOS_LESEN_MS,
+    );
+    return () => clearTimeout(zeit);
+  }, [vonSelbst, ruhig]);
 
   useEffect(() => {
     const zeiten: ReturnType<typeof setTimeout>[] = [];
@@ -469,10 +492,13 @@ const styles = StyleSheet.create({
  */
 export function ChaosVorZwischenstand({
   chaos,
+  vonSelbst = false,
   children,
 }: {
   /** Die Chaos-Runde, wenn sie jetzt angekündigt wird (`chaosAnkuendigen`); sonst nichts. */
   chaos: ChaosZustand | null | undefined;
+  /** Lobby: geht von selbst weiter (`CHAOS_LESEN_MS`). */
+  vonSelbst?: boolean;
   children: ReactNode;
 }) {
   const [gesehen, setGesehen] = useState(false);
@@ -482,6 +508,7 @@ export function ChaosVorZwischenstand({
         regel={chaos.regel}
         vorab={(t) => t('chaos.naechste')}
         onWeiter={() => setGesehen(true)}
+        vonSelbst={vonSelbst}
       />
     );
   }

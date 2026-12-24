@@ -8,6 +8,7 @@ import { ok } from '@/engine/testhilfen';
 import { CHAOS_REGELN } from '@/engine/chaos';
 import {
   CHAOS_ABLAUF,
+  CHAOS_LESEN_MS,
   CHAOS_WALZE_LAUF,
   chaosWalze,
   chaosWalzeKlicks,
@@ -45,6 +46,26 @@ describe('Chaos-Runde in der Oberfläche (DECISIONS.md „Chaos-Runde“)', () =
     jest.useFakeTimers();
   });
   afterEach(() => jest.useRealTimers());
+
+  it('Lobby: geht nach dem Lesen von selbst weiter, am einen Handy nicht', async () => {
+    const weiter = jest.fn();
+    await render(<ChaosAnkuendigung regel="jackpot" onWeiter={weiter} vonSelbst />);
+    await act(async () => {
+      jest.advanceTimersByTime(CHAOS_ABLAUF.text + CHAOS_LESEN_MS - 100);
+    });
+    expect(weiter).not.toHaveBeenCalled();
+    await act(async () => {
+      jest.advanceTimersByTime(200);
+    });
+    expect(weiter).toHaveBeenCalledTimes(1);
+    await screen.unmount();
+    const ohne = jest.fn();
+    await render(<ChaosAnkuendigung regel="jackpot" onWeiter={ohne} />);
+    await act(async () => {
+      jest.advanceTimersByTime(60_000);
+    });
+    expect(ohne).not.toHaveBeenCalled();
+  });
 
   it('kündigt mit Stempel, Hammer, Chips und Regel-Walze an', async () => {
     const weiter = jest.fn();

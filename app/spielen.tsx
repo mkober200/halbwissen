@@ -43,7 +43,10 @@ export default function Spielen() {
             onPress={() =>
               imRaum
                 ? router.push('/lobby/raum')
-                : router.push({ pathname: '/lobby/beitreten', params: { code: letzterRaum } })
+                : router.push({
+                    pathname: '/lobby/beitreten',
+                    params: { code: letzterRaum, sofort: '1' },
+                  })
             }
             testID="modus-zurueck-in-raum"
           />

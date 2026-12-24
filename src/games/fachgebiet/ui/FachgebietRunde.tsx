@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { type ComponentProps, type ReactNode, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
@@ -21,6 +21,7 @@ import {
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { AntwortOption, RueckmeldungZeile, useRueckmeldung } from '@/partie/ui/Rueckmeldung';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
+import { useZweiSpalten } from '@/partie/ui/zweiSpalten';
 import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
 import { istGleichstand } from '@/engine/siegerwette';
 import { Knopf } from '@/ui/Knopf';
@@ -353,11 +354,11 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
           const zuWette = wettText(t, spieler, wette, e.beste, e.geklaut);
           if (zuWette) teile.push(zuWette);
           return (
-            <SpielerZeile
+            <FachZeile
               key={id}
               name={s.name}
               avatar={s.avatar}
-              vorne={
+              marken={
                 <TrefferMarken
                   gewaehlt={e.gewaehlt[id] ?? []}
                   richtig={fragen.map((f) => f.richtig)}
@@ -374,6 +375,19 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
       <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
     </Block>
   );
+}
+
+/**
+ * Eine Zeile der Auflösung. In zwei Spalten (ab 8 Spielern) ist für die Treffer-Marken vor der
+ * Figur kein Platz: Sie fallen weg, damit der Name zu lesen ist; „2 von 3 richtig“ steht darunter
+ * (Lars 24.12.2026, DECISIONS.md „Funde aus dem Nachtest von 10a“).
+ */
+function FachZeile({
+  marken,
+  ...rest
+}: Omit<ComponentProps<typeof SpielerZeile>, 'vorne'> & { marken: ReactNode }) {
+  const schmal = useZweiSpalten();
+  return <SpielerZeile {...rest} vorne={schmal ? undefined : marken} />;
 }
 
 const styles = StyleSheet.create({

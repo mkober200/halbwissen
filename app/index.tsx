@@ -1,17 +1,20 @@
 import { router } from 'expo-router';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet } from 'react-native';
 import { Easing, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { Buehne, INTRO_ZEIT } from '@/bildschirme/Buehne';
 import { IntroVorschau, KopfKnoepfe, SpielStartenKnopf } from '@/bildschirme/StartKopf';
-import { useEinstellung } from '@/einstellungen/store';
+import { useEinstellung, useEinstellungsStore } from '@/einstellungen/store';
+import { useLobbyStore } from '@/lobby/store';
 import { SAEULEN } from '@/engine/saeulen';
 import { faecherDauer } from '@/ui/Kartenfaecher';
 import { introZeit } from '@/ui/tokens';
 import { useBewegungReduziert } from '@/ui/zugang';
 
+/** So lange wartet das Intro höchstens noch auf die gespeicherten Einstellungen. */
+const EINSTELLUNGEN_WARTEN_MS = 8_000;
 /** Kurze Pause, in der der fertige Fächer stehen bleibt, bevor es weitergeht. */
 const HALTEN = introZeit(450);
 /** Mit „Bewegung reduzieren“ nur Überblendungen, insgesamt etwa 1,5 Sekunden. */
@@ -32,15 +35,35 @@ export default function Intro() {
   const { t } = useTranslation();
   const reduziert = useBewegungReduziert();
   const einfuehrungGesehen = useEinstellung('einfuehrungGesehen');
+  const geladen = useEinstellungsStore((z) => z.geladen);
+  const letzterRaum = useEinstellung('letzterRaum');
+  const lobbyDa = useLobbyStore((s) => s.verfuegbar);
   const weiter = useRef(false);
   const wechsel = useSharedValue(0);
+  const [moechteWeiter, setMoechteWeiter] = useState(false);
+  const [wartenVorbei, setWartenVorbei] = useState(false);
+  // Nach einem Neustart mitten in einer Lobby geht es ohne Intro zurück in den Raum.
+  const zurueckInRaum = geladen && einfuehrungGesehen && lobbyDa && letzterRaum !== '';
 
-  const weitergehen = useCallback(() => {
-    if (weiter.current) return;
+  const weitergehen = useCallback(() => setMoechteWeiter(true), []);
+
+  // Erst weiter, wenn die gespeicherten Einstellungen da sind: Sonst hielte die App ein langsam
+  // geladenes Handy für neu und zeigte die Einführung noch einmal (Nachtest 10a).
+  useEffect(() => {
+    if (geladen) return;
+    const zeit = setTimeout(() => setWartenVorbei(true), EINSTELLUNGEN_WARTEN_MS);
+    return () => clearTimeout(zeit);
+  }, [geladen]);
+
+  useEffect(() => {
+    if (weiter.current || !(moechteWeiter || zurueckInRaum) || !(geladen || wartenVorbei)) return;
     weiter.current = true;
     // replace: Die Zurück-Taste führt nicht ins Intro zurück, sondern schließt die App.
-    router.replace(einfuehrungGesehen ? '/start' : '/einfuehrung');
-  }, [einfuehrungGesehen]);
+    if (!einfuehrungGesehen) router.replace('/einfuehrung');
+    else if (zurueckInRaum)
+      router.replace({ pathname: '/start', params: { zurueck: letzterRaum } });
+    else router.replace('/start');
+  }, [moechteWeiter, zurueckInRaum, geladen, wartenVorbei, einfuehrungGesehen, letzterRaum]);
 
   useEffect(() => {
     if (reduziert) {

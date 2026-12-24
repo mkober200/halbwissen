@@ -708,7 +708,9 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
   // danach steht die Regel über den Jokern. Nach einem Veto nicht noch einmal.
   const chaos = chaosDerRunde(partie);
   if (chaos && !chaosGezeigt && partie.joker.runde.length === 0) {
-    return <ChaosAnkuendigung regel={chaos.regel} onWeiter={() => setChaosGezeigt(true)} />;
+    return (
+      <ChaosAnkuendigung regel={chaos.regel} onWeiter={() => setChaosGezeigt(true)} vonSelbst />
+    );
   }
   const offen = partie.jokerOffen.map((id) => spielerMitId(partie.spieler, id).name);
   const leiste = (
@@ -902,6 +904,7 @@ function Inhalt({
         <ChaosVorZwischenstand
           key={`zwischenstand-${partie.rundeIndex}`}
           chaos={partie.chaosAnkuendigen ? chaosDerRunde(partie, partie.rundeIndex + 1) : null}
+          vonSelbst
         >
           <Spannung trommel>
             {/* Beim Host geht es nach 7 Sekunden von selbst weiter; seine Sitzung zählt mit. */}
