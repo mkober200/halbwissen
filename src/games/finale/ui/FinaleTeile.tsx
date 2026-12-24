@@ -1,0 +1,259 @@
+import { useEffect, useState, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+import { StyleSheet, View } from 'react-native';
+
+import { FINALE } from '@/engine/scoring';
+import type { Spieler, SpielerId } from '@/engine/typen';
+import {
+  Block,
+  ChipDelta,
+  FrageKopf,
+  Merkzettel,
+  spielerMitId,
+  WeiterKnopf,
+  Zeilen,
+} from '@/partie/ui/gemeinsam';
+import { AntwortOption } from '@/partie/ui/Rueckmeldung';
+import { SpielerZeile } from '@/partie/ui/SpielerZeile';
+import { Auswahl } from '@/ui/Auswahl';
+import { ChipAnzeige } from '@/ui/ChipAnzeige';
+import { EinsatzRegler } from '@/ui/EinsatzRegler';
+import { Knopf } from '@/ui/Knopf';
+import { Schrift } from '@/ui/Schrift';
+import { abstand } from '@/ui/tokens';
+import { formatiereZahl } from '@/ui/zahlen';
+
+import {
+  type Aufdeckung,
+  betragProFrage,
+  FINALE_STUFEN,
+  type FinaleLoesung,
+  type FinaleStufe,
+  finaleAenderung,
+  schnellEinsatz,
+} from '../logic';
+
+const BUCHSTABEN = ['A', 'B', 'C', 'D'] as const;
+
+/** „Leicht“, „Mittel“ oder „Schwer“. */
+export function useStufenName(): (stufe: FinaleStufe) => string {
+  const { t } = useTranslation();
+  return (stufe) => t(`finale.stufe${stufe}`);
+}
+
+/**
+ * Einsatz und Stufe (DECISIONS.md „Finale: Einsatz, Schwierigkeit, drei Fragen“): oben die Stufe,
+ * darunter der Einsatz mit Regler und „Nichts“, „Hälfte“, „Alles“. Darunter steht, was drei
+ * richtige oder drei falsche Antworten bei dieser Wahl bedeuten.
+ */
+export function FinaleWahl({
+  chips,
+  onSetzen,
+}: {
+  chips: number;
+  onSetzen: (betrag: number, stufe: FinaleStufe) => void;
+}) {
+  const { t } = useTranslation();
+  const name = useStufenName();
+  const [betrag, setBetrag] = useState(0);
+  const [stufe, setStufe] = useState<FinaleStufe>(FINALE.stufeOhneWahl);
+  const plus = finaleAenderung(betrag, stufe, FINALE.fragen);
+  const minus = -finaleAenderung(betrag, stufe, 0);
+  return (
+    <Block testID="finale-wahl">
+      <Schrift art="textFett">{t('finale.stufeTitel')}</Schrift>
+      <Auswahl<string>
+        kompakt
+        beschriftung={t('finale.stufeTitel')}
+        wert={String(stufe)}
+        onWahl={(w) => setStufe(Number(w) as FinaleStufe)}
+        optionen={FINALE_STUFEN.map((s) => ({
+          wert: String(s),
+          titel: name(s),
+          zusatz: t('finale.stufeProzent', { prozent: FINALE.prozent[s] }),
+        }))}
+        testID="finale-stufe"
+      />
+      <Schrift>{t('finale.einsatzText', { betrag: formatiereZahl(chips) })}</Schrift>
+      <View style={styles.betrag}>
+        <ChipAnzeige betrag={betrag} groesse="gross" testID="einsatz-betrag" />
+      </View>
+      <EinsatzRegler wert={betrag} max={chips} onAendern={setBetrag} />
+      <View style={styles.schnell}>
+        {(['nichts', 'haelfte', 'alles'] as const).map((art) => (
+          <Knopf
+            key={art}
+            art="zweit"
+            kompakt
+            titel={t(`finale.${art}`)}
+            onPress={() => setBetrag(schnellEinsatz(art, chips))}
+            style={styles.flex}
+            testID={`einsatz-${art}`}
+          />
+        ))}
+      </View>
+      <Schrift art="klein" gedaempft testID="finale-vorschau">
+        {betrag === 0
+          ? t('finale.vorschauNichts')
+          : t('finale.vorschau', {
+              pro: formatiereZahl(betragProFrage(betrag, stufe)),
+              plus: formatiereZahl(plus),
+              minus: formatiereZahl(minus),
+            })}
+      </Schrift>
+      <Knopf
+        titel={t('finale.setzen', { betrag: formatiereZahl(betrag), stufe: name(stufe) })}
+        onPress={() => onSetzen(betrag, stufe)}
+        testID="einsatz-setzen"
+      />
+    </Block>
+  );
+}
+
+/** Eine der drei Fragen. Ob die Antwort stimmt, zeigt erst das Aufdecken (Wunsch des Nutzers 22.12.2026). */
+export function FinaleFrageAnsicht({
+  frage,
+  nummer,
+  pausiert,
+  hinweis,
+  onTipp,
+}: {
+  frage: { thema: string; frage: string; optionen: readonly string[] };
+  nummer: number;
+  pausiert: boolean;
+  hinweis: string;
+  onTipp: (option: number) => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <Block testID={`finale-frage-${nummer}`}>
+      <FrageKopf
+        oben={t('finale.frageNummer', {
+          nummer: nummer + 1,
+          von: FINALE.fragen,
+          thema: frage.thema,
+        })}
+        frage={frage.frage}
+      />
+      {frage.optionen.map((option, i) => (
+        <AntwortOption
+          key={i}
+          buchstabe={BUCHSTABEN[i] ?? ''}
+          text={option}
+          richtig={false}
+          falsch={false}
+          disabled={pausiert}
+          onPress={() => onTipp(i)}
+          testID={`option-${i}`}
+        />
+      ))}
+      <Schrift art="klein" gedaempft>
+        {hinweis}
+      </Schrift>
+    </Block>
+  );
+}
+
+/** Ab so vielen Spielern deckt die App die Ergebnisse von selbst auf (Lars 24.12.2026). */
+export const FINALE_SELBST_AB = 7;
+/** Abstand zwischen zwei Ergebnissen beim Aufdecken von selbst. */
+export const FINALE_AUFDECKEN_MS = 1_000;
+
+/**
+ * Ergebnisse nacheinander aufdecken, vom Letzten zum Ersten (SPEC 7 Schritt 4): Stufe, Einsatz,
+ * wie viele richtig, Gewinn oder Verlust. Bis 6 Spieler per Tipp, ab 7 von selbst etwa einer pro
+ * Sekunde (DECISIONS.md „Entscheidungen nach dem Lobby-Test“). `unten` steht nach dem letzten.
+ */
+export function FinaleAufdecken({
+  aufdeckung,
+  spieler,
+  pausiert,
+  onWeiter,
+  unten,
+}: {
+  aufdeckung: readonly Aufdeckung[];
+  spieler: readonly Spieler[];
+  pausiert: boolean;
+  onWeiter: () => void;
+  unten?: ReactNode;
+}) {
+  const { t } = useTranslation();
+  const name = useStufenName();
+  const [offen, setOffen] = useState(0);
+  const vonSelbst = aufdeckung.length >= FINALE_SELBST_AB;
+  useEffect(() => {
+    if (!vonSelbst || pausiert || offen >= aufdeckung.length) return;
+    const zeit = setTimeout(() => setOffen((n) => n + 1), FINALE_AUFDECKEN_MS);
+    return () => clearTimeout(zeit);
+  }, [vonSelbst, pausiert, offen, aufdeckung.length]);
+  const alle = offen >= aufdeckung.length;
+  return (
+    <Block testID="finale-aufdecken">
+      <Schrift art="titel">{t('finale.aufdeckenTitel')}</Schrift>
+      <Zeilen>
+        {aufdeckung.slice(0, offen).map((a) => {
+          const s = spielerMitId(spieler, a.spieler);
+          return (
+            <SpielerZeile
+              key={a.spieler}
+              name={s.name}
+              avatar={s.avatar}
+              zusatz={t(a.einsatz > 0 ? 'finale.aufgedeckt' : 'finale.aufgedecktNichts', {
+                stufe: name(a.stufe),
+                betrag: formatiereZahl(a.einsatz),
+                richtig: a.richtig,
+                von: FINALE.fragen,
+              })}
+              hervorgehoben={a.aenderung > 0}
+              hinten={<ChipDelta betrag={a.aenderung} spieler={a.spieler} />}
+            />
+          );
+        })}
+      </Zeilen>
+      {alle ? (
+        <>
+          {unten}
+          <WeiterKnopf onPress={onWeiter} />
+        </>
+      ) : vonSelbst ? null : (
+        <Knopf
+          titel={t('finale.naechster', {
+            name: spielerMitId(spieler, aufdeckung[offen]?.spieler ?? ('' as SpielerId)).name,
+          })}
+          onPress={() => setOffen((n) => n + 1)}
+          testID="finale-naechster"
+        />
+      )}
+    </Block>
+  );
+}
+
+/** Die eigenen drei Fragen mit Lösung und kurzer Erklärung, nach dem Aufdecken. */
+export function FinaleLoesungen({ loesungen }: { loesungen: readonly FinaleLoesung[] }) {
+  const { t } = useTranslation();
+  if (loesungen.length === 0) return null;
+  return (
+    <View style={styles.loesungen} testID="finale-loesungen">
+      <Schrift art="textFett">{t('finale.deineFragen')}</Schrift>
+      {loesungen.map((l, i) => {
+        const richtig = l.gewaehlt === l.richtig;
+        return (
+          <Merkzettel
+            key={i}
+            text={`${richtig ? t('finale.loesungRichtig') : t('finale.loesungFalsch')} ${l.frage} ${t(
+              'finale.loesungIst',
+              { antwort: `${BUCHSTABEN[l.richtig]}: ${l.optionen[l.richtig]}` },
+            )} ${l.erklaerung}`}
+          />
+        );
+      })}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  flex: { flex: 1 },
+  betrag: { alignItems: 'center' },
+  schnell: { flexDirection: 'row', gap: abstand.s },
+  loesungen: { gap: abstand.s },
+});

@@ -22,8 +22,15 @@ export type Erklaervideo = {
 const skripte = erklaerSkripte.parse(skripteJson);
 const zeiten = erklaerZeiten.parse(zeitenJson);
 
-/** Das Erklärvideo eines Spiels oder null, solange es noch keins gibt. */
+/**
+ * Videos, deren Sprechtext nicht mehr zu den Regeln passt und die bis zur Neuvertonung nicht
+ * laufen: das Finale seit „Finale: Einsatz, Schwierigkeit, drei Fragen“ (DECISIONS.md).
+ */
+export const VERALTETE_VIDEOS: ReadonlySet<string> = new Set(['finale']);
+
+/** Das Erklärvideo eines Spiels oder null, solange es noch keins gibt (oder es veraltet ist). */
 export function erklaervideo(id: string): Erklaervideo | null {
+  if (VERALTETE_VIDEOS.has(id)) return null;
   const dateien = ERKLAER_DATEIEN[id];
   const skript = skripte.spiele[id];
   const zeit = zeiten[id];

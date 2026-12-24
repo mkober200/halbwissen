@@ -7,7 +7,8 @@ export const TIMER_MS = {
   abstimmen: 30_000,
   /** Finale: 30 s statt 20 s (DECISIONS.md „Timer: genug Zeit und Eingetipptes zählt“). */
   finaleEinsatz: 30_000,
-  finaleAntwort: 30_000,
+  /** Eine der drei Finale-Fragen, so lange wie eine Fachgebiet-Frage (DECISIONS.md „Finale: Einsatz, Schwierigkeit, drei Fragen“). */
+  finaleAntwort: 25_000,
   /** Glaubst du mir?: Der Sprecher liest Lösung und Erklärung und legt fest, was er sagt (30 s). */
   sprecher: 30_000,
   /** Fachgebiet: eine Frage mit 4 Antworten (DECISIONS.md). */

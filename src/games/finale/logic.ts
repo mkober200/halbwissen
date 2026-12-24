@@ -1,50 +1,80 @@
 /**
- * Finale „Alles auf eine Karte“ (SPEC 7): Thema sehen, geheim beliebig viele Chips setzen,
- * eine Frage mit 4 Antworten beantworten. Richtig: + Einsatz, falsch: − Einsatz.
- * Im Ein-Handy-Modus gibt jeder reihum erst seinen Einsatz und dann seine Antwort ab.
+ * Finale „Alles auf eine Karte“ (SPEC 7, DECISIONS.md „Finale: Einsatz, Schwierigkeit, drei
+ * Fragen“): Jeder setzt geheim beliebig viele Chips und wählt Leicht, Mittel oder Schwer. Dann
+ * beantwortet er drei Fragen seiner Stufe, jeder eigene. Jede richtige Antwort bringt einen festen
+ * Anteil des Einsatzes dazu, jede falsche kostet genauso viel (`FINALE` in scoring.ts). Mehr als
+ * den Einsatz verliert niemand. Im Ein-Handy-Modus ist einer nach dem anderen dran, in der Lobby
+ * alle gleichzeitig. Ob eine Antwort stimmt, zeigt erst das Aufdecken.
  */
 import {
   type AktionsKontext,
-  offeneSpieler,
   type Rundenlogik,
   type Schritt,
   type Schrittergebnis,
 } from '../../engine/minispiel';
+import { FINALE } from '../../engine/scoring';
 import { TIMER_MS } from '../../engine/timer';
 import { type ChipAenderung, erfolg, fehler, type SpielerId } from '../../engine/typen';
 import type { FinaleFrage } from './inhalt';
 
+export type FinaleStufe = 1 | 2 | 3;
+export const FINALE_STUFEN: readonly FinaleStufe[] = [1, 2, 3];
+
+/** Eine Frage im Plan, mit der Stufe, für die sie gezogen wurde. */
+export type FinaleInhalt = FinaleFrage & { finaleStufe?: FinaleStufe; schwierigkeit?: number };
+
 export type Aufdeckung = {
   spieler: SpielerId;
   einsatz: number;
-  /** Gewählte Antwort (0–3) oder null ohne Antwort. */
-  option: number | null;
-  richtig: boolean;
+  stufe: FinaleStufe;
+  /** Wie viele der drei Fragen richtig waren. */
+  richtig: number;
   aenderung: number;
+};
+
+/** Eine beantwortete Frage, für die eigene Lösung nach dem Aufdecken. */
+export type FinaleLoesung = {
+  frage: string;
+  thema: string;
+  optionen: readonly string[];
+  richtig: number;
+  erklaerung: string;
+  quelle?: string;
+  /** Gewählte Antwort (0–3) oder null ohne Antwort. */
+  gewaehlt: number | null;
 };
 
 export type FinaleZustand = {
   teilnehmer: SpielerId[];
-  frage: FinaleFrage | null;
-  schritt: 'thema' | 'eingabe' | 'aufdecken' | 'fertig';
+  /** Fragen je Stufe, geheim. Wer wählt, bekommt die nächsten drei seiner Stufe. */
+  fragen: Record<FinaleStufe, FinaleFrage[]>;
+  vergeben: Record<FinaleStufe, number>;
+  schritt: 'eingabe' | 'aufdecken' | 'fertig';
   /** Geheim bis zum Aufdecken. */
   einsaetze: Record<SpielerId, number>;
+  stufen: Record<SpielerId, FinaleStufe>;
+  zugeteilt: Record<SpielerId, FinaleFrage[]>;
   /** Geheim bis zum Aufdecken. null = keine Antwort. */
-  antworten: Record<SpielerId, number | null>;
+  antworten: Record<SpielerId, (number | null)[]>;
   /** Vom Letzten zum Ersten der Rangliste (SPEC 7). */
   aufdeckung: Aufdeckung[];
 };
 
 export type FinaleAktion =
-  | { typ: 'einsatz'; spieler: SpielerId; betrag: number }
+  | { typ: 'einsatz'; spieler: SpielerId; betrag: number; stufe: FinaleStufe }
   | { typ: 'antwort'; spieler: SpielerId; option: number };
 
 /** Was ein Spieler im Schritt „eingabe“ gerade tun muss. */
 export function teilschritt(z: FinaleZustand, spieler: SpielerId): 'einsatz' | 'antwort' | null {
   if (z.schritt !== 'eingabe' || !z.teilnehmer.includes(spieler)) return null;
   if (!(spieler in z.einsaetze)) return 'einsatz';
-  if (!(spieler in z.antworten)) return 'antwort';
+  if ((z.antworten[spieler]?.length ?? 0) < FINALE.fragen) return 'antwort';
   return null;
+}
+
+/** Die wievielte Frage (0–2) der Spieler gerade beantwortet. */
+export function frageNummer(z: FinaleZustand, spieler: SpielerId): number {
+  return z.antworten[spieler]?.length ?? 0;
 }
 
 /** Hilfen für die Knöpfe „Nichts“, „Hälfte“, „Alles“ (SPEC 7). */
@@ -53,62 +83,151 @@ export function schnellEinsatz(art: 'nichts' | 'haelfte' | 'alles', chips: numbe
   return art === 'alles' ? chips : Math.floor(chips / 2);
 }
 
+/** Was eine Frage bei diesem Einsatz und dieser Stufe bringt oder kostet, auf 5 abgerundet. */
+export function betragProFrage(einsatz: number, stufe: FinaleStufe): number {
+  const roh = (einsatz * FINALE.prozent[stufe]) / 100;
+  return Math.floor(roh / FINALE.abrunden) * FINALE.abrunden;
+}
+
+/** Gewinn oder Verlust nach allen Antworten. Verlust höchstens der Einsatz. */
+export function finaleAenderung(einsatz: number, stufe: FinaleStufe, richtig: number): number {
+  const falsch = FINALE.fragen - richtig;
+  return Math.max(-einsatz, betragProFrage(einsatz, stufe) * (richtig - falsch));
+}
+
+function offene(z: FinaleZustand): SpielerId[] {
+  return z.teilnehmer.filter((id) => teilschritt(z, id) !== null);
+}
+
+function anzahlRichtig(z: FinaleZustand, id: SpielerId): number {
+  const fragen = z.zugeteilt[id] ?? [];
+  return (z.antworten[id] ?? []).filter((a, i) => a !== null && a === fragen[i]?.richtig).length;
+}
+
 function aufdecken(z: FinaleZustand, kontext: AktionsKontext): Schrittergebnis<FinaleZustand> {
-  const frage = z.frage;
   const chips: Record<SpielerId, number> = {};
   // Vom Letzten zum Ersten: aufsteigend nach Chipstand vor dem Aufdecken.
   const reihenfolge = [...z.teilnehmer].sort(
     (a, b) => (kontext.chips[a] ?? 0) - (kontext.chips[b] ?? 0),
   );
   const aufdeckung = reihenfolge.map((id): Aufdeckung => {
-    const option = z.antworten[id] ?? null;
-    // Ohne Antwort ist der Einsatz weg wie bei einer falschen Antwort, sonst könnte man ihn durch
-    // Abwarten retten (DECISIONS.md „Finale: keine Antwort zählt wie falsch“).
+    // Ohne Antwort zählt eine Frage wie falsch, sonst könnte man den Einsatz durch Abwarten
+    // retten (DECISIONS.md „Finale: keine Antwort zählt wie falsch“).
     const einsatz = z.einsaetze[id] ?? 0;
-    const richtig = frage !== null && option === frage.richtig;
-    const aenderung = einsatz === 0 ? 0 : richtig ? einsatz : -einsatz;
+    const stufe = z.stufen[id] ?? FINALE.stufeOhneWahl;
+    const richtig = anzahlRichtig(z, id);
+    const aenderung = finaleAenderung(einsatz, stufe, richtig);
     if (aenderung !== 0) chips[id] = aenderung;
-    return { spieler: id, einsatz, option, richtig, aenderung };
+    return { spieler: id, einsatz, stufe, richtig, aenderung };
   });
   return { zustand: { ...z, schritt: 'aufdecken', aufdeckung }, chips: chips as ChipAenderung };
 }
 
 function nachEingabe(z: FinaleZustand, kontext: AktionsKontext): Schrittergebnis<FinaleZustand> {
-  return offeneSpieler(z.teilnehmer, z.antworten).length > 0
-    ? { zustand: z }
-    : aufdecken(z, kontext);
+  return offene(z).length > 0 ? { zustand: z } : aufdecken(z, kontext);
+}
+
+/** Teilt die nächsten drei Fragen der Stufe zu. Ist die Stufe aufgebraucht, beginnt sie von vorn. */
+function zuteilen(
+  z: FinaleZustand,
+  stufe: FinaleStufe,
+): { fragen: FinaleFrage[]; vergeben: number } {
+  const pool =
+    z.fragen[stufe].length > 0 ? z.fragen[stufe] : FINALE_STUFEN.map((s) => z.fragen[s]).flat();
+  const start = z.vergeben[stufe];
+  const fragen =
+    pool.length === 0
+      ? []
+      : Array.from(
+          { length: FINALE.fragen },
+          (_, i) => pool[(start + i) % pool.length] as FinaleFrage,
+        );
+  return { fragen, vergeben: start + FINALE.fragen };
+}
+
+function waehle(
+  z: FinaleZustand,
+  spieler: SpielerId,
+  betrag: number,
+  stufe: FinaleStufe,
+): FinaleZustand {
+  const { fragen, vergeben } = zuteilen(z, stufe);
+  return {
+    ...z,
+    einsaetze: { ...z.einsaetze, [spieler]: betrag },
+    stufen: { ...z.stufen, [spieler]: stufe },
+    zugeteilt: { ...z.zugeteilt, [spieler]: fragen },
+    antworten: { ...z.antworten, [spieler]: [] },
+    vergeben: { ...z.vergeben, [stufe]: vergeben },
+  };
+}
+
+function antworte(z: FinaleZustand, spieler: SpielerId, option: number | null): FinaleZustand {
+  return {
+    ...z,
+    antworten: { ...z.antworten, [spieler]: [...(z.antworten[spieler] ?? []), option] },
+  };
 }
 
 function ansicht(z: FinaleZustand) {
   return {
     schritt: z.schritt,
-    thema: z.frage?.thema ?? null,
     teilnehmer: z.teilnehmer,
-    offen: z.schritt === 'eingabe' ? offeneSpieler(z.teilnehmer, z.antworten) : [],
-    // Frage und Antworten sind erst beim Aufdecken für alle sichtbar.
-    frage: z.schritt === 'aufdecken' || z.schritt === 'fertig' ? z.frage : null,
+    offen: z.schritt === 'eingabe' ? offene(z) : [],
+    /** Wer schon Einsatz und Stufe gewählt hat und gerade antwortet (für die Wartetexte). */
+    antwortend: z.schritt === 'eingabe' ? offene(z).filter((id) => id in z.einsaetze) : [],
     aufdeckung: z.aufdeckung,
   };
 }
 
-/** Nur für diesen Spieler: Die Frage sieht er erst, wenn sein Einsatz steht (SPEC 7). */
+/** Nur für diesen Spieler: seine Stufe, die aktuelle Frage und nach dem Aufdecken seine Lösungen. */
 function eigeneAnsicht(z: FinaleZustand, spieler: SpielerId) {
   const teil = teilschritt(z, spieler);
+  const nummer = frageNummer(z, spieler);
+  const aktuell = teil === 'antwort' ? z.zugeteilt[spieler]?.[nummer] : undefined;
+  const loesungen: FinaleLoesung[] =
+    z.schritt === 'aufdecken' || z.schritt === 'fertig'
+      ? (z.zugeteilt[spieler] ?? []).map((f, i) => ({
+          frage: f.frage,
+          thema: f.thema,
+          optionen: f.optionen,
+          richtig: f.richtig,
+          erklaerung: f.erklaerung,
+          ...(f.quelle ? { quelle: f.quelle } : {}),
+          gewaehlt: z.antworten[spieler]?.[i] ?? null,
+        }))
+      : [];
   return {
     teilschritt: teil,
     eigenerEinsatz: z.einsaetze[spieler] ?? null,
-    frage:
-      teil === 'antwort' && z.frage ? { frage: z.frage.frage, optionen: z.frage.optionen } : null,
+    eigeneStufe: z.stufen[spieler] ?? null,
+    nummer,
+    frage: aktuell
+      ? { thema: aktuell.thema, frage: aktuell.frage, optionen: aktuell.optionen }
+      : null,
+    loesungen,
   };
 }
 
 export type FinaleAnsicht = ReturnType<typeof ansicht>;
 export type FinaleEigenes = ReturnType<typeof eigeneAnsicht>;
 
-export const finale: Rundenlogik<FinaleZustand, FinaleAktion, FinaleFrage> = {
-  geheimeSchluessel: ['einsaetze', 'antworten'],
+/** Die Fragen aus dem Plan nach Stufen. Ohne Angabe zählt die Schwierigkeit des Eintrags. */
+function nachStufen(inhalte: readonly FinaleInhalt[]): Record<FinaleStufe, FinaleFrage[]> {
+  const fragen: Record<FinaleStufe, FinaleFrage[]> = { 1: [], 2: [], 3: [] };
+  for (const e of inhalte) {
+    const roh = e.finaleStufe ?? e.schwierigkeit ?? 2;
+    const stufe: FinaleStufe = roh === 1 || roh === 3 ? roh : 2;
+    const { finaleStufe: _stufe, ...frage } = e;
+    fragen[stufe].push(frage);
+  }
+  return fragen;
+}
 
-  // Ein Posten pro Spieler: der freie Einsatz, gewonnen oder verloren.
+export const finale: Rundenlogik<FinaleZustand, FinaleAktion, FinaleInhalt> = {
+  geheimeSchluessel: ['einsaetze', 'antworten', 'stufen', 'zugeteilt', 'fragen'],
+
+  // Ein Posten pro Spieler: der Einsatz, gewonnen oder verloren.
   posten(z) {
     if (z.schritt !== 'aufdecken') return null;
     return Object.fromEntries(
@@ -119,12 +238,16 @@ export const finale: Rundenlogik<FinaleZustand, FinaleAktion, FinaleFrage> = {
   },
 
   start(kontext, inhalte) {
-    const frage = inhalte[0] ?? null;
+    const fragen = nachStufen(inhalte);
+    const leer = FINALE_STUFEN.every((s) => fragen[s].length === 0);
     return {
       teilnehmer: kontext.spieler.map((s) => s.id),
-      frage,
-      schritt: frage ? 'thema' : 'fertig',
+      fragen,
+      vergeben: { 1: 0, 2: 0, 3: 0 },
+      schritt: leer ? 'fertig' : 'eingabe',
       einsaetze: {},
+      stufen: {},
+      zugeteilt: {},
       antworten: {},
       aufdeckung: [],
     };
@@ -132,12 +255,7 @@ export const finale: Rundenlogik<FinaleZustand, FinaleAktion, FinaleFrage> = {
 
   schritt(z): Schritt {
     if (z.schritt === 'eingabe') {
-      return {
-        name: 'eingabe',
-        offen: offeneSpieler(z.teilnehmer, z.antworten),
-        geheim: true,
-        timerMs: TIMER_MS.finaleEinsatz,
-      };
+      return { name: 'eingabe', offen: offene(z), geheim: true, timerMs: TIMER_MS.finaleEinsatz };
     }
     return { name: z.schritt, offen: [], geheim: false, timerMs: null };
   },
@@ -149,34 +267,25 @@ export const finale: Rundenlogik<FinaleZustand, FinaleAktion, FinaleFrage> = {
         const chips = kontext.chips[aktion.spieler] ?? 0;
         if (!Number.isInteger(aktion.betrag) || aktion.betrag < 0 || aktion.betrag > chips)
           return fehler('einsatz-ungueltig');
-        return erfolg({
-          zustand: { ...z, einsaetze: { ...z.einsaetze, [aktion.spieler]: aktion.betrag } },
-        });
+        if (!FINALE_STUFEN.includes(aktion.stufe)) return fehler('stufe-ungueltig');
+        return erfolg({ zustand: waehle(z, aktion.spieler, aktion.betrag, aktion.stufe) });
       }
       case 'antwort': {
         if (teilschritt(z, aktion.spieler) !== 'antwort') return fehler('nicht-offen');
         if (!Number.isInteger(aktion.option) || aktion.option < 0 || aktion.option > 3)
           return fehler('antwort-ungueltig');
-        return erfolg(
-          nachEingabe(
-            { ...z, antworten: { ...z.antworten, [aktion.spieler]: aktion.option } },
-            kontext,
-          ),
-        );
+        return erfolg(nachEingabe(antworte(z, aktion.spieler, aktion.option), kontext));
       }
       case 'zeitAbgelaufen': {
         const teil = teilschritt(z, aktion.spieler);
-        // Ohne Einsatz gilt 0; die Frage kommt trotzdem (SPEC 4.7).
+        // Ohne Wahl gilt Einsatz 0 mit Mittel; die Fragen kommen trotzdem (SPEC 4.7).
         if (teil === 'einsatz')
-          return erfolg({ zustand: { ...z, einsaetze: { ...z.einsaetze, [aktion.spieler]: 0 } } });
+          return erfolg({ zustand: waehle(z, aktion.spieler, 0, FINALE.stufeOhneWahl) });
         if (teil === 'antwort')
-          return erfolg(
-            nachEingabe({ ...z, antworten: { ...z.antworten, [aktion.spieler]: null } }, kontext),
-          );
+          return erfolg(nachEingabe(antworte(z, aktion.spieler, null), kontext));
         return fehler('nicht-offen');
       }
       case 'weiter': {
-        if (z.schritt === 'thema') return erfolg({ zustand: { ...z, schritt: 'eingabe' } });
         if (z.schritt === 'aufdecken') return erfolg({ zustand: { ...z, schritt: 'fertig' } });
         return fehler('falscher-schritt');
       }
@@ -192,6 +301,8 @@ export const finale: Rundenlogik<FinaleZustand, FinaleAktion, FinaleFrage> = {
       ...z,
       teilnehmer: z.teilnehmer.filter((id) => id !== spieler),
       einsaetze: ohne(z.einsaetze),
+      stufen: ohne(z.stufen),
+      zugeteilt: ohne(z.zugeteilt),
       antworten: ohne(z.antworten),
       aufdeckung: z.aufdeckung.filter((a) => a.spieler !== spieler),
     };
@@ -199,6 +310,9 @@ export const finale: Rundenlogik<FinaleZustand, FinaleAktion, FinaleFrage> = {
   },
 
   fertig: (z) => z.schritt === 'fertig',
+
+  // Als gesehen gelten nur die Fragen, die jemand bekommen hat (SPEC 17.7).
+  gezeigt: (z) => [...new Set(Object.values(z.zugeteilt).flatMap((f) => f.map((e) => e.id)))],
 
   statistik(z) {
     const werte: Record<SpielerId, Record<string, number>> = {};
@@ -212,10 +326,10 @@ export const finale: Rundenlogik<FinaleZustand, FinaleAktion, FinaleFrage> = {
   zug(z, spieler) {
     const teil = teilschritt(z, spieler);
     if (!teil) return null;
-    return {
-      name: teil,
-      timerMs: teil === 'einsatz' ? TIMER_MS.finaleEinsatz : TIMER_MS.finaleAntwort,
-    };
+    // Jede Frage hat ihren eigenen Zug, damit die Uhr für jede neu läuft.
+    return teil === 'einsatz'
+      ? { name: 'einsatz', timerMs: TIMER_MS.finaleEinsatz }
+      : { name: `frage-${frageNummer(z, spieler)}`, timerMs: TIMER_MS.finaleAntwort };
   },
 
   zufallsAktion(z, kontext, zufall) {
@@ -226,7 +340,7 @@ export const finale: Rundenlogik<FinaleZustand, FinaleAktion, FinaleFrage> = {
       const chips = kontext.chips[spieler] ?? 0;
       const art = zufall.waehle(['nichts', 'haelfte', 'alles', 'frei'] as const);
       const betrag = art === 'frei' ? zufall.ganz(chips + 2) : schnellEinsatz(art, chips);
-      return { typ: 'einsatz', spieler, betrag };
+      return { typ: 'einsatz', spieler, betrag, stufe: zufall.waehle(FINALE_STUFEN) };
     }
     return { typ: 'antwort', spieler, option: zufall.ganz(4) };
   },

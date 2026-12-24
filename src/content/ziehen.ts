@@ -125,9 +125,12 @@ const GETEILTE_POOLS: Readonly<Record<string, InhaltsSpiel>> = {
  * schon benutzt, ist ausgeschlossen.
  */
 export function inhaltsQuelle(pools: Pools, gesehen: Gesehen, stufe: Spielstufe): InhaltsQuelle {
-  return (wofuer, anzahl, ausgeschlossen, zufall) => {
+  return (wofuer, anzahl, ausgeschlossen, zufall, nurStufe) => {
     const spiel = GETEILTE_POOLS[wofuer] ?? wofuer;
-    const pool = (pools as Partial<Record<string, readonly Ziehbar[]>>)[spiel] ?? [];
+    const alle = (pools as Partial<Record<string, readonly Ziehbar[]>>)[spiel] ?? [];
+    // Finale: nur diese Stufe. Ist sie aufgebraucht, kommen ihre ältesten Fragen wieder, nie
+    // eine andere Stufe (DECISIONS.md „Finale: Einsatz, Schwierigkeit, drei Fragen“).
+    const pool = nurStufe === undefined ? alle : alle.filter((e) => e.schwierigkeit === nurStufe);
     return ziehe(pool, {
       anzahl,
       ausgeschlossen,

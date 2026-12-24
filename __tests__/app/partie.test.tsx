@@ -380,7 +380,8 @@ async function schritt(): Promise<void> {
           return druecke('einsatz-setzen');
         }
         // Ob die Antwort stimmt, zeigt erst das Aufdecken (Wunsch des Nutzers 22.12.2026).
-        await druecke(`option-${am === 's0' ? f.frage!.richtig : 0}`);
+        const frage = f.zugeteilt[am]![f.antworten[am]!.length]!;
+        await druecke(`option-${am === 's0' ? frage.richtig : 0}`);
         expect(screen.queryByTestId('rueckmeldung')).toBeNull();
         return;
       }

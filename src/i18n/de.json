@@ -471,11 +471,11 @@
     },
     "finale": {
       "name": "Alles auf eine Karte",
-      "prinzip": "Setze so viel, wie du willst, auf eine letzte Frage.",
-      "schritt1": "Das Thema der Frage erscheint.",
-      "schritt2": "Setze geheim so viele Chips, wie du willst.",
-      "schritt3": "Beantworte die Frage.",
-      "chips": "Richtig: Einsatz verdoppelt. Falsch oder keine Antwort: Einsatz weg."
+      "prinzip": "Wähle Einsatz und Schwierigkeit. Dann kommen 3 Fragen.",
+      "schritt1": "Setze geheim, mit wie vielen Chips du spielst. Der Rest ist sicher.",
+      "schritt2": "Wähle Leicht, Mittel oder Schwer. Je schwerer, desto mehr bringt jede Frage.",
+      "schritt3": "Beantworte 3 Fragen. Danach wird aufgedeckt, vom Letzten zum Ersten.",
+      "chips": "Jede richtige Antwort bringt einen Teil deines Einsatzes dazu, jede falsche kostet genauso viel: Leicht 30 %, Mittel 40 %, Schwer 50 %. Mehr als deinen Einsatz verlierst du nie. Beispiel: 500 gesetzt, Schwer, 3 richtig: +750."
     },
     "summen": {
       "name": "Summen",
@@ -852,8 +852,8 @@
     },
     "finale": {
       "titel": "Finale: Alles auf eine Karte",
-      "p1": "Die letzte Runde. Setze geheim so viele Chips, wie du willst, auf eine letzte Frage.",
-      "p2": "Richtig: Einsatz verdoppelt. Falsch oder keine Antwort: Einsatz weg. Ab 7 Spielern deckt die App die Einsätze von selbst nacheinander auf."
+      "p1": "Die letzte Runde. Jeder setzt geheim so viele Chips, wie er will, und wählt Leicht, Mittel oder Schwer. Der Rest seiner Chips ist sicher. Dann beantwortet jeder 3 eigene Fragen in seiner Stufe.",
+      "p2": "Jede richtige Antwort bringt einen Teil des Einsatzes dazu, jede falsche kostet genauso viel: Leicht 30 %, Mittel 40 %, Schwer 50 %. Keine Antwort zählt wie falsch. Mehr als den Einsatz verliert niemand. Beispiel: 500 gesetzt, Schwer, 2 richtig und 1 falsch: +250. Aufgedeckt wird vom Letzten zum Ersten, ab 7 Spielern von selbst."
     },
     "ende": {
       "titel": "Sieg und Siegerehrung",
@@ -1166,22 +1166,31 @@
     "zielKurz_other": "Diesmal: {{zahl}} Sekunden"
   },
   "finale": {
-    "themaTitel": "Das Thema",
-    "themaText": "Gleich setzt ihr reihum geheim so viele Chips, wie ihr wollt. Erst danach kommt die Frage.",
-    "themaTextLobby": "Gleich setzt jeder auf seinem Handy geheim so viele Chips, wie er will. Erst danach kommt die Frage.",
-    "einsatzText": "Wie viel setzt du? Du hast {{betrag}} Chips.",
+    "stufeTitel": "Wähle deine Stufe",
+    "stufe1": "Leicht",
+    "stufe2": "Mittel",
+    "stufe3": "Schwer",
+    "stufeProzent": "{{prozent}} % je Frage",
+    "einsatzText": "Wie viel setzt du? Du hast {{betrag}} Chips. Der Rest ist sicher.",
     "regler": "Einsatz",
     "nichts": "Nichts",
     "haelfte": "Hälfte",
     "alles": "Alles",
-    "setzen": "{{betrag}} Chips setzen",
-    "deinEinsatz": "Dein Einsatz: {{betrag}} Chips",
-    "antwortHinweis": "Tippe eine Antwort an und gib dann das Handy weiter.",
-    "richtig": "Richtig ist",
-    "aufgedeckt": "{{betrag}} Chips auf {{antwort}}",
-    "aufgedecktOhne": "{{betrag}} Chips gesetzt, aber keine Antwort",
-    "ohneEinsatzOhneAntwort": "Nichts gesetzt, keine Antwort",
-    "naechster": "Aufdecken: {{name}}"
+    "vorschau": "Jede Frage: richtig +{{pro}}, falsch −{{pro}}. Alle 3 richtig: +{{plus}}. Alle 3 falsch: −{{minus}}.",
+    "vorschauNichts": "Ohne Einsatz spielst du nur zum Spaß mit.",
+    "setzen": "{{betrag}} Chips setzen, {{stufe}}",
+    "deinEinsatz": "Dein Einsatz: {{betrag}} Chips, {{stufe}}",
+    "frageNummer": "Frage {{nummer}} von {{von}} · {{thema}}",
+    "antwortHinweis": "Tippe eine Antwort an. Ob sie stimmt, seht ihr erst beim Aufdecken.",
+    "antwortHinweisLetzte": "Tippe eine Antwort an und gib dann das Handy weiter.",
+    "aufdeckenTitel": "Aufdecken, vom Letzten zum Ersten",
+    "aufgedeckt": "{{stufe}} · {{betrag}} Chips gesetzt · {{richtig}} von {{von}} richtig",
+    "aufgedecktNichts": "{{stufe}} · nichts gesetzt · {{richtig}} von {{von}} richtig",
+    "naechster": "Aufdecken: {{name}}",
+    "deineFragen": "Deine Fragen",
+    "loesungRichtig": "Richtig:",
+    "loesungFalsch": "Falsch:",
+    "loesungIst": "Lösung: {{antwort}}."
   },
   "stechen": {
     "titel": "Stechen",

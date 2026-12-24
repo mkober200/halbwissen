@@ -129,6 +129,21 @@ export const CHAOS = {
  */
 export const GLAUBST_DU_MIR_MAX = 500;
 
+/**
+ * Finale „Alles auf eine Karte“ (DECISIONS.md „Finale: Einsatz, Schwierigkeit, drei Fragen“):
+ * Jeder setzt frei und wählt eine Stufe, dann kommen drei Fragen. Jede richtige Antwort bringt
+ * diesen Anteil des Einsatzes dazu, jede falsche kostet genauso viel, immer vom Einsatz gerechnet.
+ * Mehr als den Einsatz verliert niemand. Die Prozente stehen nur hier (Lars 25.12.2026: 30/40/50).
+ */
+export const FINALE = {
+  fragen: 3,
+  prozent: { 1: 30, 2: 40, 3: 50 } as Record<1 | 2 | 3, number>,
+  /** Betrag pro Frage auf 5 abgerundet. */
+  abrunden: 5,
+  /** Ohne Wahl in der Zeit: diese Stufe, Einsatz 0. */
+  stufeOhneWahl: 2 as const,
+} as const;
+
 /** Eine Wette: wer, wie viel, und ob sie aufgeht. */
 export type WettEintrag = { spieler: string; einsatz: number; richtig: boolean };
 

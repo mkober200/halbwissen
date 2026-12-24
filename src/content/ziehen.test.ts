@@ -152,4 +152,45 @@ describe('Inhalte ziehen (SPEC 17.7)', () => {
     expect(quelle('glaubstDuMir', 3, new Set(['wou-1']), new Zufall(1))).toEqual([]);
     expect(quelle('innereUhr', 3, new Set(), new Zufall(1))).toEqual([]);
   });
+
+  it('zieht fürs Finale nur die verlangte Stufe, danach deren älteste wieder', () => {
+    const finale = [
+      e('fin-1', { schwierigkeit: 1 }),
+      e('fin-2', { schwierigkeit: 2 }),
+      e('fin-3', { schwierigkeit: 3 }),
+      e('fin-4', { schwierigkeit: 3 }),
+    ];
+    const leer = Object.fromEntries(
+      [
+        'schaetzWette',
+        'werVonUns',
+        'glaubstDuMir',
+        'handAufsHerz',
+        'fachgebiet',
+        'kennstDuMich',
+        'hoeherOderTiefer',
+        'zeitstrahl',
+        'summen',
+        'geraeuschemacher',
+        'umrisseFlaggen',
+        'topZehn',
+        'knappDaneben',
+        'exot',
+        'erfundeneWahrheit',
+        'einerMeinung',
+        'fuenfHinweise',
+        'ichTrauMirDasZu',
+      ].map((s) => [s, []]),
+    );
+    const quelle = inhaltsQuelle(
+      { ...leer, finale } as never,
+      { 'fin-4': 5 },
+      { schwierigkeit: 1, ab18: false },
+    );
+    const ids = (stufe: 1 | 2 | 3, anzahl: number) =>
+      quelle('finale', anzahl, new Set(), new Zufall(1), stufe).map((x) => x.id);
+    expect(ids(3, 2)).toEqual(['fin-3', 'fin-4']);
+    expect(ids(3, 5)).toEqual(['fin-3', 'fin-4']);
+    expect(ids(2, 3)).toEqual(['fin-2']);
+  });
 });

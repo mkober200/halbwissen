@@ -7,7 +7,7 @@ import { erklaerPruefsumme } from '../../scripts/erklaerPruefsumme';
 import { KARTEN } from '../games/karten';
 import { ERKLAER_DATEIEN } from './dateien';
 import { erklaerSkripte, erklaerZeiten, sprechtext, szenenStarts, szeneZu } from './skript';
-import { erklaervideo, spieleMitVideo } from './videos';
+import { erklaervideo, spieleMitVideo, VERALTETE_VIDEOS } from './videos';
 
 const skripte = erklaerSkripte.parse(skripteJson);
 const zeiten = erklaerZeiten.parse(zeitenJson);
@@ -67,15 +67,15 @@ describe('Erklärvideos: Daten', () => {
   });
 
   it('liefert jedes vertonte Spiel als fertiges Video', () => {
-    expect([...spieleMitVideo()].sort()).toEqual(
-      Object.keys(zeiten)
-        .filter((id) => id in KARTEN)
-        .sort(),
-    );
+    // Veraltete Videos laufen bis zur Neuvertonung nicht (DECISIONS.md „Finale: Einsatz,
+    // Schwierigkeit, drei Fragen“).
+    const aktuell = (id: string) => id in KARTEN && !VERALTETE_VIDEOS.has(id);
+    expect([...spieleMitVideo()].sort()).toEqual(Object.keys(zeiten).filter(aktuell).sort());
     // Reihenfolge wie in den Skripten (so stehen sie auch in der Anleitung).
-    expect(spieleMitVideo()).toEqual(Object.keys(skripte.spiele).filter((id) => id in KARTEN));
+    expect(spieleMitVideo()).toEqual(Object.keys(skripte.spiele).filter(aktuell));
     // Seit der Freigabe des Beispiels hat jedes Spiel samt Finale eine Erklärung.
-    expect([...spieleMitVideo()].sort()).toEqual(Object.keys(KARTEN).sort());
+    expect([...spieleMitVideo()].sort()).toEqual(Object.keys(KARTEN).filter(aktuell).sort());
+    expect(erklaervideo('finale')).toBeNull();
     const video = erklaervideo('schaetzWette')!;
     expect(video.szenen[0]!.ab).toBe(0);
     expect(video.szenen.map((s) => s.text)).toEqual(

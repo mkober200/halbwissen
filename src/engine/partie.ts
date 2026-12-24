@@ -34,6 +34,7 @@ import type {
 } from './minispiel';
 import { type Platz, rangliste, type SiegGrund, siegGrund, stechenNoetig } from './rangliste';
 import {
+  FINALE,
   NACHRUECKEN_MINDESTENS,
   RETTUNGSRING,
   RUNDEN,
@@ -233,6 +234,8 @@ export type InhaltsQuelle = (
   anzahl: number,
   ausgeschlossen: ReadonlySet<string>,
   zufall: Zufall,
+  /** Nur Einträge dieser Schwierigkeit (Finale: jede Stufe für sich). */
+  nurStufe?: Schwierigkeit,
 ) => MitId[];
 
 /** Geplante Runden mit Finale: eigene Rundenzahl (begrenzt) oder die der Länge. */
@@ -379,7 +382,15 @@ export function neuePartie(e: PartieEinrichtung): Ergebnis<PartieZustand> {
     for (const eintrag of inhalte) benutzt.add(eintrag.id);
     if (inhalte.length >= bedarf) reserve.push({ id, inhalte });
   }
-  const finaleInhalt = mitFinale ? e.inhalte('finale', 1, benutzt, zufall) : [];
+  // Finale: genug Fragen jeder Stufe für alle, die mitspielen können (DECISIONS.md „Finale:
+  // Einsatz, Schwierigkeit, drei Fragen“). Jeder bekommt eigene.
+  const finaleInhalt = mitFinale
+    ? ([1, 2, 3] as const).flatMap((stufe) =>
+        e
+          .inhalte('finale', FINALE.fragen * SPIELER_MAX, benutzt, zufall, stufe)
+          .map((eintrag) => ({ ...eintrag, finaleStufe: stufe })),
+      )
+    : [];
   if (finaleInhalt.length > 0) plan.push({ id: 'finale', inhalte: finaleInhalt });
   const stechenFragen = e.inhalte('stechen', STECHEN_FRAGEN, benutzt, zufall) as SchaetzFrage[];
 

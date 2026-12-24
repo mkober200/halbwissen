@@ -244,7 +244,12 @@ export class ProbeSpieler {
               schluessel,
               nachMs: warte,
               tun: () =>
-                this.runde({ typ: 'einsatz', spieler: ich, betrag: this.ganz(chips / 2 + 1) }),
+                this.runde({
+                  typ: 'einsatz',
+                  spieler: ich,
+                  betrag: this.ganz(chips / 2 + 1),
+                  stufe: (1 + this.ganz(3)) as 1 | 2 | 3,
+                }),
             }
           : {
               schluessel,

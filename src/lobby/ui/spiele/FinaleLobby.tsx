@@ -1,168 +1,89 @@
-import { formatiereZahl } from '@/ui/zahlen';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
 
+import { type FinaleAktion, type FinaleAnsicht, type FinaleEigenes } from '@/games/finale/logic';
 import {
-  type FinaleAktion,
-  type FinaleAnsicht,
-  type FinaleEigenes,
-  type FinaleZustand,
-  schnellEinsatz,
-} from '@/games/finale/logic';
-import { FinaleRunde } from '@/games/finale/ui/FinaleRunde';
-import { MitPosten } from '@/partie/ui/PostenKontext';
-import { FrageKopf, spielerMitId, WeiterKnopf, Block } from '@/partie/ui/gemeinsam';
-import { AntwortOption } from '@/partie/ui/Rueckmeldung';
-import { ChipAnzeige } from '@/ui/ChipAnzeige';
-import { EinsatzRegler } from '@/ui/EinsatzRegler';
-import { Knopf } from '@/ui/Knopf';
-import { Schrift } from '@/ui/Schrift';
-import { abstand } from '@/ui/tokens';
+  FinaleAufdecken,
+  FinaleFrageAnsicht,
+  FinaleLoesungen,
+  FinaleWahl,
+  useStufenName,
+} from '@/games/finale/ui/FinaleTeile';
+import { Spannung, spielerMitId } from '@/partie/ui/gemeinsam';
+import { formatiereZahl } from '@/ui/zahlen';
 
 import { type LobbySpielProps, MeinZug, Warten } from '../zug';
 
 type Props = LobbySpielProps<FinaleAnsicht, FinaleEigenes, FinaleAktion>;
 
-const BUCHSTABEN = ['A', 'B', 'C', 'D'] as const;
-
 /**
- * Finale auf dem eigenen Handy (SPEC 7): Jeder setzt geheim und sieht die Frage erst, wenn sein
- * Einsatz steht. Ob die eigene Antwort stimmt, zeigt erst das gemeinsame Aufdecken: Sonst
- * könnte man es den anderen am Tisch verraten.
+ * Finale auf dem eigenen Handy (DECISIONS.md „Finale: Einsatz, Schwierigkeit, drei Fragen“):
+ * Alle wählen gleichzeitig Einsatz und Stufe und beantworten ihre eigenen drei Fragen. Ob eine
+ * Antwort stimmt, zeigt erst das gemeinsame Aufdecken: Sonst könnte man es am Tisch verraten.
+ * Danach sieht jeder seine Fragen mit Lösung und Erklärung.
  */
 export function FinaleLobby({ ansicht, eigenes, ich, spieler, pausiert, frist, senden }: Props) {
   const { t } = useTranslation();
+  const name = useStufenName();
   const selbst = spielerMitId(spieler, ich);
 
-  if (ansicht.schritt === 'thema') {
+  if (ansicht.schritt === 'aufdecken') {
     return (
-      <Block testID="finale-thema">
-        <Schrift art="etikett" gedaempft>
-          {t('finale.themaTitel')}
-        </Schrift>
-        <Schrift art="logo">{ansicht.thema}</Schrift>
-        <Schrift>{t('finale.themaTextLobby')}</Schrift>
-        <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
-      </Block>
-    );
-  }
-
-  if (ansicht.schritt === 'aufdecken' && ansicht.frage) {
-    const zustand: FinaleZustand = {
-      teilnehmer: ansicht.teilnehmer,
-      frage: ansicht.frage,
-      schritt: 'aufdecken',
-      einsaetze: {},
-      antworten: {},
-      aufdeckung: ansicht.aufdeckung,
-    };
-    return (
-      <MitPosten spiel="finale" zustand={zustand} spieler={spieler}>
-        <FinaleRunde zustand={zustand} spieler={spieler} pausiert={pausiert} senden={senden} />
-      </MitPosten>
+      <Spannung>
+        <FinaleAufdecken
+          aufdeckung={ansicht.aufdeckung}
+          spieler={spieler}
+          pausiert={pausiert}
+          onWeiter={() => senden({ typ: 'weiter' })}
+          unten={<FinaleLoesungen loesungen={eigenes?.loesungen ?? []} />}
+        />
+      </Spannung>
     );
   }
 
   if (ansicht.schritt !== 'eingabe') return null;
-  const thema = (
-    <>
-      <Schrift art="etikett" gedaempft>
-        {t('finale.themaTitel')}
-      </Schrift>
-      <Schrift art="titel">{ansicht.thema}</Schrift>
-    </>
-  );
 
   if (eigenes?.teilschritt === 'einsatz') {
     return (
       <MeinZug key="einsatz" spieler={selbst} frist={frist}>
-        {thema}
-        <Einsatz
+        <FinaleWahl
           chips={selbst.chips}
-          onSetzen={(betrag) => senden({ typ: 'einsatz', spieler: ich, betrag })}
+          onSetzen={(betrag, stufe) => senden({ typ: 'einsatz', spieler: ich, betrag, stufe })}
         />
       </MeinZug>
     );
   }
   if (eigenes?.teilschritt === 'antwort' && eigenes.frage) {
-    const frage = eigenes.frage;
     return (
-      <MeinZug key="antwort" spieler={selbst} frist={frist}>
-        <FrageKopf oben={ansicht.thema ?? undefined} frage={frage.frage} />
-        {frage.optionen.map((option, i) => (
-          <AntwortOption
-            key={i}
-            buchstabe={BUCHSTABEN[i] ?? ''}
-            text={option}
-            richtig={false}
-            falsch={false}
-            disabled={pausiert}
-            onPress={() => senden({ typ: 'antwort', spieler: ich, option: i })}
-            testID={`option-${i}`}
-          />
-        ))}
-        <Schrift art="klein" gedaempft>
-          {t('lobby.finaleHinweis')}
-        </Schrift>
+      <MeinZug key={`frage-${eigenes.nummer}`} spieler={selbst} frist={frist}>
+        <FinaleFrageAnsicht
+          frage={eigenes.frage}
+          nummer={eigenes.nummer}
+          pausiert={pausiert}
+          hinweis={t('lobby.finaleHinweis')}
+          onTipp={(option) => senden({ typ: 'antwort', spieler: ich, option })}
+        />
       </MeinZug>
     );
   }
 
   const einsatz = eigenes?.eigenerEinsatz;
+  const stufe = eigenes?.eigeneStufe;
+  // Wählen alle noch, heißt es „entscheiden sich“, sonst „antworten“ (Lars 24.12.2026: Wartetexte
+  // nennen den echten Schritt).
+  const alleAntworten =
+    ansicht.offen.length > 0 && ansicht.offen.every((id) => ansicht.antwortend.includes(id));
   return (
     <Warten
       abgegeben={
         !eigenes
           ? undefined
-          : typeof einsatz === 'number'
-            ? t('finale.deinEinsatz', { betrag: formatiereZahl(einsatz) })
+          : typeof einsatz === 'number' && stufe
+            ? t('finale.deinEinsatz', { betrag: formatiereZahl(einsatz), stufe: name(stufe) })
             : null
       }
       offen={ansicht.offen}
       spieler={spieler}
-      taetigkeit="entscheidet"
-    >
-      {thema}
-    </Warten>
+      taetigkeit={alleAntworten ? 'antwortet' : 'entscheidet'}
+    />
   );
 }
-
-/** Der Einsatz: Regler und die Knöpfe „Nichts“, „Hälfte“, „Alles“ (SPEC 7). */
-function Einsatz({ chips, onSetzen }: { chips: number; onSetzen: (betrag: number) => void }) {
-  const { t } = useTranslation();
-  const [betrag, setBetrag] = useState(0);
-  return (
-    <Block>
-      <Schrift>{t('finale.einsatzText', { betrag: formatiereZahl(chips) })}</Schrift>
-      <View style={styles.betrag}>
-        <ChipAnzeige betrag={betrag} groesse="gross" testID="einsatz-betrag" />
-      </View>
-      <EinsatzRegler wert={betrag} max={chips} onAendern={setBetrag} />
-      <View style={styles.schnell}>
-        {(['nichts', 'haelfte', 'alles'] as const).map((art) => (
-          <Knopf
-            key={art}
-            art="zweit"
-            kompakt
-            titel={t(`finale.${art}`)}
-            onPress={() => setBetrag(schnellEinsatz(art, chips))}
-            style={styles.flex}
-            testID={`einsatz-${art}`}
-          />
-        ))}
-      </View>
-      <Knopf
-        titel={t('finale.setzen', { betrag: formatiereZahl(betrag) })}
-        onPress={() => onSetzen(betrag)}
-        testID="einsatz-setzen"
-      />
-    </Block>
-  );
-}
-
-const styles = StyleSheet.create({
-  flex: { flex: 1 },
-  betrag: { alignItems: 'center' },
-  schnell: { flexDirection: 'row', gap: abstand.s },
-});
