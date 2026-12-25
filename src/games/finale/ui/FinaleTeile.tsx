@@ -170,12 +170,15 @@ export function FinaleAufdecken({
   pausiert,
   onWeiter,
   unten,
+  statt,
 }: {
   aufdeckung: readonly Aufdeckung[];
   spieler: readonly Spieler[];
   pausiert: boolean;
   onWeiter: () => void;
   unten?: ReactNode;
+  /** Steht an Stelle der Ergebnisse, z. B. die Lösungen eines Spielers; das Aufdecken bleibt, wo es war. */
+  statt?: ReactNode;
 }) {
   const { t } = useTranslation();
   const name = useStufenName();
@@ -187,6 +190,7 @@ export function FinaleAufdecken({
     return () => clearTimeout(zeit);
   }, [vonSelbst, pausiert, offen, aufdeckung.length]);
   const alle = offen >= aufdeckung.length;
+  if (statt) return <Block testID="finale-statt">{statt}</Block>;
   return (
     <Block testID="finale-aufdecken">
       <Schrift art="titel">{t('finale.aufdeckenTitel')}</Schrift>
@@ -228,6 +232,66 @@ export function FinaleAufdecken({
   );
 }
 
+/**
+ * Am einen Handy nach dem Aufdecken: Die drei Fragen eines Spielers mit der richtigen Antwort,
+ * knapp und ohne Erklärung, damit es auch zu zwölft ohne Scrollen passt. Oben wählt man den
+ * Spieler (DECISIONS.md „Finale: Lösungen am einen Handy“).
+ */
+export function FinaleLoesungenJeSpieler({
+  teilnehmer,
+  spieler,
+  wer,
+  loesungen,
+  onWahl,
+  onZurueck,
+}: {
+  teilnehmer: readonly SpielerId[];
+  spieler: readonly Spieler[];
+  wer: SpielerId;
+  loesungen: readonly FinaleLoesung[];
+  onWahl: (wer: SpielerId) => void;
+  onZurueck: () => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <>
+      <Schrift art="titel">{t('finale.loesungenTitel')}</Schrift>
+      <Auswahl<string>
+        kompakt={teilnehmer.length > 6}
+        beschriftung={t('finale.loesungenWer')}
+        wert={wer}
+        onWahl={onWahl}
+        optionen={teilnehmer.map((id) => ({ wert: id, titel: spielerMitId(spieler, id).name }))}
+        testID="finale-loesungen-wer"
+      />
+      <View style={styles.loesungen} testID="finale-loesungen-spieler">
+        {loesungen.map((l, i) => {
+          const richtig = l.gewaehlt === l.richtig;
+          return (
+            <View key={i} testID={`finale-loesung-${i}`}>
+              <Schrift art="klein" gedaempft numberOfLines={2}>
+                {`${i + 1}. ${l.frage}`}
+              </Schrift>
+              <Schrift art="klein" style={styles.fett}>
+                {`${richtig ? t('finale.loesungRichtig') : t('finale.loesungFalsch')} ${t(
+                  'finale.loesungIst',
+                  { antwort: `${BUCHSTABEN[l.richtig]}: ${l.optionen[l.richtig]}` },
+                )}`}
+              </Schrift>
+            </View>
+          );
+        })}
+      </View>
+      <Knopf
+        art="zweit"
+        titel={t('finale.loesungenZurueck')}
+        onPress={onZurueck}
+        testID="finale-loesungen-zurueck"
+      />
+    </>
+  );
+}
+
 /** Die eigenen drei Fragen mit Lösung und kurzer Erklärung, nach dem Aufdecken. */
 export function FinaleLoesungen({ loesungen }: { loesungen: readonly FinaleLoesung[] }) {
   const { t } = useTranslation();
@@ -256,4 +320,5 @@ const styles = StyleSheet.create({
   betrag: { alignItems: 'center' },
   schnell: { flexDirection: 'row', gap: abstand.s },
   loesungen: { gap: abstand.s },
+  fett: { fontWeight: '700' },
 });

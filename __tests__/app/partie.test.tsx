@@ -19,6 +19,7 @@ import { MINISPIELE } from '@/games';
 import { FluechtigerGespieltSpeicher } from '@/partie/gespielt';
 import { FluechtigerMitspielerSpeicher } from '@/partie/mitspieler';
 import {
+  holeDienste,
   sende,
   setzeDienste,
   starteEinHandyPartie,
@@ -27,6 +28,8 @@ import {
 } from '@/partie/store';
 
 import Partie from '../../app/partie';
+import type { Pools } from '@/content/ziehen';
+import festerVorrat from '../fixtures/partie-vorrat.json';
 import { WALZE_HALTEN_MS, WALZE_MS } from '@/partie/ui/Auslosung';
 import { STANDARD_EINSTELLUNGEN } from '@/einstellungen/schema';
 import { useEinstellungsStore } from '@/einstellungen/store';
@@ -411,7 +414,15 @@ afterEach(() => {
 
 describe('Partie im Ein-Handy-Modus', () => {
   it('spielt eine ganze Partie mit 3 Spielern durch die Oberfläche bis zum Endstand', async () => {
-    await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
+    // Fester Vorrat (ein Auszug vom 25.12.2026): Neue, geänderte oder ruhende Inhalte ändern sonst,
+    // was mit demselben Zufall drankommt, und der Ablauf wäre ein anderer.
+    const echtePools = holeDienste().pools;
+    setzeDienste({ pools: () => festerVorrat as unknown as Pools });
+    try {
+      await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
+    } finally {
+      setzeDienste({ pools: echtePools });
+    }
     await render(<Partie />);
     expect(screen.getByTestId('partie-runde')).toHaveTextContent('Runde 1 von 8');
     const gesehen = new Set<string>();

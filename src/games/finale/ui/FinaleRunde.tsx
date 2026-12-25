@@ -1,10 +1,25 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { TIMER_MS } from '@/engine/timer';
+import type { SpielerId } from '@/engine/typen';
+import { Knopf } from '@/ui/Knopf';
 import { Reihum, type RundenProps, Spannung, spielerMitId } from '@/partie/ui/gemeinsam';
 
-import { finale, type FinaleAktion, type FinaleZustand, frageNummer, teilschritt } from '../logic';
-import { FinaleAufdecken, FinaleFrageAnsicht, FinaleWahl } from './FinaleTeile';
+import {
+  finale,
+  type FinaleAktion,
+  type FinaleLoesung,
+  type FinaleZustand,
+  frageNummer,
+  teilschritt,
+} from '../logic';
+import {
+  FinaleAufdecken,
+  FinaleFrageAnsicht,
+  FinaleLoesungenJeSpieler,
+  FinaleWahl,
+} from './FinaleTeile';
 
 type Props = RundenProps<FinaleZustand, FinaleAktion>;
 
@@ -17,6 +32,8 @@ export function FinaleRunde(props: Props) {
   const { zustand: z, spieler, pausiert, senden } = props;
   const { t } = useTranslation();
   const am = finale.schritt(z).offen[0];
+  // Nach dem Aufdecken: wessen Lösungen gerade zu sehen sind.
+  const [loesungenVon, setLoesungenVon] = useState<SpielerId | null>(null);
 
   if (z.schritt === 'eingabe' && am) {
     const teil = teilschritt(z, am);
@@ -60,9 +77,43 @@ export function FinaleRunde(props: Props) {
           spieler={spieler}
           pausiert={pausiert}
           onWeiter={() => senden({ typ: 'weiter' })}
+          unten={
+            <Knopf
+              art="zweit"
+              titel={t('finale.loesungenAnsehen')}
+              onPress={() =>
+                setLoesungenVon(z.aufdeckung[z.aufdeckung.length - 1]?.spieler ?? null)
+              }
+              testID="finale-loesungen-ansehen"
+            />
+          }
+          statt={
+            loesungenVon ? (
+              <FinaleLoesungenJeSpieler
+                teilnehmer={[...z.aufdeckung].reverse().map((a) => a.spieler)}
+                spieler={spieler}
+                wer={loesungenVon}
+                loesungen={loesungenFuer(z, loesungenVon)}
+                onWahl={setLoesungenVon}
+                onZurueck={() => setLoesungenVon(null)}
+              />
+            ) : undefined
+          }
         />
       </Spannung>
     );
   }
   return null;
+}
+
+/** Die drei Fragen eines Spielers mit seinen Antworten (am einen Handy liegt alles vor). */
+function loesungenFuer(z: FinaleZustand, wer: SpielerId): FinaleLoesung[] {
+  return (z.zugeteilt[wer] ?? []).map((f, i) => ({
+    frage: f.frage,
+    thema: f.thema,
+    optionen: f.optionen,
+    richtig: f.richtig,
+    erklaerung: f.erklaerung,
+    gewaehlt: z.antworten[wer]?.[i] ?? null,
+  }));
 }
