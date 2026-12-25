@@ -35,6 +35,11 @@ export type ChaosZustand = {
   regel: ChaosRegel;
   /** Was die Regel am Ende der Runde jedem gebracht hat; fehlt, solange sie nicht gewirkt hat. */
   wirkung?: Record<SpielerId, number>;
+  /**
+   * Für dieses Spiel wurde die Regel neu gelost, weil die alte nicht passte (etwa nach einem Veto).
+   * Dann kommt die große Ansage noch einmal (DECISIONS.md „Chaos-Ansage nach einem Veto“).
+   */
+  neuFuer?: string;
 };
 
 /**
@@ -124,7 +129,7 @@ export function passeChaosAn(
     const andere = chaos.filter((x) => x !== c).map((x) => x.regel);
     const frisch = passend.filter((r) => !andere.includes(r));
     const zufall = new Zufall((seed ^ 0x76657430 ^ (c.runde * 2654435761)) >>> 0);
-    return { ...c, regel: zufall.waehle(frisch.length > 0 ? frisch : passend) };
+    return { ...c, regel: zufall.waehle(frisch.length > 0 ? frisch : passend), neuFuer: id };
   });
 }
 

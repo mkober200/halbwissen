@@ -690,6 +690,16 @@ describe('Doppelter Einsatz nur, wo gewettet wird (DECISIONS.md)', () => {
     z = tu(z, { typ: 'joker', spieler: 's2' });
     expect(aktuellerPlan(z)?.id).toBe(ohne.id);
     expect(['aufholjagd', 'jackpot']).toContain(z.chaosRunden![0]!.regel);
+    // Merkt sich, für welches Spiel neu gelost wurde: Dann kommt die Ansage noch einmal
+    // (DECISIONS.md „Chaos-Ansage nach einem Veto“).
+    expect(z.chaosRunden![0]!.neuFuer).toBe(ohne.id);
+  });
+
+  it('lässt eine passende Chaos-Regel nach einem Veto stehen, ohne neue Ansage', () => {
+    let z = mitKarte(partie(6, 'kurz', 4), 'veto', 's2');
+    z = { ...z, chaosRunden: [{ runde: z.rundeIndex, regel: 'aufholjagd' }] };
+    z = tu(z, { typ: 'joker', spieler: 's2' });
+    expect(z.chaosRunden![0]).toEqual({ runde: z.rundeIndex, regel: 'aufholjagd' });
   });
 });
 

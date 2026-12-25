@@ -4210,3 +4210,27 @@ Format pro Eintrag:
 - **Betrifft:** Einführung beim ersten Start (SPEC 11 Schritt 3, DECISIONS „Probierrunde in der Einführung“).
 - **Entscheidung:** Die Probierrunde mit „Innere Uhr“ ist ersatzlos raus. Die Einführung hat jetzt drei Schritte: Willkommen, drei Karten, Name und Figur („Schritt 1 von 3“ … „Schritt 3 von 3“). Die Start-Animation (Kartenfächer) enthielt Innere Uhr nicht und bleibt, wie sie ist.
 - **Begründung:** Lars 25.12.: „nimm das Innere Uhr aus dem Intro raus das verwirrt“.
+
+## 2026-12-25 · Finale-Video neu und Sekundenangaben aus den Erklärvideos
+
+- **Betrifft:** Erklärvideos (DECISIONS „Erklärvideos zu den Spielen“, „Finale: Einsatz, Schwierigkeit, drei Fragen“, Zeitliste vom 25.12.).
+- **Entscheidung:** Das Finale-Video ist mit den neuen Regeln neu vertont (511 Zeichen) und läuft wieder: Stufe und Einsatz wählen, drei eigene Fragen, Aufdecken vom Letzten zum Ersten, 20/40/60 % je Frage. Neue Bilder: Spielkarte, Wahl (Schwer, 525 Chips), Frage, Aufdecken mit vier Ergebnissen, Chips-Kasten. In sechs Videos stand noch die alte Zeit (Glaubst du mir?, Fachgebiet, Geräuschemacher, Exot, Einer Meinung, Erfundene Wahrheit). Dort ist der Satzteil mit der Zeit ohne neue Vertonung aus der Tonspur geschnitten, jeweils in einer Sprechpause (unter −55 dB), Text, Szenenzeiten und Prüfsumme sind angepasst. Summen, Top-10 und Halbe-halbe sagen die alte Zeit mitten im Satz, ohne saubere Pause; dort bleibt der Satz bis zur nächsten Vertonung nach dem 16.01.2027.
+- **Begründung:** Lars 25.12.: „Ja mach das neu“ (Finale). Koordinatorin: Zeiten herausschneiden ohne neue Vertonung, wo es nicht sauber geht, den Satz drin lassen.
+
+## 2026-12-25 · Chaos-Ansage nach einem Veto
+
+- **Betrifft:** Chaos-Runde und Veto (DECISIONS „Joker und Chaos nur in passenden Spielen“, „Veto mit Ansage und neuer Walze“).
+- **Entscheidung:** Passt die Chaos-Regel nach einem Veto nicht zum neuen Spiel und wird neu gelost, kommt nach Veto-Ansage und Walze die große Chaos-Ansage noch einmal, am einen Handy und in der Lobby. Passt die Regel weiter, bleibt es wie bisher bei der Regel auf der Karte. Die Runde merkt sich dafür, für welches Spiel neu gelost wurde (`neuFuer`). In der Lobby läuft die Ansage auf jedem Handy für sich, die Spielkarte hat keine Frist der Spielleitung, also wird nichts übersprungen.
+- **Begründung:** Gegenprüfung vom 25.12.: Sonst haben alle die alte Regel angesagt bekommen, die neue stand nur klein auf der Karte. Koordinatorin hat es für 10e bestellt.
+
+## 2026-12-25 · Fachgebiet: „Gut zu wissen“ auf kleinen Handys
+
+- **Betrifft:** Auflösung von Fachgebiet (DECISIONS „Aufklärungen nach den Fragen“, „Kein Scrollen: Bildschirme passen sich an“).
+- **Entscheidung:** Ist die Auflösung schon in der knappsten Fassung und das Handy kleiner als 720 pt nutzbare Höhe, fallen die „Gut zu wissen“-Zeilen weg. Die richtigen Antworten und alle Spieler bleiben. Auf größeren Handys bleibt der Zusatz auch in der knappsten Fassung.
+- **Begründung:** Gegenprüfung vom 25.12.: Bei 360×640 mit 5 Spielern scrollte die Auflösung um 110 pt, die Spielerliste begann erst unten.
+
+## 2026-12-25 · Erklärvideo: Ton auf dem iPhone festhalten
+
+- **Betrifft:** Erklärvideos (DECISIONS „Erklärvideos zu den Spielen“, „Vor dem Spiel: Video oder Anleitung“).
+- **Entscheidung:** Der Videoton hält den Ton-Kanal des iPhones offen, solange das Video offen ist (`keepAudioSessionActive`). Lädt der Ton noch, warten die Bilder bis zu 2 Sekunden auf ihn. Ist er geladen, läuft aber nicht an, wird er bis zu dreimal im Abstand von einer Sekunde neu gestartet. Danach laufen die Bilder wie bisher auch ohne Ton. Kein Knopf „Ton starten“ (Lars: „Knopf brauche ich nicht“).
+- **Begründung:** Lars 25.12.: Auf iPhones hatten manche Videos Ton, manche nicht, auch auf Handys außer dem der Spielleitung. Im Code von expo-audio (Version 58.0.12, iOS) belegt: Jedes Anhalten eines Players schaltet den Ton-Kanal 0,1 Sekunden später ab, wenn dann kein Player hörbar läuft. Beim Öffnen des Videos wird die Musik angehalten und gleichzeitig der Videoton gestartet. Lädt der Videoton länger als 0,1 Sekunden, wird der Kanal abgeschaltet und das Video läuft stumm mit der eigenen Uhr weiter. Ob das genau auf Lars' iPhones passiert ist, ist nicht nachgestellt (kein iPhone hier).

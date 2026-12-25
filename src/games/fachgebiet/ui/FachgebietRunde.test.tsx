@@ -8,6 +8,8 @@ import type { FachgebietThema } from '../inhalt';
 import { fachgebiet, type FachgebietAktion } from '../logic';
 import { RUECKMELDUNG_MS } from '@/partie/ui/Rueckmeldung';
 
+import { ENGE_MAX, EngeProvider } from '@/ui/enge';
+import { FensterProvider } from '@/ui/fenster';
 import { FachgebietRunde } from './FachgebietRunde';
 
 const thema: FachgebietThema = {
@@ -149,6 +151,28 @@ describe('Fachgebiet: Gut zu wissen (DECISIONS.md „Gut zu wissen nach der Aufl
       'Gut zu wissen: Das ist ein kurzer Fakt dazu.',
     );
     expect(screen.queryByTestId('fg-zusatz-0')).toBeNull();
+    // Kleines Handy in der knappsten Fassung: Der Zusatz fällt weg, die Lösung bleibt (DECISIONS.md
+    // „Fachgebiet: ‚Gut zu wissen‘ auf kleinen Handys“). Großes Handy, gleich knapp: bleibt.
+    for (const [hoehe, da] of [
+      [640, false],
+      [926, true],
+    ] as const) {
+      await render(
+        <FensterProvider value={{ width: 360, height: hoehe }}>
+          <EngeProvider value={ENGE_MAX}>
+            <FachgebietRunde
+              zustand={zustand}
+              spieler={spieler}
+              pausiert={false}
+              senden={() => {}}
+            />
+          </EngeProvider>
+        </FensterProvider>,
+      );
+      await warte(3000);
+      expect(screen.getByTestId('fg-loesung-1')).toBeOnTheScreen();
+      expect(!!screen.queryByTestId('fg-zusatz-1')).toBe(da);
+    }
     // Öffentlich erst in der Auflösung.
     const ergebnis = fachgebiet.oeffentlich(zustand) as {
       ergebnis?: { loesungen: { zusatz: string | null }[] };

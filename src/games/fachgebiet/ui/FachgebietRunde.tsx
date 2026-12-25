@@ -27,6 +27,8 @@ import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
 import { istGleichstand } from '@/engine/siegerwette';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
+import { KURZ_UNTER } from '@/ui/enge';
+import { useNutzhoehe } from '@/ui/fenster';
 import { useTheme } from '@/ui/theme';
 import { symbol } from '@/ui/symbole';
 import { abstand, minusFlaeche, plusFlaeche, schriftfamilie, textAufFlaeche } from '@/ui/tokens';
@@ -299,6 +301,11 @@ function TrefferMarken({
 function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const { t } = useTranslation();
   const sehrEng = useSehrEng();
+  // Auf kleinen Handys reicht selbst die knappste Fassung mit „Gut zu wissen“ oft nicht (Gegenprüfung
+  // 25.12.: 360×640 mit 5 Spielern scrollte 110 pt). Dort fällt der Zusatz weg, die Spieler gehen
+  // vor (DECISIONS.md „Fachgebiet: ‚Gut zu wissen‘ auf kleinen Handys“).
+  const nutzhoehe = useNutzhoehe();
+  const ohneZusatz = sehrEng && nutzhoehe < KURZ_UNTER;
   const e = z.ergebnis;
   if (!e || !z.thema) return null;
   const fragen = z.thema.fragen.slice(0, z.anzahl);
@@ -335,7 +342,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
             <Schrift art="klein" style={styles.fett}>
               {`${sehrEng ? `${i + 1}. ` : ''}${BUCHSTABEN[f.richtig]}: ${f.optionen[f.richtig]}`}
             </Schrift>
-            <GutZuWissen text={f.zusatz} klein testID={`fg-zusatz-${i}`} />
+            {ohneZusatz ? null : <GutZuWissen text={f.zusatz} klein testID={`fg-zusatz-${i}`} />}
           </View>
         ))}
       </View>

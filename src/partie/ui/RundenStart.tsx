@@ -56,9 +56,12 @@ export function RundenStart({
   const veto = vetoDieserRunde(z);
   const [vetoGezeigt, setVetoGezeigt] = useState(!veto);
   // Chaos-Runde (DECISIONS.md „Chaos-Runde“): nach der Walze die Ankündigung, danach immer die
-  // ganze Spielkarte mit der Regel. Nach einem Veto nicht noch einmal.
+  // ganze Spielkarte mit der Regel. Nach einem Veto nur dann noch einmal, wenn die Regel zum neuen
+  // Spiel nicht passte und neu gelost wurde (DECISIONS.md „Chaos-Ansage nach einem Veto“).
   const chaos = chaosDerRunde(z);
-  const [chaosGezeigt, setChaosGezeigt] = useState(() => z.joker.runde.length > 0);
+  const [chaosGezeigt, setChaosGezeigt] = useState(
+    () => z.joker.runde.length > 0 && !(veto && chaos?.neuFuer === plan?.id),
+  );
   if (!plan) return null;
   if (!gelost && plan.id !== 'finale') {
     if (veto && !vetoGezeigt) {

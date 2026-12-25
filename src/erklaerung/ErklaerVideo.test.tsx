@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { ErklaerKnopf } from './ErklaerKnopf';
 import { AppState } from 'react-native';
 
+import { ErklaerVideo, TON_NEU_MS, TON_NEU_VERSUCHE, TON_WARTEN_MS } from './ErklaerVideo';
 import { erklaervideo } from './videos';
 
 const audio = jest.requireMock('expo-audio') as {
@@ -27,7 +28,11 @@ describe('Erklärvideo', () => {
     await render(<ErklaerKnopf id="schaetzWette" name="Schätz & Wette" />);
     await fireEvent.press(screen.getByTestId('erklaerung-schaetzWette'));
 
-    expect(audio.createAudioPlayer).toHaveBeenCalledWith(video.ton);
+    // Der Ton-Kanal bleibt offen, solange das Video läuft (DECISIONS.md „Erklärvideo: Ton auf dem
+    // iPhone festhalten“).
+    expect(audio.createAudioPlayer).toHaveBeenCalledWith(video.ton, {
+      keepAudioSessionActive: true,
+    });
     expect(audio.__player.play).toHaveBeenCalledTimes(1);
     // Keine Untertitel mehr, der Satz steht nur für Bildschirmleser am Bild.
     expect(screen.queryByText(video.szenen[0]!.text)).toBeNull();
@@ -126,5 +131,86 @@ describe('Erklärvideo', () => {
     await fireEvent.press(screen.getByTestId('erklaerung-fachgebiet'));
     expect(screen.getByText('erklaerung.pause')).toBeTruthy();
     expect(screen.getByTestId('erklaervideo-bild-0')).toBeTruthy();
+  });
+
+  describe('Ton auf dem iPhone (DECISIONS.md „Erklärvideo: Ton auf dem iPhone festhalten“)', () => {
+    const p = audio.__player as typeof audio.__player & {
+      isLoaded?: boolean;
+      playing?: boolean;
+      currentTime?: number;
+    };
+    afterEach(() => {
+      delete p.isLoaded;
+      delete p.playing;
+      delete p.currentTime;
+    });
+    const tick = async (ms: number) =>
+      act(async () => {
+        jest.advanceTimersByTime(ms);
+      });
+
+    it('lässt die Bilder kurz auf den Ton warten, solange er lädt', async () => {
+      const video = erklaervideo('schaetzWette')!;
+      p.isLoaded = false;
+      p.playing = false;
+      p.currentTime = 0;
+      await render(
+        <ErklaerVideo
+          video={erklaervideo('schaetzWette')!}
+          titel="x"
+          sichtbar
+          onSchliessen={() => {}}
+          vonVorn
+        />,
+      );
+      await tick(TON_WARTEN_MS - 300);
+      expect(screen.getByTestId('erklaervideo-balken')).toHaveProp(
+        'accessibilityValue',
+        expect.objectContaining({ now: 0 }),
+      );
+      // Geladen und läuft: Ab jetzt zählt die Zeit des Tons.
+      p.isLoaded = true;
+      p.playing = true;
+      p.currentTime = video.szenen[1]!.ab + 0.2;
+      await tick(300);
+      expect(screen.getByTestId('erklaervideo-bild-1')).toBeTruthy();
+    });
+
+    it('läuft nach der Wartezeit auch ohne Ton weiter', async () => {
+      const video = erklaervideo('werVonUns')!;
+      p.isLoaded = false;
+      p.currentTime = 0;
+      await render(
+        <ErklaerVideo
+          video={erklaervideo('werVonUns')!}
+          titel="x"
+          sichtbar
+          onSchliessen={() => {}}
+          vonVorn
+        />,
+      );
+      await tick(TON_WARTEN_MS + video.szenen[1]!.ab * 1000 + 500);
+      expect(screen.getByTestId('erklaervideo-bild-1')).toBeTruthy();
+    });
+
+    it('startet einen geladenen Ton, der nicht anläuft, ein paar Mal neu', async () => {
+      p.isLoaded = true;
+      p.playing = false;
+      p.currentTime = 0;
+      await render(
+        <ErklaerVideo
+          video={erklaervideo('fachgebiet')!}
+          titel="x"
+          sichtbar
+          onSchliessen={() => {}}
+          vonVorn
+        />,
+      );
+      expect(p.play).toHaveBeenCalledTimes(1);
+      await tick(TON_NEU_MS + 200);
+      expect(p.play).toHaveBeenCalledTimes(2);
+      await tick(TON_NEU_MS * (TON_NEU_VERSUCHE + 3));
+      expect(p.play).toHaveBeenCalledTimes(1 + TON_NEU_VERSUCHE);
+    });
   });
 });

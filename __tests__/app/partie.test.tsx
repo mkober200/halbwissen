@@ -22,6 +22,7 @@ import {
   holeDienste,
   sende,
   setzeDienste,
+  setzePartieFort,
   starteEinHandyPartie,
   usePartieStore,
   verlassePartie,
@@ -688,6 +689,52 @@ describe('Partie im Ein-Handy-Modus', () => {
     expect(screen.getByTestId('auslosung')).toBeOnTheScreen();
     await warte(WALZE_MS);
     expect(screen.getByTestId(`auslosung-ziel-${neu}`)).toBeOnTheScreen();
+  });
+
+  it('zeigt nach einem Veto die Chaos-Ansage noch einmal, wenn die Regel neu gelost wurde', async () => {
+    await starteEinHandyPartie({ spieler: SPIELER, laenge: 'lang' });
+    await render(<Partie />);
+    await zurSpielkarte();
+    const z = usePartieStore.getState().zustand!;
+    // Chaos-Runde mit „Alles doppelt“; als Ersatz kommen nur Spiele ohne Wette in Frage.
+    const ohneWette = z.reserve.filter(
+      (e) =>
+        e.id !== 'finale' && !['wundertuete', 'derTopf'].includes(e.id) && !MINISPIELE[e.id].wette,
+    );
+    expect(ohneWette.length).toBeGreaterThan(0);
+    const mitVeto = {
+      ...z,
+      reserve: ohneWette,
+      chaosRunden: [{ runde: z.rundeIndex, regel: 'allesDoppelt' as const }],
+      joker: {
+        ...z.joker,
+        karten: { ...z.joker.karten, s0: { typ: 'veto' as const, benutzt: false } },
+      },
+    };
+    // In die Engine laden (nicht nur ins Bild), damit das Veto mit diesem Stand rechnet.
+    const { einrichtung } = usePartieStore.getState();
+    await act(async () =>
+      setzePartieFort({
+        format: 0,
+        appStand: null,
+        zeit: 0,
+        einrichtung: einrichtung!,
+        zustand: mitVeto,
+      }),
+    );
+    // Die erste Ansage der Chaos-Runde läuft durch, dann steht die Karte da.
+    await warte(10_000);
+    expect(screen.getByTestId('chaos-ankuendigung-allesDoppelt')).toBeOnTheScreen();
+    await druecke('chaos-weiter');
+    if (screen.queryByTestId('wahl-anleitung')) await druecke('wahl-anleitung');
+    await druecke('joker-einsetzen');
+    await druecke('joker-spieler-s0');
+    const regel = usePartieStore.getState().zustand!.chaosRunden![0]!.regel;
+    expect(regel).not.toBe('allesDoppelt');
+    await warte(VETO_ANSAGE_MS);
+    await warte(WALZE_MS + WALZE_HALTEN_MS);
+    // DECISIONS.md „Chaos-Ansage nach einem Veto“.
+    expect(screen.getByTestId(`chaos-ankuendigung-${regel}`)).toBeOnTheScreen();
   });
 
   it('spielt vor dem Zwischenstand den Trommelwirbel', async () => {

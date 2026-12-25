@@ -25,6 +25,11 @@ import type { Erklaervideo } from './videos';
 /** Seitenverhältnis der Bildschirmfotos (390 × 844 pt). */
 const BILD_VERHAELTNIS = 390 / 844;
 const TAKT_MS = 150;
+/** So lange warten die Bilder höchstens darauf, dass der Ton geladen ist. */
+export const TON_WARTEN_MS = 2_000;
+/** Läuft der geladene Ton nicht an, wird er in diesem Abstand neu gestartet, höchstens so oft. */
+export const TON_NEU_MS = 1_000;
+export const TON_NEU_VERSUCHE = 3;
 
 type Zustand = 'laeuft' | 'pause' | 'fertig';
 
@@ -83,6 +88,8 @@ function Abspieler({
   const [zeit, setZeit] = useState(start);
   const [zustand, setZustand] = useState<Zustand>(start > 0 ? 'pause' : 'laeuft');
   const zeitRef = useRef(start);
+  const geoeffnet = useRef(0);
+  const neuVersuche = useRef(0);
   const zustandRef = useRef(zustand);
   useEffect(() => {
     zustandRef.current = zustand;
@@ -94,7 +101,10 @@ function Abspieler({
     setzeMusikStumm(true);
     let p: AudioPlayer | null = null;
     try {
-      p = createAudioPlayer(video.ton);
+      // Den Ton-Kanal festhalten, solange das Video offen ist: Sonst schaltet expo-audio ihn auf dem
+      // iPhone 0,1 s nach dem Anhalten der Musik ab, wenn der Videoton dann noch lädt, und das Video
+      // läuft stumm weiter (DECISIONS.md „Erklärvideo: Ton auf dem iPhone festhalten“).
+      p = createAudioPlayer(video.ton, { keepAudioSessionActive: true });
       if (tonAus) p.muted = true;
       if (start > 0) void Promise.resolve(p.seekTo(start)).catch(() => undefined);
       else p.play();
@@ -102,6 +112,8 @@ function Abspieler({
       // Ohne Ton laufen die Bilder trotzdem (Takt unten zählt dann selbst weiter).
     }
     spieler.current = p;
+    geoeffnet.current = Date.now();
+    neuVersuche.current = 0;
     return () => {
       if (zustandRef.current === 'fertig') letzteStelle.delete(video.ton);
       else if (!vonVorn) letzteStelle.set(video.ton, zeitRef.current);
@@ -126,6 +138,23 @@ function Abspieler({
     const id = setInterval(() => {
       const p = spieler.current;
       const vomSpieler = p && typeof p.currentTime === 'number' && p.currentTime > 0;
+      if (p && !vomSpieler) {
+        const seit = Date.now() - geoeffnet.current;
+        // Der Ton lädt noch: Die Bilder warten kurz auf ihn, statt stumm vorzulaufen.
+        if (p.isLoaded === false && zeitRef.current < 0.05 && seit < TON_WARTEN_MS) return;
+        // Geladen, aber er läuft nicht an: noch ein paar Mal starten.
+        const faellig = TON_NEU_MS * (neuVersuche.current + 1);
+        if (p.isLoaded === true && p.playing === false && seit >= faellig) {
+          if (neuVersuche.current < TON_NEU_VERSUCHE) {
+            neuVersuche.current += 1;
+            try {
+              p.play();
+            } catch {
+              // Ton darf nie hängen bleiben.
+            }
+          }
+        }
+      }
       const jetzt = vomSpieler ? p.currentTime : zeitRef.current + TAKT_MS / 1000;
       const ende = p && p.duration > 0 ? Math.min(p.duration, dauer) : dauer;
       // Am Ende bleibt der Spieler stehen: dann ist das Video vorbei, auch wenn die Zeit knapp

@@ -288,4 +288,49 @@ describe('Lobby: Veto mit Ansage und neuer Walze (DECISIONS.md)', () => {
     expect(screen.getByTestId('auslosung')).toBeOnTheScreen();
     expect(p.abgelehnt).toEqual([]);
   });
+
+  /** Veto in einer Chaos-Runde mit „Alles doppelt“; das neue Spiel hat (k)eine Wette. */
+  async function vetoInChaosRunde(neuMitWette: boolean) {
+    const p = await partie('gast');
+    await fireEvent.press(screen.getByTestId('joker-verstanden'));
+    p.andereBereit();
+    await p.neuerStand();
+    await fireEvent.press(screen.getByTestId('joker-verdeckt-0'));
+    p.tu({ typ: 'auslosen' });
+    p.tu({ typ: 'gelost' });
+    await p.neuerStand();
+    const wer = p.andere[0]!;
+    const neuesSpiel = neuMitWette ? 'schaetzWette' : 'umrisseFlaggen';
+    p.aendere((z) => ({
+      ...z,
+      plan: z.plan.map((e, i) =>
+        i !== z.rundeIndex && e.id === neuesSpiel ? z.plan[z.rundeIndex]! : e,
+      ),
+      reserve: [{ ...z.plan[z.rundeIndex]!, id: neuesSpiel }],
+      chaosRunden: [{ runde: z.rundeIndex, regel: 'allesDoppelt' }],
+      joker: { ...z.joker, karten: { ...z.joker.karten, [wer]: { typ: 'veto', benutzt: false } } },
+    }));
+    p.tu({ typ: 'joker', spieler: wer });
+    await p.neuerStand(0);
+    await p.neuerStand(VETO_ANSAGE_MS);
+    p.tu({ typ: 'gelost' });
+    // Die Walze läuft aus, dann folgt die Karte (oder vorher die Ansage).
+    for (let i = 0; i < 12; i += 1) await p.neuerStand(1_000);
+    return p;
+  }
+
+  it('zeigt die große Chaos-Ansage noch einmal, wenn die Regel neu gelost wurde', async () => {
+    const p = await vetoInChaosRunde(false);
+    const regel = p.zustand().chaosRunden![0]!.regel;
+    expect(regel).not.toBe('allesDoppelt');
+    expect(screen.getByTestId(`chaos-ankuendigung-${regel}`)).toBeOnTheScreen();
+  });
+
+  it('zeigt sie nicht noch einmal, wenn die Regel zum neuen Spiel passt', async () => {
+    const p = await vetoInChaosRunde(true);
+    expect(p.zustand().chaosRunden![0]!.regel).toBe('allesDoppelt');
+    expect(screen.queryByTestId('chaos-ankuendigung-allesDoppelt')).toBeNull();
+    // Stattdessen steht schon die Wahl vor der Karte oder die Karte selbst.
+    expect(screen.getByTestId(/^(spielkarte-(los|wartet)|wahl-anleitung)$/)).toBeOnTheScreen();
+  });
 });

@@ -786,9 +786,11 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
   }
 
   // Chaos-Runde (DECISIONS.md „Chaos-Runde“): nach der Walze auf jedem Handy die Ankündigung,
-  // danach steht die Regel über den Jokern. Nach einem Veto nicht noch einmal.
+  // danach steht die Regel über den Jokern. Nach einem Veto nur dann noch einmal, wenn die Regel
+  // zum neuen Spiel neu gelost wurde (DECISIONS.md „Chaos-Ansage nach einem Veto“).
   const chaos = chaosDerRunde(partie);
-  if (chaos && !chaosGezeigt && partie.joker.runde.length === 0) {
+  const chaosNeuGelost = !!vetoDieserRunde(z) && chaos?.neuFuer === plan.id;
+  if (chaos && !chaosGezeigt && (partie.joker.runde.length === 0 || chaosNeuGelost)) {
     return (
       <ChaosAnkuendigung regel={chaos.regel} onWeiter={() => setChaosGezeigt(true)} vonSelbst />
     );
