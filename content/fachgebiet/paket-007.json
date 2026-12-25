@@ -6,8 +6,8 @@
     "schwierigkeit": 3,
     "altersstufe": "standard",
     "sprache": "de",
-    "tags": [],
-    "version": 1,
+    "tags": ["ruhend"],
+    "version": 2,
     "quelle": "Encyclopaedia Britannica; Brockhaus",
     "thema": "Grenzflüsse Europas",
     "fragen": [
@@ -61,11 +61,11 @@
     "id": "fg-000703",
     "spiel": "fachgebiet",
     "kategorie": "Geografie",
-    "schwierigkeit": 2,
+    "schwierigkeit": 3,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Encyclopaedia Britannica; Brockhaus; Nationalpark Berchtesgaden; Isländisches Tourismusamt",
     "thema": "Wasserfälle",
     "fragen": [
@@ -98,11 +98,11 @@
     "id": "fg-000704",
     "spiel": "fachgebiet",
     "kategorie": "Geografie",
-    "schwierigkeit": 2,
+    "schwierigkeit": 3,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Encyclopaedia Britannica; Brockhaus",
     "thema": "Hauptstädte der US-Bundesstaaten",
     "fragen": [
@@ -436,11 +436,11 @@
     "id": "fg-000715",
     "spiel": "fachgebiet",
     "kategorie": "Geschichte",
-    "schwierigkeit": 2,
+    "schwierigkeit": 3,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Brockhaus; Deutsches Historisches Museum (LeMO)",
     "thema": "Der Deutsche Bauernkrieg",
     "fragen": [
@@ -502,11 +502,11 @@
     "id": "fg-000717",
     "spiel": "fachgebiet",
     "kategorie": "Geschichte",
-    "schwierigkeit": 2,
+    "schwierigkeit": 3,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Encyclopaedia Britannica; Brockhaus",
     "thema": "Indiens Geschichte",
     "fragen": [
@@ -681,8 +681,8 @@
     "schwierigkeit": 3,
     "altersstufe": "standard",
     "sprache": "de",
-    "tags": [],
-    "version": 1,
+    "tags": ["ruhend"],
+    "version": 2,
     "quelle": "Encyclopaedia Britannica; Brockhaus",
     "thema": "Alter Orient",
     "fragen": [
@@ -878,8 +878,8 @@
     "schwierigkeit": 3,
     "altersstufe": "standard",
     "sprache": "de",
-    "tags": [],
-    "version": 1,
+    "tags": ["ruhend"],
+    "version": 2,
     "quelle": "Encyclopaedia Britannica; Brockhaus",
     "thema": "Tiere Südamerikas",
     "fragen": [
@@ -933,11 +933,11 @@
     "id": "fg-000730",
     "spiel": "fachgebiet",
     "kategorie": "Natur & Tiere",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "NABU; Bundesamt für Naturschutz",
     "thema": "Seevögel",
     "fragen": [
@@ -965,8 +965,8 @@
     "schwierigkeit": 3,
     "altersstufe": "standard",
     "sprache": "de",
-    "tags": [],
-    "version": 1,
+    "tags": ["ruhend"],
+    "version": 2,
     "quelle": "Bundesamt für Naturschutz; Deutscher Angelfischerverband",
     "thema": "Heimische Fische",
     "fragen": [
@@ -1026,8 +1026,8 @@
     "schwierigkeit": 3,
     "altersstufe": "standard",
     "sprache": "de",
-    "tags": [],
-    "version": 1,
+    "tags": ["ruhend"],
+    "version": 2,
     "quelle": "Encyclopaedia Britannica; Brockhaus",
     "thema": "Sinne der Tiere",
     "fragen": [
@@ -1152,11 +1152,11 @@
     "id": "fg-000737",
     "spiel": "fachgebiet",
     "kategorie": "Wissenschaft & Technik",
-    "schwierigkeit": 2,
+    "schwierigkeit": 3,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Encyclopaedia Britannica; Brockhaus; Kollisionsverhütungsregeln (KVR)",
     "thema": "Seefahrt",
     "fragen": [
@@ -1221,11 +1221,11 @@
     "id": "fg-000739",
     "spiel": "fachgebiet",
     "kategorie": "Wissenschaft & Technik",
-    "schwierigkeit": 2,
+    "schwierigkeit": 3,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Python Software Foundation; Encyclopaedia Britannica",
     "thema": "Programmiersprachen",
     "fragen": [
@@ -1258,11 +1258,11 @@
     "id": "fg-000740",
     "spiel": "fachgebiet",
     "kategorie": "Wissenschaft & Technik",
-    "schwierigkeit": 2,
+    "schwierigkeit": 3,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Schünke u. a., Prometheus Lernatlas der Anatomie; Brockhaus",
     "thema": "Anatomie",
     "fragen": [
@@ -1414,11 +1414,11 @@
     "id": "fg-000745",
     "spiel": "fachgebiet",
     "kategorie": "Sport",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Internationale Biathlon-Union (IBU), Regelwerk",
     "thema": "Biathlon",
     "fragen": [
@@ -1735,11 +1735,11 @@
     "id": "fg-000755",
     "spiel": "fachgebiet",
     "kategorie": "Film & Fernsehen",
-    "schwierigkeit": 2,
+    "schwierigkeit": 3,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "IMDb; Academy of Motion Picture Arts and Sciences",
     "thema": "Musiker im Kino",
     "fragen": [
@@ -1767,11 +1767,11 @@
     "id": "fg-000756",
     "spiel": "fachgebiet",
     "kategorie": "Film & Fernsehen",
-    "schwierigkeit": 2,
+    "schwierigkeit": 3,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Aardman Animations; BFI",
     "thema": "Knetanimation",
     "fragen": [
@@ -1914,11 +1914,11 @@
     "id": "fg-000760",
     "spiel": "fachgebiet",
     "kategorie": "Musik",
-    "schwierigkeit": 2,
+    "schwierigkeit": 3,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Encyclopaedia Britannica; Brockhaus; Riemann Musiklexikon",
     "thema": "Operette",
     "fragen": [
@@ -1988,11 +1988,11 @@
     "id": "fg-000762",
     "spiel": "fachgebiet",
     "kategorie": "Musik",
-    "schwierigkeit": 2,
+    "schwierigkeit": 3,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Encyclopaedia Britannica; Brockhaus; Rock and Roll Hall of Fame",
     "thema": "Blues",
     "fragen": [
@@ -2078,11 +2078,11 @@
     "id": "fg-000765",
     "spiel": "fachgebiet",
     "kategorie": "Musik",
-    "schwierigkeit": 2,
+    "schwierigkeit": 3,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Encyclopaedia Britannica; Brockhaus; Rock and Roll Hall of Fame",
     "thema": "The Rolling Stones",
     "fragen": [
@@ -2562,11 +2562,11 @@
     "id": "fg-000780",
     "spiel": "fachgebiet",
     "kategorie": "Alltag & Deutschland",
-    "schwierigkeit": 2,
+    "schwierigkeit": 3,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Bundesministerium für Verkehr; Die Autobahn GmbH des Bundes",
     "thema": "Autobahnen",
     "fragen": [
@@ -2604,11 +2604,11 @@
     "id": "fg-000781",
     "spiel": "fachgebiet",
     "kategorie": "Alltag & Deutschland",
-    "schwierigkeit": 2,
+    "schwierigkeit": 3,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Webseiten der jeweiligen Behörden",
     "thema": "Bundesbehörden",
     "fragen": [
@@ -2839,11 +2839,11 @@
     "id": "fg-000788",
     "spiel": "fachgebiet",
     "kategorie": "Kunst & Kultur",
-    "schwierigkeit": 3,
+    "schwierigkeit": 2,
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Encyclopaedia Britannica; Brockhaus; UNESCO-Welterbeliste",
     "thema": "Bibliotheken",
     "fragen": [
@@ -3154,6 +3154,3061 @@
           "Das von Wolfsburg"
         ],
         "richtig": 0
+      }
+    ]
+  },
+  {
+    "id": "fg-000798",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Adriatisches Meer, Ägäisches Meer, Schwarzes Meer",
+    "thema": "Meere rund um Europa",
+    "fragen": [
+      {
+        "frage": "Welches Meer trennt Italien von Kroatien?",
+        "optionen": ["Ligurisches Meer", "Ägäis", "Adria", "Tyrrhenisches Meer"],
+        "richtig": 2,
+        "zusatz": "Benannt ist die Adria nach der antiken Hafenstadt Adria, die durch Verlandung heute über 20 Kilometer vom Meer entfernt liegt."
+      },
+      {
+        "frage": "Welches Meer liegt zwischen Griechenland und der Türkei?",
+        "optionen": ["Ägäis", "Adria", "Marmarameer", "Levantisches Meer"],
+        "richtig": 0,
+        "zusatz": "In der Ägäis liegen Tausende Inseln, darunter die Kykladen mit Mykonos und Santorini."
+      },
+      {
+        "frage": "An welches Meer grenzen Rumänien und Bulgarien?",
+        "optionen": ["Kaspisches Meer", "Asowsches Meer", "Ägäis", "Schwarzes Meer"],
+        "richtig": 3,
+        "zusatz": "In der Tiefe ist das Schwarze Meer nahezu sauerstofffrei, deshalb bleiben alte Schiffswracks dort erstaunlich gut erhalten."
+      }
+    ]
+  },
+  {
+    "id": "fg-000799",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Sizilien, Korsika, Malta",
+    "thema": "Inseln im Mittelmeer",
+    "fragen": [
+      {
+        "frage": "Welche ist die größte Insel im Mittelmeer?",
+        "optionen": ["Sardinien", "Zypern", "Sizilien", "Kreta"],
+        "richtig": 2,
+        "zusatz": "Auf Sizilien steht der Ätna, der höchste aktive Vulkan Europas."
+      },
+      {
+        "frage": "Zu welchem Land gehört die Insel Korsika?",
+        "optionen": ["Frankreich", "Italien", "Spanien", "Monaco"],
+        "richtig": 0,
+        "zusatz": "Napoleon wurde 1769 in Ajaccio auf Korsika geboren, kurz nachdem die Insel an Frankreich gefallen war."
+      },
+      {
+        "frage": "Welcher Inselstaat hat Valletta als Hauptstadt?",
+        "optionen": ["Zypern", "Malta", "Island", "Irland"],
+        "richtig": 1,
+        "zusatz": "Malta ist der flächenmäßig kleinste Mitgliedstaat der Europäischen Union."
+      }
+    ]
+  },
+  {
+    "id": "fg-000800",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Budapest, Tiber, Weichsel",
+    "thema": "Hauptstädte am Fluss",
+    "fragen": [
+      {
+        "frage": "An welchem Fluss liegt Budapest?",
+        "optionen": ["Theiß", "Moldau", "Drau", "Donau"],
+        "richtig": 3,
+        "zusatz": "Budapest entstand 1873 aus Buda und Óbuda am rechten und Pest am linken Donauufer."
+      },
+      {
+        "frage": "Durch welche Hauptstadt fließt der Tiber?",
+        "optionen": ["Rom", "Madrid", "Athen", "Lissabon"],
+        "richtig": 0,
+        "zusatz": "Der Vatikanstaat liegt am rechten Ufer des Tibers, mitten in Rom."
+      },
+      {
+        "frage": "An welchem Fluss liegt Warschau?",
+        "optionen": ["Oder", "Warthe", "Memel", "Weichsel"],
+        "richtig": 3,
+        "zusatz": "Die Weichsel ist der längste Fluss Polens und mündet bei Danzig in die Ostsee."
+      }
+    ]
+  },
+  {
+    "id": "fg-000801",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Alaska, Las Vegas, Sacramento",
+    "thema": "Die Vereinigten Staaten",
+    "fragen": [
+      {
+        "frage": "Welcher ist flächenmäßig der größte Bundesstaat der USA?",
+        "optionen": ["Texas", "Kalifornien", "Montana", "Alaska"],
+        "richtig": 3,
+        "zusatz": "Alaska kauften die USA 1867 dem russischen Zarenreich ab, für rund 7,2 Millionen Dollar."
+      },
+      {
+        "frage": "In welchem Bundesstaat liegt Las Vegas?",
+        "optionen": ["Nevada", "Arizona", "Utah", "New Mexico"],
+        "richtig": 0,
+        "zusatz": "„Las Vegas“ ist Spanisch für „die Auen“ – benannt nach grünen Wiesen an Quellen mitten in der Wüste."
+      },
+      {
+        "frage": "Welche Stadt ist die Hauptstadt von Kalifornien?",
+        "optionen": ["Los Angeles", "Sacramento", "San Francisco", "San Diego"],
+        "richtig": 1,
+        "zusatz": "Sacramento wuchs im Goldrausch ab 1848; das erste Gold fand man ganz in der Nähe an Sutter’s Mill."
+      }
+    ]
+  },
+  {
+    "id": "fg-000802",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Nigeria, Kapstadt, Victoriafälle; UN World Population Prospects",
+    "stand": 2024,
+    "thema": "Afrika von Nord bis Süd",
+    "fragen": [
+      {
+        "frage": "Welches Land Afrikas hat die meisten Einwohner?",
+        "optionen": ["Ägypten", "Äthiopien", "Nigeria", "Südafrika"],
+        "richtig": 2,
+        "zusatz": "Nigeria hat mehr als 200 Millionen Einwohner, mehr als Deutschland und Frankreich zusammen."
+      },
+      {
+        "frage": "Welche Großstadt liegt am Fuß des Tafelbergs, nicht weit vom Kap der Guten Hoffnung?",
+        "optionen": ["Durban", "Windhuk", "Johannesburg", "Kapstadt"],
+        "richtig": 3,
+        "zusatz": "Der Tafelberg ist oft von einer flachen Wolkendecke überzogen, die man dort „Tischtuch“ nennt."
+      },
+      {
+        "frage": "An der Grenze welcher beiden Länder liegen die Victoriafälle?",
+        "optionen": [
+          "Sambia und Simbabwe",
+          "Kenia und Tansania",
+          "Angola und Namibia",
+          "Uganda und Ruanda"
+        ],
+        "richtig": 0,
+        "zusatz": "Einheimische nennen sie Mosi-oa-Tunya, „donnernder Rauch“, nach der weithin sichtbaren Gischt."
+      }
+    ]
+  },
+  {
+    "id": "fg-000803",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Ural, Himalaya, Atlas (Gebirge)",
+    "thema": "Gebirge der Welt",
+    "fragen": [
+      {
+        "frage": "Welches lange Gebirge in Russland gilt als Grenze zwischen Europa und Asien?",
+        "optionen": ["Kaukasus", "Altai", "Ural", "Karpaten"],
+        "richtig": 2,
+        "zusatz": "Der Ural zieht sich rund 2.500 Kilometer von Nord nach Süd, ist aber nirgends höher als 1.900 Meter."
+      },
+      {
+        "frage": "In welchem Gebirge liegt der Mount Everest?",
+        "optionen": ["Karakorum", "Pamir", "Hindukusch", "Himalaya"],
+        "richtig": 3,
+        "zusatz": "Der Himalaya wächst noch: Indien schiebt sich jedes Jahr einige Zentimeter weiter nach Norden gegen Asien."
+      },
+      {
+        "frage": "Welches Gebirge erstreckt sich durch Marokko, Algerien und Tunesien?",
+        "optionen": ["Atlas", "Ahaggar", "Tibesti", "Drakensberge"],
+        "richtig": 0,
+        "zusatz": "Der höchste Gipfel ist der Toubkal in Marokko mit gut 4.100 Metern."
+      }
+    ]
+  },
+  {
+    "id": "fg-000804",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Deutschland (Grenzen), Luxemburg, Dreiländereck bei Zittau",
+    "thema": "Deutschlands Nachbarn",
+    "fragen": [
+      {
+        "frage": "Wie viele Nachbarstaaten hat Deutschland?",
+        "optionen": ["7", "8", "9", "10"],
+        "richtig": 2,
+        "zusatz": "In Europa hat kein anderes EU-Land so viele Nachbarstaaten wie Deutschland."
+      },
+      {
+        "frage": "Welches Nachbarland grenzt sowohl an Deutschland als auch an Polen?",
+        "optionen": ["Österreich", "Tschechien", "Slowakei", "Ungarn"],
+        "richtig": 1,
+        "zusatz": "Bei Zittau treffen Deutschland, Polen und Tschechien an der Neiße in einem Dreiländereck zusammen."
+      },
+      {
+        "frage": "Welches ist das flächenmäßig kleinste Nachbarland Deutschlands?",
+        "optionen": ["Belgien", "Dänemark", "Schweiz", "Luxemburg"],
+        "richtig": 3,
+        "zusatz": "Luxemburg ist das einzige verbliebene Großherzogtum der Welt."
+      }
+    ]
+  },
+  {
+    "id": "fg-000805",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Loire, Mont Blanc, Marseille",
+    "thema": "Frankreich",
+    "fragen": [
+      {
+        "frage": "Welcher ist der längste Fluss, der ganz in Frankreich verläuft?",
+        "optionen": ["Seine", "Rhône", "Garonne", "Loire"],
+        "richtig": 3,
+        "zusatz": "Das Loiretal mit Schlössern wie Chambord und Chenonceau gehört zum UNESCO-Welterbe."
+      },
+      {
+        "frage": "Wie heißt der höchste Berg Frankreichs und der Alpen?",
+        "optionen": ["Matterhorn", "Monte Rosa", "Großglockner", "Mont Blanc"],
+        "richtig": 3,
+        "zusatz": "Wo genau auf dem Gipfel die Grenze zwischen Frankreich und Italien verläuft, ist bis heute umstritten."
+      },
+      {
+        "frage": "Welche Stadt ist nach Paris die zweitgrößte Frankreichs?",
+        "optionen": ["Lyon", "Toulouse", "Marseille", "Nizza"],
+        "richtig": 2,
+        "zusatz": "Marseille wurde um 600 v. Chr. von Griechen als Massalia gegründet und gilt als älteste Stadt Frankreichs."
+      }
+    ]
+  },
+  {
+    "id": "fg-000806",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Gaius Iulius Caesar, Rubikon, Kleopatra VII.",
+    "thema": "Julius Caesar",
+    "fragen": [
+      {
+        "frage": "An den Iden welches Monats wurde Caesar ermordet?",
+        "optionen": ["Januar", "März", "Mai", "Oktober"],
+        "richtig": 1,
+        "zusatz": "Die Iden fielen im März auf den 15. Tag; Caesar starb 44 v. Chr. vor einer Senatssitzung."
+      },
+      {
+        "frage": "Welchen Grenzfluss überschritt Caesar mit dem Ausspruch „Der Würfel ist gefallen“?",
+        "optionen": ["Rubikon", "Po", "Arno", "Tiber"],
+        "richtig": 0,
+        "zusatz": "Bis heute sagt man „den Rubikon überschreiten“, wenn es kein Zurück mehr gibt."
+      },
+      {
+        "frage": "Mit welcher ägyptischen Königin hatte Caesar einen Sohn?",
+        "optionen": ["Nofretete", "Hatschepsut", "Kleopatra", "Berenike"],
+        "richtig": 2,
+        "zusatz": "Kleopatra lebte zeitlich näher an der Mondlandung als am Bau der Cheops-Pyramide."
+      }
+    ]
+  },
+  {
+    "id": "fg-000807",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Arminius, Trier, Köln (Geschichte)",
+    "thema": "Römer in Germanien",
+    "fragen": [
+      {
+        "frage": "Wie hieß der Cheruskerfürst, der die Römer in der Varusschlacht besiegte?",
+        "optionen": ["Marbod", "Arminius", "Vercingetorix", "Ariovist"],
+        "richtig": 1,
+        "zusatz": "Drei römische Legionen gingen unter; Augustus soll gerufen haben: „Varus, gib mir meine Legionen wieder!“"
+      },
+      {
+        "frage": "Welche Stadt an der Mosel gilt als älteste Stadt Deutschlands?",
+        "optionen": ["Koblenz", "Bernkastel-Kues", "Cochem", "Trier"],
+        "richtig": 3,
+        "zusatz": "Das römische Stadttor Porta Nigra in Trier stammt aus dem 2. Jahrhundert und ist UNESCO-Welterbe."
+      },
+      {
+        "frage": "Welche heutige Großstadt am Rhein trug den römischen Namen Colonia?",
+        "optionen": ["Köln", "Mainz", "Bonn", "Neuss"],
+        "richtig": 0,
+        "zusatz": "Der volle Name lautete Colonia Claudia Ara Agrippinensium, nach Kaiserin Agrippina, die dort geboren wurde."
+      }
+    ]
+  },
+  {
+    "id": "fg-000808",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Martin Luther, Reichstag zu Worms 1521, Katharina von Bora",
+    "thema": "Martin Luther",
+    "fragen": [
+      {
+        "frage": "Auf welcher Burg übersetzte Luther das Neue Testament ins Deutsche?",
+        "optionen": ["Burg Eltz", "Veste Coburg", "Wartburg", "Burg Hohenzollern"],
+        "richtig": 2,
+        "zusatz": "Dort lebte er versteckt als „Junker Jörg“; in nur rund elf Wochen übersetzte er das Neue Testament."
+      },
+      {
+        "frage": "Vor welchem Kaiser musste sich Luther 1521 auf dem Reichstag zu Worms verantworten?",
+        "optionen": ["Maximilian I.", "Karl V.", "Friedrich III.", "Ferdinand I."],
+        "richtig": 1,
+        "zusatz": "Der berühmte Satz „Hier stehe ich, ich kann nicht anders“ ist so nicht sicher belegt."
+      },
+      {
+        "frage": "Wie hieß Luthers Ehefrau, eine frühere Nonne?",
+        "optionen": [
+          "Anna von Kleve",
+          "Katharina von Siena",
+          "Elisabeth von Thüringen",
+          "Katharina von Bora"
+        ],
+        "richtig": 3,
+        "zusatz": "Sie führte in Wittenberg einen großen Haushalt mit eigener Brauerei; Luther nannte sie scherzhaft „mein Herr Käthe“."
+      }
+    ]
+  },
+  {
+    "id": "fg-000809",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Elisabeth von Österreich-Ungarn, Elisabeth II., Katharina II.",
+    "thema": "Kaiserinnen und Königinnen",
+    "fragen": [
+      {
+        "frage": "Aus welchem Land stammte Kaiserin Elisabeth von Österreich, genannt Sisi?",
+        "optionen": ["Bayern", "Sachsen", "Ungarn", "Böhmen"],
+        "richtig": 0,
+        "zusatz": "Sie wurde in München geboren und verbrachte ihre Kindheitssommer in Possenhofen am Starnberger See."
+      },
+      {
+        "frage": "Welche britische Monarchin regierte länger als jede andere?",
+        "optionen": ["Victoria", "Elisabeth I.", "Elisabeth II.", "Anne"],
+        "richtig": 2,
+        "zusatz": "Sie war mehr als 70 Jahre lang Königin, von 1952 bis 2022."
+      },
+      {
+        "frage": "Über welches Reich herrschte Katharina die Große?",
+        "optionen": ["Preußen", "Russland", "Österreich", "Schweden"],
+        "richtig": 1,
+        "zusatz": "Sie war eigentlich eine deutsche Prinzessin aus Anhalt-Zerbst und hieß Sophie Friederike Auguste."
+      }
+    ]
+  },
+  {
+    "id": "fg-000810",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Freiheitsstatue, Unabhängigkeitserklärung der Vereinigten Staaten, Boston Tea Party",
+    "thema": "Die Gründung der USA",
+    "fragen": [
+      {
+        "frage": "Welches Land schenkte den USA die Freiheitsstatue?",
+        "optionen": ["Großbritannien", "Niederlande", "Spanien", "Frankreich"],
+        "richtig": 3,
+        "zusatz": "Das innere Stahlgerüst der Statue entwarf Gustave Eiffel, der später den Eiffelturm baute."
+      },
+      {
+        "frage": "Welches Dokument verabschiedeten die Kolonien am 4. Juli 1776?",
+        "optionen": [
+          "Bill of Rights",
+          "Die Verfassung",
+          "Unabhängigkeitserklärung",
+          "Monroe-Doktrin"
+        ],
+        "richtig": 2,
+        "zusatz": "Hauptautor war Thomas Jefferson, der später dritter Präsident der USA wurde."
+      },
+      {
+        "frage": "In welcher Hafenstadt kippten Kolonisten 1773 aus Protest Tee ins Hafenbecken?",
+        "optionen": ["Boston", "New York", "Philadelphia", "Baltimore"],
+        "richtig": 0,
+        "zusatz": "Der Tee gehörte der Britischen Ostindien-Kompanie; protestiert wurde gegen Steuern ohne Mitsprache."
+      }
+    ]
+  },
+  {
+    "id": "fg-000811",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Alexander der Große, Bukephalos",
+    "thema": "Alexander der Große",
+    "fragen": [
+      {
+        "frage": "Welcher Philosoph unterrichtete den jungen Alexander?",
+        "optionen": ["Platon", "Sokrates", "Aristoteles", "Diogenes"],
+        "richtig": 2,
+        "zusatz": "Der Unterricht fand in Mieza in Makedonien statt, als Alexander etwa 13 Jahre alt war."
+      },
+      {
+        "frage": "Wie hieß Alexanders berühmtes Pferd?",
+        "optionen": ["Bukephalos", "Pegasus", "Incitatus", "Marengo"],
+        "richtig": 0,
+        "zusatz": "Nach dem Tod des Pferdes gründete Alexander am Fluss Hydaspes, im heutigen Pakistan, die Stadt Bukephala."
+      },
+      {
+        "frage": "In welcher Stadt starb Alexander mit nur 32 Jahren?",
+        "optionen": ["Alexandria", "Babylon", "Persepolis", "Athen"],
+        "richtig": 1,
+        "zusatz": "Begraben wurde er schließlich in Alexandria; wo sein Grab liegt, ist bis heute unbekannt."
+      }
+    ]
+  },
+  {
+    "id": "fg-000812",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Titanic (Schiff)",
+    "thema": "Die Titanic",
+    "fragen": [
+      {
+        "frage": "Von welchem Hafen aus startete die Titanic zu ihrer einzigen Fahrt?",
+        "optionen": ["Liverpool", "Belfast", "Dublin", "Southampton"],
+        "richtig": 3,
+        "zusatz": "Gebaut wurde sie in Belfast auf der Werft Harland & Wolff."
+      },
+      {
+        "frage": "Welche Stadt war das Ziel der Titanic?",
+        "optionen": ["Boston", "Halifax", "New York", "Montreal"],
+        "richtig": 2,
+        "zusatz": "Viele Opfer wurden nach Halifax in Kanada gebracht und dort begraben."
+      },
+      {
+        "frage": "In welchem Jahr sank die Titanic?",
+        "optionen": ["1908", "1912", "1915", "1921"],
+        "richtig": 1,
+        "zusatz": "Das Wrack wurde erst 1985 in rund 3.800 Metern Tiefe entdeckt."
+      }
+    ]
+  },
+  {
+    "id": "fg-000813",
+    "spiel": "fachgebiet",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Jeanne d’Arc, Florence Nightingale, Walentina Tereschkowa",
+    "thema": "Berühmte Frauen der Geschichte",
+    "fragen": [
+      {
+        "frage": "Welche Stadt befreite Jeanne d’Arc 1429 von der englischen Belagerung?",
+        "optionen": ["Paris", "Reims", "Orléans", "Rouen"],
+        "richtig": 2,
+        "zusatz": "In Rouen wurde sie 1431 verbrannt; 1920 sprach die katholische Kirche sie heilig."
+      },
+      {
+        "frage": "In welchem Krieg wurde Florence Nightingale als Krankenpflegerin berühmt?",
+        "optionen": ["Krimkrieg", "Burenkrieg", "Amerikanischer Bürgerkrieg", "Erster Weltkrieg"],
+        "richtig": 0,
+        "zusatz": "Man nannte sie „die Dame mit der Lampe“, weil sie nachts mit einer Lampe durch die Lazarette ging."
+      },
+      {
+        "frage": "Wer war die erste Frau im Weltall?",
+        "optionen": ["Sally Ride", "Walentina Tereschkowa", "Swetlana Sawizkaja", "Eileen Collins"],
+        "richtig": 1,
+        "zusatz": "Sie flog 1963 allein in Wostok 6 und umrundete die Erde 48-mal."
+      }
+    ]
+  },
+  {
+    "id": "fg-000814",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Großer Panda, Eisbär, JJ1 (Bär)",
+    "thema": "Bären",
+    "fragen": [
+      {
+        "frage": "Was frisst der Große Panda fast ausschließlich?",
+        "optionen": ["Bambus", "Eukalyptus", "Beeren", "Fisch"],
+        "richtig": 0,
+        "zusatz": "Weil Bambus wenig Nährstoffe liefert, verbringt ein Panda den größten Teil des Tages mit Fressen."
+      },
+      {
+        "frage": "Welche Farbe hat die Haut unter dem Fell eines Eisbären?",
+        "optionen": ["Weiß", "Schwarz", "Rosa", "Grau"],
+        "richtig": 1,
+        "zusatz": "Die Haare des Eisbären sind farblos und hohl; weiß wirken sie nur durch das gestreute Licht."
+      },
+      {
+        "frage": "Wie wurde der Braunbär genannt, der 2006 als erster wilder Bär seit über 170 Jahren durch Bayern streifte?",
+        "optionen": ["Knut", "Balu", "Bruno", "Petzi"],
+        "richtig": 2,
+        "zusatz": "Die bayerische Regierung nannte ihn einen „Problembären“ – das Wort wurde danach sprichwörtlich."
+      }
+    ]
+  },
+  {
+    "id": "fg-000815",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Kaiserpinguin, Galápagos-Pinguin",
+    "thema": "Pinguine",
+    "fragen": [
+      {
+        "frage": "Welches ist die größte Pinguinart?",
+        "optionen": ["Königspinguin", "Kaiserpinguin", "Adeliepinguin", "Humboldtpinguin"],
+        "richtig": 1,
+        "zusatz": "Kaiserpinguine werden bis etwa 1,20 Meter groß und tauchen über 500 Meter tief."
+      },
+      {
+        "frage": "Wer brütet beim Kaiserpinguin das Ei im antarktischen Winter aus?",
+        "optionen": ["Das Weibchen", "Beide abwechselnd", "Die ganze Kolonie", "Das Männchen"],
+        "richtig": 3,
+        "zusatz": "Rund zwei Monate hält das Männchen das Ei auf den Füßen und frisst in dieser Zeit nichts."
+      },
+      {
+        "frage": "Welche Pinguinart lebt am weitesten im Norden, sogar am Äquator?",
+        "optionen": ["Galápagos-Pinguin", "Humboldtpinguin", "Brillenpinguin", "Zwergpinguin"],
+        "richtig": 0,
+        "zusatz": "Einige Galápagos-Pinguine brüten knapp nördlich des Äquators – als einzige Pinguine auf der Nordhalbkugel."
+      }
+    ]
+  },
+  {
+    "id": "fg-000816",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Elefanten, Afrikanischer Elefant",
+    "thema": "Elefanten",
+    "fragen": [
+      {
+        "frage": "Wer führt eine Elefantenherde an?",
+        "optionen": [
+          "Der stärkste Bulle",
+          "Eine erfahrene ältere Kuh",
+          "Das jüngste Tier",
+          "Jedes Tier im Wechsel"
+        ],
+        "richtig": 1,
+        "zusatz": "Erwachsene Bullen leben meist allein oder in Junggesellengruppen und besuchen Herden vor allem zur Paarung."
+      },
+      {
+        "frage": "Was sind die Stoßzähne eines Elefanten eigentlich?",
+        "optionen": ["Eckzähne", "Backenzähne", "Schneidezähne", "Verhornte Haut"],
+        "richtig": 2,
+        "zusatz": "Sie wachsen ein Leben lang weiter; viele Elefanten benutzen einen bevorzugt, ähnlich wie Rechts- oder Linkshänder."
+      },
+      {
+        "frage": "Welcher Elefant hat die deutlich größeren Ohren?",
+        "optionen": [
+          "Der Asiatische Elefant",
+          "Beide haben gleich große",
+          "Das hängt nur vom Alter ab",
+          "Der Afrikanische Elefant"
+        ],
+        "richtig": 3,
+        "zusatz": "Die großen Ohren dienen als Klimaanlage: Beim Fächeln kühlt das Blut in den vielen Adern ab."
+      }
+    ]
+  },
+  {
+    "id": "fg-000817",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Vanille, Gemeiner Lein, Tulpenmanie",
+    "thema": "Pflanzen mit Geschichte",
+    "fragen": [
+      {
+        "frage": "Zu welcher Pflanzenfamilie gehört die Vanille?",
+        "optionen": ["Orchideen", "Lilien", "Rosen", "Hülsenfrüchtler"],
+        "richtig": 0,
+        "zusatz": "In den meisten Anbauländern wird jede Blüte von Hand bestäubt, weil die passenden Bestäuber dort fehlen."
+      },
+      {
+        "frage": "Aus welcher Pflanze wird Leinen hergestellt?",
+        "optionen": ["Hanf", "Flachs", "Baumwolle", "Jute"],
+        "richtig": 1,
+        "zusatz": "Leinöl stammt aus den Samen derselben Pflanze, die man auch Lein nennt."
+      },
+      {
+        "frage": "Welche Blume löste im 17. Jahrhundert in den Niederlanden einen Spekulationsrausch aus?",
+        "optionen": ["Rose", "Lilie", "Tulpe", "Nelke"],
+        "richtig": 2,
+        "zusatz": "Die Tulpe stammt ursprünglich aus Zentralasien und kam über das Osmanische Reich nach Europa."
+      }
+    ]
+  },
+  {
+    "id": "fg-000818",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Schlangen, Königskobra, Kreuzotter",
+    "thema": "Schlangen",
+    "fragen": [
+      {
+        "frage": "Womit nehmen Schlangen vor allem Gerüche wahr?",
+        "optionen": [
+          "Mit der gespaltenen Zunge",
+          "Nur mit der Nase",
+          "Mit den Schuppen",
+          "Mit den Augen"
+        ],
+        "richtig": 0,
+        "zusatz": "Die Zunge trägt Duftstoffe zum Jacobson-Organ im Gaumen; die Gabelung verrät die Richtung des Dufts."
+      },
+      {
+        "frage": "Welche ist die längste Giftschlange der Welt?",
+        "optionen": ["Schwarze Mamba", "Königskobra", "Taipan", "Klapperschlange"],
+        "richtig": 1,
+        "zusatz": "Königskobras werden über fünf Meter lang und fressen vor allem andere Schlangen."
+      },
+      {
+        "frage": "Welche Giftschlange ist in Deutschland am weitesten verbreitet?",
+        "optionen": ["Aspisviper", "Ringelnatter", "Kreuzotter", "Schlingnatter"],
+        "richtig": 2,
+        "zusatz": "Ringelnatter und Schlingnatter sind ungiftig; die Kreuzotter ist scheu und flüchtet meist rechtzeitig."
+      }
+    ]
+  },
+  {
+    "id": "fg-000819",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Narwal, Ren, Polarfuchs",
+    "thema": "Tiere der Arktis",
+    "fragen": [
+      {
+        "frage": "Welches Tier der Arktis trägt einen langen, gedrehten Stoßzahn?",
+        "optionen": ["Walross", "Narwal", "Belugawal", "Moschusochse"],
+        "richtig": 1,
+        "zusatz": "Der Stoßzahn ist ein Zahn, der durch die Oberlippe wächst – meist trägt ihn nur das Männchen."
+      },
+      {
+        "frage": "Wie heißt das Rentier in Nordamerika?",
+        "optionen": ["Elch", "Wapiti", "Karibu", "Bison"],
+        "richtig": 2,
+        "zusatz": "Rentiere sind die einzige Hirschart, bei der auch die Weibchen ein Geweih tragen."
+      },
+      {
+        "frage": "Welche Fellfarbe hat ein Polarfuchs typischerweise im Sommer?",
+        "optionen": ["Weiß", "Rot", "Schwarz", "Graubraun"],
+        "richtig": 3,
+        "zusatz": "Im Winter wird das Fell weiß; dicht behaarte Pfoten schützen ihn auf Eis und Schnee vor Kälte."
+      }
+    ]
+  },
+  {
+    "id": "fg-000820",
+    "spiel": "fachgebiet",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Fledermäuse, Braunbrustigel, Siebenschläfer",
+    "thema": "Tiere der Nacht",
+    "fragen": [
+      {
+        "frage": "Wie orientieren sich Fledermäuse in der Dunkelheit?",
+        "optionen": [
+          "Mit Ultraschall-Echos",
+          "Mit einem Wärmesinn",
+          "Am Mondlicht",
+          "Mit einem Magnetsinn"
+        ],
+        "richtig": 0,
+        "zusatz": "Kurz bevor sie Beute schnappen, stoßen manche Fledermäuse bis zu 200 Rufe pro Sekunde aus."
+      },
+      {
+        "frage": "Wovon ernähren sich Igel hauptsächlich?",
+        "optionen": [
+          "Fallobst und Beeren",
+          "Pilze und Nüsse",
+          "Insekten und Würmer",
+          "Gras und Kräuter"
+        ],
+        "richtig": 2,
+        "zusatz": "Milch vertragen Igel nicht – die gut gemeinte Schale Milch schadet ihnen."
+      },
+      {
+        "frage": "Welches Nagetier hält bis zu sieben Monate Winterschlaf und ist danach benannt?",
+        "optionen": ["Haselmaus", "Murmeltier", "Hamster", "Siebenschläfer"],
+        "richtig": 3,
+        "zusatz": "Der Siebenschläfertag am 27. Juni geht auf eine Legende von sieben Brüdern zurück, nicht auf das Tier."
+      }
+    ]
+  },
+  {
+    "id": "fg-000821",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Jupiter (Planet), Pluto, Venus (Planet)",
+    "thema": "Die Planeten",
+    "fragen": [
+      {
+        "frage": "Welcher ist der größte Planet unseres Sonnensystems?",
+        "optionen": ["Saturn", "Neptun", "Uranus", "Jupiter"],
+        "richtig": 3,
+        "zusatz": "Der Große Rote Fleck auf dem Jupiter ist ein Wirbelsturm, der größer ist als die ganze Erde."
+      },
+      {
+        "frage": "Welcher Himmelskörper verlor 2006 seinen Status als Planet?",
+        "optionen": ["Ceres", "Pluto", "Merkur", "Eris"],
+        "richtig": 1,
+        "zusatz": "Seitdem gilt Pluto als Zwergplanet, weil er seine Umlaufbahn nicht von anderen Körpern freigeräumt hat."
+      },
+      {
+        "frage": "Welcher Planet ist der heißeste im Sonnensystem?",
+        "optionen": ["Merkur", "Mars", "Venus", "Saturn"],
+        "richtig": 2,
+        "zusatz": "Ihre dichte Kohlendioxid-Atmosphäre staut die Hitze: Am Boden herrschen über 460 Grad Celsius."
+      }
+    ]
+  },
+  {
+    "id": "fg-000822",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Watt (Einheit), Ohm (Einheit), Netzspannung",
+    "thema": "Strom und Einheiten",
+    "fragen": [
+      {
+        "frage": "Was misst man in der Einheit Watt?",
+        "optionen": ["Leistung", "Spannung", "Energie", "Stromstärke"],
+        "richtig": 0,
+        "zusatz": "Benannt nach James Watt, der die Dampfmaschine verbesserte; ein PS entspricht etwa 735 Watt."
+      },
+      {
+        "frage": "In welcher Einheit wird elektrischer Widerstand angegeben?",
+        "optionen": ["Coulomb", "Volt", "Tesla", "Ohm"],
+        "richtig": 3,
+        "zusatz": "Georg Simon Ohm stammte aus Erlangen und arbeitete als Lehrer, als er seine Gesetze fand."
+      },
+      {
+        "frage": "Welche Spannung liefert eine normale Steckdose in Deutschland?",
+        "optionen": ["110 Volt", "400 Volt", "230 Volt", "24 Volt"],
+        "richtig": 2,
+        "zusatz": "In den USA und Japan sind es nur etwa 100 bis 120 Volt; manche Geräte brauchen dort ein anderes Netzteil."
+      }
+    ]
+  },
+  {
+    "id": "fg-000823",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Isaac Newton, Bohrsches Atommodell, Max Planck",
+    "thema": "Große Physiker",
+    "fragen": [
+      {
+        "frage": "Wer formulierte das Gravitationsgesetz und begründete die klassische Mechanik?",
+        "optionen": ["Galileo Galilei", "Isaac Newton", "Johannes Kepler", "Christiaan Huygens"],
+        "richtig": 1,
+        "zusatz": "Die Geschichte vom fallenden Apfel erzählte Newton im Alter selbst – dass er ihm auf den Kopf fiel, ist Legende."
+      },
+      {
+        "frage": "Welcher Physiker begründete mit seinem Wirkungsquantum die Quantenphysik?",
+        "optionen": ["Werner Heisenberg", "Erwin Schrödinger", "Max Planck", "Albert Einstein"],
+        "richtig": 2,
+        "zusatz": "Nach ihm ist die Max-Planck-Gesellschaft benannt, eine der wichtigsten Forschungsorganisationen Deutschlands."
+      },
+      {
+        "frage": "Wer entwickelte das Atommodell mit Elektronen auf festen Bahnen?",
+        "optionen": ["Niels Bohr", "Ernest Rutherford", "Enrico Fermi", "Wolfgang Pauli"],
+        "richtig": 0,
+        "zusatz": "Bohr bekam 1922 den Physik-Nobelpreis; sein Sohn Aage erhielt ihn 1975 ebenfalls."
+      }
+    ]
+  },
+  {
+    "id": "fg-000824",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Erdatmosphäre, Wasserstoff, Eisen",
+    "thema": "Elemente und Luft",
+    "fragen": [
+      {
+        "frage": "Welches Gas macht den größten Teil der Luft aus?",
+        "optionen": ["Sauerstoff", "Stickstoff", "Kohlendioxid", "Argon"],
+        "richtig": 1,
+        "zusatz": "Stickstoff macht rund 78 Prozent der Luft aus, Sauerstoff nur etwa 21 Prozent."
+      },
+      {
+        "frage": "Welches ist das häufigste Element im Universum?",
+        "optionen": ["Helium", "Sauerstoff", "Wasserstoff", "Kohlenstoff"],
+        "richtig": 2,
+        "zusatz": "Rund drei Viertel der normalen Materie im All sind Wasserstoff; Sterne verschmelzen ihn zu Helium."
+      },
+      {
+        "frage": "Welches chemische Symbol hat Eisen?",
+        "optionen": ["Ir", "Es", "Ei", "Fe"],
+        "richtig": 3,
+        "zusatz": "Fe kommt vom lateinischen Wort „ferrum“; der Erdkern besteht großteils aus Eisen."
+      }
+    ]
+  },
+  {
+    "id": "fg-000825",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Lichtgeschwindigkeit, Erdumfang, Siedepunkt",
+    "thema": "Zahlen der Physik",
+    "fragen": [
+      {
+        "frage": "Wie schnell ist Licht im Vakuum ungefähr?",
+        "optionen": ["30.000 km/s", "300.000 km/s", "3 Millionen km/s", "3.000 km/s"],
+        "richtig": 1,
+        "zusatz": "In einer Sekunde könnte Licht die Erde etwa siebeneinhalbmal umrunden."
+      },
+      {
+        "frage": "Bei welcher Temperatur kocht Wasser auf dem Gipfel des Mount Everest ungefähr?",
+        "optionen": ["Bei etwa 70 °C", "Bei etwa 50 °C", "Bei etwa 85 °C", "Bei genau 100 °C"],
+        "richtig": 0,
+        "zusatz": "Der Luftdruck beträgt dort nur etwa ein Drittel; Nudeln werden in dieser Höhe kaum richtig gar."
+      },
+      {
+        "frage": "Wie lang ist der Erdumfang am Äquator ungefähr?",
+        "optionen": [
+          "12.000 Kilometer",
+          "4.000 Kilometer",
+          "400.000 Kilometer",
+          "40.000 Kilometer"
+        ],
+        "richtig": 3,
+        "zusatz": "Der Meter wurde ursprünglich als zehnmillionster Teil der Strecke vom Nordpol zum Äquator festgelegt."
+      }
+    ]
+  },
+  {
+    "id": "fg-000826",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Barometer, Seismometer, Geiger-Müller-Zählrohr",
+    "thema": "Messgeräte",
+    "fragen": [
+      {
+        "frage": "Womit misst man den Luftdruck?",
+        "optionen": ["Hygrometer", "Barometer", "Thermometer", "Anemometer"],
+        "richtig": 1,
+        "zusatz": "Evangelista Torricelli baute im 17. Jahrhundert das erste Quecksilberbarometer."
+      },
+      {
+        "frage": "Was zeichnet ein Seismograf auf?",
+        "optionen": ["Erdbeben", "Windstärke", "Radioaktivität", "Luftfeuchte"],
+        "richtig": 0,
+        "zusatz": "Die Stärke von Beben gibt man heute meist mit der Momenten-Magnitude an, kaum noch mit der Richterskala."
+      },
+      {
+        "frage": "Was misst ein Geigerzähler?",
+        "optionen": ["Lautstärke", "Stromstärke", "Radioaktive Strahlung", "Schwingungen"],
+        "richtig": 2,
+        "zusatz": "Das typische Knacken entsteht, weil jedes erfasste Teilchen einen kurzen Stromstoß auslöst."
+      }
+    ]
+  },
+  {
+    "id": "fg-000827",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Gezeiten, Jahreszeit, Gewitter",
+    "thema": "Naturphänomene erklärt",
+    "fragen": [
+      {
+        "frage": "Was verursacht Ebbe und Flut vor allem?",
+        "optionen": [
+          "Der Wind",
+          "Die Anziehungskraft des Mondes",
+          "Die Erdrotation allein",
+          "Meeresströmungen"
+        ],
+        "richtig": 1,
+        "zusatz": "Auch die Sonne wirkt mit: Stehen Sonne und Mond in einer Linie, gibt es besonders hohe Springtiden."
+      },
+      {
+        "frage": "Warum gibt es auf der Erde Jahreszeiten?",
+        "optionen": [
+          "Wegen der schräg stehenden Erdachse",
+          "Wegen der wechselnden Entfernung zur Sonne",
+          "Wegen der Schwankungen der Sonnenaktivität",
+          "Wegen der Stellung des Mondes"
+        ],
+        "richtig": 0,
+        "zusatz": "Die Erde ist der Sonne Anfang Januar am nächsten – mitten im Winter der Nordhalbkugel."
+      },
+      {
+        "frage": "Warum sieht man einen Blitz, bevor man den Donner hört?",
+        "optionen": [
+          "Der Donner entsteht erst später",
+          "Schall wird von Wolken gebremst",
+          "Die Augen reagieren schneller",
+          "Licht ist viel schneller als Schall"
+        ],
+        "richtig": 3,
+        "zusatz": "Faustregel: Sekunden zwischen Blitz und Donner geteilt durch drei ergibt grob die Entfernung in Kilometern."
+      }
+    ]
+  },
+  {
+    "id": "fg-000828",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Titanic (1997)",
+    "thema": "Titanic (der Film)",
+    "fragen": [
+      {
+        "frage": "Wer führte Regie bei „Titanic“ mit Leonardo DiCaprio und Kate Winslet?",
+        "optionen": ["James Cameron", "Ridley Scott", "Steven Spielberg", "Ron Howard"],
+        "richtig": 0,
+        "zusatz": "Mit elf Oscars teilt sich „Titanic“ den Rekord mit „Ben Hur“ und „Der Herr der Ringe: Die Rückkehr des Königs“."
+      },
+      {
+        "frage": "Wie heißt der junge Künstler, den Leonardo DiCaprio in „Titanic“ spielt?",
+        "optionen": ["Cal Hockley", "Jack Dawson", "Tommy Ryan", "Fabrizio De Rossi"],
+        "richtig": 1,
+        "zusatz": "Die alte Rose in der Rahmenhandlung spielte Gloria Stuart – dafür wurde sie für einen Oscar nominiert."
+      },
+      {
+        "frage": "Wie heißt der blaue Diamant, den die alte Rose am Schluss ins Meer wirft?",
+        "optionen": ["Stern von Indien", "Blaue Lagune", "Herz des Ozeans", "Auge des Nordens"],
+        "richtig": 2,
+        "zusatz": "Der Stein ist erfunden, aber an den echten Hope-Diamanten angelehnt."
+      }
+    ]
+  },
+  {
+    "id": "fg-000829",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Zurück in die Zukunft",
+    "thema": "Zurück in die Zukunft",
+    "fragen": [
+      {
+        "frage": "Welches Auto baut Doc Brown zu einer Zeitmaschine um?",
+        "optionen": ["Ford Mustang", "Chevrolet Corvette", "Porsche 911", "DeLorean"],
+        "richtig": 3,
+        "zusatz": "Für den Zeitsprung muss der Wagen 88 Meilen pro Stunde erreichen, also gut 140 km/h."
+      },
+      {
+        "frage": "Welcher Schauspieler verkörpert Marty McFly?",
+        "optionen": ["Michael J. Fox", "Tom Cruise", "Matthew Broderick", "Christian Slater"],
+        "richtig": 0,
+        "zusatz": "Zuerst drehte Eric Stoltz wochenlang als Marty – dann wurde er ersetzt."
+      },
+      {
+        "frage": "Woher kommt in der Vergangenheit die Energie, um Marty zurückzuschicken?",
+        "optionen": [
+          "Aus einer gestohlenen Atombatterie",
+          "Aus einem Blitz, der in die Rathausuhr einschlägt",
+          "Aus der Oberleitung der Eisenbahn",
+          "Aus einem Kraftwerk am Stadtrand"
+        ],
+        "richtig": 1,
+        "zusatz": "Doc braucht 1,21 Gigawatt; im Original spricht er das Wort als „jigowatts“ aus."
+      }
+    ]
+  },
+  {
+    "id": "fg-000830",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Indiana Jones",
+    "thema": "Indiana Jones",
+    "fragen": [
+      {
+        "frage": "Wer spielt den Archäologen Indiana Jones?",
+        "optionen": ["Kurt Russell", "Bruce Willis", "Harrison Ford", "Mel Gibson"],
+        "richtig": 2,
+        "zusatz": "Eigentlich war Tom Selleck vorgesehen, doch sein Vertrag für die Serie „Magnum“ ließ es nicht zu."
+      },
+      {
+        "frage": "Vor welchen Tieren graut es Indiana Jones am meisten?",
+        "optionen": ["Vor Schlangen", "Vor Spinnen", "Vor Ratten", "Vor Fledermäusen"],
+        "richtig": 0,
+        "zusatz": "Im ersten Film landet er ausgerechnet in einer Grabkammer voller Schlangen."
+      },
+      {
+        "frage": "Hinter welchem Schatz ist Indy in „Jäger des verlorenen Schatzes“ her?",
+        "optionen": [
+          "Dem Heiligen Gral",
+          "Der Bundeslade",
+          "Einem Kristallschädel",
+          "Den Sankara-Steinen"
+        ],
+        "richtig": 1,
+        "zusatz": "Den Gral sucht er erst in „Der letzte Kreuzzug“ – zusammen mit seinem Vater, gespielt von Sean Connery."
+      }
+    ]
+  },
+  {
+    "id": "fg-000831",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Der Pate (Film)",
+    "thema": "Der Pate",
+    "fragen": [
+      {
+        "frage": "Wer spielt Don Vito Corleone im ersten Teil von „Der Pate“?",
+        "optionen": ["Robert De Niro", "Al Pacino", "Marlon Brando", "Jack Nicholson"],
+        "richtig": 2,
+        "zusatz": "De Niro spielte den jungen Vito im zweiten Teil. Beide bekamen für dieselbe Figur einen Oscar."
+      },
+      {
+        "frage": "Was findet ein widerspenstiger Filmproduzent eines Morgens in seinem Bett?",
+        "optionen": [
+          "Einen toten Fisch in Zeitungspapier",
+          "Eine schwarze Rose",
+          "Eine leere Patronenhülse",
+          "Den Kopf seines Rennpferdes"
+        ],
+        "richtig": 3,
+        "zusatz": "Der tote Fisch kommt auch vor: Er ist die Nachricht, dass Luca Brasi „bei den Fischen schläft“."
+      },
+      {
+        "frage": "Wer führte bei der „Pate“-Trilogie Regie?",
+        "optionen": ["Francis Ford Coppola", "Martin Scorsese", "Sergio Leone", "Brian De Palma"],
+        "richtig": 0,
+        "zusatz": "Seine Tochter Sofia spielt im ersten Teil als Baby mit – bei der Taufszene am Ende."
+      }
+    ]
+  },
+  {
+    "id": "fg-000832",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Sesamstraße",
+    "thema": "Sesamstraße",
+    "fragen": [
+      {
+        "frage": "Wie heißt das blaue, zottelige Monster, das ständig Kekse verlangt?",
+        "optionen": ["Grobi", "Krümelmonster", "Oscar", "Elmo"],
+        "richtig": 1,
+        "zusatz": "Gespielt und gesprochen wurde es im Original lange von Frank Oz, der auch Meister Yoda seine Stimme lieh."
+      },
+      {
+        "frage": "Welches Paar teilt sich in der Sesamstraße eine Wohnung – einer ordentlich, einer chaotisch?",
+        "optionen": ["Tiffy und Samson", "Kermit und Gonzo", "Pat und Patachon", "Ernie und Bert"],
+        "richtig": 3,
+        "zusatz": "Bert liebt Tauben und Büroklammern, Ernie sein Quietscheentchen."
+      },
+      {
+        "frage": "Wie heißt der große, gemütliche Bär der deutschen Sesamstraße?",
+        "optionen": ["Samson", "Bruno", "Brummi", "Balu"],
+        "richtig": 0,
+        "zusatz": "Seine beste Freundin in der deutschen Ausgabe ist Tiffy, eine rosafarbene, vogelartige Puppe."
+      }
+    ]
+  },
+  {
+    "id": "fg-000833",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Die Muppet Show",
+    "thema": "Die Muppet Show",
+    "fragen": [
+      {
+        "frage": "Welcher Frosch führt als Gastgeber durch die Muppet Show?",
+        "optionen": ["Gonzo", "Kermit", "Fozzie", "Rowlf"],
+        "richtig": 1,
+        "zusatz": "Der allererste Kermit entstand aus einem alten Mantel von Jim Hensons Mutter und einem halbierten Tischtennisball."
+      },
+      {
+        "frage": "Wie heißen die zwei meckernden alten Herren in der Theaterloge?",
+        "optionen": [
+          "Siegfried und Roy",
+          "Max und Moritz",
+          "Statler und Waldorf",
+          "Laurel und Hardy"
+        ],
+        "richtig": 2,
+        "zusatz": "Benannt sind sie nach zwei New Yorker Hotels: dem Statler Hilton und dem Waldorf-Astoria."
+      },
+      {
+        "frage": "Wie heißt der Bär, der als glückloser Witzeerzähler auf der Bühne steht?",
+        "optionen": ["Rowlf", "Beaker", "Scooter", "Fozzie"],
+        "richtig": 3,
+        "zusatz": "Sein Ausruf „Wakka Wakka!“ soll jeden schlechten Witz retten – meist vergeblich."
+      }
+    ]
+  },
+  {
+    "id": "fg-000834",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Wetten, dass..?",
+    "thema": "Wetten, dass..?",
+    "fragen": [
+      {
+        "frage": "Wer erfand „Wetten, dass..?“ und moderierte die ersten Ausgaben?",
+        "optionen": [
+          "Frank Elstner",
+          "Hans-Joachim Kulenkampff",
+          "Wim Thoelke",
+          "Peter Frankenfeld"
+        ],
+        "richtig": 0,
+        "zusatz": "Nach Elstner und vor allem Thomas Gottschalk moderierten auch Wolfgang Lippert und Markus Lanz."
+      },
+      {
+        "frage": "Welcher Sender strahlte „Wetten, dass..?“ aus?",
+        "optionen": ["ARD", "RTL", "ZDF", "Sat.1"],
+        "richtig": 2,
+        "zusatz": "Koproduziert wurde mit ORF und Schweizer Fernsehen – darum gab es auch Ausgaben aus Österreich und der Schweiz."
+      },
+      {
+        "frage": "Welchen Titel bekommt der Kandidat, den das Publikum zum Sieger des Abends wählt?",
+        "optionen": ["Wettmeister", "Wettchampion", "Wettprinz", "Wettkönig"],
+        "richtig": 3,
+        "zusatz": "Den Sieger bestimmen die Zuschauer an den Bildschirmen per Telefonabstimmung."
+      }
+    ]
+  },
+  {
+    "id": "fg-000835",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Die Zauberflöte",
+    "thema": "Die Zauberflöte",
+    "fragen": [
+      {
+        "frage": "Wie heißt der lustige Vogelfänger in Mozarts „Zauberflöte“?",
+        "optionen": ["Papageno", "Tamino", "Sarastro", "Monostatos"],
+        "richtig": 0,
+        "zusatz": "Bei der Uraufführung in Wien sang der Textdichter Emanuel Schikaneder den Papageno selbst."
+      },
+      {
+        "frage": "Wer singt die Arie „Der Hölle Rache kocht in meinem Herzen“?",
+        "optionen": ["Pamina", "Die Königin der Nacht", "Papagena", "Die erste Dame"],
+        "richtig": 1,
+        "zusatz": "Die Arie verlangt mehrfach das dreigestrichene F, einen der höchsten Töne im gängigen Opernrepertoire."
+      },
+      {
+        "frage": "Welches Zauberinstrument bekommt Papageno für die gefährliche Reise?",
+        "optionen": ["Eine Harfe", "Eine Trommel", "Ein Glockenspiel", "Eine Laute"],
+        "richtig": 2,
+        "zusatz": "Im Orchester übernimmt das heute meist eine Celesta oder ein Tastenglockenspiel."
+      }
+    ]
+  },
+  {
+    "id": "fg-000836",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Elvis Presley",
+    "thema": "Elvis Presley",
+    "fragen": [
+      {
+        "frage": "Unter welchem Beinamen ist Elvis Presley in die Musikgeschichte eingegangen?",
+        "optionen": ["King of Pop", "The Boss", "The Voice", "King of Rock ’n’ Roll"],
+        "richtig": 3,
+        "zusatz": "„King of Pop“ ist Michael Jackson, „The Boss“ Bruce Springsteen, „The Voice“ Frank Sinatra."
+      },
+      {
+        "frage": "Wie heißt das Anwesen von Elvis in Memphis?",
+        "optionen": ["Neverland", "Graceland", "Rosewood", "Sun Valley"],
+        "richtig": 1,
+        "zusatz": "Graceland ist heute ein Museum; Elvis liegt dort auch begraben."
+      },
+      {
+        "frage": "In welcher hessischen Stadt war Elvis als US-Soldat stationiert?",
+        "optionen": ["Wiesbaden", "Hanau", "Friedberg", "Darmstadt"],
+        "richtig": 2,
+        "zusatz": "Er wohnte im nahen Bad Nauheim und lernte dort seine spätere Frau Priscilla kennen."
+      }
+    ]
+  },
+  {
+    "id": "fg-000837",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Udo Lindenberg",
+    "thema": "Udo Lindenberg",
+    "fragen": [
+      {
+        "frage": "Wie heißt die Band, mit der Udo Lindenberg seit Jahrzehnten auftritt?",
+        "optionen": ["Die Toten Hosen", "Spliff", "Die Prinzen", "Das Panikorchester"],
+        "richtig": 3,
+        "zusatz": "Lindenberg lebt seit vielen Jahren im Hamburger Hotel Atlantic."
+      },
+      {
+        "frage": "In welchem Lied bittet Udo Lindenberg Erich Honecker, in der DDR spielen zu dürfen?",
+        "optionen": ["„Sonderzug nach Pankow“", "„Cello“", "„Reeperbahn“", "„Hinterm Horizont“"],
+        "richtig": 0,
+        "zusatz": "Die Melodie stammt vom Swing-Klassiker „Chattanooga Choo Choo“."
+      },
+      {
+        "frage": "Welches Musical erzählt mit Udos Liedern eine Liebe zwischen Ost und West?",
+        "optionen": [
+          "„Ich war noch niemals in New York“",
+          "„Hinterm Horizont“",
+          "„Wahnsinn!“",
+          "„Ku’damm 56“"
+        ],
+        "richtig": 1,
+        "zusatz": "„Ich war noch niemals in New York“ ist auch ein Udo-Musical – allerdings mit Liedern von Udo Jürgens."
+      }
+    ]
+  },
+  {
+    "id": "fg-000838",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Jules Verne",
+    "thema": "Jules Verne",
+    "fragen": [
+      {
+        "frage": "Wie heißt der Kapitän der Nautilus in „20.000 Meilen unter dem Meer“?",
+        "optionen": ["Ahab", "Hook", "Nemo", "Flint"],
+        "richtig": 2,
+        "zusatz": "„Nemo“ ist Latein und bedeutet „niemand“."
+      },
+      {
+        "frage": "In wie vielen Tagen will Phileas Fogg einmal um die Erde reisen?",
+        "optionen": ["80", "60", "90", "100"],
+        "richtig": 0,
+        "zusatz": "Fogg glaubt am Ende, er sei zu spät – doch weil er nach Osten reiste, hat er einen Tag gewonnen."
+      },
+      {
+        "frage": "Aus welchem Land stammte Jules Verne?",
+        "optionen": ["Belgien", "Frankreich", "Schweiz", "England"],
+        "richtig": 1,
+        "zusatz": "Er wurde in Nantes geboren; dort erinnert heute ein eigenes Museum an ihn."
+      }
+    ]
+  },
+  {
+    "id": "fg-000839",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Astrid Lindgren",
+    "thema": "Astrid Lindgren",
+    "fragen": [
+      {
+        "frage": "Wie heißt das Pferd von Pippi Langstrumpf?",
+        "optionen": ["Herr Nilsson", "Fury", "Kleiner Onkel", "Black Beauty"],
+        "richtig": 2,
+        "zusatz": "Herr Nilsson ist Pippis Äffchen. Ihr Pferd kann Pippi mühelos mit den Armen hochheben."
+      },
+      {
+        "frage": "In welchem Ort in Småland stellt Michel ständig Unfug an?",
+        "optionen": ["Bullerbü", "Saltkrokan", "Vimmerby", "Lönneberga"],
+        "richtig": 3,
+        "zusatz": "Lindgren wurde in Vimmerby geboren; dort steht heute der Park „Astrid Lindgrens Värld“."
+      },
+      {
+        "frage": "Wie heißt Ronja Räubertochters Freund, der Sohn des verfeindeten Räuberhauptmanns?",
+        "optionen": ["Birk", "Mattis", "Borka", "Pelle"],
+        "richtig": 0,
+        "zusatz": "Ronjas Vater heißt Mattis, Birks Vater Borka – ihre Räuberbanden sind verfeindet."
+      }
+    ]
+  },
+  {
+    "id": "fg-000840",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Erich Kästner",
+    "thema": "Erich Kästner",
+    "fragen": [
+      {
+        "frage": "Wie heißen die Zwillinge in „Das doppelte Lottchen“?",
+        "optionen": ["Hanni und Nanni", "Luise und Lotte", "Lisa und Lotta", "Anna und Elsa"],
+        "richtig": 1,
+        "zusatz": "Die beiden tauschen die Rollen, um ihre getrennten Eltern wieder zusammenzubringen."
+      },
+      {
+        "frage": "In welcher Stadt jagen Emil und die Detektive den Dieb?",
+        "optionen": ["Dresden", "Hamburg", "Leipzig", "Berlin"],
+        "richtig": 3,
+        "zusatz": "Emil reist aus Neustadt an; im Zug werden ihm 140 Mark gestohlen, meist Geld für seine Großmutter."
+      },
+      {
+        "frage": "Wo spielt Kästners „Das fliegende Klassenzimmer“?",
+        "optionen": [
+          "In einem Internat",
+          "In einem Zirkus",
+          "Auf einem Schiff",
+          "In einem Zeltlager"
+        ],
+        "richtig": 0,
+        "zusatz": "Die Geschichte spielt in den Tagen vor Weihnachten an einem Gymnasium in Kirchberg."
+      }
+    ]
+  },
+  {
+    "id": "fg-000841",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Charles Dickens",
+    "thema": "Charles Dickens",
+    "fragen": [
+      {
+        "frage": "Wie heißt der hartherzige Alte in „Eine Weihnachtsgeschichte“?",
+        "optionen": ["Jacob Marley", "Ebenezer Scrooge", "Uriah Heep", "Fagin"],
+        "richtig": 1,
+        "zusatz": "In einer Nacht besuchen ihn sein toter Kompagnon Marley und danach drei Geister der Weihnacht."
+      },
+      {
+        "frage": "Welcher Waisenjunge wagt es im Armenhaus, um einen Nachschlag zu bitten?",
+        "optionen": ["David Copperfield", "Pip", "Oliver Twist", "Tiny Tim"],
+        "richtig": 2,
+        "zusatz": "Sein Satz „Please, sir, I want some more“ gehört zu den bekanntesten der englischen Literatur."
+      },
+      {
+        "frage": "In welcher Stadt spielen die meisten Romane von Dickens?",
+        "optionen": ["Manchester", "Liverpool", "Edinburgh", "London"],
+        "richtig": 3,
+        "zusatz": "Dickens veröffentlichte seine Romane meist in Fortsetzungen, als Monatshefte oder in Zeitschriften."
+      }
+    ]
+  },
+  {
+    "id": "fg-000842",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Leonardo da Vinci",
+    "thema": "Leonardo da Vinci",
+    "fragen": [
+      {
+        "frage": "Welches Wandbild Leonardos zeigt Jesus mit seinen zwölf Jüngern?",
+        "optionen": [
+          "„Das letzte Abendmahl“",
+          "„Die Schule von Athen“",
+          "„Die Erschaffung Adams“",
+          "„Die Geburt der Venus“"
+        ],
+        "richtig": 0,
+        "zusatz": "Es befindet sich in Mailand, im Speisesaal des Klosters Santa Maria delle Grazie."
+      },
+      {
+        "frage": "Auf welche Weise schrieb Leonardo meist in seine Notizbücher?",
+        "optionen": [
+          "In Kurzschrift",
+          "In Zahlencodes",
+          "In Spiegelschrift",
+          "In griechischen Buchstaben"
+        ],
+        "richtig": 2,
+        "zusatz": "Er schrieb von rechts nach links – als Linkshänder verschmierte er so nicht die Tinte."
+      },
+      {
+        "frage": "Wie heißt Leonardos Zeichnung eines Mannes mit ausgestreckten Armen in Kreis und Quadrat?",
+        "optionen": [
+          "Der goldene Mensch",
+          "Der Modulor",
+          "Der Denker",
+          "Der vitruvianische Mensch"
+        ],
+        "richtig": 3,
+        "zusatz": "Die Zeichnung ziert die italienische 1-Euro-Münze."
+      }
+    ]
+  },
+  {
+    "id": "fg-000843",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Vincent van Gogh",
+    "thema": "Vincent van Gogh",
+    "fragen": [
+      {
+        "frage": "Aus welchem Land stammte Vincent van Gogh?",
+        "optionen": ["Niederlande", "Belgien", "Frankreich", "Dänemark"],
+        "richtig": 0,
+        "zusatz": "In nur rund zehn Jahren als Maler schuf er über 800 Gemälde."
+      },
+      {
+        "frage": "Welche Blumen malte van Gogh in Arles in einer berühmten Bilderserie?",
+        "optionen": ["Seerosen", "Sonnenblumen", "Mohnblumen", "Tulpen"],
+        "richtig": 1,
+        "zusatz": "Die Seerosen sind dagegen das große Thema von Claude Monet in seinem Garten in Giverny."
+      },
+      {
+        "frage": "Wer war van Goghs wichtigste Stütze, mit dem er Hunderte Briefe wechselte?",
+        "optionen": [
+          "Paul Gauguin",
+          "Paul Cézanne",
+          "Sein Bruder Theo",
+          "Henri de Toulouse-Lautrec"
+        ],
+        "richtig": 2,
+        "zusatz": "Theo war Kunsthändler in Paris und starb nur etwa ein halbes Jahr nach Vincent."
+      }
+    ]
+  },
+  {
+    "id": "fg-000844",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Pablo Picasso",
+    "thema": "Pablo Picasso",
+    "fragen": [
+      {
+        "frage": "Nach welcher Farbe ist Picassos frühe, schwermütige Schaffensphase benannt?",
+        "optionen": ["Grün", "Rot", "Grau", "Blau"],
+        "richtig": 3,
+        "zusatz": "Auf die Blaue Periode folgte die heitere Rosa Periode mit Gauklern und Artisten."
+      },
+      {
+        "frage": "Welches Bild Picassos mit fünf Frauen gilt als Schlüsselwerk der modernen Kunst?",
+        "optionen": [
+          "„Frühstück im Grünen“",
+          "„Les Demoiselles d’Avignon“",
+          "„Die großen Badenden“",
+          "„Der Tanz“"
+        ],
+        "richtig": 1,
+        "zusatz": "Das Bild hängt heute im Museum of Modern Art in New York."
+      },
+      {
+        "frage": "In welchem Land verbrachte der Spanier Picasso den größten Teil seines Lebens?",
+        "optionen": ["Italien", "USA", "Frankreich", "Portugal"],
+        "richtig": 2,
+        "zusatz": "Geboren wurde er in Málaga, gestorben ist er in Mougins an der Côte d’Azur."
+      }
+    ]
+  },
+  {
+    "id": "fg-000845",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Andy Warhol",
+    "thema": "Andy Warhol",
+    "fragen": [
+      {
+        "frage": "Wie hieß Andy Warhols berühmtes Atelier in New York?",
+        "optionen": ["The Studio", "The Loft", "The Warehouse", "The Factory"],
+        "richtig": 3,
+        "zusatz": "Warhol wird der Satz zugeschrieben, in Zukunft werde jeder 15 Minuten lang berühmt sein."
+      },
+      {
+        "frage": "Welche Schauspielerin porträtierte Warhol kurz nach ihrem Tod in einer Siebdruckserie?",
+        "optionen": ["Marilyn Monroe", "Grace Kelly", "Audrey Hepburn", "Elizabeth Taylor"],
+        "richtig": 0,
+        "zusatz": "Vorlage war ein Werbefoto zum Film „Niagara“."
+      },
+      {
+        "frage": "Für welche Band gestaltete Warhol ein Plattencover mit einer Banane?",
+        "optionen": ["The Doors", "The Velvet Underground", "Pink Floyd", "The Beach Boys"],
+        "richtig": 1,
+        "zusatz": "Auch das Reißverschluss-Cover von „Sticky Fingers“ der Rolling Stones geht auf Warhol zurück."
+      }
+    ]
+  },
+  {
+    "id": "fg-000846",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Albrecht Dürer",
+    "thema": "Albrecht Dürer",
+    "fragen": [
+      {
+        "frage": "In welcher Stadt lebte und arbeitete Albrecht Dürer?",
+        "optionen": ["Augsburg", "Bamberg", "Nürnberg", "Regensburg"],
+        "richtig": 2,
+        "zusatz": "Sein Wohnhaus am Tiergärtnertor ist heute ein Museum."
+      },
+      {
+        "frage": "Welches Tier zeigt Dürers berühmtes Aquarell, das heute in Wien liegt?",
+        "optionen": ["Einen Feldhasen", "Einen Fuchs", "Einen Igel", "Ein Eichhörnchen"],
+        "richtig": 0,
+        "zusatz": "Das Original in der Albertina ist so lichtempfindlich, dass es nur selten gezeigt wird."
+      },
+      {
+        "frage": "Welches Tier zeichnete Dürer, ohne es je selbst gesehen zu haben?",
+        "optionen": ["Einen Elefanten", "Ein Nashorn", "Eine Giraffe", "Ein Krokodil"],
+        "richtig": 1,
+        "zusatz": "Er stützte sich auf einen Bericht und eine Skizze aus Lissabon – daher der seltsame Panzer."
+      }
+    ]
+  },
+  {
+    "id": "fg-000847",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Nirvana (Band); Grunge",
+    "thema": "Nirvana und Grunge",
+    "fragen": [
+      {
+        "frage": "Welche Stadt gilt als Hauptstadt des Grunge?",
+        "optionen": ["Portland", "Chicago", "Seattle", "Detroit"],
+        "richtig": 2,
+        "zusatz": "Nirvana selbst gründete sich in Aberdeen, einer Kleinstadt im Bundesstaat Washington."
+      },
+      {
+        "frage": "Welcher Song ist Nirvanas berühmtester Hit?",
+        "optionen": ["„Black Hole Sun“", "„Alive“", "„Creep“", "„Smells Like Teen Spirit“"],
+        "richtig": 3,
+        "zusatz": "„Teen Spirit“ war der Name eines Deos – das wusste Kurt Cobain beim Schreiben nicht."
+      },
+      {
+        "frage": "Welche Band gründete Nirvana-Schlagzeuger Dave Grohl später?",
+        "optionen": ["Foo Fighters", "Queens of the Stone Age", "Pearl Jam", "Soundgarden"],
+        "richtig": 0,
+        "zusatz": "Das erste Foo-Fighters-Album spielte Grohl fast komplett allein ein."
+      }
+    ]
+  },
+  {
+    "id": "fg-000848",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Harry Potter (Filmreihe)",
+    "thema": "Harry Potter (die Filme)",
+    "fragen": [
+      {
+        "frage": "Welcher Schauspieler spielt Harry Potter in allen acht Filmen?",
+        "optionen": ["Rupert Grint", "Daniel Radcliffe", "Tom Felton", "Elijah Wood"],
+        "richtig": 1,
+        "zusatz": "Rupert Grint spielte Ron, Tom Felton Draco Malfoy – alle drei waren beim ersten Film noch Kinder."
+      },
+      {
+        "frage": "Wer übernahm ab dem dritten Film die Rolle von Albus Dumbledore?",
+        "optionen": ["Richard Harris", "Ian McKellen", "Alan Rickman", "Michael Gambon"],
+        "richtig": 3,
+        "zusatz": "Richard Harris spielte Dumbledore in den ersten beiden Filmen; er starb kurz danach."
+      },
+      {
+        "frage": "Von welchem Londoner Bahnhof fährt der Hogwarts-Express ab?",
+        "optionen": ["King’s Cross", "Paddington", "Victoria", "Waterloo"],
+        "richtig": 0,
+        "zusatz": "Im Bahnhof gibt es heute einen Gepäckwagen, der halb in der Wand steckt – ein beliebtes Fotomotiv."
+      }
+    ]
+  },
+  {
+    "id": "fg-000849",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Wer wird Millionär?; Der große Preis",
+    "thema": "Quizshows im Fernsehen",
+    "fragen": [
+      {
+        "frage": "Wer moderiert in Deutschland „Wer wird Millionär?“?",
+        "optionen": ["Jörg Pilawa", "Günther Jauch", "Kai Pflaume", "Frank Plasberg"],
+        "richtig": 1,
+        "zusatz": "Die Show beruht auf dem britischen Format „Who Wants to Be a Millionaire?“."
+      },
+      {
+        "frage": "Wie viele Joker hatten Kandidaten bei „Wer wird Millionär?“ ursprünglich?",
+        "optionen": ["Zwei", "Vier", "Drei", "Fünf"],
+        "richtig": 2,
+        "zusatz": "Die klassischen drei: 50:50, Telefonjoker und Publikumsjoker. Später kam ein Zusatzjoker dazu."
+      },
+      {
+        "frage": "Wer moderierte jahrelang die Quizshow „Der große Preis“?",
+        "optionen": ["Hans Rosenthal", "Robert Lembke", "Rudi Carrell", "Wim Thoelke"],
+        "richtig": 3,
+        "zusatz": "Zur Show gehörten die Zeichentrickfiguren Wum und Wendelin."
+      }
+    ]
+  },
+  {
+    "id": "fg-000850",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Charlie Chaplin",
+    "thema": "Charlie Chaplin",
+    "fragen": [
+      {
+        "frage": "Wie heißt Chaplins berühmteste Figur mit Melone und Spazierstock?",
+        "optionen": ["Der Tramp", "Der Pierrot", "Der Harlekin", "Der Dandy"],
+        "richtig": 0,
+        "zusatz": "In „Moderne Zeiten“ hatte der Tramp seinen letzten Auftritt – mit einem Lied in Fantasiesprache."
+      },
+      {
+        "frage": "In welchem Film machte sich Chaplin über Adolf Hitler lustig?",
+        "optionen": [
+          "„Lichter der Großstadt“",
+          "„Goldrausch“",
+          "„Der große Diktator“",
+          "„Moderne Zeiten“"
+        ],
+        "richtig": 2,
+        "zusatz": "Es war Chaplins erster echter Tonfilm; seine Schlussrede gilt als einer der berühmtesten Filmmonologe."
+      },
+      {
+        "frage": "In welchem Film kocht und isst der hungrige Tramp einen Schuh?",
+        "optionen": [
+          "„Der Zirkus“",
+          "„Lichter der Großstadt“",
+          "„Der große Diktator“",
+          "„Goldrausch“"
+        ],
+        "richtig": 3,
+        "zusatz": "Der Schuh für die Szene war aus Lakritz gemacht."
+      }
+    ]
+  },
+  {
+    "id": "fg-000851",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Elton John",
+    "thema": "Elton John",
+    "fragen": [
+      {
+        "frage": "Welches Lied sang Elton John in neuer Fassung bei der Trauerfeier für Prinzessin Diana?",
+        "optionen": ["„Candle in the Wind“", "„Your Song“", "„Rocket Man“", "„Sacrifice“"],
+        "richtig": 0,
+        "zusatz": "Die Neufassung wurde zu einer der meistverkauften Singles aller Zeiten."
+      },
+      {
+        "frage": "Für welchen Disney-Film schrieb Elton John die Songs?",
+        "optionen": [
+          "„Aladdin“",
+          "„Der König der Löwen“",
+          "„Die Schöne und das Biest“",
+          "„Arielle, die Meerjungfrau“"
+        ],
+        "richtig": 1,
+        "zusatz": "Die Texte stammen von Tim Rice; „Can You Feel the Love Tonight“ gewann den Oscar."
+      },
+      {
+        "frage": "Mit welchem Texter arbeitet Elton John seit über fünfzig Jahren zusammen?",
+        "optionen": ["Tim Rice", "Paul McCartney", "Bernie Taupin", "Burt Bacharach"],
+        "richtig": 2,
+        "zusatz": "Meist schreibt Taupin zuerst den Text, und Elton John komponiert dann die Musik dazu."
+      }
+    ]
+  },
+  {
+    "id": "fg-000852",
+    "spiel": "fachgebiet",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Die Toten Hosen; Die Ärzte",
+    "thema": "Die Toten Hosen und Die Ärzte",
+    "fragen": [
+      {
+        "frage": "Aus welcher Stadt kommen Die Toten Hosen?",
+        "optionen": ["Köln", "Essen", "Dortmund", "Düsseldorf"],
+        "richtig": 3,
+        "zusatz": "Sänger Campino ist nicht nur Fortuna-Fan, sondern auch bekennender Anhänger des FC Liverpool."
+      },
+      {
+        "frage": "Wie heißt der Sänger der Toten Hosen?",
+        "optionen": ["Farin Urlaub", "Campino", "Bela B.", "Rod González"],
+        "richtig": 1,
+        "zusatz": "Farin Urlaub, Bela B. und Rod González sind dagegen Die Ärzte."
+      },
+      {
+        "frage": "Wie nennen sich Die Ärzte selbst gern augenzwinkernd?",
+        "optionen": [
+          "„Die lauteste Band der Welt“",
+          "„Die Könige des Punk“",
+          "„Die beste Band der Welt“",
+          "„Die Band ohne Namen“"
+        ],
+        "richtig": 2,
+        "zusatz": "Die Ärzte stammen aus Berlin; ihr Lied „Schrei nach Liebe“ richtet sich gegen Neonazis."
+      }
+    ]
+  },
+  {
+    "id": "fg-000853",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Edvard Munch; Der Schrei",
+    "thema": "Edvard Munch",
+    "fragen": [
+      {
+        "frage": "Wie heißt Munchs berühmtes Bild einer Gestalt, die auf einer Brücke die Hände an den Kopf legt?",
+        "optionen": ["„Der Kuss“", "„Melancholie“", "„Die Angst“", "„Der Schrei“"],
+        "richtig": 3,
+        "zusatz": "Es gibt mehrere Fassungen; zwei davon wurden in Oslo gestohlen und später wiedergefunden."
+      },
+      {
+        "frage": "Aus welchem Land stammte Edvard Munch?",
+        "optionen": ["Norwegen", "Schweden", "Dänemark", "Finnland"],
+        "richtig": 0,
+        "zusatz": "In Oslo ist ihm ein eigenes großes Museum am Hafen gewidmet."
+      },
+      {
+        "frage": "Als Wegbereiter welcher Kunstrichtung gilt Munch?",
+        "optionen": ["Kubismus", "Expressionismus", "Barock", "Pop-Art"],
+        "richtig": 1,
+        "zusatz": "In Berlin löste er einen Skandal aus: Eine Ausstellung seiner Bilder wurde nach wenigen Tagen geschlossen."
+      }
+    ]
+  },
+  {
+    "id": "fg-000854",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Friedrich Schiller",
+    "thema": "Friedrich Schiller",
+    "fragen": [
+      {
+        "frage": "Welches Schiller-Drama handelt vom Schweizer Freiheitshelden mit der Armbrust?",
+        "optionen": ["„Die Räuber“", "„Don Karlos“", "„Wilhelm Tell“", "„Egmont“"],
+        "richtig": 2,
+        "zusatz": "Berühmt ist der Apfelschuss: Tell muss einen Apfel vom Kopf seines Sohnes schießen."
+      },
+      {
+        "frage": "Welches Schiller-Gedicht vertonte Beethoven im Schlusssatz seiner 9. Sinfonie?",
+        "optionen": ["„An die Freude“", "„Die Glocke“", "„Der Handschuh“", "„Die Bürgschaft“"],
+        "richtig": 0,
+        "zusatz": "Die Melodie ist heute die Hymne der Europäischen Union – offiziell allerdings ohne Text."
+      },
+      {
+        "frage": "In welcher Stadt stehen Goethe und Schiller als Doppeldenkmal vor dem Theater?",
+        "optionen": ["Jena", "Weimar", "Leipzig", "Frankfurt am Main"],
+        "richtig": 1,
+        "zusatz": "Abgüsse des Denkmals stehen auch in den USA, etwa im Golden Gate Park in San Francisco."
+      }
+    ]
+  },
+  {
+    "id": "fg-000855",
+    "spiel": "fachgebiet",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Die Schatzinsel; Robinson Crusoe; Tom Sawyers Abenteuer",
+    "thema": "Abenteuerromane",
+    "fragen": [
+      {
+        "frage": "Wer schrieb den Piratenroman „Die Schatzinsel“?",
+        "optionen": ["Daniel Defoe", "Jonathan Swift", "Robert Louis Stevenson", "Mark Twain"],
+        "richtig": 2,
+        "zusatz": "Von Stevenson stammt auch „Der seltsame Fall des Dr. Jekyll und Mr. Hyde“."
+      },
+      {
+        "frage": "Wie nennt Robinson Crusoe seinen Gefährten auf der Insel?",
+        "optionen": ["Sonntag", "Montag", "Samstag", "Freitag"],
+        "richtig": 3,
+        "zusatz": "Robinson gibt ihm den Namen des Wochentags, an dem er ihn gerettet hat."
+      },
+      {
+        "frage": "Mit welchem Freund erlebt Tom Sawyer seine Abenteuer am Mississippi?",
+        "optionen": ["Huckleberry Finn", "Jim Hawkins", "David Balfour", "Oliver Twist"],
+        "richtig": 0,
+        "zusatz": "Jim Hawkins ist der junge Held der „Schatzinsel“, David Balfour stammt aus Stevensons „Entführt“."
+      }
+    ]
+  },
+  {
+    "id": "fg-000856",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Star Trek",
+    "thema": "Star Trek",
+    "fragen": [
+      {
+        "frage": "Wie heißt der Captain der ersten „Raumschiff Enterprise“-Serie?",
+        "optionen": ["Jean-Luc Picard", "James T. Kirk", "Kathryn Janeway", "Benjamin Sisko"],
+        "richtig": 1,
+        "zusatz": "Kirk-Darsteller William Shatner flog als 90-Jähriger tatsächlich ins All."
+      },
+      {
+        "frage": "Welchem Volk gehört Mr. Spock zur Hälfte an?",
+        "optionen": ["Den Klingonen", "Den Romulanern", "Den Bajoranern", "Den Vulkaniern"],
+        "richtig": 3,
+        "zusatz": "Zum vulkanischen Gruß mit gespreizten Fingern gehört der Satz „Lebe lang und in Frieden“."
+      },
+      {
+        "frage": "Welche Wesen verkünden in Star Trek: „Widerstand ist zwecklos“?",
+        "optionen": ["Die Borg", "Die Ferengi", "Die Cardassianer", "Die Klingonen"],
+        "richtig": 0,
+        "zusatz": "Die Borg leben als Kollektiv und machen andere Völker zu einem Teil von sich – sie „assimilieren“ sie."
+      }
+    ]
+  },
+  {
+    "id": "fg-000857",
+    "spiel": "fachgebiet",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Karl-May-Filme",
+    "thema": "Die Karl-May-Filme",
+    "fragen": [
+      {
+        "frage": "Wer spielte Winnetou in den Karl-May-Filmen der Sechzigerjahre?",
+        "optionen": ["Lex Barker", "Pierre Brice", "Gojko Mitić", "Stewart Granger"],
+        "richtig": 1,
+        "zusatz": "Lex Barker war Old Shatterhand; Gojko Mitić spielte die Häuptlinge in den Western der DEFA."
+      },
+      {
+        "frage": "In welchem Land entstanden die meisten dieser Karl-May-Filme?",
+        "optionen": ["In Spanien", "In Kanada", "Im damaligen Jugoslawien", "In Österreich"],
+        "richtig": 2,
+        "zusatz": "Viele Szenen wurden im heutigen Kroatien gedreht, etwa an den Plitvicer Seen."
+      },
+      {
+        "frage": "Wie heißt Winnetous Pferd?",
+        "optionen": ["Hatatitla", "Rih", "Fury", "Iltschi"],
+        "richtig": 3,
+        "zusatz": "Iltschi bedeutet „Wind“; Old Shatterhands Pferd Hatatitla heißt übersetzt „Blitz“."
+      }
+    ]
+  },
+  {
+    "id": "fg-000858",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Volleyball; Feldhockey; Wasserball",
+    "thema": "Mannschaftsstärken",
+    "fragen": [
+      {
+        "frage": "Wie viele Spieler stehen beim Hallenvolleyball pro Mannschaft gleichzeitig auf dem Feld?",
+        "optionen": ["6", "5", "7", "8"],
+        "richtig": 0,
+        "zusatz": "Beim Beachvolleyball sind es dagegen nur zwei pro Team, und es gibt keine Auswechselspieler."
+      },
+      {
+        "frage": "Wie viele Spieler hat eine Feldhockey-Mannschaft auf dem Platz, den Torwart eingerechnet?",
+        "optionen": ["9", "11", "10", "12"],
+        "richtig": 1,
+        "zusatz": "Im Feldhockey darf man den Ball nicht mit der gewölbten Rückseite des Schlägers spielen."
+      },
+      {
+        "frage": "Wie viele Spieler einer Mannschaft sind beim Wasserball gleichzeitig im Becken, den Torwart eingerechnet?",
+        "optionen": ["6", "5", "7", "8"],
+        "richtig": 2,
+        "zusatz": "Feldspieler dürfen den Ball beim Wasserball nur mit einer Hand fassen, der Torwart mit beiden."
+      }
+    ]
+  },
+  {
+    "id": "fg-000859",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Usain Bolt; Gerd Müller; Steffi Graf",
+    "stand": 2026,
+    "thema": "Rekorde im Sport",
+    "fragen": [
+      {
+        "frage": "Wer hält den Weltrekord im 100-Meter-Lauf der Männer?",
+        "optionen": ["Carl Lewis", "Asafa Powell", "Tyson Gay", "Usain Bolt"],
+        "richtig": 3,
+        "zusatz": "Bolt lief die 9,58 Sekunden bei der Weltmeisterschaft in Berlin."
+      },
+      {
+        "frage": "Welcher Spieler hat die meisten Tore in der Geschichte der Fußball-Bundesliga erzielt?",
+        "optionen": ["Gerd Müller", "Robert Lewandowski", "Klaus Fischer", "Jupp Heynckes"],
+        "richtig": 0,
+        "zusatz": "Gerd Müller kam auf 365 Bundesliga-Tore, alle für den FC Bayern München."
+      },
+      {
+        "frage": "Welche Tennisspielerin gewann in einem Jahr alle vier Grand-Slam-Turniere und dazu Olympiagold?",
+        "optionen": ["Martina Navrátilová", "Steffi Graf", "Serena Williams", "Monica Seles"],
+        "richtig": 1,
+        "zusatz": "Außer ihr gelang dieser „Golden Slam“ in einem Kalenderjahr im Einzel bisher nur im Rollstuhltennis."
+      }
+    ]
+  },
+  {
+    "id": "fg-000860",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Eisstockschießen; Curling; Bobsport",
+    "thema": "Auf Eis und Schnee",
+    "fragen": [
+      {
+        "frage": "Welche dem Curling ähnliche Sportart ist vor allem in Bayern und Österreich beliebt?",
+        "optionen": ["Kegeln", "Boccia", "Eisstockschießen", "Shuffleboard"],
+        "richtig": 2,
+        "zusatz": "Eisstockschießen geht auch im Sommer: Dann gleiten die Stöcke mit einer anderen Laufsohle über Asphalt."
+      },
+      {
+        "frage": "Wie heißt beim Curling der Zielkreis, in dem die Steine liegen bleiben sollen?",
+        "optionen": ["Nest", "Topf", "Hof", "Haus"],
+        "richtig": 3,
+        "zusatz": "Curlingsteine bestehen aus Granit, viele davon stammen von der schottischen Insel Ailsa Craig."
+      },
+      {
+        "frage": "Wie viele Sportler sitzen im großen Bob bei Olympischen Winterspielen?",
+        "optionen": ["4", "3", "5", "6"],
+        "richtig": 0,
+        "zusatz": "Der Bremser springt als Letzter in den Bob und bremst erst nach der Ziellinie."
+      }
+    ]
+  },
+  {
+    "id": "fg-000861",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Tischtennis; Badminton; Squash",
+    "thema": "Kleine Bälle, schnelle Schläger",
+    "fragen": [
+      {
+        "frage": "Bis wie viele Punkte wird ein Satz im Tischtennis nach den heutigen Regeln gespielt?",
+        "optionen": ["15", "11", "21", "10"],
+        "richtig": 1,
+        "zusatz": "Früher ging ein Satz bis 21 Punkte. Bei 10:10 braucht man heute zwei Punkte Vorsprung."
+      },
+      {
+        "frage": "Welches Sportgerät erreicht nach Messungen die höchste Geschwindigkeit aller Schlägersportarten?",
+        "optionen": ["Tennisball", "Squashball", "Federball", "Tischtennisball"],
+        "richtig": 2,
+        "zusatz": "Beim Badminton wurden Schmetterbälle mit über 400 km/h gemessen, er bremst aber auch sehr schnell ab."
+      },
+      {
+        "frage": "Wogegen schlägt man den Ball beim Squash?",
+        "optionen": ["über ein Netz", "durch einen Ring", "auf eine Platte", "gegen eine Wand"],
+        "richtig": 3,
+        "zusatz": "Squashbälle müssen vor dem Spiel warm gespielt werden, sonst springen sie kaum."
+      }
+    ]
+  },
+  {
+    "id": "fg-000862",
+    "spiel": "fachgebiet",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Juventus Turin; Real Madrid; Ajax Amsterdam",
+    "thema": "Europas große Fußballvereine",
+    "fragen": [
+      {
+        "frage": "In welcher Stadt ist der Fußballverein Juventus zu Hause?",
+        "optionen": ["Turin", "Mailand", "Genua", "Neapel"],
+        "richtig": 0,
+        "zusatz": "Juventus heißt übersetzt „Jugend“, gegründet wurde der Verein von Schülern."
+      },
+      {
+        "frage": "Welcher Verein trägt den Spitznamen „Die Königlichen“?",
+        "optionen": ["FC Barcelona", "Real Madrid", "Atlético Madrid", "FC Sevilla"],
+        "richtig": 1,
+        "zusatz": "Der Zusatz „Real“ heißt „königlich“, König Alfons XIII. verlieh ihn dem Verein im Jahr 1920."
+      },
+      {
+        "frage": "Aus welcher Stadt kommt der Fußballverein Ajax?",
+        "optionen": ["Rotterdam", "Eindhoven", "Amsterdam", "Utrecht"],
+        "richtig": 2,
+        "zusatz": "Der Verein ist nach dem griechischen Sagenhelden Aias benannt, dessen Kopf auch im Wappen steht."
+      }
+    ]
+  },
+  {
+    "id": "fg-000863",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Gulasch; Hummus; Pizza Margherita",
+    "thema": "Klassiker der Weltküche",
+    "fragen": [
+      {
+        "frage": "Aus welchem Land stammt das Gulasch ursprünglich?",
+        "optionen": ["Österreich", "Tschechien", "Polen", "Ungarn"],
+        "richtig": 3,
+        "zusatz": "„Gulyás“ heißt auf Ungarisch Rinderhirte, die Hirten kochten das Gericht im Kessel."
+      },
+      {
+        "frage": "Was ist die Hauptzutat von Hummus?",
+        "optionen": ["Kichererbsen", "Linsen", "Auberginen", "weiße Bohnen"],
+        "richtig": 0,
+        "zusatz": "Neben Kichererbsen gehört Tahin, eine Paste aus Sesam, in klassischen Hummus."
+      },
+      {
+        "frage": "In welcher Stadt wurde der Legende nach die Pizza Margherita erfunden?",
+        "optionen": ["Rom", "Neapel", "Mailand", "Palermo"],
+        "richtig": 1,
+        "zusatz": "Sie soll nach Königin Margherita benannt sein, die Farben erinnern an die Flagge Italiens."
+      }
+    ]
+  },
+  {
+    "id": "fg-000864",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Mojito; Guacamole; Tofu",
+    "thema": "Was steckt drin?",
+    "fragen": [
+      {
+        "frage": "Welche Spirituose gehört in einen klassischen Mojito?",
+        "optionen": ["Gin", "Wodka", "weißer Rum", "Tequila"],
+        "richtig": 2,
+        "zusatz": "Der Mojito stammt aus Kuba, neben Rum gehören Minze, Limette, Zucker und Soda hinein."
+      },
+      {
+        "frage": "Was ist die Hauptzutat der mexikanischen Guacamole?",
+        "optionen": ["Tomate", "grüne Paprika", "Limette", "Avocado"],
+        "richtig": 3,
+        "zusatz": "Der Name kommt aus dem Nahuatl, der Sprache der Azteken, und heißt etwa „Avocadosoße“."
+      },
+      {
+        "frage": "Woraus wird Tofu hergestellt?",
+        "optionen": ["Sojabohnen", "Reis", "Kichererbsen", "Weizen"],
+        "richtig": 0,
+        "zusatz": "Tofu entsteht ähnlich wie Käse: Sojamilch wird zum Gerinnen gebracht und dann gepresst."
+      }
+    ]
+  },
+  {
+    "id": "fg-000865",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Latte macchiato; Caffè Americano; Cappuccino",
+    "thema": "Im Café",
+    "fragen": [
+      {
+        "frage": "Was bedeutet das italienische Wort „latte“?",
+        "optionen": ["Kaffee", "Milch", "Schaum", "Tasse"],
+        "richtig": 1,
+        "zusatz": "Wer in Italien nur „Latte“ bestellt, bekommt deshalb oft einfach ein Glas Milch."
+      },
+      {
+        "frage": "Wie heißt ein Espresso, der mit heißem Wasser verlängert wird?",
+        "optionen": ["Ristretto", "Lungo", "Americano", "Cortado"],
+        "richtig": 2,
+        "zusatz": "Beim Lungo läuft dagegen mehr Wasser durch das Kaffeepulver, er wird nicht nachträglich verdünnt."
+      },
+      {
+        "frage": "Wonach ist der Cappuccino benannt?",
+        "optionen": [
+          "nach einer Stadt in Umbrien",
+          "nach seinem Erfinder",
+          "nach der Form der Tasse",
+          "nach der Kutte der Kapuziner"
+        ],
+        "richtig": 3,
+        "zusatz": "Die braune Farbe des Getränks erinnerte an die Ordenstracht der Kapuzinermönche."
+      }
+    ]
+  },
+  {
+    "id": "fg-000866",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Banane; Erdbeere; Calvados; Echte Dattelpalme",
+    "thema": "Obst mit Überraschungen",
+    "fragen": [
+      {
+        "frage": "Welche dieser Früchte ist botanisch gesehen eine Beere?",
+        "optionen": ["Banane", "Erdbeere", "Himbeere", "Brombeere"],
+        "richtig": 0,
+        "zusatz": "Erdbeeren sind botanisch Sammelnussfrüchte: Die eigentlichen Früchte sind die kleinen Kerne außen."
+      },
+      {
+        "frage": "Aus welchem Obst wird der französische Brand Calvados hergestellt?",
+        "optionen": ["Birnen", "Äpfel", "Pflaumen", "Kirschen"],
+        "richtig": 1,
+        "zusatz": "Calvados stammt aus der Normandie und ist nach einem Département dort benannt."
+      },
+      {
+        "frage": "Welche dieser Früchte wächst an einer Palme?",
+        "optionen": ["Feige", "Mango", "Dattel", "Papaya"],
+        "richtig": 2,
+        "zusatz": "Dattelpalmen gehören zu den ältesten Kulturpflanzen, im Orient baut man sie seit Jahrtausenden an."
+      }
+    ]
+  },
+  {
+    "id": "fg-000867",
+    "spiel": "fachgebiet",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Aachener Printen; Nürnberger Lebkuchen; Spätzle",
+    "thema": "Spezialitäten aus deutschen Städten",
+    "fragen": [
+      {
+        "frage": "Aus welcher Stadt kommen die Printen, ein würziges Gebäck?",
+        "optionen": ["Lübeck", "Bremen", "Kassel", "Aachen"],
+        "richtig": 3,
+        "zusatz": "„Aachener Printen“ ist eine geschützte Herkunftsangabe der EU, sie müssen aus der Region stammen."
+      },
+      {
+        "frage": "Welche Stadt ist besonders für ihre Lebkuchen berühmt?",
+        "optionen": ["Nürnberg", "Würzburg", "Regensburg", "Augsburg"],
+        "richtig": 0,
+        "zusatz": "Elisenlebkuchen, die beste Sorte, enthalten kaum oder gar kein Mehl, dafür viele Nüsse."
+      },
+      {
+        "frage": "Aus welcher Region stammen die Spätzle?",
+        "optionen": ["Franken", "Schwaben", "Westfalen", "Ostfriesland"],
+        "richtig": 1,
+        "zusatz": "Spätzle werden traditionell vom Brett geschabt, also direkt ins kochende Wasser gestrichen."
+      }
+    ]
+  },
+  {
+    "id": "fg-000868",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Alexander Graham Bell; Carl Benz; Thomas Alva Edison",
+    "thema": "Große Erfindungen",
+    "fragen": [
+      {
+        "frage": "Wer meldete das Telefon in den USA zum Patent an und gilt dort als sein Erfinder?",
+        "optionen": ["Thomas Edison", "Nikola Tesla", "Alexander Graham Bell", "Samuel Morse"],
+        "richtig": 2,
+        "zusatz": "Schon vor Bell hatte der Deutsche Philipp Reis einen Apparat gebaut, der Töne übertragen konnte."
+      },
+      {
+        "frage": "Wer baute den ersten praxistauglichen Kraftwagen mit Verbrennungsmotor, den Patent-Motorwagen?",
+        "optionen": ["Gottlieb Daimler", "Rudolf Diesel", "Henry Ford", "Carl Benz"],
+        "richtig": 3,
+        "zusatz": "Seine Frau Bertha Benz machte damit die erste lange Überlandfahrt, von Mannheim nach Pforzheim."
+      },
+      {
+        "frage": "Wer machte die Glühbirne alltagstauglich und baute dazu ein Stromnetz auf?",
+        "optionen": ["Thomas Edison", "Werner von Siemens", "Nikola Tesla", "Michael Faraday"],
+        "richtig": 0,
+        "zusatz": "Edisons erste Kraftwerke lieferten Gleichstrom, durchgesetzt hat sich später der Wechselstrom."
+      }
+    ]
+  },
+  {
+    "id": "fg-000869",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Universal Serial Bus; Global Positioning System; Leuchtdiode",
+    "thema": "Kürzel aus der Technik",
+    "fragen": [
+      {
+        "frage": "Wofür steht das „U“ in USB?",
+        "optionen": ["Unit", "Universal", "User", "Ultra"],
+        "richtig": 1,
+        "zusatz": "USB heißt „Universal Serial Bus“, die ersten Geräte damit kamen Ende der 1990er auf den Markt."
+      },
+      {
+        "frage": "Wofür steht die Abkürzung GPS?",
+        "optionen": [
+          "General Position Service",
+          "Global Pilot Signal",
+          "Global Positioning System",
+          "Ground Position Sensor"
+        ],
+        "richtig": 2,
+        "zusatz": "GPS wurde vom US-Militär aufgebaut, ein Empfänger braucht Signale von mindestens vier Satelliten."
+      },
+      {
+        "frage": "Was bedeutet das „D“ in LED?",
+        "optionen": ["Display", "Digital", "Draht", "Diode"],
+        "richtig": 3,
+        "zusatz": "LED steht für „Light Emitting Diode“, also Leuchtdiode. Blaue LEDs brachten 2014 einen Physik-Nobelpreis."
+      }
+    ]
+  },
+  {
+    "id": "fg-000870",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Netzspannung; Watt (Einheit); Fehlerstromschutzschalter",
+    "thema": "Strom zu Hause",
+    "fragen": [
+      {
+        "frage": "Welche Spannung liefert eine normale Steckdose in Deutschland?",
+        "optionen": ["230 Volt", "110 Volt", "400 Volt", "12 Volt"],
+        "richtig": 0,
+        "zusatz": "In den USA sind es nur etwa 120 Volt, deshalb brauchen manche Geräte dort einen Spannungswandler."
+      },
+      {
+        "frage": "In welcher Einheit gibt man die Leistung eines Föhns oder Staubsaugers an?",
+        "optionen": ["Volt", "Watt", "Ampere", "Ohm"],
+        "richtig": 1,
+        "zusatz": "Die Einheit ist nach James Watt benannt, der die Dampfmaschine entscheidend verbesserte."
+      },
+      {
+        "frage": "Wie heißt der Schalter im Sicherungskasten, der bei einem Fehlerstrom sofort den Strom abschaltet?",
+        "optionen": ["Relais", "Dimmer", "FI-Schalter", "Trafo"],
+        "richtig": 2,
+        "zusatz": "Er vergleicht den Strom, der hin- und zurückfließt. Fehlt etwas, fließt er womöglich durch einen Menschen."
+      }
+    ]
+  },
+  {
+    "id": "fg-000871",
+    "spiel": "fachgebiet",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Tux (Maskottchen); Microsoft; Random-Access Memory",
+    "thema": "Rund um den Computer",
+    "fragen": [
+      {
+        "frage": "Welches Betriebssystem hat einen Pinguin als Maskottchen?",
+        "optionen": ["Windows", "macOS", "Android", "Linux"],
+        "richtig": 3,
+        "zusatz": "Der Pinguin heißt Tux. Linux-Erfinder Linus Torvalds soll im Zoo von einem Pinguin gebissen worden sein."
+      },
+      {
+        "frage": "Mit wem gründete Bill Gates die Firma Microsoft?",
+        "optionen": ["Paul Allen", "Steve Jobs", "Steve Wozniak", "Larry Page"],
+        "richtig": 0,
+        "zusatz": "Gegründet wurde Microsoft in Albuquerque in New Mexico, erst später zog die Firma in die Gegend von Seattle."
+      },
+      {
+        "frage": "Was ist mit „RAM“ bei einem Computer gemeint?",
+        "optionen": ["Festplatte", "Arbeitsspeicher", "Grafikkarte", "Netzteil"],
+        "richtig": 1,
+        "zusatz": "Was im Arbeitsspeicher steht, ist beim Ausschalten weg, deshalb muss man Dateien speichern."
+      }
+    ]
+  },
+  {
+    "id": "fg-000872",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Straßenverkehrs-Ordnung (StVO)",
+    "thema": "Schilder an der Straße",
+    "fragen": [
+      {
+        "frage": "Welche Farbe haben Wegweiser an Bundesstraßen in Deutschland?",
+        "optionen": ["Blau", "Grün", "Gelb", "Weiß"],
+        "richtig": 2,
+        "zusatz": "Autobahnschilder sind blau, Hinweise auf Sehenswürdigkeiten braun."
+      },
+      {
+        "frage": "Was zeigt ein rundes blaues Schild mit einem weißen Fahrrad an?",
+        "optionen": [
+          "ein Radfahrverbot",
+          "einen Fahrradverleih",
+          "eine Fahrradstraße",
+          "einen Radweg"
+        ],
+        "richtig": 3,
+        "zusatz": "Ist ein solches Schild aufgestellt, müssen Radfahrer diesen Radweg grundsätzlich auch benutzen."
+      },
+      {
+        "frage": "Wie schnell darf man mit dem Auto innerorts in Deutschland höchstens fahren, wenn kein Schild etwas anderes sagt?",
+        "optionen": ["50 km/h", "30 km/h", "60 km/h", "40 km/h"],
+        "richtig": 0,
+        "zusatz": "Außerorts liegt die Grenze für Autos bei 100 km/h, auf Autobahnen gilt eine Richtgeschwindigkeit von 130."
+      }
+    ]
+  },
+  {
+    "id": "fg-000873",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Textilkennzeichnung (Pflegesymbole, GINETEX)",
+    "thema": "Waschen und Pflegen",
+    "fragen": [
+      {
+        "frage": "Wofür steht auf dem Pflegeetikett das Symbol mit einem Bottich?",
+        "optionen": ["Bügeln", "Waschen", "Bleichen", "Trocknen"],
+        "richtig": 1,
+        "zusatz": "Die Zahl im Bottich gibt die höchste erlaubte Waschtemperatur in Grad Celsius an."
+      },
+      {
+        "frage": "Was bedeutet auf dem Pflegeetikett ein Kreis in einem Quadrat?",
+        "optionen": ["Bügeln", "Reinigung", "Trockner", "Waschmaschine"],
+        "richtig": 2,
+        "zusatz": "Ein einfacher Kreis ohne Quadrat steht dagegen für die professionelle Reinigung."
+      },
+      {
+        "frage": "Welches Pflegesymbol hat die Form eines Dreiecks?",
+        "optionen": ["Trocknen", "Bügeln", "Schleudern", "Bleichen"],
+        "richtig": 3,
+        "zusatz": "Ist das Dreieck durchgestrichen, darf das Kleidungsstück nicht gebleicht werden."
+      }
+    ]
+  },
+  {
+    "id": "fg-000874",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Verpackungsgesetz; Wikipedia: Einwegpfand",
+    "stand": 2026,
+    "thema": "Mülltrennung und Pfand",
+    "fragen": [
+      {
+        "frage": "Wie hoch ist in Deutschland das Pfand auf eine Einweg-Plastikflasche?",
+        "optionen": ["25 Cent", "8 Cent", "15 Cent", "50 Cent"],
+        "richtig": 0,
+        "zusatz": "Mehrwegflaschen aus Glas bringen meist nur 8 oder 15 Cent Pfand zurück."
+      },
+      {
+        "frage": "In welchen Glascontainer gehört blaues Glas?",
+        "optionen": ["Weißglas", "Grünglas", "Braunglas", "Restmüll"],
+        "richtig": 1,
+        "zusatz": "Grünglas verträgt etwas Fremdfarbe am besten, darum gehören auch rote und blaue Flaschen hinein."
+      },
+      {
+        "frage": "Was gehört in Deutschland in die Gelbe Tonne oder den Gelben Sack?",
+        "optionen": ["Zeitungen", "Essensreste", "Verpackungen", "Altglas"],
+        "richtig": 2,
+        "zusatz": "Meist zählt, ob es eine Verpackung ist, nicht das Material: Plastikspielzeug gehört dann nicht hinein."
+      }
+    ]
+  },
+  {
+    "id": "fg-000875",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Kultusministerkonferenz; Wikipedia: Grundschule",
+    "thema": "Schule in Deutschland",
+    "fragen": [
+      {
+        "frage": "In welchem Bundesland dauert die Grundschule regulär sechs Jahre?",
+        "optionen": ["Bayern", "Hessen", "Sachsen", "Berlin"],
+        "richtig": 3,
+        "zusatz": "Auch in Brandenburg dauert die Grundschule sechs Jahre, sonst sind es meist vier."
+      },
+      {
+        "frage": "Welche Note heißt in Deutschland „ausreichend“?",
+        "optionen": ["4", "3", "5", "2"],
+        "richtig": 0,
+        "zusatz": "Die Sechs heißt „ungenügend“, eine Fünf „mangelhaft“."
+      },
+      {
+        "frage": "Wer ist in Deutschland für die Schulen zuständig?",
+        "optionen": ["der Bund", "die Bundesländer", "die Europäische Union", "die Landkreise"],
+        "richtig": 1,
+        "zusatz": "Weil Bildung Ländersache ist, unterscheiden sich Ferien, Lehrpläne und Abschlüsse je nach Land."
+      }
+    ]
+  },
+  {
+    "id": "fg-000876",
+    "spiel": "fachgebiet",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden; Wikipedia: Scheinanglizismus",
+    "thema": "Falsches Englisch",
+    "fragen": [
+      {
+        "frage": "Wie sagt man in England zu einem „Handy“?",
+        "optionen": ["handy phone", "pocket phone", "mobile phone", "walking phone"],
+        "richtig": 2,
+        "zusatz": "Im Englischen ist „handy“ ein Adjektiv und heißt etwa „praktisch“, „griffbereit“ oder „geschickt“."
+      },
+      {
+        "frage": "Was meint ein Deutscher mit „Beamer“, was auf Englisch anders heißt?",
+        "optionen": ["Bildschirm", "Lautsprecher", "Laserpointer", "Projektor"],
+        "richtig": 3,
+        "zusatz": "Auf Englisch sagt man „projector“. Im britischen Slang ist ein „Beamer“ sogar ein BMW."
+      },
+      {
+        "frage": "Wie heißt ein „Oldtimer“, also ein altes Auto, auf Englisch?",
+        "optionen": ["vintage car", "old timer car", "retro car", "senior car"],
+        "richtig": 0,
+        "zusatz": "Ein „old-timer“ ist auf Englisch eher ein alter Hase, also ein erfahrener älterer Mensch."
+      }
+    ]
+  },
+  {
+    "id": "fg-000877",
+    "spiel": "fachgebiet",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Oxford English Dictionary; Wikipedia: Liste deutscher Wörter im Englischen",
+    "thema": "Deutsch in aller Welt",
+    "fragen": [
+      {
+        "frage": "Welches deutsche Wort für Reiselust benutzen auch Englischsprachige?",
+        "optionen": ["Fernweh", "Wanderlust", "Reiselust", "Heimweh"],
+        "richtig": 1,
+        "zusatz": "Im Deutschen klingt „Wanderlust“ eher altmodisch, im Englischen wird das Wort dagegen gern benutzt."
+      },
+      {
+        "frage": "Welches deutsche Wort steht im Englischen für eine Einrichtung für kleine Kinder?",
+        "optionen": ["Kinderhaus", "Kita", "Kindergarten", "Spielgruppe"],
+        "richtig": 2,
+        "zusatz": "Friedrich Fröbel prägte den Begriff im 19. Jahrhundert für seine Einrichtung in Thüringen."
+      },
+      {
+        "frage": "Welches deutsche Wort nutzen Englischsprachige für jemanden, der einer anderen Person zum Verwechseln ähnlich sieht?",
+        "optionen": ["Zwilling", "Spiegelbild", "Ebenbild", "Doppelgänger"],
+        "richtig": 3,
+        "zusatz": "Im Englischen wird das Wort oft ohne Umlaut geschrieben, also „doppelganger“."
+      }
+    ]
+  },
+  {
+    "id": "fg-000878",
+    "spiel": "fachgebiet",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden; Wikipedia: Synonym; Antonym; Onomatopoesie",
+    "thema": "Fachbegriffe der Sprache",
+    "fragen": [
+      {
+        "frage": "Wie nennt man ein Wort mit (fast) gleicher Bedeutung wie ein anderes, etwa „Samstag“ und „Sonnabend“?",
+        "optionen": ["Synonym", "Antonym", "Homonym", "Akronym"],
+        "richtig": 0,
+        "zusatz": "Echte Synonyme sind selten: Meist unterscheiden sich Wörter doch in Stil oder Region."
+      },
+      {
+        "frage": "Wie heißt ein Wort mit gegenteiliger Bedeutung, etwa „heiß“ zu „kalt“?",
+        "optionen": ["Synonym", "Antonym", "Pseudonym", "Anagramm"],
+        "richtig": 1,
+        "zusatz": "Das Wort kommt aus dem Griechischen: „anti“ heißt gegen, „onoma“ heißt Name."
+      },
+      {
+        "frage": "Wie nennt man es, wenn ein Wort ein Geräusch nachahmt, etwa „Kuckuck“ oder „zischen“?",
+        "optionen": ["Alliteration", "Metapher", "Lautmalerei", "Ellipse"],
+        "richtig": 2,
+        "zusatz": "Tierlaute klingen je nach Sprache verschieden: Ein Hahn ruft auf Englisch „cock-a-doodle-doo“."
+      }
+    ]
+  },
+  {
+    "id": "fg-000879",
+    "spiel": "fachgebiet",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden: Redewendungen",
+    "thema": "Sprichwörter vollenden",
+    "fragen": [
+      {
+        "frage": "Wie geht das Sprichwort weiter: „Steter Tropfen …“?",
+        "optionen": ["füllt das Fass", "löscht den Durst", "macht den Bach", "höhlt den Stein"],
+        "richtig": 3,
+        "zusatz": "Schon der römische Dichter Ovid schrieb, dass der Tropfen den Stein höhlt."
+      },
+      {
+        "frage": "Wie endet das Sprichwort „Was man nicht im Kopf hat, …“?",
+        "optionen": [
+          "hat man in den Beinen",
+          "muss man aufschreiben",
+          "fehlt einem nicht",
+          "lernt man nie"
+        ],
+        "richtig": 0,
+        "zusatz": "Gemeint ist, dass man für Vergessenes oft zusätzliche Wege laufen muss."
+      },
+      {
+        "frage": "Wie geht das Sprichwort weiter: „Ein Unglück kommt …“?",
+        "optionen": ["immer zu spät", "selten allein", "nie ohne Grund", "oft unverhofft"],
+        "richtig": 1,
+        "zusatz": "Ein ähnliches Sprichwort gibt es im Englischen: „It never rains but it pours“."
+      }
+    ]
+  },
+  {
+    "id": "fg-000880",
+    "spiel": "fachgebiet",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Unternehmensangaben von Haribo, Aldi und Audi",
+    "thema": "Woher Firmennamen kommen",
+    "fragen": [
+      {
+        "frage": "Wofür steht der Firmenname Haribo?",
+        "optionen": [
+          "Harald Ritter Bochum",
+          "Haus Riegel Bonn",
+          "Hans Riegel Bonn",
+          "Hanno Richter Bonn"
+        ],
+        "richtig": 2,
+        "zusatz": "Hans Riegel gründete die Firma 1920 in Bonn. Heute sitzt Haribo in Grafschaft bei Bonn."
+      },
+      {
+        "frage": "Wofür steht der Name des Discounters Aldi?",
+        "optionen": ["Allgemeiner Discount", "Alles Direkt", "Alfred Discount", "Albrecht Diskont"],
+        "richtig": 3,
+        "zusatz": "Die Brüder Karl und Theo Albrecht teilten das Unternehmen später in Aldi Nord und Aldi Süd auf."
+      },
+      {
+        "frage": "Was bedeutet der Markenname Audi?",
+        "optionen": [
+          "„Horch!“ auf Latein",
+          "„Ich höre“ auf Italienisch",
+          "„Auto“ auf Griechisch",
+          "„Vorwärts“ auf Latein"
+        ],
+        "richtig": 0,
+        "zusatz": "August Horch durfte seinen Namen nicht mehr als Marke nutzen, darum übersetzte man ihn ins Lateinische."
+      }
+    ]
+  },
+  {
+    "id": "fg-000881",
+    "spiel": "fachgebiet",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Unternehmensangaben von IKEA, Nokia und Samsung",
+    "thema": "Marken und ihre Heimat",
+    "fragen": [
+      {
+        "frage": "Aus welchem Land stammt das Möbelhaus IKEA?",
+        "optionen": ["Norwegen", "Schweden", "Dänemark", "Finnland"],
+        "richtig": 1,
+        "zusatz": "IKEA steht für Ingvar Kamprad, Elmtaryd und Agunnaryd: Gründer, Hof und Dorf."
+      },
+      {
+        "frage": "Aus welchem Land kommt die Firma Nokia, einst der größte Handyhersteller der Welt?",
+        "optionen": ["Schweden", "Japan", "Finnland", "Dänemark"],
+        "richtig": 2,
+        "zusatz": "Nokia begann im 19. Jahrhundert als Papierfabrik und stellte später auch Gummistiefel her."
+      },
+      {
+        "frage": "In welchem Land hat der Elektronikkonzern Samsung seinen Sitz?",
+        "optionen": ["Japan", "China", "Taiwan", "Südkorea"],
+        "richtig": 3,
+        "zusatz": "Samsung handelte anfangs mit Lebensmitteln wie getrocknetem Fisch und Nudeln."
+      }
+    ]
+  },
+  {
+    "id": "fg-000882",
+    "spiel": "fachgebiet",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Unternehmensangaben von Coca-Cola, Ferrero und Beiersdorf",
+    "thema": "Berühmte Produkte",
+    "fragen": [
+      {
+        "frage": "In welcher Stadt wurde Coca-Cola erfunden?",
+        "optionen": ["Atlanta", "New York", "Chicago", "New Orleans"],
+        "richtig": 0,
+        "zusatz": "Der Apotheker John Pemberton verkaufte das Getränk zuerst als Mittel gegen Müdigkeit und Kopfweh."
+      },
+      {
+        "frage": "Welche Firma stellt Nutella her?",
+        "optionen": ["Storck", "Ferrero", "Nestlé", "Lindt"],
+        "richtig": 1,
+        "zusatz": "Ferrero stammt aus Alba im Piemont, wo traditionell viele Haselnüsse wachsen."
+      },
+      {
+        "frage": "Welches Hamburger Unternehmen stellt die Creme Nivea her?",
+        "optionen": ["Henkel", "Wella", "Beiersdorf", "Schwarzkopf"],
+        "richtig": 2,
+        "zusatz": "Die blaue Dose mit weißer Schrift gibt es seit den 1920er-Jahren."
+      }
+    ]
+  },
+  {
+    "id": "fg-000883",
+    "spiel": "fachgebiet",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Unternehmensangaben von BMW, Toyota und Ritter Sport",
+    "thema": "Werbesprüche",
+    "fragen": [
+      {
+        "frage": "Welcher Autohersteller wirbt seit Jahrzehnten mit „Freude am Fahren“?",
+        "optionen": ["Audi", "Opel", "Porsche", "BMW"],
+        "richtig": 3,
+        "zusatz": "Der Spruch wurde erst in den 1960er-Jahren erfunden und gehört heute zu den bekanntesten in Deutschland."
+      },
+      {
+        "frage": "Zu welcher Automarke gehört der Werbespruch „Nichts ist unmöglich“?",
+        "optionen": ["Toyota", "Nissan", "Honda", "Mazda"],
+        "richtig": 0,
+        "zusatz": "In der Fernsehwerbung sangen Tiere wie Affen den Slogan, das machte ihn zum Ohrwurm."
+      },
+      {
+        "frage": "Welche Schokolade ist „Quadratisch. Praktisch. Gut.“?",
+        "optionen": ["Milka", "Ritter Sport", "Lindt", "Sarotti"],
+        "richtig": 1,
+        "zusatz": "Die quadratische Form sollte in jede Sakkotasche passen, ohne dass die Tafel bricht."
+      }
+    ]
+  },
+  {
+    "id": "fg-000884",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "IATA; Wikipedia: Liste der IATA-Flughafen-Codes",
+    "stand": 2026,
+    "thema": "Flughafen-Kürzel",
+    "fragen": [
+      {
+        "frage": "Welcher Flughafen hat das Kürzel MUC?",
+        "optionen": ["Münster", "Mulhouse", "München", "Mailand"],
+        "richtig": 2,
+        "zusatz": "Der Münchner Flughafen ist nach Franz Josef Strauß benannt und liegt im Erdinger Moos."
+      },
+      {
+        "frage": "In welcher Stadt liegt der Flughafen mit dem Kürzel JFK?",
+        "optionen": ["Washington", "Boston", "Chicago", "New York"],
+        "richtig": 3,
+        "zusatz": "Er wurde nach John F. Kennedy benannt, vorher hieß er Idlewild."
+      },
+      {
+        "frage": "Hinter welchem Flughafen verbirgt sich das Kürzel CDG?",
+        "optionen": ["Paris", "Kopenhagen", "Brüssel", "Madrid"],
+        "richtig": 0,
+        "zusatz": "CDG steht für Charles de Gaulle. Nach ihm ist Frankreichs größter Flughafen nordöstlich von Paris benannt."
+      }
+    ]
+  },
+  {
+    "id": "fg-000885",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Schweizer Franken; Yen; Złoty",
+    "stand": 2026,
+    "thema": "Mit fremdem Geld unterwegs",
+    "fragen": [
+      {
+        "frage": "Mit welcher Währung bezahlt man in der Schweiz?",
+        "optionen": ["Euro", "Franken", "Krone", "Gulden"],
+        "richtig": 1,
+        "zusatz": "Auch Liechtenstein nutzt den Schweizer Franken als offizielle Währung."
+      },
+      {
+        "frage": "Wie heißt die Währung Japans?",
+        "optionen": ["Won", "Yuan", "Yen", "Baht"],
+        "richtig": 2,
+        "zusatz": "Ein Yen ist weniger als einen Cent wert, darum sind Preise in Japan oft drei- oder vierstellig."
+      },
+      {
+        "frage": "Mit welcher Währung bezahlt man in Polen?",
+        "optionen": ["Forint", "Kuna", "Lew", "Złoty"],
+        "richtig": 3,
+        "zusatz": "Złoty heißt übersetzt „golden“. Polen ist zwar in der EU, nutzt aber nicht den Euro."
+      }
+    ]
+  },
+  {
+    "id": "fg-000886",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Alhambra; Karlsbrücke; Angkor Wat",
+    "thema": "Sehenswürdigkeiten der Welt",
+    "fragen": [
+      {
+        "frage": "In welcher spanischen Stadt steht die maurische Burganlage Alhambra?",
+        "optionen": ["Granada", "Sevilla", "Córdoba", "Toledo"],
+        "richtig": 0,
+        "zusatz": "Der Name kommt aus dem Arabischen und bedeutet „die Rote“, nach der Farbe der Mauern."
+      },
+      {
+        "frage": "In welcher Stadt führt die Karlsbrücke über die Moldau?",
+        "optionen": ["Wien", "Prag", "Budapest", "Krakau"],
+        "richtig": 1,
+        "zusatz": "Auf der Brücke stehen 30 Statuen von Heiligen, heute meist Nachbildungen."
+      },
+      {
+        "frage": "In welchem Land liegt die Tempelanlage Angkor Wat?",
+        "optionen": ["Thailand", "Vietnam", "Kambodscha", "Myanmar"],
+        "richtig": 2,
+        "zusatz": "Angkor Wat ist auch auf der Nationalflagge Kambodschas abgebildet."
+      }
+    ]
+  },
+  {
+    "id": "fg-000887",
+    "spiel": "fachgebiet",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia: Kreta; Madeira; Korsika",
+    "thema": "Urlaubsinseln",
+    "fragen": [
+      {
+        "frage": "Zu welchem Land gehört die Insel Kreta?",
+        "optionen": ["Zypern", "Italien", "Türkei", "Griechenland"],
+        "richtig": 3,
+        "zusatz": "Kreta ist die größte Insel Griechenlands, dort stand der Palast von Knossos."
+      },
+      {
+        "frage": "Zu welchem Land gehört die Atlantikinsel Madeira?",
+        "optionen": ["Portugal", "Spanien", "Frankreich", "Marokko"],
+        "richtig": 0,
+        "zusatz": "Fußballstar Cristiano Ronaldo wurde auf Madeira geboren, der Flughafen trägt seinen Namen."
+      },
+      {
+        "frage": "Zu welchem Land gehört Korsika?",
+        "optionen": ["Italien", "Frankreich", "Spanien", "Malta"],
+        "richtig": 1,
+        "zusatz": "Napoleon Bonaparte wurde auf Korsika geboren, in der Stadt Ajaccio."
       }
     ]
   }
