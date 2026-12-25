@@ -1,9 +1,13 @@
+import { View } from 'react-native';
 import Svg, { Rect } from 'react-native-svg';
 
 import { markenChip } from './tokens';
 
 /** Farben der Spielchips von der Seite: rot, schwarz, gold wie der Logo-Chip und die Beträge. */
 export const CHIP_FARBEN = [markenChip.rot, markenChip.schwarz, '#E3B23C'] as const;
+
+/** Schmaler als das (in pt) zeichnet der Chip nur eine schlichte Fläche. */
+export const SCHMAL_UNTER = 10;
 
 type Props = {
   breite: number;
@@ -20,8 +24,19 @@ type Props = {
  * So sieht ein Stapel wie echte Chips aus und nicht wie flache Balken.
  */
 export function ChipSeite({ breite, hoehe, farbe, versatz = 0 }: Props) {
-  if (breite <= 0 || hoehe <= 0) return null;
-  const r = Math.min(hoehe / 2, 4);
+  if (!(breite > 0) || !(hoehe > 0)) return null;
+  // Sehr schmale Reste (Chipturm, letzter Chip): als schlichte Fläche statt als Grafik. Ecken, die
+  // breiter als der halbe Chip sind, ließen die Grafik auf dem iPhone hängen (Lars 25.12.2026:
+  // Hänger nach einem sehr kleinen letzten Chip).
+  if (breite < SCHMAL_UNTER) {
+    return (
+      <View
+        style={{ width: breite, height: hoehe, backgroundColor: farbe, borderRadius: breite / 2 }}
+      />
+    );
+  }
+  // Ecken nie breiter als der halbe Chip.
+  const r = Math.min(hoehe / 2, 4, breite / 2);
   const einlageBreite = Math.max(3, hoehe * 0.55);
   // Etwa alle 2,4 Chiphöhen eine Einlage, mindestens zwei.
   const anzahl = Math.max(2, Math.round(breite / (hoehe * 2.4)));
@@ -68,7 +83,7 @@ export function ChipSeite({ breite, hoehe, farbe, versatz = 0 }: Props) {
         y={0.5}
         width={Math.max(0, breite - 1)}
         height={Math.max(0, hoehe - 1)}
-        rx={r}
+        rx={Math.min(r, Math.max(0, breite - 1) / 2)}
         fill="none"
         stroke="#000000"
         strokeOpacity={0.55}

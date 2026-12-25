@@ -394,6 +394,61 @@ describe('Chipturm auf dem eigenen Handy', () => {
     expect(screen.getByTestId('bereit-timer')).toHaveTextContent('8');
   });
 
+  it('gilt wieder der Stand des Hosts, wenn ein Chip dort nie ankommt (Hänger 25.12.2026)', async () => {
+    await zeige(ChipturmRunde, chipturm.lokal!(beimBauen(), 'c'), 'c');
+    await vor(50);
+    await vor(LOBBY_BEREIT_MS + 200);
+    await fireEvent(screen.getByTestId('ct-feld'), 'pressIn');
+    await fireEvent(screen.getByTestId('ct-feld'), 'pressOut');
+    expect(screen.getByTestId('ct-hoehe')).toHaveTextContent('1 Chip');
+    // Der Host hat den Chip nie bekommen: Nach ein paar Sekunden baut man von seinem Stand weiter.
+    await vor(4_100);
+    expect(screen.getByTestId('ct-hoehe')).toHaveTextContent('0 Chips');
+    await fireEvent(screen.getByTestId('ct-feld'), 'pressIn');
+    await fireEvent(screen.getByTestId('ct-feld'), 'pressOut');
+    expect(screen.getByTestId('ct-hoehe')).toHaveTextContent('1 Chip');
+  });
+
+  it('beendet den Zug nach einem winzigen letzten Chip und geht weiter (Hänger 25.12.2026)', async () => {
+    const z = beimBauen();
+    const winzig = { breite: 0.4, mitte: 0 };
+    const mitWinzig = {
+      ...z,
+      tuerme: {
+        ...z.tuerme,
+        c: { hoehe: 5, breite: 0.4, mitte: 0, stapel: Array(5).fill(winzig), fertig: false },
+      },
+    };
+    // Auch c muss dran sein: die anderen sind schon fertig.
+    const alleAndernFertig = {
+      ...mitWinzig,
+      tuerme: Object.fromEntries(
+        Object.entries(mitWinzig.tuerme).map(([id, t]) => [
+          id,
+          id === 'c' ? t : { ...t, fertig: true },
+        ]),
+      ),
+    } as typeof z;
+    expect(chipturm.schritt(alleAndernFertig).offen).toEqual(['c']);
+    const { senden } = await zeige(ChipturmRunde, chipturm.lokal!(alleAndernFertig, 'c'), 'c');
+    await vor(50);
+    await vor(LOBBY_BEREIT_MS + 200);
+    // Gezeichnet wird der winzige Turm als schlichte Fläche, nicht als Grafik.
+    expect(screen.getByTestId('ct-zug-c')).toBeOnTheScreen();
+    // Erst mit Maßen zeichnet das Spielfeld Turm und fallenden Chip.
+    await fireEvent(screen.getByTestId('ct-feld'), 'layout', {
+      nativeEvent: { layout: { width: 320, height: 420 } },
+    });
+    await fireEvent(screen.getByTestId('ct-feld'), 'pressIn');
+    await fireEvent(screen.getByTestId('ct-feld'), 'pressOut');
+    await vor(1_500);
+    const chip = senden.mock.calls.find((c) => c[0].typ === 'chip')?.[0];
+    expect(chip).toMatchObject({ typ: 'chip', spieler: 'c' });
+    const nachher = chipturm.reduce(alleAndernFertig, chip, KONTEXT);
+    if (!nachher.ok) throw new Error(nachher.grund);
+    expect(nachher.wert.zustand.schritt).toBe('aufloesung');
+  });
+
   it('zeigt von den Türmen der anderen nichts', () => {
     let z = beimBauen();
     const neu = chipturm.reduce(z, { typ: 'chip', spieler: 'a', versatz: 0 }, KONTEXT);
