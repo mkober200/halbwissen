@@ -2699,5 +2699,6810 @@
         "aliase": []
       }
     ]
+  },
+  {
+    "id": "ex-000432",
+    "spiel": "exot",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden; Brockhaus",
+    "thema": "Tier",
+    "buchstabe": "G",
+    "antworten": [
+      {
+        "antwort": "Giraffe",
+        "aliase": []
+      },
+      {
+        "antwort": "Gorilla",
+        "aliase": []
+      },
+      {
+        "antwort": "Gans",
+        "aliase": ["Gänse"]
+      },
+      {
+        "antwort": "Gepard",
+        "aliase": []
+      },
+      {
+        "antwort": "Gazelle",
+        "aliase": []
+      },
+      {
+        "antwort": "Gämse",
+        "aliase": ["Gemse"]
+      },
+      {
+        "antwort": "Gecko",
+        "aliase": []
+      },
+      {
+        "antwort": "Geier",
+        "aliase": []
+      },
+      {
+        "antwort": "Gnu",
+        "aliase": []
+      },
+      {
+        "antwort": "Grille",
+        "aliase": []
+      },
+      {
+        "antwort": "Gürteltier",
+        "aliase": []
+      },
+      {
+        "antwort": "Goldfisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Grizzlybär",
+        "aliase": ["Grizzly"]
+      },
+      {
+        "antwort": "Gibbon",
+        "aliase": []
+      },
+      {
+        "antwort": "Gimpel",
+        "aliase": []
+      },
+      {
+        "antwort": "Glühwürmchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Gottesanbeterin",
+        "aliase": []
+      },
+      {
+        "antwort": "Garnele",
+        "aliase": []
+      },
+      {
+        "antwort": "Guppy",
+        "aliase": []
+      },
+      {
+        "antwort": "Goldhamster",
+        "aliase": []
+      },
+      {
+        "antwort": "Gelbrandkäfer",
+        "aliase": []
+      },
+      {
+        "antwort": "Grünspecht",
+        "aliase": []
+      },
+      {
+        "antwort": "Graureiher",
+        "aliase": []
+      },
+      {
+        "antwort": "Grasfrosch",
+        "aliase": []
+      },
+      {
+        "antwort": "Grashüpfer",
+        "aliase": []
+      },
+      {
+        "antwort": "Graugans",
+        "aliase": []
+      },
+      {
+        "antwort": "Goldammer",
+        "aliase": []
+      },
+      {
+        "antwort": "Grauwal",
+        "aliase": []
+      },
+      {
+        "antwort": "Galapagos-Riesenschildkröte",
+        "aliase": ["Galapagos-Schildkröte"]
+      },
+      {
+        "antwort": "Gelbbauchunke",
+        "aliase": []
+      },
+      {
+        "antwort": "Gartenschläfer",
+        "aliase": []
+      },
+      {
+        "antwort": "Gaur",
+        "aliase": []
+      },
+      {
+        "antwort": "Goldschakal",
+        "aliase": []
+      },
+      {
+        "antwort": "Grauhörnchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Gabelbock",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000433",
+    "spiel": "exot",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden; Brockhaus",
+    "thema": "Beruf",
+    "buchstabe": "P",
+    "antworten": [
+      {
+        "antwort": "Polizist",
+        "aliase": ["Polizistin"]
+      },
+      {
+        "antwort": "Pilot",
+        "aliase": ["Pilotin"]
+      },
+      {
+        "antwort": "Pfarrer",
+        "aliase": ["Pfarrerin"]
+      },
+      {
+        "antwort": "Programmierer",
+        "aliase": ["Programmiererin"]
+      },
+      {
+        "antwort": "Physiker",
+        "aliase": ["Physikerin"]
+      },
+      {
+        "antwort": "Psychologe",
+        "aliase": ["Psychologin"]
+      },
+      {
+        "antwort": "Pianist",
+        "aliase": ["Pianistin"]
+      },
+      {
+        "antwort": "Postbote",
+        "aliase": ["Postbotin"]
+      },
+      {
+        "antwort": "Pfleger",
+        "aliase": ["Pflegerin", "Pflegekraft"]
+      },
+      {
+        "antwort": "Physiotherapeut",
+        "aliase": ["Physiotherapeutin"]
+      },
+      {
+        "antwort": "Pförtner",
+        "aliase": []
+      },
+      {
+        "antwort": "Politiker",
+        "aliase": ["Politikerin"]
+      },
+      {
+        "antwort": "Pathologe",
+        "aliase": []
+      },
+      {
+        "antwort": "Pharmazeut",
+        "aliase": []
+      },
+      {
+        "antwort": "Polsterer",
+        "aliase": []
+      },
+      {
+        "antwort": "Pizzabäcker",
+        "aliase": []
+      },
+      {
+        "antwort": "Projektmanager",
+        "aliase": []
+      },
+      {
+        "antwort": "Professor",
+        "aliase": ["Professorin"]
+      },
+      {
+        "antwort": "Privatdetektiv",
+        "aliase": []
+      },
+      {
+        "antwort": "Psychiater",
+        "aliase": []
+      },
+      {
+        "antwort": "Psychotherapeut",
+        "aliase": []
+      },
+      {
+        "antwort": "Paketbote",
+        "aliase": ["Paketzusteller"]
+      },
+      {
+        "antwort": "Parkettleger",
+        "aliase": []
+      },
+      {
+        "antwort": "Pferdewirt",
+        "aliase": []
+      },
+      {
+        "antwort": "Pädagoge",
+        "aliase": ["Pädagogin"]
+      },
+      {
+        "antwort": "Patentanwalt",
+        "aliase": []
+      },
+      {
+        "antwort": "Pressesprecher",
+        "aliase": []
+      },
+      {
+        "antwort": "Produzent",
+        "aliase": []
+      },
+      {
+        "antwort": "Puppenspieler",
+        "aliase": []
+      },
+      {
+        "antwort": "Präparator",
+        "aliase": []
+      },
+      {
+        "antwort": "Personaltrainer",
+        "aliase": []
+      },
+      {
+        "antwort": "Profifußballer",
+        "aliase": []
+      },
+      {
+        "antwort": "Parfümeur",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000434",
+    "spiel": "exot",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia-Artikel zu den einzelnen Städten",
+    "thema": "Stadt in Europa (außer Deutschland)",
+    "buchstabe": "P",
+    "antworten": [
+      {
+        "antwort": "Paris",
+        "aliase": []
+      },
+      {
+        "antwort": "Prag",
+        "aliase": []
+      },
+      {
+        "antwort": "Porto",
+        "aliase": []
+      },
+      {
+        "antwort": "Palermo",
+        "aliase": []
+      },
+      {
+        "antwort": "Pisa",
+        "aliase": []
+      },
+      {
+        "antwort": "Parma",
+        "aliase": []
+      },
+      {
+        "antwort": "Padua",
+        "aliase": ["Padova"]
+      },
+      {
+        "antwort": "Pamplona",
+        "aliase": []
+      },
+      {
+        "antwort": "Plymouth",
+        "aliase": []
+      },
+      {
+        "antwort": "Posen",
+        "aliase": ["Poznań", "Poznan"]
+      },
+      {
+        "antwort": "Pilsen",
+        "aliase": ["Plzeň", "Plzen"]
+      },
+      {
+        "antwort": "Pula",
+        "aliase": []
+      },
+      {
+        "antwort": "Perugia",
+        "aliase": []
+      },
+      {
+        "antwort": "Patras",
+        "aliase": []
+      },
+      {
+        "antwort": "Pescara",
+        "aliase": []
+      },
+      {
+        "antwort": "Preston",
+        "aliase": []
+      },
+      {
+        "antwort": "Podgorica",
+        "aliase": []
+      },
+      {
+        "antwort": "Pristina",
+        "aliase": ["Priština"]
+      },
+      {
+        "antwort": "Plowdiw",
+        "aliase": ["Plovdiv"]
+      },
+      {
+        "antwort": "Palma",
+        "aliase": ["Palma de Mallorca"]
+      },
+      {
+        "antwort": "Perpignan",
+        "aliase": []
+      },
+      {
+        "antwort": "Poitiers",
+        "aliase": []
+      },
+      {
+        "antwort": "Portsmouth",
+        "aliase": []
+      },
+      {
+        "antwort": "Piräus",
+        "aliase": []
+      },
+      {
+        "antwort": "Pau",
+        "aliase": []
+      },
+      {
+        "antwort": "Ponta Delgada",
+        "aliase": []
+      },
+      {
+        "antwort": "Poprad",
+        "aliase": []
+      },
+      {
+        "antwort": "Pärnu",
+        "aliase": []
+      },
+      {
+        "antwort": "Portimão",
+        "aliase": ["Portimao"]
+      },
+      {
+        "antwort": "Peterborough",
+        "aliase": []
+      },
+      {
+        "antwort": "Pontevedra",
+        "aliase": []
+      },
+      {
+        "antwort": "Piacenza",
+        "aliase": []
+      },
+      {
+        "antwort": "Pavia",
+        "aliase": []
+      },
+      {
+        "antwort": "Prato",
+        "aliase": []
+      },
+      {
+        "antwort": "Pécs",
+        "aliase": ["Pecs"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000435",
+    "spiel": "exot",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden; Brockhaus",
+    "thema": "Kuchen oder Gebäck",
+    "buchstabe": "M",
+    "antworten": [
+      {
+        "antwort": "Muffin",
+        "aliase": []
+      },
+      {
+        "antwort": "Marmorkuchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Mohnkuchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Makrone",
+        "aliase": []
+      },
+      {
+        "antwort": "Madeleine",
+        "aliase": []
+      },
+      {
+        "antwort": "Mandelhörnchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Mohnschnecke",
+        "aliase": []
+      },
+      {
+        "antwort": "Milchbrötchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Mutzen",
+        "aliase": ["Mutzenmandeln"]
+      },
+      {
+        "antwort": "Malakofftorte",
+        "aliase": ["Malakoff"]
+      },
+      {
+        "antwort": "Marzipantorte",
+        "aliase": []
+      },
+      {
+        "antwort": "Maulwurfkuchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Mandarinenkuchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Mohnstriezel",
+        "aliase": []
+      },
+      {
+        "antwort": "Macaron",
+        "aliase": ["Macarons"]
+      },
+      {
+        "antwort": "Mandelkuchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Mohnstollen",
+        "aliase": []
+      },
+      {
+        "antwort": "Marillenkuchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Mailänderli",
+        "aliase": []
+      },
+      {
+        "antwort": "Marmorgugelhupf",
+        "aliase": []
+      },
+      {
+        "antwort": "Mürbeteigkuchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Mandelmakrone",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000436",
+    "spiel": "exot",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia-Artikel zu den einzelnen Filmen (deutscher Verleihtitel oder Originaltitel)",
+    "thema": "Film",
+    "buchstabe": "D",
+    "antworten": [
+      {
+        "antwort": "Der Pate",
+        "aliase": []
+      },
+      {
+        "antwort": "Dirty Dancing",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Herr der Ringe",
+        "aliase": []
+      },
+      {
+        "antwort": "Das Boot",
+        "aliase": []
+      },
+      {
+        "antwort": "Der König der Löwen",
+        "aliase": []
+      },
+      {
+        "antwort": "Das Leben der Anderen",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Untergang",
+        "aliase": []
+      },
+      {
+        "antwort": "Der weiße Hai",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Schuh des Manitu",
+        "aliase": []
+      },
+      {
+        "antwort": "Dune",
+        "aliase": ["Dune: Der Wüstenplanet"]
+      },
+      {
+        "antwort": "Django Unchained",
+        "aliase": ["Django"]
+      },
+      {
+        "antwort": "Drei Haselnüsse für Aschenbrödel",
+        "aliase": ["Drei Nüsse für Aschenbrödel"]
+      },
+      {
+        "antwort": "Der Exorzist",
+        "aliase": []
+      },
+      {
+        "antwort": "Das Schweigen der Lämmer",
+        "aliase": []
+      },
+      {
+        "antwort": "Der mit dem Wolf tanzt",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Verurteilten",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Feuerzangenbowle",
+        "aliase": []
+      },
+      {
+        "antwort": "Das Wunder von Bern",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Zauberer von Oz",
+        "aliase": []
+      },
+      {
+        "antwort": "Das fünfte Element",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Pianist",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Truman Show",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Hobbit",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Eiskönigin",
+        "aliase": ["Die Eiskönigin – Völlig unverfroren"]
+      },
+      {
+        "antwort": "Die Unglaublichen",
+        "aliase": []
+      },
+      {
+        "antwort": "Dumbo",
+        "aliase": []
+      },
+      {
+        "antwort": "Das Dschungelbuch",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Schöne und das Biest",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Tribute von Panem",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Teufel trägt Prada",
+        "aliase": []
+      },
+      {
+        "antwort": "Deadpool",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Grinch",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Goonies",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Vögel",
+        "aliase": []
+      },
+      {
+        "antwort": "Der dritte Mann",
+        "aliase": []
+      },
+      {
+        "antwort": "Doktor Schiwago",
+        "aliase": ["Doctor Zhivago"]
+      },
+      {
+        "antwort": "Der Club der toten Dichter",
+        "aliase": []
+      },
+      {
+        "antwort": "Das Parfum",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Name der Rose",
+        "aliase": []
+      },
+      {
+        "antwort": "Drive",
+        "aliase": []
+      },
+      {
+        "antwort": "Dunkirk",
+        "aliase": []
+      },
+      {
+        "antwort": "Departed – Unter Feinden",
+        "aliase": ["The Departed", "Departed"]
+      },
+      {
+        "antwort": "Der Clou",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Ritter der Kokosnuss",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Soldat James Ryan",
+        "aliase": []
+      },
+      {
+        "antwort": "Dracula",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Prinz aus Zamunda",
+        "aliase": []
+      },
+      {
+        "antwort": "Das Appartement",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000437",
+    "spiel": "exot",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutscher Olympischer Sportbund; Duden",
+    "thema": "Sportart",
+    "buchstabe": "K",
+    "antworten": [
+      {
+        "antwort": "Kanu",
+        "aliase": ["Kanusport", "Kanufahren"]
+      },
+      {
+        "antwort": "Karate",
+        "aliase": []
+      },
+      {
+        "antwort": "Kegeln",
+        "aliase": []
+      },
+      {
+        "antwort": "Kickboxen",
+        "aliase": []
+      },
+      {
+        "antwort": "Klettern",
+        "aliase": []
+      },
+      {
+        "antwort": "Kitesurfen",
+        "aliase": ["Kiten"]
+      },
+      {
+        "antwort": "Kunstturnen",
+        "aliase": []
+      },
+      {
+        "antwort": "Kugelstoßen",
+        "aliase": []
+      },
+      {
+        "antwort": "Kunstradfahren",
+        "aliase": []
+      },
+      {
+        "antwort": "Korbball",
+        "aliase": []
+      },
+      {
+        "antwort": "Kricket",
+        "aliase": []
+      },
+      {
+        "antwort": "Kanupolo",
+        "aliase": []
+      },
+      {
+        "antwort": "Kendo",
+        "aliase": []
+      },
+      {
+        "antwort": "Kunstspringen",
+        "aliase": []
+      },
+      {
+        "antwort": "Kraftdreikampf",
+        "aliase": []
+      },
+      {
+        "antwort": "Kajak",
+        "aliase": ["Kajakfahren"]
+      },
+      {
+        "antwort": "Kanuslalom",
+        "aliase": []
+      },
+      {
+        "antwort": "Korfball",
+        "aliase": []
+      },
+      {
+        "antwort": "Kunstschwimmen",
+        "aliase": []
+      },
+      {
+        "antwort": "Kartsport",
+        "aliase": ["Kartfahren", "Kart"]
+      },
+      {
+        "antwort": "Kickern",
+        "aliase": []
+      },
+      {
+        "antwort": "Krocket",
+        "aliase": []
+      },
+      {
+        "antwort": "Kung-Fu",
+        "aliase": []
+      },
+      {
+        "antwort": "Kurzstreckenlauf",
+        "aliase": []
+      },
+      {
+        "antwort": "Kraulschwimmen",
+        "aliase": []
+      },
+      {
+        "antwort": "Kunstreiten",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000438",
+    "spiel": "exot",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden; Brockhaus",
+    "thema": "Obst oder Gemüse",
+    "buchstabe": "S",
+    "antworten": [
+      {
+        "antwort": "Spargel",
+        "aliase": []
+      },
+      {
+        "antwort": "Spinat",
+        "aliase": []
+      },
+      {
+        "antwort": "Sellerie",
+        "aliase": []
+      },
+      {
+        "antwort": "Stachelbeere",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwarzwurzel",
+        "aliase": []
+      },
+      {
+        "antwort": "Steckrübe",
+        "aliase": []
+      },
+      {
+        "antwort": "Süßkartoffel",
+        "aliase": []
+      },
+      {
+        "antwort": "Sauerkirsche",
+        "aliase": []
+      },
+      {
+        "antwort": "Süßkirsche",
+        "aliase": []
+      },
+      {
+        "antwort": "Schalotte",
+        "aliase": []
+      },
+      {
+        "antwort": "Salatgurke",
+        "aliase": []
+      },
+      {
+        "antwort": "Sternfrucht",
+        "aliase": []
+      },
+      {
+        "antwort": "Satsuma",
+        "aliase": []
+      },
+      {
+        "antwort": "Stangenbohne",
+        "aliase": []
+      },
+      {
+        "antwort": "Spitzkohl",
+        "aliase": []
+      },
+      {
+        "antwort": "Sojabohne",
+        "aliase": []
+      },
+      {
+        "antwort": "Sanddorn",
+        "aliase": []
+      },
+      {
+        "antwort": "Schlehe",
+        "aliase": []
+      },
+      {
+        "antwort": "Saubohne",
+        "aliase": []
+      },
+      {
+        "antwort": "Staudensellerie",
+        "aliase": []
+      },
+      {
+        "antwort": "Sharonfrucht",
+        "aliase": []
+      },
+      {
+        "antwort": "Salat",
+        "aliase": ["Salatkopf"]
+      },
+      {
+        "antwort": "Speiserübe",
+        "aliase": []
+      },
+      {
+        "antwort": "Spaghettikürbis",
+        "aliase": []
+      },
+      {
+        "antwort": "Snackgurke",
+        "aliase": []
+      },
+      {
+        "antwort": "Sauerampfer",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwarze Johannisbeere",
+        "aliase": []
+      },
+      {
+        "antwort": "Spitzpaprika",
+        "aliase": []
+      },
+      {
+        "antwort": "Stielmus",
+        "aliase": []
+      },
+      {
+        "antwort": "Schnittbohne",
+        "aliase": []
+      },
+      {
+        "antwort": "Sprossen",
+        "aliase": ["Sojasprossen"]
+      },
+      {
+        "antwort": "Schwarzkohl",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000439",
+    "spiel": "exot",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "kicker; transfermarkt.de",
+    "thema": "Fußballer oder Fußballerin (Nachname)",
+    "buchstabe": "K",
+    "antworten": [
+      {
+        "antwort": "Kahn",
+        "aliase": ["Oliver Kahn"]
+      },
+      {
+        "antwort": "Klose",
+        "aliase": ["Miroslav Klose"]
+      },
+      {
+        "antwort": "Kroos",
+        "aliase": ["Toni Kroos"]
+      },
+      {
+        "antwort": "Klinsmann",
+        "aliase": ["Jürgen Klinsmann"]
+      },
+      {
+        "antwort": "Kimmich",
+        "aliase": ["Joshua Kimmich"]
+      },
+      {
+        "antwort": "Kane",
+        "aliase": ["Harry Kane"]
+      },
+      {
+        "antwort": "Kaká",
+        "aliase": ["Kaka"]
+      },
+      {
+        "antwort": "Kovač",
+        "aliase": ["Kovac", "Niko Kovač", "Robert Kovač"]
+      },
+      {
+        "antwort": "Kuranyi",
+        "aliase": ["Kevin Kuranyi"]
+      },
+      {
+        "antwort": "Kuyt",
+        "aliase": ["Dirk Kuyt"]
+      },
+      {
+        "antwort": "Kanté",
+        "aliase": ["Kante", "N'Golo Kanté"]
+      },
+      {
+        "antwort": "Keegan",
+        "aliase": ["Kevin Keegan"]
+      },
+      {
+        "antwort": "Kempes",
+        "aliase": ["Mario Kempes"]
+      },
+      {
+        "antwort": "Köpke",
+        "aliase": ["Andreas Köpke"]
+      },
+      {
+        "antwort": "Kehl",
+        "aliase": ["Sebastian Kehl"]
+      },
+      {
+        "antwort": "Khedira",
+        "aliase": ["Sami Khedira"]
+      },
+      {
+        "antwort": "Kießling",
+        "aliase": ["Stefan Kießling"]
+      },
+      {
+        "antwort": "Kohler",
+        "aliase": ["Jürgen Kohler"]
+      },
+      {
+        "antwort": "Kopa",
+        "aliase": ["Raymond Kopa"]
+      },
+      {
+        "antwort": "Kluivert",
+        "aliase": ["Patrick Kluivert"]
+      },
+      {
+        "antwort": "Koeman",
+        "aliase": ["Ronald Koeman"]
+      },
+      {
+        "antwort": "Krankl",
+        "aliase": ["Hans Krankl"]
+      },
+      {
+        "antwort": "Kagawa",
+        "aliase": ["Shinji Kagawa"]
+      },
+      {
+        "antwort": "Kompany",
+        "aliase": ["Vincent Kompany"]
+      },
+      {
+        "antwort": "Koller",
+        "aliase": ["Jan Koller"]
+      },
+      {
+        "antwort": "Keane",
+        "aliase": ["Roy Keane", "Robbie Keane"]
+      },
+      {
+        "antwort": "Kerr",
+        "aliase": ["Sam Kerr"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000440",
+    "spiel": "exot",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Statistisches Bundesamt, Gemeindeverzeichnis (Städte)",
+    "thema": "Stadt in Deutschland",
+    "buchstabe": "R",
+    "antworten": [
+      {
+        "antwort": "Regensburg",
+        "aliase": []
+      },
+      {
+        "antwort": "Rostock",
+        "aliase": []
+      },
+      {
+        "antwort": "Recklinghausen",
+        "aliase": []
+      },
+      {
+        "antwort": "Remscheid",
+        "aliase": []
+      },
+      {
+        "antwort": "Reutlingen",
+        "aliase": []
+      },
+      {
+        "antwort": "Rosenheim",
+        "aliase": []
+      },
+      {
+        "antwort": "Ratingen",
+        "aliase": []
+      },
+      {
+        "antwort": "Rüsselsheim am Main",
+        "aliase": ["Rüsselsheim"]
+      },
+      {
+        "antwort": "Rheine",
+        "aliase": []
+      },
+      {
+        "antwort": "Ravensburg",
+        "aliase": []
+      },
+      {
+        "antwort": "Rastatt",
+        "aliase": []
+      },
+      {
+        "antwort": "Rendsburg",
+        "aliase": []
+      },
+      {
+        "antwort": "Radebeul",
+        "aliase": []
+      },
+      {
+        "antwort": "Rudolstadt",
+        "aliase": []
+      },
+      {
+        "antwort": "Rothenburg ob der Tauber",
+        "aliase": ["Rothenburg"]
+      },
+      {
+        "antwort": "Rinteln",
+        "aliase": []
+      },
+      {
+        "antwort": "Riesa",
+        "aliase": []
+      },
+      {
+        "antwort": "Rottweil",
+        "aliase": []
+      },
+      {
+        "antwort": "Rheda-Wiedenbrück",
+        "aliase": []
+      },
+      {
+        "antwort": "Rodgau",
+        "aliase": []
+      },
+      {
+        "antwort": "Ribnitz-Damgarten",
+        "aliase": []
+      },
+      {
+        "antwort": "Rietberg",
+        "aliase": []
+      },
+      {
+        "antwort": "Rottenburg am Neckar",
+        "aliase": []
+      },
+      {
+        "antwort": "Radolfzell am Bodensee",
+        "aliase": ["Radolfzell"]
+      },
+      {
+        "antwort": "Rathenow",
+        "aliase": []
+      },
+      {
+        "antwort": "Rheinberg",
+        "aliase": []
+      },
+      {
+        "antwort": "Rheinfelden (Baden)",
+        "aliase": ["Rheinfelden"]
+      },
+      {
+        "antwort": "Rödermark",
+        "aliase": []
+      },
+      {
+        "antwort": "Ronnenberg",
+        "aliase": []
+      },
+      {
+        "antwort": "Rüdesheim am Rhein",
+        "aliase": ["Rüdesheim"]
+      },
+      {
+        "antwort": "Rheinbach",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000441",
+    "spiel": "exot",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia-Artikel zu den einzelnen Figuren",
+    "thema": "Zeichentrick- oder Comicfigur",
+    "buchstabe": "P",
+    "antworten": [
+      {
+        "antwort": "Popeye",
+        "aliase": []
+      },
+      {
+        "antwort": "Pinocchio",
+        "aliase": []
+      },
+      {
+        "antwort": "Pluto",
+        "aliase": []
+      },
+      {
+        "antwort": "Peter Pan",
+        "aliase": []
+      },
+      {
+        "antwort": "Pocahontas",
+        "aliase": []
+      },
+      {
+        "antwort": "Pikachu",
+        "aliase": []
+      },
+      {
+        "antwort": "Patrick Star",
+        "aliase": ["Patrick"]
+      },
+      {
+        "antwort": "Peppa Wutz",
+        "aliase": ["Peppa Pig", "Peppa"]
+      },
+      {
+        "antwort": "Paulchen Panther",
+        "aliase": ["Pink Panther", "Der rosarote Panther"]
+      },
+      {
+        "antwort": "Pu der Bär",
+        "aliase": ["Winnie Puuh", "Winnie Pooh", "Pooh"]
+      },
+      {
+        "antwort": "Pinky",
+        "aliase": []
+      },
+      {
+        "antwort": "Pongo",
+        "aliase": []
+      },
+      {
+        "antwort": "Pumbaa",
+        "aliase": []
+      },
+      {
+        "antwort": "Pumuckl",
+        "aliase": []
+      },
+      {
+        "antwort": "Pettersson",
+        "aliase": ["Pettersson und Findus"]
+      },
+      {
+        "antwort": "Peach",
+        "aliase": ["Prinzessin Peach"]
+      },
+      {
+        "antwort": "Pac-Man",
+        "aliase": ["Pacman"]
+      },
+      {
+        "antwort": "Plankton",
+        "aliase": []
+      },
+      {
+        "antwort": "Phineas",
+        "aliase": ["Phineas und Ferb"]
+      },
+      {
+        "antwort": "Panzerknacker",
+        "aliase": []
+      },
+      {
+        "antwort": "Phantomias",
+        "aliase": []
+      },
+      {
+        "antwort": "Piggeldy",
+        "aliase": ["Piggeldy und Frederick"]
+      },
+      {
+        "antwort": "Perdita",
+        "aliase": []
+      },
+      {
+        "antwort": "Pepe le Pew",
+        "aliase": ["Pepé le Pew"]
+      },
+      {
+        "antwort": "Porky Pig",
+        "aliase": ["Porky"]
+      },
+      {
+        "antwort": "Papa Schlumpf",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000442",
+    "spiel": "exot",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden; Brockhaus",
+    "thema": "Getränk",
+    "buchstabe": "A",
+    "antworten": [
+      {
+        "antwort": "Apfelsaft",
+        "aliase": []
+      },
+      {
+        "antwort": "Apfelschorle",
+        "aliase": []
+      },
+      {
+        "antwort": "Ayran",
+        "aliase": []
+      },
+      {
+        "antwort": "Aperol Spritz",
+        "aliase": ["Aperol"]
+      },
+      {
+        "antwort": "Absinth",
+        "aliase": []
+      },
+      {
+        "antwort": "Amaretto",
+        "aliase": []
+      },
+      {
+        "antwort": "Ananassaft",
+        "aliase": []
+      },
+      {
+        "antwort": "Altbier",
+        "aliase": ["Alt"]
+      },
+      {
+        "antwort": "Anisschnaps",
+        "aliase": []
+      },
+      {
+        "antwort": "Apfelwein",
+        "aliase": ["Äppler", "Äppelwoi"]
+      },
+      {
+        "antwort": "Aquavit",
+        "aliase": ["Akvavit"]
+      },
+      {
+        "antwort": "Alsterwasser",
+        "aliase": ["Alster"]
+      },
+      {
+        "antwort": "Americano",
+        "aliase": []
+      },
+      {
+        "antwort": "Arrak",
+        "aliase": ["Arak"]
+      },
+      {
+        "antwort": "Armagnac",
+        "aliase": []
+      },
+      {
+        "antwort": "Ale",
+        "aliase": []
+      },
+      {
+        "antwort": "Aprikosensaft",
+        "aliase": []
+      },
+      {
+        "antwort": "Apfelkorn",
+        "aliase": []
+      },
+      {
+        "antwort": "Almdudler",
+        "aliase": []
+      },
+      {
+        "antwort": "Apfelpunsch",
+        "aliase": []
+      },
+      {
+        "antwort": "Asti Spumante",
+        "aliase": ["Asti"]
+      },
+      {
+        "antwort": "Amarula",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000443",
+    "spiel": "exot",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden; Brockhaus",
+    "thema": "Insekt oder Spinnentier",
+    "buchstabe": "S",
+    "antworten": [
+      {
+        "antwort": "Spinne",
+        "aliase": []
+      },
+      {
+        "antwort": "Stechmücke",
+        "aliase": []
+      },
+      {
+        "antwort": "Schmetterling",
+        "aliase": []
+      },
+      {
+        "antwort": "Skorpion",
+        "aliase": []
+      },
+      {
+        "antwort": "Schabe",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwalbenschwanz",
+        "aliase": []
+      },
+      {
+        "antwort": "Silberfischchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Stubenfliege",
+        "aliase": []
+      },
+      {
+        "antwort": "Stabheuschrecke",
+        "aliase": []
+      },
+      {
+        "antwort": "Schnake",
+        "aliase": []
+      },
+      {
+        "antwort": "Schlupfwespe",
+        "aliase": []
+      },
+      {
+        "antwort": "Skarabäus",
+        "aliase": []
+      },
+      {
+        "antwort": "Schmeißfliege",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwarze Witwe",
+        "aliase": []
+      },
+      {
+        "antwort": "Speckkäfer",
+        "aliase": []
+      },
+      {
+        "antwort": "Stinkwanze",
+        "aliase": []
+      },
+      {
+        "antwort": "Sandmücke",
+        "aliase": []
+      },
+      {
+        "antwort": "Seidenspinner",
+        "aliase": []
+      },
+      {
+        "antwort": "Springschwanz",
+        "aliase": []
+      },
+      {
+        "antwort": "Schildlaus",
+        "aliase": []
+      },
+      {
+        "antwort": "Sandfloh",
+        "aliase": []
+      },
+      {
+        "antwort": "Spinnmilbe",
+        "aliase": []
+      },
+      {
+        "antwort": "Steinfliege",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwebfliege",
+        "aliase": []
+      },
+      {
+        "antwort": "Stierkäfer",
+        "aliase": []
+      },
+      {
+        "antwort": "Schillerfalter",
+        "aliase": []
+      },
+      {
+        "antwort": "Segelfalter",
+        "aliase": []
+      },
+      {
+        "antwort": "Schlammfliege",
+        "aliase": []
+      },
+      {
+        "antwort": "Schaumzikade",
+        "aliase": []
+      },
+      {
+        "antwort": "Sackspinne",
+        "aliase": []
+      },
+      {
+        "antwort": "Schnabelfliege",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000444",
+    "spiel": "exot",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia-Artikel zu den einzelnen Fernsehserien",
+    "thema": "Fernsehserie",
+    "buchstabe": "D",
+    "antworten": [
+      {
+        "antwort": "Dark",
+        "aliase": []
+      },
+      {
+        "antwort": "Downton Abbey",
+        "aliase": []
+      },
+      {
+        "antwort": "Dexter",
+        "aliase": []
+      },
+      {
+        "antwort": "Derrick",
+        "aliase": []
+      },
+      {
+        "antwort": "Dallas",
+        "aliase": []
+      },
+      {
+        "antwort": "Desperate Housewives",
+        "aliase": []
+      },
+      {
+        "antwort": "Doctor Who",
+        "aliase": []
+      },
+      {
+        "antwort": "Das Traumschiff",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Simpsons",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Sopranos",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Bergdoktor",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Alte",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Schwarzwaldklinik",
+        "aliase": []
+      },
+      {
+        "antwort": "Dr. House",
+        "aliase": ["Doctor House"]
+      },
+      {
+        "antwort": "Der letzte Bulle",
+        "aliase": []
+      },
+      {
+        "antwort": "Doctor's Diary",
+        "aliase": []
+      },
+      {
+        "antwort": "Dittsche",
+        "aliase": []
+      },
+      {
+        "antwort": "Danni Lowinski",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Biene Maja",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Tatortreiniger",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Sendung mit der Maus",
+        "aliase": []
+      },
+      {
+        "antwort": "Daredevil",
+        "aliase": []
+      },
+      {
+        "antwort": "Dawson's Creek",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Waltons",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Muppet Show",
+        "aliase": []
+      },
+      {
+        "antwort": "Der Denver-Clan",
+        "aliase": ["Dynasty"]
+      },
+      {
+        "antwort": "Drei Engel für Charlie",
+        "aliase": []
+      },
+      {
+        "antwort": "Deutschland 83",
+        "aliase": []
+      },
+      {
+        "antwort": "Derry Girls",
+        "aliase": []
+      },
+      {
+        "antwort": "Diese Drombuschs",
+        "aliase": []
+      },
+      {
+        "antwort": "Dr. Quinn – Ärztin aus Leidenschaft",
+        "aliase": ["Dr. Quinn"]
+      },
+      {
+        "antwort": "Der Prinz von Bel-Air",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Rosenheim-Cops",
+        "aliase": []
+      },
+      {
+        "antwort": "Die Pfefferkörner",
+        "aliase": []
+      },
+      {
+        "antwort": "Dragon Ball",
+        "aliase": ["Dragonball"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000445",
+    "spiel": "exot",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden; Brockhaus",
+    "thema": "Gegenstand im Haushalt",
+    "buchstabe": "M",
+    "antworten": [
+      {
+        "antwort": "Mixer",
+        "aliase": []
+      },
+      {
+        "antwort": "Messer",
+        "aliase": []
+      },
+      {
+        "antwort": "Mikrowelle",
+        "aliase": []
+      },
+      {
+        "antwort": "Matratze",
+        "aliase": []
+      },
+      {
+        "antwort": "Mülleimer",
+        "aliase": []
+      },
+      {
+        "antwort": "Mopp",
+        "aliase": ["Mop"]
+      },
+      {
+        "antwort": "Mörser",
+        "aliase": []
+      },
+      {
+        "antwort": "Messbecher",
+        "aliase": []
+      },
+      {
+        "antwort": "Milchkännchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Muffinform",
+        "aliase": []
+      },
+      {
+        "antwort": "Mülltüte",
+        "aliase": ["Müllbeutel"]
+      },
+      {
+        "antwort": "Messerblock",
+        "aliase": []
+      },
+      {
+        "antwort": "Milchaufschäumer",
+        "aliase": []
+      },
+      {
+        "antwort": "Mausefalle",
+        "aliase": []
+      },
+      {
+        "antwort": "Moskitonetz",
+        "aliase": []
+      },
+      {
+        "antwort": "Marmeladenglas",
+        "aliase": []
+      },
+      {
+        "antwort": "Mikrofasertuch",
+        "aliase": []
+      },
+      {
+        "antwort": "Mangel",
+        "aliase": []
+      },
+      {
+        "antwort": "Maßband",
+        "aliase": []
+      },
+      {
+        "antwort": "Müslischale",
+        "aliase": []
+      },
+      {
+        "antwort": "Mehrfachsteckdose",
+        "aliase": []
+      },
+      {
+        "antwort": "Möbelpolitur",
+        "aliase": []
+      },
+      {
+        "antwort": "Mehlsieb",
+        "aliase": []
+      },
+      {
+        "antwort": "Mixschüssel",
+        "aliase": []
+      },
+      {
+        "antwort": "Magnet",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000446",
+    "spiel": "exot",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia-Artikel zu den einzelnen Bands",
+    "thema": "Band",
+    "buchstabe": "A",
+    "antworten": [
+      {
+        "antwort": "ABBA",
+        "aliase": []
+      },
+      {
+        "antwort": "AC/DC",
+        "aliase": ["ACDC"]
+      },
+      {
+        "antwort": "Aerosmith",
+        "aliase": []
+      },
+      {
+        "antwort": "a-ha",
+        "aliase": ["aha"]
+      },
+      {
+        "antwort": "Arctic Monkeys",
+        "aliase": []
+      },
+      {
+        "antwort": "Alphaville",
+        "aliase": []
+      },
+      {
+        "antwort": "AnnenMayKantereit",
+        "aliase": []
+      },
+      {
+        "antwort": "Alice in Chains",
+        "aliase": []
+      },
+      {
+        "antwort": "Accept",
+        "aliase": []
+      },
+      {
+        "antwort": "Animals",
+        "aliase": ["The Animals"]
+      },
+      {
+        "antwort": "All Saints",
+        "aliase": []
+      },
+      {
+        "antwort": "Air",
+        "aliase": []
+      },
+      {
+        "antwort": "Arcade Fire",
+        "aliase": []
+      },
+      {
+        "antwort": "Avenged Sevenfold",
+        "aliase": []
+      },
+      {
+        "antwort": "Aqua",
+        "aliase": []
+      },
+      {
+        "antwort": "Ace of Base",
+        "aliase": []
+      },
+      {
+        "antwort": "Alan Parsons Project",
+        "aliase": ["The Alan Parsons Project"]
+      },
+      {
+        "antwort": "Asia",
+        "aliase": []
+      },
+      {
+        "antwort": "America",
+        "aliase": []
+      },
+      {
+        "antwort": "Audioslave",
+        "aliase": []
+      },
+      {
+        "antwort": "Ärzte",
+        "aliase": []
+      },
+      {
+        "antwort": "Atomic Kitten",
+        "aliase": []
+      },
+      {
+        "antwort": "Alt-J",
+        "aliase": []
+      },
+      {
+        "antwort": "Anthrax",
+        "aliase": []
+      },
+      {
+        "antwort": "Allman Brothers Band",
+        "aliase": ["The Allman Brothers Band", "Allman Brothers"]
+      },
+      {
+        "antwort": "Adam and the Ants",
+        "aliase": ["Adam & the Ants"]
+      },
+      {
+        "antwort": "A Tribe Called Quest",
+        "aliase": []
+      },
+      {
+        "antwort": "Absolute Beginner",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000447",
+    "spiel": "exot",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Statistisches Bundesamt, Gemeindeverzeichnis (Städte)",
+    "thema": "Stadt in Deutschland",
+    "buchstabe": "F",
+    "antworten": [
+      {
+        "antwort": "Frankfurt am Main",
+        "aliase": ["Frankfurt"]
+      },
+      {
+        "antwort": "Frankfurt (Oder)",
+        "aliase": ["Frankfurt an der Oder"]
+      },
+      {
+        "antwort": "Freiburg im Breisgau",
+        "aliase": ["Freiburg"]
+      },
+      {
+        "antwort": "Fulda",
+        "aliase": []
+      },
+      {
+        "antwort": "Flensburg",
+        "aliase": []
+      },
+      {
+        "antwort": "Fürth",
+        "aliase": []
+      },
+      {
+        "antwort": "Friedrichshafen",
+        "aliase": []
+      },
+      {
+        "antwort": "Frankenthal (Pfalz)",
+        "aliase": ["Frankenthal"]
+      },
+      {
+        "antwort": "Freising",
+        "aliase": []
+      },
+      {
+        "antwort": "Frechen",
+        "aliase": []
+      },
+      {
+        "antwort": "Friedberg",
+        "aliase": []
+      },
+      {
+        "antwort": "Freudenstadt",
+        "aliase": []
+      },
+      {
+        "antwort": "Fürstenfeldbruck",
+        "aliase": []
+      },
+      {
+        "antwort": "Forchheim",
+        "aliase": []
+      },
+      {
+        "antwort": "Füssen",
+        "aliase": []
+      },
+      {
+        "antwort": "Finsterwalde",
+        "aliase": []
+      },
+      {
+        "antwort": "Freital",
+        "aliase": []
+      },
+      {
+        "antwort": "Frankenberg",
+        "aliase": []
+      },
+      {
+        "antwort": "Fehmarn",
+        "aliase": []
+      },
+      {
+        "antwort": "Filderstadt",
+        "aliase": []
+      },
+      {
+        "antwort": "Fellbach",
+        "aliase": []
+      },
+      {
+        "antwort": "Falkensee",
+        "aliase": []
+      },
+      {
+        "antwort": "Fürstenwalde/Spree",
+        "aliase": ["Fürstenwalde"]
+      },
+      {
+        "antwort": "Freiberg",
+        "aliase": []
+      },
+      {
+        "antwort": "Fröndenberg",
+        "aliase": []
+      },
+      {
+        "antwort": "Fritzlar",
+        "aliase": []
+      },
+      {
+        "antwort": "Feuchtwangen",
+        "aliase": []
+      },
+      {
+        "antwort": "Freyung",
+        "aliase": []
+      },
+      {
+        "antwort": "Forst (Lausitz)",
+        "aliase": ["Forst"]
+      },
+      {
+        "antwort": "Furtwangen im Schwarzwald",
+        "aliase": ["Furtwangen"]
+      },
+      {
+        "antwort": "Friedrichsdorf",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000448",
+    "spiel": "exot",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden; Brockhaus",
+    "thema": "Kleidungsstück",
+    "buchstabe": "T",
+    "antworten": [
+      {
+        "antwort": "T-Shirt",
+        "aliase": ["Tshirt"]
+      },
+      {
+        "antwort": "Top",
+        "aliase": []
+      },
+      {
+        "antwort": "Trainingsanzug",
+        "aliase": []
+      },
+      {
+        "antwort": "Turnschuh",
+        "aliase": []
+      },
+      {
+        "antwort": "Tanktop",
+        "aliase": ["Tank Top"]
+      },
+      {
+        "antwort": "Trenchcoat",
+        "aliase": []
+      },
+      {
+        "antwort": "Tunika",
+        "aliase": []
+      },
+      {
+        "antwort": "Tutu",
+        "aliase": []
+      },
+      {
+        "antwort": "Tanga",
+        "aliase": []
+      },
+      {
+        "antwort": "Trachtenjacke",
+        "aliase": []
+      },
+      {
+        "antwort": "Tirolerhut",
+        "aliase": []
+      },
+      {
+        "antwort": "Toga",
+        "aliase": []
+      },
+      {
+        "antwort": "Tankini",
+        "aliase": []
+      },
+      {
+        "antwort": "Twinset",
+        "aliase": []
+      },
+      {
+        "antwort": "Tellerrock",
+        "aliase": []
+      },
+      {
+        "antwort": "Tweedjacke",
+        "aliase": []
+      },
+      {
+        "antwort": "Trainingshose",
+        "aliase": []
+      },
+      {
+        "antwort": "Tüllrock",
+        "aliase": []
+      },
+      {
+        "antwort": "Trägerkleid",
+        "aliase": []
+      },
+      {
+        "antwort": "Thermounterwäsche",
+        "aliase": ["Thermowäsche"]
+      },
+      {
+        "antwort": "Tennisrock",
+        "aliase": []
+      },
+      {
+        "antwort": "Taucheranzug",
+        "aliase": []
+      },
+      {
+        "antwort": "Turnhose",
+        "aliase": []
+      },
+      {
+        "antwort": "Trilby",
+        "aliase": []
+      },
+      {
+        "antwort": "Tarnanzug",
+        "aliase": []
+      },
+      {
+        "antwort": "Trachtenkleid",
+        "aliase": []
+      },
+      {
+        "antwort": "Tennissocken",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000449",
+    "spiel": "exot",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia-Artikel zu den einzelnen Schauspielerinnen und Schauspielern",
+    "thema": "Schauspieler oder -in (Nachname)",
+    "buchstabe": "B",
+    "antworten": [
+      {
+        "antwort": "Bale",
+        "aliase": ["Christian Bale"]
+      },
+      {
+        "antwort": "Brando",
+        "aliase": ["Marlon Brando"]
+      },
+      {
+        "antwort": "Blanchett",
+        "aliase": ["Cate Blanchett"]
+      },
+      {
+        "antwort": "Bullock",
+        "aliase": ["Sandra Bullock"]
+      },
+      {
+        "antwort": "Bardem",
+        "aliase": ["Javier Bardem"]
+      },
+      {
+        "antwort": "Bacon",
+        "aliase": ["Kevin Bacon"]
+      },
+      {
+        "antwort": "Banderas",
+        "aliase": ["Antonio Banderas"]
+      },
+      {
+        "antwort": "Berry",
+        "aliase": ["Halle Berry"]
+      },
+      {
+        "antwort": "Bogart",
+        "aliase": ["Humphrey Bogart"]
+      },
+      {
+        "antwort": "Brosnan",
+        "aliase": ["Pierce Brosnan"]
+      },
+      {
+        "antwort": "Bridges",
+        "aliase": ["Jeff Bridges"]
+      },
+      {
+        "antwort": "Bergman",
+        "aliase": ["Ingrid Bergman"]
+      },
+      {
+        "antwort": "Burton",
+        "aliase": ["Richard Burton"]
+      },
+      {
+        "antwort": "Bardot",
+        "aliase": ["Brigitte Bardot"]
+      },
+      {
+        "antwort": "Bleibtreu",
+        "aliase": ["Moritz Bleibtreu"]
+      },
+      {
+        "antwort": "Brühl",
+        "aliase": ["Daniel Brühl"]
+      },
+      {
+        "antwort": "Basinger",
+        "aliase": ["Kim Basinger"]
+      },
+      {
+        "antwort": "Beatty",
+        "aliase": ["Warren Beatty"]
+      },
+      {
+        "antwort": "Butler",
+        "aliase": ["Gerard Butler"]
+      },
+      {
+        "antwort": "Blunt",
+        "aliase": ["Emily Blunt"]
+      },
+      {
+        "antwort": "Boseman",
+        "aliase": ["Chadwick Boseman"]
+      },
+      {
+        "antwort": "Bening",
+        "aliase": ["Annette Bening"]
+      },
+      {
+        "antwort": "Bonham Carter",
+        "aliase": ["Helena Bonham Carter"]
+      },
+      {
+        "antwort": "Broderick",
+        "aliase": ["Matthew Broderick"]
+      },
+      {
+        "antwort": "Bloom",
+        "aliase": ["Orlando Bloom"]
+      },
+      {
+        "antwort": "Bellucci",
+        "aliase": ["Monica Bellucci"]
+      },
+      {
+        "antwort": "Binoche",
+        "aliase": ["Juliette Binoche"]
+      },
+      {
+        "antwort": "Brolin",
+        "aliase": ["Josh Brolin"]
+      },
+      {
+        "antwort": "Belmondo",
+        "aliase": ["Jean-Paul Belmondo"]
+      },
+      {
+        "antwort": "Bean",
+        "aliase": ["Sean Bean"]
+      },
+      {
+        "antwort": "Bassett",
+        "aliase": ["Angela Bassett"]
+      },
+      {
+        "antwort": "Bronson",
+        "aliase": ["Charles Bronson"]
+      },
+      {
+        "antwort": "Barrymore",
+        "aliase": ["Drew Barrymore"]
+      },
+      {
+        "antwort": "Bates",
+        "aliase": ["Kathy Bates"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000450",
+    "spiel": "exot",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden; Brockhaus",
+    "thema": "Fahrzeug",
+    "buchstabe": "L",
+    "antworten": [
+      {
+        "antwort": "Lkw",
+        "aliase": ["Lastkraftwagen"]
+      },
+      {
+        "antwort": "Lokomotive",
+        "aliase": ["Lok"]
+      },
+      {
+        "antwort": "Limousine",
+        "aliase": []
+      },
+      {
+        "antwort": "Lastwagen",
+        "aliase": ["Laster"]
+      },
+      {
+        "antwort": "Lieferwagen",
+        "aliase": []
+      },
+      {
+        "antwort": "Luftschiff",
+        "aliase": []
+      },
+      {
+        "antwort": "Lastenrad",
+        "aliase": ["Lastenfahrrad"]
+      },
+      {
+        "antwort": "Liegerad",
+        "aliase": []
+      },
+      {
+        "antwort": "Linienbus",
+        "aliase": []
+      },
+      {
+        "antwort": "Löschfahrzeug",
+        "aliase": []
+      },
+      {
+        "antwort": "Leiterwagen",
+        "aliase": []
+      },
+      {
+        "antwort": "Lastkahn",
+        "aliase": []
+      },
+      {
+        "antwort": "Luftkissenboot",
+        "aliase": []
+      },
+      {
+        "antwort": "Lore",
+        "aliase": []
+      },
+      {
+        "antwort": "Landungsboot",
+        "aliase": []
+      },
+      {
+        "antwort": "Leichtkraftrad",
+        "aliase": []
+      },
+      {
+        "antwort": "Lotsenboot",
+        "aliase": []
+      },
+      {
+        "antwort": "Lastensegler",
+        "aliase": []
+      },
+      {
+        "antwort": "Liegewagen",
+        "aliase": []
+      },
+      {
+        "antwort": "Lieferroller",
+        "aliase": []
+      },
+      {
+        "antwort": "Leichtflugzeug",
+        "aliase": []
+      },
+      {
+        "antwort": "Lufttaxi",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000451",
+    "spiel": "exot",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden; Brockhaus",
+    "thema": "Gericht",
+    "buchstabe": "H",
+    "antworten": [
+      {
+        "antwort": "Hackbraten",
+        "aliase": []
+      },
+      {
+        "antwort": "Hühnerfrikassee",
+        "aliase": []
+      },
+      {
+        "antwort": "Himmel und Erde",
+        "aliase": []
+      },
+      {
+        "antwort": "Hühnersuppe",
+        "aliase": ["Hühnernudelsuppe"]
+      },
+      {
+        "antwort": "Hamburger",
+        "aliase": []
+      },
+      {
+        "antwort": "Hotdog",
+        "aliase": ["Hot Dog"]
+      },
+      {
+        "antwort": "Hähnchenkeule",
+        "aliase": []
+      },
+      {
+        "antwort": "Hefeklöße",
+        "aliase": ["Hefeknödel"]
+      },
+      {
+        "antwort": "Handkäs mit Musik",
+        "aliase": ["Handkäse mit Musik"]
+      },
+      {
+        "antwort": "Hirschgulasch",
+        "aliase": []
+      },
+      {
+        "antwort": "Halver Hahn",
+        "aliase": ["Halve Hahn"]
+      },
+      {
+        "antwort": "Hummus",
+        "aliase": ["Humus"]
+      },
+      {
+        "antwort": "Hühnerbrühe",
+        "aliase": []
+      },
+      {
+        "antwort": "Haxe",
+        "aliase": ["Hax'n"]
+      },
+      {
+        "antwort": "Hasenpfeffer",
+        "aliase": []
+      },
+      {
+        "antwort": "Heringssalat",
+        "aliase": []
+      },
+      {
+        "antwort": "Hühnchen süß-sauer",
+        "aliase": []
+      },
+      {
+        "antwort": "Hackepeter",
+        "aliase": []
+      },
+      {
+        "antwort": "Hirsebrei",
+        "aliase": []
+      },
+      {
+        "antwort": "Heringsstipp",
+        "aliase": []
+      },
+      {
+        "antwort": "Hash Browns",
+        "aliase": ["Hashbrowns"]
+      },
+      {
+        "antwort": "Hamburger Pannfisch",
+        "aliase": []
+      },
+      {
+        "antwort": "Hirschbraten",
+        "aliase": []
+      },
+      {
+        "antwort": "Hühnercurry",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000452",
+    "spiel": "exot",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden; Brockhaus",
+    "thema": "Pflanze oder Blume",
+    "buchstabe": "M",
+    "antworten": [
+      {
+        "antwort": "Margerite",
+        "aliase": []
+      },
+      {
+        "antwort": "Mohn",
+        "aliase": ["Mohnblume"]
+      },
+      {
+        "antwort": "Maiglöckchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Minze",
+        "aliase": []
+      },
+      {
+        "antwort": "Magnolie",
+        "aliase": []
+      },
+      {
+        "antwort": "Mais",
+        "aliase": []
+      },
+      {
+        "antwort": "Malve",
+        "aliase": []
+      },
+      {
+        "antwort": "Mistel",
+        "aliase": []
+      },
+      {
+        "antwort": "Moos",
+        "aliase": []
+      },
+      {
+        "antwort": "Majoran",
+        "aliase": []
+      },
+      {
+        "antwort": "Mammutbaum",
+        "aliase": []
+      },
+      {
+        "antwort": "Mimose",
+        "aliase": []
+      },
+      {
+        "antwort": "Märzenbecher",
+        "aliase": []
+      },
+      {
+        "antwort": "Mangold",
+        "aliase": []
+      },
+      {
+        "antwort": "Mädesüß",
+        "aliase": []
+      },
+      {
+        "antwort": "Melisse",
+        "aliase": []
+      },
+      {
+        "antwort": "Myrte",
+        "aliase": []
+      },
+      {
+        "antwort": "Mauerpfeffer",
+        "aliase": []
+      },
+      {
+        "antwort": "Maulbeerbaum",
+        "aliase": []
+      },
+      {
+        "antwort": "Mandelbaum",
+        "aliase": []
+      },
+      {
+        "antwort": "Mittagsblume",
+        "aliase": []
+      },
+      {
+        "antwort": "Montbretie",
+        "aliase": []
+      },
+      {
+        "antwort": "Monstera",
+        "aliase": []
+      },
+      {
+        "antwort": "Mispel",
+        "aliase": []
+      },
+      {
+        "antwort": "Mahonie",
+        "aliase": []
+      },
+      {
+        "antwort": "Männertreu",
+        "aliase": []
+      },
+      {
+        "antwort": "Mammutblatt",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000453",
+    "spiel": "exot",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia-Artikel zu den einzelnen Städten",
+    "thema": "Stadt in den USA",
+    "buchstabe": "S",
+    "antworten": [
+      {
+        "antwort": "San Francisco",
+        "aliase": []
+      },
+      {
+        "antwort": "Seattle",
+        "aliase": []
+      },
+      {
+        "antwort": "San Diego",
+        "aliase": []
+      },
+      {
+        "antwort": "San Antonio",
+        "aliase": []
+      },
+      {
+        "antwort": "Salt Lake City",
+        "aliase": []
+      },
+      {
+        "antwort": "Santa Fe",
+        "aliase": []
+      },
+      {
+        "antwort": "Sacramento",
+        "aliase": []
+      },
+      {
+        "antwort": "St. Louis",
+        "aliase": ["Saint Louis", "Sankt Louis"]
+      },
+      {
+        "antwort": "San José",
+        "aliase": ["San Jose"]
+      },
+      {
+        "antwort": "Savannah",
+        "aliase": []
+      },
+      {
+        "antwort": "Santa Monica",
+        "aliase": []
+      },
+      {
+        "antwort": "Santa Barbara",
+        "aliase": []
+      },
+      {
+        "antwort": "Scottsdale",
+        "aliase": []
+      },
+      {
+        "antwort": "Spokane",
+        "aliase": []
+      },
+      {
+        "antwort": "Springfield",
+        "aliase": []
+      },
+      {
+        "antwort": "Syracuse",
+        "aliase": []
+      },
+      {
+        "antwort": "St. Paul",
+        "aliase": ["Saint Paul"]
+      },
+      {
+        "antwort": "Shreveport",
+        "aliase": []
+      },
+      {
+        "antwort": "Sioux Falls",
+        "aliase": []
+      },
+      {
+        "antwort": "St. Petersburg",
+        "aliase": ["Saint Petersburg"]
+      },
+      {
+        "antwort": "Santa Cruz",
+        "aliase": []
+      },
+      {
+        "antwort": "Salem",
+        "aliase": []
+      },
+      {
+        "antwort": "Stamford",
+        "aliase": []
+      },
+      {
+        "antwort": "Sarasota",
+        "aliase": []
+      },
+      {
+        "antwort": "San Bernardino",
+        "aliase": []
+      },
+      {
+        "antwort": "Santa Clara",
+        "aliase": []
+      },
+      {
+        "antwort": "Sausalito",
+        "aliase": []
+      },
+      {
+        "antwort": "Santa Ana",
+        "aliase": []
+      },
+      {
+        "antwort": "Stockton",
+        "aliase": []
+      },
+      {
+        "antwort": "South Bend",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000454",
+    "spiel": "exot",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Naturschutzbund Deutschland (NABU); Duden",
+    "thema": "Vogel",
+    "buchstabe": "F",
+    "antworten": [
+      {
+        "antwort": "Falke",
+        "aliase": []
+      },
+      {
+        "antwort": "Fasan",
+        "aliase": []
+      },
+      {
+        "antwort": "Fink",
+        "aliase": []
+      },
+      {
+        "antwort": "Flamingo",
+        "aliase": []
+      },
+      {
+        "antwort": "Fregattvogel",
+        "aliase": []
+      },
+      {
+        "antwort": "Fischadler",
+        "aliase": []
+      },
+      {
+        "antwort": "Feldlerche",
+        "aliase": []
+      },
+      {
+        "antwort": "Fischreiher",
+        "aliase": []
+      },
+      {
+        "antwort": "Fliegenschnäpper",
+        "aliase": []
+      },
+      {
+        "antwort": "Fitis",
+        "aliase": []
+      },
+      {
+        "antwort": "Feldsperling",
+        "aliase": []
+      },
+      {
+        "antwort": "Felsentaube",
+        "aliase": []
+      },
+      {
+        "antwort": "Flussregenpfeifer",
+        "aliase": []
+      },
+      {
+        "antwort": "Flussseeschwalbe",
+        "aliase": []
+      },
+      {
+        "antwort": "Fichtenkreuzschnabel",
+        "aliase": []
+      },
+      {
+        "antwort": "Feldschwirl",
+        "aliase": []
+      },
+      {
+        "antwort": "Fahlsegler",
+        "aliase": []
+      },
+      {
+        "antwort": "Felsenpinguin",
+        "aliase": []
+      },
+      {
+        "antwort": "Fischuhu",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000455",
+    "spiel": "exot",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden; Brockhaus",
+    "thema": "Beruf",
+    "buchstabe": "F",
+    "antworten": [
+      {
+        "antwort": "Friseur",
+        "aliase": ["Friseurin", "Frisör"]
+      },
+      {
+        "antwort": "Fleischer",
+        "aliase": ["Fleischerin"]
+      },
+      {
+        "antwort": "Fotograf",
+        "aliase": ["Fotografin"]
+      },
+      {
+        "antwort": "Feuerwehrmann",
+        "aliase": ["Feuerwehrfrau"]
+      },
+      {
+        "antwort": "Fischer",
+        "aliase": []
+      },
+      {
+        "antwort": "Förster",
+        "aliase": ["Försterin"]
+      },
+      {
+        "antwort": "Fliesenleger",
+        "aliase": []
+      },
+      {
+        "antwort": "Fahrlehrer",
+        "aliase": ["Fahrlehrerin"]
+      },
+      {
+        "antwort": "Florist",
+        "aliase": ["Floristin"]
+      },
+      {
+        "antwort": "Fluglotse",
+        "aliase": []
+      },
+      {
+        "antwort": "Flugbegleiter",
+        "aliase": ["Flugbegleiterin"]
+      },
+      {
+        "antwort": "Feinmechaniker",
+        "aliase": []
+      },
+      {
+        "antwort": "Fernfahrer",
+        "aliase": []
+      },
+      {
+        "antwort": "Finanzbeamter",
+        "aliase": ["Finanzbeamtin"]
+      },
+      {
+        "antwort": "Fitnesstrainer",
+        "aliase": []
+      },
+      {
+        "antwort": "Fußpfleger",
+        "aliase": []
+      },
+      {
+        "antwort": "Fensterputzer",
+        "aliase": []
+      },
+      {
+        "antwort": "Fremdenführer",
+        "aliase": []
+      },
+      {
+        "antwort": "Frauenarzt",
+        "aliase": ["Frauenärztin"]
+      },
+      {
+        "antwort": "Forstwirt",
+        "aliase": []
+      },
+      {
+        "antwort": "Fachinformatiker",
+        "aliase": []
+      },
+      {
+        "antwort": "Fondsmanager",
+        "aliase": []
+      },
+      {
+        "antwort": "Fluglehrer",
+        "aliase": []
+      },
+      {
+        "antwort": "Fräser",
+        "aliase": []
+      },
+      {
+        "antwort": "Fahrradmechaniker",
+        "aliase": []
+      },
+      {
+        "antwort": "Fachverkäufer",
+        "aliase": []
+      },
+      {
+        "antwort": "Facharzt",
+        "aliase": ["Fachärztin"]
+      },
+      {
+        "antwort": "Flugzeugmechaniker",
+        "aliase": []
+      },
+      {
+        "antwort": "Filmemacher",
+        "aliase": []
+      },
+      {
+        "antwort": "Fernsehjournalist",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000456",
+    "spiel": "exot",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia-Artikel zu den einzelnen Spielen; Spiel des Jahres e. V.",
+    "thema": "Gesellschaftsspiel",
+    "buchstabe": "M",
+    "antworten": [
+      {
+        "antwort": "Mensch ärgere Dich nicht",
+        "aliase": []
+      },
+      {
+        "antwort": "Monopoly",
+        "aliase": []
+      },
+      {
+        "antwort": "Mau-Mau",
+        "aliase": ["Maumau"]
+      },
+      {
+        "antwort": "Mühle",
+        "aliase": []
+      },
+      {
+        "antwort": "Memory",
+        "aliase": []
+      },
+      {
+        "antwort": "Mikado",
+        "aliase": []
+      },
+      {
+        "antwort": "Mastermind",
+        "aliase": []
+      },
+      {
+        "antwort": "Malefiz",
+        "aliase": []
+      },
+      {
+        "antwort": "Mafia",
+        "aliase": []
+      },
+      {
+        "antwort": "Montagsmaler",
+        "aliase": []
+      },
+      {
+        "antwort": "Mahjong",
+        "aliase": ["Mah-Jongg"]
+      },
+      {
+        "antwort": "Make 'n' Break",
+        "aliase": []
+      },
+      {
+        "antwort": "Mexican Train",
+        "aliase": []
+      },
+      {
+        "antwort": "Mysterium",
+        "aliase": []
+      },
+      {
+        "antwort": "Mord im Dunkeln",
+        "aliase": []
+      },
+      {
+        "antwort": "Munchkin",
+        "aliase": []
+      },
+      {
+        "antwort": "Mancala",
+        "aliase": []
+      },
+      {
+        "antwort": "Marrakesch",
+        "aliase": ["Marrakech"]
+      },
+      {
+        "antwort": "Mississippi Queen",
+        "aliase": []
+      },
+      {
+        "antwort": "Magic: The Gathering",
+        "aliase": ["Magic"]
+      },
+      {
+        "antwort": "Mäxchen",
+        "aliase": ["Mäxle", "Meiern"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000457",
+    "spiel": "exot",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden; Brockhaus",
+    "thema": "Körperteil",
+    "buchstabe": "N",
+    "antworten": [
+      {
+        "antwort": "Nase",
+        "aliase": []
+      },
+      {
+        "antwort": "Nacken",
+        "aliase": []
+      },
+      {
+        "antwort": "Nabel",
+        "aliase": []
+      },
+      {
+        "antwort": "Nagel",
+        "aliase": []
+      },
+      {
+        "antwort": "Niere",
+        "aliase": []
+      },
+      {
+        "antwort": "Nerv",
+        "aliase": []
+      },
+      {
+        "antwort": "Netzhaut",
+        "aliase": []
+      },
+      {
+        "antwort": "Nasenloch",
+        "aliase": []
+      },
+      {
+        "antwort": "Nebenniere",
+        "aliase": []
+      },
+      {
+        "antwort": "Nasenflügel",
+        "aliase": []
+      },
+      {
+        "antwort": "Nasenbein",
+        "aliase": []
+      },
+      {
+        "antwort": "Nasenscheidewand",
+        "aliase": []
+      },
+      {
+        "antwort": "Nasenrücken",
+        "aliase": []
+      },
+      {
+        "antwort": "Nebenhöhle",
+        "aliase": ["Nasennebenhöhle"]
+      },
+      {
+        "antwort": "Nasenspitze",
+        "aliase": []
+      },
+      {
+        "antwort": "Nagelbett",
+        "aliase": []
+      },
+      {
+        "antwort": "Nierenbecken",
+        "aliase": []
+      },
+      {
+        "antwort": "Nasenmuschel",
+        "aliase": []
+      },
+      {
+        "antwort": "Nebenhoden",
+        "aliase": []
+      },
+      {
+        "antwort": "Nebenschilddrüse",
+        "aliase": []
+      },
+      {
+        "antwort": "Nabelschnur",
+        "aliase": []
+      },
+      {
+        "antwort": "Nasenhöhle",
+        "aliase": []
+      },
+      {
+        "antwort": "Nackenmuskel",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000458",
+    "spiel": "exot",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia-Artikel zu den einzelnen Städten",
+    "thema": "Stadt in Italien",
+    "buchstabe": "P",
+    "antworten": [
+      {
+        "antwort": "Pisa",
+        "aliase": []
+      },
+      {
+        "antwort": "Padua",
+        "aliase": ["Padova"]
+      },
+      {
+        "antwort": "Palermo",
+        "aliase": []
+      },
+      {
+        "antwort": "Parma",
+        "aliase": []
+      },
+      {
+        "antwort": "Perugia",
+        "aliase": []
+      },
+      {
+        "antwort": "Pescara",
+        "aliase": []
+      },
+      {
+        "antwort": "Pompeji",
+        "aliase": ["Pompei"]
+      },
+      {
+        "antwort": "Positano",
+        "aliase": []
+      },
+      {
+        "antwort": "Piacenza",
+        "aliase": []
+      },
+      {
+        "antwort": "Pavia",
+        "aliase": []
+      },
+      {
+        "antwort": "Prato",
+        "aliase": []
+      },
+      {
+        "antwort": "Potenza",
+        "aliase": []
+      },
+      {
+        "antwort": "Portofino",
+        "aliase": []
+      },
+      {
+        "antwort": "Pesaro",
+        "aliase": []
+      },
+      {
+        "antwort": "Pistoia",
+        "aliase": []
+      },
+      {
+        "antwort": "Pordenone",
+        "aliase": []
+      },
+      {
+        "antwort": "Pozzuoli",
+        "aliase": []
+      },
+      {
+        "antwort": "Pienza",
+        "aliase": []
+      },
+      {
+        "antwort": "Portoferraio",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000459",
+    "spiel": "exot",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "kicker; transfermarkt.de",
+    "thema": "Fußballer oder Fußballerin (Nachname)",
+    "buchstabe": "B",
+    "antworten": [
+      {
+        "antwort": "Ballack",
+        "aliase": ["Michael Ballack"]
+      },
+      {
+        "antwort": "Beckenbauer",
+        "aliase": ["Franz Beckenbauer"]
+      },
+      {
+        "antwort": "Beckham",
+        "aliase": ["David Beckham"]
+      },
+      {
+        "antwort": "Breitner",
+        "aliase": ["Paul Breitner"]
+      },
+      {
+        "antwort": "Brehme",
+        "aliase": ["Andreas Brehme"]
+      },
+      {
+        "antwort": "Buffon",
+        "aliase": ["Gianluigi Buffon"]
+      },
+      {
+        "antwort": "Best",
+        "aliase": ["George Best"]
+      },
+      {
+        "antwort": "Bale",
+        "aliase": ["Gareth Bale"]
+      },
+      {
+        "antwort": "Benzema",
+        "aliase": ["Karim Benzema"]
+      },
+      {
+        "antwort": "Bergkamp",
+        "aliase": ["Dennis Bergkamp"]
+      },
+      {
+        "antwort": "Boateng",
+        "aliase": ["Jérôme Boateng", "Kevin-Prince Boateng"]
+      },
+      {
+        "antwort": "Brandt",
+        "aliase": ["Julian Brandt"]
+      },
+      {
+        "antwort": "Bierhoff",
+        "aliase": ["Oliver Bierhoff"]
+      },
+      {
+        "antwort": "Basler",
+        "aliase": ["Mario Basler"]
+      },
+      {
+        "antwort": "Bobic",
+        "aliase": ["Fredi Bobic"]
+      },
+      {
+        "antwort": "Butt",
+        "aliase": ["Hans-Jörg Butt"]
+      },
+      {
+        "antwort": "Bonhof",
+        "aliase": ["Rainer Bonhof"]
+      },
+      {
+        "antwort": "Baggio",
+        "aliase": ["Roberto Baggio"]
+      },
+      {
+        "antwort": "Batistuta",
+        "aliase": ["Gabriel Batistuta"]
+      },
+      {
+        "antwort": "Bellingham",
+        "aliase": ["Jude Bellingham"]
+      },
+      {
+        "antwort": "Busquets",
+        "aliase": ["Sergio Busquets"]
+      },
+      {
+        "antwort": "Bonucci",
+        "aliase": ["Leonardo Bonucci"]
+      },
+      {
+        "antwort": "Bebeto",
+        "aliase": []
+      },
+      {
+        "antwort": "Banks",
+        "aliase": ["Gordon Banks"]
+      },
+      {
+        "antwort": "Balotelli",
+        "aliase": ["Mario Balotelli"]
+      },
+      {
+        "antwort": "Barnes",
+        "aliase": ["John Barnes"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000460",
+    "spiel": "exot",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden; Brockhaus",
+    "thema": "Tier",
+    "buchstabe": "W",
+    "antworten": [
+      {
+        "antwort": "Wal",
+        "aliase": []
+      },
+      {
+        "antwort": "Wolf",
+        "aliase": []
+      },
+      {
+        "antwort": "Waschbär",
+        "aliase": []
+      },
+      {
+        "antwort": "Wildschwein",
+        "aliase": []
+      },
+      {
+        "antwort": "Wespe",
+        "aliase": []
+      },
+      {
+        "antwort": "Wiesel",
+        "aliase": []
+      },
+      {
+        "antwort": "Wombat",
+        "aliase": []
+      },
+      {
+        "antwort": "Walross",
+        "aliase": []
+      },
+      {
+        "antwort": "Wanderfalke",
+        "aliase": []
+      },
+      {
+        "antwort": "Wachtel",
+        "aliase": []
+      },
+      {
+        "antwort": "Wellensittich",
+        "aliase": []
+      },
+      {
+        "antwort": "Wels",
+        "aliase": []
+      },
+      {
+        "antwort": "Wasserbüffel",
+        "aliase": []
+      },
+      {
+        "antwort": "Warzenschwein",
+        "aliase": []
+      },
+      {
+        "antwort": "Wapiti",
+        "aliase": []
+      },
+      {
+        "antwort": "Wildkatze",
+        "aliase": []
+      },
+      {
+        "antwort": "Wühlmaus",
+        "aliase": []
+      },
+      {
+        "antwort": "Wanze",
+        "aliase": []
+      },
+      {
+        "antwort": "Wurm",
+        "aliase": []
+      },
+      {
+        "antwort": "Weißstorch",
+        "aliase": []
+      },
+      {
+        "antwort": "Wiedehopf",
+        "aliase": []
+      },
+      {
+        "antwort": "Waran",
+        "aliase": []
+      },
+      {
+        "antwort": "Wasserschwein",
+        "aliase": []
+      },
+      {
+        "antwort": "Walhai",
+        "aliase": []
+      },
+      {
+        "antwort": "Wildpferd",
+        "aliase": []
+      },
+      {
+        "antwort": "Weberknecht",
+        "aliase": []
+      },
+      {
+        "antwort": "Waldkauz",
+        "aliase": []
+      },
+      {
+        "antwort": "Wasserläufer",
+        "aliase": []
+      },
+      {
+        "antwort": "Wildgans",
+        "aliase": []
+      },
+      {
+        "antwort": "Weinbergschnecke",
+        "aliase": []
+      },
+      {
+        "antwort": "Weißkopfseeadler",
+        "aliase": []
+      },
+      {
+        "antwort": "Wüstenfuchs",
+        "aliase": []
+      },
+      {
+        "antwort": "Weißer Hai",
+        "aliase": ["Weißhai"]
+      },
+      {
+        "antwort": "Wolfsspinne",
+        "aliase": []
+      },
+      {
+        "antwort": "Waldohreule",
+        "aliase": []
+      },
+      {
+        "antwort": "Wasserfloh",
+        "aliase": []
+      },
+      {
+        "antwort": "Wildente",
+        "aliase": []
+      },
+      {
+        "antwort": "Wisent",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000461",
+    "spiel": "exot",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia-Artikel zu den einzelnen Städten",
+    "thema": "Stadt in Europa (außer Deutschland)",
+    "buchstabe": "G",
+    "antworten": [
+      {
+        "antwort": "Genf",
+        "aliase": ["Genève", "Geneve"]
+      },
+      {
+        "antwort": "Genua",
+        "aliase": ["Genova"]
+      },
+      {
+        "antwort": "Glasgow",
+        "aliase": []
+      },
+      {
+        "antwort": "Göteborg",
+        "aliase": ["Gothenburg"]
+      },
+      {
+        "antwort": "Granada",
+        "aliase": []
+      },
+      {
+        "antwort": "Graz",
+        "aliase": []
+      },
+      {
+        "antwort": "Gent",
+        "aliase": []
+      },
+      {
+        "antwort": "Grenoble",
+        "aliase": []
+      },
+      {
+        "antwort": "Gdańsk",
+        "aliase": ["Gdansk"]
+      },
+      {
+        "antwort": "Galway",
+        "aliase": []
+      },
+      {
+        "antwort": "Gibraltar",
+        "aliase": []
+      },
+      {
+        "antwort": "Groningen",
+        "aliase": []
+      },
+      {
+        "antwort": "Gijón",
+        "aliase": ["Gijon"]
+      },
+      {
+        "antwort": "Girona",
+        "aliase": []
+      },
+      {
+        "antwort": "Gloucester",
+        "aliase": []
+      },
+      {
+        "antwort": "Gdynia",
+        "aliase": ["Gdingen"]
+      },
+      {
+        "antwort": "Guimarães",
+        "aliase": ["Guimaraes"]
+      },
+      {
+        "antwort": "Győr",
+        "aliase": ["Gyor", "Györ"]
+      },
+      {
+        "antwort": "Gouda",
+        "aliase": []
+      },
+      {
+        "antwort": "Grasse",
+        "aliase": []
+      },
+      {
+        "antwort": "Guildford",
+        "aliase": []
+      },
+      {
+        "antwort": "Gävle",
+        "aliase": ["Gavle"]
+      },
+      {
+        "antwort": "Gmunden",
+        "aliase": []
+      },
+      {
+        "antwort": "Grosseto",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000462",
+    "spiel": "exot",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutscher Olympischer Sportbund; Duden",
+    "thema": "Sportart",
+    "buchstabe": "H",
+    "antworten": [
+      {
+        "antwort": "Handball",
+        "aliase": []
+      },
+      {
+        "antwort": "Hockey",
+        "aliase": ["Hallenhockey"]
+      },
+      {
+        "antwort": "Hochsprung",
+        "aliase": []
+      },
+      {
+        "antwort": "Hürdenlauf",
+        "aliase": []
+      },
+      {
+        "antwort": "Hammerwurf",
+        "aliase": ["Hammerwerfen"]
+      },
+      {
+        "antwort": "Hornussen",
+        "aliase": []
+      },
+      {
+        "antwort": "Hindernislauf",
+        "aliase": []
+      },
+      {
+        "antwort": "Hängegleiten",
+        "aliase": []
+      },
+      {
+        "antwort": "Hallenfußball",
+        "aliase": []
+      },
+      {
+        "antwort": "Hufeisenwerfen",
+        "aliase": []
+      },
+      {
+        "antwort": "Halbmarathon",
+        "aliase": []
+      },
+      {
+        "antwort": "Hurling",
+        "aliase": []
+      },
+      {
+        "antwort": "Hapkido",
+        "aliase": []
+      },
+      {
+        "antwort": "Hundeschlittenrennen",
+        "aliase": ["Hundeschlittenfahren"]
+      },
+      {
+        "antwort": "Heptathlon",
+        "aliase": []
+      },
+      {
+        "antwort": "Hallenradsport",
+        "aliase": []
+      },
+      {
+        "antwort": "Heißluftballonfahren",
+        "aliase": []
+      },
+      {
+        "antwort": "Hochseesegeln",
+        "aliase": []
+      },
+      {
+        "antwort": "Hindernisrennen",
+        "aliase": []
+      },
+      {
+        "antwort": "Hallenvolleyball",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000463",
+    "spiel": "exot",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden; Brockhaus",
+    "thema": "Gegenstand im Haushalt",
+    "buchstabe": "L",
+    "antworten": [
+      {
+        "antwort": "Lampe",
+        "aliase": []
+      },
+      {
+        "antwort": "Löffel",
+        "aliase": []
+      },
+      {
+        "antwort": "Leiter",
+        "aliase": []
+      },
+      {
+        "antwort": "Lappen",
+        "aliase": []
+      },
+      {
+        "antwort": "Lichtschalter",
+        "aliase": []
+      },
+      {
+        "antwort": "Luftbefeuchter",
+        "aliase": []
+      },
+      {
+        "antwort": "Lattenrost",
+        "aliase": []
+      },
+      {
+        "antwort": "Lockenstab",
+        "aliase": []
+      },
+      {
+        "antwort": "Leuchte",
+        "aliase": []
+      },
+      {
+        "antwort": "Lineal",
+        "aliase": []
+      },
+      {
+        "antwort": "Laken",
+        "aliase": []
+      },
+      {
+        "antwort": "Lufterfrischer",
+        "aliase": []
+      },
+      {
+        "antwort": "Lautsprecher",
+        "aliase": []
+      },
+      {
+        "antwort": "Lichterkette",
+        "aliase": []
+      },
+      {
+        "antwort": "Liegestuhl",
+        "aliase": []
+      },
+      {
+        "antwort": "Locher",
+        "aliase": []
+      },
+      {
+        "antwort": "Ladekabel",
+        "aliase": []
+      },
+      {
+        "antwort": "Löschdecke",
+        "aliase": []
+      },
+      {
+        "antwort": "Lesebrille",
+        "aliase": []
+      },
+      {
+        "antwort": "Läufer",
+        "aliase": []
+      },
+      {
+        "antwort": "Lavalampe",
+        "aliase": []
+      },
+      {
+        "antwort": "Laptop",
+        "aliase": []
+      },
+      {
+        "antwort": "Lockenwickler",
+        "aliase": []
+      },
+      {
+        "antwort": "Luftpumpe",
+        "aliase": []
+      },
+      {
+        "antwort": "Ladegerät",
+        "aliase": []
+      },
+      {
+        "antwort": "Lampenschirm",
+        "aliase": []
+      },
+      {
+        "antwort": "Lesezeichen",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000464",
+    "spiel": "exot",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia-Artikel zu den einzelnen Bands",
+    "thema": "Band",
+    "buchstabe": "R",
+    "antworten": [
+      {
+        "antwort": "Rammstein",
+        "aliase": []
+      },
+      {
+        "antwort": "Radiohead",
+        "aliase": []
+      },
+      {
+        "antwort": "Red Hot Chili Peppers",
+        "aliase": ["RHCP", "Red Hot Chilli Peppers"]
+      },
+      {
+        "antwort": "R.E.M.",
+        "aliase": []
+      },
+      {
+        "antwort": "Rolling Stones",
+        "aliase": ["The Rolling Stones"]
+      },
+      {
+        "antwort": "Roxette",
+        "aliase": []
+      },
+      {
+        "antwort": "Rage Against the Machine",
+        "aliase": ["RATM"]
+      },
+      {
+        "antwort": "Ramones",
+        "aliase": ["The Ramones"]
+      },
+      {
+        "antwort": "Revolverheld",
+        "aliase": []
+      },
+      {
+        "antwort": "Rosenstolz",
+        "aliase": []
+      },
+      {
+        "antwort": "Rainbow",
+        "aliase": []
+      },
+      {
+        "antwort": "Rush",
+        "aliase": []
+      },
+      {
+        "antwort": "Roxy Music",
+        "aliase": []
+      },
+      {
+        "antwort": "Razorlight",
+        "aliase": []
+      },
+      {
+        "antwort": "Rednex",
+        "aliase": []
+      },
+      {
+        "antwort": "Reamonn",
+        "aliase": []
+      },
+      {
+        "antwort": "Royal Blood",
+        "aliase": []
+      },
+      {
+        "antwort": "Run-DMC",
+        "aliase": []
+      },
+      {
+        "antwort": "Roots",
+        "aliase": ["The Roots"]
+      },
+      {
+        "antwort": "Rage",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000465",
+    "spiel": "exot",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden; Brockhaus",
+    "thema": "Getränk",
+    "buchstabe": "S",
+    "antworten": [
+      {
+        "antwort": "Sekt",
+        "aliase": []
+      },
+      {
+        "antwort": "Saft",
+        "aliase": []
+      },
+      {
+        "antwort": "Sprudel",
+        "aliase": []
+      },
+      {
+        "antwort": "Schorle",
+        "aliase": []
+      },
+      {
+        "antwort": "Sangria",
+        "aliase": []
+      },
+      {
+        "antwort": "Sake",
+        "aliase": []
+      },
+      {
+        "antwort": "Schnaps",
+        "aliase": []
+      },
+      {
+        "antwort": "Sherry",
+        "aliase": []
+      },
+      {
+        "antwort": "Smoothie",
+        "aliase": []
+      },
+      {
+        "antwort": "Spezi",
+        "aliase": []
+      },
+      {
+        "antwort": "Spritz",
+        "aliase": []
+      },
+      {
+        "antwort": "Stout",
+        "aliase": []
+      },
+      {
+        "antwort": "Starkbier",
+        "aliase": []
+      },
+      {
+        "antwort": "Sliwowitz",
+        "aliase": []
+      },
+      {
+        "antwort": "Sambuca",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwarztee",
+        "aliase": []
+      },
+      {
+        "antwort": "Scotch",
+        "aliase": []
+      },
+      {
+        "antwort": "Shandy",
+        "aliase": []
+      },
+      {
+        "antwort": "Sojamilch",
+        "aliase": []
+      },
+      {
+        "antwort": "Sodawasser",
+        "aliase": ["Soda"]
+      },
+      {
+        "antwort": "Selters",
+        "aliase": ["Selterswasser"]
+      },
+      {
+        "antwort": "Schokomilch",
+        "aliase": ["Schokoladenmilch"]
+      },
+      {
+        "antwort": "Sencha",
+        "aliase": []
+      },
+      {
+        "antwort": "Süßmost",
+        "aliase": []
+      },
+      {
+        "antwort": "Salbeitee",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwarzbier",
+        "aliase": []
+      },
+      {
+        "antwort": "Steinhäger",
+        "aliase": []
+      },
+      {
+        "antwort": "Sauerkirschsaft",
+        "aliase": []
+      },
+      {
+        "antwort": "Sex on the Beach",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000466",
+    "spiel": "exot",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia-Artikel zu den einzelnen Schauspielerinnen und Schauspielern",
+    "thema": "Schauspieler oder -in (Nachname)",
+    "buchstabe": "H",
+    "antworten": [
+      {
+        "antwort": "Hanks",
+        "aliase": ["Tom Hanks"]
+      },
+      {
+        "antwort": "Hoffman",
+        "aliase": ["Dustin Hoffman", "Philip Seymour Hoffman"]
+      },
+      {
+        "antwort": "Hopkins",
+        "aliase": ["Anthony Hopkins"]
+      },
+      {
+        "antwort": "Hepburn",
+        "aliase": ["Audrey Hepburn", "Katharine Hepburn"]
+      },
+      {
+        "antwort": "Hathaway",
+        "aliase": ["Anne Hathaway"]
+      },
+      {
+        "antwort": "Hemsworth",
+        "aliase": ["Chris Hemsworth"]
+      },
+      {
+        "antwort": "Hardy",
+        "aliase": ["Tom Hardy"]
+      },
+      {
+        "antwort": "Hackman",
+        "aliase": ["Gene Hackman"]
+      },
+      {
+        "antwort": "Harrelson",
+        "aliase": ["Woody Harrelson"]
+      },
+      {
+        "antwort": "Hawn",
+        "aliase": ["Goldie Hawn"]
+      },
+      {
+        "antwort": "Hayek",
+        "aliase": ["Salma Hayek"]
+      },
+      {
+        "antwort": "Hunt",
+        "aliase": ["Helen Hunt"]
+      },
+      {
+        "antwort": "Hurt",
+        "aliase": ["John Hurt", "William Hurt"]
+      },
+      {
+        "antwort": "Harris",
+        "aliase": ["Ed Harris"]
+      },
+      {
+        "antwort": "Hudson",
+        "aliase": ["Kate Hudson", "Rock Hudson"]
+      },
+      {
+        "antwort": "Hiddleston",
+        "aliase": ["Tom Hiddleston"]
+      },
+      {
+        "antwort": "Heston",
+        "aliase": ["Charlton Heston"]
+      },
+      {
+        "antwort": "Herbig",
+        "aliase": ["Michael Herbig", "Bully Herbig"]
+      },
+      {
+        "antwort": "Hörbiger",
+        "aliase": ["Christiane Hörbiger"]
+      },
+      {
+        "antwort": "Hoss",
+        "aliase": ["Nina Hoss"]
+      },
+      {
+        "antwort": "Hamill",
+        "aliase": ["Mark Hamill"]
+      },
+      {
+        "antwort": "Holland",
+        "aliase": ["Tom Holland"]
+      },
+      {
+        "antwort": "Hawke",
+        "aliase": ["Ethan Hawke"]
+      },
+      {
+        "antwort": "Hayworth",
+        "aliase": ["Rita Hayworth"]
+      },
+      {
+        "antwort": "Hill",
+        "aliase": ["Jonah Hill", "Terence Hill"]
+      },
+      {
+        "antwort": "Harlow",
+        "aliase": ["Jean Harlow"]
+      },
+      {
+        "antwort": "Hasselhoff",
+        "aliase": ["David Hasselhoff"]
+      },
+      {
+        "antwort": "Hart",
+        "aliase": ["Kevin Hart"]
+      },
+      {
+        "antwort": "Huppert",
+        "aliase": ["Isabelle Huppert"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000467",
+    "spiel": "exot",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden; Brockhaus",
+    "thema": "Obst oder Gemüse",
+    "buchstabe": "R",
+    "antworten": [
+      {
+        "antwort": "Rhabarber",
+        "aliase": []
+      },
+      {
+        "antwort": "Radieschen",
+        "aliase": []
+      },
+      {
+        "antwort": "Rettich",
+        "aliase": []
+      },
+      {
+        "antwort": "Rosenkohl",
+        "aliase": []
+      },
+      {
+        "antwort": "Rotkohl",
+        "aliase": ["Rotkraut"]
+      },
+      {
+        "antwort": "Rote Bete",
+        "aliase": ["Rote Beete", "Rote Rübe"]
+      },
+      {
+        "antwort": "Rucola",
+        "aliase": ["Rauke"]
+      },
+      {
+        "antwort": "Romanesco",
+        "aliase": []
+      },
+      {
+        "antwort": "Rosine",
+        "aliase": []
+      },
+      {
+        "antwort": "Reneklode",
+        "aliase": ["Reineclaude", "Ringlotte"]
+      },
+      {
+        "antwort": "Rambutan",
+        "aliase": []
+      },
+      {
+        "antwort": "Radicchio",
+        "aliase": []
+      },
+      {
+        "antwort": "Romanasalat",
+        "aliase": ["Römersalat", "Romana"]
+      },
+      {
+        "antwort": "Rübe",
+        "aliase": []
+      },
+      {
+        "antwort": "Rote Johannisbeere",
+        "aliase": ["Rote Ribisel"]
+      },
+      {
+        "antwort": "Rote Zwiebel",
+        "aliase": []
+      },
+      {
+        "antwort": "Runkelrübe",
+        "aliase": []
+      },
+      {
+        "antwort": "Rübstiel",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000468",
+    "spiel": "exot",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Deutscher Olympischer Sportbund; Duden",
+    "thema": "Sportart",
+    "buchstabe": "F",
+    "antworten": [
+      {
+        "antwort": "Fußball",
+        "aliase": []
+      },
+      {
+        "antwort": "Fechten",
+        "aliase": []
+      },
+      {
+        "antwort": "Formel 1",
+        "aliase": []
+      },
+      {
+        "antwort": "Freeclimbing",
+        "aliase": []
+      },
+      {
+        "antwort": "Faustball",
+        "aliase": []
+      },
+      {
+        "antwort": "Football",
+        "aliase": ["American Football"]
+      },
+      {
+        "antwort": "Freistilringen",
+        "aliase": []
+      },
+      {
+        "antwort": "Fallschirmspringen",
+        "aliase": []
+      },
+      {
+        "antwort": "Floorball",
+        "aliase": []
+      },
+      {
+        "antwort": "Frisbee",
+        "aliase": ["Ultimate Frisbee"]
+      },
+      {
+        "antwort": "Freitauchen",
+        "aliase": ["Freediving"]
+      },
+      {
+        "antwort": "Federball",
+        "aliase": []
+      },
+      {
+        "antwort": "Fünfkampf",
+        "aliase": ["Moderner Fünfkampf"]
+      },
+      {
+        "antwort": "Futsal",
+        "aliase": []
+      },
+      {
+        "antwort": "Freestyle-Skiing",
+        "aliase": ["Freestyle"]
+      },
+      {
+        "antwort": "Feldhockey",
+        "aliase": []
+      },
+      {
+        "antwort": "Flag Football",
+        "aliase": ["Flagfootball"]
+      },
+      {
+        "antwort": "Fliegenfischen",
+        "aliase": []
+      },
+      {
+        "antwort": "Footgolf",
+        "aliase": []
+      },
+      {
+        "antwort": "Fahrradfahren",
+        "aliase": []
+      },
+      {
+        "antwort": "Fingerhakeln",
+        "aliase": []
+      },
+      {
+        "antwort": "Formationstanz",
+        "aliase": []
+      },
+      {
+        "antwort": "Faustkampf",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000469",
+    "spiel": "exot",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "kicker; transfermarkt.de",
+    "thema": "Fußballer oder Fußballerin (Nachname)",
+    "buchstabe": "M",
+    "antworten": [
+      {
+        "antwort": "Müller",
+        "aliase": ["Thomas Müller", "Gerd Müller"]
+      },
+      {
+        "antwort": "Messi",
+        "aliase": ["Lionel Messi"]
+      },
+      {
+        "antwort": "Maradona",
+        "aliase": ["Diego Maradona"]
+      },
+      {
+        "antwort": "Matthäus",
+        "aliase": ["Lothar Matthäus"]
+      },
+      {
+        "antwort": "Mbappé",
+        "aliase": ["Mbappe", "Kylian Mbappé"]
+      },
+      {
+        "antwort": "Modrić",
+        "aliase": ["Modric", "Luka Modrić"]
+      },
+      {
+        "antwort": "Maldini",
+        "aliase": ["Paolo Maldini"]
+      },
+      {
+        "antwort": "Mertesacker",
+        "aliase": ["Per Mertesacker"]
+      },
+      {
+        "antwort": "Mané",
+        "aliase": ["Mane", "Sadio Mané"]
+      },
+      {
+        "antwort": "Mahrez",
+        "aliase": ["Riyad Mahrez"]
+      },
+      {
+        "antwort": "Mata",
+        "aliase": ["Juan Mata"]
+      },
+      {
+        "antwort": "Moore",
+        "aliase": ["Bobby Moore"]
+      },
+      {
+        "antwort": "Möller",
+        "aliase": ["Andreas Möller"]
+      },
+      {
+        "antwort": "Magath",
+        "aliase": ["Felix Magath"]
+      },
+      {
+        "antwort": "Maier",
+        "aliase": ["Sepp Maier"]
+      },
+      {
+        "antwort": "Musiala",
+        "aliase": ["Jamal Musiala"]
+      },
+      {
+        "antwort": "Matip",
+        "aliase": ["Joël Matip"]
+      },
+      {
+        "antwort": "Mertens",
+        "aliase": ["Dries Mertens"]
+      },
+      {
+        "antwort": "Mkhitaryan",
+        "aliase": ["Henrikh Mkhitaryan"]
+      },
+      {
+        "antwort": "Morlock",
+        "aliase": ["Max Morlock"]
+      },
+      {
+        "antwort": "Matthews",
+        "aliase": ["Stanley Matthews"]
+      },
+      {
+        "antwort": "Milner",
+        "aliase": ["James Milner"]
+      },
+      {
+        "antwort": "Modeste",
+        "aliase": ["Anthony Modeste"]
+      },
+      {
+        "antwort": "Marcelo",
+        "aliase": []
+      },
+      {
+        "antwort": "Mandžukić",
+        "aliase": ["Mandzukic", "Mario Mandžukić"]
+      },
+      {
+        "antwort": "Mascherano",
+        "aliase": ["Javier Mascherano"]
+      },
+      {
+        "antwort": "Morgan",
+        "aliase": ["Alex Morgan"]
+      },
+      {
+        "antwort": "Marozsán",
+        "aliase": ["Marozsan", "Dzsenifer Marozsán"]
+      },
+      {
+        "antwort": "Mittag",
+        "aliase": ["Anja Mittag"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000470",
+    "spiel": "exot",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden; Brockhaus",
+    "thema": "Kleidungsstück",
+    "buchstabe": "P",
+    "antworten": [
+      {
+        "antwort": "Pullover",
+        "aliase": ["Pulli"]
+      },
+      {
+        "antwort": "Pyjama",
+        "aliase": []
+      },
+      {
+        "antwort": "Poncho",
+        "aliase": []
+      },
+      {
+        "antwort": "Parka",
+        "aliase": []
+      },
+      {
+        "antwort": "Pumps",
+        "aliase": []
+      },
+      {
+        "antwort": "Polohemd",
+        "aliase": ["Poloshirt"]
+      },
+      {
+        "antwort": "Petticoat",
+        "aliase": []
+      },
+      {
+        "antwort": "Pantoffel",
+        "aliase": []
+      },
+      {
+        "antwort": "Pelzmantel",
+        "aliase": []
+      },
+      {
+        "antwort": "Pullunder",
+        "aliase": []
+      },
+      {
+        "antwort": "Pantolette",
+        "aliase": []
+      },
+      {
+        "antwort": "Plateauschuh",
+        "aliase": []
+      },
+      {
+        "antwort": "Pluderhose",
+        "aliase": []
+      },
+      {
+        "antwort": "Pudelmütze",
+        "aliase": []
+      },
+      {
+        "antwort": "Pumphose",
+        "aliase": []
+      },
+      {
+        "antwort": "Pelerine",
+        "aliase": []
+      },
+      {
+        "antwort": "Panamahut",
+        "aliase": []
+      },
+      {
+        "antwort": "Plisseerock",
+        "aliase": []
+      },
+      {
+        "antwort": "Pelzmütze",
+        "aliase": []
+      },
+      {
+        "antwort": "Pilotenjacke",
+        "aliase": []
+      },
+      {
+        "antwort": "Palazzohose",
+        "aliase": []
+      },
+      {
+        "antwort": "Pashmina",
+        "aliase": []
+      },
+      {
+        "antwort": "Pareo",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000471",
+    "spiel": "exot",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia-Artikel zu den einzelnen Filmen (deutscher Verleihtitel oder Originaltitel)",
+    "thema": "Film",
+    "buchstabe": "A",
+    "antworten": [
+      {
+        "antwort": "Avatar",
+        "aliase": ["Avatar – Aufbruch nach Pandora"]
+      },
+      {
+        "antwort": "Alien",
+        "aliase": []
+      },
+      {
+        "antwort": "Apocalypse Now",
+        "aliase": []
+      },
+      {
+        "antwort": "American Beauty",
+        "aliase": []
+      },
+      {
+        "antwort": "Armageddon",
+        "aliase": []
+      },
+      {
+        "antwort": "Aladdin",
+        "aliase": []
+      },
+      {
+        "antwort": "Arielle, die Meerjungfrau",
+        "aliase": ["Arielle"]
+      },
+      {
+        "antwort": "Avengers",
+        "aliase": ["The Avengers"]
+      },
+      {
+        "antwort": "Amadeus",
+        "aliase": []
+      },
+      {
+        "antwort": "A Star Is Born",
+        "aliase": []
+      },
+      {
+        "antwort": "Arrival",
+        "aliase": []
+      },
+      {
+        "antwort": "Argo",
+        "aliase": []
+      },
+      {
+        "antwort": "American Pie",
+        "aliase": []
+      },
+      {
+        "antwort": "Alles steht Kopf",
+        "aliase": []
+      },
+      {
+        "antwort": "Austin Powers",
+        "aliase": []
+      },
+      {
+        "antwort": "Ab durch die Hecke",
+        "aliase": []
+      },
+      {
+        "antwort": "Apollo 13",
+        "aliase": []
+      },
+      {
+        "antwort": "Air Force One",
+        "aliase": []
+      },
+      {
+        "antwort": "Almanya – Willkommen in Deutschland",
+        "aliase": ["Almanya"]
+      },
+      {
+        "antwort": "Asterix und Obelix",
+        "aliase": ["Asterix"]
+      },
+      {
+        "antwort": "Amélie",
+        "aliase": ["Die fabelhafte Welt der Amélie", "Amelie"]
+      },
+      {
+        "antwort": "Anatomie eines Falls",
+        "aliase": []
+      },
+      {
+        "antwort": "American Psycho",
+        "aliase": []
+      },
+      {
+        "antwort": "Arsen und Spitzenhäubchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Auf der Flucht",
+        "aliase": []
+      },
+      {
+        "antwort": "Antz",
+        "aliase": []
+      },
+      {
+        "antwort": "Abbitte",
+        "aliase": []
+      },
+      {
+        "antwort": "Anchorman",
+        "aliase": []
+      },
+      {
+        "antwort": "Ant-Man",
+        "aliase": ["Antman"]
+      },
+      {
+        "antwort": "Aquaman",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000472",
+    "spiel": "exot",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden; Brockhaus",
+    "thema": "Pflanze oder Blume",
+    "buchstabe": "K",
+    "antworten": [
+      {
+        "antwort": "Kaktus",
+        "aliase": []
+      },
+      {
+        "antwort": "Kamille",
+        "aliase": []
+      },
+      {
+        "antwort": "Klee",
+        "aliase": []
+      },
+      {
+        "antwort": "Kornblume",
+        "aliase": []
+      },
+      {
+        "antwort": "Krokus",
+        "aliase": []
+      },
+      {
+        "antwort": "Kastanie",
+        "aliase": []
+      },
+      {
+        "antwort": "Kiefer",
+        "aliase": []
+      },
+      {
+        "antwort": "Kresse",
+        "aliase": []
+      },
+      {
+        "antwort": "Kapuzinerkresse",
+        "aliase": []
+      },
+      {
+        "antwort": "Klatschmohn",
+        "aliase": []
+      },
+      {
+        "antwort": "Königskerze",
+        "aliase": []
+      },
+      {
+        "antwort": "Kirschbaum",
+        "aliase": []
+      },
+      {
+        "antwort": "Kalla",
+        "aliase": []
+      },
+      {
+        "antwort": "Kamelie",
+        "aliase": []
+      },
+      {
+        "antwort": "Kerbel",
+        "aliase": []
+      },
+      {
+        "antwort": "Kirschlorbeer",
+        "aliase": []
+      },
+      {
+        "antwort": "Knöterich",
+        "aliase": []
+      },
+      {
+        "antwort": "Kuhblume",
+        "aliase": []
+      },
+      {
+        "antwort": "Kugeldistel",
+        "aliase": []
+      },
+      {
+        "antwort": "Kokospalme",
+        "aliase": []
+      },
+      {
+        "antwort": "Kümmel",
+        "aliase": []
+      },
+      {
+        "antwort": "Kürbis",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000473",
+    "spiel": "exot",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "DFB-Fußballregeln; Duden",
+    "thema": "Begriff aus dem Fußball",
+    "buchstabe": "A",
+    "antworten": [
+      {
+        "antwort": "Abseits",
+        "aliase": []
+      },
+      {
+        "antwort": "Anstoß",
+        "aliase": []
+      },
+      {
+        "antwort": "Abstoß",
+        "aliase": []
+      },
+      {
+        "antwort": "Abwehr",
+        "aliase": []
+      },
+      {
+        "antwort": "Anpfiff",
+        "aliase": []
+      },
+      {
+        "antwort": "Abpfiff",
+        "aliase": []
+      },
+      {
+        "antwort": "Aufstellung",
+        "aliase": []
+      },
+      {
+        "antwort": "Aufstieg",
+        "aliase": []
+      },
+      {
+        "antwort": "Abstieg",
+        "aliase": []
+      },
+      {
+        "antwort": "Ausgleich",
+        "aliase": ["Ausgleichstor"]
+      },
+      {
+        "antwort": "Auswärtsspiel",
+        "aliase": []
+      },
+      {
+        "antwort": "Ablöse",
+        "aliase": ["Ablösesumme"]
+      },
+      {
+        "antwort": "Assist",
+        "aliase": []
+      },
+      {
+        "antwort": "Außenverteidiger",
+        "aliase": []
+      },
+      {
+        "antwort": "Aluminium",
+        "aliase": ["Alu"]
+      },
+      {
+        "antwort": "Auswechslung",
+        "aliase": []
+      },
+      {
+        "antwort": "Abwehrspieler",
+        "aliase": []
+      },
+      {
+        "antwort": "Abstiegskampf",
+        "aliase": []
+      },
+      {
+        "antwort": "Abwehrmauer",
+        "aliase": []
+      },
+      {
+        "antwort": "Ausputzer",
+        "aliase": []
+      },
+      {
+        "antwort": "Anschlusstreffer",
+        "aliase": []
+      },
+      {
+        "antwort": "Aufsteiger",
+        "aliase": []
+      },
+      {
+        "antwort": "Absteiger",
+        "aliase": []
+      },
+      {
+        "antwort": "Abschlag",
+        "aliase": []
+      },
+      {
+        "antwort": "Abpraller",
+        "aliase": []
+      },
+      {
+        "antwort": "Auswärtstor",
+        "aliase": []
+      },
+      {
+        "antwort": "Angriff",
+        "aliase": []
+      },
+      {
+        "antwort": "Angreifer",
+        "aliase": []
+      },
+      {
+        "antwort": "Abseitsfalle",
+        "aliase": []
+      },
+      {
+        "antwort": "Abwehrkette",
+        "aliase": []
+      },
+      {
+        "antwort": "Abstauber",
+        "aliase": []
+      },
+      {
+        "antwort": "Anhänger",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000474",
+    "spiel": "exot",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Statistisches Bundesamt, Gemeindeverzeichnis (Städte)",
+    "thema": "Stadt in Deutschland",
+    "buchstabe": "G",
+    "antworten": [
+      {
+        "antwort": "Gelsenkirchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Göttingen",
+        "aliase": []
+      },
+      {
+        "antwort": "Gera",
+        "aliase": []
+      },
+      {
+        "antwort": "Gießen",
+        "aliase": []
+      },
+      {
+        "antwort": "Gütersloh",
+        "aliase": []
+      },
+      {
+        "antwort": "Görlitz",
+        "aliase": []
+      },
+      {
+        "antwort": "Goslar",
+        "aliase": []
+      },
+      {
+        "antwort": "Greifswald",
+        "aliase": []
+      },
+      {
+        "antwort": "Gotha",
+        "aliase": []
+      },
+      {
+        "antwort": "Gladbeck",
+        "aliase": []
+      },
+      {
+        "antwort": "Grevenbroich",
+        "aliase": []
+      },
+      {
+        "antwort": "Günzburg",
+        "aliase": []
+      },
+      {
+        "antwort": "Gifhorn",
+        "aliase": []
+      },
+      {
+        "antwort": "Goch",
+        "aliase": []
+      },
+      {
+        "antwort": "Germering",
+        "aliase": []
+      },
+      {
+        "antwort": "Göppingen",
+        "aliase": []
+      },
+      {
+        "antwort": "Güstrow",
+        "aliase": []
+      },
+      {
+        "antwort": "Gummersbach",
+        "aliase": []
+      },
+      {
+        "antwort": "Geesthacht",
+        "aliase": []
+      },
+      {
+        "antwort": "Garbsen",
+        "aliase": []
+      },
+      {
+        "antwort": "Garching bei München",
+        "aliase": ["Garching"]
+      },
+      {
+        "antwort": "Gaggenau",
+        "aliase": []
+      },
+      {
+        "antwort": "Geislingen an der Steige",
+        "aliase": ["Geislingen"]
+      },
+      {
+        "antwort": "Gevelsberg",
+        "aliase": []
+      },
+      {
+        "antwort": "Greiz",
+        "aliase": []
+      },
+      {
+        "antwort": "Grimma",
+        "aliase": []
+      },
+      {
+        "antwort": "Gronau (Westf.)",
+        "aliase": ["Gronau"]
+      },
+      {
+        "antwort": "Groß-Gerau",
+        "aliase": []
+      },
+      {
+        "antwort": "Guben",
+        "aliase": []
+      },
+      {
+        "antwort": "Gardelegen",
+        "aliase": []
+      },
+      {
+        "antwort": "Glauchau",
+        "aliase": []
+      },
+      {
+        "antwort": "Grünstadt",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000475",
+    "spiel": "exot",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia-Artikel zu den einzelnen Figuren",
+    "thema": "Zeichentrick- oder Comicfigur",
+    "buchstabe": "B",
+    "antworten": [
+      {
+        "antwort": "Bambi",
+        "aliase": []
+      },
+      {
+        "antwort": "Balu",
+        "aliase": ["Baloo"]
+      },
+      {
+        "antwort": "Baghira",
+        "aliase": ["Bagheera"]
+      },
+      {
+        "antwort": "Biene Maja",
+        "aliase": []
+      },
+      {
+        "antwort": "Benjamin Blümchen",
+        "aliase": ["Benjamin"]
+      },
+      {
+        "antwort": "Bibi Blocksberg",
+        "aliase": ["Bibi"]
+      },
+      {
+        "antwort": "Barbapapa",
+        "aliase": []
+      },
+      {
+        "antwort": "Bart Simpson",
+        "aliase": ["Bart"]
+      },
+      {
+        "antwort": "Bugs Bunny",
+        "aliase": []
+      },
+      {
+        "antwort": "Batman",
+        "aliase": []
+      },
+      {
+        "antwort": "Bob der Baumeister",
+        "aliase": []
+      },
+      {
+        "antwort": "Bernhard und Bianca",
+        "aliase": ["Bernhard", "Bianca"]
+      },
+      {
+        "antwort": "Buzz Lightyear",
+        "aliase": ["Buzz"]
+      },
+      {
+        "antwort": "Belle",
+        "aliase": []
+      },
+      {
+        "antwort": "Baymax",
+        "aliase": []
+      },
+      {
+        "antwort": "Boo",
+        "aliase": []
+      },
+      {
+        "antwort": "Bender",
+        "aliase": []
+      },
+      {
+        "antwort": "Barney Geröllheimer",
+        "aliase": ["Barney"]
+      },
+      {
+        "antwort": "Blaubär",
+        "aliase": ["Käpt'n Blaubär"]
+      },
+      {
+        "antwort": "Bowser",
+        "aliase": []
+      },
+      {
+        "antwort": "Bolt",
+        "aliase": []
+      },
+      {
+        "antwort": "Batgirl",
+        "aliase": []
+      },
+      {
+        "antwort": "Black Panther",
+        "aliase": []
+      },
+      {
+        "antwort": "Bisasam",
+        "aliase": []
+      },
+      {
+        "antwort": "Brain",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000476",
+    "spiel": "exot",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden; Brockhaus",
+    "thema": "Fahrzeug",
+    "buchstabe": "K",
+    "antworten": [
+      {
+        "antwort": "Kutsche",
+        "aliase": []
+      },
+      {
+        "antwort": "Krankenwagen",
+        "aliase": []
+      },
+      {
+        "antwort": "Kanu",
+        "aliase": []
+      },
+      {
+        "antwort": "Kajak",
+        "aliase": []
+      },
+      {
+        "antwort": "Kettcar",
+        "aliase": []
+      },
+      {
+        "antwort": "Kombi",
+        "aliase": []
+      },
+      {
+        "antwort": "Kleinbus",
+        "aliase": []
+      },
+      {
+        "antwort": "Kipper",
+        "aliase": []
+      },
+      {
+        "antwort": "Kreuzfahrtschiff",
+        "aliase": []
+      },
+      {
+        "antwort": "Kabinenroller",
+        "aliase": []
+      },
+      {
+        "antwort": "Kampfjet",
+        "aliase": []
+      },
+      {
+        "antwort": "Kehrmaschine",
+        "aliase": []
+      },
+      {
+        "antwort": "Kutter",
+        "aliase": []
+      },
+      {
+        "antwort": "Katamaran",
+        "aliase": []
+      },
+      {
+        "antwort": "Kleinwagen",
+        "aliase": []
+      },
+      {
+        "antwort": "Kart",
+        "aliase": ["Go-Kart"]
+      },
+      {
+        "antwort": "Kickboard",
+        "aliase": []
+      },
+      {
+        "antwort": "Kinderwagen",
+        "aliase": []
+      },
+      {
+        "antwort": "Kühllaster",
+        "aliase": []
+      },
+      {
+        "antwort": "Kranwagen",
+        "aliase": []
+      },
+      {
+        "antwort": "Kraftrad",
+        "aliase": ["Krad"]
+      },
+      {
+        "antwort": "Kahn",
+        "aliase": []
+      },
+      {
+        "antwort": "Kleinlaster",
+        "aliase": []
+      },
+      {
+        "antwort": "Kettenfahrzeug",
+        "aliase": []
+      },
+      {
+        "antwort": "Kleintransporter",
+        "aliase": []
+      },
+      {
+        "antwort": "Kriegsschiff",
+        "aliase": []
+      },
+      {
+        "antwort": "Kreuzer",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000477",
+    "spiel": "exot",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia-Artikel zu den einzelnen Bands",
+    "thema": "Band",
+    "buchstabe": "M",
+    "antworten": [
+      {
+        "antwort": "Metallica",
+        "aliase": []
+      },
+      {
+        "antwort": "Muse",
+        "aliase": []
+      },
+      {
+        "antwort": "Maroon 5",
+        "aliase": ["Maroon Five"]
+      },
+      {
+        "antwort": "Mumford & Sons",
+        "aliase": ["Mumford and Sons"]
+      },
+      {
+        "antwort": "Modern Talking",
+        "aliase": []
+      },
+      {
+        "antwort": "Madness",
+        "aliase": []
+      },
+      {
+        "antwort": "Megadeth",
+        "aliase": []
+      },
+      {
+        "antwort": "Mötley Crüe",
+        "aliase": ["Motley Crue"]
+      },
+      {
+        "antwort": "Massive Attack",
+        "aliase": []
+      },
+      {
+        "antwort": "Mando Diao",
+        "aliase": []
+      },
+      {
+        "antwort": "Münchener Freiheit",
+        "aliase": []
+      },
+      {
+        "antwort": "Milky Chance",
+        "aliase": []
+      },
+      {
+        "antwort": "Mia.",
+        "aliase": []
+      },
+      {
+        "antwort": "Motörhead",
+        "aliase": ["Motorhead"]
+      },
+      {
+        "antwort": "Måneskin",
+        "aliase": ["Maneskin"]
+      },
+      {
+        "antwort": "MGMT",
+        "aliase": []
+      },
+      {
+        "antwort": "Manic Street Preachers",
+        "aliase": []
+      },
+      {
+        "antwort": "Marillion",
+        "aliase": []
+      },
+      {
+        "antwort": "Mamas and the Papas",
+        "aliase": ["The Mamas and the Papas", "Mamas & Papas"]
+      },
+      {
+        "antwort": "Monkees",
+        "aliase": ["The Monkees"]
+      },
+      {
+        "antwort": "Moody Blues",
+        "aliase": ["The Moody Blues"]
+      },
+      {
+        "antwort": "My Chemical Romance",
+        "aliase": []
+      },
+      {
+        "antwort": "Mighty Oaks",
+        "aliase": []
+      },
+      {
+        "antwort": "Madsen",
+        "aliase": []
+      },
+      {
+        "antwort": "Men at Work",
+        "aliase": []
+      },
+      {
+        "antwort": "Midnight Oil",
+        "aliase": []
+      },
+      {
+        "antwort": "Massive Töne",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000478",
+    "spiel": "exot",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden; Brockhaus",
+    "thema": "Gericht",
+    "buchstabe": "K",
+    "antworten": [
+      {
+        "antwort": "Kartoffelsalat",
+        "aliase": []
+      },
+      {
+        "antwort": "Käsespätzle",
+        "aliase": ["Kässpätzle"]
+      },
+      {
+        "antwort": "Kohlroulade",
+        "aliase": ["Krautwickel", "Kohlrouladen"]
+      },
+      {
+        "antwort": "Königsberger Klopse",
+        "aliase": ["Klopse"]
+      },
+      {
+        "antwort": "Kaiserschmarrn",
+        "aliase": ["Kaiserschmarren"]
+      },
+      {
+        "antwort": "Kassler",
+        "aliase": ["Kasseler"]
+      },
+      {
+        "antwort": "Kartoffelpuffer",
+        "aliase": []
+      },
+      {
+        "antwort": "Kartoffelsuppe",
+        "aliase": []
+      },
+      {
+        "antwort": "Klöße",
+        "aliase": ["Kloß"]
+      },
+      {
+        "antwort": "Knödel",
+        "aliase": []
+      },
+      {
+        "antwort": "Kebab",
+        "aliase": ["Döner Kebab"]
+      },
+      {
+        "antwort": "Kotelett",
+        "aliase": []
+      },
+      {
+        "antwort": "Kartoffelgratin",
+        "aliase": []
+      },
+      {
+        "antwort": "Krautsalat",
+        "aliase": []
+      },
+      {
+        "antwort": "Kürbissuppe",
+        "aliase": []
+      },
+      {
+        "antwort": "Kroketten",
+        "aliase": []
+      },
+      {
+        "antwort": "Kalbsbraten",
+        "aliase": []
+      },
+      {
+        "antwort": "Kartoffelbrei",
+        "aliase": ["Kartoffelpüree"]
+      },
+      {
+        "antwort": "Köttbullar",
+        "aliase": []
+      },
+      {
+        "antwort": "Käsefondue",
+        "aliase": []
+      },
+      {
+        "antwort": "Kohl und Pinkel",
+        "aliase": []
+      },
+      {
+        "antwort": "Kesselgulasch",
+        "aliase": []
+      },
+      {
+        "antwort": "Kalbsschnitzel",
+        "aliase": []
+      },
+      {
+        "antwort": "Kartoffelauflauf",
+        "aliase": []
+      },
+      {
+        "antwort": "Königinpastete",
+        "aliase": []
+      },
+      {
+        "antwort": "Kaspressknödel",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000479",
+    "spiel": "exot",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia-Artikel zu den einzelnen Städten",
+    "thema": "Stadt in den USA",
+    "buchstabe": "C",
+    "antworten": [
+      {
+        "antwort": "Chicago",
+        "aliase": []
+      },
+      {
+        "antwort": "Cleveland",
+        "aliase": []
+      },
+      {
+        "antwort": "Cincinnati",
+        "aliase": []
+      },
+      {
+        "antwort": "Charlotte",
+        "aliase": []
+      },
+      {
+        "antwort": "Columbus",
+        "aliase": []
+      },
+      {
+        "antwort": "Charleston",
+        "aliase": []
+      },
+      {
+        "antwort": "Colorado Springs",
+        "aliase": []
+      },
+      {
+        "antwort": "Cambridge",
+        "aliase": []
+      },
+      {
+        "antwort": "Carson City",
+        "aliase": []
+      },
+      {
+        "antwort": "Chattanooga",
+        "aliase": []
+      },
+      {
+        "antwort": "Corpus Christi",
+        "aliase": []
+      },
+      {
+        "antwort": "Cheyenne",
+        "aliase": []
+      },
+      {
+        "antwort": "Columbia",
+        "aliase": []
+      },
+      {
+        "antwort": "Concord",
+        "aliase": []
+      },
+      {
+        "antwort": "Cedar Rapids",
+        "aliase": []
+      },
+      {
+        "antwort": "Clearwater",
+        "aliase": []
+      },
+      {
+        "antwort": "Chandler",
+        "aliase": []
+      },
+      {
+        "antwort": "Compton",
+        "aliase": []
+      },
+      {
+        "antwort": "Cupertino",
+        "aliase": []
+      },
+      {
+        "antwort": "Cape Canaveral",
+        "aliase": []
+      },
+      {
+        "antwort": "Champaign",
+        "aliase": []
+      },
+      {
+        "antwort": "Coral Gables",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000480",
+    "spiel": "exot",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden; Brockhaus",
+    "thema": "Kuchen oder Gebäck",
+    "buchstabe": "P",
+    "antworten": [
+      {
+        "antwort": "Pflaumenkuchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Plätzchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Printen",
+        "aliase": ["Aachener Printen"]
+      },
+      {
+        "antwort": "Pfannkuchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Prasselkuchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Panettone",
+        "aliase": []
+      },
+      {
+        "antwort": "Pavlova",
+        "aliase": []
+      },
+      {
+        "antwort": "Profiterole",
+        "aliase": ["Profiteroles"]
+      },
+      {
+        "antwort": "Puddingschnecke",
+        "aliase": []
+      },
+      {
+        "antwort": "Pancake",
+        "aliase": ["Pancakes"]
+      },
+      {
+        "antwort": "Pie",
+        "aliase": []
+      },
+      {
+        "antwort": "Pfeffernüsse",
+        "aliase": ["Pfeffernuss"]
+      },
+      {
+        "antwort": "Petit Four",
+        "aliase": ["Petits Fours"]
+      },
+      {
+        "antwort": "Pastel de Nata",
+        "aliase": ["Pastéis de Nata"]
+      },
+      {
+        "antwort": "Plunder",
+        "aliase": ["Plundergebäck"]
+      },
+      {
+        "antwort": "Pfirsichkuchen",
+        "aliase": []
+      },
+      {
+        "antwort": "Pain au Chocolat",
+        "aliase": []
+      },
+      {
+        "antwort": "Pecan Pie",
+        "aliase": ["Pekannusskuchen"]
+      },
+      {
+        "antwort": "Pumpkin Pie",
+        "aliase": []
+      },
+      {
+        "antwort": "Prinzregententorte",
+        "aliase": []
+      },
+      {
+        "antwort": "Punschkrapfen",
+        "aliase": []
+      },
+      {
+        "antwort": "Puddingbrezel",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000481",
+    "spiel": "exot",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia-Artikel zu den einzelnen Schauspielerinnen und Schauspielern",
+    "thema": "Schauspieler oder -in (Nachname)",
+    "buchstabe": "C",
+    "antworten": [
+      {
+        "antwort": "Clooney",
+        "aliase": ["George Clooney"]
+      },
+      {
+        "antwort": "Cruise",
+        "aliase": ["Tom Cruise"]
+      },
+      {
+        "antwort": "Cage",
+        "aliase": ["Nicolas Cage"]
+      },
+      {
+        "antwort": "Caine",
+        "aliase": ["Michael Caine"]
+      },
+      {
+        "antwort": "Connery",
+        "aliase": ["Sean Connery"]
+      },
+      {
+        "antwort": "Costner",
+        "aliase": ["Kevin Costner"]
+      },
+      {
+        "antwort": "Crowe",
+        "aliase": ["Russell Crowe"]
+      },
+      {
+        "antwort": "Cooper",
+        "aliase": ["Bradley Cooper", "Gary Cooper"]
+      },
+      {
+        "antwort": "Chaplin",
+        "aliase": ["Charlie Chaplin"]
+      },
+      {
+        "antwort": "Cumberbatch",
+        "aliase": ["Benedict Cumberbatch"]
+      },
+      {
+        "antwort": "Carrey",
+        "aliase": ["Jim Carrey"]
+      },
+      {
+        "antwort": "Close",
+        "aliase": ["Glenn Close"]
+      },
+      {
+        "antwort": "Craig",
+        "aliase": ["Daniel Craig"]
+      },
+      {
+        "antwort": "Cruz",
+        "aliase": ["Penélope Cruz", "Penelope Cruz"]
+      },
+      {
+        "antwort": "Cotillard",
+        "aliase": ["Marion Cotillard"]
+      },
+      {
+        "antwort": "Collette",
+        "aliase": ["Toni Collette"]
+      },
+      {
+        "antwort": "Chastain",
+        "aliase": ["Jessica Chastain"]
+      },
+      {
+        "antwort": "Curtis",
+        "aliase": ["Jamie Lee Curtis", "Tony Curtis"]
+      },
+      {
+        "antwort": "Cardinale",
+        "aliase": ["Claudia Cardinale"]
+      },
+      {
+        "antwort": "Chan",
+        "aliase": ["Jackie Chan"]
+      },
+      {
+        "antwort": "Cox",
+        "aliase": ["Courteney Cox"]
+      },
+      {
+        "antwort": "Crawford",
+        "aliase": ["Joan Crawford"]
+      },
+      {
+        "antwort": "Cusack",
+        "aliase": ["John Cusack"]
+      },
+      {
+        "antwort": "Carell",
+        "aliase": ["Steve Carell"]
+      },
+      {
+        "antwort": "Chalamet",
+        "aliase": ["Timothée Chalamet", "Timothee Chalamet"]
+      },
+      {
+        "antwort": "Cavill",
+        "aliase": ["Henry Cavill"]
+      },
+      {
+        "antwort": "Cassel",
+        "aliase": ["Vincent Cassel"]
+      },
+      {
+        "antwort": "Connelly",
+        "aliase": ["Jennifer Connelly"]
+      },
+      {
+        "antwort": "Cranston",
+        "aliase": ["Bryan Cranston"]
+      },
+      {
+        "antwort": "Colman",
+        "aliase": ["Olivia Colman"]
+      }
+    ]
+  },
+  {
+    "id": "ex-000482",
+    "spiel": "exot",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia-Artikel zu den einzelnen Inseln",
+    "thema": "Insel",
+    "buchstabe": "B",
+    "antworten": [
+      {
+        "antwort": "Bornholm",
+        "aliase": []
+      },
+      {
+        "antwort": "Borkum",
+        "aliase": []
+      },
+      {
+        "antwort": "Baltrum",
+        "aliase": []
+      },
+      {
+        "antwort": "Bali",
+        "aliase": []
+      },
+      {
+        "antwort": "Barbados",
+        "aliase": []
+      },
+      {
+        "antwort": "Bora Bora",
+        "aliase": []
+      },
+      {
+        "antwort": "Brač",
+        "aliase": ["Brac"]
+      },
+      {
+        "antwort": "Borneo",
+        "aliase": []
+      },
+      {
+        "antwort": "Bonaire",
+        "aliase": []
+      },
+      {
+        "antwort": "Burano",
+        "aliase": []
+      },
+      {
+        "antwort": "Baffininsel",
+        "aliase": ["Baffin Island"]
+      },
+      {
+        "antwort": "Bermuda",
+        "aliase": []
+      },
+      {
+        "antwort": "Bougainville",
+        "aliase": []
+      },
+      {
+        "antwort": "Bute",
+        "aliase": []
+      },
+      {
+        "antwort": "Belle-Île",
+        "aliase": ["Belle-Ile"]
+      },
+      {
+        "antwort": "Barra",
+        "aliase": []
+      },
+      {
+        "antwort": "Bioko",
+        "aliase": []
+      },
+      {
+        "antwort": "Boracay",
+        "aliase": []
+      },
+      {
+        "antwort": "Bohol",
+        "aliase": []
+      },
+      {
+        "antwort": "Bangka",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000483",
+    "spiel": "exot",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia-Artikel zu den einzelnen Fernsehserien",
+    "thema": "Fernsehserie",
+    "buchstabe": "S",
+    "antworten": [
+      {
+        "antwort": "Simpsons",
+        "aliase": []
+      },
+      {
+        "antwort": "Stranger Things",
+        "aliase": []
+      },
+      {
+        "antwort": "Sex and the City",
+        "aliase": []
+      },
+      {
+        "antwort": "Sopranos",
+        "aliase": []
+      },
+      {
+        "antwort": "Squid Game",
+        "aliase": []
+      },
+      {
+        "antwort": "Suits",
+        "aliase": []
+      },
+      {
+        "antwort": "Scrubs",
+        "aliase": []
+      },
+      {
+        "antwort": "Seinfeld",
+        "aliase": []
+      },
+      {
+        "antwort": "Succession",
+        "aliase": []
+      },
+      {
+        "antwort": "Sherlock",
+        "aliase": []
+      },
+      {
+        "antwort": "Supernatural",
+        "aliase": []
+      },
+      {
+        "antwort": "Smallville",
+        "aliase": []
+      },
+      {
+        "antwort": "Star Trek",
+        "aliase": []
+      },
+      {
+        "antwort": "Sesamstraße",
+        "aliase": []
+      },
+      {
+        "antwort": "SOKO München",
+        "aliase": ["Soko"]
+      },
+      {
+        "antwort": "Shameless",
+        "aliase": []
+      },
+      {
+        "antwort": "Schitt's Creek",
+        "aliase": []
+      },
+      {
+        "antwort": "Stromberg",
+        "aliase": []
+      },
+      {
+        "antwort": "Switch Reloaded",
+        "aliase": ["Switch"]
+      },
+      {
+        "antwort": "Sturm der Liebe",
+        "aliase": []
+      },
+      {
+        "antwort": "Schloss Einstein",
+        "aliase": []
+      },
+      {
+        "antwort": "Sledge Hammer",
+        "aliase": []
+      },
+      {
+        "antwort": "Sons of Anarchy",
+        "aliase": []
+      },
+      {
+        "antwort": "South Park",
+        "aliase": []
+      },
+      {
+        "antwort": "Skins",
+        "aliase": []
+      },
+      {
+        "antwort": "Sanford and Son",
+        "aliase": []
+      },
+      {
+        "antwort": "Shogun",
+        "aliase": ["Shōgun"]
+      },
+      {
+        "antwort": "Severance",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000484",
+    "spiel": "exot",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "DFB-Fußballregeln; Duden",
+    "thema": "Begriff aus dem Fußball",
+    "buchstabe": "S",
+    "antworten": [
+      {
+        "antwort": "Schiedsrichter",
+        "aliase": ["Schiri"]
+      },
+      {
+        "antwort": "Strafraum",
+        "aliase": []
+      },
+      {
+        "antwort": "Steilpass",
+        "aliase": []
+      },
+      {
+        "antwort": "Schuss",
+        "aliase": []
+      },
+      {
+        "antwort": "Sturm",
+        "aliase": []
+      },
+      {
+        "antwort": "Stürmer",
+        "aliase": []
+      },
+      {
+        "antwort": "Seitenaus",
+        "aliase": []
+      },
+      {
+        "antwort": "Sechser",
+        "aliase": []
+      },
+      {
+        "antwort": "Sieg",
+        "aliase": []
+      },
+      {
+        "antwort": "Spielfeld",
+        "aliase": []
+      },
+      {
+        "antwort": "Strafstoß",
+        "aliase": []
+      },
+      {
+        "antwort": "Schwalbe",
+        "aliase": []
+      },
+      {
+        "antwort": "Schienbeinschoner",
+        "aliase": []
+      },
+      {
+        "antwort": "Stollen",
+        "aliase": []
+      },
+      {
+        "antwort": "Stadion",
+        "aliase": []
+      },
+      {
+        "antwort": "Spielmacher",
+        "aliase": []
+      },
+      {
+        "antwort": "Seitenwahl",
+        "aliase": []
+      },
+      {
+        "antwort": "Stehplatz",
+        "aliase": []
+      },
+      {
+        "antwort": "Schlusspfiff",
+        "aliase": []
+      },
+      {
+        "antwort": "Spielführer",
+        "aliase": []
+      },
+      {
+        "antwort": "Saison",
+        "aliase": []
+      },
+      {
+        "antwort": "Spieltag",
+        "aliase": []
+      },
+      {
+        "antwort": "Sturmspitze",
+        "aliase": []
+      },
+      {
+        "antwort": "Seitenlinie",
+        "aliase": []
+      },
+      {
+        "antwort": "Sperre",
+        "aliase": []
+      },
+      {
+        "antwort": "Schlussmann",
+        "aliase": []
+      },
+      {
+        "antwort": "Standardsituation",
+        "aliase": ["Standard"]
+      },
+      {
+        "antwort": "Sonntagsschuss",
+        "aliase": []
+      },
+      {
+        "antwort": "Sportplatz",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000485",
+    "spiel": "exot",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden; Brockhaus",
+    "thema": "Beruf",
+    "buchstabe": "G",
+    "antworten": [
+      {
+        "antwort": "Gärtner",
+        "aliase": ["Gärtnerin"]
+      },
+      {
+        "antwort": "Glaser",
+        "aliase": []
+      },
+      {
+        "antwort": "Goldschmied",
+        "aliase": ["Goldschmiedin"]
+      },
+      {
+        "antwort": "Grafiker",
+        "aliase": ["Grafikerin", "Grafikdesigner"]
+      },
+      {
+        "antwort": "Geologe",
+        "aliase": ["Geologin"]
+      },
+      {
+        "antwort": "Gerichtsvollzieher",
+        "aliase": []
+      },
+      {
+        "antwort": "Geiger",
+        "aliase": ["Geigerin"]
+      },
+      {
+        "antwort": "Gastwirt",
+        "aliase": ["Gastronom"]
+      },
+      {
+        "antwort": "Gebäudereiniger",
+        "aliase": []
+      },
+      {
+        "antwort": "Gynäkologe",
+        "aliase": ["Gynäkologin"]
+      },
+      {
+        "antwort": "Gutachter",
+        "aliase": []
+      },
+      {
+        "antwort": "Gerber",
+        "aliase": []
+      },
+      {
+        "antwort": "Glasbläser",
+        "aliase": []
+      },
+      {
+        "antwort": "Gießer",
+        "aliase": []
+      },
+      {
+        "antwort": "Gitarrist",
+        "aliase": ["Gitarristin"]
+      },
+      {
+        "antwort": "Grundschullehrer",
+        "aliase": ["Grundschullehrerin"]
+      },
+      {
+        "antwort": "Geograf",
+        "aliase": ["Geograph"]
+      },
+      {
+        "antwort": "Gleisbauer",
+        "aliase": []
+      },
+      {
+        "antwort": "Gemüsehändler",
+        "aliase": []
+      },
+      {
+        "antwort": "Graveur",
+        "aliase": []
+      },
+      {
+        "antwort": "Gerüstbauer",
+        "aliase": []
+      },
+      {
+        "antwort": "Galerist",
+        "aliase": []
+      },
+      {
+        "antwort": "Geschäftsführer",
+        "aliase": ["Geschäftsführerin"]
+      },
+      {
+        "antwort": "Gerichtsmediziner",
+        "aliase": []
+      },
+      {
+        "antwort": "Germanist",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "ex-000486",
+    "spiel": "exot",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia-Artikel zu den einzelnen Schauspielerinnen und Schauspielern",
+    "thema": "Schauspieler oder -in (Nachname)",
+    "buchstabe": "M",
+    "antworten": [
+      {
+        "antwort": "Murray",
+        "aliase": ["Bill Murray"]
+      },
+      {
+        "antwort": "McConaughey",
+        "aliase": ["Matthew McConaughey"]
+      },
+      {
+        "antwort": "Moore",
+        "aliase": ["Demi Moore", "Julianne Moore", "Roger Moore"]
+      },
+      {
+        "antwort": "Mirren",
+        "aliase": ["Helen Mirren"]
+      },
+      {
+        "antwort": "Monroe",
+        "aliase": ["Marilyn Monroe"]
+      },
+      {
+        "antwort": "McGregor",
+        "aliase": ["Ewan McGregor"]
+      },
+      {
+        "antwort": "Malkovich",
+        "aliase": ["John Malkovich"]
+      },
+      {
+        "antwort": "Murphy",
+        "aliase": ["Eddie Murphy", "Cillian Murphy"]
+      },
+      {
+        "antwort": "Mortensen",
+        "aliase": ["Viggo Mortensen"]
+      },
+      {
+        "antwort": "McKellen",
+        "aliase": ["Ian McKellen"]
+      },
+      {
+        "antwort": "Mikkelsen",
+        "aliase": ["Mads Mikkelsen"]
+      },
+      {
+        "antwort": "Martin",
+        "aliase": ["Steve Martin"]
+      },
+      {
+        "antwort": "Malek",
+        "aliase": ["Rami Malek"]
+      },
+      {
+        "antwort": "Momoa",
+        "aliase": ["Jason Momoa"]
+      },
+      {
+        "antwort": "Mitchum",
+        "aliase": ["Robert Mitchum"]
+      },
+      {
+        "antwort": "Minnelli",
+        "aliase": ["Liza Minnelli"]
+      },
+      {
+        "antwort": "McAdams",
+        "aliase": ["Rachel McAdams"]
+      },
+      {
+        "antwort": "Mastroianni",
+        "aliase": ["Marcello Mastroianni"]
+      },
+      {
+        "antwort": "Mara",
+        "aliase": ["Rooney Mara"]
+      },
+      {
+        "antwort": "McDormand",
+        "aliase": ["Frances McDormand"]
+      },
+      {
+        "antwort": "Mendes",
+        "aliase": ["Eva Mendes"]
+      },
+      {
+        "antwort": "Mueller-Stahl",
+        "aliase": ["Armin Mueller-Stahl"]
+      },
+      {
+        "antwort": "Maguire",
+        "aliase": ["Tobey Maguire"]
+      },
+      {
+        "antwort": "Marvin",
+        "aliase": ["Lee Marvin"]
+      },
+      {
+        "antwort": "MacLaine",
+        "aliase": ["Shirley MacLaine"]
+      },
+      {
+        "antwort": "McQueen",
+        "aliase": ["Steve McQueen"]
+      },
+      {
+        "antwort": "Moreau",
+        "aliase": ["Jeanne Moreau"]
+      },
+      {
+        "antwort": "Mulligan",
+        "aliase": ["Carey Mulligan"]
+      },
+      {
+        "antwort": "Matthau",
+        "aliase": ["Walter Matthau"]
+      }
+    ]
   }
 ]
