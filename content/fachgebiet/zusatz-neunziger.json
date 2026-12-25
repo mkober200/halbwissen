@@ -258,17 +258,20 @@
       {
         "frage": "Wie hieß die letzte Spielkonsole von Sega, die 1998 in Japan erschien?",
         "optionen": ["Saturn", "Dreamcast", "Mega CD", "Game Gear"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Nach der Dreamcast baute Sega keine eigenen Konsolen mehr und konzentrierte sich auf Spiele."
       },
       {
         "frage": "Welches Spiel lag dem ersten Game Boy in Europa beim Kauf bei?",
         "optionen": ["Super Mario Land", "Pokémon Rot", "Tetris", "The Legend of Zelda"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Tetris wurde in der Sowjetunion von Alexei Paschitnow erfunden."
       },
       {
         "frage": "Welches Tier ist Crash, der Held der PlayStation-Spiele „Crash Bandicoot“?",
         "optionen": ["Ein Fuchs", "Ein Wombat", "Ein Opossum", "Ein Nasenbeutler"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Nasenbeutler sind kleine Beuteltiere aus Australien und Neuguinea."
       }
     ]
   },
@@ -501,7 +504,8 @@
       {
         "frage": "Wie hieß der extrem saure Kaugummi mit flüssiger Füllung, mit dem man sich in den 90ern gegenseitig auf die Probe stellte?",
         "optionen": ["Mentos", "Center Shock", "Hitschler", "Brause-Ufo"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Wer die ersten sauren Sekunden durchhielt, hatte danach einen ganz normal süßen Kaugummi im Mund."
       }
     ]
   }

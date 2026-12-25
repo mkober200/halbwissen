@@ -221,17 +221,20 @@
           "Die Hochzeit des Figaro",
           "Die Zauberflöte"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "„Die Hochzeit des Figaro“ beruht auf einer Komödie des Franzosen Beaumarchais."
       },
       {
         "frage": "Wer komponierte „La Bohème“ mit der Näherin Mimì?",
         "optionen": ["Giuseppe Verdi", "Gioachino Rossini", "Gaetano Donizetti", "Giacomo Puccini"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Giacomo Puccini stammte aus Lucca in der Toskana."
       },
       {
         "frage": "In welcher japanischen Stadt spielt die Oper „Madama Butterfly“?",
         "optionen": ["Nagasaki", "Tokio", "Kyoto", "Osaka"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "In der Oper heiratet die junge Japanerin Cio-Cio-San einen amerikanischen Marineoffizier."
       }
     ]
   },
@@ -410,17 +413,20 @@
       {
         "frage": "Welcher Bildhauer schuf die Marmorskulptur „Der Kuss“ mit einem eng umschlungenen Paar?",
         "optionen": ["Auguste Rodin", "Antonio Canova", "Gian Lorenzo Bernini", "Michelangelo"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "„Der Kuss“ war ursprünglich als Teil von Rodins großem „Höllentor“ gedacht."
       },
       {
         "frage": "Wer malte das berühmte Doppelbildnis eines Paares, das als „Arnolfini-Hochzeit“ bekannt ist?",
         "optionen": ["Hieronymus Bosch", "Jan van Eyck", "Albrecht Dürer", "Pieter Bruegel"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Über dem Spiegel im Bild steht auf Latein sinngemäß: „Jan van Eyck war hier“."
       },
       {
         "frage": "Welcher Maler ließ sich und seine Frau Bella in vielen Bildern verliebt über den Dächern schweben?",
         "optionen": ["Joan Miró", "Paul Klee", "Marc Chagall", "Henri Matisse"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Marc Chagall stammte aus Witebsk, das heute in Belarus liegt."
       }
     ]
   },

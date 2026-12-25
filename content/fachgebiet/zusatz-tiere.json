@@ -120,17 +120,20 @@
       {
         "frage": "Was meint ein Jäger, wenn er vom „Schweiß“ eines Tieres spricht?",
         "optionen": ["Das Blut", "Den Geruch", "Die Fährte", "Das Winterfell"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Ein Hund, der verletztes Wild aufspürt, heißt deshalb Schweißhund."
       },
       {
         "frage": "Was sind in der Jägersprache die „Lichter“ eines Rehs?",
         "optionen": ["Die weißen Flecken am Hinterteil", "Die Ohren", "Die Augen", "Die Hufe"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Ohren des Rehs nennen Jäger „Lauscher“."
       },
       {
         "frage": "Wie nennt der Jäger den Schwanz eines Fuchses?",
         "optionen": ["Blume", "Lunte", "Wedel", "Pürzel"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Auch „Standarte“ ist ein jägersprachlicher Name für den Fuchsschwanz."
       }
     ]
   },
@@ -154,12 +157,14 @@
           "Eine winzige Qualle",
           "Die Seegurke"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Qualle Turritopsis dohrnii ist nur wenige Millimeter groß."
       },
       {
         "frage": "Welches Tier betäubt seine Beute mit einem lauten Knall, den es mit seiner Schere erzeugt?",
         "optionen": ["Pistolenkrebs", "Taschenkrebs", "Hummer", "Einsiedlerkrebs"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Schere schnappt so schnell zu, dass eine Blase entsteht, die beim Zusammenfallen laut knallt."
       },
       {
         "frage": "Was tun manche Seegurken, wenn sie angegriffen werden?",
@@ -169,7 +174,8 @@
           "Sie geben elektrische Schläge ab",
           "Sie blasen sich zu einer Kugel auf"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die ausgestoßenen Organe wachsen bei den Seegurken später wieder nach."
       }
     ]
   },
@@ -252,7 +258,8 @@
       {
         "frage": "Wer mit jemandem noch etwas zu klären hat, hat mit ihm noch ein … zu rupfen?",
         "optionen": ["Gänschen", "Täubchen", "Hühnchen", "Entchen"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Redewendung soll daher kommen, dass das Rupfen eines Huhns früher eine mühsame und unbeliebte Arbeit war."
       },
       {
         "frage": "Wie nennt man scherzhaft etwas, das alles auf einmal können soll?",
@@ -416,17 +423,20 @@
       {
         "frage": "Welches ist das größte frei lebende Raubtier Deutschlands?",
         "optionen": ["Wolf", "Kegelrobbe", "Luchs", "Seehund"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Kegelrobben leben bei uns vor allem rund um Helgoland."
       },
       {
         "frage": "Welche Seekuh lebt im Indischen Ozean und im westlichen Pazifik?",
         "optionen": ["Karibik-Manati", "Stellersche Seekuh", "Dugong", "Amazonas-Manati"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Seekühe sind näher mit Elefanten verwandt als mit Robben."
       },
       {
         "frage": "Welche Robbe der Antarktis jagt neben Fischen auch Pinguine?",
         "optionen": ["Weddellrobbe", "Krabbenfresser", "Ross-Robbe", "Seeleopard"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Seeleopard hat ein geflecktes Fell, daher sein Name."
       }
     ]
   },
@@ -482,17 +492,20 @@
       {
         "frage": "Was bedeutet das griechische Wort „Rhinozeros“ wörtlich?",
         "optionen": ["Dickhaut", "Panzertier", "Grasfresser", "Nasenhorn"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Das Horn des Nashorns besteht aus Keratin, demselben Stoff wie unsere Fingernägel."
       },
       {
         "frage": "Was bedeutet der Gattungsname „Stegosaurus“?",
         "optionen": ["Dachechse", "Stachelschwanz", "Plattenpanzer", "Riesenrücken"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Name spielt auf die großen Knochenplatten auf dem Rücken an, die man für Dachziegel hielt."
       },
       {
         "frage": "Welches Tier heißt wissenschaftlich „Ursus arctos“?",
         "optionen": ["Eisbär", "Braunbär", "Wolf", "Luchs"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "„Ursus“ ist Latein und „arctos“ Griechisch, beide Wörter bedeuten „Bär“."
       }
     ]
   }

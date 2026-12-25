@@ -14,17 +14,20 @@
       {
         "frage": "Welcher Fluss bildet über weite Strecken die Grenze zwischen Rumänien und der Republik Moldau?",
         "optionen": ["Pruth", "Dnister", "Sereth", "Theiß"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Pruth mündet nahe der rumänischen Stadt Galați in die Donau."
       },
       {
         "frage": "Welcher Fluss bildet ganz im Norden Portugals bis zu seiner Mündung in den Atlantik die Grenze zu Spanien?",
         "optionen": ["Douro", "Minho", "Tejo", "Guadiana"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Das portugiesische Grenzland am Minho ist für den spritzigen Vinho Verde bekannt."
       },
       {
         "frage": "Welcher Fluss bildet über Hunderte Kilometer die Nordgrenze von Bosnien und Herzegowina zu Kroatien?",
         "optionen": ["Drau", "Una", "Save", "Neretva"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Save entspringt in Slowenien und mündet in Belgrad in die Donau."
       }
     ]
   },
@@ -728,17 +731,20 @@
       {
         "frage": "Wie hieß die Hauptstadt der Hethiter in Anatolien?",
         "optionen": ["Ninive", "Ugarit", "Troja", "Hattuša"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Ruinen von Hattuša liegen östlich von Ankara und gehören zum UNESCO-Welterbe."
       },
       {
         "frage": "Mit welchem Reich schlossen die Hethiter nach der Schlacht bei Kadesch einen der ältesten bekannten Friedensverträge?",
         "optionen": ["Assyrien", "Ägypten", "Babylonien", "Persien"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Eine Nachbildung des Kadesch-Vertrags hängt heute im UN-Hauptquartier in New York."
       },
       {
         "frage": "Welcher assyrische König legte in Ninive eine berühmte Bibliothek aus Tontafeln an?",
         "optionen": ["Sargon II.", "Sanherib", "Tiglat-Pileser III.", "Assurbanipal"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "In der Bibliothek von Ninive fand man Tontafeln mit dem Gilgamesch-Epos."
       }
     ]
   },
@@ -937,17 +943,20 @@
       {
         "frage": "Welches ist das größte heimische Landsäugetier Südamerikas?",
         "optionen": ["Brillenbär", "Jaguar", "Flachlandtapir", "Guanako"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Tapir ist trotz seines Rüssels näher mit Pferden verwandt als mit Elefanten."
       },
       {
         "frage": "Welches Tier gilt als wilde Stammform des Alpakas?",
         "optionen": ["Vikunja", "Guanako", "Lama", "Huemul"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Wolle des Vikunjas gilt als eine der feinsten Tierfasern der Welt."
       },
       {
         "frage": "Wie heißt die kleinste Hirschart der Welt, die in den Anden lebt?",
         "optionen": ["Muntjak", "Pudu", "Huemul", "Sambar"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Ausgewachsene Pudus in den Anden sind an der Schulter oft nur rund 30 Zentimeter hoch."
       }
     ]
   },
@@ -998,17 +1007,20 @@
       {
         "frage": "Welcher Seevogel mit buntem Schnabel wird oft als „Clown der Meere“ bezeichnet?",
         "optionen": ["Silbermöwe", "Tordalk", "Papageitaucher", "Kormoran"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Papageitaucher können mehr als zehn kleine Fische auf einmal im Schnabel tragen."
       },
       {
         "frage": "Auf welcher Insel liegt der einzige Brutplatz des Basstölpels in Deutschland?",
         "optionen": ["Sylt", "Helgoland", "Amrum", "Rügen"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Auf Helgoland brüten die Basstölpel am roten Lummenfelsen."
       },
       {
         "frage": "Welche Seevögel jagen anderen Vögeln im Flug die Beute ab, bis diese sie fallen lassen?",
         "optionen": ["Eissturmvögel", "Trottellummen", "Raubmöwen", "Tordalke"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Raubmöwen brüten in kalten Gegenden und verteidigen ihr Nest sogar gegen Menschen."
       }
     ]
   },
@@ -1027,17 +1039,20 @@
       {
         "frage": "Wie heißt der große Lachsfisch, der fast nur im Einzugsgebiet der Donau vorkommt?",
         "optionen": ["Huchen", "Saibling", "Äsche", "Zander"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Huchen wird auch Donaulachs genannt und kann über einen Meter lang werden."
       },
       {
         "frage": "Bei welchem heimischen Fisch baut das Männchen ein Nest aus Pflanzenteilen und bewacht die Brut?",
         "optionen": ["Barsch", "Karpfen", "Rotauge", "Stichling"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Das Stichlingsmännchen bekommt zur Paarungszeit einen leuchtend roten Bauch."
       },
       {
         "frage": "Wie heißt der einzige Dorschfisch, der im Süßwasser lebt?",
         "optionen": ["Schleie", "Barbe", "Quappe", "Döbel"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Quappe laicht mitten im Winter, oft unter dem Eis."
       }
     ]
   },
@@ -1088,17 +1103,20 @@
       {
         "frage": "Welches Tier spürt mit seinem Schnabel die elektrischen Felder seiner Beute auf?",
         "optionen": ["Kiwi", "Waldschnepfe", "Schnabeltier", "Löffler"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Beim Tauchen schließt das Schnabeltier Augen, Ohren und Nase."
       },
       {
         "frage": "Welcher Vogel findet sich in dunklen Höhlen per Echoortung zurecht?",
         "optionen": ["Waldkauz", "Fettschwalm", "Ziegenmelker", "Mauersegler"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Fettschwalm lebt in Südamerika und frisst nachts vor allem Früchte."
       },
       {
         "frage": "Wo sitzen bei Laubheuschrecken die Hörorgane?",
         "optionen": ["An den Vorderbeinen", "Am Hinterleib", "An den Fühlern", "Am Kopf"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die winzigen Trommelfelle der Laubheuschrecken sitzen knapp unter dem Knie."
       }
     ]
   },
@@ -1494,12 +1512,14 @@
       {
         "frage": "Aus welcher Entfernung schießen Biathleten auf die Scheiben?",
         "optionen": ["25 Meter", "75 Meter", "50 Meter", "100 Meter"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Liegend und stehend sind die Scheiben gleich weit weg, nur das Trefferfeld ist verschieden groß."
       },
       {
         "frage": "Wie lang ist eine Strafrunde im Biathlon?",
         "optionen": ["150 Meter", "100 Meter", "200 Meter", "250 Meter"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Strafrunde liegt direkt neben dem Schießstand."
       },
       {
         "frage": "Was bekommt man im Einzelrennen für jeden Fehlschuss statt einer Strafrunde?",
@@ -1509,7 +1529,8 @@
           "Zwei Strafminuten",
           "Eine Strafminute"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Das Einzel ist der älteste Wettbewerb im Biathlon."
       }
     ]
   },
@@ -2982,17 +3003,20 @@
       {
         "frage": "In welcher Stadt steht die Stiftsbibliothek, die zum UNESCO-Welterbe gehört und als eine der ältesten Bibliotheken Europas gilt?",
         "optionen": ["Einsiedeln", "St. Gallen", "Melk", "Weimar"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Über dem Eingang des Barocksaals steht auf Griechisch eine Inschrift, die man meist mit „Seelenapotheke“ übersetzt."
       },
       {
         "frage": "In welcher Stadt steht die Bodleian Library?",
         "optionen": ["Oxford", "Cambridge", "Edinburgh", "Dublin"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Schon 1610 sicherte sich die Bodleian Library Gratisexemplare neuer Bücher vom Londoner Buchhandel."
       },
       {
         "frage": "In welchem Land steht die Bibliothek des Stifts Admont, die größte Klosterbibliothek der Welt?",
         "optionen": ["Deutschland", "Schweiz", "Italien", "Österreich"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Das Stift Admont liegt in der Steiermark, sein barocker Bibliothekssaal ist rund 70 Meter lang."
       }
     ]
   },

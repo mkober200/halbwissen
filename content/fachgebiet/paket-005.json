@@ -14,12 +14,14 @@
       {
         "frage": "In welcher Stadt lebte und arbeitete Johannes Vermeer fast sein ganzes Leben?",
         "optionen": ["Delft", "Haarlem", "Leiden", "Utrecht"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Von Vermeer sind nur rund 35 Gemälde bekannt, darunter „Das Mädchen mit dem Perlenohrring“."
       },
       {
         "frage": "Welcher italienische Maler, berühmt für sein extremes Hell-Dunkel, musste nach einem Totschlag aus Rom fliehen?",
         "optionen": ["Tintoretto", "Caravaggio", "Tizian", "Guido Reni"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Caravaggio malte Heilige oft nach einfachen Menschen von der Straße, was damals Anstoß erregte."
       },
       {
         "frage": "Wie heißt Rembrandts berühmtes Gruppenbild einer Amsterdamer Schützenkompanie von 1642?",
@@ -29,7 +31,8 @@
           "Die Nachtwache",
           "Das Gastmahl des Belsazar"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Name „Nachtwache“ entstand erst später, weil der Firnis das Bild stark nachgedunkelt hatte."
       }
     ]
   },
@@ -223,12 +226,14 @@
       {
         "frage": "Wer komponierte die Musik zu Brechts „Dreigroschenoper“?",
         "optionen": ["Hanns Eisler", "Paul Dessau", "Kurt Weill", "Paul Hindemith"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das bekannteste Lied daraus ist „Die Moritat von Mackie Messer“."
       },
       {
         "frage": "Wie heißt das Theater, das Brecht 1949 mit Helene Weigel gründete?",
         "optionen": ["Deutsches Theater", "Volksbühne", "Schaubühne", "Berliner Ensemble"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Seit 1954 spielt das Berliner Ensemble im Theater am Schiffbauerdamm."
       },
       {
         "frage": "In welchem Stück zieht eine Händlerin mit ihrem Planwagen durch den Dreißigjährigen Krieg?",
@@ -238,7 +243,8 @@
           "Der kaukasische Kreidekreis",
           "Leben des Galilei"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Brecht schrieb das Stück 1939 im Exil in Schweden."
       }
     ]
   },
@@ -686,17 +692,20 @@
           "Johann Wolfgang von Goethe",
           "Ludwig Uhland"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Wilhelm Müller dichtete auch das bekannte Volkslied „Das Wandern ist des Müllers Lust“."
       },
       {
         "frage": "In welcher Stadt wurde Johannes Brahms geboren?",
         "optionen": ["Wien", "Bonn", "Hamburg", "Leipzig"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Brahms zog später nach Wien, wo er auch begraben liegt."
       },
       {
         "frage": "Wie hieß die Pianistin Clara Schumann vor ihrer Heirat?",
         "optionen": ["Clara Hensel", "Clara Weber", "Clara Brentano", "Clara Wieck"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Ihr Vater Friedrich Wieck war gegen die Heirat, das Paar setzte sie vor Gericht durch."
       }
     ]
   },
@@ -715,17 +724,20 @@
       {
         "frage": "Wer komponierte die Musik zu Hitchcocks „Psycho“ mit den kreischenden Geigen?",
         "optionen": ["Bernard Herrmann", "Dimitri Tiomkin", "Franz Waxman", "Miklós Rózsa"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Hitchcock wollte die berühmte Duschszene zunächst ganz ohne Musik zeigen."
       },
       {
         "frage": "Wer komponierte die Musik zu „Der Pate“ von 1972?",
         "optionen": ["John Barry", "Nino Rota", "Maurice Jarre", "Elmer Bernstein"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Nino Rota schrieb auch die Musik zu vielen Filmen von Federico Fellini, etwa zu „La Strada“."
       },
       {
         "frage": "Wer schrieb die Musik zu den „Herr der Ringe“-Filmen von Peter Jackson?",
         "optionen": ["James Horner", "Alan Silvestri", "Howard Shore", "James Newton Howard"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Howard Shore bekam für die Trilogie insgesamt drei Oscars."
       }
     ]
   },
@@ -781,17 +793,20 @@
       {
         "frage": "Wie hieß das eigene Studio der Band Kraftwerk in Düsseldorf?",
         "optionen": ["Hansa", "Klangwerk", "Kling Klang", "Elektrohaus"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das Kling-Klang-Studio lag in der Mintropstraße nahe dem Düsseldorfer Hauptbahnhof."
       },
       {
         "frage": "Welche Kölner Band um Holger Czukay und Irmin Schmidt gilt als Pionier des Krautrock?",
         "optionen": ["Neu!", "Faust", "Amon Düül", "Can"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Holger Czukay und Irmin Schmidt hatten zuvor bei Karlheinz Stockhausen studiert."
       },
       {
         "frage": "Wer gründete 1967 in Berlin die Elektronik-Band Tangerine Dream?",
         "optionen": ["Edgar Froese", "Manuel Göttsching", "Conny Plank", "Michael Rother"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Tangerine Dream prägte mit Synthesizern die sogenannte Berliner Schule der elektronischen Musik."
       }
     ]
   },
@@ -2111,7 +2126,8 @@
           "Kombu-Alge und Bonitoflocken",
           "Reisessig und Ingwer"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Dashi liefert den Geschmack Umami, den ein japanischer Forscher 1908 beschrieb."
       },
       {
         "frage": "Was ist Nigiri-Sushi?",
@@ -2121,7 +2137,8 @@
           "Eine Tüte aus Algenblatt",
           "Ein Reisbällchen mit Auflage"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Name kommt vom japanischen Wort für „mit der Hand formen“."
       },
       {
         "frage": "Was sind Edamame?",
@@ -2131,7 +2148,8 @@
           "Gekeimte Mungbohnen",
           "Grüne Saubohnen"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Edamame werden in der Schote gekocht, gesalzen und dann aus der Hülse gedrückt."
       }
     ]
   },

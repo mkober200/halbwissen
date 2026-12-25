@@ -147,7 +147,8 @@
       {
         "frage": "Dorothys Zauberschuhe wurden für den Farbfilm „Der Zauberer von Oz“ umgefärbt. Welche Farbe haben sie im Buch?",
         "optionen": ["Silbern", "Golden", "Smaragdgrün", "Weiß"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Filmemacher wählten Rot, weil es im damals neuen Technicolor-Verfahren besser zur Geltung kam."
       },
       {
         "frage": "Was ist der „Wilhelmsschrei“?",
@@ -157,12 +158,14 @@
           "Der Jubel des Publikums bei einer Weltpremiere",
           "Ein Stunt, bei dem man rückwärts ins Wasser fällt"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Benannt ist der Schrei nach einem Soldaten namens Wilhelm in einem Western von 1953."
       },
       {
         "frage": "Wie heißt der Effekt aus „Matrix“, bei dem die Kamera um den in der Luft erstarrten Neo zu kreisen scheint?",
         "optionen": ["Slow Burn", "Frozen Frame", "Bullet Time", "Matrix Spin"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Für den Effekt standen viele Fotokameras im Kreis, die kurz nacheinander auslösten."
       }
     ]
   },
@@ -420,17 +423,20 @@
       {
         "frage": "In welchem Nolan-Film wird die Geschichte rückwärts erzählt, weil der Held sich nichts Neues merken kann?",
         "optionen": ["Insomnia", "Memento", "Following", "Inception"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Vorlage war eine Kurzgeschichte von Nolans Bruder Jonathan."
       },
       {
         "frage": "Wie heißt Nolans Film über zwei rivalisierende Zauberkünstler, gespielt von Hugh Jackman und Christian Bale?",
         "optionen": ["The Illusionist", "Die Unfassbaren", "Duell der Magier", "Prestige"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "In „Prestige“ spielt David Bowie den Erfinder Nikola Tesla."
       },
       {
         "frage": "In welcher Stadt wurde Christopher Nolan geboren?",
         "optionen": ["London", "Chicago", "Dublin", "Toronto"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Christopher Nolan hat einen britischen Vater und eine amerikanische Mutter und besitzt beide Staatsbürgerschaften."
       }
     ]
   },
@@ -491,17 +497,20 @@
           "Manfred Lehmann",
           "Joachim Tennstedt"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Christian Brückner leiht seine Stimme auch vielen Hörbüchern und Dokumentationen."
       },
       {
         "frage": "Wer sprach Arnold Schwarzenegger in den meisten deutschen Fassungen seiner Filme?",
         "optionen": ["Manfred Lehmann", "Thomas Danneberg", "Christian Brückner", "Tobias Meister"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Thomas Danneberg sprach auch Sylvester Stallone, Terence Hill und John Travolta."
       },
       {
         "frage": "Welchem Hollywood-Star leiht Manfred Lehmann seit vielen Jahren seine deutsche Stimme?",
         "optionen": ["Tom Hanks", "Kevin Costner", "Bruce Willis", "Harrison Ford"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Manfred Lehmann spricht auch Gérard Depardieu und Kurt Russell."
       }
     ]
   }

@@ -14,7 +14,8 @@
       {
         "frage": "Was schmolz dem Ingenieur Percy Spencer 1945 neben einem Radargerät in der Tasche und brachte ihn auf die Idee zur Mikrowelle?",
         "optionen": ["Ein Stück Butter", "Ein Schokoriegel", "Ein Hustenbonbon", "Ein Stück Seife"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die ersten Mikrowellenherde waren fast so groß wie ein Kühlschrank."
       },
       {
         "frage": "Wie kam der Chemiker Constantin Fahlberg 1879 dem Süßstoff Saccharin auf die Spur?",
@@ -24,7 +25,8 @@
           "Ein Kollege verschüttete Sirup aufs Heft",
           "Er wusch sich nach dem Labor nicht die Hände"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Saccharin ist mehrere hundert Mal süßer als Zucker."
       },
       {
         "frage": "Woran forschte Roy Plunkett 1938, als er zufällig auf Teflon stieß?",
@@ -34,7 +36,8 @@
           "An einem Klebstoff für Papier",
           "An Treibstoff für Raketen"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Teflon ist so glatt, dass kaum etwas daran haftet, deshalb nutzt man es für Pfannen."
       }
     ]
   },
@@ -58,7 +61,8 @@
           "Einen goldenen Talisman",
           "Ein Corned-Beef-Sandwich"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Krümel hätten in der Schwerelosigkeit die Technik stören können, deshalb gab es danach Ärger."
       },
       {
         "frage": "Was ließ der Astronaut Charles Duke 1972 auf dem Mond zurück?",
@@ -68,12 +72,14 @@
           "Einen Brief an Außerirdische",
           "Ein Buch mit Gedichten"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Das Familienfoto liegt bis heute auf dem Mond, eingeschweißt in Plastikfolie."
       },
       {
         "frage": "Welchen Sport trieb Alan Shepard 1971 als erster Mensch auf dem Mond?",
         "optionen": ["Baseball", "Golf", "Tischtennis", "Frisbee"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Als Schaft für Alan Shepards Golfschläger diente der Stiel eines Werkzeugs zum Sammeln von Mondgestein."
       }
     ]
   },
@@ -353,7 +359,8 @@
       {
         "frage": "Wie viele Stück sind eine „Stiege“, eine alte Zählmenge etwa für Eier?",
         "optionen": ["10", "15", "30", "20"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Ein Schock, ein weiteres altes Zählmaß, umfasste 60 Stück und damit genau drei Stiegen."
       }
     ]
   },
@@ -525,7 +532,8 @@
           "Als Fensterkitt",
           "Als Dichtmasse für Rohre"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Als Kohleheizungen seltener wurden, brauchte man den Reiniger kaum noch und verkaufte ihn als Knete."
       },
       {
         "frage": "Was warfen sich Studenten in den USA zu, bevor es das Frisbee gab?",
@@ -535,7 +543,8 @@
           "Alte Schallplatten",
           "Radkappen"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Blechformen stammten der Überlieferung nach von der Frisbie Pie Company in Connecticut."
       },
       {
         "frage": "Woran arbeitete der Ingenieur Richard James, als er auf die Spiralfeder „Slinky“ kam?",
@@ -545,7 +554,8 @@
           "An Federn für empfindliche Schiffsinstrumente",
           "An einem Sprungseil"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Überlieferung nach fiel ihm eine Feder herunter und lief scheinbar von selbst weiter."
       }
     ]
   }

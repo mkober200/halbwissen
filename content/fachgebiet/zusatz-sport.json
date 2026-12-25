@@ -162,7 +162,8 @@
           "Dortmunds Bus stand im Stau",
           "Der Rasen war überflutet"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Fans hatten das Tor umgerissen, und ein Ersatztor musste erst vom Trainingsgelände geholt werden."
       },
       {
         "frage": "Was ist ein „Phantomtor“, wie es 1994 im Spiel Bayern gegen Nürnberg gegeben wurde?",
@@ -172,12 +173,14 @@
           "Ein Tor eines Ersatzspielers",
           "Ein Tor, das niemand gesehen hat"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Thomas Helmer schob den Ball damals am Tor vorbei, trotzdem gab der Schiedsrichter den Treffer."
       },
       {
         "frage": "Aus welcher Sportart stammt das Wort „Hattrick“ ursprünglich?",
         "optionen": ["Eishockey", "Rugby", "Cricket", "Pferderennen"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Ein Werfer, der drei Schlagmänner nacheinander ausschaltete, soll dafür einen Hut bekommen haben."
       }
     ]
   },
@@ -435,17 +438,20 @@
       {
         "frage": "Auf welcher Rennstrecke liegt die berühmte Kurvenkombination „Eau Rouge“?",
         "optionen": ["Silverstone", "Spa-Francorchamps", "Monza", "Zandvoort"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Eau Rouge heißt „rotes Wasser“ und ist nach einem Bach benannt, der dort fließt."
       },
       {
         "frage": "Welche Strecke nennt man den „Tempel der Geschwindigkeit“?",
         "optionen": ["Hockenheim", "Imola", "Monza", "Suzuka"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Rennstrecke von Monza liegt nördlich von Mailand in einem großen Park."
       },
       {
         "frage": "In welcher Stadt liegt der Circuit Gilles Villeneuve?",
         "optionen": ["Melbourne", "Mexiko-Stadt", "São Paulo", "Montreal"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Gilles Villeneuve war ein kanadischer Rennfahrer, der für Ferrari fuhr."
       }
     ]
   },
@@ -464,7 +470,8 @@
       {
         "frage": "Welche Eiskunstläuferin gewann für die DDR 1984 und 1988 olympisches Gold?",
         "optionen": ["Katarina Witt", "Anett Pötzsch", "Gabriele Seyfert", "Tanja Szewczenko"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Katarina Witt trainierte in Karl-Marx-Stadt, dem heutigen Chemnitz."
       },
       {
         "frage": "Welches Paar holte 2018 für Deutschland olympisches Gold im Paarlauf?",
@@ -474,12 +481,14 @@
           "Minerva Hase und Nikita Volodin",
           "Mandy Wötzel und Ingo Steuer"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Aljona Savchenko holte damit bei ihren fünften Olympischen Spielen endlich Gold."
       },
       {
         "frage": "Welcher Sprung ist nach einem deutschen Eiskunstläufer benannt?",
         "optionen": ["Lutz", "Salchow", "Rittberger", "Axel"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Benannt ist der Sprung nach Werner Rittberger, der ihn um 1910 als Erster zeigte."
       }
     ]
   },
@@ -498,17 +507,20 @@
       {
         "frage": "Welche Stadt richtete 1964 als erste in Asien Olympische Sommerspiele aus?",
         "optionen": ["Seoul", "Peking", "Manila", "Tokio"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Passend zu den Spielen 1964 nahm in Japan der erste Shinkansen-Schnellzug den Betrieb auf."
       },
       {
         "frage": "Wo finden die Olympischen Sommerspiele 2032 statt?",
         "optionen": ["Brisbane", "Doha", "Madrid", "Istanbul"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Brisbane ist die Hauptstadt des australischen Bundesstaats Queensland."
       },
       {
         "frage": "Welche Stadt war 1956 Gastgeber, obwohl die Reitwettbewerbe in Stockholm stattfanden?",
         "optionen": ["Helsinki", "Melbourne", "Rom", "Cortina d’Ampezzo"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Wegen strenger Quarantäneregeln durften damals keine ausländischen Pferde ins Land."
       }
     ]
   }

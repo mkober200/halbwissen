@@ -438,17 +438,20 @@
       {
         "frage": "Wer gilt als Erfinder des World Wide Web?",
         "optionen": ["Vint Cerf", "Tim Berners-Lee", "Bill Gates", "Marc Andreessen"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Tim Berners-Lee ließ seine Erfindung bewusst nicht patentieren, damit alle sie frei nutzen können."
       },
       {
         "frage": "An welcher Forschungseinrichtung entstand das World Wide Web?",
         "optionen": ["MIT", "NASA", "CERN", "Fraunhofer"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das CERN liegt bei Genf direkt an der Grenze zwischen der Schweiz und Frankreich."
       },
       {
         "frage": "Wie hieß der grafische Webbrowser von 1993, der das Web für viele erst bekannt machte?",
         "optionen": ["Netscape", "Opera", "Lynx", "Mosaic"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Aus dem Mosaic-Team ging später der Browser Netscape Navigator hervor."
       }
     ]
   },

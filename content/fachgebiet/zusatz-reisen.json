@@ -147,7 +147,8 @@
       {
         "frage": "Was bedeutet das Wort „Safari“ auf Swahili ursprünglich?",
         "optionen": ["Reise", "Jagd", "Wildnis", "Abenteuer"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Das Swahili-Wort stammt aus dem Arabischen, wo „safar“ ebenfalls Reise bedeutet."
       },
       {
         "frage": "Wovon leitet sich das spanische Wort „Siesta“ ab?",
@@ -157,12 +158,14 @@
           "Vom Wort für Hitze",
           "Von der Mittagsglocke"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Lateinisch „sexta hora“ meint die sechste Stunde nach Sonnenaufgang, also die Mittagszeit."
       },
       {
         "frage": "Was bedeutete der venezianische Gruß, aus dem „Ciao“ entstand?",
         "optionen": ["Bis bald", "Guten Tag", "Ihr Diener", "Gott befohlen"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Gruß lautete „s’ciao vostro“, und aus „s’ciao“ wurde später das heutige „Ciao“."
       }
     ]
   },
@@ -484,17 +487,20 @@
       {
         "frage": "Wer organisierte 1841 in England die erste Pauschalreise, eine Bahnfahrt für Abstinenzler?",
         "optionen": ["Karl Baedeker", "Josef Neckermann", "Henry Wells", "Thomas Cook"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Das von Thomas Cook gegründete Reiseunternehmen ging 2019 nach 178 Jahren in die Insolvenz."
       },
       {
         "frage": "Welcher Ort an der Ostsee wurde 1793 als erstes Seebad Deutschlands gegründet?",
         "optionen": ["Heiligendamm", "Travemünde", "Binz", "Warnemünde"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Wegen seiner weißen Bauten nennt man Heiligendamm auch „die weiße Stadt am Meer“."
       },
       {
         "frage": "Welcher Schweizer Ort gilt als Wiege des Wintertourismus, weil ein Hotelier dort 1864 erstmals Sommergäste zum Überwintern einlud?",
         "optionen": ["Davos", "St. Moritz", "Zermatt", "Gstaad"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Hotelier Johannes Badrutt soll versprochen haben, die Reise zu zahlen, falls den Gästen der Winter nicht gefällt."
       }
     ]
   }

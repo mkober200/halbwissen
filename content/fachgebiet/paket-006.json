@@ -2087,12 +2087,14 @@
       {
         "frage": "In welcher Stadt hat das Bundesarbeitsgericht seinen Sitz?",
         "optionen": ["Kassel", "Leipzig", "München", "Erfurt"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Das Bundesarbeitsgericht zog im Jahr 1999 von Kassel nach Erfurt."
       },
       {
         "frage": "In welcher Stadt sitzt das Bundesverwaltungsgericht?",
         "optionen": ["Leipzig", "Karlsruhe", "Erfurt", "Kassel"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Das Bundesverwaltungsgericht sitzt im Gebäude des früheren Reichsgerichts."
       },
       {
         "frage": "Welches oberste Bundesgericht sitzt in Kassel?",
@@ -2102,7 +2104,8 @@
           "Bundesarbeitsgericht",
           "Bundesverwaltungsgericht"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Das Bundessozialgericht entscheidet etwa über Streit mit Krankenkassen und Rentenversicherung."
       }
     ]
   },

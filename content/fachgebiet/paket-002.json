@@ -2963,17 +2963,20 @@
       {
         "frage": "Welches Land erntet den meisten Kakao der Welt?",
         "optionen": ["Brasilien", "Ghana", "Elfenbeinküste", "Ecuador"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Zusammen mit dem Nachbarland Ghana erntet die Elfenbeinküste mehr als die Hälfte des Kakaos weltweit."
       },
       {
         "frage": "Welche Schokolade enthält keine fettfreie Kakaomasse, sondern als Kakaobestandteil nur Kakaobutter?",
         "optionen": ["Weiße Schokolade", "Vollmilchschokolade", "Zartbitterschokolade", "Nougat"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Weil ihr die braune Kakaomasse fehlt, schmeckt weiße Schokolade nach Milch und Vanille statt nach Kakao."
       },
       {
         "frage": "Wer erfand in der Schweiz das Conchieren, das Schokolade zartschmelzend macht?",
         "optionen": ["Henri Nestlé", "Daniel Peter", "Rodolphe Lindt", "Philippe Suchard"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Lindts Rührmaschine heißt Conche, weil ihr Trog an eine Muschelschale erinnert."
       }
     ]
   },

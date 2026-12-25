@@ -413,17 +413,20 @@
       {
         "frage": "Welcher Gitarrist trägt den Spitznamen „Slowhand“?",
         "optionen": ["Jimmy Page", "Eric Clapton", "Keith Richards", "Mark Knopfler"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Name „Slowhand“ soll von langsamem Klatschen des Publikums stammen, während Clapton eine Saite wechselte."
       },
       {
         "frage": "Wer spielte das Gitarrensolo in Michael Jacksons „Beat It“?",
         "optionen": ["Slash", "Steve Vai", "Eddie Van Halen", "Carlos Santana"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Eddie Van Halen soll das Solo ohne Bezahlung eingespielt haben."
       },
       {
         "frage": "In welcher Band spielte Mark Knopfler?",
         "optionen": ["Eagles", "Toto", "Supertramp", "Dire Straits"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "„In dire straits“ heißt auf Englisch „in großen Schwierigkeiten“."
       }
     ]
   },
@@ -474,17 +477,20 @@
       {
         "frage": "Wer sang „Johnny B. Goode“?",
         "optionen": ["Little Richard", "Jerry Lee Lewis", "Buddy Holly", "Chuck Berry"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Eine Aufnahme von „Johnny B. Goode“ fliegt auf der goldenen Schallplatte der Voyager-Sonden durchs All."
       },
       {
         "frage": "Wer sang mit seinen Comets „Rock Around the Clock“?",
         "optionen": ["Bill Haley", "Fats Domino", "Eddie Cochran", "Gene Vincent"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "„Rock Around the Clock“ wurde 1955 durch den Film „Die Saat der Gewalt“ weltbekannt."
       },
       {
         "frage": "Wer sang „Great Balls of Fire“?",
         "optionen": ["Little Richard", "Jerry Lee Lewis", "Chuck Berry", "Carl Perkins"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Jerry Lee Lewis trug den Spitznamen „The Killer“."
       }
     ]
   }

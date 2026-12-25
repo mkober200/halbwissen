@@ -273,17 +273,20 @@
           "Pilze zersetzen das heiße vulkanische Gestein",
           "Plankton sinkt von der Oberfläche herab"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Dieser Vorgang heißt Chemosynthese und funktioniert ganz ohne Sonnenlicht."
       },
       {
         "frage": "Wie nennt man die schornsteinartigen heißen Quellen am Meeresboden, aus denen dunkles, mineralreiches Wasser strömt?",
         "optionen": ["Dunkle Schlote", "Tiefe Kamine", "Schwarze Raucher", "Heiße Essen"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das austretende Wasser kann über 350 Grad heiß sein, kocht aber wegen des hohen Drucks nicht."
       },
       {
         "frage": "Welcher Tiefseefisch lockt seine Beute mit einem leuchtenden Köder an einem Fortsatz auf dem Kopf an?",
         "optionen": ["Viperfisch", "Anglerfisch", "Beilfisch", "Laternenfisch"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Bei manchen Anglerfischen wachsen die winzigen Männchen am Weibchen fest."
       }
     ]
   },
@@ -334,7 +337,8 @@
       {
         "frage": "Welcher ist der flächenmäßig größte Süßwassersee der Welt?",
         "optionen": ["Victoriasee", "Oberer See", "Baikalsee", "Huronsee"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Obere See liegt an der Grenze zwischen den USA und Kanada und ist der größte der Großen Seen."
       },
       {
         "frage": "Zwischen welchen beiden Ländern liegt der Titicacasee?",
@@ -344,12 +348,14 @@
           "Peru und Ecuador",
           "Bolivien und Argentinien"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Titicacasee liegt auf über 3.800 Metern Höhe und wird trotzdem von Schiffen befahren."
       },
       {
         "frage": "Aus welchem See fließt der Weiße Nil?",
         "optionen": ["Tanganjikasee", "Malawisee", "Tschadsee", "Victoriasee"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Victoriasee ist nach der britischen Königin Victoria benannt und liegt in Uganda, Kenia und Tansania."
       }
     ]
   },
@@ -368,17 +374,20 @@
       {
         "frage": "Wie hieß das Kontor der Hanse in London?",
         "optionen": ["Peterhof", "Stalhof", "Deutsche Brücke", "Fondaco dei Tedeschi"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Stalhof lag an der Themse, dort wo heute der Bahnhof Cannon Street steht."
       },
       {
         "frage": "In welcher Stadt lag das Hansekontor Peterhof?",
         "optionen": ["Moskau", "Riga", "Nowgorod", "Pskow"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "In Nowgorod tauschten Hansekaufleute vor allem Tuch und Salz gegen Pelze und Wachs."
       },
       {
         "frage": "Wie hieß die Versammlung der Hansestädte, die meist in Lübeck tagte?",
         "optionen": ["Reichstag", "Städtetag", "Bundestag", "Hansetag"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Den ersten allgemeinen Hansetag datiert man meist auf das Jahr 1356."
       }
     ]
   },
@@ -651,7 +660,8 @@
       {
         "frage": "In welcher Stadt krönte sich Friedrich I. 1701 zum ersten König in Preußen?",
         "optionen": ["Königsberg", "Berlin", "Potsdam", "Danzig"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Friedrich setzte sich die Krone selbst auf und nannte sich „König in Preußen“, nicht „von Preußen“."
       },
       {
         "frage": "Welcher preußische König hieß „der Soldatenkönig“?",
@@ -661,12 +671,14 @@
           "Friedrich Wilhelm I.",
           "Friedrich Wilhelm II."
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Er ließ besonders große Soldaten anwerben, die „Langen Kerls“ genannt wurden."
       },
       {
         "frage": "Welche Feldfrucht ließ Friedrich der Große mit eigenen Befehlen im Land verbreiten?",
         "optionen": ["Kartoffel", "Zuckerrübe", "Mais", "Tabak"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Friedrichs Anordnungen heißen „Kartoffelbefehle“, und noch heute legen Besucher Kartoffeln auf sein Grab."
       }
     ]
   },
@@ -722,12 +734,14 @@
       {
         "frage": "Wie heißt der größte Himmelskörper im Asteroidengürtel, heute als Zwergplanet eingestuft?",
         "optionen": ["Vesta", "Pallas", "Ceres", "Eris"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Ceres wurde 1801 entdeckt und galt zuerst als Planet, später als Asteroid."
       },
       {
         "frage": "Wie hieß die ESA-Sonde, die 2014 ein Landemodul auf einem Kometen absetzte?",
         "optionen": ["Rosetta", "Giotto", "Huygens", "Mars Express"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Das Landemodul hieß Philae und hüpfte bei der Landung auf dem Kometen zweimal wieder hoch."
       },
       {
         "frage": "Wie oft ungefähr kehrt der Halleysche Komet in Erdnähe zurück?",
@@ -737,7 +751,8 @@
           "Alle 120 bis 121 Jahre",
           "Alle 75 bis 76 Jahre"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Halleysche Komet war zuletzt 1986 zu sehen und kommt im Jahr 2061 wieder."
       }
     ]
   },
@@ -974,17 +989,20 @@
       {
         "frage": "Welches Raubtier starb 1936 in einem Zoo in Hobart als letzter bekannter Vertreter seiner Art?",
         "optionen": ["Beutelteufel", "Beutelwolf", "Beutelmarder", "Ameisenbeutler"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Wegen der Streifen auf seinem Rücken nannte man den Beutelwolf auch Tasmanischer Tiger."
       },
       {
         "frage": "Wie hießen die riesigen flugunfähigen Vögel Neuseelands, die nach der Ankunft der Menschen ausstarben?",
         "optionen": ["Moas", "Takahes", "Elefantenvögel", "Kakapos"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die größten Moas waren mit gestrecktem Hals bis zu 3,6 Meter hoch."
       },
       {
         "frage": "Welches Wildrind, der Vorfahr unseres Hausrinds, starb 1627 in Polen aus?",
         "optionen": ["Wisent", "Wasserbüffel", "Gaur", "Auerochse"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "In den 1920er-Jahren versuchten Forscher, den Auerochsen durch Zucht zurückzuholen, und schufen das Heckrind."
       }
     ]
   },
@@ -1077,12 +1095,14 @@
       {
         "frage": "Welcher deutsche Kaiser regierte 1888 nur 99 Tage?",
         "optionen": ["Wilhelm I.", "Wilhelm II.", "Friedrich Wilhelm IV.", "Friedrich III."],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Weil 1888 drei Kaiser nacheinander regierten, nennt man es das Dreikaiserjahr."
       },
       {
         "frage": "Welcher Kaiser entließ 1890 Reichskanzler Otto von Bismarck?",
         "optionen": ["Wilhelm I.", "Friedrich III.", "Wilhelm II.", "Ludwig II."],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die britische Zeitschrift „Punch“ zeigte die Entlassung als Karikatur mit dem Titel „Der Lotse geht von Bord“."
       },
       {
         "frage": "Welche Wasserstraße wurde 1895 als „Kaiser-Wilhelm-Kanal“ eröffnet?",
@@ -1092,7 +1112,8 @@
           "Dortmund-Ems-Kanal",
           "Elbe-Lübeck-Kanal"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Kanal verbindet Brunsbüttel an der Elbe mit Kiel und erspart Schiffen den Weg um Dänemark."
       }
     ]
   },
@@ -1255,17 +1276,20 @@
       {
         "frage": "Welches große Wildtier wurde 2013 im Rothaargebirge ausgewildert, als erste frei lebende Herde in Westeuropa?",
         "optionen": ["Elch", "Steinbock", "Heckrind", "Wisent"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Wisente waren in freier Wildbahn ausgerottet und überlebten nur in wenigen Zoos."
       },
       {
         "frage": "Wie heißt der größte Käfer Europas, der auch in alten deutschen Eichenwäldern lebt?",
         "optionen": ["Nashornkäfer", "Großer Eichenbock", "Hirschkäfer", "Maikäfer"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die geweihartigen Zangen der Männchen sind vergrößerte Oberkiefer und dienen zum Kampf um Weibchen."
       },
       {
         "frage": "Welcher Greifvogel mit fast 2,5 Metern Spannweite brütet vor allem an Seen und Küsten Norddeutschlands?",
         "optionen": ["Seeadler", "Steinadler", "Fischadler", "Rotmilan"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Seeadler ist der größte Greifvogel, der in Deutschland brütet, und war hier zeitweise fast ausgestorben."
       }
     ]
   },
@@ -1385,17 +1409,20 @@
       {
         "frage": "Welche Baumart stellt die höchsten Bäume der Welt, mit über 115 Metern?",
         "optionen": ["Riesenmammutbaum", "Rieseneukalyptus", "Küstenmammutbaum", "Douglasie"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der höchste bekannte Küstenmammutbaum heißt „Hyperion“; sein Umfeld ist seit 2022 zum Schutz gesperrt."
       },
       {
         "frage": "Zu welcher Art gehört einer der ältesten bekannten Einzelbäume der Welt, fast 5.000 Jahre alt, in Kalifornien?",
         "optionen": ["Langlebige Kiefer", "Riesenmammutbaum", "Europäische Eibe", "Libanon-Zeder"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der bekannteste Baum dieser Art trägt den Namen „Methuselah“, nach der langlebigsten Gestalt der Bibel."
       },
       {
         "frage": "Welcher Baum aus China ist der einzige lebende Vertreter seiner Pflanzenklasse und hat fächerförmige Blätter?",
         "optionen": ["Araukarie", "Ginkgo", "Urweltmammutbaum", "Palmfarn"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Goethe widmete dem Ginkgo ein Gedicht, und einige Ginkgos in Hiroshima überlebten sogar die Atombombe."
       }
     ]
   },
@@ -1600,7 +1627,8 @@
           "Richard Trevithick und Andrew Vivian",
           "Isambard Kingdom Brunel und sein Vater Marc"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die „Rocket“ erreichte bei dem Rennen fast 50 Kilometer pro Stunde, damals unerhört schnell."
       },
       {
         "frage": "Welcher Aufstand von 1844 wurde später durch ein Drama von Gerhart Hauptmann bekannt?",
@@ -1610,12 +1638,14 @@
           "Westfälischer Spinneraufstand",
           "Badischer Bauernaufstand"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Hauptmanns Drama „Die Weber“ wurde wegen seiner sozialen Sprengkraft zeitweise verboten."
       },
       {
         "frage": "Welche Familie baute in Essen ein Stahlimperium auf, das weltweit für seine Kanonen bekannt wurde?",
         "optionen": ["Thyssen", "Borsig", "Henschel", "Krupp"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Familie wohnte in der riesigen Villa Hügel, die heute für Ausstellungen genutzt wird."
       }
     ]
   },
@@ -2086,7 +2116,8 @@
           "Matthias Schleiden",
           "Robert Hooke"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Hohlräume im Kork erinnerten Hooke an kleine Kammern, lateinisch „cellula“."
       },
       {
         "frage": "Welches Molekül bringt die Bauanleitung aus dem Zellkern zu den Ribosomen?",
@@ -2096,12 +2127,14 @@
           "Adenosintriphosphat (ATP)",
           "DNA-Polymerase"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Auf demselben Prinzip beruhen auch die mRNA-Impfstoffe, die gegen Corona eingesetzt wurden."
       },
       {
         "frage": "Was fehlt Bakterien, was Pflanzen- und Tierzellen haben?",
         "optionen": ["Eine Zellmembran", "Ein echter Zellkern", "Ribosomen", "Erbgut aus DNA"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Bei Bakterien liegt das Erbgut meist als ringförmiges Molekül frei in der Zelle."
       }
     ]
   },

@@ -441,7 +441,8 @@
       {
         "frage": "In welcher Stadt soll die Weißwurst 1857 erfunden worden sein?",
         "optionen": ["Regensburg", "Augsburg", "München", "Nürnberg"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Weißwürste isst man in Bayern traditionell vor dem Mittagsläuten."
       },
       {
         "frage": "Was ist „Pinkel“, den man in Bremen und Oldenburg zum Grünkohl isst?",
@@ -451,7 +452,8 @@
           "Ein gepökeltes Rippchen",
           "Eine Grützwurst mit Speck und Hafer"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "In Norddeutschland gehören Kohlfahrten mit Grünkohl und Pinkel im Winter zu den beliebten Bräuchen."
       },
       {
         "frage": "Was unterscheidet ein echtes Frankfurter Würstchen von einem Wiener Würstchen?",
@@ -461,7 +463,8 @@
           "Es wird gebraten statt gebrüht",
           "Es ist nicht geräuchert"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Echte „Frankfurter Würstchen“ dürfen nur so heißen, wenn sie aus dem Raum Frankfurt stammen."
       }
     ]
   },
@@ -480,12 +483,14 @@
       {
         "frage": "Wer erfand das Einkochen in luftdicht verschlossenen Gläsern, um Napoleons Armee zu versorgen?",
         "optionen": ["Louis Pasteur", "Nicolas Appert", "Justus von Liebig", "Antoine Parmentier"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Nicolas Appert erhielt 1810 für seine Erfindung 12.000 Franc von der französischen Regierung."
       },
       {
         "frage": "Welcher Firmenname wurde in Deutschland zum Wort für Einkochen?",
         "optionen": ["Tupper", "Rex", "Weck", "Fido"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Firma Weck wurde im Jahr 1900 in Öflingen in Südbaden gegründet."
       },
       {
         "frage": "Was ist Lyophilisation, mit der man etwa Astronautennahrung und Instantkaffee macht?",
@@ -495,7 +500,8 @@
           "Erhitzen unter hohem Druck",
           "Gefriertrocknung"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Dabei wird dem gefrorenen Lebensmittel im Vakuum das Wasser entzogen, ohne dass es vorher flüssig wird."
       }
     ]
   },
@@ -556,12 +562,14 @@
       {
         "frage": "Aus welcher Frucht kocht man klassisch die englische Orangenmarmelade?",
         "optionen": ["Aus Blutorangen", "Aus Mandarinen", "Aus Navelorangen", "Aus Bitterorangen"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Bitterorangen heißen auf Englisch auch „Seville oranges“, nach der spanischen Stadt Sevilla."
       },
       {
         "frage": "Woher stammt die Zitrusfrucht Yuzu, die in Spitzenküchen beliebt ist?",
         "optionen": ["Aus Ostasien", "Aus Marokko", "Aus Mexiko", "Aus Sizilien"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "In Japan legt man Yuzu zur Wintersonnenwende traditionell ins Badewasser."
       },
       {
         "frage": "Woraus wird Zitronat für Stollen und Früchtebrot gemacht?",
@@ -571,7 +579,8 @@
           "Aus getrocknetem Zitronensaft",
           "Aus unreifen Orangen"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Zedratzitrone ist sehr groß und hat eine besonders dicke, runzelige Schale."
       }
     ]
   }
